@@ -193,11 +193,11 @@ void CPU::PGXP::Shutdown()
   std::memset(g_state.pgxp_cop0, 0, sizeof(g_state.pgxp_cop0));
 }
 
-bool CPU::PGXP::ShouldSavePGXPState()
+bool CPU::PGXP::ShouldSavePGXPState(bool is_rollback)
 {
   // Only save PGXP state for runahead, not rewind.
   // The performance impact is too great, and the glitches are much less noticeable with rewind.
-  return (g_settings.gpu_pgxp_enable && g_settings.IsRunaheadEnabled());
+  return (g_settings.gpu_pgxp_enable && is_rollback);
 }
 
 size_t CPU::PGXP::GetStateSize(CPURAMSize ram_size)
@@ -211,12 +211,6 @@ size_t CPU::PGXP::GetStateSize(CPURAMSize ram_size)
 
 void CPU::PGXP::DoState(StateWrapper& sw)
 {
-  if (!ShouldSavePGXPState())
-  {
-    // Value checks will fail and fall back to imprecise geometry when using rewind.
-    return;
-  }
-
   sw.DoBytes(g_state.pgxp_gpr, sizeof(g_state.pgxp_gpr));
   sw.DoBytes(g_state.pgxp_cop0, sizeof(g_state.pgxp_cop0));
   sw.DoBytes(g_state.pgxp_gte, sizeof(g_state.pgxp_gte));

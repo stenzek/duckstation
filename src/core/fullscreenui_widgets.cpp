@@ -2739,6 +2739,30 @@ void FullscreenUI::DrawRoundedGradientRect(ImDrawList* const dl, const ImVec2& p
   dl->AddRectFilled(ImVec2(pos_max.x - rounding, pos_min.y), pos_max, col_right, rounding, ImDrawFlags_RoundRight);
 }
 
+void FullscreenUI::DrawTimelineBar(ImDrawList* const dl, const ImVec2& pos, const ImVec2& size, float track_height,
+                                   float fraction, ImU32 filled_color, ImU32 track_color)
+{
+  const float handle_width = LayoutScale(LAYOUT_TIMELINE_HANDLE_WIDTH);
+  const float handle_gap = LayoutScale(6.0f);
+  const float handle_x = pos.x + ImFloor(fraction * (size.x - handle_width));
+  const float track_y = pos.y + ImFloor((size.y - track_height) * 0.5f);
+  const float track_right = pos.x + size.x;
+  const float left_end = handle_x - handle_gap;
+  const float right_start = handle_x + handle_width + handle_gap;
+  if (left_end > pos.x)
+  {
+    dl->AddRectFilled(ImVec2(pos.x, track_y), ImVec2(left_end, track_y + track_height), filled_color,
+                      track_height * 0.5f, ImDrawFlags_RoundLeft);
+  }
+  if (right_start < track_right)
+  {
+    dl->AddRectFilled(ImVec2(right_start, track_y), ImVec2(track_right, track_y + track_height), track_color,
+                      track_height * 0.5f, ImDrawFlags_RoundRight);
+  }
+  dl->AddRectFilled(ImVec2(handle_x, pos.y), ImVec2(handle_x + handle_width, pos.y + size.y), filled_color,
+                    handle_width * 0.5f);
+}
+
 void FullscreenUI::DrawSpinner(ImDrawList* const dl, const ImVec2& pos, ImU32 color, float size, float thickness)
 {
   // based off https://github.com/ocornut/imgui/issues/1901

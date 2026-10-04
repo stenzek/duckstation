@@ -74,7 +74,6 @@ void GPU_SW::LoadState(const GPUBackendLoadStateCommand* cmd)
 
 bool GPU_SW::AllocateMemorySaveState(System::MemorySaveState& mss, Error* error)
 {
-  mss.gpu_state_data.resize(GetVRAMSizeInBytes() + sizeof(g_gpu_clut));
   return true;
 }
 

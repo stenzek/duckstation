@@ -137,7 +137,7 @@ struct GPUSettings
 
   bool gpu_use_thread : 1 = true;
   bool gpu_use_software_renderer_for_readbacks : 1 = false;
-  bool gpu_use_software_renderer_for_memory_states : 1 = false;
+  bool gpu_use_software_renderer_for_memory_states : 1 = false; // TODO: REMOVE ME
   bool gpu_use_debug_device : 1 = false;
   bool gpu_use_debug_device_gpu_validation : 1 = false;
   bool gpu_prefer_gles_context : 1 = DEFAULT_GPU_PREFER_GLES_CONTEXT;
@@ -440,7 +440,7 @@ struct Settings : public GPUSettings
   bool achievements_sound_effects : 1 = true;
   bool achievements_prefetch_badges : 1 = DEFAULT_ACHIEVEMENT_BADGE_PREFETCH;
 
-  u16 rewind_save_slots = 10;
+  u16 rewind_buffer_size_mb = DEFAULT_REWIND_BUFFER_SIZE_MB;
   u8 runahead_frames = 0;
 
   u8 cdrom_readahead_sectors = DEFAULT_CDROM_READAHEAD_SECTORS;
@@ -482,7 +482,7 @@ struct Settings : public GPUSettings
   float fast_forward_speed = 0.0f;
   float turbo_speed = 0.0f;
 
-  float rewind_save_frequency = 10.0f;
+  float rewind_save_frequency = DEFAULT_REWIND_SAVE_FREQUENCY;
 
   float display_pre_frame_sleep_buffer = DEFAULT_DISPLAY_PRE_FRAME_SLEEP_BUFFER;
 
@@ -542,6 +542,9 @@ struct Settings : public GPUSettings
     DEFAULT_DMA_HALT_CYCLES = 100,
     DEFAULT_GPU_MAX_RUN_AHEAD_CYCLES = 512, // Next power of 2 above the longest polygon setup, so setups need no event.
   };
+
+  static constexpr float DEFAULT_REWIND_SAVE_FREQUENCY = 10.0f;
+  static constexpr u16 DEFAULT_REWIND_BUFFER_SIZE_MB = 512;
 
   void Load(const SettingsInterface& si, const SettingsInterface& controller_si);
   void LoadPGXPSettings(const SettingsInterface& si);

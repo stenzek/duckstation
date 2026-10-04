@@ -137,6 +137,21 @@ struct UndoSaveStateBuffer : public SaveStateBuffer
   time_t timestamp;
 };
 
+struct RewindScreenshotDownloadTexture
+{
+  std::unique_ptr<GPUDownloadTexture> texture;
+  u32 destination_slot = INVALID_REWIND_SLOT;
+};
+
+struct RewindVideoThreadState
+{
+  static constexpr size_t NUM_DOWNLOAD_TEXTURES = 4;
+
+  std::unique_ptr<GPUTexture> render_texture;
+  std::array<RewindScreenshotDownloadTexture, NUM_DOWNLOAD_TEXTURES> download_textures;
+  u8 next_download_texture = 0;
+};
+
 } // namespace
 
 static const SettingsInterface& GetInputSourceSettingsLayer(std::unique_lock<Threading::Mutex>& lock);
@@ -212,8 +227,27 @@ static void UpdateMultitaps();
 
 static std::string GetBootPathFromSaveState(const char* path);
 static bool SaveUndoLoadState();
-static void UpdateMemorySaveStateSettings();
-static bool LoadOneRewindState();
+static void UpdateMemorySaveStateSettings(bool recycle_textures);
+static size_t GetMaxGPUMemoryStateSize();
+static bool AllocateMemorySaveStates(u32 rewind_count, u32 runahead_count, Error* error);
+static bool AllocateRunaheadTextures(bool recycle_old_textures);
+static void FreeMemorySaveStateStorage(bool recycle_textures);
+static void LoadMemoryState(MemorySaveState& mss, bool is_rollback, bool update_display);
+static void SaveMemoryState(MemorySaveState& mss, bool is_rollback);
+static MemorySaveState& AllocateRunaheadSaveState();
+static MemorySaveState& GetFirstRunaheadSaveState();
+static void ClearRunaheadSaveStates();
+static void ClearRewindSaveStates();
+static void UpdateRewindSaveInterval();
+static u32 GetRewindSlotIndex(u32 slot);
+static void SaveRewindState();
+static void ResaveRewindStateForCurrentFrame();
+static void DiscardRewindStatesAfter(u32 slot);
+static void DoRewind();
+static void AllocateRewindVideoThreadResources();
+static void DestroyRewindVideoThreadResources();
+static void ClearRewindScreenshot(u32 slot);
+static void FlushRewindScreenshot(RewindScreenshotDownloadTexture& tex);
 static bool LoadStateFromBuffer(const SaveStateBuffer& buffer, Error* error, bool update_display);
 static bool LoadStateBufferFromFile(SaveStateBuffer* buffer, std::FILE* fp, Error* error, bool read_title,
                                     bool read_media_path, bool read_screenshot, bool read_data);
@@ -225,12 +259,10 @@ static bool SaveStateBufferToFile(const SaveStateBuffer& buffer, std::FILE* fp, 
 static u32 CompressAndWriteStateData(std::FILE* fp, std::span<const u8> src, SaveStateCompressionMode method,
                                      u32* header_type, Error* error);
 static bool DoState(StateWrapper& sw, bool update_display);
-static void DoMemoryState(StateWrapper& sw, MemorySaveState& mss, bool update_display);
+static void DoMemoryState(StateWrapper& sw, MemorySaveState& mss, bool is_rollback, bool update_display);
 
 static bool IsExecutionInterrupted();
 static void CheckForAndExitExecution();
-
-static void DoRewind();
 
 static bool DoRunahead();
 
@@ -298,14 +330,31 @@ struct StateVars
   u32 runahead_frames = 0;
   u32 runahead_replay_frames = 0;
 
-  s32 rewind_load_frequency = 0;
-  s32 rewind_load_counter = 0;
-  s32 rewind_save_frequency = 0;
-  s32 rewind_save_counter = 0;
+  // Single allocation which backs all rewind and runahead states, including rewind screenshots.
+  Common::unique_aligned_ptr<u8[]> memory_save_state_buffer;
 
-  std::vector<MemorySaveState> memory_save_states;
-  u32 memory_save_state_front = 0;
-  u32 memory_save_state_count = 0;
+  std::vector<MemorySaveState> runahead_save_states;
+  u32 runahead_save_state_front = 0;
+  u32 runahead_save_state_count = 0;
+
+  // Number of frames between rewind saves, zero if rewind is inactive.
+  u32 rewind_save_interval = 0;
+  u32 rewind_save_counter = 0;
+  bool rewind_screenshot_requested = false;
+
+  std::vector<MemorySaveState> rewind_save_states;
+  std::vector<RewindSlotMetadata> rewind_slot_metadata;
+  u32 rewind_save_state_front = 0;
+  u32 rewind_save_state_count = 0;
+
+  // Only valid while the rewind hotkey is held. Newer states are kept until it is released.
+  bool rewinding = false;
+  u32 rewind_current_slot = 0;
+  u32 rewind_start_frame_number = 0;
+  u32 rewind_oldest_frame_number = 0;
+  float rewind_position = 0.0f; // fractional slot
+  Timer::Value rewind_start_time = 0;
+  Timer::Value rewind_update_time = 0;
 
   const BIOS::ImageInfo* bios_image_info = nullptr;
   BIOS::ImageInfo::Hash bios_hash = {};
@@ -342,6 +391,9 @@ struct StateVars
 } // namespace
 
 ALIGN_TO_CACHE_LINE static StateVars s_state;
+
+// Owned by the video thread.
+ALIGN_TO_CACHE_LINE static RewindVideoThreadState s_rewind_video_state;
 
 } // namespace System
 
@@ -1113,7 +1165,7 @@ DiscRegion System::GetRegionForPsf(const char* path)
 
 void System::RecreateGPU(GPURenderer renderer, std::optional<bool> enable_2mb_vram)
 {
-  FreeMemoryStateStorage(false, true, false);
+  FreeMemorySaveStateStorage(false);
   StopMediaCapture();
 
   Error error;
@@ -1758,6 +1810,10 @@ void System::PauseSystem(bool paused)
   if (paused == IsPaused() || !IsValid())
     return;
 
+  // Stay at the current state, the hotkey has to be pressed again after resuming.
+  if (paused)
+    SetRewindState(false);
+
   s_state.state = (paused ? State::Paused : State::Running);
   SPU::GetOutputStream().SetPaused(paused);
   VideoThread::RunOnThread(
@@ -2087,7 +2143,7 @@ System::BootResult System::BootSystem(SystemBootParameters parameters, Error* er
   if (start_paused)
     PauseSystem(true);
 
-  UpdateMemorySaveStateSettings();
+  UpdateMemorySaveStateSettings(false);
   UpdateSpeedLimiterState();
 
   INFO_LOG("System booted in {:.2f}ms", boot_timer.GetTimeMilliseconds());
@@ -2121,10 +2177,10 @@ bool System::Initialize(std::unique_ptr<CDImage> disc, DiscRegion disc_region, b
   s_state.frames_since_flip = 0;
   s_state.frames_since_cd_data_read = LOADING_FAST_FORWARD_IDLE_FRAMES;
 
-  s_state.rewind_load_frequency = -1;
-  s_state.rewind_load_counter = -1;
-  s_state.rewind_save_frequency = -1;
-  s_state.rewind_save_counter = -1;
+  s_state.runahead_frames = 0;
+  s_state.rewind_save_interval = 0;
+  s_state.rewind_save_counter = 0;
+  s_state.rewind_screenshot_requested = false;
 
   // Game info must be set prior to backend creation because of texture replacements.
   // We don't do it in UpdateRunningGame() when booting because it can fail in a number of locations.
@@ -2201,7 +2257,7 @@ void System::DestroySystem()
   if (g_settings.inhibit_screensaver)
     InhibitScreensaver(false);
 
-  FreeMemoryStateStorage(true, true, false);
+  FreeMemorySaveStateStorage(false);
 
   // unless fsui is running, we don't need sound effects anymore
   if (!VideoThread::IsFullscreenUIRequested())
@@ -2291,7 +2347,7 @@ void System::Execute()
 
         if (s_state.gpu_dump_player) [[unlikely]]
           s_state.gpu_dump_player->Execute();
-        else if (s_state.rewind_load_counter >= 0)
+        else if (s_state.rewinding) [[unlikely]]
           DoRewind();
         else
           CPU::Execute();
@@ -2339,20 +2395,8 @@ void System::FrameDone()
 
   DiscordPresence::Poll();
 
-  // Save states for rewind and runahead.
-  if (s_state.rewind_save_counter >= 0)
-  {
-    if (s_state.rewind_save_counter == 0)
-    {
-      SaveMemoryState(AllocateMemoryState());
-      s_state.rewind_save_counter = s_state.rewind_save_frequency;
-    }
-    else
-    {
-      s_state.rewind_save_counter--;
-    }
-  }
-  else if (s_state.runahead_frames > 0)
+  // Save states for runahead.
+  if (s_state.runahead_frames > 0)
   {
     // We don't want to poll during replay, because otherwise we'll lose frames.
     if (s_state.runahead_replay_frames == 0)
@@ -2374,7 +2418,16 @@ void System::FrameDone()
     // Late submission of frame. This is needed because the input poll can determine whether we need to rewind.
     GPU::QueuePresentCurrentFrame();
 
-    SaveMemoryState(AllocateMemoryState());
+    SaveMemoryState(AllocateRunaheadSaveState(), true);
+  }
+
+  // Save states for rewind. This is not reached when replaying frames for runahead.
+  if (s_state.rewind_save_interval > 0)
+  {
+    if (s_state.rewind_save_counter == 0)
+      SaveRewindState();
+    else
+      s_state.rewind_save_counter--;
   }
 
   Timer::Value current_time = Timer::GetCurrentValue();
@@ -2520,8 +2573,16 @@ bool System::GetFramePresentationParameters(GPUBackendFramePresentationParameter
     s_state.skipped_frame_count++;
   }
 
+  // Rewind screenshot, the state gets saved to the front slot at the end of this frame.
+  frame->rewind_screenshot_slot = INVALID_REWIND_SLOT;
+  if (s_state.rewind_save_interval > 0 && s_state.rewind_save_counter == 0)
+  {
+    frame->rewind_screenshot_slot = s_state.rewind_save_state_front;
+    s_state.rewind_screenshot_requested = true;
+  }
+
   // Still need to submit frame if we're capturing, even if it's a dupe.
-  return (!is_duplicate_frame || frame->media_capture);
+  return (!is_duplicate_frame || frame->media_capture || frame->rewind_screenshot_slot != INVALID_REWIND_SLOT);
 }
 
 float System::GetVideoFrameRate()
@@ -2538,6 +2599,7 @@ void System::SetVideoFrameRate(float frequency)
                     frequency);
   s_state.video_frame_rate = frequency;
   UpdateThrottlePeriod();
+  UpdateRewindSaveInterval();
 }
 
 void System::UpdateThrottlePeriod()
@@ -2918,187 +2980,209 @@ bool System::DoState(StateWrapper& sw, bool update_display)
   return true;
 }
 
-System::MemorySaveState& System::AllocateMemoryState()
+System::MemorySaveState& System::AllocateRunaheadSaveState()
 {
-  const u32 max_count = static_cast<u32>(s_state.memory_save_states.size());
-  DebugAssert(s_state.memory_save_state_count <= max_count);
-  if (s_state.memory_save_state_count < max_count)
-    s_state.memory_save_state_count++;
+  const u32 max_count = static_cast<u32>(s_state.runahead_save_states.size());
+  DebugAssert(s_state.runahead_save_state_count <= max_count);
+  if (s_state.runahead_save_state_count < max_count)
+    s_state.runahead_save_state_count++;
 
-  MemorySaveState& ret = s_state.memory_save_states[s_state.memory_save_state_front];
-  s_state.memory_save_state_front = (s_state.memory_save_state_front + 1) % max_count;
+  MemorySaveState& ret = s_state.runahead_save_states[s_state.runahead_save_state_front];
+  s_state.runahead_save_state_front = (s_state.runahead_save_state_front + 1) % max_count;
   return ret;
 }
 
-System::MemorySaveState& System::GetFirstMemoryState()
+System::MemorySaveState& System::GetFirstRunaheadSaveState()
 {
-  const u32 max_count = static_cast<u32>(s_state.memory_save_states.size());
-  DebugAssert(s_state.memory_save_state_count > 0);
+  const u32 max_count = static_cast<u32>(s_state.runahead_save_states.size());
+  DebugAssert(s_state.runahead_save_state_count > 0);
 
   const s32 front =
-    static_cast<s32>(s_state.memory_save_state_front) - static_cast<s32>(s_state.memory_save_state_count);
+    static_cast<s32>(s_state.runahead_save_state_front) - static_cast<s32>(s_state.runahead_save_state_count);
   const u32 idx = static_cast<u32>((front < 0) ? (front + static_cast<s32>(max_count)) : front);
-  return s_state.memory_save_states[idx];
+  return s_state.runahead_save_states[idx];
 }
 
-System::MemorySaveState& System::PopMemoryState()
+size_t System::GetMaxGPUMemoryStateSize()
 {
-  const u32 max_count = static_cast<u32>(s_state.memory_save_states.size());
-  DebugAssert(s_state.memory_save_state_count > 0);
-  s_state.memory_save_state_count--;
-
-  const s32 front = static_cast<s32>(s_state.memory_save_state_front) - 1;
-  s_state.memory_save_state_front = static_cast<u32>((front < 0) ? (front + static_cast<s32>(max_count)) : front);
-  return s_state.memory_save_states[s_state.memory_save_state_front];
+  const bool vram_2mb = IsValid() ? GPU::Is2MBVRAMEnabled() : (g_settings.gpu_vram_size != GPUVRAMSize::Default);
+  return (vram_2mb ? VRAM_2MB_SIZE : VRAM_1MB_SIZE) + sizeof(g_gpu_clut) +
+         (g_settings.gpu_texture_cache ? GPUTextureCache::MAX_SAVE_STATE_DATA_SIZE : 0);
 }
 
-bool System::AllocateMemoryStates(size_t state_count, bool recycle_old_textures)
+size_t System::GetRewindSlotSize()
 {
-  DEV_LOG("Allocating {} memory save state slots", state_count);
+  return Common::AlignUpPow2(GetMaxSaveStateSize(true, false), HOST_CACHE_LINE_SIZE) +
+         Common::AlignUpPow2(GetMaxGPUMemoryStateSize(), HOST_CACHE_LINE_SIZE) +
+         Common::AlignUpPow2(REWIND_SCREENSHOT_SIZE, HOST_CACHE_LINE_SIZE);
+}
 
-  if (state_count != s_state.memory_save_states.size())
+bool System::AllocateMemorySaveStates(u32 rewind_count, u32 runahead_count, Error* error)
+{
+  const size_t rewind_state_size = GetMaxSaveStateSize(true, false);
+  const size_t runahead_state_size = GetMaxSaveStateSize(true, true);
+  const size_t gpu_state_size = GetMaxGPUMemoryStateSize();
+  const u64 total_size = static_cast<u64>(GetRewindSlotSize()) * rewind_count +
+                         static_cast<u64>(Common::AlignUpPow2(runahead_state_size, HOST_CACHE_LINE_SIZE) +
+                                          Common::AlignUpPow2(gpu_state_size, HOST_CACHE_LINE_SIZE)) *
+                           runahead_count;
+  DEV_LOG("Allocating {} bytes for {} rewind and {} runahead states", total_size, rewind_count, runahead_count);
+
+  if (total_size <= std::numeric_limits<size_t>::max())
   {
-    FreeMemoryStateStorage(true, true, recycle_old_textures);
-    s_state.memory_save_states.resize(state_count);
+    s_state.memory_save_state_buffer =
+      Common::make_unique_aligned_for_overwrite<u8[]>(HOST_CACHE_LINE_SIZE, static_cast<size_t>(total_size));
   }
-
-  // Allocate CPU buffers.
-  // TODO: Maybe look at host memory limits here...
-  const size_t size = GetMaxSaveStateSize(true);
-  for (MemorySaveState& mss : s_state.memory_save_states)
+  if (!s_state.memory_save_state_buffer)
   {
-    mss.state_size = 0;
-    if (mss.state_data.size() != size)
-      mss.state_data.resize(size);
-  }
-
-  // Allocate GPU buffers.
-  Error error;
-  if (!GPUBackend::AllocateMemorySaveStates(s_state.memory_save_states, &error))
-  {
-    ERROR_LOG("Failed to allocate {} memory save states: {}", s_state.memory_save_states.size(),
-              error.GetDescription());
-    ERROR_LOG("Disabling runahead/rewind.");
-    FreeMemoryStateStorage(true, true, false);
-    s_state.runahead_frames = 0;
-    s_state.memory_save_state_front = 0;
-    s_state.memory_save_state_count = 0;
-    s_state.rewind_load_frequency = -1;
-    s_state.rewind_load_counter = -1;
-    s_state.rewind_save_frequency = -1;
-    s_state.rewind_save_counter = -1;
+    Error::SetStringFmt(error, "Failed to allocate {} MB of memory.", total_size / 1048576);
     return false;
   }
 
+  u8* ptr = s_state.memory_save_state_buffer.get();
+  const auto take = [&ptr](size_t size) {
+    return std::span<u8>(std::exchange(ptr, ptr + Common::AlignUpPow2(size, HOST_CACHE_LINE_SIZE)), size);
+  };
+
+  s_state.rewind_save_states.resize(rewind_count);
+  s_state.rewind_slot_metadata.resize(rewind_count);
+  for (u32 i = 0; i < rewind_count; i++)
+  {
+    s_state.rewind_save_states[i].state_data = take(rewind_state_size);
+    s_state.rewind_save_states[i].gpu_state_data = take(gpu_state_size);
+    s_state.rewind_slot_metadata[i].screenshot_data =
+      std::span<u32>(reinterpret_cast<u32*>(take(REWIND_SCREENSHOT_SIZE).data()), REWIND_SCREENSHOT_SIZE / sizeof(u32));
+  }
+
+  s_state.runahead_save_states.resize(runahead_count);
+  for (MemorySaveState& mss : s_state.runahead_save_states)
+  {
+    mss.state_data = take(runahead_state_size);
+    mss.gpu_state_data = take(gpu_state_size);
+  }
+
+  DebugAssert(ptr == s_state.memory_save_state_buffer.get() + total_size);
   return true;
+}
+
+bool System::AllocateRunaheadTextures(bool recycle_old_textures)
+{
+  Error error;
+  if (GPUBackend::AllocateRunaheadSaveStates(s_state.runahead_save_states, recycle_old_textures, &error))
+    return true;
+
+  ERROR_LOG("Failed to allocate {} runahead save states: {}", s_state.runahead_save_states.size(),
+            error.GetDescription());
+  Host::AddIconOSDMessage(
+    OSDMessageType::Error, "RunaheadError", ICON_EMOJI_NO_ENTRY_SIGN, TRANSLATE_STR("System", "Runahead Disabled"),
+    fmt::format(TRANSLATE_FS("System", "Failed to allocate runahead states: {}"), error.GetDescription()));
+  s_state.runahead_save_states = std::vector<MemorySaveState>();
+  if (s_state.rewind_save_states.empty())
+    s_state.memory_save_state_buffer.reset();
+  s_state.runahead_frames = 0;
+  s_state.runahead_replay_frames = 0;
+  s_state.runahead_replay_pending = false;
+  return false;
+}
+
+void System::FreeMemorySaveStateStorage(bool recycle_textures)
+{
+  // Clear counts first, so that the rewind window doesn't try to access any slots after the sync below.
+  ClearRunaheadSaveStates();
+  ClearRewindSaveStates();
+
+  if (!s_state.memory_save_state_buffer)
+    return;
+
+  // The video thread writes VRAM and screenshots to the buffer, so it has to be finished before we free it.
+  VideoThread::RunOnThreadAndSync([recycle_textures]() {
+    DestroyRewindVideoThreadResources();
+    for (MemorySaveState& mss : s_state.runahead_save_states)
+    {
+      if (recycle_textures && g_gpu_device)
+        g_gpu_device->RecycleTexture(std::move(mss.vram_texture));
+      else
+        mss.vram_texture.reset();
+    }
+  });
+
+  s_state.runahead_save_states = std::vector<MemorySaveState>();
+  s_state.rewind_save_states = std::vector<MemorySaveState>();
+  s_state.rewind_slot_metadata = std::vector<RewindSlotMetadata>();
+  s_state.memory_save_state_buffer.reset();
+}
+
+void System::ClearRunaheadSaveStates()
+{
+  s_state.runahead_save_state_front = 0;
+  s_state.runahead_save_state_count = 0;
+}
+
+void System::ClearRewindSaveStates()
+{
+  s_state.rewind_save_state_front = 0;
+  s_state.rewind_save_state_count = 0;
+  s_state.rewinding = false;
+
+  // immediately save a rewind state next frame
+  s_state.rewind_save_counter = 0;
+  s_state.rewind_screenshot_requested = false;
 }
 
 void System::ClearMemorySaveStates(bool reallocate_resources, bool recycle_textures)
 {
-  s_state.memory_save_state_front = 0;
-  s_state.memory_save_state_count = 0;
+  ClearRunaheadSaveStates();
+  ClearRewindSaveStates();
 
-  if (reallocate_resources && !s_state.memory_save_states.empty())
-  {
-    if (!AllocateMemoryStates(s_state.memory_save_states.size(), recycle_textures))
-      return;
-  }
-
-  // immediately save a rewind state next frame
-  s_state.rewind_save_counter = (s_state.rewind_save_frequency >= 0) ? 0 : -1;
+  // Sizes may have changed, so the number of slots has to be recomputed too.
+  if (reallocate_resources && (s_state.rewind_save_interval > 0 || s_state.runahead_frames > 0))
+    UpdateMemorySaveStateSettings(recycle_textures);
 }
 
-void System::FreeMemoryStateStorage(bool release_memory, bool release_textures, bool recycle_textures)
+void System::ReallocateRunaheadTextures(bool recycle_textures)
 {
-  if (release_memory || release_textures)
-  {
-    // TODO: use non-copyable function, that way we don't need to store raw pointers
-    std::vector<GPUTexture*> textures;
-    bool video_thread_synced = false;
-
-    for (MemorySaveState& mss : s_state.memory_save_states)
-    {
-      if ((mss.vram_texture || !mss.gpu_state_data.empty()) && !video_thread_synced)
-      {
-        video_thread_synced = true;
-        VideoThread::SyncThread(false);
-      }
-
-      if (mss.vram_texture)
-      {
-        if (textures.empty())
-          textures.reserve(s_state.memory_save_states.size());
-
-        textures.push_back(mss.vram_texture.release());
-      }
-
-      mss.gpu_state_data.deallocate();
-      mss.gpu_state_size = 0;
-      mss.state_data.deallocate();
-      mss.state_size = 0;
-    }
-
-    if (!textures.empty())
-    {
-      VideoThread::RunOnThread([textures = std::move(textures), recycle_textures]() mutable {
-        for (GPUTexture* texture : textures)
-        {
-          if (recycle_textures)
-            g_gpu_device->RecycleTexture(std::unique_ptr<GPUTexture>(texture));
-          else
-            delete texture;
-        }
-      });
-    }
-  }
-
-  if (release_memory)
-  {
-    s_state.memory_save_states = std::vector<MemorySaveState>();
-    s_state.memory_save_state_front = 0;
-    s_state.memory_save_state_count = 0;
-  }
+  ClearRunaheadSaveStates();
+  if (!s_state.runahead_save_states.empty())
+    AllocateRunaheadTextures(recycle_textures);
 }
 
-void System::LoadMemoryState(MemorySaveState& mss, bool update_display)
+void System::LoadMemoryState(MemorySaveState& mss, bool is_rollback, bool update_display)
 {
 #ifdef PROFILE_MEMORY_SAVE_STATES
   Timer load_timer;
 #endif
 
-  StateWrapper sw(mss.state_data.cspan(0, mss.state_size), StateWrapper::Mode::Read, SAVE_STATE_VERSION);
-  DoMemoryState(sw, mss, update_display);
+  StateWrapper sw(mss.state_data.first(mss.state_size), StateWrapper::Mode::Read, SAVE_STATE_VERSION);
+  DoMemoryState(sw, mss, is_rollback, update_display);
   DebugAssert(!sw.HasError());
 
 #ifdef PROFILE_MEMORY_SAVE_STATES
-  DEV_LOG("Loaded frame {} from memory state slot {} took {:.4f} ms", s_state.frame_number,
-          &mss - s_state.memory_save_states.data(), load_timer.GetTimeMilliseconds());
+  DEV_LOG("Loaded frame {} from memory state took {:.4f} ms", s_state.frame_number, load_timer.GetTimeMilliseconds());
 #else
-  DEBUG_LOG("Loaded frame {} from memory state slot {}", s_state.frame_number,
-            &mss - s_state.memory_save_states.data());
+  DEBUG_LOG("Loaded frame {} from memory state", s_state.frame_number);
 #endif
 }
 
-void System::SaveMemoryState(MemorySaveState& mss)
+void System::SaveMemoryState(MemorySaveState& mss, bool is_rollback)
 {
 #ifdef PROFILE_MEMORY_SAVE_STATES
   Timer save_timer;
 #endif
 
-  StateWrapper sw(mss.state_data.span(), StateWrapper::Mode::Write, SAVE_STATE_VERSION);
-  DoMemoryState(sw, mss, false);
+  StateWrapper sw(mss.state_data, StateWrapper::Mode::Write, SAVE_STATE_VERSION);
+  DoMemoryState(sw, mss, is_rollback, false);
   DebugAssert(!sw.HasError());
   mss.state_size = static_cast<u32>(sw.GetPosition());
 
 #ifdef PROFILE_MEMORY_SAVE_STATES
-  DEV_LOG("Saving frame {} to memory state slot {} took {} bytes and {:.4f} ms", s_state.frame_number,
-          &mss - s_state.memory_save_states.data(), mss.state_size, save_timer.GetTimeMilliseconds());
+  DEV_LOG("Saving frame {} to memory state took {} bytes and {:.4f} ms", s_state.frame_number, mss.state_size,
+          save_timer.GetTimeMilliseconds());
 #else
-  DEBUG_LOG("Saving frame {} to memory state slot {}", s_state.frame_number, &mss - s_state.memory_save_states.data());
+  DEBUG_LOG("Saving frame {} to memory state", s_state.frame_number);
 #endif
 }
 
-void System::DoMemoryState(StateWrapper& sw, MemorySaveState& mss, bool update_display)
+void System::DoMemoryState(StateWrapper& sw, MemorySaveState& mss, bool is_rollback, bool update_display)
 {
 #if defined(_DEBUG) || defined(_DEVEL)
 #define SAVE_COMPONENT(name, expr)                                                                                     \
@@ -3116,7 +3200,10 @@ void System::DoMemoryState(StateWrapper& sw, MemorySaveState& mss, bool update_d
   sw.Do(&s_state.game_started);
 
   SAVE_COMPONENT("CPU", CPU::DoState(sw));
-  CPU::PGXP::DoState(sw);
+
+  // Value checks will fail and fall back to imprecise geometry when PGXP state is not saved.
+  if (CPU::PGXP::ShouldSavePGXPState(is_rollback))
+    CPU::PGXP::DoState(sw);
 
   if (sw.IsReading())
     CPU::CodeCache::InvalidateAllRAMBlocks();
@@ -3128,7 +3215,7 @@ void System::DoMemoryState(StateWrapper& sw, MemorySaveState& mss, bool update_d
   GPU::DoMemoryState(sw, mss);
 
   SAVE_COMPONENT("CDROM", CDROM::DoState(sw));
-  SAVE_COMPONENT("Pad", Pad::DoState(sw, true));
+  SAVE_COMPONENT("Pad", Pad::DoState(sw, is_rollback));
   SAVE_COMPONENT("Timers", Timers::DoState(sw));
   SAVE_COMPONENT("SPU", SPU::DoMemoryState(sw));
   SAVE_COMPONENT("MDEC", MDEC::DoState(sw));
@@ -3239,7 +3326,7 @@ bool System::SetBootMode(BootMode new_boot_mode, DiscRegion disc_region, bool* m
   return true;
 }
 
-size_t System::GetMaxSaveStateSize(bool memory_state)
+size_t System::GetMaxSaveStateSize(bool memory_state, bool is_rollback)
 {
   // Loaded states can change the RAM/VRAM size and insert memory cards, so use the active hardware while running.
   const bool valid = IsValid();
@@ -3259,9 +3346,11 @@ size_t System::GetMaxSaveStateSize(bool memory_state)
   if (memory_state)
   {
     // VRAM and texture cache are stored by the GPU backend, and PIO is not saved.
-    if (CPU::PGXP::ShouldSavePGXPState())
+    if (CPU::PGXP::ShouldSavePGXPState(is_rollback))
+    {
       size +=
         CPU::PGXP::GetStateSize(Settings::GetCPURAMSizeForBytes(ram_size).value_or(Settings::DEFAULT_CPU_RAM_SIZE));
+    }
   }
   else
   {
@@ -3422,8 +3511,10 @@ bool System::LoadStateFromBuffer(const SaveStateBuffer& buffer, Error* error, bo
     // Enable or disable patches that need expanded RAM/VRAM.
     Cheats::ReloadCheats(false, false, false, true, false);
   }
-  else if (!s_state.memory_save_states.empty() &&
-           s_state.memory_save_states.front().state_data.size() < GetMaxSaveStateSize(true)) [[unlikely]]
+  else if ((!s_state.rewind_save_states.empty() &&
+            s_state.rewind_save_states.front().state_data.size() < GetMaxSaveStateSize(true, false)) ||
+           (!s_state.runahead_save_states.empty() &&
+            s_state.runahead_save_states.front().state_data.size() < GetMaxSaveStateSize(true, true))) [[unlikely]]
   {
     // States can insert memory cards.
     ClearMemorySaveStates(true, false);
@@ -3849,7 +3940,7 @@ bool System::SaveStateToBuffer(SaveStateBuffer* buffer, Error* error, u32 screen
 
   // write data
   // Buffers can be reused (undo state), and the maximum size can change with memory cards/PIO.
-  if (const size_t max_size = GetMaxSaveStateSize(false); buffer->state_data.size() < max_size)
+  if (const size_t max_size = GetMaxSaveStateSize(false, false); buffer->state_data.size() < max_size)
     buffer->state_data.resize(max_size);
 
   return SaveStateDataToBuffer(buffer->state_data, &buffer->state_size, error);
@@ -5235,17 +5326,14 @@ void System::CheckForSettingsChanges(const Settings& old_settings)
 
       // NOTE: Must come after the GPU thread settings update, otherwise it allocs the wrong size textures.
       const bool use_existing_textures = (g_settings.gpu_resolution_scale == old_settings.gpu_resolution_scale &&
-                                          g_settings.gpu_use_software_renderer_for_memory_states ==
-                                            old_settings.gpu_use_software_renderer_for_memory_states);
-      FreeMemoryStateStorage(false, true, use_existing_textures);
-
+                                          g_settings.gpu_multisamples == old_settings.gpu_multisamples);
       if (g_settings.rewind_enable == old_settings.rewind_enable &&
           g_settings.rewind_save_frequency == old_settings.rewind_save_frequency &&
-          g_settings.rewind_save_slots == old_settings.rewind_save_slots &&
+          g_settings.rewind_buffer_size_mb == old_settings.rewind_buffer_size_mb &&
           g_settings.runahead_frames == old_settings.runahead_frames)
       {
         // done below if rewind settings changed
-        ClearMemorySaveStates(true, true);
+        ReallocateRunaheadTextures(use_existing_textures);
       }
 
       if (IsPaused())
@@ -5290,13 +5378,13 @@ void System::CheckForSettingsChanges(const Settings& old_settings)
       if (device_settings_changed)
       {
         // device changes are super icky, we need to purge and recreate any rewind states
-        FreeMemoryStateStorage(false, true, false);
+        FreeMemorySaveStateStorage(false);
         StopMediaCapture();
         VideoThread::UpdateSettings(true, true, thread_changed);
 
         if (g_settings.rewind_enable == old_settings.rewind_enable &&
             g_settings.rewind_save_frequency == old_settings.rewind_save_frequency &&
-            g_settings.rewind_save_slots == old_settings.rewind_save_slots &&
+            g_settings.rewind_buffer_size_mb == old_settings.rewind_buffer_size_mb &&
             g_settings.runahead_frames == old_settings.runahead_frames)
         {
           // done below if rewind settings changed
@@ -5369,10 +5457,12 @@ void System::CheckForSettingsChanges(const Settings& old_settings)
 
     if (g_settings.rewind_enable != old_settings.rewind_enable ||
         g_settings.rewind_save_frequency != old_settings.rewind_save_frequency ||
-        g_settings.rewind_save_slots != old_settings.rewind_save_slots ||
-        g_settings.runahead_frames != old_settings.runahead_frames)
+        g_settings.rewind_buffer_size_mb != old_settings.rewind_buffer_size_mb ||
+        g_settings.runahead_frames != old_settings.runahead_frames ||
+        g_settings.gpu_texture_cache != old_settings.gpu_texture_cache)
     {
-      UpdateMemorySaveStateSettings();
+      // NOTE: The texture cache changes the size of memory states, and therefore how many fit in the buffer.
+      UpdateMemorySaveStateSettings(true);
     }
 
     if (g_settings.audio_backend != old_settings.audio_backend ||
@@ -5416,8 +5506,10 @@ void System::CheckForSettingsChanges(const Settings& old_settings)
     }
 
     // Memory cards and achievements change the maximum memory state size.
-    if (!s_state.memory_save_states.empty() &&
-        s_state.memory_save_states.front().state_data.size() < GetMaxSaveStateSize(true))
+    if ((!s_state.rewind_save_states.empty() &&
+         s_state.rewind_save_states.front().state_data.size() < GetMaxSaveStateSize(true, false)) ||
+        (!s_state.runahead_save_states.empty() &&
+         s_state.runahead_save_states.front().state_data.size() < GetMaxSaveStateSize(true, true)))
     {
       ClearMemorySaveStates(true, true);
     }
@@ -5771,159 +5863,277 @@ void System::LogUnsafeSettingsToConsole(const SmallStringBase& messages)
   WARNING_LOG(console_messages);
 }
 
-void System::CalculateRewindMemoryUsage(u32 num_saves, size_t state_size, GPURenderer renderer, u32 resolution_scale,
-                                        u32 multisamples, bool use_software_renderer_for_memory_states,
-                                        bool use_software_renderer_for_readbacks, bool vram_2mb, bool gpu_texture_cache,
-                                        u64* ram_usage, u64* vram_usage)
+u32 System::GetRewindSlotCountForBufferSize(u32 buffer_size_mb, size_t slot_size)
 {
-  const u32 real_resolution_scale = std::max<u32>(resolution_scale, 1u);
-  const u32 vram_height = vram_2mb ? VRAM_2MB_HEIGHT : VRAM_1MB_HEIGHT;
-
-  // GPU backends keep a CPU-side copy of VRAM when drawing with the software renderer, and for the texture cache.
-  // The texture cache is not available with the software renderer, and GPU textures are only used by hardware.
-  const bool software_renderer = (renderer == GPURenderer::Software);
-  const bool draw_with_software_renderer =
-    software_renderer || use_software_renderer_for_memory_states || use_software_renderer_for_readbacks;
-  const bool texture_cache = !software_renderer && gpu_texture_cache;
-  const size_t gpu_state_size =
-    ((draw_with_software_renderer || texture_cache) ? (vram_2mb ? VRAM_2MB_SIZE : VRAM_1MB_SIZE) : 0) +
-    (draw_with_software_renderer ? sizeof(g_gpu_clut) : 0) +
-    (texture_cache ? GPUTextureCache::MAX_SAVE_STATE_DATA_SIZE : 0);
-  *ram_usage = static_cast<u64>(state_size + gpu_state_size) * static_cast<u64>(num_saves);
-  *vram_usage = (software_renderer || use_software_renderer_for_memory_states) ?
-                  0 :
-                  ((static_cast<u64>(VRAM_WIDTH * real_resolution_scale) *
-                    static_cast<u64>(vram_height * real_resolution_scale) * 4) *
-                   static_cast<u64>(multisamples) * static_cast<u64>(num_saves));
+  const u64 buffer_size = static_cast<u64>(buffer_size_mb) * 1024 * 1024;
+  return (slot_size > 0) ? static_cast<u32>(buffer_size / slot_size) : 0;
 }
 
-void System::UpdateMemorySaveStateSettings()
+void System::UpdateMemorySaveStateSettings(bool recycle_textures)
 {
-  const bool any_memory_states_active = (g_settings.IsRunaheadEnabled() || g_settings.rewind_enable);
-  FreeMemoryStateStorage(true, true, any_memory_states_active);
+  FreeMemorySaveStateStorage(recycle_textures);
+
+  s_state.rewind_save_interval = 0;
+  s_state.runahead_frames = 0;
+  s_state.runahead_replay_pending = false;
 
   if (IsReplayingGPUDump()) [[unlikely]]
-  {
-    s_state.rewind_save_counter = -1;
-    s_state.runahead_frames = 0;
     return;
-  }
 
-  u32 num_slots = 0;
-  if (g_settings.rewind_enable && !g_settings.IsRunaheadEnabled())
+  u32 num_rewind_slots = 0;
+  if (g_settings.rewind_enable)
   {
-    s_state.rewind_save_frequency =
-      static_cast<s32>(std::ceil(g_settings.rewind_save_frequency * s_state.video_frame_rate));
-    s_state.rewind_save_counter = 0;
-    num_slots = g_settings.rewind_save_slots;
-
-    u64 ram_usage, vram_usage;
-    CalculateRewindMemoryUsage(g_settings.rewind_save_slots, GetMaxSaveStateSize(true), g_settings.gpu_renderer,
-                               g_settings.gpu_resolution_scale, g_settings.gpu_multisamples,
-                               g_settings.gpu_use_software_renderer_for_memory_states,
-                               g_settings.gpu_use_software_renderer_for_readbacks, GPU::Is2MBVRAMEnabled(),
-                               g_settings.gpu_texture_cache, &ram_usage, &vram_usage);
-    INFO_LOG("Rewind is enabled, saving every {} frames, with {} slots and {}MB RAM and {}MB VRAM usage",
-             std::max(s_state.rewind_save_frequency, 1), g_settings.rewind_save_slots, ram_usage / 1048576,
-             vram_usage / 1048576);
+    num_rewind_slots = GetRewindSlotCountForBufferSize(g_settings.rewind_buffer_size_mb, GetRewindSlotSize());
+    if (num_rewind_slots == 0)
+    {
+      Host::AddIconOSDMessage(OSDMessageType::Error, "RewindError", ICON_EMOJI_NO_ENTRY_SIGN,
+                              TRANSLATE_STR("System", "Rewind Disabled"),
+                              TRANSLATE_STR("System", "Rewind buffer size is too small to hold a single save state."));
+    }
   }
-  else
+
+  if (num_rewind_slots > 0 || g_settings.runahead_frames > 0)
   {
-    s_state.rewind_save_frequency = -1;
-    s_state.rewind_save_counter = -1;
+    Error error;
+    if (AllocateMemorySaveStates(num_rewind_slots, g_settings.runahead_frames, &error))
+    {
+      if (num_rewind_slots > 0)
+      {
+        VideoThread::RunOnThread(&System::AllocateRewindVideoThreadResources);
+        UpdateRewindSaveInterval();
+        INFO_LOG("Rewind is enabled with {} slots ({} MB buffer, {} bytes per slot), saving every {} frames",
+                 num_rewind_slots, g_settings.rewind_buffer_size_mb, GetRewindSlotSize(), s_state.rewind_save_interval);
+      }
+
+      if (g_settings.runahead_frames > 0 && AllocateRunaheadTextures(recycle_textures))
+      {
+        s_state.runahead_frames = g_settings.runahead_frames;
+        INFO_LOG("Runahead is active with {} frames", s_state.runahead_frames);
+      }
+    }
+    else
+    {
+      ERROR_LOG("Failed to allocate memory save states: {}", error.GetDescription());
+      Host::AddIconOSDMessage(OSDMessageType::Error, "RewindError", ICON_EMOJI_NO_ENTRY_SIGN,
+                              TRANSLATE_STR("System", "Rewind/Runahead Disabled"), error.TakeDescription());
+    }
   }
-
-  s_state.rewind_load_frequency = -1;
-  s_state.rewind_load_counter = -1;
-
-  s_state.runahead_frames = g_settings.runahead_frames;
-  s_state.runahead_replay_pending = false;
-  if (s_state.runahead_frames > 0)
-  {
-    INFO_LOG("Runahead is active with {} frames", s_state.runahead_frames);
-    num_slots = s_state.runahead_frames;
-  }
-
-  // allocate storage for memory save states
-  if (num_slots > 0)
-    AllocateMemoryStates(num_slots, true);
 
   // reenter execution loop, don't want to try to save a state now if runahead was turned off
   InterruptExecution();
 }
 
-bool System::LoadOneRewindState()
+void System::UpdateRewindSaveInterval()
 {
-  if (s_state.memory_save_state_count == 0)
-    return false;
+  if (s_state.rewind_save_states.empty())
+  {
+    s_state.rewind_save_interval = 0;
+    s_state.rewind_save_counter = 0;
+    return;
+  }
 
-  // keep the last state so we can go back to it with smaller frequencies
-  LoadMemoryState((s_state.memory_save_state_count > 1) ? PopMemoryState() : GetFirstMemoryState(), true);
+  const float frame_rate = (s_state.video_frame_rate < 1.0f) ? 60.0f : s_state.video_frame_rate;
+  s_state.rewind_save_interval =
+    std::max(static_cast<u32>(std::ceil(g_settings.rewind_save_frequency * frame_rate)), 1u);
+  s_state.rewind_save_counter = std::min(s_state.rewind_save_counter, s_state.rewind_save_interval - 1);
+}
+
+u32 System::GetRewindSlotIndex(u32 slot)
+{
+  // Slots are ordered from oldest to newest, the front slot is the next one to be written.
+  const u32 max_count = static_cast<u32>(s_state.rewind_save_states.size());
+  DebugAssert(slot < s_state.rewind_save_state_count && s_state.rewind_save_state_count <= max_count);
+
+  const s32 front =
+    static_cast<s32>(s_state.rewind_save_state_front) - static_cast<s32>(s_state.rewind_save_state_count);
+  const u32 idx = static_cast<u32>((front < 0) ? (front + static_cast<s32>(max_count)) : front) + slot;
+  return (idx < max_count) ? idx : (idx - max_count);
+}
+
+void System::SaveRewindState()
+{
+  const u32 max_count = static_cast<u32>(s_state.rewind_save_states.size());
+  const u32 slot = s_state.rewind_save_state_front;
+  DebugAssert(slot < max_count);
+
+  // The core state is saved here, and VRAM is copied asynchronously on the video thread.
+  SaveMemoryState(s_state.rewind_save_states[slot], false);
+
+  RewindSlotMetadata& md = s_state.rewind_slot_metadata[slot];
+  md.frame_number = s_state.frame_number;
+
+  // The screenshot gets captured when the frame is submitted. If this frame was not submitted,
+  // make sure we do not show a screenshot from the last time this slot was used.
+  if (!s_state.rewind_screenshot_requested)
+    VideoThread::RunOnThread([slot]() { ClearRewindScreenshot(slot); });
+  s_state.rewind_screenshot_requested = false;
+
+  s_state.rewind_save_state_front = (slot + 1) % max_count;
+  if (s_state.rewind_save_state_count < max_count)
+    s_state.rewind_save_state_count++;
+
+  s_state.rewind_save_counter = s_state.rewind_save_interval - 1;
+}
+
+void System::ResaveRewindStateForCurrentFrame()
+{
+  // Runahead replays frames with updated input, which means any rewind state that was saved for a
+  // replayed frame has the old input baked in. So save it again, the screenshot can be left alone.
+  const u32 num_slots_to_check = std::min(s_state.rewind_save_state_count, s_state.runahead_frames);
+  for (u32 i = 0; i < num_slots_to_check; i++)
+  {
+    const u32 slot = GetRewindSlotIndex(s_state.rewind_save_state_count - i - 1);
+    RewindSlotMetadata& md = s_state.rewind_slot_metadata[slot];
+    if (md.frame_number == s_state.frame_number)
+    {
+      SaveMemoryState(s_state.rewind_save_states[slot], false);
+      break;
+    }
+  }
+}
+
+u32 System::GetRewindSlotCount()
+{
+  return static_cast<u32>(s_state.rewind_save_states.size());
+}
+
+u32 System::GetAvailableRewindSlots()
+{
+  return s_state.rewind_save_state_count;
+}
+
+const System::RewindSlotMetadata& System::GetRewindSlotMetadata(u32 slot)
+{
+  return s_state.rewind_slot_metadata[GetRewindSlotIndex(slot)];
+}
+
+void System::LoadRewindSlot(u32 slot)
+{
+  if (!IsValid())
+    return;
+
+  if (Achievements::IsHardcoreModeActive())
+  {
+    Achievements::ConfirmHardcoreModeDisableAsync(TRANSLATE("Achievements", "Rewinding"), [slot](bool approved) {
+      if (approved)
+        LoadRewindSlot(slot);
+    });
+    return;
+  }
+
+  if (slot >= s_state.rewind_save_state_count)
+  {
+    Host::AddIconOSDMessage(OSDMessageType::Error, "RewindError", ICON_EMOJI_NO_ENTRY_SIGN,
+                            TRANSLATE_STR("System", "Failed to load rewind state"),
+                            fmt::format(TRANSLATE_FS("System", "Invalid rewind slot {}."), slot));
+    return;
+  }
+
+  LoadMemoryState(s_state.rewind_save_states[GetRewindSlotIndex(slot)], false, true);
+  DiscardRewindStatesAfter(slot);
+  InterruptExecution();
+
+  if (IsPaused())
+    VideoThread::PresentCurrentFrame();
+}
+
+void System::DiscardRewindStatesAfter(u32 slot)
+{
+  // New states will be written after the selected state when emulation resumes.
+  s_state.rewind_save_state_front =
+    (GetRewindSlotIndex(slot) + 1) % static_cast<u32>(s_state.rewind_save_states.size());
+  s_state.rewind_save_state_count = slot + 1;
+  s_state.rewind_save_counter = (s_state.rewind_save_interval > 0) ? (s_state.rewind_save_interval - 1) : 0;
+  s_state.rewind_screenshot_requested = false;
+  s_state.rewinding = false;
+
+  // Runahead states are from the future now.
+  ClearRunaheadSaveStates();
+  s_state.runahead_replay_pending = false;
 
   // back in time, need to reset perf counters
   PerformanceCounters::Reset();
-
-  return true;
 }
 
 bool System::IsRewinding()
 {
-  return (s_state.rewind_load_frequency >= 0);
+  return s_state.rewinding;
+}
+
+bool System::GetRewindProgress(float* seconds_behind, float* max_seconds_behind)
+{
+  // NOTE: Racey reads, this is called on the video thread. Worst case the overlay is wrong for a single frame.
+  if (!s_state.rewinding)
+    return false;
+
+  *seconds_behind =
+    static_cast<float>(s_state.rewind_start_frame_number - s_state.frame_number) / s_state.video_frame_rate;
+  *max_seconds_behind = static_cast<float>(s_state.rewind_start_frame_number - s_state.rewind_oldest_frame_number) /
+                        s_state.video_frame_rate;
+  return true;
 }
 
 void System::SetRewindState(bool enabled)
 {
-  if (!System::IsValid() || !g_settings.rewind_enable)
+  if (enabled == s_state.rewinding)
     return;
 
-  const bool was_enabled = IsRewinding();
-  if (enabled == was_enabled)
+  if (!enabled)
+  {
+    DiscardRewindStatesAfter(s_state.rewind_current_slot);
+    ResetThrottler();
+    return;
+  }
+
+  if (!IsRunning() || s_state.rewind_save_state_count == 0)
     return;
 
-  if (enabled)
+  // Skip over the newest state if it was only just saved or rewound to, so that repeated taps go further back.
+  u32 slot = s_state.rewind_save_state_count - 1;
+  const float newest_age =
+    static_cast<float>(s_state.frame_number - static_cast<u32>(GetRewindSlotMetadata(slot).frame_number));
+  if (slot > 0 &&
+      newest_age < std::min(s_state.video_frame_rate, static_cast<float>(s_state.rewind_save_interval) * 0.5f))
   {
-    // Try to rewind at the replay speed, or one per second maximum.
-    const float load_frequency = std::min(g_settings.rewind_save_frequency, 1.0f);
-    s_state.rewind_load_frequency = static_cast<s32>(std::ceil(load_frequency * s_state.video_frame_rate));
-    s_state.rewind_load_counter = 0;
-
-    if (!was_enabled && s_state.system_executing)
-    {
-      // Drop the last save if we just created it, since we don't want to rewind to where we are.
-      if (s_state.rewind_save_counter == s_state.rewind_save_frequency && s_state.memory_save_state_count > 0)
-        PopMemoryState();
-
-      s_state.system_interrupted = true;
-    }
-  }
-  else
-  {
-    s_state.rewind_load_frequency = -1;
-    s_state.rewind_load_counter = -1;
-
-    if (was_enabled)
-    {
-      // reset perf counters to avoid the spike
-      PerformanceCounters::Reset();
-
-      // and wait the full frequency before filling a new rewind slot
-      s_state.rewind_save_counter = s_state.rewind_save_frequency;
-    }
+    slot--;
   }
 
-  UpdateSpeedLimiterState();
+  s_state.rewind_current_slot = slot;
+  s_state.rewind_position = static_cast<float>(slot);
+  s_state.rewind_start_frame_number = s_state.frame_number;
+  s_state.rewind_oldest_frame_number = static_cast<u32>(GetRewindSlotMetadata(0).frame_number);
+  s_state.rewind_start_time = Timer::GetCurrentValue();
+  s_state.rewind_update_time = s_state.rewind_start_time;
+
+  // Load the first state immediately, that way quick taps still rewind.
+  LoadMemoryState(s_state.rewind_save_states[GetRewindSlotIndex(slot)], false, true);
+  s_state.rewinding = true;
+  InterruptExecution();
 }
 
 void System::DoRewind()
 {
-  if (s_state.rewind_load_counter == 0)
+  static constexpr float MAX_SPEED = 8.0f;
+  static constexpr float RAMP_TIME = 3.0f;
+  static constexpr float MAX_TIME_STEP = 0.1f;
+
+  const Timer::Value current_time = Timer::GetCurrentValue();
+  const float held_time = static_cast<float>(Timer::ConvertValueToSeconds(current_time - s_state.rewind_start_time));
+  const float time_step = std::min(
+    static_cast<float>(Timer::ConvertValueToSeconds(current_time - s_state.rewind_update_time)), MAX_TIME_STEP);
+  s_state.rewind_update_time = current_time;
+
+  // Start at the speed the states were saved, or one per second minimum, and speed up the longer the key is held.
+  const float base_speed =
+    std::max(s_state.video_frame_rate / static_cast<float>(std::max(s_state.rewind_save_interval, 1u)), 1.0f);
+  const float speed = base_speed * std::pow(MAX_SPEED, std::min(held_time / RAMP_TIME, 1.0f));
+  s_state.rewind_position = std::max(s_state.rewind_position - speed * time_step, 0.0f);
+
+  const u32 slot = static_cast<u32>(std::ceil(s_state.rewind_position));
+  if (slot != s_state.rewind_current_slot)
   {
-    LoadOneRewindState();
-    s_state.rewind_load_counter = s_state.rewind_load_frequency;
-  }
-  else
-  {
-    s_state.rewind_load_counter--;
+    s_state.rewind_current_slot = slot;
+    LoadMemoryState(s_state.rewind_save_states[GetRewindSlotIndex(slot)], false, true);
   }
 
   VideoThread::PresentCurrentFrame();
@@ -5932,10 +6142,191 @@ void System::DoRewind()
   Core::IdleUpdate();
 
   // get back into it straight away if we're no longer rewinding
-  if (!IsRewinding())
+  if (!s_state.rewinding)
     return;
 
-  Throttle(Timer::GetCurrentValue(), s_state.next_frame_time);
+  // Don't use the throttler, it could be running at a different speed, or not at all when fast forwarding.
+  Timer::SleepUntil(current_time + Timer::ConvertSecondsToValue(1.0 / s_state.video_frame_rate), false);
+}
+
+void System::AllocateRewindVideoThreadResources()
+{
+  RewindVideoThreadState& vs = s_rewind_video_state;
+  vs.next_download_texture = 0;
+  for (RewindScreenshotDownloadTexture& tex : vs.download_textures)
+    tex.destination_slot = INVALID_REWIND_SLOT;
+
+  if (!g_gpu_device) [[unlikely]]
+    return;
+
+  // Has to match the display pipelines, it gets converted to RGBA8 when reading back.
+  const GPUTextureFormat format = VideoPresenter::GetPresentFormat();
+  if (GPUTexture::GetImageFormatForTextureFormat(format) == ImageFormat::None)
+  {
+    ERROR_LOG("Rewind screenshots are not supported with {} format", GPUTexture::GetFormatName(format));
+    return;
+  }
+
+  Error error;
+  if (!g_gpu_device->ResizeTexture(&vs.render_texture, REWIND_SCREENSHOT_WIDTH, REWIND_SCREENSHOT_HEIGHT,
+                                   GPUTexture::Type::RenderTarget, format, GPUTexture::Flags::None, false, &error))
+  {
+    ERROR_LOG("Failed to create rewind screenshot render texture: {}", error.GetDescription());
+    return;
+  }
+
+  for (RewindScreenshotDownloadTexture& tex : vs.download_textures)
+  {
+    if (tex.texture)
+      continue;
+
+    tex.texture =
+      g_gpu_device->CreateDownloadTexture(REWIND_SCREENSHOT_WIDTH, REWIND_SCREENSHOT_HEIGHT, format, &error);
+    if (!tex.texture)
+    {
+      ERROR_LOG("Failed to create rewind screenshot download texture: {}", error.GetDescription());
+      return;
+    }
+  }
+}
+
+void System::DestroyRewindVideoThreadResources()
+{
+  RewindVideoThreadState& vs = s_rewind_video_state;
+  for (RewindScreenshotDownloadTexture& tex : vs.download_textures)
+  {
+    // Drop screenshots that have not been read back.
+    if (tex.destination_slot < s_state.rewind_slot_metadata.size())
+    {
+      RewindSlotMetadata& md = s_state.rewind_slot_metadata[tex.destination_slot];
+      md.screenshot_width = 0;
+      md.screenshot_height = 0;
+    }
+
+    tex.texture.reset();
+    tex.destination_slot = INVALID_REWIND_SLOT;
+  }
+
+  if (g_gpu_device)
+    g_gpu_device->RecycleTexture(std::move(vs.render_texture));
+  else
+    vs.render_texture.reset();
+
+  vs.next_download_texture = 0;
+}
+
+void System::ClearRewindScreenshot(u32 slot)
+{
+  DebugAssert(VideoThread::IsOnThread());
+
+  for (RewindScreenshotDownloadTexture& tex : s_rewind_video_state.download_textures)
+  {
+    if (tex.destination_slot == slot)
+      tex.destination_slot = INVALID_REWIND_SLOT;
+  }
+
+  if (slot < s_state.rewind_slot_metadata.size())
+  {
+    RewindSlotMetadata& md = s_state.rewind_slot_metadata[slot];
+    md.screenshot_width = 0;
+    md.screenshot_height = 0;
+  }
+}
+
+void System::SaveRewindScreenshot(u32 slot)
+{
+  DebugAssert(VideoThread::IsOnThread());
+
+  if (slot >= s_state.rewind_slot_metadata.size()) [[unlikely]]
+    return;
+
+  // Leave empty if there is no display texture. Also drops any pending screenshot from a previous use of this slot.
+  RewindVideoThreadState& vs = s_rewind_video_state;
+  ClearRewindScreenshot(slot);
+  if (!vs.render_texture || !VideoPresenter::HasDisplayTexture())
+    return;
+
+  RewindScreenshotDownloadTexture& tex = vs.download_textures[vs.next_download_texture];
+  if (!tex.texture) [[unlikely]]
+    return;
+
+  const GSVector2i target_size(REWIND_SCREENSHOT_WIDTH, REWIND_SCREENSHOT_HEIGHT);
+  GSVector4i source_rect, display_rect, draw_rect;
+  VideoPresenter::CalculateDrawRect(target_size, true, VideoPresenter::IsUsingIntegerScaling(),
+                                    !g_gpu_settings.gpu_show_vram, true, &source_rect, &display_rect, &draw_rect);
+
+  // Crop the borders off when copying. Don't render at the cropped size, it would be fitted a second time, and rounding
+  // can leave a black line at the edge.
+  const GSVector2i screenshot_size = display_rect.rsize();
+  if (screenshot_size.x <= 0 || screenshot_size.y <= 0 ||
+      screenshot_size.x > static_cast<s32>(REWIND_SCREENSHOT_WIDTH) ||
+      screenshot_size.y > static_cast<s32>(REWIND_SCREENSHOT_HEIGHT))
+  {
+    return;
+  }
+
+  DEBUG_LOG("Rendering {}x{} rewind screenshot for slot {}", screenshot_size.x, screenshot_size.y, slot);
+  if (VideoPresenter::RenderDisplay(vs.render_texture.get(), target_size, target_size, WindowInfoPrerotation::Identity,
+                                    false, true) != GPUPresentResult::OK)
+  {
+    ERROR_LOG("Failed to render rewind screenshot");
+    return;
+  }
+
+  // The readback is deferred until the download texture is needed again, or the screenshots are requested.
+  vs.next_download_texture = static_cast<u8>((vs.next_download_texture + 1) % vs.download_textures.size());
+  if (tex.destination_slot != INVALID_REWIND_SLOT)
+    FlushRewindScreenshot(tex);
+
+  RewindSlotMetadata& md = s_state.rewind_slot_metadata[slot];
+  md.screenshot_width = static_cast<u16>(screenshot_size.x);
+  md.screenshot_height = static_cast<u16>(screenshot_size.y);
+  const GSVector4i copy_rect =
+    g_gpu_device->UsesLowerLeftOrigin() ? GPUDevice::FlipToLowerLeft(display_rect, target_size.y) : display_rect;
+  tex.texture->CopyFromTexture(0, 0, vs.render_texture.get(), copy_rect.x, copy_rect.y, screenshot_size.x,
+                               screenshot_size.y, 0, 0);
+  tex.destination_slot = slot;
+}
+
+void System::FlushRewindScreenshot(RewindScreenshotDownloadTexture& tex)
+{
+  const u32 slot = std::exchange(tex.destination_slot, INVALID_REWIND_SLOT);
+  if (slot >= s_state.rewind_slot_metadata.size()) [[unlikely]]
+    return;
+
+  RewindSlotMetadata& md = s_state.rewind_slot_metadata[slot];
+  DEBUG_LOG("Flushing rewind screenshot for slot {} ({}x{})", slot, md.screenshot_width, md.screenshot_height);
+
+  if (tex.texture->NeedsFlush())
+    tex.texture->Flush();
+
+  if (!tex.texture->Map(0, 0, md.screenshot_width, md.screenshot_height) ||
+      !Image::ConvertToRGBA8(md.screenshot_data.data(), md.screenshot_width * sizeof(u32), tex.texture->GetMapPointer(),
+                             tex.texture->GetMapPitch(), md.screenshot_width, md.screenshot_height,
+                             GPUTexture::GetImageFormatForTextureFormat(tex.texture->GetFormat())))
+  {
+    ERROR_LOG("Failed to read pixels from rewind screenshot download texture");
+    md.screenshot_width = 0;
+    md.screenshot_height = 0;
+    return;
+  }
+
+  if (g_gpu_device->UsesLowerLeftOrigin())
+  {
+    Image::FlipY(md.screenshot_data.data(), md.screenshot_width * sizeof(u32), md.screenshot_width,
+                 md.screenshot_height, ImageFormat::RGBA8);
+  }
+}
+
+void System::FlushRewindScreenshots()
+{
+  DebugAssert(VideoThread::IsOnThread());
+
+  for (RewindScreenshotDownloadTexture& tex : s_rewind_video_state.download_textures)
+  {
+    if (tex.destination_slot != INVALID_REWIND_SLOT)
+      FlushRewindScreenshot(tex);
+  }
 }
 
 bool System::IsRunaheadActive()
@@ -5958,16 +6349,16 @@ bool System::DoRunahead()
 
     // we need to replay and catch up - load the state,
     s_state.runahead_replay_pending = false;
-    if (s_state.memory_save_state_count == 0)
+    if (s_state.runahead_save_state_count == 0)
       return false;
 
-    LoadMemoryState(GetFirstMemoryState(), false);
+    LoadMemoryState(GetFirstRunaheadSaveState(), true, false);
 
     // figure out how many frames we need to run to catch up
-    s_state.runahead_replay_frames = s_state.memory_save_state_count;
+    s_state.runahead_replay_frames = s_state.runahead_save_state_count;
 
     // and throw away all the states, forcing us to catch up below
-    ClearMemorySaveStates(false, false);
+    ClearRunaheadSaveStates();
 
     // run the frames with no audio
     SPU::SetAudioOutputMuted(true);
@@ -5991,7 +6382,10 @@ bool System::DoRunahead()
   if (s_state.runahead_replay_frames > 0)
   {
     // keep running ahead
-    SaveMemoryState(AllocateMemoryState());
+    SaveMemoryState(AllocateRunaheadSaveState(), true);
+    if (s_state.rewind_save_interval > 0)
+      ResaveRewindStateForCurrentFrame();
+
     return true;
   }
 
@@ -6012,7 +6406,7 @@ bool System::DoRunahead()
 
 void System::SetRunaheadReplayFlag(bool is_analog_input)
 {
-  if (s_state.runahead_frames == 0 || s_state.memory_save_state_count == 0)
+  if (s_state.runahead_frames == 0 || s_state.runahead_save_state_count == 0)
     return;
 
   if (is_analog_input && !g_settings.runahead_for_analog_input)
@@ -6945,8 +7339,7 @@ void System::UpdateAutomaticResolutionScale()
 
   g_settings.gpu_resolution_scale = Truncate8(new_scale);
   VideoThread::UpdateSettings(true, false, false);
-  FreeMemoryStateStorage(false, true, false);
-  ClearMemorySaveStates(true, false);
+  ReallocateRunaheadTextures(false);
 
   if (IsPaused())
   {

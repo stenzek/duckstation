@@ -195,6 +195,16 @@ const GSVector4i& VideoPresenter::GetDisplayTextureRect()
   return s_locals.display_texture_rect;
 }
 
+GPUTextureFormat VideoPresenter::GetPresentFormat()
+{
+  return s_locals.present_format;
+}
+
+bool VideoPresenter::IsUsingIntegerScaling()
+{
+  return g_gpu_settings.IsUsingIntegerDisplayScaling(s_locals.display_texture_24bit);
+}
+
 bool VideoPresenter::HasDisplayTexture()
 {
   return s_locals.display_texture;
@@ -640,7 +650,7 @@ GPUPresentResult VideoPresenter::RenderDisplay(GPUTexture* target, const GSVecto
 
   GPUSwapChain* const swap_chain = g_gpu_device->GetMainSwapChain();
   const bool is_vram_view = g_gpu_settings.gpu_show_vram;
-  const bool integer_scale = g_gpu_settings.IsUsingIntegerDisplayScaling(s_locals.display_texture_24bit);
+  const bool integer_scale = IsUsingIntegerScaling();
   const bool have_overlay = (postfx && !is_vram_view && HasBorderOverlay());
   const bool have_prerotation = (prerotation != WindowInfoPrerotation::Identity);
   GL_INS(have_overlay ? "Overlay is ENABLED" : "Overlay is disabled");

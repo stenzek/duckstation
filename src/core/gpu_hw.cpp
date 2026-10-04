@@ -435,43 +435,25 @@ void GPU_HW::LoadState(const GPUBackendLoadStateCommand* cmd)
 
 bool GPU_HW::AllocateMemorySaveState(System::MemorySaveState& mss, Error* error)
 {
-  if (!g_gpu_settings.gpu_use_software_renderer_for_memory_states)
+  mss.vram_texture = g_gpu_device->FetchTexture(
+    m_vram_texture->GetWidth(), m_vram_texture->GetHeight(), 1, 1, m_vram_texture->GetSamples(),
+    m_vram_texture->IsMultisampled() ? GPUTexture::Type::RenderTarget : GPUTexture::Type::Texture,
+    GPUTextureFormat::RGBA8, GPUTexture::Flags::None, nullptr, 0, error);
+  if (!mss.vram_texture) [[unlikely]]
   {
-    mss.vram_texture = g_gpu_device->FetchTexture(
-      m_vram_texture->GetWidth(), m_vram_texture->GetHeight(), 1, 1, m_vram_texture->GetSamples(),
-      m_vram_texture->IsMultisampled() ? GPUTexture::Type::RenderTarget : GPUTexture::Type::Texture,
-      GPUTextureFormat::RGBA8, GPUTexture::Flags::None, nullptr, 0, error);
-    if (!mss.vram_texture) [[unlikely]]
-    {
-      Error::AddPrefix(error, "Failed to allocate VRAM texture for memory save state: ");
-      return false;
-    }
-
-    GL_OBJECT_NAME(mss.vram_texture, "Memory save state VRAM copy");
-  }
-  else
-  {
-    mss.vram_texture.reset();
+    Error::AddPrefix(error, "Failed to allocate VRAM texture for memory save state: ");
+    return false;
   }
 
-  static constexpr u32 MAX_TC_SIZE = 1024 * 1024;
-
-  u32 buffer_size = 0;
-  if (m_draw_with_software_renderer || m_use_texture_cache)
-    buffer_size += GetVRAMSizeInBytes();
-  if (m_draw_with_software_renderer)
-    buffer_size += sizeof(g_gpu_clut);
-  if (m_use_texture_cache)
-    buffer_size += MAX_TC_SIZE;
-
-  if (buffer_size > 0)
-    mss.gpu_state_data.resize(buffer_size);
-
+  GL_OBJECT_NAME(mss.vram_texture, "Memory save state VRAM copy");
   return true;
 }
 
 void GPU_HW::DoMemoryState(StateWrapper& sw, System::MemorySaveState& mss)
 {
+  // States without a VRAM texture are restored from the software renderer's copy of VRAM.
+  DebugAssert(mss.vram_texture || m_draw_with_software_renderer);
+
   if (sw.IsReading())
   {
     if (m_batch_vertex_ptr)

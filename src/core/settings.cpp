@@ -472,8 +472,9 @@ void Settings::Serialize(SettingsAccessor& intf)
   BOOL_SETTING(disable_all_enhancements, INTERFACE_SECTION_NAME, "DisableAllEnhancements", false, SettingFlags::NoCopy);
   BOOL_SETTING(enable_discord_presence, INTERFACE_SECTION_NAME, "EnableDiscordPresence", false, SettingFlags::NoCopy);
   BOOL_SETTING(rewind_enable, INTERFACE_SECTION_NAME, "RewindEnable", false);
-  FLOAT_SETTING(rewind_save_frequency, INTERFACE_SECTION_NAME, "RewindFrequency", 10.0f);
-  INT_SETTING(rewind_save_slots, INTERFACE_SECTION_NAME, "RewindSaveSlots", 10);
+  FLOAT_SETTING(rewind_save_frequency, INTERFACE_SECTION_NAME, "RewindFrequency", DEFAULT_REWIND_SAVE_FREQUENCY);
+  INT_SETTING(rewind_buffer_size_mb, INTERFACE_SECTION_NAME, "RewindBufferSizeMB", DEFAULT_REWIND_BUFFER_SIZE_MB, 1,
+              65535);
   INT_SETTING(runahead_frames, INTERFACE_SECTION_NAME, "RunaheadFrameCount", 0);
   BOOL_SETTING(runahead_for_analog_input, INTERFACE_SECTION_NAME, "RunaheadForAnalogInput", false);
 
@@ -542,8 +543,6 @@ void Settings::Serialize(SettingsAccessor& intf)
   BOOL_SETTING(gpu_use_thread, GPU_SECTION_NAME, "UseThread", true);
   INT_SETTING(gpu_max_queued_frames, GPU_SECTION_NAME, "MaxQueuedFrames", DEFAULT_GPU_MAX_QUEUED_FRAMES);
   BOOL_SETTING(gpu_use_software_renderer_for_readbacks, GPU_SECTION_NAME, "UseSoftwareRendererForReadbacks", false);
-  BOOL_SETTING(gpu_use_software_renderer_for_memory_states, GPU_SECTION_NAME, "UseSoftwareRendererForMemoryStates",
-               false);
   BOOL_SETTING(gpu_scaled_interlacing, GPU_SECTION_NAME, "ScaledInterlacing", true);
   BOOL_SETTING(gpu_force_round_texcoords, GPU_SECTION_NAME, "ForceRoundTextureCoordinates", false);
   BOOL_SETTING(gpu_disable_upscaled_direct_textures, GPU_SECTION_NAME, "DisableUpscaledDirectTextures", false);
@@ -1198,18 +1197,6 @@ void Settings::FixIncompatibleSettings(const SettingsInterface& si, bool display
   if (cpu_execution_mode != CPUExecutionMode::Recompiler)
     cpu_fastmem_mode = CPUFastmemMode::Disabled;
 
-  if (IsRunaheadEnabled() && rewind_enable)
-  {
-    if (display_osd_messages)
-    {
-      Host::AddIconOSDMessage(OSDMessageType::Warning, "RewindDisabled", ICON_EMOJI_WARNING,
-                              TRANSLATE_STR("System", "Rewind has been disabled."),
-                              TRANSLATE_STR("System", "Rewind and runahead cannot be used at the same time."));
-    }
-
-    rewind_enable = false;
-  }
-
   if (IsRunaheadEnabled())
   {
     // Block linking is good for performance, but hurts when regularly loading (i.e. runahead), since everything has to
@@ -1221,8 +1208,8 @@ void Settings::FixIncompatibleSettings(const SettingsInterface& si, bool display
     }
   }
 
-  // Don't waste time running the software renderer for CPU-only rewind when rewind isn't enabled.
-  gpu_use_software_renderer_for_memory_states &= rewind_enable;
+  // Rewind states are always stored in RAM, which requires the software renderer to maintain a copy of VRAM.
+  gpu_use_software_renderer_for_memory_states = rewind_enable;
 }
 
 bool Settings::AreGPUDeviceSettingsChanged(const Settings& old_settings) const

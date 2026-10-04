@@ -121,6 +121,24 @@ static void OpenResumeStateSelector();
 static void DrawResumeStateSelector();
 
 //////////////////////////////////////////////////////////////////////////
+// Rewinding
+//////////////////////////////////////////////////////////////////////////
+
+static constexpr u32 MAX_REWIND_SCREENSHOTS = 8;
+
+struct RewindScreenshotCacheEntry
+{
+  std::unique_ptr<GPUTexture> texture;
+  u32 slot = std::numeric_limits<u32>::max();
+  std::string time_summary;
+};
+
+static void ClearRewindScreenshotCache();
+static void SetRewindScreenshotTexture(RewindScreenshotCacheEntry& entry, u32 rewind_slot,
+                                       const System::RewindSlotMetadata& metadata, bool short_time);
+static void DrawRewindWindow();
+
+//////////////////////////////////////////////////////////////////////////
 // Constants
 //////////////////////////////////////////////////////////////////////////
 
@@ -158,6 +176,13 @@ struct Locals
   // Save State List
   std::vector<SaveStateListEntry> save_state_selector_slots;
   bool save_state_selector_loading = true;
+
+  // Rewind
+  u8 rewind_screenshot_count = 0;
+  u32 rewind_selected_slot = 0;
+  float rewind_wheel_accum = 0.0f;
+  std::array<RewindScreenshotCacheEntry, MAX_REWIND_SCREENSHOTS> rewind_screenshot_cache;
+  RewindScreenshotCacheEntry selected_rewind_screenshot_cache;
 };
 
 } // namespace
@@ -246,6 +271,7 @@ void FullscreenUI::OnSystemStarting()
 
     BeginTransition(LONG_TRANSITION_TIME, []() {
       ClearSaveStateEntryList();
+      ClearRewindScreenshotCache();
       s_locals.current_main_window = MainWindowType::None;
       s_locals.toggled_main_window = MainWindowType::None;
       QueueResetFocus(FocusResetType::ViewChanged);
@@ -404,6 +430,10 @@ void FullscreenUI::PauseAndToggleMenuFromCoreThread(MainWindowType expected_main
           s_locals.has_pending_window_switch = false;
           UpdateRunIdleState();
           FixStateIfPaused();
+
+          // States will have been added or replaced since the window was hidden.
+          if (s_locals.current_main_window == MainWindowType::Rewind)
+            SwitchToRewind();
 
           if (restored_callback)
             restored_callback();
@@ -568,7 +598,7 @@ void FullscreenUI::ReturnToPreviousWindow(TransitionEffect effect)
   {
     // if we're coming from a pause menu, we need to release the pause
     if (s_locals.current_main_window >= MainWindowType::Settings &&
-        s_locals.current_main_window <= MainWindowType::Leaderboards)
+        s_locals.current_main_window <= MainWindowType::Rewind)
     {
       ClosePauseMenu(effect);
     }
@@ -664,6 +694,7 @@ void FullscreenUI::DestroyGPUResources()
 {
   // has textures...
   ClearSaveStateEntryList();
+  ClearRewindScreenshotCache();
 
   s_locals.app_background_texture.reset();
   s_locals.app_background_shader.reset();
@@ -709,6 +740,9 @@ void FullscreenUI::Render()
       break;
     case MainWindowType::Leaderboards:
       DrawLeaderboardsWindow();
+      break;
+    case MainWindowType::Rewind:
+      DrawRewindWindow();
       break;
     default:
       break;
@@ -1841,7 +1875,7 @@ void FullscreenUI::DrawPauseMenu()
                               ImGuiWindowFlags_NoScrollWithMouse))
   {
     static constexpr u32 submenu_item_count[] = {
-      11, // None
+      12, // None
       4,  // Exit
       3,  // Achievements
     };
@@ -1876,6 +1910,12 @@ void FullscreenUI::DrawPauseMenu()
 
         if (MenuButtonWithoutSummary(FSUI_ICONVSTR(ICON_PF_DISKETTE, "Save State"), has_game))
           OpenSaveStateSelector(VideoThread::GetGameSerial(), VideoThread::GetGamePath(), false);
+
+        if (MenuButtonWithoutSummary(FSUI_ICONVSTR(ICON_FA_BACKWARD, "Rewind"),
+                                     has_game && System::GetAvailableRewindSlots() > 0))
+        {
+          BeginTransition(TransitionEffect::ZoomIn, DEFAULT_TRANSITION_TIME, &SwitchToRewind);
+        }
 
         if (MenuButtonWithoutSummary(FSUI_ICONVSTR(ICON_PF_GAMEPAD_ALT, "Toggle Analog")))
         {
@@ -2526,6 +2566,399 @@ void FullscreenUI::DrawResumeStateSelector()
   EndHorizontalMenuButtons();
 
   SetStandardSelectionFooterText(false);
+}
+
+//////////////////////////////////////////////////////////////////////////
+// Rewinding
+//////////////////////////////////////////////////////////////////////////
+
+std::string FullscreenUI::GetRewindTimeString(float seconds_behind, bool short_time)
+{
+  if (seconds_behind < 0.05f) // would be displayed as 0.0
+    return FSUI_STR("Now");
+
+  if (seconds_behind < 60.0f)
+    return fmt::format(short_time ? FSUI_FSTR("-{:.1f}s") : FSUI_FSTR("{:.1f} seconds ago"), seconds_behind);
+
+  const u32 total_seconds = static_cast<u32>(seconds_behind);
+  return fmt::format(short_time ? FSUI_FSTR("-{0}m {1}s") : FSUI_FSTR("{0}m {1}s ago"), total_seconds / 60,
+                     total_seconds % 60);
+}
+
+void FullscreenUI::SetRewindScreenshotTexture(RewindScreenshotCacheEntry& entry, u32 rewind_slot,
+                                              const System::RewindSlotMetadata& metadata, bool short_time)
+{
+  if (entry.slot == rewind_slot)
+    return;
+
+  entry.slot = rewind_slot;
+
+  // Use gameplay time instead of wall-clock time, so that time spent paused doesn't count.
+  const float seconds_behind =
+    static_cast<float>(System::GetFrameNumber() - metadata.frame_number) / System::GetVideoFrameRate();
+  entry.time_summary = GetRewindTimeString(seconds_behind, short_time);
+
+  if (metadata.screenshot_width == 0 || metadata.screenshot_height == 0)
+  {
+    g_gpu_device->RecycleTexture(std::move(entry.texture));
+    return;
+  }
+
+  if (!g_gpu_device->ResizeTexture(&entry.texture, metadata.screenshot_width, metadata.screenshot_height,
+                                   GPUTexture::Type::Texture, GPUTextureFormat::RGBA8, GPUTexture::Flags::None, false))
+  {
+    g_gpu_device->RecycleTexture(std::move(entry.texture));
+    return;
+  }
+
+  if (!entry.texture->Update(0, 0, metadata.screenshot_width, metadata.screenshot_height,
+                             metadata.screenshot_data.data(), metadata.screenshot_width * sizeof(u32)))
+  {
+    ERROR_LOG("Failed to upload rewind screenshot");
+    g_gpu_device->RecycleTexture(std::move(entry.texture));
+  }
+}
+
+void FullscreenUI::ClearRewindScreenshotCache()
+{
+  static constexpr auto clear_slot = [](RewindScreenshotCacheEntry& entry) {
+    entry.slot = std::numeric_limits<u32>::max();
+    entry.time_summary = {};
+    if (entry.texture)
+      QueueTextureRecycle(std::move(entry.texture));
+  };
+
+  for (RewindScreenshotCacheEntry& cache : s_locals.rewind_screenshot_cache)
+    clear_slot(cache);
+
+  clear_slot(s_locals.selected_rewind_screenshot_cache);
+  s_locals.rewind_screenshot_count = 0;
+}
+
+void FullscreenUI::ToggleRewindWindow()
+{
+  if (!System::IsValid() || System::GetRewindSlotCount() == 0)
+    return;
+
+  PauseAndToggleMenuFromCoreThread(MainWindowType::Rewind, &FullscreenUI::SwitchToRewind);
+}
+
+void FullscreenUI::SwitchToRewind()
+{
+  const u32 available_slots = VideoThread::HasGPUBackend() ? System::GetAvailableRewindSlots() : 0;
+  if (available_slots == 0) [[unlikely]]
+  {
+    ShowToast(OSDMessageType::Info, {}, FSUI_STR("No rewind states are available yet."));
+    ClosePauseMenuImmediately();
+    return;
+  }
+
+  // get all screenshots
+  System::FlushRewindScreenshots();
+
+  // Spread the thumbnails evenly over the available slots, so that they line up with the timeline. The leftmost
+  // thumbnail is always the earliest state, and the rightmost is the most recent.
+  ClearRewindScreenshotCache();
+  const u32 num_thumbnails = std::min(available_slots, MAX_REWIND_SCREENSHOTS);
+  s_locals.rewind_screenshot_count = static_cast<u8>(num_thumbnails);
+  for (u32 i = 0; i < num_thumbnails; i++)
+  {
+    const u32 slot =
+      (num_thumbnails > 1) ? static_cast<u32>((static_cast<u64>(i) * (available_slots - 1)) / (num_thumbnails - 1)) : 0;
+    SetRewindScreenshotTexture(s_locals.rewind_screenshot_cache[i], slot, System::GetRewindSlotMetadata(slot), true);
+  }
+
+  // start at the most recent slot
+  s_locals.rewind_selected_slot = available_slots - 1;
+  s_locals.rewind_wheel_accum = 0.0f;
+  SetRewindScreenshotTexture(s_locals.selected_rewind_screenshot_cache, s_locals.rewind_selected_slot,
+                             System::GetRewindSlotMetadata(s_locals.rewind_selected_slot), false);
+  SwitchToMainWindow(MainWindowType::Rewind);
+}
+
+void FullscreenUI::DrawRewindWindow()
+{
+  static constexpr float MIN_IMAGE_ASPECT_RATIO = 4.0f / 3.0f;
+
+  // shouldn't happen...
+  const u32 available_slots = VideoThread::HasGPUBackend() ? System::GetAvailableRewindSlots() : 0;
+  if (available_slots == 0) [[unlikely]]
+  {
+    ClearRewindScreenshotCache();
+    ClosePauseMenuImmediately();
+    return;
+  }
+
+  // slots can be invalidated underneath us, e.g. settings change
+  s_locals.rewind_selected_slot = std::min(s_locals.rewind_selected_slot, available_slots - 1);
+
+  if (!AreAnyDialogsOpen())
+  {
+    // single step with the dpad/shoulder buttons/arrow keys, larger steps with the triggers/page up/down
+    const u32 large_step = std::max(available_slots / 10, 1u);
+    const u32 prev_selected_slot = s_locals.rewind_selected_slot;
+    if (ImGui::IsKeyPressed(ImGuiKey_GamepadDpadLeft, true) ||
+        ImGui::IsKeyPressed(ImGuiKey_NavGamepadTweakSlow, true) || ImGui::IsKeyPressed(ImGuiKey_LeftArrow, true))
+    {
+      s_locals.rewind_selected_slot -= std::min(s_locals.rewind_selected_slot, 1u);
+    }
+    else if (ImGui::IsKeyPressed(ImGuiKey_GamepadDpadRight, true) ||
+             ImGui::IsKeyPressed(ImGuiKey_NavGamepadTweakFast, true) || ImGui::IsKeyPressed(ImGuiKey_RightArrow, true))
+    {
+      s_locals.rewind_selected_slot = std::min(s_locals.rewind_selected_slot + 1, available_slots - 1);
+    }
+    else if (ImGui::IsKeyPressed(ImGuiKey_GamepadL2, true) || ImGui::IsKeyPressed(ImGuiKey_PageUp, true))
+    {
+      s_locals.rewind_selected_slot -= std::min(s_locals.rewind_selected_slot, large_step);
+    }
+    else if (ImGui::IsKeyPressed(ImGuiKey_GamepadR2, true) || ImGui::IsKeyPressed(ImGuiKey_PageDown, true))
+    {
+      s_locals.rewind_selected_slot = std::min(s_locals.rewind_selected_slot + large_step, available_slots - 1);
+    }
+
+    if (s_locals.rewind_selected_slot != prev_selected_slot)
+      EnqueueSoundEffect(SFX_NAV_MOVE);
+  }
+
+  const ImGuiIO& io = ImGui::GetIO();
+  const ImVec2 heading_size = ImVec2(io.DisplaySize.x, LayoutScale(LAYOUT_PAGE_HEADER_HEIGHT));
+  bool close = false;
+  bool load_selected_slot = false;
+
+  if (BeginPageHeader("rewind_header", GetPageBackgroundColor(), true))
+  {
+    close = PageHeaderBackButton();
+    PageHeaderTitle(FSUI_VSTR("Rewind"));
+  }
+  EndPageHeader();
+
+  if (BeginFullscreenWindow(
+        ImVec2(0.0f, heading_size.y),
+        ImVec2(io.DisplaySize.x, io.DisplaySize.y - heading_size.y - LayoutScale(LAYOUT_FOOTER_HEIGHT)),
+        "##rewind_selector", GetPageBackgroundColor(), 0.0f, ImVec2(20.0f, 16.0f), 0, true))
+  {
+    const ImVec2 content_min = ImGui::GetCursorScreenPos();
+    const ImVec2 content_size = ImGui::GetContentRegionAvail();
+    const float rounding = LayoutScale(LAYOUT_MENU_ITEM_BORDER_ROUNDING);
+    ImDrawList* const dl = ImGui::GetWindowDrawList();
+
+    // same direction as the game list carousel, scrolling up goes further back
+    if (ImGui::IsWindowHovered() && !AreAnyDialogsOpen())
+    {
+      s_locals.rewind_wheel_accum -= io.MouseWheel + io.MouseWheelH;
+      const float steps = std::trunc(s_locals.rewind_wheel_accum);
+      s_locals.rewind_wheel_accum -= steps;
+      s_locals.rewind_selected_slot =
+        static_cast<u32>(std::clamp(static_cast<s32>(s_locals.rewind_selected_slot) + static_cast<s32>(steps), 0,
+                                    static_cast<s32>(available_slots - 1)));
+    }
+
+    // shape everything to the most recent screenshot, so that widescreen isn't letterboxed. don't use the selected one,
+    // otherwise the layout would shift while scrubbing if the aspect ratio has changed
+    const System::RewindSlotMetadata& latest_metadata = System::GetRewindSlotMetadata(available_slots - 1);
+    const float image_aspect_ratio = (latest_metadata.screenshot_width > 0 && latest_metadata.screenshot_height > 0) ?
+                                       std::max(static_cast<float>(latest_metadata.screenshot_width) /
+                                                  static_cast<float>(latest_metadata.screenshot_height),
+                                                MIN_IMAGE_ASPECT_RATIO) :
+                                       MIN_IMAGE_ASPECT_RATIO;
+
+    // thumbnails fill the width along the bottom, with the timeline above, and the current item gets what's left
+    const float thumbnail_width =
+      std::min(LayoutScale(180.0f), ImFloor((content_size.x - LayoutScale(4.0f) * (MAX_REWIND_SCREENSHOTS - 1)) /
+                                            static_cast<float>(MAX_REWIND_SCREENSHOTS)));
+    const float thumbnail_height = ImCeil(thumbnail_width / image_aspect_ratio);
+    const float thumbnail_y = ImFloor(content_min.y + content_size.y - thumbnail_height);
+    const float timeline_height = LayoutScale(28.0f);
+    const float timeline_y = thumbnail_y - LayoutScale(10.0f) - timeline_height;
+    const float main_height = timeline_y - LayoutScale(12.0f) - content_min.y;
+
+    // current item
+    {
+      const bool reset_focus = ResetFocusHere();
+
+      // centered card, with the image filling the top, and the time and button in a row below
+      const ImVec2 row_padding = LayoutScale(16.0f, 12.0f);
+      const float button_height = LayoutScale(36.0f);
+      const float row_height = button_height + row_padding.y * 2.0f;
+      const float image_width = std::min(ImFloor((main_height - row_height) * image_aspect_ratio), content_size.x);
+      const float image_height = ImCeil(image_width / image_aspect_ratio);
+      const ImRect image_box =
+        ImRectFromExtent(ImVec2(content_min.x + ImFloor((content_size.x - image_width) * 0.5f),
+                                content_min.y + ImFloor((main_height - image_height - row_height) * 0.5f)),
+                         image_width, image_height);
+      dl->AddRectFilled(image_box.Min, ImVec2(image_box.Max.x, image_box.Max.y + row_height),
+                        ImGui::GetColorU32(ModAlpha(UIStyle.SurfaceColor, 0.75f)), rounding);
+
+      RewindScreenshotCacheEntry& cache = s_locals.selected_rewind_screenshot_cache;
+      SetRewindScreenshotTexture(cache, s_locals.rewind_selected_slot,
+                                 System::GetRewindSlotMetadata(s_locals.rewind_selected_slot), false);
+      if (cache.texture)
+      {
+        const ImRect screenshot_rect = CenterImage(image_box, cache.texture.get());
+        dl->AddImageRounded(cache.texture.get(), screenshot_rect.Min, screenshot_rect.Max, ImVec2(0.0f, 0.0f),
+                            ImVec2(1.0f, 1.0f), IM_COL32_WHITE, rounding, ImDrawFlags_RoundTop);
+      }
+
+      const TextStyle time_style = UIStyle.HeadingText.WithSize(UIStyle.MediumLargeFontSize);
+      const SmallString button_text(FSUI_ICONVSTR(ICON_FA_BACKWARD, "Rewind Here"));
+      const float button_text_width = UIStyle.Font
+                                        ->CalcTextSizeA(UIStyle.MediumFontSize, UIStyle.BoldFontWeight, FLT_MAX, 0.0f,
+                                                        button_text.c_str(), button_text.end_ptr())
+                                        .x;
+      const ImVec2 button_size(ImCeil(button_text_width) + LayoutScale(20.0f) * 2.0f, button_height);
+      const ImVec2 button_pos(image_box.Max.x - row_padding.x - button_size.x, image_box.Max.y + row_padding.y);
+
+      const float time_y = button_pos.y + ImFloor((button_height - time_style.font_size) * 0.5f);
+      RenderShadowedTextEllipsis(dl, ImVec2(image_box.Min.x + row_padding.x, time_y),
+                                 ImVec2(button_pos.x - LayoutScale(10.0f), time_y + time_style.font_size), time_style,
+                                 cache.time_summary);
+
+      ImGui::SetCursorScreenPos(button_pos);
+      ImGui::PushFont(UIStyle.Font, UIStyle.MediumFontSize, UIStyle.BoldFontWeight);
+      ImGui::PushStyleVar(ImGuiStyleVar_FrameRounding, button_size.y * 0.5f);
+      ImGui::PushStyleColor(ImGuiCol_Text, UIStyle.AccentTextColor);
+      ImGui::PushStyleColor(ImGuiCol_Button, UIStyle.AccentColor);
+      ImGui::PushStyleColor(ImGuiCol_ButtonHovered, DarkerColor(UIStyle.AccentColor, 1.1f));
+      ImGui::PushStyleColor(ImGuiCol_ButtonActive, DarkerColor(UIStyle.AccentColor, 0.9f));
+      load_selected_slot = ImGui::Button(button_text.c_str(), button_size);
+      if (reset_focus)
+        ImGui::SetItemDefaultFocus();
+      ImGui::PopStyleColor(4);
+      ImGui::PopStyleVar();
+      ImGui::PopFont();
+    }
+
+    // timeline
+    {
+      const float handle_width = LayoutScale(LAYOUT_TIMELINE_HANDLE_WIDTH);
+
+      // the track runs between the centers of the first and last thumbnails, so that the handle sits above the
+      // thumbnail for the selected slot
+      const float bar_height = LayoutScale(24.0f);
+      const ImVec2 bar_pos = ImVec2(content_min.x + ImFloor((thumbnail_width - handle_width) * 0.5f),
+                                    timeline_y + ImFloor((timeline_height - bar_height) * 0.5f));
+      const float handle_range = content_size.x - thumbnail_width;
+
+      // the button is larger than the track, so that the user doesn't have to keep it in the track exactly
+      ImGui::SetCursorScreenPos(ImVec2(content_min.x, timeline_y));
+      ImGui::InvisibleButton("##rewind_timeline", ImVec2(content_size.x, timeline_height), ImGuiButtonFlags_NoNavFocus);
+
+      // keep following the pointer while it is held, even if it drifts off the track
+      const bool held = ImGui::IsItemActive();
+      if (held)
+      {
+        // same as ImGui's sliders, stops drag scrolling from taking over
+        GImGui->ActiveIdUsingNavDirMask = (1 << ImGuiDir_Left) | (1 << ImGuiDir_Right);
+
+        const float fraction = std::clamp((io.MousePos.x - bar_pos.x - handle_width * 0.5f) / handle_range, 0.0f, 1.0f);
+        s_locals.rewind_selected_slot =
+          static_cast<u32>(std::round(fraction * static_cast<float>(available_slots - 1)));
+      }
+
+      const float selected_fraction =
+        (available_slots > 1) ?
+          (static_cast<float>(s_locals.rewind_selected_slot) / static_cast<float>(available_slots - 1)) :
+          1.0f;
+      DrawTimelineBar(dl, bar_pos, ImVec2(handle_range + handle_width, bar_height), LayoutScale(8.0f),
+                      selected_fraction,
+                      ImGui::GetColorU32((held || ImGui::IsItemHovered()) ? DarkerColor(UIStyle.AccentColor, 1.1f) :
+                                                                            UIStyle.AccentColor),
+                      ImGui::GetColorU32(ModAlpha(UIStyle.MutedTextColor, 0.25f)));
+    }
+
+    // thumbnails
+    {
+      const float thumbnail_rounding = LayoutScale(6.0f);
+      const float label_padding = LayoutScale(5.0f);
+      const float gradient_height = ImFloor(UIStyle.MediumFontSize + label_padding + LayoutScale(16.0f));
+      const ImVec2 thumbnail_size(thumbnail_width, thumbnail_height);
+      for (u32 i = 0; i < s_locals.rewind_screenshot_count; i++)
+      {
+        const RewindScreenshotCacheEntry& cache = s_locals.rewind_screenshot_cache[i];
+        const float thumbnail_fraction =
+          (s_locals.rewind_screenshot_count > 1) ?
+            (static_cast<float>(i) / static_cast<float>(s_locals.rewind_screenshot_count - 1)) :
+            1.0f;
+        const ImVec2 thumbnail_pos(content_min.x + ImFloor(thumbnail_fraction * (content_size.x - thumbnail_width)),
+                                   thumbnail_y);
+
+        ImGui::SetCursorScreenPos(thumbnail_pos);
+        ImGui::PushID(static_cast<int>(i));
+        const bool clicked = ImGui::InvisibleButton("##rewind_thumbnail", thumbnail_size, ImGuiButtonFlags_NoNavFocus);
+        ImGui::PopID();
+        if (clicked && cache.slot < available_slots)
+          s_locals.rewind_selected_slot = cache.slot;
+
+        const ImRect thumbnail_rect = ImRectFromExtent(thumbnail_pos, thumbnail_size);
+        const bool selected = (s_locals.rewind_selected_slot == cache.slot);
+        dl->AddRectFilled(thumbnail_rect.Min, thumbnail_rect.Max, ImGui::GetColorU32(UIStyle.SurfaceColor),
+                          thumbnail_rounding);
+
+        // dimmed unless selected
+        if (cache.texture)
+        {
+          const ImRect screenshot_rect = CenterImage(thumbnail_rect, cache.texture.get());
+          dl->AddImageRounded(cache.texture.get(), screenshot_rect.Min, screenshot_rect.Max, ImVec2(0.0f, 0.0f),
+                              ImVec2(1.0f, 1.0f), IM_COL32(255, 255, 255, selected ? 255 : 160), thumbnail_rounding);
+        }
+
+        // time goes over the image, the gradient keeps it readable. multi-color rects can't be rounded, so the bottom
+        // corners are drawn separately
+        const ImU32 gradient_color = ImGui::GetColorU32(IM_COL32(0, 0, 0, 200));
+        const float corner_y = thumbnail_rect.Max.y - ImCeil(thumbnail_rounding);
+        dl->AddRectFilledMultiColor(ImVec2(thumbnail_rect.Min.x, thumbnail_rect.Max.y - gradient_height),
+                                    ImVec2(thumbnail_rect.Max.x, corner_y), IM_COL32_BLACK_TRANS, IM_COL32_BLACK_TRANS,
+                                    gradient_color, gradient_color);
+        dl->AddRectFilled(ImVec2(thumbnail_rect.Min.x, corner_y), thumbnail_rect.Max, gradient_color,
+                          thumbnail_rounding, ImDrawFlags_RoundBottom);
+
+        // not a theme color, since it's always on top of the dark gradient
+        RenderShadowedTextClipped(
+          dl, ImVec2(thumbnail_rect.Min.x, thumbnail_rect.Max.y - label_padding - UIStyle.MediumFontSize),
+          thumbnail_rect.Max,
+          UIStyle.BodyText.WithWeight(selected ? UIStyle.BoldFontWeight : UIStyle.NormalFontWeight)
+            .WithColor(IM_COL32(255, 255, 255, selected ? 255 : 200)),
+          cache.time_summary, LAYOUT_CENTER_ALIGN_TEXT);
+
+        if (selected)
+        {
+          dl->AddRect(thumbnail_rect.Min, thumbnail_rect.Max, ImGui::GetColorU32(UIStyle.AccentColor),
+                      thumbnail_rounding, LayoutScale(3.0f));
+        }
+      }
+    }
+
+    SetWindowNavWrapping(false, true);
+  }
+  EndFullscreenWindow();
+
+  if (IsGamepadInputSource())
+  {
+    SetFullscreenFooterText(std::array{
+      std::make_pair(ICON_PF_XBOX_DPAD_LEFT_RIGHT, FSUI_VSTR("Change State")),
+      std::make_pair(ICON_PF_LEFT_TRIGGER_L2 ICON_PF_RIGHT_TRIGGER_R2, FSUI_VSTR("Fast Scroll")),
+      std::make_pair(ICON_PF_BUTTON_A, FSUI_VSTR("Rewind")), std::make_pair(ICON_PF_BUTTON_B, FSUI_VSTR("Back"))});
+  }
+  else
+  {
+    SetFullscreenFooterText(
+      std::array{std::make_pair(ICON_PF_ARROW_LEFT ICON_PF_ARROW_RIGHT, FSUI_VSTR("Change State")),
+                 std::make_pair(ICON_PF_PAGE_UP ICON_PF_PAGE_DOWN, FSUI_VSTR("Fast Scroll")),
+                 std::make_pair(ICON_PF_ENTER, FSUI_VSTR("Rewind")), std::make_pair(ICON_PF_ESC, FSUI_VSTR("Back"))});
+  }
+
+  if (load_selected_slot)
+  {
+    Host::RunOnCoreThread([slot = s_locals.rewind_selected_slot]() { System::LoadRewindSlot(slot); });
+
+    ClearRewindScreenshotCache();
+    ClosePauseMenu(TransitionEffect::Fade, LONG_TRANSITION_TIME);
+  }
+  else if (close || (!AreAnyDialogsOpen() && WantsToCloseMenu()))
+  {
+    ClearRewindScreenshotCache();
+    ReturnToPreviousWindow(TransitionEffect::ZoomOut);
+  }
 }
 
 //////////////////////////////////////////////////////////////////////////

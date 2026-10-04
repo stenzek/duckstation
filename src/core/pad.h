@@ -17,7 +17,7 @@ namespace Pad {
 void Initialize();
 void Shutdown();
 void Reset();
-bool DoState(StateWrapper& sw, bool is_memory_state);
+bool DoState(StateWrapper& sw, bool is_rollback);
 
 Controller* GetController(u32 slot);
 void SetController(u32 slot, std::unique_ptr<Controller> dev);

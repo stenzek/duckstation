@@ -64,12 +64,10 @@ EmulationSettingsWidget::EmulationSettingsWidget(SettingsWindow* dialog, QWidget
     &Settings::GetSettingOverrideModeDisplayName, SettingOverrideMode::Automatic, SettingOverrideMode::Count);
   SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.rewindEnable, Settings::INTERFACE_SECTION_NAME, "RewindEnable",
                                                false);
-  SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.useSoftwareRendererForMemoryStates, Settings::GPU_SECTION_NAME,
-                                               "UseSoftwareRendererForMemoryStates", false);
   SettingWidgetBinder::BindWidgetToFloatSetting(sif, m_ui.rewindSaveFrequency, Settings::INTERFACE_SECTION_NAME,
                                                 "RewindFrequency", 10.0f);
-  SettingWidgetBinder::BindWidgetToIntSetting(sif, m_ui.rewindSaveSlots, Settings::INTERFACE_SECTION_NAME,
-                                              "RewindSaveSlots", 10);
+  SettingWidgetBinder::BindWidgetToIntSetting(sif, m_ui.rewindBufferSize, Settings::INTERFACE_SECTION_NAME,
+                                              "RewindBufferSizeMB", Settings::DEFAULT_REWIND_BUFFER_SIZE_MB);
   SettingWidgetBinder::BindWidgetToIntSetting(sif, m_ui.runaheadFrames, Settings::INTERFACE_SECTION_NAME,
                                               "RunaheadFrameCount", 0);
   SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.runaheadForAnalogInput, Settings::INTERFACE_SECTION_NAME,
@@ -86,10 +84,8 @@ EmulationSettingsWidget::EmulationSettingsWidget(SettingsWindow* dialog, QWidget
   connect(m_ui.preFrameSleep, &QCheckBox::checkStateChanged, this, &EmulationSettingsWidget::onPreFrameSleepChanged);
 
   connect(m_ui.rewindEnable, &QCheckBox::checkStateChanged, this, &EmulationSettingsWidget::updateRewind);
-  connect(m_ui.useSoftwareRendererForMemoryStates, &QCheckBox::checkStateChanged, this,
-          &EmulationSettingsWidget::updateRewind);
   connect(m_ui.rewindSaveFrequency, &QDoubleSpinBox::valueChanged, this, &EmulationSettingsWidget::updateRewind);
-  connect(m_ui.rewindSaveSlots, &QSpinBox::valueChanged, this, &EmulationSettingsWidget::updateRewind);
+  connect(m_ui.rewindBufferSize, &QSpinBox::valueChanged, this, &EmulationSettingsWidget::updateRewind);
   connect(m_ui.runaheadFrames, &QComboBox::currentIndexChanged, this, &EmulationSettingsWidget::updateRewind);
 
   dialog->registerWidgetHelp(
@@ -134,24 +130,21 @@ EmulationSettingsWidget::EmulationSettingsWidget(SettingsWindow* dialog, QWidget
     tr("Skips the presentation/display of frames that are not unique. Can be combined with driver-level frame "
        "generation to increase perceptible frame rate. Can result in worse frame pacing, and is not compatible with "
        "syncing to host refresh."));
+  dialog->registerWidgetHelp(m_ui.rewindEnable, tr("Rewinding"), tr("Unchecked"),
+                             tr("Saves state periodically so you can rewind any mistakes while playing."));
   dialog->registerWidgetHelp(
     m_ui.mailboxPresentation, tr("Mailbox Presentation"), tr("Automatic"),
     tr("Controls whether Mailbox (triple-buffered) or FIFO (double-buffered) presentation is used when VSync is "
        "enabled. Automatic uses FIFO when syncing to the host refresh rate, and Mailbox otherwise. Enabling Mailbox "
        "can avoid frame rate drops on slower GPUs, while disabling it always uses FIFO."));
   dialog->registerWidgetHelp(
-    m_ui.rewindEnable, tr("Rewinding"), tr("Unchecked"),
-    tr("<b>Enable Rewinding:</b> Saves state periodically so you can rewind any mistakes while playing.<br> "
-       "<b>Rewind Save Frequency:</b> How often a rewind state will be created. Higher frequencies have greater system "
-       "requirements.<br> "
-       "<b>Rewind Buffer Size:</b> How many saves will be kept for rewinding. Higher values have greater memory "
-       "requirements."));
-  dialog->registerWidgetHelp(m_ui.useSoftwareRendererForMemoryStates, tr("Use Software Renderer (Low VRAM Mode)"),
-                             tr("Unchecked"),
-                             tr("Uses the software renderer when creating rewind states to prevent additional VRAM "
-                                "usage. Especially useful when upscaling, as this will significantly reduce the system "
-                                "requirements for rewinding."));
-
+    m_ui.rewindSaveFrequency, tr("Rewind Save Frequency"),
+    QStringLiteral("%1%2").arg(Settings::DEFAULT_REWIND_SAVE_FREQUENCY).arg(m_ui.rewindSaveFrequency->suffix()),
+    tr("How often a rewind state will be created. Higher frequencies have greater system requirements."));
+  dialog->registerWidgetHelp(
+    m_ui.rewindBufferSize, tr("Rewind Buffer Size"),
+    QStringLiteral("%1%2").arg(Settings::DEFAULT_REWIND_BUFFER_SIZE_MB).arg(m_ui.rewindBufferSize->suffix()),
+    tr("How much memory will be reserved for rewind states. Determines how far back you can rewind."));
   dialog->registerWidgetHelp(
     m_ui.runaheadFrames, tr("Runahead"), tr("Disabled"),
     tr(
@@ -164,13 +157,13 @@ EmulationSettingsWidget::EmulationSettingsWidget(SettingsWindow* dialog, QWidget
   updateSkipDuplicateFramesEnabled();
   updateRewind();
 
-  // Memory state size depends on the running system, so has to be queried on the core thread.
+  // Rewind slot size depends on the running system, so has to be queried on the core thread.
   Host::RunOnCoreThread([widget = QPointer(this)]() mutable {
-    Host::RunOnUIThread([widget = std::move(widget), size = System::GetMaxSaveStateSize(true)]() {
+    Host::RunOnUIThread([widget = std::move(widget), size = System::GetRewindSlotSize()]() {
       if (!widget)
         return;
 
-      widget->m_rewind_state_size = size;
+      widget->m_rewind_slot_size = size;
       widget->updateRewind();
     });
   });
@@ -215,67 +208,35 @@ void EmulationSettingsWidget::updateRewind()
 {
   const bool rewind_enabled = m_dialog->getEffectiveBoolValue(Settings::INTERFACE_SECTION_NAME, "RewindEnable", false);
   const bool runahead_enabled = m_dialog->getIntValue(Settings::INTERFACE_SECTION_NAME, "RunaheadFrameCount", 0) > 0;
-  const bool rewind_active = (!runahead_enabled && rewind_enabled);
-  m_ui.rewindEnable->setEnabled(!runahead_enabled);
   m_ui.runaheadForAnalogInput->setEnabled(runahead_enabled);
-  m_ui.useSoftwareRendererForMemoryStates->setEnabled(rewind_active);
-  m_ui.rewindSaveFrequencyLabel->setEnabled(rewind_active);
-  m_ui.rewindSaveFrequency->setEnabled(rewind_active);
-  m_ui.rewindSaveSlotsLabel->setEnabled(rewind_active);
-  m_ui.rewindSaveSlots->setEnabled(rewind_active);
-  m_ui.rewindSummary->setEnabled(rewind_active);
+  m_ui.rewindSaveFrequencyLabel->setEnabled(rewind_enabled);
+  m_ui.rewindSaveFrequency->setEnabled(rewind_enabled);
+  m_ui.rewindBufferSizeLabel->setEnabled(rewind_enabled);
+  m_ui.rewindBufferSize->setEnabled(rewind_enabled);
+  m_ui.rewindSummary->setEnabled(rewind_enabled);
 
-  if (rewind_active)
+  if (rewind_enabled && m_rewind_slot_size == 0)
   {
-    const u32 resolution_scale =
-      static_cast<u32>(m_dialog->getEffectiveIntValue(Settings::GPU_SECTION_NAME, "ResolutionScale", 1));
-    const u32 multisamples = m_dialog->getEffectiveIntValue(Settings::GPU_SECTION_NAME, "Multisamples", 1);
-    const GPURenderer renderer =
-      Settings::ParseRendererName(m_dialog
-                                    ->getEffectiveStringValue(Settings::GPU_SECTION_NAME, "Renderer",
-                                                              Settings::GetRendererName(Settings::DEFAULT_GPU_RENDERER))
-                                    .c_str())
-        .value_or(Settings::DEFAULT_GPU_RENDERER);
-    const bool use_software_renderer_for_memory_states =
-      m_dialog->getEffectiveBoolValue(Settings::GPU_SECTION_NAME, "UseSoftwareRendererForMemoryStates", false);
-    const bool use_software_renderer_for_readbacks =
-      m_dialog->getEffectiveBoolValue(Settings::GPU_SECTION_NAME, "UseSoftwareRendererForReadbacks", false);
-    const bool vram_2mb =
-      Settings::ParseGPUVRAMSize(m_dialog->getEffectiveStringValue(Settings::CONSOLE_SECTION_NAME, "VRAMSize"))
-        .value_or(Settings::DEFAULT_GPU_VRAM_SIZE) != GPUVRAMSize::Default;
-    const bool enable_texture_cache =
-      m_dialog->getEffectiveBoolValue(Settings::GPU_SECTION_NAME, "EnableTextureCache", false);
-    const u32 frames = static_cast<u32>(m_ui.rewindSaveSlots->value());
+    // still waiting for the core thread
+    m_ui.rewindSummary->clear();
+  }
+  else if (rewind_enabled)
+  {
+    const u32 buffer_size_mb = static_cast<u32>(m_ui.rewindBufferSize->value());
+    const u32 slots = System::GetRewindSlotCountForBufferSize(buffer_size_mb, m_rewind_slot_size);
     const float frequency = static_cast<float>(m_ui.rewindSaveFrequency->value());
     const float duration =
-      ((frequency <= std::numeric_limits<float>::epsilon()) ? (1.0f / 60.0f) : frequency) * static_cast<float>(frames);
-
-    u64 ram_usage, vram_usage;
-    System::CalculateRewindMemoryUsage(frames, m_rewind_state_size, renderer, resolution_scale, multisamples,
-                                       use_software_renderer_for_memory_states, use_software_renderer_for_readbacks,
-                                       vram_2mb, enable_texture_cache, &ram_usage, &vram_usage);
+      ((frequency <= std::numeric_limits<float>::epsilon()) ? (1.0f / 60.0f) : frequency) * static_cast<float>(slots);
 
     m_ui.rewindSummary->setText(
-      (vram_usage > 0) ?
-        tr("Rewind for %n frame(s), lasting %1 second(s) will require %2 of RAM and %3 of VRAM.", "", frames)
-          .arg(duration)
-          .arg(QtUtils::StringViewToQString(Host::FormatByteSize(ram_usage)))
-          .arg(QtUtils::StringViewToQString(Host::FormatByteSize(vram_usage))) :
-        tr("Rewind for %n frame(s), lasting %1 second(s) will require %2 of RAM.", "", frames)
-          .arg(duration)
-          .arg(QtUtils::StringViewToQString(Host::FormatByteSize(ram_usage))));
+      (slots > 0) ? tr("A %1MB rewind buffer holds %n state(s), allowing you to rewind up to %2 second(s).", "", slots)
+                      .arg(buffer_size_mb)
+                      .arg(duration) :
+                    tr("The rewind buffer is too small to hold a single state."));
   }
   else
   {
-    if (runahead_enabled)
-    {
-      m_ui.rewindSummary->setText(tr(
-        "Rewind is disabled because runahead is enabled. Runahead will significantly increase system requirements."));
-    }
-    else
-    {
-      m_ui.rewindSummary->setText(
-        tr("Rewind is not enabled. Please note that enabling rewind may significantly increase system requirements."));
-    }
+    m_ui.rewindSummary->setText(
+      tr("Rewind is not enabled. Please note that enabling rewind may significantly increase system requirements."));
   }
 }

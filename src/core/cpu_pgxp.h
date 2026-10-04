@@ -32,7 +32,7 @@ void Reset();
 void Shutdown();
 
 /// Returns true if PGXP state should be saved to memory save states.
-bool ShouldSavePGXPState();
+bool ShouldSavePGXPState(bool is_rollback);
 
 /// Returns memory usage to serialize additional PGXP state.
 size_t GetStateSize(CPURAMSize ram_size);

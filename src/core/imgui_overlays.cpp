@@ -106,6 +106,7 @@ static void DrawMediaCaptureOverlay(float& position_y, float scale, float margin
 static void DrawFrameTimeOverlay(float& position_y, float scale, float margin, float spacing);
 static void DrawEnhancementsOverlay(const GPUBackend* gpu);
 static void DrawInputsOverlay();
+static void DrawRewindOverlay();
 static void UpdateInputOverlay(void* buffer);
 
 static constexpr size_t NUM_DEBUG_WINDOWS = 7;
@@ -239,7 +240,10 @@ void ImGuiManager::RenderTextOverlays(const GPUBackend* gpu)
   if (g_gpu_settings.display_show_enhancements && !paused)
     DrawEnhancementsOverlay(gpu);
 
-  if (g_gpu_settings.display_show_inputs && !paused)
+  // Inputs aren't updated while rewinding, and would be underneath the panel.
+  if (System::IsRewinding())
+    DrawRewindOverlay();
+  else if (g_gpu_settings.display_show_inputs && !paused)
     DrawInputsOverlay();
 }
 
@@ -377,7 +381,8 @@ void ImGuiManager::DrawPerformanceOverlay(const GPUBackend* gpu, float& position
         g_gpu_settings.display_show_cpu_usage || g_gpu_settings.display_show_gpu_usage ||
         g_gpu_settings.display_show_frame_times || g_gpu_settings.display_show_frame_number ||
         (g_gpu_settings.display_show_status_indicators &&
-         (VideoThread::IsSystemPaused() || System::IsFastForwardEnabled() || System::IsTurboEnabled()))))
+         (VideoThread::IsSystemPaused() || System::IsRewinding() || System::IsFastForwardEnabled() ||
+          System::IsTurboEnabled()))))
   {
     return;
   }
@@ -571,7 +576,7 @@ void ImGuiManager::DrawEnhancementsOverlay(const GPUBackend* gpu)
                      GPUBackend::IsUsingHardwareBackend() ? "HW" : "SW");
 
   if (g_settings.rewind_enable)
-    text.append_format(" RW={}/{}", g_settings.rewind_save_frequency, g_settings.rewind_save_slots);
+    text.append_format(" RW={}/{}MB", g_settings.rewind_save_frequency, g_settings.rewind_buffer_size_mb);
   if (g_settings.IsRunaheadEnabled())
     text.append_format(" RA={}{}", g_settings.runahead_frames, g_settings.runahead_for_analog_input ? "+A" : "");
 
@@ -918,6 +923,65 @@ void ImGuiManager::DrawInputsOverlay()
 
     current_y += font_size + spacing;
   }
+}
+
+void ImGuiManager::DrawRewindOverlay()
+{
+  using FullscreenUI::DarkerColor;
+  using FullscreenUI::LayoutScale;
+  using FullscreenUI::ModAlpha;
+  using FullscreenUI::RenderShadowedTextClipped;
+  using FullscreenUI::UIStyle;
+
+  float seconds_behind, max_seconds_behind;
+  if (!System::GetRewindProgress(&seconds_behind, &max_seconds_behind))
+    return;
+
+  const ImVec2& display_size = ImGui::GetIO().DisplaySize;
+  const float margin = std::max(ImGuiManager::GetScreenMargin(), LayoutScale(20.0f));
+  const float padding = LayoutScale(20.0f);
+  const float spacing = LayoutScale(12.0f);
+  const float bar_height = LayoutScale(36.0f);
+  const ImVec2 window_size(std::min(LayoutScale(880.0f), display_size.x - margin * 2.0f),
+                           padding * 2.0f + UIStyle.MediumLargeFontSize + spacing + bar_height);
+
+  // Same appearance as the save state selector.
+  ImGui::PushStyleVar(ImGuiStyleVar_WindowRounding, LayoutScale(18.0f));
+  ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(padding, padding));
+  ImGui::PushStyleColor(ImGuiCol_WindowBg, DarkerColor(UIStyle.PopupBackgroundColor));
+  ImGui::SetNextWindowSize(window_size, ImGuiCond_Always);
+  ImGui::SetNextWindowPos(ImVec2(display_size.x * 0.5f, display_size.y - margin), ImGuiCond_Always, ImVec2(0.5f, 1.0f));
+
+  if (FullscreenUI::BeginBlurWindow("##rewind_overlay", nullptr,
+                                    ImGuiWindowFlags_NoFocusOnAppearing | ImGuiWindowFlags_NoInputs |
+                                      ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoScrollbar,
+                                    UIStyle.BlurMenuBackground))
+  {
+    ImDrawList* const dl = ImGui::GetWindowDrawList();
+    const ImVec2 content_min = ImGui::GetCursorScreenPos();
+    const float content_width = ImGui::GetContentRegionAvail().x;
+
+    // oldest state on the left, current position in the center, where we started on the right
+    const ImVec2 text_max(content_min.x + content_width, content_min.y + UIStyle.MediumLargeFontSize);
+    const FullscreenUI::TextStyle current_style =
+      UIStyle.BodyText.WithSizeAndWeight(UIStyle.MediumLargeFontSize, UIStyle.BoldFontWeight);
+    RenderShadowedTextClipped(dl, content_min, text_max, UIStyle.MutedText,
+                              FullscreenUI::GetRewindTimeString(max_seconds_behind, false), ImVec2(0.0f, 0.5f));
+    RenderShadowedTextClipped(dl, content_min, text_max, current_style,
+                              FullscreenUI::GetRewindTimeString(seconds_behind, false), ImVec2(0.5f, 0.5f));
+    RenderShadowedTextClipped(dl, content_min, text_max, UIStyle.MutedText,
+                              FullscreenUI::GetRewindTimeString(0.0f, false), ImVec2(1.0f, 0.5f));
+
+    const float fraction =
+      (max_seconds_behind > 0.0f) ? std::clamp(1.0f - (seconds_behind / max_seconds_behind), 0.0f, 1.0f) : 1.0f;
+    FullscreenUI::DrawTimelineBar(dl, ImVec2(content_min.x, text_max.y + spacing), ImVec2(content_width, bar_height),
+                                  LayoutScale(16.0f), fraction, ImGui::GetColorU32(UIStyle.AccentColor),
+                                  ImGui::GetColorU32(ModAlpha(UIStyle.MutedTextColor, 0.25f)));
+  }
+
+  ImGui::End();
+  ImGui::PopStyleColor();
+  ImGui::PopStyleVar(2);
 }
 
 namespace SaveStateSelectorUI {

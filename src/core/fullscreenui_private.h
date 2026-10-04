@@ -27,6 +27,7 @@ enum class MainWindowType : u8
   SaveStateSelector,
   Achievements,
   Leaderboards,
+  Rewind,
 };
 
 enum class SettingsPage : u8
@@ -91,6 +92,12 @@ void UpdateBackground();
 bool OpenLoadStateSelectorForGameResume(const GameList::Entry* entry);
 void OpenSaveStateSelector(const std::string& serial, const std::string& path, bool is_loading);
 void DoResume();
+
+//////////////////////////////////////////////////////////////////////////
+// Rewinding
+//////////////////////////////////////////////////////////////////////////
+
+void SwitchToRewind();
 
 //////////////////////////////////////////////////////////////////////////
 // Game List

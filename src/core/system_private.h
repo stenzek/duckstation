@@ -6,6 +6,7 @@
 #include "system.h"
 
 #include <functional>
+#include <span>
 
 class GPUBackend;
 struct GPUBackendFramePresentationParameters;
@@ -13,23 +14,22 @@ enum class MediaCaptureMode : u8;
 
 namespace System {
 
-/// Memory save states - only for internal use.
+/// Memory save states - only for internal use. Data is a slice of the buffer shared by all states.
 struct MemorySaveState
 {
-  DynamicHeapArray<u8> state_data;
+  std::span<u8> state_data;
   std::unique_ptr<GPUTexture> vram_texture;
-  DynamicHeapArray<u8> gpu_state_data;
+  std::span<u8> gpu_state_data;
   u32 state_size;
   u32 gpu_state_size;
 };
 
-MemorySaveState& AllocateMemoryState();
-MemorySaveState& GetFirstMemoryState();
-MemorySaveState& PopMemoryState();
-bool AllocateMemoryStates(size_t state_count, bool recycle_old_textures);
-void FreeMemoryStateStorage(bool release_memory, bool release_textures, bool recycle_textures);
-void LoadMemoryState(MemorySaveState& mss, bool update_display);
-void SaveMemoryState(MemorySaveState& mss);
+/// Slot value used when no rewind screenshot should be captured for a frame.
+inline constexpr u32 INVALID_REWIND_SLOT = 0xFFFFFFFFu;
+
+/// Renders the current display to the screenshot of the specified rewind slot.
+/// The readback is deferred. NOTE: Must be called on the video thread.
+void SaveRewindScreenshot(u32 slot);
 
 bool IsRunaheadActive();
 void IncrementFrameNumber();

@@ -51,6 +51,10 @@ void ToggleCheatsMenu();
 void OpenDiscChangeMenu();
 void ToggleAchievementsWindow();
 void ToggleLeaderboardsWindow();
+void ToggleRewindWindow();
+
+/// Returns the text to display for a rewind state, e.g. "5.0 seconds ago", or "-5.0s" for short times.
+std::string GetRewindTimeString(float seconds_behind, bool short_time);
 
 class BackgroundProgressCallback final : public ProgressCallback
 {

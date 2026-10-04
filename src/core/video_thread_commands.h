@@ -160,6 +160,9 @@ struct GPUBackendFramePresentationParameters
   u64 present_period;
   MediaCapture* media_capture;
 
+  // Rewind slot to capture a screenshot of this frame for, or INVALID_REWIND_SLOT.
+  u32 rewind_screenshot_slot;
+
   union
   {
     u8 bits;

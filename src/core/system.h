@@ -349,7 +349,8 @@ bool CanPauseSystem(bool display_message);
 
 /// Returns the maximum size of a save state for the current configuration and hardware. Call on the core thread.
 /// Memory states (rewind/runahead) exclude VRAM and the texture cache, which the GPU backend stores separately.
-size_t GetMaxSaveStateSize(bool memory_state);
+/// Runahead states (is_rollback) also include PGXP state.
+size_t GetMaxSaveStateSize(bool memory_state, bool is_rollback);
 
 /// Loads state from the specified path.
 std::optional<bool> LoadState(const char* path, Error* error, bool save_undo_state, bool force_update_display);
@@ -424,9 +425,12 @@ void SetFastForwardEnabled(bool enabled);
 bool IsTurboEnabled();
 void SetTurboEnabled(bool enabled);
 
-/// Toggles rewind state.
+/// Toggles rewind state. States newer than the current position are discarded when rewinding stops.
 bool IsRewinding();
 void SetRewindState(bool enabled);
+
+/// Returns the current and furthest possible distance from where rewinding started, or false if not rewinding.
+bool GetRewindProgress(float* seconds_behind, float* max_seconds_behind);
 
 void FrameStep();
 
@@ -520,11 +524,45 @@ std::string GetImageForLoadingScreen(const GameList::Entry& entry, bool fallback
 //////////////////////////////////////////////////////////////////////////
 // Memory Save States (Rewind and Runahead)
 //////////////////////////////////////////////////////////////////////////
-void CalculateRewindMemoryUsage(u32 num_saves, size_t state_size, GPURenderer renderer, u32 resolution_scale,
-                                u32 multisamples, bool use_software_renderer_for_memory_states,
-                                bool use_software_renderer_for_readbacks, bool vram_2mb, bool gpu_texture_cache,
-                                u64* ram_usage, u64* vram_usage);
+inline constexpr u32 REWIND_SCREENSHOT_WIDTH = 640;
+inline constexpr u32 REWIND_SCREENSHOT_HEIGHT = 480;
+inline constexpr size_t REWIND_SCREENSHOT_SIZE = REWIND_SCREENSHOT_WIDTH * REWIND_SCREENSHOT_HEIGHT * sizeof(u32);
+
+struct RewindSlotMetadata
+{
+  u64 frame_number;
+  std::span<u32> screenshot_data; // RGBA8
+  u16 screenshot_width;
+  u16 screenshot_height;
+};
+
+/// Returns the total memory used by each rewind slot, including VRAM and the screenshot. Call on the core thread.
+size_t GetRewindSlotSize();
+
+/// Returns the number of rewind slots which fit in the specified buffer size. Safe to call from any thread.
+u32 GetRewindSlotCountForBufferSize(u32 buffer_size_mb, size_t slot_size);
+
+/// Returns the total number of rewind slots.
+u32 GetRewindSlotCount();
+
+/// Returns the number of rewind slots which contain a state.
+u32 GetAvailableRewindSlots();
+
+/// Returns metadata for the given rewind slot. Slots are ordered from oldest to newest.
+const RewindSlotMetadata& GetRewindSlotMetadata(u32 slot);
+
+/// Ensures all rewind screenshots have been read back. NOTE: Must be called on the video thread.
+void FlushRewindScreenshots();
+
+/// Loads the given rewind slot, discarding any slots which are newer.
+void LoadRewindSlot(u32 slot);
+
 void ClearMemorySaveStates(bool reallocate_resources, bool recycle_textures);
+
+/// Clears runahead states and recreates their textures, for when the internal resolution changes.
+/// Rewind states only store native resolution VRAM, so they are kept.
+void ReallocateRunaheadTextures(bool recycle_textures);
+
 void SetRunaheadReplayFlag(bool is_analog_input);
 
 } // namespace System

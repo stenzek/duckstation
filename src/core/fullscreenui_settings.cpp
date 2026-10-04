@@ -300,7 +300,7 @@ struct SettingsLocals
   std::vector<const HotkeyInfo*> hotkey_list_cache;
   std::vector<ImageTrackInfo> image_track_list;
   std::string image_track_summary;
-  size_t rewind_state_size = 0;
+  size_t rewind_slot_size = 0;
   s8 selected_controller_port = -1;
   bool settings_changed = false;
   bool game_settings_changed = false;
@@ -2355,10 +2355,9 @@ void FullscreenUI::SwitchToSettings(SettingsPage page /* = SettingsPage::Interfa
   PopulateGameListDirectoryCache(*Core::GetBaseSettingsLayer());
   PopulatePostProcessingChain(*sif, PostProcessing::Config::DISPLAY_CHAIN_SECTION_NAME);
 
-  // Memory state size depends on the running system, so has to be queried on the core thread.
+  // Rewind slot size depends on the running system, so has to be queried on the core thread.
   Host::RunOnCoreThread([]() {
-    VideoThread::RunOnThread(
-      [size = System::GetMaxSaveStateSize(true)]() { s_settings_locals.rewind_state_size = size; });
+    VideoThread::RunOnThread([size = System::GetRewindSlotSize()]() { s_settings_locals.rewind_slot_size = size; });
   });
 
   SwitchToMainWindow(MainWindowType::Settings);
@@ -2414,10 +2413,9 @@ void FullscreenUI::SwitchToGameSettings(const GameList::Entry* entry, SettingsPa
   s_settings_locals.compatibility_patches_expanded = false;
   PopulatePostProcessingChain(*s_settings_locals.game_settings_interface,
                               PostProcessing::Config::DISPLAY_CHAIN_SECTION_NAME);
-  // Memory state size depends on the running system, so has to be queried on the core thread.
+  // Rewind slot size depends on the running system, so has to be queried on the core thread.
   Host::RunOnCoreThread([]() {
-    VideoThread::RunOnThread(
-      [size = System::GetMaxSaveStateSize(true)]() { s_settings_locals.rewind_state_size = size; });
+    VideoThread::RunOnThread([size = System::GetRewindSlotSize()]() { s_settings_locals.rewind_slot_size = size; });
   });
   s_settings_locals.settings_page = page;
   s_settings_locals.selected_controller_port = -1;
@@ -4466,23 +4464,18 @@ void FullscreenUI::DrawEmulationSettingsPage()
 
   DrawToggleSetting(bsi, FSUI_ICONVSTR(ICON_FA_BACKWARD, "Enable Rewinding"),
                     FSUI_VSTR("Saves state periodically so you can rewind any mistakes while playing."),
-                    Settings::INTERFACE_SECTION_NAME, "RewindEnable", false, !runahead_enabled);
-
-  DrawToggleSetting(bsi, FSUI_ICONVSTR(ICON_PF_GPU_GRAPHICS_CARD, "Use Software Renderer (Low VRAM Mode)"),
-                    FSUI_VSTR("Uses the software renderer when creating rewind states to prevent additional VRAM "
-                              "usage. Especially useful when upscaling."),
-                    Settings::GPU_SECTION_NAME, "UseSoftwareRendererForMemoryStates", false, rewind_enabled);
+                    Settings::INTERFACE_SECTION_NAME, "RewindEnable", false);
 
   DrawFloatRangeSetting(
     bsi, FSUI_ICONVSTR(ICON_FA_FLOPPY_DISK, "Rewind Save Frequency"),
     FSUI_VSTR("How often a rewind state will be created. Higher frequencies have greater system requirements."),
     Settings::INTERFACE_SECTION_NAME, "RewindFrequency", 10.0f, 0.0f, 3600.0f, FSUI_CSTR("%.2f Seconds"), 1.0f,
-    rewind_enabled && !runahead_enabled);
+    rewind_enabled);
   DrawIntRangeSetting(
-    bsi, FSUI_ICONVSTR(ICON_FA_WHISKEY_GLASS, "Rewind Save Slots"),
-    FSUI_VSTR("How many saves will be kept for rewinding. Higher values have greater memory requirements."),
-    Settings::INTERFACE_SECTION_NAME, "RewindSaveSlots", 10, 1, 10000, FSUI_CSTR("%d Frames"),
-    rewind_enabled && !runahead_enabled);
+    bsi, FSUI_ICONVSTR(ICON_FA_WHISKEY_GLASS, "Rewind Buffer Size"),
+    FSUI_VSTR("How much memory will be reserved for rewind states. Determines how far back you can rewind."),
+    Settings::INTERFACE_SECTION_NAME, "RewindBufferSizeMB", Settings::DEFAULT_REWIND_BUFFER_SIZE_MB, 16, 16384,
+    FSUI_CSTR("%d MB"), rewind_enabled);
 
   static constexpr const std::array runahead_options = {
     FSUI_NSTR("Disabled"), FSUI_NSTR("1 Frame"),  FSUI_NSTR("2 Frames"), FSUI_NSTR("3 Frames"),
@@ -4500,52 +4493,27 @@ void FullscreenUI::DrawEmulationSettingsPage()
     Settings::INTERFACE_SECTION_NAME, "RunaheadForAnalogInput", false, runahead_enabled);
 
   TinyString rewind_summary;
-  if (runahead_enabled)
+  if (rewind_enabled)
   {
-    rewind_summary = FSUI_VSTR("Rewind is disabled because runahead is enabled. Runahead will significantly increase "
-                               "system requirements.");
-  }
-  else if (rewind_enabled)
-  {
-    const u32 resolution_scale = GetEffectiveUIntSetting(bsi, Settings::GPU_SECTION_NAME, "ResolutionScale", 1);
-    const u32 multisamples = GetEffectiveUIntSetting(bsi, Settings::GPU_SECTION_NAME, "Multisamples", 1);
-    const GPURenderer renderer =
-      Settings::ParseRendererName(
-        GetEffectiveTinyStringSetting(bsi, Settings::GPU_SECTION_NAME, "Renderer",
-                                      Settings::GetRendererName(Settings::DEFAULT_GPU_RENDERER))
-          .c_str())
-        .value_or(Settings::DEFAULT_GPU_RENDERER);
-    const bool use_software_renderer_for_memory_states =
-      GetEffectiveBoolSetting(bsi, Settings::GPU_SECTION_NAME, "UseSoftwareRendererForMemoryStates", false);
-    const bool use_software_renderer_for_readbacks =
-      GetEffectiveBoolSetting(bsi, Settings::GPU_SECTION_NAME, "UseSoftwareRendererForReadbacks", false);
-    const bool vram_2mb =
-      Settings::ParseGPUVRAMSize(GetEffectiveTinyStringSetting(bsi, Settings::CONSOLE_SECTION_NAME, "VRAMSize"))
-        .value_or(Settings::DEFAULT_GPU_VRAM_SIZE) != GPUVRAMSize::Default;
-    const bool enable_texture_cache =
-      GetEffectiveBoolSetting(bsi, Settings::GPU_SECTION_NAME, "EnableTextureCache", false);
     const float rewind_frequency =
       GetEffectiveFloatSetting(bsi, Settings::INTERFACE_SECTION_NAME, "RewindFrequency", 10.0f);
-    const s32 rewind_save_slots = GetEffectiveIntSetting(bsi, Settings::INTERFACE_SECTION_NAME, "RewindSaveSlots", 10);
+    const u32 rewind_buffer_size_mb = GetEffectiveUIntSetting(
+      bsi, Settings::INTERFACE_SECTION_NAME, "RewindBufferSizeMB", Settings::DEFAULT_REWIND_BUFFER_SIZE_MB);
+    const u32 rewind_slots =
+      System::GetRewindSlotCountForBufferSize(rewind_buffer_size_mb, s_settings_locals.rewind_slot_size);
     const float duration =
       ((rewind_frequency <= std::numeric_limits<float>::epsilon()) ? (1.0f / 60.0f) : rewind_frequency) *
-      static_cast<float>(rewind_save_slots);
+      static_cast<float>(rewind_slots);
 
-    u64 ram_usage, vram_usage;
-    System::CalculateRewindMemoryUsage(rewind_save_slots, s_settings_locals.rewind_state_size, renderer,
-                                       resolution_scale, multisamples, use_software_renderer_for_memory_states,
-                                       use_software_renderer_for_readbacks, vram_2mb, enable_texture_cache, &ram_usage,
-                                       &vram_usage);
-    if (vram_usage > 0)
+    if (rewind_slots > 0)
     {
       rewind_summary.format(
-        FSUI_FSTR("Rewind for {0} frames, lasting {1:.2f} seconds will require {2} of RAM and {3} of VRAM."),
-        rewind_save_slots, duration, Host::FormatByteSize(ram_usage), Host::FormatByteSize(vram_usage));
+        FSUI_FSTR("A {0} MB rewind buffer holds {1} states, allowing you to rewind up to {2:.2f} seconds."),
+        rewind_buffer_size_mb, rewind_slots, duration);
     }
-    else
+    else if (s_settings_locals.rewind_slot_size > 0)
     {
-      rewind_summary.format(FSUI_FSTR("Rewind for {0} frames, lasting {1:.2f} seconds will require {2} of RAM."),
-                            rewind_save_slots, duration, Host::FormatByteSize(ram_usage));
+      rewind_summary = FSUI_VSTR("The rewind buffer is too small to hold a single state.");
     }
   }
   else

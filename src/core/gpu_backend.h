@@ -69,7 +69,8 @@ public:
   static void WaitForOneQueuedFrame();
   static u32 GetQueuedFrameCount();
 
-  static bool AllocateMemorySaveStates(std::span<System::MemorySaveState> states, Error* error);
+  static bool AllocateRunaheadSaveStates(std::span<System::MemorySaveState> states, bool recycle_old_textures,
+                                         Error* error);
 
 public:
   explicit GPUBackend(bool enable_2mb_vram);

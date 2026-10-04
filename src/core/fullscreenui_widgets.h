@@ -81,6 +81,7 @@ inline constexpr float LAYOUT_SEGMENTED_LIST_SPACING = 6.0f;
 inline constexpr float LAYOUT_SEGMENTED_LIST_BACKGROUND_ALPHA = 0.85f;
 inline constexpr float LAYOUT_DETAILS_PANEL_STAT_SPACING = 4.0f;
 inline constexpr float LAYOUT_PAGE_X_PADDING = 10.0f;
+inline constexpr float LAYOUT_TIMELINE_HANDLE_WIDTH = 6.0f;
 inline constexpr ImVec2 LAYOUT_CENTER_ALIGN_TEXT = ImVec2(0.5f, 0.0f);
 
 /// Font size, weight and colour for text in the UI font. The colour goes through ImGui::GetColorU32() when drawn, so it
@@ -479,6 +480,11 @@ void PopPrimaryColor();
 
 void DrawRoundedGradientRect(ImDrawList* const dl, const ImVec2& pos_min, const ImVec2& pos_max, ImU32 col_left,
                              ImU32 col_right, float rounding);
+
+/// Draws a rounded timeline with a vertical handle, which stays within the track at both ends.
+void DrawTimelineBar(ImDrawList* const dl, const ImVec2& pos, const ImVec2& size, float track_height, float fraction,
+                     ImU32 filled_color, ImU32 track_color);
+
 void DrawSpinner(ImDrawList* const dl, const ImVec2& pos, ImU32 color, float size, float thickness);
 
 void DrawWindowTitle(std::string_view title);

@@ -68,7 +68,7 @@ static void HotkeyModifyResolutionScale(s32 increment)
   if (System::IsValid())
   {
     VideoThread::UpdateSettings(true, false, false);
-    System::ClearMemorySaveStates(true, false);
+    System::ReallocateRunaheadTextures(false);
   }
 }
 
@@ -97,14 +97,10 @@ static void HotkeyToggleOSD()
   VideoThread::UpdateSettings(true, false, false);
 }
 
-static bool HotkeyCheckRewindAvailability(bool enabled)
+static bool HotkeyCheckRewindAvailability()
 {
-  if (g_settings.rewind_enable)
+  if (System::GetRewindSlotCount() > 0)
     return true;
-
-  // don't do anything on key release
-  if (!enabled)
-    return false;
 
   // figure out why it's disabled...
   std::string summary;
@@ -112,19 +108,19 @@ static bool HotkeyCheckRewindAvailability(bool enabled)
     Core::GetBoolSettingValue(Settings::INTERFACE_SECTION_NAME, "RewindEnable", false);
   if (rewind_actually_enabled)
   {
-    if (g_settings.IsRunaheadEnabled())
-    {
-      summary = TRANSLATE_STR("OSDMessage", "Rewinding is disabled while runahead is enabled.");
-    }
-    else if (g_settings.disable_all_enhancements)
+    if (g_settings.disable_all_enhancements)
     {
       summary = TRANSLATE_STR("OSDMessage", "Rewinding is disabled while safe mode is enabled.");
     }
     else if (Achievements::IsHardcoreModeActive())
     {
-      // because this is keypress-based, don't enable it on accept
+      // rewind gets enabled when the settings are reapplied, the user can open the window afterwards
       Achievements::ConfirmHardcoreModeDisableAsync("Rewinding", {});
       return false;
+    }
+    else
+    {
+      summary = TRANSLATE_STR("OSDMessage", "Rewind states could not be allocated.");
     }
   }
   else
@@ -132,7 +128,7 @@ static bool HotkeyCheckRewindAvailability(bool enabled)
     summary = TRANSLATE_STR("OSDMessage", "Rewinding is not enabled.");
   }
 
-  Host::AddIconOSDMessage(OSDMessageType::Warning, "SetRewindState", ICON_EMOJI_WARNING,
+  Host::AddIconOSDMessage(OSDMessageType::Warning, "ToggleRewindWindow", ICON_EMOJI_WARNING,
                           TRANSLATE_STR("OSDMessage", "Rewinding unavailable."), std::move(summary));
   return false;
 }
@@ -241,12 +237,23 @@ static constexpr const HotkeyInfo s_hotkey_list[] = {
        Host::RunOnCoreThread([]() { System::SwitchToNextDisc(true); });
    }},
 
-  {"Rewind", TRANSLATE_NOOP("Hotkeys", "System"), TRANSLATE_NOOP("Hotkeys", "Rewind"),
+  {"Rewind", TRANSLATE_NOOP("Hotkeys", "System"), TRANSLATE_NOOP("Hotkeys", "Rewind (Hold)"),
    [](InputButtonEvent event) {
-     const bool enabled = (event == InputButtonEvent::Pressed);
-     if (HotkeyCheckRewindAvailability(enabled))
-       System::SetRewindState(enabled);
+     if (event != InputButtonEvent::Pressed)
+       System::SetRewindState(false);
+     else if (System::IsValid() && HotkeyCheckRewindAvailability())
+       System::SetRewindState(true);
    }},
+
+  {"ToggleRewindWindow", TRANSLATE_NOOP("Hotkeys", "System"), TRANSLATE_NOOP("Hotkeys", "Open Rewind Menu"),
+   [](InputButtonEvent event) {
+     if (event == InputButtonEvent::Released && System::IsValid() && HotkeyCheckRewindAvailability() &&
+         System::CanPauseSystem(true))
+     {
+       FullscreenUI::ToggleRewindWindow();
+     }
+   },
+   true},
 
   {"FrameStep", TRANSLATE_NOOP("Hotkeys", "System"), TRANSLATE_NOOP("Hotkeys", "Frame Step"),
    [](InputButtonEvent event) {

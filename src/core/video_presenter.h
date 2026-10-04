@@ -33,6 +33,10 @@ const GSVector2i& GetVideoSize();
 GPUTexture* GetDisplayTexture();
 const GSVector4i& GetDisplayTextureRect();
 bool HasDisplayTexture();
+bool IsUsingIntegerScaling();
+
+/// Returns the format that the display pipelines render to.
+GPUTextureFormat GetPresentFormat();
 
 bool IsInitialized();
 bool Initialize(Error* error);

@@ -411,11 +411,11 @@ bool Pad::TransferMemoryCard(MemoryCard* card, u8 data_in, u8* data_out)
   return card->Transfer(data_in, data_out);
 }
 
-bool Pad::DoState(StateWrapper& sw, bool is_memory_state)
+bool Pad::DoState(StateWrapper& sw, bool is_rollback)
 {
-  if (is_memory_state && ShouldAvoidSavingToState())
+  if (is_rollback && ShouldAvoidSavingToState())
   {
-    // We do a bit of trickery for memory states here to avoid writing 128KB * num_cards to the state.
+    // We do a bit of trickery for rollback states here to avoid writing 128KB * num_cards to the state.
     // Profiling shows that the card write scan be up to 17% of overall CPU time, so it's definitely worth skipping.
     // However, we can't roll back past a transfer boundary, because that'll corrupt our cards. So, we have to be smart
     // about this.
