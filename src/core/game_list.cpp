@@ -102,6 +102,9 @@ struct MemcardTimestampCacheEntry
 using CacheMap = UnorderedStringMap<Entry>;
 using PlayedTimeMap = UnorderedStringMap<PlayedTimeEntry>;
 
+// Category names, indexed by their bit in Entry::categories.
+using CategoryList = std::vector<std::string>;
+
 static_assert(std::is_same_v<decltype(Entry::hash), GameHash>);
 
 static bool GetExeListEntry(const std::string& path, Entry* entry);
@@ -110,35 +113,36 @@ static bool GetDiscListEntry(const std::string& path, Entry* entry);
 static void MakeInvalidEntry(Entry* entry);
 
 static void ApplyCustomAttributes(const std::string& path, Entry* entry,
-                                  const INISettingsInterface& custom_attributes_ini);
+                                  const INISettingsInterface& custom_attributes_ini, CategoryList& categories);
+static std::optional<u32> GetOrAddCategory(CategoryList& categories, std::string_view name);
 static void SetCustomSerialOnEntry(Entry* entry, std::string serial, bool update_played_time);
 static bool RescanCustomAttributesForPath(const std::string& path, const INISettingsInterface& custom_attributes_ini);
 static void NotifyHostOfEntryChange(const Entry* entry);
 static void PopulateEntryAchievements(Entry* entry, const Achievements::ProgressDatabase& achievements_progress);
 static bool GetGameListEntryFromCache(CacheMap& cache_map, const std::string& path, Entry* entry,
-                                      const INISettingsInterface& custom_attributes_ini,
+                                      const INISettingsInterface& custom_attributes_ini, CategoryList& categories,
                                       const Achievements::ProgressDatabase& achievements_progress);
 static Entry* GetMutableEntryForPath(std::string_view path);
 static void ScanDirectory(std::unique_lock<std::recursive_mutex>& lock, const std::string& path, bool recursive,
                           bool only_cache, const std::vector<std::string>& excluded_paths, CacheMap& cache_map,
                           const PlayedTimeMap& played_time_map, const INISettingsInterface& custom_attributes_ini,
-                          const Achievements::ProgressDatabase& achievements_progress, BinaryFileWriter& cache_writer,
-                          ProgressCallback* progress);
+                          CategoryList& categories, const Achievements::ProgressDatabase& achievements_progress,
+                          BinaryFileWriter& cache_writer, ProgressCallback* progress);
 static bool AddFileFromCache(CacheMap& cache_map, const std::string& path, const std::string& path_in_cache,
                              std::time_t timestamp, const PlayedTimeMap& played_time_map,
-                             const INISettingsInterface& custom_attributes_ini,
+                             const INISettingsInterface& custom_attributes_ini, CategoryList& categories,
                              const Achievements::ProgressDatabase& achievements_progress);
 static void ScanFile(std::unique_lock<std::recursive_mutex>& lock, std::string path, std::time_t timestamp,
                      const PlayedTimeMap& played_time_map, const INISettingsInterface& custom_attributes_ini,
-                     const Achievements::ProgressDatabase& achievements_progress, const std::string& path_for_cache,
-                     BinaryFileWriter& cache_writer);
+                     CategoryList& categories, const Achievements::ProgressDatabase& achievements_progress,
+                     const std::string& path_for_cache, BinaryFileWriter& cache_writer);
 
 static bool LoadOrInitializeCache(CacheMap& cache_map, std::FILE* fp, bool invalidate_cache);
 static bool LoadEntriesFromCache(CacheMap& cache_map, BinaryFileReader& reader);
 static bool WriteEntryToCache(const Entry* entry, const std::string& entry_path, BinaryFileWriter& writer);
 static void CreateDiscSetEntries(std::unique_lock<std::recursive_mutex>& lock,
                                  const std::vector<std::string>& excluded_paths, const PlayedTimeMap& played_time_map,
-                                 const INISettingsInterface& custom_attributes_ini);
+                                 const INISettingsInterface& custom_attributes_ini, CategoryList& categories);
 static void RefreshDiscSetEntries();
 
 static std::string GetPlayedTimePath();
@@ -151,14 +155,23 @@ static std::string GetCustomPropertiesFile();
 static const std::string& GetCustomPropertiesSection(const std::string& path, std::string* temp_path);
 static bool PutCustomPropertiesField(INISettingsInterface& ini, const std::string& path, const char* field,
                                      std::string_view value);
+static bool PutCustomPropertiesListItem(INISettingsInterface& ini, const std::string& path, const char* field,
+                                        const char* value, bool add);
 
 static std::string GetMemcardTimestampCachePath();
 static void LoadMemcardTimestampCache();
 static bool UpdateMemcardTimestampCache(const MemcardTimestampCacheEntry& entry);
 
+// Each category a game belongs to is a separate value of this key in its custom properties section.
+static constexpr const char* CUSTOM_PROPERTIES_CATEGORY_KEY = "Category";
+
+// Name the built-in favorites category is stored under. It is never displayed, so it is not translated.
+static constexpr const char* FAVORITES_CATEGORY_NAME = "Favorites";
+
 struct State
 {
   EntryList entries;
+  CategoryList categories = {FAVORITES_CATEGORY_NAME};
   std::recursive_mutex mutex;
   std::vector<MemcardTimestampCacheEntry> memcard_timestamp_cache_entries;
   ListState game_list_loaded = ListState::Unloaded;
@@ -179,6 +192,7 @@ constexpr const char* const GameList::SETTING_KEY_MERGE_DISC_SETS = "GameListMer
 constexpr const char* const GameList::SETTING_KEY_GRID_VIEW = "GameListGridView";
 constexpr const char* const GameList::SETTING_KEY_FULLSCREENUI_VIEW = "GameListFullscreenUIView";
 constexpr const char* const GameList::SETTING_KEY_COVER_TITLES = "GameListCoverTitles";
+constexpr const char* const GameList::SETTING_KEY_FAVORITES_FIRST = "GameListFavoritesFirst";
 
 GameList::Entry::Entry() = default;
 
@@ -379,8 +393,21 @@ std::optional<GameList::IconSource> GameList::ParseIconSourceName(std::string_vi
   return std::nullopt;
 }
 
-bool GameList::CompareEntryLessThan(const Entry* left, const Entry* right, Column column)
+bool GameList::CompareEntryLessThan(const Entry* left, const Entry* right, Column column, bool favorites_first,
+                                    bool reversed)
 {
+  // favorites stay at the top in both directions
+  if (favorites_first)
+  {
+    const bool left_favorite = left->IsFavorite();
+    const bool right_favorite = right->IsFavorite();
+    if (left_favorite != right_favorite)
+      return left_favorite;
+  }
+
+  if (reversed)
+    std::swap(left, right);
+
   switch (column)
   {
     case Column::Type:
@@ -743,6 +770,7 @@ void GameList::MakeInvalidEntry(Entry* entry)
   entry->has_custom_title = false;
   entry->has_custom_serial = false;
   entry->has_custom_region = false;
+  entry->categories = 0;
   entry->is_runtime_populated = false;
   entry->custom_language = GameDatabase::Language::MaxCount;
   entry->path = {};
@@ -771,7 +799,7 @@ bool GameList::PopulateEntryFromPath(const std::string& path, Entry* entry)
 }
 
 bool GameList::GetGameListEntryFromCache(CacheMap& cache_map, const std::string& path, Entry* entry,
-                                         const INISettingsInterface& custom_attributes_ini,
+                                         const INISettingsInterface& custom_attributes_ini, CategoryList& categories,
                                          const Achievements::ProgressDatabase& achievements_progress)
 {
   auto iter = cache_map.find(path);
@@ -781,7 +809,7 @@ bool GameList::GetGameListEntryFromCache(CacheMap& cache_map, const std::string&
   *entry = std::move(iter->second);
   entry->dbentry = GameDatabase::GetEntryForSerial(entry->serial);
   cache_map.erase(iter);
-  ApplyCustomAttributes(path, entry, custom_attributes_ini);
+  ApplyCustomAttributes(path, entry, custom_attributes_ini, categories);
   if (entry->IsDisc())
     PopulateEntryAchievements(entry, achievements_progress);
 
@@ -890,7 +918,7 @@ static bool IsPathExcluded(const std::vector<std::string>& excluded_paths, const
 void GameList::ScanDirectory(std::unique_lock<std::recursive_mutex>& lock, const std::string& path, bool recursive,
                              bool only_cache, const std::vector<std::string>& excluded_paths, CacheMap& cache_map,
                              const PlayedTimeMap& played_time_map, const INISettingsInterface& custom_attributes_ini,
-                             const Achievements::ProgressDatabase& achievements_progress,
+                             CategoryList& categories, const Achievements::ProgressDatabase& achievements_progress,
                              BinaryFileWriter& cache_writer, ProgressCallback* progress)
 {
   VERBOSE_LOG("Scanning {}{}", path, recursive ? " (recursively)" : "");
@@ -935,7 +963,7 @@ void GameList::ScanDirectory(std::unique_lock<std::recursive_mutex>& lock, const
     lock.lock();
     if (GetEntryForPath(ffd.FileName) ||
         AddFileFromCache(cache_map, ffd.FileName, path_in_cache, ffd.ModificationTime, played_time_map,
-                         custom_attributes_ini, achievements_progress) ||
+                         custom_attributes_ini, categories, achievements_progress) ||
         only_cache)
     {
       lock.unlock();
@@ -946,7 +974,7 @@ void GameList::ScanDirectory(std::unique_lock<std::recursive_mutex>& lock, const
 
     progress->SetStatusText(
       SmallString::from_format(TRANSLATE_FS("GameList", "Scanning '{}'..."), Path::GetFileName(ffd.FileName)));
-    ScanFile(lock, std::move(ffd.FileName), ffd.ModificationTime, played_time_map, custom_attributes_ini,
+    ScanFile(lock, std::move(ffd.FileName), ffd.ModificationTime, played_time_map, custom_attributes_ini, categories,
              achievements_progress, path_in_cache, cache_writer);
     progress->SetProgressValue(files_scanned);
   }
@@ -957,12 +985,12 @@ void GameList::ScanDirectory(std::unique_lock<std::recursive_mutex>& lock, const
 
 bool GameList::AddFileFromCache(CacheMap& cache_map, const std::string& path, const std::string& path_in_cache,
                                 std::time_t timestamp, const PlayedTimeMap& played_time_map,
-                                const INISettingsInterface& custom_attributes_ini,
+                                const INISettingsInterface& custom_attributes_ini, CategoryList& categories,
                                 const Achievements::ProgressDatabase& achievements_progress)
 {
   Entry entry;
   if (!GetGameListEntryFromCache(cache_map, path_in_cache.empty() ? path : path_in_cache, &entry, custom_attributes_ini,
-                                 achievements_progress) ||
+                                 categories, achievements_progress) ||
       entry.last_modified_time != timestamp)
   {
     return false;
@@ -989,15 +1017,15 @@ bool GameList::AddFileFromCache(CacheMap& cache_map, const std::string& path, co
 
 void GameList::ScanFile(std::unique_lock<std::recursive_mutex>& lock, std::string path, std::time_t timestamp,
                         const PlayedTimeMap& played_time_map, const INISettingsInterface& custom_attributes_ini,
-                        const Achievements::ProgressDatabase& achievements_progress, const std::string& path_for_cache,
-                        BinaryFileWriter& cache_writer)
+                        CategoryList& categories, const Achievements::ProgressDatabase& achievements_progress,
+                        const std::string& path_for_cache, BinaryFileWriter& cache_writer)
 {
   VERBOSE_LOG("Scanning '{}'...", path);
 
   Entry entry;
   if (PopulateEntryFromPath(path, &entry))
   {
-    ApplyCustomAttributes(path_for_cache.empty() ? path : path_for_cache, &entry, custom_attributes_ini);
+    ApplyCustomAttributes(path_for_cache.empty() ? path : path_for_cache, &entry, custom_attributes_ini, categories);
 
     if (entry.IsDisc())
       PopulateEntryAchievements(&entry, achievements_progress);
@@ -1069,9 +1097,9 @@ bool GameList::RescanCustomAttributesForPath(const std::string& path, const INIS
     entry.total_played_time = iter->second.total_played_time;
   }
 
-  ApplyCustomAttributes(entry.path, &entry, custom_attributes_ini);
-
+  // categories are shared with the current entries, so they can only be assigned under the lock
   std::unique_lock lock(s_state.mutex);
+  ApplyCustomAttributes(entry.path, &entry, custom_attributes_ini, s_state.categories);
 
   // replace if present
   auto it = std::find_if(s_state.entries.begin(), s_state.entries.end(),
@@ -1093,7 +1121,7 @@ void GameList::NotifyHostOfEntryChange(const Entry* entry)
 }
 
 void GameList::ApplyCustomAttributes(const std::string& path, Entry* entry,
-                                     const INISettingsInterface& custom_attributes_ini)
+                                     const INISettingsInterface& custom_attributes_ini, CategoryList& categories)
 {
   std::string temp_path;
   const std::string& section = GetCustomPropertiesSection(path, &temp_path);
@@ -1139,6 +1167,32 @@ void GameList::ApplyCustomAttributes(const std::string& path, Entry* entry,
       WARNING_LOG("Invalid language '{}' in custom attributes for '{}'", custom_language_str.value(), path);
     }
   }
+
+  for (const std::string& category_name :
+       custom_attributes_ini.GetStringList(section.c_str(), CUSTOM_PROPERTIES_CATEGORY_KEY))
+  {
+    if (category_name.empty())
+      continue;
+
+    const std::optional<u32> category = GetOrAddCategory(categories, category_name);
+    if (category.has_value())
+      entry->categories |= (static_cast<u64>(1) << category.value());
+    else
+      WARNING_LOG("Too many categories, ignoring '{}' for '{}'", category_name, path);
+  }
+}
+
+std::optional<u32> GameList::GetOrAddCategory(CategoryList& categories, std::string_view name)
+{
+  const auto it = std::ranges::find(categories, name);
+  if (it != categories.end())
+    return static_cast<u32>(std::distance(categories.begin(), it));
+
+  if (categories.size() >= MAX_CATEGORIES)
+    return std::nullopt;
+
+  categories.emplace_back(name);
+  return static_cast<u32>(categories.size() - 1);
 }
 
 void GameList::SetCustomSerialOnEntry(Entry* entry, std::string serial, bool update_played_time)
@@ -1475,6 +1529,9 @@ void GameList::Refresh(std::unique_lock<std::recursive_mutex>& lock, const ScanD
   std::vector<Entry> old_entries;
   old_entries.swap(s_state.entries);
 
+  // category indices are reassigned by the scan, but the old entries still refer to the current names
+  CategoryList categories = {FAVORITES_CATEGORY_NAME};
+
   // don't hold mutex while loading stuff
   lock.unlock();
 
@@ -1498,15 +1555,17 @@ void GameList::Refresh(std::unique_lock<std::recursive_mutex>& lock, const ScanD
         break;
 
       ScanDirectory(lock, dir, recursive, only_cache, dirs.excluded_paths, cache_map, played_time,
-                    custom_attributes_ini, achievements_progress, cache_writer, progress);
+                    custom_attributes_ini, categories, achievements_progress, cache_writer, progress);
       progress->SetProgressValue(++directory_counter);
     }
   }
 
   lock.lock();
 
+  s_state.categories = std::move(categories);
+
   // merge multi-disc games
-  CreateDiscSetEntries(lock, dirs.excluded_paths, played_time, custom_attributes_ini);
+  CreateDiscSetEntries(lock, dirs.excluded_paths, played_time, custom_attributes_ini, s_state.categories);
 
   // all done
   s_state.game_list_loaded = ListState::Loaded;
@@ -1563,7 +1622,7 @@ void GameList::RefreshDiscSetEntries()
   custom_attributes_ini.Load();
 
   std::unique_lock lock(s_state.mutex);
-  CreateDiscSetEntries(lock, excluded_paths, played_time, custom_attributes_ini);
+  CreateDiscSetEntries(lock, excluded_paths, played_time, custom_attributes_ini, s_state.categories);
 
   for (size_t i = 0; i < s_state.entries.size(); i++)
   {
@@ -1588,7 +1647,7 @@ GameList::EntryList GameList::TakeEntryList()
 void GameList::CreateDiscSetEntries(std::unique_lock<std::recursive_mutex>& lock,
                                     const std::vector<std::string>& excluded_paths,
                                     const PlayedTimeMap& played_time_map,
-                                    const INISettingsInterface& custom_attributes_ini)
+                                    const INISettingsInterface& custom_attributes_ini, CategoryList& categories)
 {
   for (size_t i = 0; i < s_state.entries.size(); i++)
   {
@@ -1670,7 +1729,7 @@ void GameList::CreateDiscSetEntries(std::unique_lock<std::recursive_mutex>& lock
     }
 
     DEV_LOG("Created disc set {} from {} entries", dsentry->title, num_parts);
-    ApplyCustomAttributes(set_entry.path, &set_entry, custom_attributes_ini);
+    ApplyCustomAttributes(set_entry.path, &set_entry, custom_attributes_ini, categories);
 
     // we have to do the exclusion check at the end, because otherwise the individual discs get added
     if (!IsPathExcluded(excluded_paths, dsentry->title))
@@ -2341,6 +2400,96 @@ std::optional<DiscRegion> GameList::GetCustomRegionForPath(const std::string_vie
     return entry->region;
   else
     return std::nullopt;
+}
+
+bool GameList::PutCustomPropertiesListItem(INISettingsInterface& ini, const std::string& path, const char* field,
+                                           const char* value, bool add)
+{
+  ini.Load();
+
+  std::string temp_path;
+  const std::string& section = GetCustomPropertiesSection(path, &temp_path);
+
+  if (add)
+  {
+    ini.AddToStringList(section.c_str(), field, value);
+  }
+  else
+  {
+    ini.RemoveFromStringList(section.c_str(), field, value);
+    ini.RemoveEmptySections();
+  }
+
+  Error error;
+  if (!ini.Save(&error))
+  {
+    ERROR_LOG("Failed to save custom attributes: {}", error.GetDescription());
+    return false;
+  }
+
+  return true;
+}
+
+bool GameList::SetCategoryForPath(const std::string& path, u32 category, bool member)
+{
+  std::string category_name;
+  {
+    const auto lock = GetLock();
+    if (category >= s_state.categories.size())
+      return false;
+
+    category_name = s_state.categories[category];
+  }
+
+  INISettingsInterface custom_attributes_ini(GetCustomPropertiesFile());
+  if (!PutCustomPropertiesListItem(custom_attributes_ini, path, CUSTOM_PROPERTIES_CATEGORY_KEY, category_name.c_str(),
+                                   member))
+  {
+    return false;
+  }
+
+  // Don't need to rescan, since categories only come from the custom properties. A refresh in the meantime may have
+  // reassigned the index, but it will have read the updated file as well.
+  const auto lock = GetLock();
+  Entry* entry = GetMutableEntryForPath(path);
+  if (entry && category < s_state.categories.size() && s_state.categories[category] == category_name)
+  {
+    const u64 bit = static_cast<u64>(1) << category;
+    entry->categories = member ? (entry->categories | bit) : (entry->categories & ~bit);
+    NotifyHostOfEntryChange(entry);
+  }
+
+  return true;
+}
+
+bool GameList::SetCategoryForPath(const std::string& path, std::string_view category_name, bool member)
+{
+  std::optional<u32> category;
+  {
+    const auto lock = GetLock();
+    category = GetOrAddCategory(s_state.categories, category_name);
+  }
+
+  if (!category.has_value())
+  {
+    ERROR_LOG("Too many categories, cannot add '{}'", category_name);
+    return false;
+  }
+
+  return SetCategoryForPath(path, category.value(), member);
+}
+
+const std::vector<std::string>& GameList::GetCategoryNames()
+{
+  return s_state.categories;
+}
+
+std::string GameList::GetCategoryDisplayName(u32 category)
+{
+  if (category == FAVORITES_CATEGORY)
+    return TRANSLATE_STR("GameList", "Favorites");
+
+  return (category < s_state.categories.size()) ? s_state.categories[category] : std::string();
 }
 
 static constexpr const char MEMCARD_TIMESTAMP_CACHE_SIGNATURE[] = {'M', 'C', 'D', 'I', 'C', 'N', '0', '3'};

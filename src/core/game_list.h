@@ -67,6 +67,11 @@ enum class IconSource : u8
   MaxCount,
 };
 
+/// Categories are identified by their bit index in Entry::categories. The built-in favorites category is always
+/// present at index 0, other indices are assigned to category names as they are found while scanning.
+inline constexpr u32 FAVORITES_CATEGORY = 0;
+inline constexpr u32 MAX_CATEGORIES = 64;
+
 struct Entry
 {
   Entry();
@@ -99,6 +104,8 @@ struct Entry
   std::time_t last_played_time = 0;
   std::time_t total_played_time = 0;
 
+  u64 categories = 0;
+
   std::array<u8, 16> achievements_hash = {};
   u32 achievements_game_id = 0;
   u16 unlocked_achievements = 0;
@@ -124,6 +131,8 @@ struct Entry
   ALWAYS_INLINE bool IsDiscSet() const { return (type == EntryType::DiscSet); }
   ALWAYS_INLINE bool IsDiscOrDiscSet() const { return (type == EntryType::Disc || type == EntryType::DiscSet); }
   ALWAYS_INLINE bool HasCustomLanguage() const { return (custom_language != GameDatabase::Language::MaxCount); }
+  ALWAYS_INLINE bool IsInCategory(u32 category) const { return ((categories >> category) & 1u) != 0; }
+  ALWAYS_INLINE bool IsFavorite() const { return IsInCategory(FAVORITES_CATEGORY); }
   ALWAYS_INLINE EntryType GetSortType() const { return (type == EntryType::DiscSet) ? EntryType::Disc : type; }
   ALWAYS_INLINE const GameDatabase::DiscSetEntry* GetDiscSetEntry() const
   {
@@ -145,7 +154,8 @@ const char* GetEntryTypeDisplayName(EntryType type);
 const char* GetColumnName(Column column);
 const char* GetColumnDisplayName(Column column);
 std::optional<Column> ParseColumnName(std::string_view name);
-bool CompareEntryLessThan(const Entry* left, const Entry* right, Column column);
+bool CompareEntryLessThan(const Entry* left, const Entry* right, Column column, bool favorites_first = false,
+                          bool reversed = false);
 bool CompareEntryTitlesLessThan(const Entry* left, const Entry* right);
 
 const char* GetIconSourceName(IconSource source);
@@ -229,6 +239,18 @@ bool SaveCustomRegionForPath(const std::string& path, const std::optional<DiscRe
 bool SaveCustomLanguageForPath(const std::string& path, const std::optional<GameDatabase::Language> custom_language);
 std::optional<DiscRegion> GetCustomRegionForPath(const std::string_view path);
 
+/// Adds the path to, or removes it from, a category.
+bool SetCategoryForPath(const std::string& path, u32 category, bool member);
+
+/// Adds the path to, or removes it from, a category by name. The category is created if it does not exist.
+bool SetCategoryForPath(const std::string& path, std::string_view category_name, bool member);
+
+/// Returns the category names, indexed by their bit in Entry::categories. Requires the lock.
+const std::vector<std::string>& GetCategoryNames();
+
+/// Returns the name of a category for display, translating the built-in favorites category. Requires the lock.
+std::string GetCategoryDisplayName(u32 category);
+
 /// Returns the image for a game from the selected source: its cover, memory card icon or achievements badge. Automatic
 /// is the memory card icon, falling back to the achievements badge. Returns an empty string for None, or when the
 /// source has no image for the game.
@@ -292,6 +314,7 @@ extern const char* const SETTING_KEY_MERGE_DISC_SETS;
 extern const char* const SETTING_KEY_GRID_VIEW;
 extern const char* const SETTING_KEY_FULLSCREENUI_VIEW;
 extern const char* const SETTING_KEY_COVER_TITLES;
+extern const char* const SETTING_KEY_FAVORITES_FIRST;
 inline constexpr bool DEFAULT_LOCALIZED_TITLES = true;
 inline constexpr Column DEFAULT_SORT_COLUMN = Column::Title;
 inline constexpr bool DEFAULT_SORT_REVERSED = false;
@@ -299,6 +322,7 @@ inline constexpr IconSource DEFAULT_ICON_SOURCE = IconSource::Automatic;
 inline constexpr bool DEFAULT_MERGE_DISC_SETS = true;
 inline constexpr bool DEFAULT_GRID_VIEW = false;
 inline constexpr bool DEFAULT_COVER_TITLES = true;
+inline constexpr bool DEFAULT_FAVORITES_FIRST = true;
 
 } // namespace GameList
 
