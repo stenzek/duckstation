@@ -1,5 +1,5 @@
-// SPDX-FileCopyrightText: 2019-2024 Connor McLaughlin <stenzek@gmail.com>
-// SPDX-License-Identifier: CC-BY-NC-ND-4.0
+// SPDX-FileCopyrightText: 2019-2026 Connor McLaughlin <stenzek@gmail.com>
+// SPDX-License-Identifier: PolyForm-Strict-1.0.0
 
 #pragma once
 
@@ -73,6 +73,7 @@ protected:
   void Compile_mult(CompileFlags cf, bool sign);
   void Compile_mult(CompileFlags cf) override;
   void Compile_multu(CompileFlags cf) override;
+  void Compile_mult_ticks(bool sign) override;
   void Compile_div(CompileFlags cf) override;
   void Compile_divu(CompileFlags cf) override;
   void TestOverflow(const biscuit::GPR& long_res, const biscuit::GPR& res, const biscuit::GPR& reg_to_discard);

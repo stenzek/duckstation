@@ -1,5 +1,5 @@
-// SPDX-FileCopyrightText: 2019-2024 Connor McLaughlin <stenzek@gmail.com>
-// SPDX-License-Identifier: CC-BY-NC-ND-4.0
+// SPDX-FileCopyrightText: 2019-2026 Connor McLaughlin <stenzek@gmail.com>
+// SPDX-License-Identifier: PolyForm-Strict-1.0.0
 
 #include "cpu_recompiler_arm32.h"
 #include "cpu_core_private.h"
@@ -811,10 +811,11 @@ void CPU::ARM32Recompiler::EndAndLinkBlock(const std::optional<u32>& newpc, bool
 
   // save cycles for event test
   const TickCount cycles = std::exchange(m_cycles, 0);
+  const TickCount muldiv_done_cycle = m_dirty_muldiv_done_cycle ? 0 : m_muldiv_done_cycle;
 
   // pending_ticks += cycles
   // if (pending_ticks >= downcount) { dispatch_event(); }
-  if (do_event_test || m_gte_done_cycle > cycles || cycles > 0)
+  if (do_event_test || m_gte_done_cycle > cycles || muldiv_done_cycle > cycles || cycles > 0)
     armAsm->ldr(RARG1, PTR(&g_state.pending_ticks));
   if (do_event_test)
     armAsm->ldr(RARG2, PTR(&g_state.downcount));
@@ -824,6 +825,11 @@ void CPU::ARM32Recompiler::EndAndLinkBlock(const std::optional<u32>& newpc, bool
   {
     armAsm->add(RARG3, RARG1, armCheckAddSubConstant(m_gte_done_cycle - cycles));
     armAsm->str(RARG3, PTR(&g_state.gte_completion_tick));
+  }
+  if (muldiv_done_cycle > cycles)
+  {
+    armAsm->add(RARG3, RARG1, armCheckAddSubConstant(muldiv_done_cycle - cycles));
+    armAsm->str(RARG3, PTR(&g_state.muldiv_completion_tick));
   }
   if (do_event_test)
     armAsm->cmp(RARG1, RARG2);
@@ -1108,6 +1114,7 @@ void CPU::ARM32Recompiler::Flush(u32 flags)
     if (m_cycles > 0)
     {
       armAsm->add(RARG1, RARG1, armCheckAddSubConstant(m_cycles));
+      m_muldiv_done_cycle = std::max<TickCount>(m_muldiv_done_cycle - m_cycles, 0);
       m_cycles = 0;
     }
 
@@ -1116,6 +1123,25 @@ void CPU::ARM32Recompiler::Flush(u32 flags)
     armAsm->add(hi, RARG1, RARG2, 1);
     armAsm->str(RARG1, PTR(&g_state.pending_ticks));
     m_dirty_gte_done_cycle = false;
+  }
+
+  if (flags & FLUSH_MULDIV_STALL_FROM_STATE && m_dirty_muldiv_done_cycle)
+  {
+    armAsm->ldr(RARG1, PTR(&g_state.pending_ticks));
+    armAsm->ldr(RARG2, PTR(&g_state.muldiv_completion_tick));
+    if (m_cycles > 0)
+    {
+      armAsm->add(RARG1, RARG1, armCheckAddSubConstant(m_cycles));
+      m_gte_done_cycle = std::max<TickCount>(m_gte_done_cycle - m_cycles, 0);
+      m_cycles = 0;
+    }
+
+    // pending_ticks = max(pending_ticks, muldiv_completion_tick)
+    armAsm->cmp(RARG2, RARG1);
+    armAsm->mov(hi, RARG1, RARG2);
+    armAsm->str(RARG1, PTR(&g_state.pending_ticks));
+    m_muldiv_done_cycle = 0;
+    m_dirty_muldiv_done_cycle = false;
   }
 
   if (flags & FLUSH_GTE_DONE_CYCLE && m_gte_done_cycle > m_cycles)
@@ -1128,6 +1154,7 @@ void CPU::ARM32Recompiler::Flush(u32 flags)
       armAsm->add(RARG1, RARG1, armCheckAddSubConstant(m_cycles));
       armAsm->str(RARG1, PTR(&g_state.pending_ticks));
       m_gte_done_cycle -= m_cycles;
+      m_muldiv_done_cycle = std::max<TickCount>(m_muldiv_done_cycle - m_cycles, 0);
       m_cycles = 0;
     }
 
@@ -1137,12 +1164,33 @@ void CPU::ARM32Recompiler::Flush(u32 flags)
     m_dirty_gte_done_cycle = true;
   }
 
+  if (flags & FLUSH_MULDIV_DONE_CYCLE && !m_dirty_muldiv_done_cycle && m_muldiv_done_cycle > m_cycles)
+  {
+    armAsm->ldr(RARG1, PTR(&g_state.pending_ticks));
+
+    // update cycles at the same time
+    if (flags & FLUSH_CYCLES && m_cycles > 0)
+    {
+      armAsm->add(RARG1, RARG1, armCheckAddSubConstant(m_cycles));
+      armAsm->str(RARG1, PTR(&g_state.pending_ticks));
+      m_gte_done_cycle = std::max<TickCount>(m_gte_done_cycle - m_cycles, 0);
+      m_muldiv_done_cycle -= m_cycles;
+      m_cycles = 0;
+    }
+
+    // keep the done cycle as an upper bound for the state value
+    armAsm->add(RARG1, RARG1, armCheckAddSubConstant(m_muldiv_done_cycle));
+    armAsm->str(RARG1, PTR(&g_state.muldiv_completion_tick));
+    m_dirty_muldiv_done_cycle = true;
+  }
+
   if (flags & FLUSH_CYCLES && m_cycles > 0)
   {
     armAsm->ldr(RARG1, PTR(&g_state.pending_ticks));
     armAsm->add(RARG1, RARG1, armCheckAddSubConstant(m_cycles));
     armAsm->str(RARG1, PTR(&g_state.pending_ticks));
     m_gte_done_cycle = std::max<TickCount>(m_gte_done_cycle - m_cycles, 0);
+    m_muldiv_done_cycle = std::max<TickCount>(m_muldiv_done_cycle - m_cycles, 0);
     m_cycles = 0;
   }
 }
@@ -1473,6 +1521,32 @@ void CPU::ARM32Recompiler::Compile_mult(CompileFlags cf)
 void CPU::ARM32Recompiler::Compile_multu(CompileFlags cf)
 {
   Compile_mult(cf, false);
+}
+
+void CPU::ARM32Recompiler::Compile_mult_ticks(bool sign)
+{
+  // Inline, because lr is allocatable and a call would clobber it.
+  MoveMIPSRegToReg(RARG1, inst->r.rs);
+
+  // rs = (rs < 0) ? ~rs : rs
+  if (sign)
+    armAsm->eor(RARG1, RARG1, Operand(RARG1, ASR, 31));
+
+  // pending_ticks = max(pending_ticks + cycles, muldiv_completion_tick)
+  armAsm->ldr(RARG2, PTR(&g_state.pending_ticks));
+  armAsm->ldr(RARG3, PTR(&g_state.muldiv_completion_tick));
+  armAsm->add(RARG2, RARG2, armCheckAddSubConstant(m_cycles));
+  armAsm->cmp(RARG3, RARG2);
+  armAsm->mov(hi, RARG2, RARG3);
+  armAsm->str(RARG2, PTR(&g_state.pending_ticks));
+
+  // muldiv_completion_tick = pending_ticks + GetMultTicks(rs)
+  armAsm->add(RARG3, RARG2, GetMultTicks(0u));
+  armAsm->cmp(RARG1, 0x800);
+  armAsm->add(hs, RARG3, RARG2, GetMultTicks(0x800u));
+  armAsm->cmp(RARG1, 0x100000);
+  armAsm->add(hs, RARG3, RARG2, GetMultTicks(0x100000u));
+  armAsm->str(RARG3, PTR(&g_state.muldiv_completion_tick));
 }
 
 void CPU::ARM32Recompiler::Compile_div(CompileFlags cf)

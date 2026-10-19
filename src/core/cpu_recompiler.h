@@ -1,5 +1,5 @@
-// SPDX-FileCopyrightText: 2019-2024 Connor McLaughlin <stenzek@gmail.com>
-// SPDX-License-Identifier: CC-BY-NC-ND-4.0
+// SPDX-FileCopyrightText: 2019-2026 Connor McLaughlin <stenzek@gmail.com>
+// SPDX-License-Identifier: PolyForm-Strict-1.0.0
 
 #pragma once
 
@@ -119,19 +119,23 @@ protected:
     FLUSH_GTE_DONE_CYCLE = (1 << 10),
     FLUSH_GTE_STALL_FROM_STATE = (1 << 11),
     FLUSH_INVALIDATE_SPECULATIVE_CONSTANTS = (1 << 12),
+    FLUSH_MULDIV_DONE_CYCLE = (1 << 13),
+    FLUSH_MULDIV_STALL_FROM_STATE = (1 << 14),
 
     FLUSH_FOR_C_CALL = (FLUSH_FREE_CALLER_SAVED_REGISTERS),
     FLUSH_FOR_LOADSTORE = (FLUSH_FREE_CALLER_SAVED_REGISTERS | FLUSH_CYCLES),
     FLUSH_FOR_BRANCH = (FLUSH_FLUSH_MIPS_REGISTERS),
-    FLUSH_FOR_EXCEPTION =
-      (FLUSH_CYCLES | FLUSH_GTE_DONE_CYCLE | FLUSH_LOAD_DELAY), // GTE cycles needed when a GTE instruction is next.
-    FLUSH_FOR_EARLY_BLOCK_EXIT =
-      (FLUSH_FLUSH_MIPS_REGISTERS | FLUSH_CYCLES | FLUSH_GTE_DONE_CYCLE | FLUSH_PC | FLUSH_LOAD_DELAY),
-    FLUSH_FOR_INTERPRETER = (FLUSH_FLUSH_MIPS_REGISTERS | FLUSH_INVALIDATE_MIPS_REGISTERS |
-                             FLUSH_FREE_CALLER_SAVED_REGISTERS | FLUSH_PC | FLUSH_CYCLES | FLUSH_INSTRUCTION_BITS |
-                             FLUSH_LOAD_DELAY | FLUSH_GTE_DONE_CYCLE | FLUSH_INVALIDATE_SPECULATIVE_CONSTANTS),
+    FLUSH_FOR_EXCEPTION = (FLUSH_CYCLES | FLUSH_GTE_DONE_CYCLE | FLUSH_MULDIV_DONE_CYCLE |
+                           FLUSH_LOAD_DELAY), // GTE cycles needed when a GTE instruction is next.
+    FLUSH_FOR_EARLY_BLOCK_EXIT = (FLUSH_FLUSH_MIPS_REGISTERS | FLUSH_CYCLES | FLUSH_GTE_DONE_CYCLE |
+                                  FLUSH_MULDIV_DONE_CYCLE | FLUSH_PC | FLUSH_LOAD_DELAY),
+    FLUSH_FOR_INTERPRETER =
+      (FLUSH_FLUSH_MIPS_REGISTERS | FLUSH_INVALIDATE_MIPS_REGISTERS | FLUSH_FREE_CALLER_SAVED_REGISTERS | FLUSH_PC |
+       FLUSH_CYCLES | FLUSH_INSTRUCTION_BITS | FLUSH_LOAD_DELAY | FLUSH_GTE_DONE_CYCLE | FLUSH_MULDIV_DONE_CYCLE |
+       FLUSH_INVALIDATE_SPECULATIVE_CONSTANTS),
     FLUSH_END_BLOCK = 0xFFFFFFFFu & ~(FLUSH_PC | FLUSH_CYCLES | FLUSH_GTE_DONE_CYCLE | FLUSH_INSTRUCTION_BITS |
-                                      FLUSH_GTE_STALL_FROM_STATE | FLUSH_INVALIDATE_SPECULATIVE_CONSTANTS),
+                                      FLUSH_GTE_STALL_FROM_STATE | FLUSH_INVALIDATE_SPECULATIVE_CONSTANTS |
+                                      FLUSH_MULDIV_DONE_CYCLE | FLUSH_MULDIV_STALL_FROM_STATE),
   };
 
   union CompileFlags
@@ -443,6 +447,11 @@ protected:
   static void MIPSSignedDivide(s32 num, s32 denom, u32* lo, u32* hi);
   static void MIPSUnsignedDivide(u32 num, u32 denom, u32* lo, u32* hi);
 
+  void AddMulDivTicks(TickCount ticks);
+  void StallUntilMulDivComplete();
+  void CompileMultTicks(bool sign);
+  virtual void Compile_mult_ticks(bool sign) = 0;
+
   void Compile_mfc0(CompileFlags cf);
   virtual void Compile_mtc0(CompileFlags cf) = 0;
   virtual void Compile_rfe(CompileFlags cf) = 0;
@@ -469,6 +478,7 @@ protected:
   u32 m_compiler_pc = 0;
   TickCount m_cycles = 0;
   TickCount m_gte_done_cycle = 0;
+  TickCount m_muldiv_done_cycle = 0;
 
   const Instruction* inst = nullptr;
   CodeCache::InstructionInfo* iinfo = nullptr;
@@ -479,6 +489,7 @@ protected:
   bool m_dirty_pc = false;
   bool m_dirty_instruction_bits = false;
   bool m_dirty_gte_done_cycle = false;
+  bool m_dirty_muldiv_done_cycle = false;
   bool m_block_ended = false;
 
   std::bitset<static_cast<size_t>(Reg::count)> m_constant_regs_valid = {};
@@ -499,10 +510,12 @@ protected:
   {
     TickCount cycles;
     TickCount gte_done_cycle;
+    TickCount muldiv_done_cycle;
     u32 compiler_pc;
     bool dirty_pc;
     bool dirty_instruction_bits;
     bool dirty_gte_done_cycle;
+    bool dirty_muldiv_done_cycle;
     bool block_ended;
     const Instruction* inst;
     CodeCache::InstructionInfo* iinfo;

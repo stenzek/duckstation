@@ -52,14 +52,7 @@ void Program::RunAt(u32 address, u32 runs)
   code.push_back(j(address + static_cast<u32>((code.size() - 1) * sizeof(u32))));
   code.push_back(nop());
 
-  // Writes to timers 0/1 start the CRTC event, which can't run without a GPU.
-  for (TimingEvent** event = TimingEvents::GetHeadEventPtr(); *event;)
-  {
-    if (std::strcmp((*event)->GetName(), "GPU CRTC Tick") == 0)
-      (*event)->Deactivate();
-    else
-      event = &(*event)->next;
-  }
+  DeactivateCRTCEvent();
 
   // Get rid of the previous program, this also makes the pages it was in writable again.
   CPU::CodeCache::InvalidateAllRAMBlocks();
@@ -69,6 +62,17 @@ void Program::RunAt(u32 address, u32 runs)
   {
     CPU::SetPC(address);
     CPU::Execute();
+  }
+}
+
+void DeactivateCRTCEvent()
+{
+  for (TimingEvent** event = TimingEvents::GetHeadEventPtr(); *event;)
+  {
+    if (std::strcmp((*event)->GetName(), "GPU CRTC Tick") == 0)
+      (*event)->Deactivate();
+    else
+      event = &(*event)->next;
   }
 }
 

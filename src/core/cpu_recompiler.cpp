@@ -1,5 +1,5 @@
-// SPDX-FileCopyrightText: 2019-2024 Connor McLaughlin <stenzek@gmail.com>
-// SPDX-License-Identifier: CC-BY-NC-ND-4.0
+// SPDX-FileCopyrightText: 2019-2026 Connor McLaughlin <stenzek@gmail.com>
+// SPDX-License-Identifier: PolyForm-Strict-1.0.0
 
 #include "cpu_recompiler.h"
 #include "cpu_code_cache.h"
@@ -119,6 +119,7 @@ void CPU::Recompiler::Recompiler::Reset(CodeCache::Block* block, u8* code_buffer
   m_compiler_pc = block->pc;
   m_cycles = 0;
   m_gte_done_cycle = 0;
+  m_muldiv_done_cycle = GetDivTicks(); // upper bound for an operation started in a previous block
   inst = nullptr;
   iinfo = nullptr;
   m_current_instruction_pc = 0;
@@ -126,6 +127,7 @@ void CPU::Recompiler::Recompiler::Reset(CodeCache::Block* block, u8* code_buffer
   m_dirty_pc = false;
   m_dirty_instruction_bits = false;
   m_dirty_gte_done_cycle = true;
+  m_dirty_muldiv_done_cycle = true;
   m_block_ended = false;
   m_constant_reg_values.fill(0);
   m_constant_regs_valid.reset();
@@ -1232,10 +1234,12 @@ void CPU::Recompiler::Recompiler::BackupHostState()
   HostStateBackup& bu = m_host_state_backup[m_host_state_backup_count];
   bu.cycles = m_cycles;
   bu.gte_done_cycle = m_gte_done_cycle;
+  bu.muldiv_done_cycle = m_muldiv_done_cycle;
   bu.compiler_pc = m_compiler_pc;
   bu.dirty_pc = m_dirty_pc;
   bu.dirty_instruction_bits = m_dirty_instruction_bits;
   bu.dirty_gte_done_cycle = m_dirty_gte_done_cycle;
+  bu.dirty_muldiv_done_cycle = m_dirty_muldiv_done_cycle;
   bu.block_ended = m_block_ended;
   bu.inst = inst;
   bu.iinfo = iinfo;
@@ -1270,6 +1274,7 @@ void CPU::Recompiler::Recompiler::RestoreHostState()
   iinfo = bu.iinfo;
   m_block_ended = bu.block_ended;
   m_dirty_gte_done_cycle = bu.dirty_gte_done_cycle;
+  m_dirty_muldiv_done_cycle = bu.dirty_muldiv_done_cycle;
   m_dirty_instruction_bits = bu.dirty_instruction_bits;
   m_dirty_pc = bu.dirty_pc;
   m_compiler_pc = bu.compiler_pc;
@@ -1280,6 +1285,7 @@ void CPU::Recompiler::Recompiler::RestoreHostState()
   m_next_load_delay_register = bu.next_load_delay_register;
   m_next_load_delay_value_register = bu.next_load_delay_value_register;
   m_gte_done_cycle = bu.gte_done_cycle;
+  m_muldiv_done_cycle = bu.muldiv_done_cycle;
   m_cycles = bu.cycles;
 }
 
@@ -1346,14 +1352,14 @@ void CPU::Recompiler::Recompiler::CompileInstruction()
         case InstructionFunct::jalr: CompileTemplate(&Recompiler::Compile_jalr_const, &Recompiler::Compile_jalr, nullptr, /*TF_WRITES_D |*/ TF_READS_S | TF_NO_NOP); SpecExec_jalr(); break;
         case InstructionFunct::syscall: Compile_syscall(); break;
         case InstructionFunct::break_: Compile_break(); break;
-        case InstructionFunct::mfhi: SpecCopyReg(inst->r.rd, Reg::hi); CompileMoveRegTemplate(inst->r.rd, Reg::hi, g_settings.gpu_pgxp_cpu); break;
-        case InstructionFunct::mthi: SpecCopyReg(Reg::hi, inst->r.rs); CompileMoveRegTemplate(Reg::hi, inst->r.rs, g_settings.gpu_pgxp_cpu); break;
-        case InstructionFunct::mflo: SpecCopyReg(inst->r.rd, Reg::lo); CompileMoveRegTemplate(inst->r.rd, Reg::lo, g_settings.gpu_pgxp_cpu); break;
-        case InstructionFunct::mtlo: SpecCopyReg(Reg::lo, inst->r.rs); CompileMoveRegTemplate(Reg::lo, inst->r.rs, g_settings.gpu_pgxp_cpu); break;
-        case InstructionFunct::mult: CompileTemplate(&Recompiler::Compile_mult_const, &Recompiler::Compile_mult, PGXPFN(CPU_MULT), TF_READS_S | TF_READS_T | TF_WRITES_LO | TF_WRITES_HI | TF_COMMUTATIVE); SpecExec_mult(); break;
-        case InstructionFunct::multu: CompileTemplate(&Recompiler::Compile_multu_const, &Recompiler::Compile_multu, PGXPFN(CPU_MULTU), TF_READS_S | TF_READS_T | TF_WRITES_LO | TF_WRITES_HI | TF_COMMUTATIVE); SpecExec_multu(); break;
-        case InstructionFunct::div: CompileTemplate(&Recompiler::Compile_div_const, &Recompiler::Compile_div, PGXPFN(CPU_DIV), TF_READS_S | TF_READS_T | TF_WRITES_LO | TF_WRITES_HI); SpecExec_div(); break;
-        case InstructionFunct::divu: CompileTemplate(&Recompiler::Compile_divu_const, &Recompiler::Compile_divu, PGXPFN(CPU_DIVU), TF_READS_S | TF_READS_T | TF_WRITES_LO | TF_WRITES_HI); SpecExec_divu(); break;
+        case InstructionFunct::mfhi: StallUntilMulDivComplete(); SpecCopyReg(inst->r.rd, Reg::hi); CompileMoveRegTemplate(inst->r.rd, Reg::hi, g_settings.gpu_pgxp_cpu); break;
+        case InstructionFunct::mthi: StallUntilMulDivComplete(); SpecCopyReg(Reg::hi, inst->r.rs); CompileMoveRegTemplate(Reg::hi, inst->r.rs, g_settings.gpu_pgxp_cpu); break;
+        case InstructionFunct::mflo: StallUntilMulDivComplete(); SpecCopyReg(inst->r.rd, Reg::lo); CompileMoveRegTemplate(inst->r.rd, Reg::lo, g_settings.gpu_pgxp_cpu); break;
+        case InstructionFunct::mtlo: StallUntilMulDivComplete(); SpecCopyReg(Reg::lo, inst->r.rs); CompileMoveRegTemplate(Reg::lo, inst->r.rs, g_settings.gpu_pgxp_cpu); break;
+        case InstructionFunct::mult: CompileMultTicks(true); CompileTemplate(&Recompiler::Compile_mult_const, &Recompiler::Compile_mult, PGXPFN(CPU_MULT), TF_READS_S | TF_READS_T | TF_WRITES_LO | TF_WRITES_HI | TF_COMMUTATIVE); SpecExec_mult(); break;
+        case InstructionFunct::multu: CompileMultTicks(false); CompileTemplate(&Recompiler::Compile_multu_const, &Recompiler::Compile_multu, PGXPFN(CPU_MULTU), TF_READS_S | TF_READS_T | TF_WRITES_LO | TF_WRITES_HI | TF_COMMUTATIVE); SpecExec_multu(); break;
+        case InstructionFunct::div: StallUntilMulDivComplete(); AddMulDivTicks(GetDivTicks()); CompileTemplate(&Recompiler::Compile_div_const, &Recompiler::Compile_div, PGXPFN(CPU_DIV), TF_READS_S | TF_READS_T | TF_WRITES_LO | TF_WRITES_HI); SpecExec_div(); break;
+        case InstructionFunct::divu: StallUntilMulDivComplete(); AddMulDivTicks(GetDivTicks()); CompileTemplate(&Recompiler::Compile_divu_const, &Recompiler::Compile_divu, PGXPFN(CPU_DIVU), TF_READS_S | TF_READS_T | TF_WRITES_LO | TF_WRITES_HI); SpecExec_divu(); break;
         case InstructionFunct::add: CompileTemplate(&Recompiler::Compile_add_const, &Recompiler::Compile_add, PGXPFN(CPU_ADD), TF_WRITES_D | TF_READS_S | TF_READS_T | TF_COMMUTATIVE | TF_CAN_OVERFLOW | TF_RENAME_WITH_ZERO_T); SpecExec_add(); break;
         case InstructionFunct::addu: CompileTemplate(&Recompiler::Compile_addu_const, &Recompiler::Compile_addu, PGXPFN(CPU_ADD), TF_WRITES_D | TF_READS_S | TF_READS_T | TF_COMMUTATIVE | TF_RENAME_WITH_ZERO_T); SpecExec_addu(); break;
         case InstructionFunct::sub: CompileTemplate(&Recompiler::Compile_sub_const, &Recompiler::Compile_sub, PGXPFN(CPU_SUB), TF_WRITES_D | TF_READS_S | TF_READS_T | TF_CAN_OVERFLOW | TF_RENAME_WITH_ZERO_T); SpecExec_sub(); break;
@@ -1858,7 +1864,7 @@ void CPU::Recompiler::Recompiler::CompileLoadStoreTemplate(
   // and ram loads would have normally used up all the cycles the GTE was busy for
   // inline scratchpad sites add the ram read ticks at runtime, including the read for swl/swr, so they need it too
   if ((!use_fastmem && !store) || inline_scratchpad)
-    Flush(FLUSH_GTE_DONE_CYCLE);
+    Flush(FLUSH_GTE_DONE_CYCLE | FLUSH_MULDIV_DONE_CYCLE);
 
   (this->*func)(cf, size, sign, use_fastmem, inline_scratchpad, addr);
 
@@ -2501,9 +2507,65 @@ void CPU::Recompiler::Recompiler::StallUntilGTEComplete()
   else
   {
     // switch to in block scheduling
+    // the stall takes an unknown number of cycles, so the mult/div completion can't stay in block
     DEBUG_LOG("Flushing GTE stall from state");
+    Flush(FLUSH_MULDIV_DONE_CYCLE);
     Flush(FLUSH_GTE_STALL_FROM_STATE);
   }
+}
+
+void CPU::Recompiler::Recompiler::AddMulDivTicks(TickCount ticks)
+{
+  m_muldiv_done_cycle = m_cycles + ticks;
+  m_dirty_muldiv_done_cycle = false;
+  DEBUG_LOG("Adding {} mult/div ticks", ticks);
+}
+
+void CPU::Recompiler::Recompiler::StallUntilMulDivComplete()
+{
+  // When dirty, the done cycle is an upper bound on the completion in the state.
+  if (!m_dirty_muldiv_done_cycle || m_muldiv_done_cycle <= m_cycles)
+  {
+    // simple case - in block scheduling
+    if (m_muldiv_done_cycle > m_cycles)
+    {
+      DEBUG_LOG("Stalling for {} ticks from mult/div", m_muldiv_done_cycle - m_cycles);
+      m_cycles = m_muldiv_done_cycle;
+    }
+
+    m_dirty_muldiv_done_cycle = false;
+  }
+  else
+  {
+    // switch to in block scheduling
+    // the stall takes an unknown number of cycles, so the GTE completion can't stay in block
+    DEBUG_LOG("Flushing mult/div stall from state");
+    Flush(FLUSH_GTE_DONE_CYCLE);
+    Flush(FLUSH_MULDIV_STALL_FROM_STATE);
+  }
+}
+
+void CPU::Recompiler::Recompiler::CompileMultTicks(bool sign)
+{
+  // Timing depends on the original rs, before any commutative swap.
+  const Reg rs = inst->r.rs;
+  if (HasConstantReg(rs))
+  {
+    StallUntilMulDivComplete();
+    AddMulDivTicks(sign ? GetMultTicks(GetConstantRegS32(rs)) : GetMultTicks(GetConstantRegU32(rs)));
+    return;
+  }
+
+  // Stall and completion are done at runtime, which also flushes cycles.
+  // The stall takes an unknown number of cycles, so the GTE completion can't stay in block.
+  if (!m_dirty_muldiv_done_cycle)
+    m_cycles = std::max(m_cycles, m_muldiv_done_cycle);
+  Flush(FLUSH_GTE_DONE_CYCLE);
+  Compile_mult_ticks(sign);
+  m_gte_done_cycle = 0;
+  m_cycles = 0;
+  m_muldiv_done_cycle = GetMultTicks(std::numeric_limits<u32>::max());
+  m_dirty_muldiv_done_cycle = true;
 }
 
 void CPU::Recompiler::BackpatchLoadStore(void* exception_pc, const CodeCache::LoadstoreBackpatchInfo& info,

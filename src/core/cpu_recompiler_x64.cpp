@@ -1,5 +1,5 @@
-// SPDX-FileCopyrightText: 2019-2024 Connor McLaughlin <stenzek@gmail.com>
-// SPDX-License-Identifier: CC-BY-NC-ND-4.0
+// SPDX-FileCopyrightText: 2019-2026 Connor McLaughlin <stenzek@gmail.com>
+// SPDX-License-Identifier: PolyForm-Strict-1.0.0
 
 #include "cpu_recompiler_x64.h"
 #include "cpu_code_cache_private.h"
@@ -227,6 +227,36 @@ u32 CPU::CodeCache::EmitASMFunctions(void* code, u32 code_size)
     cg->mov(RWARG2, cg->dword[PTR(&g_state.load_delay_value)]);
     cg->mov(cg->dword[PTR(&g_state.regs.r[0]) + RXARG1 * 4], RWARG2);
     cg->mov(cg->byte[PTR(&g_state.load_delay_reg)], static_cast<u8>(Reg::count));
+    cg->ret();
+  }
+
+  // RWARG1 = rs, RWARG2 = cycles to add. Only clobbers RWRET/RWARG1-3, so the register cache does not need flushing.
+  cg->align(FUNCTION_ALIGNMENT);
+  g_recompiler_functions.mult_ticks_signed = cg->getCurr();
+  {
+    // rs = (rs < 0) ? ~rs : rs
+    cg->mov(RWRET, RWARG1);
+    cg->sar(RWRET, 31);
+    cg->xor_(RWARG1, RWRET);
+  }
+  g_recompiler_functions.mult_ticks_unsigned = cg->getCurr();
+  {
+    // pending_ticks = max(pending_ticks + cycles, muldiv_completion_tick)
+    cg->add(RWARG2, cg->dword[PTR(&g_state.pending_ticks)]);
+    cg->mov(RWARG3, cg->dword[PTR(&g_state.muldiv_completion_tick)]);
+    cg->cmp(RWARG3, RWARG2);
+    cg->cmova(RWARG2, RWARG3);
+    cg->mov(cg->dword[PTR(&g_state.pending_ticks)], RWARG2);
+
+    // muldiv_completion_tick = pending_ticks + GetMultTicks(rs)
+    cg->lea(RWRET, cg->dword[RXARG2 + GetMultTicks(0u)]);
+    cg->lea(RWARG3, cg->dword[RXARG2 + GetMultTicks(0x800u)]);
+    cg->cmp(RWARG1, 0x800);
+    cg->cmovae(RWRET, RWARG3);
+    cg->lea(RWARG3, cg->dword[RXARG2 + GetMultTicks(0x100000u)]);
+    cg->cmp(RWARG1, 0x100000);
+    cg->cmovae(RWRET, RWARG3);
+    cg->mov(cg->dword[PTR(&g_state.muldiv_completion_tick)], RWRET);
     cg->ret();
   }
 
@@ -686,9 +716,10 @@ void CPU::X64Recompiler::EndAndLinkBlock(const std::optional<u32>& newpc, bool d
 
   // save cycles for event test
   const TickCount cycles = std::exchange(m_cycles, 0);
+  const TickCount muldiv_done_cycle = m_dirty_muldiv_done_cycle ? 0 : m_muldiv_done_cycle;
 
   // fast path when not doing an event test
-  if (!do_event_test && m_gte_done_cycle <= cycles)
+  if (!do_event_test && m_gte_done_cycle <= cycles && muldiv_done_cycle <= cycles)
   {
     if (cycles == 1)
       cg->inc(cg->dword[PTR(&g_state.pending_ticks)]);
@@ -705,7 +736,7 @@ void CPU::X64Recompiler::EndAndLinkBlock(const std::optional<u32>& newpc, bool d
   {
     // pending_ticks += cycles
     // if (pending_ticks >= downcount) { dispatch_event(); }
-    if (do_event_test || cycles > 0 || m_gte_done_cycle > cycles)
+    if (do_event_test || cycles > 0 || m_gte_done_cycle > cycles || muldiv_done_cycle > cycles)
       cg->mov(RWARG1, cg->dword[PTR(&g_state.pending_ticks)]);
     if (cycles > 0)
       cg->add(RWARG1, cycles);
@@ -714,6 +745,11 @@ void CPU::X64Recompiler::EndAndLinkBlock(const std::optional<u32>& newpc, bool d
       cg->mov(RWARG2, RWARG1);
       ((m_gte_done_cycle - cycles) == 1) ? cg->inc(RWARG2) : cg->add(RWARG2, m_gte_done_cycle - cycles);
       cg->mov(cg->dword[PTR(&g_state.gte_completion_tick)], RWARG2);
+    }
+    if (muldiv_done_cycle > cycles)
+    {
+      cg->lea(RWARG2, cg->dword[RXARG1 + (muldiv_done_cycle - cycles)]);
+      cg->mov(cg->dword[PTR(&g_state.muldiv_completion_tick)], RWARG2);
     }
     if (do_event_test)
       cg->cmp(RWARG1, cg->dword[PTR(&g_state.downcount)]);
@@ -1005,6 +1041,7 @@ void CPU::X64Recompiler::Flush(u32 flags)
     if (m_cycles > 0)
     {
       (m_cycles == 1) ? cg->inc(RWARG1) : cg->add(RWARG1, m_cycles);
+      m_muldiv_done_cycle = std::max<TickCount>(m_muldiv_done_cycle - m_cycles, 0);
       m_cycles = 0;
     }
 
@@ -1014,6 +1051,25 @@ void CPU::X64Recompiler::Flush(u32 flags)
     cg->cmova(RWARG1, RWARG2);
     cg->mov(cg->dword[PTR(&g_state.pending_ticks)], RWARG1);
     m_dirty_gte_done_cycle = false;
+  }
+
+  if (flags & FLUSH_MULDIV_STALL_FROM_STATE && m_dirty_muldiv_done_cycle)
+  {
+    cg->mov(RWARG1, cg->dword[PTR(&g_state.pending_ticks)]);
+    cg->mov(RWARG2, cg->dword[PTR(&g_state.muldiv_completion_tick)]);
+    if (m_cycles > 0)
+    {
+      (m_cycles == 1) ? cg->inc(RWARG1) : cg->add(RWARG1, m_cycles);
+      m_gte_done_cycle = std::max<TickCount>(m_gte_done_cycle - m_cycles, 0);
+      m_cycles = 0;
+    }
+
+    // pending_ticks = max(pending_ticks, muldiv_completion_tick)
+    cg->cmp(RWARG2, RWARG1);
+    cg->cmova(RWARG1, RWARG2);
+    cg->mov(cg->dword[PTR(&g_state.pending_ticks)], RWARG1);
+    m_muldiv_done_cycle = 0;
+    m_dirty_muldiv_done_cycle = false;
   }
 
   if (flags & FLUSH_GTE_DONE_CYCLE && m_gte_done_cycle > m_cycles)
@@ -1026,6 +1082,7 @@ void CPU::X64Recompiler::Flush(u32 flags)
       (m_cycles == 1) ? cg->inc(RWARG1) : cg->add(RWARG1, m_cycles);
       cg->mov(cg->dword[PTR(&g_state.pending_ticks)], RWARG1);
       m_gte_done_cycle -= m_cycles;
+      m_muldiv_done_cycle = std::max<TickCount>(m_muldiv_done_cycle - m_cycles, 0);
       m_cycles = 0;
     }
 
@@ -1035,11 +1092,32 @@ void CPU::X64Recompiler::Flush(u32 flags)
     m_dirty_gte_done_cycle = true;
   }
 
+  if (flags & FLUSH_MULDIV_DONE_CYCLE && !m_dirty_muldiv_done_cycle && m_muldiv_done_cycle > m_cycles)
+  {
+    cg->mov(RWARG1, cg->dword[PTR(&g_state.pending_ticks)]);
+
+    // update cycles at the same time
+    if (flags & FLUSH_CYCLES && m_cycles > 0)
+    {
+      (m_cycles == 1) ? cg->inc(RWARG1) : cg->add(RWARG1, m_cycles);
+      cg->mov(cg->dword[PTR(&g_state.pending_ticks)], RWARG1);
+      m_gte_done_cycle = std::max<TickCount>(m_gte_done_cycle - m_cycles, 0);
+      m_muldiv_done_cycle -= m_cycles;
+      m_cycles = 0;
+    }
+
+    // keep the done cycle as an upper bound for the state value
+    (m_muldiv_done_cycle == 1) ? cg->inc(RWARG1) : cg->add(RWARG1, m_muldiv_done_cycle);
+    cg->mov(cg->dword[PTR(&g_state.muldiv_completion_tick)], RWARG1);
+    m_dirty_muldiv_done_cycle = true;
+  }
+
   if (flags & FLUSH_CYCLES && m_cycles > 0)
   {
     (m_cycles == 1) ? cg->inc(cg->dword[PTR(&g_state.pending_ticks)]) :
                       cg->add(cg->dword[PTR(&g_state.pending_ticks)], m_cycles);
     m_gte_done_cycle = std::max<TickCount>(m_gte_done_cycle - m_cycles, 0);
+    m_muldiv_done_cycle = std::max<TickCount>(m_muldiv_done_cycle - m_cycles, 0);
     m_cycles = 0;
   }
 }
@@ -1376,6 +1454,14 @@ void CPU::X64Recompiler::Compile_mult(CompileFlags cf)
 void CPU::X64Recompiler::Compile_multu(CompileFlags cf)
 {
   Compile_mult(cf, false);
+}
+
+void CPU::X64Recompiler::Compile_mult_ticks(bool sign)
+{
+  MoveMIPSRegToReg(RWARG1, inst->r.rs);
+  cg->mov(RWARG2, m_cycles);
+  cg->call(sign ? CodeCache::g_recompiler_functions.mult_ticks_signed :
+                  CodeCache::g_recompiler_functions.mult_ticks_unsigned);
 }
 
 void CPU::X64Recompiler::Compile_div(CompileFlags cf)

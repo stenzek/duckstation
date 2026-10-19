@@ -277,6 +277,8 @@ struct RecompilerFunctions
   const void* interpret_block;
   const void* discard_and_recompile_block;
   const void* flush_load_delay;
+  const void* mult_ticks_signed;
+  const void* mult_ticks_unsigned;
 };
 
 extern RecompilerFunctions g_recompiler_functions;

@@ -84,6 +84,9 @@ inline constexpr CPUFastmemMode FASTMEM_MODES[] = {
 #endif
 };
 
+/// Changing the overclock and writes to timers 0/1 start the CRTC event, which can't run without a GPU.
+void DeactivateCRTCEvent();
+
 /// Reinitializes CPU and Bus memory while preserving the other test peripherals.
 void ResetMemory(CPURAMSize ram_size, CPUFastmemMode fastmem_mode);
 
