@@ -100,8 +100,8 @@ constexpr uint32_t div(Reg src, Reg tgt) { return tgtVal(tgt) | srcVal(src) | 0b
 constexpr uint32_t divu(Reg src, Reg tgt) { return tgtVal(tgt) | srcVal(src) | 0b011011; }
 constexpr uint32_t mfhi(Reg dst) { return dstVal(dst) | 0b010000; }
 constexpr uint32_t mflo(Reg dst) { return dstVal(dst) | 0b010010; }
-constexpr uint32_t mthi(Reg dst) { return dstVal(dst) | 0b010001; }
-constexpr uint32_t mtlo(Reg dst) { return dstVal(dst) | 0b010011; }
+constexpr uint32_t mthi(Reg src) { return srcVal(src) | 0b010001; }
+constexpr uint32_t mtlo(Reg src) { return srcVal(src) | 0b010011; }
 constexpr uint32_t mult(Reg src, Reg tgt) { return tgtVal(tgt) | srcVal(src) | 0b011000; }
 constexpr uint32_t multu(Reg src, Reg tgt) { return tgtVal(tgt) | srcVal(src) | 0b011001; }
 
