@@ -3150,7 +3150,8 @@ float4 SampleFromVRAM(TEXPAGE_VALUE texpage, DECLARE_UV_LIMITS(float2 coords, fl
 
   ss << R"(
 {
-  uint3 vertcol = uint3(v_col0.rgb * float3(255.0, 255.0, 255.0));
+  // Round half up like the PSX, with the same bias as FloatToIntegerCoords().
+  uint3 vertcol = uint3(floor(v_col0.rgb * float3(255.0, 255.0, 255.0) + (0.5 + 1.0 / 8192.0)));
   uint2 fragpos = uint2(v_pos.xy);
 
   bool semitransparent;
