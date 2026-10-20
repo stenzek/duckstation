@@ -141,13 +141,13 @@ std::string GPU_HW_ShaderGen::GenerateBatchVertexShader(const BatchVertexShaderS
   {
     if (sel.uv_limits)
     {
-      DeclareVertexEntryPoint(ss, {"float4 a_pos", "float4 a_col0", "uint a_tex0", "uint a_tex1", "float4 a_tex2"}, 1,
+      DeclareVertexEntryPoint(ss, {"float4 a_pos", "float4 a_col0", "uint a_tex0", "int2 a_tex1", "float4 a_tex2"}, 1,
                               1, {{"nointerpolation", "float4 v_uv_limits"}}, false, "", sel.msaa,
                               sel.per_sample_shading, sel.disable_color_perspective);
     }
     else
     {
-      DeclareVertexEntryPoint(ss, {"float4 a_pos", "float4 a_col0", "uint a_tex0", "uint a_tex1"}, 1, 1, {}, false, "",
+      DeclareVertexEntryPoint(ss, {"float4 a_pos", "float4 a_col0", "uint a_tex0", "int4 a_tex1"}, 1, 1, {}, false, "",
                               sel.msaa, sel.per_sample_shading, sel.disable_color_perspective);
     }
   }
@@ -155,7 +155,7 @@ std::string GPU_HW_ShaderGen::GenerateBatchVertexShader(const BatchVertexShaderS
   {
     if (sel.uv_limits)
     {
-      DeclareVertexEntryPoint(ss, {"float4 a_pos", "float4 a_col0", "uint a_tex0", "uint a_tex1", "float4 a_tex2"}, 1,
+      DeclareVertexEntryPoint(ss, {"float4 a_pos", "float4 a_col0", "uint a_tex0", "int2 a_tex1", "float4 a_tex2"}, 1,
                               1,
                               {{"nointerpolation", sel.palette ? "uint4 v_texpage" : "uint2 v_texpage"},
                                {"nointerpolation", "float4 v_uv_limits"}},
@@ -163,7 +163,7 @@ std::string GPU_HW_ShaderGen::GenerateBatchVertexShader(const BatchVertexShaderS
     }
     else
     {
-      DeclareVertexEntryPoint(ss, {"float4 a_pos", "float4 a_col0", "uint a_tex0", "uint a_tex1"}, 1, 1,
+      DeclareVertexEntryPoint(ss, {"float4 a_pos", "float4 a_col0", "uint a_tex0", "int4 a_tex1"}, 1, 1,
                               {{"nointerpolation", sel.palette ? "uint4 v_texpage" : "uint2 v_texpage"}}, false, "",
                               sel.msaa, sel.per_sample_shading, sel.disable_color_perspective);
     }
@@ -210,18 +210,21 @@ std::string GPU_HW_ShaderGen::GenerateBatchVertexShader(const BatchVertexShaderS
 
   v_col0 = a_col0;
   #if TEXTURED
-    v_tex0 = float2(uint2(a_tex0 & 0xFFFFu, a_tex0 >> 16));
+    v_tex0 = float2(a_tex1.xy);
+    #if !UPSCALED && !UV_LIMITS
+      v_tex0 += float2(a_tex1.zw) * (1.0 / 4096.0);
+    #endif
     #if !PALETTE && !PAGE_TEXTURE && !DISABLE_UPSCALED_DIRECT_TEXTURES
       v_tex0 *= u_resolution_scale;
     #endif
 
     #if !PAGE_TEXTURE
       // base_x,base_y,palette_x,palette_y
-      v_texpage.x = (a_tex1 & 15u) * 64u;
-      v_texpage.y = (((a_tex1 >> 4) & 1u) * 256u) + (((a_tex1 >> 11) & 1u) * 512u);
+      v_texpage.x = (a_tex0 & 15u) * 64u;
+      v_texpage.y = (((a_tex0 >> 4) & 1u) * 256u) + (((a_tex0 >> 11) & 1u) * 512u);
       #if PALETTE
-        v_texpage.z = ((a_tex1 >> 16) & 63u) * 16u;
-        v_texpage.w = ((a_tex1 >> 22) & 1023u);
+        v_texpage.z = ((a_tex0 >> 16) & 63u) * 16u;
+        v_texpage.w = ((a_tex0 >> 22) & 1023u);
       #endif
     #endif
 
@@ -2986,8 +2989,11 @@ uint2 FloatToIntegerCoords(DECLARE_UV_LIMITS(float2 coords, float4 uv_limits))
   // With the vertex offset applied at 1x resolution scale, we want to round the texture coordinates.
   // Floor them otherwise, as it currently breaks when upscaling as the vertex offset is not applied.
   // Apply UV limits in the opposite order, because flooring will never round up, whereas rounding can.
+  // At 1x, round half up like the PSX. ComputeNativeTexCoordOffsets() produces multiples of 1/4096 without UV limits,
+  // so bias by half of that to stop interpolation error from crossing a boundary. This only holds for ordinary
+  // gradients, thin triangles with very steep gradients have more fp32 interpolation error than the bias covers.
 #if UPSCALED == 0 || FORCE_ROUND_TEXCOORDS != 0
-  float2 rounded_coords = roundEven(coords);
+  float2 rounded_coords = (UPSCALED == 0) ? floor(coords + (0.5 + 1.0 / 8192.0)) : roundEven(coords);
   float2 clamped_coords = APPLY_UV_LIMITS(rounded_coords, uv_limits);
   return uint2(clamped_coords);
 #else

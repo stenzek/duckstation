@@ -127,6 +127,8 @@ private:
     u32 texpage;
     u16 u; // 16-bit texcoords are needed for 256 extent rectangles
     u16 v;
+    // Without UV limits, holds two signed 16-bit texcoord offsets in 1/4096 texel units at 1x (see
+    // ComputeNativeTexCoordOffsets()), read together with u/v as one 4x16-bit attribute.
     u32 uv_limits;
 
     void Set(float x_, float y_, float z_, float w_, u32 color_, u32 texpage_, u16 packed_texcoord, u32 uv_limits_);
@@ -134,6 +136,9 @@ private:
     static u32 PackUVLimits(u32 min_u, u32 max_u, u32 min_v, u32 max_v);
     void SetUVLimits(u32 min_u, u32 max_u, u32 min_v, u32 max_v);
   };
+
+  static_assert(sizeof(BatchVertex) == 32);
+  static_assert(OFFSETOF(BatchVertex, uv_limits) == OFFSETOF(BatchVertex, u) + 4);
 
   struct BatchConfig
   {
@@ -259,13 +264,17 @@ private:
   static void ComputeUVPartialDerivatives(const BatchVertex* vertices, float* dudx, float* dudy, float* dvdx,
                                           float* dvdy, float* xy_area, s32* uv_area);
 
+  /// Computes texture coordinate offsets that replicate the PSX's fixed-point interpolation at native resolution.
+  static void ComputeNativeTexCoordOffsets(BatchVertex* v0, BatchVertex* v1, BatchVertex* v2);
+
   /// Handles quads with flipped texture coordinate directions.
   void HandleFlippedQuadTextureCoordinates(const GPUBackendDrawCommand* cmd, BatchVertex* vertices);
   bool IsPossibleSpritePolygon(const BatchVertex* vertices) const;
   bool ExpandLineTriangles(BatchVertex* vertices);
 
   /// Computes polygon U/V boundaries, and for overlap with the current texture page.
-  void ComputePolygonUVLimits(const GPUBackendDrawCommand* cmd, BatchVertex* vertices, u32 num_vertices);
+  void ComputePolygonUVLimits(const GPUBackendDrawCommand* cmd, BatchVertex* vertices, u32 num_vertices,
+                              bool clamp_uvs);
 
   /// Sets the depth test flag for PGXP depth buffering.
   void SetBatchDepthBuffer(const GPUBackendDrawCommand* cmd, bool enabled);
