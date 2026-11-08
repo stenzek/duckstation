@@ -617,13 +617,14 @@ void GameListModel::loadOrGenerateIcon(const GameList::Entry* ge)
     };
     static constexpr auto finish_load = [](const std::span<const u8> data, std::string&& path, std::string&& serial,
                                            const QPointer<GameListModel>& list, int icon_size,
-                                           GameList::IconSource icon_source, qreal dpr, const TinyString& extension) {
+                                           GameList::IconSource icon_source, bool is_memory_card_icon, qreal dpr,
+                                           const TinyString& extension) {
       QImage image;
       if (!image.loadFromData(data.data(), static_cast<int>(data.size()), extension.c_str()))
         return;
 
       image.setDevicePixelRatio(dpr);
-      if (icon_source == GameList::IconSource::MemoryCard)
+      if (is_memory_card_icon)
       {
         resizeGameIcon(image, icon_size);
       }
@@ -678,21 +679,23 @@ void GameListModel::loadOrGenerateIcon(const GameList::Entry* ge)
             if (data.empty())
               return;
 
-            finish_load(data, std::move(path), std::move(serial), list, icon_size, icon_source, dpr, extension);
+            finish_load(data, std::move(path), std::move(serial), list, icon_size, icon_source, false, dpr,
+                        extension);
           });
       }
 
       if (result.status() == HTTPCache::LookupStatus::Hit)
-        finish_load(result.value(), std::move(path), std::move(serial), list, icon_size, icon_source, dpr, extension);
+        finish_load(result.value(), std::move(path), std::move(serial), list, icon_size, icon_source, false, dpr,
+                    extension);
     }
     else
     {
-      // load immediately
+      // load immediately, local files other than covers are memory card icons
       std::optional<DynamicHeapArray<u8>> data = FileSystem::ReadBinaryFile(cover_path.c_str());
       if (data.has_value())
       {
-        finish_load(data->cspan(), std::move(path), std::move(serial), list, icon_size, icon_source, dpr,
-                    TinyString(Path::GetExtension(cover_path)));
+        finish_load(data->cspan(), std::move(path), std::move(serial), list, icon_size, icon_source,
+                    icon_source != GameList::IconSource::Cover, dpr, TinyString(Path::GetExtension(cover_path)));
       }
     }
   });
@@ -915,7 +918,8 @@ void GameListModel::setIconSource(GameList::IconSource source)
 
 bool GameListModel::hasMemoryCardIcons() const
 {
-  return (m_icon_source == GameList::IconSource::MemoryCard || m_icon_source == GameList::IconSource::Achievements);
+  return (m_icon_source == GameList::IconSource::Automatic || m_icon_source == GameList::IconSource::MemoryCard ||
+          m_icon_source == GameList::IconSource::Achievements);
 }
 
 QIcon GameListModel::getIconForGame(const QString& path)
@@ -2271,6 +2275,7 @@ void GameListWidget::populateIconSourceMenu(QMenu* menu)
   // to avoid duplicating the strings so we use the GameList translation function instead
   static constexpr std::array<const char*, static_cast<size_t>(GameList::IconSource::MaxCount)> icons = {{
     ":/icons/monochrome/svg/disc-line.svg",
+    ":/icons/monochrome/svg/magic-line.svg",
     ":/icons/monochrome/svg/image-fill.svg",
     ":/icons/monochrome/svg/memcard-line.svg",
     ":/icons/monochrome/svg/trophy-line.svg",

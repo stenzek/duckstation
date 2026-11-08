@@ -5029,7 +5029,7 @@ std::vector<MediaChangeEntry> System::GetMediaChangeList(bool localized_titles)
       auto lock = GameList::GetLock();
       GameList::EnsureLoaded(lock);
       if (const GameList::Entry* entry = GameList::GetEntryForPath(media->GetPath()))
-        icon_path = GameList::GetGameIconPath(entry, GameList::IconSource::MemoryCard);
+        icon_path = GameList::GetGameIconPath(entry, GameList::IconSource::Automatic);
     }
 
     const u32 count = media->GetSubImageCount();
@@ -5046,7 +5046,7 @@ std::vector<MediaChangeEntry> System::GetMediaChangeList(bool localized_titles)
          GameList::GetEntriesInDiscSet(s_state.running_game_entry->disc_set, localized_titles))
     {
       ret.push_back(MediaChangeEntry{std::string(title), entry->path,
-                                     GameList::GetGameIconPath(entry, GameList::IconSource::MemoryCard), 0u,
+                                     GameList::GetGameIconPath(entry, GameList::IconSource::Automatic), 0u,
                                      entry->path == s_state.running_game_path});
     }
   }

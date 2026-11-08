@@ -487,7 +487,7 @@ bool MemoryCard::SaveIfChanged(bool display_osd_message)
         const auto lock = GameList::GetLock();
         const GameList::Entry* entry = GameList::GetEntryForPath(game_path);
         if (entry)
-          icon_path = GameList::GetGameIconPath(entry, GameList::IconSource::MemoryCard);
+          icon_path = GameList::GetGameIconPath(entry, GameList::IconSource::Automatic);
       }
       if (icon_path.empty())
         icon_path = ICON_PF_MEMORY_CARD;

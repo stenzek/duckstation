@@ -1782,11 +1782,13 @@ GPUTexture* FullscreenUI::GetGameListCover(const GameList::Entry* entry, bool fa
     cover_it = s_game_list_locals.icon_image_map.find(entry->serial);
     if (cover_it == s_game_list_locals.icon_image_map.end())
     {
-      // This is only a fallback for the missing cover, so still use memory card icons if the list doesn't.
-      const GameList::IconSource icon_source = (s_game_list_locals.icon_source == GameList::IconSource::Achievements) ?
-                                                 GameList::IconSource::Achievements :
-                                                 GameList::IconSource::MemoryCard;
-      std::string icon_path = GameList::GetGameIconPath(entry, icon_source);
+      // This is only a fallback for the missing cover, so use any icon the game has, preferring the achievements
+      // badge if the list does.
+      std::string icon_path;
+      if (s_game_list_locals.icon_source == GameList::IconSource::Achievements)
+        icon_path = GameList::GetGameIconPath(entry, GameList::IconSource::Achievements);
+      if (icon_path.empty())
+        icon_path = GameList::GetGameIconPath(entry, GameList::IconSource::Automatic);
       cover_it = s_game_list_locals.icon_image_map.emplace(entry->serial, std::move(icon_path)).first;
     }
   }

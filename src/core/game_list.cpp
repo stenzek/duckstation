@@ -339,6 +339,7 @@ std::optional<GameList::Column> GameList::ParseColumnName(std::string_view name)
 
 static constexpr std::array<const char*, static_cast<size_t>(GameList::IconSource::MaxCount)> s_icon_source_names = {{
   "None",
+  "Automatic",
   "Cover",
   "MemoryCard",
   "Achievements",
@@ -347,6 +348,7 @@ static constexpr std::array<const char*, static_cast<size_t>(GameList::IconSourc
 static constexpr std::array<const char*, static_cast<size_t>(GameList::IconSource::MaxCount)>
   s_icon_source_display_names = {{
     TRANSLATE_DISAMBIG_NOOP("GameList", "None", "IconSource"),
+    TRANSLATE_DISAMBIG_NOOP("GameList", "Automatic", "IconSource"),
     TRANSLATE_DISAMBIG_NOOP("GameList", "Cover", "IconSource"),
     TRANSLATE_DISAMBIG_NOOP("GameList", "Memory Cards", "IconSource"),
     TRANSLATE_DISAMBIG_NOOP("GameList", "RetroAchievements", "IconSource"),
@@ -2390,45 +2392,50 @@ void GameList::LoadMemcardTimestampCache()
 
 std::string GameList::GetGameIconPath(const GameList::Entry* entry, IconSource source)
 {
-  if (source == IconSource::Cover)
-    return GetCoverImagePathForEntry(entry);
-  else if (source != IconSource::MemoryCard && source != IconSource::Achievements)
-    return {};
-
-  std::string achievements_icon_path;
-  if (entry->achievements_game_id != 0)
+  if (source == IconSource::None)
   {
-    achievements_icon_path = Achievements::GetGameBadgeURL(entry->achievements_game_id);
-    if (!achievements_icon_path.empty() && source == IconSource::Achievements)
-      return achievements_icon_path;
+    return {};
+  }
+  else if (source == IconSource::Cover)
+  {
+    return GetCoverImagePathForEntry(entry);
+  }
+  else if (source == IconSource::Achievements)
+  {
+    return (entry->achievements_game_id != 0) ? Achievements::GetGameBadgeURL(entry->achievements_game_id) :
+                                                std::string();
   }
 
-  if (entry->serial.empty())
-    return achievements_icon_path;
-
-  // might exist already, or the user used a custom icon
-  std::string ret = Path::Combine(EmuFolders::GameIcons, TinyString::from_format("{}.png", entry->serial));
-  if (FileSystem::FileExists(ret.c_str()))
-    return ret;
-
-  ret = ExtractMemoryCardIcon(entry->has_custom_title ? std::string_view(entry->title) : std::string_view(),
-                              entry->serial, entry->path);
-  if (!ret.empty())
-    return ret;
-
-  // Discs in a set share the same memory card, so use the first disc's icon if it has already been extracted.
-  if (entry->dbentry && entry->dbentry->disc_set)
+  // Automatic uses memory card icon -> achievement icon -> none. Memory card branch is also here.
+  if (!entry->serial.empty())
   {
-    const std::string_view first_serial = entry->dbentry->disc_set->GetFirstSerial();
-    if (first_serial != entry->serial)
+    // might exist already, or the user used a custom icon
+    std::string ret = Path::Combine(EmuFolders::GameIcons, TinyString::from_format("{}.png", entry->serial));
+    if (FileSystem::FileExists(ret.c_str()))
+      return ret;
+
+    ret = ExtractMemoryCardIcon(entry->has_custom_title ? std::string_view(entry->title) : std::string_view(),
+                                entry->serial, entry->path);
+    if (!ret.empty())
+      return ret;
+
+    // Discs in a set share the same memory card, so use the first disc's icon if it has already been extracted.
+    if (entry->dbentry && entry->dbentry->disc_set)
     {
-      ret = Path::Combine(EmuFolders::GameIcons, TinyString::from_format("{}.png", first_serial));
-      if (FileSystem::FileExists(ret.c_str()))
-        return ret;
+      const std::string_view first_serial = entry->dbentry->disc_set->GetFirstSerial();
+      if (first_serial != entry->serial)
+      {
+        ret = Path::Combine(EmuFolders::GameIcons, TinyString::from_format("{}.png", first_serial));
+        if (FileSystem::FileExists(ret.c_str()))
+          return ret;
+      }
     }
   }
 
-  return achievements_icon_path;
+  if (source == IconSource::MemoryCard || entry->achievements_game_id == 0)
+    return {};
+
+  return Achievements::GetGameBadgeURL(entry->achievements_game_id);
 }
 
 std::string GameList::ExtractMemoryCardIcon(std::string_view custom_title, std::string_view serial,

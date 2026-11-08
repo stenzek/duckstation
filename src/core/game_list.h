@@ -59,6 +59,7 @@ enum class Column : u8
 enum class IconSource : u8
 {
   None,
+  Automatic,
   Cover,
   MemoryCard,
   Achievements,
@@ -228,8 +229,9 @@ bool SaveCustomRegionForPath(const std::string& path, const std::optional<DiscRe
 bool SaveCustomLanguageForPath(const std::string& path, const std::optional<GameDatabase::Language> custom_language);
 std::optional<DiscRegion> GetCustomRegionForPath(const std::string_view path);
 
-/// Returns the memory card icon or achievements badge for a game, in the order selected by source. Returns an empty
-/// string for the None and Cover sources, covers are looked up separately with GetCoverImagePath().
+/// Returns the image for a game from the selected source: its cover, memory card icon or achievements badge. Automatic
+/// is the memory card icon, falling back to the achievements badge. Returns an empty string for None, or when the
+/// source has no image for the game.
 std::string GetGameIconPath(const GameList::Entry* entry, IconSource source);
 
 /// Artwork drawn for entries without a cover: a diagonal gradient in a colour picked from the title, with the title's
@@ -293,7 +295,7 @@ extern const char* const SETTING_KEY_COVER_TITLES;
 inline constexpr bool DEFAULT_LOCALIZED_TITLES = true;
 inline constexpr Column DEFAULT_SORT_COLUMN = Column::Title;
 inline constexpr bool DEFAULT_SORT_REVERSED = false;
-inline constexpr IconSource DEFAULT_ICON_SOURCE = IconSource::MemoryCard;
+inline constexpr IconSource DEFAULT_ICON_SOURCE = IconSource::Automatic;
 inline constexpr bool DEFAULT_MERGE_DISC_SETS = true;
 inline constexpr bool DEFAULT_GRID_VIEW = false;
 inline constexpr bool DEFAULT_COVER_TITLES = true;
