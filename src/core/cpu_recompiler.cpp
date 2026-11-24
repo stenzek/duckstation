@@ -16,7 +16,85 @@
 #include <cstdint>
 #include <limits>
 
+#if defined(ENABLE_RECOMPILER_PROFILING) && defined(__linux__)
+#include <cinttypes>
+#include <climits>
+#include <cstdio>
+#include <cstdlib>
+#include <unistd.h>
+#endif
+
 LOG_CHANNEL(Recompiler);
+
+#ifdef ENABLE_RECOMPILER_PROFILING
+#ifdef __linux__
+static std::FILE* s_profile_source_file;
+static char s_profile_source_path[PATH_MAX];
+static u32 s_profile_source_line;
+#endif
+static std::vector<PerfScope::SourceLine> s_profile_source_lines;
+
+// Writes a guest instruction to jit-<pid>.mips, and maps the host code from address onwards to that line.
+static void ProfileSource(const void* address, u32 pc, u32 bits, const char* label)
+{
+#ifdef __linux__
+  static bool opened = false;
+  if (!opened)
+  {
+    char name[32];
+    std::snprintf(name, sizeof(name), "jit-%d.mips", getpid());
+    s_profile_source_file = std::fopen(name, "wb");
+    if (s_profile_source_file && !realpath(name, s_profile_source_path))
+    {
+      std::fclose(s_profile_source_file);
+      s_profile_source_file = nullptr;
+    }
+    opened = true;
+  }
+  if (!s_profile_source_file)
+    return;
+
+  SmallString disasm;
+  CPU::DisassembleInstruction(&disasm, pc, bits);
+  std::fprintf(s_profile_source_file, "0x%" PRIxPTR " %08X %08X  %-32s%s\n", reinterpret_cast<uintptr_t>(address), pc,
+               bits, disasm.c_str(), label ? label : "");
+
+  // An instruction can emit no code. Map each address to the last line recorded there.
+  const PerfScope::SourceLine line = {address, ++s_profile_source_line};
+  if (!s_profile_source_lines.empty() && s_profile_source_lines.back().address == address)
+    s_profile_source_lines.back() = line;
+  else
+    s_profile_source_lines.push_back(line);
+#endif
+}
+
+static void PublishProfileSource(u32 pc, const void* code, u32 code_size, const void* far_code, u32 far_code_size)
+{
+  char symbol[32];
+  std::snprintf(symbol, sizeof(symbol), "%08X", pc);
+#ifdef __linux__
+  if (!s_profile_source_lines.empty())
+  {
+    // perf ends the line sequence at the last entry's address.
+    const void* end = static_cast<const u8*>(code) + code_size;
+    if (s_profile_source_lines.back().address != end)
+      s_profile_source_lines.push_back({end, s_profile_source_lines.back().line});
+    std::fflush(s_profile_source_file);
+  }
+  CPU::CodeCache::MIPSPerfScope.RegisterWithSource(code, code_size, symbol, s_profile_source_path,
+                                                   s_profile_source_lines);
+#else
+  CPU::CodeCache::MIPSPerfScope.Register(code, code_size, symbol);
+#endif
+  s_profile_source_lines.clear();
+
+  if (far_code_size > 0)
+  {
+    std::snprintf(symbol, sizeof(symbol), "%08X_far", pc);
+    CPU::CodeCache::MIPSPerfScope.Register(far_code, far_code_size, symbol);
+  }
+}
+#endif
 
 // TODO: direct link skip delay slot check
 // TODO: speculative constants
@@ -110,6 +188,11 @@ const void* CPU::Recompiler::Recompiler::CompileBlock(CodeCache::Block* block, u
 {
   CodeCache::AlignCode(FUNCTION_ALIGNMENT);
 
+#ifdef ENABLE_RECOMPILER_PROFILING
+  const void* far_code = CodeCache::GetFreeFarCodePointer();
+  ProfileSource(CodeCache::GetFreeCodePointer(), block->pc, block->Instructions()->bits, "block entry");
+#endif
+
   Reset(block, CodeCache::GetFreeCodePointer(), CodeCache::GetFreeCodeSpace(), CodeCache::GetFreeFarCodePointer(),
         CodeCache::GetFreeFarCodeSpace());
 
@@ -134,6 +217,9 @@ const void* CPU::Recompiler::Recompiler::CompileBlock(CodeCache::Block* block, u
       if (!m_block_ended)
       {
         // Block was truncated. Link it, events are still checked between blocks like the interpreters.
+#ifdef ENABLE_RECOMPILER_PROFILING
+        ProfileSource(GetCurrentCodePointer(), m_current_instruction_pc, inst->bits, "block end");
+#endif
         EndBlock(m_compiler_pc, true);
       }
 
@@ -157,6 +243,9 @@ const void* CPU::Recompiler::Recompiler::CompileBlock(CodeCache::Block* block, u
 
   u32 code_size, far_code_size;
   const void* code = EndCompile(&code_size, &far_code_size);
+#ifdef ENABLE_RECOMPILER_PROFILING
+  PublishProfileSource(block->pc, code, code_size, far_code, far_code_size);
+#endif
   *host_code_size = code_size;
   *host_far_code_size = far_code_size;
   CodeCache::CommitCode(code_size);
@@ -1223,6 +1312,11 @@ void CPU::Recompiler::Recompiler::CompileInstruction()
             m_current_instruction_pc, str);
 #endif
 
+#ifdef ENABLE_RECOMPILER_PROFILING
+  ProfileSource(GetCurrentCodePointer(), m_current_instruction_pc, inst->bits,
+                m_current_instruction_branch_delay_slot ? "delay slot" : nullptr);
+#endif
+
   m_cycles++;
 
   if (IsNopInstruction(*inst))
@@ -1404,6 +1498,10 @@ void CPU::Recompiler::Recompiler::CompileBranchDelaySlot(bool dirty_pc /* = true
   m_dirty_instruction_bits = true;
 
   CompileInstruction();
+
+#ifdef ENABLE_RECOMPILER_PROFILING
+  ProfileSource(GetCurrentCodePointer(), m_current_instruction_pc - 4, (inst - 1)->bits, "after delay slot");
+#endif
 
   m_current_instruction_branch_delay_slot = false;
 }

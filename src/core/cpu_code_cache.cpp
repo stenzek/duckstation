@@ -29,9 +29,6 @@ LOG_CHANNEL(CodeCache);
 // Enable dumping of recompiled block code size statistics.
 // #define DUMP_CODE_SIZE_STATS 1
 
-// Enable profiling of JIT blocks.
-// #define ENABLE_RECOMPILER_PROFILING 1
-
 #ifdef ENABLE_RECOMPILER
 #include "cpu_recompiler.h"
 #endif
@@ -1965,10 +1962,6 @@ bool CPU::CodeCache::CompileBlock(Block* block)
 #if 0
   Log_DebugPrint("***HOST CODE**");
   DisassembleAndLogHostCode(host_code, host_code_size);
-#endif
-
-#ifdef ENABLE_RECOMPILER_PROFILING
-  MIPSPerfScope.RegisterPC(host_code, host_code_size, block->pc);
 #endif
 
   return true;

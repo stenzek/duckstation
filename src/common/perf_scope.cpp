@@ -7,6 +7,7 @@
 #include "threading.h"
 
 #include <array>
+#include <cinttypes>
 #include <cstring>
 #include <mutex>
 
@@ -89,6 +90,19 @@ struct JITDUMP_CODE_LOAD
   u64 code_index;
   // name
 };
+struct JITDUMP_CODE_DEBUG_INFO
+{
+  JITDUMP_RECORD_HEADER header;
+  u64 code_addr;
+  u64 nr_entry;
+};
+struct JITDUMP_DEBUG_ENTRY
+{
+  u64 address;
+  u32 line;
+  u32 discriminator = 0;
+  // file name
+};
 #pragma pack(pop)
 
 static u64 JitDumpTimestamp()
@@ -103,7 +117,8 @@ static bool s_jitdump_file_opened = false;
 static Threading::Mutex s_jitdump_mutex;
 static u32 s_jitdump_record_id;
 
-static void RegisterMethod(const void* ptr, size_t size, const char* symbol)
+static void RegisterMethod(const void* ptr, size_t size, const char* symbol, const char* source_path = nullptr,
+                           std::span<const PerfScope::SourceLine> lines = {})
 {
   const u32 namelen = std::strlen(symbol) + 1;
 
@@ -134,14 +149,32 @@ static void RegisterMethod(const void* ptr, size_t size, const char* symbol)
     std::fwrite(&jh, sizeof(jh), 1, s_jitdump_file);
   }
 
+  const u64 timestamp = JitDumpTimestamp();
+  const u64 code_addr = static_cast<u64>(reinterpret_cast<uintptr_t>(ptr));
+  if (!lines.empty())
+  {
+    const size_t path_size = std::strlen(source_path) + 1;
+    const size_t record_size =
+      sizeof(JITDUMP_CODE_DEBUG_INFO) + (sizeof(JITDUMP_DEBUG_ENTRY) + path_size) * lines.size();
+    const JITDUMP_CODE_DEBUG_INFO debug = {
+      {JIT_CODE_DEBUG_INFO, static_cast<u32>(record_size), timestamp}, code_addr, lines.size()};
+    std::fwrite(&debug, sizeof(debug), 1, s_jitdump_file);
+    for (const PerfScope::SourceLine& line : lines)
+    {
+      const JITDUMP_DEBUG_ENTRY entry = {static_cast<u64>(reinterpret_cast<uintptr_t>(line.address)), line.line};
+      std::fwrite(&entry, sizeof(entry), 1, s_jitdump_file);
+      std::fwrite(source_path, path_size, 1, s_jitdump_file);
+    }
+  }
+
   JITDUMP_CODE_LOAD cl = {};
   cl.header.id = JIT_CODE_LOAD;
   cl.header.total_size = sizeof(cl) + namelen + static_cast<u32>(size);
-  cl.header.timestamp = JitDumpTimestamp();
+  cl.header.timestamp = timestamp;
   cl.pid = getpid();
   cl.tid = syscall(SYS_gettid);
   cl.vma = 0;
-  cl.code_addr = static_cast<u64>(reinterpret_cast<uintptr_t>(ptr));
+  cl.code_addr = code_addr;
   cl.code_size = static_cast<u64>(size);
   cl.code_index = s_jitdump_record_id++;
   std::fwrite(&cl, sizeof(cl), 1, s_jitdump_file);
@@ -197,3 +230,19 @@ void PerfScope::RegisterKey(const void* ptr, size_t size, const char* prefix, u6
 }
 
 #endif
+
+void PerfScope::RegisterWithSource(const void* ptr, size_t size, const char* symbol, const char* source_path,
+                                   std::span<const SourceLine> lines)
+{
+#if defined(__linux__) && defined(ProfileWithPerfJitDump) && !defined(ProfileWithPerf)
+  char full_symbol[128];
+  if (HasPrefix())
+  {
+    std::snprintf(full_symbol, std::size(full_symbol), "%s_%s", m_prefix, symbol);
+    symbol = full_symbol;
+  }
+  RegisterMethod(ptr, size, symbol, source_path, lines);
+#else
+  Register(ptr, size, symbol);
+#endif
+}

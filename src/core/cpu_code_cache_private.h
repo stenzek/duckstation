@@ -270,6 +270,10 @@ struct RecompilerFunctions
 
 extern RecompilerFunctions g_recompiler_functions;
 
+// Enable profiling of JIT blocks. With ProfileWithPerfJitDump in perf_scope.cpp, guest instructions are written to
+// jit-<pid>.mips and mapped to host code, so that perf annotate can interleave them with the host disassembly.
+// #define ENABLE_RECOMPILER_PROFILING 1
+
 #ifdef ENABLE_RECOMPILER_PROFILING
 
 extern PerfScope MIPSPerfScope;
