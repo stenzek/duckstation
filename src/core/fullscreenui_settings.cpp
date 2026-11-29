@@ -6870,7 +6870,7 @@ void FullscreenUI::DrawAdvancedSettingsPage()
                   Settings::LOGGING_SECTION_NAME, "LogLevel", Log::DEFAULT_LOG_LEVEL, &Settings::ParseLogLevelName,
                   &Settings::GetLogLevelName, &Settings::GetLogLevelDisplayName, Log::Level::MaxCount);
   DrawToggleSetting(bsi, FSUI_VSTR("Log To System Console"), FSUI_VSTR("Logs messages to the console window."),
-                    Settings::LOGGING_SECTION_NAME, "LogToConsole", false);
+                    Settings::LOGGING_SECTION_NAME, "LogToConsole", Log::IsConsoleOutputEnabledByDefault());
   DrawToggleSetting(bsi, FSUI_VSTR("Log To Debug Console"),
                     FSUI_VSTR("Logs messages to the debug console where supported."), Settings::LOGGING_SECTION_NAME,
                     "LogToDebug", false);

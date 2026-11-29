@@ -42,6 +42,7 @@ static void RegisterCallback(CallbackFunctionType callbackFunction, void* pUserP
 static void UnregisterCallback(CallbackFunctionType callbackFunction, void* pUserParam,
                                const std::unique_lock<Threading::Mutex>& lock);
 static void UpdateEffectiveLevel();
+[[maybe_unused]] static bool IsConsoleOutputCurrentlyAvailable();
 
 static bool FilterTest(Channel channel, Level level);
 static void ExecuteCallbacks(MessageCategory cat, const char* functionName, std::string_view message);
@@ -96,6 +97,8 @@ struct State
   HANDLE hConsoleStdIn = NULL;
   HANDLE hConsoleStdOut = NULL;
   HANDLE hConsoleStdErr = NULL;
+#else
+  bool console_output_default_enabled = IsConsoleOutputCurrentlyAvailable();
 #endif
 };
 
@@ -171,6 +174,15 @@ bool Log::IsConsoleOutputCurrentlyAvailable()
   // standard output isn't really reliable because it could be redirected to a file. check standard input for tty.
   struct termios attr;
   return (tcgetattr(STDIN_FILENO, &attr) == 0);
+#endif
+}
+
+bool Log::IsConsoleOutputEnabledByDefault()
+{
+#ifndef _WIN32
+  return s_state.console_output_default_enabled;
+#else
+  return false;
 #endif
 }
 

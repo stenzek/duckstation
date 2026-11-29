@@ -36,7 +36,7 @@ AdvancedSettingsWidget::AdvancedSettingsWidget(SettingsWindow* dialog, QWidget* 
                                                &Settings::ParseLogLevelName, &Settings::GetLogLevelName,
                                                Log::DEFAULT_LOG_LEVEL);
   SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.logToConsole, Settings::LOGGING_SECTION_NAME, "LogToConsole",
-                                               false);
+                                               Log::IsConsoleOutputEnabledByDefault());
   SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.logToDebug, Settings::LOGGING_SECTION_NAME, "LogToDebug",
                                                false);
   SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.logToWindow, Settings::LOGGING_SECTION_NAME, "LogToWindow",
@@ -137,7 +137,8 @@ AdvancedSettingsWidget::~AdvancedSettingsWidget() = default;
 
 void AdvancedSettingsWidget::onAnyLogSinksChanged()
 {
-  const bool log_to_console = m_dialog->getEffectiveBoolValue(Settings::LOGGING_SECTION_NAME, "LogToConsole", false);
+  const bool log_to_console = m_dialog->getEffectiveBoolValue(Settings::LOGGING_SECTION_NAME, "LogToConsole",
+                                                              Log::IsConsoleOutputEnabledByDefault());
   const bool log_to_window = m_dialog->getEffectiveBoolValue(Settings::LOGGING_SECTION_NAME, "LogToWindow", false);
   const bool log_to_file = m_dialog->getEffectiveBoolValue(Settings::LOGGING_SECTION_NAME, "LogToFile", false);
 

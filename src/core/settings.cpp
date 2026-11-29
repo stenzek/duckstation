@@ -1385,12 +1385,7 @@ void Settings::SetDefaultLogConfig(SettingsInterface& si)
   si.SetStringValue(LOGGING_SECTION_NAME, "LogLevel", GetLogLevelName(Log::DEFAULT_LOG_LEVEL));
   si.SetBoolValue(LOGGING_SECTION_NAME, "LogTimestamps", true);
 
-#ifndef _WIN32
-  // On Linux, default the console to whether standard input is currently available.
-  si.SetBoolValue(LOGGING_SECTION_NAME, "LogToConsole", Log::IsConsoleOutputCurrentlyAvailable());
-#else
-  si.SetBoolValue(LOGGING_SECTION_NAME, "LogToConsole", false);
-#endif
+  si.SetBoolValue(LOGGING_SECTION_NAME, "LogToConsole", Log::IsConsoleOutputEnabledByDefault());
 
   si.SetBoolValue(LOGGING_SECTION_NAME, "LogToDebug", false);
   si.SetBoolValue(LOGGING_SECTION_NAME, "LogToWindow", false);
@@ -1406,7 +1401,8 @@ void Settings::UpdateLogConfig(const SettingsInterface& si)
   const Log::Level log_level =
     ParseLogLevelName(si.GetStringViewValue(LOGGING_SECTION_NAME, "LogLevel")).value_or(Log::DEFAULT_LOG_LEVEL);
   const bool log_timestamps = si.GetBoolValue(LOGGING_SECTION_NAME, "LogTimestamps", true);
-  const bool log_to_console = si.GetBoolValue(LOGGING_SECTION_NAME, "LogToConsole", false);
+  const bool log_to_console =
+    si.GetBoolValue(LOGGING_SECTION_NAME, "LogToConsole", Log::IsConsoleOutputEnabledByDefault());
   const bool log_to_debug = si.GetBoolValue(LOGGING_SECTION_NAME, "LogToDebug", false);
   const bool log_to_file = si.GetBoolValue(LOGGING_SECTION_NAME, "LogToFile", false);
   const bool log_file_timestamps = si.GetBoolValue(LOGGING_SECTION_NAME, "LogFileTimestamps", false);

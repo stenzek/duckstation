@@ -104,7 +104,7 @@ float GetCurrentMessageTime();
 bool AreConsoleOutputTimestampsEnabled();
 
 // adds a standard console output
-bool IsConsoleOutputCurrentlyAvailable();
+bool IsConsoleOutputEnabledByDefault();
 bool IsConsoleOutputEnabled();
 void SetConsoleOutputParams(bool enabled, bool timestamps = true);
 

@@ -2805,7 +2805,7 @@ void MainWindow::connectSignals()
   connect(m_ui.actionCDROMLidStateOpen, &QAction::triggered, this, &MainWindow::onDebugCDROMLidStateChanged);
   connect(m_ui.actionCDROMLidStateClosed, &QAction::triggered, this, &MainWindow::onDebugCDROMLidStateChanged);
   SettingWidgetBinder::BindWidgetToBoolSetting(nullptr, m_ui.actionLogToSystemConsole, Settings::LOGGING_SECTION_NAME,
-                                               "LogToConsole", false);
+                                               "LogToConsole", Log::IsConsoleOutputEnabledByDefault());
   SettingWidgetBinder::BindWidgetToBoolSetting(nullptr, m_ui.actionLogToFile, Settings::LOGGING_SECTION_NAME,
                                                "LogToFile", false);
   SettingWidgetBinder::BindWidgetToBoolSetting(nullptr, m_ui.actionLogToWindow, Settings::LOGGING_SECTION_NAME,

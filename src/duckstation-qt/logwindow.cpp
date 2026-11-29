@@ -515,7 +515,8 @@ void LogWindow::createUi()
 
   action = settings_menu->addAction(QIcon(u":/icons/monochrome/svg/terminal-line.svg"_s), tr("Log To &System Console"));
   action->setCheckable(true);
-  SettingWidgetBinder::BindWidgetToBoolSetting(nullptr, action, Settings::LOGGING_SECTION_NAME, "LogToConsole", false);
+  SettingWidgetBinder::BindWidgetToBoolSetting(nullptr, action, Settings::LOGGING_SECTION_NAME, "LogToConsole",
+                                               Log::IsConsoleOutputEnabledByDefault());
 
   action = settings_menu->addAction(QIcon(u":/icons/monochrome/svg/code-box-line.svg"_s), tr("Log To &Debug Console"));
   action->setCheckable(true);
