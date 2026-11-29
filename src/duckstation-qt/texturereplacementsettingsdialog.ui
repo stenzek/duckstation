@@ -67,6 +67,9 @@
      <layout class="QGridLayout" name="gridLayout">
       <item row="1" column="1">
        <widget class="QCheckBox" name="reducePaletteRange">
+        <property name="toolTip">
+         <string>Reduces palettes to the colors that are used, reducing duplication and improving replacement reliability for 8-bit textures in some games, such as Metal Gear Solid.</string>
+        </property>
         <property name="text">
          <string>Reduce Palette Range</string>
         </property>
@@ -81,6 +84,9 @@
       </item>
       <item row="1" column="0">
        <widget class="QCheckBox" name="dumpC16Textures">
+        <property name="toolTip">
+         <string>Dumps direct (16-bit) textures, which are mostly used for FMVs and post-processing. Leaving this off reduces garbage dumps, but some games require it.</string>
+        </property>
         <property name="text">
          <string>Dump C16 Textures</string>
         </property>
@@ -88,6 +94,9 @@
       </item>
       <item row="0" column="1">
        <widget class="QCheckBox" name="dumpFullTexturePages">
+        <property name="toolTip">
+         <string>Dumps and replaces whole 256x256 texture pages instead of the regions that are drawn. Only applies in page mode.</string>
+        </property>
         <property name="text">
          <string>Dump Full Texture Pages</string>
         </property>
@@ -114,6 +123,9 @@
      <layout class="QGridLayout" name="gridLayout_3" columnstretch="0,1">
       <item row="0" column="0">
        <widget class="QLabel" name="label_2">
+        <property name="toolTip">
+         <string>Merges VRAM writes up to this size with the previous write to the left or above. Needed for games that upload textures one line at a time.</string>
+        </property>
         <property name="text">
          <string>Maximum Write Coalesce Size:</string>
         </property>
@@ -123,6 +135,9 @@
        <layout class="QHBoxLayout" name="horizontalLayout_8" stretch="1,0,1">
         <item>
          <widget class="QSpinBox" name="maxVRAMWriteCoalesceWidth">
+          <property name="toolTip">
+           <string>Merges VRAM writes up to this size with the previous write to the left or above. Needed for games that upload textures one line at a time.</string>
+          </property>
           <property name="suffix">
            <string>px</string>
           </property>
@@ -146,6 +161,9 @@
         </item>
         <item>
          <widget class="QSpinBox" name="maxVRAMWriteCoalesceHeight">
+          <property name="toolTip">
+           <string>Merges VRAM writes up to this size with the previous write to the left or above. Needed for games that upload textures one line at a time.</string>
+          </property>
           <property name="suffix">
            <string>px</string>
           </property>
@@ -164,6 +182,9 @@
       </item>
       <item row="1" column="0">
        <widget class="QLabel" name="label_4">
+        <property name="toolTip">
+         <string>Determines how many times a VRAM write can be partially overwritten before it is no longer tracked. Needed for some games, such as Gran Turismo.</string>
+        </property>
         <property name="text">
          <string>Maximum Write Splits:</string>
         </property>
@@ -171,6 +192,9 @@
       </item>
       <item row="1" column="1">
        <widget class="QSpinBox" name="maxVRAMWriteSplits">
+        <property name="toolTip">
+         <string>Determines how many times a VRAM write can be partially overwritten before it is no longer tracked. Needed for some games, such as Gran Turismo.</string>
+        </property>
         <property name="minimum">
          <number>0</number>
         </property>
@@ -183,6 +207,9 @@
        <layout class="QGridLayout" name="gridLayout_2">
         <item row="0" column="0">
          <widget class="QCheckBox" name="convertCopiesToWrites">
+          <property name="toolTip">
+           <string>Treats VRAM copies into a tracked write as new writes. Needed for games that build animated textures from copies, such as Final Fantasy VIII, but causes duplicate dumps.</string>
+          </property>
           <property name="text">
            <string>Convert Copies To Writes</string>
           </property>
@@ -190,6 +217,9 @@
         </item>
         <item row="0" column="1">
          <widget class="QCheckBox" name="replacementScaleLinearFilter">
+          <property name="toolTip">
+           <string>Uses bilinear filtering to resize replacements when textures in the same page have different scales, or do not cover the whole page.</string>
+          </property>
           <property name="text">
            <string>Bilinear Replacement Scaling</string>
           </property>
@@ -250,6 +280,9 @@
         </item>
         <item>
          <widget class="QCheckBox" name="setTextureDumpAlphaChannel">
+          <property name="toolTip">
+           <string>Dumps textures with every pixel opaque, ignoring semi-transparency.</string>
+          </property>
           <property name="text">
            <string>Set Alpha Channel</string>
           </property>
@@ -320,6 +353,9 @@
         </item>
         <item>
          <widget class="QCheckBox" name="setVRAMWriteAlphaChannel">
+          <property name="toolTip">
+           <string>Dumps backgrounds with every pixel opaque, ignoring semi-transparency.</string>
+          </property>
           <property name="text">
            <string>Set Alpha Channel</string>
           </property>
