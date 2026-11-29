@@ -45,6 +45,7 @@
 #include "cpuinfo.h"
 #include "fmt/format.h"
 
+#include <csignal>
 #include <cstdarg>
 #include <cstdlib>
 #include <limits>
@@ -263,6 +264,11 @@ std::string Core::GetBaseSettingsPath()
 
 bool Core::InitializeBaseSettingsLayer(std::string settings_path, Error* error)
 {
+#ifndef _WIN32
+  // Settings can enable console logging, writing to a closed stdout pipe should fail with EPIPE, not terminate.
+  std::signal(SIGPIPE, SIG_IGN);
+#endif
+
   INISettingsInterface& si = s_locals.base_settings_interface;
   s_locals.layered_settings_interface.SetLayer(LayeredSettingsInterface::LAYER_BASE, &si);
 

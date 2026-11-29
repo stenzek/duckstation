@@ -106,30 +106,6 @@ static WinsockInitializer s_winsock_initializer;
 
 #endif // _WIN32
 
-bool SocketMultiplexer::GlobalInitialize(Error* error)
-{
-#if defined(_WIN32)
-
-  return s_winsock_initializer.Initialize(error);
-
-#elif defined(__linux__)
-
-  // Ignore SIGPIPE, we handle errors ourselves.
-  if (signal(SIGPIPE, SIG_IGN) == SIG_ERR)
-  {
-    Error::SetErrno(error, "signal(SIGPIPE, SIG_IGN) failed: ", errno);
-    return false;
-  }
-
-  return true;
-
-#else
-
-  return true;
-
-#endif
-}
-
 static bool SetNonBlocking(SocketDescriptor sd, Error* error)
 {
   // switch to nonblocking mode
@@ -324,13 +300,14 @@ SocketMultiplexer::~SocketMultiplexer()
 
 std::unique_ptr<SocketMultiplexer> SocketMultiplexer::Create(Error* error)
 {
-  std::unique_ptr<SocketMultiplexer> ret;
-  if (GlobalInitialize(error))
-  {
-    ret = std::unique_ptr<SocketMultiplexer>(new SocketMultiplexer());
-    if (!ret->Initialize(error))
-      ret.reset();
-  }
+#if defined(_WIN32)
+  if (!s_winsock_initializer.Initialize(error)) [[unlikely]]
+    return {};
+#endif
+
+  std::unique_ptr<SocketMultiplexer> ret = std::unique_ptr<SocketMultiplexer>(new SocketMultiplexer());
+  if (!ret->Initialize(error))
+    ret.reset();
 
   return ret;
 }
