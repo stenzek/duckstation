@@ -264,8 +264,9 @@ Cheats::CheatCode::~CheatCode() = default;
 bool Cheats::CheatCode::HasAnySettingOverrides() const
 {
   return (m_metadata.disable_widescreen_rendering || m_metadata.force_pgxp_preserve_projection_precision ||
-          m_metadata.override_ram_size.has_value() || m_metadata.override_vram_size.has_value() ||
-          m_metadata.override_aspect_ratio.has_value() || m_metadata.override_cpu_overclock.has_value());
+          m_metadata.force_vsync_timeout_scaling || m_metadata.override_ram_size.has_value() ||
+          m_metadata.override_vram_size.has_value() || m_metadata.override_aspect_ratio.has_value() ||
+          m_metadata.override_cpu_overclock.has_value());
 }
 
 void Cheats::CheatCode::ApplySettingOverrides()
@@ -279,6 +280,13 @@ void Cheats::CheatCode::ApplySettingOverrides()
   {
     DEV_LOG("Enabling PGXP preserve projection precision from {} patch.", GetName());
     g_settings.gpu_pgxp_preserve_proj_fp = true;
+  }
+  if (m_metadata.force_vsync_timeout_scaling &&
+      (!g_settings.cpu_idle_fast_forward || !g_settings.cpu_idle_timeout_scale))
+  {
+    DEV_LOG("Enabling idle timeout scaling from {} patch.", GetName());
+    g_settings.cpu_idle_fast_forward = true;
+    g_settings.cpu_idle_timeout_scale = true;
   }
   // Only ever increase the RAM size, so the largest size is used when multiple patches are enabled.
   if (m_metadata.override_ram_size.has_value())
@@ -669,6 +677,8 @@ std::string Cheats::FormatCodeForFile(const CodeInfo& code)
     fmt::format_to(appender, "DisableWidescreenRendering = true\n");
   if (code.force_pgxp_preserve_projection_precision)
     fmt::format_to(appender, "ForcePGXPPreserveProjectionPrecision = true\n");
+  if (code.force_vsync_timeout_scaling)
+    fmt::format_to(appender, "ForceVSyncTimeoutScaling = true\n");
   if (code.override_ram_size.has_value())
     fmt::format_to(appender, "OverrideRAMSize = {}\n", Settings::GetCPURAMSizeName(code.override_ram_size.value()));
   if (code.override_vram_size.has_value())
@@ -1810,6 +1820,10 @@ bool Cheats::ParseSettingOverride(CodeMetadata* metadata, const std::string_view
   else if (key == "ForcePGXPPreserveProjectionPrecision")
   {
     metadata->force_pgxp_preserve_projection_precision = StringUtil::FromChars<bool>(value).value_or(false);
+  }
+  else if (key == "ForceVSyncTimeoutScaling")
+  {
+    metadata->force_vsync_timeout_scaling = StringUtil::FromChars<bool>(value).value_or(false);
   }
   else if (key == "OverrideRAMSize")
   {

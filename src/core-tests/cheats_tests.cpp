@@ -134,6 +134,7 @@ TEST(Cheats, ParseAndFormatCodeInfoOverrides)
                                             "OverrideCPUOverclock = 200\n"
                                             "DisableWidescreenRendering = true\n"
                                             "ForcePGXPPreserveProjectionPrecision = true\n"
+                                            "ForceVSyncTimeoutScaling = true\n"
                                             "OverrideRAMSize = 8MBForced\n"
                                             "OverrideVRAMSize = 2MBForced\n"
                                             "DisallowForAchievements = true\n"
@@ -151,6 +152,7 @@ TEST(Cheats, ParseAndFormatCodeInfoOverrides)
   EXPECT_EQ(code.override_cpu_overclock, 200u);
   EXPECT_TRUE(code.disable_widescreen_rendering);
   EXPECT_TRUE(code.force_pgxp_preserve_projection_precision);
+  EXPECT_TRUE(code.force_vsync_timeout_scaling);
   EXPECT_EQ(code.override_ram_size, std::make_optional(CPURAMSize::Expanded8MBForced));
   EXPECT_EQ(code.override_vram_size, std::make_optional(GPUVRAMSize::Expanded2MBForced));
   EXPECT_TRUE(code.disallow_for_achievements);

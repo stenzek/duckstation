@@ -57,6 +57,7 @@ struct CodeMetadata
   std::optional<GPUVRAMSize> override_vram_size;
   bool disable_widescreen_rendering = false;
   bool force_pgxp_preserve_projection_precision = false;
+  bool force_vsync_timeout_scaling = false;
   bool disallow_for_achievements = false;
   bool has_options = false; // unused in CodeInfo
 };
