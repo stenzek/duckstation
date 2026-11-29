@@ -905,35 +905,6 @@ OpenGLTextureBuffer::~OpenGLTextureBuffer()
     glDeleteTextures(1, &m_texture_id);
 }
 
-bool OpenGLTextureBuffer::CreateBuffer()
-{
-  const bool use_ssbo = OpenGLDevice::GetInstance().GetFeatures().texture_buffers_emulated_with_ssbo;
-
-  const GLenum target = (use_ssbo ? GL_SHADER_STORAGE_BUFFER : GL_TEXTURE_BUFFER);
-  m_buffer = OpenGLStreamBuffer::Create(target, GetSizeInBytes());
-  if (!m_buffer)
-    return false;
-
-  if (!use_ssbo)
-  {
-    glGetError();
-    glGenTextures(1, &m_texture_id);
-    if (const GLenum err = glGetError(); err != GL_NO_ERROR)
-    {
-      ERROR_LOG("Failed to create texture for buffer: 0x{:X}", err);
-      return false;
-    }
-
-    OpenGLDevice::BindUpdateTextureUnit();
-    glBindTexture(GL_TEXTURE_BUFFER, m_texture_id);
-    glTexBuffer(GL_TEXTURE_BUFFER, GL_R16UI, m_buffer->GetGLBufferId());
-  }
-
-  m_buffer->Unbind();
-
-  return true;
-}
-
 void* OpenGLTextureBuffer::Map(u32 required_elements)
 {
   const u32 esize = GetElementSize(m_format);

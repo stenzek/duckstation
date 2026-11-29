@@ -75,8 +75,6 @@ public:
   ALWAYS_INLINE OpenGLStreamBuffer* GetBuffer() const { return m_buffer.get(); }
   ALWAYS_INLINE GLuint GetTextureId() const { return m_texture_id; }
 
-  bool CreateBuffer();
-
   // Inherited via GPUTextureBuffer
   void* Map(u32 required_elements) override;
   void Unmap(u32 used_elements) override;
