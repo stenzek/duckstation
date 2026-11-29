@@ -499,6 +499,13 @@ bool OpenGLDevice::CheckFeatures(CreateFlags create_flags)
     m_features.compute_shaders = false;
   }
 
+  // Not worth the risk on mobile drivers. Only costs VRAM readback encoding speed and ReShade compute passes.
+  if (m_features.compute_shaders && is_shitty_mobile_driver)
+  {
+    WARNING_LOG("Disabling compute shaders on mobile driver.");
+    m_features.compute_shaders = false;
+  }
+
   if (m_features.compute_shaders)
   {
     GLint images = 0;
