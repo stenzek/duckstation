@@ -3626,6 +3626,11 @@ Current Binding: %s</source>
         <translation>חזרה</translation>
     </message>
     <message>
+        <source>Reset</source>
+        <comment>dialog_reset</comment>
+        <translation>איפוס</translation>
+    </message>
+    <message>
         <source>Controller Settings</source>
         <comment>action_input_settings</comment>
         <translation>הגדרות בקר משחק</translation>
@@ -6613,6 +6618,11 @@ Multi-track games in bin format require a cuesheet (.cue) to start.</source>
         <translation>עובר אוטומטית לתקליטור הבא במשחק כאשר המשחק עוצר את כונן התקליטורים. אינו פועל בכל המשחקים.</translation>
     </message>
     <message>
+        <source>Frame Rate</source>
+        <comment>settings_frame_rate</comment>
+        <translation>קצב פריימים</translation>
+    </message>
+    <message>
         <source>Downsampling Display Scale</source>
         <comment>settings_downsample_scale</comment>
         <translation>קנה מידה לתצוגת הקטנת דגימה</translation>
@@ -6623,6 +6633,201 @@ Multi-track games in bin format require a cuesheet (.cue) to start.</source>
         <translation>בוחר את קנה המידה של הרזולוציה שיוחל על התמונה הסופית. 1x יקטין את הדגימה לרזולוציית הקונסולה המקורית.</translation>
     </message>
     <message>
+        <source>Enable Texture Dumping</source>
+        <comment>settings_enable_texture_dumping</comment>
+        <translation>הפעלת ייצוא מרקמים</translation>
+    </message>
+    <message>
+        <source>Enables dumping of textures to image files, which can be replaced. Not compatible with all games. Dumping can use a large amount of storage space.</source>
+        <comment>settings_summary_enable_texture_dumping</comment>
+        <translation>מאפשר לייצא מרקמים לקובצי תמונה שאפשר להחליף. האפשרות אינה תואמת לכל המשחקים. קובצי הייצוא עלולים לתפוס נפח אחסון רב.</translation>
+    </message>
+    <message>
+        <source>Always Track Uploads</source>
+        <comment>settings_always_track_uploads</comment>
+        <translation>מעקב תמידי אחר העלאות</translation>
+    </message>
+    <message>
+        <source>Forces texture upload tracking to be enabled regardless of whether it is needed.</source>
+        <comment>settings_summary_always_track_uploads</comment>
+        <translation>מפעיל מעקב אחר העלאת מרקמים גם כשהוא אינו נדרש.</translation>
+    </message>
+    <message>
+        <source>Dump Replaced Textures</source>
+        <comment>settings_dump_replaced_textures</comment>
+        <translation>ייצוא מרקמים שהוחלפו</translation>
+    </message>
+    <message>
+        <source>Dumps textures that have replacements already loaded.</source>
+        <comment>settings_summary_dump_replaced_textures</comment>
+        <translation>מייצא מרקמים שכבר נטענו להם תחליפים.</translation>
+    </message>
+    <message>
+        <source>Enable VRAM Write Dumping</source>
+        <comment>settings_enable_vram_write_dumping</comment>
+        <translation>הפעלת ייצוא כתיבות ל־VRAM</translation>
+    </message>
+    <message>
+        <source>Writes backgrounds that can be replaced to the dump directory. Dumping can use a large amount of storage space.</source>
+        <comment>settings_summary_enable_vram_write_dumping</comment>
+        <translation>שומר רקעים שאפשר להחליף בתיקיית הייצוא. קובצי הייצוא עלולים לתפוס נפח אחסון רב.</translation>
+    </message>
+    <message>
+        <source>Texture Replacement Settings</source>
+        <comment>settings_texture_replacement_settings</comment>
+        <translation>הגדרות החלפת מרקמים</translation>
+    </message>
+    <message>
+        <source>These settings fine-tune the behavior of the texture replacement system.</source>
+        <comment>settings_summary_texture_replacement_settings</comment>
+        <translation>הגדרות אלה מאפשרות כוונון מדויק של אופן הפעולה של מערכת החלפת המרקמים.</translation>
+    </message>
+    <message>
+        <source>This will restore all texture replacement settings in this dialog to their defaults. Do you want to continue?</source>
+        <comment>settings_texture_replacement_restore_defaults_message</comment>
+        <translation>כל הגדרות החלפת המרקמים בחלון זה יאופסו לערכי ברירת המחדל. להמשיך?</translation>
+    </message>
+    <message>
+        <source>Texture Dumping Mode</source>
+        <comment>settings_category_texture_dumping_mode</comment>
+        <translation>מצב ייצוא מרקמים</translation>
+    </message>
+    <message>
+        <source>Dump Texture Pages</source>
+        <comment>settings_dump_texture_pages</comment>
+        <translation>ייצוא דפי מרקמים</translation>
+    </message>
+    <message>
+        <source>The texture dumping system can either operate in page mode, or write-tracking mode. Replacements can be loaded from either dump method.</source>
+        <comment>settings_summary_dump_texture_pages</comment>
+        <translation>מערכת ייצוא המרקמים יכולה לפעול במצב דפים או במצב מעקב אחר כתיבות. אפשר לטעון מרקמים חלופיים על סמך הקבצים שיוצאו בכל אחת משתי השיטות.</translation>
+    </message>
+    <message>
+        <source>Dump Full Texture Pages</source>
+        <comment>settings_dump_full_texture_pages</comment>
+        <translation>ייצוא דפי מרקמים שלמים</translation>
+    </message>
+    <message>
+        <source>Dumps and replaces whole 256x256 texture pages instead of the regions that are drawn. Only applies in page mode.</source>
+        <comment>settings_summary_dump_full_texture_pages</comment>
+        <translation>מייצא ומחליף דפי מרקמים שלמים בגודל 256 × 256 במקום רק את האזורים שמצוירים. חל במצב דפים בלבד.</translation>
+    </message>
+    <message>
+        <source>Dump C16 Textures</source>
+        <comment>settings_dump_c16_textures</comment>
+        <translation>ייצוא מרקמי C16</translation>
+    </message>
+    <message>
+        <source>Dumps direct (16-bit) textures, which are mostly used for FMVs and post-processing. Leaving this off reduces garbage dumps, but some games require it.</source>
+        <comment>settings_summary_dump_c16_textures</comment>
+        <translation>מייצא מרקמים בצבע ישיר (16 סיביות), שמשמשים בעיקר לסרטוני FMV ולעיבוד לאחר רינדור. השבתת האפשרות מפחיתה ייצוא של קבצים מיותרים, אך יש משחקים שבהם היא נדרשת.</translation>
+    </message>
+    <message>
+        <source>Reduce Palette Range</source>
+        <comment>settings_reduce_palette_range</comment>
+        <translation>צמצום טווח לוח הצבעים</translation>
+    </message>
+    <message>
+        <source>Reduces palettes to the colors that are used, reducing duplication and improving replacement reliability for 8-bit textures in some games, such as Metal Gear Solid.</source>
+        <comment>settings_summary_reduce_palette_range</comment>
+        <translation>מצמצם את לוחות הצבעים לצבעים שבשימוש. כך פוחת מספר הכפילויות ומשתפרת האמינות של החלפת מרקמים בני 8 סיביות במשחקים מסוימים, כגון Metal Gear Solid.</translation>
+    </message>
+    <message>
+        <source>Write Tracking Options</source>
+        <comment>settings_category_write_tracking_options</comment>
+        <translation>אפשרויות מעקב אחר כתיבות</translation>
+    </message>
+    <message>
+        <source>Maximum Write Coalesce Width</source>
+        <comment>settings_max_vram_write_coalesce_width</comment>
+        <translation>רוחב מרבי למיזוג כתיבות</translation>
+    </message>
+    <message>
+        <source>Maximum Write Coalesce Height</source>
+        <comment>settings_max_vram_write_coalesce_height</comment>
+        <translation>גובה מרבי למיזוג כתיבות</translation>
+    </message>
+    <message>
+        <source>Merges VRAM writes up to this size with the previous write to the left or above. Needed for games that upload textures one line at a time.</source>
+        <comment>settings_summary_max_vram_write_coalesce_size</comment>
+        <translation>ממזג כתיבות ל־VRAM שאינן חורגות מגודל זה עם הכתיבה הקודמת שמשמאל או מלמעלה. האפשרות נדרשת במשחקים שמעלים מרקמים שורה אחר שורה.</translation>
+    </message>
+    <message>
+        <source>Maximum Write Splits</source>
+        <comment>settings_max_vram_write_splits</comment>
+        <translation>מספר פיצולים מרבי לכתיבה</translation>
+    </message>
+    <message>
+        <source>Determines how many times a VRAM write can be partially overwritten before it is no longer tracked. Needed for some games, such as Gran Turismo.</source>
+        <comment>settings_summary_max_vram_write_splits</comment>
+        <translation>קובע כמה פעמים אפשר לדרוס חלק מאזור שנכתב ל־VRAM לפני שהמעקב אחריו נפסק. האפשרות נדרשת במשחקים מסוימים, כגון Gran Turismo.</translation>
+    </message>
+    <message>
+        <source>Convert Copies To Writes</source>
+        <comment>settings_convert_copies_to_writes</comment>
+        <translation>המרת פעולות העתקה לכתיבות</translation>
+    </message>
+    <message>
+        <source>Treats VRAM copies into a tracked write as new writes. Needed for games that build animated textures from copies, such as Final Fantasy VIII, but causes duplicate dumps.</source>
+        <comment>settings_summary_convert_copies_to_writes</comment>
+        <translation>מחשיב פעולות העתקה ב־VRAM לתוך אזור כתיבה שנמצא במעקב ככתיבות חדשות. האפשרות נדרשת במשחקים שיוצרים מרקמים מונפשים באמצעות העתקות, כגון Final Fantasy VIII, אך יוצרת קובצי ייצוא כפולים.</translation>
+    </message>
+    <message>
+        <source>Bilinear Replacement Scaling</source>
+        <comment>settings_replacement_scale_linear_filter</comment>
+        <translation>שינוי קנה מידה ביליניארי למרקמים חלופיים</translation>
+    </message>
+    <message>
+        <source>Uses bilinear filtering to resize replacements when textures in the same page have different scales, or do not cover the whole page.</source>
+        <comment>settings_summary_replacement_scale_linear_filter</comment>
+        <translation>משתמש בסינון ביליניארי כדי לשנות את גודל המרקמים החלופיים כשהמרקמים באותו דף מופיעים בקני מידה שונים או אינם מכסים את הדף כולו.</translation>
+    </message>
+    <message>
+        <source>Texture Dumping Options</source>
+        <comment>settings_category_texture_dumping_options</comment>
+        <translation>אפשרויות ייצוא מרקמים</translation>
+    </message>
+    <message>
+        <source>Dump Size Threshold Width</source>
+        <comment>settings_dump_texture_width_threshold</comment>
+        <translation>רוחב מזערי לייצוא</translation>
+    </message>
+    <message>
+        <source>Determines the minimum size of a texture that will be dumped. Textures with a size smaller than this value will be ignored.</source>
+        <comment>settings_summary_dump_texture_width_threshold</comment>
+        <translation>קובע את הגודל המזערי של מרקם שייוצא. מרקמים קטנים מערך זה לא ייוצאו.</translation>
+    </message>
+    <message>
+        <source>Dump Size Threshold Height</source>
+        <comment>settings_dump_texture_height_threshold</comment>
+        <translation>גובה מזערי לייצוא</translation>
+    </message>
+    <message>
+        <source>Set Alpha Channel</source>
+        <comment>settings_dump_set_alpha_channel</comment>
+        <translation>הגדרת ערוץ אלפא</translation>
+    </message>
+    <message>
+        <source>Dumps textures with every pixel opaque, ignoring semi-transparency.</source>
+        <comment>settings_summary_dump_texture_set_alpha_channel</comment>
+        <translation>מייצא את המרקמים כך שכל הפיקסלים אטומים, תוך התעלמות משקיפות חלקית.</translation>
+    </message>
+    <message>
+        <source>Dumps backgrounds with every pixel opaque, ignoring semi-transparency.</source>
+        <comment>settings_summary_dump_vram_write_set_alpha_channel</comment>
+        <translation>מייצא את הרקעים כך שכל הפיקסלים אטומים, תוך התעלמות משקיפות חלקית.</translation>
+    </message>
+    <message>
+        <source>Background Dumping Options</source>
+        <comment>settings_category_background_dumping_options</comment>
+        <translation>אפשרויות ייצוא רקעים</translation>
+    </message>
+    <message>
+        <source>Determines the minimum size of a VRAM write that will be dumped, in background dumping mode. Uploads smaller than this size will be ignored.</source>
+        <comment>settings_summary_dump_vram_write_width_threshold</comment>
+        <translation>קובע את הגודל המזערי של כתיבה ל־VRAM שתיוצא במצב ייצוא רקעים. המערכת תתעלם מהעלאות קטנות מגודל זה.</translation>
+    </message>
+    <message>
         <source>Reset SPU On Game Start</source>
         <comment>settings_reset_spu_on_game_start</comment>
         <translation>איפוס SPU בתחילת המשחק</translation>
@@ -6631,6 +6836,166 @@ Multi-track games in bin format require a cuesheet (.cue) to start.</source>
         <source>Resets the SPU when the game starts, removing leftover BIOS reverb echoes in games that do not initialize it. Has no effect when fast booting.</source>
         <comment>settings_summary_reset_spu_on_game_start</comment>
         <translation>מאפס את ה־SPU בתחילת המשחק ומסיר הדי הדהוד שנותרו מה־BIOS במשחקים שאינם מאתחלים אותו. אין לכך השפעה בעת אתחול מהיר.</translation>
+    </message>
+    <message>
+        <source>Disable Compute Shaders</source>
+        <comment>settings_disable_compute_shaders</comment>
+        <translation>השבתת שיידרי חישוב</translation>
+    </message>
+    <message>
+        <source>Prevents the use of compute shaders. Useful for testing broken graphics drivers.</source>
+        <comment>settings_summary_disable_compute_shaders</comment>
+        <translation>מונע שימוש בשיידרי חישוב. שימושי לבדיקת מנהלי התקנים גרפיים שאינם פועלים כראוי.</translation>
+    </message>
+    <message>
+        <source>Disable Compressed Textures</source>
+        <comment>settings_disable_compressed_textures</comment>
+        <translation>השבתת מרקמים דחוסים</translation>
+    </message>
+    <message>
+        <source>Prevents the use of compressed textures. Useful for testing broken graphics drivers.</source>
+        <comment>settings_summary_disable_compressed_textures</comment>
+        <translation>מונע שימוש במרקמים דחוסים. שימושי לבדיקת מנהלי התקנים גרפיים שאינם פועלים כראוי.</translation>
+    </message>
+    <message>
+        <source>Disable Memory Import</source>
+        <comment>settings_disable_memory_import</comment>
+        <translation>השבתת ייבוא זיכרון</translation>
+    </message>
+    <message>
+        <source>Prevents the use of host memory importing. Useful for testing broken graphics drivers.</source>
+        <comment>settings_summary_disable_memory_import</comment>
+        <translation>מונע ייבוא זיכרון מהמערכת המארחת. שימושי לבדיקת מנהלי התקנים גרפיים שאינם פועלים כראוי.</translation>
+    </message>
+    <message>
+        <source>Disable Rasterizer Order Views</source>
+        <comment>settings_disable_raster_order_views</comment>
+        <translation>השבתת תצוגות לפי סדר הרסטרייזר (ROV)</translation>
+    </message>
+    <message>
+        <source>Prevents the use of rasterizer order views. Useful for testing broken graphics drivers.</source>
+        <comment>settings_summary_disable_raster_order_views</comment>
+        <translation>מונע שימוש בתצוגות לפי סדר הרסטרייזר (ROV). שימושי לבדיקת מנהלי התקנים גרפיים שאינם פועלים כראוי.</translation>
+    </message>
+    <message>
+        <source>Wireframe Rendering</source>
+        <comment>settings_wireframe_mode</comment>
+        <translation>רינדור בקווי מתאר</translation>
+    </message>
+    <message>
+        <source>Overlays or replaces normal triangle drawing with a wireframe/line view.</source>
+        <comment>settings_summary_wireframe_mode</comment>
+        <translation>מצייר את קווי המתאר של המשולשים על גבי הציור הרגיל שלהם או במקומו.</translation>
+    </message>
+    <message>
+        <source>Disable Textures</source>
+        <comment>settings_disable_textures</comment>
+        <translation>השבתת מרקמים</translation>
+    </message>
+    <message>
+        <source>Disables texture emulation in the GPU, forcing all primitives to only show vertex colours.</source>
+        <comment>settings_summary_disable_textures</comment>
+        <translation>משבית את הדמיית המרקמים ב־GPU כך שכל הפרימיטיבים מציגים רק את צבעי הקודקודים.</translation>
+    </message>
+    <message>
+        <source>Disable Vertex Lighting</source>
+        <comment>settings_disable_vertex_lighting</comment>
+        <translation>השבתת תאורת קודקודים</translation>
+    </message>
+    <message>
+        <source>Disables vertex lighting in the GPU, forcing all primitives to only show raw texture colours.</source>
+        <comment>settings_summary_disable_vertex_lighting</comment>
+        <translation>משבית את תאורת הקודקודים ב־GPU כך שכל הפרימיטיבים מציגים רק את צבעי המרקמים הגולמיים.</translation>
+    </message>
+    <message>
+        <source>Enable Recompiler Memory Exceptions</source>
+        <comment>settings_recompiler_memory_exceptions</comment>
+        <translation>הפעלת חריגות זיכרון במהדר מחדש</translation>
+    </message>
+    <message>
+        <source>Enables alignment and bus exceptions. Not needed for any known games.</source>
+        <comment>settings_summary_recompiler_memory_exceptions</comment>
+        <translation>מפעיל חריגות יישור וחריגות אפיק. לא ידוע על משחקים שבהם הדבר נדרש.</translation>
+    </message>
+    <message>
+        <source>Depth Test Transparent Polygons</source>
+        <comment>settings_pgxp_transparent_depth_test</comment>
+        <translation>בדיקת עומק למצולעים שקופים</translation>
+    </message>
+    <message>
+        <source>Enables depth testing for semi-transparent polygons. Usually these include shadows, and tend to clip through the ground when depth testing is enabled.</source>
+        <comment>settings_summary_pgxp_transparent_depth_test</comment>
+        <translation>מפעיל בדיקת עומק למצולעים שקופים למחצה. בדרך כלל הם כוללים צללים, שנוטים לחדור דרך הקרקע כאשר בדיקת העומק פעילה.</translation>
+    </message>
+    <message>
+        <source>Geometry Tolerance</source>
+        <comment>settings_pgxp_tolerance</comment>
+        <translation>סבילות גאומטרית</translation>
+    </message>
+    <message>
+        <source>Sets a threshold for discarding precise values when exceeded. May help with glitches in some games.</source>
+        <comment>settings_summary_pgxp_tolerance</comment>
+        <translation>מגדיר סף שחריגה ממנו גורמת לביטול הערכים המדויקים. עשוי לסייע בתיקון תקלות תצוגה במשחקים מסוימים.</translation>
+    </message>
+    <message>
+        <source>Runahead for Analog Input</source>
+        <comment>settings_runahead_for_analog_input</comment>
+        <translation>הרצה מקדימה לקלט אנלוגי</translation>
+    </message>
+    <message>
+        <source>Activates runahead when analog input changes, which significantly increases system requirements.</source>
+        <comment>settings_summary_runahead_for_analog_input</comment>
+        <translation>מפעיל הרצה מקדימה בעת שינוי בקלט האנלוגי. פעולה זו מגדילה במידה ניכרת את דרישות המערכת.</translation>
+    </message>
+    <message>
+        <source>Load Devices From Save States</source>
+        <comment>settings_load_devices_from_save_states</comment>
+        <translation>טעינת התקנים ממצבי שמירה</translation>
+    </message>
+    <message>
+        <source>When enabled, memory cards and controllers will be overwritten when save states are loaded.</source>
+        <comment>settings_summary_load_devices_from_save_states</comment>
+        <translation>אם האפשרות מופעלת, טעינת מצב שמירה תדרוס את נתוני כרטיסי הזיכרון ואת מצבי הבקרים.</translation>
+    </message>
+    <message>
+        <source>Disable Speedup on MDEC</source>
+        <comment>settings_disable_speedup_on_mdec</comment>
+        <translation>השבתת האצת הקריאה בזמן פעולת MDEC</translation>
+    </message>
+    <message>
+        <source>Tries to detect FMVs and disable read speedup during games that don&apos;t use XA streaming audio.</source>
+        <comment>settings_summary_disable_speedup_on_mdec</comment>
+        <translation>מנסה לזהות סרטוני FMV ולהשבית את האצת הקריאה במשחקים שאינם משתמשים בהזרמת שמע XA.</translation>
+    </message>
+    <message>
+        <source>Allow Booting Without SBI File</source>
+        <comment>settings_allow_booting_without_sbi_file</comment>
+        <translation>מתן אפשרות לאתחול בלי קובץ SBI</translation>
+    </message>
+    <message>
+        <source>Allows booting to continue even without a required SBI file. These games will not run correctly.</source>
+        <comment>settings_summary_allow_booting_without_sbi_file</comment>
+        <translation>מאפשר להמשיך באתחול גם כשקובץ SBI נדרש חסר. משחקים אלה לא יפעלו כראוי.</translation>
+    </message>
+    <message>
+        <source>Show GPU Usage</source>
+        <comment>settings_show_gpu</comment>
+        <translation>הצגת השימוש ב־GPU</translation>
+    </message>
+    <message>
+        <source>Shows the host&apos;s GPU usage in the top-right corner of the display.</source>
+        <comment>settings_summary_show_gpu</comment>
+        <translation>מציג את שיעור השימוש ב־GPU של המערכת המארחת בפינה הימנית העליונה של המסך.</translation>
+    </message>
+    <message>
+        <source>Log File Timestamps</source>
+        <comment>settings_log_file_timestamps</comment>
+        <translation>חותמות זמן בקובץ הרישום</translation>
+    </message>
+    <message>
+        <source>Includes the elapsed time since the application start in file logs.</source>
+        <comment>settings_summary_log_file_timestamps</comment>
+        <translation>מוסיף לקובץ הרישום את הזמן שחלף מאז הפעלת היישום.</translation>
     </message>
     <message>
         <source>Depth Clear Threshold</source>
@@ -7126,11 +7491,6 @@ Would you like to import one now?</source>
         <source>Determines which algorithm is used to convert interlaced frames to progressive for display on your system.</source>
         <comment>settings_summary_deinterlacing_mode</comment>
         <translation>קובע באיזה אלגוריתם להשתמש כדי להמיר פריימים שזורים לפריימים פרוגרסיביים לתצוגה במערכת שלך.</translation>
-    </message>
-    <message>
-        <source>Force Video Timing</source>
-        <comment>settings_force_video_timing</comment>
-        <translation>כפיית תזמון וידאו</translation>
     </message>
     <message>
         <source>Utilizes the chosen frame rate regardless of the game&apos;s setting.</source>
@@ -9761,14 +10121,6 @@ This warning will only be shown once.</source>
         <source>Controller {} is locked to digital mode by the game.</source>
         <translation>המשחק נעל את בקר {} במצב דיגיטלי.</translation>
     </message>
-    <message>
-        <source>Controller {} switched to JogCon mode.</source>
-        <translation>הבקר {} עבר למצב JogCon.</translation>
-    </message>
-    <message>
-        <source>Controller {} switched to Digital mode.</source>
-        <translation>הבקר {} עבר למצב דיגיטלי.</translation>
-    </message>
 </context>
 <context>
     <name>ControllerBindingWidget</name>
@@ -9839,6 +10191,12 @@ This warning will only be shown once.</source>
     <message>
         <source>Controller %1 %2</source>
         <translation>בקר %1 %2</translation>
+    </message>
+    <message>
+        <source>No controller is connected to Controller Port %1.
+Select a controller type above to connect one.</source>
+        <translation>לא מחובר בקר ליציאת הבקר %1.
+יש לבחור סוג בקר למעלה כדי לחבר בקר.</translation>
     </message>
 </context>
 <context>
@@ -9989,6 +10347,10 @@ This warning will only be shown once.</source>
     <message>
         <source>Select</source>
         <translation>בחירה</translation>
+    </message>
+    <message>
+        <source>Mode LED</source>
+        <translation>נורית חיווי מצב</translation>
     </message>
     <message>
         <source>Face Buttons</source>
@@ -10499,6 +10861,10 @@ This warning will only be shown once.</source>
     <message>
         <source>R</source>
         <translation>R</translation>
+    </message>
+    <message>
+        <source>Mode LED</source>
+        <translation>נורית חיווי מצב</translation>
     </message>
     <message>
         <source>Face Buttons</source>
@@ -12998,12 +13364,24 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>מעתיק את תצורת הבקר הגלובלית למשחק זה.</translation>
     </message>
     <message>
+        <source>Copy</source>
+        <translation>העתקה</translation>
+    </message>
+    <message>
         <source>Copy Global Settings</source>
         <translation>העתקת הגדרות גלובליות</translation>
     </message>
     <message>
         <source>Copy Settings</source>
         <translation>העתקת הגדרות</translation>
+    </message>
+    <message>
+        <source>Copy media capture settings</source>
+        <translation>העתקת הגדרות לכידת מדיה</translation>
+    </message>
+    <message>
+        <source>Copy post-processing settings</source>
+        <translation>העתקת הגדרות עיבוד לאחר רינדור</translation>
     </message>
     <message>
         <source>Cover Settings</source>
@@ -13618,6 +13996,14 @@ Error was:</source>
     <message>
         <source>Mute CD Audio</source>
         <translation>השתקת שמע CD</translation>
+    </message>
+    <message>
+        <source>Mute On Focus Loss</source>
+        <translation>השתקה כשהחלון אינו פעיל</translation>
+    </message>
+    <message>
+        <source>Mutes the audio when you minimize the window or switch to another application, and unmutes when you switch back.</source>
+        <translation>משתיק את השמע בעת מזעור החלון או מעבר ליישום אחר ומחזיר אותו עם החזרה לחלון.</translation>
     </message>
     <message>
         <source>No Game Selected</source>
@@ -14962,6 +15348,14 @@ Please check your username and password, and try again.</source>
     <message>
         <source>Record</source>
         <translation>הקלטה</translation>
+    </message>
+    <message>
+        <source>Reduce Idle Frame Rate</source>
+        <translation>הפחתת קצב הפריימים בעת חוסר פעילות</translation>
+    </message>
+    <message>
+        <source>Reduces the frame rate of the interface when you switch to another application, to save power.</source>
+        <translation>מפחית את קצב הפריימים של הממשק בעת מעבר ליישום אחר כדי לחסוך בחשמל.</translation>
     </message>
     <message>
         <source>Release Date: </source>
@@ -20141,6 +20535,14 @@ Shift-לחץ כדי להגדיר קישורים מרובים.</translation>
         <translation>הפעלה במצב Big Picture</translation>
     </message>
     <message>
+        <source>Mute On Focus Loss</source>
+        <translation>השתקה כשהחלון אינו פעיל</translation>
+    </message>
+    <message>
+        <source>Reduce Big Picture Idle Frame Rate</source>
+        <translation>הפחתת קצב הפריימים במצב תמונה גדולה בעת חוסר פעילות</translation>
+    </message>
+    <message>
         <source>Enable Discord Presence</source>
         <translation>הפעלת נוכחות Discord</translation>
     </message>
@@ -20267,6 +20669,14 @@ Shift-לחץ כדי להגדיר קישורים מרובים.</translation>
     <message>
         <source>Pauses the emulator when you minimize the window or switch to another application, and unpauses when you switch back.</source>
         <translation>משהה את האמולטור כאשר ממזערים את החלון או עוברים ליישום אחר, ומבטל את ההשהיה כשחוזרים.</translation>
+    </message>
+    <message>
+        <source>Mutes the audio when you minimize the window or switch to another application, and unmutes when you switch back.</source>
+        <translation>משתיק את השמע בעת מזעור החלון או מעבר ליישום אחר ומחזיר אותו עם החזרה לחלון.</translation>
+    </message>
+    <message>
+        <source>Reduces the frame rate of the Big Picture UI and pause menus when you switch to another application, to save power.</source>
+        <translation>מפחית את קצב הפריימים של ממשק מצב תמונה גדולה ושל תפריטי ההשהיה בעת מעבר ליישום אחר כדי לחסוך בחשמל.</translation>
     </message>
     <message>
         <source>Pauses the emulator when a controller with bindings is disconnected.</source>
@@ -20583,6 +20993,10 @@ Shift-לחץ כדי להגדיר קישורים מרובים.</translation>
     <message>
         <source>Number of frames that the trigger is held for an off-screen shot.</source>
         <translation>מספר הפריימים שבהם ההדק מוחזק עבור ירייה מחוץ למסך.</translation>
+    </message>
+    <message>
+        <source>Off-Screen Release Frames</source>
+        <translation>מספר הפריימים לאחר שחרור ההדק בירייה מחוץ למסך</translation>
     </message>
     <message>
         <source>Number of frames that the Justifier is pointed out-of-bounds after the trigger is released, for an off-screen shot.</source>
@@ -22805,6 +23219,10 @@ Error: {1}</source>
         <translation>ללא סימן</translation>
     </message>
     <message>
+        <source>Also controls how values are displayed in the results table.</source>
+        <translation>קובע גם כיצד יוצגו הערכים בטבלת התוצאות.</translation>
+    </message>
+    <message>
         <source>Decimal</source>
         <translation>עשרוני</translation>
     </message>
@@ -22833,8 +23251,8 @@ Error: {1}</source>
         <translation>אופרטור:</translation>
     </message>
     <message>
-        <source>Any Value (&apos;New Search&apos; or &apos;Reset Result Value&apos;)</source>
-        <translation>כל ערך (&apos;חיפוש חדש&apos; או &apos;איפוס ערך התוצאה&apos;)</translation>
+        <source>Any Value (New Search)</source>
+        <translation>ערך כלשהו (חיפוש חדש)</translation>
     </message>
     <message>
         <source>Less Than Previous Result</source>
@@ -22921,6 +23339,10 @@ Error: {1}</source>
         <translation>BIOS</translation>
     </message>
     <message>
+        <source>Custom</source>
+        <translation>מותאם אישית</translation>
+    </message>
+    <message>
         <source>Result Count:</source>
         <translation>מספר תוצאות:</translation>
     </message>
@@ -22941,12 +23363,24 @@ Error: {1}</source>
         <translation>נקה תוצאות</translation>
     </message>
     <message>
-        <source>Add Selected Results To Watch List</source>
-        <translation>הוסף תוצאות נבחרות לרשימת המעקב</translation>
+        <source>Watch Selected</source>
+        <translation>מעקב אחר הפריטים שנבחרו</translation>
     </message>
     <message>
-        <source>Simple Cheat Code or Description</source>
-        <translation>קוד רמאות פשוט או תיאור</translation>
+        <source>Description</source>
+        <translation>תיאור</translation>
+    </message>
+    <message>
+        <source>Add Address</source>
+        <translation>הוספת כתובת</translation>
+    </message>
+    <message>
+        <source>Toggle Freeze</source>
+        <translation>הקפאת ערך או ביטול הקפאה</translation>
+    </message>
+    <message>
+        <source>Remove Selected</source>
+        <translation>הסרת הפריטים שנבחרו</translation>
     </message>
     <message>
         <source>Type</source>
@@ -22963,18 +23397,6 @@ Error: {1}</source>
     <message>
         <source>Save Watch</source>
         <translation>שמור מעקב</translation>
-    </message>
-    <message>
-        <source>Add Manual Address</source>
-        <translation>הוסף כתובת ידנית</translation>
-    </message>
-    <message>
-        <source>Freeze Selected Entries</source>
-        <translation>הקפא רשומות נבחרות</translation>
-    </message>
-    <message>
-        <source>Remove Selected Entries</source>
-        <translation>הסר רשומות נבחרות</translation>
     </message>
     <message>
         <source>Byte</source>
@@ -23001,8 +23423,52 @@ Error: {1}</source>
         <translation>מילה עם סימן</translation>
     </message>
     <message>
-        <source>Address of RAM for HxD Usage: 0x%1</source>
-        <translation>כתובת RAM לשימוש ב־HxD: 0x%1</translation>
+        <source>%1 (initial value %2)</source>
+        <translation>%1 (ערך התחלתי: %2)</translation>
+    </message>
+    <message>
+        <source>Host RAM Address: 0x%1</source>
+        <translation>כתובת בזיכרון ה־RAM של המערכת המארחת: 0x%1</translation>
+    </message>
+    <message>
+        <source>Open in Memory Editor</source>
+        <translation>פתיחה בעורך הזיכרון</translation>
+    </message>
+    <message>
+        <source>Copy Address</source>
+        <translation>העתקת כתובת</translation>
+    </message>
+    <message>
+        <source>Copy Code</source>
+        <translation>העתקת קוד</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>הסרה</translation>
+    </message>
+    <message>
+        <source>No matches found. Adjust the search parameters and click New Search.</source>
+        <translation>לא נמצאו תוצאות מתאימות. יש לשנות את פרמטרי החיפוש וללחוץ על ״חיפוש חדש״.</translation>
+    </message>
+    <message>
+        <source>No results. Choose search parameters and click New Search.</source>
+        <translation>אין תוצאות. יש לבחור את פרמטרי החיפוש וללחוץ על ״חיפוש חדש״.</translation>
+    </message>
+    <message>
+        <source>Select results above and click Watch Selected, or add an address manually.</source>
+        <translation>יש לבחור תוצאות למעלה וללחוץ על ״מעקב אחר הפריטים שנבחרו״, או להוסיף כתובת ידנית.</translation>
+    </message>
+    <message>
+        <source>Double-click to change the value.</source>
+        <translation>לחיצה כפולה תשנה את הערך.</translation>
+    </message>
+    <message>
+        <source>%1 (showing first %2)</source>
+        <translation>%1 (מוצגות %2 התוצאות הראשונות)</translation>
+    </message>
+    <message>
+        <source>Double-click to edit the description.</source>
+        <translation>לחיצה כפולה מאפשרת לערוך את התיאור.</translation>
     </message>
     <message>
         <source>Enter manual address:</source>
@@ -23015,10 +23481,6 @@ Error: {1}</source>
     <message>
         <source>Failed to open memory editor at specified address.</source>
         <translation>פתיחת עורך הזיכרון בכתובת שצוינה נכשלה.</translation>
-    </message>
-    <message>
-        <source>%1 (only showing first %2)</source>
-        <translation>%1 (מוצגות רק %2 הראשונות)</translation>
     </message>
 </context>
 <context>
@@ -25845,6 +26307,14 @@ Do you want to continue?</source>
 האם ברצונך להמשיך?</translation>
     </message>
     <message>
+        <source>Copy post-processing settings</source>
+        <translation>העתקת הגדרות עיבוד לאחר רינדור</translation>
+    </message>
+    <message>
+        <source>Copy media capture settings</source>
+        <translation>העתקת הגדרות לכידת מדיה</translation>
+    </message>
+    <message>
         <source>Per-game configuration copied from global settings.</source>
         <translation>התצורה של המשחק הועתקה מההגדרות הגלובליות.</translation>
     </message>
@@ -26936,6 +27406,10 @@ This may be due to your GPU not supporting the chosen renderer ({1}), or because
         <translation>מצב ייצוא מרקמים</translation>
     </message>
     <message>
+        <source>Reduces palettes to the colors that are used, reducing duplication and improving replacement reliability for 8-bit textures in some games, such as Metal Gear Solid.</source>
+        <translation>מצמצם את לוחות הצבעים לצבעים שבשימוש. כך פוחת מספר הכפילויות ומשתפרת האמינות של החלפת מרקמים בני 8 סיביות במשחקים מסוימים, כגון Metal Gear Solid.</translation>
+    </message>
+    <message>
         <source>Reduce Palette Range</source>
         <translation>צמצם טווח לוח הצבעים</translation>
     </message>
@@ -26944,8 +27418,16 @@ This may be due to your GPU not supporting the chosen renderer ({1}), or because
         <translation>ייצוא דפי מרקמים</translation>
     </message>
     <message>
+        <source>Dumps direct (16-bit) textures, which are mostly used for FMVs and post-processing. Leaving this off reduces garbage dumps, but some games require it.</source>
+        <translation>מייצא מרקמים בצבע ישיר (16 סיביות), שמשמשים בעיקר לסרטוני FMV ולעיבוד לאחר רינדור. השבתת האפשרות מפחיתה ייצוא של קבצים מיותרים, אך יש משחקים שבהם היא נדרשת.</translation>
+    </message>
+    <message>
         <source>Dump C16 Textures</source>
         <translation>ייצוא מרקמי C16</translation>
+    </message>
+    <message>
+        <source>Dumps and replaces whole 256x256 texture pages instead of the regions that are drawn. Only applies in page mode.</source>
+        <translation>מייצא ומחליף דפי מרקמים שלמים בגודל 256 × 256 במקום רק את האזורים שמצוירים. חל במצב דפים בלבד.</translation>
     </message>
     <message>
         <source>Dump Full Texture Pages</source>
@@ -26960,6 +27442,10 @@ This may be due to your GPU not supporting the chosen renderer ({1}), or because
         <translation>אפשרויות מעקב כתיבות</translation>
     </message>
     <message>
+        <source>Merges VRAM writes up to this size with the previous write to the left or above. Needed for games that upload textures one line at a time.</source>
+        <translation>ממזג כתיבות ל־VRAM שאינן חורגות מגודל זה עם הכתיבה הקודמת שמשמאל או מלמעלה. האפשרות נדרשת במשחקים שמעלים מרקמים שורה אחר שורה.</translation>
+    </message>
+    <message>
         <source>Maximum Write Coalesce Size:</source>
         <translation>גודל איחוד כתיבות מרבי:</translation>
     </message>
@@ -26972,12 +27458,24 @@ This may be due to your GPU not supporting the chosen renderer ({1}), or because
         <translation>x</translation>
     </message>
     <message>
+        <source>Determines how many times a VRAM write can be partially overwritten before it is no longer tracked. Needed for some games, such as Gran Turismo.</source>
+        <translation>קובע כמה פעמים אפשר לדרוס חלק מאזור שנכתב ל־VRAM לפני שהמעקב אחריו נפסק. האפשרות נדרשת במשחקים מסוימים, כגון Gran Turismo.</translation>
+    </message>
+    <message>
         <source>Maximum Write Splits:</source>
         <translation>מספר פיצולי כתיבה מרבי:</translation>
     </message>
     <message>
+        <source>Treats VRAM copies into a tracked write as new writes. Needed for games that build animated textures from copies, such as Final Fantasy VIII, but causes duplicate dumps.</source>
+        <translation>מחשיב פעולות העתקה ב־VRAM לתוך אזור כתיבה שנמצא במעקב ככתיבות חדשות. האפשרות נדרשת במשחקים שיוצרים מרקמים מונפשים באמצעות העתקות, כגון Final Fantasy VIII, אך יוצרת קובצי ייצוא כפולים.</translation>
+    </message>
+    <message>
         <source>Convert Copies To Writes</source>
         <translation>המר פעולות העתקה לכתיבות</translation>
+    </message>
+    <message>
+        <source>Uses bilinear filtering to resize replacements when textures in the same page have different scales, or do not cover the whole page.</source>
+        <translation>משתמש בסינון ביליניארי כדי לשנות את גודל המרקמים החלופיים כשהמרקמים באותו דף מופיעים בקני מידה שונים או אינם מכסים את הדף כולו.</translation>
     </message>
     <message>
         <source>Bilinear Replacement Scaling</source>
@@ -26992,6 +27490,10 @@ This may be due to your GPU not supporting the chosen renderer ({1}), or because
         <translation>סף גודל לייצוא:</translation>
     </message>
     <message>
+        <source>Dumps textures with every pixel opaque, ignoring semi-transparency.</source>
+        <translation>מייצא את המרקמים כך שכל הפיקסלים אטומים, תוך התעלמות משקיפות חלקית.</translation>
+    </message>
+    <message>
         <source>Set Alpha Channel</source>
         <translation>הגדר ערוץ אלפא</translation>
     </message>
@@ -27002,6 +27504,10 @@ This may be due to your GPU not supporting the chosen renderer ({1}), or because
     <message>
         <source>Background Dumping Options</source>
         <translation>אפשרויות ייצוא רקעים</translation>
+    </message>
+    <message>
+        <source>Dumps backgrounds with every pixel opaque, ignoring semi-transparency.</source>
+        <translation>מייצא את הרקעים כך שכל הפיקסלים אטומים, תוך התעלמות משקיפות חלקית.</translation>
     </message>
     <message>
         <source>Determines the minimum size of a VRAM write that will be dumped, in background dumping mode. Uploads smaller than this size will be ignored.</source>

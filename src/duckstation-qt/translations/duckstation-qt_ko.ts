@@ -3609,6 +3609,11 @@ Current Binding: %s</source>
         <translation>뒤로</translation>
     </message>
     <message>
+        <source>Reset</source>
+        <comment>dialog_reset</comment>
+        <translation>초기화</translation>
+    </message>
+    <message>
         <source>Controller Settings</source>
         <comment>action_input_settings</comment>
         <translation>컨트롤러 설정</translation>
@@ -6588,6 +6593,11 @@ bin 형식의 멀티트랙 게임을 시작하려면 큐 시트(.cue)가 필요�
         <translation>게임이 CD-ROM을 정지하면 게임의 다음 디스크로 자동 전환합니다. 모든 게임에서 작동하는 것은 아닙니다.</translation>
     </message>
     <message>
+        <source>Frame Rate</source>
+        <comment>settings_frame_rate</comment>
+        <translation>프레임 속도</translation>
+    </message>
+    <message>
         <source>Downsampling Display Scale</source>
         <comment>settings_downsample_scale</comment>
         <translation>하향 표본화 화면 표시 크기</translation>
@@ -6598,6 +6608,201 @@ bin 형식의 멀티트랙 게임을 시작하려면 큐 시트(.cue)가 필요�
         <translation>최종 이미지에 적용할 해상도 배율을 선택합니다. 1배를 선택하면 원래 콘솔 해상도로 다운샘플링됩니다.</translation>
     </message>
     <message>
+        <source>Enable Texture Dumping</source>
+        <comment>settings_enable_texture_dumping</comment>
+        <translation>텍스처 덤핑 활성화</translation>
+    </message>
+    <message>
+        <source>Enables dumping of textures to image files, which can be replaced. Not compatible with all games. Dumping can use a large amount of storage space.</source>
+        <comment>settings_summary_enable_texture_dumping</comment>
+        <translation>교체할 수 있도록 텍스처를 이미지 파일로 덤프합니다. 일부 게임에서는 이 기능을 사용할 수 없습니다. 덤프에 많은 저장 공간이 필요할 수 있습니다.</translation>
+    </message>
+    <message>
+        <source>Always Track Uploads</source>
+        <comment>settings_always_track_uploads</comment>
+        <translation>업로드 항상 추적</translation>
+    </message>
+    <message>
+        <source>Forces texture upload tracking to be enabled regardless of whether it is needed.</source>
+        <comment>settings_summary_always_track_uploads</comment>
+        <translation>필요 여부에 관계없이 텍스처 업로드 추적을 강제로 활성화합니다.</translation>
+    </message>
+    <message>
+        <source>Dump Replaced Textures</source>
+        <comment>settings_dump_replaced_textures</comment>
+        <translation>교체된 텍스처 덤프</translation>
+    </message>
+    <message>
+        <source>Dumps textures that have replacements already loaded.</source>
+        <comment>settings_summary_dump_replaced_textures</comment>
+        <translation>교체용 텍스처가 이미 로드된 원본 텍스처를 덤프합니다.</translation>
+    </message>
+    <message>
+        <source>Enable VRAM Write Dumping</source>
+        <comment>settings_enable_vram_write_dumping</comment>
+        <translation>비디오램 쓰기 덤핑 활성화</translation>
+    </message>
+    <message>
+        <source>Writes backgrounds that can be replaced to the dump directory. Dumping can use a large amount of storage space.</source>
+        <comment>settings_summary_enable_vram_write_dumping</comment>
+        <translation>교체할 수 있는 배경을 덤프 디렉터리에 저장합니다. 덤프에 많은 저장 공간이 필요할 수 있습니다.</translation>
+    </message>
+    <message>
+        <source>Texture Replacement Settings</source>
+        <comment>settings_texture_replacement_settings</comment>
+        <translation>텍스처 교체 설정</translation>
+    </message>
+    <message>
+        <source>These settings fine-tune the behavior of the texture replacement system.</source>
+        <comment>settings_summary_texture_replacement_settings</comment>
+        <translation>텍스처 교체 동작을 세부적으로 조정합니다.</translation>
+    </message>
+    <message>
+        <source>This will restore all texture replacement settings in this dialog to their defaults. Do you want to continue?</source>
+        <comment>settings_texture_replacement_restore_defaults_message</comment>
+        <translation>이 대화상자의 모든 텍스처 교체 설정을 기본값으로 되돌립니다. 계속하시겠습니까?</translation>
+    </message>
+    <message>
+        <source>Texture Dumping Mode</source>
+        <comment>settings_category_texture_dumping_mode</comment>
+        <translation>텍스처 덤핑 모드</translation>
+    </message>
+    <message>
+        <source>Dump Texture Pages</source>
+        <comment>settings_dump_texture_pages</comment>
+        <translation>텍스처 페이지 덤프</translation>
+    </message>
+    <message>
+        <source>The texture dumping system can either operate in page mode, or write-tracking mode. Replacements can be loaded from either dump method.</source>
+        <comment>settings_summary_dump_texture_pages</comment>
+        <translation>텍스처는 페이지 모드 또는 쓰기 추적 모드에서 덤프할 수 있습니다. 어느 방식으로 덤프했든 교체용 텍스처를 불러올 수 있습니다.</translation>
+    </message>
+    <message>
+        <source>Dump Full Texture Pages</source>
+        <comment>settings_dump_full_texture_pages</comment>
+        <translation>전체 텍스처 페이지 덤프</translation>
+    </message>
+    <message>
+        <source>Dumps and replaces whole 256x256 texture pages instead of the regions that are drawn. Only applies in page mode.</source>
+        <comment>settings_summary_dump_full_texture_pages</comment>
+        <translation>그려진 영역만 처리하는 대신 256×256 크기의 텍스처 페이지 전체를 덤프하고 교체합니다. 페이지 모드에서만 적용됩니다.</translation>
+    </message>
+    <message>
+        <source>Dump C16 Textures</source>
+        <comment>settings_dump_c16_textures</comment>
+        <translation>C16 텍스처 덤프</translation>
+    </message>
+    <message>
+        <source>Dumps direct (16-bit) textures, which are mostly used for FMVs and post-processing. Leaving this off reduces garbage dumps, but some games require it.</source>
+        <comment>settings_summary_dump_c16_textures</comment>
+        <translation>주로 동영상과 후처리에 쓰이는 직접 색상 텍스처(16비트)를 덤프합니다. 끄면 불필요한 덤프가 줄지만 일부 게임에서는 이 옵션이 필요합니다.</translation>
+    </message>
+    <message>
+        <source>Reduce Palette Range</source>
+        <comment>settings_reduce_palette_range</comment>
+        <translation>팔레트 범위 줄이기</translation>
+    </message>
+    <message>
+        <source>Reduces palettes to the colors that are used, reducing duplication and improving replacement reliability for 8-bit textures in some games, such as Metal Gear Solid.</source>
+        <comment>settings_summary_reduce_palette_range</comment>
+        <translation>팔레트를 사용된 색상으로 제한하여 중복을 줄이고 메탈 기어 솔리드 등 일부 게임에서 8비트 텍스처 교체의 안정성을 높입니다.</translation>
+    </message>
+    <message>
+        <source>Write Tracking Options</source>
+        <comment>settings_category_write_tracking_options</comment>
+        <translation>쓰기 추적 옵션</translation>
+    </message>
+    <message>
+        <source>Maximum Write Coalesce Width</source>
+        <comment>settings_max_vram_write_coalesce_width</comment>
+        <translation>쓰기 병합 최대 너비</translation>
+    </message>
+    <message>
+        <source>Maximum Write Coalesce Height</source>
+        <comment>settings_max_vram_write_coalesce_height</comment>
+        <translation>쓰기 병합 최대 높이</translation>
+    </message>
+    <message>
+        <source>Merges VRAM writes up to this size with the previous write to the left or above. Needed for games that upload textures one line at a time.</source>
+        <comment>settings_summary_max_vram_write_coalesce_size</comment>
+        <translation>이 크기 이하의 비디오램 쓰기를 왼쪽이나 위의 직전 쓰기와 병합합니다. 텍스처를 한 줄씩 업로드하는 게임에 필요합니다.</translation>
+    </message>
+    <message>
+        <source>Maximum Write Splits</source>
+        <comment>settings_max_vram_write_splits</comment>
+        <translation>최대 부분 덮어쓰기 횟수</translation>
+    </message>
+    <message>
+        <source>Determines how many times a VRAM write can be partially overwritten before it is no longer tracked. Needed for some games, such as Gran Turismo.</source>
+        <comment>settings_summary_max_vram_write_splits</comment>
+        <translation>비디오램 쓰기 추적을 중단하기 전에 허용할 부분 덮어쓰기 횟수를 지정합니다. 그란 투리스모 등 일부 게임에 필요합니다.</translation>
+    </message>
+    <message>
+        <source>Convert Copies To Writes</source>
+        <comment>settings_convert_copies_to_writes</comment>
+        <translation>복사를 쓰기로 처리</translation>
+    </message>
+    <message>
+        <source>Treats VRAM copies into a tracked write as new writes. Needed for games that build animated textures from copies, such as Final Fantasy VIII, but causes duplicate dumps.</source>
+        <comment>settings_summary_convert_copies_to_writes</comment>
+        <translation>추적 중인 쓰기 영역으로의 비디오램 복사를 새 쓰기로 처리합니다. 파이널 판타지 VIII처럼 복사로 애니메이션 텍스처를 만드는 게임에 필요하지만 중복 덤프가 생깁니다.</translation>
+    </message>
+    <message>
+        <source>Bilinear Replacement Scaling</source>
+        <comment>settings_replacement_scale_linear_filter</comment>
+        <translation>교체 텍스처에 쌍선형 크기 조정 적용</translation>
+    </message>
+    <message>
+        <source>Uses bilinear filtering to resize replacements when textures in the same page have different scales, or do not cover the whole page.</source>
+        <comment>settings_summary_replacement_scale_linear_filter</comment>
+        <translation>같은 페이지의 텍스처 배율이 서로 다르거나 텍스처가 페이지 전체를 덮지 않을 때 쌍선형 필터링으로 교체용 텍스처의 크기를 조정합니다.</translation>
+    </message>
+    <message>
+        <source>Texture Dumping Options</source>
+        <comment>settings_category_texture_dumping_options</comment>
+        <translation>텍스처 덤핑 옵션</translation>
+    </message>
+    <message>
+        <source>Dump Size Threshold Width</source>
+        <comment>settings_dump_texture_width_threshold</comment>
+        <translation>덤프할 최소 너비</translation>
+    </message>
+    <message>
+        <source>Determines the minimum size of a texture that will be dumped. Textures with a size smaller than this value will be ignored.</source>
+        <comment>settings_summary_dump_texture_width_threshold</comment>
+        <translation>덤프될 텍스처의 최소 크기를 결정합니다. 이 값보다 작은 크기의 텍스처는 무시됩니다.</translation>
+    </message>
+    <message>
+        <source>Dump Size Threshold Height</source>
+        <comment>settings_dump_texture_height_threshold</comment>
+        <translation>덤프할 최소 높이</translation>
+    </message>
+    <message>
+        <source>Set Alpha Channel</source>
+        <comment>settings_dump_set_alpha_channel</comment>
+        <translation>알파 채널 설정</translation>
+    </message>
+    <message>
+        <source>Dumps textures with every pixel opaque, ignoring semi-transparency.</source>
+        <comment>settings_summary_dump_texture_set_alpha_channel</comment>
+        <translation>반투명도를 무시하고 모든 픽셀을 불투명하게 만들어 텍스처를 덤프합니다.</translation>
+    </message>
+    <message>
+        <source>Dumps backgrounds with every pixel opaque, ignoring semi-transparency.</source>
+        <comment>settings_summary_dump_vram_write_set_alpha_channel</comment>
+        <translation>반투명도를 무시하고 모든 픽셀을 불투명하게 만들어 배경을 덤프합니다.</translation>
+    </message>
+    <message>
+        <source>Background Dumping Options</source>
+        <comment>settings_category_background_dumping_options</comment>
+        <translation>배경 덤프 옵션</translation>
+    </message>
+    <message>
+        <source>Determines the minimum size of a VRAM write that will be dumped, in background dumping mode. Uploads smaller than this size will be ignored.</source>
+        <comment>settings_summary_dump_vram_write_width_threshold</comment>
+        <translation>배경 덤핑 모드에서 덤프할 비디오램 쓰기의 최소 크기를 지정합니다. 이 크기보다 작은 업로드는 무시됩니다.</translation>
+    </message>
+    <message>
         <source>Reset SPU On Game Start</source>
         <comment>settings_reset_spu_on_game_start</comment>
         <translation>게임 시작 시 SPU 초기화</translation>
@@ -6606,6 +6811,166 @@ bin 형식의 멀티트랙 게임을 시작하려면 큐 시트(.cue)가 필요�
         <source>Resets the SPU when the game starts, removing leftover BIOS reverb echoes in games that do not initialize it. Has no effect when fast booting.</source>
         <comment>settings_summary_reset_spu_on_game_start</comment>
         <translation>게임 시작 시 SPU를 초기화하여 SPU를 초기화하지 않는 게임에서 남아 있는 BIOS 잔향을 제거합니다. 빠른 부팅 시에는 효과가 없습니다.</translation>
+    </message>
+    <message>
+        <source>Disable Compute Shaders</source>
+        <comment>settings_disable_compute_shaders</comment>
+        <translation>컴퓨트 셰이더 비활성화</translation>
+    </message>
+    <message>
+        <source>Prevents the use of compute shaders. Useful for testing broken graphics drivers.</source>
+        <comment>settings_summary_disable_compute_shaders</comment>
+        <translation>컴퓨트 셰이더 사용을 막습니다. 문제가 있는 그래픽 드라이버를 테스트할 때 유용합니다.</translation>
+    </message>
+    <message>
+        <source>Disable Compressed Textures</source>
+        <comment>settings_disable_compressed_textures</comment>
+        <translation>압축 텍스처 비활성화</translation>
+    </message>
+    <message>
+        <source>Prevents the use of compressed textures. Useful for testing broken graphics drivers.</source>
+        <comment>settings_summary_disable_compressed_textures</comment>
+        <translation>압축 텍스처 사용을 막습니다. 문제가 있는 그래픽 드라이버를 테스트할 때 유용합니다.</translation>
+    </message>
+    <message>
+        <source>Disable Memory Import</source>
+        <comment>settings_disable_memory_import</comment>
+        <translation>메모리 가져오기 비활성화</translation>
+    </message>
+    <message>
+        <source>Prevents the use of host memory importing. Useful for testing broken graphics drivers.</source>
+        <comment>settings_summary_disable_memory_import</comment>
+        <translation>호스트 메모리 가져오기를 막습니다. 문제가 있는 그래픽 드라이버를 테스트할 때 유용합니다.</translation>
+    </message>
+    <message>
+        <source>Disable Rasterizer Order Views</source>
+        <comment>settings_disable_raster_order_views</comment>
+        <translation>래스터라이저 순서 뷰 비활성화</translation>
+    </message>
+    <message>
+        <source>Prevents the use of rasterizer order views. Useful for testing broken graphics drivers.</source>
+        <comment>settings_summary_disable_raster_order_views</comment>
+        <translation>래스터라이저 순서 뷰 사용을 막습니다. 문제가 있는 그래픽 드라이버를 테스트할 때 유용합니다.</translation>
+    </message>
+    <message>
+        <source>Wireframe Rendering</source>
+        <comment>settings_wireframe_mode</comment>
+        <translation>와이어프레임 렌더링</translation>
+    </message>
+    <message>
+        <source>Overlays or replaces normal triangle drawing with a wireframe/line view.</source>
+        <comment>settings_summary_wireframe_mode</comment>
+        <translation>일반 삼각형 렌더링에 와이어프레임/선 보기를 덧씌우거나 렌더링을 해당 보기로 대체합니다.</translation>
+    </message>
+    <message>
+        <source>Disable Textures</source>
+        <comment>settings_disable_textures</comment>
+        <translation>텍스처 비활성화</translation>
+    </message>
+    <message>
+        <source>Disables texture emulation in the GPU, forcing all primitives to only show vertex colours.</source>
+        <comment>settings_summary_disable_textures</comment>
+        <translation>GPU의 텍스처 에뮬레이션을 비활성화하여 모든 프리미티브가 정점 색상만 표시하도록 강제합니다.</translation>
+    </message>
+    <message>
+        <source>Disable Vertex Lighting</source>
+        <comment>settings_disable_vertex_lighting</comment>
+        <translation>정점 조명 비활성화</translation>
+    </message>
+    <message>
+        <source>Disables vertex lighting in the GPU, forcing all primitives to only show raw texture colours.</source>
+        <comment>settings_summary_disable_vertex_lighting</comment>
+        <translation>GPU의 정점 조명을 비활성화하여 모든 프리미티브가 원래 텍스처 색상으로만 표시되도록 합니다.</translation>
+    </message>
+    <message>
+        <source>Enable Recompiler Memory Exceptions</source>
+        <comment>settings_recompiler_memory_exceptions</comment>
+        <translation>리컴파일러 메모리 예외 활성화</translation>
+    </message>
+    <message>
+        <source>Enables alignment and bus exceptions. Not needed for any known games.</source>
+        <comment>settings_summary_recompiler_memory_exceptions</comment>
+        <translation>정렬 예외와 버스 예외를 활성화합니다. 이 기능이 필요한 것으로 알려진 게임은 없습니다.</translation>
+    </message>
+    <message>
+        <source>Depth Test Transparent Polygons</source>
+        <comment>settings_pgxp_transparent_depth_test</comment>
+        <translation>투명 다각형 깊이 테스트</translation>
+    </message>
+    <message>
+        <source>Enables depth testing for semi-transparent polygons. Usually these include shadows, and tend to clip through the ground when depth testing is enabled.</source>
+        <comment>settings_summary_pgxp_transparent_depth_test</comment>
+        <translation>반투명 다각형에 깊이 테스트를 적용합니다. 일반적으로 그림자가 여기에 포함되며, 깊이 테스트를 켜면 그림자가 지면을 뚫고 들어갈 수 있습니다.</translation>
+    </message>
+    <message>
+        <source>Geometry Tolerance</source>
+        <comment>settings_pgxp_tolerance</comment>
+        <translation>기하 공차</translation>
+    </message>
+    <message>
+        <source>Sets a threshold for discarding precise values when exceeded. May help with glitches in some games.</source>
+        <comment>settings_summary_pgxp_tolerance</comment>
+        <translation>정밀한 값을 버릴 임계값을 설정합니다. 이 임계값을 넘으면 해당 값이 버려집니다. 일부 게임에서 그래픽 오류를 줄이는 데 도움이 될 수 있습니다.</translation>
+    </message>
+    <message>
+        <source>Runahead for Analog Input</source>
+        <comment>settings_runahead_for_analog_input</comment>
+        <translation>아날로그 입력용 런어헤드</translation>
+    </message>
+    <message>
+        <source>Activates runahead when analog input changes, which significantly increases system requirements.</source>
+        <comment>settings_summary_runahead_for_analog_input</comment>
+        <translation>아날로그 입력이 변경될 때 런어헤드를 활성화하며, 시스템 요구 사항이 크게 증가합니다.</translation>
+    </message>
+    <message>
+        <source>Load Devices From Save States</source>
+        <comment>settings_load_devices_from_save_states</comment>
+        <translation>저장 상태에서 장치 불러오기</translation>
+    </message>
+    <message>
+        <source>When enabled, memory cards and controllers will be overwritten when save states are loaded.</source>
+        <comment>settings_summary_load_devices_from_save_states</comment>
+        <translation>이 기능을 활성화하면 저장 상태를 불러올 때 메모리 카드와 컨트롤러를 덮어씁니다.</translation>
+    </message>
+    <message>
+        <source>Disable Speedup on MDEC</source>
+        <comment>settings_disable_speedup_on_mdec</comment>
+        <translation>MDEC 사용 시 읽기 가속 비활성화</translation>
+    </message>
+    <message>
+        <source>Tries to detect FMVs and disable read speedup during games that don&apos;t use XA streaming audio.</source>
+        <comment>settings_summary_disable_speedup_on_mdec</comment>
+        <translation>동영상을 감지하여 XA 스트리밍 오디오를 사용하지 않는 게임에서 읽기 가속을 비활성화하려고 시도합니다.</translation>
+    </message>
+    <message>
+        <source>Allow Booting Without SBI File</source>
+        <comment>settings_allow_booting_without_sbi_file</comment>
+        <translation>SBI 파일 없이 부팅 허용</translation>
+    </message>
+    <message>
+        <source>Allows booting to continue even without a required SBI file. These games will not run correctly.</source>
+        <comment>settings_summary_allow_booting_without_sbi_file</comment>
+        <translation>필수 SBI 파일 없이도 부팅을 계속할 수 있습니다. 이러한 게임은 제대로 실행되지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Show GPU Usage</source>
+        <comment>settings_show_gpu</comment>
+        <translation>GPU 사용량 표시</translation>
+    </message>
+    <message>
+        <source>Shows the host&apos;s GPU usage in the top-right corner of the display.</source>
+        <comment>settings_summary_show_gpu</comment>
+        <translation>화면 오른쪽 위에 호스트의 GPU 사용량을 표시합니다.</translation>
+    </message>
+    <message>
+        <source>Log File Timestamps</source>
+        <comment>settings_log_file_timestamps</comment>
+        <translation>로그 파일 타임스탬프</translation>
+    </message>
+    <message>
+        <source>Includes the elapsed time since the application start in file logs.</source>
+        <comment>settings_summary_log_file_timestamps</comment>
+        <translation>애플리케이션을 시작한 뒤 경과한 시간을 로그 파일에 기록합니다.</translation>
     </message>
     <message>
         <source>Depth Clear Threshold</source>
@@ -7101,11 +7466,6 @@ Would you like to import one now?</source>
         <source>Determines which algorithm is used to convert interlaced frames to progressive for display on your system.</source>
         <comment>settings_summary_deinterlacing_mode</comment>
         <translation>시스템에 표시하기 위해 인터레이스 프레임을 프로그레시브 프레임으로 변환하는 데 사용되는 알고리즘을 결정합니다.</translation>
-    </message>
-    <message>
-        <source>Force Video Timing</source>
-        <comment>settings_force_video_timing</comment>
-        <translation>영상 타이밍 강제 적용</translation>
     </message>
     <message>
         <source>Utilizes the chosen frame rate regardless of the game&apos;s setting.</source>
@@ -9735,14 +10095,6 @@ This warning will only be shown once.</source>
         <source>Controller {} is locked to digital mode by the game.</source>
         <translation>컨트롤러 {}가 게임에 의해 디지털 모드로 고정되어 있습니다.</translation>
     </message>
-    <message>
-        <source>Controller {} switched to JogCon mode.</source>
-        <translation>{} 컨트롤러가 JogCon 모드로 전환되었습니다.</translation>
-    </message>
-    <message>
-        <source>Controller {} switched to Digital mode.</source>
-        <translation>{} 컨트롤러가 디지털 모드로 전환되었습니다.</translation>
-    </message>
 </context>
 <context>
     <name>ControllerBindingWidget</name>
@@ -9797,6 +10149,12 @@ This warning will only be shown once.</source>
     <message>
         <source>Controller %1 %2</source>
         <translation>컨트롤러 %1 %2</translation>
+    </message>
+    <message>
+        <source>No controller is connected to Controller Port %1.
+Select a controller type above to connect one.</source>
+        <translation>컨트롤러 포트 %1에 연결된 컨트롤러가 없습니다.
+연결하려면 위에서 컨트롤러 유형을 선택하세요.</translation>
     </message>
     <message>
         <source>Axes</source>
@@ -9963,6 +10321,10 @@ This warning will only be shown once.</source>
     <message>
         <source>Select</source>
         <translation>선택</translation>
+    </message>
+    <message>
+        <source>Mode LED</source>
+        <translation>모드 LED</translation>
     </message>
     <message>
         <source>Face Buttons</source>
@@ -10473,6 +10835,10 @@ This warning will only be shown once.</source>
     <message>
         <source>R</source>
         <translation>R</translation>
+    </message>
+    <message>
+        <source>Mode LED</source>
+        <translation>모드 LED</translation>
     </message>
     <message>
         <source>Face Buttons</source>
@@ -13078,12 +13444,24 @@ You cannot undo this action.</source>
         <translation>전역 컨트롤러 구성을 이 게임에 복사합니다.</translation>
     </message>
     <message>
+        <source>Copy</source>
+        <translation>복사</translation>
+    </message>
+    <message>
         <source>Copy Global Settings</source>
         <translation>전역 설정 복사</translation>
     </message>
     <message>
         <source>Copy Settings</source>
         <translation>설정 복사</translation>
+    </message>
+    <message>
+        <source>Copy media capture settings</source>
+        <translation>미디어 캡처 설정 복사</translation>
+    </message>
+    <message>
+        <source>Copy post-processing settings</source>
+        <translation>후처리 설정 복사</translation>
     </message>
     <message>
         <source>Cover Downloader</source>
@@ -13729,6 +14107,14 @@ Please check your username and password, and try again.</source>
         <translation>커서 이동</translation>
     </message>
     <message>
+        <source>Mute On Focus Loss</source>
+        <translation>포커스를 잃으면 음소거</translation>
+    </message>
+    <message>
+        <source>Mutes the audio when you minimize the window or switch to another application, and unmutes when you switch back.</source>
+        <translation>창을 최소화하거나 다른 애플리케이션으로 전환하면 음소거하고, 돌아오면 음소거를 해제합니다.</translation>
+    </message>
+    <message>
         <source>Navigate</source>
         <translation>탐색</translation>
     </message>
@@ -13780,6 +14166,14 @@ Please check your username and password, and try again.</source>
     <message>
         <source>Press To Toggle</source>
         <translation>전환하려면 누르기</translation>
+    </message>
+    <message>
+        <source>Reduce Idle Frame Rate</source>
+        <translation>비활성 상태에서 프레임 속도 낮추기</translation>
+    </message>
+    <message>
+        <source>Reduces the frame rate of the interface when you switch to another application, to save power.</source>
+        <translation>다른 애플리케이션으로 전환하면 절전을 위해 인터페이스의 프레임 속도를 낮춥니다.</translation>
     </message>
     <message>
         <source>Removes all bindings for this controller port.</source>
@@ -20157,6 +20551,14 @@ Shift 키를 누른 채 클릭하면 여러 할당을 설정할 수 있습니다
         <translation>빅 픽처 모드로 시작</translation>
     </message>
     <message>
+        <source>Mute On Focus Loss</source>
+        <translation>포커스를 잃으면 음소거</translation>
+    </message>
+    <message>
+        <source>Reduce Big Picture Idle Frame Rate</source>
+        <translation>빅피처 모드가 비활성 상태일 때 프레임 속도 낮추기</translation>
+    </message>
+    <message>
         <source>Display System Log In Main Window</source>
         <translation>메인 창에 시스템 로그 표시</translation>
     </message>
@@ -20267,6 +20669,14 @@ Shift 키를 누른 채 클릭하면 여러 할당을 설정할 수 있습니다
     <message>
         <source>Pauses the emulator when you minimize the window or switch to another application, and unpauses when you switch back.</source>
         <translation>창을 최소화하거나 다른 앱으로 전환하면 에뮬레이터가 일시 중지되고 다시 전환하면 일시 중지가 해제됩니다.</translation>
+    </message>
+    <message>
+        <source>Mutes the audio when you minimize the window or switch to another application, and unmutes when you switch back.</source>
+        <translation>창을 최소화하거나 다른 애플리케이션으로 전환하면 음소거하고, 돌아오면 음소거를 해제합니다.</translation>
+    </message>
+    <message>
+        <source>Reduces the frame rate of the Big Picture UI and pause menus when you switch to another application, to save power.</source>
+        <translation>다른 애플리케이션으로 전환하면 절전을 위해 빅피처 UI와 일시 정지 메뉴의 프레임 속도를 낮춥니다.</translation>
     </message>
     <message>
         <source>Pauses the emulator when a controller with bindings is disconnected.</source>
@@ -20567,6 +20977,10 @@ Shift 키를 누른 채 클릭하면 여러 할당을 설정할 수 있습니다
     <message>
         <source>Number of frames that the trigger is held for an off-screen shot.</source>
         <translation>화면 밖으로 발사하기 위해 트리거를 누르고 있는 프레임 수입니다.</translation>
+    </message>
+    <message>
+        <source>Off-Screen Release Frames</source>
+        <translation>방아쇠를 놓은 뒤 화면 밖 유지 프레임 수</translation>
     </message>
     <message>
         <source>Number of frames that the Justifier is pointed out-of-bounds after the trigger is released, for an off-screen shot.</source>
@@ -22796,6 +23210,10 @@ Error: {1}</source>
         <translation>부호 없음</translation>
     </message>
     <message>
+        <source>Also controls how values are displayed in the results table.</source>
+        <translation>결과 표에 값을 표시하는 방식에도 적용됩니다.</translation>
+    </message>
+    <message>
         <source>Decimal</source>
         <translation>10진수</translation>
     </message>
@@ -22824,6 +23242,10 @@ Error: {1}</source>
         <translation>연산자:</translation>
     </message>
     <message>
+        <source>Any Value (New Search)</source>
+        <translation>모든 값 (새 검색)</translation>
+    </message>
+    <message>
         <source>Equal to Value</source>
         <translation>값과 같음</translation>
     </message>
@@ -22840,12 +23262,24 @@ Error: {1}</source>
         <translation>값보다 크거나 같음</translation>
     </message>
     <message>
-        <source>Freeze Selected Entries</source>
-        <translation>선택한 항목을 동결</translation>
+        <source>Watch Selected</source>
+        <translation>선택 항목 감시</translation>
     </message>
     <message>
-        <source>Remove Selected Entries</source>
-        <translation>선택한 항목 제거</translation>
+        <source>Description</source>
+        <translation>설명</translation>
+    </message>
+    <message>
+        <source>Add Address</source>
+        <translation>주소 추가</translation>
+    </message>
+    <message>
+        <source>Toggle Freeze</source>
+        <translation>값 고정 전환</translation>
+    </message>
+    <message>
+        <source>Remove Selected</source>
+        <translation>선택 항목 제거</translation>
     </message>
     <message>
         <source>Less Than Value</source>
@@ -22892,10 +23326,6 @@ Error: {1}</source>
         <translation>이전보다 작거나 같음</translation>
     </message>
     <message>
-        <source>Any Value (&apos;New Search&apos; or &apos;Reset Result Value&apos;)</source>
-        <translation>모든 값(&apos;새 검색&apos; 또는 &apos;결과 값 재설정&apos;)</translation>
-    </message>
-    <message>
         <source>Start Address:</source>
         <translation>시작 주소 :</translation>
     </message>
@@ -22920,6 +23350,10 @@ Error: {1}</source>
         <translation>바이오스</translation>
     </message>
     <message>
+        <source>Custom</source>
+        <translation>사용자 지정</translation>
+    </message>
+    <message>
         <source>Result Count:</source>
         <translation>결과 수 :</translation>
     </message>
@@ -22940,14 +23374,6 @@ Error: {1}</source>
         <translation>검색 결과 지우기</translation>
     </message>
     <message>
-        <source>Add Selected Results To Watch List</source>
-        <translation>선택한 결과를 감시 목록에 추가</translation>
-    </message>
-    <message>
-        <source>Simple Cheat Code or Description</source>
-        <translation>간단한 치트 코드나 설명</translation>
-    </message>
-    <message>
         <source>Type</source>
         <translation>유형</translation>
     </message>
@@ -22962,10 +23388,6 @@ Error: {1}</source>
     <message>
         <source>Save Watch</source>
         <translation>감시 목록 저장</translation>
-    </message>
-    <message>
-        <source>Add Manual Address</source>
-        <translation>수동으로 주소 추가</translation>
     </message>
     <message>
         <source>Byte</source>
@@ -22992,8 +23414,52 @@ Error: {1}</source>
         <translation>부호 있는 워드</translation>
     </message>
     <message>
-        <source>Address of RAM for HxD Usage: 0x%1</source>
-        <translation>HxD 사용을 위한 램 주소 : 0x%1</translation>
+        <source>%1 (initial value %2)</source>
+        <translation>%1 (초기값: %2)</translation>
+    </message>
+    <message>
+        <source>Host RAM Address: 0x%1</source>
+        <translation>호스트 RAM 주소: 0x%1</translation>
+    </message>
+    <message>
+        <source>Open in Memory Editor</source>
+        <translation>메모리 편집기에서 열기</translation>
+    </message>
+    <message>
+        <source>Copy Address</source>
+        <translation>주소 복사</translation>
+    </message>
+    <message>
+        <source>Copy Code</source>
+        <translation>코드 복사</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>제거</translation>
+    </message>
+    <message>
+        <source>No matches found. Adjust the search parameters and click New Search.</source>
+        <translation>일치하는 항목이 없습니다. 검색 조건을 조정하고 ‘신규 검색’을 클릭하세요.</translation>
+    </message>
+    <message>
+        <source>No results. Choose search parameters and click New Search.</source>
+        <translation>결과가 없습니다. 검색 조건을 선택하고 ‘신규 검색’을 클릭하세요.</translation>
+    </message>
+    <message>
+        <source>Select results above and click Watch Selected, or add an address manually.</source>
+        <translation>위에서 결과를 선택하고 ‘선택 항목 감시’를 클릭하거나 주소를 직접 추가하세요.</translation>
+    </message>
+    <message>
+        <source>Double-click to change the value.</source>
+        <translation>값을 변경하려면 두 번 클릭하세요.</translation>
+    </message>
+    <message>
+        <source>%1 (showing first %2)</source>
+        <translation>%1개 (처음 %2개 표시)</translation>
+    </message>
+    <message>
+        <source>Double-click to edit the description.</source>
+        <translation>설명을 편집하려면 두 번 클릭하세요.</translation>
     </message>
     <message>
         <source>Enter manual address:</source>
@@ -23006,10 +23472,6 @@ Error: {1}</source>
     <message>
         <source>Failed to open memory editor at specified address.</source>
         <translation>지정한 주소에서 메모리 편집기를 열지 못했습니다.</translation>
-    </message>
-    <message>
-        <source>%1 (only showing first %2)</source>
-        <translation>%1(처음 %2개만 표시)</translation>
     </message>
 </context>
 <context>
@@ -25903,6 +26365,14 @@ Do you want to continue?</source>
 계속하시겠습니까?</translation>
     </message>
     <message>
+        <source>Copy post-processing settings</source>
+        <translation>후처리 설정 복사</translation>
+    </message>
+    <message>
+        <source>Copy media capture settings</source>
+        <translation>미디어 캡처 설정 복사</translation>
+    </message>
+    <message>
         <source>Per-game configuration copied from global settings.</source>
         <translation>전역 설정에서 게임별 구성이 복사되었습니다.</translation>
     </message>
@@ -26948,6 +27418,10 @@ DuckStation을 실행하려면 PS1 또는 PS2 BIOS가 필요합니다.
         <translation>텍스처 덤핑 모드</translation>
     </message>
     <message>
+        <source>Reduces palettes to the colors that are used, reducing duplication and improving replacement reliability for 8-bit textures in some games, such as Metal Gear Solid.</source>
+        <translation>팔레트를 사용된 색상으로 제한하여 중복을 줄이고 메탈 기어 솔리드 등 일부 게임에서 8비트 텍스처 교체의 안정성을 높입니다.</translation>
+    </message>
+    <message>
         <source>Reduce Palette Range</source>
         <translation>팔레트 범위 줄이기</translation>
     </message>
@@ -26956,8 +27430,16 @@ DuckStation을 실행하려면 PS1 또는 PS2 BIOS가 필요합니다.
         <translation>텍스처 페이지 덤프</translation>
     </message>
     <message>
+        <source>Dumps direct (16-bit) textures, which are mostly used for FMVs and post-processing. Leaving this off reduces garbage dumps, but some games require it.</source>
+        <translation>주로 동영상과 후처리에 쓰이는 직접 색상 텍스처(16비트)를 덤프합니다. 끄면 불필요한 덤프가 줄지만 일부 게임에서는 이 옵션이 필요합니다.</translation>
+    </message>
+    <message>
         <source>Dump C16 Textures</source>
         <translation>C16 텍스처 덤프</translation>
+    </message>
+    <message>
+        <source>Dumps and replaces whole 256x256 texture pages instead of the regions that are drawn. Only applies in page mode.</source>
+        <translation>그려진 영역만 처리하는 대신 256×256 크기의 텍스처 페이지 전체를 덤프하고 교체합니다. 페이지 모드에서만 적용됩니다.</translation>
     </message>
     <message>
         <source>Dump Full Texture Pages</source>
@@ -26972,6 +27454,10 @@ DuckStation을 실행하려면 PS1 또는 PS2 BIOS가 필요합니다.
         <translation>쓰기 추적 옵션</translation>
     </message>
     <message>
+        <source>Merges VRAM writes up to this size with the previous write to the left or above. Needed for games that upload textures one line at a time.</source>
+        <translation>이 크기 이하의 비디오램 쓰기를 왼쪽이나 위의 직전 쓰기와 병합합니다. 텍스처를 한 줄씩 업로드하는 게임에 필요합니다.</translation>
+    </message>
+    <message>
         <source>Maximum Write Coalesce Size:</source>
         <translation>최대 쓰기 통합 크기 :</translation>
     </message>
@@ -26984,12 +27470,24 @@ DuckStation을 실행하려면 PS1 또는 PS2 BIOS가 필요합니다.
         <translation>x</translation>
     </message>
     <message>
+        <source>Determines how many times a VRAM write can be partially overwritten before it is no longer tracked. Needed for some games, such as Gran Turismo.</source>
+        <translation>비디오램 쓰기 추적을 중단하기 전에 허용할 부분 덮어쓰기 횟수를 지정합니다. 그란 투리스모 등 일부 게임에 필요합니다.</translation>
+    </message>
+    <message>
         <source>Maximum Write Splits:</source>
         <translation>최대 쓰기 분할 :</translation>
     </message>
     <message>
+        <source>Treats VRAM copies into a tracked write as new writes. Needed for games that build animated textures from copies, such as Final Fantasy VIII, but causes duplicate dumps.</source>
+        <translation>추적 중인 쓰기 영역으로의 비디오램 복사를 새 쓰기로 처리합니다. 파이널 판타지 VIII처럼 복사로 애니메이션 텍스처를 만드는 게임에 필요하지만 중복 덤프가 생깁니다.</translation>
+    </message>
+    <message>
         <source>Convert Copies To Writes</source>
         <translation>복사본을 쓰기로 변환</translation>
+    </message>
+    <message>
+        <source>Uses bilinear filtering to resize replacements when textures in the same page have different scales, or do not cover the whole page.</source>
+        <translation>같은 페이지의 텍스처 배율이 서로 다르거나 텍스처가 페이지 전체를 덮지 않을 때 쌍선형 필터링으로 교체용 텍스처의 크기를 조정합니다.</translation>
     </message>
     <message>
         <source>Bilinear Replacement Scaling</source>
@@ -27004,6 +27502,10 @@ DuckStation을 실행하려면 PS1 또는 PS2 BIOS가 필요합니다.
         <translation>덤프 크기 임계값 :</translation>
     </message>
     <message>
+        <source>Dumps textures with every pixel opaque, ignoring semi-transparency.</source>
+        <translation>반투명도를 무시하고 모든 픽셀을 불투명하게 만들어 텍스처를 덤프합니다.</translation>
+    </message>
+    <message>
         <source>Set Alpha Channel</source>
         <translation>알파 채널 설정</translation>
     </message>
@@ -27014,6 +27516,10 @@ DuckStation을 실행하려면 PS1 또는 PS2 BIOS가 필요합니다.
     <message>
         <source>Background Dumping Options</source>
         <translation>배경 덤프 옵션</translation>
+    </message>
+    <message>
+        <source>Dumps backgrounds with every pixel opaque, ignoring semi-transparency.</source>
+        <translation>반투명도를 무시하고 모든 픽셀을 불투명하게 만들어 배경을 덤프합니다.</translation>
     </message>
     <message>
         <source>Determines the minimum size of a VRAM write that will be dumped, in background dumping mode. Uploads smaller than this size will be ignored.</source>

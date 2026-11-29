@@ -3603,6 +3603,11 @@ Current Binding: %s</source>
         <translation>返回</translation>
     </message>
     <message>
+        <source>Reset</source>
+        <comment>dialog_reset</comment>
+        <translation>重置</translation>
+    </message>
+    <message>
         <source>Controller Settings</source>
         <comment>action_input_settings</comment>
         <translation>控制器设置</translation>
@@ -6582,6 +6587,11 @@ bin格式的多轨游戏需要提示单（.cue）才能启动。</translation>
         <translation>当游戏停止光盘驱动器时，自动切换到游戏的下一张光盘。并非所有游戏都支持此功能。</translation>
     </message>
     <message>
+        <source>Frame Rate</source>
+        <comment>settings_frame_rate</comment>
+        <translation>帧率</translation>
+    </message>
+    <message>
         <source>Downsampling Display Scale</source>
         <comment>settings_downsample_scale</comment>
         <translation>缩减采样显示比例</translation>
@@ -6592,6 +6602,201 @@ bin格式的多轨游戏需要提示单（.cue）才能启动。</translation>
         <translation>选择将应用于最终图像的分辨率比例。1x将缩减采样到原始的游戏机分辨率。</translation>
     </message>
     <message>
+        <source>Enable Texture Dumping</source>
+        <comment>settings_enable_texture_dumping</comment>
+        <translation>启用纹理转储</translation>
+    </message>
+    <message>
+        <source>Enables dumping of textures to image files, which can be replaced. Not compatible with all games. Dumping can use a large amount of storage space.</source>
+        <comment>settings_summary_enable_texture_dumping</comment>
+        <translation>将纹理转储为图像文件，以便进行替换。并非所有游戏都兼容此功能。转储可能占用大量存储空间。</translation>
+    </message>
+    <message>
+        <source>Always Track Uploads</source>
+        <comment>settings_always_track_uploads</comment>
+        <translation>始终跟踪上传</translation>
+    </message>
+    <message>
+        <source>Forces texture upload tracking to be enabled regardless of whether it is needed.</source>
+        <comment>settings_summary_always_track_uploads</comment>
+        <translation>强制启用纹理上传跟踪，无论是否需要。</translation>
+    </message>
+    <message>
+        <source>Dump Replaced Textures</source>
+        <comment>settings_dump_replaced_textures</comment>
+        <translation>转储已替换的纹理</translation>
+    </message>
+    <message>
+        <source>Dumps textures that have replacements already loaded.</source>
+        <comment>settings_summary_dump_replaced_textures</comment>
+        <translation>转储已加载替换纹理的原始纹理。</translation>
+    </message>
+    <message>
+        <source>Enable VRAM Write Dumping</source>
+        <comment>settings_enable_vram_write_dumping</comment>
+        <translation>启用显存写入转储</translation>
+    </message>
+    <message>
+        <source>Writes backgrounds that can be replaced to the dump directory. Dumping can use a large amount of storage space.</source>
+        <comment>settings_summary_enable_vram_write_dumping</comment>
+        <translation>将可替换的背景写入转储目录。转储可能占用大量存储空间。</translation>
+    </message>
+    <message>
+        <source>Texture Replacement Settings</source>
+        <comment>settings_texture_replacement_settings</comment>
+        <translation>纹理替换设置</translation>
+    </message>
+    <message>
+        <source>These settings fine-tune the behavior of the texture replacement system.</source>
+        <comment>settings_summary_texture_replacement_settings</comment>
+        <translation>这些设置用于微调纹理替换功能。</translation>
+    </message>
+    <message>
+        <source>This will restore all texture replacement settings in this dialog to their defaults. Do you want to continue?</source>
+        <comment>settings_texture_replacement_restore_defaults_message</comment>
+        <translation>此操作会将此对话框中的所有纹理替换设置恢复为默认值。是否继续？</translation>
+    </message>
+    <message>
+        <source>Texture Dumping Mode</source>
+        <comment>settings_category_texture_dumping_mode</comment>
+        <translation>纹理转储模式</translation>
+    </message>
+    <message>
+        <source>Dump Texture Pages</source>
+        <comment>settings_dump_texture_pages</comment>
+        <translation>转储纹理页面</translation>
+    </message>
+    <message>
+        <source>The texture dumping system can either operate in page mode, or write-tracking mode. Replacements can be loaded from either dump method.</source>
+        <comment>settings_summary_dump_texture_pages</comment>
+        <translation>纹理转储可使用页面模式或写入跟踪模式。两种模式下转储的纹理均可加载对应的替换纹理。</translation>
+    </message>
+    <message>
+        <source>Dump Full Texture Pages</source>
+        <comment>settings_dump_full_texture_pages</comment>
+        <translation>转储完整纹理页面</translation>
+    </message>
+    <message>
+        <source>Dumps and replaces whole 256x256 texture pages instead of the regions that are drawn. Only applies in page mode.</source>
+        <comment>settings_summary_dump_full_texture_pages</comment>
+        <translation>转储和替换整个 256×256 的纹理页面，而非仅处理实际绘制的区域。仅在页面模式下生效。</translation>
+    </message>
+    <message>
+        <source>Dump C16 Textures</source>
+        <comment>settings_dump_c16_textures</comment>
+        <translation>转储C16纹理</translation>
+    </message>
+    <message>
+        <source>Dumps direct (16-bit) textures, which are mostly used for FMVs and post-processing. Leaving this off reduces garbage dumps, but some games require it.</source>
+        <comment>settings_summary_dump_c16_textures</comment>
+        <translation>转储主要用于过场视频和后处理的直接色纹理（16 位）。关闭此选项可减少无用的转储文件，但部分游戏需要启用此选项。</translation>
+    </message>
+    <message>
+        <source>Reduce Palette Range</source>
+        <comment>settings_reduce_palette_range</comment>
+        <translation>缩减调色板范围</translation>
+    </message>
+    <message>
+        <source>Reduces palettes to the colors that are used, reducing duplication and improving replacement reliability for 8-bit textures in some games, such as Metal Gear Solid.</source>
+        <comment>settings_summary_reduce_palette_range</comment>
+        <translation>仅保留调色板中用到的颜色，减少重复内容，使《合金装备》等部分游戏的 8 位纹理替换更可靠。</translation>
+    </message>
+    <message>
+        <source>Write Tracking Options</source>
+        <comment>settings_category_write_tracking_options</comment>
+        <translation>写入跟踪选项</translation>
+    </message>
+    <message>
+        <source>Maximum Write Coalesce Width</source>
+        <comment>settings_max_vram_write_coalesce_width</comment>
+        <translation>写入合并最大宽度</translation>
+    </message>
+    <message>
+        <source>Maximum Write Coalesce Height</source>
+        <comment>settings_max_vram_write_coalesce_height</comment>
+        <translation>写入合并最大高度</translation>
+    </message>
+    <message>
+        <source>Merges VRAM writes up to this size with the previous write to the left or above. Needed for games that upload textures one line at a time.</source>
+        <comment>settings_summary_max_vram_write_coalesce_size</comment>
+        <translation>将不超过此尺寸的显存写入与其左侧或上方的前一次写入合并。逐行上传纹理的游戏需要此功能。</translation>
+    </message>
+    <message>
+        <source>Maximum Write Splits</source>
+        <comment>settings_max_vram_write_splits</comment>
+        <translation>最大部分覆写次数</translation>
+    </message>
+    <message>
+        <source>Determines how many times a VRAM write can be partially overwritten before it is no longer tracked. Needed for some games, such as Gran Turismo.</source>
+        <comment>settings_summary_max_vram_write_splits</comment>
+        <translation>设置显存写入在停止被跟踪前可被部分覆写的次数。《跑车浪漫旅》等部分游戏需要此功能。</translation>
+    </message>
+    <message>
+        <source>Convert Copies To Writes</source>
+        <comment>settings_convert_copies_to_writes</comment>
+        <translation>将复制操作转换为写入操作</translation>
+    </message>
+    <message>
+        <source>Treats VRAM copies into a tracked write as new writes. Needed for games that build animated textures from copies, such as Final Fantasy VIII, but causes duplicate dumps.</source>
+        <comment>settings_summary_convert_copies_to_writes</comment>
+        <translation>将显存内复制到已跟踪写入区域的数据视为新的写入。此功能适用于《最终幻想 VIII》等通过复制生成动画纹理的游戏，但会产生重复转储。</translation>
+    </message>
+    <message>
+        <source>Bilinear Replacement Scaling</source>
+        <comment>settings_replacement_scale_linear_filter</comment>
+        <translation>双线性缩放替换纹理</translation>
+    </message>
+    <message>
+        <source>Uses bilinear filtering to resize replacements when textures in the same page have different scales, or do not cover the whole page.</source>
+        <comment>settings_summary_replacement_scale_linear_filter</comment>
+        <translation>当同一页面内的纹理缩放比例不同或未覆盖整个页面时，使用双线性过滤调整替换纹理的大小。</translation>
+    </message>
+    <message>
+        <source>Texture Dumping Options</source>
+        <comment>settings_category_texture_dumping_options</comment>
+        <translation>纹理转储选项</translation>
+    </message>
+    <message>
+        <source>Dump Size Threshold Width</source>
+        <comment>settings_dump_texture_width_threshold</comment>
+        <translation>转储最小宽度</translation>
+    </message>
+    <message>
+        <source>Determines the minimum size of a texture that will be dumped. Textures with a size smaller than this value will be ignored.</source>
+        <comment>settings_summary_dump_texture_width_threshold</comment>
+        <translation>确定将转储的纹理的最小大小。小于此值的纹理将被忽略。</translation>
+    </message>
+    <message>
+        <source>Dump Size Threshold Height</source>
+        <comment>settings_dump_texture_height_threshold</comment>
+        <translation>转储最小高度</translation>
+    </message>
+    <message>
+        <source>Set Alpha Channel</source>
+        <comment>settings_dump_set_alpha_channel</comment>
+        <translation>设置Alpha通道</translation>
+    </message>
+    <message>
+        <source>Dumps textures with every pixel opaque, ignoring semi-transparency.</source>
+        <comment>settings_summary_dump_texture_set_alpha_channel</comment>
+        <translation>转储纹理时忽略半透明效果，将所有像素设为不透明。</translation>
+    </message>
+    <message>
+        <source>Dumps backgrounds with every pixel opaque, ignoring semi-transparency.</source>
+        <comment>settings_summary_dump_vram_write_set_alpha_channel</comment>
+        <translation>转储背景时忽略半透明效果，将所有像素设为不透明。</translation>
+    </message>
+    <message>
+        <source>Background Dumping Options</source>
+        <comment>settings_category_background_dumping_options</comment>
+        <translation>背景转储选项</translation>
+    </message>
+    <message>
+        <source>Determines the minimum size of a VRAM write that will be dumped, in background dumping mode. Uploads smaller than this size will be ignored.</source>
+        <comment>settings_summary_dump_vram_write_width_threshold</comment>
+        <translation>确定在背景转储模式下将转储的显存写入的最小大小。小于此大小的上传将被忽略。</translation>
+    </message>
+    <message>
         <source>Reset SPU On Game Start</source>
         <comment>settings_reset_spu_on_game_start</comment>
         <translation>游戏启动时重置SPU</translation>
@@ -6600,6 +6805,166 @@ bin格式的多轨游戏需要提示单（.cue）才能启动。</translation>
         <source>Resets the SPU when the game starts, removing leftover BIOS reverb echoes in games that do not initialize it. Has no effect when fast booting.</source>
         <comment>settings_summary_reset_spu_on_game_start</comment>
         <translation>游戏启动时重置SPU，消除未初始化SPU的游戏中残留的BIOS混响回声。快速启动时无效。</translation>
+    </message>
+    <message>
+        <source>Disable Compute Shaders</source>
+        <comment>settings_disable_compute_shaders</comment>
+        <translation>禁用计算着色器</translation>
+    </message>
+    <message>
+        <source>Prevents the use of compute shaders. Useful for testing broken graphics drivers.</source>
+        <comment>settings_summary_disable_compute_shaders</comment>
+        <translation>阻止使用计算着色器。可用于排查有故障的显卡驱动程序。</translation>
+    </message>
+    <message>
+        <source>Disable Compressed Textures</source>
+        <comment>settings_disable_compressed_textures</comment>
+        <translation>禁用压缩纹理</translation>
+    </message>
+    <message>
+        <source>Prevents the use of compressed textures. Useful for testing broken graphics drivers.</source>
+        <comment>settings_summary_disable_compressed_textures</comment>
+        <translation>阻止使用压缩纹理。可用于排查有故障的显卡驱动程序。</translation>
+    </message>
+    <message>
+        <source>Disable Memory Import</source>
+        <comment>settings_disable_memory_import</comment>
+        <translation>禁用内存导入</translation>
+    </message>
+    <message>
+        <source>Prevents the use of host memory importing. Useful for testing broken graphics drivers.</source>
+        <comment>settings_summary_disable_memory_import</comment>
+        <translation>阻止导入宿主内存。可用于排查有故障的显卡驱动程序。</translation>
+    </message>
+    <message>
+        <source>Disable Rasterizer Order Views</source>
+        <comment>settings_disable_raster_order_views</comment>
+        <translation>禁用光栅化器顺序视图</translation>
+    </message>
+    <message>
+        <source>Prevents the use of rasterizer order views. Useful for testing broken graphics drivers.</source>
+        <comment>settings_summary_disable_raster_order_views</comment>
+        <translation>阻止使用光栅化器顺序视图。可用于排查有故障的显卡驱动程序。</translation>
+    </message>
+    <message>
+        <source>Wireframe Rendering</source>
+        <comment>settings_wireframe_mode</comment>
+        <translation>线框渲染</translation>
+    </message>
+    <message>
+        <source>Overlays or replaces normal triangle drawing with a wireframe/line view.</source>
+        <comment>settings_summary_wireframe_mode</comment>
+        <translation>在普通三角形绘制结果上叠加线框，或用线框完全替代普通绘制。</translation>
+    </message>
+    <message>
+        <source>Disable Textures</source>
+        <comment>settings_disable_textures</comment>
+        <translation>禁用纹理</translation>
+    </message>
+    <message>
+        <source>Disables texture emulation in the GPU, forcing all primitives to only show vertex colours.</source>
+        <comment>settings_summary_disable_textures</comment>
+        <translation>禁用GPU中的纹理模拟，强制所有图元仅显示顶点颜色。</translation>
+    </message>
+    <message>
+        <source>Disable Vertex Lighting</source>
+        <comment>settings_disable_vertex_lighting</comment>
+        <translation>禁用顶点光照</translation>
+    </message>
+    <message>
+        <source>Disables vertex lighting in the GPU, forcing all primitives to only show raw texture colours.</source>
+        <comment>settings_summary_disable_vertex_lighting</comment>
+        <translation>禁用GPU中的顶点光照，强制所有图元仅显示原始纹理颜色。</translation>
+    </message>
+    <message>
+        <source>Enable Recompiler Memory Exceptions</source>
+        <comment>settings_recompiler_memory_exceptions</comment>
+        <translation>启用重新编译器内存异常</translation>
+    </message>
+    <message>
+        <source>Enables alignment and bus exceptions. Not needed for any known games.</source>
+        <comment>settings_summary_recompiler_memory_exceptions</comment>
+        <translation>启用对齐异常和总线异常。目前没有已知游戏需要此功能。</translation>
+    </message>
+    <message>
+        <source>Depth Test Transparent Polygons</source>
+        <comment>settings_pgxp_transparent_depth_test</comment>
+        <translation>对透明多边形进行深度测试</translation>
+    </message>
+    <message>
+        <source>Enables depth testing for semi-transparent polygons. Usually these include shadows, and tend to clip through the ground when depth testing is enabled.</source>
+        <comment>settings_summary_pgxp_transparent_depth_test</comment>
+        <translation>对半透明多边形启用深度测试。这些多边形通常包括阴影，开启测试后阴影容易发生穿地现象。</translation>
+    </message>
+    <message>
+        <source>Geometry Tolerance</source>
+        <comment>settings_pgxp_tolerance</comment>
+        <translation>几何公差</translation>
+    </message>
+    <message>
+        <source>Sets a threshold for discarding precise values when exceeded. May help with glitches in some games.</source>
+        <comment>settings_summary_pgxp_tolerance</comment>
+        <translation>设置丢弃精确值的阈值，超过阈值即丢弃。可能有助于缓解部分游戏的画面异常。</translation>
+    </message>
+    <message>
+        <source>Runahead for Analog Input</source>
+        <comment>settings_runahead_for_analog_input</comment>
+        <translation>模拟输入超前运行</translation>
+    </message>
+    <message>
+        <source>Activates runahead when analog input changes, which significantly increases system requirements.</source>
+        <comment>settings_summary_runahead_for_analog_input</comment>
+        <translation>在模拟输入发生变化时激活超前运行，这会显著增加系统需求。</translation>
+    </message>
+    <message>
+        <source>Load Devices From Save States</source>
+        <comment>settings_load_devices_from_save_states</comment>
+        <translation>从即时存档载入设备</translation>
+    </message>
+    <message>
+        <source>When enabled, memory cards and controllers will be overwritten when save states are loaded.</source>
+        <comment>settings_summary_load_devices_from_save_states</comment>
+        <translation>当启用时，记忆卡和控制器将在载入即时存档时被覆盖。</translation>
+    </message>
+    <message>
+        <source>Disable Speedup on MDEC</source>
+        <comment>settings_disable_speedup_on_mdec</comment>
+        <translation>MDEC 工作时禁用读取加速</translation>
+    </message>
+    <message>
+        <source>Tries to detect FMVs and disable read speedup during games that don&apos;t use XA streaming audio.</source>
+        <comment>settings_summary_disable_speedup_on_mdec</comment>
+        <translation>尝试检测过场视频，并在不使用 XA 流式音频的游戏中禁用读取加速。</translation>
+    </message>
+    <message>
+        <source>Allow Booting Without SBI File</source>
+        <comment>settings_allow_booting_without_sbi_file</comment>
+        <translation>允许在没有 SBI 文件时启动</translation>
+    </message>
+    <message>
+        <source>Allows booting to continue even without a required SBI file. These games will not run correctly.</source>
+        <comment>settings_summary_allow_booting_without_sbi_file</comment>
+        <translation>即使没有必需的SBI文件，也允许启动过程继续进行。这些游戏将无法正常运行。</translation>
+    </message>
+    <message>
+        <source>Show GPU Usage</source>
+        <comment>settings_show_gpu</comment>
+        <translation>显示 GPU 使用率</translation>
+    </message>
+    <message>
+        <source>Shows the host&apos;s GPU usage in the top-right corner of the display.</source>
+        <comment>settings_summary_show_gpu</comment>
+        <translation>在屏幕右上角显示宿主系统的 GPU 使用率。</translation>
+    </message>
+    <message>
+        <source>Log File Timestamps</source>
+        <comment>settings_log_file_timestamps</comment>
+        <translation>日志文件时间戳</translation>
+    </message>
+    <message>
+        <source>Includes the elapsed time since the application start in file logs.</source>
+        <comment>settings_summary_log_file_timestamps</comment>
+        <translation>在日志文件中记录自应用程序启动以来经过的时间。</translation>
     </message>
     <message>
         <source>Depth Clear Threshold</source>
@@ -7095,11 +7460,6 @@ Would you like to import one now?</source>
         <source>Determines which algorithm is used to convert interlaced frames to progressive for display on your system.</source>
         <comment>settings_summary_deinterlacing_mode</comment>
         <translation>确定使用哪种算法将隔行帧转换为逐行帧，以便在您的系统上显示。</translation>
-    </message>
-    <message>
-        <source>Force Video Timing</source>
-        <comment>settings_force_video_timing</comment>
-        <translation>强制视频时序</translation>
     </message>
     <message>
         <source>Utilizes the chosen frame rate regardless of the game&apos;s setting.</source>
@@ -9724,14 +10084,6 @@ This warning will only be shown once.</source>
         <source>Controller {} is locked to digital mode by the game.</source>
         <translation>控制器{}被游戏锁定为数字模式。</translation>
     </message>
-    <message>
-        <source>Controller {} switched to JogCon mode.</source>
-        <translation>控制器{}切换为JogCon模式。</translation>
-    </message>
-    <message>
-        <source>Controller {} switched to Digital mode.</source>
-        <translation>控制器{}切换为数字模式。</translation>
-    </message>
 </context>
 <context>
     <name>ControllerBindingWidget</name>
@@ -9790,6 +10142,12 @@ This warning will only be shown once.</source>
     <message>
         <source>Buttons</source>
         <translation>按钮</translation>
+    </message>
+    <message>
+        <source>No controller is connected to Controller Port %1.
+Select a controller type above to connect one.</source>
+        <translation>控制器端口 %1 未连接控制器。
+请在上方选择要连接的控制器类型。</translation>
     </message>
     <message>
         <source>Settings</source>
@@ -9940,6 +10298,10 @@ This warning will only be shown once.</source>
     <message>
         <source>Left</source>
         <translation>左</translation>
+    </message>
+    <message>
+        <source>Mode LED</source>
+        <translation>模式指示灯</translation>
     </message>
     <message>
         <source>Mode</source>
@@ -10462,6 +10824,10 @@ This warning will only be shown once.</source>
     <message>
         <source>R</source>
         <translation>R</translation>
+    </message>
+    <message>
+        <source>Mode LED</source>
+        <translation>模式指示灯</translation>
     </message>
     <message>
         <source>Face Buttons</source>
@@ -13120,12 +13486,24 @@ You cannot undo this action.</source>
         <translation>控制大视画界面和成就通知的音效音量。</translation>
     </message>
     <message>
+        <source>Copy</source>
+        <translation>复制</translation>
+    </message>
+    <message>
         <source>Copy Serial</source>
         <translation>复制序列号</translation>
     </message>
     <message>
         <source>Copy Title</source>
         <translation>复制标题</translation>
+    </message>
+    <message>
+        <source>Copy media capture settings</source>
+        <translation>复制媒体捕获设置</translation>
+    </message>
+    <message>
+        <source>Copy post-processing settings</source>
+        <translation>复制后处理设置</translation>
     </message>
     <message>
         <source>Cover Download Error</source>
@@ -13388,6 +13766,14 @@ You cannot undo this action.</source>
         <translation>游戏静音</translation>
     </message>
     <message>
+        <source>Mute On Focus Loss</source>
+        <translation>失去焦点时静音</translation>
+    </message>
+    <message>
+        <source>Mutes the audio when you minimize the window or switch to another application, and unmutes when you switch back.</source>
+        <translation>最小化窗口或切换到其他应用程序时静音，切回后恢复声音。</translation>
+    </message>
+    <message>
         <source>No games found.</source>
         <translation>未找到游戏。</translation>
     </message>
@@ -13422,6 +13808,14 @@ You cannot undo this action.</source>
     <message>
         <source>Record</source>
         <translation>录制</translation>
+    </message>
+    <message>
+        <source>Reduce Idle Frame Rate</source>
+        <translation>降低非活动时的帧率</translation>
+    </message>
+    <message>
+        <source>Reduces the frame rate of the interface when you switch to another application, to save power.</source>
+        <translation>切换到其他应用程序时降低界面帧率，以节省电量。</translation>
     </message>
     <message>
         <source>Repeats the sequence while the macro is active, instead of playing it once for each press. The current repeat is always finished.</source>
@@ -20113,6 +20507,14 @@ Shift-click to set multiple bindings.</source>
         <translation>全屏时隐藏光标</translation>
     </message>
     <message>
+        <source>Mute On Focus Loss</source>
+        <translation>失去焦点时静音</translation>
+    </message>
+    <message>
+        <source>Reduce Big Picture Idle Frame Rate</source>
+        <translation>大视画模式处于非活动状态时降低帧率</translation>
+    </message>
+    <message>
         <source>Automatically Resize Window</source>
         <translation>自动调整窗口大小</translation>
     </message>
@@ -20191,6 +20593,14 @@ Shift-click to set multiple bindings.</source>
     <message>
         <source>Prevents inputs from being processed when another application is active.</source>
         <translation>当其他应用程序处于活动状态时阻止处理输入。</translation>
+    </message>
+    <message>
+        <source>Mutes the audio when you minimize the window or switch to another application, and unmutes when you switch back.</source>
+        <translation>最小化窗口或切换到其他应用程序时静音，切回后恢复声音。</translation>
+    </message>
+    <message>
+        <source>Reduces the frame rate of the Big Picture UI and pause menus when you switch to another application, to save power.</source>
+        <translation>切换到其他应用程序时降低大视画模式界面和暂停菜单的帧率，以节省电量。</translation>
     </message>
     <message>
         <source>Starts the application in Big Picture Mode instead of the desktop interface.</source>
@@ -20519,6 +20929,10 @@ Shift-click to set multiple bindings.</source>
     <message>
         <source>Number of frames that the trigger is held for an off-screen shot.</source>
         <translation>屏幕外射击时按住触发器的帧数。</translation>
+    </message>
+    <message>
+        <source>Off-Screen Release Frames</source>
+        <translation>屏外射击松开扳机后的帧数</translation>
     </message>
     <message>
         <source>Number of frames that the Justifier is pointed out-of-bounds after the trigger is released, for an off-screen shot.</source>
@@ -22739,6 +23153,10 @@ Error: {1}</source>
         <translation>无符号</translation>
     </message>
     <message>
+        <source>Also controls how values are displayed in the results table.</source>
+        <translation>同时控制结果表格中数值的显示方式。</translation>
+    </message>
+    <message>
         <source>Decimal</source>
         <translation>十进制</translation>
     </message>
@@ -22767,8 +23185,8 @@ Error: {1}</source>
         <translation>操作符:</translation>
     </message>
     <message>
-        <source>Any Value (&apos;New Search&apos; or &apos;Reset Result Value&apos;)</source>
-        <translation>任何值 (&apos;新建搜索&apos;或&apos;重置结果值&apos;)</translation>
+        <source>Any Value (New Search)</source>
+        <translation>任意值（新建搜索）</translation>
     </message>
     <message>
         <source>Less Than Previous Result</source>
@@ -22855,6 +23273,10 @@ Error: {1}</source>
         <translation>BIOS</translation>
     </message>
     <message>
+        <source>Custom</source>
+        <translation>自定义</translation>
+    </message>
+    <message>
         <source>Result Count:</source>
         <translation>结果计数:</translation>
     </message>
@@ -22875,12 +23297,24 @@ Error: {1}</source>
         <translation>清除结果</translation>
     </message>
     <message>
-        <source>Add Selected Results To Watch List</source>
-        <translation>将选定结果添加到观察列表</translation>
+        <source>Watch Selected</source>
+        <translation>监视选中项</translation>
     </message>
     <message>
-        <source>Simple Cheat Code or Description</source>
-        <translation>简单金手指代码或描述</translation>
+        <source>Description</source>
+        <translation>描述</translation>
+    </message>
+    <message>
+        <source>Add Address</source>
+        <translation>添加地址</translation>
+    </message>
+    <message>
+        <source>Toggle Freeze</source>
+        <translation>切换冻结状态</translation>
+    </message>
+    <message>
+        <source>Remove Selected</source>
+        <translation>删除选中项</translation>
     </message>
     <message>
         <source>Type</source>
@@ -22897,18 +23331,6 @@ Error: {1}</source>
     <message>
         <source>Save Watch</source>
         <translation>保存监视</translation>
-    </message>
-    <message>
-        <source>Add Manual Address</source>
-        <translation>添加手动地址</translation>
-    </message>
-    <message>
-        <source>Freeze Selected Entries</source>
-        <translation>冻结所选的条目</translation>
-    </message>
-    <message>
-        <source>Remove Selected Entries</source>
-        <translation>移除所选的条目</translation>
     </message>
     <message>
         <source>Byte</source>
@@ -22935,8 +23357,52 @@ Error: {1}</source>
         <translation>有符号单字</translation>
     </message>
     <message>
-        <source>Address of RAM for HxD Usage: 0x%1</source>
-        <translation>HxD使用的内存地址: 0x%1</translation>
+        <source>%1 (initial value %2)</source>
+        <translation>%1（初始值：%2）</translation>
+    </message>
+    <message>
+        <source>Host RAM Address: 0x%1</source>
+        <translation>宿主内存地址：0x%1</translation>
+    </message>
+    <message>
+        <source>Open in Memory Editor</source>
+        <translation>在内存编辑器中打开</translation>
+    </message>
+    <message>
+        <source>Copy Address</source>
+        <translation>复制地址</translation>
+    </message>
+    <message>
+        <source>Copy Code</source>
+        <translation>复制代码</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>删除</translation>
+    </message>
+    <message>
+        <source>No matches found. Adjust the search parameters and click New Search.</source>
+        <translation>未找到匹配项。请调整搜索参数并点击“新建搜索”。</translation>
+    </message>
+    <message>
+        <source>No results. Choose search parameters and click New Search.</source>
+        <translation>暂无结果。请选择搜索参数并点击“新建搜索”。</translation>
+    </message>
+    <message>
+        <source>Select results above and click Watch Selected, or add an address manually.</source>
+        <translation>请在上方选择结果并点击“监视选中项”，或手动添加地址。</translation>
+    </message>
+    <message>
+        <source>Double-click to change the value.</source>
+        <translation>双击修改数值。</translation>
+    </message>
+    <message>
+        <source>%1 (showing first %2)</source>
+        <translation>%1（显示前 %2 项）</translation>
+    </message>
+    <message>
+        <source>Double-click to edit the description.</source>
+        <translation>双击编辑描述。</translation>
     </message>
     <message>
         <source>Enter manual address:</source>
@@ -22949,10 +23415,6 @@ Error: {1}</source>
     <message>
         <source>Failed to open memory editor at specified address.</source>
         <translation>无法在指定地址打开内存编辑器。</translation>
-    </message>
-    <message>
-        <source>%1 (only showing first %2)</source>
-        <translation>%1 (仅显示前%2项)</translation>
     </message>
 </context>
 <context>
@@ -25823,6 +26285,14 @@ Do you want to continue?</source>
 您想要继续吗？</translation>
     </message>
     <message>
+        <source>Copy post-processing settings</source>
+        <translation>复制后处理设置</translation>
+    </message>
+    <message>
+        <source>Copy media capture settings</source>
+        <translation>复制媒体捕获设置</translation>
+    </message>
+    <message>
         <source>Per-game configuration copied from global settings.</source>
         <translation>游戏各自配置套用全局设置。</translation>
     </message>
@@ -26868,6 +27338,10 @@ DuckStation 需要 PS1 或 PS2 BIOS 才能运行。
         <translation>纹理转储模式</translation>
     </message>
     <message>
+        <source>Reduces palettes to the colors that are used, reducing duplication and improving replacement reliability for 8-bit textures in some games, such as Metal Gear Solid.</source>
+        <translation>仅保留调色板中用到的颜色，减少重复内容，使《合金装备》等部分游戏的 8 位纹理替换更可靠。</translation>
+    </message>
+    <message>
         <source>Reduce Palette Range</source>
         <translation>减少调色板范围</translation>
     </message>
@@ -26876,8 +27350,16 @@ DuckStation 需要 PS1 或 PS2 BIOS 才能运行。
         <translation>转储纹理页面</translation>
     </message>
     <message>
+        <source>Dumps direct (16-bit) textures, which are mostly used for FMVs and post-processing. Leaving this off reduces garbage dumps, but some games require it.</source>
+        <translation>转储主要用于过场视频和后处理的直接色纹理（16 位）。关闭此选项可减少无用的转储文件，但部分游戏需要启用此选项。</translation>
+    </message>
+    <message>
         <source>Dump C16 Textures</source>
         <translation>转储C16纹理</translation>
+    </message>
+    <message>
+        <source>Dumps and replaces whole 256x256 texture pages instead of the regions that are drawn. Only applies in page mode.</source>
+        <translation>转储和替换整个 256×256 的纹理页面，而非仅处理实际绘制的区域。仅在页面模式下生效。</translation>
     </message>
     <message>
         <source>Dump Full Texture Pages</source>
@@ -26892,6 +27374,10 @@ DuckStation 需要 PS1 或 PS2 BIOS 才能运行。
         <translation>写入跟踪选项</translation>
     </message>
     <message>
+        <source>Merges VRAM writes up to this size with the previous write to the left or above. Needed for games that upload textures one line at a time.</source>
+        <translation>将不超过此尺寸的显存写入与其左侧或上方的前一次写入合并。逐行上传纹理的游戏需要此功能。</translation>
+    </message>
+    <message>
         <source>Maximum Write Coalesce Size:</source>
         <translation>最大写入合并大小:</translation>
     </message>
@@ -26904,12 +27390,24 @@ DuckStation 需要 PS1 或 PS2 BIOS 才能运行。
         <translation>x</translation>
     </message>
     <message>
+        <source>Determines how many times a VRAM write can be partially overwritten before it is no longer tracked. Needed for some games, such as Gran Turismo.</source>
+        <translation>设置显存写入在停止被跟踪前可被部分覆写的次数。《跑车浪漫旅》等部分游戏需要此功能。</translation>
+    </message>
+    <message>
         <source>Maximum Write Splits:</source>
         <translation>最大写入拆分:</translation>
     </message>
     <message>
+        <source>Treats VRAM copies into a tracked write as new writes. Needed for games that build animated textures from copies, such as Final Fantasy VIII, but causes duplicate dumps.</source>
+        <translation>将显存内复制到已跟踪写入区域的数据视为新的写入。此功能适用于《最终幻想 VIII》等通过复制生成动画纹理的游戏，但会产生重复转储。</translation>
+    </message>
+    <message>
         <source>Convert Copies To Writes</source>
         <translation>将复制操作转换为写入操作</translation>
+    </message>
+    <message>
+        <source>Uses bilinear filtering to resize replacements when textures in the same page have different scales, or do not cover the whole page.</source>
+        <translation>当同一页面内的纹理缩放比例不同或未覆盖整个页面时，使用双线性过滤调整替换纹理的大小。</translation>
     </message>
     <message>
         <source>Bilinear Replacement Scaling</source>
@@ -26924,6 +27422,10 @@ DuckStation 需要 PS1 或 PS2 BIOS 才能运行。
         <translation>转储大小阈值:</translation>
     </message>
     <message>
+        <source>Dumps textures with every pixel opaque, ignoring semi-transparency.</source>
+        <translation>转储纹理时忽略半透明效果，将所有像素设为不透明。</translation>
+    </message>
+    <message>
         <source>Set Alpha Channel</source>
         <translation>设置Alpha通道</translation>
     </message>
@@ -26934,6 +27436,10 @@ DuckStation 需要 PS1 或 PS2 BIOS 才能运行。
     <message>
         <source>Background Dumping Options</source>
         <translation>背景转储选项</translation>
+    </message>
+    <message>
+        <source>Dumps backgrounds with every pixel opaque, ignoring semi-transparency.</source>
+        <translation>转储背景时忽略半透明效果，将所有像素设为不透明。</translation>
     </message>
     <message>
         <source>Determines the minimum size of a VRAM write that will be dumped, in background dumping mode. Uploads smaller than this size will be ignored.</source>

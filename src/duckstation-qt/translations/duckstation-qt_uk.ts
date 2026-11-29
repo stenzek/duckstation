@@ -3649,6 +3649,11 @@ Current Binding: %s</source>
         <translation>Назад</translation>
     </message>
     <message>
+        <source>Reset</source>
+        <comment>dialog_reset</comment>
+        <translation>Скинути</translation>
+    </message>
+    <message>
         <source>Controller Settings</source>
         <comment>action_input_settings</comment>
         <translation>Налаштування контролерів</translation>
@@ -6644,6 +6649,11 @@ Multi-track games in bin format require a cuesheet (.cue) to start.</source>
         <translation>Автоматично перемикає гру на наступний диск, коли гра зупиняє CD-ROM. Працює не в усіх іграх.</translation>
     </message>
     <message>
+        <source>Frame Rate</source>
+        <comment>settings_frame_rate</comment>
+        <translation>Частота кадрів</translation>
+    </message>
+    <message>
         <source>Downsampling Display Scale</source>
         <comment>settings_downsample_scale</comment>
         <translation>Масштаб відображення зі зниженням роздільної здатності</translation>
@@ -6654,6 +6664,201 @@ Multi-track games in bin format require a cuesheet (.cue) to start.</source>
         <translation>Вибір масштабу роздільної здатності, який буде застосовано до кінцевого зображення. Значення 1x знизить роздільну здатність до початкової роздільної здатності консолі.</translation>
     </message>
     <message>
+        <source>Enable Texture Dumping</source>
+        <comment>settings_enable_texture_dumping</comment>
+        <translation>Увімкнути дамп текстур</translation>
+    </message>
+    <message>
+        <source>Enables dumping of textures to image files, which can be replaced. Not compatible with all games. Dumping can use a large amount of storage space.</source>
+        <comment>settings_summary_enable_texture_dumping</comment>
+        <translation>Дає змогу зберігати текстури у файли зображень, щоб їх можна було замінити. Працює не в усіх іграх. Дампи можуть займати багато місця у сховищі.</translation>
+    </message>
+    <message>
+        <source>Always Track Uploads</source>
+        <comment>settings_always_track_uploads</comment>
+        <translation>Завжди відстежувати завантаження текстур у VRAM</translation>
+    </message>
+    <message>
+        <source>Forces texture upload tracking to be enabled regardless of whether it is needed.</source>
+        <comment>settings_summary_always_track_uploads</comment>
+        <translation>Примусово вмикає відстеження завантаження текстур у VRAM, навіть коли воно не потрібне.</translation>
+    </message>
+    <message>
+        <source>Dump Replaced Textures</source>
+        <comment>settings_dump_replaced_textures</comment>
+        <translation>Дамп замінених текстур</translation>
+    </message>
+    <message>
+        <source>Dumps textures that have replacements already loaded.</source>
+        <comment>settings_summary_dump_replaced_textures</comment>
+        <translation>Створює дампи текстур, для яких уже завантажено заміни.</translation>
+    </message>
+    <message>
+        <source>Enable VRAM Write Dumping</source>
+        <comment>settings_enable_vram_write_dumping</comment>
+        <translation>Увімкнути дамп операцій запису до VRAM</translation>
+    </message>
+    <message>
+        <source>Writes backgrounds that can be replaced to the dump directory. Dumping can use a large amount of storage space.</source>
+        <comment>settings_summary_enable_vram_write_dumping</comment>
+        <translation>Зберігає фонові зображення, які можна замінити, до теки дампів. Дампи можуть займати багато місця у сховищі.</translation>
+    </message>
+    <message>
+        <source>Texture Replacement Settings</source>
+        <comment>settings_texture_replacement_settings</comment>
+        <translation>Налаштування заміни текстур</translation>
+    </message>
+    <message>
+        <source>These settings fine-tune the behavior of the texture replacement system.</source>
+        <comment>settings_summary_texture_replacement_settings</comment>
+        <translation>Ці параметри дають змогу точніше налаштувати роботу системи заміни текстур.</translation>
+    </message>
+    <message>
+        <source>This will restore all texture replacement settings in this dialog to their defaults. Do you want to continue?</source>
+        <comment>settings_texture_replacement_restore_defaults_message</comment>
+        <translation>Усі параметри заміни текстур у цьому вікні буде скинуто до типових значень. Продовжити?</translation>
+    </message>
+    <message>
+        <source>Texture Dumping Mode</source>
+        <comment>settings_category_texture_dumping_mode</comment>
+        <translation>Режим дампу текстур</translation>
+    </message>
+    <message>
+        <source>Dump Texture Pages</source>
+        <comment>settings_dump_texture_pages</comment>
+        <translation>Дамп сторінок текстур</translation>
+    </message>
+    <message>
+        <source>The texture dumping system can either operate in page mode, or write-tracking mode. Replacements can be loaded from either dump method.</source>
+        <comment>settings_summary_dump_texture_pages</comment>
+        <translation>Дампи текстур можна створювати в режимі сторінок або в режимі відстеження операцій запису. Заміни можна завантажувати незалежно від способу створення дампів.</translation>
+    </message>
+    <message>
+        <source>Dump Full Texture Pages</source>
+        <comment>settings_dump_full_texture_pages</comment>
+        <translation>Дамп цілих сторінок текстур</translation>
+    </message>
+    <message>
+        <source>Dumps and replaces whole 256x256 texture pages instead of the regions that are drawn. Only applies in page mode.</source>
+        <comment>settings_summary_dump_full_texture_pages</comment>
+        <translation>Створює дампи та замінює цілі сторінки текстур розміром 256x256, а не лише ділянки, що відмальовуються. Діє лише в режимі сторінок.</translation>
+    </message>
+    <message>
+        <source>Dump C16 Textures</source>
+        <comment>settings_dump_c16_textures</comment>
+        <translation>Дамп текстур C16</translation>
+    </message>
+    <message>
+        <source>Dumps direct (16-bit) textures, which are mostly used for FMVs and post-processing. Leaving this off reduces garbage dumps, but some games require it.</source>
+        <comment>settings_summary_dump_c16_textures</comment>
+        <translation>Створює дампи текстур із прямим кодуванням кольору (16 біт), які використовуються переважно для відеороликів (FMV) і постобробки. Якщо вимкнути цей параметр, зайвих дампів буде менше, але деякі ігри потребують його.</translation>
+    </message>
+    <message>
+        <source>Reduce Palette Range</source>
+        <comment>settings_reduce_palette_range</comment>
+        <translation>Зменшити діапазон палітри</translation>
+    </message>
+    <message>
+        <source>Reduces palettes to the colors that are used, reducing duplication and improving replacement reliability for 8-bit textures in some games, such as Metal Gear Solid.</source>
+        <comment>settings_summary_reduce_palette_range</comment>
+        <translation>Залишає в палітрах лише використані кольори. Це зменшує кількість дублікатів і підвищує надійність заміни 8-бітових текстур у деяких іграх, наприклад Metal Gear Solid.</translation>
+    </message>
+    <message>
+        <source>Write Tracking Options</source>
+        <comment>settings_category_write_tracking_options</comment>
+        <translation>Параметри відстеження операцій запису</translation>
+    </message>
+    <message>
+        <source>Maximum Write Coalesce Width</source>
+        <comment>settings_max_vram_write_coalesce_width</comment>
+        <translation>Максимальна ширина для об’єднання записів</translation>
+    </message>
+    <message>
+        <source>Maximum Write Coalesce Height</source>
+        <comment>settings_max_vram_write_coalesce_height</comment>
+        <translation>Максимальна висота для об’єднання записів</translation>
+    </message>
+    <message>
+        <source>Merges VRAM writes up to this size with the previous write to the left or above. Needed for games that upload textures one line at a time.</source>
+        <comment>settings_summary_max_vram_write_coalesce_size</comment>
+        <translation>Об’єднує записи до VRAM розміром до цього значення з попереднім записом ліворуч або вище. Потрібно для ігор, які завантажують текстури по одному рядку.</translation>
+    </message>
+    <message>
+        <source>Maximum Write Splits</source>
+        <comment>settings_max_vram_write_splits</comment>
+        <translation>Максимальна кількість часткових перезаписів</translation>
+    </message>
+    <message>
+        <source>Determines how many times a VRAM write can be partially overwritten before it is no longer tracked. Needed for some games, such as Gran Turismo.</source>
+        <comment>settings_summary_max_vram_write_splits</comment>
+        <translation>Визначає, скільки разів запис до VRAM можна частково перезаписати, перш ніж його відстеження припиниться. Потрібно для деяких ігор, наприклад Gran Turismo.</translation>
+    </message>
+    <message>
+        <source>Convert Copies To Writes</source>
+        <comment>settings_convert_copies_to_writes</comment>
+        <translation>Перетворення копій на записи</translation>
+    </message>
+    <message>
+        <source>Treats VRAM copies into a tracked write as new writes. Needed for games that build animated textures from copies, such as Final Fantasy VIII, but causes duplicate dumps.</source>
+        <comment>settings_summary_convert_copies_to_writes</comment>
+        <translation>Вважає копіювання у VRAM до відстежуваної ділянки новим записом. Потрібно для ігор, які створюють анімовані текстури з копій, наприклад Final Fantasy VIII, але призводить до появи дублікатів дампів.</translation>
+    </message>
+    <message>
+        <source>Bilinear Replacement Scaling</source>
+        <comment>settings_replacement_scale_linear_filter</comment>
+        <translation>Білінійне масштабування текстур-замін</translation>
+    </message>
+    <message>
+        <source>Uses bilinear filtering to resize replacements when textures in the same page have different scales, or do not cover the whole page.</source>
+        <comment>settings_summary_replacement_scale_linear_filter</comment>
+        <translation>Використовує білінійну фільтрацію для зміни розміру текстур-замін, якщо текстури на одній сторінці мають різний масштаб або не займають усю сторінку.</translation>
+    </message>
+    <message>
+        <source>Texture Dumping Options</source>
+        <comment>settings_category_texture_dumping_options</comment>
+        <translation>Параметри дампу текстур</translation>
+    </message>
+    <message>
+        <source>Dump Size Threshold Width</source>
+        <comment>settings_dump_texture_width_threshold</comment>
+        <translation>Мінімальна ширина для створення дампу</translation>
+    </message>
+    <message>
+        <source>Determines the minimum size of a texture that will be dumped. Textures with a size smaller than this value will be ignored.</source>
+        <comment>settings_summary_dump_texture_width_threshold</comment>
+        <translation>Визначає мінімальний розмір текстури, для якої створюється дамп. Менші текстури ігноруються.</translation>
+    </message>
+    <message>
+        <source>Dump Size Threshold Height</source>
+        <comment>settings_dump_texture_height_threshold</comment>
+        <translation>Мінімальна висота для створення дампу</translation>
+    </message>
+    <message>
+        <source>Set Alpha Channel</source>
+        <comment>settings_dump_set_alpha_channel</comment>
+        <translation>Встановити альфа-канал</translation>
+    </message>
+    <message>
+        <source>Dumps textures with every pixel opaque, ignoring semi-transparency.</source>
+        <comment>settings_summary_dump_texture_set_alpha_channel</comment>
+        <translation>Зберігає всі пікселі текстур у дампі повністю непрозорими, ігноруючи напівпрозорість.</translation>
+    </message>
+    <message>
+        <source>Dumps backgrounds with every pixel opaque, ignoring semi-transparency.</source>
+        <comment>settings_summary_dump_vram_write_set_alpha_channel</comment>
+        <translation>Зберігає всі пікселі фонових зображень у дампі повністю непрозорими, ігноруючи напівпрозорість.</translation>
+    </message>
+    <message>
+        <source>Background Dumping Options</source>
+        <comment>settings_category_background_dumping_options</comment>
+        <translation>Параметри дампу фонових зображень</translation>
+    </message>
+    <message>
+        <source>Determines the minimum size of a VRAM write that will be dumped, in background dumping mode. Uploads smaller than this size will be ignored.</source>
+        <comment>settings_summary_dump_vram_write_width_threshold</comment>
+        <translation>Визначає мінімальний розмір запису до VRAM, для якого створюється дамп у режимі дампу фонових зображень. Менші завантаження ігноруються.</translation>
+    </message>
+    <message>
         <source>Reset SPU On Game Start</source>
         <comment>settings_reset_spu_on_game_start</comment>
         <translation>Скидати SPU під час запуску гри</translation>
@@ -6662,6 +6867,166 @@ Multi-track games in bin format require a cuesheet (.cue) to start.</source>
         <source>Resets the SPU when the game starts, removing leftover BIOS reverb echoes in games that do not initialize it. Has no effect when fast booting.</source>
         <comment>settings_summary_reset_spu_on_game_start</comment>
         <translation>Скидає SPU під час запуску гри, усуваючи залишкове відлуння реверберації BIOS в іграх, які не ініціалізують SPU. Не діє під час швидкого завантаження.</translation>
+    </message>
+    <message>
+        <source>Disable Compute Shaders</source>
+        <comment>settings_disable_compute_shaders</comment>
+        <translation>Вимкнути обчислювальні шейдери</translation>
+    </message>
+    <message>
+        <source>Prevents the use of compute shaders. Useful for testing broken graphics drivers.</source>
+        <comment>settings_summary_disable_compute_shaders</comment>
+        <translation>Забороняє використання обчислювальних шейдерів. Корисно для тестування графічних драйверів, що працюють із помилками.</translation>
+    </message>
+    <message>
+        <source>Disable Compressed Textures</source>
+        <comment>settings_disable_compressed_textures</comment>
+        <translation>Вимкнути стиснені текстури</translation>
+    </message>
+    <message>
+        <source>Prevents the use of compressed textures. Useful for testing broken graphics drivers.</source>
+        <comment>settings_summary_disable_compressed_textures</comment>
+        <translation>Забороняє використання стиснених текстур. Корисно для тестування графічних драйверів, що працюють із помилками.</translation>
+    </message>
+    <message>
+        <source>Disable Memory Import</source>
+        <comment>settings_disable_memory_import</comment>
+        <translation>Вимкнути імпорт пам'яті</translation>
+    </message>
+    <message>
+        <source>Prevents the use of host memory importing. Useful for testing broken graphics drivers.</source>
+        <comment>settings_summary_disable_memory_import</comment>
+        <translation>Забороняє імпорт пам’яті пристрою, на якому працює емулятор. Корисно для тестування графічних драйверів, що працюють із помилками.</translation>
+    </message>
+    <message>
+        <source>Disable Rasterizer Order Views</source>
+        <comment>settings_disable_raster_order_views</comment>
+        <translation>Вимкнути подання з порядком растеризації (ROV)</translation>
+    </message>
+    <message>
+        <source>Prevents the use of rasterizer order views. Useful for testing broken graphics drivers.</source>
+        <comment>settings_summary_disable_raster_order_views</comment>
+        <translation>Забороняє використання подань із порядком растеризації (ROV). Корисно для тестування графічних драйверів, що працюють із помилками.</translation>
+    </message>
+    <message>
+        <source>Wireframe Rendering</source>
+        <comment>settings_wireframe_mode</comment>
+        <translation>Каркасний рендеринг</translation>
+    </message>
+    <message>
+        <source>Overlays or replaces normal triangle drawing with a wireframe/line view.</source>
+        <comment>settings_summary_wireframe_mode</comment>
+        <translation>Накладає каркасний або лінійний режим на звичайний рендеринг трикутників чи повністю замінює його.</translation>
+    </message>
+    <message>
+        <source>Disable Textures</source>
+        <comment>settings_disable_textures</comment>
+        <translation>Вимкнути текстури</translation>
+    </message>
+    <message>
+        <source>Disables texture emulation in the GPU, forcing all primitives to only show vertex colours.</source>
+        <comment>settings_summary_disable_textures</comment>
+        <translation>Вимикає емуляцію текстур у графічному процесорі, тож усі примітиви відображаються лише з кольорами вершин.</translation>
+    </message>
+    <message>
+        <source>Disable Vertex Lighting</source>
+        <comment>settings_disable_vertex_lighting</comment>
+        <translation>Вимкнути освітлення вершин</translation>
+    </message>
+    <message>
+        <source>Disables vertex lighting in the GPU, forcing all primitives to only show raw texture colours.</source>
+        <comment>settings_summary_disable_vertex_lighting</comment>
+        <translation>Вимикає освітлення вершин у графічному процесорі, тож усі примітиви відображаються лише з необробленими кольорами текстур.</translation>
+    </message>
+    <message>
+        <source>Enable Recompiler Memory Exceptions</source>
+        <comment>settings_recompiler_memory_exceptions</comment>
+        <translation>Увімкнути винятки доступу до пам’яті в рекомпіляторі</translation>
+    </message>
+    <message>
+        <source>Enables alignment and bus exceptions. Not needed for any known games.</source>
+        <comment>settings_summary_recompiler_memory_exceptions</comment>
+        <translation>Вмикає винятки через порушення вирівнювання та помилки шини. Не потрібно для жодної відомої гри.</translation>
+    </message>
+    <message>
+        <source>Depth Test Transparent Polygons</source>
+        <comment>settings_pgxp_transparent_depth_test</comment>
+        <translation>Увімкнути перевірку глибини для прозорих полігонів</translation>
+    </message>
+    <message>
+        <source>Enables depth testing for semi-transparent polygons. Usually these include shadows, and tend to clip through the ground when depth testing is enabled.</source>
+        <comment>settings_summary_pgxp_transparent_depth_test</comment>
+        <translation>Вмикає перевірку глибини для напівпрозорих полігонів. Зазвичай до них належать тіні, які після ввімкнення перевірки глибини можуть обрізатися там, де проходять крізь поверхню.</translation>
+    </message>
+    <message>
+        <source>Geometry Tolerance</source>
+        <comment>settings_pgxp_tolerance</comment>
+        <translation>Допуск геометрії</translation>
+    </message>
+    <message>
+        <source>Sets a threshold for discarding precise values when exceeded. May help with glitches in some games.</source>
+        <comment>settings_summary_pgxp_tolerance</comment>
+        <translation>Задає поріг, після перевищення якого точні значення відкидаються. Може допомогти усунути графічні дефекти в деяких іграх.</translation>
+    </message>
+    <message>
+        <source>Runahead for Analog Input</source>
+        <comment>settings_runahead_for_analog_input</comment>
+        <translation>Випередження для аналогового введення</translation>
+    </message>
+    <message>
+        <source>Activates runahead when analog input changes, which significantly increases system requirements.</source>
+        <comment>settings_summary_runahead_for_analog_input</comment>
+        <translation>Активує випередження в разі зміни аналогового введення, що значно підвищує системні вимоги.</translation>
+    </message>
+    <message>
+        <source>Load Devices From Save States</source>
+        <comment>settings_load_devices_from_save_states</comment>
+        <translation>Завантажувати пристрої зі збережених станів</translation>
+    </message>
+    <message>
+        <source>When enabled, memory cards and controllers will be overwritten when save states are loaded.</source>
+        <comment>settings_summary_load_devices_from_save_states</comment>
+        <translation>Якщо цей параметр увімкнено, завантаження збереженого стану перезаписує карти пам’яті та контролери.</translation>
+    </message>
+    <message>
+        <source>Disable Speedup on MDEC</source>
+        <comment>settings_disable_speedup_on_mdec</comment>
+        <translation>Вимкнути прискорення читання під час роботи MDEC</translation>
+    </message>
+    <message>
+        <source>Tries to detect FMVs and disable read speedup during games that don&apos;t use XA streaming audio.</source>
+        <comment>settings_summary_disable_speedup_on_mdec</comment>
+        <translation>Намагається виявити відеоролики (FMV) і вимкнути прискорене читання в іграх, які не використовують потокове аудіо XA.</translation>
+    </message>
+    <message>
+        <source>Allow Booting Without SBI File</source>
+        <comment>settings_allow_booting_without_sbi_file</comment>
+        <translation>Дозволити запуск без файлу SBI</translation>
+    </message>
+    <message>
+        <source>Allows booting to continue even without a required SBI file. These games will not run correctly.</source>
+        <comment>settings_summary_allow_booting_without_sbi_file</comment>
+        <translation>Дає змогу продовжити запуск навіть за відсутності потрібного файлу SBI. Такі ігри не працюватимуть належним чином.</translation>
+    </message>
+    <message>
+        <source>Show GPU Usage</source>
+        <comment>settings_show_gpu</comment>
+        <translation>Показати використання ГП</translation>
+    </message>
+    <message>
+        <source>Shows the host&apos;s GPU usage in the top-right corner of the display.</source>
+        <comment>settings_summary_show_gpu</comment>
+        <translation>Показує використання графічного процесора пристрою у верхньому правому куті екрана.</translation>
+    </message>
+    <message>
+        <source>Log File Timestamps</source>
+        <comment>settings_log_file_timestamps</comment>
+        <translation>Часові мітки у файлі журналу</translation>
+    </message>
+    <message>
+        <source>Includes the elapsed time since the application start in file logs.</source>
+        <comment>settings_summary_log_file_timestamps</comment>
+        <translation>Додає до записів у файлі журналу час, що минув від запуску програми.</translation>
     </message>
     <message>
         <source>Depth Clear Threshold</source>
@@ -7157,11 +7522,6 @@ Would you like to import one now?</source>
         <source>Determines which algorithm is used to convert interlaced frames to progressive for display on your system.</source>
         <comment>settings_summary_deinterlacing_mode</comment>
         <translation>Визначає, який алгоритм використовується для перетворення черезрядкових кадрів на прогресивні для відображення у вашій системі.</translation>
-    </message>
-    <message>
-        <source>Force Video Timing</source>
-        <comment>settings_force_video_timing</comment>
-        <translation>Примусова частота відео</translation>
     </message>
     <message>
         <source>Utilizes the chosen frame rate regardless of the game&apos;s setting.</source>
@@ -9798,14 +10158,6 @@ This warning will only be shown once.</source>
         <source>Controller {} is locked to digital mode by the game.</source>
         <translation>Контролер {} заблоковано грою в цифровому режимі.</translation>
     </message>
-    <message>
-        <source>Controller {} switched to JogCon mode.</source>
-        <translation>Контролер {} переведено в режим JogCon.</translation>
-    </message>
-    <message>
-        <source>Controller {} switched to Digital mode.</source>
-        <translation>Контролер {} перемкнуто в цифровий режим.</translation>
-    </message>
 </context>
 <context>
     <name>ControllerBindingWidget</name>
@@ -9860,6 +10212,12 @@ This warning will only be shown once.</source>
     <message>
         <source>Controller %1 %2</source>
         <translation>Контролер %1 %2</translation>
+    </message>
+    <message>
+        <source>No controller is connected to Controller Port %1.
+Select a controller type above to connect one.</source>
+        <translation>До порту контролера %1 не під’єднано жодного контролера.
+Щоб під’єднати контролер, виберіть його тип вище.</translation>
     </message>
     <message>
         <source>Axes</source>
@@ -10026,6 +10384,10 @@ This warning will only be shown once.</source>
     <message>
         <source>Select</source>
         <translation>SELECT</translation>
+    </message>
+    <message>
+        <source>Mode LED</source>
+        <translation>Індикатор режиму</translation>
     </message>
     <message>
         <source>Face Buttons</source>
@@ -10536,6 +10898,10 @@ This warning will only be shown once.</source>
     <message>
         <source>R</source>
         <translation>R</translation>
+    </message>
+    <message>
+        <source>Mode LED</source>
+        <translation>Індикатор режиму</translation>
     </message>
     <message>
         <source>Face Buttons</source>
@@ -15826,6 +16192,18 @@ Do you want to delete the save state and boot the game anyway?</source>
         <translation>Керує гучністю звукових ефектів інтерфейсу Big Picture та сповіщень про досягнення.</translation>
     </message>
     <message>
+        <source>Copy</source>
+        <translation>Копіювати</translation>
+    </message>
+    <message>
+        <source>Copy media capture settings</source>
+        <translation>Копіювати налаштування запису мультимедіа</translation>
+    </message>
+    <message>
+        <source>Copy post-processing settings</source>
+        <translation>Копіювати налаштування постобробки</translation>
+    </message>
+    <message>
         <source>Depth Bias</source>
         <translation>Зсув глибини</translation>
     </message>
@@ -15858,12 +16236,28 @@ Do you want to delete the save state and boot the game anyway?</source>
         <translation>Вимкнути звук гри</translation>
     </message>
     <message>
+        <source>Mute On Focus Loss</source>
+        <translation>Вимикати звук у разі втрати фокусу</translation>
+    </message>
+    <message>
+        <source>Mutes the audio when you minimize the window or switch to another application, and unmutes when you switch back.</source>
+        <translation>Вимикає звук, коли ви згортаєте вікно або перемикаєтеся на іншу програму, і вмикає його знову, коли ви повертаєтеся.</translation>
+    </message>
+    <message>
         <source>Normalize Depth Scale</source>
         <translation>Нормалізувати масштаб глибини</translation>
     </message>
     <message>
         <source>Prevents the game from producing any audible sound.</source>
         <translation>Повністю вимикає звук гри.</translation>
+    </message>
+    <message>
+        <source>Reduce Idle Frame Rate</source>
+        <translation>Зменшувати частоту кадрів за неактивності</translation>
+    </message>
+    <message>
+        <source>Reduces the frame rate of the interface when you switch to another application, to save power.</source>
+        <translation>Зменшує частоту кадрів інтерфейсу для економії енергії, коли ви перемикаєтеся на іншу програму.</translation>
     </message>
     <message>
         <source>Reset Settings</source>
@@ -20241,6 +20635,14 @@ Shift-click to set multiple bindings.</source>
         <translation>Приховувати курсор у повноекранному режимі</translation>
     </message>
     <message>
+        <source>Mute On Focus Loss</source>
+        <translation>Вимикати звук у разі втрати фокусу</translation>
+    </message>
+    <message>
+        <source>Reduce Big Picture Idle Frame Rate</source>
+        <translation>Зменшувати частоту кадрів у Big Picture за неактивності</translation>
+    </message>
+    <message>
         <source>Automatically Resize Window</source>
         <translation>Автоматично змінювати розмір вікна</translation>
     </message>
@@ -20339,6 +20741,14 @@ Shift-click to set multiple bindings.</source>
     <message>
         <source>Pauses the emulator when you minimize the window or switch to another application, and unpauses when you switch back.</source>
         <translation>Призупиняє емулятор, коли ви згортаєте вікно або перемикаєтеся на інший застосунок, і відновлює роботу після повернення.</translation>
+    </message>
+    <message>
+        <source>Mutes the audio when you minimize the window or switch to another application, and unmutes when you switch back.</source>
+        <translation>Вимикає звук, коли ви згортаєте вікно або перемикаєтеся на іншу програму, і вмикає його знову, коли ви повертаєтеся.</translation>
+    </message>
+    <message>
+        <source>Reduces the frame rate of the Big Picture UI and pause menus when you switch to another application, to save power.</source>
+        <translation>Зменшує частоту кадрів інтерфейсу Big Picture та меню паузи для економії енергії, коли ви перемикаєтеся на іншу програму.</translation>
     </message>
     <message>
         <source>Pauses the emulator when a controller with bindings is disconnected.</source>
@@ -20647,6 +21057,10 @@ Shift-click to set multiple bindings.</source>
     <message>
         <source>Number of frames that the trigger is held for an off-screen shot.</source>
         <translation>Кількість кадрів, протягом яких утримується курок для пострілу за кадром.</translation>
+    </message>
+    <message>
+        <source>Off-Screen Release Frames</source>
+        <translation>Кадри після відпускання спускового гачка під час пострілу поза екраном</translation>
     </message>
     <message>
         <source>Number of frames that the Justifier is pointed out-of-bounds after the trigger is released, for an off-screen shot.</source>
@@ -22864,6 +23278,10 @@ Error: {1}</source>
         <translation>Без знака</translation>
     </message>
     <message>
+        <source>Also controls how values are displayed in the results table.</source>
+        <translation>Також визначає, як значення відображаються в таблиці результатів.</translation>
+    </message>
+    <message>
         <source>Decimal</source>
         <translation>Десятковий</translation>
     </message>
@@ -22892,6 +23310,10 @@ Error: {1}</source>
         <translation>Оператор:</translation>
     </message>
     <message>
+        <source>Any Value (New Search)</source>
+        <translation>Будь-яке значення (новий пошук)</translation>
+    </message>
+    <message>
         <source>Equal to Value</source>
         <translation>Дорівнює значенню</translation>
     </message>
@@ -22906,6 +23328,26 @@ Error: {1}</source>
     <message>
         <source>Greater or Equal to Value</source>
         <translation>Більше або дорівнює значенню</translation>
+    </message>
+    <message>
+        <source>Watch Selected</source>
+        <translation>Стежити за вибраними</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <translation>Опис</translation>
+    </message>
+    <message>
+        <source>Add Address</source>
+        <translation>Додати адресу</translation>
+    </message>
+    <message>
+        <source>Toggle Freeze</source>
+        <translation>Зафіксувати або розблокувати значення</translation>
+    </message>
+    <message>
+        <source>Remove Selected</source>
+        <translation>Видалити вибрані</translation>
     </message>
     <message>
         <source>Less Than Value</source>
@@ -22948,10 +23390,6 @@ Error: {1}</source>
         <translation>Менше або дорівнює попередньому результату</translation>
     </message>
     <message>
-        <source>Any Value (&apos;New Search&apos; or &apos;Reset Result Value&apos;)</source>
-        <translation>Будь-яке значення («Новий пошук» або «Скинути значення результату»)</translation>
-    </message>
-    <message>
         <source>First Value</source>
         <translation>Перше знач.</translation>
     </message>
@@ -22984,6 +23422,10 @@ Error: {1}</source>
         <translation>BIOS</translation>
     </message>
     <message>
+        <source>Custom</source>
+        <translation>Власний</translation>
+    </message>
+    <message>
         <source>Result Count:</source>
         <translation>Кількість результатів:</translation>
     </message>
@@ -23004,14 +23446,6 @@ Error: {1}</source>
         <translation>Очистити результати</translation>
     </message>
     <message>
-        <source>Add Selected Results To Watch List</source>
-        <translation>Додати вибрані результати до списку спостереження</translation>
-    </message>
-    <message>
-        <source>Simple Cheat Code or Description</source>
-        <translation>Простий чит-код або опис</translation>
-    </message>
-    <message>
         <source>Type</source>
         <translation>Тип</translation>
     </message>
@@ -23026,18 +23460,6 @@ Error: {1}</source>
     <message>
         <source>Save Watch</source>
         <translation>Зберегти список спостереження</translation>
-    </message>
-    <message>
-        <source>Add Manual Address</source>
-        <translation>Додати адресу вручну</translation>
-    </message>
-    <message>
-        <source>Freeze Selected Entries</source>
-        <translation>Заморозити вибрані записи</translation>
-    </message>
-    <message>
-        <source>Remove Selected Entries</source>
-        <translation>Видалити вибрані записи</translation>
     </message>
     <message>
         <source>Byte</source>
@@ -23064,8 +23486,52 @@ Error: {1}</source>
         <translation>Знакове слово (4 байти)</translation>
     </message>
     <message>
-        <source>Address of RAM for HxD Usage: 0x%1</source>
-        <translation>Адреса ОЗП для використання HxD: 0x%1</translation>
+        <source>%1 (initial value %2)</source>
+        <translation>%1 (початкове значення: %2)</translation>
+    </message>
+    <message>
+        <source>Host RAM Address: 0x%1</source>
+        <translation>Адреса в оперативній пам’яті пристрою: 0x%1</translation>
+    </message>
+    <message>
+        <source>Open in Memory Editor</source>
+        <translation>Відкрити в редакторі пам’яті</translation>
+    </message>
+    <message>
+        <source>Copy Address</source>
+        <translation>Копіювати адресу</translation>
+    </message>
+    <message>
+        <source>Copy Code</source>
+        <translation>Копіювати код</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Видалити</translation>
+    </message>
+    <message>
+        <source>No matches found. Adjust the search parameters and click New Search.</source>
+        <translation>Збігів не знайдено. Змініть параметри й натисніть «Новий пошук».</translation>
+    </message>
+    <message>
+        <source>No results. Choose search parameters and click New Search.</source>
+        <translation>Результатів немає. Виберіть параметри й натисніть «Новий пошук».</translation>
+    </message>
+    <message>
+        <source>Select results above and click Watch Selected, or add an address manually.</source>
+        <translation>Виберіть результати вище й натисніть «Стежити за вибраними» або додайте адресу вручну.</translation>
+    </message>
+    <message>
+        <source>Double-click to change the value.</source>
+        <translation>Двічі клацніть, щоб змінити значення.</translation>
+    </message>
+    <message>
+        <source>%1 (showing first %2)</source>
+        <translation>%1 (показано перші %2)</translation>
+    </message>
+    <message>
+        <source>Double-click to edit the description.</source>
+        <translation>Двічі клацніть, щоб відредагувати опис.</translation>
     </message>
     <message>
         <source>Enter manual address:</source>
@@ -23078,10 +23544,6 @@ Error: {1}</source>
     <message>
         <source>Failed to open memory editor at specified address.</source>
         <translation>Не вдалося відкрити редактор пам&apos;яті за вказаною адресою.</translation>
-    </message>
-    <message>
-        <source>%1 (only showing first %2)</source>
-        <translation>%1 (показуються лише перші %2)</translation>
     </message>
 </context>
 <context>
@@ -25952,6 +26414,14 @@ Do you want to continue?</source>
 Ви хочете продовжити?</translation>
     </message>
     <message>
+        <source>Copy post-processing settings</source>
+        <translation>Копіювати налаштування постобробки</translation>
+    </message>
+    <message>
+        <source>Copy media capture settings</source>
+        <translation>Копіювати налаштування запису мультимедіа</translation>
+    </message>
+    <message>
         <source>Per-game configuration copied from global settings.</source>
         <translation>Конфігурація для окремої гри скопійована із глобальних налаштувань.</translation>
     </message>
@@ -27001,6 +27471,10 @@ For legal reasons, you must obtain a BIOS from an actual PS1/PS2 unit that you o
         <translation>Режим дампу текстур</translation>
     </message>
     <message>
+        <source>Reduces palettes to the colors that are used, reducing duplication and improving replacement reliability for 8-bit textures in some games, such as Metal Gear Solid.</source>
+        <translation>Залишає в палітрах лише використані кольори. Це зменшує кількість дублікатів і підвищує надійність заміни 8-бітових текстур у деяких іграх, наприклад Metal Gear Solid.</translation>
+    </message>
+    <message>
         <source>Reduce Palette Range</source>
         <translation>Зменшити діапазон палітри</translation>
     </message>
@@ -27009,8 +27483,16 @@ For legal reasons, you must obtain a BIOS from an actual PS1/PS2 unit that you o
         <translation>Дамп сторінок текстур</translation>
     </message>
     <message>
+        <source>Dumps direct (16-bit) textures, which are mostly used for FMVs and post-processing. Leaving this off reduces garbage dumps, but some games require it.</source>
+        <translation>Створює дампи текстур із прямим кодуванням кольору (16 біт), які використовуються переважно для відеороликів (FMV) і постобробки. Якщо вимкнути цей параметр, зайвих дампів буде менше, але деякі ігри потребують його.</translation>
+    </message>
+    <message>
         <source>Dump C16 Textures</source>
         <translation>Дамп текстур C16</translation>
+    </message>
+    <message>
+        <source>Dumps and replaces whole 256x256 texture pages instead of the regions that are drawn. Only applies in page mode.</source>
+        <translation>Створює дампи та замінює цілі сторінки текстур розміром 256x256, а не лише ділянки, що відмальовуються. Діє лише в режимі сторінок.</translation>
     </message>
     <message>
         <source>Dump Full Texture Pages</source>
@@ -27025,6 +27507,10 @@ For legal reasons, you must obtain a BIOS from an actual PS1/PS2 unit that you o
         <translation>Параметри відстеження запису</translation>
     </message>
     <message>
+        <source>Merges VRAM writes up to this size with the previous write to the left or above. Needed for games that upload textures one line at a time.</source>
+        <translation>Об’єднує записи до VRAM розміром до цього значення з попереднім записом ліворуч або вище. Потрібно для ігор, які завантажують текстури по одному рядку.</translation>
+    </message>
+    <message>
         <source>Maximum Write Coalesce Size:</source>
         <translation>Максимальний розмір об&apos;єднання записів:</translation>
     </message>
@@ -27037,12 +27523,24 @@ For legal reasons, you must obtain a BIOS from an actual PS1/PS2 unit that you o
         <translation>x</translation>
     </message>
     <message>
+        <source>Determines how many times a VRAM write can be partially overwritten before it is no longer tracked. Needed for some games, such as Gran Turismo.</source>
+        <translation>Визначає, скільки разів запис до VRAM можна частково перезаписати, перш ніж його відстеження припиниться. Потрібно для деяких ігор, наприклад Gran Turismo.</translation>
+    </message>
+    <message>
         <source>Maximum Write Splits:</source>
         <translation>Максимальна кількість розділень запису:</translation>
     </message>
     <message>
+        <source>Treats VRAM copies into a tracked write as new writes. Needed for games that build animated textures from copies, such as Final Fantasy VIII, but causes duplicate dumps.</source>
+        <translation>Вважає копіювання у VRAM до відстежуваної ділянки новим записом. Потрібно для ігор, які створюють анімовані текстури з копій, наприклад Final Fantasy VIII, але призводить до появи дублікатів дампів.</translation>
+    </message>
+    <message>
         <source>Convert Copies To Writes</source>
         <translation>Перетворення копій на записи</translation>
+    </message>
+    <message>
+        <source>Uses bilinear filtering to resize replacements when textures in the same page have different scales, or do not cover the whole page.</source>
+        <translation>Використовує білінійну фільтрацію для зміни розміру текстур-замін, якщо текстури на одній сторінці мають різний масштаб або не займають усю сторінку.</translation>
     </message>
     <message>
         <source>Bilinear Replacement Scaling</source>
@@ -27057,6 +27555,10 @@ For legal reasons, you must obtain a BIOS from an actual PS1/PS2 unit that you o
         <translation>Поріг розміру дампу:</translation>
     </message>
     <message>
+        <source>Dumps textures with every pixel opaque, ignoring semi-transparency.</source>
+        <translation>Зберігає всі пікселі текстур у дампі повністю непрозорими, ігноруючи напівпрозорість.</translation>
+    </message>
+    <message>
         <source>Set Alpha Channel</source>
         <translation>Встановити альфа-канал</translation>
     </message>
@@ -27067,6 +27569,10 @@ For legal reasons, you must obtain a BIOS from an actual PS1/PS2 unit that you o
     <message>
         <source>Background Dumping Options</source>
         <translation>Параметри дампу фонових зображень</translation>
+    </message>
+    <message>
+        <source>Dumps backgrounds with every pixel opaque, ignoring semi-transparency.</source>
+        <translation>Зберігає всі пікселі фонових зображень у дампі повністю непрозорими, ігноруючи напівпрозорість.</translation>
     </message>
     <message>
         <source>Determines the minimum size of a VRAM write that will be dumped, in background dumping mode. Uploads smaller than this size will be ignored.</source>

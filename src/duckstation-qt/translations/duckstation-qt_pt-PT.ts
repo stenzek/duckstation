@@ -3628,6 +3628,11 @@ Associação atual: %s</translation>
         <translation>Voltar</translation>
     </message>
     <message>
+        <source>Reset</source>
+        <comment>dialog_reset</comment>
+        <translation>Repor</translation>
+    </message>
+    <message>
         <source>Controller Settings</source>
         <comment>action_input_settings</comment>
         <translation>Configurações de Comando</translation>
@@ -6615,6 +6620,11 @@ Os jogos com várias faixas no formato bin requerem uma folha cue (.cue) para in
         <translation>Muda automaticamente para o disco seguinte do jogo quando o jogo para a unidade de CD-ROM. Não funciona em todos os jogos.</translation>
     </message>
     <message>
+        <source>Frame Rate</source>
+        <comment>settings_frame_rate</comment>
+        <translation>Frequência de fotogramas</translation>
+    </message>
+    <message>
         <source>Downsampling Display Scale</source>
         <comment>settings_downsample_scale</comment>
         <translation>Escala de Visualização com Redução de Amostragem</translation>
@@ -6625,6 +6635,201 @@ Os jogos com várias faixas no formato bin requerem uma folha cue (.cue) para in
         <translation>Seleciona a escala de resolução que será aplicada à imagem final. 1x reduz a amostragem para a resolução original da consola.</translation>
     </message>
     <message>
+        <source>Enable Texture Dumping</source>
+        <comment>settings_enable_texture_dumping</comment>
+        <translation>Ativar extração de texturas</translation>
+    </message>
+    <message>
+        <source>Enables dumping of textures to image files, which can be replaced. Not compatible with all games. Dumping can use a large amount of storage space.</source>
+        <comment>settings_summary_enable_texture_dumping</comment>
+        <translation>Permite extrair texturas para ficheiros de imagem, de modo a poder substituí-las. A função não é compatível com todos os jogos. A extração pode ocupar muito espaço de armazenamento.</translation>
+    </message>
+    <message>
+        <source>Always Track Uploads</source>
+        <comment>settings_always_track_uploads</comment>
+        <translation>Acompanhar sempre os carregamentos de texturas</translation>
+    </message>
+    <message>
+        <source>Forces texture upload tracking to be enabled regardless of whether it is needed.</source>
+        <comment>settings_summary_always_track_uploads</comment>
+        <translation>Força o acompanhamento dos carregamentos de texturas, mesmo quando não é necessário.</translation>
+    </message>
+    <message>
+        <source>Dump Replaced Textures</source>
+        <comment>settings_dump_replaced_textures</comment>
+        <translation>Extrair texturas substituídas</translation>
+    </message>
+    <message>
+        <source>Dumps textures that have replacements already loaded.</source>
+        <comment>settings_summary_dump_replaced_textures</comment>
+        <translation>Extrai as texturas para as quais já foram carregadas substituições.</translation>
+    </message>
+    <message>
+        <source>Enable VRAM Write Dumping</source>
+        <comment>settings_enable_vram_write_dumping</comment>
+        <translation>Ativar extração de escritas na VRAM</translation>
+    </message>
+    <message>
+        <source>Writes backgrounds that can be replaced to the dump directory. Dumping can use a large amount of storage space.</source>
+        <comment>settings_summary_enable_vram_write_dumping</comment>
+        <translation>Guarda os fundos que podem ser substituídos na pasta de extração. A extração pode ocupar muito espaço de armazenamento.</translation>
+    </message>
+    <message>
+        <source>Texture Replacement Settings</source>
+        <comment>settings_texture_replacement_settings</comment>
+        <translation>Definições de substituição de texturas</translation>
+    </message>
+    <message>
+        <source>These settings fine-tune the behavior of the texture replacement system.</source>
+        <comment>settings_summary_texture_replacement_settings</comment>
+        <translation>Estas definições permitem ajustar o funcionamento do sistema de substituição de texturas.</translation>
+    </message>
+    <message>
+        <source>This will restore all texture replacement settings in this dialog to their defaults. Do you want to continue?</source>
+        <comment>settings_texture_replacement_restore_defaults_message</comment>
+        <translation>Todas as definições de substituição de texturas nesta janela serão repostas nos valores predefinidos. Pretende continuar?</translation>
+    </message>
+    <message>
+        <source>Texture Dumping Mode</source>
+        <comment>settings_category_texture_dumping_mode</comment>
+        <translation>Modo de extração de texturas</translation>
+    </message>
+    <message>
+        <source>Dump Texture Pages</source>
+        <comment>settings_dump_texture_pages</comment>
+        <translation>Extrair páginas de texturas</translation>
+    </message>
+    <message>
+        <source>The texture dumping system can either operate in page mode, or write-tracking mode. Replacements can be loaded from either dump method.</source>
+        <comment>settings_summary_dump_texture_pages</comment>
+        <translation>A extração de texturas pode funcionar no modo de páginas ou no modo de acompanhamento de escritas. É possível carregar substituições para texturas extraídas com qualquer um dos métodos.</translation>
+    </message>
+    <message>
+        <source>Dump Full Texture Pages</source>
+        <comment>settings_dump_full_texture_pages</comment>
+        <translation>Extrair páginas de texturas completas</translation>
+    </message>
+    <message>
+        <source>Dumps and replaces whole 256x256 texture pages instead of the regions that are drawn. Only applies in page mode.</source>
+        <comment>settings_summary_dump_full_texture_pages</comment>
+        <translation>Extrai e substitui páginas de texturas completas de 256 × 256 píxeis em vez de apenas as áreas desenhadas. Aplica-se apenas ao modo de páginas.</translation>
+    </message>
+    <message>
+        <source>Dump C16 Textures</source>
+        <comment>settings_dump_c16_textures</comment>
+        <translation>Extrair texturas C16</translation>
+    </message>
+    <message>
+        <source>Dumps direct (16-bit) textures, which are mostly used for FMVs and post-processing. Leaving this off reduces garbage dumps, but some games require it.</source>
+        <comment>settings_summary_dump_c16_textures</comment>
+        <translation>Extrai texturas de cor direta (16 bits), utilizadas sobretudo em vídeos e no pós-processamento. Desativar esta opção reduz as extrações desnecessárias, mas alguns jogos precisam dela.</translation>
+    </message>
+    <message>
+        <source>Reduce Palette Range</source>
+        <comment>settings_reduce_palette_range</comment>
+        <translation>Limitar as cores das paletas</translation>
+    </message>
+    <message>
+        <source>Reduces palettes to the colors that are used, reducing duplication and improving replacement reliability for 8-bit textures in some games, such as Metal Gear Solid.</source>
+        <comment>settings_summary_reduce_palette_range</comment>
+        <translation>Limita as paletas às cores utilizadas, reduzindo os duplicados e aumentando a fiabilidade da substituição de texturas de 8 bits em alguns jogos, como Metal Gear Solid.</translation>
+    </message>
+    <message>
+        <source>Write Tracking Options</source>
+        <comment>settings_category_write_tracking_options</comment>
+        <translation>Opções de acompanhamento de escritas</translation>
+    </message>
+    <message>
+        <source>Maximum Write Coalesce Width</source>
+        <comment>settings_max_vram_write_coalesce_width</comment>
+        <translation>Largura máxima para agrupar escritas</translation>
+    </message>
+    <message>
+        <source>Maximum Write Coalesce Height</source>
+        <comment>settings_max_vram_write_coalesce_height</comment>
+        <translation>Altura máxima para agrupar escritas</translation>
+    </message>
+    <message>
+        <source>Merges VRAM writes up to this size with the previous write to the left or above. Needed for games that upload textures one line at a time.</source>
+        <comment>settings_summary_max_vram_write_coalesce_size</comment>
+        <translation>Agrupa escritas na VRAM até este tamanho com a escrita anterior à esquerda ou acima. Necessário para jogos que carregam texturas linha a linha.</translation>
+    </message>
+    <message>
+        <source>Maximum Write Splits</source>
+        <comment>settings_max_vram_write_splits</comment>
+        <translation>Número máximo de sobrescritas parciais</translation>
+    </message>
+    <message>
+        <source>Determines how many times a VRAM write can be partially overwritten before it is no longer tracked. Needed for some games, such as Gran Turismo.</source>
+        <comment>settings_summary_max_vram_write_splits</comment>
+        <translation>Determina quantas vezes se pode sobrescrever parcialmente uma escrita na VRAM antes de o seu acompanhamento terminar. Necessário para alguns jogos, como Gran Turismo.</translation>
+    </message>
+    <message>
+        <source>Convert Copies To Writes</source>
+        <comment>settings_convert_copies_to_writes</comment>
+        <translation>Converter cópias em escritas</translation>
+    </message>
+    <message>
+        <source>Treats VRAM copies into a tracked write as new writes. Needed for games that build animated textures from copies, such as Final Fantasy VIII, but causes duplicate dumps.</source>
+        <comment>settings_summary_convert_copies_to_writes</comment>
+        <translation>Trata as cópias na VRAM para uma área de escrita acompanhada como novas escritas. Necessário em jogos que criam texturas animadas a partir de cópias, como Final Fantasy VIII, mas gera extrações duplicadas.</translation>
+    </message>
+    <message>
+        <source>Bilinear Replacement Scaling</source>
+        <comment>settings_replacement_scale_linear_filter</comment>
+        <translation>Redimensionamento bilinear das texturas de substituição</translation>
+    </message>
+    <message>
+        <source>Uses bilinear filtering to resize replacements when textures in the same page have different scales, or do not cover the whole page.</source>
+        <comment>settings_summary_replacement_scale_linear_filter</comment>
+        <translation>Utiliza filtragem bilinear para redimensionar as texturas de substituição quando as texturas da mesma página têm escalas diferentes ou não ocupam toda a página.</translation>
+    </message>
+    <message>
+        <source>Texture Dumping Options</source>
+        <comment>settings_category_texture_dumping_options</comment>
+        <translation>Opções de extração de texturas</translation>
+    </message>
+    <message>
+        <source>Dump Size Threshold Width</source>
+        <comment>settings_dump_texture_width_threshold</comment>
+        <translation>Largura mínima para extração</translation>
+    </message>
+    <message>
+        <source>Determines the minimum size of a texture that will be dumped. Textures with a size smaller than this value will be ignored.</source>
+        <comment>settings_summary_dump_texture_width_threshold</comment>
+        <translation>Determina o tamanho mínimo de uma textura que será extraída. As texturas com um tamanho inferior a este valor serão ignoradas.</translation>
+    </message>
+    <message>
+        <source>Dump Size Threshold Height</source>
+        <comment>settings_dump_texture_height_threshold</comment>
+        <translation>Altura mínima para extração</translation>
+    </message>
+    <message>
+        <source>Set Alpha Channel</source>
+        <comment>settings_dump_set_alpha_channel</comment>
+        <translation>Definir Canal Alfa</translation>
+    </message>
+    <message>
+        <source>Dumps textures with every pixel opaque, ignoring semi-transparency.</source>
+        <comment>settings_summary_dump_texture_set_alpha_channel</comment>
+        <translation>Extrai texturas com todos os píxeis opacos, ignorando a semitransparência.</translation>
+    </message>
+    <message>
+        <source>Dumps backgrounds with every pixel opaque, ignoring semi-transparency.</source>
+        <comment>settings_summary_dump_vram_write_set_alpha_channel</comment>
+        <translation>Extrai fundos com todos os píxeis opacos, ignorando a semitransparência.</translation>
+    </message>
+    <message>
+        <source>Background Dumping Options</source>
+        <comment>settings_category_background_dumping_options</comment>
+        <translation>Opções de extração de fundos</translation>
+    </message>
+    <message>
+        <source>Determines the minimum size of a VRAM write that will be dumped, in background dumping mode. Uploads smaller than this size will be ignored.</source>
+        <comment>settings_summary_dump_vram_write_width_threshold</comment>
+        <translation>Determina o tamanho mínimo de uma escrita na VRAM que será extraída no modo de extração de fundos. Os carregamentos inferiores a este tamanho serão ignorados.</translation>
+    </message>
+    <message>
         <source>Reset SPU On Game Start</source>
         <comment>settings_reset_spu_on_game_start</comment>
         <translation>Repor SPU ao iniciar o jogo</translation>
@@ -6633,6 +6838,166 @@ Os jogos com várias faixas no formato bin requerem uma folha cue (.cue) para in
         <source>Resets the SPU when the game starts, removing leftover BIOS reverb echoes in games that do not initialize it. Has no effect when fast booting.</source>
         <comment>settings_summary_reset_spu_on_game_start</comment>
         <translation>Repõe a SPU quando o jogo é iniciado, removendo os ecos de reverberação residuais da BIOS nos jogos que não inicializam a SPU. Não tem efeito com o arranque rápido.</translation>
+    </message>
+    <message>
+        <source>Disable Compute Shaders</source>
+        <comment>settings_disable_compute_shaders</comment>
+        <translation>Desativar shaders de computação</translation>
+    </message>
+    <message>
+        <source>Prevents the use of compute shaders. Useful for testing broken graphics drivers.</source>
+        <comment>settings_summary_disable_compute_shaders</comment>
+        <translation>Impede a utilização de shaders de computação. Útil para testar controladores gráficos com problemas.</translation>
+    </message>
+    <message>
+        <source>Disable Compressed Textures</source>
+        <comment>settings_disable_compressed_textures</comment>
+        <translation>Desativar Texturas Comprimidas</translation>
+    </message>
+    <message>
+        <source>Prevents the use of compressed textures. Useful for testing broken graphics drivers.</source>
+        <comment>settings_summary_disable_compressed_textures</comment>
+        <translation>Impede a utilização de texturas comprimidas. Útil para testar controladores gráficos com problemas.</translation>
+    </message>
+    <message>
+        <source>Disable Memory Import</source>
+        <comment>settings_disable_memory_import</comment>
+        <translation>Desativar importação de memória</translation>
+    </message>
+    <message>
+        <source>Prevents the use of host memory importing. Useful for testing broken graphics drivers.</source>
+        <comment>settings_summary_disable_memory_import</comment>
+        <translation>Impede a importação de memória do sistema anfitrião. Útil para testar controladores gráficos com problemas.</translation>
+    </message>
+    <message>
+        <source>Disable Rasterizer Order Views</source>
+        <comment>settings_disable_raster_order_views</comment>
+        <translation>Desativar vistas de ordem do rasterizador (ROV)</translation>
+    </message>
+    <message>
+        <source>Prevents the use of rasterizer order views. Useful for testing broken graphics drivers.</source>
+        <comment>settings_summary_disable_raster_order_views</comment>
+        <translation>Impede a utilização de vistas de ordem do rasterizador (ROV). Útil para testar controladores gráficos com problemas.</translation>
+    </message>
+    <message>
+        <source>Wireframe Rendering</source>
+        <comment>settings_wireframe_mode</comment>
+        <translation>Modo de Grelha</translation>
+    </message>
+    <message>
+        <source>Overlays or replaces normal triangle drawing with a wireframe/line view.</source>
+        <comment>settings_summary_wireframe_mode</comment>
+        <translation>Sobrepõe uma vista em grelha ao desenho normal dos triângulos ou substitui-o por essa vista.</translation>
+    </message>
+    <message>
+        <source>Disable Textures</source>
+        <comment>settings_disable_textures</comment>
+        <translation>Desativar texturas</translation>
+    </message>
+    <message>
+        <source>Disables texture emulation in the GPU, forcing all primitives to only show vertex colours.</source>
+        <comment>settings_summary_disable_textures</comment>
+        <translation>Desativa a emulação de texturas na GPU, forçando todas as primitivas a apresentarem apenas as cores dos vértices.</translation>
+    </message>
+    <message>
+        <source>Disable Vertex Lighting</source>
+        <comment>settings_disable_vertex_lighting</comment>
+        <translation>Desativar iluminação dos vértices</translation>
+    </message>
+    <message>
+        <source>Disables vertex lighting in the GPU, forcing all primitives to only show raw texture colours.</source>
+        <comment>settings_summary_disable_vertex_lighting</comment>
+        <translation>Desativa a iluminação dos vértices na GPU, forçando todas as primitivas a apresentarem apenas as cores originais das texturas.</translation>
+    </message>
+    <message>
+        <source>Enable Recompiler Memory Exceptions</source>
+        <comment>settings_recompiler_memory_exceptions</comment>
+        <translation>Ativar exceções de memória do recompilador</translation>
+    </message>
+    <message>
+        <source>Enables alignment and bus exceptions. Not needed for any known games.</source>
+        <comment>settings_summary_recompiler_memory_exceptions</comment>
+        <translation>Ativa exceções de alinhamento e de barramento. Nenhum jogo conhecido precisa delas.</translation>
+    </message>
+    <message>
+        <source>Depth Test Transparent Polygons</source>
+        <comment>settings_pgxp_transparent_depth_test</comment>
+        <translation>Teste de profundidade para polígonos transparentes</translation>
+    </message>
+    <message>
+        <source>Enables depth testing for semi-transparent polygons. Usually these include shadows, and tend to clip through the ground when depth testing is enabled.</source>
+        <comment>settings_summary_pgxp_transparent_depth_test</comment>
+        <translation>Ativa o teste de profundidade para polígonos semitransparentes. Estes incluem geralmente sombras, que tendem a atravessar o chão com o teste ativado.</translation>
+    </message>
+    <message>
+        <source>Geometry Tolerance</source>
+        <comment>settings_pgxp_tolerance</comment>
+        <translation>Tolerância da geometria</translation>
+    </message>
+    <message>
+        <source>Sets a threshold for discarding precise values when exceeded. May help with glitches in some games.</source>
+        <comment>settings_summary_pgxp_tolerance</comment>
+        <translation>Define um limiar acima do qual os valores precisos são ignorados. Pode ajudar com problemas gráficos em alguns jogos.</translation>
+    </message>
+    <message>
+        <source>Runahead for Analog Input</source>
+        <comment>settings_runahead_for_analog_input</comment>
+        <translation>Antecipação para entradas analógicas</translation>
+    </message>
+    <message>
+        <source>Activates runahead when analog input changes, which significantly increases system requirements.</source>
+        <comment>settings_summary_runahead_for_analog_input</comment>
+        <translation>Ativa a antecipação quando a entrada analógica muda, o que aumenta significativamente os requisitos do sistema.</translation>
+    </message>
+    <message>
+        <source>Load Devices From Save States</source>
+        <comment>settings_load_devices_from_save_states</comment>
+        <translation>Carregar dispositivos a partir das gravações de estado</translation>
+    </message>
+    <message>
+        <source>When enabled, memory cards and controllers will be overwritten when save states are loaded.</source>
+        <comment>settings_summary_load_devices_from_save_states</comment>
+        <translation>Com esta opção ativada, os cartões de memória e os comandos são substituídos ao carregar gravações de estado.</translation>
+    </message>
+    <message>
+        <source>Disable Speedup on MDEC</source>
+        <comment>settings_disable_speedup_on_mdec</comment>
+        <translation>Desativar a aceleração da leitura com MDEC</translation>
+    </message>
+    <message>
+        <source>Tries to detect FMVs and disable read speedup during games that don&apos;t use XA streaming audio.</source>
+        <comment>settings_summary_disable_speedup_on_mdec</comment>
+        <translation>Tenta detetar sequências de vídeo e desativar a aceleração da leitura nos jogos que não utilizam transmissão de áudio XA.</translation>
+    </message>
+    <message>
+        <source>Allow Booting Without SBI File</source>
+        <comment>settings_allow_booting_without_sbi_file</comment>
+        <translation>Permitir arranque sem ficheiro SBI</translation>
+    </message>
+    <message>
+        <source>Allows booting to continue even without a required SBI file. These games will not run correctly.</source>
+        <comment>settings_summary_allow_booting_without_sbi_file</comment>
+        <translation>Permite continuar o arranque mesmo sem um ficheiro SBI necessário. Estes jogos não funcionarão corretamente.</translation>
+    </message>
+    <message>
+        <source>Show GPU Usage</source>
+        <comment>settings_show_gpu</comment>
+        <translation>Mostrar utilização da GPU</translation>
+    </message>
+    <message>
+        <source>Shows the host&apos;s GPU usage in the top-right corner of the display.</source>
+        <comment>settings_summary_show_gpu</comment>
+        <translation>Mostra a utilização da GPU do sistema anfitrião no canto superior direito do ecrã.</translation>
+    </message>
+    <message>
+        <source>Log File Timestamps</source>
+        <comment>settings_log_file_timestamps</comment>
+        <translation>Marcas temporais nos ficheiros de registo</translation>
+    </message>
+    <message>
+        <source>Includes the elapsed time since the application start in file logs.</source>
+        <comment>settings_summary_log_file_timestamps</comment>
+        <translation>Inclui nos ficheiros de registo o tempo decorrido desde o arranque da aplicação.</translation>
     </message>
     <message>
         <source>Depth Clear Threshold</source>
@@ -7128,11 +7493,6 @@ Pretende importar uma agora?</translation>
         <source>Determines which algorithm is used to convert interlaced frames to progressive for display on your system.</source>
         <comment>settings_summary_deinterlacing_mode</comment>
         <translation>Determina qual o algoritmo usado para converter fotogramas entrelaçados em progressivos para apresentação no seu sistema.</translation>
-    </message>
-    <message>
-        <source>Force Video Timing</source>
-        <comment>settings_force_video_timing</comment>
-        <translation>Forçar Temporização de Vídeo</translation>
     </message>
     <message>
         <source>Utilizes the chosen frame rate regardless of the game&apos;s setting.</source>
@@ -9763,14 +10123,6 @@ Este aviso só será mostrado uma vez.</translation>
         <source>Controller {} is locked to digital mode by the game.</source>
         <translation>O comando {} está bloqueado no modo digital pelo jogo.</translation>
     </message>
-    <message>
-        <source>Controller {} switched to JogCon mode.</source>
-        <translation>O comando {} mudou para o modo JogCon.</translation>
-    </message>
-    <message>
-        <source>Controller {} switched to Digital mode.</source>
-        <translation>O comando {} mudou para o modo digital.</translation>
-    </message>
 </context>
 <context>
     <name>ControllerBindingWidget</name>
@@ -9841,6 +10193,12 @@ Este aviso só será mostrado uma vez.</translation>
     <message>
         <source>Controller %1 %2</source>
         <translation>Comando %1 %2</translation>
+    </message>
+    <message>
+        <source>No controller is connected to Controller Port %1.
+Select a controller type above to connect one.</source>
+        <translation>Não está ligado nenhum comando à porta de comando %1.
+Selecione acima um tipo de comando para ligar um.</translation>
     </message>
 </context>
 <context>
@@ -9991,6 +10349,10 @@ Este aviso só será mostrado uma vez.</translation>
     <message>
         <source>Select</source>
         <translation>Select</translation>
+    </message>
+    <message>
+        <source>Mode LED</source>
+        <translation>LED de modo</translation>
     </message>
     <message>
         <source>Face Buttons</source>
@@ -10501,6 +10863,10 @@ Este aviso só será mostrado uma vez.</translation>
     <message>
         <source>R</source>
         <translation>R</translation>
+    </message>
+    <message>
+        <source>Mode LED</source>
+        <translation>LED de modo</translation>
     </message>
     <message>
         <source>Face Buttons</source>
@@ -13000,12 +13366,24 @@ Clicar em Repor restaurará o número de série para o valor lido da imagem do d
         <translation>Copiar a configuração global do comando para este jogo.</translation>
     </message>
     <message>
+        <source>Copy</source>
+        <translation>Copiar</translation>
+    </message>
+    <message>
         <source>Copy Global Settings</source>
         <translation>Copiar Configurações Globais</translation>
     </message>
     <message>
         <source>Copy Settings</source>
         <translation>Copiar Configurações</translation>
+    </message>
+    <message>
+        <source>Copy media capture settings</source>
+        <translation>Copiar definições de captura multimédia</translation>
+    </message>
+    <message>
+        <source>Copy post-processing settings</source>
+        <translation>Copiar definições de pós-processamento</translation>
     </message>
     <message>
         <source>Cover Settings</source>
@@ -13620,6 +13998,14 @@ O erro foi:</translation>
     <message>
         <source>Mute CD Audio</source>
         <translation>Silenciar Áudio de CD</translation>
+    </message>
+    <message>
+        <source>Mute On Focus Loss</source>
+        <translation>Silenciar ao perder o foco</translation>
+    </message>
+    <message>
+        <source>Mutes the audio when you minimize the window or switch to another application, and unmutes when you switch back.</source>
+        <translation>Silencia o som quando minimiza a janela ou muda para outra aplicação e repõe o som quando regressa.</translation>
     </message>
     <message>
         <source>No Game Selected</source>
@@ -14964,6 +15350,14 @@ Verifique o seu nome de utilizador e palavra-passe e tente novamente.</translati
     <message>
         <source>Record</source>
         <translation>Gravar</translation>
+    </message>
+    <message>
+        <source>Reduce Idle Frame Rate</source>
+        <translation>Reduzir frequência de fotogramas quando inativo</translation>
+    </message>
+    <message>
+        <source>Reduces the frame rate of the interface when you switch to another application, to save power.</source>
+        <translation>Reduz a frequência de fotogramas da interface ao mudar para outra aplicação para poupar energia.</translation>
     </message>
     <message>
         <source>Release Date: </source>
@@ -20144,6 +20538,14 @@ Clique com Shift para definir várias atribuições.</translation>
         <translation>Iniciar no Modo Big Picture</translation>
     </message>
     <message>
+        <source>Mute On Focus Loss</source>
+        <translation>Silenciar ao perder o foco</translation>
+    </message>
+    <message>
+        <source>Reduce Big Picture Idle Frame Rate</source>
+        <translation>Reduzir frequência de fotogramas do Big Picture quando inativo</translation>
+    </message>
+    <message>
         <source>Enable Discord Presence</source>
         <translation>Ativar Presença no Discord</translation>
     </message>
@@ -20270,6 +20672,14 @@ Clique com Shift para definir várias atribuições.</translation>
     <message>
         <source>Pauses the emulator when you minimize the window or switch to another application, and unpauses when you switch back.</source>
         <translation>Pausa o emulador quando minimiza a janela ou muda para outra aplicação, e retoma quando regressa.</translation>
+    </message>
+    <message>
+        <source>Mutes the audio when you minimize the window or switch to another application, and unmutes when you switch back.</source>
+        <translation>Silencia o som quando minimiza a janela ou muda para outra aplicação e repõe o som quando regressa.</translation>
+    </message>
+    <message>
+        <source>Reduces the frame rate of the Big Picture UI and pause menus when you switch to another application, to save power.</source>
+        <translation>Reduz a frequência de fotogramas da interface Big Picture e dos menus de pausa ao mudar para outra aplicação para poupar energia.</translation>
     </message>
     <message>
         <source>Pauses the emulator when a controller with bindings is disconnected.</source>
@@ -20586,6 +20996,10 @@ Clique com Shift para definir várias atribuições.</translation>
     <message>
         <source>Number of frames that the trigger is held for an off-screen shot.</source>
         <translation>Número de imagens durante as quais o gatilho é mantido premido para um disparo fora do ecrã.</translation>
+    </message>
+    <message>
+        <source>Off-Screen Release Frames</source>
+        <translation>Fotogramas após largar o gatilho num disparo fora do ecrã</translation>
     </message>
     <message>
         <source>Number of frames that the Justifier is pointed out-of-bounds after the trigger is released, for an off-screen shot.</source>
@@ -22809,6 +23223,10 @@ Erro: {1}</translation>
         <translation>Sem sinal</translation>
     </message>
     <message>
+        <source>Also controls how values are displayed in the results table.</source>
+        <translation>Também determina como são apresentados os valores na tabela de resultados.</translation>
+    </message>
+    <message>
         <source>Decimal</source>
         <translation>Decimal</translation>
     </message>
@@ -22837,8 +23255,8 @@ Erro: {1}</translation>
         <translation>Operador:</translation>
     </message>
     <message>
-        <source>Any Value (&apos;New Search&apos; or &apos;Reset Result Value&apos;)</source>
-        <translation>Qualquer valor (&apos;Nova pesquisa&apos; ou &apos;Repor valor do resultado&apos;)</translation>
+        <source>Any Value (New Search)</source>
+        <translation>Qualquer valor (nova pesquisa)</translation>
     </message>
     <message>
         <source>Less Than Previous Result</source>
@@ -22925,6 +23343,10 @@ Erro: {1}</translation>
         <translation>BIOS</translation>
     </message>
     <message>
+        <source>Custom</source>
+        <translation>Personalizado</translation>
+    </message>
+    <message>
         <source>Result Count:</source>
         <translation>Contagem de resultados:</translation>
     </message>
@@ -22945,12 +23367,24 @@ Erro: {1}</translation>
         <translation>Limpar resultados</translation>
     </message>
     <message>
-        <source>Add Selected Results To Watch List</source>
-        <translation>Adicionar resultados selecionados à lista de monitorização</translation>
+        <source>Watch Selected</source>
+        <translation>Vigiar seleção</translation>
     </message>
     <message>
-        <source>Simple Cheat Code or Description</source>
-        <translation>Código de batota simples ou descrição</translation>
+        <source>Description</source>
+        <translation>Descrição</translation>
+    </message>
+    <message>
+        <source>Add Address</source>
+        <translation>Adicionar endereço</translation>
+    </message>
+    <message>
+        <source>Toggle Freeze</source>
+        <translation>Alternar bloqueio do valor</translation>
+    </message>
+    <message>
+        <source>Remove Selected</source>
+        <translation>Remover itens selecionados</translation>
     </message>
     <message>
         <source>Type</source>
@@ -22967,18 +23401,6 @@ Erro: {1}</translation>
     <message>
         <source>Save Watch</source>
         <translation>Guardar lista de monitorização</translation>
-    </message>
-    <message>
-        <source>Add Manual Address</source>
-        <translation>Adicionar endereço manualmente</translation>
-    </message>
-    <message>
-        <source>Freeze Selected Entries</source>
-        <translation>Congelar entradas selecionadas</translation>
-    </message>
-    <message>
-        <source>Remove Selected Entries</source>
-        <translation>Remover entradas selecionadas</translation>
     </message>
     <message>
         <source>Byte</source>
@@ -23005,8 +23427,52 @@ Erro: {1}</translation>
         <translation>Word com sinal</translation>
     </message>
     <message>
-        <source>Address of RAM for HxD Usage: 0x%1</source>
-        <translation>Endereço da RAM para utilização com o HxD: 0x%1</translation>
+        <source>%1 (initial value %2)</source>
+        <translation>%1 (valor inicial: %2)</translation>
+    </message>
+    <message>
+        <source>Host RAM Address: 0x%1</source>
+        <translation>Endereço na RAM do sistema anfitrião: 0x%1</translation>
+    </message>
+    <message>
+        <source>Open in Memory Editor</source>
+        <translation>Abrir no editor de memória</translation>
+    </message>
+    <message>
+        <source>Copy Address</source>
+        <translation>Copiar endereço</translation>
+    </message>
+    <message>
+        <source>Copy Code</source>
+        <translation>Copiar código</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Remover</translation>
+    </message>
+    <message>
+        <source>No matches found. Adjust the search parameters and click New Search.</source>
+        <translation>Não foram encontradas correspondências. Ajuste os parâmetros da pesquisa e clique em «Nova pesquisa».</translation>
+    </message>
+    <message>
+        <source>No results. Choose search parameters and click New Search.</source>
+        <translation>Sem resultados. Escolha os parâmetros da pesquisa e clique em «Nova pesquisa».</translation>
+    </message>
+    <message>
+        <source>Select results above and click Watch Selected, or add an address manually.</source>
+        <translation>Selecione resultados acima e clique em «Vigiar seleção» ou adicione manualmente um endereço.</translation>
+    </message>
+    <message>
+        <source>Double-click to change the value.</source>
+        <translation>Faça duplo clique para alterar o valor.</translation>
+    </message>
+    <message>
+        <source>%1 (showing first %2)</source>
+        <translation>%1 (a mostrar os primeiros %2)</translation>
+    </message>
+    <message>
+        <source>Double-click to edit the description.</source>
+        <translation>Faça duplo clique para editar a descrição.</translation>
     </message>
     <message>
         <source>Enter manual address:</source>
@@ -23019,10 +23485,6 @@ Erro: {1}</translation>
     <message>
         <source>Failed to open memory editor at specified address.</source>
         <translation>Falha ao abrir o editor de memória no endereço especificado.</translation>
-    </message>
-    <message>
-        <source>%1 (only showing first %2)</source>
-        <translation>%1 (a mostrar apenas os primeiros %2)</translation>
     </message>
 </context>
 <context>
@@ -25849,6 +26311,14 @@ Todos os valores de configuração atuais serão substituídos.
 Pretende continuar?</translation>
     </message>
     <message>
+        <source>Copy post-processing settings</source>
+        <translation>Copiar definições de pós-processamento</translation>
+    </message>
+    <message>
+        <source>Copy media capture settings</source>
+        <translation>Copiar definições de captura multimédia</translation>
+    </message>
+    <message>
         <source>Per-game configuration copied from global settings.</source>
         <translation>A configuração específica do jogo foi copiada das configurações globais.</translation>
     </message>
@@ -26946,6 +27416,10 @@ Isto pode dever-se ao facto de a sua GPU não suportar o renderizador escolhido 
         <translation>Modo de Extração de Texturas</translation>
     </message>
     <message>
+        <source>Reduces palettes to the colors that are used, reducing duplication and improving replacement reliability for 8-bit textures in some games, such as Metal Gear Solid.</source>
+        <translation>Limita as paletas às cores utilizadas, reduzindo os duplicados e aumentando a fiabilidade da substituição de texturas de 8 bits em alguns jogos, como Metal Gear Solid.</translation>
+    </message>
+    <message>
         <source>Reduce Palette Range</source>
         <translation>Reduzir Intervalo da Paleta</translation>
     </message>
@@ -26954,8 +27428,16 @@ Isto pode dever-se ao facto de a sua GPU não suportar o renderizador escolhido 
         <translation>Extrair Páginas de Texturas</translation>
     </message>
     <message>
+        <source>Dumps direct (16-bit) textures, which are mostly used for FMVs and post-processing. Leaving this off reduces garbage dumps, but some games require it.</source>
+        <translation>Extrai texturas de cor direta (16 bits), utilizadas sobretudo em vídeos e no pós-processamento. Desativar esta opção reduz as extrações desnecessárias, mas alguns jogos precisam dela.</translation>
+    </message>
+    <message>
         <source>Dump C16 Textures</source>
         <translation>Extrair Texturas C16</translation>
+    </message>
+    <message>
+        <source>Dumps and replaces whole 256x256 texture pages instead of the regions that are drawn. Only applies in page mode.</source>
+        <translation>Extrai e substitui páginas de texturas completas de 256 × 256 píxeis em vez de apenas as áreas desenhadas. Aplica-se apenas ao modo de páginas.</translation>
     </message>
     <message>
         <source>Dump Full Texture Pages</source>
@@ -26970,6 +27452,10 @@ Isto pode dever-se ao facto de a sua GPU não suportar o renderizador escolhido 
         <translation>Opções de Acompanhamento de Escrita</translation>
     </message>
     <message>
+        <source>Merges VRAM writes up to this size with the previous write to the left or above. Needed for games that upload textures one line at a time.</source>
+        <translation>Agrupa escritas na VRAM até este tamanho com a escrita anterior à esquerda ou acima. Necessário para jogos que carregam texturas linha a linha.</translation>
+    </message>
+    <message>
         <source>Maximum Write Coalesce Size:</source>
         <translation>Tamanho Máximo de Coalescência de Escrita:</translation>
     </message>
@@ -26982,12 +27468,24 @@ Isto pode dever-se ao facto de a sua GPU não suportar o renderizador escolhido 
         <translation>x</translation>
     </message>
     <message>
+        <source>Determines how many times a VRAM write can be partially overwritten before it is no longer tracked. Needed for some games, such as Gran Turismo.</source>
+        <translation>Determina quantas vezes se pode sobrescrever parcialmente uma escrita na VRAM antes de o seu acompanhamento terminar. Necessário para alguns jogos, como Gran Turismo.</translation>
+    </message>
+    <message>
         <source>Maximum Write Splits:</source>
         <translation>Número Máximo de Divisões de Escrita:</translation>
     </message>
     <message>
+        <source>Treats VRAM copies into a tracked write as new writes. Needed for games that build animated textures from copies, such as Final Fantasy VIII, but causes duplicate dumps.</source>
+        <translation>Trata as cópias na VRAM para uma área de escrita acompanhada como novas escritas. Necessário em jogos que criam texturas animadas a partir de cópias, como Final Fantasy VIII, mas gera extrações duplicadas.</translation>
+    </message>
+    <message>
         <source>Convert Copies To Writes</source>
         <translation>Converter Cópias em Escritas</translation>
+    </message>
+    <message>
+        <source>Uses bilinear filtering to resize replacements when textures in the same page have different scales, or do not cover the whole page.</source>
+        <translation>Utiliza filtragem bilinear para redimensionar as texturas de substituição quando as texturas da mesma página têm escalas diferentes ou não ocupam toda a página.</translation>
     </message>
     <message>
         <source>Bilinear Replacement Scaling</source>
@@ -27002,6 +27500,10 @@ Isto pode dever-se ao facto de a sua GPU não suportar o renderizador escolhido 
         <translation>Limite do Tamanho da Extração:</translation>
     </message>
     <message>
+        <source>Dumps textures with every pixel opaque, ignoring semi-transparency.</source>
+        <translation>Extrai texturas com todos os píxeis opacos, ignorando a semitransparência.</translation>
+    </message>
+    <message>
         <source>Set Alpha Channel</source>
         <translation>Definir Canal Alfa</translation>
     </message>
@@ -27012,6 +27514,10 @@ Isto pode dever-se ao facto de a sua GPU não suportar o renderizador escolhido 
     <message>
         <source>Background Dumping Options</source>
         <translation>Opções de Extração de Fundos</translation>
+    </message>
+    <message>
+        <source>Dumps backgrounds with every pixel opaque, ignoring semi-transparency.</source>
+        <translation>Extrai fundos com todos os píxeis opacos, ignorando a semitransparência.</translation>
     </message>
     <message>
         <source>Determines the minimum size of a VRAM write that will be dumped, in background dumping mode. Uploads smaller than this size will be ignored.</source>

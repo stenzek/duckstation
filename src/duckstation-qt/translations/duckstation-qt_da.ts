@@ -1735,6 +1735,11 @@ Denne session starter i offlinetilstand.</translation>
         <translation>Ryd</translation>
     </message>
     <message>
+        <source>Reset</source>
+        <comment>dialog_reset</comment>
+        <translation>Nulstil</translation>
+    </message>
+    <message>
         <source>App Settings</source>
         <comment>action_settings</comment>
         <translation>Appindstillinger</translation>
@@ -3496,6 +3501,11 @@ Aktuel tildeling: %s</translation>
         <source>Rewind</source>
         <comment>emulation_menu_rewind</comment>
         <translation>Spol tilbage</translation>
+    </message>
+    <message>
+        <source>Frame Rate</source>
+        <comment>settings_frame_rate</comment>
+        <translation>Billedfrekvens</translation>
     </message>
     <message>
         <source>WARNING: Your game is still saving to a memory card. Continuing now may result in data corruption. We recommend resuming your game and waiting 5 seconds, then trying again.</source>
@@ -7307,11 +7317,6 @@ Vil du importere et nu?</translation>
         <translation>Bestemmer, hvilken algoritme der bruges til at konvertere sammenflettede billeder til progressive billeder til visning på dit system.</translation>
     </message>
     <message>
-        <source>Force Video Timing</source>
-        <comment>settings_force_video_timing</comment>
-        <translation>Gennemtving videotiming</translation>
-    </message>
-    <message>
         <source>Utilizes the chosen frame rate regardless of the game&apos;s setting.</source>
         <comment>settings_summary_force_video_timing</comment>
         <translation>Bruger den valgte billedhastighed uanset spillets indstilling.</translation>
@@ -7510,6 +7515,201 @@ Vil du importere et nu?</translation>
         <source>Loads all replacement texture to RAM, reducing stuttering at runtime.</source>
         <comment>settings_summary_preload_textures</comment>
         <translation>Indlæser alle erstatningsteksturer i RAM og reducerer dermed hakken under kørslen.</translation>
+    </message>
+    <message>
+        <source>Enable Texture Dumping</source>
+        <comment>settings_enable_texture_dumping</comment>
+        <translation>Aktivér teksturdumpning</translation>
+    </message>
+    <message>
+        <source>Enables dumping of textures to image files, which can be replaced. Not compatible with all games. Dumping can use a large amount of storage space.</source>
+        <comment>settings_summary_enable_texture_dumping</comment>
+        <translation>Gør det muligt at gemme teksturer som billedfiler, så de kan erstattes. Funktionen virker ikke med alle spil. Dumpning kan optage meget lagerplads.</translation>
+    </message>
+    <message>
+        <source>Always Track Uploads</source>
+        <comment>settings_always_track_uploads</comment>
+        <translation>Spor altid uploads</translation>
+    </message>
+    <message>
+        <source>Forces texture upload tracking to be enabled regardless of whether it is needed.</source>
+        <comment>settings_summary_always_track_uploads</comment>
+        <translation>Gennemtvinger sporing af teksturuploads, uanset om det er nødvendigt.</translation>
+    </message>
+    <message>
+        <source>Dump Replaced Textures</source>
+        <comment>settings_dump_replaced_textures</comment>
+        <translation>Dump erstattede teksturer</translation>
+    </message>
+    <message>
+        <source>Dumps textures that have replacements already loaded.</source>
+        <comment>settings_summary_dump_replaced_textures</comment>
+        <translation>Dumper teksturer, der allerede er indlæst erstatninger for.</translation>
+    </message>
+    <message>
+        <source>Enable VRAM Write Dumping</source>
+        <comment>settings_enable_vram_write_dumping</comment>
+        <translation>Aktivér dumpning af VRAM-skrivninger</translation>
+    </message>
+    <message>
+        <source>Writes backgrounds that can be replaced to the dump directory. Dumping can use a large amount of storage space.</source>
+        <comment>settings_summary_enable_vram_write_dumping</comment>
+        <translation>Gemmer baggrunde, der kan erstattes, i dumpmappen. Dumpning kan optage meget lagerplads.</translation>
+    </message>
+    <message>
+        <source>Texture Replacement Settings</source>
+        <comment>settings_texture_replacement_settings</comment>
+        <translation>Indstillinger for teksturerstatning</translation>
+    </message>
+    <message>
+        <source>These settings fine-tune the behavior of the texture replacement system.</source>
+        <comment>settings_summary_texture_replacement_settings</comment>
+        <translation>Disse indstillinger finjusterer, hvordan teksturerstatning fungerer.</translation>
+    </message>
+    <message>
+        <source>This will restore all texture replacement settings in this dialog to their defaults. Do you want to continue?</source>
+        <comment>settings_texture_replacement_restore_defaults_message</comment>
+        <translation>Alle indstillinger for teksturerstatning i denne dialogboks nulstilles til standardværdierne. Vil du fortsætte?</translation>
+    </message>
+    <message>
+        <source>Texture Dumping Mode</source>
+        <comment>settings_category_texture_dumping_mode</comment>
+        <translation>Tilstand for teksturdumpning</translation>
+    </message>
+    <message>
+        <source>Dump Texture Pages</source>
+        <comment>settings_dump_texture_pages</comment>
+        <translation>Dump tekstursider</translation>
+    </message>
+    <message>
+        <source>The texture dumping system can either operate in page mode, or write-tracking mode. Replacements can be loaded from either dump method.</source>
+        <comment>settings_summary_dump_texture_pages</comment>
+        <translation>Teksturer kan dumpes enten sidevis eller ved at spore skrivninger. Erstatninger kan indlæses fra begge dumpmetoder.</translation>
+    </message>
+    <message>
+        <source>Dump Full Texture Pages</source>
+        <comment>settings_dump_full_texture_pages</comment>
+        <translation>Dump hele tekstursider</translation>
+    </message>
+    <message>
+        <source>Dumps and replaces whole 256x256 texture pages instead of the regions that are drawn. Only applies in page mode.</source>
+        <comment>settings_summary_dump_full_texture_pages</comment>
+        <translation>Dumper og erstatter hele tekstursider på 256x256 i stedet for kun de områder, der tegnes. Gælder kun i sidetilstand.</translation>
+    </message>
+    <message>
+        <source>Dump C16 Textures</source>
+        <comment>settings_dump_c16_textures</comment>
+        <translation>Dump C16-teksturer</translation>
+    </message>
+    <message>
+        <source>Dumps direct (16-bit) textures, which are mostly used for FMVs and post-processing. Leaving this off reduces garbage dumps, but some games require it.</source>
+        <comment>settings_summary_dump_c16_textures</comment>
+        <translation>Dumper teksturer med direkte farver (16 bit), der hovedsageligt bruges til videosekvenser (FMV) og efterbehandling. Når indstillingen er slået fra, dannes der færre overflødige dumps. Visse spil kræver dog indstillingen.</translation>
+    </message>
+    <message>
+        <source>Reduce Palette Range</source>
+        <comment>settings_reduce_palette_range</comment>
+        <translation>Begræns paletområdet</translation>
+    </message>
+    <message>
+        <source>Reduces palettes to the colors that are used, reducing duplication and improving replacement reliability for 8-bit textures in some games, such as Metal Gear Solid.</source>
+        <comment>settings_summary_reduce_palette_range</comment>
+        <translation>Begrænser paletterne til de farver, der bruges. Det giver færre dubletter og gør erstatning af 8-bit-teksturer mere pålidelig i visse spil, f.eks. Metal Gear Solid.</translation>
+    </message>
+    <message>
+        <source>Write Tracking Options</source>
+        <comment>settings_category_write_tracking_options</comment>
+        <translation>Indstillinger for skrivesporing</translation>
+    </message>
+    <message>
+        <source>Maximum Write Coalesce Width</source>
+        <comment>settings_max_vram_write_coalesce_width</comment>
+        <translation>Maks. bredde for sammenlægning af skrivninger</translation>
+    </message>
+    <message>
+        <source>Maximum Write Coalesce Height</source>
+        <comment>settings_max_vram_write_coalesce_height</comment>
+        <translation>Maks. højde for sammenlægning af skrivninger</translation>
+    </message>
+    <message>
+        <source>Merges VRAM writes up to this size with the previous write to the left or above. Needed for games that upload textures one line at a time.</source>
+        <comment>settings_summary_max_vram_write_coalesce_size</comment>
+        <translation>Fletter VRAM-skrivninger op til denne størrelse med den foregående skrivning til venstre eller ovenfor. Nødvendigt for spil, der overfører teksturer én linje ad gangen.</translation>
+    </message>
+    <message>
+        <source>Maximum Write Splits</source>
+        <comment>settings_max_vram_write_splits</comment>
+        <translation>Maks. antal delvise overskrivninger</translation>
+    </message>
+    <message>
+        <source>Determines how many times a VRAM write can be partially overwritten before it is no longer tracked. Needed for some games, such as Gran Turismo.</source>
+        <comment>settings_summary_max_vram_write_splits</comment>
+        <translation>Bestemmer, hvor mange gange en VRAM-skrivning må overskrives delvist, før den ikke længere spores. Nødvendigt for visse spil, f.eks. Gran Turismo.</translation>
+    </message>
+    <message>
+        <source>Convert Copies To Writes</source>
+        <comment>settings_convert_copies_to_writes</comment>
+        <translation>Konverter kopier til skrivninger</translation>
+    </message>
+    <message>
+        <source>Treats VRAM copies into a tracked write as new writes. Needed for games that build animated textures from copies, such as Final Fantasy VIII, but causes duplicate dumps.</source>
+        <comment>settings_summary_convert_copies_to_writes</comment>
+        <translation>Behandler kopieringer i VRAM til et sporet skriveområde som nye skrivninger. Nødvendigt for spil, der danner animerede teksturer ved hjælp af kopier, f.eks. Final Fantasy VIII, men giver dubletter i dumpet.</translation>
+    </message>
+    <message>
+        <source>Bilinear Replacement Scaling</source>
+        <comment>settings_replacement_scale_linear_filter</comment>
+        <translation>Bilineær skalering af erstatninger</translation>
+    </message>
+    <message>
+        <source>Uses bilinear filtering to resize replacements when textures in the same page have different scales, or do not cover the whole page.</source>
+        <comment>settings_summary_replacement_scale_linear_filter</comment>
+        <translation>Bruger bilineær filtrering til at ændre størrelsen på erstatningsteksturer, når teksturer på samme side er skaleret forskelligt eller ikke dækker hele siden.</translation>
+    </message>
+    <message>
+        <source>Texture Dumping Options</source>
+        <comment>settings_category_texture_dumping_options</comment>
+        <translation>Indstillinger for teksturdumpning</translation>
+    </message>
+    <message>
+        <source>Dump Size Threshold Width</source>
+        <comment>settings_dump_texture_width_threshold</comment>
+        <translation>Mindste bredde for dumpning</translation>
+    </message>
+    <message>
+        <source>Determines the minimum size of a texture that will be dumped. Textures with a size smaller than this value will be ignored.</source>
+        <comment>settings_summary_dump_texture_width_threshold</comment>
+        <translation>Bestemmer den mindste størrelse på en tekstur, der dumpes. Mindre teksturer ignoreres.</translation>
+    </message>
+    <message>
+        <source>Dump Size Threshold Height</source>
+        <comment>settings_dump_texture_height_threshold</comment>
+        <translation>Mindste højde for dumpning</translation>
+    </message>
+    <message>
+        <source>Set Alpha Channel</source>
+        <comment>settings_dump_set_alpha_channel</comment>
+        <translation>Angiv alfakanal</translation>
+    </message>
+    <message>
+        <source>Dumps textures with every pixel opaque, ignoring semi-transparency.</source>
+        <comment>settings_summary_dump_texture_set_alpha_channel</comment>
+        <translation>Dumper teksturer med alle pixels helt uigennemsigtige, så delvis gennemsigtighed ignoreres.</translation>
+    </message>
+    <message>
+        <source>Dumps backgrounds with every pixel opaque, ignoring semi-transparency.</source>
+        <comment>settings_summary_dump_vram_write_set_alpha_channel</comment>
+        <translation>Dumper baggrunde med alle pixels helt uigennemsigtige, så delvis gennemsigtighed ignoreres.</translation>
+    </message>
+    <message>
+        <source>Background Dumping Options</source>
+        <comment>settings_category_background_dumping_options</comment>
+        <translation>Indstillinger for baggrundsdumpning</translation>
+    </message>
+    <message>
+        <source>Determines the minimum size of a VRAM write that will be dumped, in background dumping mode. Uploads smaller than this size will be ignored.</source>
+        <comment>settings_summary_dump_vram_write_width_threshold</comment>
+        <translation>Bestemmer den mindste størrelse på en VRAM-skrivning, der dumpes i tilstanden for baggrundsdumpning. Mindre overførsler ignoreres.</translation>
     </message>
     <message>
         <source>Screenshots</source>
@@ -7739,6 +7939,166 @@ Vil du importere et nu?</translation>
         <source>Always copies through the shadow texture. Will reduce performance.</source>
         <comment>settings_summary_disable_texture_copy_to_self</comment>
         <translation>Kopierer altid via skyggeteksturen. Reducerer ydelsen.</translation>
+    </message>
+    <message>
+        <source>Disable Compute Shaders</source>
+        <comment>settings_disable_compute_shaders</comment>
+        <translation>Deaktivér compute-shadere</translation>
+    </message>
+    <message>
+        <source>Prevents the use of compute shaders. Useful for testing broken graphics drivers.</source>
+        <comment>settings_summary_disable_compute_shaders</comment>
+        <translation>Forhindrer brug af compute-shadere. Nyttigt ved test af grafikdrivere med fejl.</translation>
+    </message>
+    <message>
+        <source>Disable Compressed Textures</source>
+        <comment>settings_disable_compressed_textures</comment>
+        <translation>Deaktivér komprimerede teksturer</translation>
+    </message>
+    <message>
+        <source>Prevents the use of compressed textures. Useful for testing broken graphics drivers.</source>
+        <comment>settings_summary_disable_compressed_textures</comment>
+        <translation>Forhindrer brug af komprimerede teksturer. Nyttigt ved test af grafikdrivere med fejl.</translation>
+    </message>
+    <message>
+        <source>Disable Memory Import</source>
+        <comment>settings_disable_memory_import</comment>
+        <translation>Deaktivér hukommelsesimport</translation>
+    </message>
+    <message>
+        <source>Prevents the use of host memory importing. Useful for testing broken graphics drivers.</source>
+        <comment>settings_summary_disable_memory_import</comment>
+        <translation>Forhindrer import af hukommelse fra værtsenheden. Nyttigt ved test af grafikdrivere med fejl.</translation>
+    </message>
+    <message>
+        <source>Disable Rasterizer Order Views</source>
+        <comment>settings_disable_raster_order_views</comment>
+        <translation>Deaktivér rasterizer order views</translation>
+    </message>
+    <message>
+        <source>Prevents the use of rasterizer order views. Useful for testing broken graphics drivers.</source>
+        <comment>settings_summary_disable_raster_order_views</comment>
+        <translation>Forhindrer brug af rasterizer order views. Nyttigt ved test af grafikdrivere med fejl.</translation>
+    </message>
+    <message>
+        <source>Wireframe Rendering</source>
+        <comment>settings_wireframe_mode</comment>
+        <translation>Trådgitterrendering</translation>
+    </message>
+    <message>
+        <source>Overlays or replaces normal triangle drawing with a wireframe/line view.</source>
+        <comment>settings_summary_wireframe_mode</comment>
+        <translation>Lægger en trådgittervisning oven på den normale visning af trekanter eller erstatter den helt.</translation>
+    </message>
+    <message>
+        <source>Disable Textures</source>
+        <comment>settings_disable_textures</comment>
+        <translation>Deaktivér teksturer</translation>
+    </message>
+    <message>
+        <source>Disables texture emulation in the GPU, forcing all primitives to only show vertex colours.</source>
+        <comment>settings_summary_disable_textures</comment>
+        <translation>Deaktiverer teksturemulering i GPU'en, så alle primitiver kun viser hjørnefarver.</translation>
+    </message>
+    <message>
+        <source>Disable Vertex Lighting</source>
+        <comment>settings_disable_vertex_lighting</comment>
+        <translation>Deaktivér hjørnebelysning</translation>
+    </message>
+    <message>
+        <source>Disables vertex lighting in the GPU, forcing all primitives to only show raw texture colours.</source>
+        <comment>settings_summary_disable_vertex_lighting</comment>
+        <translation>Deaktiverer hjørnebelysning i GPU'en, så alle primitiver kun viser rå teksturfarver.</translation>
+    </message>
+    <message>
+        <source>Enable Recompiler Memory Exceptions</source>
+        <comment>settings_recompiler_memory_exceptions</comment>
+        <translation>Aktivér hukommelsesundtagelser i rekompileren</translation>
+    </message>
+    <message>
+        <source>Enables alignment and bus exceptions. Not needed for any known games.</source>
+        <comment>settings_summary_recompiler_memory_exceptions</comment>
+        <translation>Aktiverer adressejusterings- og busundtagelser. Ikke nødvendigt for nogen kendte spil.</translation>
+    </message>
+    <message>
+        <source>Depth Test Transparent Polygons</source>
+        <comment>settings_pgxp_transparent_depth_test</comment>
+        <translation>Dybdetest af gennemsigtige polygoner</translation>
+    </message>
+    <message>
+        <source>Enables depth testing for semi-transparent polygons. Usually these include shadows, and tend to clip through the ground when depth testing is enabled.</source>
+        <comment>settings_summary_pgxp_transparent_depth_test</comment>
+        <translation>Aktiverer dybdetest af halvgennemsigtige polygoner. Det gælder typisk skygger, som kan blive klippet, hvor de skærer gennem underlaget, når dybdetest er slået til.</translation>
+    </message>
+    <message>
+        <source>Geometry Tolerance</source>
+        <comment>settings_pgxp_tolerance</comment>
+        <translation>Geometritolerance</translation>
+    </message>
+    <message>
+        <source>Sets a threshold for discarding precise values when exceeded. May help with glitches in some games.</source>
+        <comment>settings_summary_pgxp_tolerance</comment>
+        <translation>Angiver en tærskel for, hvornår præcise værdier kasseres. Det kan afhjælpe grafikfejl i visse spil.</translation>
+    </message>
+    <message>
+        <source>Runahead for Analog Input</source>
+        <comment>settings_runahead_for_analog_input</comment>
+        <translation>Runahead ved analogt input</translation>
+    </message>
+    <message>
+        <source>Activates runahead when analog input changes, which significantly increases system requirements.</source>
+        <comment>settings_summary_runahead_for_analog_input</comment>
+        <translation>Aktiverer runahead, når analogt input ændres, hvilket øger systemkravene betydeligt.</translation>
+    </message>
+    <message>
+        <source>Load Devices From Save States</source>
+        <comment>settings_load_devices_from_save_states</comment>
+        <translation>Indlæs enheder fra gemte tilstande</translation>
+    </message>
+    <message>
+        <source>When enabled, memory cards and controllers will be overwritten when save states are loaded.</source>
+        <comment>settings_summary_load_devices_from_save_states</comment>
+        <translation>Når indstillingen er aktiveret, overskrives hukommelseskort og controllere, når gemte tilstande indlæses.</translation>
+    </message>
+    <message>
+        <source>Disable Speedup on MDEC</source>
+        <comment>settings_disable_speedup_on_mdec</comment>
+        <translation>Deaktivér hastighedsforøgelse ved MDEC</translation>
+    </message>
+    <message>
+        <source>Tries to detect FMVs and disable read speedup during games that don&apos;t use XA streaming audio.</source>
+        <comment>settings_summary_disable_speedup_on_mdec</comment>
+        <translation>Forsøger at registrere videosekvenser (FMV) og deaktivere hurtigere læsning i spil, der ikke streamer XA-lyd.</translation>
+    </message>
+    <message>
+        <source>Allow Booting Without SBI File</source>
+        <comment>settings_allow_booting_without_sbi_file</comment>
+        <translation>Tillad opstart uden SBI-fil</translation>
+    </message>
+    <message>
+        <source>Allows booting to continue even without a required SBI file. These games will not run correctly.</source>
+        <comment>settings_summary_allow_booting_without_sbi_file</comment>
+        <translation>Tillader opstart, selv om en påkrævet SBI-fil mangler. Disse spil vil ikke fungere korrekt.</translation>
+    </message>
+    <message>
+        <source>Show GPU Usage</source>
+        <comment>settings_show_gpu</comment>
+        <translation>Vis GPU-forbrug</translation>
+    </message>
+    <message>
+        <source>Shows the host&apos;s GPU usage in the top-right corner of the display.</source>
+        <comment>settings_summary_show_gpu</comment>
+        <translation>Viser værtsenhedens GPU-forbrug i skærmens øverste højre hjørne.</translation>
+    </message>
+    <message>
+        <source>Log File Timestamps</source>
+        <comment>settings_log_file_timestamps</comment>
+        <translation>Tidsstempler i logfil</translation>
+    </message>
+    <message>
+        <source>Includes the elapsed time since the application start in file logs.</source>
+        <comment>settings_summary_log_file_timestamps</comment>
+        <translation>Medtager tiden siden programstart i logfilerne.</translation>
     </message>
     <message>
         <source>Uses perspective-correct interpolation for colors, which can improve visuals in some games.</source>
@@ -9761,14 +10121,6 @@ Denne advarsel vises kun én gang.</translation>
         <source>Controller {} is locked to digital mode by the game.</source>
         <translation>Controller {} er låst til digital tilstand af spillet.</translation>
     </message>
-    <message>
-        <source>Controller {} switched to JogCon mode.</source>
-        <translation>Controller {} skiftet til JogCon-tilstand.</translation>
-    </message>
-    <message>
-        <source>Controller {} switched to Digital mode.</source>
-        <translation>Controller {} skiftet til digital tilstand.</translation>
-    </message>
 </context>
 <context>
     <name>ControllerBindingWidget</name>
@@ -9839,6 +10191,12 @@ Denne advarsel vises kun én gang.</translation>
     <message>
         <source>Controller %1 %2</source>
         <translation>Controller %1 %2</translation>
+    </message>
+    <message>
+        <source>No controller is connected to Controller Port %1.
+Select a controller type above to connect one.</source>
+        <translation>Der er ingen controller tilsluttet controllerport %1.
+Vælg en controllertype ovenfor for at tilslutte en.</translation>
     </message>
 </context>
 <context>
@@ -9989,6 +10347,10 @@ Denne advarsel vises kun én gang.</translation>
     <message>
         <source>Select</source>
         <translation>Select</translation>
+    </message>
+    <message>
+        <source>Mode LED</source>
+        <translation>Tilstands-LED</translation>
     </message>
     <message>
         <source>Face Buttons</source>
@@ -10499,6 +10861,10 @@ Denne advarsel vises kun én gang.</translation>
     <message>
         <source>R</source>
         <translation>R</translation>
+    </message>
+    <message>
+        <source>Mode LED</source>
+        <translation>Tilstands-LED</translation>
     </message>
     <message>
         <source>Face Buttons</source>
@@ -15160,6 +15526,26 @@ Kontrollér dit brugernavn og din adgangskode, og prøv igen.</translation>
         <translation>Bevar projektionspræcision</translation>
     </message>
     <message>
+        <source>Copy</source>
+        <translation>Kopiér</translation>
+    </message>
+    <message>
+        <source>Copy media capture settings</source>
+        <translation>Kopiér indstillinger for medieoptagelse</translation>
+    </message>
+    <message>
+        <source>Copy post-processing settings</source>
+        <translation>Kopiér indstillinger for efterbehandling</translation>
+    </message>
+    <message>
+        <source>Mute On Focus Loss</source>
+        <translation>Slå lyden fra ved fokustab</translation>
+    </message>
+    <message>
+        <source>Mutes the audio when you minimize the window or switch to another application, and unmutes when you switch back.</source>
+        <translation>Slår lyden fra, når du minimerer vinduet eller skifter til et andet program, og slår den til igen, når du vender tilbage.</translation>
+    </message>
+    <message>
         <source>Press To Toggle</source>
         <translation>Tryk for at slå til/fra</translation>
     </message>
@@ -15224,6 +15610,10 @@ Kontrollér dit brugernavn og din adgangskode, og prøv igen.</translation>
         <translation>Hurtig hukommelsesadgang i rekompileren</translation>
     </message>
     <message>
+        <source>Reduce Idle Frame Rate</source>
+        <translation>Sænk billedfrekvensen ved inaktivitet</translation>
+    </message>
+    <message>
         <source>Reduce Input Latency</source>
         <translation>Reducer inputforsinkelse</translation>
     </message>
@@ -15242,6 +15632,10 @@ Kontrollér dit brugernavn og din adgangskode, og prøv igen.</translation>
     <message>
         <source>Reduces polygon Z-fighting through depth testing. Low compatibility with games.</source>
         <translation>Reducerer Z-kamp mellem polygoner gennem dybdetest. Lav spilkompatibilitet.</translation>
+    </message>
+    <message>
+        <source>Reduces the frame rate of the interface when you switch to another application, to save power.</source>
+        <translation>Sænker brugerfladens billedfrekvens for at spare strøm, når du skifter til et andet program.</translation>
     </message>
     <message>
         <source>Reduces the size of save states by compressing the data before saving.</source>
@@ -20141,6 +20535,14 @@ Skift-klik for at angive flere tilknytninger.</translation>
         <translation>Start i Big Picture-tilstand</translation>
     </message>
     <message>
+        <source>Mute On Focus Loss</source>
+        <translation>Slå lyden fra ved fokustab</translation>
+    </message>
+    <message>
+        <source>Reduce Big Picture Idle Frame Rate</source>
+        <translation>Sænk billedfrekvensen i Big Picture ved inaktivitet</translation>
+    </message>
+    <message>
         <source>Enable Discord Presence</source>
         <translation>Aktiver Discord-status</translation>
     </message>
@@ -20267,6 +20669,14 @@ Skift-klik for at angive flere tilknytninger.</translation>
     <message>
         <source>Pauses the emulator when you minimize the window or switch to another application, and unpauses when you switch back.</source>
         <translation>Sætter emulatoren på pause, når du minimerer vinduet eller skifter til et andet program, og genoptager, når du skifter tilbage.</translation>
+    </message>
+    <message>
+        <source>Mutes the audio when you minimize the window or switch to another application, and unmutes when you switch back.</source>
+        <translation>Slår lyden fra, når du minimerer vinduet eller skifter til et andet program, og slår den til igen, når du vender tilbage.</translation>
+    </message>
+    <message>
+        <source>Reduces the frame rate of the Big Picture UI and pause menus when you switch to another application, to save power.</source>
+        <translation>Sænker billedfrekvensen i Big Picture-brugerfladen og pausemenuerne for at spare strøm, når du skifter til et andet program.</translation>
     </message>
     <message>
         <source>Pauses the emulator when a controller with bindings is disconnected.</source>
@@ -20583,6 +20993,10 @@ Skift-klik for at angive flere tilknytninger.</translation>
     <message>
         <source>Number of frames that the trigger is held for an off-screen shot.</source>
         <translation>Antal billeder, hvor aftrækkeren holdes inde ved et skud uden for skærmen.</translation>
+    </message>
+    <message>
+        <source>Off-Screen Release Frames</source>
+        <translation>Antal billeder efter aftrækkerslip ved skud uden for skærmen</translation>
     </message>
     <message>
         <source>Number of frames that the Justifier is pointed out-of-bounds after the trigger is released, for an off-screen shot.</source>
@@ -22805,6 +23219,10 @@ Fejl: {1}</translation>
         <translation>Uden fortegn</translation>
     </message>
     <message>
+        <source>Also controls how values are displayed in the results table.</source>
+        <translation>Styrer også, hvordan værdierne vises i resultattabellen.</translation>
+    </message>
+    <message>
         <source>Decimal</source>
         <translation>Decimal</translation>
     </message>
@@ -22833,8 +23251,8 @@ Fejl: {1}</translation>
         <translation>Operator:</translation>
     </message>
     <message>
-        <source>Any Value (&apos;New Search&apos; or &apos;Reset Result Value&apos;)</source>
-        <translation>Vilkårlig værdi (&apos;Ny søgning&apos; eller &apos;Nulstil resultatværdi&apos;)</translation>
+        <source>Any Value (New Search)</source>
+        <translation>Vilkårlig værdi (ny søgning)</translation>
     </message>
     <message>
         <source>Less Than Previous Result</source>
@@ -22921,6 +23339,10 @@ Fejl: {1}</translation>
         <translation>BIOS</translation>
     </message>
     <message>
+        <source>Custom</source>
+        <translation>Brugerdefineret</translation>
+    </message>
+    <message>
         <source>Result Count:</source>
         <translation>Antal resultater:</translation>
     </message>
@@ -22941,12 +23363,24 @@ Fejl: {1}</translation>
         <translation>Ryd resultater</translation>
     </message>
     <message>
-        <source>Add Selected Results To Watch List</source>
-        <translation>Tilføj valgte resultater til overvågningsliste</translation>
+        <source>Watch Selected</source>
+        <translation>Overvåg valgte</translation>
     </message>
     <message>
-        <source>Simple Cheat Code or Description</source>
-        <translation>Enkel snydekode eller beskrivelse</translation>
+        <source>Description</source>
+        <translation>Beskrivelse</translation>
+    </message>
+    <message>
+        <source>Add Address</source>
+        <translation>Tilføj adresse</translation>
+    </message>
+    <message>
+        <source>Toggle Freeze</source>
+        <translation>Slå fastlåsning til eller fra</translation>
+    </message>
+    <message>
+        <source>Remove Selected</source>
+        <translation>Fjern valgte</translation>
     </message>
     <message>
         <source>Type</source>
@@ -22963,18 +23397,6 @@ Fejl: {1}</translation>
     <message>
         <source>Save Watch</source>
         <translation>Gem overvågning</translation>
-    </message>
-    <message>
-        <source>Add Manual Address</source>
-        <translation>Tilføj adresse manuelt</translation>
-    </message>
-    <message>
-        <source>Freeze Selected Entries</source>
-        <translation>Fastlås valgte poster</translation>
-    </message>
-    <message>
-        <source>Remove Selected Entries</source>
-        <translation>Fjern valgte poster</translation>
     </message>
     <message>
         <source>Byte</source>
@@ -23001,8 +23423,52 @@ Fejl: {1}</translation>
         <translation>Ord med fortegn</translation>
     </message>
     <message>
-        <source>Address of RAM for HxD Usage: 0x%1</source>
-        <translation>RAM-adresse til brug i HxD: 0x%1</translation>
+        <source>%1 (initial value %2)</source>
+        <translation>%1 (startværdi %2)</translation>
+    </message>
+    <message>
+        <source>Host RAM Address: 0x%1</source>
+        <translation>RAM-adresse på værtsenheden: 0x%1</translation>
+    </message>
+    <message>
+        <source>Open in Memory Editor</source>
+        <translation>Åbn i hukommelseseditor</translation>
+    </message>
+    <message>
+        <source>Copy Address</source>
+        <translation>Kopiér adresse</translation>
+    </message>
+    <message>
+        <source>Copy Code</source>
+        <translation>Kopiér kode</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Fjern</translation>
+    </message>
+    <message>
+        <source>No matches found. Adjust the search parameters and click New Search.</source>
+        <translation>Ingen resultater matcher søgningen. Justér søgeparametrene, og klik på Ny søgning.</translation>
+    </message>
+    <message>
+        <source>No results. Choose search parameters and click New Search.</source>
+        <translation>Ingen resultater. Vælg søgeparametre, og klik på Ny søgning.</translation>
+    </message>
+    <message>
+        <source>Select results above and click Watch Selected, or add an address manually.</source>
+        <translation>Vælg resultater ovenfor, og klik på Overvåg valgte, eller tilføj en adresse manuelt.</translation>
+    </message>
+    <message>
+        <source>Double-click to change the value.</source>
+        <translation>Dobbeltklik for at ændre værdien.</translation>
+    </message>
+    <message>
+        <source>%1 (showing first %2)</source>
+        <translation>%1 (viser de første %2)</translation>
+    </message>
+    <message>
+        <source>Double-click to edit the description.</source>
+        <translation>Dobbeltklik for at redigere beskrivelsen.</translation>
     </message>
     <message>
         <source>Enter manual address:</source>
@@ -23015,10 +23481,6 @@ Fejl: {1}</translation>
     <message>
         <source>Failed to open memory editor at specified address.</source>
         <translation>Kunne ikke åbne hukommelseseditoren på den angivne adresse.</translation>
-    </message>
-    <message>
-        <source>%1 (only showing first %2)</source>
-        <translation>%1 (viser kun de første %2)</translation>
     </message>
 </context>
 <context>
@@ -25889,6 +26351,14 @@ Alle aktuelle indstillingsværdier overskrives.
 Vil du fortsætte?</translation>
     </message>
     <message>
+        <source>Copy post-processing settings</source>
+        <translation>Kopiér indstillinger for efterbehandling</translation>
+    </message>
+    <message>
+        <source>Copy media capture settings</source>
+        <translation>Kopiér indstillinger for medieoptagelse</translation>
+    </message>
+    <message>
         <source>Per-game configuration copied from global settings.</source>
         <translation>Spilspecifikke indstillinger kopieret fra globale indstillinger.</translation>
     </message>
@@ -26936,6 +27406,10 @@ Dette kan skyldes, at din GPU ikke understøtter den valgte renderer ({1}), elle
         <translation>Tilstand for teksturdumpning</translation>
     </message>
     <message>
+        <source>Reduces palettes to the colors that are used, reducing duplication and improving replacement reliability for 8-bit textures in some games, such as Metal Gear Solid.</source>
+        <translation>Begrænser paletterne til de farver, der bruges. Det giver færre dubletter og gør erstatning af 8-bit-teksturer mere pålidelig i visse spil, f.eks. Metal Gear Solid.</translation>
+    </message>
+    <message>
         <source>Reduce Palette Range</source>
         <translation>Reducer paletteområde</translation>
     </message>
@@ -26944,8 +27418,16 @@ Dette kan skyldes, at din GPU ikke understøtter den valgte renderer ({1}), elle
         <translation>Dump tekstursider</translation>
     </message>
     <message>
+        <source>Dumps direct (16-bit) textures, which are mostly used for FMVs and post-processing. Leaving this off reduces garbage dumps, but some games require it.</source>
+        <translation>Dumper teksturer med direkte farver (16 bit), der hovedsageligt bruges til videosekvenser (FMV) og efterbehandling. Når indstillingen er slået fra, dannes der færre overflødige dumps. Visse spil kræver dog indstillingen.</translation>
+    </message>
+    <message>
         <source>Dump C16 Textures</source>
         <translation>Dump C16-teksturer</translation>
+    </message>
+    <message>
+        <source>Dumps and replaces whole 256x256 texture pages instead of the regions that are drawn. Only applies in page mode.</source>
+        <translation>Dumper og erstatter hele tekstursider på 256x256 i stedet for kun de områder, der tegnes. Gælder kun i sidetilstand.</translation>
     </message>
     <message>
         <source>Dump Full Texture Pages</source>
@@ -26960,6 +27442,10 @@ Dette kan skyldes, at din GPU ikke understøtter den valgte renderer ({1}), elle
         <translation>Indstillinger for skrivesporing</translation>
     </message>
     <message>
+        <source>Merges VRAM writes up to this size with the previous write to the left or above. Needed for games that upload textures one line at a time.</source>
+        <translation>Fletter VRAM-skrivninger op til denne størrelse med den foregående skrivning til venstre eller ovenfor. Nødvendigt for spil, der overfører teksturer én linje ad gangen.</translation>
+    </message>
+    <message>
         <source>Maximum Write Coalesce Size:</source>
         <translation>Maksimal størrelse på sammenlagte skrivninger:</translation>
     </message>
@@ -26972,12 +27458,24 @@ Dette kan skyldes, at din GPU ikke understøtter den valgte renderer ({1}), elle
         <translation>x</translation>
     </message>
     <message>
+        <source>Determines how many times a VRAM write can be partially overwritten before it is no longer tracked. Needed for some games, such as Gran Turismo.</source>
+        <translation>Bestemmer, hvor mange gange en VRAM-skrivning må overskrives delvist, før den ikke længere spores. Nødvendigt for visse spil, f.eks. Gran Turismo.</translation>
+    </message>
+    <message>
         <source>Maximum Write Splits:</source>
         <translation>Maksimalt antal skriveopdelinger:</translation>
     </message>
     <message>
+        <source>Treats VRAM copies into a tracked write as new writes. Needed for games that build animated textures from copies, such as Final Fantasy VIII, but causes duplicate dumps.</source>
+        <translation>Behandler kopieringer i VRAM til et sporet skriveområde som nye skrivninger. Nødvendigt for spil, der danner animerede teksturer ved hjælp af kopier, f.eks. Final Fantasy VIII, men giver dubletter i dumpet.</translation>
+    </message>
+    <message>
         <source>Convert Copies To Writes</source>
         <translation>Konverter kopier til skrivninger</translation>
+    </message>
+    <message>
+        <source>Uses bilinear filtering to resize replacements when textures in the same page have different scales, or do not cover the whole page.</source>
+        <translation>Bruger bilineær filtrering til at ændre størrelsen på erstatningsteksturer, når teksturer på samme side er skaleret forskelligt eller ikke dækker hele siden.</translation>
     </message>
     <message>
         <source>Bilinear Replacement Scaling</source>
@@ -26992,6 +27490,10 @@ Dette kan skyldes, at din GPU ikke understøtter den valgte renderer ({1}), elle
         <translation>Størrelsesgrænse for dump:</translation>
     </message>
     <message>
+        <source>Dumps textures with every pixel opaque, ignoring semi-transparency.</source>
+        <translation>Dumper teksturer med alle pixels helt uigennemsigtige, så delvis gennemsigtighed ignoreres.</translation>
+    </message>
+    <message>
         <source>Set Alpha Channel</source>
         <translation>Angiv alfakanal</translation>
     </message>
@@ -27002,6 +27504,10 @@ Dette kan skyldes, at din GPU ikke understøtter den valgte renderer ({1}), elle
     <message>
         <source>Background Dumping Options</source>
         <translation>Indstillinger for baggrundsdumpning</translation>
+    </message>
+    <message>
+        <source>Dumps backgrounds with every pixel opaque, ignoring semi-transparency.</source>
+        <translation>Dumper baggrunde med alle pixels helt uigennemsigtige, så delvis gennemsigtighed ignoreres.</translation>
     </message>
     <message>
         <source>Determines the minimum size of a VRAM write that will be dumped, in background dumping mode. Uploads smaller than this size will be ignored.</source>

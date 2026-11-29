@@ -3626,6 +3626,11 @@ Cari Bağlama: %s</translation>
         <translation>Geri</translation>
     </message>
     <message>
+        <source>Reset</source>
+        <comment>dialog_reset</comment>
+        <translation>Sıfırla</translation>
+    </message>
+    <message>
         <source>Controller Settings</source>
         <comment>action_input_settings</comment>
         <translation>Yönəldən Quruluşları</translation>
@@ -6613,6 +6618,11 @@ Bin formatında olan çoxcığırlı oyunları başlatmaq üçün cığır cədv
         <translation>Oyun CD-ROM-u dayandırdıqda avtomatik olaraq oyunun növbəti diskinə keçir. Bütün oyunlarda işləmir.</translation>
     </message>
     <message>
+        <source>Frame Rate</source>
+        <comment>settings_frame_rate</comment>
+        <translation>Kadr tezliyi</translation>
+    </message>
+    <message>
         <source>Downsampling Display Scale</source>
         <comment>settings_downsample_scale</comment>
         <translation>Ekran Ölçəyinin Aşağı-Örnəklənişi</translation>
@@ -6623,6 +6633,201 @@ Bin formatında olan çoxcığırlı oyunları başlatmaq üçün cığır cədv
         <translation>Son görüntü üçün uyğulanacaq çözünürlük ölçəyini seçir. 1x, doğma konsol çözünürlüyünə aşağı örnəkləyəcək.</translation>
     </message>
     <message>
+        <source>Enable Texture Dumping</source>
+        <comment>settings_enable_texture_dumping</comment>
+        <translation>Teksturaları fayla çıxarmağı aktiv et</translation>
+    </message>
+    <message>
+        <source>Enables dumping of textures to image files, which can be replaced. Not compatible with all games. Dumping can use a large amount of storage space.</source>
+        <comment>settings_summary_enable_texture_dumping</comment>
+        <translation>Teksturaları əvəz edilə bilən şəkil faylları kimi çıxarmağa imkan verir. Bəzi oyunlarla uyğun gəlmir. Fayla çıxarılan teksturalar yaddaşda çox yer tuta bilər.</translation>
+    </message>
+    <message>
+        <source>Always Track Uploads</source>
+        <comment>settings_always_track_uploads</comment>
+        <translation>Yükləmələri həmişə izlə</translation>
+    </message>
+    <message>
+        <source>Forces texture upload tracking to be enabled regardless of whether it is needed.</source>
+        <comment>settings_summary_always_track_uploads</comment>
+        <translation>Ehtiyac olub-olmamasından asılı olmayaraq, teksturaların yüklənməsini izləməyi məcburi aktiv edir.</translation>
+    </message>
+    <message>
+        <source>Dump Replaced Textures</source>
+        <comment>settings_dump_replaced_textures</comment>
+        <translation>Əvəz edilmiş teksturaları fayla çıxar</translation>
+    </message>
+    <message>
+        <source>Dumps textures that have replacements already loaded.</source>
+        <comment>settings_summary_dump_replaced_textures</comment>
+        <translation>Əvəzediciləri artıq yüklənmiş teksturaları fayla çıxarır.</translation>
+    </message>
+    <message>
+        <source>Enable VRAM Write Dumping</source>
+        <comment>settings_enable_vram_write_dumping</comment>
+        <translation>VRAM-a yazılan məlumatı fayla çıxarmağı aktiv et</translation>
+    </message>
+    <message>
+        <source>Writes backgrounds that can be replaced to the dump directory. Dumping can use a large amount of storage space.</source>
+        <comment>settings_summary_enable_vram_write_dumping</comment>
+        <translation>Əvəz edilə bilən fonları çıxarış qovluğuna yazır. Fayla çıxarılan fonlar yaddaşda çox yer tuta bilər.</translation>
+    </message>
+    <message>
+        <source>Texture Replacement Settings</source>
+        <comment>settings_texture_replacement_settings</comment>
+        <translation>Tekstura əvəzetmə parametrləri</translation>
+    </message>
+    <message>
+        <source>These settings fine-tune the behavior of the texture replacement system.</source>
+        <comment>settings_summary_texture_replacement_settings</comment>
+        <translation>Bu parametrlər tekstura əvəzetmə sisteminin işini dəqiq tənzimləməyə imkan verir.</translation>
+    </message>
+    <message>
+        <source>This will restore all texture replacement settings in this dialog to their defaults. Do you want to continue?</source>
+        <comment>settings_texture_replacement_restore_defaults_message</comment>
+        <translation>Bu dialoqdakı bütün tekstura əvəzetmə parametrləri ilkin dəyərlərinə qaytarılacaq. Davam etmək istəyirsiniz?</translation>
+    </message>
+    <message>
+        <source>Texture Dumping Mode</source>
+        <comment>settings_category_texture_dumping_mode</comment>
+        <translation>Teksturaları fayla çıxarma rejimi</translation>
+    </message>
+    <message>
+        <source>Dump Texture Pages</source>
+        <comment>settings_dump_texture_pages</comment>
+        <translation>Tekstura səhifələrini fayla çıxar</translation>
+    </message>
+    <message>
+        <source>The texture dumping system can either operate in page mode, or write-tracking mode. Replacements can be loaded from either dump method.</source>
+        <comment>settings_summary_dump_texture_pages</comment>
+        <translation>Teksturaları fayla çıxarma sistemi səhifə rejimində və ya yazıları izləmə rejimində işləyə bilər. Hər iki üsulla çıxarılan teksturaların əvəzedicilərini yükləmək mümkündür.</translation>
+    </message>
+    <message>
+        <source>Dump Full Texture Pages</source>
+        <comment>settings_dump_full_texture_pages</comment>
+        <translation>Tekstura səhifələrini bütöv fayla çıxar</translation>
+    </message>
+    <message>
+        <source>Dumps and replaces whole 256x256 texture pages instead of the regions that are drawn. Only applies in page mode.</source>
+        <comment>settings_summary_dump_full_texture_pages</comment>
+        <translation>Çəkilən sahələr əvəzinə bütöv 256x256 ölçülü tekstura səhifələrini fayla çıxarır və əvəz edir. Yalnız səhifə rejimində işləyir.</translation>
+    </message>
+    <message>
+        <source>Dump C16 Textures</source>
+        <comment>settings_dump_c16_textures</comment>
+        <translation>C16 teksturalarını fayla çıxar</translation>
+    </message>
+    <message>
+        <source>Dumps direct (16-bit) textures, which are mostly used for FMVs and post-processing. Leaving this off reduces garbage dumps, but some games require it.</source>
+        <comment>settings_summary_dump_c16_textures</comment>
+        <translation>Əsasən videolarda və sonrakı emalda istifadə olunan birbaşa rəngli (16 bitlik) teksturaları fayla çıxarır. Bu seçim söndürüldükdə lazımsız fayllar azalır, lakin bəzi oyunlarda bu seçim tələb olunur.</translation>
+    </message>
+    <message>
+        <source>Reduce Palette Range</source>
+        <comment>settings_reduce_palette_range</comment>
+        <translation>Palitra diapazonunu daralt</translation>
+    </message>
+    <message>
+        <source>Reduces palettes to the colors that are used, reducing duplication and improving replacement reliability for 8-bit textures in some games, such as Metal Gear Solid.</source>
+        <comment>settings_summary_reduce_palette_range</comment>
+        <translation>Palitraları yalnız istifadə olunan rənglərlə məhdudlaşdırır. Bu, təkrarlanmanı azaldır və Metal Gear Solid kimi bəzi oyunlarda 8 bitlik teksturaların daha etibarlı əvəz edilməsini təmin edir.</translation>
+    </message>
+    <message>
+        <source>Write Tracking Options</source>
+        <comment>settings_category_write_tracking_options</comment>
+        <translation>Yazıları izləmə seçimləri</translation>
+    </message>
+    <message>
+        <source>Maximum Write Coalesce Width</source>
+        <comment>settings_max_vram_write_coalesce_width</comment>
+        <translation>Birləşdirilən yazıların maksimum eni</translation>
+    </message>
+    <message>
+        <source>Maximum Write Coalesce Height</source>
+        <comment>settings_max_vram_write_coalesce_height</comment>
+        <translation>Birləşdirilən yazıların maksimum hündürlüyü</translation>
+    </message>
+    <message>
+        <source>Merges VRAM writes up to this size with the previous write to the left or above. Needed for games that upload textures one line at a time.</source>
+        <comment>settings_summary_max_vram_write_coalesce_size</comment>
+        <translation>Bu ölçünü aşmayan VRAM yazılarını soldakı və ya yuxarıdakı əvvəlki yazı ilə birləşdirir. Teksturaları sətir-sətir yükləyən oyunlar üçün lazımdır.</translation>
+    </message>
+    <message>
+        <source>Maximum Write Splits</source>
+        <comment>settings_max_vram_write_splits</comment>
+        <translation>Yazıların maksimum bölünmə sayı</translation>
+    </message>
+    <message>
+        <source>Determines how many times a VRAM write can be partially overwritten before it is no longer tracked. Needed for some games, such as Gran Turismo.</source>
+        <comment>settings_summary_max_vram_write_splits</comment>
+        <translation>VRAM yazısının izlənməsi dayandırılana qədər onun üzərinə neçə dəfə qismən yazıla biləcəyini müəyyən edir. Gran Turismo kimi bəzi oyunlar üçün lazımdır.</translation>
+    </message>
+    <message>
+        <source>Convert Copies To Writes</source>
+        <comment>settings_convert_copies_to_writes</comment>
+        <translation>Kopyalamaları yazıya çevir</translation>
+    </message>
+    <message>
+        <source>Treats VRAM copies into a tracked write as new writes. Needed for games that build animated textures from copies, such as Final Fantasy VIII, but causes duplicate dumps.</source>
+        <comment>settings_summary_convert_copies_to_writes</comment>
+        <translation>İzlənən VRAM yazısının sahəsinə kopyalanan məlumatı yeni yazı kimi qəbul edir. Final Fantasy VIII kimi kopyalamalar vasitəsilə animasiyalı teksturalar yaradan oyunlar üçün lazımdır, lakin təkrar çıxarış faylları yaradır.</translation>
+    </message>
+    <message>
+        <source>Bilinear Replacement Scaling</source>
+        <comment>settings_replacement_scale_linear_filter</comment>
+        <translation>Əvəzediciləri bilinear üsulla miqyasla</translation>
+    </message>
+    <message>
+        <source>Uses bilinear filtering to resize replacements when textures in the same page have different scales, or do not cover the whole page.</source>
+        <comment>settings_summary_replacement_scale_linear_filter</comment>
+        <translation>Eyni səhifədəki teksturalar müxtəlif miqyasda olduqda və ya bütün səhifəni örtmədikdə əvəzedicilərin ölçüsünü bilinear filtrləmə ilə dəyişir.</translation>
+    </message>
+    <message>
+        <source>Texture Dumping Options</source>
+        <comment>settings_category_texture_dumping_options</comment>
+        <translation>Teksturaları fayla çıxarma seçimləri</translation>
+    </message>
+    <message>
+        <source>Dump Size Threshold Width</source>
+        <comment>settings_dump_texture_width_threshold</comment>
+        <translation>Fayla çıxarmaq üçün minimum en</translation>
+    </message>
+    <message>
+        <source>Determines the minimum size of a texture that will be dumped. Textures with a size smaller than this value will be ignored.</source>
+        <comment>settings_summary_dump_texture_width_threshold</comment>
+        <translation>Fayla çıxarılacaq teksturanın minimum ölçüsünü müəyyən edir. Bu dəyərdən kiçik teksturalar nəzərə alınmır.</translation>
+    </message>
+    <message>
+        <source>Dump Size Threshold Height</source>
+        <comment>settings_dump_texture_height_threshold</comment>
+        <translation>Fayla çıxarmaq üçün minimum hündürlük</translation>
+    </message>
+    <message>
+        <source>Set Alpha Channel</source>
+        <comment>settings_dump_set_alpha_channel</comment>
+        <translation>Alfa kanalını təyin et</translation>
+    </message>
+    <message>
+        <source>Dumps textures with every pixel opaque, ignoring semi-transparency.</source>
+        <comment>settings_summary_dump_texture_set_alpha_channel</comment>
+        <translation>Yarımşəffaflığı nəzərə almır və teksturaları bütün pikselləri qeyri-şəffaf olacaq şəkildə fayla çıxarır.</translation>
+    </message>
+    <message>
+        <source>Dumps backgrounds with every pixel opaque, ignoring semi-transparency.</source>
+        <comment>settings_summary_dump_vram_write_set_alpha_channel</comment>
+        <translation>Yarımşəffaflığı nəzərə almır və fonları bütün pikselləri qeyri-şəffaf olacaq şəkildə fayla çıxarır.</translation>
+    </message>
+    <message>
+        <source>Background Dumping Options</source>
+        <comment>settings_category_background_dumping_options</comment>
+        <translation>Fonları fayla çıxarma seçimləri</translation>
+    </message>
+    <message>
+        <source>Determines the minimum size of a VRAM write that will be dumped, in background dumping mode. Uploads smaller than this size will be ignored.</source>
+        <comment>settings_summary_dump_vram_write_width_threshold</comment>
+        <translation>Fonları fayla çıxarma rejimində çıxarılacaq VRAM yazısının minimum ölçüsünü müəyyən edir. Bu ölçüdən kiçik yükləmələr nəzərə alınmır.</translation>
+    </message>
+    <message>
         <source>Reset SPU On Game Start</source>
         <comment>settings_reset_spu_on_game_start</comment>
         <translation>Oyun Başlayanda SPU-nu Sıfırla</translation>
@@ -6631,6 +6836,166 @@ Bin formatında olan çoxcığırlı oyunları başlatmaq üçün cığır cədv
         <source>Resets the SPU when the game starts, removing leftover BIOS reverb echoes in games that do not initialize it. Has no effect when fast booting.</source>
         <comment>settings_summary_reset_spu_on_game_start</comment>
         <translation>Oyun başlayanda SPU-nu sıfırlayaraq onu ilkinləşdirməyən oyunlarda BIOS-dan qalan əks-səda izlərini silir. Sürətli açılış zamanı təsiri yoxdur.</translation>
+    </message>
+    <message>
+        <source>Disable Compute Shaders</source>
+        <comment>settings_disable_compute_shaders</comment>
+        <translation>Hesablama şeyderlərini söndür</translation>
+    </message>
+    <message>
+        <source>Prevents the use of compute shaders. Useful for testing broken graphics drivers.</source>
+        <comment>settings_summary_disable_compute_shaders</comment>
+        <translation>Hesablama şeyderlərindən istifadəni əngəlləyir. Nasaz qrafik drayverlərini sınaqdan keçirmək üçün faydalıdır.</translation>
+    </message>
+    <message>
+        <source>Disable Compressed Textures</source>
+        <comment>settings_disable_compressed_textures</comment>
+        <translation>Sıxılmış teksturaları söndür</translation>
+    </message>
+    <message>
+        <source>Prevents the use of compressed textures. Useful for testing broken graphics drivers.</source>
+        <comment>settings_summary_disable_compressed_textures</comment>
+        <translation>Sıxılmış teksturalardan istifadəni əngəlləyir. Nasaz qrafik drayverlərini sınaqdan keçirmək üçün faydalıdır.</translation>
+    </message>
+    <message>
+        <source>Disable Memory Import</source>
+        <comment>settings_disable_memory_import</comment>
+        <translation>Yaddaş idxalını söndür</translation>
+    </message>
+    <message>
+        <source>Prevents the use of host memory importing. Useful for testing broken graphics drivers.</source>
+        <comment>settings_summary_disable_memory_import</comment>
+        <translation>Əsas sistemin yaddaşının idxalını əngəlləyir. Nasaz qrafik drayverlərini sınaqdan keçirmək üçün faydalıdır.</translation>
+    </message>
+    <message>
+        <source>Disable Rasterizer Order Views</source>
+        <comment>settings_disable_raster_order_views</comment>
+        <translation>Rasterləşdirmə sıralı görünüşlərini söndür</translation>
+    </message>
+    <message>
+        <source>Prevents the use of rasterizer order views. Useful for testing broken graphics drivers.</source>
+        <comment>settings_summary_disable_raster_order_views</comment>
+        <translation>Rasterləşdirmə sıralı görünüşlərindən istifadəni əngəlləyir. Nasaz qrafik drayverlərini sınaqdan keçirmək üçün faydalıdır.</translation>
+    </message>
+    <message>
+        <source>Wireframe Rendering</source>
+        <comment>settings_wireframe_mode</comment>
+        <translation>Məftil karkasla təsvir</translation>
+    </message>
+    <message>
+        <source>Overlays or replaces normal triangle drawing with a wireframe/line view.</source>
+        <comment>settings_summary_wireframe_mode</comment>
+        <translation>Adi üçbucaq təsvirinin üzərinə karkas xətləri çəkir və ya təsviri bu xətlərlə əvəz edir.</translation>
+    </message>
+    <message>
+        <source>Disable Textures</source>
+        <comment>settings_disable_textures</comment>
+        <translation>Teksturaları söndür</translation>
+    </message>
+    <message>
+        <source>Disables texture emulation in the GPU, forcing all primitives to only show vertex colours.</source>
+        <comment>settings_summary_disable_textures</comment>
+        <translation>GPU-da tekstura emulyasiyasını söndürür, buna görə bütün primitivlər yalnız təpə nöqtələrinin rəngləri ilə göstərilir.</translation>
+    </message>
+    <message>
+        <source>Disable Vertex Lighting</source>
+        <comment>settings_disable_vertex_lighting</comment>
+        <translation>Təpə nöqtələrinin işıqlandırmasını söndür</translation>
+    </message>
+    <message>
+        <source>Disables vertex lighting in the GPU, forcing all primitives to only show raw texture colours.</source>
+        <comment>settings_summary_disable_vertex_lighting</comment>
+        <translation>GPU-da təpə nöqtələrinin işıqlandırmasını söndürür, buna görə bütün primitivlər yalnız teksturaların ilkin rəngləri ilə göstərilir.</translation>
+    </message>
+    <message>
+        <source>Enable Recompiler Memory Exceptions</source>
+        <comment>settings_recompiler_memory_exceptions</comment>
+        <translation>Təkrar kompilyatorun yaddaş istisnalarını aktiv et</translation>
+    </message>
+    <message>
+        <source>Enables alignment and bus exceptions. Not needed for any known games.</source>
+        <comment>settings_summary_recompiler_memory_exceptions</comment>
+        <translation>Ünvan düzləndirilməsi və şin istisnalarını aktiv edir. Məlum oyunların heç biri üçün lazım deyil.</translation>
+    </message>
+    <message>
+        <source>Depth Test Transparent Polygons</source>
+        <comment>settings_pgxp_transparent_depth_test</comment>
+        <translation>Şəffaf poliqonların dərinliyini yoxla</translation>
+    </message>
+    <message>
+        <source>Enables depth testing for semi-transparent polygons. Usually these include shadows, and tend to clip through the ground when depth testing is enabled.</source>
+        <comment>settings_summary_pgxp_transparent_depth_test</comment>
+        <translation>Yarımşəffaf poliqonlar üçün dərinlik yoxlamasını aktiv edir. Kölgələr adətən bu qrupa daxildir və yoxlama aktiv olduqda yer səthini kəsib keçə bilər.</translation>
+    </message>
+    <message>
+        <source>Geometry Tolerance</source>
+        <comment>settings_pgxp_tolerance</comment>
+        <translation>Həndəsi sapma həddi</translation>
+    </message>
+    <message>
+        <source>Sets a threshold for discarding precise values when exceeded. May help with glitches in some games.</source>
+        <comment>settings_summary_pgxp_tolerance</comment>
+        <translation>Dəqiq dəyərlərin hansı hədd aşıldıqda atılacağını müəyyən edir. Bəzi oyunlarda görüntü qüsurlarını aradan qaldırmağa kömək edə bilər.</translation>
+    </message>
+    <message>
+        <source>Runahead for Analog Input</source>
+        <comment>settings_runahead_for_analog_input</comment>
+        <translation>Analoq giriş üçün önə atlayış</translation>
+    </message>
+    <message>
+        <source>Activates runahead when analog input changes, which significantly increases system requirements.</source>
+        <comment>settings_summary_runahead_for_analog_input</comment>
+        <translation>Analoq giriş dəyişdikdə önə atlayışı aktiv edir. Bu, sistem tələblərini xeyli artırır.</translation>
+    </message>
+    <message>
+        <source>Load Devices From Save States</source>
+        <comment>settings_load_devices_from_save_states</comment>
+        <translation>Qurğuları saxlanmış vəziyyətlərdən yüklə</translation>
+    </message>
+    <message>
+        <source>When enabled, memory cards and controllers will be overwritten when save states are loaded.</source>
+        <comment>settings_summary_load_devices_from_save_states</comment>
+        <translation>Bu seçim aktiv olduqda saxlanmış vəziyyət yüklənərkən yaddaş kartları və idarəetmə qurğularının vəziyyəti onun məlumatları ilə əvəz olunacaq.</translation>
+    </message>
+    <message>
+        <source>Disable Speedup on MDEC</source>
+        <comment>settings_disable_speedup_on_mdec</comment>
+        <translation>MDEC zamanı sürətləndirməni söndür</translation>
+    </message>
+    <message>
+        <source>Tries to detect FMVs and disable read speedup during games that don&apos;t use XA streaming audio.</source>
+        <comment>settings_summary_disable_speedup_on_mdec</comment>
+        <translation>XA səs axınından istifadə etməyən oyunlarda videoları aşkar edib oxumanın sürətləndirilməsini söndürməyə çalışır.</translation>
+    </message>
+    <message>
+        <source>Allow Booting Without SBI File</source>
+        <comment>settings_allow_booting_without_sbi_file</comment>
+        <translation>SBI faylı olmadan başlatmağa icazə ver</translation>
+    </message>
+    <message>
+        <source>Allows booting to continue even without a required SBI file. These games will not run correctly.</source>
+        <comment>settings_summary_allow_booting_without_sbi_file</comment>
+        <translation>Tələb olunan SBI faylı olmasa belə oyunun başladılmasına icazə verir. Bu oyunlar düzgün işləməyəcək.</translation>
+    </message>
+    <message>
+        <source>Show GPU Usage</source>
+        <comment>settings_show_gpu</comment>
+        <translation>GPU istifadəsini göstər</translation>
+    </message>
+    <message>
+        <source>Shows the host&apos;s GPU usage in the top-right corner of the display.</source>
+        <comment>settings_summary_show_gpu</comment>
+        <translation>Əsas sistemdə GPU-nun istifadə səviyyəsini ekranın yuxarı sağ küncündə göstərir.</translation>
+    </message>
+    <message>
+        <source>Log File Timestamps</source>
+        <comment>settings_log_file_timestamps</comment>
+        <translation>Jurnal faylında vaxt nişanları</translation>
+    </message>
+    <message>
+        <source>Includes the elapsed time since the application start in file logs.</source>
+        <comment>settings_summary_log_file_timestamps</comment>
+        <translation>Tətbiq işə düşəndən bəri keçən vaxtı jurnal faylına yazır.</translation>
     </message>
     <message>
         <source>Depth Clear Threshold</source>
@@ -7126,11 +7491,6 @@ Would you like to import one now?</source>
         <source>Determines which algorithm is used to convert interlaced frames to progressive for display on your system.</source>
         <comment>settings_summary_deinterlacing_mode</comment>
         <translation>Sisteminizdə göstərmək üçün interlyasiyalı kadrların proqressivə çevirilişində işlədilən alqoritmi bəlirləyir.</translation>
-    </message>
-    <message>
-        <source>Force Video Timing</source>
-        <comment>settings_force_video_timing</comment>
-        <translation>Video Zamanlamasını Məcbur Et</translation>
     </message>
     <message>
         <source>Utilizes the chosen frame rate regardless of the game&apos;s setting.</source>
@@ -9761,14 +10121,6 @@ Bu uyarım ancaq bir dəfə göstəriləcək.</translation>
         <source>Controller {} is locked to digital mode by the game.</source>
         <translation>Oyun yönəldən {} üçün rəqəmsal rejimi kilidləyib.</translation>
     </message>
-    <message>
-        <source>Controller {} switched to JogCon mode.</source>
-        <translation>Yönəldən {} JogCon durumuna keçirdilib.</translation>
-    </message>
-    <message>
-        <source>Controller {} switched to Digital mode.</source>
-        <translation>Yönəldən {} Sayılı duruma keçirdilib.</translation>
-    </message>
 </context>
 <context>
     <name>ControllerBindingWidget</name>
@@ -9827,6 +10179,12 @@ Bu uyarım ancaq bir dəfə göstəriləcək.</translation>
     <message>
         <source>Controller %1 %2</source>
         <translation>Yönəldən %1 %2</translation>
+    </message>
+    <message>
+        <source>No controller is connected to Controller Port %1.
+Select a controller type above to connect one.</source>
+        <translation>%1 nömrəli idarəetmə portuna pult qoşulmayıb.
+Pult qoşmaq üçün yuxarıdan onun növünü seçin.</translation>
     </message>
     <message>
         <source>Axes</source>
@@ -9989,6 +10347,10 @@ Bu uyarım ancaq bir dəfə göstəriləcək.</translation>
     <message>
         <source>Select</source>
         <translation>Select</translation>
+    </message>
+    <message>
+        <source>Mode LED</source>
+        <translation>Rejim göstəricisi (LED)</translation>
     </message>
     <message>
         <source>Face Buttons</source>
@@ -10499,6 +10861,10 @@ Bu uyarım ancaq bir dəfə göstəriləcək.</translation>
     <message>
         <source>R</source>
         <translation>R</translation>
+    </message>
+    <message>
+        <source>Mode LED</source>
+        <translation>Rejim göstəricisi (LED)</translation>
     </message>
     <message>
         <source>Face Buttons</source>
@@ -13230,6 +13596,10 @@ Bu eyləm qayıdışsızdır.</translation>
         <translation>Qlobal yönəldən görkəmlənişini bu oyuna köçürdür.</translation>
     </message>
     <message>
+        <source>Copy</source>
+        <translation>Kopyala</translation>
+    </message>
+    <message>
         <source>Copy Global Settings</source>
         <translation>Qlobal Quruluşları Köçür</translation>
     </message>
@@ -13244,6 +13614,14 @@ Bu eyləm qayıdışsızdır.</translation>
     <message>
         <source>Copy Title</source>
         <translation>Başlığı Köçür</translation>
+    </message>
+    <message>
+        <source>Copy media capture settings</source>
+        <translation>Media qeydi parametrlərini kopyala</translation>
+    </message>
+    <message>
+        <source>Copy post-processing settings</source>
+        <translation>Sonrakı emal parametrlərini kopyala</translation>
     </message>
     <message>
         <source>Could not find any CD/DVD-ROM devices. Please ensure you have a drive connected and sufficient permissions to access it.</source>
@@ -14346,6 +14724,14 @@ Yanlış: {}
     <message>
         <source>Mute CD Audio</source>
         <translation>CD Səsini Susdur</translation>
+    </message>
+    <message>
+        <source>Mute On Focus Loss</source>
+        <translation>Pəncərə fokusdan çıxanda səsi kəs</translation>
+    </message>
+    <message>
+        <source>Mutes the audio when you minimize the window or switch to another application, and unmutes when you switch back.</source>
+        <translation>Pəncərəni kiçiltdikdə və ya başqa tətbiqə keçdikdə səsi kəsir, geri qayıtdıqda isə səsi bərpa edir.</translation>
     </message>
     <message>
         <source>Navigate</source>
@@ -16146,6 +16532,14 @@ Durum qorunuşunu silib oyunu yenə də başlatmaq istəyirsiniz?</translation>
     <message>
         <source>Record</source>
         <translation>Yaz</translation>
+    </message>
+    <message>
+        <source>Reduce Idle Frame Rate</source>
+        <translation>Pəncərə fokusdan çıxanda kadr tezliyini azalt</translation>
+    </message>
+    <message>
+        <source>Reduces the frame rate of the interface when you switch to another application, to save power.</source>
+        <translation>Enerjiyə qənaət etmək üçün başqa tətbiqə keçdikdə interfeysin kadr tezliyini azaldır.</translation>
     </message>
     <message>
         <source>Refresh Achievement Progress</source>
@@ -20157,8 +20551,16 @@ Shift-click to set multiple bindings.</source>
         <translation>Bütün Ekranda Yönəldicini Gizlət</translation>
     </message>
     <message>
+        <source>Mute On Focus Loss</source>
+        <translation>Pəncərə fokusdan çıxanda səsi kəs</translation>
+    </message>
+    <message>
         <source>Start In Big Picture Mode</source>
         <translation>Böyük Ekran Rejimində Başlat</translation>
+    </message>
+    <message>
+        <source>Reduce Big Picture Idle Frame Rate</source>
+        <translation>Pəncərə fokusdan çıxanda Böyük Ekran rejiminin kadr tezliyini azalt</translation>
     </message>
     <message>
         <source>Appearance</source>
@@ -20291,6 +20693,14 @@ Shift-click to set multiple bindings.</source>
     <message>
         <source>Prevents inputs from being processed when another application is active.</source>
         <translation>Başqa uyğulama işlək ikən girilişlərin işləmini dayandırır.</translation>
+    </message>
+    <message>
+        <source>Mutes the audio when you minimize the window or switch to another application, and unmutes when you switch back.</source>
+        <translation>Pəncərəni kiçiltdikdə və ya başqa tətbiqə keçdikdə səsi kəsir, geri qayıtdıqda isə səsi bərpa edir.</translation>
+    </message>
+    <message>
+        <source>Reduces the frame rate of the Big Picture UI and pause menus when you switch to another application, to save power.</source>
+        <translation>Enerjiyə qənaət etmək üçün başqa tətbiqə keçdikdə Böyük Ekran rejiminin interfeysində və fasilə menyularında kadr tezliyini azaldır.</translation>
     </message>
     <message>
         <source>Starts the application in Big Picture Mode instead of the desktop interface.</source>
@@ -20583,6 +20993,10 @@ Shift-click to set multiple bindings.</source>
     <message>
         <source>Number of frames that the trigger is held for an off-screen shot.</source>
         <translation>Ekran-qırağı atış üçün tətiyin tutulacağı kadr sayı.</translation>
+    </message>
+    <message>
+        <source>Off-Screen Release Frames</source>
+        <translation>Tətik buraxıldıqdan sonra ekrandan kənarda qalma müddəti (kadr)</translation>
     </message>
     <message>
         <source>Number of frames that the Justifier is pointed out-of-bounds after the trigger is released, for an off-screen shot.</source>
@@ -22805,6 +23219,10 @@ Yanlış: {1}</translation>
         <translation>İşarəsiz</translation>
     </message>
     <message>
+        <source>Also controls how values are displayed in the results table.</source>
+        <translation>Bu seçim nəticələr cədvəlində dəyərlərin necə göstərilməsini də müəyyən edir.</translation>
+    </message>
+    <message>
         <source>Decimal</source>
         <translation>Onluq</translation>
     </message>
@@ -22833,8 +23251,8 @@ Yanlış: {1}</translation>
         <translation>İşləmçi:</translation>
     </message>
     <message>
-        <source>Any Value (&apos;New Search&apos; or &apos;Reset Result Value&apos;)</source>
-        <translation>İstənilən Dəyər (&apos;Yeni Axtarış&apos; ya da &apos;Nəticə Dəyərini Sıfırla&apos;)</translation>
+        <source>Any Value (New Search)</source>
+        <translation>İstənilən dəyər (yeni axtarış)</translation>
     </message>
     <message>
         <source>Less Than Previous Result</source>
@@ -22921,6 +23339,10 @@ Yanlış: {1}</translation>
         <translation>BIOS</translation>
     </message>
     <message>
+        <source>Custom</source>
+        <translation>Fərdi</translation>
+    </message>
+    <message>
         <source>Result Count:</source>
         <translation>Nəticə Sayı:</translation>
     </message>
@@ -22941,12 +23363,24 @@ Yanlış: {1}</translation>
         <translation>Nəticələri Sil</translation>
     </message>
     <message>
-        <source>Add Selected Results To Watch List</source>
-        <translation>Seçilmiş Nəticələri Baxış Sıralığına Artır</translation>
+        <source>Watch Selected</source>
+        <translation>Seçilənləri izlə</translation>
     </message>
     <message>
-        <source>Simple Cheat Code or Description</source>
-        <translation>Sadə Hiylə Kodu və ya Açıqlama</translation>
+        <source>Description</source>
+        <translation>Açıqlama</translation>
+    </message>
+    <message>
+        <source>Add Address</source>
+        <translation>Ünvan əlavə et</translation>
+    </message>
+    <message>
+        <source>Toggle Freeze</source>
+        <translation>Dəyəri dondur və ya dondurmanı ləğv et</translation>
+    </message>
+    <message>
+        <source>Remove Selected</source>
+        <translation>Seçilənləri sil</translation>
     </message>
     <message>
         <source>Type</source>
@@ -22963,18 +23397,6 @@ Yanlış: {1}</translation>
     <message>
         <source>Save Watch</source>
         <translation>Baxışı Qoru</translation>
-    </message>
-    <message>
-        <source>Add Manual Address</source>
-        <translation>Əl İlə Adres Artır</translation>
-    </message>
-    <message>
-        <source>Freeze Selected Entries</source>
-        <translation>Seçilmiş Girişləri Dondur</translation>
-    </message>
-    <message>
-        <source>Remove Selected Entries</source>
-        <translation>Seçilmiş Girişləri Sil</translation>
     </message>
     <message>
         <source>Byte</source>
@@ -23001,8 +23423,52 @@ Yanlış: {1}</translation>
         <translation>İşarəli Söz</translation>
     </message>
     <message>
-        <source>Address of RAM for HxD Usage: 0x%1</source>
-        <translation>HxD işlədilişi üçün RGY (RAM) Adresi: 0x%1</translation>
+        <source>%1 (initial value %2)</source>
+        <translation>%1 (ilkin dəyər %2)</translation>
+    </message>
+    <message>
+        <source>Host RAM Address: 0x%1</source>
+        <translation>Əsas sistemdə RAM ünvanı: 0x%1</translation>
+    </message>
+    <message>
+        <source>Open in Memory Editor</source>
+        <translation>Yaddaş redaktorunda aç</translation>
+    </message>
+    <message>
+        <source>Copy Address</source>
+        <translation>Ünvanı kopyala</translation>
+    </message>
+    <message>
+        <source>Copy Code</source>
+        <translation>Kodu kopyala</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Sil</translation>
+    </message>
+    <message>
+        <source>No matches found. Adjust the search parameters and click New Search.</source>
+        <translation>Uyğun nəticə tapılmadı. Axtarış parametrlərini dəyişin və «Yeni axtarış» düyməsini basın.</translation>
+    </message>
+    <message>
+        <source>No results. Choose search parameters and click New Search.</source>
+        <translation>Nəticə yoxdur. Axtarış parametrlərini seçin və «Yeni axtarış» düyməsini basın.</translation>
+    </message>
+    <message>
+        <source>Select results above and click Watch Selected, or add an address manually.</source>
+        <translation>Yuxarıdan nəticələri seçib «Seçilənləri izlə» düyməsini basın və ya ünvanı əl ilə əlavə edin.</translation>
+    </message>
+    <message>
+        <source>Double-click to change the value.</source>
+        <translation>Dəyəri dəyişmək üçün iki dəfə klikləyin.</translation>
+    </message>
+    <message>
+        <source>%1 (showing first %2)</source>
+        <translation>%1 (ilk %2 nəticə göstərilir)</translation>
+    </message>
+    <message>
+        <source>Double-click to edit the description.</source>
+        <translation>Açıqlamanı redaktə etmək üçün iki dəfə klikləyin.</translation>
     </message>
     <message>
         <source>Enter manual address:</source>
@@ -23015,10 +23481,6 @@ Yanlış: {1}</translation>
     <message>
         <source>Failed to open memory editor at specified address.</source>
         <translation>Göstərilmiş adresdə yaddaş düzəldicisinin açılışı uğursuz oldu.</translation>
-    </message>
-    <message>
-        <source>%1 (only showing first %2)</source>
-        <translation>%1 (ancaq ilk %2 göstərir)</translation>
     </message>
 </context>
 <context>
@@ -25860,6 +26322,14 @@ Bütün indiki quruluş dəyərləri dəyişdiriləcək.
 Davam etmək istəyirsiniz?</translation>
     </message>
     <message>
+        <source>Copy post-processing settings</source>
+        <translation>Sonrakı emal parametrlərini kopyala</translation>
+    </message>
+    <message>
+        <source>Copy media capture settings</source>
+        <translation>Media qeydi parametrlərini kopyala</translation>
+    </message>
+    <message>
         <source>Per-game configuration copied from global settings.</source>
         <translation>Oyun-başı görkəmləniş qlobal quruluşlardan köçürüldü.</translation>
     </message>
@@ -26936,6 +27406,10 @@ Hüquqi səbəblərə görə BIOS-u sahibi olduğunuz əsl PS1/PS2 qurğusundan 
         <translation>Toxuma Tökümü Durumu</translation>
     </message>
     <message>
+        <source>Reduces palettes to the colors that are used, reducing duplication and improving replacement reliability for 8-bit textures in some games, such as Metal Gear Solid.</source>
+        <translation>Palitraları yalnız istifadə olunan rənglərlə məhdudlaşdırır. Bu, təkrarlanmanı azaldır və Metal Gear Solid kimi bəzi oyunlarda 8 bitlik teksturaların daha etibarlı əvəz edilməsini təmin edir.</translation>
+    </message>
+    <message>
         <source>Reduce Palette Range</source>
         <translation>Palitra Aralığını Azalt</translation>
     </message>
@@ -26944,8 +27418,16 @@ Hüquqi səbəblərə görə BIOS-u sahibi olduğunuz əsl PS1/PS2 qurğusundan 
         <translation>Toxuma Səhifələrini Tök</translation>
     </message>
     <message>
+        <source>Dumps direct (16-bit) textures, which are mostly used for FMVs and post-processing. Leaving this off reduces garbage dumps, but some games require it.</source>
+        <translation>Əsasən videolarda və sonrakı emalda istifadə olunan birbaşa rəngli (16 bitlik) teksturaları fayla çıxarır. Bu seçim söndürüldükdə lazımsız fayllar azalır, lakin bəzi oyunlarda bu seçim tələb olunur.</translation>
+    </message>
+    <message>
         <source>Dump C16 Textures</source>
         <translation>C16 Toxumalarını Tök</translation>
+    </message>
+    <message>
+        <source>Dumps and replaces whole 256x256 texture pages instead of the regions that are drawn. Only applies in page mode.</source>
+        <translation>Çəkilən sahələr əvəzinə bütöv 256x256 ölçülü tekstura səhifələrini fayla çıxarır və əvəz edir. Yalnız səhifə rejimində işləyir.</translation>
     </message>
     <message>
         <source>Dump Full Texture Pages</source>
@@ -26960,6 +27442,10 @@ Hüquqi səbəblərə görə BIOS-u sahibi olduğunuz əsl PS1/PS2 qurğusundan 
         <translation>Yazı İzlənişi Seçimləri</translation>
     </message>
     <message>
+        <source>Merges VRAM writes up to this size with the previous write to the left or above. Needed for games that upload textures one line at a time.</source>
+        <translation>Bu ölçünü aşmayan VRAM yazılarını soldakı və ya yuxarıdakı əvvəlki yazı ilə birləşdirir. Teksturaları sətir-sətir yükləyən oyunlar üçün lazımdır.</translation>
+    </message>
+    <message>
         <source>Maximum Write Coalesce Size:</source>
         <translation>Ən Yüksək Yazı Birləşimi Ölçüsü:</translation>
     </message>
@@ -26972,12 +27458,24 @@ Hüquqi səbəblərə görə BIOS-u sahibi olduğunuz əsl PS1/PS2 qurğusundan 
         <translation>x</translation>
     </message>
     <message>
+        <source>Determines how many times a VRAM write can be partially overwritten before it is no longer tracked. Needed for some games, such as Gran Turismo.</source>
+        <translation>VRAM yazısının izlənməsi dayandırılana qədər onun üzərinə neçə dəfə qismən yazıla biləcəyini müəyyən edir. Gran Turismo kimi bəzi oyunlar üçün lazımdır.</translation>
+    </message>
+    <message>
         <source>Maximum Write Splits:</source>
         <translation>Ən Yüksək Yazı Ayrımı:</translation>
     </message>
     <message>
+        <source>Treats VRAM copies into a tracked write as new writes. Needed for games that build animated textures from copies, such as Final Fantasy VIII, but causes duplicate dumps.</source>
+        <translation>İzlənən VRAM yazısının sahəsinə kopyalanan məlumatı yeni yazı kimi qəbul edir. Final Fantasy VIII kimi kopyalamalar vasitəsilə animasiyalı teksturalar yaradan oyunlar üçün lazımdır, lakin təkrar çıxarış faylları yaradır.</translation>
+    </message>
+    <message>
         <source>Convert Copies To Writes</source>
         <translation>Kopyaları Yazılara Çevir</translation>
+    </message>
+    <message>
+        <source>Uses bilinear filtering to resize replacements when textures in the same page have different scales, or do not cover the whole page.</source>
+        <translation>Eyni səhifədəki teksturalar müxtəlif miqyasda olduqda və ya bütün səhifəni örtmədikdə əvəzedicilərin ölçüsünü bilinear filtrləmə ilə dəyişir.</translation>
     </message>
     <message>
         <source>Bilinear Replacement Scaling</source>
@@ -26992,6 +27490,10 @@ Hüquqi səbəblərə görə BIOS-u sahibi olduğunuz əsl PS1/PS2 qurğusundan 
         <translation>Töküm Ölçüsü Eşiyi:</translation>
     </message>
     <message>
+        <source>Dumps textures with every pixel opaque, ignoring semi-transparency.</source>
+        <translation>Yarımşəffaflığı nəzərə almır və teksturaları bütün pikselləri qeyri-şəffaf olacaq şəkildə fayla çıxarır.</translation>
+    </message>
+    <message>
         <source>Set Alpha Channel</source>
         <translation>Alfa Kanalını Qur</translation>
     </message>
@@ -27002,6 +27504,10 @@ Hüquqi səbəblərə görə BIOS-u sahibi olduğunuz əsl PS1/PS2 qurğusundan 
     <message>
         <source>Background Dumping Options</source>
         <translation>Arxa Planda Töküm Seçimləri</translation>
+    </message>
+    <message>
+        <source>Dumps backgrounds with every pixel opaque, ignoring semi-transparency.</source>
+        <translation>Yarımşəffaflığı nəzərə almır və fonları bütün pikselləri qeyri-şəffaf olacaq şəkildə fayla çıxarır.</translation>
     </message>
     <message>
         <source>Determines the minimum size of a VRAM write that will be dumped, in background dumping mode. Uploads smaller than this size will be ignored.</source>

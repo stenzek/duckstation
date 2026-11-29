@@ -3626,6 +3626,11 @@ Aktuelle Belegung: %s</translation>
         <translation>Zurück</translation>
     </message>
     <message>
+        <source>Reset</source>
+        <comment>dialog_reset</comment>
+        <translation>Zurücksetzen</translation>
+    </message>
+    <message>
         <source>Controller Settings</source>
         <comment>action_input_settings</comment>
         <translation>Controller-Einstellungen</translation>
@@ -6613,6 +6618,11 @@ Spiele im BIN-Format mit mehreren Spuren benötigen zum Starten ein Cuesheet (.c
         <translation>Wechselt automatisch zur nächsten Disc des Spiels, wenn das Spiel das CD-ROM-Laufwerk anhält. Funktioniert nicht bei allen Spielen.</translation>
     </message>
     <message>
+        <source>Frame Rate</source>
+        <comment>settings_frame_rate</comment>
+        <translation>Bildrate</translation>
+    </message>
+    <message>
         <source>Downsampling Display Scale</source>
         <comment>settings_downsample_scale</comment>
         <translation>Herunterskalierungs-Anzeigeskala</translation>
@@ -6623,6 +6633,201 @@ Spiele im BIN-Format mit mehreren Spuren benötigen zum Starten ein Cuesheet (.c
         <translation>Wählt die Auflösungsskala, die auf das Endbild angewendet wird. 1x skaliert auf die ursprüngliche Konsolenauflösung herunter.</translation>
     </message>
     <message>
+        <source>Enable Texture Dumping</source>
+        <comment>settings_enable_texture_dumping</comment>
+        <translation>Texturdumps aktivieren</translation>
+    </message>
+    <message>
+        <source>Enables dumping of textures to image files, which can be replaced. Not compatible with all games. Dumping can use a large amount of storage space.</source>
+        <comment>settings_summary_enable_texture_dumping</comment>
+        <translation>Speichert Texturen als Bilddateien, damit sie ersetzt werden können. Diese Funktion ist nicht mit allen Spielen kompatibel. Dumps können viel Speicherplatz beanspruchen.</translation>
+    </message>
+    <message>
+        <source>Always Track Uploads</source>
+        <comment>settings_always_track_uploads</comment>
+        <translation>Uploads immer verfolgen</translation>
+    </message>
+    <message>
+        <source>Forces texture upload tracking to be enabled regardless of whether it is needed.</source>
+        <comment>settings_summary_always_track_uploads</comment>
+        <translation>Erzwingt die Verfolgung von Textur-Uploads auch dann, wenn sie nicht benötigt wird.</translation>
+    </message>
+    <message>
+        <source>Dump Replaced Textures</source>
+        <comment>settings_dump_replaced_textures</comment>
+        <translation>Ersetzte Texturen ausgeben</translation>
+    </message>
+    <message>
+        <source>Dumps textures that have replacements already loaded.</source>
+        <comment>settings_summary_dump_replaced_textures</comment>
+        <translation>Gibt Texturen aus, für die bereits Ersatztexturen geladen sind.</translation>
+    </message>
+    <message>
+        <source>Enable VRAM Write Dumping</source>
+        <comment>settings_enable_vram_write_dumping</comment>
+        <translation>VRAM-Schreibvorgänge ausgeben</translation>
+    </message>
+    <message>
+        <source>Writes backgrounds that can be replaced to the dump directory. Dumping can use a large amount of storage space.</source>
+        <comment>settings_summary_enable_vram_write_dumping</comment>
+        <translation>Speichert ersetzbare Hintergründe im Dump-Verzeichnis. Dumps können viel Speicherplatz beanspruchen.</translation>
+    </message>
+    <message>
+        <source>Texture Replacement Settings</source>
+        <comment>settings_texture_replacement_settings</comment>
+        <translation>Einstellungen für Texturersetzung</translation>
+    </message>
+    <message>
+        <source>These settings fine-tune the behavior of the texture replacement system.</source>
+        <comment>settings_summary_texture_replacement_settings</comment>
+        <translation>Mit diesen Einstellungen lässt sich die Texturersetzung feinabstimmen.</translation>
+    </message>
+    <message>
+        <source>This will restore all texture replacement settings in this dialog to their defaults. Do you want to continue?</source>
+        <comment>settings_texture_replacement_restore_defaults_message</comment>
+        <translation>Dadurch werden alle Einstellungen für die Texturersetzung in diesem Dialog auf ihre Standardwerte zurückgesetzt. Möchten Sie fortfahren?</translation>
+    </message>
+    <message>
+        <source>Texture Dumping Mode</source>
+        <comment>settings_category_texture_dumping_mode</comment>
+        <translation>Modus für Texturdumps</translation>
+    </message>
+    <message>
+        <source>Dump Texture Pages</source>
+        <comment>settings_dump_texture_pages</comment>
+        <translation>Texturseiten ausgeben</translation>
+    </message>
+    <message>
+        <source>The texture dumping system can either operate in page mode, or write-tracking mode. Replacements can be loaded from either dump method.</source>
+        <comment>settings_summary_dump_texture_pages</comment>
+        <translation>Texturen können im Seitenmodus oder über die Schreibverfolgung ausgegeben werden. Ersatztexturen können für beide Ausgabearten geladen werden.</translation>
+    </message>
+    <message>
+        <source>Dump Full Texture Pages</source>
+        <comment>settings_dump_full_texture_pages</comment>
+        <translation>Ganze Texturseiten ausgeben</translation>
+    </message>
+    <message>
+        <source>Dumps and replaces whole 256x256 texture pages instead of the regions that are drawn. Only applies in page mode.</source>
+        <comment>settings_summary_dump_full_texture_pages</comment>
+        <translation>Gibt ganze Texturseiten mit 256 × 256 Pixeln aus und ersetzt sie, statt nur die gezeichneten Bereiche zu berücksichtigen. Gilt nur im Seitenmodus.</translation>
+    </message>
+    <message>
+        <source>Dump C16 Textures</source>
+        <comment>settings_dump_c16_textures</comment>
+        <translation>C16-Texturen ausgeben</translation>
+    </message>
+    <message>
+        <source>Dumps direct (16-bit) textures, which are mostly used for FMVs and post-processing. Leaving this off reduces garbage dumps, but some games require it.</source>
+        <comment>settings_summary_dump_c16_textures</comment>
+        <translation>Gibt direkt kodierte 16-Bit-Texturen aus, die hauptsächlich für Videosequenzen und Nachbearbeitung verwendet werden. Bei deaktivierter Option fallen weniger unbrauchbare Dumps an, einige Spiele benötigen die Option jedoch.</translation>
+    </message>
+    <message>
+        <source>Reduce Palette Range</source>
+        <comment>settings_reduce_palette_range</comment>
+        <translation>Palettenbereich reduzieren</translation>
+    </message>
+    <message>
+        <source>Reduces palettes to the colors that are used, reducing duplication and improving replacement reliability for 8-bit textures in some games, such as Metal Gear Solid.</source>
+        <comment>settings_summary_reduce_palette_range</comment>
+        <translation>Beschränkt Paletten auf die tatsächlich verwendeten Farben. Dadurch entstehen weniger Duplikate und 8-Bit-Texturen lassen sich in manchen Spielen wie Metal Gear Solid zuverlässiger ersetzen.</translation>
+    </message>
+    <message>
+        <source>Write Tracking Options</source>
+        <comment>settings_category_write_tracking_options</comment>
+        <translation>Optionen zur Schreibverfolgung</translation>
+    </message>
+    <message>
+        <source>Maximum Write Coalesce Width</source>
+        <comment>settings_max_vram_write_coalesce_width</comment>
+        <translation>Maximale Breite beim Zusammenführen</translation>
+    </message>
+    <message>
+        <source>Maximum Write Coalesce Height</source>
+        <comment>settings_max_vram_write_coalesce_height</comment>
+        <translation>Maximale Höhe beim Zusammenführen</translation>
+    </message>
+    <message>
+        <source>Merges VRAM writes up to this size with the previous write to the left or above. Needed for games that upload textures one line at a time.</source>
+        <comment>settings_summary_max_vram_write_coalesce_size</comment>
+        <translation>Führt VRAM-Schreibvorgänge bis zu dieser Größe mit dem vorherigen Schreibvorgang links oder darüber zusammen. Bei Spielen erforderlich, die Texturen zeilenweise hochladen.</translation>
+    </message>
+    <message>
+        <source>Maximum Write Splits</source>
+        <comment>settings_max_vram_write_splits</comment>
+        <translation>Maximale Anzahl an Teilüberschreibungen</translation>
+    </message>
+    <message>
+        <source>Determines how many times a VRAM write can be partially overwritten before it is no longer tracked. Needed for some games, such as Gran Turismo.</source>
+        <comment>settings_summary_max_vram_write_splits</comment>
+        <translation>Legt fest, wie oft ein VRAM-Schreibvorgang teilweise überschrieben werden darf, bevor er nicht mehr verfolgt wird. Bei manchen Spielen wie Gran Turismo erforderlich.</translation>
+    </message>
+    <message>
+        <source>Convert Copies To Writes</source>
+        <comment>settings_convert_copies_to_writes</comment>
+        <translation>Kopien in Schreibvorgänge umwandeln</translation>
+    </message>
+    <message>
+        <source>Treats VRAM copies into a tracked write as new writes. Needed for games that build animated textures from copies, such as Final Fantasy VIII, but causes duplicate dumps.</source>
+        <comment>settings_summary_convert_copies_to_writes</comment>
+        <translation>Behandelt VRAM-Kopien in einen verfolgten Schreibbereich als neue Schreibvorgänge. Bei Spielen wie Final Fantasy VIII erforderlich, die animierte Texturen aus Kopien erzeugen. Dadurch entstehen jedoch doppelte Dumps.</translation>
+    </message>
+    <message>
+        <source>Bilinear Replacement Scaling</source>
+        <comment>settings_replacement_scale_linear_filter</comment>
+        <translation>Bilineare Skalierung von Ersatztexturen</translation>
+    </message>
+    <message>
+        <source>Uses bilinear filtering to resize replacements when textures in the same page have different scales, or do not cover the whole page.</source>
+        <comment>settings_summary_replacement_scale_linear_filter</comment>
+        <translation>Skaliert Ersatztexturen mit bilinearer Filterung, wenn die Texturen derselben Seite unterschiedlich skaliert sind oder die Seite nicht vollständig abdecken.</translation>
+    </message>
+    <message>
+        <source>Texture Dumping Options</source>
+        <comment>settings_category_texture_dumping_options</comment>
+        <translation>Optionen für Texturdumps</translation>
+    </message>
+    <message>
+        <source>Dump Size Threshold Width</source>
+        <comment>settings_dump_texture_width_threshold</comment>
+        <translation>Mindestbreite für Texturdumps</translation>
+    </message>
+    <message>
+        <source>Determines the minimum size of a texture that will be dumped. Textures with a size smaller than this value will be ignored.</source>
+        <comment>settings_summary_dump_texture_width_threshold</comment>
+        <translation>Legt die Mindestgröße für die Ausgabe von Texturen fest. Kleinere Texturen werden ignoriert.</translation>
+    </message>
+    <message>
+        <source>Dump Size Threshold Height</source>
+        <comment>settings_dump_texture_height_threshold</comment>
+        <translation>Mindesthöhe für Texturdumps</translation>
+    </message>
+    <message>
+        <source>Set Alpha Channel</source>
+        <comment>settings_dump_set_alpha_channel</comment>
+        <translation>Alphakanal setzen</translation>
+    </message>
+    <message>
+        <source>Dumps textures with every pixel opaque, ignoring semi-transparency.</source>
+        <comment>settings_summary_dump_texture_set_alpha_channel</comment>
+        <translation>Gibt Texturen vollständig deckend aus. Halbtransparenz wird ignoriert.</translation>
+    </message>
+    <message>
+        <source>Dumps backgrounds with every pixel opaque, ignoring semi-transparency.</source>
+        <comment>settings_summary_dump_vram_write_set_alpha_channel</comment>
+        <translation>Gibt Hintergründe vollständig deckend aus. Halbtransparenz wird ignoriert.</translation>
+    </message>
+    <message>
+        <source>Background Dumping Options</source>
+        <comment>settings_category_background_dumping_options</comment>
+        <translation>Optionen für Hintergrund-Dumps</translation>
+    </message>
+    <message>
+        <source>Determines the minimum size of a VRAM write that will be dumped, in background dumping mode. Uploads smaller than this size will be ignored.</source>
+        <comment>settings_summary_dump_vram_write_width_threshold</comment>
+        <translation>Legt die Mindestgröße eines VRAM-Schreibvorgangs für Hintergrund-Dumps fest. Kleinere Uploads werden ignoriert.</translation>
+    </message>
+    <message>
         <source>Reset SPU On Game Start</source>
         <comment>settings_reset_spu_on_game_start</comment>
         <translation>SPU beim Spielstart zurücksetzen</translation>
@@ -6631,6 +6836,166 @@ Spiele im BIN-Format mit mehreren Spuren benötigen zum Starten ein Cuesheet (.c
         <source>Resets the SPU when the game starts, removing leftover BIOS reverb echoes in games that do not initialize it. Has no effect when fast booting.</source>
         <comment>settings_summary_reset_spu_on_game_start</comment>
         <translation>Setzt die SPU beim Spielstart zurück und entfernt dadurch verbleibende BIOS-Halleffekte in Spielen, die sie nicht initialisieren. Hat beim Schnellstart keine Wirkung.</translation>
+    </message>
+    <message>
+        <source>Disable Compute Shaders</source>
+        <comment>settings_disable_compute_shaders</comment>
+        <translation>Compute-Shader deaktivieren</translation>
+    </message>
+    <message>
+        <source>Prevents the use of compute shaders. Useful for testing broken graphics drivers.</source>
+        <comment>settings_summary_disable_compute_shaders</comment>
+        <translation>Verhindert die Verwendung von Compute-Shadern. Hilfreich beim Testen fehlerhafter Grafiktreiber.</translation>
+    </message>
+    <message>
+        <source>Disable Compressed Textures</source>
+        <comment>settings_disable_compressed_textures</comment>
+        <translation>Komprimierte Texturen deaktivieren</translation>
+    </message>
+    <message>
+        <source>Prevents the use of compressed textures. Useful for testing broken graphics drivers.</source>
+        <comment>settings_summary_disable_compressed_textures</comment>
+        <translation>Verhindert die Verwendung komprimierter Texturen. Hilfreich beim Testen fehlerhafter Grafiktreiber.</translation>
+    </message>
+    <message>
+        <source>Disable Memory Import</source>
+        <comment>settings_disable_memory_import</comment>
+        <translation>Speicherimport deaktivieren</translation>
+    </message>
+    <message>
+        <source>Prevents the use of host memory importing. Useful for testing broken graphics drivers.</source>
+        <comment>settings_summary_disable_memory_import</comment>
+        <translation>Verhindert den Import von Hostspeicher. Hilfreich beim Testen fehlerhafter Grafiktreiber.</translation>
+    </message>
+    <message>
+        <source>Disable Rasterizer Order Views</source>
+        <comment>settings_disable_raster_order_views</comment>
+        <translation>Rasterizer-Order-Views deaktivieren</translation>
+    </message>
+    <message>
+        <source>Prevents the use of rasterizer order views. Useful for testing broken graphics drivers.</source>
+        <comment>settings_summary_disable_raster_order_views</comment>
+        <translation>Verhindert die Verwendung von Rasterizer-Order-Views. Hilfreich beim Testen fehlerhafter Grafiktreiber.</translation>
+    </message>
+    <message>
+        <source>Wireframe Rendering</source>
+        <comment>settings_wireframe_mode</comment>
+        <translation>Drahtgitterdarstellung</translation>
+    </message>
+    <message>
+        <source>Overlays or replaces normal triangle drawing with a wireframe/line view.</source>
+        <comment>settings_summary_wireframe_mode</comment>
+        <translation>Überlagert die normale Darstellung von Dreiecken mit einem Drahtgitter oder ersetzt sie dadurch.</translation>
+    </message>
+    <message>
+        <source>Disable Textures</source>
+        <comment>settings_disable_textures</comment>
+        <translation>Texturen deaktivieren</translation>
+    </message>
+    <message>
+        <source>Disables texture emulation in the GPU, forcing all primitives to only show vertex colours.</source>
+        <comment>settings_summary_disable_textures</comment>
+        <translation>Deaktiviert die GPU-Texturemulation, sodass alle Primitive nur mit ihren Vertexfarben angezeigt werden.</translation>
+    </message>
+    <message>
+        <source>Disable Vertex Lighting</source>
+        <comment>settings_disable_vertex_lighting</comment>
+        <translation>Vertex-Beleuchtung deaktivieren</translation>
+    </message>
+    <message>
+        <source>Disables vertex lighting in the GPU, forcing all primitives to only show raw texture colours.</source>
+        <comment>settings_summary_disable_vertex_lighting</comment>
+        <translation>Deaktiviert die Vertex-Beleuchtung in der GPU, sodass alle Primitive nur mit ihren unveränderten Texturfarben angezeigt werden.</translation>
+    </message>
+    <message>
+        <source>Enable Recompiler Memory Exceptions</source>
+        <comment>settings_recompiler_memory_exceptions</comment>
+        <translation>Recompiler-Speicherausnahmen aktivieren</translation>
+    </message>
+    <message>
+        <source>Enables alignment and bus exceptions. Not needed for any known games.</source>
+        <comment>settings_summary_recompiler_memory_exceptions</comment>
+        <translation>Aktiviert Ausrichtungs- und Bus-Ausnahmen. Für keines der bekannten Spiele erforderlich.</translation>
+    </message>
+    <message>
+        <source>Depth Test Transparent Polygons</source>
+        <comment>settings_pgxp_transparent_depth_test</comment>
+        <translation>Tiefentest für transparente Polygone</translation>
+    </message>
+    <message>
+        <source>Enables depth testing for semi-transparent polygons. Usually these include shadows, and tend to clip through the ground when depth testing is enabled.</source>
+        <comment>settings_summary_pgxp_transparent_depth_test</comment>
+        <translation>Aktiviert den Tiefentest für halbtransparente Polygone. Dazu gehören meist Schatten, die bei aktiviertem Tiefentest teilweise im Boden verschwinden können.</translation>
+    </message>
+    <message>
+        <source>Geometry Tolerance</source>
+        <comment>settings_pgxp_tolerance</comment>
+        <translation>Geometrietoleranz</translation>
+    </message>
+    <message>
+        <source>Sets a threshold for discarding precise values when exceeded. May help with glitches in some games.</source>
+        <comment>settings_summary_pgxp_tolerance</comment>
+        <translation>Legt einen Schwellenwert fest, bei dessen Überschreitung präzise Werte verworfen werden. Kann bei Fehlern in einigen Spielen helfen.</translation>
+    </message>
+    <message>
+        <source>Runahead for Analog Input</source>
+        <comment>settings_runahead_for_analog_input</comment>
+        <translation>Runahead für analoge Eingaben</translation>
+    </message>
+    <message>
+        <source>Activates runahead when analog input changes, which significantly increases system requirements.</source>
+        <comment>settings_summary_runahead_for_analog_input</comment>
+        <translation>Aktiviert Runahead, wenn sich analoge Eingaben ändern. Dadurch steigen die Systemanforderungen erheblich.</translation>
+    </message>
+    <message>
+        <source>Load Devices From Save States</source>
+        <comment>settings_load_devices_from_save_states</comment>
+        <translation>Geräte aus Schnellspeicherständen laden</translation>
+    </message>
+    <message>
+        <source>When enabled, memory cards and controllers will be overwritten when save states are loaded.</source>
+        <comment>settings_summary_load_devices_from_save_states</comment>
+        <translation>Bei aktivierter Option werden Speicherkarten und Controller beim Laden von Schnellspeicherständen überschrieben.</translation>
+    </message>
+    <message>
+        <source>Disable Speedup on MDEC</source>
+        <comment>settings_disable_speedup_on_mdec</comment>
+        <translation>Lesebeschleunigung bei MDEC deaktivieren</translation>
+    </message>
+    <message>
+        <source>Tries to detect FMVs and disable read speedup during games that don&apos;t use XA streaming audio.</source>
+        <comment>settings_summary_disable_speedup_on_mdec</comment>
+        <translation>Versucht, Videosequenzen zu erkennen und die Lesebeschleunigung in Spielen ohne XA-Audio-Streaming zu deaktivieren.</translation>
+    </message>
+    <message>
+        <source>Allow Booting Without SBI File</source>
+        <comment>settings_allow_booting_without_sbi_file</comment>
+        <translation>Start ohne SBI-Datei zulassen</translation>
+    </message>
+    <message>
+        <source>Allows booting to continue even without a required SBI file. These games will not run correctly.</source>
+        <comment>settings_summary_allow_booting_without_sbi_file</comment>
+        <translation>Ermöglicht den Start auch ohne eine erforderliche SBI-Datei. Betroffene Spiele laufen dann nicht korrekt.</translation>
+    </message>
+    <message>
+        <source>Show GPU Usage</source>
+        <comment>settings_show_gpu</comment>
+        <translation>GPU-Auslastung anzeigen</translation>
+    </message>
+    <message>
+        <source>Shows the host&apos;s GPU usage in the top-right corner of the display.</source>
+        <comment>settings_summary_show_gpu</comment>
+        <translation>Zeigt die GPU-Auslastung des Hostsystems oben rechts auf dem Bildschirm an.</translation>
+    </message>
+    <message>
+        <source>Log File Timestamps</source>
+        <comment>settings_log_file_timestamps</comment>
+        <translation>Zeitstempel in Protokolldateien</translation>
+    </message>
+    <message>
+        <source>Includes the elapsed time since the application start in file logs.</source>
+        <comment>settings_summary_log_file_timestamps</comment>
+        <translation>Fügt der Protokolldatei die seit dem Programmstart verstrichene Zeit hinzu.</translation>
     </message>
     <message>
         <source>Depth Clear Threshold</source>
@@ -7126,11 +7491,6 @@ Möchten Sie jetzt eines importieren?</translation>
         <source>Determines which algorithm is used to convert interlaced frames to progressive for display on your system.</source>
         <comment>settings_summary_deinterlacing_mode</comment>
         <translation>Legt fest, welcher Algorithmus zum Umwandeln von Interlaced- in Progressive-Bilder für die Anzeige auf Ihrem System verwendet wird.</translation>
-    </message>
-    <message>
-        <source>Force Video Timing</source>
-        <comment>settings_force_video_timing</comment>
-        <translation>Video-Timing erzwingen</translation>
     </message>
     <message>
         <source>Utilizes the chosen frame rate regardless of the game&apos;s setting.</source>
@@ -9761,14 +10121,6 @@ Diese Warnung wird nur einmal angezeigt.</translation>
         <source>Controller {} is locked to digital mode by the game.</source>
         <translation>Controller {} ist vom Spiel auf den Digitalmodus festgelegt.</translation>
     </message>
-    <message>
-        <source>Controller {} switched to JogCon mode.</source>
-        <translation>Controller {} wurde in den JogCon-Modus umgeschaltet.</translation>
-    </message>
-    <message>
-        <source>Controller {} switched to Digital mode.</source>
-        <translation>Controller {} wurde in den Digitalmodus umgeschaltet.</translation>
-    </message>
 </context>
 <context>
     <name>ControllerBindingWidget</name>
@@ -9839,6 +10191,12 @@ Diese Warnung wird nur einmal angezeigt.</translation>
     <message>
         <source>Controller %1 %2</source>
         <translation>Controller %1 %2</translation>
+    </message>
+    <message>
+        <source>No controller is connected to Controller Port %1.
+Select a controller type above to connect one.</source>
+        <translation>An Controller-Port %1 ist kein Controller angeschlossen.
+Wählen Sie oben einen Controllertyp aus, um einen anzuschließen.</translation>
     </message>
 </context>
 <context>
@@ -9989,6 +10347,10 @@ Diese Warnung wird nur einmal angezeigt.</translation>
     <message>
         <source>Select</source>
         <translation>Select</translation>
+    </message>
+    <message>
+        <source>Mode LED</source>
+        <translation>Modus-LED</translation>
     </message>
     <message>
         <source>Face Buttons</source>
@@ -10499,6 +10861,10 @@ Diese Warnung wird nur einmal angezeigt.</translation>
     <message>
         <source>R</source>
         <translation>R</translation>
+    </message>
+    <message>
+        <source>Mode LED</source>
+        <translation>Modus-LED</translation>
     </message>
     <message>
         <source>Face Buttons</source>
@@ -12998,12 +13364,24 @@ Wenn Sie auf Zurücksetzen klicken, wird die Seriennummer wieder auf den aus dem
         <translation>Kopiert die globale Controller-Konfiguration in dieses Spiel.</translation>
     </message>
     <message>
+        <source>Copy</source>
+        <translation>Kopieren</translation>
+    </message>
+    <message>
         <source>Copy Global Settings</source>
         <translation>Globale Einstellungen kopieren</translation>
     </message>
     <message>
         <source>Copy Settings</source>
         <translation>Einstellungen kopieren</translation>
+    </message>
+    <message>
+        <source>Copy media capture settings</source>
+        <translation>Einstellungen für Medienaufzeichnung kopieren</translation>
+    </message>
+    <message>
+        <source>Copy post-processing settings</source>
+        <translation>Nachbearbeitungseinstellungen kopieren</translation>
     </message>
     <message>
         <source>Cover Settings</source>
@@ -13619,6 +13997,14 @@ Fehler war:
     <message>
         <source>Mute CD Audio</source>
         <translation>Stummschaltung von CD-Audio</translation>
+    </message>
+    <message>
+        <source>Mute On Focus Loss</source>
+        <translation>Bei Fokusverlust stummschalten</translation>
+    </message>
+    <message>
+        <source>Mutes the audio when you minimize the window or switch to another application, and unmutes when you switch back.</source>
+        <translation>Schaltet den Ton stumm, wenn Sie das Fenster minimieren oder zu einer anderen Anwendung wechseln. Kehrt der Fokus zurück, wird der Ton wieder eingeschaltet.</translation>
     </message>
     <message>
         <source>No Game Selected</source>
@@ -14963,6 +15349,14 @@ Bitte überprüfen Sie Ihren Benutzernamen und Ihr Passwort und versuchen Sie es
     <message>
         <source>Record</source>
         <translation>Aufzeichnen</translation>
+    </message>
+    <message>
+        <source>Reduce Idle Frame Rate</source>
+        <translation>Bildrate bei Fokusverlust senken</translation>
+    </message>
+    <message>
+        <source>Reduces the frame rate of the interface when you switch to another application, to save power.</source>
+        <translation>Senkt die Bildrate der Benutzeroberfläche beim Wechsel zu einer anderen Anwendung, um Strom zu sparen.</translation>
     </message>
     <message>
         <source>Release Date: </source>
@@ -20142,6 +20536,14 @@ Mit Umschalt+Klick mehrere Belegungen festlegen.</translation>
         <translation>Im Big-Picture-Modus starten</translation>
     </message>
     <message>
+        <source>Mute On Focus Loss</source>
+        <translation>Bei Fokusverlust stummschalten</translation>
+    </message>
+    <message>
+        <source>Reduce Big Picture Idle Frame Rate</source>
+        <translation>Bildrate von Big Picture bei Fokusverlust senken</translation>
+    </message>
+    <message>
         <source>Enable Discord Presence</source>
         <translation>Discord-Präsenz aktivieren</translation>
     </message>
@@ -20268,6 +20670,14 @@ Mit Umschalt+Klick mehrere Belegungen festlegen.</translation>
     <message>
         <source>Pauses the emulator when you minimize the window or switch to another application, and unpauses when you switch back.</source>
         <translation>Pausiert den Emulator, wenn Sie das Fenster minimieren oder zu einer anderen Anwendung wechseln, und setzt ihn fort, wenn Sie zurückwechseln.</translation>
+    </message>
+    <message>
+        <source>Mutes the audio when you minimize the window or switch to another application, and unmutes when you switch back.</source>
+        <translation>Schaltet den Ton stumm, wenn Sie das Fenster minimieren oder zu einer anderen Anwendung wechseln. Kehrt der Fokus zurück, wird der Ton wieder eingeschaltet.</translation>
+    </message>
+    <message>
+        <source>Reduces the frame rate of the Big Picture UI and pause menus when you switch to another application, to save power.</source>
+        <translation>Senkt die Bildrate der Big-Picture-Oberfläche und der Pausenmenüs beim Wechsel zu einer anderen Anwendung, um Strom zu sparen.</translation>
     </message>
     <message>
         <source>Pauses the emulator when a controller with bindings is disconnected.</source>
@@ -20584,6 +20994,10 @@ Mit Umschalt+Klick mehrere Belegungen festlegen.</translation>
     <message>
         <source>Number of frames that the trigger is held for an off-screen shot.</source>
         <translation>Anzahl der Frames, in denen der Auslöser für einen Schuss außerhalb des Bildschirms gedrückt gehalten wird.</translation>
+    </message>
+    <message>
+        <source>Off-Screen Release Frames</source>
+        <translation>Frames nach Loslassen des Auslösers (Schuss außerhalb des Bildschirms)</translation>
     </message>
     <message>
         <source>Number of frames that the Justifier is pointed out-of-bounds after the trigger is released, for an off-screen shot.</source>
@@ -22806,6 +23220,10 @@ Fehler: {1}</translation>
         <translation>Vorzeichenlos</translation>
     </message>
     <message>
+        <source>Also controls how values are displayed in the results table.</source>
+        <translation>Legt auch fest, wie Werte in der Ergebnistabelle angezeigt werden.</translation>
+    </message>
+    <message>
         <source>Decimal</source>
         <translation>Dezimal</translation>
     </message>
@@ -22834,8 +23252,8 @@ Fehler: {1}</translation>
         <translation>Operator:</translation>
     </message>
     <message>
-        <source>Any Value (&apos;New Search&apos; or &apos;Reset Result Value&apos;)</source>
-        <translation>Beliebiger Wert (&apos;Neue Suche&apos; oder &apos;Ergebniswert zurücksetzen&apos;)</translation>
+        <source>Any Value (New Search)</source>
+        <translation>Beliebiger Wert (neue Suche)</translation>
     </message>
     <message>
         <source>Less Than Previous Result</source>
@@ -22922,6 +23340,10 @@ Fehler: {1}</translation>
         <translation>BIOS</translation>
     </message>
     <message>
+        <source>Custom</source>
+        <translation>Benutzerdefiniert</translation>
+    </message>
+    <message>
         <source>Result Count:</source>
         <translation>Ergebnisanzahl:</translation>
     </message>
@@ -22942,12 +23364,24 @@ Fehler: {1}</translation>
         <translation>Ergebnisse löschen</translation>
     </message>
     <message>
-        <source>Add Selected Results To Watch List</source>
-        <translation>Ausgewählte Ergebnisse zur Beobachtungsliste hinzufügen</translation>
+        <source>Watch Selected</source>
+        <translation>Auswahl beobachten</translation>
     </message>
     <message>
-        <source>Simple Cheat Code or Description</source>
-        <translation>Einfacher Cheatcode oder Beschreibung</translation>
+        <source>Description</source>
+        <translation>Beschreibung</translation>
+    </message>
+    <message>
+        <source>Add Address</source>
+        <translation>Adresse hinzufügen</translation>
+    </message>
+    <message>
+        <source>Toggle Freeze</source>
+        <translation>Einfrieren umschalten</translation>
+    </message>
+    <message>
+        <source>Remove Selected</source>
+        <translation>Auswahl entfernen</translation>
     </message>
     <message>
         <source>Type</source>
@@ -22964,18 +23398,6 @@ Fehler: {1}</translation>
     <message>
         <source>Save Watch</source>
         <translation>Beobachtungsliste speichern</translation>
-    </message>
-    <message>
-        <source>Add Manual Address</source>
-        <translation>Manuelle Adresse hinzufügen</translation>
-    </message>
-    <message>
-        <source>Freeze Selected Entries</source>
-        <translation>Ausgewählte Einträge einfrieren</translation>
-    </message>
-    <message>
-        <source>Remove Selected Entries</source>
-        <translation>Ausgewählte Einträge entfernen</translation>
     </message>
     <message>
         <source>Byte</source>
@@ -23002,8 +23424,52 @@ Fehler: {1}</translation>
         <translation>Wort (vorzeichenbehaftet)</translation>
     </message>
     <message>
-        <source>Address of RAM for HxD Usage: 0x%1</source>
-        <translation>RAM-Adresse für die HxD-Nutzung: 0x%1</translation>
+        <source>%1 (initial value %2)</source>
+        <translation>%1 (Anfangswert %2)</translation>
+    </message>
+    <message>
+        <source>Host RAM Address: 0x%1</source>
+        <translation>Host-RAM-Adresse: 0x%1</translation>
+    </message>
+    <message>
+        <source>Open in Memory Editor</source>
+        <translation>Im Speichereditor öffnen</translation>
+    </message>
+    <message>
+        <source>Copy Address</source>
+        <translation>Adresse kopieren</translation>
+    </message>
+    <message>
+        <source>Copy Code</source>
+        <translation>Code kopieren</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Entfernen</translation>
+    </message>
+    <message>
+        <source>No matches found. Adjust the search parameters and click New Search.</source>
+        <translation>Keine Treffer gefunden. Passen Sie die Suchparameter an und klicken Sie auf „Neue Suche“.</translation>
+    </message>
+    <message>
+        <source>No results. Choose search parameters and click New Search.</source>
+        <translation>Keine Ergebnisse. Wählen Sie die Suchparameter aus und klicken Sie auf „Neue Suche“.</translation>
+    </message>
+    <message>
+        <source>Select results above and click Watch Selected, or add an address manually.</source>
+        <translation>Wählen Sie oben Ergebnisse aus und klicken Sie auf „Auswahl beobachten“ oder fügen Sie manuell eine Adresse hinzu.</translation>
+    </message>
+    <message>
+        <source>Double-click to change the value.</source>
+        <translation>Doppelklicken Sie, um den Wert zu ändern.</translation>
+    </message>
+    <message>
+        <source>%1 (showing first %2)</source>
+        <translation>%1 (davon werden die ersten %2 angezeigt)</translation>
+    </message>
+    <message>
+        <source>Double-click to edit the description.</source>
+        <translation>Doppelklicken Sie, um die Beschreibung zu bearbeiten.</translation>
     </message>
     <message>
         <source>Enter manual address:</source>
@@ -23016,10 +23482,6 @@ Fehler: {1}</translation>
     <message>
         <source>Failed to open memory editor at specified address.</source>
         <translation>Der Speichereditor konnte an der angegebenen Adresse nicht geöffnet werden.</translation>
-    </message>
-    <message>
-        <source>%1 (only showing first %2)</source>
-        <translation>%1 (es werden nur die ersten %2 angezeigt)</translation>
     </message>
 </context>
 <context>
@@ -25846,6 +26308,14 @@ Alle aktuellen Einstellungswerte werden überschrieben.
 Möchten Sie fortfahren?</translation>
     </message>
     <message>
+        <source>Copy post-processing settings</source>
+        <translation>Nachbearbeitungseinstellungen kopieren</translation>
+    </message>
+    <message>
+        <source>Copy media capture settings</source>
+        <translation>Einstellungen für Medienaufzeichnung kopieren</translation>
+    </message>
+    <message>
         <source>Per-game configuration copied from global settings.</source>
         <translation>Spielbezogene Konfiguration aus den globalen Einstellungen kopiert.</translation>
     </message>
@@ -26937,6 +27407,10 @@ Aus rechtlichen Gründen müssen Sie ein BIOS von einem echten PS1/PS2-Gerät, d
         <translation>Textur-Dump-Modus</translation>
     </message>
     <message>
+        <source>Reduces palettes to the colors that are used, reducing duplication and improving replacement reliability for 8-bit textures in some games, such as Metal Gear Solid.</source>
+        <translation>Beschränkt Paletten auf die tatsächlich verwendeten Farben. Dadurch entstehen weniger Duplikate und 8-Bit-Texturen lassen sich in manchen Spielen wie Metal Gear Solid zuverlässiger ersetzen.</translation>
+    </message>
+    <message>
         <source>Reduce Palette Range</source>
         <translation>Palettenbereich reduzieren</translation>
     </message>
@@ -26945,8 +27419,16 @@ Aus rechtlichen Gründen müssen Sie ein BIOS von einem echten PS1/PS2-Gerät, d
         <translation>Texturseiten ausgeben</translation>
     </message>
     <message>
+        <source>Dumps direct (16-bit) textures, which are mostly used for FMVs and post-processing. Leaving this off reduces garbage dumps, but some games require it.</source>
+        <translation>Gibt direkt kodierte 16-Bit-Texturen aus, die hauptsächlich für Videosequenzen und Nachbearbeitung verwendet werden. Bei deaktivierter Option fallen weniger unbrauchbare Dumps an, einige Spiele benötigen die Option jedoch.</translation>
+    </message>
+    <message>
         <source>Dump C16 Textures</source>
         <translation>C16-Texturen ausgeben</translation>
+    </message>
+    <message>
+        <source>Dumps and replaces whole 256x256 texture pages instead of the regions that are drawn. Only applies in page mode.</source>
+        <translation>Gibt ganze Texturseiten mit 256 × 256 Pixeln aus und ersetzt sie, statt nur die gezeichneten Bereiche zu berücksichtigen. Gilt nur im Seitenmodus.</translation>
     </message>
     <message>
         <source>Dump Full Texture Pages</source>
@@ -26961,6 +27443,10 @@ Aus rechtlichen Gründen müssen Sie ein BIOS von einem echten PS1/PS2-Gerät, d
         <translation>Optionen zur Schreibverfolgung</translation>
     </message>
     <message>
+        <source>Merges VRAM writes up to this size with the previous write to the left or above. Needed for games that upload textures one line at a time.</source>
+        <translation>Führt VRAM-Schreibvorgänge bis zu dieser Größe mit dem vorherigen Schreibvorgang links oder darüber zusammen. Bei Spielen erforderlich, die Texturen zeilenweise hochladen.</translation>
+    </message>
+    <message>
         <source>Maximum Write Coalesce Size:</source>
         <translation>Maximale Schreibzusammenführungsgröße:</translation>
     </message>
@@ -26973,12 +27459,24 @@ Aus rechtlichen Gründen müssen Sie ein BIOS von einem echten PS1/PS2-Gerät, d
         <translation>x</translation>
     </message>
     <message>
+        <source>Determines how many times a VRAM write can be partially overwritten before it is no longer tracked. Needed for some games, such as Gran Turismo.</source>
+        <translation>Legt fest, wie oft ein VRAM-Schreibvorgang teilweise überschrieben werden darf, bevor er nicht mehr verfolgt wird. Bei manchen Spielen wie Gran Turismo erforderlich.</translation>
+    </message>
+    <message>
         <source>Maximum Write Splits:</source>
         <translation>Maximale Anzahl an Schreibaufteilungen:</translation>
     </message>
     <message>
+        <source>Treats VRAM copies into a tracked write as new writes. Needed for games that build animated textures from copies, such as Final Fantasy VIII, but causes duplicate dumps.</source>
+        <translation>Behandelt VRAM-Kopien in einen verfolgten Schreibbereich als neue Schreibvorgänge. Bei Spielen wie Final Fantasy VIII erforderlich, die animierte Texturen aus Kopien erzeugen. Dadurch entstehen jedoch doppelte Dumps.</translation>
+    </message>
+    <message>
         <source>Convert Copies To Writes</source>
         <translation>Kopien in Schreibvorgänge umwandeln</translation>
+    </message>
+    <message>
+        <source>Uses bilinear filtering to resize replacements when textures in the same page have different scales, or do not cover the whole page.</source>
+        <translation>Skaliert Ersatztexturen mit bilinearer Filterung, wenn die Texturen derselben Seite unterschiedlich skaliert sind oder die Seite nicht vollständig abdecken.</translation>
     </message>
     <message>
         <source>Bilinear Replacement Scaling</source>
@@ -26993,6 +27491,10 @@ Aus rechtlichen Gründen müssen Sie ein BIOS von einem echten PS1/PS2-Gerät, d
         <translation>Dump-Größenschwelle:</translation>
     </message>
     <message>
+        <source>Dumps textures with every pixel opaque, ignoring semi-transparency.</source>
+        <translation>Gibt Texturen vollständig deckend aus. Halbtransparenz wird ignoriert.</translation>
+    </message>
+    <message>
         <source>Set Alpha Channel</source>
         <translation>Alphakanal setzen</translation>
     </message>
@@ -27003,6 +27505,10 @@ Aus rechtlichen Gründen müssen Sie ein BIOS von einem echten PS1/PS2-Gerät, d
     <message>
         <source>Background Dumping Options</source>
         <translation>Optionen für Hintergrund-Dumping</translation>
+    </message>
+    <message>
+        <source>Dumps backgrounds with every pixel opaque, ignoring semi-transparency.</source>
+        <translation>Gibt Hintergründe vollständig deckend aus. Halbtransparenz wird ignoriert.</translation>
     </message>
     <message>
         <source>Determines the minimum size of a VRAM write that will be dumped, in background dumping mode. Uploads smaller than this size will be ignored.</source>

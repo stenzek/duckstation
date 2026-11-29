@@ -3627,6 +3627,11 @@ Huidige toewijzing: %s</translation>
         <translation>Terug</translation>
     </message>
     <message>
+        <source>Reset</source>
+        <comment>dialog_reset</comment>
+        <translation>Resetten</translation>
+    </message>
+    <message>
         <source>Controller Settings</source>
         <comment>action_input_settings</comment>
         <translation>Controllerinstellingen</translation>
@@ -6614,6 +6619,11 @@ Games met meerdere tracks in bin-formaat hebben een cuesheet (.cue) nodig om te 
         <translation>Schakelt automatisch naar de volgende schijf van de game wanneer de game de cd-rom stopt. Werkt niet bij alle games.</translation>
     </message>
     <message>
+        <source>Frame Rate</source>
+        <comment>settings_frame_rate</comment>
+        <translation>Framerate</translation>
+    </message>
+    <message>
         <source>Downsampling Display Scale</source>
         <comment>settings_downsample_scale</comment>
         <translation>Schaal voor downsamplingweergave</translation>
@@ -6624,6 +6634,201 @@ Games met meerdere tracks in bin-formaat hebben een cuesheet (.cue) nodig om te 
         <translation>Selecteert de resolutieschaal die op het uiteindelijke beeld wordt toegepast. Bij 1x wordt teruggeschaald naar de oorspronkelijke console-resolutie.</translation>
     </message>
     <message>
+        <source>Enable Texture Dumping</source>
+        <comment>settings_enable_texture_dumping</comment>
+        <translation>Textuurdumping inschakelen</translation>
+    </message>
+    <message>
+        <source>Enables dumping of textures to image files, which can be replaced. Not compatible with all games. Dumping can use a large amount of storage space.</source>
+        <comment>settings_summary_enable_texture_dumping</comment>
+        <translation>Maakt het mogelijk om texturen als afbeeldingsbestanden te dumpen, zodat ze kunnen worden vervangen. Werkt niet met alle games. Dumpen kan veel opslagruimte innemen.</translation>
+    </message>
+    <message>
+        <source>Always Track Uploads</source>
+        <comment>settings_always_track_uploads</comment>
+        <translation>Uploads altijd bijhouden</translation>
+    </message>
+    <message>
+        <source>Forces texture upload tracking to be enabled regardless of whether it is needed.</source>
+        <comment>settings_summary_always_track_uploads</comment>
+        <translation>Houdt textuuruploads altijd bij, ook als dat niet nodig is.</translation>
+    </message>
+    <message>
+        <source>Dump Replaced Textures</source>
+        <comment>settings_dump_replaced_textures</comment>
+        <translation>Vervangen texturen dumpen</translation>
+    </message>
+    <message>
+        <source>Dumps textures that have replacements already loaded.</source>
+        <comment>settings_summary_dump_replaced_textures</comment>
+        <translation>Dumpt texturen waarvoor al vervangingen zijn geladen.</translation>
+    </message>
+    <message>
+        <source>Enable VRAM Write Dumping</source>
+        <comment>settings_enable_vram_write_dumping</comment>
+        <translation>Dumpen van VRAM-schrijfbewerkingen inschakelen</translation>
+    </message>
+    <message>
+        <source>Writes backgrounds that can be replaced to the dump directory. Dumping can use a large amount of storage space.</source>
+        <comment>settings_summary_enable_vram_write_dumping</comment>
+        <translation>Slaat vervangbare achtergronden op in de dumpmap. Dumpen kan veel opslagruimte innemen.</translation>
+    </message>
+    <message>
+        <source>Texture Replacement Settings</source>
+        <comment>settings_texture_replacement_settings</comment>
+        <translation>Instellingen voor textuurvervanging</translation>
+    </message>
+    <message>
+        <source>These settings fine-tune the behavior of the texture replacement system.</source>
+        <comment>settings_summary_texture_replacement_settings</comment>
+        <translation>Met deze instellingen bepaal je nauwkeuriger hoe textuurvervanging werkt.</translation>
+    </message>
+    <message>
+        <source>This will restore all texture replacement settings in this dialog to their defaults. Do you want to continue?</source>
+        <comment>settings_texture_replacement_restore_defaults_message</comment>
+        <translation>Hiermee worden alle instellingen voor textuurvervanging in dit dialoogvenster teruggezet naar hun standaardwaarden. Wil je doorgaan?</translation>
+    </message>
+    <message>
+        <source>Texture Dumping Mode</source>
+        <comment>settings_category_texture_dumping_mode</comment>
+        <translation>Textuurdumpmodus</translation>
+    </message>
+    <message>
+        <source>Dump Texture Pages</source>
+        <comment>settings_dump_texture_pages</comment>
+        <translation>Textuurpagina's dumpen</translation>
+    </message>
+    <message>
+        <source>The texture dumping system can either operate in page mode, or write-tracking mode. Replacements can be loaded from either dump method.</source>
+        <comment>settings_summary_dump_texture_pages</comment>
+        <translation>Texturen kunnen per pagina worden gedumpt of door schrijfbewerkingen te volgen. Bij beide methoden kunnen vervangende texturen worden geladen.</translation>
+    </message>
+    <message>
+        <source>Dump Full Texture Pages</source>
+        <comment>settings_dump_full_texture_pages</comment>
+        <translation>Volledige textuurpagina's dumpen</translation>
+    </message>
+    <message>
+        <source>Dumps and replaces whole 256x256 texture pages instead of the regions that are drawn. Only applies in page mode.</source>
+        <comment>settings_summary_dump_full_texture_pages</comment>
+        <translation>Dumpt en vervangt volledige textuurpagina's van 256x256 in plaats van alleen de gebieden die worden getekend. Geldt alleen in paginamodus.</translation>
+    </message>
+    <message>
+        <source>Dump C16 Textures</source>
+        <comment>settings_dump_c16_textures</comment>
+        <translation>C16-texturen dumpen</translation>
+    </message>
+    <message>
+        <source>Dumps direct (16-bit) textures, which are mostly used for FMVs and post-processing. Leaving this off reduces garbage dumps, but some games require it.</source>
+        <comment>settings_summary_dump_c16_textures</comment>
+        <translation>Dumpt directe (16-bits) texturen, die vooral worden gebruikt voor videofragmenten (FMV) en nabewerking. Laat dit uitgeschakeld voor minder onnodige dumps. Sommige games hebben deze optie nodig.</translation>
+    </message>
+    <message>
+        <source>Reduce Palette Range</source>
+        <comment>settings_reduce_palette_range</comment>
+        <translation>Paletbereik verkleinen</translation>
+    </message>
+    <message>
+        <source>Reduces palettes to the colors that are used, reducing duplication and improving replacement reliability for 8-bit textures in some games, such as Metal Gear Solid.</source>
+        <comment>settings_summary_reduce_palette_range</comment>
+        <translation>Beperkt paletten tot de gebruikte kleuren. Dit vermindert het aantal dubbele dumps en maakt de vervanging van 8-bits texturen in sommige games, zoals Metal Gear Solid, betrouwbaarder.</translation>
+    </message>
+    <message>
+        <source>Write Tracking Options</source>
+        <comment>settings_category_write_tracking_options</comment>
+        <translation>Opties voor het volgen van schrijfbewerkingen</translation>
+    </message>
+    <message>
+        <source>Maximum Write Coalesce Width</source>
+        <comment>settings_max_vram_write_coalesce_width</comment>
+        <translation>Maximale breedte voor samenvoegen van schrijfbewerkingen</translation>
+    </message>
+    <message>
+        <source>Maximum Write Coalesce Height</source>
+        <comment>settings_max_vram_write_coalesce_height</comment>
+        <translation>Maximale hoogte voor samenvoegen van schrijfbewerkingen</translation>
+    </message>
+    <message>
+        <source>Merges VRAM writes up to this size with the previous write to the left or above. Needed for games that upload textures one line at a time.</source>
+        <comment>settings_summary_max_vram_write_coalesce_size</comment>
+        <translation>Voegt VRAM-schrijfbewerkingen tot deze grootte samen met de vorige schrijfbewerking links of erboven. Nodig voor games die texturen regel voor regel uploaden.</translation>
+    </message>
+    <message>
+        <source>Maximum Write Splits</source>
+        <comment>settings_max_vram_write_splits</comment>
+        <translation>Maximaal aantal gedeeltelijke overschrijvingen</translation>
+    </message>
+    <message>
+        <source>Determines how many times a VRAM write can be partially overwritten before it is no longer tracked. Needed for some games, such as Gran Turismo.</source>
+        <comment>settings_summary_max_vram_write_splits</comment>
+        <translation>Bepaalt hoe vaak een VRAM-schrijfbewerking gedeeltelijk mag worden overschreven voordat deze niet meer wordt gevolgd. Nodig voor sommige games, zoals Gran Turismo.</translation>
+    </message>
+    <message>
+        <source>Convert Copies To Writes</source>
+        <comment>settings_convert_copies_to_writes</comment>
+        <translation>Kopieën omzetten in schrijfbewerkingen</translation>
+    </message>
+    <message>
+        <source>Treats VRAM copies into a tracked write as new writes. Needed for games that build animated textures from copies, such as Final Fantasy VIII, but causes duplicate dumps.</source>
+        <comment>settings_summary_convert_copies_to_writes</comment>
+        <translation>Behandelt VRAM-kopieën naar een gevolgd schrijfgebied als nieuwe schrijfbewerkingen. Nodig voor games die geanimeerde texturen opbouwen uit kopieën, zoals Final Fantasy VIII, maar levert dubbele dumps op.</translation>
+    </message>
+    <message>
+        <source>Bilinear Replacement Scaling</source>
+        <comment>settings_replacement_scale_linear_filter</comment>
+        <translation>Vervangende texturen bilineair schalen</translation>
+    </message>
+    <message>
+        <source>Uses bilinear filtering to resize replacements when textures in the same page have different scales, or do not cover the whole page.</source>
+        <comment>settings_summary_replacement_scale_linear_filter</comment>
+        <translation>Gebruikt bilineaire filtering om vervangende texturen te schalen wanneer texturen op dezelfde pagina verschillende schalen hebben of niet de hele pagina vullen.</translation>
+    </message>
+    <message>
+        <source>Texture Dumping Options</source>
+        <comment>settings_category_texture_dumping_options</comment>
+        <translation>Opties voor het dumpen van texturen</translation>
+    </message>
+    <message>
+        <source>Dump Size Threshold Width</source>
+        <comment>settings_dump_texture_width_threshold</comment>
+        <translation>Minimale breedte voor dumpen</translation>
+    </message>
+    <message>
+        <source>Determines the minimum size of a texture that will be dumped. Textures with a size smaller than this value will be ignored.</source>
+        <comment>settings_summary_dump_texture_width_threshold</comment>
+        <translation>Bepaalt de minimale grootte van een textuur die wordt gedumpt. Texturen die kleiner zijn dan deze waarde worden genegeerd.</translation>
+    </message>
+    <message>
+        <source>Dump Size Threshold Height</source>
+        <comment>settings_dump_texture_height_threshold</comment>
+        <translation>Minimale hoogte voor dumpen</translation>
+    </message>
+    <message>
+        <source>Set Alpha Channel</source>
+        <comment>settings_dump_set_alpha_channel</comment>
+        <translation>Alfakanaal instellen</translation>
+    </message>
+    <message>
+        <source>Dumps textures with every pixel opaque, ignoring semi-transparency.</source>
+        <comment>settings_summary_dump_texture_set_alpha_channel</comment>
+        <translation>Dumpt texturen met alle pixels volledig ondoorzichtig. Gedeeltelijke transparantie wordt genegeerd.</translation>
+    </message>
+    <message>
+        <source>Dumps backgrounds with every pixel opaque, ignoring semi-transparency.</source>
+        <comment>settings_summary_dump_vram_write_set_alpha_channel</comment>
+        <translation>Dumpt achtergronden met alle pixels volledig ondoorzichtig. Gedeeltelijke transparantie wordt genegeerd.</translation>
+    </message>
+    <message>
+        <source>Background Dumping Options</source>
+        <comment>settings_category_background_dumping_options</comment>
+        <translation>Opties voor het dumpen van achtergronden</translation>
+    </message>
+    <message>
+        <source>Determines the minimum size of a VRAM write that will be dumped, in background dumping mode. Uploads smaller than this size will be ignored.</source>
+        <comment>settings_summary_dump_vram_write_width_threshold</comment>
+        <translation>Bepaalt de minimale grootte van een VRAM-schrijfbewerking die wordt gedumpt in de modus voor achtergronddumping. Kleinere uploads worden genegeerd.</translation>
+    </message>
+    <message>
         <source>Reset SPU On Game Start</source>
         <comment>settings_reset_spu_on_game_start</comment>
         <translation>SPU resetten bij starten van spel</translation>
@@ -6632,6 +6837,166 @@ Games met meerdere tracks in bin-formaat hebben een cuesheet (.cue) nodig om te 
         <source>Resets the SPU when the game starts, removing leftover BIOS reverb echoes in games that do not initialize it. Has no effect when fast booting.</source>
         <comment>settings_summary_reset_spu_on_game_start</comment>
         <translation>Reset de SPU wanneer het spel start en verwijdert achtergebleven BIOS-galm in spellen die de SPU niet initialiseren. Heeft geen effect bij snel opstarten.</translation>
+    </message>
+    <message>
+        <source>Disable Compute Shaders</source>
+        <comment>settings_disable_compute_shaders</comment>
+        <translation>Compute-shaders uitschakelen</translation>
+    </message>
+    <message>
+        <source>Prevents the use of compute shaders. Useful for testing broken graphics drivers.</source>
+        <comment>settings_summary_disable_compute_shaders</comment>
+        <translation>Voorkomt het gebruik van compute-shaders. Handig bij het testen van grafische stuurprogramma's die niet goed werken.</translation>
+    </message>
+    <message>
+        <source>Disable Compressed Textures</source>
+        <comment>settings_disable_compressed_textures</comment>
+        <translation>Gecomprimeerde texturen uitschakelen</translation>
+    </message>
+    <message>
+        <source>Prevents the use of compressed textures. Useful for testing broken graphics drivers.</source>
+        <comment>settings_summary_disable_compressed_textures</comment>
+        <translation>Voorkomt het gebruik van gecomprimeerde texturen. Handig bij het testen van grafische stuurprogramma's die niet goed werken.</translation>
+    </message>
+    <message>
+        <source>Disable Memory Import</source>
+        <comment>settings_disable_memory_import</comment>
+        <translation>Geheugenimport uitschakelen</translation>
+    </message>
+    <message>
+        <source>Prevents the use of host memory importing. Useful for testing broken graphics drivers.</source>
+        <comment>settings_summary_disable_memory_import</comment>
+        <translation>Voorkomt dat geheugen van het hostsysteem wordt geïmporteerd. Handig bij het testen van grafische stuurprogramma's die niet goed werken.</translation>
+    </message>
+    <message>
+        <source>Disable Rasterizer Order Views</source>
+        <comment>settings_disable_raster_order_views</comment>
+        <translation>Rasterizer-order views uitschakelen</translation>
+    </message>
+    <message>
+        <source>Prevents the use of rasterizer order views. Useful for testing broken graphics drivers.</source>
+        <comment>settings_summary_disable_raster_order_views</comment>
+        <translation>Voorkomt het gebruik van rasterizer-order views. Handig bij het testen van grafische stuurprogramma's die niet goed werken.</translation>
+    </message>
+    <message>
+        <source>Wireframe Rendering</source>
+        <comment>settings_wireframe_mode</comment>
+        <translation>Rendering met draadmodel</translation>
+    </message>
+    <message>
+        <source>Overlays or replaces normal triangle drawing with a wireframe/line view.</source>
+        <comment>settings_summary_wireframe_mode</comment>
+        <translation>Toont een draadmodel of lijnweergave over de normale driehoeken heen of vervangt de driehoeken daarmee.</translation>
+    </message>
+    <message>
+        <source>Disable Textures</source>
+        <comment>settings_disable_textures</comment>
+        <translation>Texturen uitschakelen</translation>
+    </message>
+    <message>
+        <source>Disables texture emulation in the GPU, forcing all primitives to only show vertex colours.</source>
+        <comment>settings_summary_disable_textures</comment>
+        <translation>Schakelt textuuremulatie in de GPU uit, zodat alle primitieven alleen met vertexkleuren worden weergegeven.</translation>
+    </message>
+    <message>
+        <source>Disable Vertex Lighting</source>
+        <comment>settings_disable_vertex_lighting</comment>
+        <translation>Vertexbelichting uitschakelen</translation>
+    </message>
+    <message>
+        <source>Disables vertex lighting in the GPU, forcing all primitives to only show raw texture colours.</source>
+        <comment>settings_summary_disable_vertex_lighting</comment>
+        <translation>Schakelt vertexbelichting in de GPU uit, zodat alle primitieven alleen met onbewerkte textuurkleuren worden weergegeven.</translation>
+    </message>
+    <message>
+        <source>Enable Recompiler Memory Exceptions</source>
+        <comment>settings_recompiler_memory_exceptions</comment>
+        <translation>Geheugenuitzonderingen voor de recompiler inschakelen</translation>
+    </message>
+    <message>
+        <source>Enables alignment and bus exceptions. Not needed for any known games.</source>
+        <comment>settings_summary_recompiler_memory_exceptions</comment>
+        <translation>Schakelt uitzonderingen voor onjuist uitgelijnde adressen en busfouten in. Geen van de bekende games heeft dit nodig.</translation>
+    </message>
+    <message>
+        <source>Depth Test Transparent Polygons</source>
+        <comment>settings_pgxp_transparent_depth_test</comment>
+        <translation>Dieptetest voor transparante polygonen</translation>
+    </message>
+    <message>
+        <source>Enables depth testing for semi-transparent polygons. Usually these include shadows, and tend to clip through the ground when depth testing is enabled.</source>
+        <comment>settings_summary_pgxp_transparent_depth_test</comment>
+        <translation>Schakelt de dieptetest in voor gedeeltelijk transparante polygonen. Dit zijn meestal schaduwen, die doorgaans deels wegvallen waar ze door de grond lopen als de dieptetest is ingeschakeld.</translation>
+    </message>
+    <message>
+        <source>Geometry Tolerance</source>
+        <comment>settings_pgxp_tolerance</comment>
+        <translation>Geometrietolerantie</translation>
+    </message>
+    <message>
+        <source>Sets a threshold for discarding precise values when exceeded. May help with glitches in some games.</source>
+        <comment>settings_summary_pgxp_tolerance</comment>
+        <translation>Stelt een drempel in waarboven nauwkeurige waarden worden verworpen. Kan helpen bij grafische problemen in sommige games.</translation>
+    </message>
+    <message>
+        <source>Runahead for Analog Input</source>
+        <comment>settings_runahead_for_analog_input</comment>
+        <translation>Vooruit simuleren voor analoge invoer</translation>
+    </message>
+    <message>
+        <source>Activates runahead when analog input changes, which significantly increases system requirements.</source>
+        <comment>settings_summary_runahead_for_analog_input</comment>
+        <translation>Simuleert vooruit wanneer analoge invoer verandert. Hierdoor gaan de systeemvereisten aanzienlijk omhoog.</translation>
+    </message>
+    <message>
+        <source>Load Devices From Save States</source>
+        <comment>settings_load_devices_from_save_states</comment>
+        <translation>Apparaten uit save states laden</translation>
+    </message>
+    <message>
+        <source>When enabled, memory cards and controllers will be overwritten when save states are loaded.</source>
+        <comment>settings_summary_load_devices_from_save_states</comment>
+        <translation>Als dit is ingeschakeld, worden geheugenkaarten en controllers overschreven wanneer save states worden geladen.</translation>
+    </message>
+    <message>
+        <source>Disable Speedup on MDEC</source>
+        <comment>settings_disable_speedup_on_mdec</comment>
+        <translation>Versnelling bij MDEC uitschakelen</translation>
+    </message>
+    <message>
+        <source>Tries to detect FMVs and disable read speedup during games that don&apos;t use XA streaming audio.</source>
+        <comment>settings_summary_disable_speedup_on_mdec</comment>
+        <translation>Probeert FMV's te detecteren en leesversnelling uit te schakelen tijdens games die geen XA-streamingaudio gebruiken.</translation>
+    </message>
+    <message>
+        <source>Allow Booting Without SBI File</source>
+        <comment>settings_allow_booting_without_sbi_file</comment>
+        <translation>Opstarten zonder SBI-bestand toestaan</translation>
+    </message>
+    <message>
+        <source>Allows booting to continue even without a required SBI file. These games will not run correctly.</source>
+        <comment>settings_summary_allow_booting_without_sbi_file</comment>
+        <translation>Hiermee kan het opstarten doorgaan zonder een vereist SBI-bestand. Deze games werken niet correct.</translation>
+    </message>
+    <message>
+        <source>Show GPU Usage</source>
+        <comment>settings_show_gpu</comment>
+        <translation>GPU-gebruik weergeven</translation>
+    </message>
+    <message>
+        <source>Shows the host&apos;s GPU usage in the top-right corner of the display.</source>
+        <comment>settings_summary_show_gpu</comment>
+        <translation>Toont het GPU-gebruik van het hostsysteem rechtsboven in beeld.</translation>
+    </message>
+    <message>
+        <source>Log File Timestamps</source>
+        <comment>settings_log_file_timestamps</comment>
+        <translation>Tijdstempels in logbestanden</translation>
+    </message>
+    <message>
+        <source>Includes the elapsed time since the application start in file logs.</source>
+        <comment>settings_summary_log_file_timestamps</comment>
+        <translation>Vermeldt in logbestanden hoeveel tijd er sinds het starten van de applicatie is verstreken.</translation>
     </message>
     <message>
         <source>Depth Clear Threshold</source>
@@ -7127,11 +7492,6 @@ Wil je er nu één importeren?</translation>
         <source>Determines which algorithm is used to convert interlaced frames to progressive for display on your system.</source>
         <comment>settings_summary_deinterlacing_mode</comment>
         <translation>Bepaalt welk algoritme wordt gebruikt om geïnterlinieerde frames voor weergave op uw systeem om te zetten naar progressieve frames.</translation>
-    </message>
-    <message>
-        <source>Force Video Timing</source>
-        <comment>settings_force_video_timing</comment>
-        <translation>Videotiming forceren</translation>
     </message>
     <message>
         <source>Utilizes the chosen frame rate regardless of the game&apos;s setting.</source>
@@ -9763,14 +10123,6 @@ Deze waarschuwing wordt maar een keer getoond.</translation>
         <source>Controller {} is locked to digital mode by the game.</source>
         <translation>Controller {} is door de game vergrendeld op digitale modus.</translation>
     </message>
-    <message>
-        <source>Controller {} switched to JogCon mode.</source>
-        <translation>Controller {} overgeschakeld naar JogCon-modus.</translation>
-    </message>
-    <message>
-        <source>Controller {} switched to Digital mode.</source>
-        <translation>Controller {} overgeschakeld naar digitale modus.</translation>
-    </message>
 </context>
 <context>
     <name>ControllerBindingWidget</name>
@@ -9841,6 +10193,12 @@ Deze waarschuwing wordt maar een keer getoond.</translation>
     <message>
         <source>Controller %1 %2</source>
         <translation>Controller %1 %2</translation>
+    </message>
+    <message>
+        <source>No controller is connected to Controller Port %1.
+Select a controller type above to connect one.</source>
+        <translation>Er is geen controller aangesloten op controllerpoort %1.
+Selecteer hierboven een type controller om er een aan te sluiten.</translation>
     </message>
 </context>
 <context>
@@ -9991,6 +10349,10 @@ Deze waarschuwing wordt maar een keer getoond.</translation>
     <message>
         <source>Select</source>
         <translation>Select</translation>
+    </message>
+    <message>
+        <source>Mode LED</source>
+        <translation>Modus-led</translation>
     </message>
     <message>
         <source>Face Buttons</source>
@@ -10501,6 +10863,10 @@ Deze waarschuwing wordt maar een keer getoond.</translation>
     <message>
         <source>R</source>
         <translation>R</translation>
+    </message>
+    <message>
+        <source>Mode LED</source>
+        <translation>Modus-led</translation>
     </message>
     <message>
         <source>Face Buttons</source>
@@ -13000,12 +13366,24 @@ Als u op Resetten klikt, wordt het serienummer teruggezet naar de waarde die uit
         <translation>Kopieert de globale controllerconfiguratie naar deze game.</translation>
     </message>
     <message>
+        <source>Copy</source>
+        <translation>Kopiëren</translation>
+    </message>
+    <message>
         <source>Copy Global Settings</source>
         <translation>Globale instellingen kopiëren</translation>
     </message>
     <message>
         <source>Copy Settings</source>
         <translation>Instellingen kopiëren</translation>
+    </message>
+    <message>
+        <source>Copy media capture settings</source>
+        <translation>Instellingen voor media-opname kopiëren</translation>
+    </message>
+    <message>
+        <source>Copy post-processing settings</source>
+        <translation>Instellingen voor nabewerking kopiëren</translation>
     </message>
     <message>
         <source>Cover Settings</source>
@@ -13620,6 +13998,14 @@ De fout was:</translation>
     <message>
         <source>Mute CD Audio</source>
         <translation>CD-audio dempen</translation>
+    </message>
+    <message>
+        <source>Mute On Focus Loss</source>
+        <translation>Geluid dempen wanneer het venster de focus verliest</translation>
+    </message>
+    <message>
+        <source>Mutes the audio when you minimize the window or switch to another application, and unmutes when you switch back.</source>
+        <translation>Dempt het geluid als je het venster minimaliseert of naar een andere applicatie overschakelt. Als je terugkeert, wordt het geluid weer ingeschakeld.</translation>
     </message>
     <message>
         <source>No Game Selected</source>
@@ -14964,6 +15350,14 @@ Controleer uw gebruikersnaam en wachtwoord en probeer het opnieuw.</translation>
     <message>
         <source>Record</source>
         <translation>Opnemen</translation>
+    </message>
+    <message>
+        <source>Reduce Idle Frame Rate</source>
+        <translation>Framerate bij inactiviteit verlagen</translation>
+    </message>
+    <message>
+        <source>Reduces the frame rate of the interface when you switch to another application, to save power.</source>
+        <translation>Verlaagt de framerate van de interface om energie te besparen wanneer je naar een andere applicatie overschakelt.</translation>
     </message>
     <message>
         <source>Release Date: </source>
@@ -20143,6 +20537,14 @@ Shift-klik om meerdere bindingen in te stellen.</translation>
         <translation>Starten in Big Picture-modus</translation>
     </message>
     <message>
+        <source>Mute On Focus Loss</source>
+        <translation>Geluid dempen wanneer het venster de focus verliest</translation>
+    </message>
+    <message>
+        <source>Reduce Big Picture Idle Frame Rate</source>
+        <translation>Framerate van Big Picture bij inactiviteit verlagen</translation>
+    </message>
+    <message>
         <source>Enable Discord Presence</source>
         <translation>Discord-aanwezigheid inschakelen</translation>
     </message>
@@ -20269,6 +20671,14 @@ Shift-klik om meerdere bindingen in te stellen.</translation>
     <message>
         <source>Pauses the emulator when you minimize the window or switch to another application, and unpauses when you switch back.</source>
         <translation>Pauzeert de emulator wanneer u het venster minimaliseert of naar een andere applicatie overschakelt, en hervat de emulatie wanneer u terugschakelt.</translation>
+    </message>
+    <message>
+        <source>Mutes the audio when you minimize the window or switch to another application, and unmutes when you switch back.</source>
+        <translation>Dempt het geluid als je het venster minimaliseert of naar een andere applicatie overschakelt. Als je terugkeert, wordt het geluid weer ingeschakeld.</translation>
+    </message>
+    <message>
+        <source>Reduces the frame rate of the Big Picture UI and pause menus when you switch to another application, to save power.</source>
+        <translation>Verlaagt de framerate van de Big Picture-interface en pauzemenu's om energie te besparen wanneer je naar een andere applicatie overschakelt.</translation>
     </message>
     <message>
         <source>Pauses the emulator when a controller with bindings is disconnected.</source>
@@ -20585,6 +20995,10 @@ Shift-klik om meerdere bindingen in te stellen.</translation>
     <message>
         <source>Number of frames that the trigger is held for an off-screen shot.</source>
         <translation>Aantal frames dat de trigger wordt ingedrukt voor een schot buiten beeld.</translation>
+    </message>
+    <message>
+        <source>Off-Screen Release Frames</source>
+        <translation>Aantal frames na het loslaten van de trekker bij een schot buiten beeld</translation>
     </message>
     <message>
         <source>Number of frames that the Justifier is pointed out-of-bounds after the trigger is released, for an off-screen shot.</source>
@@ -22807,6 +23221,10 @@ Fout: {1}</translation>
         <translation>Zonder teken</translation>
     </message>
     <message>
+        <source>Also controls how values are displayed in the results table.</source>
+        <translation>Bepaalt ook hoe waarden in de resultatentabel worden weergegeven.</translation>
+    </message>
+    <message>
         <source>Decimal</source>
         <translation>Decimaal</translation>
     </message>
@@ -22835,8 +23253,8 @@ Fout: {1}</translation>
         <translation>Operator:</translation>
     </message>
     <message>
-        <source>Any Value (&apos;New Search&apos; or &apos;Reset Result Value&apos;)</source>
-        <translation>Elke waarde (&apos;Nieuwe zoekopdracht&apos; of &apos;Resultaatwaarde resetten&apos;)</translation>
+        <source>Any Value (New Search)</source>
+        <translation>Elke waarde (nieuwe zoekopdracht)</translation>
     </message>
     <message>
         <source>Less Than Previous Result</source>
@@ -22923,6 +23341,10 @@ Fout: {1}</translation>
         <translation>BIOS</translation>
     </message>
     <message>
+        <source>Custom</source>
+        <translation>Aangepast</translation>
+    </message>
+    <message>
         <source>Result Count:</source>
         <translation>Aantal resultaten:</translation>
     </message>
@@ -22943,12 +23365,24 @@ Fout: {1}</translation>
         <translation>Resultaten wissen</translation>
     </message>
     <message>
-        <source>Add Selected Results To Watch List</source>
-        <translation>Geselecteerde resultaten aan volglijst toevoegen</translation>
+        <source>Watch Selected</source>
+        <translation>Geselecteerde waarden volgen</translation>
     </message>
     <message>
-        <source>Simple Cheat Code or Description</source>
-        <translation>Eenvoudige cheatcode of beschrijving</translation>
+        <source>Description</source>
+        <translation>Beschrijving</translation>
+    </message>
+    <message>
+        <source>Add Address</source>
+        <translation>Adres toevoegen</translation>
+    </message>
+    <message>
+        <source>Toggle Freeze</source>
+        <translation>Waarde vastzetten of vrijgeven</translation>
+    </message>
+    <message>
+        <source>Remove Selected</source>
+        <translation>Geselecteerde verwijderen</translation>
     </message>
     <message>
         <source>Type</source>
@@ -22965,18 +23399,6 @@ Fout: {1}</translation>
     <message>
         <source>Save Watch</source>
         <translation>Volglijst opslaan</translation>
-    </message>
-    <message>
-        <source>Add Manual Address</source>
-        <translation>Handmatig adres toevoegen</translation>
-    </message>
-    <message>
-        <source>Freeze Selected Entries</source>
-        <translation>Geselecteerde items bevriezen</translation>
-    </message>
-    <message>
-        <source>Remove Selected Entries</source>
-        <translation>Geselecteerde items verwijderen</translation>
     </message>
     <message>
         <source>Byte</source>
@@ -23003,8 +23425,52 @@ Fout: {1}</translation>
         <translation>Word met teken</translation>
     </message>
     <message>
-        <source>Address of RAM for HxD Usage: 0x%1</source>
-        <translation>RAM-adres voor gebruik met HxD: 0x%1</translation>
+        <source>%1 (initial value %2)</source>
+        <translation>%1 (beginwaarde %2)</translation>
+    </message>
+    <message>
+        <source>Host RAM Address: 0x%1</source>
+        <translation>RAM-adres op het hostsysteem: 0x%1</translation>
+    </message>
+    <message>
+        <source>Open in Memory Editor</source>
+        <translation>Openen in geheugeneditor</translation>
+    </message>
+    <message>
+        <source>Copy Address</source>
+        <translation>Adres kopiëren</translation>
+    </message>
+    <message>
+        <source>Copy Code</source>
+        <translation>Code kopiëren</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Verwijderen</translation>
+    </message>
+    <message>
+        <source>No matches found. Adjust the search parameters and click New Search.</source>
+        <translation>Geen overeenkomsten gevonden. Pas de zoekparameters aan en klik op Nieuwe zoekopdracht.</translation>
+    </message>
+    <message>
+        <source>No results. Choose search parameters and click New Search.</source>
+        <translation>Geen resultaten. Kies zoekparameters en klik op Nieuwe zoekopdracht.</translation>
+    </message>
+    <message>
+        <source>Select results above and click Watch Selected, or add an address manually.</source>
+        <translation>Selecteer hierboven resultaten en klik op Geselecteerde waarden volgen, of voeg handmatig een adres toe.</translation>
+    </message>
+    <message>
+        <source>Double-click to change the value.</source>
+        <translation>Dubbelklik om de waarde te wijzigen.</translation>
+    </message>
+    <message>
+        <source>%1 (showing first %2)</source>
+        <translation>%1 (eerste %2 weergegeven)</translation>
+    </message>
+    <message>
+        <source>Double-click to edit the description.</source>
+        <translation>Dubbelklik om de beschrijving te bewerken.</translation>
     </message>
     <message>
         <source>Enter manual address:</source>
@@ -23017,10 +23483,6 @@ Fout: {1}</translation>
     <message>
         <source>Failed to open memory editor at specified address.</source>
         <translation>Kan de geheugeneditor niet openen op het opgegeven adres.</translation>
-    </message>
-    <message>
-        <source>%1 (only showing first %2)</source>
-        <translation>%1 (alleen de eerste %2 worden weergegeven)</translation>
     </message>
 </context>
 <context>
@@ -25847,6 +26309,14 @@ Alle huidige instellingswaarden worden overschreven.
 Wilt u doorgaan?</translation>
     </message>
     <message>
+        <source>Copy post-processing settings</source>
+        <translation>Instellingen voor nabewerking kopiëren</translation>
+    </message>
+    <message>
+        <source>Copy media capture settings</source>
+        <translation>Instellingen voor media-opname kopiëren</translation>
+    </message>
+    <message>
         <source>Per-game configuration copied from global settings.</source>
         <translation>Spelspecifieke configuratie gekopieerd uit de globale instellingen.</translation>
     </message>
@@ -26938,6 +27408,10 @@ Dit kan komen doordat uw GPU de gekozen renderer ({1}) niet ondersteunt of doord
         <translation>Textuurdumpmodus</translation>
     </message>
     <message>
+        <source>Reduces palettes to the colors that are used, reducing duplication and improving replacement reliability for 8-bit textures in some games, such as Metal Gear Solid.</source>
+        <translation>Beperkt paletten tot de gebruikte kleuren. Dit vermindert het aantal dubbele dumps en maakt de vervanging van 8-bits texturen in sommige games, zoals Metal Gear Solid, betrouwbaarder.</translation>
+    </message>
+    <message>
         <source>Reduce Palette Range</source>
         <translation>Paletbereik verkleinen</translation>
     </message>
@@ -26946,8 +27420,16 @@ Dit kan komen doordat uw GPU de gekozen renderer ({1}) niet ondersteunt of doord
         <translation>Textuurpagina&apos;s dumpen</translation>
     </message>
     <message>
+        <source>Dumps direct (16-bit) textures, which are mostly used for FMVs and post-processing. Leaving this off reduces garbage dumps, but some games require it.</source>
+        <translation>Dumpt directe (16-bits) texturen, die vooral worden gebruikt voor videofragmenten (FMV) en nabewerking. Laat dit uitgeschakeld voor minder onnodige dumps. Sommige games hebben deze optie nodig.</translation>
+    </message>
+    <message>
         <source>Dump C16 Textures</source>
         <translation>C16-texturen dumpen</translation>
+    </message>
+    <message>
+        <source>Dumps and replaces whole 256x256 texture pages instead of the regions that are drawn. Only applies in page mode.</source>
+        <translation>Dumpt en vervangt volledige textuurpagina's van 256x256 in plaats van alleen de gebieden die worden getekend. Geldt alleen in paginamodus.</translation>
     </message>
     <message>
         <source>Dump Full Texture Pages</source>
@@ -26962,6 +27444,10 @@ Dit kan komen doordat uw GPU de gekozen renderer ({1}) niet ondersteunt of doord
         <translation>Opties voor schrijfvolgen</translation>
     </message>
     <message>
+        <source>Merges VRAM writes up to this size with the previous write to the left or above. Needed for games that upload textures one line at a time.</source>
+        <translation>Voegt VRAM-schrijfbewerkingen tot deze grootte samen met de vorige schrijfbewerking links of erboven. Nodig voor games die texturen regel voor regel uploaden.</translation>
+    </message>
+    <message>
         <source>Maximum Write Coalesce Size:</source>
         <translation>Maximale samenvoegingsgrootte voor schrijven:</translation>
     </message>
@@ -26974,12 +27460,24 @@ Dit kan komen doordat uw GPU de gekozen renderer ({1}) niet ondersteunt of doord
         <translation>x</translation>
     </message>
     <message>
+        <source>Determines how many times a VRAM write can be partially overwritten before it is no longer tracked. Needed for some games, such as Gran Turismo.</source>
+        <translation>Bepaalt hoe vaak een VRAM-schrijfbewerking gedeeltelijk mag worden overschreven voordat deze niet meer wordt gevolgd. Nodig voor sommige games, zoals Gran Turismo.</translation>
+    </message>
+    <message>
         <source>Maximum Write Splits:</source>
         <translation>Maximaal aantal schrijfsplitsingen:</translation>
     </message>
     <message>
+        <source>Treats VRAM copies into a tracked write as new writes. Needed for games that build animated textures from copies, such as Final Fantasy VIII, but causes duplicate dumps.</source>
+        <translation>Behandelt VRAM-kopieën naar een gevolgd schrijfgebied als nieuwe schrijfbewerkingen. Nodig voor games die geanimeerde texturen opbouwen uit kopieën, zoals Final Fantasy VIII, maar levert dubbele dumps op.</translation>
+    </message>
+    <message>
         <source>Convert Copies To Writes</source>
         <translation>Kopieën omzetten in schrijfbewerkingen</translation>
+    </message>
+    <message>
+        <source>Uses bilinear filtering to resize replacements when textures in the same page have different scales, or do not cover the whole page.</source>
+        <translation>Gebruikt bilineaire filtering om vervangende texturen te schalen wanneer texturen op dezelfde pagina verschillende schalen hebben of niet de hele pagina vullen.</translation>
     </message>
     <message>
         <source>Bilinear Replacement Scaling</source>
@@ -26994,6 +27492,10 @@ Dit kan komen doordat uw GPU de gekozen renderer ({1}) niet ondersteunt of doord
         <translation>Drempelwaarde voor dumpgrootte:</translation>
     </message>
     <message>
+        <source>Dumps textures with every pixel opaque, ignoring semi-transparency.</source>
+        <translation>Dumpt texturen met alle pixels volledig ondoorzichtig. Gedeeltelijke transparantie wordt genegeerd.</translation>
+    </message>
+    <message>
         <source>Set Alpha Channel</source>
         <translation>Alfakanaal instellen</translation>
     </message>
@@ -27004,6 +27506,10 @@ Dit kan komen doordat uw GPU de gekozen renderer ({1}) niet ondersteunt of doord
     <message>
         <source>Background Dumping Options</source>
         <translation>Opties voor achtergronddumping</translation>
+    </message>
+    <message>
+        <source>Dumps backgrounds with every pixel opaque, ignoring semi-transparency.</source>
+        <translation>Dumpt achtergronden met alle pixels volledig ondoorzichtig. Gedeeltelijke transparantie wordt genegeerd.</translation>
     </message>
     <message>
         <source>Determines the minimum size of a VRAM write that will be dumped, in background dumping mode. Uploads smaller than this size will be ignored.</source>
