@@ -46,7 +46,8 @@ public:
   /// Returns the minimum granularity of blocks which sync objects will be created around.
   virtual u32 GetChunkSize() const = 0;
 
-  static std::unique_ptr<OpenGLStreamBuffer> Create(GLenum target, u32 size, Error* error = nullptr);
+  static std::unique_ptr<OpenGLStreamBuffer> Create(GLenum target, u32 size, Error* error = nullptr,
+                                                    bool coherent = true);
 
 protected:
   OpenGLStreamBuffer(GLenum target, GLuint buffer_id, u32 size);

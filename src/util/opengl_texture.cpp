@@ -981,7 +981,11 @@ std::unique_ptr<GPUTextureBuffer> OpenGLDevice::CreateTextureBuffer(GPUTextureBu
   }
 
   const GLenum target = (use_ssbo ? GL_SHADER_STORAGE_BUFFER : GL_TEXTURE_BUFFER);
-  std::unique_ptr<OpenGLStreamBuffer> buffer = OpenGLStreamBuffer::Create(target, buffer_size, error);
+
+  // Adreno reads stale texel buffer data from coherent persistent mappings when the GPU has caught up with the CPU
+  // between uploads (e.g. readbacks between writes). Explicit flushes work around it.
+  const bool coherent = (m_driver_type != GPUDriverType::QualcommProprietary);
+  std::unique_ptr<OpenGLStreamBuffer> buffer = OpenGLStreamBuffer::Create(target, buffer_size, error, coherent);
   if (!buffer)
     return {};
   buffer->Unbind();
