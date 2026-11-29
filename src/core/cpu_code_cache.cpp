@@ -89,12 +89,12 @@ static bool IsInCodeBuffer(const void* pc);
 
 static Block* LookupBlock(u32 pc);
 static Block* CreateBlock(u32 pc, const BlockInstructionList& instructions, const BlockMetadata& metadata);
-static bool HasBlockLUT(u32 pc);
 static bool IsBlockCodeCurrent(const Block* block);
 static bool RevalidateBlock(Block* block);
 static PageProtectionMode GetProtectionModeForPC(u32 pc);
 static PageProtectionMode GetProtectionModeForBlock(const Block* block);
-static bool ReadBlockInstructions(u32 start_pc, BlockInstructionList* instructions, BlockMetadata* metadata);
+static bool ReadBlockInstructions(u32 start_pc, BlockInstructionList* instructions, BlockMetadata* metadata,
+                                  bool* was_failed_instruction_fetch);
 static void DetectVWaitIdleLoop(u32 start_pc, u32 pc, BlockInstructionList* instructions, BlockMetadata* metadata);
 static void FillBlockRegInfo(Block* block);
 static void CopyRegInfo(InstructionInfo* dst, const InstructionInfo* src);
@@ -121,9 +121,9 @@ static void RemoveBackpatchInfoForRange(const void* host_code, u32 size);
 namespace {
 struct Locals
 {
-  const void** lut_sentinel_tables = nullptr; // Unreachable code table, followed by the unallocated code table.
-  std::vector<u8*> lut_chunks;                // Backing storage for tables, allocated on demand.
-  u32 lut_tables_used = 0;                    // Number of tables handed out from the chunks.
+  const void** lut_unallocated_table = nullptr; // Code table shared by all slots without a table.
+  std::vector<u8*> lut_chunks;                  // Backing storage for tables, allocated on demand.
+  u32 lut_tables_used = 0;                      // Number of tables handed out from the chunks.
   std::vector<Block*> blocks;
 
   BlockLinkMap block_links;
@@ -261,12 +261,6 @@ void CPU::CodeCache::Initialize()
   Reset();
 }
 
-void CPU::CodeCache::ReallocateLUTs()
-{
-  AllocateLUTs();
-  Reset();
-}
-
 void CPU::CodeCache::Shutdown()
 {
   ClearBlocks();
@@ -291,64 +285,23 @@ void CPU::CodeCache::Execute()
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
 namespace CPU::CodeCache {
-static constexpr u32 GetLUTTableCount(u32 start, u32 end)
-{
-  return (((end - 1) >> LUT_TABLE_SHIFT) - (start >> LUT_TABLE_SHIFT)) + 1;
-}
-
 static constexpr u32 LUT_CHUNK_SIZE = 1024 * 1024;
 } // namespace CPU::CodeCache
 
 void CPU::CodeCache::AllocateLUTs()
 {
-  // Each segment has RAM, EXP1 and BIOS. RAM covers the 8MB window at minimum, so the mirrors of smaller RAM sizes
-  // are reachable. EXP1 is only needed when there is a device to execute code from.
-  const u32 ram_lut_size = std::max<u32>(g_bus.ram_size, Bus::RAM_DEFAULT_SIZE * 4);
-  const bool exp1_enabled = (g_settings.pio_device_type != PIODeviceType::None);
-  std::array<std::pair<VirtualMemoryAddress, VirtualMemoryAddress>, 9> ranges;
-  u32 num_ranges = 0;
-  for (const VirtualMemoryAddress segment : {0x00000000u, 0x80000000u, 0xA0000000u})
+  // Unallocated table, filled by ResetCodeLUT(), since it's only dispatched by the recompiler.
+  if (!s_locals.lut_unallocated_table)
   {
-    ranges[num_ranges++] = {segment, segment + ram_lut_size};
-    if (exp1_enabled)
-      ranges[num_ranges++] = {segment | 0x1F000000u, segment | 0x1F060000u};
-    ranges[num_ranges++] = {segment | 0x1FC00000u, segment | 0x1FC80000u};
-  }
-
-  u32 num_tables = 0;
-  for (u32 i = 0; i < num_ranges; i++)
-    num_tables += GetLUTTableCount(ranges[i].first, ranges[i].second);
-
-  INFO_LOG("{} code LUT tables reachable for {} MB RAM{}, allocated on demand", num_tables, ram_lut_size / 1048576,
-           exp1_enabled ? " and EXP1" : "");
-
-  // Unreachable and unallocated tables. Filled by ResetCodeLUT(), since they're only dispatched by the recompiler.
-  if (!s_locals.lut_sentinel_tables)
-  {
-    s_locals.lut_sentinel_tables = static_cast<const void**>(std::malloc(sizeof(const void*) * LUT_TABLE_SIZE * 2));
-    if (!s_locals.lut_sentinel_tables) [[unlikely]]
+    s_locals.lut_unallocated_table = static_cast<const void**>(std::malloc(sizeof(const void*) * LUT_TABLE_SIZE));
+    if (!s_locals.lut_unallocated_table) [[unlikely]]
       Panic("Failed to allocate code LUTs");
   }
 
-  CodeLUT const unreachable_table = s_locals.lut_sentinel_tables;
-  CodeLUT const unallocated_table = s_locals.lut_sentinel_tables + LUT_TABLE_SIZE;
-
-  // Mark everything as unreachable to begin with. Tables are allocated when the first block in them is created.
-  for (u32 i = 0; i < LUT_TABLE_COUNT; i++)
-  {
-    g_code_lut[i] = unreachable_table;
-    s_block_lut[i] = nullptr;
-  }
+  // Tables are allocated when the first block in them is created.
+  g_code_lut.fill(s_locals.lut_unallocated_table);
+  s_block_lut.fill(nullptr);
   s_locals.lut_tables_used = 0;
-
-  for (u32 range = 0; range < num_ranges; range++)
-  {
-    const auto& [start, end] = ranges[range];
-    const u32 start_slot = start >> LUT_TABLE_SHIFT;
-    const u32 count = GetLUTTableCount(start, end);
-    for (u32 i = 0; i < count; i++)
-      g_code_lut[start_slot + i] = unallocated_table;
-  }
 }
 
 void CPU::CodeCache::DeallocateLUTs()
@@ -356,8 +309,8 @@ void CPU::CodeCache::DeallocateLUTs()
   g_code_lut.fill(nullptr);
   s_block_lut.fill(nullptr);
 
-  std::free(s_locals.lut_sentinel_tables);
-  s_locals.lut_sentinel_tables = nullptr;
+  std::free(s_locals.lut_unallocated_table);
+  s_locals.lut_unallocated_table = nullptr;
 
   for (u8* chunk : s_locals.lut_chunks)
     std::free(chunk);
@@ -367,7 +320,7 @@ void CPU::CodeCache::DeallocateLUTs()
 
 void CPU::CodeCache::AllocateLUTTable(u32 table)
 {
-  Assert(g_code_lut[table] != s_locals.lut_sentinel_tables && !s_block_lut[table]);
+  Assert(!s_block_lut[table]);
 
   // The recompiler needs a code table along with the block table.
   const bool needs_code_table = IsUsingRecompiler();
@@ -402,13 +355,9 @@ void CPU::CodeCache::AllocateLUTTable(u32 table)
 
 void CPU::CodeCache::ResetCodeLUT()
 {
-  // Blocks were cleared before this, so only the unreachable and unallocated tables are in use.
+  // Blocks were cleared before this, so only the unallocated table is in use.
   DebugAssert(s_locals.lut_tables_used == 0);
-
-  // Make the unreachable table jump to the invalid code callback.
-  MemsetPtrs(s_locals.lut_sentinel_tables, g_recompiler_functions.interpret_block, LUT_TABLE_SIZE);
-  MemsetPtrs(s_locals.lut_sentinel_tables + LUT_TABLE_SIZE, g_recompiler_functions.compile_or_revalidate_block,
-             LUT_TABLE_SIZE);
+  MemsetPtrs(s_locals.lut_unallocated_table, g_recompiler_functions.compile_or_revalidate_block, LUT_TABLE_SIZE);
 }
 
 void CPU::CodeCache::SetCodeLUT(u32 pc, const void* function)
@@ -418,8 +367,7 @@ void CPU::CodeCache::SetCodeLUT(u32 pc, const void* function)
   if (!s_block_lut[table])
     AllocateLUTTable(table);
 
-  DebugAssert(g_code_lut[table] != s_locals.lut_sentinel_tables &&
-              g_code_lut[table] != (s_locals.lut_sentinel_tables + LUT_TABLE_SIZE));
+  DebugAssert(g_code_lut[table] != s_locals.lut_unallocated_table);
   g_code_lut[table][idx] = function;
 }
 
@@ -431,13 +379,6 @@ CPU::CodeCache::Block* CPU::CodeCache::LookupBlock(u32 pc)
 
   const u32 idx = (pc & 0xFFFF) >> 2;
   return s_block_lut[table][idx];
-}
-
-bool CPU::CodeCache::HasBlockLUT(u32 pc)
-{
-  // Reachable tables may not be allocated yet.
-  const u32 table = pc >> LUT_TABLE_SHIFT;
-  return (g_code_lut[table] != s_locals.lut_sentinel_tables);
 }
 
 CPU::CodeCache::Block* CPU::CodeCache::CreateBlock(u32 pc, const BlockInstructionList& instructions,
@@ -762,7 +703,7 @@ void CPU::CodeCache::InvalidateBlock(Block* block, BlockState new_state)
   if (block->state == BlockState::Valid || block->state == BlockState::FallbackToInterpreter)
   {
     // Code tables only exist for the recompiler. Check the table, the mode may have changed since it was allocated.
-    if (g_code_lut[block->pc >> LUT_TABLE_SHIFT] != (s_locals.lut_sentinel_tables + LUT_TABLE_SIZE))
+    if (g_code_lut[block->pc >> LUT_TABLE_SHIFT] != s_locals.lut_unallocated_table)
       SetCodeLUT(block->pc, g_recompiler_functions.compile_or_revalidate_block);
     BacklinkBlocks(block->pc, g_recompiler_functions.compile_or_revalidate_block);
   }
@@ -853,12 +794,11 @@ void CPU::CodeCache::ClearBlocks()
   s_locals.blocks.clear();
 
   // Return all tables to the chunks, they're allocated again on demand.
-  CodeLUT const unallocated_table = s_locals.lut_sentinel_tables + LUT_TABLE_SIZE;
   for (u32 i = 0; i < LUT_TABLE_COUNT; i++)
   {
     if (s_block_lut[i])
     {
-      g_code_lut[i] = unallocated_table;
+      g_code_lut[i] = s_locals.lut_unallocated_table;
       s_block_lut[i] = nullptr;
     }
   }
@@ -908,7 +848,13 @@ PageFaultHandler::HandlerResult PageFaultHandler::HandlePageFault(void* exceptio
 CPU::CodeCache::Block* CPU::CodeCache::CreateCachedInterpreterBlock(u32 pc)
 {
   BlockMetadata metadata = {};
-  ReadBlockInstructions(pc, &s_locals.block_instructions, &metadata);
+  bool was_failed_instruction_fetch;
+  if (!ReadBlockInstructions(pc, &s_locals.block_instructions, &metadata, &was_failed_instruction_fetch) &&
+      was_failed_instruction_fetch)
+  {
+    // Unreadable address, it'll raise an exception in the interpreter. Don't allocate a table for it.
+    return nullptr;
+  }
 
   // Blocks are created immediately before they're executed, so this is a good place to detect the game starting.
   // Doesn't handle rewinding/runahead to before the game started, but that's not a big deal.
@@ -951,21 +897,16 @@ template<PGXPMode pgxp_mode>
         const u32 idx = (pc & 0xFFFF) >> 2;
         block = s_block_lut[table][idx];
       }
-      else if (g_code_lut[table] != s_locals.lut_sentinel_tables)
+      else
       {
         // Table is allocated when the block is created.
         block = nullptr;
-      }
-      else
-      {
-        // Likely invalid code...
-        goto interpret_block;
       }
 
     reexecute_block:
       if (!block)
       {
-        if ((block = CreateCachedInterpreterBlock(pc))->size == 0) [[unlikely]]
+        if (!(block = CreateCachedInterpreterBlock(pc)) || block->size == 0) [[unlikely]]
           goto interpret_block;
       }
       else
@@ -976,7 +917,7 @@ template<PGXPMode pgxp_mode>
         if ((block->state != BlockState::Valid && !RevalidateBlock(block)) ||
             (block->protection == PageProtectionMode::ManualCheck && !IsBlockCodeCurrent(block)))
         {
-          if ((block = CreateCachedInterpreterBlock(pc))->size == 0) [[unlikely]]
+          if (!(block = CreateCachedInterpreterBlock(pc)) || block->size == 0) [[unlikely]]
             goto interpret_block;
         }
       }
@@ -1208,7 +1149,8 @@ void CPU::CodeCache::DetectVWaitIdleLoop(u32 start_pc, u32 pc, BlockInstructionL
     metadata->flags |= BlockFlags::BranchDelaySpansPages;
 }
 
-bool CPU::CodeCache::ReadBlockInstructions(u32 start_pc, BlockInstructionList* instructions, BlockMetadata* metadata)
+bool CPU::CodeCache::ReadBlockInstructions(u32 start_pc, BlockInstructionList* instructions, BlockMetadata* metadata,
+                                           bool* was_failed_instruction_fetch)
 {
   // TODO: Jump to other block if it exists at this pc?
 
@@ -1226,6 +1168,7 @@ bool CPU::CodeCache::ReadBlockInstructions(u32 start_pc, BlockInstructionList* i
 #endif
 
   instructions->clear();
+  *was_failed_instruction_fetch = false;
   metadata->icache_line_count = 0;
   metadata->uncached_fetch_ticks = 0;
   metadata->flags = use_icache ? BlockFlags::IsUsingICache :
@@ -1260,8 +1203,16 @@ bool CPU::CodeCache::ReadBlockInstructions(u32 start_pc, BlockInstructionList* i
     }
 
     Instruction instruction;
-    if (!SafeReadInstruction(pc, &instruction.bits) || !IsValidInstruction(instruction))
+    const bool fetched = SafeReadInstruction(pc, &instruction.bits);
+    if (!fetched || !IsValidInstruction(instruction))
     {
+      // Only the interpreter can raise the exception for an unreadable start address.
+      if (!fetched && instructions->empty())
+      {
+        *was_failed_instruction_fetch = true;
+        return false;
+      }
+
       // Away to the int you go!
       ERROR_LOG("Instruction read failed at PC=0x{:08X}, truncating block.", pc);
 
@@ -1689,8 +1640,18 @@ void CPU::CodeCache::CompileOrRevalidateBlock(u32 start_pc)
   }
 
   BlockMetadata metadata = {};
-  if (!ReadBlockInstructions(start_pc, &s_locals.block_instructions, &metadata))
+  bool was_failed_instruction_fetch;
+  if (!ReadBlockInstructions(start_pc, &s_locals.block_instructions, &metadata, &was_failed_instruction_fetch))
   {
+    // Unreadable address, interpret it to raise the exception. Don't allocate a table for it.
+    if (was_failed_instruction_fetch)
+    {
+      BacklinkBlocks(start_pc, g_recompiler_functions.interpret_block);
+      JITWriteProtect(true);
+      InterpretUncachedBlock<PGXPMode::Disabled>(); // Fetch fails before executing anything, PGXP is irrelevant.
+      return;
+    }
+
     ERROR_LOG("Failed to read block at 0x{:08X}, falling back to uncached interpreter", start_pc);
     SetCodeLUT(start_pc, g_recompiler_functions.interpret_block);
     BacklinkBlocks(start_pc, g_recompiler_functions.interpret_block);
@@ -1764,8 +1725,7 @@ const void* CPU::CodeCache::CreateBlockLink(Block* block, void* code, u32 newpc)
     }
     else
     {
-      dst = HasBlockLUT(newpc) ? g_recompiler_functions.compile_or_revalidate_block :
-                                 g_recompiler_functions.interpret_block;
+      dst = g_recompiler_functions.compile_or_revalidate_block;
     }
 
     BlockLinkMap::iterator iter = s_locals.block_links.emplace(newpc, code);

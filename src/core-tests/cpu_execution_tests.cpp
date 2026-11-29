@@ -1405,34 +1405,5 @@ TEST_P(CPUMemoryExecution, Expanded16MBCodeUsesCodeCacheAfterStateLoad)
   }
 }
 
-TEST_P(CPUMemoryExecution, EXP1LUTFollowsPIODevice)
-{
-  // 0x1F7F0000 is never covered by a LUT, so it always shares the unreachable table.
-  const auto has_exp1_lut = []() {
-    return (CPU::CodeCache::g_code_lut[0x1F000000u >> CPU::CodeCache::LUT_TABLE_SHIFT] !=
-            CPU::CodeCache::g_code_lut[0x1F7F0000u >> CPU::CodeCache::LUT_TABLE_SHIFT]);
-  };
-
-  g_settings.pio_device_type = PIODeviceType::None;
-  ResetMemory(CPURAMSize::Default, CPUFastmemMode::Disabled);
-  EXPECT_FALSE(has_exp1_lut());
-
-  g_settings.pio_device_type = PIODeviceType::XplorerCart;
-  CPU::CodeCache::ReallocateLUTs();
-  EXPECT_TRUE(has_exp1_lut());
-
-  // RAM code should still be cached after reallocating.
-  Program prog;
-  prog.LoadImmediate(Reg::V0, 42);
-  const u32 slot = prog.StoreResult(Reg::V0);
-  prog.Run(2);
-  EXPECT_EQ(prog.Result(slot), 42u);
-  ExpectRecompiledBlock(PROGRAM_BASE);
-
-  g_settings.pio_device_type = PIODeviceType::None;
-  CPU::CodeCache::ReallocateLUTs();
-  EXPECT_FALSE(has_exp1_lut());
-}
-
 INSTANTIATE_TEST_SUITE_P(ExecutionModes, CPUMemoryExecution, ::testing::ValuesIn(EXECUTION_MODES),
                          GetExecutionModeTestName);

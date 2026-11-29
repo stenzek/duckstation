@@ -5285,9 +5285,9 @@ void System::CheckForSettingsChanges(const Settings& old_settings)
     {
       PIO::UpdateSettings(old_settings);
 
-      // EXP1 only has LUTs when a PIO device is present.
+      // EXP1 blocks aren't protected, so code compiled from the old device has to be flushed.
       if (g_settings.pio_device_type != old_settings.pio_device_type)
-        CPU::CodeCache::ReallocateLUTs();
+        CPU::CodeCache::Reset();
     }
 
     if (g_settings.inhibit_screensaver != old_settings.inhibit_screensaver)
