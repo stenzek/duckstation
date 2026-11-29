@@ -186,6 +186,7 @@ static bool IsEditingGameSettings(SettingsInterface* bsi);
 static SettingsInterface* GetEditingSettingsInterface();
 static SettingsInterface* GetEditingSettingsInterface(bool game_settings);
 static void SetSettingsChanged(SettingsInterface* bsi);
+static void SetPostProcessingSettingsChanged(SettingsInterface* bsi);
 static bool GetEffectiveBoolSetting(SettingsInterface* bsi, const char* section, const char* key, bool default_value);
 static s32 GetEffectiveIntSetting(SettingsInterface* bsi, const char* section, const char* key, s32 default_value);
 static u32 GetEffectiveUIntSetting(SettingsInterface* bsi, const char* section, const char* key, u32 default_value);
@@ -304,6 +305,7 @@ struct SettingsLocals
   s8 selected_controller_port = -1;
   bool settings_changed = false;
   bool game_settings_changed = false;
+  bool postprocessing_changed = false;
   bool cover_downloader_urls_loaded = false;
   bool cover_downloader_use_serial_names = false;
   GPURenderer graphics_adapter_list_cache_renderer = GPURenderer::Count;
@@ -348,6 +350,13 @@ void FullscreenUI::SetSettingsChanged(SettingsInterface* bsi)
     s_settings_locals.game_settings_changed = true;
   else
     s_settings_locals.settings_changed = true;
+}
+
+void FullscreenUI::SetPostProcessingSettingsChanged(SettingsInterface* bsi)
+{
+  // Reloaded once the settings are saved at the end of the frame.
+  SetSettingsChanged(bsi);
+  s_settings_locals.postprocessing_changed = true;
 }
 
 bool FullscreenUI::GetEffectiveBoolSetting(SettingsInterface* bsi, const char* section, const char* key,
@@ -2517,6 +2526,7 @@ void FullscreenUI::DoCopyGameSettings()
                      {
                        PopulatePostProcessingChain(*s_settings_locals.game_settings_interface,
                                                    PostProcessing::Config::DISPLAY_CHAIN_SECTION_NAME);
+                       SetPostProcessingSettingsChanged(s_settings_locals.game_settings_interface.get());
                      }
 
                      ShowToast(OSDMessageType::Info, {},
@@ -2784,7 +2794,11 @@ void FullscreenUI::DrawSettingsWindow()
   {
     s_settings_locals.settings_changed = false;
     Host::CommitBaseSettingChanges();
-    Host::RunOnCoreThread([]() { System::ApplySettings(false); });
+    Host::RunOnCoreThread([reload_post_processing = std::exchange(s_settings_locals.postprocessing_changed, false)]() {
+      System::ApplySettings(false);
+      if (reload_post_processing && System::IsValid())
+        VideoPresenter::ReloadPostProcessingSettings(true, true, false);
+    });
   }
   if (s_settings_locals.game_settings_changed)
   {
@@ -2821,7 +2835,8 @@ void FullscreenUI::DrawSettingsWindow()
         }
       }
 
-      System::ReloadSettingsForPath(s_settings_locals.game_settings_interface->GetPath());
+      System::ReloadSettingsForPath(s_settings_locals.game_settings_interface->GetPath(),
+                                    std::exchange(s_settings_locals.postprocessing_changed, false));
     }
   }
 }
@@ -5831,16 +5846,6 @@ void FullscreenUI::DrawPostProcessingSettingsPage()
 {
   static const char* const section = PostProcessing::Config::DISPLAY_CHAIN_SECTION_NAME;
 
-  static constexpr auto queue_reload = []() {
-    if (VideoThread::HasGPUBackend())
-    {
-      Host::RunOnCoreThread([]() {
-        if (System::IsValid())
-          VideoPresenter::ReloadPostProcessingSettings(true, false, false);
-      });
-    }
-  };
-
   SettingsInterface* bsi = GetEditingSettingsInterface();
   bool reload_pending = false;
 
@@ -5864,7 +5869,7 @@ void FullscreenUI::DrawPostProcessingSettingsPage()
                            ((value == 0) ? SmallString(FSUI_VSTR("Disabled")) :
                                            TRANSLATE_PLURAL_SSTR("FullscreenUI", "%n Frames", "Subframe count", value));
     },
-    nullptr, true, queue_reload);
+    nullptr, true, []() { SetPostProcessingSettingsChanged(GetEditingSettingsInterface()); });
 
   if (MenuButton(FSUI_ICONVSTR(ICON_FA_ARROWS_ROTATE, "Reload Shaders"),
                  FSUI_VSTR("Reloads the shaders from disk, applying any changes."),
@@ -5905,8 +5910,7 @@ void FullscreenUI::DrawPostProcessingSettingsPage()
                                    fmt::format(FSUI_FSTR("Shader {} added as stage {}."), title,
                                                PostProcessing::Config::GetStageCount(*bsi, section)));
                          PopulatePostProcessingChain(*bsi, section);
-                         SetSettingsChanged(bsi);
-                         queue_reload();
+                         SetPostProcessingSettingsChanged(bsi);
                        }
                        else
                        {
@@ -5929,9 +5933,8 @@ void FullscreenUI::DrawPostProcessingSettingsPage()
         SettingsInterface* bsi = GetEditingSettingsInterface();
         PostProcessing::Config::RemoveStages(*bsi, section);
         PopulatePostProcessingChain(*bsi, section);
-        SetSettingsChanged(bsi);
+        SetPostProcessingSettingsChanged(bsi);
         ShowToast(OSDMessageType::Quick, {}, FSUI_STR("Post-processing chain cleared."));
-        queue_reload();
       });
   }
 
@@ -5955,8 +5958,7 @@ void FullscreenUI::DrawPostProcessingSettingsPage()
                      FSUI_VSTR("If disabled, the shader in this stage will not be applied."), &si.enabled))
     {
       PostProcessing::Config::SetStageEnabled(*bsi, section, stage_index, si.enabled);
-      SetSettingsChanged(bsi);
-      reload_pending = true;
+      SetPostProcessingSettingsChanged(bsi);
     }
 
     if (MenuButton(FSUI_ICONVSTR(ICON_PF_REMOVE, "Remove From Chain"),
@@ -6009,8 +6011,7 @@ void FullscreenUI::DrawPostProcessingSettingsPage()
           {
             opt.value[0].int_value = (value != 0);
             PostProcessing::Config::SetStageOption(*bsi, section, stage_index, opt);
-            SetSettingsChanged(bsi);
-            reload_pending = true;
+            SetPostProcessingSettingsChanged(bsi);
           }
         }
         break;
@@ -6073,8 +6074,7 @@ void FullscreenUI::DrawPostProcessingSettingsPage()
             if (changed)
             {
               PostProcessing::Config::SetStageOption(*bsi, section, stage_index, opt);
-              SetSettingsChanged(bsi);
-              reload_pending = true;
+              SetPostProcessingSettingsChanged(bsi);
             }
 
             ImGui::SetCursorPosY(ImGui::GetCursorPosY() + LayoutScale(10.0f));
@@ -6144,8 +6144,7 @@ void FullscreenUI::DrawPostProcessingSettingsPage()
             if (changed)
             {
               PostProcessing::Config::SetStageOption(*bsi, section, stage_index, opt);
-              SetSettingsChanged(bsi);
-              reload_pending = true;
+              SetPostProcessingSettingsChanged(bsi);
             }
 
             ImGui::SetCursorPosY(ImGui::GetCursorPosY() + LayoutScale(10.0f));
@@ -6177,24 +6176,21 @@ void FullscreenUI::DrawPostProcessingSettingsPage()
                 fmt::format(FSUI_FSTR("Removed stage {} ({})."), postprocessing_action_index + 1, si.name));
       PostProcessing::Config::RemoveStage(*bsi, section, postprocessing_action_index);
       PopulatePostProcessingChain(*bsi, section);
-      SetSettingsChanged(bsi);
-      reload_pending = true;
+      SetPostProcessingSettingsChanged(bsi);
     }
     break;
     case POSTPROCESSING_ACTION_MOVE_UP:
     {
       PostProcessing::Config::MoveStageUp(*bsi, section, postprocessing_action_index);
       PopulatePostProcessingChain(*bsi, section);
-      SetSettingsChanged(bsi);
-      reload_pending = true;
+      SetPostProcessingSettingsChanged(bsi);
     }
     break;
     case POSTPROCESSING_ACTION_MOVE_DOWN:
     {
       PostProcessing::Config::MoveStageDown(*bsi, section, postprocessing_action_index);
       PopulatePostProcessingChain(*bsi, section);
-      SetSettingsChanged(bsi);
-      reload_pending = true;
+      SetPostProcessingSettingsChanged(bsi);
     }
     break;
     default:
@@ -6249,8 +6245,7 @@ void FullscreenUI::DrawPostProcessingSettingsPage()
                              (index == (offset + 0)) ? "" : ((index == (offset + 1)) ? "Custom" : title.c_str());
                            bsi->SetStringValue(Settings::BORDER_OVERLAY_SECTION_NAME, "PresetName", new_value);
                          }
-                         SetSettingsChanged(bsi);
-                         queue_reload();
+                         SetPostProcessingSettingsChanged(bsi);
                        });
     }
 
@@ -6266,8 +6261,7 @@ void FullscreenUI::DrawPostProcessingSettingsPage()
 
                            SettingsInterface* const bsi = GetEditingSettingsInterface(game_settings);
                            bsi->SetStringValue(Settings::BORDER_OVERLAY_SECTION_NAME, "ImagePath", path.c_str());
-                           SetSettingsChanged(bsi);
-                           queue_reload();
+                           SetPostProcessingSettingsChanged(bsi);
                          });
       }
 
@@ -6292,7 +6286,7 @@ void FullscreenUI::DrawPostProcessingSettingsPage()
   EndMenuButtons();
 
   if (reload_pending)
-    queue_reload();
+    SetPostProcessingSettingsChanged(bsi);
 }
 
 void FullscreenUI::DrawAudioSettingsPage()
