@@ -139254,6 +139254,8 @@ SCES-00650:
   controllers:
     - DigitalController
     - NeGcon
+  traits:
+    - ForceSoftwareRendererForReadbacks # Several readback->upload round-trips per frame when streaming data.
   metadata:
     publisher: "Sony Computer Entertainment Europe"
     developer: "Namco"
@@ -139275,6 +139277,8 @@ SLPS-00600:
   controllers:
     - DigitalController
     - NeGcon
+  traits:
+    - ForceSoftwareRendererForReadbacks # Several readback->upload round-trips per frame when streaming data.
   metadata:
     publisher: "Namco"
     developer: "Namco"
@@ -139298,6 +139302,8 @@ SLUS-00403:
   controllers:
     - DigitalController
     - NeGcon
+  traits:
+    - ForceSoftwareRendererForReadbacks # Several readback->upload round-trips per frame when streaming data.
   metadata:
     publisher: "Namco"
     developer: "Namco"
