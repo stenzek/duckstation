@@ -1022,6 +1022,10 @@ void SaveStateSelectorUI::Open(float open_time /* = DEFAULT_OPEN_TIME */)
                             TRANSLATE_STR("SaveStateSelectorUI", "No save state slots available."));
     CloseImmediately();
   }
+  else
+  {
+    VideoThread::SetRunIdleReason(VideoThread::RunIdleReason::SaveStateSelectorActive, true);
+  }
 }
 
 void SaveStateSelectorUI::Close()
@@ -1046,6 +1050,7 @@ void SaveStateSelectorUI::CloseImmediately()
   s_state.save_legend = {};
   s_state.prev_legend = {};
   s_state.next_legend = {};
+  VideoThread::SetRunIdleReason(VideoThread::RunIdleReason::SaveStateSelectorActive, false);
 }
 
 void SaveStateSelectorUI::RefreshList()

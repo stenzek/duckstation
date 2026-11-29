@@ -125,7 +125,7 @@ struct ALIGN_TO_CACHE_LINE State
   // Owned by GPU thread.
   ALIGN_TO_CACHE_LINE Common::unique_aligned_ptr<GPUBackend> gpu_backend;
   std::atomic<u32> command_fifo_read_ptr{0};
-  u8 run_idle_reasons = 0;
+  u16 run_idle_reasons = 0;
   bool run_idle_flag = false;
   bool throttle_idle_inactive = false;
   Timer::Value inactive_idle_present_time = 0;
@@ -160,7 +160,7 @@ bool VideoThread::ProcessStartup(Error* error)
   s_state.thread_spin_time = Timer::ConvertNanosecondsToValue(THREAD_SPIN_TIME_US * 1000.0);
   s_state.command_fifo_data = Common::make_unique_aligned_for_overwrite<u8[]>(HOST_CACHE_LINE_SIZE, COMMAND_QUEUE_SIZE);
   s_state.use_thread = g_settings.gpu_use_thread;
-  s_state.run_idle_reasons = static_cast<u8>(RunIdleReason::NoGPUBackend);
+  s_state.run_idle_reasons = static_cast<u16>(RunIdleReason::NoGPUBackend);
 
   // Thread is always started/persists regardless of whether it is used or not.
   if (!s_state.thread.Start(&VideoThread::VideoThreadEntryPoint)) [[unlikely]]
@@ -1768,21 +1768,21 @@ void VideoThread::PresentCurrentFrame()
 
 bool VideoThread::GetRunIdleReason(RunIdleReason reason)
 {
-  return (s_state.run_idle_reasons & static_cast<u8>(reason)) != 0;
+  return (s_state.run_idle_reasons & static_cast<u16>(reason)) != 0;
 }
 
 void VideoThread::SetRunIdleReason(RunIdleReason reason, bool enabled)
 {
-  const u8 bit = static_cast<u8>(reason);
+  const u16 bit = static_cast<u16>(reason);
   if (((s_state.run_idle_reasons & bit) != 0) == enabled)
     return;
 
   if (Log::IsLogVisible(Log::Level::Dev, Log::Channel::VideoThread))
   {
     static constexpr const std::array reason_strings = {
-      "NoGPUBackend",        "SystemPaused",        "OSDMessagesActive",         "FullscreenUIActive",
-      "NotificationsActive", "LoadingScreenActive", "AchievementOverlaysActive", "NoSurface",
-    };
+      "NoGPUBackend",           "SystemPaused",        "OSDMessagesActive",         "FullscreenUIActive",
+      "NotificationsActive",    "LoadingScreenActive", "AchievementOverlaysActive", "NoSurface",
+      "SaveStateSelectorActive"};
     for (u32 i = 0; i < reason_strings.size(); ++i)
     {
       if (static_cast<RunIdleReason>(1u << i) == reason)
@@ -1811,7 +1811,7 @@ void VideoThread::UpdateThrottleIdle()
 
 bool VideoThread::IsSystemPaused()
 {
-  return ((s_state.run_idle_reasons & static_cast<u8>(RunIdleReason::SystemPaused)) != 0);
+  return ((s_state.run_idle_reasons & static_cast<u16>(RunIdleReason::SystemPaused)) != 0);
 }
 
 void VideoThread::UpdateRunIdle()
@@ -1820,14 +1820,15 @@ void VideoThread::UpdateRunIdle()
 
   // We require either invalid-system or paused for run idle.
   // NoSurface blocks run idle instead of activating it, there's nothing to present to.
-  static constexpr u8 REQUIRE_MASK = static_cast<u8>(RunIdleReason::NoGPUBackend) |
-                                     static_cast<u8>(RunIdleReason::SystemPaused) |
-                                     static_cast<u8>(RunIdleReason::LoadingScreenActive);
-  static constexpr u8 DISALLOW_MASK = static_cast<u8>(RunIdleReason::NoSurface);
-  static constexpr u8 ACTIVATE_MASK =
-    static_cast<u8>(RunIdleReason::OSDMessagesActive) | static_cast<u8>(RunIdleReason::FullscreenUIActive) |
-    static_cast<u8>(RunIdleReason::NotificationsActive) | static_cast<u8>(RunIdleReason::LoadingScreenActive) |
-    static_cast<u8>(RunIdleReason::AchievementOverlaysActive);
+  static constexpr u16 REQUIRE_MASK = static_cast<u16>(RunIdleReason::NoGPUBackend) |
+                                      static_cast<u16>(RunIdleReason::SystemPaused) |
+                                      static_cast<u16>(RunIdleReason::LoadingScreenActive);
+  static constexpr u16 DISALLOW_MASK = static_cast<u16>(RunIdleReason::NoSurface);
+  static constexpr u16 ACTIVATE_MASK =
+    static_cast<u16>(RunIdleReason::OSDMessagesActive) | static_cast<u16>(RunIdleReason::FullscreenUIActive) |
+    static_cast<u16>(RunIdleReason::NotificationsActive) | static_cast<u16>(RunIdleReason::LoadingScreenActive) |
+    static_cast<u16>(RunIdleReason::AchievementOverlaysActive) |
+    static_cast<u16>(RunIdleReason::SaveStateSelectorActive);
 
   const bool new_flag =
     (g_gpu_device && ((s_state.run_idle_reasons & REQUIRE_MASK) != 0) &&
