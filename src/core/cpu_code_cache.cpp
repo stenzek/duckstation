@@ -79,6 +79,7 @@ static constexpr u32 RECOMPILER_FAR_CODE_CACHE_SIZE = 16 * 1024 * 1024;
 
 static void AllocateLUTs();
 static void DeallocateLUTs();
+static void AllocateLUTTable(u32 table);
 static void ResetCodeLUT();
 static void SetCodeLUT(u32 pc, const void* function);
 static void InvalidateBlock(Block* block, BlockState new_state);
@@ -120,9 +121,9 @@ static void RemoveBackpatchInfoForRange(const void* host_code, u32 size);
 namespace {
 struct Locals
 {
-  const void** lut_code_pointers = nullptr; // Start of the LUT allocation, first table is unreachable.
-  Block** lut_block_pointers = nullptr;     // Block tables, follow the code tables in the same allocation.
-  u32 lut_block_slot_count = 0;
+  const void** lut_sentinel_tables = nullptr; // Unreachable code table, followed by the unallocated code table.
+  std::vector<u8*> lut_chunks;                // Backing storage for tables, allocated on demand.
+  u32 lut_tables_used = 0;                    // Number of tables handed out from the chunks.
   std::vector<Block*> blocks;
 
   BlockLinkMap block_links;
@@ -269,6 +270,7 @@ void CPU::CodeCache::ReallocateLUTs()
 void CPU::CodeCache::Shutdown()
 {
   ClearBlocks();
+  DeallocateLUTs();
 }
 
 void CPU::CodeCache::Execute()
@@ -293,6 +295,8 @@ static constexpr u32 GetLUTTableCount(u32 start, u32 end)
 {
   return (((end - 1) >> LUT_TABLE_SHIFT) - (start >> LUT_TABLE_SHIFT)) + 1;
 }
+
+static constexpr u32 LUT_CHUNK_SIZE = 1024 * 1024;
 } // namespace CPU::CodeCache
 
 void CPU::CodeCache::AllocateLUTs()
@@ -315,66 +319,36 @@ void CPU::CodeCache::AllocateLUTs()
   for (u32 i = 0; i < num_ranges; i++)
     num_tables += GetLUTTableCount(ranges[i].first, ranges[i].second);
 
-  // Code tables, including unreachable, followed by block tables.
-  const u32 num_code_slots = (num_tables + 1) * LUT_TABLE_SIZE;
-  const u32 num_block_slots = num_tables * LUT_TABLE_SIZE;
+  INFO_LOG("{} code LUT tables reachable for {} MB RAM{}, allocated on demand", num_tables, ram_lut_size / 1048576,
+           exp1_enabled ? " and EXP1" : "");
 
-  // Keep the allocation between systems if the size hasn't changed, the slots are reassigned below regardless.
-  if (s_locals.lut_block_slot_count != num_block_slots)
+  // Unreachable and unallocated tables. Filled by ResetCodeLUT(), since they're only dispatched by the recompiler.
+  if (!s_locals.lut_sentinel_tables)
   {
-    const size_t alloc_size = (sizeof(const void*) * num_code_slots) + (sizeof(Block*) * num_block_slots);
-    INFO_LOG("Allocating {} code LUT tables for {} MB RAM{}, using {:.2f} MB", num_tables, ram_lut_size / 1048576,
-             exp1_enabled ? " and EXP1" : "", static_cast<double>(alloc_size) / 1048576.0);
-
-    DeallocateLUTs();
-    u8* const lut_storage = static_cast<u8*>(std::malloc(alloc_size));
-    if (!lut_storage) [[unlikely]]
+    s_locals.lut_sentinel_tables = static_cast<const void**>(std::malloc(sizeof(const void*) * LUT_TABLE_SIZE * 2));
+    if (!s_locals.lut_sentinel_tables) [[unlikely]]
       Panic("Failed to allocate code LUTs");
-    s_locals.lut_code_pointers = reinterpret_cast<const void**>(lut_storage);
-    s_locals.lut_block_pointers = reinterpret_cast<Block**>(lut_storage + sizeof(const void*) * num_code_slots);
-    s_locals.lut_block_slot_count = num_block_slots;
   }
 
-  std::memset(s_locals.lut_block_pointers, 0, sizeof(Block*) * num_block_slots);
+  CodeLUT const unreachable_table = s_locals.lut_sentinel_tables;
+  CodeLUT const unallocated_table = s_locals.lut_sentinel_tables + LUT_TABLE_SIZE;
 
-  CodeLUT code_table_ptr = s_locals.lut_code_pointers;
-  Block** block_table_ptr = s_locals.lut_block_pointers;
-  CodeLUT const code_table_ptr_end = code_table_ptr + num_code_slots;
-  Block** const block_table_ptr_end = block_table_ptr + num_block_slots;
-
-  // Make the unreachable table jump to the invalid code callback.
-  MemsetPtrs(code_table_ptr, static_cast<const void*>(nullptr), LUT_TABLE_SIZE);
-
-  // Mark everything as unreachable to begin with.
+  // Mark everything as unreachable to begin with. Tables are allocated when the first block in them is created.
   for (u32 i = 0; i < LUT_TABLE_COUNT; i++)
   {
-    g_code_lut[i] = code_table_ptr;
+    g_code_lut[i] = unreachable_table;
     s_block_lut[i] = nullptr;
   }
+  s_locals.lut_tables_used = 0;
 
-  // Exclude unreachable.
-  code_table_ptr += LUT_TABLE_SIZE;
-
-  // Allocate ranges.
   for (u32 range = 0; range < num_ranges; range++)
   {
     const auto& [start, end] = ranges[range];
     const u32 start_slot = start >> LUT_TABLE_SHIFT;
     const u32 count = GetLUTTableCount(start, end);
     for (u32 i = 0; i < count; i++)
-    {
-      const u32 slot = start_slot + i;
-
-      g_code_lut[slot] = code_table_ptr;
-      code_table_ptr += LUT_TABLE_SIZE;
-
-      s_block_lut[slot] = block_table_ptr;
-      block_table_ptr += LUT_TABLE_SIZE;
-    }
+      g_code_lut[start_slot + i] = unallocated_table;
   }
-
-  Assert(code_table_ptr == code_table_ptr_end);
-  Assert(block_table_ptr == block_table_ptr_end);
 }
 
 void CPU::CodeCache::DeallocateLUTs()
@@ -382,33 +356,70 @@ void CPU::CodeCache::DeallocateLUTs()
   g_code_lut.fill(nullptr);
   s_block_lut.fill(nullptr);
 
-  std::free(s_locals.lut_code_pointers);
-  s_locals.lut_code_pointers = nullptr;
-  s_locals.lut_block_pointers = nullptr;
-  s_locals.lut_block_slot_count = 0;
+  std::free(s_locals.lut_sentinel_tables);
+  s_locals.lut_sentinel_tables = nullptr;
+
+  for (u8* chunk : s_locals.lut_chunks)
+    std::free(chunk);
+  s_locals.lut_chunks.clear();
+  s_locals.lut_tables_used = 0;
+}
+
+void CPU::CodeCache::AllocateLUTTable(u32 table)
+{
+  Assert(g_code_lut[table] != s_locals.lut_sentinel_tables && !s_block_lut[table]);
+
+  // The recompiler needs a code table along with the block table.
+  const bool needs_code_table = IsUsingRecompiler();
+  const u32 table_size = sizeof(void*) * LUT_TABLE_SIZE;
+  const u32 entry_size = needs_code_table ? (table_size * 2) : table_size;
+  const u32 entries_per_chunk = LUT_CHUNK_SIZE / entry_size;
+  const u32 chunk_index = s_locals.lut_tables_used / entries_per_chunk;
+  if (chunk_index == s_locals.lut_chunks.size())
+  {
+    u8* const chunk = static_cast<u8*>(std::malloc(LUT_CHUNK_SIZE));
+    if (!chunk) [[unlikely]]
+      Panic("Failed to allocate code LUT chunk");
+    s_locals.lut_chunks.push_back(chunk);
+    DEV_LOG("Allocated code LUT chunk {} for table 0x{:04X}", chunk_index, table);
+  }
+
+  u8* const entry = s_locals.lut_chunks[chunk_index] + ((s_locals.lut_tables_used % entries_per_chunk) * entry_size);
+  s_locals.lut_tables_used++;
+
+  // Chunks are reused after a reset, so they have to be cleared.
+  Block** const block_table = reinterpret_cast<Block**>(entry);
+  std::memset(block_table, 0, table_size);
+  s_block_lut[table] = block_table;
+
+  if (needs_code_table)
+  {
+    CodeLUT const code_table = reinterpret_cast<CodeLUT>(entry + table_size);
+    MemsetPtrs(code_table, g_recompiler_functions.compile_or_revalidate_block, LUT_TABLE_SIZE);
+    g_code_lut[table] = code_table;
+  }
 }
 
 void CPU::CodeCache::ResetCodeLUT()
 {
+  // Blocks were cleared before this, so only the unreachable and unallocated tables are in use.
+  DebugAssert(s_locals.lut_tables_used == 0);
+
   // Make the unreachable table jump to the invalid code callback.
-  MemsetPtrs(s_locals.lut_code_pointers, g_recompiler_functions.interpret_block, LUT_TABLE_SIZE);
-
-  for (u32 i = 0; i < LUT_TABLE_COUNT; i++)
-  {
-    // Don't overwrite anything bound to unreachable.
-    CodeLUT ptr = g_code_lut[i];
-    if (ptr == s_locals.lut_code_pointers)
-      continue;
-
-    MemsetPtrs(ptr, g_recompiler_functions.compile_or_revalidate_block, LUT_TABLE_SIZE);
-  }
+  MemsetPtrs(s_locals.lut_sentinel_tables, g_recompiler_functions.interpret_block, LUT_TABLE_SIZE);
+  MemsetPtrs(s_locals.lut_sentinel_tables + LUT_TABLE_SIZE, g_recompiler_functions.compile_or_revalidate_block,
+             LUT_TABLE_SIZE);
 }
 
 void CPU::CodeCache::SetCodeLUT(u32 pc, const void* function)
 {
   const u32 table = pc >> LUT_TABLE_SHIFT;
   const u32 idx = (pc & 0xFFFF) >> 2;
-  DebugAssert(g_code_lut[table] != s_locals.lut_code_pointers);
+  if (!s_block_lut[table])
+    AllocateLUTTable(table);
+
+  DebugAssert(g_code_lut[table] != s_locals.lut_sentinel_tables &&
+              g_code_lut[table] != (s_locals.lut_sentinel_tables + LUT_TABLE_SIZE));
   g_code_lut[table][idx] = function;
 }
 
@@ -424,8 +435,9 @@ CPU::CodeCache::Block* CPU::CodeCache::LookupBlock(u32 pc)
 
 bool CPU::CodeCache::HasBlockLUT(u32 pc)
 {
+  // Reachable tables may not be allocated yet.
   const u32 table = pc >> LUT_TABLE_SHIFT;
-  return (s_block_lut[table] != nullptr);
+  return (g_code_lut[table] != s_locals.lut_sentinel_tables);
 }
 
 CPU::CodeCache::Block* CPU::CodeCache::CreateBlock(u32 pc, const BlockInstructionList& instructions,
@@ -433,7 +445,8 @@ CPU::CodeCache::Block* CPU::CodeCache::CreateBlock(u32 pc, const BlockInstructio
 {
   const u32 size = static_cast<u32>(instructions.size());
   const u32 table = pc >> LUT_TABLE_SHIFT;
-  Assert(s_block_lut[table]);
+  if (!s_block_lut[table])
+    AllocateLUTTable(table);
 
   // retain from old block
   const u32 frame_number = System::GetFrameNumber();
@@ -748,7 +761,9 @@ void CPU::CodeCache::InvalidateBlock(Block* block, BlockState new_state)
 {
   if (block->state == BlockState::Valid || block->state == BlockState::FallbackToInterpreter)
   {
-    SetCodeLUT(block->pc, g_recompiler_functions.compile_or_revalidate_block);
+    // Code tables only exist for the recompiler. Check the table, the mode may have changed since it was allocated.
+    if (g_code_lut[block->pc >> LUT_TABLE_SHIFT] != (s_locals.lut_sentinel_tables + LUT_TABLE_SIZE))
+      SetCodeLUT(block->pc, g_recompiler_functions.compile_or_revalidate_block);
     BacklinkBlocks(block->pc, g_recompiler_functions.compile_or_revalidate_block);
   }
 
@@ -792,7 +807,8 @@ void CPU::CodeCache::ResetRAMDispatchRange(PhysicalMemoryAddress start, Physical
     const u32 end_table = (segment + end) >> LUT_TABLE_SHIFT;
     for (u32 table = (segment + start) >> LUT_TABLE_SHIFT; table < end_table; table++)
     {
-      if (g_code_lut[table] != s_locals.lut_code_pointers)
+      // Unallocated tables already go through the compiler.
+      if (s_block_lut[table])
         MemsetPtrs(g_code_lut[table], g_recompiler_functions.compile_or_revalidate_block, LUT_TABLE_SIZE);
     }
   }
@@ -836,8 +852,17 @@ void CPU::CodeCache::ClearBlocks()
   }
   s_locals.blocks.clear();
 
-  if (s_locals.lut_block_pointers)
-    std::memset(s_locals.lut_block_pointers, 0, sizeof(Block*) * s_locals.lut_block_slot_count);
+  // Return all tables to the chunks, they're allocated again on demand.
+  CodeLUT const unallocated_table = s_locals.lut_sentinel_tables + LUT_TABLE_SIZE;
+  for (u32 i = 0; i < LUT_TABLE_COUNT; i++)
+  {
+    if (s_block_lut[i])
+    {
+      g_code_lut[i] = unallocated_table;
+      s_block_lut[i] = nullptr;
+    }
+  }
+  s_locals.lut_tables_used = 0;
 }
 
 PageFaultHandler::HandlerResult PageFaultHandler::HandlePageFault(void* exception_pc, void* fault_address,
@@ -925,6 +950,11 @@ template<PGXPMode pgxp_mode>
       {
         const u32 idx = (pc & 0xFFFF) >> 2;
         block = s_block_lut[table][idx];
+      }
+      else if (g_code_lut[table] != s_locals.lut_sentinel_tables)
+      {
+        // Table is allocated when the block is created.
+        block = nullptr;
       }
       else
       {
