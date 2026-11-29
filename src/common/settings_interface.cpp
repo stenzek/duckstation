@@ -225,24 +225,6 @@ SettingsInterface::GetOptionalTinyStringValue(const char* section, const char* k
            (default_value.has_value() ? std::optional<TinyString>(default_value.value()) : std::optional<TinyString>());
 }
 
-template<typename T>
-  requires std::is_integral_v<T>
-T SettingsInterface::GetSaturatedIntValue(const char* section, const char* key, T default_value /*= 0*/) const
-{
-  s32 value;
-  if (!FindIntValue(section, key, &value))
-    return default_value;
-  if (value < static_cast<s32>(std::numeric_limits<T>::min()))
-    return std::numeric_limits<T>::min();
-  if (value > static_cast<s32>(std::numeric_limits<T>::max()))
-    return std::numeric_limits<T>::max();
-  return static_cast<T>(value);
-}
-
-template u8 SettingsInterface::GetSaturatedIntValue(const char* section, const char* key, u8 default_value) const;
-template s16 SettingsInterface::GetSaturatedIntValue(const char* section, const char* key, s16 default_value) const;
-template u16 SettingsInterface::GetSaturatedIntValue(const char* section, const char* key, u16 default_value) const;
-
 void SettingsInterface::SetIntValue(const char* section, const char* key, s32 value)
 {
   StoreValue(section, key, StringUtil::ToChars(value).c_str());

@@ -6,6 +6,7 @@
 #include "core.h"
 
 class Error;
+class SettingsAccessor;
 
 namespace Core {
 
@@ -57,8 +58,8 @@ void OnApplicationBackgroundStateChanged(bool in_background);
 
 namespace Host {
 
-/// Sets host-specific default settings.
-void SetDefaultSettings(SettingsInterface& si, bool ignore_user_prefs);
+/// Visits host-specific settings, for restoring defaults and copying to game settings.
+void SerializeSettings(SettingsAccessor& intf);
 
 /// Called when settings have been reset.
 void OnSettingsResetToDefault(bool host, bool system, bool controller);

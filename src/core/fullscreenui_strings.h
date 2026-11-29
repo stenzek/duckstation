@@ -209,10 +209,13 @@ TRANSLATE_NOOP("FullscreenUI", "Controls the volume of the audio played on the h
 TRANSLATE_NOOP("FullscreenUI", "Copies a BIOS image to the configured global BIOS directory.");
 TRANSLATE_NOOP("FullscreenUI", "Copies the current global settings to this game.");
 TRANSLATE_NOOP("FullscreenUI", "Copies the global controller configuration to this game.");
+TRANSLATE_NOOP("FullscreenUI", "Copy");
 TRANSLATE_NOOP("FullscreenUI", "Copy Global Settings");
 TRANSLATE_NOOP("FullscreenUI", "Copy Serial");
 TRANSLATE_NOOP("FullscreenUI", "Copy Settings");
 TRANSLATE_NOOP("FullscreenUI", "Copy Title");
+TRANSLATE_NOOP("FullscreenUI", "Copy media capture settings");
+TRANSLATE_NOOP("FullscreenUI", "Copy post-processing settings");
 TRANSLATE_NOOP("FullscreenUI", "Could not find any CD/DVD-ROM devices. Please ensure you have a drive connected and sufficient permissions to access it.");
 TRANSLATE_NOOP("FullscreenUI", "Cover Download Error");
 TRANSLATE_NOOP("FullscreenUI", "Cover Downloader");

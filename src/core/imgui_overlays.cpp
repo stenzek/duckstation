@@ -124,28 +124,18 @@ static InputOverlayState s_input_overlay_state = {};
 
 } // namespace ImGuiManager
 
-u8 ImGuiManager::LoadDebugWindowVisibility(const SettingsInterface& si)
-{
-  u8 visible = 0;
-
-  for (size_t i = 0; i < NUM_DEBUG_WINDOWS; i++)
-  {
-    const DebugWindowInfo& info = s_debug_window_info[i];
-    if (si.GetBoolValue(Settings::DEBUG_WINDOWS_SECTION_NAME, info.name, false))
-      visible |= (1u << i);
-  }
-
-  return visible;
-}
-
-void ImGuiManager::SaveDebugWindowVisibility(SettingsInterface& si, u8 debug_window_visibility)
+u8 ImGuiManager::SerializeDebugWindowVisibility(SettingsAccessor& intf, u8 debug_window_visibility)
 {
   for (size_t i = 0; i < NUM_DEBUG_WINDOWS; i++)
   {
     const DebugWindowInfo& info = s_debug_window_info[i];
-    const bool enabled = ((debug_window_visibility & (1u << i)) != 0);
-    si.SetBoolValue(Settings::DEBUG_WINDOWS_SECTION_NAME, info.name, enabled);
+    const u8 bit = static_cast<u8>(1u << i);
+    const bool enabled = intf.Bool((debug_window_visibility & bit) != 0, Settings::DEBUG_WINDOWS_SECTION_NAME,
+                                   info.name, false, SettingFlags::NoCopy);
+    debug_window_visibility = enabled ? (debug_window_visibility | bit) : (debug_window_visibility & ~bit);
   }
+
+  return debug_window_visibility;
 }
 
 bool ImGuiManager::IsCDROMDebugWindowVisible(u8 debug_window_visibility)

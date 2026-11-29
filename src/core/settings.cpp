@@ -276,759 +276,577 @@ void Settings::UpdateOverclockActive()
   cpu_overclock_active = (cpu_overclock_enable && (cpu_overclock_numerator != 1 || cpu_overclock_denominator != 1));
 }
 
+SettingsAccessor::~SettingsAccessor() = default;
+
+bool SettingsAccessor::Bool(bool value, const char* section, const char* key, bool default_value, SettingFlags flags)
+{
+  const SettingsInterface* si = Access(section, key, flags);
+  return si ? si->GetBoolValue(section, key, default_value) : value;
+}
+
+float SettingsAccessor::Float(float value, const char* section, const char* key, float default_value,
+                              SettingFlags flags)
+{
+  const SettingsInterface* si = Access(section, key, flags);
+  return si ? si->GetFloatValue(section, key, default_value) : value;
+}
+
+float SettingsAccessor::Float(float value, const char* section, const char* key, float default_value, float min_value,
+                              float max_value, SettingFlags flags)
+{
+  const SettingsInterface* si = Access(section, key, flags);
+  return si ? std::clamp(si->GetFloatValue(section, key, default_value), min_value, max_value) : value;
+}
+
+template<typename T>
+T SettingsAccessor::Int(T value, const char* section, const char* key, std::type_identity_t<T> default_value,
+                        SettingFlags flags)
+{
+  return Int(value, section, key, default_value, std::numeric_limits<T>::min(), std::numeric_limits<T>::max(), flags);
+}
+
+template<typename T>
+T SettingsAccessor::Int(T value, const char* section, const char* key, std::type_identity_t<T> default_value,
+                        std::type_identity_t<T> min_value, std::type_identity_t<T> max_value, SettingFlags flags)
+{
+  const SettingsInterface* si = Access(section, key, flags);
+  if (!si)
+    return value;
+
+  static_assert(sizeof(T) <= sizeof(u32));
+  if constexpr (std::is_unsigned_v<T>)
+    return static_cast<T>(std::clamp<u32>(si->GetUIntValue(section, key, default_value), min_value, max_value));
+  else
+    return static_cast<T>(std::clamp<s32>(si->GetIntValue(section, key, default_value), min_value, max_value));
+}
+
+template<typename T, typename ParseFunction>
+T SettingsAccessor::Enum(T value, const char* section, const char* key, std::type_identity_t<T> default_value,
+                         ParseFunction parse_function, SettingFlags flags)
+{
+  const SettingsInterface* si = Access(section, key, flags);
+  return si ? parse_function(si->GetStringViewValue(section, key)).value_or(default_value) : value;
+}
+
+void SettingsAccessor::String(std::string& value, const char* section, const char* key, SettingFlags flags)
+{
+  if (const SettingsInterface* si = Access(section, key, flags))
+    value = si->GetStringViewValue(section, key);
+}
+
+void SettingsAccessor::Key(const char* section, const char* key, SettingFlags flags)
+{
+  Access(section, key, flags);
+}
+
+void SettingsAccessor::Section(const char* section, SettingFlags flags)
+{
+  AccessSection(section, flags);
+}
+
+SettingsClearer::SettingsClearer(SettingsInterface& si, SettingFlags skip_flags) : m_si(si), m_skip_flags(skip_flags)
+{
+}
+
+const SettingsInterface* SettingsClearer::Access(const char* section, const char* key, SettingFlags flags)
+{
+  if ((flags & m_skip_flags) == SettingFlags::None)
+    m_si.DeleteValue(section, key);
+
+  return nullptr;
+}
+
+void SettingsClearer::AccessSection(const char* section, SettingFlags flags)
+{
+  if ((flags & m_skip_flags) == SettingFlags::None)
+    m_si.ClearSection(section);
+}
+
+SettingsCopier::SettingsCopier(SettingsInterface& dst, const SettingsInterface& src, SettingFlags skip_flags)
+  : m_dst(dst), m_src(src), m_skip_flags(skip_flags)
+{
+}
+
+const SettingsInterface* SettingsCopier::Access(const char* section, const char* key, SettingFlags flags)
+{
+  if ((flags & m_skip_flags) != SettingFlags::None)
+    return nullptr;
+
+  std::string_view value;
+  if (m_src.LookupValue(section, key, &value))
+    m_dst.StoreValue(section, key, value);
+  else
+    m_dst.DeleteValue(section, key);
+
+  return nullptr;
+}
+
+void SettingsCopier::AccessSection(const char* section, SettingFlags flags)
+{
+  if ((flags & m_skip_flags) == SettingFlags::None)
+    m_dst.SetKeyValueList(section, m_src.GetKeyValueList(section));
+}
+
+namespace {
+
+class SettingsLoader final : public SettingsAccessor
+{
+public:
+  SettingsLoader(const SettingsInterface& si, const SettingsInterface& controller_si)
+    : m_si(si), m_controller_si(controller_si)
+  {
+  }
+
+protected:
+  const SettingsInterface* Access(const char* section, const char* key, SettingFlags flags) override
+  {
+    return ((flags & SettingFlags::ControllerLayer) != SettingFlags::None) ? &m_controller_si : &m_si;
+  }
+
+  void AccessSection(const char* section, SettingFlags flags) override {}
+
+private:
+  const SettingsInterface& m_si;
+  const SettingsInterface& m_controller_si;
+};
+
+} // namespace
+
+static std::optional<ControllerType> ParseControllerTypeName(std::string_view name)
+{
+  const Controller::ControllerInfo* cinfo = Controller::GetControllerInfo(name);
+  return cinfo ? std::optional<ControllerType>(cinfo->type) : std::nullopt;
+}
+
 void Settings::Load(const SettingsInterface& si, const SettingsInterface& controller_si)
 {
-  TinyString skey;
-
-  region =
-    ParseConsoleRegionName(si.GetStringViewValue(CONSOLE_SECTION_NAME, "Region")).value_or(DEFAULT_CONSOLE_REGION);
-  gpu_vram_size =
-    ParseGPUVRAMSize(si.GetStringViewValue(CONSOLE_SECTION_NAME, "VRAMSize")).value_or(DEFAULT_GPU_VRAM_SIZE);
-
-  emulation_speed = si.GetFloatValue(INTERFACE_SECTION_NAME, "EmulationSpeed", 1.0f);
-  fast_forward_speed = si.GetFloatValue(INTERFACE_SECTION_NAME, "FastForwardSpeed", 0.0f);
-  turbo_speed = si.GetFloatValue(INTERFACE_SECTION_NAME, "TurboSpeed", 0.0f);
-  fast_forward_loading = si.GetBoolValue(INTERFACE_SECTION_NAME, "FastForwardLoading", false);
-  sync_to_host_refresh_rate = si.GetBoolValue(INTERFACE_SECTION_NAME, "SyncToHostRefreshRate", false);
-  inhibit_screensaver = si.GetBoolValue(INTERFACE_SECTION_NAME, "InhibitScreensaver", true);
-  pause_on_focus_loss = si.GetBoolValue(INTERFACE_SECTION_NAME, "PauseOnFocusLoss", false);
-  mute_on_focus_loss = si.GetBoolValue(INTERFACE_SECTION_NAME, "MuteOnFocusLoss", false);
-  reduce_idle_frame_rate = si.GetBoolValue(INTERFACE_SECTION_NAME, "ReduceIdleFrameRate", true);
-  pause_on_controller_disconnection = si.GetBoolValue(INTERFACE_SECTION_NAME, "PauseOnControllerDisconnection", false);
-  disable_background_input = si.GetBoolValue(INTERFACE_SECTION_NAME, "DisableBackgroundInput", false);
-  save_state_on_exit = si.GetBoolValue(INTERFACE_SECTION_NAME, "SaveStateOnExit", true);
-  create_save_state_backups =
-    si.GetBoolValue(INTERFACE_SECTION_NAME, "CreateSaveStateBackups", DEFAULT_SAVE_STATE_BACKUPS);
-  confim_power_off = si.GetBoolValue(INTERFACE_SECTION_NAME, "ConfirmPowerOff", true);
-  load_devices_from_save_states = si.GetBoolValue(INTERFACE_SECTION_NAME, "LoadDevicesFromSaveStates", false);
-  apply_compatibility_settings = si.GetBoolValue(INTERFACE_SECTION_NAME, "ApplyCompatibilitySettings", true);
-  apply_game_settings = si.GetBoolValue(INTERFACE_SECTION_NAME, "ApplyGameSettings", true);
-  disable_all_enhancements = si.GetBoolValue(INTERFACE_SECTION_NAME, "DisableAllEnhancements", false);
-  enable_discord_presence = si.GetBoolValue(INTERFACE_SECTION_NAME, "EnableDiscordPresence", false);
-  rewind_enable = si.GetBoolValue(INTERFACE_SECTION_NAME, "RewindEnable", false);
-  rewind_save_frequency = si.GetFloatValue(INTERFACE_SECTION_NAME, "RewindFrequency", 10.0f);
-  rewind_save_slots =
-    static_cast<u16>(std::min(si.GetUIntValue(INTERFACE_SECTION_NAME, "RewindSaveSlots", 10u), 65535u));
-  runahead_frames = static_cast<u8>(std::min(si.GetUIntValue(INTERFACE_SECTION_NAME, "RunaheadFrameCount", 0u), 255u));
-  runahead_for_analog_input = si.GetBoolValue(INTERFACE_SECTION_NAME, "RunaheadForAnalogInput", false);
-
-  cpu_execution_mode = ParseCPUExecutionMode(si.GetStringViewValue(CPU_SECTION_NAME, "ExecutionMode"))
-                         .value_or(DEFAULT_CPU_EXECUTION_MODE);
-  cpu_overclock_numerator = std::max(si.GetUIntValue(CPU_SECTION_NAME, "OverclockNumerator", 1u), 1u);
-  cpu_overclock_denominator = std::max(si.GetUIntValue(CPU_SECTION_NAME, "OverclockDenominator", 1u), 1u);
-  cpu_overclock_enable = si.GetBoolValue(CPU_SECTION_NAME, "OverclockEnable", false);
-  UpdateOverclockActive();
-  cpu_recompiler_memory_exceptions = si.GetBoolValue(CPU_SECTION_NAME, "RecompilerMemoryExceptions", false);
-  cpu_recompiler_block_linking = si.GetBoolValue(CPU_SECTION_NAME, "RecompilerBlockLinking", true);
-  cpu_recompiler_icache = si.GetBoolValue(CPU_SECTION_NAME, "RecompilerICache", false);
-  cpu_fastmem_mode =
-    ParseCPUFastmemMode(si.GetStringViewValue(CPU_SECTION_NAME, "FastmemMode")).value_or(DEFAULT_CPU_FASTMEM_MODE);
-  cpu_idle_fast_forward = si.GetBoolValue(CPU_SECTION_NAME, "IdleFastForward", true);
-  cpu_idle_timeout_scale = si.GetBoolValue(CPU_SECTION_NAME, "IdleTimeoutScale", true);
-  cpu_ram_size = ParseCPURAMSize(si.GetStringViewValue(CPU_SECTION_NAME, "RAMSize")).value_or(DEFAULT_CPU_RAM_SIZE);
-
-  gpu_renderer = ParseRendererName(si.GetStringViewValue(GPU_SECTION_NAME, "Renderer")).value_or(DEFAULT_GPU_RENDERER);
-  gpu_adapter = si.GetStringViewValue(GPU_SECTION_NAME, "Adapter", "");
-  gpu_resolution_scale = static_cast<u8>(si.GetUIntValue(GPU_SECTION_NAME, "ResolutionScale", 1u));
-  gpu_automatic_resolution_scale = (gpu_resolution_scale == 0);
-  gpu_multisamples = static_cast<u8>(si.GetUIntValue(GPU_SECTION_NAME, "Multisamples", 1u));
-  gpu_use_debug_device = si.GetBoolValue(GPU_SECTION_NAME, "UseDebugDevice", false);
-  gpu_use_debug_device_gpu_validation = si.GetBoolValue(GPU_SECTION_NAME, "UseGPUBasedValidation", false);
-  gpu_prefer_gles_context = si.GetBoolValue(GPU_SECTION_NAME, "PreferGLESContext", DEFAULT_GPU_PREFER_GLES_CONTEXT);
-  gpu_disable_shader_cache = si.GetBoolValue(GPU_SECTION_NAME, "DisableShaderCache", false);
-  gpu_disable_dual_source_blend = si.GetBoolValue(GPU_SECTION_NAME, "DisableDualSourceBlend", false);
-  gpu_disable_framebuffer_fetch = si.GetBoolValue(GPU_SECTION_NAME, "DisableFramebufferFetch", false);
-  gpu_disable_texture_buffers = si.GetBoolValue(GPU_SECTION_NAME, "DisableTextureBuffers", false);
-  gpu_disable_texture_copy_to_self = si.GetBoolValue(GPU_SECTION_NAME, "DisableTextureCopyToSelf", false);
-  gpu_disable_memory_import = si.GetBoolValue(GPU_SECTION_NAME, "DisableMemoryImport", false);
-  gpu_disable_raster_order_views = si.GetBoolValue(GPU_SECTION_NAME, "DisableRasterOrderViews", false);
-  gpu_disable_compute_shaders = si.GetBoolValue(GPU_SECTION_NAME, "DisableComputeShaders", false);
-  gpu_disable_compressed_textures = si.GetBoolValue(GPU_SECTION_NAME, "DisableCompressedTextures", false);
-  gpu_per_sample_shading = si.GetBoolValue(GPU_SECTION_NAME, "PerSampleShading", false);
-  gpu_use_thread = si.GetBoolValue(GPU_SECTION_NAME, "UseThread", true);
-  gpu_max_queued_frames =
-    static_cast<u8>(si.GetUIntValue(GPU_SECTION_NAME, "MaxQueuedFrames", DEFAULT_GPU_MAX_QUEUED_FRAMES));
-  gpu_use_software_renderer_for_readbacks = si.GetBoolValue(GPU_SECTION_NAME, "UseSoftwareRendererForReadbacks", false);
-  gpu_use_software_renderer_for_memory_states =
-    si.GetBoolValue(GPU_SECTION_NAME, "UseSoftwareRendererForMemoryStates", false);
-  gpu_scaled_interlacing = si.GetBoolValue(GPU_SECTION_NAME, "ScaledInterlacing", true);
-  gpu_force_round_texcoords = si.GetBoolValue(GPU_SECTION_NAME, "ForceRoundTextureCoordinates", false);
-  gpu_disable_upscaled_direct_textures = si.GetBoolValue(GPU_SECTION_NAME, "DisableUpscaledDirectTextures", false);
-  gpu_filter_framebuffer_uploads = si.GetBoolValue(GPU_SECTION_NAME, "FilterFramebufferUploads", false);
-  gpu_filter_framebuffer_uploads_minimum_width =
-    std::clamp<u16>(si.GetSaturatedIntValue<u16>(GPU_SECTION_NAME, "FilterFramebufferUploadsMinimumWidth", 1), 1,
-                    static_cast<u16>(VRAM_WIDTH));
-  gpu_filter_framebuffer_uploads_minimum_height =
-    std::clamp<u16>(si.GetSaturatedIntValue<u16>(GPU_SECTION_NAME, "FilterFramebufferUploadsMinimumHeight", 1), 1,
-                    static_cast<u16>(VRAM_1MB_HEIGHT));
-  gpu_texture_filter = ParseTextureFilterName(si.GetStringViewValue(GPU_SECTION_NAME, "TextureFilter"))
-                         .value_or(DEFAULT_GPU_TEXTURE_FILTER);
-  gpu_sprite_texture_filter = ParseTextureFilterName(si.GetStringViewValue(GPU_SECTION_NAME, "SpriteTextureFilter"))
-                                .value_or(DEFAULT_GPU_TEXTURE_FILTER);
-  gpu_dithering_mode = ParseGPUDitheringModeName(si.GetStringViewValue(GPU_SECTION_NAME, "DitheringMode"))
-                         .value_or(DEFAULT_GPU_DITHERING_MODE);
-  gpu_line_detect_mode = ParseLineDetectModeName(si.GetStringViewValue(GPU_SECTION_NAME, "LineDetectMode"))
-                           .value_or(DEFAULT_GPU_LINE_DETECT_MODE);
-  gpu_downsample_mode = ParseDownsampleModeName(si.GetStringViewValue(GPU_SECTION_NAME, "DownsampleMode"))
-                          .value_or(DEFAULT_GPU_DOWNSAMPLE_MODE);
-  gpu_downsample_scale = static_cast<u8>(si.GetUIntValue(GPU_SECTION_NAME, "DownsampleScale", 1));
-  gpu_wireframe_mode = ParseGPUWireframeMode(si.GetStringViewValue(GPU_SECTION_NAME, "WireframeMode"))
-                         .value_or(DEFAULT_GPU_WIREFRAME_MODE);
-  gpu_force_video_timing = ParseForceVideoTimingName(si.GetStringViewValue(GPU_SECTION_NAME, "ForceVideoTiming"))
-                             .value_or(DEFAULT_FORCE_VIDEO_TIMING_MODE);
-  gpu_mid_frame_scanout = si.GetBoolValue(GPU_SECTION_NAME, "MidFrameScanout", false);
-  gpu_disable_textures = si.GetBoolValue(GPU_SECTION_NAME, "DisableTextures", false);
-  gpu_disable_vertex_lighting = si.GetBoolValue(GPU_SECTION_NAME, "DisableVertexLighting", false);
-  gpu_widescreen_rendering = gpu_widescreen_hack = si.GetBoolValue(GPU_SECTION_NAME, "WidescreenHack", false);
-  gpu_modulation_crop = si.GetBoolValue(GPU_SECTION_NAME, "EnableModulationCrop", false);
-  gpu_texture_cache = si.GetBoolValue(GPU_SECTION_NAME, "EnableTextureCache", false);
-  display_24bit_chroma_smoothing = si.GetBoolValue(GPU_SECTION_NAME, "ChromaSmoothing24Bit", false);
-  gpu_pgxp_enable = si.GetBoolValue(GPU_SECTION_NAME, "PGXPEnable", false);
-  LoadPGXPSettings(si);
-  gpu_dump_fast_replay_mode = si.GetBoolValue(GPU_SECTION_NAME, "DumpFastReplayMode", false);
-  display_deinterlacing_mode =
-    ParseDisplayDeinterlacingMode(si.GetStringViewValue(GPU_SECTION_NAME, "DeinterlacingMode"))
-      .value_or(DEFAULT_DISPLAY_DEINTERLACING_MODE);
-
-  display_crop_mode =
-    ParseDisplayCropMode(si.GetStringViewValue(DISPLAY_SECTION_NAME, "CropMode")).value_or(DEFAULT_DISPLAY_CROP_MODE);
-  display_aspect_ratio = ParseDisplayAspectRatio(si.GetStringViewValue(DISPLAY_SECTION_NAME, "AspectRatio"))
-                           .value_or(DEFAULT_DISPLAY_ASPECT_RATIO);
-  display_fine_crop_mode = ParseDisplayFineCropMode(si.GetStringViewValue(DISPLAY_SECTION_NAME, "FineCropMode"))
-                             .value_or(DEFAULT_DISPLAY_FINE_CROP_MODE);
-  display_fine_crop_amount[0] = si.GetSaturatedIntValue<s16>(DISPLAY_SECTION_NAME, "FineCropLeft", 0);
-  display_fine_crop_amount[1] = si.GetSaturatedIntValue<s16>(DISPLAY_SECTION_NAME, "FineCropTop", 0);
-  display_fine_crop_amount[2] = si.GetSaturatedIntValue<s16>(DISPLAY_SECTION_NAME, "FineCropRight", 0);
-  display_fine_crop_amount[3] = si.GetSaturatedIntValue<s16>(DISPLAY_SECTION_NAME, "FineCropBottom", 0);
-  display_alignment =
-    ParseDisplayAlignment(si.GetStringViewValue(DISPLAY_SECTION_NAME, "Alignment")).value_or(DEFAULT_DISPLAY_ALIGNMENT);
-  display_rotation =
-    ParseDisplayRotation(si.GetStringViewValue(DISPLAY_SECTION_NAME, "Rotation")).value_or(DEFAULT_DISPLAY_ROTATION);
-  display_scaling =
-    ParseDisplayScaling(si.GetStringViewValue(DISPLAY_SECTION_NAME, "Scaling")).value_or(DEFAULT_DISPLAY_SCALING);
-  display_scaling_24bit =
-    ParseDisplayScaling(si.GetStringViewValue(DISPLAY_SECTION_NAME, "Scaling24Bit")).value_or(DEFAULT_DISPLAY_SCALING);
-  display_exclusive_fullscreen_control =
-    ParseDisplayExclusiveFullscreenControl(si.GetStringViewValue(DISPLAY_SECTION_NAME, "ExclusiveFullscreenControl"))
-      .value_or(DEFAULT_DISPLAY_EXCLUSIVE_FULLSCREEN_CONTROL);
-  display_screenshot_mode = ParseDisplayScreenshotMode(si.GetStringViewValue(DISPLAY_SECTION_NAME, "ScreenshotMode"))
-                              .value_or(DEFAULT_DISPLAY_SCREENSHOT_MODE);
-  display_screenshot_format =
-    ParseDisplayScreenshotFormat(si.GetStringViewValue(DISPLAY_SECTION_NAME, "ScreenshotFormat"))
-      .value_or(DEFAULT_DISPLAY_SCREENSHOT_FORMAT);
-  display_screenshot_filename_format =
-    ParseCaptureFileNameFormat(si.GetStringViewValue(DISPLAY_SECTION_NAME, "ScreenshotFileNameFormat"))
-      .value_or(DEFAULT_DISPLAY_SCREENSHOT_FILENAME_FORMAT);
-  display_screenshot_quality = static_cast<u8>(std::clamp<u32>(
-    si.GetUIntValue(DISPLAY_SECTION_NAME, "ScreenshotQuality", DEFAULT_DISPLAY_SCREENSHOT_QUALITY), 1, 100));
-  display_optimal_frame_pacing =
-    si.GetBoolValue(DISPLAY_SECTION_NAME, "OptimalFramePacing", DEFAULT_OPTIMAL_FRAME_PACING);
-  display_pre_frame_sleep = si.GetBoolValue(DISPLAY_SECTION_NAME, "PreFrameSleep", false);
-  display_pre_frame_sleep_buffer =
-    si.GetFloatValue(DISPLAY_SECTION_NAME, "PreFrameSleepBuffer", DEFAULT_DISPLAY_PRE_FRAME_SLEEP_BUFFER);
-  display_skip_presenting_duplicate_frames =
-    si.GetBoolValue(DISPLAY_SECTION_NAME, "SkipPresentingDuplicateFrames", false);
-  display_vsync = si.GetBoolValue(DISPLAY_SECTION_NAME, "VSync", false);
-  display_disable_mailbox_presentation = si.GetBoolValue(DISPLAY_SECTION_NAME, "DisableMailboxPresentation", false);
-  display_force_4_3_for_24bit = si.GetBoolValue(DISPLAY_SECTION_NAME, "Force4_3For24Bit", false);
-  display_active_start_offset = static_cast<s16>(si.GetIntValue(DISPLAY_SECTION_NAME, "ActiveStartOffset", 0));
-  display_active_end_offset = static_cast<s16>(si.GetIntValue(DISPLAY_SECTION_NAME, "ActiveEndOffset", 0));
-  display_line_start_offset = static_cast<s8>(si.GetIntValue(DISPLAY_SECTION_NAME, "LineStartOffset", 0));
-  display_line_end_offset = static_cast<s8>(si.GetIntValue(DISPLAY_SECTION_NAME, "LineEndOffset", 0));
-  display_show_messages = si.GetBoolValue(DISPLAY_SECTION_NAME, "ShowOSDMessages", true);
-  display_animate_messages = si.GetBoolValue(DISPLAY_SECTION_NAME, "AnimateOSDMessages", true);
-  display_blur_message_backgrounds = si.GetBoolValue(DISPLAY_SECTION_NAME, "BlurOSDMessageBackgrounds", true);
-  display_show_fps = si.GetBoolValue(DISPLAY_SECTION_NAME, "ShowFPS", false);
-  display_show_speed = si.GetBoolValue(DISPLAY_SECTION_NAME, "ShowSpeed", false);
-  display_show_gpu_stats = si.GetBoolValue(DISPLAY_SECTION_NAME, "ShowGPUStatistics", false);
-  display_show_resolution = si.GetBoolValue(DISPLAY_SECTION_NAME, "ShowResolution", false);
-  display_show_latency_stats = si.GetBoolValue(DISPLAY_SECTION_NAME, "ShowLatencyStatistics", false);
-  display_show_cpu_usage = si.GetBoolValue(DISPLAY_SECTION_NAME, "ShowCPU", false);
-  display_show_gpu_usage = si.GetBoolValue(DISPLAY_SECTION_NAME, "ShowGPU", false);
-  display_show_frame_times = si.GetBoolValue(DISPLAY_SECTION_NAME, "ShowFrameTimes", false);
-  display_show_frame_number = si.GetBoolValue(DISPLAY_SECTION_NAME, "ShowFrameNumber", false);
-  display_show_status_indicators = si.GetBoolValue(DISPLAY_SECTION_NAME, "ShowStatusIndicators", true);
-  display_show_inputs = si.GetBoolValue(DISPLAY_SECTION_NAME, "ShowInputs", false);
-  display_show_enhancements = si.GetBoolValue(DISPLAY_SECTION_NAME, "ShowEnhancements", false);
-  display_auto_resize_window = si.GetBoolValue(DISPLAY_SECTION_NAME, "AutoResizeWindow", false);
-  display_osd_scale = si.GetFloatValue(DISPLAY_SECTION_NAME, "OSDScale", DEFAULT_OSD_SCALE);
-  display_osd_margin =
-    std::max(si.GetFloatValue(DISPLAY_SECTION_NAME, "OSDMargin", ImGuiManager::DEFAULT_SCREEN_MARGIN), 0.0f);
-
-  for (size_t i = 0; i < display_osd_message_duration.size(); i++)
-  {
-    skey.format("OSD{}Duration", GetDisplayOSDMessageTypeName(static_cast<OSDMessageType>(i)));
-    display_osd_message_duration[i] =
-      si.GetFloatValue(DISPLAY_SECTION_NAME, skey.c_str(), DEFAULT_DISPLAY_OSD_MESSAGE_DURATIONS[i]);
-  }
-  display_osd_message_location =
-    ParseNotificationLocation(si.GetStringViewValue(DISPLAY_SECTION_NAME, "OSDMessageLocation"))
-      .value_or(DEFAULT_OSD_MESSAGE_LOCATION);
-
-  save_state_compression =
-    ParseSaveStateCompressionModeName(si.GetStringViewValue(INTERFACE_SECTION_NAME, "SaveStateCompression"))
-      .value_or(DEFAULT_SAVE_STATE_COMPRESSION_MODE);
-
-  cdrom_readahead_sectors =
-    static_cast<u8>(si.GetIntValue(CDROM_SECTION_NAME, "ReadaheadSectors", DEFAULT_CDROM_READAHEAD_SECTORS));
-  cdrom_mechacon_version = ParseCDROMMechVersionName(si.GetStringViewValue(CDROM_SECTION_NAME, "MechaconVersion"))
-                             .value_or(DEFAULT_CDROM_MECHACON_VERSION);
-  cdrom_region_check = si.GetBoolValue(CDROM_SECTION_NAME, "RegionCheck", false);
-  cdrom_subq_skew = si.GetBoolValue(CDROM_SECTION_NAME, "SubQSkew", false);
-  cdrom_load_image_to_ram = si.GetBoolValue(CDROM_SECTION_NAME, "LoadImageToRAM", false);
-  cdrom_load_image_patches = si.GetBoolValue(CDROM_SECTION_NAME, "LoadImagePatches", false);
-  cdrom_mute_cd_audio = si.GetBoolValue(CDROM_SECTION_NAME, "MuteCDAudio", false);
-  cdrom_auto_disc_change = si.GetBoolValue(CDROM_SECTION_NAME, "AutoDiscChange", false);
-  cdrom_read_speedup = si.GetSaturatedIntValue<u8>(CDROM_SECTION_NAME, "ReadSpeedup", 1);
-  cdrom_seek_speedup = si.GetSaturatedIntValue<u8>(CDROM_SECTION_NAME, "SeekSpeedup", 1);
-  cdrom_max_seek_speedup_cycles =
-    std::max(si.GetUIntValue(CDROM_SECTION_NAME, "MaxSeekSpeedupCycles", DEFAULT_CDROM_MAX_SEEK_SPEEDUP_CYCLES), 1u);
-  cdrom_max_read_speedup_cycles =
-    std::max(si.GetUIntValue(CDROM_SECTION_NAME, "MaxReadSpeedupCycles", DEFAULT_CDROM_MAX_READ_SPEEDUP_CYCLES), 1u);
-  mdec_disable_cdrom_speedup = si.GetBoolValue(CDROM_SECTION_NAME, "DisableSpeedupOnMDEC", false);
-
-  audio_backend = AudioStream::ParseBackendName(si.GetStringViewValue(AUDIO_SECTION_NAME, "Backend"))
-                    .value_or(AudioStream::DEFAULT_BACKEND);
-  audio_driver = si.GetStringViewValue(AUDIO_SECTION_NAME, "Driver");
-  audio_output_device = si.GetStringViewValue(AUDIO_SECTION_NAME, "OutputDevice");
-  audio_stream_parameters.Load(si, AUDIO_SECTION_NAME);
-  audio_output_volume = si.GetSaturatedIntValue<u8>(AUDIO_SECTION_NAME, "OutputVolume", 100);
-  audio_fast_forward_volume = si.GetSaturatedIntValue<u8>(AUDIO_SECTION_NAME, "FastForwardVolume", 100);
-  audio_sound_effect_volume = si.GetSaturatedIntValue<u8>(AUDIO_SECTION_NAME, "SoundEffectVolume", 100);
-  audio_output_muted = si.GetBoolValue(AUDIO_SECTION_NAME, "OutputMuted", false);
-
-  bios_tty_logging = si.GetBoolValue(BIOS_SECTION_NAME, "TTYLogging", false);
-  bios_patch_fast_boot = si.GetBoolValue(BIOS_SECTION_NAME, "PatchFastBoot", DEFAULT_FAST_BOOT_VALUE);
-  bios_fast_forward_boot = si.GetBoolValue(BIOS_SECTION_NAME, "FastForwardBoot", false);
-  bios_reset_spu_on_game_start = si.GetBoolValue(BIOS_SECTION_NAME, "ResetSPUOnGameStart", false);
-
-  multitap_mode = ParseMultitapModeName(controller_si.GetStringViewValue(CONTROLLER_PORTS_SECTION_NAME, "MultitapMode"))
-                    .value_or(DEFAULT_MULTITAP_MODE);
-
-  const std::array<bool, 2> mtap_enabled = Controller::GetMultitapEnabledPorts(multitap_mode);
-  for (u32 pad = 0; pad < NUM_CONTROLLER_AND_CARD_PORTS; pad++)
-  {
-    // Ignore types when multitap not enabled
-    if (Controller::PadIsMultitapSlot(pad))
-    {
-      const auto& [port, slot] = Controller::ConvertPadToPortAndSlot(pad);
-      if (!mtap_enabled[port])
-      {
-        controller_types[pad] = ControllerType::None;
-        memory_card_types[pad] = MemoryCardType::None;
-        continue;
-      }
-    }
-
-    const ControllerType default_type = (pad == 0) ? DEFAULT_CONTROLLER_1_TYPE : DEFAULT_CONTROLLER_2_TYPE;
-    const Controller::ControllerInfo* cinfo = Controller::GetControllerInfo(controller_si.GetStringViewValue(
-      Controller::GetSettingsSection(pad).c_str(), "Type", Controller::GetControllerInfo(default_type).name));
-    controller_types[pad] = cinfo ? cinfo->type : default_type;
-
-    const MemoryCardType default_card_type = (pad == 0) ? DEFAULT_MEMORY_CARD_1_TYPE : DEFAULT_MEMORY_CARD_2_TYPE;
-    skey.format("Card{}Type", pad + 1);
-    memory_card_types[pad] = ParseMemoryCardTypeName(si.GetStringViewValue(MEMORY_CARDS_SECTION_NAME, skey.c_str()))
-                               .value_or(default_card_type);
-    skey.format("Card{}Path", pad + 1);
-    memory_card_paths[pad] = si.GetStringViewValue(MEMORY_CARDS_SECTION_NAME, skey.c_str());
-  }
-
-  memory_card_use_playlist_title = si.GetBoolValue(MEMORY_CARDS_SECTION_NAME, "UsePlaylistTitle", true);
-  memory_card_fast_forward_access = si.GetBoolValue(MEMORY_CARDS_SECTION_NAME, "FastForwardAccess", false);
-
-  achievements_enabled = si.GetBoolValue(ACHIEVEMENTS_SECTION_NAME, "Enabled", false);
-  achievements_hardcore_mode = si.GetBoolValue(ACHIEVEMENTS_SECTION_NAME, "ChallengeMode", false);
-  achievements_encore_mode = si.GetBoolValue(ACHIEVEMENTS_SECTION_NAME, "EncoreMode", false);
-  achievements_spectator_mode = si.GetBoolValue(ACHIEVEMENTS_SECTION_NAME, "SpectatorMode", false);
-  achievements_track_unpromoted = si.GetBoolValue(ACHIEVEMENTS_SECTION_NAME, "UnofficialTestMode", false);
-  achievements_use_raintegration = si.GetBoolValue(ACHIEVEMENTS_SECTION_NAME, "UseRAIntegration", false);
-  achievements_notifications = si.GetBoolValue(ACHIEVEMENTS_SECTION_NAME, "Notifications", true);
-  achievements_leaderboard_notifications = si.GetBoolValue(ACHIEVEMENTS_SECTION_NAME, "LeaderboardNotifications", true);
-  achievements_leaderboard_trackers = si.GetBoolValue(ACHIEVEMENTS_SECTION_NAME, "LeaderboardTrackers", true);
-  achievements_sound_effects = si.GetBoolValue(ACHIEVEMENTS_SECTION_NAME, "SoundEffects", true);
-  achievements_prefetch_badges =
-    si.GetBoolValue(ACHIEVEMENTS_SECTION_NAME, "PrefetchBadges", DEFAULT_ACHIEVEMENT_BADGE_PREFETCH);
-  achievements_rich_presence_monitor = si.GetBoolValue(ACHIEVEMENTS_SECTION_NAME, "RichPresenceMonitor", false);
-  achievements_notification_location =
-    ParseNotificationLocation(si.GetStringViewValue(ACHIEVEMENTS_SECTION_NAME, "NotificationLocation"))
-      .value_or(DEFAULT_ACHIEVEMENT_NOTIFICATION_LOCATION);
-  achievements_indicator_location =
-    ParseNotificationLocation(si.GetStringViewValue(ACHIEVEMENTS_SECTION_NAME, "IndicatorLocation"))
-      .value_or(DEFAULT_ACHIEVEMENT_INDICATOR_LOCATION);
-  achievements_challenge_indicator_mode =
-    ParseAchievementChallengeIndicatorMode(si.GetStringViewValue(ACHIEVEMENTS_SECTION_NAME, "ChallengeIndicatorMode"))
-      .value_or(DEFAULT_ACHIEVEMENT_CHALLENGE_INDICATOR_MODE);
-  achievements_progress_indicator_mode =
-    ParseAchievementProgressIndicatorMode(si.GetStringViewValue(ACHIEVEMENTS_SECTION_NAME, "ProgressIndicatorMode"))
-      .value_or(DEFAULT_ACHIEVEMENT_PROGRESS_INDICATOR_MODE);
-  achievements_notification_duration = si.GetSaturatedIntValue<u8>(ACHIEVEMENTS_SECTION_NAME, "NotificationsDuration",
-                                                                   DEFAULT_ACHIEVEMENT_NOTIFICATION_TIME);
-  achievements_leaderboard_duration = si.GetSaturatedIntValue<u8>(ACHIEVEMENTS_SECTION_NAME, "LeaderboardsDuration",
-                                                                  DEFAULT_LEADERBOARD_NOTIFICATION_TIME);
-  achievements_notification_scale =
-    si.GetSaturatedIntValue<s16>(ACHIEVEMENTS_SECTION_NAME, "NotificationScale", ACHIEVEMENT_NOTIFICATION_SCALE_AUTO);
-  achievements_indicator_scale =
-    si.GetSaturatedIntValue<s16>(ACHIEVEMENTS_SECTION_NAME, "IndicatorScale", ACHIEVEMENT_NOTIFICATION_SCALE_AUTO);
-
-  dma_max_slice_cycles = si.GetIntValue(HACKS_SECTION_NAME, "DMAMaxSliceCycles", DEFAULT_DMA_MAX_SLICE_CYCLES);
-  dma_halt_cycles = si.GetIntValue(HACKS_SECTION_NAME, "DMAHaltCycles", DEFAULT_DMA_HALT_CYCLES);
-  gpu_max_run_ahead_cycles =
-    si.GetIntValue(HACKS_SECTION_NAME, "GPUMaxRunAheadCycles", DEFAULT_GPU_MAX_RUN_AHEAD_CYCLES);
-  mdec_use_old_routines = si.GetBoolValue(HACKS_SECTION_NAME, "UseOldMDECRoutines", false);
-  export_shared_memory = si.GetBoolValue(HACKS_SECTION_NAME, "ExportSharedMemory", false);
-
-  pcsx_expansion_region_enable = si.GetBoolValue(DEBUG_SECTION_NAME, "PCSXExpansionRegion", false);
-  gpu_show_vram = si.GetBoolValue(DEBUG_SECTION_NAME, "ShowVRAM");
-  gpu_dump_cpu_to_vram_copies = si.GetBoolValue(DEBUG_SECTION_NAME, "DumpCPUToVRAMCopies");
-  gpu_dump_vram_to_cpu_copies = si.GetBoolValue(DEBUG_SECTION_NAME, "DumpVRAMToCPUCopies");
-
-  enable_gdb_server = si.GetBoolValue(DEBUG_SECTION_NAME, "EnableGDBServer");
-  gdb_server_port = static_cast<u16>(si.GetUIntValue(DEBUG_SECTION_NAME, "GDBServerPort", DEFAULT_GDB_SERVER_PORT));
-
-  sio_redirect_to_tty = si.GetBoolValue(SIO_SECTION_NAME, "RedirectToTTY", false);
-
-  pcdrv_enable = si.GetBoolValue(PCDRV_SECTION_NAME, "Enabled", false);
-  pcdrv_enable_writes = si.GetBoolValue(PCDRV_SECTION_NAME, "EnableWrites", false);
-  pcdrv_root = Path::ToNativePath(si.GetStringViewValue(PCDRV_SECTION_NAME, "Root"));
-
-  debug_window_visibility = ImGuiManager::LoadDebugWindowVisibility(si);
-
-  texture_replacements.enable_texture_replacements =
-    si.GetBoolValue(TEXTURE_REPLACEMENTS_SECTION_NAME, "EnableTextureReplacements", false);
-  texture_replacements.enable_vram_write_replacements =
-    si.GetBoolValue(TEXTURE_REPLACEMENTS_SECTION_NAME, "EnableVRAMWriteReplacements", false);
-  texture_replacements.always_track_uploads =
-    si.GetBoolValue(TEXTURE_REPLACEMENTS_SECTION_NAME, "AlwaysTrackUploads", false);
-  texture_replacements.preload_textures = si.GetBoolValue(TEXTURE_REPLACEMENTS_SECTION_NAME, "PreloadTextures", false);
-  texture_replacements.dump_textures = si.GetBoolValue(TEXTURE_REPLACEMENTS_SECTION_NAME, "DumpTextures", false);
-  texture_replacements.dump_replaced_textures =
-    si.GetBoolValue(TEXTURE_REPLACEMENTS_SECTION_NAME, "DumpReplacedTextures", true);
-  texture_replacements.dump_vram_writes = si.GetBoolValue(TEXTURE_REPLACEMENTS_SECTION_NAME, "DumpVRAMWrites", false);
-
-  texture_replacements.config.dump_texture_pages =
-    si.GetBoolValue(TEXTURE_REPLACEMENTS_SECTION_NAME, "DumpTexturePages", false);
-  texture_replacements.config.dump_full_texture_pages =
-    si.GetBoolValue(TEXTURE_REPLACEMENTS_SECTION_NAME, "DumpFullTexturePages", false);
-  texture_replacements.config.dump_texture_force_alpha_channel =
-    si.GetBoolValue(TEXTURE_REPLACEMENTS_SECTION_NAME, "DumpTextureForceAlphaChannel", false);
-  texture_replacements.config.dump_vram_write_force_alpha_channel =
-    si.GetBoolValue(TEXTURE_REPLACEMENTS_SECTION_NAME, "DumpVRAMWriteForceAlphaChannel", true);
-  texture_replacements.config.dump_c16_textures =
-    si.GetBoolValue(TEXTURE_REPLACEMENTS_SECTION_NAME, "DumpC16Textures", false);
-  texture_replacements.config.reduce_palette_range =
-    si.GetBoolValue(TEXTURE_REPLACEMENTS_SECTION_NAME, "ReducePaletteRange", true);
-  texture_replacements.config.convert_copies_to_writes =
-    si.GetBoolValue(TEXTURE_REPLACEMENTS_SECTION_NAME, "ConvertCopiesToWrites", false);
-  texture_replacements.config.replacement_scale_linear_filter =
-    si.GetBoolValue(TEXTURE_REPLACEMENTS_SECTION_NAME, "ReplacementScaleLinearFilter", false);
-
-  texture_replacements.config.max_hash_cache_entries =
-    si.GetUIntValue(TEXTURE_REPLACEMENTS_SECTION_NAME, "MaxHashCacheEntries",
-                    TextureReplacementSettings::Configuration::DEFAULT_MAX_HASH_CACHE_ENTRIES);
-  texture_replacements.config.max_hash_cache_vram_usage_mb =
-    si.GetUIntValue(TEXTURE_REPLACEMENTS_SECTION_NAME, "MaxHashCacheVRAMUsageMB",
-                    TextureReplacementSettings::Configuration::DEFAULT_MAX_HASH_CACHE_VRAM_USAGE_MB);
-  texture_replacements.config.max_replacement_cache_vram_usage_mb =
-    si.GetUIntValue(TEXTURE_REPLACEMENTS_SECTION_NAME, "MaxReplacementCacheVRAMUsage",
-                    TextureReplacementSettings::Configuration::DEFAULT_MAX_REPLACEMENT_CACHE_VRAM_USAGE_MB);
-
-  texture_replacements.config.max_vram_write_splits =
-    si.GetSaturatedIntValue<u16>(TEXTURE_REPLACEMENTS_SECTION_NAME, "MaxVRAMWriteSplits", 0);
-  texture_replacements.config.max_vram_write_coalesce_width =
-    si.GetSaturatedIntValue<u16>(TEXTURE_REPLACEMENTS_SECTION_NAME, "MaxVRAMWriteCoalesceWidth", 0);
-  texture_replacements.config.max_vram_write_coalesce_height =
-    si.GetSaturatedIntValue<u16>(TEXTURE_REPLACEMENTS_SECTION_NAME, "MaxVRAMWriteCoalesceHeight", 0);
-
-  texture_replacements.config.texture_dump_width_threshold =
-    si.GetSaturatedIntValue<u16>(TEXTURE_REPLACEMENTS_SECTION_NAME, "DumpTextureWidthThreshold", 16);
-  texture_replacements.config.texture_dump_height_threshold =
-    si.GetSaturatedIntValue<u16>(TEXTURE_REPLACEMENTS_SECTION_NAME, "DumpTextureHeightThreshold", 16);
-  texture_replacements.config.vram_write_dump_width_threshold =
-    si.GetSaturatedIntValue<u16>(TEXTURE_REPLACEMENTS_SECTION_NAME, "DumpVRAMWriteWidthThreshold", 128);
-  texture_replacements.config.vram_write_dump_height_threshold =
-    si.GetSaturatedIntValue<u16>(TEXTURE_REPLACEMENTS_SECTION_NAME, "DumpVRAMWriteHeightThreshold", 128);
-
-  pio_device_type =
-    ParsePIODeviceTypeName(si.GetStringViewValue(PIO_SECTION_NAME, "DeviceType")).value_or(DEFAULT_PIO_DEVICE_TYPE);
-  pio_flash_image_path = si.GetStringViewValue(PIO_SECTION_NAME, "FlashImagePath");
-  pio_flash_write_enable = si.GetBoolValue(PIO_SECTION_NAME, "FlashImageWriteEnable", false);
-  pio_switch_active = si.GetBoolValue(PIO_SECTION_NAME, "SwitchActive", true);
+  SettingsLoader loader(si, controller_si);
+  Serialize(loader);
 }
 
 void Settings::LoadPGXPSettings(const SettingsInterface& si)
 {
-  gpu_pgxp_culling = si.GetBoolValue(GPU_SECTION_NAME, "PGXPCulling", true);
-  gpu_pgxp_texture_correction = si.GetBoolValue(GPU_SECTION_NAME, "PGXPTextureCorrection", true);
-  gpu_pgxp_color_correction = si.GetBoolValue(GPU_SECTION_NAME, "PGXPColorCorrection", false);
-  gpu_pgxp_vertex_cache_mode = ParseSettingOverrideModeName(si.GetStringViewValue(GPU_SECTION_NAME, "PGXPVertexCache"))
-                                 .value_or(SettingOverrideMode::Automatic);
-  gpu_pgxp_vertex_cache = (gpu_pgxp_vertex_cache_mode == SettingOverrideMode::Enabled);
-  gpu_pgxp_cpu_mode = ParseSettingOverrideModeName(si.GetStringViewValue(GPU_SECTION_NAME, "PGXPCPU"))
-                        .value_or(SettingOverrideMode::Automatic);
-  gpu_pgxp_cpu = (gpu_pgxp_cpu_mode == SettingOverrideMode::Enabled);
-  gpu_pgxp_preserve_proj_fp_mode =
-    ParseSettingOverrideModeName(si.GetStringViewValue(GPU_SECTION_NAME, "PGXPPreserveProjFP"))
-      .value_or(SettingOverrideMode::Automatic);
-  gpu_pgxp_preserve_proj_fp = (gpu_pgxp_preserve_proj_fp_mode == SettingOverrideMode::Enabled);
-  gpu_pgxp_tolerance = si.GetFloatValue(GPU_SECTION_NAME, "PGXPTolerance", -1.0f);
-  gpu_pgxp_depth_buffer = si.GetBoolValue(GPU_SECTION_NAME, "PGXPDepthBuffer", false);
-  gpu_pgxp_disable_2d = si.GetBoolValue(GPU_SECTION_NAME, "PGXPDisableOn2DPolygons", false);
-  gpu_pgxp_transparent_depth = si.GetBoolValue(GPU_SECTION_NAME, "PGXPTransparentDepthTest", false);
-  gpu_pgxp_normalize_depth_mode =
-    ParsePGXPDepthNormalizationModeName(si.GetStringViewValue(GPU_SECTION_NAME, "PGXPNormalizeDepth"))
-      .value_or(GPUPGXPDepthNormalizationMode::Automatic);
-  gpu_pgxp_normalize_depth = (gpu_pgxp_normalize_depth_mode >= GPUPGXPDepthNormalizationMode::DepthBufferOnly);
-  SetPGXPDepthClearThreshold(
-    si.GetFloatValue(GPU_SECTION_NAME, "PGXPDepthThreshold", DEFAULT_GPU_PGXP_DEPTH_THRESHOLD));
-  gpu_pgxp_depth_bias = si.GetFloatValue(GPU_SECTION_NAME, "PGXPDepthBias", DEFAULT_GPU_PGXP_DEPTH_BIAS);
+  SettingsLoader loader(si, si);
+  SerializePGXPSettings(loader);
 }
 
-void Settings::Save(SettingsInterface& si, bool for_copy) const
+#define BOOL_SETTING(field, ...) field = intf.Bool(field, __VA_ARGS__)
+#define INT_SETTING(field, ...) field = intf.Int(field, __VA_ARGS__)
+#define FLOAT_SETTING(field, ...) field = intf.Float(field, __VA_ARGS__)
+#define ENUM_SETTING(field, ...) field = intf.Enum(field, __VA_ARGS__)
+#define STRING_SETTING(field, ...) intf.String(field, __VA_ARGS__)
+
+void Settings::Serialize(SettingsAccessor& intf)
 {
   TinyString skey;
 
-  si.SetStringValue(CONSOLE_SECTION_NAME, "Region", GetConsoleRegionName(region));
-  si.SetStringValue(CONSOLE_SECTION_NAME, "VRAMSize", GetGPUVRAMSizeName(gpu_vram_size));
+  ENUM_SETTING(region, CONSOLE_SECTION_NAME, "Region", DEFAULT_CONSOLE_REGION, &ParseConsoleRegionName);
+  ENUM_SETTING(gpu_vram_size, CONSOLE_SECTION_NAME, "VRAMSize", DEFAULT_GPU_VRAM_SIZE, &ParseGPUVRAMSize);
 
-  si.SetFloatValue(INTERFACE_SECTION_NAME, "EmulationSpeed", emulation_speed);
-  si.SetFloatValue(INTERFACE_SECTION_NAME, "FastForwardSpeed", fast_forward_speed);
-  si.SetFloatValue(INTERFACE_SECTION_NAME, "TurboSpeed", turbo_speed);
-  si.SetBoolValue(INTERFACE_SECTION_NAME, "FastForwardLoading", fast_forward_loading);
+  FLOAT_SETTING(emulation_speed, INTERFACE_SECTION_NAME, "EmulationSpeed", 1.0f);
+  FLOAT_SETTING(fast_forward_speed, INTERFACE_SECTION_NAME, "FastForwardSpeed", 0.0f);
+  FLOAT_SETTING(turbo_speed, INTERFACE_SECTION_NAME, "TurboSpeed", 0.0f);
+  BOOL_SETTING(fast_forward_loading, INTERFACE_SECTION_NAME, "FastForwardLoading", false);
+  BOOL_SETTING(sync_to_host_refresh_rate, INTERFACE_SECTION_NAME, "SyncToHostRefreshRate", false, SettingFlags::NoCopy);
+  BOOL_SETTING(inhibit_screensaver, INTERFACE_SECTION_NAME, "InhibitScreensaver", true, SettingFlags::NoCopy);
+  BOOL_SETTING(pause_on_focus_loss, INTERFACE_SECTION_NAME, "PauseOnFocusLoss", false, SettingFlags::NoCopy);
+  BOOL_SETTING(mute_on_focus_loss, INTERFACE_SECTION_NAME, "MuteOnFocusLoss", false, SettingFlags::NoCopy);
+  BOOL_SETTING(reduce_idle_frame_rate, INTERFACE_SECTION_NAME, "ReduceIdleFrameRate", true, SettingFlags::NoCopy);
+  BOOL_SETTING(pause_on_controller_disconnection, INTERFACE_SECTION_NAME, "PauseOnControllerDisconnection", false,
+               SettingFlags::NoCopy);
+  BOOL_SETTING(disable_background_input, INTERFACE_SECTION_NAME, "DisableBackgroundInput", false);
+  BOOL_SETTING(save_state_on_exit, INTERFACE_SECTION_NAME, "SaveStateOnExit", true, SettingFlags::NoCopy);
+  BOOL_SETTING(create_save_state_backups, INTERFACE_SECTION_NAME, "CreateSaveStateBackups", DEFAULT_SAVE_STATE_BACKUPS,
+               SettingFlags::NoCopy);
+  BOOL_SETTING(confim_power_off, INTERFACE_SECTION_NAME, "ConfirmPowerOff", true, SettingFlags::NoCopy);
+  BOOL_SETTING(load_devices_from_save_states, INTERFACE_SECTION_NAME, "LoadDevicesFromSaveStates", false,
+               SettingFlags::NoCopy);
+  BOOL_SETTING(apply_compatibility_settings, INTERFACE_SECTION_NAME, "ApplyCompatibilitySettings", true,
+               SettingFlags::NoCopy);
+  BOOL_SETTING(apply_game_settings, INTERFACE_SECTION_NAME, "ApplyGameSettings", true, SettingFlags::NoCopy);
+  BOOL_SETTING(disable_all_enhancements, INTERFACE_SECTION_NAME, "DisableAllEnhancements", false, SettingFlags::NoCopy);
+  BOOL_SETTING(enable_discord_presence, INTERFACE_SECTION_NAME, "EnableDiscordPresence", false, SettingFlags::NoCopy);
+  BOOL_SETTING(rewind_enable, INTERFACE_SECTION_NAME, "RewindEnable", false);
+  FLOAT_SETTING(rewind_save_frequency, INTERFACE_SECTION_NAME, "RewindFrequency", 10.0f);
+  INT_SETTING(rewind_save_slots, INTERFACE_SECTION_NAME, "RewindSaveSlots", 10);
+  INT_SETTING(runahead_frames, INTERFACE_SECTION_NAME, "RunaheadFrameCount", 0);
+  BOOL_SETTING(runahead_for_analog_input, INTERFACE_SECTION_NAME, "RunaheadForAnalogInput", false);
 
-  if (!for_copy)
+  ENUM_SETTING(cpu_execution_mode, CPU_SECTION_NAME, "ExecutionMode", DEFAULT_CPU_EXECUTION_MODE,
+               &ParseCPUExecutionMode);
+  INT_SETTING(cpu_overclock_numerator, CPU_SECTION_NAME, "OverclockNumerator", 1, 1, std::numeric_limits<u32>::max());
+  INT_SETTING(cpu_overclock_denominator, CPU_SECTION_NAME, "OverclockDenominator", 1, 1,
+              std::numeric_limits<u32>::max());
+  BOOL_SETTING(cpu_overclock_enable, CPU_SECTION_NAME, "OverclockEnable", false);
+  UpdateOverclockActive();
+  BOOL_SETTING(cpu_recompiler_memory_exceptions, CPU_SECTION_NAME, "RecompilerMemoryExceptions", false,
+               SettingFlags::NoCopy);
+  BOOL_SETTING(cpu_recompiler_block_linking, CPU_SECTION_NAME, "RecompilerBlockLinking", true, SettingFlags::NoCopy);
+  BOOL_SETTING(cpu_recompiler_icache, CPU_SECTION_NAME, "RecompilerICache", false, SettingFlags::NoCopy);
+  ENUM_SETTING(cpu_fastmem_mode, CPU_SECTION_NAME, "FastmemMode", DEFAULT_CPU_FASTMEM_MODE, &ParseCPUFastmemMode,
+               SettingFlags::NoCopy);
+  BOOL_SETTING(cpu_idle_fast_forward, CPU_SECTION_NAME, "IdleFastForward", true, SettingFlags::NoCopy);
+  BOOL_SETTING(cpu_idle_timeout_scale, CPU_SECTION_NAME, "IdleTimeoutScale", true, SettingFlags::NoCopy);
+  ENUM_SETTING(cpu_ram_size, CPU_SECTION_NAME, "RAMSize", DEFAULT_CPU_RAM_SIZE, &ParseCPURAMSize);
+
+  ENUM_SETTING(gpu_renderer, GPU_SECTION_NAME, "Renderer", DEFAULT_GPU_RENDERER, &ParseRendererName);
+  STRING_SETTING(gpu_adapter, GPU_SECTION_NAME, "Adapter");
+  INT_SETTING(gpu_resolution_scale, GPU_SECTION_NAME, "ResolutionScale", 1u);
+  gpu_automatic_resolution_scale = (gpu_resolution_scale == 0);
+  INT_SETTING(gpu_multisamples, GPU_SECTION_NAME, "Multisamples", 1u);
+  BOOL_SETTING(gpu_use_debug_device, GPU_SECTION_NAME, "UseDebugDevice", false, SettingFlags::NoCopy);
+  BOOL_SETTING(gpu_use_debug_device_gpu_validation, GPU_SECTION_NAME, "UseGPUBasedValidation", false,
+               SettingFlags::NoCopy);
+  BOOL_SETTING(gpu_prefer_gles_context, GPU_SECTION_NAME, "PreferGLESContext", DEFAULT_GPU_PREFER_GLES_CONTEXT,
+               SettingFlags::NoCopy);
+  BOOL_SETTING(gpu_disable_shader_cache, GPU_SECTION_NAME, "DisableShaderCache", false, SettingFlags::NoCopy);
+  BOOL_SETTING(gpu_disable_dual_source_blend, GPU_SECTION_NAME, "DisableDualSourceBlend", false, SettingFlags::NoCopy);
+  BOOL_SETTING(gpu_disable_framebuffer_fetch, GPU_SECTION_NAME, "DisableFramebufferFetch", false, SettingFlags::NoCopy);
+  BOOL_SETTING(gpu_disable_texture_buffers, GPU_SECTION_NAME, "DisableTextureBuffers", false, SettingFlags::NoCopy);
+  BOOL_SETTING(gpu_disable_texture_copy_to_self, GPU_SECTION_NAME, "DisableTextureCopyToSelf", false,
+               SettingFlags::NoCopy);
+  BOOL_SETTING(gpu_disable_memory_import, GPU_SECTION_NAME, "DisableMemoryImport", false, SettingFlags::NoCopy);
+  BOOL_SETTING(gpu_disable_raster_order_views, GPU_SECTION_NAME, "DisableRasterOrderViews", false,
+               SettingFlags::NoCopy);
+  BOOL_SETTING(gpu_disable_compute_shaders, GPU_SECTION_NAME, "DisableComputeShaders", false, SettingFlags::NoCopy);
+  BOOL_SETTING(gpu_disable_compressed_textures, GPU_SECTION_NAME, "DisableCompressedTextures", false,
+               SettingFlags::NoCopy);
+  BOOL_SETTING(gpu_per_sample_shading, GPU_SECTION_NAME, "PerSampleShading", false);
+  BOOL_SETTING(gpu_use_thread, GPU_SECTION_NAME, "UseThread", true);
+  INT_SETTING(gpu_max_queued_frames, GPU_SECTION_NAME, "MaxQueuedFrames", DEFAULT_GPU_MAX_QUEUED_FRAMES);
+  BOOL_SETTING(gpu_use_software_renderer_for_readbacks, GPU_SECTION_NAME, "UseSoftwareRendererForReadbacks", false);
+  BOOL_SETTING(gpu_use_software_renderer_for_memory_states, GPU_SECTION_NAME, "UseSoftwareRendererForMemoryStates",
+               false);
+  BOOL_SETTING(gpu_scaled_interlacing, GPU_SECTION_NAME, "ScaledInterlacing", true);
+  BOOL_SETTING(gpu_force_round_texcoords, GPU_SECTION_NAME, "ForceRoundTextureCoordinates", false);
+  BOOL_SETTING(gpu_disable_upscaled_direct_textures, GPU_SECTION_NAME, "DisableUpscaledDirectTextures", false);
+  BOOL_SETTING(gpu_filter_framebuffer_uploads, GPU_SECTION_NAME, "FilterFramebufferUploads", false);
+  INT_SETTING(gpu_filter_framebuffer_uploads_minimum_width, GPU_SECTION_NAME, "FilterFramebufferUploadsMinimumWidth", 1,
+              1, VRAM_WIDTH);
+  INT_SETTING(gpu_filter_framebuffer_uploads_minimum_height, GPU_SECTION_NAME, "FilterFramebufferUploadsMinimumHeight",
+              1, 1, VRAM_1MB_HEIGHT);
+  ENUM_SETTING(gpu_texture_filter, GPU_SECTION_NAME, "TextureFilter", DEFAULT_GPU_TEXTURE_FILTER,
+               &ParseTextureFilterName);
+  ENUM_SETTING(gpu_sprite_texture_filter, GPU_SECTION_NAME, "SpriteTextureFilter", DEFAULT_GPU_TEXTURE_FILTER,
+               &ParseTextureFilterName);
+  ENUM_SETTING(gpu_dithering_mode, GPU_SECTION_NAME, "DitheringMode", DEFAULT_GPU_DITHERING_MODE,
+               &ParseGPUDitheringModeName);
+  ENUM_SETTING(gpu_line_detect_mode, GPU_SECTION_NAME, "LineDetectMode", DEFAULT_GPU_LINE_DETECT_MODE,
+               &ParseLineDetectModeName);
+  ENUM_SETTING(gpu_downsample_mode, GPU_SECTION_NAME, "DownsampleMode", DEFAULT_GPU_DOWNSAMPLE_MODE,
+               &ParseDownsampleModeName);
+  INT_SETTING(gpu_downsample_scale, GPU_SECTION_NAME, "DownsampleScale", 1);
+  ENUM_SETTING(gpu_wireframe_mode, GPU_SECTION_NAME, "WireframeMode", DEFAULT_GPU_WIREFRAME_MODE,
+               &ParseGPUWireframeMode);
+  ENUM_SETTING(gpu_force_video_timing, GPU_SECTION_NAME, "ForceVideoTiming", DEFAULT_FORCE_VIDEO_TIMING_MODE,
+               &ParseForceVideoTimingName);
+  BOOL_SETTING(gpu_mid_frame_scanout, GPU_SECTION_NAME, "MidFrameScanout", false);
+  BOOL_SETTING(gpu_disable_textures, GPU_SECTION_NAME, "DisableTextures", false);
+  BOOL_SETTING(gpu_disable_vertex_lighting, GPU_SECTION_NAME, "DisableVertexLighting", false);
+  BOOL_SETTING(gpu_widescreen_hack, GPU_SECTION_NAME, "WidescreenHack", false);
+  gpu_widescreen_rendering = gpu_widescreen_hack;
+  BOOL_SETTING(gpu_modulation_crop, GPU_SECTION_NAME, "EnableModulationCrop", false);
+  BOOL_SETTING(gpu_texture_cache, GPU_SECTION_NAME, "EnableTextureCache", false);
+  BOOL_SETTING(display_24bit_chroma_smoothing, GPU_SECTION_NAME, "ChromaSmoothing24Bit", false);
+  BOOL_SETTING(gpu_pgxp_enable, GPU_SECTION_NAME, "PGXPEnable", false);
+  SerializePGXPSettings(intf);
+  BOOL_SETTING(gpu_dump_fast_replay_mode, GPU_SECTION_NAME, "DumpFastReplayMode", false);
+  ENUM_SETTING(display_deinterlacing_mode, GPU_SECTION_NAME, "DeinterlacingMode", DEFAULT_DISPLAY_DEINTERLACING_MODE,
+               &ParseDisplayDeinterlacingMode);
+
+  ENUM_SETTING(display_crop_mode, DISPLAY_SECTION_NAME, "CropMode", DEFAULT_DISPLAY_CROP_MODE, &ParseDisplayCropMode);
+  ENUM_SETTING(display_aspect_ratio, DISPLAY_SECTION_NAME, "AspectRatio", DEFAULT_DISPLAY_ASPECT_RATIO,
+               &ParseDisplayAspectRatio);
+  ENUM_SETTING(display_fine_crop_mode, DISPLAY_SECTION_NAME, "FineCropMode", DEFAULT_DISPLAY_FINE_CROP_MODE,
+               &ParseDisplayFineCropMode);
+  INT_SETTING(display_fine_crop_amount[0], DISPLAY_SECTION_NAME, "FineCropLeft", 0);
+  INT_SETTING(display_fine_crop_amount[1], DISPLAY_SECTION_NAME, "FineCropTop", 0);
+  INT_SETTING(display_fine_crop_amount[2], DISPLAY_SECTION_NAME, "FineCropRight", 0);
+  INT_SETTING(display_fine_crop_amount[3], DISPLAY_SECTION_NAME, "FineCropBottom", 0);
+  ENUM_SETTING(display_alignment, DISPLAY_SECTION_NAME, "Alignment", DEFAULT_DISPLAY_ALIGNMENT, &ParseDisplayAlignment);
+  ENUM_SETTING(display_rotation, DISPLAY_SECTION_NAME, "Rotation", DEFAULT_DISPLAY_ROTATION, &ParseDisplayRotation);
+  ENUM_SETTING(display_scaling, DISPLAY_SECTION_NAME, "Scaling", DEFAULT_DISPLAY_SCALING, &ParseDisplayScaling);
+  ENUM_SETTING(display_scaling_24bit, DISPLAY_SECTION_NAME, "Scaling24Bit", DEFAULT_DISPLAY_SCALING,
+               &ParseDisplayScaling);
+  ENUM_SETTING(display_exclusive_fullscreen_control, DISPLAY_SECTION_NAME, "ExclusiveFullscreenControl",
+               DEFAULT_DISPLAY_EXCLUSIVE_FULLSCREEN_CONTROL, &ParseDisplayExclusiveFullscreenControl);
+  ENUM_SETTING(display_screenshot_mode, DISPLAY_SECTION_NAME, "ScreenshotMode", DEFAULT_DISPLAY_SCREENSHOT_MODE,
+               &ParseDisplayScreenshotMode);
+  ENUM_SETTING(display_screenshot_format, DISPLAY_SECTION_NAME, "ScreenshotFormat", DEFAULT_DISPLAY_SCREENSHOT_FORMAT,
+               &ParseDisplayScreenshotFormat);
+  ENUM_SETTING(display_screenshot_filename_format, DISPLAY_SECTION_NAME, "ScreenshotFileNameFormat",
+               DEFAULT_DISPLAY_SCREENSHOT_FILENAME_FORMAT, &ParseCaptureFileNameFormat);
+  INT_SETTING(display_screenshot_quality, DISPLAY_SECTION_NAME, "ScreenshotQuality", DEFAULT_DISPLAY_SCREENSHOT_QUALITY,
+              1, 100);
+  BOOL_SETTING(display_optimal_frame_pacing, DISPLAY_SECTION_NAME, "OptimalFramePacing", DEFAULT_OPTIMAL_FRAME_PACING);
+  BOOL_SETTING(display_pre_frame_sleep, DISPLAY_SECTION_NAME, "PreFrameSleep", false);
+  FLOAT_SETTING(display_pre_frame_sleep_buffer, DISPLAY_SECTION_NAME, "PreFrameSleepBuffer",
+                DEFAULT_DISPLAY_PRE_FRAME_SLEEP_BUFFER);
+  BOOL_SETTING(display_skip_presenting_duplicate_frames, DISPLAY_SECTION_NAME, "SkipPresentingDuplicateFrames", false);
+  BOOL_SETTING(display_vsync, DISPLAY_SECTION_NAME, "VSync", false);
+  BOOL_SETTING(display_disable_mailbox_presentation, DISPLAY_SECTION_NAME, "DisableMailboxPresentation", false);
+  BOOL_SETTING(display_force_4_3_for_24bit, DISPLAY_SECTION_NAME, "Force4_3For24Bit", false);
+  INT_SETTING(display_active_start_offset, DISPLAY_SECTION_NAME, "ActiveStartOffset", 0, SettingFlags::NoCopy);
+  INT_SETTING(display_active_end_offset, DISPLAY_SECTION_NAME, "ActiveEndOffset", 0, SettingFlags::NoCopy);
+  INT_SETTING(display_line_start_offset, DISPLAY_SECTION_NAME, "LineStartOffset", 0, SettingFlags::NoCopy);
+  INT_SETTING(display_line_end_offset, DISPLAY_SECTION_NAME, "LineEndOffset", 0, SettingFlags::NoCopy);
+  BOOL_SETTING(display_show_messages, DISPLAY_SECTION_NAME, "ShowOSDMessages", true, SettingFlags::NoCopy);
+  BOOL_SETTING(display_animate_messages, DISPLAY_SECTION_NAME, "AnimateOSDMessages", true, SettingFlags::NoCopy);
+  BOOL_SETTING(display_blur_message_backgrounds, DISPLAY_SECTION_NAME, "BlurOSDMessageBackgrounds", true,
+               SettingFlags::NoCopy);
+  BOOL_SETTING(display_show_fps, DISPLAY_SECTION_NAME, "ShowFPS", false, SettingFlags::NoCopy);
+  BOOL_SETTING(display_show_speed, DISPLAY_SECTION_NAME, "ShowSpeed", false, SettingFlags::NoCopy);
+  BOOL_SETTING(display_show_gpu_stats, DISPLAY_SECTION_NAME, "ShowGPUStatistics", false, SettingFlags::NoCopy);
+  BOOL_SETTING(display_show_resolution, DISPLAY_SECTION_NAME, "ShowResolution", false, SettingFlags::NoCopy);
+  BOOL_SETTING(display_show_latency_stats, DISPLAY_SECTION_NAME, "ShowLatencyStatistics", false, SettingFlags::NoCopy);
+  BOOL_SETTING(display_show_cpu_usage, DISPLAY_SECTION_NAME, "ShowCPU", false, SettingFlags::NoCopy);
+  BOOL_SETTING(display_show_gpu_usage, DISPLAY_SECTION_NAME, "ShowGPU", false, SettingFlags::NoCopy);
+  BOOL_SETTING(display_show_frame_times, DISPLAY_SECTION_NAME, "ShowFrameTimes", false, SettingFlags::NoCopy);
+  BOOL_SETTING(display_show_frame_number, DISPLAY_SECTION_NAME, "ShowFrameNumber", false, SettingFlags::NoCopy);
+  BOOL_SETTING(display_show_status_indicators, DISPLAY_SECTION_NAME, "ShowStatusIndicators", true,
+               SettingFlags::NoCopy);
+  BOOL_SETTING(display_show_inputs, DISPLAY_SECTION_NAME, "ShowInputs", false, SettingFlags::NoCopy);
+  BOOL_SETTING(display_show_enhancements, DISPLAY_SECTION_NAME, "ShowEnhancements", false, SettingFlags::NoCopy);
+  BOOL_SETTING(display_auto_resize_window, DISPLAY_SECTION_NAME, "AutoResizeWindow", false);
+  FLOAT_SETTING(display_osd_scale, DISPLAY_SECTION_NAME, "OSDScale", DEFAULT_OSD_SCALE, SettingFlags::NoCopy);
+  FLOAT_SETTING(display_osd_margin, DISPLAY_SECTION_NAME, "OSDMargin", ImGuiManager::DEFAULT_SCREEN_MARGIN, 0.0f,
+                std::numeric_limits<float>::max(), SettingFlags::NoCopy);
+
+  for (size_t i = 0; i < display_osd_message_duration.size(); i++)
   {
-    si.SetBoolValue(INTERFACE_SECTION_NAME, "SyncToHostRefreshRate", sync_to_host_refresh_rate);
-    si.SetBoolValue(INTERFACE_SECTION_NAME, "InhibitScreensaver", inhibit_screensaver);
-    si.SetBoolValue(INTERFACE_SECTION_NAME, "PauseOnFocusLoss", pause_on_focus_loss);
-    si.SetBoolValue(INTERFACE_SECTION_NAME, "MuteOnFocusLoss", mute_on_focus_loss);
-    si.SetBoolValue(INTERFACE_SECTION_NAME, "ReduceIdleFrameRate", reduce_idle_frame_rate);
-    si.SetBoolValue(INTERFACE_SECTION_NAME, "PauseOnControllerDisconnection", pause_on_controller_disconnection);
-    si.SetBoolValue(INTERFACE_SECTION_NAME, "SaveStateOnExit", save_state_on_exit);
-    si.SetBoolValue(INTERFACE_SECTION_NAME, "CreateSaveStateBackups", create_save_state_backups);
-    si.SetStringValue(INTERFACE_SECTION_NAME, "SaveStateCompression",
-                      GetSaveStateCompressionModeName(save_state_compression));
-    si.SetBoolValue(INTERFACE_SECTION_NAME, "ConfirmPowerOff", confim_power_off);
-    si.SetBoolValue(INTERFACE_SECTION_NAME, "EnableDiscordPresence", enable_discord_presence);
-    si.SetBoolValue(INTERFACE_SECTION_NAME, "LoadDevicesFromSaveStates", load_devices_from_save_states);
-    si.SetBoolValue(INTERFACE_SECTION_NAME, "ApplyCompatibilitySettings", apply_compatibility_settings);
-    si.SetBoolValue(INTERFACE_SECTION_NAME, "ApplyGameSettings", apply_game_settings);
-    si.SetBoolValue(INTERFACE_SECTION_NAME, "DisableAllEnhancements", disable_all_enhancements);
+    skey.format("OSD{}Duration", GetDisplayOSDMessageTypeName(static_cast<OSDMessageType>(i)));
+    FLOAT_SETTING(display_osd_message_duration[i], DISPLAY_SECTION_NAME, skey.c_str(),
+                  DEFAULT_DISPLAY_OSD_MESSAGE_DURATIONS[i], SettingFlags::NoCopy);
   }
+  ENUM_SETTING(display_osd_message_location, DISPLAY_SECTION_NAME, "OSDMessageLocation", DEFAULT_OSD_MESSAGE_LOCATION,
+               &ParseNotificationLocation, SettingFlags::NoCopy);
 
-  si.SetBoolValue(INTERFACE_SECTION_NAME, "DisableBackgroundInput", disable_background_input);
+  ENUM_SETTING(save_state_compression, INTERFACE_SECTION_NAME, "SaveStateCompression",
+               DEFAULT_SAVE_STATE_COMPRESSION_MODE, &ParseSaveStateCompressionModeName, SettingFlags::NoCopy);
 
-  si.SetBoolValue(INTERFACE_SECTION_NAME, "RewindEnable", rewind_enable);
-  si.SetFloatValue(INTERFACE_SECTION_NAME, "RewindFrequency", rewind_save_frequency);
-  si.SetUIntValue(INTERFACE_SECTION_NAME, "RewindSaveSlots", rewind_save_slots);
-  si.SetUIntValue(INTERFACE_SECTION_NAME, "RunaheadFrameCount", runahead_frames);
-  si.SetBoolValue(INTERFACE_SECTION_NAME, "RunaheadForAnalogInput", runahead_for_analog_input);
+  INT_SETTING(cdrom_readahead_sectors, CDROM_SECTION_NAME, "ReadaheadSectors", DEFAULT_CDROM_READAHEAD_SECTORS,
+              SettingFlags::NoCopy);
+  ENUM_SETTING(cdrom_mechacon_version, CDROM_SECTION_NAME, "MechaconVersion", DEFAULT_CDROM_MECHACON_VERSION,
+               &ParseCDROMMechVersionName, SettingFlags::NoCopy);
+  BOOL_SETTING(cdrom_region_check, CDROM_SECTION_NAME, "RegionCheck", false, SettingFlags::NoCopy);
+  BOOL_SETTING(cdrom_subq_skew, CDROM_SECTION_NAME, "SubQSkew", false, SettingFlags::NoCopy);
+  BOOL_SETTING(cdrom_load_image_to_ram, CDROM_SECTION_NAME, "LoadImageToRAM", false);
+  BOOL_SETTING(cdrom_load_image_patches, CDROM_SECTION_NAME, "LoadImagePatches", false);
+  BOOL_SETTING(cdrom_mute_cd_audio, CDROM_SECTION_NAME, "MuteCDAudio", false);
+  BOOL_SETTING(cdrom_auto_disc_change, CDROM_SECTION_NAME, "AutoDiscChange", false);
+  INT_SETTING(cdrom_read_speedup, CDROM_SECTION_NAME, "ReadSpeedup", 1);
+  INT_SETTING(cdrom_seek_speedup, CDROM_SECTION_NAME, "SeekSpeedup", 1);
+  INT_SETTING(cdrom_max_seek_speedup_cycles, CDROM_SECTION_NAME, "MaxSeekSpeedupCycles",
+              DEFAULT_CDROM_MAX_SEEK_SPEEDUP_CYCLES, 1, std::numeric_limits<u32>::max(), SettingFlags::NoCopy);
+  INT_SETTING(cdrom_max_read_speedup_cycles, CDROM_SECTION_NAME, "MaxReadSpeedupCycles",
+              DEFAULT_CDROM_MAX_READ_SPEEDUP_CYCLES, 1, std::numeric_limits<u32>::max(), SettingFlags::NoCopy);
+  BOOL_SETTING(mdec_disable_cdrom_speedup, CDROM_SECTION_NAME, "DisableSpeedupOnMDEC", false, SettingFlags::NoCopy);
 
-  si.SetStringValue(CPU_SECTION_NAME, "ExecutionMode", GetCPUExecutionModeName(cpu_execution_mode));
-  si.SetBoolValue(CPU_SECTION_NAME, "OverclockEnable", cpu_overclock_enable);
-  si.SetIntValue(CPU_SECTION_NAME, "OverclockNumerator", cpu_overclock_numerator);
-  si.SetIntValue(CPU_SECTION_NAME, "OverclockDenominator", cpu_overclock_denominator);
-  si.SetStringValue(CPU_SECTION_NAME, "RAMSize", GetCPURAMSizeName(cpu_ram_size));
-  if (!for_copy)
+  ENUM_SETTING(audio_backend, AUDIO_SECTION_NAME, "Backend", AudioStream::DEFAULT_BACKEND,
+               &AudioStream::ParseBackendName);
+  STRING_SETTING(audio_driver, AUDIO_SECTION_NAME, "Driver");
+  STRING_SETTING(audio_output_device, AUDIO_SECTION_NAME, "OutputDevice");
+  ENUM_SETTING(audio_stream_parameters.stretch_mode, AUDIO_SECTION_NAME, "StretchMode",
+               AudioStreamParameters::DEFAULT_STRETCH_MODE, &CoreAudioStream::ParseStretchMode);
+  INT_SETTING(audio_stream_parameters.output_latency_ms, AUDIO_SECTION_NAME, "OutputLatencyMS",
+              AudioStreamParameters::DEFAULT_OUTPUT_LATENCY_MS);
+  BOOL_SETTING(audio_stream_parameters.output_latency_minimal, AUDIO_SECTION_NAME, "OutputLatencyMinimal",
+               AudioStreamParameters::DEFAULT_OUTPUT_LATENCY_MINIMAL);
+  INT_SETTING(audio_stream_parameters.buffer_ms, AUDIO_SECTION_NAME, "BufferMS",
+              AudioStreamParameters::DEFAULT_BUFFER_MS, 10, std::numeric_limits<u16>::max());
+  INT_SETTING(audio_stream_parameters.stretch_sequence_length_ms, AUDIO_SECTION_NAME, "StretchSequenceLengthMS",
+              AudioStreamParameters::DEFAULT_STRETCH_SEQUENCE_LENGTH);
+  INT_SETTING(audio_stream_parameters.stretch_seekwindow_ms, AUDIO_SECTION_NAME, "StretchSeekWindowMS",
+              AudioStreamParameters::DEFAULT_STRETCH_SEEKWINDOW);
+  INT_SETTING(audio_stream_parameters.stretch_overlap_ms, AUDIO_SECTION_NAME, "StretchOverlapMS",
+              AudioStreamParameters::DEFAULT_STRETCH_OVERLAP);
+  BOOL_SETTING(audio_stream_parameters.stretch_use_quickseek, AUDIO_SECTION_NAME, "StretchUseQuickSeek",
+               AudioStreamParameters::DEFAULT_STRETCH_USE_QUICKSEEK);
+  BOOL_SETTING(audio_stream_parameters.stretch_use_aa_filter, AUDIO_SECTION_NAME, "StretchUseAAFilter",
+               AudioStreamParameters::DEFAULT_STRETCH_USE_AA_FILTER);
+  INT_SETTING(audio_output_volume, AUDIO_SECTION_NAME, "OutputVolume", 100);
+  INT_SETTING(audio_fast_forward_volume, AUDIO_SECTION_NAME, "FastForwardVolume", 100);
+  INT_SETTING(audio_sound_effect_volume, AUDIO_SECTION_NAME, "SoundEffectVolume", 100);
+  BOOL_SETTING(audio_output_muted, AUDIO_SECTION_NAME, "OutputMuted", false);
+
+  BOOL_SETTING(bios_tty_logging, BIOS_SECTION_NAME, "TTYLogging", false);
+  BOOL_SETTING(bios_patch_fast_boot, BIOS_SECTION_NAME, "PatchFastBoot", DEFAULT_FAST_BOOT_VALUE);
+  BOOL_SETTING(bios_fast_forward_boot, BIOS_SECTION_NAME, "FastForwardBoot", false);
+  BOOL_SETTING(bios_reset_spu_on_game_start, BIOS_SECTION_NAME, "ResetSPUOnGameStart", false);
+
+  ENUM_SETTING(multitap_mode, CONTROLLER_PORTS_SECTION_NAME, "MultitapMode", DEFAULT_MULTITAP_MODE,
+               &ParseMultitapModeName, SettingFlags::NoCopy | SettingFlags::ControllerLayer);
+
+  const std::array<bool, 2> mtap_enabled = Controller::GetMultitapEnabledPorts(multitap_mode);
+  for (u32 pad = 0; pad < NUM_CONTROLLER_AND_CARD_PORTS; pad++)
   {
-    si.SetBoolValue(CPU_SECTION_NAME, "RecompilerMemoryExceptions", cpu_recompiler_memory_exceptions);
-    si.SetBoolValue(CPU_SECTION_NAME, "RecompilerBlockLinking", cpu_recompiler_block_linking);
-    si.SetBoolValue(CPU_SECTION_NAME, "RecompilerICache", cpu_recompiler_icache);
-    si.SetStringValue(CPU_SECTION_NAME, "FastmemMode", GetCPUFastmemModeName(cpu_fastmem_mode));
-    si.SetBoolValue(CPU_SECTION_NAME, "IdleFastForward", cpu_idle_fast_forward);
-    si.SetBoolValue(CPU_SECTION_NAME, "IdleTimeoutScale", cpu_idle_timeout_scale);
-  }
+    ENUM_SETTING(controller_types[pad], Controller::GetSettingsSection(pad).c_str(), "Type",
+                 (pad == 0) ? DEFAULT_CONTROLLER_1_TYPE : DEFAULT_CONTROLLER_2_TYPE, &ParseControllerTypeName,
+                 SettingFlags::NoCopy | SettingFlags::ControllerLayer);
+    skey.format("Card{}Type", pad + 1);
+    ENUM_SETTING(memory_card_types[pad], MEMORY_CARDS_SECTION_NAME, skey.c_str(),
+                 (pad == 0) ? DEFAULT_MEMORY_CARD_1_TYPE : DEFAULT_MEMORY_CARD_2_TYPE, &ParseMemoryCardTypeName);
+    skey.format("Card{}Path", pad + 1);
+    STRING_SETTING(memory_card_paths[pad], MEMORY_CARDS_SECTION_NAME, skey.c_str());
 
-  si.SetStringValue(GPU_SECTION_NAME, "Renderer", GetRendererName(gpu_renderer));
-  si.SetStringValue(GPU_SECTION_NAME, "Adapter", gpu_adapter.c_str());
-  si.SetUIntValue(GPU_SECTION_NAME, "ResolutionScale", gpu_resolution_scale);
-  si.SetUIntValue(GPU_SECTION_NAME, "Multisamples", gpu_multisamples);
-
-  if (!for_copy)
-  {
-    si.SetBoolValue(GPU_SECTION_NAME, "UseDebugDevice", gpu_use_debug_device);
-    si.SetBoolValue(GPU_SECTION_NAME, "UseGPUBasedValidation", gpu_use_debug_device_gpu_validation);
-    si.SetBoolValue(GPU_SECTION_NAME, "PreferGLESContext", gpu_prefer_gles_context);
-    si.SetBoolValue(GPU_SECTION_NAME, "DisableShaderCache", gpu_disable_shader_cache);
-    si.SetBoolValue(GPU_SECTION_NAME, "DisableDualSourceBlend", gpu_disable_dual_source_blend);
-    si.SetBoolValue(GPU_SECTION_NAME, "DisableFramebufferFetch", gpu_disable_framebuffer_fetch);
-    si.SetBoolValue(GPU_SECTION_NAME, "DisableTextureBuffers", gpu_disable_texture_buffers);
-    si.SetBoolValue(GPU_SECTION_NAME, "DisableTextureCopyToSelf", gpu_disable_texture_copy_to_self);
-    si.SetBoolValue(GPU_SECTION_NAME, "DisableMemoryImport", gpu_disable_memory_import);
-    si.SetBoolValue(GPU_SECTION_NAME, "DisableRasterOrderViews", gpu_disable_raster_order_views);
-    si.SetBoolValue(GPU_SECTION_NAME, "DisableComputeShaders", gpu_disable_compute_shaders);
-    si.SetBoolValue(GPU_SECTION_NAME, "DisableCompressedTextures", gpu_disable_compressed_textures);
-  }
-
-  si.SetBoolValue(GPU_SECTION_NAME, "PerSampleShading", gpu_per_sample_shading);
-  si.SetUIntValue(GPU_SECTION_NAME, "MaxQueuedFrames", gpu_max_queued_frames);
-  si.SetBoolValue(GPU_SECTION_NAME, "UseThread", gpu_use_thread);
-  si.SetBoolValue(GPU_SECTION_NAME, "UseSoftwareRendererForReadbacks", gpu_use_software_renderer_for_readbacks);
-  si.SetBoolValue(GPU_SECTION_NAME, "UseSoftwareRendererForMemoryStates", gpu_use_software_renderer_for_memory_states);
-  si.SetBoolValue(GPU_SECTION_NAME, "ScaledInterlacing", gpu_scaled_interlacing);
-  si.SetBoolValue(GPU_SECTION_NAME, "ForceRoundTextureCoordinates", gpu_force_round_texcoords);
-  si.SetBoolValue(GPU_SECTION_NAME, "DisableUpscaledDirectTextures", gpu_disable_upscaled_direct_textures);
-  si.SetBoolValue(GPU_SECTION_NAME, "FilterFramebufferUploads", gpu_filter_framebuffer_uploads);
-  si.SetUIntValue(GPU_SECTION_NAME, "FilterFramebufferUploadsMinimumWidth",
-                  gpu_filter_framebuffer_uploads_minimum_width);
-  si.SetUIntValue(GPU_SECTION_NAME, "FilterFramebufferUploadsMinimumHeight",
-                  gpu_filter_framebuffer_uploads_minimum_height);
-  si.SetStringValue(GPU_SECTION_NAME, "TextureFilter", GetTextureFilterName(gpu_texture_filter));
-  si.SetStringValue(GPU_SECTION_NAME, "SpriteTextureFilter", GetTextureFilterName(gpu_sprite_texture_filter));
-  si.SetStringValue(GPU_SECTION_NAME, "DitheringMode", GetGPUDitheringModeName(gpu_dithering_mode));
-  si.SetStringValue(GPU_SECTION_NAME, "LineDetectMode", GetLineDetectModeName(gpu_line_detect_mode));
-  si.SetStringValue(GPU_SECTION_NAME, "DownsampleMode", GetDownsampleModeName(gpu_downsample_mode));
-  si.SetUIntValue(GPU_SECTION_NAME, "DownsampleScale", gpu_downsample_scale);
-  si.SetStringValue(GPU_SECTION_NAME, "WireframeMode", GetGPUWireframeModeName(gpu_wireframe_mode));
-  si.SetStringValue(GPU_SECTION_NAME, "ForceVideoTiming", GetForceVideoTimingName(gpu_force_video_timing));
-  si.SetBoolValue(GPU_SECTION_NAME, "MidFrameScanout", gpu_mid_frame_scanout);
-  si.SetBoolValue(GPU_SECTION_NAME, "DisableTextures", gpu_disable_textures);
-  si.SetBoolValue(GPU_SECTION_NAME, "DisableVertexLighting", gpu_disable_vertex_lighting);
-  si.SetBoolValue(GPU_SECTION_NAME, "WidescreenHack", gpu_widescreen_rendering);
-  si.SetBoolValue(GPU_SECTION_NAME, "EnableModulationCrop", gpu_modulation_crop);
-  si.SetBoolValue(GPU_SECTION_NAME, "EnableTextureCache", gpu_texture_cache);
-  si.SetBoolValue(GPU_SECTION_NAME, "ChromaSmoothing24Bit", display_24bit_chroma_smoothing);
-  si.SetBoolValue(GPU_SECTION_NAME, "PGXPEnable", gpu_pgxp_enable);
-  si.SetBoolValue(GPU_SECTION_NAME, "PGXPCulling", gpu_pgxp_culling);
-  si.SetBoolValue(GPU_SECTION_NAME, "PGXPTextureCorrection", gpu_pgxp_texture_correction);
-  si.SetBoolValue(GPU_SECTION_NAME, "PGXPColorCorrection", gpu_pgxp_color_correction);
-  si.SetStringValue(GPU_SECTION_NAME, "PGXPVertexCache", GetSettingOverrideModeName(gpu_pgxp_vertex_cache_mode));
-  si.SetStringValue(GPU_SECTION_NAME, "PGXPCPU", GetSettingOverrideModeName(gpu_pgxp_cpu_mode));
-  si.SetStringValue(GPU_SECTION_NAME, "PGXPPreserveProjFP", GetSettingOverrideModeName(gpu_pgxp_preserve_proj_fp_mode));
-  si.SetFloatValue(GPU_SECTION_NAME, "PGXPTolerance", gpu_pgxp_tolerance);
-  si.SetBoolValue(GPU_SECTION_NAME, "PGXPDepthBuffer", gpu_pgxp_depth_buffer);
-  si.SetBoolValue(GPU_SECTION_NAME, "PGXPDisableOn2DPolygons", gpu_pgxp_disable_2d);
-  si.SetBoolValue(GPU_SECTION_NAME, "PGXPTransparentDepthTest", gpu_pgxp_transparent_depth);
-  si.SetStringValue(GPU_SECTION_NAME, "PGXPNormalizeDepth",
-                    GetPGXPDepthNormalizationModeName(gpu_pgxp_normalize_depth_mode));
-  si.SetFloatValue(GPU_SECTION_NAME, "PGXPDepthThreshold", GetPGXPDepthClearThreshold());
-  si.SetFloatValue(GPU_SECTION_NAME, "PGXPDepthBias", gpu_pgxp_depth_bias);
-  si.SetBoolValue(GPU_SECTION_NAME, "DumpFastReplayMode", gpu_dump_fast_replay_mode);
-  si.SetStringValue(GPU_SECTION_NAME, "DeinterlacingMode", GetDisplayDeinterlacingModeName(display_deinterlacing_mode));
-
-  si.SetStringValue(DISPLAY_SECTION_NAME, "CropMode", GetDisplayCropModeName(display_crop_mode));
-  si.SetBoolValue(DISPLAY_SECTION_NAME, "Force4_3For24Bit", display_force_4_3_for_24bit);
-  si.SetStringValue(DISPLAY_SECTION_NAME, "AspectRatio", GetDisplayAspectRatioName(display_aspect_ratio).c_str());
-  si.SetStringValue(DISPLAY_SECTION_NAME, "FineCropMode", GetDisplayFineCropModeName(display_fine_crop_mode));
-  si.SetIntValue(DISPLAY_SECTION_NAME, "FineCropLeft", display_fine_crop_amount[0]);
-  si.SetIntValue(DISPLAY_SECTION_NAME, "FineCropTop", display_fine_crop_amount[1]);
-  si.SetIntValue(DISPLAY_SECTION_NAME, "FineCropRight", display_fine_crop_amount[2]);
-  si.SetIntValue(DISPLAY_SECTION_NAME, "FineCropBottom", display_fine_crop_amount[3]);
-  si.SetStringValue(DISPLAY_SECTION_NAME, "Alignment", GetDisplayAlignmentName(display_alignment));
-  si.SetStringValue(DISPLAY_SECTION_NAME, "Rotation", GetDisplayRotationName(display_rotation));
-  si.SetStringValue(DISPLAY_SECTION_NAME, "Scaling", GetDisplayScalingName(display_scaling));
-  si.SetStringValue(DISPLAY_SECTION_NAME, "Scaling24Bit", GetDisplayScalingName(display_scaling_24bit));
-  si.SetBoolValue(DISPLAY_SECTION_NAME, "OptimalFramePacing", display_optimal_frame_pacing);
-  si.SetBoolValue(DISPLAY_SECTION_NAME, "PreFrameSleep", display_pre_frame_sleep);
-  si.SetBoolValue(DISPLAY_SECTION_NAME, "SkipPresentingDuplicateFrames", display_skip_presenting_duplicate_frames);
-  si.SetFloatValue(DISPLAY_SECTION_NAME, "PreFrameSleepBuffer", display_pre_frame_sleep_buffer);
-  si.SetBoolValue(DISPLAY_SECTION_NAME, "VSync", display_vsync);
-  si.SetBoolValue(DISPLAY_SECTION_NAME, "DisableMailboxPresentation", display_disable_mailbox_presentation);
-  si.SetStringValue(DISPLAY_SECTION_NAME, "ExclusiveFullscreenControl",
-                    GetDisplayExclusiveFullscreenControlName(display_exclusive_fullscreen_control));
-  si.SetStringValue(DISPLAY_SECTION_NAME, "ScreenshotMode", GetDisplayScreenshotModeName(display_screenshot_mode));
-  si.SetStringValue(DISPLAY_SECTION_NAME, "ScreenshotFormat",
-                    GetDisplayScreenshotFormatName(display_screenshot_format));
-  si.SetStringValue(DISPLAY_SECTION_NAME, "ScreenshotFileNameFormat",
-                    GetCaptureFileNameFormatName(display_screenshot_filename_format));
-  si.SetUIntValue(DISPLAY_SECTION_NAME, "ScreenshotQuality", display_screenshot_quality);
-  if (!for_copy)
-  {
-    si.SetIntValue(DISPLAY_SECTION_NAME, "ActiveStartOffset", display_active_start_offset);
-    si.SetIntValue(DISPLAY_SECTION_NAME, "ActiveEndOffset", display_active_end_offset);
-    si.SetIntValue(DISPLAY_SECTION_NAME, "LineStartOffset", display_line_start_offset);
-    si.SetIntValue(DISPLAY_SECTION_NAME, "LineEndOffset", display_line_end_offset);
-  }
-
-  if (!for_copy)
-  {
-    si.SetBoolValue(DISPLAY_SECTION_NAME, "ShowOSDMessages", display_show_messages);
-    si.SetBoolValue(DISPLAY_SECTION_NAME, "AnimateOSDMessages", display_animate_messages);
-    si.SetBoolValue(DISPLAY_SECTION_NAME, "BlurOSDMessageBackgrounds", display_blur_message_backgrounds);
-    si.SetBoolValue(DISPLAY_SECTION_NAME, "ShowFPS", display_show_fps);
-    si.SetBoolValue(DISPLAY_SECTION_NAME, "ShowSpeed", display_show_speed);
-    si.SetBoolValue(DISPLAY_SECTION_NAME, "ShowResolution", display_show_resolution);
-    si.SetBoolValue(DISPLAY_SECTION_NAME, "ShowLatencyStatistics", display_show_latency_stats);
-    si.SetBoolValue(DISPLAY_SECTION_NAME, "ShowGPUStatistics", display_show_gpu_stats);
-    si.SetBoolValue(DISPLAY_SECTION_NAME, "ShowCPU", display_show_cpu_usage);
-    si.SetBoolValue(DISPLAY_SECTION_NAME, "ShowGPU", display_show_gpu_usage);
-    si.SetBoolValue(DISPLAY_SECTION_NAME, "ShowFrameTimes", display_show_frame_times);
-    si.SetBoolValue(DISPLAY_SECTION_NAME, "ShowFrameNumber", display_show_frame_number);
-    si.SetBoolValue(DISPLAY_SECTION_NAME, "ShowStatusIndicators", display_show_status_indicators);
-    si.SetBoolValue(DISPLAY_SECTION_NAME, "ShowInputs", display_show_inputs);
-    si.SetBoolValue(DISPLAY_SECTION_NAME, "ShowEnhancements", display_show_enhancements);
-    si.SetFloatValue(DISPLAY_SECTION_NAME, "OSDScale", display_osd_scale);
-    si.SetFloatValue(DISPLAY_SECTION_NAME, "OSDMargin", display_osd_margin);
-
-    for (size_t i = 0; i < display_osd_message_duration.size(); i++)
+    // Ignore types when multitap not enabled
+    if (Controller::PadIsMultitapSlot(pad) && !mtap_enabled[std::get<0>(Controller::ConvertPadToPortAndSlot(pad))])
     {
-      skey.format("OSD{}Duration", GetDisplayOSDMessageTypeName(static_cast<OSDMessageType>(i)));
-      si.SetFloatValue(DISPLAY_SECTION_NAME, skey.c_str(), display_osd_message_duration[i]);
+      controller_types[pad] = ControllerType::None;
+      memory_card_types[pad] = MemoryCardType::None;
     }
-
-    si.SetStringValue(DISPLAY_SECTION_NAME, "OSDMessageLocation",
-                      GetNotificationLocationName(display_osd_message_location));
   }
 
-  si.SetBoolValue(DISPLAY_SECTION_NAME, "AutoResizeWindow", display_auto_resize_window);
+  BOOL_SETTING(memory_card_use_playlist_title, MEMORY_CARDS_SECTION_NAME, "UsePlaylistTitle", true);
+  BOOL_SETTING(memory_card_fast_forward_access, MEMORY_CARDS_SECTION_NAME, "FastForwardAccess", false);
 
-  si.SetBoolValue(CDROM_SECTION_NAME, "LoadImageToRAM", cdrom_load_image_to_ram);
-  si.SetBoolValue(CDROM_SECTION_NAME, "LoadImagePatches", cdrom_load_image_patches);
-  si.SetBoolValue(CDROM_SECTION_NAME, "MuteCDAudio", cdrom_mute_cd_audio);
-  si.SetBoolValue(CDROM_SECTION_NAME, "AutoDiscChange", cdrom_auto_disc_change);
-  si.SetUIntValue(CDROM_SECTION_NAME, "ReadSpeedup", cdrom_read_speedup);
-  si.SetUIntValue(CDROM_SECTION_NAME, "SeekSpeedup", cdrom_seek_speedup);
-  if (!for_copy)
-  {
-    si.SetStringValue(CDROM_SECTION_NAME, "MechaconVersion", GetCDROMMechVersionName(cdrom_mechacon_version));
-    si.SetIntValue(CDROM_SECTION_NAME, "ReadaheadSectors", cdrom_readahead_sectors);
-    si.SetBoolValue(CDROM_SECTION_NAME, "RegionCheck", cdrom_region_check);
-    si.SetBoolValue(CDROM_SECTION_NAME, "SubQSkew", cdrom_subq_skew);
-    si.SetBoolValue(CDROM_SECTION_NAME, "DisableSpeedupOnMDEC", mdec_disable_cdrom_speedup);
-    si.SetUIntValue(CDROM_SECTION_NAME, "MaxSeekSpeedupCycles", cdrom_max_seek_speedup_cycles);
-    si.SetUIntValue(CDROM_SECTION_NAME, "MaxReadSpeedupCycles", cdrom_max_read_speedup_cycles);
-  }
+  BOOL_SETTING(achievements_enabled, ACHIEVEMENTS_SECTION_NAME, "Enabled", false);
+  BOOL_SETTING(achievements_hardcore_mode, ACHIEVEMENTS_SECTION_NAME, "ChallengeMode", false);
+  BOOL_SETTING(achievements_encore_mode, ACHIEVEMENTS_SECTION_NAME, "EncoreMode", false);
+  BOOL_SETTING(achievements_spectator_mode, ACHIEVEMENTS_SECTION_NAME, "SpectatorMode", false);
+  BOOL_SETTING(achievements_track_unpromoted, ACHIEVEMENTS_SECTION_NAME, "UnofficialTestMode", false);
+  BOOL_SETTING(achievements_use_raintegration, ACHIEVEMENTS_SECTION_NAME, "UseRAIntegration", false);
+  BOOL_SETTING(achievements_notifications, ACHIEVEMENTS_SECTION_NAME, "Notifications", true);
+  BOOL_SETTING(achievements_leaderboard_notifications, ACHIEVEMENTS_SECTION_NAME, "LeaderboardNotifications", true);
+  BOOL_SETTING(achievements_leaderboard_trackers, ACHIEVEMENTS_SECTION_NAME, "LeaderboardTrackers", true);
+  BOOL_SETTING(achievements_sound_effects, ACHIEVEMENTS_SECTION_NAME, "SoundEffects", true);
+  BOOL_SETTING(achievements_prefetch_badges, ACHIEVEMENTS_SECTION_NAME, "PrefetchBadges",
+               DEFAULT_ACHIEVEMENT_BADGE_PREFETCH);
+  BOOL_SETTING(achievements_rich_presence_monitor, ACHIEVEMENTS_SECTION_NAME, "RichPresenceMonitor", false);
+  ENUM_SETTING(achievements_notification_location, ACHIEVEMENTS_SECTION_NAME, "NotificationLocation",
+               DEFAULT_ACHIEVEMENT_NOTIFICATION_LOCATION, &ParseNotificationLocation);
+  ENUM_SETTING(achievements_indicator_location, ACHIEVEMENTS_SECTION_NAME, "IndicatorLocation",
+               DEFAULT_ACHIEVEMENT_INDICATOR_LOCATION, &ParseNotificationLocation);
+  ENUM_SETTING(achievements_challenge_indicator_mode, ACHIEVEMENTS_SECTION_NAME, "ChallengeIndicatorMode",
+               DEFAULT_ACHIEVEMENT_CHALLENGE_INDICATOR_MODE, &ParseAchievementChallengeIndicatorMode);
+  ENUM_SETTING(achievements_progress_indicator_mode, ACHIEVEMENTS_SECTION_NAME, "ProgressIndicatorMode",
+               DEFAULT_ACHIEVEMENT_PROGRESS_INDICATOR_MODE, &ParseAchievementProgressIndicatorMode);
+  INT_SETTING(achievements_notification_duration, ACHIEVEMENTS_SECTION_NAME, "NotificationsDuration",
+              DEFAULT_ACHIEVEMENT_NOTIFICATION_TIME);
+  INT_SETTING(achievements_leaderboard_duration, ACHIEVEMENTS_SECTION_NAME, "LeaderboardsDuration",
+              DEFAULT_LEADERBOARD_NOTIFICATION_TIME);
+  INT_SETTING(achievements_notification_scale, ACHIEVEMENTS_SECTION_NAME, "NotificationScale",
+              ACHIEVEMENT_NOTIFICATION_SCALE_AUTO);
+  INT_SETTING(achievements_indicator_scale, ACHIEVEMENTS_SECTION_NAME, "IndicatorScale",
+              ACHIEVEMENT_NOTIFICATION_SCALE_AUTO);
 
-  si.SetStringValue(AUDIO_SECTION_NAME, "Backend", AudioStream::GetBackendName(audio_backend));
-  si.SetStringValue(AUDIO_SECTION_NAME, "Driver", audio_driver.c_str());
-  si.SetStringValue(AUDIO_SECTION_NAME, "OutputDevice", audio_output_device.c_str());
-  audio_stream_parameters.Save(si, AUDIO_SECTION_NAME);
-  si.SetUIntValue(AUDIO_SECTION_NAME, "OutputVolume", audio_output_volume);
-  si.SetUIntValue(AUDIO_SECTION_NAME, "FastForwardVolume", audio_fast_forward_volume);
-  si.SetUIntValue(AUDIO_SECTION_NAME, "SoundEffectVolume", audio_sound_effect_volume);
-  si.SetBoolValue(AUDIO_SECTION_NAME, "OutputMuted", audio_output_muted);
+  INT_SETTING(dma_max_slice_cycles, HACKS_SECTION_NAME, "DMAMaxSliceCycles", DEFAULT_DMA_MAX_SLICE_CYCLES,
+              SettingFlags::NoCopy);
+  INT_SETTING(dma_halt_cycles, HACKS_SECTION_NAME, "DMAHaltCycles", DEFAULT_DMA_HALT_CYCLES, SettingFlags::NoCopy);
+  INT_SETTING(gpu_max_run_ahead_cycles, HACKS_SECTION_NAME, "GPUMaxRunAheadCycles", DEFAULT_GPU_MAX_RUN_AHEAD_CYCLES,
+              SettingFlags::NoCopy);
+  BOOL_SETTING(mdec_use_old_routines, HACKS_SECTION_NAME, "UseOldMDECRoutines", false, SettingFlags::NoCopy);
+  BOOL_SETTING(export_shared_memory, HACKS_SECTION_NAME, "ExportSharedMemory", false, SettingFlags::NoCopy);
 
-  si.SetBoolValue(BIOS_SECTION_NAME, "TTYLogging", bios_tty_logging);
-  si.SetBoolValue(BIOS_SECTION_NAME, "PatchFastBoot", bios_patch_fast_boot);
-  si.SetBoolValue(BIOS_SECTION_NAME, "FastForwardBoot", bios_fast_forward_boot);
-  si.SetBoolValue(BIOS_SECTION_NAME, "ResetSPUOnGameStart", bios_reset_spu_on_game_start);
+  BOOL_SETTING(pcsx_expansion_region_enable, DEBUG_SECTION_NAME, "PCSXExpansionRegion", false, SettingFlags::NoCopy);
+  BOOL_SETTING(gpu_show_vram, DEBUG_SECTION_NAME, "ShowVRAM", false, SettingFlags::NoCopy);
+  BOOL_SETTING(gpu_dump_cpu_to_vram_copies, DEBUG_SECTION_NAME, "DumpCPUToVRAMCopies", false, SettingFlags::NoCopy);
+  BOOL_SETTING(gpu_dump_vram_to_cpu_copies, DEBUG_SECTION_NAME, "DumpVRAMToCPUCopies", false, SettingFlags::NoCopy);
 
-  for (u32 i = 0; i < NUM_CONTROLLER_AND_CARD_PORTS; i++)
-  {
-    if (!for_copy)
-    {
-      si.SetStringValue(Controller::GetSettingsSection(i).c_str(), "Type",
-                        Controller::GetControllerInfo(controller_types[i]).name);
-    }
+  BOOL_SETTING(enable_gdb_server, DEBUG_SECTION_NAME, "EnableGDBServer", false, SettingFlags::NoCopy);
+  INT_SETTING(gdb_server_port, DEBUG_SECTION_NAME, "GDBServerPort", DEFAULT_GDB_SERVER_PORT, SettingFlags::NoCopy);
 
-    skey.format("Card{}Type", i + 1);
-    si.SetStringValue(MEMORY_CARDS_SECTION_NAME, skey, GetMemoryCardTypeName(memory_card_types[i]));
+  BOOL_SETTING(sio_redirect_to_tty, SIO_SECTION_NAME, "RedirectToTTY", false, SettingFlags::NoCopy);
 
-    skey.format("Card{}Path", i + 1);
-    if (!memory_card_paths[i].empty())
-      si.SetStringValue(MEMORY_CARDS_SECTION_NAME, skey, memory_card_paths[i].c_str());
-    else
-      si.DeleteValue(MEMORY_CARDS_SECTION_NAME, skey);
-  }
+  BOOL_SETTING(pcdrv_enable, PCDRV_SECTION_NAME, "Enabled", false, SettingFlags::NoCopy);
+  BOOL_SETTING(pcdrv_enable_writes, PCDRV_SECTION_NAME, "EnableWrites", false, SettingFlags::NoCopy);
+  STRING_SETTING(pcdrv_root, PCDRV_SECTION_NAME, "Root", SettingFlags::NoCopy);
+  pcdrv_root = Path::ToNativePath(pcdrv_root);
 
-  si.SetBoolValue(MEMORY_CARDS_SECTION_NAME, "UsePlaylistTitle", memory_card_use_playlist_title);
-  si.SetBoolValue(MEMORY_CARDS_SECTION_NAME, "FastForwardAccess", memory_card_fast_forward_access);
+  debug_window_visibility = ImGuiManager::SerializeDebugWindowVisibility(intf, debug_window_visibility);
 
-  if (!for_copy)
-    si.SetStringValue(CONTROLLER_PORTS_SECTION_NAME, "MultitapMode", GetMultitapModeName(multitap_mode));
+  BOOL_SETTING(texture_replacements.enable_texture_replacements, TEXTURE_REPLACEMENTS_SECTION_NAME,
+               "EnableTextureReplacements", false);
+  BOOL_SETTING(texture_replacements.enable_vram_write_replacements, TEXTURE_REPLACEMENTS_SECTION_NAME,
+               "EnableVRAMWriteReplacements", false);
+  BOOL_SETTING(texture_replacements.always_track_uploads, TEXTURE_REPLACEMENTS_SECTION_NAME, "AlwaysTrackUploads",
+               false);
+  BOOL_SETTING(texture_replacements.preload_textures, TEXTURE_REPLACEMENTS_SECTION_NAME, "PreloadTextures", false);
+  BOOL_SETTING(texture_replacements.dump_textures, TEXTURE_REPLACEMENTS_SECTION_NAME, "DumpTextures", false);
+  BOOL_SETTING(texture_replacements.dump_replaced_textures, TEXTURE_REPLACEMENTS_SECTION_NAME, "DumpReplacedTextures",
+               true);
+  BOOL_SETTING(texture_replacements.dump_vram_writes, TEXTURE_REPLACEMENTS_SECTION_NAME, "DumpVRAMWrites", false);
 
-  si.SetBoolValue(ACHIEVEMENTS_SECTION_NAME, "Enabled", achievements_enabled);
-  si.SetBoolValue(ACHIEVEMENTS_SECTION_NAME, "ChallengeMode", achievements_hardcore_mode);
-  si.SetBoolValue(ACHIEVEMENTS_SECTION_NAME, "EncoreMode", achievements_encore_mode);
-  si.SetBoolValue(ACHIEVEMENTS_SECTION_NAME, "SpectatorMode", achievements_spectator_mode);
-  si.SetBoolValue(ACHIEVEMENTS_SECTION_NAME, "UnofficialTestMode", achievements_track_unpromoted);
-  si.SetBoolValue(ACHIEVEMENTS_SECTION_NAME, "UseRAIntegration", achievements_use_raintegration);
-  si.SetBoolValue(ACHIEVEMENTS_SECTION_NAME, "Notifications", achievements_notifications);
-  si.SetBoolValue(ACHIEVEMENTS_SECTION_NAME, "LeaderboardNotifications", achievements_leaderboard_notifications);
-  si.SetBoolValue(ACHIEVEMENTS_SECTION_NAME, "LeaderboardTrackers", achievements_leaderboard_trackers);
-  si.SetBoolValue(ACHIEVEMENTS_SECTION_NAME, "SoundEffects", achievements_sound_effects);
-  si.SetBoolValue(ACHIEVEMENTS_SECTION_NAME, "PrefetchBadges", achievements_prefetch_badges);
-  si.SetBoolValue(ACHIEVEMENTS_SECTION_NAME, "RichPresenceMonitor", achievements_rich_presence_monitor);
-  si.SetStringValue(ACHIEVEMENTS_SECTION_NAME, "NotificationLocation",
-                    GetNotificationLocationName(achievements_notification_location));
-  si.SetStringValue(ACHIEVEMENTS_SECTION_NAME, "IndicatorLocation",
-                    GetNotificationLocationName(achievements_indicator_location));
-  si.SetStringValue(ACHIEVEMENTS_SECTION_NAME, "ChallengeIndicatorMode",
-                    GetAchievementChallengeIndicatorModeName(achievements_challenge_indicator_mode));
-  si.SetStringValue(ACHIEVEMENTS_SECTION_NAME, "ProgressIndicatorMode",
-                    GetAchievementProgressIndicatorModeName(achievements_progress_indicator_mode));
-  si.SetUIntValue(ACHIEVEMENTS_SECTION_NAME, "NotificationsDuration", achievements_notification_duration);
-  si.SetUIntValue(ACHIEVEMENTS_SECTION_NAME, "LeaderboardsDuration", achievements_leaderboard_duration);
-  si.SetIntValue(ACHIEVEMENTS_SECTION_NAME, "NotificationScale", achievements_notification_scale);
-  si.SetIntValue(ACHIEVEMENTS_SECTION_NAME, "IndicatorScale", achievements_indicator_scale);
+  BOOL_SETTING(texture_replacements.config.dump_texture_pages, TEXTURE_REPLACEMENTS_SECTION_NAME, "DumpTexturePages",
+               false);
+  BOOL_SETTING(texture_replacements.config.dump_full_texture_pages, TEXTURE_REPLACEMENTS_SECTION_NAME,
+               "DumpFullTexturePages", false);
+  BOOL_SETTING(texture_replacements.config.dump_texture_force_alpha_channel, TEXTURE_REPLACEMENTS_SECTION_NAME,
+               "DumpTextureForceAlphaChannel", false);
+  BOOL_SETTING(texture_replacements.config.dump_vram_write_force_alpha_channel, TEXTURE_REPLACEMENTS_SECTION_NAME,
+               "DumpVRAMWriteForceAlphaChannel", true);
+  BOOL_SETTING(texture_replacements.config.dump_c16_textures, TEXTURE_REPLACEMENTS_SECTION_NAME, "DumpC16Textures",
+               false);
+  BOOL_SETTING(texture_replacements.config.reduce_palette_range, TEXTURE_REPLACEMENTS_SECTION_NAME,
+               "ReducePaletteRange", true);
+  BOOL_SETTING(texture_replacements.config.convert_copies_to_writes, TEXTURE_REPLACEMENTS_SECTION_NAME,
+               "ConvertCopiesToWrites", false);
+  BOOL_SETTING(texture_replacements.config.replacement_scale_linear_filter, TEXTURE_REPLACEMENTS_SECTION_NAME,
+               "ReplacementScaleLinearFilter", false);
 
-  if (!for_copy)
-  {
-    si.SetBoolValue(HACKS_SECTION_NAME, "UseOldMDECRoutines", mdec_use_old_routines);
-    si.SetBoolValue(HACKS_SECTION_NAME, "ExportSharedMemory", export_shared_memory);
+  INT_SETTING(texture_replacements.config.max_hash_cache_entries, TEXTURE_REPLACEMENTS_SECTION_NAME,
+              "MaxHashCacheEntries", TextureReplacementSettings::Configuration::DEFAULT_MAX_HASH_CACHE_ENTRIES);
+  INT_SETTING(texture_replacements.config.max_hash_cache_vram_usage_mb, TEXTURE_REPLACEMENTS_SECTION_NAME,
+              "MaxHashCacheVRAMUsageMB",
+              TextureReplacementSettings::Configuration::DEFAULT_MAX_HASH_CACHE_VRAM_USAGE_MB);
+  INT_SETTING(texture_replacements.config.max_replacement_cache_vram_usage_mb, TEXTURE_REPLACEMENTS_SECTION_NAME,
+              "MaxReplacementCacheVRAMUsage",
+              TextureReplacementSettings::Configuration::DEFAULT_MAX_REPLACEMENT_CACHE_VRAM_USAGE_MB);
 
-    si.SetBoolValue(DEBUG_SECTION_NAME, "PCSXExpansionRegion", pcsx_expansion_region_enable);
-    si.SetBoolValue(DEBUG_SECTION_NAME, "ShowVRAM", gpu_show_vram);
-    si.SetBoolValue(DEBUG_SECTION_NAME, "DumpCPUToVRAMCopies", gpu_dump_cpu_to_vram_copies);
-    si.SetBoolValue(DEBUG_SECTION_NAME, "DumpVRAMToCPUCopies", gpu_dump_vram_to_cpu_copies);
+  INT_SETTING(texture_replacements.config.max_vram_write_splits, TEXTURE_REPLACEMENTS_SECTION_NAME,
+              "MaxVRAMWriteSplits", 0);
+  INT_SETTING(texture_replacements.config.max_vram_write_coalesce_width, TEXTURE_REPLACEMENTS_SECTION_NAME,
+              "MaxVRAMWriteCoalesceWidth", 0);
+  INT_SETTING(texture_replacements.config.max_vram_write_coalesce_height, TEXTURE_REPLACEMENTS_SECTION_NAME,
+              "MaxVRAMWriteCoalesceHeight", 0);
 
-    si.SetBoolValue(DEBUG_SECTION_NAME, "EnableGDBServer", enable_gdb_server);
-    si.SetUIntValue(DEBUG_SECTION_NAME, "GDBServerPort", gdb_server_port);
+  INT_SETTING(texture_replacements.config.texture_dump_width_threshold, TEXTURE_REPLACEMENTS_SECTION_NAME,
+              "DumpTextureWidthThreshold", 16);
+  INT_SETTING(texture_replacements.config.texture_dump_height_threshold, TEXTURE_REPLACEMENTS_SECTION_NAME,
+              "DumpTextureHeightThreshold", 16);
+  INT_SETTING(texture_replacements.config.vram_write_dump_width_threshold, TEXTURE_REPLACEMENTS_SECTION_NAME,
+              "DumpVRAMWriteWidthThreshold", 128);
+  INT_SETTING(texture_replacements.config.vram_write_dump_height_threshold, TEXTURE_REPLACEMENTS_SECTION_NAME,
+              "DumpVRAMWriteHeightThreshold", 128);
 
-    si.SetBoolValue(SIO_SECTION_NAME, "RedirectToTTY", sio_redirect_to_tty);
-
-    si.SetBoolValue(PCDRV_SECTION_NAME, "Enabled", pcdrv_enable);
-    si.SetBoolValue(PCDRV_SECTION_NAME, "EnableWrites", pcdrv_enable_writes);
-    si.SetStringValue(PCDRV_SECTION_NAME, "Root", pcdrv_root.c_str());
-
-    ImGuiManager::SaveDebugWindowVisibility(si, debug_window_visibility);
-  }
-
-  si.SetBoolValue(TEXTURE_REPLACEMENTS_SECTION_NAME, "EnableTextureReplacements",
-                  texture_replacements.enable_texture_replacements);
-  si.SetBoolValue(TEXTURE_REPLACEMENTS_SECTION_NAME, "EnableVRAMWriteReplacements",
-                  texture_replacements.enable_vram_write_replacements);
-  si.SetBoolValue(TEXTURE_REPLACEMENTS_SECTION_NAME, "AlwaysTrackUploads", texture_replacements.always_track_uploads);
-  si.SetBoolValue(TEXTURE_REPLACEMENTS_SECTION_NAME, "PreloadTextures", texture_replacements.preload_textures);
-  si.SetBoolValue(TEXTURE_REPLACEMENTS_SECTION_NAME, "DumpVRAMWrites", texture_replacements.dump_vram_writes);
-  si.SetBoolValue(TEXTURE_REPLACEMENTS_SECTION_NAME, "DumpTextures", texture_replacements.dump_textures);
-  si.SetBoolValue(TEXTURE_REPLACEMENTS_SECTION_NAME, "DumpReplacedTextures",
-                  texture_replacements.dump_replaced_textures);
-
-  si.SetBoolValue(TEXTURE_REPLACEMENTS_SECTION_NAME, "DumpTexturePages",
-                  texture_replacements.config.dump_texture_pages);
-  si.SetBoolValue(TEXTURE_REPLACEMENTS_SECTION_NAME, "DumpFullTexturePages",
-                  texture_replacements.config.dump_full_texture_pages);
-  si.SetBoolValue(TEXTURE_REPLACEMENTS_SECTION_NAME, "DumpTextureForceAlphaChannel",
-                  texture_replacements.config.dump_texture_force_alpha_channel);
-
-  si.SetBoolValue(TEXTURE_REPLACEMENTS_SECTION_NAME, "DumpVRAMWriteForceAlphaChannel",
-                  texture_replacements.config.dump_vram_write_force_alpha_channel);
-  si.SetBoolValue(TEXTURE_REPLACEMENTS_SECTION_NAME, "DumpC16Textures", texture_replacements.config.dump_c16_textures);
-  si.SetBoolValue(TEXTURE_REPLACEMENTS_SECTION_NAME, "ReducePaletteRange",
-                  texture_replacements.config.reduce_palette_range);
-  si.SetBoolValue(TEXTURE_REPLACEMENTS_SECTION_NAME, "ConvertCopiesToWrites",
-                  texture_replacements.config.convert_copies_to_writes);
-  si.SetBoolValue(TEXTURE_REPLACEMENTS_SECTION_NAME, "ReplacementScaleLinearFilter",
-                  texture_replacements.config.replacement_scale_linear_filter);
-
-  si.SetUIntValue(TEXTURE_REPLACEMENTS_SECTION_NAME, "MaxHashCacheEntries",
-                  texture_replacements.config.max_hash_cache_entries);
-  si.SetUIntValue(TEXTURE_REPLACEMENTS_SECTION_NAME, "MaxHashCacheVRAMUsageMB",
-                  texture_replacements.config.max_hash_cache_vram_usage_mb);
-  si.SetUIntValue(TEXTURE_REPLACEMENTS_SECTION_NAME, "MaxReplacementCacheVRAMUsage",
-                  texture_replacements.config.max_replacement_cache_vram_usage_mb);
-
-  si.SetUIntValue(TEXTURE_REPLACEMENTS_SECTION_NAME, "MaxVRAMWriteSplits",
-                  texture_replacements.config.max_vram_write_splits);
-  si.SetUIntValue(TEXTURE_REPLACEMENTS_SECTION_NAME, "MaxVRAMWriteCoalesceWidth",
-                  texture_replacements.config.max_vram_write_coalesce_width);
-  si.SetUIntValue(TEXTURE_REPLACEMENTS_SECTION_NAME, "MaxVRAMWriteCoalesceHeight",
-                  texture_replacements.config.max_vram_write_coalesce_height);
-
-  si.SetUIntValue(TEXTURE_REPLACEMENTS_SECTION_NAME, "DumpTextureWidthThreshold",
-                  texture_replacements.config.texture_dump_width_threshold);
-  si.SetUIntValue(TEXTURE_REPLACEMENTS_SECTION_NAME, "DumpTextureHeightThreshold",
-                  texture_replacements.config.texture_dump_height_threshold);
-  si.SetUIntValue(TEXTURE_REPLACEMENTS_SECTION_NAME, "DumpVRAMWriteWidthThreshold",
-                  texture_replacements.config.vram_write_dump_width_threshold);
-  si.SetUIntValue(TEXTURE_REPLACEMENTS_SECTION_NAME, "DumpVRAMWriteHeightThreshold",
-                  texture_replacements.config.vram_write_dump_height_threshold);
-
-  si.SetStringValue(PIO_SECTION_NAME, "DeviceType", GetPIODeviceTypeModeName(pio_device_type));
-  si.SetStringValue(PIO_SECTION_NAME, "FlashImagePath", pio_flash_image_path.c_str());
-  si.SetBoolValue(PIO_SECTION_NAME, "FlashImageWriteEnable", pio_flash_write_enable);
-  si.SetBoolValue(PIO_SECTION_NAME, "SwitchActive", pio_switch_active);
+  ENUM_SETTING(pio_device_type, PIO_SECTION_NAME, "DeviceType", DEFAULT_PIO_DEVICE_TYPE, &ParsePIODeviceTypeName);
+  STRING_SETTING(pio_flash_image_path, PIO_SECTION_NAME, "FlashImagePath");
+  BOOL_SETTING(pio_flash_write_enable, PIO_SECTION_NAME, "FlashImageWriteEnable", false);
+  BOOL_SETTING(pio_switch_active, PIO_SECTION_NAME, "SwitchActive", true);
 }
+
+void Settings::SerializePGXPSettings(SettingsAccessor& intf)
+{
+  BOOL_SETTING(gpu_pgxp_culling, GPU_SECTION_NAME, "PGXPCulling", true);
+  BOOL_SETTING(gpu_pgxp_texture_correction, GPU_SECTION_NAME, "PGXPTextureCorrection", true);
+  BOOL_SETTING(gpu_pgxp_color_correction, GPU_SECTION_NAME, "PGXPColorCorrection", false);
+  ENUM_SETTING(gpu_pgxp_vertex_cache_mode, GPU_SECTION_NAME, "PGXPVertexCache", SettingOverrideMode::Automatic,
+               &ParseSettingOverrideModeName);
+  gpu_pgxp_vertex_cache = (gpu_pgxp_vertex_cache_mode == SettingOverrideMode::Enabled);
+  ENUM_SETTING(gpu_pgxp_cpu_mode, GPU_SECTION_NAME, "PGXPCPU", SettingOverrideMode::Automatic,
+               &ParseSettingOverrideModeName);
+  gpu_pgxp_cpu = (gpu_pgxp_cpu_mode == SettingOverrideMode::Enabled);
+  ENUM_SETTING(gpu_pgxp_preserve_proj_fp_mode, GPU_SECTION_NAME, "PGXPPreserveProjFP", SettingOverrideMode::Automatic,
+               &ParseSettingOverrideModeName);
+  gpu_pgxp_preserve_proj_fp = (gpu_pgxp_preserve_proj_fp_mode == SettingOverrideMode::Enabled);
+  FLOAT_SETTING(gpu_pgxp_tolerance, GPU_SECTION_NAME, "PGXPTolerance", -1.0f);
+  BOOL_SETTING(gpu_pgxp_depth_buffer, GPU_SECTION_NAME, "PGXPDepthBuffer", false);
+  BOOL_SETTING(gpu_pgxp_disable_2d, GPU_SECTION_NAME, "PGXPDisableOn2DPolygons", false);
+  BOOL_SETTING(gpu_pgxp_transparent_depth, GPU_SECTION_NAME, "PGXPTransparentDepthTest", false);
+  ENUM_SETTING(gpu_pgxp_normalize_depth_mode, GPU_SECTION_NAME, "PGXPNormalizeDepth",
+               GPUPGXPDepthNormalizationMode::Automatic, &ParsePGXPDepthNormalizationModeName);
+  gpu_pgxp_normalize_depth = (gpu_pgxp_normalize_depth_mode >= GPUPGXPDepthNormalizationMode::DepthBufferOnly);
+  float depth_clear_threshold = GetPGXPDepthClearThreshold();
+  FLOAT_SETTING(depth_clear_threshold, GPU_SECTION_NAME, "PGXPDepthThreshold", DEFAULT_GPU_PGXP_DEPTH_THRESHOLD);
+  SetPGXPDepthClearThreshold(depth_clear_threshold);
+  FLOAT_SETTING(gpu_pgxp_depth_bias, GPU_SECTION_NAME, "PGXPDepthBias", DEFAULT_GPU_PGXP_DEPTH_BIAS);
+}
+
+#undef STRING_SETTING
+#undef ENUM_SETTING
+#undef FLOAT_SETTING
+#undef INT_SETTING
+#undef BOOL_SETTING
 
 bool Settings::TextureReplacementSettings::Configuration::operator==(const Configuration& rhs) const
 {
@@ -1380,20 +1198,18 @@ bool Settings::AreGPUDeviceSettingsChanged(const Settings& old_settings) const
           display_exclusive_fullscreen_control != old_settings.display_exclusive_fullscreen_control);
 }
 
-void Settings::SetDefaultLogConfig(SettingsInterface& si)
+void Settings::SerializeLogConfig(SettingsAccessor& intf)
 {
-  si.SetStringValue(LOGGING_SECTION_NAME, "LogLevel", GetLogLevelName(Log::DEFAULT_LOG_LEVEL));
-  si.SetBoolValue(LOGGING_SECTION_NAME, "LogTimestamps", true);
-
-  si.SetBoolValue(LOGGING_SECTION_NAME, "LogToConsole", Log::IsConsoleOutputEnabledByDefault());
-
-  si.SetBoolValue(LOGGING_SECTION_NAME, "LogToDebug", false);
-  si.SetBoolValue(LOGGING_SECTION_NAME, "LogToWindow", false);
-  si.SetBoolValue(LOGGING_SECTION_NAME, "LogToFile", false);
-  si.SetBoolValue(LOGGING_SECTION_NAME, "LogFileTimestamps", false);
+  intf.Key(LOGGING_SECTION_NAME, "LogLevel", SettingFlags::NoCopy);
+  intf.Key(LOGGING_SECTION_NAME, "LogTimestamps", SettingFlags::NoCopy);
+  intf.Key(LOGGING_SECTION_NAME, "LogToConsole", SettingFlags::NoCopy);
+  intf.Key(LOGGING_SECTION_NAME, "LogToDebug", SettingFlags::NoCopy);
+  intf.Key(LOGGING_SECTION_NAME, "LogToWindow", SettingFlags::NoCopy);
+  intf.Key(LOGGING_SECTION_NAME, "LogToFile", SettingFlags::NoCopy);
+  intf.Key(LOGGING_SECTION_NAME, "LogFileTimestamps", SettingFlags::NoCopy);
 
   for (const char* channel_name : Log::GetChannelNames())
-    si.SetBoolValue(LOGGING_SECTION_NAME, channel_name, true);
+    intf.Key(LOGGING_SECTION_NAME, channel_name, SettingFlags::NoCopy);
 }
 
 void Settings::UpdateLogConfig(const SettingsInterface& si)
@@ -1430,12 +1246,8 @@ void Settings::UpdateLogConfig(const SettingsInterface& si)
 void Settings::SetDefaultControllerConfig(SettingsInterface& si)
 {
   // Global Settings
-  si.SetStringValue(CONTROLLER_PORTS_SECTION_NAME, "MultitapMode",
-                    GetMultitapModeName(Settings::DEFAULT_MULTITAP_MODE));
-  si.SetFloatValue(CONTROLLER_PORTS_SECTION_NAME, "PointerXScale", 8.0f);
-  si.SetFloatValue(CONTROLLER_PORTS_SECTION_NAME, "PointerYScale", 8.0f);
-  si.SetBoolValue(CONTROLLER_PORTS_SECTION_NAME, "PointerXInvert", false);
-  si.SetBoolValue(CONTROLLER_PORTS_SECTION_NAME, "PointerYInvert", false);
+  for (const char* key : {"MultitapMode", "PointerXScale", "PointerYScale", "PointerXInvert", "PointerYInvert"})
+    si.DeleteValue(CONTROLLER_PORTS_SECTION_NAME, key);
 
   // Default pad types and parameters.
   for (u32 i = 0; i < NUM_CONTROLLER_AND_CARD_PORTS; i++)

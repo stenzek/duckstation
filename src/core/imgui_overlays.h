@@ -8,6 +8,7 @@
 #include <string>
 
 class SettingsInterface;
+class SettingsAccessor;
 
 class GPUBackend;
 
@@ -17,8 +18,7 @@ inline constexpr const char* LOGO_IMAGE_NAME = "images/duck.png";
 
 void UpdateInputOverlay();
 void RenderTextOverlays(const GPUBackend* gpu);
-u8 LoadDebugWindowVisibility(const SettingsInterface& si);
-void SaveDebugWindowVisibility(SettingsInterface& si, u8 debug_window_visibility);
+u8 SerializeDebugWindowVisibility(SettingsAccessor& intf, u8 debug_window_visibility);
 bool IsCDROMDebugWindowVisible(u8 debug_window_visibility);
 bool IsSPUDebugWindowVisible(u8 debug_window_visibility);
 bool IsGPUDebugWindowVisible(u8 debug_window_visibility);

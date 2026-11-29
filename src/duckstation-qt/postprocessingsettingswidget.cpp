@@ -315,7 +315,7 @@ void PostProcessingChainConfigWidget::onClearButtonClicked()
   {
     auto lock = Core::GetSettingsLock();
     SettingsInterface& si = getSettingsInterfaceToUpdate();
-    PostProcessing::Config::ClearStages(si, m_section);
+    PostProcessing::Config::RemoveStages(si, m_section);
     updateList(si);
     lock.unlock();
     commitSettingsUpdate();

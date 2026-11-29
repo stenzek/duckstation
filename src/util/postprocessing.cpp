@@ -416,17 +416,26 @@ void PostProcessing::Config::UnsetStageOption(SettingsInterface& si, const char*
   si.DeleteValue(stage_section, option.name.c_str());
 }
 
-void PostProcessing::Config::ClearStages(SettingsInterface& si, const char* section)
+void PostProcessing::Config::RemoveStages(SettingsInterface& si, const char* section)
 {
   const u32 count = GetStageCount(si, section);
   for (s32 i = static_cast<s32>(count - 1); i >= 0; i--)
-    si.ClearSection(GetStageConfigSection(section, static_cast<u32>(i)));
+    si.RemoveSection(GetStageConfigSection(section, static_cast<u32>(i)));
 
-  // if game settings, wipe the field out so we can potentially remove the file
-  if (&si != Core::GetBaseSettingsLayer())
-    si.DeleteValue(section, "StageCount");
-  else
-    si.SetUIntValue(section, "StageCount", 0);
+  si.DeleteValue(section, "StageCount");
+}
+
+void PostProcessing::Config::CopyChain(SettingsInterface& dst, const SettingsInterface& src, const char* section)
+{
+  RemoveStages(dst, section);
+  dst.SetKeyValueList(section, src.GetKeyValueList(section));
+
+  const u32 stage_count = GetStageCount(src, section);
+  for (u32 i = 0; i < stage_count; i++)
+  {
+    const TinyString stage_section = GetStageConfigSection(section, i);
+    dst.SetKeyValueList(stage_section, src.GetKeyValueList(stage_section));
+  }
 }
 
 PostProcessing::Chain::Chain(const char* section) : m_section(section)

@@ -128,7 +128,10 @@ void MoveStageUp(SettingsInterface& si, const char* section, u32 index);
 void MoveStageDown(SettingsInterface& si, const char* section, u32 index);
 void SetStageOption(SettingsInterface& si, const char* section, u32 index, const ShaderOption& option);
 void UnsetStageOption(SettingsInterface& si, const char* section, u32 index, const ShaderOption& option);
-void ClearStages(SettingsInterface& si, const char* section);
+void RemoveStages(SettingsInterface& si, const char* section);
+
+/// Replaces the chain and its stages in dst with those in src.
+void CopyChain(SettingsInterface& dst, const SettingsInterface& src, const char* section);
 } // namespace Config
 
 class Chain final

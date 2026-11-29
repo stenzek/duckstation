@@ -34,6 +34,7 @@ class Controller;
 
 class GPUTexture;
 class INISettingsInterface;
+class SettingsAccessor;
 class MediaCapture;
 enum class MediaCaptureBackend : u8;
 enum class MediaCaptureMode : u8;
@@ -291,13 +292,15 @@ bool PopulateGameListEntryFromCurrentGame(GameList::Entry* entry, Error* error);
 
 void FormatLatencyStats(SmallStringBase& str);
 
-void SetDefaultSettings(SettingsInterface& si, bool ignore_user_prefs);
+/// Visits settings which are not stored in Settings, for restoring defaults and copying to game settings.
+void SerializeSettings(SettingsAccessor& intf);
 
 /// Reloads settings, and applies any changes present.
 void ApplySettings(bool display_osd_messages);
 
 /// Reloads settings if the given path matches any of the currently active layers.
-void ReloadSettingsForPath(std::string_view path);
+/// If reload_post_processing is set and the path is the running game's settings, post-processing is reloaded too.
+void ReloadSettingsForPath(std::string_view path, bool reload_post_processing = false);
 
 /// Updates the variables in the EmuFolders namespace, reloading subsystems if needed.
 void UpdateFolderPaths();

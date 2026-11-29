@@ -63,6 +63,11 @@ SettingsInterface* GetSettingsInterface();
 /// Retrieves the base settings layer. Must call with lock held.
 SettingsInterface* GetBaseSettingsLayer();
 
+/// Copies settings which are present in src to dst, and removes those which are not. Settings which can't be
+/// overridden by games are left untouched. Post-processing and media capture settings are only copied if requested.
+void CopyGlobalSettings(SettingsInterface& dst, const SettingsInterface& src, bool copy_post_processing,
+                        bool copy_media_capture);
+
 /// Retrieves the game settings layer, if present. Must call with lock held.
 SettingsInterface* GetGameSettingsLayer();
 

@@ -37,7 +37,12 @@
 
 #include <QtGui/QTextDocument>
 #include <QtGui/QWheelEvent>
+#include <QtWidgets/QCheckBox>
+#include <QtWidgets/QDialog>
+#include <QtWidgets/QDialogButtonBox>
+#include <QtWidgets/QLabel>
 #include <QtWidgets/QScrollBar>
+#include <QtWidgets/QVBoxLayout>
 
 #include "moc_settingswindow.cpp"
 
@@ -357,22 +362,39 @@ void SettingsWindow::onCopyGlobalSettingsClicked()
   if (!isPerGameSettings())
     return;
 
-  if (QtUtils::MessageBoxQuestion(
-        this, tr("DuckStation Settings"),
-        tr("The configuration for this game will be replaced by the current global settings.\n\nAny current setting "
-           "values will be overwritten.\n\nDo you want to continue?")) != QMessageBox::Yes)
-  {
+  QDialog dialog(this);
+  dialog.setWindowTitle(tr("DuckStation Settings"));
+  dialog.setWindowModality(Qt::ApplicationModal);
+
+  QVBoxLayout* const layout = new QVBoxLayout(&dialog);
+  QLabel* const label =
+    new QLabel(tr("The configuration for this game will be replaced by the current global settings.\n\nAny current "
+                  "setting values will be overwritten.\n\nDo you want to continue?"),
+               &dialog);
+  label->setWordWrap(true);
+  layout->addWidget(label);
+
+  QCheckBox* const copy_post_processing = new QCheckBox(tr("Copy post-processing settings"), &dialog);
+  layout->addWidget(copy_post_processing);
+  QCheckBox* const copy_media_capture = new QCheckBox(tr("Copy media capture settings"), &dialog);
+  layout->addWidget(copy_media_capture);
+
+  QDialogButtonBox* const buttons = new QDialogButtonBox(QDialogButtonBox::Yes | QDialogButtonBox::No, &dialog);
+  connect(buttons, &QDialogButtonBox::accepted, &dialog, &QDialog::accept);
+  connect(buttons, &QDialogButtonBox::rejected, &dialog, &QDialog::reject);
+  layout->addWidget(buttons);
+
+  if (dialog.exec() != QDialog::Accepted)
     return;
-  }
 
   {
     const auto lock = Core::GetSettingsLock();
-    Settings temp;
-    temp.Load(*Core::GetBaseSettingsLayer(), *Core::GetBaseSettingsLayer());
-    temp.Save(*m_sif.get(), true);
+    Core::CopyGlobalSettings(*m_sif.get(), *Core::GetBaseSettingsLayer(), copy_post_processing->isChecked(),
+                             copy_media_capture->isChecked());
   }
 
-  QtHost::SaveSettingsInterface(m_sif.get(), true, true);
+  if (QtHost::SaveSettingsInterface(m_sif.get(), true, false))
+    System::ReloadSettingsForPath(m_sif->GetPath(), copy_post_processing->isChecked());
 
   reloadPages();
 

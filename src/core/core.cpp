@@ -22,6 +22,7 @@
 #include "util/http_downloader.h"
 #include "util/ini_settings_interface.h"
 #include "util/input_manager.h"
+#include "util/postprocessing.h"
 
 #include "common/assert.h"
 #include "common/crash_handler.h"
@@ -288,7 +289,8 @@ bool Core::InitializeBaseSettingsLayer(std::string settings_path, Error* error)
     }
     else
     {
-      SetDefaultSettings(si, true, true, true, false);
+      // Only the controller configuration is written, everything else uses defaults until changed.
+      SetDefaultSettings(si, false, false, true, false);
       if (!si.Save(error, Settings::GetSectionSaveOrder()))
       {
         Error::AddPrefix(error, "Failed to save settings: ");
@@ -299,7 +301,7 @@ bool Core::InitializeBaseSettingsLayer(std::string settings_path, Error* error)
   else
   {
     // Running settings-file-less, use defaults.
-    SetDefaultSettings(si, true, true, true, false);
+    SetDefaultSettings(si, false, false, true, false);
   }
 
   EmuFolders::LoadConfig(si);
@@ -337,17 +339,49 @@ void Core::SetDefaultSettings(bool host, bool system, bool controller, bool igno
 
 void Core::SetDefaultSettings(SettingsInterface& si, bool host, bool system, bool controller, bool ignore_user_prefs)
 {
+  SettingsClearer clearer(si, ignore_user_prefs ? SettingFlags::UserPreference : SettingFlags::None);
   if (host)
-    Host::SetDefaultSettings(si, ignore_user_prefs);
+    Host::SerializeSettings(clearer);
 
   if (system)
-    System::SetDefaultSettings(si, ignore_user_prefs);
+  {
+    Settings().Serialize(clearer);
+    System::SerializeSettings(clearer);
+
+    for (const char* section :
+         {PostProcessing::Config::DISPLAY_CHAIN_SECTION_NAME, PostProcessing::Config::INTERNAL_CHAIN_SECTION_NAME})
+    {
+      si.DeleteValue(section, "Enabled");
+      PostProcessing::Config::RemoveStages(si, section);
+    }
+  }
 
   if (controller)
   {
     InputManager::SetDefaultSourceConfig(si);
     Settings::SetDefaultControllerConfig(si);
     Settings::SetDefaultHotkeyConfig(si);
+  }
+}
+
+void Core::CopyGlobalSettings(SettingsInterface& dst, const SettingsInterface& src, bool copy_post_processing,
+                              bool copy_media_capture)
+{
+  const SettingFlags skip_flags = SettingFlags::NoCopy |
+                                  (copy_post_processing ? SettingFlags::None : SettingFlags::PostProcessing) |
+                                  (copy_media_capture ? SettingFlags::None : SettingFlags::MediaCapture);
+  SettingsCopier copier(dst, src, skip_flags);
+  Host::SerializeSettings(copier);
+  Settings().Serialize(copier);
+  System::SerializeSettings(copier);
+
+  if (copy_post_processing)
+  {
+    for (const char* section :
+         {PostProcessing::Config::DISPLAY_CHAIN_SECTION_NAME, PostProcessing::Config::INTERNAL_CHAIN_SECTION_NAME})
+    {
+      PostProcessing::Config::CopyChain(dst, src, section);
+    }
   }
 }
 

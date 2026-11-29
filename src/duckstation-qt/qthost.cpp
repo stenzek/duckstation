@@ -983,22 +983,22 @@ void CoreThread::setDefaultSettings(bool host, bool system, bool controller)
   Core::SetDefaultSettings(host, system, controller, true);
 }
 
-void Host::SetDefaultSettings(SettingsInterface& si, bool ignore_user_prefs)
+void Host::SerializeSettings(SettingsAccessor& intf)
 {
 #if defined(_WIN32)
-  si.SetBoolValue(Settings::INTERFACE_SECTION_NAME, "DisableWindowRoundedCorners", false);
+  intf.Key(Settings::INTERFACE_SECTION_NAME, "DisableWindowRoundedCorners", SettingFlags::NoCopy);
 #elif defined(__APPLE__)
-  si.SetBoolValue(Settings::INTERFACE_SECTION_NAME, "UseFractionalWindowScale", false);
+  intf.Key(Settings::INTERFACE_SECTION_NAME, "UseFractionalWindowScale", SettingFlags::NoCopy);
 #endif
 
-  si.SetBoolValue(Settings::INTERFACE_SECTION_NAME, "DisableWindowResize", false);
-  si.SetBoolValue(Settings::INTERFACE_SECTION_NAME, "HideCursorInFullscreen", true);
-  si.SetBoolValue(Settings::INTERFACE_SECTION_NAME, "RenderToSeparateWindow", false);
-  si.SetBoolValue(Settings::INTERFACE_SECTION_NAME, "HideMainWindowWhenRunning", false);
-  si.SetBoolValue(Settings::INTERFACE_SECTION_NAME, "DoubleClickTogglesFullscreen", true);
-  si.SetBoolValue(Settings::INTERFACE_SECTION_NAME, "DisplayLogInMainWindow", false);
-  if (!ignore_user_prefs)
-    si.SetBoolValue(AutoUpdaterDialog::CONFIG_SECTION_NAME, "CheckAtStartup", true);
+  intf.Key(Settings::INTERFACE_SECTION_NAME, "DisableWindowResize");
+  intf.Key(Settings::INTERFACE_SECTION_NAME, "HideCursorInFullscreen");
+  intf.Key(Settings::INTERFACE_SECTION_NAME, "RenderToSeparateWindow");
+  intf.Key(Settings::INTERFACE_SECTION_NAME, "HideMainWindowWhenRunning");
+  intf.Key(Settings::INTERFACE_SECTION_NAME, "DoubleClickTogglesFullscreen");
+  intf.Key(Settings::INTERFACE_SECTION_NAME, "DisplayLogInMainWindow");
+  intf.Key(AutoUpdaterDialog::CONFIG_SECTION_NAME, "CheckAtStartup",
+           SettingFlags::NoCopy | SettingFlags::UserPreference);
 
   // TODO: We could include stuff like game list here, but meh...
 }

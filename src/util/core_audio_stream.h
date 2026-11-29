@@ -48,8 +48,6 @@ struct AudioStreamParameters
   static constexpr bool DEFAULT_STRETCH_USE_QUICKSEEK = false;
   static constexpr bool DEFAULT_STRETCH_USE_AA_FILTER = false;
 
-  void Load(const SettingsInterface& si, const char* section);
-  void Save(SettingsInterface& si, const char* section) const;
   void Clear(SettingsInterface& si, const char* section);
 
   bool operator==(const AudioStreamParameters& rhs) const;

@@ -1719,11 +1719,6 @@ void InputManager::SetDefaultSourceConfig(SettingsInterface& si)
 {
   // Threading: No shared state access.
   si.ClearSection(SOURCES_CONFIG_SECTION);
-  si.SetBoolValue(SOURCES_CONFIG_SECTION, "SDL", true);
-  si.SetBoolValue(SOURCES_CONFIG_SECTION, "SDLControllerEnhancedMode", false);
-  si.SetBoolValue(SOURCES_CONFIG_SECTION, "SDLPS5PlayerLED", false);
-  si.SetBoolValue(SOURCES_CONFIG_SECTION, "XInput", false);
-  si.SetBoolValue(SOURCES_CONFIG_SECTION, "RawInput", false);
 }
 
 void InputManager::ClearPortBindings(SettingsInterface& si, u32 port)
@@ -1758,7 +1753,7 @@ void InputManager::CopyConfiguration(SettingsInterface* dest_si, const SettingsI
     }
 
     // I hate this, but there isn't a better location for it...
-    if (dest_si->GetBoolValue(SOURCES_CONFIG_SECTION, "SDL"))
+    if (dest_si->GetBoolValue(SOURCES_CONFIG_SECTION, "SDL", GetInputSourceDefaultEnabled(InputSourceType::SDL)))
       InputSource::CopySDLSourceSettings(dest_si, src_si);
   }
 

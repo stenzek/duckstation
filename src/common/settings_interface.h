@@ -58,10 +58,6 @@ public:
   SmallString GetSmallStringValue(const char* section, const char* key, std::string_view default_value = {}) const;
   TinyString GetTinyStringValue(const char* section, const char* key, std::string_view default_value = {}) const;
 
-  template<typename T>
-    requires std::is_integral_v<T>
-  T GetSaturatedIntValue(const char* section, const char* key, T default_value = 0) const;
-
   std::optional<s32> GetOptionalIntValue(const char* section, const char* key,
                                          std::optional<s32> default_value = std::nullopt) const;
   std::optional<u32> GetOptionalUIntValue(const char* section, const char* key,

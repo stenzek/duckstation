@@ -14,6 +14,7 @@
 #include <span>
 #include <string>
 #include <string_view>
+#include <type_traits>
 
 class SettingsInterface;
 
@@ -25,6 +26,86 @@ enum class RenderAPI : u8;
 enum class WindowInfoType : u8;
 enum class MediaCaptureBackend : u8;
 enum class OSDMessageType : u8;
+
+/// Optional per-setting flags for SettingsAccessor.
+enum class SettingFlags : u8
+{
+  None = 0,
+  NoCopy = (1 << 0),          ///< Not copied from global settings to game settings.
+  ControllerLayer = (1 << 1), ///< Loaded from the controller settings layer.
+  UserPreference = (1 << 2),  ///< Kept when restoring defaults with user preferences ignored.
+  PostProcessing = (1 << 3),  ///< Only copied to game settings when post-processing settings are copied.
+  MediaCapture = (1 << 4),    ///< Only copied to game settings when media capture settings are copied.
+};
+IMPLEMENT_ENUM_CLASS_BITWISE_OPERATORS(SettingFlags);
+
+/// Visits each setting in Settings::Serialize(). Each method returns the new value of the setting, which only differs
+/// from the passed-in value when loading.
+class SettingsAccessor
+{
+public:
+  virtual ~SettingsAccessor();
+
+  bool Bool(bool value, const char* section, const char* key, bool default_value,
+            SettingFlags flags = SettingFlags::None);
+  float Float(float value, const char* section, const char* key, float default_value,
+              SettingFlags flags = SettingFlags::None);
+  float Float(float value, const char* section, const char* key, float default_value, float min_value, float max_value,
+              SettingFlags flags = SettingFlags::None);
+  template<typename T>
+  T Int(T value, const char* section, const char* key, std::type_identity_t<T> default_value,
+        SettingFlags flags = SettingFlags::None);
+  template<typename T>
+  T Int(T value, const char* section, const char* key, std::type_identity_t<T> default_value,
+        std::type_identity_t<T> min_value, std::type_identity_t<T> max_value, SettingFlags flags = SettingFlags::None);
+  template<typename T, typename ParseFunction>
+  T Enum(T value, const char* section, const char* key, std::type_identity_t<T> default_value,
+         ParseFunction parse_function, SettingFlags flags = SettingFlags::None);
+  void String(std::string& value, const char* section, const char* key, SettingFlags flags = SettingFlags::None);
+
+  /// Visits a key which is not stored in Settings. Does nothing when loading.
+  void Key(const char* section, const char* key, SettingFlags flags = SettingFlags::None);
+
+  /// Visits every key in a section. Does nothing when loading.
+  void Section(const char* section, SettingFlags flags = SettingFlags::None);
+
+protected:
+  /// Returns the layer to load the value from, or nullptr if the value should be left unchanged.
+  virtual const SettingsInterface* Access(const char* section, const char* key, SettingFlags flags) = 0;
+  virtual void AccessSection(const char* section, SettingFlags flags) = 0;
+};
+
+/// Removes visited settings, so that they revert to their defaults. Settings with any of skip_flags are left alone.
+class SettingsClearer final : public SettingsAccessor
+{
+public:
+  SettingsClearer(SettingsInterface& si, SettingFlags skip_flags);
+
+protected:
+  const SettingsInterface* Access(const char* section, const char* key, SettingFlags flags) override;
+  void AccessSection(const char* section, SettingFlags flags) override;
+
+private:
+  SettingsInterface& m_si;
+  SettingFlags m_skip_flags;
+};
+
+/// Copies visited settings which are present in src to dst, and removes those which are not.
+/// Settings with any of skip_flags are left alone.
+class SettingsCopier final : public SettingsAccessor
+{
+public:
+  SettingsCopier(SettingsInterface& dst, const SettingsInterface& src, SettingFlags skip_flags);
+
+protected:
+  const SettingsInterface* Access(const char* section, const char* key, SettingFlags flags) override;
+  void AccessSection(const char* section, SettingFlags flags) override;
+
+private:
+  SettingsInterface& m_dst;
+  const SettingsInterface& m_src;
+  SettingFlags m_skip_flags;
+};
 
 struct GPUSettings
 {
@@ -459,7 +540,8 @@ struct Settings : public GPUSettings
 
   void Load(const SettingsInterface& si, const SettingsInterface& controller_si);
   void LoadPGXPSettings(const SettingsInterface& si);
-  void Save(SettingsInterface& si, bool for_copy) const;
+  void Serialize(SettingsAccessor& intf);
+  void SerializePGXPSettings(SettingsAccessor& intf);
 
   void ApplySettingRestrictions();
   void FixIncompatibleSettings(const SettingsInterface& si, bool display_osd_messages);
@@ -469,7 +551,7 @@ struct Settings : public GPUSettings
   static std::span<const char* const> GetSectionSaveOrder();
 
   /// Initializes configuration.
-  static void SetDefaultLogConfig(SettingsInterface& si);
+  static void SerializeLogConfig(SettingsAccessor& intf);
   static void UpdateLogConfig(const SettingsInterface& si);
 
   static void SetDefaultControllerConfig(SettingsInterface& si);
