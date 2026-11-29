@@ -561,6 +561,30 @@ TEST_F(PGXPTest, ZeroStoreKeepsOtherHalfPrecise)
   CPU::PGXP::Shutdown();
 }
 
+TEST_F(PGXPTest, ByteStoreOnlyInvalidatesWrittenHalf)
+{
+  // Gran Turismo 2 stores UV bytes in the upper half of a word holding a camera coordinate.
+  static constexpr u32 SCRATCHPAD_ADDR = 0x1F800000;
+  CPU::PGXP::Initialize();
+  Set(R_V0, 0xFFCE0064, 100.25f, -50.5f);
+  CPU::PGXP::CPU_SW(I(R_A0, R_V0, 0), SCRATCHPAD_ADDR, 0xFFCE0064);
+
+  CPU::PGXP::CPU_SB(I(R_A0, R_V0, 0), SCRATCHPAD_ADDR + 3, 0x12);
+  CPU::PGXP::CPU_LH(I(R_A0, R_V1, 0), SCRATCHPAD_ADDR, 0x0064);
+  EXPECT_EQ(Get(R_V1).flags & VALID_XYZ, VALID_XYZ);
+  EXPECT_EQ(Get(R_V1).x, 100.25f);
+  EXPECT_EQ(Get(R_V1).z, 160.0f);
+  CPU::PGXP::CPU_LH(I(R_A0, R_V1, 0), SCRATCHPAD_ADDR + 2, 0x12CE);
+  EXPECT_EQ(Get(R_V1).flags & VALID_X, 0u);
+
+  // Once both halves are overwritten, nothing supplies the depth.
+  CPU::PGXP::CPU_SB(I(R_A0, R_V0, 0), SCRATCHPAD_ADDR, 0x34);
+  CPU::PGXP::CPU_LH(I(R_A0, R_V1, 0), SCRATCHPAD_ADDR, 0x0034);
+  EXPECT_EQ(Get(R_V1).flags & (VALID_X | VALID_Z), 0u);
+
+  CPU::PGXP::Shutdown();
+}
+
 //////////////////////////////////////////////////////////////////////////
 // Bitwise
 //////////////////////////////////////////////////////////////////////////

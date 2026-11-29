@@ -1001,7 +1001,16 @@ void CPU::PGXP::CPU_LHU(Instruction instr, u32 addr, u32 rtVal)
 void CPU::PGXP::CPU_SB(Instruction instr, u32 addr, u32 rtVal)
 {
   LOG_VALUES_STORE(instr.r.rt.GetValue(), rtVal, addr);
-  WriteMem(addr, INVALID_VALUE);
+  PGXPValue* const dest = GetPtr(addr);
+  if (!dest)
+    return;
+
+  // Only invalidate the half which was written, the other half can still hold a precise coordinate.
+  const u32 shift = (addr & 3) * 8;
+  dest->value = (dest->value & ~(0xFFu << shift)) | ((rtVal & 0xFFu) << shift);
+  dest->flags &= (addr & 2) ? ~(VALID_Y | VALID_HIGHZ) : ~(VALID_X | VALID_LOWZ);
+  if (!(dest->flags & (VALID_LOWZ | VALID_HIGHZ)))
+    dest->flags &= ~VALID_Z;
 }
 
 void CPU::PGXP::CPU_SH(Instruction instr, u32 addr, u32 rtVal)
