@@ -477,7 +477,7 @@ u32 SDLInputSource::ParseRGBForPlayerId(std::string_view str, u32 player_id, boo
   if (player_id >= MAX_LED_COLORS)
     return 0;
 
-  return StringUtil::FromChars<u32>(str, 16).value_or(s_sdl_default_led_colors[player_id][BoolToUInt32(active)]);
+  return StringUtil::FromCharsExact<u32>(str, 16).value_or(s_sdl_default_led_colors[player_id][BoolToUInt32(active)]);
 }
 
 static bool IsPS5Controller(SDL_Gamepad* gp)
@@ -838,7 +838,7 @@ std::optional<InputBindingKey> SDLInputSource::ParseKeyString(std::string_view d
     // must be a button
     if (binding.starts_with("Button"))
     {
-      if (auto value = StringUtil::FromChars<u32>(binding.substr(6)))
+      if (auto value = StringUtil::FromCharsExact<u32>(binding.substr(6)))
       {
         key.source_subtype = InputSubclass::ControllerButton;
         key.data = *value + static_cast<u32>(s_button_info.size());
