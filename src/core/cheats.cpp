@@ -559,7 +559,7 @@ std::string_view Cheats::CodeInfo::MapOptionValueToName(u32 value) const
 
 std::string_view Cheats::CodeInfo::MapOptionValueToName(const std::string_view value) const
 {
-  const std::optional<u32> value_uint = StringUtil::FromChars<u32>(value);
+  const std::optional<u32> value_uint = StringUtil::FromCharsExact<u32>(value);
   return MapOptionValueToName(value_uint.value_or(options.empty() ? 0 : options.front().second));
 }
 
@@ -1807,7 +1807,7 @@ bool Cheats::ParseSettingOverride(CodeMetadata* metadata, const std::string_view
   }
   else if (key == "OverrideCPUOverclock")
   {
-    const std::optional<u32> ocvalue = StringUtil::FromChars<u32>(value);
+    const std::optional<u32> ocvalue = StringUtil::FromCharsExact<u32>(value);
     if (!ocvalue.has_value() || ocvalue.value() == 0)
       WARNING_LOG("Invalid CPU overclock at line {}: {}", line_number, value);
     else

@@ -441,6 +441,41 @@ TEST(Cheats, ParseCodeInfoErrors)
   EXPECT_TRUE(error.IsValid());
 }
 
+TEST(Cheats, ParseOptionBases)
+{
+  Cheats::CodeInfoList codes;
+  Error error;
+  ASSERT_TRUE(Cheats::ImportCodesFromString(&codes,
+                                            "[Code]\nType = Gameshark\nActivation = EndFrame\n"
+                                            "Option = Padded:08\nOption = Padded2:010\nOption = Hex:0x10\n"
+                                            "Option = Binary:0b10\nOptionRange = 00:0100\n80010000 00??\n",
+                                            Cheats::FileFormat::DuckStation, true, &error))
+    << error.GetDescription();
+  ASSERT_EQ(codes.size(), 1u);
+
+  const Cheats::CodeInfo& code = codes.front();
+  ASSERT_EQ(code.options.size(), 4u);
+  EXPECT_EQ(code.options[0], Cheats::CodeOption("Padded", 8));
+  EXPECT_EQ(code.options[1], Cheats::CodeOption("Padded2", 10));
+  EXPECT_EQ(code.options[2], Cheats::CodeOption("Hex", 0x10));
+  EXPECT_EQ(code.options[3], Cheats::CodeOption("Binary", 2));
+  EXPECT_EQ(code.option_range_start, 0);
+  EXPECT_EQ(code.option_range_end, 100);
+}
+
+TEST(Cheats, OverrideCPUOverclockTrailingCharacters)
+{
+  Cheats::CodeInfoList codes;
+  Error error;
+  ASSERT_TRUE(Cheats::ImportCodesFromString(&codes,
+                                            "[Code]\nType = Gameshark\nActivation = EndFrame\n"
+                                            "OverrideCPUOverclock = 200%\n80010000 0001\n",
+                                            Cheats::FileFormat::DuckStation, true, &error))
+    << error.GetDescription();
+  ASSERT_EQ(codes.size(), 1u);
+  EXPECT_FALSE(codes.front().override_cpu_overclock.has_value());
+}
+
 TEST(Cheats, FindChtFilesWithHashInFileName)
 {
   static constexpr std::string_view serial = "TEST-12345";
