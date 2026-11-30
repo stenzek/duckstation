@@ -1,10 +1,10 @@
 // SPDX-FileCopyrightText: 2019-2026 Connor McLaughlin <stenzek@gmail.com>
 // SPDX-License-Identifier: CC-BY-NC-ND-4.0
 
+#include "temp_file.h"
+
 #include "common/error.h"
-#include "common/file_system.h"
 #include "common/json_writer.h"
-#include "common/path.h"
 #include "common/string_util.h"
 
 #include <gtest/gtest.h>
@@ -16,55 +16,13 @@
 #include <utility>
 #include <vector>
 
-namespace {
-
-class TempFile
-{
-public:
-  TempFile()
-  {
-    m_fp = FileSystem::OpenTemporaryManagedCFile(
-      Path::Combine(FileSystem::GetWorkingDirectory(), "duckstation_test_json_writer"), &m_path);
-
-    // temporary files aren't shareable on Windows, and GetContents() needs to open it again
-    if (m_fp)
-      Reopen("w+b");
-  }
-
-  ~TempFile()
-  {
-    m_fp.reset();
-    if (!m_path.empty())
-      FileSystem::DeleteFile(m_path.c_str());
-  }
-
-  std::FILE* GetFile() const { return m_fp.get(); }
-
-  void Reopen(const char* mode)
-  {
-    m_fp.reset();
-    m_fp = FileSystem::OpenManagedSharedCFile(m_path.c_str(), mode, FileSystem::FileShareMode::DenyNone);
-  }
-
-  // Uses a second handle, so only sees what has been flushed.
-  std::optional<std::string> GetContents() const
-  {
-    const auto fp = FileSystem::OpenManagedSharedCFile(m_path.c_str(), "rb", FileSystem::FileShareMode::DenyNone);
-    return fp ? FileSystem::ReadFileToString(fp.get()) : std::nullopt;
-  }
-
-private:
-  std::string m_path;
-  FileSystem::ManagedCFilePtr m_fp;
-};
-
-} // namespace
-
 // Returns everything written by the callback.
 template<typename F>
 static std::optional<std::string> GetOutput(const F& callback)
 {
-  TempFile file;
+  TempFile file("duckstation_test_json_writer");
+  EXPECT_TRUE(file.Open("wb"));
+
   JSONFileWriter writer(file.GetFile());
   callback(writer);
 
@@ -245,8 +203,8 @@ TEST(JSONFileWriter, BoolNullFormat)
 
 TEST(JSONFileWriter, FlushMakesRecordVisible)
 {
-  TempFile file;
-  ASSERT_NE(file.GetFile(), nullptr);
+  TempFile file("duckstation_test_json_writer");
+  ASSERT_TRUE(file.Open("wb"));
 
   JSONFileWriter writer(file.GetFile());
   writer.StartObject();
@@ -297,10 +255,8 @@ TEST(JSONFileWriter, DefaultConstructor)
 
 TEST(JSONFileWriter, StickyErrors)
 {
-  TempFile file;
-  ASSERT_NE(file.GetFile(), nullptr);
-  file.Reopen("rb");
-  ASSERT_NE(file.GetFile(), nullptr);
+  TempFile file("duckstation_test_json_writer");
+  ASSERT_TRUE(file.Open("rb"));
 
   JSONFileWriter writer(file.GetFile());
   EXPECT_TRUE(writer.IsOpen());
@@ -316,8 +272,8 @@ TEST(JSONFileWriter, StickyErrors)
 
 TEST(JSONFileWriter, Move)
 {
-  TempFile file;
-  ASSERT_NE(file.GetFile(), nullptr);
+  TempFile file("duckstation_test_json_writer");
+  ASSERT_TRUE(file.Open("wb"));
 
   // state has to move too, otherwise commas and newlines will be wrong
   JSONFileWriter first(file.GetFile());

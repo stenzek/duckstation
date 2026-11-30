@@ -21,4 +21,7 @@
     <ClCompile Include="packed_optional_tests.cpp" />
     <ClCompile Include="threading_tests.cpp" />
   </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="temp_file.h" />
+  </ItemGroup>
 </Project>

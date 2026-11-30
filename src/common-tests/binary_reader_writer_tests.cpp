@@ -1,10 +1,9 @@
 // SPDX-FileCopyrightText: 2019-2026 Connor McLaughlin <stenzek@gmail.com>
 // SPDX-License-Identifier: CC-BY-NC-ND-4.0
 
+#include "temp_file.h"
+
 #include "common/binary_reader_writer.h"
-#include "common/file_system.h"
-#include "common/path.h"
-#include "common/scoped_guard.h"
 #include "common/small_string.h"
 
 #include <array>
@@ -876,24 +875,15 @@ TEST(BinarySpanRoundTrip, MixedContent)
 
 TEST(BinaryFileWriter, WriteCString)
 {
-  std::string path;
-  auto fp = FileSystem::OpenTemporaryManagedCFile(
-    Path::Combine(FileSystem::GetWorkingDirectory(), "duckstation_test_binary_writer"), &path);
-  ASSERT_NE(fp, nullptr);
-  ScopedGuard cleanup([&fp, &path]() {
-    fp.reset();
-    FileSystem::DeleteFile(path.c_str());
-  });
+  TempFile file("duckstation_test_binary_writer");
+  ASSERT_TRUE(file.Open("wb"));
 
-  BinaryFileWriter writer(fp.get());
+  BinaryFileWriter writer(file.GetFile());
   EXPECT_TRUE(writer.WriteCString("Hello"));
   EXPECT_TRUE(writer.WriteCString(""));
   EXPECT_TRUE(writer.WriteCString("World!"));
   ASSERT_TRUE(writer.Flush());
-
-  // can't be opened for reading on Windows while it is still open for writing
-  fp.reset();
-  EXPECT_EQ(FileSystem::ReadFileToString(path.c_str()), "Hello\0\0World!\0"sv);
+  EXPECT_EQ(file.GetContents(), "Hello\0\0World!\0"sv);
 }
 
 TEST(BinaryFileWriter, WriteCStringWithoutFile)

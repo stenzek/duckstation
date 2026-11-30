@@ -3,6 +3,8 @@
 
 #include "util/cd_image.h"
 
+#include "common-tests/temp_file.h"
+
 #include "common/bcdutils.h"
 #include "common/error.h"
 #include "common/file_system.h"
@@ -13,51 +15,10 @@
 #include <gtest/gtest.h>
 
 #include <array>
-#include <cstdio>
 #include <cstring>
-#include <span>
 #include <string>
 
 namespace {
-
-// TODO: Extract this out, use FileSystem temporary file
-class TempFile
-{
-public:
-  TempFile(const char* name, const char* extension)
-    : m_path(::Path::Combine(FileSystem::GetWorkingDirectory(), fmt::format("{}_{}.{}", name, s_counter++, extension)))
-  {
-  }
-
-  ~TempFile()
-  {
-    if (!m_path.empty())
-      FileSystem::DeleteFile(m_path.c_str());
-  }
-
-  const std::string& GetPath() const { return m_path; }
-
-  bool Write(std::span<const u8> data)
-  {
-    std::FILE* fp = FileSystem::OpenCFile(m_path.c_str(), "wb");
-    if (!fp)
-      return false;
-
-    const bool result = (data.empty() || std::fwrite(data.data(), data.size(), 1, fp) == 1);
-    std::fclose(fp);
-    return result;
-  }
-
-  bool WriteString(std::string_view data)
-  {
-    return Write(std::span<const u8>(reinterpret_cast<const u8*>(data.data()), data.size()));
-  }
-
-private:
-  static inline u32 s_counter = 0;
-
-  std::string m_path;
-};
 
 std::array<u8, CDImage::RAW_SECTOR_SIZE> MakePatternSector()
 {
@@ -155,15 +116,17 @@ TEST(CDImage, ConvertMode2FormMixToRaw)
 TEST(CDImage, CueMode1_2048ReadsAsRaw)
 {
   TempFile bin("duckstation_cd_image_mode1", "bin");
+  ASSERT_TRUE(bin.IsValid());
   std::array<u8, CDImage::DATA_SECTOR_SIZE> payload = {};
   for (u32 i = 0; i < payload.size(); i++)
     payload[i] = static_cast<u8>(i);
-  ASSERT_TRUE(bin.Write(payload));
+  ASSERT_TRUE(FileSystem::WriteBinaryFile(bin.GetPath().c_str(), payload));
 
   TempFile cue("duckstation_cd_image_mode1", "cue");
+  ASSERT_TRUE(cue.IsValid());
   const std::string cue_data =
     fmt::format("FILE \"{}\" BINARY\nTRACK 01 MODE1/2048\nINDEX 01 00:00:00\n", Path::GetFileName(bin.GetPath()));
-  ASSERT_TRUE(cue.WriteString(cue_data));
+  ASSERT_TRUE(FileSystem::WriteStringToFile(cue.GetPath().c_str(), cue_data));
 
   Error error;
   std::unique_ptr<CDImage> image = CDImage::Open(cue.GetPath().c_str(), false, &error);
@@ -178,10 +141,11 @@ TEST(CDImage, CueMode1_2048ReadsAsRaw)
 TEST(CDImage, Iso2048DetectedAsMode1)
 {
   TempFile iso("duckstation_cd_image_mode1", "iso");
+  ASSERT_TRUE(iso.IsValid());
   std::array<u8, CDImage::DATA_SECTOR_SIZE> payload = {};
   for (u32 i = 0; i < payload.size(); i++)
     payload[i] = static_cast<u8>(i + 1);
-  ASSERT_TRUE(iso.Write(payload));
+  ASSERT_TRUE(FileSystem::WriteBinaryFile(iso.GetPath().c_str(), payload));
 
   Error error;
   std::unique_ptr<CDImage> image = CDImage::Open(iso.GetPath().c_str(), false, &error);
@@ -197,13 +161,14 @@ TEST(CDImage, Iso2048DetectedAsMode1)
 TEST(CDImage, IsoRawDetectedAsRaw)
 {
   TempFile iso("duckstation_cd_image_raw", "iso");
+  ASSERT_TRUE(iso.IsValid());
   std::array<u8, CDImage::RAW_SECTOR_SIZE> raw = MakePatternSector();
   std::memcpy(raw.data(), CDImage::SECTOR_SYNC_DATA.data(), CDImage::SECTOR_SYNC_DATA.size());
   raw[12] = 0x00;
   raw[13] = 0x00;
   raw[14] = 0x00;
   raw[15] = 0x02;
-  ASSERT_TRUE(iso.Write(raw));
+  ASSERT_TRUE(FileSystem::WriteBinaryFile(iso.GetPath().c_str(), raw));
 
   Error error;
   std::unique_ptr<CDImage> image = CDImage::Open(iso.GetPath().c_str(), false, &error);

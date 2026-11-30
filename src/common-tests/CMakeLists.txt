@@ -22,6 +22,7 @@ add_executable(common-tests
   small_string_tests.cpp
   string_pool_tests.cpp
   string_tests.cpp
+  temp_file.h
   threading_tests.cpp
 )
 

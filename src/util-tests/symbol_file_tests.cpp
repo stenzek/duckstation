@@ -4,10 +4,10 @@
 #include "util/elf_file.h"
 #include "util/symbol_file.h"
 
+#include "common-tests/temp_file.h"
+
 #include "common/error.h"
 #include "common/file_system.h"
-#include "common/path.h"
-#include "common/scoped_guard.h"
 
 #include <gtest/gtest.h>
 
@@ -296,21 +296,17 @@ TEST(SymbolFile, GNUMapAssignmentsDoNotHideOperatorNames)
 
 TEST(SymbolFile, LoadDetectsFileContents)
 {
-  std::string path;
-  auto fp =
-    FileSystem::OpenTemporaryManagedCFile(Path::Combine(FileSystem::GetWorkingDirectory(), "symbol-file-test"), &path);
-  ASSERT_TRUE(fp);
-  fp.reset();
-  const ScopedGuard cleanup([&path]() { FileSystem::DeleteFile(path.c_str()); });
+  TempFile file("symbol-file-test");
+  ASSERT_TRUE(file.IsValid());
   const auto data = CreateSymbolELF();
-  ASSERT_TRUE(FileSystem::WriteBinaryFile(path.c_str(), data.cspan()));
+  ASSERT_TRUE(FileSystem::WriteBinaryFile(file.GetPath().c_str(), data.cspan()));
   SymbolFile::SymbolList symbols;
   Error error;
-  ASSERT_TRUE(SymbolFile::Load(path.c_str(), &symbols, &error));
+  ASSERT_TRUE(SymbolFile::Load(file.GetPath().c_str(), &symbols, &error));
   EXPECT_EQ(symbols.size(), 6u);
-  ASSERT_TRUE(FileSystem::WriteStringToFile(path.c_str(), MAP));
+  ASSERT_TRUE(FileSystem::WriteStringToFile(file.GetPath().c_str(), MAP));
   symbols.clear();
-  ASSERT_TRUE(SymbolFile::Load(path.c_str(), &symbols, &error));
+  ASSERT_TRUE(SymbolFile::Load(file.GetPath().c_str(), &symbols, &error));
   ASSERT_EQ(symbols.size(), 6u);
   EXPECT_EQ(symbols[2].name, "operator new(unsigned int)");
 }

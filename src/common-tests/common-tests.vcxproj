@@ -23,6 +23,9 @@
     <ClCompile Include="gsvector_yuvtorgb_test.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="temp_file.h" />
+  </ItemGroup>
+  <ItemGroup>
     <ProjectReference Include="..\..\dep\googletest\googletest.vcxproj">
       <Project>{49953e1b-2ef7-46a4-b88b-1bf9e099093b}</Project>
     </ProjectReference>
