@@ -110,13 +110,6 @@ public:
   /// Creates a key for a generic controller motor event.
   static InputBindingKey MakeGenericControllerMotorKey(InputSourceType clazz, u32 controller_index, s32 motor_index);
 
-  /// Parses a generic controller key string.
-  static std::optional<InputBindingKey> ParseGenericControllerKey(InputSourceType clazz, std::string_view source,
-                                                                  std::string_view sub_binding);
-
-  /// Converts a generic controller key to a string.
-  static std::string ConvertGenericControllerKeyToString(InputBindingKey key);
-
 #ifdef _WIN32
   static std::unique_ptr<InputSource> CreateDInputSource();
   static std::unique_ptr<InputSource> CreateXInputSource();
