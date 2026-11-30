@@ -318,8 +318,6 @@ struct GPUBackendDrawPolygonCommand : public GPUBackendDrawCommand
 
 struct GPUBackendDrawPrecisePolygonCommand : public GPUBackendDrawCommand
 {
-  GPUBackendDrawCommand params;
-
   struct Vertex
   {
     float x, y, w;
