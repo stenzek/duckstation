@@ -4,13 +4,14 @@
 from __future__ import annotations
 
 import argparse
+import os
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
 
 CATALOG_DIR = "src/duckstation-qt/translations"
-VALIDATOR = Path(__file__).with_name("validate_ts.py")
+VALIDATOR = Path(__file__).resolve().with_name("validate_ts.py")
 
 
 def git(root: Path, *arguments: str) -> bytes:
@@ -45,15 +46,17 @@ def lint(root: Path, base: str | None = None, all_catalogs: bool = False, head: 
     failed = False
     with tempfile.TemporaryDirectory(prefix="duckstation-translation-lint-") as directory:
         for index, relative in enumerate(paths):
-            arguments = [sys.executable, "-B", str(VALIDATOR), str(root / relative), "--check-finished",
+            arguments = [sys.executable, "-B", str(VALIDATOR), relative, "--check-finished",
                          "--strict-required-tags", "--strict-placeholders", "--strict-accelerators",
                          "--reject-obsolete", "--reject-locations"]
+            if os.environ.get("GITHUB_ACTIONS") == "true":
+                arguments.append("--github-annotations")
             if base and git(root, "ls-tree", "--name-only", base, "--", relative).strip():
                 baseline = Path(directory) / f"{index}.ts"
                 baseline.write_bytes(git(root, "show", f"{base}:{relative}"))
                 arguments.extend(["--baseline", str(baseline)])
             print(f"Validating {relative}", flush=True)
-            result = subprocess.run(arguments, check=False)
+            result = subprocess.run(arguments, cwd=root, check=False)
             failed |= result.returncode != 0
     return int(failed)
 
