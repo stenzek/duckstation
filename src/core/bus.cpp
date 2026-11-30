@@ -552,7 +552,10 @@ void* Bus::GetFastmemBase(bool isc)
 {
 #ifdef ENABLE_MMAP_FASTMEM
   if (g_settings.cpu_fastmem_mode == CPUFastmemMode::MMap)
-    return isc ? nullptr : s_locals.fastmem_arena.BasePointer();
+  {
+    // Kernel half of the address space is never accessible, so with the cache isolated everything faults.
+    return isc ? reinterpret_cast<void*>(UINT64_C(0xFFFF800000000000)) : s_locals.fastmem_arena.BasePointer();
+  }
 #endif
   if (g_settings.cpu_fastmem_mode == CPUFastmemMode::LUT)
     return reinterpret_cast<u8*>(s_locals.fastmem_lut + (isc ? FASTMEM_LUT_SIZE : 0));

@@ -2022,7 +2022,7 @@ PageFaultHandler::HandlerResult CPU::CodeCache::HandleFastmemException(void* exc
   PhysicalMemoryAddress guest_address;
 
 #ifdef ENABLE_MMAP_FASTMEM
-  if (g_settings.cpu_fastmem_mode == CPUFastmemMode::MMap)
+  if (g_settings.cpu_fastmem_mode == CPUFastmemMode::MMap && !g_state.cop0_regs.sr.Isc)
   {
     if (!g_state.fastmem_base || static_cast<u8*>(fault_address) < static_cast<u8*>(g_state.fastmem_base) ||
         (static_cast<u8*>(fault_address) - static_cast<u8*>(g_state.fastmem_base)) >=
@@ -2037,7 +2037,7 @@ PageFaultHandler::HandlerResult CPU::CodeCache::HandleFastmemException(void* exc
     // if we're writing to ram, let it go through a few times, and use manual block protection to sort it out
     // TODO: path for manual protection to return back to read-only pages
     // Mirrors are not mapped in the fastmem arena, so faults there need to be backpatched instead.
-    if (!g_state.cop0_regs.sr.Isc && GetSegmentForAddress(guest_address) != CPU::Segment::KSEG2 &&
+    if (GetSegmentForAddress(guest_address) != CPU::Segment::KSEG2 &&
         VirtualAddressToPhysical(guest_address) < Bus::GetUnmirroredRAMSize())
     {
       DebugAssert(is_write);
@@ -2049,7 +2049,8 @@ PageFaultHandler::HandlerResult CPU::CodeCache::HandleFastmemException(void* exc
   else
 #endif
   {
-    // LUT fastmem - we can't compute the address.
+    // LUT fastmem - we can't compute the address. With the cache isolated, don't rely on the OS reporting the correct
+    // fault address for the kernel half.
     guest_address = std::numeric_limits<PhysicalMemoryAddress>::max();
   }
 
