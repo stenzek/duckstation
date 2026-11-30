@@ -70,6 +70,10 @@ def values_for(message: CatalogMessage) -> list[str]:
 def diagnostic_label(catalog: Path, message: CatalogMessage) -> str:
     line = message.catalog_line or 1
     label = f"{catalog}:{line}: {message.identity.context}/{message.identifier}"
+    # Qt Linguist can't search by ID, so include the start of the source text. Leave it unescaped to keep it searchable.
+    first_line, _, remainder = message.identity.source.strip().partition("\n")
+    truncated = len(first_line) > 80 or remainder
+    label += f' "{first_line[:80].rstrip()}"{"..." if truncated else ""}'
     source_locations = []
     for location in message.locations:
         filename = location.get("filename", "")

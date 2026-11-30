@@ -664,7 +664,7 @@ class TranslationToolTests(unittest.TestCase):
             catalog, session, manifest = self.start_session(Path(directory), fixture, "--include-empty-active")
             self.assertEqual(1, manifest["target_count"])
             result = self.run_validator(catalog, "--require-complete", expect=1)
-            self.assertIn("plural form 2 is empty", result.stdout)
+            self.assertIn(' "%n file(s)": plural form 2 is empty', result.stdout)
             self.run_validator(catalog, "--check-finished", expect=1)
 
     def test_format_details_nesting_and_protected_attributes_are_checked(self) -> None:
