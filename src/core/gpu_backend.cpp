@@ -171,7 +171,7 @@ GPUBackendUpdateDisplayCommand* GPUBackend::NewUpdateDisplayCommand()
 GPUBackendSubmitFrameCommand* GPUBackend::NewSubmitFrameCommand()
 {
   return static_cast<GPUBackendSubmitFrameCommand*>(
-    VideoThread::AllocateCommand(VideoThreadCommandType::SubmitFrame, sizeof(GPUBackendUpdateDisplayCommand)));
+    VideoThread::AllocateCommand(VideoThreadCommandType::SubmitFrame, sizeof(GPUBackendSubmitFrameCommand)));
 }
 
 VideoThreadCommand* GPUBackend::NewClearCacheCommand()
