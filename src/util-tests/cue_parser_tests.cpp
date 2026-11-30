@@ -284,6 +284,22 @@ TEST(CueParser, InvalidIndexNumber)
   ASSERT_FALSE(cue_file.Parse(cue, &error));
 }
 
+// Test trailing characters after numbers
+TEST(CueParser, TrailingCharactersAfterNumbers)
+{
+  const std::string invalid_track = "FILE \"game.bin\" BINARY\n"
+                                    "TRACK 01x AUDIO\n"
+                                    "INDEX 01 00:00:00\n";
+  const std::string invalid_index = "FILE \"game.bin\" BINARY\n"
+                                    "TRACK 01 AUDIO\n"
+                                    "INDEX 01x 00:00:00\n";
+
+  CueParser::File cue_file;
+  Error error;
+  ASSERT_FALSE(cue_file.Parse(invalid_track, &error));
+  ASSERT_FALSE(cue_file.Parse(invalid_index, &error));
+}
+
 // Test invalid MSF format
 TEST(CueParser, InvalidMSFFormat)
 {

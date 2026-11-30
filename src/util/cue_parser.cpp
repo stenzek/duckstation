@@ -304,7 +304,7 @@ bool CueParser::File::HandleTrackCommand(const char* line, u32 line_number, Erro
     return false;
   }
 
-  std::optional<s32> track_number = StringUtil::FromChars<s32>(track_number_str);
+  std::optional<s32> track_number = StringUtil::FromCharsExact<s32>(track_number_str);
   std::string_view mode_str;
   if (track_number.has_value())
   {
@@ -427,7 +427,7 @@ bool CueParser::File::HandleIndexCommand(const char* line, u32 line_number, Erro
     return false;
   }
 
-  const std::optional<s32> index_number = StringUtil::FromChars<s32>(index_number_str);
+  const std::optional<s32> index_number = StringUtil::FromCharsExact<s32>(index_number_str);
   if (index_number.value_or(-1) < MIN_INDEX_NUMBER || index_number.value_or(-1) > MAX_INDEX_NUMBER)
   {
     SetError(line_number, error, "Invalid index number {}", index_number.value_or(-1));
