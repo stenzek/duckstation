@@ -3411,7 +3411,13 @@ bool QtHost::ParseCommandLineParametersAndInitializeConfig(QApplication& app,
       }
       else if (CHECK_ARG_PARAM("-state"))
       {
-        state_index = args[++i].toInt();
+        state_index = StringUtil::FromCharsExact<s32>(args[++i].toStdString());
+        if (!state_index.has_value())
+        {
+          QMessageBox::critical(nullptr, u"DuckStation"_s, u"Invalid state index: %1"_s.arg(args[i]));
+          return false;
+        }
+
         INFO_LOG("Command Line: Loading state index: {}", state_index.value());
         continue;
       }
