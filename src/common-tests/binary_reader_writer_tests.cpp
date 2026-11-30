@@ -2,6 +2,9 @@
 // SPDX-License-Identifier: CC-BY-NC-ND-4.0
 
 #include "common/binary_reader_writer.h"
+#include "common/file_system.h"
+#include "common/path.h"
+#include "common/scoped_guard.h"
 #include "common/small_string.h"
 
 #include <array>
@@ -865,4 +868,38 @@ TEST(BinarySpanRoundTrip, MixedContent)
   EXPECT_EQ(reader.ReadSizePrefixedString(), "Payload"sv);
   EXPECT_FLOAT_EQ(reader.ReadFloat(), 2.5f);
   EXPECT_FALSE(reader.ReadBool());
+}
+
+//////////////////////////////////////////////////////////////////////////
+// BinaryFileWriter Tests
+//////////////////////////////////////////////////////////////////////////
+
+TEST(BinaryFileWriter, WriteCString)
+{
+  std::string path;
+  auto fp = FileSystem::OpenTemporaryManagedCFile(
+    Path::Combine(FileSystem::GetWorkingDirectory(), "duckstation_test_binary_writer"), &path);
+  ASSERT_NE(fp, nullptr);
+  ScopedGuard cleanup([&fp, &path]() {
+    fp.reset();
+    FileSystem::DeleteFile(path.c_str());
+  });
+
+  BinaryFileWriter writer(fp.get());
+  EXPECT_TRUE(writer.WriteCString("Hello"));
+  EXPECT_TRUE(writer.WriteCString(""));
+  EXPECT_TRUE(writer.WriteCString("World!"));
+  ASSERT_TRUE(writer.Flush());
+
+  // can't be opened for reading on Windows while it is still open for writing
+  fp.reset();
+  EXPECT_EQ(FileSystem::ReadFileToString(path.c_str()), "Hello\0\0World!\0"sv);
+}
+
+TEST(BinaryFileWriter, WriteCStringWithoutFile)
+{
+  BinaryFileWriter writer;
+  EXPECT_FALSE(writer.WriteCString("Hello"));
+  EXPECT_FALSE(writer.WriteCString(""));
+  EXPECT_TRUE(writer.HasError());
 }

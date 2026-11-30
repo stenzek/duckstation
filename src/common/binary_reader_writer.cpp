@@ -393,11 +393,9 @@ BinaryFileWriter& BinaryFileWriter::operator=(BinaryFileWriter&& move)
 
 bool BinaryFileWriter::WriteCString(std::string_view val)
 {
-  if (!val.empty() && (!m_good && std::fwrite(val.data(), val.length(), 1, m_fp) != 1)) [[unlikely]]
-    return false;
-
   const u8 terminator = 0;
-  return (m_good = (m_good && std::fwrite(&terminator, 1, 1, m_fp) == 1));
+  return (m_good = (m_good && (val.empty() || std::fwrite(val.data(), val.length(), 1, m_fp) == 1) &&
+                    std::fwrite(&terminator, 1, 1, m_fp) == 1));
 }
 
 bool BinaryFileWriter::WriteSizePrefixedString(std::string_view val)
