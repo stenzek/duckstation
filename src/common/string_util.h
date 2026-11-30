@@ -87,6 +87,25 @@ template<typename T>
   requires std::is_floating_point_v<T>
 std::optional<T> FromChars(const std::string_view str, std::string_view* const endptr);
 
+/// Same as FromChars(), but fails if there are any characters remaining after the value.
+template<typename T>
+  requires std::is_integral_v<T>
+inline std::optional<T> FromCharsExact(const std::string_view str, const int base = 10)
+{
+  std::string_view end;
+  const std::optional<T> value = FromChars<T>(str, base, &end);
+  return end.empty() ? value : std::nullopt;
+}
+
+template<typename T>
+  requires std::is_floating_point_v<T>
+inline std::optional<T> FromCharsExact(const std::string_view str)
+{
+  std::string_view end;
+  const std::optional<T> value = FromChars<T>(str, &end);
+  return end.empty() ? value : std::nullopt;
+}
+
 /// Wrapper around std::to_chars
 template<typename T>
   requires std::is_integral_v<T>

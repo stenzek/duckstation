@@ -343,6 +343,23 @@ TEST(StringUtil, FromCharsWithOptionalBase)
   ASSERT_FALSE(StringUtil::FromCharsWithOptionalBase<u32>("", 16).has_value());
 }
 
+TEST(StringUtil, FromCharsExact)
+{
+  ASSERT_EQ(StringUtil::FromCharsExact<u32>("123"), 123u);
+  ASSERT_EQ(StringUtil::FromCharsExact<s32>("-123"), -123);
+  ASSERT_EQ(StringUtil::FromCharsExact<u32>("1F", 16), 0x1Fu);
+  ASSERT_FALSE(StringUtil::FromCharsExact<u32>("").has_value());
+  ASSERT_FALSE(StringUtil::FromCharsExact<u32>("junk").has_value());
+  ASSERT_FALSE(StringUtil::FromCharsExact<u32>("1junk").has_value());
+  ASSERT_FALSE(StringUtil::FromCharsExact<u32>("1 ").has_value());
+  ASSERT_FALSE(StringUtil::FromCharsExact<u32>("0x1F", 16).has_value());
+  ASSERT_FALSE(StringUtil::FromCharsExact<u8>("256").has_value());
+
+  ASSERT_EQ(StringUtil::FromCharsExact<float>("0.5"), 0.5f);
+  ASSERT_FALSE(StringUtil::FromCharsExact<float>("").has_value());
+  ASSERT_FALSE(StringUtil::FromCharsExact<float>("0.5x").has_value());
+}
+
 TEST(StringUtil, FromCharsFloatingPoint)
 {
   auto result = StringUtil::FromChars<float>("123.45");
