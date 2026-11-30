@@ -28,6 +28,7 @@
 #include "fmt/format.h"
 
 #include <cstdio>
+#include <utility>
 
 LOG_CHANNEL(CPU);
 
