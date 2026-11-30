@@ -450,10 +450,12 @@ void MemoryWatchList::SetEntryValue(Entry* entry, u32 value)
   {
     case MemoryAccessSize::Byte:
       CPU::SafeWriteMemoryByte(entry->address, Truncate8(value));
+      value = entry->is_signed ? SignExtend32(Truncate8(value)) : ZeroExtend32(Truncate8(value));
       break;
 
     case MemoryAccessSize::HalfWord:
       CPU::SafeWriteMemoryHalfWord(entry->address, Truncate16(value));
+      value = entry->is_signed ? SignExtend32(Truncate16(value)) : ZeroExtend32(Truncate16(value));
       break;
 
     case MemoryAccessSize::Word:
