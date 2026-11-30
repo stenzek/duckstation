@@ -1725,7 +1725,7 @@ PostProcessing::SlangShader::FindTextureByName(std::string_view name, Error* err
   // Previous pass N output.
   if (name.starts_with("OriginalHistory"))
   {
-    const std::optional<u32> index = StringUtil::FromChars<u32>(name.substr(15));
+    const std::optional<u32> index = StringUtil::FromCharsExact<u32>(name.substr(15));
     if (index.value_or(MAX_ORIGINAL_HISTORY_SIZE + 1) > MAX_ORIGINAL_HISTORY_SIZE)
     {
       Error::SetStringFmt(error, "Invalid OriginalHistory suffix '{}'", name);
@@ -1745,7 +1745,7 @@ PostProcessing::SlangShader::FindTextureByName(std::string_view name, Error* err
   // Previous pass N output.
   if (name.starts_with("PassOutput"))
   {
-    const std::optional<u32> index = StringUtil::FromChars<u32>(name.substr(10));
+    const std::optional<u32> index = StringUtil::FromCharsExact<u32>(name.substr(10));
     if (index.value_or(static_cast<u32>(m_passes.size())) >= m_passes.size())
     {
       Error::SetStringFmt(error, "Invalid PassOutput texture name '{}'", name);
@@ -1758,7 +1758,7 @@ PostProcessing::SlangShader::FindTextureByName(std::string_view name, Error* err
   // Previous pass N previous output.
   if (name.starts_with("PassFeedback"))
   {
-    const std::optional<u32> index = StringUtil::FromChars<u32>(name.substr(12));
+    const std::optional<u32> index = StringUtil::FromCharsExact<u32>(name.substr(12));
     if (index.value_or(static_cast<u32>(m_passes.size())) >= m_passes.size())
     {
       Error::SetStringFmt(error, "Invalid PassFeedback texture name '{}'", name);
@@ -1771,7 +1771,7 @@ PostProcessing::SlangShader::FindTextureByName(std::string_view name, Error* err
   // User texture by name.
   if (name.starts_with("User"))
   {
-    const std::optional<u32> index = StringUtil::FromChars<u32>(name.substr(4));
+    const std::optional<u32> index = StringUtil::FromCharsExact<u32>(name.substr(4));
     if (index.value_or(static_cast<u32>(m_textures.size())) >= m_textures.size() ||
         m_textures[index.value()].path.empty())
     {
