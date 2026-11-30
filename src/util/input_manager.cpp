@@ -853,7 +853,7 @@ std::optional<InputBindingKey> InputManager::ParseHostKeyboardKey(std::string_vi
 std::optional<InputBindingKey> InputManager::ParsePointerKey(std::string_view source, std::string_view sub_binding)
 {
   // Threading: No shared state access.
-  const std::optional<s32> pointer_index = StringUtil::FromChars<s32>(source.substr(8));
+  const std::optional<s32> pointer_index = StringUtil::FromCharsExact<s32>(source.substr(8));
   if (!pointer_index.has_value() || pointer_index.value() < 0)
     return std::nullopt;
 
@@ -863,7 +863,7 @@ std::optional<InputBindingKey> InputManager::ParsePointerKey(std::string_view so
 
   if (sub_binding.starts_with("Button"))
   {
-    const std::optional<s32> button_number = StringUtil::FromChars<s32>(sub_binding.substr(6));
+    const std::optional<s32> button_number = StringUtil::FromCharsExact<s32>(sub_binding.substr(6));
     if (!button_number.has_value() || button_number.value() < 0)
       return std::nullopt;
 
@@ -910,7 +910,7 @@ std::optional<u32> InputManager::GetIndexFromPointerBinding(std::string_view sou
   if (!source.starts_with("Pointer-"))
     return std::nullopt;
 
-  const std::optional<s32> pointer_index = StringUtil::FromChars<s32>(source.substr(8));
+  const std::optional<s32> pointer_index = StringUtil::FromCharsExact<s32>(source.substr(8));
   if (!pointer_index.has_value() || pointer_index.value() < 0)
     return std::nullopt;
 
