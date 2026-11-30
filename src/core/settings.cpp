@@ -2107,8 +2107,9 @@ std::optional<DisplayAspectRatio> Settings::ParseDisplayAspectRatio(std::string_
     const std::string_view::size_type pos = str.find(':');
     if (pos != std::string_view::npos)
     {
-      const std::optional<s16> num = StringUtil::FromChars<s16>(str.substr(0, pos));
-      const std::optional<s16> denom = StringUtil::FromChars<s16>(str.substr(pos + 1));
+      const std::optional<s16> num = StringUtil::FromCharsExact<s16>(StringUtil::StripWhitespace(str.substr(0, pos)));
+      const std::optional<s16> denom =
+        StringUtil::FromCharsExact<s16>(StringUtil::StripWhitespace(str.substr(pos + 1)));
       if (num.has_value() && denom.has_value() && num.value() > 0 && denom.value() > 0)
         ret.emplace(num.value(), denom.value());
     }

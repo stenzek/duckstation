@@ -145,3 +145,13 @@ TEST(Settings, CopyOptionalGroups)
   EXPECT_FALSE(dst.ContainsValue("PostProcessing/Stage1", "Strength"));
   EXPECT_FALSE(dst.ContainsValue("PostProcessing/Stage2", "ShaderName"));
 }
+
+TEST(Settings, ParseDisplayAspectRatio)
+{
+  EXPECT_EQ(Settings::ParseDisplayAspectRatio("16:9"), (DisplayAspectRatio{16, 9}));
+  EXPECT_EQ(Settings::ParseDisplayAspectRatio("16 : 9"), (DisplayAspectRatio{16, 9}));
+  EXPECT_FALSE(Settings::ParseDisplayAspectRatio("16:9junk").has_value());
+  EXPECT_FALSE(Settings::ParseDisplayAspectRatio("16junk:9").has_value());
+  EXPECT_FALSE(Settings::ParseDisplayAspectRatio("16:").has_value());
+  EXPECT_FALSE(Settings::ParseDisplayAspectRatio("0:9").has_value());
+}
