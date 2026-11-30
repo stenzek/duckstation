@@ -306,7 +306,7 @@ std::optional<InputBindingKey> XInputSource::ParseKeyString(std::string_view dev
   if (!device.starts_with("XInput-") || binding.empty())
     return std::nullopt;
 
-  const std::optional<s32> player_id = StringUtil::FromChars<s32>(device.substr(7));
+  const std::optional<s32> player_id = StringUtil::FromCharsExact<s32>(device.substr(7));
   if (!player_id.has_value() || player_id.value() < 0)
     return std::nullopt;
 
@@ -504,7 +504,7 @@ bool XInputSource::GetGenericBindingMapping(std::string_view device, GenericInpu
   if (!device.starts_with("XInput-"))
     return false;
 
-  const std::optional<s32> player_id = StringUtil::FromChars<s32>(device.substr(7));
+  const std::optional<s32> player_id = StringUtil::FromCharsExact<s32>(device.substr(7));
   if (!player_id.has_value() || player_id.value() < 0)
     return false;
 

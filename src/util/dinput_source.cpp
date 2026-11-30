@@ -367,7 +367,7 @@ std::optional<InputBindingKey> DInputSource::ParseKeyString(std::string_view dev
   if (!device.starts_with("DInput-") || binding.empty())
     return std::nullopt;
 
-  const std::optional<s32> player_id = StringUtil::FromChars<s32>(device.substr(7));
+  const std::optional<s32> player_id = StringUtil::FromCharsExact<s32>(device.substr(7));
   if (!player_id.has_value() || player_id.value() < 0)
     return std::nullopt;
 
@@ -423,7 +423,7 @@ std::optional<InputBindingKey> DInputSource::ParseKeyString(std::string_view dev
   }
   else if (binding.starts_with("Button"))
   {
-    const std::optional<u32> button_index = StringUtil::FromChars<u32>(binding.substr(6));
+    const std::optional<u32> button_index = StringUtil::FromCharsExact<u32>(binding.substr(6));
     if (!button_index.has_value())
       return std::nullopt;
 
