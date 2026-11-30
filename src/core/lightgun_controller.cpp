@@ -135,7 +135,7 @@ void LightgunController::LoadSettings(const SettingsInterface& si, const char* s
   if (std::string cursor_color_str = si.GetStringValue(section, "CrosshairColor", ""); !cursor_color_str.empty())
   {
     // Strip the leading hash, if it's a CSS style colour.
-    const std::optional<u32> cursor_color_opt(StringUtil::FromChars<u32>(
+    const std::optional<u32> cursor_color_opt(StringUtil::FromCharsExact<u32>(
       cursor_color_str[0] == '#' ? std::string_view(cursor_color_str).substr(1) : std::string_view(cursor_color_str),
       16));
     if (cursor_color_opt.has_value())
