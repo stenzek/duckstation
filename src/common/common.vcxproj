@@ -24,6 +24,7 @@
     <ClInclude Include="hash_combine.h" />
     <ClInclude Include="heap_array.h" />
     <ClInclude Include="intrin.h" />
+    <ClInclude Include="json_writer.h" />
     <ClInclude Include="layered_settings_interface.h" />
     <ClInclude Include="locked_ptr.h" />
     <ClInclude Include="optional_with_status.h" />
@@ -68,6 +69,7 @@
     <ClCompile Include="fastjmp.cpp" />
     <ClCompile Include="file_system.cpp" />
     <ClCompile Include="gsvector.cpp" />
+    <ClCompile Include="json_writer.cpp" />
     <ClCompile Include="layered_settings_interface.cpp" />
     <ClCompile Include="log.cpp" />
     <ClCompile Include="memmap.cpp" />
