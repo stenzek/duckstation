@@ -24,7 +24,7 @@ namespace System {
 struct MemorySaveState;
 }
 
-enum class VideoThreadCommandType : u8
+enum class VideoThreadCommandType : u32
 {
   Wraparound,
   AsyncCall,
@@ -58,8 +58,10 @@ enum class VideoThreadCommandType : u8
 
 struct VideoThreadCommand
 {
-  u32 size;
-  VideoThreadCommandType type;
+  static constexpr u32 SIZE_BITS = 26;
+
+  u32 size : SIZE_BITS;
+  VideoThreadCommandType type : (32 - SIZE_BITS); // Must have the same underlying type as size to be packed on MSVC.
 
   static constexpr u32 AlignCommandSize(u32 size)
   {
@@ -68,6 +70,7 @@ struct VideoThreadCommand
     return Common::AlignUpPow2(size, COMMAND_QUEUE_ALLOCATION_ALIGNMENT);
   }
 };
+static_assert(sizeof(VideoThreadCommand) == sizeof(u32));
 
 struct VideoThreadReconfigureCommand : public VideoThreadCommand
 {

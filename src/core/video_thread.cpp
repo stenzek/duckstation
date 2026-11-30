@@ -49,6 +49,7 @@ enum : u32
   COMMAND_QUEUE_RESERVED_SPACE = VideoThreadCommand::AlignCommandSize(1),
   THRESHOLD_TO_WAKE_GPU = 65536,
 };
+static_assert(COMMAND_QUEUE_SIZE < (1u << VideoThreadCommand::SIZE_BITS));
 
 static constexpr s32 THREAD_WAKE_COUNT_CPU_THREAD_IS_WAITING = 0x40000000; // CPU thread needs waking
 static constexpr s32 THREAD_WAKE_COUNT_SLEEPING = -1;

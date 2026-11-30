@@ -21,7 +21,7 @@ enum class RenderAPI : u8;
 enum class GPUVSyncMode : u8;
 
 enum class GPURenderer : u8;
-enum class VideoThreadCommandType : u8;
+enum class VideoThreadCommandType : u32;
 
 class GPUBackend;
 struct VideoThreadCommand;
