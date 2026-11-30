@@ -382,16 +382,14 @@ TO_FROM_CHARS_FLOATING_POINT_TYPES(X);
 template<>
 std::optional<bool> StringUtil::FromChars(const std::string_view str, int base)
 {
-  if (Strncasecmp("true", str.data(), str.length()) == 0 || Strncasecmp("yes", str.data(), str.length()) == 0 ||
-      Strncasecmp("on", str.data(), str.length()) == 0 || Strncasecmp("1", str.data(), str.length()) == 0 ||
-      Strncasecmp("enabled", str.data(), str.length()) == 0)
+  if (EqualNoCase(str, "true") || EqualNoCase(str, "yes") || EqualNoCase(str, "on") || EqualNoCase(str, "1") ||
+      EqualNoCase(str, "enabled"))
   {
     return true;
   }
 
-  if (Strncasecmp("false", str.data(), str.length()) == 0 || Strncasecmp("no", str.data(), str.length()) == 0 ||
-      Strncasecmp("off", str.data(), str.length()) == 0 || Strncasecmp("0", str.data(), str.length()) == 0 ||
-      Strncasecmp("disabled", str.data(), str.length()) == 0)
+  if (EqualNoCase(str, "false") || EqualNoCase(str, "no") || EqualNoCase(str, "off") || EqualNoCase(str, "0") ||
+      EqualNoCase(str, "disabled"))
   {
     return false;
   }

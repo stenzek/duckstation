@@ -407,6 +407,17 @@ TEST(StringUtil, FromCharsBool)
   // Test invalid
   ASSERT_FALSE(StringUtil::FromChars<bool>("maybe", 10).has_value());
   ASSERT_FALSE(StringUtil::FromChars<bool>("2", 10).has_value());
+
+  // Partial words and empty strings are not accepted
+  for (const std::string_view str : {"", "t", "tru", "y", "o", "e", "enable", "f", "fals", "n", "of", "d", "disable"})
+    ASSERT_FALSE(StringUtil::FromChars<bool>(str, 10).has_value()) << str;
+
+  // Neither are trailing characters
+  for (const std::string_view str : {"truex", "true ", "10", "offx", "00"})
+    ASSERT_FALSE(StringUtil::FromChars<bool>(str, 10).has_value()) << str;
+
+  // Should not read past the end of the string
+  ASSERT_TRUE(StringUtil::FromChars<bool>(std::string_view("onx", 2), 10).value_or(false));
 }
 
 TEST(StringUtil, ToCharsIntegral)
