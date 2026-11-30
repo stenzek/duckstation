@@ -402,7 +402,7 @@ std::vector<std::string> Cheats::FindChtFilesOnDisk(const std::string_view seria
       if (const std::string_view filename = Path::GetFileTitle(fd.FileName); filename.length() >= serial.length() + 17)
       {
         const std::string_view filename_hash = filename.substr(serial.length() + 1, 16);
-        const std::optional filename_parsed_hash = StringUtil::FromChars<GameHash>(filename_hash, 16);
+        const std::optional filename_parsed_hash = StringUtil::FromCharsExact<GameHash>(filename_hash, 16);
         if (filename_parsed_hash.has_value() && filename_parsed_hash.value() != hash.value())
           continue;
       }
