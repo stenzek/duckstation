@@ -1708,7 +1708,7 @@ biscuit::GPR CPU::RISCV64Recompiler::GenerateLoad(const biscuit::GPR& addr_reg, 
     {
       DebugAssert(addr_reg.Index() != RARG3.Index());
       rvAsm->SRLI64(RARG3, RSCRATCH, Bus::FASTMEM_LUT_PAGE_SHIFT);
-      rvAsm->SLLI64(RARG3, RARG3, 8);
+      rvAsm->SLLI64(RARG3, RARG3, 3);
       rvAsm->ADD(RARG3, RARG3, RMEMBASE);
       rvAsm->LD(RARG3, 0, RARG3);
       rvAsm->ADD(RSCRATCH, RSCRATCH, RARG3);
@@ -1834,7 +1834,7 @@ void CPU::RISCV64Recompiler::GenerateStore(const biscuit::GPR& addr_reg, const b
     {
       DebugAssert(addr_reg.Index() != RARG3.Index());
       rvAsm->SRLI64(RARG3, RSCRATCH, Bus::FASTMEM_LUT_PAGE_SHIFT);
-      rvAsm->SLLI64(RARG3, RARG3, 8);
+      rvAsm->SLLI64(RARG3, RARG3, 3);
       rvAsm->ADD(RARG3, RARG3, RMEMBASE);
       rvAsm->LD(RARG3, 0, RARG3);
       rvAsm->ADD(RSCRATCH, RSCRATCH, RARG3);
