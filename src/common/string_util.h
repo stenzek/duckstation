@@ -72,8 +72,8 @@ template<typename T>
   requires std::is_integral_v<T>
 std::optional<T> FromChars(const std::string_view str, const int base, std::string_view* const endptr);
 
-/// Parses an integer with an optional 0x prefix. If default_base is negative, 0b (binary) and 0 (octal) prefixes are
-/// also accepted, and values without a prefix are decimal. Otherwise, values without a 0x prefix are in default_base.
+/// Parses an integer with an optional 0x prefix. If default_base is negative, the 0b (binary) prefix is also accepted,
+/// and values without a prefix are decimal. Otherwise, values without a 0x prefix are in default_base.
 template<typename T>
   requires std::is_integral_v<T>
 std::optional<T> FromCharsWithOptionalBase(const std::string_view str, const int default_base = -1,

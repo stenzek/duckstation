@@ -310,10 +310,10 @@ TEST(StringUtil, FromCharsWithOptionalBase)
   ASSERT_TRUE(bin.has_value());
   ASSERT_EQ(*bin, 10);
 
-  // Test octal prefix
-  auto oct = StringUtil::FromCharsWithOptionalBase<int>("0123");
-  ASSERT_TRUE(oct.has_value());
-  ASSERT_EQ(*oct, 83); // 123 in octal = 83 in decimal
+  // Leading zeros are not an octal prefix
+  ASSERT_EQ(StringUtil::FromCharsWithOptionalBase<int>("0123"), 123);
+  ASSERT_EQ(StringUtil::FromCharsWithOptionalBase<int>("08"), 8);
+  ASSERT_EQ(StringUtil::FromCharsWithOptionalBase<int>("0"), 0);
 
   // Test decimal (no prefix)
   auto dec = StringUtil::FromCharsWithOptionalBase<int>("123");
@@ -329,7 +329,7 @@ TEST(StringUtil, FromCharsWithOptionalBase)
   ASSERT_EQ(StringUtil::FromCharsWithOptionalBase<u32>("00012345", 16), 0x12345u);
   ASSERT_EQ(StringUtil::FromCharsWithOptionalBase<u32>("0b1234", 16), 0xB1234u);
 
-  // Test decimal default base, no octal
+  // Test decimal default base
   ASSERT_EQ(StringUtil::FromCharsWithOptionalBase<int>("0123", 10), 123);
   ASSERT_EQ(StringUtil::FromCharsWithOptionalBase<int>("0xFF", 10), 255);
 

@@ -267,11 +267,6 @@ std::optional<T> StringUtil::FromCharsWithOptionalBase(const std::string_view st
     base = 2;
     data = str.substr(2);
   }
-  else if (str.starts_with("0") && str.length() > 1)
-  {
-    base = 8;
-    data = str.substr(1);
-  }
   else
   {
     base = 10;
