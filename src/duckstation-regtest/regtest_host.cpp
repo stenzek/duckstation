@@ -6,7 +6,6 @@
 #include "core/controller.h"
 #include "core/core_private.h"
 #include "core/cpu_core.h"
-#include "core/cpu_disasm.h"
 #include "core/fullscreenui.h"
 #include "core/fullscreenui_widgets.h"
 #include "core/game_list.h"
@@ -37,6 +36,7 @@
 #include "common/crash_handler.h"
 #include "common/error.h"
 #include "common/file_system.h"
+#include "common/json_writer.h"
 #include "common/log.h"
 #include "common/path.h"
 #include "common/sha256_digest.h"
@@ -69,9 +69,15 @@ static std::string GetFrameDumpPath(u32 frame);
 static void ProcessCoreThreadEvents();
 static bool ResolveScheduledInputs();
 static void ApplyScheduledInputs(u32 frame);
+static bool ParseScheduledDump(std::string_view spec);
+static void RunScheduledDumps(u32 frame);
+static u32 GetFramesExecuted();
+static bool OpenJSONFile();
+static void WriteJSONStart();
+static bool WriteJSONEnd(const char* result_name, double elapsed_time_ms);
+static int GetRunResult(bool is_gpu_dump, const char** result_name);
 static bool ParseTracePoint(std::string_view spec);
-static bool StartDataTracing();
-static void StopDataTracing();
+static bool AddTracePoints();
 static CPU::BreakpointCallbackAction OnTracePointHit(CPU::BreakpointType type, VirtualMemoryAddress pc,
                                                      VirtualMemoryAddress memaddr);
 
@@ -84,25 +90,20 @@ struct ScheduledInput
   float value;
 };
 
-struct RegTestHostState
+struct ScheduledDump
 {
-  ALIGN_TO_CACHE_LINE Threading::Mutex core_thread_events_mutex;
-  std::deque<MoveOnlyFunction<void()>> cpu_thread_events;
-  Threading::ThreadHandle core_thread_handle;
+  u32 frame;
+  std::string type;
+  std::string path;
 };
-
-static RegTestHostState s_state;
-
-static std::vector<ScheduledInput> s_scheduled_inputs;
-static size_t s_next_input = 0;
 
 // A CPU register or a range of guest memory, dumped each time the trace point is hit.
 struct TracePointItem
 {
-  std::string key; // register name or <ADDRESS>+<SIZE>
-  u32 value;       // register index or memory address
-  u32 size;
-  bool is_register;
+  std::string key;
+  const u32* reg; // register to dump, or base address of memory range if size is non-zero
+  u32 address;    // address of memory range if there is no base register
+  u32 size;       // size of memory range, or zero for registers
 };
 
 // Items dumped every time the CPU is about to execute the instruction at pc.
@@ -112,19 +113,41 @@ struct TracePoint
   std::vector<TracePointItem> items;
 };
 
-static std::vector<TracePoint> s_trace_points;
-static std::string s_trace_path;
-static std::FILE* s_trace_file = nullptr;
-static std::string s_trace_line;
-static std::vector<u8> s_trace_buffer;
-static u32 s_trace_line_count = 0;
+struct Locals
+{
+  Threading::Mutex core_thread_events_mutex;
+  std::deque<MoveOnlyFunction<void()>> cpu_thread_events;
+  Threading::ThreadHandle core_thread_handle;
+
+  u32 frames_to_run = 60 * 60;
+  u32 frames_remaining = 0;
+  u32 frame_dump_interval = 0;
+  u32 hash_interval = 0;
+  std::string dump_base_directory;
+
+  std::vector<ScheduledInput> scheduled_inputs;
+  size_t next_input = 0;
+
+  std::vector<ScheduledDump> scheduled_dumps;
+  bool dump_failed = false;
+  bool game_started = false;
+  bool running = false;
+
+  std::vector<TracePoint> trace_points;
+  std::vector<u8> trace_buffer;
+
+  std::string json_path;
+  FileSystem::ManagedCFilePtr json_file;
+  JSONFileWriter json;
+};
+
+ALIGN_TO_CACHE_LINE static Locals s_locals;
+
+// Exit codes, other than EXIT_SUCCESS and EXIT_FAILURE.
+static constexpr int EXIT_GAME_NOT_STARTED = 2;
+static constexpr int EXIT_STOPPED_EARLY = 3;
 
 } // namespace RegTestHost
-
-static u32 s_frames_to_run = 60 * 60;
-static u32 s_frames_remaining = 0;
-static u32 s_frame_dump_interval = 0;
-static std::string s_dump_base_directory;
 
 bool RegTestHost::InitializeFoldersAndConfig(Error* error)
 {
@@ -151,7 +174,6 @@ bool RegTestHost::InitializeFoldersAndConfig(Error* error)
                     Settings::GetMultitapModeName(MultitapMode::Disabled));
   si.SetStringValue(Settings::AUDIO_SECTION_NAME, "Backend", AudioStream::GetBackendName(AudioBackend::Null));
   si.SetBoolValue(Settings::LOGGING_SECTION_NAME, "LogToConsole", false);
-  si.SetBoolValue(Settings::LOGGING_SECTION_NAME, "LogToFile", false);
   si.SetStringValue(Settings::LOGGING_SECTION_NAME, "LogLevel", Settings::GetLogLevelName(Log::Level::Info));
   si.SetBoolValue(Settings::INTERFACE_SECTION_NAME, "ApplyGameSettings", false); // don't want game settings interfering
   si.SetBoolValue(Settings::BIOS_SECTION_NAME, "PatchFastBoot", true);           // no point validating the bios intro..
@@ -167,12 +189,12 @@ bool RegTestHost::InitializeFoldersAndConfig(Error* error)
 
 const Threading::ThreadHandle& Host::GetCoreThreadHandle()
 {
-  return RegTestHost::s_state.core_thread_handle;
+  return RegTestHost::s_locals.core_thread_handle;
 }
 
 bool Host::IsOnCoreThread()
 {
-  return RegTestHost::s_state.core_thread_handle.IsCallingThread();
+  return RegTestHost::s_locals.core_thread_handle.IsCallingThread();
 }
 
 void Host::ReportFatalError(std::string_view title, std::string_view message)
@@ -295,7 +317,14 @@ void Host::OnSystemStarted(const std::string& disc_path, const std::string& game
 
 void Host::OnSystemStopping()
 {
-  //
+  using namespace RegTestHost;
+
+  // Also called when boot or setup fails.
+  if (!std::exchange(s_locals.running, false))
+    return;
+
+  s_locals.game_started = System::IsGameStarted();
+  DumpSystemStateHashes();
 }
 
 void Host::OnSystemDestroyed()
@@ -315,7 +344,11 @@ void Host::OnSystemResumed()
 
 void Host::OnSystemAbnormalShutdown(const std::string_view reason)
 {
-  // Already logged in core.
+  using namespace RegTestHost;
+
+  // Already logged in core. Don't hash when stopping, the GPU device may be lost.
+  s_locals.game_started = System::IsGameStarted();
+  s_locals.running = false;
 }
 
 void Host::OnVideoThreadRunIdleChanged(bool is_active)
@@ -362,31 +395,38 @@ void Host::OnHTTPDownloaderActiveChanged(bool active)
 
 void Host::PumpMessagesOnCoreThread(u64 wait_until)
 {
-  RegTestHost::ProcessCoreThreadEvents();
+  using namespace RegTestHost;
 
-  // Only the per-frame call counts towards the frame limit.
-  if (wait_until != 0)
+  ProcessCoreThreadEvents();
+
+  // Only the per-frame call counts towards the frame limit, and not once shutdown has begun.
+  if (wait_until != 0 || !s_locals.running)
     return;
 
-  s_frames_remaining--;
-  RegTestHost::ApplyScheduledInputs(s_frames_to_run - s_frames_remaining);
-  if (s_frames_remaining == 0)
+  s_locals.frames_remaining--;
+
+  const u32 frame = GetFramesExecuted();
+  RunScheduledDumps(frame);
+  if (s_locals.hash_interval > 0 && s_locals.frames_remaining > 0 && (frame % s_locals.hash_interval) == 0)
+    DumpSystemStateHashes();
+
+  ApplyScheduledInputs(frame);
+  if (s_locals.frames_remaining == 0)
   {
     // Make it obvious when running over a large number of games, cheats/achievements would not be active.
     if (!System::IsGameStarted() && !System::IsReplayingGPUDump())
     {
       ERROR_LOG("*** GAME NOT STARTED *** Entry point 0x{:08X} was not reached after {} frames.",
-                System::GetGameEntryPC(), s_frames_to_run);
+                System::GetGameEntryPC(), s_locals.frames_to_run);
     }
 
-    RegTestHost::DumpSystemStateHashes();
     System::ShutdownSystem(false);
   }
 }
 
 bool RegTestHost::ResolveScheduledInputs()
 {
-  for (ScheduledInput& input : s_scheduled_inputs)
+  for (ScheduledInput& input : s_locals.scheduled_inputs)
   {
     const Controller* controller = Pad::GetController(input.pad);
     const Controller::ControllerBindingInfo* bi = nullptr;
@@ -415,21 +455,187 @@ bool RegTestHost::ResolveScheduledInputs()
 
 void RegTestHost::ApplyScheduledInputs(u32 frame)
 {
-  for (; s_next_input < s_scheduled_inputs.size() && s_scheduled_inputs[s_next_input].frame <= frame; s_next_input++)
+  for (; s_locals.next_input < s_locals.scheduled_inputs.size() &&
+         s_locals.scheduled_inputs[s_locals.next_input].frame <= frame;
+       s_locals.next_input++)
   {
-    const ScheduledInput& input = s_scheduled_inputs[s_next_input];
+    const ScheduledInput& input = s_locals.scheduled_inputs[s_locals.next_input];
     INFO_LOG("Frame {}: controller {} {} = {}", frame, input.pad + 1, input.binding, input.value);
     Pad::GetController(input.pad)->SetBindState(input.bind_index, input.value);
   }
 }
 
-static std::optional<u32> ParseHexU32(std::string_view str)
+bool RegTestHost::ParseScheduledDump(std::string_view spec)
 {
-  if (str.starts_with("0x") || str.starts_with("0X"))
-    str.remove_prefix(2);
-  std::string_view rest;
-  const std::optional<u32> value = StringUtil::FromChars<u32>(str, 16, &rest);
-  return rest.empty() ? value : std::nullopt;
+  // <frame>:<type>:<path>, path can contain colons
+  const std::string_view::size_type type_pos = spec.find(':');
+  const std::string_view::size_type path_pos =
+    (type_pos != std::string_view::npos) ? spec.find(':', type_pos + 1) : std::string_view::npos;
+  if (path_pos == std::string_view::npos)
+    return false;
+
+  const std::optional<u32> frame = StringUtil::FromCharsExact<u32>(spec.substr(0, type_pos));
+  const std::string_view type = spec.substr(type_pos + 1, path_pos - type_pos - 1);
+  const std::string_view path = spec.substr(path_pos + 1);
+  if (!frame.has_value() || path.empty() || (type != "state" && type != "ram" && type != "vram" && type != "spuram"))
+  {
+    return false;
+  }
+
+  s_locals.scheduled_dumps.push_back({frame.value(), std::string(type), std::string(path)});
+  return true;
+}
+
+void RegTestHost::RunScheduledDumps(u32 frame)
+{
+  for (const ScheduledDump& dump : s_locals.scheduled_dumps)
+  {
+    if (dump.frame != frame)
+      continue;
+
+    INFO_LOG("Frame {}: dumping {} to '{}'", frame, dump.type, dump.path);
+
+    Error error;
+    bool result;
+    if (dump.type == "state")
+    {
+      // async tasks run synchronously, so the callback has been called by the time this returns
+      bool saved = false;
+      result = System::SaveState(dump.path, &error, false, true, [&saved, &error](bool success, const Error& serror) {
+        saved = success;
+        error = serror;
+      });
+      result = result && saved;
+    }
+    else if (dump.type == "ram")
+    {
+      result = System::DumpRAM(dump.path, &error);
+    }
+    else if (dump.type == "vram")
+    {
+      result = System::DumpVRAM(dump.path, &error);
+    }
+    else
+    {
+      result = System::DumpSPURAM(dump.path, &error);
+    }
+
+    if (!result)
+    {
+      ERROR_LOG("Failed to dump {} to '{}': {}", dump.type, dump.path, error.GetDescription());
+      s_locals.dump_failed = true;
+    }
+  }
+}
+
+u32 RegTestHost::GetFramesExecuted()
+{
+  return s_locals.frames_to_run - s_locals.frames_remaining;
+}
+
+bool RegTestHost::OpenJSONFile()
+{
+  if (s_locals.json_path.empty())
+  {
+    if (!s_locals.trace_points.empty())
+      ERROR_LOG("-tracepoint requires -jsonout.");
+
+    return s_locals.trace_points.empty();
+  }
+
+  Error error;
+  s_locals.json_file = FileSystem::OpenManagedCFile(s_locals.json_path.c_str(), "wb", &error);
+  if (!s_locals.json_file)
+  {
+    ERROR_LOG("Failed to open '{}': {}", s_locals.json_path, error.GetDescription());
+    return false;
+  }
+
+  s_locals.json = JSONFileWriter(s_locals.json_file.get());
+  return true;
+}
+
+void RegTestHost::WriteJSONStart()
+{
+  if (!s_locals.json.IsOpen())
+    return;
+
+  // Breakpoints force the interpreter, regardless of the setting.
+  const CPUExecutionMode cpu_mode =
+    CPU::g_state.using_debug_dispatcher ? CPUExecutionMode::Interpreter : g_settings.cpu_execution_mode;
+
+  JSONFileWriter& json = s_locals.json;
+  json.StartObject();
+  json.Key("type");
+  json.String("start");
+  json.Key("version");
+  json.String(g_scm_tag_str);
+  json.Key("serial");
+  json.String(System::GetGameSerial());
+  json.Key("renderer");
+  json.String(Settings::GetRendererName(g_settings.gpu_renderer));
+  json.Key("cpu");
+  json.String(Settings::GetCPUExecutionModeName(cpu_mode));
+  json.EndObject();
+  json.Flush();
+}
+
+bool RegTestHost::WriteJSONEnd(const char* result_name, double elapsed_time_ms)
+{
+  if (!s_locals.json.IsOpen())
+    return true;
+
+  JSONFileWriter& json = s_locals.json;
+  json.StartObject();
+  json.Key("type");
+  json.String("end");
+  json.Key("frame");
+  json.UInt(GetFramesExecuted());
+  json.Key("result");
+  json.String(result_name);
+  json.Key("game_started");
+  json.Bool(s_locals.game_started);
+  json.Key("time_ms");
+  json.Double(elapsed_time_ms);
+  json.Key("fps");
+  json.Double(static_cast<double>(GetFramesExecuted()) / elapsed_time_ms * 1000.0);
+  json.EndObject();
+
+  Error error;
+  const bool result = json.Flush(&error);
+  if (!result)
+    ERROR_LOG("Failed to write to '{}': {}", s_locals.json_path, error.GetDescription());
+
+  s_locals.json = JSONFileWriter();
+  s_locals.json_file.reset();
+  return result;
+}
+
+int RegTestHost::GetRunResult(bool is_gpu_dump, const char** result_name)
+{
+  if (s_locals.frames_remaining > 0)
+  {
+    *result_name = System::IsPaused() ? "paused" : "stopped";
+    ERROR_LOG("Execution {} after {} of {} frames.", *result_name, GetFramesExecuted(), s_locals.frames_to_run);
+    System::ShutdownSystem(false);
+    return EXIT_STOPPED_EARLY;
+  }
+
+  if (s_locals.dump_failed)
+  {
+    *result_name = "dump_failed";
+    return EXIT_FAILURE;
+  }
+
+  if (!s_locals.game_started && !is_gpu_dump)
+  {
+    *result_name = "game_not_started";
+    return EXIT_GAME_NOT_STARTED;
+  }
+
+  INFO_LOG("Exiting with success.");
+  *result_name = "ok";
+  return EXIT_SUCCESS;
 }
 
 // Breakpoints match addresses regardless of the segment (KUSEG/KSEG0/KSEG1), see CPU::HasBreakpointAtAddress().
@@ -437,16 +643,17 @@ static constexpr u32 TRACE_POINT_ADDRESS_MASK = 0x0FFFFFFFu;
 
 bool RegTestHost::ParseTracePoint(std::string_view spec)
 {
-  // <pc>:<item>[,<item>...], item = register name or <address>+<size> (hex)
+  // <pc>:<item>[,<item>...], item = register name or <address or register>+<size> (hex)
+  std::string_view end;
   const std::string_view::size_type colon = spec.find(':');
-  const std::optional<u32> pc = (colon != std::string_view::npos) ? ParseHexU32(spec.substr(0, colon)) : std::nullopt;
-  if (!pc.has_value())
+  const std::optional<u32> pc = StringUtil::FromCharsWithOptionalBase<u32>(spec.substr(0, colon), 16, &end);
+  if (colon == std::string_view::npos || !pc.has_value() || !end.empty())
   {
     ERROR_LOG("Malformed trace point '{}': expected <pc>:<item>[,<item>...].", spec);
     return false;
   }
 
-  for (const TracePoint& tp : s_trace_points)
+  for (const TracePoint& tp : s_locals.trace_points)
   {
     if ((tp.pc & TRACE_POINT_ADDRESS_MASK) == (pc.value() & TRACE_POINT_ADDRESS_MASK))
     {
@@ -455,34 +662,50 @@ bool RegTestHost::ParseTracePoint(std::string_view spec)
     }
   }
 
-  TracePoint tp{pc.value()};
+  TracePoint tp{pc.value(), {}};
   for (const std::string_view item : StringUtil::SplitString(spec.substr(colon + 1), ','))
   {
     const std::string_view::size_type plus = item.find('+');
-    if (plus != std::string_view::npos)
+    const std::string_view base = item.substr(0, plus);
+
+    // pc is always in the record
+    const auto reg =
+      std::ranges::find_if(CPU::g_debugger_register_list, [&base](const CPU::DebuggerRegisterListEntry& rle) {
+        return rle.value_ptr != &CPU::g_state.pc && StringUtil::EqualNoCase(base, rle.name);
+      });
+    const bool is_reg = (reg != CPU::g_debugger_register_list.end());
+    if (plus == std::string_view::npos)
     {
-      const std::optional<u32> address = ParseHexU32(item.substr(0, plus));
-      const std::optional<u32> size = ParseHexU32(item.substr(plus + 1));
-      if (!address.has_value() || !size.has_value() || size.value() == 0 || size.value() > Bus::RAM_MAX_SIZE)
+      if (!is_reg)
       {
-        ERROR_LOG("Malformed trace point '{}': invalid memory range '{}', expected <address>+<size>.", spec, item);
+        ERROR_LOG("Malformed trace point '{}': unknown register '{}'.", spec, item);
         return false;
       }
 
-      tp.items.push_back(
-        {fmt::format("{:08X}+{:X}", address.value(), size.value()), address.value(), size.value(), false});
+      tp.items.push_back({reg->name, reg->value_ptr, 0, 0});
       continue;
     }
 
-    u32 reg;
-    if (!CPU::ParseGPR(item, &reg))
+    std::string_view address_end;
+    const std::optional<u32> address =
+      is_reg ? std::optional<u32>(0) : StringUtil::FromCharsWithOptionalBase<u32>(base, 16, &address_end);
+    const std::optional<u32> size = StringUtil::FromCharsWithOptionalBase<u32>(item.substr(plus + 1), 16, &end);
+    if (!address.has_value() || !address_end.empty() || !size.has_value() || !end.empty() || size.value() == 0 ||
+        size.value() > Bus::RAM_MAX_SIZE)
     {
-      ERROR_LOG("Malformed trace point '{}': unknown register '{}'.", spec, item);
+      ERROR_LOG("Malformed trace point '{}': invalid memory range '{}', expected <address or register>+<size>.", spec,
+                item);
       return false;
     }
 
-    // use the canonical register name as key
-    tp.items.push_back({CPU::GetRegName(static_cast<CPU::Reg>(reg)), reg, sizeof(u32), true});
+    if (is_reg)
+      tp.items.push_back({fmt::format("{}+{:x}", reg->name, size.value()), reg->value_ptr, 0, size.value()});
+    else
+      tp.items.push_back(
+        {fmt::format("{:08x}+{:x}", address.value(), size.value()), nullptr, address.value(), size.value()});
+
+    if (s_locals.trace_buffer.size() < size.value())
+      s_locals.trace_buffer.resize(size.value());
   }
 
   if (tp.items.empty())
@@ -491,147 +714,81 @@ bool RegTestHost::ParseTracePoint(std::string_view spec)
     return false;
   }
 
-  s_trace_points.push_back(std::move(tp));
+  s_locals.trace_points.push_back(std::move(tp));
   return true;
 }
 
-bool RegTestHost::StartDataTracing()
+bool RegTestHost::AddTracePoints()
 {
-  if (s_trace_points.empty())
-    return true;
-
-  if (s_trace_path.empty())
-  {
-    ERROR_LOG("-trace requires -traceout.");
-    return false;
-  }
-
-  Error error;
-  s_trace_file = FileSystem::OpenCFile(s_trace_path.c_str(), "wb", &error);
-  if (!s_trace_file)
-  {
-    ERROR_LOG("Failed to open trace file '{}': {}", s_trace_path, error.GetDescription());
-    return false;
-  }
-
-  u32 max_item_size = 0;
-  for (const TracePoint& tp : s_trace_points)
+  for (const TracePoint& tp : s_locals.trace_points)
   {
     if (!CPU::AddBreakpointWithCallback(CPU::BreakpointType::Execute, tp.pc, &OnTracePointHit))
     {
       ERROR_LOG("Failed to add trace breakpoint at 0x{:08X}.", tp.pc);
-      StopDataTracing();
       return false;
     }
 
-    for (const TracePointItem& item : tp.items)
-      max_item_size = std::max(max_item_size, item.size);
-
-    INFO_LOG("Tracing {} item(s) at 0x{:08X} to '{}'.", tp.items.size(), tp.pc, s_trace_path);
+    INFO_LOG("Tracing {} item(s) at 0x{:08X}.", tp.items.size(), tp.pc);
   }
 
-  s_trace_buffer.resize(max_item_size);
+  if (!s_locals.trace_points.empty() && g_settings.cpu_execution_mode != CPUExecutionMode::Interpreter)
+    WARNING_LOG("Trace points force the interpreter, timing will differ from the selected CPU execution mode.");
+
   return true;
 }
 
-void RegTestHost::StopDataTracing()
-{
-  if (!s_trace_file)
-    return;
-
-  std::fclose(s_trace_file);
-  s_trace_file = nullptr;
-  INFO_LOG("Wrote {} trace records to '{}'.", s_trace_line_count, s_trace_path);
-}
-
 // Called before the instruction at a trace point executes.
-// Writes one JSON object per line:
-//   {"frame":<frame>,"pc":"<PC>","<key>":"<value>",...}
-// <frame> is the number of frames executed so far.
-// <PC> is the trace point address in hex.
-// <key> is the register name, or <ADDRESS>+<SIZE> in hex.
-// <value> is a little-endian number in hex for registers and 1/2/4-byte memory items, or a hex dump in memory order
-// for everything else.
 CPU::BreakpointCallbackAction RegTestHost::OnTracePointHit(CPU::BreakpointType /*type*/, VirtualMemoryAddress /*pc*/,
                                                            VirtualMemoryAddress memaddr)
 {
-  DebugAssert(s_trace_file);
-
-  const auto it = std::find_if(s_trace_points.begin(), s_trace_points.end(), [memaddr](const TracePoint& tp) {
+  const auto it = std::ranges::find_if(s_locals.trace_points, [memaddr](const TracePoint& tp) {
     return (tp.pc & TRACE_POINT_ADDRESS_MASK) == (memaddr & TRACE_POINT_ADDRESS_MASK);
   });
-  DebugAssert(it != s_trace_points.end());
+  DebugAssert(it != s_locals.trace_points.end());
 
-  static constexpr char hex_digits[] = "0123456789ABCDEF";
-  s_trace_line.clear();
-  fmt::format_to(std::back_inserter(s_trace_line), "{{\"frame\":{},\"pc\":\"{:08X}\"",
-                 s_frames_to_run - s_frames_remaining, it->pc);
-  for (auto item = it->items.begin(); item != it->items.end();)
+  JSONFileWriter& json = s_locals.json;
+  json.StartObject();
+  json.Key("type");
+  json.String("trace");
+  json.Key("frame");
+  json.UInt(GetFramesExecuted());
+  json.Key("pc");
+  json.Format("{:08x}", it->pc);
+  for (const TracePointItem& item : it->items)
   {
-    u8* const data = s_trace_buffer.data();
-    if (item->is_register)
-    {
-      std::memcpy(data, &CPU::g_state.regs.r[item->value], sizeof(u32));
-    }
-    else if (!CPU::SafeReadMemoryBytes(item->value, data, item->size))
-    {
-      WARNING_LOG("Failed to read memory range {}, removing it from trace point at 0x{:08X}.", item->key, it->pc);
-      item = it->items.erase(item);
-      continue;
-    }
-
-    fmt::format_to(std::back_inserter(s_trace_line), ",\"{}\":\"", item->key);
-    if (item->size == 1 || item->size == 2 || item->size == 4)
-    {
-      // little-endian value
-      for (u32 i = item->size; i > 0; i--)
-      {
-        s_trace_line.push_back(hex_digits[data[i - 1] >> 4]);
-        s_trace_line.push_back(hex_digits[data[i - 1] & 0xF]);
-      }
-    }
+    json.Key(item.key);
+    if (item.size == 0)
+      json.Format("{:08x}", *item.reg);
+    else if (CPU::SafeReadMemoryBytes(item.reg ? *item.reg : item.address, s_locals.trace_buffer.data(), item.size))
+      json.Hex(s_locals.trace_buffer.data(), item.size);
     else
-    {
-      for (u32 i = 0; i < item->size; i++)
-      {
-        s_trace_line.push_back(hex_digits[data[i] >> 4]);
-        s_trace_line.push_back(hex_digits[data[i] & 0xF]);
-      }
-    }
-    s_trace_line.push_back('"');
-    ++item;
+      json.Null();
   }
-  s_trace_line.append("}\n");
+  json.EndObject();
 
-  if (std::fwrite(s_trace_line.data(), s_trace_line.size(), 1, s_trace_file) != 1)
-  {
-    ERROR_LOG("Failed to write to trace file '{}', removing trace point at 0x{:08X}.", s_trace_path, it->pc);
-    return CPU::BreakpointCallbackAction::Remove;
-  }
-
-  s_trace_line_count++;
-  return CPU::BreakpointCallbackAction::Continue;
+  // write errors are reported at exit
+  return json.Flush() ? CPU::BreakpointCallbackAction::Continue : CPU::BreakpointCallbackAction::Remove;
 }
 
 void Host::RunOnCoreThread(MoveOnlyFunction<void()> function)
 {
   using namespace RegTestHost;
 
-  std::unique_lock lock(s_state.core_thread_events_mutex);
-  s_state.cpu_thread_events.emplace_back(std::move(function));
+  std::unique_lock lock(s_locals.core_thread_events_mutex);
+  s_locals.cpu_thread_events.emplace_back(std::move(function));
 }
 
 void RegTestHost::ProcessCoreThreadEvents()
 {
-  std::unique_lock lock(s_state.core_thread_events_mutex);
+  std::unique_lock lock(s_locals.core_thread_events_mutex);
 
   for (;;)
   {
-    if (s_state.cpu_thread_events.empty())
+    if (s_locals.cpu_thread_events.empty())
       break;
 
-    auto event = std::move(s_state.cpu_thread_events.front());
-    s_state.cpu_thread_events.pop_front();
+    auto event = std::move(s_locals.cpu_thread_events.front());
+    s_locals.cpu_thread_events.pop_front();
     lock.unlock();
     event();
     lock.lock();
@@ -715,7 +872,10 @@ void Host::DestroyAuxiliaryRenderWindow(AuxiliaryRenderWindowHandle handle, s32*
 
 void Host::FrameDoneOnVideoThread(GPUBackend* gpu_backend, u32 frame_number)
 {
-  if (s_frame_dump_interval == 0 || (frame_number % s_frame_dump_interval) != 0 || !VideoPresenter::HasDisplayTexture())
+  using namespace RegTestHost;
+
+  if (s_locals.frame_dump_interval == 0 || (frame_number % s_locals.frame_dump_interval) != 0 ||
+      !VideoPresenter::HasDisplayTexture())
     return;
 
   // Need to take a copy of the display texture.
@@ -758,7 +918,7 @@ void Host::FrameDoneOnVideoThread(GPUBackend* gpu_backend, u32 frame_number)
   gpu_backend->RestoreDeviceContext();
 
   Error error;
-  const std::string path = RegTestHost::GetFrameDumpPath(frame_number);
+  const std::string path = GetFrameDumpPath(frame_number);
   auto fp = FileSystem::OpenManagedCFile(path.c_str(), "wb", &error);
   if (!fp)
   {
@@ -938,6 +1098,9 @@ void RegTestHost::HookSignals()
 void RegTestHost::DumpSystemStateHashes()
 {
   Error error;
+  std::string state_hash, ram_hash, spu_ram_hash;
+
+  INFO_LOG("Hashes after {} frames:", GetFramesExecuted());
 
   // don't save full state on gpu dump, it's not going to be complete...
   if (!System::IsReplayingGPUDump())
@@ -950,11 +1113,12 @@ void RegTestHost::DumpSystemStateHashes()
       return;
     }
 
-    INFO_LOG("Save State Hash: {}",
-             SHA256Digest::DigestToString(SHA256Digest::GetDigest(state_data.cspan(0, state_data_size))));
-    INFO_LOG("RAM Hash: {}",
-             SHA256Digest::DigestToString(SHA256Digest::GetDigest(std::span<const u8>(g_bus.ram, g_bus.ram_size))));
-    INFO_LOG("SPU RAM Hash: {}", SHA256Digest::DigestToString(SHA256Digest::GetDigest(SPU::GetRAM())));
+    state_hash = SHA256Digest::DigestToString(SHA256Digest::GetDigest(state_data.cspan(0, state_data_size)));
+    ram_hash = SHA256Digest::DigestToString(SHA256Digest::GetDigest(std::span<const u8>(g_bus.ram, g_bus.ram_size)));
+    spu_ram_hash = SHA256Digest::DigestToString(SHA256Digest::GetDigest(SPU::GetRAM()));
+    INFO_LOG("Save State Hash: {}", state_hash);
+    INFO_LOG("RAM Hash: {}", ram_hash);
+    INFO_LOG("SPU RAM Hash: {}", spu_ram_hash);
   }
   else
   {
@@ -968,8 +1132,32 @@ void RegTestHost::DumpSystemStateHashes()
     GPUBackend::PushCommandAndSync(cmd, false);
   }
 
-  INFO_LOG("VRAM Hash: {}", SHA256Digest::DigestToString(SHA256Digest::GetDigest(std::span<const u8>(
-                              reinterpret_cast<const u8*>(g_vram), VRAM_WIDTH * GPU::GetVRAMHeight() * sizeof(u16)))));
+  const std::string vram_hash = SHA256Digest::DigestToString(SHA256Digest::GetDigest(
+    std::span<const u8>(reinterpret_cast<const u8*>(g_vram), VRAM_WIDTH * GPU::GetVRAMHeight() * sizeof(u16))));
+  INFO_LOG("VRAM Hash: {}", vram_hash);
+
+  if (!s_locals.json.IsOpen())
+    return;
+
+  JSONFileWriter& json = s_locals.json;
+  json.StartObject();
+  json.Key("type");
+  json.String("hash");
+  json.Key("frame");
+  json.UInt(GetFramesExecuted());
+  if (!state_hash.empty())
+  {
+    json.Key("state");
+    json.String(state_hash);
+    json.Key("ram");
+    json.String(ram_hash);
+    json.Key("spuram");
+    json.String(spu_ram_hash);
+  }
+  json.Key("vram");
+  json.String(vram_hash);
+  json.EndObject();
+  json.Flush();
 }
 
 void RegTestHost::InitializeEarlyConsole()
@@ -1004,14 +1192,20 @@ void RegTestHost::PrintCommandLineHelp(const char* progname)
   std::fprintf(stderr, "  -input <frame>:<pad>:<binding>:<value>: Sets binding (e.g. Cross) on pad (1-8) to value\n"
                        "    (0-1, scaled by stick sensitivity for axes) after frame completes. Frame 0 is before\n"
                        "    execution, after any save state is loaded. Can be repeated.\n");
-  std::fprintf(stderr, "  -trace <pc>:<item>[,<item>...]: Each time the CPU is about to execute the instruction at\n"
-                       "    <pc>, writes the items to the -traceout file. An item is a CPU register name (e.g. v0)\n"
-                       "    or <address>+<size> (guest memory). Numbers are hex. Can be repeated with different\n"
-                       "    <pc> values.\n");
-  std::fprintf(stderr, "  -traceout <path>: File the -trace records are written to, one JSON object per line:\n"
-                       "    {\"frame\":N,\"pc\":\"<PC>\",\"<item>\":\"<hex>\",...}.\n"
-                       "    N is the frame number, as used by -input. Registers and 1/2/4-byte memory items are hex\n"
-                       "    numbers, everything else is a hex dump in memory order.\n");
+  std::fprintf(stderr,
+               "  -dump <frame>:<type>:<path>: Dumps state, ram, vram or spuram to path after frame completes,\n"
+               "    before any inputs for that frame are applied. The path for vram must end in .png or .bin.\n"
+               "    Can be repeated.\n");
+  std::fprintf(stderr, "  -hashinterval <frames>: Hashes system state every N frames, as well as at the end.\n");
+  std::fprintf(stderr,
+               "  -jsonout <path>: Writes hashes, trace points and the result to path, one JSON object per line.\n"
+               "    A missing \"end\" record means that the runner did not exit cleanly.\n");
+  std::fprintf(stderr,
+               "  -tracepoint <pc>:<item>[,<item>...]: Each time the CPU is about to execute the instruction at\n"
+               "    <pc>, writes the items to the -jsonout file. An item is a register name (e.g. v0), or\n"
+               "    <address>+<size> or <register>+<size> for memory. Numbers are hex, use a 0x prefix for\n"
+               "    addresses which are also register names. Memory is written in memory order, or null if\n"
+               "    unreadable. Forces the interpreter. Can be repeated with different <pc> values.\n");
   std::fprintf(stderr, "  -state <path>: Loads the specified save state after booting.\n");
   std::fprintf(stderr, "  -log <level>: Sets the log level. Defaults to info.\n");
   std::fprintf(stderr, "  -console: Enables console logging output.\n");
@@ -1023,6 +1217,11 @@ void RegTestHost::PrintCommandLineHelp(const char* progname)
   std::fprintf(stderr, "  --: Signals that no more arguments will follow and the remaining\n"
                        "    parameters make up the filename. Use when the filename contains\n"
                        "    spaces or starts with a dash.\n");
+  std::fprintf(stderr, "\n");
+  std::fprintf(stderr,
+               "Exit codes: 0 on success, %d if the game did not start, %d if stopped before all frames were\n"
+               "run (e.g. paused by a breakpoint), anything else is a failure.\n",
+               EXIT_GAME_NOT_STARTED, EXIT_STOPPED_EARLY);
   std::fprintf(stderr, "\n");
 }
 
@@ -1056,8 +1255,8 @@ bool RegTestHost::ParseCommandLineParameters(int argc, char* argv[], std::option
       }
       else if (CHECK_ARG_PARAM("-dumpdir"))
       {
-        s_dump_base_directory = argv[++i];
-        if (s_dump_base_directory.empty())
+        s_locals.dump_base_directory = argv[++i];
+        if (s_locals.dump_base_directory.empty())
         {
           ERROR_LOG("Invalid dump directory specified.");
           return false;
@@ -1067,8 +1266,8 @@ bool RegTestHost::ParseCommandLineParameters(int argc, char* argv[], std::option
       }
       else if (CHECK_ARG_PARAM("-dumpinterval"))
       {
-        s_frame_dump_interval = StringUtil::FromChars<u32>(argv[++i]).value_or(0);
-        if (s_frame_dump_interval <= 0)
+        s_locals.frame_dump_interval = StringUtil::FromCharsExact<u32>(argv[++i]).value_or(0);
+        if (s_locals.frame_dump_interval <= 0)
         {
           ERROR_LOG("Invalid dump interval specified: {}", argv[i]);
           return false;
@@ -1083,8 +1282,8 @@ bool RegTestHost::ParseCommandLineParameters(int argc, char* argv[], std::option
       }
       else if (CHECK_ARG_PARAM("-frames"))
       {
-        s_frames_to_run = StringUtil::FromChars<u32>(argv[++i]).value_or(0);
-        if (s_frames_to_run == 0)
+        s_locals.frames_to_run = StringUtil::FromCharsExact<u32>(argv[++i]).value_or(0);
+        if (s_locals.frames_to_run == 0)
         {
           ERROR_LOG("Invalid frame count specified: {}", argv[i]);
           return false;
@@ -1099,9 +1298,9 @@ bool RegTestHost::ParseCommandLineParameters(int argc, char* argv[], std::option
         std::optional<float> value;
         if (fields.size() == 4)
         {
-          frame = StringUtil::FromChars<u32>(fields[0]);
-          pad = StringUtil::FromChars<u32>(fields[1]);
-          value = StringUtil::FromChars<float>(fields[3]);
+          frame = StringUtil::FromCharsExact<u32>(fields[0]);
+          pad = StringUtil::FromCharsExact<u32>(fields[1]);
+          value = StringUtil::FromCharsExact<float>(fields[3]);
         }
         if (!frame.has_value() || !pad.has_value() || pad.value() == 0 || pad.value() > NUM_CONTROLLER_AND_CARD_PORTS ||
             fields[2].empty() || !value.has_value() || !(value.value() >= 0.0f && value.value() <= 1.0f))
@@ -1110,19 +1309,40 @@ bool RegTestHost::ParseCommandLineParameters(int argc, char* argv[], std::option
           return false;
         }
 
-        s_scheduled_inputs.push_back({frame.value(), pad.value() - 1, std::string(fields[2]), 0, value.value()});
+        s_locals.scheduled_inputs.push_back({frame.value(), pad.value() - 1, std::string(fields[2]), 0, value.value()});
         continue;
       }
-      else if (CHECK_ARG_PARAM("-trace"))
+      else if (CHECK_ARG_PARAM("-tracepoint"))
       {
         if (!ParseTracePoint(argv[++i]))
           return false;
 
         continue;
       }
-      else if (CHECK_ARG_PARAM("-traceout"))
+      else if (CHECK_ARG_PARAM("-jsonout"))
       {
-        s_trace_path = argv[++i];
+        s_locals.json_path = argv[++i];
+        continue;
+      }
+      else if (CHECK_ARG_PARAM("-dump"))
+      {
+        if (!ParseScheduledDump(argv[++i]))
+        {
+          ERROR_LOG("Invalid dump: {}", argv[i]);
+          return false;
+        }
+
+        continue;
+      }
+      else if (CHECK_ARG_PARAM("-hashinterval"))
+      {
+        s_locals.hash_interval = StringUtil::FromCharsExact<u32>(argv[++i]).value_or(0);
+        if (s_locals.hash_interval == 0)
+        {
+          ERROR_LOG("Invalid hash interval specified: {}", argv[i]);
+          return false;
+        }
+
         continue;
       }
       else if (CHECK_ARG_PARAM("-log"))
@@ -1160,7 +1380,7 @@ bool RegTestHost::ParseCommandLineParameters(int argc, char* argv[], std::option
       }
       else if (CHECK_ARG_PARAM("-upscale"))
       {
-        const u32 upscale = StringUtil::FromChars<u32>(argv[++i]).value_or(0);
+        const u32 upscale = StringUtil::FromCharsExact<u32>(argv[++i]).value_or(0);
         if (upscale == 0)
         {
           ERROR_LOG("Invalid upscale value.");
@@ -1238,33 +1458,33 @@ bool RegTestHost::ParseCommandLineParameters(int argc, char* argv[], std::option
     AutoBoot(autoboot)->path += argv[i];
   }
 
-  std::stable_sort(s_scheduled_inputs.begin(), s_scheduled_inputs.end(),
-                   [](const ScheduledInput& lhs, const ScheduledInput& rhs) { return lhs.frame < rhs.frame; });
+  std::ranges::stable_sort(s_locals.scheduled_inputs, {}, &ScheduledInput::frame);
   return true;
 }
 
 bool RegTestHost::SetNewDataRoot(const std::string& filename)
 {
-  if (!s_dump_base_directory.empty())
+  if (!s_locals.dump_base_directory.empty())
   {
     std::string game_subdir = Path::SanitizeFileName(Path::GetFileTitle(filename));
     INFO_LOG("Writing to subdirectory '{}'", game_subdir);
 
-    std::string dump_directory = Path::Combine(s_dump_base_directory, game_subdir);
+    std::string dump_directory = Path::Combine(s_locals.dump_base_directory, game_subdir);
     if (!FileSystem::DirectoryExists(dump_directory.c_str()))
     {
       INFO_LOG("Creating directory '{}'...", dump_directory);
-      if (!FileSystem::CreateDirectory(dump_directory.c_str(), false))
+      if (!FileSystem::CreateDirectory(dump_directory.c_str(), true))
         Panic("Failed to create dump directory.");
     }
 
-    // Switch to file logging.
+    // Switch to file logging, unless explicitly set.
     INFO_LOG("Dumping frames to '{}'...", dump_directory);
 
     const auto lock = Core::GetSettingsLock();
     EmuFolders::DataRoot = std::move(dump_directory);
     SettingsInterface& si = *Core::GetBaseSettingsLayer();
-    si.SetBoolValue(Settings::LOGGING_SECTION_NAME, "LogToFile", true);
+    if (!si.ContainsValue(Settings::LOGGING_SECTION_NAME, "LogToFile"))
+      si.SetBoolValue(Settings::LOGGING_SECTION_NAME, "LogToFile", true);
     Settings::UpdateLogConfig(si);
   }
 
@@ -1278,6 +1498,8 @@ std::string RegTestHost::GetFrameDumpPath(u32 frame)
 
 int main(int argc, char* argv[])
 {
+  using namespace RegTestHost;
+
   CrashHandler::Install(&Bus::CleanupMemoryMap);
 
   Error error;
@@ -1287,7 +1509,7 @@ int main(int argc, char* argv[])
     return EXIT_FAILURE;
   }
 
-  if (!RegTestHost::InitializeFoldersAndConfig(&error))
+  if (!InitializeFoldersAndConfig(&error))
   {
     std::fprintf(stderr, "ERROR: Failed to initialize config: %s\n", error.GetDescription().c_str());
     return EXIT_FAILURE;
@@ -1300,7 +1522,7 @@ int main(int argc, char* argv[])
   }
 
   std::optional<SystemBootParameters> autoboot;
-  if (!RegTestHost::ParseCommandLineParameters(argc, argv, autoboot))
+  if (!ParseCommandLineParameters(argc, argv, autoboot))
     return EXIT_FAILURE;
 
   if (!autoboot || autoboot->path.empty())
@@ -1309,82 +1531,103 @@ int main(int argc, char* argv[])
     return EXIT_FAILURE;
   }
 
-  if (!RegTestHost::SetNewDataRoot(autoboot->path))
+  if (!SetNewDataRoot(autoboot->path) || !OpenJSONFile())
     return EXIT_FAILURE;
 
-  RegTestHost::s_state.core_thread_handle = Threading::ThreadHandle::GetForCallingThread();
+  s_locals.frames_remaining = s_locals.frames_to_run;
+  s_locals.core_thread_handle = Threading::ThreadHandle::GetForCallingThread();
   if (!Core::CoreThreadInitialize(&error))
   {
     ERROR_LOG("CoreThreadInitialize() failed: {}", error.GetDescription());
     return EXIT_FAILURE;
   }
 
-  RegTestHost::HookSignals();
+  HookSignals();
 
-  int result = -1;
+  int result = EXIT_FAILURE;
+  const char* result_name = "setup_failed";
+  double elapsed_time_ms = 0.0;
+  bool is_gpu_dump = false;
   INFO_LOG("Trying to boot '{}'...", autoboot->path);
   if (System::BootSystem(std::move(autoboot.value()), &error) != System::BootResult::Success)
   {
     ERROR_LOG("Failed to boot system: {}", error.GetDescription());
+    result_name = "boot_failed";
     goto cleanup;
   }
 
-  if (System::IsReplayingGPUDump() && !s_dump_base_directory.empty())
+  is_gpu_dump = System::IsReplayingGPUDump();
+  if (is_gpu_dump && !s_locals.dump_base_directory.empty())
   {
     INFO_LOG("Replaying GPU dump, dumping all frames.");
-    s_frame_dump_interval = 1;
-    s_frames_to_run = static_cast<u32>(System::GetGPUDumpFrameCount());
+    s_locals.frame_dump_interval = 1;
+    s_locals.frames_to_run = static_cast<u32>(System::GetGPUDumpFrameCount());
+    s_locals.frames_remaining = s_locals.frames_to_run;
   }
 
-  if (s_frame_dump_interval > 0)
+  if (s_locals.frame_dump_interval > 0)
   {
-    if (s_dump_base_directory.empty())
+    if (s_locals.dump_base_directory.empty())
     {
       ERROR_LOG("Dump directory not specified.");
       goto cleanup;
     }
 
-    INFO_LOG("Dumping every {}th frame to '{}'.", s_frame_dump_interval, s_dump_base_directory);
+    INFO_LOG("Dumping every {}th frame to '{}'.", s_locals.frame_dump_interval, s_locals.dump_base_directory);
   }
 
-  if (!RegTestHost::s_scheduled_inputs.empty() && RegTestHost::s_scheduled_inputs.back().frame >= s_frames_to_run)
+  if (!s_locals.scheduled_inputs.empty() && s_locals.scheduled_inputs.back().frame >= s_locals.frames_to_run)
   {
-    ERROR_LOG("Input frame {} must be less than the run length {}.", RegTestHost::s_scheduled_inputs.back().frame,
-              s_frames_to_run);
+    ERROR_LOG("Input frame {} must be less than the run length {}.", s_locals.scheduled_inputs.back().frame,
+              s_locals.frames_to_run);
     System::ShutdownSystem(false);
     goto cleanup;
   }
 
-  if (!RegTestHost::ResolveScheduledInputs() || !RegTestHost::StartDataTracing())
+  for (const ScheduledDump& dump : s_locals.scheduled_dumps)
+  {
+    if (dump.frame > s_locals.frames_to_run)
+    {
+      ERROR_LOG("Dump frame {} must not be greater than the run length {}.", dump.frame, s_locals.frames_to_run);
+      System::ShutdownSystem(false);
+      goto cleanup;
+    }
+  }
+
+  if (!ResolveScheduledInputs() || !AddTracePoints())
   {
     System::ShutdownSystem(false);
     goto cleanup;
   }
 
-  INFO_LOG("Running for {} frames...", s_frames_to_run);
-  s_frames_remaining = s_frames_to_run;
-  RegTestHost::ApplyScheduledInputs(0);
+  INFO_LOG("Running for {} frames...", s_locals.frames_to_run);
+  s_locals.frames_remaining = s_locals.frames_to_run;
+  WriteJSONStart();
+  RunScheduledDumps(0);
+  ApplyScheduledInputs(0);
 
   {
     const Timer::Value start_time = Timer::GetCurrentValue();
 
+    s_locals.running = true;
     System::Execute();
 
     const Timer::Value elapsed_time = Timer::GetCurrentValue() - start_time;
-    const double elapsed_time_ms = Timer::ConvertValueToMilliseconds(elapsed_time);
+    elapsed_time_ms = Timer::ConvertValueToMilliseconds(elapsed_time);
     INFO_LOG("Total execution time: {:.2f}ms, average frame time {:.2f}ms, {:.2f} FPS", elapsed_time_ms,
-             elapsed_time_ms / static_cast<double>(s_frames_to_run),
-             static_cast<double>(s_frames_to_run) / elapsed_time_ms * 1000.0);
+             elapsed_time_ms / static_cast<double>(GetFramesExecuted()),
+             static_cast<double>(GetFramesExecuted()) / elapsed_time_ms * 1000.0);
   }
 
-  INFO_LOG("Exiting with success.");
-  result = 0;
+  result = GetRunResult(is_gpu_dump, &result_name);
 
 cleanup:
-  RegTestHost::StopDataTracing();
-  RegTestHost::ProcessCoreThreadEvents();
+  if (!WriteJSONEnd(result_name, elapsed_time_ms))
+    result = EXIT_FAILURE;
+
+  ProcessCoreThreadEvents();
   Core::CoreThreadShutdown();
-  RegTestHost::s_state.core_thread_handle = {};
+  s_locals.core_thread_handle = {};
   Core::ProcessShutdown();
   return result;
 }

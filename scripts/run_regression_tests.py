@@ -8,15 +8,15 @@ from functools import partial
 
 def is_game_path(path:str):
     lpath = path.lower()
-    for extension in ["cue", "chd", "psxgpu", "psxgpu.zst", "psxgpu.xz"]:
-        if path.endswith(extension):
+    for extension in ["cue", "chd", "psexe", "ps-exe", "psxgpu", "psxgpu.zst", "psxgpu.xz"]:
+        if lpath.endswith("." + extension):
             return True
     return False
 
 
 def run_regression_test(runner, destdir, dump_interval, frames, renderer, cargs, gamepath):
     args = [runner,
-            "-log", "Error",
+            "-log", "Info",
             "-dumpdir", destdir,
             "-dumpinterval", str(dump_interval),
             "-frames", str(frames),
@@ -26,8 +26,10 @@ def run_regression_test(runner, destdir, dump_interval, frames, renderer, cargs,
     args += ["--", gamepath]
 
     #print("Running '%s'" % (" ".join(args)))
-    subprocess.run(args)
-    return os.path.basename(gamepath)
+    result = subprocess.run(args)
+    if result.returncode != 0:
+        print("*** %s exited with code %d" % (os.path.basename(gamepath), result.returncode))
+    return (os.path.basename(gamepath), result.returncode == 0)
 
 
 def run_regression_tests(runner, gamedirs, destdir, dump_interval, frames, parallel, renderer, cargs):
@@ -46,21 +48,26 @@ def run_regression_tests(runner, gamedirs, destdir, dump_interval, frames, paral
 
     print("Found %u games" % len(gamepaths))
 
+    failed = 0
     if parallel <= 1:
         for game in gamepaths:
-            run_regression_test(runner, destdir, dump_interval, frames, renderer, cargs, game)
+            (filename, success) = run_regression_test(runner, destdir, dump_interval, frames, renderer, cargs, game)
+            failed += 0 if success else 1
     else:
         print("Processing %u games on %u processors" % (len(gamepaths), parallel))
         func = partial(run_regression_test, runner, destdir, dump_interval, frames, renderer, cargs)
         pool = multiprocessing.Pool(parallel)
         completed = 0
-        for filename in pool.imap_unordered(func, gamepaths, chunksize=1):
+        for (filename, success) in pool.imap_unordered(func, gamepaths, chunksize=1):
             completed += 1
+            failed += 0 if success else 1
             print("[%u%% %u/%u] %s" % ((completed * 100) // len(gamepaths), completed, len(gamepaths), filename))
         pool.close()
 
+    if failed > 0:
+        print("%u of %u games failed" % (failed, len(gamepaths)))
 
-    return True
+    return failed == 0
 
 
 if __name__ == "__main__":
@@ -96,7 +103,9 @@ if __name__ == "__main__":
         "metal": "Metal",
         "software": "Software",
     }
-    if args.renderer.lower() in renderer_map:
+    if args.renderer is None:
+        pass
+    elif args.renderer.lower() in renderer_map:
         args.renderer = renderer_map[args.renderer.lower()]
     else:
         print("Unknown renderer '%s'" % args.renderer)
