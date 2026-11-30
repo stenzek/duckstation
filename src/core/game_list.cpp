@@ -1770,8 +1770,8 @@ bool GameList::ParsePlayedTimeLine(char* line, std::string_view& serial, PlayedT
   const std::string_view last_played_time_tok(StringUtil::StripWhitespace(std::string_view(
     line + PLAYED_TIME_SERIAL_LENGTH + 1 + PLAYED_TIME_TOTAL_TIME_LENGTH + 1, PLAYED_TIME_LAST_TIME_LENGTH)));
 
-  const std::optional<u64> total_played_time(StringUtil::FromChars<u64>(total_played_time_tok));
-  const std::optional<u64> last_played_time(StringUtil::FromChars<u64>(last_played_time_tok));
+  const std::optional<u64> total_played_time(StringUtil::FromCharsExact<u64>(total_played_time_tok));
+  const std::optional<u64> last_played_time(StringUtil::FromCharsExact<u64>(last_played_time_tok));
   if (serial_tok.empty() || !last_played_time.has_value() || !total_played_time.has_value())
   {
     WARNING_LOG("Malformed line: '{}'", line);
