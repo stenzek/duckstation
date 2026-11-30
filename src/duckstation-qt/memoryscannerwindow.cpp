@@ -604,7 +604,7 @@ void MemoryScannerWindow::watchItemChanged(QTableWidgetItem* item)
       const MemoryWatchList::Entry& entry = m_watch.GetEntry(index);
       if (entry.is_signed)
       {
-        const std::optional<s32> value = StringUtil::FromChars<s32>(item->text().toStdString());
+        const std::optional<s32> value = StringUtil::FromCharsWithOptionalBase<s32>(item->text().toStdString());
         if (value.has_value())
           m_watch.SetEntryValue(index, static_cast<u32>(value.value()));
       }
