@@ -319,6 +319,28 @@ TEST(StringUtil, FromCharsWithOptionalBase)
   auto dec = StringUtil::FromCharsWithOptionalBase<int>("123");
   ASSERT_TRUE(dec.has_value());
   ASSERT_EQ(*dec, 123);
+
+  // Test uppercase hex prefix
+  ASSERT_EQ(StringUtil::FromCharsWithOptionalBase<int>("0XFF"), 255);
+
+  // Test hex default base, 0 and 0b are digits rather than prefixes
+  ASSERT_EQ(StringUtil::FromCharsWithOptionalBase<u32>("80012345", 16), 0x80012345u);
+  ASSERT_EQ(StringUtil::FromCharsWithOptionalBase<u32>("0x80012345", 16), 0x80012345u);
+  ASSERT_EQ(StringUtil::FromCharsWithOptionalBase<u32>("00012345", 16), 0x12345u);
+  ASSERT_EQ(StringUtil::FromCharsWithOptionalBase<u32>("0b1234", 16), 0xB1234u);
+
+  // Test decimal default base, no octal
+  ASSERT_EQ(StringUtil::FromCharsWithOptionalBase<int>("0123", 10), 123);
+  ASSERT_EQ(StringUtil::FromCharsWithOptionalBase<int>("0xFF", 10), 255);
+
+  // Test endptr
+  std::string_view endptr;
+  ASSERT_EQ(StringUtil::FromCharsWithOptionalBase<u32>("0x10+4", 16, &endptr), 0x10u);
+  ASSERT_EQ(endptr, "+4");
+
+  // Test invalid
+  ASSERT_FALSE(StringUtil::FromCharsWithOptionalBase<u32>("0x", 16).has_value());
+  ASSERT_FALSE(StringUtil::FromCharsWithOptionalBase<u32>("", 16).has_value());
 }
 
 TEST(StringUtil, FromCharsFloatingPoint)

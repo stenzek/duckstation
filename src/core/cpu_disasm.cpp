@@ -876,7 +876,7 @@ bool CPU::ParseSignedValue(std::string_view text, s64* value)
     return false;
 
   std::string_view end;
-  const std::optional<u64> parsed = StringUtil::FromCharsWithOptionalBase<u64>(text, &end);
+  const std::optional<u64> parsed = StringUtil::FromCharsWithOptionalBase<u64>(text, -1, &end);
   static constexpr u64 negative_limit = static_cast<u64>(std::numeric_limits<s64>::max()) + 1;
   if (!parsed.has_value() || !end.empty() ||
       parsed.value() > (negative ? negative_limit : static_cast<u64>(std::numeric_limits<s64>::max())))
@@ -899,7 +899,7 @@ bool CPU::ParseUnsignedValue(std::string_view text, u64* value)
 {
   text = StringUtil::StripWhitespace(text);
   std::string_view end;
-  const std::optional<u64> parsed = StringUtil::FromCharsWithOptionalBase<u64>(text, &end);
+  const std::optional<u64> parsed = StringUtil::FromCharsWithOptionalBase<u64>(text, -1, &end);
   if (!parsed.has_value() || !end.empty())
     return false;
   *value = parsed.value();

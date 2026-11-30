@@ -247,15 +247,20 @@ std::optional<T> StringUtil::FromChars(const std::string_view str, const int bas
 
 template<typename T>
   requires std::is_integral_v<T>
-std::optional<T> StringUtil::FromCharsWithOptionalBase(const std::string_view str,
+std::optional<T> StringUtil::FromCharsWithOptionalBase(const std::string_view str, const int default_base /*= -1*/,
                                                        std::string_view* const endptr /*= nullptr*/)
 {
   int base;
   std::string_view data;
-  if (str.starts_with("0x"))
+  if (str.starts_with("0x") || str.starts_with("0X"))
   {
     base = 16;
     data = str.substr(2);
+  }
+  else if (default_base >= 0)
+  {
+    base = default_base;
+    data = str;
   }
   else if (str.starts_with("0b"))
   {
@@ -355,7 +360,8 @@ std::string StringUtil::ToChars(const T value)
 #define X(T)                                                                                                           \
   template std::optional<T> StringUtil::FromChars<T>(const std::string_view, const int);                               \
   template std::optional<T> StringUtil::FromChars<T>(const std::string_view, const int, std::string_view* const);      \
-  template std::optional<T> StringUtil::FromCharsWithOptionalBase<T>(const std::string_view, std::string_view* const); \
+  template std::optional<T> StringUtil::FromCharsWithOptionalBase<T>(const std::string_view, const int,                \
+                                                                     std::string_view* const);                         \
   template std::string StringUtil::ToChars<T>(const T, const int);
 TO_FROM_CHARS_INTEGRAL_TYPES(X);
 #undef X
