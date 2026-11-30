@@ -785,7 +785,7 @@ void RegTestHost::PrintCommandLineHelp(const char* progname)
                        "    (0-1, scaled by stick sensitivity for axes) after frame completes. Frame 0 is before\n"
                        "    execution, after any save state is loaded. Can be repeated.\n");
   std::fprintf(stderr, "  -state <path>: Loads the specified save state after booting.\n");
-  std::fprintf(stderr, "  -log <level>: Sets the log level. Defaults to verbose.\n");
+  std::fprintf(stderr, "  -log <level>: Sets the log level. Defaults to info.\n");
   std::fprintf(stderr, "  -console: Enables console logging output.\n");
   std::fprintf(stderr, "  -pgxp: Enables PGXP.\n");
   std::fprintf(stderr, "  -pgxp-cpu: Forces PGXP CPU mode.\n");
@@ -1025,7 +1025,6 @@ bool RegTestHost::SetNewDataRoot(const std::string& filename)
     EmuFolders::DataRoot = std::move(dump_directory);
     SettingsInterface& si = *Core::GetBaseSettingsLayer();
     si.SetBoolValue(Settings::LOGGING_SECTION_NAME, "LogToFile", true);
-    si.SetStringValue(Settings::LOGGING_SECTION_NAME, "LogLevel", Settings::GetLogLevelName(Log::Level::Dev));
     Settings::UpdateLogConfig(si);
   }
 
