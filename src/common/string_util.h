@@ -74,6 +74,7 @@ std::optional<T> FromChars(const std::string_view str, const int base, std::stri
 
 /// Parses an integer with an optional 0x prefix. If default_base is negative, the 0b (binary) prefix is also accepted,
 /// and values without a prefix are decimal. Otherwise, values without a 0x prefix are in default_base.
+/// For signed types, a minus sign can precede the prefix.
 template<typename T>
   requires std::is_integral_v<T>
 std::optional<T> FromCharsWithOptionalBase(const std::string_view str, const int default_base = -1,

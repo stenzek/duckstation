@@ -4,6 +4,7 @@
 #include "common/string_util.h"
 
 #include <gtest/gtest.h>
+#include <limits>
 #include <string_view>
 #include <tuple>
 
@@ -333,8 +334,28 @@ TEST(StringUtil, FromCharsWithOptionalBase)
   ASSERT_EQ(StringUtil::FromCharsWithOptionalBase<int>("0123", 10), 123);
   ASSERT_EQ(StringUtil::FromCharsWithOptionalBase<int>("0xFF", 10), 255);
 
+  // Test negative, the sign precedes the prefix
+  ASSERT_EQ(StringUtil::FromCharsWithOptionalBase<s32>("-16"), -16);
+  ASSERT_EQ(StringUtil::FromCharsWithOptionalBase<s32>("-010"), -10);
+  ASSERT_EQ(StringUtil::FromCharsWithOptionalBase<s32>("-0x10"), -16);
+  ASSERT_EQ(StringUtil::FromCharsWithOptionalBase<s32>("-0b10"), -2);
+  ASSERT_EQ(StringUtil::FromCharsWithOptionalBase<s32>("-0x10", 10), -16);
+  ASSERT_EQ(StringUtil::FromCharsWithOptionalBase<s32>("-10", 16), -16);
+  ASSERT_EQ(StringUtil::FromCharsWithOptionalBase<s32>("-0"), 0);
+  ASSERT_EQ(StringUtil::FromCharsWithOptionalBase<s8>("-0x80"), -128);
+  ASSERT_EQ(StringUtil::FromCharsWithOptionalBase<s32>("-2147483648"), std::numeric_limits<s32>::min());
+  ASSERT_EQ(StringUtil::FromCharsWithOptionalBase<s32>("-0x80000000"), std::numeric_limits<s32>::min());
+  ASSERT_EQ(StringUtil::FromCharsWithOptionalBase<s64>("-0x8000000000000000"), std::numeric_limits<s64>::min());
+  for (const std::string_view str :
+       {"-", "--5", "-0x", "0x-10", "-0x-10", "0b-1", "-junk", "-2147483649", "-0xffffffff", "0xffffffff"})
+    ASSERT_FALSE(StringUtil::FromCharsWithOptionalBase<s32>(str).has_value()) << str;
+  ASSERT_FALSE(StringUtil::FromCharsWithOptionalBase<s8>("-129").has_value());
+  ASSERT_FALSE(StringUtil::FromCharsWithOptionalBase<u32>("-0x10").has_value());
+
   // Test endptr
   std::string_view endptr;
+  ASSERT_EQ(StringUtil::FromCharsWithOptionalBase<s32>("-0x5 (0xfb)", -1, &endptr), -5);
+  ASSERT_EQ(endptr, " (0xfb)");
   ASSERT_EQ(StringUtil::FromCharsWithOptionalBase<u32>("0x10+4", 16, &endptr), 0x10u);
   ASSERT_EQ(endptr, "+4");
 

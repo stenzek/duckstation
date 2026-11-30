@@ -9,6 +9,7 @@
 #include <charconv>
 #include <cstdio>
 #include <iomanip>
+#include <limits>
 #include <memory>
 
 #ifndef __APPLE__
@@ -250,6 +251,21 @@ template<typename T>
 std::optional<T> StringUtil::FromCharsWithOptionalBase(const std::string_view str, const int default_base /*= -1*/,
                                                        std::string_view* const endptr /*= nullptr*/)
 {
+  // The sign comes before the prefix. Parse as unsigned, because the magnitude of the minimum value doesn't fit in T.
+  if constexpr (std::is_signed_v<T>)
+  {
+    if (str.starts_with('-'))
+    {
+      using UnsignedT = std::make_unsigned_t<T>;
+      const std::optional<UnsignedT> magnitude =
+        FromCharsWithOptionalBase<UnsignedT>(str.substr(1), default_base, endptr);
+      if (!magnitude.has_value() || magnitude.value() > (static_cast<UnsignedT>(std::numeric_limits<T>::max()) + 1u))
+        return std::nullopt;
+
+      return static_cast<T>(UnsignedT{0} - magnitude.value());
+    }
+  }
+
   int base;
   std::string_view data;
   if (str.starts_with("0x") || str.starts_with("0X"))
@@ -272,6 +288,10 @@ std::optional<T> StringUtil::FromCharsWithOptionalBase(const std::string_view st
     base = 10;
     data = str;
   }
+
+  // The sign can't come after the prefix.
+  if (data.starts_with('-'))
+    return std::nullopt;
 
   if (endptr)
     return FromChars<T>(data, base, endptr);
