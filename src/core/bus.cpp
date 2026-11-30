@@ -555,7 +555,7 @@ void* Bus::GetFastmemBase(bool isc)
     return isc ? nullptr : s_locals.fastmem_arena.BasePointer();
 #endif
   if (g_settings.cpu_fastmem_mode == CPUFastmemMode::LUT)
-    return reinterpret_cast<u8*>(s_locals.fastmem_lut + (isc ? (FASTMEM_LUT_SIZE * sizeof(void*)) : 0));
+    return reinterpret_cast<u8*>(s_locals.fastmem_lut + (isc ? FASTMEM_LUT_SIZE : 0));
 
   return nullptr;
 }

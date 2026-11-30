@@ -154,6 +154,23 @@ TEST_F(BusMemory, CacheIsolationPreservesKSEG1RAMWindow)
   }
 }
 
+TEST_F(BusMemory, CacheIsolatedLUTFastmemBaseIsWithinLUT)
+{
+  CPUTestHarness::ResetMemory(CPURAMSize::Default, CPUFastmemMode::LUT);
+  u8** const lut = static_cast<u8**>(Bus::GetFastmemBase(false));
+  u8** const isc_lut = static_cast<u8**>(Bus::GetFastmemBase(true));
+  ASSERT_EQ(isc_lut, lut + Bus::FASTMEM_LUT_SIZE);
+
+  // Nothing is directly mapped with the cache isolated, accesses have to fault and go through the handlers.
+  for (const u32 address : {0x00100000u, 0x80100000u, 0xA0100000u})
+  {
+    SCOPED_TRACE(address);
+    const u32 index = address >> Bus::FASTMEM_LUT_PAGE_SHIFT;
+    EXPECT_EQ(lut[index] + address, g_bus.ram + (address & g_bus.ram_mask));
+    EXPECT_EQ(reinterpret_cast<uintptr_t>(isc_lut[index]) + address, 0u);
+  }
+}
+
 TEST_F(BusMemory, MemoryRegionsRecognizeRAMMirrors)
 {
   for (const CPURAMSize size : {CPURAMSize::Default, CPURAMSize::Expanded4MB, CPURAMSize::Expanded8MB})
