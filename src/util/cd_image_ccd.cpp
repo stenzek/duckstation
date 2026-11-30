@@ -128,7 +128,7 @@ bool CDImageCCD::OpenAndParse(const char* path, Error* error)
     auto key_it = section_it->second.find(key);
     if (key_it == section_it->second.end())
       return std::nullopt;
-    return StringUtil::FromCharsWithOptionalBase<s32>(key_it->second);
+    return StringUtil::FromCharsWithOptionalBase<s32>(key_it->second, 10);
   };
 
   const std::optional<s32> toc_entries = get_int_value("Disc", "TocEntries");

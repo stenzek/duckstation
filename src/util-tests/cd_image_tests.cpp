@@ -9,6 +9,7 @@
 #include "common/error.h"
 #include "common/file_system.h"
 #include "common/path.h"
+#include "common/scoped_guard.h"
 #include "common/types.h"
 
 #include <fmt/format.h>
@@ -17,6 +18,7 @@
 #include <array>
 #include <cstring>
 #include <string>
+#include <vector>
 
 namespace {
 
@@ -136,6 +138,31 @@ TEST(CDImage, CueMode1_2048ReadsAsRaw)
   ASSERT_TRUE(image->ReadRawSector(sector.data(), nullptr));
   ExpectSyncAndHeader(sector, 0x01, 2 * CDImage::FRAMES_PER_SECOND);
   EXPECT_EQ(std::memcmp(&sector[16], payload.data(), payload.size()), 0);
+}
+
+TEST(CDImage, CcdZeroPaddedValuesAreDecimal)
+{
+  TempFile ccd("duckstation_cd_image_ccd", "ccd");
+  ASSERT_TRUE(ccd.IsValid());
+  ASSERT_TRUE(FileSystem::WriteStringToFile(ccd.GetPath().c_str(), "[CloneCD]\nVersion=3\n[Disc]\nTocEntries=03\n"
+                                                                   "[Entry 0]\nPoint=0xa2\nControl=0x00\nPLBA=020\n"
+                                                                   "[Entry 1]\nPoint=0x01\nControl=0x04\nPLBA=0\n"
+                                                                   "[Entry 2]\nPoint=02\nControl=0x00\nPLBA=08\n"
+                                                                   "[TRACK 1]\nMODE=02\nINDEX 1=00\n"
+                                                                   "[TRACK 2]\nMODE=00\nINDEX 1=010\n"));
+
+  // Must be deleted after the image is closed, otherwise it fails on Windows.
+  const std::string img_path = Path::ReplaceExtension(ccd.GetPath(), "img");
+  const ScopedGuard delete_img = [&img_path]() { FileSystem::DeleteFile(img_path.c_str()); };
+  const std::vector<u8> img(20 * CDImage::RAW_SECTOR_SIZE);
+  ASSERT_TRUE(FileSystem::WriteBinaryFile(img_path.c_str(), img));
+
+  Error error;
+  std::unique_ptr<CDImage> image = CDImage::Open(ccd.GetPath().c_str(), false, &error);
+  ASSERT_TRUE(image) << error.GetDescription();
+  ASSERT_EQ(image->GetTrackCount(), 2u);
+  EXPECT_EQ(image->GetTrackLength(1), 2u * CDImage::FRAMES_PER_SECOND + 10u); // includes pregap
+  EXPECT_EQ(image->GetTrackLength(2), 10u);
 }
 
 TEST(CDImage, Iso2048DetectedAsMode1)
