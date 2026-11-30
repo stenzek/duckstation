@@ -75,13 +75,11 @@ void MemoryEditorWindow::onMemoryViewTopAddressChanged(size_t address)
 
 void MemoryEditorWindow::onAddressEditingFinished()
 {
-  QString address_str = m_ui.address->text();
-  if (address_str.startsWith(QStringLiteral("0x")) || address_str.startsWith(QStringLiteral("0X")))
-    address_str = address_str.mid(2);
-
+  const std::string address_str = m_ui.address->text().trimmed().toStdString();
+  std::string_view remaining;
   const std::optional<VirtualMemoryAddress> address =
-    StringUtil::FromChars<VirtualMemoryAddress>(address_str.toStdString(), 16);
-  if (!address.has_value())
+    StringUtil::FromCharsWithOptionalBase<VirtualMemoryAddress>(address_str, 16, &remaining);
+  if (!address.has_value() || !remaining.empty())
   {
     m_ui.address->setText(formatAddress(static_cast<VirtualMemoryAddress>(m_ui.memoryView->topAddress())));
     return;
