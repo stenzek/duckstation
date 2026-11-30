@@ -6676,7 +6676,7 @@ void FullscreenUI::DrawAchievementsSettingsPage(std::unique_lock<Threading::Mute
     if (bsi->ContainsValue(Settings::ACHIEVEMENTS_SECTION_NAME, "Token"))
     {
       const TinyString ts_string = Host::FormatRelativeDateTime(
-        static_cast<std::time_t>(StringUtil::FromChars<s64>(
+        static_cast<std::time_t>(StringUtil::FromCharsExact<s64>(
                                    bsi->GetTinyStringValue(Settings::ACHIEVEMENTS_SECTION_NAME, "LoginTimestamp", "0"))
                                    .value_or(0)),
         false, false);
