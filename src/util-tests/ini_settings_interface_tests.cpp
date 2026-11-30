@@ -390,6 +390,21 @@ TEST(INISettingsInterface, GetIntValueInvalid)
   EXPECT_FALSE(si.FindIntValue("S", "key", &val));
 }
 
+TEST(INISettingsInterface, GetNumericValueTrailingCharacters)
+{
+  INISettingsInterface si;
+  si.LoadFromString("[S]\nint = 4x\nuint = 100%\nfloat = 1.5f\ndouble = 2.5 hz\nintfloat = 1.5\n"
+                    "comment = 8 # comment\nblank =\n");
+  EXPECT_EQ(si.GetIntValue("S", "int", -1), -1);
+  EXPECT_EQ(si.GetUIntValue("S", "uint", 1), 1u);
+  EXPECT_EQ(si.GetFloatValue("S", "float", 0.5f), 0.5f);
+  EXPECT_EQ(si.GetDoubleValue("S", "double", 0.5), 0.5);
+  EXPECT_EQ(si.GetIntValue("S", "intfloat", -1), -1);
+  EXPECT_EQ(si.GetIntValue("S", "comment", -1), 8);
+  EXPECT_EQ(si.GetIntValue("S", "blank", -1), -1);
+  EXPECT_FALSE(si.GetBoolValue("S", "blank", false));
+}
+
 TEST(INISettingsInterface, GetIntValueMissing)
 {
   INISettingsInterface si;

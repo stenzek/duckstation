@@ -14,7 +14,7 @@ NEVER_INLINE bool SettingsInterface::FindIntValue(const char* section, const cha
   if (!LookupValue(section, key, &str_value))
     return false;
 
-  const std::optional<s32> parsed = StringUtil::FromChars<s32>(str_value, 10);
+  const std::optional<s32> parsed = StringUtil::FromCharsExact<s32>(str_value, 10);
   if (!parsed.has_value())
     return false;
 
@@ -28,7 +28,7 @@ NEVER_INLINE bool SettingsInterface::FindUIntValue(const char* section, const ch
   if (!LookupValue(section, key, &str_value))
     return false;
 
-  const std::optional<u32> parsed = StringUtil::FromChars<u32>(str_value, 10);
+  const std::optional<u32> parsed = StringUtil::FromCharsExact<u32>(str_value, 10);
   if (!parsed.has_value())
     return false;
 
@@ -42,7 +42,7 @@ NEVER_INLINE bool SettingsInterface::FindFloatValue(const char* section, const c
   if (!LookupValue(section, key, &str_value))
     return false;
 
-  const std::optional<float> parsed = StringUtil::FromChars<float>(str_value);
+  const std::optional<float> parsed = StringUtil::FromCharsExact<float>(str_value);
   if (!parsed.has_value())
     return false;
 
@@ -56,7 +56,7 @@ NEVER_INLINE bool SettingsInterface::FindDoubleValue(const char* section, const 
   if (!LookupValue(section, key, &str_value))
     return false;
 
-  const std::optional<double> parsed = StringUtil::FromChars<double>(str_value);
+  const std::optional<double> parsed = StringUtil::FromCharsExact<double>(str_value);
   if (!parsed.has_value())
     return false;
 
