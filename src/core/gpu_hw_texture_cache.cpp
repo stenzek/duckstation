@@ -2488,8 +2488,8 @@ bool GPUTextureCache::VRAMReplacementName::Parse(const std::string_view file_tit
   if (file_title.length() != 43)
     return false;
 
-  const std::optional<u64> high_value = StringUtil::FromChars<u64>(file_title.substr(11, 16), 16);
-  const std::optional<u64> low_value = StringUtil::FromChars<u64>(file_title.substr(11 + 16), 16);
+  const std::optional<u64> high_value = StringUtil::FromCharsExact<u64>(file_title.substr(11, 16), 16);
+  const std::optional<u64> low_value = StringUtil::FromCharsExact<u64>(file_title.substr(11 + 16), 16);
   if (!high_value.has_value() || !low_value.has_value())
     return false;
 
@@ -2569,7 +2569,7 @@ bool GPUTextureCache::TextureReplacementName::Parse(const std::string_view file_
   // src_hash
   token = file_title.substr(start_pos, end_pos - start_pos);
   std::optional<u64> val64;
-  if (token.size() != 16 || !(val64 = StringUtil::FromChars<u64>(token, 16)).has_value())
+  if (token.size() != 16 || !(val64 = StringUtil::FromCharsExact<u64>(token, 16)).has_value())
     return false;
   src_hash = val64.value();
 
@@ -2582,7 +2582,7 @@ bool GPUTextureCache::TextureReplacementName::Parse(const std::string_view file_
 
     // pal_hash
     token = file_title.substr(start_pos, end_pos - start_pos);
-    if (token.size() != 16 || !(val64 = StringUtil::FromChars<u64>(token, 16)).has_value())
+    if (token.size() != 16 || !(val64 = StringUtil::FromCharsExact<u64>(token, 16)).has_value())
       return false;
     pal_hash = val64.value();
     start_pos = end_pos + 1;
@@ -2593,7 +2593,7 @@ bool GPUTextureCache::TextureReplacementName::Parse(const std::string_view file_
     // src_width
     token = file_title.substr(start_pos, end_pos - start_pos);
     std::optional<u16> val16;
-    if (!(val16 = StringUtil::FromChars<u16>(token)).has_value())
+    if (!(val16 = StringUtil::FromCharsExact<u16>(token)).has_value())
       return false;
     src_width = val16.value();
     if (src_width == 0)
@@ -2605,7 +2605,7 @@ bool GPUTextureCache::TextureReplacementName::Parse(const std::string_view file_
 
     // src_height
     token = file_title.substr(start_pos, end_pos - start_pos);
-    if (!(val16 = StringUtil::FromChars<u16>(token)).has_value())
+    if (!(val16 = StringUtil::FromCharsExact<u16>(token)).has_value())
       return false;
     src_height = val16.value();
     if (src_height == 0)
@@ -2617,7 +2617,7 @@ bool GPUTextureCache::TextureReplacementName::Parse(const std::string_view file_
 
     // offset_x
     token = file_title.substr(start_pos, end_pos - start_pos);
-    if (!(val16 = StringUtil::FromChars<u16>(token)).has_value())
+    if (!(val16 = StringUtil::FromCharsExact<u16>(token)).has_value())
       return false;
     offset_x = val16.value();
     start_pos = end_pos + 1;
@@ -2627,7 +2627,7 @@ bool GPUTextureCache::TextureReplacementName::Parse(const std::string_view file_
 
     // offset_y
     token = file_title.substr(start_pos, end_pos - start_pos);
-    if (!(val16 = StringUtil::FromChars<u16>(token)).has_value())
+    if (!(val16 = StringUtil::FromCharsExact<u16>(token)).has_value())
       return false;
     offset_y = val16.value();
     start_pos = end_pos + 1;
@@ -2637,7 +2637,7 @@ bool GPUTextureCache::TextureReplacementName::Parse(const std::string_view file_
 
     // width
     token = file_title.substr(start_pos, end_pos - start_pos);
-    if (!(val16 = StringUtil::FromChars<u16>(token)).has_value())
+    if (!(val16 = StringUtil::FromCharsExact<u16>(token)).has_value())
       return false;
     width = val16.value();
     if (width == 0)
@@ -2649,7 +2649,7 @@ bool GPUTextureCache::TextureReplacementName::Parse(const std::string_view file_
 
     // height
     token = file_title.substr(start_pos, end_pos - start_pos);
-    if (!(val16 = StringUtil::FromChars<u16>(token)).has_value())
+    if (!(val16 = StringUtil::FromCharsExact<u16>(token)).has_value())
       return false;
     height = val16.value();
     if (height == 0)
@@ -2662,7 +2662,7 @@ bool GPUTextureCache::TextureReplacementName::Parse(const std::string_view file_
     // pal_min
     token = file_title.substr(start_pos + 1, end_pos - start_pos - 1);
     std::optional<u8> val8;
-    if (!(val8 = StringUtil::FromChars<u8>(token)).has_value())
+    if (!(val8 = StringUtil::FromCharsExact<u8>(token)).has_value())
       return false;
     pal_min = val8.value();
     start_pos = end_pos + 1;
@@ -2690,7 +2690,7 @@ bool GPUTextureCache::TextureReplacementName::Parse(const std::string_view file_
     // src_width
     token = file_title.substr(start_pos, end_pos - start_pos);
     std::optional<u16> val16;
-    if (!(val16 = StringUtil::FromChars<u16>(token)).has_value())
+    if (!(val16 = StringUtil::FromCharsExact<u16>(token)).has_value())
       return false;
     src_width = val16.value();
     if (src_width == 0)
@@ -2702,7 +2702,7 @@ bool GPUTextureCache::TextureReplacementName::Parse(const std::string_view file_
 
     // src_height
     token = file_title.substr(start_pos, end_pos - start_pos);
-    if (!(val16 = StringUtil::FromChars<u16>(token)).has_value())
+    if (!(val16 = StringUtil::FromCharsExact<u16>(token)).has_value())
       return false;
     src_height = val16.value();
     if (src_height == 0)
@@ -2714,7 +2714,7 @@ bool GPUTextureCache::TextureReplacementName::Parse(const std::string_view file_
 
     // offset_x
     token = file_title.substr(start_pos, end_pos - start_pos);
-    if (!(val16 = StringUtil::FromChars<u16>(token)).has_value())
+    if (!(val16 = StringUtil::FromCharsExact<u16>(token)).has_value())
       return false;
     offset_x = val16.value();
     start_pos = end_pos + 1;
@@ -2724,7 +2724,7 @@ bool GPUTextureCache::TextureReplacementName::Parse(const std::string_view file_
 
     // offset_y
     token = file_title.substr(start_pos, end_pos - start_pos);
-    if (!(val16 = StringUtil::FromChars<u16>(token)).has_value())
+    if (!(val16 = StringUtil::FromCharsExact<u16>(token)).has_value())
       return false;
     offset_y = val16.value();
     start_pos = end_pos + 1;
@@ -2734,7 +2734,7 @@ bool GPUTextureCache::TextureReplacementName::Parse(const std::string_view file_
 
     // width
     token = file_title.substr(start_pos, end_pos - start_pos);
-    if (!(val16 = StringUtil::FromChars<u16>(token)).has_value())
+    if (!(val16 = StringUtil::FromCharsExact<u16>(token)).has_value())
       return false;
     width = val16.value();
     if (width == 0)
