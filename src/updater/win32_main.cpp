@@ -50,7 +50,8 @@ int WINAPI wWinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPWSTR lpCmdLi
     return 1;
   }
 
-  const int parent_process_id = StringUtil::FromChars<int>(StringUtil::WideStringToUTF8String(argv[0])).value_or(0);
+  const int parent_process_id =
+    StringUtil::FromCharsExact<int>(StringUtil::WideStringToUTF8String(argv[0])).value_or(0);
   std::string destination_directory = Path::ToNativePath(StringUtil::WideStringToUTF8String(argv[1]));
   std::string staging_directory = Path::Combine(destination_directory, "UPDATE_STAGING");
   std::string zip_path = Path::ToNativePath(StringUtil::WideStringToUTF8String(argv[2]));

@@ -87,7 +87,7 @@ int main(int argc, char* argv[])
     return EXIT_FAILURE;
   }
 
-  const int parent_process_id = StringUtil::FromChars<int>(argv[1]).value_or(0);
+  const int parent_process_id = StringUtil::FromCharsExact<int>(argv[1]).value_or(0);
   std::string zip_path = argv[2];
   std::string staging_directory = argv[3];
   std::string destination_directory = argv[4];
