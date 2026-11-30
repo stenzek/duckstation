@@ -92,9 +92,17 @@ template<typename T>
   requires std::is_integral_v<T>
 inline std::optional<T> FromCharsExact(const std::string_view str, const int base = 10)
 {
-  std::string_view end;
-  const std::optional<T> value = FromChars<T>(str, base, &end);
-  return end.empty() ? value : std::nullopt;
+  // The bool version only accepts whole words, so it is already exact.
+  if constexpr (std::is_same_v<T, bool>)
+  {
+    return FromChars<T>(str, base);
+  }
+  else
+  {
+    std::string_view end;
+    const std::optional<T> value = FromChars<T>(str, base, &end);
+    return end.empty() ? value : std::nullopt;
+  }
 }
 
 template<typename T>

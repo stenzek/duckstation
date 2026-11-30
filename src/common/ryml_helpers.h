@@ -101,7 +101,7 @@ inline bool GetIntFromObject(const ryml::ConstNodeRef& object, std::string_view 
     return false;
   }
 
-  const std::optional<T> opt_value = StringUtil::FromChars<T>(to_stringview(val));
+  const std::optional<T> opt_value = StringUtil::FromCharsExact<T>(to_stringview(val));
   if (!opt_value.has_value())
   {
     GENERIC_LOG(Log::Channel::Log, Log::Level::Error, Log::Color::StrongOrange, "Unexpected non-uint value in {}", key);
@@ -127,7 +127,7 @@ static inline bool GetFloatFromObject(const ryml::ConstNodeRef& object, std::str
     return false;
   }
 
-  const std::optional<float> opt_value = StringUtil::FromChars<float>(to_stringview(val));
+  const std::optional<float> opt_value = StringUtil::FromCharsExact<float>(to_stringview(val));
   if (!opt_value.has_value())
   {
     GENERIC_LOG(Log::Channel::Log, Log::Level::Error, Log::Color::StrongOrange, "Unexpected non-float value in {}",
@@ -150,7 +150,7 @@ inline std::optional<T> GetOptionalTFromObject(const ryml::ConstNodeRef& object,
     const c4::csubstr val = member.val();
     if (!val.empty())
     {
-      ret = StringUtil::FromChars<T>(to_stringview(val));
+      ret = StringUtil::FromCharsExact<T>(to_stringview(val));
       if (!ret.has_value())
       {
         if constexpr (std::is_same_v<T, bool>)

@@ -1823,7 +1823,7 @@ bool GameDatabase::ParseYamlEntry(Entry* entry, const ryml::ConstNodeRef& value)
         std::optional<u16> height;
         if (next = StringUtil::StripWhitespace(next);
             !next.empty() && next.front() == 'x' &&
-            (height = StringUtil::FromChars<u16>(StringUtil::StripWhitespace(next.substr(1)), 10)).has_value())
+            (height = StringUtil::FromCharsExact<u16>(StringUtil::StripWhitespace(next.substr(1)), 10)).has_value())
         {
           // Clamp it here to avoid doing so at apply time.
           entry->gpu_filter_framebuffer_uploads_minimum_width.set(

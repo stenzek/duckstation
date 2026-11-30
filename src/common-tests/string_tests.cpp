@@ -358,6 +358,11 @@ TEST(StringUtil, FromCharsExact)
   ASSERT_EQ(StringUtil::FromCharsExact<float>("0.5"), 0.5f);
   ASSERT_FALSE(StringUtil::FromCharsExact<float>("").has_value());
   ASSERT_FALSE(StringUtil::FromCharsExact<float>("0.5x").has_value());
+
+  ASSERT_EQ(StringUtil::FromCharsExact<bool>("true"), true);
+  ASSERT_EQ(StringUtil::FromCharsExact<bool>("0"), false);
+  ASSERT_FALSE(StringUtil::FromCharsExact<bool>("truex").has_value());
+  ASSERT_FALSE(StringUtil::FromCharsExact<bool>("").has_value());
 }
 
 TEST(StringUtil, FromCharsFloatingPoint)
