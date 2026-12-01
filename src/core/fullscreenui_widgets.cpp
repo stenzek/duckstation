@@ -118,6 +118,7 @@ static void AppendFooterTextItems(SmallStringBase& dest,
 static void BeginMenuButtonDrawSplit();
 static void EndMenuButtonDrawSplit();
 static void SetMenuButtonSplitLayer(int layer);
+static void DetailsPanelWrappedText(const TextStyle& style, std::string_view text, u32 max_lines);
 static void DrawMenuButtonFrameAt(const ImVec2& frame_min, const ImVec2& frame_max, u32 col, bool border);
 static void DrawMenuButtonFrameAtOnCurrentLayer(const ImVec2& frame_min, const ImVec2& frame_max, u32 col, bool border);
 static void PostDrawMenuButtonFrame();
@@ -3392,6 +3393,14 @@ void FullscreenUI::DrawMenuButtonFrame(const ImVec2& p_min, const ImVec2& p_max,
   }
 }
 
+void FullscreenUI::DrawMenuButtonBackground(u32 color)
+{
+  SetMenuButtonSplitLayer(MENU_BUTTON_SPLIT_LAYER_BACKGROUND);
+  ImGui::RenderFrame(ImGui::GetItemRectMin(), ImGui::GetItemRectMax(), color, false,
+                     LayoutScale(LAYOUT_MENU_ITEM_BORDER_ROUNDING));
+  SetMenuButtonSplitLayer(MENU_BUTTON_SPLIT_LAYER_FOREGROUND);
+}
+
 void FullscreenUI::DrawMenuButtonFrameAt(const ImVec2& frame_min, const ImVec2& frame_max, u32 col, bool border)
 {
   SetMenuButtonSplitLayer(MENU_BUTTON_SPLIT_LAYER_HIGHLIGHT);
@@ -3948,6 +3957,184 @@ float FullscreenUI::DrawPill(ImDrawList* dl, const ImVec2& pos, float height, st
   dl->AddRectFilled(pos, pos_max, bg_color, (rounding < 0.0f) ? (height * 0.5f) : rounding);
   RenderText(dl, pos + (size - MeasureText(style, text)) * 0.5f, style, text);
   return size.x;
+}
+
+void FullscreenUI::BeginSegmentedList()
+{
+  BeginScrollFade();
+  BeginMenuButtons(0, 0.0f, LAYOUT_MENU_BUTTON_X_PADDING, LAYOUT_MENU_BUTTON_Y_PADDING, 0.0f,
+                   LAYOUT_SEGMENTED_LIST_SPACING);
+}
+
+void FullscreenUI::EndSegmentedList()
+{
+  EndMenuButtons();
+  EndScrollFade();
+}
+
+bool FullscreenUI::SegmentedListItem(std::string_view str_id, float height, ImRect* item_bb, bool* visible,
+                                     bool* hovered)
+{
+  const bool pressed = MenuButtonFrame(str_id, height, true, item_bb, visible, hovered);
+  if (!*visible)
+    return pressed;
+
+  DrawMenuButtonBackground(
+    ImGui::GetColorU32(ModAlpha(UIStyle.SurfaceRaisedColor, LAYOUT_SEGMENTED_LIST_BACKGROUND_ALPHA)));
+
+  if (GImGui->NavJustMovedToId == ImGui::GetItemID())
+  {
+    const ImVec2 fade_margin = ImVec2(0.0f, LayoutScale(LAYOUT_SCROLL_FADE_HEIGHT));
+    ImGui::ScrollToRect(ImGui::GetCurrentWindow(),
+                        ImRect(ImGui::GetItemRectMin() - fade_margin, ImGui::GetItemRectMax() + fade_margin),
+                        ImGuiScrollFlags_KeepVisibleEdgeY);
+  }
+
+  return pressed;
+}
+
+void FullscreenUI::DrawProgressBar(ImDrawList* dl, const ImRect& rect, float frac, u32 bg_color, u32 fill_color,
+                                   float rounding)
+{
+  dl->AddRectFilled(rect.Min, rect.Max, bg_color, rounding);
+
+  frac = std::clamp(frac, 0.0f, 1.0f);
+  if (frac > 0.0f)
+    dl->AddRectFilled(rect.Min, ImVec2(rect.Min.x + rect.GetWidth() * frac, rect.Max.y), fill_color, rounding);
+}
+
+void FullscreenUI::DrawAchievementProgressRing(ImDrawList* dl, const ImRect& rect, u32 unlocked, u32 unlocked_hardcore,
+                                               u32 total)
+{
+  // same colours as the game list in the Qt interface
+  static constexpr u32 UNLOCKED_COLOR = IM_COL32(248, 183, 5, 255);
+  static constexpr u32 HARDCORE_COLOR = IM_COL32(44, 151, 250, 255);
+  static constexpr u32 TICK_COLOR = IM_COL32(0, 0, 0, 170);
+  static constexpr u32 NUM_DASHES = 10;
+
+  const ImVec2 center = rect.GetCenter();
+  const float outer_radius = std::min(rect.GetWidth(), rect.GetHeight()) * 0.5f;
+  const float thickness = LayoutScale(2.5f);
+  const float radius = outer_radius - thickness * 0.5f;
+  const u32 track_color = ImGui::GetColorU32(ModAlpha(UIStyle.BackgroundTextColor, 0.25f));
+  const auto draw_arc = [&dl, &center, &radius](float start, float end, u32 color, float arc_thickness) {
+    if (end <= start)
+      return;
+
+    dl->PathArcTo(center, radius, (start * 2.0f - 0.5f) * IM_PI, (end * 2.0f - 0.5f) * IM_PI);
+    dl->PathStroke(color, arc_thickness);
+  };
+
+  if (total == 0)
+  {
+    const float dash_thickness = LayoutScale(1.5f);
+    for (u32 i = 0; i < NUM_DASHES; i++)
+    {
+      const float start = static_cast<float>(i) / static_cast<float>(NUM_DASHES);
+      draw_arc(start, start + 0.55f / static_cast<float>(NUM_DASHES), track_color, dash_thickness);
+    }
+    return;
+  }
+
+  const u32 total_unlocked = std::min(std::max(unlocked, unlocked_hardcore), total);
+  if (total_unlocked == total)
+  {
+    dl->AddCircleFilled(center, outer_radius, ImGui::GetColorU32(UNLOCKED_COLOR));
+    dl->PathLineTo(center + ImVec2(outer_radius * -0.45f, 0.0f));
+    dl->PathLineTo(center + ImVec2(outer_radius * -0.1f, outer_radius * 0.35f));
+    dl->PathLineTo(center + ImVec2(outer_radius * 0.45f, outer_radius * -0.35f));
+    dl->PathStroke(ImGui::GetColorU32(TICK_COLOR), LayoutScale(2.0f));
+    return;
+  }
+
+  const float hardcore_frac = static_cast<float>(std::min(unlocked_hardcore, total)) / static_cast<float>(total);
+  const float unlocked_frac = static_cast<float>(total_unlocked) / static_cast<float>(total);
+  dl->AddCircle(center, radius, track_color, 0, thickness);
+  draw_arc(0.0f, hardcore_frac, ImGui::GetColorU32(HARDCORE_COLOR), thickness);
+  draw_arc(hardcore_frac, unlocked_frac, ImGui::GetColorU32(UNLOCKED_COLOR), thickness);
+}
+
+void FullscreenUI::DetailsPanelLine(InlineRun& run, float height)
+{
+  ImGuiWindow* const window = ImGui::GetCurrentWindow();
+  const ImVec2 pos = window->DC.CursorPos;
+  ImGui::ItemSize(ImVec2(0.0f, height));
+  if (!window->SkipItems)
+    run.Draw(window->DrawList, ImRect(pos, ImVec2(window->WorkRect.Max.x, pos.y + height)));
+}
+
+void FullscreenUI::DetailsPanelTitle(std::string_view text, u32 max_lines /* = 1 */)
+{
+  DetailsPanelWrappedText(UIStyle.HeadingText.WithWeight(UIStyle.ExtraBoldFontWeight), text, max_lines);
+}
+
+void FullscreenUI::DetailsPanelText(std::string_view text, u32 max_lines)
+{
+  DetailsPanelWrappedText(UIStyle.SmallMutedText, text, max_lines);
+}
+
+void FullscreenUI::DetailsPanelWrappedText(const TextStyle& style, std::string_view text, u32 max_lines)
+{
+  ImGuiWindow* const window = ImGui::GetCurrentWindow();
+  const ImVec2 pos = window->DC.CursorPos;
+  const float wrap_width = window->WorkRect.Max.x - pos.x;
+  const float height = std::min(
+    UIStyle.Font->CalcTextSizeA(style.font_size, style.font_weight, FLT_MAX, wrap_width, IMSTR_START_END(text)).y,
+    style.font_size * static_cast<float>(max_lines));
+  ImGui::ItemSize(ImVec2(0.0f, height));
+  if (window->SkipItems)
+    return;
+
+  const ImRect bb(pos, ImVec2(window->WorkRect.Max.x, pos.y + height));
+  RenderShadowedTextClipped(window->DrawList, UIStyle.Font, style.font_size, style.font_weight, bb.Min, bb.Max,
+                            ImGui::GetColorU32(style.color), text, nullptr, ImVec2(0.0f, 0.0f), wrap_width, &bb);
+}
+
+float FullscreenUI::GetDetailsPanelStatsHeight()
+{
+  return UIStyle.TitleText.font_size + LayoutScale(LAYOUT_DETAILS_PANEL_STAT_SPACING) +
+         UIStyle.SmallMutedText.font_size;
+}
+
+void FullscreenUI::DetailsPanelStats(std::span<const std::pair<std::string_view, std::string_view>> stats)
+{
+  ImGuiWindow* const window = ImGui::GetCurrentWindow();
+  const ImVec2 pos = window->DC.CursorPos;
+  const float height = GetDetailsPanelStatsHeight();
+  ImGui::ItemSize(ImVec2(0.0f, height));
+  if (window->SkipItems)
+    return;
+
+  const float column_width = ImFloor((window->WorkRect.Max.x - pos.x) / static_cast<float>(stats.size()));
+  const float label_y = pos.y + height - UIStyle.SmallMutedText.font_size;
+  float x = pos.x;
+  for (const auto& [value, label] : stats)
+  {
+    const float max_x = x + column_width - LayoutScale(8.0f);
+    RenderShadowedTextEllipsis(window->DrawList, ImVec2(x, pos.y), ImVec2(max_x, label_y), UIStyle.TitleText, value);
+    RenderShadowedTextEllipsis(window->DrawList, ImVec2(x, label_y), ImVec2(max_x, pos.y + height),
+                               UIStyle.SmallMutedText, label);
+    x += column_width;
+  }
+}
+
+void FullscreenUI::DetailsPanelProperty(std::string_view label, std::string_view value,
+                                        GPUTexture* image /* = nullptr */, const ImVec2& image_size /* = ImVec2() */)
+{
+  InlineRun run(LayoutScale(10.0f));
+  run.Text(UIStyle.SmallMutedText, label, InlineRun::Shrink);
+  run.Fill();
+  run.Text(UIStyle.SmallMutedText, value, InlineRun::Shrink);
+  const u32 image_item = image ? run.Space(image_size.x, image_size.y) : 0;
+  DetailsPanelLine(run, UIStyle.SmallMutedText.font_size);
+
+  ImGuiWindow* const window = ImGui::GetCurrentWindow();
+  if (image && !window->SkipItems)
+  {
+    const ImRect& image_bb = run.GetItemRect(image_item);
+    window->DrawList->AddImage(image, image_bb.Min, image_bb.Max, ImVec2(0.0f, 0.0f), ImVec2(1.0f, 1.0f),
+                               ImGui::GetColorU32(ImVec4(1.0f, 1.0f, 1.0f, UIStyle.MutedTextColor.w)));
+  }
 }
 
 ImVec2 FullscreenUI::RenderOutlinedText(ImDrawList* draw_list, ImFont* font, float size, float weight,

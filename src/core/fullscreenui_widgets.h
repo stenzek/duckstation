@@ -79,6 +79,9 @@ inline constexpr float LAYOUT_LARGE_POPUP_ROUNDING = 40.0f;
 inline constexpr float LAYOUT_WIDGET_FRAME_ROUNDING = 20.0f;
 inline constexpr float LAYOUT_FRAME_BORDER_SIZE = 1.0f;
 inline constexpr float LAYOUT_PAGE_HEADER_HEIGHT = 52.0f;
+inline constexpr float LAYOUT_SEGMENTED_LIST_SPACING = 6.0f;
+inline constexpr float LAYOUT_SEGMENTED_LIST_BACKGROUND_ALPHA = 0.85f;
+inline constexpr float LAYOUT_DETAILS_PANEL_STAT_SPACING = 4.0f;
 inline constexpr float LAYOUT_PAGE_X_PADDING = 10.0f;
 inline constexpr ImVec2 LAYOUT_CENTER_ALIGN_TEXT = ImVec2(0.5f, 0.0f);
 
@@ -640,7 +643,41 @@ bool PillButton(ImGuiID id, std::string_view label, float height, u32 bg_color, 
                 bool* hovered, GPUTexture* icon = nullptr);
 
 void DrawMenuButtonFrame(const ImVec2& p_min, const ImVec2& p_max, bool held);
+
+/// Fills the frame of the last MenuButtonFrame() behind its highlight.
+void DrawMenuButtonBackground(u32 color);
 void ResetMenuButtonFrame();
+
+/// List of rows with their own background, which keeps them readable on top of page backgrounds. Fades out towards
+/// the top/bottom edges of the current window, and keeps the focused row clear of the fade. Items return true when
+/// activated, and are the last item. Nothing should be drawn for the row when it's not visible.
+void BeginSegmentedList();
+void EndSegmentedList();
+bool SegmentedListItem(std::string_view str_id, float height, ImRect* item_bb, bool* visible, bool* hovered);
+
+/// Horizontal progress bar, frac is clamped to [0, 1].
+void DrawProgressBar(ImDrawList* dl, const ImRect& rect, float frac, u32 bg_color, u32 fill_color, float rounding);
+
+/// Ring showing achievement progress, with hardcore unlocks first, clockwise from the top. Filled with a tick when
+/// everything is unlocked, and dashed if there are no achievements.
+void DrawAchievementProgressRing(ImDrawList* dl, const ImRect& rect, u32 unlocked, u32 unlocked_hardcore, u32 total);
+
+/// Lines for panels showing details of the focused item, the width of the current window.
+void DetailsPanelLine(InlineRun& run, float height);
+
+/// Wrapped heading, cut off after max_lines.
+void DetailsPanelTitle(std::string_view text, u32 max_lines = 1);
+
+/// Wrapped small muted text, cut off after max_lines.
+void DetailsPanelText(std::string_view text, u32 max_lines);
+
+/// Value and muted label pairs, in equally-sized columns.
+void DetailsPanelStats(std::span<const std::pair<std::string_view, std::string_view>> stats);
+float GetDetailsPanelStatsHeight();
+
+/// Muted label on the left, value on the right, followed by an image if there is one.
+void DetailsPanelProperty(std::string_view label, std::string_view value, GPUTexture* image = nullptr,
+                          const ImVec2& image_size = ImVec2());
 void RenderShadowedTextClipped(ImFont* font, float font_size, float font_weight, const ImVec2& pos_min,
                                const ImVec2& pos_max, u32 color, std::string_view text,
                                const ImVec2* text_size_if_known = nullptr, const ImVec2& align = ImVec2(0, 0),
