@@ -1525,12 +1525,10 @@ void SaveStateSelectorUI::Draw()
                               row_min + ImVec2(row_padding, row_padding) + thumb_size);
         draw_thumbnail(list_dl, entry, thumb_bb, LayoutScale(6.0f), true, 1.0f);
 
-        const bool selected = (i == selected_index);
         const ImVec2 text_min(thumb_bb.Max.x + row_padding * 1.5f, row_min.y + (row_height - text_height) * 0.5f);
         const ImVec2 text_max(row_min.x + row_width - row_padding, row_min.y + row_height);
         RenderShadowedTextClipped(list_dl, font, UIStyle.MediumFontSize, UIStyle.BoldFontWeight, text_min, text_max,
-                                  selected ? ImGui::GetColorU32(UIStyle.PrimaryTextColor) : text_color,
-                                  slot_title(entry));
+                                  text_color, slot_title(entry));
         RenderShadowedTextClipped(list_dl, font, UIStyle.MediumSmallFontSize, UIStyle.NormalFontWeight,
                                   ImVec2(text_min.x, text_min.y + UIStyle.MediumFontSize + spacing), text_max,
                                   muted_color, entry.summary);

@@ -2539,8 +2539,8 @@ void FullscreenUI::DrawAchievement(const rc_client_achievement_t* cheevo, const 
   ImVec2 current_pos = ImVec2(bb.Min.x + image_size.x + image_right_padding, bb.Min.y);
 
   // -- Title + Pin Icon --
-  const u32 text_color = ImGui::GetColorU32(UIStyle.SecondaryTextColor);
-  const u32 description_color = ImGui::GetColorU32(DarkerColor(UIStyle.SecondaryTextColor));
+  const u32 text_color = ImGui::GetColorU32(UIStyle.BackgroundTextColor);
+  const u32 description_color = ImGui::GetColorU32(DarkerColor(UIStyle.BackgroundTextColor));
   ImRect title_bb(current_pos, current_pos + title_size);
   if (!pin_text.empty())
   {
@@ -2580,7 +2580,7 @@ void FullscreenUI::DrawAchievement(const rc_client_achievement_t* cheevo, const 
   const float rarity_to_display =
     rc_client_get_hardcore_enabled(Achievements::GetClient()) ? cheevo->rarity_hardcore : cheevo->rarity;
   const ImRect rarity_bb(current_pos, ImVec2(current_pos.x + max_text_width, current_pos.y + UIStyle.MediumFontSize));
-  const u32 rarity_color = ImGui::GetColorU32(DarkerColor(DarkerColor(UIStyle.SecondaryTextColor)));
+  const u32 rarity_color = ImGui::GetColorU32(DarkerColor(DarkerColor(UIStyle.BackgroundTextColor)));
   if (is_unlocked)
   {
     const TinyString date = Host::FormatRelativeDateTime(cheevo->unlock_time, false, false);

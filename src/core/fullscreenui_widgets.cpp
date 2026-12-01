@@ -2577,9 +2577,9 @@ void FullscreenUI::PushResetLayout()
   ImGui::PushStyleVar(
     ImGuiStyleVar_ScrollStepSize,
     ImVec2(LayoutScale(LAYOUT_LARGE_FONT_SIZE), MenuButtonBounds::GetSingleLineHeight(LAYOUT_MENU_BUTTON_Y_PADDING)));
-  ImGui::PushStyleColor(ImGuiCol_Text, UIStyle.SecondaryTextColor);
+  ImGui::PushStyleColor(ImGuiCol_Text, UIStyle.BackgroundTextColor);
   ImGui::PushStyleColor(ImGuiCol_TextDisabled, UIStyle.DisabledColor);
-  ImGui::PushStyleColor(ImGuiCol_Button, UIStyle.SecondaryColor);
+  ImGui::PushStyleColor(ImGuiCol_Button, UIStyle.IsDarkTheme ? UIStyle.SecondaryColor : UIStyle.PopupBackgroundColor);
   ImGui::PushStyleColor(ImGuiCol_ButtonActive, DarkerColor(UIStyle.BackgroundHighlight, 1.2f));
   ImGui::PushStyleColor(ImGuiCol_ButtonHovered, UIStyle.BackgroundHighlight);
   ImGui::PushStyleColor(ImGuiCol_Border, DarkerColor(UIStyle.BackgroundHighlight, 2.0f));
@@ -5494,7 +5494,9 @@ bool FullscreenUI::FloatingNavBarIcon(std::string_view title, ImTextureID image,
       if (is_active)
       {
         if (hovered && !held)
-          col = ImGui::GetColorU32(DarkerColor(UIStyle.SecondaryColor, 1.2f));
+          col = ImGui::GetColorU32(UIStyle.IsDarkTheme ?
+                                     DarkerColor(UIStyle.SecondaryColor, 1.2f) :
+                                     ImLerp(UIStyle.SecondaryColor, UIStyle.PopupBackgroundColor, 0.25f));
         else
           col = ImGui::GetColorU32(UIStyle.SecondaryColor);
       }
@@ -7868,7 +7870,7 @@ void FullscreenUI::DrawLoadingScreen(ImDrawList* dl, std::string_view image, std
   const float title_font_weight = UIStyle.BoldFontWeight;
   const ImVec2 title_size =
     UIStyle.Font->CalcTextSizeA(title_font_size, title_font_weight, FLT_MAX, content_width, IMSTR_START_END(title));
-  const u32 title_color = ImGui::GetColorU32(UIStyle.PrimaryTextColor);
+  const u32 title_color = ImGui::GetColorU32(UIStyle.BackgroundTextColor);
 
   const float caption_font_size = UIStyle.MediumLargeFontSize;
   const float caption_font_weight = UIStyle.NormalFontWeight;
@@ -7876,11 +7878,11 @@ void FullscreenUI::DrawLoadingScreen(ImDrawList* dl, std::string_view image, std
                                 ImVec2() :
                                 UIStyle.Font->CalcTextSizeA(caption_font_size, caption_font_weight, FLT_MAX,
                                                             content_width, IMSTR_START_END(caption));
-  const u32 caption_color = ImGui::GetColorU32(DarkerColor(UIStyle.PrimaryTextColor));
+  const u32 caption_color = ImGui::GetColorU32(DarkerColor(UIStyle.BackgroundTextColor));
 
   const float estimate_font_size = UIStyle.MediumFontSize;
   const float estimate_font_weight = UIStyle.NormalFontWeight;
-  const u32 estimate_color = ImGui::GetColorU32(DarkerColor(DarkerColor(UIStyle.PrimaryTextColor)));
+  const u32 estimate_color = ImGui::GetColorU32(DarkerColor(DarkerColor(UIStyle.BackgroundTextColor)));
   SmallString estimate;
   ImVec2 estimate_size;
   if (has_progress)
@@ -9181,8 +9183,9 @@ void FullscreenUI::DrawOnScreenKeyboard()
 
       RenderShadowedTextClipped(
         dl, UIStyle.Font, UIStyle.LargeFontSize, UIStyle.BoldFontWeight, bb.Min, bb.Max,
-        ImGui::GetColorU32(MulAlpha(enabled ? UIStyle.BackgroundTextColor : UIStyle.DisabledColor, alpha)), label,
-        nullptr, center_text);
+        ImGui::GetColorU32(MulAlpha(
+          enabled ? (selected ? UIStyle.AccentTextColor : UIStyle.BackgroundTextColor) : UIStyle.DisabledColor, alpha)),
+        label, nullptr, center_text);
       key_x = bb.Max.x + key_spacing;
     }
   }
@@ -9245,13 +9248,13 @@ void FullscreenUI::UpdateTheme()
     UIStyle.PopupFrameBackgroundColor = HEX_TO_IMVEC4(0x313131, 0xf2);
     UIStyle.PopupHighlight = HEX_TO_IMVEC4(0x313131, 0xff);
     UIStyle.PrimaryColor = HEX_TO_IMVEC4(0x0a0a0a, 0xff);
-    UIStyle.PrimaryLightColor = HEX_TO_IMVEC4(0xb5b5b5, 0xff);
+    UIStyle.PrimaryLightColor = HEX_TO_IMVEC4(0x404040, 0xff);
     UIStyle.PrimaryDarkColor = HEX_TO_IMVEC4(0x000000, 0xff);
     UIStyle.PrimaryTextColor = HEX_TO_IMVEC4(0xffffff, 0xff);
     UIStyle.DisabledColor = HEX_TO_IMVEC4(0x8d8d8d, 0xff);
     UIStyle.TextHighlightColor = HEX_TO_IMVEC4(0x676767, 0xff);
     UIStyle.PrimaryLineColor = HEX_TO_IMVEC4(0xffffff, 0xff);
-    UIStyle.SecondaryColor = HEX_TO_IMVEC4(0x969696, 0xff);
+    UIStyle.SecondaryColor = HEX_TO_IMVEC4(0x666666, 0xff);
     UIStyle.SecondaryStrongColor = HEX_TO_IMVEC4(0x191919, 0xff);
     UIStyle.SecondaryWeakColor = HEX_TO_IMVEC4(0x474747, 0xff);
     UIStyle.SecondaryTextColor = HEX_TO_IMVEC4(0xffffff, 0xff);
@@ -9271,13 +9274,13 @@ void FullscreenUI::UpdateTheme()
     UIStyle.PopupFrameBackgroundColor = HEX_TO_IMVEC4(0x3b54ac, 0xf2);
     UIStyle.PopupHighlight = HEX_TO_IMVEC4(0x3b54ac, 0xff);
     UIStyle.PrimaryColor = HEX_TO_IMVEC4(0x202e5a, 0xff);
-    UIStyle.PrimaryLightColor = HEX_TO_IMVEC4(0xb5b5b5, 0xff);
+    UIStyle.PrimaryLightColor = HEX_TO_IMVEC4(0x3b54ac, 0xff);
     UIStyle.PrimaryDarkColor = HEX_TO_IMVEC4(0x000000, 0xff);
     UIStyle.PrimaryTextColor = HEX_TO_IMVEC4(0xffffff, 0xff);
     UIStyle.DisabledColor = HEX_TO_IMVEC4(0x8d8d8d, 0xff);
     UIStyle.TextHighlightColor = HEX_TO_IMVEC4(0x676767, 0xff);
     UIStyle.PrimaryLineColor = HEX_TO_IMVEC4(0xffffff, 0xff);
-    UIStyle.SecondaryColor = HEX_TO_IMVEC4(0x969696, 0xff);
+    UIStyle.SecondaryColor = HEX_TO_IMVEC4(0x6172ad, 0xff);
     UIStyle.SecondaryStrongColor = HEX_TO_IMVEC4(0x245dda, 0xff);
     UIStyle.SecondaryWeakColor = HEX_TO_IMVEC4(0x3a3d7b, 0xff);
     UIStyle.SecondaryTextColor = HEX_TO_IMVEC4(0xffffff, 0xff);
@@ -9297,13 +9300,13 @@ void FullscreenUI::UpdateTheme()
     UIStyle.PopupBackgroundColor = HEX_TO_IMVEC4(0x212121, 0xf2);
     UIStyle.PopupHighlight = HEX_TO_IMVEC4(0x484d57, 0xff);
     UIStyle.PrimaryColor = HEX_TO_IMVEC4(0x292d35, 0xff);
-    UIStyle.PrimaryLightColor = HEX_TO_IMVEC4(0xb5b5b5, 0xff);
+    UIStyle.PrimaryLightColor = HEX_TO_IMVEC4(0x484d57, 0xff);
     UIStyle.PrimaryDarkColor = HEX_TO_IMVEC4(0x000000, 0xff);
     UIStyle.PrimaryTextColor = HEX_TO_IMVEC4(0xffffff, 0xff);
     UIStyle.DisabledColor = HEX_TO_IMVEC4(0x8d8d8d, 0xff);
     UIStyle.TextHighlightColor = HEX_TO_IMVEC4(0x676767, 0xff);
     UIStyle.PrimaryLineColor = HEX_TO_IMVEC4(0xffffff, 0xff);
-    UIStyle.SecondaryColor = HEX_TO_IMVEC4(0x969696, 0xff);
+    UIStyle.SecondaryColor = HEX_TO_IMVEC4(0x5c6a80, 0xff);
     UIStyle.SecondaryStrongColor = HEX_TO_IMVEC4(0x191919, 0xff);
     UIStyle.SecondaryWeakColor = HEX_TO_IMVEC4(0x2a2e36, 0xff);
     UIStyle.SecondaryTextColor = HEX_TO_IMVEC4(0xffffff, 0xff);
@@ -9334,28 +9337,28 @@ void FullscreenUI::UpdateTheme()
     UIStyle.SecondaryWeakColor = HEX_TO_IMVEC4(0xab5451, 0xff);
     UIStyle.SecondaryTextColor = HEX_TO_IMVEC4(0x000000, 0xff);
     UIStyle.ToastBackgroundColor = HEX_TO_IMVEC4(0xd86a66, 0xff);
-    UIStyle.ToastTextColor = HEX_TO_IMVEC4(0xffffff, 0xff);
+    UIStyle.ToastTextColor = HEX_TO_IMVEC4(0x000000, 0xff);
     UIStyle.ShadowColor = IM_COL32(0, 0, 0, 0);
     UIStyle.BlurBackgroundWeight = 0.25f;
     UIStyle.IsDarkTheme = false;
   }
   else if (theme == "GreenGiant")
   {
-    UIStyle.BackgroundColor = HEX_TO_IMVEC4(0xB0C400, 0xff);
+    UIStyle.BackgroundColor = HEX_TO_IMVEC4(0xd0da91, 0xff);
     UIStyle.BackgroundTextColor = HEX_TO_IMVEC4(0x000000, 0xff);
     UIStyle.BackgroundLineColor = HEX_TO_IMVEC4(0xf0f0f0, 0xff);
-    UIStyle.BackgroundHighlight = HEX_TO_IMVEC4(0x876433, 0xff);
-    UIStyle.PopupFrameBackgroundColor = HEX_TO_IMVEC4(0x795A2D, 0xf2);
-    UIStyle.PopupBackgroundColor = HEX_TO_IMVEC4(0xB0C400, 0xf2);
-    UIStyle.PopupHighlight = HEX_TO_IMVEC4(0x876433, 0xff);
+    UIStyle.BackgroundHighlight = HEX_TO_IMVEC4(0xd4a55e, 0xff);
+    UIStyle.PopupFrameBackgroundColor = HEX_TO_IMVEC4(0xe3e9bd, 0xf2);
+    UIStyle.PopupBackgroundColor = HEX_TO_IMVEC4(0xd0da91, 0xf2);
+    UIStyle.PopupHighlight = HEX_TO_IMVEC4(0xd4a55e, 0xff);
     UIStyle.PrimaryColor = HEX_TO_IMVEC4(0xD5DE2E, 0xff);
-    UIStyle.PrimaryLightColor = HEX_TO_IMVEC4(0x795A2D, 0xff);
-    UIStyle.PrimaryDarkColor = HEX_TO_IMVEC4(0x523213, 0xff);
+    UIStyle.PrimaryLightColor = HEX_TO_IMVEC4(0xd4a55e, 0xff);
+    UIStyle.PrimaryDarkColor = HEX_TO_IMVEC4(0xb0c400, 0xff);
     UIStyle.PrimaryTextColor = HEX_TO_IMVEC4(0x000000, 0xff);
-    UIStyle.DisabledColor = HEX_TO_IMVEC4(0x878269, 0xff);
+    UIStyle.DisabledColor = HEX_TO_IMVEC4(0x6b6753, 0xff);
     UIStyle.TextHighlightColor = HEX_TO_IMVEC4(0xffffff, 0xff);
     UIStyle.PrimaryLineColor = HEX_TO_IMVEC4(0xffffff, 0xff);
-    UIStyle.SecondaryColor = HEX_TO_IMVEC4(0x523213, 0xff);
+    UIStyle.SecondaryColor = HEX_TO_IMVEC4(0xca964b, 0xff);
     UIStyle.SecondaryStrongColor = HEX_TO_IMVEC4(0x523213, 0xff);
     UIStyle.SecondaryWeakColor = HEX_TO_IMVEC4(0x523213, 0xff);
     UIStyle.SecondaryTextColor = HEX_TO_IMVEC4(0x000000, 0xff);
@@ -9422,10 +9425,10 @@ void FullscreenUI::UpdateTheme()
     UIStyle.BackgroundColor = HEX_TO_IMVEC4(0x341d56, 0xff);
     UIStyle.BackgroundTextColor = HEX_TO_IMVEC4(0xffffff, 0xff);
     UIStyle.BackgroundLineColor = HEX_TO_IMVEC4(0xa78936, 0xff);
-    UIStyle.BackgroundHighlight = HEX_TO_IMVEC4(0xa78936, 0xff);
+    UIStyle.BackgroundHighlight = HEX_TO_IMVEC4(0x8a702a, 0xff);
     UIStyle.PopupFrameBackgroundColor = HEX_TO_IMVEC4(0x341d56, 0xf2);
     UIStyle.PopupBackgroundColor = HEX_TO_IMVEC4(0x532f8a, 0xf2);
-    UIStyle.PopupHighlight = HEX_TO_IMVEC4(0xa78936, 0xff);
+    UIStyle.PopupHighlight = HEX_TO_IMVEC4(0x8a702a, 0xff);
     UIStyle.PrimaryColor = HEX_TO_IMVEC4(0x49297a, 0xff);
     UIStyle.PrimaryLightColor = HEX_TO_IMVEC4(0x653aab, 0xff);
     UIStyle.PrimaryDarkColor = HEX_TO_IMVEC4(0x462876, 0xff);
@@ -9463,7 +9466,7 @@ void FullscreenUI::UpdateTheme()
     UIStyle.SecondaryColor = HEX_TO_IMVEC4(0x2a3e78, 0xff);
     UIStyle.SecondaryStrongColor = HEX_TO_IMVEC4(0x464db1, 0xff);
     UIStyle.SecondaryWeakColor = HEX_TO_IMVEC4(0xc0cfff, 0xff);
-    UIStyle.SecondaryTextColor = HEX_TO_IMVEC4(0x000000, 0xff);
+    UIStyle.SecondaryTextColor = HEX_TO_IMVEC4(0xffffff, 0xff);
     UIStyle.ToastBackgroundColor = HEX_TO_IMVEC4(0xf1f1f1, 0xff);
     UIStyle.ToastTextColor = HEX_TO_IMVEC4(0x000000, 0xff);
     UIStyle.ShadowColor = IM_COL32(0, 0, 0, 0);
@@ -9532,7 +9535,15 @@ void FullscreenUI::UpdateTheme()
   UIStyle.MutedTextColor = ModAlpha(UIStyle.BackgroundTextColor, 0.6f);
   UIStyle.AccentColor = UIStyle.SecondaryStrongColor;
   UIStyle.AccentTextColor = UIStyle.SecondaryTextColor;
-  if (theme == "MidnightAmber")
+  if (theme == "AMOLED")
+    UIStyle.AccentColor = HEX_TO_IMVEC4(0x737373, 0xff);
+  else if (theme == "GreyMatter")
+    UIStyle.AccentColor = HEX_TO_IMVEC4(0xa8b7ce, 0xff);
+  else if (theme == "GreenGiant")
+    UIStyle.AccentTextColor = HEX_TO_IMVEC4(0xffffff, 0xff);
+  else if (theme == "Dark")
+    UIStyle.AccentTextColor = HEX_TO_IMVEC4(0x000000, 0xff);
+  else if (theme == "MidnightAmber")
     UIStyle.AccentTextColor = HEX_TO_IMVEC4(0x1a1305, 0xff);
 
   UpdateTextStyles();
