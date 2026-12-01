@@ -2807,7 +2807,7 @@ void FullscreenUI::EndFullscreenColumns()
 }
 
 bool FullscreenUI::BeginFullscreenColumnWindow(float start, float end, const char* name, const ImVec4& background,
-                                               const ImVec2& padding)
+                                               const ImVec2& padding, ImGuiWindowFlags flags)
 {
   start = LayoutScale(start);
   end = LayoutScale(end);
@@ -2827,7 +2827,8 @@ bool FullscreenUI::BeginFullscreenColumnWindow(float start, float end, const cha
 
   return ImGui::BeginChild(name, size,
                            ((padding.x != 0.0f || padding.y != 0.0f) ? ImGuiChildFlags_AlwaysUseWindowPadding : 0) |
-                             ImGuiChildFlags_NavFlattened | ImGuiChildFlags_NoNavCancel);
+                             ImGuiChildFlags_NavFlattened | ImGuiChildFlags_NoNavCancel,
+                           flags);
 }
 
 void FullscreenUI::EndFullscreenColumnWindow()

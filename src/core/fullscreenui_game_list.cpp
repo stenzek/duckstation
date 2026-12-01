@@ -45,6 +45,8 @@ static void HandleGameListActivate(const GameList::Entry* entry);
 static void HandleGameListOptions(const GameList::Entry* entry);
 static void HandleSelectDiscForDiscSet(const GameDatabase::DiscSetEntry* dsentry);
 static void PopulateGameListEntryList();
+static TinyString GetGameListReleaseYear(const GameList::Entry* entry);
+static SmallString GetGameListAchievementsText(const GameList::Entry* entry);
 static std::string_view GetKeyForGameListEntry(const GameList::Entry* entry);
 static GPUTexture* GetTextureForGameListEntryType(GameList::EntryType type);
 static GPUTexture* GetGameListCover(const GameList::Entry* entry, bool fallback_to_achievements_icon,
@@ -97,7 +99,6 @@ struct GameListLocals
   bool cover_titles = GameList::DEFAULT_COVER_TITLES;
   bool compact_mode = true;
   bool show_trophy_icons = true;
-  float game_list_current_selection_timeout = 0.0f;
   std::string game_list_current_selection_path;
   char game_list_search_string[256];
   float search_expand_progress = 0.0f; // linear 0..1, eased when drawn
@@ -456,6 +457,14 @@ void FullscreenUI::DrawGameListWindow()
   }
   EndPageHeader();
 
+  // behind the views, since their windows have to stay open to not take focus from the search box
+  if (s_game_list_locals.game_list_sorted_entries.empty())
+  {
+    RenderShadowedTextClipped(ImGui::GetBackgroundDrawList(), ImVec2(0.0f, heading_size.y),
+                              ImVec2(io.DisplaySize.x, io.DisplaySize.y - LayoutScale(LAYOUT_FOOTER_HEIGHT)),
+                              UIStyle.HeadingText, FSUI_VSTR("No games found."), ImVec2(0.5f, 0.5f));
+  }
+
   switch (s_game_list_locals.view)
   {
     case GameListView::Carousel:
@@ -555,353 +564,321 @@ void FullscreenUI::DrawGameList(const ImVec2& heading_size)
                     []() { SwitchToMainWindow(MainWindowType::Landing); });
   }
 
-  auto game_list_lock = GameList::GetLock();
+  const auto& entries = s_game_list_locals.game_list_sorted_entries;
   const GameList::Entry* selected_entry = nullptr;
-  PopulateGameListEntryList();
 
   if (IsFocusResetFromWindowChange())
     ImGui::SetNextWindowScroll(ImVec2(0.0f, 0.0f));
 
-  if (BeginFullscreenColumnWindow(0.0f, -530.0f, "game_list_entries", GetTransparentBackgroundColor(),
+  // list covers the whole width, so that the scrollbar is at the edge of the screen, with the info on top of it
+  static constexpr float info_window_width = 420.0f;
+  static constexpr float scrollbar_width = 8.0f;
+  ImGui::PushStyleVar(ImGuiStyleVar_ScrollbarSize, LayoutScale(scrollbar_width));
+  ImGui::PushStyleColor(ImGuiCol_ScrollbarBg, ImVec4(0.0f, 0.0f, 0.0f, 0.0f));
+  ImGui::PushStyleColor(ImGuiCol_ScrollbarGrab, UIStyle.SurfaceRaisedColor);
+  if (BeginFullscreenColumnWindow(0.0f, 0.0f, "game_list_entries", GetTransparentBackgroundColor(),
                                   ImVec2(LAYOUT_MENU_WINDOW_X_PADDING, LAYOUT_MENU_WINDOW_Y_PADDING)))
   {
-    const GameList::IconSource icon_source = s_game_list_locals.icon_source;
-    const bool show_images = (icon_source != GameList::IconSource::None);
-    const float image_size =
-      show_images ? (s_game_list_locals.compact_mode ? UIStyle.LargeFontSize : LayoutScale(50.0f)) : 0.0f;
-    const float row_image_padding = show_images ? LayoutScale(15.0f) : 0.0f;
-    const float row_left_margin = image_size + row_image_padding;
+    const bool show_images = (s_game_list_locals.icon_source != GameList::IconSource::None);
+    const float subtitle_spacing = LayoutScale(LAYOUT_MENU_ITEM_TITLE_SUMMARY_SPACING);
+    const float row_height = s_game_list_locals.compact_mode ?
+                               UIStyle.LargeFontSize :
+                               (UIStyle.LargeFontSize + subtitle_spacing + UIStyle.MediumFontSize);
+    const float row_left_margin = show_images ? (row_height + LayoutScale(15.0f)) : 0.0f;
+    const ImVec2 flag_size = LayoutScale(23.0f, 16.0f);
+    const float ring_size = LayoutScale(20.0f);
+
+    ImGuiWindow* const window = ImGui::GetCurrentWindow();
+    ImDrawList* const dl = window->DrawList;
+    window->WorkRect.Max.x = window->Pos.x + window->Size.x - LayoutScale(info_window_width + scrollbar_width);
 
     ResetFocusHere();
+    BeginSegmentedList();
 
-    BeginMenuButtons();
-
-    SmallString summary;
-    const u32 text_color = ImGui::GetColorU32(ImGui::GetStyle().Colors[ImGuiCol_Text]);
-    const u32 subtitle_text_color = ImGui::GetColorU32(DarkerColor(ImGui::GetStyle().Colors[ImGuiCol_Text]));
-
-    for (const GameList::Entry* entry : s_game_list_locals.game_list_sorted_entries)
+    for (const GameList::Entry* entry : entries)
     {
-      if (!s_game_list_locals.compact_mode)
-      {
-        if (entry->serial.empty())
-        {
-          summary.format("{} \u2022 {} MB", Path::GetFileName(entry->path), to_mb(entry->file_size));
-        }
-        else
-        {
-          summary.format("{} \u2022 {} \u2022 {} MB", entry->serial, Path::GetFileName(entry->path),
-                         to_mb(entry->file_size));
-        }
-      }
-
-      const MenuButtonBounds mbb(entry->GetDisplayTitle(s_game_list_locals.localized_titles), {}, summary,
-                                 row_left_margin);
-
+      ImRect bb;
       bool visible, hovered;
-      bool pressed = MenuButtonFrame(GetKeyForGameListEntry(entry), true, mbb.frame_bb, &visible, &hovered);
+      const bool pressed = SegmentedListItem(GetKeyForGameListEntry(entry), row_height, &bb, &visible, &hovered);
       if (!visible)
         continue;
 
+      const std::string_view title = entry->GetDisplayTitle(s_game_list_locals.localized_titles);
       if (show_images)
       {
-        const ImRect image_rect(ImVec2(mbb.title_bb.Min.x - row_left_margin, mbb.title_bb.Min.y),
-                                ImVec2(mbb.title_bb.Min.x - row_image_padding, mbb.title_bb.Min.y + image_size));
-        DrawGameListIcon(entry, entry->GetDisplayTitle(s_game_list_locals.localized_titles), ImGui::GetWindowDrawList(),
-                         image_rect, IM_COL32(255, 255, 255, 255));
+        DrawGameListIcon(entry, title, dl, ImRect(bb.Min, bb.Min + ImVec2(row_height, row_height)),
+                         IM_COL32(255, 255, 255, 255));
       }
 
-      RenderShadowedTextClipped(UIStyle.Font, UIStyle.LargeFontSize, UIStyle.BoldFontWeight, mbb.title_bb.Min,
-                                mbb.title_bb.Max, text_color,
-                                entry->GetDisplayTitle(s_game_list_locals.localized_titles), &mbb.title_size,
-                                ImVec2(0.0f, 0.0f), mbb.title_size.x, &mbb.title_bb);
+      const TinyString last_played = Host::FormatRelativeDate(entry->last_played_time, false, true);
 
-      if (!summary.empty())
+      // the title isn't bold when there's no other text to stand out from
+      const float text_left = bb.Min.x + row_left_margin;
+      InlineRun run(LayoutScale(12.0f));
+      run.Text(s_game_list_locals.compact_mode ? UIStyle.HeadingText.WithWeight(UIStyle.NormalFontWeight) :
+                                                 UIStyle.HeadingText,
+               title, InlineRun::Shrink);
+      run.Fill();
+
+      // one line in compact mode, otherwise achievements are next to the title, and last played next to the subtitle
+      u32 ring_item = 0, flag_item = 0;
+      if (s_game_list_locals.compact_mode)
+        run.Text(UIStyle.MutedText, last_played, InlineRun::Shadow);
+      else if (s_game_list_locals.show_trophy_icons)
+        run.Text(UIStyle.MutedText, GetGameListAchievementsText(entry), InlineRun::Shadow);
+      if (s_game_list_locals.show_trophy_icons)
+        ring_item = run.Space(flag_size.x, ring_size);
+      if (s_game_list_locals.compact_mode)
+        flag_item = run.Space(flag_size.x, flag_size.y);
+      run.Draw(dl, ImRect(text_left, bb.Min.y, bb.Max.x, bb.Min.y + UIStyle.LargeFontSize));
+
+      if (s_game_list_locals.show_trophy_icons)
       {
-        RenderShadowedTextClipped(UIStyle.Font, UIStyle.MediumFontSize, UIStyle.NormalFontWeight, mbb.summary_bb.Min,
-                                  mbb.summary_bb.Max, subtitle_text_color, summary, &mbb.summary_size,
-                                  ImVec2(0.0f, 0.0f), mbb.summary_size.x, &mbb.summary_bb);
+        DrawAchievementProgressRing(dl, run.GetItemRect(ring_item), entry->unlocked_achievements,
+                                    entry->unlocked_achievements_hc, entry->num_achievements);
       }
+
+      ImRect flag_rect;
+      if (s_game_list_locals.compact_mode)
+      {
+        flag_rect = run.GetItemRect(flag_item);
+      }
+      else
+      {
+        SmallString subtitle;
+        const auto append = [&subtitle](std::string_view str) {
+          if (!str.empty())
+            subtitle.append_format("{}{}", subtitle.empty() ? "" : " " ICON_EMOJI_MIDDLE_DOT " ", str);
+        };
+        if (entry->dbentry)
+        {
+          append(entry->dbentry->developer);
+          append(GetGameListReleaseYear(entry));
+          append(entry->dbentry->genre);
+        }
+        if (subtitle.empty())
+          subtitle = Path::GetFileName(entry->path);
+
+        InlineRun subtitle_run(LayoutScale(12.0f));
+        subtitle_run.Text(UIStyle.MutedText, subtitle, InlineRun::Shrink);
+        subtitle_run.Fill();
+        subtitle_run.Text(UIStyle.MutedText, last_played, InlineRun::Shadow);
+        flag_item = subtitle_run.Space(flag_size.x, flag_size.y);
+        subtitle_run.Draw(dl, ImRect(text_left, bb.Max.y - UIStyle.MediumFontSize, bb.Max.x, bb.Max.y));
+        flag_rect = subtitle_run.GetItemRect(flag_item);
+      }
+      dl->AddImage(GetCachedTexture(entry->GetLanguageIconName(), flag_size), flag_rect.Min, flag_rect.Max);
+
+      if (hovered)
+        selected_entry = entry;
 
       if (pressed)
       {
         HandleGameListActivate(entry);
       }
-      else
+      else if (hovered &&
+               (ImGui::IsItemClicked(ImGuiMouseButton_Right) ||
+                ImGui::IsKeyPressed(ImGuiKey_NavGamepadContextMenu, false) || ImGui::IsKeyPressed(ImGuiKey_F1, false)))
       {
-        if (hovered)
-          selected_entry = entry;
-
-        if (selected_entry &&
-            (ImGui::IsItemClicked(ImGuiMouseButton_Right) ||
-             ImGui::IsKeyPressed(ImGuiKey_NavGamepadContextMenu, false) || ImGui::IsKeyPressed(ImGuiKey_F1, false)))
-        {
-          CancelPendingMenuClose();
-          HandleGameListOptions(selected_entry);
-        }
+        CancelPendingMenuClose();
+        HandleGameListOptions(entry);
       }
 
-      if (entry == s_game_list_locals.game_list_sorted_entries.front())
+      if (entry == entries.front())
         ImGui::SetItemDefaultFocus();
     }
 
-    EndMenuButtons();
+    EndSegmentedList();
   }
   SetWindowNavWrapping(false, true);
   EndFullscreenColumnWindow();
+  ImGui::PopStyleColor(2);
+  ImGui::PopStyleVar();
 
-  // avoid clearing the selection for a couple of seconds when the mouse goes inbetween items
-  static constexpr float ITEM_TIMEOUT = 1.0f;
-  if (!selected_entry)
+  // keep showing the last game when nothing is hovered, unless it's no longer in the list
+  if (selected_entry)
   {
-    if (!s_game_list_locals.game_list_current_selection_path.empty())
-    {
-      // reset countdown if a dialog was open
-      if (AreAnyDialogsOpen())
-      {
-        s_game_list_locals.game_list_current_selection_timeout = ITEM_TIMEOUT;
-      }
-      else
-      {
-        s_game_list_locals.game_list_current_selection_timeout -= ImGui::GetIO().DeltaTime;
-        if (s_game_list_locals.game_list_current_selection_timeout <= 0.0f)
-        {
-          s_game_list_locals.game_list_current_selection_timeout = 0.0f;
-          s_game_list_locals.game_list_current_selection_path.clear();
-        }
-      }
-    }
-
-    if (!s_game_list_locals.game_list_current_selection_path.empty())
-      selected_entry = GameList::GetEntryForPath(s_game_list_locals.game_list_current_selection_path);
-  }
-  else
-  {
-    // reset countdown on new or current item
     if (s_game_list_locals.game_list_current_selection_path != selected_entry->path)
       s_game_list_locals.game_list_current_selection_path = selected_entry->path;
-    s_game_list_locals.game_list_current_selection_timeout = ITEM_TIMEOUT;
+  }
+  else if (!entries.empty())
+  {
+    const auto it =
+      std::ranges::find(entries, s_game_list_locals.game_list_current_selection_path, &GameList::Entry::path);
+    selected_entry = (it != entries.end()) ? *it : entries.front();
   }
 
-  static constexpr float info_window_width = 530.0f;
-  if (BeginFullscreenColumnWindow(-info_window_width, 0.0f, "game_list_info",
-                                  ModAlpha(UIStyle.PrimaryDarkColor, GetBackgroundAlpha())))
+  // ignores the mouse, so that the wheel scrolls the list behind it
+  // no scrollbar, otherwise the work rect grows to fit the content, which is positioned relative to it
+  static constexpr float info_panel_padding = 16.0f;
+  if (BeginFullscreenColumnWindow(
+        -(info_window_width + scrollbar_width), -scrollbar_width, "game_list_info", GetTransparentBackgroundColor(),
+        ImVec2(LAYOUT_MENU_WINDOW_X_PADDING + info_panel_padding, LAYOUT_MENU_WINDOW_Y_PADDING + info_panel_padding),
+        ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoMouseInputs) &&
+      selected_entry)
   {
-    static constexpr float info_top_margin = 20.0f;
-    static constexpr float cover_size = 320.0f;
+    const ImGuiWindow* const window = ImGui::GetCurrentWindow();
+    ImDrawList* const dl = window->DrawList;
+    const GameDatabase::Entry* const dbentry = selected_entry->dbentry;
+    const ImRect& content_rect = window->WorkRect;
+    const float line_spacing = LayoutScale(4.0f);
+    const float section_spacing = LayoutScale(14.0f);
+    const float pill_height = LayoutScale(24.0f);
+    const float bar_height = LayoutScale(6.0f);
+    const ImVec2 flag_size = LayoutScale(23.0f, 16.0f);
+    const ImVec2 compatibility_size = LayoutScale(88.0f, 16.0f);
+    const u32 raised_color = ImGui::GetColorU32(UIStyle.SurfaceRaisedColor);
 
-    ImGui::SetCursorPos(LayoutScale((info_window_width - cover_size) / 2.0f, info_top_margin));
-    const ImRect cover_rect(ImGui::GetCursorScreenPos(),
-                            ImGui::GetCursorScreenPos() + LayoutScale(ImVec2(cover_size, cover_size)));
-    if (selected_entry)
+    const ImVec2 panel_padding = LayoutScale(info_panel_padding, info_panel_padding);
+    const ImRect panel_rect(content_rect.Min - panel_padding, content_rect.Max + panel_padding);
+    const float panel_rounding = LayoutScale(LAYOUT_MENU_ITEM_BORDER_ROUNDING);
+
+    // blurred cover behind the panel, but not for generated artwork
+    GPUTexture* const panel_background = GetBlurredHeaderBackground(
+      GetGameListCover(selected_entry, false, false, false), selected_entry->path, panel_rect.GetSize());
+    if (panel_background)
     {
-      DrawGameListCover(selected_entry, false, false, false, s_game_list_locals.localized_titles,
-                        ImGui::GetWindowDrawList(), cover_rect);
+      dl->AddImageRounded(panel_background, panel_rect.Min, panel_rect.Max, ImVec2(0.0f, 0.0f), ImVec2(1.0f, 1.0f),
+                          IM_COL32_WHITE, panel_rounding);
     }
-    else
+    dl->AddRectFilled(panel_rect.Min, panel_rect.Max,
+                      ImGui::GetColorU32(ModAlpha(UIStyle.SurfaceColor, panel_background ? 0.85f : 0.9f)),
+                      panel_rounding);
+
+    ImGui::PushStyleVar(ImGuiStyleVar_ItemSpacing, ImVec2(0.0f, line_spacing));
+
+    // Cover takes the space left over by the tallest text, so it doesn't change size between games.
+    static constexpr u32 MAX_TITLE_LINES = 2;
+    static constexpr u32 MAX_FILENAME_LINES = 2;
+    static constexpr u32 NUM_PROPERTIES = 5;
+    const float properties_height =
+      (UIStyle.SmallMutedText.font_size + line_spacing) * static_cast<float>(NUM_PROPERTIES) - line_spacing;
+    const float max_text_height = section_spacing * 3.0f +
+                                  UIStyle.HeadingText.font_size * static_cast<float>(MAX_TITLE_LINES) +
+                                  UIStyle.MutedText.font_size + line_spacing * 7.0f + pill_height +
+                                  UIStyle.SmallMutedText.font_size * static_cast<float>(MAX_FILENAME_LINES) +
+                                  GetDetailsPanelStatsHeight() + bar_height + properties_height;
+    const float cover_size =
+      ImFloor(std::max(std::min(content_rect.GetWidth(), content_rect.GetHeight() - max_text_height), 1.0f));
+    const ImVec2 cover_pos = ImVec2(ImFloor(content_rect.GetCenter().x - cover_size * 0.5f), content_rect.Min.y);
+    DrawGameListCover(selected_entry, false, false, false, s_game_list_locals.localized_titles, dl,
+                      ImRect(cover_pos, cover_pos + ImVec2(cover_size, cover_size)));
+    ImGui::SetCursorScreenPos(ImVec2(content_rect.Min.x, cover_pos.y + cover_size + section_spacing));
+
+    DetailsPanelTitle(selected_entry->GetDisplayTitle(s_game_list_locals.localized_titles), MAX_TITLE_LINES);
+
+    // developer and year
     {
-      GPUTexture* const cover_texture = GetTextureForGameListEntryType(GameList::EntryType::MaxCount);
-      const ImRect image_rect(CenterImage(cover_rect, ImVec2(static_cast<float>(cover_texture->GetWidth()),
-                                                             static_cast<float>(cover_texture->GetHeight()))));
-      ImGui::GetWindowDrawList()->AddImage(cover_texture, image_rect.Min, image_rect.Max);
-    }
-
-    const float work_width = ImGui::GetCurrentWindow()->WorkRect.GetWidth();
-    static constexpr float field_margin_y = 4.0f;
-    static constexpr float start_x = 50.0f;
-    float text_y = info_top_margin + cover_size + info_top_margin;
-
-    float text_width;
-
-    PushPrimaryColor();
-    ImGui::SetCursorPos(LayoutScale(start_x, text_y));
-    ImGui::PushStyleVar(ImGuiStyleVar_ItemSpacing, LayoutScale(0.0f, field_margin_y));
-    ImGui::BeginGroup();
-
-    if (selected_entry)
-    {
-      const ImVec4 subtitle_text_color = DarkerColor(ImGui::GetStyle().Colors[ImGuiCol_Text]);
-      const std::string_view title = selected_entry->GetDisplayTitle(s_game_list_locals.localized_titles);
-
-      // title
-      ImGui::PushFont(UIStyle.Font, UIStyle.LargeFontSize, UIStyle.BoldFontWeight);
-      text_width = ImGui::CalcTextSize(IMSTR_START_END(title), false, work_width).x;
-      ImGui::SetCursorPosX((work_width - text_width) / 2.0f);
-      ImGui::TextWrapped("%.*s", static_cast<int>(title.size()), title.data());
-      ImGui::PopFont();
-
-      ImGui::PushFont(UIStyle.Font, UIStyle.MediumFontSize, UIStyle.BoldFontWeight);
-
-      // developer
-      if (selected_entry->dbentry && !selected_entry->dbentry->developer.empty())
-      {
-        text_width =
-          ImGui::CalcTextSize(selected_entry->dbentry->developer.data(),
-                              selected_entry->dbentry->developer.data() + selected_entry->dbentry->developer.length(),
-                              false, work_width)
-            .x;
-        ImGui::SetCursorPosX((work_width - text_width) / 2.0f);
-        ImGui::PushStyleColor(ImGuiCol_Text, subtitle_text_color);
-        ImGui::TextWrapped("%.*s", static_cast<int>(selected_entry->dbentry->developer.size()),
-                           selected_entry->dbentry->developer.data());
-        ImGui::PopStyleColor();
-      }
-
-      // code
-      text_width = ImGui::CalcTextSize(selected_entry->serial.c_str(), nullptr, false, work_width).x;
-      ImGui::SetCursorPosX((work_width - text_width) / 2.0f);
-      ImGui::PushStyleColor(ImGuiCol_Text, DarkerColor(subtitle_text_color));
-      ImGui::TextWrapped("%s", selected_entry->serial.c_str());
-      ImGui::PopStyleColor();
-      ImGui::SetCursorPosY(ImGui::GetCursorPosY() + LayoutScale(15.0f));
-
-      ImGui::PopFont();
-      ImGui::PushFont(UIStyle.Font, UIStyle.MediumFontSize, UIStyle.NormalFontWeight);
-
-      // region
-      {
-        const bool display_as_language = (selected_entry->dbentry && selected_entry->dbentry->HasAnyLanguage());
-        const ImVec2 size = LayoutScale(23.0f, 16.0f);
-        ImGui::PushFont(UIStyle.Font, UIStyle.MediumFontSize, UIStyle.BoldFontWeight);
-        TextUnformatted(
-          FSUI_ICONVSTR(ICON_EMOJI_GLOBE, display_as_language ? FSUI_CSTR("Language: ") : FSUI_CSTR("Region: ")));
-        ImGui::PopFont();
-        ImGui::SameLine();
-        ImGui::Image(GetCachedTexture(selected_entry->GetLanguageIconName(), size), size);
-        ImGui::SameLine();
-        ImGui::PushStyleColor(ImGuiCol_Text, subtitle_text_color);
-        if (display_as_language)
-        {
-          ImGui::TextWrapped(" (%s, %s)", selected_entry->dbentry->GetLanguagesString().c_str(),
-                             Settings::GetDiscRegionDisplayName(selected_entry->region));
-        }
-        else
-        {
-          ImGui::TextWrapped(" (%s)", Settings::GetDiscRegionDisplayName(selected_entry->region));
-        }
-        ImGui::PopStyleColor();
-      }
-
-      // genre
-      if (selected_entry->dbentry)
-      {
-        if (!selected_entry->dbentry->genre.empty())
-        {
-          ImGui::PushFont(UIStyle.Font, UIStyle.MediumFontSize, UIStyle.BoldFontWeight);
-          TextUnformatted(FSUI_ICONVSTR(ICON_EMOJI_BOOKS, FSUI_VSTR("Genre: ")));
-          ImGui::PopFont();
-          ImGui::SameLine();
-          ImGui::PushStyleColor(ImGuiCol_Text, subtitle_text_color);
-          ImGui::TextUnformatted(selected_entry->dbentry->genre.data(),
-                                 selected_entry->dbentry->genre.data() + selected_entry->dbentry->genre.length());
-          ImGui::PopStyleColor();
-        }
-
-        if (selected_entry->dbentry->release_date != 0)
-        {
-          ImGui::PushFont(UIStyle.Font, UIStyle.MediumFontSize, UIStyle.BoldFontWeight);
-          TextUnformatted(FSUI_ICONVSTR(ICON_EMOJI_CALENDAR, FSUI_VSTR("Release Date: ")));
-          ImGui::PopFont();
-          ImGui::SameLine();
-          ImGui::PushStyleColor(ImGuiCol_Text, subtitle_text_color);
-          ImGui::TextUnformatted(selected_entry->GetReleaseDateString().c_str());
-          ImGui::PopStyleColor();
-        }
-      }
-
-      // achievements
-      if (selected_entry->num_achievements > 0)
-      {
-        ImGui::PushFont(UIStyle.Font, UIStyle.MediumFontSize, UIStyle.BoldFontWeight);
-        TextUnformatted(FSUI_ICONVSTR(ICON_EMOJI_TROPHY, "Achievements: "));
-        ImGui::PopFont();
-        ImGui::SameLine();
-        ImGui::PushStyleColor(ImGuiCol_Text, subtitle_text_color);
-        if (selected_entry->unlocked_achievements_hc > 0)
-        {
-          ImGui::Text("%u (%u) / %u", selected_entry->unlocked_achievements, selected_entry->unlocked_achievements_hc,
-                      selected_entry->num_achievements);
-        }
-        else
-        {
-          ImGui::Text("%u / %u", selected_entry->unlocked_achievements, selected_entry->num_achievements);
-        }
-        ImGui::PopStyleColor();
-      }
-
-      // compatibility
-      const ImVec2 compatibility_size = LayoutScale(88.0f, 16.0f);
-      ImGui::PushFont(UIStyle.Font, UIStyle.MediumFontSize, UIStyle.BoldFontWeight);
-      TextUnformatted(FSUI_ICONSTR(ICON_EMOJI_STAR, FSUI_VSTR("Compatibility: ")));
-      ImGui::PopFont();
-      ImGui::SameLine();
-      ImGui::Image(GetCachedTexture(selected_entry->GetCompatibilityIconFileName(), compatibility_size),
-                   compatibility_size);
-      ImGui::SameLine();
-      ImGui::PushStyleColor(ImGuiCol_Text, subtitle_text_color);
-      ImGui::Text(" (%s)", GameDatabase::GetCompatibilityRatingDisplayName(
-                             (selected_entry && selected_entry->dbentry) ? selected_entry->dbentry->compatibility :
-                                                                           GameDatabase::CompatibilityRating::Unknown));
-      ImGui::PopStyleColor();
-
-      // play time
-      ImGui::PushFont(UIStyle.Font, UIStyle.MediumFontSize, UIStyle.BoldFontWeight);
-      TextUnformatted(FSUI_ICONSTR(ICON_EMOJI_HOURGLASS, FSUI_VSTR("Time Played: ")));
-      ImGui::PopFont();
-      ImGui::SameLine();
-      ImGui::PushStyleColor(ImGuiCol_Text, subtitle_text_color);
-      ImGui::TextUnformatted(Host::FormatTimespan(selected_entry->total_played_time, true).c_str());
-      ImGui::PopStyleColor();
-      ImGui::PushFont(UIStyle.Font, UIStyle.MediumFontSize, UIStyle.BoldFontWeight);
-      TextUnformatted(FSUI_ICONSTR(ICON_EMOJI_CLOCK_FIVE_OCLOCK, FSUI_CSTR("Last Played: ")));
-      ImGui::PopFont();
-      ImGui::SameLine();
-      ImGui::PushStyleColor(ImGuiCol_Text, subtitle_text_color);
-      ImGui::TextUnformatted(Host::FormatRelativeDate(selected_entry->last_played_time, false, true).c_str());
-      ImGui::PopStyleColor();
-
-      // size
-      if (selected_entry->file_size >= 0)
-      {
-        ImGui::PushFont(UIStyle.Font, UIStyle.MediumFontSize, UIStyle.BoldFontWeight);
-        TextUnformatted(FSUI_ICONSTR(ICON_EMOJI_FILE_FOLDER_OPEN, FSUI_VSTR("Size: ")));
-        ImGui::PopFont();
-        ImGui::SameLine();
-        ImGui::PushStyleColor(ImGuiCol_Text, subtitle_text_color);
-        ImGui::Text(FSUI_CSTR("%u MB"), to_mb(selected_entry->uncompressed_size));
-        ImGui::PopStyleColor();
-        ImGui::SameLine();
-        ImGui::PushStyleColor(ImGuiCol_Text, DarkerColor(subtitle_text_color));
-        ImGui::Text(FSUI_CSTR(" (%u MB on disk)"), to_mb(selected_entry->file_size));
-        ImGui::PopStyleColor();
-      }
-      else
-      {
-        ImGui::PushFont(UIStyle.Font, UIStyle.MediumFontSize, UIStyle.BoldFontWeight);
-        ImGui::TextUnformatted(FSUI_CSTR("Unknown File Size"));
-        ImGui::PopFont();
-      }
-
-      ImGui::PopFont();
-    }
-    else
-    {
-      // title
-      const char* title = FSUI_CSTR("No Game Selected");
-      ImGui::PushFont(UIStyle.Font, UIStyle.LargeFontSize, UIStyle.BoldFontWeight);
-      text_width = ImGui::CalcTextSize(title, nullptr, false, work_width).x;
-      ImGui::SetCursorPosX((work_width - text_width) / 2.0f);
-      ImGui::TextWrapped("%s", title);
-      ImGui::PopFont();
+      const TinyString year = GetGameListReleaseYear(selected_entry);
+      InlineRun run(0.0f);
+      if (dbentry && !dbentry->developer.empty())
+        run.Text(UIStyle.MutedText, dbentry->developer, InlineRun::Shrink);
+      if (!year.empty())
+        run.TextFmt(UIStyle.MutedText, "{}{}", (run.GetWidth() > 0.0f) ? " " ICON_EMOJI_MIDDLE_DOT " " : "", year);
+      if (run.GetWidth() > 0.0f)
+        DetailsPanelLine(run, UIStyle.MutedText.font_size);
     }
 
-    ImGui::EndGroup();
+    // region and serial
+    {
+      ImGui::SetCursorPosY(ImGui::GetCursorPosY() + line_spacing);
+
+      InlineRun run(LayoutScale(8.0f));
+      const u32 flag_item = run.Space(flag_size.x, flag_size.y);
+      run.Pill(Settings::GetDiscRegionDisplayName(selected_entry->region), UIStyle.SmallMutedText, raised_color,
+               pill_height);
+      if (!selected_entry->serial.empty())
+        run.Pill(selected_entry->serial, UIStyle.SmallMutedText, raised_color, pill_height);
+      DetailsPanelLine(run, pill_height);
+
+      const ImRect& flag_rect = run.GetItemRect(flag_item);
+      dl->AddImage(GetCachedTexture(selected_entry->GetLanguageIconName(), flag_size), flag_rect.Min, flag_rect.Max);
+    }
+
+    // disc sets don't have a file of their own
+    if (!selected_entry->IsDiscSet())
+    {
+      ImGui::SetCursorPosY(ImGui::GetCursorPosY() + line_spacing);
+      DetailsPanelText(Path::GetFileName(selected_entry->path), MAX_FILENAME_LINES);
+    }
+
+    // play time and achievements
+    {
+      ImGui::SetCursorPosY(ImGui::GetCursorPosY() + section_spacing - line_spacing);
+
+      const bool has_achievements = (selected_entry->num_achievements > 0);
+      const TinyString time_played = Host::FormatTimespan(selected_entry->total_played_time, true);
+      const TinyString last_played = Host::FormatRelativeDate(selected_entry->last_played_time, false, true);
+      const SmallString achievements = GetGameListAchievementsText(selected_entry);
+      const std::array<std::pair<std::string_view, std::string_view>, 3> stats = {{
+        {time_played, FSUI_VSTR("Time Played")},
+        {last_played, FSUI_VSTR("Last Played")},
+        {achievements, FSUI_VSTR("Achievements")},
+      }};
+      DetailsPanelStats(std::span(stats).first(has_achievements ? 3 : 2));
+
+      if (has_achievements)
+      {
+        const ImVec2 bar_pos = ImGui::GetCursorScreenPos() + ImVec2(0.0f, line_spacing);
+        const u32 unlocked = std::max(selected_entry->unlocked_achievements, selected_entry->unlocked_achievements_hc);
+        DrawProgressBar(dl, ImRect(bar_pos, ImVec2(content_rect.Max.x, bar_pos.y + bar_height)),
+                        static_cast<float>(unlocked) / static_cast<float>(selected_entry->num_achievements),
+                        raised_color, ImGui::GetColorU32(UIStyle.AccentColor), bar_height * 0.5f);
+      }
+    }
+
+    // Properties are at the bottom, so they stay in place when the lines above change.
+    ImGui::SetCursorScreenPos(ImVec2(content_rect.Min.x, content_rect.Max.y - properties_height));
+    const auto languages = dbentry ? dbentry->GetLanguagesString() : SmallString();
+    DetailsPanelProperty(FSUI_VSTR("Language"), languages.empty() ? FSUI_VSTR("Unknown") : languages.view());
+    DetailsPanelProperty(FSUI_VSTR("Genre"),
+                         (dbentry && !dbentry->genre.empty()) ? dbentry->genre : FSUI_VSTR("Unknown"));
+    DetailsPanelProperty(FSUI_VSTR("Release Date"), selected_entry->GetReleaseDateString());
+    DetailsPanelProperty(FSUI_VSTR("Compatibility"),
+                         GameDatabase::GetCompatibilityRatingDisplayName(
+                           dbentry ? dbentry->compatibility : GameDatabase::CompatibilityRating::Unknown),
+                         GetCachedTexture(selected_entry->GetCompatibilityIconFileName(), compatibility_size),
+                         compatibility_size);
+
+    SmallString size;
+    if (selected_entry->file_size >= 0)
+    {
+      size.sprintf(FSUI_CSTR("%u MB"), to_mb(selected_entry->uncompressed_size));
+      size.append_sprintf(FSUI_CSTR(" (%u MB on disk)"), to_mb(selected_entry->file_size));
+    }
+    DetailsPanelProperty(FSUI_VSTR("Size"), size.empty() ? FSUI_VSTR("Unknown") : size.view());
+
     ImGui::PopStyleVar();
-    PopPrimaryColor();
   }
   EndFullscreenColumnWindow();
 
   EndFullscreenColumns();
+}
+
+TinyString FullscreenUI::GetGameListReleaseYear(const GameList::Entry* entry)
+{
+  TinyString ret;
+  if (entry->dbentry && entry->dbentry->release_date != 0)
+  {
+    const std::optional<std::tm> date = Common::LocalTime(static_cast<std::time_t>(entry->dbentry->release_date));
+    if (date.has_value())
+      ret.format("{}", date->tm_year + 1900);
+  }
+
+  return ret;
+}
+
+SmallString FullscreenUI::GetGameListAchievementsText(const GameList::Entry* entry)
+{
+  SmallString ret;
+  if (entry->num_achievements == 0)
+    ret = FSUI_VSTR("N/A");
+  else if (entry->unlocked_achievements_hc > 0)
+    ret.format("{} ({}) / {}", entry->unlocked_achievements, entry->unlocked_achievements_hc, entry->num_achievements);
+  else
+    ret.format("{} / {}", entry->unlocked_achievements, entry->num_achievements);
+
+  return ret;
 }
 
 void FullscreenUI::DrawGameGrid(const ImVec2& heading_size)
@@ -1111,13 +1088,10 @@ void FullscreenUI::DrawGameCarousel(const ImVec2& heading_size)
   ImDrawList* const dl = ImGui::GetWindowDrawList();
   const ImVec2 window_pos = window->Pos;
   const ImVec2 window_size = window->Size;
-  const u32 text_color = ImGui::GetColorU32(ImGuiCol_Text);
   const auto& entries = s_game_list_locals.game_list_sorted_entries;
+  ResetFocusHere();
   if (entries.empty())
   {
-    RenderShadowedTextClipped(dl, UIStyle.Font, UIStyle.LargeFontSize, UIStyle.BoldFontWeight, window_pos,
-                              window_pos + window_size, text_color, FSUI_VSTR("No games found."), nullptr,
-                              ImVec2(0.5f, 0.5f));
     EndFullscreenWindow();
     return;
   }
@@ -1149,7 +1123,6 @@ void FullscreenUI::DrawGameCarousel(const ImVec2& heading_size)
   const bool generated_artwork_flip = g_gpu_device->UsesLowerLeftOrigin();
 
   // One item covering the whole carousel, so that nav activation and mouse drag/clicks go through ImGui.
-  ResetFocusHere();
   const ImGuiID id = window->GetID("carousel");
   const ImRect bb(window_pos, window_pos + window_size);
   ImGui::ItemSize(bb);
@@ -1718,7 +1691,6 @@ void FullscreenUI::SwitchToGameList()
   ReloadGameListSettings();
 
   s_game_list_locals.game_list_current_selection_path = {};
-  s_game_list_locals.game_list_current_selection_timeout = 0.0f;
   s_game_list_locals.game_list_search_string[0] = '\0';
   s_game_list_locals.search_expand_progress = 0.0f;
 
@@ -1908,8 +1880,9 @@ void FullscreenUI::DrawGameListCover(const GameList::Entry* entry, bool fallback
 
   const ImRect image_rect = CenterImage(
     rect, ImVec2(static_cast<float>(cover_texture->GetWidth()), static_cast<float>(cover_texture->GetHeight())));
-  dl->AddImage(cover_texture, image_rect.Min, image_rect.Max, ImVec2(0.0f, 0.0f), ImVec2(1.0f, 1.0f),
-               IM_COL32(255, 255, 255, 255));
+  dl->AddImageRounded(
+    cover_texture, image_rect.Min, image_rect.Max, ImVec2(0.0f, 0.0f), ImVec2(1.0f, 1.0f), IM_COL32(255, 255, 255, 255),
+    std::min(image_rect.GetWidth(), image_rect.GetHeight()) * GameList::GeneratedArtwork::COVER_CORNER_RADIUS);
 }
 
 void FullscreenUI::DrawGameListIcon(const GameList::Entry* entry, std::string_view title, ImDrawList* dl,
@@ -1937,7 +1910,9 @@ void FullscreenUI::DrawGameListIcon(const GameList::Entry* entry, std::string_vi
   if (nearest)
     ImGuiManager::PushNearestSampler(dl, texture);
 
-  dl->AddImage(texture, image_rect.Min, image_rect.Max, ImVec2(0.0f, 0.0f), ImVec2(1.0f, 1.0f), color);
+  dl->AddImageRounded(texture, image_rect.Min, image_rect.Max, ImVec2(0.0f, 0.0f), ImVec2(1.0f, 1.0f), color,
+                      std::min(image_rect.GetWidth(), image_rect.GetHeight()) *
+                        GameList::GeneratedArtwork::ICON_CORNER_RADIUS);
 
   if (nearest)
     ImGuiManager::PopNearestSampler(dl);
@@ -1965,8 +1940,11 @@ GPUTexture* FullscreenUI::GetGeneratedArtwork(std::string_view title, GameList::
   using namespace GameList::GeneratedArtwork;
 
   // Rendered once per size, and cached alongside the covers.
-  const SmallString key = SmallString::from_format("{}{}:{}:{}:{}", GENERATED_ARTWORK_KEY_PREFIX,
-                                                   icon_style ? 'i' : 'c', tex_size, static_cast<u32>(type), title);
+  const float size = static_cast<float>(tex_size);
+  const bool show_badge = (!icon_style || size >= LayoutScale(ICON_BADGE_MIN_SIZE));
+  const SmallString key =
+    SmallString::from_format("{}{}:{}:{}:{}", GENERATED_ARTWORK_KEY_PREFIX, icon_style ? (show_badge ? 'i' : 's') : 'c',
+                             tex_size, static_cast<u32>(type), title);
   if (GPUTexture* const tex = FindCachedTexture(key))
     return tex;
 
@@ -1993,7 +1971,6 @@ GPUTexture* FullscreenUI::GetGeneratedArtwork(std::string_view title, GameList::
 
   // Drawn square, the corners are rounded when the texture is drawn.
   const ImGuiIO& io = ImGui::GetIO();
-  const float size = static_cast<float>(tex_size);
   const ImVec2 rt_size(size, size);
   ImDrawList dl(ImGui::GetDrawListSharedData());
   dl._ResetForNewFrame();
@@ -2047,31 +2024,33 @@ GPUTexture* FullscreenUI::GetGeneratedArtwork(std::string_view title, GameList::
     const ImVec4 title_clip(title_pos.x, title_pos.y, size - margin, title_pos.y + title_height);
     dl.AddText(font, font_size, font_weight, title_pos, IM_COL32(255, 255, 255, 255), IMSTR_START_END(title),
                wrap_width, &title_clip);
+  }
 
-    // Content that isn't a plain disc gets a badge with its type.
-    const char* badge_icon;
-    switch (type)
-    {
-        // clang-format off
-      case GameList::EntryType::DiscSet: badge_icon = ICON_FA_LAYER_GROUP; break;
-      case GameList::EntryType::AudioCD: badge_icon = ICON_FA_MUSIC; break;
-      case GameList::EntryType::PSF: badge_icon = ICON_FA_MUSIC; break;
-      case GameList::EntryType::PSExe: badge_icon = ICON_FA_GEAR; break;
-      case GameList::EntryType::Playlist: badge_icon = ICON_FA_LIST; break;
-      default: badge_icon = nullptr; break;
-        // clang-format on
-    }
-    if (badge_icon)
-    {
-      const float radius = size * BADGE_RADIUS;
-      const ImVec2 center(size - margin - radius, margin + radius);
-      dl.AddCircleFilled(center, radius, IM_COL32(0, 0, 0, BADGE_ALPHA));
+  // Content that isn't a plain disc gets a badge with its type.
+  const char* badge_icon;
+  switch (type)
+  {
+      // clang-format off
+    case GameList::EntryType::DiscSet: badge_icon = ICON_FA_LAYER_GROUP; break;
+    case GameList::EntryType::AudioCD: badge_icon = ICON_FA_MUSIC; break;
+    case GameList::EntryType::PSF: badge_icon = ICON_FA_MUSIC; break;
+    case GameList::EntryType::PSExe: badge_icon = ICON_FA_GEAR; break;
+    case GameList::EntryType::Playlist: badge_icon = ICON_FA_LIST; break;
+    default: badge_icon = nullptr; break;
+      // clang-format on
+  }
+  if (badge_icon && show_badge)
+  {
+    // top-right on covers, bottom-right on icons
+    const float radius = size * (icon_style ? ICON_BADGE_RADIUS : BADGE_RADIUS);
+    const float badge_offset = size * (icon_style ? ICON_BADGE_MARGIN : MARGIN) + radius;
+    const ImVec2 center(size - badge_offset, icon_style ? (size - badge_offset) : badge_offset);
+    dl.AddCircleFilled(center, radius, IM_COL32(0, 0, 0, icon_style ? ICON_BADGE_ALPHA : BADGE_ALPHA));
 
-      const float icon_size = std::max(std::floor(radius * BADGE_ICON_SIZE), 1.0f);
-      const ImVec2 icon_text_size = font->CalcTextSizeA(icon_size, UIStyle.NormalFontWeight, FLT_MAX, 0.0f, badge_icon);
-      dl.AddText(font, icon_size, UIStyle.NormalFontWeight, center - icon_text_size * 0.5f,
-                 IM_COL32(255, 255, 255, 255), badge_icon);
-    }
+    const float icon_size = std::max(std::floor(radius * BADGE_ICON_SIZE), 1.0f);
+    const ImVec2 icon_text_size = font->CalcTextSizeA(icon_size, UIStyle.NormalFontWeight, FLT_MAX, 0.0f, badge_icon);
+    dl.AddText(font, icon_size, UIStyle.NormalFontWeight, center - icon_text_size * 0.5f, IM_COL32(255, 255, 255, 255),
+               badge_icon);
   }
 
   // Textures includes the font atlas, so any glyphs baked above are uploaded before drawing.
