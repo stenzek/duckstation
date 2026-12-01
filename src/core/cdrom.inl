@@ -1,15 +1,140 @@
 // SPDX-FileCopyrightText: 2019-2026 Connor McLaughlin <stenzek@gmail.com>
 // SPDX-License-Identifier: CC-BY-NC-ND-4.0
 
-// XA-ADPCM resampling filters. Kept separate from cdrom.cpp so that the tests can include them.
+// XA-ADPCM decoding and resampling filters. Kept separate from cdrom.cpp so that the tests and disc tool can include
+// them.
 
+#include "common/bitfield.h"
+#include "common/bitutils.h"
 #include "common/gsvector.h"
 #include "common/types.h"
 
 #include <algorithm>
 #include <array>
+#include <cstring>
 
 namespace CDROM {
+
+inline constexpr u32 XA_ADPCM_SAMPLES_PER_SECTOR_4BIT = 4032; // 28 words * 8 nibbles per word * 18 chunks
+inline constexpr u32 XA_ADPCM_SAMPLES_PER_SECTOR_8BIT = 2016; // 28 words * 4 bytes per word * 18 chunks
+
+struct XASubHeader
+{
+  u8 file_number;
+  u8 channel_number;
+
+  union Submode
+  {
+    u8 bits;
+    BitField<u8, bool, 0, 1> eor;
+    BitField<u8, bool, 1, 1> video;
+    BitField<u8, bool, 2, 1> audio;
+    BitField<u8, bool, 3, 1> data;
+    BitField<u8, bool, 4, 1> trigger;
+    BitField<u8, bool, 5, 1> form2;
+    BitField<u8, bool, 6, 1> realtime;
+    BitField<u8, bool, 7, 1> eof;
+  } submode;
+
+  union Codinginfo
+  {
+    u8 bits;
+
+    BitField<u8, bool, 0, 1> mono_stereo;
+    BitField<u8, bool, 2, 1> sample_rate;
+    BitField<u8, bool, 4, 1> bits_per_sample;
+    BitField<u8, bool, 6, 1> emphasis;
+
+    ALWAYS_INLINE bool IsStereo() const { return mono_stereo; }
+    ALWAYS_INLINE bool IsHalfSampleRate() const { return sample_rate; }
+    ALWAYS_INLINE bool Is8BitADPCM() const { return bits_per_sample; }
+    u32 GetSamplesPerSector() const
+    {
+      return bits_per_sample ? XA_ADPCM_SAMPLES_PER_SECTOR_8BIT : XA_ADPCM_SAMPLES_PER_SECTOR_4BIT;
+    }
+  } codinginfo;
+};
+
+union XA_ADPCMBlockHeader
+{
+  u8 bits;
+
+  BitField<u8, u8, 0, 4> shift;
+  BitField<u8, u8, 4, 4> filter;
+
+  // For both 4bit and 8bit ADPCM, reserved shift values 13..15 will act same as shift=9).
+  u8 GetShift() const
+  {
+    const u8 shift_value = shift;
+    return (shift_value > 12) ? 9 : shift_value;
+  }
+
+  u8 GetFilter() const { return filter; }
+};
+static_assert(sizeof(XA_ADPCMBlockHeader) == 1, "XA-ADPCM block header is one byte");
+
+// Decodes the 18 chunks of a XA-ADPCM sector, without resampling. last_samples holds the two previous samples for the
+// left/mono channel, followed by the right channel, and must be preserved between sectors.
+template<bool IS_STEREO, bool IS_8BIT>
+inline void DecodeXAADPCMChunks(const u8* chunk_ptr, s16* samples, s32* last_samples)
+{
+  static constexpr std::array<s8, 16> filter_table_pos = {{0, 60, 115, 98, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}};
+  static constexpr std::array<s8, 16> filter_table_neg = {{0, 0, -52, -55, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}};
+
+  // The data layout is annoying here. Each word of data is interleaved with the other blocks, requiring multiple
+  // passes to decode the whole chunk.
+  constexpr u32 NUM_CHUNKS = 18;
+  constexpr u32 CHUNK_SIZE_IN_BYTES = 128;
+  constexpr u32 WORDS_PER_CHUNK = 28;
+  constexpr u32 SAMPLES_PER_CHUNK = WORDS_PER_CHUNK * (IS_8BIT ? 4 : 8);
+  constexpr u32 NUM_BLOCKS = IS_8BIT ? 4 : 8;
+  constexpr u32 WORDS_PER_BLOCK = 28;
+
+  for (u32 i = 0; i < NUM_CHUNKS; i++)
+  {
+    const u8* headers_ptr = chunk_ptr + 4;
+    const u8* words_ptr = chunk_ptr + 16;
+
+    for (u32 block = 0; block < NUM_BLOCKS; block++)
+    {
+      const XA_ADPCMBlockHeader block_header{headers_ptr[block]};
+      const u8 shift = block_header.GetShift();
+      const u8 filter = block_header.GetFilter();
+      const s32 filter_pos = filter_table_pos[filter];
+      const s32 filter_neg = filter_table_neg[filter];
+
+      s16* out_samples_ptr =
+        IS_STEREO ? &samples[(block / 2) * (WORDS_PER_BLOCK * 2) + (block % 2)] : &samples[block * WORDS_PER_BLOCK];
+      constexpr u32 out_samples_increment = IS_STEREO ? 2 : 1;
+
+      for (u32 word = 0; word < 28; word++)
+      {
+        // NOTE: assumes LE
+        u32 word_data;
+        std::memcpy(&word_data, &words_ptr[word * sizeof(u32)], sizeof(word_data));
+
+        // extract nibble from block
+        const u32 nibble = IS_8BIT ? ((word_data >> (block * 8)) & 0xFF) : ((word_data >> (block * 4)) & 0x0F);
+        const s16 sample = static_cast<s16>(Truncate16(nibble << (IS_8BIT ? 8 : 12))) >> shift;
+
+        // mix in previous values
+        s32* prev = IS_STEREO ? &last_samples[(block & 1) * 2] : &last_samples[0];
+        const s32 interp_sample = std::clamp<s32>(
+          static_cast<s32>(sample) + ((prev[0] * filter_pos) >> 6) + ((prev[1] * filter_neg) >> 6), -32768, 32767);
+
+        // update previous values
+        prev[1] = prev[0];
+        prev[0] = interp_sample;
+
+        *out_samples_ptr = static_cast<s16>(interp_sample);
+        out_samples_ptr += out_samples_increment;
+      }
+    }
+
+    samples += SAMPLES_PER_CHUNK;
+    chunk_ptr += CHUNK_SIZE_IN_BYTES;
+  }
+}
 
 inline constexpr u32 XA_RESAMPLE_RING_BUFFER_SIZE = 32;
 inline constexpr u32 XA_RESAMPLE_RING_BUFFER_MASK = XA_RESAMPLE_RING_BUFFER_SIZE - 1;

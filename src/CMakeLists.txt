@@ -8,6 +8,10 @@ if(APPLE)
   add_subdirectory(updater)
 endif()
 
+if(BUILD_DISCTOOL)
+  add_subdirectory(duckstation-disctool)
+endif()
+
 if(BUILD_REGTEST)
   add_subdirectory(duckstation-regtest)
 endif()

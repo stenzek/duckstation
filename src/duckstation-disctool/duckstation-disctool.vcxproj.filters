@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <ClCompile Include="audio_commands.cpp" />
+    <ClCompile Include="disc_commands.cpp" />
+    <ClCompile Include="exe_commands.cpp" />
+    <ClCompile Include="main.cpp" />
+    <ClCompile Include="search_commands.cpp" />
+    <ClCompile Include="stub_host.cpp" />
+    <ClCompile Include="tim.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="disctool.h" />
+  </ItemGroup>
+</Project>

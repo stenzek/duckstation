@@ -17,6 +17,7 @@
     <ClCompile Include="dma_tests.cpp" />
     <ClCompile Include="fullscreenui_widgets_tests.cpp" />
     <ClCompile Include="game_list_tests.cpp" />
+    <ClCompile Include="gpu_hw_texture_cache_tests.cpp" />
     <ClCompile Include="gpu_sw_rasterizer_tests.cpp" />
     <ClCompile Include="gpu_tests.cpp" />
     <ClCompile Include="gte_tests.cpp" />

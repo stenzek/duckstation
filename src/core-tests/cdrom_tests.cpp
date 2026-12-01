@@ -12,6 +12,7 @@
 #include "util/cd_image.h"
 
 #include "common/types.h"
+#include "common/xorshift_prng.h"
 
 #include <gtest/gtest.h>
 
@@ -104,7 +105,80 @@ static void ExpectMatchesReference(const RingBuffer& ringbuf)
   }
 }
 
+// Scalar decoder, written from the sector layout rather than shared with cdrom.inl.
+template<bool IS_STEREO, bool IS_8BIT>
+static void ReferenceDecodeXAADPCMChunks(const u8* chunk_ptr, s16* samples, std::array<s32, 4>& last_samples)
+{
+  static constexpr std::array<s32, 4> filter_table_pos = {{0, 60, 115, 98}};
+  static constexpr std::array<s32, 4> filter_table_neg = {{0, 0, -52, -55}};
+  static constexpr u32 num_blocks = IS_8BIT ? 4 : 8;
+
+  for (u32 chunk = 0; chunk < 18; chunk++)
+  {
+    for (u32 block = 0; block < num_blocks; block++)
+    {
+      const u8 header = chunk_ptr[4 + block];
+      const u8 shift = ((header & 0x0F) > 12) ? 9 : (header & 0x0F);
+      const u8 filter = header >> 4;
+      const s32 filter_pos = (filter < 4) ? filter_table_pos[filter] : 0;
+      const s32 filter_neg = (filter < 4) ? filter_table_neg[filter] : 0;
+      const u32 channel = IS_STEREO ? (block & 1) : 0;
+
+      for (u32 word = 0; word < 28; word++)
+      {
+        const u8 byte = IS_8BIT ? chunk_ptr[16 + word * 4 + block] : chunk_ptr[16 + word * 4 + block / 2];
+        const u8 nibble = (block & 1) ? (byte >> 4) : (byte & 0x0F);
+        const s16 input = static_cast<s16>(IS_8BIT ? (byte << 8) : (nibble << 12));
+        const s32 output = std::clamp((input >> shift) + ((last_samples[channel * 2] * filter_pos) >> 6) +
+                                        ((last_samples[channel * 2 + 1] * filter_neg) >> 6),
+                                      -32768, 32767);
+        last_samples[channel * 2 + 1] = last_samples[channel * 2];
+        last_samples[channel * 2] = output;
+
+        const u32 index = IS_STEREO ? ((block / 2) * 56 + word * 2 + channel) : (block * 28 + word);
+        samples[index] = static_cast<s16>(output);
+      }
+    }
+
+    samples += num_blocks * 28;
+    chunk_ptr += 128;
+  }
+}
+
+template<bool IS_STEREO, bool IS_8BIT>
+static void TestXADecode()
+{
+  // Covers every header value, with the history carried over between sectors.
+  XorShift128PlusPlus rng(0x58414450u);
+  std::array<s32, 4> history = {};
+  std::array<s32, 4> reference_history = {};
+  for (u32 iteration = 0; iteration < 256; iteration++)
+  {
+    SCOPED_TRACE(testing::Message() << "iteration=" << iteration);
+
+    std::array<u8, 18 * 128> data;
+    for (u8& value : data)
+      value = static_cast<u8>(rng.NextRange(256));
+    data[4] = static_cast<u8>(iteration);
+
+    std::array<s16, CDROM::XA_ADPCM_SAMPLES_PER_SECTOR_4BIT> samples = {};
+    std::array<s16, CDROM::XA_ADPCM_SAMPLES_PER_SECTOR_4BIT> reference_samples = {};
+    CDROM::DecodeXAADPCMChunks<IS_STEREO, IS_8BIT>(data.data(), samples.data(), history.data());
+    ReferenceDecodeXAADPCMChunks<IS_STEREO, IS_8BIT>(data.data(), reference_samples.data(), reference_history);
+    ASSERT_EQ(samples, reference_samples);
+    ASSERT_EQ(history, reference_history);
+  }
+}
+
 } // namespace
+
+TEST(CDROM, XADecodeMatchesReference)
+{
+  TestXADecode<false, false>();
+  TestXADecode<false, true>();
+  TestXADecode<true, false>();
+  TestXADecode<true, true>();
+}
 
 TEST(CDROM, XAResampleMatchesReferenceRandom)
 {

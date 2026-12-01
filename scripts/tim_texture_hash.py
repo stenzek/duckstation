@@ -12,8 +12,8 @@ uploads the TIM's pixel data to VRAM:
                                         whole image at offset 0,0 with the full palette range (needs the texture cache).
 
 texpage-* names depend on the contents of the whole texture page and the UVs the game draws with, so they cannot be
-derived from a TIM file. Requires the xxhash module (python3-xxhash / pip install xxhash). A standalone C++ version
-with identical output is in tim_texture_hash.cpp.
+derived from a TIM file. Requires the xxhash module (python3-xxhash / pip install xxhash). The tim command of
+duckstation-disctool has identical output, and can also read files from disc images.
 """
 
 import argparse

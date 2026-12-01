@@ -20,6 +20,7 @@ add_executable(core-tests
   dma_tests.cpp
   fullscreenui_widgets_tests.cpp
   game_list_tests.cpp
+  gpu_hw_texture_cache_tests.cpp
   gpu_sw_rasterizer_tests.cpp
   gpu_tests.cpp
   gte_tests.cpp

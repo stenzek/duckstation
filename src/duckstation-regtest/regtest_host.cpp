@@ -279,7 +279,7 @@ std::string Host::TranslatePluralToString(const char* context, const char* msg, 
     if (pos == std::string::npos)
       break;
 
-    ret.replace(pos, pos + 2, count_str.view());
+    ret.replace(pos, 2, count_str.view());
   }
 
   return ret;

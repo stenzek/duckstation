@@ -7,6 +7,9 @@
 
 #include "common/gsvector.h"
 
+#include <span>
+#include <string>
+
 class Error;
 class Image;
 class GPUTexture;
@@ -136,6 +139,14 @@ void Compact();
 
 void GameSerialChanged();
 void ReloadTextureReplacements(bool show_info, bool show_info_if_none);
+
+// Replacement names for data which has not been uploaded to VRAM, without the file extension.
+std::string GetVRAMWriteReplacementName(u32 width, u32 height, const void* pixels);
+
+/// The name covers the whole upload. Width is in VRAM halfwords, pixels/palette must match what is written to VRAM.
+/// The size of the palette can be smaller than the palette range, if it runs off the right edge of VRAM.
+std::string GetTextureUploadReplacementName(GPUTextureMode mode, u32 width, u32 height, const void* pixels,
+                                            std::span<const u16> palette, u32 pal_max);
 
 // VRAM Write Replacements
 GPUTexture* GetVRAMReplacement(u32 width, u32 height, const void* pixels);

@@ -273,6 +273,24 @@
     <Build Solution="ReleaseLTCG|ARM64" Project="false" />
     <Build Solution="Release|ARM64" Project="false" />
   </Project>
+  <Project Path="src/duckstation-disctool/duckstation-disctool.vcxproj" Id="7c1d0b52-5e0b-4e0c-9c77-1b8c2f4b6a3d">
+    <BuildType Solution="Debug-Clang-SSE2|ARM64" Project="Debug-Clang" />
+    <BuildType Solution="DebugFast|ARM64" Project="DebugFast-Clang" />
+    <BuildType Solution="Debug|ARM64" Project="Debug-Clang" />
+    <BuildType Solution="ReleaseLTCG-Clang-SSE2|ARM64" Project="ReleaseLTCG-Clang" />
+    <BuildType Solution="ReleaseLTCG|ARM64" Project="ReleaseLTCG-Clang" />
+    <BuildType Solution="Release|ARM64" Project="Release-Clang" />
+    <Build Solution="*|x64" Project="false" />
+    <Build Solution="Debug-Clang-SSE2|ARM64" Project="false" />
+    <Build Solution="Debug-Clang|ARM64" Project="false" />
+    <Build Solution="DebugFast|ARM64" Project="false" />
+    <Build Solution="Debug|ARM64" Project="false" />
+    <Build Solution="Devel-Clang|ARM64" Project="false" />
+    <Build Solution="ReleaseLTCG-Clang-SSE2|ARM64" Project="false" />
+    <Build Solution="ReleaseLTCG-Clang|ARM64" Project="false" />
+    <Build Solution="ReleaseLTCG|ARM64" Project="false" />
+    <Build Solution="Release|ARM64" Project="false" />
+  </Project>
   <Project Path="src/duckstation-qt/duckstation-qt.vcxproj" Id="28f14272-0ec4-41bb-849f-182adb81af70">
     <BuildType Solution="Debug-Clang-SSE2|ARM64" Project="Debug-Clang" />
     <BuildType Solution="DebugFast|ARM64" Project="DebugFast-Clang" />
