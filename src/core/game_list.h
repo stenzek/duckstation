@@ -233,7 +233,7 @@ std::optional<DiscRegion> GetCustomRegionForPath(const std::string_view path);
 std::string GetGameIconPath(const GameList::Entry* entry, IconSource source);
 
 /// Artwork drawn for entries without a cover: a diagonal gradient in a colour picked from the title, with the title's
-/// monogram, and for covers the wrapped title and a badge for content that isn't a plain disc. Sizes are fractions of
+/// monogram, a badge for content that isn't a plain disc, and for covers the wrapped title. Sizes are fractions of
 /// the artwork's width.
 namespace GeneratedArtwork {
 
@@ -254,6 +254,10 @@ inline constexpr float ICON_MONOGRAM_MAX_WIDTH = 0.8f;
 inline constexpr float BADGE_RADIUS = 0.1f;
 inline constexpr float BADGE_ICON_SIZE = 1.3f; // relative to the radius
 inline constexpr u8 BADGE_ALPHA = 89;
+inline constexpr float ICON_BADGE_RADIUS = 0.17f;
+inline constexpr float ICON_BADGE_MARGIN = 0.04f;
+inline constexpr u8 ICON_BADGE_ALPHA = 140;         // overlaps the monogram
+inline constexpr float ICON_BADGE_MIN_SIZE = 40.0f; // unscaled size, smaller icons don't have a badge
 
 /// Returns the one or two characters shown on generated artwork: the initials of the first two words of the title that
 /// aren't minor words, with a numeral in second place shown as digits ("Suikoden II" is "S2"). Empty if the title has

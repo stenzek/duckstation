@@ -201,8 +201,8 @@ static void fastResizePixmap(QPixmap& pm, const QSize& expected_size)
   }
 }
 
-// Draws an entry's artwork for when it has no cover image, filling the image. Covers have the title and a badge if one
-// is given, icons only have the monogram. Only uses QImage and QFont, so it can be called from worker threads.
+// Draws an entry's artwork for when it has no cover image, filling the image. Covers have the title, and both have a
+// badge if one is given and they're large enough. Only uses QImage and QFont, so it can be called from worker threads.
 static void drawGeneratedArtwork(QImage* image, std::string_view title, const QImage& badge, bool icon_style)
 {
   using namespace GameList::GeneratedArtwork;
@@ -287,19 +287,19 @@ static void drawGeneratedArtwork(QImage* image, std::string_view title, const QI
     painter.setPen(Qt::white);
     painter.drawText(QRectF(margin, size - margin - title_height, layout_width, title_height),
                      Qt::AlignLeft | Qt::AlignTop | Qt::TextWordWrap, qtitle);
+  }
 
-    // Content that isn't a plain disc gets a badge with its type.
-    if (!badge.isNull())
-    {
-      const qreal radius = size * BADGE_RADIUS;
-      const qreal icon_size = radius * BADGE_ICON_SIZE;
-      const QPointF center(size - margin - radius, margin + radius);
-      painter.setPen(Qt::NoPen);
-      painter.setBrush(QColor(0, 0, 0, BADGE_ALPHA));
-      painter.drawEllipse(center, radius, radius);
-      painter.drawImage(QRectF(center.x() - icon_size * 0.5, center.y() - icon_size * 0.5, icon_size, icon_size),
-                        badge);
-    }
+  // Content that isn't a plain disc gets a badge with its type, top-right on covers and bottom-right on icons.
+  if (!badge.isNull() && (!icon_style || size >= ICON_BADGE_MIN_SIZE))
+  {
+    const qreal radius = size * (icon_style ? ICON_BADGE_RADIUS : BADGE_RADIUS);
+    const qreal offset = size * (icon_style ? ICON_BADGE_MARGIN : MARGIN) + radius;
+    const qreal icon_size = radius * BADGE_ICON_SIZE;
+    const QPointF center(size - offset, icon_style ? (size - offset) : offset);
+    painter.setPen(Qt::NoPen);
+    painter.setBrush(QColor(0, 0, 0, icon_style ? ICON_BADGE_ALPHA : BADGE_ALPHA));
+    painter.drawEllipse(center, radius, radius);
+    painter.drawImage(QRectF(center.x() - icon_size * 0.5, center.y() - icon_size * 0.5, icon_size, icon_size), badge);
   }
 
   painter.end();
@@ -463,7 +463,7 @@ void GameListModel::loadCoverScaleDependentPixmaps()
   }
   m_loading_pixmap = QPixmap::fromImage(loading_image);
 
-  // Badges of generated covers are drawn in white. QIcon can't be used on the worker threads that generate covers.
+  // Badges of generated artwork are drawn in white. QIcon can't be used on the worker threads that generate it.
   using namespace GameList::GeneratedArtwork;
   const int badge_size = std::max(static_cast<int>(std::ceil(static_cast<qreal>(getCoverArtSize().width()) *
                                                              BADGE_RADIUS * BADGE_ICON_SIZE * m_device_pixel_ratio)),
@@ -586,7 +586,8 @@ void GameListModel::loadOrGenerateCover(const GameList::Entry* ge)
 void GameListModel::loadOrGenerateIcon(const GameList::Entry* ge)
 {
   Host::QueueAsyncTask([list = QPointer(this), path = ge->path, icon_source = m_icon_source, icon_size = m_icon_size,
-                        dpr = m_device_pixel_ratio, localized_titles = m_show_localized_titles]() mutable {
+                        badge = m_cover_badge_images[static_cast<u32>(ge->type)], dpr = m_device_pixel_ratio,
+                        localized_titles = m_show_localized_titles]() mutable {
     static constexpr auto insert_image = [](QImage&& image, std::string&& path, std::string&& serial,
                                             const QPointer<GameListModel>& list, int icon_size,
                                             GameList::IconSource icon_source) {
@@ -659,7 +660,7 @@ void GameListModel::loadOrGenerateIcon(const GameList::Entry* ge)
       const int device_size = static_cast<int>(static_cast<qreal>(icon_size) * dpr);
       QImage image(device_size, device_size, QImage::Format_ARGB32_Premultiplied);
       image.setDevicePixelRatio(dpr);
-      drawGeneratedArtwork(&image, title, QImage(), true);
+      drawGeneratedArtwork(&image, title, badge, true);
       insert_image(std::move(image), std::move(path), std::move(serial), list, icon_size, icon_source);
       return;
     }
