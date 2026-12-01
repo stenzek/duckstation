@@ -308,6 +308,10 @@ void QtHost::SetStyleFromSettings()
     UpdateNativeApplicationTheme();
 #endif
   }
+
+  // Widgets don't pick up palette changes while a stylesheet is set (e.g. fonts on Linux), until it is reapplied.
+  if (!s_themes_locals.is_stylesheet_theme && !qApp->styleSheet().isEmpty())
+    SetStyleSheet(QString());
 }
 
 bool QtHost::IsDarkApplicationTheme()
