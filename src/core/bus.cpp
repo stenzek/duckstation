@@ -179,9 +179,7 @@ static constexpr size_t RAM_OFFSET = 0;
 static constexpr size_t RAM_SIZE = Bus::RAM_MAX_SIZE;
 static constexpr size_t BIOS_OFFSET = RAM_OFFSET + RAM_SIZE;
 static constexpr size_t BIOS_SIZE = Bus::BIOS_SIZE;
-static constexpr size_t LUT_OFFSET = BIOS_OFFSET + BIOS_SIZE;
-static constexpr size_t LUT_SIZE = (sizeof(void*) * Bus::MEMORY_LUT_SLOTS) * 2; // normal and isolated
-static constexpr size_t TOTAL_SIZE = LUT_OFFSET + LUT_SIZE;
+static constexpr size_t TOTAL_SIZE = BIOS_OFFSET + BIOS_SIZE;
 } // namespace MemoryMap
 
 #define FIXUP_HALFWORD_OFFSET(size, offset) ((size >= MemoryAccessSize::HalfWord) ? (offset) : ((offset) & ~1u))
@@ -242,18 +240,6 @@ bool Bus::AllocateMemoryMap(bool export_shared_memory, Error* error)
 
   VERBOSE_LOG("BIOS is mapped at {}.", static_cast<void*>(g_bus.bios));
 
-  g_bus.memory_handlers = static_cast<void**>(MemMap::MapSharedMemory(
-    s_locals.shmem_handle, MemoryMap::LUT_OFFSET, nullptr, MemoryMap::LUT_SIZE, PageProtect::ReadWrite));
-  if (!g_bus.memory_handlers)
-  {
-    Error::SetStringView(error, "Failed to map memory for LUTs");
-    ReleaseMemoryMap();
-    return false;
-  }
-
-  VERBOSE_LOG("LUTs are mapped at {}.", static_cast<void*>(g_bus.memory_handlers));
-  g_bus.memory_handlers_isc = g_bus.memory_handlers + MEMORY_LUT_SLOTS;
-
   g_bus.ram_size = RAM_DEFAULT_SIZE;
   g_bus.ram_mask = RAM_DEFAULT_MASK;
   g_bus.ram_mapped_size = RAM_DEFAULT_SIZE;
@@ -275,13 +261,6 @@ void Bus::ReleaseMemoryMap()
   g_bus.ram_size = 0;
   g_bus.ram_mask = 0;
   g_bus.ram_mapped_size = 0;
-
-  g_bus.memory_handlers_isc = nullptr;
-  if (g_bus.memory_handlers)
-  {
-    MemMap::UnmapSharedMemory(g_bus.memory_handlers, MemoryMap::LUT_SIZE);
-    g_bus.memory_handlers = nullptr;
-  }
 
   if (g_bus.bios)
   {
@@ -1282,11 +1261,39 @@ bool Bus::SideloadEXE(const std::string& path, Error* error)
 
 // TODO: Move handlers to own files for better inlining.
 namespace Bus {
-static void ClearHandlers(void** handlers);
-static void SetHandlerForRegion(void** handlers, VirtualMemoryAddress address, u32 size,
-                                MemoryReadHandler read_byte_handler, MemoryReadHandler read_halfword_handler,
-                                MemoryReadHandler read_word_handler, MemoryWriteHandler write_byte_handler,
-                                MemoryWriteHandler write_halfword_handler, MemoryWriteHandler write_word_handler);
+
+static constexpr u32 MEMORY_LUT_REGION_SIZE = 1u << MEMORY_LUT_REGION_SHIFT;
+static constexpr u32 MEMORY_LUT_REGION_COUNT = 1u << (32 - MEMORY_LUT_REGION_SHIFT);
+static constexpr u32 MEMORY_LUT_REGION_SLOTS = MEMORY_LUT_REGION_PAGES * 3 * 2; // [size][read_write]
+
+// Regions with the same handlers share an array.
+enum class RegionHandlers : u8
+{
+  Unmapped,
+  RAM,
+  EXP1,
+  EXP3,
+  BIOS,
+  ICache,
+  CachedIO, // Scratchpad + I/O registers.
+  UncachedIO,
+  CacheControl,
+  MaxCount
+};
+
+using HandlerTable = std::array<void**, MEMORY_LUT_REGION_COUNT>;
+
+static void SetRegionHandlers(RegionHandlers region, VirtualMemoryAddress address, u32 size,
+                              MemoryReadHandler read_byte_handler, MemoryReadHandler read_halfword_handler,
+                              MemoryReadHandler read_word_handler, MemoryWriteHandler write_byte_handler,
+                              MemoryWriteHandler write_halfword_handler, MemoryWriteHandler write_word_handler);
+static void MapRegionHandlers(HandlerTable& table, VirtualMemoryAddress address, u32 size, RegionHandlers region);
+
+ALIGN_TO_CACHE_LINE static HandlerTable s_memory_handlers;
+ALIGN_TO_CACHE_LINE static HandlerTable s_memory_handlers_isc;
+ALIGN_TO_CACHE_LINE static std::array<std::array<void*, MEMORY_LUT_REGION_SLOTS>,
+                                      static_cast<size_t>(RegionHandlers::MaxCount)>
+  s_region_handlers;
 
 // clang-format off
 template<MemoryAccessSize size> static u32 UnknownReadHandler(VirtualMemoryAddress address);
@@ -2165,56 +2172,61 @@ void Bus::HardwareWriteHandler(VirtualMemoryAddress address, u32 value)
 static constexpr u32 KUSEG = 0;
 static constexpr u32 KSEG0 = 0x80000000U;
 static constexpr u32 KSEG1 = 0xA0000000U;
-static constexpr u32 KSEG2 = 0xC0000000U;
+
+// Regions containing more than one handler.
+static constexpr u32 IO_REGION_BASE = 0x1F800000;
+static constexpr u32 CACHE_CONTROL_REGION_BASE = 0xFFF00000;
 
 void Bus::SetHandlers()
 {
-  ClearHandlers(g_bus.memory_handlers);
-  ClearHandlers(g_bus.memory_handlers_isc);
+#define SET(region, start, size, read_handler, write_handler)                                                          \
+  SetRegionHandlers(region, start, size, read_handler<MemoryAccessSize::Byte>,                                         \
+                    read_handler<MemoryAccessSize::HalfWord>, read_handler<MemoryAccessSize::Word>,                    \
+                    write_handler<MemoryAccessSize::Byte>, write_handler<MemoryAccessSize::HalfWord>,                  \
+                    write_handler<MemoryAccessSize::Word>)
 
-#define SET(table, start, size, read_handler, write_handler)                                                           \
-  SetHandlerForRegion(table, start, size, read_handler<MemoryAccessSize::Byte>,                                        \
-                      read_handler<MemoryAccessSize::HalfWord>, read_handler<MemoryAccessSize::Word>,                  \
-                      write_handler<MemoryAccessSize::Byte>, write_handler<MemoryAccessSize::HalfWord>,                \
-                      write_handler<MemoryAccessSize::Word>)
-#define SETUC(start, size, read_handler, write_handler)                                                                \
-  SET(g_bus.memory_handlers, start, size, read_handler, write_handler);                                                \
-  SET(g_bus.memory_handlers_isc, start, size, read_handler, write_handler)
+  using enum RegionHandlers;
 
-  // KUSEG - Cached
+  SET(Unmapped, 0, MEMORY_LUT_REGION_SIZE, UnmappedReadHandler, UnmappedWriteHandler);
+  SET(RAM, 0, MEMORY_LUT_REGION_SIZE, RAMReadHandler, RAMWriteHandler);
+  SET(EXP1, 0, MEMORY_LUT_REGION_SIZE, EXP1ReadHandler, EXP1WriteHandler);
+  SET(EXP3, 0, MEMORY_LUT_REGION_SIZE, EXP3ReadHandler, EXP3WriteHandler);
+  SET(BIOS, 0, MEMORY_LUT_REGION_SIZE, BIOSReadHandler, IgnoreWriteHandler);
+  SET(ICache, 0, MEMORY_LUT_REGION_SIZE, ICacheReadHandler, ICacheWriteHandler);
+
+  // Scratchpad is not accessible through KSEG1.
+  SET(CachedIO, 0, MEMORY_LUT_REGION_SIZE, UnmappedReadHandler, UnmappedWriteHandler);
+  SET(CachedIO, CPU::SCRATCHPAD_ADDR, 0x1000, ScratchpadReadHandler, ScratchpadWriteHandler);
+  SET(UncachedIO, 0, MEMORY_LUT_REGION_SIZE, UnmappedReadHandler, UnmappedWriteHandler);
+  for (const RegionHandlers region : {CachedIO, UncachedIO})
+  {
+    SET(region, HW_BASE, HW_SIZE, HardwareReadHandler, HardwareWriteHandler);
+    SET(region, EXP2_BASE, EXP2_SIZE, EXP2ReadHandler, EXP2WriteHandler);
+    SET(region, SIO2_BASE, SIO2_SIZE, SIO2ReadHandler, SIO2WriteHandler);
+  }
+
+  // 0xFFFE0130
+  SET(CacheControl, 0, MEMORY_LUT_REGION_SIZE, UnmappedReadHandler, UnmappedWriteHandler);
+  SET(CacheControl, 0xFFFE0000, 0x1000, CacheControlReadHandler, CacheControlWriteHandler);
+
+#undef SET
+
+  s_memory_handlers.fill(s_region_handlers[static_cast<size_t>(Unmapped)].data());
+  for (const u32 segment : {KUSEG, KSEG0, KSEG1})
+  {
+    MapRegionHandlers(s_memory_handlers, segment | RAM_BASE, g_bus.ram_mapped_size, RAM);
+    MapRegionHandlers(s_memory_handlers, segment | EXP1_BASE, EXP1_SIZE, EXP1);
+    MapRegionHandlers(s_memory_handlers, segment | IO_REGION_BASE, MEMORY_LUT_REGION_SIZE,
+                      (segment == KSEG1) ? UncachedIO : CachedIO);
+    MapRegionHandlers(s_memory_handlers, segment | EXP3_BASE, EXP3_SIZE, EXP3);
+    MapRegionHandlers(s_memory_handlers, segment | BIOS_BASE, BIOS_MIRROR_SIZE, BIOS);
+  }
+  MapRegionHandlers(s_memory_handlers, CACHE_CONTROL_REGION_BASE, MEMORY_LUT_REGION_SIZE, CacheControl);
+
   // Cache isolated appears to affect KUSEG+KSEG0.
-  SET(g_bus.memory_handlers, KUSEG | RAM_BASE, g_bus.ram_mapped_size, RAMReadHandler, RAMWriteHandler);
-  SET(g_bus.memory_handlers, KUSEG | CPU::SCRATCHPAD_ADDR, 0x1000, ScratchpadReadHandler, ScratchpadWriteHandler);
-  SET(g_bus.memory_handlers, KUSEG | BIOS_BASE, BIOS_MIRROR_SIZE, BIOSReadHandler, IgnoreWriteHandler);
-  SET(g_bus.memory_handlers, KUSEG | EXP1_BASE, EXP1_SIZE, EXP1ReadHandler, EXP1WriteHandler);
-  SET(g_bus.memory_handlers, KUSEG | HW_BASE, HW_SIZE, HardwareReadHandler, HardwareWriteHandler);
-  SET(g_bus.memory_handlers, KUSEG | EXP2_BASE, EXP2_SIZE, EXP2ReadHandler, EXP2WriteHandler);
-  SET(g_bus.memory_handlers, KUSEG | EXP3_BASE, EXP3_SIZE, EXP3ReadHandler, EXP3WriteHandler);
-  SET(g_bus.memory_handlers, KUSEG | SIO2_BASE, SIO2_SIZE, SIO2ReadHandler, SIO2WriteHandler);
-  SET(g_bus.memory_handlers_isc, KUSEG, 0x80000000, ICacheReadHandler, ICacheWriteHandler);
-
-  // KSEG0 - Cached
-  SET(g_bus.memory_handlers, KSEG0 | RAM_BASE, g_bus.ram_mapped_size, RAMReadHandler, RAMWriteHandler);
-  SET(g_bus.memory_handlers, KSEG0 | CPU::SCRATCHPAD_ADDR, 0x1000, ScratchpadReadHandler, ScratchpadWriteHandler);
-  SET(g_bus.memory_handlers, KSEG0 | BIOS_BASE, BIOS_MIRROR_SIZE, BIOSReadHandler, IgnoreWriteHandler);
-  SET(g_bus.memory_handlers, KSEG0 | EXP1_BASE, EXP1_SIZE, EXP1ReadHandler, EXP1WriteHandler);
-  SET(g_bus.memory_handlers, KSEG0 | HW_BASE, HW_SIZE, HardwareReadHandler, HardwareWriteHandler);
-  SET(g_bus.memory_handlers, KSEG0 | EXP2_BASE, EXP2_SIZE, EXP2ReadHandler, EXP2WriteHandler);
-  SET(g_bus.memory_handlers, KSEG0 | EXP3_BASE, EXP3_SIZE, EXP3ReadHandler, EXP3WriteHandler);
-  SET(g_bus.memory_handlers, KSEG0 | SIO2_BASE, SIO2_SIZE, SIO2ReadHandler, SIO2WriteHandler);
-  SET(g_bus.memory_handlers_isc, KSEG0, 0x20000000, ICacheReadHandler, ICacheWriteHandler);
-
-  // KSEG1 - Uncached
-  SETUC(KSEG1 | RAM_BASE, g_bus.ram_mapped_size, RAMReadHandler, RAMWriteHandler);
-  SETUC(KSEG1 | BIOS_BASE, BIOS_MIRROR_SIZE, BIOSReadHandler, IgnoreWriteHandler);
-  SETUC(KSEG1 | EXP1_BASE, EXP1_SIZE, EXP1ReadHandler, EXP1WriteHandler);
-  SETUC(KSEG1 | HW_BASE, HW_SIZE, HardwareReadHandler, HardwareWriteHandler);
-  SETUC(KSEG1 | EXP2_BASE, EXP2_SIZE, EXP2ReadHandler, EXP2WriteHandler);
-  SETUC(KSEG1 | EXP3_BASE, EXP3_SIZE, EXP3ReadHandler, EXP3WriteHandler);
-  SETUC(KSEG1 | SIO2_BASE, SIO2_SIZE, SIO2ReadHandler, SIO2WriteHandler);
-
-  // KSEG2 - Uncached - 0xFFFE0130
-  SETUC(KSEG2 | 0xFFFE0000, 0x1000, CacheControlReadHandler, CacheControlWriteHandler);
+  s_memory_handlers_isc = s_memory_handlers;
+  MapRegionHandlers(s_memory_handlers_isc, KUSEG, 0x80000000, ICache);
+  MapRegionHandlers(s_memory_handlers_isc, KSEG0, 0x20000000, ICache);
 }
 
 void Bus::UpdateMappedRAMSize()
@@ -2240,18 +2252,13 @@ void Bus::UpdateMappedRAMSize()
   WARNING_LOG("RAM mapped size changed to {} MB", mapped_size / one_mb);
   CPU::CodeCache::InvalidateAllRAMBlocks();
 
-  SET(g_bus.memory_handlers, KUSEG | RAM_BASE, mapped_size, RAMReadHandler, RAMWriteHandler);
-  SET(g_bus.memory_handlers, KSEG0 | RAM_BASE, mapped_size, RAMReadHandler, RAMWriteHandler);
-  SETUC(KSEG1 | RAM_BASE, mapped_size, RAMReadHandler, RAMWriteHandler);
-
-  const u32 unmapped_size = RAM_MAX_SIZE - mapped_size;
-  if (unmapped_size > 0)
+  for (const u32 segment : {KUSEG, KSEG0, KSEG1})
   {
-    const u32 unmapped_base = RAM_BASE + mapped_size;
-    SET(g_bus.memory_handlers, KUSEG | unmapped_base, unmapped_size, UnmappedReadHandler, UnmappedWriteHandler);
-    SET(g_bus.memory_handlers, KSEG0 | unmapped_base, unmapped_size, UnmappedReadHandler, UnmappedWriteHandler);
-    SETUC(KSEG1 | unmapped_base, unmapped_size, UnmappedReadHandler, UnmappedWriteHandler);
+    MapRegionHandlers(s_memory_handlers, segment | RAM_BASE, RAM_MAX_SIZE, RegionHandlers::Unmapped);
+    MapRegionHandlers(s_memory_handlers, segment | RAM_BASE, mapped_size, RegionHandlers::RAM);
   }
+  MapRegionHandlers(s_memory_handlers_isc, KSEG1 | RAM_BASE, RAM_MAX_SIZE, RegionHandlers::Unmapped);
+  MapRegionHandlers(s_memory_handlers_isc, KSEG1 | RAM_BASE, mapped_size, RegionHandlers::RAM);
 
   g_bus.ram_mapped_size = mapped_size;
 
@@ -2264,41 +2271,19 @@ void Bus::UpdateMappedRAMSize()
   RemapFastmemViews();
 }
 
-#undef SET
-#undef SETUC
-
-void Bus::ClearHandlers(void** handlers)
-{
-  for (u32 size = 0; size < 3; size++)
-  {
-    MemoryReadHandler* read_handlers =
-      OffsetHandlerArray<MemoryReadHandler>(handlers, static_cast<MemoryAccessSize>(size), MemoryAccessType::Read);
-    const MemoryReadHandler read_handler =
-      (size == 0) ?
-        UnmappedReadHandler<MemoryAccessSize::Byte> :
-        ((size == 1) ? UnmappedReadHandler<MemoryAccessSize::HalfWord> : UnmappedReadHandler<MemoryAccessSize::Word>);
-    MemsetPtrs(read_handlers, read_handler, MEMORY_LUT_SIZE);
-
-    MemoryWriteHandler* write_handlers =
-      OffsetHandlerArray<MemoryWriteHandler>(handlers, static_cast<MemoryAccessSize>(size), MemoryAccessType::Write);
-    const MemoryWriteHandler write_handler =
-      (size == 0) ?
-        UnmappedWriteHandler<MemoryAccessSize::Byte> :
-        ((size == 1) ? UnmappedWriteHandler<MemoryAccessSize::HalfWord> : UnmappedWriteHandler<MemoryAccessSize::Word>);
-    MemsetPtrs(write_handlers, write_handler, MEMORY_LUT_SIZE);
-  }
-}
-
-void Bus::SetHandlerForRegion(void** handlers, VirtualMemoryAddress address, u32 size,
-                              MemoryReadHandler read_byte_handler, MemoryReadHandler read_halfword_handler,
-                              MemoryReadHandler read_word_handler, MemoryWriteHandler write_byte_handler,
-                              MemoryWriteHandler write_halfword_handler, MemoryWriteHandler write_word_handler)
+void Bus::SetRegionHandlers(RegionHandlers region, VirtualMemoryAddress address, u32 size,
+                            MemoryReadHandler read_byte_handler, MemoryReadHandler read_halfword_handler,
+                            MemoryReadHandler read_word_handler, MemoryWriteHandler write_byte_handler,
+                            MemoryWriteHandler write_halfword_handler, MemoryWriteHandler write_word_handler)
 {
   // Should be 4K aligned.
   DebugAssert(Common::IsAlignedPow2(size, MEMORY_LUT_PAGE_SIZE));
 
-  const u32 start_page = (address / MEMORY_LUT_PAGE_SIZE);
+  const u32 start_page = (address / MEMORY_LUT_PAGE_SIZE) & MEMORY_LUT_REGION_PAGE_MASK;
   const u32 num_pages = ((size + (MEMORY_LUT_PAGE_SIZE - 1)) / MEMORY_LUT_PAGE_SIZE);
+  DebugAssert((start_page + num_pages) <= MEMORY_LUT_REGION_PAGES);
+
+  void** const handlers = s_region_handlers[static_cast<size_t>(region)].data();
 
   for (u32 acc_size = 0; acc_size < 3; acc_size++)
   {
@@ -2340,15 +2325,23 @@ void Bus::SetHandlerForRegion(void** handlers, VirtualMemoryAddress address, u32
   }
 }
 
-void** Bus::GetMemoryHandlers(bool isolate_cache, bool swap_caches)
+void Bus::MapRegionHandlers(HandlerTable& table, VirtualMemoryAddress address, u32 size, RegionHandlers region)
+{
+  DebugAssert(Common::IsAlignedPow2(address, MEMORY_LUT_REGION_SIZE) &&
+              Common::IsAlignedPow2(size, MEMORY_LUT_REGION_SIZE));
+  MemsetPtrs(&table[address >> MEMORY_LUT_REGION_SHIFT], s_region_handlers[static_cast<size_t>(region)].data(),
+             size >> MEMORY_LUT_REGION_SHIFT);
+}
+
+void*** Bus::GetMemoryHandlers(bool isolate_cache, bool swap_caches)
 {
   if (!isolate_cache)
-    return g_bus.memory_handlers;
+    return s_memory_handlers.data();
 
 #if defined(_DEBUG) || defined(_DEVEL)
   if (swap_caches)
     WARNING_LOG("Cache isolated and swapped, icache will be written instead of scratchpad?");
 #endif
 
-  return g_bus.memory_handlers_isc;
+  return s_memory_handlers_isc.data();
 }

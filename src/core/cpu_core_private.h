@@ -127,16 +127,16 @@ ALWAYS_INLINE VirtualMemoryAddress PhysicalAddressToVirtual(PhysicalMemoryAddres
 
 ALWAYS_INLINE_RELEASE Bus::MemoryReadHandler GetMemoryReadHandler(VirtualMemoryAddress address, MemoryAccessSize size)
 {
-  Bus::MemoryReadHandler* base =
-    Bus::OffsetHandlerArray<Bus::MemoryReadHandler>(g_state.memory_handlers, size, MemoryAccessType::Read);
-  return base[address >> Bus::MEMORY_LUT_PAGE_SHIFT];
+  Bus::MemoryReadHandler* base = Bus::OffsetHandlerArray<Bus::MemoryReadHandler>(
+    g_state.memory_handlers[address >> Bus::MEMORY_LUT_REGION_SHIFT], size, MemoryAccessType::Read);
+  return base[(address >> Bus::MEMORY_LUT_PAGE_SHIFT) & Bus::MEMORY_LUT_REGION_PAGE_MASK];
 }
 
 ALWAYS_INLINE_RELEASE Bus::MemoryWriteHandler GetMemoryWriteHandler(VirtualMemoryAddress address, MemoryAccessSize size)
 {
-  Bus::MemoryWriteHandler* base =
-    Bus::OffsetHandlerArray<Bus::MemoryWriteHandler>(g_state.memory_handlers, size, MemoryAccessType::Write);
-  return base[address >> Bus::MEMORY_LUT_PAGE_SHIFT];
+  Bus::MemoryWriteHandler* base = Bus::OffsetHandlerArray<Bus::MemoryWriteHandler>(
+    g_state.memory_handlers[address >> Bus::MEMORY_LUT_REGION_SHIFT], size, MemoryAccessType::Write);
+  return base[(address >> Bus::MEMORY_LUT_PAGE_SHIFT) & Bus::MEMORY_LUT_REGION_PAGE_MASK];
 }
 
 // memory access functions which return false if an exception was thrown.

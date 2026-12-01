@@ -94,8 +94,11 @@ enum : u32
   MEMORY_LUT_PAGE_SIZE = 4096,
   MEMORY_LUT_PAGE_SHIFT = 12,
   MEMORY_LUT_PAGE_MASK = MEMORY_LUT_PAGE_SIZE - 1,
-  MEMORY_LUT_SIZE = 0x100000,                 // 0x100000000 >> 12
-  MEMORY_LUT_SLOTS = MEMORY_LUT_SIZE * 3 * 2, // [size][read_write]
+
+  // Top level of the LUT has a pointer for each 1MB region, to an array of handlers for each 4KB page.
+  MEMORY_LUT_REGION_SHIFT = 20,
+  MEMORY_LUT_REGION_PAGES = 1 << (MEMORY_LUT_REGION_SHIFT - MEMORY_LUT_PAGE_SHIFT),
+  MEMORY_LUT_REGION_PAGE_MASK = MEMORY_LUT_REGION_PAGES - 1,
 
   FASTMEM_LUT_PAGE_SIZE = 4096,
   FASTMEM_LUT_PAGE_MASK = FASTMEM_LUT_PAGE_SIZE - 1,
@@ -125,9 +128,6 @@ struct Globals
   std::array<TickCount, 3> bios_access_time;
   std::array<TickCount, 3> cdrom_access_time;
   std::array<TickCount, 3> spu_access_time;
-
-  void** memory_handlers = nullptr;
-  void** memory_handlers_isc = nullptr;
 };
 
 } // namespace Bus
@@ -158,13 +158,13 @@ void UpdateMappedRAMSize();
 using MemoryReadHandler = u32 (*)(VirtualMemoryAddress address);
 using MemoryWriteHandler = void (*)(VirtualMemoryAddress, u32);
 
-void** GetMemoryHandlers(bool isolate_cache, bool swap_caches);
+void*** GetMemoryHandlers(bool isolate_cache, bool swap_caches);
 
 template<typename FP>
-ALWAYS_INLINE_RELEASE FP* OffsetHandlerArray(void** handlers, MemoryAccessSize size, MemoryAccessType type)
+ALWAYS_INLINE_RELEASE FP* OffsetHandlerArray(void** region_handlers, MemoryAccessSize size, MemoryAccessType type)
 {
-  return reinterpret_cast<FP*>(handlers +
-                               (((static_cast<size_t>(size) * 2) + static_cast<size_t>(type)) * MEMORY_LUT_SIZE));
+  return reinterpret_cast<FP*>(
+    region_handlers + (((static_cast<size_t>(size) * 2) + static_cast<size_t>(type)) * MEMORY_LUT_REGION_PAGES));
 }
 
 void* GetFastmemBase(bool isc);

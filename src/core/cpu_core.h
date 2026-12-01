@@ -114,7 +114,7 @@ struct State
   bool using_debug_dispatcher = false;
 
   void* fastmem_base = nullptr;
-  void** memory_handlers = nullptr;
+  void*** memory_handlers = nullptr;
 
   PGXPValue pgxp_gpr[static_cast<u8>(Reg::count)] = {};
   PGXPValue pgxp_cop0[32] = {};
