@@ -3095,7 +3095,8 @@ void MainWindow::closeEvent(QCloseEvent* event)
 
 void MainWindow::changeEvent(QEvent* event)
 {
-  if (event->type() == QEvent::WindowStateChange &&
+  const QEvent::Type type = event->type();
+  if (type == QEvent::WindowStateChange &&
       static_cast<QWindowStateChangeEvent*>(event)->oldState() & Qt::WindowMinimized)
   {
     // TODO: This should check the render-to-main option.
@@ -3103,7 +3104,7 @@ void MainWindow::changeEvent(QEvent* event)
       g_core_thread->redrawRenderWindow();
   }
 
-  if (event->type() == QEvent::StyleChange)
+  if (type == QEvent::StyleChange)
   {
 #ifdef __APPLE__
     // objectName() is empty once the stylesheet is applied; don't update while the old style is being cleared.
@@ -3112,8 +3113,11 @@ void MainWindow::changeEvent(QEvent* event)
 #endif
 
     QtUtils::StyleChildMenus(this);
-    emit themeChanged(QtHost::IsDarkApplicationTheme());
   }
+
+  // Fusion/native themes set the style before the palette, so the colours may not be updated until PaletteChange.
+  if (type == QEvent::StyleChange || type == QEvent::PaletteChange)
+    emit themeChanged(QtHost::IsDarkApplicationTheme());
 
   QMainWindow::changeEvent(event);
 }
