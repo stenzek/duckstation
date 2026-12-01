@@ -52,8 +52,9 @@ enum : u32
 /// Map of track hashes for image verification
 struct TrackData
 {
-  TrackData(std::string serial_, std::string revision_str_, uint32_t revision_)
-    : serial(std::move(serial_)), revision_str(std::move(revision_str_)), revision(revision_)
+  TrackData(std::string serial_, std::string revision_str_, uint32_t revision_, u32 track_number_, u32 track_count_)
+    : serial(std::move(serial_)), revision_str(std::move(revision_str_)), revision(revision_),
+      track_number(track_number_), track_count(track_count_)
   {
   }
 
@@ -67,11 +68,14 @@ struct TrackData
   std::string serial;
   std::string revision_str;
   u32 revision;
+  u32 track_number;
+  u32 track_count; // in this revision
 };
 
 struct TrackHashMatchResult
 {
   std::vector<bool> track_matches;
+  u32 expected_track_count;
   std::string revision;
   std::string serial;
 };
@@ -2024,8 +2028,12 @@ bool GameDatabase::LoadTrackHashes(Error* error)
       std::string revision_string;
       GetStringFromObject(track_revisions, "version", &revision_string);
 
+      const u32 track_count = static_cast<u32>(tracks.num_children());
+      u32 track_number = 0;
       for (const ryml::ConstNodeRef& track : tracks)
       {
+        track_number++;
+
         const ryml::ConstNodeRef md5 = track.find_child("md5");
         std::string_view md5_str;
         if (!md5.valid() || (md5_str = to_stringview(md5.val())).empty())
@@ -2037,8 +2045,9 @@ bool GameDatabase::LoadTrackHashes(Error* error)
         const std::optional<CDImageHasher::Hash> md5o = CDImageHasher::HashFromString(md5_str);
         if (md5o.has_value())
         {
-          s_state.track_hashes_map.emplace(std::piecewise_construct, std::forward_as_tuple(md5o.value()),
-                                           std::forward_as_tuple(std::string(serial), revision_string, revision));
+          s_state.track_hashes_map.emplace(
+            std::piecewise_construct, std::forward_as_tuple(md5o.value()),
+            std::forward_as_tuple(std::string(serial), revision_string, revision, track_number, track_count));
         }
         else
         {
@@ -2059,7 +2068,7 @@ bool GameDatabase::LoadTrackHashes(Error* error)
 
 GameDatabase::TrackHashMatchResult GameDatabase::MatchTrackHashes(const CDImageHasher::TrackHashes& track_hashes)
 {
-  TrackHashMatchResult result = {std::vector<bool>(track_hashes.size(), false), {}, {}};
+  TrackHashMatchResult result = {std::vector<bool>(track_hashes.size(), false), 0, {}, {}};
 
   DebugAssert(!track_hashes.empty());
   const auto data_track_matches = s_state.track_hashes_map.equal_range(track_hashes[0]);
@@ -2070,18 +2079,23 @@ GameDatabase::TrackHashMatchResult GameDatabase::MatchTrackHashes(const CDImageH
     {
       std::vector<bool> current_verification_results(track_hashes.size(), false);
       const auto& data_track_attribs = iter->second;
+      if (data_track_attribs.track_number != 1)
+        continue;
+
       current_verification_results[0] = true; // Data track already matched
 
       for (auto audio_tracks_iter = std::next(track_hashes.begin()); audio_tracks_iter != track_hashes.end();
            ++audio_tracks_iter)
       {
+        const size_t track_index = std::distance(track_hashes.begin(), audio_tracks_iter);
         auto audio_track_matches = s_state.track_hashes_map.equal_range(*audio_tracks_iter);
         for (auto audio_iter = audio_track_matches.first; audio_iter != audio_track_matches.second; ++audio_iter)
         {
-          // If audio track comes from the same revision and code as the data track, "pass" it
-          if (audio_iter->second == data_track_attribs)
+          // If audio track comes from the same revision and code as the data track, and is in the same position, "pass"
+          // it
+          if (audio_iter->second == data_track_attribs && audio_iter->second.track_number == (track_index + 1))
           {
-            current_verification_results[std::distance(track_hashes.begin(), audio_tracks_iter)] = true;
+            current_verification_results[track_index] = true;
             break;
           }
         }
@@ -2090,7 +2104,10 @@ GameDatabase::TrackHashMatchResult GameDatabase::MatchTrackHashes(const CDImageH
       const auto old_matches_count = std::ranges::count(result.track_matches, true);
       const auto new_matches_count = std::ranges::count(current_verification_results, true);
 
-      if (new_matches_count > old_matches_count)
+      // Prefer the revision with the same number of tracks, if everything else is the same
+      if (new_matches_count > old_matches_count ||
+          (new_matches_count == old_matches_count && best_data_match->second.track_count != track_hashes.size() &&
+           data_track_attribs.track_count == track_hashes.size()))
       {
         best_data_match = iter;
         result.track_matches = std::move(current_verification_results);
@@ -2101,8 +2118,12 @@ GameDatabase::TrackHashMatchResult GameDatabase::MatchTrackHashes(const CDImageH
       }
     }
 
-    result.revision = best_data_match->second.revision_str;
-    result.serial = best_data_match->second.serial;
+    if (best_data_match != data_track_matches.second)
+    {
+      result.expected_track_count = best_data_match->second.track_count;
+      result.revision = best_data_match->second.revision_str;
+      result.serial = best_data_match->second.serial;
+    }
   }
 
   return result;
@@ -2162,8 +2183,17 @@ bool GameDatabase::VerifyImage(CDImage* image, std::string_view expected_serial,
     }
   }
 
+  if (!match.serial.empty() && match.expected_track_count != num_tracks)
+  {
+    std::string mismatch =
+      fmt::format(TRANSLATE_FS("GameDatabase", "Track Count Mismatch: Disc {} vs Database {}"), num_tracks,
+                  match.expected_track_count);
+    summary = summary.empty() ? std::move(mismatch) : fmt::format("{} | {}", mismatch, summary);
+  }
+
   result->track_hashes = std::move(track_hashes);
   result->track_matches = std::move(match.track_matches);
+  result->expected_track_count = match.expected_track_count;
   result->summary = std::move(summary);
   result->serial = std::move(match.serial);
   return true;
