@@ -2027,10 +2027,10 @@ void MainWindow::setupAdditionalUi()
   status_layout->addSpacing(12);
   m_status_resolution_widget = add_status_label(u":/icons/monochrome/svg/fullscreen-line.svg"_s, u"00000x00000"_s);
   m_status_fps_widget =
-    add_status_label(u":/icons/monochrome/svg/film-line.svg"_s, tr("%1 FPS").arg(9999), tr("Game frames per second"));
+    add_status_label(u":/icons/monochrome/svg/film-line.svg"_s, tr("%1 FPS").arg(88888), tr("Game frames per second"));
   m_status_vps_widget =
-    add_status_label(u":/icons/monochrome/svg/tv-2-line.svg"_s, tr("%1 VPS").arg(9999), tr("Video frames per second"));
-  m_status_speed_widget = add_status_label(u":/icons/monochrome/svg/dashboard-3-line.svg"_s, tr("%1%").arg(9999));
+    add_status_label(u":/icons/monochrome/svg/tv-2-line.svg"_s, tr("%1 VPS").arg(88888), tr("Video frames per second"));
+  m_status_speed_widget = add_status_label(u":/icons/monochrome/svg/dashboard-3-line.svg"_s, tr("%1%").arg(88888));
 
   m_ui.actionAbout->setIcon(QtHost::GetAppIcon());
 
