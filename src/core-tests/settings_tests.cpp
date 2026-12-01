@@ -146,6 +146,26 @@ TEST(Settings, CopyOptionalGroups)
   EXPECT_FALSE(dst.ContainsValue("PostProcessing/Stage2", "ShaderName"));
 }
 
+TEST(Settings, DefaultControllerConfigOnlyWritesBindings)
+{
+  INISettingsInterface si;
+  si.SetStringValue("Pad1", "Type", "DigitalController");
+  si.SetStringValue("Pad2", "Type", "DigitalController");
+  si.SetStringValue("Pad2", "Up", "Keyboard/Up");
+
+  Settings::SetDefaultControllerConfig(si);
+  EXPECT_TRUE(si.ContainsValue("Pad1", "Up"));
+  EXPECT_TRUE(si.ContainsValue("Pad1", "LUp"));
+  EXPECT_FALSE(si.ContainsValue("Pad1", "Type"));
+  EXPECT_FALSE(si.ContainsValue("Pad2", "Up"));
+  EXPECT_FALSE(si.ContainsValue("Pad2", "Type"));
+
+  Settings s;
+  s.Load(si, si);
+  EXPECT_EQ(s.controller_types[0], Settings::DEFAULT_CONTROLLER_1_TYPE);
+  EXPECT_EQ(s.controller_types[1], Settings::DEFAULT_CONTROLLER_2_TYPE);
+}
+
 TEST(Settings, ParseDisplayAspectRatio)
 {
   EXPECT_EQ(Settings::ParseDisplayAspectRatio("16:9"), (DisplayAspectRatio{16, 9}));

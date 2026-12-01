@@ -1251,11 +1251,7 @@ void Settings::SetDefaultControllerConfig(SettingsInterface& si)
 
   // Default pad types and parameters.
   for (u32 i = 0; i < NUM_CONTROLLER_AND_CARD_PORTS; i++)
-  {
-    const std::string section(Controller::GetSettingsSection(i));
-    si.ClearSection(section.c_str());
-    si.SetStringValue(section.c_str(), "Type", Controller::GetControllerInfo(GetDefaultControllerType(i)).name);
-  }
+    si.ClearSection(Controller::GetSettingsSection(i).c_str());
 
   // Use the automapper to set this up.
   if (GenericInputBindingMapping mapping; InputManager::GetGenericBindingMapping("Keyboard", &mapping, nullptr))
