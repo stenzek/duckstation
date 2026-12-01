@@ -231,17 +231,14 @@ void ConsoleSettingsWidget::onEnableCPUClockSpeedControlChecked(int state)
        !Core::GetBaseBoolSettingValue(Settings::CPU_SECTION_NAME, "OverclockEnable", false)) &&
       !Core::GetBaseBoolSettingValue(Settings::UI_SECTION_NAME, "CPUOverclockingWarningShown", false))
   {
-    const QString message =
-      tr("Enabling CPU overclocking will break games, cause bugs, reduce performance and can significantly increase "
-         "system requirements.\n\nBy enabling this option you are agreeing to not create any bug reports unless you "
-         "have confirmed the bug also occurs with overclocking disabled.\n\nThis warning will only be shown once.");
-
-    QMessageBox* const mb = QtUtils::NewMessageBox(this, QMessageBox::Warning, tr("CPU Overclocking Warning"), message,
-                                                   QMessageBox::NoButton, QMessageBox::NoButton);
-    const QPushButton* const yes_button =
-      mb->addButton(tr("Yes, I will confirm bugs without overclocking before reporting."), QMessageBox::YesRole);
-    const QPushButton* const no_button = mb->addButton(tr("No, take me back to safety."), QMessageBox::NoRole);
-    connect(no_button, &QPushButton::clicked, this, [this]() {
+    QMessageBox* const mb = QtUtils::NewMessageBox(
+      this, QMessageBox::Warning, tr("CPU Overclocking Warning"),
+      "Enabling CPU overclocking will break games, cause bugs, reduce performance and can significantly increase "
+      "system requirements.\n\nBy enabling this option you are agreeing to not create any bug reports unless you have "
+      "confirmed the bug also occurs with overclocking disabled.\n\nThis warning will only be shown once.\n\nAre you "
+      "sure you want to continue?",
+      QMessageBox::Yes | QMessageBox::No);
+    connect(mb, &QMessageBox::rejected, this, [this]() {
       QSignalBlocker sb(m_ui.enableCPUClockSpeedControl);
       if (m_dialog->isPerGameSettings())
       {
@@ -258,7 +255,7 @@ void ConsoleSettingsWidget::onEnableCPUClockSpeedControlChecked(int state)
         m_dialog->getEffectiveBoolValue(Settings::CPU_SECTION_NAME, "OverclockEnable", false));
       updateCPUClockSpeedLabel();
     });
-    connect(yes_button, &QPushButton::clicked, this, []() {
+    connect(mb, &QMessageBox::accepted, this, []() {
       Core::SetBaseBoolSettingValue(Settings::UI_SECTION_NAME, "CPUOverclockingWarningShown", true);
       Host::CommitBaseSettingChanges();
     });
