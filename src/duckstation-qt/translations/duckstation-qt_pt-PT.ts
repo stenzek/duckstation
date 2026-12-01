@@ -628,10 +628,6 @@ Unread messages: {}</source>
 Mensagens não lidas: {}</translation>
     </message>
     <message>
-        <source>Achievements Unavailable</source>
-        <translation>Conquistas indisponíveis</translation>
-    </message>
-    <message>
         <source>Score: {} ({} casual)</source>
         <translation>Pontuação: {} ({} casual)</translation>
     </message>
@@ -1080,7 +1076,7 @@ Esta sessão será iniciada em modo offline.</translation>
     </message>
     <message>
         <source>Readahead Sectors:</source>
-        <translation>Setores de pré-leitura:</translation>
+        <translation>Número de setores de pré-leitura:</translation>
     </message>
     <message>
         <source> sectors</source>
@@ -1176,7 +1172,7 @@ Esta sessão será iniciada em modo offline.</translation>
     </message>
     <message>
         <source>Readahead Sectors</source>
-        <translation>Setores de pré-leitura</translation>
+        <translation>Número de setores de pré-leitura</translation>
     </message>
     <message numerus="yes">
         <source>%n sectors</source>
@@ -1199,7 +1195,7 @@ Esta sessão será iniciada em modo offline.</translation>
     </message>
     <message>
         <source>Sets the speed of the host drive when using physical discs. Higher speeds can reduce stutter, but make the drive louder. Set to &quot;Don&apos;t Change&quot; to leave the drive at its own speed. Not all drives support this.</source>
-        <translation>Define a velocidade da unidade do computador ao utilizar discos físicos. Velocidades superiores podem reduzir os soluços, mas tornam a unidade mais ruidosa. Escolha &quot;Não alterar&quot; para manter a velocidade própria da unidade. Nem todas as unidades suportam esta opção.</translation>
+        <translation>Define a velocidade da unidade do computador ao utilizar discos físicos. Velocidades mais altas podem reduzir as interrupções, mas tornam a unidade mais ruidosa. Escolha «Não alterar» para manter a velocidade atual da unidade. Nem todas as unidades suportam esta opção.</translation>
     </message>
     <message>
         <source>Ignores the subchannel provided by the drive when using physical discs, instead always generating subchannel data. Won&apos;t work with libcrypt games, but can improve read reliability on some drives.</source>
@@ -1727,11 +1723,6 @@ Esta sessão será iniciada em modo offline.</translation>
         <translation>Interface</translation>
     </message>
     <message>
-        <source>Video</source>
-        <comment>settings_tab_video</comment>
-        <translation>Vídeo</translation>
-    </message>
-    <message>
         <source>Audio</source>
         <comment>settings_tab_audio</comment>
         <translation>Áudio</translation>
@@ -2156,11 +2147,6 @@ Associação atual: %s</translation>
         <source>Selects the image shown next to each game in the game list.</source>
         <comment>settings_summary_game_list_icons</comment>
         <translation>Seleciona a imagem apresentada junto a cada jogo na lista de jogos.</translation>
-    </message>
-    <message>
-        <source>Video Settings</source>
-        <comment>settings_category_video_settings</comment>
-        <translation>Definições de vídeo</translation>
     </message>
     <message>
         <source>Notifications</source>
@@ -3385,7 +3371,7 @@ Associação atual: %s</translation>
     <message>
         <source>Scale Idle Timeout</source>
         <comment>settings_idle_timeout_scale</comment>
-        <translation>Ajustar o tempo limite de inatividade</translation>
+        <translation>Ajustar o tempo limite da espera pelo apagamento vertical</translation>
     </message>
     <message>
         <source>Stops games from timing out while waiting for vertical blank when overclocking.</source>
@@ -3395,7 +3381,7 @@ Associação atual: %s</translation>
     <message>
         <source>Enable Recompiler Idle Loop Fast Forward</source>
         <comment>settings_idle_fast_forward</comment>
-        <translation>Ativar avanço rápido do ciclo inativo do recompilador</translation>
+        <translation>Ativar o avanço rápido do ciclo de espera no recompilador</translation>
     </message>
     <message>
         <source>Skips over the busy loop that games use to wait for vertical blank.</source>
@@ -3518,6 +3504,36 @@ Associação atual: %s</translation>
         <translation>Midnight Amber</translation>
     </message>
     <message>
+        <source>Memory Card</source>
+        <comment>settings_theme_entries[12]</comment>
+        <translation>Cartão de memória</translation>
+    </message>
+    <message>
+        <source>Night Garden</source>
+        <comment>settings_theme_entries[13]</comment>
+        <translation>Jardim noturno</translation>
+    </message>
+    <message>
+        <source>Newsprint</source>
+        <comment>settings_theme_entries[14]</comment>
+        <translation>Papel de jornal</translation>
+    </message>
+    <message>
+        <source>High Contrast</source>
+        <comment>settings_theme_entries[15]</comment>
+        <translation>Alto contraste</translation>
+    </message>
+    <message>
+        <source>Glacier</source>
+        <comment>settings_theme_entries[16]</comment>
+        <translation>Glaciar</translation>
+    </message>
+    <message>
+        <source>Synthwave</source>
+        <comment>settings_theme_entries[17]</comment>
+        <translation>Synthwave</translation>
+    </message>
+    <message>
         <source>None (Double Speed)</source>
         <comment>settings_cdrom_read_speedup_entries[0]</comment>
         <translation>Nenhum (Velocidade Dupla)</translation>
@@ -3591,6 +3607,11 @@ Associação atual: %s</translation>
         <source>Emulation</source>
         <comment>settings_tab_emulation</comment>
         <translation>Emulação</translation>
+    </message>
+    <message>
+        <source>Graphics</source>
+        <comment>settings_tab_graphics</comment>
+        <translation>Gráficos</translation>
     </message>
     <message>
         <source>Start BIOS</source>
@@ -4193,6 +4214,11 @@ Associação atual: %s</translation>
         <translation>Renderização Avançada</translation>
     </message>
     <message>
+        <source>Graphics Settings</source>
+        <comment>settings_category_graphics_settings</comment>
+        <translation>Definições gráficas</translation>
+    </message>
+    <message>
         <source>From Game List</source>
         <comment>emulation_menu_change_media_game_list</comment>
         <translation>Da lista de jogos</translation>
@@ -4538,7 +4564,7 @@ Associação atual: %s</translation>
     <message>
         <source>Asks for each button and axis in turn, so you can bind them by pressing them on your controller.</source>
         <comment>controller_settings_summary_bind_all</comment>
-        <translation>Pede cada botão e eixo à vez, para que os possas mapear acionando-os no comando.</translation>
+        <translation>Pede-lhe que prima cada botão e mova cada eixo do comando, um de cada vez, para os mapear.</translation>
     </message>
     <message>
         <source>%1$s (%2$d of %3$d)</source>
@@ -4703,7 +4729,7 @@ Associação atual: %s</translation>
     <message>
         <source>Rewind Here</source>
         <comment>emulation_menu_rewind_load</comment>
-        <translation>Rebobinar até aqui</translation>
+        <translation>Retroceder até aqui</translation>
     </message>
     <message>
         <source>State %1$d of %2$d</source>
@@ -5259,6 +5285,11 @@ Associação atual: %s</translation>
         <translation>Hash do RA</translation>
     </message>
     <message>
+        <source>Copy post-processing settings</source>
+        <comment>game_settings_copy_post_processing</comment>
+        <translation>Copiar definições de pós-processamento</translation>
+    </message>
+    <message>
         <source>Just a few setup steps are necessary before you can run games.</source>
         <comment>setup_wizard_welcome_first_paragraph</comment>
         <translation>São necessários apenas alguns passos de configuração antes de poder executar jogos.</translation>
@@ -5504,7 +5535,7 @@ Pode alterar esta opção mais tarde através da opção &quot;Iniciar no Modo B
     <message>
         <source>Stage actions</source>
         <comment>postfx_stage_actions</comment>
-        <translation>Ações da etapa</translation>
+        <translation>Ações da etapa do shader</translation>
     </message>
     <message>
         <source>Tap to change shader options.</source>
@@ -5569,7 +5600,7 @@ Pode alterar esta opção mais tarde através da opção &quot;Iniciar no Modo B
     <message>
         <source>Blends the game with the transparency of the overlay image.</source>
         <comment>postfx_border_overlay_summary_destination_alpha_blend</comment>
-        <translation>Mistura o jogo com a transparência da imagem de sobreposição.</translation>
+        <translation>Ajusta o brilho da imagem do jogo de acordo com a transparência da imagem sobreposta.</translation>
     </message>
     <message>
         <source>Add Shader</source>
@@ -5675,7 +5706,7 @@ Podem ser adicionadas sobreposições de contorno adicionais em
     <message>
         <source>Additional border overlays can be added in %1$s.</source>
         <comment>postfx_additional_overlays_location</comment>
-        <translation>Podem ser adicionadas sobreposições de moldura em %1$s.</translation>
+        <translation>É possível adicionar mais sobreposições de contorno em %1$s.</translation>
     </message>
     <message>
         <source>Border Overlay</source>
@@ -6620,6 +6651,11 @@ Os jogos com várias faixas no formato bin requerem uma folha cue (.cue) para in
         <translation>Muda automaticamente para o disco seguinte do jogo quando o jogo para a unidade de CD-ROM. Não funciona em todos os jogos.</translation>
     </message>
     <message>
+        <source>Renderer, resolution, display and screenshots</source>
+        <comment>settings_tab_graphics_summary</comment>
+        <translation>Renderizador, resolução, apresentação e capturas de ecrã</translation>
+    </message>
+    <message>
         <source>Frame Rate</source>
         <comment>settings_frame_rate</comment>
         <translation>Frequência de fotogramas</translation>
@@ -6837,7 +6873,7 @@ Os jogos com várias faixas no formato bin requerem uma folha cue (.cue) para in
     <message>
         <source>Resets the SPU when the game starts, removing leftover BIOS reverb echoes in games that do not initialize it. Has no effect when fast booting.</source>
         <comment>settings_summary_reset_spu_on_game_start</comment>
-        <translation>Repõe a SPU quando o jogo é iniciado, removendo os ecos de reverberação residuais da BIOS nos jogos que não inicializam a SPU. Não tem efeito com o arranque rápido.</translation>
+        <translation>Repõe a SPU quando o jogo é iniciado, eliminando a reverberação residual da BIOS nos jogos que não inicializam a SPU. Não tem efeito com o arranque rápido.</translation>
     </message>
     <message>
         <source>Disable Compute Shaders</source>
@@ -6922,12 +6958,12 @@ Os jogos com várias faixas no formato bin requerem uma folha cue (.cue) para in
     <message>
         <source>Depth Test Transparent Polygons</source>
         <comment>settings_pgxp_transparent_depth_test</comment>
-        <translation>Teste de profundidade para polígonos transparentes</translation>
+        <translation>Teste de profundidade para polígonos semitransparentes</translation>
     </message>
     <message>
         <source>Enables depth testing for semi-transparent polygons. Usually these include shadows, and tend to clip through the ground when depth testing is enabled.</source>
         <comment>settings_summary_pgxp_transparent_depth_test</comment>
-        <translation>Ativa o teste de profundidade para polígonos semitransparentes. Estes incluem geralmente sombras, que tendem a atravessar o chão com o teste ativado.</translation>
+        <translation>Ativa o teste de profundidade para polígonos semitransparentes, como as sombras. Com o teste ativado, estes polígonos podem atravessar o chão.</translation>
     </message>
     <message>
         <source>Geometry Tolerance</source>
@@ -6942,12 +6978,12 @@ Os jogos com várias faixas no formato bin requerem uma folha cue (.cue) para in
     <message>
         <source>Runahead for Analog Input</source>
         <comment>settings_runahead_for_analog_input</comment>
-        <translation>Antecipação para entradas analógicas</translation>
+        <translation>Adiantamento para entradas analógicas</translation>
     </message>
     <message>
         <source>Activates runahead when analog input changes, which significantly increases system requirements.</source>
         <comment>settings_summary_runahead_for_analog_input</comment>
-        <translation>Ativa a antecipação quando a entrada analógica muda, o que aumenta significativamente os requisitos do sistema.</translation>
+        <translation>Ativa o adiantamento quando a entrada analógica muda, o que aumenta significativamente os requisitos do sistema.</translation>
     </message>
     <message>
         <source>Load Devices From Save States</source>
@@ -7122,9 +7158,9 @@ ${filetitle}: Name component of the game&apos;s filename.
 ${serial}: Serial of the game.</source>
         <comment>game_list_download_covers_variables</comment>
         <translation>${title}: Título do jogo.
-${savetitle}: Título de gravação do jogo, incluindo o sufixo da região.
+${savetitle}: Título usado para guardar o jogo, incluindo o sufixo da região.
 ${localizedtitle}: Título localizado do jogo no seu idioma original.
-${filetitle}: Componente do nome no nome do ficheiro do jogo.
+${filetitle}: Nome do ficheiro do jogo sem a extensão.
 ${serial}: Número de série do jogo.</translation>
     </message>
     <message>
@@ -7307,11 +7343,6 @@ ${serial}: Número de série do jogo.</translation>
         <translation>Velocidade, latência, retrocesso e estados guardados</translation>
     </message>
     <message>
-        <source>Renderer, resolution, display and screenshots</source>
-        <comment>settings_tab_video_summary</comment>
-        <translation>Renderizador, resolução, apresentação e capturas de ecrã</translation>
-    </message>
-    <message>
         <source>Volume and sound output configuration</source>
         <comment>settings_tab_audio_summary</comment>
         <translation>Volume e configuração da saída de som</translation>
@@ -7319,7 +7350,7 @@ ${serial}: Número de série do jogo.</translation>
     <message>
         <source>Shader chains and border overlays</source>
         <comment>settings_tab_post_processing_summary</comment>
-        <translation>Cadeias de shaders e sobreposições de molduras</translation>
+        <translation>Cadeias de shaders e sobreposições de contorno</translation>
     </message>
     <message>
         <source>RetroAchievements account and notifications</source>
@@ -7369,7 +7400,7 @@ ${serial}: Número de série do jogo.</translation>
     <message>
         <source>Controller type and bindings</source>
         <comment>controller_settings_tab_port_summary</comment>
-        <translation>Tipo de comando e atribuições de botões</translation>
+        <translation>Tipo de comando e mapeamento de entradas</translation>
     </message>
     <message>
         <source>Shortcuts for emulator actions</source>
@@ -9305,7 +9336,7 @@ Pode atualizar manualmente o DuckStation transferindo novamente a versão mais r
     </message>
     <message>
         <source>Resets the SPU when the game starts, removing leftover BIOS reverb echoes in games that do not initialize it. Has no effect when fast booting.</source>
-        <translation>Repõe a SPU quando o jogo é iniciado, removendo os ecos de reverberação residuais da BIOS nos jogos que não inicializam a SPU. Não tem efeito com o arranque rápido.</translation>
+        <translation>Repõe a SPU quando o jogo é iniciado, eliminando a reverberação residual da BIOS nos jogos que não inicializam a SPU. Não tem efeito com o arranque rápido.</translation>
     </message>
     <message>
         <source>%1 (Missing)</source>
@@ -9870,7 +9901,7 @@ A utilização desta batota não funcionará como esperado. Quer continuar?</tra
     </message>
     <message>
         <source>Scale Idle Timeout</source>
-        <translation>Ajustar o tempo limite de inatividade</translation>
+        <translation>Ajustar o tempo limite da espera pelo apagamento vertical</translation>
     </message>
     <message>
         <source>CD-ROM Emulation</source>
@@ -10075,26 +10106,6 @@ A utilização desta batota não funcionará como esperado. Quer continuar?</tra
     <message>
         <source>Automatically switches to the next disc in the game when the game stops the CD-ROM motor. No switch will occur if the last disc in the game is already selected. &lt;strong&gt;Does not work for all games.&lt;/strong&gt;</source>
         <translation>Muda automaticamente para o disco seguinte do jogo quando este para o motor do CD-ROM. Não ocorrerá nenhuma mudança se o último disco do jogo já estiver selecionado. &lt;strong&gt;Não funciona com todos os jogos.&lt;/strong&gt;</translation>
-    </message>
-    <message>
-        <source>Enabling CPU overclocking will break games, cause bugs, reduce performance and can significantly increase system requirements.
-
-By enabling this option you are agreeing to not create any bug reports unless you have confirmed the bug also occurs with overclocking disabled.
-
-This warning will only be shown once.</source>
-        <translation>Ativar a sobreaceleração da CPU irá quebrar jogos, causar anomalias, reduzir o desempenho e poderá aumentar significativamente os requisitos do sistema.
-
-Ao ativar esta opção, concordas em não criar nenhum relato de anomalia a menos que tenhas confirmado que o bug também ocorre com sobreaceleração desativada.
-
-Este aviso só será mostrado uma vez.</translation>
-    </message>
-    <message>
-        <source>Yes, I will confirm bugs without overclocking before reporting.</source>
-        <translation>Sim, vou confirmar as anomalias sem fazer sobreaceleração antes de as relatar.</translation>
-    </message>
-    <message>
-        <source>No, take me back to safety.</source>
-        <translation>Não, leva-me de volta à segurança.</translation>
     </message>
     <message>
         <source>CPU Overclocking Warning</source>
@@ -11555,22 +11566,6 @@ Este ficheiro tem aproximadamente 206 KB. Quer descarregá-lo agora?</translatio
         <source>Failed to save state: %1</source>
         <translation>Não foi possível guardar o estado: %1</translation>
     </message>
-    <message>
-        <source>%1x%2</source>
-        <translation>%1x%2</translation>
-    </message>
-    <message>
-        <source>No Image</source>
-        <translation>Sem imagem</translation>
-    </message>
-    <message>
-        <source>Game: %1 FPS</source>
-        <translation>Jogo: %1 FPS</translation>
-    </message>
-    <message>
-        <source>Video: %1 FPS (%2%)</source>
-        <translation>Vídeo: %1 FPS (%2%)</translation>
-    </message>
 </context>
 <context>
     <name>CoverDownloadWindow</name>
@@ -12366,7 +12361,7 @@ Este ficheiro pode ter vários gigabytes, portanto, tem em atenção o desgaste 
     </message>
     <message>
         <source>Enable Recompiler Idle Loop Fast Forward</source>
-        <translation>Ativar avanço rápido do ciclo inativo do recompilador</translation>
+        <translation>Ativar o avanço rápido do ciclo de espera no recompilador</translation>
     </message>
     <message>
         <source>CD-ROM Mechacon Version</source>
@@ -12629,6 +12624,14 @@ Clicar em Repor restaurará o número de série para o valor lido da imagem do d
         <translation>Retroceder</translation>
     </message>
     <message>
+        <source> Frames</source>
+        <translation> fotogramas</translation>
+    </message>
+    <message>
+        <source>Use Software Renderer (Low VRAM Mode)</source>
+        <translation>Utilizar o renderizador por software (modo de baixa utilização de VRAM)</translation>
+    </message>
+    <message>
         <source>Runahead:</source>
         <translation>Adiantamento:</translation>
     </message>
@@ -12733,6 +12736,14 @@ Clicar em Repor restaurará o número de série para o valor lido da imagem do d
         <translation>Apresenta todos os fotogramas desenhados pelo jogo, a intervalos regulares, para obter os movimentos mais fluidos. Desative esta opção apenas se o computador não conseguir manter o jogo à velocidade normal. Com a opção desativada, é menos provável que um fotograma ocasionalmente mais lento cause solavancos ou estalidos no som, mas o movimento será menos uniforme.</translation>
     </message>
     <message>
+        <source>&lt;b&gt;Enable Rewinding:&lt;/b&gt; Saves state periodically so you can rewind any mistakes while playing.&lt;br&gt; &lt;b&gt;Rewind Save Frequency:&lt;/b&gt; How often a rewind state will be created. Higher frequencies have greater system requirements.&lt;br&gt; &lt;b&gt;Rewind Buffer Size:&lt;/b&gt; How many saves will be kept for rewinding. Higher values have greater memory requirements.</source>
+        <translation>&lt;b&gt;Ativar retrocesso:&lt;/b&gt; Guarda o estado periodicamente para que possa voltar atrás se cometer um erro durante o jogo.&lt;br&gt; &lt;b&gt;Frequência de gravação para retrocesso:&lt;/b&gt; Frequência com que é criado um estado de retrocesso. Uma frequência mais elevada aumenta os requisitos do sistema.&lt;br&gt; &lt;b&gt;Tamanho da memória para retrocesso:&lt;/b&gt; Número de estados guardados para retroceder. Valores mais elevados exigem mais memória.</translation>
+    </message>
+    <message>
+        <source>Uses the software renderer when creating rewind states to prevent additional VRAM usage. Especially useful when upscaling, as this will significantly reduce the system requirements for rewinding.</source>
+        <translation>Utiliza o renderizador por software ao criar estados de retrocesso para evitar o consumo adicional de VRAM. É particularmente útil ao aumentar a resolução de renderização, pois reduz significativamente os requisitos do sistema para retroceder.</translation>
+    </message>
+    <message>
         <source>Checked</source>
         <translation>Selecionado</translation>
     </message>
@@ -12761,27 +12772,16 @@ Clicar em Repor restaurará o número de série para o valor lido da imagem do d
         <translation>Grava o estado periodicamente para que possas retroceder em caso de erro durante o jogo.</translation>
     </message>
     <message>
-        <source>Rewind Save Frequency</source>
-        <translation>Frequência de gravação do retrocesso</translation>
-    </message>
-    <message>
         <source>How often a rewind state will be created. Higher frequencies have greater system requirements.</source>
         <translation>Frequência com que será criado um estado de retrocesso. Frequências mais altas exigem mais recursos do sistema.</translation>
-    </message>
-    <message>
-        <source>Rewind Buffer Size</source>
-        <translation>Tamanho da memória intermédia de retrocesso</translation>
     </message>
     <message>
         <source>How much memory will be reserved for rewind states. Determines how far back you can rewind.</source>
         <translation>Quantidade de memória reservada para estados de retrocesso. Determina até onde pode retroceder.</translation>
     </message>
-    <message numerus="yes">
+    <message>
         <source>A %1MB rewind buffer holds %n state(s), allowing you to rewind up to %2 second(s).</source>
-        <translation>
-            <numerusform>Uma memória intermédia de retrocesso de %1MB contém %n estado e permite retroceder até %2 segundo(s).</numerusform>
-            <numerusform>Uma memória intermédia de retrocesso de %1MB contém %n estados e permite retroceder até %2 segundo(s).</numerusform>
-        </translation>
+        <translation>A memória de retrocesso de %1 MB permite retroceder até %2 s. Número de estados que pode guardar: %n.</translation>
     </message>
     <message>
         <source>The rewind buffer is too small to hold a single state.</source>
@@ -12819,6 +12819,24 @@ Clicar em Repor restaurará o número de série para o valor lido da imagem do d
         <source>Activates runahead when analog input changes, which significantly increases system requirements.</source>
         <translation>Ativa o runahead quando os comandos analógicos mudam, aumentando significativamente os requisitos do sistema.</translation>
     </message>
+    <message numerus="yes">
+        <source>Rewind for %n frame(s), lasting %1 second(s) will require %2 of RAM and %3 of VRAM.</source>
+        <translation>
+            <numerusform>Retroceder %n fotograma (duração de %1 s) requer %2 de RAM e %3 de VRAM.</numerusform>
+            <numerusform>Retroceder %n fotogramas (duração de %1 s) requer %2 de RAM e %3 de VRAM.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Rewind for %n frame(s), lasting %1 second(s) will require %2 of RAM.</source>
+        <translation>
+            <numerusform>Retroceder %n fotograma (duração de %1 s) requer %2 de RAM.</numerusform>
+            <numerusform>Retroceder %n fotogramas (duração de %1 s) requer %2 de RAM.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Rewind is disabled because runahead is enabled. Runahead will significantly increase system requirements.</source>
+        <translation>O retrocesso está desativado porque o adiantamento está ativo. O adiantamento aumenta significativamente os requisitos do sistema.</translation>
+    </message>
     <message>
         <source>Rewind is not enabled. Please note that enabling rewind may significantly increase system requirements.</source>
         <translation>O retrocesso não está ativado. Tem em atenção que ativar o retrocesso pode aumentar significativamente os requisitos do sistema.</translation>
@@ -12848,7 +12866,7 @@ Clicar em Repor restaurará o número de série para o valor lido da imagem do d
     </message>
     <message>
         <source>Used for storing covers in the game grid/Big Picture UIs.</source>
-        <translation>Utilizado para guardar capas na grelha de jogos e nas interfaces Big Picture.</translation>
+        <translation>Utilizado para guardar as capas apresentadas na grelha de jogos e na interface Big Picture.</translation>
     </message>
     <message>
         <source>Game Icons Directory</source>
@@ -12904,7 +12922,7 @@ Clicar em Repor restaurará o número de série para o valor lido da imagem do d
     </message>
     <message>
         <source>Files placed here override the bundled resources. Also used for custom themes and Big Picture backgrounds.</source>
-        <translation>Os ficheiros aqui colocados substituem os recursos incluídos. Também é utilizado para temas personalizados e fundos do Big Picture.</translation>
+        <translation>Os ficheiros aqui colocados substituem os recursos incluídos. O diretório também é utilizado para temas personalizados e fundos do Big Picture.</translation>
     </message>
     <message>
         <source>Browse...</source>
@@ -13066,10 +13084,6 @@ Clicar em Repor restaurará o número de série para o valor lido da imagem do d
         <translation>9x (para 4K)</translation>
     </message>
     <message>
-        <source>A {0} MB rewind buffer holds {1} states, allowing you to rewind up to {2:.2f} seconds.</source>
-        <translation>Memória intermédia de retrocesso de {0} MB: número de estados — {1}, permite retroceder até {2:.2f} s.</translation>
-    </message>
-    <message>
         <source>Achievement Notifications</source>
         <translation>Notificação de Conquistas</translation>
     </message>
@@ -13219,7 +13233,7 @@ Clicar em Repor restaurará o número de série para o valor lido da imagem do d
     </message>
     <message>
         <source>Bind All Buttons</source>
-        <translation>Associar todos os botões</translation>
+        <translation>Mapear todas as entradas</translation>
     </message>
     <message>
         <source>Borderless Fullscreen</source>
@@ -13314,10 +13328,6 @@ Clicar em Repor restaurará o número de série para o valor lido da imagem do d
         <translation>Fechar Menu</translation>
     </message>
     <message>
-        <source>Compatibility: </source>
-        <translation>Compatibilidade: </translation>
-    </message>
-    <message>
         <source>Configuration</source>
         <translation>Configuração</translation>
     </message>
@@ -13376,14 +13386,6 @@ Clicar em Repor restaurará o número de série para o valor lido da imagem do d
     <message>
         <source>Copy Settings</source>
         <translation>Copiar Configurações</translation>
-    </message>
-    <message>
-        <source>Copy media capture settings</source>
-        <translation>Copiar definições de captura multimédia</translation>
-    </message>
-    <message>
-        <source>Copy post-processing settings</source>
-        <translation>Copiar definições de pós-processamento</translation>
     </message>
     <message>
         <source>Cover Settings</source>
@@ -13591,7 +13593,7 @@ Clicar em Repor restaurará o número de série para o valor lido da imagem do d
     </message>
     <message>
         <source>Enable Recompiler Idle Loop Fast Forward</source>
-        <translation>Ativar avanço rápido do ciclo inativo do recompilador</translation>
+        <translation>Ativar o avanço rápido do ciclo de espera no recompilador</translation>
     </message>
     <message>
         <source>Enable Recompiler Memory Exceptions</source>
@@ -13764,8 +13766,16 @@ O erro foi:</translation>
         <translation>Tipo de jogo copiado para a área de transferência.</translation>
     </message>
     <message>
+        <source>Genre</source>
+        <translation>Género</translation>
+    </message>
+    <message>
         <source>GitHub Repository</source>
         <translation>Repositório no GitHub</translation>
+    </message>
+    <message>
+        <source>Glacier</source>
+        <translation>Glaciar</translation>
     </message>
     <message>
         <source>Global Slot {0} - {1}##global_slot_{0}</source>
@@ -13792,8 +13802,16 @@ O erro foi:</translation>
         <translation>Oculta o ponteiro/cursor do rato quando o emulador está no modo de ecrã inteiro.</translation>
     </message>
     <message>
+        <source>High Contrast</source>
+        <translation>Alto contraste</translation>
+    </message>
+    <message>
         <source>Hold</source>
         <translation>Manter premido</translation>
+    </message>
+    <message>
+        <source>How many saves will be kept for rewinding. Higher values have greater memory requirements.</source>
+        <translation>Número de estados guardados para retroceder. Valores mais elevados exigem mais memória.</translation>
     </message>
     <message>
         <source>How often a rewind state will be created. Higher frequencies have greater system requirements.</source>
@@ -13810,6 +13828,14 @@ O erro foi:</translation>
     <message>
         <source>In the form below, specify the URLs to download covers from, with one template URL per line. The following variables are available:</source>
         <translation>No formulário abaixo, especifica os URLs para descarregar capas, com um URL de modelo por linha. Estão disponíveis as seguintes variáveis:</translation>
+    </message>
+    <message>
+        <source>Includes the post-processing shaders and border overlay.</source>
+        <translation>Inclui os shaders de pós-processamento e a sobreposição de contorno.</translation>
+    </message>
+    <message>
+        <source>Includes the video and audio capture options.</source>
+        <translation>Inclui as opções de captura de vídeo e de áudio.</translation>
     </message>
     <message>
         <source>Increases the field of view from 4:3 to the chosen display aspect ratio in 3D games.</source>
@@ -13834,6 +13860,10 @@ O erro foi:</translation>
     <message>
         <source>Interface Settings</source>
         <translation>Definições da Interface</translation>
+    </message>
+    <message>
+        <source>Last Played</source>
+        <translation>Última sessão de jogo</translation>
     </message>
     <message>
         <source>Launch a game by selecting a file/disc image.</source>
@@ -13944,6 +13974,10 @@ O erro foi:</translation>
         <translation>Quantidade máxima de memória de vídeo utilizada para guardar capas e outras imagens na cache da interface Big Picture.</translation>
     </message>
     <message>
+        <source>Memory Card</source>
+        <translation>Cartão de memória</translation>
+    </message>
+    <message>
         <source>Memory Card Directory</source>
         <translation>Diretório dos Cartões de Memória</translation>
     </message>
@@ -14008,8 +14042,8 @@ O erro foi:</translation>
         <translation>Silencia o som quando minimiza a janela ou muda para outra aplicação e repõe o som quando regressa.</translation>
     </message>
     <message>
-        <source>No Game Selected</source>
-        <translation>Nenhum Jogo Selecionado</translation>
+        <source>Release Date</source>
+        <translation>Data de lançamento</translation>
     </message>
     <message>
         <source> (%u MB on disk)</source>
@@ -14042,6 +14076,10 @@ O erro foi:</translation>
     <message>
         <source>%.2f Seconds</source>
         <translation>%.2f segundos</translation>
+    </message>
+    <message>
+        <source>%d Frames</source>
+        <translation>Fotogramas: %d</translation>
     </message>
     <message>
         <source>%d cycles</source>
@@ -14094,10 +14132,6 @@ Pretende eliminar o estado guardado e iniciar o jogo mesmo assim?</translation>
     <message>
         <source>Achievement Unlocks Unconfirmed</source>
         <translation>Desbloqueios de conquistas não confirmados</translation>
-    </message>
-    <message>
-        <source>Achievements: </source>
-        <translation>Conquistas: </translation>
     </message>
     <message>
         <source>Activates runahead when analog input changes, which significantly increases system requirements.</source>
@@ -14370,6 +14404,14 @@ Não é possível anular esta ação.</translation>
     <message>
         <source>Copies a BIOS image to the configured global BIOS directory.</source>
         <translation>Copia uma imagem da BIOS para o diretório global de BIOS configurado.</translation>
+    </message>
+    <message>
+        <source>Copy Media Capture Settings</source>
+        <translation>Copiar definições de captura de multimédia</translation>
+    </message>
+    <message>
+        <source>Copy Post-Processing Settings</source>
+        <translation>Copiar definições de pós-processamento</translation>
     </message>
     <message>
         <source>Copy Serial</source>
@@ -14876,10 +14918,6 @@ Não é possível anular esta ação.</translation>
         <translation>Tipo de botão do comando</translation>
     </message>
     <message>
-        <source>Genre: </source>
-        <translation>Género: </translation>
-    </message>
-    <message>
         <source>Geometry Tolerance</source>
         <translation>Tolerância da geometria</translation>
     </message>
@@ -14978,14 +15016,6 @@ Não é possível anular esta ação.</translation>
     <message>
         <source>Language</source>
         <translation>Idioma</translation>
-    </message>
-    <message>
-        <source>Language: </source>
-        <translation>Idioma: </translation>
-    </message>
-    <message>
-        <source>Last Played: </source>
-        <translation>Última vez jogado: </translation>
     </message>
     <message>
         <source>Latency Control</source>
@@ -15146,6 +15176,14 @@ Verifique o seu nome de utilizador e palavra-passe e tente novamente.</translati
     <message>
         <source>Navigate</source>
         <translation>Navegar</translation>
+    </message>
+    <message>
+        <source>Newsprint</source>
+        <translation>Papel de jornal</translation>
+    </message>
+    <message>
+        <source>Night Garden</source>
+        <translation>Jardim noturno</translation>
     </message>
     <message>
         <source>No</source>
@@ -15360,10 +15398,6 @@ Verifique o seu nome de utilizador e palavra-passe e tente novamente.</translati
         <translation>Reduz a frequência de fotogramas da interface ao mudar para outra aplicação para poupar energia.</translation>
     </message>
     <message>
-        <source>Release Date: </source>
-        <translation>Data de lançamento: </translation>
-    </message>
-    <message>
         <source>Repeats the sequence while the macro is active, instead of playing it once for each press. The current repeat is always finished.</source>
         <translation>Repete a sequência enquanto a macro está ativa, em vez de a executar uma vez por pressão. A repetição em curso é sempre concluída.</translation>
     </message>
@@ -15401,7 +15435,7 @@ Verifique o seu nome de utilizador e palavra-passe e tente novamente.</translati
     </message>
     <message>
         <source>Resets the SPU when the game starts, removing leftover BIOS reverb echoes in games that do not initialize it. Has no effect when fast booting.</source>
-        <translation>Repõe a SPU quando o jogo é iniciado, removendo os ecos de reverberação residuais da BIOS nos jogos que não inicializam a SPU. Não tem efeito com o arranque rápido.</translation>
+        <translation>Repõe a SPU quando o jogo é iniciado, eliminando a reverberação residual da BIOS nos jogos que não inicializam a SPU. Não tem efeito com o arranque rápido.</translation>
     </message>
     <message>
         <source>Restart Game</source>
@@ -15600,6 +15634,10 @@ Verifique o seu nome de utilizador e palavra-passe e tente novamente.</translati
         <translation>Mostra ícones de troféus na grelha de jogos quando os jogos têm conquistas ou foram dominados.</translation>
     </message>
     <message>
+        <source>Size</source>
+        <translation>Tamanho</translation>
+    </message>
+    <message>
         <source>Smooth Scrolling</source>
         <translation>Deslocamento suave</translation>
     </message>
@@ -15640,12 +15678,24 @@ Verifique o seu nome de utilizador e palavra-passe e tente novamente.</translati
         <translation>Subfotogramas</translation>
     </message>
     <message>
+        <source>Synthwave</source>
+        <translation>Synthwave</translation>
+    </message>
+    <message>
         <source>Texture Cache Size</source>
         <translation>Tamanho da cache de texturas</translation>
     </message>
     <message>
         <source>The button to hold or toggle.</source>
         <translation>O botão a manter premido ou cujo estado vai alternar entre premido e solto.</translation>
+    </message>
+    <message>
+        <source>The configuration for this game will be replaced by the current global settings.
+
+Any current setting values will be overwritten.</source>
+        <translation>A configuração deste jogo será substituída pelas definições globais atuais.
+
+Os valores atuais das definições serão substituídos.</translation>
     </message>
     <message>
         <source>The inputs this macro plays, recorded or set up from a single button.</source>
@@ -15662,10 +15712,6 @@ Verifique o seu nome de utilizador e palavra-passe e tente novamente.</translati
     <message>
         <source>This game was not scanned by DuckStation. Some functionality is not available.</source>
         <translation>Este jogo não foi analisado pelo DuckStation. Algumas funcionalidades não estão disponíveis.</translation>
-    </message>
-    <message>
-        <source>Time Played: </source>
-        <translation>Tempo jogado: </translation>
     </message>
     <message>
         <source>Toggle Case</source>
@@ -16036,10 +16082,6 @@ Verifique o seu nome de utilizador e palavra-passe e tente novamente.</translati
         <translation>Região</translation>
     </message>
     <message>
-        <source>Region: </source>
-        <translation>Região: </translation>
-    </message>
-    <message>
         <source>Reload Shaders</source>
         <translation>Recarregar Sombreadores</translation>
     </message>
@@ -16148,6 +16190,22 @@ Verifique o seu nome de utilizador e palavra-passe e tente novamente.</translati
         <translation>Frequência de Gravação para Retrocesso</translation>
     </message>
     <message>
+        <source>Rewind Save Slots</source>
+        <translation>Número de estados de retrocesso</translation>
+    </message>
+    <message>
+        <source>Rewind for {0} frames, lasting {1:.2f} seconds will require {2} of RAM and {3} of VRAM.</source>
+        <translation>Retroceder {0} fotogramas (duração de {1:.2f} s) requer {2} de RAM e {3} de VRAM.</translation>
+    </message>
+    <message>
+        <source>Rewind for {0} frames, lasting {1:.2f} seconds will require {2} of RAM.</source>
+        <translation>Retroceder {0} fotogramas (duração de {1:.2f} s) requer {2} de RAM.</translation>
+    </message>
+    <message>
+        <source>Rewind is disabled because runahead is enabled. Runahead will significantly increase system requirements.</source>
+        <translation>O retrocesso está desativado porque o adiantamento está ativo. O adiantamento aumenta significativamente os requisitos do sistema.</translation>
+    </message>
+    <message>
         <source>Rewind is not enabled. Please note that enabling rewind may significantly increase system requirements.</source>
         <translation>O retrocesso não está ativado. Por favor, tem em atenção que ativar o retrocesso pode aumentar significativamente os requisitos do sistema.</translation>
     </message>
@@ -16189,7 +16247,7 @@ Verifique o seu nome de utilizador e palavra-passe e tente novamente.</translati
     </message>
     <message>
         <source>Scale Idle Timeout</source>
-        <translation>Ajustar o tempo limite de inatividade</translation>
+        <translation>Ajustar o tempo limite da espera pelo apagamento vertical</translation>
     </message>
     <message>
         <source>Scaling</source>
@@ -16508,10 +16566,6 @@ Verifique o seu nome de utilizador e palavra-passe e tente novamente.</translati
         <translation>Simula o sistema antecipadamente e reverte/repete para reduzir o atraso de entrada. Requisitos de sistema muito elevados.</translation>
     </message>
     <message>
-        <source>Size: </source>
-        <translation>Tamanho: </translation>
-    </message>
-    <message>
         <source>Skip</source>
         <translation>Ignorar</translation>
     </message>
@@ -16704,6 +16758,10 @@ Verifique o seu nome de utilizador e palavra-passe e tente novamente.</translati
         <translation>Renderização Multithread</translation>
     </message>
     <message>
+        <source>Time Played</source>
+        <translation>Tempo de jogo</translation>
+    </message>
+    <message>
         <source>Title</source>
         <translation>Título</translation>
     </message>
@@ -16760,10 +16818,6 @@ Verifique o seu nome de utilizador e palavra-passe e tente novamente.</translati
         <translation>Desconhecido</translation>
     </message>
     <message>
-        <source>Unknown File Size</source>
-        <translation>Tamanho do Ficheiro Desconhecido</translation>
-    </message>
-    <message>
         <source>Unlimited</source>
         <translation>Ilimitado</translation>
     </message>
@@ -16812,6 +16866,10 @@ Verifique o seu nome de utilizador e palavra-passe e tente novamente.</translati
         <translation>Usar um Único Cartão para Jogos com Vários Discos</translation>
     </message>
     <message>
+        <source>Use Software Renderer (Low VRAM Mode)</source>
+        <translation>Utilizar o renderizador por software (modo de baixa utilização de VRAM)</translation>
+    </message>
+    <message>
         <source>Use Software Renderer For Readbacks</source>
         <translation>Utilizar o Renderizador por Software para Leituras de Memória</translation>
     </message>
@@ -16842,6 +16900,10 @@ Verifique o seu nome de utilizador e palavra-passe e tente novamente.</translati
     <message>
         <source>Uses separate game settings for each disc of multi-disc games. Can only be set on the first/main disc.</source>
         <translation>Utiliza definições de jogo separadas para cada disco de jogos com vários discos. Só pode ser definido no primeiro disco/principal.</translation>
+    </message>
+    <message>
+        <source>Uses the software renderer when creating rewind states to prevent additional VRAM usage. Especially useful when upscaling.</source>
+        <translation>Utiliza o renderizador por software ao criar estados de retrocesso para evitar o consumo adicional de VRAM. É particularmente útil ao aumentar a resolução de renderização.</translation>
     </message>
     <message>
         <source>Utilizes the chosen frame rate regardless of the game&apos;s setting.</source>
@@ -17959,6 +18021,10 @@ Tem a certeza de que pretende continuar?</translation>
         <source>Serial Mismatch: Disc {} vs Hash {}</source>
         <translation>Incompatibilidade de Número de Série: Disco {} vs. Hash {}</translation>
     </message>
+    <message>
+        <source>Track Count Mismatch: Disc {} vs Database {}</source>
+        <translation>Número de faixas diferente: disco ({}), base de dados ({})</translation>
+    </message>
 </context>
 <context>
     <name>GameList</name>
@@ -18189,7 +18255,7 @@ Tem a certeza de que pretende continuar?</translation>
     </message>
     <message>
         <source>Files and directories which will be skipped when scanning for games, for example images you do not want to appear in the game list. Files and folders can also be dragged here from your file manager.</source>
-        <translation>Ficheiros e diretórios ignorados durante a pesquisa de jogos, por exemplo imagens que não quer ver na lista de jogos. Também pode arrastar ficheiros e pastas do gestor de ficheiros para aqui.</translation>
+        <translation>Ficheiros e diretórios ignorados durante a pesquisa de jogos, por exemplo imagens de disco que não quer ver na lista de jogos. Também pode arrastar ficheiros e pastas do gestor de ficheiros para aqui.</translation>
     </message>
     <message>
         <source>Scans the search directories for files which are not already in the game list. Previously-scanned games are loaded from the cache, so this is usually quick.</source>
@@ -22151,6 +22217,34 @@ Estas gravações não serão recuperáveis.</translation>
         <translation>Trocar Disco</translation>
     </message>
     <message>
+        <source>%1 FPS</source>
+        <translation>%1 FPS</translation>
+    </message>
+    <message>
+        <source>Game frames per second</source>
+        <translation>Fotogramas do jogo por segundo</translation>
+    </message>
+    <message>
+        <source>%1 VPS</source>
+        <translation>%1 VPS</translation>
+    </message>
+    <message>
+        <source>Video frames per second</source>
+        <translation>Fotogramas de vídeo por segundo</translation>
+    </message>
+    <message>
+        <source>%1%</source>
+        <translation>%1%</translation>
+    </message>
+    <message>
+        <source>%1x%2</source>
+        <translation>%1x%2</translation>
+    </message>
+    <message>
+        <source>No Image</source>
+        <translation>Sem imagem</translation>
+    </message>
+    <message>
         <source>RA: Logged in as %1 (%2 points, %3 casual). %4 unread messages.</source>
         <translation>RA: Sessão iniciada como %1 (%2 pontos, %3 casual). %4 mensagens não lidas.</translation>
     </message>
@@ -22449,6 +22543,30 @@ Pretende eliminar o estado de gravação e iniciar o jogo mesmo assim?</translat
     <message>
         <source>Midnight Amber</source>
         <translation>Midnight Amber</translation>
+    </message>
+    <message>
+        <source>Memory Card</source>
+        <translation>Cartão de memória</translation>
+    </message>
+    <message>
+        <source>Night Garden</source>
+        <translation>Jardim noturno</translation>
+    </message>
+    <message>
+        <source>Newsprint</source>
+        <translation>Papel de jornal</translation>
+    </message>
+    <message>
+        <source>High Contrast</source>
+        <translation>Alto contraste</translation>
+    </message>
+    <message>
+        <source>Glacier</source>
+        <translation>Glaciar</translation>
+    </message>
+    <message>
+        <source>Synthwave</source>
+        <translation>Synthwave</translation>
     </message>
     <message>
         <source>Checking for updates...</source>
@@ -23764,12 +23882,12 @@ Erro: {1}</translation>
         <translation>Volume: Mudo</translation>
     </message>
     <message>
-        <source>Rewinding is disabled while safe mode is enabled.</source>
-        <translation>O retrocesso está desativado enquanto o modo seguro estiver ativado.</translation>
+        <source>Rewinding is disabled while runahead is enabled.</source>
+        <translation>O retrocesso está desativado enquanto o adiantamento estiver ativo.</translation>
     </message>
     <message>
-        <source>Rewind states could not be allocated.</source>
-        <translation>Não foi possível atribuir memória aos estados de retrocesso.</translation>
+        <source>Rewinding is disabled while safe mode is enabled.</source>
+        <translation>O retrocesso está desativado enquanto o modo seguro estiver ativado.</translation>
     </message>
     <message>
         <source>Rewinding unavailable.</source>
@@ -24458,7 +24576,7 @@ Erro: {1}</translation>
     </message>
     <message>
         <source>Stores additional border overlay presets. Use Refresh Overlay List to find presets after changing this directory.</source>
-        <translation>Guarda predefinições adicionais de sobreposição de margens. Depois de alterar este diretório, utilize Atualizar lista de sobreposições para encontrar as predefinições.</translation>
+        <translation>Guarda predefinições adicionais de sobreposição de contorno. Depois de alterar este diretório, utilize «Atualizar lista de sobreposições» para encontrar as predefinições.</translation>
     </message>
     <message>
         <source>Image Path</source>
@@ -25115,7 +25233,7 @@ Deseja atualizar o atalho para apontar para a localização atual?</translation>
     </message>
     <message>
         <source>Save States</source>
-        <translation>Estados de gravação</translation>
+        <translation>Gravações de estado</translation>
     </message>
     <message>
         <source>{} of {} slots in use</source>
@@ -26299,18 +26417,6 @@ You cannot undo this action.</source>
 Não pode anular esta ação.</translation>
     </message>
     <message>
-        <source>The configuration for this game will be replaced by the current global settings.
-
-Any current setting values will be overwritten.
-
-Do you want to continue?</source>
-        <translation>A configuração deste jogo será substituída pelas configurações globais atuais.
-
-Todos os valores de configuração atuais serão substituídos.
-
-Pretende continuar?</translation>
-    </message>
-    <message>
         <source>Copy post-processing settings</source>
         <translation>Copiar definições de pós-processamento</translation>
     </message>
@@ -26381,6 +26487,14 @@ Pretende continuar?</translation>
     <message>
         <source>Confirm Restore Defaults</source>
         <translation>Confirmar Reposição das Predefinições</translation>
+    </message>
+    <message>
+        <source>&lt;strong&gt;Copy Global Settings&lt;/strong&gt;&lt;br&gt;The configuration for this game will be replaced by the current global settings. Any current setting values will be overwritten.</source>
+        <translation>&lt;strong&gt;Copiar definições globais&lt;/strong&gt;&lt;br&gt;A configuração deste jogo será substituída pelas definições globais atuais. Os valores atuais das definições serão substituídos.</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>Copiar</translation>
     </message>
     <message>
         <source>Recommended Value</source>
@@ -27376,6 +27490,14 @@ This may be due to your GPU not supporting the chosen renderer ({1}), or because
 {0}
 
 Isto pode dever-se ao facto de a sua GPU não suportar o renderizador escolhido ({1}) ou de os controladores gráficos precisarem de ser atualizados.</translation>
+    </message>
+    <message>
+        <source>Rewind has been disabled.</source>
+        <translation>O retrocesso foi desativado.</translation>
+    </message>
+    <message>
+        <source>Rewind and runahead cannot be used at the same time.</source>
+        <translation>O retrocesso e o adiantamento não podem ser usados em simultâneo.</translation>
     </message>
 </context>
 <context>

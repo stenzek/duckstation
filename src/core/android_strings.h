@@ -10,7 +10,7 @@
 #if 0
 TRANSLATE_DISAMBIG_NOOP("Android", "Interface", "settings_tab_interface");
 TRANSLATE_DISAMBIG_NOOP("Android", "Emulation", "settings_tab_emulation");
-TRANSLATE_DISAMBIG_NOOP("Android", "Video", "settings_tab_video");
+TRANSLATE_DISAMBIG_NOOP("Android", "Graphics", "settings_tab_graphics");
 TRANSLATE_DISAMBIG_NOOP("Android", "Audio", "settings_tab_audio");
 TRANSLATE_DISAMBIG_NOOP("Android", "Post-Processing", "settings_tab_post_processing");
 TRANSLATE_DISAMBIG_NOOP("Android", "Achievements", "settings_tab_achievements");
@@ -215,7 +215,7 @@ TRANSLATE_DISAMBIG_NOOP("Android", "Show Localized Titles", "settings_show_local
 TRANSLATE_DISAMBIG_NOOP("Android", "Uses localized game titles from the database instead of the English titles, when available.", "settings_summary_show_localized_titles");
 TRANSLATE_DISAMBIG_NOOP("Android", "Basic Rendering", "settings_category_graphics_basic_rendering");
 TRANSLATE_DISAMBIG_NOOP("Android", "Advanced Rendering", "settings_category_graphics_advanced_rendering");
-TRANSLATE_DISAMBIG_NOOP("Android", "Video Settings", "settings_category_video_settings");
+TRANSLATE_DISAMBIG_NOOP("Android", "Graphics Settings", "settings_category_graphics_settings");
 TRANSLATE_DISAMBIG_NOOP("Android", "Notifications", "settings_category_achievement_notifications");
 TRANSLATE_DISAMBIG_NOOP("Android", "Overlays", "settings_category_achievement_overlays");
 TRANSLATE_DISAMBIG_NOOP("Android", "Touchscreen Controller Opacity", "dialog_touchscreen_controller_opacity");
@@ -626,6 +626,7 @@ TRANSLATE_DISAMBIG_NOOP("Android", "Never", "game_properties_last_played_never")
 TRANSLATE_DISAMBIG_NOOP("Android", "None", "game_properties_time_played_none");
 TRANSLATE_DISAMBIG_NOOP("Android", "Copy Settings", "game_settings_copy_settings");
 TRANSLATE_DISAMBIG_NOOP("Android", "Any settings currently set for this game will be\n        overwritten. Are you sure you want to continue?", "game_settings_confirm_copy_settings");
+TRANSLATE_DISAMBIG_NOOP("Android", "Copy post-processing settings", "game_settings_copy_post_processing");
 TRANSLATE_DISAMBIG_NOOP("Android", "Clear Settings", "game_settings_clear_settings");
 TRANSLATE_DISAMBIG_NOOP("Android", "Any settings currently set for this game will be\n        removed. Are you sure you want to continue?", "game_settings_confirm_clear_settings");
 TRANSLATE_DISAMBIG_NOOP("Android", "Controller settings reset.", "controller_settings_reset_done");
@@ -1098,7 +1099,7 @@ TRANSLATE_DISAMBIG_NOOP("Android", "On-Screen Display", "settings_tab_osd");
 TRANSLATE_DISAMBIG_NOOP("Android", "Theme, fonts, messages and statistics overlays", "settings_tab_osd_summary");
 TRANSLATE_DISAMBIG_NOOP("Android", "Region, CPU and CD-ROM", "settings_tab_console_summary");
 TRANSLATE_DISAMBIG_NOOP("Android", "Speed, latency, rewind and save states", "settings_tab_emulation_summary");
-TRANSLATE_DISAMBIG_NOOP("Android", "Renderer, resolution, display and screenshots", "settings_tab_video_summary");
+TRANSLATE_DISAMBIG_NOOP("Android", "Renderer, resolution, display and screenshots", "settings_tab_graphics_summary");
 TRANSLATE_DISAMBIG_NOOP("Android", "Volume and sound output configuration", "settings_tab_audio_summary");
 TRANSLATE_DISAMBIG_NOOP("Android", "Shader chains and border overlays", "settings_tab_post_processing_summary");
 TRANSLATE_DISAMBIG_NOOP("Android", "RetroAchievements account and notifications", "settings_tab_achievements_summary");
@@ -1367,6 +1368,12 @@ TRANSLATE_DISAMBIG_NOOP("Android", "Purple Rain", "settings_theme_entries[8]");
 TRANSLATE_DISAMBIG_NOOP("Android", "Green Giant", "settings_theme_entries[9]");
 TRANSLATE_DISAMBIG_NOOP("Android", "Pinky Pals", "settings_theme_entries[10]");
 TRANSLATE_DISAMBIG_NOOP("Android", "Midnight Amber", "settings_theme_entries[11]");
+TRANSLATE_DISAMBIG_NOOP("Android", "Memory Card", "settings_theme_entries[12]");
+TRANSLATE_DISAMBIG_NOOP("Android", "Night Garden", "settings_theme_entries[13]");
+TRANSLATE_DISAMBIG_NOOP("Android", "Newsprint", "settings_theme_entries[14]");
+TRANSLATE_DISAMBIG_NOOP("Android", "High Contrast", "settings_theme_entries[15]");
+TRANSLATE_DISAMBIG_NOOP("Android", "Glacier", "settings_theme_entries[16]");
+TRANSLATE_DISAMBIG_NOOP("Android", "Synthwave", "settings_theme_entries[17]");
 TRANSLATE_DISAMBIG_NOOP("Android", "Touchscreen Press", "controller_other_binding_entries[0]");
 TRANSLATE_DISAMBIG_NOOP("Android", "Touchscreen Swipe Left", "controller_other_binding_entries[1]");
 TRANSLATE_DISAMBIG_NOOP("Android", "Touchscreen Swipe Right", "controller_other_binding_entries[2]");

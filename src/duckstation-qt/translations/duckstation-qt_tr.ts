@@ -29,7 +29,7 @@
     </message>
     <message>
         <source>Icon by</source>
-        <translation>İkonunun Tasarımcısı</translation>
+        <translation>Simge Tasarımı</translation>
     </message>
     <message>
         <source>License</source>
@@ -37,11 +37,11 @@
     </message>
     <message>
         <source>DuckStation Third-Party Notices</source>
-        <translation>DuckStation Üçüncü Parti Bildirgeleri</translation>
+        <translation>DuckStation Üçüncü Taraf Bildirimleri</translation>
     </message>
     <message>
         <source>Missing thirdparty.html file. You should request it from where-ever you obtained DuckStation.</source>
-        <translation>thirdparty.html dosyası kayıp. DuckStation&apos;u nereden aldıysanız oraya sorunuz.</translation>
+        <translation>thirdparty.html dosyası eksik. Dosyayı DuckStation’ı edindiğiniz yerden isteyin.</translation>
     </message>
 </context>
 <context>
@@ -49,16 +49,16 @@
     <message>
         <source>RetroAchievements Login</source>
         <comment>Window title</comment>
-        <translation>RetroAchievements Giriş</translation>
+        <translation>RetroAchievements’a Giriş</translation>
     </message>
     <message>
         <source>RetroAchievements Login</source>
         <comment>Header text</comment>
-        <translation>RetroAchievements Giriş</translation>
+        <translation>RetroAchievements’a Giriş</translation>
     </message>
     <message>
         <source>Please enter your user name and password for retroachievements.org below. Your password will not be saved in DuckStation, an access token will be generated and used instead.</source>
-        <translation>Lütfen retroachievements.org için kullanıcı adı ve parolanızı giriniz. Şifreniz DuckStation programında saklanmayacak onun yerine token bazlı kimlik doğrulama kodu üretilip kullanılacak.</translation>
+        <translation>Lütfen aşağıya retroachievements.org kullanıcı adınızı ve şifrenizi girin. Şifreniz DuckStation’da saklanmayacak. Bunun yerine bir erişim belirteci oluşturulup kullanılacak.</translation>
     </message>
     <message>
         <source>User Name:</source>
@@ -74,11 +74,11 @@
     </message>
     <message>
         <source>&amp;Login</source>
-        <translation>&amp;Giriş</translation>
+        <translation>&amp;Giriş Yap</translation>
     </message>
     <message>
         <source>&lt;strong&gt;Your RetroAchievements login token is no longer valid.&lt;/strong&gt; You must re-enter your credentials for achievements to be tracked. Your password will not be saved in DuckStation, an access token will be generated and used instead.</source>
-        <translation>&lt;strong&gt;RetroAchievements giriş tokeniniz artık geçerli değil.&lt;/strong&gt; Başarımlarınızın takip edilebilmesi için giriş bilgilerinizi tekrar girmelisiniz. Şifreniz DuckStation&apos;da saklanmayacak; bunun yerine bir erişim tokeni oluşturulup kullanılacak.</translation>
+        <translation>&lt;strong&gt;RetroAchievements giriş belirteciniz artık geçerli değil.&lt;/strong&gt; Başarımların takip edilebilmesi için giriş bilgilerinizi yeniden girmeniz gerekiyor. Şifreniz DuckStation’da saklanmayacak. Bunun yerine bir erişim belirteci oluşturulup kullanılacak.</translation>
     </message>
     <message>
         <source>Logging in...</source>
@@ -93,10 +93,10 @@
 Error: %1
 
 Please check your username and password, and try again.</source>
-        <translation>Giriş başarılamadı.
+        <translation>Giriş başarısız oldu.
 Hata: %1
 
-Lütfen kullanıcı adı ve şifrenizi gözden geçirip tekrardan deneyiniz.</translation>
+Lütfen kullanıcı adınızı ve şifrenizi kontrol edip tekrar deneyin.</translation>
     </message>
     <message>
         <source>Enable Achievements</source>
@@ -106,9 +106,9 @@ Lütfen kullanıcı adı ve şifrenizi gözden geçirip tekrardan deneyiniz.</tr
         <source>Achievement tracking is not currently enabled. Your login will have no effect until after tracking is enabled.
 
 Do you want to enable tracking now?</source>
-        <translation>Başarım takibi şimdi etkin değil. Girişiniz, başarım takibi etkinleştirilene dek pek bir şey değiştirmeyecek.
+        <translation>Başarım takibi şu anda kapalı. Takibi etkinleştirene kadar giriş yapmanızın bir etkisi olmayacak.
 
-Başarım takibini etkinleştirmek ister misiniz?</translation>
+Başarım takibini şimdi etkinleştirmek ister misiniz?</translation>
     </message>
     <message>
         <source>Enable Hardcore Mode</source>
@@ -120,11 +120,11 @@ Başarım takibini etkinleştirmek ister misiniz?</translation>
 However, hardcore mode also prevents the usage of save states, cheats and slowdown functionality.
 
 Do you want to enable hardcore mode?</source>
-        <translation>Zor (Hardcore) modu şimdi etkin değil. Bunu açmak oyunlara özel lider tahtalarında zaman/skor yarışmalarına katılmanızı sağlayacak.
+        <translation>Zor (Hardcore) modu şu anda kapalı. Bu modu etkinleştirerek süre ve puan kaydedebilir, oyunlara özel liderlik tablolarına katılabilirsiniz.
 
-Ama bunu etkinleştirmek durum kayıtlarını, hileleri ve oyun yavaşlatma fonksiyonunu kapayacak.
+Bu mod açıkken durum kayıtları, hileler ve yavaşlatma özelliği kullanılamaz.
 
-Zor (Hardcore) modunu açmak ister misiniz?</translation>
+Zor (Hardcore) modunu etkinleştirmek ister misiniz?</translation>
     </message>
     <message>
         <source>Restart Game</source>
@@ -136,7 +136,7 @@ Zor (Hardcore) modunu açmak ister misiniz?</translation>
     </message>
     <message>
         <source>Login failed.</source>
-        <translation>Giriş Başarılamadı.</translation>
+        <translation>Giriş başarısız oldu.</translation>
     </message>
 </context>
 <context>
@@ -191,15 +191,15 @@ Zor (Hardcore) modunu açmak ister misiniz?</translation>
     </message>
     <message>
         <source>Show Leaderboard Notifications</source>
-        <translation>Lider Tahtası Bildirimlerini Göster</translation>
+        <translation>Liderlik Tablosu Bildirimlerini Göster</translation>
     </message>
     <message>
         <source>Reset Leaderboard Notification Duration</source>
-        <translation>Lider Tahtası Bildirimi Süresini Sıfırla</translation>
+        <translation>Liderlik Tablosu Bildirimi Süresini Sıfırla</translation>
     </message>
     <message>
         <source>Show Leaderboard Trackers</source>
-        <translation>Lider Tablosu İzleyicilerini Göster</translation>
+        <translation>Liderlik Tablosu İzleyicilerini Göster</translation>
     </message>
     <message>
         <source>Enable Sound Effects</source>
@@ -251,15 +251,15 @@ Zor (Hardcore) modunu açmak ister misiniz?</translation>
     </message>
     <message>
         <source>Unchecked</source>
-        <translation>Kapalı</translation>
+        <translation>İşaretsiz</translation>
     </message>
     <message>
         <source>When enabled and logged in, DuckStation will scan for achievements on startup.</source>
-        <translation>Etkinleştirilip Giriş Yapıldığında, Duckstation Başarımları her açılışta tarayacaktır.</translation>
+        <translation>Özellik etkinse ve hesabınıza giriş yaptıysanız DuckStation, başlangıçta başarımları tarar.</translation>
     </message>
     <message>
         <source>&quot;Challenge&quot; mode for achievements, including leaderboard tracking. Disables save state, cheats, and slowdown functions.</source>
-        <translation>Başarımlar için &quot;Challenge/Meydan Okuma&quot; modu. Lider tahtası takibini de içerir. Durum kaydı, hile ve yavaşlatma fonksiyonlarını kapatır.</translation>
+        <translation>Başarımlar için liderlik tablosu takibini de içeren bir meydan okuma modu. Durum kayıtlarını, hileleri ve yavaşlatma özelliğini devre dışı bırakır.</translation>
     </message>
     <message>
         <source>Test Unpromoted Achievements</source>
@@ -271,11 +271,11 @@ Zor (Hardcore) modunu açmak ister misiniz?</translation>
     </message>
     <message>
         <source>Checked</source>
-        <translation>Seçildi</translation>
+        <translation>İşaretli</translation>
     </message>
     <message>
         <source>Displays popup messages on events such as achievement unlocks and game completion.</source>
-        <translation>Başarım kazanılması ve oyunun bitirilmesi durumlarında ekrana mesaj gönderir.</translation>
+        <translation>Başarım kazanma veya oyunu tamamlama gibi olaylarda açılır bildirimler gösterir.</translation>
     </message>
     <message>
         <source>N/A</source>
@@ -291,15 +291,15 @@ Zor (Hardcore) modunu açmak ister misiniz?</translation>
     </message>
     <message>
         <source>Displays popup messages when starting, submitting, or failing a leaderboard challenge.</source>
-        <translation>Bir lider tahtası meydan okuması başlatıldığında, sonucu gönderildiğinde veya başarısız olduğunda açılır mesajlar gösterir.</translation>
+        <translation>Bir liderlik tablosu denemesi başladığında, sonucu gönderildiğinde veya deneme başarısız olduğunda açılır bildirimler gösterir.</translation>
     </message>
     <message>
         <source>Shows a timer in the selected location when leaderboard challenges are active.</source>
-        <translation>Lider tablosu meydan okumaları etkinken seçilen konumda bir zamanlayıcı gösterir.</translation>
+        <translation>Liderlik tablosu denemeleri sürerken seçili konumda bir zamanlayıcı gösterir.</translation>
     </message>
     <message>
         <source>Plays sound effects for events such as achievement unlocks and leaderboard submissions.</source>
-        <translation>Başarım kazanılması ve lider tahtasına sonuç gönderilmesi gibi olaylarda ses efektleri çalar.</translation>
+        <translation>Başarım kazanıldığında veya liderlik tablosuna sonuç gönderildiğinde olduğu gibi, belirli olaylarda ses efektleri çalar.</translation>
     </message>
     <message>
         <source>Downloads all locked achievement badges while starting the game. This will reduce delays in the images being shown when unlocking achievements.</source>
@@ -315,7 +315,7 @@ Zor (Hardcore) modunu açmak ister misiniz?</translation>
     </message>
     <message>
         <source>Selects the screen location for achievement and leaderboard notifications.</source>
-        <translation>Başarım ve lider tablosu bildirimlerinin ekran konumunu seçer.</translation>
+        <translation>Başarım ve liderlik tablosu bildirimlerinin ekrandaki konumunu seçer.</translation>
     </message>
     <message>
         <source>Notification Size</source>
@@ -363,7 +363,7 @@ Zor (Hardcore) modunu açmak ister misiniz?</translation>
     </message>
     <message>
         <source>Selects the screen location for challenge/progress indicators, and leaderboard trackers.</source>
-        <translation>Meydan okuma/ilerleme göstergelerinin ve lider tablosu izleyicilerinin ekran konumunu seçer.</translation>
+        <translation>Meydan okuma ve ilerleme göstergelerinin, ayrıca liderlik tablosu izleyicilerinin ekrandaki konumunu seçer.</translation>
     </message>
     <message>
         <source>Indicator Size</source>
@@ -409,11 +409,11 @@ Zor (Hardcore) modunu açmak ister misiniz?</translation>
         <source>Logged in as %1
 Token generated %2</source>
         <translation>%1 olarak giriş yapıldı
-Belirteç %2 oluşturuldu</translation>
+Belirtecin oluşturulma zamanı: %2</translation>
     </message>
     <message>
         <source>When enabled, each session will behave as if no achievements have been unlocked.</source>
-        <translation>Aktifleştirildiğinde, başarımlar o oturumda hiç kazanılmamış gibi davranılır.</translation>
+        <translation>Etkinleştirildiğinde her oturum, daha önce hiçbir başarım kazanılmamış gibi işler.</translation>
     </message>
     <message>
         <source> seconds</source>
@@ -421,7 +421,7 @@ Belirteç %2 oluşturuldu</translation>
     </message>
     <message>
         <source>When enabled, DuckStation will assume all achievements are locked and not send any unlock notifications to the server.</source>
-        <translation>Etkinleştirildiğinde, Duckstation tüm başarımları kilitli kabul edip sunucuya başarım elde edilme verisi göndermez.</translation>
+        <translation>Etkinleştirildiğinde DuckStation tüm başarımları kilitli kabul eder ve sunucuya başarım kazanma bildirimi göndermez.</translation>
     </message>
     <message>
         <source>Logout</source>
@@ -436,11 +436,11 @@ Belirteç %2 oluşturuldu</translation>
     <name>Achievements</name>
     <message>
         <source>Overriding executable</source>
-        <translation>Exe&apos;nin üstüne geçiliyor</translation>
+        <translation>yürütülebilir dosyayı değiştirme</translation>
     </message>
     <message>
         <source>Loading state</source>
-        <translation>Durum Yükleniyor</translation>
+        <translation>durum kaydı yükleme</translation>
     </message>
     <message>
         <source>Rewinding</source>
@@ -448,15 +448,15 @@ Belirteç %2 oluşturuldu</translation>
     </message>
     <message>
         <source>Resuming state</source>
-        <translation>Durumdan Devam Ediliyor</translation>
+        <translation>durum kaydından devam etme</translation>
     </message>
     <message>
         <source>Leaderboard attempt started.</source>
-        <translation>Lider tahtası denemesi başladı.</translation>
+        <translation>Liderlik tablosu denemesi başladı.</translation>
     </message>
     <message>
         <source>Leaderboard attempt failed.</source>
-        <translation>Lider tahtası denemesi kaybedildi.</translation>
+        <translation>Liderlik tablosu denemesi başarısız oldu.</translation>
     </message>
     <message>
         <source>Your Time: {}</source>
@@ -484,7 +484,7 @@ Belirteç %2 oluşturuldu</translation>
     </message>
     <message>
         <source>Leaderboard Position: {0} of {1}</source>
-        <translation>Lider Tahtasındaki Yer: {1} içinde {0}.</translation>
+        <translation>Liderlik Tablosundaki Sıra: {1} katılımcı arasında {0}.</translation>
     </message>
     <message>
         <source>Achievements Disconnected</source>
@@ -521,7 +521,7 @@ Belirteç %2 oluşturuldu</translation>
     <message>
         <source>Achievement unlocks will not be submitted for this session.
 Error: {}</source>
-        <translation>Bu seans için başarım açılmaları yüklenmeyecektir.
+        <translation>Bu oturumda kazanılan başarımlar gönderilmeyecek.
 Hata: {}</translation>
     </message>
     <message>
@@ -530,7 +530,7 @@ Hata: {}</translation>
     </message>
     <message>
         <source>Confirm Hardcore Mode Disable</source>
-        <translation>Zor (Hardcore) Modu Kapatmayı Onayla</translation>
+        <translation>Zor (Hardcore) Modunun Kapatılmasını Onayla</translation>
     </message>
     <message>
         <source>Achievements Unlocked</source>
@@ -541,7 +541,7 @@ Hata: {}</translation>
         <source>%n unlocks have not been confirmed by the server.</source>
         <comment>Pause Menu</comment>
         <translation>
-            <numerusform>%n başarım açımı sunucu tarafından onaylanmadı.</numerusform>
+            <numerusform>%n başarımın kazanıldığı sunucu tarafından henüz onaylanmadı.</numerusform>
         </translation>
     </message>
     <message>
@@ -562,12 +562,12 @@ Hata: {}</translation>
     <message>
         <source>Active Challenge Achievements</source>
         <comment>Pause Menu</comment>
-        <translation>Aktif Challenge/Meydan Okuma Başarımları</translation>
+        <translation>Etkin Meydan Okuma Başarımları</translation>
     </message>
     <message>
         <source>Active Leaderboard Attempts</source>
         <comment>Pause Menu</comment>
-        <translation>Etkin Lider Tablosu Denemeleri</translation>
+        <translation>Etkin Liderlik Tablosu Denemeleri</translation>
     </message>
     <message>
         <source>Achievements are not available.</source>
@@ -579,7 +579,7 @@ Hata: {}</translation>
     </message>
     <message>
         <source>Core</source>
-        <translation>Çekirdek</translation>
+        <translation>Ana Küme</translation>
     </message>
     <message>
         <source>{0} - {1}</source>
@@ -640,7 +640,7 @@ Hata: {}</translation>
     </message>
     <message>
         <source>Win Condition</source>
-        <translation>Kazanma Gereksinimi</translation>
+        <translation>Kazanma Koşulu</translation>
     </message>
     <message>
         <source>You have unlocked {0} of {1} unpromoted achievements, earning {2} of {3} possible points.</source>
@@ -652,7 +652,7 @@ Hata: {}</translation>
     </message>
     <message>
         <source>Reset Unpromoted Unlocks</source>
-        <translation>Yükseltilmemiş başarımların kilitlerini sıfırla</translation>
+        <translation>Yükseltilmemiş Başarımların Kazanımlarını Sıfırla</translation>
     </message>
     <message>
         <source>View Details</source>
@@ -668,17 +668,17 @@ Hata: {}</translation>
     </message>
     <message>
         <source>Leaderboards are not available.</source>
-        <translation>Lider tabloları kullanılamıyor.</translation>
+        <translation>Liderlik tabloları kullanılamıyor.</translation>
     </message>
     <message>
         <source>This game has no leaderboards.</source>
-        <translation>Bu oyunda lider tablosu yok.</translation>
+        <translation>Bu oyunda liderlik tablosu yok.</translation>
     </message>
     <message numerus="yes">
         <source>This game has %n leaderboards.</source>
         <comment>Leaderboard count</comment>
         <translation>
-            <numerusform>Bu oyunda %n lider tablosu var.</numerusform>
+            <numerusform>Bu oyunda %n liderlik tablosu var.</numerusform>
         </translation>
     </message>
     <message>
@@ -703,7 +703,7 @@ Hata: {}</translation>
     </message>
     <message>
         <source>Refresh all progress failed</source>
-        <translation>İlerleme durumlarını güncelleme başarısız oldu</translation>
+        <translation>Tüm ilerleme durumları yenilenemedi</translation>
     </message>
     <message>
         <source>{0} cannot be performed while hardcore mode is active. Do you want to disable hardcore mode? {0} will be cancelled if you select No.</source>
@@ -715,7 +715,7 @@ Hata: {}</translation>
     </message>
     <message>
         <source>You have unlocked {0} of {1} achievements, earning {2} of {3} possible points.</source>
-        <translation>Bu kadar başarımı açtınız {0}, {1} adet başarımın içinden ve  {2} puan kazandınız {3} puanın içinden.</translation>
+        <translation>{1} başarımın {0} tanesini kazandınız ve toplam {3} puanın {2} tanesini aldınız.</translation>
     </message>
     <message>
         <source>Game was beaten {0}, and completed {1}.</source>
@@ -763,11 +763,11 @@ Hata: {}</translation>
     </message>
     <message>
         <source>Active Challenges</source>
-        <translation>Aktif Challenge/Meydan Okumalar</translation>
+        <translation>Etkin Meydan Okumalar</translation>
     </message>
     <message>
         <source>Almost There</source>
-        <translation>Neredeyse</translation>
+        <translation>Tamamlanmak Üzere</translation>
     </message>
     <message>
         <source>XXX points</source>
@@ -775,7 +775,7 @@ Hata: {}</translation>
     </message>
     <message>
         <source>Unlocked {}</source>
-        <translation>Kilidi açıldı {}</translation>
+        <translation>{} kazanıldı</translation>
     </message>
     <message>
         <source>Loading...</source>
@@ -789,7 +789,7 @@ Hata: {}</translation>
         <source>This subset has %n leaderboards.</source>
         <comment>Leaderboard count</comment>
         <translation>
-            <numerusform>Bu alt kümede %n lider tablosu var.</numerusform>
+            <numerusform>Bu alt kümede %n liderlik tablosu var.</numerusform>
         </translation>
     </message>
     <message>
@@ -798,7 +798,7 @@ Hata: {}</translation>
     </message>
     <message>
         <source>Leaderboard download failed</source>
-        <translation>Lider tahtası indirilemedi</translation>
+        <translation>Liderlik tablosu indirilemedi</translation>
     </message>
     <message numerus="yes">
         <source>%n points</source>
@@ -822,14 +822,14 @@ Hata: {}</translation>
         <source>You have unlocked {} of %n achievements</source>
         <comment>Achievement popup</comment>
         <translation>
-            <numerusform>%n kadar başarımdan {} kadarını açtınız</numerusform>
+            <numerusform>%n başarımın {} tanesini kazandınız</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>and earned {} of %n points</source>
         <comment>Achievement popup</comment>
         <translation>
-            <numerusform>ve %n kadar puandan {} kadarını aldınız</numerusform>
+            <numerusform>ve %n puanın {} tanesini aldınız</numerusform>
         </translation>
     </message>
     <message>
@@ -838,7 +838,7 @@ Hata: {}</translation>
     </message>
     <message>
         <source>Hardcore mode is disabled. Leaderboards will not be tracked.</source>
-        <translation>Hardcore/Zor modu kapatıldı. Lider tahtaları takip edilmeyecek.</translation>
+        <translation>Zor (Hardcore) modu kapatıldı. Liderlik tabloları takip edilmeyecek.</translation>
     </message>
     <message>
         <source>This game has no achievements.</source>
@@ -861,7 +861,7 @@ Hata: {}</translation>
     </message>
     <message>
         <source>All achievements are locked, and unlocks will not be recorded in your account.</source>
-        <translation>Tüm başarımlar kilitli ve açılmalar hesabınıza kaydedilmeyecek.</translation>
+        <translation>Tüm başarımlar kilitli. Kazandığınız başarımlar hesabınıza kaydedilmeyecek.</translation>
     </message>
     <message>
         <source>Encore mode enabled.</source>
@@ -869,7 +869,7 @@ Hata: {}</translation>
     </message>
     <message>
         <source>All achievements are locked, but unlocks will still be recorded in your account.</source>
-        <translation>Tüm başarımlar kilitli, ancak açılmalar hesabınıza kaydedilmeye devam edecek.</translation>
+        <translation>Tüm başarımlar kilitli, ancak kazandığınız başarımlar hesabınıza kaydedilmeye devam edecek.</translation>
     </message>
     <message>
         <source>Hardcore mode will be enabled on game restart.</source>
@@ -893,7 +893,7 @@ Hata: {}</translation>
     </message>
     <message>
         <source>Challenge Failed: {}</source>
-        <translation>Meydan Okuma Başarısız: {}</translation>
+        <translation>Meydan Okuma Başarısız Oldu: {}</translation>
     </message>
     <message>
         <source>Server error in {}</source>
@@ -915,10 +915,6 @@ Unread messages: {}</source>
         <extracomment>Summary for login notification.</extracomment>
         <translation>Puan: {} ({} rahat mod)
 Okunmamış mesajlar: {}</translation>
-    </message>
-    <message>
-        <source>Achievements Unavailable</source>
-        <translation>Başarımlar Kullanılamıyor</translation>
     </message>
     <message>
         <source>Score: {} ({} casual)</source>
@@ -966,11 +962,11 @@ Bu oturum çevrimdışı modda başlayacak.</translation>
     </message>
     <message>
         <source>Submitting scores is disabled because hardcore mode is off. Leaderboards are read-only.</source>
-        <translation>Puanları sisteme geçirmek kapalı çünkü Zor (Hardcore) Modu kapalı. Liderler sıralaması salt okunur.</translation>
+        <translation>Zor (Hardcore) modu kapalı olduğu için puan gönderemezsiniz. Liderlik tabloları salt okunurdur.</translation>
     </message>
     <message>
         <source>Rank</source>
-        <translation>Rütbe</translation>
+        <translation>Sıra</translation>
     </message>
     <message>
         <source>Name</source>
@@ -990,15 +986,15 @@ Bu oturum çevrimdışı modda başlayacak.</translation>
     </message>
     <message>
         <source>Date Submitted</source>
-        <translation>Girildiği Tarih</translation>
+        <translation>Gönderim Tarihi</translation>
     </message>
     <message>
         <source>Open Leaderboard</source>
-        <translation>Lider Tahtasını Aç</translation>
+        <translation>Liderlik Tablosunu Aç</translation>
     </message>
     <message>
         <source>Downloading leaderboard data, please wait...</source>
-        <translation>Lider tablosu verileri indiriliyor, lütfen bekleyin...</translation>
+        <translation>Liderlik tablosu verileri indiriliyor, lütfen bekleyin...</translation>
     </message>
 </context>
 <context>
@@ -1077,7 +1073,7 @@ Bu oturum çevrimdışı modda başlayacak.</translation>
     </message>
     <message>
         <source>Ignore Physical Disc Drive Subcode</source>
-        <translation>Fiziksel Disk Sürücüsü Alt Kodunu Yoksay</translation>
+        <translation>Fiziksel Disk Sürücüsünün Alt Kanal Verisini Yoksay</translation>
     </message>
     <message>
         <source>Web Cache</source>
@@ -1145,7 +1141,7 @@ Bu oturum çevrimdışı modda başlayacak.</translation>
     </message>
     <message>
         <source>Unchecked</source>
-        <translation>Seçilmemiş</translation>
+        <translation>İşaretsiz</translation>
     </message>
     <message>
         <source>Shows a debug menu bar with additional statistics and quick settings.</source>
@@ -1171,7 +1167,7 @@ Bu oturum çevrimdışı modda başlayacak.</translation>
     </message>
     <message>
         <source>Reduces hitches in emulation by reading/decompressing CD data asynchronously on a worker thread.</source>
-        <translation>CD verilerini bir iş parçacığında eşzamansız okuyup açarak emülasyondaki takılmaları azaltır.</translation>
+        <translation>CD verilerini arka plandaki bir iş parçacığında eşzamansız okuyup açarak emülasyondaki takılmaları azaltır.</translation>
     </message>
     <message>
         <source>Physical Disc Drive Speed</source>
@@ -1254,19 +1250,19 @@ Bu oturum çevrimdışı modda başlayacak.</translation>
     </message>
     <message>
         <source>L1</source>
-        <translation>Sol Üst L1</translation>
+        <translation>L1</translation>
     </message>
     <message>
         <source>L2</source>
-        <translation>Sol Üst L2</translation>
+        <translation>L2</translation>
     </message>
     <message>
         <source>R1</source>
-        <translation>Sağ Üst R1</translation>
+        <translation>R1</translation>
     </message>
     <message>
         <source>R2</source>
-        <translation>Sağ Üst R2</translation>
+        <translation>R2</translation>
     </message>
     <message>
         <source>L3</source>
@@ -1362,7 +1358,7 @@ Bu oturum çevrimdışı modda başlayacak.</translation>
     </message>
     <message>
         <source>Use Right Analog for Trigger Buttons</source>
-        <translation>Tetik Düğmeleri İçin Sağ Analogu Kullan</translation>
+        <translation>Tetik Düğmeleri İçin Sağ Analog Çubuğu Kullan</translation>
     </message>
     <message>
         <source>Allows you to use the right analog stick to control the trigger buttons (L2/R2), as well as the buttons.</source>
@@ -1386,11 +1382,11 @@ Bu oturum çevrimdışı modda başlayacak.</translation>
     </message>
     <message>
         <source>Use Right Analog for Shoulder Buttons</source>
-        <translation>Sağ Analogu Omuz Düğmeleri İçin Kullan</translation>
+        <translation>Omuz Düğmeleri İçin Sağ Analog Çubuğu Kullan</translation>
     </message>
     <message>
         <source>Button/Trigger Deadzone</source>
-        <translation>Tuş/Tetik Deadzone/Ölü Bölge</translation>
+        <translation>Düğme ve Tetik Ölü Bölgesi</translation>
     </message>
     <message>
         <source>Sets the deadzone for activating buttons/triggers, i.e. the fraction of the trigger which will be ignored.</source>
@@ -1398,19 +1394,19 @@ Bu oturum çevrimdışı modda başlayacak.</translation>
     </message>
     <message>
         <source>Large Motor Vibration Bias</source>
-        <translation>Büyük Motor Titreşim Eğilimi</translation>
+        <translation>Büyük Motor Titreşim Ofseti</translation>
     </message>
     <message>
         <source>Sets the bias value for the large vibration motor. If vibration in some games is too weak or not functioning, try increasing this value. Negative values will decrease the intensity of vibration.</source>
-        <translation>Büyük titreşim motoru için eğilim ayarı yapar. Bazı oyunlarda titreşim az veya çalışmıyorsa bunu yükseltin. Eksi değerler titreşimi azaltır.</translation>
+        <translation>Büyük motorun titreşim ofsetini ayarlar. Bazı oyunlarda titreşim çok zayıfsa veya hiç çalışmıyorsa bu değeri artırmayı deneyin. Negatif değerler titreşim şiddetini azaltır.</translation>
     </message>
     <message>
         <source>Small Motor Vibration Bias</source>
-        <translation>Küçük Motor Titreşim Eğilimi</translation>
+        <translation>Küçük Motor Titreşim Ofseti</translation>
     </message>
     <message>
         <source>Sets the bias value for the small vibration motor. If vibration in some games is too weak or not functioning, try increasing this value. Negative values will decrease the intensity of vibration.</source>
-        <translation>Küçük titreşim motoru için eğilim ayarı yapar. Bazı oyunlarda titreşim az veya çalışmıyorsa bunu yükseltin. Eksi değerler titreşimi azaltır.</translation>
+        <translation>Küçük motorun titreşim ofsetini ayarlar. Bazı oyunlarda titreşim çok zayıfsa veya hiç çalışmıyorsa bu değeri artırmayı deneyin. Negatif değerler titreşim şiddetini azaltır.</translation>
     </message>
     <message>
         <source>Invert Left Stick</source>
@@ -1430,11 +1426,11 @@ Bu oturum çevrimdışı modda başlayacak.</translation>
     </message>
     <message>
         <source>Analog Deadzone</source>
-        <translation>Analog Deadzone/Ölü Bölge</translation>
+        <translation>Analog Çubuğun Ölü Bölgesi</translation>
     </message>
     <message>
         <source>Sets the analog stick deadzone, i.e. the fraction of the stick movement which will be ignored.</source>
-        <translation>Analog kolun deadzone/ölü bölgesini ayarlar. Bu hareketin işlenmesi için minimum hareketi ayarlar.</translation>
+        <translation>Analog çubuğun ölü bölgesini, yani hareketinin yok sayılacak kısmını ayarlar.</translation>
     </message>
     <message>
         <source>Analog Sensitivity</source>
@@ -1442,22 +1438,22 @@ Bu oturum çevrimdışı modda başlayacak.</translation>
     </message>
     <message>
         <source>Sets the analog stick axis scaling factor. A value between 130% and 140% is recommended when using recent controllers, e.g. DualShock 4, Xbox One Controller.</source>
-        <translation>Analog çubuğun eksen ölçeğini ayarlar. Şu iki değer arası 130% ve 140% günümüz kollarını kullanırken tavsiye edilir mesela DualShock 4 ve Xbox One Kolu.</translation>
+        <translation>Analog çubuğun eksen ölçekleme katsayısını ayarlar. DualShock 4 veya Xbox One kumandası gibi yeni kumandalar için yüzde 130 ile 140 arası önerilir.</translation>
     </message>
 </context>
 <context>
     <name>AnalogJoystick</name>
     <message>
         <source>D-Pad Up</source>
-        <translation>Yukarı Tuş</translation>
+        <translation>Yukarı Tuşu</translation>
     </message>
     <message>
         <source>D-Pad Right</source>
-        <translation>Sağ Tuş</translation>
+        <translation>Sağ Tuşu</translation>
     </message>
     <message>
         <source>D-Pad Down</source>
-        <translation>Aşağı Tuş</translation>
+        <translation>Aşağı Tuşu</translation>
     </message>
     <message>
         <source>D-Pad Left</source>
@@ -1529,11 +1525,11 @@ Bu oturum çevrimdışı modda başlayacak.</translation>
     </message>
     <message>
         <source>Analog Deadzone</source>
-        <translation>Analog Deadzone/Ölü Bölge</translation>
+        <translation>Analog Çubuğun Ölü Bölgesi</translation>
     </message>
     <message>
         <source>Sets the analog stick deadzone, i.e. the fraction of the stick movement which will be ignored.</source>
-        <translation>Analog kolun ölü bölgesini ayarlar. Bu hareketin işlenmesi için minimum hareketi ayarlar.</translation>
+        <translation>Analog çubuğun ölü bölgesini, yani hareketinin yok sayılacak kısmını ayarlar.</translation>
     </message>
     <message>
         <source>Analog Sensitivity</source>
@@ -1541,7 +1537,7 @@ Bu oturum çevrimdışı modda başlayacak.</translation>
     </message>
     <message>
         <source>Sets the analog stick axis scaling factor. A value between 130% and 140% is recommended when using recent controllers, e.g. DualShock 4, Xbox One Controller.</source>
-        <translation>Analog çubuğun eksen ölçeğini ayarlar. Şu iki değer arası 130% ve 140% günümüz kollarını kullanırken tavsiye edilir mesela DualShock 4 ve Xbox One Kolu.</translation>
+        <translation>Analog çubuğun eksen ölçekleme katsayısını ayarlar. DualShock 4 veya Xbox One kumandası gibi yeni kumandalar için yüzde 130 ile 140 arası önerilir.</translation>
     </message>
     <message>
         <source>Invert Left Stick</source>
@@ -1585,19 +1581,19 @@ Bu oturum çevrimdışı modda başlayacak.</translation>
     </message>
     <message>
         <source>L1</source>
-        <translation>Sol Üst L1</translation>
+        <translation>L1</translation>
     </message>
     <message>
         <source>L2</source>
-        <translation>Sol Üst L2</translation>
+        <translation>L2</translation>
     </message>
     <message>
         <source>R1</source>
-        <translation>Sağ Üst R1</translation>
+        <translation>R1</translation>
     </message>
     <message>
         <source>R2</source>
-        <translation>Sağ Üst R2</translation>
+        <translation>R2</translation>
     </message>
     <message>
         <source>L3</source>
@@ -1678,42 +1674,37 @@ Bu oturum çevrimdışı modda başlayacak.</translation>
     <message>
         <source>Accelerometer Turn Left (X)</source>
         <comment>controller_other_binding_entries[5]</comment>
-        <translation>İvmeölçer Sola Dönme (X)</translation>
+        <translation>Sola Döndürme (İvmeölçer, X)</translation>
     </message>
     <message>
         <source>Accelerometer Turn Right (X)</source>
         <comment>controller_other_binding_entries[6]</comment>
-        <translation>İvmeölçer Sağa Dönme (X)</translation>
+        <translation>Sağa Döndürme (İvmeölçer, X)</translation>
     </message>
     <message>
         <source>Accelerometer Tilt Backwards (Y)</source>
         <comment>controller_other_binding_entries[7]</comment>
-        <translation>İvmeölçer Geri Eğme (Y)</translation>
+        <translation>Geriye Eğme (İvmeölçer, Y)</translation>
     </message>
     <message>
         <source>Accelerometer Tilt Forwards (Y)</source>
         <comment>controller_other_binding_entries[8]</comment>
-        <translation>İvmeölçer İleri Eğme (Y)</translation>
+        <translation>İleriye Eğme (İvmeölçer, Y)</translation>
     </message>
     <message>
         <source>Accelerometer Rotate Left (Z)</source>
         <comment>controller_other_binding_entries[9]</comment>
-        <translation>İvmeölçer Sola Döndürme (Z)</translation>
+        <translation>Sola Döndürme (İvmeölçer, Z)</translation>
     </message>
     <message>
         <source>Accelerometer Rotate Right (Z)</source>
         <comment>controller_other_binding_entries[10]</comment>
-        <translation>İvmeölçer Sağa Döndürme (Z)</translation>
+        <translation>Sağa Döndürme (İvmeölçer, Z)</translation>
     </message>
     <message>
         <source>Interface</source>
         <comment>settings_tab_interface</comment>
         <translation>Arayüz</translation>
-    </message>
-    <message>
-        <source>Video</source>
-        <comment>settings_tab_video</comment>
-        <translation>Video</translation>
     </message>
     <message>
         <source>Audio</source>
@@ -1793,7 +1784,7 @@ Bu oturum çevrimdışı modda başlayacak.</translation>
     <message>
         <source>Turbo Speed</source>
         <comment>settings_turbo_speed</comment>
-        <translation>Turbo Hız</translation>
+        <translation>Turbo Hızı</translation>
     </message>
     <message>
         <source>Frame Count</source>
@@ -1839,7 +1830,7 @@ Bu oturum çevrimdışı modda başlayacak.</translation>
         <source>Synchronizes presentation of the console&apos;s frames to the host.
         Not needed on most devices, and can cause slowdown.</source>
         <comment>settings_summary_video_sync</comment>
-        <translation>Konsolun karelerinin sunumunu ana cihazla eşitler.
+        <translation>Konsol karelerinin gösterimini ana cihazın ekran yenilemesiyle eşitler.
         Çoğu cihazda gerekli değildir ve yavaşlamaya neden olabilir.</translation>
     </message>
     <message>
@@ -1850,7 +1841,7 @@ Bu oturum çevrimdışı modda başlayacak.</translation>
     <message>
         <source>Adjusts the emulation speed so the console&apos;s refresh rate matches the host.</source>
         <comment>settings_summary_general_sync_to_host_refresh_rate</comment>
-        <translation>Emülasyon hızını konsolun yenileme hızı ana cihazla eşleşecek şekilde ayarlar.</translation>
+        <translation>Emülasyon hızını, konsolun yenileme hızı ana cihazın ekran yenileme hızıyla eşleşecek şekilde ayarlar.</translation>
     </message>
     <message>
         <source>Optimal Frame Pacing</source>
@@ -1955,7 +1946,7 @@ Bu oturum çevrimdışı modda başlayacak.</translation>
     <message>
         <source>Startup Failed</source>
         <comment>emulation_activity_boot_error</comment>
-        <translation>Başlatma Başarısız</translation>
+        <translation>Başlatma Başarısız Oldu</translation>
     </message>
     <message>
         <source>Fatal Error</source>
@@ -1980,7 +1971,7 @@ Bu oturum çevrimdışı modda başlayacak.</translation>
     <message>
         <source>Maximum Queued Frames</source>
         <comment>settings_max_queued_frames</comment>
-        <translation>Kuyruktaki En Fazla Kare</translation>
+        <translation>Kuyruktaki Azami Kare Sayısı</translation>
     </message>
     <message>
         <source>Sets the maximum number of frames that can be queued for rendering or presentation before the main thread is throttled.</source>
@@ -2089,7 +2080,7 @@ Mevcut Atama: %s</translation>
     <message>
         <source>Configuration</source>
         <comment>settings_category_audio_configuration</comment>
-        <translation>Kurulum</translation>
+        <translation>Yapılandırma</translation>
     </message>
     <message>
         <source>Volume Control</source>
@@ -2140,11 +2131,6 @@ Mevcut Atama: %s</translation>
         <source>Selects the image shown next to each game in the game list.</source>
         <comment>settings_summary_game_list_icons</comment>
         <translation>Oyun listesindeki her oyunun yanında gösterilen resmi seçer.</translation>
-    </message>
-    <message>
-        <source>Video Settings</source>
-        <comment>settings_category_video_settings</comment>
-        <translation>Video Ayarları</translation>
     </message>
     <message>
         <source>Notifications</source>
@@ -2199,7 +2185,7 @@ Mevcut Atama: %s</translation>
     <message>
         <source>Safety Check Failed</source>
         <comment>emulation_menu_safety_check_title</comment>
-        <translation>Güvenlik Denetimi Başarısız</translation>
+        <translation>Güvenlik Denetimi Başarısız Oldu</translation>
     </message>
     <message>
         <source>Track Unpromoted Achievements</source>
@@ -2219,7 +2205,7 @@ Mevcut Atama: %s</translation>
     <message>
         <source>Login</source>
         <comment>settings_achievements_login</comment>
-        <translation>Giriş</translation>
+        <translation>Giriş Yap</translation>
     </message>
     <message>
         <source>Register</source>
@@ -2264,7 +2250,7 @@ Mevcut Atama: %s</translation>
     <message>
         <source>Login</source>
         <comment>achievement_settings_login_button</comment>
-        <translation>Giriş</translation>
+        <translation>Giriş Yap</translation>
     </message>
     <message>
         <source>Cancel</source>
@@ -2349,7 +2335,7 @@ Mevcut Atama: %s</translation>
     <message>
         <source>Unlocked %1$s</source>
         <comment>achievement_unlocked_format_string</comment>
-        <translation>%1$s tarihinde açıldı</translation>
+        <translation>Kazanılma zamanı: %1$s</translation>
     </message>
     <message>
         <source>%1$.1f%% of players have this achievement</source>
@@ -2374,7 +2360,7 @@ Mevcut Atama: %s</translation>
     <message>
         <source>Win Condition</source>
         <comment>achievement_type_win_condition</comment>
-        <translation>Kazanma Gereksinimi</translation>
+        <translation>Kazanma Koşulu</translation>
     </message>
     <message>
         <source>Open on RetroAchievements</source>
@@ -2394,7 +2380,7 @@ Mevcut Atama: %s</translation>
     <message>
         <source>Reset Unlock</source>
         <comment>achievement_reset_unlock</comment>
-        <translation>Kilidi Açmayı Sıfırla</translation>
+        <translation>Başarım Kazanımını Sıfırla</translation>
     </message>
     <message>
         <source>Pinned to OSD</source>
@@ -2540,7 +2526,7 @@ Mevcut Atama: %s</translation>
     <message>
         <source>Are you sure you want to clear all bindings? This cannot be reversed.</source>
         <comment>controller_settings_clear_controller_bindings_confirm</comment>
-        <translation>Tüm atamaları kaldırmak istediğinize emin misiniz? Bu işlem geri alınamaz.</translation>
+        <translation>Tüm atamaları kaldırmak istediğinizden emin misiniz? Bu işlem geri alınamaz.</translation>
     </message>
     <message>
         <source>All bindings cleared for Controller %d.</source>
@@ -2550,7 +2536,7 @@ Mevcut Atama: %s</translation>
     <message>
         <source>No suitable devices found. Automatic binding only supports gamepad devices, but you can still bind other device types manually.</source>
         <comment>controller_auto_mapping_no_devices</comment>
-        <translation>Uygun cihaz bulunamadı. Otomatik atama yalnızca oyun kolu cihazlarını destekler, ancak diğer cihaz türlerini yine de elle atayabilirsiniz.</translation>
+        <translation>Uygun cihaz bulunamadı. Otomatik atama yalnızca oyun kollarını destekler. Diğer cihaz türlerinin girdilerini elle atayabilirsiniz.</translation>
     </message>
     <message>
         <source>Select Device</source>
@@ -2610,12 +2596,12 @@ Mevcut Atama: %s</translation>
     <message>
         <source>Touchscreen Player</source>
         <comment>settings_touchscreen_controller_port</comment>
-        <translation>Dokunmatik Ekran Oyuncusu</translation>
+        <translation>Dokunmatik Kontroller İçin Oyuncu</translation>
     </message>
     <message>
         <source>Selects the player which touchscreen input will simulate.</source>
         <comment>settings_summary_touchscreen_controller_port</comment>
-        <translation>Dokunmatik girdinin hangi oyuncuyu taklit edeceğini seçer.</translation>
+        <translation>Dokunmatik ekrandan gelen girdilerin hangi oyuncuya ait olacağını seçer.</translation>
     </message>
     <message>
         <source>Load State</source>
@@ -2660,7 +2646,7 @@ Mevcut Atama: %s</translation>
     <message>
         <source>No rewind states are available.</source>
         <comment>emulation_menu_rewind_empty</comment>
-        <translation>Kullanılabilir geri sarma durumu yok.</translation>
+        <translation>Geri sarmak için kullanılabilecek durum kaydı yok.</translation>
     </message>
     <message>
         <source>Screenshot unavailable</source>
@@ -2670,7 +2656,7 @@ Mevcut Atama: %s</translation>
     <message>
         <source>Rewind state screenshot</source>
         <comment>emulation_menu_rewind_screenshot</comment>
-        <translation>Geri sarma durumu ekran görüntüsü</translation>
+        <translation>Geri sarma kaydının ekran görüntüsü</translation>
     </message>
     <message>
         <source>Edit Menu</source>
@@ -2815,7 +2801,7 @@ Mevcut Atama: %s</translation>
     <message>
         <source>Throttles the frequency at which vibration updates are sent. May help with controller disconnection/lag issues.</source>
         <comment>settings_summary_vibration_update_frequency</comment>
-        <translation>Titreşim güncellemelerinin gönderilme sıklığını sınırlar. Oyun kolu bağlantısının kesilmesi/gecikme sorunlarına yardımcı olabilir.</translation>
+        <translation>Titreşim güncellemelerinin gönderilme sıklığını sınırlar. Oyun kolunun bağlantı kesintilerini veya gecikmesini azaltmaya yardımcı olabilir.</translation>
     </message>
     <message>
         <source>Settings cleared.</source>
@@ -2870,7 +2856,7 @@ Mevcut Atama: %s</translation>
     <message>
         <source>Adjusts the ratio of touch movement to stick pressure. Lower values imply more stick pressure.</source>
         <comment>settings_touchscreen_controller_scale_summary</comment>
-        <translation>Dokunma hareketinin çubuk basıncına oranını ayarlar. Daha düşük değerler daha fazla çubuk basıncı anlamına gelir.</translation>
+        <translation>Dokunma hareketi miktarının analog çubuk hareketine oranını ayarlar. Daha düşük değerler analog çubuğun daha fazla hareket etmesini sağlar.</translation>
     </message>
     <message>
         <source>Failed to take persistable permission.</source>
@@ -2983,7 +2969,7 @@ Mevcut Atama: %s</translation>
     <message>
         <source>Are you sure you wish to delete this save state? It cannot be recovered.</source>
         <comment>confirm_delete_save_state</comment>
-        <translation>Bu durum kaydını silmek istediğinize emin misiniz? Geri getirilemez.</translation>
+        <translation>Bu durum kaydını silmek istediğinizden emin misiniz? Geri getirilemez.</translation>
     </message>
     <message>
         <source>Failed to delete save state.</source>
@@ -3079,8 +3065,8 @@ Mevcut Atama: %s</translation>
         <source>Any settings currently set for this game will be
         overwritten. Are you sure you want to continue?</source>
         <comment>game_settings_confirm_copy_settings</comment>
-        <translation>Bu oyun için ayarlanmış mevcut ayarların
-        üzerine yazılacak. Devam etmek istediğinize emin misiniz?</translation>
+        <translation>Bu oyunun mevcut ayarlarının
+        üzerine yazılacak. Devam etmek istediğinizden emin misiniz?</translation>
     </message>
     <message>
         <source>Clear Settings</source>
@@ -3091,8 +3077,8 @@ Mevcut Atama: %s</translation>
         <source>Any settings currently set for this game will be
         removed. Are you sure you want to continue?</source>
         <comment>game_settings_confirm_clear_settings</comment>
-        <translation>Bu oyun için ayarlanmış mevcut ayarlar
-        kaldırılacak. Devam etmek istediğinize emin misiniz?</translation>
+        <translation>Bu oyunun mevcut ayarları
+        kaldırılacak. Devam etmek istediğinizden emin misiniz?</translation>
     </message>
     <message>
         <source>Controller settings reset.</source>
@@ -3107,12 +3093,12 @@ Mevcut Atama: %s</translation>
     <message>
         <source>This will restore all application settings to their defaults. You will not be able to recover these changes.</source>
         <comment>settings_restore_defaults_message</comment>
-        <translation>Bu işlem tüm uygulama ayarlarını varsayılanlarına geri döndürür. Bu değişiklikleri geri alamazsınız.</translation>
+        <translation>Bu işlem tüm uygulama ayarlarını varsayılan değerlerine sıfırlar. Bu işlemi geri alamazsınız.</translation>
     </message>
     <message>
         <source>This will restore all controller settings, including the touchscreen, to their defaults. Do you want to continue?</source>
         <comment>controller_settings_restore_defaults_message</comment>
-        <translation>Bu işlem dokunmatik ekran dahil tüm oyun kolu ayarlarını varsayılanlarına geri döndürür. Devam etmek istiyor musunuz?</translation>
+        <translation>Bu işlem, dokunmatik oyun kolu dahil tüm oyun kolu ayarlarını varsayılan değerlerine sıfırlar. Devam etmek istiyor musunuz?</translation>
     </message>
     <message>
         <source>Settings reset.</source>
@@ -3197,7 +3183,7 @@ Mevcut Atama: %s</translation>
     <message>
         <source>Setup is not complete. Are you sure you want to exit?</source>
         <comment>setup_wizard_exit_message</comment>
-        <translation>Kurulum tamamlanmadı. Çıkmak istediğinize emin misiniz?</translation>
+        <translation>Kurulum tamamlanmadı. Çıkmak istediğinizden emin misiniz?</translation>
     </message>
     <message>
         <source>Setup Complete</source>
@@ -3235,7 +3221,7 @@ Mevcut Atama: %s</translation>
     <message>
         <source>Hides touch controls after the specified time. A delay of zero will not hide the controls.</source>
         <comment>settings_summary_touchscreen_auto_hide_time</comment>
-        <translation>Dokunmatik kontrolleri belirtilen süreden sonra gizler. Sıfır gecikme kontrolleri gizlemez.</translation>
+        <translation>Dokunmatik denetimleri belirtilen süreden sonra gizler. Süreyi sıfıra ayarlarsanız denetimler gizlenmez.</translation>
     </message>
     <message>
         <source>Advanced Settings</source>
@@ -3365,17 +3351,17 @@ Mevcut Atama: %s</translation>
     <message>
         <source>Stops games from timing out while waiting for vertical blank when overclocking.</source>
         <comment>settings_summary_idle_timeout_scale</comment>
-        <translation>Hız aşırtma sırasında dikey boşluğu beklerken oyunların zaman aşımına uğramasını önler.</translation>
+        <translation>Hız aşırtma sırasında oyunların dikey boşluk aralığını beklerken zaman aşımına uğramasını önler.</translation>
     </message>
     <message>
         <source>Enable Recompiler Idle Loop Fast Forward</source>
         <comment>settings_idle_fast_forward</comment>
-        <translation>Yeniden Derleyici Boş Döngü Hızlandırmasını Etkinleştir</translation>
+        <translation>Yeniden Derleyicide Bekleme Döngülerini Hızlandır</translation>
     </message>
     <message>
         <source>Skips over the busy loop that games use to wait for vertical blank.</source>
         <comment>settings_summary_idle_fast_forward</comment>
-        <translation>Oyunların dikey boşluğu beklemek için kullandığı etkin bekleme döngüsünü atlar.</translation>
+        <translation>Oyunların dikey boşluk aralığını beklemek için kullandığı etkin bekleme döngüsünü atlar.</translation>
     </message>
     <message>
         <source>Uses PGXP for all instructions, not just memory operations. Automatic uses the game database setting.</source>
@@ -3493,6 +3479,36 @@ Mevcut Atama: %s</translation>
         <translation>Midnight Amber</translation>
     </message>
     <message>
+        <source>Memory Card</source>
+        <comment>settings_theme_entries[12]</comment>
+        <translation>Hafıza Kartı</translation>
+    </message>
+    <message>
+        <source>Night Garden</source>
+        <comment>settings_theme_entries[13]</comment>
+        <translation>Gece Bahçesi</translation>
+    </message>
+    <message>
+        <source>Newsprint</source>
+        <comment>settings_theme_entries[14]</comment>
+        <translation>Gazete Kâğıdı</translation>
+    </message>
+    <message>
+        <source>High Contrast</source>
+        <comment>settings_theme_entries[15]</comment>
+        <translation>Yüksek Kontrast</translation>
+    </message>
+    <message>
+        <source>Glacier</source>
+        <comment>settings_theme_entries[16]</comment>
+        <translation>Buzul</translation>
+    </message>
+    <message>
+        <source>Synthwave</source>
+        <comment>settings_theme_entries[17]</comment>
+        <translation>Synthwave</translation>
+    </message>
+    <message>
         <source>None (Double Speed)</source>
         <comment>settings_cdrom_read_speedup_entries[0]</comment>
         <translation>Hiç (2x)</translation>
@@ -3568,9 +3584,14 @@ Mevcut Atama: %s</translation>
         <translation>Emülasyon</translation>
     </message>
     <message>
+        <source>Graphics</source>
+        <comment>settings_tab_graphics</comment>
+        <translation>Grafikler</translation>
+    </message>
+    <message>
         <source>Start BIOS</source>
         <comment>game_list_start_bios</comment>
-        <translation>BIOS Başlat</translation>
+        <translation>BIOS’u Başlat</translation>
     </message>
     <message>
         <source>Start Big Picture Mode</source>
@@ -3625,7 +3646,7 @@ Mevcut Atama: %s</translation>
     <message>
         <source>Show FPS</source>
         <comment>settings_show_fps</comment>
-        <translation>FPS Göster</translation>
+        <translation>FPS’yi Göster</translation>
     </message>
     <message>
         <source>Execution Mode</source>
@@ -3645,7 +3666,7 @@ Mevcut Atama: %s</translation>
     <message>
         <source>Selects the backend to use for rendering the console/game visuals.</source>
         <comment>settings_summary_renderer</comment>
-        <translation>Oyunun görüntülerini çizerken kullanılacak arkayüzü seçer.</translation>
+        <translation>Konsolun görüntüsünü oluşturmak için kullanılacak grafik arka ucunu seçer.</translation>
     </message>
     <message>
         <source>Automatically saves the current state when closing a game or leaving the app.</source>
@@ -3690,7 +3711,7 @@ Mevcut Atama: %s</translation>
     <message>
         <source>Improves frame pacing and presentation time, but can increase battery usage. Do not enable on slow devices.</source>
         <comment>settings_summary_optimal_frame_pacing</comment>
-        <translation>Kare zamanlamasını ve sunum süresini iyileştirir, ancak pil tüketimini artırabilir. Yavaş cihazlarda etkinleştirmeyin.</translation>
+        <translation>Kare zamanlamasını ve karelerin ekrana verilme zamanlamasını iyileştirir, ancak pil tüketimini artırabilir. Yavaş cihazlarda etkinleştirmeyin.</translation>
     </message>
     <message>
         <source>Log Level</source>
@@ -3725,7 +3746,7 @@ Mevcut Atama: %s</translation>
     <message>
         <source>The audio backend determines how frames produced by the emulator are submitted to the host.</source>
         <comment>settings_summary_backend</comment>
-        <translation>Ses arkayüzü, emülatörün ürettiği ses karelerinin ana sisteme nasıl iletileceğini belirler.</translation>
+        <translation>Ses arayüzü, emülatörün ürettiği ses karelerinin ana sisteme nasıl iletileceğini belirler.</translation>
     </message>
     <message>
         <source>Stretch Mode</source>
@@ -3735,7 +3756,7 @@ Mevcut Atama: %s</translation>
     <message>
         <source>Determines quality of audio when not running at 100% speed.</source>
         <comment>settings_summary_stretch_mode</comment>
-        <translation>100% hızda çalışmadığında ses kalitesini belirler.</translation>
+        <translation>Emülatör yüzde 100 hızda çalışmadığında sesin kalitesini belirler.</translation>
     </message>
     <message>
         <source>Output Volume</source>
@@ -3830,7 +3851,7 @@ Mevcut Atama: %s</translation>
     <message>
         <source>Shows on-screen-display messages when events occur. Errors and warnings are still displayed regardless of this setting.</source>
         <comment>settings_summary_show_osd_messages</comment>
-        <translation>Olaylar gerçekleştiğinde ekran üstü görüntü mesajlarını gösterir. Bu ayardan bağımsız olarak hatalar ve uyarılar görüntülenmeye devam eder.</translation>
+        <translation>Olaylar gerçekleştiğinde ekranda bildirim gösterir. Hatalar ve uyarılar bu ayardan bağımsız olarak gösterilmeye devam eder.</translation>
     </message>
     <message>
         <source>Shows the current emulation speed of the system in the top-right corner of the display as a percentage.</source>
@@ -3885,7 +3906,7 @@ Mevcut Atama: %s</translation>
     <message>
         <source>Enables a blur effect on the background behind on-screen messages to improve readability.</source>
         <comment>settings_summary_blur_osd_message_backgrounds</comment>
-        <translation>Okunabilirliği artırmak için ekran üstü mesajların arkasındaki arka plana bulanıklık efekti uygular.</translation>
+        <translation>Okunabilirliği artırmak için ekrandaki mesajların arka planını bulanıklaştırır.</translation>
     </message>
     <message>
         <source>Error Duration</source>
@@ -4030,7 +4051,7 @@ Mevcut Atama: %s</translation>
     <message>
         <source>More excluded path actions</source>
         <comment>game_folders_excluded_more_actions</comment>
-        <translation>Diğer hariç tutulan yol işlemleri</translation>
+        <translation>Hariç Tutulan Yolla İlgili Diğer İşlemler</translation>
     </message>
     <message>
         <source>Remove From Excluded Paths</source>
@@ -4105,7 +4126,7 @@ Mevcut Atama: %s</translation>
     <message>
         <source>Are you sure you want to delete %s? This cannot be undone.</source>
         <comment>local_game_storage_delete_confirm</comment>
-        <translation>%s dosyasını silmek istediğinize emin misiniz? Bu işlem geri alınamaz.</translation>
+        <translation>%s dosyasını silmek istediğinizden emin misiniz? Bu işlem geri alınamaz.</translation>
     </message>
     <message>
         <source>On-Screen Messages</source>
@@ -4166,6 +4187,11 @@ Mevcut Atama: %s</translation>
         <source>Advanced Rendering</source>
         <comment>settings_category_graphics_advanced_rendering</comment>
         <translation>Gelişmiş Çizim</translation>
+    </message>
+    <message>
+        <source>Graphics Settings</source>
+        <comment>settings_category_graphics_settings</comment>
+        <translation>Grafik Ayarları</translation>
     </message>
     <message>
         <source>From Game List</source>
@@ -4250,7 +4276,7 @@ Mevcut Atama: %s</translation>
     <message>
         <source>When enabled, each session will behave as if no achievements have been unlocked.</source>
         <comment>settings_summary_encore_mode</comment>
-        <translation>Etkinleştirildiğinde her oturum, hiçbir başarım açılmamış gibi davranır.</translation>
+        <translation>Etkinleştirildiğinde her oturum, daha önce hiçbir başarım kazanılmamış gibi işler.</translation>
     </message>
     <message>
         <source>Spectator Mode</source>
@@ -4260,7 +4286,7 @@ Mevcut Atama: %s</translation>
     <message>
         <source>When enabled, DuckStation will assume all achievements are locked and not send any unlock notifications to the server.</source>
         <comment>settings_summary_spectator_mode</comment>
-        <translation>Etkinleştirildiğinde DuckStation, tüm başarımları kilitli kabul eder ve sunucuya hiçbir kilit açma bildirimi göndermez.</translation>
+        <translation>Etkinleştirildiğinde DuckStation tüm başarımları kilitli kabul eder ve sunucuya başarım kazanma bildirimi göndermez.</translation>
     </message>
     <message>
         <source>Sound Effects</source>
@@ -4280,7 +4306,7 @@ Mevcut Atama: %s</translation>
     <message>
         <source>Displays popup messages on events such as achievement unlocks and leaderboard submissions.</source>
         <comment>settings_summary_notifications</comment>
-        <translation>Başarım kazanımları ve lider tahtası girdilerinde ekranda mesaj gösterir.</translation>
+        <translation>Başarım kazanma veya liderlik tablosuna sonuç gönderme gibi olaylarda açılır bildirimler gösterir.</translation>
     </message>
     <message>
         <source>Leaderboard Notifications</source>
@@ -4290,7 +4316,7 @@ Mevcut Atama: %s</translation>
     <message>
         <source>Displays popup messages when starting, submitting, or failing a leaderboard challenge.</source>
         <comment>settings_summary_leaderboard_notifications</comment>
-        <translation>Bir liderlik tablosu meydan okuması başlatıldığında, sonuç gönderildiğinde veya başarısız olduğunda açılır mesajlar gösterir.</translation>
+        <translation>Bir liderlik tablosu denemesi başladığında, sonucu gönderildiğinde veya deneme başarısız olduğunda açılır bildirimler gösterir.</translation>
     </message>
     <message>
         <source>Achievement Notification Duration</source>
@@ -4330,7 +4356,7 @@ Mevcut Atama: %s</translation>
     <message>
         <source>Determines the size of achievement notification popups. Automatic will use the same scaling as the Big Picture UI.</source>
         <comment>settings_summary_notification_scale</comment>
-        <translation>Başarım bildirimi açılır pencerelerinin boyutunu belirler. Otomatik, Big Picture arayüzüyle aynı ölçeklendirmeyi kullanır.</translation>
+        <translation>Başarım bildirimlerinin boyutunu belirler. Otomatik seçeneği, Büyük Resim arayüzüyle aynı ölçeklendirmeyi kullanır.</translation>
     </message>
     <message>
         <source>Custom Notification Scale</source>
@@ -4360,7 +4386,7 @@ Mevcut Atama: %s</translation>
     <message>
         <source>Determines the size of challenge/progress indicators. Automatic will use the same scaling as the Big Picture UI.</source>
         <comment>settings_summary_indicator_scale</comment>
-        <translation>Meydan okuma/ilerleme göstergelerinin boyutunu belirler. Otomatik, Big Picture arayüzüyle aynı ölçeklendirmeyi kullanır.</translation>
+        <translation>Meydan okuma ve ilerleme göstergelerinin boyutunu belirler. Otomatik seçeneği, Büyük Resim arayüzüyle aynı ölçeklendirmeyi kullanır.</translation>
     </message>
     <message>
         <source>Custom Indicator Scale</source>
@@ -4400,7 +4426,7 @@ Mevcut Atama: %s</translation>
     <message>
         <source>Shows a timer in the selected location when leaderboard challenges are active.</source>
         <comment>settings_summary_leaderboard_trackers</comment>
-        <translation>Liderlik tablosu meydan okumaları etkinken seçilen konumda zamanlayıcı gösterir.</translation>
+        <translation>Liderlik tablosu denemeleri sürerken seçili konumda bir zamanlayıcı gösterir.</translation>
     </message>
     <message>
         <source>Progress Indicators</source>
@@ -4420,7 +4446,7 @@ Mevcut Atama: %s</translation>
     <message>
         <source>Downloads all locked achievement badges when starting the game, reducing delays when showing unlock images.</source>
         <comment>settings_summary_prefetch_badges</comment>
-        <translation>Oyun başlatılırken tüm kilitli başarım rozetlerini indirerek kilit açma görsellerinin gösterilmesindeki gecikmeyi azaltır.</translation>
+        <translation>Oyun başlatılırken tüm kilitli başarım rozetlerini indirir. Böylece bir başarım kazanıldığında rozetin gösterilmesi daha az gecikir.</translation>
     </message>
     <message>
         <source>Test RetroAchievements Offline Mode</source>
@@ -4430,7 +4456,7 @@ Mevcut Atama: %s</translation>
     <message>
         <source>Forces all RetroAchievements server calls to fail, useful for testing offline mode.</source>
         <comment>settings_summary_test_offline_mode</comment>
-        <translation>Tüm RetroAchievements sunucu çağrılarının başarısız olmasını zorlar; çevrimdışı modu test etmek için yararlıdır.</translation>
+        <translation>Tüm RetroAchievements sunucu çağrılarının başarısız olmasını sağlar; çevrimdışı modu test etmek için yararlıdır.</translation>
     </message>
     <message>
         <source>Rich Presence Monitor</source>
@@ -4471,17 +4497,17 @@ Mevcut Atama: %s</translation>
     <message>
         <source>Reset Unpromoted Achievement</source>
         <comment>achievement_reset_unpromoted_title</comment>
-        <translation>Yükseltilmemiş Başarım Kilidini Sıfırla</translation>
+        <translation>Yükseltilmemiş Başarım Kazanımını Sıfırla</translation>
     </message>
     <message>
         <source>The unlock state for &apos;%1$s&apos; will be removed. This cannot be undone.</source>
         <comment>achievement_reset_unpromoted_message</comment>
-        <translation>&apos;%1$s&apos; için kilit açma durumu kaldırılacak. Bu işlem geri alınamaz.</translation>
+        <translation>&apos;%1$s&apos; başarımının kazanıldığına dair kayıt kaldırılacak. Bu işlem geri alınamaz.</translation>
     </message>
     <message>
         <source>Unpromoted achievement unlock reset.</source>
         <comment>achievement_unpromoted_unlock_reset</comment>
-        <translation>Yükseltilmemiş başarımın kilidi sıfırlandı.</translation>
+        <translation>Yükseltilmemiş başarımın kazanım kaydı sıfırlandı.</translation>
     </message>
     <message>
         <source>DuckStation uses RetroAchievements (retroachievements.org) as an achievement database and for tracking progress. A RetroAchievements account is not required to use DuckStation.</source>
@@ -4531,7 +4557,7 @@ Mevcut Atama: %s</translation>
     <message>
         <source>Shows the current controller state of the system in the bottom-left corner of the display.</source>
         <comment>settings_summary_show_inputs</comment>
-        <translation>Sistemin mevcut kol durumunu ekranın sol alt köşesinde gösterir.</translation>
+        <translation>Oyun kolunun mevcut giriş durumunu ekranın sol alt köşesinde gösterir.</translation>
     </message>
     <message>
         <source>Move Left</source>
@@ -4561,7 +4587,7 @@ Mevcut Atama: %s</translation>
     <message>
         <source>Editing layout in &apos;%s&apos;.</source>
         <comment>touchscreen_controller_editing_layout</comment>
-        <translation>&apos;%s&apos; içindeki düzen düzenleniyor.</translation>
+        <translation>&apos;%s&apos; için düğme yerleşimi düzenleniyor.</translation>
     </message>
     <message>
         <source>Change Multitap Mode</source>
@@ -4596,7 +4622,7 @@ Mevcut Atama: %s</translation>
     <message>
         <source>Outside Big Picture</source>
         <comment>touchscreen_controller_show_outside_big_picture</comment>
-        <translation>Büyük Ekran Dışında</translation>
+        <translation>Büyük Resim Modu Dışında</translation>
     </message>
     <message>
         <source>Always</source>
@@ -4666,12 +4692,12 @@ Mevcut Atama: %s</translation>
     <message>
         <source>Toggle Software Rendering</source>
         <comment>emulation_menu_toggle_software_rendering</comment>
-        <translation>Yazılımsal Çizmeyi Aç/Kapat</translation>
+        <translation>Yazılımsal Çizimi Aç/Kapat</translation>
     </message>
     <message>
         <source>Change Disc</source>
         <comment>emulation_menu_change_media</comment>
-        <translation>CD Değiştir</translation>
+        <translation>Diski Değiştir</translation>
     </message>
     <message>
         <source>Rewind Here</source>
@@ -4716,7 +4742,7 @@ Mevcut Atama: %s</translation>
     <message>
         <source>Saves state periodically so you can rewind any mistakes while playing.</source>
         <comment>settings_summary_rewind_enable</comment>
-        <translation>Oynarken yaptığınız hataları geri sarabilmeniz için düzenli aralıklarla durum kaydı alır.</translation>
+        <translation>Oynarken yaptığınız bir hatadan önceye dönebilmeniz için düzenli aralıklarla durum kaydı oluşturur.</translation>
     </message>
     <message>
         <source>Unlimited</source>
@@ -4982,7 +5008,7 @@ Mevcut Atama: %s</translation>
     <message>
         <source>Format Card</source>
         <comment>action_memory_card_editor_format_card</comment>
-        <translation>Kartı Formatla</translation>
+        <translation>Kartı Biçimlendir</translation>
     </message>
     <message>
         <source>Delete Card</source>
@@ -5097,12 +5123,12 @@ Mevcut Atama: %s</translation>
     <message>
         <source>Copied &apos;%1$s&apos; to &apos;%2$s&apos;.</source>
         <comment>memory_card_editor_copy_success</comment>
-        <translation>&apos;%1$s&apos;, &apos;%2$s&apos; konumuna kopyalandı.</translation>
+        <translation>&apos;%1$s&apos; kaydı &apos;%2$s&apos; kartına kopyalandı.</translation>
     </message>
     <message>
         <source>Are you sure you want to delete the save &apos;%s&apos;?</source>
         <comment>memory_card_editor_delete_confirm</comment>
-        <translation>&apos;%s&apos; kaydını silmek istediğinize emin misiniz?</translation>
+        <translation>&apos;%s&apos; kaydını silmek istediğinizden emin misiniz?</translation>
     </message>
     <message>
         <source>Deleted save &apos;%s&apos;.</source>
@@ -5122,7 +5148,7 @@ Mevcut Atama: %s</translation>
     <message>
         <source>Memory card &apos;%s&apos; will be deleted, and cannot be recovered. Are you sure you want to delete this card?</source>
         <comment>memory_card_editor_delete_card_confirm_message</comment>
-        <translation>&apos;%s&apos; hafıza kartı silinecek ve geri getirilemeyecek. Bu kartı silmek istediğinize emin misiniz?</translation>
+        <translation>&apos;%s&apos; adlı hafıza kartı silinecek ve geri getirilemeyecek. Bu kartı silmek istediğinizden emin misiniz?</translation>
     </message>
     <message>
         <source>Failed to delete &apos;%s&apos;.</source>
@@ -5137,7 +5163,7 @@ Mevcut Atama: %s</translation>
     <message>
         <source>Memory card &apos;%s&apos; will be formatted, clearing all saves. Are you sure you want to format this card?</source>
         <comment>memory_card_editor_format_card_confirm_message</comment>
-        <translation>&apos;%s&apos; hafıza kartı biçimlendirilecek ve tüm kayıtlar silinecek. Bu kartı biçimlendirmek istediğinize emin misiniz?</translation>
+        <translation>&apos;%s&apos; adlı hafıza kartı biçimlendirilecek ve tüm kayıtlar silinecek. Bu kartı biçimlendirmek istediğinizden emin misiniz?</translation>
     </message>
     <message>
         <source>Failed to format &apos;%s&apos;.</source>
@@ -5177,7 +5203,7 @@ Mevcut Atama: %s</translation>
     <message>
         <source>Are you sure you want to permanently delete the save &apos;%s&apos;? You cannot recover the save afterwards.</source>
         <comment>memory_card_editor_permanently_delete_confirm</comment>
-        <translation>&apos;%s&apos; kaydını kalıcı olarak silmek istediğinize emin misiniz? Sonrasında kaydı geri getiremezsiniz.</translation>
+        <translation>&apos;%s&apos; kaydını kalıcı olarak silmek istediğinizden emin misiniz? Bu işlemden sonra kayıt geri getirilemez.</translation>
     </message>
     <message>
         <source>Memory Card Name</source>
@@ -5222,12 +5248,17 @@ Mevcut Atama: %s</translation>
     <message>
         <source>Game Hash</source>
         <comment>game_properties_hash</comment>
-        <translation>Oyun Özeti</translation>
+        <translation>Oyun Karma Değeri</translation>
     </message>
     <message>
         <source>RA Hash</source>
         <comment>game_properties_achievements_hash</comment>
-        <translation>RA Özeti</translation>
+        <translation>RA Karma Değeri</translation>
+    </message>
+    <message>
+        <source>Copy post-processing settings</source>
+        <comment>game_settings_copy_post_processing</comment>
+        <translation>Görsel Efekt Ayarlarını Kopyala</translation>
     </message>
     <message>
         <source>Just a few setup steps are necessary before you can run games.</source>
@@ -5247,7 +5278,7 @@ Mevcut Atama: %s</translation>
     <message>
         <source>Controller Setup</source>
         <comment>setup_wizard_input_setup</comment>
-        <translation>Kol Ayarlama</translation>
+        <translation>Oyun Kolu Ayarları</translation>
     </message>
     <message>
         <source>Supported formats: %s</source>
@@ -5401,7 +5432,7 @@ Bunu daha sonra Arayüz Ayarları&apos;ndaki &quot;Büyük Resim Modunda Başlat
     <message>
         <source>This will remove all shaders from the chain. Their configuration cannot be recovered. Are you sure you want to clear all shaders?</source>
         <comment>postfx_confirm_clear_message</comment>
-        <translation>Bu işlem zincirdeki tüm gölgelendiricileri kaldırır. Yapılandırmaları geri getirilemez. Tüm gölgelendiricileri temizlemek istediğinize emin misiniz?</translation>
+        <translation>Bu işlem zincirdeki tüm gölgelendiricileri kaldırır. Yapılandırmaları geri getirilemez. Tüm gölgelendiricileri temizlemek istediğinizden emin misiniz?</translation>
     </message>
     <message>
         <source>Stage %d removed.</source>
@@ -5584,7 +5615,7 @@ Bunu daha sonra Arayüz Ayarları&apos;ndaki &quot;Büyük Resim Modunda Başlat
     <message>
         <source>Moves this shader up in the application order.</source>
         <comment>postfx_setting_summary_move_up</comment>
-        <translation>Bu gölgelendiriciyi uygulama sıralamasında yukarı taşır.</translation>
+        <translation>Bu gölgelendiriciyi, efektlerin uygulanma sıralamasında yukarı taşır.</translation>
     </message>
     <message>
         <source>Shader %1$d swapped with shader %2$d.</source>
@@ -5609,7 +5640,7 @@ Bunu daha sonra Arayüz Ayarları&apos;ndaki &quot;Büyük Resim Modunda Başlat
     <message>
         <source>Moves this shader down in the application order.</source>
         <comment>postfx_setting_summary_move_down</comment>
-        <translation>Bu gölgelendiriciyi uygulama sıralamasında aşağı taşır.</translation>
+        <translation>Bu gölgelendiriciyi, efektlerin uygulanma sıralamasında aşağı taşır.</translation>
     </message>
     <message>
         <source>Select Shader</source>
@@ -5634,7 +5665,7 @@ Additional border overlays can be added in
         <comment>postfx_additional_shaders_notice</comment>
         <translation>Ek GLSL, ReShade ve Slang gölgelendiricileri şu dizine eklenebilir:
         [storage]/Android/data/com.github.stenzek.duckstation/files/shaders.
-Ek kenar kaplamaları şu dizine eklenebilir:
+Ek çerçeve kaplamaları şu dizine eklenebilir:
         [storage]/Android/data/com.github.stenzek.duckstation/files/resources/overlays.</translation>
     </message>
     <message>
@@ -5645,12 +5676,12 @@ Ek kenar kaplamaları şu dizine eklenebilir:
     <message>
         <source>Additional border overlays can be added in %1$s.</source>
         <comment>postfx_additional_overlays_location</comment>
-        <translation>Ek kenarlık kaplamaları %1$s konumuna eklenebilir.</translation>
+        <translation>Ek çerçeve kaplamaları %1$s konumuna eklenebilir.</translation>
     </message>
     <message>
         <source>Border Overlay</source>
         <comment>postfx_border_overlay_preset</comment>
-        <translation>Kenar Çerçeve Çizimi</translation>
+        <translation>Çerçeve Kaplaması</translation>
     </message>
     <message>
         <source>Patches Unavailable</source>
@@ -5712,7 +5743,7 @@ Ek kenar kaplamaları şu dizine eklenebilir:
     <message>
         <source>Import Failed</source>
         <comment>game_properties_import_failed</comment>
-        <translation>İçe Aktarma Başarısız</translation>
+        <translation>İçe Aktarma Başarısız Oldu</translation>
     </message>
     <message numerus="yes">
         <source>%d patch codes were added.</source>
@@ -5734,11 +5765,11 @@ Any database cheats will still be loaded and present unless you uncheck the &quo
 
 Are you sure you want to continue?</source>
         <comment>game_properties_remove_patch_codes_message</comment>
-        <translation>Bu oyun için elle eklenen tüm yama kodlarını kaldırıyorsunuz. Bu işlem geri alınamaz.
+        <translation>Bu oyun için elle eklenen tüm yama kodlarını kaldırmak üzeresiniz. Bu işlem geri alınamaz.
 
-&quot;Veritabanı Hilelerini Yükle&quot; seçeneğinin işaretini kaldırmadığınız sürece veritabanı hileleri yüklenmeye ve mevcut olmaya devam eder.
+“Veritabanı Hilelerini Yükle” seçeneğinin işaretini kaldırmadıkça veritabanındaki hileler yüklenmeye ve listede görünmeye devam eder.
 
-Devam etmek istediğinize emin misiniz?</translation>
+Devam etmek istediğinizden emin misiniz?</translation>
     </message>
     <message>
         <source>Patch Codes Disabled</source>
@@ -5803,7 +5834,7 @@ Devam etmek istediğinize emin misiniz?</translation>
     <message>
         <source>Save Copy</source>
         <comment>cheat_codes_save_copy</comment>
-        <translation>Kopya Kaydet</translation>
+        <translation>Kopyasını Kaydet</translation>
     </message>
     <message>
         <source>Name</source>
@@ -5928,7 +5959,7 @@ Devam etmek istediğinize emin misiniz?</translation>
     <message>
         <source>Choice options need unique nonblank names and unsigned 32-bit values.</source>
         <comment>cheat_codes_validation_choice</comment>
-        <translation>Seçim seçenekleri benzersiz, boş olmayan adlar ve işaretsiz 32 bitlik değerler gerektirir.</translation>
+        <translation>Seçim modundaki seçeneklerin adları benzersiz ve boş olmamalı, değerleri de işaretsiz 32 bitlik sayılar olmalıdır.</translation>
     </message>
     <message>
         <source>Choice mode requires at least one option.</source>
@@ -5943,7 +5974,7 @@ Devam etmek istediğinize emin misiniz?</translation>
     <message>
         <source>Cheat file operation failed: %1$s</source>
         <comment>cheat_codes_io_failed</comment>
-        <translation>Hile dosyası işlemi başarısız: %1$s</translation>
+        <translation>Hile dosyası işlemi başarısız oldu: %1$s</translation>
     </message>
     <message>
         <source>Codes exported successfully.</source>
@@ -5993,7 +6024,7 @@ Devam etmek istediğinize emin misiniz?</translation>
     <message>
         <source>Selects the quality at which screenshots will be compressed.</source>
         <comment>settings_summary_screenshot_quality</comment>
-        <translation>Ekran görüntülerinin ne kalitede kaydedileceğini seçer.</translation>
+        <translation>Ekran görüntülerinin hangi kalitede sıkıştırılacağını seçer.</translation>
     </message>
     <message>
         <source>Screenshot File Name Format</source>
@@ -6078,22 +6109,22 @@ Devam etmek istediğinize emin misiniz?</translation>
     <message>
         <source>L1</source>
         <comment>touchscreen_controller_l1</comment>
-        <translation>Sol Üst L1</translation>
+        <translation>L1</translation>
     </message>
     <message>
         <source>L2</source>
         <comment>touchscreen_controller_l2</comment>
-        <translation>Sol Üst L2</translation>
+        <translation>L2</translation>
     </message>
     <message>
         <source>R1</source>
         <comment>touchscreen_controller_r1</comment>
-        <translation>Sağ Üst R1</translation>
+        <translation>R1</translation>
     </message>
     <message>
         <source>R2</source>
         <comment>touchscreen_controller_r2</comment>
-        <translation>Sağ Üst R2</translation>
+        <translation>R2</translation>
     </message>
     <message>
         <source>Triangle</source>
@@ -6203,12 +6234,12 @@ Devam etmek istediğinize emin misiniz?</translation>
     <message>
         <source>Merge Disc Sets</source>
         <comment>game_list_merge_media_sets</comment>
-        <translation>CD Kümelerini Birleştir</translation>
+        <translation>Disk Kümelerini Birleştir</translation>
     </message>
     <message>
         <source>Scan For New Games</source>
         <comment>game_list_scan_new</comment>
-        <translation>Yeni Oyunlar İçin Tara</translation>
+        <translation>Yeni Oyunları Tara</translation>
     </message>
     <message>
         <source>Rescan All Games</source>
@@ -6229,12 +6260,12 @@ Devam etmek istediğinize emin misiniz?</translation>
 .chd (Compressed Hunks of Data)
 .pbp (PlayStation Portable, Only Decrypted)</source>
         <comment>game_list_supported_formats</comment>
-        <translation>.cue (Cue Sayfaları)
-.iso (Tek Parçalı Görüntü)
-.ecm (Hata Kodu Modelleme Görüntüsü)
-.mds (Medya Tanımlayıcı Yan Dosyası)
-.ccd (CloneCD Görüntüsü)
-.chd (Sıkıştırılmış Parçalar Görüntüsü)
+        <translation>.cue (Cue Dosyaları)
+.iso (Tek İzli Disk Kalıbı)
+.ecm (Hata Kodu Modelleme Kalıbı)
+.mds (Medya Tanımlayıcı Ek Dosyası)
+.ccd (CloneCD Kalıbı)
+.chd (Sıkıştırılmış Veri Blokları)
 .pbp (PlayStation Portable, Yalnızca Şifresi Çözülmüş)</translation>
     </message>
     <message>
@@ -6248,7 +6279,7 @@ Multi-track games in bin format require a cuesheet (.cue) to start.</source>
 
 %s
 
-bin biçimindeki çok parçalı oyunları başlatmak için bir cue dosyası (.cue) gerekir.</translation>
+Birden çok iz içeren BIN biçimindeki oyunları başlatmak için bir cue dosyası (.cue) gerekir.</translation>
     </message>
     <message>
         <source>Add Game Directory</source>
@@ -6263,7 +6294,7 @@ bin biçimindeki çok parçalı oyunları başlatmak için bir cue dosyası (.cu
     <message>
         <source>Start Game</source>
         <comment>game_list_bottom_sheet_start</comment>
-        <translation>Oyun Başlat</translation>
+        <translation>Oyunu Başlat</translation>
     </message>
     <message>
         <source>Favorite</source>
@@ -6283,7 +6314,7 @@ bin biçimindeki çok parçalı oyunları başlatmak için bir cue dosyası (.cu
     <message>
         <source>Are you sure you want to delete the cover image for this game? It cannot be recovered.</source>
         <comment>game_list_bottom_sheet_delete_cover_message</comment>
-        <translation>Bu oyunun kapak görselini silmek istediğinize emin misiniz? Geri getirilemez.</translation>
+        <translation>Bu oyunun kapak görselini silmek istediğinizden emin misiniz? Görsel geri getirilemez.</translation>
     </message>
     <message>
         <source>Cover Already Exists</source>
@@ -6303,7 +6334,7 @@ bin biçimindeki çok parçalı oyunları başlatmak için bir cue dosyası (.cu
     <message>
         <source>Use Serial File Names</source>
         <comment>game_list_download_covers_use_serial</comment>
-        <translation>Seri Numaralı Dosya Adlarını Kullan</translation>
+        <translation>Dosya Adı Olarak Seri Numarasını Kullan</translation>
     </message>
     <message>
         <source>Stopping…</source>
@@ -6587,6 +6618,11 @@ bin biçimindeki çok parçalı oyunları başlatmak için bir cue dosyası (.cu
         <translation>Oyun CD-ROM&apos;u durdurduğunda otomatik olarak oyunun bir sonraki diskine geçer. Tüm oyunlarda çalışmaz.</translation>
     </message>
     <message>
+        <source>Renderer, resolution, display and screenshots</source>
+        <comment>settings_tab_graphics_summary</comment>
+        <translation>Çizici, çözünürlük, görüntü ve ekran görüntüleri</translation>
+    </message>
+    <message>
         <source>Frame Rate</source>
         <comment>settings_frame_rate</comment>
         <translation>Kare Hızı</translation>
@@ -6594,7 +6630,7 @@ bin biçimindeki çok parçalı oyunları başlatmak için bir cue dosyası (.cu
     <message>
         <source>Downsampling Display Scale</source>
         <comment>settings_downsample_scale</comment>
-        <translation>Downsampling Oranı</translation>
+        <translation>Küçültme Sonrası Görüntü Ölçeği</translation>
     </message>
     <message>
         <source>Selects the resolution scale that will be applied to the final image. 1x will downsample to the original console resolution.</source>
@@ -6689,7 +6725,7 @@ bin biçimindeki çok parçalı oyunları başlatmak için bir cue dosyası (.cu
     <message>
         <source>Dumps direct (16-bit) textures, which are mostly used for FMVs and post-processing. Leaving this off reduces garbage dumps, but some games require it.</source>
         <comment>settings_summary_dump_c16_textures</comment>
-        <translation>Çoğunlukla FMV videolarında ve son işlemede kullanılan doğrudan renkli (16 bit) dokuların dökümünü alır. Kapalı tutmak gereksiz dökümleri azaltır, ancak bazı oyunlar bu seçeneği gerektirir.</translation>
+        <translation>Çoğunlukla FMV’lerde ve görsel efektlerde kullanılan doğrudan renkli (16 bit) dokuların dökümünü alır. Kapalı tutmak gereksiz dökümleri azaltır, ancak bazı oyunlar bu seçeneği gerektirir.</translation>
     </message>
     <message>
         <source>Reduce Palette Range</source>
@@ -6889,7 +6925,7 @@ bin biçimindeki çok parçalı oyunları başlatmak için bir cue dosyası (.cu
     <message>
         <source>Depth Test Transparent Polygons</source>
         <comment>settings_pgxp_transparent_depth_test</comment>
-        <translation>Saydam Poligonlara Derinlik Testi Uygula</translation>
+        <translation>Yarı Saydam Poligonlara Derinlik Testi Uygula</translation>
     </message>
     <message>
         <source>Enables depth testing for semi-transparent polygons. Usually these include shadows, and tend to clip through the ground when depth testing is enabled.</source>
@@ -6924,7 +6960,7 @@ bin biçimindeki çok parçalı oyunları başlatmak için bir cue dosyası (.cu
     <message>
         <source>When enabled, memory cards and controllers will be overwritten when save states are loaded.</source>
         <comment>settings_summary_load_devices_from_save_states</comment>
-        <translation>Etkinleştirildiğinde, durum kaydı yüklenirken bellek kartlarının ve kontrol cihazlarının üzerine yazılır.</translation>
+        <translation>Etkinleştirildiğinde, durum kaydı yüklenirken hafıza kartlarının ve oyun kollarının üzerine yazılır.</translation>
     </message>
     <message>
         <source>Disable Speedup on MDEC</source>
@@ -6999,7 +7035,7 @@ bin biçimindeki çok parçalı oyunları başlatmak için bir cue dosyası (.cu
     <message>
         <source>Skip presenting frames when the image has not changed. Can help performance on very slow devices.</source>
         <comment>settings_summary_skip_duplicate_frames</comment>
-        <translation>Görüntü değişmediğinde karelerin sunumunu atlar. Çok yavaş cihazlarda performansa yardımcı olabilir.</translation>
+        <translation>Görüntü değişmediğinde karenin ekrana gönderilmesini atlar. Çok yavaş cihazlarda performansı artırabilir.</translation>
     </message>
     <message>
         <source>When enabled, the clock speed set below will be used. Overclocking may break games.</source>
@@ -7091,7 +7127,7 @@ ${serial}: Serial of the game.</source>
         <translation>${title}: Oyunun adı.
 ${savetitle}: Bölge son eki dahil oyunun kayıt adı.
 ${localizedtitle}: Oyunun kendi dilindeki yerelleştirilmiş adı.
-${filetitle}: Oyunun dosya adının ad kısmı.
+${filetitle}: Oyunun dosya adının uzantısız kısmı.
 ${serial}: Oyunun seri numarası.</translation>
     </message>
     <message>
@@ -7137,12 +7173,12 @@ ${serial}: Oyunun seri numarası.</translation>
     <message>
         <source>Fast Forward Memory Card Access</source>
         <comment>settings_fast_forward_access</comment>
-        <translation>Hafıza Kartı Yazma/Okuma Hızlandırması</translation>
+        <translation>Hafıza Kartına Erişirken İleri Sar</translation>
     </message>
     <message>
         <source>Fast forwards through memory card access, both loading and saving. Can reduce waiting times in games that frequently access memory cards.</source>
         <comment>settings_summary_fast_forward_access</comment>
-        <translation>Hafıza kartlarında okuma yazma işlemini ileri sarar. Sık sık hafıza kartına erişen oyunlardaki beklemeleri azaltabilir.</translation>
+        <translation>Hafıza kartından okuma ve karta yazma sırasında emülasyonu ileri sarar. Hafıza kartına sık erişen oyunlarda bekleme süresini kısaltabilir.</translation>
     </message>
     <message>
         <source>Overclocking Percentage</source>
@@ -7162,22 +7198,22 @@ ${serial}: Oyunun seri numarası.</translation>
     <message>
         <source>Preload Images to RAM</source>
         <comment>settings_load_image_to_ram</comment>
-        <translation>Disk Görüntülerini RAM&apos;e Önceden Yükle</translation>
+        <translation>Disk Kalıplarını RAM’e Önceden Yükle</translation>
     </message>
     <message>
         <source>Loads the game image into RAM. Useful for network paths that may become unreliable during gameplay.</source>
         <comment>settings_summary_load_image_to_ram</comment>
-        <translation>Oyun imajını RAM&apos;e yükler. Oyun sırasında güvenilirliğini yitirebilecek ağ yolları için kullanışlıdır.</translation>
+        <translation>Oyun diskinin kalıbını RAM’e yükler. Oyun sırasında erişim sorunları yaşanabilecek ağ yolları için kullanışlıdır.</translation>
     </message>
     <message>
         <source>Apply Image Patches</source>
         <comment>settings_load_image_patches</comment>
-        <translation>CD Yamalarını Uygula</translation>
+        <translation>Disk Kalıbı Yamalarını Uygula</translation>
     </message>
     <message>
         <source>Automatically applies patches to disc images when they are present, currently only PPF is supported.</source>
         <comment>settings_summary_load_image_patches</comment>
-        <translation>Bulunduğunda, yamaları otomatik olarak CD dosyalarına uygular. Şimdilik sadece PPF desteği var.</translation>
+        <translation>Mevcut yamaları disk kalıplarına otomatik olarak uygular. Şu anda yalnızca PPF desteklenir.</translation>
     </message>
     <message>
         <source>Read Speedup</source>
@@ -7187,7 +7223,7 @@ ${serial}: Oyunun seri numarası.</translation>
     <message>
         <source>Speeds up CD-ROM reads by the specified factor. May improve loading speeds in some games, and break others.</source>
         <comment>settings_summary_read_speedup</comment>
-        <translation>CD okuma hızlarını seçilen ayarda hızlandırır. Bazı oyunlarda yükleme sahnelerini kısaltabilir bazılarını bozabilir.</translation>
+        <translation>CD-ROM okuma işlemlerini belirtilen katsayıyla hızlandırır. Bazı oyunlarda yükleme sürelerini kısaltabilir, bazılarının ise çalışmasını bozabilir.</translation>
     </message>
     <message>
         <source>Seek Speedup</source>
@@ -7212,7 +7248,7 @@ ${serial}: Oyunun seri numarası.</translation>
     <message>
         <source>Are you sure you want to remove the BIOS named &apos;%s&apos;? This action is permanent.</source>
         <comment>bios_delete_confirm</comment>
-        <translation>&apos;%s&apos; adlı BIOS&apos;u kaldırmak istediğinize emin misiniz? Bu işlem kalıcıdır.</translation>
+        <translation>&apos;%s&apos; adlı BIOS’u kaldırmak istediğinizden emin misiniz? Bu işlem kalıcıdır.</translation>
     </message>
     <message>
         <source>Import BIOS</source>
@@ -7274,11 +7310,6 @@ ${serial}: Oyunun seri numarası.</translation>
         <translation>Hız, gecikme, geri sarma ve durum kayıtları</translation>
     </message>
     <message>
-        <source>Renderer, resolution, display and screenshots</source>
-        <comment>settings_tab_video_summary</comment>
-        <translation>İşleyici, çözünürlük, görüntü ve ekran görüntüleri</translation>
-    </message>
-    <message>
         <source>Volume and sound output configuration</source>
         <comment>settings_tab_audio_summary</comment>
         <translation>Ses düzeyi ve ses çıkışı yapılandırması</translation>
@@ -7286,7 +7317,7 @@ ${serial}: Oyunun seri numarası.</translation>
     <message>
         <source>Shader chains and border overlays</source>
         <comment>settings_tab_post_processing_summary</comment>
-        <translation>Gölgelendirici zincirleri ve kenarlık katmanları</translation>
+        <translation>Gölgelendirici zincirleri ve çerçeve kaplamaları</translation>
     </message>
     <message>
         <source>RetroAchievements account and notifications</source>
@@ -7296,7 +7327,7 @@ ${serial}: Oyunun seri numarası.</translation>
     <message>
         <source>Memory card types and locations</source>
         <comment>settings_tab_memory_cards_summary</comment>
-        <translation>Bellek kartı türleri ve konumları</translation>
+        <translation>Hafıza kartı türleri ve konumları</translation>
     </message>
     <message>
         <source>BIOS image selection and installation</source>
@@ -7346,7 +7377,7 @@ ${serial}: Oyunun seri numarası.</translation>
     <message>
         <source>Folders which are scanned for games</source>
         <comment>game_folders_tab_folders_summary</comment>
-        <translation>Oyunların taranacağı klasörler</translation>
+        <translation>Oyun bulmak için taranan klasörler</translation>
     </message>
     <message>
         <source>Paths left out of the game list</source>
@@ -7434,7 +7465,7 @@ Would you like to import one now?</source>
     <message>
         <source>Mute CD Audio</source>
         <comment>settings_mute_cd_audio</comment>
-        <translation>CD Müziğini Kapat</translation>
+        <translation>CD Sesini Sustur</translation>
     </message>
     <message>
         <source>Forcibly mutes both CD-DA and XA audio from the CD-ROM. Can be used to disable background music in some games.</source>
@@ -7459,7 +7490,7 @@ Would you like to import one now?</source>
     <message>
         <source>Determines which algorithm is used to convert interlaced frames to progressive for display on your system.</source>
         <comment>settings_summary_deinterlacing_mode</comment>
-        <translation>Sisteminizde görüntülemek için geçmeli karelerin aşamalı karelere dönüştürülmesinde kullanılacak algoritmayı belirler.</translation>
+        <translation>Geçmeli kareleri ekranınızda görüntülemek üzere ilerlemeli taramalı karelere dönüştürecek algoritmayı belirler.</translation>
     </message>
     <message>
         <source>Utilizes the chosen frame rate regardless of the game&apos;s setting.</source>
@@ -7494,7 +7525,7 @@ Would you like to import one now?</source>
     <message>
         <source>Controls how dithering is applied in the emulated GPU. True Color disables dithering and produces the nicest looking gradients.</source>
         <comment>settings_summary_dithering_mode</comment>
-        <translation>Dither işleminin emülasyonu yapılan konsolda nasıl işleneceğini ayarlar. Kaliteli Renk Çizimi ditheringi kapar ve en iyi renk geçişlerini çizer.</translation>
+        <translation>Emüle edilen GPU’da renk titreşiminin nasıl uygulandığını belirler. Kaliteli Renk seçeneği renk titreşimini kapatarak daha düzgün renk geçişleri sağlar.</translation>
     </message>
     <message>
         <source>Texture Filtering</source>
@@ -7504,7 +7535,7 @@ Would you like to import one now?</source>
     <message>
         <source>Smooths out the blockiness of magnified textures on 3D objects.</source>
         <comment>settings_summary_texture_filter</comment>
-        <translation>Modellerdeki kare kare olan dokuları doku süzme kullanarak yumuşatır.</translation>
+        <translation>3B nesnelerdeki büyütülmüş dokuların bloklu görünümünü yumuşatır.</translation>
     </message>
     <message>
         <source>Sprite Texture Filtering</source>
@@ -7519,7 +7550,7 @@ Would you like to import one now?</source>
     <message>
         <source>Widescreen Rendering</source>
         <comment>settings_widescreen_hack</comment>
-        <translation>Geniş Ekran Çizim</translation>
+        <translation>Geniş Ekran Çizimi</translation>
     </message>
     <message>
         <source>Increases the field of view from 4:3 to the chosen display aspect ratio in 3D games.</source>
@@ -7529,7 +7560,7 @@ Would you like to import one now?</source>
     <message>
         <source>Force 4:3 For FMVs</source>
         <comment>settings_force_4_3_for_24_bit</comment>
-        <translation>FMV Video Ara Sahneleri İçin 4:3 En Boy Oranını Zorla</translation>
+        <translation>FMV’lerde 4:3 En Boy Oranını Zorla</translation>
     </message>
     <message>
         <source>Switches back to 4:3 display aspect ratio when displaying 24-bit content, usually FMVs.</source>
@@ -7539,7 +7570,7 @@ Would you like to import one now?</source>
     <message>
         <source>FMV Chroma Smoothing</source>
         <comment>settings_chroma_smoothing_24_bit</comment>
-        <translation>FMV Video Ara Sahne Renk Yumuşatma</translation>
+        <translation>FMV Renk Bileşenlerini Yumuşatma</translation>
     </message>
     <message>
         <source>Smooths out blockyness between colour transitions in 24-bit content, usually FMVs.</source>
@@ -7569,12 +7600,12 @@ Would you like to import one now?</source>
     <message>
         <source>Downsampling</source>
         <comment>settings_downsample_mode</comment>
-        <translation>Downsampling</translation>
+        <translation>Çözünürlük Küçültme</translation>
     </message>
     <message>
         <source>Downsamples the rendered image prior to displaying it. Can improve overall image quality in mixed 2D/3D games.</source>
         <comment>settings_summary_downsample_mode</comment>
-        <translation>Çizilmiş bir kareyi ekrana göndermeden önce downsampling yapar. 2D ve 3D karışık kullanan oyunlarda görüntü kalitesini iyileştirebilir.</translation>
+        <translation>Çizilen görüntüyü ekrana vermeden önce daha düşük çözünürlüğe indirger. 2B ve 3B öğeleri birleştiren oyunlarda genel görüntü kalitesini artırabilir.</translation>
     </message>
     <message>
         <source>Show Resolution</source>
@@ -7589,7 +7620,7 @@ Would you like to import one now?</source>
     <message>
         <source>Use Software Renderer For Readbacks</source>
         <comment>settings_use_software_renderer_for_readbacks</comment>
-        <translation>Readbackler İçin Yazılımsal Çiziciyi Kullan</translation>
+        <translation>Geri Okumalar İçin Yazılımsal Çiziciyi Kullan</translation>
     </message>
     <message>
         <source>Runs the software renderer in parallel for VRAM readbacks, which may improve performance with the hardware renderer.</source>
@@ -7629,7 +7660,7 @@ Would you like to import one now?</source>
     <message>
         <source>Enables loading of replacement textures. Not compatible with all games.</source>
         <comment>settings_summary_enable_texture_replacements</comment>
-        <translation>Texture/Kaplama paketlerinin yüklenmesine izin verir. Tüm oyunlarla uyumlu olmayabilir.</translation>
+        <translation>Değiştirme dokularının yüklenmesini sağlar. Tüm oyunlarla uyumlu değildir.</translation>
     </message>
     <message>
         <source>Enable VRAM Write Replacement</source>
@@ -7687,7 +7718,7 @@ Would you like to import one now?</source>
     <message>
         <source>Reduces hitches in emulation by reading/decompressing CD data asynchronously on a worker thread.</source>
         <comment>settings_summary_readahead_sectors</comment>
-        <translation>CD verilerini bir iş parçacığında eşzamansız okuyarak/sıkıştırmasını açarak emülasyondaki takılmaları azaltır.</translation>
+        <translation>CD verilerini arka plandaki bir iş parçacığında eşzamansız okuyup açarak emülasyondaki takılmaları azaltır.</translation>
     </message>
     <message>
         <source>Enable Region Check</source>
@@ -7777,7 +7808,7 @@ Would you like to import one now?</source>
     <message>
         <source>Preserve Projection Precision</source>
         <comment>settings_pgxp_preserve_proj_fp</comment>
-        <translation>Yansıtma Hassasiyetini Koru</translation>
+        <translation>Projeksiyon Hassasiyetini Koru</translation>
     </message>
     <message>
         <source>Perspective Correct Textures</source>
@@ -7792,7 +7823,7 @@ Would you like to import one now?</source>
     <message>
         <source>Round Upscaled Texture Coordinates</source>
         <comment>settings_force_round_texture_coordinates</comment>
-        <translation>Büyütülmüş Kaplama Koordinatlarını Yuvarla</translation>
+        <translation>Büyütülmüş Doku Koordinatlarını Yuvarla</translation>
     </message>
     <message>
         <source>Scaled Interlacing</source>
@@ -7822,7 +7853,7 @@ Would you like to import one now?</source>
     <message>
         <source>Logs BIOS calls to printf(). Not all games contain debugging messages.</source>
         <comment>settings_summary_tty_logging</comment>
-        <translation>BIOS&apos;un printf() çağrılarını günlüğe kaydeder. Her oyunda hata ayıklama mesajı bulunmaz.</translation>
+        <translation>BIOS çağrılarını printf() ile günlüğe kaydeder. Her oyunda hata ayıklama mesajı bulunmaz.</translation>
     </message>
     <message>
         <source>Performance enhancement - jumps directly between blocks instead of returning to the dispatcher.</source>
@@ -7877,7 +7908,7 @@ Would you like to import one now?</source>
     <message>
         <source>Adds additional precision to PGXP data post-projection. May improve visuals in some games.</source>
         <comment>settings_summary_pgxp_preserve_proj_fp</comment>
-        <translation>Yansıtma sonrasında PGXP verilerine ek hassasiyet kazandırır. Bazı oyunlarda görüntüyü iyileştirebilir.</translation>
+        <translation>Projeksiyondan sonra PGXP verilerinin hassasiyetini artırır. Bazı oyunlarda görüntüyü iyileştirebilir.</translation>
     </message>
     <message>
         <source>Uses perspective-correct interpolation for texture coordinates, straightening out warped textures.</source>
@@ -8002,7 +8033,7 @@ Would you like to import one now?</source>
     <message>
         <source>Use Separate Disc Settings</source>
         <comment>game_settings_use_separate_disc_settings</comment>
-        <translation>Ayrı CD Ayarlarını Kullan</translation>
+        <translation>Her Disk İçin Ayrı Ayarlar Kullan</translation>
     </message>
     <message>
         <source>Uses separate game settings for each disc in a set. Can only be changed on the first disc.</source>
@@ -8012,7 +8043,7 @@ Would you like to import one now?</source>
     <message>
         <source>Select Disc</source>
         <comment>game_select_disc</comment>
-        <translation>CD Seç</translation>
+        <translation>Disk Seç</translation>
     </message>
     <message>
         <source>Maximum Read Speedup Cycles</source>
@@ -8022,12 +8053,12 @@ Would you like to import one now?</source>
     <message>
         <source>Maximum Seek Speedup Cycles</source>
         <comment>settings_max_seek_speedup_cycles</comment>
-        <translation>Maksimum Arama Hızlandırması Döngüleri</translation>
+        <translation>Maksimum Konumlandırma Hızlandırması Döngüleri</translation>
     </message>
     <message>
         <source>Sets the minimum delay for the &apos;Maximum&apos; seek speedup level.</source>
         <comment>settings_summary_max_seek_speedup_cycles</comment>
-        <translation>&apos;Maksimum&apos; arama hızlandırması düzeyi için en düşük gecikmeyi ayarlar.</translation>
+        <translation>&apos;Maksimum&apos; konumlandırma hızlandırması düzeyi için en düşük gecikmeyi ayarlar.</translation>
     </message>
     <message>
         <source>Skip Duplicate Frames</source>
@@ -8202,7 +8233,7 @@ Would you like to import one now?</source>
     <message>
         <source>Hash: %1$s</source>
         <comment>disc_verify_track_hash</comment>
-        <translation>Özet: %1$s</translation>
+        <translation>Karma Değeri: %1$s</translation>
     </message>
     <message>
         <source>Search on redump.info</source>
@@ -8297,7 +8328,7 @@ Would you like to import one now?</source>
     <message>
         <source>Time to sleep before presenting each frame, in milliseconds.</source>
         <comment>settings_summary_pre_frame_sleep_buffer</comment>
-        <translation>Her kareyi sunmadan önce beklenecek süre, milisaniye cinsinden.</translation>
+        <translation>Her kareyi sunmadan önce beklenecek süreyi milisaniye cinsinden ayarlar.</translation>
     </message>
     <message>
         <source>Disable Mailbox Presentation</source>
@@ -8312,7 +8343,7 @@ Would you like to import one now?</source>
     <message>
         <source>Time Stretching</source>
         <comment>settings_category_time_stretching</comment>
-        <translation>Zamana Gerdirme</translation>
+        <translation>Ses Süresini Esnetme</translation>
     </message>
     <message>
         <source>None</source>
@@ -8372,7 +8403,7 @@ Would you like to import one now?</source>
     <message>
         <source>Start</source>
         <comment>touchscreen_controller_start</comment>
-        <translation>Başlat</translation>
+        <translation>Start</translation>
     </message>
     <message>
         <source>Macro 1</source>
@@ -8412,7 +8443,7 @@ Would you like to import one now?</source>
     <message>
         <source>Start File</source>
         <comment>game_list_start_file</comment>
-        <translation>Dosya Başlat</translation>
+        <translation>Dosyadan Başlat</translation>
     </message>
     <message>
         <source>Save State Manager</source>
@@ -8483,7 +8514,7 @@ Would you like to import one now?</source>
         <source>Do you want to load the automatic save created %s?
 </source>
         <comment>game_resume_summary</comment>
-        <translation>%s oluşturulan otomatik kaydı yüklemek istiyor musunuz?
+        <translation>Otomatik kaydı yüklemek istiyor musunuz? Kayıt zamanı: %s
 </translation>
     </message>
     <message>
@@ -8619,7 +8650,7 @@ Would you like to import one now?</source>
     <message>
         <source>Copy Files is the safer, recommended choice because it preserves the old contents. Move Files copies first and removes copied originals only after the new setting is saved.</source>
         <comment>settings_folder_transfer_summary</comment>
-        <translation>Dosyaları Kopyala, eski içeriği koruduğu için daha güvenli ve önerilen seçenektir. Dosyaları Taşı önce kopyalar ve kopyalanan orijinalleri yalnızca yeni ayar kaydedildikten sonra kaldırır.</translation>
+        <translation>Dosyaları Kopyala daha güvenli ve önerilen seçenektir, çünkü eski içeriği korur. Dosyaları Taşı önce dosyaları kopyalar, kopyalanan dosyaların asıllarını ise ancak yeni ayar kaydedildikten sonra siler.</translation>
     </message>
     <message>
         <source>Copy Files (Recommended)</source>
@@ -8661,7 +8692,7 @@ Would you like to import one now?</source>
     <message>
         <source>Could not retain read and write access to that folder.</source>
         <comment>settings_folder_permission_error</comment>
-        <translation>Bu klasöre okuma ve yazma erişimi korunamadı.</translation>
+        <translation>Bu klasör için okuma ve yazma erişimi korunamadı.</translation>
     </message>
     <message>
         <source>This document provider does not expose a path-based folder and cannot be used here.</source>
@@ -8693,7 +8724,7 @@ Would you like to import one now?</source>
     <name>AudioSettingsWidget</name>
     <message>
         <source>Configuration</source>
-        <translation>Kurulum</translation>
+        <translation>Yapılandırma</translation>
     </message>
     <message>
         <source>Backend:</source>
@@ -8725,7 +8756,7 @@ Would you like to import one now?</source>
     </message>
     <message>
         <source>Minimal</source>
-        <translation>Minimal</translation>
+        <translation>En Düşük</translation>
     </message>
     <message>
         <source>Output Latency:</source>
@@ -8757,7 +8788,7 @@ Would you like to import one now?</source>
     </message>
     <message>
         <source>Reset Volume</source>
-        <translation>Ses Şiddeti Reset</translation>
+        <translation>Ses Şiddetini Sıfırla</translation>
     </message>
     <message>
         <source>Fast Forward Volume:</source>
@@ -8765,11 +8796,11 @@ Would you like to import one now?</source>
     </message>
     <message>
         <source>Reset Fast Forward Volume</source>
-        <translation>İleri Sarma Ses Şiddeti Reset</translation>
+        <translation>İleri Sarma Ses Şiddetini Sıfırla</translation>
     </message>
     <message>
         <source>Mute CD Audio</source>
-        <translation>CD Müziğini Kapat</translation>
+        <translation>CD Sesini Sustur</translation>
     </message>
     <message>
         <source>Reset Output Latency</source>
@@ -8817,7 +8848,7 @@ Would you like to import one now?</source>
     </message>
     <message>
         <source>The audio backend determines how frames produced by the emulator are submitted to the host. Cubeb provides the lowest latency, if you encounter issues, try the SDL backend. The null backend disables all host audio output.</source>
-        <translation>Ses arayüzü, emülatörün ürettiği karelerin sisteme nasıl aktarılacağını belirler. Cubeb en düşük gecikmeyi sağlar. Sorun yaşarsanız SDL arayüzünü deneyin. Null arayüzü, sistemdeki tüm ses çıkışını devre dışı bırakır.</translation>
+        <translation>Ses arayüzü, emülatörün ürettiği ses karelerinin ana sisteme nasıl iletileceğini belirler. Cubeb en düşük gecikmeyi sağlar. Sorun yaşarsanız SDL arayüzünü deneyin. Null arayüzü, emülatörden ana sisteme ses çıkışını tamamen devre dışı bırakır.</translation>
     </message>
     <message>
         <source>The buffer size determines the size of the chunks of audio which will be pulled by the host. Smaller values reduce the output latency, but may cause hitches if the emulation speed is inconsistent. Note that the Cubeb backend uses smaller chunks regardless of this value, so using a low value here may not significantly change latency.</source>
@@ -8829,7 +8860,7 @@ Would you like to import one now?</source>
     </message>
     <message>
         <source>Unchecked</source>
-        <translation>Seçilmemiş</translation>
+        <translation>İşaretsiz</translation>
     </message>
     <message>
         <source>%</source>
@@ -8877,11 +8908,11 @@ Would you like to import one now?</source>
     </message>
     <message>
         <source>Forcibly mutes both CD-DA and XA audio from the CD-ROM. Can be used to disable background music in some games.</source>
-        <translation>Hem müzik CD&apos;si formatındaki sesleri hem Playstation XA formatindeki sesleri zorla kapatır. Bazı oyunlardaki müzikleri kapatmak için işe yarayabilir.</translation>
+        <translation>CD-ROM’dan gelen hem CD-DA hem de XA sesini zorla susturur. Bazı oyunlarda arka plan müziğini devre dışı bırakmak için kullanılabilir.</translation>
     </message>
     <message>
         <source>N/A</source>
-        <translation>N/A</translation>
+        <translation>Uygulanamaz</translation>
     </message>
     <message>
         <source>Stretch Mode</source>
@@ -8889,11 +8920,11 @@ Would you like to import one now?</source>
     </message>
     <message>
         <source>Time Stretching</source>
-        <translation>Zamana Gerdirme</translation>
+        <translation>Ses Süresini Esnetme</translation>
     </message>
     <message>
         <source>When running outside of 100% speed, adjusts the tempo on audio instead of dropping frames. Produces much nicer fast forward/slowdown audio at a small cost to performance.</source>
-        <translation>100% dışındaki hızlarda çalışırken kareleri atmak yerine sesin temposunu ayarlar. Performansa küçük bir maliyet karşılığında ileri sarma/yavaşlatma sırasında çok daha hoş ses üretir.</translation>
+        <translation>Emülatör yüzde 100 dışında bir hızda çalışırken ses karelerini atlamak yerine sesin temposunu ayarlar. Performanstan biraz ödün vererek ileri sarma ve yavaşlatma sırasında çok daha iyi ses sağlar.</translation>
     </message>
     <message>
         <source>Resets volume back to the global/inherited setting.</source>
@@ -8933,7 +8964,7 @@ Would you like to import one now?</source>
     </message>
     <message>
         <source>Checked</source>
-        <translation>Seçili</translation>
+        <translation>İşaretli</translation>
     </message>
     <message>
         <source>Enables the quick seeking algorithm in the time-stretch routine. Reduces CPU usage at a minor cost to audio quality.</source>
@@ -9075,7 +9106,7 @@ DuckStation&apos;ı en son sürümü yeniden indirerek elle güncelleyebilirsini
     </message>
     <message>
         <source>&lt;h1&gt;Inconsistent Application State&lt;/h1&gt;&lt;h3&gt;The update zip is missing the current executable:&lt;/h3&gt;&lt;div align=&quot;center&quot;&gt;&lt;pre&gt;%1&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;&lt;strong&gt;This is usually a result of manually renaming the file.&lt;/strong&gt; Continuing to install this update may result in a broken installation if the renamed executable is used. The DuckStation executable should be named:&lt;/p&gt;&lt;div align=&quot;center&quot;&gt;&lt;pre&gt;%2&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Do you want to continue anyway?&lt;/p&gt;</source>
-        <translation>&lt;h1&gt;Tutarsız Uygulama Durumu&lt;/h1&gt;&lt;h3&gt;Güncelleme zip dosyasında mevcut çalıştırılabilir dosya eksik:&lt;/h3&gt;&lt;div align=&quot;center&quot;&gt;&lt;pre&gt;%1&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;&lt;strong&gt;Bu genellikle dosyanın elle yeniden adlandırılmasından kaynaklanır.&lt;/strong&gt; Yeniden adlandırılmış çalıştırılabilir dosya kullanılırsa bu güncellemenin yüklenmeye devam edilmesi kurulumun bozulmasına neden olabilir. DuckStation çalıştırılabilir dosyasının adı şu olmalıdır:&lt;/p&gt;&lt;div align=&quot;center&quot;&gt;&lt;pre&gt;%2&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Yine de devam etmek istiyor musunuz?&lt;/p&gt;</translation>
+        <translation>&lt;h1&gt;Tutarsız Uygulama Durumu&lt;/h1&gt;&lt;h3&gt;Güncelleme ZIP dosyasında mevcut yürütülebilir dosya eksik:&lt;/h3&gt;&lt;div align=&quot;center&quot;&gt;&lt;pre&gt;%1&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;&lt;strong&gt;Bu durum genellikle dosyanın elle yeniden adlandırılmasından kaynaklanır.&lt;/strong&gt; Güncellemeyi yüklemeye devam eder ve yeniden adlandırılan dosyayı kullanırsanız kurulum bozulabilir. DuckStation yürütülebilir dosyasının adı şu olmalıdır:&lt;/p&gt;&lt;div align=&quot;center&quot;&gt;&lt;pre&gt;%2&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Yine de devam etmek istiyor musunuz?&lt;/p&gt;</translation>
     </message>
     <message>
         <source>Loading...</source>
@@ -9111,7 +9142,7 @@ DuckStation&apos;ı en son sürümü yeniden indirerek elle güncelleyebilirsini
     <name>BIOSSettingsWidget</name>
     <message>
         <source>BIOS Selection</source>
-        <translation>Bios Seçimi</translation>
+        <translation>BIOS Seçimi</translation>
     </message>
     <message>
         <source>PAL (Europe, Australia):</source>
@@ -9131,7 +9162,7 @@ DuckStation&apos;ı en son sürümü yeniden indirerek elle güncelleyebilirsini
     </message>
     <message>
         <source>BIOS Directory</source>
-        <translation>BIOS  Dizini</translation>
+        <translation>BIOS Dizini</translation>
     </message>
     <message>
         <source>DuckStation will search for BIOS images in this directory.</source>
@@ -9167,7 +9198,7 @@ DuckStation&apos;ı en son sürümü yeniden indirerek elle güncelleyebilirsini
     </message>
     <message>
         <source>Allow Image Writes</source>
-        <translation>İmaj Dosyalarına Yazmaya İzin Ver</translation>
+        <translation>Kartuş Kalıbına Yazmaya İzin Ver</translation>
     </message>
     <message>
         <source>Options</source>
@@ -9183,7 +9214,7 @@ DuckStation&apos;ı en son sürümü yeniden indirerek elle güncelleyebilirsini
     </message>
     <message>
         <source>Logs BIOS calls to printf(). Not all games contain debugging messages.</source>
-        <translation>BIOS çağrılarını printf()&apos;e kaydet. Her oyunda hata ayıklama mesajları yoktur.</translation>
+        <translation>BIOS çağrılarını printf() ile günlüğe kaydeder. Her oyunda hata ayıklama mesajı bulunmaz.</translation>
     </message>
     <message>
         <source>Select BIOS Directory</source>
@@ -9191,11 +9222,11 @@ DuckStation&apos;ı en son sürümü yeniden indirerek elle güncelleyebilirsini
     </message>
     <message>
         <source>Refreshes the list of BIOS images that can be selected.</source>
-        <translation>Seçilebilecek BIOS görüntülerinin listesini yeniler.</translation>
+        <translation>Seçilebilecek BIOS dosyalarının listesini yeniler.</translation>
     </message>
     <message>
         <source>Installs a new BIOS image into the emulator&apos;s BIOS directory.</source>
-        <translation>Emülatörün BIOS dizinine yeni bir BIOS görüntüsü yükler.</translation>
+        <translation>Emülatörün BIOS dizinine yeni bir BIOS dosyası yükler.</translation>
     </message>
     <message>
         <source>Device Type</source>
@@ -9223,7 +9254,7 @@ DuckStation&apos;ı en son sürümü yeniden indirerek elle güncelleyebilirsini
     </message>
     <message>
         <source>Checked</source>
-        <translation>Seçili</translation>
+        <translation>İşaretli</translation>
     </message>
     <message>
         <source>Simulates the position of the switch on the cartridge. Most cartridges require the switch to be on for it to activate on startup.</source>
@@ -9239,7 +9270,7 @@ DuckStation&apos;ı en son sürümü yeniden indirerek elle güncelleyebilirsini
     </message>
     <message>
         <source>Select BIOS Image</source>
-        <translation>BIOS Görüntüsü Seç</translation>
+        <translation>BIOS Dosyasını Seç</translation>
     </message>
     <message>
         <source>BIOS Install Error</source>
@@ -9279,7 +9310,7 @@ DuckStation&apos;ı en son sürümü yeniden indirerek elle güncelleyebilirsini
     </message>
     <message>
         <source>Unchecked</source>
-        <translation>Seçilmemiş</translation>
+        <translation>İşaretsiz</translation>
     </message>
     <message>
         <source>Use Global Setting</source>
@@ -9332,7 +9363,7 @@ DuckStation&apos;ı en son sürümü yeniden indirerek elle güncelleyebilirsini
         <source>%n tracks covering {0} MB ({1} MB on disk)</source>
         <comment>Number of tracks</comment>
         <translation>
-            <numerusform>%n parçayı kapsayan {0} MB ({1} MB diskte)</numerusform>
+            <numerusform>%n disk izi, toplam {0} MB (diskte {1} MB)</numerusform>
         </translation>
     </message>
     <message>
@@ -9343,7 +9374,7 @@ WAV dosyaları 16 bit stereo olmalı ve 44100 Hz örnekleme hızı kullanmalıd�
     </message>
     <message>
         <source>Preload Image To RAM</source>
-        <translation>Görüntüyü RAM&apos;e Önceden Yükle</translation>
+        <translation>Disk Kalıbını RAM’e Önceden Yükle</translation>
     </message>
     <message>
         <source>Allocating {} MB memory for precaching...</source>
@@ -9351,14 +9382,14 @@ WAV dosyaları 16 bit stereo olmalı ve 44100 Hz örnekleme hızı kullanmalıd�
     </message>
     <message>
         <source>Loading Track {0} ({1})...</source>
-        <translation>{0} Parçası ({1}) Yükleniyor...</translation>
+        <translation>Disk izi {0} ({1}) yükleniyor...</translation>
     </message>
 </context>
 <context>
     <name>CDImageHasher</name>
     <message>
         <source>Computing hash for Track {}...</source>
-        <translation>{} parçası için karma hesaplanıyor...</translation>
+        <translation>Disk izi {} için karma değeri hesaplanıyor...</translation>
     </message>
 </context>
 <context>
@@ -9371,7 +9402,7 @@ WAV dosyaları 16 bit stereo olmalı ve 44100 Hz örnekleme hızı kullanmalıd�
         <source>The game will probably crash now.
 Your dump may be corrupted, or the physical disc is scratched.</source>
         <translation>Oyun muhtemelen şimdi çökecek.
-Dökümünüz bozulmuş olabilir veya fiziksel disk çizilmiştir.</translation>
+Disk dökümünüz bozuk olabilir veya fiziksel diskiniz çizilmiş olabilir.</translation>
     </message>
 </context>
 <context>
@@ -9465,7 +9496,7 @@ Dökümünüz bozulmuş olabilir veya fiziksel disk çizilmiştir.</translation>
     </message>
     <message>
         <source>Extra Arguments</source>
-        <translation>Ekstra Ayarlar</translation>
+        <translation>Ek Argümanlar</translation>
     </message>
     <message>
         <source>Select Screenshots Directory</source>
@@ -9529,11 +9560,11 @@ Dökümünüz bozulmuş olabilir veya fiziksel disk çizilmiştir.</translation>
     </message>
     <message>
         <source>Selects the framework that is used to encode video/audio.</source>
-        <translation>Video/ses kodlamasında kullanılacak çerçeveyi seçer.</translation>
+        <translation>Video ve ses kodlamasında kullanılacak yazılım altyapısını seçer.</translation>
     </message>
     <message>
         <source>Specifies the directory where media capture (video/audio) will be saved.</source>
-        <translation>Medya yakalamanın (video/ses) kaydedileceği dizini belirtir.</translation>
+        <translation>Yakalanan video ve sesin kaydedileceği dizini belirtir.</translation>
     </message>
     <message>
         <source>Container</source>
@@ -9569,11 +9600,11 @@ Dökümünüz bozulmuş olabilir veya fiziksel disk çizilmiştir.</translation>
     </message>
     <message>
         <source>Unchecked</source>
-        <translation>Seçilmemiş</translation>
+        <translation>İşaretsiz</translation>
     </message>
     <message>
         <source>When checked, the video capture resolution will follows the internal resolution of the running game. &lt;b&gt;Be careful when using this setting especially when you are upscaling, as higher internal resolutions (above 4x) can cause system slowdown.&lt;/b&gt;</source>
-        <translation>İşaretlendiğinde video yakalama çözünürlüğü, çalıştırılan oyunun dahili çözünürlüğünü izler. &lt;b&gt;Bu ayarı özellikle yükseltme yaparken dikkatli kullanın; yüksek dahili çözünürlükler (4x üzeri) sistemi yavaşlatabilir.&lt;/b&gt;</translation>
+        <translation>İşaretlendiğinde video yakalama çözünürlüğü, çalışan oyunun dahili çözünürlüğünü izler. &lt;b&gt;Bu ayarı özellikle dahili çözünürlüğü yükseltiyorsanız dikkatli kullanın. 4 katın üzerindeki dahili çözünürlükler sistemi yavaşlatabilir.&lt;/b&gt;</translation>
     </message>
     <message>
         <source>Enable Extra Video Arguments</source>
@@ -9705,7 +9736,7 @@ Bu hileyi kullanmaya çalışmak beklenen sonucu vermeyecek. Devam etmek istiyor
     <name>Cheats</name>
     <message>
         <source>Gameshark</source>
-        <translation>Gameshark</translation>
+        <translation>GameShark</translation>
     </message>
     <message>
         <source>Assembly</source>
@@ -9761,11 +9792,11 @@ Bu hileyi kullanmaya çalışmak beklenen sonucu vermeyecek. Devam etmek istiyor
     </message>
     <message>
         <source>{0} and {1} disabled by achievements hardcore mode/safe mode.</source>
-        <translation>Başarımların hardcore modu veya güvenli mod nedeniyle {0} ve {1} devre dışı bırakıldı.</translation>
+        <translation>{0} ve {1}, RetroAchievements Zor (Hardcore) modu veya Güvenli Mod nedeniyle devre dışı bırakıldı.</translation>
     </message>
     <message>
         <source>{} disabled by achievements hardcore mode/safe mode.</source>
-        <translation>Başarımların hardcore modu veya güvenli mod nedeniyle {} devre dışı bırakıldı.</translation>
+        <translation>{}, RetroAchievements Zor (Hardcore) modu veya Güvenli Mod nedeniyle devre dışı bırakıldı.</translation>
     </message>
     <message>
         <source>Cheat &apos;{}&apos; applied.</source>
@@ -9803,7 +9834,7 @@ Bu hileyi kullanmaya çalışmak beklenen sonucu vermeyecek. Devam etmek istiyor
     </message>
     <message>
         <source>Enable Clock Speed Control (Overclocking/Underclocking)</source>
-        <translation>İşlemci devrini ayarla (Hız Aşırtma/Hız Düşürme)</translation>
+        <translation>İşlemci Saat Hızı Denetimini Etkinleştir (Hız Aşırtma/Hız Düşürme)</translation>
     </message>
     <message>
         <source>Enable Recompiler ICache</source>
@@ -9823,7 +9854,7 @@ Bu hileyi kullanmaya çalışmak beklenen sonucu vermeyecek. Devam etmek istiyor
     </message>
     <message>
         <source>Fast Forward Memory Card Access</source>
-        <translation>Hafıza Kartı Yazma/Okuma Hızlandırması</translation>
+        <translation>Hafıza Kartına Erişirken İleri Sar</translation>
     </message>
     <message>
         <source>Installed RAM:</source>
@@ -9843,7 +9874,7 @@ Bu hileyi kullanmaya çalışmak beklenen sonucu vermeyecek. Devam etmek istiyor
     </message>
     <message>
         <source>Read Speedup:</source>
-        <translation>CD Okuma Hızlandırma:</translation>
+        <translation>CD Okuma Hızlandırması:</translation>
     </message>
     <message>
         <source>None (Double Speed)</source>
@@ -9875,7 +9906,7 @@ Bu hileyi kullanmaya çalışmak beklenen sonucu vermeyecek. Devam etmek istiyor
     </message>
     <message>
         <source>Apply Image Patches</source>
-        <translation>CD Yamalarını Uygula</translation>
+        <translation>Disk Kalıbı Yamalarını Uygula</translation>
     </message>
     <message>
         <source>Switch to Next Disc on Stop</source>
@@ -9927,7 +9958,7 @@ Bu hileyi kullanmaya çalışmak beklenen sonucu vermeyecek. Devam etmek istiyor
     </message>
     <message>
         <source>Utilizes the chosen frame timing regardless of the active region. This feature can be used to force PAL games to run at 60Hz and NTSC games to run at 50Hz. For most games which have a speed tied to the framerate, this will result in the game running approximately 17% faster or slower. For variable frame rate games, it may not affect the speed.</source>
-        <translation>Etkin bölgeden bağımsız olarak seçilen kare zamanlamasını kullanır. Bu özellik, PAL oyunlarını 60Hz&apos;de ve NTSC oyunlarını 50Hz&apos;de çalışmaya zorlamak için kullanılabilir. Hızı kare hızına bağlı olan çoğu oyunda bu, oyunun yaklaşık 17% daha hızlı veya daha yavaş çalışmasına neden olur. Değişken kare hızına sahip oyunlarda hızı etkilemeyebilir.</translation>
+        <translation>Etkin bölgeden bağımsız olarak seçilen kare zamanlamasını kullanır. Bu özellik PAL oyunlarını 60 Hz’de, NTSC oyunlarını 50 Hz’de çalışmaya zorlamak için kullanılabilir. Hızı kare hızına bağlı çoğu oyun yaklaşık yüzde 17 daha hızlı veya daha yavaş çalışır. Değişken kare hızına sahip oyunların hızı etkilenmeyebilir.</translation>
     </message>
     <message>
         <source>Skips the boot animation. Safe to enable.</source>
@@ -9939,7 +9970,7 @@ Bu hileyi kullanmaya çalışmak beklenen sonucu vermeyecek. Devam etmek istiyor
     </message>
     <message>
         <source>Fast forwards through memory card access, both loading and saving. Can reduce waiting times in games that frequently access memory cards.</source>
-        <translation>Hafıza kartlarında okuma yazma işlemini ileri sarar. Sık sık hafıza kartına erişen oyunlardaki beklemeleri azaltabilir.</translation>
+        <translation>Hafıza kartından okuma ve karta yazma sırasında emülasyonu ileri sarar. Hafıza kartına sık erişen oyunlarda bekleme süresini kısaltabilir.</translation>
     </message>
     <message>
         <source>Fast forwards when the game stops updating the screen while reading from the disc. Does not apply to animated loading screens.</source>
@@ -9967,7 +9998,7 @@ Bu hileyi kullanmaya çalışmak beklenen sonucu vermeyecek. Devam etmek istiyor
     </message>
     <message>
         <source>Unchecked</source>
-        <translation>Seçilmemiş</translation>
+        <translation>İşaretsiz</translation>
     </message>
     <message>
         <source>Frame Rate</source>
@@ -9975,7 +10006,7 @@ Bu hileyi kullanmaya çalışmak beklenen sonucu vermeyecek. Devam etmek istiyor
     </message>
     <message>
         <source>When this option is chosen, the clock speed set below will be used.</source>
-        <translation>Bu ayar açılınca, Aşağıdaki hız değeri kullanılır.</translation>
+        <translation>Bu seçenek etkinse aşağıda ayarlanan saat hızı kullanılır.</translation>
     </message>
     <message>
         <source>Overclocking Percentage</source>
@@ -9995,7 +10026,7 @@ Bu hileyi kullanmaya çalışmak beklenen sonucu vermeyecek. Devam etmek istiyor
     </message>
     <message>
         <source>Preload Image to RAM</source>
-        <translation>CD&apos;yi RAM&apos;a Kopyala</translation>
+        <translation>Disk Kalıbını RAM’e Önceden Yükle</translation>
     </message>
     <message>
         <source>Loads the game image into RAM. Useful for network paths that may become unreliable during gameplay. In some cases also eliminates stutter when games initiate audio track playback.</source>
@@ -10003,7 +10034,7 @@ Bu hileyi kullanmaya çalışmak beklenen sonucu vermeyecek. Devam etmek istiyor
     </message>
     <message>
         <source>CD-ROM Read Speedup</source>
-        <translation>CD-ROM Okuma Hızlandırma</translation>
+        <translation>CD-ROM Okuma Hızlandırması</translation>
     </message>
     <message>
         <source>Installed RAM</source>
@@ -10015,39 +10046,19 @@ Bu hileyi kullanmaya çalışmak beklenen sonucu vermeyecek. Devam etmek istiyor
     </message>
     <message>
         <source>CD-ROM Seek Speedup</source>
-        <translation>CD-ROM Arama Hızlandırma</translation>
+        <translation>CD-ROM Konumlandırma Hızlandırması</translation>
     </message>
     <message>
         <source>Reduces the simulated time for the CD-ROM sled to move to different areas of the disc. Can improve loading times, but crash games which do not expect the CD-ROM to operate faster.</source>
-        <translation>Emülasyondaki CD-ROM&apos;un hareketlerini hızlandırır. Yükleme sürelerini iyileştirebilir ama CD-ROM&apos;un hızlı çalışmasına uyarlanamayan oyunları çökertebilir.</translation>
+        <translation>CD-ROM okuyucu kafasının diskin farklı bölgelerine gitmesi için emüle edilen süreyi kısaltır. Yükleme sürelerini azaltabilir ancak CD-ROM’un daha hızlı çalışmasını beklemeyen oyunların çökmesine yol açabilir.</translation>
     </message>
     <message>
         <source>Automatically applies patches to disc images when they are present in the same directory. Currently only PPF patches are supported with this option.</source>
-        <translation>Aynı dizindeki yama dosyalarını otomatik olarak yükler. Şimdilik sadece PPF yamaları desteklenmekte.</translation>
+        <translation>Aynı dizinde yama varsa bunu disk kalıbına otomatik olarak uygular. Bu seçenek şu anda yalnızca PPF yamalarını destekler.</translation>
     </message>
     <message>
         <source>Automatically switches to the next disc in the game when the game stops the CD-ROM motor. No switch will occur if the last disc in the game is already selected. &lt;strong&gt;Does not work for all games.&lt;/strong&gt;</source>
         <translation>Oyun CD okuyucunun motorunu durdurduğunda emülatör bir sonraki CD&apos;ye otomatik geçer. Eğer oyunun son CD&apos;si zaten seçiliyse bir şey olmaz. &lt;strong&gt;Tüm oyunlar için çalışmaz.&lt;/strong&gt;</translation>
-    </message>
-    <message>
-        <source>Enabling CPU overclocking will break games, cause bugs, reduce performance and can significantly increase system requirements.
-
-By enabling this option you are agreeing to not create any bug reports unless you have confirmed the bug also occurs with overclocking disabled.
-
-This warning will only be shown once.</source>
-        <translation>CPU hız aşırtmasını etkinleştirmek oyunları bozacak, hatalara neden olacak, performansı düşürecek ve sistem gereksinimlerini önemli ölçüde artırabilecektir.
-
-Bu seçeneği etkinleştirerek, hatanın hız aşırtma devre dışıyken de oluştuğunu doğrulamadıkça hata raporu oluşturmamayı kabul etmiş olursunuz.
-
-Bu uyarı yalnızca bir kez gösterilecektir.</translation>
-    </message>
-    <message>
-        <source>Yes, I will confirm bugs without overclocking before reporting.</source>
-        <translation>Evet, oyundaki bozulmaları ihbar etmeden önce orijinal işlemci hızında deneyeceğim.</translation>
-    </message>
-    <message>
-        <source>No, take me back to safety.</source>
-        <translation>Hayır. Eski güvenli hale getir.</translation>
     </message>
     <message>
         <source>CPU Overclocking Warning</source>
@@ -10059,7 +10070,7 @@ Bu uyarı yalnızca bir kez gösterilecektir.</translation>
     </message>
     <message>
         <source>Games give up waiting for vertical blank after a fixed number of loop iterations, which pass faster when overclocking. Scales this timeout to keep games synchronized to vertical blank.</source>
-        <translation>Oyunlar, sabit sayıda döngü yinelemesinden sonra dikey boşluğu beklemeyi bırakır; hız aşırtmada bu yinelemeler daha hızlı geçer. Oyunları dikey boşlukla eşzamanlı tutmak için bu zaman aşımını ölçekler.</translation>
+        <translation>Oyunlar sabit sayıda döngü yinelemesinden sonra dikey boşluk aralığını beklemeyi bırakır. Hız aşırtma bu yinelemeleri hızlandırır. Oyunları dikey boşluk aralığıyla eşzamanlı tutmak için bu zaman aşımını ölçekler.</translation>
     </message>
     <message>
         <source>%1% (%2MHz)</source>
@@ -10078,11 +10089,11 @@ Bu uyarı yalnızca bir kez gösterilecektir.</translation>
     </message>
     <message>
         <source>Controller {} is locked to analog mode by the game.</source>
-        <translation>Kol {} oyun tarafından analog moduna kilitlendi.</translation>
+        <translation>Oyun, {} numaralı oyun kolunu analog moda kilitledi.</translation>
     </message>
     <message>
         <source>Controller {} is locked to digital mode by the game.</source>
-        <translation>Kol {} oyun tarafından dijital moduna kilitlendi.</translation>
+        <translation>Oyun, {} numaralı oyun kolunu dijital moda kilitledi.</translation>
     </message>
 </context>
 <context>
@@ -10129,7 +10140,7 @@ Bu uyarı yalnızca bir kez gösterilecektir.</translation>
     </message>
     <message>
         <source>Are you sure you want to clear all mappings for this controller? This action cannot be undone.</source>
-        <translation>Tüm tuş atamalarını silmek istediğinizden emin misiniz? Bu işlem Geri Alınamaz.</translation>
+        <translation>Bu oyun kolunun tüm tuş atamalarını silmek istediğinizden emin misiniz? Bu işlem geri alınamaz.</translation>
     </message>
     <message>
         <source>Automatic Mapping Failed</source>
@@ -10198,19 +10209,19 @@ Bağlamak için yukarıdan bir kontrol cihazı türü seçin.</translation>
     </message>
     <message>
         <source>L1</source>
-        <translation>Sol Üst L1</translation>
+        <translation>L1</translation>
     </message>
     <message>
         <source>R1</source>
-        <translation>Sağ Üst R1</translation>
+        <translation>R1</translation>
     </message>
     <message>
         <source>R2</source>
-        <translation>Sağ Üst R2</translation>
+        <translation>R2</translation>
     </message>
     <message>
         <source>L2</source>
-        <translation>Sol Üst L2</translation>
+        <translation>L2</translation>
     </message>
     <message>
         <source>Start</source>
@@ -10218,7 +10229,7 @@ Bağlamak için yukarıdan bir kontrol cihazı türü seçin.</translation>
     </message>
     <message>
         <source>Face Buttons</source>
-        <translation>Ana Önyüz Tuşları</translation>
+        <translation>Ön Yüz Düğmeleri</translation>
     </message>
     <message>
         <source>Cross</source>
@@ -10289,15 +10300,15 @@ Bağlamak için yukarıdan bir kontrol cihazı türü seçin.</translation>
     </message>
     <message>
         <source>L2</source>
-        <translation>Sol Üst L2</translation>
+        <translation>L2</translation>
     </message>
     <message>
         <source>L1</source>
-        <translation>Sol Üst L1</translation>
+        <translation>L1</translation>
     </message>
     <message>
         <source>R2</source>
-        <translation>Sağ Üst R2</translation>
+        <translation>R2</translation>
     </message>
     <message>
         <source>Start</source>
@@ -10305,7 +10316,7 @@ Bağlamak için yukarıdan bir kontrol cihazı türü seçin.</translation>
     </message>
     <message>
         <source>R1</source>
-        <translation>Sağ Üst R1</translation>
+        <translation>R1</translation>
     </message>
     <message>
         <source>Select</source>
@@ -10317,7 +10328,7 @@ Bağlamak için yukarıdan bir kontrol cihazı türü seçin.</translation>
     </message>
     <message>
         <source>Face Buttons</source>
-        <translation>Ana Önyüz Tuşları</translation>
+        <translation>Ön Yüz Düğmeleri</translation>
     </message>
     <message>
         <source>Cross</source>
@@ -10439,23 +10450,23 @@ Bağlamak için yukarıdan bir kontrol cihazı türü seçin.</translation>
     <name>ControllerBindingWidget_DigitalController</name>
     <message>
         <source>L1</source>
-        <translation>Sol Üst L1</translation>
+        <translation>L1</translation>
     </message>
     <message>
         <source>L2</source>
-        <translation>Sol Üst L2</translation>
+        <translation>L2</translation>
     </message>
     <message>
         <source>R2</source>
-        <translation>Sağ Üst R2</translation>
+        <translation>R2</translation>
     </message>
     <message>
         <source>R1</source>
-        <translation>Sağ Üst R1</translation>
+        <translation>R1</translation>
     </message>
     <message>
         <source>Face Buttons</source>
-        <translation>Ana Önyüz Tuşları</translation>
+        <translation>Ön Yüz Düğmeleri</translation>
     </message>
     <message>
         <source>Cross</source>
@@ -10547,7 +10558,7 @@ Bağlamak için yukarıdan bir kontrol cihazı türü seçin.</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;By default, lightguns will use the mouse pointer. To use the mouse, you &lt;span style=&quot; font-weight:700;&quot;&gt;do not&lt;/span&gt; need to configure any bindings apart from the trigger and buttons. Aiming only needs to be set when you want to use multiple mice.&lt;/p&gt;&lt;p&gt;If you want to use a controller, or lightgun which simulates a controller instead of a mouse, then you should bind it to Relative Aiming. Otherwise, Relative Aiming should be &lt;span style=&quot; font-weight:700;&quot;&gt;left unbound&lt;/span&gt;.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;NOTE: &lt;/span&gt;Mouse mapping must be enabled in Global Settings to bind your PC&apos;s mouse.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Varsayılan olarak ışık tabancaları fare işaretçisini kullanır. Fareyi kullanmak için tetik ve düğmeler dışında herhangi bir eşleme yapılandırmanız &lt;span style=&quot; font-weight:700;&quot;&gt;gerekmez&lt;/span&gt;. Nişan alma yalnızca birden fazla fare kullanmak istediğinizde ayarlanmalıdır.&lt;/p&gt;&lt;p&gt;Fare yerine denetleyiciyi taklit eden bir denetleyici veya ışık tabancası kullanmak istiyorsanız, bunu Göreli Nişan Alma&apos;ya eşlemelisiniz. Aksi halde Göreli Nişan Alma &lt;span style=&quot; font-weight:700;&quot;&gt;boş bırakılmalıdır&lt;/span&gt;.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;NOT: &lt;/span&gt;Bilgisayarınızın faresini eşlemek için Genel Ayarlar&apos;da fare eşleme etkinleştirilmelidir.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Işık tabancaları varsayılan olarak fare işaretçisini kullanır. Fareyi kullanmak için tetik ve düğmeler dışında atama yapmanız &lt;span style=&quot; font-weight:700;&quot;&gt;gerekmez&lt;/span&gt;. Nişan alma ataması yalnızca birden çok fare kullanmak istiyorsanız gerekir.&lt;/p&gt;&lt;p&gt;Oyun kolu veya fare yerine oyun kolu gibi çalışan bir ışık tabancası kullanacaksanız aygıtı Göreceli Nişan Alma alanına atayın. Diğer durumlarda Göreceli Nişan Alma alanını &lt;span style=&quot; font-weight:700;&quot;&gt;boş bırakın&lt;/span&gt;.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;NOT: &lt;/span&gt;Bilgisayarınızın faresini atamak için Evrensel Ayarlar bölümünde Fare Atamasını Etkinleştir seçeneğini açın.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Aiming</source>
@@ -10638,7 +10649,7 @@ Bağlamak için yukarıdan bir kontrol cihazı türü seçin.</translation>
     </message>
     <message>
         <source>Circle</source>
-        <translation>Daire</translation>
+        <translation>Halka</translation>
     </message>
     <message>
         <source>Force Feedback Device</source>
@@ -10686,7 +10697,7 @@ Bağlamak için yukarıdan bir kontrol cihazı türü seçin.</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;By default, lightguns will use the mouse pointer. To use the mouse, you &lt;span style=&quot; font-weight:700;&quot;&gt;do not&lt;/span&gt; need to configure any bindings apart from the trigger and buttons. Aiming only needs to be set when you want to use multiple mice.&lt;/p&gt;&lt;p&gt;If you want to use a controller, or lightgun which simulates a controller instead of a mouse, then you should bind it to Relative Aiming. Otherwise, Relative Aiming should be &lt;span style=&quot; font-weight:700;&quot;&gt;left unbound&lt;/span&gt;.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;NOTE: &lt;/span&gt;Mouse mapping must be enabled in Global Settings to bind your PC&apos;s mouse.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Varsayılan olarak ışık tabancaları fare işaretçisini kullanır. Fareyi kullanmak için tetik ve düğmeler dışında herhangi bir eşleme yapılandırmanız &lt;span style=&quot; font-weight:700;&quot;&gt;gerekmez&lt;/span&gt;. Nişan alma yalnızca birden fazla fare kullanmak istediğinizde ayarlanmalıdır.&lt;/p&gt;&lt;p&gt;Fare yerine denetleyiciyi taklit eden bir denetleyici veya ışık tabancası kullanmak istiyorsanız, bunu Göreli Nişan Alma&apos;ya eşlemelisiniz. Aksi halde Göreli Nişan Alma &lt;span style=&quot; font-weight:700;&quot;&gt;boş bırakılmalıdır&lt;/span&gt;.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;NOT: &lt;/span&gt;Bilgisayarınızın faresini eşlemek için Genel Ayarlar&apos;da fare eşleme etkinleştirilmelidir.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Işık tabancaları varsayılan olarak fare işaretçisini kullanır. Fareyi kullanmak için tetik ve düğmeler dışında atama yapmanız &lt;span style=&quot; font-weight:700;&quot;&gt;gerekmez&lt;/span&gt;. Nişan alma ataması yalnızca birden çok fare kullanmak istiyorsanız gerekir.&lt;/p&gt;&lt;p&gt;Oyun kolu veya fare yerine oyun kolu gibi çalışan bir ışık tabancası kullanacaksanız aygıtı Göreceli Nişan Alma alanına atayın. Diğer durumlarda Göreceli Nişan Alma alanını &lt;span style=&quot; font-weight:700;&quot;&gt;boş bırakın&lt;/span&gt;.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;NOT: &lt;/span&gt;Bilgisayarınızın faresini atamak için Evrensel Ayarlar bölümünde Fare Atamasını Etkinleştir seçeneğini açın.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Down</source>
@@ -10768,7 +10779,7 @@ Bağlamak için yukarıdan bir kontrol cihazı türü seçin.</translation>
     </message>
     <message>
         <source>Face Buttons</source>
-        <translation>Ana Önyüz Tuşları</translation>
+        <translation>Ön Yüz Düğmeleri</translation>
     </message>
     <message>
         <source>I</source>
@@ -10831,7 +10842,7 @@ Bağlamak için yukarıdan bir kontrol cihazı türü seçin.</translation>
     </message>
     <message>
         <source>Face Buttons</source>
-        <translation>Ana Önyüz Tuşları</translation>
+        <translation>Ön Yüz Düğmeleri</translation>
     </message>
     <message>
         <source>I</source>
@@ -10928,7 +10939,7 @@ Bağlamak için yukarıdan bir kontrol cihazı türü seçin.</translation>
     </message>
     <message>
         <source>The multitap enables up to 8 controllers to be connected to the console. Each multitap provides 4 ports. Multitap is not supported by all games.</source>
-        <translation>Multitap aksesuarı 8 tane kolu aynı anda konsola bağlamayı sağlar. Her Multitap 4 tane porta sahiptir. Tüm oyunlar Multitap&apos;ı desteklemez.</translation>
+        <translation>Multitap aksesuarı konsola en fazla 8 oyun kolu bağlamayı sağlar. Her Multitap 4 bağlantı noktası sunar. Tüm oyunlar Multitap’ı desteklemez.</translation>
     </message>
     <message>
         <source>Multitap Mode:</source>
@@ -10940,15 +10951,15 @@ Bağlamak için yukarıdan bir kontrol cihazı türü seçin.</translation>
     </message>
     <message>
         <source>Enable SDL Input Source</source>
-        <translation>SDL Girdi Kaynağı Aç</translation>
+        <translation>SDL Girdi Kaynağını Etkinleştir</translation>
     </message>
     <message>
         <source>Detected Devices</source>
-        <translation>Görülen Cihazlar</translation>
+        <translation>Algılanan Cihazlar</translation>
     </message>
     <message>
         <source>Enable Touchpad</source>
-        <translation>TouchPad Aç</translation>
+        <translation>Dokunmatik Yüzeyi Etkinleştir</translation>
     </message>
     <message>
         <source>Enable DualSense Player LED</source>
@@ -10996,7 +11007,7 @@ Bağlamak için yukarıdan bir kontrol cihazı türü seçin.</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The XInput source provides support for controllers that use the XInput protocol. This source should &lt;span style=&quot; font-weight:700;&quot;&gt;only&lt;/span&gt; be used if you are using a XInput wrapper library.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;XInput kaynağı XInput protokolünü destekleyen kolları destekler. Bu kaynak &lt;span style=&quot; font-weight:700;&quot;&gt;sadece&lt;/span&gt; XInput Wrapper kütüphanelerini kullanıyorsanız açık olmalıdır.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;XInput kaynağı, XInput protokolünü kullanan oyun kollarını destekler. Bu kaynağı &lt;span style=&quot; font-weight:700;&quot;&gt;yalnızca&lt;/span&gt; bir XInput sarmalayıcı kitaplığı kullanıyorsanız etkinleştirin.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Enable XInput Source</source>
@@ -11036,7 +11047,7 @@ Bağlamak için yukarıdan bir kontrol cihazı türü seçin.</translation>
     </message>
     <message>
         <source>Enable Sensor Mapping</source>
-        <translation>Sensör Eşlemeyi Etkinleştir</translation>
+        <translation>Sensör Atamasını Etkinleştir</translation>
     </message>
     <message>
         <source>When these options are enabled, input sources and hotkeys can be set in this input profile, and will be used instead of the global source/hotkey configuration. By default, sources and hotkeys are always shared between all profiles.</source>
@@ -11072,7 +11083,7 @@ Bağlamak için yukarıdan bir kontrol cihazı türü seçin.</translation>
     </message>
     <message>
         <source>Enable Mouse Mapping</source>
-        <translation>Fare Atamayı Aç</translation>
+        <translation>Fare Atamasını Etkinleştir</translation>
     </message>
     <message>
         <source>Use Raw Input</source>
@@ -11080,7 +11091,7 @@ Bağlamak için yukarıdan bir kontrol cihazı türü seçin.</translation>
     </message>
     <message>
         <source>XInput Source</source>
-        <translation>XInput Girdisi</translation>
+        <translation>XInput Kaynağı</translation>
     </message>
     <message>
         <source>Advanced SDL Options</source>
@@ -11101,8 +11112,8 @@ Bağlamak için yukarıdan bir kontrol cihazı türü seçin.</translation>
     <message>
         <source>&lt;strong&gt;Controller LED Settings&lt;/strong&gt;&lt;br&gt;
 The &quot;alternate&quot; color is used when analog mode is active.</source>
-        <translation>&lt;strong&gt;Denetleyici LED Ayarları&lt;/strong&gt;&lt;br&gt;
-&quot;alternatif&quot; renk analog mod etkin olduğunda kullanılır.</translation>
+        <translation>&lt;strong&gt;Kol LED Ayarları&lt;/strong&gt;&lt;br&gt;
+Analog mod etkinken &quot;alternatif&quot; renk kullanılır.</translation>
     </message>
     <message>
         <source>Alternate Mode:</source>
@@ -11193,7 +11204,7 @@ The &quot;alternate&quot; color is used when analog mode is active.</source>
     </message>
     <message>
         <source>Trigger</source>
-        <translation>Tetik</translation>
+        <translation>Tetikleyici</translation>
     </message>
     <message>
         <source>Press To Toggle</source>
@@ -11201,7 +11212,7 @@ The &quot;alternate&quot; color is used when analog mode is active.</source>
     </message>
     <message>
         <source>Controller %1 Macro %2</source>
-        <translation>Denetleyici %1 Makrosu %2</translation>
+        <translation>Oyun Kolu %1 – Makro %2</translation>
     </message>
     <message>
         <source>Not Configured</source>
@@ -11263,7 +11274,7 @@ The &quot;alternate&quot; color is used when analog mode is active.</source>
     <message>
         <source>Macro %1
 %2</source>
-        <translation>Tuş Makro %1
+        <translation>Makro %1
 %2</translation>
     </message>
 </context>
@@ -11275,7 +11286,7 @@ The &quot;alternate&quot; color is used when analog mode is active.</source>
     </message>
     <message>
         <source>Editing Preset:</source>
-        <translation>Profil Ayarlama:</translation>
+        <translation>Düzenlenen Profil:</translation>
     </message>
     <message>
         <source>New Preset</source>
@@ -11283,11 +11294,11 @@ The &quot;alternate&quot; color is used when analog mode is active.</source>
     </message>
     <message>
         <source>Apply Preset</source>
-        <translation>Profil Uygula</translation>
+        <translation>Profili Uygula</translation>
     </message>
     <message>
         <source>Delete Preset</source>
-        <translation>Profil Sil</translation>
+        <translation>Profili Sil</translation>
     </message>
     <message>
         <source>Copy Global Settings</source>
@@ -11307,7 +11318,7 @@ The &quot;alternate&quot; color is used when analog mode is active.</source>
     </message>
     <message>
         <source>DuckStation Controller Presets</source>
-        <translation>DuckStation Kol Hazır Ayarları</translation>
+        <translation>DuckStation Oyun Kolu Profilleri</translation>
     </message>
     <message>
         <source>Create Controller Preset</source>
@@ -11319,11 +11330,11 @@ The &quot;alternate&quot; color is used when analog mode is active.</source>
     </message>
     <message>
         <source>A preset with the name &apos;%1&apos; already exists.</source>
-        <translation>Şu adda bir profil zaten var &apos;%1&apos; .</translation>
+        <translation>&apos;%1&apos; adlı bir profil zaten var.</translation>
     </message>
     <message>
         <source>Do you want to copy all bindings from the currently-selected preset to the new preset? Selecting No will create a completely empty preset.</source>
-        <translation>Şimdi seçili olan profildeki tuş atamalarını yeni profile geçirmek ister misiniz? Hayırı seçerseniz yeni profil boş olacak.</translation>
+        <translation>Seçili profildeki tüm tuş atamalarını yeni profile kopyalamak ister misiniz? Hayır’ı seçerseniz tamamen boş bir profil oluşturulur.</translation>
     </message>
     <message>
         <source>Do you want to copy the current hotkey bindings from global settings to the new controller preset?</source>
@@ -11331,7 +11342,7 @@ The &quot;alternate&quot; color is used when analog mode is active.</source>
     </message>
     <message>
         <source>Load Controller Preset</source>
-        <translation>Kol Profili Yükle</translation>
+        <translation>Oyun Kolu Profilini Yükle</translation>
     </message>
     <message>
         <source>Are you sure you want to apply the controller preset named &apos;%1&apos;?
@@ -11353,7 +11364,7 @@ Bu işlemi geri alamazsınız.</translation>
         <source>Are you sure you want to delete the controller preset named &apos;%1&apos;?
 
 You cannot undo this action.</source>
-        <translation>Şu addaki kol profilini silmek istediğinizden emin misiniz &apos;%1&apos;?
+        <translation>&apos;%1&apos; adlı oyun kolu profilini silmek istediğinizden emin misiniz?
 
 Bu işlemi geri alamazsınız.</translation>
     </message>
@@ -11361,9 +11372,9 @@ Bu işlemi geri alamazsınız.</translation>
         <source>Are you sure you want to restore the default controller configuration?
 
 All bindings and configuration will be lost. You cannot undo this action.</source>
-        <translation>Varsayılan kol profilini yüklemek istiyormusunuz?
+        <translation>Varsayılan oyun kolu yapılandırmasına dönmek istediğinizden emin misiniz?
 
-Tüm atamalar ve ayarlar silinecek bunu geri alamazsınız.</translation>
+Tüm atamalar ve ayarlar silinecek. Bu işlemi geri alamazsınız.</translation>
     </message>
     <message>
         <source>Per-game controller configuration reset to global settings.</source>
@@ -11432,7 +11443,7 @@ Tüm atamalar ve ayarlar silinecek bunu geri alamazsınız.</translation>
     </message>
     <message>
         <source>NeGcon (Rumble)</source>
-        <translation>Negcon (Rumble Titreşimli)</translation>
+        <translation>NeGcon (Titreşimli)</translation>
     </message>
     <message>
         <source>Mouse</source>
@@ -11461,21 +11472,21 @@ Tüm atamalar ve ayarlar silinecek bunu geri alamazsınız.</translation>
         <source>WARNING: Your game is still saving to the memory card. Continuing to %1 may IRREVERSIBLY DESTROY YOUR MEMORY CARD. We recommend resuming your game and waiting 5 seconds for it to finish saving.
 
 Do you want to %1 anyway?</source>
-        <translation>UYARI: Oyununuz hâlâ hafıza kartına kayıt yapıyor. Devam edip %1, HAFIZA KARTINIZI GERİ DÖNDÜRÜLEMEZ BİÇİMDE BOZABİLİR. Oyuna devam etmenizi ve kayıt işleminin tamamlanması için 5 saniye beklemenizi öneririz.
+        <translation>UYARI: Oyununuz hâlâ hafıza kartına kayıt yapıyor. Şimdi “%1” işlemini yaparsanız HAFIZA KARTINIZI GERİ DÖNDÜRÜLEMEZ BİÇİMDE BOZABİLİRSİNİZ. Oyuna devam edip kayıt işleminin tamamlanması için 5 saniye beklemenizi öneririz.
 
-Yine de %1 istiyor musunuz?</translation>
+Yine de “%1” işlemini yapmak istiyor musunuz?</translation>
     </message>
     <message>
         <source>Achievement Unlocks Unconfirmed</source>
-        <translation>Başarım Açmaları Doğrulanmadı</translation>
+        <translation>Başarım Kazanımları Onaylanmadı</translation>
     </message>
     <message>
         <source>%1 achievement unlocks have not been confirmed by the server. Continuing to %2 will result in loss of these unlocks. Once network connectivity has been re-established, these unlocks will be confirmed automatically.
 
 Do you want to %2 anyway?</source>
-        <translation>%1 başarımın açıldığı sunucu tarafından doğrulanmadı. Devam edip %2, bu başarımların kaybolmasına neden olacaktır. Ağ bağlantısı yeniden kurulduğunda bu başarımlar otomatik olarak doğrulanacaktır.
+        <translation>%1 başarımın kazanıldığı sunucu tarafından onaylanmadı. Şimdi “%2” işlemini yaparsanız bu kazanımları kaybedersiniz. Ağ bağlantısı yeniden kurulduğunda kazanımlar otomatik olarak onaylanır.
 
-Yine de %2 istiyor musunuz?</translation>
+Yine de “%2” işlemini yapmak istiyor musunuz?</translation>
     </message>
     <message>
         <source>shut down</source>
@@ -11513,22 +11524,6 @@ Bu dosya aşağı yukarı 206KB&apos;dır. Şimdi indirmek ister misiniz?</trans
         <source>Failed to save state: %1</source>
         <translation>Durum Kaydı Kaydedilemedi: %1</translation>
     </message>
-    <message>
-        <source>%1x%2</source>
-        <translation>%1x%2</translation>
-    </message>
-    <message>
-        <source>No Image</source>
-        <translation>Görüntü Yok</translation>
-    </message>
-    <message>
-        <source>Game: %1 FPS</source>
-        <translation>Oyun: %1 FPS</translation>
-    </message>
-    <message>
-        <source>Video: %1 FPS (%2%)</source>
-        <translation>Video: %1 FPS (%2%)</translation>
-    </message>
 </context>
 <context>
     <name>CoverDownloadWindow</name>
@@ -11546,11 +11541,11 @@ Bu dosya aşağı yukarı 206KB&apos;dır. Şimdi indirmek ister misiniz?</trans
     </message>
     <message>
         <source>By default, the downloaded covers will be saved with the game&apos;s title. If this is not desired, you can check the &quot;Use Serial File Names&quot; box below. Using serials instead of game titles will prevent conflicts when multiple regions of the same game are used.</source>
-        <translation>Varsayılan olarak indirilen kapaklar oyunun adıyla kaydedilir. Bu istenmiyorsa aşağıdaki &quot;Seri Numaralı Dosya Adlarını Kullan&quot; kutusunu işaretleyebilirsiniz. Oyun adları yerine seri numaralarının kullanılması, aynı oyunun birden fazla bölge sürümü kullanıldığında oluşabilecek çakışmaları önler.</translation>
+        <translation>Varsayılan olarak indirilen kapaklar oyunun adıyla kaydedilir. İsterseniz aşağıdaki &quot;Dosya Adı Olarak Seri Numarasını Kullan&quot; kutusunu işaretleyebilirsiniz. Oyun adları yerine seri numaralarının kullanılması, aynı oyunun birden fazla bölge sürümünün neden olabileceği çakışmaları önler.</translation>
     </message>
     <message>
         <source>Use Serial File Names</source>
-        <translation>Seri Numaralı Dosya Adlarını Kullan</translation>
+        <translation>Dosya Adı Olarak Seri Numarasını Kullan</translation>
     </message>
     <message>
         <source>Waiting to start...</source>
@@ -11597,27 +11592,27 @@ Bu dosya aşağı yukarı 206KB&apos;dır. Şimdi indirmek ister misiniz?</trans
     </message>
     <message>
         <source>Power Off</source>
-        <translation>Güç Kes</translation>
+        <translation>Çekiş: Kapalı</translation>
     </message>
     <message>
         <source>Power 1</source>
-        <translation>Güç 1</translation>
+        <translation>Çekiş 1</translation>
     </message>
     <message>
         <source>Power 2</source>
-        <translation>Güç 2</translation>
+        <translation>Çekiş 2</translation>
     </message>
     <message>
         <source>Power 3</source>
-        <translation>Güç 3</translation>
+        <translation>Çekiş 3</translation>
     </message>
     <message>
         <source>Power 4</source>
-        <translation>Güç 4</translation>
+        <translation>Çekiş 4</translation>
     </message>
     <message>
         <source>Power 5</source>
-        <translation>Güç 5</translation>
+        <translation>Çekiş 5</translation>
     </message>
     <message>
         <source>Brake Released</source>
@@ -11661,7 +11656,7 @@ Bu dosya aşağı yukarı 206KB&apos;dır. Şimdi indirmek ister misiniz?</trans
     </message>
     <message>
         <source>Power</source>
-        <translation>Güç</translation>
+        <translation>Çekiş</translation>
     </message>
     <message>
         <source>Brake</source>
@@ -11669,11 +11664,11 @@ Bu dosya aşağı yukarı 206KB&apos;dır. Şimdi indirmek ister misiniz?</trans
     </message>
     <message>
         <source>Analog Deadzone</source>
-        <translation>Analog Deadzone/Ölü Bölge</translation>
+        <translation>Analog Çubuğun Ölü Bölgesi</translation>
     </message>
     <message>
         <source>Sets the analog stick deadzone, i.e. the fraction of the stick movement which will be ignored.</source>
-        <translation>Analog kolun deadzone/ölü bölgesini ayarlar. Bu hareketin işlenmesi için minimum hareketi ayarlar.</translation>
+        <translation>Analog çubuğun ölü bölgesini, yani hareketinin yok sayılacak kısmını ayarlar.</translation>
     </message>
     <message>
         <source>Analog Sensitivity</source>
@@ -11681,23 +11676,23 @@ Bu dosya aşağı yukarı 206KB&apos;dır. Şimdi indirmek ister misiniz?</trans
     </message>
     <message>
         <source>Sets the analog stick axis scaling factor. A value between 130% and 140% is recommended when using recent controllers, e.g. DualShock 4, Xbox One Controller.</source>
-        <translation>Analog çubuğun eksen ölçeğini ayarlar. Şu iki değer arası 130% ve 140% günümüz kollarını kullanırken tavsiye edilir mesela DualShock 4 ve Xbox One Kolu.</translation>
+        <translation>Analog çubuğun eksen ölçekleme katsayısını ayarlar. DualShock 4 veya Xbox One kumandası gibi yeni kumandalar için yüzde 130 ile 140 arası önerilir.</translation>
     </message>
     <message>
         <source>Power Transition Frames</source>
-        <translation>Güç Ayarları Arası Kareler</translation>
+        <translation>Çekiş Geçişi Kare Sayısı</translation>
     </message>
     <message>
         <source>Sets the number of frames that the controller will report the transitioning/inbetween state when changing power level.</source>
-        <translation>Güç seviyesi değiştirilirken kontrolcünün geçiş/ara durumunu kaç kare boyunca bildireceğini ayarlar.</translation>
+        <translation>Çekiş kademesi değişirken oyun kolunun geçiş durumunu kaç kare boyunca bildireceğini ayarlar.</translation>
     </message>
     <message>
         <source>Brake Transition Frames</source>
-        <translation>Fren Ayarları Arası Kareler</translation>
+        <translation>Fren Geçişi Kare Sayısı</translation>
     </message>
     <message>
         <source>Sets the number of frames that the controller will report the transitioning/inbetween state when changing brake level.</source>
-        <translation>Fren seviyesi değiştirilirken kontrolcünün geçiş/ara durumunu kaç kare boyunca bildireceğini ayarlar.</translation>
+        <translation>Fren kademesi değişirken oyun kolunun geçiş durumunu kaç kare boyunca bildireceğini ayarlar.</translation>
     </message>
 </context>
 <context>
@@ -11871,7 +11866,7 @@ Bu dosya aşağı yukarı 206KB&apos;dır. Şimdi indirmek ister misiniz?</trans
     </message>
     <message>
         <source>&amp;Pause/Continue</source>
-        <translation>&amp;Duraklat/Devam Et</translation>
+        <translation>Duraklat/De&amp;vam Et</translation>
     </message>
     <message>
         <source>F5</source>
@@ -11883,7 +11878,7 @@ Bu dosya aşağı yukarı 206KB&apos;dır. Şimdi indirmek ister misiniz?</trans
     </message>
     <message>
         <source>&amp;Step Into</source>
-        <translation>&amp;İçine Adımla</translation>
+        <translation>İçine Adı&amp;mla</translation>
     </message>
     <message>
         <source>F11</source>
@@ -11907,7 +11902,7 @@ Bu dosya aşağı yukarı 206KB&apos;dır. Şimdi indirmek ister misiniz?</trans
     </message>
     <message>
         <source>Toggle &amp;Breakpoint</source>
-        <translation>&amp;Kesme Noktasını Aç/Kapat</translation>
+        <translation>Kesme Noktasını &amp;Aç/Kapat</translation>
     </message>
     <message>
         <source>F9</source>
@@ -11923,7 +11918,7 @@ Bu dosya aşağı yukarı 206KB&apos;dır. Şimdi indirmek ister misiniz?</trans
     </message>
     <message>
         <source>Step O&amp;ut</source>
-        <translation>&amp;Dışına Adımla</translation>
+        <translation>Dışına Adım&amp;la</translation>
     </message>
     <message>
         <source>Ctrl+F11</source>
@@ -11947,7 +11942,7 @@ Bu dosya aşağı yukarı 206KB&apos;dır. Şimdi indirmek ister misiniz?</trans
     </message>
     <message>
         <source>&amp;Clear Breakpoints</source>
-        <translation>&amp;Kesme Noktalarını Temizle</translation>
+        <translation>Kesme Noktalarını &amp;Temizle</translation>
     </message>
     <message>
         <source>Ctrl+Del</source>
@@ -11995,7 +11990,7 @@ Bu dosya aşağı yukarı 206KB&apos;dır. Şimdi indirmek ister misiniz?</trans
     </message>
     <message>
         <source>&amp;Reload Symbols</source>
-        <translation>Sembolleri Yeniden &amp;Yükle</translation>
+        <translation>Sembolleri Yeniden Yük&amp;le</translation>
     </message>
     <message>
         <source>&amp;Disable Symbols</source>
@@ -12081,7 +12076,7 @@ Bu dosyanın boyutu birkaç gigabayta ulaşabilir; bu nedenle SSD aşınmasına 
     </message>
     <message>
         <source>Enter replacement instruction for 0x%1:</source>
-        <translation>0x%1 için yedek yönergeyi girin:</translation>
+        <translation>0x%1 adresindeki yönergenin yerine yazılacak yönergeyi girin:</translation>
     </message>
     <message>
         <source>Invalid Instruction</source>
@@ -12159,7 +12154,7 @@ Bu dosyanın boyutu birkaç gigabayta ulaşabilir; bu nedenle SSD aşınmasına 
     </message>
     <message>
         <source>Copy &amp;Frame Address</source>
-        <translation>&amp;Çerçeve Adresini Kopyala</translation>
+        <translation>Yığın &amp;Çerçevesinin Adresini Kopyala</translation>
     </message>
     <message>
         <source>&amp;Copy</source>
@@ -12194,7 +12189,7 @@ Bu dosyanın boyutu birkaç gigabayta ulaşabilir; bu nedenle SSD aşınmasına 
     </message>
     <message>
         <source>Pattern found at 0x%1 (passed the end of memory).</source>
-        <translation>Desen 0x%1 adresinde bulundu (belleğin sonu geçildi).</translation>
+        <translation>Desen 0x%1 adresinde bulundu (arama belleğin başına döndü).</translation>
     </message>
     <message>
         <source>Pattern found at 0x%1.</source>
@@ -12319,7 +12314,7 @@ Bu dosyanın boyutu birkaç gigabayta ulaşabilir; bu nedenle SSD aşınmasına 
     </message>
     <message>
         <source>Enable Recompiler Idle Loop Fast Forward</source>
-        <translation>Yeniden Derleyici Boş Döngü Hızlandırmasını Etkinleştir</translation>
+        <translation>Yeniden Derleyicide Bekleme Döngülerini Hızlandır</translation>
     </message>
     <message>
         <source>CD-ROM Mechacon Version</source>
@@ -12331,7 +12326,7 @@ Bu dosyanın boyutu birkaç gigabayta ulaşabilir; bu nedenle SSD aşınmasına 
     </message>
     <message>
         <source>CD-ROM Max Seek Speedup Cycles</source>
-        <translation>CD-ROM Maksimum Arama Hızlandırma Döngüleri</translation>
+        <translation>CD-ROM Maksimum Konumlandırma Hızlandırması Döngüleri</translation>
     </message>
     <message>
         <source>CD-ROM Disable Speedup on MDEC</source>
@@ -12414,19 +12409,19 @@ Bu dosyanın boyutu birkaç gigabayta ulaşabilir; bu nedenle SSD aşınmasına 
     </message>
     <message>
         <source>D-Pad Up</source>
-        <translation>Yukarı Tuş</translation>
+        <translation>Yukarı Tuşu</translation>
     </message>
     <message>
         <source>D-Pad Right</source>
-        <translation>Sağ Tuş</translation>
+        <translation>Sağ Tuşu</translation>
     </message>
     <message>
         <source>D-Pad Down</source>
-        <translation>Aşağı Tuş</translation>
+        <translation>Aşağı Tuşu</translation>
     </message>
     <message>
         <source>D-Pad Left</source>
-        <translation>Sol Tuş</translation>
+        <translation>Sol Tuşu</translation>
     </message>
     <message>
         <source>Square</source>
@@ -12434,19 +12429,19 @@ Bu dosyanın boyutu birkaç gigabayta ulaşabilir; bu nedenle SSD aşınmasına 
     </message>
     <message>
         <source>L1</source>
-        <translation>Sol Üst L1</translation>
+        <translation>L1</translation>
     </message>
     <message>
         <source>L2</source>
-        <translation>Sol Üst L2</translation>
+        <translation>L2</translation>
     </message>
     <message>
         <source>R1</source>
-        <translation>Sağ Üst R1</translation>
+        <translation>R1</translation>
     </message>
     <message>
         <source>R2</source>
-        <translation>Sağ Üst R2</translation>
+        <translation>R2</translation>
     </message>
 </context>
 <context>
@@ -12459,9 +12454,9 @@ Bu dosyanın boyutu birkaç gigabayta ulaşabilir; bu nedenle SSD aşınmasına 
         <source>Changing the serial for a game will make it appear as a different game, and will not share save data or settings with the original game.
 
 Clicking Reset will restore the serial back to the value scanned from in the disc image.</source>
-        <translation>Bir oyunun seri numarasını değiştirmek, oyunun farklı bir oyun olarak görünmesine neden olur; orijinal oyunla kayıt verilerini veya ayarları paylaşmaz.
+        <translation>Bir oyunun seri numarasını değiştirirseniz oyun farklı bir oyun olarak görünür. Özgün oyunun kayıt verilerini ve ayarlarını paylaşmaz.
 
-Sıfırla&apos;ya tıklamak, seri numarasını disk görüntüsünden taranan değere geri döndürür.</translation>
+Sıfırla’ya tıklarsanız disk kalıbından okunan seri numarası geri yüklenir.</translation>
     </message>
     <message>
         <source>Path:</source>
@@ -12480,7 +12475,7 @@ Sıfırla&apos;ya tıklamak, seri numarasını disk görüntüsünden taranan de
     <name>EmptyGameListWidget</name>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;No games in supported formats were found.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Please add a directory with games to begin.&lt;/p&gt;&lt;p&gt;Game dumps in the following formats will be scanned and listed:&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Desteklenen format/dosya uzantılarında oyun bulunamadı.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Lütfen oyun içeren bir dizin ekleyiniz.&lt;/p&gt;&lt;p&gt;Şu format/dosya uzantılı oyun dosyaları taranıp listelenecektir:&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Desteklenen biçimlerde oyun bulunamadı.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Başlamak için oyun içeren bir dizin ekleyin.&lt;/p&gt;&lt;p&gt;Aşağıdaki biçimlerdeki oyun dökümleri taranıp listelenir:&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Add Game Directory...</source>
@@ -12488,7 +12483,7 @@ Sıfırla&apos;ya tıklamak, seri numarasını disk görüntüsünden taranan de
     </message>
     <message>
         <source>Scan For New Games</source>
-        <translation>Yeni Oyunlar İçin Tara</translation>
+        <translation>Yeni Oyunları Tara</translation>
     </message>
 </context>
 <context>
@@ -12503,7 +12498,7 @@ Sıfırla&apos;ya tıklamak, seri numarasını disk görüntüsünden taranan de
     </message>
     <message>
         <source>Turbo Speed:</source>
-        <translation>Turbo Hız:</translation>
+        <translation>Turbo Hızı:</translation>
     </message>
     <message>
         <source>Latency Control</source>
@@ -12515,7 +12510,7 @@ Sıfırla&apos;ya tıklamak, seri numarasını disk görüntüsünden taranan de
     </message>
     <message>
         <source>Sync To Host Refresh Rate</source>
-        <translation>Bilgisayar Sisteminin Ekran Tazeleme Hızına Eşitle</translation>
+        <translation>Ana Sistemin Ekran Yenileme Hızına Eşitle</translation>
     </message>
     <message>
         <source>Vertical Sync (VSync)</source>
@@ -12527,7 +12522,7 @@ Sıfırla&apos;ya tıklamak, seri numarasını disk görüntüsünden taranan de
     </message>
     <message>
         <source>Skip Duplicate Frame Display</source>
-        <translation>Aynı Kareleri Göstermeyi Geç</translation>
+        <translation>Yinelenen Kareleri Göstermeyi Atla</translation>
     </message>
     <message>
         <source>Frame Time Buffer:</source>
@@ -12555,7 +12550,7 @@ Sıfırla&apos;ya tıklamak, seri numarasını disk görüntüsünden taranan de
     </message>
     <message>
         <source>Rewind Buffer Size:</source>
-        <translation>Geri Sarma Tampon Hafıza Boyutu:</translation>
+        <translation>Geri Sarma Tampon Belleği Boyutu:</translation>
     </message>
     <message>
         <source>Normal Speed:</source>
@@ -12580,6 +12575,14 @@ Sıfırla&apos;ya tıklamak, seri numarasını disk görüntüsünden taranan de
     <message>
         <source>Rewind</source>
         <translation>Geri Sar</translation>
+    </message>
+    <message>
+        <source> Frames</source>
+        <translation> kare</translation>
+    </message>
+    <message>
+        <source>Use Software Renderer (Low VRAM Mode)</source>
+        <translation>Yazılımsal çiziciyi kullan (düşük VRAM modu)</translation>
     </message>
     <message>
         <source>Runahead:</source>
@@ -12663,7 +12666,7 @@ Sıfırla&apos;ya tıklamak, seri numarasını disk görüntüsünden taranan de
     </message>
     <message>
         <source>Turbo Speed</source>
-        <translation>Turbo Hız</translation>
+        <translation>Turbo Hızı</translation>
     </message>
     <message>
         <source>Sets the turbo speed. This speed will be used when the turbo hotkey is pressed/toggled. Turboing will take priority over fast forwarding if both hotkeys are pressed/toggled.</source>
@@ -12671,11 +12674,35 @@ Sıfırla&apos;ya tıklamak, seri numarasını disk görüntüsünden taranan de
     </message>
     <message>
         <source>Unchecked</source>
-        <translation>Seçilmemiş</translation>
+        <translation>İşaretsiz</translation>
     </message>
     <message>
         <source>Checked</source>
         <translation>İşaretli</translation>
+    </message>
+    <message>
+        <source>&lt;b&gt;Enable Rewinding:&lt;/b&gt; Saves state periodically so you can rewind any mistakes while playing.&lt;br&gt; &lt;b&gt;Rewind Save Frequency:&lt;/b&gt; How often a rewind state will be created. Higher frequencies have greater system requirements.&lt;br&gt; &lt;b&gt;Rewind Buffer Size:&lt;/b&gt; How many saves will be kept for rewinding. Higher values have greater memory requirements.</source>
+        <translation>&lt;b&gt;Geri sarmayı aç:&lt;/b&gt; Oyun sırasında hata yaptığınızda geri dönebilmeniz için düzenli aralıklarla durum kaydı oluşturur.&lt;br&gt; &lt;b&gt;Geri sarma kayıt aralığı:&lt;/b&gt; Geri sarma için ne sıklıkta durum kaydı oluşturulacağını belirler. Daha sık kayıt, sistem gereksinimlerini artırır.&lt;br&gt; &lt;b&gt;Geri sarma tampon belleği boyutu:&lt;/b&gt; Geri sarma için saklanacak durum kaydı sayısı. Değer yükseldikçe bellek gereksinimi artar.</translation>
+    </message>
+    <message>
+        <source>Uses the software renderer when creating rewind states to prevent additional VRAM usage. Especially useful when upscaling, as this will significantly reduce the system requirements for rewinding.</source>
+        <translation>Geri sarma için durum kaydı oluştururken ek VRAM kullanımını önlemek üzere yazılımsal çiziciyi kullanır. Özellikle işleme çözünürlüğü yükseltildiğinde geri sarmanın sistem gereksinimlerini önemli ölçüde azaltır.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Rewind for %n frame(s), lasting %1 second(s) will require %2 of RAM and %3 of VRAM.</source>
+        <translation>
+            <numerusform>%n kare (%1 saniye) geri sarmak için %2 RAM ve %3 VRAM gerekir.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Rewind for %n frame(s), lasting %1 second(s) will require %2 of RAM.</source>
+        <translation>
+            <numerusform>%n kare (%1 saniye) geri sarmak için %2 RAM gerekir.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Rewind is disabled because runahead is enabled. Runahead will significantly increase system requirements.</source>
+        <translation>İleriyi hesaplama etkin olduğu için geri sarma devre dışı. İleriyi hesaplama, sistem gereksinimlerini önemli ölçüde artırır.</translation>
     </message>
     <message>
         <source>Waits for your display to refresh before showing each frame. This stops tearing, where the top and bottom of the screen show different frames. &lt;strong&gt;Leave this on if you have a GSync/FreeSync display, or you can still get tearing.&lt;/strong&gt;</source>
@@ -12707,7 +12734,7 @@ Sıfırla&apos;ya tıklamak, seri numarasını disk görüntüsünden taranan de
     </message>
     <message>
         <source>Skips the presentation/display of frames that are not unique. Can be combined with driver-level frame generation to increase perceptible frame rate. Can result in worse frame pacing, and is not compatible with syncing to host refresh.</source>
-        <translation>Bir öncekinden farklı olmayan kareleri göstermeyi es geçer. GPU Driver sürücüsü kare oluşturma teknikleriyle birleştirilip hissedilen FPS kare sayısını yükseltebilir. Kare zamanlama Frame/Pacing kötüleştirebilir ve Bilgisayar Siteminin Ekran Tazeleme Hızına Eşitle ayarıyla çakışır birlikte kullanılamaz.</translation>
+        <translation>Yinelenen karelerin gösterimini atlar. Algılanan kare hızını artırmak için sürücü düzeyinde kare oluşturmayla birleştirilebilir. Karelerin gösterim zamanlamasını kötüleştirebilir ve ana sistemin ekran yenileme hızına eşitlemeyle birlikte kullanılamaz.</translation>
     </message>
     <message>
         <source>Rewinding</source>
@@ -12715,29 +12742,19 @@ Sıfırla&apos;ya tıklamak, seri numarasını disk görüntüsünden taranan de
     </message>
     <message>
         <source>Saves state periodically so you can rewind any mistakes while playing.</source>
-        <translation>Periyodik olarak durum kaydı alır böylece hata yaptığınızda geri sarabilirsiniz.</translation>
-    </message>
-    <message>
-        <source>Rewind Save Frequency</source>
-        <translation>Geri Sarma Kayıt Sıklığı</translation>
+        <translation>Oynarken hata yaptığınızda geri dönebilmeniz için düzenli aralıklarla durum kaydı oluşturur.</translation>
     </message>
     <message>
         <source>How often a rewind state will be created. Higher frequencies have greater system requirements.</source>
         <translation>Ne sıklıkla geri sarma durum kaydı oluşturulacağını belirler. Daha yüksek sıklıklar daha fazla sistem kaynağı gerektirir.</translation>
     </message>
     <message>
-        <source>Rewind Buffer Size</source>
-        <translation>Geri Sarma Arabelleği Boyutu</translation>
-    </message>
-    <message>
         <source>How much memory will be reserved for rewind states. Determines how far back you can rewind.</source>
         <translation>Geri sarma durum kayıtları için ne kadar bellek ayrılacağını belirler. Ne kadar geriye sarabileceğinizi belirler.</translation>
     </message>
-    <message numerus="yes">
+    <message>
         <source>A %1MB rewind buffer holds %n state(s), allowing you to rewind up to %2 second(s).</source>
-        <translation>
-            <numerusform>%1MB geri sarma arabelleği %n durum tutar ve %2 saniyeye kadar geri sarmanızı sağlar.</numerusform>
-        </translation>
+        <translation>%1 MB boyutundaki geri sarma tampon belleği %n durum kaydı tutar ve %2 saniyeye kadar geri sarmanızı sağlar.</translation>
     </message>
     <message>
         <source>The rewind buffer is too small to hold a single state.</source>
@@ -12749,7 +12766,7 @@ Sıfırla&apos;ya tıklamak, seri numarasını disk görüntüsünden taranan de
     </message>
     <message>
         <source>Activates runahead when analog input changes, which significantly increases system requirements.</source>
-        <translation>Analog girdi değiştiğinde ileri hesaplamayı etkinleştirir; bu, sistem gereksinimlerini önemli ölçüde artırır.</translation>
+        <translation>Analog girdi değiştiğinde ileriyi hesaplamayı etkinleştirir. Bu, sistem gereksinimlerini önemli ölçüde artırır.</translation>
     </message>
     <message>
         <source>Runahead</source>
@@ -12761,7 +12778,7 @@ Sıfırla&apos;ya tıklamak, seri numarasını disk görüntüsünden taranan de
     </message>
     <message>
         <source>Use Global Setting [Unlimited]</source>
-        <translation>Genel Ayarı Kullan [Sınırsız]</translation>
+        <translation>Evrensel Ayarı Kullan [Sınırsız]</translation>
     </message>
     <message>
         <source>Use Global Setting [%1%]</source>
@@ -12800,7 +12817,7 @@ Sıfırla&apos;ya tıklamak, seri numarasını disk görüntüsünden taranan de
     </message>
     <message>
         <source>Used for storing covers in the game grid/Big Picture UIs.</source>
-        <translation>Oyun ızgarasında ve Big Picture arayüzlerinde kullanılan kapakları saklar.</translation>
+        <translation>Oyun ızgarasında ve Büyük Resim arayüzünde kullanılan kapakları saklar.</translation>
     </message>
     <message>
         <source>Game Icons Directory</source>
@@ -12808,7 +12825,7 @@ Sıfırla&apos;ya tıklamak, seri numarasını disk görüntüsünden taranan de
     </message>
     <message>
         <source>Stores game list icons extracted from memory card saves. A PNG named after a game&apos;s serial can be placed here to use a custom icon.</source>
-        <translation>Bellek kartı kayıtlarından çıkarılan oyun listesi simgelerini saklar. Özel simge kullanmak için oyunun seri numarasıyla adlandırılmış bir PNG dosyasını buraya koyabilirsiniz.</translation>
+        <translation>Hafıza kartı kayıtlarından çıkarılan oyun listesi simgelerini saklar. Özel bir simge kullanmak için oyunun seri numarasıyla adlandırılmış bir PNG dosyasını bu dizine yerleştirebilirsiniz.</translation>
     </message>
     <message>
         <source>Game Settings Directory</source>
@@ -12840,7 +12857,7 @@ Sıfırla&apos;ya tıklamak, seri numarasını disk görüntüsünden taranan de
     </message>
     <message>
         <source>Searched for post-processing shaders: GLSL shaders in this directory, ReShade shaders in reshade/Shaders, and slang presets in slang.</source>
-        <translation>Son işleme gölgelendiricilerini arar: bu dizindeki GLSL gölgelendiricileri, reshade/Shaders içindeki ReShade gölgelendiricileri ve slang dizinindeki Slang ön ayarları.</translation>
+        <translation>Görsel efekt gölgelendiricileri bu dizinlerde aranır: GLSL gölgelendiricileri için bu dizin, ReShade gölgelendiricileri için reshade/Shaders ve Slang ön ayarları için slang.</translation>
     </message>
     <message>
         <source>Subchannels Directory</source>
@@ -12848,7 +12865,7 @@ Sıfırla&apos;ya tıklamak, seri numarasını disk görüntüsünden taranan de
     </message>
     <message>
         <source>Searched for SBI/LSD subchannel files, which are required by LibCrypt-protected games, when they are not found next to the disc image.</source>
-        <translation>Disk görüntüsünün yanında bulunmadığında LibCrypt korumalı oyunların gerektirdiği SBI/LSD alt kanal dosyalarını arar.</translation>
+        <translation>LibCrypt korumalı oyunların gerektirdiği SBI/LSD alt kanal dosyaları disk kalıbının yanında bulunamazsa bu dizinde aranır.</translation>
     </message>
     <message>
         <source>User Resources Directory</source>
@@ -12856,7 +12873,7 @@ Sıfırla&apos;ya tıklamak, seri numarasını disk görüntüsünden taranan de
     </message>
     <message>
         <source>Files placed here override the bundled resources. Also used for custom themes and Big Picture backgrounds.</source>
-        <translation>Buraya yerleştirilen dosyalar paketle gelen kaynakların yerine kullanılır. Özel temalar ve Big Picture arka planları için de kullanılır.</translation>
+        <translation>Buraya yerleştirilen dosyalar paketle gelen kaynakların yerini alır. Bu dizin özel temalar ve Büyük Resim arka planları için de kullanılır.</translation>
     </message>
     <message>
         <source>Browse...</source>
@@ -13039,7 +13056,7 @@ Sıfırla&apos;ya tıklamak, seri numarasını disk görüntüsünden taranan de
     </message>
     <message>
         <source>Add Shader</source>
-        <translation>Shader/Efekt Ekle</translation>
+        <translation>Gölgelendirici Ekle</translation>
     </message>
     <message>
         <source>Adds a new directory to the game search list.</source>
@@ -13047,7 +13064,7 @@ Sıfırla&apos;ya tıklamak, seri numarasını disk görüntüsünden taranan de
     </message>
     <message>
         <source>Adds a new shader to the chain.</source>
-        <translation>Sıralamaya Yeni Efekt/Shader ekler.</translation>
+        <translation>Zincire yeni bir gölgelendirici ekler.</translation>
     </message>
     <message>
         <source>Advanced Settings</source>
@@ -13055,7 +13072,7 @@ Sıfırla&apos;ya tıklamak, seri numarasını disk görüntüsünden taranan de
     </message>
     <message>
         <source>All Time: {}</source>
-        <translation>Tüm Zamanlar: {}</translation>
+        <translation>Toplam Oyun Süresi: {}</translation>
     </message>
     <message>
         <source>Allow Booting Without SBI File</source>
@@ -13071,27 +13088,27 @@ Sıfırla&apos;ya tıklamak, seri numarasını disk görüntüsünden taranan de
     </message>
     <message>
         <source>Apply Image Patches</source>
-        <translation>CD Yamalarını Uygula</translation>
+        <translation>Disk Kalıbı Yamalarını Uygula</translation>
     </message>
     <message>
         <source>Are you sure you want to clear all mappings for this controller?
 
 You cannot undo this action.</source>
-        <translation>Bu kol için tüm tuş atamalarını silmek istediğinizden emin misiniz ?
+        <translation>Bu oyun kolunun tüm tuş atamalarını silmek istediğinizden emin misiniz?
 
 Bu işlem geri alınamaz.</translation>
     </message>
     <message>
         <source>Are you sure you want to clear the current post-processing chain? All configuration will be lost.</source>
-        <translation>Şimdiki shader/görsel efekt listesini sıfırlamak ister misiniz? Tüm ayarlar kaybolacak.</translation>
+        <translation>Mevcut görsel efekt zincirini temizlemek istediğinizden emin misiniz? Tüm yapılandırma silinecek.</translation>
     </message>
     <message>
         <source>Are you sure you want to restore the default controller configuration?
 
 All bindings and configuration will be lost. You cannot undo this action.</source>
-        <translation>Varsayılan kol profilini yüklemek istediğinizden emin misiniz?
+        <translation>Varsayılan oyun kolu yapılandırmasına dönmek istediğinizden emin misiniz?
 
-Tüm atamalar ve ayarlar silinecek. Bu işlem geri alınamaz.</translation>
+Tüm atamalar ve ayarlar silinecek. Bu işlemi geri alamazsınız.</translation>
     </message>
     <message>
         <source>Are you sure you want to restore the default settings? Any preferences will be lost.
@@ -13139,7 +13156,7 @@ Bu işlemi geri alamazsınız.</translation>
     </message>
     <message>
         <source>Automatic mapping completed for {}.</source>
-        <translation>Şunun için otomatik atama tamamlandı {}.</translation>
+        <translation>{} için otomatik atama tamamlandı.</translation>
     </message>
     <message>
         <source>Automatic mapping failed, no devices are available.</source>
@@ -13151,11 +13168,11 @@ Bu işlemi geri alamazsınız.</translation>
     </message>
     <message>
         <source>Automatically applies patches to disc images when they are present, currently only PPF is supported.</source>
-        <translation>Bulunduğunda, yamaları otomatik olarak CD dosyalarına uygular. Şimdilik sadece PPF desteği var.</translation>
+        <translation>Mevcut yamaları disk kalıplarına otomatik olarak uygular. Şu anda yalnızca PPF desteklenir.</translation>
     </message>
     <message>
         <source>Automatically resizes the window to match the internal resolution.</source>
-        <translation>Pencereyi konsolun çözünürlüğüne otomatik ayarlar.</translation>
+        <translation>Pencereyi dahili çözünürlüğe uyacak şekilde otomatik olarak yeniden boyutlandırır.</translation>
     </message>
     <message>
         <source>Automatically switches to fullscreen mode when the program is started.</source>
@@ -13171,7 +13188,7 @@ Bu işlemi geri alamazsınız.</translation>
     </message>
     <message>
         <source>BIOS Directory</source>
-        <translation>BIOS  Dizini</translation>
+        <translation>BIOS Dizini</translation>
     </message>
     <message>
         <source>BIOS Selection</source>
@@ -13183,11 +13200,11 @@ Bu işlemi geri alamazsınız.</translation>
     </message>
     <message>
         <source>BIOS for {}</source>
-        <translation>Şunun için BIOS {}</translation>
+        <translation>{} İçin BIOS</translation>
     </message>
     <message>
         <source>BIOS to use when emulating {} consoles.</source>
-        <translation>Şu konsolları emülasyon ederken kullanılacak BIOS {}.</translation>
+        <translation>{} konsolları emüle edilirken kullanılacak BIOS.</translation>
     </message>
     <message>
         <source>Back To Pause Menu</source>
@@ -13195,7 +13212,7 @@ Bu işlemi geri alamazsınız.</translation>
     </message>
     <message>
         <source>Backend Settings</source>
-        <translation>Arkayüz Ayarları</translation>
+        <translation>Arayüz Ayarları</translation>
     </message>
     <message>
         <source>Behavior</source>
@@ -13203,7 +13220,7 @@ Bu işlemi geri alamazsınız.</translation>
     </message>
     <message>
         <source>Border Overlay</source>
-        <translation>Kenar Çerçeve Çizimi</translation>
+        <translation>Çerçeve Kaplaması</translation>
     </message>
     <message>
         <source>Borderless Fullscreen</source>
@@ -13231,7 +13248,7 @@ Bu işlemi geri alamazsınız.</translation>
     </message>
     <message>
         <source>Change Disc</source>
-        <translation>CD&apos;yi Değiştir</translation>
+        <translation>Diski Değiştir</translation>
     </message>
     <message>
         <source>Change State</source>
@@ -13247,7 +13264,7 @@ Bu işlemi geri alamazsınız.</translation>
     </message>
     <message>
         <source>Clean Boot</source>
-        <translation>Temiz Boot/Başlatma</translation>
+        <translation>Temiz Başlatma</translation>
     </message>
     <message>
         <source>Clear Binding</source>
@@ -13259,7 +13276,7 @@ Bu işlemi geri alamazsınız.</translation>
     </message>
     <message>
         <source>Clear Shaders</source>
-        <translation>Shaderleri/Görsel Efektleri Temizle</translation>
+        <translation>Gölgelendiricileri Temizle</translation>
     </message>
     <message>
         <source>Clears a shader from the chain.</source>
@@ -13282,12 +13299,8 @@ Bu işlemi geri alamazsınız.</translation>
         <translation>Menüyü Kapat</translation>
     </message>
     <message>
-        <source>Compatibility: </source>
-        <translation>Uyumluluk: </translation>
-    </message>
-    <message>
         <source>Configuration</source>
-        <translation>Kurulum</translation>
+        <translation>Yapılandırma</translation>
     </message>
     <message>
         <source>Console Settings</source>
@@ -13307,7 +13320,7 @@ Bu işlemi geri alamazsınız.</translation>
     </message>
     <message>
         <source>Controller mapping cleared.</source>
-        <translation>Kol Tuş Atamaları Silindi.</translation>
+        <translation>Oyun kolu tuş atamaları silindi.</translation>
     </message>
     <message>
         <source>Controller preset &apos;{}&apos; loaded.</source>
@@ -13327,7 +13340,7 @@ Bu işlemi geri alamazsınız.</translation>
     </message>
     <message>
         <source>Controls how dithering is applied in the emulated GPU. True Color disables dithering and produces the nicest looking gradients.</source>
-        <translation>Dither işleminin emülasyonu yapılan konsolda nasıl işleneceğini ayarlar. Kaliteli Renk Çizimi ditheringi kapar ve en iyi renk geçişlerini çizer.</translation>
+        <translation>Emüle edilen GPU’da renk titreşiminin nasıl uygulandığını belirler. Kaliteli Renk seçeneği renk titreşimini kapatarak daha düzgün renk geçişleri sağlar.</translation>
     </message>
     <message>
         <source>Controls the volume of sound effects played by the Big Picture UI and achievement notifications.</source>
@@ -13343,7 +13356,7 @@ Bu işlemi geri alamazsınız.</translation>
     </message>
     <message>
         <source>Copies a BIOS image to the configured global BIOS directory.</source>
-        <translation>Bir BIOS görüntüsünü yapılandırılmış genel BIOS dizinine kopyalar.</translation>
+        <translation>Bir BIOS dosyasını genel BIOS dizini olarak ayarlanan konuma kopyalar.</translation>
     </message>
     <message>
         <source>Copies the current global settings to this game.</source>
@@ -13372,14 +13385,6 @@ Bu işlemi geri alamazsınız.</translation>
     <message>
         <source>Copy Title</source>
         <translation>Başlığı Kopyala</translation>
-    </message>
-    <message>
-        <source>Copy media capture settings</source>
-        <translation>Ses ve Görüntü Yakalama Ayarlarını Kopyala</translation>
-    </message>
-    <message>
-        <source>Copy post-processing settings</source>
-        <translation>Görsel Efekt Ayarlarını Kopyala</translation>
     </message>
     <message>
         <source>Cover Download Error</source>
@@ -13451,7 +13456,7 @@ Bu işlemi geri alamazsınız.</translation>
     </message>
     <message>
         <source>Deadzone</source>
-        <translation>Deadzone/Ölü Bölge</translation>
+        <translation>Ölü Bölge</translation>
     </message>
     <message>
         <source>Debugging Settings</source>
@@ -13507,7 +13512,7 @@ Bu işlemi geri alamazsınız.</translation>
     </message>
     <message>
         <source>Depth Test Transparent Polygons</source>
-        <translation>Saydam Poligonlara Derinlik Testi Uygula</translation>
+        <translation>Yarı Saydam Poligonlara Derinlik Testi Uygula</translation>
     </message>
     <message>
         <source>Destination Alpha Blending</source>
@@ -13543,7 +13548,7 @@ Bu işlemi geri alamazsınız.</translation>
     </message>
     <message>
         <source>Determines how much latency there is between the audio being picked up by the host API, and played through speakers.</source>
-        <translation>Makine arayüzünden yakalanan sesin hoparlörlerden çıkana kadar süren gecikmeyi ayarlar.</translation>
+        <translation>Ana sistem API’sinin sesi alması ile sesin hoparlörlerden çalınması arasındaki gecikmeyi belirler.</translation>
     </message>
     <message>
         <source>Determines how much of the area typically not visible on a consumer TV set to crop/hide.</source>
@@ -13563,15 +13568,15 @@ Bu işlemi geri alamazsınız.</translation>
     </message>
     <message>
         <source>Determines quality of audio when not running at 100% speed.</source>
-        <translation>100% hızda çalışmadığında ses kalitesini belirler.</translation>
+        <translation>Emülatör yüzde 100 hızda çalışmadığında sesin kalitesini belirler.</translation>
     </message>
     <message>
         <source>Determines that field that the game list will be sorted by.</source>
-        <translation>Oyun listesinin sıralanması için kullanılacak veri grubunu/sütununu seçer.</translation>
+        <translation>Oyun listesinin hangi alana göre sıralanacağını belirler.</translation>
     </message>
     <message>
         <source>Determines the amount of audio buffered before being pulled by the host API.</source>
-        <translation>Emülasyondaki sesin sizin bilgisayarınız tarafından yakalanmadan önce ne kadar tampon bölgeye alınacağını belirler.</translation>
+        <translation>Ana sistem API’si tarafından alınmadan önce arabellekte tutulacak ses miktarını belirler.</translation>
     </message>
     <message>
         <source>Determines the area of the overlay image that the display will be drawn within.</source>
@@ -13595,7 +13600,7 @@ Bu işlemi geri alamazsınız.</translation>
     </message>
     <message>
         <source>Determines the position on the screen when black borders must be added.</source>
-        <translation>Görüntünün etrafına siyah çerçeve eklenmesi gerektiğinde ekranın pozisyonunu ayarlar.</translation>
+        <translation>Siyah kenarlık eklenmesi gerektiğinde oyun görüntüsünün ekrandaki konumunu belirler.</translation>
     </message>
     <message>
         <source>Device Settings</source>
@@ -13619,15 +13624,15 @@ Bu işlemi geri alamazsınız.</translation>
     </message>
     <message>
         <source>Displays popup messages on events such as achievement unlocks and leaderboard submissions.</source>
-        <translation>Başarım kazanımları ve lider tahtası girdilerinde ekranda mesaj gösterir.</translation>
+        <translation>Başarım kazanma veya liderlik tablosuna sonuç gönderme gibi olaylarda açılır bildirimler gösterir.</translation>
     </message>
     <message>
         <source>Displays popup messages when starting, submitting, or failing a leaderboard challenge.</source>
-        <translation>Lider tahtası challenge/meydan okumalarını başlatırken, başaramayınca ve sisteme girdi yapınca mesaj gösterir.</translation>
+        <translation>Bir liderlik tablosu denemesi başladığında, sonucu gönderildiğinde veya deneme başarısız olduğunda açılır bildirimler gösterir.</translation>
     </message>
     <message>
         <source>Do you want to continue from the automatic save created {}?</source>
-        <translation>{} oluşturulan otomatik kayıttan devam etmek istiyor musunuz?</translation>
+        <translation>Otomatik kayıttan devam etmek istiyor musunuz? Kayıt zamanı: {}</translation>
     </message>
     <message>
         <source>Double-Click Toggles Fullscreen</source>
@@ -13643,15 +13648,15 @@ Bu işlemi geri alamazsınız.</translation>
     </message>
     <message>
         <source>Downsamples the rendered image prior to displaying it. Can improve overall image quality in mixed 2D/3D games.</source>
-        <translation>Çizilmiş bir kareyi ekrana göndermeden önce downsampling yapar. 2D ve 3D karışık kullanan oyunlarda görüntü kalitesini iyileştirebilir.</translation>
+        <translation>Çizilen görüntüyü ekrana vermeden önce daha düşük çözünürlüğe indirger. 2B ve 3B öğeleri birleştiren oyunlarda genel görüntü kalitesini artırabilir.</translation>
     </message>
     <message>
         <source>Downsampling</source>
-        <translation>Downsampling</translation>
+        <translation>Çözünürlük Küçültme</translation>
     </message>
     <message>
         <source>Downsampling Display Scale</source>
-        <translation>Downsampling Oranı</translation>
+        <translation>Küçültme Sonrası Görüntü Ölçeği</translation>
     </message>
     <message>
         <source>Duck icon by icons8 (https://icons8.com/icon/74847/platforms.undefined.short-title)</source>
@@ -13695,7 +13700,7 @@ Bu işlemi geri alamazsınız.</translation>
     </message>
     <message>
         <source>Enable Recompiler Idle Loop Fast Forward</source>
-        <translation>Yeniden Derleyici Boş Döngü Hızlandırmasını Etkinleştir</translation>
+        <translation>Yeniden Derleyicide Bekleme Döngülerini Hızlandır</translation>
     </message>
     <message>
         <source>Enable Recompiler Memory Exceptions</source>
@@ -13711,11 +13716,11 @@ Bu işlemi geri alamazsınız.</translation>
     </message>
     <message>
         <source>Enable SDL Input Source</source>
-        <translation>SDL Girdi Kaynağı Aç</translation>
+        <translation>SDL Girdi Kaynağını Etkinleştir</translation>
     </message>
     <message>
         <source>Enable Subdirectory Scanning</source>
-        <translation>Alt Dizin Taramayı Aç</translation>
+        <translation>Alt Dizin Taramasını Etkinleştir</translation>
     </message>
     <message>
         <source>Enable TTY Logging</source>
@@ -13763,17 +13768,17 @@ Bu işlemi geri alamazsınız.</translation>
     </message>
     <message>
         <source>Failed to delete {}.</source>
-        <translation>Silinemedi {}.</translation>
+        <translation>{} silinemedi.</translation>
     </message>
     <message>
         <source>Failed to load &apos;{}&apos;.</source>
-        <translation>Yüklenemedi &apos;{}&apos;.</translation>
+        <translation>&apos;{}&apos; yüklenemedi.</translation>
     </message>
     <message>
         <source>Failed to load shader {}. It may be invalid.
 Error was:</source>
-        <translation>Shader/Görsel Filtre yüklenemedi {}. Uyumsuz olabilir.
-Hata şuydu:</translation>
+        <translation>{} gölgelendiricisi yüklenemedi. Geçersiz olabilir.
+Hata:</translation>
     </message>
     <message>
         <source>Fast Boot</source>
@@ -13805,7 +13810,7 @@ Hata şuydu:</translation>
     </message>
     <message>
         <source>Forcibly mutes both CD-DA and XA audio from the CD-ROM. Can be used to disable background music in some games.</source>
-        <translation>Hem müzik CD&apos;si formatındaki sesleri hem Playstation XA formatindeki sesleri zorla kapatır. Bazı oyunlardaki müzikleri kapatmak için işe yarayabilir.</translation>
+        <translation>CD-ROM’dan gelen hem CD-DA hem de XA sesini zorla susturur. Bazı oyunlarda arka plan müziğini devre dışı bırakmak için kullanılabilir.</translation>
     </message>
     <message>
         <source>From File...</source>
@@ -13853,15 +13858,15 @@ Hata şuydu:</translation>
     </message>
     <message>
         <source>Game serial copied to clipboard.</source>
-        <translation>Oyun seri no panoya kopyalandı.</translation>
+        <translation>Oyunun seri numarası panoya kopyalandı.</translation>
     </message>
     <message>
         <source>Game settings have been cleared for &apos;{}&apos;.</source>
-        <translation>Şunun için oyun ayarları silindi &apos;{}&apos;.</translation>
+        <translation>&apos;{}&apos; için oyun ayarları temizlendi.</translation>
     </message>
     <message>
         <source>Game settings initialized with global settings for &apos;{}&apos;.</source>
-        <translation>Evrensel ayarlar kullanılarak oyun ayarları şunun için ayarlandı &apos;{}&apos;.</translation>
+        <translation>&apos;{}&apos; için oyun ayarları genel ayarlar temel alınarak oluşturuldu.</translation>
     </message>
     <message>
         <source>Game title copied to clipboard.</source>
@@ -13872,8 +13877,16 @@ Hata şuydu:</translation>
         <translation>Oyun türü panoya kopyalandı.</translation>
     </message>
     <message>
+        <source>Genre</source>
+        <translation>Tür</translation>
+    </message>
+    <message>
         <source>GitHub Repository</source>
         <translation>GitHub Deposu</translation>
+    </message>
+    <message>
+        <source>Glacier</source>
+        <translation>Buzul</translation>
     </message>
     <message>
         <source>Global Slot {0} - {1}##global_slot_{0}</source>
@@ -13889,11 +13902,19 @@ Hata şuydu:</translation>
     </message>
     <message>
         <source>Hide Cursor In Fullscreen</source>
-        <translation>Tam Ekran iken İmleci Gizle</translation>
+        <translation>Tam Ekranda İmleci Gizle</translation>
     </message>
     <message>
         <source>Hides the mouse pointer/cursor when the emulator is in fullscreen mode.</source>
         <translation>Emülatör tam ekran olunca imleci gizler.</translation>
+    </message>
+    <message>
+        <source>High Contrast</source>
+        <translation>Yüksek Kontrast</translation>
+    </message>
+    <message>
+        <source>How many saves will be kept for rewinding. Higher values have greater memory requirements.</source>
+        <translation>Geri sarma için saklanacak durum kaydı sayısı. Değer yükseldikçe bellek gereksinimi artar.</translation>
     </message>
     <message>
         <source>How often a rewind state will be created. Higher frequencies have greater system requirements.</source>
@@ -13905,11 +13926,19 @@ Hata şuydu:</translation>
     </message>
     <message>
         <source>If not enabled, the current post processing chain will be ignored.</source>
-        <translation>Etkinleştirilmezse mevcut gölgelendirici/görsel efekt zinciri kullanılmaz.</translation>
+        <translation>Etkinleştirilmezse mevcut görsel efekt zinciri kullanılmaz.</translation>
+    </message>
+    <message>
+        <source>Includes the post-processing shaders and border overlay.</source>
+        <translation>Görsel efekt gölgelendiricilerini ve çerçeve kaplamasını içerir.</translation>
+    </message>
+    <message>
+        <source>Includes the video and audio capture options.</source>
+        <translation>Video ve ses yakalama seçeneklerini içerir.</translation>
     </message>
     <message>
         <source>Increases the field of view from 4:3 to the chosen display aspect ratio in 3D games.</source>
-        <translation>3D Oyunlarda Görüş alanını 4:3&apos;ten seçili ekran en boy oranına değiştirir.</translation>
+        <translation>3B oyunlarda görüş alanını 4:3’ten seçilen ekran en boy oranına genişletir.</translation>
     </message>
     <message>
         <source>Increases the precision of polygon culling, reducing the number of holes in geometry.</source>
@@ -13932,8 +13961,12 @@ Hata şuydu:</translation>
         <translation>Arayüz Ayarları</translation>
     </message>
     <message>
+        <source>Last Played</source>
+        <translation>Son Oynama</translation>
+    </message>
+    <message>
         <source>Launch a game by selecting a file/disc image.</source>
-        <translation>Dosya/CD imajı seçerek oyun başlat.</translation>
+        <translation>Bir dosya veya disk kalıbı seçerek oyun başlatın.</translation>
     </message>
     <message>
         <source>Launch a game from images scanned from your game directories.</source>
@@ -13941,11 +13974,11 @@ Hata şuydu:</translation>
     </message>
     <message>
         <source>Leaderboard Notifications</source>
-        <translation>Lider Tahtası Bildirimleri</translation>
+        <translation>Liderlik Tablosu Bildirimleri</translation>
     </message>
     <message>
         <source>Leaderboards</source>
-        <translation>Lider Tahtaları</translation>
+        <translation>Liderlik Tabloları</translation>
     </message>
     <message>
         <source>Length: {}</source>
@@ -14001,7 +14034,7 @@ Hata şuydu:</translation>
     </message>
     <message>
         <source>Login</source>
-        <translation>Giriş</translation>
+        <translation>Giriş Yap</translation>
     </message>
     <message>
         <source>Logout</source>
@@ -14009,7 +14042,7 @@ Hata şuydu:</translation>
     </message>
     <message>
         <source>Logs BIOS calls to printf(). Not all games contain debugging messages.</source>
-        <translation>BIOS çağrılarını printf()&apos;e kaydet. Her oyunda hata ayıklama mesajları yoktur.</translation>
+        <translation>BIOS çağrılarını printf() ile günlüğe kaydeder. Her oyunda hata ayıklama mesajı bulunmaz.</translation>
     </message>
     <message>
         <source>Logs messages to duckstation.log in the user directory.</source>
@@ -14028,16 +14061,20 @@ Hata şuydu:</translation>
         <translation>En Yüksek: {}</translation>
     </message>
     <message>
+        <source>Memory Card</source>
+        <translation>Hafıza Kartı</translation>
+    </message>
+    <message>
         <source>Menu Volume</source>
         <translation>Menü Ses Şiddeti</translation>
     </message>
     <message>
         <source>Merge Multi-Disc Games</source>
-        <translation>Çoklu CD Kullanan Oyunları Birleştir</translation>
+        <translation>Çok Diskli Oyunları Birleştir</translation>
     </message>
     <message>
         <source>Merges multi-disc games into one item in the game list.</source>
-        <translation>Birden çok CD kullanan oyunları listede tek olacak şekilde birleştirir.</translation>
+        <translation>Çok diskli oyunları oyun listesinde tek öğe olarak birleştirir.</translation>
     </message>
     <message>
         <source>Mid-Frame Scanout</source>
@@ -14076,6 +14113,14 @@ Hata şuydu:</translation>
         <translation>Pencereyi küçülttüğünüzde veya başka bir uygulamaya geçtiğinizde sesi kapatır. Geri döndüğünüzde sesi yeniden açar.</translation>
     </message>
     <message>
+        <source>Newsprint</source>
+        <translation>Gazete Kâğıdı</translation>
+    </message>
+    <message>
+        <source>Night Garden</source>
+        <translation>Gece Bahçesi</translation>
+    </message>
+    <message>
         <source>No Vibration</source>
         <translation>Titreşimsiz</translation>
     </message>
@@ -14105,7 +14150,7 @@ Hata şuydu:</translation>
     </message>
     <message>
         <source>Parent Directory</source>
-        <translation>Ana Dizin</translation>
+        <translation>Üst Dizin</translation>
     </message>
     <message>
         <source>Pause On Controller Disconnection</source>
@@ -14172,10 +14217,6 @@ Hata şuydu:</translation>
         <translation>Kilidi açılmış başarımların listesini yeniler.</translation>
     </message>
     <message>
-        <source>Release Date: </source>
-        <translation>Çıkış Tarihi: </translation>
-    </message>
-    <message>
         <source>Removes all bindings for this controller port.</source>
         <translation>Bu kol portundaki atamaları siler.</translation>
     </message>
@@ -14189,7 +14230,7 @@ Hata şuydu:</translation>
     </message>
     <message>
         <source>Reset Controller Settings</source>
-        <translation>Kol Ayarlarını Resetle</translation>
+        <translation>Oyun Kolu Ayarlarını Sıfırla</translation>
     </message>
     <message>
         <source>Reset SPU On Game Start</source>
@@ -14209,11 +14250,11 @@ Hata şuydu:</translation>
     </message>
     <message>
         <source>Reset Unpromoted Achievement</source>
-        <translation>Yükseltilmemiş Başarımın Kilidini Sıfırla</translation>
+        <translation>Yükseltilmemiş Başarım Kazanımını Sıfırla</translation>
     </message>
     <message>
         <source>Reset Unpromoted Achievement Unlocks</source>
-        <translation>Yükseltilmemiş başarımların kilitlerini sıfırla</translation>
+        <translation>Yükseltilmemiş Başarımların Kazanımlarını Sıfırla</translation>
     </message>
     <message>
         <source>Resets all settings to the defaults.</source>
@@ -14257,7 +14298,7 @@ Hata şuydu:</translation>
     </message>
     <message>
         <source>${filetitle}: Name component of the game&apos;s filename.</source>
-        <translation>${filetitle}: Oyunun dosya adındaki ad bileşeni.</translation>
+        <translation>${filetitle}: Oyunun dosya adının uzantısız kısmı.</translation>
     </message>
     <message>
         <source>${localizedtitle}: Localized title for the game in its native language.</source>
@@ -14282,10 +14323,6 @@ Hata şuydu:</translation>
     <message>
         <source>%d sectors</source>
         <translation>%d sektör</translation>
-    </message>
-    <message>
-        <source>A {0} MB rewind buffer holds {1} states, allowing you to rewind up to {2:.2f} seconds.</source>
-        <translation>{0} MB geri sarma arabelleği {1} durum tutar ve {2:.2f} saniyeye kadar geri sarmanızı sağlar.</translation>
     </message>
     <message>
         <source>About</source>
@@ -14321,7 +14358,7 @@ Hata şuydu:</translation>
     </message>
     <message>
         <source>Capture</source>
-        <translation>Yakala</translation>
+        <translation>Kayıt</translation>
     </message>
     <message>
         <source>Change Page</source>
@@ -14360,6 +14397,14 @@ Hata şuydu:</translation>
         <translation>Emeği Geçenler</translation>
     </message>
     <message>
+        <source>Copy Media Capture Settings</source>
+        <translation>Medya Yakalama Ayarlarını Kopyala</translation>
+    </message>
+    <message>
+        <source>Copy Post-Processing Settings</source>
+        <translation>Görsel Efekt Ayarlarını Kopyala</translation>
+    </message>
+    <message>
         <source>Could not find any CD/DVD-ROM devices. Please ensure you have a drive connected and sufficient permissions to access it.</source>
         <translation>Bilgisayarınızda CD/DVD cihazı bulunamadı. Bağlı olduğundan ve erişim yetkiniz olduğundan emin olunuz.</translation>
     </message>
@@ -14385,7 +14430,7 @@ Hata şuydu:</translation>
     </message>
     <message>
         <source>Determines the format that screenshots will be saved/compressed with.</source>
-        <translation>Ekran görüntülerinin hangi formatta kayıt ve sıkıştırma yapılacağını ayarlar.</translation>
+        <translation>Ekran görüntülerinin kaydedileceği ve sıkıştırılacağı biçimi belirler.</translation>
     </message>
     <message>
         <source>Determines the rotation of the simulated TV screen.</source>
@@ -14413,7 +14458,7 @@ Hata şuydu:</translation>
     </message>
     <message>
         <source>Determines which algorithm is used to convert interlaced frames to progressive for display on your system.</source>
-        <translation>Sisteminizde görüntülemek üzere geçmeli kareleri aşamalı taramaya dönüştürmek için hangi algoritmanın kullanılacağını belirler.</translation>
+        <translation>Geçmeli kareleri ekranınızda görüntülemek üzere ilerlemeli taramalı karelere dönüştürecek algoritmayı belirler.</translation>
     </message>
     <message>
         <source>Disable Background Input</source>
@@ -14421,7 +14466,7 @@ Hata şuydu:</translation>
     </message>
     <message>
         <source>Disable Mailbox Presentation</source>
-        <translation>Mailbox Presentation Modunu Kapat</translation>
+        <translation>Mailbox Sunumunu Devre Dışı Bırak</translation>
     </message>
     <message>
         <source>Disable Speedup on MDEC</source>
@@ -14473,11 +14518,11 @@ Hata şuydu:</translation>
     </message>
     <message>
         <source>FMV Chroma Smoothing</source>
-        <translation>FMV Video Ara Sahne Renk Yumuşatma</translation>
+        <translation>FMV Renk Bileşenlerini Yumuşatma</translation>
     </message>
     <message>
         <source>Force 4:3 For FMVs</source>
-        <translation>FMV Video Ara Sahneleri İçin 4:3 En Boy Oranını Zorla</translation>
+        <translation>FMV’lerde 4:3 En Boy Oranını Zorla</translation>
     </message>
     <message>
         <source>Forces the use of FIFO over Mailbox presentation, i.e. double buffering instead of triple buffering. Usually results in worse frame pacing.</source>
@@ -14517,7 +14562,7 @@ Hata şuydu:</translation>
     </message>
     <message>
         <source>Launch a game from a file, disc, or starts the console without any disc inserted.</source>
-        <translation>Bir oyunu dosyadan veya CD&apos;den başlatır ya da konsolu CD takılmadan başlatır.</translation>
+        <translation>Bir oyunu dosyadan veya diskten başlatır ya da konsolu disk takmadan çalıştırır.</translation>
     </message>
     <message>
         <source>Library</source>
@@ -14541,7 +14586,7 @@ Hata şuydu:</translation>
     </message>
     <message>
         <source>Login token generated {}</source>
-        <translation>Giriş belirteci {} oluşturuldu</translation>
+        <translation>Giriş belirtecinin oluşturulma zamanı: {}</translation>
     </message>
     <message>
         <source>Loop While Active</source>
@@ -14553,7 +14598,7 @@ Hata şuydu:</translation>
     </message>
     <message>
         <source>Makes games run closer to their console framerate, at a small cost to performance.</source>
-        <translation>Küçük bir performans kaybıyla oyunları konsoldaki kare sayısına yaklaştırır.</translation>
+        <translation>Oyunların gerçek konsoldaki kare hızına daha yakın çalışmasını sağlar. Performansı biraz düşürür.</translation>
     </message>
     <message>
         <source>Maximum amount of video memory used to cache cover art and other images in the Big Picture UI.</source>
@@ -14600,20 +14645,24 @@ Hata şuydu:</translation>
         <translation>Kaydet</translation>
     </message>
     <message>
+        <source>Release Date</source>
+        <translation>Çıkış Tarihi</translation>
+    </message>
+    <message>
         <source>Repeats the sequence while the macro is active, instead of playing it once for each press. The current repeat is always finished.</source>
         <translation>Her basışta diziyi bir kez oynatmak yerine makro etkinken yineler. Başlamış olan tekrar her zaman tamamlanır.</translation>
     </message>
     <message>
         <source>Reset Unlock</source>
-        <translation>Kilidi Açmayı Sıfırla</translation>
+        <translation>Başarım Kazanımını Sıfırla</translation>
     </message>
     <message>
         <source>Right: </source>
-        <translation>Sağ:  </translation>
+        <translation>Sağ: </translation>
     </message>
     <message>
         <source>Runahead for Analog Input</source>
-        <translation>Analog Girdi İçin İleri Hesaplama</translation>
+        <translation>Analog Girdi İçin İleriyi Hesaplama</translation>
     </message>
     <message>
         <source>Runs the software renderer in parallel for VRAM readbacks. On some systems, this may result in greater performance when using graphical enhancements with the hardware renderer.</source>
@@ -14653,7 +14702,7 @@ Hata şuydu:</translation>
     </message>
     <message>
         <source>Scaled Interlacing</source>
-        <translation>Orantılı Interlacing</translation>
+        <translation>Ölçeklenmiş Geçmeli Tarama</translation>
     </message>
     <message>
         <source>Scales line skipping in interlaced rendering to the internal resolution, making it less noticeable. Usually safe to enable.</source>
@@ -14705,7 +14754,7 @@ Hata şuydu:</translation>
     </message>
     <message>
         <source>Select BIOS Image</source>
-        <translation>BIOS Görüntüsünü Seç</translation>
+        <translation>BIOS Dosyasını Seç</translation>
     </message>
     <message>
         <source>Select Button</source>
@@ -14713,7 +14762,7 @@ Hata şuydu:</translation>
     </message>
     <message>
         <source>Select Disc for {}</source>
-        <translation>{} İçin CD Seçin</translation>
+        <translation>{} İçin Disk Seçin</translation>
     </message>
     <message>
         <source>Select from the list of preset borders, or manually specify a custom configuration.</source>
@@ -14729,7 +14778,7 @@ Hata şuydu:</translation>
     </message>
     <message>
         <source>Selects the backend to use for rendering the console/game visuals.</source>
-        <translation>Oyunun görüntülerini çizerken kullanılacak arkayüzü seçer.</translation>
+        <translation>Konsolun görüntüsünü oluşturmak için kullanılacak grafik arka ucunu seçer.</translation>
     </message>
     <message>
         <source>Selects the color style to be used for Big Picture UI.</source>
@@ -14801,11 +14850,11 @@ Hata şuydu:</translation>
     </message>
     <message>
         <source>Show Nearby</source>
-        <translation>Yakındakini Göster</translation>
+        <translation>Yakındakileri Göster</translation>
     </message>
     <message>
         <source>Shows a notification or icons in the selected location when a challenge/primed achievement is active.</source>
-        <translation>Bir meydan okuma veya hazırlanmış başarım etkinken seçilen konumda bildirim ya da simgeler gösterir.</translation>
+        <translation>Meydan okuma veya tetiklenmeye hazır bir başarım etkinken seçili konumda bildirim ya da simgeler gösterir.</translation>
     </message>
     <message>
         <source>Shows a popup in the selected location when progress towards a measured achievement changes.</source>
@@ -14813,15 +14862,15 @@ Hata şuydu:</translation>
     </message>
     <message>
         <source>Shows a timer in the selected location when leaderboard challenges are active.</source>
-        <translation>Liderlik tablosu meydan okumaları etkinken seçilen konumda zamanlayıcı gösterir.</translation>
+        <translation>Liderlik tablosu denemeleri sürerken seçili konumda bir zamanlayıcı gösterir.</translation>
     </message>
     <message>
         <source>Shows on-screen-display messages when events occur. Errors and warnings are still displayed regardless of this setting.</source>
-        <translation>Olaylar gerçekleştiğinde ekran üstü görüntü mesajlarını gösterir. Bu ayardan bağımsız olarak hatalar ve uyarılar görüntülenmeye devam eder.</translation>
+        <translation>Olaylar gerçekleştiğinde ekranda bildirim gösterir. Hatalar ve uyarılar bu ayardan bağımsız olarak gösterilmeye devam eder.</translation>
     </message>
     <message>
         <source>Shows the host&apos;s CPU usage of each system thread in the top-right corner of the display.</source>
-        <translation>İşlemci kullanımınızı iş parçaları göz önüne alınarak ekranınızın sağ üstünde gösterir.</translation>
+        <translation>Her sistem iş parçacığının ana sistemdeki CPU kullanımını ekranın sağ üst köşesinde gösterir.</translation>
     </message>
     <message>
         <source>Shows titles underneath the images in the game grid view.</source>
@@ -14832,16 +14881,12 @@ Hata şuydu:</translation>
         <translation>Oyunlarda başarımlar bulunduğunda veya oyunlarda ustalaşıldığında oyun ızgarasında kupa simgeleri gösterir.</translation>
     </message>
     <message>
-        <source>Size: </source>
-        <translation>Boyut:  </translation>
-    </message>
-    <message>
         <source>Smooth Scrolling</source>
         <translation>Yumuşak Kaydırma</translation>
     </message>
     <message>
         <source>Smooths out blockyness between colour transitions in 24-bit content, usually FMVs.</source>
-        <translation>24-Bit formatındaki içeriklerdeki (genellikle fmv ara sahneler) renkler arası kareleşmeyi yumuşatır.</translation>
+        <translation>Genellikle FMV olan 24 bit içeriklerdeki renk geçişlerinde görülen bloklaşmayı azaltır.</translation>
     </message>
     <message>
         <source>Smooths out the blockiness of magnified textures on 2D objects.</source>
@@ -14909,7 +14954,7 @@ Hata şuydu:</translation>
     </message>
     <message>
         <source>Textures Directory</source>
-        <translation>Kaplamalar Dizini</translation>
+        <translation>Dokular Dizini</translation>
     </message>
     <message>
         <source>The BIOS file &apos;{}&apos; is already installed. Do you want to overwrite it?</source>
@@ -14925,7 +14970,7 @@ Hata şuydu:</translation>
     </message>
     <message>
         <source>The unlock state for &apos;{}&apos; will be removed. This cannot be undone.</source>
-        <translation>&apos;{}&apos; için kilit açma durumu kaldırılacak. Bu işlem geri alınamaz.</translation>
+        <translation>&apos;{}&apos; başarımının kazanıldığına dair kayıt kaldırılacak. Bu işlem geri alınamaz.</translation>
     </message>
     <message>
         <source>Theme</source>
@@ -14934,10 +14979,6 @@ Hata şuydu:</translation>
     <message>
         <source>This game was not scanned by DuckStation. Some functionality is not available.</source>
         <translation>Bu oyun DuckStation tarafından taranmadı. Bazı işlevler kullanılamıyor.</translation>
-    </message>
-    <message>
-        <source>Time Played: </source>
-        <translation>Oynanan Süre: </translation>
     </message>
     <message>
         <source>Title (*)</source>
@@ -14953,19 +14994,19 @@ Hata şuydu:</translation>
     </message>
     <message>
         <source>Toggles the macro when the button is pressed, instead of held.</source>
-        <translation>Makroyu tuşa basılınca aç/kapa yap basılı tutulunca değil.</translation>
+        <translation>Düğmeye kısa süre basarak makroyu etkinleştirir veya devre dışı bırakır. Düğmeyi basılı tutmak gerekmez.</translation>
     </message>
     <message>
         <source>Top: </source>
-        <translation>Üst:  </translation>
+        <translation>Üst: </translation>
     </message>
     <message>
         <source>Track</source>
-        <translation>Parça</translation>
+        <translation>Disk İzi</translation>
     </message>
     <message>
         <source>Track hash copied to clipboard.</source>
-        <translation>Parça karması panoya kopyalandı.</translation>
+        <translation>Disk izinin karma değeri panoya kopyalandı.</translation>
     </message>
     <message>
         <source>Tries to detect FMVs and disable read speedup during games that don&apos;t use XA streaming audio.</source>
@@ -14973,7 +15014,7 @@ Hata şuydu:</translation>
     </message>
     <message>
         <source>Trigger</source>
-        <translation>Tetik</translation>
+        <translation>Tetikleyici</translation>
     </message>
     <message>
         <source>Ungrouped</source>
@@ -14997,7 +15038,7 @@ Hata şuydu:</translation>
     </message>
     <message>
         <source>Use Separate Disc Settings</source>
-        <translation>Ayrı CD Ayarlarını kullan</translation>
+        <translation>Her Disk İçin Ayrı Ayarlar Kullan</translation>
     </message>
     <message>
         <source>Use This Directory</source>
@@ -15033,7 +15074,7 @@ Hata şuydu:</translation>
     </message>
     <message>
         <source>Uses separate game settings for each disc of multi-disc games. Can only be set on the first/main disc.</source>
-        <translation>Birden çok CD kullanan oyunlar için her CD&apos;ye özel oyun ayarları kullanır. Bu ayar sadece ana/ilk CD&apos;de ayarlanabilir.</translation>
+        <translation>Çok diskli oyunlarda her disk için ayrı oyun ayarları kullanır. Bu seçenek yalnızca ilk, yani ana diskte ayarlanabilir.</translation>
     </message>
     <message>
         <source>Utilizes the chosen frame rate regardless of the game&apos;s setting.</source>
@@ -15065,7 +15106,7 @@ Hata şuydu:</translation>
     </message>
     <message>
         <source>Widescreen Rendering</source>
-        <translation>Geniş Ekran Çizim</translation>
+        <translation>Geniş Ekran Çizimi</translation>
     </message>
     <message>
         <source>Minimal Output Latency</source>
@@ -15093,7 +15134,7 @@ Hata şuydu:</translation>
     </message>
     <message>
         <source>&lt;not computed&gt;</source>
-        <translation>Hesaplanmamış</translation>
+        <translation>&lt;hesaplanmadı&gt;</translation>
     </message>
     <message>
         <source>A resume save state was found for this game, but it is corrupted and cannot be loaded:
@@ -15113,15 +15154,11 @@ Durum kaydını silip oyunu yine de başlatmak istiyor musunuz?</translation>
     </message>
     <message>
         <source>Achievement Unlocks Unconfirmed</source>
-        <translation>Başarım Açmaları Doğrulanmadı</translation>
-    </message>
-    <message>
-        <source>Achievements: </source>
-        <translation>Başarımlar: </translation>
+        <translation>Başarım Kazanımları Onaylanmadı</translation>
     </message>
     <message>
         <source>Activates runahead when analog input changes, which significantly increases system requirements.</source>
-        <translation>Analog girdi değiştiğinde ileri hesaplamayı etkinleştirir; bu, sistem gereksinimlerini önemli ölçüde artırır.</translation>
+        <translation>Analog girdi değiştiğinde ileriyi hesaplamayı etkinleştirir. Bu, sistem gereksinimlerini önemli ölçüde artırır.</translation>
     </message>
     <message>
         <source>Advanced Display Options</source>
@@ -15137,7 +15174,7 @@ Durum kaydını silip oyunu yine de başlatmak istiyor musunuz?</translation>
     </message>
     <message>
         <source>Alpha Blending</source>
-        <translation>Alpha Blending/Saydamlık Karıştırma</translation>
+        <translation>Alfa Harmanlama</translation>
     </message>
     <message>
         <source>Always Track Uploads</source>
@@ -15157,7 +15194,7 @@ Durum kaydını silip oyunu yine de başlatmak istiyor musunuz?</translation>
     </message>
     <message>
         <source>Applies a blur effect to the background behind on-screen messages to improve readability.</source>
-        <translation>Okunabilirliği artırmak için ekran üstü mesajların arkasındaki arka plana bulanıklık efekti uygular.</translation>
+        <translation>Okunabilirliği artırmak için ekrandaki mesajların arka planını bulanıklaştırır.</translation>
     </message>
     <message>
         <source>Applies a blur effect to the background when a menu is open to improve readability.</source>
@@ -15197,7 +15234,7 @@ Durum kaydını silip oyunu yine de başlatmak istiyor musunuz?</translation>
     </message>
     <message>
         <source>Bottom: </source>
-        <translation>Alt:  </translation>
+        <translation>Alt: </translation>
     </message>
     <message>
         <source>Brings later polygons closer to the camera, in millionths of depth. Reduces flickering of decals.</source>
@@ -15249,7 +15286,7 @@ Durum kaydını silip oyunu yine de başlatmak istiyor musunuz?</translation>
     </message>
     <message>
         <source>Clears all cached images in the web cache.</source>
-        <translation>Web önbelleğindeki tüm önbelleğe alınmış görselleri temizler.</translation>
+        <translation>Web önbelleğindeki tüm görselleri temizler.</translation>
     </message>
     <message>
         <source>Close Without Saving</source>
@@ -15257,7 +15294,7 @@ Durum kaydını silip oyunu yine de başlatmak istiyor musunuz?</translation>
     </message>
     <message>
         <source>Close and Save State</source>
-        <translation>Kapat ve Durumunu Kaydet</translation>
+        <translation>Kapat ve Durum Kaydı Oluştur</translation>
     </message>
     <message>
         <source>Cobalt Sky</source>
@@ -15285,11 +15322,11 @@ Durum kaydını silip oyunu yine de başlatmak istiyor musunuz?</translation>
     </message>
     <message>
         <source>Dump Replaced Textures</source>
-        <translation>Değiştirilen Kaplamaları Kaydet</translation>
+        <translation>Değiştirilen Dokuların Dökümünü Al</translation>
     </message>
     <message>
         <source>Dumps textures that have replacements already loaded.</source>
-        <translation>Değiştirme dokuları zaten yüklenmiş olan kaplamaları dosyaya kaydeder.</translation>
+        <translation>Yerine kullanılacak dokular önceden yüklenmişse özgün dokuların dökümünü alır.</translation>
     </message>
     <message>
         <source>Enable GPU-Based Validation</source>
@@ -15301,15 +15338,15 @@ Durum kaydını silip oyunu yine de başlatmak istiyor musunuz?</translation>
     </message>
     <message>
         <source>Enable Texture Cache</source>
-        <translation>Texture/Kaplama Önbelleği Aç</translation>
+        <translation>Doku Önbelleğini Aç</translation>
     </message>
     <message>
         <source>Enable Texture Dumping</source>
-        <translation>Texture/Kaplama Kaydetmeyi Aç</translation>
+        <translation>Doku Dökümünü Etkinleştir</translation>
     </message>
     <message>
         <source>Enable Texture Replacements</source>
-        <translation>Texture/Kaplama Değiştirmeyi Aç</translation>
+        <translation>Doku Değiştirmeyi Aç</translation>
     </message>
     <message>
         <source>Enable VRAM Write Dumping</source>
@@ -15321,7 +15358,7 @@ Durum kaydını silip oyunu yine de başlatmak istiyor musunuz?</translation>
     </message>
     <message>
         <source>Enables caching of guest textures, required for texture replacement.</source>
-        <translation>Emüle edilen sistemin kaplamalarını önbelleğe almayı etkinleştirir; kaplama değiştirme için gereklidir.</translation>
+        <translation>Emüle edilen sistemin dokularını önbelleğe alır. Doku değiştirme için gereklidir.</translation>
     </message>
     <message>
         <source>Enables depth testing for semi-transparent polygons. Usually these include shadows, and tend to clip through the ground when depth testing is enabled.</source>
@@ -15329,7 +15366,7 @@ Durum kaydını silip oyunu yine de başlatmak istiyor musunuz?</translation>
     </message>
     <message>
         <source>Enables dumping of textures to image files, which can be replaced. Not compatible with all games.</source>
-        <translation>Kaplamaların değiştirilebilecek resim dosyalarına kaydedilmesini etkinleştirir. Tüm oyunlarla uyumlu değildir.</translation>
+        <translation>Dokuları değiştirilebilir görüntü dosyaları olarak kaydetmeyi sağlar. Tüm oyunlarla uyumlu değildir.</translation>
     </message>
     <message>
         <source>Enables loading of cheats for this game from DuckStation&apos;s database.</source>
@@ -15337,7 +15374,7 @@ Durum kaydını silip oyunu yine de başlatmak istiyor musunuz?</translation>
     </message>
     <message>
         <source>Enables loading of replacement textures. Not compatible with all games.</source>
-        <translation>Texture/Kaplama paketlerinin yüklenmesine izin verir. Tüm oyunlarla uyumlu olmayabilir.</translation>
+        <translation>Değiştirme dokularının yüklenmesini sağlar. Tüm oyunlarla uyumlu değildir.</translation>
     </message>
     <message>
         <source>Enables smooth scrolling of menus in the Big Picture UI.</source>
@@ -15361,7 +15398,7 @@ Durum kaydını silip oyunu yine de başlatmak istiyor musunuz?</translation>
     </message>
     <message>
         <source>Failed to save controller preset &apos;{}&apos;.</source>
-        <translation>Kol profili kaydedilemedi &apos;{}&apos;.</translation>
+        <translation>&apos;{}&apos; adlı oyun kolu profili kaydedilemedi.</translation>
     </message>
     <message>
         <source>Fast Forward Boot</source>
@@ -15369,11 +15406,11 @@ Durum kaydını silip oyunu yine de başlatmak istiyor musunuz?</translation>
     </message>
     <message>
         <source>Fast Forward Memory Card Access</source>
-        <translation>Hafıza Kartı Yazma/Okuma Hızlandırması</translation>
+        <translation>Hafıza Kartına Erişirken İleri Sar</translation>
     </message>
     <message>
         <source>Fast forwards through memory card access, both loading and saving. Can reduce waiting times in games that frequently access memory cards.</source>
-        <translation>Hafıza kartlarında okuma yazma işlemini ileri sarar. Sık sık hafıza kartına erişen oyunlardaki beklemeleri azaltabilir.</translation>
+        <translation>Hafıza kartından okuma ve karta yazma sırasında emülasyonu ileri sarar. Hafıza kartına sık erişen oyunlarda bekleme süresini kısaltabilir.</translation>
     </message>
     <message>
         <source>Fast forwards through the early loading process when fast booting, saving time. Results may vary between games.</source>
@@ -15381,7 +15418,7 @@ Durum kaydını silip oyunu yine de başlatmak istiyor musunuz?</translation>
     </message>
     <message>
         <source>Forces texture upload tracking to be enabled regardless of whether it is needed.</source>
-        <translation>Gerekli olup olmadığına bakılmaksızın kaplama yüklemelerinin takibini zorla etkinleştirir.</translation>
+        <translation>Gerekli olmasa bile doku yüklemelerinin takip edilmesini sağlar.</translation>
     </message>
     <message>
         <source>Frame Rate</source>
@@ -15394,10 +15431,6 @@ Durum kaydını silip oyunu yine de başlatmak istiyor musunuz?</translation>
     <message>
         <source>Game Patches</source>
         <translation>Oyun Yamaları</translation>
-    </message>
-    <message>
-        <source>Genre: </source>
-        <translation>Tür: </translation>
     </message>
     <message>
         <source>Green Giant</source>
@@ -15424,14 +15457,6 @@ Durum kaydını silip oyunu yine de başlatmak istiyor musunuz?</translation>
         <translation>Dil</translation>
     </message>
     <message>
-        <source>Language: </source>
-        <translation>Dil: </translation>
-    </message>
-    <message>
-        <source>Last Played: </source>
-        <translation>En Son Oynanma: </translation>
-    </message>
-    <message>
         <source>Light</source>
         <translation>Açık</translation>
     </message>
@@ -15451,9 +15476,9 @@ Durum kaydını silip oyunu yine de başlatmak istiyor musunuz?</translation>
         <source>Login Failed.
 Error: {}
 Please check your username and password, and try again.</source>
-        <translation>Giriş Başarısız Oldu.
+        <translation>Giriş başarısız oldu.
 Hata: {}
-İsim ve şifrenizi kontrol edin ve tekrar deneyin.</translation>
+Kullanıcı adınızı ve şifrenizi kontrol edip tekrar deneyin.</translation>
     </message>
     <message>
         <source>Maximum Read Speedup Cycles</source>
@@ -15481,11 +15506,11 @@ Hata: {}
     </message>
     <message>
         <source>Moves this shader higher in the chain, applying it earlier.</source>
-        <translation>Shader/Görsel Efekti zincirde yukarı çıkarır. Önce o işlenir.</translation>
+        <translation>Bu gölgelendiriciyi zincirde daha yukarı taşır, böylece daha erken uygulanır.</translation>
     </message>
     <message>
         <source>Moves this shader lower in the chain, applying it later.</source>
-        <translation>Shader/Görsel Efekti zincirde aşağı indirir. Sonra o işlenir.</translation>
+        <translation>Bu gölgelendiriciyi zincirde daha aşağı taşır, böylece daha geç uygulanır.</translation>
     </message>
     <message>
         <source>Multitap</source>
@@ -15497,15 +15522,11 @@ Hata: {}
     </message>
     <message>
         <source>Mute CD Audio</source>
-        <translation>CD Müziğini Kapat</translation>
+        <translation>CD Sesini Sustur</translation>
     </message>
     <message>
         <source>Navigate</source>
         <translation>Gez</translation>
-    </message>
-    <message>
-        <source>No Game Selected</source>
-        <translation>Hiçbir Oyun Seçilmedi</translation>
     </message>
     <message>
         <source>Save State Directory</source>
@@ -15513,11 +15534,11 @@ Hata: {}
     </message>
     <message>
         <source>Save State On Game Close</source>
-        <translation>Oyun Kapatılırken Durumunu Kaydet</translation>
+        <translation>Oyun Kapatılırken Durum Kaydı Oluştur</translation>
     </message>
     <message>
         <source>Save as Serial File Names</source>
-        <translation>Seri Numaralı Dosya Adlarıyla Kaydet</translation>
+        <translation>Dosya Adı Olarak Seri Numarasını Kullan</translation>
     </message>
     <message>
         <source>Save state deleted.</source>
@@ -15681,7 +15702,7 @@ Hata: {}
     </message>
     <message>
         <source>Hash Calculation Failed</source>
-        <translation>Karma Hesaplama Başarısız</translation>
+        <translation>Karma Değeri Hesaplanamadı</translation>
     </message>
     <message>
         <source>Hotkeys</source>
@@ -15697,7 +15718,7 @@ Hata: {}
     </message>
     <message>
         <source>Ignore Drive Subcode</source>
-        <translation>Sürücü Alt Kodunu Yoksay</translation>
+        <translation>Sürücünün Alt Kanal Verisini Yoksay</translation>
     </message>
     <message>
         <source>Ignores the subchannel provided by the drive when using physical discs, instead always generating subchannel data. Can improve read reliability on some drives.</source>
@@ -15729,7 +15750,7 @@ Hata: {}
     </message>
     <message>
         <source>Install BIOS</source>
-        <translation>BIOS Kur</translation>
+        <translation>BIOS’u Kur</translation>
     </message>
     <message>
         <source>Leaderboard Trackers</source>
@@ -15737,7 +15758,7 @@ Hata: {}
     </message>
     <message>
         <source>Left: </source>
-        <translation>Sol:  </translation>
+        <translation>Sol: </translation>
     </message>
     <message>
         <source>List Compact Mode</source>
@@ -15781,7 +15802,7 @@ Hata: {}
     </message>
     <message>
         <source>No controller presets available.</source>
-        <translation>Kullanılabilir denetleyici ön ayarı yok.</translation>
+        <translation>Kullanılabilir oyun kolu profili yok.</translation>
     </message>
     <message>
         <source>No devices with LEDs were detected.</source>
@@ -15801,7 +15822,7 @@ Hata: {}
     </message>
     <message>
         <source>No save present in this slot.</source>
-        <translation>Bu slotta hiçbir kayıt yok.</translation>
+        <translation>Bu kayıt yuvasında kayıt yok.</translation>
     </message>
     <message>
         <source>No save states found.</source>
@@ -15857,7 +15878,7 @@ Hata: {}
     </message>
     <message>
         <source>On-Screen Display Message Durations</source>
-        <translation>Ekran Üstü Görüntü Mesajı Süreleri</translation>
+        <translation>Ekran Mesajlarının Süreleri</translation>
     </message>
     <message>
         <source>Only measured achievements can be pinned.</source>
@@ -15865,7 +15886,7 @@ Hata: {}
     </message>
     <message>
         <source>Open Containing Directory</source>
-        <translation>İçeren Dizini Aç</translation>
+        <translation>Bulunduğu Dizini Aç</translation>
     </message>
     <message>
         <source>Open To Game List</source>
@@ -15937,11 +15958,11 @@ Hata: {}
     </message>
     <message>
         <source>Pause On Focus Loss</source>
-        <translation>Başka Pencere Seçiliyken Durdur</translation>
+        <translation>Odak Kaybolduğunda Duraklat</translation>
     </message>
     <message>
         <source>Pause On Start</source>
-        <translation>Başlangıçta Durdur</translation>
+        <translation>Başlangıçta Duraklat</translation>
     </message>
     <message>
         <source>Pauses the emulator when a game is started.</source>
@@ -15949,7 +15970,7 @@ Hata: {}
     </message>
     <message>
         <source>Pauses the emulator when you minimize the window or switch to another application, and unpauses when you switch back.</source>
-        <translation>Pencere küçültülünce ya da başka bir uygulamaya geçilince oyun otomatik duraklatılır ve geri gelinince otomatik başlatılır.</translation>
+        <translation>Pencereyi küçülttüğünüzde veya başka bir uygulamaya geçtiğinizde emülatörü duraklatır. Geri döndüğünüzde emülasyona devam eder.</translation>
     </message>
     <message>
         <source>Per-Game Configuration</source>
@@ -15961,7 +15982,7 @@ Hata: {}
     </message>
     <message>
         <source>Performance enhancement - jumps directly between blocks instead of returning to the dispatcher.</source>
-        <translation>Performans iyileştirmesi - görevlendiriciyi kullanmadan kodsal bloklar arası direk atlar.</translation>
+        <translation>Performansı artırmak için dağıtıcıya dönmek yerine doğrudan kod blokları arasında atlar.</translation>
     </message>
     <message>
         <source>Perspective Correct Colors</source>
@@ -15985,7 +16006,7 @@ Hata: {}
     </message>
     <message>
         <source>Plays sound effects for events such as achievement unlocks and leaderboard submissions.</source>
-        <translation>Başarım kazanmaları ve lider tahtası girdilerinde ses efektleri çalar.</translation>
+        <translation>Başarım kazanıldığında veya liderlik tablosuna sonuç gönderildiğinde olduğu gibi, belirli olaylarda ses efektleri çalar.</translation>
     </message>
     <message>
         <source>Plays sound effects when navigating and activating menus.</source>
@@ -15993,7 +16014,7 @@ Hata: {}
     </message>
     <message>
         <source>Please enter your user name and password for retroachievements.org below. Your password will not be saved in DuckStation, an access token will be generated and used instead.</source>
-        <translation>Lütfen retroachievements.org için kullanıcı adı ve parolanızı giriniz. Şifreniz DuckStation programında saklanmayacak onun yerine token bazlı kimlik doğrulama kodu üretilip kullanılacak.</translation>
+        <translation>Lütfen aşağıya retroachievements.org kullanıcı adınızı ve şifrenizi girin. Şifreniz DuckStation’da saklanmayacak. Bunun yerine bir erişim belirteci oluşturulup kullanılacak.</translation>
     </message>
     <message>
         <source>Port {} Controller Type</source>
@@ -16010,7 +16031,7 @@ Hata: {}
     </message>
     <message>
         <source>Post-processing shaders reloaded.</source>
-        <translation>Görsel efekt shaderları tekrar yüklendi.</translation>
+        <translation>Görsel efekt gölgelendiricileri yeniden yüklendi.</translation>
     </message>
     <message>
         <source>Prefer OpenGL ES Context</source>
@@ -16022,7 +16043,7 @@ Hata: {}
     </message>
     <message>
         <source>Preload Images to RAM</source>
-        <translation>Disk Görüntülerini RAM&apos;e Önceden Yükle</translation>
+        <translation>Disk Kalıplarını RAM’e Önceden Yükle</translation>
     </message>
     <message>
         <source>Preload Replacement Textures</source>
@@ -16068,9 +16089,9 @@ Hata: {}
         <source>{0} achievement unlocks have not been confirmed by the server. Continuing to {1} will result in loss of these unlocks. Once network connectivity has been re-established, these unlocks will be confirmed automatically.
 
 Do you want to {1} anyway?</source>
-        <translation>{0} başarım açılımı sunucu tarafından doğrulanmadı. {1} işlemine devam ederseniz bu açılımlar kaybolacak. Ağ bağlantısı yeniden kurulduğunda bu açılımlar otomatik olarak doğrulanacaktır.
+        <translation>{0} başarımın kazanıldığı sunucu tarafından onaylanmadı. Şimdi “{1}” işlemini yaparsanız bu kazanımları kaybedersiniz. Ağ bağlantısı yeniden kurulduğunda kazanımlar otomatik olarak onaylanır.
 
-Yine de {1} işlemine devam etmek istiyor musunuz?</translation>
+Yine de “{1}” işlemini yapmak istiyor musunuz?</translation>
     </message>
     <message>
         <source>{0} inputs, {1} frames</source>
@@ -16094,11 +16115,15 @@ Yine de {1} işlemine devam etmek istiyor musunuz?</translation>
     </message>
     <message>
         <source>Preserve Projection Precision</source>
-        <translation>Yansıtma Hassasiyetini Koru</translation>
+        <translation>Projeksiyon Hassasiyetini Koru</translation>
+    </message>
+    <message>
+        <source>%d Frames</source>
+        <translation>%d Kare</translation>
     </message>
     <message>
         <source>Adds additional precision to PGXP data post-projection. May improve visuals in some games. Automatic uses the game database setting.</source>
-        <translation>Yansıtma sonrasında PGXP verilerine ek hassasiyet kazandırır. Bazı oyunlarda görüntüyü iyileştirebilir. Otomatik seçeneği oyun veritabanındaki ayarı kullanır.</translation>
+        <translation>Projeksiyondan sonra PGXP verilerinin hassasiyetini artırır. Bazı oyunlarda görüntüyü iyileştirebilir. Otomatik seçeneği oyun veritabanındaki ayarı kullanır.</translation>
     </message>
     <message>
         <source>All unpromoted achievement progress for the current game will be removed. This cannot be undone.</source>
@@ -16130,7 +16155,7 @@ Yine de {1} işlemine devam etmek istiyor musunuz?</translation>
     </message>
     <message>
         <source>Prevents the screen saver from activating and the host from sleeping while emulation is running.</source>
-        <translation>Emülasyon sırasında ekran koruyucusunun ve bilgisayarın uyku moduna geçmesini engeller.</translation>
+        <translation>Emülasyon çalışırken ekran koruyucusunun devreye girmesini ve ana sistemin uyku moduna geçmesini engeller.</translation>
     </message>
     <message>
         <source>Provides vibration and LED control support over Bluetooth.</source>
@@ -16146,7 +16171,7 @@ Yine de {1} işlemine devam etmek istiyor musunuz?</translation>
     </message>
     <message>
         <source>Read Speedup</source>
-        <translation>CD Okuma Hızlandırma</translation>
+        <translation>CD Okuma Hızlandırması</translation>
     </message>
     <message>
         <source>Readahead Sectors</source>
@@ -16162,11 +16187,11 @@ Yine de {1} işlemine devam etmek istiyor musunuz?</translation>
     </message>
     <message>
         <source>Reduces &quot;wobbly&quot; polygons by attempting to preserve the fractional component through memory transfers.</source>
-        <translation>Hafıza arasındaki koordinat küsüratlarını koruyarak modellerin titremesini azaltır.</translation>
+        <translation>Bellek aktarımları sırasında kesirli kısmı korumaya çalışarak poligonların titremesini azaltır.</translation>
     </message>
     <message>
         <source>Reduces hitches in emulation by reading/decompressing CD data asynchronously on a worker thread.</source>
-        <translation>CD verilerini bir iş parçacığında eşzamansız okuyarak/sıkıştırmasını açarak emülasyondaki takılmaları azaltır.</translation>
+        <translation>CD verilerini arka plandaki bir iş parçacığında eşzamansız okuyup açarak emülasyondaki takılmaları azaltır.</translation>
     </message>
     <message>
         <source>Reduces input latency by delaying the start of frame until closer to the presentation time.</source>
@@ -16178,23 +16203,19 @@ Yine de {1} işlemine devam etmek istiyor musunuz?</translation>
     </message>
     <message>
         <source>Reduces the size of save states by compressing the data before saving.</source>
-        <translation>Durum kayıtlarını kaydetmeden önce sıkıştırarak boyutlarını azaltmaya çalışır.</translation>
+        <translation>Verileri kaydetmeden önce sıkıştırarak durum kayıtlarının boyutunu azaltır.</translation>
     </message>
     <message>
         <source>Region</source>
         <translation>Bölge</translation>
     </message>
     <message>
-        <source>Region: </source>
-        <translation>Bölge: </translation>
-    </message>
-    <message>
         <source>Reload Shaders</source>
-        <translation>Tekrar Yükle Shaderları</translation>
+        <translation>Gölgelendiricileri Yeniden Yükle</translation>
     </message>
     <message>
         <source>Reloads the shaders from disk, applying any changes.</source>
-        <translation>Shaderleri/görsel efektleri bilgisayarınızdan tekrar yükler. Değişiklikler hemen işlenir.</translation>
+        <translation>Gölgelendiricileri diskten yeniden yükleyip değişiklikleri uygular.</translation>
     </message>
     <message>
         <source>Remove From Chain</source>
@@ -16206,7 +16227,7 @@ Yine de {1} işlemine devam etmek istiyor musunuz?</translation>
     </message>
     <message>
         <source>Removed stage {} ({}).</source>
-        <translation>Şu aşama kaldırıldı {} ({}).</translation>
+        <translation>{}. aşama ({}) kaldırıldı.</translation>
     </message>
     <message>
         <source>Removes the scale of each object&apos;s transform from depth values. Fixes missing geometry in some games, but breaks others. Automatic uses the game database setting.</source>
@@ -16214,11 +16235,11 @@ Yine de {1} işlemine devam etmek istiyor musunuz?</translation>
     </message>
     <message>
         <source>Removes this shader from the chain.</source>
-        <translation>Bu shaderı/görsel efekti zincirden çıkarır.</translation>
+        <translation>Bu gölgelendiriciyi zincirden çıkarır.</translation>
     </message>
     <message>
         <source>Renames existing save states when saving to a backup file.</source>
-        <translation>Yedek dosyaya kayıt yapılırken eldeki durum kayıtlarını tekrardan isimlendirir.</translation>
+        <translation>Yeni bir durum kaydı oluşturulurken önceki kaydı yedek dosya olarak yeniden adlandırır.</translation>
     </message>
     <message>
         <source>Rendering</source>
@@ -16230,15 +16251,15 @@ Yine de {1} işlemine devam etmek istiyor musunuz?</translation>
     </message>
     <message>
         <source>Reset Play Time</source>
-        <translation>Oynama Süresini Resetle</translation>
+        <translation>Oynama Süresini Sıfırla</translation>
     </message>
     <message>
         <source>Reset Settings</source>
-        <translation>Ayarları Resetle</translation>
+        <translation>Ayarları Sıfırla</translation>
     </message>
     <message>
         <source>Resets all configuration to defaults (including bindings).</source>
-        <translation>Tüm ayarları varsayılanlara resetler (tuş atamaları dahil).</translation>
+        <translation>Tüm yapılandırmayı tuş atamaları dahil varsayılan değerlere sıfırlar.</translation>
     </message>
     <message>
         <source>Resume Game</source>
@@ -16253,8 +16274,24 @@ Yine de {1} işlemine devam etmek istiyor musunuz?</translation>
         <translation>Geri Sarma Kayıt Aralığı</translation>
     </message>
     <message>
+        <source>Rewind Save Slots</source>
+        <translation>Geri Sarma Kayıt Yuvası Sayısı</translation>
+    </message>
+    <message>
+        <source>Rewind for {0} frames, lasting {1:.2f} seconds will require {2} of RAM and {3} of VRAM.</source>
+        <translation>{0} kare ({1:.2f} saniye) geri sarmak için {2} RAM ve {3} VRAM gerekir.</translation>
+    </message>
+    <message>
+        <source>Rewind for {0} frames, lasting {1:.2f} seconds will require {2} of RAM.</source>
+        <translation>{0} kare ({1:.2f} saniye) geri sarmak için {2} RAM gerekir.</translation>
+    </message>
+    <message>
+        <source>Rewind is disabled because runahead is enabled. Runahead will significantly increase system requirements.</source>
+        <translation>İleriyi hesaplama etkin olduğu için geri sarma devre dışı. İleriyi hesaplama, sistem gereksinimlerini önemli ölçüde artırır.</translation>
+    </message>
+    <message>
         <source>Round Upscaled Texture Coordinates</source>
-        <translation>Büyütülmüş Kaplama Koordinatlarını Yuvarla</translation>
+        <translation>Büyütülmüş Doku Koordinatlarını Yuvarla</translation>
     </message>
     <message>
         <source>Rounds texture coordinates instead of flooring when upscaling. Can fix misaligned textures in some games, but break others, and is incompatible with texture filtering.</source>
@@ -16266,7 +16303,7 @@ Yine de {1} işlemine devam etmek istiyor musunuz?</translation>
     </message>
     <message>
         <source>Runahead/Rewind</source>
-        <translation>İleri Hesaplama/Geri Sarma</translation>
+        <translation>İleriyi Hesaplama/Geri Sarma</translation>
     </message>
     <message>
         <source>Runs the game very slightly faster or slower to match your display&apos;s refresh rate when VSync is on. Turn this off with GSync/FreeSync displays.</source>
@@ -16294,11 +16331,11 @@ Yine de {1} işlemine devam etmek istiyor musunuz?</translation>
     </message>
     <message>
         <source>Saved {}</source>
-        <translation>Kaydedildi {}</translation>
+        <translation>{} kaydedildi.</translation>
     </message>
     <message>
         <source>Saves state periodically so you can rewind any mistakes while playing.</source>
-        <translation>Periyodik olarak durum kaydı alır böylece hata yaptığınızda geri sarabilirsiniz.</translation>
+        <translation>Oynarken hata yaptığınızda geri dönebilmeniz için düzenli aralıklarla durum kaydı oluşturur.</translation>
     </message>
     <message>
         <source>Scale Idle Timeout</source>
@@ -16310,7 +16347,7 @@ Yine de {1} işlemine devam etmek istiyor musunuz?</translation>
     </message>
     <message>
         <source>Scan For New Games</source>
-        <translation>Yeni Oyunlar İçin Tara</translation>
+        <translation>Yeni Oyunları Tara</translation>
     </message>
     <message>
         <source>Scanning Subdirectories</source>
@@ -16334,7 +16371,7 @@ Yine de {1} işlemine devam etmek istiyor musunuz?</translation>
     </message>
     <message>
         <source>Select Disc</source>
-        <translation>CD Seç</translation>
+        <translation>Disk Seç</translation>
     </message>
     <message>
         <source>Select Disc Drive</source>
@@ -16342,7 +16379,7 @@ Yine de {1} işlemine devam etmek istiyor musunuz?</translation>
     </message>
     <message>
         <source>Select Disc Image</source>
-        <translation>Disk Görüntüsü Seç</translation>
+        <translation>Disk Kalıbı Seç</translation>
     </message>
     <message>
         <source>Select Game</source>
@@ -16366,7 +16403,7 @@ Yine de {1} işlemine devam etmek istiyor musunuz?</translation>
     </message>
     <message>
         <source>Selects the quality at which screenshots will be compressed.</source>
-        <translation>Ekran görüntülerinin ne kalitede kaydedileceğini seçer.</translation>
+        <translation>Ekran görüntülerinin hangi kalitede sıkıştırılacağını seçer.</translation>
     </message>
     <message>
         <source>Selects the resolution scale that will be applied to the final image. 1x will downsample to the original console resolution.</source>
@@ -16394,7 +16431,7 @@ Yine de {1} işlemine devam etmek istiyor musunuz?</translation>
     </message>
     <message>
         <source>Sets the fast forward speed. It is not guaranteed that this speed will be reached on all systems.</source>
-        <translation>İleri sarma hızını ayarlar. Sisteminizin bu hıza ulaşılabileceğinin garantisini veremeyiz.</translation>
+        <translation>İleri sarma hızını ayarlar. Her sistemin bu hıza ulaşması garanti değildir.</translation>
     </message>
     <message>
         <source>Sets the minimum delay for the &apos;Maximum&apos; read speedup level.</source>
@@ -16406,11 +16443,11 @@ Yine de {1} işlemine devam etmek istiyor musunuz?</translation>
     </message>
     <message>
         <source>Sets the target emulation speed. It is not guaranteed that this speed will be reached on all systems.</source>
-        <translation>Hedef emülasyon hızını ayarlar. Sisteminizin bu hıza ulaşılabileceğinin garantisini veremeyiz.</translation>
+        <translation>Hedef emülasyon hızını ayarlar. Her sistemin bu hıza ulaşması garanti değildir.</translation>
     </message>
     <message>
         <source>Sets the turbo speed. It is not guaranteed that this speed will be reached on all systems.</source>
-        <translation>Turbo hızını ayarlar. Sisteminizin bu hıza ulaşılabileceğinin garantisini veremeyiz.</translation>
+        <translation>Turbo hızını ayarlar. Her sistemin bu hıza ulaşması garanti değildir.</translation>
     </message>
     <message>
         <source>Sets the verbosity of messages logged. Higher levels will log more messages.</source>
@@ -16418,7 +16455,7 @@ Yine de {1} işlemine devam etmek istiyor musunuz?</translation>
     </message>
     <message>
         <source>Sets which sort of memory card image will be used for slot {}.</source>
-        <translation>{} slotu için ne tür bir hafıza kartı dosya tipinin kullanılacağını belirler.</translation>
+        <translation>{} numaralı yuvada kullanılacak hafıza kartı kalıbının türünü belirler.</translation>
     </message>
     <message>
         <source>Setting {} binding {}.</source>
@@ -16434,7 +16471,7 @@ Yine de {1} işlemine devam etmek istiyor musunuz?</translation>
     </message>
     <message>
         <source>Shader {} added as stage {}.</source>
-        <translation>Shader/Görsel Efekt {} şu aşama olarak eklendi: {}.</translation>
+        <translation>{} gölgelendiricisi {}. aşama olarak eklendi.</translation>
     </message>
     <message>
         <source>Shared Card Name</source>
@@ -16458,7 +16495,7 @@ Yine de {1} işlemine devam etmek istiyor musunuz?</translation>
     </message>
     <message>
         <source>Show FPS</source>
-        <translation>FPS Göster</translation>
+        <translation>FPS’yi Göster</translation>
     </message>
     <message>
         <source>Show Frame Number</source>
@@ -16466,7 +16503,7 @@ Yine de {1} işlemine devam etmek istiyor musunuz?</translation>
     </message>
     <message>
         <source>Show Frame Times</source>
-        <translation>Frametime Göster</translation>
+        <translation>Kare Sürelerini Göster</translation>
     </message>
     <message>
         <source>Show GPU Statistics</source>
@@ -16494,11 +16531,11 @@ Yine de {1} işlemine devam etmek istiyor musunuz?</translation>
     </message>
     <message>
         <source>Shows a background image or shader when a game isn&apos;t running. Backgrounds are located in resources/fullscreenui/backgrounds in the data directory.</source>
-        <translation>Bir oyun çalıştırılmadığında bir arkaplan ya da shader gösterir. Arkaplanlar veri dizinindeki resources/fullscreenui/backgrounds dizindedir.</translation>
+        <translation>Oyun çalışmadığında bir arka plan görseli veya gölgelendirici gösterir. Arka planlar, veri dizinindeki resources/fullscreenui/backgrounds klasöründedir.</translation>
     </message>
     <message>
         <source>Shows a visual history of frame times in the upper-left corner of the display.</source>
-        <translation>Frametime geçmişini ekranın sol üst köşesinde gösterir.</translation>
+        <translation>Kare sürelerinin geçmişini ekranın sol üst köşesinde görsel olarak gösterir.</translation>
     </message>
     <message>
         <source>Shows enhancement settings in the bottom-right corner of the screen.</source>
@@ -16518,7 +16555,7 @@ Yine de {1} işlemine devam etmek istiyor musunuz?</translation>
     </message>
     <message>
         <source>Shows persistent icons when turbo is active or when paused.</source>
-        <translation>Turbo açık veya durdurulmuşken hep ikon olarak gösterge gösterir.</translation>
+        <translation>Turbo etkinken veya emülasyon duraklatıldığında kalıcı simgeler gösterir.</translation>
     </message>
     <message>
         <source>Shows the current controller state of the system in the bottom-left corner of the display.</source>
@@ -16557,20 +16594,24 @@ Yine de {1} işlemine devam etmek istiyor musunuz?</translation>
         <translation>Girdi gecikmesini azaltmak için sistemi önceden simüle eder ve geri alıp yeniden oynatır. Sistem gereksinimleri çok yüksektir.</translation>
     </message>
     <message>
+        <source>Size</source>
+        <translation>Dosya Boyutu</translation>
+    </message>
+    <message>
         <source>Skip</source>
         <translation>Atla</translation>
     </message>
     <message>
         <source>Skip Duplicate Frame Display</source>
-        <translation>Aynı Kareleri Göstermeyi Geç</translation>
+        <translation>Yinelenen Kareleri Göstermeyi Atla</translation>
     </message>
     <message>
         <source>Skips over the busy loop that games use to wait for vertical blank.</source>
-        <translation>Oyunların dikey boşluğu beklemek için kullandığı etkin bekleme döngüsünü atlar.</translation>
+        <translation>Oyunların dikey boşluk aralığını beklemek için kullandığı etkin bekleme döngüsünü atlar.</translation>
     </message>
     <message>
         <source>Skips the presentation/display of frames that are not unique. Can result in worse frame pacing.</source>
-        <translation>Bir öncekinden farklı olmayan kareleri göstermeyi es geçer. Kare zamanlama Frame/Pacing kötüleştirebilir.</translation>
+        <translation>Yinelenen karelerin gösterimini atlar. Karelerin gösterim zamanlamasını kötüleştirebilir.</translation>
     </message>
     <message>
         <source>Slow Boot</source>
@@ -16578,7 +16619,7 @@ Yine de {1} işlemine devam etmek istiyor musunuz?</translation>
     </message>
     <message>
         <source>Smooths out the blockiness of magnified textures on 3D objects.</source>
-        <translation>Modellerdeki kare kare olan dokuları doku süzme kullanarak yumuşatır.</translation>
+        <translation>3B nesnelerdeki büyütülmüş dokuların bloklu görünümünü yumuşatır.</translation>
     </message>
     <message>
         <source>Sort By</source>
@@ -16594,7 +16635,7 @@ Yine de {1} işlemine devam etmek istiyor musunuz?</translation>
     </message>
     <message>
         <source>Specifies the amount of buffer time added, which reduces the additional sleep time introduced.</source>
-        <translation>Eklenecek Buffer/Tampon zamanını ayarlar böylece bekleme zamanını azaltır.</translation>
+        <translation>Eklenen tampon süresini belirler. Bu süre, ilave bekleme süresini azaltır.</translation>
     </message>
     <message>
         <source>Spectator Mode</source>
@@ -16606,7 +16647,7 @@ Yine de {1} işlemine devam etmek istiyor musunuz?</translation>
     </message>
     <message>
         <source>Speeds up CD-ROM reads by the specified factor. May improve loading speeds in some games, and break others.</source>
-        <translation>CD okuma hızlarını seçilen ayarda hızlandırır. Bazı oyunlarda yükleme sahnelerini kısaltabilir bazılarını bozabilir.</translation>
+        <translation>CD-ROM okuma işlemlerini belirtilen katsayıyla hızlandırır. Bazı oyunlarda yükleme sürelerini kısaltabilir, bazılarının ise çalışmasını bozabilir.</translation>
     </message>
     <message>
         <source>Speeds up CD-ROM seeks by the specified factor. May improve loading speeds in some games, and break others.</source>
@@ -16622,15 +16663,15 @@ Yine de {1} işlemine devam etmek istiyor musunuz?</translation>
     </message>
     <message>
         <source>Start BIOS</source>
-        <translation>BIOS Başlat</translation>
+        <translation>BIOS’u Başlat</translation>
     </message>
     <message>
         <source>Start Disc</source>
-        <translation>Disk Başlat</translation>
+        <translation>Diskten Başlat</translation>
     </message>
     <message>
         <source>Start File</source>
-        <translation>Dosya Başlat</translation>
+        <translation>Dosyadan Başlat</translation>
     </message>
     <message>
         <source>Start Fullscreen</source>
@@ -16638,7 +16679,7 @@ Yine de {1} işlemine devam etmek istiyor musunuz?</translation>
     </message>
     <message>
         <source>Start Game</source>
-        <translation>Oyun Başlat</translation>
+        <translation>Oyunu Başlat</translation>
     </message>
     <message>
         <source>Start a game from a disc in your PC&apos;s DVD drive.</source>
@@ -16646,7 +16687,7 @@ Yine de {1} işlemine devam etmek istiyor musunuz?</translation>
     </message>
     <message>
         <source>Start the console without any disc inserted.</source>
-        <translation>Konsolu CD takmadan başlat.</translation>
+        <translation>Konsolu disk takmadan başlatır.</translation>
     </message>
     <message>
         <source>Step {} of {}</source>
@@ -16654,7 +16695,7 @@ Yine de {1} işlemine devam etmek istiyor musunuz?</translation>
     </message>
     <message>
         <source>Stops games from timing out while waiting for vertical blank when overclocking.</source>
-        <translation>Hız aşırtma sırasında dikey boşluğu beklerken oyunların zaman aşımına uğramasını önler.</translation>
+        <translation>Hız aşırtma sırasında oyunların dikey boşluk aralığını beklerken zaman aşımına uğramasını önler.</translation>
     </message>
     <message>
         <source>Stretch Mode</source>
@@ -16674,7 +16715,11 @@ Yine de {1} işlemine devam etmek istiyor musunuz?</translation>
     </message>
     <message>
         <source>Sync To Host Refresh Rate</source>
-        <translation>Bilgisayar Sisteminin Ekran Tazeleme Hızına Eşitle</translation>
+        <translation>Ana Sistemin Ekran Yenileme Hızına Eşitle</translation>
+    </message>
+    <message>
+        <source>Synthwave</source>
+        <translation>Synthwave</translation>
     </message>
     <message>
         <source>Temporarily disables all enhancements, useful when testing.</source>
@@ -16686,7 +16731,7 @@ Yine de {1} işlemine devam etmek istiyor musunuz?</translation>
     </message>
     <message>
         <source>Texture Replacements</source>
-        <translation>Doku Paketleri</translation>
+        <translation>Doku Değiştirme</translation>
     </message>
     <message>
         <source>The SDL input source supports most controllers.</source>
@@ -16694,7 +16739,15 @@ Yine de {1} işlemine devam etmek istiyor musunuz?</translation>
     </message>
     <message>
         <source>The audio backend determines how frames produced by the emulator are submitted to the host.</source>
-        <translation>Ses arka ucu, emülatörün ürettiği ses karelerinin sisteme nasıl iletileceğini belirler.</translation>
+        <translation>Ses arayüzü, emülatörün ürettiği ses karelerinin ana sisteme nasıl iletileceğini belirler.</translation>
+    </message>
+    <message>
+        <source>The configuration for this game will be replaced by the current global settings.
+
+Any current setting values will be overwritten.</source>
+        <translation>Bu oyunun yapılandırması, mevcut evrensel ayarlarla değiştirilecek.
+
+Mevcut ayar değerlerinin üzerine yazılacak.</translation>
     </message>
     <message>
         <source>The selected memory card image will be used in shared mode for this slot.</source>
@@ -16705,8 +16758,12 @@ Yine de {1} işlemine devam etmek istiyor musunuz?</translation>
         <translation>Ayrı İş Parçacıklı Çizim</translation>
     </message>
     <message>
+        <source>Time Played</source>
+        <translation>Oynama Süresi</translation>
+    </message>
+    <message>
         <source>Title</source>
-        <translation>İsim</translation>
+        <translation>Başlık</translation>
     </message>
     <message>
         <source>Toggle Analog</source>
@@ -16734,7 +16791,7 @@ Yine de {1} işlemine devam etmek istiyor musunuz?</translation>
     </message>
     <message>
         <source>Turbo Speed</source>
-        <translation>Turbo Hız</translation>
+        <translation>Turbo Hızı</translation>
     </message>
     <message>
         <source>Type</source>
@@ -16749,20 +16806,16 @@ Yine de {1} işlemine devam etmek istiyor musunuz?</translation>
         <translation>Bilinmiyor</translation>
     </message>
     <message>
-        <source>Unknown File Size</source>
-        <translation>Bilinmeyen Dosya Boyutu</translation>
-    </message>
-    <message>
         <source>Unlimited</source>
         <translation>Sınırsız</translation>
     </message>
     <message>
         <source>Unpromoted achievement unlock reset.</source>
-        <translation>Yükseltilmemiş başarımın kilidi sıfırlandı.</translation>
+        <translation>Yükseltilmemiş başarımın kazanım kaydı sıfırlandı.</translation>
     </message>
     <message>
         <source>Unpromoted achievement unlocks reset.</source>
-        <translation>Yükseltilmemiş başarımların kilitleri sıfırlandı.</translation>
+        <translation>Yükseltilmemiş başarımların kazanım kayıtları sıfırlandı.</translation>
     </message>
     <message>
         <source>Updates the database for achievements shown in the game list.</source>
@@ -16786,11 +16839,15 @@ Yine de {1} işlemine devam etmek istiyor musunuz?</translation>
     </message>
     <message>
         <source>Use Single Card For Multi-Disc Games</source>
-        <translation>Çoklu CD Kullanan Oyunlarda Tek Kart Kullan</translation>
+        <translation>Çok Diskli Oyunlarda Tek Kart Kullan</translation>
+    </message>
+    <message>
+        <source>Use Software Renderer (Low VRAM Mode)</source>
+        <translation>Yazılımsal çiziciyi kullan (düşük VRAM modu)</translation>
     </message>
     <message>
         <source>Use Software Renderer For Readbacks</source>
-        <translation>Readbackler İçin Yazılımsal Çiziciyi Kullan</translation>
+        <translation>Geri Okumalar İçin Yazılımsal Çiziciyi Kullan</translation>
     </message>
     <message>
         <source>Uses a blit presentation model instead of flipping. This may be needed on some systems.</source>
@@ -16806,7 +16863,7 @@ Yine de {1} işlemine devam etmek istiyor musunuz?</translation>
     </message>
     <message>
         <source>Uses native resolution coordinates for 2D polygons, instead of precise coordinates. Can fix misaligned UI in some games, but otherwise should be left disabled.</source>
-        <translation>2D poligonların 1x olan yani çözünürlük iyileştirmesi olmadan olan koordinatlarını kullanır. Hizası kayık arayüzleri düzeltebilir yoksa kapalı kalmalıdır.</translation>
+        <translation>2B poligonlar için hassas koordinatlar yerine doğal çözünürlük koordinatlarını kullanır. Bazı oyunlarda yanlış hizalanmış arayüz öğelerini düzeltebilir. Bunun dışında kapalı bırakılmalıdır.</translation>
     </message>
     <message>
         <source>Uses perspective-correct interpolation for colors, which can improve visuals in some games.</source>
@@ -16815,6 +16872,10 @@ Yine de {1} işlemine devam etmek istiyor musunuz?</translation>
     <message>
         <source>Uses perspective-correct interpolation for texture coordinates, straightening out warped textures.</source>
         <translation>Doku koordinatları için perspektif düzeltmeli ara değerleme kullanarak eğrilmiş dokuları düzeltir.</translation>
+    </message>
+    <message>
+        <source>Uses the software renderer when creating rewind states to prevent additional VRAM usage. Especially useful when upscaling.</source>
+        <translation>Geri sarma için durum kaydı oluştururken ek VRAM kullanımını önlemek üzere yazılımsal çiziciyi kullanır. Özellikle işleme çözünürlüğü yükseltildiğinde yararlıdır.</translation>
     </message>
     <message>
         <source>Value Range</source>
@@ -16826,7 +16887,7 @@ Yine de {1} işlemine devam etmek istiyor musunuz?</translation>
     </message>
     <message>
         <source>Verifying Image</source>
-        <translation>Görüntü Doğrulanıyor</translation>
+        <translation>Disk Kalıbı Doğrulanıyor</translation>
     </message>
     <message>
         <source>Vertex Cache</source>
@@ -16858,11 +16919,11 @@ Yine de &quot;{0}&quot; işlemine devam etmek istiyor musunuz?</translation>
     </message>
     <message>
         <source>When enabled and logged in, DuckStation will scan for achievements on startup.</source>
-        <translation>Etkinleştirilip Giriş Yapıldığında, Duckstation Başarımları her açılışta tarayacaktır.</translation>
+        <translation>Özellik etkinse ve hesabınıza giriş yaptıysanız DuckStation, başlangıçta başarımları tarar.</translation>
     </message>
     <message>
         <source>When enabled, DuckStation will assume all achievements are locked and not send any unlock notifications to the server.</source>
-        <translation>Etkinleştirildiğinde, Duckstation tüm başarımları kilitli kabul edip sunucuya başarım elde edilme verisi göndermez.</translation>
+        <translation>Etkinleştirildiğinde DuckStation tüm başarımları kilitli kabul eder ve sunucuya başarım kazanma bildirimi göndermez.</translation>
     </message>
     <message>
         <source>When enabled, DuckStation will track unpromoted achievements. Unlocks will be saved locally and not sent to RetroAchievements.</source>
@@ -16878,11 +16939,11 @@ Yine de &quot;{0}&quot; işlemine devam etmek istiyor musunuz?</translation>
     </message>
     <message>
         <source>When enabled, the legacy global save state slots will be available. These slots are independent of the current game.</source>
-        <translation>Etkinleştirildiğinde eski genel kayıt durumu yuvaları kullanılabilir. Bu yuvalar mevcut oyundan bağımsızdır.</translation>
+        <translation>Etkinleştirildiğinde eski genel durum kaydı yuvaları kullanılabilir. Bu yuvalar mevcut oyundan bağımsızdır.</translation>
     </message>
     <message>
         <source>When enabled, the minimum supported output latency will be used for the host API.</source>
-        <translation>Açıldığında bilgisayarınız desteklediği en düşük ses çıktı gecikmesi seçilir.</translation>
+        <translation>Etkinleştirildiğinde ana sistem API’si için desteklenen en düşük çıkış gecikmesi kullanılır.</translation>
     </message>
     <message>
         <source>When playing a multi-disc game and using per-game (title) memory cards, use a single memory card for all discs.</source>
@@ -16898,11 +16959,11 @@ Yine de &quot;{0}&quot; işlemine devam etmek istiyor musunuz?</translation>
     </message>
     <message>
         <source>Wireframe Rendering</source>
-        <translation>Wireframe/Ayrıt Çizimi</translation>
+        <translation>Tel Kafes Çizimi</translation>
     </message>
     <message>
         <source>Yes, {} now and risk memory card corruption.</source>
-        <translation>Evet, Hemen şimdi {} ve hafıza kartını bozmayı göze al.</translation>
+        <translation>Evet, “{}” işlemini şimdi yap ve hafıza kartının bozulması riskini göze al.</translation>
     </message>
     <message>
         <source>&quot;Challenge&quot; mode for achievements, including leaderboard tracking. Disables save state, cheats, and slowdown functions.</source>
@@ -16926,11 +16987,11 @@ Yine de &quot;{0}&quot; işlemine devam etmek istiyor musunuz?</translation>
     </message>
     <message>
         <source>{} does not exist.</source>
-        <translation>{} var değil.</translation>
+        <translation>{} mevcut değil.</translation>
     </message>
     <message>
         <source>{} is not a valid disc image.</source>
-        <translation>{} geçerli bir CD imajı değil.</translation>
+        <translation>{} geçerli bir disk kalıbı değil.</translation>
     </message>
     <message numerus="yes">
         <source>%n seconds remaining</source>
@@ -16974,11 +17035,11 @@ Yine de &quot;{0}&quot; işlemine devam etmek istiyor musunuz?</translation>
     </message>
     <message>
         <source>Saved screenshot to &apos;{}&apos;.</source>
-        <translation>Ekran görüntüsü şuraya kaydedildi &apos;{}&apos;.</translation>
+        <translation>Ekran görüntüsü &apos;{}&apos; konumuna kaydedildi.</translation>
     </message>
     <message>
         <source>Failed to save screenshot to &apos;{}&apos;.</source>
-        <translation>Ekran görüntüsü şuraya kayıt EDİLEMEDİ &apos;{}&apos;.</translation>
+        <translation>Ekran görüntüsü &apos;{}&apos; konumuna kaydedilemedi.</translation>
     </message>
     <message>
         <source>Failed to start GPU trace:</source>
@@ -17021,7 +17082,7 @@ Yine de &quot;{0}&quot; işlemine devam etmek istiyor musunuz?</translation>
     </message>
     <message>
         <source>Internal resolution set to {0}x ({1}x{2}).</source>
-        <translation>Çizim çözünürlüğü ayarlandı {0}x ({1}x{2}).</translation>
+        <translation>Dahili çözünürlük {0}x ({1}x{2}) olarak ayarlandı.</translation>
     </message>
     <message>
         <source>Internal resolution set to {0}x.</source>
@@ -17045,7 +17106,7 @@ Yine de &quot;{0}&quot; işlemine devam etmek istiyor musunuz?</translation>
     </message>
     <message>
         <source>Texture filter &apos;{}/{}&apos; is not supported with the current renderer.</source>
-        <translation>Kaplama filtresi &apos;{}/{}&apos; şimdi kullanılan çiziciyle uyumlu değil.</translation>
+        <translation>&apos;{}/{}&apos; doku süzgeci mevcut çizici tarafından desteklenmiyor.</translation>
     </message>
     <message>
         <source>Shader blending is not supported by your current GPU.</source>
@@ -17053,7 +17114,7 @@ Yine de &quot;{0}&quot; işlemine devam etmek istiyor musunuz?</translation>
     </message>
     <message>
         <source>It requires framebuffer fetch, feedback loops, or rasterizer order views.</source>
-        <translation>Framebuffer getirme, geri besleme döngüleri veya rasterleştirici sırası görünümleri gerektirir.</translation>
+        <translation>Kare arabelleğinden veri alma, geri besleme döngüleri veya rasterleştirici sıralı görünümleri gerektirir.</translation>
     </message>
     <message>
         <source>PGXP depth buffer is not supported by your current GPU or renderer.</source>
@@ -17061,23 +17122,23 @@ Yine de &quot;{0}&quot; işlemine devam etmek istiyor musunuz?</translation>
     </message>
     <message>
         <source>Multisample anti-aliasing is not supported when using shader blending.</source>
-        <translation>MSAA kenar yumuşatma shader blending/karıştırma açıkken kullanılamaz.</translation>
+        <translation>Gölgelendirici harmanlama kullanılırken çoklu örneklemeli kenar yumuşatma desteklenmez.</translation>
     </message>
     <message>
         <source>Geometry shaders are not supported by your GPU, and are required for wireframe rendering.</source>
-        <translation>Geometry Shaderleri ekran kartınız tarafından desteklenmiyor ve ayrıt/wireframe çizimi için lazım.</translation>
+        <translation>GPU’nuz, tel kafes çizimi için gereken geometri gölgelendiricilerini desteklemiyor.</translation>
     </message>
     <message>
         <source>Resolution scale {0}x is not divisible by downsample scale {1}x, downsampling disabled.</source>
-        <translation>Çözünürlük ayarı {0}x şu downsampling ayarıyla bölünemez bir katsayı {1}x, downsampling kapatıldı.</translation>
+        <translation>Çözünürlük ölçeği {0}x, küçültme ölçeği {1}x ile tam bölünemediği için çözünürlük küçültme devre dışı bırakıldı.</translation>
     </message>
     <message>
         <source>Resolution scale {0}x is not divisible by downsample scale {1}x, using {2}x instead.</source>
-        <translation>Çözünürlük ayarı {0}x Downsampling ayarı {1}x, ile uyumsuz. Onun yerine {2}x kullanılıyor.</translation>
+        <translation>Çözünürlük ölçeği {0}x, küçültme ölçeği {1}x ile tam bölünemiyor. Bunun yerine {2}x kullanılıyor.</translation>
     </message>
     <message>
         <source>Resolution scale {0}x not supported for adaptive downsampling, using {1}x.</source>
-        <translation>Çözünürlük ayarı {0}x adaptive downsampling ile uyumlu değil, şu kullanılıyor {1}x.</translation>
+        <translation>Uyarlamalı çözünürlük küçültme, {0}x çözünürlük ölçeğini desteklemiyor. Bunun yerine {1}x kullanılıyor.</translation>
     </message>
     <message>
         <source>Failed to allocate {}x{} texture for cache:
@@ -17087,7 +17148,7 @@ Yine de &quot;{0}&quot; işlemine devam etmek istiyor musunuz?</translation>
     </message>
     <message>
         <source>Preloading replacement textures...</source>
-        <translation>Yedek dokular önceden yükleniyor...</translation>
+        <translation>Değiştirme dokuları önceden yükleniyor...</translation>
     </message>
     <message>
         <source>{0} of {1} textures</source>
@@ -17097,7 +17158,7 @@ Yine de &quot;{0}&quot; işlemine devam etmek istiyor musunuz?</translation>
         <source>%n replacement textures found.</source>
         <comment>Replacement texture count</comment>
         <translation>
-            <numerusform>%n tane texture/kaplama dosyası bulundu.</numerusform>
+            <numerusform>%n değiştirme dokusu bulundu.</numerusform>
         </translation>
     </message>
     <message>
@@ -17109,7 +17170,7 @@ Yine de &quot;{0}&quot; işlemine devam etmek istiyor musunuz?</translation>
     <name>GameCheatCodeChoiceEditorDialog</name>
     <message>
         <source>Cheat Choice Editor</source>
-        <translation>Hile Ayarlama Editörü</translation>
+        <translation>Hile Seçeneği Düzenleyicisi</translation>
     </message>
     <message>
         <source>Name</source>
@@ -17125,7 +17186,7 @@ Yine de &quot;{0}&quot; işlemine devam etmek istiyor musunuz?</translation>
     </message>
     <message>
         <source>Remove Cheat</source>
-        <translation>Hile Kaldır</translation>
+        <translation>Hileyi Kaldır</translation>
     </message>
     <message>
         <source>Error</source>
@@ -17137,11 +17198,11 @@ Yine de &quot;{0}&quot; işlemine devam etmek istiyor musunuz?</translation>
     </message>
     <message>
         <source>The option &apos;%1&apos; is defined twice.</source>
-        <translation>Ayar &apos;%1&apos; iki kere ayarlanmış.</translation>
+        <translation>&apos;%1&apos; seçeneği iki kez tanımlanmış.</translation>
     </message>
     <message>
         <source>The option &apos;%1&apos; does not have a valid value. It must be a number.</source>
-        <translation>Ayar &apos;%1&apos; geçerli bir değere sahip değil. Bir sayı olmalı.</translation>
+        <translation>&apos;%1&apos; seçeneğinin değeri geçersiz. Değer bir sayı olmalıdır.</translation>
     </message>
 </context>
 <context>
@@ -17172,7 +17233,7 @@ Yine de &quot;{0}&quot; işlemine devam etmek istiyor musunuz?</translation>
     </message>
     <message>
         <source>Options:</source>
-        <translation>Ayarlar:</translation>
+        <translation>Seçenekler:</translation>
     </message>
     <message>
         <source>None</source>
@@ -17188,7 +17249,7 @@ Yine de &quot;{0}&quot; işlemine devam etmek istiyor musunuz?</translation>
     </message>
     <message>
         <source>Edit Choices...</source>
-        <translation>Ayarları Düzenle...</translation>
+        <translation>Seçenekleri Düzenle...</translation>
     </message>
     <message>
         <source>Setting Overrides</source>
@@ -17224,7 +17285,7 @@ Yine de &quot;{0}&quot; işlemine devam etmek istiyor musunuz?</translation>
     </message>
     <message>
         <source>Force PGXP Preserve Projection Precision</source>
-        <translation>PGXP Yansıtma Hassasiyetini Korumayı Zorla</translation>
+        <translation>PGXP Projeksiyon Hassasiyetini Korumayı Zorla</translation>
     </message>
 </context>
 <context>
@@ -17243,7 +17304,7 @@ Yine de &quot;{0}&quot; işlemine devam etmek istiyor musunuz?</translation>
     </message>
     <message>
         <source>Remove Cheat</source>
-        <translation>Hile Kaldır</translation>
+        <translation>Hileyi Kaldır</translation>
     </message>
     <message>
         <source>Disable All Cheats</source>
@@ -17263,11 +17324,11 @@ Yine de &quot;{0}&quot; işlemine devam etmek istiyor musunuz?</translation>
     </message>
     <message>
         <source>Import...</source>
-        <translation>İçeri Aktar...</translation>
+        <translation>İçe Aktar...</translation>
     </message>
     <message>
         <source>Export...</source>
-        <translation>Dışarı Aktar...</translation>
+        <translation>Dışa Aktar...</translation>
     </message>
     <message>
         <source>Add Cheat...</source>
@@ -17275,7 +17336,7 @@ Yine de &quot;{0}&quot; işlemine devam etmek istiyor musunuz?</translation>
     </message>
     <message>
         <source>Edit Cheat...</source>
-        <translation>Hile Düzenle...</translation>
+        <translation>Hileyi Düzenle...</translation>
     </message>
     <message>
         <source>Do not show again</source>
@@ -17309,7 +17370,7 @@ Yine de &quot;{0}&quot; işlemine devam etmek istiyor musunuz?</translation>
     </message>
     <message>
         <source>Cheat File Text:</source>
-        <translation>Hile Dosyası Yazısı:</translation>
+        <translation>Hile Dosyası Metni:</translation>
     </message>
     <message>
         <source>Failed to save file:
@@ -17319,7 +17380,7 @@ Yine de &quot;{0}&quot; işlemine devam etmek istiyor musunuz?</translation>
     </message>
     <message>
         <source>This code is from the built-in cheat database, and cannot be removed. To hide this code, uncheck the &quot;Load Database Cheats&quot; option.</source>
-        <translation>Bu hile DuckStation&apos;ın içindeki hile veritabanındandır ve silinemez. Bu hileyi saklamak için &quot;Veritabanı Hilelerini Yükle&quot; ayarını kapayın.</translation>
+        <translation>Bu kod yerleşik hile veritabanından geldiği için kaldırılamaz. Kodu gizlemek için &quot;Veritabanı Hilelerini Yükle&quot; seçeneğinin işaretini kaldırın.</translation>
     </message>
     <message>
         <source>Enable Game Settings</source>
@@ -17355,7 +17416,7 @@ Hileleri şimdi etkinleştirmek istiyor musunuz?</translation>
     </message>
     <message>
         <source>Export Cheats</source>
-        <translation>Hileleri Dışarı Aktar</translation>
+        <translation>Hileleri Dışa Aktar</translation>
     </message>
     <message>
         <source>Failed to save cheat file:
@@ -17369,11 +17430,11 @@ Hileleri şimdi etkinleştirmek istiyor musunuz?</translation>
 Any database cheats will still be loaded and present unless you uncheck the &quot;Load Database Cheats&quot; option.
 
 Are you sure you want to continue?</source>
-        <translation>Bu oyun için elle eklenmiş tüm hileleri sileceksiniz. Bu işlem geri alınamaz
+        <translation>Bu oyun için elle eklenen tüm hileleri kaldırmak üzeresiniz. Bu işlem geri alınamaz.
 
-Veritabanındaki hileler hala yüklü olacak. Bunu da istemiyorsanız &quot;Veritabanı Hilelerini Yükle&quot; ayarını kapayın.
+&quot;Veritabanı Hilelerini Yükle&quot; seçeneğinin işaretini kaldırmadıkça veritabanı hileleri yüklenmeye ve listede görünmeye devam eder.
 
-Devam etmekten emin misiniz?</translation>
+Devam etmek istediğinizden emin misiniz?</translation>
     </message>
 </context>
 <context>
@@ -17384,11 +17445,11 @@ Devam etmekten emin misiniz?</translation>
     </message>
     <message>
         <source>Display cropping set to {}.</source>
-        <translation>Ekran Kırpma Ayarı {}.</translation>
+        <translation>Ekran kırpma ayarı {} olarak değiştirildi.</translation>
     </message>
     <message>
         <source>Deinterlacing set to {}.</source>
-        <translation>Deinterlacing Ayarı {}.</translation>
+        <translation>Deinterlacing ayarı {} olarak değiştirildi.</translation>
     </message>
     <message>
         <source>CPU recompiler disabled.</source>
@@ -17400,11 +17461,11 @@ Devam etmekten emin misiniz?</translation>
     </message>
     <message>
         <source>Software renderer readbacks enabled.</source>
-        <translation>Readback işlemlerinde yazılımsal çizici açıldı.</translation>
+        <translation>Geri okumalar için yazılımsal çizici etkinleştirildi.</translation>
     </message>
     <message>
         <source>Upscaling disabled.</source>
-        <translation>Çözünürlük İyileştirilmesi Kapatıldı.</translation>
+        <translation>Çözünürlük yükseltme devre dışı bırakıldı.</translation>
     </message>
     <message>
         <source>Texture filtering disabled.</source>
@@ -17420,7 +17481,7 @@ Devam etmekten emin misiniz?</translation>
     </message>
     <message>
         <source>PGXP culling correction disabled.</source>
-        <translation>PGXP model es geçme düzeltmesi kapatıldı.</translation>
+        <translation>PGXP poligon eleme düzeltmesi devre dışı bırakıldı.</translation>
     </message>
     <message>
         <source>PGXP perspective correct textures disabled.</source>
@@ -17442,12 +17503,12 @@ Devam etmekten emin misiniz?</translation>
     <message>
         <source>Doesn&apos;t Boot</source>
         <comment>CompatibilityRating</comment>
-        <translation>Başlamıyor Bile</translation>
+        <translation>Başlatılamıyor</translation>
     </message>
     <message>
         <source>Crashes In Intro</source>
         <comment>CompatibilityRating</comment>
-        <translation>Jenerikte Çöküyor</translation>
+        <translation>Açılışta Çöküyor</translation>
     </message>
     <message>
         <source>Crashes In-Game</source>
@@ -17467,27 +17528,27 @@ Devam etmekten emin misiniz?</translation>
     <message>
         <source>Force Interpreter</source>
         <comment>GameDatabase::Trait</comment>
-        <translation>Yorumlayıcı Zorla</translation>
+        <translation>Yorumlayıcıyı Zorla</translation>
     </message>
     <message>
         <source>Force Software Renderer</source>
         <comment>GameDatabase::Trait</comment>
-        <translation>Yazılımsal Çizici Aç</translation>
+        <translation>Yazılımsal Çiziciyi Zorla</translation>
     </message>
     <message>
         <source>Force Software Renderer For Readbacks</source>
         <comment>GameDatabase::Trait</comment>
-        <translation>Readbacklere Yazılımsal Çizici Zorla</translation>
+        <translation>Geri Okumalar İçin Yazılımsal Çiziciyi Zorla</translation>
     </message>
     <message>
         <source>Force Round Texture Coordinates</source>
         <comment>GameDatabase::Trait</comment>
-        <translation>Kaplama Koordinatlarını Zorla Yuvarla</translation>
+        <translation>Doku Koordinatlarının Yuvarlanmasını Zorla</translation>
     </message>
     <message>
         <source>Force Shader Blending</source>
         <comment>GameDatabase::Trait</comment>
-        <translation>Shader Karıştırma/Blending Zorla</translation>
+        <translation>Gölgelendirici Harmanlamayı Zorla</translation>
     </message>
     <message>
         <source>Force Full True Color</source>
@@ -17497,7 +17558,7 @@ Devam etmekten emin misiniz?</translation>
     <message>
         <source>Force Deinterlacing</source>
         <comment>GameDatabase::Trait</comment>
-        <translation>Deinterlacing Zorla</translation>
+        <translation>Deinterlacing Modunu Zorla</translation>
     </message>
     <message>
         <source>Force Full Boot</source>
@@ -17542,7 +17603,7 @@ Devam etmekten emin misiniz?</translation>
     <message>
         <source>Disable True Color</source>
         <comment>GameDatabase::Trait</comment>
-        <translation>Kaliteli Renk Çizimi Kapat</translation>
+        <translation>Kaliteli Rengi Devre Dışı Bırak</translation>
     </message>
     <message>
         <source>Disable Full True Color</source>
@@ -17552,7 +17613,7 @@ Devam etmekten emin misiniz?</translation>
     <message>
         <source>Disable Upscaling</source>
         <comment>GameDatabase::Trait</comment>
-        <translation>Çözünürlük İyileştirmesi Kapat</translation>
+        <translation>Çözünürlük Yükseltmeyi Devre Dışı Bırak</translation>
     </message>
     <message>
         <source>Disable Texture Filtering</source>
@@ -17572,7 +17633,7 @@ Devam etmekten emin misiniz?</translation>
     <message>
         <source>Disable Scaled Interlacing</source>
         <comment>GameDatabase::Trait</comment>
-        <translation>Orantılı Interlacing Kapat</translation>
+        <translation>Ölçeklenmiş Geçmeli Taramayı Devre Dışı Bırak</translation>
     </message>
     <message>
         <source>Disable All Borders Crop</source>
@@ -17592,7 +17653,7 @@ Devam etmekten emin misiniz?</translation>
     <message>
         <source>Disable PGXP Culling</source>
         <comment>GameDatabase::Trait</comment>
-        <translation>PGXP Model Esgeçmeyi Kapat</translation>
+        <translation>PGXP Poligon Eleme Düzeltmesini Devre Dışı Bırak</translation>
     </message>
     <message>
         <source>Disable PGXP Texture Correction</source>
@@ -17627,12 +17688,12 @@ Devam etmekten emin misiniz?</translation>
     <message>
         <source>Force Recompiler ICache</source>
         <comment>GameDatabase::Trait</comment>
-        <translation>Recompiler Komut Önbelleğini Zorla</translation>
+        <translation>Yeniden Derleyici Komut Önbelleğini Zorla</translation>
     </message>
     <message>
         <source>Force CD-ROM SubQ Skew</source>
         <comment>GameDatabase::Trait</comment>
-        <translation>CD-ROM SubQ Skew Zorla</translation>
+        <translation>CD-ROM SubQ Kaymasını Zorla</translation>
     </message>
     <message>
         <source>Is LibCrypt Protected</source>
@@ -17677,7 +17738,7 @@ Devam etmekten emin misiniz?</translation>
     </message>
     <message>
         <source>CD-ROM read speedup disabled.</source>
-        <translation>CD-ROM okuma hızı hızlandırma kapatıldı.</translation>
+        <translation>CD-ROM okuma hızlandırması devre dışı bırakıldı.</translation>
     </message>
     <message>
         <source>CD-ROM seek speedup disabled.</source>
@@ -17689,7 +17750,7 @@ Devam etmekten emin misiniz?</translation>
     </message>
     <message>
         <source>Dithering set to {}.</source>
-        <translation>Dithering şuna ayarlandı {}.</translation>
+        <translation>Dithering {} olarak ayarlandı.</translation>
     </message>
     <message>
         <source>MSAA disabled.</source>
@@ -17701,7 +17762,7 @@ Devam etmekten emin misiniz?</translation>
     </message>
     <message>
         <source>Scaled interlacing disabled.</source>
-        <translation>Orantılı interlacing kapatıldı.</translation>
+        <translation>Ölçeklenmiş geçmeli tarama devre dışı bırakıldı.</translation>
     </message>
     <message>
         <source>PGXP Vertex Cache is required for this game, but it is disabled. This may cause rendering errors.</source>
@@ -17733,7 +17794,7 @@ Devam etmekten emin misiniz?</translation>
     </message>
     <message>
         <source>PGXP preserve projection precision differs from the game database setting. This may cause rendering errors.</source>
-        <translation>PGXP yansıtma hassasiyetini koruma ayarı, oyun veritabanındaki ayardan farklı. Bu, çizim hatalarına neden olabilir.</translation>
+        <translation>PGXP projeksiyon hassasiyetini koruma ayarı oyun veritabanındaki ayardan farklı. Bu, çizim hatalarına neden olabilir.</translation>
     </message>
     <message>
         <source>PGXP depth normalization differs from the game database setting. This may cause rendering errors.</source>
@@ -17761,7 +17822,7 @@ Devam etmekten emin misiniz?</translation>
     </message>
     <message>
         <source>Verifying Image</source>
-        <translation>Görüntü Doğrulanıyor</translation>
+        <translation>Disk Kalıbı Doğrulanıyor</translation>
     </message>
     <message>
         <source>Revision: {}</source>
@@ -17769,11 +17830,15 @@ Devam etmekten emin misiniz?</translation>
     </message>
     <message>
         <source>No known dump found that matches this hash.</source>
-        <translation>Bu hash ile eşleşen bilinen bir döküm bulunamadı.</translation>
+        <translation>Bu karma değeriyle eşleşen bilinen bir disk dökümü bulunamadı.</translation>
     </message>
     <message>
         <source>Serial Mismatch: Disc {} vs Hash {}</source>
-        <translation>Seri Uyuşmazlığı: Disk {} / Hash {}</translation>
+        <translation>Seri numarası uyuşmuyor: diskte {}, karma değerine göre {}</translation>
+    </message>
+    <message>
+        <source>Track Count Mismatch: Disc {} vs Database {}</source>
+        <translation>Disk izi sayısı uyuşmuyor: diskte {}, veritabanında {}</translation>
     </message>
     <message>
         <source>Settings</source>
@@ -17781,7 +17846,7 @@ Devam etmekten emin misiniz?</translation>
     </message>
     <message>
         <source>Title</source>
-        <translation>İsim</translation>
+        <translation>Başlık</translation>
     </message>
     <message>
         <source>Serial</source>
@@ -17869,15 +17934,15 @@ Devam etmekten emin misiniz?</translation>
     </message>
     <message>
         <source>DMA Max Slice Ticks</source>
-        <translation>DMA Maksimum Dilim Tikleri</translation>
+        <translation>DMA Diliminin Azami Saat Vuruşu Sayısı</translation>
     </message>
     <message>
         <source>DMA Halt Ticks</source>
-        <translation>DMA Duraklatma Tikleri</translation>
+        <translation>DMA Duraklama Saat Vuruşu Sayısı</translation>
     </message>
     <message>
         <source>CD-ROM Max Seek Speedup Cycles</source>
-        <translation>CD-ROM Maks. Arama Hızlandırma Döngüleri</translation>
+        <translation>CD-ROM Konumlandırma Hızlandırması Döngü Sınırı</translation>
     </message>
     <message>
         <source>CD-ROM Max Read Speedup Cycles</source>
@@ -17885,7 +17950,7 @@ Devam etmekten emin misiniz?</translation>
     </message>
     <message>
         <source>GPU Max Runahead</source>
-        <translation>GPU En Fazla İleri Hesaplama</translation>
+        <translation>GPU Azami Önden Çalışma Döngü Sayısı</translation>
     </message>
     <message>
         <source>GPU Line Detect Mode</source>
@@ -17901,7 +17966,7 @@ Devam etmekten emin misiniz?</translation>
     </message>
     <message>
         <source>PGXP Preserve Projection Precision</source>
-        <translation>PGXP Yansıtma Hassasiyetini Koru</translation>
+        <translation>PGXP Projeksiyon Hassasiyetini Koru</translation>
     </message>
     <message>
         <source>Disc Set</source>
@@ -18051,7 +18116,7 @@ Devam etmekten emin misiniz?</translation>
     </message>
     <message>
         <source>Scanning &apos;{}&apos;...</source>
-        <translation>Taranıyor &apos;{}&apos;...</translation>
+        <translation>&apos;{}&apos; taranıyor...</translation>
     </message>
     <message>
         <source>URL template must contain at least one of ${title}, ${localizedtitle}, ${savetitle}, ${filetitle}, or ${serial}.</source>
@@ -18078,7 +18143,7 @@ Devam etmekten emin misiniz?</translation>
     </message>
     <message>
         <source>%1 unlocked in hardcore mode</source>
-        <translation>Zor modda %1 açıldı</translation>
+        <translation>Zor (Hardcore) modunda %1 başarım kazanıldı</translation>
     </message>
     <message>
         <source>Icon</source>
@@ -18116,7 +18181,7 @@ Devam etmekten emin misiniz?</translation>
     </message>
     <message>
         <source>Scan For New Games</source>
-        <translation>Yeni Oyunlar İçin Tara</translation>
+        <translation>Yeni Oyunları Tara</translation>
     </message>
     <message>
         <source>Rescan All Games</source>
@@ -18128,7 +18193,7 @@ Devam etmekten emin misiniz?</translation>
     </message>
     <message>
         <source>Directories which will be scanned for games. Enable Scan Recursively to also search subdirectories, which takes longer but finds games stored in nested folders. Folders can also be dragged here from your file manager.</source>
-        <translation>Oyunların aranacağı dizinler. Alt dizinleri de aramak için Özyinelemeli Taramayı etkinleştirin; bu işlem daha uzun sürer ancak iç içe klasörlerdeki oyunları bulur. Dosya yöneticinizden klasörleri buraya sürükleyebilirsiniz.</translation>
+        <translation>Oyunların aranacağı dizinler. Alt dizinlerde de aramak için Alt Klasörleri Tara seçeneğini etkinleştirin. Bu işlem daha uzun sürer ancak iç içe klasörlerdeki oyunları da bulur. Klasörleri dosya yöneticinizden buraya sürükleyebilirsiniz.</translation>
     </message>
     <message>
         <source>Excluded Paths</source>
@@ -18136,7 +18201,7 @@ Devam etmekten emin misiniz?</translation>
     </message>
     <message>
         <source>Files and directories which will be skipped when scanning for games, for example images you do not want to appear in the game list. Files and folders can also be dragged here from your file manager.</source>
-        <translation>Oyun taramasında atlanacak dosya ve dizinler; örneğin oyun listesinde görünmesini istemediğiniz resimler. Dosya yöneticinizden dosya ve klasörleri buraya sürükleyebilirsiniz.</translation>
+        <translation>Oyun taramasında atlanacak dosya ve dizinler, örneğin oyun listesinde görünmesini istemediğiniz disk kalıpları. Dosya ve klasörleri dosya yöneticinizden buraya sürükleyebilirsiniz.</translation>
     </message>
     <message>
         <source>Scans the search directories for files which are not already in the game list. Previously-scanned games are loaded from the cache, so this is usually quick.</source>
@@ -18203,7 +18268,7 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
     </message>
     <message>
         <source>Merge Multi-Disc Games</source>
-        <translation>Çoklu CD Kullanan Oyunları Birleştir</translation>
+        <translation>Çok Diskli Oyunları Birleştir</translation>
     </message>
     <message>
         <source>Show Localized Titles</source>
@@ -18215,7 +18280,7 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
     </message>
     <message>
         <source>Show Titles</source>
-        <translation>İsimleri Göster</translation>
+        <translation>Başlıkları Göster</translation>
     </message>
     <message>
         <source>All Types</source>
@@ -18233,12 +18298,12 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
 .ccd (CloneCD Image)
 .chd (Compressed Hunks of Data)
 .pbp (PlayStation Portable, Only Decrypted)</source>
-        <translation>.cue (Cue Sayfaları)
-.iso (Tek Parçalı Görüntü)
-.ecm (Hata Kodu Modelleme Görüntüsü)
-.mds (Medya Tanımlayıcı Yan Dosyası)
-.ccd (CloneCD Görüntüsü)
-.chd (Sıkıştırılmış Parçalar Görüntüsü)
+        <translation>.cue (Cue Dosyaları)
+.iso (Tek İzli Disk Kalıbı)
+.ecm (Hata Kodu Modelleme Kalıbı)
+.mds (Medya Tanımlayıcı Ek Dosyası)
+.ccd (CloneCD Kalıbı)
+.chd (Sıkıştırılmış Veri Blokları)
 .pbp (PlayStation Portable, Yalnızca Şifresi Çözülmüş)</translation>
     </message>
     <message>
@@ -18270,7 +18335,7 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Author: &lt;/span&gt;Patch Author&lt;/p&gt;&lt;p&gt;Description would go here&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Yapımcı: &lt;/span&gt;Yama Yapımcısı&lt;/p&gt;&lt;p&gt;Açıklama buraya gitmeli&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Yazar: &lt;/span&gt;Yama Yazarı&lt;/p&gt;&lt;p&gt;Burada açıklama gösterilir&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Patch Title</source>
@@ -18278,7 +18343,7 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
     </message>
     <message>
         <source>&lt;strong&gt;Author: &lt;/strong&gt;%1%2&lt;br&gt;%3</source>
-        <translation>&lt;strong&gt;Yapımcı: &lt;/strong&gt;%1%2&lt;br&gt;%3</translation>
+        <translation>&lt;strong&gt;Yazar: &lt;/strong&gt;%1%2&lt;br&gt;%3</translation>
     </message>
     <message>
         <source>Unknown</source>
@@ -18324,7 +18389,7 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
     </message>
     <message>
         <source>Restore Title</source>
-        <translation>İsmi Geri Getir</translation>
+        <translation>Başlığı Geri Yükle</translation>
     </message>
     <message>
         <source>Serial:</source>
@@ -18332,11 +18397,11 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
     </message>
     <message>
         <source>Uses separate game settings for each disc of multi-disc games. Can only be set on the first/main disc.</source>
-        <translation>Birden çok CD kullanan oyunlar için her CD&apos;ye özel oyun ayarları kullanır. Bu ayar sadece ana/ilk CD&apos;de ayarlanabilir.</translation>
+        <translation>Çok diskli oyunlarda her disk için ayrı oyun ayarları kullanır. Bu seçenek yalnızca ilk, yani ana diskte ayarlanabilir.</translation>
     </message>
     <message>
         <source>Use Separate Disc Settings</source>
-        <translation>Ayrı CD Ayarlarını kullan</translation>
+        <translation>Her Disk İçin Ayrı Ayarlar Kullan</translation>
     </message>
     <message>
         <source>Restore Region</source>
@@ -18352,7 +18417,7 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
     </message>
     <message>
         <source>Change Serial</source>
-        <translation>Seriyi Değiştir</translation>
+        <translation>Seri Numarasını Değiştir</translation>
     </message>
     <message>
         <source>Languages:</source>
@@ -18360,7 +18425,7 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
     </message>
     <message>
         <source>Hashes:</source>
-        <translation>Hash&apos;ler:</translation>
+        <translation>Karma Değerleri:</translation>
     </message>
     <message>
         <source>Metadata:</source>
@@ -18392,7 +18457,7 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
     </message>
     <message>
         <source>Hash</source>
-        <translation>Karma</translation>
+        <translation>Karma Değeri</translation>
     </message>
     <message>
         <source>Status</source>
@@ -18420,7 +18485,7 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
     </message>
     <message>
         <source>Title:</source>
-        <translation>İsim:</translation>
+        <translation>Başlık:</translation>
     </message>
     <message>
         <source>Compatibility:</source>
@@ -18432,7 +18497,7 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
     </message>
     <message>
         <source>Released %1</source>
-        <translation>Yayımlandı %1</translation>
+        <translation>Yayım tarihi: %1</translation>
     </message>
     <message>
         <source>%1-%2 players</source>
@@ -18456,7 +18521,7 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
     </message>
     <message>
         <source> by </source>
-        <translation> tarafından </translation>
+        <translation> · Geliştirici: </translation>
     </message>
     <message>
         <source>%1 (published by %2)</source>
@@ -18488,11 +18553,11 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
     </message>
     <message>
         <source>Verifying Image</source>
-        <translation>Görüntü Doğrulanıyor</translation>
+        <translation>Disk Kalıbı Doğrulanıyor</translation>
     </message>
     <message>
         <source>Hash Calculation Failed</source>
-        <translation>Hash Hesaplama Başarısız</translation>
+        <translation>Karma Değeri Hesaplanamadı</translation>
     </message>
     <message>
         <source>Search on redump.info</source>
@@ -18500,11 +18565,11 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
     </message>
     <message>
         <source>Track %1</source>
-        <translation>Parça %1</translation>
+        <translation>Disk İzi %1</translation>
     </message>
     <message>
         <source>&lt;not computed&gt;</source>
-        <translation>Hesaplanmamış</translation>
+        <translation>&lt;hesaplanmadı&gt;</translation>
     </message>
     <message>
         <source>This game was not scanned by DuckStation. Some functionality is not available.</source>
@@ -18543,7 +18608,7 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
     </message>
     <message>
         <source>Down-Sampling:</source>
-        <translation>Down-Sampling:</translation>
+        <translation>Çözünürlük Küçültme:</translation>
     </message>
     <message>
         <source>x</source>
@@ -18583,15 +18648,15 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
     </message>
     <message>
         <source>Force 4:3 For FMVs</source>
-        <translation>FMV Video Ara Sahneleri İçin 4:3 En Boy Oranını Zorla</translation>
+        <translation>FMV’lerde 4:3 En Boy Oranını Zorla</translation>
     </message>
     <message>
         <source>FMV Chroma Smoothing</source>
-        <translation>FMV Video Ara Sahne Renk Yumuşatma</translation>
+        <translation>FMV Renk Bileşenlerini Yumuşatma</translation>
     </message>
     <message>
         <source>Widescreen Rendering</source>
-        <translation>Geniş Ekran Çizim</translation>
+        <translation>Geniş Ekran Çizimi</translation>
     </message>
     <message>
         <source>PGXP Geometry Correction</source>
@@ -18619,7 +18684,7 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
     </message>
     <message>
         <source>Disable Mailbox Presentation</source>
-        <translation>Mailbox Presentation Modunu Kapat</translation>
+        <translation>Mailbox Sunumunu Devre Dışı Bırak</translation>
     </message>
     <message>
         <source>Use Blit Swap Chain</source>
@@ -18643,11 +18708,11 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
     </message>
     <message>
         <source>Software Renderer Readbacks</source>
-        <translation>Readbackler İçin Yazılımsal Çiziciyi Kullan</translation>
+        <translation>Geri Okumalar İçin Yazılımsal Çiziciyi Kullan</translation>
     </message>
     <message>
         <source>Round Upscaled Texture Coordinates</source>
-        <translation>Büyütülmüş Kaplama Koordinatlarını Yuvarla</translation>
+        <translation>Büyütülmüş Doku Koordinatlarını Yuvarla</translation>
     </message>
     <message>
         <source>Threaded Rendering</source>
@@ -18655,15 +18720,15 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
     </message>
     <message>
         <source>Multi-Sampling:</source>
-        <translation>Multi-Sampling:</translation>
+        <translation>Çoklu Örnekleme:</translation>
     </message>
     <message>
         <source>Scaled Interlacing</source>
-        <translation>Orantılı Interlacing</translation>
+        <translation>Ölçeklenmiş Geçmeli Tarama</translation>
     </message>
     <message>
         <source>Max Queued Frames:</source>
-        <translation>En Fazla Sıraya Konulacak Kareler:</translation>
+        <translation>Kuyruktaki Azami Kare Sayısı:</translation>
     </message>
     <message>
         <source>PGXP</source>
@@ -18699,7 +18764,7 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
     </message>
     <message>
         <source>Preserve Projection Precision</source>
-        <translation>Yansıtma Hassasiyetini Koru</translation>
+        <translation>Projeksiyon Hassasiyetini Koru</translation>
     </message>
     <message>
         <source>Culling Correction</source>
@@ -18711,11 +18776,11 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
     </message>
     <message>
         <source>Depth Test Transparent Polygons</source>
-        <translation>Saydam Poligonlarda Derinlik Testi</translation>
+        <translation>Yarı Saydam Poligonlara Derinlik Testi Uygula</translation>
     </message>
     <message>
         <source>Disable Compute Shaders</source>
-        <translation>Compute Shaderları Kapat</translation>
+        <translation>Hesaplama Gölgelendiricilerini Devre Dışı Bırak</translation>
     </message>
     <message>
         <source>General Settings</source>
@@ -18747,7 +18812,7 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
     </message>
     <message>
         <source>Wireframe Mode:</source>
-        <translation>Ayrıt Modu:</translation>
+        <translation>Tel Kafes Modu:</translation>
     </message>
     <message>
         <source>Device Options</source>
@@ -18767,7 +18832,7 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
     </message>
     <message>
         <source>Preserve Projection Precision:</source>
-        <translation>Yansıtma Hassasiyetini Koru:</translation>
+        <translation>Projeksiyon Hassasiyetini Koru:</translation>
     </message>
     <message>
         <source>Normalize Depth Scale:</source>
@@ -18779,7 +18844,7 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
     </message>
     <message>
         <source>Enable Texture Cache</source>
-        <translation>Texture/Kaplama Önbelleği Aç</translation>
+        <translation>Doku Önbelleğini Aç</translation>
     </message>
     <message>
         <source>Enable Texture Replacement</source>
@@ -18787,7 +18852,7 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
     </message>
     <message>
         <source>Enable Texture Dumping</source>
-        <translation>Texture/Kaplama Kaydetmeyi Aç</translation>
+        <translation>Doku Dökümünü Etkinleştir</translation>
     </message>
     <message>
         <source>Always Track Uploads</source>
@@ -18795,7 +18860,7 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
     </message>
     <message>
         <source>Dump Replaced Textures</source>
-        <translation>Değiştirilen Kaplamaları Kaydet</translation>
+        <translation>Değiştirilen Dokuların Dökümünü Al</translation>
     </message>
     <message>
         <source>VRAM Write (Background) Replacement</source>
@@ -18807,7 +18872,7 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
     </message>
     <message>
         <source>Directory to load replacement textures from, and save dumps to.</source>
-        <translation>Doku paketlerinin yüklenme ve kaplamaların kaydedileceği yer.</translation>
+        <translation>Değiştirme dokularının yükleneceği ve döküm dosyalarının kaydedileceği dizin.</translation>
     </message>
     <message>
         <source>FMV Scaling:</source>
@@ -18915,7 +18980,7 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
     </message>
     <message>
         <source>Disable Framebuffer Fetch</source>
-        <translation>Framebuffer Fetch kapat</translation>
+        <translation>Kare Arabelleğinden Veri Almayı Devre Dışı Bırak</translation>
     </message>
     <message>
         <source>Disable Texture Buffers</source>
@@ -18931,7 +18996,7 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
     </message>
     <message>
         <source>Disable Rasterizer Order Views</source>
-        <translation>Rasterizer Order Views&apos;i Devre Dışı Bırak</translation>
+        <translation>Rasterleştirici Sıralı Görünümlerini (ROV) Devre Dışı Bırak</translation>
     </message>
     <message>
         <source>Renderer</source>
@@ -18959,7 +19024,7 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
     </message>
     <message>
         <source>Down-Sampling</source>
-        <translation>Down-Sampling</translation>
+        <translation>Çözünürlük Küçültme</translation>
     </message>
     <message>
         <source>Disabled</source>
@@ -18967,11 +19032,11 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
     </message>
     <message>
         <source>Downsamples the rendered image prior to displaying it. Can improve overall image quality in mixed 2D/3D games, but should be disabled for pure 3D games.</source>
-        <translation>Çizilmiş bir kareyi ekrana göndermeden önce downsampling yapar. 2D ve 3D karışık kullanan oyunlarda görüntü kalitesini iyileştirebilir ama sadece 3D kullanan oyunlarda kapatılmalıdır.</translation>
+        <translation>Çizilen görüntüyü ekrana vermeden önce daha düşük çözünürlüğe indirger. 2B ve 3B öğeleri birleştiren oyunlarda genel görüntü kalitesini artırabilir, ancak yalnızca 3B öğeleri olan oyunlarda kapatılmalıdır.</translation>
     </message>
     <message>
         <source>Down-Sampling Display Scale</source>
-        <translation>Down-Sampling Oranı</translation>
+        <translation>Küçültme Sonrası Görüntü Ölçeği</translation>
     </message>
     <message>
         <source>1x</source>
@@ -18999,7 +19064,7 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
     </message>
     <message>
         <source>Changes the aspect ratio used to display the console&apos;s output to the screen. The default is Auto (Game Native) which automatically adjusts the aspect ratio to match how a game would be shown on a typical TV of the era.</source>
-        <translation>Konsolun hangi en boy oranını kullanacağını seçer. Varsayılan Otomatik (Oyun Bazlı)&apos;dır ve oyunun zamanının televizyonlarında nasıl gözükeceğine göre seçilir.</translation>
+        <translation>Konsol çıktısının ekranda hangi en boy oranıyla gösterileceğini belirler. Varsayılan Otomatik (Oyuna Göre) seçeneği, oyunun kendi dönemindeki tipik bir televizyonda nasıl görüneceğine göre en boy oranını otomatik olarak ayarlar.</translation>
     </message>
     <message>
         <source>Deinterlacing</source>
@@ -19031,7 +19096,7 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
     </message>
     <message>
         <source>Determines the scaling algorithm used when 24-bit content is active, typically FMVs.</source>
-        <translation>24 bit içerik etkin olduğunda, genellikle FMV&apos;ler için kullanılan ölçeklendirme algoritmasını belirler.</translation>
+        <translation>Genellikle FMV olan 24 bit içerik etkinken kullanılacak ölçekleme algoritmasını belirler.</translation>
     </message>
     <message>
         <source>Fine Crop Mode</source>
@@ -19047,11 +19112,11 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
     </message>
     <message>
         <source>Checked</source>
-        <translation>Seçili</translation>
+        <translation>İşaretli</translation>
     </message>
     <message>
         <source>Unchecked</source>
-        <translation>Seçili Değil</translation>
+        <translation>İşaretsiz</translation>
     </message>
     <message>
         <source>Scales vertex positions in screen-space to a widescreen aspect ratio, essentially increasing the field of view from 4:3 to the chosen display aspect ratio in 3D games. &lt;b&gt;&lt;u&gt;May not be compatible with all games.&lt;/u&gt;&lt;/b&gt;</source>
@@ -19059,7 +19124,7 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
     </message>
     <message>
         <source>Reduces &quot;wobbly&quot; polygons and &quot;warping&quot; textures that are common in PS1 games. &lt;strong&gt;May not be compatible with all games.&lt;/strong&gt;</source>
-        <translation>Sallanan modelleri ve eğilip büzülen kaplamaları düzeltmeye çalışır. &lt;strong&gt;Tüm oyunlarla uyumlu olmayabilir.&lt;/strong&gt;</translation>
+        <translation>PS1 oyunlarında sık görülen poligon titremelerini ve doku bükülmelerini azaltır. &lt;strong&gt;Tüm oyunlarla uyumlu olmayabilir.&lt;/strong&gt;</translation>
     </message>
     <message>
         <source>PGXP Depth Buffer</source>
@@ -19075,7 +19140,7 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
     </message>
     <message>
         <source>Smooths out blockyness between colour transitions in 24-bit content, usually FMVs.</source>
-        <translation>24-Bit formatındaki içeriklerdeki (genellikle fmv ara sahneler) renkler arası kareleşmeyi yumuşatır.</translation>
+        <translation>Genellikle FMV olan 24 bit içeriklerdeki renk geçişlerinde görülen bloklaşmayı azaltır.</translation>
     </message>
     <message>
         <source>Fullscreen Mode</source>
@@ -19107,7 +19172,7 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
     </message>
     <message>
         <source>Determines the position on the screen when black borders must be added.</source>
-        <translation>Görüntünün etrafına siyah çerçeve eklenmesi gerektiğinde ekranın pozisyonunu ayarlar.</translation>
+        <translation>Siyah kenarlık eklenmesi gerektiğinde oyun görüntüsünün ekrandaki konumunu belirler.</translation>
     </message>
     <message>
         <source>Forces the use of FIFO over Mailbox presentation, i.e. double buffering instead of triple buffering. Usually results in worse frame pacing.</source>
@@ -19127,7 +19192,7 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
     </message>
     <message>
         <source>Multi-Sampling</source>
-        <translation>Multi-Sampling</translation>
+        <translation>Çoklu Örnekleme</translation>
     </message>
     <message>
         <source>Uses multi-sampled anti-aliasing when rendering 3D polygons. Can improve visuals with a lower performance requirement compared to upscaling, &lt;strong&gt;but often introduces rendering errors.&lt;/strong&gt;</source>
@@ -19151,7 +19216,7 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
     </message>
     <message>
         <source>Depth Clear Threshold</source>
-        <translation>Derinlik Bilgisi Silme Sınırı</translation>
+        <translation>Derinlik Temizleme Eşiği</translation>
     </message>
     <message>
         <source>Determines the increase in depth that will result in the depth buffer being cleared. Can help with depth issues in some games, but is still a hack/workaround.</source>
@@ -19163,7 +19228,7 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
     </message>
     <message>
         <source>Uses perspective-correct interpolation for vertex colors, which can improve visuals in some games, but cause rendering errors in others. Requires geometry correction enabled.</source>
-        <translation>Perspektif düzeltmeli hesaplama yapılıp vertex renkler iyileştirilir ve bazı oyunlar daha iyi kalitede çıkabilir ama bazı oyunları bozabilir. Geometri düzeltmesi açık olmalıdır.</translation>
+        <translation>Köşe renkleri için perspektif düzeltmeli ara değerleme kullanır. Bazı oyunlarda görüntüyü iyileştirebilir, bazılarında ise çizim hatalarına yol açabilir. Geometri düzeltmesi etkin olmalıdır.</translation>
     </message>
     <message>
         <source>Increases the precision of polygon culling, reducing the number of holes in geometry. Requires geometry correction enabled.</source>
@@ -19171,7 +19236,7 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
     </message>
     <message>
         <source>Uses native resolution coordinates for 2D polygons, instead of precise coordinates. Can fix misaligned UI in some games, but otherwise should be left disabled. The game database will enable this automatically when needed.</source>
-        <translation>2D poligonların 1x olan yani çözünürlük iyileştirmesi olmadan olan koordinatlarını kullanır. Hizası kayık arayüzleri düzeltebilir yoksa kapalı kalmalıdır. Oyun veritabanı bu ayar gerekince otomatik açar.</translation>
+        <translation>2B poligonlar için hassas koordinatlar yerine doğal çözünürlük koordinatlarını kullanır. Bazı oyunlarda yanlış hizalanmış arayüz öğelerini düzeltebilir. Bunun dışında kapalı bırakılmalıdır. Oyun veritabanı gerektiğinde bu seçeneği otomatik olarak etkinleştirir.</translation>
     </message>
     <message>
         <source>Default</source>
@@ -19191,7 +19256,7 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
     </message>
     <message>
         <source>Wireframe Mode</source>
-        <translation>Wireframe/Ayrıt Modu</translation>
+        <translation>Tel Kafes Modu</translation>
     </message>
     <message>
         <source>Draws a wireframe outline of the triangles rendered by the console&apos;s GPU, either as a replacement or an overlay.</source>
@@ -19255,7 +19320,7 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
     </message>
     <message>
         <source>Adds additional precision to PGXP data post-projection. May improve visuals in some games. Automatic uses the game database setting, and is otherwise disabled.</source>
-        <translation>Yansıtma sonrasında PGXP verilerine ek hassasiyet kazandırır. Bazı oyunlarda görüntüyü iyileştirebilir. Otomatik seçeneği oyun veritabanındaki ayarı kullanır; veritabanında bir ayar yoksa kapalıdır.</translation>
+        <translation>Projeksiyondan sonra PGXP verilerinin hassasiyetini artırır. Bazı oyunlarda görüntüyü iyileştirebilir. Otomatik seçeneği oyun veritabanındaki ayarı kullanır. Veritabanında ayar yoksa bu özellik kapalıdır.</translation>
     </message>
     <message>
         <source>Uses PGXP for all instructions, not just memory operations. Required for PGXP to correct wobble in some games, but has a high performance cost. Automatic enables it only for games that require it according to the game database.</source>
@@ -19279,7 +19344,7 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
     </message>
     <message>
         <source>Enables loading of replacement textures. Not compatible with all games.</source>
-        <translation>Texture/Kaplama paketlerinin yüklenmesine izin verir. Tüm oyunlarla uyumlu olmayabilir.</translation>
+        <translation>Değiştirme dokularının yüklenmesini sağlar. Tüm oyunlarla uyumlu değildir.</translation>
     </message>
     <message>
         <source>Forces texture upload tracking to be enabled regardless of whether it is needed. Reduces performance, but allows toggling replacements on and off. &lt;strong&gt;Not required for replacements to load, &lt;/strong&gt;normally tracking is automatically enabled when needed.</source>
@@ -19299,11 +19364,11 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
     </message>
     <message>
         <source>Disables texture emulation in the GPU, forcing all primitives to only show vertex colours.</source>
-        <translation>GPU&apos;daki doku öykünmesini devre dışı bırakarak tüm ilkellerin yalnızca köşe renklerini göstermesini sağlar.</translation>
+        <translation>GPU’da doku emülasyonunu devre dışı bırakır. Böylece tüm temel şekiller yalnızca köşe renkleriyle gösterilir.</translation>
     </message>
     <message>
         <source>Disables vertex lighting in the GPU, forcing all primitives to only show raw texture colours.</source>
-        <translation>GPU&apos;daki köşe aydınlatmasını devre dışı bırakarak tüm ilkellerin yalnızca ham doku renklerini göstermesini sağlar.</translation>
+        <translation>GPU’da köşe aydınlatmasını devre dışı bırakır. Böylece tüm temel şekiller yalnızca dokularının işlenmemiş renkleriyle gösterilir.</translation>
     </message>
     <message>
         <source>Enable debugging when supported by the host&apos;s renderer API. &lt;strong&gt;Only for developer use.&lt;/strong&gt;</source>
@@ -19399,7 +19464,7 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
     </message>
     <message>
         <source>&lt;h3&gt;Changing the renderer is not recommended!&lt;/h3&gt;&lt;p&gt;The &lt;strong&gt;Automatic&lt;/strong&gt; option provides the best experience, selecting the optimal renderer for your graphics adapter. There is &lt;strong&gt;no visual or performance advantage&lt;/strong&gt; to using a different renderer, and you risk the application breaking due to driver bugs.&lt;br&gt;&lt;br&gt;If you continue with changing the renderer, &lt;strong&gt;do not ask for support&lt;/strong&gt;.&lt;br&gt;&lt;br&gt;Are you sure you want to change the renderer?&lt;/p&gt;</source>
-        <translation>&lt;h3&gt;Oluşturucuyu değiştirmek önerilmez!&lt;/h3&gt;&lt;p&gt;&lt;strong&gt;Otomatik&lt;/strong&gt; seçeneği, grafik bağdaştırıcınız için en uygun oluşturucuyu seçerek en iyi deneyimi sunar. Farklı bir oluşturucu kullanmanın &lt;strong&gt;görsel veya performans açısından hiçbir avantajı yoktur&lt;/strong&gt; ve sürücü hataları nedeniyle uygulamanın bozulması riskini taşırsınız.&lt;br&gt;&lt;br&gt;Oluşturucuyu değiştirmeye devam ederseniz &lt;strong&gt;destek istemeyin&lt;/strong&gt;.&lt;br&gt;&lt;br&gt;Oluşturucuyu değiştirmek istediğinizden emin misiniz?&lt;/p&gt;</translation>
+        <translation>&lt;h3&gt;Çiziciyi değiştirmek önerilmez!&lt;/h3&gt;&lt;p&gt;&lt;strong&gt;Otomatik&lt;/strong&gt; seçeneği, grafik bağdaştırıcınız için en uygun çiziciyi seçerek en iyi deneyimi sunar. Farklı bir çizici kullanmanın &lt;strong&gt;görsel veya performans açısından hiçbir avantajı yoktur&lt;/strong&gt; ve sürücü hataları nedeniyle uygulamanın bozulması riskini taşırsınız.&lt;br&gt;&lt;br&gt;Çiziciyi değiştirmeye devam ederseniz &lt;strong&gt;destek istemeyin&lt;/strong&gt;.&lt;br&gt;&lt;br&gt;Çiziciyi değiştirmek istediğinizden emin misiniz?&lt;/p&gt;</translation>
     </message>
     <message>
         <source>Select Textures Directory</source>
@@ -19407,11 +19472,11 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
     </message>
     <message>
         <source>Selects the backend to use for rendering the console/game visuals. &lt;br&gt;Depending on your system and hardware, Direct3D 11 and OpenGL hardware backends may be available. &lt;br&gt;The software renderer offers the best compatibility, but is the slowest and does not offer any enhancements.</source>
-        <translation>Emülasyon için kullanılacak çizim arayüzünü seçer. &lt;br&gt;Sisteminiz ve donanımınıza göre donanımsal Direct3D 11 ve OpenGL arayüzleri kullanılabilir . &lt;br&gt;Yazılımsal çizici en uyumlu olandır ama en yavaş olanıdır ve iyileştirmeleri desteklemez.</translation>
+        <translation>Konsolun görüntüsünü oluşturmak için kullanılacak çizim arayüzünü seçer. &lt;br&gt;Sistem ve donanımınıza bağlı olarak Direct3D 11 ve OpenGL donanım arayüzleri kullanılabilir. &lt;br&gt;Yazılımsal çizici en iyi uyumluluğu sunar, ancak en yavaştır ve görüntü iyileştirmelerini desteklemez.</translation>
     </message>
     <message>
         <source>Smooths out the blockiness of magnified textures on 3D objects by using filtering. &lt;br&gt;Will have a greater effect on higher resolution scales.</source>
-        <translation>3D objelerdeki dokuları filtreleyerek yumuşatır. &lt;br&gt;Yüksek çözünürlük ayarlarında daha belirgin olur.</translation>
+        <translation>3B nesnelerdeki büyütülmüş dokuların bloklu görünümünü süzerek yumuşatır. &lt;br&gt;Bu etki daha yüksek çözünürlük ölçeklerinde belirginleşir.</translation>
     </message>
     <message>
         <source>Dithering</source>
@@ -19419,11 +19484,11 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
     </message>
     <message>
         <source>Controls how dithering is applied in the emulated GPU. True Color disables dithering and produces the nicest looking gradients. Scaled options make the dither pattern less noticeable at higher resolutions. Shader Blending options perform blending in software, and are more accurate but have a &lt;strong&gt;significant&lt;/strong&gt; performance penalty.</source>
-        <translation>Dither işleminin emüle edilen GPU&apos;da nasıl uygulanacağını ayarlar. Kaliteli Renk ditheringi kapatır ve en iyi renk geçişlerini oluşturur. Ölçeklenmiş seçenekler deseni yüksek çözünürlüklerde daha az belirgin yapar. Shader Blending/Karıştırma seçenekleri karıştırmayı yazılımsal olarak gerçekleştirir ve daha doğrudur, ancak &lt;strong&gt;önemli&lt;/strong&gt; bir performans kaybına yol açar.</translation>
+        <translation>Emüle edilen GPU’da renk titreşiminin nasıl uygulandığını belirler. Kaliteli Renk seçeneği renk titreşimini kapatarak daha düzgün renk geçişleri sağlar. Ölçeklenmiş seçenekler, deseni yüksek çözünürlüklerde daha az belirgin hâle getirir. Gölgelendirici harmanlama seçenekleri harmanlamayı yazılımla yapar ve daha doğrudur, ancak &lt;strong&gt;önemli&lt;/strong&gt; bir performans kaybına yol açar.</translation>
     </message>
     <message>
         <source>Determines which algorithm is used to convert interlaced frames to progressive for display on your system. Using progressive rendering provides the best quality output, but some games require interlaced rendering.</source>
-        <translation>Geçmeli karelerin sisteminizde gösterilmek üzere aşamalı karelere dönüştürülmesinde kullanılacak algoritmayı belirler. Aşamalı çizim en iyi görüntü kalitesini sağlar, ancak bazı oyunlar geçmeli çizim gerektirir.</translation>
+        <translation>Geçmeli kareleri ekranınızda görüntülemek üzere ilerlemeli taramalı karelere dönüştürecek algoritmayı belirler. İlerlemeli çizim en iyi görüntü kalitesini sağlar, ancak bazı oyunlar geçmeli çizim gerektirir.</translation>
     </message>
     <message>
         <source>Removes the scale of each object&apos;s transform from depth values. Fixes missing geometry with the depth buffer in games which shrink the transforms of distant objects, but breaks games which scale models through the transform. Also applying it to texture correction fixes warped textures where differently scaled objects meet. Automatic uses the game database setting, and is otherwise disabled.</source>
@@ -19518,7 +19583,7 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
     </message>
     <message>
         <source>Tick Offset</source>
-        <translation>Tick Ofseti</translation>
+        <translation>Saat Vuruşu Ofseti</translation>
     </message>
     <message>
         <source>Offset applied to lightgun horizontal position.</source>
@@ -19632,19 +19697,19 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
     </message>
     <message>
         <source>{}h {}m</source>
-        <translation>{}Saat {}Dakika</translation>
+        <translation>{} sa {} dk</translation>
     </message>
     <message>
         <source>{}h {}m {}s</source>
-        <translation>{}Saat {}Dakika {}Saniye</translation>
+        <translation>{} sa {} dk {} sn</translation>
     </message>
     <message>
         <source>{}m {}s</source>
-        <translation>{}Dakika {}Saniye</translation>
+        <translation>{} dk {} sn</translation>
     </message>
     <message>
         <source>{}s</source>
-        <translation>{}Saniye</translation>
+        <translation>{} sn</translation>
     </message>
     <message>
         <source>None</source>
@@ -19699,7 +19764,7 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
     </message>
     <message>
         <source>Toggle Media Capture</source>
-        <translation>Medya Yakalama Aç/Kapa</translation>
+        <translation>Medya Yakalamayı Aç/Kapat</translation>
     </message>
     <message>
         <source>System</source>
@@ -19707,15 +19772,15 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
     </message>
     <message>
         <source>Change Disc</source>
-        <translation>CD&apos;yi Değiştir</translation>
+        <translation>Diski Değiştir</translation>
     </message>
     <message>
         <source>Swap Memory Card Slots</source>
-        <translation>Hafıza Kartı Slotlarını Birbirleriyle Değiştir</translation>
+        <translation>Hafıza Kartı Yuvalarını Takas Et</translation>
     </message>
     <message>
         <source>Frame Step</source>
-        <translation>Kare İleri Sar</translation>
+        <translation>Bir Kare İlerle</translation>
     </message>
     <message>
         <source>Rewind</source>
@@ -19727,7 +19792,7 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
     </message>
     <message>
         <source>Increase Emulation Speed</source>
-        <translation>Emülasyon Hızını Arttır</translation>
+        <translation>Emülasyon Hızını Artır</translation>
     </message>
     <message>
         <source>Decrease Emulation Speed</source>
@@ -19735,7 +19800,7 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
     </message>
     <message>
         <source>Reset Emulation Speed</source>
-        <translation>Emülasyon Hızını Resetle</translation>
+        <translation>Emülasyon Hızını Sıfırla</translation>
     </message>
     <message>
         <source>Graphics</source>
@@ -19743,7 +19808,7 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
     </message>
     <message>
         <source>Toggle Software Rendering</source>
-        <translation>Yazılımsal Çizmeyi Aç/Kapat</translation>
+        <translation>Yazılımsal Çizimi Aç/Kapat</translation>
     </message>
     <message>
         <source>Toggle PGXP</source>
@@ -19763,11 +19828,11 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
     </message>
     <message>
         <source>Reload Post Processing Shaders</source>
-        <translation>Görsel Efekt Shaderlarını Tekrar Yükle</translation>
+        <translation>Görsel Efekt Gölgelendiricilerini Yeniden Yükle</translation>
     </message>
     <message>
         <source>Reload Texture Replacements</source>
-        <translation>Doku Paketlerini Tekrar Yükle</translation>
+        <translation>Değiştirme Dokularını Yeniden Yükle</translation>
     </message>
     <message>
         <source>Toggle Widescreen</source>
@@ -19815,11 +19880,11 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
     </message>
     <message>
         <source>Switch to Previous Disc</source>
-        <translation>Bir Önceki CD&apos;ye Geç</translation>
+        <translation>Bir Önceki Diske Geç</translation>
     </message>
     <message>
         <source>Switch to Next Disc</source>
-        <translation>Bir Sonraki CD&apos;ye Geç.</translation>
+        <translation>Bir Sonraki Diske Geç</translation>
     </message>
     <message>
         <source>Toggle Audio Capture</source>
@@ -19839,7 +19904,7 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
     </message>
     <message>
         <source>Toggle Texture Modulation Cropping</source>
-        <translation>Doku Modülasyonu Kırpmayı Aç/Kapat</translation>
+        <translation>Doku Modülasyonu Kırpmasını Aç/Kapat</translation>
     </message>
     <message>
         <source>Record Single Frame GPU Trace</source>
@@ -19915,23 +19980,23 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
     </message>
     <message>
         <source>Load From Selected Slot</source>
-        <translation>Seçili Slotu Yükle</translation>
+        <translation>Seçili Yuvadan Durum Kaydı Yükle</translation>
     </message>
     <message>
         <source>Save To Selected Slot</source>
-        <translation>Seçili Slota Kaydet</translation>
+        <translation>Seçili Yuvaya Kaydet</translation>
     </message>
     <message>
         <source>Select Previous Save Slot</source>
-        <translation>Önceki Durum Kaydı Slotunu Seç</translation>
+        <translation>Önceki Kayıt Yuvasını Seç</translation>
     </message>
     <message>
         <source>Select Next Save Slot</source>
-        <translation>Sonraki Durum Kaydı Slotunu Seç</translation>
+        <translation>Sonraki Kayıt Yuvasını Seç</translation>
     </message>
     <message>
         <source>Save State and Select Next Slot</source>
-        <translation>Durum Kaydı Al ve Sonraki Slotu Seç</translation>
+        <translation>Durum Kaydı Oluştur ve Sonraki Yuvayı Seç</translation>
     </message>
     <message>
         <source>Select Next Slot and Save State</source>
@@ -19943,47 +20008,47 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
     </message>
     <message>
         <source>Load Game State 1</source>
-        <translation>Durum Kaydı 1 Yükle</translation>
+        <translation>1 Numaralı Oyun Durum Kaydını Yükle</translation>
     </message>
     <message>
         <source>Load Game State 2</source>
-        <translation>Durum Kaydı 2 Yükle</translation>
+        <translation>2 Numaralı Oyun Durum Kaydını Yükle</translation>
     </message>
     <message>
         <source>Load Game State 3</source>
-        <translation>Durum Kaydı 3 Yükle</translation>
+        <translation>3 Numaralı Oyun Durum Kaydını Yükle</translation>
     </message>
     <message>
         <source>Load Game State 4</source>
-        <translation>Durum Kaydı 4 Yükle</translation>
+        <translation>4 Numaralı Oyun Durum Kaydını Yükle</translation>
     </message>
     <message>
         <source>Load Game State 5</source>
-        <translation>Durum Kaydı 5 Yükle</translation>
+        <translation>5 Numaralı Oyun Durum Kaydını Yükle</translation>
     </message>
     <message>
         <source>Load Game State 6</source>
-        <translation>Durum Kaydı 6 Yükle</translation>
+        <translation>6 Numaralı Oyun Durum Kaydını Yükle</translation>
     </message>
     <message>
         <source>Load Game State 7</source>
-        <translation>Durum Kaydı 7 Yükle</translation>
+        <translation>7 Numaralı Oyun Durum Kaydını Yükle</translation>
     </message>
     <message>
         <source>Load Game State 8</source>
-        <translation>Durum Kaydı 8 Yükle</translation>
+        <translation>8 Numaralı Oyun Durum Kaydını Yükle</translation>
     </message>
     <message>
         <source>Load Game State 9</source>
-        <translation>Durum Kaydı 9 Yükle</translation>
+        <translation>9 Numaralı Oyun Durum Kaydını Yükle</translation>
     </message>
     <message>
         <source>Load Game State 10</source>
-        <translation>Durum Kaydı 10 Yükle</translation>
+        <translation>10 Numaralı Oyun Durum Kaydını Yükle</translation>
     </message>
     <message>
         <source>Toggle PGXP Preserve Projection Precision</source>
-        <translation>PGXP Yansıtma Hassasiyetini Korumayı Aç/Kapat</translation>
+        <translation>PGXP Projeksiyon Hassasiyetini Korumayı Aç/Kapat</translation>
     </message>
     <message>
         <source>Toggle Pause Menu</source>
@@ -19999,7 +20064,7 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
     </message>
     <message>
         <source>Toggle Leaderboard List</source>
-        <translation>Lider Tahtası Listesini Aç/Kapat</translation>
+        <translation>Liderlik Tablosu Listesini Aç/Kapat</translation>
     </message>
     <message>
         <source>Toggle VRAM View</source>
@@ -20007,123 +20072,123 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
     </message>
     <message>
         <source>Save Game State 1</source>
-        <translation>Durum Kaydı 1 Kaydet</translation>
+        <translation>Durumu 1 Numaralı Oyun Yuvasına Kaydet</translation>
     </message>
     <message>
         <source>Save Game State 2</source>
-        <translation>Durum Kaydı 2 Kaydet</translation>
+        <translation>Durumu 2 Numaralı Oyun Yuvasına Kaydet</translation>
     </message>
     <message>
         <source>Save Game State 3</source>
-        <translation>Durum Kaydı 3 Kaydet</translation>
+        <translation>Durumu 3 Numaralı Oyun Yuvasına Kaydet</translation>
     </message>
     <message>
         <source>Save Game State 4</source>
-        <translation>Durum Kaydı 4 Kaydet</translation>
+        <translation>Durumu 4 Numaralı Oyun Yuvasına Kaydet</translation>
     </message>
     <message>
         <source>Save Game State 5</source>
-        <translation>Durum Kaydı 5 Kaydet</translation>
+        <translation>Durumu 5 Numaralı Oyun Yuvasına Kaydet</translation>
     </message>
     <message>
         <source>Save Game State 6</source>
-        <translation>Durum Kaydı 6 Kaydet</translation>
+        <translation>Durumu 6 Numaralı Oyun Yuvasına Kaydet</translation>
     </message>
     <message>
         <source>Save Game State 7</source>
-        <translation>Durum Kaydı 7 Kaydet</translation>
+        <translation>Durumu 7 Numaralı Oyun Yuvasına Kaydet</translation>
     </message>
     <message>
         <source>Save Game State 8</source>
-        <translation>Durum Kaydı 8 Kaydet</translation>
+        <translation>Durumu 8 Numaralı Oyun Yuvasına Kaydet</translation>
     </message>
     <message>
         <source>Save Game State 9</source>
-        <translation>Durum Kaydı 9 Kaydet</translation>
+        <translation>Durumu 9 Numaralı Oyun Yuvasına Kaydet</translation>
     </message>
     <message>
         <source>Save Game State 10</source>
-        <translation>Durum Kaydı 10 Kaydet</translation>
+        <translation>Durumu 10 Numaralı Oyun Yuvasına Kaydet</translation>
     </message>
     <message>
         <source>Load Global State 1</source>
-        <translation>Evrensel Kayıt 1 Yükle</translation>
+        <translation>1 Numaralı Genel Durum Kaydını Yükle</translation>
     </message>
     <message>
         <source>Load Global State 2</source>
-        <translation>Evrensel Kayıt 2 Yükle</translation>
+        <translation>2 Numaralı Genel Durum Kaydını Yükle</translation>
     </message>
     <message>
         <source>Load Global State 3</source>
-        <translation>Evrensel Kayıt 3 Yükle</translation>
+        <translation>3 Numaralı Genel Durum Kaydını Yükle</translation>
     </message>
     <message>
         <source>Load Global State 4</source>
-        <translation>Evrensel Kayıt 4 Yükle</translation>
+        <translation>4 Numaralı Genel Durum Kaydını Yükle</translation>
     </message>
     <message>
         <source>Load Global State 5</source>
-        <translation>Evrensel Kayıt 5 Yükle</translation>
+        <translation>5 Numaralı Genel Durum Kaydını Yükle</translation>
     </message>
     <message>
         <source>Load Global State 6</source>
-        <translation>Evrensel Kayıt 6 Yükle</translation>
+        <translation>6 Numaralı Genel Durum Kaydını Yükle</translation>
     </message>
     <message>
         <source>Load Global State 7</source>
-        <translation>Evrensel Kayıt 7 Yükle</translation>
+        <translation>7 Numaralı Genel Durum Kaydını Yükle</translation>
     </message>
     <message>
         <source>Load Global State 8</source>
-        <translation>Evrensel Kayıt 8 Yükle</translation>
+        <translation>8 Numaralı Genel Durum Kaydını Yükle</translation>
     </message>
     <message>
         <source>Load Global State 9</source>
-        <translation>Evrensel Kayıt 9 Yükle</translation>
+        <translation>9 Numaralı Genel Durum Kaydını Yükle</translation>
     </message>
     <message>
         <source>Load Global State 10</source>
-        <translation>Evrensel Kayıt 10 Yükle</translation>
+        <translation>10 Numaralı Genel Durum Kaydını Yükle</translation>
     </message>
     <message>
         <source>Save Global State 1</source>
-        <translation>Evrensel Kayıt 1 Kaydet</translation>
+        <translation>Durumu 1 Numaralı Genel Yuvaya Kaydet</translation>
     </message>
     <message>
         <source>Save Global State 2</source>
-        <translation>Evrensel Kayıt 2 Kaydet</translation>
+        <translation>Durumu 2 Numaralı Genel Yuvaya Kaydet</translation>
     </message>
     <message>
         <source>Save Global State 3</source>
-        <translation>Evrensel Kayıt 3 Kaydet</translation>
+        <translation>Durumu 3 Numaralı Genel Yuvaya Kaydet</translation>
     </message>
     <message>
         <source>Save Global State 4</source>
-        <translation>Evrensel Kayıt 4 Kaydet</translation>
+        <translation>Durumu 4 Numaralı Genel Yuvaya Kaydet</translation>
     </message>
     <message>
         <source>Save Global State 5</source>
-        <translation>Evrensel Kayıt 5 Kaydet</translation>
+        <translation>Durumu 5 Numaralı Genel Yuvaya Kaydet</translation>
     </message>
     <message>
         <source>Save Global State 6</source>
-        <translation>Evrensel Kayıt 6 Kaydet</translation>
+        <translation>Durumu 6 Numaralı Genel Yuvaya Kaydet</translation>
     </message>
     <message>
         <source>Save Global State 7</source>
-        <translation>Evrensel Kayıt 7 Kaydet</translation>
+        <translation>Durumu 7 Numaralı Genel Yuvaya Kaydet</translation>
     </message>
     <message>
         <source>Save Global State 8</source>
-        <translation>Evrensel Kayıt 8 Kaydet</translation>
+        <translation>Durumu 8 Numaralı Genel Yuvaya Kaydet</translation>
     </message>
     <message>
         <source>Save Global State 9</source>
-        <translation>Evrensel Kayıt 9 Kaydet</translation>
+        <translation>Durumu 9 Numaralı Genel Yuvaya Kaydet</translation>
     </message>
     <message>
         <source>Save Global State 10</source>
-        <translation>Evrensel Kayıt 10 Kaydet</translation>
+        <translation>Durumu 10 Numaralı Genel Yuvaya Kaydet</translation>
     </message>
     <message>
         <source>Audio</source>
@@ -20131,19 +20196,19 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
     </message>
     <message>
         <source>Toggle Mute</source>
-        <translation>Sesi Sustur Aç/Kapat</translation>
+        <translation>Sesi Aç/Kapat</translation>
     </message>
     <message>
         <source>Toggle CD Audio Mute</source>
-        <translation>CD-Müzik Sustur Aç/Kapat</translation>
+        <translation>CD Sesini Aç/Kapat</translation>
     </message>
     <message>
         <source>Volume Up</source>
-        <translation>Ses Yükselt</translation>
+        <translation>Sesi Yükselt</translation>
     </message>
     <message>
         <source>Volume Down</source>
-        <translation>Ses Azalt</translation>
+        <translation>Sesi Azalt</translation>
     </message>
 </context>
 <context>
@@ -20174,15 +20239,15 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
     </message>
     <message>
         <source>Extract</source>
-        <translation>Dışarı Aktar</translation>
+        <translation>Ayıkla</translation>
     </message>
     <message>
         <source>Extract (XA)</source>
-        <translation>Dışarı Aktar (XA)</translation>
+        <translation>Ayıkla (XA)</translation>
     </message>
     <message>
         <source>Extract (Raw)</source>
-        <translation>Dışarı Aktar (RAW/Ham)</translation>
+        <translation>Ayıkla (Ham)</translation>
     </message>
     <message>
         <source>Close</source>
@@ -20202,19 +20267,19 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
     </message>
     <message>
         <source>&amp;Extract</source>
-        <translation>&amp;Dışarı Çıkar</translation>
+        <translation>A&amp;yıkla</translation>
     </message>
     <message>
         <source>Extract (&amp;XA)</source>
-        <translation>Dışarı Çıkar (&amp;XA)</translation>
+        <translation>Ayıkla (&amp;XA)</translation>
     </message>
     <message>
         <source>Extract (&amp;Raw)</source>
-        <translation>Dışarı Çıkar (&amp;Raw/Ham)</translation>
+        <translation>Ayıkla (&amp;Ham)</translation>
     </message>
     <message>
         <source>Extract File</source>
-        <translation>Dosyayı Dışarı Çıkar</translation>
+        <translation>Dosyayı Ayıkla</translation>
     </message>
     <message>
         <source>Extracting {}...</source>
@@ -20280,23 +20345,23 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
     </message>
     <message>
         <source>Deadzone:</source>
-        <translation>Analog Deadzone/Ölü Bölge:</translation>
+        <translation>Ölü Bölge:</translation>
     </message>
     <message>
         <source>Reset Sensitivity</source>
-        <translation>Hassasiyeti Resetle</translation>
+        <translation>Hassasiyeti Sıfırla</translation>
     </message>
     <message>
         <source>Reset Deadzone</source>
-        <translation>Deadzone/Ölü Bölge Resetle</translation>
+        <translation>Ölü Bölgeyi Sıfırla</translation>
     </message>
     <message>
         <source>Add Binding</source>
-        <translation>Tuş Ataması Ata</translation>
+        <translation>Tuş Ataması Ekle</translation>
     </message>
     <message>
         <source>Remove Binding</source>
-        <translation>Tuş Ataması Kaldır</translation>
+        <translation>Tuş Atamasını Kaldır</translation>
     </message>
     <message>
         <source>Clear Bindings</source>
@@ -20308,7 +20373,7 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
     </message>
     <message>
         <source>Push Button/Axis... [%1]</source>
-        <translation>Bas Tuşa/Eksene... [%1]</translation>
+        <translation>Tuşa Basın veya Ekseni Hareket Ettirin... [%1]</translation>
     </message>
     <message>
         <source>%1%</source>
@@ -20321,11 +20386,11 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
         <source>Left-click to change binding.
 Shift-click to set multiple bindings.</source>
         <translation>Atamayı değiştirmek için sol tıklayın.
-Birden çok atama yapmak için Shift tuşuna basılı tutarak tıklayın.</translation>
+Birden çok atama yapmak için Shift tuşunu basılı tutarak tıklayın.</translation>
     </message>
     <message>
         <source>Right-click to remove binding.</source>
-        <translation>Sağ tık ile atama kaldır.</translation>
+        <translation>Atamayı kaldırmak için sağ tıklayın.</translation>
     </message>
     <message>
         <source>No binding set.</source>
@@ -20334,12 +20399,12 @@ Birden çok atama yapmak için Shift tuşuna basılı tutarak tıklayın.</trans
     <message numerus="yes">
         <source>%n bindings</source>
         <translation>
-            <numerusform>%n tuş atama</numerusform>
+            <numerusform>%n tuş ataması</numerusform>
         </translation>
     </message>
     <message>
         <source>Push Button/Axis... [%1]</source>
-        <translation>Tuşa Bas/Yöne Kaydır... [%1]</translation>
+        <translation>Tuşa Basın veya Ekseni Hareket Ettirin... [%1]</translation>
     </message>
     <message>
         <source>Error</source>
@@ -20370,23 +20435,23 @@ Birden çok atama yapmak için Shift tuşuna basılı tutarak tıklayın.</trans
     </message>
     <message>
         <source>WheelX</source>
-        <translation>WheelX</translation>
+        <translation>Yatay Fare Tekerleği</translation>
     </message>
     <message>
         <source>WheelY</source>
-        <translation>WheelY</translation>
+        <translation>Dikey Fare Tekerleği</translation>
     </message>
     <message>
         <source>LeftButton</source>
-        <translation>LeftButton</translation>
+        <translation>Sol Fare Düğmesi</translation>
     </message>
     <message>
         <source>RightButton</source>
-        <translation>RightButton</translation>
+        <translation>Sağ Fare Düğmesi</translation>
     </message>
     <message>
         <source>MiddleButton</source>
-        <translation>MiddleButton</translation>
+        <translation>Orta Fare Düğmesi</translation>
     </message>
     <message>
         <source>Keyboard/{}</source>
@@ -20457,7 +20522,7 @@ Birden çok atama yapmak için Shift tuşuna basılı tutarak tıklayın.</trans
     </message>
     <message>
         <source>Pause On Focus Loss</source>
-        <translation>Başka Pencere Seçiliyken Durdur</translation>
+        <translation>Odak Kaybolduğunda Duraklat</translation>
     </message>
     <message>
         <source>Disable Background Input</source>
@@ -20493,11 +20558,11 @@ Birden çok atama yapmak için Shift tuşuna basılı tutarak tıklayın.</trans
     </message>
     <message>
         <source>Disable Window Resizing</source>
-        <translation>Pencere Boyutu Değiştirmeyi Engelle</translation>
+        <translation>Pencereyi Yeniden Boyutlandırmayı Devre Dışı Bırak</translation>
     </message>
     <message>
         <source>Hide Cursor In Fullscreen</source>
-        <translation>Tam Ekran iken İmleci Gizle</translation>
+        <translation>Tam Ekranda İmleci Gizle</translation>
     </message>
     <message>
         <source>Confirm Game Close</source>
@@ -20553,11 +20618,11 @@ Birden çok atama yapmak için Shift tuşuna basılı tutarak tıklayın.</trans
     </message>
     <message>
         <source>Checked</source>
-        <translation>Seçili</translation>
+        <translation>İşaretli</translation>
     </message>
     <message>
         <source>Unchecked</source>
-        <translation>Seçilmemiş</translation>
+        <translation>İşaretsiz</translation>
     </message>
     <message>
         <source>Automatically switches to fullscreen mode when a game is started.</source>
@@ -20569,7 +20634,7 @@ Birden çok atama yapmak için Shift tuşuna basılı tutarak tıklayın.</trans
     </message>
     <message>
         <source>Prevents the screen saver from activating and the host from sleeping while emulation is running.</source>
-        <translation>Emülasyon sırasında ekran koruyucusunun ve bilgisayarın uyku moduna geçmesini engeller.</translation>
+        <translation>Emülasyon çalışırken ekran koruyucusunun devreye girmesini ve ana sistemin uyku moduna geçmesini engeller.</translation>
     </message>
     <message>
         <source>Disable Window Rounded Corners</source>
@@ -20621,7 +20686,7 @@ Birden çok atama yapmak için Shift tuşuna basılı tutarak tıklayın.</trans
     </message>
     <message>
         <source>Pauses the emulator when you minimize the window or switch to another application, and unpauses when you switch back.</source>
-        <translation>Pencere küçültülünce ya da başka bir uygulamaya geçilince oyun otomatik duraklatılır ve geri gelinince otomatik başlatılır.</translation>
+        <translation>Pencereyi küçülttüğünüzde veya başka bir uygulamaya geçtiğinizde emülatörü duraklatır. Geri döndüğünüzde emülasyona devam eder.</translation>
     </message>
     <message>
         <source>Mutes the audio when you minimize the window or switch to another application, and unmutes when you switch back.</source>
@@ -20661,7 +20726,7 @@ Birden çok atama yapmak için Shift tuşuna basılı tutarak tıklayın.</trans
     </message>
     <message>
         <source>Calculates the true scaling factor for your display, avoiding the downsampling applied by MacOS.</source>
-        <translation>MacOS tarafından uygulanan küçültülmüş örneklemeyi önleyerek ekranınız için gerçek ölçekleme katsayısını hesaplar.</translation>
+        <translation>macOS’in uyguladığı çözünürlük küçültmeyi önleyerek ekranınızın gerçek ölçekleme katsayısını hesaplar.</translation>
     </message>
     <message>
         <source>Language</source>
@@ -20689,7 +20754,7 @@ Birden çok atama yapmak için Shift tuşuna basılı tutarak tıklayın.</trans
     </message>
     <message>
         <source>Selects the channel that will be checked for updates to the application. The &lt;strong&gt;preview&lt;/strong&gt; channel contains the latest changes, and may be unstable. The &lt;strong&gt;latest&lt;/strong&gt; channel tracks the latest release.</source>
-        <translation>Uygulama güncellemelerinin denetleneceği kanalı seçer. &lt;strong&gt;Önizleme&lt;/strong&gt; kanalı en son değişiklikleri içerir ve kararsız olabilir. &lt;strong&gt;En yeni&lt;/strong&gt; kanalı en son sürümü takip eder.</translation>
+        <translation>Uygulama güncellemelerinin denetleneceği kanalı seçer. &lt;strong&gt;Önizleme Sürümleri&lt;/strong&gt; kanalı en son değişiklikleri içerir ve kararsız olabilir. &lt;strong&gt;Kararlı Sürümler&lt;/strong&gt; kanalı en son kararlı sürümü takip eder.</translation>
     </message>
     <message>
         <source>Automatically checks for updates to the program on startup. Updates can be deferred until later or skipped entirely.</source>
@@ -20705,7 +20770,7 @@ Birden çok atama yapmak için Shift tuşuna basılı tutarak tıklayın.</trans
     <message>
         <source>Failed to create force feedback device for Port {}:
 {}</source>
-        <translation>Şu port için Force Feedback cihaz oluşturulamadı {}:
+        <translation>{} numaralı bağlantı noktası için kuvvet geri bildirim aygıtı oluşturulamadı:
 {}</translation>
     </message>
     <message>
@@ -20750,19 +20815,19 @@ Birden çok atama yapmak için Shift tuşuna basılı tutarak tıklayın.</trans
     </message>
     <message>
         <source>L1</source>
-        <translation>Sol Üst L1</translation>
+        <translation>L1</translation>
     </message>
     <message>
         <source>R1</source>
-        <translation>Sağ Üst R1</translation>
+        <translation>R1</translation>
     </message>
     <message>
         <source>L2</source>
-        <translation>Sol Üst L2</translation>
+        <translation>L2</translation>
     </message>
     <message>
         <source>R2</source>
-        <translation>Sağ Üst R2</translation>
+        <translation>R2</translation>
     </message>
     <message>
         <source>Mode</source>
@@ -20786,15 +20851,15 @@ Birden çok atama yapmak için Shift tuşuna basılı tutarak tıklayın.</trans
     </message>
     <message>
         <source>Force Feedback Device</source>
-        <translation>Force Feedback Cihazı</translation>
+        <translation>Kuvvet Geri Bildirim Aygıtı</translation>
     </message>
     <message>
         <source>Analog Deadzone</source>
-        <translation>Analog Deadzone/Ölü Bölge</translation>
+        <translation>Analog Çubuğun Ölü Bölgesi</translation>
     </message>
     <message>
         <source>Sets the analog stick deadzone, i.e. the fraction of the stick movement which will be ignored.</source>
-        <translation>Analog kolun deadzone/ölü bölgesini ayarlar. Bu hareketin işlenmesi için minimum hareketi ayarlar.</translation>
+        <translation>Analog çubuğun ölü bölgesini, yani hareketinin yok sayılacak kısmını ayarlar.</translation>
     </message>
     <message>
         <source>Analog Sensitivity</source>
@@ -20802,11 +20867,11 @@ Birden çok atama yapmak için Shift tuşuna basılı tutarak tıklayın.</trans
     </message>
     <message>
         <source>Sets the analog stick axis scaling factor. A value between 130% and 140% is recommended when using recent controllers, e.g. DualShock 4, Xbox One Controller.</source>
-        <translation>Analog çubuğun eksen ölçeğini ayarlar. Şu iki değer arası 130% ve 140% günümüz kollarını kullanırken tavsiye edilir mesela DualShock 4 ve Xbox One Kolu.</translation>
+        <translation>Analog çubuğun eksen ölçekleme katsayısını ayarlar. DualShock 4 veya Xbox One kumandası gibi yeni kumandalar için yüzde 130 ile 140 arası önerilir.</translation>
     </message>
     <message>
         <source>Button/Trigger Deadzone</source>
-        <translation>Tuş/Tetik Deadzone/Ölü Bölge</translation>
+        <translation>Düğme ve Tetik Ölü Bölgesi</translation>
     </message>
     <message>
         <source>Sets the deadzone for activating buttons/triggers, i.e. the fraction of the trigger which will be ignored.</source>
@@ -20897,7 +20962,7 @@ Birden çok atama yapmak için Shift tuşuna basılı tutarak tıklayın.</trans
     </message>
     <message>
         <source>Offset applied to lightgun vertical position that the Justifier will first trigger on.</source>
-        <translation>Tabancanın en başta nişan alabileceği yeri dikey olarak kaydır.</translation>
+        <translation>Justifier’ın ilk kez kesme sinyali üreteceği dikey konuma uygulanan ofset.</translation>
     </message>
     <message>
         <source>Line End Offset</source>
@@ -20905,15 +20970,15 @@ Birden çok atama yapmak için Shift tuşuna basılı tutarak tıklayın.</trans
     </message>
     <message>
         <source>Offset applied to lightgun vertical position that the Justifier will last trigger on.</source>
-        <translation>Tabancanın en son nişan alabileceği yeri dikey olarak kaydır.</translation>
+        <translation>Justifier’ın son kez kesme sinyali üreteceği dikey konuma uygulanan ofset.</translation>
     </message>
     <message>
         <source>Tick Offset</source>
-        <translation>Tik Ofseti</translation>
+        <translation>Saat Vuruşu Ofseti</translation>
     </message>
     <message>
         <source>Offset applied to lightgun horizontal position that the Justifier will trigger on.</source>
-        <translation>Tabancanın nişan alabileceği yeri yataysal olarak kaydır.</translation>
+        <translation>Justifier’ın kesme sinyali üreteceği yatay konuma uygulanan ofset.</translation>
     </message>
     <message>
         <source>Off-Screen Out-Of-Bounds Frames</source>
@@ -20921,15 +20986,15 @@ Birden çok atama yapmak için Shift tuşuna basılı tutarak tıklayın.</trans
     </message>
     <message>
         <source>Number of frames that the Justifier is pointed out-of-bounds for an off-screen shot.</source>
-        <translation>Tabancanın ekran dışı atış için kaç kare dışarı nişan alacak.</translation>
+        <translation>Ekran dışı atışta Justifier’ın ekran sınırlarının dışında tutulacağı kare sayısı.</translation>
     </message>
     <message>
         <source>Off-Screen Trigger Frames</source>
-        <translation>Ekran Dışı Atış Tetik Kareleri</translation>
+        <translation>Ekran Dışı Atışta Tetiğin Basılı Kalacağı Kare Sayısı</translation>
     </message>
     <message>
         <source>Number of frames that the trigger is held for an off-screen shot.</source>
-        <translation>Kaç kare tetiğin ekran dışı atış için sıkılacağı.</translation>
+        <translation>Ekran dışı atış için tetiğin basılı tutulacağı kare sayısı.</translation>
     </message>
     <message>
         <source>Off-Screen Release Frames</source>
@@ -21022,7 +21087,7 @@ Birden çok atama yapmak için Shift tuşuna basılı tutarak tıklayın.</trans
     </message>
     <message>
         <source>Hide %1</source>
-        <translation>Gizle %1</translation>
+        <translation>%1 Uygulamasını Gizle</translation>
     </message>
     <message>
         <source>Hide Others</source>
@@ -21038,11 +21103,11 @@ Birden çok atama yapmak için Shift tuşuna basılı tutarak tıklayın.</trans
     </message>
     <message>
         <source>Quit %1</source>
-        <translation>Çık %1</translation>
+        <translation>%1 Uygulamasından Çık</translation>
     </message>
     <message>
         <source>About %1</source>
-        <translation>Hakkında %1</translation>
+        <translation>%1 Hakkında</translation>
     </message>
 </context>
 <context>
@@ -21053,7 +21118,7 @@ Birden çok atama yapmak için Shift tuşuna basılı tutarak tıklayın.</trans
     </message>
     <message>
         <source>Change Disc</source>
-        <translation>CD Değiştir</translation>
+        <translation>Diski Değiştir</translation>
     </message>
     <message>
         <source>Cheats</source>
@@ -21065,7 +21130,7 @@ Birden çok atama yapmak için Shift tuşuna basılı tutarak tıklayın.</trans
     </message>
     <message>
         <source>S&amp;ettings</source>
-        <translation>A&amp;yarlar</translation>
+        <translation>Aya&amp;rlar</translation>
     </message>
     <message>
         <source>&amp;Help</source>
@@ -21105,31 +21170,31 @@ Birden çok atama yapmak için Shift tuşuna basılı tutarak tıklayın.</trans
     </message>
     <message>
         <source>&amp;Tools</source>
-        <translation>&amp;Aletler</translation>
+        <translation>&amp;Araçlar</translation>
     </message>
     <message>
         <source>Start &amp;File...</source>
-        <translation>&amp;Dosya Başlat...</translation>
+        <translation>&amp;Dosyadan Başlat...</translation>
     </message>
     <message>
         <source>Start &amp;Disc...</source>
-        <translation>Başlat &amp;CD...</translation>
+        <translation>Disk&amp;ten Başlat...</translation>
     </message>
     <message>
         <source>Start &amp;BIOS</source>
-        <translation>Başlat &amp;BIOS</translation>
+        <translation>&amp;BIOS’u Başlat</translation>
     </message>
     <message>
         <source>&amp;Rescan All Games</source>
-        <translation>&amp;Tüm Oyunları Tekrar Ara</translation>
+        <translation>Tüm Oyunları Ba&amp;ştan Tara</translation>
     </message>
     <message>
         <source>&amp;Pause</source>
-        <translation>&amp;Duraklat</translation>
+        <translation>D&amp;uraklat</translation>
     </message>
     <message>
         <source>&amp;Load State</source>
-        <translation>&amp;Durum Kaydını Yükle</translation>
+        <translation>Durum Kaydını Yük&amp;le</translation>
     </message>
     <message>
         <source>&amp;Save State</source>
@@ -21145,11 +21210,11 @@ Birden çok atama yapmak için Shift tuşuna basılı tutarak tıklayın.</trans
     </message>
     <message>
         <source>&amp;Controllers</source>
-        <translation>&amp;Kollar</translation>
+        <translation>Oyu&amp;n Kolları</translation>
     </message>
     <message>
         <source>Memory &amp;Scanner</source>
-        <translation>Hafıza &amp;Tarayıcısı</translation>
+        <translation>B&amp;ellek Tarayıcısı</translation>
     </message>
     <message>
         <source>Media Ca&amp;pture</source>
@@ -21161,7 +21226,7 @@ Birden çok atama yapmak için Shift tuşuna basılı tutarak tıklayın.</trans
     </message>
     <message>
         <source>Cha&amp;nge Disc</source>
-        <translation>Diski &amp;Değiştir</translation>
+        <translation>Diski Deği&amp;ştir</translation>
     </message>
     <message>
         <source>&amp;Cheats</source>
@@ -21169,7 +21234,7 @@ Birden çok atama yapmak için Shift tuşuna basılı tutarak tıklayın.</trans
     </message>
     <message>
         <source>Sa&amp;ve State</source>
-        <translation>Durum Kaydını &amp;Kaydet</translation>
+        <translation>Durum Kaydı&amp;nı Kaydet</translation>
     </message>
     <message>
         <source>Game List &amp;Icons</source>
@@ -21177,7 +21242,7 @@ Birden çok atama yapmak için Shift tuşuna basılı tutarak tıklayın.</trans
     </message>
     <message>
         <source>Media Capt&amp;ure</source>
-        <translation>Medya &amp;Yakalama</translation>
+        <translation>&amp;Medya Yakalama</translation>
     </message>
     <message>
         <source>Starts a new session from a physical disc.</source>
@@ -21189,7 +21254,7 @@ Birden çok atama yapmak için Shift tuşuna basılı tutarak tıklayın.</trans
     </message>
     <message>
         <source>Scan &amp;For New Games</source>
-        <translation>Yeni Oyunlar İ&amp;çin Tara</translation>
+        <translation>Yeni Oyunları &amp;Tara</translation>
     </message>
     <message>
         <source>Searches for new games added since the last refresh.</source>
@@ -21253,7 +21318,7 @@ Birden çok atama yapmak için Shift tuşuna basılı tutarak tıklayın.</trans
     </message>
     <message>
         <source>&amp;Emulation</source>
-        <translation>&amp;Öykünme</translation>
+        <translation>Emülasy&amp;on</translation>
     </message>
     <message>
         <source>Configures options related to the simulation.</source>
@@ -21265,7 +21330,7 @@ Birden çok atama yapmak için Shift tuşuna basılı tutarak tıklayın.</trans
     </message>
     <message>
         <source>Hot&amp;keys</source>
-        <translation>Kısayol Tuş&amp;ları</translation>
+        <translation>Kısayol T&amp;uşları</translation>
     </message>
     <message>
         <source>Configures shortcut keys for actions related to the session.</source>
@@ -21281,7 +21346,7 @@ Birden çok atama yapmak için Shift tuşuna basılı tutarak tıklayın.</trans
     </message>
     <message>
         <source>Configures post-processing effects applied after rendering the content.</source>
-        <translation>İçerik oluşturulduktan sonra uygulanan son işlem efektlerini yapılandırır.</translation>
+        <translation>İçerik çizildikten sonra uygulanan görsel efektleri yapılandırır.</translation>
     </message>
     <message>
         <source>On-&amp;Screen Display</source>
@@ -21293,7 +21358,7 @@ Birden çok atama yapmak için Shift tuşuna basılı tutarak tıklayın.</trans
     </message>
     <message>
         <source>Capt&amp;ure</source>
-        <translation>Yaka&amp;la</translation>
+        <translation>Me&amp;dya Yakalama</translation>
     </message>
     <message>
         <source>These options determine how screenshots and videos are captured by the application.</source>
@@ -21369,11 +21434,11 @@ Birden çok atama yapmak için Shift tuşuna basılı tutarak tıklayın.</trans
     </message>
     <message>
         <source>Open Te&amp;xture Directory...</source>
-        <translation>Doku Dizinini &amp;Aç...</translation>
+        <translation>Doku Dizi&amp;nini Aç...</translation>
     </message>
     <message>
         <source>&amp;Reload Texture Replacements</source>
-        <translation>Doku Değiştirmelerini &amp;Yeniden Yükle</translation>
+        <translation>Değişti&amp;rme Dokularını Yeniden Yükle</translation>
     </message>
     <message>
         <source>Capture &amp;GPU Frame</source>
@@ -21393,7 +21458,7 @@ Birden çok atama yapmak için Shift tuşuna basılı tutarak tıklayın.</trans
     </message>
     <message>
         <source>Clear List Backgro&amp;und</source>
-        <translation>Liste Arka Planını &amp;Temizle</translation>
+        <translation>Liste Ar&amp;ka Planını Temizle</translation>
     </message>
     <message>
         <source>Refresh &amp;Achievement Database</source>
@@ -21405,7 +21470,7 @@ Birden çok atama yapmak için Shift tuşuna basılı tutarak tıklayın.</trans
     </message>
     <message>
         <source>Syst&amp;em Log</source>
-        <translation>Sistem &amp;Günlüğü</translation>
+        <translation>Siste&amp;m Günlüğü</translation>
     </message>
     <message>
         <source>Configures advanced options for the application.</source>
@@ -21413,7 +21478,7 @@ Birden çok atama yapmak için Shift tuşuna basılı tutarak tıklayın.</trans
     </message>
     <message>
         <source>&amp;Folders</source>
-        <translation>&amp;Klasörler</translation>
+        <translation>Klas&amp;örler</translation>
     </message>
     <message>
         <source>Configures internal options for the application.</source>
@@ -21433,7 +21498,7 @@ Birden çok atama yapmak için Shift tuşuna basılı tutarak tıklayın.</trans
     </message>
     <message>
         <source>Manually selects the disc image file to switch to.</source>
-        <translation>Geçiş yapılacak disk görüntüsü dosyasını elle seçer.</translation>
+        <translation>Geçiş yapılacak disk kalıbı dosyasını elle seçer.</translation>
     </message>
     <message>
         <source>Switches to a physical disc.</source>
@@ -21457,7 +21522,7 @@ Birden çok atama yapmak için Shift tuşuna basılı tutarak tıklayın.</trans
     </message>
     <message>
         <source>Res&amp;ume</source>
-        <translation>&amp;Devam Et</translation>
+        <translation>De&amp;vam Et</translation>
     </message>
     <message>
         <source>&amp;Show Toolbar</source>
@@ -21533,7 +21598,7 @@ Birden çok atama yapmak için Shift tuşuna basılı tutarak tıklayın.</trans
     </message>
     <message>
         <source>Zoom &amp;In</source>
-        <translation>Yakınl&amp;aştır</translation>
+        <translation>Yakı&amp;nlaştır</translation>
     </message>
     <message>
         <source>Increases the size of game icons or covers.</source>
@@ -21561,11 +21626,11 @@ Birden çok atama yapmak için Shift tuşuna basılı tutarak tıklayın.</trans
     </message>
     <message>
         <source>Close Game &amp;Without Saving</source>
-        <translation>Oyunu Kaydetmeden &amp;Kapat</translation>
+        <translation>Oyunu Ka&amp;ydetmeden Kapat</translation>
     </message>
     <message>
         <source>Close (No Save)</source>
-        <translation>Kapat (Kaydetme Yok)</translation>
+        <translation>Kaydetmeden Kapat</translation>
     </message>
     <message>
         <source>Ends the current session without the option to save state.</source>
@@ -21573,11 +21638,11 @@ Birden çok atama yapmak için Shift tuşuna basılı tutarak tıklayın.</trans
     </message>
     <message>
         <source>Start Bi&amp;g Picture Mode</source>
-        <translation>Büyük Resim Modunu &amp;Başlat</translation>
+        <translation>Büyük &amp;Resim Modunu Başlat</translation>
     </message>
     <message>
         <source>Opens or closes the controller-based &quot;big picture&quot; mode.</source>
-        <translation>Kol tabanlı &quot;büyük resim&quot; modunu açar veya kapatır.</translation>
+        <translation>Oyun koluyla kullanılabilen Büyük Resim Modunu açar veya kapatır.</translation>
     </message>
     <message>
         <source>Cover &amp;Downloader</source>
@@ -21605,11 +21670,11 @@ Birden çok atama yapmak için Shift tuşuna basılı tutarak tıklayın.</trans
     </message>
     <message>
         <source>Opens the directory used to store texture replacements.</source>
-        <translation>Doku yedeklerini depolamak için kullanılan dizini açar.</translation>
+        <translation>Değiştirme dokularının saklandığı dizini açar.</translation>
     </message>
     <message>
         <source>Invalidates the cache of available replacement textures.</source>
-        <translation>Kullanılabilir doku yedeklerinin önbelleğini geçersiz kılar.</translation>
+        <translation>Kullanılabilir değiştirme dokularının önbelleğini geçersiz kılar.</translation>
     </message>
     <message>
         <source>Saves the emulated GPU commands to a file that can be later replayed.</source>
@@ -21649,15 +21714,15 @@ Birden çok atama yapmak için Shift tuşuna basılı tutarak tıklayın.</trans
     </message>
     <message>
         <source>Controller Prese&amp;ts</source>
-        <translation>Kol Ön Ayar&amp;ları</translation>
+        <translation>Oyun Kolu &amp;Profilleri</translation>
     </message>
     <message>
         <source>Creates or edits controller presets that can be applied to games.</source>
-        <translation>Oyunlara uygulanabilecek kol ön ayarları oluşturur veya düzenler.</translation>
+        <translation>Oyunlara uygulanabilen oyun kolu profillerini oluşturur veya düzenler.</translation>
     </message>
     <message>
         <source>&amp;Change List Background...</source>
-        <translation>&amp;Liste Arka Planını Değiştir...</translation>
+        <translation>Liste Arka Planını Deği&amp;ştir...</translation>
     </message>
     <message>
         <source>Changes the background image shown in the game list/grid.</source>
@@ -21677,7 +21742,7 @@ Birden çok atama yapmak için Shift tuşuna basılı tutarak tıklayın.</trans
     </message>
     <message>
         <source>Show Locali&amp;zed Titles</source>
-        <translation>Yerelleştirilmiş Başlıkları G&amp;öster</translation>
+        <translation>Yerelleşti&amp;rilmiş Başlıkları Göster</translation>
     </message>
     <message>
         <source>Shows titles for games in their native language.</source>
@@ -21701,7 +21766,7 @@ Birden çok atama yapmak için Shift tuşuna basılı tutarak tıklayın.</trans
     </message>
     <message>
         <source>Start &amp;Capture</source>
-        <translation>Yakala&amp;mayı Başlat</translation>
+        <translation>Yakalamayı &amp;Başlat</translation>
     </message>
     <message>
         <source>Starts recording audio and video.</source>
@@ -21709,7 +21774,7 @@ Birden çok atama yapmak için Shift tuşuna basılı tutarak tıklayın.</trans
     </message>
     <message>
         <source>Stop &amp;Capture</source>
-        <translation>Yakala&amp;mayı Durdur</translation>
+        <translation>Yakalamayı &amp;Durdur</translation>
     </message>
     <message>
         <source>Start &amp;Video-Only Capture</source>
@@ -21741,7 +21806,7 @@ Birden çok atama yapmak için Shift tuşuna basılı tutarak tıklayın.</trans
     </message>
     <message>
         <source>Refresh Achievement &amp;Progress</source>
-        <translation>Başarım İlerlemesini &amp;Yenile</translation>
+        <translation>Başarım İ&amp;lerlemesini Yenile</translation>
     </message>
     <message>
         <source>Log Level</source>
@@ -21753,7 +21818,7 @@ Birden çok atama yapmak için Shift tuşuna basılı tutarak tıklayın.</trans
     </message>
     <message>
         <source>View Third-Party Notices...</source>
-        <translation>DuckStation Üçüncü Parti Bildirgelerini Görüntüle...</translation>
+        <translation>Üçüncü Taraf Bildirimlerini Görüntüle...</translation>
     </message>
     <message>
         <source>&amp;Settings</source>
@@ -21773,7 +21838,7 @@ Birden çok atama yapmak için Shift tuşuna basılı tutarak tıklayın.</trans
     </message>
     <message>
         <source>&amp;Graphics</source>
-        <translation>&amp;Grafikler</translation>
+        <translation>Gra&amp;fikler</translation>
     </message>
     <message>
         <source>&amp;GitHub Repository...</source>
@@ -21785,15 +21850,15 @@ Birden çok atama yapmak için Shift tuşuna basılı tutarak tıklayın.</trans
     </message>
     <message>
         <source>Check for &amp;Updates...</source>
-        <translation>&amp;Güncelleştirmeleri Kontrol Et...</translation>
+        <translation>Güncelle&amp;ştirmeleri Kontrol Et...</translation>
     </message>
     <message>
         <source>About &amp;Qt...</source>
-        <translation>Hakkında &amp;Qt...</translation>
+        <translation>&amp;Qt Hakkında...</translation>
     </message>
     <message>
         <source>&amp;About DuckStation...</source>
-        <translation>&amp;Hakkında DuckStation...</translation>
+        <translation>DuckStation &amp;Hakkında...</translation>
     </message>
     <message>
         <source>&amp;Interface</source>
@@ -21805,7 +21870,7 @@ Birden çok atama yapmak için Shift tuşuna basılı tutarak tıklayın.</trans
     </message>
     <message>
         <source>&amp;Debugging</source>
-        <translation>&amp;Hata Ayıklama</translation>
+        <translation>Hata Ayıkla&amp;ma</translation>
     </message>
     <message>
         <source>From File...</source>
@@ -21821,7 +21886,7 @@ Birden çok atama yapmak için Shift tuşuna basılı tutarak tıklayın.</trans
     </message>
     <message>
         <source>Remove Disc</source>
-        <translation>CD&apos;yi Çıkar</translation>
+        <translation>Diski Çıkar</translation>
     </message>
     <message>
         <source>Show VRAM</source>
@@ -21925,7 +21990,7 @@ Birden çok atama yapmak için Shift tuşuna basılı tutarak tıklayın.</trans
     </message>
     <message>
         <source>Game &amp;Properties</source>
-        <translation>Oyun &amp;Ayarları</translation>
+        <translation>O&amp;yun Özellikleri</translation>
     </message>
     <message>
         <source>Memory &amp;Card Editor</source>
@@ -21941,19 +22006,19 @@ Birden çok atama yapmak için Shift tuşuna basılı tutarak tıklayın.</trans
     </message>
     <message>
         <source>Show Grid Ca&amp;ptions</source>
-        <translation>Izgara Açıklamalarını &amp;Göster</translation>
+        <translation>Izgara A&amp;çıklamalarını Göster</translation>
     </message>
     <message>
         <source>Show Titles (Grid View)</source>
-        <translation>İsimleri Göster (Izgara Görünümü)</translation>
+        <translation>Başlıkları Göster (Izgara Görünümü)</translation>
     </message>
     <message>
         <source>Select Disc Image</source>
-        <translation>Disk Görüntüsü Seç</translation>
+        <translation>Disk Kalıbı Seç</translation>
     </message>
     <message>
         <source>Start Disc</source>
-        <translation>Disk Başlat</translation>
+        <translation>Diskten Başlat</translation>
     </message>
     <message>
         <source>Could not find any CD-ROM devices. Please ensure you have a CD-ROM drive connected and sufficient permissions to access it.</source>
@@ -21981,7 +22046,7 @@ Birden çok atama yapmak için Shift tuşuna basılı tutarak tıklayın.</trans
     </message>
     <message>
         <source>Game Save %1 (%2)</source>
-        <translation>Oyun Kayıt Dosyası %1 (%2)</translation>
+        <translation>Oyun Durum Kaydı %1 (%2)</translation>
     </message>
     <message>
         <source>Edit Memory Cards...</source>
@@ -22013,15 +22078,15 @@ Birden çok atama yapmak için Shift tuşuna basılı tutarak tıklayın.</trans
     </message>
     <message>
         <source>Confirm Save State Deletion</source>
-        <translation>Durum Kaydı Silinişini Onayla</translation>
+        <translation>Durum Kayıtlarını Silmeyi Onayla</translation>
     </message>
     <message>
         <source>Are you sure you want to delete all save states for %1?
 
 The saves will not be recoverable.</source>
-        <translation>Şu için tüm durum kayıtlarını silmek istediğinizden emin misiniz %1?
+        <translation>%1 için tüm durum kayıtlarını silmek istediğinizden emin misiniz?
 
-Durum kayıtları kurtarılamayacak.</translation>
+Durum kayıtları geri getirilemez.</translation>
     </message>
     <message>
         <source>Load From File...</source>
@@ -22041,19 +22106,19 @@ Durum kayıtları kurtarılamayacak.</translation>
     </message>
     <message>
         <source>Undo Load State</source>
-        <translation>Durum Kaydı Yüklemeden Önceye Geri Sar</translation>
+        <translation>Durum Kaydı Yüklemesini Geri Al</translation>
     </message>
     <message>
         <source>Game Save %1 (Empty)</source>
-        <translation>Oyun Kaydı %1 (Boş)</translation>
+        <translation>Oyun Durum Kaydı %1 (Boş)</translation>
     </message>
     <message>
         <source>Global Save %1 (%2)</source>
-        <translation>Evrensel Kayıt %1 (%2)</translation>
+        <translation>Genel Durum Kaydı %1 (%2)</translation>
     </message>
     <message>
         <source>Global Save %1 (Empty)</source>
-        <translation>Evrensel Kayıt %1 (Boş)</translation>
+        <translation>Genel Durum Kaydı %1 (Boş)</translation>
     </message>
     <message>
         <source>Save To File...</source>
@@ -22077,7 +22142,7 @@ Durum kaydı silinsin ve oyun yine de başlatılsın mı?</translation>
     </message>
     <message>
         <source>Do you want to swap discs or boot the new image via system restart?</source>
-        <translation>Diskleri değiştirmek veya yeni görüntüyü sistem yeniden başlatmasıyla başlatmak ister misiniz?</translation>
+        <translation>Diskleri değiştirmek mi, yoksa sistemi yeniden başlatıp yeni disk kalıbından önyükleme yapmak mı istiyorsunuz?</translation>
     </message>
     <message>
         <source>No resume save state found.</source>
@@ -22088,12 +22153,32 @@ Durum kaydı silinsin ve oyun yine de başlatılsın mı?</translation>
         <translation>Disk Seç...</translation>
     </message>
     <message>
+        <source>%1 FPS</source>
+        <translation>%1 FPS</translation>
+    </message>
+    <message>
+        <source>Game frames per second</source>
+        <translation>Saniyedeki oyun karesi sayısı</translation>
+    </message>
+    <message>
+        <source>%1 VPS</source>
+        <translation>%1 VPS</translation>
+    </message>
+    <message>
+        <source>Video frames per second</source>
+        <translation>Saniyedeki video karesi sayısı</translation>
+    </message>
+    <message>
+        <source>%1%</source>
+        <translation>%1%</translation>
+    </message>
+    <message>
         <source>&amp;Ascending</source>
         <translation>&amp;Artan</translation>
     </message>
     <message>
         <source>&amp;Descending</source>
-        <translation>&amp;Azalan</translation>
+        <translation>Aza&amp;lan</translation>
     </message>
     <message>
         <source>Small Icons</source>
@@ -22112,8 +22197,16 @@ Durum kaydı silinsin ve oyun yine de başlatılsın mı?</translation>
         <translation>Pozisyon</translation>
     </message>
     <message>
+        <source>%1x%2</source>
+        <translation>%1x%2</translation>
+    </message>
+    <message>
+        <source>No Image</source>
+        <translation>Görüntü Yok</translation>
+    </message>
+    <message>
         <source>Select Background Image</source>
-        <translation>Arkaplan Dosyasını Seç</translation>
+        <translation>Arka Plan Görselini Seç</translation>
     </message>
     <message>
         <source>Confirm Exit</source>
@@ -22141,7 +22234,7 @@ Durum kaydı silinsin ve oyun yine de başlatılsın mı?</translation>
     </message>
     <message>
         <source>No containers are available for the current backend.</source>
-        <translation>Mevcut arka uç için kullanılabilir kapsayıcı yok.</translation>
+        <translation>Mevcut arayüz için kullanılabilir kapsayıcı yok.</translation>
     </message>
     <message>
         <source>Media Capture</source>
@@ -22153,11 +22246,11 @@ Durum kaydı silinsin ve oyun yine de başlatılsın mı?</translation>
     </message>
     <message>
         <source>Fresh Boot</source>
-        <translation>Tazeden Başlat</translation>
+        <translation>Baştan Başlat</translation>
     </message>
     <message>
         <source>Delete And Boot</source>
-        <translation>Sil Ve Bootla</translation>
+        <translation>Sil ve Başlat</translation>
     </message>
     <message>
         <source>Failed to delete save state file &apos;%1&apos;.</source>
@@ -22169,7 +22262,7 @@ Durum kaydı silinsin ve oyun yine de başlatılsın mı?</translation>
     </message>
     <message>
         <source>Swap Disc</source>
-        <translation>Disk Değiştir</translation>
+        <translation>Diski Değiştir</translation>
     </message>
     <message>
         <source>Stop Big Picture Mode</source>
@@ -22185,11 +22278,11 @@ Durum kaydı silinsin ve oyun yine de başlatılsın mı?</translation>
     </message>
     <message>
         <source>Failed to remove &apos;%1&apos;</source>
-        <translation>Şu kaldırılamadı &apos;%1&apos;</translation>
+        <translation>&apos;%1&apos; kaldırılamadı</translation>
     </message>
     <message>
         <source>Confirm Reset</source>
-        <translation>Resetlemeyi Onayla</translation>
+        <translation>Sıfırlamayı Onayla</translation>
     </message>
     <message>
         <source>Are you sure you want to reset the play time for &apos;%1&apos;?
@@ -22221,11 +22314,11 @@ Bu işlem geri alınamaz.</translation>
     </message>
     <message>
         <source>Save was created %1.</source>
-        <translation>Kayıt %1 oluşturuldu.</translation>
+        <translation>Kayıt zamanı: %1</translation>
     </message>
     <message>
         <source>Open Containing Directory...</source>
-        <translation>İçeren Dizini Aç...</translation>
+        <translation>Bulunduğu Dizini Aç...</translation>
     </message>
     <message>
         <source>Browse ISO...</source>
@@ -22257,7 +22350,7 @@ Bu işlem geri alınamaz.</translation>
     </message>
     <message>
         <source>Reset Play Time</source>
-        <translation>Oynama Süresini Resetle</translation>
+        <translation>Oynama Süresini Sıfırla</translation>
     </message>
     <message>
         <source>Add Search Directory...</source>
@@ -22285,7 +22378,7 @@ Bu işlem geri alınamaz.</translation>
     </message>
     <message>
         <source>Failed to remove existing cover &apos;%1&apos;</source>
-        <translation>Varolan kapak kaldırılamadı &apos;%1&apos;</translation>
+        <translation>Mevcut &apos;%1&apos; kapağı kaldırılamadı</translation>
     </message>
     <message>
         <source>Failed to copy &apos;%1&apos; to &apos;%2&apos;</source>
@@ -22293,7 +22386,7 @@ Bu işlem geri alınamaz.</translation>
     </message>
     <message>
         <source>%1x Scale</source>
-        <translation>%1x Katı</translation>
+        <translation>%1 Kat Ölçekleme</translation>
     </message>
     <message>
         <source>Destination File</source>
@@ -22301,15 +22394,15 @@ Bu işlem geri alınamaz.</translation>
     </message>
     <message>
         <source>Binary Files (*.bin)</source>
-        <translation>Binary Dosyalar (*.bin)</translation>
+        <translation>İkili Dosyalar (*.bin)</translation>
     </message>
     <message>
         <source>Binary Files (*.bin);;PNG Images (*.png)</source>
-        <translation>Binary Dosyalar (*.bin);;PNG Görüntüler (*.png)</translation>
+        <translation>İkili Dosyalar (*.bin);;PNG Görselleri (*.png)</translation>
     </message>
     <message>
         <source>Native</source>
-        <translation>Olağan</translation>
+        <translation>Sistem Teması</translation>
     </message>
     <message>
         <source>Classic Windows</source>
@@ -22368,6 +22461,30 @@ Bu işlem geri alınamaz.</translation>
         <translation>Midnight Amber</translation>
     </message>
     <message>
+        <source>Memory Card</source>
+        <translation>Hafıza Kartı</translation>
+    </message>
+    <message>
+        <source>Night Garden</source>
+        <translation>Gece Bahçesi</translation>
+    </message>
+    <message>
+        <source>Newsprint</source>
+        <translation>Gazete Kâğıdı</translation>
+    </message>
+    <message>
+        <source>High Contrast</source>
+        <translation>Yüksek Kontrast</translation>
+    </message>
+    <message>
+        <source>Glacier</source>
+        <translation>Buzul</translation>
+    </message>
+    <message>
+        <source>Synthwave</source>
+        <translation>Synthwave</translation>
+    </message>
+    <message>
         <source>QDarkStyle</source>
         <translation>QDarkStyle</translation>
     </message>
@@ -22389,7 +22506,7 @@ Bu işlem geri alınamaz.</translation>
     </message>
     <message>
         <source>Memory card &apos;%1&apos; could not be found. Try starting the game and saving to create it.</source>
-        <translation>Hafıza kartı &apos;%1&apos; bulunamadı. Oyunu açıp oyunu kaydetmeyi deneyin.</translation>
+        <translation>&apos;%1&apos; hafıza kartı bulunamadı. Kartı oluşturmak için oyunu başlatıp oyun içinden kayıt yapmayı deneyin.</translation>
     </message>
     <message>
         <source>Failed to create memory card &apos;%1&apos;: %2</source>
@@ -22397,7 +22514,7 @@ Bu işlem geri alınamaz.</translation>
     </message>
     <message>
         <source>RA: Logged in as %1 (%2 points, %3 casual). %4 unread messages.</source>
-        <translation>RA: %1 olarak giriş yapıldı (%2 puan, %3 rahat). %4 okunmamış mesaj.</translation>
+        <translation>RA: %1 olarak giriş yapıldı (%2 puan, Rahat Modda %3 puan). %4 okunmamış mesaj.</translation>
     </message>
     <message>
         <source>RA: Updated achievement progress database.</source>
@@ -22405,7 +22522,7 @@ Bu işlem geri alınamaz.</translation>
     </message>
     <message>
         <source>%1 Files (*.%2)</source>
-        <translation>%1 Dosyalar (*.%2)</translation>
+        <translation>%1 Dosyaları (*.%2)</translation>
     </message>
 </context>
 <context>
@@ -22491,7 +22608,7 @@ DuckStation&apos;ın bu derlemesi, şu kitaplık sürümleriyle FFmpeg v{} gerek
     </message>
     <message>
         <source>Audio codec &apos;{0}&apos; does not support {1} Hz samples, using {2} Hz.</source>
-        <translation>&apos;{0}&apos; ses codec&apos;i {1} Hz örneklerini desteklemiyor, {2} Hz kullanılıyor.</translation>
+        <translation>&apos;{0}&apos; ses kodeği {1} Hz örnekleme hızını desteklemiyor. {2} Hz kullanılacak.</translation>
     </message>
     <message>
         <source>Matroska Media Container</source>
@@ -22522,7 +22639,7 @@ DuckStation&apos;ın bu derlemesi, şu kitaplık sürümleriyle FFmpeg v{} gerek
     </message>
     <message>
         <source>Insufficient free blocks, {} blocks are needed, but only have {}.</source>
-        <translation>yeteri kadar boş blok yok, {} blok lazım, ama sadece şu kadar var {}.</translation>
+        <translation>Yeterli boş blok yok. {} blok gerekiyor, ancak yalnızca {} blok boş.</translation>
     </message>
     <message>
         <source>File name must be at maximum {} characters long.</source>
@@ -22530,15 +22647,15 @@ DuckStation&apos;ın bu derlemesi, şu kitaplık sürümleriyle FFmpeg v{} gerek
     </message>
     <message>
         <source>Save file with the same name &apos;{}&apos; already exists in memory card.</source>
-        <translation>Aynı addaki şu kayıt dosyası zaten kartta var &apos;{}&apos;.</translation>
+        <translation>Hafıza kartında &apos;{}&apos; adlı bir kayıt dosyası zaten var.</translation>
     </message>
     <message>
         <source>File is incorrect size, expected {} bytes, got {} bytes.</source>
-        <translation>Dosya yanlış dosya boyutunda {} byte bekleniyordu, ama şu kadar byte {}.</translation>
+        <translation>Dosya boyutu hatalı. Beklenen boyut {} bayt, bulunan boyut {} bayt.</translation>
     </message>
     <message>
         <source>File is incorrect size, expected at least {} bytes, got {} bytes.</source>
-        <translation>Dosya yanlış dosya boyutunda {} byte minimum bekleniyordu, ama şu kadar byte {}.</translation>
+        <translation>Dosya boyutu hatalı. En az {} bayt bekleniyordu, ancak boyut {} bayt.</translation>
     </message>
     <message>
         <source>Incorrect header.</source>
@@ -22562,11 +22679,11 @@ DuckStation&apos;ın bu derlemesi, şu kitaplık sürümleriyle FFmpeg v{} gerek
     </message>
     <message>
         <source>Invalid size ({} bytes) reported by directory frame.</source>
-        <translation>Geçersiz dosya boyutu ({} bytes) dizin çerçevesi tarafından raporlandı.</translation>
+        <translation>Dizin çerçevesi geçersiz bir boyut bildirdi ({} bayt).</translation>
     </message>
     <message>
         <source>Failed to read block bytes: </source>
-        <translation>Blok byte&apos;ları okunamadı: </translation>
+        <translation>Blok baytları okunamadı: </translation>
     </message>
     <message>
         <source>Insufficient free blocks.</source>
@@ -22578,7 +22695,7 @@ DuckStation&apos;ın bu derlemesi, şu kitaplık sürümleriyle FFmpeg v{} gerek
     </message>
     <message>
         <source>Insufficient free blocks, needs {} blocks, but only have {}.</source>
-        <translation>Yetersiz boş blok, {} blok lazım, ama sadece şu kadar var {}.</translation>
+        <translation>Yeterli boş blok yok. {} blok gerekiyor, ancak yalnızca {} blok boş.</translation>
     </message>
     <message>
         <source>File does not exist, or is empty.</source>
@@ -22668,7 +22785,7 @@ Hata: {1}</translation>
     <name>MemoryCardEditorWindow</name>
     <message>
         <source>Single Save Files (*.mcs);;All Files (*.*)</source>
-        <translation>Tekli kayıt dosyası (*.mcs);;Tüm dosyalar (*.*)</translation>
+        <translation>Tekil Kayıt Dosyaları (*.mcs);;Tüm Dosyalar (*.*)</translation>
     </message>
     <message>
         <source>PNG Images (*.png);;JPEG Images (*.jpg *.jpeg);;WebP Images (*.webp)</source>
@@ -22680,7 +22797,7 @@ Hata: {1}</translation>
     </message>
     <message>
         <source>Delete File</source>
-        <translation>Dosya Sil</translation>
+        <translation>Dosyayı Sil</translation>
     </message>
     <message>
         <source>Undelete File</source>
@@ -22692,7 +22809,7 @@ Hata: {1}</translation>
     </message>
     <message>
         <source>Export File</source>
-        <translation>Dosyayı Dışarı Aktar</translation>
+        <translation>Dosyayı Dışa Aktar</translation>
     </message>
     <message>
         <source>Extract Icon</source>
@@ -22704,11 +22821,11 @@ Hata: {1}</translation>
     </message>
     <message>
         <source>Open Card...</source>
-        <translation>Kart Aç...</translation>
+        <translation>Kartı Aç...</translation>
     </message>
     <message>
         <source>Format Card</source>
-        <translation>Kartı Formatla</translation>
+        <translation>Kartı Biçimlendir</translation>
     </message>
     <message>
         <source>Save</source>
@@ -22716,7 +22833,7 @@ Hata: {1}</translation>
     </message>
     <message>
         <source>Import...</source>
-        <translation>İçeri Aktar...</translation>
+        <translation>İçe Aktar...</translation>
     </message>
     <message numerus="yes">
         <source>%n block(s) free</source>
@@ -22739,21 +22856,21 @@ Hata: {1}</translation>
     <message>
         <source>Failed to rename save file %1:
 %2</source>
-        <translation>Kayıt dosyası yeniden adlandırılamadı %1:
+        <translation>%1 kayıt dosyası yeniden adlandırılamadı:
 %2</translation>
     </message>
     <message>
         <source>Import Single Save File...</source>
-        <translation>Tekli Kayıt Dosyasını İçeri Aktar...</translation>
+        <translation>Tekil Kayıt Dosyasını İçe Aktar...</translation>
     </message>
     <message>
         <source>Import Entire Memory Card...</source>
-        <translation>Bellek Kartının Tamamını İçeri Aktar...</translation>
+        <translation>Hafıza Kartının Tamamını İçe Aktar...</translation>
     </message>
     <message>
         <source>Failed to import memory card from %1:
 %2</source>
-        <translation>Hafıza kartı şuradan içe aktarılamadı %1:
+        <translation>Hafıza kartı %1 konumundan içe aktarılamadı:
 %2</translation>
     </message>
     <message>
@@ -22763,7 +22880,7 @@ Hata: {1}</translation>
     <message>
         <source>Failed to import save from %1:
 %2</source>
-        <translation>Şuradan kayıt dosyası içe alınamadı %1:
+        <translation>Kayıt dosyası %1 konumundan içe aktarılamadı:
 %2</translation>
     </message>
     <message>
@@ -22788,7 +22905,7 @@ Hata: {1}</translation>
     </message>
     <message>
         <source>Save memory card?</source>
-        <translation>Hafıza Kartını Kaydet?</translation>
+        <translation>Hafıza kartı kaydedilsin mi?</translation>
     </message>
     <message>
         <source>Memory card &apos;%1&apos; is not saved, do you want to save before closing?</source>
@@ -22796,7 +22913,7 @@ Hata: {1}</translation>
     </message>
     <message>
         <source>Destination memory card already contains a save file with the same name (%1) as the one you are attempting to copy. Please delete this file from the destination memory card before copying.</source>
-        <translation>Hedef hafıza kartı aynı adda bir kayıt dosyası içeriyor (%1) Kopyalama işleminden önce o dosyayı siliniz.</translation>
+        <translation>Hedef hafıza kartında kopyalamak istediğiniz kayıtla aynı adı (%1) taşıyan bir dosya zaten var. Kopyalamadan önce bu dosyayı hedef hafıza kartından silin.</translation>
     </message>
     <message>
         <source>Insufficient blocks, this file needs %1 but only %2 are available.</source>
@@ -22824,11 +22941,11 @@ Hata: {1}</translation>
     </message>
     <message>
         <source>Select Import File</source>
-        <translation>İçeri Aktarılacak Dosyayı Seç</translation>
+        <translation>İçe Aktarılacak Dosyayı Seç</translation>
     </message>
     <message>
         <source>Format memory card?</source>
-        <translation>Hafıza kartına format at?</translation>
+        <translation>Hafıza kartı biçimlendirilsin mi?</translation>
     </message>
     <message>
         <source>Formatting the memory card will destroy all saves, and they will not be recoverable. The memory card which will be formatted is located at &apos;%1&apos;.</source>
@@ -22839,7 +22956,7 @@ Hata: {1}</translation>
     <name>MemoryCardRenameFileDialog</name>
     <message>
         <source>Rename Memory Card File</source>
-        <translation>Hafıza Kartı Dosyasını Tekrardan Adlandır</translation>
+        <translation>Hafıza Kartı Dosyasını Yeniden Adlandır</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;WARNING: &lt;/span&gt;Renaming memory card files may result in saves becoming inaccessible or corrupted. Be sure to make backups first.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
@@ -22882,11 +22999,11 @@ Hata: {1}</translation>
     </message>
     <message>
         <source>Checked</source>
-        <translation>Seçili</translation>
+        <translation>İşaretli</translation>
     </message>
     <message>
         <source>Use Single Card For Multi-Disc Games</source>
-        <translation>Birden Çok CD&apos;li Oyunlar İçin Tek Kart Kullan</translation>
+        <translation>Çok Diskli Oyunlarda Tek Kart Kullan</translation>
     </message>
     <message>
         <source>When playing a multi-disc game and using per-game (title) memory cards, a single memory card will be used for all discs. If unchecked, a separate card will be used for each disc.</source>
@@ -22962,7 +23079,7 @@ Hata: {1}</translation>
     </message>
     <message>
         <source>Unchecked</source>
-        <translation>Seçili değil</translation>
+        <translation>İşaretsiz</translation>
     </message>
     <message>
         <source>When enabled, the legacy global save state slots will be available. These slots are independent of the current game.</source>
@@ -22993,7 +23110,7 @@ Hata: {1}</translation>
     </message>
     <message>
         <source>Select path to memory card image</source>
-        <translation>Hafıza kartı görüntüsünün yolunu seçin</translation>
+        <translation>Hafıza kartı kalıbının yolunu seçin</translation>
     </message>
 </context>
 <context>
@@ -23119,7 +23236,7 @@ Hata: {1}</translation>
     <name>MemoryScannerWindow</name>
     <message>
         <source>Memory Scanner</source>
-        <translation>Hafıza Tarayıcı</translation>
+        <translation>Bellek Tarayıcısı</translation>
     </message>
     <message>
         <source>Address</source>
@@ -23131,7 +23248,7 @@ Hata: {1}</translation>
     </message>
     <message>
         <source>Previous Value</source>
-        <translation>Önceki Veri</translation>
+        <translation>Önceki Değer</translation>
     </message>
     <message>
         <source>First Value</source>
@@ -23143,7 +23260,7 @@ Hata: {1}</translation>
     </message>
     <message>
         <source>Value:</source>
-        <translation>Veri:</translation>
+        <translation>Değer:</translation>
     </message>
     <message>
         <source>Signed</source>
@@ -23159,11 +23276,11 @@ Hata: {1}</translation>
     </message>
     <message>
         <source>Decimal</source>
-        <translation>Onluk</translation>
+        <translation>Ondalık</translation>
     </message>
     <message>
         <source>Hex</source>
-        <translation>On Altılı</translation>
+        <translation>Onaltılık</translation>
     </message>
     <message>
         <source>Data Size:</source>
@@ -23171,15 +23288,15 @@ Hata: {1}</translation>
     </message>
     <message>
         <source>Byte (1 byte)</source>
-        <translation>Byte (1 Byte)</translation>
+        <translation>Bayt (1 bayt)</translation>
     </message>
     <message>
         <source>Halfword (2 bytes)</source>
-        <translation>Halfword (2 byte)</translation>
+        <translation>Yarım Sözcük (2 bayt)</translation>
     </message>
     <message>
         <source>Word (4 bytes)</source>
-        <translation>Word (4 byte)</translation>
+        <translation>Sözcük (4 bayt)</translation>
     </message>
     <message>
         <source>Operator:</source>
@@ -23207,11 +23324,11 @@ Hata: {1}</translation>
     </message>
     <message>
         <source>Not Equal to Previous Result (Changed Value)</source>
-        <translation>Öncekine Eşit Değil (Değişmiş Veri)</translation>
+        <translation>Önceki Sonuca Eşit Değil (Değişen Değer)</translation>
     </message>
     <message>
         <source>Equal to Previous Result (Unchanged Value)</source>
-        <translation>Öncekine Eşit: (Değişmemiş Veri)</translation>
+        <translation>Önceki Sonuca Eşit (Değişmeyen Değer)</translation>
     </message>
     <message>
         <source>Decreased By Value</source>
@@ -23323,27 +23440,27 @@ Hata: {1}</translation>
     </message>
     <message>
         <source>Freeze</source>
-        <translation>Dondur</translation>
+        <translation>Sabitle</translation>
     </message>
     <message>
         <source>Load Watch</source>
-        <translation>Takip Yükle</translation>
+        <translation>İzleme Listesini Yükle</translation>
     </message>
     <message>
         <source>Save Watch</source>
-        <translation>Takip Kaydet</translation>
+        <translation>İzleme Listesini Kaydet</translation>
     </message>
     <message>
         <source>Byte</source>
-        <translation>Byte</translation>
+        <translation>Bayt</translation>
     </message>
     <message>
         <source>Halfword</source>
-        <translation>Halfword</translation>
+        <translation>Yarım Sözcük</translation>
     </message>
     <message>
         <source>Word</source>
-        <translation>Word</translation>
+        <translation>Sözcük</translation>
     </message>
     <message>
         <source>Signed Byte</source>
@@ -23437,7 +23554,7 @@ Hata: {1}</translation>
     <name>NeGcon</name>
     <message>
         <source>D-Pad Up</source>
-        <translation>Yukarı Tuş</translation>
+        <translation>Yukarı Tuşu</translation>
     </message>
     <message>
         <source>D-Pad Right</source>
@@ -23445,7 +23562,7 @@ Hata: {1}</translation>
     </message>
     <message>
         <source>D-Pad Down</source>
-        <translation>Aşağı Tuş</translation>
+        <translation>Aşağı Tuşu</translation>
     </message>
     <message>
         <source>D-Pad Left</source>
@@ -23497,11 +23614,11 @@ Hata: {1}</translation>
     </message>
     <message>
         <source>Steering Axis Deadzone</source>
-        <translation>Direksiyon Ekseni Deadzone</translation>
+        <translation>Direksiyon Ekseni Ölü Bölgesi</translation>
     </message>
     <message>
         <source>Sets deadzone for steering axis.</source>
-        <translation>Direksiyon ekseni için ölü bölge (deadzone) ayarlar.</translation>
+        <translation>Direksiyon ekseninin ölü bölgesini ayarlar.</translation>
     </message>
     <message>
         <source>Steering Axis Saturation</source>
@@ -23521,19 +23638,19 @@ Hata: {1}</translation>
     </message>
     <message>
         <source>Steering Scaling</source>
-        <translation>Direksiyon Hassaslığı</translation>
+        <translation>Direksiyon Ölçeği</translation>
     </message>
     <message>
         <source>Sets scaling for steering axis.</source>
-        <translation>Direksiyon hassaslığı için hassasiyet oranını ayarlar.</translation>
+        <translation>Direksiyon ekseninin ölçekleme katsayısını ayarlar.</translation>
     </message>
     <message>
         <source>I Button Deadzone</source>
-        <translation>I Tuşu Ölü Bölge (Deadzone)</translation>
+        <translation>I Tuşunun Ölü Bölgesi</translation>
     </message>
     <message>
         <source>Sets deadzone for button I.</source>
-        <translation>I butonu için ölü bölge (deadzone) ayarlar.</translation>
+        <translation>I tuşunun ölü bölgesini ayarlar.</translation>
     </message>
     <message>
         <source>I Button Saturation</source>
@@ -23553,19 +23670,19 @@ Hata: {1}</translation>
     </message>
     <message>
         <source>I Scaling</source>
-        <translation>I Hassaslığı</translation>
+        <translation>I Tuşunun Ölçeği</translation>
     </message>
     <message>
         <source>Sets scaling for button I.</source>
-        <translation>I tuşu için hassaslığı ayarlar.</translation>
+        <translation>I tuşunun ölçekleme katsayısını ayarlar.</translation>
     </message>
     <message>
         <source>II Button Deadzone</source>
-        <translation>II Tuşu Ölü Bölge (Deadzone)</translation>
+        <translation>II Tuşunun Ölü Bölgesi</translation>
     </message>
     <message>
         <source>Sets deadzone for button II.</source>
-        <translation>II butonu için ölü bölge (deadzone) ayarlar.</translation>
+        <translation>II tuşunun ölü bölgesini ayarlar.</translation>
     </message>
     <message>
         <source>II Button Saturation</source>
@@ -23585,19 +23702,19 @@ Hata: {1}</translation>
     </message>
     <message>
         <source>II Scaling</source>
-        <translation>II Hassaslığı</translation>
+        <translation>II Tuşunun Ölçeği</translation>
     </message>
     <message>
         <source>Sets scaling for button II.</source>
-        <translation>II Tuşu için hassaslığı ayarlar.</translation>
+        <translation>II tuşunun ölçekleme katsayısını ayarlar.</translation>
     </message>
     <message>
         <source>Left Trigger Deadzone</source>
-        <translation>Sol Tetik Ölü Bölge (Deadzone)</translation>
+        <translation>Sol Tetiğin Ölü Bölgesi</translation>
     </message>
     <message>
         <source>Sets deadzone for left trigger.</source>
-        <translation>Sol tetik için ölü bölge (deadzone) ayarı yapar.</translation>
+        <translation>Sol tetiğin ölü bölgesini ayarlar.</translation>
     </message>
     <message>
         <source>Left Trigger Saturation</source>
@@ -23617,11 +23734,11 @@ Hata: {1}</translation>
     </message>
     <message>
         <source>Left Trigger Scaling</source>
-        <translation>Sol Tetik Hassaslığı</translation>
+        <translation>Sol Tetiğin Ölçeği</translation>
     </message>
     <message>
         <source>Sets scaling for left trigger.</source>
-        <translation>Sol tetik için hassaslığı ayarlar.</translation>
+        <translation>Sol tetiğin ölçekleme katsayısını ayarlar.</translation>
     </message>
     <message>
         <source>Analog Toggle</source>
@@ -23641,19 +23758,19 @@ Hata: {1}</translation>
     </message>
     <message>
         <source>Large Motor Vibration Bias</source>
-        <translation>Büyük Motor Titreşim Eğilimi</translation>
+        <translation>Büyük Motor Titreşim Ofseti</translation>
     </message>
     <message>
         <source>Sets the bias value for the large vibration motor. If vibration in some games is too weak or not functioning, try increasing this value. Negative values will decrease the intensity of vibration.</source>
-        <translation>Büyük titreşim motoru için eğilim ayarı yapar. Bazı oyunlarda titreşim az veya çalışmıyorsa bunu yükseltin. Eksi değerler titreşimi azaltır.</translation>
+        <translation>Büyük motorun titreşim ofsetini ayarlar. Bazı oyunlarda titreşim çok zayıfsa veya hiç çalışmıyorsa bu değeri artırmayı deneyin. Negatif değerler titreşim şiddetini azaltır.</translation>
     </message>
     <message>
         <source>Small Motor Vibration Bias</source>
-        <translation>Küçük Motor Titreşim Eğilimi</translation>
+        <translation>Küçük Motor Titreşim Ofseti</translation>
     </message>
     <message>
         <source>Sets the bias value for the small vibration motor. If vibration in some games is too weak or not functioning, try increasing this value. Negative values will decrease the intensity of vibration.</source>
-        <translation>Küçük titreşim motoru için eğilim ayarı yapar. Bazı oyunlarda titreşim az veya çalışmıyorsa bunu yükseltin. Eksi değerler titreşimi azaltır.</translation>
+        <translation>Küçük motorun titreşim ofsetini ayarlar. Bazı oyunlarda titreşim çok zayıfsa veya hiç çalışmıyorsa bu değeri artırmayı deneyin. Negatif değerler titreşim şiddetini azaltır.</translation>
     </message>
 </context>
 <context>
@@ -23672,19 +23789,19 @@ Hata: {1}</translation>
     </message>
     <message>
         <source>CD image preloading not available for multi-disc image &apos;{}&apos;</source>
-        <translation>Çok diskli &apos;{}&apos; imajı için CD imajını önceden yükleme kullanılamıyor.</translation>
+        <translation>Çok diskli &apos;{}&apos; kalıbı için önceden yükleme kullanılamıyor.</translation>
     </message>
     <message>
         <source>Precaching CD image failed, it may be unreliable.</source>
-        <translation>CD imajı önbelleğe alınamadı; güvenilir olmayabilir.</translation>
+        <translation>Disk kalıbı önbelleğe alınamadı. Kullanım sırasında hatalar oluşabilir.</translation>
     </message>
     <message>
         <source>Failed to open disc image &apos;{}&apos;: {}.</source>
-        <translation>CD Dosyası Açılamadı &apos;{}&apos;: {}.</translation>
+        <translation>&apos;{}&apos; disk kalıbı açılamadı: {}.</translation>
     </message>
     <message>
         <source>Inserted disc &apos;{}&apos; ({}).</source>
-        <translation>Disk Takıldı &apos;{}&apos; ({}).</translation>
+        <translation>&apos;{}&apos; diski takıldı ({}).</translation>
     </message>
     <message>
         <source>Switching to {}{} GPU renderer.</source>
@@ -23692,7 +23809,7 @@ Hata: {1}</translation>
     </message>
     <message>
         <source>Switching to {} audio backend.</source>
-        <translation>{} Ses arkayüzüne geçiliyor.</translation>
+        <translation>{} ses arayüzüne geçiliyor.</translation>
     </message>
     <message>
         <source>Game restarted.</source>
@@ -23710,11 +23827,11 @@ Hata: {1}</translation>
     </message>
     <message>
         <source>Widescreen rendering is now enabled, and aspect ratio is set to {}.</source>
-        <translation>Geniş ekran hilesi şimdi açıldı ve ekran oranı şuna ayarlandı {}.</translation>
+        <translation>Geniş ekran çizimi etkinleştirildi. En boy oranı {} olarak ayarlandı.</translation>
     </message>
     <message>
         <source>Widescreen rendering is now disabled, and aspect ratio is set to {}.</source>
-        <translation>Geniş ekran hilesi şimdi kapatıldı ve ekran oranı şuna ayarlandı {}.</translation>
+        <translation>Geniş ekran çizimi devre dışı bırakıldı. En boy oranı {} olarak ayarlandı.</translation>
     </message>
     <message>
         <source>Switching to {} renderer...</source>
@@ -23754,11 +23871,11 @@ Hata: {1}</translation>
     </message>
     <message>
         <source>PGXP Preserve Projection Precision is now enabled.</source>
-        <translation>PGXP yansıtma hassasiyetini koruma etkinleştirildi.</translation>
+        <translation>PGXP projeksiyon hassasiyetini koruma özelliği etkinleştirildi.</translation>
     </message>
     <message>
         <source>PGXP Preserve Projection Precision is now disabled.</source>
-        <translation>PGXP yansıtma hassasiyetini koruma devre dışı bırakıldı.</translation>
+        <translation>PGXP projeksiyon hassasiyetini koruma özelliği devre dışı bırakıldı.</translation>
     </message>
     <message>
         <source>Now showing VRAM.</source>
@@ -23766,11 +23883,15 @@ Hata: {1}</translation>
     </message>
     <message>
         <source>Now showing display.</source>
-        <translation>Artık ekran görüntüsü gösteriliyor.</translation>
+        <translation>Artık normal görüntü gösteriliyor.</translation>
     </message>
     <message>
         <source>PGXP Depth Buffer is now enabled.</source>
         <translation>PGXP Derinlik Arabelleği etkinleştirildi.</translation>
+    </message>
+    <message>
+        <source>Rewinding is disabled while runahead is enabled.</source>
+        <translation>İleriyi hesaplama etkinken geri sarma devre dışıdır.</translation>
     </message>
     <message>
         <source>PGXP Depth Buffer is now disabled.</source>
@@ -23793,20 +23914,16 @@ Hata: {1}</translation>
         <translation>Güvenli mod etkin olduğunda geri sarma devre dışıdır.</translation>
     </message>
     <message>
-        <source>Rewind states could not be allocated.</source>
-        <translation>Geri sarma durumları için bellek ayrılamadı.</translation>
-    </message>
-    <message>
         <source>Rewinding unavailable.</source>
         <translation>Geri sarma kullanılamıyor.</translation>
     </message>
     <message>
         <source>Volume: {}%</source>
-        <translation>Ses: {}%</translation>
+        <translation>Ses: %{}</translation>
     </message>
     <message>
         <source>CD Audio Muted.</source>
-        <translation>CD Müziği Susturuldu.</translation>
+        <translation>CD sesi susturuldu.</translation>
     </message>
     <message>
         <source>CD Audio Unmuted.</source>
@@ -23814,7 +23931,7 @@ Hata: {1}</translation>
     </message>
     <message>
         <source>Failed to load post-processing chain.</source>
-        <translation>İşleme sonrası zinciri yüklenemedi.</translation>
+        <translation>Görsel efekt zinciri yüklenemedi.</translation>
     </message>
     <message>
         <source>No post-processing shaders are selected.</source>
@@ -23830,7 +23947,7 @@ Hata: {1}</translation>
     </message>
     <message>
         <source>Post-processing shaders reloaded.</source>
-        <translation>Görsel efekt shaderları tekrar yüklendi.</translation>
+        <translation>Görsel efekt gölgelendiricileri yeniden yüklendi.</translation>
     </message>
     <message>
         <source>Swapped memory card ports. Both ports have a memory card.</source>
@@ -23838,11 +23955,11 @@ Hata: {1}</translation>
     </message>
     <message>
         <source>Swapped memory card ports. Port 2 has a memory card, Port 1 is empty.</source>
-        <translation>Hafıza kartı portları birbiriyle değiştirildi. Port 2 dolu ve Port 1 Boş.</translation>
+        <translation>Hafıza kartı yuvaları takas edildi. 2. yuvada hafıza kartı var. 1. yuva boş.</translation>
     </message>
     <message>
         <source>Swapped memory card ports. Port 1 has a memory card, Port 2 is empty.</source>
-        <translation>Hafıza kartı portları birbiriyle değiştirildi. Port 1 dolu ve Port 2 Boş.</translation>
+        <translation>Hafıza kartı yuvaları takas edildi. 1. yuvada hafıza kartı var. 2. yuva boş.</translation>
     </message>
     <message>
         <source>Swapped memory card ports. Neither port has a memory card.</source>
@@ -23947,7 +24064,7 @@ Hata: {1}</translation>
     </message>
     <message>
         <source>Show FPS</source>
-        <translation>FPS Göster</translation>
+        <translation>FPS’yi Göster</translation>
     </message>
     <message>
         <source>Show Emulation Speed</source>
@@ -24031,7 +24148,7 @@ Hata: {1}</translation>
     </message>
     <message>
         <source>Checked</source>
-        <translation>Seçili</translation>
+        <translation>İşaretli</translation>
     </message>
     <message>
         <source>Shows on-screen-display messages when events occur such as save states being created/loaded, screenshots being taken, etc. Errors and warnings are still displayed regardless of this setting.</source>
@@ -24047,7 +24164,7 @@ Hata: {1}</translation>
     </message>
     <message>
         <source>Enables a blur effect on the background behind on-screen messages to improve readability.</source>
-        <translation>Okunabilirliği artırmak için ekran üstü mesajların arkasındaki arka plana bulanıklık efekti uygular.</translation>
+        <translation>Okunabilirliği artırmak için ekrandaki mesajların arka planını bulanıklaştırır.</translation>
     </message>
     <message>
         <source>Message Location</source>
@@ -24059,7 +24176,7 @@ Hata: {1}</translation>
     </message>
     <message>
         <source>Unchecked</source>
-        <translation>Seçili değil</translation>
+        <translation>İşaretsiz</translation>
     </message>
     <message>
         <source>Shows the resolution of the game in the top-right corner of the display.</source>
@@ -24106,7 +24223,7 @@ Hata: {1}</translation>
     <name>Pad</name>
     <message>
         <source>Save state contains controller type {0} in Port {1}.</source>
-        <translation>Durum kaydı,  {1} numaralı bağlantı noktasında {0} kol türünü içeriyor.</translation>
+        <translation>Durum kaydında {1} numaralı bağlantı noktasındaki oyun kolu türü {0} olarak kayıtlı.</translation>
     </message>
     <message>
         <source>Leaving {0} connected.</source>
@@ -24126,7 +24243,7 @@ Hata: {1}</translation>
     </message>
     <message>
         <source>Simulating replugging. The game may not be able to handle this.</source>
-        <translation>Yeniden takma benzetiliyor. Oyun bunu işleyemeyebilir.</translation>
+        <translation>Kart çıkarılıp yeniden takılmış gibi davranılıyor. Oyun bunu desteklemeyebilir.</translation>
     </message>
     <message>
         <source>Ignoring card.</source>
@@ -24192,7 +24309,7 @@ Hata: {1}</translation>
     </message>
     <message>
         <source>Middle Red/Okay</source>
-        <translation>Orta Kırmızı/Okay</translation>
+        <translation>Orta Kırmızı/Onayla</translation>
     </message>
     <message>
         <source>Right Blue/Sel</source>
@@ -24239,11 +24356,11 @@ Hata: {1}</translation>
     </message>
     <message>
         <source>Failed to compile post-processing shader &apos;{}&apos;.</source>
-        <translation>İşleme sonrası &apos;{}&apos; gölgelendiricisi derlenemedi.</translation>
+        <translation>&apos;{}&apos; görsel efekt gölgelendiricisi derlenemedi.</translation>
     </message>
     <message>
         <source>Failed to resize post-processing shader &apos;{}&apos;.</source>
-        <translation>İşleme sonrası &apos;{}&apos; gölgelendiricisi yeniden boyutlandırılamadı.</translation>
+        <translation>&apos;{}&apos; görsel efekt gölgelendiricisi yeniden boyutlandırılamadı.</translation>
     </message>
 </context>
 <context>
@@ -24258,7 +24375,7 @@ Hata: {1}</translation>
     </message>
     <message>
         <source>&amp;Reload Shaders</source>
-        <translation>&amp;Tekrar Yükle Shaderları</translation>
+        <translation>Gölgelendiricileri &amp;Yeniden Yükle</translation>
     </message>
     <message>
         <source>Add</source>
@@ -24337,7 +24454,7 @@ Hata: {1}</translation>
     </message>
     <message>
         <source>Overlays Directory:</source>
-        <translation>Bindirme Dizini:</translation>
+        <translation>Kaplamalar Dizini:</translation>
     </message>
     <message>
         <source>More Options</source>
@@ -24345,7 +24462,7 @@ Hata: {1}</translation>
     </message>
     <message>
         <source>Display Start:</source>
-        <translation>Ekran Başlama:</translation>
+        <translation>Görüntü Başlangıcı:</translation>
     </message>
     <message>
         <source>X:</source>
@@ -24361,7 +24478,7 @@ Hata: {1}</translation>
     </message>
     <message>
         <source>Display End:</source>
-        <translation>Ekran Bitişi:</translation>
+        <translation>Görüntü Bitişi:</translation>
     </message>
     <message>
         <source>Destination Alpha Blending</source>
@@ -24373,7 +24490,7 @@ Hata: {1}</translation>
     </message>
     <message>
         <source>Export...</source>
-        <translation>Dışarı Aktar...</translation>
+        <translation>Dışa Aktar...</translation>
     </message>
     <message>
         <source>None</source>
@@ -24389,11 +24506,11 @@ Hata: {1}</translation>
     </message>
     <message>
         <source>Select Overlays Directory</source>
-        <translation>Bindirme Dizinini Seç</translation>
+        <translation>Kaplamalar Dizinini Seç</translation>
     </message>
     <message>
         <source>Overlays Directory</source>
-        <translation>Bindirme Dizini</translation>
+        <translation>Kaplamalar Dizini</translation>
     </message>
     <message>
         <source>Default</source>
@@ -24401,7 +24518,7 @@ Hata: {1}</translation>
     </message>
     <message>
         <source>Stores additional border overlay presets. Use Refresh Overlay List to find presets after changing this directory.</source>
-        <translation>Ek kenarlık bindirme ön ayarlarını saklar. Bu dizini değiştirdikten sonra ön ayarları bulmak için “Kaplama Listesini Tazele” seçeneğini kullanın.</translation>
+        <translation>Ek çerçeve kaplaması ön ayarlarını saklar. Bu dizini değiştirdikten sonra ön ayarları bulmak için “Kaplama Listesini Tazele” seçeneğini kullanın.</translation>
     </message>
     <message>
         <source>Unspecified</source>
@@ -24417,11 +24534,11 @@ Hata: {1}</translation>
     </message>
     <message>
         <source>Defines the area in the overlay image that the game image will be drawn into.</source>
-        <translation>Ekran kenar çerçevesinin neresine oyunun çizileceğini ayarlar.</translation>
+        <translation>Kaplama görselinin içinde, oyun görüntüsünün çizileceği alanı belirler.</translation>
     </message>
     <message>
         <source>Unchecked</source>
-        <translation>Seçilmemiş</translation>
+        <translation>İşaretsiz</translation>
     </message>
     <message>
         <source>If checked, the overlay image will be alpha blended with the framebuffer, i.e. transparency will be applied.</source>
@@ -24429,7 +24546,7 @@ Hata: {1}</translation>
     </message>
     <message>
         <source>If checked, the game image will be blended with the inverse amount of alpha in the overlay image. For example, an image with alpha of 0.75 will draw the game image at 25% brightness.</source>
-        <translation>İşaretlenirse oyun görüntüsü, kaplama resmindeki alfa miktarının tersiyle harmanlanır. Örneğin alfa değeri 0.75 olan bir resim, oyun görüntüsünü 25% parlaklıkta çizdirir.</translation>
+        <translation>İşaretlendiğinde oyun görüntüsü, kaplama görselinin alfa değerinin 1’den çıkarılmasıyla elde edilen oranda harmanlanır. Örneğin alfa değeri 0,75 olan bir görselde oyun görüntüsü yüzde 25 parlaklıkta çizilir.</translation>
     </message>
     <message>
         <source>Select Image</source>
@@ -24441,7 +24558,7 @@ Hata: {1}</translation>
     </message>
     <message>
         <source>Export to YAML</source>
-        <translation>YAML Dışarı Aktar</translation>
+        <translation>YAML Olarak Dışa Aktar</translation>
     </message>
     <message>
         <source>YAML Files (*.yml)</source>
@@ -24449,7 +24566,7 @@ Hata: {1}</translation>
     </message>
     <message>
         <source>Export Error</source>
-        <translation>Dışarı Aktarma Hatası</translation>
+        <translation>Dışa Aktarma Hatası</translation>
     </message>
     <message>
         <source>Failed to save file: %1</source>
@@ -24472,7 +24589,7 @@ Hata: {1}</translation>
     </message>
     <message>
         <source>Reshade</source>
-        <translation>Reshade</translation>
+        <translation>ReShade</translation>
     </message>
     <message>
         <source>Slang</source>
@@ -24491,11 +24608,11 @@ Hata: {1}</translation>
     </message>
     <message>
         <source>Internal</source>
-        <translation>İçsel</translation>
+        <translation>Dahili</translation>
     </message>
     <message>
         <source>Border Overlay</source>
-        <translation>Kenar Çerçeve Çizimi</translation>
+        <translation>Çerçeve Kaplaması</translation>
     </message>
     <message>
         <source>Display shaders are applied to the final picture after it has been scaled to fit your screen. Use these for screen effects, such as CRT filters and scanlines.</source>
@@ -24507,7 +24624,7 @@ Hata: {1}</translation>
     </message>
     <message>
         <source>A border overlay is an image drawn around the game&apos;s picture, such as a TV or handheld frame. It is drawn on top of everything else, after all shaders have been applied.</source>
-        <translation>Kenar çerçeve çizimi, TV veya el konsolu çerçevesi gibi oyun görüntüsünün etrafına çizilen bir resimdir. Tüm gölgelendiriciler uygulandıktan sonra diğer her şeyin üzerine çizilir.</translation>
+        <translation>Çerçeve kaplaması, oyun görüntüsünün çevresine çizilen bir görseldir. TV veya el konsolu çerçevesi buna örnektir. Tüm gölgelendiriciler uygulandıktan sonra diğer her şeyin üzerine çizilir.</translation>
     </message>
 </context>
 <context>
@@ -24553,7 +24670,7 @@ Hata: {1}</translation>
     </message>
     <message>
         <source>Download failed: Data is empty.</source>
-        <translation>İndirme başarılı olamadı: Veri boş.</translation>
+        <translation>İndirme başarısız oldu: Veri boş.</translation>
     </message>
     <message>
         <source>Unfortunately, the virtual machine has abnormally shut down and cannot be recovered. Please use the available support options for further assistance, and provide information about what you were doing when the error occurred, as well as the details below:
@@ -24573,7 +24690,7 @@ Hata: {1}</translation>
     </message>
     <message>
         <source>{} was disconnected.</source>
-        <translation>{} bağlantısı kesildi.</translation>
+        <translation>{} aygıtının bağlantısı kesildi.</translation>
     </message>
     <message>
         <source>Controller {} disconnected.</source>
@@ -24679,11 +24796,11 @@ Kısayol, mevcut konumu gösterecek şekilde güncellensin mi?</translation>
     </message>
     <message>
         <source>The specified save state does not exist.</source>
-        <translation>Gösterilen durum kaydı yok.</translation>
+        <translation>Belirtilen durum kaydı mevcut değil.</translation>
     </message>
     <message>
         <source>Cannot use no-gui mode, because no boot filename was specified.</source>
-        <translation>(No-Gui) Arayüzsüz mod kullanılamıyor çünkü bir dosya seçilmedi.</translation>
+        <translation>Başlatılacak bir dosya adı belirtilmediği için arayüzsüz mod kullanılamıyor.</translation>
     </message>
     <message>
         <source>Cannot use batch mode, because no boot filename was specified.</source>
@@ -24718,11 +24835,11 @@ Kısayol, mevcut konumu gösterecek şekilde güncellensin mi?</translation>
     </message>
     <message>
         <source>L2</source>
-        <translation>Sol Üst L2</translation>
+        <translation>L2</translation>
     </message>
     <message>
         <source>R2</source>
-        <translation>Sağ Üst R2</translation>
+        <translation>R2</translation>
     </message>
     <message>
         <source>A</source>
@@ -24790,19 +24907,19 @@ Kısayol, mevcut konumu gösterecek şekilde güncellensin mi?</translation>
     </message>
     <message>
         <source>RightPaddle1</source>
-        <translation>Sağ Paddle 1</translation>
+        <translation>Sağ Arka Mandal 1</translation>
     </message>
     <message>
         <source>LeftPaddle1</source>
-        <translation>Sol Paddle 1</translation>
+        <translation>Sol Arka Mandal 1</translation>
     </message>
     <message>
         <source>RightPaddle2</source>
-        <translation>Sağ Paddle 2</translation>
+        <translation>Sağ Arka Mandal 2</translation>
     </message>
     <message>
         <source>LeftPaddle2</source>
-        <translation>Sol Paddle 2</translation>
+        <translation>Sol Arka Mandal 2</translation>
     </message>
     <message>
         <source>Touchpad</source>
@@ -24854,7 +24971,7 @@ Kısayol, mevcut konumu gösterecek şekilde güncellensin mi?</translation>
     </message>
     <message>
         <source>Options</source>
-        <translation>Ayarlar</translation>
+        <translation>Options</translation>
     </message>
     <message>
         <source>L3</source>
@@ -24866,11 +24983,11 @@ Kısayol, mevcut konumu gösterecek şekilde güncellensin mi?</translation>
     </message>
     <message>
         <source>L1</source>
-        <translation>Sol Üst L1</translation>
+        <translation>L1</translation>
     </message>
     <message>
         <source>R1</source>
-        <translation>Sağ Üst R1</translation>
+        <translation>R1</translation>
     </message>
     <message>
         <source>North</source>
@@ -24898,11 +25015,11 @@ Kısayol, mevcut konumu gösterecek şekilde güncellensin mi?</translation>
     </message>
     <message>
         <source>Enable XBox HIDAPI Driver</source>
-        <translation>XBox HIDAPI Sürücüsünü Etkinleştir</translation>
+        <translation>Xbox HIDAPI Sürücüsünü Etkinleştir</translation>
     </message>
     <message>
         <source>Enables the HIDAPI driver for XBox controllers.</source>
-        <translation>XBox kolları için HIDAPI sürücüsünü etkinleştirir.</translation>
+        <translation>Xbox kolları için HIDAPI sürücüsünü etkinleştirir.</translation>
     </message>
     <message>
         <source>Enable Raw Input Drivers</source>
@@ -24962,11 +25079,11 @@ Kısayol, mevcut konumu gösterecek şekilde güncellensin mi?</translation>
     </message>
     <message>
         <source>Force Digital Hat Inputs</source>
-        <translation>Dijital Hat Girişlerini Zorla</translation>
+        <translation>Dijital Yön Kumandası Girişlerini Zorla</translation>
     </message>
     <message>
         <source>Forces joysticks to always treat &apos;hat&apos; axis inputs (ABS_HAT0X - ABS_HAT3Y) as 8-way digital hats without checking whether they may be analog.</source>
-        <translation>Analog olabileceklerini denetlemeden, oyun çubuklarını &apos;hat&apos; ekseni girişlerini (ABS_HAT0X - ABS_HAT3Y) her zaman 8 yönlü dijital hat olarak değerlendirmeye zorlar.</translation>
+        <translation>Oyun çubuklarının, analog olup olmadıklarını denetlemeden &apos;hat&apos; ekseni girişlerini (ABS_HAT0X - ABS_HAT3Y) her zaman 8 yönlü dijital yön kumandası olarak işlemesini zorunlu kılar.</translation>
     </message>
     <message>
         <source>SDL-{0}  {1}</source>
@@ -24982,23 +25099,23 @@ Kısayol, mevcut konumu gösterecek şekilde güncellensin mi?</translation>
     </message>
     <message>
         <source>SmallMotor</source>
-        <translation>SmallMotor</translation>
+        <translation>Küçük Motor</translation>
     </message>
     <message>
         <source>LargeMotor</source>
-        <translation>LargeMotor</translation>
+        <translation>Büyük Motor</translation>
     </message>
     <message>
         <source>Haptic</source>
-        <translation>Haptic</translation>
+        <translation>Dokunsal Geri Bildirim</translation>
     </message>
     <message>
         <source>MuteLED</source>
-        <translation>MuteLED</translation>
+        <translation>Mikrofon Susturma LED’i</translation>
     </message>
     <message>
         <source>RGBLED</source>
-        <translation>RGBLED</translation>
+        <translation>RGB LED</translation>
     </message>
     <message>
         <source>SDL-{0}/{1}{2}{3}</source>
@@ -25018,7 +25135,7 @@ Kısayol, mevcut konumu gösterecek şekilde güncellensin mi?</translation>
     <name>SaveStateSelectorUI</name>
     <message>
         <source>No save state slots available.</source>
-        <translation>Kullanılabilir kayıt durumu yuvası yok.</translation>
+        <translation>Kullanılabilir durum kaydı yuvası yok.</translation>
     </message>
     <message>
         <source>Load</source>
@@ -25046,7 +25163,7 @@ Kısayol, mevcut konumu gösterecek şekilde güncellensin mi?</translation>
     </message>
     <message>
         <source>Save States</source>
-        <translation>Kayıt Durumları</translation>
+        <translation>Durum Kayıtları</translation>
     </message>
     <message>
         <source>{} of {} slots in use</source>
@@ -25054,7 +25171,7 @@ Kısayol, mevcut konumu gösterecek şekilde güncellensin mi?</translation>
     </message>
     <message>
         <source>Saved {}</source>
-        <translation>Kaydedildi {}</translation>
+        <translation>Kayıt zamanı: {}</translation>
     </message>
     <message>
         <source>Unknown error.</source>
@@ -25062,11 +25179,11 @@ Kısayol, mevcut konumu gösterecek şekilde güncellensin mi?</translation>
     </message>
     <message>
         <source>Global Slot {}</source>
-        <translation>Evrensel Slotu {}</translation>
+        <translation>Genel Kayıt Yuvası {}</translation>
     </message>
     <message>
         <source>Game Slot {}</source>
-        <translation>Oyun Slotu {}</translation>
+        <translation>Oyun Kayıt Yuvası {}</translation>
     </message>
     <message>
         <source>No save in this slot.</source>
@@ -25074,7 +25191,7 @@ Kısayol, mevcut konumu gösterecek şekilde güncellensin mi?</translation>
     </message>
     <message>
         <source>Global Save Slot {} selected.</source>
-        <translation>Evrensel Kayıt Yuvası {} seçildi.</translation>
+        <translation>Genel kayıt yuvası {} seçildi.</translation>
     </message>
     <message>
         <source>Save Slot {0} selected.</source>
@@ -25092,7 +25209,7 @@ Kısayol, mevcut konumu gösterecek şekilde güncellensin mi?</translation>
     <name>SelectDiscDialog</name>
     <message>
         <source>Select the disc that you want to boot.</source>
-        <translation>Başlatmak istediğiniz CD&apos;yi seçin.</translation>
+        <translation>Başlatmak istediğiniz diski seçin.</translation>
     </message>
     <message>
         <source>Disc</source>
@@ -25104,7 +25221,7 @@ Kısayol, mevcut konumu gösterecek şekilde güncellensin mi?</translation>
     </message>
     <message>
         <source>Last Played</source>
-        <translation>En Son Oynanma</translation>
+        <translation>Son Oynama</translation>
     </message>
     <message>
         <source>Select</source>
@@ -25234,7 +25351,7 @@ Bu dizini oluşturmak istiyor musunuz?</translation>
     <message>
         <source>PAL (Europe, Australia)</source>
         <comment>ConsoleRegion</comment>
-        <translation>PAL (Avrupa Türkiye Avustralya)</translation>
+        <translation>PAL (Avrupa, Avustralya)</translation>
     </message>
     <message>
         <source>NTSC-J</source>
@@ -25379,7 +25496,7 @@ Bu dizini oluşturmak istiyor musunuz?</translation>
     <message>
         <source>Nearest-Neighbor</source>
         <comment>GPUTextureFilter</comment>
-        <translation>Nearest-Neighbour</translation>
+        <translation>En Yakın Komşu</translation>
     </message>
     <message>
         <source>Bilinear</source>
@@ -25389,7 +25506,7 @@ Bu dizini oluşturmak istiyor musunuz?</translation>
     <message>
         <source>Bilinear (No Edge Blending)</source>
         <comment>GPUTextureFilter</comment>
-        <translation>Bilinear (Kenar Yumuşatmasız)</translation>
+        <translation>Bilinear (Kenar Harmanlaması Yok)</translation>
     </message>
     <message>
         <source>JINC2 (Slow)</source>
@@ -25399,7 +25516,7 @@ Bu dizini oluşturmak istiyor musunuz?</translation>
     <message>
         <source>JINC2 (Slow, No Edge Blending)</source>
         <comment>GPUTextureFilter</comment>
-        <translation>JINC2 (Yavaş, Kenar Yumuşatmasız)</translation>
+        <translation>JINC2 (Yavaş, Kenar Harmanlaması Yok)</translation>
     </message>
     <message>
         <source>Monotonic Cubic (Very Slow)</source>
@@ -25409,7 +25526,7 @@ Bu dizini oluşturmak istiyor musunuz?</translation>
     <message>
         <source>Monotonic Cubic (Very Slow, No Edge Blending)</source>
         <comment>GPUTextureFilter</comment>
-        <translation>Monotonik Kübik (Çok Yavaş, Kenar Yumuşatmasız)</translation>
+        <translation>Monotonik Kübik (Çok Yavaş, Kenar Harmanlaması Yok)</translation>
     </message>
     <message>
         <source>Adaptive Diagonal (Slow)</source>
@@ -25419,7 +25536,7 @@ Bu dizini oluşturmak istiyor musunuz?</translation>
     <message>
         <source>Adaptive Diagonal (Slow, No Edge Blending)</source>
         <comment>GPUTextureFilter</comment>
-        <translation>Uyarlanabilir Çapraz (Yavaş, Kenar Yumuşatmasız)</translation>
+        <translation>Uyarlanabilir Çapraz (Yavaş, Kenar Harmanlaması Yok)</translation>
     </message>
     <message>
         <source>DCCI (Extremely Slow)</source>
@@ -25429,7 +25546,7 @@ Bu dizini oluşturmak istiyor musunuz?</translation>
     <message>
         <source>DCCI (Extremely Slow, No Edge Blending)</source>
         <comment>GPUTextureFilter</comment>
-        <translation>DCCI (Son Derece Yavaş, Kenar Yumuşatmasız)</translation>
+        <translation>DCCI (Son Derece Yavaş, Kenar Harmanlaması Yok)</translation>
     </message>
     <message>
         <source>xBR (Very Slow)</source>
@@ -25439,7 +25556,7 @@ Bu dizini oluşturmak istiyor musunuz?</translation>
     <message>
         <source>xBR (Very Slow, No Edge Blending)</source>
         <comment>GPUTextureFilter</comment>
-        <translation>xBR (Çok Yavaş, Kenar Yumuşatmasız)</translation>
+        <translation>xBR (Çok Yavaş, Kenar Harmanlaması Yok)</translation>
     </message>
     <message>
         <source>Sharp Bilinear</source>
@@ -25474,22 +25591,22 @@ Bu dizini oluşturmak istiyor musunuz?</translation>
     <message>
         <source>Unscaled</source>
         <comment>GPUDitheringMode</comment>
-        <translation>Unscaled/Orantılanmamış</translation>
+        <translation>Ölçeklenmemiş</translation>
     </message>
     <message>
         <source>Unscaled (Shader Blending)</source>
         <comment>GPUDitheringMode</comment>
-        <translation>Unscaled/Orantılanmamış (Shader Blending/Karıştırmalı)</translation>
+        <translation>Ölçeklenmemiş (Gölgelendirici Harmanlama)</translation>
     </message>
     <message>
         <source>Scaled</source>
         <comment>GPUDitheringMode</comment>
-        <translation>Orantılı</translation>
+        <translation>Ölçeklenmiş</translation>
     </message>
     <message>
         <source>Scaled (Shader Blending)</source>
         <comment>GPUDitheringMode</comment>
-        <translation>Orantılı (Shader Blending/Karıştırmalı)</translation>
+        <translation>Ölçeklenmiş (Gölgelendirici Harmanlama)</translation>
     </message>
     <message>
         <source>True Color</source>
@@ -25529,7 +25646,7 @@ Bu dizini oluşturmak istiyor musunuz?</translation>
     <message>
         <source>Quads</source>
         <comment>GPULineDetectMode</comment>
-        <translation>Quad</translation>
+        <translation>Dörtgenler</translation>
     </message>
     <message>
         <source>Triangles (Basic)</source>
@@ -25549,12 +25666,12 @@ Bu dizini oluşturmak istiyor musunuz?</translation>
     <message>
         <source>Box (Downsample 3D/Smooth All)</source>
         <comment>GPUDownsampleMode</comment>
-        <translation>Box (Downsample 3D/Her Şeyi Yumuşat)</translation>
+        <translation>Kutu Filtresi (3B Çözünürlüğünü Düşür, Tümünü Yumuşat)</translation>
     </message>
     <message>
         <source>Adaptive (Preserve 3D/Smooth 2D)</source>
         <comment>GPUDownsampleMode</comment>
-        <translation>Adaptive (3D Olduğu Gibi Bırak/2D Yumuşat)</translation>
+        <translation>Uyarlanabilir (3B Ayrıntılarını Koru, 2B’yi Yumuşat)</translation>
     </message>
     <message>
         <source>Disabled</source>
@@ -25564,12 +25681,12 @@ Bu dizini oluşturmak istiyor musunuz?</translation>
     <message>
         <source>Overlay Wireframe</source>
         <comment>GPUWireframeMode</comment>
-        <translation>Wireframe/Ayrıtları Üst Katmana Çiz</translation>
+        <translation>Tel Kafesi Üstte Göster</translation>
     </message>
     <message>
         <source>Only Wireframe</source>
         <comment>GPUWireframeMode</comment>
-        <translation>Sadece Wireframe/Ayrıtlar</translation>
+        <translation>Yalnızca Tel Kafes</translation>
     </message>
     <message>
         <source>Disabled</source>
@@ -25629,7 +25746,7 @@ Bu dizini oluşturmak istiyor musunuz?</translation>
     <message>
         <source>Progressive (Optimal)</source>
         <comment>DisplayDeinterlacingMode</comment>
-        <translation>Aşamalı (En Uygun)</translation>
+        <translation>İlerlemeli Tarama (En Uygun)</translation>
     </message>
     <message>
         <source>None</source>
@@ -25694,7 +25811,7 @@ Bu dizini oluşturmak istiyor musunuz?</translation>
     <message>
         <source>Left / Top</source>
         <comment>DisplayAlignment</comment>
-        <translation>Sol / Tepe</translation>
+        <translation>Sol / Üst</translation>
     </message>
     <message>
         <source>Center</source>
@@ -25704,7 +25821,7 @@ Bu dizini oluşturmak istiyor musunuz?</translation>
     <message>
         <source>Right / Bottom</source>
         <comment>DisplayAlignment</comment>
-        <translation>Sağ / Dip</translation>
+        <translation>Sağ / Alt</translation>
     </message>
     <message>
         <source>No Rotation</source>
@@ -25719,7 +25836,7 @@ Bu dizini oluşturmak istiyor musunuz?</translation>
     <message>
         <source>Rotate 180° (Vertical Flip)</source>
         <comment>DisplayRotation</comment>
-        <translation>180 Derece Döndür (Tepe Taklak Et)</translation>
+        <translation>180° Döndür (Baş Aşağı)</translation>
     </message>
     <message>
         <source>Rotate 270° (Clockwise)</source>
@@ -25744,12 +25861,12 @@ Bu dizini oluşturmak istiyor musunuz?</translation>
     <message>
         <source>Nearest-Neighbor</source>
         <comment>DisplayScalingMode</comment>
-        <translation>Nearest-Neighbour</translation>
+        <translation>En Yakın Komşu</translation>
     </message>
     <message>
         <source>Nearest-Neighbor (Integer)</source>
         <comment>DisplayScalingMode</comment>
-        <translation>Nearest Neighbor (Tam Sayı)</translation>
+        <translation>En Yakın Komşu (Tam Sayılı Ölçekleme)</translation>
     </message>
     <message>
         <source>Bilinear (Smooth)</source>
@@ -25769,7 +25886,7 @@ Bu dizini oluşturmak istiyor musunuz?</translation>
     <message>
         <source>Bilinear (Integer)</source>
         <comment>DisplayScalingMode</comment>
-        <translation>Bilinear (Integer/Tam Katsayılı)</translation>
+        <translation>Bilinear (Tam Sayılı Ölçekleme)</translation>
     </message>
     <message>
         <source>Lanczos (Sharp)</source>
@@ -25814,12 +25931,12 @@ Bu dizini oluşturmak istiyor musunuz?</translation>
     <message>
         <source>Internal Resolution</source>
         <comment>DisplayScreenshotMode</comment>
-        <translation>Çizim Çözünürlüğü</translation>
+        <translation>Dahili Çözünürlük</translation>
     </message>
     <message>
         <source>Internal Resolution (Aspect Uncorrected)</source>
         <comment>DisplayScreenshotMode</comment>
-        <translation>Çizim Çözünürlüğü (En Boy Düzeltmesiz)</translation>
+        <translation>Dahili Çözünürlük (En Boy Oranı Düzeltilmeden)</translation>
     </message>
     <message>
         <source>PNG</source>
@@ -25854,7 +25971,7 @@ Bu dizini oluşturmak istiyor musunuz?</translation>
     <message>
         <source>Game and Timestamp in Game Folder</source>
         <comment>CaptureFileNameFormat</comment>
-        <translation>Oyun ve Oyun Klasöründeki Zaman Damgası</translation>
+        <translation>Oyun Klasöründe Oyun Adı ve Zaman Damgası</translation>
     </message>
     <message>
         <source>Top Left</source>
@@ -25939,17 +26056,17 @@ Bu dizini oluşturmak istiyor musunuz?</translation>
     <message>
         <source>Separate Card Per Game (Title)</source>
         <comment>MemoryCardType</comment>
-        <translation>Her Oyun İçin Ayrı Kart (İsim)</translation>
+        <translation>Her Oyun İçin Ayrı Kart (Başlık)</translation>
     </message>
     <message>
         <source>Separate Card Per Game (File Title)</source>
         <comment>MemoryCardType</comment>
-        <translation>Her Oyuna Ayrı (Dosya İsmine Göre)</translation>
+        <translation>Her Oyun İçin Ayrı Kart (Dosya Adı)</translation>
     </message>
     <message>
         <source>Non-Persistent Card (Do Not Save)</source>
         <comment>MemoryCardType</comment>
-        <translation>Kullan At Kart (Kartı Kayıt Etme)</translation>
+        <translation>Geçici Kart (Kaydedilmez)</translation>
     </message>
     <message>
         <source>Disabled</source>
@@ -26059,12 +26176,12 @@ Bu dizini oluşturmak istiyor musunuz?</translation>
     <message>
         <source>Resampling (Pitch Shift)</source>
         <comment>AudioStretchMode</comment>
-        <translation>Tekrar Örnekleme (Ses Perdesi/Pitch Kaydırma)</translation>
+        <translation>Yeniden Örnekleme (Perde Kaydırma)</translation>
     </message>
     <message>
         <source>Time Stretch (Tempo Change, Best Sound)</source>
         <comment>AudioStretchMode</comment>
-        <translation>Zamana Gerdirme (Tempo Değiştirme. En İyi Ses)</translation>
+        <translation>Ses Süresini Esnetme (Tempo Değişikliği, En İyi Ses)</translation>
     </message>
     <message>
         <source>Off</source>
@@ -26079,7 +26196,7 @@ Bu dizini oluşturmak istiyor musunuz?</translation>
     <message>
         <source>Time Stretch</source>
         <comment>AudioStretchMode</comment>
-        <translation>Zamana Gerdirme</translation>
+        <translation>Ses Süresini Esnetme</translation>
     </message>
 </context>
 <context>
@@ -26114,7 +26231,7 @@ Bu dizini oluşturmak istiyor musunuz?</translation>
     </message>
     <message>
         <source>&lt;strong&gt;Summary&lt;/strong&gt;&lt;hr&gt;This page shows information about the selected game, and allows you to validate your disc was dumped correctly.</source>
-        <translation>&lt;strong&gt;Özet&lt;/strong&gt;&lt;hr&gt;Bu sayfa, seçilen oyun hakkında bilgi verir ve elinizdeki diskin doğru bir şekilde kopyalandığını onaylamanızı sağlar.</translation>
+        <translation>&lt;strong&gt;Özet&lt;/strong&gt;&lt;hr&gt;Bu sayfa seçilen oyun hakkında bilgi verir ve disk dökümünüzün doğru olup olmadığını doğrulamanızı sağlar.</translation>
     </message>
     <message>
         <source>Game List</source>
@@ -26138,7 +26255,7 @@ Bu dizini oluşturmak istiyor musunuz?</translation>
     </message>
     <message>
         <source>&lt;strong&gt;Console Settings&lt;/strong&gt;&lt;hr&gt;These options determine the configuration of the simulated console.&lt;br&gt;&lt;br&gt;Mouse over an option for additional information, and Shift+Wheel to scroll this panel.</source>
-        <translation>&lt;strong&gt;Konsol Ayarları&lt;/strong&gt;&lt;hr&gt;Bu ayarlar simülasyonu yapılan konsolu ayarlar.&lt;br&gt;&lt;br&gt;Detaylı bilgi için imleci ayarların üstüne getirebilir ve Shift + Fare tekeri ile bu paneli kaydırabilirsiniz.</translation>
+        <translation>&lt;strong&gt;Konsol Ayarları&lt;/strong&gt;&lt;hr&gt;Bu seçenekler emüle edilen konsolun yapılandırmasını belirler.&lt;br&gt;&lt;br&gt;Ek bilgi için imleci bir seçeneğin üzerine getirin. Bu paneli kaydırmak için Shift tuşunu basılı tutup fare tekerleğini çevirin.</translation>
     </message>
     <message>
         <source>&lt;strong&gt;Game List Settings&lt;/strong&gt;&lt;hr&gt;These options control which directories are scanned to populate the game list.&lt;br&gt;&lt;br&gt;Mouse over an option for additional information.</source>
@@ -26170,7 +26287,7 @@ Bu dizini oluşturmak istiyor musunuz?</translation>
     </message>
     <message>
         <source>&lt;strong&gt;Memory Card Settings&lt;/strong&gt;&lt;hr&gt;This page lets you control what mode the memory card emulation will function in, and where the images for these cards will be stored on disk.</source>
-        <translation>&lt;strong&gt;Hafıza Kartı Ayarları&lt;/strong&gt;&lt;hr&gt;Hafıza kartı tipi ve dizinleri seçilir.</translation>
+        <translation>&lt;strong&gt;Hafıza Kartı Ayarları&lt;/strong&gt;&lt;hr&gt;Bu sayfadan hafıza kartı emülasyonunun hangi modda çalışacağını ve kart kalıplarının diskte nereye kaydedileceğini seçebilirsiniz.</translation>
     </message>
     <message>
         <source>On-Screen Display</source>
@@ -26183,7 +26300,7 @@ Bu dizini oluşturmak istiyor musunuz?</translation>
     </message>
     <message>
         <source>&lt;strong&gt;Post-Processing Settings&lt;/strong&gt;&lt;hr&gt;Post processing allows you to alter the appearance of the image displayed on the screen with various filters. Shaders will be executed in sequence. Additional shaders can be downloaded from &lt;a href=&quot;%1&quot;&gt;%1&lt;/a&gt;.</source>
-        <translation>&lt;strong&gt;Görsel Efekt ayarları&lt;/strong&gt;&lt;hr&gt;Filtreler seçilerek görüntüye efekt yapılır. Filtreler/Shaderler sırayla yapılır. Başka shaderlar şuradan indirilebilir &lt;a href=&quot;%1&quot;&gt;%1&lt;/a&gt;.</translation>
+        <translation>&lt;strong&gt;Görsel Efekt Ayarları&lt;/strong&gt;&lt;hr&gt;Görsel efektler, ekranda gösterilen görüntünün görünümünü çeşitli filtrelerle değiştirmenizi sağlar. Gölgelendiriciler sırayla uygulanır. Ek gölgelendiricileri &lt;a href=&quot;%1&quot;&gt;%1&lt;/a&gt; adresinden indirebilirsiniz.</translation>
     </message>
     <message>
         <source>&lt;strong&gt;Achievement Settings&lt;/strong&gt;&lt;hr&gt;DuckStation uses RetroAchievements as an achievement database and for tracking progress. To use achievements, please sign up for an account at &lt;a href=&quot;%1&quot;&gt;%1&lt;/a&gt;. To view the achievement list in-game, press the hotkey for &lt;strong&gt;Open Pause Menu&lt;/strong&gt; and select &lt;strong&gt;Achievements&lt;/strong&gt; from the menu. Mouse over an option for additional information, and Shift+Wheel to scroll this panel.</source>
@@ -26191,11 +26308,11 @@ Bu dizini oluşturmak istiyor musunuz?</translation>
     </message>
     <message>
         <source>Capture</source>
-        <translation>Yakala</translation>
+        <translation>Medya Yakalama</translation>
     </message>
     <message>
         <source>&lt;strong&gt;Capture Settings&lt;/strong&gt;&lt;hr&gt;These options determine how screenshots and videos are captured by the application.</source>
-        <translation>&lt;strong&gt;Yakalama Ayarları&lt;/strong&gt;&lt;hr&gt;Bu seçenekler, ekran görüntülerinin ve videoların uygulama tarafından nasıl yakalanacağını belirler.</translation>
+        <translation>&lt;strong&gt;Medya Yakalama Ayarları&lt;/strong&gt;&lt;hr&gt;Bu seçenekler uygulamanın ekran görüntülerini ve videoları nasıl kaydedeceğini belirler.</translation>
     </message>
     <message>
         <source>Folders</source>
@@ -26207,7 +26324,7 @@ Bu dizini oluşturmak istiyor musunuz?</translation>
     </message>
     <message>
         <source>&lt;strong&gt;Advanced Settings&lt;/strong&gt;&lt;hr&gt;These options control logging and internal behavior of the emulator. Mouse over an option for additional information, and Shift+Wheel to scroll this panel.</source>
-        <translation>&lt;strong&gt;Gelişmiş Ayarlar&lt;/strong&gt;&lt;hr&gt;Bu ayarlar günlük dosyalarını (logging) ve emülatörün iç ayarlarını ayarlar. Detaylı bilgi için imleci ayarların üstüne getirebilir ve Shift + Fare tekeri ile bu paneli kaydırabilirsiniz.</translation>
+        <translation>&lt;strong&gt;Gelişmiş Ayarlar&lt;/strong&gt;&lt;hr&gt;Bu seçenekler günlük kaydını ve emülatörün dahili davranışını denetler. Ek bilgi için imleci bir seçeneğin üzerine getirin. Bu paneli kaydırmak için Shift tuşunu basılı tutup fare tekerleğini çevirin.</translation>
     </message>
     <message>
         <source>Debugging</source>
@@ -26226,12 +26343,20 @@ You cannot undo this action.</source>
 Bu işlemi geri alamazsınız.</translation>
     </message>
     <message>
+        <source>&lt;strong&gt;Copy Global Settings&lt;/strong&gt;&lt;br&gt;The configuration for this game will be replaced by the current global settings. Any current setting values will be overwritten.</source>
+        <translation>&lt;strong&gt;Evrensel Ayarları Kopyala&lt;/strong&gt;&lt;br&gt;Bu oyunun yapılandırması, mevcut evrensel ayarlarla değiştirilecek. Mevcut ayar değerlerinin üzerine yazılacak.</translation>
+    </message>
+    <message>
         <source>Copy post-processing settings</source>
         <translation>Görsel Efekt Ayarlarını Kopyala</translation>
     </message>
     <message>
         <source>Copy media capture settings</source>
-        <translation>Ses ve Görüntü Yakalama Ayarlarını Kopyala</translation>
+        <translation>Medya Yakalama Ayarlarını Kopyala</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>Kopyala</translation>
     </message>
     <message>
         <source>%1 [%2]</source>
@@ -26255,7 +26380,7 @@ Bu işlemi geri alamazsınız.</translation>
     </message>
     <message>
         <source>&lt;strong&gt;Graphics Settings&lt;/strong&gt;&lt;hr&gt;These options control how the graphics of the emulated console are rendered. Not all options are available for the software renderer. Mouse over each option for additional information, and Shift+Wheel to scroll this panel.</source>
-        <translation>&lt;strong&gt;Grafik Ayarları&lt;/strong&gt;&lt;hr&gt;Bu ayarlar emülasyonu yapılan konsolun çizimi nasıl yapacağını belirler. Tüm ayarlar yazılımsal çizici için ayarlanamaz&lt;br&gt;&lt;br&gt;Detaylı bilgi için imleci ayarların üstüne getirebilir ve Shift + Fare tekeri ile bu paneli kaydırabilirsiniz.</translation>
+        <translation>&lt;strong&gt;Grafik Ayarları&lt;/strong&gt;&lt;hr&gt;Bu seçenekler emüle edilen konsolun görüntüsünün nasıl çizileceğini belirler. Bazı seçenekler yazılımsal çizicide kullanılamaz. Ek bilgi için imleci bir seçeneğin üzerine getirin. Bu paneli kaydırmak için Shift tuşunu basılı tutup fare tekerleğini çevirin.</translation>
     </message>
     <message>
         <source>Audio</source>
@@ -26275,7 +26400,7 @@ Bu işlemi geri alamazsınız.</translation>
     </message>
     <message>
         <source>Unchecked</source>
-        <translation>Seçili Değil</translation>
+        <translation>İşaretsiz</translation>
     </message>
     <message>
         <source>Disables all enhancement options, simulating the system as accurately as possible. Use to quickly determine whether an enhancement is responsible for game bugs.</source>
@@ -26284,18 +26409,6 @@ Bu işlemi geri alamazsınız.</translation>
     <message>
         <source>Confirm Restore Defaults</source>
         <translation>Varsayılan Ayarlara Geri Dönmeyi Onayla</translation>
-    </message>
-    <message>
-        <source>The configuration for this game will be replaced by the current global settings.
-
-Any current setting values will be overwritten.
-
-Do you want to continue?</source>
-        <translation>Bu oyun için yapılmış ayarlar, evrensel ayarlarla değiştirilecek.
-
-Ayarlı tüm ayarların üstüne yazılacak.
-
-Devam etmek istiyor musunuz?</translation>
     </message>
     <message>
         <source>Per-game configuration copied from global settings.</source>
@@ -26307,9 +26420,9 @@ Devam etmek istiyor musunuz?</translation>
 Any current setting values will be lost.
 
 Do you want to continue?</source>
-        <translation>Bu oyun için ayarlar silinecek.
+        <translation>Bu oyunun yapılandırması silinecek.
 
-Ayarlı tüm ayarlar silinecek.
+Tüm mevcut ayar değerleri kaybolacak.
 
 Devam etmek istiyor musunuz?</translation>
     </message>
@@ -26394,7 +26507,7 @@ Devam etmek istiyor musunuz?</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;DuckStation requires a PS1 or PS2 BIOS in order to run.&lt;/p&gt;&lt;p&gt;For legal reasons, you must obtain a BIOS &lt;span style=&quot; font-weight:700;&quot;&gt;from an actual PS1/PS2 unit that you own&lt;/span&gt; (borrowing doesn&apos;t count). You should use Caetla or another utility to create an image from your console&apos;s BIOS ROM on your PC.&lt;/p&gt;&lt;p&gt;Once you have dumped the BIOS from your console, you can click the &amp;quot;Install BIOS&amp;quot; button below to add this image to DuckStation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;DuckStation&apos;ın çalışması için bir PS1 veya PS2 BIOS&apos;u gerekir.&lt;/p&gt;&lt;p&gt;Yasal nedenlerle bir BIOS&apos;u &lt;span style=&quot; font-weight:700;&quot;&gt;sahip olduğunuz gerçek bir PS1/PS2 konsolundan&lt;/span&gt; edinmelisiniz (ödünç almak sayılmaz). Konsolunuzun BIOS ROM&apos;undan bilgisayarınızda bir görüntü oluşturmak için Caetla veya başka bir yardımcı program kullanmalısınız.&lt;/p&gt;&lt;p&gt;BIOS&apos;u konsolunuzdan döktükten sonra bu görüntüyü DuckStation&apos;a eklemek için aşağıdaki &amp;quot;BIOS&apos;u Kur&amp;quot; düğmesine tıklayabilirsiniz.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;DuckStation’ın çalışması için bir PS1 veya PS2 BIOS’u gerekir.&lt;/p&gt;&lt;p&gt;Yasal nedenlerle BIOS’u &lt;span style=&quot; font-weight:700;&quot;&gt;sahip olduğunuz gerçek bir PS1/PS2 konsolundan&lt;/span&gt; edinmelisiniz (ödünç almak sayılmaz). Konsolunuzun BIOS ROM’undan bilgisayarınıza bir BIOS dosyası çıkarmak için Caetla veya başka bir yardımcı program kullanmalısınız.&lt;/p&gt;&lt;p&gt;BIOS dosyasını konsolunuzdan çıkardıktan sonra DuckStation’a eklemek için aşağıdaki &quot;BIOS’u Kur&quot; düğmesine tıklayabilirsiniz.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Install BIOS...</source>
@@ -26410,11 +26523,11 @@ Devam etmek istiyor musunuz?</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;DuckStation will automatically scan and identify games from the selected directories below, and populate the game list. These games should be dumped from discs you own. Utilities such as ImgBurn can be used to create images of game discs in .bin/.cue format.&lt;/p&gt;&lt;p&gt;Supported formats for dumps include: %1&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;DuckStation aşağıda seçilen dizinlerdeki oyunları otomatik olarak tarayıp tanımlar ve oyun listesini doldurur. Bu oyunlar sahip olduğunuz disklerden dökülmüş olmalıdır. ImgBurn gibi yardımcı programlar, oyun disklerinin .bin/.cue biçiminde görüntülerini oluşturmak için kullanılabilir.&lt;/p&gt;&lt;p&gt;Dökümler için desteklenen biçimler: %1&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;DuckStation aşağıda seçilen dizinleri otomatik olarak tarar, oyunları belirler ve oyun listesini doldurur. Bu oyunların disk dökümlerini kendi disklerinizden almış olmanız gerekir. ImgBurn gibi yardımcı programlarla oyun disklerinin .bin/.cue biçiminde kalıplarını oluşturabilirsiniz.&lt;/p&gt;&lt;p&gt;Disk dökümleri için desteklenen biçimler: %1&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;By default, DuckStation will map your keyboard to the virtual controller. &lt;span style=&quot; font-weight:700;&quot;&gt;To use an external controller, you must map it first. &lt;/span&gt;On this screen, you can automatically map any controller which is currently connected. If your controller is not currently connected, you can plug it in now.&lt;/p&gt;&lt;p&gt;To change controller bindings in more detail, or use multi-tap, open the Settings menu and choose Controllers once you have completed the Setup Wizard.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;DuckStation varsayılan olarak klavyenizi sanal kola eşler. &lt;span style=&quot; font-weight:700;&quot;&gt;Harici bir kol kullanmak için önce onu eşlemelisiniz. &lt;/span&gt;Bu ekranda, şu anda bağlı olan tüm kolları otomatik olarak eşleyebilirsiniz. Kolunuz şu anda bağlı değilse şimdi bağlayabilirsiniz.&lt;/p&gt;&lt;p&gt;Kol atamalarını daha ayrıntılı değiştirmek veya multitap kullanmak için Kurulum Sihirbazı&apos;nı tamamladıktan sonra Ayarlar menüsünü açın ve Kollar&apos;ı seçin.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;DuckStation varsayılan olarak klavyenizin tuşlarını sanal oyun koluna atar. &lt;span style=&quot; font-weight:700;&quot;&gt;Harici bir oyun kolu kullanmak için önce girişlerini atamalısınız. &lt;/span&gt;Bu ekranda bağlı oyun kollarının girişlerini otomatik olarak atayabilirsiniz. Oyun kolunuz bağlı değilse şimdi bağlayabilirsiniz.&lt;/p&gt;&lt;p&gt;Giriş atamalarını daha ayrıntılı değiştirmek veya Multitap kullanmak için kurulum sihirbazını tamamladıktan sonra Ayarlar menüsünden Oyun Kolları’nı seçin.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Default (Keyboard)</source>
@@ -26434,7 +26547,7 @@ Devam etmek istiyor musunuz?</translation>
     </message>
     <message>
         <source>Setting this beyond 1x will enhance the resolution of rendered 3D polygons and lines. Only applies to the hardware backends. &lt;br&gt;This option is usually safe, with most games looking fine at higher resolutions. Higher resolutions require a more powerful GPU.</source>
-        <translation>Bunu 1x&apos;in üzerine ayarlamak, çizilen 3D poligonların ve çizgilerin çözünürlüğünü artırır. Yalnızca donanım arkayüzleri için geçerlidir. &lt;br&gt;Bu seçenek genellikle güvenlidir ve çoğu oyun daha yüksek çözünürlüklerde düzgün görünür. Daha yüksek çözünürlükler daha güçlü bir GPU gerektirir.</translation>
+        <translation>Bu değeri 1 katın üzerine çıkarmak, çizilen 3B poligonların ve çizgilerin çözünürlüğünü artırır. Yalnızca donanımsal çiziciler için geçerlidir. &lt;br&gt;Bu seçenek genellikle güvenlidir ve çoğu oyun yüksek çözünürlüklerde düzgün görünür. Daha yüksek çözünürlükler daha güçlü bir GPU gerektirir.</translation>
     </message>
     <message>
         <source>Texture Filtering:</source>
@@ -26442,7 +26555,7 @@ Devam etmek istiyor musunuz?</translation>
     </message>
     <message>
         <source>Smooths out the blockiness of magnified textures on 3D objects by using filtering. &lt;br&gt;Will have a greater effect on higher resolution scales.</source>
-        <translation>3D objelerdeki dokuları filtreleyerek yumuşatır. &lt;br&gt;Yüksek çözünürlük ayarlarında daha belirgin olur.</translation>
+        <translation>3B nesnelerdeki büyütülmüş dokuların bloklu görünümünü süzerek yumuşatır. &lt;br&gt;Bu etki daha yüksek çözünürlük ölçeklerinde belirginleşir.</translation>
     </message>
     <message>
         <source>Sprite Texture Filtering:</source>
@@ -26458,7 +26571,7 @@ Devam etmek istiyor musunuz?</translation>
     </message>
     <message>
         <source>Changes the aspect ratio used to display the console&apos;s output to the screen. The default is Auto (Game Native) which automatically adjusts the aspect ratio to match how a game would be shown on a typical TV of the era.</source>
-        <translation>Konsolun hangi en boy oranını kullanacağını seçer. Varsayılan Otomatik (Oyun Bazlı)&apos;dır ve oyunun zamanının televizyonlarında nasıl gözükeceğine göre seçilir.</translation>
+        <translation>Konsol çıktısının ekranda hangi en boy oranıyla gösterileceğini belirler. Varsayılan Otomatik (Oyuna Göre) seçeneği, oyunun kendi dönemindeki tipik bir televizyonda nasıl görüneceğine göre en boy oranını otomatik olarak ayarlar.</translation>
     </message>
     <message>
         <source>:</source>
@@ -26490,7 +26603,7 @@ Devam etmek istiyor musunuz?</translation>
     </message>
     <message>
         <source>Widescreen Rendering</source>
-        <translation>Geniş Ekran Çizim</translation>
+        <translation>Geniş Ekran Çizimi</translation>
     </message>
     <message>
         <source>RetroAchievements</source>
@@ -26507,7 +26620,7 @@ Devam etmek istiyor musunuz?</translation>
     </message>
     <message>
         <source>Reduces &quot;wobbly&quot; polygons and &quot;warping&quot; textures that are common in PS1 games. &lt;strong&gt;May not be compatible with all games.&lt;/strong&gt;</source>
-        <translation>Sallanan modelleri ve eğilip büzülen kaplamaları düzeltmeye çalışır. &lt;strong&gt;Tüm oyunlarla uyumlu olmayabilir.&lt;/strong&gt;</translation>
+        <translation>PS1 oyunlarında sık görülen poligon titremelerini ve doku bükülmelerini azaltır. &lt;strong&gt;Tüm oyunlarla uyumlu olmayabilir.&lt;/strong&gt;</translation>
     </message>
     <message>
         <source>Pause Menu Hotkey</source>
@@ -26531,7 +26644,7 @@ Devam etmek istiyor musunuz?</translation>
     </message>
     <message>
         <source>Controls how dithering is applied in the emulated GPU. True Color disables dithering and produces the nicest looking gradients. Scaled options make the dither pattern less noticeable at higher resolutions. Shader Blending options perform blending in software, and are more accurate but have a &lt;strong&gt;significant&lt;/strong&gt; performance penalty.</source>
-        <translation>Emüle edilen GPU&apos;da dithering işleminin nasıl uygulanacağını belirler. Kaliteli Renk, dithering&apos;i devre dışı bırakır ve en iyi görünen renk geçişlerini üretir. Orantılı seçenekler, yüksek çözünürlüklerde dither desenini daha az belirgin yapar. Gölgelendirici harmanlama seçenekleri harmanlamayı yazılımsal olarak gerçekleştirir ve daha doğrudur, ancak &lt;strong&gt;önemli&lt;/strong&gt; bir performans kaybına neden olur.</translation>
+        <translation>Emüle edilen GPU’da renk titreşiminin nasıl uygulandığını belirler. Kaliteli Renk seçeneği renk titreşimini kapatarak daha düzgün renk geçişleri sağlar. Ölçeklenmiş seçenekler, deseni yüksek çözünürlüklerde daha az belirgin hâle getirir. Gölgelendirici harmanlama seçenekleri harmanlamayı yazılımla yapar ve daha doğrudur, ancak &lt;strong&gt;önemli&lt;/strong&gt; bir performans kaybına yol açar.</translation>
     </message>
     <message>
         <source>Settings</source>
@@ -26557,9 +26670,9 @@ Devam etmek istiyor musunuz?</translation>
         <source>Choose the interface DuckStation should show when it starts. Desktop Mode is designed for mouse and keyboard use, while Big Picture Mode is optimized for navigation with a controller on a TV.
 
 You can change this at a later time by toggling the &quot;Start In Big Picture Mode&quot; setting in Interface Settings.</source>
-        <translation>DuckStation başlatıldığında göstermesi gereken arayüzü seçin. Masaüstü Modu fare ve klavye kullanımı için tasarlanmıştır; Büyük Resim Modu ise TV&apos;de kolla gezinmek için optimize edilmiştir.
+        <translation>DuckStation’ın başlangıçta hangi arayüzü göstereceğini seçin. Masaüstü Modu fare ve klavye kullanımı için tasarlanmıştır. Büyük Resim Modu ise televizyonda oyun koluyla gezinmeye uygundur.
 
-Bunu daha sonra Arayüz Ayarları&apos;ndaki &quot;Büyük Resim Modunda Başlat&quot; ayarını değiştirerek değiştirebilirsiniz.</translation>
+Bu seçimi daha sonra Arayüz Ayarları’ndaki &quot;Büyük Resim Modunda Başlat&quot; ayarından değiştirebilirsiniz.</translation>
     </message>
     <message>
         <source>Desktop Mode</source>
@@ -26603,7 +26716,7 @@ Bu seçeneği daha sonra Masaüstü Modunda araç çubuğunu veya Büyük Resim 
     </message>
     <message>
         <source>Controller Setup</source>
-        <translation>Kol Ayarlama</translation>
+        <translation>Oyun Kolu Ayarları</translation>
     </message>
     <message>
         <source>Graphics Setup</source>
@@ -26635,11 +26748,11 @@ Bu seçeneği daha sonra Masaüstü Modunda araç çubuğunu veya Büyük Resim 
     </message>
     <message>
         <source>&amp;Cancel</source>
-        <translation>&amp;İptal</translation>
+        <translation>İp&amp;tal</translation>
     </message>
     <message>
         <source>No BIOS Image Found</source>
-        <translation>BIOS Görüntüsü Bulunamadı</translation>
+        <translation>BIOS Dosyası Bulunamadı</translation>
     </message>
     <message>
         <source>No BIOS images were found. DuckStation WILL NOT be able to run games without a BIOS image.
@@ -26657,7 +26770,7 @@ BIOS dosyası seçmeden devam etmek istediğinizden emin misiniz?</translation>
         <source>No game directories have been selected. You will have to manually open any game dumps you want to play, DuckStation&apos;s list will be empty.
 
 Are you sure you want to continue?</source>
-        <translation>Hiçbir oyun dizini seçilmedi. Oynayacağınız oyun dosyalarınızı kendiniz seçmek zorunda kalacaksınız. DuckStation oyun listesi boş kalacak
+        <translation>Hiçbir oyun dizini seçilmedi. Oynamak istediğiniz oyun dosyalarını elle açmanız gerekecek. DuckStation’ın oyun listesi boş kalacak.
 
 Devam etmek istediğinizden emin misiniz?</translation>
     </message>
@@ -26673,9 +26786,9 @@ Devam etmek istediğinizden emin misiniz?</translation>
         <source>Are you sure you want to cancel DuckStation setup?
 
 Any changes have been saved, and the wizard will run again next time you start DuckStation.</source>
-        <translation>DuckStation kurulumunu kapatmak istediğinizden emin misiniz?
+        <translation>DuckStation kurulumunu iptal etmek istediğinizden emin misiniz?
 
-Şimdiye kadar ne ayar yaptıysanız kaydedildi. Bir Sonraki DuckStation açılışında bu sihirbaz tekrar çalışacak.</translation>
+Yaptığınız değişiklikler kaydedildi. DuckStation’ı bir sonraki açışınızda sihirbaz yeniden çalışacak.</translation>
     </message>
     <message>
         <source>Select BIOS Directory</source>
@@ -26683,13 +26796,13 @@ Any changes have been saved, and the wizard will run again next time you start D
     </message>
     <message>
         <source>No BIOS images found. Please install one to continue.</source>
-        <translation>Hiçbir BIOS görüntüsü bulunamadı. Devam etmek için lütfen bir tane kurun.</translation>
+        <translation>Hiçbir BIOS dosyası bulunamadı. Devam etmek için lütfen bir BIOS dosyası kurun.</translation>
     </message>
     <message numerus="yes">
         <source>%n BIOS images found. You can install additional BIOS images if desired.</source>
         <comment>BIOS Count</comment>
         <translation>
-            <numerusform>%n BIOS görüntüsü bulundu. İsterseniz ek BIOS görüntüleri kurabilirsiniz.</numerusform>
+            <numerusform>%n BIOS dosyası bulundu. İsterseniz başka BIOS dosyaları da kurabilirsiniz.</numerusform>
         </translation>
     </message>
     <message>
@@ -26736,7 +26849,7 @@ Alt dizinleri de taramak daha uzun sürer, ancak alt dizinlerdeki dosyaları bel
         <source>Logged in as %1
 Token generated %2</source>
         <translation>%1 olarak giriş yapıldı
-Belirteç %2 oluşturuldu</translation>
+Belirtecin oluşturulma zamanı: %2</translation>
     </message>
     <message>
         <source>Logout</source>
@@ -26772,16 +26885,16 @@ Belirteç %2 oluşturuldu</translation>
     <message>
         <source>Failed to open CD image &apos;{}&apos; used by save state:
 </source>
-        <translation>Durum kaydının kullandığı CD Dosyası &apos;{}&apos; açılamadı:
+        <translation>Durum kaydının kullandığı &apos;{}&apos; disk kalıbı açılamadı:
 </translation>
     </message>
     <message>
         <source>Save state is incompatible: minimum version is {0} but state is version {1}.</source>
-        <translation>Durum kaydı uyumsuz: Minimum sürüm bu {0} ama durum kaydı sürümü şu {1}.</translation>
+        <translation>Durum kaydı uyumsuz: Desteklenen en düşük sürüm {0}, ancak durum kaydının sürümü {1}.</translation>
     </message>
     <message>
         <source>Save state is incompatible: maximum version is {0} but state is version {1}.</source>
-        <translation>Durum kaydı uyumsuz: maksimum sürüm bu {0} ama durum kaydı şu {1}.</translation>
+        <translation>Durum kaydı uyumsuz: Desteklenen en yüksek sürüm {0}, ancak durum kaydının sürümü {1}.</translation>
     </message>
     <message>
         <source>Cannot save state while memory card is being saved.</source>
@@ -26789,11 +26902,11 @@ Belirteç %2 oluşturuldu</translation>
     </message>
     <message>
         <source>Loaded undo save state created {}.</source>
-        <translation>{} oluşturulan geri alma durum kaydı yüklendi.</translation>
+        <translation>Geri alma durum kaydı yüklendi. Kayıt zamanı: {}.</translation>
     </message>
     <message>
         <source>Using disc-specific memory card &apos;{}&apos; instead of per-game card.</source>
-        <translation>CD&apos;ye özel hafıza kartı kullanıyor şu kart. &apos;{}&apos; Her oyun için ayrı kart kullanılmıyor şimdi.</translation>
+        <translation>Oyuna özel kart yerine diske özel &apos;{}&apos; hafıza kartı kullanılıyor.</translation>
     </message>
     <message>
         <source>You are attempting to run a libcrypt protected game without an SBI file:
@@ -26805,13 +26918,13 @@ The game will likely not run properly.
 Please check the README for instructions on how to add an SBI file.
 
 Do you wish to continue?</source>
-        <translation>Libcrypt korumalı bir oyunu çalıştırmayı deniyorsunuz SBI dosyası olmadan:
+        <translation>SBI dosyası olmadan LibCrypt korumalı bir oyun çalıştırmayı deniyorsunuz:
 
 {0}: {1}
 
-Oyun büyük ihtimalle doğru düzgün çalışmayacak.
+Oyun büyük olasılıkla düzgün çalışmayacak.
 
-SBI dosyası eklemek için lütfen README dosyasını okuyun.
+SBI dosyasını nasıl ekleyeceğinizi öğrenmek için README dosyasına bakın.
 
 Devam etmek istiyor musunuz?</translation>
     </message>
@@ -26833,11 +26946,11 @@ SBI dosyasının adı disk kalıbının adıyla aynı olmalıdır.</translation>
     </message>
     <message>
         <source>Switched to sub-image {} ({}) in &apos;{}&apos;.</source>
-        <translation>{} ({}) alt görüntüsüne &apos;{}&apos; içinde geçildi.</translation>
+        <translation>&apos;{2}&apos; içindeki {1}. alt kalıba ({0}) geçildi.</translation>
     </message>
     <message>
         <source>CPU clock speed is set to {}% ({} / {}). This may crash games.</source>
-        <translation>CPU saat hızı {}% ({} / {}) olarak ayarlandı. Bu, oyunların çökmesine neden olabilir.</translation>
+        <translation>CPU saat hızı %{} ({} / {}) olarak ayarlandı. Bu, oyunların çökmesine neden olabilir.</translation>
     </message>
     <message>
         <source>Multisample anti-aliasing is enabled, some games may not render correctly.</source>
@@ -26845,7 +26958,7 @@ SBI dosyasının adı disk kalıbının adıyla aynı olmalıdır.</translation>
     </message>
     <message>
         <source>Round upscaled texture coordinates is enabled. This may cause rendering errors.</source>
-        <translation>Büyütülmüş Kaplama Koordinatlarını Yuvarlama açıldı. Bu çizim hatalarına sebep olabilir.</translation>
+        <translation>Büyütülmüş doku koordinatlarını yuvarlama etkinleştirildi. Bu durum çizim hatalarına neden olabilir.</translation>
     </message>
     <message>
         <source>CPU Overclock</source>
@@ -26855,7 +26968,7 @@ SBI dosyasının adı disk kalıbının adıyla aynı olmalıdır.</translation>
     <message>
         <source>CD-ROM Read Speedup</source>
         <comment>Taint</comment>
-        <translation>CD-ROM Okuma Hızlandırma</translation>
+        <translation>CD-ROM Okuma Hızlandırması</translation>
     </message>
     <message>
         <source>CD-ROM Seek Speedup</source>
@@ -26883,7 +26996,7 @@ SBI dosyasının adı disk kalıbının adıyla aynı olmalıdır.</translation>
     </message>
     <message>
         <source>Current game does not have multiple discs.</source>
-        <translation>Şimdiki oyunun birden çok CD&apos;si yok.</translation>
+        <translation>Bu oyun birden çok disk içermiyor.</translation>
     </message>
     <message>
         <source>Could not determine current disc for switching.</source>
@@ -26891,7 +27004,7 @@ SBI dosyasının adı disk kalıbının adıyla aynı olmalıdır.</translation>
     </message>
     <message>
         <source>There is no previous disc to switch to.</source>
-        <translation>Bir önceki CD yok değiştirmeye.</translation>
+        <translation>Geçilecek önceki disk yok.</translation>
     </message>
     <message>
         <source>Expanded RAM</source>
@@ -26909,11 +27022,11 @@ SBI dosyasının adı disk kalıbının adıyla aynı olmalıdır.</translation>
     </message>
     <message>
         <source>There is no next disc to switch to.</source>
-        <translation>Bir sonraki CD yok değiştirmeye.</translation>
+        <translation>Geçilecek sonraki disk yok.</translation>
     </message>
     <message>
         <source>No disc found for serial {}.</source>
-        <translation>Şu seri no için CD bulunamadı {}.</translation>
+        <translation>{} seri numarasına ait disk bulunamadı.</translation>
     </message>
     <message>
         <source>RAM size set to default.</source>
@@ -26959,7 +27072,7 @@ SBI dosyasının adı disk kalıbının adıyla aynı olmalıdır.</translation>
     <message numerus="yes">
         <source>You cannot pause until another %n second(s) have passed.</source>
         <translation>
-            <numerusform>Başka %n saniye geçene kadar duraklatamazsınız.</numerusform>
+            <numerusform>%n saniye daha geçene kadar duraklatamazsınız.</numerusform>
         </translation>
     </message>
     <message>
@@ -26975,8 +27088,8 @@ SBI dosyasının adı disk kalıbının adıyla aynı olmalıdır.</translation>
 Save State: {0}%
 Configuration: {1}%</source>
         <translation>Durum kaydı mevcut yapılandırmayla eşleşmiyor.
-Durum Kaydı: {0}%
-Yapılandırma: {1}%</translation>
+Durum Kaydı: %{0}
+Yapılandırma: %{1}</translation>
     </message>
     <message>
         <source>Runahead Disabled</source>
@@ -26996,7 +27109,7 @@ Yapılandırma: {1}%</translation>
     </message>
     <message>
         <source>Failed to open CD image from save state.</source>
-        <translation>Durum kaydındaki CD görüntüsü açılamadı.</translation>
+        <translation>Durum kaydının kullandığı disk kalıbı açılamadı.</translation>
     </message>
     <message>
         <source>Path: {0}
@@ -27004,11 +27117,11 @@ Error: {1}
 Using current CD image, this may result in instability.</source>
         <translation>Yol: {0}
 Hata: {1}
-Mevcut CD görüntüsü kullanılıyor; bu kararsızlığa neden olabilir.</translation>
+Mevcut disk kalıbı kullanılıyor. Bu durum kararlılık sorunlarına neden olabilir.</translation>
     </message>
     <message>
         <source>Global Save Slot {}</source>
-        <translation>Evrensel Kayıt Yuvası {}</translation>
+        <translation>Genel Kayıt Yuvası {}</translation>
     </message>
     <message>
         <source>Save Slot {}</source>
@@ -27038,16 +27151,16 @@ Mevcut CD görüntüsü kullanılıyor; bu kararsızlığa neden olabilir.</tran
     </message>
     <message>
         <source>Saving state to {}...</source>
-        <translation>Durum {} konumuna kaydediliyor...</translation>
+        <translation>Durum kaydı {} konumuna kaydediliyor...</translation>
     </message>
     <message>
         <source>State saved to {}.</source>
-        <translation>Durum {} konumuna kaydedildi.</translation>
+        <translation>Durum kaydı {} konumuna kaydedildi.</translation>
     </message>
     <message>
         <source>Failed to save state to {0}:
 {1}</source>
-        <translation>Durum {0} konumuna kaydedilemedi:
+        <translation>Durum kaydı {0} konumuna kaydedilemedi:
 {1}</translation>
     </message>
     <message>
@@ -27098,7 +27211,7 @@ Etkileri temizlemek için bir hafıza kartına kayıt yapmalı ve oyunu sıfırl
     </message>
     <message>
         <source>Dithering set to unscaled.</source>
-        <translation>Dithering Orantısıza ayarlandı.</translation>
+        <translation>Dithering, Ölçeklenmemiş olarak ayarlandı.</translation>
     </message>
     <message>
         <source>Texture filtering disabled.</source>
@@ -27106,7 +27219,7 @@ Etkileri temizlemek için bir hafıza kartına kayıt yapmalı ve oyunu sıfırl
     </message>
     <message>
         <source>Wireframe rendering disabled.</source>
-        <translation>Wireframe/Ayrıt çizimi devre dışı bırakıldı.</translation>
+        <translation>Tel kafes çizimi devre dışı bırakıldı.</translation>
     </message>
     <message>
         <source>Textures enabled.</source>
@@ -27118,11 +27231,11 @@ Etkileri temizlemek için bir hafıza kartına kayıt yapmalı ve oyunu sıfırl
     </message>
     <message>
         <source>Downsampling disabled.</source>
-        <translation>Downsampling devre dışı bırakıldı.</translation>
+        <translation>Çözünürlük küçültme devre dışı bırakıldı.</translation>
     </message>
     <message>
         <source>Interlaced rendering enabled.</source>
-        <translation>Interlacing çizim açıldı.</translation>
+        <translation>Geçmeli çizim etkinleştirildi.</translation>
     </message>
     <message>
         <source>Video timings set to default.</source>
@@ -27142,15 +27255,15 @@ Etkileri temizlemek için bir hafıza kartına kayıt yapmalı ve oyunu sıfırl
     </message>
     <message>
         <source>GPU texture cache disabled.</source>
-        <translation>GPU Doku/Kaplama önbelleği kapatıldı.</translation>
+        <translation>GPU doku önbelleği devre dışı bırakıldı.</translation>
     </message>
     <message>
         <source>FMV chroma smoothing disabled.</source>
-        <translation>FMV Video ara sahne renk yumuşatma kapatıldı.</translation>
+        <translation>FMV renk bileşenlerini yumuşatma devre dışı bırakıldı.</translation>
     </message>
     <message>
         <source>CD-ROM read speedup disabled.</source>
-        <translation>CD-ROM okuma hızı hızlandırma kapatıldı.</translation>
+        <translation>CD-ROM okuma hızlandırması devre dışı bırakıldı.</translation>
     </message>
     <message>
         <source>CD-ROM seek speedup disabled.</source>
@@ -27166,7 +27279,7 @@ Etkileri temizlemek için bir hafıza kartına kayıt yapmalı ve oyunu sıfırl
     </message>
     <message>
         <source>Use old MDEC routines disabled.</source>
-        <translation>Eski MDEC rutinleri kullanma kapatıldı.</translation>
+        <translation>Eski MDEC yordamlarının kullanımı devre dışı bırakıldı.</translation>
     </message>
     <message>
         <source>PIO device removed.</source>
@@ -27222,7 +27335,7 @@ Etkileri temizlemek için bir hafıza kartına kayıt yapmalı ve oyunu sıfırl
     </message>
     <message>
         <source>Undo load state</source>
-        <translation>Durum yüklemeyi geri al</translation>
+        <translation>durum kaydı yüklemesini geri alma</translation>
     </message>
     <message>
         <source>Undo Load State</source>
@@ -27256,7 +27369,7 @@ Etkileri temizlemek için bir hafıza kartına kayıt yapmalı ve oyunu sıfırl
     </message>
     <message>
         <source>Stopped {0} to &apos;{1}&apos;.</source>
-        <translation>&apos;{1}&apos; dosyasına {0} durduruldu.</translation>
+        <translation>&apos;{1}&apos; dosyasına yapılan {0} işlemi durduruldu.</translation>
     </message>
     <message>
         <source>Stopped {0}: {1}.</source>
@@ -27278,11 +27391,11 @@ Bunun yerine paylaşılan kart kullanılıyor.</translation>
 {0}
 
 This may be due to your GPU not supporting the chosen renderer ({1}), or because your graphics drivers need to be updated.</source>
-        <translation>Çizim cihazı oluşturulamadı:
+        <translation>Çizim aygıtı oluşturulamadı:
 
 {0}
 
-Grafik kartınızın çiziciyi desteklememesinden ({1}) ya da grafik kartı sürücülerinizin güncellenmesi gerektiğinden olabilir.</translation>
+GPU’nuz seçilen çiziciyi ({1}) desteklemiyor olabilir veya grafik sürücülerinizin güncellenmesi gerekebilir.</translation>
     </message>
     <message>
         <source>Startup was cancelled.</source>
@@ -27294,11 +27407,19 @@ Grafik kartınızın çiziciyi desteklememesinden ({1}) ya da grafik kartı sür
 DuckStation requires a PS1 or PS2 BIOS in order to run.
 
 For legal reasons, you must obtain a BIOS from an actual PS1/PS2 unit that you own (borrowing doesn&apos;t count).</source>
-        <translation>{} bölgesi için BIOS görüntüsü bulunamadı.
+        <translation>{} bölgesi için BIOS dosyası bulunamadı.
 
-DuckStation&apos;ın çalışması için bir PS1 veya PS2 BIOS&apos;u gerekir.
+DuckStation’ın çalışması için bir PS1 veya PS2 BIOS’u gerekir.
 
-Yasal nedenlerle, size ait gerçek bir PS1/PS2 biriminden BIOS edinmelisiniz (ödünç almak sayılmaz).</translation>
+Yasal nedenlerle BIOS’u sahip olduğunuz gerçek bir PS1/PS2 konsolundan edinmelisiniz (ödünç almak sayılmaz).</translation>
+    </message>
+    <message>
+        <source>Rewind has been disabled.</source>
+        <translation>Geri sarma devre dışı bırakıldı.</translation>
+    </message>
+    <message>
+        <source>Rewind and runahead cannot be used at the same time.</source>
+        <translation>Geri sarma ve ileriyi hesaplama aynı anda kullanılamaz.</translation>
     </message>
 </context>
 <context>
@@ -27328,7 +27449,7 @@ Yasal nedenlerle, size ait gerçek bir PS1/PS2 biriminden BIOS edinmelisiniz (ö
     <name>TextureReplacementSettingsDialog</name>
     <message>
         <source>Texture Replacement Settings</source>
-        <translation>Texture/Doku Paketleri Ayarları</translation>
+        <translation>Doku Değiştirme Ayarları</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Texture Replacement Settings&lt;/span&gt;&lt;br/&gt;These settings fine-tune the behavior of the texture replacement system. You can also export a game-specific configuration file. Each of the options is explained in the configuration file, and at &lt;a href=&quot;https://github.com/stenzek/duckstation/wiki/Texture-Replacement&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0078d4;&quot;&gt;https://github.com/stenzek/duckstation/wiki/Texture-Replacement&lt;/span&gt;&lt;/a&gt;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
@@ -27352,7 +27473,7 @@ Yasal nedenlerle, size ait gerçek bir PS1/PS2 biriminden BIOS edinmelisiniz (ö
     </message>
     <message>
         <source>Dumps direct (16-bit) textures, which are mostly used for FMVs and post-processing. Leaving this off reduces garbage dumps, but some games require it.</source>
-        <translation>Çoğunlukla FMV videolarında ve son işlemede kullanılan doğrudan renkli (16 bit) dokuların dökümünü alır. Kapalı tutmak gereksiz dökümleri azaltır, ancak bazı oyunlar bu seçeneği gerektirir.</translation>
+        <translation>Çoğunlukla FMV’lerde ve görsel efektlerde kullanılan doğrudan renkli (16 bit) dokuların dökümünü alır. Kapalı tutmak gereksiz dökümleri azaltır, ancak bazı oyunlar bu seçeneği gerektirir.</translation>
     </message>
     <message>
         <source>Dump C16 Textures</source>
@@ -27368,7 +27489,7 @@ Yasal nedenlerle, size ait gerçek bir PS1/PS2 biriminden BIOS edinmelisiniz (ö
     </message>
     <message>
         <source>The texture dumping system can either operate in page mode, or write-tracking mode. Replacements can be loaded from either dump method.</source>
-        <translation>Doku döküm sistemi sayfa modunda veya yazma takibi modunda çalışabilir. Değiştirme dokuları her iki döküm yöntemiyle de yüklenebilir.</translation>
+        <translation>Doku döküm sistemi sayfa modunda veya yazma takibi modunda çalışabilir. Her iki yöntemle alınan dökümler için de değiştirme dokuları yüklenebilir.</translation>
     </message>
     <message>
         <source>Write Tracking Options</source>
@@ -27412,7 +27533,7 @@ Yasal nedenlerle, size ait gerçek bir PS1/PS2 biriminden BIOS edinmelisiniz (ö
     </message>
     <message>
         <source>Bilinear Replacement Scaling</source>
-        <translation>Değiştirme Dokularını Bilinear Ölçekle</translation>
+        <translation>Değiştirme Dokularına Çift Doğrusal Ölçekleme Uygula</translation>
     </message>
     <message>
         <source>Texture Dumping Options</source>
@@ -27448,7 +27569,7 @@ Yasal nedenlerle, size ait gerçek bir PS1/PS2 biriminden BIOS edinmelisiniz (ö
     </message>
     <message>
         <source>Export...</source>
-        <translation>Dışarı Aktar...</translation>
+        <translation>Dışa Aktar...</translation>
     </message>
     <message>
         <source>Close</source>
@@ -27483,43 +27604,43 @@ Yasal nedenlerle, size ait gerçek bir PS1/PS2 biriminden BIOS edinmelisiniz (ö
     <name>XInputSource</name>
     <message>
         <source>LeftX</source>
-        <translation>LeftX</translation>
+        <translation>Sol X Ekseni</translation>
     </message>
     <message>
         <source>LeftY</source>
-        <translation>LeftY</translation>
+        <translation>Sol Y Ekseni</translation>
     </message>
     <message>
         <source>RightX</source>
-        <translation>RightX</translation>
+        <translation>Sağ X Ekseni</translation>
     </message>
     <message>
         <source>RightY</source>
-        <translation>RightY</translation>
+        <translation>Sağ Y Ekseni</translation>
     </message>
     <message>
         <source>LeftTrigger</source>
-        <translation>LeftTrigger</translation>
+        <translation>Sol Tetik</translation>
     </message>
     <message>
         <source>RightTrigger</source>
-        <translation>RightTrigger</translation>
+        <translation>Sağ Tetik</translation>
     </message>
     <message>
         <source>DPadUp</source>
-        <translation>DPadUp</translation>
+        <translation>Yön Tuşu Yukarı</translation>
     </message>
     <message>
         <source>DPadDown</source>
-        <translation>DPadDown</translation>
+        <translation>Yön Tuşu Aşağı</translation>
     </message>
     <message>
         <source>DPadLeft</source>
-        <translation>DPadLeft</translation>
+        <translation>Yön Tuşu Sol</translation>
     </message>
     <message>
         <source>DPadRight</source>
-        <translation>DPadRight</translation>
+        <translation>Yön Tuşu Sağ</translation>
     </message>
     <message>
         <source>Start</source>
@@ -27531,19 +27652,19 @@ Yasal nedenlerle, size ait gerçek bir PS1/PS2 biriminden BIOS edinmelisiniz (ö
     </message>
     <message>
         <source>LeftStick</source>
-        <translation>LeftStick</translation>
+        <translation>Sol Çubuk</translation>
     </message>
     <message>
         <source>RightStick</source>
-        <translation>RightStick</translation>
+        <translation>Sağ Çubuk</translation>
     </message>
     <message>
         <source>LeftShoulder</source>
-        <translation>LeftShoulder</translation>
+        <translation>Sol Omuz</translation>
     </message>
     <message>
         <source>RightShoulder</source>
-        <translation>RightShoulder</translation>
+        <translation>Sağ Omuz</translation>
     </message>
     <message>
         <source>A</source>
@@ -27579,11 +27700,11 @@ Yasal nedenlerle, size ait gerçek bir PS1/PS2 biriminden BIOS edinmelisiniz (ö
     </message>
     <message>
         <source>SmallMotor</source>
-        <translation>SmallMotor</translation>
+        <translation>Küçük Motor</translation>
     </message>
     <message>
         <source>LargeMotor</source>
-        <translation>LargeMotor</translation>
+        <translation>Büyük Motor</translation>
     </message>
 </context>
 </TS>

@@ -179,7 +179,7 @@ Vil du aktivere hardcore-tilstand?</translation>
     </message>
     <message>
         <source>Track Unpromoted Achievements</source>
-        <translation>Følg ikke-promoverede præstationer</translation>
+        <translation>Registrér uofficielle præstationer</translation>
     </message>
     <message>
         <source>Prefetch Badges</source>
@@ -279,11 +279,11 @@ Vil du aktivere hardcore-tilstand?</translation>
     </message>
     <message>
         <source>Test Unpromoted Achievements</source>
-        <translation>Test ikke-promoverede præstationer</translation>
+        <translation>Test uofficielle præstationer</translation>
     </message>
     <message>
         <source>When enabled, DuckStation will track unpromoted achievements. Unlocks will be saved locally and not sent to RetroAchievements.</source>
-        <translation>Når dette er aktiveret, følger DuckStation ikke-promoverede præstationer. Oplåsninger gemmes lokalt og sendes ikke til RetroAchievements.</translation>
+        <translation>Når indstillingen er aktiveret, registrerer DuckStation uofficielle præstationer. Oplåsninger gemmes lokalt og sendes ikke til RetroAchievements.</translation>
     </message>
     <message>
         <source>Checked</source>
@@ -638,7 +638,7 @@ Vi fortsætter med at forsøge at indsende denne anmodning.</translation>
     </message>
     <message>
         <source>Unpromoted</source>
-        <translation>Ikke-promoveret</translation>
+        <translation>Uofficiel</translation>
     </message>
     <message>
         <source>Recently Unlocked</source>
@@ -712,10 +712,6 @@ Ulæste meddelelser: {}</translation>
     <message>
         <source>Refresh all progress failed</source>
         <translation>Opdatering af alle fremskridt mislykkedes</translation>
-    </message>
-    <message>
-        <source>Achievements Unavailable</source>
-        <translation>Præstationer er ikke tilgængelige</translation>
     </message>
     <message>
         <source>Rewinding</source>
@@ -895,11 +891,11 @@ Denne session starter i offlinetilstand.</translation>
     </message>
     <message>
         <source>You have unlocked {0} of {1} unpromoted achievements, earning {2} of {3} possible points.</source>
-        <translation>Du har låst {0} af {1} ikke-promoverede præstationer op og optjent {2} af {3} mulige point.</translation>
+        <translation>Du har låst {0} af {1} uofficielle præstationer op og optjent {2} af {3} mulige point.</translation>
     </message>
     <message>
         <source>Reset Unpromoted Unlocks</source>
-        <translation>Nulstil oplåsninger af ikke-promoverede præstationer</translation>
+        <translation>Nulstil oplåsninger af uofficielle præstationer</translation>
     </message>
     <message>
         <source>View Details</source>
@@ -1078,7 +1074,7 @@ Denne session starter i offlinetilstand.</translation>
     </message>
     <message>
         <source>Readahead Sectors:</source>
-        <translation>Forudlæste sektorer:</translation>
+        <translation>Sektorer til læsning på forhånd:</translation>
     </message>
     <message>
         <source> sectors</source>
@@ -1170,7 +1166,7 @@ Denne session starter i offlinetilstand.</translation>
     </message>
     <message>
         <source>Readahead Sectors</source>
-        <translation>Forudlæste sektorer</translation>
+        <translation>Sektorer til læsning på forhånd</translation>
     </message>
     <message numerus="yes">
         <source>%n sectors</source>
@@ -1181,7 +1177,7 @@ Denne session starter i offlinetilstand.</translation>
     </message>
     <message>
         <source>Reduces hitches in emulation by reading/decompressing CD data asynchronously on a worker thread.</source>
-        <translation>Reducerer hakken i emuleringen ved at læse/dekomprimere CD-data asynkront på en arbejdertråd.</translation>
+        <translation>Mindsker hakken i emuleringen ved at læse og dekomprimere CD-data asynkront i en baggrundstråd.</translation>
     </message>
     <message>
         <source>Physical Disc Drive Speed</source>
@@ -1197,7 +1193,7 @@ Denne session starter i offlinetilstand.</translation>
     </message>
     <message>
         <source>Ignores the subchannel provided by the drive when using physical discs, instead always generating subchannel data. Won&apos;t work with libcrypt games, but can improve read reliability on some drives.</source>
-        <translation>Ignorerer drevets subkanal ved brug af fysiske diske og genererer i stedet altid subkanaldata. Fungerer ikke med libcrypt-spil, men kan forbedre læsepålideligheden på nogle drev.</translation>
+        <translation>Ignorerer drevets subkanal ved brug af fysiske diske og genererer i stedet altid subkanaldata. Fungerer ikke med LibCrypt-beskyttede spil, men kan forbedre læsepålideligheden på nogle drev.</translation>
     </message>
     <message>
         <source>Enable RAIntegration (Development Only)</source>
@@ -1633,11 +1629,6 @@ Denne session starter i offlinetilstand.</translation>
         <source>Emulation</source>
         <comment>settings_tab_emulation</comment>
         <translation>Emulering</translation>
-    </message>
-    <message>
-        <source>Video</source>
-        <comment>settings_tab_video</comment>
-        <translation>Video</translation>
     </message>
     <message>
         <source>Audio</source>
@@ -2641,11 +2632,6 @@ Aktuel tildeling: %s</translation>
         <translation>Avanceret rendering</translation>
     </message>
     <message>
-        <source>Video Settings</source>
-        <comment>settings_category_video_settings</comment>
-        <translation>Videoindstillinger</translation>
-    </message>
-    <message>
         <source>Notifications</source>
         <comment>settings_category_achievement_notifications</comment>
         <translation>Meddelelser</translation>
@@ -3503,6 +3489,11 @@ Aktuel tildeling: %s</translation>
         <translation>Spol tilbage</translation>
     </message>
     <message>
+        <source>Renderer, resolution, display and screenshots</source>
+        <comment>settings_tab_graphics_summary</comment>
+        <translation>Renderer, opløsning, visning og skærmbilleder</translation>
+    </message>
+    <message>
         <source>Frame Rate</source>
         <comment>settings_frame_rate</comment>
         <translation>Billedfrekvens</translation>
@@ -3511,6 +3502,11 @@ Aktuel tildeling: %s</translation>
         <source>WARNING: Your game is still saving to a memory card. Continuing now may result in data corruption. We recommend resuming your game and waiting 5 seconds, then trying again.</source>
         <comment>emulation_menu_safety_check_message</comment>
         <translation>ADVARSEL: Dit spil er stadig ved at gemme på et hukommelseskort. Hvis du fortsætter nu, kan data blive beskadiget. Vi anbefaler, at du genoptager spillet og venter 5 sekunder, før du prøver igen.</translation>
+    </message>
+    <message>
+        <source>Graphics</source>
+        <comment>settings_tab_graphics</comment>
+        <translation>Grafik</translation>
     </message>
     <message>
         <source>Remember Pause Menu Page</source>
@@ -3536,6 +3532,11 @@ Aktuel tildeling: %s</translation>
         <source>Pause Menu</source>
         <comment>settings_category_pause_menu</comment>
         <translation>Pausemenu</translation>
+    </message>
+    <message>
+        <source>Graphics Settings</source>
+        <comment>settings_category_graphics_settings</comment>
+        <translation>Grafikindstillinger</translation>
     </message>
     <message>
         <source>From Game List</source>
@@ -3585,12 +3586,12 @@ Aktuel tildeling: %s</translation>
     <message>
         <source>Track Unpromoted Achievements</source>
         <comment>settings_track_unpromoted_achievements</comment>
-        <translation>Følg ikke-promoverede præstationer</translation>
+        <translation>Registrér uofficielle præstationer</translation>
     </message>
     <message>
         <source>When enabled, DuckStation will track unpromoted achievements. Unlocks will be saved locally and not sent to RetroAchievements.</source>
         <comment>settings_summary_track_unpromoted_achievements</comment>
-        <translation>Når dette er aktiveret, følger DuckStation ikke-promoverede præstationer. Oplåsninger gemmes lokalt og sendes ikke til RetroAchievements.</translation>
+        <translation>Når indstillingen er aktiveret, registrerer DuckStation uofficielle præstationer. Oplåsninger gemmes lokalt og sendes ikke til RetroAchievements.</translation>
     </message>
     <message>
         <source>Logged in since %s</source>
@@ -3602,29 +3603,29 @@ Aktuel tildeling: %s</translation>
         <comment>achievement_unpromoted_summary_format_string</comment>
         <extracomment>Android plural quantities: one=&quot;You have unlocked %1$d of %2$d unpromoted achievement, earning %3$d of %4$d possible points.&quot;; other=&quot;You have unlocked %1$d of %2$d unpromoted achievements, earning %3$d of %4$d possible points.&quot;</extracomment>
         <translation>
-            <numerusform>Du har låst %1$d af %2$d ikke-promoverede præstationer op og optjent %3$d af %4$d mulige point.</numerusform>
-            <numerusform>Du har låst %1$d af %2$d ikke-promoverede præstationer op og optjent %3$d af %4$d mulige point.</numerusform>
+            <numerusform>Du har låst %1$d af %2$d uofficielle præstationer op og optjent %3$d af %4$d mulige point.</numerusform>
+            <numerusform>Du har låst %1$d af %2$d uofficielle præstationer op og optjent %3$d af %4$d mulige point.</numerusform>
         </translation>
     </message>
     <message>
         <source>Unpromoted</source>
         <comment>achievement_unpromoted</comment>
-        <translation>Ikke-promoveret</translation>
+        <translation>Uofficiel</translation>
     </message>
     <message>
         <source>Reset Unpromoted Achievement</source>
         <comment>achievement_reset_unpromoted_title</comment>
-        <translation>Nulstil oplåsning af ikke-promoveret præstation</translation>
+        <translation>Nulstil oplåsning af uofficiel præstation</translation>
     </message>
     <message>
         <source>The unlock state for &apos;%1$s&apos; will be removed. This cannot be undone.</source>
         <comment>achievement_reset_unpromoted_message</comment>
-        <translation>Oplåsningstilstanden for &apos;%1$s&apos; fjernes. Dette kan ikke fortrydes.</translation>
+        <translation>Registreringen af, at &apos;%1$s&apos; er låst op, fjernes. Det kan ikke fortrydes.</translation>
     </message>
     <message>
         <source>Unpromoted achievement unlock reset.</source>
         <comment>achievement_unpromoted_unlock_reset</comment>
-        <translation>Oplåsning af ikke-promoveret præstation nulstillet.</translation>
+        <translation>Oplåsning af uofficiel præstation nulstillet.</translation>
     </message>
     <message>
         <source>Skip</source>
@@ -3639,7 +3640,7 @@ Aktuel tildeling: %s</translation>
     <message>
         <source>Asks for each button and axis in turn, so you can bind them by pressing them on your controller.</source>
         <comment>controller_settings_summary_bind_all</comment>
-        <translation>Spørger efter hver knap og akse efter tur, så du kan tilknytte dem ved at trykke på dem på din controller.</translation>
+        <translation>Beder om hver knap og akse efter tur. Tryk på knappen, eller bevæg aksen på din controller for at tilknytte den.</translation>
     </message>
     <message>
         <source>%1$s (%2$d of %3$d)</source>
@@ -4538,6 +4539,11 @@ Aktuel tildeling: %s</translation>
         overskrevet. Er du sikker på, at du vil fortsætte?</translation>
     </message>
     <message>
+        <source>Copy post-processing settings</source>
+        <comment>game_settings_copy_post_processing</comment>
+        <translation>Kopiér indstillinger for efterbehandling</translation>
+    </message>
+    <message>
         <source>Clear Settings</source>
         <comment>game_settings_clear_settings</comment>
         <translation>Ryd indstillinger</translation>
@@ -4929,7 +4935,7 @@ Du kan ændre dette senere med indstillingen &quot;Start i Big Picture-tilstand&
     <message>
         <source>Stage actions</source>
         <comment>postfx_stage_actions</comment>
-        <translation>Handlinger for trin</translation>
+        <translation>Handlinger for dette shadertrin</translation>
     </message>
     <message>
         <source>Tap to change shader options.</source>
@@ -4994,7 +5000,7 @@ Du kan ændre dette senere med indstillingen &quot;Start i Big Picture-tilstand&
     <message>
         <source>Blends the game with the transparency of the overlay image.</source>
         <comment>postfx_border_overlay_summary_destination_alpha_blend</comment>
-        <translation>Blander spillet med overlejringsbilledets gennemsigtighed.</translation>
+        <translation>Justerer spilbilledets lysstyrke efter overlejringsbilledets gennemsigtighed.</translation>
     </message>
     <message>
         <source>Add Shader</source>
@@ -6466,7 +6472,7 @@ ${serial}: Serial of the game.</source>
         <translation>${title}: Spillets titel.
 ${savetitle}: Spillets titel til lagring, inklusive regionssuffikset.
 ${localizedtitle}: Spillets lokaliserede titel på originalsproget.
-${filetitle}: Navnedelen af spillets filnavn.
+${filetitle}: Spillets filnavn uden filtypenavn.
 ${serial}: Spillets serienummer.</translation>
     </message>
     <message>
@@ -7129,11 +7135,6 @@ ${serial}: Spillets serienummer.</translation>
         <translation>Hastighed, forsinkelse, tilbagespoling og gemte tilstande</translation>
     </message>
     <message>
-        <source>Renderer, resolution, display and screenshots</source>
-        <comment>settings_tab_video_summary</comment>
-        <translation>Renderer, opløsning, visning og skærmbilleder</translation>
-    </message>
-    <message>
         <source>Volume and sound output configuration</source>
         <comment>settings_tab_audio_summary</comment>
         <translation>Lydstyrke og konfiguration af lydudgang</translation>
@@ -7584,7 +7585,7 @@ Vil du importere et nu?</translation>
     <message>
         <source>The texture dumping system can either operate in page mode, or write-tracking mode. Replacements can be loaded from either dump method.</source>
         <comment>settings_summary_dump_texture_pages</comment>
-        <translation>Teksturer kan dumpes enten sidevis eller ved at spore skrivninger. Erstatninger kan indlæses fra begge dumpmetoder.</translation>
+        <translation>Teksturer kan dumpes enten sidevis eller ved at spore skrivninger. Erstatninger kan indlæses fra et dump, der er lavet med en af de to metoder.</translation>
     </message>
     <message>
         <source>Dump Full Texture Pages</source>
@@ -7773,12 +7774,12 @@ Vil du importere et nu?</translation>
     <message>
         <source>Enable Recompiler Idle Loop Fast Forward</source>
         <comment>settings_idle_fast_forward</comment>
-        <translation>Aktivér hurtig fremspoling af recompilerens inaktive løkke</translation>
+        <translation>Spring venteløkker over i recompileren</translation>
     </message>
     <message>
         <source>Skips over the busy loop that games use to wait for vertical blank.</source>
         <comment>settings_summary_idle_fast_forward</comment>
-        <translation>Springer busy-wait-løkken over, som spil bruger til at vente på vertikal blanking.</translation>
+        <translation>Springer den aktive venteløkke over, som spil bruger til at vente på den vertikale blankingperiode.</translation>
     </message>
     <message>
         <source>Enable Recompiler ICache</source>
@@ -7998,7 +7999,7 @@ Vil du importere et nu?</translation>
     <message>
         <source>Disables texture emulation in the GPU, forcing all primitives to only show vertex colours.</source>
         <comment>settings_summary_disable_textures</comment>
-        <translation>Deaktiverer teksturemulering i GPU'en, så alle primitiver kun viser hjørnefarver.</translation>
+        <translation>Deaktiverer teksturemulering i GPU&apos;en, så alle primitiver kun viser hjørnefarver.</translation>
     </message>
     <message>
         <source>Disable Vertex Lighting</source>
@@ -8008,7 +8009,7 @@ Vil du importere et nu?</translation>
     <message>
         <source>Disables vertex lighting in the GPU, forcing all primitives to only show raw texture colours.</source>
         <comment>settings_summary_disable_vertex_lighting</comment>
-        <translation>Deaktiverer hjørnebelysning i GPU'en, så alle primitiver kun viser rå teksturfarver.</translation>
+        <translation>Deaktiverer hjørnebelysning i GPU&apos;en, så alle primitiver kun viser rå teksturfarver.</translation>
     </message>
     <message>
         <source>Enable Recompiler Memory Exceptions</source>
@@ -8023,7 +8024,7 @@ Vil du importere et nu?</translation>
     <message>
         <source>Depth Test Transparent Polygons</source>
         <comment>settings_pgxp_transparent_depth_test</comment>
-        <translation>Dybdetest af gennemsigtige polygoner</translation>
+        <translation>Dybdetest af halvgennemsigtige polygoner</translation>
     </message>
     <message>
         <source>Enables depth testing for semi-transparent polygons. Usually these include shadows, and tend to clip through the ground when depth testing is enabled.</source>
@@ -8474,6 +8475,36 @@ Vil du importere et nu?</translation>
         <source>Midnight Amber</source>
         <comment>settings_theme_entries[11]</comment>
         <translation>Midnight Amber</translation>
+    </message>
+    <message>
+        <source>Memory Card</source>
+        <comment>settings_theme_entries[12]</comment>
+        <translation>Hukommelseskort</translation>
+    </message>
+    <message>
+        <source>Night Garden</source>
+        <comment>settings_theme_entries[13]</comment>
+        <translation>Nattehave</translation>
+    </message>
+    <message>
+        <source>Newsprint</source>
+        <comment>settings_theme_entries[14]</comment>
+        <translation>Avispapir</translation>
+    </message>
+    <message>
+        <source>High Contrast</source>
+        <comment>settings_theme_entries[15]</comment>
+        <translation>Høj kontrast</translation>
+    </message>
+    <message>
+        <source>Glacier</source>
+        <comment>settings_theme_entries[16]</comment>
+        <translation>Gletsjer</translation>
+    </message>
+    <message>
+        <source>Synthwave</source>
+        <comment>settings_theme_entries[17]</comment>
+        <translation>Synthwave</translation>
     </message>
     <message>
         <source>Touchscreen Press</source>
@@ -9996,7 +10027,7 @@ Forsøg på at bruge denne snydekode vil ikke virke som forventet. Vil du forts�
     </message>
     <message>
         <source>Changes the amount of RAM installed in the emulated console. Retail games do not use extra RAM. Forced maps all installed RAM regardless of game configuration, needed for 16MB with retail BIOSes.</source>
-        <translation>Ændrer mængden af RAM installeret i den emulerede konsol. Kommercielle spil bruger ikke ekstra RAM. Tvungen tilstand kortlægger al installeret RAM uanset spillets konfiguration; den er nødvendig for 16 MB med BIOS fra konsoller solgt i butikkerne.</translation>
+        <translation>Ændrer mængden af RAM i den emulerede konsol. Kommercielle spil bruger ikke ekstra RAM. Tvungen tilstand gør hele den installerede RAM tilgængelig uanset spillets konfiguration. Det er nødvendigt for at bruge 16 MB med en standard-BIOS.</translation>
     </message>
     <message>
         <source>Installed VRAM</source>
@@ -10075,28 +10106,8 @@ Forsøg på at bruge denne snydekode vil ikke virke som forventet. Vil du forts�
         <translation>Skifter automatisk til næste disk i spillet, når spillet stopper CD-ROM-motoren. Der skiftes ikke, hvis spillets sidste disk allerede er valgt. &lt;strong&gt;Virker ikke med alle spil.&lt;/strong&gt;</translation>
     </message>
     <message>
-        <source>Enabling CPU overclocking will break games, cause bugs, reduce performance and can significantly increase system requirements.
-
-By enabling this option you are agreeing to not create any bug reports unless you have confirmed the bug also occurs with overclocking disabled.
-
-This warning will only be shown once.</source>
-        <translation>Aktivering af CPU-overclocking vil få spil til at fejle, forårsage fejl, reducere ydelsen og kan øge systemkravene betydeligt.
-
-Ved at aktivere denne indstilling accepterer du ikke at oprette fejlrapporter, medmindre du har bekræftet, at fejlen også opstår med overclocking deaktiveret.
-
-Denne advarsel vises kun én gang.</translation>
-    </message>
-    <message>
         <source>CPU Overclocking Warning</source>
         <translation>Advarsel om CPU-overclocking</translation>
-    </message>
-    <message>
-        <source>Yes, I will confirm bugs without overclocking before reporting.</source>
-        <translation>Ja, jeg vil bekræfte fejl uden overclocking, før jeg rapporterer dem.</translation>
-    </message>
-    <message>
-        <source>No, take me back to safety.</source>
-        <translation>Nej, tag mig tilbage i sikkerhed.</translation>
     </message>
     <message>
         <source>%1% (%2MHz)</source>
@@ -10350,7 +10361,7 @@ Vælg en controllertype ovenfor for at tilslutte en.</translation>
     </message>
     <message>
         <source>Mode LED</source>
-        <translation>Tilstands-LED</translation>
+        <translation>Tilstandslampe</translation>
     </message>
     <message>
         <source>Face Buttons</source>
@@ -10441,7 +10452,7 @@ Vælg en controllertype ovenfor for at tilslutte en.</translation>
     </message>
     <message>
         <source>Released</source>
-        <translation>Løsnet</translation>
+        <translation>Sluppet</translation>
     </message>
     <message>
         <source>6</source>
@@ -10864,7 +10875,7 @@ Vælg en controllertype ovenfor for at tilslutte en.</translation>
     </message>
     <message>
         <source>Mode LED</source>
-        <translation>Tilstands-LED</translation>
+        <translation>Tilstandslampe</translation>
     </message>
     <message>
         <source>Face Buttons</source>
@@ -11186,7 +11197,7 @@ Den &quot;alternative&quot; farve bruges, når analog tilstand er aktiv.</transl
     </message>
     <message>
         <source>Replaces the sequence with one which holds a button, or toggles it on and off every N frames (turbo).</source>
-        <translation>Erstatter sekvensen med en sekvens, der holder en knap nede eller skifter dens tilstand for hver N billeder (turbo).</translation>
+        <translation>Erstatter sekvensen med ét knaptryk, der enten holdes nede eller skifter mellem trykket og sluppet med N billeders mellemrum (turbo).</translation>
     </message>
     <message>
         <source>Quick Setup</source>
@@ -11257,7 +11268,7 @@ Den &quot;alternative&quot; farve bruges, når analog tilstand er aktiv.</transl
     </message>
     <message>
         <source>Frames to toggle %1 on and off for, or 0 to hold it:</source>
-        <translation>Billeder mellem tilstandsskift for %1 (0 for at holde nede):</translation>
+        <translation>Antal billeder mellem tilstandsskift for %1 (0 for at holde knappen nede):</translation>
     </message>
     <message>
         <source>Stop</source>
@@ -11552,22 +11563,6 @@ Denne fil fylder cirka 206 KB. Vil du downloade den nu?</translation>
     <message>
         <source>Failed to save state: %1</source>
         <translation>Kunne ikke gemme tilstand: %1</translation>
-    </message>
-    <message>
-        <source>%1x%2</source>
-        <translation>%1x%2</translation>
-    </message>
-    <message>
-        <source>No Image</source>
-        <translation>Intet billede</translation>
-    </message>
-    <message>
-        <source>Game: %1 FPS</source>
-        <translation>Spil: %1 FPS</translation>
-    </message>
-    <message>
-        <source>Video: %1 FPS (%2%)</source>
-        <translation>Video: %1 FPS (%2%)</translation>
     </message>
 </context>
 <context>
@@ -12158,7 +12153,7 @@ Denne fil kan fylde flere gigabyte, så vær opmærksom på slid på SSD&apos;en
     </message>
     <message>
         <source>Copy &amp;Frame Address</source>
-        <translation>Kopiér &amp;rammeadresse</translation>
+        <translation>Kopiér stak&amp;rammens adresse</translation>
     </message>
     <message>
         <source>&amp;Copy</source>
@@ -12348,7 +12343,7 @@ Denne fil kan fylde flere gigabyte, så vær opmærksom på slid på SSD&apos;en
     </message>
     <message>
         <source>GPU Max Runahead Cycles</source>
-        <translation>Maksimalt antal GPU-forspringscyklusser</translation>
+        <translation>Maks. antal cyklusser, GPU’en må være foran</translation>
     </message>
     <message>
         <source>Enable Recompiler Memory Exceptions</source>
@@ -12364,7 +12359,7 @@ Denne fil kan fylde flere gigabyte, så vær opmærksom på slid på SSD&apos;en
     </message>
     <message>
         <source>Enable Recompiler Idle Loop Fast Forward</source>
-        <translation>Aktivér hurtig fremspoling af recompilerens inaktive løkke</translation>
+        <translation>Spring venteløkker over i recompileren</translation>
     </message>
     <message>
         <source>CD-ROM Mechacon Version</source>
@@ -12615,6 +12610,10 @@ Klik på Nulstil for at gendanne serienummeret til værdien, der blev aflæst fr
         <translation>Lagringsfrekvens ved tilbagespoling:</translation>
     </message>
     <message>
+        <source> Frames</source>
+        <translation> billeder</translation>
+    </message>
+    <message>
         <source>Rewind Buffer Size:</source>
         <translation>Bufferstørrelse for tilbagespoling:</translation>
     </message>
@@ -12625,6 +12624,10 @@ Klik på Nulstil for at gendanne serienummeret til værdien, der blev aflæst fr
     <message>
         <source>Enable Rewinding</source>
         <translation>Aktivér tilbagespoling</translation>
+    </message>
+    <message>
+        <source>Use Software Renderer (Low VRAM Mode)</source>
+        <translation>Brug softwarerendering (lavt VRAM-forbrug)</translation>
     </message>
     <message>
         <source>Runahead</source>
@@ -12771,12 +12774,38 @@ Klik på Nulstil for at gendanne serienummeret til værdien, der blev aflæst fr
         <translation>Tilbagespoling</translation>
     </message>
     <message>
+        <source>&lt;b&gt;Enable Rewinding:&lt;/b&gt; Saves state periodically so you can rewind any mistakes while playing.&lt;br&gt; &lt;b&gt;Rewind Save Frequency:&lt;/b&gt; How often a rewind state will be created. Higher frequencies have greater system requirements.&lt;br&gt; &lt;b&gt;Rewind Buffer Size:&lt;/b&gt; How many saves will be kept for rewinding. Higher values have greater memory requirements.</source>
+        <translation>&lt;b&gt;Aktivér tilbagespoling:&lt;/b&gt; Gemmer tilstanden med jævne mellemrum, så du kan spole tilbage og rette fejl under spillet.&lt;br&gt; &lt;b&gt;Lagringsfrekvens ved tilbagespoling:&lt;/b&gt; Angiver, hvor ofte der gemmes en tilstand til tilbagespoling. Hyppigere lagring stiller større krav til systemet.&lt;br&gt; &lt;b&gt;Bufferstørrelse for tilbagespoling:&lt;/b&gt; Angiver, hvor mange tilstande der gemmes til tilbagespoling. Højere værdier kræver mere hukommelse.</translation>
+    </message>
+    <message>
+        <source>Uses the software renderer when creating rewind states to prevent additional VRAM usage. Especially useful when upscaling, as this will significantly reduce the system requirements for rewinding.</source>
+        <translation>Bruger softwarerendering til at oprette tilstande til tilbagespoling, så der ikke bruges ekstra VRAM. Det er især nyttigt ved opskalering, da det mindsker systemkravene til tilbagespoling betydeligt.</translation>
+    </message>
+    <message>
         <source>Simulates the system ahead of time and rolls back/replays to reduce input lag. Very high system requirements.</source>
         <translation>Simulerer systemet forud og ruller tilbage/genafspiller for at reducere inputforsinkelse. Meget høje systemkrav.</translation>
     </message>
     <message>
         <source>Activates runahead when analog input changes, which significantly increases system requirements.</source>
         <translation>Aktiverer runahead, når analogt input ændres, hvilket øger systemkravene betydeligt.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Rewind for %n frame(s), lasting %1 second(s) will require %2 of RAM and %3 of VRAM.</source>
+        <translation>
+            <numerusform>Tilbagespoling af %n billede (%1 sek.) kræver %2 RAM og %3 VRAM.</numerusform>
+            <numerusform>Tilbagespoling af %n billeder (%1 sek.) kræver %2 RAM og %3 VRAM.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Rewind for %n frame(s), lasting %1 second(s) will require %2 of RAM.</source>
+        <translation>
+            <numerusform>Tilbagespoling af %n billede (%1 sek.) kræver %2 RAM.</numerusform>
+            <numerusform>Tilbagespoling af %n billeder (%1 sek.) kræver %2 RAM.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Rewind is disabled because runahead is enabled. Runahead will significantly increase system requirements.</source>
+        <translation>Tilbagespoling er deaktiveret, fordi Runahead er slået til. Runahead øger systemkravene betydeligt.</translation>
     </message>
     <message>
         <source>Rewind is not enabled. Please note that enabling rewind may significantly increase system requirements.</source>
@@ -12791,27 +12820,16 @@ Klik på Nulstil for at gendanne serienummeret til værdien, der blev aflæst fr
         <translation>Gemmer tilstanden med jævne mellemrum, så du kan spole tilbage og rette fejl under spillet.</translation>
     </message>
     <message>
-        <source>Rewind Save Frequency</source>
-        <translation>Lagringsfrekvens for tilbagespoling</translation>
-    </message>
-    <message>
         <source>How often a rewind state will be created. Higher frequencies have greater system requirements.</source>
         <translation>Hvor ofte der oprettes en tilstand til tilbagespoling. Højere frekvenser stiller større krav til systemet.</translation>
-    </message>
-    <message>
-        <source>Rewind Buffer Size</source>
-        <translation>Bufferstørrelse for tilbagespoling</translation>
     </message>
     <message>
         <source>How much memory will be reserved for rewind states. Determines how far back you can rewind.</source>
         <translation>Hvor meget hukommelse der reserveres til tilstande til tilbagespoling. Bestemmer, hvor langt du kan spole tilbage.</translation>
     </message>
-    <message numerus="yes">
+    <message>
         <source>A %1MB rewind buffer holds %n state(s), allowing you to rewind up to %2 second(s).</source>
-        <translation>
-            <numerusform>En tilbagespolingsbuffer på %1MB rummer %n tilstand og giver mulighed for at spole op til %2 sekund(er) tilbage.</numerusform>
-            <numerusform>En tilbagespolingsbuffer på %1MB rummer %n tilstande og giver mulighed for at spole op til %2 sekund(er) tilbage.</numerusform>
-        </translation>
+        <translation>Med en tilbagespolingsbuffer på %1 MB kan der gemmes tilstande (antal: %n) og spoles op til %2 sek. tilbage.</translation>
     </message>
     <message>
         <source>The rewind buffer is too small to hold a single state.</source>
@@ -12830,7 +12848,7 @@ Klik på Nulstil for at gendanne serienummeret til værdien, der blev aflæst fr
     </message>
     <message>
         <source>Used for storing compiled shaders, game list data, and downloaded achievement images.</source>
-        <translation>Bruges til at gemme kompilerede shaders, spildata og downloadede præstationsbilleder.</translation>
+        <translation>Bruges til at gemme kompilerede shadere, spillistedata og hentede præstationsbilleder.</translation>
     </message>
     <message>
         <source>Cheats Directory</source>
@@ -12842,11 +12860,11 @@ Klik på Nulstil for at gendanne serienummeret til værdien, der blev aflæst fr
     </message>
     <message>
         <source>Covers Directory</source>
-        <translation>Covermappe</translation>
+        <translation>Mappe til spilomslag</translation>
     </message>
     <message>
         <source>Used for storing covers in the game grid/Big Picture UIs.</source>
-        <translation>Bruges til at gemme covers i spilgitteret og Big Picture-grænseflader.</translation>
+        <translation>Bruges til at gemme spilomslag til gittervisningen og Big Picture-grænsefladen.</translation>
     </message>
     <message>
         <source>Game Icons Directory</source>
@@ -13176,10 +13194,6 @@ Do you want to delete the save state and boot the game anyway?</source>
 Vil du slette den gemte tilstand og starte spillet alligevel?</translation>
     </message>
     <message>
-        <source>A {0} MB rewind buffer holds {1} states, allowing you to rewind up to {2:.2f} seconds.</source>
-        <translation>En tilbagespolingsbuffer på {0} MB: antal tilstande — {1}, mulighed for at spole op til {2:.2f} sekunder tilbage.</translation>
-    </message>
-    <message>
         <source>AMOLED</source>
         <translation>AMOLED</translation>
     </message>
@@ -13202,10 +13216,6 @@ Vil du slette den gemte tilstand og starte spillet alligevel?</translation>
     <message>
         <source>Achievements Settings</source>
         <translation>Præstationsindstillinger</translation>
-    </message>
-    <message>
-        <source>Achievements: </source>
-        <translation>Præstationer: </translation>
     </message>
     <message>
         <source>Activates runahead when analog input changes, which significantly increases system requirements.</source>
@@ -13429,7 +13439,7 @@ Denne handling kan ikke fortrydes.</translation>
     </message>
     <message>
         <source>BIOS Images</source>
-        <translation>BIOS-afbildninger</translation>
+        <translation>BIOS-aftryk</translation>
     </message>
     <message>
         <source>BIOS Install Error</source>
@@ -13648,10 +13658,6 @@ Denne handling kan ikke fortrydes.</translation>
         <translation>Kompatibilitet</translation>
     </message>
     <message>
-        <source>Compatibility: </source>
-        <translation>Kompatibilitet: </translation>
-    </message>
-    <message>
         <source>Completely exits the application, returning you to your desktop.</source>
         <translation>Afslutter programmet helt og vender tilbage til skrivebordet.</translation>
     </message>
@@ -13734,6 +13740,14 @@ Denne handling kan ikke fortrydes.</translation>
     <message>
         <source>Copy Global Settings</source>
         <translation>Kopiér globale indstillinger</translation>
+    </message>
+    <message>
+        <source>Copy Media Capture Settings</source>
+        <translation>Kopiér indstillinger for medieoptagelse</translation>
+    </message>
+    <message>
+        <source>Copy Post-Processing Settings</source>
+        <translation>Kopiér indstillinger for efterbehandling</translation>
     </message>
     <message>
         <source>Copy Serial</source>
@@ -14221,7 +14235,7 @@ Denne handling kan ikke fortrydes.</translation>
     </message>
     <message>
         <source>Enable Recompiler Idle Loop Fast Forward</source>
-        <translation>Aktivér hurtig fremspoling af recompilerens inaktive løkke</translation>
+        <translation>Spring venteløkker over i recompileren</translation>
     </message>
     <message>
         <source>Enable Recompiler Memory Exceptions</source>
@@ -14296,24 +14310,84 @@ Denne handling kan ikke fortrydes.</translation>
         <translation>Spoler frem, når spillet holder op med at opdatere skærmen under læsning fra disken. Gælder ikke animerede indlæsningsskærme.</translation>
     </message>
     <message>
+        <source>Genre</source>
+        <translation>Genre</translation>
+    </message>
+    <message>
+        <source>Glacier</source>
+        <translation>Gletsjer</translation>
+    </message>
+    <message>
         <source>Grid</source>
         <translation>Gitter</translation>
+    </message>
+    <message>
+        <source>High Contrast</source>
+        <translation>Høj kontrast</translation>
+    </message>
+    <message>
+        <source>How many saves will be kept for rewinding. Higher values have greater memory requirements.</source>
+        <translation>Angiver, hvor mange tilstande der gemmes til tilbagespoling. Højere værdier kræver mere hukommelse.</translation>
+    </message>
+    <message>
+        <source>Includes the post-processing shaders and border overlay.</source>
+        <translation>Omfatter shadere til efterbehandling og rammeoverlejring.</translation>
+    </message>
+    <message>
+        <source>Includes the video and audio capture options.</source>
+        <translation>Omfatter indstillingerne for video- og lydoptagelse.</translation>
     </message>
     <message>
         <source>Installed VRAM</source>
         <translation>Installeret VRAM</translation>
     </message>
     <message>
+        <source>Last Played</source>
+        <translation>Sidst spillet</translation>
+    </message>
+    <message>
+        <source>Memory Card</source>
+        <translation>Hukommelseskort</translation>
+    </message>
+    <message>
         <source>Midnight Amber</source>
         <translation>Midnight Amber</translation>
     </message>
     <message>
+        <source>Newsprint</source>
+        <translation>Avispapir</translation>
+    </message>
+    <message>
+        <source>Night Garden</source>
+        <translation>Nattehave</translation>
+    </message>
+    <message>
+        <source>Release Date</source>
+        <translation>Udgivelsesdato</translation>
+    </message>
+    <message>
         <source>Reset Unpromoted Achievement</source>
-        <translation>Nulstil oplåsning af ikke-promoveret præstation</translation>
+        <translation>Nulstil oplåsning af uofficiel præstation</translation>
     </message>
     <message>
         <source>Reset Unpromoted Achievement Unlocks</source>
-        <translation>Nulstil oplåsninger af ikke-promoverede præstationer</translation>
+        <translation>Nulstil oplåsninger af uofficielle præstationer</translation>
+    </message>
+    <message>
+        <source>Rewind Save Slots</source>
+        <translation>Lagringspladser til tilbagespoling</translation>
+    </message>
+    <message>
+        <source>Rewind for {0} frames, lasting {1:.2f} seconds will require {2} of RAM and {3} of VRAM.</source>
+        <translation>Tilbagespoling (antal billeder: {0}, varighed: {1:.2f} sek.) kræver {2} RAM og {3} VRAM.</translation>
+    </message>
+    <message>
+        <source>Rewind for {0} frames, lasting {1:.2f} seconds will require {2} of RAM.</source>
+        <translation>Tilbagespoling (antal billeder: {0}, varighed: {1:.2f} sek.) kræver {2} RAM.</translation>
+    </message>
+    <message>
+        <source>Rewind is disabled because runahead is enabled. Runahead will significantly increase system requirements.</source>
+        <translation>Tilbagespoling er deaktiveret, fordi Runahead er slået til. Runahead øger systemkravene betydeligt.</translation>
     </message>
     <message>
         <source>Scale Idle Timeout</source>
@@ -14324,24 +14398,52 @@ Denne handling kan ikke fortrydes.</translation>
         <translation>Sekvens</translation>
     </message>
     <message>
+        <source>Size</source>
+        <translation>Størrelse</translation>
+    </message>
+    <message>
         <source>Skips over the busy loop that games use to wait for vertical blank.</source>
-        <translation>Springer busy-wait-løkken over, som spil bruger til at vente på vertikal blanking.</translation>
+        <translation>Springer den aktive venteløkke over, som spil bruger til at vente på den vertikale blankingperiode.</translation>
     </message>
     <message>
         <source>Stops games from timing out while waiting for vertical blank when overclocking.</source>
         <translation>Forhindrer spil i at få timeout, mens de venter på vertikal blanking under overclocking.</translation>
     </message>
     <message>
+        <source>Synthwave</source>
+        <translation>Synthwave</translation>
+    </message>
+    <message>
+        <source>The configuration for this game will be replaced by the current global settings.
+
+Any current setting values will be overwritten.</source>
+        <translation>Spillets konfiguration bliver erstattet af de aktuelle globale indstillinger.
+
+Alle de nuværende indstillingsværdier bliver overskrevet.</translation>
+    </message>
+    <message>
+        <source>Time Played</source>
+        <translation>Spilletid</translation>
+    </message>
+    <message>
         <source>Track Unpromoted Achievements</source>
-        <translation>Følg ikke-promoverede præstationer</translation>
+        <translation>Registrér uofficielle præstationer</translation>
     </message>
     <message>
         <source>Unpromoted achievement unlock reset.</source>
-        <translation>Oplåsning af ikke-promoveret præstation nulstillet.</translation>
+        <translation>Oplåsning af uofficiel præstation nulstillet.</translation>
     </message>
     <message>
         <source>Unpromoted achievement unlocks reset.</source>
-        <translation>Oplåsninger af ikke-promoverede præstationer nulstillet.</translation>
+        <translation>Oplåsninger af uofficielle præstationer nulstillet.</translation>
+    </message>
+    <message>
+        <source>Use Software Renderer (Low VRAM Mode)</source>
+        <translation>Brug softwarerendering (lavt VRAM-forbrug)</translation>
+    </message>
+    <message>
+        <source>Uses the software renderer when creating rewind states to prevent additional VRAM usage. Especially useful when upscaling.</source>
+        <translation>Bruger softwarerendering til at oprette tilstande til tilbagespoling, så der ikke bruges ekstra VRAM. Det er især nyttigt ved opskalering.</translation>
     </message>
     <message>
         <source>Web Cache Size: {0} ({1} in {2} objects)</source>
@@ -14349,15 +14451,19 @@ Denne handling kan ikke fortrydes.</translation>
     </message>
     <message>
         <source>When enabled, DuckStation will track unpromoted achievements. Unlocks will be saved locally and not sent to RetroAchievements.</source>
-        <translation>Når dette er aktiveret, følger DuckStation ikke-promoverede præstationer. Oplåsninger gemmes lokalt og sendes ikke til RetroAchievements.</translation>
+        <translation>Når indstillingen er aktiveret, registrerer DuckStation uofficielle præstationer. Oplåsninger gemmes lokalt og sendes ikke til RetroAchievements.</translation>
     </message>
     <message>
         <source>Adds additional precision to PGXP data post-projection. May improve visuals in some games. Automatic uses the game database setting.</source>
         <translation>Giver PGXP-data større præcision efter projektion. Kan forbedre grafikken i nogle spil. Automatisk bruger indstillingen fra spildatabasen.</translation>
     </message>
     <message>
+        <source>%d Frames</source>
+        <translation>Antal billeder: %d</translation>
+    </message>
+    <message>
         <source>All unpromoted achievement progress for the current game will be removed. This cannot be undone.</source>
-        <translation>Al fremgang for ikke-promoverede præstationer i det aktuelle spil fjernes. Dette kan ikke fortrydes.</translation>
+        <translation>Al fremgang for uofficielle præstationer i det aktuelle spil fjernes. Det kan ikke fortrydes.</translation>
     </message>
     <message>
         <source>Asks for each button and axis of this controller in turn.</source>
@@ -14702,10 +14808,6 @@ Fejlen var:</translation>
         <translation>Type af gamepad-knapper</translation>
     </message>
     <message>
-        <source>Genre: </source>
-        <translation>Genre: </translation>
-    </message>
-    <message>
         <source>Geometry Tolerance</source>
         <translation>Geometritolerance</translation>
     </message>
@@ -14864,14 +14966,6 @@ Fejlen var:</translation>
     <message>
         <source>Language</source>
         <translation>Sprog</translation>
-    </message>
-    <message>
-        <source>Language: </source>
-        <translation>Sprog: </translation>
-    </message>
-    <message>
-        <source>Last Played: </source>
-        <translation>Sidst spillet: </translation>
     </message>
     <message>
         <source>Latency Control</source>
@@ -15198,10 +15292,6 @@ Kontrollér dit brugernavn og din adgangskode, og prøv igen.</translation>
         <translation>Nej</translation>
     </message>
     <message>
-        <source>No Game Selected</source>
-        <translation>Intet spil valgt</translation>
-    </message>
-    <message>
         <source>No LED</source>
         <translation>Ingen LED</translation>
     </message>
@@ -15519,7 +15609,7 @@ Kontrollér dit brugernavn og din adgangskode, og prøv igen.</translation>
     </message>
     <message>
         <source>{0} inputs, {1} frames</source>
-        <translation>{0} input, {1} billeder</translation>
+        <translation>Input: {0}, billeder: {1}</translation>
     </message>
     <message>
         <source>Preserve Projection Precision</source>
@@ -15528,14 +15618,6 @@ Kontrollér dit brugernavn og din adgangskode, og prøv igen.</translation>
     <message>
         <source>Copy</source>
         <translation>Kopiér</translation>
-    </message>
-    <message>
-        <source>Copy media capture settings</source>
-        <translation>Kopiér indstillinger for medieoptagelse</translation>
-    </message>
-    <message>
-        <source>Copy post-processing settings</source>
-        <translation>Kopiér indstillinger for efterbehandling</translation>
     </message>
     <message>
         <source>Mute On Focus Loss</source>
@@ -15656,14 +15738,6 @@ Kontrollér dit brugernavn og din adgangskode, og prøv igen.</translation>
     <message>
         <source>Region</source>
         <translation>Region</translation>
-    </message>
-    <message>
-        <source>Region: </source>
-        <translation>Region: </translation>
-    </message>
-    <message>
-        <source>Release Date: </source>
-        <translation>Udgivelsesdato: </translation>
     </message>
     <message>
         <source>Reload Shaders</source>
@@ -16338,10 +16412,6 @@ Kontrollér dit brugernavn og din adgangskode, og prøv igen.</translation>
         <translation>Simulerer systemet forud og ruller tilbage/genafspiller for at reducere inputforsinkelse. Meget høje systemkrav.</translation>
     </message>
     <message>
-        <source>Size: </source>
-        <translation>Størrelse: </translation>
-    </message>
-    <message>
         <source>Skip</source>
         <translation>Spring over</translation>
     </message>
@@ -16559,7 +16629,7 @@ Kontrollér dit brugernavn og din adgangskode, og prøv igen.</translation>
     </message>
     <message>
         <source>The inputs this macro plays, recorded or set up from a single button.</source>
-        <translation>De input, som makroen afspiller. De optages eller sættes op med en enkelt knap.</translation>
+        <translation>De input, som makroen afspiller. De kan optages eller sættes op ud fra én knap.</translation>
     </message>
     <message>
         <source>The selected memory card image will be used in shared mode for this slot.</source>
@@ -16580,10 +16650,6 @@ Kontrollér dit brugernavn og din adgangskode, og prøv igen.</translation>
     <message>
         <source>Threaded Rendering</source>
         <translation>Rendering i separat tråd</translation>
-    </message>
-    <message>
-        <source>Time Played: </source>
-        <translation>Spilletid: </translation>
     </message>
     <message>
         <source>Title</source>
@@ -16664,10 +16730,6 @@ Kontrollér dit brugernavn og din adgangskode, og prøv igen.</translation>
     <message>
         <source>Unknown</source>
         <translation>Ukendt</translation>
-    </message>
-    <message>
-        <source>Unknown File Size</source>
-        <translation>Ukendt filstørrelse</translation>
     </message>
     <message>
         <source>Unlimited</source>
@@ -16959,7 +17021,7 @@ Vil du {1} alligevel?</translation>
     </message>
     <message>
         <source>{} frames</source>
-        <translation>{} billeder</translation>
+        <translation>Antal billeder: {}</translation>
     </message>
     <message>
         <source>{} is not a valid disc image.</source>
@@ -17957,6 +18019,10 @@ Er du sikker på, at du vil fortsætte?</translation>
         <source>Serial Mismatch: Disc {} vs Hash {}</source>
         <translation>Serienumre stemmer ikke overens: disk {} mod hash {}</translation>
     </message>
+    <message>
+        <source>Track Count Mismatch: Disc {} vs Database {}</source>
+        <translation>Forskelligt antal spor: Disk {}, database {}</translation>
+    </message>
 </context>
 <context>
     <name>GameList</name>
@@ -18178,7 +18244,7 @@ Er du sikker på, at du vil fortsætte?</translation>
     </message>
     <message>
         <source>Directories which will be scanned for games. Enable Scan Recursively to also search subdirectories, which takes longer but finds games stored in nested folders. Folders can also be dragged here from your file manager.</source>
-        <translation>Mapper, der gennemsøges efter spil. Aktivér rekursiv scanning for også at søge i undermapper; det tager længere tid, men finder spil i indlejrede mapper. Du kan også trække mapper hertil fra filhåndteringen.</translation>
+        <translation>Mapper, der gennemsøges efter spil. Slå »Scan rekursivt« til for også at søge i undermapper. Det tager længere tid, men finder spil i indlejrede mapper. Du kan også trække mapper hertil fra filhåndteringen.</translation>
     </message>
     <message>
         <source>Excluded Paths</source>
@@ -18186,7 +18252,7 @@ Er du sikker på, at du vil fortsætte?</translation>
     </message>
     <message>
         <source>Files and directories which will be skipped when scanning for games, for example images you do not want to appear in the game list. Files and folders can also be dragged here from your file manager.</source>
-        <translation>Filer og mapper, der springes over under søgning efter spil, f.eks. billeder, du ikke vil have vist i spillisten. Du kan også trække filer og mapper hertil fra filhåndteringen.</translation>
+        <translation>Filer og mapper, der springes over under søgning efter spil, f.eks. diskbilleder, du ikke vil have vist i spillisten. Du kan også trække filer og mapper hertil fra filhåndteringen.</translation>
     </message>
     <message>
         <source>Scans the search directories for files which are not already in the game list. Previously-scanned games are loaded from the cache, so this is usually quick.</source>
@@ -19295,11 +19361,11 @@ Rekursiv scanning tager længere tid, men finder filer i undermapper.</translati
     </message>
     <message>
         <source>Adds additional precision to PGXP data post-projection. May improve visuals in some games. Automatic uses the game database setting, and is otherwise disabled.</source>
-        <translation>Giver PGXP-data større præcision efter projektion. Kan forbedre grafikken i nogle spil. Automatisk bruger indstillingen fra spildatabasen og er ellers deaktiveret.</translation>
+        <translation>Giver PGXP-data større præcision efter projektion. Kan forbedre grafikken i nogle spil. Tilstanden Automatisk bruger indstillingen fra spildatabasen. Uden en databaseindstilling er funktionen slået fra.</translation>
     </message>
     <message>
         <source>Removes the scale of each object&apos;s transform from depth values. Fixes missing geometry with the depth buffer in games which shrink the transforms of distant objects, but breaks games which scale models through the transform. Also applying it to texture correction fixes warped textures where differently scaled objects meet. Automatic uses the game database setting, and is otherwise disabled.</source>
-        <translation>Fjerner skaleringen i hvert objekts transformation fra dybdeværdierne. Retter manglende geometri ved brug af dybdebufferen i spil, der formindsker transformationerne for fjerne objekter, men får spil, der skalerer modeller via transformationen, til at fungere forkert. Hvis dette også anvendes på teksturkorrektion, rettes forvrængede teksturer, hvor objekter med forskellig skalering mødes. Automatisk bruger indstillingen fra spildatabasen og er ellers deaktiveret.</translation>
+        <translation>Fjerner skaleringen i hvert objekts transformation fra dybdeværdierne. Retter manglende geometri ved brug af dybdebufferen i spil, der formindsker transformationerne for fjerne objekter, men får spil, der skalerer modeller via transformationen, til at fungere forkert. Hvis dette også anvendes på teksturkorrektion, rettes forvrængede teksturer, hvor objekter med forskellig skalering mødes. Tilstanden Automatisk bruger indstillingen fra spildatabasen. Uden en databaseindstilling er funktionen slået fra.</translation>
     </message>
     <message>
         <source>CPU Mode</source>
@@ -20996,7 +21062,7 @@ Skift-klik for at angive flere tilknytninger.</translation>
     </message>
     <message>
         <source>Off-Screen Release Frames</source>
-        <translation>Antal billeder efter aftrækkerslip ved skud uden for skærmen</translation>
+        <translation>Antal billeder efter aftrækkeren slippes ved skud uden for skærmen</translation>
     </message>
     <message>
         <source>Number of frames that the Justifier is pointed out-of-bounds after the trigger is released, for an off-screen shot.</source>
@@ -22059,6 +22125,30 @@ Skift-klik for at angive flere tilknytninger.</translation>
         <translation>Midnight Amber</translation>
     </message>
     <message>
+        <source>Memory Card</source>
+        <translation>Hukommelseskort</translation>
+    </message>
+    <message>
+        <source>Night Garden</source>
+        <translation>Nattehave</translation>
+    </message>
+    <message>
+        <source>Newsprint</source>
+        <translation>Avispapir</translation>
+    </message>
+    <message>
+        <source>High Contrast</source>
+        <translation>Høj kontrast</translation>
+    </message>
+    <message>
+        <source>Glacier</source>
+        <translation>Gletsjer</translation>
+    </message>
+    <message>
+        <source>Synthwave</source>
+        <translation>Synthwave</translation>
+    </message>
+    <message>
         <source>QDarkStyle</source>
         <translation>QDarkStyle</translation>
     </message>
@@ -22359,6 +22449,26 @@ This action cannot be undone.</source>
 Denne handling kan ikke fortrydes.</translation>
     </message>
     <message>
+        <source>%1 FPS</source>
+        <translation>%1 FPS</translation>
+    </message>
+    <message>
+        <source>Game frames per second</source>
+        <translation>Spilbilleder pr. sekund</translation>
+    </message>
+    <message>
+        <source>%1 VPS</source>
+        <translation>%1 VPS</translation>
+    </message>
+    <message>
+        <source>Video frames per second</source>
+        <translation>Videobilleder pr. sekund</translation>
+    </message>
+    <message>
+        <source>%1%</source>
+        <translation>%1&#xa0;%</translation>
+    </message>
+    <message>
         <source>&amp;Ascending</source>
         <translation>&amp;Stigende</translation>
     </message>
@@ -22389,6 +22499,14 @@ Denne handling kan ikke fortrydes.</translation>
     <message>
         <source>Position</source>
         <translation>Placering</translation>
+    </message>
+    <message>
+        <source>%1x%2</source>
+        <translation>%1×%2</translation>
+    </message>
+    <message>
+        <source>No Image</source>
+        <translation>Intet billede</translation>
     </message>
     <message>
         <source>Destination File</source>
@@ -23736,8 +23854,8 @@ Fejl: {1}</translation>
         <translation>Tilbagespoling er deaktiveret, mens sikker tilstand er aktiveret.</translation>
     </message>
     <message>
-        <source>Rewind states could not be allocated.</source>
-        <translation>Kunne ikke tildele hukommelse til tilbagespolingstilstande.</translation>
+        <source>Rewinding is disabled while runahead is enabled.</source>
+        <translation>Tilbagespoling er deaktiveret, mens Runahead er slået til.</translation>
     </message>
     <message>
         <source>Rewinding is not enabled.</source>
@@ -24402,7 +24520,7 @@ Fejl: {1}</translation>
     </message>
     <message>
         <source>Overlays Directory:</source>
-        <translation>Overlaymappe:</translation>
+        <translation>Mappe til overlejringer:</translation>
     </message>
     <message>
         <source>More Options</source>
@@ -24442,11 +24560,11 @@ Fejl: {1}</translation>
     </message>
     <message>
         <source>Select Overlays Directory</source>
-        <translation>Vælg overlaymappe</translation>
+        <translation>Vælg mappe til overlejringer</translation>
     </message>
     <message>
         <source>Overlays Directory</source>
-        <translation>Overlaymappe</translation>
+        <translation>Mappe til overlejringer</translation>
     </message>
     <message>
         <source>Default</source>
@@ -24454,7 +24572,7 @@ Fejl: {1}</translation>
     </message>
     <message>
         <source>Stores additional border overlay presets. Use Refresh Overlay List to find presets after changing this directory.</source>
-        <translation>Gemmer ekstra forudindstillinger til kantoverlays. Brug knappen &quot;Opdater overlejringsliste&quot; til at finde forudindstillinger, når denne mappe er ændret.</translation>
+        <translation>Gemmer ekstra forudindstillinger til rammeoverlejringer. Brug knappen »Opdater overlejringsliste« til at finde forudindstillinger, når mappen er ændret.</translation>
     </message>
     <message>
         <source>Image Path</source>
@@ -26339,16 +26457,8 @@ You cannot undo this action.</source>
 Du kan ikke fortryde denne handling.</translation>
     </message>
     <message>
-        <source>The configuration for this game will be replaced by the current global settings.
-
-Any current setting values will be overwritten.
-
-Do you want to continue?</source>
-        <translation>Indstillingerne for dette spil erstattes af de aktuelle globale indstillinger.
-
-Alle aktuelle indstillingsværdier overskrives.
-
-Vil du fortsætte?</translation>
+        <source>&lt;strong&gt;Copy Global Settings&lt;/strong&gt;&lt;br&gt;The configuration for this game will be replaced by the current global settings. Any current setting values will be overwritten.</source>
+        <translation>&lt;strong&gt;Kopier globale indstillinger&lt;/strong&gt;&lt;br&gt;Spillets konfiguration bliver erstattet af de aktuelle globale indstillinger. Alle de nuværende indstillingsværdier bliver overskrevet.</translation>
     </message>
     <message>
         <source>Copy post-processing settings</source>
@@ -26357,6 +26467,10 @@ Vil du fortsætte?</translation>
     <message>
         <source>Copy media capture settings</source>
         <translation>Kopiér indstillinger for medieoptagelse</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>Kopiér</translation>
     </message>
     <message>
         <source>Per-game configuration copied from global settings.</source>
@@ -27366,6 +27480,14 @@ This may be due to your GPU not supporting the chosen renderer ({1}), or because
 {0}
 
 Dette kan skyldes, at din GPU ikke understøtter den valgte renderer ({1}), eller at dine grafikdrivere skal opdateres.</translation>
+    </message>
+    <message>
+        <source>Rewind has been disabled.</source>
+        <translation>Tilbagespoling er blevet deaktiveret.</translation>
+    </message>
+    <message>
+        <source>Rewind and runahead cannot be used at the same time.</source>
+        <translation>Tilbagespoling og Runahead kan ikke bruges samtidig.</translation>
     </message>
 </context>
 <context>

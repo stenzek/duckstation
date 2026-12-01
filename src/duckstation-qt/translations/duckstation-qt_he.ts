@@ -9,7 +9,7 @@
     </message>
     <message>
         <source>DuckStation</source>
-        <translation>Duckstation</translation>
+        <translation>DuckStation</translation>
     </message>
     <message>
         <source>%1 (%2)</source>
@@ -120,9 +120,9 @@ Do you want to enable tracking now?</source>
 However, hardcore mode also prevents the usage of save states, cheats and slowdown functionality.
 
 Do you want to enable hardcore mode?</source>
-        <translation>מצב Hardcore אינו מופעל כרגע. הפעלת מצב Hardcore מאפשרת לך לקבוע זמנים וניקוד ולהשתתף בלוחות תוצאות ייעודיים למשחק.
+        <translation>מצב Hardcore אינו מופעל כרגע. הפעלת מצב Hardcore מאפשרת לך לרשום זמנים ותוצאות ולהשתתף בלוחות תוצאות ייעודיים למשחק.
 
-עם זאת, מצב Hardcore מונע גם שימוש במצבי שמירה, בצ&apos;יטים ובפונקציונליות האטה.
+עם זאת, מצב Hardcore מונע גם שימוש במצבי שמירה, בצ&apos;יטים ובהאטה.
 
 האם ברצונך להפעיל את מצב Hardcore?</translation>
     </message>
@@ -231,7 +231,7 @@ Do you want to enable hardcore mode?</source>
     </message>
     <message>
         <source>Show Leaderboard Trackers</source>
-        <translation>הצגת עוקבי לוחות תוצאות</translation>
+        <translation>הצגת מחוונים של לוחות תוצאות</translation>
     </message>
     <message>
         <source>Enable Sound Effects</source>
@@ -255,7 +255,7 @@ Do you want to enable hardcore mode?</source>
     </message>
     <message>
         <source>When enabled and logged in, DuckStation will scan for achievements on startup.</source>
-        <translation>כאשר האפשרות מופעלת ואתה מחובר, DuckStation יסרוק אחר הישגים בעת האתחול.</translation>
+        <translation>כאשר האפשרות מופעלת והתחברת לחשבון, DuckStation יחפש הישגים בעת האתחול.</translation>
     </message>
     <message>
         <source>&quot;Challenge&quot; mode for achievements, including leaderboard tracking. Disables save state, cheats, and slowdown functions.</source>
@@ -279,7 +279,7 @@ Do you want to enable hardcore mode?</source>
     </message>
     <message>
         <source>N/A</source>
-        <translation>לא זמין</translation>
+        <translation>לא רלוונטי</translation>
     </message>
     <message>
         <source>Resets the duration to the global setting.</source>
@@ -327,7 +327,7 @@ Do you want to enable hardcore mode?</source>
     </message>
     <message>
         <source>Determines the size of achievement notification popups. Automatic will use the same scaling as the Big Picture UI.</source>
-        <translation>קובע את גודל החלונות הקופצים של התראות הישגים. האפשרות האוטומטית תשתמש באותו קנה מידה כמו ממשק Big Picture.</translation>
+        <translation>קובע את גודל ההתראות הקופצות על הישגים. במצב אוטומטי ייעשה שימוש באותו קנה מידה כמו בממשק של מצב תמונה גדולה.</translation>
     </message>
     <message>
         <source>Custom Notification Scale</source>
@@ -363,7 +363,7 @@ Do you want to enable hardcore mode?</source>
     </message>
     <message>
         <source>Selects the screen location for challenge/progress indicators, and leaderboard trackers.</source>
-        <translation>בוחר את מיקום מחווני האתגרים/ההתקדמות ועוקבי לוחות התוצאות במסך.</translation>
+        <translation>בוחר היכן במסך יופיעו מחווני האתגרים, ההתקדמות ולוחות התוצאות.</translation>
     </message>
     <message>
         <source>Indicator Size</source>
@@ -371,7 +371,7 @@ Do you want to enable hardcore mode?</source>
     </message>
     <message>
         <source>Determines the size of challenge/progress indicators. Automatic will use the same scaling as the Big Picture UI.</source>
-        <translation>קובע את גודל מחווני האתגרים/ההתקדמות. האפשרות האוטומטית תשתמש באותו קנה מידה כמו ממשק Big Picture.</translation>
+        <translation>קובע את גודל מחווני האתגרים וההתקדמות. במצב אוטומטי ייעשה שימוש באותו קנה מידה כמו בממשק של מצב תמונה גדולה.</translation>
     </message>
     <message>
         <source>Custom Indicator Scale</source>
@@ -436,11 +436,11 @@ Token generated %2</source>
     <name>Achievements</name>
     <message>
         <source>Overriding executable</source>
-        <translation>עוקף את קובץ ההפעלה</translation>
+        <translation>החלפת קובץ ההפעלה</translation>
     </message>
     <message>
         <source>Loading state</source>
-        <translation>טוען מצב</translation>
+        <translation>טעינת מצב שמירה</translation>
     </message>
     <message>
         <source>Rewinding</source>
@@ -448,7 +448,7 @@ Token generated %2</source>
     </message>
     <message>
         <source>Resuming state</source>
-        <translation>מחדש מצב</translation>
+        <translation>חידוש המשחק ממצב שמירה</translation>
     </message>
     <message numerus="yes">
         <source>Prefetching achievement badges (%n remaining)...</source>
@@ -548,11 +548,11 @@ Token generated %2</source>
     </message>
     <message>
         <source>Leaderboard attempt started.</source>
-        <translation>ניסיון לוח התוצאות התחיל.</translation>
+        <translation>התחיל ניסיון לקבוע תוצאה בלוח התוצאות.</translation>
     </message>
     <message>
         <source>Leaderboard attempt failed.</source>
-        <translation>ניסיון לוח התוצאות נכשל.</translation>
+        <translation>הניסיון לקבוע תוצאה בלוח התוצאות נכשל.</translation>
     </message>
     <message>
         <source>Your Time: {}</source>
@@ -631,7 +631,7 @@ We will keep trying to submit this request.</source>
     <message>
         <source>Achievement unlocks will not be submitted for this session.
 Error: {}</source>
-        <translation>פתיחות הישגים לא יישלחו במהלך הפעלה זו.
+        <translation>עדכונים על פתיחת הישגים לא יישלחו לשרת במהלך הפעלה זו.
 שגיאה: {}</translation>
     </message>
     <message>
@@ -640,10 +640,6 @@ Unread messages: {}</source>
         <extracomment>Summary for login notification.</extracomment>
         <translation>ניקוד: {} ({} במצב רגיל)
 הודעות שלא נקראו: {}</translation>
-    </message>
-    <message>
-        <source>Achievements Unavailable</source>
-        <translation>ההישגים אינם זמינים</translation>
     </message>
     <message>
         <source>Score: {} ({} casual)</source>
@@ -740,19 +736,19 @@ This session will start in offline mode.</source>
         <source>%n unlocks have not been confirmed by the server.</source>
         <comment>Pause Menu</comment>
         <translation>
-            <numerusform>%n פתיחת הישג לא אושרה על ידי השרת.</numerusform>
-            <numerusform>%n פתיחות הישגים לא אושרו על ידי השרת.</numerusform>
+            <numerusform>השרת טרם אישר פתיחה של הישג אחד.</numerusform>
+            <numerusform>השרת טרם אישר פתיחה של %n הישגים.</numerusform>
         </translation>
     </message>
     <message>
         <source>Most Recent</source>
         <comment>Pause Menu</comment>
-        <translation>האחרון ביותר</translation>
+        <translation>ההישג האחרון שנפתח</translation>
     </message>
     <message>
         <source>Nearest Completion</source>
         <comment>Pause Menu</comment>
-        <translation>ההשלמה הקרובה ביותר</translation>
+        <translation>ההישג הקרוב ביותר להשלמה</translation>
     </message>
     <message>
         <source>Last Progress Update</source>
@@ -767,7 +763,7 @@ This session will start in offline mode.</source>
     <message>
         <source>Active Leaderboard Attempts</source>
         <comment>Pause Menu</comment>
-        <translation>ניסיונות לוחות תוצאות פעילים</translation>
+        <translation>ניסיונות פעילים לקביעת תוצאה בלוחות התוצאות</translation>
     </message>
     <message>
         <source>Achievements are not available.</source>
@@ -931,31 +927,31 @@ This session will start in offline mode.</source>
     </message>
     <message>
         <source>Game was beaten {0}, and completed {1}.</source>
-        <translation>המשחק נוצח {0}, והושלם {1}.</translation>
+        <translation>הושג ניצחון במשחק {0} וכל ההישגים הרשמיים הושלמו {1}.</translation>
     </message>
     <message>
         <source>Subset was beaten {0}, and completed {1}.</source>
-        <translation>תת-הקבוצה נוצחה {0}, והושלמה {1}.</translation>
+        <translation>תנאי הניצחון של קבוצת המשנה הושגו {0} וכל ההישגים הרשמיים שלה הושלמו {1}.</translation>
     </message>
     <message>
         <source>Game was beaten {0}.</source>
-        <translation>המשחק נוצח {0}.</translation>
+        <translation>הושג ניצחון במשחק {0}.</translation>
     </message>
     <message>
         <source>Subset was beaten {0}.</source>
-        <translation>תת-הקבוצה נוצחה {0}.</translation>
+        <translation>תנאי הניצחון של קבוצת המשנה הושגו {0}.</translation>
     </message>
     <message>
         <source>Game was completed {0}.</source>
-        <translation>המשחק הושלם {0}.</translation>
+        <translation>כל ההישגים הרשמיים של המשחק הושלמו {0}.</translation>
     </message>
     <message>
         <source>Subset was completed {0}.</source>
-        <translation>תת-הקבוצה הושלמה {0}.</translation>
+        <translation>כל ההישגים הרשמיים של קבוצת המשנה הושלמו {0}.</translation>
     </message>
     <message>
         <source>Reset Unpromoted Unlocks</source>
-        <translation>איפוס פתיחות של הישגים שטרם קודמו</translation>
+        <translation>איפוס סטטוס הפתיחה של הישגים שטרם קודמו</translation>
     </message>
     <message>
         <source>Unlocked {}</source>
@@ -1026,7 +1022,7 @@ This session will start in offline mode.</source>
     </message>
     <message>
         <source>Log To System Console</source>
-        <translation>רשום למסוף מערכת</translation>
+        <translation>רישום למסוף המערכת</translation>
     </message>
     <message>
         <source>Log To Window</source>
@@ -1034,7 +1030,7 @@ This session will start in offline mode.</source>
     </message>
     <message>
         <source>Log To Debug Console</source>
-        <translation>רשום למסוף הניפוי</translation>
+        <translation>רישום למסוף ניפוי הבאגים</translation>
     </message>
     <message>
         <source>Log Channels</source>
@@ -1102,7 +1098,7 @@ This session will start in offline mode.</source>
     </message>
     <message>
         <source>Ignore Physical Disc Drive Subcode</source>
-        <translation>התעלמות מתת־קוד הכונן הפיזי</translation>
+        <translation>התעלמות מנתוני ערוץ המשנה של הכונן הפיזי</translation>
     </message>
     <message>
         <source>Web Cache</source>
@@ -1292,35 +1288,35 @@ This session will start in offline mode.</source>
     </message>
     <message>
         <source>Left Stick Left</source>
-        <translation>סטיק שמאלי שמאלה</translation>
+        <translation>המקל השמאלי שמאלה</translation>
     </message>
     <message>
         <source>Left Stick Right</source>
-        <translation>סטיק שמאלי ימינה</translation>
+        <translation>המקל השמאלי ימינה</translation>
     </message>
     <message>
         <source>Left Stick Down</source>
-        <translation>סטיק שמאלי למטה</translation>
+        <translation>המקל השמאלי למטה</translation>
     </message>
     <message>
         <source>Left Stick Up</source>
-        <translation>סטיק שמאלי למעלה</translation>
+        <translation>המקל השמאלי למעלה</translation>
     </message>
     <message>
         <source>Right Stick Left</source>
-        <translation>סטיק ימני שמאלה</translation>
+        <translation>המקל הימני שמאלה</translation>
     </message>
     <message>
         <source>Right Stick Right</source>
-        <translation>סטיק ימני ימינה</translation>
+        <translation>המקל הימני ימינה</translation>
     </message>
     <message>
         <source>Right Stick Down</source>
-        <translation>סטיק ימני למטה</translation>
+        <translation>המקל הימני למטה</translation>
     </message>
     <message>
         <source>Right Stick Up</source>
-        <translation>סטיק ימני למעלה</translation>
+        <translation>המקל הימני למעלה</translation>
     </message>
     <message>
         <source>Large Motor</source>
@@ -1332,7 +1328,7 @@ This session will start in offline mode.</source>
     </message>
     <message>
         <source>Analog LED</source>
-        <translation>נורית LED אנלוגית</translation>
+        <translation>נורית מצב אנלוגי</translation>
     </message>
     <message>
         <source>Not Inverted</source>
@@ -1368,19 +1364,19 @@ This session will start in offline mode.</source>
     </message>
     <message>
         <source>Forces the controller to analog mode when the game is started/restarted.</source>
-        <translation>כופה על הבקר לעבור למצב אנלוגי בעת הפעלת או הפעלה מחדש של המשחק.</translation>
+        <translation>מעביר את הבקר בכפייה למצב אנלוגי בעת הפעלת המשחק או הפעלתו מחדש.</translation>
     </message>
     <message>
         <source>Use Left Analog for D-Pad in Digital Mode</source>
-        <translation>שימוש באנלוגי השמאלי עבור ה-D-Pad במצב דיגיטלי</translation>
+        <translation>שימוש במקל האנלוגי השמאלי כ־D-Pad במצב דיגיטלי</translation>
     </message>
     <message>
         <source>Allows you to use the left analog stick to control the d-pad in digital mode, as well as the buttons.</source>
-        <translation>מאפשר להשתמש במקל האנלוגי השמאלי כדי לשלוט ב-D-Pad במצב דיגיטלי, וכן בכפתורים.</translation>
+        <translation>מאפשר להשתמש במקל האנלוגי השמאלי לתנועות ה־D-Pad במצב דיגיטלי, לצד כפתורי ה־D-Pad עצמם.</translation>
     </message>
     <message>
         <source>Disable Simultaneous Opposing Cardinal Directions</source>
-        <translation>השבתת כיוונים מנוגדים בו-זמנית</translation>
+        <translation>מניעת קלט בו־זמני בכיוונים מנוגדים</translation>
     </message>
     <message>
         <source>Prevents concurrent left/right or up/down inputs from being presented to the game.</source>
@@ -1388,19 +1384,19 @@ This session will start in offline mode.</source>
     </message>
     <message>
         <source>Use Right Analog for Shoulder Buttons</source>
-        <translation>שימוש באנלוגי הימני עבור כפתורי כתף</translation>
+        <translation>שימוש במקל האנלוגי הימני להפעלת כפתורי הכתף</translation>
     </message>
     <message>
         <source>Allows you to use the right analog stick to control the shoulder buttons (L1/R1), as well as the buttons.</source>
-        <translation>מאפשר להשתמש במקל האנלוגי הימני כדי לשלוט בכפתורי הכתף (L1/R1), וכן בכפתורים.</translation>
+        <translation>מאפשר להשתמש במקל האנלוגי הימני להפעלת כפתורי הכתף (L1/R1), לצד הכפתורים עצמם.</translation>
     </message>
     <message>
         <source>Use Right Analog for Trigger Buttons</source>
-        <translation>שימוש באנלוגי הימני עבור כפתורי הדק</translation>
+        <translation>שימוש במקל האנלוגי הימני להפעלת כפתורי ההדק</translation>
     </message>
     <message>
         <source>Allows you to use the right analog stick to control the trigger buttons (L2/R2), as well as the buttons.</source>
-        <translation>מאפשר להשתמש במקל האנלוגי הימני כדי לשלוט בכפתורי ההדק (L2/R2), וכן בכפתורים.</translation>
+        <translation>מאפשר להשתמש במקל האנלוגי הימני להפעלת כפתורי ההדק (L2/R2), לצד הכפתורים עצמם.</translation>
     </message>
     <message>
         <source>Large Motor Vibration Bias</source>
@@ -1583,7 +1579,7 @@ This session will start in offline mode.</source>
     </message>
     <message>
         <source>Disable Simultaneous Opposing Cardinal Directions</source>
-        <translation>השבת כיוונים מנוגדים בו־זמנית</translation>
+        <translation>מניעת קלט בו־זמני בכיוונים מנוגדים</translation>
     </message>
     <message>
         <source>Prevents concurrent left/right or up/down inputs from being presented to the game.</source>
@@ -1725,11 +1721,6 @@ This session will start in offline mode.</source>
         <translation>ממשק</translation>
     </message>
     <message>
-        <source>Video</source>
-        <comment>settings_tab_video</comment>
-        <translation>וידאו</translation>
-    </message>
-    <message>
         <source>Audio</source>
         <comment>settings_tab_audio</comment>
         <translation>שמע</translation>
@@ -1842,7 +1833,7 @@ This session will start in offline mode.</source>
     <message>
         <source>Enables loading of per-game configuration. If this option is disabled, only the global configuration will be used.</source>
         <comment>settings_summary_apply_game_settings</comment>
-        <translation>מאפשר טעינת הגדרות ייעודיות לכל משחק. אם אפשרות זו מושבתת, ייעשה שימוש רק בהגדרות הכלליות.</translation>
+        <translation>מאפשר טעינת הגדרות ייעודיות לכל משחק. אם האפשרות מושבתת, ייעשה שימוש בהגדרות הגלובליות בלבד.</translation>
     </message>
     <message>
         <source>Vertical Sync (VSync)</source>
@@ -1909,7 +1900,7 @@ This session will start in offline mode.</source>
     <message>
         <source>Aspect Ratio</source>
         <comment>settings_aspect_ratio</comment>
-        <translation>יחסי גובה-רוחב</translation>
+        <translation>יחס גובה־רוחב</translation>
     </message>
     <message>
         <source>Sets the target normal speed for gameplay.</source>
@@ -2093,7 +2084,7 @@ Current Binding: %s</source>
     <message>
         <source>Global Settings</source>
         <comment>settings_category_global</comment>
-        <translation>הגדרות כלליות</translation>
+        <translation>הגדרות גלובליות</translation>
     </message>
     <message>
         <source>Latency Control</source>
@@ -2154,11 +2145,6 @@ Current Binding: %s</source>
         <source>Selects the image shown next to each game in the game list.</source>
         <comment>settings_summary_game_list_icons</comment>
         <translation>בוחר את התמונה המוצגת לצד כל משחק ברשימת המשחקים.</translation>
-    </message>
-    <message>
-        <source>Video Settings</source>
-        <comment>settings_category_video_settings</comment>
-        <translation>הגדרות וידאו</translation>
     </message>
     <message>
         <source>Notifications</source>
@@ -2338,32 +2324,32 @@ Current Binding: %s</source>
     <message>
         <source>Game was beaten on %1$s, and completed on %2$s.</source>
         <comment>achievement_game_beaten_completed_format_string</comment>
-        <translation>המשחק נוּצח ב־%1$s, והושלם במלואו ב־%2$s.</translation>
+        <translation>הושג ניצחון במשחק ב־%1$s וכל ההישגים הרשמיים הושלמו ב־%2$s.</translation>
     </message>
     <message>
         <source>Subset was beaten on %1$s, and completed on %2$s.</source>
         <comment>achievement_subset_beaten_completed_format_string</comment>
-        <translation>קבוצת המשנה נוּצחה ב־%1$s, והושלמה במלואה ב־%2$s.</translation>
+        <translation>תנאי הניצחון של קבוצת המשנה הושגו ב־%1$s וכל ההישגים הרשמיים שלה הושלמו ב־%2$s.</translation>
     </message>
     <message>
         <source>Game was beaten on %1$s.</source>
         <comment>achievement_game_beaten_format_string</comment>
-        <translation>המשחק נוּצח ב־%1$s.</translation>
+        <translation>הושג ניצחון במשחק ב־%1$s.</translation>
     </message>
     <message>
         <source>Subset was beaten on %1$s.</source>
         <comment>achievement_subset_beaten_format_string</comment>
-        <translation>קבוצת המשנה נוּצחה ב־%1$s.</translation>
+        <translation>תנאי הניצחון של קבוצת המשנה הושגו ב־%1$s.</translation>
     </message>
     <message>
         <source>Game was completed on %1$s.</source>
         <comment>achievement_game_completed_format_string</comment>
-        <translation>המשחק הושלם במלואו ב־%1$s.</translation>
+        <translation>כל ההישגים הרשמיים של המשחק הושלמו ב־%1$s.</translation>
     </message>
     <message>
         <source>Subset was completed on %1$s.</source>
         <comment>achievement_subset_completed_format_string</comment>
-        <translation>קבוצת המשנה הושלמה במלואה ב־%1$s.</translation>
+        <translation>כל ההישגים הרשמיים של קבוצת המשנה הושלמו ב־%1$s.</translation>
     </message>
     <message>
         <source>Unlocked %1$s</source>
@@ -2621,7 +2607,7 @@ Current Binding: %s</source>
     <message>
         <source>Controller settings initialized with global settings.</source>
         <comment>input_settings_store_initialized</comment>
-        <translation>הגדרות הבקר אותחלו לפי ההגדרות הכלליות.</translation>
+        <translation>הגדרות הבקר אותחלו לפי ההגדרות הגלובליות.</translation>
     </message>
     <message>
         <source>If the touchscreen controller is not used, an external controller must be mapped.</source>
@@ -2891,7 +2877,7 @@ Current Binding: %s</source>
     <message>
         <source>Adjusts the ratio of touch movement to stick pressure. Lower values imply more stick pressure.</source>
         <comment>settings_touchscreen_controller_scale_summary</comment>
-        <translation>מתאים את היחס בין תנועת המגע ללחץ על המוט. ערכים נמוכים יותר משמעם לחץ רב יותר על המוט.</translation>
+        <translation>מתאים את היחס בין תנועת המגע למידת ההטיה של המקל האנלוגי. ערכים נמוכים יותר גורמים להטיה גדולה יותר.</translation>
     </message>
     <message>
         <source>Failed to take persistable permission.</source>
@@ -2985,7 +2971,7 @@ Current Binding: %s</source>
     <message>
         <source>Selects which memory card image is inserted in this slot.</source>
         <comment>settings_summary_memory_card_type</comment>
-        <translation>בוחר איזו תמונת כרטיס זיכרון מוכנסת למשבצת זו.</translation>
+        <translation>בוחר איזה קובץ כרטיס זיכרון ייטען למשבצת זו.</translation>
     </message>
     <message>
         <source>Shared Card Name</source>
@@ -3388,17 +3374,17 @@ Current Binding: %s</source>
     <message>
         <source>Stops games from timing out while waiting for vertical blank when overclocking.</source>
         <comment>settings_summary_idle_timeout_scale</comment>
-        <translation>מונע פקיעת זמן ההמתנה של המשחקים לסנכרון אנכי בעת האצת השעון.</translation>
+        <translation>מונע ממשחקים לחרוג מזמן ההמתנה למרווח הריקון האנכי בעת האצת השעון.</translation>
     </message>
     <message>
         <source>Enable Recompiler Idle Loop Fast Forward</source>
         <comment>settings_idle_fast_forward</comment>
-        <translation>האצה בלולאות המתנה של המהדר מחדש</translation>
+        <translation>הפעלת דילוג על לולאות המתנה באמצעות המהדר מחדש</translation>
     </message>
     <message>
         <source>Skips over the busy loop that games use to wait for vertical blank.</source>
         <comment>settings_summary_idle_fast_forward</comment>
-        <translation>מדלג על לולאת ההמתנה שבה משחקים משתמשים כדי להמתין לסנכרון אנכי.</translation>
+        <translation>מדלג על הלולאה שבה המשחק ממתין למרווח הריקון האנכי.</translation>
     </message>
     <message>
         <source>Uses PGXP for all instructions, not just memory operations. Automatic uses the game database setting.</source>
@@ -3516,6 +3502,36 @@ Current Binding: %s</source>
         <translation>Midnight Amber</translation>
     </message>
     <message>
+        <source>Memory Card</source>
+        <comment>settings_theme_entries[12]</comment>
+        <translation>כרטיס זיכרון</translation>
+    </message>
+    <message>
+        <source>Night Garden</source>
+        <comment>settings_theme_entries[13]</comment>
+        <translation>גן לילי</translation>
+    </message>
+    <message>
+        <source>Newsprint</source>
+        <comment>settings_theme_entries[14]</comment>
+        <translation>נייר עיתון</translation>
+    </message>
+    <message>
+        <source>High Contrast</source>
+        <comment>settings_theme_entries[15]</comment>
+        <translation>ניגודיות גבוהה</translation>
+    </message>
+    <message>
+        <source>Glacier</source>
+        <comment>settings_theme_entries[16]</comment>
+        <translation>קרחון</translation>
+    </message>
+    <message>
+        <source>Synthwave</source>
+        <comment>settings_theme_entries[17]</comment>
+        <translation>סינת׳ווייב</translation>
+    </message>
+    <message>
         <source>None (Double Speed)</source>
         <comment>settings_cdrom_read_speedup_entries[0]</comment>
         <translation>ללא (מהירות כפולה)</translation>
@@ -3589,6 +3605,11 @@ Current Binding: %s</source>
         <source>Emulation</source>
         <comment>settings_tab_emulation</comment>
         <translation>אמולציה</translation>
+    </message>
+    <message>
+        <source>Graphics</source>
+        <comment>settings_tab_graphics</comment>
+        <translation>גרפיקה</translation>
     </message>
     <message>
         <source>Start BIOS</source>
@@ -3748,7 +3769,7 @@ Current Binding: %s</source>
     <message>
         <source>The audio backend determines how frames produced by the emulator are submitted to the host.</source>
         <comment>settings_summary_backend</comment>
-        <translation>מנוע האודיו קובע כיצד פריימים שיוצרו על ידי האמולטור נשלחים למארח.</translation>
+        <translation>מנוע האודיו קובע כיצד מסגרות השמע שהאמולטור מפיק נשלחות למערכת המארחת.</translation>
     </message>
     <message>
         <source>Stretch Mode</source>
@@ -3853,7 +3874,7 @@ Current Binding: %s</source>
     <message>
         <source>Shows on-screen-display messages when events occur. Errors and warnings are still displayed regardless of this setting.</source>
         <comment>settings_summary_show_osd_messages</comment>
-        <translation>מציג הודעות תצוגה על המסך בעת התרחשות אירועים. שגיאות ואזהרות עדיין יוצגו ללא קשר להגדרה זו.</translation>
+        <translation>מציג הודעות על המסך בתגובה לאירועים. שגיאות ואזהרות יוצגו בכל מקרה, ללא קשר להגדרה זו.</translation>
     </message>
     <message>
         <source>Shows the current emulation speed of the system in the top-right corner of the display as a percentage.</source>
@@ -3898,7 +3919,7 @@ Current Binding: %s</source>
     <message>
         <source>Enables animation for on-screen messages when they appear and disappear.</source>
         <comment>settings_summary_animate_osd_messages</comment>
-        <translation>מפעיל הנפשה של הודעות תצוגה־על כשהן מופיעות ונעלמות.</translation>
+        <translation>מנפיש הודעות על המסך כשהן מופיעות ונעלמות.</translation>
     </message>
     <message>
         <source>Blur Message Backgrounds</source>
@@ -3908,7 +3929,7 @@ Current Binding: %s</source>
     <message>
         <source>Enables a blur effect on the background behind on-screen messages to improve readability.</source>
         <comment>settings_summary_blur_osd_message_backgrounds</comment>
-        <translation>מפעיל אפקט טשטוש ברקע שמאחורי הודעות התצוגה־על כדי לשפר את הקריאות.</translation>
+        <translation>מטשטש את הרקע שמאחורי ההודעות על המסך כדי לשפר את הקריאות.</translation>
     </message>
     <message>
         <source>Error Duration</source>
@@ -3943,7 +3964,7 @@ Current Binding: %s</source>
     <message>
         <source>Action Duration</source>
         <comment>settings_osd_quick_duration</comment>
-        <translation>משך הצגת פעולות</translation>
+        <translation>משך הצגת הודעות על פעולות</translation>
     </message>
     <message>
         <source>Determines how long messages for quick actions, such as saving or loading states, are displayed on screen.</source>
@@ -4018,12 +4039,12 @@ Current Binding: %s</source>
     <message>
         <source>Overlay Font</source>
         <comment>settings_imgui_fixed_font</comment>
-        <translation>גופן שכבת התצוגה</translation>
+        <translation>גופן שכבת־העל</translation>
     </message>
     <message>
         <source>Selects the font used for the performance overlay.</source>
         <comment>settings_summary_imgui_fixed_font</comment>
-        <translation>בוחר את הגופן שישמש בשכבת הביצועים.</translation>
+        <translation>בוחר את הגופן של שכבת־העל לנתוני ביצועים.</translation>
     </message>
     <message>
         <source>Game Folders</source>
@@ -4093,7 +4114,7 @@ Current Binding: %s</source>
     <message>
         <source>Copies the selected files into local game storage. Select a disc image&apos;s .cue file together with its .bin files.</source>
         <comment>local_game_storage_add_files_summary</comment>
-        <translation>מעתיק את הקבצים שנבחרו לאחסון המשחקים המקומי. יש לבחור את קובץ ה־.cue של תמונת התקליטור יחד עם קובצי ה־.bin שלה.</translation>
+        <translation>מעתיק את הקבצים שנבחרו לאחסון המשחקים המקומי. יש לבחור את קובץ ה־.cue של דמות התקליטור יחד עם קובצי ה־.bin שלה.</translation>
     </message>
     <message>
         <source>Files</source>
@@ -4173,7 +4194,7 @@ Current Binding: %s</source>
     <message>
         <source>Show Localized Titles</source>
         <comment>settings_show_localized_titles</comment>
-        <translation>הצגת כותרות מתורגמות</translation>
+        <translation>הצגת כותרות בשפת המקור</translation>
     </message>
     <message>
         <source>Uses localized game titles from the database instead of the English titles, when available.</source>
@@ -4189,6 +4210,11 @@ Current Binding: %s</source>
         <source>Advanced Rendering</source>
         <comment>settings_category_graphics_advanced_rendering</comment>
         <translation>רינדור מתקדם</translation>
+    </message>
+    <message>
+        <source>Graphics Settings</source>
+        <comment>settings_category_graphics_settings</comment>
+        <translation>הגדרות גרפיקה</translation>
     </message>
     <message>
         <source>From Game List</source>
@@ -4253,7 +4279,7 @@ Current Binding: %s</source>
     <message>
         <source>When enabled and logged in, DuckStation will scan for achievements on startup.</source>
         <comment>settings_summary_enabled</comment>
-        <translation>כאשר האפשרות מופעלת ואתה מחובר, DuckStation יסרוק אחר הישגים בעת האתחול.</translation>
+        <translation>כאשר האפשרות מופעלת והתחברת לחשבון, DuckStation יחפש הישגים בעת האתחול.</translation>
     </message>
     <message>
         <source>Hardcore Mode</source>
@@ -4353,7 +4379,7 @@ Current Binding: %s</source>
     <message>
         <source>Determines the size of achievement notification popups. Automatic will use the same scaling as the Big Picture UI.</source>
         <comment>settings_summary_notification_scale</comment>
-        <translation>קובע את גודל החלונות הקופצים של התראות הישגים. האפשרות האוטומטית תשתמש באותו קנה מידה כמו ממשק Big Picture.</translation>
+        <translation>קובע את גודל ההתראות הקופצות על הישגים. במצב אוטומטי ייעשה שימוש באותו קנה מידה כמו בממשק של מצב תמונה גדולה.</translation>
     </message>
     <message>
         <source>Custom Notification Scale</source>
@@ -4383,7 +4409,7 @@ Current Binding: %s</source>
     <message>
         <source>Determines the size of challenge/progress indicators. Automatic will use the same scaling as the Big Picture UI.</source>
         <comment>settings_summary_indicator_scale</comment>
-        <translation>קובע את גודל מחווני האתגרים/ההתקדמות. האפשרות האוטומטית תשתמש באותו קנה מידה כמו ממשק Big Picture.</translation>
+        <translation>קובע את גודל מחווני האתגרים וההתקדמות. במצב אוטומטי ייעשה שימוש באותו קנה מידה כמו בממשק של מצב תמונה גדולה.</translation>
     </message>
     <message>
         <source>Custom Indicator Scale</source>
@@ -4413,12 +4439,12 @@ Current Binding: %s</source>
     <message>
         <source>Selects the screen location for challenge/progress indicators, and leaderboard trackers.</source>
         <comment>settings_summary_indicator_location</comment>
-        <translation>בוחר את מיקום מחווני האתגרים/ההתקדמות ועוקבי לוחות התוצאות במסך.</translation>
+        <translation>בוחר היכן במסך יופיעו מחווני האתגרים, ההתקדמות ולוחות התוצאות.</translation>
     </message>
     <message>
         <source>Leaderboard Trackers</source>
         <comment>settings_leaderboard_trackers</comment>
-        <translation>מעקב אחר לוחות תוצאות</translation>
+        <translation>מחווני לוחות תוצאות</translation>
     </message>
     <message>
         <source>Shows a timer in the selected location when leaderboard challenges are active.</source>
@@ -4596,7 +4622,7 @@ Current Binding: %s</source>
     <message>
         <source>Multitap: %1$s</source>
         <comment>settings_multitap_mode_format</comment>
-        <translation>מפצל בקרים: %1$s</translation>
+        <translation>Multitap: %1$s</translation>
     </message>
     <message>
         <source>Show Touchscreen Controller</source>
@@ -4621,7 +4647,7 @@ Current Binding: %s</source>
     <message>
         <source>Outside Big Picture</source>
         <comment>touchscreen_controller_show_outside_big_picture</comment>
-        <translation>מחוץ למצב Big Picture</translation>
+        <translation>מחוץ למצב תמונה גדולה</translation>
     </message>
     <message>
         <source>Always</source>
@@ -4666,7 +4692,7 @@ Current Binding: %s</source>
     <message>
         <source>Shaders</source>
         <comment>settings_folder_shaders</comment>
-        <translation>מצללים</translation>
+        <translation>שיידרים</translation>
     </message>
     <message>
         <source>Overlays</source>
@@ -5049,7 +5075,7 @@ Current Binding: %s</source>
     <message>
         <source>%s (Deleted)</source>
         <comment>memory_card_editor_deleted_title</comment>
-        <translation>%s (נמחק)</translation>
+        <translation>%s (נמחקה)</translation>
     </message>
     <message>
         <source>Copy Save</source>
@@ -5257,6 +5283,11 @@ Current Binding: %s</source>
         <translation>גיבוב RA</translation>
     </message>
     <message>
+        <source>Copy post-processing settings</source>
+        <comment>game_settings_copy_post_processing</comment>
+        <translation>העתקת הגדרות עיבוד לאחר רינדור</translation>
+    </message>
+    <message>
         <source>Just a few setup steps are necessary before you can run games.</source>
         <comment>setup_wizard_welcome_first_paragraph</comment>
         <translation>נדרשים רק כמה שלבי הגדרה לפני שתוכל להפעיל משחקים.</translation>
@@ -5353,22 +5384,22 @@ You can change this later with the &quot;Start in Big Picture Mode&quot; option 
     <message>
         <source>Swipe for Right Stick</source>
         <comment>settings_bind_to_right_stick</comment>
-        <translation>החלקה להפעלת המוט הימני</translation>
+        <translation>החלקה להפעלת המקל הימני</translation>
     </message>
     <message>
         <source>Swiping outside the controls moves the right stick. With Floating Left Stick on, only the right half of the screen does.</source>
         <comment>settings_summary_bind_to_right_stick</comment>
-        <translation>החלקה מחוץ לפקדים מזיזה את המוט הימני. כאשר המוט השמאלי הצף מופעל, רק החלקה בחצי הימני של המסך עושה זאת.</translation>
+        <translation>החלקה מחוץ לפקדים מזיזה את המקל הימני. כשהמקל השמאלי הצף מופעל, רק החלקה בחצי הימני של המסך מזיזה אותו.</translation>
     </message>
     <message>
         <source>Floating Left Stick</source>
         <comment>settings_floating_left_stick</comment>
-        <translation>מוט שמאלי צף</translation>
+        <translation>מקל שמאלי צף</translation>
     </message>
     <message>
         <source>Touching the left half of the screen places the left stick under your finger, instead of at a fixed position.</source>
         <comment>settings_summary_floating_left_stick</comment>
-        <translation>נגיעה בחצי השמאלי של המסך ממקמת את המוט השמאלי מתחת לאצבע במקום במיקום קבוע.</translation>
+        <translation>נגיעה בחצי השמאלי של המסך ממקמת את המקל השמאלי מתחת לאצבע במקום במיקום קבוע.</translation>
     </message>
     <message>
         <source>Use Debug GPU Device</source>
@@ -5388,7 +5419,7 @@ You can change this later with the &quot;Start in Big Picture Mode&quot; option 
     <message>
         <source>Enable GPU-based validation when supported by the host&apos;s renderer API. Only for developer use.</source>
         <comment>settings_summary_use_gpu_based_validation</comment>
-        <translation>הפעלת אימות מבוסס GPU אם הוא נתמך ב-API של המרנדר במחשב. לשימוש מפתחים בלבד.</translation>
+        <translation>הפעלת אימות מבוסס GPU כשהוא נתמך בממשק ה־API של המרנדר במכשיר המארח. לשימוש מפתחים בלבד.</translation>
     </message>
     <message>
         <source>Prefer OpenGL ES Context</source>
@@ -6012,7 +6043,7 @@ Are you sure you want to continue?</source>
     <message>
         <source>Determines the format that screenshots will be saved/compressed with.</source>
         <comment>settings_summary_screenshot_format</comment>
-        <translation>קובע את התבנית שבה צילומי המסך יישמרו או יידחסו.</translation>
+        <translation>קובע באיזה פורמט קובץ צילומי המסך יישמרו או יידחסו.</translation>
     </message>
     <message>
         <source>Screenshot Quality</source>
@@ -6258,13 +6289,13 @@ Are you sure you want to continue?</source>
 .chd (Compressed Hunks of Data)
 .pbp (PlayStation Portable, Only Decrypted)</source>
         <comment>game_list_supported_formats</comment>
-        <translation>.cue (גיליונות Cue)
-.iso (תמונת רצועה יחידה)
-.ecm (תמונת מודל קוד שגיאה)
-.mds (קובץ צד מתאר מדיה)
-.ccd (תמונת CloneCD)
-.chd (נתונים דחוסים)
-.pbp (PlayStation Portable, לאחר פענוח בלבד)</translation>
+        <translation>.cue (קובצי CUE)
+.iso (דמות תקליטור בת רצועה אחת)
+.ecm (דמות תקליטור בפורמט Error Code Modeling)
+.mds (קובץ נלווה לתיאור המדיה)
+.ccd (דמות תקליטור בפורמט CloneCD)
+.chd (מקטעי נתונים דחוסים)
+.pbp (PlayStation Portable, קבצים מפוענחים בלבד)</translation>
     </message>
     <message>
         <source>Supported formats are:
@@ -6332,7 +6363,7 @@ Multi-track games in bin format require a cuesheet (.cue) to start.</source>
     <message>
         <source>Use Serial File Names</source>
         <comment>game_list_download_covers_use_serial</comment>
-        <translation>שימוש בשמות קבצים סידוריים</translation>
+        <translation>שמות קבצים לפי המספר הסידורי של המשחק</translation>
     </message>
     <message>
         <source>Stopping…</source>
@@ -6618,6 +6649,11 @@ Multi-track games in bin format require a cuesheet (.cue) to start.</source>
         <translation>עובר אוטומטית לתקליטור הבא במשחק כאשר המשחק עוצר את כונן התקליטורים. אינו פועל בכל המשחקים.</translation>
     </message>
     <message>
+        <source>Renderer, resolution, display and screenshots</source>
+        <comment>settings_tab_graphics_summary</comment>
+        <translation>מרנדר, רזולוציה, תצוגה וצילומי מסך</translation>
+    </message>
+    <message>
         <source>Frame Rate</source>
         <comment>settings_frame_rate</comment>
         <translation>קצב פריימים</translation>
@@ -6625,12 +6661,12 @@ Multi-track games in bin format require a cuesheet (.cue) to start.</source>
     <message>
         <source>Downsampling Display Scale</source>
         <comment>settings_downsample_scale</comment>
-        <translation>קנה מידה לתצוגת הקטנת דגימה</translation>
+        <translation>קנה מידת התצוגה בהקטנת דגימה</translation>
     </message>
     <message>
         <source>Selects the resolution scale that will be applied to the final image. 1x will downsample to the original console resolution.</source>
         <comment>settings_summary_downsample_scale</comment>
-        <translation>בוחר את קנה המידה של הרזולוציה שיוחל על התמונה הסופית. 1x יקטין את הדגימה לרזולוציית הקונסולה המקורית.</translation>
+        <translation>בוחר את קנה המידה של הרזולוציה שיוחל על התמונה הסופית. בערך 1× התמונה תידגם מחדש ברזולוציה המקורית של הקונסולה.</translation>
     </message>
     <message>
         <source>Enable Texture Dumping</source>
@@ -7015,7 +7051,7 @@ Multi-track games in bin format require a cuesheet (.cue) to start.</source>
     <message>
         <source>Offsets each polygon towards the camera to reduce flickering decals and shadows. Too high can show hidden surfaces.</source>
         <comment>settings_summary_pgxp_depth_bias</comment>
-        <translation>מזיז כל מצולע לכיוון המצלמה כדי להפחית הבהוב של מדבקות וצללים. ערך גבוה מדי עלול לחשוף משטחים מוסתרים.</translation>
+        <translation>מזיז כל מצולע לכיוון המצלמה כדי להפחית הבהוב של טקסטורות שמונחות על משטחים ושל צללים. ערך גבוה מדי עלול לחשוף משטחים מוסתרים.</translation>
     </message>
     <message>
         <source>Normalize Depth Scale</source>
@@ -7193,22 +7229,22 @@ ${serial}: המספר הסידורי של המשחק.</translation>
     <message>
         <source>Preload Images to RAM</source>
         <comment>settings_load_image_to_ram</comment>
-        <translation>טעינת תמונות מראש ל-RAM</translation>
+        <translation>טעינה מראש של דמויות תקליטור ל־RAM</translation>
     </message>
     <message>
         <source>Loads the game image into RAM. Useful for network paths that may become unreliable during gameplay.</source>
         <comment>settings_summary_load_image_to_ram</comment>
-        <translation>טוען את תמונת המשחק ל-RAM. שימושי עבור נתיבי רשת שעלולים להפוך ללא אמינים במהלך המשחק.</translation>
+        <translation>טוען את דמות התקליטור של המשחק ל־RAM. שימושי לנתיבי רשת שעלולים להיות בלתי אמינים במהלך המשחק.</translation>
     </message>
     <message>
         <source>Apply Image Patches</source>
         <comment>settings_load_image_patches</comment>
-        <translation>החלת תיקוני תמונה</translation>
+        <translation>החלת תיקונים על דמויות תקליטור</translation>
     </message>
     <message>
         <source>Automatically applies patches to disc images when they are present, currently only PPF is supported.</source>
         <comment>settings_summary_load_image_patches</comment>
-        <translation>מחיל תיקונים אוטומטית על תמונות דיסק כאשר הם קיימים; כרגע רק PPF נתמך.</translation>
+        <translation>מחיל אוטומטית על דמויות תקליטור תיקונים זמינים. כרגע נתמכים תיקונים בפורמט PPF בלבד.</translation>
     </message>
     <message>
         <source>Read Speedup</source>
@@ -7223,12 +7259,12 @@ ${serial}: המספר הסידורי של המשחק.</translation>
     <message>
         <source>Seek Speedup</source>
         <comment>settings_seek_speedup</comment>
-        <translation>האצת חיפוש</translation>
+        <translation>האצת מעבר בין מיקומים בתקליטור</translation>
     </message>
     <message>
         <source>Speeds up CD-ROM seeks by the specified factor. May improve loading speeds in some games, and break others.</source>
         <comment>settings_summary_seek_speedup</comment>
-        <translation>מאיץ חיפושי CD-ROM במקדם שנקבע. עשוי לשפר את מהירות הטעינה בחלק מהמשחקים ולשבש אחרים.</translation>
+        <translation>מאיץ את המעבר בין מיקומים בתקליטור במקדם שנקבע. עשוי לקצר את זמני הטעינה בחלק מהמשחקים ולשבש אחרים.</translation>
     </message>
     <message>
         <source>Auto-Detect</source>
@@ -7238,7 +7274,7 @@ ${serial}: המספר הסידורי של המשחק.</translation>
     <message>
         <source>No BIOS images found, you must import one first.</source>
         <comment>bios_select_no_images</comment>
-        <translation>לא נמצאו תמונות BIOS. יש לייבא אחת תחילה.</translation>
+        <translation>לא נמצאו קובצי דמות BIOS. יש לייבא קובץ כזה תחילה.</translation>
     </message>
     <message>
         <source>Are you sure you want to remove the BIOS named &apos;%s&apos;? This action is permanent.</source>
@@ -7255,9 +7291,9 @@ ${serial}: המספר הסידורי של המשחק.</translation>
         This image should be dumped from your own console, using tools such as Caetla or Unirom. There are plenty of
         guides available online on how to dump your console&apos;s BIOS.</source>
         <comment>setup_wizard_bios_message</comment>
-        <translation>נדרשת תמונת BIOS של PS1 או PS2 כדי לשחק במשחקים, ואין אפשרות לוותר עליה.
-        יש לחלץ תמונה זו מהקונסולה שלך באמצעות כלים כגון Caetla או Unirom. יש שפע של
-        מדריכים ברשת המסבירים כיצד לחלץ את ה-BIOS של הקונסולה שלך.</translation>
+        <translation>נדרש קובץ דמות BIOS של PS1 או PS2 כדי לשחק במשחקים, ואין אפשרות לוותר עליו.
+        יש לחלץ קובץ זה מהקונסולה שלך באמצעות כלים כגון Caetla או Unirom. יש שפע של
+        מדריכים ברשת המסבירים כיצד לחלץ את ה־BIOS של הקונסולה שלך.</translation>
     </message>
     <message>
         <source>Console</source>
@@ -7302,12 +7338,7 @@ ${serial}: המספר הסידורי של המשחק.</translation>
     <message>
         <source>Speed, latency, rewind and save states</source>
         <comment>settings_tab_emulation_summary</comment>
-        <translation>מהירות, השהיה, הרצה לאחור ושמירות מצב</translation>
-    </message>
-    <message>
-        <source>Renderer, resolution, display and screenshots</source>
-        <comment>settings_tab_video_summary</comment>
-        <translation>מנוע ציור, רזולוציה, תצוגה וצילומי מסך</translation>
+        <translation>מהירות, השהיה, חזרה לאחור ומצבי שמירה</translation>
     </message>
     <message>
         <source>Volume and sound output configuration</source>
@@ -7317,7 +7348,7 @@ ${serial}: המספר הסידורי של המשחק.</translation>
     <message>
         <source>Shader chains and border overlays</source>
         <comment>settings_tab_post_processing_summary</comment>
-        <translation>שרשראות מצללים ושכבות מסגרת</translation>
+        <translation>שרשראות שיידרים ושכבות־על של מסגרות</translation>
     </message>
     <message>
         <source>RetroAchievements account and notifications</source>
@@ -7357,7 +7388,7 @@ ${serial}: המספר הסידורי של המשחק.</translation>
     <message>
         <source>Cheat codes for this game</source>
         <comment>settings_tab_cheats_summary</comment>
-        <translation>קודי רמאות למשחק זה</translation>
+        <translation>קודי צ&apos;יטים למשחק זה</translation>
     </message>
     <message>
         <source>On-screen controller layout and appearance</source>
@@ -7367,7 +7398,7 @@ ${serial}: המספר הסידורי של המשחק.</translation>
     <message>
         <source>Controller type and bindings</source>
         <comment>controller_settings_tab_port_summary</comment>
-        <translation>סוג הבקר ומיפוי לחצנים</translation>
+        <translation>סוג הבקר ומיפויי קלט</translation>
     </message>
     <message>
         <source>Shortcuts for emulator actions</source>
@@ -7397,7 +7428,7 @@ ${serial}: המספר הסידורי של המשחק.</translation>
     <message>
         <source>Imports a new image to the BIOS directory.</source>
         <comment>bios_install_summary</comment>
-        <translation>מייבא תמונה חדשה לתיקיית ה-BIOS.</translation>
+        <translation>מייבא קובץ דמות חדש לתיקיית ה־BIOS.</translation>
     </message>
     <message>
         <source>Delete BIOS</source>
@@ -7407,12 +7438,12 @@ ${serial}: המספר הסידורי של המשחק.</translation>
     <message>
         <source>Selected BIOS Images</source>
         <comment>bios_selected_images</comment>
-        <translation>תמונות BIOS שנבחרו</translation>
+        <translation>קובצי דמות BIOS שנבחרו</translation>
     </message>
     <message>
         <source>Installed BIOS Images</source>
         <comment>bios_installed_images</comment>
-        <translation>תמונות BIOS מותקנות</translation>
+        <translation>קובצי דמות BIOS מותקנים</translation>
     </message>
     <message>
         <source>Unknown / Any Region</source>
@@ -7422,12 +7453,12 @@ ${serial}: המספר הסידורי של המשחק.</translation>
     <message>
         <source>Importing BIOS image…</source>
         <comment>bios_installing</comment>
-        <translation>מייבא תמונת BIOS…</translation>
+        <translation>מייבא קובץ דמות BIOS…</translation>
     </message>
     <message>
         <source>Missing BIOS Image</source>
         <comment>bios_missing_title</comment>
-        <translation>תמונת BIOS חסרה</translation>
+        <translation>חסר קובץ דמות BIOS</translation>
     </message>
     <message>
         <source>A BIOS image is required to start this game.
@@ -7436,11 +7467,11 @@ ${serial}: המספר הסידורי של המשחק.</translation>
 
 Would you like to import one now?</source>
         <comment>bios_missing_message</comment>
-        <translation>נדרשת תמונת BIOS כדי להפעיל משחק זה.
+        <translation>נדרש קובץ דמות BIOS כדי להפעיל משחק זה.
 
 %1$s
 
-האם ברצונך לייבא אחת כעת?</translation>
+האם ברצונך לייבא קובץ כזה כעת?</translation>
     </message>
     <message>
         <source>BIOS Imported</source>
@@ -7450,7 +7481,7 @@ Would you like to import one now?</source>
     <message>
         <source>The BIOS image was imported successfully. Would you like to retry starting the game?</source>
         <comment>bios_import_success_retry</comment>
-        <translation>תמונת ה-BIOS יובאה בהצלחה. האם ברצונך לנסות להפעיל שוב את המשחק?</translation>
+        <translation>קובץ דמות ה־BIOS יובא בהצלחה. האם ברצונך לנסות להפעיל שוב את המשחק?</translation>
     </message>
     <message>
         <source>Internal Resolution</source>
@@ -7460,7 +7491,7 @@ Would you like to import one now?</source>
     <message>
         <source>Upscales the game&apos;s rendering by the specified multiplier.</source>
         <comment>settings_summary_resolution_scale</comment>
-        <translation>מגדיל את הרינדור של המשחק במכפיל שנקבע.</translation>
+        <translation>מגדיל את רזולוציית הרינדור של המשחק לפי המכפיל שנבחר.</translation>
     </message>
     <message>
         <source>Mute CD Audio</source>
@@ -7545,7 +7576,7 @@ Would you like to import one now?</source>
     <message>
         <source>Smooths out the blockiness of magnified textures on 2D objects.</source>
         <comment>settings_summary_sprite_texture_filter</comment>
-        <translation>מחליק את המדרגתיות של מרקמים מוגדלים באובייקטים דו־ממדיים.</translation>
+        <translation>מחליק את המראה הגושי של טקסטורות מוגדלות בעצמים דו־ממדיים.</translation>
     </message>
     <message>
         <source>Widescreen Rendering</source>
@@ -7605,7 +7636,7 @@ Would you like to import one now?</source>
     <message>
         <source>Downsamples the rendered image prior to displaying it. Can improve overall image quality in mixed 2D/3D games.</source>
         <comment>settings_summary_downsample_mode</comment>
-        <translation>מקטין את דגימת התמונה המעובדת לפני הצגתה. עשוי לשפר את איכות התמונה הכוללת במשחקי 2D/3D מעורבים.</translation>
+        <translation>דוגם מחדש את התמונה המרונדרת ברזולוציה נמוכה יותר לפני הצגתה. עשוי לשפר את איכות התמונה במשחקים המשלבים דו־ממד ותלת־ממד.</translation>
     </message>
     <message>
         <source>Show Resolution</source>
@@ -7640,7 +7671,7 @@ Would you like to import one now?</source>
     <message>
         <source>Enables caching of guest textures, required for texture replacement.</source>
         <comment>settings_summary_enable_texture_cache</comment>
-        <translation>מפעיל שמירה במטמון של מרקמי האורח, הנדרשת להחלפת מרקמים.</translation>
+        <translation>מפעיל שמירה במטמון של הטקסטורות מהקונסולה המדומה. פעולה זו נדרשת להחלפת טקסטורות.</translation>
     </message>
     <message>
         <source>Use Old MDEC Routines</source>
@@ -7754,7 +7785,7 @@ Would you like to import one now?</source>
     <message>
         <source>Disable Framebuffer Fetch</source>
         <comment>settings_disable_framebuffer_fetch</comment>
-        <translation>השבתת שליפת framebuffer</translation>
+        <translation>השבתת שליפה ממאגר הפריימים</translation>
     </message>
     <message>
         <source>Disable Texture Buffers</source>
@@ -7824,7 +7855,7 @@ Would you like to import one now?</source>
     <message>
         <source>Round Upscaled Texture Coordinates</source>
         <comment>settings_force_round_texture_coordinates</comment>
-        <translation>עיגול קואורדינטות טקסטורה מוגדלות</translation>
+        <translation>עיגול קואורדינטות של טקסטורות בעת הגדלה</translation>
     </message>
     <message>
         <source>Scaled Interlacing</source>
@@ -7859,7 +7890,7 @@ Would you like to import one now?</source>
     <message>
         <source>Performance enhancement - jumps directly between blocks instead of returning to the dispatcher.</source>
         <comment>settings_summary_recompiler_block_linking</comment>
-        <translation>שיפור ביצועים — מדלג ישירות בין בלוקים במקום לחזור לסדרן.</translation>
+        <translation>משפר ביצועים על ידי מעבר ישיר בין בלוקים, בלי לחזור למנגנון ניתוב הביצוע.</translation>
     </message>
     <message>
         <source>Avoids calls to C++ code, significantly speeding up the recompiler.</source>
@@ -7889,7 +7920,7 @@ Would you like to import one now?</source>
     <message>
         <source>Always copies through the shadow texture. Will reduce performance.</source>
         <comment>settings_summary_disable_texture_copy_to_self</comment>
-        <translation>תמיד מבצע העתקה דרך טקסטורת הצל. יפחית את הביצועים.</translation>
+        <translation>מבצע תמיד את ההעתקה דרך עותק ביניים של הטקסטורה. האפשרות תפחית את הביצועים.</translation>
     </message>
     <message>
         <source>Uses perspective-correct interpolation for colors, which can improve visuals in some games.</source>
@@ -7984,7 +8015,7 @@ Would you like to import one now?</source>
     <message>
         <source>Global settings copied.</source>
         <comment>game_properties_settings_copied</comment>
-        <translation>ההגדרות הכלליות הועתקו.</translation>
+        <translation>ההגדרות הגלובליות הועתקו.</translation>
     </message>
     <message>
         <source>Compatibility</source>
@@ -8009,7 +8040,7 @@ Would you like to import one now?</source>
     <message>
         <source>Publisher</source>
         <comment>game_properties_publisher</comment>
-        <translation>מפרסם</translation>
+        <translation>מוציא לאור</translation>
     </message>
     <message>
         <source>Genre</source>
@@ -8054,12 +8085,12 @@ Would you like to import one now?</source>
     <message>
         <source>Maximum Seek Speedup Cycles</source>
         <comment>settings_max_seek_speedup_cycles</comment>
-        <translation>מחזורי האצת חיפוש מרביים</translation>
+        <translation>מספר המחזורים בהאצה מרבית של המעבר בין מיקומים בתקליטור</translation>
     </message>
     <message>
         <source>Sets the minimum delay for the &apos;Maximum&apos; seek speedup level.</source>
         <comment>settings_summary_max_seek_speedup_cycles</comment>
-        <translation>מגדיר את ההשהיה המינימלית לרמת האצת החיפוש &quot;מרבית&quot;.</translation>
+        <translation>מגדיר את ההשהיה המזערית ברמת ההאצה ״מרבית״ למעבר בין מיקומים בתקליטור.</translation>
     </message>
     <message>
         <source>Skip Duplicate Frames</source>
@@ -8264,7 +8295,7 @@ Would you like to import one now?</source>
     <message>
         <source>Screenshot Format</source>
         <comment>settings_screenshot_format</comment>
-        <translation>תבנית צילום מסך</translation>
+        <translation>פורמט קובץ צילום המסך</translation>
     </message>
     <message>
         <source>Fine Crop Mode</source>
@@ -8334,12 +8365,12 @@ Would you like to import one now?</source>
     <message>
         <source>Disable Mailbox Presentation</source>
         <comment>settings_disable_mailbox_presentation</comment>
-        <translation>השבתת הצגת Mailbox</translation>
+        <translation>השבתת מצב ההצגה Mailbox</translation>
     </message>
     <message>
         <source>Forces the use of FIFO over mailbox presentation, which may be needed for some drivers.</source>
         <comment>settings_summary_disable_mailbox_presentation</comment>
-        <translation>מאלץ שימוש ב־FIFO במקום הצגת Mailbox, שעשוי להידרש במנהלי התקנים מסוימים.</translation>
+        <translation>מאלץ שימוש במצב ההצגה FIFO במקום Mailbox. ייתכן שהדבר נדרש עבור מנהלי התקנים מסוימים.</translation>
     </message>
     <message>
         <source>Time Stretching</source>
@@ -8384,22 +8415,22 @@ Would you like to import one now?</source>
     <message>
         <source>Left Stick</source>
         <comment>touchscreen_controller_left_stick</comment>
-        <translation>מוט שמאלי</translation>
+        <translation>מקל שמאלי</translation>
     </message>
     <message>
         <source>Left Stick Button</source>
         <comment>touchscreen_controller_left_stick_button</comment>
-        <translation>כפתור המוט השמאלי</translation>
+        <translation>כפתור המקל השמאלי</translation>
     </message>
     <message>
         <source>Right Stick</source>
         <comment>touchscreen_controller_right_stick</comment>
-        <translation>מוט ימני</translation>
+        <translation>מקל ימני</translation>
     </message>
     <message>
         <source>Right Stick Button</source>
         <comment>touchscreen_controller_right_stick_button</comment>
-        <translation>כפתור המוט הימני</translation>
+        <translation>כפתור המקל הימני</translation>
     </message>
     <message>
         <source>Start</source>
@@ -8531,7 +8562,7 @@ Would you like to import one now?</source>
     <message>
         <source>Do you want to clear or set a new background image?</source>
         <comment>game_list_background_prompt</comment>
-        <translation>האם לנקות את תמונת הרקע או להגדיר תמונה חדשה?</translation>
+        <translation>האם להסיר את תמונת הרקע או להגדיר תמונה חדשה?</translation>
     </message>
     <message>
         <source>Change</source>
@@ -8566,12 +8597,12 @@ Would you like to import one now?</source>
     <message>
         <source>Analog Stick</source>
         <comment>touchscreen_layout_analog_stick</comment>
-        <translation>מוט אנלוגי</translation>
+        <translation>מקל אנלוגי</translation>
     </message>
     <message>
         <source>Twin Analog Sticks</source>
         <comment>touchscreen_layout_analog_sticks</comment>
-        <translation>שני מוטות אנלוגיים</translation>
+        <translation>שני מקלות אנלוגיים</translation>
     </message>
     <message>
         <source>Light Gun</source>
@@ -8651,7 +8682,7 @@ Would you like to import one now?</source>
     <message>
         <source>Copy Files is the safer, recommended choice because it preserves the old contents. Move Files copies first and removes copied originals only after the new setting is saved.</source>
         <comment>settings_folder_transfer_summary</comment>
-        <translation>העתקת קבצים היא הבחירה הבטוחה יותר והמומלצת, מכיוון שהיא שומרת על התוכן הישן. העברת קבצים מעתיקה תחילה ומסירה את המקורות שהועתקו רק לאחר שמירת ההגדרה החדשה.</translation>
+        <translation>העתקת קבצים היא הבחירה הבטוחה יותר והמומלצת, מכיוון שהיא שומרת על התוכן המקורי. העברת קבצים מעתיקה אותם תחילה ומסירה רק את קובצי המקור שהועתקו, לאחר שמירת ההגדרה החדשה.</translation>
     </message>
     <message>
         <source>Copy Files (Recommended)</source>
@@ -8729,7 +8760,7 @@ Would you like to import one now?</source>
     </message>
     <message>
         <source>Backend:</source>
-        <translation>:מנוע</translation>
+        <translation>מנוע:</translation>
     </message>
     <message>
         <source>Buffer Size:</source>
@@ -8845,7 +8876,7 @@ Would you like to import one now?</source>
     </message>
     <message>
         <source>The audio backend determines how frames produced by the emulator are submitted to the host. Cubeb provides the lowest latency, if you encounter issues, try the SDL backend. The null backend disables all host audio output.</source>
-        <translation>מנוע האודיו קובע כיצד הפריימים שמפיק האמולטור נשלחים למארח. Cubeb מספק את ההשהיה הנמוכה ביותר; אם אתה נתקל בבעיות, נסה את מנוע SDL. מנוע null משבית את כל פלט השמע למארח.</translation>
+        <translation>מנוע האודיו קובע כיצד מסגרות השמע שמפיק האמולטור נשלחות למערכת המארחת. Cubeb מספק את ההשהיה הנמוכה ביותר. אם נתקלת בבעיות, כדאי לנסות את מנוע SDL. מנוע null משבית את כל פלט השמע למארח.</translation>
     </message>
     <message>
         <source>Output Latency</source>
@@ -8929,11 +8960,11 @@ Would you like to import one now?</source>
     </message>
     <message>
         <source>N/A</source>
-        <translation>N/A</translation>
+        <translation>לא רלוונטי</translation>
     </message>
     <message>
         <source>Resets volume back to the global/inherited setting.</source>
-        <translation>מאפס את עוצמת הקול להגדרה הגלובלית/המורשת.</translation>
+        <translation>מאפס את עוצמת הקול להגדרה הגלובלית שממנה היא נגזרת.</translation>
     </message>
     <message>
         <source>Resets volume back to the default, i.e. full.</source>
@@ -8985,7 +9016,7 @@ Would you like to import one now?</source>
     </message>
     <message>
         <source>Resets value back to the global/inherited setting.</source>
-        <translation>מאפס את הערך להגדרה הגלובלית/המורשת.</translation>
+        <translation>מאפס את הערך להגדרה הגלובלית שממנה הוא נגזר.</translation>
     </message>
     <message>
         <source>Resets value back to the default.</source>
@@ -9039,7 +9070,7 @@ Would you like to import one now?</source>
     </message>
     <message>
         <source>Update Available</source>
-        <translation>עדכון קיים</translation>
+        <translation>עדכון זמין</translation>
     </message>
     <message>
         <source>Current Version: </source>
@@ -9051,7 +9082,7 @@ Would you like to import one now?</source>
     </message>
     <message>
         <source>Download Size:</source>
-        <translation>:גודל ההורדה</translation>
+        <translation>גודל ההורדה:</translation>
     </message>
     <message>
         <source>Download and Install...</source>
@@ -9059,11 +9090,11 @@ Would you like to import one now?</source>
     </message>
     <message>
         <source>Skip This Update</source>
-        <translation>דלג על עדכון</translation>
+        <translation>דילוג על עדכון זה</translation>
     </message>
     <message>
         <source>Remind Me Later</source>
-        <translation>הזכר מאוחר יותר</translation>
+        <translation>תזכורת מאוחר יותר</translation>
     </message>
     <message>
         <source>Updater Error</source>
@@ -9091,11 +9122,11 @@ Would you like to import one now?</source>
 %1
 
 You can manually update DuckStation by re-downloading the latest release. Do you want to open the download page now?</source>
-        <translation>נכשל באחזור או בהורדת העדכון:
+        <translation>אחזור העדכון או הורדתו נכשלו:
 
 %1
 
-באפשרותך לעדכן את DuckStation באופן ידני על ידי הורדה מחדש של הגרסה האחרונה. האם לפתוח כעת את דף ההורדה?</translation>
+אפשר לעדכן את DuckStation ידנית על ידי הורדה מחדש של הגרסה האחרונה. האם לפתוח כעת את דף ההורדה?</translation>
     </message>
     <message>
         <source>%1 (%2)</source>
@@ -9111,7 +9142,7 @@ You can manually update DuckStation by re-downloading the latest release. Do you
     </message>
     <message>
         <source>&lt;h2&gt;Save State Warning&lt;/h2&gt;&lt;p&gt;Installing this update will make your save states &lt;b&gt;incompatible&lt;/b&gt;. Please ensure you have saved your games to memory card before installing this update or you will lose progress.&lt;/p&gt;</source>
-        <translation>&lt;h2&gt;אזהרת מצב שמירה&lt;/h2&gt;&lt;p&gt;התקנת עדכון זה תהפוך את מצבי השמירה שלך ל&lt;b&gt;בלתי תואמים&lt;/b&gt;. הקפד לשמור את המשחקים שלך בכרטיס זיכרון לפני התקנת העדכון, אחרת תאבד את ההתקדמות.&lt;/p&gt;</translation>
+        <translation>&lt;h2&gt;אזהרה לגבי מצבי שמירה&lt;/h2&gt;&lt;p&gt;לאחר התקנת עדכון זה מצבי השמירה שלך יהיו &lt;b&gt;לא תואמים&lt;/b&gt;. יש לשמור את ההתקדמות בכרטיס זיכרון לפני התקנת העדכון, אחרת היא תאבד.&lt;/p&gt;</translation>
     </message>
     <message>
         <source>Updater Warning</source>
@@ -9124,7 +9155,7 @@ You can manually update DuckStation by re-downloading the latest release. Do you
     <message>
         <source>Failed to remove updater exe after update:
 %1</source>
-        <translation>נכשל בהסרת קובץ ההרצה של המעדכן לאחר העדכון:
+        <translation>הסרת קובץ ההרצה של המעדכן לאחר העדכון נכשלה:
 %1</translation>
     </message>
 </context>
@@ -9167,7 +9198,7 @@ You can manually update DuckStation by re-downloading the latest release. Do you
     </message>
     <message>
         <source>DuckStation will search for BIOS images in this directory.</source>
-        <translation>DuckStation יחפש תמונות BIOS בתיקייה זו.</translation>
+        <translation>DuckStation יחפש קובצי דמות BIOS בתיקייה זו.</translation>
     </message>
     <message>
         <source>Install BIOS</source>
@@ -9187,11 +9218,11 @@ You can manually update DuckStation by re-downloading the latest release. Do you
     </message>
     <message>
         <source>Device Type:</source>
-        <translation>:סוג התקן</translation>
+        <translation>סוג התקן:</translation>
     </message>
     <message>
         <source>Image Path:</source>
-        <translation>:נתיב תמונה</translation>
+        <translation>נתיב קובץ דמות:</translation>
     </message>
     <message>
         <source>Cartridge Switch On</source>
@@ -9199,7 +9230,7 @@ You can manually update DuckStation by re-downloading the latest release. Do you
     </message>
     <message>
         <source>Allow Image Writes</source>
-        <translation>אפשר כתיבה לתמונה</translation>
+        <translation>אפשר כתיבה לקובץ הדמות</translation>
     </message>
     <message>
         <source>Options</source>
@@ -9223,11 +9254,11 @@ You can manually update DuckStation by re-downloading the latest release. Do you
     </message>
     <message>
         <source>Refreshes the list of BIOS images that can be selected.</source>
-        <translation>מרענן את רשימת תמונות ה־BIOS שניתן לבחור.</translation>
+        <translation>מרענן את רשימת קובצי דמות ה־BIOS שניתן לבחור.</translation>
     </message>
     <message>
         <source>Installs a new BIOS image into the emulator&apos;s BIOS directory.</source>
-        <translation>מתקין תמונת BIOS חדשה בתיקיית ה־BIOS של האמולטור.</translation>
+        <translation>מתקין קובץ דמות BIOS חדש בתיקיית ה־BIOS של האמולטור.</translation>
     </message>
     <message>
         <source>Device Type</source>
@@ -9239,11 +9270,11 @@ You can manually update DuckStation by re-downloading the latest release. Do you
     </message>
     <message>
         <source>Simulates a device plugged into the console&apos;s parallel port. Usually these are flash cartridges, and require some sort of image dump to function.</source>
-        <translation>מדמה התקן המחובר ליציאה המקבילית של הקונסולה. בדרך כלל מדובר במחסניות הבזק, והן דורשות סוג כלשהו של קובץ תמונה כדי לפעול.</translation>
+        <translation>מדמה התקן שמחובר ליציאה המקבילית של הקונסולה. בדרך כלל מדובר במחסניות הבזק, שנדרש קובץ דמות שלהן כדי שיפעלו.</translation>
     </message>
     <message>
         <source>Image Path</source>
-        <translation>:נתיב תמונה</translation>
+        <translation>נתיב קובץ דמות</translation>
     </message>
     <message>
         <source>Empty</source>
@@ -9251,7 +9282,7 @@ You can manually update DuckStation by re-downloading the latest release. Do you
     </message>
     <message>
         <source>Sets the path to the image used for flash cartridges.</source>
-        <translation>מגדיר את הנתיב לתמונה המשמשת למחסניות הבזק.</translation>
+        <translation>מגדיר את הנתיב לקובץ הדמות של מחסנית ההבזק.</translation>
     </message>
     <message>
         <source>Checked</source>
@@ -9263,7 +9294,7 @@ You can manually update DuckStation by re-downloading the latest release. Do you
     </message>
     <message>
         <source>Stores any images made to the cartridge&apos;s flash storage back to the host&apos;s file system. &lt;strong&gt;This will overwrite your cartridge dump,&lt;/strong&gt; you should ensure you have a backup first.</source>
-        <translation>שומר את התמונות שנוצרו באחסון ההבזק של המחסנית במערכת הקבצים של המארח. &lt;strong&gt;פעולה זו תחליף את קובץ תמונת המחסנית,&lt;/strong&gt; לכן יש לוודא שקיים גיבוי מראש.</translation>
+        <translation>שומר כתיבות לאחסון ההבזק של המחסנית במערכת הקבצים של המארח. &lt;strong&gt;פעולה זו תדרוס את קובץ הדמות המקורי של המחסנית,&lt;/strong&gt; לכן יש לוודא שקיים גיבוי מראש.</translation>
     </message>
     <message>
         <source>Logs BIOS calls to printf(). Not all games contain debugging messages.</source>
@@ -9275,7 +9306,7 @@ You can manually update DuckStation by re-downloading the latest release. Do you
     </message>
     <message>
         <source>Select BIOS Image</source>
-        <translation>בחירת תמונת BIOS</translation>
+        <translation>בחירת קובץ דמות BIOS</translation>
     </message>
     <message>
         <source>BIOS Install Error</source>
@@ -9311,7 +9342,7 @@ You can manually update DuckStation by re-downloading the latest release. Do you
     </message>
     <message>
         <source>Select PIO Image</source>
-        <translation>בחירת תמונת PIO</translation>
+        <translation>בחירת קובץ דמות PIO</translation>
     </message>
     <message>
         <source>Unknown</source>
@@ -9376,7 +9407,7 @@ WAV files must be 16-bit stereo and use a sample rate of 44100hz.</source>
     </message>
     <message>
         <source>Preload Image To RAM</source>
-        <translation>טעינה מוקדמת של תמונה ל־RAM</translation>
+        <translation>טעינה מראש של דמות תקליטור ל־RAM</translation>
     </message>
     <message>
         <source>Allocating {} MB memory for precaching...</source>
@@ -9404,7 +9435,7 @@ WAV files must be 16-bit stereo and use a sample rate of 44100hz.</source>
         <source>The game will probably crash now.
 Your dump may be corrupted, or the physical disc is scratched.</source>
         <translation>המשחק כנראה יקרוס כעת.
-קובץ התמונה שלך עלול להיות פגום, או שהתקליטור הפיזי שרוט.</translation>
+קובץ דמות התקליטור שלך עלול להיות פגום, או שהתקליטור הפיזי שרוט.</translation>
     </message>
 </context>
 <context>
@@ -9433,11 +9464,11 @@ Your dump may be corrupted, or the physical disc is scratched.</source>
     </message>
     <message>
         <source>Screenshot Size:</source>
-        <translation>:גודל צילום מסך</translation>
+        <translation>גודל צילום מסך:</translation>
     </message>
     <message>
         <source>Quality:</source>
-        <translation>:איכות</translation>
+        <translation>איכות:</translation>
     </message>
     <message>
         <source>%</source>
@@ -9445,11 +9476,11 @@ Your dump may be corrupted, or the physical disc is scratched.</source>
     </message>
     <message>
         <source>File Name Format:</source>
-        <translation>:תבנית שם הקובץ</translation>
+        <translation>תבנית שם הקובץ:</translation>
     </message>
     <message>
         <source>Save Location:</source>
-        <translation>:מיקום שמירה</translation>
+        <translation>מיקום שמירה:</translation>
     </message>
     <message>
         <source>Browse...</source>
@@ -9465,7 +9496,7 @@ Your dump may be corrupted, or the physical disc is scratched.</source>
     </message>
     <message>
         <source>Backend:</source>
-        <translation>:מנוע</translation>
+        <translation>מנוע:</translation>
     </message>
     <message>
         <source>Container:</source>
@@ -9473,11 +9504,11 @@ Your dump may be corrupted, or the physical disc is scratched.</source>
     </message>
     <message>
         <source>Codec:</source>
-        <translation>:קודק</translation>
+        <translation>קודק:</translation>
     </message>
     <message>
         <source>Bitrate:</source>
-        <translation>:קצב סיביות</translation>
+        <translation>קצב סיביות:</translation>
     </message>
     <message>
         <source> kbps</source>
@@ -9486,7 +9517,7 @@ Your dump may be corrupted, or the physical disc is scratched.</source>
     </message>
     <message>
         <source>Resolution:</source>
-        <translation>:רזולוציה</translation>
+        <translation>רזולוציה:</translation>
     </message>
     <message>
         <source>x</source>
@@ -9542,11 +9573,11 @@ Your dump may be corrupted, or the physical disc is scratched.</source>
     </message>
     <message>
         <source>Screenshot Format</source>
-        <translation>תבנית צילום מסך</translation>
+        <translation>פורמט קובץ צילום המסך</translation>
     </message>
     <message>
         <source>Selects the format which will be used to save screenshots. JPEG produces smaller files, but loses detail.</source>
-        <translation>בוחר את התבנית שבה יישמרו צילומי המסך. JPEG יוצר קבצים קטנים יותר, אך מאבד פרטים.</translation>
+        <translation>בוחר את פורמט הקובץ לשמירת צילומי המסך. JPEG יוצר קבצים קטנים יותר, אך מאבד פרטים.</translation>
     </message>
     <message>
         <source>Screenshot Quality</source>
@@ -9574,7 +9605,7 @@ Your dump may be corrupted, or the physical disc is scratched.</source>
     </message>
     <message>
         <source>Determines the file format used to contain the captured video.</source>
-        <translation>קובע את תבנית הקובץ המשמשת להכיל את הווידאו שנלכד.</translation>
+        <translation>קובע באיזה פורמט יישמר קובץ הווידאו שנלכד.</translation>
     </message>
     <message>
         <source>Video Codec</source>
@@ -9630,7 +9661,7 @@ Your dump may be corrupted, or the physical disc is scratched.</source>
     </message>
     <message>
         <source>Determines the file format used to contain the captured audio.</source>
-        <translation>קובע את תבנית הקובץ המשמשת להכיל את השמע שנלכד.</translation>
+        <translation>קובע באיזה פורמט יישמר קובץ השמע שנלכד.</translation>
     </message>
     <message>
         <source>Audio Codec</source>
@@ -9742,7 +9773,7 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
     </message>
     <message>
         <source>Assembly</source>
-        <translation>Assembly</translation>
+        <translation>אסמבלי</translation>
     </message>
     <message>
         <source>Manual</source>
@@ -9798,11 +9829,11 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
     </message>
     <message>
         <source>{0} and {1} disabled by achievements hardcore mode/safe mode.</source>
-        <translation>{0} ו־{1} הושבתו על ידי מצב הארדקור של ההישגים/מצב בטוח.</translation>
+        <translation>{0} ו־{1} הושבתו עקב מצב Hardcore של ההישגים או מצב בטוח.</translation>
     </message>
     <message>
         <source>{} disabled by achievements hardcore mode/safe mode.</source>
-        <translation>{} הושבת על ידי מצב הארדקור של ההישגים/מצב בטוח.</translation>
+        <translation>השבתה של {} עקב מצב Hardcore של ההישגים או מצב בטוח.</translation>
     </message>
     <message>
         <source>Cheat &apos;{}&apos; applied.</source>
@@ -9810,7 +9841,7 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
     </message>
     <message>
         <source>Failed to parse cheat code</source>
-        <translation>נכשל בניתוח קוד הצ&apos;יט</translation>
+        <translation>פענוח קוד הצ&apos;יט נכשל</translation>
     </message>
 </context>
 <context>
@@ -9828,11 +9859,11 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
     </message>
     <message>
         <source>Region:</source>
-        <translation>:אזור</translation>
+        <translation>אזור:</translation>
     </message>
     <message>
         <source>Frame Rate:</source>
-        <translation>:קצב פריימים</translation>
+        <translation>קצב פריימים:</translation>
     </message>
     <message>
         <source>Fast Boot</source>
@@ -9876,7 +9907,7 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
     </message>
     <message>
         <source>Read Speedup:</source>
-        <translation>:האצת קריאה</translation>
+        <translation>האצת קריאה:</translation>
     </message>
     <message>
         <source>None (Double Speed)</source>
@@ -9912,7 +9943,7 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
     </message>
     <message>
         <source>Seek Speedup:</source>
-        <translation>:האצת חיפוש</translation>
+        <translation>האצת מעבר בין מיקומים בתקליטור:</translation>
     </message>
     <message>
         <source>Installed RAM:</source>
@@ -9944,7 +9975,7 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
     </message>
     <message>
         <source>Apply Image Patches</source>
-        <translation>החלת תיקוני תמונה</translation>
+        <translation>החלת תיקונים על דמויות תקליטור</translation>
     </message>
     <message>
         <source>CPU Emulation</source>
@@ -9952,7 +9983,7 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
     </message>
     <message>
         <source>Execution Mode:</source>
-        <translation>מצב ביצוע</translation>
+        <translation>מצב ביצוע:</translation>
     </message>
     <message>
         <source>Region</source>
@@ -10036,11 +10067,11 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
     </message>
     <message>
         <source>Games give up waiting for vertical blank after a fixed number of loop iterations, which pass faster when overclocking. Scales this timeout to keep games synchronized to vertical blank.</source>
-        <translation>משחקים מפסיקים להמתין לסנכרון אנכי לאחר מספר קבוע של איטרציות לולאה, שחולפות מהר יותר כשהשעון מואץ. התאמת משך ההמתנה הזה שומרת על סנכרון המשחקים לסנכרון האנכי.</translation>
+        <translation>משחקים מפסיקים להמתין למרווח הריקון האנכי לאחר מספר קבוע של איטרציות לולאה, שמסתיימות מהר יותר כשהשעון מואץ. התאמת זמן ההמתנה שומרת על התזמון של המשחקים ביחס למרווח הריקון האנכי.</translation>
     </message>
     <message>
         <source>Loads the game image into RAM. Useful for network paths that may become unreliable during gameplay. In some cases also eliminates stutter when games initiate audio track playback.</source>
-        <translation>טוען את תמונת המשחק ל-RAM. שימושי עבור נתיבי רשת שעלולים להפוך ללא יציבים במהלך המשחק. במקרים מסוימים הוא גם מבטל קרטועים בעת שמשחקים מתחילים להפעיל רצועת שמע.</translation>
+        <translation>טוען את דמות התקליטור של המשחק ל־RAM. שימושי לנתיבי רשת שעלולים להיות בלתי אמינים במהלך המשחק. במקרים מסוימים מבטל גם קרטועים כשהמשחק מתחיל להשמיע רצועת שמע.</translation>
     </message>
     <message>
         <source>CD-ROM Read Speedup</source>
@@ -10056,7 +10087,7 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
     </message>
     <message>
         <source>CD-ROM Seek Speedup</source>
-        <translation>האצת חיפוש CD-ROM</translation>
+        <translation>האצת מעבר בין מיקומים בתקליטור</translation>
     </message>
     <message>
         <source>Reduces the simulated time for the CD-ROM sled to move to different areas of the disc. Can improve loading times, but crash games which do not expect the CD-ROM to operate faster.</source>
@@ -10064,35 +10095,15 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
     </message>
     <message>
         <source>Automatically applies patches to disc images when they are present in the same directory. Currently only PPF patches are supported with this option.</source>
-        <translation>מחיל אוטומטית תיקונים על תמונות דיסק כאשר הם נמצאים באותה תיקייה. אפשרות זו תומכת כרגע רק בתיקוני PPF.</translation>
+        <translation>מחיל אוטומטית תיקונים על דמויות תקליטור כשהתיקונים נמצאים באותה תיקייה. אפשרות זו תומכת כרגע רק בתיקוני PPF.</translation>
     </message>
     <message>
         <source>Automatically switches to the next disc in the game when the game stops the CD-ROM motor. No switch will occur if the last disc in the game is already selected. &lt;strong&gt;Does not work for all games.&lt;/strong&gt;</source>
         <translation>עובר אוטומטית לדיסק הבא במשחק כאשר המשחק עוצר את מנוע ה-CD-ROM. לא יתבצע מעבר אם הדיסק האחרון במשחק כבר נבחר. &lt;strong&gt;לא עובד בכל המשחקים.&lt;/strong&gt;</translation>
     </message>
     <message>
-        <source>Enabling CPU overclocking will break games, cause bugs, reduce performance and can significantly increase system requirements.
-
-By enabling this option you are agreeing to not create any bug reports unless you have confirmed the bug also occurs with overclocking disabled.
-
-This warning will only be shown once.</source>
-        <translation>הפעלת המהרת המעבד תשבור משחקים, תגרום לבאגים, תפחית את הביצועים ועלולה להגדיל משמעותית את דרישות המערכת.
-
-בהפעלת אפשרות זו, אתה מסכים שלא ליצור דוחות באגים אלא אם אישרת שהבאג מתרחש גם כשההמהרה מושבתת.
-
-אזהרה זו תוצג פעם אחת בלבד.</translation>
-    </message>
-    <message>
         <source>CPU Overclocking Warning</source>
         <translation>אזהרה לגבי המהרת המעבד</translation>
-    </message>
-    <message>
-        <source>Yes, I will confirm bugs without overclocking before reporting.</source>
-        <translation>כן, אאשר שהבאגים קיימים ללא המהרה לפני הדיווח.</translation>
-    </message>
-    <message>
-        <source>No, take me back to safety.</source>
-        <translation>לא, החזר אותי למקום בטוח.</translation>
     </message>
     <message>
         <source>%1% (%2MHz)</source>
@@ -10100,7 +10111,7 @@ This warning will only be shown once.</source>
     </message>
     <message>
         <source>Preload Image to RAM</source>
-        <translation>טעינה מוקדמת של תמונה ל־RAM</translation>
+        <translation>טעינה מראש של דמות תקליטור ל־RAM</translation>
     </message>
 </context>
 <context>
@@ -10223,7 +10234,7 @@ Select a controller type above to connect one.</source>
     </message>
     <message>
         <source>Left Analog</source>
-        <translation>אנלוגי שמאלי</translation>
+        <translation>מקל אנלוגי שמאלי</translation>
     </message>
     <message>
         <source>Large Motor</source>
@@ -10255,7 +10266,7 @@ Select a controller type above to connect one.</source>
     </message>
     <message>
         <source>Face Buttons</source>
-        <translation>לחצני פנים</translation>
+        <translation>כפתורים קדמיים</translation>
     </message>
     <message>
         <source>Cross</source>
@@ -10275,7 +10286,7 @@ Select a controller type above to connect one.</source>
     </message>
     <message>
         <source>Right Analog</source>
-        <translation>אנלוגי ימני</translation>
+        <translation>מקל אנלוגי ימני</translation>
     </message>
     <message>
         <source>Small Motor</source>
@@ -10287,7 +10298,7 @@ Select a controller type above to connect one.</source>
     </message>
     <message>
         <source>Analog LED</source>
-        <translation>נורית LED אנלוגית</translation>
+        <translation>נורית מצב אנלוגי</translation>
     </message>
     <message>
         <source>Analog</source>
@@ -10322,7 +10333,7 @@ Select a controller type above to connect one.</source>
     </message>
     <message>
         <source>Left Analog</source>
-        <translation>אנלוגי שמאלי</translation>
+        <translation>מקל אנלוגי שמאלי</translation>
     </message>
     <message>
         <source>L2</source>
@@ -10354,7 +10365,7 @@ Select a controller type above to connect one.</source>
     </message>
     <message>
         <source>Face Buttons</source>
-        <translation>לחצני פנים</translation>
+        <translation>כפתורים קדמיים</translation>
     </message>
     <message>
         <source>Cross</source>
@@ -10374,7 +10385,7 @@ Select a controller type above to connect one.</source>
     </message>
     <message>
         <source>Right Analog</source>
-        <translation>אנלוגי ימני</translation>
+        <translation>מקל אנלוגי ימני</translation>
     </message>
     <message>
         <source>R3</source>
@@ -10492,7 +10503,7 @@ Select a controller type above to connect one.</source>
     </message>
     <message>
         <source>Face Buttons</source>
-        <translation>לחצני פנים</translation>
+        <translation>כפתורים קדמיים</translation>
     </message>
     <message>
         <source>Cross</source>
@@ -10556,7 +10567,7 @@ Select a controller type above to connect one.</source>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;By default, lightguns will use the mouse pointer. To use the mouse, you &lt;span style=&quot; font-weight:700;&quot;&gt;do not&lt;/span&gt; need to configure any bindings apart from the trigger and buttons. Aiming only needs to be set when you want to use multiple mice.&lt;/p&gt;&lt;p&gt;If you want to use a controller, or lightgun which simulates a controller instead of a mouse, then you should bind it to Relative Aiming. Otherwise, Relative Aiming should be &lt;span style=&quot; font-weight:700;&quot;&gt;left unbound&lt;/span&gt;.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;NOTE: &lt;/span&gt;Mouse mapping must be enabled in Global Settings to bind your PC&apos;s mouse.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;כברירת מחדל, אקדחי אור ישתמשו במצביע העכבר. כדי להשתמש בעכבר, &lt;span style=&quot; font-weight:700;&quot;&gt;אין&lt;/span&gt; צורך להגדיר מיפויים מלבד ההדק והלחצנים. יש להגדיר כיוון רק כאשר רוצים להשתמש בכמה עכברים.&lt;/p&gt;&lt;p&gt;אם ברצונך להשתמש בבקר, או באקדח אור המדמה בקר במקום עכבר, יש למפות אותו ל&quot;כיוון יחסי&quot;. אחרת, יש &lt;span style=&quot; font-weight:700;&quot;&gt;להשאיר את הכיוון היחסי ללא מיפוי&lt;/span&gt;.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;הערה: &lt;/span&gt;יש להפעיל את מיפוי העכבר בהגדרות הכלליות כדי למפות את העכבר של המחשב.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;כברירת מחדל, אקדחי אור ישתמשו במצביע העכבר. כדי להשתמש בעכבר, &lt;span style=&quot; font-weight:700;&quot;&gt;אין&lt;/span&gt; צורך להגדיר מיפויים מלבד ההדק והלחצנים. יש להגדיר כיוון רק כאשר רוצים להשתמש בכמה עכברים.&lt;/p&gt;&lt;p&gt;אם ברצונך להשתמש בבקר, או באקדח אור המדמה בקר במקום עכבר, יש למפות אותו ל&quot;כיוון יחסי&quot;. אחרת, יש &lt;span style=&quot; font-weight:700;&quot;&gt;להשאיר את הכיוון היחסי ללא מיפוי&lt;/span&gt;.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;הערה: &lt;/span&gt;יש להפעיל את מיפוי העכבר בהגדרות הגלובליות כדי למפות את העכבר של המחשב.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Down</source>
@@ -10694,7 +10705,7 @@ Select a controller type above to connect one.</source>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;By default, lightguns will use the mouse pointer. To use the mouse, you &lt;span style=&quot; font-weight:700;&quot;&gt;do not&lt;/span&gt; need to configure any bindings apart from the trigger and buttons. Aiming only needs to be set when you want to use multiple mice.&lt;/p&gt;&lt;p&gt;If you want to use a controller, or lightgun which simulates a controller instead of a mouse, then you should bind it to Relative Aiming. Otherwise, Relative Aiming should be &lt;span style=&quot; font-weight:700;&quot;&gt;left unbound&lt;/span&gt;.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;NOTE: &lt;/span&gt;Mouse mapping must be enabled in Global Settings to bind your PC&apos;s mouse.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;כברירת מחדל, אקדחי אור ישתמשו במצביע העכבר. כדי להשתמש בעכבר, &lt;span style=&quot; font-weight:700;&quot;&gt;אין&lt;/span&gt; צורך להגדיר מיפויים מלבד ההדק והלחצנים. יש להגדיר כיוון רק כאשר רוצים להשתמש בכמה עכברים.&lt;/p&gt;&lt;p&gt;אם ברצונך להשתמש בבקר, או באקדח אור המדמה בקר במקום עכבר, יש למפות אותו ל&quot;כיוון יחסי&quot;. אחרת, יש &lt;span style=&quot; font-weight:700;&quot;&gt;להשאיר את הכיוון היחסי ללא מיפוי&lt;/span&gt;.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;הערה: &lt;/span&gt;יש להפעיל את מיפוי העכבר בהגדרות הכלליות כדי למפות את העכבר של המחשב.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;כברירת מחדל, אקדחי אור ישתמשו במצביע העכבר. כדי להשתמש בעכבר, &lt;span style=&quot; font-weight:700;&quot;&gt;אין&lt;/span&gt; צורך להגדיר מיפויים מלבד ההדק והלחצנים. יש להגדיר כיוון רק כאשר רוצים להשתמש בכמה עכברים.&lt;/p&gt;&lt;p&gt;אם ברצונך להשתמש בבקר, או באקדח אור המדמה בקר במקום עכבר, יש למפות אותו ל&quot;כיוון יחסי&quot;. אחרת, יש &lt;span style=&quot; font-weight:700;&quot;&gt;להשאיר את הכיוון היחסי ללא מיפוי&lt;/span&gt;.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;הערה: &lt;/span&gt;יש להפעיל את מיפוי העכבר בהגדרות הגלובליות כדי למפות את העכבר של המחשב.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Relative Aiming</source>
@@ -10750,7 +10761,7 @@ Select a controller type above to connect one.</source>
     <name>ControllerBindingWidget_Mouse</name>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;NOTE: &lt;/span&gt;Mouse mapping must be enabled in Global Settings to bind your PC&apos;s mouse.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;הערה: &lt;/span&gt;יש להפעיל את מיפוי העכבר בהגדרות הכלליות כדי למפות את העכבר של המחשב.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;הערה: &lt;/span&gt;יש להפעיל את מיפוי העכבר בהגדרות הגלובליות כדי למפות את העכבר של המחשב.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Pointer</source>
@@ -10805,7 +10816,7 @@ Select a controller type above to connect one.</source>
     </message>
     <message>
         <source>Face Buttons</source>
-        <translation>לחצני פנים</translation>
+        <translation>כפתורים קדמיים</translation>
     </message>
     <message>
         <source>I</source>
@@ -10868,7 +10879,7 @@ Select a controller type above to connect one.</source>
     </message>
     <message>
         <source>Face Buttons</source>
-        <translation>לחצני פנים</translation>
+        <translation>כפתורים קדמיים</translation>
     </message>
     <message>
         <source>I</source>
@@ -11029,7 +11040,7 @@ Select a controller type above to connect one.</source>
     </message>
     <message>
         <source>Saves supported controllers by serial or device identity so bindings survive port and connection-order changes when possible.</source>
-        <translation>שומר בקרים נתמכים לפי מספר סידורי או זהות התקן, כדי לשמר את הקצאות הלחצנים לאחר שינוי יציאות או סדר החיבור, במידת האפשר.</translation>
+        <translation>שומר מזהים של בקרים נתמכים לפי מספר סידורי או זהות ההתקן, כדי שמיפויי הקלט יישמרו במידת האפשר כשיציאות החיבור או סדר החיבור משתנים.</translation>
     </message>
     <message>
         <source>Use Persistent Device Identifiers</source>
@@ -11065,7 +11076,7 @@ Select a controller type above to connect one.</source>
     </message>
     <message>
         <source>Using raw input improves precision when you bind controller sticks to the mouse pointer. Also enables multiple mice to be used.</source>
-        <translation>שימוש בקלט גולמי משפר את הדיוק בעת מיפוי מוטות הבקר למצביע העכבר. מאפשר גם שימוש בכמה עכברים.</translation>
+        <translation>קלט גולמי משפר את הדיוק בעת מיפוי המקלות האנלוגיים של הבקר למצביע העכבר. הוא גם מאפשר שימוש בכמה עכברים.</translation>
     </message>
     <message>
         <source>Allows sensors such as accelerometers to be mapped to emulated controls. By default sensors will be ignored.</source>
@@ -11077,7 +11088,7 @@ Select a controller type above to connect one.</source>
     </message>
     <message>
         <source>When these options are enabled, input sources and hotkeys can be set in this input profile, and will be used instead of the global source/hotkey configuration. By default, sources and hotkeys are always shared between all profiles.</source>
-        <translation>כאשר אפשרויות אלה מופעלות, ניתן להגדיר מקורות קלט ומקשי קיצור בפרופיל קלט זה, והם ישמשו במקום תצורת המקור ומקשי הקיצור הכללית. כברירת מחדל, מקורות ומקשי קיצור משותפים תמיד לכל הפרופילים.</translation>
+        <translation>כאשר אפשרויות אלה מופעלות, ניתן להגדיר מקורות קלט ומקשי קיצור בפרופיל זה והם ישמשו במקום התצורה הגלובלית שלהם. כברירת מחדל, מקורות הקלט ומקשי הקיצור משותפים תמיד לכל הפרופילים.</translation>
     </message>
     <message>
         <source>Use Profile Input Sources</source>
@@ -11234,7 +11245,7 @@ The &quot;alternate&quot; color is used when analog mode is active.</source>
     </message>
     <message>
         <source>Press To Toggle</source>
-        <translation>לחץ למעבר</translation>
+        <translation>לחיצה להפעלה או לכיבוי</translation>
     </message>
     <message>
         <source>Controller %1 Macro %2</source>
@@ -11331,7 +11342,7 @@ The &quot;alternate&quot; color is used when analog mode is active.</source>
     </message>
     <message>
         <source>Copy Global Settings</source>
-        <translation>העתקת הגדרות כלליות</translation>
+        <translation>העתקת הגדרות גלובליות</translation>
     </message>
     <message>
         <source>Restore Defaults</source>
@@ -11343,7 +11354,7 @@ The &quot;alternate&quot; color is used when analog mode is active.</source>
     </message>
     <message>
         <source>Global Settings</source>
-        <translation>הגדרות כלליות</translation>
+        <translation>הגדרות גלובליות</translation>
     </message>
     <message>
         <source>DuckStation Controller Presets</source>
@@ -11367,7 +11378,7 @@ The &quot;alternate&quot; color is used when analog mode is active.</source>
     </message>
     <message>
         <source>Do you want to copy the current hotkey bindings from global settings to the new controller preset?</source>
-        <translation>האם ברצונך להעתיק את מיפויי מקשי הקיצור הנוכחיים מההגדרות הכלליות לפרופיל הבקר החדש?</translation>
+        <translation>האם ברצונך להעתיק את מיפויי מקשי הקיצור הנוכחיים מההגדרות הגלובליות לפרופיל הבקר החדש?</translation>
     </message>
     <message>
         <source>Load Controller Preset</source>
@@ -11379,9 +11390,9 @@ The &quot;alternate&quot; color is used when analog mode is active.</source>
 All current global bindings will be removed, and the preset bindings loaded.
 
 You cannot undo this action.</source>
-        <translation>האם אתה בטוח שברצונך להחיל את פרופיל הבקר בשם &apos;%1&apos;?
+        <translation>האם להחיל את פרופיל הבקר בשם &apos;%1&apos;?
 
-כל המיפויים הכלליים הנוכחיים יוסרו, והמיפויים של הפרופיל ייטענו.
+כל המיפויים הגלובליים הנוכחיים יוסרו ומיפויי הפרופיל ייטענו.
 
 לא ניתן לבטל פעולה זו.</translation>
     </message>
@@ -11407,11 +11418,11 @@ All bindings and configuration will be lost. You cannot undo this action.</sourc
     </message>
     <message>
         <source>Per-game controller configuration reset to global settings.</source>
-        <translation>תצורת הבקר עבור משחק זה אופסה להגדרות הכלליות.</translation>
+        <translation>תצורת הבקר למשחק זה אופסה להגדרות הגלובליות.</translation>
     </message>
     <message>
         <source>Controller preset reset to global settings.</source>
-        <translation>פרופיל הבקר אופס להגדרות הכלליות.</translation>
+        <translation>פרופיל הבקר אופס להגדרות הגלובליות.</translation>
     </message>
     <message>
         <source>Controller Port %1
@@ -11487,7 +11498,7 @@ All bindings and configuration will be lost. You cannot undo this action.</sourc
     </message>
     <message>
         <source>Cannot change GPU dump state without restarting the system.</source>
-        <translation>לא ניתן לשנות את מצב לכידת ה-GPU בלי להפעיל מחדש את המערכת.</translation>
+        <translation>לא ניתן לעבור בין משחק לשחזור לכידת GPU בלי להפעיל מחדש את המערכת.</translation>
     </message>
     <message>
         <source>Failed to load state: %1</source>
@@ -11501,21 +11512,21 @@ All bindings and configuration will be lost. You cannot undo this action.</sourc
         <source>WARNING: Your game is still saving to the memory card. Continuing to %1 may IRREVERSIBLY DESTROY YOUR MEMORY CARD. We recommend resuming your game and waiting 5 seconds for it to finish saving.
 
 Do you want to %1 anyway?</source>
-        <translation>אזהרה: המשחק שלך עדיין שומר בכרטיס הזיכרון. המשך אל %1 עלול להשמיד את כרטיס הזיכרון שלך באופן בלתי הפיך. אנו ממליצים להמשיך במשחק ולהמתין 5 שניות עד לסיום השמירה.
+        <translation>אזהרה: המשחק עדיין שומר נתונים בכרטיס הזיכרון. ביצוע הפעולה (%1) כעת עלול להשמיד את כרטיס הזיכרון שלך באופן בלתי הפיך. מומלץ לחזור למשחק ולהמתין 5 שניות לסיום השמירה.
 
-האם ברצונך להמשיך אל %1 בכל זאת?</translation>
+האם לבצע את הפעולה (%1) בכל זאת?</translation>
     </message>
     <message>
         <source>Achievement Unlocks Unconfirmed</source>
-        <translation>פתיחות הישגים טרם אושרו</translation>
+        <translation>טרם התקבל אישור על הישגים שנפתחו</translation>
     </message>
     <message>
         <source>%1 achievement unlocks have not been confirmed by the server. Continuing to %2 will result in loss of these unlocks. Once network connectivity has been re-established, these unlocks will be confirmed automatically.
 
 Do you want to %2 anyway?</source>
-        <translation>השרת עדיין לא אישר %1 פתיחות הישגים. המשך אל %2 יגרום לאובדן פתיחות אלה. לאחר חידוש החיבור לרשת, פתיחות אלה יאושרו אוטומטית.
+        <translation>השרת טרם אישר את הרישומים של %1 הישגים שנפתחו. ביצוע הפעולה (%2) כעת יגרום לאובדן הרישומים האלה. לאחר שהחיבור לרשת יתחדש, הם יאושרו אוטומטית.
 
-האם ברצונך להמשיך אל %2 בכל זאת?</translation>
+האם לבצע את הפעולה (%2) בכל זאת?</translation>
     </message>
     <message>
         <source>shut down</source>
@@ -11547,27 +11558,11 @@ This file is approximately 206KB, do you want to download it now?</source>
     </message>
     <message>
         <source>State saved to %1.</source>
-        <translation>המצב נשמר אל %1.</translation>
+        <translation>מצב השמירה נשמר בנתיב %1.</translation>
     </message>
     <message>
         <source>Failed to save state: %1</source>
         <translation>שמירת המצב נכשלה: %1</translation>
-    </message>
-    <message>
-        <source>%1x%2</source>
-        <translation>%1x%2</translation>
-    </message>
-    <message>
-        <source>No Image</source>
-        <translation>אין תמונה</translation>
-    </message>
-    <message>
-        <source>Game: %1 FPS</source>
-        <translation>משחק: %1 FPS</translation>
-    </message>
-    <message>
-        <source>Video: %1 FPS (%2%)</source>
-        <translation>וידאו: %1 FPS (%2%)</translation>
     </message>
 </context>
 <context>
@@ -11586,11 +11581,11 @@ This file is approximately 206KB, do you want to download it now?</source>
     </message>
     <message>
         <source>By default, the downloaded covers will be saved with the game&apos;s title. If this is not desired, you can check the &quot;Use Serial File Names&quot; box below. Using serials instead of game titles will prevent conflicts when multiple regions of the same game are used.</source>
-        <translation>כברירת מחדל, העטיפות שהורדו יישמרו עם שם המשחק. אם אינך מעוניין בכך, ניתן לסמן את התיבה &quot;שימוש בשמות קבצים סידוריים&quot; שלהלן. שימוש במספרים סידוריים במקום בשמות משחקים ימנע התנגשויות כאשר נעשה שימוש באזורים מרובים של אותו משחק.</translation>
+        <translation>כברירת מחדל, העטיפות שהורדו יישמרו לפי שם המשחק. כדי לשנות זאת, אפשר לסמן את התיבה ״שמות קבצים לפי המספר הסידורי של המשחק״ שלהלן. שימוש במספר הסידורי במקום בשם המשחק ימנע התנגשויות כשמשתמשים בכמה גרסאות אזוריות של אותו משחק.</translation>
     </message>
     <message>
         <source>Use Serial File Names</source>
-        <translation>שימוש בשמות קבצים סידוריים</translation>
+        <translation>שמות קבצים לפי המספר הסידורי של המשחק</translation>
     </message>
     <message>
         <source>Waiting to start...</source>
@@ -11602,7 +11597,7 @@ This file is approximately 206KB, do you want to download it now?</source>
     </message>
     <message>
         <source>Close</source>
-        <translation>צא</translation>
+        <translation>סגירה</translation>
     </message>
     <message>
         <source>Download complete.</source>
@@ -11713,7 +11708,7 @@ This file is approximately 206KB, do you want to download it now?</source>
     </message>
     <message>
         <source>Sets the analog stick deadzone, i.e. the fraction of the stick movement which will be ignored.</source>
-        <translation>מגדיר את האזור המת של המקל האנלוגי, כלומר את החלק מתנועת המקל שיתעלם ממנו.</translation>
+        <translation>מגדיר את האזור המת של המקל האנלוגי, כלומר את החלק מתנועת המקל שממנו מתעלמים.</translation>
     </message>
     <message>
         <source>Analog Sensitivity</source>
@@ -11725,19 +11720,19 @@ This file is approximately 206KB, do you want to download it now?</source>
     </message>
     <message>
         <source>Power Transition Frames</source>
-        <translation>פריימי מעבר כוח הנעה</translation>
+        <translation>פריימים למעבר בין דרגות הנעה</translation>
     </message>
     <message>
         <source>Sets the number of frames that the controller will report the transitioning/inbetween state when changing power level.</source>
-        <translation>מגדיר את מספר הפריימים שהבקר ידווח על מצב המעבר/הביניים בעת שינוי רמת כוח ההנעה.</translation>
+        <translation>קובע במשך כמה פריימים הבקר ידווח על מצב הביניים בעת מעבר בין דרגות הנעה.</translation>
     </message>
     <message>
         <source>Brake Transition Frames</source>
-        <translation>פריימי מעבר בלימה</translation>
+        <translation>פריימים למעבר בין דרגות בלימה</translation>
     </message>
     <message>
         <source>Sets the number of frames that the controller will report the transitioning/inbetween state when changing brake level.</source>
-        <translation>מגדיר את מספר הפריימים שהבקר ידווח על מצב המעבר/הביניים בעת שינוי רמת הבלימה.</translation>
+        <translation>קובע במשך כמה פריימים הבקר ידווח על מצב הביניים בעת מעבר בין דרגות בלימה.</translation>
     </message>
 </context>
 <context>
@@ -11819,11 +11814,11 @@ This file is approximately 206KB, do you want to download it now?</source>
     <name>DebuggerWindow</name>
     <message>
         <source>CPU Debugger</source>
-        <translation>מנפה CPU</translation>
+        <translation>מנפה באגים של המעבד</translation>
     </message>
     <message>
         <source>&amp;Debug</source>
-        <translation>&amp;ניפוי</translation>
+        <translation>&amp;ניפוי באגים</translation>
     </message>
     <message>
         <source>Breakpoints</source>
@@ -11839,7 +11834,7 @@ This file is approximately 206KB, do you want to download it now?</source>
     </message>
     <message>
         <source>Disassembly</source>
-        <translation>פירוק</translation>
+        <translation>פענוח הוראות</translation>
     </message>
     <message>
         <source>Registers</source>
@@ -11891,7 +11886,7 @@ This file is approximately 206KB, do you want to download it now?</source>
     </message>
     <message>
         <source>Hit Count</source>
-        <translation>מספר פגיעות</translation>
+        <translation>מספר הפעלות</translation>
     </message>
     <message>
         <source>Stack</source>
@@ -11931,11 +11926,11 @@ This file is approximately 206KB, do you want to download it now?</source>
     </message>
     <message>
         <source>Step Over</source>
-        <translation>דילוג מעל</translation>
+        <translation>צעד מעל</translation>
     </message>
     <message>
         <source>Step &amp;Over</source>
-        <translation>דילוג &amp;מעל</translation>
+        <translation>צ&amp;עד מעל</translation>
     </message>
     <message>
         <source>F10</source>
@@ -11975,7 +11970,7 @@ This file is approximately 206KB, do you want to download it now?</source>
     </message>
     <message>
         <source>&amp;Run To Cursor</source>
-        <translation>&amp;הרצה עד הסמן</translation>
+        <translation>ה&amp;רצה עד הסמן</translation>
     </message>
     <message>
         <source>Ctrl+F10</source>
@@ -11987,7 +11982,7 @@ This file is approximately 206KB, do you want to download it now?</source>
     </message>
     <message>
         <source>&amp;Clear Breakpoints</source>
-        <translation>&amp;ניקוי נקודות עצירה</translation>
+        <translation>ני&amp;קוי נקודות עצירה</translation>
     </message>
     <message>
         <source>Ctrl+Del</source>
@@ -12007,7 +12002,7 @@ This file is approximately 206KB, do you want to download it now?</source>
     </message>
     <message>
         <source>&amp;Go To PC</source>
-        <translation>&amp;מעבר ל־PC</translation>
+        <translation>מע&amp;בר ל־PC</translation>
     </message>
     <message>
         <source>Ctrl+P</source>
@@ -12051,7 +12046,7 @@ This file is approximately 206KB, do you want to download it now?</source>
     </message>
     <message>
         <source>&amp;Dump Address</source>
-        <translation>&amp;הצגת תוכן הכתובת</translation>
+        <translation>הצגת כתובת בחלון ה&amp;זיכרון</translation>
     </message>
     <message>
         <source>Ctrl+D</source>
@@ -12090,20 +12085,20 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
     <message numerus="yes">
         <source>&amp;Nop %n Instruction(s)</source>
         <translation>
-            <numerusform>&amp;החלפת פקודה %n ב־NOP</numerusform>
+            <numerusform>&amp;החלפת פקודה אחת ב־NOP</numerusform>
             <numerusform>&amp;החלפת %n פקודות ב־NOP</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>&amp;Copy %n Instruction(s)</source>
         <translation>
-            <numerusform>&amp;העתקת פקודה %n</numerusform>
-            <numerusform>&amp;העתקת %n פקודות</numerusform>
+            <numerusform>ה&amp;עתקת פקודה אחת</numerusform>
+            <numerusform>ה&amp;עתקת %n פקודות</numerusform>
         </translation>
     </message>
     <message>
         <source>&amp;Follow Load/Store</source>
-        <translation>&amp;מעקב אחר טעינה/שמירה</translation>
+        <translation>מעבר לכתובת &amp;טעינה/כתיבה</translation>
     </message>
     <message>
         <source>Modify Register</source>
@@ -12123,7 +12118,7 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
     </message>
     <message>
         <source>Failed to read the instruction at 0x%1.</source>
-        <translation>נכשל בקריאת הפקודה ב־0x%1.</translation>
+        <translation>קריאת הפקודה ב־0x%1 נכשלה.</translation>
     </message>
     <message>
         <source>Patch Instruction</source>
@@ -12156,7 +12151,7 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
     <message numerus="yes">
         <source>Loaded %n saved breakpoint(s).</source>
         <translation>
-            <numerusform>נטענה נקודת עצירה שמורה %n.</numerusform>
+            <numerusform>נטענה נקודת עצירה שמורה אחת.</numerusform>
             <numerusform>נטענו %n נקודות עצירה שמורות.</numerusform>
         </translation>
     </message>
@@ -12166,15 +12161,15 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
     </message>
     <message>
         <source>Failed to add breakpoint. A breakpoint may already exist at this address.</source>
-        <translation>נכשל בהוספת נקודת עצירה. ייתכן שכבר קיימת נקודת עצירה בכתובת זו.</translation>
+        <translation>הוספת נקודת העצירה נכשלה. ייתכן שכבר קיימת נקודת עצירה בכתובת זו.</translation>
     </message>
     <message>
         <source>Failed to remove breakpoint. This breakpoint may not exist.</source>
-        <translation>נכשל בהסרת נקודת עצירה. ייתכן שנקודת עצירה זו אינה קיימת.</translation>
+        <translation>הסרת נקודת העצירה נכשלה. ייתכן שנקודת עצירה זו אינה קיימת.</translation>
     </message>
     <message>
         <source>Debugger</source>
-        <translation>מנפה</translation>
+        <translation>מנפה באגים</translation>
     </message>
     <message numerus="yes">
         <source>Loaded %n symbol(s) from %1.</source>
@@ -12205,7 +12200,7 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
     </message>
     <message>
         <source>View in &amp;Dump</source>
-        <translation>הצגה ב־&amp;Dump</translation>
+        <translation>הצגה בחלון ה&amp;זיכרון</translation>
     </message>
     <message>
         <source>Go To &amp;Code</source>
@@ -12247,7 +12242,7 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
         <source>Copied %n instruction(s) to the clipboard.</source>
         <comment>CopyRange</comment>
         <translation>
-            <numerusform>הועתקה פקודה %n ללוח.</numerusform>
+            <numerusform>הועתקה פקודה אחת ללוח.</numerusform>
             <numerusform>הועתקו %n פקודות ללוח.</numerusform>
         </translation>
     </message>
@@ -12261,7 +12256,7 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
     </message>
     <message>
         <source>Pattern found at 0x%1 (passed the end of memory).</source>
-        <translation>התבנית נמצאה ב־0x%1 (לאחר סוף הזיכרון).</translation>
+        <translation>התבנית נמצאה ב־0x%1 (לאחר שהחיפוש חזר לתחילת הזיכרון).</translation>
     </message>
     <message>
         <source>Pattern found at 0x%1.</source>
@@ -12308,11 +12303,11 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
     </message>
     <message>
         <source>Load Devices From Save States</source>
-        <translation>טען מכשירים ממצבי משחק</translation>
+        <translation>טעינת התקנים ממצבי שמירה</translation>
     </message>
     <message>
         <source>Pause On Start</source>
-        <translation>השהה על ההתחלה</translation>
+        <translation>השהיה בעת ההפעלה</translation>
     </message>
     <message>
         <source>Save State Compression</source>
@@ -12364,7 +12359,7 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
     </message>
     <message>
         <source>Enable Recompiler Idle Loop Fast Forward</source>
-        <translation>האצה בלולאות המתנה של המהדר מחדש</translation>
+        <translation>הפעלת דילוג על לולאות המתנה באמצעות המהדר מחדש</translation>
     </message>
     <message>
         <source>CD-ROM Mechacon Version</source>
@@ -12376,7 +12371,7 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
     </message>
     <message>
         <source>CD-ROM Max Seek Speedup Cycles</source>
-        <translation>מחזורי האצת חיפוש מרביים של CD-ROM</translation>
+        <translation>מספר המחזורים בהאצה מרבית של המעבר בין מיקומים בתקליטור</translation>
     </message>
     <message>
         <source>CD-ROM Disable Speedup on MDEC</source>
@@ -12431,7 +12426,7 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
     <name>DigitalController</name>
     <message>
         <source>Disable Simultaneous Opposing Cardinal Directions</source>
-        <translation>השבתת כיוונים מנוגדים בו־זמנית</translation>
+        <translation>מניעת קלט בו־זמני בכיוונים מנוגדים</translation>
     </message>
     <message>
         <source>Prevents concurrent left/right or up/down inputs from being presented to the game.</source>
@@ -12504,17 +12499,17 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
         <source>Changing the serial for a game will make it appear as a different game, and will not share save data or settings with the original game.
 
 Clicking Reset will restore the serial back to the value scanned from in the disc image.</source>
-        <translation>שינוי המספר הסידורי של משחק יגרום לו להופיע כמשחק אחר, והוא לא ישתף נתוני שמירה או הגדרות עם המשחק המקורי.
+        <translation>שינוי המספר הסידורי יגרום למשחק להופיע כמשחק אחר, בלי לשתף נתוני שמירה או הגדרות עם המשחק המקורי.
 
-לחיצה על איפוס תשחזר את המספר הסידורי לערך שנסרק מתמונת התקליטור.</translation>
+לחיצה על איפוס תשחזר את המספר הסידורי לערך שנסרק מקובץ דמות התקליטור.</translation>
     </message>
     <message>
         <source>Path:</source>
-        <translation>:נתיב</translation>
+        <translation>נתיב:</translation>
     </message>
     <message>
         <source>New Serial:</source>
-        <translation>:מספר סידורי חדש</translation>
+        <translation>מספר סידורי חדש:</translation>
     </message>
     <message>
         <source>This game currently has a custom serial set.</source>
@@ -12525,15 +12520,15 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     <name>EmptyGameListWidget</name>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;No games in supported formats were found.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;Please add a directory with games to begin.&lt;/p&gt;&lt;p&gt;Game dumps in the following formats will be scanned and listed:&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;לא נמצאו משחקים בתבניות נתמכות.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;הוסף תיקייה המכילה משחקים כדי להתחיל.&lt;/p&gt;&lt;p&gt;קובצי משחק בתבניות הבאות ייסרקו ויוצגו:&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;לא נמצאו משחקים בפורמטים הנתמכים.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;כדי להתחיל, יש להוסיף תיקייה המכילה משחקים.&lt;/p&gt;&lt;p&gt;קובצי דמות של משחקים בפורמטים הבאים ייסרקו ויוצגו:&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Add Game Directory...</source>
-        <translation>הוסף ספריית משחק...</translation>
+        <translation>הוספת תיקיית משחקים...</translation>
     </message>
     <message>
         <source>Scan For New Games</source>
-        <translation>סריקה למשחקים חדשים</translation>
+        <translation>סריקה לאיתור משחקים חדשים</translation>
     </message>
 </context>
 <context>
@@ -12544,11 +12539,11 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     </message>
     <message>
         <source>Fast Forward Speed:</source>
-        <translation>:מהירות הרצה מהירה</translation>
+        <translation>מהירות הרצה מהירה:</translation>
     </message>
     <message>
         <source>Turbo Speed:</source>
-        <translation>:מהירות טורבו</translation>
+        <translation>מהירות טורבו:</translation>
     </message>
     <message>
         <source>Sync To Host Refresh Rate</source>
@@ -12568,7 +12563,7 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     </message>
     <message>
         <source>Rewind Save Frequency:</source>
-        <translation>:תדירות שמירות החזרה לאחור</translation>
+        <translation>תדירות שמירה לחזרה לאחור:</translation>
     </message>
     <message>
         <source> Seconds</source>
@@ -12576,11 +12571,11 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     </message>
     <message>
         <source>Rewind Buffer Size:</source>
-        <translation>:גודל מאגר החזרה לאחור</translation>
+        <translation>גודל מאגר החזרה לאחור:</translation>
     </message>
     <message>
         <source>Normal Speed:</source>
-        <translation>:מהירות רגילה</translation>
+        <translation>מהירות רגילה:</translation>
     </message>
     <message>
         <source>%</source>
@@ -12616,7 +12611,7 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     </message>
     <message>
         <source>Frame Time Buffer:</source>
-        <translation>:מאגר זמן פריים</translation>
+        <translation>מרווח ביטחון בתזמון פריימים:</translation>
     </message>
     <message>
         <source> Milliseconds</source>
@@ -12627,8 +12622,16 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>החזרה לאחור</translation>
     </message>
     <message>
+        <source> Frames</source>
+        <translation> פריימים</translation>
+    </message>
+    <message>
+        <source>Use Software Renderer (Low VRAM Mode)</source>
+        <translation>שימוש במרנדר תוכנה (צריכת VRAM מופחתת)</translation>
+    </message>
+    <message>
         <source>Runahead:</source>
-        <translation>:הרצה מקדימה</translation>
+        <translation>הרצה מקדימה:</translation>
     </message>
     <message>
         <source>Disabled</source>
@@ -12680,7 +12683,7 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     </message>
     <message>
         <source>N/A</source>
-        <translation>N/A</translation>
+        <translation>לא רלוונטי</translation>
     </message>
     <message>
         <source>% (Normal Speed)</source>
@@ -12692,7 +12695,7 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     </message>
     <message>
         <source>Sets the target emulation speed. It is not guaranteed that this speed will be reached, and if not, the emulator will run as fast as it can manage.</source>
-        <translation>מגדיר את מהירות האמולציה היעד. אין הבטחה שהמהירות הזו תושג, ואם לא, האמולטור יפעל במהירות המרבית שהוא מסוגל לה.</translation>
+        <translation>קובע את מהירות היעד של האמולציה. אין הבטחה שהמהירות הזו תושג. אם לא תושג, האמולטור יפעל במהירות המרבית האפשרית.</translation>
     </message>
     <message>
         <source>Fast Forward Speed</source>
@@ -12719,6 +12722,32 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>מסומן</translation>
     </message>
     <message>
+        <source>&lt;b&gt;Enable Rewinding:&lt;/b&gt; Saves state periodically so you can rewind any mistakes while playing.&lt;br&gt; &lt;b&gt;Rewind Save Frequency:&lt;/b&gt; How often a rewind state will be created. Higher frequencies have greater system requirements.&lt;br&gt; &lt;b&gt;Rewind Buffer Size:&lt;/b&gt; How many saves will be kept for rewinding. Higher values have greater memory requirements.</source>
+        <translation>&lt;b&gt;הפעלת החזרה לאחור:&lt;/b&gt; שומר את מצב המשחק מעת לעת, כך שאפשר לחזור לאחור ולתקן טעויות במהלך המשחק.&lt;br&gt; &lt;b&gt;תדירות שמירה לחזרה לאחור:&lt;/b&gt; קובעת באיזו תדירות נשמר מצב לחזרה לאחור. שמירה בתדירות גבוהה יותר דורשת יותר משאבי מערכת.&lt;br&gt; &lt;b&gt;גודל מאגר החזרה לאחור:&lt;/b&gt; קובע כמה מצבים יישמרו לחזרה לאחור. ערך גבוה יותר דורש יותר זיכרון.</translation>
+    </message>
+    <message>
+        <source>Uses the software renderer when creating rewind states to prevent additional VRAM usage. Especially useful when upscaling, as this will significantly reduce the system requirements for rewinding.</source>
+        <translation>משתמש במרנדר תוכנה ליצירת מצבים לחזרה לאחור כדי לחסוך בזיכרון הווידאו. אפשרות זו שימושית במיוחד כשמגדילים את רזולוציית הרינדור, מכיוון שהיא מפחיתה משמעותית את דרישות המערכת לחזרה לאחור.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Rewind for %n frame(s), lasting %1 second(s) will require %2 of RAM and %3 of VRAM.</source>
+        <translation>
+            <numerusform>חזרה לאחור של פריים אחד (%1 שנ׳) דורשת %2 זיכרון RAM ו־%3 זיכרון VRAM.</numerusform>
+            <numerusform>חזרה לאחור של %n פריימים (%1 שנ׳) דורשת %2 זיכרון RAM ו־%3 זיכרון VRAM.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Rewind for %n frame(s), lasting %1 second(s) will require %2 of RAM.</source>
+        <translation>
+            <numerusform>חזרה לאחור של פריים אחד (%1 שנ׳) דורשת %2 זיכרון RAM.</numerusform>
+            <numerusform>חזרה לאחור של %n פריימים (%1 שנ׳) דורשת %2 זיכרון RAM.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Rewind is disabled because runahead is enabled. Runahead will significantly increase system requirements.</source>
+        <translation>החזרה לאחור מושבתת מכיוון שהרצה מקדימה פעילה. הרצה מקדימה מגדילה משמעותית את דרישות המערכת.</translation>
+    </message>
+    <message>
         <source>Waits for your display to refresh before showing each frame. This stops tearing, where the top and bottom of the screen show different frames. &lt;strong&gt;Leave this on if you have a GSync/FreeSync display, or you can still get tearing.&lt;/strong&gt;</source>
         <translation>ממתין לרענון התצוגה לפני הצגת כל פריים. כך נמנעת קריעת תמונה, שבה החלק העליון והחלק התחתון של המסך מציגים פריימים שונים. &lt;strong&gt;יש להשאיר אפשרות זו מופעלת אם יש לך מסך GSync/FreeSync, אחרת עדיין עלולה להופיע קריעת תמונה.&lt;/strong&gt;</translation>
     </message>
@@ -12736,7 +12765,7 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     </message>
     <message>
         <source>Frame Time Buffer</source>
-        <translation>מאגר זמן פריים</translation>
+        <translation>מרווח ביטחון בתזמון פריימים</translation>
     </message>
     <message>
         <source>%1 ms</source>
@@ -12744,7 +12773,7 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     </message>
     <message>
         <source>Specifies the amount of buffer time added, which reduces the additional sleep time introduced. Higher values increase input latency, but decrease the risk of overrun, or missed frames. Lower values require faster hardware.</source>
-        <translation>מציין את כמות זמן המאגר שנוספה, המפחיתה את זמן השינה הנוסף שנוצר. ערכים גבוהים יותר מגדילים את השהיית הקלט, אך מפחיתים את הסיכון לחריגה או לפריימים שהוחמצו. ערכים נמוכים יותר דורשים חומרה מהירה יותר.</translation>
+        <translation>קובע כמה זמן יישמר כמרווח ביטחון, וכך מקצר את ההמתנה הנוספת. ערך גבוה יותר מגדיל את השהיית הקלט, אך מקטין את הסיכון לחריגה מהזמן המוקצב או להחמצת פריימים. ערך נמוך יותר מחייב חומרה מהירה יותר.</translation>
     </message>
     <message>
         <source>Skips the presentation/display of frames that are not unique. Can be combined with driver-level frame generation to increase perceptible frame rate. Can result in worse frame pacing, and is not compatible with syncing to host refresh.</source>
@@ -12759,27 +12788,16 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>שומר את המצב מעת לעת כדי שתוכל לחזור לאחור ולתקן טעויות במהלך המשחק.</translation>
     </message>
     <message>
-        <source>Rewind Save Frequency</source>
-        <translation>תדירות שמירה להרצה לאחור</translation>
-    </message>
-    <message>
         <source>How often a rewind state will be created. Higher frequencies have greater system requirements.</source>
         <translation>באיזו תדירות ייווצר מצב חזרה לאחור. תדירויות גבוהות יותר דורשות יותר משאבי מערכת.</translation>
-    </message>
-    <message>
-        <source>Rewind Buffer Size</source>
-        <translation>גודל מאגר ההרצה לאחור</translation>
     </message>
     <message>
         <source>How much memory will be reserved for rewind states. Determines how far back you can rewind.</source>
         <translation>כמות הזיכרון שתוקצה למצבי חזרה לאחור. קובעת כמה רחוק ניתן לחזור לאחור.</translation>
     </message>
-    <message numerus="yes">
+    <message>
         <source>A %1MB rewind buffer holds %n state(s), allowing you to rewind up to %2 second(s).</source>
-        <translation>
-            <numerusform>מאגר הרצה לאחור בגודל %1MB מכיל מצב אחד ומאפשר להריץ לאחור עד %2 שניות.</numerusform>
-            <numerusform>מאגר הרצה לאחור בגודל %1MB מכיל %n מצבים ומאפשר להריץ לאחור עד %2 שניות.</numerusform>
-        </translation>
+        <translation>מאגר החזרה לאחור בנפח %1 MB מאפשר לשמור מצבים (מספר מצבים: %n) ולחזור לאחור עד %2 שנ׳.</translation>
     </message>
     <message>
         <source>The rewind buffer is too small to hold a single state.</source>
@@ -12803,7 +12821,7 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     </message>
     <message>
         <source>Simulates the system ahead of time and rolls back/replays to reduce input lag. Very high system requirements.</source>
-        <translation>מדמה את המערכת מראש ומבצע חזרה/הפעלה חוזרת כדי להפחית את השהיית הקלט. דרישות מערכת גבוהות מאוד.</translation>
+        <translation>מדמה את המערכת כמה פריימים קדימה, חוזר למצב קודם ומריץ את הפריימים מחדש כדי להפחית את השהיית הקלט. דרישות המערכת גבוהות מאוד.</translation>
     </message>
     <message>
         <source>Use Global Setting [Unlimited]</source>
@@ -12846,7 +12864,7 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     </message>
     <message>
         <source>Used for storing covers in the game grid/Big Picture UIs.</source>
-        <translation>משמשת לאחסון עטיפות בתצוגת רשת המשחקים ובממשקי Big Picture.</translation>
+        <translation>משמשת לאחסון עטיפות בתצוגת הרשת של המשחקים ובממשק של מצב תמונה גדולה.</translation>
     </message>
     <message>
         <source>Game Icons Directory</source>
@@ -12874,11 +12892,11 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     </message>
     <message>
         <source>Patches Directory</source>
-        <translation>תיקיית הטלאים</translation>
+        <translation>תיקיית התיקונים</translation>
     </message>
     <message>
         <source>Stores patch files (.cht) that you have created or imported. These are used in addition to the built-in patch database.</source>
-        <translation>מאחסנת קובצי טלאים (.cht) שיצרת או ייבאת. הם משמשים בנוסף למאגר הטלאים המובנה.</translation>
+        <translation>מאחסנת קובצי תיקונים (.cht) שיצרת או ייבאת. הם משמשים בנוסף למאגר התיקונים המובנה.</translation>
     </message>
     <message>
         <source>Shaders Directory</source>
@@ -12894,7 +12912,7 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     </message>
     <message>
         <source>Searched for SBI/LSD subchannel files, which are required by LibCrypt-protected games, when they are not found next to the disc image.</source>
-        <translation>חיפוש קובצי ערוצי משנה SBI/LSD, הנדרשים למשחקים המוגנים ב-LibCrypt, כאשר הם לא נמצאים לצד קובץ תמונת התקליטור.</translation>
+        <translation>האמולטור מחפש בתיקייה זו קובצי ערוצי משנה מסוג SBI/LSD הנדרשים למשחקים המוגנים ב־LibCrypt, אם הוא לא מוצא אותם לצד קובץ דמות התקליטור.</translation>
     </message>
     <message>
         <source>User Resources Directory</source>
@@ -12902,7 +12920,7 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     </message>
     <message>
         <source>Files placed here override the bundled resources. Also used for custom themes and Big Picture backgrounds.</source>
-        <translation>קבצים שמוצבים כאן מחליפים את המשאבים המצורפים. התיקייה משמשת גם לערכות נושא מותאמות אישית ולרקעים של Big Picture.</translation>
+        <translation>קבצים שמוצבים כאן מחליפים את המשאבים המצורפים. התיקייה משמשת גם לערכות נושא מותאמות אישית ולרקעים של מצב תמונה גדולה.</translation>
     </message>
     <message>
         <source>Browse...</source>
@@ -13064,10 +13082,6 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>9x (עבור 4K)</translation>
     </message>
     <message>
-        <source>A {0} MB rewind buffer holds {1} states, allowing you to rewind up to {2:.2f} seconds.</source>
-        <translation>מאגר הרצה לאחור בגודל {0} MB: מספר מצבים — {1}, משך הרצה לאחור — עד {2:.2f} שניות.</translation>
-    </message>
-    <message>
         <source>Achievement Notifications</source>
         <translation>התראות הישגים</translation>
     </message>
@@ -13081,7 +13095,7 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     </message>
     <message>
         <source>Add Search Directory</source>
-        <translation>הוספת ספריית חיפוש</translation>
+        <translation>הוספת תיקייה לחיפוש משחקים</translation>
     </message>
     <message>
         <source>Add Shader</source>
@@ -13089,7 +13103,7 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     </message>
     <message>
         <source>Adds a new directory to the game search list.</source>
-        <translation>מוסיף ספרייה חדשה לרשימת חיפוש המשחקים.</translation>
+        <translation>מוסיף תיקייה חדשה לרשימת התיקיות שבהן מחפשים משחקים.</translation>
     </message>
     <message>
         <source>Adds a new shader to the chain.</source>
@@ -13101,7 +13115,7 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     </message>
     <message>
         <source>All Time: {}</source>
-        <translation>כל הזמנים: {}</translation>
+        <translation>זמן משחק כולל: {}</translation>
     </message>
     <message>
         <source>Allow Booting Without SBI File</source>
@@ -13117,11 +13131,11 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     </message>
     <message>
         <source>Apply Image Patches</source>
-        <translation>החלת תיקונים על תמונות תקליטור</translation>
+        <translation>החלת תיקונים על דמויות תקליטור</translation>
     </message>
     <message>
         <source>Are you sure you want to clear the current post-processing chain? All configuration will be lost.</source>
-        <translation>האם אתה בטוח שברצונך לנקות את שרשרת עיבוד התמונה הנוכחית? כל ההגדרות יאבדו.</translation>
+        <translation>האם לנקות את שרשרת העיבוד לאחר רינדור הנוכחית? כל ההגדרות יאבדו.</translation>
     </message>
     <message>
         <source>Asks for each button and axis of this controller in turn.</source>
@@ -13129,7 +13143,7 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     </message>
     <message>
         <source>Aspect Ratio</source>
-        <translation>יחסי גובה-רוחב</translation>
+        <translation>יחס גובה־רוחב</translation>
     </message>
     <message>
         <source>Attempts to map the selected port to a chosen controller.</source>
@@ -13169,7 +13183,7 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     </message>
     <message>
         <source>Automatically applies patches to disc images when they are present, currently only PPF is supported.</source>
-        <translation>מחיל תיקונים אוטומטית על תמונות דיסק כאשר הם קיימים; כרגע רק PPF נתמך.</translation>
+        <translation>מחיל אוטומטית על דמויות תקליטור תיקונים זמינים. כרגע נתמכים תיקונים בפורמט PPF בלבד.</translation>
     </message>
     <message>
         <source>Automatically switches to fullscreen mode when the program is started.</source>
@@ -13177,7 +13191,7 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     </message>
     <message>
         <source>Avoids calls to C++ code, significantly speeding up the recompiler.</source>
-        <translation>נמנע מקריאות לקוד C++, ובכך מאיץ משמעותית את הקומפיילר החוזר.</translation>
+        <translation>נמנע מקריאות לקוד C++, ובכך מאיץ משמעותית את המהדר מחדש.</translation>
     </message>
     <message>
         <source>BIOS Directory</source>
@@ -13185,7 +13199,7 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     </message>
     <message>
         <source>BIOS Images</source>
-        <translation>תמונות BIOS</translation>
+        <translation>קובצי דמות BIOS</translation>
     </message>
     <message>
         <source>BIOS Selection</source>
@@ -13225,7 +13239,7 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     </message>
     <message>
         <source>Brings later polygons closer to the camera, in millionths of depth. Reduces flickering of decals.</source>
-        <translation>מקרב למצלמה מצולעים שמצוירים מאוחר יותר, במיליוניות של ערך העומק. מפחית הבהוב של מדבקות.</translation>
+        <translation>מקרב למצלמה מצולעים שמצוירים מאוחר יותר, במיליוניות של ערך העומק. מפחית הבהוב של טקסטורות שמונחות על משטחים.</translation>
     </message>
     <message>
         <source>Buffer Size</source>
@@ -13312,10 +13326,6 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>סגירת התפריט</translation>
     </message>
     <message>
-        <source>Compatibility: </source>
-        <translation>תאימות: </translation>
-    </message>
-    <message>
         <source>Configuration</source>
         <translation>תצורה</translation>
     </message>
@@ -13374,14 +13384,6 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     <message>
         <source>Copy Settings</source>
         <translation>העתקת הגדרות</translation>
-    </message>
-    <message>
-        <source>Copy media capture settings</source>
-        <translation>העתקת הגדרות לכידת מדיה</translation>
-    </message>
-    <message>
-        <source>Copy post-processing settings</source>
-        <translation>העתקת הגדרות עיבוד לאחר רינדור</translation>
     </message>
     <message>
         <source>Cover Settings</source>
@@ -13497,7 +13499,7 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     </message>
     <message>
         <source>Disable Subdirectory Scanning</source>
-        <translation>השבתת סריקת תתי-ספריות</translation>
+        <translation>השבתת סריקת תיקיות משנה</translation>
     </message>
     <message>
         <source>Disabled</source>
@@ -13533,7 +13535,7 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     </message>
     <message>
         <source>Downsamples the rendered image prior to displaying it. Can improve overall image quality in mixed 2D/3D games.</source>
-        <translation>מקטין את דגימת התמונה המעובדת לפני הצגתה. עשוי לשפר את איכות התמונה הכוללת במשחקי 2D/3D מעורבים.</translation>
+        <translation>דוגם מחדש את התמונה המרונדרת ברזולוציה נמוכה יותר לפני הצגתה. עשוי לשפר את איכות התמונה במשחקים המשלבים דו־ממד ותלת־ממד.</translation>
     </message>
     <message>
         <source>Downsampling</source>
@@ -13541,7 +13543,7 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     </message>
     <message>
         <source>Downsampling Display Scale</source>
-        <translation>קנה מידה לתצוגת הקטנת דגימה</translation>
+        <translation>קנה המידה של התצוגה בהקטנת דגימה</translation>
     </message>
     <message>
         <source>Duck icon by icons8 (https://icons8.com/icon/74847/platforms.undefined.short-title)</source>
@@ -13581,19 +13583,19 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     </message>
     <message>
         <source>Enable Recompiler Block Linking</source>
-        <translation>הפעלת קישור בלוקים בקומפיילר החוזר</translation>
+        <translation>הפעלת קישור בלוקים במהדר מחדש</translation>
     </message>
     <message>
         <source>Enable Recompiler ICache</source>
-        <translation>הפעלת ICache בקומפיילר החוזר</translation>
+        <translation>הפעלת מטמון ההוראות במהדר מחדש</translation>
     </message>
     <message>
         <source>Enable Recompiler Idle Loop Fast Forward</source>
-        <translation>האצה בלולאות המתנה של המהדר מחדש</translation>
+        <translation>הפעלת דילוג על לולאות המתנה באמצעות המהדר מחדש</translation>
     </message>
     <message>
         <source>Enable Recompiler Memory Exceptions</source>
-        <translation>הפעלת חריגות זיכרון בקומפיילר החוזר</translation>
+        <translation>הפעלת חריגות זיכרון במהדר מחדש</translation>
     </message>
     <message>
         <source>Enable Region Check</source>
@@ -13609,7 +13611,7 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     </message>
     <message>
         <source>Enable Subdirectory Scanning</source>
-        <translation>הפעלת סריקת תתי-ספריות</translation>
+        <translation>הפעלת סריקת תיקיות משנה</translation>
     </message>
     <message>
         <source>Enable TTY Logging</source>
@@ -13679,7 +13681,7 @@ Error was:</source>
     </message>
     <message>
         <source>Fast Forward Speed</source>
-        <translation>מהירות הרצה קדימה</translation>
+        <translation>מהירות הרצה מהירה</translation>
     </message>
     <message>
         <source>Fast Forward Volume</source>
@@ -13727,7 +13729,7 @@ Error was:</source>
     </message>
     <message>
         <source>Game Slot {0}##game_slot_{0}</source>
-        <translation>חריץ משחק {0}##game_slot_{0}</translation>
+        <translation>משבצת שמירה למשחק {0}##game_slot_{0}</translation>
     </message>
     <message>
         <source>Game compatibility rating copied to clipboard.</source>
@@ -13762,16 +13764,24 @@ Error was:</source>
         <translation>סוג המשחק הועתק ללוח.</translation>
     </message>
     <message>
+        <source>Genre</source>
+        <translation>ז&apos;אנר</translation>
+    </message>
+    <message>
         <source>GitHub Repository</source>
         <translation>מאגר GitHub</translation>
     </message>
     <message>
+        <source>Glacier</source>
+        <translation>קרחון</translation>
+    </message>
+    <message>
         <source>Global Slot {0} - {1}##global_slot_{0}</source>
-        <translation>חריץ גלובלי {0} - {1}##global_slot_{0}</translation>
+        <translation>משבצת שמירה גלובלית {0} - {1}##global_slot_{0}</translation>
     </message>
     <message>
         <source>Global Slot {0}##global_slot_{0}</source>
-        <translation>חריץ גלובלי {0}##global_slot_{0}</translation>
+        <translation>משבצת שמירה גלובלית {0}##global_slot_{0}</translation>
     </message>
     <message>
         <source>Grid</source>
@@ -13790,8 +13800,16 @@ Error was:</source>
         <translation>מסתיר את מצביע העכבר/הסמן כאשר האמולטור נמצא במצב מסך מלא.</translation>
     </message>
     <message>
+        <source>High Contrast</source>
+        <translation>ניגודיות גבוהה</translation>
+    </message>
+    <message>
         <source>Hold</source>
         <translation>החזקה</translation>
+    </message>
+    <message>
+        <source>How many saves will be kept for rewinding. Higher values have greater memory requirements.</source>
+        <translation>קובע כמה מצבים יישמרו לחזרה לאחור. ערך גבוה יותר דורש יותר זיכרון.</translation>
     </message>
     <message>
         <source>How often a rewind state will be created. Higher frequencies have greater system requirements.</source>
@@ -13799,7 +13817,7 @@ Error was:</source>
     </message>
     <message>
         <source>Identifies any new files added to the game directories.</source>
-        <translation>מזהה קבצים חדשים שנוספו לספריות המשחקים.</translation>
+        <translation>מזהה קבצים חדשים שנוספו לתיקיות המשחקים.</translation>
     </message>
     <message>
         <source>If not enabled, the current post processing chain will be ignored.</source>
@@ -13808,6 +13826,14 @@ Error was:</source>
     <message>
         <source>In the form below, specify the URLs to download covers from, with one template URL per line. The following variables are available:</source>
         <translation>בטופס שלהלן, ציין את כתובות ה-URL שמהן יימשכו תמונות עטיפה, כתובת תבנית אחת בכל שורה. המשתנים הבאים זמינים:</translation>
+    </message>
+    <message>
+        <source>Includes the post-processing shaders and border overlay.</source>
+        <translation>כולל את השיידרים לעיבוד לאחר רינדור ואת שכבת־העל של המסגרת.</translation>
+    </message>
+    <message>
+        <source>Includes the video and audio capture options.</source>
+        <translation>כולל את האפשרויות ללכידת וידאו ושמע.</translation>
     </message>
     <message>
         <source>Increases the field of view from 4:3 to the chosen display aspect ratio in 3D games.</source>
@@ -13834,12 +13860,16 @@ Error was:</source>
         <translation>הגדרות הממשק</translation>
     </message>
     <message>
+        <source>Last Played</source>
+        <translation>הופעל לאחרונה</translation>
+    </message>
+    <message>
         <source>Launch a game by selecting a file/disc image.</source>
-        <translation>הפעל משחק על ידי בחירת קובץ או תמונת דיסק.</translation>
+        <translation>מפעיל משחק באמצעות בחירת קובץ או דמות תקליטור.</translation>
     </message>
     <message>
         <source>Launch a game from images scanned from your game directories.</source>
-        <translation>הפעל משחק מתמונות שנסרקו מספריות המשחקים שלך.</translation>
+        <translation>מפעיל משחק מדמויות תקליטור שנמצאו בסריקת תיקיות המשחקים.</translation>
     </message>
     <message>
         <source>Leaderboard Notifications</source>
@@ -13879,7 +13909,7 @@ Error was:</source>
     </message>
     <message>
         <source>Loads the game image into RAM. Useful for network paths that may become unreliable during gameplay.</source>
-        <translation>טוען את תמונת המשחק ל-RAM. שימושי עבור נתיבי רשת שעלולים להפוך ללא אמינים במהלך המשחק.</translation>
+        <translation>טוען את דמות התקליטור של המשחק ל־RAM. שימושי לנתיבי רשת שעלולים להיות בלתי אמינים במהלך המשחק.</translation>
     </message>
     <message>
         <source>Log Level</source>
@@ -13887,7 +13917,7 @@ Error was:</source>
     </message>
     <message>
         <source>Log To Debug Console</source>
-        <translation>רשום למסוף הניפוי</translation>
+        <translation>רישום למסוף ניפוי הבאגים</translation>
     </message>
     <message>
         <source>Log To File</source>
@@ -13895,7 +13925,7 @@ Error was:</source>
     </message>
     <message>
         <source>Log To System Console</source>
-        <translation>רשום למסוף מערכת</translation>
+        <translation>רישום למסוף המערכת</translation>
     </message>
     <message>
         <source>Logging Settings</source>
@@ -13935,11 +13965,15 @@ Error was:</source>
     </message>
     <message>
         <source>Makes games run closer to their console framerate, at a small cost to performance.</source>
-        <translation>גורם למשחקים לרוץ קרוב יותר לקצב הפריימים של הקונסולה שלהם, במחיר קטן של ביצועים.</translation>
+        <translation>גורם למשחקים לפעול בקצב פריימים קרוב יותר לקצב המקורי בקונסולה, במחיר של פגיעה קלה בביצועים.</translation>
     </message>
     <message>
         <source>Maximum amount of video memory used to cache cover art and other images in the Big Picture UI.</source>
         <translation>הכמות המרבית של זיכרון וידאו המשמשת לשמירת עטיפות ותמונות נוספות במטמון במצב תמונה גדולה.</translation>
+    </message>
+    <message>
+        <source>Memory Card</source>
+        <translation>כרטיס זיכרון</translation>
     </message>
     <message>
         <source>Memory Card Directory</source>
@@ -14006,8 +14040,8 @@ Error was:</source>
         <translation>משתיק את השמע בעת מזעור החלון או מעבר ליישום אחר ומחזיר אותו עם החזרה לחלון.</translation>
     </message>
     <message>
-        <source>No Game Selected</source>
-        <translation>לא נבחר משחק</translation>
+        <source>Release Date</source>
+        <translation>תאריך יציאה</translation>
     </message>
     <message>
         <source> (%u MB on disk)</source>
@@ -14042,6 +14076,10 @@ Error was:</source>
         <translation>%.2f שניות</translation>
     </message>
     <message>
+        <source>%d Frames</source>
+        <translation>מספר פריימים: %d</translation>
+    </message>
+    <message>
         <source>%d cycles</source>
         <translation>%d מחזורים</translation>
     </message>
@@ -14063,7 +14101,7 @@ Error was:</source>
     </message>
     <message>
         <source>&lt;not computed&gt;</source>
-        <translation>לא חושב</translation>
+        <translation>&lt;לא חושב&gt;</translation>
     </message>
     <message>
         <source>A cover already exists for this game. Are you sure that you want to overwrite it?</source>
@@ -14091,11 +14129,7 @@ Do you want to delete the save state and boot the game anyway?</source>
     </message>
     <message>
         <source>Achievement Unlocks Unconfirmed</source>
-        <translation>פתיחות הישגים לא מאושרות</translation>
-    </message>
-    <message>
-        <source>Achievements: </source>
-        <translation>הישגים: </translation>
+        <translation>טרם התקבל אישור על הישגים שנפתחו</translation>
     </message>
     <message>
         <source>Activates runahead when analog input changes, which significantly increases system requirements.</source>
@@ -14147,7 +14181,7 @@ Do you want to delete the save state and boot the game anyway?</source>
     </message>
     <message>
         <source>Animates windows opening/closing and changes between views in the Big Picture UI.</source>
-        <translation>מנפיש את פתיחת וסגירת החלונות ואת המעבר בין תצוגות בממשק Big Picture.</translation>
+        <translation>מנפיש פתיחה וסגירה של חלונות ומעברים בין תצוגות בממשק של מצב תמונה גדולה.</translation>
     </message>
     <message>
         <source>Appearance</source>
@@ -14185,7 +14219,7 @@ All bindings and configuration will be lost. You cannot undo this action.</sourc
         <source>Are you sure you want to restore the default settings? Any preferences will be lost.
 
 You cannot undo this action.</source>
-        <translation>האם אתה בטוח שברצונך לשחזר את הגדרות ברירת המחדל? העדפות כלשהן יאבדו.
+        <translation>האם לשחזר את הגדרות ברירת המחדל? כל ההעדפות שהגדרת יאבדו.
 
 לא ניתן לבטל פעולה זו.</translation>
     </message>
@@ -14251,7 +14285,7 @@ You cannot undo this action.</source>
     </message>
     <message>
         <source>Border Overlay</source>
-        <translation>שכבת גבול</translation>
+        <translation>שכבת־על של מסגרת</translation>
     </message>
     <message>
         <source>Bottom: </source>
@@ -14267,7 +14301,7 @@ You cannot undo this action.</source>
     </message>
     <message>
         <source>Change Disc Set Title</source>
-        <translation>שינוי כותרת ערכת דיסקים</translation>
+        <translation>שינוי כותרת אוסף התקליטורים</translation>
     </message>
     <message>
         <source>Change Game Serial</source>
@@ -14355,11 +14389,11 @@ You cannot undo this action.</source>
     </message>
     <message>
         <source>Controller preset &apos;{}&apos; loaded.</source>
-        <translation>קביעת הבקר &apos;{}&apos; נטענה.</translation>
+        <translation>פרופיל הבקר &apos;{}&apos; נטען.</translation>
     </message>
     <message>
         <source>Controller preset &apos;{}&apos; saved.</source>
-        <translation>קביעת הבקר &apos;{}&apos; נשמרה.</translation>
+        <translation>פרופיל הבקר &apos;{}&apos; נשמר.</translation>
     </message>
     <message>
         <source>Controls how dithering is applied in the emulated GPU. True Color disables dithering and produces the nicest looking gradients.</source>
@@ -14367,7 +14401,15 @@ You cannot undo this action.</source>
     </message>
     <message>
         <source>Copies a BIOS image to the configured global BIOS directory.</source>
-        <translation>מעתיק תמונת BIOS לתיקיית ה-BIOS הגלובלית שהוגדרה.</translation>
+        <translation>מעתיק קובץ דמות BIOS לתיקיית ה־BIOS הגלובלית שהוגדרה.</translation>
+    </message>
+    <message>
+        <source>Copy Media Capture Settings</source>
+        <translation>העתקת הגדרות לכידת מדיה</translation>
+    </message>
+    <message>
+        <source>Copy Post-Processing Settings</source>
+        <translation>העתקת הגדרות העיבוד לאחר רינדור</translation>
     </message>
     <message>
         <source>Copy Serial</source>
@@ -14395,7 +14437,7 @@ You cannot undo this action.</source>
     </message>
     <message>
         <source>Create New...</source>
-        <translation>יצירת חדש...</translation>
+        <translation>יצירת פרופיל חדש...</translation>
     </message>
     <message>
         <source>Crops vertex colours to 5:5:5 before modulating with the texture colour, which typically results in more visible banding.</source>
@@ -14471,7 +14513,7 @@ You cannot undo this action.</source>
     </message>
     <message>
         <source>Destination Alpha Blending</source>
-        <translation>ערבוב אלפא של היעד</translation>
+        <translation>מיזוג אלפא של היעד</translation>
     </message>
     <message>
         <source>Determines how long action confirmation messages are displayed on screen.</source>
@@ -14491,7 +14533,7 @@ You cannot undo this action.</source>
     </message>
     <message>
         <source>Determines how much button pressure is ignored before activating the macro.</source>
-        <translation>קובע כמה מלחץ הכפתור יתעלם לפני הפעלת המאקרו.</translation>
+        <translation>קובע את סף הלחץ על הכפתור להפעלת המאקרו.</translation>
     </message>
     <message>
         <source>Determines how much to crop the display area.</source>
@@ -14507,7 +14549,7 @@ You cannot undo this action.</source>
     </message>
     <message>
         <source>Determines the format that screenshots will be saved/compressed with.</source>
-        <translation>קובע את התבנית שבה צילומי המסך יישמרו או יידחסו.</translation>
+        <translation>קובע באיזה פורמט קובץ צילומי המסך יישמרו או יידחסו.</translation>
     </message>
     <message>
         <source>Determines the margin between the edge of the screen and on-screen messages.</source>
@@ -14547,7 +14589,7 @@ You cannot undo this action.</source>
     </message>
     <message>
         <source>Disable Mailbox Presentation</source>
-        <translation>השבתת הצגת Mailbox</translation>
+        <translation>השבתת מצב ההצגה Mailbox</translation>
     </message>
     <message>
         <source>Disable Speedup on MDEC</source>
@@ -14607,7 +14649,7 @@ You cannot undo this action.</source>
     </message>
     <message>
         <source>Dithering</source>
-        <translation>ערבול גוונים</translation>
+        <translation>דיתרינג</translation>
     </message>
     <message>
         <source>Downloads all locked achievement badges while starting the game. This will reduce delays in the images being shown when unlocking achievements.</source>
@@ -14643,7 +14685,7 @@ You cannot undo this action.</source>
     </message>
     <message>
         <source>Enable GPU-based validation when supported by the host&apos;s renderer API. Only for developer use.</source>
-        <translation>מפעיל אימות מבוסס GPU כאשר הוא נתמך על ידי ממשק ה־API של המעבד הגרפי במארח. לשימוש מפתחים בלבד.</translation>
+        <translation>הפעלת אימות מבוסס GPU כשהוא נתמך בממשק ה־API של המרנדר במערכת המארחת. לשימוש מפתחים בלבד.</translation>
     </message>
     <message>
         <source>Enable Global Save States</source>
@@ -14683,7 +14725,7 @@ You cannot undo this action.</source>
     </message>
     <message>
         <source>Enables caching of guest textures, required for texture replacement.</source>
-        <translation>מפעיל שמירה במטמון של מרקמי האורח, הנדרשת להחלפת מרקמים.</translation>
+        <translation>מפעיל שמירה במטמון של הטקסטורות מהקונסולה המדומה. פעולה זו נדרשת להחלפת טקסטורות.</translation>
     </message>
     <message>
         <source>Enables depth testing for semi-transparent polygons. Usually these include shadows, and tend to clip through the ground when depth testing is enabled.</source>
@@ -14703,11 +14745,11 @@ You cannot undo this action.</source>
     </message>
     <message>
         <source>Enables manual fine cropping of the display area, while preserving the aspect ratio of the image. Useful for removing black borders in certain games.</source>
-        <translation>מפעיל חיתוך ידני עדין של אזור התצוגה תוך שמירה על יחס הגובה־רוחב של התמונה. שימושי להסרת גבולות שחורים במשחקים מסוימים.</translation>
+        <translation>מפעיל חיתוך ידני עדין של אזור התצוגה תוך שמירה על יחס הגובה־רוחב של התמונה. שימושי להסרת שוליים שחורים במשחקים מסוימים.</translation>
     </message>
     <message>
         <source>Enables smooth scrolling of menus in the Big Picture UI.</source>
-        <translation>מפעיל גלילה חלקה של תפריטים בממשק Big Picture.</translation>
+        <translation>מפעיל גלילה חלקה של תפריטים בממשק של מצב תמונה גדולה.</translation>
     </message>
     <message>
         <source>Enables the cheats that are selected below.</source>
@@ -14735,7 +14777,7 @@ You cannot undo this action.</source>
     </message>
     <message>
         <source>Enter the name of the controller preset you wish to create.</source>
-        <translation>הזן את שם קביעת הבקר שברצונך ליצור.</translation>
+        <translation>יש להזין שם לפרופיל הבקר החדש.</translation>
     </message>
     <message>
         <source>Error</source>
@@ -14751,7 +14793,7 @@ You cannot undo this action.</source>
     </message>
     <message>
         <source>Exits Big Picture mode, returning to the desktop interface.</source>
-        <translation>יוצא ממצב Big Picture וחוזר לממשק שולחן העבודה.</translation>
+        <translation>יוצא ממצב תמונה גדולה וחוזר לממשק שולחן העבודה.</translation>
     </message>
     <message>
         <source>FMV Chroma Smoothing</source>
@@ -14763,27 +14805,27 @@ You cannot undo this action.</source>
     </message>
     <message>
         <source>Failed to copy cover: {}</source>
-        <translation>נכשל בהעתקת העטיפה: {}</translation>
+        <translation>העתקת העטיפה נכשלה: {}</translation>
     </message>
     <message>
         <source>Failed to delete existing cover: {}</source>
-        <translation>נכשל במחיקת העטיפה הקיימת: {}</translation>
+        <translation>מחיקת העטיפה הקיימת נכשלה: {}</translation>
     </message>
     <message>
         <source>Failed to load resume save state info.</source>
-        <translation>נכשל בטעינת פרטי מצב השמירה להמשך.</translation>
+        <translation>טעינת פרטי מצב השמירה להמשך נכשלה.</translation>
     </message>
     <message>
         <source>Failed to save controller preset &apos;{}&apos;.</source>
-        <translation>נכשל בשמירת קביעת הבקר &apos;{}&apos;.</translation>
+        <translation>שמירת פרופיל הבקר &apos;{}&apos; נכשלה.</translation>
     </message>
     <message>
         <source>Failed to save custom serial.</source>
-        <translation>נכשל בשמירת המספר הסידורי המותאם אישית.</translation>
+        <translation>שמירת המספר הסידורי המותאם אישית נכשלה.</translation>
     </message>
     <message>
         <source>Failed to save custom title.</source>
-        <translation>נכשל בשמירת הכותרת המותאמת אישית.</translation>
+        <translation>שמירת הכותרת המותאמת אישית נכשלה.</translation>
     </message>
     <message>
         <source>Fast Forward Boot</source>
@@ -14799,11 +14841,11 @@ You cannot undo this action.</source>
     </message>
     <message>
         <source>Fast forwards through memory card access, both loading and saving. Can reduce waiting times in games that frequently access memory cards.</source>
-        <translation>מריץ קדימה במהירות את הגישה לכרטיס הזיכרון, הן בטעינה והן בשמירה. הדבר יכול לקצר זמני המתנה במשחקים שניגשים לעיתים קרובות לכרטיסי זיכרון.</translation>
+        <translation>מאיץ את הגישה לכרטיס הזיכרון, הן בטעינה והן בשמירה. יכול לקצר זמני המתנה במשחקים שניגשים לעיתים קרובות לכרטיסי זיכרון.</translation>
     </message>
     <message>
         <source>Fast forwards through the early loading process when fast booting, saving time. Results may vary between games.</source>
-        <translation>מריץ קדימה במהירות את תהליך הטעינה המוקדם בעת אתחול מהיר, ובכך חוסך זמן. התוצאות עשויות להשתנות בין משחקים.</translation>
+        <translation>מאיץ את תהליך הטעינה המוקדם בעת אתחול מהיר, וכך חוסך זמן. התוצאות עשויות להשתנות בין משחקים.</translation>
     </message>
     <message>
         <source>Fast forwards when the game stops updating the screen while reading from the disc. Does not apply to animated loading screens.</source>
@@ -14835,7 +14877,7 @@ You cannot undo this action.</source>
     </message>
     <message>
         <source>Forces the use of FIFO over Mailbox presentation, i.e. double buffering instead of triple buffering. Usually results in worse frame pacing.</source>
-        <translation>מאלץ שימוש ב־FIFO במקום בהצגת Mailbox, כלומר באגירה כפולה במקום באגירה משולשת. בדרך כלל הדבר גורם לתזמון פריימים גרוע יותר.</translation>
+        <translation>מאלץ שימוש במצב ההצגה FIFO במקום Mailbox, כלומר אגירה כפולה במקום משולשת. בדרך כלל הדבר פוגע באחידות תזמון הפריימים.</translation>
     </message>
     <message>
         <source>Frame Rate</source>
@@ -14843,7 +14885,7 @@ You cannot undo this action.</source>
     </message>
     <message>
         <source>Frame Time Buffer</source>
-        <translation>מאגר זמן פריים</translation>
+        <translation>מרווח ביטחון בתזמון פריימים</translation>
     </message>
     <message>
         <source>Game Display</source>
@@ -14874,10 +14916,6 @@ You cannot undo this action.</source>
         <translation>סוג כפתורי בקר המשחק</translation>
     </message>
     <message>
-        <source>Genre: </source>
-        <translation>ז&apos;אנר: </translation>
-    </message>
-    <message>
         <source>Geometry Tolerance</source>
         <translation>סבילות גאומטרית</translation>
     </message>
@@ -14903,7 +14941,7 @@ You cannot undo this action.</source>
     </message>
     <message>
         <source>Hardcore mode will not be enabled until the game is restarted. Do you want to restart the game now?</source>
-        <translation>מצב הארדקור לא יופעל עד שהמשחק יופעל מחדש. האם להפעיל מחדש את המשחק כעת?</translation>
+        <translation>מצב Hardcore לא יופעל עד להפעלה מחדש של המשחק. האם ברצונך להפעיל את המשחק מחדש כעת?</translation>
     </message>
     <message>
         <source>Hash Calculation Failed</source>
@@ -14919,7 +14957,7 @@ You cannot undo this action.</source>
     </message>
     <message>
         <source>If disabled, the shader in this stage will not be applied.</source>
-        <translation>אם מושבת, ה־shader בשלב זה לא יוחל.</translation>
+        <translation>אם האפשרות מושבתת, השיידר בשלב זה לא יוחל.</translation>
     </message>
     <message>
         <source>If enabled, the display will be blended with the transparency of the overlay image.</source>
@@ -14931,7 +14969,7 @@ You cannot undo this action.</source>
     </message>
     <message>
         <source>Ignore Drive Subcode</source>
-        <translation>התעלמות מתת־קוד הכונן</translation>
+        <translation>התעלמות מנתוני ערוץ המשנה של הכונן</translation>
     </message>
     <message>
         <source>Ignores the subchannel provided by the drive when using physical discs, instead always generating subchannel data. Can improve read reliability on some drives.</source>
@@ -14978,14 +15016,6 @@ You cannot undo this action.</source>
         <translation>שפה</translation>
     </message>
     <message>
-        <source>Language: </source>
-        <translation>שפה: </translation>
-    </message>
-    <message>
-        <source>Last Played: </source>
-        <translation>שוחק לאחרונה: </translation>
-    </message>
-    <message>
         <source>Latency Control</source>
         <translation>בקרת השהיה</translation>
     </message>
@@ -14999,7 +15029,7 @@ You cannot undo this action.</source>
     </message>
     <message>
         <source>Leaderboard Trackers</source>
-        <translation>עוקבי לוחות שיאים</translation>
+        <translation>מחווני לוחות תוצאות</translation>
     </message>
     <message>
         <source>Left: </source>
@@ -15035,7 +15065,7 @@ You cannot undo this action.</source>
     </message>
     <message>
         <source>Load Preset</source>
-        <translation>טעינת קביעה</translation>
+        <translation>טעינת פרופיל בקר</translation>
     </message>
     <message>
         <source>Loading Game List...</source>
@@ -15083,7 +15113,7 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>Maximum Seek Speedup Cycles</source>
-        <translation>מחזורי האצת חיפוש מרביים</translation>
+        <translation>מספר המחזורים בהאצה מרבית של המעבר בין מיקומים בתקליטור</translation>
     </message>
     <message>
         <source>Maximum: {}</source>
@@ -15139,11 +15169,19 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>N/A</source>
-        <translation>N/A</translation>
+        <translation>לא רלוונטי</translation>
     </message>
     <message>
         <source>Navigate</source>
         <translation>ניווט</translation>
+    </message>
+    <message>
+        <source>Newsprint</source>
+        <translation>נייר עיתון</translation>
+    </message>
+    <message>
+        <source>Night Garden</source>
+        <translation>גן לילי</translation>
     </message>
     <message>
         <source>No</source>
@@ -15163,7 +15201,7 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>No controller presets available.</source>
-        <translation>אין קביעות בקר זמינות.</translation>
+        <translation>אין פרופילי בקר זמינים.</translation>
     </message>
     <message>
         <source>No devices with LEDs were detected.</source>
@@ -15319,11 +15357,11 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>Overlays or replaces normal triangle drawing with a wireframe/line view.</source>
-        <translation>מכסה או מחליף את ציור המשולשים הרגיל בתצוגת קווי מסגרת/קווים.</translation>
+        <translation>מצייר את קווי המתאר של המשולשים על גבי הציור הרגיל שלהם או במקומו.</translation>
     </message>
     <message>
         <source>PGXP (Precision Geometry Transform Pipeline)</source>
-        <translation>PGXP (צינור שינוי גאומטריה מדויק)</translation>
+        <translation>PGXP (צינור עיבוד להתמרת גאומטריה מדויקת)</translation>
     </message>
     <message>
         <source>PGXP Depth Buffer</source>
@@ -15358,16 +15396,12 @@ Please check your username and password, and try again.</source>
         <translation>מפחית את קצב הפריימים של הממשק בעת מעבר ליישום אחר כדי לחסוך בחשמל.</translation>
     </message>
     <message>
-        <source>Release Date: </source>
-        <translation>תאריך פרסום: </translation>
-    </message>
-    <message>
         <source>Repeats the sequence while the macro is active, instead of playing it once for each press. The current repeat is always finished.</source>
         <translation>חוזר על הרצף כל עוד המאקרו פעיל, במקום לבצע אותו פעם אחת בכל לחיצה. החזרה שכבר התחילה תמיד מתבצעת עד סופה.</translation>
     </message>
     <message>
         <source>Replaces these settings with a previously saved controller preset.</source>
-        <translation>מחליף הגדרות אלה בקביעת בקר שנשמרה קודם לכן.</translation>
+        <translation>מחליף הגדרות אלה בפרופיל בקר שנשמר קודם לכן.</translation>
     </message>
     <message>
         <source>Reset</source>
@@ -15415,7 +15449,7 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>Round Upscaled Texture Coordinates</source>
-        <translation>עיגול קואורדינטות מרקם מוגדלות</translation>
+        <translation>עיגול קואורדינטות של טקסטורות בעת הגדלה</translation>
     </message>
     <message>
         <source>Rounds texture coordinates instead of flooring when upscaling. Can fix misaligned textures in some games, but break others, and is incompatible with texture filtering.</source>
@@ -15447,7 +15481,7 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>Save Controller Preset</source>
-        <translation>שמירת קביעת בקר</translation>
+        <translation>שמירת פרופיל בקר</translation>
     </message>
     <message>
         <source>Save Locations</source>
@@ -15455,7 +15489,7 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>Save Preset</source>
-        <translation>שמירת קביעה</translation>
+        <translation>שמירת פרופיל בקר</translation>
     </message>
     <message>
         <source>Save State Compression</source>
@@ -15479,7 +15513,7 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>Saves supported controllers by serial or device identity so bindings survive port and connection-order changes when possible.</source>
-        <translation>שומר בקרים נתמכים לפי מספר סידורי או זהות התקן, כדי לשמר את הקצאות הלחצנים לאחר שינוי יציאות או סדר החיבור, במידת האפשר.</translation>
+        <translation>שומר מזהים של בקרים נתמכים לפי מספר סידורי או זהות התקן, כדי שמיפויי הקלט יישמרו במידת האפשר כשיציאות החיבור או סדר החיבור משתנים.</translation>
     </message>
     <message>
         <source>Scaled Interlacing</source>
@@ -15511,7 +15545,7 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>Screenshot Format</source>
-        <translation>תבנית צילום מסך</translation>
+        <translation>פורמט קובץ צילום המסך</translation>
     </message>
     <message>
         <source>Screenshot Quality</source>
@@ -15559,7 +15593,7 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>Show Localized Titles</source>
-        <translation>הצגת כותרות מתורגמות</translation>
+        <translation>הצגת כותרות בשפת המקור</translation>
     </message>
     <message>
         <source>Show Messages</source>
@@ -15567,7 +15601,7 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>Show Nearby</source>
-        <translation>הצגת קרובים</translation>
+        <translation>הצגת תוצאות סמוכות</translation>
     </message>
     <message>
         <source>Shows information about input and audio latency in the top-right corner of the display.</source>
@@ -15579,7 +15613,7 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>Shows on-screen-display messages when events occur. Errors and warnings are still displayed regardless of this setting.</source>
-        <translation>מציג הודעות תצוגה על המסך בעת התרחשות אירועים. שגיאות ואזהרות עדיין יוצגו ללא קשר להגדרה זו.</translation>
+        <translation>מציג הודעות על המסך בתגובה לאירועים. שגיאות ואזהרות יוצגו בכל מקרה, ללא קשר להגדרה זו.</translation>
     </message>
     <message>
         <source>Shows the host&apos;s CPU usage of each system thread in the top-right corner of the display.</source>
@@ -15595,7 +15629,11 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>Shows trophy icons in game grid when games have achievements or have been mastered.</source>
-        <translation>מציג סמלי גביעים ברשת המשחקים כאשר למשחקים יש הישגים או כאשר הושלמו במלואם.</translation>
+        <translation>מציג סמלי גביעים ברשת המשחקים למשחקים שיש בהם הישגים, כולל סמל מיוחד למשחקים שבהם נפתחו כל ההישגים.</translation>
+    </message>
+    <message>
+        <source>Size</source>
+        <translation>גודל</translation>
     </message>
     <message>
         <source>Smooth Scrolling</source>
@@ -15607,7 +15645,7 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>Smooths out the blockiness of magnified textures on 2D objects.</source>
-        <translation>מחליק את המדרגתיות של מרקמים מוגדלים באובייקטים דו־ממדיים.</translation>
+        <translation>מחליק את המראה הגושי של טקסטורות מוגדלות בעצמים דו־ממדיים.</translation>
     </message>
     <message>
         <source>Start: {}</source>
@@ -15615,7 +15653,7 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>Starts the application in Big Picture Mode instead of the desktop interface.</source>
-        <translation>מפעיל את היישום במצב Big Picture במקום בממשק שולחן העבודה.</translation>
+        <translation>מפעיל את היישום במצב תמונה גדולה במקום בממשק שולחן העבודה.</translation>
     </message>
     <message>
         <source>Step {} of {}</source>
@@ -15627,15 +15665,19 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>Stops games from timing out while waiting for vertical blank when overclocking.</source>
-        <translation>מונע פקיעת זמן ההמתנה של המשחקים לסנכרון אנכי בעת האצת השעון.</translation>
+        <translation>מונע ממשחקים לחרוג מזמן ההמתנה למרווח הריקון האנכי בעת האצת השעון.</translation>
     </message>
     <message>
         <source>Stores the current settings to a controller preset.</source>
-        <translation>שומר את ההגדרות הנוכחיות בקביעת בקר.</translation>
+        <translation>שומר את ההגדרות הנוכחיות בפרופיל בקר.</translation>
     </message>
     <message>
         <source>Subframes</source>
         <translation>תת־פריימים</translation>
+    </message>
+    <message>
+        <source>Synthwave</source>
+        <translation>סינת׳ווייב</translation>
     </message>
     <message>
         <source>Texture Cache Size</source>
@@ -15644,6 +15686,14 @@ Please check your username and password, and try again.</source>
     <message>
         <source>The button to hold or toggle.</source>
         <translation>הכפתור שיוחזק לחוץ או יילחץ וישוחרר לסירוגין.</translation>
+    </message>
+    <message>
+        <source>The configuration for this game will be replaced by the current global settings.
+
+Any current setting values will be overwritten.</source>
+        <translation>הגדרות המשחק הזה יוחלפו בהגדרות הגלובליות הנוכחיות.
+
+כל ערכי ההגדרות הנוכחיים יידרסו.</translation>
     </message>
     <message>
         <source>The inputs this macro plays, recorded or set up from a single button.</source>
@@ -15660,10 +15710,6 @@ Please check your username and password, and try again.</source>
     <message>
         <source>This game was not scanned by DuckStation. Some functionality is not available.</source>
         <translation>משחק זה לא נסרק על ידי DuckStation. חלק מהפונקציות אינן זמינות.</translation>
-    </message>
-    <message>
-        <source>Time Played: </source>
-        <translation>זמן משחק: </translation>
     </message>
     <message>
         <source>Toggle Case</source>
@@ -15691,7 +15737,7 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>Trigger</source>
-        <translation>הדק</translation>
+        <translation>קלט הפעלה</translation>
     </message>
     <message>
         <source>Use OSD Scale</source>
@@ -15771,7 +15817,7 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>Writes backgrounds that can be replaced to the dump directory.</source>
-        <translation>כותב רקעים שניתן להחליף לתיקיית ה־dump.</translation>
+        <translation>שומר רקעים שניתן להחליף בתיקיית הייצוא.</translation>
     </message>
     <message>
         <source>Xbox</source>
@@ -15783,7 +15829,7 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>Yes, {} now and risk memory card corruption.</source>
-        <translation>כן, {} כעת ובכך להסתכן בפגיעה בכרטיס הזיכרון.</translation>
+        <translation>כן, לבצע את הפעולה ({}) כעת ולהסתכן בהשחתת כרטיס הזיכרון.</translation>
     </message>
     <message>
         <source>{0} inputs, {1} frames</source>
@@ -15803,7 +15849,7 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>{} unpinned.</source>
-        <translation>{} בוטל ההצמדה שלו.</translation>
+        <translation>ההצמדה של {} בוטלה.</translation>
     </message>
     <message>
         <source>PGXP Geometry Correction</source>
@@ -15835,7 +15881,7 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>Pause On Start</source>
-        <translation>השהה בעת ההתחלה</translation>
+        <translation>השהיה בעת ההפעלה</translation>
     </message>
     <message>
         <source>Pauses the emulator when a controller with bindings is disconnected.</source>
@@ -15919,7 +15965,7 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>Preload Images to RAM</source>
-        <translation>טעינת תמונות מראש ל-RAM</translation>
+        <translation>טעינה מראש של דמויות תקליטור ל־RAM</translation>
     </message>
     <message>
         <source>Preload Replacement Textures</source>
@@ -15935,7 +15981,7 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>Press To Toggle</source>
-        <translation>לחץ להחלפה</translation>
+        <translation>לחיצה להפעלה או לכיבוי</translation>
     </message>
     <message>
         <source>Prevents inputs from being processed when another application is active.</source>
@@ -15975,7 +16021,7 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>Quick Message Duration</source>
-        <translation>משך הודעה מהירה</translation>
+        <translation>משך הצגת הודעות על פעולות</translation>
     </message>
     <message>
         <source>Quick Save</source>
@@ -15991,7 +16037,7 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>Recompiler Fast Memory Access</source>
-        <translation>גישה מהירה לזיכרון בקומפיילר החוזר</translation>
+        <translation>גישה מהירה לזיכרון במהדר מחדש</translation>
     </message>
     <message>
         <source>Reduce Input Latency</source>
@@ -16003,7 +16049,7 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>Reduces hitches in emulation by reading/decompressing CD data asynchronously on a worker thread.</source>
-        <translation>מפחית קפיצות באמולציה באמצעות קריאה ופענוח דחיסה של נתוני CD באופן אסינכרוני בתהליכון עבודה.</translation>
+        <translation>מפחית קרטועים באמולציה באמצעות קריאה או ביטול דחיסה של נתוני תקליטור באופן אסינכרוני בתהליכון עבודה.</translation>
     </message>
     <message>
         <source>Reduces input latency by delaying the start of frame until closer to the presentation time.</source>
@@ -16032,10 +16078,6 @@ Please check your username and password, and try again.</source>
     <message>
         <source>Region</source>
         <translation>אזור</translation>
-    </message>
-    <message>
-        <source>Region: </source>
-        <translation>אזור: </translation>
     </message>
     <message>
         <source>Reload Shaders</source>
@@ -16071,7 +16113,7 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>Renames existing save states when saving to a backup file.</source>
-        <translation>משנה את שמות מצבי השמירה הקיימים בעת שמירה בקובץ גיבוי.</translation>
+        <translation>משנה את שמו של מצב השמירה הקיים לשם קובץ גיבוי בעת שמירת מצב חדש.</translation>
     </message>
     <message>
         <source>Rendering</source>
@@ -16099,7 +16141,7 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>Reset Unpromoted Achievement Unlocks</source>
-        <translation>איפוס פתיחות של הישגים שטרם קודמו</translation>
+        <translation>איפוס סטטוס הפתיחה של הישגים שטרם קודמו</translation>
     </message>
     <message>
         <source>Resets all configuration to defaults (including bindings).</source>
@@ -16143,7 +16185,23 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>Rewind Save Frequency</source>
-        <translation>תדירות שמירת חזרה לאחור</translation>
+        <translation>תדירות שמירה לחזרה לאחור</translation>
+    </message>
+    <message>
+        <source>Rewind Save Slots</source>
+        <translation>מקומות שמירה לחזרה לאחור</translation>
+    </message>
+    <message>
+        <source>Rewind for {0} frames, lasting {1:.2f} seconds will require {2} of RAM and {3} of VRAM.</source>
+        <translation>חזרה לאחור של {0} פריימים ({1:.2f} שנ׳) דורשת {2} זיכרון RAM ו־{3} זיכרון VRAM.</translation>
+    </message>
+    <message>
+        <source>Rewind for {0} frames, lasting {1:.2f} seconds will require {2} of RAM.</source>
+        <translation>חזרה לאחור של {0} פריימים ({1:.2f} שנ׳) דורשת {2} זיכרון RAM.</translation>
+    </message>
+    <message>
+        <source>Rewind is disabled because runahead is enabled. Runahead will significantly increase system requirements.</source>
+        <translation>החזרה לאחור מושבתת מכיוון שהרצה מקדימה פעילה. הרצה מקדימה מגדילה משמעותית את דרישות המערכת.</translation>
     </message>
     <message>
         <source>Rewind is not enabled. Please note that enabling rewind may significantly increase system requirements.</source>
@@ -16195,15 +16253,15 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>Scan For New Games</source>
-        <translation>סריקה אחר משחקים חדשים</translation>
+        <translation>סריקה לאיתור משחקים חדשים</translation>
     </message>
     <message>
         <source>Scanning Subdirectories</source>
-        <translation>סורק תתי-ספריות</translation>
+        <translation>סורק תיקיות משנה</translation>
     </message>
     <message>
         <source>Search Directories</source>
-        <translation>ספריות חיפוש</translation>
+        <translation>תיקיות לחיפוש משחקים</translation>
     </message>
     <message>
         <source>Search on redump.info</source>
@@ -16211,7 +16269,7 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>Seek Speedup</source>
-        <translation>האצת חיפוש</translation>
+        <translation>האצת מעבר בין מיקומים בתקליטור</translation>
     </message>
     <message>
         <source>Select</source>
@@ -16219,7 +16277,7 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>Select BIOS Image</source>
-        <translation>בחירת תמונת BIOS</translation>
+        <translation>בחירת קובץ דמות BIOS</translation>
     </message>
     <message>
         <source>Select Device</source>
@@ -16235,7 +16293,7 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>Select Disc Image</source>
-        <translation>בחר תמונת משחק</translation>
+        <translation>בחירת דמות תקליטור</translation>
     </message>
     <message>
         <source>Select Disc for {}</source>
@@ -16251,11 +16309,11 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>Select from the list of preset borders, or manually specify a custom configuration.</source>
-        <translation>בחר מתוך רשימת גבולות מוגדרים מראש, או ציין ידנית תצורה מותאמת אישית.</translation>
+        <translation>בחר מסגרת מהרשימה המוגדרת מראש, או ציין ידנית תצורה מותאמת אישית.</translation>
     </message>
     <message>
         <source>Selected Preset</source>
-        <translation>קביעה מוגדרת מראש שנבחרה</translation>
+        <translation>ערכת מסגרת שנבחרה</translation>
     </message>
     <message>
         <source>Selects between Xbox/PlayStation button icons in the footer and input binding.</source>
@@ -16271,7 +16329,7 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>Selects the color style to be used for Big Picture UI.</source>
-        <translation>בוחר את סגנון הצבעים שישמש בממשק Big Picture.</translation>
+        <translation>בוחר את סגנון הצבעים בממשק של מצב תמונה גדולה.</translation>
     </message>
     <message>
         <source>Selects the font used for UI text.</source>
@@ -16279,7 +16337,7 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>Selects the font used for the performance overlay.</source>
-        <translation>בוחר את הגופן שישמש בשכבת הביצועים.</translation>
+        <translation>בוחר את הגופן של שכבת־העל לנתוני ביצועים.</translation>
     </message>
     <message>
         <source>Selects the percentage of the normal clock speed the emulated hardware will run at.</source>
@@ -16291,7 +16349,7 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>Selects the resolution scale that will be applied to the final image. 1x will downsample to the original console resolution.</source>
-        <translation>בוחר את קנה המידה של הרזולוציה שיוחל על התמונה הסופית. 1x יקטין את הדגימה לרזולוציית הקונסולה המקורית.</translation>
+        <translation>בוחר את קנה המידה של הרזולוציה שיוחל על התמונה הסופית. בערך 1× התמונה תידגם מחדש ברזולוציה המקורית של הקונסולה.</translation>
     </message>
     <message>
         <source>Selects the resolution to use in fullscreen modes.</source>
@@ -16303,7 +16361,7 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>Selects the screen location for challenge/progress indicators, and leaderboard trackers.</source>
-        <translation>בוחר את מיקום מחווני האתגרים/ההתקדמות ועוקבי לוחות התוצאות במסך.</translation>
+        <translation>בוחר היכן במסך יופיעו מחווני האתגרים, ההתקדמות ולוחות התוצאות.</translation>
     </message>
     <message>
         <source>Selects the type of emulated controller for this port.</source>
@@ -16327,7 +16385,7 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>Session: {}</source>
-        <translation>הפעלה: {}</translation>
+        <translation>זמן משחק בהפעלה הנוכחית: {}</translation>
     </message>
     <message>
         <source>Set Cover Image</source>
@@ -16339,7 +16397,7 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>Sets a threshold for discarding the emulated depth buffer. May help in some games.</source>
-        <translation>מגדיר סף להשלכת מאגר העומק המדומה. עשוי לסייע בחלק מהמשחקים.</translation>
+        <translation>מגדיר את הסף לניקוי מאגר העומק המדומה. עשוי לסייע בחלק מהמשחקים.</translation>
     </message>
     <message>
         <source>Sets the custom scale percentage for achievement notifications.</source>
@@ -16351,7 +16409,7 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>Sets the fast forward speed. It is not guaranteed that this speed will be reached on all systems.</source>
-        <translation>מגדיר את מהירות ההרצה קדימה. לא מובטח שמהירות זו תושג בכל המערכות.</translation>
+        <translation>מגדיר את מהירות ההרצה המהירה. לא מובטח שמהירות זו תושג בכל המערכות.</translation>
     </message>
     <message>
         <source>Sets the minimum delay for the &apos;Maximum&apos; read speedup level.</source>
@@ -16359,11 +16417,11 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>Sets the minimum delay for the &apos;Maximum&apos; seek speedup level.</source>
-        <translation>מגדיר את ההשהיה המינימלית לרמת האצת החיפוש &quot;מרבית&quot;.</translation>
+        <translation>מגדיר את ההשהיה המזערית ברמת ההאצה ״מרבית״ למעבר בין מיקומים בתקליטור.</translation>
     </message>
     <message>
         <source>Sets the target emulation speed. It is not guaranteed that this speed will be reached on all systems.</source>
-        <translation>מגדיר את מהירות האמולציה היעד. לא מובטח שמהירות זו תושג בכל המערכות.</translation>
+        <translation>מגדיר את מהירות היעד של האמולציה. לא מובטח שמהירות זו תושג בכל המערכות.</translation>
     </message>
     <message>
         <source>Sets the turbo speed. It is not guaranteed that this speed will be reached on all systems.</source>
@@ -16375,7 +16433,7 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>Sets which sort of memory card image will be used for slot {}.</source>
-        <translation>מגדיר איזה סוג תמונת כרטיס זיכרון ישמש עבור חריץ {}.</translation>
+        <translation>קובע איזה סוג קובץ של כרטיס זיכרון ישמש במשבצת {}.</translation>
     </message>
     <message>
         <source>Setting {} binding {}.</source>
@@ -16503,11 +16561,7 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>Simulates the system ahead of time and rolls back/replays to reduce input lag. Very high system requirements.</source>
-        <translation>מדמה את המערכת מראש ומבצע חזרה לאחור/הפעלה חוזרת כדי להפחית את השהיית הקלט. דרישות מערכת גבוהות מאוד.</translation>
-    </message>
-    <message>
-        <source>Size: </source>
-        <translation>גודל: </translation>
+        <translation>מדמה את המערכת כמה פריימים קדימה, חוזר למצב קודם ומריץ את הפריימים מחדש כדי להפחית את השהיית הקלט. דרישות המערכת גבוהות מאוד.</translation>
     </message>
     <message>
         <source>Skip</source>
@@ -16519,7 +16573,7 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>Skips over the busy loop that games use to wait for vertical blank.</source>
-        <translation>מדלג על לולאת ההמתנה שבה משחקים משתמשים כדי להמתין לסנכרון אנכי.</translation>
+        <translation>מדלג על הלולאה שבה המשחק ממתין למרווח הריקון האנכי.</translation>
     </message>
     <message>
         <source>Skips the presentation/display of frames that are not unique. Can result in worse frame pacing.</source>
@@ -16555,7 +16609,7 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>Specifies the amount of buffer time added, which reduces the additional sleep time introduced.</source>
-        <translation>מציין את זמן המאגר שנוסף, המפחית את זמן השינה הנוסף.</translation>
+        <translation>קובע כמה זמן יישמר כמרווח ביטחון, וכך מקצר את ההמתנה הנוספת.</translation>
     </message>
     <message>
         <source>Spectator Mode</source>
@@ -16571,7 +16625,7 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>Speeds up CD-ROM seeks by the specified factor. May improve loading speeds in some games, and break others.</source>
-        <translation>מאיץ חיפושי CD-ROM במקדם שנקבע. עשוי לשפר את מהירות הטעינה בחלק מהמשחקים ולשבש אחרים.</translation>
+        <translation>מאיץ את המעבר בין מיקומים בתקליטור במקדם שנקבע. עשוי לקצר את זמני הטעינה בחלק מהמשחקים ולשבש אחרים.</translation>
     </message>
     <message>
         <source>Sprite Texture Filtering</source>
@@ -16607,7 +16661,7 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>Start In Big Picture Mode</source>
-        <translation>התחלה במצב Big Picture</translation>
+        <translation>הפעלה במצב תמונה גדולה</translation>
     </message>
     <message>
         <source>Start a game from a disc in your PC&apos;s DVD drive.</source>
@@ -16687,7 +16741,7 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>The audio backend determines how frames produced by the emulator are submitted to the host.</source>
-        <translation>מנוע האודיו קובע כיצד פריימים שיוצרו על ידי האמולטור נשלחים למארח.</translation>
+        <translation>מנוע האודיו קובע כיצד מסגרות השמע שהאמולטור מפיק נשלחות למערכת המארחת.</translation>
     </message>
     <message>
         <source>The rewind buffer is too small to hold a single state.</source>
@@ -16695,11 +16749,15 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>The selected memory card image will be used in shared mode for this slot.</source>
-        <translation>תמונת כרטיס הזיכרון שנבחרה תשמש במצב משותף עבור חריץ זה.</translation>
+        <translation>קובץ כרטיס הזיכרון שנבחר ישמש במצב משותף עבור משבצת זו.</translation>
     </message>
     <message>
         <source>Threaded Rendering</source>
         <translation>רינדור בתהליכון נפרד</translation>
+    </message>
+    <message>
+        <source>Time Played</source>
+        <translation>זמן משחק</translation>
     </message>
     <message>
         <source>Title</source>
@@ -16723,7 +16781,7 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>Toggle Fast Forward</source>
-        <translation>החלפת הרצה קדימה</translation>
+        <translation>הפעלה או השבתה של הרצה מהירה</translation>
     </message>
     <message>
         <source>Toggle Fullscreen</source>
@@ -16758,10 +16816,6 @@ Please check your username and password, and try again.</source>
         <translation>לא ידוע</translation>
     </message>
     <message>
-        <source>Unknown File Size</source>
-        <translation>גודל קובץ לא ידוע</translation>
-    </message>
-    <message>
         <source>Unlimited</source>
         <translation>ללא הגבלה</translation>
     </message>
@@ -16775,7 +16829,7 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>Unpromoted achievement unlocks reset.</source>
-        <translation>פתיחות ההישגים שטרם קודמו אופסו.</translation>
+        <translation>סטטוס הפתיחה של ההישגים שטרם קודמו אופס.</translation>
     </message>
     <message>
         <source>Update Database</source>
@@ -16791,7 +16845,7 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>Upscales the game&apos;s rendering by the specified multiplier.</source>
-        <translation>מגדיל את הרינדור של המשחק במכפיל שנקבע.</translation>
+        <translation>מגדיל את רזולוציית הרינדור של המשחק לפי המכפיל שנבחר.</translation>
     </message>
     <message>
         <source>Use Blit Swap Chain</source>
@@ -16808,6 +16862,10 @@ Please check your username and password, and try again.</source>
     <message>
         <source>Use Single Card For Multi-Disc Games</source>
         <translation>שימוש בכרטיס יחיד למשחקים מרובי-דיסקים</translation>
+    </message>
+    <message>
+        <source>Use Software Renderer (Low VRAM Mode)</source>
+        <translation>שימוש במרנדר תוכנה (צריכת VRAM מופחתת)</translation>
     </message>
     <message>
         <source>Use Software Renderer For Readbacks</source>
@@ -16842,6 +16900,10 @@ Please check your username and password, and try again.</source>
         <translation>משתמש בהגדרות משחק נפרדות לכל דיסק במשחקים מרובי-דיסקים. ניתן להגדיר זאת רק בדיסק הראשון/הראשי.</translation>
     </message>
     <message>
+        <source>Uses the software renderer when creating rewind states to prevent additional VRAM usage. Especially useful when upscaling.</source>
+        <translation>משתמש במרנדר תוכנה ליצירת מצבים לחזרה לאחור כדי לחסוך בזיכרון הווידאו. אפשרות זו שימושית במיוחד כשמגדילים את רזולוציית הרינדור.</translation>
+    </message>
+    <message>
         <source>Utilizes the chosen frame rate regardless of the game&apos;s setting.</source>
         <translation>משתמש בקצב הפריימים שנבחר ללא קשר להגדרת המשחק.</translation>
     </message>
@@ -16855,7 +16917,7 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>Verifying Image</source>
-        <translation>מאמת תמונה</translation>
+        <translation>מאמת דמות תקליטור</translation>
     </message>
     <message>
         <source>Vertex Cache</source>
@@ -16877,9 +16939,9 @@ Please check your username and password, and try again.</source>
         <source>WARNING: Your game is still saving to the memory card. Continuing to {0} may IRREVERSIBLY DESTROY YOUR MEMORY CARD. We recommend resuming your game and waiting 5 seconds for it to finish saving.
 
 Do you want to {0} anyway?</source>
-        <translation>אזהרה: המשחק עדיין שומר בכרטיס הזיכרון. המשך אל {0} עלול להרוס את כרטיס הזיכרון שלך באופן בלתי הפיך. אנו ממליצים להמשיך במשחק ולהמתין 5 שניות לסיום השמירה.
+        <translation>אזהרה: המשחק עדיין שומר נתונים בכרטיס הזיכרון. ביצוע הפעולה ({0}) כעת עלול להשמיד את כרטיס הזיכרון שלך באופן בלתי הפיך. מומלץ לחזור למשחק ולהמתין 5 שניות לסיום השמירה.
 
-האם ברצונך לבצע {0} בכל זאת?</translation>
+האם לבצע את הפעולה ({0}) בכל זאת?</translation>
     </message>
     <message>
         <source>Waits for your display to refresh before showing each frame, which stops tearing. Leave this on with GSync/FreeSync displays too.</source>
@@ -16895,11 +16957,11 @@ Do you want to {0} anyway?</source>
     </message>
     <message>
         <source>When Big Picture mode is started, the game list will be displayed instead of the main menu.</source>
-        <translation>כאשר מצב Big Picture מופעל, רשימת המשחקים תוצג במקום התפריט הראשי.</translation>
+        <translation>בעת הפעלת מצב תמונה גדולה תוצג רשימת המשחקים במקום התפריט הראשי.</translation>
     </message>
     <message>
         <source>When enabled and logged in, DuckStation will scan for achievements on startup.</source>
-        <translation>כאשר האפשרות מופעלת ואתה מחובר, DuckStation יסרוק אחר הישגים בעת האתחול.</translation>
+        <translation>כאשר האפשרות מופעלת והתחברת לחשבון, DuckStation יחפש הישגים בעת האתחול.</translation>
     </message>
     <message>
         <source>When enabled, DuckStation will assume all achievements are locked and not send any unlock notifications to the server.</source>
@@ -16931,7 +16993,7 @@ Do you want to {0} anyway?</source>
     </message>
     <message>
         <source>Wireframe Rendering</source>
-        <translation>רינדור בשלד</translation>
+        <translation>רינדור בקווי מתאר</translation>
     </message>
     <message>
         <source>&quot;Challenge&quot; mode for achievements, including leaderboard tracking. Disables save state, cheats, and slowdown functions.</source>
@@ -16961,9 +17023,9 @@ Do you want to {0} anyway?</source>
         <source>{0} achievement unlocks have not been confirmed by the server. Continuing to {1} will result in loss of these unlocks. Once network connectivity has been re-established, these unlocks will be confirmed automatically.
 
 Do you want to {1} anyway?</source>
-        <translation>{0} פתיחות הישגים לא אושרו על ידי השרת. המשך אל {1} יגרום לאובדן פתיחות אלה. לאחר חידוש קישוריות הרשת, פתיחות אלה יאושרו אוטומטית.
+        <translation>השרת טרם אישר את הרישומים של {0} הישגים שנפתחו. ביצוע הפעולה ({1}) כעת יגרום לאובדן הרישומים האלה. לאחר שהחיבור לרשת יתחדש, הם יאושרו אוטומטית.
 
-האם ברצונך לבצע {1} בכל זאת?</translation>
+האם לבצע את הפעולה ({1}) בכל זאת?</translation>
     </message>
     <message>
         <source>{} deleted.</source>
@@ -16975,7 +17037,7 @@ Do you want to {1} anyway?</source>
     </message>
     <message>
         <source>{} is not a valid disc image.</source>
-        <translation>{} אינו תמונת דיסק תקפה.</translation>
+        <translation>{} אינו קובץ דמות תקליטור תקין.</translation>
     </message>
     <message numerus="yes">
         <source>%n seconds remaining</source>
@@ -17055,7 +17117,7 @@ Do you want to {1} anyway?</source>
     </message>
     <message>
         <source>Failed to save screenshot to &apos;{}&apos;.</source>
-        <translation>נכשל בשמירת צילום המסך ב־&apos;{}&apos;.</translation>
+        <translation>שמירת צילום המסך ב־&apos;{}&apos; נכשלה.</translation>
     </message>
 </context>
 <context>
@@ -17102,7 +17164,7 @@ Do you want to {1} anyway?</source>
     </message>
     <message>
         <source>It requires framebuffer fetch, feedback loops, or rasterizer order views.</source>
-        <translation>הוא דורש שליפת framebuffer, לולאות משוב או תצוגות בסדר הרסטרייזר.</translation>
+        <translation>נדרשת תמיכה בשליפה ממאגר הפריימים, בלולאות משוב או בתצוגות לפי סדר הרסטרייזר.</translation>
     </message>
     <message>
         <source>Multisample anti-aliasing is not supported when using shader blending.</source>
@@ -17114,7 +17176,7 @@ Do you want to {1} anyway?</source>
     </message>
     <message>
         <source>Geometry shaders are not supported by your GPU, and are required for wireframe rendering.</source>
-        <translation>ה־GPU שלך אינו תומך בשיידרים גאומטריים, והם נדרשים לרינדור קווי מסגרת.</translation>
+        <translation>ה־GPU שלך אינו תומך בשיידרים גאומטריים, הנדרשים לרינדור בקווי מתאר.</translation>
     </message>
     <message>
         <source>Resolution scale {0}x is not divisible by downsample scale {1}x, downsampling disabled.</source>
@@ -17131,7 +17193,7 @@ Do you want to {1} anyway?</source>
     <message>
         <source>Failed to allocate {}x{} texture for cache:
 {}</source>
-        <translation>נכשל בהקצאת מרקם בגודל {}x{} למטמון:
+        <translation>הקצאת מרקם בגודל {}x{} למטמון נכשלה:
 {}</translation>
     </message>
     <message>
@@ -17202,27 +17264,27 @@ Do you want to {1} anyway?</source>
     </message>
     <message>
         <source>Name:</source>
-        <translation>:שם</translation>
+        <translation>שם:</translation>
     </message>
     <message>
         <source>Description:</source>
-        <translation>:תיאור</translation>
+        <translation>תיאור:</translation>
     </message>
     <message>
         <source>Group:</source>
-        <translation>:קבוצה</translation>
+        <translation>קבוצה:</translation>
     </message>
     <message>
         <source>Type:</source>
-        <translation>:סוג</translation>
+        <translation>סוג:</translation>
     </message>
     <message>
         <source>Activation:</source>
-        <translation>:הפעלה</translation>
+        <translation>הפעלה:</translation>
     </message>
     <message>
         <source>Options:</source>
-        <translation>:אפשרויות</translation>
+        <translation>אפשרויות:</translation>
     </message>
     <message>
         <source>None</source>
@@ -17230,7 +17292,7 @@ Do you want to {1} anyway?</source>
     </message>
     <message>
         <source>Choice</source>
-        <translation>אפשרות</translation>
+        <translation>בחירה</translation>
     </message>
     <message>
         <source>Range</source>
@@ -17270,7 +17332,7 @@ Do you want to {1} anyway?</source>
     </message>
     <message>
         <source>Disallow in Hardcore Mode</source>
-        <translation>איסור במצב הארדקור</translation>
+        <translation>איסור במצב Hardcore</translation>
     </message>
     <message>
         <source>Force PGXP Preserve Projection Precision</source>
@@ -17374,12 +17436,12 @@ Do you want to enable cheats now?</source>
     <message>
         <source>Failed to read file:
 %1</source>
-        <translation>נכשל בקריאת הקובץ:
+        <translation>קריאת הקובץ נכשלה:
 %1</translation>
     </message>
     <message>
         <source>Cheat File Text:</source>
-        <translation>:טקסט קובץ הצ&apos;יטים</translation>
+        <translation>טקסט קובץ הצ&apos;יטים:</translation>
     </message>
     <message>
         <source>This code is from the built-in cheat database, and cannot be removed. To hide this code, uncheck the &quot;Load Database Cheats&quot; option.</source>
@@ -17396,7 +17458,7 @@ Do you want to enable cheats now?</source>
     <message>
         <source>Failed to save file:
 %1</source>
-        <translation>נכשל בשמירת הקובץ:
+        <translation>שמירת הקובץ נכשלה:
 %1</translation>
     </message>
     <message>
@@ -17410,7 +17472,7 @@ Do you want to enable cheats now?</source>
     <message>
         <source>Failed to save cheat file:
 %1</source>
-        <translation>נכשל בשמירת קובץ הצ&apos;יטים:
+        <translation>שמירת קובץ הצ&apos;יטים נכשלה:
 %1</translation>
     </message>
     <message>
@@ -17481,7 +17543,7 @@ Are you sure you want to continue?</source>
     <message>
         <source>Force Shader Blending</source>
         <comment>GameDatabase::Trait</comment>
-        <translation>כפיית ערבוב Shaders</translation>
+        <translation>כפיית מיזוג באמצעות שיידרים</translation>
     </message>
     <message>
         <source>Force Full True Color</source>
@@ -17526,7 +17588,7 @@ Are you sure you want to continue?</source>
     <message>
         <source>Disable CD-ROM Seek Speedup</source>
         <comment>GameDatabase::Trait</comment>
-        <translation>השבתת האצת חיפוש CD-ROM</translation>
+        <translation>השבתת האצת המעבר בין מיקומים בתקליטור</translation>
     </message>
     <message>
         <source>Disable CD-ROM Speedup on MDEC</source>
@@ -17561,7 +17623,7 @@ Are you sure you want to continue?</source>
     <message>
         <source>Disable Scaled Dithering</source>
         <comment>GameDatabase::Trait</comment>
-        <translation>השבתת ערבול גוונים מותאם לקנה מידה</translation>
+        <translation>השבתת דיתרינג מותאם לקנה מידה</translation>
     </message>
     <message>
         <source>Disable Scaled Interlacing</source>
@@ -17571,7 +17633,7 @@ Are you sure you want to continue?</source>
     <message>
         <source>Disable All Borders Crop</source>
         <comment>GameDatabase::Trait</comment>
-        <translation>השבתת חיתוך כל הגבולות</translation>
+        <translation>השבתת חיתוך כל השוליים</translation>
     </message>
     <message>
         <source>Disable Widescreen</source>
@@ -17683,7 +17745,7 @@ Are you sure you want to continue?</source>
     </message>
     <message>
         <source>CD-ROM seek speedup disabled.</source>
-        <translation>האצת חיפוש CD-ROM מושבתת.</translation>
+        <translation>האצת המעבר בין מיקומים בתקליטור מושבתת.</translation>
     </message>
     <message>
         <source>Disable CD-ROM speedup on MDEC is enabled, but it is not required for this game.</source>
@@ -17707,7 +17769,7 @@ Are you sure you want to continue?</source>
     </message>
     <message>
         <source>Dithering set to {}.</source>
-        <translation>ערבול הגוונים הוגדר ל־{}.</translation>
+        <translation>הדיתרינג הוגדר ל־{}.</translation>
     </message>
     <message>
         <source>Upscaling disabled.</source>
@@ -17787,7 +17849,7 @@ Are you sure you want to continue?</source>
     </message>
     <message>
         <source>PGXP depth normalization differs from the game database setting. This may cause rendering errors.</source>
-        <translation>ההגדרה לנרמול העומק של PGXP שונה מההגדרה שבמסד נתוני המשחקים. הדבר עלול לגרום לשגיאות רינדור.</translation>
+        <translation>הגדרת נרמול העומק של PGXP שונה מההגדרה שבמסד נתוני המשחקים. הדבר עלול לגרום לשגיאות רינדור.</translation>
     </message>
     <message>
         <source>Compatibility settings for this game have been applied.</source>
@@ -17895,7 +17957,7 @@ Are you sure you want to continue?</source>
     </message>
     <message>
         <source>CD-ROM Max Seek Speedup Cycles</source>
-        <translation>מחזורי האצת חיפוש מרביים של CD-ROM</translation>
+        <translation>מספר המחזורים בהאצה מרבית של המעבר בין מיקומים בתקליטור</translation>
     </message>
     <message>
         <source>CD-ROM Max Read Speedup Cycles</source>
@@ -17903,7 +17965,7 @@ Are you sure you want to continue?</source>
     </message>
     <message>
         <source>GPU Max Runahead</source>
-        <translation>הרצה מקדימה מרבית של GPU</translation>
+        <translation>מספר מחזורי הקדמה מרבי של המעבד הגרפי</translation>
     </message>
     <message>
         <source>Filter Framebuffer Uploads Minimum Width</source>
@@ -17915,7 +17977,7 @@ Are you sure you want to continue?</source>
     </message>
     <message>
         <source>GPU Line Detect Mode</source>
-        <translation>מצב זיהוי שורות של GPU</translation>
+        <translation>מצב זיהוי קווים של ה־GPU</translation>
     </message>
     <message>
         <source>PGXP Tolerance</source>
@@ -17935,7 +17997,7 @@ Are you sure you want to continue?</source>
     </message>
     <message>
         <source>PGXP Preserve Projection Precision</source>
-        <translation>שמירת דיוק ההיטל של PGXP</translation>
+        <translation>שימור דיוק ההיטל של PGXP</translation>
     </message>
     <message>
         <source>Disc Set</source>
@@ -17943,7 +18005,7 @@ Are you sure you want to continue?</source>
     </message>
     <message>
         <source>Verifying Image</source>
-        <translation>מאמת תמונה</translation>
+        <translation>מאמת דמות תקליטור</translation>
     </message>
     <message>
         <source>Revision: {}</source>
@@ -17951,11 +18013,15 @@ Are you sure you want to continue?</source>
     </message>
     <message>
         <source>No known dump found that matches this hash.</source>
-        <translation>לא נמצא קובץ dump מוכר התואם לגיבוב הזה.</translation>
+        <translation>לא נמצאה דמות תקליטור מוכרת התואמת לגיבוב הזה.</translation>
     </message>
     <message>
         <source>Serial Mismatch: Disc {} vs Hash {}</source>
-        <translation>אי־התאמה במספר הסידורי: תקליטור {} לעומת גיבוב {}</translation>
+        <translation>אי־התאמה במספר הסידורי: בתקליטור {}, בזיהוי לפי הגיבוב {}</translation>
+    </message>
+    <message>
+        <source>Track Count Mismatch: Disc {} vs Database {}</source>
+        <translation>מספר הרצועות אינו תואם: בדיסק {}, במסד הנתונים {}</translation>
     </message>
 </context>
 <context>
@@ -18018,7 +18084,7 @@ Are you sure you want to continue?</source>
     <message>
         <source>Publisher</source>
         <comment>Column</comment>
-        <translation>מפרסם</translation>
+        <translation>מוציא לאור</translation>
     </message>
     <message>
         <source>Genre</source>
@@ -18128,7 +18194,7 @@ Are you sure you want to continue?</source>
     </message>
     <message>
         <source>%1 unlocked in hardcore mode</source>
-        <translation>%1 נפתח במצב הארדקור</translation>
+        <translation>נפתחו במצב Hardcore: %1</translation>
     </message>
     <message>
         <source>Icon</source>
@@ -18166,7 +18232,7 @@ Are you sure you want to continue?</source>
     </message>
     <message>
         <source>Scan For New Games</source>
-        <translation>סריקה למשחקים חדשים</translation>
+        <translation>סריקה לאיתור משחקים חדשים</translation>
     </message>
     <message>
         <source>Rescan All Games</source>
@@ -18186,7 +18252,7 @@ Are you sure you want to continue?</source>
     </message>
     <message>
         <source>Files and directories which will be skipped when scanning for games, for example images you do not want to appear in the game list. Files and folders can also be dragged here from your file manager.</source>
-        <translation>קבצים ותיקיות שידולגו בעת חיפוש משחקים, למשל תמונות שאינך רוצה שיופיעו ברשימת המשחקים. ניתן לגרור לכאן קבצים ותיקיות ממנהל הקבצים.</translation>
+        <translation>קבצים ותיקיות שהסריקה לאיתור משחקים תדלג עליהם, למשל דמויות תקליטור שאינך רוצה שיופיעו ברשימת המשחקים. ניתן לגרור לכאן קבצים ותיקיות ממנהל הקבצים.</translation>
     </message>
     <message>
         <source>Scans the search directories for files which are not already in the game list. Previously-scanned games are loaded from the cache, so this is usually quick.</source>
@@ -18198,7 +18264,7 @@ Are you sure you want to continue?</source>
     </message>
     <message>
         <source>Open Directory...</source>
-        <translation>פתח ספריה</translation>
+        <translation>פתיחת תיקייה...</translation>
     </message>
     <message>
         <source>No search directories. Add a folder, or drag one here, to choose where your games are stored.</source>
@@ -18210,7 +18276,7 @@ Are you sure you want to continue?</source>
     </message>
     <message>
         <source>Select Search Directory</source>
-        <translation>בחר ספריית חיפוש</translation>
+        <translation>בחירת תיקיית חיפוש</translation>
     </message>
     <message>
         <source>Scan Recursively?</source>
@@ -18220,9 +18286,9 @@ Are you sure you want to continue?</source>
         <source>Would you like to scan the directory &quot;%1&quot; recursively?
 
 Scanning recursively takes more time, but will identify files in subdirectories.</source>
-        <translation>האם ברצונך לסרוק את הספרייה &quot;%1&quot; באופן רקורסיבי?
+        <translation>האם לסרוק את התיקייה &quot;%1&quot; באופן רקורסיבי?
 
-סריקה רקורסיבית אורכת זמן רב יותר, אך תזהה קבצים בתיקיות משנה.</translation>
+סריקה רקורסיבית אורכת זמן רב יותר, אך תאתר קבצים בתיקיות משנה.</translation>
     </message>
     <message>
         <source>Select Path</source>
@@ -18257,7 +18323,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Show Localized Titles</source>
-        <translation>הצגת כותרות מתורגמות</translation>
+        <translation>הצגת כותרות בשפת המקור</translation>
     </message>
     <message>
         <source>Game List Icons</source>
@@ -18283,13 +18349,13 @@ Scanning recursively takes more time, but will identify files in subdirectories.
 .ccd (CloneCD Image)
 .chd (Compressed Hunks of Data)
 .pbp (PlayStation Portable, Only Decrypted)</source>
-        <translation>.cue (גיליונות Cue)
-.iso (תמונת רצועה יחידה)
-.ecm (תמונת מודל קוד שגיאה)
-.mds (קובץ צד מתאר מדיה)
-.ccd (תמונת CloneCD)
-.chd (נתונים דחוסים)
-.pbp (PlayStation Portable, לאחר פענוח בלבד)</translation>
+        <translation>.cue (קובצי CUE)
+.iso (דמות תקליטור בת רצועה אחת)
+.ecm (דמות תקליטור בפורמט Error Code Modeling)
+.mds (קובץ נלווה לתיאור המדיה)
+.ccd (דמות תקליטור בפורמט CloneCD)
+.chd (מקטעי נתונים דחוסים)
+.pbp (PlayStation Portable, קבצים מפוענחים בלבד)</translation>
     </message>
     <message>
         <source>Game List Icons: %1</source>
@@ -18336,7 +18402,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>&lt;br&gt;&lt;strong&gt;Not permitted in RetroAchievements hardcore mode.&lt;/strong&gt;</source>
-        <translation>&lt;br&gt;&lt;strong&gt;אסור במצב הארדקור של RetroAchievements.&lt;/strong&gt;</translation>
+        <translation>&lt;br&gt;&lt;strong&gt;אסור במצב Hardcore של RetroAchievements.&lt;/strong&gt;</translation>
     </message>
     <message>
         <source>No description provided.</source>
@@ -18370,7 +18436,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <name>GameSummaryWidget</name>
     <message>
         <source>Image Path:</source>
-        <translation>:נתיב תמונה</translation>
+        <translation>נתיב קובץ דמות התקליטור:</translation>
     </message>
     <message>
         <source>Restore Title</source>
@@ -18378,7 +18444,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Disc Set Title:</source>
-        <translation>:כותרת אוסף התקליטורים</translation>
+        <translation>כותרת אוסף התקליטורים:</translation>
     </message>
     <message>
         <source>Restore Disc Set Title</source>
@@ -18386,7 +18452,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Serial:</source>
-        <translation>:מספר סידורי</translation>
+        <translation>מספר סידורי:</translation>
     </message>
     <message>
         <source>Change Serial</source>
@@ -18398,7 +18464,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Languages:</source>
-        <translation>:שפות</translation>
+        <translation>שפות:</translation>
     </message>
     <message>
         <source>Uses separate game settings for each disc of multi-disc games. Can only be set on the first/main disc.</source>
@@ -18410,15 +18476,15 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Hashes:</source>
-        <translation>:גיבובים</translation>
+        <translation>גיבובים:</translation>
     </message>
     <message>
         <source>Metadata:</source>
-        <translation>:מטא־נתונים</translation>
+        <translation>מטא־נתונים:</translation>
     </message>
     <message>
         <source>Controller Preset:</source>
-        <translation>תצורה מוגדרת מראש של הבקר:</translation>
+        <translation>פרופיל בקר:</translation>
     </message>
     <message>
         <source>Verify</source>
@@ -18442,7 +18508,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Hash</source>
-        <translation>Hash</translation>
+        <translation>גיבוב</translation>
     </message>
     <message>
         <source>Status</source>
@@ -18450,27 +18516,27 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Region:</source>
-        <translation>:אזור</translation>
+        <translation>אזור:</translation>
     </message>
     <message>
         <source>Controllers:</source>
-        <translation>:בקרים</translation>
+        <translation>בקרים:</translation>
     </message>
     <message>
         <source>Release Info:</source>
-        <translation>:פרטי הפצה</translation>
+        <translation>פרטי הפצה:</translation>
     </message>
     <message>
         <source>Type:</source>
-        <translation>:סוג</translation>
+        <translation>סוג:</translation>
     </message>
     <message>
         <source>Title:</source>
-        <translation>:כותרת</translation>
+        <translation>כותרת:</translation>
     </message>
     <message>
         <source>Compatibility:</source>
-        <translation>:תאימות</translation>
+        <translation>תאימות:</translation>
     </message>
     <message>
         <source>Edit...</source>
@@ -18482,7 +18548,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Released %1</source>
-        <translation>שוחרר בשנת %1</translation>
+        <translation>יצא ב־%1</translation>
     </message>
     <message>
         <source>%1-%2 players</source>
@@ -18560,7 +18626,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Verifying Image</source>
-        <translation>מאמת תמונה</translation>
+        <translation>מאמת דמות תקליטור</translation>
     </message>
     <message>
         <source>Hash Calculation Failed</source>
@@ -18579,11 +18645,11 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <name>GraphicsSettingsWidget</name>
     <message>
         <source>Renderer:</source>
-        <translation>:מנוע</translation>
+        <translation>מרנדר:</translation>
     </message>
     <message>
         <source>Adapter:</source>
-        <translation>:מתאם</translation>
+        <translation>מתאם:</translation>
     </message>
     <message>
         <source>Rendering</source>
@@ -18591,11 +18657,11 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Internal Resolution:</source>
-        <translation>:רזולוציה פנימית</translation>
+        <translation>רזולוציה פנימית:</translation>
     </message>
     <message>
         <source>Down-Sampling:</source>
-        <translation>:הקטנת דגימה</translation>
+        <translation>הקטנת דגימה:</translation>
     </message>
     <message>
         <source>x</source>
@@ -18603,11 +18669,11 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Texture Filtering:</source>
-        <translation>:סינון טקסטורות</translation>
+        <translation>סינון טקסטורות:</translation>
     </message>
     <message>
         <source>Sprite Texture Filtering:</source>
-        <translation>:סינון טקסטורות ספרייטים</translation>
+        <translation>סינון טקסטורות ספרייטים:</translation>
     </message>
     <message>
         <source>Dithering:</source>
@@ -18615,11 +18681,11 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Deinterlacing:</source>
-        <translation>:ביטול שזירה</translation>
+        <translation>ביטול שזירה:</translation>
     </message>
     <message>
         <source>Aspect Ratio:</source>
-        <translation>:יחסי גובה-רוחב</translation>
+        <translation>יחס גובה־רוחב:</translation>
     </message>
     <message>
         <source>:</source>
@@ -18627,15 +18693,15 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Crop:</source>
-        <translation>:חיתוך תמונה</translation>
+        <translation>חיתוך תמונה:</translation>
     </message>
     <message>
         <source>Scaling:</source>
-        <translation>:קנה מידה</translation>
+        <translation>קנה מידה:</translation>
     </message>
     <message>
         <source>FMV Scaling:</source>
-        <translation>:קנה מידה FMV</translation>
+        <translation>קנה מידה לסרטוני FMV:</translation>
     </message>
     <message>
         <source>PGXP Geometry Correction</source>
@@ -18659,7 +18725,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Round Upscaled Texture Coordinates</source>
-        <translation>עיגול קואורדינטות טקסטורה מוגדלות</translation>
+        <translation>עיגול קואורדינטות של טקסטורות בעת הגדלה</translation>
     </message>
     <message>
         <source>Advanced</source>
@@ -18671,15 +18737,15 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Exclusive Fullscreen:</source>
-        <translation>:מסך מלא בלעדי</translation>
+        <translation>מסך מלא בלעדי:</translation>
     </message>
     <message>
         <source>Screen Position:</source>
-        <translation>:מיקום מסך</translation>
+        <translation>מיקום מסך:</translation>
     </message>
     <message>
         <source>Fine Crop Mode:</source>
-        <translation>:מצב חיתוך עדין</translation>
+        <translation>מצב חיתוך עדין:</translation>
     </message>
     <message>
         <source>Reset Fine Cropping</source>
@@ -18687,11 +18753,11 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Fine Crop Size:</source>
-        <translation>:גודל חיתוך עדין</translation>
+        <translation>גודל חיתוך עדין:</translation>
     </message>
     <message>
         <source>Left:</source>
-        <translation>:שמאל</translation>
+        <translation>שמאל:</translation>
     </message>
     <message>
         <source>px</source>
@@ -18699,19 +18765,19 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Top:</source>
-        <translation>:למעלה</translation>
+        <translation>למעלה:</translation>
     </message>
     <message>
         <source>Right:</source>
-        <translation>:ימין</translation>
+        <translation>ימין:</translation>
     </message>
     <message>
         <source>Bottom:</source>
-        <translation>:למטה</translation>
+        <translation>למטה:</translation>
     </message>
     <message>
         <source>Disable Mailbox Presentation</source>
-        <translation>השבתת הצגת Mailbox</translation>
+        <translation>השבתת מצב ההצגה Mailbox</translation>
     </message>
     <message>
         <source>Use Blit Swap Chain</source>
@@ -18727,7 +18793,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Line Detection:</source>
-        <translation>:זיהוי קווים</translation>
+        <translation>זיהוי קווים:</translation>
     </message>
     <message>
         <source>Threaded Rendering</source>
@@ -18735,7 +18801,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Max Queued Frames:</source>
-        <translation>:מקסימום פריימים בתור</translation>
+        <translation>מספר הפריימים המרבי בתור:</translation>
     </message>
     <message>
         <source>Filter Framebuffer Uploads</source>
@@ -18767,15 +18833,15 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Geometry Tolerance:</source>
-        <translation>:סובלנות גאומטריה</translation>
+        <translation>סבילות גאומטרית:</translation>
     </message>
     <message>
         <source>Reset Geometry Tolerance</source>
-        <translation>איפוס סובלנות גאומטריה</translation>
+        <translation>איפוס הסבילות הגאומטרית</translation>
     </message>
     <message>
         <source>Depth Clear Threshold:</source>
-        <translation>:סף ניקוי עומק</translation>
+        <translation>סף ניקוי עומק:</translation>
     </message>
     <message>
         <source>Reset Depth Clear Threshold</source>
@@ -18915,7 +18981,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Wireframe Mode:</source>
-        <translation>:מצב שלד</translation>
+        <translation>מצב רינדור בקווי מתאר:</translation>
     </message>
     <message>
         <source>Disable Textures</source>
@@ -18943,7 +19009,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Use Debug Device</source>
-        <translation>שימוש בהתקן ניפוי</translation>
+        <translation>שימוש בהתקן לניפוי באגים</translation>
     </message>
     <message>
         <source>Use GPU-Based Validation</source>
@@ -18967,7 +19033,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Disable Framebuffer Fetch</source>
-        <translation>השבתת שליפת framebuffer</translation>
+        <translation>השבתת שליפה ממאגר הפריימים</translation>
     </message>
     <message>
         <source>Disable Texture Buffers</source>
@@ -18995,7 +19061,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Renderer</source>
-        <translation>מנוע</translation>
+        <translation>מרנדר</translation>
     </message>
     <message>
         <source>Selects the backend to use for rendering the console/game visuals. &lt;br&gt;Depending on your system and hardware, Direct3D 11 and OpenGL hardware backends may be available. &lt;br&gt;The software renderer offers the best compatibility, but is the slowest and does not offer any enhancements.</source>
@@ -19019,7 +19085,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Setting this beyond 1x will enhance the resolution of rendered 3D polygons and lines. Only applies to the hardware backends. &lt;br&gt;This option is usually safe, with most games looking fine at higher resolutions. Higher resolutions require a more powerful GPU.</source>
-        <translation>הגדרה זו מעל 1x תשפר את הרזולוציה של מצולעים וקווים תלת-ממדיים מרונדרים. חלה רק על מנועי רינדור חומרתיים. &lt;br&gt;אפשרות זו בדרך כלל בטוחה, ורוב המשחקים נראים טוב יותר ברזולוציות גבוהות. רזולוציות גבוהות יותר דורשות GPU חזק יותר.</translation>
+        <translation>ערך גבוה מ־1x משפר את הרזולוציה של מצולעים וקווים תלת־ממדיים שמרונדרים. חל רק על מנועי רינדור חומרתיים. &lt;br&gt;בדרך כלל בטוח להפעיל אפשרות זו ורוב המשחקים נראים היטב ברזולוציות גבוהות יותר. רזולוציות גבוהות יותר דורשות GPU חזק יותר.</translation>
     </message>
     <message>
         <source>Down-Sampling</source>
@@ -19031,11 +19097,11 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Downsamples the rendered image prior to displaying it. Can improve overall image quality in mixed 2D/3D games, but should be disabled for pure 3D games.</source>
-        <translation>מקטין את דגימת התמונה המרונדרת לפני הצגתה. עשוי לשפר את איכות התמונה הכוללת במשחקי 2D/3D מעורבים, אך יש להשבית אותו במשחקי תלת-ממד טהורים.</translation>
+        <translation>דוגם מחדש את התמונה המרונדרת ברזולוציה נמוכה יותר לפני הצגתה. עשוי לשפר את איכות התמונה במשחקים המשלבים דו־ממד ותלת־ממד, אך יש להשבית את האפשרות במשחקים שכולם בתלת־ממד.</translation>
     </message>
     <message>
         <source>Down-Sampling Display Scale</source>
-        <translation>קנה מידה לתצוגת הקטנת דגימה</translation>
+        <translation>קנה המידה של התצוגה בהקטנת דגימה</translation>
     </message>
     <message>
         <source>1x</source>
@@ -19043,7 +19109,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Selects the resolution scale that will be applied to the final image. 1x will downsample to the original console resolution.</source>
-        <translation>בוחר את קנה המידה של הרזולוציה שיוחל על התמונה הסופית. 1x יקטין את הדגימה לרזולוציית הקונסולה המקורית.</translation>
+        <translation>בוחר את קנה המידה של הרזולוציה שיוחל על התמונה הסופית. בערך 1× התמונה תידגם מחדש ברזולוציה המקורית של הקונסולה.</translation>
     </message>
     <message>
         <source>Texture Filtering</source>
@@ -19067,15 +19133,15 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Controls how dithering is applied in the emulated GPU. True Color disables dithering and produces the nicest looking gradients. Scaled options make the dither pattern less noticeable at higher resolutions. Shader Blending options perform blending in software, and are more accurate but have a &lt;strong&gt;significant&lt;/strong&gt; performance penalty.</source>
-        <translation>שולט באופן החלת הדיתרינג ב־GPU המדומה. צבע אמיתי משבית את הדיתרינג ומפיק את מעברי הצבע הנאים ביותר. אפשרויות קנה המידה הופכות את תבנית הדיתרינג לפחות בולטת ברזולוציות גבוהות יותר. אפשרויות מיזוג שיידרים מבצעות את המיזוג בתוכנה, והן מדויקות יותר אך כוללות פגיעה &lt;strong&gt;משמעותית&lt;/strong&gt; בביצועים.</translation>
+        <translation>שולט באופן החלת הדיתרינג ב־GPU המדומה. צבע אמיתי משבית את הדיתרינג ומפיק את מעברי הצבע החלקים ביותר. אפשרויות דיתרינג מותאם לקנה מידה הופכות את תבנית הדיתרינג לפחות בולטת ברזולוציות גבוהות יותר. אפשרויות מיזוג באמצעות שיידרים מבצעות את המיזוג בתוכנה ומדויקות יותר, אך גורמות לפגיעה &lt;strong&gt;משמעותית&lt;/strong&gt; בביצועים.</translation>
     </message>
     <message>
         <source>Aspect Ratio</source>
-        <translation>יחסי גובה-רוחב</translation>
+        <translation>יחס גובה־רוחב</translation>
     </message>
     <message>
         <source>Changes the aspect ratio used to display the console&apos;s output to the screen. The default is Auto (Game Native) which automatically adjusts the aspect ratio to match how a game would be shown on a typical TV of the era.</source>
-        <translation>משנה את יחס הגובה-רוחב המשמש להצגת פלט הקונסולה על המסך. ברירת המחדל היא אוטומטי (מקורי למשחק), שמתאים אוטומטית את יחס הגובה-רוחב לאופן שבו משחק יוצג בטלוויזיה טיפוסית מהתקופה.</translation>
+        <translation>משנה את יחס הגובה־רוחב המשמש להצגת פלט הקונסולה על המסך. ברירת המחדל היא ״אוטומטי (מקורי במשחק)״, שמתאימה את היחס לאופן שבו המשחק היה מוצג בטלוויזיה טיפוסית מאותה תקופה.</translation>
     </message>
     <message>
         <source>Deinterlacing</source>
@@ -19091,7 +19157,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Determines how much of the area typically not visible on a consumer TV set to crop/hide. Some games display content in the overscan area, or use it for screen effects. May not display correctly with the &quot;All Borders&quot; setting. &quot;Only Overscan&quot; offers a good compromise between stability and hiding black borders.</source>
-        <translation>קובע כמה מהאזור שבדרך כלל אינו נראה בטלוויזיה ביתית ייחתך או יוסתר. חלק מהמשחקים מציגים תוכן באזור ה-overscan או משתמשים בו לאפקטים של מסך. ייתכן שההצגה לא תהיה תקינה בהגדרה &quot;כל הגבולות&quot;. &quot;רק Overscan&quot; מציע פשרה טובה בין יציבות להסתרת גבולות שחורים.</translation>
+        <translation>קובע כמה מהאזור שבדרך כלל אינו נראה בטלוויזיה ביתית ייחתך או יוסתר. חלק מהמשחקים מציגים תוכן באזור ה־Overscan או משתמשים בו לאפקטים על המסך. ייתכן שהם לא יוצגו כראוי בהגדרה ״כל השוליים״. ״אזור ה-Overscan בלבד״ היא פשרה טובה בין יציבות להסתרת שוליים שחורים.</translation>
     </message>
     <message>
         <source>Scaling</source>
@@ -19107,7 +19173,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>FMV Scaling</source>
-        <translation>קנה מידה FMV</translation>
+        <translation>קנה מידה לסרטוני FMV</translation>
     </message>
     <message>
         <source>Determines the scaling algorithm used when 24-bit content is active, typically FMVs.</source>
@@ -19187,11 +19253,11 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Enables manual fine cropping of the display area, while preserving the aspect ratio of the image. Useful for removing black borders in certain games.</source>
-        <translation>מאפשר חיתוך עדין ידני של אזור התצוגה תוך שמירה על יחס הגובה-רוחב של התמונה. שימושי להסרת גבולות שחורים במשחקים מסוימים.</translation>
+        <translation>מאפשר חיתוך ידני עדין של אזור התצוגה תוך שמירה על יחס הגובה־רוחב של התמונה. שימושי להסרת שוליים שחורים במשחקים מסוימים.</translation>
     </message>
     <message>
         <source>Forces the use of FIFO over Mailbox presentation, i.e. double buffering instead of triple buffering. Usually results in worse frame pacing.</source>
-        <translation>כופה שימוש ב-FIFO במקום בהצגת Mailbox, כלומר באגירה כפולה במקום באגירה משולשת. בדרך כלל גורם לתזמון פריימים פחות יציב.</translation>
+        <translation>מאלץ שימוש במצב ההצגה FIFO במקום Mailbox, כלומר אגירה כפולה במקום משולשת. בדרך כלל הדבר פוגע באחידות תזמון הפריימים.</translation>
     </message>
     <message>
         <source>Uses a blit presentation model instead of flipping when using the Direct3D 11 renderer. This usually results in slower performance, but may be required for some streaming applications, or to uncap framerates on some systems.</source>
@@ -19211,7 +19277,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Uses multi-sampled anti-aliasing when rendering 3D polygons. Can improve visuals with a lower performance requirement compared to upscaling, &lt;strong&gt;but often introduces rendering errors.&lt;/strong&gt;</source>
-        <translation>משתמש בנוגד-קצוות מרובה-דגימות בעת רינדור מצולעים תלת-ממדיים. יכול לשפר את המראה בדרישות ביצועים נמוכות יותר מהגדלה, &lt;strong&gt;אך לעיתים קרובות גורם לשגיאות רינדור.&lt;/strong&gt;</translation>
+        <translation>משתמש בהחלקת קצוות בריבוי דגימות בעת רינדור מצולעים תלת־ממדיים. יכול לשפר את המראה בעלות ביצועים נמוכה יותר מהגדלה, &lt;strong&gt;אך לעיתים קרובות גורם לשגיאות רינדור.&lt;/strong&gt;</translation>
     </message>
     <message>
         <source>Checked</source>
@@ -19219,7 +19285,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Uses a second thread for drawing graphics. Provides a significant speed improvement particularly with the software renderer, and is safe to use.</source>
-        <translation>משתמש ב-thread שני לציור גרפיקה. מספק שיפור ביצועים משמעותי, במיוחד עם המרנדר התוכנתי, ובטוח לשימוש.</translation>
+        <translation>משתמש בתהליכון נוסף לציור הגרפיקה. מספק שיפור משמעותי בביצועים, במיוחד עם מרנדר התוכנה, ובטוח לשימוש.</translation>
     </message>
     <message>
         <source>Adds additional precision to PGXP data post-projection. May improve visuals in some games. Automatic uses the game database setting, and is otherwise disabled.</source>
@@ -19283,11 +19349,11 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Geometry Tolerance</source>
-        <translation>סובלנות גאומטריה</translation>
+        <translation>סבילות גאומטרית</translation>
     </message>
     <message>
         <source>Discards precise geometry when it is found to be offset past the specified threshold. This can help with games that have vertices significantly moved by PGXP, but is still a hack/workaround.</source>
-        <translation>משליך גאומטריה מדויקת כאשר נמצא שהיא חורגת מעבר לסף שצוין. הדבר עשוי לסייע במשחקים שבהם קודקודים הוזזו משמעותית על ידי PGXP, אך עדיין מדובר במעקף זמני.</translation>
+        <translation>משמיט את הגאומטריה המדויקת כאשר ההיסט שלה חורג מהסף שנקבע. הדבר עשוי לעזור במשחקים שבהם PGXP מזיז את הקודקודים במידה ניכרת, אך עדיין מדובר בפתרון עוקף.</translation>
     </message>
     <message>
         <source>Depth Clear Threshold</source>
@@ -19295,7 +19361,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Determines the increase in depth that will result in the depth buffer being cleared. Can help with depth issues in some games, but is still a hack/workaround.</source>
-        <translation>קובע את הגידול בעומק שיגרום לניקוי מאגר העומק. עשוי לסייע בבעיות עומק בחלק מהמשחקים, אך עדיין מדובר במעקף זמני.</translation>
+        <translation>קובע איזו עלייה בערך העומק תגרום לניקוי מאגר העומק. עשוי לסייע בבעיות עומק בחלק מהמשחקים, אך עדיין מדובר בפתרון עוקף.</translation>
     </message>
     <message>
         <source>Depth Bias</source>
@@ -19303,7 +19369,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Brings each polygon closer to the camera than the polygons drawn before it, in millionths of depth. Higher values reduce flickering of decals and shadows, but can cause polygons to show through surfaces in front of them.</source>
-        <translation>מקרב כל מצולע למצלמה ביחס למצולעים שצוירו לפניו, במיליוניות של ערך העומק. ערכים גבוהים יותר מפחיתים הבהוב של מדבקות וצללים, אך עלולים לגרום למצולעים להיראות דרך משטחים שנמצאים לפניהם.</translation>
+        <translation>מקרב כל מצולע למצלמה ביחס למצולעים שצוירו לפניו, במיליוניות של ערך העומק. ערכים גבוהים יותר מפחיתים הבהוב של טקסטורות שמונחות על משטחים ושל צללים, אך עלולים לגרום למצולעים להיראות מבעד למשטחים שמסתירים אותם.</translation>
     </message>
     <message>
         <source>Uses perspective-correct interpolation for texture coordinates, straightening out warped textures. Requires geometry correction enabled.</source>
@@ -19323,11 +19389,11 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Enables depth testing for semi-transparent polygons. Usually these include shadows, and tend to clip through the ground when depth testing is enabled. Depth writes for semi-transparent polygons are disabled regardless of this setting.</source>
-        <translation>מפעיל בדיקת עומק עבור מצולעים שקופים למחצה. לרוב מדובר בצללים, והם נוטים להיחתך דרך הקרקע כאשר בדיקת העומק מופעלת. כתיבות עומק עבור מצולעים שקופים למחצה מושבתות ללא קשר להגדרה זו.</translation>
+        <translation>מפעיל בדיקת עומק למצולעים שקופים למחצה, לרוב צללים. הם נוטים לחדור דרך הקרקע כאשר בדיקת העומק פעילה. כתיבות עומק למצולעים שקופים למחצה מושבתות ללא קשר להגדרה זו.</translation>
     </message>
     <message>
         <source>Enables caching of guest textures, required for texture replacement. &lt;strong&gt;The texture cache is currently experimental, and may cause rendering errors in some games.&lt;/strong&gt;</source>
-        <translation>מאפשר שמירה במטמון של טקסטורות אורח, הנדרשת להחלפת טקסטורות. &lt;strong&gt;מטמון הטקסטורות ניסיוני כרגע ועלול לגרום לשגיאות רינדור בחלק מהמשחקים.&lt;/strong&gt;</translation>
+        <translation>מפעיל שמירה במטמון של הטקסטורות מהקונסולה המדומה. פעולה זו נדרשת להחלפת טקסטורות. &lt;strong&gt;מטמון הטקסטורות ניסיוני כרגע ועלול לגרום לשגיאות רינדור בחלק מהמשחקים.&lt;/strong&gt;</translation>
     </message>
     <message>
         <source>Loads all replacement texture to RAM, reducing stuttering at runtime.</source>
@@ -19367,11 +19433,11 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Wireframe Mode</source>
-        <translation>מצב שלד</translation>
+        <translation>מצב רינדור בקווי מתאר</translation>
     </message>
     <message>
         <source>Draws a wireframe outline of the triangles rendered by the console&apos;s GPU, either as a replacement or an overlay.</source>
-        <translation>מצייר קווי מתאר של שלד למשולשים שמרונדרים על ידי ה-GPU של הקונסולה, כהחלפה או כשכבת-על.</translation>
+        <translation>מצייר את קווי המתאר של המשולשים שה־GPU של הקונסולה מרנדר, במקום הציור הרגיל או כשכבת־על מעליו.</translation>
     </message>
     <message>
         <source>Disables texture emulation in the GPU, forcing all primitives to only show vertex colours.</source>
@@ -19403,7 +19469,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Prevents the framebuffer fetch extensions from being used. Useful for testing broken graphics drivers. &lt;strong&gt;Only for developer use.&lt;/strong&gt;</source>
-        <translation>מונע שימוש בהרחבות שליפת framebuffer. שימושי לבדיקת מנהלי התקנים גרפיים פגומים. &lt;strong&gt;לשימוש מפתחים בלבד.&lt;/strong&gt;</translation>
+        <translation>מונע שימוש בהרחבות לשליפה ממאגר הפריימים. שימושי לבדיקת מנהלי התקנים גרפיים פגומים. &lt;strong&gt;לשימוש מפתחים בלבד.&lt;/strong&gt;</translation>
     </message>
     <message>
         <source>Forces VRAM updates through texture updates, instead of texture buffers and draws. Useful for testing broken graphics drivers. &lt;strong&gt;Only for developer use.&lt;/strong&gt;</source>
@@ -19487,7 +19553,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>&lt;h3&gt;Changing the renderer is not recommended!&lt;/h3&gt;&lt;p&gt;The &lt;strong&gt;Automatic&lt;/strong&gt; option provides the best experience, selecting the optimal renderer for your graphics adapter. There is &lt;strong&gt;no visual or performance advantage&lt;/strong&gt; to using a different renderer, and you risk the application breaking due to driver bugs.&lt;br&gt;&lt;br&gt;If you continue with changing the renderer, &lt;strong&gt;do not ask for support&lt;/strong&gt;.&lt;br&gt;&lt;br&gt;Are you sure you want to change the renderer?&lt;/p&gt;</source>
-        <translation>&lt;h3&gt;שינוי המנוע אינו מומלץ!&lt;/h3&gt;&lt;p&gt;האפשרות &lt;strong&gt;אוטומטי&lt;/strong&gt; מספקת את החוויה הטובה ביותר, ובוחרת את המנוע האופטימלי עבור מתאם הגרפיקה שלך. אין &lt;strong&gt;יתרון חזותי או ביצועי&lt;/strong&gt; בשימוש במנוע אחר, ואתה מסתכן בקלקול היישום עקב באגים במנהל ההתקן.&lt;br&gt;&lt;br&gt;אם תמשיך בשינוי המנוע, &lt;strong&gt;אל תבקש תמיכה&lt;/strong&gt;.&lt;br&gt;&lt;br&gt;האם אתה בטוח שברצונך לשנות את המנוע?&lt;/p&gt;</translation>
+        <translation>&lt;h3&gt;שינוי המרנדר אינו מומלץ!&lt;/h3&gt;&lt;p&gt;האפשרות &lt;strong&gt;אוטומטי&lt;/strong&gt; מספקת את החוויה הטובה ביותר ובוחרת את המרנדר המתאים ביותר למתאם הגרפיקה שלך. &lt;strong&gt;אין יתרון חזותי או יתרון בביצועים&lt;/strong&gt; לשימוש במרנדר אחר, ובאגים במנהל ההתקן עלולים לשבש את פעולת היישום.&lt;br&gt;&lt;br&gt;אם בחרת להמשיך ולשנות את המרנדר, &lt;strong&gt;אין לבקש תמיכה&lt;/strong&gt;.&lt;br&gt;&lt;br&gt;האם לשנות את המרנדר בכל זאת?&lt;/p&gt;</translation>
     </message>
 </context>
 <context>
@@ -19558,7 +19624,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Scales X coordinates relative to the center of the screen.</source>
-        <translation>מגדיל את קנה המידה של קואורדינטות X ביחס למרכז המסך.</translation>
+        <translation>משנה את קנה המידה של קואורדינטות X ביחס למרכז המסך.</translation>
     </message>
     <message>
         <source>Line Offset</source>
@@ -19582,21 +19648,21 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message numerus="yes">
         <source>%n seconds</source>
         <translation>
-            <numerusform>%n שנייה</numerusform>
+            <numerusform>שנייה אחת</numerusform>
             <numerusform>%n שניות</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n minutes</source>
         <translation>
-            <numerusform>%n דקה</numerusform>
+            <numerusform>דקה אחת</numerusform>
             <numerusform>%n דקות</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n hours</source>
         <translation>
-            <numerusform>%n שעה</numerusform>
+            <numerusform>שעה אחת</numerusform>
             <numerusform>%n שעות</numerusform>
         </translation>
     </message>
@@ -19624,7 +19690,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <source>%n days ago</source>
         <comment>Date difference</comment>
         <translation>
-            <numerusform>לפני %n יום</numerusform>
+            <numerusform>לפני יום אחד</numerusform>
             <numerusform>לפני %n ימים</numerusform>
         </translation>
     </message>
@@ -19644,7 +19710,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <source>%n seconds ago</source>
         <comment>Time difference</comment>
         <translation>
-            <numerusform>לפני %n שנייה</numerusform>
+            <numerusform>לפני שנייה אחת</numerusform>
             <numerusform>לפני %n שניות</numerusform>
         </translation>
     </message>
@@ -19652,7 +19718,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <source>%n minutes ago</source>
         <comment>Time difference</comment>
         <translation>
-            <numerusform>לפני %n דקה</numerusform>
+            <numerusform>לפני דקה אחת</numerusform>
             <numerusform>לפני %n דקות</numerusform>
         </translation>
     </message>
@@ -19660,7 +19726,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <source>%n hours ago</source>
         <comment>Time difference</comment>
         <translation>
-            <numerusform>לפני %n שעה</numerusform>
+            <numerusform>לפני שעה אחת</numerusform>
             <numerusform>לפני %n שעות</numerusform>
         </translation>
     </message>
@@ -19668,7 +19734,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <source>%n weeks ago</source>
         <comment>Time difference</comment>
         <translation>
-            <numerusform>לפני %n שבוע</numerusform>
+            <numerusform>לפני שבוע אחד</numerusform>
             <numerusform>לפני %n שבועות</numerusform>
         </translation>
     </message>
@@ -19676,7 +19742,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <source>%n months ago</source>
         <comment>Time difference</comment>
         <translation>
-            <numerusform>לפני %n חודש</numerusform>
+            <numerusform>לפני חודש אחד</numerusform>
             <numerusform>לפני %n חודשים</numerusform>
         </translation>
     </message>
@@ -19684,7 +19750,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <source>%n years ago</source>
         <comment>Time difference</comment>
         <translation>
-            <numerusform>לפני %n שנה</numerusform>
+            <numerusform>לפני שנה אחת</numerusform>
             <numerusform>לפני %n שנים</numerusform>
         </translation>
     </message>
@@ -19749,7 +19815,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Toggle Pause</source>
-        <translation>החלפת השהיה</translation>
+        <translation>השהיה או המשך</translation>
     </message>
     <message>
         <source>Power Off System</source>
@@ -19773,7 +19839,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Frame Step</source>
-        <translation>צעד פריים</translation>
+        <translation>התקדמות בפריים אחד</translation>
     </message>
     <message>
         <source>Toggle Pause Menu</source>
@@ -19865,11 +19931,11 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Fast Forward (Hold)</source>
-        <translation>הרצה קדימה (החזקה)</translation>
+        <translation>הרצה מהירה (החזקה)</translation>
     </message>
     <message>
         <source>Fast Forward (Toggle)</source>
-        <translation>הרצה קדימה (החלפה)</translation>
+        <translation>הרצה מהירה (הפעלה/כיבוי)</translation>
     </message>
     <message>
         <source>Turbo (Hold)</source>
@@ -19993,7 +20059,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Toggle CD Audio Mute</source>
-        <translation>החלפת השתקת שמע CD</translation>
+        <translation>השתקה או ביטול השתקה של שמע התקליטור</translation>
     </message>
     <message>
         <source>Volume Up</source>
@@ -20037,11 +20103,11 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Debugging</source>
-        <translation>ניפוי</translation>
+        <translation>ניפוי באגים</translation>
     </message>
     <message>
         <source>Toggle PGXP Preserve Projection Precision</source>
-        <translation>החלפת שמירת דיוק ההיטל של PGXP</translation>
+        <translation>הפעלה או השבתה של שימור דיוק ההיטל ב־PGXP</translation>
     </message>
     <message>
         <source>Toggle VRAM View</source>
@@ -20248,7 +20314,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Close</source>
-        <translation>צא</translation>
+        <translation>סגירה</translation>
     </message>
     <message>
         <source>ISO Browser - %1</source>
@@ -20370,7 +20436,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Push Button/Axis... [%1]</source>
-        <translation>לחץ על כפתור/ציר...[%1]</translation>
+        <translation>יש ללחוץ על כפתור או להזיז ציר... [%1]</translation>
     </message>
     <message>
         <source>%1%</source>
@@ -20382,27 +20448,27 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <source>Left-click to change binding.
 Shift-click to set multiple bindings.</source>
-        <translation>לחץ שמאלי כדי לשנות קישור.
-Shift-לחץ כדי להגדיר קישורים מרובים.</translation>
+        <translation>לחיצה שמאלית משנה את המיפוי.
+לחיצה תוך כדי החזקת Shift מאפשרת להגדיר כמה מיפויים.</translation>
     </message>
     <message>
         <source>Right-click to remove binding.</source>
-        <translation>לחץ ימני כדי להסיר קישור.</translation>
+        <translation>לחיצה ימנית מסירה את המיפוי.</translation>
     </message>
     <message>
         <source>No binding set.</source>
-        <translation>לא הוגדר קישור.</translation>
+        <translation>לא הוגדר מיפוי.</translation>
     </message>
     <message numerus="yes">
         <source>%n bindings</source>
         <translation>
-            <numerusform>%n קישור</numerusform>
-            <numerusform>%n קישורים</numerusform>
+            <numerusform>מיפוי אחד</numerusform>
+            <numerusform>%n מיפויים</numerusform>
         </translation>
     </message>
     <message>
         <source>Push Button/Axis... [%1]</source>
-        <translation>לחץ על כפתור/ציר... [%1]</translation>
+        <translation>יש ללחוץ על כפתור או להזיז ציר... [%1]</translation>
     </message>
     <message>
         <source>Error</source>
@@ -20418,7 +20484,7 @@ Shift-לחץ כדי להגדיר קישורים מרובים.</translation>
     </message>
     <message>
         <source>&lt;strong&gt;%1&lt;/strong&gt;&lt;br&gt;Select the device and effect to map this bind to.</source>
-        <translation>&lt;strong&gt;%1&lt;/strong&gt;&lt;br&gt;בחר את ההתקן ואת האפקט שאליהם יש למפות קישור זה.</translation>
+        <translation>&lt;strong&gt;%1&lt;/strong&gt;&lt;br&gt;יש לבחור את ההתקן ואת האפקט שאליהם ישויך מיפוי זה.</translation>
     </message>
 </context>
 <context>
@@ -20461,7 +20527,7 @@ Shift-לחץ כדי להגדיר קישורים מרובים.</translation>
     </message>
     <message>
         <source>No mappings were added. {} may not support automatic binding, or no matches were found for your controller.</source>
-        <translation>לא נוספו מיפויים. ייתכן ש־{} אינו תומך בשיוך אוטומטי, או שלא נמצאו התאמות לבקר שלך.</translation>
+        <translation>לא נוספו מיפויים. ייתכן ש־{} אינו תומך במיפוי אוטומטי, או שלא נמצאו התאמות לבקר שלך.</translation>
     </message>
     <message>
         <source>Multiple Devices</source>
@@ -20497,7 +20563,7 @@ Shift-לחץ כדי להגדיר קישורים מרובים.</translation>
     </message>
     <message>
         <source>No generic bindings were generated for device &apos;{}&apos;. The controller/source may not support automatic mapping.</source>
-        <translation>לא נוצרו שיוכים כלליים עבור ההתקן &apos;{}&apos;. ייתכן שהבקר או מקור הקלט אינם תומכים במיפוי אוטומטי.</translation>
+        <translation>לא נוצרו מיפויים כלליים עבור ההתקן &apos;{}&apos;. ייתכן שהבקר או מקור הקלט אינם תומכים במיפוי אוטומטי.</translation>
     </message>
 </context>
 <context>
@@ -20532,7 +20598,7 @@ Shift-לחץ כדי להגדיר קישורים מרובים.</translation>
     </message>
     <message>
         <source>Start In Big Picture Mode</source>
-        <translation>הפעלה במצב Big Picture</translation>
+        <translation>הפעלה במצב תמונה גדולה</translation>
     </message>
     <message>
         <source>Mute On Focus Loss</source>
@@ -20680,11 +20746,11 @@ Shift-לחץ כדי להגדיר קישורים מרובים.</translation>
     </message>
     <message>
         <source>Pauses the emulator when a controller with bindings is disconnected.</source>
-        <translation>משהה את האמולטור כאשר בקר עם קישורים מנותק.</translation>
+        <translation>משהה את האמולטור כשמתנתק בקר שיש לו מיפויים.</translation>
     </message>
     <message>
         <source>Starts the application in Big Picture Mode instead of the desktop interface.</source>
-        <translation>מפעיל את היישום במצב Big Picture במקום בממשק שולחן העבודה.</translation>
+        <translation>מפעיל את היישום במצב תמונה גדולה במקום בממשק שולחן העבודה.</translation>
     </message>
     <message>
         <source>Shows the game you are currently playing as part of your profile in Discord.</source>
@@ -20724,7 +20790,7 @@ Shift-לחץ כדי להגדיר קישורים מרובים.</translation>
     </message>
     <message>
         <source>Disables the rounding of windows automatically applied in Windows 11, which may obscure parts of the content.</source>
-        <translation>משבית את עיגול החלונות המוחל אוטומטית ב־Windows 11, שעלול להסתיר חלקים מהתוכן.</translation>
+        <translation>משבית את עיגול פינות החלון ש־Windows 11 מחיל אוטומטית ועלול להסתיר חלקים מהתוכן.</translation>
     </message>
     <message>
         <source>Calculates the true scaling factor for your display, avoiding the downsampling applied by MacOS.</source>
@@ -20756,7 +20822,7 @@ Shift-לחץ כדי להגדיר קישורים מרובים.</translation>
     </message>
     <message>
         <source>Selects the channel that will be checked for updates to the application. The &lt;strong&gt;preview&lt;/strong&gt; channel contains the latest changes, and may be unstable. The &lt;strong&gt;latest&lt;/strong&gt; channel tracks the latest release.</source>
-        <translation>בוחר את הערוץ שבו ייבדקו עדכונים ליישום. ערוץ ה־&lt;strong&gt;preview&lt;/strong&gt; מכיל את השינויים האחרונים ועלול להיות לא יציב. ערוץ ה־&lt;strong&gt;latest&lt;/strong&gt; עוקב אחר הגרסה האחרונה.</translation>
+        <translation>בוחר את הערוץ שבו ייבדקו עדכונים ליישום. הערוץ &lt;strong&gt;גרסאות תצוגה מקדימה&lt;/strong&gt; כולל את השינויים האחרונים ועלול להיות לא יציב. הערוץ &lt;strong&gt;גרסאות יציבות&lt;/strong&gt; מספק את הגרסה היציבה האחרונה.</translation>
     </message>
     <message>
         <source>Automatically checks for updates to the program on startup. Updates can be deferred until later or skipped entirely.</source>
@@ -20768,7 +20834,7 @@ Shift-לחץ כדי להגדיר קישורים מרובים.</translation>
     <message>
         <source>Failed to create force feedback device for Port {}:
 {}</source>
-        <translation>נכשל ביצירת התקן משוב כוח עבור יציאה {}:
+        <translation>יצירת התקן משוב כוח עבור יציאה {} נכשלה:
 {}</translation>
     </message>
     <message>
@@ -20857,7 +20923,7 @@ Shift-לחץ כדי להגדיר קישורים מרובים.</translation>
     </message>
     <message>
         <source>Sets the analog stick deadzone, i.e. the fraction of the stick movement which will be ignored.</source>
-        <translation>מגדיר את האזור המת של המקל האנלוגי, כלומר את החלק מתנועת המקל שיתעלם ממנו.</translation>
+        <translation>מגדיר את האזור המת של המקל האנלוגי, כלומר את החלק מתנועת המקל שממנו מתעלמים.</translation>
     </message>
     <message>
         <source>Analog Sensitivity</source>
@@ -20873,7 +20939,7 @@ Shift-לחץ כדי להגדיר קישורים מרובים.</translation>
     </message>
     <message>
         <source>Sets the deadzone for activating buttons/triggers, i.e. the fraction of the trigger which will be ignored.</source>
-        <translation>מגדיר את האזור המת להפעלת כפתורים/הדקים, כלומר את החלק מההדק שיתעלם ממנו.</translation>
+        <translation>מגדיר את האזור המת להפעלת כפתורים או הדקים, כלומר את החלק מתנועת ההדק שממנו מתעלמים.</translation>
     </message>
     <message>
         <source>Steering Hold Deadzone</source>
@@ -20972,7 +21038,7 @@ Shift-לחץ כדי להגדיר קישורים מרובים.</translation>
     </message>
     <message>
         <source>Tick Offset</source>
-        <translation>היסט טיק</translation>
+        <translation>היסט פעימות שעון</translation>
     </message>
     <message>
         <source>Offset applied to lightgun horizontal position that the Justifier will trigger on.</source>
@@ -21040,7 +21106,7 @@ Shift-לחץ כדי להגדיר קישורים מרובים.</translation>
     </message>
     <message>
         <source>Log To &amp;Debug Console</source>
-        <translation>רישום למסוף ה&amp;ניפוי</translation>
+        <translation>רישום למסוף &amp;ניפוי הבאגים</translation>
     </message>
     <message>
         <source>Log To &amp;File</source>
@@ -21052,7 +21118,7 @@ Shift-לחץ כדי להגדיר קישורים מרובים.</translation>
     </message>
     <message>
         <source>Show &amp;Timestamps</source>
-        <translation>הצגת &amp;חותמות זמן</translation>
+        <translation>הצגת חו&amp;תמות זמן</translation>
     </message>
     <message>
         <source>&amp;Log Level</source>
@@ -21136,7 +21202,7 @@ Shift-לחץ כדי להגדיר קישורים מרובים.</translation>
     </message>
     <message>
         <source>&amp;Debug</source>
-        <translation>&amp;ניפוי</translation>
+        <translation>&amp;ניפוי באגים</translation>
     </message>
     <message>
         <source>Switch GPU Renderer</source>
@@ -21168,11 +21234,11 @@ Shift-לחץ כדי להגדיר קישורים מרובים.</translation>
     </message>
     <message>
         <source>&amp;Window Size</source>
-        <translation>&amp;גודל חלון</translation>
+        <translation>גו&amp;דל חלון</translation>
     </message>
     <message>
         <source>Sort B&amp;y</source>
-        <translation>מיון ל&amp;פי</translation>
+        <translation>מי&amp;ון לפי</translation>
     </message>
     <message>
         <source>&amp;Tools</source>
@@ -21192,15 +21258,15 @@ Shift-לחץ כדי להגדיר קישורים מרובים.</translation>
     </message>
     <message>
         <source>&amp;Rescan All Games</source>
-        <translation>&amp;סריקה מחדש של כל המשחקים</translation>
+        <translation>סריקה מחדש של &amp;כל המשחקים</translation>
     </message>
     <message>
         <source>&amp;Pause</source>
-        <translation>&amp;השהה</translation>
+        <translation>&amp;השהיה</translation>
     </message>
     <message>
         <source>&amp;Load State</source>
-        <translation>&amp;טען מצב</translation>
+        <translation>&amp;טעינת מצב שמירה</translation>
     </message>
     <message>
         <source>&amp;Save State</source>
@@ -21212,7 +21278,7 @@ Shift-לחץ כדי להגדיר קישורים מרובים.</translation>
     </message>
     <message>
         <source>C&amp;onsole</source>
-        <translation>ק&amp;ונסולה</translation>
+        <translation>&amp;קונסולה</translation>
     </message>
     <message>
         <source>&amp;Controllers</source>
@@ -21240,11 +21306,11 @@ Shift-לחץ כדי להגדיר קישורים מרובים.</translation>
     </message>
     <message>
         <source>&amp;Memory Cards</source>
-        <translation>&amp;כרטיסי זיכרון</translation>
+        <translation>כר&amp;טיסי זיכרון</translation>
     </message>
     <message>
         <source>&amp;Toolbar</source>
-        <translation>&amp;סרגל כלים</translation>
+        <translation>סר&amp;גל כלים</translation>
     </message>
     <message>
         <source>Lock Toolbar</source>
@@ -21256,7 +21322,7 @@ Shift-לחץ כדי להגדיר קישורים מרובים.</translation>
     </message>
     <message>
         <source>Game &amp;List</source>
-        <translation>רשימת &amp;משחקים</translation>
+        <translation>&amp;רשימת משחקים</translation>
     </message>
     <message>
         <source>Allows you to record audio and/or video from the content.</source>
@@ -21264,7 +21330,7 @@ Shift-לחץ כדי להגדיר קישורים מרובים.</translation>
     </message>
     <message>
         <source>&amp;Refresh Grid Covers</source>
-        <translation>&amp;רענון עטיפות הרשת</translation>
+        <translation>ר&amp;ענון עטיפות הרשת</translation>
     </message>
     <message>
         <source>Media Ca&amp;pture</source>
@@ -21284,7 +21350,7 @@ Shift-לחץ כדי להגדיר קישורים מרובים.</translation>
     </message>
     <message>
         <source>Sa&amp;ve State</source>
-        <translation>שמירת מ&amp;צב</translation>
+        <translation>&amp;שמירת מצב</translation>
     </message>
     <message>
         <source>Game List &amp;Icons</source>
@@ -21304,7 +21370,7 @@ Shift-לחץ כדי להגדיר קישורים מרובים.</translation>
     </message>
     <message>
         <source>Scan &amp;For New Games</source>
-        <translation>סריקה &amp;למשחקים חדשים</translation>
+        <translation>סריקה לאיתור מש&amp;חקים חדשים</translation>
     </message>
     <message>
         <source>Searches for new games added since the last refresh.</source>
@@ -21328,7 +21394,7 @@ Shift-לחץ כדי להגדיר קישורים מרובים.</translation>
     </message>
     <message>
         <source>&amp;Restart Game</source>
-        <translation>&amp;הפעלת המשחק מחדש</translation>
+        <translation>ה&amp;פעלת המשחק מחדש</translation>
     </message>
     <message>
         <source>Restart</source>
@@ -21368,7 +21434,7 @@ Shift-לחץ כדי להגדיר קישורים מרובים.</translation>
     </message>
     <message>
         <source>&amp;Emulation</source>
-        <translation>&amp;אמולציה</translation>
+        <translation>אמ&amp;ולציה</translation>
     </message>
     <message>
         <source>Configures options related to the simulation.</source>
@@ -21376,11 +21442,11 @@ Shift-לחץ כדי להגדיר קישורים מרובים.</translation>
     </message>
     <message>
         <source>Configures options and bindings for the emulated controllers.</source>
-        <translation>מגדיר אפשרויות וקישורים עבור הבקרים המדומים.</translation>
+        <translation>מגדיר אפשרויות ומיפויים עבור הבקרים המדומים.</translation>
     </message>
     <message>
         <source>Hot&amp;keys</source>
-        <translation>מקשי &amp;קיצור</translation>
+        <translation>מק&amp;שי קיצור</translation>
     </message>
     <message>
         <source>Configures shortcut keys for actions related to the session.</source>
@@ -21396,15 +21462,15 @@ Shift-לחץ כדי להגדיר קישורים מרובים.</translation>
     </message>
     <message>
         <source>Post-Processi&amp;ng</source>
-        <translation>עיבוד לאחר &amp;רינדור</translation>
+        <translation>&amp;עיבוד לאחר רינדור</translation>
     </message>
     <message>
         <source>Configures post-processing effects applied after rendering the content.</source>
-        <translation>מגדיר אפקטים של עיבוד לאחר רינדור המוחלים לאחר רינדור התוכן.</translation>
+        <translation>מגדיר את האפקטים שמוחלים על התוכן לאחר הרינדור.</translation>
     </message>
     <message>
         <source>On-&amp;Screen Display</source>
-        <translation>תצוגה על &amp;המסך</translation>
+        <translation>ת&amp;צוגה על המסך</translation>
     </message>
     <message>
         <source>These options determine the behavior of the messages that are displayed while content is running.</source>
@@ -21412,7 +21478,7 @@ Shift-לחץ כדי להגדיר קישורים מרובים.</translation>
     </message>
     <message>
         <source>Capt&amp;ure</source>
-        <translation>לכידת &amp;מדיה</translation>
+        <translation>&amp;לכידת מדיה</translation>
     </message>
     <message>
         <source>These options determine how screenshots and videos are captured by the application.</source>
@@ -21504,7 +21570,7 @@ Shift-לחץ כדי להגדיר קישורים מרובים.</translation>
     </message>
     <message>
         <source>&amp;Free Camera</source>
-        <translation>&amp;מצלמה חופשית</translation>
+        <translation>מ&amp;צלמה חופשית</translation>
     </message>
     <message>
         <source>Controller &amp;Test</source>
@@ -21512,19 +21578,19 @@ Shift-לחץ כדי להגדיר קישורים מרובים.</translation>
     </message>
     <message>
         <source>Clear List Backgro&amp;und</source>
-        <translation>ניקוי רקע הרשי&amp;מה</translation>
+        <translation>&amp;ניקוי רקע הרשימה</translation>
     </message>
     <message>
         <source>Refresh &amp;Achievement Database</source>
-        <translation>רענון &amp;מסד נתוני ההישגים</translation>
+        <translation>ר&amp;ענון מסד נתוני ההישגים</translation>
     </message>
     <message>
         <source>&amp;Animate Game Icons</source>
-        <translation>&amp;הנפשת סמלי משחקים</translation>
+        <translation>הנ&amp;פשת סמלי משחקים</translation>
     </message>
     <message>
         <source>Syst&amp;em Log</source>
-        <translation>רישום מערכ&amp;ת</translation>
+        <translation>רישו&amp;ם מערכת</translation>
     </message>
     <message>
         <source>Configures advanced options for the application.</source>
@@ -21540,11 +21606,11 @@ Shift-לחץ כדי להגדיר קישורים מרובים.</translation>
     </message>
     <message>
         <source>Add Game Director&amp;y...</source>
-        <translation>הוסף &amp;ספריית משחקים...</translation>
+        <translation>הו&amp;ספת תיקיית משחקים...</translation>
     </message>
     <message>
         <source>Adds a new directory that will be searched for game files.</source>
-        <translation>מוסיף ספרייה חדשה שבה יתבצע חיפוש אחר קובצי משחקים.</translation>
+        <translation>מוסיף תיקייה חדשה שבה האמולטור יחפש קובצי משחקים.</translation>
     </message>
     <message>
         <source>Opens the settings window.</source>
@@ -21552,7 +21618,7 @@ Shift-לחץ כדי להגדיר קישורים מרובים.</translation>
     </message>
     <message>
         <source>Manually selects the disc image file to switch to.</source>
-        <translation>בוחר ידנית את קובץ תמונת הדיסק שאליו יעבור.</translation>
+        <translation>בחירה ידנית של קובץ דמות התקליטור שאליו עוברים.</translation>
     </message>
     <message>
         <source>Switches to a physical disc.</source>
@@ -21588,7 +21654,7 @@ Shift-לחץ כדי להגדיר קישורים מרובים.</translation>
     </message>
     <message>
         <source>Loc&amp;k Toolbar</source>
-        <translation>נעילת סרגל &amp;הכלים</translation>
+        <translation>&amp;נעילת סרגל הכלים</translation>
     </message>
     <message>
         <source>Controls whether the toolbar can be moved.</source>
@@ -21616,7 +21682,7 @@ Shift-לחץ כדי להגדיר קישורים מרובים.</translation>
     </message>
     <message>
         <source>System &amp;Display</source>
-        <translation>תצוגת ה&amp;מערכת</translation>
+        <translation>ת&amp;צוגת המערכת</translation>
     </message>
     <message>
         <source>Switches back to the game currently running.</source>
@@ -21624,7 +21690,7 @@ Shift-לחץ כדי להגדיר קישורים מרובים.</translation>
     </message>
     <message>
         <source>Game &amp;Properties</source>
-        <translation>מאפייני &amp;משחק</translation>
+        <translation>מאפ&amp;ייני משחק</translation>
     </message>
     <message>
         <source>Opens the configuration for the game currently running.</source>
@@ -21648,7 +21714,7 @@ Shift-לחץ כדי להגדיר קישורים מרובים.</translation>
     </message>
     <message>
         <source>Show Grid Ca&amp;ptions</source>
-        <translation>הצגת כיתובי רש&amp;ת</translation>
+        <translation>הצגת &amp;כיתובי רשת</translation>
     </message>
     <message>
         <source>Shows captions under the game cover in grid view.</source>
@@ -21656,7 +21722,7 @@ Shift-לחץ כדי להגדיר קישורים מרובים.</translation>
     </message>
     <message>
         <source>Zoom &amp;In</source>
-        <translation>התקרבות &amp;פנימה</translation>
+        <translation>הגד&amp;לה</translation>
     </message>
     <message>
         <source>Increases the size of game icons or covers.</source>
@@ -21664,7 +21730,7 @@ Shift-לחץ כדי להגדיר קישורים מרובים.</translation>
     </message>
     <message>
         <source>Zoom &amp;Out</source>
-        <translation>התרחקות &amp;החוצה</translation>
+        <translation>ה&amp;קטנה</translation>
     </message>
     <message>
         <source>Decreases the size of game icons or covers.</source>
@@ -21680,11 +21746,11 @@ Shift-לחץ כדי להגדיר קישורים מרובים.</translation>
     </message>
     <message>
         <source>Opens the directory containing application data in your file browser.</source>
-        <translation>פותח את הספרייה המכילה את נתוני היישום בדפדפן הקבצים שלך.</translation>
+        <translation>פותח את התיקייה המכילה את נתוני היישום בדפדפן הקבצים.</translation>
     </message>
     <message>
         <source>Close Game &amp;Without Saving</source>
-        <translation>סגירת משחק &amp;ללא שמירה</translation>
+        <translation>&amp;סגירת משחק ללא שמירה</translation>
     </message>
     <message>
         <source>Close (No Save)</source>
@@ -21696,7 +21762,7 @@ Shift-לחץ כדי להגדיר קישורים מרובים.</translation>
     </message>
     <message>
         <source>Start Bi&amp;g Picture Mode</source>
-        <translation>הפעלת מצב תמונה &amp;גדולה</translation>
+        <translation>הפ&amp;עלת מצב תמונה גדולה</translation>
     </message>
     <message>
         <source>Cover &amp;Downloader</source>
@@ -21708,7 +21774,7 @@ Shift-לחץ כדי להגדיר קישורים מרובים.</translation>
     </message>
     <message>
         <source>Memory &amp;Scanner</source>
-        <translation>סורק &amp;זיכרון</translation>
+        <translation>&amp;סורק זיכרון</translation>
     </message>
     <message>
         <source>Scanner</source>
@@ -21728,7 +21794,7 @@ Shift-לחץ כדי להגדיר קישורים מרובים.</translation>
     </message>
     <message>
         <source>Opens the directory used to store texture replacements.</source>
-        <translation>פותח את הספרייה המשמשת לאחסון החלפות טקסטורות.</translation>
+        <translation>פותח את התיקייה שבה נשמרות הטקסטורות החלופיות.</translation>
     </message>
     <message>
         <source>Invalidates the cache of available replacement textures.</source>
@@ -21736,7 +21802,7 @@ Shift-לחץ כדי להגדיר קישורים מרובים.</translation>
     </message>
     <message>
         <source>Saves the emulated GPU commands to a file that can be later replayed.</source>
-        <translation>שומר את פקודות ה-GPU המדומות לקובץ שניתן להפעיל מחדש מאוחר יותר.</translation>
+        <translation>שומר את הפקודות שנשלחו ל־GPU המדומה בקובץ, כך שאפשר לשחזר את פעולתן מאוחר יותר.</translation>
     </message>
     <message>
         <source>Log Timestamps</source>
@@ -21748,7 +21814,7 @@ Shift-לחץ כדי להגדיר קישורים מרובים.</translation>
     </message>
     <message>
         <source>Log To System Console</source>
-        <translation>רשום למסוף מערכת</translation>
+        <translation>רישום למסוף המערכת</translation>
     </message>
     <message>
         <source>Log To Window</source>
@@ -21772,15 +21838,15 @@ Shift-לחץ כדי להגדיר קישורים מרובים.</translation>
     </message>
     <message>
         <source>Controller Prese&amp;ts</source>
-        <translation>קביעות מראש של &amp;בקרים</translation>
+        <translation>&amp;פרופילי בקר</translation>
     </message>
     <message>
         <source>Creates or edits controller presets that can be applied to games.</source>
-        <translation>יוצר או עורך קביעות מראש של בקרים שניתן להחיל על משחקים.</translation>
+        <translation>יוצר או עורך פרופילי בקר שניתן להחיל על משחקים.</translation>
     </message>
     <message>
         <source>&amp;Change List Background...</source>
-        <translation>&amp;שינוי רקע הרשימה...</translation>
+        <translation>ש&amp;ינוי רקע הרשימה...</translation>
     </message>
     <message>
         <source>Changes the background image shown in the game list/grid.</source>
@@ -21792,7 +21858,7 @@ Shift-לחץ כדי להגדיר קישורים מרובים.</translation>
     </message>
     <message>
         <source>Refresh Achievement &amp;Progress</source>
-        <translation>רענון &amp;התקדמות הישגים</translation>
+        <translation>רע&amp;נון התקדמות הישגים</translation>
     </message>
     <message>
         <source>Refreshes the list of unlocked achievements.</source>
@@ -21804,11 +21870,11 @@ Shift-לחץ כדי להגדיר קישורים מרובים.</translation>
     </message>
     <message>
         <source>Show Locali&amp;zed Titles</source>
-        <translation>הצגת כותרות &amp;מתורגמות</translation>
+        <translation>&amp;הצגת כותרות בשפת המקור</translation>
     </message>
     <message>
         <source>Shows titles for games in their native language.</source>
-        <translation>מציג כותרות משחקים בשפה הטבעית שלהם.</translation>
+        <translation>מציג את כותרות המשחקים בשפת המקור שלהם.</translation>
     </message>
     <message>
         <source>Memory &amp;Editor</source>
@@ -21836,7 +21902,7 @@ Shift-לחץ כדי להגדיר קישורים מרובים.</translation>
     </message>
     <message>
         <source>Stop &amp;Capture</source>
-        <translation>עצירת &amp;לכידה</translation>
+        <translation>&amp;עצירת לכידה</translation>
     </message>
     <message>
         <source>Start &amp;Video-Only Capture</source>
@@ -21868,7 +21934,7 @@ Shift-לחץ כדי להגדיר קישורים מרובים.</translation>
     </message>
     <message>
         <source>CPU D&amp;ebugger</source>
-        <translation>מנפה באגים של &amp;מעבד</translation>
+        <translation>מ&amp;נפה באגים של המעבד</translation>
     </message>
     <message>
         <source>S&amp;mall Icons</source>
@@ -21884,7 +21950,7 @@ Shift-לחץ כדי להגדיר קישורים מרובים.</translation>
     </message>
     <message>
         <source>Game &amp;Grid</source>
-        <translation>רשת &amp;משחקים</translation>
+        <translation>רש&amp;ת משחקים</translation>
     </message>
     <message>
         <source>Switches to the list of available games in grid/cover view.</source>
@@ -21892,7 +21958,7 @@ Shift-לחץ כדי להגדיר קישורים מרובים.</translation>
     </message>
     <message>
         <source>&amp;Merge Multi-Disc Games</source>
-        <translation>&amp;מיזוג משחקים מרובי-דיסקים</translation>
+        <translation>מי&amp;זוג משחקים מרובי־תקליטורים</translation>
     </message>
     <message>
         <source>Merges multiple discs that belong to the same game into a single item in the game list.</source>
@@ -21908,7 +21974,7 @@ Shift-לחץ כדי להגדיר קישורים מרובים.</translation>
     </message>
     <message>
         <source>Opens or closes the controller-based &quot;big picture&quot; mode.</source>
-        <translation>פותח או סוגר את מצב &quot;התמונה הגדולה&quot; המבוסס על בקר.</translation>
+        <translation>פותח או סוגר את מצב תמונה גדולה, המותאם לניווט באמצעות בקר.</translation>
     </message>
     <message>
         <source>Big Picture</source>
@@ -21924,7 +21990,7 @@ Shift-לחץ כדי להגדיר קישורים מרובים.</translation>
     </message>
     <message>
         <source>Check for &amp;Updates...</source>
-        <translation>&amp;בדוק עדכונים</translation>
+        <translation>&amp;בדיקת עדכונים...</translation>
     </message>
     <message>
         <source>Ad&amp;vanced</source>
@@ -21988,7 +22054,7 @@ Shift-לחץ כדי להגדיר קישורים מרובים.</translation>
     </message>
     <message>
         <source>Show Timers State</source>
-        <translation>הראה מצב טיימרים</translation>
+        <translation>הצגת מצב הטיימרים</translation>
     </message>
     <message>
         <source>Show MDEC State</source>
@@ -22000,7 +22066,7 @@ Shift-לחץ כדי להגדיר קישורים מרובים.</translation>
     </message>
     <message>
         <source>&amp;Screenshot</source>
-        <translation>&amp;תמונת מסך</translation>
+        <translation>צי&amp;לום מסך</translation>
     </message>
     <message>
         <source>Resume</source>
@@ -22020,7 +22086,7 @@ Shift-לחץ כדי להגדיר קישורים מרובים.</translation>
     </message>
     <message>
         <source>Select Disc Image</source>
-        <translation>בחר תמונת משחק</translation>
+        <translation>בחירת דמות תקליטור</translation>
     </message>
     <message>
         <source>Could not find any CD-ROM devices. Please ensure you have a CD-ROM drive connected and sufficient permissions to access it.</source>
@@ -22054,9 +22120,9 @@ Shift-לחץ כדי להגדיר קישורים מרובים.</translation>
         <source>Are you sure you want to delete all save states for %1?
 
 The saves will not be recoverable.</source>
-        <translation>האם אתה בטוח שאתה רוצה למחוק את כל מצבי המשחק עבור %1?
+        <translation>האם למחוק את כל מצבי השמירה עבור %1?
 
-מצבי המשחק לא יהיו ניתנים לשחזור.</translation>
+לא ניתן יהיה לשחזר אותם.</translation>
     </message>
     <message>
         <source>Load From File...</source>
@@ -22140,7 +22206,7 @@ The saves will not be recoverable.</source>
     </message>
     <message>
         <source>All File Types (*.bin *.img *.iso *.cue *.chd *.cpe *.ecm *.mds *.pbp *.ccd *.elf *.exe *.psexe *.ps-exe *.psx *.psf *.minipsf *.m3u *.psxgpu);;Single-Track Raw Images (*.bin *.img *.iso);;Cue Sheets (*.cue);;MAME CHD Images (*.chd);;Error Code Modeler Images (*.ecm);;Media Descriptor Sidecar Images (*.mds);;CloneCD Images (*.ccd);;PlayStation EBOOTs (*.pbp *.PBP);;PlayStation Executables (*.cpe *.elf *.exe *.psexe *.ps-exe, *.psx);;Portable Sound Format Files (*.psf *.minipsf);;Playlists (*.m3u);;PSX GPU Dumps (*.psxgpu *.psxgpu.zst *.psxgpu.xz)</source>
-        <translation>כל סוגי הקבצים (*.bin *.img *.iso *.cue *.chd *.cpe *.ecm *.mds *.pbp *.ccd *.elf *.exe *.psexe *.ps-exe *.psx *.psf *.minipsf *.m3u *.psxgpu);;תמונות גולמיות ברצועה יחידה (*.bin *.img *.iso);;דפי CUE (*.cue);;תמונות MAME CHD (*.chd);;תמונות Error Code Modeler (*.ecm);;קובצי Media Descriptor נלווים (*.mds);;תמונות CloneCD (*.ccd);;קובצי EBOOT של PlayStation (*.pbp *.PBP);;קובצי הפעלה של PlayStation (*.cpe *.elf *.exe *.psexe *.ps-exe, *.psx);;קובצי Portable Sound Format (*.psf *.minipsf);;רשימות השמעה (*.m3u);;קובצי תיעוד GPU של PSX (*.psxgpu *.psxgpu.zst *.psxgpu.xz)</translation>
+        <translation>כל סוגי הקבצים (*.bin *.img *.iso *.cue *.chd *.cpe *.ecm *.mds *.pbp *.ccd *.elf *.exe *.psexe *.ps-exe *.psx *.psf *.minipsf *.m3u *.psxgpu);;דמויות תקליטור גולמיות עם רצועה אחת (*.bin *.img *.iso);;קובצי CUE (*.cue);;דמויות תקליטור MAME CHD (*.chd);;דמויות תקליטור Error Code Modeler (*.ecm);;קובצי Media Descriptor נלווים (*.mds);;דמויות תקליטור CloneCD (*.ccd);;קובצי EBOOT של PlayStation (*.pbp *.PBP);;קובצי הפעלה של PlayStation (*.cpe *.elf *.exe *.psexe *.ps-exe, *.psx);;קובצי Portable Sound Format (*.psf *.minipsf);;רשימות השמעה (*.m3u);;קובצי תיעוד GPU של PSX (*.psxgpu *.psxgpu.zst *.psxgpu.xz)</translation>
     </message>
     <message>
         <source>Images (*.jpg *.jpeg *.png *.webp)</source>
@@ -22184,7 +22250,7 @@ Do you want to delete the save state and boot the game anyway?</source>
     </message>
     <message>
         <source>Do you want to swap discs or boot the new image via system restart?</source>
-        <translation>האם ברצונך להחליף דיסקים או להפעיל את התמונה החדשה באמצעות אתחול המערכת?</translation>
+        <translation>האם להחליף תקליטורים, או להפעיל את דמות התקליטור החדשה לאחר הפעלה מחדש של המערכת?</translation>
     </message>
     <message>
         <source>No resume save state found.</source>
@@ -22208,7 +22274,7 @@ Do you want to delete the save state and boot the game anyway?</source>
     </message>
     <message>
         <source>Open Containing Directory...</source>
-        <translation>פתח תיקיה מכילה...</translation>
+        <translation>פתיחת התיקייה המכילה...</translation>
     </message>
     <message>
         <source>Browse ISO...</source>
@@ -22248,7 +22314,7 @@ Do you want to delete the save state and boot the game anyway?</source>
     </message>
     <message>
         <source>Add Search Directory...</source>
-        <translation>הוסף ספריית חיפוש...</translation>
+        <translation>הוספת תיקייה לחיפוש משחקים...</translation>
     </message>
     <message>
         <source>Select Cover Image</source>
@@ -22261,6 +22327,34 @@ Do you want to delete the save state and boot the game anyway?</source>
     <message>
         <source>A cover image for this game already exists, do you wish to replace it?</source>
         <translation>תמונת עטיפה למשחק זה כבר קיימת, האם ברצונך להחליף אותה?</translation>
+    </message>
+    <message>
+        <source>%1 FPS</source>
+        <translation>%1 FPS</translation>
+    </message>
+    <message>
+        <source>Game frames per second</source>
+        <translation>פריימים של המשחק לשנייה</translation>
+    </message>
+    <message>
+        <source>%1 VPS</source>
+        <translation>%1 VPS</translation>
+    </message>
+    <message>
+        <source>Video frames per second</source>
+        <translation>פריימים של וידאו לשנייה</translation>
+    </message>
+    <message>
+        <source>%1%</source>
+        <translation>%1%</translation>
+    </message>
+    <message>
+        <source>%1x%2</source>
+        <translation>%1x%2</translation>
+    </message>
+    <message>
+        <source>No Image</source>
+        <translation>אין תמונה</translation>
     </message>
     <message>
         <source>Select Background Image</source>
@@ -22304,7 +22398,7 @@ Do you want to delete the save state and boot the game anyway?</source>
     </message>
     <message>
         <source>No containers are available for the current backend.</source>
-        <translation>אין מכלים זמינים עבור הקצה העורפי הנוכחי.</translation>
+        <translation>אין מכלי מדיה זמינים עבור מנוע הקידוד הנוכחי.</translation>
     </message>
     <message>
         <source>%1 Files (*.%2)</source>
@@ -22388,7 +22482,7 @@ This action cannot be undone.</source>
     </message>
     <message>
         <source>Native</source>
-        <translation>Native</translation>
+        <translation>סגנון המערכת</translation>
     </message>
     <message>
         <source>Classic Windows</source>
@@ -22420,11 +22514,11 @@ This action cannot be undone.</source>
     </message>
     <message>
         <source>Grey Matter</source>
-        <translation>Grey Matter</translation>
+        <translation>חומר אפור</translation>
     </message>
     <message>
         <source>Green Giant</source>
-        <translation>Green Giant</translation>
+        <translation>ענק ירוק</translation>
     </message>
     <message>
         <source>Pinky Pals</source>
@@ -22432,11 +22526,11 @@ This action cannot be undone.</source>
     </message>
     <message>
         <source>Dark Ocean</source>
-        <translation>Dark Ocean</translation>
+        <translation>אוקיינוס כהה</translation>
     </message>
     <message>
         <source>Dark Ruby</source>
-        <translation>Dark Ruby</translation>
+        <translation>אודם כהה</translation>
     </message>
     <message>
         <source>Purple Rain</source>
@@ -22445,6 +22539,30 @@ This action cannot be undone.</source>
     <message>
         <source>Midnight Amber</source>
         <translation>Midnight Amber</translation>
+    </message>
+    <message>
+        <source>Memory Card</source>
+        <translation>כרטיס זיכרון</translation>
+    </message>
+    <message>
+        <source>Night Garden</source>
+        <translation>גן לילי</translation>
+    </message>
+    <message>
+        <source>Newsprint</source>
+        <translation>נייר עיתון</translation>
+    </message>
+    <message>
+        <source>High Contrast</source>
+        <translation>ניגודיות גבוהה</translation>
+    </message>
+    <message>
+        <source>Glacier</source>
+        <translation>קרחון</translation>
+    </message>
+    <message>
+        <source>Synthwave</source>
+        <translation>סינת׳ווייב</translation>
     </message>
     <message>
         <source>QDarkStyle</source>
@@ -22525,7 +22643,7 @@ This action cannot be undone.</source>
     <message>
         <source>Waveform Audio File Format</source>
         <comment>ContainerFormat</comment>
-        <translation>תבנית קובץ שמע בגלים</translation>
+        <translation>פורמט קובץ שמע WAV</translation>
     </message>
     <message>
         <source>Audio Video Interleave</source>
@@ -22564,7 +22682,7 @@ This build of DuckStation requires FFmpeg v{}, with library versions:
     <message>
         <source>QuickTime File Format</source>
         <comment>ContainerFormat</comment>
-        <translation>תבנית קובץ QuickTime</translation>
+        <translation>פורמט קובץ QuickTime</translation>
     </message>
     <message>
         <source>Media Foundation</source>
@@ -22591,7 +22709,7 @@ You must delete the memory card manually if you want to save.</source>
         <translation>קובץ: {0}
 שגיאה: {1}
 כרטיס הזיכרון לא יישמר!
-עליך למחוק את כרטיס הזיכרון באופן ידני אם ברצונך לשמור.</translation>
+כדי לשמור, יהיה עליך למחוק ידנית את קובץ כרטיס הזיכרון.</translation>
     </message>
     <message>
         <source>Failed to save memory card {}.</source>
@@ -22609,7 +22727,7 @@ Error: {1}</source>
     </message>
     <message>
         <source>Saved card to &apos;{}&apos;.</source>
-        <translation>הכרטיס נשמר אל &apos;{}&apos;.</translation>
+        <translation>כרטיס הזיכרון נשמר ב־&apos;{}&apos;.</translation>
     </message>
     <message>
         <source>Buffer is empty.</source>
@@ -22681,7 +22799,7 @@ Error: {1}</source>
     </message>
     <message>
         <source>Unknown save format.</source>
-        <translation>תבנית שמירה לא מוכרת.</translation>
+        <translation>פורמט שמירה לא מוכר.</translation>
     </message>
 </context>
 <context>
@@ -22876,7 +22994,7 @@ Error: {1}</source>
     </message>
     <message>
         <source>Destination memory card already contains a save file with the same name (%1) as the one you are attempting to copy. Please delete this file from the destination memory card before copying.</source>
-        <translation>כרטיס הזיכרון היעד כבר מכיל קובץ שמירה בשם זהה (%1) לזה שברצונך להעתיק. מחק קובץ זה מכרטיס הזיכרון היעד לפני ההעתקה.</translation>
+        <translation>בכרטיס הזיכרון שנבחר כיעד כבר יש קובץ שמירה ששמו (%1) זהה לשם הקובץ שברצונך להעתיק. יש למחוק את הקובץ מכרטיס היעד לפני ההעתקה.</translation>
     </message>
     <message>
         <source>Insufficient blocks, this file needs %1 but only %2 are available.</source>
@@ -22978,19 +23096,19 @@ Error: {1}</source>
     </message>
     <message>
         <source>Save States:</source>
-        <translation>שמירות מצבים:</translation>
+        <translation>מצבי שמירה:</translation>
     </message>
     <message>
         <source>Select Save States Directory</source>
-        <translation>בחר תיקיית שמירות מצבים</translation>
+        <translation>בחירת תיקיית מצבי שמירה</translation>
     </message>
     <message>
         <source>Save States Location</source>
-        <translation>מיקום שמירות המצבים</translation>
+        <translation>מיקום מצבי השמירה</translation>
     </message>
     <message>
         <source>Specifies the directory where save states will be saved.</source>
-        <translation>מציין את התיקייה שבה יישמרו שמירות המצבים.</translation>
+        <translation>מציין את התיקייה שבה יישמרו מצבי השמירה.</translation>
     </message>
     <message>
         <source>Settings</source>
@@ -22998,15 +23116,15 @@ Error: {1}</source>
     </message>
     <message>
         <source>Create Save State Backups</source>
-        <translation>צור גיבויים של שמירות מצבים</translation>
+        <translation>יצירת גיבויים של מצבי שמירה</translation>
     </message>
     <message>
         <source>Backs up any previous save state when creating a new save state, with a .bak extension.</source>
-        <translation>מגבה כל שמירת מצב קודמת בעת יצירת שמירת מצב חדשה, עם הסיומת .bak.</translation>
+        <translation>יוצר עותק גיבוי בסיומת .bak של מצב השמירה הקודם בעת יצירת מצב שמירה חדש.</translation>
     </message>
     <message>
         <source>Enable Global Save States</source>
-        <translation>הפעל שמירות מצבים גלובליות</translation>
+        <translation>הפעלת מצבי שמירה גלובליים</translation>
     </message>
     <message>
         <source>Unchecked</source>
@@ -23014,7 +23132,7 @@ Error: {1}</source>
     </message>
     <message>
         <source>When enabled, the legacy global save state slots will be available. These slots are independent of the current game.</source>
-        <translation>כאשר אפשרות זו מופעלת, משבצות שמירות המצבים הגלובליות מהגרסה הישנה יהיו זמינות. משבצות אלה אינן תלויות במשחק הנוכחי.</translation>
+        <translation>כאשר האפשרות מופעלת, משבצות מצבי השמירה הגלובליים מהגרסה הישנה יהיו זמינות. משבצות אלה אינן תלויות במשחק הנוכחי.</translation>
     </message>
     <message>
         <source>Memory Card Editor</source>
@@ -23034,11 +23152,11 @@ Error: {1}</source>
     </message>
     <message>
         <source>Use Single Card For Multi-Disc Games</source>
-        <translation>השתמש בכרטיס יחיד למשחקים מרובי־תקליטים</translation>
+        <translation>שימוש בכרטיס יחיד למשחקים מרובי־תקליטורים</translation>
     </message>
     <message>
         <source>When playing a multi-disc game and using per-game (title) memory cards, a single memory card will be used for all discs. If unchecked, a separate card will be used for each disc.</source>
-        <translation>בעת משחק במשחק מרובה־תקליטים ושימוש בכרטיסי זיכרון לפי משחק (כותרת), ייעשה שימוש בכרטיס זיכרון יחיד לכל התקליטים. אם האפשרות אינה מסומנת, ייעשה שימוש בכרטיס נפרד לכל תקליט.</translation>
+        <translation>במשחק מרובה־תקליטורים שמשתמש בכרטיסי זיכרון לפי שם המשחק, ישמש כרטיס זיכרון יחיד לכל התקליטורים. אם האפשרות אינה מסומנת, ישמש כרטיס נפרד לכל תקליטור.</translation>
     </message>
     <message>
         <source>Checked</source>
@@ -23058,7 +23176,7 @@ Error: {1}</source>
     </message>
     <message>
         <source>Select path to memory card image</source>
-        <translation>בחר נתיב עבור תמונת כרטיס הזיכרון</translation>
+        <translation>בחירת נתיב לקובץ כרטיס הזיכרון</translation>
     </message>
 </context>
 <context>
@@ -23101,7 +23219,7 @@ Error: {1}</source>
     </message>
     <message>
         <source>Data Inspector</source>
-        <translation>מפקח נתונים</translation>
+        <translation>מציג נתונים</translation>
     </message>
     <message>
         <source>ASCII Character:</source>
@@ -23129,11 +23247,11 @@ Error: {1}</source>
     </message>
     <message>
         <source>Little Endian</source>
-        <translation>הבית הפחות משמעותי תחילה</translation>
+        <translation>הבית בעל המשקל הנמוך ביותר תחילה</translation>
     </message>
     <message>
         <source>Big Endian</source>
-        <translation>הבית המשמעותי ביותר תחילה</translation>
+        <translation>הבית בעל המשקל הגבוה ביותר תחילה</translation>
     </message>
     <message>
         <source>Unsigned Halfword:</source>
@@ -23141,7 +23259,7 @@ Error: {1}</source>
     </message>
     <message>
         <source>32-Bit Float:</source>
-        <translation>מספר ממשי של 32 סיביות:</translation>
+        <translation>מספר בנקודה צפה (32 סיביות):</translation>
     </message>
     <message>
         <source>Unsigned Doubleword:</source>
@@ -23153,7 +23271,7 @@ Error: {1}</source>
     </message>
     <message>
         <source>64-Bit Float:</source>
-        <translation>מספר ממשי של 64 סיביות:</translation>
+        <translation>מספר בנקודה צפה (64 סיביות):</translation>
     </message>
     <message>
         <source>Unsigned Word:</source>
@@ -23280,15 +23398,15 @@ Error: {1}</source>
     </message>
     <message>
         <source>Decreased By Value</source>
-        <translation>ירד בערך</translation>
+        <translation>פחת בערך שהוזן</translation>
     </message>
     <message>
         <source>Increased By Value</source>
-        <translation>עלה בערך</translation>
+        <translation>עלה בערך שהוזן</translation>
     </message>
     <message>
         <source>Changed By Value</source>
-        <translation>השתנה בערך</translation>
+        <translation>השתנה בהפרש שהוזן</translation>
     </message>
     <message>
         <source>Equal to Value</source>
@@ -23392,11 +23510,11 @@ Error: {1}</source>
     </message>
     <message>
         <source>Load Watch</source>
-        <translation>טען מעקב</translation>
+        <translation>טעינת רשימת מעקב</translation>
     </message>
     <message>
         <source>Save Watch</source>
-        <translation>שמור מעקב</translation>
+        <translation>שמירת רשימת מעקב</translation>
     </message>
     <message>
         <source>Byte</source>
@@ -23460,7 +23578,7 @@ Error: {1}</source>
     </message>
     <message>
         <source>Double-click to change the value.</source>
-        <translation>לחיצה כפולה תשנה את הערך.</translation>
+        <translation>לחיצה כפולה מאפשרת לשנות את הערך.</translation>
     </message>
     <message>
         <source>%1 (showing first %2)</source>
@@ -23554,7 +23672,7 @@ Error: {1}</source>
     </message>
     <message>
         <source>Disable Simultaneous Opposing Cardinal Directions</source>
-        <translation>השבת כיוונים מנוגדים בו־זמנית</translation>
+        <translation>מניעת קלט בו־זמני בכיוונים מנוגדים</translation>
     </message>
     <message>
         <source>Prevents concurrent left/right or up/down inputs from being presented to the game.</source>
@@ -23725,11 +23843,11 @@ Error: {1}</source>
     <name>OSDMessage</name>
     <message>
         <source>CD image preloading not available for multi-disc image &apos;{}&apos;</source>
-        <translation>טעינה מוקדמת של תמונת תקליטור אינה זמינה לתמונת תקליטורים מרובים &apos;{}&apos;</translation>
+        <translation>טעינה מראש של דמות תקליטור אינה זמינה עבור דמות מרובת־תקליטורים &apos;{}&apos;</translation>
     </message>
     <message>
         <source>Precaching CD image failed, it may be unreliable.</source>
-        <translation>טעינה מראש של תמונת התקליטור נכשלה; ייתכן שהיא לא תהיה אמינה.</translation>
+        <translation>טעינה מראש של דמות התקליטור נכשלה. ייתכן שקריאת הנתונים ממנה לא תהיה אמינה.</translation>
     </message>
     <message>
         <source>Disabling PCDrv because no root directory is specified.</source>
@@ -23741,23 +23859,23 @@ Error: {1}</source>
     </message>
     <message>
         <source>Rewinding is not enabled.</source>
-        <translation>הרצה לאחור אינה מופעלת.</translation>
+        <translation>החזרה לאחור אינה מופעלת.</translation>
     </message>
     <message>
         <source>Swapped memory card ports. Both ports have a memory card.</source>
-        <translation>יציאות כרטיסי הזיכרון הוחלפו. בשתי היציאות יש כרטיס זיכרון.</translation>
+        <translation>בוצעה החלפה בין יציאות כרטיסי הזיכרון. בשתי היציאות יש כרטיס זיכרון.</translation>
     </message>
     <message>
         <source>Swapped memory card ports. Port 2 has a memory card, Port 1 is empty.</source>
-        <translation>יציאות כרטיסי הזיכרון הוחלפו. ביציאה 2 יש כרטיס זיכרון, יציאה 1 ריקה.</translation>
+        <translation>בוצעה החלפה בין יציאות כרטיסי הזיכרון. ביציאה 2 יש כרטיס זיכרון ויציאה 1 ריקה.</translation>
     </message>
     <message>
         <source>Swapped memory card ports. Port 1 has a memory card, Port 2 is empty.</source>
-        <translation>יציאות כרטיסי הזיכרון הוחלפו. ביציאה 1 יש כרטיס זיכרון, יציאה 2 ריקה.</translation>
+        <translation>בוצעה החלפה בין יציאות כרטיסי הזיכרון. ביציאה 1 יש כרטיס זיכרון ויציאה 2 ריקה.</translation>
     </message>
     <message>
         <source>Swapped memory card ports. Neither port has a memory card.</source>
-        <translation>יציאות כרטיסי הזיכרון הוחלפו. באף אחת מהיציאות אין כרטיס זיכרון.</translation>
+        <translation>בוצעה החלפה בין יציאות כרטיסי הזיכרון. באף אחת מהיציאות אין כרטיס זיכרון.</translation>
     </message>
     <message>
         <source>Failed to save undo load state:
@@ -23767,11 +23885,11 @@ Error: {1}</source>
     </message>
     <message>
         <source>Widescreen rendering is now enabled, and aspect ratio is set to {}.</source>
-        <translation>רינדור במסך רחב מופעל כעת, ויחס התצוגה מוגדר ל־{}.</translation>
+        <translation>רינדור במסך רחב מופעל כעת, ויחס הגובה־רוחב הוגדר ל־{}.</translation>
     </message>
     <message>
         <source>Widescreen rendering is now disabled, and aspect ratio is set to {}.</source>
-        <translation>רינדור במסך רחב מושבת כעת, ויחס התצוגה מוגדר ל־{}.</translation>
+        <translation>רינדור במסך רחב מושבת כעת, ויחס הגובה־רוחב הוגדר ל־{}.</translation>
     </message>
     <message>
         <source>Switching to {} renderer...</source>
@@ -23779,11 +23897,11 @@ Error: {1}</source>
     </message>
     <message>
         <source>Recompiler options changed, flushing all blocks.</source>
-        <translation>אפשרויות הקומפיילר־מחדש השתנו; כל הבלוקים מנוקים.</translation>
+        <translation>אפשרויות המהדר מחדש השתנו, וכל הבלוקים במטמון מנוקים.</translation>
     </message>
     <message>
         <source>Failed to open disc image &apos;{}&apos;: {}.</source>
-        <translation>פתיחת תמונת התקליטור &apos;{}&apos;: {} נכשלה.</translation>
+        <translation>פתיחת קובץ דמות התקליטור &apos;{}&apos; נכשלה: {}.</translation>
     </message>
     <message>
         <source>Inserted disc &apos;{}&apos; ({}).</source>
@@ -23795,7 +23913,7 @@ Error: {1}</source>
     </message>
     <message>
         <source>Switching to {} audio backend.</source>
-        <translation>עובר לממשק השמע {}.</translation>
+        <translation>עובר למנוע האודיו {}.</translation>
     </message>
     <message>
         <source>Game restarted.</source>
@@ -23854,16 +23972,16 @@ Error: {1}</source>
         <translation>עוצמת קול: מושתק</translation>
     </message>
     <message>
-        <source>Rewinding is disabled while safe mode is enabled.</source>
-        <translation>הרצה לאחור מושבתת כאשר מצב בטוח מופעל.</translation>
+        <source>Rewinding is disabled while runahead is enabled.</source>
+        <translation>החזרה לאחור מושבתת כל עוד הרצה מקדימה פעילה.</translation>
     </message>
     <message>
-        <source>Rewind states could not be allocated.</source>
-        <translation>לא ניתן להקצות זיכרון למצבי ההרצה לאחור.</translation>
+        <source>Rewinding is disabled while safe mode is enabled.</source>
+        <translation>החזרה לאחור מושבתת כל עוד מצב בטוח פעיל.</translation>
     </message>
     <message>
         <source>Rewinding unavailable.</source>
-        <translation>הרצה לאחור אינה זמינה.</translation>
+        <translation>החזרה לאחור אינה זמינה.</translation>
     </message>
     <message>
         <source>CPU clock speed control enabled ({:.3f} MHz).</source>
@@ -23899,11 +24017,11 @@ Error: {1}</source>
     </message>
     <message>
         <source>PGXP Preserve Projection Precision is now enabled.</source>
-        <translation>שמירת דיוק ההיטל של PGXP מופעלת כעת.</translation>
+        <translation>שימור דיוק ההיטל של PGXP מופעל כעת.</translation>
     </message>
     <message>
         <source>PGXP Preserve Projection Precision is now disabled.</source>
-        <translation>שמירת דיוק ההיטל של PGXP מושבתת כעת.</translation>
+        <translation>שימור דיוק ההיטל של PGXP מושבת כעת.</translation>
     </message>
     <message>
         <source>Now showing VRAM.</source>
@@ -24000,7 +24118,7 @@ Error: {1}</source>
     </message>
     <message>
         <source>Action Duration:</source>
-        <translation>משך הצגת פעולה:</translation>
+        <translation>משך הצגת הודעות על פעולות:</translation>
     </message>
     <message>
         <source>Display Location:</source>
@@ -24040,7 +24158,7 @@ Error: {1}</source>
     </message>
     <message>
         <source>Show Latency Statistics</source>
-        <translation>הצג סטטיסטיקות שיהוי</translation>
+        <translation>הצגת נתוני השהיה</translation>
     </message>
     <message>
         <source>Show Controller Input</source>
@@ -24092,7 +24210,7 @@ Error: {1}</source>
     </message>
     <message>
         <source>Determines the font to use for the performance overlay.</source>
-        <translation>קובע את הגופן שישמש עבור שכבת־העל של הביצועים.</translation>
+        <translation>קובע את הגופן של שכבת־העל לנתוני ביצועים.</translation>
     </message>
     <message>
         <source>Checked</source>
@@ -24100,7 +24218,7 @@ Error: {1}</source>
     </message>
     <message>
         <source>Shows on-screen-display messages when events occur such as save states being created/loaded, screenshots being taken, etc. Errors and warnings are still displayed regardless of this setting.</source>
-        <translation>מציג הודעות תצוגה־על כאשר מתרחשים אירועים כגון יצירה או טעינה של מצבי שמירה, צילום צילומי מסך וכו&apos;. שגיאות ואזהרות עדיין מוצגות ללא קשר להגדרה זו.</translation>
+        <translation>מציג הודעות על המסך באירועים כגון יצירה או טעינה של מצבי שמירה וצילום מסך. שגיאות ואזהרות יוצגו בכל מקרה, ללא קשר להגדרה זו.</translation>
     </message>
     <message>
         <source>Shows indicators on screen when the system is not running in its &quot;normal&quot; state. For example, fast forwarding, or being paused.</source>
@@ -24108,11 +24226,11 @@ Error: {1}</source>
     </message>
     <message>
         <source>Enables animation for on-screen messages when they appear and disappear.</source>
-        <translation>מפעיל הנפשה של הודעות תצוגה־על כשהן מופיעות ונעלמות.</translation>
+        <translation>מנפיש הודעות על המסך כשהן מופיעות ונעלמות.</translation>
     </message>
     <message>
         <source>Enables a blur effect on the background behind on-screen messages to improve readability.</source>
-        <translation>מפעיל אפקט טשטוש ברקע שמאחורי הודעות התצוגה־על כדי לשפר את הקריאות.</translation>
+        <translation>מטשטש את הרקע שמאחורי ההודעות על המסך כדי לשפר את הקריאות.</translation>
     </message>
     <message>
         <source>Message Location</source>
@@ -24152,7 +24270,7 @@ Error: {1}</source>
     </message>
     <message>
         <source>Shows information about input and audio latency in the top-right corner of the display.</source>
-        <translation>מציג מידע על שיהוי הקלט והשמע בפינה הימנית העליונה של התצוגה.</translation>
+        <translation>מציג מידע על השהיית הקלט והשמע בפינה הימנית העליונה של התצוגה.</translation>
     </message>
     <message>
         <source>Shows the history of frame rendering times as a graph in the top-right corner of the display.</source>
@@ -24171,7 +24289,7 @@ Error: {1}</source>
     <name>Pad</name>
     <message>
         <source>Save state contains controller type {0} in Port {1}.</source>
-        <translation>השמירה מכילה את סוג הבקר {0} ביציאה {1}.</translation>
+        <translation>מצב השמירה כולל בקר מסוג {0} ביציאה {1}.</translation>
     </message>
     <message>
         <source>Leaving {0} connected.</source>
@@ -24179,7 +24297,7 @@ Error: {1}</source>
     </message>
     <message>
         <source>Memory card {} present in save state but not in system.</source>
-        <translation>כרטיס זיכרון {} קיים בשמירת המצב אך לא במערכת.</translation>
+        <translation>כרטיס זיכרון {} קיים במצב השמירה אך לא במערכת.</translation>
     </message>
     <message>
         <source>Creating temporary card.</source>
@@ -24187,7 +24305,7 @@ Error: {1}</source>
     </message>
     <message>
         <source>Memory card {} from save state does not match current card data.</source>
-        <translation>כרטיס זיכרון {} משמירת המצב אינו תואם לנתוני הכרטיס הנוכחיים.</translation>
+        <translation>כרטיס זיכרון {} שבמצב השמירה אינו תואם לנתוני הכרטיס הנוכחיים.</translation>
     </message>
     <message>
         <source>Simulating replugging. The game may not be able to handle this.</source>
@@ -24199,7 +24317,7 @@ Error: {1}</source>
     </message>
     <message>
         <source>Memory card {} present in system but not in save state.</source>
-        <translation>כרטיס זיכרון {} קיים במערכת אך לא בשמירת המצב.</translation>
+        <translation>כרטיס זיכרון {} קיים במערכת אך לא במצב השמירה.</translation>
     </message>
     <message>
         <source>Removing card.</source>
@@ -24382,7 +24500,7 @@ Error: {1}</source>
     </message>
     <message>
         <source>Selected Preset:</source>
-        <translation>הגדרה מראש שנבחרה:</translation>
+        <translation>ערכת מסגרת שנבחרה:</translation>
     </message>
     <message>
         <source>Refresh Overlay List</source>
@@ -24394,7 +24512,7 @@ Error: {1}</source>
     </message>
     <message>
         <source>Image Path:</source>
-        <translation>:נתיב תמונה</translation>
+        <translation>נתיב תמונה:</translation>
     </message>
     <message>
         <source>Browse...</source>
@@ -24430,7 +24548,7 @@ Error: {1}</source>
     </message>
     <message>
         <source>Destination Alpha Blending</source>
-        <translation>מיזוג אלפא ביעד</translation>
+        <translation>מיזוג אלפא של היעד</translation>
     </message>
     <message>
         <source>Alpha Blending</source>
@@ -24454,7 +24572,7 @@ Error: {1}</source>
     </message>
     <message>
         <source>Stores additional border overlay presets. Use Refresh Overlay List to find presets after changing this directory.</source>
-        <translation>מאחסנת קביעות מוגדרות מראש נוספות של שכבות־על של מסגרות. לאחר שינוי התיקייה, יש להשתמש באפשרות „רענן רשימת שכבות־העל” כדי למצוא קביעות מוגדרות מראש.</translation>
+        <translation>מאחסנת ערכות מסגרת נוספות. לאחר שינוי התיקייה, יש להשתמש בכפתור ״רענן רשימת שכבות־העל״ כדי למצוא את הערכות.</translation>
     </message>
     <message>
         <source>Image Path</source>
@@ -24486,7 +24604,7 @@ Error: {1}</source>
     </message>
     <message>
         <source>If checked, the game image will be blended with the inverse amount of alpha in the overlay image. For example, an image with alpha of 0.75 will draw the game image at 25% brightness.</source>
-        <translation>אם האפשרות מסומנת, תמונת המשחק תמוזג עם ערך האלפא ההפוך של תמונת שכבת־העל. לדוגמה, תמונה עם אלפא של 0.75 תציג את תמונת המשחק בבהירות של 25%.</translation>
+        <translation>אם האפשרות מסומנת, תמונת המשחק תמוזג לפי ההפרש בין 1 לערך האלפא של תמונת שכבת־העל. לדוגמה, אלפא של 0.75 יציג את תמונת המשחק בבהירות של 25%.</translation>
     </message>
     <message>
         <source>None</source>
@@ -24537,7 +24655,7 @@ Error: {1}</source>
     </message>
     <message>
         <source>Reshade</source>
-        <translation>Reshade</translation>
+        <translation>ReShade</translation>
     </message>
     <message>
         <source>Slang</source>
@@ -24564,7 +24682,7 @@ Error: {1}</source>
     </message>
     <message>
         <source>Display shaders are applied to the final picture after it has been scaled to fit your screen. Use these for screen effects, such as CRT filters and scanlines.</source>
-        <translation>שיידרים לתצוגה מוחלים על התמונה הסופית לאחר שהתאימו את גודלה למסך. יש להשתמש בהם לאפקטים של מסך, כגון מסנני CRT וקווי סריקה.</translation>
+        <translation>שיידרים לתצוגה מוחלים על התמונה הסופית לאחר התאמת גודלה למסך. יש להשתמש בהם לאפקטים של מסך, כגון מסנני CRT וקווי סריקה.</translation>
     </message>
     <message>
         <source>Internal shaders are applied to the game&apos;s picture before it is scaled, at the resolution the game is rendered at. Use these for effects that change how the game itself looks, such as SSAO.</source>
@@ -24606,11 +24724,11 @@ Error: {1}</source>
 %1
 
 This will likely prevent DuckStation from working correctly. You should modify your environment to leave LD_LIBRARY_PATH unset.</source>
-        <translation>זיהינו שהמשתנה LD_LIBRARY_PATH הוגדר לערך הבא:
+        <translation>זיהינו שמשתנה הסביבה LD_LIBRARY_PATH הוגדר לערך הבא:
 
 %1
 
-הגדרה זו כנראה תמנע מ־DuckStation לפעול כראוי. עליך לשנות את סביבת העבודה כך ש־LD_LIBRARY_PATH לא יהיה מוגדר.</translation>
+הגדרה זו עלולה למנוע מ־DuckStation לפעול כראוי. יש להסיר את ההגדרה של LD_LIBRARY_PATH ממשתני הסביבה.</translation>
     </message>
     <message>
         <source>Don&apos;t show again</source>
@@ -24623,11 +24741,11 @@ This will add DuckStation to your application menu, allowing you to launch it mo
 
 The shortcut will be created at:
 %1</source>
-        <translation>האם ברצונך ליצור קיצור דרך למפעיל עבור DuckStation?
+        <translation>האם ליצור קיצור דרך להפעלת DuckStation?
 
-פעולה זו תוסיף את DuckStation לתפריט היישומים שלך ותאפשר להפעיל אותו בקלות רבה יותר.
+קיצור הדרך יתווסף לתפריט היישומים, כך שיהיה קל יותר להפעיל את DuckStation.
 
-קיצור הדרך ייווצר בכתובת:
+קיצור הדרך ייווצר בנתיב:
 %1</translation>
     </message>
     <message>
@@ -24637,16 +24755,16 @@ The shortcut will be created at:
     <message>
         <source>Failed to create launcher shortcut shortcut:
 %1</source>
-        <translation>יצירת קיצור הדרך למפעיל נכשלה:
+        <translation>יצירת קיצור הדרך להפעלת DuckStation נכשלה:
 %1</translation>
     </message>
     <message>
         <source>Launcher shortcut created successfully.
 
 You can find DuckStation in your application menu.</source>
-        <translation>קיצור הדרך למפעיל נוצר בהצלחה.
+        <translation>קיצור הדרך להפעלת DuckStation נוצר בהצלחה.
 
-ניתן למצוא את DuckStation בתפריט היישומים שלך.</translation>
+אפשר למצוא את DuckStation בתפריט היישומים.</translation>
     </message>
     <message>
         <source>The existing launcher shortcut points to a different location:
@@ -24655,28 +24773,28 @@ Current: %1
 Shortcut: %2
 
 Would you like to update the shortcut to point to the current location?</source>
-        <translation>קיצור הדרך הקיים למפעיל מצביע על מיקום אחר:
+        <translation>קיצור הדרך הקיים להפעלת DuckStation מצביע על מיקום אחר:
 
-נוכחי: %1
-קיצור דרך: %2
+המיקום הנוכחי: %1
+המיקום בקיצור הדרך: %2
 
-האם ברצונך לעדכן את קיצור הדרך כך שיצביע על המיקום הנוכחי?</translation>
+האם לעדכן את קיצור הדרך כך שיצביע על המיקום הנוכחי?</translation>
     </message>
     <message>
         <source>Failed to remove old launcher shortcut:
 %1</source>
-        <translation>הסרת קיצור הדרך הישן למפעיל נכשלה:
+        <translation>הסרת קיצור הדרך הישן להפעלת DuckStation נכשלה:
 %1</translation>
     </message>
     <message>
         <source>Failed to create updated launcher shortcut:
 %1</source>
-        <translation>יצירת קיצור הדרך המעודכן למפעיל נכשלה:
+        <translation>יצירת קיצור הדרך המעודכן להפעלת DuckStation נכשלה:
 %1</translation>
     </message>
     <message>
         <source>Launcher shortcut updated successfully.</source>
-        <translation>קיצור הדרך למפעיל עודכן בהצלחה.</translation>
+        <translation>קיצור הדרך להפעלת DuckStation עודכן בהצלחה.</translation>
     </message>
     <message>
         <source>Error</source>
@@ -24736,7 +24854,7 @@ Would you like to update the shortcut to point to the current location?</source>
     </message>
     <message>
         <source>The specified save state does not exist.</source>
-        <translation>שמירת המצב שצוינה אינה קיימת.</translation>
+        <translation>מצב השמירה שצוין אינו קיים.</translation>
     </message>
     <message>
         <source>Cannot use no-gui mode, because no boot filename was specified.</source>
@@ -24963,11 +25081,11 @@ Would you like to update the shortcut to point to the current location?</source>
     </message>
     <message>
         <source>Enable XBox HIDAPI Driver</source>
-        <translation>הפעל מנהל התקן HIDAPI לבקרי XBox</translation>
+        <translation>הפעלת מנהל התקן HIDAPI לבקרי Xbox</translation>
     </message>
     <message>
         <source>Enables the HIDAPI driver for XBox controllers.</source>
-        <translation>מפעיל את מנהל ההתקן HIDAPI עבור בקרי XBox.</translation>
+        <translation>מפעיל את מנהל ההתקן HIDAPI לבקרי Xbox.</translation>
     </message>
     <message>
         <source>Enable Raw Input Drivers</source>
@@ -25075,7 +25193,7 @@ Would you like to update the shortcut to point to the current location?</source>
     <message>
         <source>Failed to create or configure audio stream, falling back to null output. The error was:
 {}</source>
-        <translation>יצירה או הגדרה של זרם השמע נכשלה; מתבצע מעבר לפלט ריק. השגיאה היא:
+        <translation>יצירת זרם השמע או הגדרתו נכשלה. מתבצע מעבר למצב ללא פלט שמע. השגיאה הייתה:
 {}</translation>
     </message>
 </context>
@@ -25083,7 +25201,7 @@ Would you like to update the shortcut to point to the current location?</source>
     <name>SaveStateSelectorUI</name>
     <message>
         <source>No save state slots available.</source>
-        <translation>אין משבצות שמירת מצב זמינות.</translation>
+        <translation>אין משבצות זמינות למצבי שמירה.</translation>
     </message>
     <message>
         <source>Load</source>
@@ -25095,11 +25213,11 @@ Would you like to update the shortcut to point to the current location?</source>
     </message>
     <message>
         <source>Select Previous</source>
-        <translation>בחר הקודם</translation>
+        <translation>בחירת המשבצת הקודמת</translation>
     </message>
     <message>
         <source>Select Next</source>
-        <translation>בחר הבא</translation>
+        <translation>בחירת המשבצת הבאה</translation>
     </message>
     <message>
         <source>{} ({})</source>
@@ -25115,7 +25233,7 @@ Would you like to update the shortcut to point to the current location?</source>
     </message>
     <message>
         <source>{} of {} slots in use</source>
-        <translation>בשימוש: {} מתוך {} חריצים</translation>
+        <translation>בשימוש: {} מתוך {} משבצות</translation>
     </message>
     <message>
         <source>Saved {}</source>
@@ -25127,11 +25245,11 @@ Would you like to update the shortcut to point to the current location?</source>
     </message>
     <message>
         <source>Global Slot {}</source>
-        <translation>משבצת גלובלית {}</translation>
+        <translation>משבצת שמירה גלובלית {}</translation>
     </message>
     <message>
         <source>Game Slot {}</source>
-        <translation>משבצת משחק {}</translation>
+        <translation>משבצת שמירה למשחק {}</translation>
     </message>
     <message>
         <source>No save in this slot.</source>
@@ -25389,7 +25507,7 @@ Do you want to create this directory?</source>
     <message>
         <source>Recompiler (Fastest)</source>
         <comment>CPUExecutionMode</comment>
-        <translation>קומפיילר־מחדש (המהיר ביותר)</translation>
+        <translation>מהדר מחדש (המהיר ביותר)</translation>
     </message>
     <message>
         <source>Disabled (Slowest)</source>
@@ -25549,12 +25667,12 @@ Do you want to create this directory?</source>
     <message>
         <source>Scaled</source>
         <comment>GPUDitheringMode</comment>
-        <translation>בקנה מידה</translation>
+        <translation>מותאם לקנה מידה</translation>
     </message>
     <message>
         <source>Scaled (Shader Blending)</source>
         <comment>GPUDitheringMode</comment>
-        <translation>בקנה מידה (מיזוג בשיידר)</translation>
+        <translation>מותאם לקנה מידה (מיזוג באמצעות שיידרים)</translation>
     </message>
     <message>
         <source>True Color</source>
@@ -25614,12 +25732,12 @@ Do you want to create this directory?</source>
     <message>
         <source>Box (Downsample 3D/Smooth All)</source>
         <comment>GPUDownsampleMode</comment>
-        <translation>תיבה (הקטנת 3D/החלקת הכול)</translation>
+        <translation>תיבה (הקטנת דגימה לתלת־ממד והחלקת הכול)</translation>
     </message>
     <message>
         <source>Adaptive (Preserve 3D/Smooth 2D)</source>
         <comment>GPUDownsampleMode</comment>
-        <translation>מותאם (שימור 3D/החלקת 2D)</translation>
+        <translation>מסתגל (שימור תלת־ממד והחלקת דו־ממד)</translation>
     </message>
     <message>
         <source>Disabled</source>
@@ -25629,12 +25747,12 @@ Do you want to create this directory?</source>
     <message>
         <source>Overlay Wireframe</source>
         <comment>GPUWireframeMode</comment>
-        <translation>קווי מסגרת כשכבה</translation>
+        <translation>קווי מתאר כשכבת־על</translation>
     </message>
     <message>
         <source>Only Wireframe</source>
         <comment>GPUWireframeMode</comment>
-        <translation>קווי מסגרת בלבד</translation>
+        <translation>קווי מתאר בלבד</translation>
     </message>
     <message>
         <source>Disabled</source>
@@ -25714,12 +25832,12 @@ Do you want to create this directory?</source>
     <message>
         <source>All Borders</source>
         <comment>DisplayCropMode</comment>
-        <translation>כל הגבולות</translation>
+        <translation>כל השוליים</translation>
     </message>
     <message>
         <source>All Borders (Aspect Uncorrected)</source>
         <comment>DisplayCropMode</comment>
-        <translation>כל הגבולות (יחס גובה-רוחב לא מתוקן)</translation>
+        <translation>כל השוליים (ללא תיקון יחס גובה־רוחב)</translation>
     </message>
     <message>
         <source>None</source>
@@ -25814,7 +25932,7 @@ Do you want to create this directory?</source>
     <message>
         <source>Nearest-Neighbor (Integer)</source>
         <comment>DisplayScalingMode</comment>
-        <translation>השכן הקרוב ביותר (מספר שלם)</translation>
+        <translation>השכן הקרוב ביותר (הגדלה במכפלות שלמות)</translation>
     </message>
     <message>
         <source>Bilinear (Smooth)</source>
@@ -25834,7 +25952,7 @@ Do you want to create this directory?</source>
     <message>
         <source>Bilinear (Integer)</source>
         <comment>DisplayScalingMode</comment>
-        <translation>בילינארי (מספר שלם)</translation>
+        <translation>בילינארי (הגדלה במכפלות שלמות)</translation>
     </message>
     <message>
         <source>Lanczos (Sharp)</source>
@@ -25909,7 +26027,7 @@ Do you want to create this directory?</source>
     <message>
         <source>Game and Timestamp</source>
         <comment>CaptureFileNameFormat</comment>
-        <translation>משחק וחותמת זמן</translation>
+        <translation>שם המשחק וחותמת זמן</translation>
     </message>
     <message>
         <source>Timestamp in Game Folder</source>
@@ -25919,7 +26037,7 @@ Do you want to create this directory?</source>
     <message>
         <source>Game and Timestamp in Game Folder</source>
         <comment>CaptureFileNameFormat</comment>
-        <translation>משחק וחותמת זמן בתיקיית המשחק</translation>
+        <translation>שם המשחק וחותמת זמן בתיקיית המשחק</translation>
     </message>
     <message>
         <source>Top Left</source>
@@ -26014,7 +26132,7 @@ Do you want to create this directory?</source>
     <message>
         <source>Non-Persistent Card (Do Not Save)</source>
         <comment>MemoryCardType</comment>
-        <translation>כרטיס לא מתמיד (לא לשמור)</translation>
+        <translation>כרטיס זמני (ללא שמירה)</translation>
     </message>
     <message>
         <source>Disabled</source>
@@ -26179,7 +26297,7 @@ Do you want to create this directory?</source>
     </message>
     <message>
         <source>&lt;strong&gt;Summary&lt;/strong&gt;&lt;hr&gt;This page shows information about the selected game, and allows you to validate your disc was dumped correctly.</source>
-        <translation>&lt;strong&gt;סיכום&lt;/strong&gt;&lt;hr&gt;דף זה מציג מידע על המשחק שנבחר ומאפשר לוודא שהדיסק הועתק כראוי.</translation>
+        <translation>&lt;strong&gt;סיכום&lt;/strong&gt;&lt;hr&gt;דף זה מציג מידע על המשחק שנבחר ומאפשר לוודא שדמות התקליטור נוצרה כראוי.</translation>
     </message>
     <message>
         <source>Interface</source>
@@ -26199,7 +26317,7 @@ Do you want to create this directory?</source>
     </message>
     <message>
         <source>&lt;strong&gt;BIOS Settings&lt;/strong&gt;&lt;hr&gt;These options control which BIOS and expansion port is used.&lt;br&gt;&lt;br&gt;Mouse over an option for additional information, and Shift+Wheel to scroll this panel.</source>
-        <translation>&lt;strong&gt;הגדרות BIOS&lt;/strong&gt;&lt;hr&gt;אפשרויות אלה קובעות באיזה BIOS ובאיזו יציאת הרחבה ייעשה שימוש.&lt;br&gt;&lt;br&gt;העבר את העכבר מעל אפשרות לקבלת מידע נוסף, והשתמש ב-Shift+Wheel כדי לגלול בחלונית זו.</translation>
+        <translation>&lt;strong&gt;הגדרות BIOS&lt;/strong&gt;&lt;hr&gt;אפשרויות אלה קובעות באיזה BIOS ובאיזה התקן ביציאת ההרחבה ייעשה שימוש.&lt;br&gt;&lt;br&gt;יש להעביר את הסמן מעל אפשרות לקבלת מידע נוסף. כדי לגלול בחלונית זו, יש להחזיק Shift ולהשתמש בגלגלת העכבר.</translation>
     </message>
     <message>
         <source>&lt;strong&gt;Console Settings&lt;/strong&gt;&lt;hr&gt;These options determine the configuration of the simulated console.&lt;br&gt;&lt;br&gt;Mouse over an option for additional information, and Shift+Wheel to scroll this panel.</source>
@@ -26207,7 +26325,7 @@ Do you want to create this directory?</source>
     </message>
     <message>
         <source>&lt;strong&gt;Emulation Settings&lt;/strong&gt;&lt;hr&gt;These options determine the speed and runahead behavior of the system.&lt;br&gt;&lt;br&gt;Mouse over an option for additional information, and Shift+Wheel to scroll this panel.</source>
-        <translation>&lt;strong&gt;הגדרות אמולציה&lt;/strong&gt;&lt;hr&gt;אפשרויות אלה קובעות את מהירות המערכת ואת התנהגות ההרצה-מראש.&lt;br&gt;&lt;br&gt;העבר את העכבר מעל אפשרות לקבלת מידע נוסף, והשתמש ב-Shift+Wheel כדי לגלול בחלונית זו.</translation>
+        <translation>&lt;strong&gt;הגדרות אמולציה&lt;/strong&gt;&lt;hr&gt;אפשרויות אלה קובעות את מהירות המערכת ואת אופן הפעולה של ההרצה המקדימה.&lt;br&gt;&lt;br&gt;יש להעביר את הסמן מעל אפשרות לקבלת מידע נוסף. כדי לגלול בחלונית זו, יש להחזיק Shift ולהשתמש בגלגלת העכבר.</translation>
     </message>
     <message>
         <source>Patches</source>
@@ -26215,7 +26333,7 @@ Do you want to create this directory?</source>
     </message>
     <message>
         <source>&lt;strong&gt;Patches&lt;/strong&gt;&lt;hr&gt;This section allows you to select optional patches to apply to the game, which may provide performance, visual, or gameplay improvements. Activating game patches can cause unpredictable behavior, crashing, soft-locks, or broken saved games. Use patches at your own risk, no support will be provided to users who have enabled game patches.</source>
-        <translation>&lt;strong&gt;תיקונים&lt;/strong&gt;&lt;hr&gt;סעיף זה מאפשר לבחור תיקונים אופציונליים להחלה על המשחק, שעשויים לשפר את הביצועים, המראה או המשחקיות. הפעלת תיקוני משחק עלולה לגרום להתנהגות בלתי צפויה, לקריסות, לנעילות רכות או למשחקים שמורים פגומים. השתמש בתיקונים על אחריותך בלבד; לא תינתן תמיכה למשתמשים שהפעילו תיקוני משחק.</translation>
+        <translation>&lt;strong&gt;תיקונים&lt;/strong&gt;&lt;hr&gt;בסעיף זה אפשר לבחור תיקונים אופציונליים שיחולו על המשחק ועשויים לשפר את הביצועים, המראה או המשחקיות. הפעלת תיקונים עלולה לגרום להתנהגות בלתי צפויה, לקריסות, להיתקעות ללא אפשרות להתקדם או לפגיעה בשמירות המשחק. השימוש בתיקונים הוא על אחריותך בלבד. לא תינתן תמיכה למשתמשים שהפעילו תיקוני משחק.</translation>
     </message>
     <message>
         <source>Cheats</source>
@@ -26223,7 +26341,7 @@ Do you want to create this directory?</source>
     </message>
     <message>
         <source>&lt;strong&gt;Cheats&lt;/strong&gt;&lt;hr&gt;This section allows you to select which cheats you wish to enable. &lt;strong&gt;Using cheats can have unpredictable effects on games, causing crashes, graphical glitches, and corrupted saves.&lt;/strong&gt; Cheats also persist through save states even after being disabled, please remember to reset/reboot the game after turning off any codes.</source>
-        <translation>&lt;strong&gt;צ&apos;יטים&lt;/strong&gt;&lt;hr&gt;סעיף זה מאפשר לבחור אילו צ&apos;יטים להפעיל. &lt;strong&gt;שימוש בצ&apos;יטים עלול לגרום להשפעות בלתי צפויות במשחקים, כולל קריסות, תקלות גרפיות ושמירות פגומות.&lt;/strong&gt; הצ&apos;יטים נשארים פעילים גם במצבי שמירה לאחר השבתתם, לכן זכור לאתחל את המשחק לאחר כיבוי קודים.</translation>
+        <translation>&lt;strong&gt;צ&apos;יטים&lt;/strong&gt;&lt;hr&gt;בסעיף זה אפשר לבחור אילו צ&apos;יטים להפעיל. &lt;strong&gt;שימוש בצ&apos;יטים עלול לגרום להתנהגות בלתי צפויה במשחקים, לרבות קריסות, תקלות גרפיות ופגיעה בשמירות.&lt;/strong&gt; השפעת הצ&apos;יטים נשמרת במצבי השמירה גם לאחר השבתת הקודים. לאחר השבתת קוד יש לאפס את המשחק או להפעיל אותו מחדש.</translation>
     </message>
     <message>
         <source>Graphics</source>
@@ -26295,18 +26413,6 @@ You cannot undo this action.</source>
 לא ניתן לבטל פעולה זו.</translation>
     </message>
     <message>
-        <source>The configuration for this game will be replaced by the current global settings.
-
-Any current setting values will be overwritten.
-
-Do you want to continue?</source>
-        <translation>התצורה של משחק זה תוחלף בהגדרות הגלובליות הנוכחיות.
-
-כל ערכי ההגדרות הנוכחיים יוחלפו.
-
-האם ברצונך להמשיך?</translation>
-    </message>
-    <message>
         <source>Copy post-processing settings</source>
         <translation>העתקת הגדרות עיבוד לאחר רינדור</translation>
     </message>
@@ -26352,7 +26458,7 @@ Do you want to continue?</source>
     </message>
     <message>
         <source>&lt;strong&gt;Memory Card Settings&lt;/strong&gt;&lt;hr&gt;This page lets you control what mode the memory card emulation will function in, and where the images for these cards will be stored on disk.</source>
-        <translation>&lt;strong&gt;הגדרות כרטיסי זיכרון&lt;/strong&gt;&lt;hr&gt;דף זה מאפשר לשלוט במצב שבו פועלת אמולציית כרטיס הזיכרון ובמיקום שבו תמונות הכרטיסים האלה יאוחסנו בדיסק.</translation>
+        <translation>&lt;strong&gt;הגדרות כרטיסי זיכרון&lt;/strong&gt;&lt;hr&gt;דף זה מאפשר לבחור את מצב האמולציה של כרטיסי הזיכרון ואת המיקום שבו יאוחסנו קובצי הכרטיסים בדיסק.</translation>
     </message>
     <message>
         <source>Post-Processing</source>
@@ -26377,6 +26483,14 @@ Do you want to continue?</source>
     <message>
         <source>Confirm Restore Defaults</source>
         <translation>אישור שחזור ברירות מחדל</translation>
+    </message>
+    <message>
+        <source>&lt;strong&gt;Copy Global Settings&lt;/strong&gt;&lt;br&gt;The configuration for this game will be replaced by the current global settings. Any current setting values will be overwritten.</source>
+        <translation>&lt;strong&gt;העתקת הגדרות גלובליות&lt;/strong&gt;&lt;br&gt;הגדרות המשחק הזה יוחלפו בהגדרות הגלובליות הנוכחיות. כל ערכי ההגדרות הנוכחיים יידרסו.</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>העתקה</translation>
     </message>
     <message>
         <source>Recommended Value</source>
@@ -26411,7 +26525,7 @@ Do you want to continue?</source>
     </message>
     <message>
         <source>BIOS Directory:</source>
-        <translation>ספריית BIOS:</translation>
+        <translation>תיקיית BIOS:</translation>
     </message>
     <message>
         <source>Browse...</source>
@@ -26435,7 +26549,7 @@ Do you want to continue?</source>
     </message>
     <message>
         <source>Search Directories (will be scanned for games)</source>
-        <translation>ספריות חיפוש (ייסרקו לאיתור משחקים)</translation>
+        <translation>תיקיות חיפוש (ייסרקו לאיתור משחקים)</translation>
     </message>
     <message>
         <source>Add...</source>
@@ -26459,7 +26573,7 @@ Do you want to continue?</source>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;DuckStation requires a PS1 or PS2 BIOS in order to run.&lt;/p&gt;&lt;p&gt;For legal reasons, you must obtain a BIOS &lt;span style=&quot; font-weight:700;&quot;&gt;from an actual PS1/PS2 unit that you own&lt;/span&gt; (borrowing doesn&apos;t count). You should use Caetla or another utility to create an image from your console&apos;s BIOS ROM on your PC.&lt;/p&gt;&lt;p&gt;Once you have dumped the BIOS from your console, you can click the &amp;quot;Install BIOS&amp;quot; button below to add this image to DuckStation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;DuckStation דורש BIOS של PS1 או PS2 כדי לפעול.&lt;/p&gt;&lt;p&gt;מטעמים משפטיים, עליך להשיג BIOS &lt;span style=&quot; font-weight:700;&quot;&gt;מיחידת PS1/PS2 אמיתית שבבעלותך&lt;/span&gt; (השאלה אינה נחשבת). עליך להשתמש ב-Caetla או בכלי עזר אחר כדי ליצור תמונה מ-ROM ה-BIOS של הקונסולה שלך במחשב.&lt;/p&gt;&lt;p&gt;לאחר שהעתקת את ה-BIOS מהקונסולה, ניתן ללחוץ על הכפתור &amp;quot;התקנת BIOS&amp;quot; למטה כדי להוסיף תמונה זו ל-DuckStation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;DuckStation דורש BIOS של PS1 או PS2 כדי לפעול.&lt;/p&gt;&lt;p&gt;מטעמים משפטיים, יש להשיג BIOS &lt;span style=&quot; font-weight:700;&quot;&gt;מקונסולת PS1/PS2 פיזית שבבעלותך&lt;/span&gt; (השאלת קונסולה אינה מספיקה). יש להשתמש ב־Caetla או בכלי עזר אחר כדי ליצור במחשב קובץ דמות של ה־BIOS שב־ROM של הקונסולה.&lt;/p&gt;&lt;p&gt;לאחר חילוץ ה־BIOS מהקונסולה, אפשר ללחוץ למטה על הכפתור &amp;quot;התקנת BIOS&amp;quot; כדי להוסיף את קובץ הדמות ל־DuckStation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Install BIOS...</source>
@@ -26475,7 +26589,7 @@ Do you want to continue?</source>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;DuckStation will automatically scan and identify games from the selected directories below, and populate the game list. These games should be dumped from discs you own. Utilities such as ImgBurn can be used to create images of game discs in .bin/.cue format.&lt;/p&gt;&lt;p&gt;Supported formats for dumps include: %1&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;DuckStation יסרוק ויזהה באופן אוטומטי משחקים מהספריות שנבחרו למטה וימלא את רשימת המשחקים. המשחקים האלה צריכים להיות מועתקים מדיסקים שבבעלותך. ניתן להשתמש בכלים כגון ImgBurn כדי ליצור תמונות של דיסקי משחקים בתבנית .bin/.cue.&lt;/p&gt;&lt;p&gt;התבניות הנתמכות להעתקות כוללות: %1&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;DuckStation יסרוק ויזהה אוטומטית משחקים בתיקיות שנבחרו למטה ויוסיף אותם לרשימת המשחקים. יש לחלץ את המשחקים מתקליטורים שבבעלותך. אפשר להשתמש בכלים כגון ImgBurn כדי ליצור דמויות של תקליטורי משחק בפורמט .bin/.cue.&lt;/p&gt;&lt;p&gt;פורמטים נתמכים לדמויות תקליטור כוללים: %1&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;By default, DuckStation will map your keyboard to the virtual controller. &lt;span style=&quot; font-weight:700;&quot;&gt;To use an external controller, you must map it first. &lt;/span&gt;On this screen, you can automatically map any controller which is currently connected. If your controller is not currently connected, you can plug it in now.&lt;/p&gt;&lt;p&gt;To change controller bindings in more detail, or use multi-tap, open the Settings menu and choose Controllers once you have completed the Setup Wizard.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
@@ -26499,7 +26613,7 @@ Do you want to continue?</source>
     </message>
     <message>
         <source>Pressing this key will open the pause menu when ingame, allowing you to load/save state, change settings, and perform other functions without needing to use a mouse. Click the button to change the trigger.</source>
-        <translation>לחיצה על מקש זה תפתח את תפריט ההשהיה במהלך המשחק, ותאפשר לטעון או לשמור מצב, לשנות הגדרות ולבצע פעולות אחרות ללא שימוש בעכבר. לחץ על הכפתור כדי לשנות את ההפעלה.</translation>
+        <translation>לחיצה על מקש זה תפתח את תפריט ההשהיה במהלך המשחק, ותאפשר לטעון או לשמור מצב, לשנות הגדרות ולבצע פעולות אחרות בלי להשתמש בעכבר. יש ללחוץ על הכפתור כדי לשנות את המיפוי.</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;This page includes some of the commonly set graphics options in DuckStation.&lt;/p&gt;&lt;p&gt;These options are generally safe to enable, and compatible with most games. Changing the internal resolution and enabling PGXP geometry correction will significantly improve the graphical fidelity of most games.&lt;/p&gt;&lt;p&gt;You can change these options and others in &lt;span style=&quot; font-weight:700;&quot;&gt;Graphics Settings &lt;/span&gt;after completing setup.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
@@ -26531,11 +26645,11 @@ Do you want to continue?</source>
     </message>
     <message>
         <source>Dithering:</source>
-        <translation>דיטרינג:</translation>
+        <translation>דיתרינג:</translation>
     </message>
     <message>
         <source>Controls how dithering is applied in the emulated GPU. True Color disables dithering and produces the nicest looking gradients. Scaled options make the dither pattern less noticeable at higher resolutions. Shader Blending options perform blending in software, and are more accurate but have a &lt;strong&gt;significant&lt;/strong&gt; performance penalty.</source>
-        <translation>שולט באופן שבו הדיטרינג מוחל ב-GPU המדומה. צבע אמיתי משבית דיטרינג ומפיק את מעברי הצבע הנאים ביותר. אפשרויות בקנה מידה הופכות את תבנית הדיטרינג לפחות בולטת ברזולוציות גבוהות יותר. אפשרויות מיזוג באמצעות שיידרים מבצעות מיזוג בתוכנה, והן מדויקות יותר אך כרוכות בפגיעה &lt;strong&gt;משמעותית&lt;/strong&gt; בביצועים.</translation>
+        <translation>שולט באופן החלת הדיתרינג ב־GPU המדומה. צבע אמיתי משבית את הדיתרינג ומפיק את מעברי הצבע החלקים ביותר. אפשרויות דיתרינג מותאם לקנה מידה הופכות את תבנית הדיתרינג לפחות בולטת ברזולוציות גבוהות יותר. אפשרויות מיזוג באמצעות שיידרים מבצעות את המיזוג בתוכנה ומדויקות יותר, אך גורמות לפגיעה &lt;strong&gt;משמעותית&lt;/strong&gt; בביצועים.</translation>
     </message>
     <message>
         <source>Aspect Ratio:</source>
@@ -26555,7 +26669,7 @@ Do you want to continue?</source>
     </message>
     <message>
         <source>Determines how much of the area typically not visible on a consumer TV set to crop/hide. Some games display content in the overscan area, or use it for screen effects. May not display correctly with the &quot;All Borders&quot; setting. &quot;Only Overscan&quot; offers a good compromise between stability and hiding black borders.</source>
-        <translation>קובע כמה מהאזור שבדרך כלל אינו נראה בטלוויזיה ביתית ייחתך או יוסתר. משחקים מסוימים מציגים תוכן באזור ה-Overscan או משתמשים בו לאפקטים על המסך. ייתכן שההצגה לא תהיה תקינה בהגדרה &quot;כל הגבולות&quot;. &quot;Overscan בלבד&quot; מציע פשרה טובה בין יציבות להסתרת גבולות שחורים.</translation>
+        <translation>קובע כמה מהאזור שבדרך כלל אינו נראה בטלוויזיה ביתית ייחתך או יוסתר. חלק מהמשחקים מציגים תוכן באזור ה־Overscan או משתמשים בו לאפקטים על המסך. ייתכן שהם לא יוצגו כראוי בהגדרה ״כל השוליים״. ״אזור ה-Overscan בלבד״ מציעה פשרה טובה בין יציבות להסתרת שוליים שחורים.</translation>
     </message>
     <message>
         <source>Scaling:</source>
@@ -26620,15 +26734,15 @@ Do you want to continue?</source>
     </message>
     <message>
         <source>Enable Hardcore Mode</source>
-        <translation>הפעלת מצב הארדקור</translation>
+        <translation>הפעלת מצב Hardcore</translation>
     </message>
     <message>
         <source>Choose the interface DuckStation should show when it starts. Desktop Mode is designed for mouse and keyboard use, while Big Picture Mode is optimized for navigation with a controller on a TV.
 
 You can change this at a later time by toggling the &quot;Start In Big Picture Mode&quot; setting in Interface Settings.</source>
-        <translation>בחר את הממשק ש-DuckStation יציג בעת האתחול. מצב שולחן העבודה מיועד לשימוש בעכבר ובמקלדת, בעוד שמצב Big Picture מותאם לניווט באמצעות בקר בטלוויזיה.
+        <translation>יש לבחור את הממשק שיוצג בעת הפעלת DuckStation. מצב שולחן עבודה מיועד לשימוש בעכבר ובמקלדת, ומצב תמונה גדולה מותאם לניווט באמצעות בקר בטלוויזיה.
 
-ניתן לשנות זאת מאוחר יותר על ידי החלפת ההגדרה &quot;הפעלה במצב Big Picture&quot; בהגדרות הממשק.</translation>
+אפשר לשנות זאת מאוחר יותר באמצעות ההגדרה ״הפעלה במצב תמונה גדולה״ בהגדרות הממשק.</translation>
     </message>
     <message>
         <source>Desktop Mode</source>
@@ -26656,7 +26770,7 @@ You can change this option at a later time by using the toolbar in Desktop Mode 
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;h1 style=&quot; margin-top:18px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-size:xx-large; font-weight:700;&quot;&gt;Setup Complete!&lt;/span&gt;&lt;/h1&gt;&lt;p&gt;You are now ready to run games.&lt;/p&gt;&lt;p&gt;Further options are available under the settings menu. You can also use the Big Picture UI for navigation entirely with a gamepad.&lt;/p&gt;&lt;p&gt;We hope you enjoy using DuckStation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;h1 style=&quot; margin-top:18px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-size:xx-large; font-weight:700;&quot;&gt;ההגדרה הושלמה!&lt;/span&gt;&lt;/h1&gt;&lt;p&gt;כעת ניתן להפעיל משחקים.&lt;/p&gt;&lt;p&gt;אפשרויות נוספות זמינות בתפריט ההגדרות. ניתן גם להשתמש בממשק התמונה הגדולה לניווט מלא באמצעות משטח משחק.&lt;/p&gt;&lt;p&gt;אנו מקווים שתיהנה מהשימוש ב-DuckStation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;h1 style=&quot; margin-top:18px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-size:xx-large; font-weight:700;&quot;&gt;ההגדרה הושלמה!&lt;/span&gt;&lt;/h1&gt;&lt;p&gt;כעת ניתן להפעיל משחקים.&lt;/p&gt;&lt;p&gt;אפשרויות נוספות זמינות בתפריט ההגדרות. אפשר גם לנווט בממשק של מצב תמונה גדולה רק באמצעות בקר משחק.&lt;/p&gt;&lt;p&gt;אנו מקווים שתיהנה מהשימוש ב־DuckStation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Language</source>
@@ -26664,11 +26778,11 @@ You can change this option at a later time by using the toolbar in Desktop Mode 
     </message>
     <message>
         <source>BIOS Image</source>
-        <translation>תמונת BIOS</translation>
+        <translation>קובץ דמות BIOS</translation>
     </message>
     <message>
         <source>Game Directories</source>
-        <translation>ספריות משחקים</translation>
+        <translation>תיקיות משחקים</translation>
     </message>
     <message>
         <source>Controller Setup</source>
@@ -26708,27 +26822,27 @@ You can change this option at a later time by using the toolbar in Desktop Mode 
     </message>
     <message>
         <source>No BIOS Image Found</source>
-        <translation>לא נמצאה תמונת BIOS</translation>
+        <translation>לא נמצא קובץ דמות BIOS</translation>
     </message>
     <message>
         <source>No BIOS images were found. DuckStation WILL NOT be able to run games without a BIOS image.
 
 Are you sure you wish to continue without selecting a BIOS image?</source>
-        <translation>לא נמצאו תמונות BIOS. DuckStation לא יוכל להפעיל משחקים ללא תמונת BIOS.
+        <translation>לא נמצאו קובצי דמות BIOS. DuckStation לא יוכל להפעיל משחקים ללא קובץ דמות BIOS.
 
-האם אתה בטוח שברצונך להמשיך בלי לבחור תמונת BIOS?</translation>
+האם להמשיך בלי לבחור קובץ דמות BIOS?</translation>
     </message>
     <message>
         <source>No Game Directories Selected</source>
-        <translation>לא נבחרו ספריות משחקים</translation>
+        <translation>לא נבחרו תיקיות משחקים</translation>
     </message>
     <message>
         <source>No game directories have been selected. You will have to manually open any game dumps you want to play, DuckStation&apos;s list will be empty.
 
 Are you sure you want to continue?</source>
-        <translation>לא נבחרו ספריות משחקים. יהיה עליך לפתוח ידנית את כל ההעתקים של משחקים שברצונך לשחק בהם, ורשימת DuckStation תהיה ריקה.
+        <translation>לא נבחרו תיקיות משחקים. יהיה עליך לפתוח ידנית את דמויות התקליטור של המשחקים, ורשימת המשחקים של DuckStation תישאר ריקה.
 
-האם אתה בטוח שברצונך להמשיך?</translation>
+האם להמשיך בכל זאת?</translation>
     </message>
     <message>
         <source>&amp;Finish</source>
@@ -26748,18 +26862,18 @@ Any changes have been saved, and the wizard will run again next time you start D
     </message>
     <message>
         <source>Select BIOS Directory</source>
-        <translation>בחירת ספריית BIOS</translation>
+        <translation>בחירת תיקיית BIOS</translation>
     </message>
     <message>
         <source>No BIOS images found. Please install one to continue.</source>
-        <translation>לא נמצאו תמונות BIOS. התקן תמונה כדי להמשיך.</translation>
+        <translation>לא נמצאו קובצי דמות BIOS. יש להתקין קובץ כזה כדי להמשיך.</translation>
     </message>
     <message numerus="yes">
         <source>%n BIOS images found. You can install additional BIOS images if desired.</source>
         <comment>BIOS Count</comment>
         <translation>
-            <numerusform>%n תמונת BIOS נמצאה. ניתן להתקין תמונות BIOS נוספות לפי הצורך.</numerusform>
-            <numerusform>%n תמונות BIOS נמצאו. ניתן להתקין תמונות BIOS נוספות לפי הצורך.</numerusform>
+            <numerusform>נמצא קובץ דמות BIOS אחד. ניתן להתקין קובצי דמות BIOS נוספים לפי הצורך.</numerusform>
+            <numerusform>נמצאו %n קובצי דמות BIOS. ניתן להתקין קובצי דמות BIOS נוספים לפי הצורך.</numerusform>
         </translation>
     </message>
     <message>
@@ -26768,11 +26882,11 @@ Any changes have been saved, and the wizard will run again next time you start D
     </message>
     <message>
         <source>Open Directory...</source>
-        <translation>פתיחת ספרייה...</translation>
+        <translation>פתיחת תיקייה...</translation>
     </message>
     <message>
         <source>Select Search Directory</source>
-        <translation>בחר ספריית חיפוש</translation>
+        <translation>בחירת תיקיית חיפוש</translation>
     </message>
     <message>
         <source>Scan Recursively?</source>
@@ -26782,9 +26896,9 @@ Any changes have been saved, and the wizard will run again next time you start D
         <source>Would you like to scan the directory &quot;%1&quot; recursively?
 
 Scanning recursively takes more time, but will identify files in subdirectories.</source>
-        <translation>האם ברצונך לסרוק את הספרייה &quot;%1&quot; באופן רקורסיבי?
+        <translation>האם לסרוק את התיקייה &quot;%1&quot; באופן רקורסיבי?
 
-סריקה רקורסיבית אורכת זמן רב יותר, אך תזהה קבצים בתיקיות משנה.</translation>
+סריקה רקורסיבית אורכת זמן רב יותר, אך תאתר קבצים בתיקיות משנה.</translation>
     </message>
     <message>
         <source>Open Pause Menu</source>
@@ -26848,7 +26962,7 @@ Token generated %2</source>
     <message>
         <source>CD-ROM Seek Speedup</source>
         <comment>Taint</comment>
-        <translation>האצת חיפוש CD-ROM</translation>
+        <translation>האצת מעבר בין מיקומים בתקליטור</translation>
     </message>
     <message>
         <source>Force Frame Timings</source>
@@ -26878,7 +26992,7 @@ Token generated %2</source>
     <message numerus="yes">
         <source>You cannot pause until another %n second(s) have passed.</source>
         <translation>
-            <numerusform>לא ניתן להשהות עד שתעבור עוד %n שנייה.</numerusform>
+            <numerusform>לא ניתן להשהות עד שתעבור עוד שנייה אחת.</numerusform>
             <numerusform>לא ניתן להשהות עד שיעברו עוד %n שניות.</numerusform>
         </translation>
     </message>
@@ -26932,7 +27046,7 @@ Configuration: {1}%</source>
     </message>
     <message>
         <source>Failed to open CD image from save state.</source>
-        <translation>פתיחת תמונת התקליטור ממצב השמירה נכשלה.</translation>
+        <translation>פתיחת קובץ דמות התקליטור ממצב השמירה נכשלה.</translation>
     </message>
     <message>
         <source>Path: {0}
@@ -26940,12 +27054,12 @@ Error: {1}
 Using current CD image, this may result in instability.</source>
         <translation>נתיב: {0}
 שגיאה: {1}
-נעשה שימוש בתמונת התקליטור הנוכחית, דבר שעלול לגרום לחוסר יציבות.</translation>
+ייעשה שימוש בדמות התקליטור הנוכחית. הדבר עלול לגרום לחוסר יציבות.</translation>
     </message>
     <message>
         <source>Failed to open CD image &apos;{}&apos; used by save state:
 </source>
-        <translation>פתיחת תמונת התקליטור &apos;{}&apos; ששימשה את מצב השמירה נכשלה:
+        <translation>פתיחת קובץ דמות התקליטור &apos;{}&apos; ששימש את מצב השמירה נכשלה:
 </translation>
     </message>
     <message>
@@ -26962,11 +27076,11 @@ Using current CD image, this may result in instability.</source>
     </message>
     <message>
         <source>Global Save Slot {}</source>
-        <translation>חריץ שמירה גלובלי {}</translation>
+        <translation>משבצת שמירה גלובלית {}</translation>
     </message>
     <message>
         <source>Save Slot {}</source>
-        <translation>חריץ שמירה {}</translation>
+        <translation>משבצת שמירה {}</translation>
     </message>
     <message>
         <source>Save States Unavailable</source>
@@ -26978,7 +27092,7 @@ Using current CD image, this may result in instability.</source>
     </message>
     <message>
         <source>No save state found in slot {}.</source>
-        <translation>לא נמצא מצב שמירה בחריץ {}.</translation>
+        <translation>לא נמצא מצב שמירה במשבצת {}.</translation>
     </message>
     <message>
         <source>Loaded save state from {}.</source>
@@ -26992,16 +27106,16 @@ Using current CD image, this may result in instability.</source>
     </message>
     <message>
         <source>Saving state to {}...</source>
-        <translation>שמירת מצב אל {}...</translation>
+        <translation>שומר מצב שמירה בנתיב {}...</translation>
     </message>
     <message>
         <source>State saved to {}.</source>
-        <translation>המצב נשמר אל {}.</translation>
+        <translation>מצב השמירה נשמר בנתיב {}.</translation>
     </message>
     <message>
         <source>Failed to save state to {0}:
 {1}</source>
-        <translation>שמירת המצב אל {0} נכשלה:
+        <translation>שמירת המצב בנתיב {0} נכשלה:
 {1}</translation>
     </message>
     <message>
@@ -27014,7 +27128,7 @@ Using current CD image, this may result in instability.</source>
     </message>
     <message>
         <source>Memory Card Slot {}</source>
-        <translation>משבצת כרטיס זיכרון {}</translation>
+        <translation>חריץ כרטיס זיכרון {}</translation>
     </message>
     <message>
         <source>Card changed to {}.</source>
@@ -27036,13 +27150,13 @@ Using current CD image, this may result in instability.</source>
 Your dump is incomplete, you must add the SBI file to run this game. 
 
 The name of the SBI file must match the name of the disc image.</source>
-        <translation>אתה מנסה להפעיל משחק המוגן ב־libcrypt ללא קובץ SBI:
+        <translation>אתה מנסה להפעיל משחק המוגן ב־LibCrypt ללא קובץ SBI:
 
 {0}: {1}
 
-עותק המשחק שלך אינו שלם; עליך להוסיף את קובץ ה־SBI כדי להפעיל משחק זה.
+דמות התקליטור אינה שלמה. יש להוסיף את קובץ ה־SBI כדי להפעיל את המשחק.
 
-שם קובץ ה־SBI חייב להתאים לשם תמונת התקליטור.</translation>
+שם קובץ ה־SBI חייב להתאים לשם קובץ דמות התקליטור.</translation>
     </message>
     <message>
         <source>RAM size is set to {}, this may be incompatible with some games.</source>
@@ -27054,7 +27168,7 @@ The name of the SBI file must match the name of the disc image.</source>
     </message>
     <message>
         <source>Switched to sub-image {} ({}) in &apos;{}&apos;.</source>
-        <translation>בוצע מעבר לתת־תמונה {} ({}) בתוך &apos;{}&apos;.</translation>
+        <translation>בוצע מעבר לתקליטור {} ({}) מתוך &apos;{}&apos;.</translation>
     </message>
     <message>
         <source>Expanded RAM</source>
@@ -27100,8 +27214,8 @@ The name of the SBI file must match the name of the disc image.</source>
     <message>
         <source>This save state was created with the following tainted options, and may be unstable.
 You must save to a memory card and reset the game to clear any effects.</source>
-        <translation>שמירת מצב זו נוצרה עם האפשרויות הבעייתיות הבאות, ולכן ייתכן שאינה יציבה.
-עליך לשמור בכרטיס זיכרון ולאפס את המשחק כדי לנקות את ההשפעות.</translation>
+        <translation>מצב השמירה נוצר עם ההגדרות הבעייתיות הבאות ועלול להיות לא יציב.
+יש לשמור את המשחק בכרטיס זיכרון ולאפס אותו כדי לבטל את ההשפעות.</translation>
     </message>
     <message>
         <source>Overclock disabled.</source>
@@ -27129,7 +27243,7 @@ You must save to a memory card and reset the game to clear any effects.</source>
     </message>
     <message>
         <source>Wireframe rendering disabled.</source>
-        <translation>רינדור שלדי־קווים מושבת.</translation>
+        <translation>רינדור בקווי מתאר מושבת.</translation>
     </message>
     <message>
         <source>Textures enabled.</source>
@@ -27141,7 +27255,7 @@ You must save to a memory card and reset the game to clear any effects.</source>
     </message>
     <message>
         <source>Downsampling disabled.</source>
-        <translation>הורדת דגימה מושבתת.</translation>
+        <translation>הקטנת דגימה מושבתת.</translation>
     </message>
     <message>
         <source>Interlaced rendering enabled.</source>
@@ -27169,7 +27283,7 @@ You must save to a memory card and reset the game to clear any effects.</source>
     </message>
     <message>
         <source>FMV chroma smoothing disabled.</source>
-        <translation>החלקת כרומה של FMV מושבתת.</translation>
+        <translation>החלקת צבעי FMV מושבתת.</translation>
     </message>
     <message>
         <source>CD-ROM read speedup disabled.</source>
@@ -27177,7 +27291,7 @@ You must save to a memory card and reset the game to clear any effects.</source>
     </message>
     <message>
         <source>CD-ROM seek speedup disabled.</source>
-        <translation>האצת חיפוש ב־CD-ROM מושבתת.</translation>
+        <translation>האצת המעבר בין מיקומים בתקליטור מושבתת.</translation>
     </message>
     <message>
         <source>Mute CD-ROM audio disabled.</source>
@@ -27221,7 +27335,7 @@ You must save to a memory card and reset the game to clear any effects.</source>
     </message>
     <message>
         <source>CD-ROM read/seek speedup is enabled. This may crash games.</source>
-        <translation>האצת הקריאה והחיפוש ב־CD-ROM מופעלת. הדבר עלול לגרום למשחקים לקרוס.</translation>
+        <translation>האצת קריאה ומעבר בין מיקומים בתקליטור מופעלת. הדבר עלול לגרום למשחקים לקרוס.</translation>
     </message>
     <message>
         <source>Frame rate is not set to automatic. Games may run at incorrect speeds.</source>
@@ -27245,7 +27359,7 @@ You must save to a memory card and reset the game to clear any effects.</source>
     </message>
     <message>
         <source>CD-ROM SubQ Skew is enabled. This will break games.</source>
-        <translation>הטיית SubQ של CD-ROM מופעלת. הדבר ישבור משחקים.</translation>
+        <translation>הטיית SubQ של CD-ROM מופעלת. הדבר ישבש את פעולת המשחקים.</translation>
     </message>
     <message>
         <source>One or more unsafe settings is enabled.</source>
@@ -27283,7 +27397,7 @@ You must save to a memory card and reset the game to clear any effects.</source>
     </message>
     <message>
         <source>Loaded undo save state created {}.</source>
-        <translation>נטענה שמירת מצב הביטול שנוצרה {}.</translation>
+        <translation>נטען מצב השמירה לביטול הטעינה שנוצר {}.</translation>
     </message>
     <message>
         <source>capturing audio and video</source>
@@ -27303,15 +27417,15 @@ You must save to a memory card and reset the game to clear any effects.</source>
     </message>
     <message>
         <source>Starting {0} to &apos;{1}&apos;.</source>
-        <translation>מתחיל את {0} אל &apos;{1}&apos;.</translation>
+        <translation>התחלת {0} לקובץ &apos;{1}&apos;.</translation>
     </message>
     <message>
         <source>Stopped {0} to &apos;{1}&apos;.</source>
-        <translation>{0} אל &apos;{1}&apos; נעצרה.</translation>
+        <translation>הופסקה {0} לקובץ &apos;{1}&apos;.</translation>
     </message>
     <message>
         <source>Stopped {0}: {1}.</source>
-        <translation>{0} נעצרה: {1}.</translation>
+        <translation>הופסקה {0}: {1}.</translation>
     </message>
     <message>
         <source>Cannot use per-game memory card without a disc.
@@ -27333,7 +27447,7 @@ Using shared card instead.</source>
     </message>
     <message>
         <source>Round upscaled texture coordinates is enabled. This may cause rendering errors.</source>
-        <translation>עיגול קואורדינטות מרקמים מוגדלים מופעל. הדבר עלול לגרום לשגיאות רינדור.</translation>
+        <translation>עיגול קואורדינטות של טקסטורות בעת הגדלה מופעל. הדבר עלול לגרום לשגיאות רינדור.</translation>
     </message>
     <message>
         <source>PGXP Geometry Tolerance is not set to default. This may cause rendering errors.</source>
@@ -27345,11 +27459,11 @@ Using shared card instead.</source>
 DuckStation requires a PS1 or PS2 BIOS in order to run.
 
 For legal reasons, you must obtain a BIOS from an actual PS1/PS2 unit that you own (borrowing doesn&apos;t count).</source>
-        <translation>לא נמצאה תמונת BIOS עבור אזור {}.
+        <translation>לא נמצא קובץ דמות BIOS עבור אזור {}.
 
 DuckStation דורש BIOS של PS1 או PS2 כדי לפעול.
 
-מטעמים חוקיים, עליך להשיג BIOS מיחידת PS1/PS2 אמיתית שבבעלותך (השאלה אינה נחשבת).</translation>
+מטעמים משפטיים, יש להשיג BIOS מקונסולת PS1/PS2 פיזית שבבעלותך (השאלת קונסולה אינה מספיקה).</translation>
     </message>
     <message>
         <source>Startup was cancelled.</source>
@@ -27366,6 +27480,14 @@ This may be due to your GPU not supporting the chosen renderer ({1}), or because
 {0}
 
 ייתכן שהסיבה לכך היא שה־GPU שלך אינו תומך במרנדר שנבחר ({1}), או שיש לעדכן את מנהלי ההתקן הגרפיים שלך.</translation>
+    </message>
+    <message>
+        <source>Rewind has been disabled.</source>
+        <translation>החזרה לאחור הושבתה.</translation>
+    </message>
+    <message>
+        <source>Rewind and runahead cannot be used at the same time.</source>
+        <translation>אי אפשר להשתמש בחזרה לאחור ובהרצה מקדימה בו־זמנית.</translation>
     </message>
 </context>
 <context>
@@ -27435,11 +27557,11 @@ This may be due to your GPU not supporting the chosen renderer ({1}), or because
     </message>
     <message>
         <source>The texture dumping system can either operate in page mode, or write-tracking mode. Replacements can be loaded from either dump method.</source>
-        <translation>מערכת ייצוא המרקמים יכולה לפעול במצב דפים או במצב מעקב כתיבות. ניתן לטעון החלפות מכל אחת משיטות הייצוא.</translation>
+        <translation>מערכת ייצוא המרקמים יכולה לפעול במצב דפים או במצב מעקב אחר כתיבות. אפשר לטעון מרקמים חלופיים על סמך קבצים שיוצאו בכל אחת משתי השיטות.</translation>
     </message>
     <message>
         <source>Write Tracking Options</source>
-        <translation>אפשרויות מעקב כתיבות</translation>
+        <translation>אפשרויות מעקב אחר כתיבות</translation>
     </message>
     <message>
         <source>Merges VRAM writes up to this size with the previous write to the left or above. Needed for games that upload textures one line at a time.</source>
@@ -27447,7 +27569,7 @@ This may be due to your GPU not supporting the chosen renderer ({1}), or because
     </message>
     <message>
         <source>Maximum Write Coalesce Size:</source>
-        <translation>גודל איחוד כתיבות מרבי:</translation>
+        <translation>גודל מרבי למיזוג כתיבות:</translation>
     </message>
     <message>
         <source>px</source>
@@ -27479,7 +27601,7 @@ This may be due to your GPU not supporting the chosen renderer ({1}), or because
     </message>
     <message>
         <source>Bilinear Replacement Scaling</source>
-        <translation>קנה מידה ביליניארי של החלפות</translation>
+        <translation>שינוי קנה מידה ביליניארי למרקמים חלופיים</translation>
     </message>
     <message>
         <source>Texture Dumping Options</source>
@@ -27519,7 +27641,7 @@ This may be due to your GPU not supporting the chosen renderer ({1}), or because
     </message>
     <message>
         <source>Close</source>
-        <translation>צא</translation>
+        <translation>סגירה</translation>
     </message>
     <message>
         <source>Texture Replacement Configuration</source>

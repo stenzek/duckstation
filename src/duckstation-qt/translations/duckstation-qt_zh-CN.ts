@@ -528,10 +528,6 @@ Error: {}</source>
 错误: {}</translation>
     </message>
     <message>
-        <source>Achievements Unavailable</source>
-        <translation>成就不可用</translation>
-    </message>
-    <message>
         <source>Offline Mode</source>
         <translation>离线模式</translation>
     </message>
@@ -1041,7 +1037,7 @@ Unread messages: {}</source>
     </message>
     <message>
         <source>Readahead Sectors</source>
-        <translation>预读扇区</translation>
+        <translation>预读扇区数</translation>
     </message>
     <message numerus="yes">
         <source>%n sectors</source>
@@ -1131,7 +1127,7 @@ Unread messages: {}</source>
     </message>
     <message>
         <source>Readahead Sectors:</source>
-        <translation>预读扇区：</translation>
+        <translation>预读扇区数：</translation>
     </message>
     <message>
         <source> sectors</source>
@@ -1711,11 +1707,6 @@ Unread messages: {}</source>
         <translation>界面</translation>
     </message>
     <message>
-        <source>Video</source>
-        <comment>settings_tab_video</comment>
-        <translation>视频</translation>
-    </message>
-    <message>
         <source>Audio</source>
         <comment>settings_tab_audio</comment>
         <translation>声音</translation>
@@ -2140,11 +2131,6 @@ Current Binding: %s</source>
         <source>Selects the image shown next to each game in the game list.</source>
         <comment>settings_summary_game_list_icons</comment>
         <translation>选择游戏列表中每个游戏旁边显示的图像。</translation>
-    </message>
-    <message>
-        <source>Video Settings</source>
-        <comment>settings_category_video_settings</comment>
-        <translation>视频设置</translation>
     </message>
     <message>
         <source>Notifications</source>
@@ -3493,6 +3479,36 @@ Current Binding: %s</source>
         <translation>Midnight Amber</translation>
     </message>
     <message>
+        <source>Memory Card</source>
+        <comment>settings_theme_entries[12]</comment>
+        <translation>记忆卡</translation>
+    </message>
+    <message>
+        <source>Night Garden</source>
+        <comment>settings_theme_entries[13]</comment>
+        <translation>夜色花园</translation>
+    </message>
+    <message>
+        <source>Newsprint</source>
+        <comment>settings_theme_entries[14]</comment>
+        <translation>新闻纸</translation>
+    </message>
+    <message>
+        <source>High Contrast</source>
+        <comment>settings_theme_entries[15]</comment>
+        <translation>高对比度</translation>
+    </message>
+    <message>
+        <source>Glacier</source>
+        <comment>settings_theme_entries[16]</comment>
+        <translation>冰川</translation>
+    </message>
+    <message>
+        <source>Synthwave</source>
+        <comment>settings_theme_entries[17]</comment>
+        <translation>合成波</translation>
+    </message>
+    <message>
         <source>None (Double Speed)</source>
         <comment>settings_cdrom_read_speedup_entries[0]</comment>
         <translation>无 (2倍速)</translation>
@@ -3566,6 +3582,11 @@ Current Binding: %s</source>
         <source>Emulation</source>
         <comment>settings_tab_emulation</comment>
         <translation>模拟</translation>
+    </message>
+    <message>
+        <source>Graphics</source>
+        <comment>settings_tab_graphics</comment>
+        <translation>图像</translation>
     </message>
     <message>
         <source>Start BIOS</source>
@@ -3660,7 +3681,7 @@ Current Binding: %s</source>
     <message>
         <source>Reopens the pause menu on the page it was closed from, unless an action such as loading a state closed it.</source>
         <comment>settings_summary_remember_pause_menu_page</comment>
-        <translation>重新打开暂停菜单时，显示关闭前的页面；但因加载即时存档等操作而关闭菜单的情况除外。</translation>
+        <translation>重新打开暂停菜单时，显示关闭前的页面；但因载入即时档案等操作而关闭菜单的情况除外。</translation>
     </message>
     <message>
         <source>Pauses the emulator when a controller with bindings is disconnected.</source>
@@ -4168,6 +4189,11 @@ Current Binding: %s</source>
         <translation>高级渲染</translation>
     </message>
     <message>
+        <source>Graphics Settings</source>
+        <comment>settings_category_graphics_settings</comment>
+        <translation>图像设置</translation>
+    </message>
+    <message>
         <source>From Game List</source>
         <comment>emulation_menu_change_media_game_list</comment>
         <translation>从游戏列表</translation>
@@ -4566,12 +4592,12 @@ Current Binding: %s</source>
     <message>
         <source>Change Multitap Mode</source>
         <comment>settings_change_multitap_mode</comment>
-        <translation>更改Multitap模式</translation>
+        <translation>更改多接头模式</translation>
     </message>
     <message>
         <source>Multitap: %1$s</source>
         <comment>settings_multitap_mode_format</comment>
-        <translation>多路连接器：%1$s</translation>
+        <translation>多接头：%1$s</translation>
     </message>
     <message>
         <source>Show Touchscreen Controller</source>
@@ -4596,7 +4622,7 @@ Current Binding: %s</source>
     <message>
         <source>Outside Big Picture</source>
         <comment>touchscreen_controller_show_outside_big_picture</comment>
-        <translation>大屏幕模式之外</translation>
+        <translation>大视画模式之外</translation>
     </message>
     <message>
         <source>Always</source>
@@ -4681,7 +4707,7 @@ Current Binding: %s</source>
     <message>
         <source>State %1$d of %2$d</source>
         <comment>emulation_menu_rewind_position</comment>
-        <translation>即时档案%1$d/%2$d</translation>
+        <translation>倒带状态 %1$d/%2$d</translation>
     </message>
     <message>
         <source>-%1$s</source>
@@ -5230,6 +5256,11 @@ Current Binding: %s</source>
         <translation>RA 哈希值</translation>
     </message>
     <message>
+        <source>Copy post-processing settings</source>
+        <comment>game_settings_copy_post_processing</comment>
+        <translation>复制后处理设置</translation>
+    </message>
+    <message>
         <source>Just a few setup steps are necessary before you can run games.</source>
         <comment>setup_wizard_welcome_first_paragraph</comment>
         <translation>只需完成几个设置步骤，即可运行游戏。</translation>
@@ -5446,7 +5477,7 @@ You can change this later with the &quot;Start in Big Picture Mode&quot; option 
     <message>
         <source>Applied at the internal resolution before scaling, e.g. SSAO.</source>
         <comment>postfx_setting_summary_enable_internal</comment>
-        <translation>在缩放前以内部解析度应用，例如SSAO。</translation>
+        <translation>在缩放前按内部分辨率应用，例如 SSAO。</translation>
     </message>
     <message>
         <source>Subframes</source>
@@ -5474,7 +5505,7 @@ You can change this later with the &quot;Start in Big Picture Mode&quot; option 
     <message>
         <source>Stage actions</source>
         <comment>postfx_stage_actions</comment>
-        <translation>阶段操作</translation>
+        <translation>着色器阶段操作</translation>
     </message>
     <message>
         <source>Tap to change shader options.</source>
@@ -5539,7 +5570,7 @@ You can change this later with the &quot;Start in Big Picture Mode&quot; option 
     <message>
         <source>Blends the game with the transparency of the overlay image.</source>
         <comment>postfx_border_overlay_summary_destination_alpha_blend</comment>
-        <translation>根据叠加图像的透明度混合游戏画面。</translation>
+        <translation>根据叠加图像的透明度调整游戏画面的亮度。</translation>
     </message>
     <message>
         <source>Add Shader</source>
@@ -6587,6 +6618,11 @@ bin格式的多轨游戏需要提示单（.cue）才能启动。</translation>
         <translation>当游戏停止光盘驱动器时，自动切换到游戏的下一张光盘。并非所有游戏都支持此功能。</translation>
     </message>
     <message>
+        <source>Renderer, resolution, display and screenshots</source>
+        <comment>settings_tab_graphics_summary</comment>
+        <translation>渲染器、分辨率、显示和截图</translation>
+    </message>
+    <message>
         <source>Frame Rate</source>
         <comment>settings_frame_rate</comment>
         <translation>帧率</translation>
@@ -6889,12 +6925,12 @@ bin格式的多轨游戏需要提示单（.cue）才能启动。</translation>
     <message>
         <source>Depth Test Transparent Polygons</source>
         <comment>settings_pgxp_transparent_depth_test</comment>
-        <translation>对透明多边形进行深度测试</translation>
+        <translation>对半透明多边形进行深度测试</translation>
     </message>
     <message>
         <source>Enables depth testing for semi-transparent polygons. Usually these include shadows, and tend to clip through the ground when depth testing is enabled.</source>
         <comment>settings_summary_pgxp_transparent_depth_test</comment>
-        <translation>对半透明多边形启用深度测试。这些多边形通常包括阴影，开启测试后阴影容易发生穿地现象。</translation>
+        <translation>对半透明多边形启用深度测试。这类多边形通常包括阴影，启用测试后容易出现穿地现象。</translation>
     </message>
     <message>
         <source>Geometry Tolerance</source>
@@ -6919,12 +6955,12 @@ bin格式的多轨游戏需要提示单（.cue）才能启动。</translation>
     <message>
         <source>Load Devices From Save States</source>
         <comment>settings_load_devices_from_save_states</comment>
-        <translation>从即时存档载入设备</translation>
+        <translation>从即时档案载入设备</translation>
     </message>
     <message>
         <source>When enabled, memory cards and controllers will be overwritten when save states are loaded.</source>
         <comment>settings_summary_load_devices_from_save_states</comment>
-        <translation>当启用时，记忆卡和控制器将在载入即时存档时被覆盖。</translation>
+        <translation>启用后，载入即时档案时将覆盖记忆卡和控制器的状态。</translation>
     </message>
     <message>
         <source>Disable Speedup on MDEC</source>
@@ -7091,7 +7127,7 @@ ${serial}: Serial of the game.</source>
         <translation>${title}：游戏标题。
 ${savetitle}：游戏的保存用标题，包含地区后缀。
 ${localizedtitle}：游戏原始语言的本地化标题。
-${filetitle}：游戏文件名中的名称部分。
+${filetitle}：不含扩展名的游戏文件名。
 ${serial}：游戏序列号。</translation>
     </message>
     <message>
@@ -7271,12 +7307,7 @@ ${serial}：游戏序列号。</translation>
     <message>
         <source>Speed, latency, rewind and save states</source>
         <comment>settings_tab_emulation_summary</comment>
-        <translation>速度、延迟、倒带和即时存档</translation>
-    </message>
-    <message>
-        <source>Renderer, resolution, display and screenshots</source>
-        <comment>settings_tab_video_summary</comment>
-        <translation>渲染器、分辨率、显示和截图</translation>
+        <translation>速度、延迟、倒带和即时档案</translation>
     </message>
     <message>
         <source>Volume and sound output configuration</source>
@@ -7336,7 +7367,7 @@ ${serial}：游戏序列号。</translation>
     <message>
         <source>Controller type and bindings</source>
         <comment>controller_settings_tab_port_summary</comment>
-        <translation>控制器类型和按键绑定</translation>
+        <translation>控制器类型和输入绑定</translation>
     </message>
     <message>
         <source>Shortcuts for emulator actions</source>
@@ -9862,10 +9893,6 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
         <translation>当游戏停止CD-ROM电机时，自动切换到游戏中的下一张光盘。如果已经选择了游戏中的最后一张光盘，则不会进行切换。&lt;strong&gt;并非对所有游戏都有效。&lt;/strong&gt;</translation>
     </message>
     <message>
-        <source>Yes, I will confirm bugs without overclocking before reporting.</source>
-        <translation>好的，在提交报告之前，我会在没有超频的情况下确认错误。</translation>
-    </message>
-    <message>
         <source>Simulates stalls in the recompilers when the emulated CPU would have to fetch instructions into its cache. Makes games run closer to their console framerate, at a small cost to performance. Interpreter mode always simulates the instruction cache.</source>
         <translation>当模拟的CPU需要将指令读入其缓存时，会模拟重新编译器中的停顿。这能让游戏运行帧率更接近主机水平，但会略微损耗性能。解释器模式则始终模拟指令缓存。</translation>
     </message>
@@ -9900,18 +9927,6 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
     <message>
         <source>Games give up waiting for vertical blank after a fixed number of loop iterations, which pass faster when overclocking. Scales this timeout to keep games synchronized to vertical blank.</source>
         <translation>游戏在经过固定次数的循环迭代后会停止等待垂直消隐；超频时循环速度更快。缩放此超时时间可使游戏与垂直消隐保持同步。</translation>
-    </message>
-    <message>
-        <source>Enabling CPU overclocking will break games, cause bugs, reduce performance and can significantly increase system requirements.
-
-By enabling this option you are agreeing to not create any bug reports unless you have confirmed the bug also occurs with overclocking disabled.
-
-This warning will only be shown once.</source>
-        <translation>启用CPU超频将破坏游戏，导致错误，降低性能，并会显著增加系统需求。
-
-通过启用此选项，即表示您同意不创建任何错误报告，除非您已确认该错误也在禁用超频的情况下发生。
-
-此警告将仅显示一次。</translation>
     </message>
     <message>
         <source>None (Double Speed)</source>
@@ -9960,10 +9975,6 @@ This warning will only be shown once.</source>
     <message>
         <source>Loads the game image into RAM. Useful for network paths that may become unreliable during gameplay. In some cases also eliminates stutter when games initiate audio track playback.</source>
         <translation>将游戏镜像加载到内存中。对于在游戏过程中可能变得不可靠的网络路径非常有用。在某些情况下，还可以消除游戏启动音轨播放时的卡顿。</translation>
-    </message>
-    <message>
-        <source>No, take me back to safety.</source>
-        <translation>不，取消超频。</translation>
     </message>
     <message>
         <source>Unchecked</source>
@@ -11442,10 +11453,6 @@ All bindings and configuration will be lost. You cannot undo this action.</sourc
 <context>
     <name>CoreThread</name>
     <message>
-        <source>%1x%2</source>
-        <translation>%1x%2</translation>
-    </message>
-    <message>
         <source>Error</source>
         <translation>错误</translation>
     </message>
@@ -11516,18 +11523,6 @@ This file is approximately 206KB, do you want to download it now?</source>
     <message>
         <source>Failed to save state: %1</source>
         <translation>无法保存即时档案: %1</translation>
-    </message>
-    <message>
-        <source>No Image</source>
-        <translation>无图像</translation>
-    </message>
-    <message>
-        <source>Game: %1 FPS</source>
-        <translation>游戏: %1帧/秒</translation>
-    </message>
-    <message>
-        <source>Video: %1 FPS (%2%)</source>
-        <translation>视频: %1帧/秒 (%2%)</translation>
     </message>
 </context>
 <context>
@@ -12533,31 +12528,37 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <source>Skips the presentation/display of frames that are not unique. Can be combined with driver-level frame generation to increase perceptible frame rate. Can result in worse frame pacing, and is not compatible with syncing to host refresh.</source>
         <translation>跳过非唯一的帧呈现/显示。可以与驱动程序级帧生成相结合，以提高可感知的帧率。可能导致帧间距变差，并且与本机刷新同步不兼容。</translation>
     </message>
+    <message numerus="yes">
+        <source>Rewind for %n frame(s), lasting %1 second(s) will require %2 of RAM and %3 of VRAM.</source>
+        <translation>
+            <numerusform>倒带 %n 帧（时长 %1 秒）需要 %2 内存和 %3 显存。</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Rewind for %n frame(s), lasting %1 second(s) will require %2 of RAM.</source>
+        <translation>
+            <numerusform>倒带 %n 帧（时长 %1 秒）需要 %2 内存。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Rewind is disabled because runahead is enabled. Runahead will significantly increase system requirements.</source>
+        <translation>由于已启用超前运行，倒带功能已禁用。超前运行会显著提高系统要求。</translation>
+    </message>
     <message>
         <source>Saves state periodically so you can rewind any mistakes while playing.</source>
         <translation>定期保存即时档案，使您可以在游戏时倒回操作失误之前。</translation>
-    </message>
-    <message>
-        <source>Rewind Save Frequency</source>
-        <translation>倒带保存频率</translation>
     </message>
     <message>
         <source>How often a rewind state will be created. Higher frequencies have greater system requirements.</source>
         <translation>倒带用即时档案的创建频率。频率越高对系统的需求就越大。</translation>
     </message>
     <message>
-        <source>Rewind Buffer Size</source>
-        <translation>倒带缓冲区大小</translation>
-    </message>
-    <message>
         <source>How much memory will be reserved for rewind states. Determines how far back you can rewind.</source>
         <translation>为倒带用即时档案预留的内存量。决定可以倒回多长时间之前。</translation>
     </message>
-    <message numerus="yes">
+    <message>
         <source>A %1MB rewind buffer holds %n state(s), allowing you to rewind up to %2 second(s).</source>
-        <translation>
-            <numerusform>%1MB 的倒带缓冲区可容纳 %n 个即时存档，最多可倒带 %2 秒。</numerusform>
-        </translation>
+        <translation>%1 MB 的倒带缓冲可容纳 %n 个倒带存档，最多可倒带 %2 秒。</translation>
     </message>
     <message>
         <source>The rewind buffer is too small to hold a single state.</source>
@@ -12650,6 +12651,14 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     <message>
         <source>Rewind</source>
         <translation>倒带</translation>
+    </message>
+    <message>
+        <source> Frames</source>
+        <translation> 帧</translation>
+    </message>
+    <message>
+        <source>Use Software Renderer (Low VRAM Mode)</source>
+        <translation>使用软件渲染器（低显存占用模式）</translation>
     </message>
     <message>
         <source>7 Frames</source>
@@ -12752,6 +12761,14 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>以均匀的间隔显示游戏绘制的每一帧，使画面运动最为流畅。仅在计算机无法让游戏保持全速运行时才关闭此选项。关闭后，偶尔出现的慢帧较不容易导致卡顿或爆音，但画面运动会变得不那么均匀。</translation>
     </message>
     <message>
+        <source>&lt;b&gt;Enable Rewinding:&lt;/b&gt; Saves state periodically so you can rewind any mistakes while playing.&lt;br&gt; &lt;b&gt;Rewind Save Frequency:&lt;/b&gt; How often a rewind state will be created. Higher frequencies have greater system requirements.&lt;br&gt; &lt;b&gt;Rewind Buffer Size:&lt;/b&gt; How many saves will be kept for rewinding. Higher values have greater memory requirements.</source>
+        <translation>&lt;b&gt;启用倒带：&lt;/b&gt;定期保存游戏状态，以便在游戏中操作失误时倒带。&lt;br&gt; &lt;b&gt;倒带保存频率：&lt;/b&gt;创建倒带存档的频率。保存越频繁，对系统的要求越高。&lt;br&gt; &lt;b&gt;倒带缓冲大小：&lt;/b&gt;为倒带保留的存档数量。数值越大，占用的内存越多。</translation>
+    </message>
+    <message>
+        <source>Uses the software renderer when creating rewind states to prevent additional VRAM usage. Especially useful when upscaling, as this will significantly reduce the system requirements for rewinding.</source>
+        <translation>创建倒带存档时使用软件渲染器，以免占用额外的显存。此选项在提高渲染分辨率时尤其有用，因为它能显著降低倒带功能的系统要求。</translation>
+    </message>
+    <message>
         <source>Simulates the system ahead of time and rolls back/replays to reduce input lag. Very high system requirements.</source>
         <translation>提前模拟系统并回滚/回放以减少输入滞后。非常高的系统需求。</translation>
     </message>
@@ -12800,7 +12817,7 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     </message>
     <message>
         <source>Used for storing covers in the game grid/Big Picture UIs.</source>
-        <translation>用于存储游戏网格和 Big Picture 界面中的封面。</translation>
+        <translation>用于存储游戏网格和大视画界面中使用的封面。</translation>
     </message>
     <message>
         <source>Game Icons Directory</source>
@@ -12856,7 +12873,7 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     </message>
     <message>
         <source>Files placed here override the bundled resources. Also used for custom themes and Big Picture backgrounds.</source>
-        <translation>放在此处的文件会覆盖内置资源。此目录也用于自定义主题和 Big Picture 背景。</translation>
+        <translation>放在此处的文件会覆盖内置资源。此目录也用于自定义主题和大视画背景。</translation>
     </message>
     <message>
         <source>Browse...</source>
@@ -12920,10 +12937,6 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     <message>
         <source>Achievement Unlocks Unconfirmed</source>
         <translation>成就解锁未确认</translation>
-    </message>
-    <message>
-        <source>Achievements: </source>
-        <translation>成就: </translation>
     </message>
     <message>
         <source>Activates runahead when analog input changes, which significantly increases system requirements.</source>
@@ -13106,10 +13119,6 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>手柄按钮类型</translation>
     </message>
     <message>
-        <source>Genre: </source>
-        <translation>游戏类型: </translation>
-    </message>
-    <message>
         <source>Global</source>
         <translation>全局</translation>
     </message>
@@ -13274,10 +13283,6 @@ Do you want to delete the save state and boot the game anyway?</source>
 您想要删除该即时存档并仍然启动游戏吗？</translation>
     </message>
     <message>
-        <source>A {0} MB rewind buffer holds {1} states, allowing you to rewind up to {2:.2f} seconds.</source>
-        <translation>{0} MB 的倒带缓冲区可容纳 {1} 个即时存档，最多可倒带 {2:.2f} 秒。</translation>
-    </message>
-    <message>
         <source>AMOLED</source>
         <translation>黑曜</translation>
     </message>
@@ -13371,7 +13376,7 @@ You cannot undo this action.</source>
     </message>
     <message>
         <source>Bind All Buttons</source>
-        <translation>绑定所有按钮</translation>
+        <translation>绑定所有输入</translation>
     </message>
     <message>
         <source>Bindings</source>
@@ -13490,20 +13495,20 @@ You cannot undo this action.</source>
         <translation>复制</translation>
     </message>
     <message>
+        <source>Copy Media Capture Settings</source>
+        <translation>复制媒体捕获设置</translation>
+    </message>
+    <message>
+        <source>Copy Post-Processing Settings</source>
+        <translation>复制后处理设置</translation>
+    </message>
+    <message>
         <source>Copy Serial</source>
         <translation>复制序列号</translation>
     </message>
     <message>
         <source>Copy Title</source>
         <translation>复制标题</translation>
-    </message>
-    <message>
-        <source>Copy media capture settings</source>
-        <translation>复制媒体捕获设置</translation>
-    </message>
-    <message>
-        <source>Copy post-processing settings</source>
-        <translation>复制后处理设置</translation>
     </message>
     <message>
         <source>Cover Download Error</source>
@@ -13718,16 +13723,44 @@ You cannot undo this action.</source>
         <translation>帧率</translation>
     </message>
     <message>
+        <source>Genre</source>
+        <translation>游戏类型</translation>
+    </message>
+    <message>
+        <source>Glacier</source>
+        <translation>冰川</translation>
+    </message>
+    <message>
         <source>Grid</source>
         <translation>网格</translation>
+    </message>
+    <message>
+        <source>High Contrast</source>
+        <translation>高对比度</translation>
     </message>
     <message>
         <source>Hold</source>
         <translation>按住</translation>
     </message>
     <message>
+        <source>How many saves will be kept for rewinding. Higher values have greater memory requirements.</source>
+        <translation>为倒带保留的存档数量。数值越大，占用的内存越多。</translation>
+    </message>
+    <message>
+        <source>Includes the post-processing shaders and border overlay.</source>
+        <translation>包含后处理着色器和边框覆盖。</translation>
+    </message>
+    <message>
+        <source>Includes the video and audio capture options.</source>
+        <translation>包含视频和音频捕获选项。</translation>
+    </message>
+    <message>
         <source>Installed RAM</source>
         <translation>已安装 RAM</translation>
+    </message>
+    <message>
+        <source>Last Played</source>
+        <translation>最近游玩</translation>
     </message>
     <message>
         <source>Library</source>
@@ -13754,6 +13787,10 @@ You cannot undo this action.</source>
         <translation>大视画模式中用于缓存封面及其他图像的显存上限。</translation>
     </message>
     <message>
+        <source>Memory Card</source>
+        <translation>记忆卡</translation>
+    </message>
+    <message>
         <source>Menu Volume</source>
         <translation>菜单音量</translation>
     </message>
@@ -13772,6 +13809,14 @@ You cannot undo this action.</source>
     <message>
         <source>Mutes the audio when you minimize the window or switch to another application, and unmutes when you switch back.</source>
         <translation>最小化窗口或切换到其他应用程序时静音，切回后恢复声音。</translation>
+    </message>
+    <message>
+        <source>Newsprint</source>
+        <translation>新闻纸</translation>
+    </message>
+    <message>
+        <source>Night Garden</source>
+        <translation>夜色花园</translation>
     </message>
     <message>
         <source>No games found.</source>
@@ -13818,6 +13863,10 @@ You cannot undo this action.</source>
         <translation>切换到其他应用程序时降低界面帧率，以节省电量。</translation>
     </message>
     <message>
+        <source>Release Date</source>
+        <translation>发行日期</translation>
+    </message>
+    <message>
         <source>Repeats the sequence while the macro is active, instead of playing it once for each press. The current repeat is always finished.</source>
         <translation>宏处于激活状态时循环执行序列，而非每次按下只执行一次。当前这一轮始终会执行完毕。</translation>
     </message>
@@ -13836,6 +13885,22 @@ You cannot undo this action.</source>
     <message>
         <source>Resets the SPU when the game starts, removing leftover BIOS reverb echoes in games that do not initialize it. Has no effect when fast booting.</source>
         <translation>游戏启动时重置SPU，消除未初始化SPU的游戏中残留的BIOS混响回声。快速启动时无效。</translation>
+    </message>
+    <message>
+        <source>Rewind Save Slots</source>
+        <translation>倒带存档数量</translation>
+    </message>
+    <message>
+        <source>Rewind for {0} frames, lasting {1:.2f} seconds will require {2} of RAM and {3} of VRAM.</source>
+        <translation>倒带 {0} 帧（时长 {1:.2f} 秒）需要 {2} 内存和 {3} 显存。</translation>
+    </message>
+    <message>
+        <source>Rewind for {0} frames, lasting {1:.2f} seconds will require {2} of RAM.</source>
+        <translation>倒带 {0} 帧（时长 {1:.2f} 秒）需要 {2} 内存。</translation>
+    </message>
+    <message>
+        <source>Rewind is disabled because runahead is enabled. Runahead will significantly increase system requirements.</source>
+        <translation>由于已启用超前运行，倒带功能已禁用。超前运行会显著提高系统要求。</translation>
     </message>
     <message>
         <source>Runs the game very slightly faster or slower to match your display&apos;s refresh rate when VSync is on. Turn this off with GSync/FreeSync displays.</source>
@@ -13872,6 +13937,10 @@ You cannot undo this action.</source>
     <message>
         <source>Session: {}</source>
         <translation>会话: {}</translation>
+    </message>
+    <message>
+        <source>%d Frames</source>
+        <translation>%d 帧</translation>
     </message>
     <message>
         <source>Apply</source>
@@ -13966,6 +14035,26 @@ You cannot undo this action.</source>
         <translation>当排行榜挑战处于活动状态时，在所选位置显示计时器。</translation>
     </message>
     <message>
+        <source>Size</source>
+        <translation>大小</translation>
+    </message>
+    <message>
+        <source>Synthwave</source>
+        <translation>合成波</translation>
+    </message>
+    <message>
+        <source>The configuration for this game will be replaced by the current global settings.
+
+Any current setting values will be overwritten.</source>
+        <translation>此游戏的配置将替换为当前的全局设置。
+
+现有设置值将被覆盖。</translation>
+    </message>
+    <message>
+        <source>Time Played</source>
+        <translation>游玩时长</translation>
+    </message>
+    <message>
         <source>Top: </source>
         <translation>顶: </translation>
     </message>
@@ -14006,6 +14095,10 @@ You cannot undo this action.</source>
         <translation>使用单独的光盘设置</translation>
     </message>
     <message>
+        <source>Use Software Renderer (Low VRAM Mode)</source>
+        <translation>使用软件渲染器（低显存占用模式）</translation>
+    </message>
+    <message>
         <source>Uses a second thread for drawing graphics. Provides a significant speed improvement particularly with the software renderer, and is safe to use.</source>
         <translation>使用第二个线程来绘制图形。尤其在使用软件渲染器时，速度有明显提高，而且使用起来很安全。</translation>
     </message>
@@ -14016,6 +14109,10 @@ You cannot undo this action.</source>
     <message>
         <source>Uses separate game settings for each disc of multi-disc games. Can only be set on the first/main disc.</source>
         <translation>对多光盘游戏的每张光盘使用单独的游戏设置。只能在第一张/主光盘上设置。</translation>
+    </message>
+    <message>
+        <source>Uses the software renderer when creating rewind states to prevent additional VRAM usage. Especially useful when upscaling.</source>
+        <translation>创建倒带存档时使用软件渲染器，以免占用额外的显存。在提高渲染分辨率时尤其有用。</translation>
     </message>
     <message>
         <source>Vertex Cache</source>
@@ -14908,10 +15005,6 @@ Error was:</source>
         <translation>无 (正常速度)</translation>
     </message>
     <message>
-        <source>No Game Selected</source>
-        <translation>没有所选的游戏</translation>
-    </message>
-    <message>
         <source>Overclocking Percentage</source>
         <translation>超频百分比</translation>
     </message>
@@ -15316,10 +15409,6 @@ Error was:</source>
         <translation>线程渲染</translation>
     </message>
     <message>
-        <source>Region: </source>
-        <translation>区域: </translation>
-    </message>
-    <message>
         <source>Behavior</source>
         <translation>行为</translation>
     </message>
@@ -15362,10 +15451,6 @@ Error was:</source>
     <message>
         <source>Unknown</source>
         <translation>未知</translation>
-    </message>
-    <message>
-        <source>Compatibility: </source>
-        <translation>兼容性: </translation>
     </message>
     <message>
         <source>Game compatibility rating copied to clipboard.</source>
@@ -15740,14 +15825,6 @@ Error was:</source>
         <translation>语言</translation>
     </message>
     <message>
-        <source>Language: </source>
-        <translation>语言: </translation>
-    </message>
-    <message>
-        <source>Last Played: </source>
-        <translation>最近游玩: </translation>
-    </message>
-    <message>
         <source>Leaderboard Trackers</source>
         <translation>排行榜跟踪器</translation>
     </message>
@@ -16018,10 +16095,6 @@ Please check your username and password, and try again.</source>
     <message>
         <source>Refreshes the list of unlocked achievements.</source>
         <translation>刷新已解锁成就列表。</translation>
-    </message>
-    <message>
-        <source>Release Date: </source>
-        <translation>发行日期: </translation>
     </message>
     <message>
         <source>Removes all bindings for this controller port.</source>
@@ -16376,10 +16449,6 @@ Please check your username and password, and try again.</source>
         <translation>当游戏支持成就或已解锁全部成就时，在游戏网格中显示奖杯图标。</translation>
     </message>
     <message>
-        <source>Size: </source>
-        <translation>大小: </translation>
-    </message>
-    <message>
         <source>Skip</source>
         <translation>跳过</translation>
     </message>
@@ -16524,10 +16593,6 @@ Please check your username and password, and try again.</source>
         <translation>此游戏未被DuckStation扫描。部分功能不可用。</translation>
     </message>
     <message>
-        <source>Time Played: </source>
-        <translation>游玩时长: </translation>
-    </message>
-    <message>
         <source>Title (*)</source>
         <translation>标题 (*)</translation>
     </message>
@@ -16670,10 +16735,6 @@ Do you want to {1} anyway?</source>
     <message>
         <source>{} unpinned.</source>
         <translation>{}已取消固定。</translation>
-    </message>
-    <message>
-        <source>Unknown File Size</source>
-        <translation>未知文件大小</translation>
     </message>
     <message>
         <source>Yes, {} now and risk memory card corruption.</source>
@@ -17623,6 +17684,10 @@ Are you sure you want to continue?</source>
         <translation>缩放隔行扫描已禁用。</translation>
     </message>
     <message>
+        <source>Track Count Mismatch: Disc {} vs Database {}</source>
+        <translation>轨道数量不符：光盘为 {}，数据库记录为 {}</translation>
+    </message>
+    <message>
         <source>Upscaling disabled.</source>
         <translation>放大已禁用。</translation>
     </message>
@@ -18115,7 +18180,7 @@ Are you sure you want to continue?</source>
     </message>
     <message>
         <source>Files and directories which will be skipped when scanning for games, for example images you do not want to appear in the game list. Files and folders can also be dragged here from your file manager.</source>
-        <translation>扫描游戏时跳过的文件和目录，例如不想显示在游戏列表中的图片。也可从文件管理器将文件或文件夹拖到此处。</translation>
+        <translation>扫描游戏时将跳过这些文件和目录，例如不想显示在游戏列表中的光盘镜像。也可从文件管理器将文件或文件夹拖到此处。</translation>
     </message>
     <message>
         <source>Scans the search directories for files which are not already in the game list. Previously-scanned games are loaded from the cache, so this is usually quick.</source>
@@ -21375,6 +21440,30 @@ This action cannot be undone.</source>
         <translation>Midnight Amber</translation>
     </message>
     <message>
+        <source>Memory Card</source>
+        <translation>记忆卡</translation>
+    </message>
+    <message>
+        <source>Night Garden</source>
+        <translation>夜色花园</translation>
+    </message>
+    <message>
+        <source>Newsprint</source>
+        <translation>新闻纸</translation>
+    </message>
+    <message>
+        <source>High Contrast</source>
+        <translation>高对比度</translation>
+    </message>
+    <message>
+        <source>Glacier</source>
+        <translation>冰川</translation>
+    </message>
+    <message>
+        <source>Synthwave</source>
+        <translation>合成波</translation>
+    </message>
+    <message>
         <source>Grey Matter</source>
         <translation>灰质</translation>
     </message>
@@ -21524,7 +21613,7 @@ This action cannot be undone.</source>
     </message>
     <message>
         <source>Scan &amp;For New Games</source>
-        <translation>扫描新游戏(&amp;F)</translation>
+        <translation>扫描新游戏(&amp;W)</translation>
     </message>
     <message>
         <source>Searches for new games added since the last refresh.</source>
@@ -22115,6 +22204,26 @@ Do you want to delete the save state and boot the game anyway?</source>
         <translation>选择光盘...</translation>
     </message>
     <message>
+        <source>%1 FPS</source>
+        <translation>%1 FPS</translation>
+    </message>
+    <message>
+        <source>Game frames per second</source>
+        <translation>每秒游戏帧数</translation>
+    </message>
+    <message>
+        <source>%1 VPS</source>
+        <translation>%1 VPS</translation>
+    </message>
+    <message>
+        <source>Video frames per second</source>
+        <translation>每秒视频帧数</translation>
+    </message>
+    <message>
+        <source>%1%</source>
+        <translation>%1%</translation>
+    </message>
+    <message>
         <source>&amp;Ascending</source>
         <translation>升序(&amp;A)</translation>
     </message>
@@ -22369,6 +22478,14 @@ Do you want to delete the save state and boot the game anyway?</source>
     <message>
         <source>Failed to remove existing cover &apos;%1&apos;</source>
         <translation>无法移除现有封面&apos;%1&apos;</translation>
+    </message>
+    <message>
+        <source>%1x%2</source>
+        <translation>%1x%2</translation>
+    </message>
+    <message>
+        <source>No Image</source>
+        <translation>无图像</translation>
     </message>
     <message>
         <source>RA: Logged in as %1 (%2 points, %3 casual). %4 unread messages.</source>
@@ -23690,6 +23807,10 @@ Error: {1}</source>
         <translation>倒带未启用。</translation>
     </message>
     <message>
+        <source>Rewinding is disabled while runahead is enabled.</source>
+        <translation>启用超前运行时，倒带功能不可用。</translation>
+    </message>
+    <message>
         <source>PGXP Preserve Projection Precision is now enabled.</source>
         <translation>PGXP保留投影精度现已启用。</translation>
     </message>
@@ -23732,10 +23853,6 @@ Error: {1}</source>
     <message>
         <source>Rewinding is disabled while safe mode is enabled.</source>
         <translation>启用安全模式时无法倒带。</translation>
-    </message>
-    <message>
-        <source>Rewind states could not be allocated.</source>
-        <translation>无法为倒带即时存档分配内存。</translation>
     </message>
     <message>
         <source>Rewinding unavailable.</source>
@@ -25037,7 +25154,7 @@ Would you like to update the shortcut to point to the current location?</source>
     </message>
     <message>
         <source>Save States</source>
-        <translation>即时存档</translation>
+        <translation>即时档案</translation>
     </message>
     <message>
         <source>{} of {} slots in use</source>
@@ -26145,7 +26262,7 @@ Do you want to create this directory?</source>
     </message>
     <message>
         <source>&lt;strong&gt;Game List Settings&lt;/strong&gt;&lt;hr&gt;These options control which directories are scanned to populate the game list.&lt;br&gt;&lt;br&gt;Mouse over an option for additional information.</source>
-        <translation>&lt;strong&gt;游戏列表设置&lt;/strong&gt;&lt;hr&gt;这些选项用于控制扫描哪些目录以填充游戏列表。&lt;br&gt;&lt;br&gt;将鼠标悬停在选项上可查看更多信息。</translation>
+        <translation>&lt;strong&gt;游戏列表设置&lt;/strong&gt;&lt;hr&gt;这些选项决定从哪些目录扫描游戏并加入游戏列表。&lt;br&gt;&lt;br&gt;将鼠标指针移到选项上可查看更多信息。</translation>
     </message>
     <message>
         <source>&lt;strong&gt;Console Settings&lt;/strong&gt;&lt;hr&gt;These options determine the configuration of the simulated console.&lt;br&gt;&lt;br&gt;Mouse over an option for additional information, and Shift+Wheel to scroll this panel.</source>
@@ -26229,6 +26346,10 @@ You cannot undo this action.</source>
 您无法撤销此操作。</translation>
     </message>
     <message>
+        <source>&lt;strong&gt;Copy Global Settings&lt;/strong&gt;&lt;br&gt;The configuration for this game will be replaced by the current global settings. Any current setting values will be overwritten.</source>
+        <translation>&lt;strong&gt;套用全局设置&lt;/strong&gt;&lt;br&gt;此游戏的配置将替换为当前的全局设置。现有设置值将被覆盖。</translation>
+    </message>
+    <message>
         <source>Post-Processing</source>
         <translation>后处理</translation>
     </message>
@@ -26273,24 +26394,16 @@ You cannot undo this action.</source>
         <translation>确认恢复默认值</translation>
     </message>
     <message>
-        <source>The configuration for this game will be replaced by the current global settings.
-
-Any current setting values will be overwritten.
-
-Do you want to continue?</source>
-        <translation>此游戏的配置将被当前的全局设置所取代。
-
-任何当前设置值都将被覆盖。
-
-您想要继续吗？</translation>
-    </message>
-    <message>
         <source>Copy post-processing settings</source>
         <translation>复制后处理设置</translation>
     </message>
     <message>
         <source>Copy media capture settings</source>
         <translation>复制媒体捕获设置</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>复制</translation>
     </message>
     <message>
         <source>Per-game configuration copied from global settings.</source>
@@ -27298,6 +27411,14 @@ For legal reasons, you must obtain a BIOS from an actual PS1/PS2 unit that you o
 DuckStation 需要 PS1 或 PS2 BIOS 才能运行。
 
 出于法律原因，您必须从自己拥有的实际 PS1/PS2 主机中获取 BIOS（借用的主机不算）。</translation>
+    </message>
+    <message>
+        <source>Rewind has been disabled.</source>
+        <translation>倒带功能已禁用。</translation>
+    </message>
+    <message>
+        <source>Rewind and runahead cannot be used at the same time.</source>
+        <translation>倒带和超前运行无法同时使用。</translation>
     </message>
 </context>
 <context>
