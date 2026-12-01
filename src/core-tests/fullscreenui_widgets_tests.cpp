@@ -59,8 +59,8 @@ protected:
     UIStyle.MediumFontSize = FullscreenUI::LAYOUT_MEDIUM_FONT_SIZE;
     UIStyle.MediumLargeFontSize = FullscreenUI::LAYOUT_MEDIUM_LARGE_FONT_SIZE;
     UIStyle.MediumSmallFontSize = FullscreenUI::LAYOUT_MEDIUM_SMALL_FONT_SIZE;
-    UIStyle.TitleText = {UIStyle.MediumFontSize, UIStyle.BoldFontWeight, ImVec4(1.0f, 1.0f, 1.0f, 1.0f)};
-    UIStyle.MutedText = {UIStyle.MediumFontSize, UIStyle.NormalFontWeight, ImVec4(1.0f, 1.0f, 1.0f, 0.6f)};
+    UIStyle.TitleText = {UIStyle.MediumFontSize, UIStyle.BoldFontWeight, IM_COL32_WHITE};
+    UIStyle.MutedText = {UIStyle.MediumFontSize, UIStyle.NormalFontWeight, IM_COL32(255, 255, 255, 153)};
     m_has_context = true;
 
     // one frame to create the windows, then select the second game like a user navigating the page
@@ -86,7 +86,7 @@ protected:
 
     ImGui::NewFrame();
 
-    if (BeginPageHeader("header", ImVec4(0.0f, 0.0f, 0.0f, 1.0f), false))
+    if (BeginPageHeader("header", IM_COL32_BLACK, false))
     {
       m_back_pressed |= PageHeaderBackButton();
       PageHeaderTitle("Library");

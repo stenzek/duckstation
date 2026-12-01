@@ -475,8 +475,10 @@ void FullscreenUI::DrawNotifications(NotificationLayout& layout)
   const ImVec2 category_badge_padding(ImCeil(5.0f * scale), ImCeil(3.0f * scale));
   const float category_badge_spacing = ImCeil(10.0f * scale);
   const float category_badge_rounding = ImCeil(3.0f * scale);
-  const ImVec4 left_background_color = DarkerColor(UIStyle.ToastBackgroundColor, 1.3f);
-  const ImVec4 right_background_color = DarkerColor(UIStyle.ToastBackgroundColor, 0.8f);
+  // right colour can be above 1.0 in light themes, so it has to be interpolated before clamping
+  const ImVec4 toast_background_color = ImGui::ColorConvertU32ToFloat4(UIStyle.ToastBackgroundColor);
+  const ImVec4 left_background_color = DarkerColor(toast_background_color, 1.3f);
+  const ImVec4 right_background_color = DarkerColor(toast_background_color, 0.8f);
   const bool blur_background = g_gpu_settings.display_blur_message_backgrounds && !FullscreenUI::HasActiveWindow() &&
                                FullscreenUI::CanBlurBackground();
   ImDrawList* const dl = ImGuiManager::GetOverlayDrawList();
@@ -808,8 +810,8 @@ void FullscreenUI::DrawIndicators(NotificationLayout& layout)
 
     const bool show_title =
       (g_gpu_settings.achievements_progress_indicator_mode == AchievementProgressIndicatorMode::IconAndTitle);
-    const ImVec4 left_background_color = DarkerColor(UIStyle.ToastBackgroundColor, 1.3f);
-    const ImVec4 right_background_color = DarkerColor(UIStyle.ToastBackgroundColor, 0.8f);
+    const u32 left_background_color = DarkerColor(UIStyle.ToastBackgroundColor, 1.3f);
+    const u32 right_background_color = DarkerColor(UIStyle.ToastBackgroundColor, 0.8f);
     const float progress_image_size = ImCeil(32.0f * scale);
     const float& progress_text_weight = show_title ? UIStyle.NormalFontWeight : font_weight;
     const ImVec2 progress_text_size = UIStyle.Font->CalcTextSizeA(font_size, progress_text_weight, FLT_MAX, 0.0f,
@@ -896,8 +898,8 @@ void FullscreenUI::DrawIndicators(NotificationLayout& layout)
         Achievements::GetLeaderboardTrackerIndicators();
       !trackers.empty())
   {
-    const ImVec4 left_background_color = DarkerColor(UIStyle.ToastBackgroundColor, 1.3f);
-    const ImVec4 right_background_color = DarkerColor(UIStyle.ToastBackgroundColor, 0.8f);
+    const u32 left_background_color = DarkerColor(UIStyle.ToastBackgroundColor, 1.3f);
+    const u32 right_background_color = DarkerColor(UIStyle.ToastBackgroundColor, 0.8f);
     TinyString tstr;
 
     const auto measure_tracker = [&font_size, &tstr](const Achievements::LeaderboardTrackerIndicator& indicator) {
@@ -1000,8 +1002,8 @@ void FullscreenUI::DrawIndicators(NotificationLayout& layout)
         Achievements::GetPinnedAchievementIndicators();
       !pinned.empty())
   {
-    const ImVec4 left_background_color = DarkerColor(UIStyle.ToastBackgroundColor, 1.3f);
-    const ImVec4 right_background_color = DarkerColor(UIStyle.ToastBackgroundColor, 0.8f);
+    const u32 left_background_color = DarkerColor(UIStyle.ToastBackgroundColor, 1.3f);
+    const u32 right_background_color = DarkerColor(UIStyle.ToastBackgroundColor, 0.8f);
     const float pinned_image_size = ImCeil(20.0f * scale);
     const float pinned_vertical_spacing = ImCeil(4.0f * scale);
     static constexpr float pinned_bg_opacity = 0.7f;
@@ -1094,8 +1096,8 @@ void FullscreenUI::DrawRichPresenceMonitor(NotificationLayout& layout)
     // If the measuring hasn't begun yet, we don't want to display nothing
     if (text_size.x > 0.0f)
     {
-      const ImVec4 left_background_color = DarkerColor(UIStyle.ToastBackgroundColor, 1.3f);
-      const ImVec4 right_background_color = DarkerColor(UIStyle.ToastBackgroundColor, 0.8f);
+      const u32 left_background_color = DarkerColor(UIStyle.ToastBackgroundColor, 1.3f);
+      const u32 right_background_color = DarkerColor(UIStyle.ToastBackgroundColor, 0.8f);
       static constexpr float pinned_bg_opacity = 0.7f;
 
       // Add image width
@@ -2058,8 +2060,8 @@ void FullscreenUI::DrawAchievementsWindow()
                                         ((summary.num_unsupported_achievements > 0) ? 20.0f : 0.0f) +
                                         (show_unpromoted_summary ? 20.0f : 0.0f);
 
-  const ImVec4 background = ModAlpha(UIStyle.BackgroundColor, WINDOW_ALPHA);
-  const ImVec4 heading_background = ModAlpha(DarkerColor(UIStyle.BackgroundColor, 1.5f), WINDOW_HEADING_ALPHA);
+  const u32 background = ModAlpha(UIStyle.BackgroundColor, WINDOW_ALPHA);
+  const u32 heading_background = ModAlpha(DarkerColor(UIStyle.BackgroundColor, 1.5f), WINDOW_HEADING_ALPHA);
   const ImVec2 display_size = ImGui::GetIO().DisplaySize;
   const float heading_height = LayoutScale(heading_height_unscaled);
   const ImVec2 heading_size = ImVec2(display_size.x, heading_height);
@@ -2823,8 +2825,8 @@ void FullscreenUI::DrawLeaderboardsWindow()
 
   SmallString text;
 
-  const ImVec4 background = ModAlpha(UIStyle.BackgroundColor, WINDOW_ALPHA);
-  const ImVec4 heading_background = ModAlpha(DarkerColor(UIStyle.BackgroundColor, 1.5f), WINDOW_HEADING_ALPHA);
+  const u32 background = ModAlpha(UIStyle.BackgroundColor, WINDOW_ALPHA);
+  const u32 heading_background = ModAlpha(DarkerColor(UIStyle.BackgroundColor, 1.5f), WINDOW_HEADING_ALPHA);
   const ImVec2 display_size = ImGui::GetIO().DisplaySize;
   const u32 text_color = ImGui::GetColorU32(ImGuiCol_Text);
   const float spacing = LayoutScale(10.0f);

@@ -1340,7 +1340,7 @@ void FullscreenUI::DrawShaderBackgroundCallback(const ImDrawList* parent_list, c
   uniforms.u_time =
     static_cast<float>(Timer::ConvertValueToSeconds(Timer::GetCurrentValue() - s_locals.app_background_load_time));
   uniforms.u_light_theme = UIStyle.IsDarkTheme ? 0.0f : 1.0f;
-  GSVector4::store<true>(uniforms.u_accent_color, GSVector4::load<false>(&UIStyle.BackgroundShaderTint.x));
+  GSVector4::store<true>(uniforms.u_accent_color, GSVector4::unorm8(UIStyle.BackgroundShaderTint));
   GSVector4::store<true>(
     uniforms.u_prerotation,
     GSVector4::load<false>(prerotation_matrices[static_cast<size_t>(swap_chain->GetPreRotation())]));
@@ -1383,16 +1383,16 @@ void FullscreenUI::DrawBackground()
   }
 }
 
-ImVec4 FullscreenUI::GetTransparentBackgroundColor(const ImVec4& no_background_color /* = UIStyle.BackgroundColor */)
+u32 FullscreenUI::GetTransparentBackgroundColor(u32 no_background_color /* = UIStyle.BackgroundColor */)
 {
   // use transparent colour if background is visible for things like game list
   if (!HasBackground())
     return ModAlpha(no_background_color, GetBackgroundAlpha());
   else
-    return ImVec4{};
+    return 0;
 }
 
-ImVec4 FullscreenUI::GetPageBackgroundColor()
+u32 FullscreenUI::GetPageBackgroundColor()
 {
   // light themes draw directly over the menu background, rather than washing it out
   return (UIStyle.IsDarkTheme || VideoThread::HasGPUBackend()) ?
@@ -1413,7 +1413,7 @@ void FullscreenUI::DrawLandingTemplate(ImVec2* menu_pos, ImVec2* menu_size)
   *menu_pos = ImVec2(0.0f, heading_size.y);
   *menu_size = ImVec2(io.DisplaySize.x, io.DisplaySize.y - heading_size.y - LayoutScale(LAYOUT_FOOTER_HEIGHT));
 
-  if (BeginFullscreenWindow(ImVec2(0.0f, 0.0f), heading_size, "landing_heading", ImVec4()))
+  if (BeginFullscreenWindow(ImVec2(0.0f, 0.0f), heading_size, "landing_heading", 0))
   {
     ImFont* const heading_font = UIStyle.Font;
     static constexpr const float& heading_font_size = UIStyle.LargeFontSize;
@@ -1835,8 +1835,8 @@ void FullscreenUI::DrawPauseMenu()
 
   DrawAchievementsPauseMenuOverlays(scaled_top_bar_height);
 
-  if (BeginFullscreenWindow(window_pos, window_size, "pause_menu", ImVec4(0.0f, 0.0f, 0.0f, 0.0f), 0.0f,
-                            ImVec2(10.0f, 10.0f), ImGuiWindowFlags_NoBackground))
+  if (BeginFullscreenWindow(window_pos, window_size, "pause_menu", 0, 0.0f, ImVec2(10.0f, 10.0f),
+                            ImGuiWindowFlags_NoBackground))
   {
     static constexpr u32 submenu_item_count[] = {
       11, // None

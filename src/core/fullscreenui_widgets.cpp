@@ -2792,7 +2792,7 @@ void FullscreenUI::EndFullscreenColumns()
   ImGui::PopStyleVar(3);
 }
 
-bool FullscreenUI::BeginFullscreenColumnWindow(float start, float end, const char* name, const ImVec4& background,
+bool FullscreenUI::BeginFullscreenColumnWindow(float start, float end, const char* name, u32 background,
                                                const ImVec2& padding, ImGuiWindowFlags flags)
 {
   start = LayoutScale(start);
@@ -2825,9 +2825,8 @@ void FullscreenUI::EndFullscreenColumnWindow()
 }
 
 bool FullscreenUI::BeginFullscreenWindow(float left, float top, float width, float height, const char* name,
-                                         const ImVec4& background /* = HEX_TO_IMVEC4(0x212121, 0xFF) */,
-                                         float rounding /*= 0.0f*/, const ImVec2& padding /*= 0.0f*/,
-                                         ImGuiWindowFlags flags /*= 0*/)
+                                         u32 background /* = HEX_TO_COL32(0x212121, 0xFF) */, float rounding /*= 0.0f*/,
+                                         const ImVec2& padding /*= 0.0f*/, ImGuiWindowFlags flags /*= 0*/)
 {
   if (left < 0.0f)
     left = (LAYOUT_SCREEN_WIDTH - width) * -left;
@@ -2840,9 +2839,9 @@ bool FullscreenUI::BeginFullscreenWindow(float left, float top, float width, flo
 }
 
 bool FullscreenUI::BeginFullscreenWindow(const ImVec2& position, const ImVec2& size, const char* name,
-                                         const ImVec4& background /* = HEX_TO_IMVEC4(0x212121, 0xFF) */,
-                                         float rounding /*= 0.0f*/, const ImVec2& padding /*= 0.0f*/,
-                                         ImGuiWindowFlags flags /*= 0*/, bool blur /*= false*/)
+                                         u32 background /* = HEX_TO_COL32(0x212121, 0xFF) */, float rounding /*= 0.0f*/,
+                                         const ImVec2& padding /*= 0.0f*/, ImGuiWindowFlags flags /*= 0*/,
+                                         bool blur /*= false*/)
 {
   ImGui::SetNextWindowPos(position);
   ImGui::SetNextWindowSize(size);
@@ -2853,7 +2852,7 @@ bool FullscreenUI::BeginFullscreenWindow(const ImVec2& position, const ImVec2& s
   ImGui::PushStyleVar(ImGuiStyleVar_WindowRounding, 0.0f);
 
   const bool actually_blur = (blur && UIStyle.BlurMenuBackground && CanBlurBackground());
-  const bool has_background = (background.w != 0.0f);
+  const bool has_background = ((background & IM_COL32_A_MASK) != 0);
   const bool res = ImGui::Begin(name, nullptr,
                                 ImGuiWindowFlags_NoTitleBar | ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoResize |
                                   ImGuiWindowFlags_NoBringToFrontOnFocus |
@@ -2866,9 +2865,9 @@ bool FullscreenUI::BeginFullscreenWindow(const ImVec2& position, const ImVec2& s
     const ImVec2 bg_max = position + size;
     if (BeginBlurBackground(dl, bg_min, bg_max))
     {
+      const ImVec4 color = ImGui::ColorConvertU32ToFloat4(background);
       dl->AddRectFilled(bg_min, bg_max,
-                        ImGui::GetColorU32(ImVec4(background.x * background.w, background.y * background.w,
-                                                  background.z * background.w, 1.0f)));
+                        ImGui::GetColorU32(ImVec4(color.x * color.w, color.y * color.w, color.z * color.w, 1.0f)));
       EndBlurBackground(dl);
     }
     else if (has_background)
@@ -3389,11 +3388,8 @@ void FullscreenUI::DrawMenuButtonBackground(u32 color)
 
 void FullscreenUI::DrawMenuButtonFill(const ImVec2& p_min, const ImVec2& p_max, u32 col)
 {
-  const ImVec4 col_vec = ImGui::ColorConvertU32ToFloat4(col);
-  const u32 top_col =
-    ImGui::ColorConvertFloat4ToU32(ImLerp(col_vec, ImVec4(1.0f, 1.0f, 1.0f, 1.0f), UIStyle.MenuGradientLighten));
-  const u32 bottom_col =
-    ImGui::ColorConvertFloat4ToU32(ImLerp(col_vec, ImVec4(0.0f, 0.0f, 0.0f, 1.0f), UIStyle.MenuGradientDarken));
+  const u32 top_col = LerpColor(col, IM_COL32_WHITE, UIStyle.MenuGradientLighten);
+  const u32 bottom_col = LerpColor(col, IM_COL32_BLACK, UIStyle.MenuGradientDarken);
 
   ImDrawList* const dl = ImGui::GetWindowDrawList();
   const int vtx_start = dl->VtxBuffer.Size;
@@ -4135,7 +4131,7 @@ void FullscreenUI::DetailsPanelProperty(std::string_view label, std::string_view
   {
     const ImRect& image_bb = run.GetItemRect(image_item);
     window->DrawList->AddImage(image, image_bb.Min, image_bb.Max, ImVec2(0.0f, 0.0f), ImVec2(1.0f, 1.0f),
-                               ImGui::GetColorU32(ImVec4(1.0f, 1.0f, 1.0f, UIStyle.MutedTextColor.w)));
+                               ImGui::GetColorU32(UIStyle.MutedTextColor | ~IM_COL32_A_MASK));
   }
 }
 
@@ -4862,7 +4858,7 @@ bool FullscreenUI::ToggleButton(std::string_view title, std::string_view summary
   }
   else
   {
-    col_bg = ImGui::GetColorU32(ImLerp(HEX_TO_IMVEC4(0x8C8C8C, 0xff), UIStyle.SecondaryStrongColor, t));
+    col_bg = ImGui::GetColorU32(LerpColor(HEX_TO_COL32(0x8C8C8C, 0xff), UIStyle.SecondaryStrongColor, t));
     col_knob = IM_COL32(255, 255, 255, 255);
   }
 
@@ -4932,11 +4928,11 @@ bool FullscreenUI::ThreeWayToggleButton(std::string_view title, std::string_view
   if (!enabled)
     col_bg = IM_COL32(0x75, 0x75, 0x75, 0xff);
   else if (hovered)
-    col_bg = ImGui::GetColorU32(ImLerp(v->has_value() ? HEX_TO_IMVEC4(0xf05100, 0xff) : HEX_TO_IMVEC4(0x9e9e9e, 0xff),
-                                       UIStyle.SecondaryStrongColor, color_t));
+    col_bg = ImGui::GetColorU32(LerpColor(v->has_value() ? HEX_TO_COL32(0xf05100, 0xff) : HEX_TO_COL32(0x9e9e9e, 0xff),
+                                          UIStyle.SecondaryStrongColor, color_t));
   else
-    col_bg = ImGui::GetColorU32(ImLerp(v->has_value() ? HEX_TO_IMVEC4(0xc45100, 0xff) : HEX_TO_IMVEC4(0x757575, 0xff),
-                                       UIStyle.SecondaryStrongColor, color_t));
+    col_bg = ImGui::GetColorU32(LerpColor(v->has_value() ? HEX_TO_COL32(0xc45100, 0xff) : HEX_TO_COL32(0x757575, 0xff),
+                                          UIStyle.SecondaryStrongColor, color_t));
 
   const float toggle_radius = toggle_size.y * 0.5f;
   const float toggle_y_offset = ImFloor((bb.value_bb.GetHeight() - toggle_size.y) * 0.5f);
@@ -5398,7 +5394,7 @@ bool FullscreenUI::PillButton(ImGuiID id, std::string_view label, float height, 
   *hovered = (*hovered && ShouldHighlightHoveredItem(held));
   if (*hovered && !(bg_color >> IM_COL32_A_SHIFT))
   {
-    const ImVec4 hovered_bg = DarkerColor(UIStyle.SurfaceRaisedColor, 1.3f);
+    const u32 hovered_bg = DarkerColor(UIStyle.SurfaceRaisedColor, 1.3f);
     bg_color = ImGui::GetColorU32(held ? DarkerColor(hovered_bg, 1.2f) : hovered_bg);
   }
 
@@ -5479,7 +5475,7 @@ void FullscreenUI::EndSegmentedControl()
   window->DrawList->ChannelsMerge();
 }
 
-bool FullscreenUI::BeginPageHeader(const char* name, const ImVec4& background, bool blur,
+bool FullscreenUI::BeginPageHeader(const char* name, u32 background, bool blur,
                                    float height /* = LAYOUT_PAGE_HEADER_HEIGHT */)
 {
   const ImVec2 size = ImVec2(ImGui::GetIO().DisplaySize.x, LayoutScale(height));
@@ -5519,8 +5515,8 @@ bool FullscreenUI::PageHeaderBackButton()
   bool hovered, held;
   const bool pressed =
     ImGui::ButtonBehavior(bb, id, &hovered, &held, ImGuiButtonFlags_NoFocus | ImGuiButtonFlags_NoNavFocus);
-  const ImVec4 hovered_bg = DarkerColor(UIStyle.SurfaceRaisedColor, 1.3f);
-  const ImVec4 bg = held ? DarkerColor(hovered_bg, 1.2f) : (hovered ? hovered_bg : UIStyle.SurfaceRaisedColor);
+  const u32 hovered_bg = DarkerColor(UIStyle.SurfaceRaisedColor, 1.3f);
+  const u32 bg = held ? DarkerColor(hovered_bg, 1.2f) : (hovered ? hovered_bg : UIStyle.SurfaceRaisedColor);
   ImDrawList* const dl = window->DrawList;
   dl->AddCircleFilled(bb.GetCenter(), size * 0.5f, ImGui::GetColorU32(bg), 32);
   RenderShadowedTextClipped(dl, bb.Min, bb.Max, UIStyle.TitleText, ICON_FA_CHEVRON_LEFT, ImVec2(0.5f, 0.5f));
@@ -5688,7 +5684,7 @@ bool FullscreenUI::FloatingNavBarIcon(std::string_view title, ImTextureID image,
         if (hovered && !held)
           col = ImGui::GetColorU32(UIStyle.IsDarkTheme ?
                                      DarkerColor(UIStyle.SecondaryColor, 1.2f) :
-                                     ImLerp(UIStyle.SecondaryColor, UIStyle.PopupBackgroundColor, 0.25f));
+                                     LerpColor(UIStyle.SecondaryColor, UIStyle.PopupBackgroundColor, 0.25f));
         else
           col = ImGui::GetColorU32(UIStyle.SecondaryColor);
       }
@@ -5728,8 +5724,8 @@ bool FullscreenUI::FloatingNavBarIcon(std::string_view title, ImTextureID image,
   return pressed;
 }
 
-bool FullscreenUI::BeginHorizontalMenu(const char* name, const ImVec2& position, const ImVec2& size,
-                                       const ImVec4& bg_color, u32 num_items)
+bool FullscreenUI::BeginHorizontalMenu(const char* name, const ImVec2& position, const ImVec2& size, u32 bg_color,
+                                       u32 num_items)
 {
   const float item_padding = LayoutScale(LAYOUT_HORIZONTAL_MENU_PADDING);
   const float item_width = LayoutScale(LAYOUT_HORIZONTAL_MENU_ITEM_WIDTH);
@@ -5830,7 +5826,7 @@ bool FullscreenUI::HorizontalMenuItem(GPUTexture* icon, std::string_view title, 
 }
 
 bool FullscreenUI::BeginSplitWindow(const ImVec2& position, const ImVec2& size, const char* name,
-                                    const ImVec4& background /*= UIStyle.BackgroundColor*/, float rounding /*= 0.0f*/,
+                                    u32 background /*= UIStyle.BackgroundColor*/, float rounding /*= 0.0f*/,
                                     const ImVec2& padding /*= ImVec2()*/, ImGuiWindowFlags flags /*= 0*/)
 {
   const bool ret = BeginFullscreenWindow(position, size, name, background, rounding, padding, flags);
@@ -9356,7 +9352,7 @@ void FullscreenUI::DrawOnScreenKeyboard()
       const bool selected =
         (state.selected_row == static_cast<s32>(row_index) && state.selected_column == static_cast<s32>(column_index));
 
-      const ImVec4 background =
+      const u32 background =
         enabled ? (selected ? DarkerColor(UIStyle.SecondaryStrongColor, activating ? 0.8f : 1.0f) :
                               (highlighted ? UIStyle.PrimaryLightColor : UIStyle.PopupFrameBackgroundColor)) :
                   DarkerColor(UIStyle.PopupBackgroundColor, 1.5f);

@@ -398,8 +398,9 @@ void FullscreenUI::DrawGameListWindow()
                                                          UIStyle.SurfaceRaisedColor),
                                     pill_height * 0.5f);
 
-    static constexpr ImVec4 transparent = ImVec4(0.0f, 0.0f, 0.0f, 0.0f);
-    const ImVec4 search_text_color = search_open ? ImGui::GetStyleColorVec4(ImGuiCol_Text) : UIStyle.MutedTextColor;
+    static constexpr u32 transparent = 0;
+    const u32 search_text_color =
+      search_open ? ImGui::ColorConvertFloat4ToU32(ImGui::GetStyleColorVec4(ImGuiCol_Text)) : UIStyle.MutedTextColor;
     ImGui::PushStyleColor(ImGuiCol_Button, transparent);
     ImGui::PushStyleColor(ImGuiCol_ButtonHovered, transparent);
     ImGui::PushStyleColor(ImGuiCol_Border, transparent);

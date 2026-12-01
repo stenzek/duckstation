@@ -1368,8 +1368,8 @@ void ImGuiManager::DrawOSDMessages(Timer::Value current_time)
   const float large_icon_size = font_size * 2.0f;
   static constexpr float title_font_weight = UIStyle.BoldFontWeight;
   static constexpr float body_font_weight = UIStyle.NormalFontWeight;
-  static constexpr ImVec4& text_color = UIStyle.ToastTextColor;
-  const ImVec4 subtext_color = DarkerColor(text_color, 0.85f);
+  const u32 text_color = UIStyle.ToastTextColor;
+  const u32 subtext_color = DarkerColor(text_color, 0.85f);
   const float scale = s_state.global_scale;
   const float spacing = std::ceil(6.0f * scale);
   const float margin = GetScreenMargin();
@@ -1384,8 +1384,10 @@ void ImGuiManager::DrawOSDMessages(Timer::Value current_time)
   const bool blur_background = g_gpu_settings.display_blur_message_backgrounds && !FullscreenUI::HasActiveWindow() &&
                                FullscreenUI::CanBlurBackground();
 
-  const ImVec4 left_background_color = DarkerColor(UIStyle.ToastBackgroundColor, 1.3f);
-  const ImVec4 right_background_color = DarkerColor(UIStyle.ToastBackgroundColor, 0.8f);
+  // right colour can be above 1.0 in light themes, so it has to be interpolated before clamping
+  const ImVec4 toast_background_color = ImGui::ColorConvertU32ToFloat4(UIStyle.ToastBackgroundColor);
+  const ImVec4 left_background_color = DarkerColor(toast_background_color, 1.3f);
+  const ImVec4 right_background_color = DarkerColor(toast_background_color, 0.8f);
 
   FullscreenUI::NotificationLayout layout(g_gpu_settings.display_osd_message_location, spacing, margin);
 

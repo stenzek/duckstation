@@ -2582,9 +2582,9 @@ void FullscreenUI::DrawSettingsWindow()
   const bool blur_background = CanBlurBackground() && s_settings_locals.settings_page != SettingsPage::PostProcessing;
 
   // light themes draw directly over the menu background, rather than washing it out
-  const ImVec4 page_background = (UIStyle.IsDarkTheme || VideoThread::HasGPUBackend()) ?
-                                   ModAlpha(UIStyle.BackgroundColor, bg_alpha) :
-                                   GetTransparentBackgroundColor();
+  const u32 page_background = (UIStyle.IsDarkTheme || VideoThread::HasGPUBackend()) ?
+                                ModAlpha(UIStyle.BackgroundColor, bg_alpha) :
+                                GetTransparentBackgroundColor();
 
   static constexpr const SettingsPage global_pages[] = {
     SettingsPage::Interface, SettingsPage::GameList,     SettingsPage::BIOS,       SettingsPage::Console,
