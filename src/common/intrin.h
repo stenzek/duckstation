@@ -96,7 +96,7 @@ ALWAYS_INLINE_RELEASE static void MemsetPtrs(T* ptr, T value, u32 count)
   for (u32 i = 0; i < aligned_count; i++)
   {
 #if defined(CPU_ARCH_SSE)
-    _mm_store_si128(reinterpret_cast<__m128i*>(dest), svalue);
+    _mm_storeu_si128(reinterpret_cast<__m128i*>(dest), svalue);
 #elif defined(CPU_ARCH_NEON) && defined(CPU_ARCH_ARM64)
     vst1q_u64(reinterpret_cast<u64*>(dest), svalue);
 #elif defined(CPU_ARCH_NEON) && defined(CPU_ARCH_ARM32)
