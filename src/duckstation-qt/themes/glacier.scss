@@ -1,0 +1,43 @@
+/*! SPDX-FileCopyrightText: 2019-2026 Connor McLaughlin <stenzek@gmail.com> */
+/*! SPDX-License-Identifier: CC-BY-NC-ND-4.0 */
+
+@use 'template' with (
+  $palette-window:             #dfe6ec,
+  $palette-base:               #f4f7fa,
+  $palette-button:             #fbfdfe,
+  $palette-text:               #1f2a33,
+  $palette-highlight:          #1f5f85,
+  $palette-highlight-text:     #ffffff,
+  $palette-disabled-text:      #66737e,
+  $palette-placeholder-text:   #56646f,
+  $palette-link:               #1a577b,
+  $palette-alternate-base:     #e9eff4,
+
+  $bg-disabled:                #d3dce4,
+  $bg-menu:                    #f4f7fa,
+  $bg-control:                 #f4f7fa,
+  $bg-surface:                 #fbfdfe,
+  $bg-hover:                   #cbd8e2,
+  $bg-active:                  #a9cde3,
+  $bg-button-hover:            #c3dcea,
+  $bg-pressed:                 #8dbbd6,
+
+  $border-color:               #8496a4,
+  $border-subtle:              #cbd8e2,
+
+  $text-color:                 #1f2a33,
+  $text-active:                #1f2a33,
+  $text-disabled:              #66737e,
+
+  $accent-color:               #1f5f85,
+  $slider-handle:              #1f5f85,
+  $slider-handle-hover:        #174a68,
+  $slider-handle-pressed:      #1f5f85,
+
+  $progress-color:             #a9d0e6,
+  $focus-color:                #1f5f85,
+  $tab-indicator:              #1f5f85,
+
+  $checkbox-icon-style: "black",
+  $theme-mode: "light",
+);

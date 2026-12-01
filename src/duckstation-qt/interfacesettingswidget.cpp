@@ -36,6 +36,12 @@ static constexpr const std::pair<const char*, const char*> BUILTIN_THEMES[] = {
   {"darkruby", QT_TRANSLATE_NOOP("MainWindow", "Dark Ruby")},
   {"purplerain", QT_TRANSLATE_NOOP("MainWindow", "Purple Rain")},
   {"midnightamber", QT_TRANSLATE_NOOP("MainWindow", "Midnight Amber")},
+  {"memorycard", QT_TRANSLATE_NOOP("MainWindow", "Memory Card")},
+  {"nightgarden", QT_TRANSLATE_NOOP("MainWindow", "Night Garden")},
+  {"newsprint", QT_TRANSLATE_NOOP("MainWindow", "Newsprint")},
+  {"highcontrast", QT_TRANSLATE_NOOP("MainWindow", "High Contrast")},
+  {"glacier", QT_TRANSLATE_NOOP("MainWindow", "Glacier")},
+  {"synthwave", QT_TRANSLATE_NOOP("MainWindow", "Synthwave")},
   {"qdarkstyle", QT_TRANSLATE_NOOP("MainWindow", "QDarkStyle")},
 };
 

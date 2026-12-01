@@ -356,9 +356,11 @@ const char* Host::GetDefaultFullscreenUITheme()
   using namespace QtHost;
 
   static constexpr const std::pair<const char*, const char*> theme_mapping[] = {
-    {"cobaltsky", "CobaltSky"}, {"greymatter", "GreyMatter"}, {"greengiant", "GreenGiant"},
-    {"pinkypals", "PinkyPals"}, {"purplerain", "PurpleRain"}, {"darkocean", "DarkOcean"},
-    {"darkruby", "DarkRuby"},   {"AMOLED", "AMOLED"},         {"midnightamber", "MidnightAmber"},
+    {"cobaltsky", "CobaltSky"},       {"greymatter", "GreyMatter"},   {"greengiant", "GreenGiant"},
+    {"pinkypals", "PinkyPals"},       {"purplerain", "PurpleRain"},   {"darkocean", "DarkOcean"},
+    {"darkruby", "DarkRuby"},         {"AMOLED", "AMOLED"},           {"midnightamber", "MidnightAmber"},
+    {"memorycard", "MemoryCard"},     {"nightgarden", "NightGarden"}, {"newsprint", "Newsprint"},
+    {"highcontrast", "HighContrast"}, {"glacier", "Glacier"},         {"synthwave", "Synthwave"},
   };
 
   const TinyString theme =

@@ -161,14 +161,17 @@ static void DrawDialogStack(size_t index);
 static bool IsTopDialog(const PopupDialog* dialog);
 
 static constexpr std::array s_theme_display_names = {
-  FSUI_NSTR("Automatic"),  FSUI_NSTR("Dark"),        FSUI_NSTR("Light"),       FSUI_NSTR("AMOLED"),
-  FSUI_NSTR("Cobalt Sky"), FSUI_NSTR("Grey Matter"), FSUI_NSTR("Green Giant"), FSUI_NSTR("Pinky Pals"),
-  FSUI_NSTR("Dark Ocean"), FSUI_NSTR("Dark Ruby"),   FSUI_NSTR("Purple Rain"), FSUI_NSTR("Midnight Amber"),
+  FSUI_NSTR("Automatic"),   FSUI_NSTR("Dark"),         FSUI_NSTR("Light"),       FSUI_NSTR("AMOLED"),
+  FSUI_NSTR("Cobalt Sky"),  FSUI_NSTR("Grey Matter"),  FSUI_NSTR("Green Giant"), FSUI_NSTR("Pinky Pals"),
+  FSUI_NSTR("Dark Ocean"),  FSUI_NSTR("Dark Ruby"),    FSUI_NSTR("Purple Rain"), FSUI_NSTR("Midnight Amber"),
+  FSUI_NSTR("Memory Card"), FSUI_NSTR("Night Garden"), FSUI_NSTR("Newsprint"),   FSUI_NSTR("High Contrast"),
+  FSUI_NSTR("Glacier"),     FSUI_NSTR("Synthwave"),
 };
 
 static constexpr std::array s_theme_names = {
-  "",           "Dark",      "Light",     "AMOLED",   "CobaltSky",  "GreyMatter",
-  "GreenGiant", "PinkyPals", "DarkOcean", "DarkRuby", "PurpleRain", "MidnightAmber",
+  "",           "Dark",        "Light",     "AMOLED",       "CobaltSky",  "GreyMatter",
+  "GreenGiant", "PinkyPals",   "DarkOcean", "DarkRuby",     "PurpleRain", "MidnightAmber",
+  "MemoryCard", "NightGarden", "Newsprint", "HighContrast", "Glacier",    "Synthwave",
 };
 
 // [0] = Mapping from Xbox button icons to PlayStation button icons.
@@ -2582,7 +2585,7 @@ void FullscreenUI::PushResetLayout()
   ImGui::PushStyleColor(ImGuiCol_Button, UIStyle.IsDarkTheme ? UIStyle.SecondaryColor : UIStyle.PopupBackgroundColor);
   ImGui::PushStyleColor(ImGuiCol_ButtonActive, DarkerColor(UIStyle.BackgroundHighlight, 1.2f));
   ImGui::PushStyleColor(ImGuiCol_ButtonHovered, UIStyle.BackgroundHighlight);
-  ImGui::PushStyleColor(ImGuiCol_Border, DarkerColor(UIStyle.BackgroundHighlight, 2.0f));
+  ImGui::PushStyleColor(ImGuiCol_Border, UIStyle.MenuFocusBorderColor);
   ImGui::PushStyleColor(ImGuiCol_ScrollbarBg, UIStyle.BackgroundColor);
   ImGui::PushStyleColor(ImGuiCol_ScrollbarGrab, UIStyle.PrimaryColor);
   ImGui::PushStyleColor(ImGuiCol_ScrollbarGrabHovered, UIStyle.PrimaryLightColor);
@@ -9473,6 +9476,84 @@ void FullscreenUI::UpdateTheme()
     UIStyle.BlurBackgroundWeight = 0.25f;
     UIStyle.IsDarkTheme = false;
   }
+  else if (theme == "MemoryCard")
+  {
+    UIStyle.BackgroundColor = HEX_TO_IMVEC4(0xd8d4cd, 0xff);
+    UIStyle.BackgroundTextColor = HEX_TO_IMVEC4(0x302e2b, 0xff);
+    UIStyle.BackgroundLineColor = HEX_TO_IMVEC4(0x8a8177, 0xff);
+    UIStyle.BackgroundHighlight = HEX_TO_IMVEC4(0xc9c0b6, 0xff);
+    UIStyle.PopupBackgroundColor = HEX_TO_IMVEC4(0xeae7e1, 0xf2);
+    UIStyle.PopupFrameBackgroundColor = HEX_TO_IMVEC4(0xf4f1eb, 0xf2);
+    UIStyle.PopupHighlight = HEX_TO_IMVEC4(0xc9c0b6, 0xff);
+    UIStyle.PrimaryColor = HEX_TO_IMVEC4(0xf4f1eb, 0xff);
+    UIStyle.PrimaryLightColor = HEX_TO_IMVEC4(0xc9c0b6, 0xff);
+    UIStyle.PrimaryDarkColor = HEX_TO_IMVEC4(0xd8d4cd, 0xff);
+    UIStyle.PrimaryTextColor = HEX_TO_IMVEC4(0x302e2b, 0xff);
+    UIStyle.DisabledColor = HEX_TO_IMVEC4(0x615951, 0xff);
+    UIStyle.TextHighlightColor = HEX_TO_IMVEC4(0xa44220, 0xff);
+    UIStyle.PrimaryLineColor = HEX_TO_IMVEC4(0x8a8177, 0xff);
+    UIStyle.SecondaryColor = HEX_TO_IMVEC4(0xcd9270, 0xff);
+    UIStyle.SecondaryStrongColor = HEX_TO_IMVEC4(0xa44220, 0xff);
+    UIStyle.SecondaryWeakColor = HEX_TO_IMVEC4(0xc9c0b6, 0xff);
+    UIStyle.SecondaryTextColor = HEX_TO_IMVEC4(0x302e2b, 0xff);
+    UIStyle.ToastBackgroundColor = HEX_TO_IMVEC4(0xeae7e1, 0xff);
+    UIStyle.ToastTextColor = HEX_TO_IMVEC4(0x302e2b, 0xff);
+    UIStyle.ShadowColor = IM_COL32(0, 0, 0, 36);
+    UIStyle.BlurBackgroundWeight = 0.25f;
+    UIStyle.IsDarkTheme = false;
+  }
+  else if (theme == "NightGarden")
+  {
+    UIStyle.BackgroundColor = HEX_TO_IMVEC4(0x172b26, 0xff);
+    UIStyle.BackgroundTextColor = HEX_TO_IMVEC4(0xe1ece4, 0xff);
+    UIStyle.BackgroundLineColor = HEX_TO_IMVEC4(0x526c60, 0xff);
+    UIStyle.BackgroundHighlight = HEX_TO_IMVEC4(0x314b41, 0xff);
+    UIStyle.PopupBackgroundColor = HEX_TO_IMVEC4(0x253b34, 0xf2);
+    UIStyle.PopupFrameBackgroundColor = HEX_TO_IMVEC4(0x1c322b, 0xf2);
+    UIStyle.PopupHighlight = HEX_TO_IMVEC4(0x314b41, 0xff);
+    UIStyle.PrimaryColor = HEX_TO_IMVEC4(0x1c322b, 0xff);
+    UIStyle.PrimaryLightColor = HEX_TO_IMVEC4(0x314b41, 0xff);
+    UIStyle.PrimaryDarkColor = HEX_TO_IMVEC4(0x172b26, 0xff);
+    UIStyle.PrimaryTextColor = HEX_TO_IMVEC4(0xe1ece4, 0xff);
+    UIStyle.DisabledColor = HEX_TO_IMVEC4(0xa3b8ac, 0xff);
+    UIStyle.TextHighlightColor = HEX_TO_IMVEC4(0x87cfad, 0xff);
+    UIStyle.PrimaryLineColor = HEX_TO_IMVEC4(0x526c60, 0xff);
+    UIStyle.SecondaryColor = HEX_TO_IMVEC4(0x426251, 0xff);
+    UIStyle.SecondaryStrongColor = HEX_TO_IMVEC4(0x87cfad, 0xff);
+    UIStyle.SecondaryWeakColor = HEX_TO_IMVEC4(0x314b41, 0xff);
+    UIStyle.SecondaryTextColor = HEX_TO_IMVEC4(0xe1ece4, 0xff);
+    UIStyle.ToastBackgroundColor = HEX_TO_IMVEC4(0x253b34, 0xff);
+    UIStyle.ToastTextColor = HEX_TO_IMVEC4(0xe1ece4, 0xff);
+    UIStyle.ShadowColor = IM_COL32(0, 0, 0, 100);
+    UIStyle.BlurBackgroundWeight = 0.25f;
+    UIStyle.IsDarkTheme = true;
+  }
+  else if (theme == "Newsprint")
+  {
+    UIStyle.BackgroundColor = HEX_TO_IMVEC4(0xf3eddf, 0xff);
+    UIStyle.BackgroundTextColor = HEX_TO_IMVEC4(0x332e28, 0xff);
+    UIStyle.BackgroundLineColor = HEX_TO_IMVEC4(0x978979, 0xff);
+    UIStyle.BackgroundHighlight = HEX_TO_IMVEC4(0xe0d5c4, 0xff);
+    UIStyle.PopupBackgroundColor = HEX_TO_IMVEC4(0xfffaef, 0xf2);
+    UIStyle.PopupFrameBackgroundColor = HEX_TO_IMVEC4(0xece3d4, 0xf2);
+    UIStyle.PopupHighlight = HEX_TO_IMVEC4(0xe0d5c4, 0xff);
+    UIStyle.PrimaryColor = HEX_TO_IMVEC4(0xece3d4, 0xff);
+    UIStyle.PrimaryLightColor = HEX_TO_IMVEC4(0xe0d5c4, 0xff);
+    UIStyle.PrimaryDarkColor = HEX_TO_IMVEC4(0xf3eddf, 0xff);
+    UIStyle.PrimaryTextColor = HEX_TO_IMVEC4(0x332e28, 0xff);
+    UIStyle.DisabledColor = HEX_TO_IMVEC4(0x6e6255, 0xff);
+    UIStyle.TextHighlightColor = HEX_TO_IMVEC4(0x2c4a63, 0xff);
+    UIStyle.PrimaryLineColor = HEX_TO_IMVEC4(0x978979, 0xff);
+    UIStyle.SecondaryColor = HEX_TO_IMVEC4(0x9db3c1, 0xff);
+    UIStyle.SecondaryStrongColor = HEX_TO_IMVEC4(0x2c4a63, 0xff);
+    UIStyle.SecondaryWeakColor = HEX_TO_IMVEC4(0xe0d5c4, 0xff);
+    UIStyle.SecondaryTextColor = HEX_TO_IMVEC4(0x332e28, 0xff);
+    UIStyle.ToastBackgroundColor = HEX_TO_IMVEC4(0xfffaef, 0xff);
+    UIStyle.ToastTextColor = HEX_TO_IMVEC4(0x332e28, 0xff);
+    UIStyle.ShadowColor = IM_COL32(0, 0, 0, 36);
+    UIStyle.BlurBackgroundWeight = 0.25f;
+    UIStyle.IsDarkTheme = false;
+  }
   else if (theme == "MidnightAmber")
   {
     UIStyle.BackgroundColor = HEX_TO_IMVEC4(0x212121, 0xff);
@@ -9495,6 +9576,84 @@ void FullscreenUI::UpdateTheme()
     UIStyle.SecondaryTextColor = HEX_TO_IMVEC4(0xeef1f7, 0xff);
     UIStyle.ToastBackgroundColor = HEX_TO_IMVEC4(0x141b2d, 0xff);
     UIStyle.ToastTextColor = HEX_TO_IMVEC4(0xeef1f7, 0xff);
+    UIStyle.ShadowColor = IM_COL32(0, 0, 0, 100);
+    UIStyle.BlurBackgroundWeight = 0.25f;
+    UIStyle.IsDarkTheme = true;
+  }
+  else if (theme == "HighContrast")
+  {
+    UIStyle.BackgroundColor = HEX_TO_IMVEC4(0x000000, 0xff);
+    UIStyle.BackgroundTextColor = HEX_TO_IMVEC4(0xffffff, 0xff);
+    UIStyle.BackgroundLineColor = HEX_TO_IMVEC4(0xffffff, 0xff);
+    UIStyle.BackgroundHighlight = HEX_TO_IMVEC4(0x3a3a00, 0xff);
+    UIStyle.PopupBackgroundColor = HEX_TO_IMVEC4(0x1a1a1a, 0xf2);
+    UIStyle.PopupFrameBackgroundColor = HEX_TO_IMVEC4(0x2b2b2b, 0xf2);
+    UIStyle.PopupHighlight = HEX_TO_IMVEC4(0x3a3a00, 0xff);
+    UIStyle.PrimaryColor = HEX_TO_IMVEC4(0x000000, 0xff);
+    UIStyle.PrimaryLightColor = HEX_TO_IMVEC4(0x3a3a00, 0xff);
+    UIStyle.PrimaryDarkColor = HEX_TO_IMVEC4(0x1a1a1a, 0xff);
+    UIStyle.PrimaryTextColor = HEX_TO_IMVEC4(0xffffff, 0xff);
+    UIStyle.DisabledColor = HEX_TO_IMVEC4(0xb8b8b8, 0xff);
+    UIStyle.TextHighlightColor = HEX_TO_IMVEC4(0xffff00, 0xff);
+    UIStyle.PrimaryLineColor = HEX_TO_IMVEC4(0xffffff, 0xff);
+    UIStyle.SecondaryColor = HEX_TO_IMVEC4(0x4a4a00, 0xff);
+    UIStyle.SecondaryStrongColor = HEX_TO_IMVEC4(0x9a9a00, 0xff);
+    UIStyle.SecondaryWeakColor = HEX_TO_IMVEC4(0x3a3a00, 0xff);
+    UIStyle.SecondaryTextColor = HEX_TO_IMVEC4(0xffffff, 0xff);
+    UIStyle.ToastBackgroundColor = HEX_TO_IMVEC4(0x1a1a1a, 0xff);
+    UIStyle.ToastTextColor = HEX_TO_IMVEC4(0xffffff, 0xff);
+    UIStyle.ShadowColor = IM_COL32(0, 0, 0, 100);
+    UIStyle.BlurBackgroundWeight = 0.25f;
+    UIStyle.IsDarkTheme = true;
+  }
+  else if (theme == "Glacier")
+  {
+    UIStyle.BackgroundColor = HEX_TO_IMVEC4(0xdfe6ec, 0xff);
+    UIStyle.BackgroundTextColor = HEX_TO_IMVEC4(0x1f2a33, 0xff);
+    UIStyle.BackgroundLineColor = HEX_TO_IMVEC4(0x8496a4, 0xff);
+    UIStyle.BackgroundHighlight = HEX_TO_IMVEC4(0xc3d6e3, 0xff);
+    UIStyle.PopupBackgroundColor = HEX_TO_IMVEC4(0xf4f7fa, 0xf2);
+    UIStyle.PopupFrameBackgroundColor = HEX_TO_IMVEC4(0xe9eff4, 0xf2);
+    UIStyle.PopupHighlight = HEX_TO_IMVEC4(0xc3d6e3, 0xff);
+    UIStyle.PrimaryColor = HEX_TO_IMVEC4(0xfbfdfe, 0xff);
+    UIStyle.PrimaryLightColor = HEX_TO_IMVEC4(0xc3d6e3, 0xff);
+    UIStyle.PrimaryDarkColor = HEX_TO_IMVEC4(0xdfe6ec, 0xff);
+    UIStyle.PrimaryTextColor = HEX_TO_IMVEC4(0x1f2a33, 0xff);
+    UIStyle.DisabledColor = HEX_TO_IMVEC4(0x5f6c77, 0xff);
+    UIStyle.TextHighlightColor = HEX_TO_IMVEC4(0x1f5f85, 0xff);
+    UIStyle.PrimaryLineColor = HEX_TO_IMVEC4(0x8496a4, 0xff);
+    UIStyle.SecondaryColor = HEX_TO_IMVEC4(0x8dbbd6, 0xff);
+    UIStyle.SecondaryStrongColor = HEX_TO_IMVEC4(0x1f5f85, 0xff);
+    UIStyle.SecondaryWeakColor = HEX_TO_IMVEC4(0xc3d6e3, 0xff);
+    UIStyle.SecondaryTextColor = HEX_TO_IMVEC4(0x1f2a33, 0xff);
+    UIStyle.ToastBackgroundColor = HEX_TO_IMVEC4(0xf4f7fa, 0xff);
+    UIStyle.ToastTextColor = HEX_TO_IMVEC4(0x1f2a33, 0xff);
+    UIStyle.ShadowColor = IM_COL32(0, 0, 0, 36);
+    UIStyle.BlurBackgroundWeight = 0.25f;
+    UIStyle.IsDarkTheme = false;
+  }
+  else if (theme == "Synthwave")
+  {
+    UIStyle.BackgroundColor = HEX_TO_IMVEC4(0x17122b, 0xff);
+    UIStyle.BackgroundTextColor = HEX_TO_IMVEC4(0xf3ecff, 0xff);
+    UIStyle.BackgroundLineColor = HEX_TO_IMVEC4(0x55489a, 0xff);
+    UIStyle.BackgroundHighlight = HEX_TO_IMVEC4(0x45286f, 0xff);
+    UIStyle.PopupBackgroundColor = HEX_TO_IMVEC4(0x1e1838, 0xf2);
+    UIStyle.PopupFrameBackgroundColor = HEX_TO_IMVEC4(0x2a2250, 0xf2);
+    UIStyle.PopupHighlight = HEX_TO_IMVEC4(0x45286f, 0xff);
+    UIStyle.PrimaryColor = HEX_TO_IMVEC4(0x1e1838, 0xff);
+    UIStyle.PrimaryLightColor = HEX_TO_IMVEC4(0x3a2f6b, 0xff);
+    UIStyle.PrimaryDarkColor = HEX_TO_IMVEC4(0x120e22, 0xff);
+    UIStyle.PrimaryTextColor = HEX_TO_IMVEC4(0xf3ecff, 0xff);
+    UIStyle.DisabledColor = HEX_TO_IMVEC4(0x8d83ad, 0xff);
+    UIStyle.TextHighlightColor = HEX_TO_IMVEC4(0x5fe3f0, 0xff);
+    UIStyle.PrimaryLineColor = HEX_TO_IMVEC4(0x55489a, 0xff);
+    UIStyle.SecondaryColor = HEX_TO_IMVEC4(0x8f2479, 0xff);
+    UIStyle.SecondaryStrongColor = HEX_TO_IMVEC4(0xff4fb8, 0xff);
+    UIStyle.SecondaryWeakColor = HEX_TO_IMVEC4(0x3a2f6b, 0xff);
+    UIStyle.SecondaryTextColor = HEX_TO_IMVEC4(0xf3ecff, 0xff);
+    UIStyle.ToastBackgroundColor = HEX_TO_IMVEC4(0x241d44, 0xff);
+    UIStyle.ToastTextColor = HEX_TO_IMVEC4(0xf3ecff, 0xff);
     UIStyle.ShadowColor = IM_COL32(0, 0, 0, 100);
     UIStyle.BlurBackgroundWeight = 0.25f;
     UIStyle.IsDarkTheme = true;
@@ -9527,6 +9686,24 @@ void FullscreenUI::UpdateTheme()
     UIStyle.IsDarkTheme = true;
   }
 
+  UIStyle.BackgroundShaderTint = UIStyle.SecondaryStrongColor;
+  if (theme == "MemoryCard")
+    UIStyle.BackgroundShaderTint = HEX_TO_IMVEC4(0x777b80, 0xff);
+  else if (theme == "Newsprint")
+    UIStyle.BackgroundShaderTint = HEX_TO_IMVEC4(0x8c7a5c, 0xff);
+  else if (theme == "HighContrast")
+    UIStyle.BackgroundShaderTint = HEX_TO_IMVEC4(0x404040, 0xff);
+  UIStyle.MenuFocusBorderColor = DarkerColor(UIStyle.BackgroundHighlight, 2.0f);
+  if (theme == "MemoryCard" || theme == "NightGarden" || theme == "Newsprint" || theme == "Glacier" ||
+      theme == "Synthwave")
+  {
+    UIStyle.MenuFocusBorderColor = UIStyle.SecondaryStrongColor;
+  }
+  else if (theme == "HighContrast")
+  {
+    UIStyle.MenuFocusBorderColor = HEX_TO_IMVEC4(0xffff00, 0xff);
+  }
+
   // Semantic colours, derived so every theme gets them.
   UIStyle.SurfaceColor = UIStyle.BackgroundColor;
   // DarkerColor() inverts the factor for light themes, so this is x1.4 for dark and x0.92 for light
@@ -9541,8 +9718,18 @@ void FullscreenUI::UpdateTheme()
     UIStyle.AccentColor = HEX_TO_IMVEC4(0xa8b7ce, 0xff);
   else if (theme == "GreenGiant")
     UIStyle.AccentTextColor = HEX_TO_IMVEC4(0xffffff, 0xff);
+  else if (theme == "MemoryCard" || theme == "Newsprint" || theme == "Glacier")
+    UIStyle.AccentTextColor = HEX_TO_IMVEC4(0xfffaf2, 0xff);
   else if (theme == "Dark")
     UIStyle.AccentTextColor = HEX_TO_IMVEC4(0x000000, 0xff);
+  else if (theme == "NightGarden" || theme == "Synthwave")
+    UIStyle.AccentTextColor = UIStyle.BackgroundColor;
+  else if (theme == "HighContrast")
+  {
+    UIStyle.MutedTextColor = ModAlpha(UIStyle.BackgroundTextColor, 0.8f);
+    UIStyle.AccentColor = HEX_TO_IMVEC4(0xffff00, 0xff);
+    UIStyle.AccentTextColor = HEX_TO_IMVEC4(0x000000, 0xff);
+  }
   else if (theme == "MidnightAmber")
     UIStyle.AccentTextColor = HEX_TO_IMVEC4(0x1a1305, 0xff);
 

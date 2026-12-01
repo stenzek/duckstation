@@ -483,6 +483,12 @@
 		<file>themes/darkruby.qss</file>
 		<file>themes/greengiant.qss</file>
 		<file>themes/greymatter.qss</file>
+		<file>themes/memorycard.qss</file>
+		<file>themes/nightgarden.qss</file>
+		<file>themes/newsprint.qss</file>
+		<file>themes/highcontrast.qss</file>
+		<file>themes/glacier.qss</file>
+		<file>themes/synthwave.qss</file>
 		<file>themes/midnightamber.qss</file>
 		<file>themes/pinkypals.qss</file>
 		<file>themes/purplerain.qss</file>

@@ -1,0 +1,40 @@
+/*! SPDX-FileCopyrightText: 2019-2026 Connor McLaughlin <stenzek@gmail.com> */
+/*! SPDX-License-Identifier: CC-BY-NC-ND-4.0 */
+
+@use 'template' with (
+  $palette-window:             #17122b,
+  $palette-base:               #1e1838,
+  $palette-button:             #241d44,
+  $palette-text:               #f3ecff,
+  $palette-highlight:          #b0207f,
+  $palette-highlight-text:     #ffffff,
+  $palette-disabled-text:      #8d83ad,
+  $palette-placeholder-text:   #a79cc7,
+  $palette-link:               #5fe3f0,
+  $palette-alternate-base:     #241d44,
+
+  $bg-disabled:                #0d0a1a,
+  $bg-menu:                    #1e1838,
+  $bg-control:                 #2a2250,
+  $bg-surface:                 #2c2455,
+  $bg-hover:                   #3a2f6b,
+  $bg-active:                  #7a1f6b,
+  $bg-button-hover:            #453880,
+  $bg-pressed:                 #961f7c,
+
+  $border-color:               #55489a,
+  $border-subtle:              #3a2f6b,
+
+  $text-color:                 #f3ecff,
+  $text-active:                #f3ecff,
+  $text-disabled:              #8d83ad,
+
+  $accent-color:               #ff4fb8,
+  $slider-handle:              #ff4fb8,
+  $slider-handle-hover:        #ff7acb,
+  $slider-handle-pressed:      #e03a9f,
+
+  $progress-color:             #8f2479,
+  $focus-color:                #5fe3f0,
+  $tab-indicator:              #5fe3f0,
+);

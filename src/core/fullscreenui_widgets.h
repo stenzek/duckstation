@@ -105,6 +105,8 @@ struct ALIGN_TO_CACHE_LINE UIStyles
   ImVec4 BackgroundTextColor;
   ImVec4 BackgroundLineColor;
   ImVec4 BackgroundHighlight;
+  ImVec4 MenuFocusBorderColor;
+  ImVec4 BackgroundShaderTint;
   ImVec4 PopupBackgroundColor;
   ImVec4 PopupFrameBackgroundColor;
   ImVec4 PopupHighlight;

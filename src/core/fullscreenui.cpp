@@ -1340,7 +1340,7 @@ void FullscreenUI::DrawShaderBackgroundCallback(const ImDrawList* parent_list, c
   uniforms.u_time =
     static_cast<float>(Timer::ConvertValueToSeconds(Timer::GetCurrentValue() - s_locals.app_background_load_time));
   uniforms.u_light_theme = UIStyle.IsDarkTheme ? 0.0f : 1.0f;
-  GSVector4::store<true>(uniforms.u_accent_color, GSVector4::load<false>(&UIStyle.SecondaryStrongColor.x));
+  GSVector4::store<true>(uniforms.u_accent_color, GSVector4::load<false>(&UIStyle.BackgroundShaderTint.x));
   GSVector4::store<true>(
     uniforms.u_prerotation,
     GSVector4::load<false>(prerotation_matrices[static_cast<size_t>(swap_chain->GetPreRotation())]));
