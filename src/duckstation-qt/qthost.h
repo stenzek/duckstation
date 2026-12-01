@@ -91,7 +91,6 @@ public:
   void pumpMessages(u64 wait_until = 0);
 
   void updatePerformanceCounters(const GPUBackend* gpu_backend);
-  void resetPerformanceCounters();
 
   /// Queues an input event for an additional render window to the emu thread.
   void queueAuxiliaryRenderWindowInputEvent(Host::AuxiliaryRenderWindowUserData userdata,
@@ -103,6 +102,8 @@ public:
 Q_SIGNALS:
   void errorReported(const QString& title, const QString& message);
   void statusMessage(const QString& message);
+  void performanceCountersUpdated(RenderAPI render_api, bool hardware_renderer, bool use_video_thread,
+                                  quint32 render_width, quint32 render_height, float fps, float vps, float speed);
   void settingsResetToDefault(bool host, bool system, bool controller);
   void settingsReloaded();
   void systemStarting();
@@ -215,15 +216,6 @@ private:
   bool m_http_downloader_active = false;
   bool m_video_thread_run_idle = false;
   bool m_is_fullscreen_ui_started = false;
-
-  RenderAPI m_last_render_api = RenderAPI::None;
-  bool m_last_hardware_renderer = false;
-
-  float m_last_speed = std::numeric_limits<float>::infinity();
-  float m_last_game_fps = std::numeric_limits<float>::infinity();
-  float m_last_video_fps = std::numeric_limits<float>::infinity();
-  u32 m_last_render_width = std::numeric_limits<u32>::max();
-  u32 m_last_render_height = std::numeric_limits<u32>::max();
 };
 
 class InputDeviceListModel final : public QAbstractListModel

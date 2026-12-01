@@ -106,11 +106,6 @@ public:
   /// Returns true if there is any display widget, main or otherwise.
   bool hasDisplayWidget() const;
 
-  /// Accessors for the status bar widgets, updated by the emulation thread.
-  ALWAYS_INLINE QLabel* getStatusRendererWidget() const { return m_status_renderer_widget; }
-  ALWAYS_INLINE QLabel* getStatusResolutionWidget() const { return m_status_resolution_widget; }
-  ALWAYS_INLINE QLabel* getStatusFPSWidget() const { return m_status_fps_widget; }
-  ALWAYS_INLINE QLabel* getStatusVPSWidget() const { return m_status_vps_widget; }
   ALWAYS_INLINE GameListWidget* getGameListWidget() const { return m_game_list_widget; }
   ALWAYS_INLINE DebuggerWindow* getDebuggerWindow() const { return m_debugger_window; }
 
@@ -245,6 +240,8 @@ private:
                        const QString& exe_override);
   void onSystemStopping();
   void onSystemDestroyed();
+  void onPerformanceCountersUpdated(RenderAPI render_api, bool hardware_renderer, bool use_video_thread,
+                                    quint32 render_width, quint32 render_height, float fps, float vps, float speed);
   void onSystemPaused();
   void onSystemResumed();
   void onSystemGameChanged(const QString& path, const QString& game_serial, const QString& game_title, GameHash hash,
@@ -337,9 +334,11 @@ private:
   LogWidget* m_log_widget = nullptr;
 
   QProgressBar* m_status_progress_widget = nullptr;
+  QWidget* m_status_performance_widget = nullptr;
   QLabel* m_status_renderer_widget = nullptr;
   QLabel* m_status_fps_widget = nullptr;
   QLabel* m_status_vps_widget = nullptr;
+  QLabel* m_status_speed_widget = nullptr;
   QLabel* m_status_resolution_widget = nullptr;
 
   QMenu* m_settings_toolbar_menu = nullptr;

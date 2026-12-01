@@ -1426,7 +1426,6 @@ void Host::OnSystemStopping()
 
 void Host::OnSystemDestroyed()
 {
-  g_core_thread->resetPerformanceCounters();
   g_core_thread->startIdleUpdateTimer();
   emit g_core_thread->systemDestroyed();
 }
@@ -3068,8 +3067,6 @@ bool Host::CanChangeFullscreenMode(bool new_fullscreen_state)
 
 void CoreThread::updatePerformanceCounters(const GPUBackend* gpu_backend)
 {
-  const RenderAPI render_api = g_gpu_device->GetRenderAPI();
-  const bool hardware_renderer = GPUBackend::IsUsingHardwareBackend();
   u32 render_width = 0;
   u32 render_height = 0;
 
@@ -3081,59 +3078,10 @@ void CoreThread::updatePerformanceCounters(const GPUBackend* gpu_backend)
     render_height *= render_scale;
   }
 
-  if (render_api != m_last_render_api || hardware_renderer != m_last_hardware_renderer)
-  {
-    const QString renderer_str =
-      QString::fromUtf8(hardware_renderer ? GPUDevice::RenderAPIToString(render_api) :
-                                            Settings::GetRendererDisplayName(GPURenderer::Software));
-    QMetaObject::invokeMethod(g_main_window->getStatusRendererWidget(), &QLabel::setText, Qt::QueuedConnection,
-                              renderer_str);
-    m_last_render_api = render_api;
-    m_last_hardware_renderer = hardware_renderer;
-  }
-  if (render_width != m_last_render_width || render_height != m_last_render_height)
-  {
-    const QString text =
-      (render_width != 0 && render_height != 0) ? tr("%1x%2").arg(render_width).arg(render_height) : tr("No Image");
-    QMetaObject::invokeMethod(g_main_window->getStatusResolutionWidget(), &QLabel::setText, Qt::QueuedConnection, text);
-    m_last_render_width = render_width;
-    m_last_render_height = render_height;
-  }
-
-  const float gfps = PerformanceCounters::GetFPS();
-  if (gfps != m_last_game_fps)
-  {
-    QMetaObject::invokeMethod(g_main_window->getStatusFPSWidget(), &QLabel::setText, Qt::QueuedConnection,
-                              tr("Game: %1 FPS").arg(gfps, 0, 'f', 0));
-    m_last_game_fps = gfps;
-  }
-
-  const float speed = PerformanceCounters::GetEmulationSpeed();
-  const float vfps = PerformanceCounters::GetVPS();
-  if (speed != m_last_speed || vfps != m_last_video_fps)
-  {
-    QMetaObject::invokeMethod(g_main_window->getStatusVPSWidget(), &QLabel::setText, Qt::QueuedConnection,
-                              tr("Video: %1 FPS (%2%)").arg(vfps, 0, 'f', 0).arg(speed, 0, 'f', 0));
-    m_last_speed = speed;
-    m_last_video_fps = vfps;
-  }
-}
-
-void CoreThread::resetPerformanceCounters()
-{
-  m_last_speed = std::numeric_limits<float>::infinity();
-  m_last_game_fps = std::numeric_limits<float>::infinity();
-  m_last_video_fps = std::numeric_limits<float>::infinity();
-  m_last_render_width = std::numeric_limits<u32>::max();
-  m_last_render_height = std::numeric_limits<u32>::max();
-  m_last_render_api = RenderAPI::None;
-  m_last_hardware_renderer = false;
-
-  const QString blank;
-  QMetaObject::invokeMethod(g_main_window->getStatusRendererWidget(), &QLabel::setText, Qt::QueuedConnection, blank);
-  QMetaObject::invokeMethod(g_main_window->getStatusResolutionWidget(), &QLabel::setText, Qt::QueuedConnection, blank);
-  QMetaObject::invokeMethod(g_main_window->getStatusFPSWidget(), &QLabel::setText, Qt::QueuedConnection, blank);
-  QMetaObject::invokeMethod(g_main_window->getStatusVPSWidget(), &QLabel::setText, Qt::QueuedConnection, blank);
+  emit performanceCountersUpdated(g_gpu_device->GetRenderAPI(), GPUBackend::IsUsingHardwareBackend(),
+                                  g_gpu_settings.gpu_use_thread, render_width, render_height,
+                                  PerformanceCounters::GetFPS(), PerformanceCounters::GetVPS(),
+                                  PerformanceCounters::GetEmulationSpeed());
 }
 
 void Host::OnPerformanceCountersUpdated(const GPUBackend* gpu_backend)

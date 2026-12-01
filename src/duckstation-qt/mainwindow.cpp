@@ -677,6 +677,9 @@ void MainWindow::onSystemDestroyed()
   updateWindowTitle();
   updateDisplayWindowTitle();
 
+  // Keeps the status bar hidden until the first update from the next system.
+  m_status_fps_widget->clear();
+
   updateLogWidget();
 
   // If we're closing or in batch mode, quit the whole application now.
@@ -1989,23 +1992,45 @@ void MainWindow::setupAdditionalUi()
   m_status_progress_widget->setMaximum(100);
   m_status_progress_widget->hide();
 
-  m_status_renderer_widget = new QLabel(m_ui.statusBar);
-  m_status_renderer_widget->setFixedHeight(16);
-  m_status_renderer_widget->setFixedSize(80, 16);
-  m_status_renderer_widget->hide();
+  m_status_performance_widget = new QWidget(m_ui.statusBar);
+  m_status_performance_widget->hide();
+  m_ui.statusBar->addPermanentWidget(m_status_performance_widget);
 
-  m_status_resolution_widget = new QLabel(m_ui.statusBar);
-  m_status_resolution_widget->setFixedHeight(16);
-  m_status_resolution_widget->setFixedSize(80, 16);
-  m_status_resolution_widget->hide();
+  QHBoxLayout* const status_layout = new QHBoxLayout(m_status_performance_widget);
+  status_layout->setContentsMargins(0, 0, 6, 0);
 
-  m_status_fps_widget = new QLabel(m_ui.statusBar);
-  m_status_fps_widget->setFixedSize(100, 16);
-  m_status_fps_widget->hide();
+  const auto add_status_label = [this, status_layout](const QString& icon_path, const QString& min_width_text,
+                                                      const QString& tooltip = QString()) {
+    if (status_layout->count() > 0)
+      status_layout->addSpacing(8);
 
-  m_status_vps_widget = new QLabel(m_ui.statusBar);
-  m_status_vps_widget->setFixedSize(150, 16);
-  m_status_vps_widget->hide();
+    QLabel* const icon = new QLabel(m_status_performance_widget);
+    icon->setToolTip(tooltip);
+    status_layout->addWidget(icon);
+
+    QLabel* const label = new QLabel(m_status_performance_widget);
+    label->setToolTip(tooltip);
+    status_layout->addWidget(label);
+
+    // Pixmaps use the palette colours at creation time, and the font can change with the theme.
+    const auto update_appearance = [icon, label, icon_path, min_width_text]() {
+      icon->setPixmap(QIcon(icon_path).pixmap(16));
+      label->setMinimumWidth(label->fontMetrics().horizontalAdvance(min_width_text));
+    };
+    update_appearance();
+    connect(this, &MainWindow::themeChanged, label, update_appearance);
+    return label;
+  };
+
+  // Leave room for the usual range of values, including fast forwarding, so that the labels don't move around.
+  m_status_renderer_widget = add_status_label(u":/icons/monochrome/svg/chip-line.svg"_s, QString());
+  status_layout->addSpacing(12);
+  m_status_resolution_widget = add_status_label(u":/icons/monochrome/svg/fullscreen-line.svg"_s, u"00000x00000"_s);
+  m_status_fps_widget =
+    add_status_label(u":/icons/monochrome/svg/film-line.svg"_s, tr("%1 FPS").arg(9999), tr("Game frames per second"));
+  m_status_vps_widget =
+    add_status_label(u":/icons/monochrome/svg/tv-2-line.svg"_s, tr("%1 VPS").arg(9999), tr("Video frames per second"));
+  m_status_speed_widget = add_status_label(u":/icons/monochrome/svg/dashboard-3-line.svg"_s, tr("%1%").arg(9999));
 
   m_ui.actionAbout->setIcon(QtHost::GetAppIcon());
 
@@ -2410,26 +2435,27 @@ void MainWindow::updateShortcutActions()
   m_shortcuts.game_list_zoom_out->setEnabled(is_showing_game_list);
 }
 
+void MainWindow::onPerformanceCountersUpdated(RenderAPI render_api, bool hardware_renderer, bool use_video_thread,
+                                              quint32 render_width, quint32 render_height, float fps, float vps,
+                                              float speed)
+{
+  m_status_renderer_widget->setText(QStringLiteral("%1%2 %3")
+                                      .arg(QLatin1StringView(GPUDevice::RenderAPIToString(render_api)))
+                                      .arg(use_video_thread ? "-MT"_L1 : ""_L1)
+                                      .arg(hardware_renderer ? "HW"_L1 : "SW"_L1));
+  m_status_resolution_widget->setText(
+    (render_width != 0 && render_height != 0) ? tr("%1x%2").arg(render_width).arg(render_height) : tr("No Image"));
+  m_status_fps_widget->setText(tr("%1 FPS").arg(fps, 0, 'f', 0));
+  m_status_vps_widget->setText(tr("%1 VPS").arg(vps, 0, 'f', 0));
+  m_status_speed_widget->setText(tr("%1%").arg(speed, 0, 'f', 0));
+  updateStatusBarWidgetVisibility();
+}
+
 void MainWindow::updateStatusBarWidgetVisibility()
 {
-  auto Update = [this](QWidget* widget, bool visible, int stretch) {
-    if (widget->isVisible())
-    {
-      m_ui.statusBar->removeWidget(widget);
-      widget->hide();
-    }
-
-    if (visible)
-    {
-      m_ui.statusBar->addPermanentWidget(widget, stretch);
-      widget->show();
-    }
-  };
-
-  Update(m_status_renderer_widget, s_locals.system_valid && !s_locals.system_paused, 0);
-  Update(m_status_resolution_widget, s_locals.system_valid && !s_locals.system_paused, 0);
-  Update(m_status_fps_widget, s_locals.system_valid && !s_locals.system_paused, 0);
-  Update(m_status_vps_widget, s_locals.system_valid && !s_locals.system_paused, 0);
+  // Don't show icons without text before the first performance counter update.
+  m_status_performance_widget->setVisible(s_locals.system_valid && !s_locals.system_paused &&
+                                          !m_status_fps_widget->text().isEmpty());
 }
 
 void MainWindow::updateWindowTitle()
@@ -2770,6 +2796,7 @@ void MainWindow::connectSignals()
           Qt::BlockingQueuedConnection);
   connect(g_core_thread, &CoreThread::onDestroyAuxiliaryRenderWindow, this, &MainWindow::onDestroyAuxiliaryRenderWindow,
           Qt::BlockingQueuedConnection);
+  connect(g_core_thread, &CoreThread::performanceCountersUpdated, this, &MainWindow::onPerformanceCountersUpdated);
   connect(this, &MainWindow::themeChanged, g_core_thread, &CoreThread::updateFullscreenUITheme);
 
   // These need to be queued connections to stop crashing due to menus opening/closing and switching focus.
