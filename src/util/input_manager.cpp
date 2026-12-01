@@ -1775,7 +1775,7 @@ void InputManager::CopyConfiguration(SettingsInterface* dest_si, const SettingsI
     const TinyString type = src_si.GetTinyStringValue(
       section.c_str(), "Type", Controller::GetControllerInfo(Settings::GetDefaultControllerType(port)).name);
     if (copy_pad_config)
-      dest_si->SetStringValue(section.c_str(), "Type", type.c_str());
+      dest_si->CopyStringValue(src_si, section.c_str(), "Type");
 
     const Controller::ControllerInfo* info = Controller::GetControllerInfo(type);
     if (!info)

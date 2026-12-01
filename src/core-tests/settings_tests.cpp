@@ -6,6 +6,7 @@
 #include "core/system.h"
 
 #include "util/ini_settings_interface.h"
+#include "util/input_manager.h"
 
 #include <gtest/gtest.h>
 
@@ -164,6 +165,19 @@ TEST(Settings, DefaultControllerConfigOnlyWritesBindings)
   s.Load(si, si);
   EXPECT_EQ(s.controller_types[0], Settings::DEFAULT_CONTROLLER_1_TYPE);
   EXPECT_EQ(s.controller_types[1], Settings::DEFAULT_CONTROLLER_2_TYPE);
+}
+
+TEST(Settings, CopyConfigurationOnlyCopiesPresentControllerTypes)
+{
+  INISettingsInterface src, dst;
+  src.SetStringValue("Pad1", "LUp", "Keyboard/W");
+  src.SetStringValue("Pad2", "Type", "DigitalController");
+  dst.SetStringValue("Pad1", "Type", "DigitalController");
+
+  InputManager::CopyConfiguration(&dst, src, true, false, true, false);
+  EXPECT_FALSE(dst.ContainsValue("Pad1", "Type"));
+  EXPECT_EQ(dst.GetStringValue("Pad1", "LUp"), "Keyboard/W");
+  EXPECT_EQ(dst.GetStringValue("Pad2", "Type"), "DigitalController");
 }
 
 TEST(Settings, ParseDisplayAspectRatio)
