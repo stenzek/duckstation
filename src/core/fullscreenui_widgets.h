@@ -102,7 +102,8 @@ struct TextStyle
   }
 };
 
-struct ALIGN_TO_CACHE_LINE UIStyles
+/// Colours that every theme has to set.
+struct ThemeColors
 {
   ImVec4 BackgroundColor;
   ImVec4 BackgroundTextColor;
@@ -127,14 +128,17 @@ struct ALIGN_TO_CACHE_LINE UIStyles
   ImVec4 ToastBackgroundColor;
   ImVec4 ToastTextColor;
 
-  // Semantic colours, derived from the theme colours above.
+  // Semantic colours.
   ImVec4 SurfaceColor;
   ImVec4 SurfaceRaisedColor;
   ImVec4 BorderColor;
   ImVec4 MutedTextColor;
   ImVec4 AccentColor;
   ImVec4 AccentTextColor;
+};
 
+struct ALIGN_TO_CACHE_LINE UIStyles : ThemeColors
+{
   ImFont* Font;
 
   u32 ShadowColor;
@@ -147,7 +151,6 @@ struct ALIGN_TO_CACHE_LINE UIStyles
   float MediumFontSize;
   float MediumLargeFontSize;
   float MediumSmallFontSize;
-  float BlurBackgroundWeight;
   float MenuGradientLighten; // top of menu item backgrounds, 0 for solid
   float MenuGradientDarken;  // bottom of menu item backgrounds, 0 for solid
 
@@ -159,6 +162,7 @@ struct ALIGN_TO_CACHE_LINE UIStyles
   TextStyle SmallBoldText;  // medium-small bold
   TextStyle SmallMutedText; // medium-small, muted colour
 
+  static constexpr float BlurBackgroundWeight = 0.25f;
   static constexpr float NormalFontWeight = 0.0f;
   static constexpr float BoldFontWeight = 500.0f;
   static constexpr float ExtraBoldFontWeight = 800.0f;
@@ -334,6 +338,7 @@ std::span<const char* const> GetThemeNames();
 std::span<const char* const> GetThemeDisplayNames();
 std::vector<std::string_view> GetLocalizedThemeDisplayNames();
 void UpdateTheme();
+void UpdateTextStyles();
 
 void SetFont(ImFont* ui_font);
 bool UpdateLayoutScale();

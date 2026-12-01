@@ -62,6 +62,7 @@ add_library(core
   fullscreenui_game_list.cpp
   fullscreenui_private.h
   fullscreenui_settings.cpp
+  fullscreenui_themes.cpp
   fullscreenui_widgets.cpp
   fullscreenui_widgets.h
   game_database.cpp

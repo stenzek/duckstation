@@ -12,6 +12,7 @@ SRC_FILES = ["src/core/fullscreenui.cpp",
              "src/core/fullscreenui_game_list.cpp",
              "src/core/fullscreenui_private.h",
              "src/core/fullscreenui_settings.cpp",
+             "src/core/fullscreenui_themes.cpp",
              "src/core/fullscreenui_widgets.cpp",
              "src/core/fullscreenui_widgets.h"]
 DST_FILE = "src/core/fullscreenui_strings.h"

@@ -37,6 +37,7 @@
     <ClCompile Include="fullscreenui_achievements.cpp" />
     <ClCompile Include="fullscreenui_game_list.cpp" />
     <ClCompile Include="fullscreenui_settings.cpp" />
+    <ClCompile Include="fullscreenui_themes.cpp" />
     <ClCompile Include="fullscreenui_widgets.cpp" />
     <ClCompile Include="fullscreenui.cpp" />
     <ClCompile Include="game_database.cpp" />
