@@ -119,10 +119,7 @@ struct ThemeColors
   ImVec4 PrimaryLightColor;
   ImVec4 PrimaryDarkColor;
   ImVec4 PrimaryTextColor;
-  ImVec4 TextHighlightColor;
-  ImVec4 PrimaryLineColor;
   ImVec4 SecondaryColor;
-  ImVec4 SecondaryWeakColor; // Not currently used.
   ImVec4 SecondaryStrongColor;
   ImVec4 SecondaryTextColor;
   ImVec4 ToastBackgroundColor;
