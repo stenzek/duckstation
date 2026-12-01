@@ -2496,43 +2496,59 @@ void FullscreenUI::DoCopyGameSettings()
   if (!s_settings_locals.game_settings_interface)
     return;
 
-  ChoiceDialogOptions options = {
-    {FSUI_STR("Copy post-processing settings"), false},
-    {FSUI_STR("Copy media capture settings"), false},
-    {FSUI_STR("Copy"), false},
-  };
+  OpenCustomDialog(
+    FSUI_ICONSTR(ICON_FA_COPY, "Copy Global Settings"), LAYOUT_SMALL_POPUP_PADDING, LAYOUT_SMALL_POPUP_PADDING,
+    ImVec2(750.0f, 0.0f), ImVec2(), [copy_post_processing = false, copy_media_capture = false]() mutable {
+      ImGui::PushFont(nullptr, LayoutScale(52.0f), 0.0f);
+      ImGui::TextUnformatted(ICON_EMOJI_WARNING);
+      ImGui::PopFont();
+      ImGui::SameLine();
+      ImGui::SetCursorPosX(ImGui::GetCursorPosX() + LayoutScale(10.0f));
+      ImGui::TextWrapped("%s", FSUI_CSTR("The configuration for this game will be replaced by the current global "
+                                         "settings.\n\nAny current setting values will be overwritten."));
 
-  OpenChoiceDialog(FSUI_ICONVSTR(ICON_FA_COPY, "Copy Settings"), true, std::move(options),
-                   [copy_post_processing = false, copy_media_capture = false](s32 index, const std::string& title,
-                                                                              bool checked) mutable {
-                     if (index == 0)
-                       copy_post_processing = checked;
-                     else if (index == 1)
-                       copy_media_capture = checked;
-                     if (index != 2)
-                       return;
+      ImGui::Dummy(LayoutScale(0.0f, 10.0f));
 
-                     CloseCurrentDialog();
+      BeginMenuButtons();
+      ResetFocusHere();
+      ToggleButton(FSUI_ICONVSTR(ICON_FA_WAND_MAGIC_SPARKLES, "Copy Post-Processing Settings"),
+                   FSUI_VSTR("Includes the post-processing shaders and border overlay."), &copy_post_processing);
+      ToggleButton(FSUI_ICONVSTR(ICON_FA_VIDEO, "Copy Media Capture Settings"),
+                   FSUI_VSTR("Includes the video and audio capture options."), &copy_media_capture);
+      EndMenuButtons();
 
-                     const auto lock = Core::GetSettingsLock();
-                     if (!s_settings_locals.game_settings_interface)
-                       return;
+      ImGui::Dummy(LayoutScale(0.0f, 10.0f));
 
-                     Core::CopyGlobalSettings(*s_settings_locals.game_settings_interface,
-                                              *GetEditingSettingsInterface(false), copy_post_processing,
-                                              copy_media_capture);
-                     SetSettingsChanged(s_settings_locals.game_settings_interface.get());
-                     if (copy_post_processing)
-                     {
-                       PopulatePostProcessingChain(*s_settings_locals.game_settings_interface,
-                                                   PostProcessing::Config::DISPLAY_CHAIN_SECTION_NAME);
-                       SetPostProcessingSettingsChanged(s_settings_locals.game_settings_interface.get());
-                     }
+      BeginHorizontalMenuButtons(2, 200.0f);
+      const bool copy = HorizontalMenuButton(FSUI_ICONVSTR(ICON_FA_COPY, "Copy"));
+      const bool cancel = HorizontalMenuButton(FSUI_ICONVSTR(ICON_FA_XMARK, "Cancel"));
+      EndHorizontalMenuButtons();
 
-                     ShowToast(OSDMessageType::Info, {},
-                               fmt::format(FSUI_FSTR("Game settings initialized with global settings for '{}'."),
-                                           Path::GetFileTitle(s_settings_locals.game_settings_interface->GetPath())));
-                   });
+      SetStandardSelectionFooterText(false);
+
+      if (copy || cancel)
+        CloseCurrentDialog();
+      if (!copy)
+        return;
+
+      const auto lock = Core::GetSettingsLock();
+      if (!s_settings_locals.game_settings_interface)
+        return;
+
+      Core::CopyGlobalSettings(*s_settings_locals.game_settings_interface, *GetEditingSettingsInterface(false),
+                               copy_post_processing, copy_media_capture);
+      SetSettingsChanged(s_settings_locals.game_settings_interface.get());
+      if (copy_post_processing)
+      {
+        PopulatePostProcessingChain(*s_settings_locals.game_settings_interface,
+                                    PostProcessing::Config::DISPLAY_CHAIN_SECTION_NAME);
+        SetPostProcessingSettingsChanged(s_settings_locals.game_settings_interface.get());
+      }
+
+      ShowToast(OSDMessageType::Info, {},
+                fmt::format(FSUI_FSTR("Game settings initialized with global settings for '{}'."),
+                            Path::GetFileTitle(s_settings_locals.game_settings_interface->GetPath())));
+    });
 }
 
 void FullscreenUI::DoClearGameSettings()
