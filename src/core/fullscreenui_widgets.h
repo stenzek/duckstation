@@ -148,6 +148,8 @@ struct ALIGN_TO_CACHE_LINE UIStyles
   float MediumLargeFontSize;
   float MediumSmallFontSize;
   float BlurBackgroundWeight;
+  float MenuGradientLighten; // top of menu item backgrounds, 0 for solid
+  float MenuGradientDarken;  // bottom of menu item backgrounds, 0 for solid
 
   // Text presets, updated with the layout scale and the theme.
   TextStyle HeadingText;    // large bold, page titles

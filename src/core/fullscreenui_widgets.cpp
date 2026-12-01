@@ -120,7 +120,9 @@ static void EndMenuButtonDrawSplit();
 static void SetMenuButtonSplitLayer(int layer);
 static void DetailsPanelWrappedText(const TextStyle& style, std::string_view text, u32 max_lines);
 static void DrawMenuButtonFrameAt(const ImVec2& frame_min, const ImVec2& frame_max, u32 col, bool border);
-static void DrawMenuButtonFrameAtOnCurrentLayer(const ImVec2& frame_min, const ImVec2& frame_max, u32 col, bool border);
+static void DrawMenuButtonFrameAtOnCurrentLayer(const ImVec2& frame_min, const ImVec2& frame_max, u32 col, bool border,
+                                                bool gradient);
+static void DrawMenuButtonFill(const ImVec2& p_min, const ImVec2& p_max, u32 col);
 static void PostDrawMenuButtonFrame();
 static bool ShouldHighlightHoveredItem(bool held);
 
@@ -3397,34 +3399,49 @@ void FullscreenUI::DrawMenuButtonFrame(const ImVec2& p_min, const ImVec2& p_max,
 void FullscreenUI::DrawMenuButtonBackground(u32 color)
 {
   SetMenuButtonSplitLayer(MENU_BUTTON_SPLIT_LAYER_BACKGROUND);
-  ImGui::RenderFrame(ImGui::GetItemRectMin(), ImGui::GetItemRectMax(), color, false,
-                     LayoutScale(LAYOUT_MENU_ITEM_BORDER_ROUNDING));
+  DrawMenuButtonFill(ImGui::GetItemRectMin(), ImGui::GetItemRectMax(), color);
   SetMenuButtonSplitLayer(MENU_BUTTON_SPLIT_LAYER_FOREGROUND);
+}
+
+void FullscreenUI::DrawMenuButtonFill(const ImVec2& p_min, const ImVec2& p_max, u32 col)
+{
+  const ImVec4 col_vec = ImGui::ColorConvertU32ToFloat4(col);
+  const u32 top_col =
+    ImGui::ColorConvertFloat4ToU32(ImLerp(col_vec, ImVec4(1.0f, 1.0f, 1.0f, 1.0f), UIStyle.MenuGradientLighten));
+  const u32 bottom_col =
+    ImGui::ColorConvertFloat4ToU32(ImLerp(col_vec, ImVec4(0.0f, 0.0f, 0.0f, 1.0f), UIStyle.MenuGradientDarken));
+
+  ImDrawList* const dl = ImGui::GetWindowDrawList();
+  const int vtx_start = dl->VtxBuffer.Size;
+  dl->AddRectFilled(p_min, p_max, col, LayoutScale(LAYOUT_MENU_ITEM_BORDER_ROUNDING));
+  ImGui::ShadeVertsLinearColorGradientKeepAlpha(dl, vtx_start, dl->VtxBuffer.Size, p_min, ImVec2(p_min.x, p_max.y),
+                                                top_col, bottom_col);
 }
 
 void FullscreenUI::DrawMenuButtonFrameAt(const ImVec2& frame_min, const ImVec2& frame_max, u32 col, bool border)
 {
   SetMenuButtonSplitLayer(MENU_BUTTON_SPLIT_LAYER_HIGHLIGHT);
 
-  DrawMenuButtonFrameAtOnCurrentLayer(frame_min, frame_max, col, border);
+  DrawMenuButtonFrameAtOnCurrentLayer(frame_min, frame_max, col, border, true);
 
   SetMenuButtonSplitLayer(MENU_BUTTON_SPLIT_LAYER_FOREGROUND);
 }
 
 void FullscreenUI::DrawMenuButtonFrameAtOnCurrentLayer(const ImVec2& frame_min, const ImVec2& frame_max, u32 col,
-                                                       bool border)
+                                                       bool border, bool gradient)
 {
   const float rounding = LayoutScale(LAYOUT_MENU_ITEM_BORDER_ROUNDING);
+  if (gradient)
+    DrawMenuButtonFill(frame_min, frame_max, col);
+  else
+    ImGui::RenderFrame(frame_min, frame_max, col, false, rounding);
+
   if (border && UIStyle.MenuBorders)
   {
     const float t = std::min(std::abs(static_cast<float>(std::sin(ImGui::GetTime() * 0.75)) * 0.75f), 0.7f) + 0.3f;
     ImGui::PushStyleColor(ImGuiCol_Border, ImGui::GetColorU32(ImGuiCol_Border, t));
-    ImGui::RenderFrame(frame_min, frame_max, col, true, rounding);
+    ImGui::RenderFrameBorder(frame_min, frame_max, rounding);
     ImGui::PopStyleColor();
-  }
-  else
-  {
-    ImGui::RenderFrame(frame_min, frame_max, col, false, rounding);
   }
 }
 
@@ -4793,7 +4810,7 @@ bool FullscreenUI::FloatingButton(std::string_view text, float x, float y, float
     if (hovered)
     {
       const ImU32 col = ImGui::GetColorU32(held ? ImGuiCol_ButtonActive : ImGuiCol_ButtonHovered);
-      DrawMenuButtonFrameAtOnCurrentLayer(bb.Min, bb.Max, col, true);
+      DrawMenuButtonFrameAtOnCurrentLayer(bb.Min, bb.Max, col, true, true);
     }
   }
   else
@@ -6074,7 +6091,7 @@ bool FullscreenUI::InputTextWithIcon(const char* str_id, std::string_view icon, 
   ImDrawList* const dl = win->DrawList;
   const bool is_active = (GImGui->NavId == win->GetID(str_id));
   const u32 color = ImGui::GetColorU32(style.Colors[is_active ? ImGuiCol_ButtonHovered : ImGuiCol_Button]);
-  DrawMenuButtonFrameAtOnCurrentLayer(box_min, box_max, color, is_active);
+  DrawMenuButtonFrameAtOnCurrentLayer(box_min, box_max, color, is_active, false);
 
   dl->AddText(UIStyle.Font, font_size, font_weight, box_min + style.FramePadding, ImGui::GetColorU32(ImGuiCol_Text),
               IMSTR_START_END(icon));
@@ -9900,6 +9917,8 @@ void FullscreenUI::UpdateTheme()
   UIStyle.MutedTextColor = ModAlpha(UIStyle.BackgroundTextColor, 0.6f);
   UIStyle.AccentColor = UIStyle.SecondaryStrongColor;
   UIStyle.AccentTextColor = UIStyle.SecondaryTextColor;
+  UIStyle.MenuGradientLighten = 0.06f;
+  UIStyle.MenuGradientDarken = UIStyle.IsDarkTheme ? 0.18f : 0.07f;
   if (theme == "AMOLED")
     UIStyle.AccentColor = HEX_TO_IMVEC4(0x737373, 0xff);
   else if (theme == "GreyMatter")
@@ -9917,6 +9936,8 @@ void FullscreenUI::UpdateTheme()
     UIStyle.MutedTextColor = ModAlpha(UIStyle.BackgroundTextColor, 0.8f);
     UIStyle.AccentColor = HEX_TO_IMVEC4(0xffff00, 0xff);
     UIStyle.AccentTextColor = HEX_TO_IMVEC4(0x000000, 0xff);
+    UIStyle.MenuGradientLighten = 0.0f;
+    UIStyle.MenuGradientDarken = 0.0f;
   }
   else if (theme == "MidnightAmber")
     UIStyle.AccentTextColor = HEX_TO_IMVEC4(0x1a1305, 0xff);
