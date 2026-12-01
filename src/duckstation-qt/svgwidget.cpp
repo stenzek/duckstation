@@ -39,7 +39,7 @@ SVGWidget::~SVGWidget()
 
 void SVGWidget::setColor(const QColor& color)
 {
-  m_pixmap = QPixmap();
+  m_color = color;
   rasterize();
   update();
 }
@@ -50,7 +50,6 @@ void SVGWidget::setSource(const QString& resource_path)
   m_resource_path = resource_path;
   m_pixmap = {};
   m_highlight_pixmap = {};
-  m_last_raster_size = {};
 
   if (resource_path.isEmpty() || !g_dyn_plutosvg.Open())
   {
@@ -121,12 +120,6 @@ void SVGWidget::rasterize()
 
   // Physical pixel dimensions to render at.
   const QSize physical = QtUtils::ApplyDevicePixelRatioToSize(size(), dpr);
-
-  // Avoid redundant re-renders when size hasn't actually changed.
-  if (physical == m_last_raster_size && !m_pixmap.isNull())
-    return;
-
-  m_last_raster_size = physical;
 
   // Determine SVG intrinsic size and compute a uniform scale that fits inside physical,
   // preserving aspect ratio.
@@ -264,19 +257,20 @@ void SVGWidget::resizeEvent(QResizeEvent* event)
   rasterize();
 }
 
-void SVGWidget::changeEvent(QEvent* event)
+bool SVGWidget::event(QEvent* event)
 {
-  QWidget::changeEvent(event);
+  const bool result = QWidget::event(event);
 
   // Re-rasterize when the screen changes (e.g. window moved to a display with a different DPR).
   // Or when the theme/current colour changes.
   const QEvent::Type type = event->type();
   if (type == QEvent::DevicePixelRatioChange || type == QEvent::ScreenChangeInternal || type == QEvent::PaletteChange)
   {
-    m_last_raster_size = {}; // force re-render
     rasterize();
     update();
   }
+
+  return result;
 }
 
 QPixmap SVGWidget::renderSVGToPixmap(const QString& resource_path, const QSize& size, qreal device_pixel_ratio,

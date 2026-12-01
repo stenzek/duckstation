@@ -52,9 +52,9 @@ public:
                                    const QColor& color = QColor());
 
 protected:
+  bool event(QEvent* event) override;
   void paintEvent(QPaintEvent* event) override;
   void resizeEvent(QResizeEvent* event) override;
-  void changeEvent(QEvent* event) override;
 
 private:
   // Effective value of currentColor for rasterization, taking into account the widget's palette and m_color.
@@ -73,7 +73,6 @@ private:
   DynamicHeapArray<u8> m_svg_data; ///< Raw bytes; plutosvg borrows this pointer.
   plutosvg_document* m_document = nullptr;
   QPixmap m_pixmap;         ///< Last rasterized pixmap (physical pixels, DPR set).
-  QSize m_last_raster_size; ///< Physical size used for the last rasterize() call.
   QColor m_color;           ///< Color to use when rasterizing the SVG (overrides currentColor in the SVG).
   std::string m_highlight_element; ///< ID of the element to highlight, if any.
   QPixmap m_highlight_pixmap;      ///< Tinted highlight element, same size as m_pixmap.
