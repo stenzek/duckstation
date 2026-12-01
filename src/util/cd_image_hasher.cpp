@@ -60,16 +60,22 @@ bool CDImageHasher::ReadIndex(CDImage* image, u8 track, u8 index, MD5Digest* dig
 bool CDImageHasher::ReadTrack(CDImage* image, u8 track, MD5Digest* digest, ProgressCallback* progress_callback,
                               Error* error)
 {
-  static constexpr u8 INDICES_TO_READ = 2;
-
   progress_callback->PushState();
 
   const bool is_data_track = (track == 1);
   progress_callback->FormatStatusText(TRANSLATE_FS("CDImageHasher", "Computing hash for Track {}..."), track);
-  progress_callback->SetProgressRange(is_data_track ? 1 : 2);
 
-  u8 progress = 0;
-  for (u8 index = 0; index < INDICES_TO_READ; index++)
+  u32 last_index = 1;
+  for (const CDImage::Index& index : image->GetIndices())
+  {
+    if (index.track_number == track)
+      last_index = std::max(last_index, index.index_number);
+  }
+
+  progress_callback->SetProgressRange(is_data_track ? last_index : (last_index + 1));
+
+  u32 progress = 0;
+  for (u32 index = 0; index <= last_index; index++)
   {
     progress_callback->SetProgressValue(progress);
 
@@ -79,7 +85,7 @@ bool CDImageHasher::ReadTrack(CDImage* image, u8 track, MD5Digest* digest, Progr
 
     progress++;
     progress_callback->PushState();
-    if (!ReadIndex(image, track, index, digest, progress_callback, error))
+    if (!ReadIndex(image, track, static_cast<u8>(index), digest, progress_callback, error))
     {
       progress_callback->PopState();
       progress_callback->PopState();
