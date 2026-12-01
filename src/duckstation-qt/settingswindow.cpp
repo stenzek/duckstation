@@ -363,23 +363,37 @@ void SettingsWindow::onCopyGlobalSettingsClicked()
     return;
 
   QDialog dialog(this);
-  dialog.setWindowTitle(tr("DuckStation Settings"));
+  dialog.setWindowTitle(tr("Copy Global Settings"));
   dialog.setWindowModality(Qt::ApplicationModal);
 
   QVBoxLayout* const layout = new QVBoxLayout(&dialog);
-  QLabel* const label =
-    new QLabel(tr("The configuration for this game will be replaced by the current global settings.\n\nAny current "
-                  "setting values will be overwritten.\n\nDo you want to continue?"),
+  layout->setSpacing(10);
+  layout->setSizeConstraint(QLayout::SetFixedSize);
+
+  QHBoxLayout* const heading_layout = new QHBoxLayout();
+  heading_layout->setSpacing(10);
+  QLabel* const icon = new QLabel(&dialog);
+  icon->setPixmap(QIcon(u":/icons/monochrome/svg/file-copy-line.svg"_s).pixmap(32));
+  heading_layout->addWidget(icon, 0, Qt::AlignTop | Qt::AlignLeft);
+  QLabel* const heading =
+    new QLabel(tr("<strong>Copy Global Settings</strong><br>The configuration for this game will be replaced by the "
+                  "current global settings. Any current setting values will be overwritten."),
                &dialog);
-  label->setWordWrap(true);
-  layout->addWidget(label);
+  heading->setWordWrap(true);
+  heading->setMinimumWidth(390);
+  heading_layout->addWidget(heading, 1, Qt::AlignTop);
+  layout->addLayout(heading_layout);
 
   QCheckBox* const copy_post_processing = new QCheckBox(tr("Copy post-processing settings"), &dialog);
   layout->addWidget(copy_post_processing);
   QCheckBox* const copy_media_capture = new QCheckBox(tr("Copy media capture settings"), &dialog);
   layout->addWidget(copy_media_capture);
 
-  QDialogButtonBox* const buttons = new QDialogButtonBox(QDialogButtonBox::Yes | QDialogButtonBox::No, &dialog);
+  QDialogButtonBox* const buttons = new QDialogButtonBox(QDialogButtonBox::Cancel, &dialog);
+  buttons->button(QDialogButtonBox::Cancel)->setIcon(QIcon(u":/icons/monochrome/svg/close-line.svg"_s));
+  QPushButton* const copy_button = buttons->addButton(tr("Copy"), QDialogButtonBox::AcceptRole);
+  copy_button->setIcon(QIcon(u":/icons/monochrome/svg/file-copy-line.svg"_s));
+  copy_button->setDefault(true);
   connect(buttons, &QDialogButtonBox::accepted, &dialog, &QDialog::accept);
   connect(buttons, &QDialogButtonBox::rejected, &dialog, &QDialog::reject);
   layout->addWidget(buttons);
