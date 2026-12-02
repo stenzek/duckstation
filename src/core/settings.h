@@ -733,6 +733,10 @@ struct Settings : public GPUSettings
   static constexpr CPURAMSize DEFAULT_CPU_RAM_SIZE = CPURAMSize::Default;
   static constexpr GPUVRAMSize DEFAULT_GPU_VRAM_SIZE = GPUVRAMSize::Default;
 
+  // Above ~6340%, one second of CPU ticks overflows a TickCount, breaking every rate derived from it. Long delays are
+  // saturated by System::ScaleAndClampTicksToOverclock(), but that can't fix rates, so the overclock is capped below.
+  static constexpr u32 MAX_CPU_OVERCLOCK_PERCENT = 5000;
+
   static constexpr u8 DEFAULT_CDROM_READAHEAD_SECTORS = 8;
   static constexpr u32 DEFAULT_CDROM_MAX_SEEK_SPEEDUP_CYCLES = 30000;
   static constexpr u32 DEFAULT_CDROM_MAX_READ_SPEEDUP_CYCLES = 30000;

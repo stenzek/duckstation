@@ -263,7 +263,8 @@ u32 Settings::CPUOverclockFractionToPercent(u32 numerator, u32 denominator)
 
 void Settings::SetCPUOverclockPercent(u32 percent)
 {
-  CPUOverclockPercentToFraction(percent, &cpu_overclock_numerator, &cpu_overclock_denominator);
+  CPUOverclockPercentToFraction(std::min(percent, MAX_CPU_OVERCLOCK_PERCENT), &cpu_overclock_numerator,
+                                &cpu_overclock_denominator);
 }
 
 u32 Settings::GetCPUOverclockPercent() const
@@ -478,7 +479,27 @@ void Settings::Serialize(SettingsAccessor& intf)
   INT_SETTING(cpu_overclock_denominator, CPU_SECTION_NAME, "OverclockDenominator", 1, 1,
               std::numeric_limits<u32>::max());
   BOOL_SETTING(cpu_overclock_enable, CPU_SECTION_NAME, "OverclockEnable", false);
+
+  // Hand-edited ratios aren't reduced, e.g. 16777216/16777216, and the SPU's tick divider (numerator * 768) overflows
+  // a TickCount above ~2.8 million. Reduce them, and use the nearest percentage if the numerator is still too large,
+  // or the ratio is below 1%, where the GPU's dot clock period rounds down to zero.
+  const u32 overclock_gcd = std::gcd(cpu_overclock_numerator, cpu_overclock_denominator);
+  cpu_overclock_numerator /= overclock_gcd;
+  cpu_overclock_denominator /= overclock_gcd;
+  if (cpu_overclock_numerator > static_cast<u32>(std::numeric_limits<TickCount>::max() / 768) ||
+      (static_cast<u64>(cpu_overclock_numerator) * 100) < cpu_overclock_denominator)
+  {
+    SetCPUOverclockPercent(static_cast<u32>(std::clamp<u64>(
+      (static_cast<u64>(cpu_overclock_numerator) * 100) / cpu_overclock_denominator, 1, MAX_CPU_OVERCLOCK_PERCENT)));
+  }
+
+  if ((static_cast<u64>(cpu_overclock_numerator) * 100) >
+      (static_cast<u64>(cpu_overclock_denominator) * MAX_CPU_OVERCLOCK_PERCENT))
+  {
+    SetCPUOverclockPercent(MAX_CPU_OVERCLOCK_PERCENT);
+  }
   UpdateOverclockActive();
+
   BOOL_SETTING(cpu_recompiler_memory_exceptions, CPU_SECTION_NAME, "RecompilerMemoryExceptions", false,
                SettingFlags::NoCopy);
   BOOL_SETTING(cpu_recompiler_block_linking, CPU_SECTION_NAME, "RecompilerBlockLinking", true, SettingFlags::NoCopy);

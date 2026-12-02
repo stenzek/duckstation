@@ -10,6 +10,9 @@
 
 #include <gtest/gtest.h>
 
+#include <limits>
+#include <tuple>
+
 TEST(Settings, LoadUsesDefaultsAndClamps)
 {
   INISettingsInterface si;
@@ -23,6 +26,31 @@ TEST(Settings, LoadUsesDefaultsAndClamps)
   EXPECT_TRUE(s.gpu_automatic_resolution_scale);
   EXPECT_EQ(s.gpu_renderer, Settings::DEFAULT_GPU_RENDERER);
   EXPECT_EQ(s.gpu_multisamples, 1);
+}
+
+// Overclock ratios are reduced, so large numerators can't overflow the SPU's tick divider.
+TEST(Settings, LoadReducesOverclockRatio)
+{
+  for (const auto [numerator, denominator, expected_numerator, expected_denominator] :
+       {std::tuple<u32, u32, u32, u32>{16777216, 16777216, 1, 1},
+        {30000000, 10000000, 3, 1},
+        {16777217, 16777216, 1, 1},
+        {4000000000u, 3000000000u, 4, 3},
+        {1, 10000000, 1, 100}})
+  {
+    SCOPED_TRACE(numerator);
+    INISettingsInterface si;
+    si.SetBoolValue(Settings::CPU_SECTION_NAME, "OverclockEnable", true);
+    si.SetUIntValue(Settings::CPU_SECTION_NAME, "OverclockNumerator", numerator);
+    si.SetUIntValue(Settings::CPU_SECTION_NAME, "OverclockDenominator", denominator);
+
+    Settings s;
+    s.Load(si, si);
+    EXPECT_EQ(s.cpu_overclock_numerator, expected_numerator);
+    EXPECT_EQ(s.cpu_overclock_denominator, expected_denominator);
+    EXPECT_LE(static_cast<u64>(s.cpu_overclock_numerator) * 768,
+              static_cast<u64>(std::numeric_limits<TickCount>::max()));
+  }
 }
 
 TEST(Settings, LoadNegativeUnsignedUsesDefault)
