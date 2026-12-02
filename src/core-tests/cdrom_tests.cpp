@@ -378,6 +378,35 @@ protected:
 
 } // namespace
 
+// The held position is worked out from the time since it last moved, which can be longer than 2^32 ticks.
+TEST_F(CDROMControllerTest, HoldPositionAdvancesAfterLongPause)
+{
+  static constexpr GlobalTicks SECTOR_TICKS = System::MASTER_CLOCK / 75;
+  static constexpr u32 SECTORS_PER_TRACK = 9; // minutes 1-4
+
+  const auto get_position = [this]() {
+    const Response response = Command(0x11); // GetlocP
+    EXPECT_EQ(response.bytes.size(), 8u);
+    if (response.bytes.size() != 8)
+      return 0u;
+    const auto bcd = [](u8 value) { return static_cast<u32>((value >> 4) * 10 + (value & 0x0F)); };
+    return (bcd(response.bytes[5]) * 60 + bcd(response.bytes[6])) * 75 + bcd(response.bytes[7]);
+  };
+
+  ReadSectors({0x02, 0x00, 0x00}, 2);
+  ASSERT_EQ(Command(0x09).cause, INT_ACK); // Pause
+  const std::optional<Response> paused = WaitForInterrupt(Seconds(1.0));
+  ASSERT_TRUE(paused.has_value());
+  ASSERT_EQ(paused->cause, INT_COMPLETE);
+
+  // 2^32 ticks is 9510.7 sectors, so with the command delays this moves 9515 or 9516 sectors around the 9 sector loop.
+  // If the elapsed time wraps, it only moves 4 or 5.
+  const u32 start = get_position();
+  Run((GlobalTicks{1} << 32) + (SECTOR_TICKS * 9) / 2);
+  const u32 moved = (get_position() + SECTORS_PER_TRACK - start) % SECTORS_PER_TRACK;
+  EXPECT_TRUE(moved == 2 || moved == 3) << moved;
+}
+
 TEST_F(CDROMControllerTest, StopCompletes)
 {
   const Response ack = Command(0x08);

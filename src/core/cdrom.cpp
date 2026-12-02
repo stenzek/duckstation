@@ -3233,9 +3233,10 @@ void CDROM::UpdateSubQPosition(bool update_logical)
   }
 
   const u32 ticks_per_read = System::ScaleAndClampTicksToOverclock(GetTicksForRead());
-  const u32 diff = static_cast<u32>((ticks - s_state.subq_lba_update_tick) + s_state.subq_lba_update_carry);
-  const u32 sector_diff = diff / ticks_per_read;
-  const u32 carry = diff % ticks_per_read;
+  // 64-bit, because 2^32 ticks is only ~127 seconds at 100%, and the position can be held for longer than that.
+  const u64 diff = (ticks - s_state.subq_lba_update_tick) + s_state.subq_lba_update_carry;
+  const u64 sector_diff = diff / ticks_per_read;
+  const u32 carry = static_cast<u32>(diff % ticks_per_read);
   if (sector_diff > 0)
   {
     // hardware tests show that it holds much closer to the target sector in logical mode
@@ -3244,7 +3245,7 @@ void CDROM::UpdateSubQPosition(bool update_logical)
     const CDImage::LBA hold_position = s_state.current_lba + hold_offset;
     const CDImage::LBA tjump_position = (hold_position >= sectors_per_track) ? (hold_position - sectors_per_track) : 0;
     const CDImage::LBA old_offset = s_state.current_subq_lba - tjump_position;
-    const CDImage::LBA new_offset = (old_offset + sector_diff) % sectors_per_track;
+    const CDImage::LBA new_offset = (old_offset + static_cast<CDImage::LBA>(sector_diff)) % sectors_per_track;
     const CDImage::LBA new_subq_lba = tjump_position + new_offset;
 #if defined(_DEBUG) || defined(_DEVEL)
     DEV_LOG("{} sectors @ {} SPT, old pos {}, hold pos {}, tjump pos {}, new pos {}", sector_diff, sectors_per_track,
