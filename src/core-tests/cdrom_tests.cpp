@@ -755,6 +755,41 @@ TEST_F(CDROMControllerTest, SingleSpeedWhileStoppedAddsChange)
   EXPECT_GT(ToMilliseconds(changed->time) - ToMilliseconds(reference->time), 700.0);
 }
 
+// At 5000%, two speed changes during a read saturate the next sector's delay. With the time since the last sector,
+// that's beyond a TickCount, and disabling read speedup mustn't take it as a short sector and bring the next one
+// forward.
+TEST_F(CDROMControllerTest, DisableReadSpeedupKeepsSaturatedSpeedChange)
+{
+  static constexpr u32 PERCENT = Settings::MAX_CPU_OVERCLOCK_PERCENT;
+  g_settings.cpu_overclock_enable = true;
+  g_settings.SetCPUOverclockPercent(PERCENT);
+  g_settings.UpdateOverclockActive();
+  CDROM::CPUClockChanged();
+
+  ASSERT_EQ(Command(0x0E, {0x80}).cause, INT_ACK);
+  Run(Seconds(2.0) * PERCENT / 100);
+  ASSERT_EQ(Command(0x02, {0x00, 0x02, 0x00}).cause, INT_ACK);
+  ASSERT_EQ(Command(0x06).cause, INT_ACK);
+  const std::optional<Response> sector = WaitForInterrupt(Seconds(3.0) * PERCENT / 100);
+  ASSERT_TRUE(sector.has_value());
+  ASSERT_EQ(sector->cause, INT_DATA_READY);
+
+  ASSERT_EQ(Command(0x0E, {0x00}).cause, INT_ACK);
+  ASSERT_EQ(Command(0x0E, {0x80}).cause, INT_ACK);
+  Run(1000);
+
+  const TimingEvent* drive_event = *TimingEvents::GetHeadEventPtr();
+  while (drive_event && std::strcmp(drive_event->GetName(), "CDROM Drive Event") != 0)
+    drive_event = drive_event->next;
+  ASSERT_NE(drive_event, nullptr);
+  ASSERT_GT(static_cast<s64>(drive_event->GetTicksSinceLastExecution()) + drive_event->GetTicksUntilNextExecution(),
+            static_cast<s64>(std::numeric_limits<TickCount>::max()));
+
+  const TickCount until_next_sector = drive_event->GetTicksUntilNextExecution();
+  CDROM::DisableReadSpeedup();
+  EXPECT_EQ(drive_event->GetTicksUntilNextExecution(), until_next_sector);
+}
+
 // Hardware: a short seek written straight after an idle speed change finishes with the change, at ~550ms for single to
 // double, ~650-1160ms (typically 820-850ms) for double to single.
 TEST_F(CDROMControllerTest, SeekOverlapsSpeedChange)
