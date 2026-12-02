@@ -8,6 +8,7 @@
 #include "cpu_pgxp.h"
 #include "fullscreenui.h"
 #include "gpu.h"
+#include "gpu_backend.h"
 #include "gpu_hw_texture_cache.h"
 #include "gte.h"
 #include "host.h"
@@ -464,6 +465,19 @@ static constexpr const HotkeyInfo s_hotkey_list[] = {
                                g_settings.gpu_modulation_crop ?
                                  TRANSLATE_STR("OSDMessage", "Texture modulation cropping is now enabled.") :
                                  TRANSLATE_STR("OSDMessage", "Texture modulation cropping is now disabled."));
+     }
+   }},
+
+  {"CycleWireframeMode", TRANSLATE_NOOP("Hotkeys", "Graphics"), TRANSLATE_NOOP("Hotkeys", "Cycle Wireframe Mode"),
+   [](InputButtonEvent event) {
+     if (event == InputButtonEvent::Released && System::IsValid() && GPUBackend::IsUsingHardwareBackend())
+     {
+       g_settings.gpu_wireframe_mode = static_cast<GPUWireframeMode>(
+         (static_cast<u8>(g_settings.gpu_wireframe_mode) + 1) % static_cast<u8>(GPUWireframeMode::Count));
+       VideoThread::UpdateSettings(true, false, false);
+       Host::AddIconOSDMessage(OSDMessageType::Quick, "CycleWireframeMode", ICON_FA_DRAW_POLYGON,
+                               fmt::format(TRANSLATE_FS("OSDMessage", "Wireframe rendering set to {}."),
+                                           Settings::GetGPUWireframeModeDisplayName(g_settings.gpu_wireframe_mode)));
      }
    }},
 
