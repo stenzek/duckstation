@@ -51,109 +51,13 @@
        </widget>
       </item>
       <item row="0" column="1">
-       <layout class="QHBoxLayout" name="normalSpeedLayout" stretch="1,0,0">
-        <item>
-         <widget class="QSpinBox" name="normalSpeed">
-          <property name="suffix">
-           <string>%</string>
-          </property>
-          <property name="minimum">
-           <number>1</number>
-          </property>
-          <property name="maximum">
-           <number>2000</number>
-          </property>
-         </widget>
-        </item>
-        <item>
-         <widget class="QCheckBox" name="normalSpeedUnlimited">
-          <property name="text">
-           <string>Unlimited</string>
-          </property>
-         </widget>
-        </item>
-        <item>
-         <widget class="QPushButton" name="resetNormalSpeed">
-          <property name="toolTip">
-           <string>Reset Normal Speed</string>
-          </property>
-          <property name="icon">
-           <iconset resource="resources/duckstation-qt.qrc">
-            <normaloff>:/icons/monochrome/svg/delete-back-2-line.svg</normaloff>:/icons/monochrome/svg/delete-back-2-line.svg</iconset>
-          </property>
-         </widget>
-        </item>
-       </layout>
+       <widget class="PercentSelector" name="normalSpeed"/>
       </item>
       <item row="1" column="1">
-       <layout class="QHBoxLayout" name="fastForwardSpeedLayout" stretch="1,0,0">
-        <item>
-         <widget class="QSpinBox" name="fastForwardSpeed">
-          <property name="suffix">
-           <string>%</string>
-          </property>
-          <property name="minimum">
-           <number>1</number>
-          </property>
-          <property name="maximum">
-           <number>2000</number>
-          </property>
-         </widget>
-        </item>
-        <item>
-         <widget class="QCheckBox" name="fastForwardSpeedUnlimited">
-          <property name="text">
-           <string>Unlimited</string>
-          </property>
-         </widget>
-        </item>
-        <item>
-         <widget class="QPushButton" name="resetFastForwardSpeed">
-          <property name="toolTip">
-           <string>Reset Fast Forward Speed</string>
-          </property>
-          <property name="icon">
-           <iconset resource="resources/duckstation-qt.qrc">
-            <normaloff>:/icons/monochrome/svg/delete-back-2-line.svg</normaloff>:/icons/monochrome/svg/delete-back-2-line.svg</iconset>
-          </property>
-         </widget>
-        </item>
-       </layout>
+       <widget class="PercentSelector" name="fastForwardSpeed"/>
       </item>
       <item row="2" column="1">
-       <layout class="QHBoxLayout" name="turboSpeedLayout" stretch="1,0,0">
-        <item>
-         <widget class="QSpinBox" name="turboSpeed">
-          <property name="suffix">
-           <string>%</string>
-          </property>
-          <property name="minimum">
-           <number>1</number>
-          </property>
-          <property name="maximum">
-           <number>2000</number>
-          </property>
-         </widget>
-        </item>
-        <item>
-         <widget class="QCheckBox" name="turboSpeedUnlimited">
-          <property name="text">
-           <string>Unlimited</string>
-          </property>
-         </widget>
-        </item>
-        <item>
-         <widget class="QPushButton" name="resetTurboSpeed">
-          <property name="toolTip">
-           <string>Reset Turbo Speed</string>
-          </property>
-          <property name="icon">
-           <iconset resource="resources/duckstation-qt.qrc">
-            <normaloff>:/icons/monochrome/svg/delete-back-2-line.svg</normaloff>:/icons/monochrome/svg/delete-back-2-line.svg</iconset>
-          </property>
-         </widget>
-        </item>
-       </layout>
+       <widget class="PercentSelector" name="turboSpeed"/>
       </item>
      </layout>
     </widget>
@@ -399,6 +303,13 @@
    </item>
   </layout>
  </widget>
+ <customwidgets>
+  <customwidget>
+   <class>PercentSelector</class>
+   <extends>QWidget</extends>
+   <header>percentselector.h</header>
+  </customwidget>
+ </customwidgets>
  <resources>
   <include location="resources/duckstation-qt.qrc"/>
  </resources>

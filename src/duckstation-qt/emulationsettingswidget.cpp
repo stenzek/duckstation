@@ -17,107 +17,26 @@
 
 #include "moc_emulationsettingswidget.cpp"
 
-namespace {
-struct SpeedControl
+static void BindSpeedControl(SettingsInterface* sif, PercentSelector* selector, const char* setting_name,
+                             float default_value)
 {
-  SettingsWindow* dialog;
-  QSpinBox* spinbox;
-  QCheckBox* checkbox;
-  const char* setting_name;
-  float default_value;
-};
-} // namespace
+  static constexpr const u16 SPEED_PRESETS[] = {10,  25,  50,  75,  100, 125, 150, 175, 200, 250,
+                                                300, 350, 400, 450, 500, 600, 700, 800, 900, 1000};
 
-static void UpdateSpeedControlState(const SpeedControl& control)
-{
-  const std::optional<float> value =
-    control.dialog->getFloatValue(Settings::INTERFACE_SECTION_NAME, control.setting_name, std::nullopt);
-  const float effective_value = control.dialog->getEffectiveFloatValue(Settings::INTERFACE_SECTION_NAME,
-                                                                       control.setting_name, control.default_value);
-  const bool inherited = (control.dialog->isPerGameSettings() && !value.has_value());
-
-  QSignalBlocker spinbox_blocker(control.spinbox);
-  QSignalBlocker checkbox_blocker(control.checkbox);
-
-  control.checkbox->setTristate(inherited);
-  if (inherited)
+  // Zero is unlimited, which is below the range so the step buttons go from 100% instead.
+  selector->setRange(1, 2000);
+  selector->setStep(10);
+  selector->setStepOrigin(100);
+  selector->addPreset(0, QCoreApplication::translate("EmulationSettingsWidget", "Unlimited"));
+  for (const u16 percent : SPEED_PRESETS)
   {
-    const QString inherited_text =
-      (effective_value == 0.0f) ?
-        QCoreApplication::translate("EmulationSettingsWidget", "Use Global Setting [Unlimited]") :
-        QCoreApplication::translate("EmulationSettingsWidget", "Use Global Setting [%1%]")
-          .arg(static_cast<int>(std::round(effective_value * 100.0f)));
-
-    control.checkbox->setCheckState(Qt::PartiallyChecked);
-    control.spinbox->setMinimum(0);
-    control.spinbox->setValue(0);
-    control.spinbox->setSpecialValueText(inherited_text);
-    control.spinbox->setEnabled(effective_value != 0.0f);
+    selector->addPreset(percent, (percent == 100) ?
+                                   QCoreApplication::translate("EmulationSettingsWidget", "100% (Normal Speed)") :
+                                   QString());
   }
-  else
-  {
-    DebugAssert(value.has_value());
-    if (effective_value == 0.0f)
-    {
-      control.checkbox->setCheckState(Qt::Checked);
-      control.spinbox->setEnabled(false);
-      control.spinbox->setMinimum(0);
-      control.spinbox->setValue(0);
-      control.spinbox->setSuffix(QString());
-      control.spinbox->setSpecialValueText(QCoreApplication::translate("EmulationSettingsWidget", "N/A"));
-    }
-    else
-    {
-      control.checkbox->setCheckState(Qt::Unchecked);
-      control.spinbox->setEnabled(true);
-      control.spinbox->setValue(static_cast<int>(std::round(effective_value * 100.0f)));
-      control.spinbox->setMinimum(1);
-      control.spinbox->setSuffix((effective_value == 1.0f) ?
-                                   QCoreApplication::translate("EmulationSettingsWidget", "% (Normal Speed)") :
-                                   QCoreApplication::translate("EmulationSettingsWidget", "%"));
-      control.spinbox->setSpecialValueText(QString());
-    }
-  }
-}
 
-static void OnSpeedControlValueChanged(const SpeedControl& control)
-{
-  const float value = static_cast<float>(control.spinbox->value()) / 100.0f;
-  control.dialog->setFloatSettingValue(Settings::INTERFACE_SECTION_NAME, control.setting_name, value);
-  UpdateSpeedControlState(control);
-}
-
-static void OnSpeedControlUnlimitedStateChanged(const SpeedControl& control, Qt::CheckState state)
-{
-  if (state == Qt::PartiallyChecked)
-    control.dialog->removeSettingValue(Settings::INTERFACE_SECTION_NAME, control.setting_name);
-  else if (state == Qt::Checked)
-    control.dialog->setFloatSettingValue(Settings::INTERFACE_SECTION_NAME, control.setting_name, 0.0f);
-  else
-    control.dialog->setFloatSettingValue(Settings::INTERFACE_SECTION_NAME, control.setting_name, 1.0f);
-
-  UpdateSpeedControlState(control);
-}
-
-static void ResetSpeedControlState(const SpeedControl& control)
-{
-  if (control.dialog->isPerGameSettings())
-    control.dialog->removeSettingValue(Settings::INTERFACE_SECTION_NAME, control.setting_name);
-  else
-    control.dialog->setFloatSettingValue(Settings::INTERFACE_SECTION_NAME, control.setting_name, control.default_value);
-
-  UpdateSpeedControlState(control);
-}
-
-static void InitializeSpeedControl(SettingsWindow* dialog, QSpinBox* spinbox, QCheckBox* checkbox,
-                                   QPushButton* reset_button, const char* setting_name, float default_value)
-{
-  const SpeedControl control{dialog, spinbox, checkbox, setting_name, default_value};
-  QObject::connect(spinbox, &QSpinBox::valueChanged, spinbox, [control](int) { OnSpeedControlValueChanged(control); });
-  QObject::connect(checkbox, &QCheckBox::checkStateChanged, checkbox,
-                   [control](Qt::CheckState state) { OnSpeedControlUnlimitedStateChanged(control, state); });
-  QObject::connect(reset_button, &QPushButton::clicked, reset_button, [control]() { ResetSpeedControlState(control); });
-  UpdateSpeedControlState(control);
+  SettingWidgetBinder::BindWidgetToNormalizedSetting(sif, selector, Settings::INTERFACE_SECTION_NAME, setting_name,
+                                                     100.0f, default_value);
 }
 
 EmulationSettingsWidget::EmulationSettingsWidget(SettingsWindow* dialog, QWidget* parent)
@@ -153,11 +72,9 @@ EmulationSettingsWidget::EmulationSettingsWidget(SettingsWindow* dialog, QWidget
   SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.runaheadForAnalogInput, Settings::INTERFACE_SECTION_NAME,
                                                "RunaheadForAnalogInput", false);
 
-  InitializeSpeedControl(dialog, m_ui.normalSpeed, m_ui.normalSpeedUnlimited, m_ui.resetNormalSpeed, "EmulationSpeed",
-                         1.0f);
-  InitializeSpeedControl(dialog, m_ui.fastForwardSpeed, m_ui.fastForwardSpeedUnlimited, m_ui.resetFastForwardSpeed,
-                         "FastForwardSpeed", 0.0f);
-  InitializeSpeedControl(dialog, m_ui.turboSpeed, m_ui.turboSpeedUnlimited, m_ui.resetTurboSpeed, "TurboSpeed", 0.0f);
+  BindSpeedControl(sif, m_ui.normalSpeed, "EmulationSpeed", 1.0f);
+  BindSpeedControl(sif, m_ui.fastForwardSpeed, "FastForwardSpeed", 0.0f);
+  BindSpeedControl(sif, m_ui.turboSpeed, "TurboSpeed", 0.0f);
   connect(m_ui.vsync, &QCheckBox::checkStateChanged, this, &EmulationSettingsWidget::updateSkipDuplicateFramesEnabled);
   connect(m_ui.syncToHostRefreshRate, &QCheckBox::checkStateChanged, this,
           &EmulationSettingsWidget::updateSkipDuplicateFramesEnabled);

@@ -150,6 +150,8 @@ set(SRCS
   osdsettingswidget.cpp
   osdsettingswidget.h
   osdsettingswidget.ui
+  percentselector.cpp
+  percentselector.h
   postprocessingsettingswidget.cpp
   postprocessingsettingswidget.h
   postprocessingchainconfigwidget.ui

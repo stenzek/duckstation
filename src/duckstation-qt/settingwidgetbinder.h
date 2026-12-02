@@ -3,6 +3,7 @@
 
 #pragma once
 
+#include "percentselector.h"
 #include "qthost.h"
 #include "qtutils.h"
 
@@ -693,6 +694,27 @@ struct SettingAccessor<QDoubleSpinBox>
     QObject::disconnect(widget, &QDoubleSpinBox::valueChanged, nullptr, nullptr);
     if (isNullable(widget))
       QObject::disconnect(widget, &QDoubleSpinBox::customContextMenuRequested, nullptr, nullptr);
+  }
+};
+
+template<>
+struct SettingAccessor<PercentSelector>
+{
+  static int getIntValue(const PercentSelector* widget) { return widget->effectiveValue(); }
+  static void setIntValue(PercentSelector* widget, int value) { widget->setValue(value); }
+  static void makeNullableInt(PercentSelector* widget, int globalValue) { widget->setGlobalValue(globalValue); }
+  static std::optional<int> getNullableIntValue(const PercentSelector* widget) { return widget->value(); }
+  static void setNullableIntValue(PercentSelector* widget, std::optional<int> value) { widget->setValue(value); }
+
+  template<typename F>
+  static void connectValueChanged(PercentSelector* widget, F func)
+  {
+    widget->connect(widget, &PercentSelector::valueChanged, func);
+  }
+
+  static void disconnect(PercentSelector* widget)
+  {
+    QObject::disconnect(widget, &PercentSelector::valueChanged, nullptr, nullptr);
   }
 };
 

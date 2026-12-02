@@ -12,26 +12,14 @@
 
 #include "util/cd_image.h"
 
-#include <QtWidgets/QLineEdit>
 #include <QtWidgets/QPushButton>
 
 #include "moc_consolesettingswidget.cpp"
 
 static constexpr const u16 CPU_CLOCK_SPEED_PRESETS[] = {50, 100, 200, 300, 400, 500};
-static constexpr u32 MIN_CPU_CLOCK_SPEED_PERCENT = 10;
-static constexpr u32 MAX_CPU_CLOCK_SPEED_PERCENT = 1000;
-static constexpr u32 CPU_CLOCK_SPEED_STEP = 10;
-
-static std::optional<u32> ParseCPUClockSpeedPercent(QString text)
-{
-  text = text.trimmed();
-  if (text.endsWith(QLatin1Char('%')))
-    text.chop(1);
-
-  bool ok;
-  const u32 percent = text.trimmed().toUInt(&ok);
-  return ok ? std::optional<u32>(percent) : std::nullopt;
-}
+static constexpr int MIN_CPU_CLOCK_SPEED_PERCENT = 10;
+static constexpr int MAX_CPU_CLOCK_SPEED_PERCENT = 1000;
+static constexpr int CPU_CLOCK_SPEED_STEP = 10;
 
 ConsoleSettingsWidget::ConsoleSettingsWidget(SettingsWindow* dialog, QWidget* parent)
   : QWidget(parent), m_dialog(dialog)
@@ -214,24 +202,29 @@ ConsoleSettingsWidget::ConsoleSettingsWidget(SettingsWindow* dialog, QWidget* pa
        "if the last disc in the game is already selected. <strong>Does not work for all games.</strong>"));
 
   m_ui.cpuClockSpeedIcon->setPixmap(QIcon(QStringLiteral(":/icons/monochrome/svg/dashboard-3-line.svg")).pixmap(16));
+  m_ui.cpuClockSpeed->setRange(MIN_CPU_CLOCK_SPEED_PERCENT, MAX_CPU_CLOCK_SPEED_PERCENT);
+  m_ui.cpuClockSpeed->setStep(CPU_CLOCK_SPEED_STEP);
+  for (const u16 percent : CPU_CLOCK_SPEED_PRESETS)
+    m_ui.cpuClockSpeed->addPreset(percent);
   if (dialog->isPerGameSettings())
   {
-    const u32 global_percent = Settings::CPUOverclockFractionToPercent(
+    m_ui.cpuClockSpeed->setGlobalValue(static_cast<int>(Settings::CPUOverclockFractionToPercent(
       static_cast<u32>(Core::GetBaseIntSettingValue(Settings::CPU_SECTION_NAME, "OverclockNumerator", 1)),
-      static_cast<u32>(Core::GetBaseIntSettingValue(Settings::CPU_SECTION_NAME, "OverclockDenominator", 1)));
-    m_ui.cpuClockSpeed->addItem(QCoreApplication::translate("SettingWidgetBinder", "Use Global Setting [%1]")
-                                  .arg(QStringLiteral("%1%").arg(global_percent)));
+      static_cast<u32>(Core::GetBaseIntSettingValue(Settings::CPU_SECTION_NAME, "OverclockDenominator", 1)))));
   }
-  for (const u16 percent : CPU_CLOCK_SPEED_PRESETS)
-    m_ui.cpuClockSpeed->addItem(QStringLiteral("%1%").arg(percent));
+  if (!dialog->isPerGameSettings() ||
+      m_dialog->containsSettingValue(Settings::CPU_SECTION_NAME, "OverclockNumerator") ||
+      m_dialog->containsSettingValue(Settings::CPU_SECTION_NAME, "OverclockDenominator"))
+  {
+    m_ui.cpuClockSpeed->setValue(static_cast<int>(Settings::CPUOverclockFractionToPercent(
+      static_cast<u32>(m_dialog->getEffectiveIntValue(Settings::CPU_SECTION_NAME, "OverclockNumerator", 1)),
+      static_cast<u32>(m_dialog->getEffectiveIntValue(Settings::CPU_SECTION_NAME, "OverclockDenominator", 1)))));
+  }
 
   connect(m_ui.enableCPUClockSpeedControl, &QCheckBox::checkStateChanged, this,
           &ConsoleSettingsWidget::onEnableCPUClockSpeedControlChecked);
-  connect(m_ui.cpuClockSpeed, &QComboBox::textActivated, this, &ConsoleSettingsWidget::onCPUClockSpeedEdited);
-  connect(m_ui.cpuClockSpeed->lineEdit(), &QLineEdit::editingFinished, this,
-          &ConsoleSettingsWidget::onCPUClockSpeedEdited);
-  connect(m_ui.cpuClockSpeedDecrease, &QPushButton::clicked, this, [this]() { onCPUClockSpeedStepClicked(-1); });
-  connect(m_ui.cpuClockSpeedIncrease, &QPushButton::clicked, this, [this]() { onCPUClockSpeedStepClicked(1); });
+  connect(m_ui.cpuClockSpeed, &PercentSelector::valueChanged, this,
+          &ConsoleSettingsWidget::onCPUClockSpeedValueChanged);
 
   SettingWidgetBinder::SetAvailability(m_ui.fastBoot, !m_dialog->hasGameTrait(GameDatabase::Trait::ForceFullBoot));
   SettingWidgetBinder::SetAvailability(m_ui.fastForwardBoot,
@@ -251,7 +244,7 @@ ConsoleSettingsWidget::ConsoleSettingsWidget(SettingsWindow* dialog, QWidget* pa
   SettingWidgetBinder::SetForceEnabled(m_ui.recompilerICache,
                                        m_dialog->hasGameTrait(GameDatabase::Trait::ForceRecompilerICache));
 
-  calculateCPUClockValue();
+  updateCPUClockSpeedControls();
 }
 
 ConsoleSettingsWidget::~ConsoleSettingsWidget() = default;
@@ -312,93 +305,31 @@ void ConsoleSettingsWidget::onEnableCPUClockSpeedControlChecked(int state)
   updateCPUClockSpeedControls();
 }
 
-void ConsoleSettingsWidget::onCPUClockSpeedEdited()
+void ConsoleSettingsWidget::onCPUClockSpeedValueChanged(std::optional<int> value)
 {
-  // Per-game "Use Global Setting" entry, remove the override.
-  if (m_dialog->isPerGameSettings() && m_ui.cpuClockSpeed->currentText() == m_ui.cpuClockSpeed->itemText(0))
-  {
-    if (m_dialog->containsSettingValue(Settings::CPU_SECTION_NAME, "OverclockNumerator") ||
-        m_dialog->containsSettingValue(Settings::CPU_SECTION_NAME, "OverclockDenominator"))
-    {
-      m_dialog->removeSettingValue(Settings::CPU_SECTION_NAME, "OverclockNumerator");
-      m_dialog->removeSettingValue(Settings::CPU_SECTION_NAME, "OverclockDenominator");
-    }
-
-    calculateCPUClockValue();
-    return;
-  }
-
-  const std::optional<u32> percent = ParseCPUClockSpeedPercent(m_ui.cpuClockSpeed->currentText());
-  if (!percent.has_value())
-  {
-    // Not a number, revert to the current value.
-    calculateCPUClockValue();
-    return;
-  }
-
-  setCPUClockSpeedPercent(percent.value());
-}
-
-void ConsoleSettingsWidget::onCPUClockSpeedStepClicked(int direction)
-{
-  const u32 percent = getCPUClockSpeedPercent();
-
-  // Snap values that are not a multiple of the step to the next multiple in that direction.
-  if (direction > 0)
-    setCPUClockSpeedPercent(((percent / CPU_CLOCK_SPEED_STEP) + 1) * CPU_CLOCK_SPEED_STEP);
-  else
-    setCPUClockSpeedPercent(((percent + CPU_CLOCK_SPEED_STEP - 1) / CPU_CLOCK_SPEED_STEP - 1) * CPU_CLOCK_SPEED_STEP);
-}
-
-void ConsoleSettingsWidget::setCPUClockSpeedPercent(u32 percent)
-{
-  percent = std::clamp(percent, MIN_CPU_CLOCK_SPEED_PERCENT, MAX_CPU_CLOCK_SPEED_PERCENT);
-  if (percent != getCPUClockSpeedPercent())
+  if (value.has_value())
   {
     u32 numerator, denominator;
-    Settings::CPUOverclockPercentToFraction(percent, &numerator, &denominator);
+    Settings::CPUOverclockPercentToFraction(static_cast<u32>(value.value()), &numerator, &denominator);
     m_dialog->setIntSettingValue(Settings::CPU_SECTION_NAME, "OverclockNumerator", static_cast<int>(numerator));
     m_dialog->setIntSettingValue(Settings::CPU_SECTION_NAME, "OverclockDenominator", static_cast<int>(denominator));
   }
+  else
+  {
+    m_dialog->removeSettingValue(Settings::CPU_SECTION_NAME, "OverclockNumerator");
+    m_dialog->removeSettingValue(Settings::CPU_SECTION_NAME, "OverclockDenominator");
+  }
 
-  calculateCPUClockValue();
-}
-
-u32 ConsoleSettingsWidget::getCPUClockSpeedPercent() const
-{
-  return Settings::CPUOverclockFractionToPercent(
-    static_cast<u32>(m_dialog->getEffectiveIntValue(Settings::CPU_SECTION_NAME, "OverclockNumerator", 1)),
-    static_cast<u32>(m_dialog->getEffectiveIntValue(Settings::CPU_SECTION_NAME, "OverclockDenominator", 1)));
+  updateCPUClockSpeedControls();
 }
 
 void ConsoleSettingsWidget::updateCPUClockSpeedControls()
 {
   const bool enabled = m_dialog->getEffectiveBoolValue(Settings::CPU_SECTION_NAME, "OverclockEnable", false);
-  const u32 percent = getCPUClockSpeedPercent();
   m_ui.cpuClockSpeed->setEnabled(enabled);
-  m_ui.cpuClockSpeedDecrease->setEnabled(enabled && percent > MIN_CPU_CLOCK_SPEED_PERCENT);
-  m_ui.cpuClockSpeedIncrease->setEnabled(enabled && percent < MAX_CPU_CLOCK_SPEED_PERCENT);
   m_ui.cpuClockSpeedFrame->setEnabled(enabled);
 
-  const double frequency =
-    (static_cast<double>(System::MASTER_CLOCK) * static_cast<double>(enabled ? percent : 100)) / 100.0;
+  const int percent = enabled ? m_ui.cpuClockSpeed->effectiveValue() : 100;
+  const double frequency = (static_cast<double>(System::MASTER_CLOCK) * static_cast<double>(percent)) / 100.0;
   m_ui.cpuClockSpeedLabel->setText(tr("%1 MHz").arg(frequency / 1000000.0, 0, 'f', 2));
-}
-
-void ConsoleSettingsWidget::calculateCPUClockValue()
-{
-  QSignalBlocker sb(m_ui.cpuClockSpeed);
-  if (m_dialog->isPerGameSettings() &&
-      !m_dialog->containsSettingValue(Settings::CPU_SECTION_NAME, "OverclockNumerator") &&
-      !m_dialog->containsSettingValue(Settings::CPU_SECTION_NAME, "OverclockDenominator"))
-  {
-    m_ui.cpuClockSpeed->setCurrentIndex(0);
-    m_ui.cpuClockSpeed->setCurrentText(m_ui.cpuClockSpeed->itemText(0));
-  }
-  else
-  {
-    m_ui.cpuClockSpeed->setCurrentText(QStringLiteral("%1%").arg(getCPUClockSpeedPercent()));
-  }
-
-  updateCPUClockSpeedControls();
 }
