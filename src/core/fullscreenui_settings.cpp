@@ -214,10 +214,8 @@ static void DrawIntListSetting(SettingsInterface* bsi, std::string_view title, s
                                int option_offset = 0, bool enabled = true,
                                std::string_view tr_context = FSUI_TR_CONTEXT);
 static void DrawIntListSetting(SettingsInterface* bsi, std::string_view title, std::string_view summary,
-                               const char* section, const char* key, int default_value,
-                               std::span<const char* const> options, bool translate_options,
-                               std::span<const int> values, bool enabled = true,
-                               std::string_view tr_context = FSUI_TR_CONTEXT);
+                               const char* section, const char* key, int default_value, std::span<const u8> values,
+                               const char* (*to_display_name_function)(u8 value), bool enabled = true);
 static void DrawIntRangeSetting(SettingsInterface* bsi, std::string_view title, std::string_view summary,
                                 const char* section, const char* key, int default_value, int min_value, int max_value,
                                 const char* format = "%d", bool enabled = true);
@@ -1365,11 +1363,10 @@ void FullscreenUI::DrawIntListSetting(SettingsInterface* bsi, std::string_view t
 
 void FullscreenUI::DrawIntListSetting(SettingsInterface* bsi, std::string_view title, std::string_view summary,
                                       const char* section, const char* key, int default_value,
-                                      std::span<const char* const> options, bool translate_options,
-                                      std::span<const int> values, bool enabled /* = true */,
-                                      std::string_view tr_context /* = TR_CONTEXT */)
+                                      std::span<const u8> values, const char* (*to_display_name_function)(u8 value),
+                                      bool enabled /* = true */)
 {
-  static constexpr auto value_to_index = [](s32 value, const std::span<const int> values) {
+  static constexpr auto value_to_index = [](s32 value, const std::span<const u8> values) {
     for (size_t i = 0; i < values.size(); i++)
     {
       if (values[i] == value)
@@ -1379,8 +1376,6 @@ void FullscreenUI::DrawIntListSetting(SettingsInterface* bsi, std::string_view t
     return -1;
   };
 
-  DebugAssert(options.size() == values.size());
-
   const bool game_settings = IsEditingGameSettings(bsi);
 
   const std::optional<int> value =
@@ -1388,23 +1383,17 @@ void FullscreenUI::DrawIntListSetting(SettingsInterface* bsi, std::string_view t
   const int index = value.has_value() ? value_to_index(value.value(), values) : -1;
   const std::string_view value_text =
     (value.has_value()) ?
-      ((index < 0 || static_cast<size_t>(index) >= options.size()) ?
-         FSUI_VSTR("Unknown") :
-         (translate_options ? Host::TranslateToStringView(tr_context, options[index]) : options[index])) :
+      ((index < 0) ? FSUI_VSTR("Unknown") : std::string_view(to_display_name_function(values[index]))) :
       FSUI_VSTR("Use Global Setting");
 
   if (MenuActionButton(title, summary, value_text, false, enabled))
   {
     ChoiceDialogOptions cd_options;
-    cd_options.reserve(options.size() + 1);
+    cd_options.reserve(values.size() + 1);
     if (game_settings)
       cd_options.emplace_back(FSUI_STR("Use Global Setting"), !value.has_value());
-    for (size_t i = 0; i < options.size(); i++)
-    {
-      cd_options.emplace_back(translate_options ? Host::TranslateToString(tr_context, options[i]) :
-                                                  std::string(options[i]),
-                              (i == static_cast<size_t>(index)));
-    }
+    for (size_t i = 0; i < values.size(); i++)
+      cd_options.emplace_back(to_display_name_function(values[i]), (i == static_cast<size_t>(index)));
     OpenChoiceDialog(title, false, std::move(cd_options),
                      [game_settings, section = TinyString(section), key = TinyString(key),
                       values](s32 index, const std::string& title, bool checked) {
@@ -4000,24 +3989,6 @@ void FullscreenUI::InstallBIOS(std::string source_path, bool replace)
 
 void FullscreenUI::DrawConsoleSettingsPage()
 {
-  static constexpr const std::array cdrom_read_speeds = {
-    FSUI_NSTR("None (Double Speed)"), FSUI_NSTR("2x (Quad Speed)"), FSUI_NSTR("3x (6x Speed)"),
-    FSUI_NSTR("4x (8x Speed)"),       FSUI_NSTR("5x (10x Speed)"),  FSUI_NSTR("6x (12x Speed)"),
-    FSUI_NSTR("Maximum (Safer)"),
-  };
-
-  static constexpr const std::array cdrom_seek_speeds = {
-    FSUI_NSTR("None (Normal Speed)"),
-    FSUI_NSTR("2x"),
-    FSUI_NSTR("3x"),
-    FSUI_NSTR("4x"),
-    FSUI_NSTR("5x"),
-    FSUI_NSTR("6x"),
-    FSUI_NSTR("Maximum (Safer)"),
-  };
-
-  static constexpr std::array cdrom_read_seek_speed_values = {1, 2, 3, 4, 5, 6, 0};
-
   SettingsInterface* const bsi = GetEditingSettingsInterface();
   const bool game_settings = IsEditingGameSettings(bsi);
 
@@ -4100,12 +4071,14 @@ void FullscreenUI::DrawConsoleSettingsPage()
     bsi, FSUI_ICONVSTR(ICON_FA_COMPACT_DISC, "Read Speedup"),
     FSUI_VSTR(
       "Speeds up CD-ROM reads by the specified factor. May improve loading speeds in some games, and break others."),
-    Settings::CDROM_SECTION_NAME, "ReadSpeedup", 1, cdrom_read_speeds, true, cdrom_read_seek_speed_values);
+    Settings::CDROM_SECTION_NAME, "ReadSpeedup", 1, Settings::GetCDROMSpeedupValues(),
+    &Settings::GetCDROMReadSpeedupDisplayName);
   DrawIntListSetting(
     bsi, FSUI_ICONVSTR(ICON_FA_MAGNIFYING_GLASS, "Seek Speedup"),
     FSUI_VSTR(
       "Speeds up CD-ROM seeks by the specified factor. May improve loading speeds in some games, and break others."),
-    Settings::CDROM_SECTION_NAME, "SeekSpeedup", 1, cdrom_seek_speeds, true, cdrom_read_seek_speed_values);
+    Settings::CDROM_SECTION_NAME, "SeekSpeedup", 1, Settings::GetCDROMSpeedupValues(),
+    &Settings::GetCDROMSeekSpeedupDisplayName);
 
   DrawToggleSetting(
     bsi, FSUI_ICONVSTR(ICON_FA_DOWNLOAD, "Preload Images to RAM"),

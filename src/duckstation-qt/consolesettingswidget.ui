@@ -28,7 +28,7 @@
      <property name="title">
       <string>Console</string>
      </property>
-     <layout class="QGridLayout" name="gridLayout_3" columnstretch="0,1,1" columnminimumwidth="120,0,0">
+     <layout class="QGridLayout" name="gridLayout_3" columnstretch="0,1,1" columnminimumwidth="160,0,0">
       <item row="0" column="0">
        <widget class="QLabel" name="label">
         <property name="text">
@@ -109,7 +109,7 @@
      <property name="title">
       <string>CPU Emulation</string>
      </property>
-     <layout class="QGridLayout" name="cpuGroupLayout" columnstretch="0,1" columnminimumwidth="120,0">
+     <layout class="QGridLayout" name="cpuGroupLayout" columnstretch="0,1" columnminimumwidth="160,0">
       <item row="0" column="0">
        <widget class="QLabel" name="cpuExecutionModeLabel">
         <property name="text">
@@ -120,69 +120,74 @@
       <item row="0" column="1">
        <widget class="QComboBox" name="cpuExecutionMode"/>
       </item>
-      <item row="1" column="0" colspan="2">
-       <layout class="QHBoxLayout" name="overclockLayout">
+      <item row="1" column="0">
+       <widget class="QCheckBox" name="enableCPUClockSpeedControl">
+        <property name="text">
+         <string>Enable Overclock</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="1">
+       <layout class="QHBoxLayout" name="overclockLayout" stretch="0,1,0,0">
         <item>
-         <widget class="QCheckBox" name="enableCPUClockSpeedControl">
-          <property name="text">
-           <string>Enable Clock Speed Control (Overclocking/Underclocking)</string>
+         <widget class="QPushButton" name="cpuClockSpeedDecrease">
+          <property name="icon">
+           <iconset resource="resources/duckstation-qt.qrc">
+            <normaloff>:/icons/monochrome/svg/subtract-line.svg</normaloff>:/icons/monochrome/svg/subtract-line.svg</iconset>
           </property>
          </widget>
         </item>
         <item>
-         <spacer name="horizontalSpacer">
-          <property name="orientation">
-           <enum>Qt::Orientation::Horizontal</enum>
+         <widget class="QComboBox" name="cpuClockSpeed">
+          <property name="editable">
+           <bool>true</bool>
           </property>
-          <property name="sizeHint" stdset="0">
-           <size>
-            <width>0</width>
-            <height>0</height>
-           </size>
+          <property name="insertPolicy">
+           <enum>QComboBox::InsertPolicy::NoInsert</enum>
           </property>
-         </spacer>
+         </widget>
         </item>
         <item>
-         <widget class="QLabel" name="cpuClockSpeedLabel">
-          <property name="text">
-           <string>100% (33.87MHz)</string>
+         <widget class="QPushButton" name="cpuClockSpeedIncrease">
+          <property name="icon">
+           <iconset resource="resources/duckstation-qt.qrc">
+            <normaloff>:/icons/monochrome/svg/add-line.svg</normaloff>:/icons/monochrome/svg/add-line.svg</iconset>
           </property>
-          <property name="alignment">
-           <set>Qt::AlignmentFlag::AlignCenter</set>
+         </widget>
+        </item>
+        <item>
+         <widget class="QFrame" name="cpuClockSpeedFrame">
+          <property name="class" stdset="0">
+           <string notr="true">pill-label</string>
           </property>
+          <layout class="QHBoxLayout" name="cpuClockSpeedFrameLayout">
+           <property name="spacing">
+            <number>6</number>
+           </property>
+           <property name="leftMargin">
+            <number>0</number>
+           </property>
+           <property name="topMargin">
+            <number>0</number>
+           </property>
+           <property name="rightMargin">
+            <number>0</number>
+           </property>
+           <property name="bottomMargin">
+            <number>0</number>
+           </property>
+           <item>
+            <widget class="QLabel" name="cpuClockSpeedIcon"/>
+           </item>
+           <item>
+            <widget class="QLabel" name="cpuClockSpeedLabel"/>
+           </item>
+          </layout>
          </widget>
         </item>
        </layout>
       </item>
       <item row="2" column="0" colspan="2">
-       <widget class="QSlider" name="cpuClockSpeed">
-        <property name="minimum">
-         <number>10</number>
-        </property>
-        <property name="maximum">
-         <number>1000</number>
-        </property>
-        <property name="singleStep">
-         <number>1</number>
-        </property>
-        <property name="pageStep">
-         <number>5</number>
-        </property>
-        <property name="value">
-         <number>100</number>
-        </property>
-        <property name="orientation">
-         <enum>Qt::Orientation::Horizontal</enum>
-        </property>
-        <property name="tickPosition">
-         <enum>QSlider::TickPosition::TicksBelow</enum>
-        </property>
-        <property name="tickInterval">
-         <number>50</number>
-        </property>
-       </widget>
-      </item>
-      <item row="3" column="0" colspan="2">
        <layout class="QGridLayout" name="cpuAdvancedLayout">
         <item row="0" column="0">
          <widget class="QCheckBox" name="recompilerICache">
@@ -208,7 +213,7 @@
      <property name="title">
       <string>CD-ROM Emulation</string>
      </property>
-     <layout class="QGridLayout" name="cdromLayout" columnstretch="0,1" columnminimumwidth="120,0">
+     <layout class="QGridLayout" name="cdromLayout" columnstretch="0,1" columnminimumwidth="160,0">
       <item row="0" column="0">
        <widget class="QLabel" name="cdromReadSpeedupLabel">
         <property name="text">
@@ -217,43 +222,7 @@
        </widget>
       </item>
       <item row="0" column="1">
-       <widget class="QComboBox" name="cdromReadSpeedup">
-        <item>
-         <property name="text">
-          <string>None (Double Speed)</string>
-         </property>
-        </item>
-        <item>
-         <property name="text">
-          <string>2x (Quad Speed)</string>
-         </property>
-        </item>
-        <item>
-         <property name="text">
-          <string>3x (6x Speed)</string>
-         </property>
-        </item>
-        <item>
-         <property name="text">
-          <string>4x (8x Speed)</string>
-         </property>
-        </item>
-        <item>
-         <property name="text">
-          <string>5x (10x Speed)</string>
-         </property>
-        </item>
-        <item>
-         <property name="text">
-          <string>6x (12x Speed)</string>
-         </property>
-        </item>
-        <item>
-         <property name="text">
-          <string>Maximum (Safer)</string>
-         </property>
-        </item>
-       </widget>
+       <widget class="QComboBox" name="cdromReadSpeedup"/>
       </item>
       <item row="1" column="0">
        <widget class="QLabel" name="cdromSeekSpeedupLabel">
@@ -263,46 +232,7 @@
        </widget>
       </item>
       <item row="1" column="1">
-       <widget class="QComboBox" name="cdromSeekSpeedup">
-        <property name="currentText">
-         <string>None (Normal Speed)</string>
-        </property>
-        <item>
-         <property name="text">
-          <string>None (Normal Speed)</string>
-         </property>
-        </item>
-        <item>
-         <property name="text">
-          <string>2x</string>
-         </property>
-        </item>
-        <item>
-         <property name="text">
-          <string>3x</string>
-         </property>
-        </item>
-        <item>
-         <property name="text">
-          <string>4x</string>
-         </property>
-        </item>
-        <item>
-         <property name="text">
-          <string>5x</string>
-         </property>
-        </item>
-        <item>
-         <property name="text">
-          <string>6x</string>
-         </property>
-        </item>
-        <item>
-         <property name="text">
-          <string>Maximum (Safer)</string>
-         </property>
-        </item>
-       </widget>
+       <widget class="QComboBox" name="cdromSeekSpeedup"/>
       </item>
       <item row="2" column="0" colspan="2">
        <layout class="QGridLayout" name="cdromGridLayout">

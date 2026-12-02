@@ -870,6 +870,28 @@ inline void BindWidgetToIntSetting(SettingsInterface* sif, WidgetType* widget, s
   }
 }
 
+template<typename WidgetType, typename SpanT>
+inline void BindWidgetToIntSetting(SettingsInterface* sif, WidgetType* widget, std::string section, std::string key,
+                                   int default_value, std::span<const SpanT> values,
+                                   const char* (*to_display_name_function)(SpanT value),
+                                   QIcon (*item_icon_function)(SpanT value) = nullptr)
+{
+  using Accessor = SettingAccessor<WidgetType>;
+
+  if (item_icon_function)
+  {
+    for (const SpanT value : values)
+      Accessor::addOption(widget, to_display_name_function(value), item_icon_function(value));
+  }
+  else
+  {
+    for (const SpanT value : values)
+      Accessor::addOption(widget, to_display_name_function(value));
+  }
+
+  BindWidgetToIntSetting(sif, widget, std::move(section), std::move(key), default_value, values);
+}
+
 template<typename WidgetType>
 inline void BindWidgetAndLabelToIntSetting(SettingsInterface* sif, WidgetType* widget, QLabel* label,
                                            const QString& label_suffix, std::string section, std::string key,

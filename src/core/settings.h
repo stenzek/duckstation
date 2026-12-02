@@ -704,6 +704,11 @@ struct Settings : public GPUSettings
   static const char* GetCDROMMechVersionName(CDROMMechaconVersion mode);
   static const char* GetCDROMMechVersionDisplayName(CDROMMechaconVersion mode);
 
+  /// CD-ROM read/seek speedup factors, 0 is maximum speed.
+  static std::span<const u8> GetCDROMSpeedupValues();
+  static const char* GetCDROMReadSpeedupDisplayName(u8 speedup);
+  static const char* GetCDROMSeekSpeedupDisplayName(u8 speedup);
+
   static std::optional<SaveStateCompressionMode> ParseSaveStateCompressionModeName(std::string_view str);
   static const char* GetSaveStateCompressionModeName(SaveStateCompressionMode mode);
   static const char* GetSaveStateCompressionModeDisplayName(SaveStateCompressionMode mode);

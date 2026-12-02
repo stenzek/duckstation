@@ -190,6 +190,8 @@
 		<file>icons/monochrome/svg/refresh-line.svg</file>
 		<file>icons/monochrome/svg/reset-left-line.svg</file>
 		<file>icons/monochrome/svg/restart-line.svg</file>
+		<file>icons/monochrome/svg/rocket-line.svg</file>
+		<file>icons/monochrome/svg/run-line.svg</file>
 		<file>icons/monochrome/svg/ruler-line.svg</file>
 		<file>icons/monochrome/svg/save-3-line.svg</file>
 		<file>icons/monochrome/svg/screenshot-2-line.svg</file>
@@ -207,8 +209,11 @@
 		<file>icons/monochrome/svg/sort-desc.svg</file>
 		<file>icons/monochrome/svg/sparkle-fill.svg</file>
 		<file>icons/monochrome/svg/sparkling-line.svg</file>
+		<file>icons/monochrome/svg/speed-line.svg</file>
+		<file>icons/monochrome/svg/speed-up-line.svg</file>
 		<file>icons/monochrome/svg/stack-line.svg</file>
 		<file>icons/monochrome/svg/stop-circle-line.svg</file>
+		<file>icons/monochrome/svg/subtract-line.svg</file>
 		<file>icons/monochrome/svg/sun-fill.svg</file>
 		<file>icons/monochrome/svg/swap-line.svg</file>
 		<file>icons/monochrome/svg/terminal-box-line.svg</file>
@@ -227,6 +232,7 @@
 		<file>icons/monochrome/svg/video-on-line.svg</file>
 		<file>icons/monochrome/svg/vidicon-line.svg</file>
 		<file>icons/monochrome/svg/volume-up-line.svg</file>
+		<file>icons/monochrome/svg/walk-line.svg</file>
 		<file>icons/monochrome/svg/window-2-line.svg</file>
 		<file>icons/monochrome/svg/zoom-in-line.svg</file>
 		<file>icons/monochrome/svg/zoom-out-line.svg</file>

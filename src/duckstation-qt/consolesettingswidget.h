@@ -23,8 +23,11 @@ private:
   void onFastBootChanged();
   void onExecutionModeChanged();
   void onEnableCPUClockSpeedControlChecked(int state);
-  void onCPUClockSpeedValueChanged(int value);
-  void updateCPUClockSpeedLabel();
+  void onCPUClockSpeedEdited();
+  void onCPUClockSpeedStepClicked(int direction);
+  void setCPUClockSpeedPercent(u32 percent);
+  u32 getCPUClockSpeedPercent() const;
+  void updateCPUClockSpeedControls();
 
   Ui::ConsoleSettingsWidget m_ui;
 

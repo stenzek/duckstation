@@ -2802,6 +2802,45 @@ const char* Settings::GetCDROMMechVersionDisplayName(CDROMMechaconVersion mode)
   return s_mechacon_version_display_names[static_cast<size_t>(mode)];
 }
 
+static constexpr const std::array<u8, 7> s_cdrom_speedup_values = {1, 2, 3, 4, 5, 6, 0};
+static constexpr const std::array s_cdrom_read_speedup_display_names = {
+  TRANSLATE_DISAMBIG_NOOP("Settings", "Maximum (Safer)", "CDROMReadSpeedup"),
+  TRANSLATE_DISAMBIG_NOOP("Settings", "None (Double Speed)", "CDROMReadSpeedup"),
+  TRANSLATE_DISAMBIG_NOOP("Settings", "2x (Quad Speed)", "CDROMReadSpeedup"),
+  TRANSLATE_DISAMBIG_NOOP("Settings", "3x (6x Speed)", "CDROMReadSpeedup"),
+  TRANSLATE_DISAMBIG_NOOP("Settings", "4x (8x Speed)", "CDROMReadSpeedup"),
+  TRANSLATE_DISAMBIG_NOOP("Settings", "5x (10x Speed)", "CDROMReadSpeedup"),
+  TRANSLATE_DISAMBIG_NOOP("Settings", "6x (12x Speed)", "CDROMReadSpeedup"),
+};
+static constexpr const std::array s_cdrom_seek_speedup_display_names = {
+  TRANSLATE_DISAMBIG_NOOP("Settings", "Maximum (Safer)", "CDROMSeekSpeedup"),
+  TRANSLATE_DISAMBIG_NOOP("Settings", "None (Normal Speed)", "CDROMSeekSpeedup"),
+  TRANSLATE_DISAMBIG_NOOP("Settings", "2x", "CDROMSeekSpeedup"),
+  TRANSLATE_DISAMBIG_NOOP("Settings", "3x", "CDROMSeekSpeedup"),
+  TRANSLATE_DISAMBIG_NOOP("Settings", "4x", "CDROMSeekSpeedup"),
+  TRANSLATE_DISAMBIG_NOOP("Settings", "5x", "CDROMSeekSpeedup"),
+  TRANSLATE_DISAMBIG_NOOP("Settings", "6x", "CDROMSeekSpeedup"),
+};
+
+std::span<const u8> Settings::GetCDROMSpeedupValues()
+{
+  return s_cdrom_speedup_values;
+}
+
+const char* Settings::GetCDROMReadSpeedupDisplayName(u8 speedup)
+{
+  return (speedup < s_cdrom_read_speedup_display_names.size()) ?
+           Host::TranslateToCString("Settings", s_cdrom_read_speedup_display_names[speedup], "CDROMReadSpeedup") :
+           "";
+}
+
+const char* Settings::GetCDROMSeekSpeedupDisplayName(u8 speedup)
+{
+  return (speedup < s_cdrom_seek_speedup_display_names.size()) ?
+           Host::TranslateToCString("Settings", s_cdrom_seek_speedup_display_names[speedup], "CDROMSeekSpeedup") :
+           "";
+}
+
 static constexpr const std::array s_save_state_compression_mode_names = {
   "Uncompressed", "DeflateLow", "DeflateDefault", "DeflateHigh", "ZstLow",
   "ZstDefault",   "ZstHigh",    "XZLow",          "XZDefault",   "XZHigh",
