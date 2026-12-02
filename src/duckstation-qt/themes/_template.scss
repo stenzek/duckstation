@@ -367,6 +367,9 @@ QComboBox {
   color: $text-color;
   selection-background-color: $bg-active;
   selection-color: $text-active;
+  /* Use list view popups like editable combos. The menu style popups reserve icon space even when the items have
+     no icons, once the items are styled with box properties. */
+  combobox-popup: 0;
 }
 QComboBox:hover {
   background-color: $bg-hover;
@@ -403,6 +406,21 @@ QComboBox::down-arrow {
 }
 QComboBox::down-arrow:disabled {
   image: url(":/icons/#{$checkbox-icon-style}/svg/arrow-down-disabled.svg");
+}
+QComboBox QAbstractItemView {
+  border: none;
+  outline: none;
+  padding: 4px;
+  icon-size: 16px; /* list views default to a larger icon size than the combo itself */
+}
+QComboBox QAbstractItemView::item {
+  border: none;
+  border-radius: 8px;
+  padding: 3px 6px;
+}
+QComboBox QAbstractItemView::item:selected {
+  background-color: $bg-active;
+  color: $text-active;
 }
 QScrollBar {
   background: $bg-control;
