@@ -251,6 +251,32 @@ ALWAYS_INLINE_RELEASE TickCount UnscaleTicksToOverclock(TickCount ticks, TickCou
   return t;
 }
 
+/// Scales base clock ticks for overclocking, saturating at the largest TickCount. Event delays are 32-bit CPU ticks,
+/// so at high overclocks, multi-second delays such as CD-ROM spin-ups or the memory card save delay no longer fit.
+/// Saturating only shortens those delays, and only near the overclock limit, which games don't notice.
+ALWAYS_INLINE_RELEASE TickCount ScaleAndClampTicksToOverclock(TickCount ticks)
+{
+  if (!g_settings.cpu_overclock_active)
+    return ticks;
+
+  return static_cast<TickCount>(
+    std::min<u64>(((static_cast<u64>(static_cast<u32>(ticks)) * g_settings.cpu_overclock_numerator) +
+                   (g_settings.cpu_overclock_denominator - 1)) /
+                    g_settings.cpu_overclock_denominator,
+                  static_cast<u64>(std::numeric_limits<TickCount>::max())));
+}
+
+/// Converts CPU ticks back to base clock ticks, rounding up so that rescaling never undershoots.
+ALWAYS_INLINE_RELEASE TickCount UnscaleTicksToOverclock(TickCount ticks)
+{
+  if (!g_settings.cpu_overclock_active)
+    return ticks;
+
+  return static_cast<TickCount>(((static_cast<u64>(static_cast<u32>(ticks)) * g_settings.cpu_overclock_denominator) +
+                                 (g_settings.cpu_overclock_numerator - 1)) /
+                                g_settings.cpu_overclock_numerator);
+}
+
 TickCount GetTicksPerSecond();
 void UpdateOverclock();
 

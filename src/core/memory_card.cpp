@@ -68,7 +68,9 @@ void MemoryCard::SetIndex(u32 index)
 
 TickCount MemoryCard::GetSaveDelayInTicks()
 {
-  return System::GetTicksPerSecond() * SAVE_DELAY_IN_SECONDS;
+  // Five seconds of CPU ticks no longer fits in a TickCount above ~1268%, so saturate. A shorter delay at extreme
+  // overclocks only means the card may be flushed to disk before the game has finished writing, then again after.
+  return System::ScaleAndClampTicksToOverclock(System::MASTER_CLOCK * SAVE_DELAY_IN_SECONDS);
 }
 
 std::string MemoryCard::GetOSDMessageKey(u32 index)
