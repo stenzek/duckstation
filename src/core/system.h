@@ -252,7 +252,6 @@ ALWAYS_INLINE_RELEASE TickCount UnscaleTicksToOverclock(TickCount ticks, TickCou
 }
 
 TickCount GetTicksPerSecond();
-TickCount GetMaxSliceTicks();
 void UpdateOverclock();
 
 GlobalTicks GetGlobalTickCounter();

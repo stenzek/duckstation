@@ -238,7 +238,6 @@ namespace {
 struct StateVars
 {
   TickCount ticks_per_second = 0;
-  TickCount max_slice_ticks = 0;
 
   u32 frame_number = 0;
   u32 internal_frame_number = 0;
@@ -511,15 +510,9 @@ TickCount System::GetTicksPerSecond()
   return s_state.ticks_per_second;
 }
 
-TickCount System::GetMaxSliceTicks()
-{
-  return s_state.max_slice_ticks;
-}
-
 void System::UpdateOverclock()
 {
   s_state.ticks_per_second = ScaleTicksToOverclock(MASTER_CLOCK);
-  s_state.max_slice_ticks = ScaleTicksToOverclock(MASTER_CLOCK / 10);
   SPU::CPUClockChanged();
   CDROM::CPUClockChanged();
   GPU::CPUClockChanged();
@@ -2044,7 +2037,6 @@ bool System::Initialize(std::unique_ptr<CDImage> disc, DiscRegion disc_region, b
   }
 
   s_state.ticks_per_second = ScaleTicksToOverclock(MASTER_CLOCK);
-  s_state.max_slice_ticks = ScaleTicksToOverclock(MASTER_CLOCK / 10);
   s_state.frame_number = 1;
   s_state.internal_frame_number = 0;
 

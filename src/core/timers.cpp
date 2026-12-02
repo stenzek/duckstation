@@ -642,7 +642,10 @@ void Timers::UpdateCountingEnabled(u32 index, CounterState& cs)
 
 TickCount Timers::GetTicksUntilNextInterrupt()
 {
-  TickCount min_ticks = System::GetMaxSliceTicks();
+  // With no IRQ coming up soon, the event still runs every 1/10th of a second because we need to have something as the
+  // interval. This and the IRQ distances below are in base clock ticks, and are scaled to the CPU clock once at the
+  // end. Starting from an already-scaled value would scale it twice, overflowing TickCount at high overclocks.
+  TickCount min_ticks = System::MASTER_CLOCK / 10;
   for (u32 i = 0; i < NUM_TIMERS; i++)
   {
     const CounterState& cs = s_state.counters[i];
