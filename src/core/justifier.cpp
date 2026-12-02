@@ -55,13 +55,16 @@ bool Justifier::DoState(StateWrapper& sw, bool apply_input_state)
 
   u16 irq_first_line = m_irq_first_line;
   u16 irq_last_line = m_irq_last_line;
-  u16 irq_tick = m_irq_tick;
+  u32 irq_tick = m_irq_tick;
   u8 shoot_offscreen = m_shoot_offscreen;
   bool position_valid = m_position_valid;
 
   sw.Do(&irq_first_line);
   sw.Do(&irq_last_line);
-  sw.Do(&irq_tick);
+  if (sw.GetVersion() >= 108) [[likely]]
+    sw.Do(&irq_tick);
+  else
+    irq_tick = sw.DoValue(static_cast<u16>(irq_tick));
   if (!LightgunController::DoState(sw, apply_input_state))
     return false;
   sw.Do(&shoot_offscreen);
@@ -150,8 +153,10 @@ void Justifier::UpdatePosition()
 
   m_position_valid = true;
 
-  m_irq_tick = static_cast<u16>(static_cast<TickCount>(pos.tick) +
-                                System::ScaleTicksToOverclock(static_cast<TickCount>(m_tick_offset)));
+  // The offset can be negative, which ScaleTicksToOverclock() doesn't handle, so scale its magnitude.
+  const TickCount scaled_offset =
+    (m_tick_offset < 0) ? -System::ScaleTicksToOverclock(-m_tick_offset) : System::ScaleTicksToOverclock(m_tick_offset);
+  m_irq_tick = static_cast<u32>(std::max<TickCount>(static_cast<TickCount>(pos.tick) + scaled_offset, 0));
   m_irq_first_line = static_cast<u16>(std::clamp<s32>(static_cast<s32>(pos.line) + m_first_line_offset,
                                                       static_cast<s32>(GPU::GetCRTCActiveStartLine()),
                                                       static_cast<s32>(GPU::GetCRTCActiveEndLine())));

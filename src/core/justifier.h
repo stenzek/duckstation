@@ -67,7 +67,7 @@ private:
 
   u16 m_irq_first_line = 0;
   u16 m_irq_last_line = 0;
-  u16 m_irq_tick = 0;
+  u32 m_irq_tick = 0; // in CPU ticks, scales with overclocking
 
   u8 m_shoot_offscreen = 0;
   bool m_position_valid = false;
