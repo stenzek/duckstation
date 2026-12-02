@@ -164,7 +164,7 @@ static void UpdatePartialDisplay();
 
 // Sets dots per scanline
 static void UpdateCRTCConfig();
-static void UpdateCRTCConfig(u16 old_vram_width, u16 old_vram_height);
+static void UpdateCRTCConfig(u16 old_vram_width, u16 old_vram_height, u16 old_vertical_total);
 static void UpdateCRTCDisplayParameters();
 static void UpdateCRTCDisplayParameters(u16 old_vram_width, u16 old_vram_height);
 static void UpdateCRTCHBlankFlag();
@@ -798,25 +798,12 @@ bool GPU::DoState(StateWrapper& sw)
   sw.Do(&s_locals.crtc_state.regs.display_address_start);
   sw.Do(&s_locals.crtc_state.regs.horizontal_display_range);
   sw.Do(&s_locals.crtc_state.regs.vertical_display_range);
-  sw.Do(&s_locals.crtc_state.dot_clock_divider);
-  sw.Do(&s_locals.crtc_state.display_width);
-  sw.Do(&s_locals.crtc_state.display_height);
-  sw.Do(&s_locals.crtc_state.display_origin_left);
-  sw.Do(&s_locals.crtc_state.display_origin_top);
-  sw.Do(&s_locals.crtc_state.display_vram_left);
-  sw.Do(&s_locals.crtc_state.display_vram_top);
-  sw.Do(&s_locals.crtc_state.display_vram_width);
-  sw.Do(&s_locals.crtc_state.display_vram_height);
-  sw.Do(&s_locals.crtc_state.horizontal_total);
-  sw.Do(&s_locals.crtc_state.horizontal_visible_start);
-  sw.Do(&s_locals.crtc_state.horizontal_visible_end);
-  sw.Do(&s_locals.crtc_state.horizontal_display_start);
-  sw.Do(&s_locals.crtc_state.horizontal_display_end);
-  sw.Do(&s_locals.crtc_state.vertical_total);
-  sw.Do(&s_locals.crtc_state.vertical_visible_start);
-  sw.Do(&s_locals.crtc_state.vertical_visible_end);
-  sw.Do(&s_locals.crtc_state.vertical_display_start);
-  sw.Do(&s_locals.crtc_state.vertical_display_end);
+  if (sw.GetVersion() < 107) [[unlikely]]
+  {
+    // dot clock divider, display/visible/total ranges, rebuilt by UpdateCRTCConfig() since version 107
+    DebugAssert(sw.IsReading());
+    sw.SkipBytes(sizeof(u16) * 19);
+  }
   sw.Do(&s_locals.crtc_state.fractional_ticks);
   sw.Do(&s_locals.crtc_state.current_tick_in_scanline);
   s_locals.crtc_state.current_scanline = Truncate16(sw.DoValue(static_cast<u32>(s_locals.crtc_state.current_scanline)));
@@ -922,7 +909,8 @@ bool GPU::DoState(StateWrapper& sw)
     SetClampedDrawingArea();
     PrepareForDraw();
     UpdateDMARequest();
-    UpdateCRTCConfig(old_vram_width, old_vram_height);
+    // The restored line counter is already within the field, so pass 0 to skip the NTSC/PAL switch wrap.
+    UpdateCRTCConfig(old_vram_width, old_vram_height, 0);
     UpdateCommandTickEvent();
   }
   else // if not memory state
@@ -1417,15 +1405,15 @@ GSVector2 GPU::CalculateRenderWindowSize(DisplayFineCropMode mode, std::span<con
 
 void GPU::UpdateCRTCConfig()
 {
-  UpdateCRTCConfig(s_locals.crtc_state.display_vram_width, s_locals.crtc_state.display_vram_height);
+  UpdateCRTCConfig(s_locals.crtc_state.display_vram_width, s_locals.crtc_state.display_vram_height,
+                   s_locals.crtc_state.vertical_total);
 }
 
-void GPU::UpdateCRTCConfig(u16 old_vram_width, u16 old_vram_height)
+void GPU::UpdateCRTCConfig(u16 old_vram_width, u16 old_vram_height, u16 old_vertical_total)
 {
   static constexpr std::array<u16, 8> dot_clock_dividers = {{10, 8, 5, 4, 7, 7, 7, 7}};
   CRTCState& cs = s_locals.crtc_state;
 
-  const u16 old_vertical_total = cs.vertical_total;
   cs.vertical_total = s_locals.GPUSTAT.pal_mode ? PAL_TOTAL_LINES : NTSC_TOTAL_LINES;
   u16 half_ticks_per_line = s_locals.GPUSTAT.pal_mode ? PAL_HALF_TICKS_PER_LINE : NTSC_HALF_TICKS_PER_LINE;
   cs.horizontal_total = half_ticks_per_line / 2;
