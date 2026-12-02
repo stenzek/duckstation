@@ -420,6 +420,53 @@ TEST_F(GPUFrontend, OverclockKeepsFractionalScanlines)
   EXPECT_LE(tick, 1u);
 }
 
+// The dot clock runs at the GPU's speed, so overclocking the CPU doesn't change the dots per line. PAL 512 is exactly
+// 681 dots per line, so rounding at fractional overclocks mustn't lose one.
+TEST_F(GPUFrontend, OverclockKeepsDotsPerLine)
+{
+  for (const auto [numerator, denominator, mode, line_quarter_ticks, dots_per_line] :
+       {std::tuple<u32, u32, u32, u64, u32>{10, 1, 0x00, 13650, 341}, {101, 100, 0x0A, 13620, 681}})
+  {
+    SCOPED_TRACE(numerator);
+    g_settings.cpu_overclock_active = true;
+    g_settings.cpu_overclock_numerator = numerator;
+    g_settings.cpu_overclock_denominator = denominator;
+    CPU::g_state.pending_ticks = 0;
+    GPU::Reset(false);
+    GPU::WriteRegister(4, 0x08000000 | mode);
+    GPU::WriteRegister(4, 0x070FFC00);
+    Timers::WriteRegister(0x04, 1u << 8); // Timer 0 counts dots.
+
+    // Read a tick after the end of each line, so rounding here can't miss or add a dot.
+    for (u32 expected_line = 1; expected_line <= 20; expected_line++)
+    {
+      SCOPED_TRACE(expected_line);
+      const u64 line_end = (expected_line * line_quarter_ticks * numerator + denominator - 1) / denominator;
+      CPU::g_state.pending_ticks = SystemTicksForGPUQuarterTicks(line_end + 4);
+      EXPECT_EQ(Timers::ReadRegister(0x00), expected_line * dots_per_line);
+    }
+  }
+}
+
+// Same as DotTimerIRQSkipsThePartialDotAtTheEndOfTheLine, with the CPU overclocked.
+TEST_F(GPUFrontend, OverclockedDotTimerIRQUsesGPUDots)
+{
+  g_settings.cpu_overclock_active = true;
+  g_settings.cpu_overclock_numerator = 10;
+  g_settings.cpu_overclock_denominator = 1;
+  GPU::CPUClockChanged();
+  GPU::WriteRegister(4, 0x070FFC00);
+  CPU::g_state.pending_ticks = SystemTicksForGPUQuarterTicks(100 * 4 * 10);
+  Timers::WriteRegister(0x08, 1000);                              // target
+  Timers::WriteRegister(0x04, (1u << 8) | (1u << 4) | (1u << 3)); // dot clock, IRQ and reset at target
+  ASSERT_EQ(Timers::ReadRegister(0x00), 0u);
+
+  const TimingEvent* const crtc_event = FindEvent("GPU CRTC Tick");
+  ASSERT_NE(crtc_event, nullptr);
+  const TickCount target_time = SystemTicksForGPUQuarterTicks((2 * 13650 + 3280 * 4) * 10);
+  EXPECT_NEAR(CPU::g_state.pending_ticks + crtc_event->GetTicksUntilNextExecution(), target_time, 1);
+}
+
 TEST_F(GPUFrontend, ForcedVideoTimingUsesTheSelectedLineLength)
 {
   GPU::WriteRegister(4, 0x08000008); // PAL output on the fixture's NTSC console clock.

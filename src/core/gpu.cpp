@@ -1792,8 +1792,14 @@ void GPU::RescheduleCRTC()
   if (Timers::IsExternalIRQEnabled(DOT_TIMER_INDEX))
   {
     // Dots restart on every line, and PAL 320's partial dot counts at the end of the line, see CRTCTickEvent().
+    // Lines are scaled to CPU ticks when overclocking, so dots have to be too. Rounded down, because the line is
+    // rounded up, so a line that is a whole number of dots (PAL 512 is 681) can't lose one.
     const u64 dots_until_irq = static_cast<u64>(std::max<TickCount>(Timers::GetTicksUntilIRQ(DOT_TIMER_INDEX), 0));
-    const u64 subticks_per_dot = u64(cs.dot_clock_divider) * CRTC_SUBTICKS_PER_TICK;
+    const u64 subticks_per_dot =
+      g_settings.cpu_overclock_active ?
+        ((u64(cs.dot_clock_divider) * CRTC_SUBTICKS_PER_TICK * g_settings.cpu_overclock_numerator) /
+         g_settings.cpu_overclock_denominator) :
+        (u64(cs.dot_clock_divider) * CRTC_SUBTICKS_PER_TICK);
     const u64 dots_per_line = line_subticks / subticks_per_dot +
                               BoolToUInt64(cs.dot_clock_divider == 8 && cs.vertical_total > NTSC_TOTAL_LINES);
     const u64 line_dot = position / subticks_per_dot;
@@ -1930,7 +1936,13 @@ void GPU::CRTCTickEvent(void*, TickCount ticks)
   {
     // The dot clock restarts on every line, so Timer 0 only counts the dots completed in each line, rounded down.
     // Except PAL 320, which counts 426 like NTSC: the partial dot at the end of the line counts as one.
-    const u64 subticks_per_dot = u64(cs.dot_clock_divider) * CRTC_SUBTICKS_PER_TICK;
+    // Lines are scaled to CPU ticks when overclocking, so dots have to be too. Rounded down, because the line is
+    // rounded up, so a line that is a whole number of dots (PAL 512 is 681) can't lose one.
+    const u64 subticks_per_dot =
+      g_settings.cpu_overclock_active ?
+        ((u64(cs.dot_clock_divider) * CRTC_SUBTICKS_PER_TICK * g_settings.cpu_overclock_numerator) /
+         g_settings.cpu_overclock_denominator) :
+        (u64(cs.dot_clock_divider) * CRTC_SUBTICKS_PER_TICK);
     const u64 dots_per_line = line_subticks / subticks_per_dot +
                               BoolToUInt64(cs.dot_clock_divider == 8 && cs.vertical_total > NTSC_TOTAL_LINES);
     const u64 lines = position / line_subticks;
