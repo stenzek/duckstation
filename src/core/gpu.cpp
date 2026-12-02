@@ -309,15 +309,16 @@ struct CRTCState
   u16 vertical_visible_start;
   u16 vertical_visible_end;
 
-  u16 horizontal_display_start;
-  u16 horizontal_display_end;
+  // Horizontal display/active/total are in CPU ticks and scale with overclocking.
+  TickCount horizontal_display_start;
+  TickCount horizontal_display_end;
   u16 vertical_display_start;
   u16 vertical_display_end;
 
-  u16 horizontal_active_start;
-  u16 horizontal_active_end;
+  TickCount horizontal_active_start;
+  TickCount horizontal_active_end;
 
-  u16 horizontal_total;
+  TickCount horizontal_total;
   TickCount horizontal_total_fraction; // in subticks, for NTSC's half tick
   u16 vertical_total;
 
@@ -1424,9 +1425,9 @@ void GPU::UpdateCRTCConfig(u16 old_vram_width, u16 old_vram_height, u16 old_vert
     s_locals.GPUSTAT.horizontal_resolution_1 | (s_locals.GPUSTAT.horizontal_resolution_2 << 2);
   cs.dot_clock_divider = dot_clock_dividers[horizontal_resolution_index];
   cs.horizontal_display_start =
-    (std::min<u16>(cs.regs.X1, cs.horizontal_total) / cs.dot_clock_divider) * cs.dot_clock_divider;
+    (std::min<TickCount>(cs.regs.X1, cs.horizontal_total) / cs.dot_clock_divider) * cs.dot_clock_divider;
   cs.horizontal_display_end =
-    (std::min<u16>(cs.regs.X2, cs.horizontal_total) / cs.dot_clock_divider) * cs.dot_clock_divider;
+    (std::min<TickCount>(cs.regs.X2, cs.horizontal_total) / cs.dot_clock_divider) * cs.dot_clock_divider;
   cs.vertical_display_start = std::min<u16>(cs.regs.Y1, cs.vertical_total);
   cs.vertical_display_end = std::min<u16>(cs.regs.Y2, cs.vertical_total);
 
@@ -1467,14 +1468,10 @@ void GPU::UpdateCRTCConfig(u16 old_vram_width, u16 old_vram_height, u16 old_vert
   if (s_locals.GPUSTAT.vertical_interlace)
     cs.vertical_total = cs.vertical_total - BoolToUInt16(cs.vertical_total == PAL_TOTAL_LINES) - cs.interlaced_field;
 
-  cs.horizontal_display_start =
-    static_cast<u16>(System::ScaleTicksToOverclock(static_cast<TickCount>(cs.horizontal_display_start)));
-  cs.horizontal_display_end =
-    static_cast<u16>(System::ScaleTicksToOverclock(static_cast<TickCount>(cs.horizontal_display_end)));
-  cs.horizontal_active_start =
-    static_cast<u16>(System::ScaleTicksToOverclock(static_cast<TickCount>(cs.horizontal_active_start)));
-  cs.horizontal_active_end =
-    static_cast<u16>(System::ScaleTicksToOverclock(static_cast<TickCount>(cs.horizontal_active_end)));
+  cs.horizontal_display_start = System::ScaleTicksToOverclock(cs.horizontal_display_start);
+  cs.horizontal_display_end = System::ScaleTicksToOverclock(cs.horizontal_display_end);
+  cs.horizontal_active_start = System::ScaleTicksToOverclock(cs.horizontal_active_start);
+  cs.horizontal_active_end = System::ScaleTicksToOverclock(cs.horizontal_active_end);
 
   // Scale the whole line in subticks, so NTSC's half tick survives overclocking.
   u64 line_subticks = u64(half_ticks_per_line) * (CRTC_SUBTICKS_PER_TICK / 2);
@@ -1483,7 +1480,7 @@ void GPU::UpdateCRTCConfig(u16 old_vram_width, u16 old_vram_height, u16 old_vert
     line_subticks = (line_subticks * g_settings.cpu_overclock_numerator + (g_settings.cpu_overclock_denominator - 1)) /
                     g_settings.cpu_overclock_denominator;
   }
-  cs.horizontal_total = static_cast<u16>(line_subticks / CRTC_SUBTICKS_PER_TICK);
+  cs.horizontal_total = static_cast<TickCount>(line_subticks / CRTC_SUBTICKS_PER_TICK);
   cs.horizontal_total_fraction = static_cast<TickCount>(line_subticks % CRTC_SUBTICKS_PER_TICK);
 
   const u64 position =
@@ -4350,6 +4347,19 @@ void GPU::HandleCopyRectangleVRAMToVRAMCommand()
 void GPU::DrawDebugStateWindow(float scale)
 {
   static constexpr const CRTCState& cs = s_locals.crtc_state;
+  // Horizontal timings are stored in CPU ticks, which scale with overclocking. Show them in GPU ticks like the
+  // registers.
+  static constexpr auto unscale = [](TickCount ticks) {
+    TickCount remainder = 0;
+    return System::UnscaleTicksToOverclock(ticks, &remainder);
+  };
+  // Unscaling the truncated horizontal total would lose the fractional tick, e.g. NTSC's 3412.5.
+  static constexpr auto get_line_ticks = []() {
+    const double ticks = static_cast<double>(GetCRTCLineSubTicks()) / static_cast<double>(CRTC_SUBTICKS_PER_TICK);
+    return g_settings.cpu_overclock_active ?
+             ((ticks * g_settings.cpu_overclock_denominator) / g_settings.cpu_overclock_numerator) :
+             ticks;
+  };
   static constexpr std::array<const char*, 4> state_strings = {
     {"Idle", "Reading VRAM", "Writing VRAM", "Drawing Polyline"}};
   const char* clock = s_locals.console_is_pal ? (s_locals.GPUSTAT.pal_mode ? "PAL-on-PAL" : "NTSC-on-PAL") :
@@ -4471,14 +4481,14 @@ void GPU::DrawDebugStateWindow(float scale)
     label("Dot clock divider");
     ImGui::Text("%u", cs.dot_clock_divider);
     label("Horizontal total");
-    ImGui::Text("%u ticks (%u dots)", cs.horizontal_total, cs.horizontal_total / cs.dot_clock_divider);
+    ImGui::Text("%.1f ticks (%u dots)", get_line_ticks(), static_cast<u32>(get_line_ticks() / cs.dot_clock_divider));
     label("Vertical total");
     ImGui::Text("%u lines", cs.vertical_total);
     flag("Interlace", s_locals.GPUSTAT.vertical_interlace);
     label("Current field");
     ImGui::TextUnformatted(cs.interlaced_field ? "Odd" : "Even");
     label("Current scanline");
-    ImGui::Text("%u (tick %u)", cs.current_scanline, cs.current_tick_in_scanline);
+    ImGui::Text("%u (tick %u)", cs.current_scanline, unscale(cs.current_tick_in_scanline));
     label("Displaying odd lines");
     ImGui::TextUnformatted(cs.active_line_lsb ? "Yes" : "No");
     ImGui::EndTable();
@@ -4521,8 +4531,8 @@ void GPU::DrawDebugStateWindow(float scale)
 
   const GSVector4i configured(cs.regs.X1.GetValue(), cs.regs.Y1.GetValue(), cs.regs.X2.GetValue(),
                               cs.regs.Y2.GetValue());
-  const GSVector4i output(cs.horizontal_display_start, cs.vertical_display_start, cs.horizontal_display_end,
-                          cs.vertical_display_end);
+  const GSVector4i output(unscale(cs.horizontal_display_start), cs.vertical_display_start,
+                          unscale(cs.horizontal_display_end), cs.vertical_display_end);
   const GSVector4i visible(cs.horizontal_visible_start, cs.vertical_visible_start, cs.horizontal_visible_end,
                            cs.vertical_visible_end);
   ImGui::SeparatorText("Display ranges");
@@ -4561,9 +4571,10 @@ void GPU::DrawDebugStateWindow(float scale)
     dl->AddRectFilled(origin, origin + size, ImGui::GetColorU32(ImGuiCol_FrameBg));
     static constexpr auto draw_range = [](ImDrawList* const dl, float scale, const ImVec2& origin, const ImVec2& size,
                                           const GSVector4i& rect, ImU32 color, float thickness) {
-      const ImVec2 start(origin.x + size.x * std::clamp(static_cast<float>(rect.x) / cs.horizontal_total, 0.0f, 1.0f),
+      const float horizontal_total = static_cast<float>(get_line_ticks());
+      const ImVec2 start(origin.x + size.x * std::clamp(static_cast<float>(rect.x) / horizontal_total, 0.0f, 1.0f),
                          origin.y + size.y * std::clamp(static_cast<float>(rect.y) / cs.vertical_total, 0.0f, 1.0f));
-      const ImVec2 end(origin.x + size.x * std::clamp(static_cast<float>(rect.z) / cs.horizontal_total, 0.0f, 1.0f),
+      const ImVec2 end(origin.x + size.x * std::clamp(static_cast<float>(rect.z) / horizontal_total, 0.0f, 1.0f),
                        origin.y + size.y * std::clamp(static_cast<float>(rect.w) / cs.vertical_total, 0.0f, 1.0f));
       dl->AddRect(start, end, color, 0.0f, thickness * scale);
     };
