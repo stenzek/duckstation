@@ -4252,17 +4252,15 @@ void FullscreenUI::DrawCPUOverclockSetting(SettingsInterface* bsi, std::string_v
                                            bool enabled /* = true */)
 {
   // I hate having a function for this, but thankfully it'll disappear with the FullscreenUI rewrite.
-  static constexpr int MIN_VALUE = 10;
-  static constexpr int MAX_VALUE = 1000;
-  static constexpr int STEP_VALUE = 1;
+  static constexpr int STEP_VALUE = 10;
   static constexpr int DEFAULT_VALUE = 100;
 
   const bool game_settings = IsEditingGameSettings(bsi);
   const bool has_value = !game_settings || bsi->ContainsValue(Settings::CPU_SECTION_NAME, "OverclockNumerator") ||
                          bsi->ContainsValue(Settings::CPU_SECTION_NAME, "OverclockDenominator");
-  const int effective_value = static_cast<int>(Settings::CPUOverclockFractionToPercent(
+  const u32 effective_value = Settings::CPUOverclockFractionToPercent(
     GetEffectiveUIntSetting(bsi, Settings::CPU_SECTION_NAME, "OverclockNumerator", 1),
-    GetEffectiveUIntSetting(bsi, Settings::CPU_SECTION_NAME, "OverclockDenominator", 1)));
+    GetEffectiveUIntSetting(bsi, Settings::CPU_SECTION_NAME, "OverclockDenominator", 1));
 
   TinyString sstr;
   if (has_value)
@@ -4296,7 +4294,7 @@ void FullscreenUI::DrawCPUOverclockSetting(SettingsInterface* bsi, std::string_v
   ImGui::Text("%s: ", FSUI_CSTR("Value Range"));
   ImGui::PopFont();
   ImGui::SameLine();
-  ImGui::Text("%d%% - %d%%", MIN_VALUE, MAX_VALUE);
+  ImGui::Text("%u%% - %u%%", Settings::MIN_CPU_OVERCLOCK_PERCENT, Settings::MAX_CPU_OVERCLOCK_PERCENT);
   ImGui::PushFont(UIStyle.Font, UIStyle.MediumLargeFontSize, UIStyle.BoldFontWeight);
   ImGui::Text("%s: ", FSUI_CSTR("Default Value"));
   ImGui::PopFont();
@@ -4307,7 +4305,7 @@ void FullscreenUI::DrawCPUOverclockSetting(SettingsInterface* bsi, std::string_v
 
   ResetFocusHere();
 
-  int dlg_value = effective_value;
+  u32 dlg_value = effective_value;
   bool dlg_value_changed = false;
 
   char str_value[32];
@@ -4326,7 +4324,7 @@ void FullscreenUI::DrawCPUOverclockSetting(SettingsInterface* bsi, std::string_v
                               (std::exchange(activate_manual_input, false) ? ImGuiInputTextFlags_AlwaysActivate :
                                                                              ImGuiInputTextFlags_None)))
     {
-      dlg_value = StringUtil::FromChars<int>(str_value).value_or(dlg_value);
+      dlg_value = StringUtil::FromChars<u32>(str_value).value_or(dlg_value);
       dlg_value_changed = true;
     }
     HandleOnScreenKeyboard(OnScreenKeyboardMode::Numeric, false, false);
@@ -4371,7 +4369,7 @@ void FullscreenUI::DrawCPUOverclockSetting(SettingsInterface* bsi, std::string_v
 
   if (dlg_value_changed)
   {
-    dlg_value = std::clamp(dlg_value, MIN_VALUE, MAX_VALUE);
+    dlg_value = std::clamp(dlg_value, Settings::MIN_CPU_OVERCLOCK_PERCENT, Settings::MAX_CPU_OVERCLOCK_PERCENT);
     if (game_settings && dlg_value == DEFAULT_VALUE)
     {
       bsi->DeleteValue(Settings::CPU_SECTION_NAME, "OverclockNumerator");
@@ -4380,7 +4378,7 @@ void FullscreenUI::DrawCPUOverclockSetting(SettingsInterface* bsi, std::string_v
     else
     {
       u32 new_numerator, new_denominator;
-      Settings::CPUOverclockPercentToFraction(static_cast<u32>(dlg_value), &new_numerator, &new_denominator);
+      Settings::CPUOverclockPercentToFraction(dlg_value, &new_numerator, &new_denominator);
       bsi->SetUIntValue(Settings::CPU_SECTION_NAME, "OverclockNumerator", new_numerator);
       bsi->SetUIntValue(Settings::CPU_SECTION_NAME, "OverclockDenominator", new_denominator);
     }

@@ -740,6 +740,7 @@ struct Settings : public GPUSettings
 
   // Above ~6340%, one second of CPU ticks overflows a TickCount, breaking every rate derived from it. Long delays are
   // saturated by System::ScaleAndClampTicksToOverclock(), but that can't fix rates, so the overclock is capped below.
+  static constexpr u32 MIN_CPU_OVERCLOCK_PERCENT = 10;
   static constexpr u32 MAX_CPU_OVERCLOCK_PERCENT = 5000;
 
   static constexpr u8 DEFAULT_CDROM_READAHEAD_SECTORS = 8;

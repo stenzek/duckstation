@@ -16,9 +16,7 @@
 
 #include "moc_consolesettingswidget.cpp"
 
-static constexpr const u16 CPU_CLOCK_SPEED_PRESETS[] = {50, 100, 200, 300, 400, 500};
-static constexpr int MIN_CPU_CLOCK_SPEED_PERCENT = 10;
-static constexpr int MAX_CPU_CLOCK_SPEED_PERCENT = 1000;
+static constexpr const u16 CPU_CLOCK_SPEED_PRESETS[] = {50, 100, 200, 300, 400, 500, 1000};
 static constexpr int CPU_CLOCK_SPEED_STEP = 10;
 
 ConsoleSettingsWidget::ConsoleSettingsWidget(SettingsWindow* dialog, QWidget* parent)
@@ -202,7 +200,8 @@ ConsoleSettingsWidget::ConsoleSettingsWidget(SettingsWindow* dialog, QWidget* pa
        "if the last disc in the game is already selected. <strong>Does not work for all games.</strong>"));
 
   m_ui.cpuClockSpeedIcon->setPixmap(QIcon(QStringLiteral(":/icons/monochrome/svg/dashboard-3-line.svg")).pixmap(16));
-  m_ui.cpuClockSpeed->setRange(MIN_CPU_CLOCK_SPEED_PERCENT, MAX_CPU_CLOCK_SPEED_PERCENT);
+  m_ui.cpuClockSpeed->setRange(static_cast<int>(Settings::MIN_CPU_OVERCLOCK_PERCENT),
+                               static_cast<int>(Settings::MAX_CPU_OVERCLOCK_PERCENT));
   m_ui.cpuClockSpeed->setStep(CPU_CLOCK_SPEED_STEP);
   for (const u16 percent : CPU_CLOCK_SPEED_PRESETS)
     m_ui.cpuClockSpeed->addPreset(percent);

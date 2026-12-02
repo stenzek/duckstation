@@ -263,8 +263,8 @@ u32 Settings::CPUOverclockFractionToPercent(u32 numerator, u32 denominator)
 
 void Settings::SetCPUOverclockPercent(u32 percent)
 {
-  CPUOverclockPercentToFraction(std::min(percent, MAX_CPU_OVERCLOCK_PERCENT), &cpu_overclock_numerator,
-                                &cpu_overclock_denominator);
+  CPUOverclockPercentToFraction(std::clamp(percent, MIN_CPU_OVERCLOCK_PERCENT, MAX_CPU_OVERCLOCK_PERCENT),
+                                &cpu_overclock_numerator, &cpu_overclock_denominator);
 }
 
 u32 Settings::GetCPUOverclockPercent() const
