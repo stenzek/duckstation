@@ -517,6 +517,9 @@ struct SettingAccessor<QSpinBox>
   template<typename F>
   static void connectValueChanged(QSpinBox* widget, F func)
   {
+    // Don't save/apply intermediate values while the user is typing.
+    widget->setKeyboardTracking(false);
+
     if (!isNullable(widget))
     {
       widget->connect(widget, &QSpinBox::valueChanged, func);
@@ -653,6 +656,9 @@ struct SettingAccessor<QDoubleSpinBox>
   template<typename F>
   static void connectValueChanged(QDoubleSpinBox* widget, F func)
   {
+    // Don't save/apply intermediate values while the user is typing.
+    widget->setKeyboardTracking(false);
+
     if (!isNullable(widget))
     {
       widget->connect(widget, &QDoubleSpinBox::valueChanged, func);
