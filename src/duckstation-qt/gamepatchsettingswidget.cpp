@@ -64,7 +64,6 @@ GamePatchDetailsWidget::GamePatchDetailsWidget(const Cheats::CodeInfo& info, boo
   else if (info.HasOptionRange())
   {
     QSpinBox* sb = new QSpinBox(this);
-    QtUtils::FixSpinBoxTextMargins(sb);
     sb->setRange(info.option_range_start, info.option_range_end);
     sb->setValue(
       static_cast<int>(si->GetUIntValue(Cheats::PATCHES_CONFIG_SECTION, m_name.c_str(), info.option_range_start)));

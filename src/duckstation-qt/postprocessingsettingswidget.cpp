@@ -104,7 +104,6 @@ PostProcessingChainConfigWidget::PostProcessingChainConfigWidget(SettingsWindow*
   if (section == PostProcessing::Config::DISPLAY_CHAIN_SECTION_NAME)
   {
     // Not bound, since the chain has to be reloaded when it changes, and it uses the chain's settings layer.
-    QtUtils::FixSpinBoxTextMargins(m_ui.subframeCount);
     m_ui.subframeCount->setMaximum(PostProcessing::Config::MAX_SUBFRAME_COUNT);
     {
       const auto lock = Core::GetSettingsLock();
@@ -623,7 +622,6 @@ PostProcessingOverlayConfigWidget::PostProcessingOverlayConfigWidget(SettingsWin
   SettingsInterface* sif = dialog->getSettingsInterface();
 
   m_ui.setupUi(this);
-  QtUtils::FixSpinBoxTextMargins(this);
 
   SettingWidgetBinder::BindWidgetToFolderSetting(sif, m_ui.overlaysDirectory, m_ui.overlaysDirectoryBrowse,
                                                  tr("Select Overlays Directory"), m_ui.overlaysDirectoryMore,

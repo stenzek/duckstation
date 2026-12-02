@@ -83,11 +83,7 @@ QWidget* CheatListOptionDelegate::createEditor(QWidget* parent, const QStyleOpti
   if (data.typeId() == QMetaType::QString)
     return new QComboBox(parent);
   else if (data.typeId() == QMetaType::UInt)
-  {
-    QSpinBox* sb = new QSpinBox(parent);
-    QtUtils::FixSpinBoxTextMargins(sb);
-    return sb;
-  }
+    return new QSpinBox(parent);
   else
     return QStyledItemDelegate::createEditor(parent, option, index);
 }
@@ -815,7 +811,6 @@ CheatCodeEditorDialog::CheatCodeEditorDialog(QWidget* parent, SettingsWindow* di
   : QDialog(parent), m_dialog(dialog), m_existing_codes(existing_codes), m_cheats(cheats), m_code(std::move(code))
 {
   m_ui.setupUi(this);
-  QtUtils::FixSpinBoxTextMargins(this);
   if (!cheats)
   {
     // wider, to fit the setting overrides

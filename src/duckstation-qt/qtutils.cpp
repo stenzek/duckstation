@@ -432,15 +432,6 @@ void QtUtils::StyleChildMenus(QWidget* widget)
     StylePopupMenu(menu);
 }
 
-void QtUtils::FixSpinBoxTextMargins(QWidget* widget)
-{
-  if (!QtHost::HasGlobalStylesheet())
-    return;
-
-  for (QLineEdit* line_edit : widget->findChildren<QLineEdit*>(u"qt_spinbox_lineedit"_s))
-    line_edit->setTextMargins(6, 0, 0, 0);
-}
-
 QMenu* QtUtils::NewPopupMenu(QWidget* parent, bool delete_on_close /*= true*/)
 {
   QMenu* menu = new QMenu(parent);

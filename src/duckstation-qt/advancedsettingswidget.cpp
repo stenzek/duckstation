@@ -68,10 +68,8 @@ AdvancedSettingsWidget::AdvancedSettingsWidget(SettingsWindow* dialog, QWidget* 
                                                "ShowFrameNumber", false);
   SettingWidgetBinder::BindWidgetToIntSetting(sif, m_ui.cdromReadaheadSectors, Settings::CDROM_SECTION_NAME,
                                               "ReadaheadSectors", Settings::DEFAULT_CDROM_READAHEAD_SECTORS);
-  QtUtils::FixSpinBoxTextMargins(m_ui.cdromReadaheadSectors);
   SettingWidgetBinder::BindWidgetToIntSetting(sif, m_ui.cdromHostReadSpeed, Settings::CDROM_SECTION_NAME,
                                               "HostReadSpeed", 8);
-  QtUtils::FixSpinBoxTextMargins(m_ui.cdromHostReadSpeed);
   SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.cdromIgnoreHostSubcode, Settings::CDROM_SECTION_NAME,
                                                "IgnoreHostSubcode", false);
 
