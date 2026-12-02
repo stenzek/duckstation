@@ -411,7 +411,8 @@ protected:
     CPU::g_state.cop0_regs.sr.bits = 0;
     CPU::g_state.pending_ticks = 0;
     TimingEvents::Initialize();
-    System::UpdateOverclock();
+    System::UpdateOverclock(g_settings.cpu_overclock_numerator, g_settings.cpu_overclock_denominator,
+                            g_settings.cpu_overclock_active);
     DeactivateAllEvents();
     TimingEvents::Reset();
     InterruptController::Reset();
@@ -557,6 +558,35 @@ protected:
   Settings m_old_settings;
   u32 m_cpu_percent = 100;
 };
+
+// Slowing the CPU with less than a sample pending mustn't count those old-speed ticks as several samples at the new
+// one.
+TEST_F(SPUHardwareTest, ClockChangeDropsPartialSampleTicks)
+{
+  const auto set_percent = [](u32 percent) {
+    g_settings.cpu_overclock_enable = (percent != 100);
+    g_settings.SetCPUOverclockPercent(percent);
+    g_settings.UpdateOverclockActive();
+  };
+
+  // Start at 1000%, as the event's period is only set on initialization.
+  SPU::Shutdown();
+  set_percent(1000);
+  SPU::Initialize();
+  CPU::AddPendingTicks(5000); // two thirds of a sample at 1000%
+  ASSERT_LT(CPU::GetPendingTicks(), CPU::g_state.downcount);
+  SPU::GeneratePendingSamples(); // at the old speed, as System::UpdateOverclock() does
+
+  set_percent(100);
+  SPU::CPUClockChanged();
+
+  const TimingEvent* tick_event = *TimingEvents::GetHeadEventPtr();
+  while (tick_event && std::strcmp(tick_event->GetName(), "SPU Sample") != 0)
+    tick_event = tick_event->next;
+  ASSERT_NE(tick_event, nullptr);
+  EXPECT_EQ(tick_event->GetTicksSinceLastExecution(), 0);
+  EXPECT_GE(tick_event->GetTicksUntilNextExecution(), 768);
+}
 
 TEST_F(SPUHardwareTest, DecayCrossesSustainThreshold)
 {

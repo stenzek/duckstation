@@ -1177,11 +1177,26 @@ void CDROM::SetReadaheadSectors(u32 readahead_sectors)
     CDROMAsyncReader::QueueReadSector(s_state.requested_lba);
 }
 
-void CDROM::CPUClockChanged()
+void CDROM::CPUClockChanged(u32 old_numerator, u32 old_denominator, bool old_active)
 {
-  // reschedule the disc read event
+  // Drive timings are in base clock ticks, so convert the time left from the old clock speed to the new one.
+  const auto convert = [&](TickCount ticks) {
+    const u64 base_ticks = old_active ? (static_cast<u64>(std::max(ticks, 0)) * old_denominator / old_numerator) :
+                                        static_cast<u64>(std::max(ticks, 0));
+    return System::ScaleAndClampTicksToOverclock(
+      static_cast<TickCount>(std::min<u64>(base_ticks, std::numeric_limits<TickCount>::max())));
+  };
+  for (TimingEvent* event : {&s_state.drive_event, &s_state.command_second_response_event})
+  {
+    if (event->IsActive())
+      event->Schedule(convert(event->GetTicksUntilNextExecution()));
+  }
+
+  // Reads reschedule at the sector rate, and seeks report their position from the fraction of the interval left.
   if (IsReadingOrPlaying())
     s_state.drive_event.SetInterval(System::ScaleAndClampTicksToOverclock(GetTicksForRead()));
+  else if (s_state.drive_event.IsActive())
+    s_state.drive_event.SetInterval(convert(s_state.drive_event.GetInterval()));
 }
 
 u8 CDROM::ReadRegister(u32 offset)

@@ -278,7 +278,8 @@ ALWAYS_INLINE_RELEASE TickCount UnscaleTicksToOverclock(TickCount ticks)
 }
 
 TickCount GetTicksPerSecond();
-void UpdateOverclock();
+/// Updates everything that depends on the CPU clock speed, after g_settings changed it from the given ratio.
+void UpdateOverclock(u32 old_numerator, u32 old_denominator, bool old_active);
 
 GlobalTicks GetGlobalTickCounter();
 u32 GetFrameNumber();

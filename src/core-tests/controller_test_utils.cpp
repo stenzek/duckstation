@@ -221,7 +221,8 @@ void ControllerSettingsTest::SetCanStartInAnalogMode(bool enabled)
 void PadTest::SetUpTestSuite()
 {
   TimingEvents::Initialize();
-  System::UpdateOverclock();
+  System::UpdateOverclock(g_settings.cpu_overclock_numerator, g_settings.cpu_overclock_denominator,
+                          g_settings.cpu_overclock_active);
   DeactivateAllEvents();
 }
 

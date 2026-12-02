@@ -467,6 +467,23 @@ TEST_F(GPUFrontend, OverclockedDotTimerIRQUsesGPUDots)
   EXPECT_NEAR(CPU::g_state.pending_ticks + crtc_event->GetTicksUntilNextExecution(), target_time, 1);
 }
 
+// Changing the clock speed keeps the beam at the same point in the line, which is now a different number of ticks.
+TEST_F(GPUFrontend, ClockChangeKeepsTheBeamPosition)
+{
+  CPU::g_state.pending_ticks = SystemTicksForGPUQuarterTicks(10 * 13650 + 1000 * 4);
+  GPU::SynchronizeCRTC(); // at the old speed, as System::UpdateOverclock() does
+
+  g_settings.cpu_overclock_active = true;
+  g_settings.cpu_overclock_numerator = 2;
+  g_settings.cpu_overclock_denominator = 1;
+  GPU::CPUClockChanged();
+
+  u32 tick, line;
+  GPU::GetBeamPosition(&tick, &line);
+  EXPECT_EQ(line, 10u);
+  EXPECT_NEAR(tick, 2000u, 2u);
+}
+
 TEST_F(GPUFrontend, ForcedVideoTimingUsesTheSelectedLineLength)
 {
   GPU::WriteRegister(4, 0x08000008); // PAL output on the fixture's NTSC console clock.

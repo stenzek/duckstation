@@ -583,7 +583,24 @@ void GPU::UpdateSettings(const Settings& old_settings)
 
 void GPU::CPUClockChanged()
 {
+  // The CRTC was brought up to date at the old clock speed. Lines are now a different number of ticks long, so keep the
+  // beam at the same point in its line. Double, because the product of two scaled line lengths can overflow 64 bits.
+  CRTCState& cs = s_locals.crtc_state;
+  const u64 old_line_subticks = GetCRTCLineSubTicks();
+  const u64 old_position = u64(cs.current_tick_in_scanline) * CRTC_SUBTICKS_PER_TICK + u64(cs.fractional_ticks);
   UpdateCRTCConfig();
+  if (old_line_subticks == 0) // not configured yet
+    return;
+
+  const u64 line_subticks = GetCRTCLineSubTicks();
+  const u64 position =
+    std::min(static_cast<u64>(static_cast<double>(old_position) * static_cast<double>(line_subticks) /
+                              static_cast<double>(old_line_subticks)),
+             line_subticks - 1);
+  cs.current_tick_in_scanline = static_cast<TickCount>(position / CRTC_SUBTICKS_PER_TICK);
+  cs.fractional_ticks = static_cast<TickCount>(position % CRTC_SUBTICKS_PER_TICK);
+  UpdateCRTCHBlankFlag();
+  RescheduleCRTC();
 }
 
 std::pair<u32, u32> GPU::GetFullDisplayResolution()

@@ -235,7 +235,8 @@ protected:
   static void SetUpTestSuite()
   {
     TimingEvents::Initialize();
-    System::UpdateOverclock();
+    System::UpdateOverclock(g_settings.cpu_overclock_numerator, g_settings.cpu_overclock_denominator,
+                            g_settings.cpu_overclock_active);
     DeactivateAllEvents();
   }
 
@@ -793,7 +794,7 @@ TEST_F(CDROMControllerTest, DisableReadSpeedupKeepsSaturatedSpeedChange)
   g_settings.cpu_overclock_enable = true;
   g_settings.SetCPUOverclockPercent(PERCENT);
   g_settings.UpdateOverclockActive();
-  CDROM::CPUClockChanged();
+  CDROM::CPUClockChanged(1, 1, false);
 
   ASSERT_EQ(Command(0x0E, {0x80}).cause, INT_ACK);
   Run(Seconds(2.0) * PERCENT / 100);
@@ -817,6 +818,60 @@ TEST_F(CDROMControllerTest, DisableReadSpeedupKeepsSaturatedSpeedChange)
   const TickCount until_next_sector = drive_event->GetTicksUntilNextExecution();
   CDROM::DisableReadSpeedup();
   EXPECT_EQ(drive_event->GetTicksUntilNextExecution(), until_next_sector);
+}
+
+// Changing the clock speed during a seek doesn't change how long it takes in real time.
+TEST_F(CDROMControllerTest, ClockChangeDuringSeekKeepsItsDuration)
+{
+  const auto seek_from_start = [this](GlobalTicks change_after, bool check_position) {
+    ASSERT_EQ(Command(0x02, {0x00, 0x02, 0x00}).cause, INT_ACK);
+    ASSERT_EQ(Command(0x15).cause, INT_ACK);
+    ASSERT_TRUE(WaitForInterrupt(Seconds(3.0)).has_value());
+
+    ASSERT_EQ(Command(0x02, {0x60, 0x00, 0x00}).cause, INT_ACK);
+    ASSERT_EQ(Command(0x15).cause, INT_ACK);
+    const GlobalTicks seek_time = m_command_time;
+    GlobalTicks change_time = 0;
+    if (change_after != 0)
+    {
+      Run(change_after - (Now() - seek_time));
+      const u8 minute_before = check_position ? Command(0x11).bytes.at(5) : 0; // GetlocP absolute minute, BCD
+      change_time = Now();
+      g_settings.cpu_overclock_enable = true;
+      g_settings.SetCPUOverclockPercent(400);
+      g_settings.UpdateOverclockActive();
+      CDROM::CPUClockChanged(1, 1, false);
+
+      // The head shouldn't jump back to the start of the seek. Commands during a seek suppress its INT2, so stop here.
+      if (check_position)
+      {
+        const u8 minute_after = Command(0x11).bytes.at(5);
+        EXPECT_GE(minute_before, 0x20);
+        EXPECT_TRUE(minute_after == minute_before || minute_after == minute_before + 1)
+          << std::hex << +minute_before << " " << +minute_after;
+        return;
+      }
+    }
+
+    const std::optional<Response> complete = WaitForInterrupt(Seconds(10.0));
+    ASSERT_TRUE(complete.has_value());
+    EXPECT_EQ(complete->cause, INT_COMPLETE);
+    m_last_duration =
+      (change_after != 0) ? ((change_time - seek_time) + (Now() - change_time) / 4) : (Now() - seek_time);
+  };
+
+  seek_from_start(0, false);
+  const GlobalTicks reference = m_last_duration;
+  ASSERT_GT(ToMilliseconds(reference), 200.0);
+  seek_from_start(reference / 2, false);
+
+  // Seek times vary by a few ms with the disc's rotation when they start, the same as without a clock change.
+  EXPECT_NEAR(ToMilliseconds(m_last_duration), ToMilliseconds(reference), 15.0);
+
+  g_settings.cpu_overclock_enable = false;
+  g_settings.UpdateOverclockActive();
+  CDROM::CPUClockChanged(4, 1, true);
+  seek_from_start(reference / 2, true);
 }
 
 // Hardware: a short seek written straight after an idle speed change finishes with the change, at ~550ms for single to

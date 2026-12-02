@@ -294,9 +294,10 @@ static constexpr const HotkeyInfo s_hotkey_list[] = {
    [](InputButtonEvent event) {
      if (event == InputButtonEvent::Released && System::IsValid() && !Achievements::IsHardcoreModeActive())
      {
+       const bool was_active = g_settings.cpu_overclock_active;
        g_settings.cpu_overclock_enable = !g_settings.cpu_overclock_enable;
        g_settings.UpdateOverclockActive();
-       System::UpdateOverclock();
+       System::UpdateOverclock(g_settings.cpu_overclock_numerator, g_settings.cpu_overclock_denominator, was_active);
 
        if (g_settings.cpu_overclock_enable)
        {

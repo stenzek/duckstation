@@ -18,6 +18,8 @@ void SetGate(u32 timer, bool state);
 
 void DrawDebugStateWindow(float scale);
 
+/// Brings the counters up to date, called with the old clock speed before it changes.
+void SynchronizeSysClk();
 void CPUClocksChanged();
 
 // dot clock/hblank/sysclk div 8

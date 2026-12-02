@@ -87,7 +87,8 @@ void ExecutionModeTest::SetUpTestSuite()
   TimingEvents::Initialize();
   // EXP1 code reads go to the PIO device.
   ASSERT_TRUE(PIO::Initialize(&error)) << error.GetDescription();
-  System::UpdateOverclock();
+  System::UpdateOverclock(g_settings.cpu_overclock_numerator, g_settings.cpu_overclock_denominator,
+                          g_settings.cpu_overclock_active);
   Bus::Reset();
 
   // Otherwise the interpreter stays on the debug dispatcher waiting for the entry point.

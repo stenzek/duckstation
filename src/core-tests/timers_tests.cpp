@@ -45,7 +45,8 @@ protected:
   {
     // The max slice ticks come from System. Updating it schedules the SPU/GPU events too, which we can't run.
     TimingEvents::Initialize();
-    System::UpdateOverclock();
+    System::UpdateOverclock(g_settings.cpu_overclock_numerator, g_settings.cpu_overclock_denominator,
+                            g_settings.cpu_overclock_active);
     DeactivateAllEvents();
   }
 
@@ -80,7 +81,8 @@ protected:
     g_settings.UpdateOverclockActive();
 
     // This puts the other events back, and takes ours out with them.
-    System::UpdateOverclock();
+    System::UpdateOverclock(g_settings.cpu_overclock_numerator, g_settings.cpu_overclock_denominator,
+                            g_settings.cpu_overclock_active);
     DeactivateAllEvents();
     Timers::Reset();
   }
@@ -122,6 +124,32 @@ protected:
 };
 
 } // namespace
+
+// Changing the clock speed counts the time before the change at the old speed, and the next IRQ at the new one.
+TEST_F(TimersTest, ClockChangeCountsElapsedTicksAtTheOldSpeed)
+{
+  SetOverclock(true); // 350%
+  Timers::WriteRegister(TIMER2 + REG_TARGET, 1000);
+  Timers::WriteRegister(TIMER2 + REG_MODE, MODE_IRQ_AT_TARGET);
+  Run(700); // 200 counts at 350%
+
+  const u32 old_numerator = g_settings.cpu_overclock_numerator;
+  const u32 old_denominator = g_settings.cpu_overclock_denominator;
+  g_settings.cpu_overclock_enable = false;
+  g_settings.SetCPUOverclockPercent(100);
+  g_settings.UpdateOverclockActive();
+  System::UpdateOverclock(old_numerator, old_denominator, true);
+
+  // Other components schedule their events too, so find ours by name.
+  const TimingEvent* sysclk_event = *TimingEvents::GetHeadEventPtr();
+  while (sysclk_event && std::strcmp(sysclk_event->GetName(), "Timer SysClk Interrupt") != 0)
+    sysclk_event = sysclk_event->next;
+  ASSERT_NE(sysclk_event, nullptr);
+
+  const u32 counter = Timers::ReadRegister(TIMER2 + REG_COUNTER);
+  EXPECT_NEAR(counter, 200u, 1u);
+  EXPECT_NEAR(sysclk_event->GetTicksUntilNextExecution(), static_cast<TickCount>(1000 - counter), 2);
+}
 
 // Gate changes on a GPU-clocked timer used to reschedule the sysclk event from counters which weren't up to date,
 // pushing the IRQ back each time.
@@ -454,7 +482,8 @@ TEST_F(TimersTest, GetTicksUntilIRQ)
 TEST_F(TimersTest, GPUClockedTimerWriteReschedulesCRTC)
 {
   // Brings back the CRTC event, at the end of the frame. It's fine as long as it doesn't get to run.
-  System::UpdateOverclock();
+  System::UpdateOverclock(g_settings.cpu_overclock_numerator, g_settings.cpu_overclock_denominator,
+                          g_settings.cpu_overclock_active);
 
   const TimingEvent* crtc_event = FindCRTCEvent();
   ASSERT_NE(crtc_event, nullptr);

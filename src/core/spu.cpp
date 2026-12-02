@@ -561,6 +561,10 @@ void SPU::CPUClockChanged()
   s_state.cpu_ticks_per_spu_tick = System::ScaleTicksToOverclock(SYSCLK_TICKS_PER_SPU_TICK);
   s_state.cpu_tick_divider = static_cast<TickCount>(g_settings.cpu_overclock_numerator * SYSCLK_TICKS_PER_SPU_TICK);
   s_state.ticks_carry = 0;
+
+  // Samples were generated at the old clock speed, but less than one may have been pending. Drop those ticks along
+  // with the carry, otherwise they'd count at the new speed.
+  s_state.tick_event.Deactivate();
   UpdateEventInterval();
 }
 

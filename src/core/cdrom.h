@@ -37,7 +37,7 @@ bool HasNonStandardOrReplacementSubQ();
 // nullopt = automatic
 void SetLidState(bool manual_control, bool manual_state);
 
-void CPUClockChanged();
+void CPUClockChanged(u32 old_numerator, u32 old_denominator, bool old_active);
 
 // I/O
 u8 ReadRegister(u32 offset);

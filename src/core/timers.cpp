@@ -152,9 +152,16 @@ bool Timers::DoState(StateWrapper& sw)
   return !sw.HasError();
 }
 
+void Timers::SynchronizeSysClk()
+{
+  s_state.sysclk_event.InvokeEarlyNoReschedule();
+}
+
 void Timers::CPUClocksChanged()
 {
+  // The counters were brought up to date at the old clock speed, but the next interrupt is still in its ticks.
   s_state.sysclk_ticks_carry = 0;
+  UpdateSysClkEvent();
 }
 
 bool Timers::IsUsingExternalClock(u32 timer)
