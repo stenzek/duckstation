@@ -209,6 +209,8 @@ static bool ParseSettingOverride(CodeMetadata* metadata, const std::string_view 
 static std::optional<CodeOption> ParseOption(const std::string_view value);
 static bool ParseOptionRange(const std::string_view value, u16* out_range_start, u16* out_range_end);
 static std::string_view StripComment(const std::string_view line);
+static std::string EscapeComment(const std::string_view value);
+static std::string UnescapeComment(const std::string_view value);
 static void ParseFile(CheatCodeList* dst_list, const std::string_view file_contents);
 
 static Cheats::FileFormat DetectFileFormat(const std::string_view file_contents);
@@ -653,15 +655,15 @@ std::string Cheats::FormatCodeForFile(const CodeInfo& code)
   auto appender = std::back_inserter(buf);
   fmt::format_to(appender, "[{}]\n", code.name);
   if (!code.author.empty())
-    fmt::format_to(appender, "Author = {}\n", code.author);
+    fmt::format_to(appender, "Author = {}\n", EscapeComment(code.author));
   if (!code.description.empty())
-    fmt::format_to(appender, "Description = {}\n", code.description);
+    fmt::format_to(appender, "Description = {}\n", EscapeComment(code.description));
   fmt::format_to(appender, "Type = {}\n", GetTypeName(code.type));
   fmt::format_to(appender, "Activation = {}\n", GetActivationName(code.activation));
   if (code.HasOptionChoices())
   {
     for (const CodeOption& opt : code.options)
-      fmt::format_to(appender, "Option = {}:{}\n", opt.first, opt.second);
+      fmt::format_to(appender, "Option = {}:{}\n", EscapeComment(opt.first), opt.second);
   }
   else if (code.HasOptionRange())
   {
@@ -1473,13 +1475,9 @@ bool Cheats::ExtractCodeInfo(CodeInfoList* dst, std::string_view file_data, bool
     }
 
     // strip comments off end of lines
-    const std::string_view::size_type comment_pos = linev.find_last_of("#;");
-    if (comment_pos != std::string_view::npos)
-    {
-      linev = StringUtil::StripWhitespace(linev.substr(0, comment_pos));
-      if (linev.empty())
-        continue;
-    }
+    linev = StripComment(linev);
+    if (linev.empty())
+      continue;
 
     // metadata?
     if (linev.find('=') != std::string_view::npos)
@@ -1498,11 +1496,11 @@ bool Cheats::ExtractCodeInfo(CodeInfoList* dst, std::string_view file_data, bool
 
       if (key == "Description")
       {
-        current_code.description = value;
+        current_code.description = UnescapeComment(value);
       }
       else if (key == "Author")
       {
-        current_code.author = value;
+        current_code.author = UnescapeComment(value);
       }
       else if (key == "Type")
       {
@@ -1723,13 +1721,9 @@ void Cheats::ParseFile(CheatCodeList* dst_list, const std::string_view file_cont
     }
 
     // strip comments off end of lines
-    const std::string_view::size_type comment_pos = linev.find_last_of("#;");
-    if (comment_pos != std::string_view::npos)
-    {
-      linev = StringUtil::StripWhitespace(linev.substr(0, comment_pos));
-      if (linev.empty())
-        continue;
-    }
+    linev = StripComment(linev);
+    if (linev.empty())
+      continue;
 
     // metadata?
     if (linev.find('=') != std::string_view::npos)
@@ -1878,7 +1872,7 @@ std::optional<Cheats::CodeOption> Cheats::ParseOption(const std::string_view val
     const std::optional<u32> opt_value =
       StringUtil::FromCharsWithOptionalBase<u32>(StringUtil::StripWhitespace(value.substr(pos + 1)));
     if (opt_value.has_value())
-      ret = CodeOption(opt_name, opt_value.value());
+      ret = CodeOption(UnescapeComment(opt_name), opt_value.value());
   }
   return ret;
 }
@@ -1906,7 +1900,28 @@ bool Cheats::ParseOptionRange(const std::string_view value, u16* out_range_start
 
 std::string_view Cheats::StripComment(const std::string_view line)
 {
-  return StringUtil::StripWhitespace(line.substr(0, line.find_first_of("#;")));
+  // comments start at the first # or ; that is not escaped with a backslash
+  size_t pos = line.find_first_of("#;");
+  while (pos != std::string_view::npos && pos > 0 && line[pos - 1] == '\\')
+    pos = line.find_first_of("#;", pos + 1);
+
+  return StringUtil::StripWhitespace(line.substr(0, pos));
+}
+
+std::string Cheats::EscapeComment(const std::string_view value)
+{
+  std::string ret(value);
+  StringUtil::ReplaceAll(&ret, ";", "\\;");
+  StringUtil::ReplaceAll(&ret, "#", "\\#");
+  return ret;
+}
+
+std::string Cheats::UnescapeComment(const std::string_view value)
+{
+  std::string ret(value);
+  StringUtil::ReplaceAll(&ret, "\\;", ";");
+  StringUtil::ReplaceAll(&ret, "\\#", "#");
+  return ret;
 }
 
 //////////////////////////////////////////////////////////////////////////

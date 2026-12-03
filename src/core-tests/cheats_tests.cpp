@@ -127,6 +127,40 @@ TEST(Cheats, ParseCodeInfo)
             ".org 0x80010000\naddiu t0, zero, 1\n");
 }
 
+TEST(Cheats, ParseAndFormatCodeInfoEscapedComments)
+{
+  static constexpr std::string_view input = "[Code]\n"
+                                            "Author = A\\#1\n"
+                                            "Description = One\\; two \\# three\n"
+                                            "Type = Gameshark\n"
+                                            "Activation = EndFrame\n"
+                                            "Option = Garnet\\Dagger\\;:2\n"
+                                            "80010000 0001\n";
+
+  Cheats::CodeInfoList codes;
+  Error error;
+  ASSERT_TRUE(Cheats::ImportCodesFromString(&codes, input, Cheats::FileFormat::DuckStation, true, &error))
+    << error.GetDescription();
+  ASSERT_EQ(codes.size(), 1u);
+
+  const Cheats::CodeInfo& code = codes.front();
+  EXPECT_EQ(code.author, "A#1");
+  EXPECT_EQ(code.description, "One; two # three");
+  ASSERT_EQ(code.options.size(), 1u);
+  EXPECT_EQ(code.options[0], Cheats::CodeOption("Garnet\\Dagger;", 0x2));
+
+  // writing the code back out should escape them again
+  EXPECT_EQ(Cheats::FormatCodeForFile(code), input);
+
+  // unescaped markers still start a comment
+  codes.clear();
+  ASSERT_TRUE(Cheats::ImportCodesFromString(&codes, "[Code]\nDescription = One\\; two; three # four\n80010000 0001\n",
+                                            Cheats::FileFormat::DuckStation, true, &error))
+    << error.GetDescription();
+  ASSERT_EQ(codes.size(), 1u);
+  EXPECT_EQ(codes.front().description, "One; two");
+}
+
 TEST(Cheats, ParseAndFormatCodeInfoOverrides)
 {
   static constexpr std::string_view input = "[Widescreen]\n"
