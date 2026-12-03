@@ -856,6 +856,7 @@ void Settings::SerializePGXPSettings(SettingsAccessor& intf)
   BOOL_SETTING(gpu_pgxp_depth_buffer, GPU_SECTION_NAME, "PGXPDepthBuffer", false);
   BOOL_SETTING(gpu_pgxp_disable_2d, GPU_SECTION_NAME, "PGXPDisableOn2DPolygons", false);
   BOOL_SETTING(gpu_pgxp_transparent_depth, GPU_SECTION_NAME, "PGXPTransparentDepthTest", false);
+  BOOL_SETTING(gpu_pgxp_enable_patches, GPU_SECTION_NAME, "PGXPEnablePatches", true);
   ENUM_SETTING(gpu_pgxp_normalize_depth_mode, GPU_SECTION_NAME, "PGXPNormalizeDepth",
                GPUPGXPDepthNormalizationMode::Automatic, &ParsePGXPDepthNormalizationModeName);
   gpu_pgxp_normalize_depth = (gpu_pgxp_normalize_depth_mode >= GPUPGXPDepthNormalizationMode::DepthBufferOnly);

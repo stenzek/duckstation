@@ -1317,6 +1317,15 @@ void System::ApplySettings(bool display_osd_messages)
         LoadSettings(false);
     }
 
+    // Reload patches if PGXP is toggled, since some patches are enabled with it.
+    if (g_settings.UsingPGXPPatches() != old_settings.UsingPGXPPatches())
+    {
+      const bool had_setting_overrides = Cheats::HasAnySettingOverrides();
+      Cheats::ReloadCheats(false, true, false, true, true);
+      if (had_setting_overrides != Cheats::HasAnySettingOverrides())
+        LoadSettings(false);
+    }
+
     // Reload patches if widescreen rendering setting changed.
     if (g_settings.gpu_widescreen_rendering != old_settings.gpu_widescreen_rendering ||
         (g_settings.gpu_widescreen_rendering && g_settings.display_aspect_ratio != old_settings.display_aspect_ratio) ||

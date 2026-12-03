@@ -688,6 +688,8 @@ std::string Cheats::FormatCodeForFile(const CodeInfo& code)
     fmt::format_to(appender, "OverrideVRAMSize = {}\n", Settings::GetGPUVRAMSizeName(code.override_vram_size.value()));
   if (code.disallow_for_achievements)
     fmt::format_to(appender, "DisallowForAchievements = true\n");
+  if (code.enable_with_pgxp)
+    fmt::format_to(appender, "EnableWithPGXP = true\n");
 
   // remove trailing whitespace
   std::string_view code_body = code.body;
@@ -920,6 +922,10 @@ bool Cheats::AreAnyPatchesEnabled()
 
   // Look for widescreen patches.
   if (GetWantedAspectRatio().has_value())
+    return true;
+
+  // Look for PGXP patches.
+  if (g_settings.UsingPGXPPatches())
     return true;
 
   // Only in the gameini.
@@ -1171,6 +1177,20 @@ void Cheats::UpdateActiveCodes(bool reload_enabled_list, bool verbose, bool verb
     const std::optional<DisplayAspectRatio> wanted_ar = GetWantedAspectRatio();
     s_locals.has_widescreen_patch =
       wanted_ar.has_value() && EnableWidescreenPatch(s_locals.patch_codes, hc_mode_active, wanted_ar.value());
+
+    // Patches that fix games under PGXP are enabled whenever PGXP is.
+    if (g_settings.UsingPGXPPatches())
+    {
+      for (const std::unique_ptr<CheatCode>& p : s_locals.patch_codes)
+      {
+        if (p->GetMetadata().enable_with_pgxp &&
+            std::ranges::find(s_locals.enabled_patches, p->GetName()) == s_locals.enabled_patches.end())
+        {
+          INFO_LOG("Enabling PGXP patch: {}", p->GetName());
+          s_locals.enabled_patches.push_back(p->GetName());
+        }
+      }
+    }
     s_locals.active_patch_count =
       EnablePatches(s_locals.patch_codes, s_locals.enabled_patches, PATCHES_CONFIG_SECTION, hc_mode_active);
     s_locals.active_cheat_count = AreCheatsEnabled() ? EnablePatches(s_locals.cheat_codes, s_locals.enabled_cheats,
@@ -1853,6 +1873,10 @@ bool Cheats::ParseSettingOverride(CodeMetadata* metadata, const std::string_view
   else if (key == "DisallowForAchievements")
   {
     metadata->disallow_for_achievements = StringUtil::FromChars<bool>(value).value_or(false);
+  }
+  else if (key == "EnableWithPGXP")
+  {
+    metadata->enable_with_pgxp = StringUtil::FromChars<bool>(value).value_or(false);
   }
   else
   {

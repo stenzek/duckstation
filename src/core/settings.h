@@ -434,6 +434,7 @@ struct Settings : public GPUSettings
   bool gpu_dump_fast_replay_mode : 1 = false;
   bool gpu_pgxp_preserve_proj_fp : 1 = false;
   bool gpu_pgxp_normalize_depth : 1 = false;
+  bool gpu_pgxp_enable_patches : 1 = true;
 
   // achievements
   bool achievements_enabled : 1 = false;
@@ -508,6 +509,8 @@ struct Settings : public GPUSettings
   bool enable_gdb_server = false;
 
   ALWAYS_INLINE bool IsRunaheadEnabled() const { return (runahead_frames > 0); }
+
+  ALWAYS_INLINE bool UsingPGXPPatches() const { return (gpu_pgxp_enable && gpu_pgxp_enable_patches); }
 
   /// Returns the default type for the specified port.
   ALWAYS_INLINE static ControllerType GetDefaultControllerType(u32 pad)
