@@ -31,15 +31,6 @@ static QCheckBox* addBooleanTweakOption(SettingsWindow* dialog, QTableWidget* ta
   return cb;
 }
 
-static QCheckBox* setBooleanTweakOption(QTableWidget* table, int row, bool value)
-{
-  QWidget* widget = table->cellWidget(row, 1);
-  QCheckBox* cb = qobject_cast<QCheckBox*>(widget);
-  Assert(cb);
-  cb->setChecked(value);
-  return cb;
-}
-
 static QSpinBox* addIntRangeTweakOption(SettingsWindow* dialog, QTableWidget* table, QString name, std::string section,
                                         std::string key, int min_value, int max_value, int default_value,
                                         const QString& suffix = QString())
@@ -65,15 +56,6 @@ static QSpinBox* addIntRangeTweakOption(SettingsWindow* dialog, QTableWidget* ta
   }
 
   table->setCellWidget(row, 1, cb);
-  return cb;
-}
-
-static QSpinBox* setIntRangeTweakOption(QTableWidget* table, int row, int value)
-{
-  QWidget* widget = table->cellWidget(row, 1);
-  QSpinBox* cb = qobject_cast<QSpinBox*>(widget);
-  Assert(cb);
-  cb->setValue(value);
   return cb;
 }
 
@@ -150,15 +132,6 @@ static void addDirectoryOption(SettingsWindow* dialog, QTableWidget* table, cons
   layout->addWidget(browse, 0);
 
   table->setCellWidget(row, 1, container);
-}
-
-static void setDirectoryOption(QTableWidget* table, int row, const char* value)
-{
-  QWidget* widget = table->cellWidget(row, 1);
-  Assert(widget);
-  QLineEdit* valuew = widget->findChild<QLineEdit*>(u"value"_s);
-  Assert(valuew);
-  valuew->setText(QString::fromUtf8(value));
 }
 
 DebuggingSettingsWidget::DebuggingSettingsWidget(SettingsWindow* dialog, QWidget* parent)
@@ -268,84 +241,54 @@ void DebuggingSettingsWidget::addTweakOptions()
 
 void DebuggingSettingsWidget::onResetToDefaultClicked()
 {
-  if (!m_dialog->isPerGameSettings())
   {
-    int i = 0;
-
-    setBooleanTweakOption(m_ui.tweakOptionTable, i++, true);  // Apply Game Settings
-    setBooleanTweakOption(m_ui.tweakOptionTable, i++, true);  // Apply Compatibility settings
-    setBooleanTweakOption(m_ui.tweakOptionTable, i++, false); // Pause On Start
-    setBooleanTweakOption(m_ui.tweakOptionTable, i++, false); // Load Devices From Save States
-    setChoiceTweakOption(m_ui.tweakOptionTable, i++,
-                         Settings::DEFAULT_SAVE_STATE_COMPRESSION_MODE); // Save State Compression
-    setIntRangeTweakOption(m_ui.tweakOptionTable, i++,
-                           static_cast<int>(Settings::DEFAULT_DMA_MAX_SLICE_CYCLES)); // DMA max slice ticks
-    setIntRangeTweakOption(m_ui.tweakOptionTable, i++,
-                           static_cast<int>(Settings::DEFAULT_DMA_HALT_CYCLES)); // DMA halt ticks
-    setIntRangeTweakOption(m_ui.tweakOptionTable, i++,
-                           static_cast<int>(Settings::DEFAULT_GPU_MAX_RUN_AHEAD_CYCLES)); // GPU max runahead
-    setBooleanTweakOption(m_ui.tweakOptionTable, i++, false); // Recompiler memory exceptions
-    setBooleanTweakOption(m_ui.tweakOptionTable, i++, true);  // Recompiler block linking
-    setChoiceTweakOption(m_ui.tweakOptionTable, i++,
-                         Settings::DEFAULT_CPU_FASTMEM_MODE); // Recompiler fastmem mode
-    setBooleanTweakOption(m_ui.tweakOptionTable, i++, true);  // Recompiler idle loop fast forward
-    setBooleanTweakOption(m_ui.tweakOptionTable, i++, true);  // Auto-Enable PGXP Patches
-    setChoiceTweakOption(m_ui.tweakOptionTable, i++,
-                         Settings::DEFAULT_CDROM_MECHACON_VERSION); // CDROM Mechacon Version
-    setIntRangeTweakOption(m_ui.tweakOptionTable, i++,
-                           Settings::DEFAULT_CDROM_MAX_READ_SPEEDUP_CYCLES); // CD-ROM Max Speedup Read Cycles
-    setIntRangeTweakOption(m_ui.tweakOptionTable, i++,
-                           Settings::DEFAULT_CDROM_MAX_SEEK_SPEEDUP_CYCLES); // CD-ROM Max Speedup Seek Cycles
-    setBooleanTweakOption(m_ui.tweakOptionTable, i++, false);                // CDROM Disable Speedup on MDEC
-    setBooleanTweakOption(m_ui.tweakOptionTable, i++, false);                // CDROM Region Check
-    setBooleanTweakOption(m_ui.tweakOptionTable, i++, false);                // CDROM SubQ Skew
-    setBooleanTweakOption(m_ui.tweakOptionTable, i++, false);                // Allow booting without SBI file
-    setBooleanTweakOption(m_ui.tweakOptionTable, i++, false);                // Enable GDB Server
-    setIntRangeTweakOption(m_ui.tweakOptionTable, i++, Settings::DEFAULT_GDB_SERVER_PORT); // GDB Server Port
-    setBooleanTweakOption(m_ui.tweakOptionTable, i++, false);                              // Export Shared Memory
-    setBooleanTweakOption(m_ui.tweakOptionTable, i++, false); // Enable PCSX Expansion Region
-    setBooleanTweakOption(m_ui.tweakOptionTable, i++, false); // Redirect SIO to TTY
-    setBooleanTweakOption(m_ui.tweakOptionTable, i++, false); // Enable PCDRV
-    setBooleanTweakOption(m_ui.tweakOptionTable, i++, false); // Enable PCDRV Writes
-    setDirectoryOption(m_ui.tweakOptionTable, i++, "");       // PCDrv Root Directory
-
-    return;
+    const auto lock = Core::GetSettingsLock();
+    INISettingsInterface* const sif = m_dialog->isPerGameSettings() ?
+                                        m_dialog->getSettingsInterface() :
+                                        static_cast<INISettingsInterface*>(Core::GetBaseSettingsLayer());
+    sif->DeleteValue(Settings::INTERFACE_SECTION_NAME, "ApplyCompatibilitySettings");
+    sif->DeleteValue(Settings::INTERFACE_SECTION_NAME, "LoadDevicesFromSaveStates");
+    sif->DeleteValue(Settings::INTERFACE_SECTION_NAME, "StartPaused");
+    sif->DeleteValue(Settings::INTERFACE_SECTION_NAME, "SaveStateCompression");
+    sif->DeleteValue(Settings::DISPLAY_SECTION_NAME, "ActiveStartOffset");
+    sif->DeleteValue(Settings::DISPLAY_SECTION_NAME, "ActiveEndOffset");
+    sif->DeleteValue(Settings::DISPLAY_SECTION_NAME, "LineStartOffset");
+    sif->DeleteValue(Settings::DISPLAY_SECTION_NAME, "LineEndOffset");
+    sif->DeleteValue(Settings::HACKS_SECTION_NAME, "DMAMaxSliceCycles");
+    sif->DeleteValue(Settings::HACKS_SECTION_NAME, "DMAHaltCycles");
+    sif->DeleteValue(Settings::HACKS_SECTION_NAME, "GPUMaxRunAheadCycles");
+    sif->DeleteValue(Settings::HACKS_SECTION_NAME, "ExportSharedMemory");
+    sif->DeleteValue(Settings::CPU_SECTION_NAME, "RecompilerMemoryExceptions");
+    sif->DeleteValue(Settings::CPU_SECTION_NAME, "RecompilerBlockLinking");
+    sif->DeleteValue(Settings::CPU_SECTION_NAME, "FastmemMode");
+    sif->DeleteValue(Settings::CPU_SECTION_NAME, "IdleFastForward");
+    sif->DeleteValue(Settings::GPU_SECTION_NAME, "PGXPEnablePatches");
+    sif->DeleteValue(Settings::CDROM_SECTION_NAME, "MechaconVersion");
+    sif->DeleteValue(Settings::CDROM_SECTION_NAME, "MaxReadSpeedupCycles");
+    sif->DeleteValue(Settings::CDROM_SECTION_NAME, "MaxSeekSpeedupCycles");
+    sif->DeleteValue(Settings::CDROM_SECTION_NAME, "DisableSpeedupOnMDEC");
+    sif->DeleteValue(Settings::CDROM_SECTION_NAME, "RegionCheck");
+    sif->DeleteValue(Settings::CDROM_SECTION_NAME, "SubQSkew");
+    sif->DeleteValue(Settings::CDROM_SECTION_NAME, "AllowBootingWithoutSBIFile");
+    sif->DeleteValue(Settings::DEBUG_SECTION_NAME, "EnableGDBServer");
+    sif->DeleteValue(Settings::DEBUG_SECTION_NAME, "GDBServerPort");
+    sif->DeleteValue(Settings::DEBUG_SECTION_NAME, "PCSXExpansionRegion");
+    sif->DeleteValue(Settings::SIO_SECTION_NAME, "RedirectToTTY");
+    sif->DeleteValue(Settings::PCDRV_SECTION_NAME, "Enabled");
+    sif->DeleteValue(Settings::PCDRV_SECTION_NAME, "EnableWrites");
+    sif->DeleteValue(Settings::PCDRV_SECTION_NAME, "Root");
   }
 
-  // for per-game it's easier to just clear and recreate
-  INISettingsInterface* sif = m_dialog->getSettingsInterface();
-  sif->DeleteValue(Settings::INTERFACE_SECTION_NAME, "ApplyCompatibilitySettings");
-  sif->DeleteValue(Settings::INTERFACE_SECTION_NAME, "LoadDevicesFromSaveStates");
-  sif->DeleteValue(Settings::INTERFACE_SECTION_NAME, "StartPaused");
-  sif->DeleteValue(Settings::INTERFACE_SECTION_NAME, "SaveStateCompression");
-  sif->DeleteValue(Settings::DISPLAY_SECTION_NAME, "ActiveStartOffset");
-  sif->DeleteValue(Settings::DISPLAY_SECTION_NAME, "ActiveEndOffset");
-  sif->DeleteValue(Settings::DISPLAY_SECTION_NAME, "LineStartOffset");
-  sif->DeleteValue(Settings::DISPLAY_SECTION_NAME, "LineEndOffset");
-  sif->DeleteValue(Settings::HACKS_SECTION_NAME, "DMAMaxSliceCycles");
-  sif->DeleteValue(Settings::HACKS_SECTION_NAME, "DMAHaltCycles");
-  sif->DeleteValue(Settings::HACKS_SECTION_NAME, "GPUMaxRunAheadCycles");
-  sif->DeleteValue(Settings::HACKS_SECTION_NAME, "ExportSharedMemory");
-  sif->DeleteValue(Settings::CPU_SECTION_NAME, "RecompilerMemoryExceptions");
-  sif->DeleteValue(Settings::CPU_SECTION_NAME, "RecompilerBlockLinking");
-  sif->DeleteValue(Settings::CPU_SECTION_NAME, "FastmemMode");
-  sif->DeleteValue(Settings::CPU_SECTION_NAME, "IdleFastForward");
-  sif->DeleteValue(Settings::GPU_SECTION_NAME, "PGXPEnablePatches");
-  sif->DeleteValue(Settings::CDROM_SECTION_NAME, "MechaconVersion");
-  sif->DeleteValue(Settings::CDROM_SECTION_NAME, "MaxReadSpeedupCycles");
-  sif->DeleteValue(Settings::CDROM_SECTION_NAME, "MaxSeekSpeedupCycles");
-  sif->DeleteValue(Settings::CDROM_SECTION_NAME, "DisableSpeedupOnMDEC");
-  sif->DeleteValue(Settings::CDROM_SECTION_NAME, "RegionCheck");
-  sif->DeleteValue(Settings::CDROM_SECTION_NAME, "SubQSkew");
-  sif->DeleteValue(Settings::CDROM_SECTION_NAME, "AllowBootingWithoutSBIFile");
-  sif->DeleteValue(Settings::DEBUG_SECTION_NAME, "EnableGDBServer");
-  sif->DeleteValue(Settings::DEBUG_SECTION_NAME, "GDBServerPort");
-  sif->DeleteValue(Settings::DEBUG_SECTION_NAME, "PCSXExpansionRegion");
-  sif->DeleteValue(Settings::SIO_SECTION_NAME, "RedirectToTTY");
-  sif->DeleteValue(Settings::PCDRV_SECTION_NAME, "Enabled");
-  sif->DeleteValue(Settings::PCDRV_SECTION_NAME, "EnableWrites");
-  sif->DeleteValue(Settings::PCDRV_SECTION_NAME, "Root");
-  QtHost::SaveSettingsInterface(sif, true, true);
+  if (m_dialog->isPerGameSettings())
+  {
+    m_dialog->saveGameSettings();
+  }
+  else
+  {
+    Host::CommitBaseSettingChanges();
+    g_core_thread->applySettings();
+  }
+
   while (m_ui.tweakOptionTable->rowCount() > 0)
     m_ui.tweakOptionTable->removeRow(m_ui.tweakOptionTable->rowCount() - 1);
   addTweakOptions();
