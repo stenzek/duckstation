@@ -574,6 +574,28 @@ TEST(Cheats, ParseGamesharkOptions)
   EXPECT_EQ(code->GetInstructions()[2].second, 0x89ABCDEFu);
 }
 
+TEST(Cheats, ParseGamesharkCommentsWithQuestionMark)
+{
+  Cheats::CodeMetadata metadata = MakeMetadata(Cheats::CodeType::Gameshark);
+  metadata.has_options = true;
+  Error error;
+  std::unique_ptr<Cheats::CheatCode> base = Cheats::ParseCode(std::move(metadata),
+                                                              "; what?\n"
+                                                              "# why?\n"
+                                                              "00000000 00000000 ; comment \n"
+                                                              "30000010 000000?? # option?\n",
+                                                              &error);
+  ASSERT_NE(base, nullptr) << error.GetDescription();
+  Cheats::GamesharkCheatCode* code = static_cast<Cheats::GamesharkCheatCode*>(base.get());
+
+  code->SetOptionValue(0x12);
+  ASSERT_EQ(code->GetInstructions().size(), 2u);
+  EXPECT_EQ(code->GetInstructions()[0].first, 0x00000000u);
+  EXPECT_EQ(code->GetInstructions()[0].second, 0x00000000u);
+  EXPECT_EQ(code->GetInstructions()[1].first, 0x30000010u);
+  EXPECT_EQ(code->GetInstructions()[1].second, 0x00000012u);
+}
+
 TEST(Cheats, ParseGamesharkCodeErrors)
 {
   static constexpr std::array<std::string_view, 4> cases = {

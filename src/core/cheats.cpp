@@ -208,6 +208,7 @@ static bool ParseSettingOverride(CodeMetadata* metadata, const std::string_view 
                                  u32 line_number);
 static std::optional<CodeOption> ParseOption(const std::string_view value);
 static bool ParseOptionRange(const std::string_view value, u16* out_range_start, u16* out_range_end);
+static std::string_view StripComment(const std::string_view line);
 static void ParseFile(CheatCodeList* dst_list, const std::string_view file_contents);
 
 static Cheats::FileFormat DetectFileFormat(const std::string_view file_contents);
@@ -1903,6 +1904,11 @@ bool Cheats::ParseOptionRange(const std::string_view value, u16* out_range_start
   return false;
 }
 
+std::string_view Cheats::StripComment(const std::string_view line)
+{
+  return StringUtil::StripWhitespace(line.substr(0, line.find_first_of("#;")));
+}
+
 //////////////////////////////////////////////////////////////////////////
 // File Importing
 //////////////////////////////////////////////////////////////////////////
@@ -2498,7 +2504,7 @@ std::unique_ptr<Cheats::GamesharkCheatCode> Cheats::GamesharkCheatCode::Parse(Co
   while (reader.GetLine(&line))
   {
     // skip comments/empty lines
-    std::string_view linev = StringUtil::StripWhitespace(line);
+    const std::string_view linev = StripComment(line);
     if (linev.empty() || !StringUtil::IsHexDigit(linev[0]))
       continue;
 
@@ -4238,10 +4244,7 @@ std::unique_ptr<Cheats::AssemblyCheatCode> Cheats::AssemblyCheatCode::Parse(Code
   std::string_view line;
   while (reader.GetLine(&line))
   {
-    std::string_view linev = StringUtil::StripWhitespace(line);
-    const size_t comment_pos = linev.find_first_of("#;");
-    if (comment_pos != std::string_view::npos)
-      linev = StringUtil::StripWhitespace(linev.substr(0, comment_pos));
+    std::string_view linev = StripComment(line);
     if (linev.empty())
       continue;
 
