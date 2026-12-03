@@ -482,15 +482,17 @@ void Settings::Serialize(SettingsAccessor& intf)
 
   // Hand-edited ratios aren't reduced, e.g. 16777216/16777216, and the SPU's tick divider (numerator * 768) overflows
   // a TickCount above ~2.8 million. Reduce them, and use the nearest percentage if the numerator is still too large,
-  // or the ratio is below 1%, where the GPU's dot clock period rounds down to zero.
+  // or the ratio is below the minimum percentage.
   const u32 overclock_gcd = std::gcd(cpu_overclock_numerator, cpu_overclock_denominator);
   cpu_overclock_numerator /= overclock_gcd;
   cpu_overclock_denominator /= overclock_gcd;
   if (cpu_overclock_numerator > static_cast<u32>(std::numeric_limits<TickCount>::max() / 768) ||
-      (static_cast<u64>(cpu_overclock_numerator) * 100) < cpu_overclock_denominator)
+      (static_cast<u64>(cpu_overclock_numerator) * 100) <
+        (static_cast<u64>(cpu_overclock_denominator) * MIN_CPU_OVERCLOCK_PERCENT))
   {
-    SetCPUOverclockPercent(static_cast<u32>(std::clamp<u64>(
-      (static_cast<u64>(cpu_overclock_numerator) * 100) / cpu_overclock_denominator, 1, MAX_CPU_OVERCLOCK_PERCENT)));
+    SetCPUOverclockPercent(
+      static_cast<u32>(std::clamp<u64>((static_cast<u64>(cpu_overclock_numerator) * 100) / cpu_overclock_denominator,
+                                       MIN_CPU_OVERCLOCK_PERCENT, MAX_CPU_OVERCLOCK_PERCENT)));
   }
 
   if ((static_cast<u64>(cpu_overclock_numerator) * 100) >

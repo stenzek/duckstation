@@ -36,7 +36,8 @@ TEST(Settings, LoadReducesOverclockRatio)
         {30000000, 10000000, 3, 1},
         {16777217, 16777216, 1, 1},
         {4000000000u, 3000000000u, 4, 3},
-        {1, 10000000, 1, 100}})
+        {1, 10000000, 1, 10},
+        {5, 100, 1, 10}})
   {
     SCOPED_TRACE(numerator);
     INISettingsInterface si;
