@@ -65,11 +65,12 @@ TEST_F(AnalogJoystickTest, BindingIndices)
 {
   EXPECT_EQ(m_joystick.GetType(), ControllerType::AnalogJoystick);
 
+  // The stick has no L3/R3 buttons, so bits 1-2 aren't bound.
   static constexpr std::pair<const char*, u32> bindings[] = {
-    {"Select", 0}, {"L3", 1},      {"R3", 2},     {"Start", 3},  {"Up", 4},       {"Right", 5},     {"Down", 6},
-    {"Left", 7},   {"L2", 8},      {"R2", 9},     {"L1", 10},    {"R1", 11},      {"Triangle", 12}, {"Circle", 13},
-    {"Cross", 14}, {"Square", 15}, {"Mode", 16},  {"LLeft", 17}, {"LRight", 18},  {"LDown", 19},    {"LUp", 20},
-    {"RLeft", 21}, {"RRight", 22}, {"RDown", 23}, {"RUp", 24},   {"ModeLED", 25},
+    {"Select", 0}, {"Start", 3},   {"Up", 4},      {"Right", 5},  {"Down", 6},      {"Left", 7},
+    {"L2", 8},     {"R2", 9},      {"L1", 10},     {"R1", 11},    {"Triangle", 12}, {"Circle", 13},
+    {"Cross", 14}, {"Square", 15}, {"Mode", 16},   {"LLeft", 17}, {"LRight", 18},   {"LDown", 19},
+    {"LUp", 20},   {"RLeft", 21},  {"RRight", 22}, {"RDown", 23}, {"RUp", 24},      {"ModeLED", 25},
   };
   for (const auto& [name, index] : bindings)
     EXPECT_EQ(GetBindIndex(AnalogJoystick::INFO, name), index) << name;
@@ -104,15 +105,13 @@ TEST_F(AnalogJoystickTest, DigitalModePoll)
   Press(Button::R3);
   SetHalfAxis(HalfAxis::LRight, 1.0f);
 
-  // Digital mode stops after the buttons, and doesn't send L3/R3.
+  // Digital mode stops after the buttons. L3/R3 are never sent, since the stick doesn't have them.
   EXPECT_EQ(Transfer(POLL), PollReply(Pressed({Button::Square})));
-  EXPECT_EQ(m_joystick.GetBindState(static_cast<u32>(Button::L3)), 1.0f);
 
   // Analog mode comes back on reset.
   m_joystick.Reset();
   EXPECT_TRUE(ModeLED());
-  EXPECT_EQ(Transfer(LONG_POLL),
-            JoystickReply(Pressed({Button::Square, Button::L3, Button::R3}), 0x7F, 0x7F, 0xFF, 0x7F));
+  EXPECT_EQ(Transfer(LONG_POLL), JoystickReply(Pressed({Button::Square}), 0x7F, 0x7F, 0xFF, 0x7F));
 }
 
 TEST_F(AnalogJoystickTest, RejectedBytes)
@@ -179,7 +178,10 @@ TEST_F(AnalogJoystickTest, Buttons)
     Press(button, 0.5f);
     EXPECT_EQ(m_joystick.GetBindState(i), 1.0f) << i;
     EXPECT_EQ(m_joystick.GetButtonStateBits(), ButtonBit(button));
-    EXPECT_EQ(Transfer(LONG_POLL), JoystickReply(Pressed({button}))) << i;
+    if (button == Button::L3 || button == Button::R3)
+      EXPECT_EQ(Transfer(LONG_POLL), JoystickReply(NO_BUTTONS)) << i;
+    else
+      EXPECT_EQ(Transfer(LONG_POLL), JoystickReply(Pressed({button}))) << i;
 
     Press(button, 0.0f);
     EXPECT_EQ(m_joystick.GetButtonStateBits(), 0u);

@@ -143,10 +143,9 @@ bool AnalogJoystick::BeginCommand(u8 command)
   if (command != 0x42)
     return false;
 
-  // L3/R3 are only sent in analog mode.
-  const u16 l3r3_released =
-    m_analog_mode ? 0 : static_cast<u16>((1u << static_cast<u8>(Button::L3)) | (1u << static_cast<u8>(Button::R3)));
-  const u16 button_state = m_button_state | l3r3_released;
+  // The stick has no L3/R3 buttons, so they are always released.
+  const u16 button_state =
+    m_button_state | static_cast<u16>((1u << static_cast<u8>(Button::L3)) | (1u << static_cast<u8>(Button::R3)));
   m_tx_buffer[2] = Truncate8(m_disable_socd ? ControllerHelpers::RemoveOpposingDirections(button_state) : button_state);
   m_tx_buffer[3] = Truncate8(m_button_state >> 8);
   m_tx_buffer[4] = m_axis_state[static_cast<u8>(Axis::RightX)];
@@ -204,8 +203,6 @@ constinit const Controller::ControllerBindingInfo AnalogJoystick::s_binding_info
   BUTTON("R1", TRANSLATE_NOOP("AnalogJoystick", "R1"), ICON_PF_RIGHT_SHOULDER_R1, "R1", AnalogJoystick::Button::R1, GenericInputBinding::R1),
   BUTTON("L2", TRANSLATE_NOOP("AnalogJoystick", "L2"), ICON_PF_LEFT_TRIGGER_L2, "L2", AnalogJoystick::Button::L2, GenericInputBinding::L2),
   BUTTON("R2", TRANSLATE_NOOP("AnalogJoystick", "R2"), ICON_PF_RIGHT_TRIGGER_R2, "R2", AnalogJoystick::Button::R2, GenericInputBinding::R2),
-  BUTTON("L3", TRANSLATE_NOOP("AnalogJoystick", "L3"), ICON_PF_LEFT_ANALOG_CLICK, "LStick", AnalogJoystick::Button::L3, GenericInputBinding::L3),
-  BUTTON("R3", TRANSLATE_NOOP("AnalogJoystick", "R3"), ICON_PF_RIGHT_ANALOG_CLICK, "RStick", AnalogJoystick::Button::R3, GenericInputBinding::R3),
 
   AXIS("LLeft", TRANSLATE_NOOP("AnalogJoystick", "Left Stick Left"), ICON_PF_LEFT_ANALOG_LEFT, "LStick", AnalogJoystick::HalfAxis::LLeft, GenericInputBinding::LeftStickLeft),
   AXIS("LRight", TRANSLATE_NOOP("AnalogJoystick", "Left Stick Right"), ICON_PF_LEFT_ANALOG_RIGHT, "LStick", AnalogJoystick::HalfAxis::LRight, GenericInputBinding::LeftStickRight),
