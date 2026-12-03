@@ -85,9 +85,10 @@ TEST_F(AnalogControllerTest, BindingIndices)
   for (const auto& [name, index] : bindings)
     EXPECT_EQ(GetBindIndex(AnalogController::INFO, name), index) << name;
 
-  for (const char* name : {"ForceAnalogOnReset", "AnalogDPadInDigitalMode", "DisableSOCD", "AnalogShoulderButtons",
-                           "AnalogTriggerButtons", "AnalogDeadzone", "AnalogSensitivity", "ButtonDeadzone",
-                           "LargeMotorVibrationBias", "SmallMotorVibrationBias", "InvertLeftStick", "InvertRightStick"})
+  for (const char* name :
+       {"ForceAnalogOnReset", "DualAnalog", "AnalogDPadInDigitalMode", "DisableSOCD", "AnalogShoulderButtons",
+        "AnalogTriggerButtons", "AnalogDeadzone", "AnalogSensitivity", "ButtonDeadzone", "LargeMotorVibrationBias",
+        "SmallMotorVibrationBias", "InvertLeftStick", "InvertRightStick"})
   {
     EXPECT_TRUE(HasSetting(AnalogController::INFO, name)) << name;
   }
@@ -509,6 +510,32 @@ TEST_F(AnalogControllerTest, LegacyRumble)
   EXPECT_EQ(SmallMotor(), 1.0f);
   EXPECT_EQ(Transfer(RumblePoll({0x40, 0x00})), AnalogPollReply(NO_BUTTONS));
   EXPECT_EQ(SmallMotor(), 0.0f);
+}
+
+TEST_F(AnalogControllerTest, DualAnalog)
+{
+  INISettingsInterface si;
+  si.SetBoolValue(SECTION, "DualAnalog", true);
+  LoadSettings(si);
+
+  // Config mode can't be entered: 43h gets the ID byte, then isn't ACKed.
+  ExpectRejectedBytes(m_controller, {0x43, 0x44, 0x45, 0x4D}, 0x41, POLL, PollReply(NO_BUTTONS));
+  ToggleAnalog();
+  ExpectRejectedBytes(m_controller, {0x43, 0x44, 0x45, 0x4D}, 0x73, LONG_POLL, AnalogPollReply(NO_BUTTONS));
+
+  // The analog button still works, since games can't lock the mode.
+  EXPECT_TRUE(AnalogLED());
+  ToggleAnalog();
+  EXPECT_FALSE(AnalogLED());
+  EXPECT_EQ(Transfer(POLL), PollReply(NO_BUTTONS));
+
+  // There's no legacy rumble either.
+  EXPECT_EQ(Transfer(RumblePoll({0x40, 0x01}, 5)), PollReply(NO_BUTTONS));
+  EXPECT_EQ(SmallMotor(), 0.0f);
+  ToggleAnalog();
+  EXPECT_EQ(Transfer(RumblePoll({0x40, 0x01})), AnalogPollReply(NO_BUTTONS));
+  EXPECT_EQ(SmallMotor(), 0.0f);
+  EXPECT_EQ(LargeMotor(), 0.0f);
 }
 
 TEST_F(AnalogControllerTest, AnalogButton)

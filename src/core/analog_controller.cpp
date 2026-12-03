@@ -192,6 +192,18 @@ std::optional<u32> AnalogController::GetAnalogInputBytes() const
           m_axis_state[static_cast<u8>(Axis::RightY)] << 8 | m_axis_state[static_cast<u8>(Axis::RightX)]);
 }
 
+bool AnalogController::HasLegacyRumble() const
+{
+  // The Dual Analog has no motors.
+  return !m_dual_analog;
+}
+
+bool AnalogController::CanEnterConfigMode() const
+{
+  // The Dual Analog stops acknowledging after the ID byte of 43h.
+  return !m_dual_analog;
+}
+
 u32 AnalogController::GetMotorBindIndex(u32 motor) const
 {
   return MOTOR_BIND_START_INDEX + motor;
@@ -335,6 +347,11 @@ static constexpr SettingInfo s_settings[] = {
    TRANSLATE_NOOP("AnalogController", "Automatically Enable Analog Mode"),
    TRANSLATE_NOOP("AnalogController", "Forces the controller to analog mode when the game is started/restarted."),
    "true", nullptr, nullptr, nullptr, nullptr, nullptr, 0.0f},
+  {SettingInfo::Type::Boolean, "DualAnalog", TRANSLATE_NOOP("AnalogController", "Emulate Dual Analog (SCPH-1180)"),
+   TRANSLATE_NOOP("AnalogController",
+                  "Emulates the original Dual Analog controller, which lacks the configuration mode and vibration of "
+                  "the DualShock. Games cannot switch or lock analog mode, or use vibration."),
+   "false", nullptr, nullptr, nullptr, nullptr, nullptr, 0.0f},
   {SettingInfo::Type::Boolean, "AnalogDPadInDigitalMode",
    TRANSLATE_NOOP("AnalogController", "Use Left Analog for D-Pad in Digital Mode"),
    TRANSLATE_NOOP(
@@ -405,6 +422,7 @@ void AnalogController::LoadSettings(const SettingsInterface& si, const char* sec
   m_force_analog_on_reset = si.GetBoolValue(section, "ForceAnalogOnReset", true);
   m_analog_dpad_in_digital_mode = si.GetBoolValue(section, "AnalogDPadInDigitalMode", true);
   m_disable_socd = si.GetBoolValue(section, "DisableSOCD", false);
+  m_dual_analog = si.GetBoolValue(section, "DualAnalog", false);
   m_analog_shoulder_buttons = static_cast<u8>(si.GetUIntValue(section, "AnalogShoulderButtons", 0u));
   m_analog_trigger_buttons = static_cast<u8>(si.GetUIntValue(section, "AnalogTriggerButtons", 0u));
   m_analog_deadzone = std::clamp(si.GetFloatValue(section, "AnalogDeadzone", DEFAULT_STICK_DEADZONE), 0.0f, 1.0f);

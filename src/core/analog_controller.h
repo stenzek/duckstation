@@ -84,6 +84,8 @@ private:
 
   bool DoLegacyState(StateWrapper& sw);
 
+  bool HasLegacyRumble() const override;
+  bool CanEnterConfigMode() const override;
   u32 GetMotorBindIndex(u32 motor) const override;
   void Poll() override;
 
@@ -98,6 +100,7 @@ private:
   bool m_force_analog_on_reset : 1 = true;
   bool m_analog_dpad_in_digital_mode : 1 = true;
   bool m_disable_socd : 1 = false;
+  bool m_dual_analog : 1 = false;
   u8 m_analog_shoulder_buttons = 0;
   u8 m_analog_trigger_buttons = 0;
 
