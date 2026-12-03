@@ -11242,7 +11242,7 @@ Esse arquivo tem aproximadamente 206 KB. Deseja baixa-lo agora?</translation>
     </message>
     <message>
         <source>&amp;Load Symbols...</source>
-        <translation></translation>
+        <translation>&amp;Carregar símbolos...</translation>
     </message>
     <message>
         <source>&amp;Reload Symbols</source>
@@ -11403,7 +11403,7 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
     </message>
     <message>
         <source>Set %1 to 0x%2.</source>
-        <translation></translation>
+        <translation>Definir %1 como 0x%2.</translation>
     </message>
     <message>
         <source>Failed to read the instruction at 0x%1.</source>
@@ -11459,11 +11459,11 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
     </message>
     <message>
         <source>Symbol Files (*.elf *.map);;All Files (*)</source>
-        <translation></translation>
+        <translation>Arquivos de símbolos (*.elf *.map);;Todos os arquivos (*)</translation>
     </message>
     <message>
         <source>Failed to load symbols: %1</source>
-        <translation></translation>
+        <translation>Falha ao carregar os símbolos: %1</translation>
     </message>
     <message>
         <source>&amp;Reset Layout</source>
@@ -11479,11 +11479,11 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
     </message>
     <message>
         <source>Invalid address. It should be a symbol name or in hex (0x12345678 or 12345678).</source>
-        <translation></translation>
+        <translation>Endereço inválido. Deve ser um nome de símbolo ou um valor em hexadecimal (0x12345678 ou 12345678).</translation>
     </message>
     <message>
         <source>Invalid value. It should be in hex (0x12345678 or 12345678)</source>
-        <translation></translation>
+        <translation>Valor inválido. Deve estar em formato hexadecimal (0x12345678 ou 12345678)</translation>
     </message>
 </context>
 <context>
@@ -11550,19 +11550,19 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
     </message>
     <message>
         <source>DMA Max Slice Cycles</source>
-        <translation></translation>
+        <translation>DMA Max Slice Cycles</translation>
     </message>
     <message>
         <source>DMA Halt Cycles</source>
-        <translation></translation>
+        <translation>DMA Halt Cycles</translation>
     </message>
     <message>
         <source>GPU Max Runahead Cycles</source>
-        <translation></translation>
+        <translation>Ciclos máximos de antecipação na GPU</translation>
     </message>
     <message>
         <source>Enable Recompiler Idle Loop Fast Forward</source>
-        <translation></translation>
+        <translation>Ativar avanço rápido do loop de ociosidade no recompilador</translation>
     </message>
     <message>
         <source>CD-ROM Max Read Speedup Cycles</source>
@@ -11952,14 +11952,14 @@ Clicar em Redefinir restaurará o número de série para o valor lido da imagem 
         <source>Rewind for %n frame(s), lasting %1 second(s) will require %2 of RAM and %3 of VRAM.</source>
         <translation>
             <numerusform>Rebobinar %n quadro(s), com duração de %1 segundo(s), exigirá %2 de RAM e %3 de VRAM.</numerusform>
-            <numerusform></numerusform>
+            <numerusform>Rebobinar %n quadro(s), com duração de %1 segundo(s), exigirá %2 de RAM e %3 de VRAM.</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>Rewind for %n frame(s), lasting %1 second(s) will require %2 of RAM.</source>
         <translation>
+            <numerusform>Para retroceder por %n quadro, com duração de %1 segundo, será necessário %2 de RAM.</numerusform>
             <numerusform>Para retroceder por %n quadro(s), com duração de %1 segundo(s), serão necessários %2 de RAM.</numerusform>
-            <numerusform></numerusform>
         </translation>
     </message>
     <message>
@@ -16140,7 +16140,7 @@ Deseja fazer {0} mesmo assim?</translation>
     </message>
     <message>
         <source>%d MB</source>
-        <translation></translation>
+        <translation>%d MB</translation>
     </message>
     <message>
         <source>How much memory will be reserved for rewind states. Determines how far back you can rewind.</source>
@@ -16174,8 +16174,8 @@ Deseja fazer {0} mesmo assim?</translation>
         <source>%n Frames</source>
         <comment>Subframe count</comment>
         <translation>
+            <numerusform>%n Quadro</numerusform>
             <numerusform>%n Quadros</numerusform>
-            <numerusform></numerusform>
         </translation>
     </message>
 </context>
@@ -16424,7 +16424,7 @@ Deseja fazer {0} mesmo assim?</translation>
     </message>
     <message>
         <source>%</source>
-        <translation></translation>
+        <translation>%</translation>
     </message>
     <message>
         <source>RAM Size:</source>
@@ -18886,27 +18886,27 @@ Escanear o diretório desta forma demora mais tempo porém, identificará arquiv
     </message>
     <message>
         <source>{:.1f} GB</source>
-        <translation></translation>
+        <translation>{:.1f} GB</translation>
     </message>
     <message>
         <source>{:.1f} MB</source>
-        <translation></translation>
+        <translation>{:.1f} MB</translation>
     </message>
     <message>
         <source>{} MB</source>
-        <translation></translation>
+        <translation>{} MB</translation>
     </message>
     <message>
         <source>{:.1f} KB</source>
-        <translation></translation>
+        <translation>{:.1f} KB</translation>
     </message>
     <message>
         <source>{} KB</source>
-        <translation></translation>
+        <translation>{} KB</translation>
     </message>
     <message>
         <source>{} B</source>
-        <translation></translation>
+        <translation>{} B</translation>
     </message>
 </context>
 <context>
@@ -21588,7 +21588,7 @@ Deseja excluir o save state e iniciar o jogo mesmo assim?</translation>
     </message>
     <message>
         <source>Midnight Amber</source>
-        <translation></translation>
+        <translation>Midnight Amber</translation>
     </message>
     <message>
         <source>QDarkStyle</source>
@@ -24825,7 +24825,7 @@ Deseja criar esse diretório?</translation>
     <message>
         <source>4MB</source>
         <comment>CPURAMSize</comment>
-        <translation></translation>
+        <translation>4MB</translation>
     </message>
     <message>
         <source>4MB (Forced)</source>
@@ -24835,7 +24835,7 @@ Deseja criar esse diretório?</translation>
     <message>
         <source>8MB</source>
         <comment>CPURAMSize</comment>
-        <translation></translation>
+        <translation>8MB</translation>
     </message>
     <message>
         <source>8MB (Forced)</source>
@@ -24845,7 +24845,7 @@ Deseja criar esse diretório?</translation>
     <message>
         <source>16MB</source>
         <comment>CPURAMSize</comment>
-        <translation></translation>
+        <translation>16MB</translation>
     </message>
     <message>
         <source>16MB (Forced)</source>
@@ -24860,7 +24860,7 @@ Deseja criar esse diretório?</translation>
     <message>
         <source>2MB</source>
         <comment>GPUVRAMSize</comment>
-        <translation></translation>
+        <translation>2MB</translation>
     </message>
     <message>
         <source>2MB (Forced)</source>
