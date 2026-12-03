@@ -1462,13 +1462,14 @@ void CPU::PGXP::CPU_ADD(Instruction instr, u32 rsVal, u32 rtVal)
   // Rd may be the same as Rs or Rt, so build the result separately to avoid clobbering the source.
   PGXPValue prdVal;
 
-  // When both are natively zero, prefer the one that may have fractions.
-  if (rtVal == 0 && !IsExactZero(prsVal, rsVal))
+  // Only copy the other side when the zero has no fraction to add, e.g. a delta between two precise positions in the
+  // same pixel. When both are natively zero, prefer the one that may have fractions.
+  if (rtVal == 0 && !IsExactZero(prsVal, rsVal) && (!(prtVal.flags & VALID_X) || prtVal.x == 0.0f))
   {
     prdVal = prsVal;
     CopyZIfMissing(prdVal, prtVal);
   }
-  else if (rsVal == 0)
+  else if (rsVal == 0 && (!(prsVal.flags & VALID_X) || prsVal.x == 0.0f))
   {
     prdVal = prtVal;
     CopyZIfMissing(prdVal, prsVal);
@@ -1513,7 +1514,8 @@ void CPU::PGXP::CPU_SUB(Instruction instr, u32 rsVal, u32 rtVal)
   // Rd may be the same as Rs or Rt, so build the result separately to avoid clobbering the source.
   PGXPValue prdVal;
 
-  if (rtVal == 0)
+  // Only copy rs when the zero has no fraction to subtract, as in ADD.
+  if (rtVal == 0 && (!(prtVal.flags & VALID_X) || prtVal.x == 0.0f))
   {
     prdVal = prsVal;
     CopyZIfMissing(prdVal, prtVal);
