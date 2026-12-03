@@ -1086,7 +1086,7 @@ Esta seção será iniciada localmente.</translation>
     </message>
     <message>
         <source>x</source>
-        <translation></translation>
+        <translation>x</translation>
     </message>
     <message>
         <source>Ignore Physical Disc Drive Subcode</source>
@@ -1171,8 +1171,8 @@ Esta seção será iniciada localmente.</translation>
     <message numerus="yes">
         <source>%n sectors</source>
         <translation>
+            <numerusform>%n setor</numerusform>
             <numerusform>%n setores</numerusform>
-            <numerusform></numerusform>
         </translation>
     </message>
     <message>
@@ -3023,7 +3023,7 @@ Configuração atual: %s</translation>
         <source>You have unlocked all achievements and earned %1$d points!</source>
         <comment>achievement_summary_all_unlocked_format_string</comment>
         <extracomment>Android plural quantities: one=&quot;You have unlocked all achievements and earned %1$d point!&quot;; other=&quot;You have unlocked all achievements and earned %1$d points!&quot;</extracomment>
-        <translation>
+        <translation type="unfinished">
             <numerusform>Você desbloqueou todas as conquistas e ganhou %1$d pontos!</numerusform>
             <numerusform></numerusform>
         </translation>
@@ -3041,7 +3041,7 @@ Configuração atual: %s</translation>
         <source>You have unlocked all achievements in this subset and earned %1$d points!</source>
         <comment>achievement_subset_all_unlocked_format_string</comment>
         <extracomment>Android plural quantities: one=&quot;You have unlocked all achievements in this subset and earned %1$d point!&quot;; other=&quot;You have unlocked all achievements in this subset and earned %1$d points!&quot;</extracomment>
-        <translation>
+        <translation type="unfinished">
             <numerusform>Você desbloqueou todas as conquistas deste subconjunto e ganhou %1$d pontos!</numerusform>
             <numerusform></numerusform>
         </translation>
@@ -3050,7 +3050,7 @@ Configuração atual: %s</translation>
         <source>%1$d achievements are not supported by DuckStation and cannot be unlocked.</source>
         <comment>achievement_unsupported_count_format_string</comment>
         <extracomment>Android plural quantities: one=&quot;%1$d achievement is not supported by DuckStation and cannot be unlocked.&quot;; other=&quot;%1$d achievements are not supported by DuckStation and cannot be unlocked.&quot;</extracomment>
-        <translation>
+        <translation type="unfinished">
             <numerusform>%1$d conquistas não são compatíveis com o DuckStation e não podem ser desbloqueadas.</numerusform>
             <numerusform></numerusform>
         </translation>
@@ -3154,7 +3154,7 @@ Configuração atual: %s</translation>
         <source>This game has %d leaderboards.</source>
         <comment>leaderboard_summary_format_string</comment>
         <extracomment>Android plural quantities: one=&quot;This game has %d leaderboard.&quot;; other=&quot;This game has %d leaderboards.&quot;</extracomment>
-        <translation>
+        <translation type="unfinished">
             <numerusform>Este jogo tem %d tabelas de classificação.</numerusform>
             <numerusform></numerusform>
         </translation>
@@ -3163,7 +3163,7 @@ Configuração atual: %s</translation>
         <source>This game has %d leaderboards. Submission requires hardcore mode.</source>
         <comment>leaderboard_summary_no_submission_format_string</comment>
         <extracomment>Android plural quantities: one=&quot;This game has %d leaderboard. Submission requires hardcore mode.&quot;; other=&quot;This game has %d leaderboards. Submission requires hardcore mode.&quot;</extracomment>
-        <translation>
+        <translation type="unfinished">
             <numerusform>Este jogo tem %d tabelas de classificação. Para enviar sua pontuação, é necessário jogar no modo hardcore.</numerusform>
             <numerusform></numerusform>
         </translation>
@@ -3446,7 +3446,7 @@ Configuração atual: %s</translation>
     <message>
         <source>Touchscreen Player</source>
         <comment>settings_touchscreen_controller_port</comment>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Selects the player which touchscreen input will simulate.</source>
@@ -3656,12 +3656,12 @@ Configuração atual: %s</translation>
     <message>
         <source>%1$s px</source>
         <comment>settings_value_pixels</comment>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>%1$s×</source>
         <comment>settings_value_scale</comment>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>%s copied to clipboard.</source>
@@ -3692,7 +3692,7 @@ Configuração atual: %s</translation>
         <source>Macro will toggle every %d frames.</source>
         <comment>edit_macro_button_repeat</comment>
         <extracomment>Android plural quantities: one=&quot;Macro will toggle every %d frame.&quot;; other=&quot;Macro will toggle every %d frames.&quot;</extracomment>
-        <translation>
+        <translation type="unfinished">
             <numerusform>A macro será ativada a cada %d quadros.</numerusform>
             <numerusform></numerusform>
         </translation>
@@ -3711,7 +3711,7 @@ Configuração atual: %s</translation>
         <source>%1$s triggers %2$s every %3$d frames.</source>
         <comment>edit_macro_button_summary_repeat</comment>
         <extracomment>Android plural quantities: one=&quot;%1$s triggers %2$s every %3$d frame.&quot;; other=&quot;%1$s triggers %2$s every %3$d frames.&quot;</extracomment>
-        <translation>
+        <translation type="unfinished">
             <numerusform>%1$s aciona %2$s a cada %3$d quadros.</numerusform>
             <numerusform></numerusform>
         </translation>
@@ -3734,7 +3734,7 @@ Configuração atual: %s</translation>
     <message>
         <source>Macro %d</source>
         <comment>macro_binding_template</comment>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>No vibrators found. Your controller or driver may not support vibration.</source>
@@ -3949,7 +3949,7 @@ Configuração atual: %s</translation>
     <message>
         <source>%.1f KB</source>
         <comment>memory_card_editor_file_size</comment>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>%s (Deleted)</source>
@@ -4200,7 +4200,7 @@ Configuração atual: %s</translation>
         <source>Current Multitap Mode: %1$s (%2$d Cards)</source>
         <comment>settings_memory_card_multitap_mode</comment>
         <extracomment>Android plural quantities: one=&quot;Current Multitap Mode: %1$s (%2$d Card)&quot;; other=&quot;Current Multitap Mode: %1$s (%2$d Cards)&quot;</extracomment>
-        <translation>
+        <translation type="unfinished">
             <numerusform>Modo Multitap atual: %1$s (%2$d cartões)</numerusform>
             <numerusform></numerusform>
         </translation>
@@ -4288,7 +4288,7 @@ Configuração atual: %s</translation>
     <message>
         <source>RA Hash</source>
         <comment>game_properties_achievements_hash</comment>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>More Details</source>
@@ -4582,7 +4582,7 @@ Você pode alterar essa configuração posteriormente usando a opção “Inicia
         <source>&lt;%d Bindings&gt;</source>
         <comment>controller_binding_multiple_bindings</comment>
         <extracomment>Android plural quantities: one=&quot;&lt;%d Binding&gt;&quot;; other=&quot;&lt;%d Bindings&gt;&quot;</extracomment>
-        <translation>
+        <translation type="unfinished">
             <numerusform>&lt;%d atribuições&gt;</numerusform>
             <numerusform></numerusform>
         </translation>
@@ -4864,7 +4864,7 @@ Additional border overlays can be added in
         <source>%d patch codes were added.</source>
         <comment>game_properties_import_count</comment>
         <extracomment>Android plural quantities: one=&quot;%d patch code was added.&quot;; other=&quot;%d patch codes were added.&quot;</extracomment>
-        <translation>
+        <translation type="unfinished">
             <numerusform>%d códigos foram adicionados.</numerusform>
             <numerusform></numerusform>
         </translation>
@@ -5170,7 +5170,7 @@ Tem certeza de que deseja continuar?</translation>
     <message>
         <source>Hash: %1$s</source>
         <comment>disc_verify_track_hash</comment>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Search on redump.info</source>
@@ -5300,7 +5300,7 @@ Tem certeza de que deseja continuar?</translation>
     <message>
         <source>Pre-Frame Sleep</source>
         <comment>settings_pre_frame_sleep</comment>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Sleeps briefly before presenting each frame to reduce latency.</source>
@@ -5310,7 +5310,7 @@ Tem certeza de que deseja continuar?</translation>
     <message>
         <source>Pre-Frame Sleep Buffer</source>
         <comment>settings_pre_frame_sleep_buffer</comment>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Time to sleep before presenting each frame, in milliseconds.</source>
@@ -5500,12 +5500,12 @@ Tem certeza de que deseja continuar?</translation>
     <message>
         <source>Select</source>
         <comment>touchscreen_controller_select</comment>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Start</source>
         <comment>touchscreen_controller_start</comment>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Back</source>
@@ -5535,27 +5535,27 @@ Tem certeza de que deseja continuar?</translation>
     <message>
         <source>Macro 1</source>
         <comment>touchscreen_controller_macro_1</comment>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Macro 2</source>
         <comment>touchscreen_controller_macro_2</comment>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Macro 3</source>
         <comment>touchscreen_controller_macro_3</comment>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Macro 4</source>
         <comment>touchscreen_controller_macro_4</comment>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>N/A</source>
         <comment>game_list_no_achievements</comment>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>All Files</source>
@@ -5847,7 +5847,7 @@ Jogos com múltiplas faixas no formato bin exigem um arquivo de descrição (.cu
     <message>
         <source>Digital</source>
         <comment>touchscreen_layout_digital</comment>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Analog Stick</source>
@@ -5862,12 +5862,12 @@ Jogos com múltiplas faixas no formato bin exigem um arquivo de descrição (.cu
     <message>
         <source>Light Gun</source>
         <comment>touchscreen_layout_lightgun</comment>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Mouse</source>
         <comment>touchscreen_layout_mouse</comment>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Edit Layout</source>
@@ -6239,7 +6239,7 @@ Jogos com múltiplas faixas no formato bin exigem um arquivo de descrição (.cu
     <message>
         <source>%1$s [%2$s]</source>
         <comment>postfx_option_component</comment>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Unknown (%1$d)</source>
@@ -6260,7 +6260,7 @@ Jogos com múltiplas faixas no formato bin exigem um arquivo de descrição (.cu
         <source>%d seconds</source>
         <comment>settings_duration_seconds</comment>
         <extracomment>Android plural quantities: one=&quot;%d second&quot;; other=&quot;%d seconds&quot;</extracomment>
-        <translation>
+        <translation type="unfinished">
             <numerusform>%d segundos</numerusform>
             <numerusform></numerusform>
         </translation>
@@ -6269,7 +6269,7 @@ Jogos com múltiplas faixas no formato bin exigem um arquivo de descrição (.cu
         <source>%d Frames</source>
         <comment>settings_runahead_frames</comment>
         <extracomment>Android plural quantities: one=&quot;%d Frame&quot;; other=&quot;%d Frames&quot;</extracomment>
-        <translation>
+        <translation type="unfinished">
             <numerusform>%d Quadros</numerusform>
             <numerusform></numerusform>
         </translation>
@@ -6461,7 +6461,7 @@ Jogos com múltiplas faixas no formato bin exigem um arquivo de descrição (.cu
     <message>
         <source>%1$s (%2$d of %3$d)</source>
         <comment>controller_bind_all_title</comment>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Enable Sensor Mapping</source>
@@ -6496,7 +6496,7 @@ Jogos com múltiplas faixas no formato bin exigem um arquivo de descrição (.cu
     <message>
         <source>Multitap: %1$s</source>
         <comment>settings_multitap_mode_format</comment>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Show Touchscreen Controller</source>
@@ -6541,7 +6541,7 @@ Jogos com múltiplas faixas no formato bin exigem um arquivo de descrição (.cu
     <message>
         <source>-%1$s</source>
         <comment>emulation_menu_rewind_seconds_behind</comment>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Latest</source>
@@ -6627,7 +6627,7 @@ Jogos com múltiplas faixas no formato bin exigem um arquivo de descrição (.cu
         <source>%d Frames</source>
         <comment>postfx_subframes_frames</comment>
         <extracomment>Android plural quantities: one=&quot;%d Frame&quot;; other=&quot;%d Frames&quot;</extracomment>
-        <translation>
+        <translation type="unfinished">
             <numerusform>%d Quadros</numerusform>
             <numerusform></numerusform>
         </translation>
@@ -6635,7 +6635,7 @@ Jogos com múltiplas faixas no formato bin exigem um arquivo de descrição (.cu
     <message>
         <source>Stage actions</source>
         <comment>postfx_stage_actions</comment>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Tap to change shader options.</source>
@@ -6798,7 +6798,7 @@ ${serial}: Número de série do jogo.</translation>
     <message>
         <source>JogCon</source>
         <comment>touchscreen_layout_jogcon</comment>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Installed RAM</source>
@@ -6927,7 +6927,7 @@ ${serial}: Número de série do jogo.</translation>
     <message>
         <source>%1$d%% (%2$d MHz)</source>
         <comment>settings_cpu_overclock_value_format</comment>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>BIOS</source>
@@ -7185,7 +7185,7 @@ Você gostaria de importar uma agora?</translation>
     <message>
         <source>Dithering</source>
         <comment>settings_dithering_mode</comment>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Controls how dithering is applied in the emulated GPU. True Color disables dithering and produces the nicest looking gradients.</source>
@@ -7386,7 +7386,7 @@ Você gostaria de importar uma agora?</translation>
         <source>%d Sectors</source>
         <comment>settings_readahead_sectors_value</comment>
         <extracomment>Android plural quantities: one=&quot;%d Sector&quot;; other=&quot;%d Sectors&quot;</extracomment>
-        <translation>
+        <translation type="unfinished">
             <numerusform>%d Setores</numerusform>
             <numerusform></numerusform>
         </translation>
@@ -7829,32 +7829,32 @@ Você gostaria de importar uma agora?</translation>
     <message>
         <source>4:3</source>
         <comment>settings_video_aspect_ratio_entries[2]</comment>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>16:9</source>
         <comment>settings_video_aspect_ratio_entries[3]</comment>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>19:9</source>
         <comment>settings_video_aspect_ratio_entries[4]</comment>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>20:9</source>
         <comment>settings_video_aspect_ratio_entries[5]</comment>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>21:9</source>
         <comment>settings_video_aspect_ratio_entries[6]</comment>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>16:10</source>
         <comment>settings_video_aspect_ratio_entries[7]</comment>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>PAR 1:1</source>
@@ -7919,7 +7919,7 @@ Você gostaria de importar uma agora?</translation>
     <message>
         <source>Dark Ocean</source>
         <comment>settings_theme_entries[3]</comment>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>AMOLED</source>
@@ -7954,12 +7954,12 @@ Você gostaria de importar uma agora?</translation>
     <message>
         <source>Pinky Pals</source>
         <comment>settings_theme_entries[10]</comment>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Midnight Amber</source>
         <comment>settings_theme_entries[11]</comment>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Touchscreen Press</source>
@@ -8059,27 +8059,27 @@ Você gostaria de importar uma agora?</translation>
     <message>
         <source>2x</source>
         <comment>settings_cdrom_seek_speedup_entries[1]</comment>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>3x</source>
         <comment>settings_cdrom_seek_speedup_entries[2]</comment>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>4x</source>
         <comment>settings_cdrom_seek_speedup_entries[3]</comment>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>5x</source>
         <comment>settings_cdrom_seek_speedup_entries[4]</comment>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>6x</source>
         <comment>settings_cdrom_seek_speedup_entries[5]</comment>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Maximum (Safer)</source>
@@ -8099,7 +8099,7 @@ Você gostaria de importar uma agora?</translation>
     <message>
         <source>2x</source>
         <comment>settings_gpu_resolution_scale_entries[2]</comment>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>3x (for 720p)</source>
@@ -8109,7 +8109,7 @@ Você gostaria de importar uma agora?</translation>
     <message>
         <source>4x</source>
         <comment>settings_gpu_resolution_scale_entries[4]</comment>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>5x (for 1080p)</source>
@@ -8179,32 +8179,32 @@ Você gostaria de importar uma agora?</translation>
     <message>
         <source>2x MSAA</source>
         <comment>settings_gpu_msaa_entries[1]</comment>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>4x MSAA</source>
         <comment>settings_gpu_msaa_entries[2]</comment>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>8x MSAA</source>
         <comment>settings_gpu_msaa_entries[3]</comment>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>2x SSAA</source>
         <comment>settings_gpu_msaa_entries[4]</comment>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>4x SSAA</source>
         <comment>settings_gpu_msaa_entries[5]</comment>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>8x SSAA</source>
         <comment>settings_gpu_msaa_entries[6]</comment>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
 </context>
 <context>
@@ -11041,11 +11041,11 @@ Esse arquivo tem aproximadamente 206 KB. Deseja baixa-lo agora?</translation>
     </message>
     <message>
         <source>&amp;Symbols</source>
-        <translation></translation>
+        <translation>&amp;Símbolos</translation>
     </message>
     <message>
         <source>&amp;Window</source>
-        <translation></translation>
+        <translation>&amp;Janela</translation>
     </message>
     <message>
         <source>Disassembly</source>
@@ -11238,7 +11238,7 @@ Esse arquivo tem aproximadamente 206 KB. Deseja baixa-lo agora?</translation>
     </message>
     <message>
         <source>Use &amp;Automatic Symbols</source>
-        <translation></translation>
+        <translation>Usar &amp;símbolos automáticos</translation>
     </message>
     <message>
         <source>&amp;Load Symbols...</source>
@@ -11246,11 +11246,11 @@ Esse arquivo tem aproximadamente 206 KB. Deseja baixa-lo agora?</translation>
     </message>
     <message>
         <source>&amp;Reload Symbols</source>
-        <translation></translation>
+        <translation>&amp;Recarregar símbolos</translation>
     </message>
     <message>
         <source>&amp;Disable Symbols</source>
-        <translation></translation>
+        <translation>&amp;Desativar símbolos</translation>
     </message>
     <message>
         <source>&amp;Add Breakpoint</source>
@@ -11345,21 +11345,21 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
     <message numerus="yes">
         <source>Loaded %n symbol(s) from %1.</source>
         <translation>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>%n símbolo carregado de %1.</numerusform>
+            <numerusform>%n símbolos carregados de %1.</numerusform>
         </translation>
     </message>
     <message>
         <source>Failed to load symbols from %1: %2</source>
-        <translation></translation>
+        <translation>Falha ao carregar símbolos de %1: %2</translation>
     </message>
     <message>
         <source>Enter code address or symbol:</source>
-        <translation></translation>
+        <translation>Insira o código, endereço ou símbolo:</translation>
     </message>
     <message>
         <source>Enter memory address or symbol:</source>
-        <translation></translation>
+        <translation>Insira o endereço de memória ou o símbolo:</translation>
     </message>
     <message>
         <source>&amp;Follow Load/Store</source>
@@ -11367,39 +11367,39 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
     </message>
     <message>
         <source>Go To &amp;Code</source>
-        <translation></translation>
+        <translation>Ir para &amp;código</translation>
     </message>
     <message>
         <source>Go To &amp;Stack</source>
-        <translation></translation>
+        <translation>Ir para &amp;pilha</translation>
     </message>
     <message>
         <source>Copy Symbol &amp;Name</source>
-        <translation></translation>
+        <translation>Copiar símbolo e &amp;nome</translation>
     </message>
     <message>
         <source>Copy &amp;Address</source>
-        <translation></translation>
+        <translation>Copiar &amp;endereço</translation>
     </message>
     <message>
         <source>Copy &amp;Frame Address</source>
-        <translation></translation>
+        <translation>Copiar e &amp;separar endereço</translation>
     </message>
     <message>
         <source>&amp;Copy</source>
-        <translation></translation>
+        <translation>&amp;Copiar</translation>
     </message>
     <message>
         <source>Modify Register</source>
-        <translation></translation>
+        <translation>Modificar registro</translation>
     </message>
     <message>
         <source>Enter new value for %1:</source>
-        <translation></translation>
+        <translation>Insira um novo valor para %1:</translation>
     </message>
     <message>
         <source>The PC must be a 4-byte aligned address.</source>
-        <translation></translation>
+        <translation>O PC deve ser um endereço alinhado a 4 bytes.</translation>
     </message>
     <message>
         <source>Set %1 to 0x%2.</source>
@@ -11455,7 +11455,7 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
     </message>
     <message>
         <source>Load Symbols</source>
-        <translation></translation>
+        <translation>Carregar símbolos</translation>
     </message>
     <message>
         <source>Symbol Files (*.elf *.map);;All Files (*)</source>
@@ -12028,7 +12028,7 @@ Clicar em Redefinir restaurará o número de série para o valor lido da imagem 
     </message>
     <message>
         <source> MB</source>
-        <translation></translation>
+        <translation> MB</translation>
     </message>
     <message>
         <source>Saves state periodically so you can rewind any mistakes while playing.</source>
@@ -13552,7 +13552,7 @@ Por favor verifique seu nome de usuário e senha, e tente novamente.</translatio
     </message>
     <message>
         <source>Midnight Amber</source>
-        <translation></translation>
+        <translation>Midnight Amber</translation>
     </message>
     <message>
         <source>Minimum Framebuffer Upload Height</source>
