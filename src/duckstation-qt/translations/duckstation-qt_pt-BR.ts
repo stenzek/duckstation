@@ -158,10 +158,6 @@ Deseja ativar o modo hardcore?</translation>
         <translation>Ativar o modo espectador</translation>
     </message>
     <message>
-        <source>Test Unofficial Achievements</source>
-        <translation>Testar as conquistas não oficiais</translation>
-    </message>
-    <message>
         <source>Prefetch Badges</source>
         <translation>Recuperar emblemas</translation>
     </message>
@@ -183,7 +179,7 @@ Deseja ativar o modo hardcore?</translation>
     </message>
     <message>
         <source>%</source>
-        <translation></translation>
+        <translation>%</translation>
     </message>
     <message>
         <source>Progress Indicators:</source>
@@ -203,11 +199,7 @@ Deseja ativar o modo hardcore?</translation>
     </message>
     <message>
         <source>Register</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Track Unofficial Achievements</source>
-        <translation>Acompanhar conquistas não oficiais</translation>
+        <translation>Registrar</translation>
     </message>
     <message>
         <source>Progress Tracking</source>
@@ -228,6 +220,10 @@ Deseja ativar o modo hardcore?</translation>
     <message>
         <source>Enable Encore Mode</source>
         <translation>Ativar modo de repetição</translation>
+    </message>
+    <message>
+        <source>Track Unpromoted Achievements</source>
+        <translation>Testar conquistas não populares</translation>
     </message>
     <message>
         <source>Notifications</source>
@@ -262,16 +258,12 @@ Deseja ativar o modo hardcore?</translation>
         <translation>Quando ativado e conectado o DuckStation irá buscar por conquistas assim que o jogo for iniciado.</translation>
     </message>
     <message>
-        <source>When enabled, DuckStation will track unofficial achievements. Unlocks will be saved locally and not sent to RetroAchievements.</source>
-        <translation>Quando ativado, o DuckStation registrará conquistas não oficiais. As conquistas serão salvas localmente e não serão enviadas para o RetroAchievements.</translation>
-    </message>
-    <message>
         <source>Displays popup messages on events such as achievement unlocks and game completion.</source>
         <translation>Exibe mensagens de alerta em eventos como no desbloqueio de conquistas e na conclusão de jogos.</translation>
     </message>
     <message>
         <source>N/A</source>
-        <translation></translation>
+        <translation>N/A</translation>
     </message>
     <message>
         <source>Resets the duration to the global setting.</source>
@@ -408,6 +400,14 @@ Token gerado em %2</translation>
         <translation> segundos</translation>
     </message>
     <message>
+        <source>Test Unpromoted Achievements</source>
+        <translation>Testar conquistas não populares</translation>
+    </message>
+    <message>
+        <source>When enabled, DuckStation will track unpromoted achievements. Unlocks will be saved locally and not sent to RetroAchievements.</source>
+        <translation>Quando ativado, o DuckStation registrará as conquistas não promovidas. Os desbloqueios serão salvos localmente e não serão enviados ao RetroAchievements.</translation>
+    </message>
+    <message>
         <source>Checked</source>
         <translation>Marcado</translation>
     </message>
@@ -456,8 +456,8 @@ Token gerado em %2</translation>
         <source>%n points</source>
         <comment>Achievement points</comment>
         <translation>
+            <numerusform>%n ponto</numerusform>
             <numerusform>%n pontos</numerusform>
-            <numerusform></numerusform>
         </translation>
     </message>
     <message>
@@ -507,6 +507,10 @@ Token gerado em %2</translation>
         <translation>Baixando informações de conquistas...</translation>
     </message>
     <message>
+        <source>Unpromoted</source>
+        <translation>Não populares</translation>
+    </message>
+    <message>
         <source>Achievement unlocks will not be submitted for this session.
 Error: {}</source>
         <translation>Conquistas desbloqueadas não serão enviados para esta sessão.
@@ -520,8 +524,8 @@ Erro: {}</translation>
         <source>Prefetching achievement badges (%n remaining)...</source>
         <comment>Achievement badge prefetch count</comment>
         <translation>
-            <numerusform>Carregando antecipadamente as etiquetas de conquistas (%n restantes)...</numerusform>
-            <numerusform></numerusform>
+            <numerusform>Carregando a etiqueta de conquista (%n restando)...</numerusform>
+            <numerusform>Carregando as etiquetas de conquistas (%n restantes)...</numerusform>
         </translation>
     </message>
     <message>
@@ -537,7 +541,7 @@ Erro: {}</translation>
         <comment>Point count</comment>
         <translation>
             <numerusform>Você desbloqueou todas as conquistas e ganhou %n pontos!</numerusform>
-            <numerusform></numerusform>
+            <numerusform>Você desbloqueou todas as conquistas e ganhou %n pontos!</numerusform>
         </translation>
     </message>
     <message>
@@ -559,10 +563,6 @@ Erro: {}</translation>
     <message>
         <source>Unsupported</source>
         <translation>Sem suporte</translation>
-    </message>
-    <message>
-        <source>Unofficial</source>
-        <translation>Não oficial</translation>
     </message>
     <message>
         <source>Recently Unlocked</source>
@@ -587,10 +587,6 @@ Erro: {}</translation>
     <message>
         <source>Pin Achievement</source>
         <translation>Fixar conquista</translation>
-    </message>
-    <message>
-        <source>Reset Unofficial Unlocks</source>
-        <translation>Redefinir desbloqueios não oficiais</translation>
     </message>
     <message>
         <source>View Details</source>
@@ -648,8 +644,8 @@ Erro: {}</translation>
         <source>This game has %n leaderboards.</source>
         <comment>Leaderboard count</comment>
         <translation>
+            <numerusform>Este jogo tem %n classificação.</numerusform>
             <numerusform>Este jogo tem %n placares de líderes.</numerusform>
-            <numerusform></numerusform>
         </translation>
     </message>
     <message>
@@ -678,22 +674,22 @@ Erro: {}</translation>
     </message>
     <message>
         <source>{0}, {1}.</source>
-        <translation></translation>
+        <translation>{0}, {1}.</translation>
     </message>
     <message numerus="yes">
         <source>You have unlocked {} of %n achievements</source>
         <comment>Achievement popup</comment>
         <translation>
             <numerusform>Você desbloqueou {} de %n conquistas</numerusform>
-            <numerusform></numerusform>
+            <numerusform>Você desbloqueou {} de %n conquistas</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>and earned {} of %n points</source>
         <comment>Achievement popup</comment>
         <translation>
+            <numerusform>e ganhou {} de %n ponto</numerusform>
             <numerusform>e ganhou {} de %n pontos</numerusform>
-            <numerusform></numerusform>
         </translation>
     </message>
     <message>
@@ -712,8 +708,8 @@ Erro: {}</translation>
         <source>%n achievements are not supported by DuckStation.</source>
         <comment>Achievement popup</comment>
         <translation>
+            <numerusform>%n conquista não suportada pelo DuckStation.</numerusform>
             <numerusform>%n conquistas não suportadas pelo DuckStation.</numerusform>
-            <numerusform></numerusform>
         </translation>
     </message>
     <message>
@@ -740,8 +736,8 @@ Erro: {}</translation>
         <source>%n achievements</source>
         <comment>Mastery popup</comment>
         <translation>
+            <numerusform>%n conquista</numerusform>
             <numerusform>%n conquistas</numerusform>
-            <numerusform></numerusform>
         </translation>
     </message>
     <message>
@@ -753,7 +749,6 @@ Mensagens não lidas: {}</translation>
     </message>
     <message>
         <source>Score: {} ({} casual)</source>
-        <extracomment>Score summary, shown in Big Picture mode.</extracomment>
         <translation>Pontuação: {} ({} casual)</translation>
     </message>
     <message>
@@ -819,8 +814,8 @@ Continuaremos tentando enviar essa solicitação.</translation>
         <source>%n unlocks have not been confirmed by the server.</source>
         <comment>Pause Menu</comment>
         <translation>
+            <numerusform>%n não foi confirmado pelo servidor.</numerusform>
             <numerusform>%n não foram confirmados pelo servidor.</numerusform>
-            <numerusform></numerusform>
         </translation>
     </message>
     <message>
@@ -868,8 +863,8 @@ Continuaremos tentando enviar essa solicitação.</translation>
         <source>You have unlocked all achievements in this subset and earned %n points!</source>
         <comment>Point count</comment>
         <translation>
+            <numerusform>Você desbloqueou a conquista neste subconjunto e ganhou %n ponto!</numerusform>
             <numerusform>Você desbloqueou todas as conquistas neste subconjunto e ganhou %n pontos!</numerusform>
-            <numerusform></numerusform>
         </translation>
     </message>
     <message>
@@ -880,16 +875,12 @@ Continuaremos tentando enviar essa solicitação.</translation>
         <source>This subset has no achievements.</source>
         <translation>Este subgrupo não possui conquistas.</translation>
     </message>
-    <message>
-        <source>You have unlocked {0} of {1} unofficial achievements, earning {2} of {3} possible points.</source>
-        <translation>Você desbloqueou {0} de {1} conquistas não oficiais, ganhando {2} de {3} pontos possíveis.</translation>
-    </message>
     <message numerus="yes">
         <source>%n achievements are not supported by DuckStation and cannot be unlocked.</source>
         <comment>Unsupported achievement count</comment>
         <translation>
+            <numerusform>%n conquista não compatível com o DuckStation e não pode ser desbloqueada.</numerusform>
             <numerusform>%n conquistas não são compatíveis com o DuckStation e não podem ser desbloqueadas.</numerusform>
-            <numerusform></numerusform>
         </translation>
     </message>
     <message>
@@ -909,8 +900,16 @@ Continuaremos tentando enviar essa solicitação.</translation>
         <translation>Condição de vitória</translation>
     </message>
     <message>
+        <source>You have unlocked {0} of {1} unpromoted achievements, earning {2} of {3} possible points.</source>
+        <translation>Você desbloqueou {0} de {1} conquistas neste subconjunto, ganhando {2} de {3} pontos possíveis.</translation>
+    </message>
+    <message>
         <source>Change Subset</source>
         <translation>Mudar subgrupo</translation>
+    </message>
+    <message>
+        <source>Reset Unpromoted Unlocks</source>
+        <translation>Redefinir conquistas não populares</translation>
     </message>
     <message>
         <source>{:.1f}% of players have this achievement</source>
@@ -928,8 +927,8 @@ Continuaremos tentando enviar essa solicitação.</translation>
         <source>This subset has %n leaderboards.</source>
         <comment>Leaderboard count</comment>
         <translation>
+            <numerusform>Este subgrupo tem %n placar.</numerusform>
             <numerusform>Este subgrupo tem %n placares.</numerusform>
-            <numerusform></numerusform>
         </translation>
     </message>
     <message>
@@ -982,33 +981,33 @@ Continuaremos tentando enviar essa solicitação.</translation>
     </message>
     <message>
         <source>Offline Mode</source>
-        <translation>Modo offline</translation>
+        <translation>Modo desconectado</translation>
     </message>
     <message>
         <source>We were unable to connect to RetroAchievements.
 This session will start in offline mode.</source>
-        <translation>Não foi possível conectar ao RetroAchievements.
-Esta sessão será iniciada no modo offline.</translation>
+        <translation>Não foi possível conectar-se ao RetroAchievements.
+Esta seção será iniciada localmente.</translation>
     </message>
     <message>
         <source>Synchronizing Unlocks</source>
-        <translation>Sincronizando desbloqueios</translation>
+        <translation>Sincronizando conquistas destravadas</translation>
     </message>
     <message numerus="yes">
         <source>Synchronizing %n offline unlocks with the server.</source>
         <comment>Synchronizing Unlocks</comment>
         <translation>
-            <numerusform>Sincronizando %n desbloqueio offline com o servidor.</numerusform>
-            <numerusform>Sincronizando %n desbloqueios offline com o servidor.</numerusform>
+            <numerusform>Sincronizando %n conquistas locais com o servidor.</numerusform>
+            <numerusform></numerusform>
         </translation>
     </message>
     <message>
         <source>No offline achievement data is available for this game.</source>
-        <translation>Não há dados de conquistas offline disponíveis para este jogo.</translation>
+        <translation>Sem conquistas locais disponíveis para este jogo.</translation>
     </message>
     <message>
         <source>Failed to parse offline achievement data.</source>
-        <translation>Falha ao analisar os dados de conquistas offline.</translation>
+        <translation>Falha ao analisar dados locais de conquistas.</translation>
     </message>
 </context>
 <context>
@@ -1054,6 +1053,10 @@ Esta sessão será iniciada no modo offline.</translation>
         <translation>Configurações de interface</translation>
     </message>
     <message>
+        <source>Show Frame Number</source>
+        <translation>Exibir número do quadro</translation>
+    </message>
+    <message>
         <source>Rich Presence Monitor</source>
         <translation>Monitor de presença conectada</translation>
     </message>
@@ -1062,32 +1065,32 @@ Esta sessão será iniciada no modo offline.</translation>
         <translation>Ativar integração com o RetroAchievements</translation>
     </message>
     <message>
-        <source>Cache Directory</source>
-        <translation>Diretório de cache</translation>
+        <source>CD-ROM Emulation</source>
+        <translation>Emulação do CD-ROM</translation>
     </message>
     <message>
-        <source>Used for storing compiled shaders and game list data.</source>
-        <translation>Utilizado para armazenar sombreadores compilados e dados da lista de jogos.</translation>
+        <source>Readahead Sectors:</source>
+        <translation>Pré-leitura de setores:</translation>
     </message>
     <message>
-        <source>Browse...</source>
-        <translation>Buscar...</translation>
+        <source> sectors</source>
+        <translation> setores</translation>
     </message>
     <message>
-        <source>Open...</source>
-        <translation>Abrir...</translation>
+        <source>Physical Disc Drive Speed:</source>
+        <translation>Velocidade da unidade de disco física:</translation>
     </message>
     <message>
-        <source>Reset</source>
-        <translation>Redefinir</translation>
+        <source>Don&apos;t Change</source>
+        <translation>Não alterar</translation>
     </message>
     <message>
-        <source>Covers Directory</source>
-        <translation>Diretório de capas</translation>
+        <source>x</source>
+        <translation></translation>
     </message>
     <message>
-        <source>Used for storing covers in the game grid/Big Picture UIs.</source>
-        <translation>Usado para armazenar capas no modo grade e no modo tela grande.</translation>
+        <source>Ignore Physical Disc Drive Subcode</source>
+        <translation>Ignorar subcódigo da unidade de disco física</translation>
     </message>
     <message>
         <source>Web Cache</source>
@@ -1108,14 +1111,6 @@ Esta sessão será iniciada no modo offline.</translation>
     <message>
         <source>Log Level</source>
         <translation>Nivel do registro</translation>
-    </message>
-    <message>
-        <source>Select Cache Directory</source>
-        <translation>Selecione o diretório de cache</translation>
-    </message>
-    <message>
-        <source>Select Covers Directory</source>
-        <translation>Selecione o diretório de capas</translation>
     </message>
     <message>
         <source>Information</source>
@@ -1166,16 +1161,43 @@ Esta sessão será iniciada no modo offline.</translation>
         <translation>Exibe sempre o texto de presença atual do RetroAchievements na área do indicador.</translation>
     </message>
     <message>
-        <source>Default</source>
-        <translation>Padrão</translation>
+        <source>Shows the number of the current frame in the top-right corner of the display.</source>
+        <translation>Exibe o número do quadro atual no canto superior direito da tela.</translation>
     </message>
     <message>
-        <source>Specifies the directory where compiled shaders and game list data will be stored.</source>
-        <translation>Especifica o diretório onde os sombreadores compilados e os dados da lista de jogos serão armazenados.</translation>
+        <source>Readahead Sectors</source>
+        <translation>Pré-leitura de setores</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n sectors</source>
+        <translation>
+            <numerusform>%n setores</numerusform>
+            <numerusform></numerusform>
+        </translation>
     </message>
     <message>
-        <source>Specifies the directory where game cover images that are used in the game grid and Big Picture UI will be stored.</source>
-        <translation>Especifica o diretório onde serão armazenadas as imagens de capa dos jogos utilizadas na grade de jogos e na interface Big Picture.</translation>
+        <source>Reduces hitches in emulation by reading/decompressing CD data asynchronously on a worker thread.</source>
+        <translation>Reduz engasgos na emulação lendo / descomprimindo os arquivos da mídia de forma assincrona.</translation>
+    </message>
+    <message>
+        <source>Physical Disc Drive Speed</source>
+        <translation>Velocidade da unidade de disco física</translation>
+    </message>
+    <message>
+        <source>8x</source>
+        <translation>8x</translation>
+    </message>
+    <message>
+        <source>Sets the speed of the host drive when using physical discs. Higher speeds can reduce stutter, but make the drive louder. Set to &quot;Don&apos;t Change&quot; to leave the drive at its own speed. Not all drives support this.</source>
+        <translation>Define a velocidade da unidade de disco ao utilizar discos físicos. Velocidades mais altas podem reduzir travamentos, mas tornam a unidade mais barulhenta. Selecione &quot;não alterar&quot; para manter a unidade na velocidade padrão. Nem todas as unidades oferecem suporte a esse recurso.</translation>
+    </message>
+    <message>
+        <source>Ignores the subchannel provided by the drive when using physical discs, instead always generating subchannel data. Won&apos;t work with libcrypt games, but can improve read reliability on some drives.</source>
+        <translation>Ignora o subcanal gerado pela unidade leitora de CD-rom ao usar discos físicos, e sempre gera dados de subcanal. Não funciona com jogos libcrypt (PAL/Europeus), mas pode melhorar a confiabilidade da leitura em algumas unidades.</translation>
+    </message>
+    <message>
+        <source>Current Cache Size: %1 (%2 in %3 objects)</source>
+        <translation>Tamanho atual do cache: %1 (%2 em %3 objetos)</translation>
     </message>
     <message>
         <source>Enable RAIntegration (Development Only)</source>
@@ -1186,24 +1208,12 @@ Esta sessão será iniciada no modo offline.</translation>
         <translation>Quando ativado, o DuckStation carregará a DLL, que permite o desenvolvimento de conquistas.&lt;br&gt; O arquivo RA_Integration.dll deve ser colocado no mesmo diretório que o executável do DuckStation.</translation>
     </message>
     <message>
-        <source>Current Cache Size: %1 MB (%2 MB in %3 objects)</source>
-        <translation>Tamanho atual do cache: %1 MB (%2 MB em %3 objetos)</translation>
-    </message>
-    <message>
         <source>Test Achievements Offline Mode</source>
-        <translation>Testar o modo offline de conquistas</translation>
+        <translation>Testar conquistas no modo local</translation>
     </message>
     <message>
         <source>Forces all server calls to fail, useful for testing offline mode.</source>
-        <translation>Força a falha de todas as chamadas ao servidor, útil para testar o modo offline.</translation>
-    </message>
-    <message>
-        <source>Show Frame Number</source>
-        <translation>Mostrar número do quadro</translation>
-    </message>
-    <message>
-        <source>Shows the number of the current frame in the top-right corner of the display.</source>
-        <translation>Mostra o número do quadro atual no canto superior direito da tela.</translation>
+        <translation>Força a falha de todas as chamadas ao servidor, sendo útil para testar o modo local.</translation>
     </message>
 </context>
 <context>
@@ -1609,6 +1619,6595 @@ Esta sessão será iniciada no modo offline.</translation>
     </message>
 </context>
 <context>
+    <name>Android</name>
+    <message>
+        <source>Interface</source>
+        <comment>settings_tab_interface</comment>
+        <translation>Interface</translation>
+    </message>
+    <message>
+        <source>Emulation</source>
+        <comment>settings_tab_emulation</comment>
+        <translation>Emulação</translation>
+    </message>
+    <message>
+        <source>Video</source>
+        <comment>settings_tab_video</comment>
+        <translation>Vídeo</translation>
+    </message>
+    <message>
+        <source>Audio</source>
+        <comment>settings_tab_audio</comment>
+        <translation>Áudio</translation>
+    </message>
+    <message>
+        <source>Post-Processing</source>
+        <comment>settings_tab_post_processing</comment>
+        <translation>Pós-processamento</translation>
+    </message>
+    <message>
+        <source>Achievements</source>
+        <comment>settings_tab_achievements</comment>
+        <translation>Conquistas</translation>
+    </message>
+    <message>
+        <source>Advanced</source>
+        <comment>settings_tab_advanced</comment>
+        <translation>Avançado</translation>
+    </message>
+    <message>
+        <source>Information</source>
+        <comment>settings_tab_information</comment>
+        <translation>Informação</translation>
+    </message>
+    <message>
+        <source>Patches</source>
+        <comment>settings_tab_patches</comment>
+        <translation>Modificações</translation>
+    </message>
+    <message>
+        <source>Cheats</source>
+        <comment>settings_tab_cheats</comment>
+        <translation>Trapaças</translation>
+    </message>
+    <message>
+        <source>Start BIOS</source>
+        <comment>game_list_start_bios</comment>
+        <translation>Iniciar o BIOS</translation>
+    </message>
+    <message>
+        <source>Start Big Picture Mode</source>
+        <comment>game_list_start_fullscreen_ui</comment>
+        <translation>Iniciar em modo tela grande</translation>
+    </message>
+    <message>
+        <source>Start in Big Picture Mode</source>
+        <comment>settings_start_fullscreen_ui</comment>
+        <translation>Iniciar o aplicativo no modo tela cheia</translation>
+    </message>
+    <message>
+        <source>Opens the controller-friendly fullscreen interface when the app starts.</source>
+        <comment>settings_summary_start_fullscreen_ui</comment>
+        <translation>Abre a interface de controle amigável em modo de tela cheia ao iniciar.</translation>
+    </message>
+    <message>
+        <source>DuckStation</source>
+        <comment>app_name</comment>
+        <translation>Duckstation</translation>
+    </message>
+    <message>
+        <source>Yes</source>
+        <comment>dialog_yes</comment>
+        <translation>Sim</translation>
+    </message>
+    <message>
+        <source>No</source>
+        <comment>dialog_no</comment>
+        <translation>Não</translation>
+    </message>
+    <message>
+        <source>Close</source>
+        <comment>dialog_close</comment>
+        <translation>Fechar</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <comment>dialog_copy</comment>
+        <translation>Copiar</translation>
+    </message>
+    <message>
+        <source>Back</source>
+        <comment>dialog_back</comment>
+        <translation>Voltar</translation>
+    </message>
+    <message>
+        <source>Done</source>
+        <comment>dialog_done</comment>
+        <translation>Terminado</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <comment>dialog_clear</comment>
+        <translation>Limpar</translation>
+    </message>
+    <message>
+        <source>App Settings</source>
+        <comment>action_settings</comment>
+        <translation>Configurações do aplicativo</translation>
+    </message>
+    <message>
+        <source>Controller Settings</source>
+        <comment>action_input_settings</comment>
+        <translation>Configurações de controle</translation>
+    </message>
+    <message>
+        <source>Show Messages</source>
+        <comment>settings_show_osd_messages</comment>
+        <translation>Mostrar mensagens</translation>
+    </message>
+    <message>
+        <source>Show Speed</source>
+        <comment>settings_show_speed</comment>
+        <translation>Mostrar Velocidade</translation>
+    </message>
+    <message>
+        <source>Show FPS</source>
+        <comment>settings_show_fps</comment>
+        <translation>Mostrar FPS</translation>
+    </message>
+    <message>
+        <source>Execution Mode</source>
+        <comment>settings_execution_mode</comment>
+        <translation>Modo de execução</translation>
+    </message>
+    <message>
+        <source>Selects the method used to emulate the CPU. The recompiler is the fastest and is recommended.</source>
+        <comment>settings_summary_execution_mode</comment>
+        <translation>Seleciona o método utilizado para emular o CPU. Recompilador é o mais rápido e recomendado.</translation>
+    </message>
+    <message>
+        <source>GPU Renderer</source>
+        <comment>settings_renderer</comment>
+        <translation>Renderizador de GPU</translation>
+    </message>
+    <message>
+        <source>Selects the backend to use for rendering the console/game visuals.</source>
+        <comment>settings_summary_renderer</comment>
+        <translation>Seleciona o backend a ser usado para renderizar os visuais do console/jogo.</translation>
+    </message>
+    <message>
+        <source>Normal Speed</source>
+        <comment>settings_normal_speed</comment>
+        <translation>Velocidade normal</translation>
+    </message>
+    <message>
+        <source>Fast Forward Speed</source>
+        <comment>settings_fast_forward_speed</comment>
+        <translation>Velocidade do avanço rápido</translation>
+    </message>
+    <message>
+        <source>Turbo Speed</source>
+        <comment>settings_turbo_speed</comment>
+        <translation>Velocidade turbo</translation>
+    </message>
+    <message>
+        <source>Frame Count</source>
+        <comment>settings_runahead</comment>
+        <translation>Contador de quadros</translation>
+    </message>
+    <message>
+        <source>Save State On Exit</source>
+        <comment>settings_save_state_on_exit</comment>
+        <translation>Salvar estado ao sair</translation>
+    </message>
+    <message>
+        <source>Automatically saves the current state when closing a game or leaving the app.</source>
+        <comment>settings_summary_save_state_on_exit</comment>
+        <translation>Salva automaticamente o estado atual ao fechar um jogo ou sair do aplicativo.</translation>
+    </message>
+    <message>
+        <source>Remember Pause Menu Page</source>
+        <comment>settings_remember_pause_menu_page</comment>
+        <translation>Lembrar página do menu de pausa</translation>
+    </message>
+    <message>
+        <source>Reopens the pause menu on the page it was closed from, unless an action such as loading a state closed it.</source>
+        <comment>settings_summary_remember_pause_menu_page</comment>
+        <translation>Reabre o menu de pausa na mesma página em que ele foi fechado, a menos que uma ação — como o carregamento de um estado — tenha provocado o seu fechamento.</translation>
+    </message>
+    <message>
+        <source>Confirm Close Game</source>
+        <comment>settings_confirm_power_off</comment>
+        <translation>Confirmar ao fechar jogo</translation>
+    </message>
+    <message>
+        <source>Asks for confirmation before closing a game from the pause menu.</source>
+        <comment>settings_summary_confirm_power_off</comment>
+        <translation>Solicita confirmação antes de encerrar um jogo a partir do menu de pausa.</translation>
+    </message>
+    <message>
+        <source>Pause On Controller Disconnection</source>
+        <comment>settings_pause_on_controller_disconnection</comment>
+        <translation>Pausar na desconexão do controle</translation>
+    </message>
+    <message>
+        <source>Pauses the emulator when a controller with bindings is disconnected.</source>
+        <comment>settings_summary_pause_on_controller_disconnection</comment>
+        <translation>Pausa o emulador quando o controle já configurado é desconectado.</translation>
+    </message>
+    <message>
+        <source>Game Screen Orientation</source>
+        <comment>settings_emulation_screen_orientation</comment>
+        <translation>Orientação da tela do jogo</translation>
+    </message>
+    <message>
+        <source>Sets the screen orientation while games are running.</source>
+        <comment>settings_summary_emulation_screen_orientation</comment>
+        <translation>Define a orientação da tela durante a execução de jogos.</translation>
+    </message>
+    <message>
+        <source>Immersive Pause Menu</source>
+        <comment>settings_immersive_pause_menu</comment>
+        <translation>Menu de pausa imersivo</translation>
+    </message>
+    <message>
+        <source>Keeps the status and navigation bars hidden while the pause menu is open.</source>
+        <comment>settings_summary_immersive_pause_menu</comment>
+        <translation>Mantém as barras de situação e de navegação ocultas enquanto o menu de pausa está aberto.</translation>
+    </message>
+    <message>
+        <source>Apply Game Settings</source>
+        <comment>settings_apply_game_settings</comment>
+        <translation>Aplica configurações individuais por jogo</translation>
+    </message>
+    <message>
+        <source>Enables loading of per-game configuration. If this option is disabled, only the global configuration will be used.</source>
+        <comment>settings_summary_apply_game_settings</comment>
+        <translation>Permite o carregamento de configurações específicas para cada jogo. Se esta opção estiver desativada, apenas a configuração global será utilizada.</translation>
+    </message>
+    <message>
+        <source>Vertical Sync (VSync)</source>
+        <comment>settings_video_sync</comment>
+        <translation>Sincronização vertical (Vsync)</translation>
+    </message>
+    <message>
+        <source>Synchronizes presentation of the console&apos;s frames to the host.
+        Not needed on most devices, and can cause slowdown.</source>
+        <comment>settings_summary_video_sync</comment>
+        <translation>Sincroniza a apresentação dos quadros do console com o dispositivo.
+        Não é necessário na maioria dos dispositivos e pode causar lentidão.</translation>
+    </message>
+    <message>
+        <source>Sync To Host Refresh Rate</source>
+        <comment>settings_general_sync_to_host_refresh_rate</comment>
+        <translation>Sincronizar taxa de atualização</translation>
+    </message>
+    <message>
+        <source>Adjusts the emulation speed so the console&apos;s refresh rate matches the host.</source>
+        <comment>settings_summary_general_sync_to_host_refresh_rate</comment>
+        <translation>Ajusta a velocidade de emulação para que a taxa de atualização do console corresponda à do sistema anfitrião.</translation>
+    </message>
+    <message>
+        <source>Optimal Frame Pacing</source>
+        <comment>settings_optimal_frame_pacing</comment>
+        <translation>Otimização de quadros</translation>
+    </message>
+    <message>
+        <source>Improves frame pacing and presentation time, but can increase battery usage. Do not enable on slow devices.</source>
+        <comment>settings_summary_optimal_frame_pacing</comment>
+        <translation>Melhora a cadência de quadros e o tempo de apresentação, mas pode aumentar o consumo de bateria. Não ative em dispositivos lentos.</translation>
+    </message>
+    <message>
+        <source>Log Level</source>
+        <comment>settings_log_level</comment>
+        <translation>Nivel do registro</translation>
+    </message>
+    <message>
+        <source>Sets the verbosity of messages logged. Higher levels will log more messages.</source>
+        <comment>settings_summary_log_level</comment>
+        <translation>Configura o nível detalhado de mensagens que serão armazenadas. níveis mais altos terão mensagens maiores.</translation>
+    </message>
+    <message>
+        <source>Log To File</source>
+        <comment>settings_log_to_file</comment>
+        <translation>Carregar para arquivo</translation>
+    </message>
+    <message>
+        <source>Logs messages to duckstation.log in the user directory.</source>
+        <comment>settings_summary_log_to_file</comment>
+        <translation>Cria um arquivo de registro (duckstation.log) no diretório do usuário.</translation>
+    </message>
+    <message>
+        <source>Log To Logcat</source>
+        <comment>settings_log_to_debug</comment>
+        <translation>Registrar no arquivo (logcat)</translation>
+    </message>
+    <message>
+        <source>Writes log messages to the Android message logger. Only useful when attached to a computer with adb.</source>
+        <comment>settings_summary_log_to_debug</comment>
+        <translation>Grava mensagens no registrador de mensagens do Android. Útil apenas quando conectado a um computador via adb.</translation>
+    </message>
+    <message>
+        <source>Audio Backend</source>
+        <comment>settings_backend</comment>
+        <translation>Opção de áudio</translation>
+    </message>
+    <message>
+        <source>The audio backend determines how frames produced by the emulator are submitted to the host.</source>
+        <comment>settings_summary_backend</comment>
+        <translation>O backend de áudio determina como os quadros produzidos pelo emulador são enviados ao host.</translation>
+    </message>
+    <message>
+        <source>Stretch Mode</source>
+        <comment>settings_stretch_mode</comment>
+        <translation>Modo de alongamento</translation>
+    </message>
+    <message>
+        <source>Determines quality of audio when not running at 100% speed.</source>
+        <comment>settings_summary_stretch_mode</comment>
+        <translation>Determina a qualidade do áudio quando não está sendo executado a 100% da velocidade.</translation>
+    </message>
+    <message>
+        <source>Output Volume</source>
+        <comment>settings_output_volume</comment>
+        <translation>Volume de saída</translation>
+    </message>
+    <message>
+        <source>Controls the volume of the audio played on the host.</source>
+        <comment>settings_summary_output_volume</comment>
+        <translation>Controla o volume do áudio do emulador.</translation>
+    </message>
+    <message>
+        <source>Fast Forward Volume</source>
+        <comment>settings_fast_forward_volume</comment>
+        <translation>Volume do avanço rápido</translation>
+    </message>
+    <message>
+        <source>Controls the volume of the audio played on the host when fast forwarding.</source>
+        <comment>settings_summary_fast_forward_volume</comment>
+        <translation>Controla o volume do áudio quando o avanço rápido é usado. Caso não queira escutar o som do jogo muito rápido ou distorcido diminua o volume. Valores medidos em porcentagem.</translation>
+    </message>
+    <message>
+        <source>Menu Volume</source>
+        <comment>settings_menu_volume</comment>
+        <translation>Volume do menu</translation>
+    </message>
+    <message>
+        <source>Controls the volume of sound effects played by the Big Picture UI and achievement notifications.</source>
+        <comment>settings_summary_menu_volume</comment>
+        <translation>Controla o volume dos efeitos sonoros reproduzidos pela interface Big Picture e das notificações de conquistas.</translation>
+    </message>
+    <message>
+        <source>Mute All Sound</source>
+        <comment>settings_output_muted</comment>
+        <translation>Silenciar tudo</translation>
+    </message>
+    <message>
+        <source>Prevents the app from emitting any sound.</source>
+        <comment>settings_summary_output_muted</comment>
+        <translation>Impede que o aplicativo emita qualquer som.</translation>
+    </message>
+    <message>
+        <source>Output Latency</source>
+        <comment>settings_output_latency_ms</comment>
+        <translation>Latência de saída</translation>
+    </message>
+    <message>
+        <source>Determines how much latency there is between the audio being picked up by the host API, and played through speakers.</source>
+        <comment>settings_summary_output_latency_ms</comment>
+        <translation>Determina a latência entre a captação do áudio pela API do host e sua reprodução pelos alto-falantes.</translation>
+    </message>
+    <message>
+        <source>Buffer Size</source>
+        <comment>settings_buffer_ms</comment>
+        <translation>Tamanho do buffer</translation>
+    </message>
+    <message>
+        <source>Determines the amount of audio buffered before being pulled by the host API.</source>
+        <comment>settings_summary_buffer_ms</comment>
+        <translation>Determina a quantidade de áudio armazenada antes de ser extraída pela API do host.</translation>
+    </message>
+    <message>
+        <source>Auto-Hide Touchscreen Controller</source>
+        <comment>settings_auto_hide_touchscreen_controller</comment>
+        <translation>Auto oculta os controles na tela</translation>
+    </message>
+    <message>
+        <source>Hides the touchscreen controller when an external controller is detected.</source>
+        <comment>settings_summary_auto_hide_touchscreen_controller</comment>
+        <translation>Oculta o controle na tela quando um controle externo é detectado.</translation>
+    </message>
+    <message>
+        <source>Vibrate On Press</source>
+        <comment>settings_vibrate_on_press</comment>
+        <translation>Vibrar ao pressionar</translation>
+    </message>
+    <message>
+        <source>Enables a short vibration when a touchscreen button is pressed. Requires &quot;Vibrate on Touch&quot; to be enabled on your device.</source>
+        <comment>settings_summary_vibrate_on_press</comment>
+        <translation>Ativa uma breve vibração ao pressionar um botão na tela. Requer que a opção &quot;Vibrar ao tocar&quot; esteja ativada no seu dispositivo.</translation>
+    </message>
+    <message>
+        <source>Device Vibration</source>
+        <comment>settings_enable_vibration</comment>
+        <translation>Vibração do dispositivo</translation>
+    </message>
+    <message>
+        <source>Aspect Ratio</source>
+        <comment>settings_aspect_ratio</comment>
+        <translation>Proporção</translation>
+    </message>
+    <message>
+        <source>Changes the aspect ratio used to display the console&apos;s output to the screen.</source>
+        <comment>settings_summary_aspect_ratio</comment>
+        <translation>Altera a proporção de aspecto usada para exibir a saída do console na tela.</translation>
+    </message>
+    <message>
+        <source>Scaling</source>
+        <comment>settings_scaling</comment>
+        <translation>Dimensionamento</translation>
+    </message>
+    <message>
+        <source>Determines how the emulated console&apos;s output is upscaled or downscaled to your monitor&apos;s resolution.</source>
+        <comment>settings_summary_scaling</comment>
+        <translation>Determina como a imagem do console emulado é aumentada ou reduzida de acordo com a resolução do seu monitor.</translation>
+    </message>
+    <message>
+        <source>FMV Scaling</source>
+        <comment>settings_scaling_24_bit</comment>
+        <translation>Escalonamento FMV</translation>
+    </message>
+    <message>
+        <source>Determines the scaling algorithm used when 24-bit content is active, typically FMVs.</source>
+        <comment>settings_summary_scaling_24_bit</comment>
+        <translation>Determina o algoritmo de escala usado quando o conteúdo de 24 bits está ativo, normalmente FMVs.</translation>
+    </message>
+    <message>
+        <source>Screen Rotation</source>
+        <comment>settings_rotation</comment>
+        <translation>Rotação da tela</translation>
+    </message>
+    <message>
+        <source>Determines the rotation of the simulated TV screen.</source>
+        <comment>settings_summary_rotation</comment>
+        <translation>Determina a rotação da tela de TV emulada.</translation>
+    </message>
+    <message>
+        <source>Sets the target normal speed for gameplay.</source>
+        <comment>settings_summary_normal_speed</comment>
+        <translation>Define a velocidade alvo normal para o jogo.</translation>
+    </message>
+    <message>
+        <source>Sets the target fast forward speed.</source>
+        <comment>settings_summary_fast_forward_speed</comment>
+        <translation>Define a velocidade de avanço rápido.</translation>
+    </message>
+    <message>
+        <source>Sets the target turbo speed.</source>
+        <comment>settings_summary_turbo_speed</comment>
+        <translation>Define a velocidade do turbo.</translation>
+    </message>
+    <message>
+        <source>Sets how many frames to run ahead to reduce input latency.</source>
+        <comment>settings_summary_runahead</comment>
+        <translation>Define quantos quadros devem ser antecipados para reduzir a latência de entrada.</translation>
+    </message>
+    <message>
+        <source>Selects how save states are compressed when they are written.</source>
+        <comment>settings_summary_save_state_compression</comment>
+        <translation>Determina como os estados salvos são comprimidos ao serem gravados.</translation>
+    </message>
+    <message>
+        <source>Keeps a .bak backup of the previous save state when creating a new one.</source>
+        <comment>settings_summary_create_save_state_backups</comment>
+        <translation>Mantém uma cópia de segurança com extensão .bak do estado salvo anterior ao criar um novo.</translation>
+    </message>
+    <message>
+        <source>Shows on-screen-display messages when events occur. Errors and warnings are still displayed regardless of this setting.</source>
+        <comment>settings_summary_show_osd_messages</comment>
+        <translation>Mostra mensagens na tela quando ocorrem eventos. Erros e avisos continuam sendo exibidos independentemente dessa configuração.</translation>
+    </message>
+    <message>
+        <source>Shows the current emulation speed of the system in the top-right corner of the display as a percentage.</source>
+        <comment>settings_summary_show_speed</comment>
+        <translation>Mostra a velocidade de emulação atual do sistema no canto superior direito da tela registrado em porcentagem.</translation>
+    </message>
+    <message>
+        <source>Shows the number of frames (or v-syncs) displayed per second by the system in the top-right corner of the display.</source>
+        <comment>settings_summary_show_fps</comment>
+        <translation>Mostra o número de quadros (ou v-syncs) por segundo pelo sistema no canto superior direito da tela.</translation>
+    </message>
+    <message>
+        <source>OSD Scale</source>
+        <comment>settings_osd_scale</comment>
+        <translation>Tamanho das mensagens em tela</translation>
+    </message>
+    <message>
+        <source>Determines how large the on-screen messages and monitor are.</source>
+        <comment>settings_summary_osd_scale</comment>
+        <translation>Determina o tamanho das mensagens na tela e do monitor.</translation>
+    </message>
+    <message>
+        <source>Screen Margins</source>
+        <comment>settings_osd_margin</comment>
+        <translation>Margens da tela</translation>
+    </message>
+    <message>
+        <source>Determines the margin between the edge of the screen and on-screen messages.</source>
+        <comment>settings_summary_osd_margin</comment>
+        <translation>Determina a margem entre a borda da tela e as mensagens na tela.</translation>
+    </message>
+    <message>
+        <source>Message Location</source>
+        <comment>settings_osd_message_location</comment>
+        <translation>Localização da mensagem</translation>
+    </message>
+    <message>
+        <source>Selects which location on the screen messages are displayed.</source>
+        <comment>settings_summary_osd_message_location</comment>
+        <translation>Seleciona em que local da tela as mensagens são exibidas.</translation>
+    </message>
+    <message>
+        <source>Animate Messages</source>
+        <comment>settings_animate_osd_messages</comment>
+        <translation>Animar mensagens</translation>
+    </message>
+    <message>
+        <source>Enables animation for on-screen messages when they appear and disappear.</source>
+        <comment>settings_summary_animate_osd_messages</comment>
+        <translation>Ativa a animação das mensagens na tela quando elas aparecem e desaparecem.</translation>
+    </message>
+    <message>
+        <source>Blur Message Backgrounds</source>
+        <comment>settings_blur_osd_message_backgrounds</comment>
+        <translation>Desfocar o fundo das mensagens</translation>
+    </message>
+    <message>
+        <source>Enables a blur effect on the background behind on-screen messages to improve readability.</source>
+        <comment>settings_summary_blur_osd_message_backgrounds</comment>
+        <translation>Ativa um efeito de desfoque no fundo atrás das mensagens na tela para melhorar a legibilidade.</translation>
+    </message>
+    <message>
+        <source>Error Duration</source>
+        <comment>settings_osd_error_duration</comment>
+        <translation>Duração da mensagem de erro</translation>
+    </message>
+    <message>
+        <source>Determines how long error messages are displayed on screen.</source>
+        <comment>settings_summary_osd_error_duration</comment>
+        <translation>Define por quanto tempo as mensagens de erro são exibidas na tela.</translation>
+    </message>
+    <message>
+        <source>Warning Duration</source>
+        <comment>settings_osd_warning_duration</comment>
+        <translation>Duração do alerta</translation>
+    </message>
+    <message>
+        <source>Determines how long warning messages are displayed on screen.</source>
+        <comment>settings_summary_osd_warning_duration</comment>
+        <translation>Define por quanto tempo as mensagens de alerta são exibidas na tela.</translation>
+    </message>
+    <message>
+        <source>Information Duration</source>
+        <comment>settings_osd_info_duration</comment>
+        <translation>Duração da informação</translation>
+    </message>
+    <message>
+        <source>Determines how long information messages are displayed on screen.</source>
+        <comment>settings_summary_osd_info_duration</comment>
+        <translation>Define por quanto tempo as mensagens de informação são exibidas na tela.</translation>
+    </message>
+    <message>
+        <source>Action Duration</source>
+        <comment>settings_osd_quick_duration</comment>
+        <translation>Duração da ação</translation>
+    </message>
+    <message>
+        <source>Determines how long messages for quick actions, such as saving or loading states, are displayed on screen.</source>
+        <comment>settings_summary_osd_quick_duration</comment>
+        <translation>Determina por quanto tempo as mensagens relacionadas a ações rápidas, como salvar ou carregar estados, ficam em tela.</translation>
+    </message>
+    <message>
+        <source>Show CPU Usage</source>
+        <comment>settings_show_cpu</comment>
+        <translation>Mostrar uso do CPU</translation>
+    </message>
+    <message>
+        <source>Shows the host&apos;s CPU usage of each system thread in the top-right corner of the display.</source>
+        <comment>settings_summary_show_cpu</comment>
+        <translation>Mostra o uso do CPU por cada thread do sistema no canto superior direito da tela.</translation>
+    </message>
+    <message>
+        <source>Show Latency Statistics</source>
+        <comment>settings_show_latency_statistics</comment>
+        <translation>Exibir estatísticas de latência</translation>
+    </message>
+    <message>
+        <source>Shows information about input and audio latency in the top-right corner of the display.</source>
+        <comment>settings_summary_show_latency_statistics</comment>
+        <translation>Mostra informações sobre a latência de entrada e de áudio no canto superior direito da tela.</translation>
+    </message>
+    <message>
+        <source>Show Status Indicators</source>
+        <comment>settings_show_status_indicators</comment>
+        <translation>Mostrar indicadores de situação</translation>
+    </message>
+    <message>
+        <source>Shows indicators when running outside normal parameters (e.g. fast forward).</source>
+        <comment>settings_summary_show_status_indicators</comment>
+        <translation>Exibe indicadores quando a execução está fora dos parâmetros normais (por exemplo, avanço rápido).</translation>
+    </message>
+    <message>
+        <source>Show Frame Times</source>
+        <comment>settings_show_frame_times</comment>
+        <translation>Mostrar tempos por quadro</translation>
+    </message>
+    <message>
+        <source>Shows a visual history of frame times in the upper-left corner of the display.</source>
+        <comment>settings_summary_show_frame_times</comment>
+        <translation>Mostra o histórico dos tempos de quadro no canto superior esquerdo da tela.</translation>
+    </message>
+    <message>
+        <source>Show Frame Number</source>
+        <comment>settings_show_frame_number</comment>
+        <translation>Exibir número do quadro</translation>
+    </message>
+    <message>
+        <source>Shows the number of the current frame in the top-right corner of the display.</source>
+        <comment>settings_summary_show_frame_number</comment>
+        <translation>Exibe o número do quadro atual no canto superior direito da tela.</translation>
+    </message>
+    <message>
+        <source>Please wait…</source>
+        <comment>android_progress_callback_please_wait</comment>
+        <translation>Aguarde...</translation>
+    </message>
+    <message>
+        <source>Startup Failed</source>
+        <comment>emulation_activity_boot_error</comment>
+        <translation>Falha na inicialização</translation>
+    </message>
+    <message>
+        <source>Fatal Error</source>
+        <comment>emulation_activity_fatal_error</comment>
+        <translation>Erro fatal</translation>
+    </message>
+    <message>
+        <source>Shutting Down…</source>
+        <comment>emulation_activity_shutting_down</comment>
+        <translation>Desligando...</translation>
+    </message>
+    <message>
+        <source>Threaded Rendering</source>
+        <comment>settings_use_thread</comment>
+        <translation>Renderização sequencial</translation>
+    </message>
+    <message>
+        <source>Uses a second thread for drawing graphics. Provides a significant speed improvement and is safe to use.</source>
+        <comment>settings_summary_use_thread</comment>
+        <translation>Utiliza uma segunda thread para renderizar gráficos. Proporciona um aumento significativo na velocidade e é seguro de usar.</translation>
+    </message>
+    <message>
+        <source>Mid-Frame Scanout</source>
+        <comment>settings_mid_frame_scanout</comment>
+        <translation>Varredura no meio do quadro</translation>
+    </message>
+    <message>
+        <source>Applies changes to the displayed framebuffer partway through a frame. Needed for split-screen effects in some games, but causes tearing in others.</source>
+        <comment>settings_summary_mid_frame_scanout</comment>
+        <translation>Aplica alterações armazenadas no meio de um quadro. É necessário para efeitos de tela dividida em alguns jogos, mas causa distorção em outros.</translation>
+    </message>
+    <message>
+        <source>Maximum Queued Frames</source>
+        <comment>settings_max_queued_frames</comment>
+        <translation>Máximo de quadros na fila</translation>
+    </message>
+    <message>
+        <source>Sets the maximum number of frames that can be queued for rendering or presentation before the main thread is throttled.</source>
+        <comment>settings_summary_max_queued_frames</comment>
+        <translation>Define o número máximo de quadros que podem ser colocados na fila para renderização ou apresentação antes que a thread principal seja limitada.</translation>
+    </message>
+    <message>
+        <source>Language</source>
+        <comment>settings_language</comment>
+        <translation>Idioma</translation>
+    </message>
+    <message>
+        <source>Use Device Setting</source>
+        <comment>settings_language_use_device</comment>
+        <translation>Usa configurações do dispositivo</translation>
+    </message>
+    <message>
+        <source>Selects the language used by the app.</source>
+        <comment>settings_summary_language</comment>
+        <translation>Seleciona o idioma usado pelo aplicativo.</translation>
+    </message>
+    <message>
+        <source>Reset Layout</source>
+        <comment>touchscreen_controller_reset_layout</comment>
+        <translation>Redefinir layout</translation>
+    </message>
+    <message>
+        <source>Touchscreen controller is not active.</source>
+        <comment>emulation_activity_touchscreen_controller_not_active</comment>
+        <translation>Controles em tela desativados.</translation>
+    </message>
+    <message>
+        <source>Theme</source>
+        <comment>settings_theme</comment>
+        <translation>Tema</translation>
+    </message>
+    <message>
+        <source>Selects the app theme used by the interface.</source>
+        <comment>settings_summary_theme</comment>
+        <translation>Seleciona o tema do aplicativo usado pela interface.</translation>
+    </message>
+    <message>
+        <source>OSD Theme</source>
+        <comment>settings_fullscreen_ui_theme</comment>
+        <translation>Tema das mensagens em tela</translation>
+    </message>
+    <message>
+        <source>Selects the theme used to render on-screen display elements.</source>
+        <comment>settings_summary_fullscreen_ui_theme</comment>
+        <translation>Seleciona o tema usado para exibir os elementos na tela.</translation>
+    </message>
+    <message>
+        <source>OSD Font</source>
+        <comment>settings_imgui_text_font</comment>
+        <translation>Fonte das mensagens em tela</translation>
+    </message>
+    <message>
+        <source>Selects the font used to render on-screen display elements.</source>
+        <comment>settings_summary_imgui_text_font</comment>
+        <translation>Seleciona a fonte usada para renderizar os elementos na tela.</translation>
+    </message>
+    <message>
+        <source>Overlay Font</source>
+        <comment>settings_imgui_fixed_font</comment>
+        <translation>Fonte da sobreposição</translation>
+    </message>
+    <message>
+        <source>Selects the font used for the performance overlay.</source>
+        <comment>settings_summary_imgui_fixed_font</comment>
+        <translation>Seleciona a fonte usada na sobreposição de desempenho.</translation>
+    </message>
+    <message>
+        <source>Press button on controller to set new binding.
+
+Current Binding: %s</source>
+        <comment>controller_binding_dialog_message</comment>
+        <translation>Pressione o botão no controle para definir uma nova configuração de botões.
+
+Configuração atual: %s</translation>
+    </message>
+    <message>
+        <source>&lt;No Binding&gt;</source>
+        <comment>controller_binding_dialog_no_binding</comment>
+        <translation>&lt;Sem atribuição&gt;</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <comment>controller_binding_dialog_clear</comment>
+        <translation>Limpar</translation>
+    </message>
+    <message>
+        <source>Scanning subfolders.</source>
+        <comment>game_folders_scanning_subdirectories</comment>
+        <translation>Verificando subdiretórios.</translation>
+    </message>
+    <message>
+        <source>Not scanning subfolders.</source>
+        <comment>game_folders_not_scanning_subdirectories</comment>
+        <translation>Não verificar subdiretórios.</translation>
+    </message>
+    <message>
+        <source>Game Folders</source>
+        <comment>game_folders_title</comment>
+        <translation>Pastas de jogos</translation>
+    </message>
+    <message>
+        <source>Add game folder</source>
+        <comment>game_folders_add</comment>
+        <translation>Adicionar pasta de jogos</translation>
+    </message>
+    <message>
+        <source>Back</source>
+        <comment>game_folders_back</comment>
+        <translation>Voltar</translation>
+    </message>
+    <message>
+        <source>More folder actions</source>
+        <comment>game_folders_more_actions</comment>
+        <translation>Mais ações de pasta</translation>
+    </message>
+    <message>
+        <source>Scan Subfolders</source>
+        <comment>game_folders_enable_recursive</comment>
+        <translation>Verificar subpastas</translation>
+    </message>
+    <message>
+        <source>Do Not Scan Subfolders</source>
+        <comment>game_folders_disable_recursive</comment>
+        <translation>Não verificar subpastas</translation>
+    </message>
+    <message>
+        <source>Remove Folder</source>
+        <comment>game_folders_remove</comment>
+        <translation>Remover pasta</translation>
+    </message>
+    <message>
+        <source>Game Folders</source>
+        <comment>game_folders_tab_folders</comment>
+        <translation>Pastas de jogos</translation>
+    </message>
+    <message>
+        <source>Excluded Paths</source>
+        <comment>game_folders_tab_excluded</comment>
+        <translation>Caminhos ignorados</translation>
+    </message>
+    <message>
+        <source>No games have been excluded.</source>
+        <comment>game_folders_excluded_empty</comment>
+        <translation>Sem jogos ignorados.</translation>
+    </message>
+    <message>
+        <source>More excluded path actions</source>
+        <comment>game_folders_excluded_more_actions</comment>
+        <translation>Mais ações de caminhos ignorados</translation>
+    </message>
+    <message>
+        <source>Remove From Excluded Paths</source>
+        <comment>game_folders_excluded_remove</comment>
+        <translation>Remover dos caminhos ignorados</translation>
+    </message>
+    <message>
+        <source>Local Game Storage</source>
+        <comment>game_folders_tab_local_storage</comment>
+        <translation>Armazenamento local de jogos</translation>
+    </message>
+    <message>
+        <source>Local game storage is for devices that do not support selecting game folders through the system file picker (Storage Access Framework). Games can be copied here with Add Files, or placed in this folder with a file manager or over USB.</source>
+        <comment>local_game_storage_message</comment>
+        <translation>O armazenamento local de jogos destina-se a dispositivos que não oferecem suporte à seleção de pastas de jogos por meio do seletor de arquivos do sistema. Os jogos podem ser copiados para cá usando a opção “Adicionar arquivos” ou colocados nesta pasta por meio de um gerenciador de arquivos ou via USB.</translation>
+    </message>
+    <message>
+        <source>Scan Local Game Storage</source>
+        <comment>local_game_storage_scan</comment>
+        <translation>Verificar o armazenamento local de jogos</translation>
+    </message>
+    <message>
+        <source>Searches this folder and its subfolders for games.</source>
+        <comment>local_game_storage_scan_summary</comment>
+        <translation>Procura por jogos nesta pasta e em suas subpastas.</translation>
+    </message>
+    <message>
+        <source>Location</source>
+        <comment>local_game_storage_location</comment>
+        <translation>Localização</translation>
+    </message>
+    <message>
+        <source>Add Files</source>
+        <comment>local_game_storage_add_files</comment>
+        <translation>Adicionar arquivos</translation>
+    </message>
+    <message>
+        <source>Copies the selected files into local game storage. Select a disc image&apos;s .cue file together with its .bin files.</source>
+        <comment>local_game_storage_add_files_summary</comment>
+        <translation>Copia os arquivos selecionados para o armazenamento local do jogo. Selecione o arquivo .cue de uma imagem de disco juntamente com seus arquivos .bin.</translation>
+    </message>
+    <message>
+        <source>Files</source>
+        <comment>local_game_storage_files</comment>
+        <translation>Arquivos</translation>
+    </message>
+    <message>
+        <source>No files are in local game storage.</source>
+        <comment>local_game_storage_empty</comment>
+        <translation>Não há arquivos no armazenamento local.</translation>
+    </message>
+    <message>
+        <source>Copying %1$s (%2$d of %3$d)…</source>
+        <comment>local_game_storage_copying</comment>
+        <translation>Copiando %1$s (%2$d de %3$d)…</translation>
+    </message>
+    <message>
+        <source>%s already exists in local game storage. Do you want to overwrite it?</source>
+        <comment>local_game_storage_overwrite_confirm</comment>
+        <translation>%s já existe no armazenamento local. Deseja sobrescrevê-lo?</translation>
+    </message>
+    <message>
+        <source>More file actions</source>
+        <comment>local_game_storage_more_actions</comment>
+        <translation>Mais ações relacionadas a arquivos</translation>
+    </message>
+    <message>
+        <source>Delete File</source>
+        <comment>local_game_storage_delete</comment>
+        <translation>Apagar arquivo</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to delete %s? This cannot be undone.</source>
+        <comment>local_game_storage_delete_confirm</comment>
+        <translation>Tem certeza de que deseja excluir %s? Essa ação não pode ser revertida.</translation>
+    </message>
+    <message>
+        <source>Global Settings</source>
+        <comment>settings_category_global</comment>
+        <translation>Configurações globais</translation>
+    </message>
+    <message>
+        <source>Latency Control</source>
+        <comment>settings_category_latency_control</comment>
+        <translation>Controle de latência</translation>
+    </message>
+    <message>
+        <source>Configuration</source>
+        <comment>settings_category_audio_configuration</comment>
+        <translation>Configuração</translation>
+    </message>
+    <message>
+        <source>Volume Control</source>
+        <comment>settings_category_audio_volume</comment>
+        <translation>Controle de volume</translation>
+    </message>
+    <message>
+        <source>Console Settings</source>
+        <comment>settings_category_console</comment>
+        <translation>Configurações do console</translation>
+    </message>
+    <message>
+        <source>Logging Settings</source>
+        <comment>settings_category_logging</comment>
+        <translation>Configurações de registro</translation>
+    </message>
+    <message>
+        <source>Debug Settings</source>
+        <comment>settings_category_debug</comment>
+        <translation>Configurações de depuração</translation>
+    </message>
+    <message>
+        <source>On-Screen Display</source>
+        <comment>settings_category_osd</comment>
+        <translation>Mensagens em tela</translation>
+    </message>
+    <message>
+        <source>On-Screen Messages</source>
+        <comment>settings_category_osd_messages</comment>
+        <translation>Mensagens em tela</translation>
+    </message>
+    <message>
+        <source>On-Screen Overlays</source>
+        <comment>settings_category_osd_overlays</comment>
+        <translation>Sobreposições na tela</translation>
+    </message>
+    <message>
+        <source>Speed Control</source>
+        <comment>settings_category_speed_control</comment>
+        <translation>Controle de velocidade</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <comment>settings_category_settings</comment>
+        <translation>Configurações</translation>
+    </message>
+    <message>
+        <source>Behavior</source>
+        <comment>settings_category_behavior</comment>
+        <translation>Comportamento</translation>
+    </message>
+    <message>
+        <source>Pause Menu</source>
+        <comment>settings_category_pause_menu</comment>
+        <translation>Menu de pausa</translation>
+    </message>
+    <message>
+        <source>Game Display</source>
+        <comment>settings_category_game_display</comment>
+        <translation>Exibição</translation>
+    </message>
+    <message>
+        <source>Appearance</source>
+        <comment>settings_category_appearance</comment>
+        <translation>Aparência</translation>
+    </message>
+    <message>
+        <source>Game List</source>
+        <comment>settings_category_game_list</comment>
+        <translation>Lista de jogos</translation>
+    </message>
+    <message>
+        <source>List Icons</source>
+        <comment>settings_game_list_icons</comment>
+        <translation>Ícones em modo lista</translation>
+    </message>
+    <message>
+        <source>Selects the image shown next to each game in the game list.</source>
+        <comment>settings_summary_game_list_icons</comment>
+        <translation>Seleciona a imagem exibida ao lado de cada jogo na lista de jogos.</translation>
+    </message>
+    <message>
+        <source>Show Grid Captions</source>
+        <comment>settings_show_grid_captions</comment>
+        <translation>Mostrar legendas no modo grade</translation>
+    </message>
+    <message>
+        <source>Shows the title of each game below its cover in the grid view.</source>
+        <comment>settings_summary_show_grid_captions</comment>
+        <translation>Mostra o título de cada jogo abaixo da capa na visualização em modo grade.</translation>
+    </message>
+    <message>
+        <source>Show Localized Titles</source>
+        <comment>settings_show_localized_titles</comment>
+        <translation>Mostrar títulos localizados</translation>
+    </message>
+    <message>
+        <source>Uses localized game titles from the database instead of the English titles, when available.</source>
+        <comment>settings_summary_show_localized_titles</comment>
+        <translation>Utiliza os títulos localizados dos jogos do banco de dados em vez dos títulos em inglês, quando disponíveis.</translation>
+    </message>
+    <message>
+        <source>Basic Rendering</source>
+        <comment>settings_category_graphics_basic_rendering</comment>
+        <translation>Renderização básica</translation>
+    </message>
+    <message>
+        <source>Advanced Rendering</source>
+        <comment>settings_category_graphics_advanced_rendering</comment>
+        <translation>Renderização avançada</translation>
+    </message>
+    <message>
+        <source>Video Settings</source>
+        <comment>settings_category_video_settings</comment>
+        <translation>Configurações de vídeo</translation>
+    </message>
+    <message>
+        <source>Notifications</source>
+        <comment>settings_category_achievement_notifications</comment>
+        <translation>Notificações</translation>
+    </message>
+    <message>
+        <source>Overlays</source>
+        <comment>settings_category_achievement_overlays</comment>
+        <translation>Sobreposições (OSD)</translation>
+    </message>
+    <message>
+        <source>Touchscreen Controller Opacity</source>
+        <comment>dialog_touchscreen_controller_opacity</comment>
+        <translation>Opacidade dos controles em tela</translation>
+    </message>
+    <message>
+        <source>Touch Gliding</source>
+        <comment>settings_touch_gliding</comment>
+        <translation>Deslizamento tátil</translation>
+    </message>
+    <message>
+        <source>Allows you to press multiple controller face buttons by dragging your finger along the screen.</source>
+        <comment>settings_summary_touch_gliding</comment>
+        <translation>Permite que você pressione vários botões frontais do controle arrastando o dedo pela tela.</translation>
+    </message>
+    <message>
+        <source>Current</source>
+        <comment>emulation_menu_change_media_current</comment>
+        <translation>Atual</translation>
+    </message>
+    <message>
+        <source>Selected file could not be opened.</source>
+        <comment>emulation_menu_change_media_invalid_file</comment>
+        <translation>Não foi possível abrir o arquivo selecionado.</translation>
+    </message>
+    <message>
+        <source>Confirm Close</source>
+        <comment>emulation_menu_confirm_close_title</comment>
+        <translation>Confirmar ao fechar</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to close the current game?</source>
+        <comment>emulation_menu_confirm_close_message</comment>
+        <translation>Tem certeza de que deseja fechar o jogo atual?</translation>
+    </message>
+    <message>
+        <source>Resume from here next time</source>
+        <comment>emulation_menu_confirm_close_save_state</comment>
+        <translation>Continuar daqui da próxima vez</translation>
+    </message>
+    <message>
+        <source>Safety Check Failed</source>
+        <comment>emulation_menu_safety_check_title</comment>
+        <translation>Falha na verificação de segurança</translation>
+    </message>
+    <message>
+        <source>Enable Achievements</source>
+        <comment>settings_enabled</comment>
+        <translation>Ativar conquistas</translation>
+    </message>
+    <message>
+        <source>When enabled and logged in, DuckStation will scan for achievements on startup.</source>
+        <comment>settings_summary_enabled</comment>
+        <translation>Quando ativado e conectado o DuckStation irá buscar por conquistas assim que o jogo for iniciado.</translation>
+    </message>
+    <message>
+        <source>Hardcore Mode</source>
+        <comment>settings_challenge_mode</comment>
+        <translation>Modo hardcore</translation>
+    </message>
+    <message>
+        <source>&quot;Challenge&quot; mode for achievements, including leaderboard tracking. Disables save state, cheats, and slowdown functions.</source>
+        <comment>settings_summary_challenge_mode</comment>
+        <translation>Desativa recursos de salvamento rápido, trapaças e funções de desaceleração.</translation>
+    </message>
+    <message>
+        <source>Encore Mode</source>
+        <comment>settings_encore_mode</comment>
+        <translation>Modo de repetição</translation>
+    </message>
+    <message>
+        <source>When enabled, each session will behave as if no achievements have been unlocked.</source>
+        <comment>settings_summary_encore_mode</comment>
+        <translation>Quando ativada, cada sessão se comportará como se nenhuma conquista tivesse sido desbloqueada.</translation>
+    </message>
+    <message>
+        <source>Spectator Mode</source>
+        <comment>settings_spectator_mode</comment>
+        <translation>Modo espectador</translation>
+    </message>
+    <message>
+        <source>When enabled, DuckStation will assume all achievements are locked and not send any unlock notifications to the server.</source>
+        <comment>settings_summary_spectator_mode</comment>
+        <translation>Quando ativado, o DuckStation entenderá que todas as conquistas deverão ficar travadas e não enviará nenhuma notificação de desbloqueio ao servidor.</translation>
+    </message>
+    <message>
+        <source>Sound Effects</source>
+        <comment>settings_sound_effects</comment>
+        <translation>Efeitos sonoros</translation>
+    </message>
+    <message>
+        <source>Plays sound effects for events such as achievement unlocks and leaderboard submissions.</source>
+        <comment>settings_summary_sound_effects</comment>
+        <translation>Reproduz efeitos sonoros para eventos como desbloqueios de conquistas e envios de placar.</translation>
+    </message>
+    <message>
+        <source>Achievement Notifications</source>
+        <comment>settings_notifications</comment>
+        <translation>Notificações de conquistas</translation>
+    </message>
+    <message>
+        <source>Displays popup messages on events such as achievement unlocks and leaderboard submissions.</source>
+        <comment>settings_summary_notifications</comment>
+        <translation>Exibe mensagens de alerta em eventos como desbloqueios de conquistas e envios de placar.</translation>
+    </message>
+    <message>
+        <source>Leaderboard Notifications</source>
+        <comment>settings_leaderboard_notifications</comment>
+        <translation>Notificações do placar de líderes</translation>
+    </message>
+    <message>
+        <source>Displays popup messages when starting, submitting, or failing a leaderboard challenge.</source>
+        <comment>settings_summary_leaderboard_notifications</comment>
+        <translation>Exibe mensagens pop-up ao iniciar, enviar ou falhar em um desafio da tabela de classificação.</translation>
+    </message>
+    <message>
+        <source>Achievement Notification Duration</source>
+        <comment>settings_notifications_duration</comment>
+        <translation>Duração da notificação de conquista</translation>
+    </message>
+    <message>
+        <source>Controls how long achievement notifications stay on screen, in seconds.</source>
+        <comment>settings_summary_notifications_duration</comment>
+        <translation>Determina por quanto tempo as notificações de conquistas permanecem na tela, em segundos.</translation>
+    </message>
+    <message>
+        <source>Leaderboard Notification Duration</source>
+        <comment>settings_leaderboards_duration</comment>
+        <translation>Duração da notificação da tabela de classificação</translation>
+    </message>
+    <message>
+        <source>Controls how long leaderboard notifications stay on screen, in seconds.</source>
+        <comment>settings_summary_leaderboards_duration</comment>
+        <translation>Determina por quanto tempo as notificações da tabela de classificação permanecem na tela, em segundos.</translation>
+    </message>
+    <message>
+        <source>Notification Location</source>
+        <comment>settings_notification_location</comment>
+        <translation>Local da notificação</translation>
+    </message>
+    <message>
+        <source>Selects the screen location for achievement and leaderboard notifications.</source>
+        <comment>settings_summary_notification_location</comment>
+        <translation>Seleciona o local da tela para notificações de conquistas e placares.</translation>
+    </message>
+    <message>
+        <source>Notification Size</source>
+        <comment>settings_notification_scale</comment>
+        <translation>Tamanho da notificação</translation>
+    </message>
+    <message>
+        <source>Determines the size of achievement notification popups. Automatic will use the same scaling as the Big Picture UI.</source>
+        <comment>settings_summary_notification_scale</comment>
+        <translation>Define o tamanho dos pop-ups de notificação de conquistas. Automático usará a mesma escala da interface no modo tela cheia.</translation>
+    </message>
+    <message>
+        <source>Custom Notification Scale</source>
+        <comment>settings_notification_scale_custom</comment>
+        <translation>Escala personalizada das notificações</translation>
+    </message>
+    <message>
+        <source>Sets the custom scale percentage for achievement notifications.</source>
+        <comment>settings_summary_notification_scale_custom</comment>
+        <translation>Define a porcentagem de escala personalizada para as notificações de conquistas.</translation>
+    </message>
+    <message>
+        <source>Achievement tracking is not currently enabled. Your login will have no effect until achievements are enabled. Do you want to enable them now?</source>
+        <comment>settings_achievements_enable_prompt</comment>
+        <translation>O rastreamento de conquistas não está ativado no momento. Seu login não terá efeito até que as conquistas sejam ativadas. Deseja ativá-las agora?</translation>
+    </message>
+    <message>
+        <source>Hardcore mode will not be enabled until the game is restarted. Do you want to restart the game now?</source>
+        <comment>settings_achievements_hardcore_restart_prompt</comment>
+        <translation>O modo Hardcore não será ativado até que o jogo seja reiniciado. Deseja reiniciar o jogo agora?</translation>
+    </message>
+    <message>
+        <source>Indicator Size</source>
+        <comment>settings_indicator_scale</comment>
+        <translation>Tamanho do indicador</translation>
+    </message>
+    <message>
+        <source>Determines the size of challenge/progress indicators. Automatic will use the same scaling as the Big Picture UI.</source>
+        <comment>settings_summary_indicator_scale</comment>
+        <translation>Define o tamanho dos indicadores de desafio/progresso. Automático usará a mesma escala da interface no modo tela cheia.</translation>
+    </message>
+    <message>
+        <source>Custom Indicator Scale</source>
+        <comment>settings_indicator_scale_custom</comment>
+        <translation>Escala personalizada dos indicadores</translation>
+    </message>
+    <message>
+        <source>Sets the custom scale percentage for challenge/progress indicators.</source>
+        <comment>settings_summary_indicator_scale_custom</comment>
+        <translation>Define a porcentagem de escala personalizada para os indicadores de desafio/progresso.</translation>
+    </message>
+    <message>
+        <source>Challenge Indicators</source>
+        <comment>settings_challenge_indicator_mode</comment>
+        <translation>Indicadores de desafios</translation>
+    </message>
+    <message>
+        <source>Shows a notification or icons in the selected location when a challenge/primed achievement is active.</source>
+        <comment>settings_summary_challenge_indicator_mode</comment>
+        <translation>Mostra uma notificação ou ícones no local selecionado quando um desafio/conquista foi ativada.</translation>
+    </message>
+    <message>
+        <source>Indicator Location</source>
+        <comment>settings_indicator_location</comment>
+        <translation>Localização do indicador</translation>
+    </message>
+    <message>
+        <source>Selects the screen location for challenge/progress indicators, and leaderboard trackers.</source>
+        <comment>settings_summary_indicator_location</comment>
+        <translation>Seleciona a localização na tela para indicadores de desafio/progresso e registros de placares.</translation>
+    </message>
+    <message>
+        <source>Leaderboard Trackers</source>
+        <comment>settings_leaderboard_trackers</comment>
+        <translation>Tabelas de classificação</translation>
+    </message>
+    <message>
+        <source>Shows a timer in the selected location when leaderboard challenges are active.</source>
+        <comment>settings_summary_leaderboard_trackers</comment>
+        <translation>Mostra um cronômetro no local selecionado quando os desafios da tabela de classificação estão ativos.</translation>
+    </message>
+    <message>
+        <source>Progress Indicators</source>
+        <comment>settings_progress_indicator_mode</comment>
+        <translation>Indicadores de progresso</translation>
+    </message>
+    <message>
+        <source>Shows a popup in the selected location when progress towards a measured achievement changes.</source>
+        <comment>settings_summary_progress_indicator_mode</comment>
+        <translation>Exibe uma janela pop-up no local selecionado quando há alterações no progresso atual de conquistas mudar.</translation>
+    </message>
+    <message>
+        <source>Prefetch Badges</source>
+        <comment>settings_prefetch_badges</comment>
+        <translation>Recuperar emblemas</translation>
+    </message>
+    <message>
+        <source>Downloads all locked achievement badges when starting the game, reducing delays when showing unlock images.</source>
+        <comment>settings_summary_prefetch_badges</comment>
+        <translation>Baixa todas as imagens de conquistas ainda bloqueados ao iniciar o jogo, reduzindo os atrasos na exibição das imagens de desbloqueio.</translation>
+    </message>
+    <message>
+        <source>Test RetroAchievements Offline Mode</source>
+        <comment>settings_test_offline_mode</comment>
+        <translation>Testar conquistas no modo local</translation>
+    </message>
+    <message>
+        <source>Forces all RetroAchievements server calls to fail, useful for testing offline mode.</source>
+        <comment>settings_summary_test_offline_mode</comment>
+        <translation>Faz com que todas as chamadas ao servidor do RetroAchievements falhem, o que é útil para testar o modo desconectado.</translation>
+    </message>
+    <message>
+        <source>Rich Presence Monitor</source>
+        <comment>settings_rich_presence_monitor</comment>
+        <translation>Monitor de presença conectada</translation>
+    </message>
+    <message>
+        <source>Always displays the current RetroAchievements rich presence string in the indicator area.</source>
+        <comment>settings_summary_rich_presence_monitor</comment>
+        <translation>Exibe sempre o texto de presença atual do RetroAchievements na área do indicador.</translation>
+    </message>
+    <message>
+        <source>Not Logged In.</source>
+        <comment>settings_achievements_not_logged_in</comment>
+        <translation>Não conectado.</translation>
+    </message>
+    <message>
+        <source>Login</source>
+        <comment>settings_achievements_login</comment>
+        <translation>Entrar</translation>
+    </message>
+    <message>
+        <source>Register</source>
+        <comment>settings_achievements_register</comment>
+        <translation>Registrador</translation>
+    </message>
+    <message>
+        <source>Logout</source>
+        <comment>settings_achievements_logout</comment>
+        <translation>Sair</translation>
+    </message>
+    <message>
+        <source>View Profile</source>
+        <comment>settings_achievements_view_profile</comment>
+        <translation>Ver perfil</translation>
+    </message>
+    <message>
+        <source>RetroAchievements Login</source>
+        <comment>achievement_settings_login_title</comment>
+        <translation>Credenciais do RetroAchievements</translation>
+    </message>
+    <message>
+        <source>Please enter user name and password for retroachievements.org below. Your password will not be saved in DuckStation, an access token will be generated and used instead.</source>
+        <comment>achievement_settings_login_help</comment>
+        <translation>Insira abaixo o nome de usuário e a senha do retroachievements.org. Sua senha não será salva no DuckStation; em vez disso, será gerado e utilizado um token de acesso.</translation>
+    </message>
+    <message>
+        <source>Your login token for retroachievements.org has expired. You must log in again. Your password will not be saved in DuckStation.</source>
+        <comment>achievement_settings_login_help_expired</comment>
+        <translation>Seu token de conexão para o retroachievements.org expirou. Você precisará se conectar novamente. Sua senha não será salva no DuckStation.</translation>
+    </message>
+    <message>
+        <source>Username</source>
+        <comment>achievement_settings_login_username_hint</comment>
+        <translation>Nome de usuário</translation>
+    </message>
+    <message>
+        <source>Password</source>
+        <comment>achievement_settings_login_password_hint</comment>
+        <translation>Senha</translation>
+    </message>
+    <message>
+        <source>Login</source>
+        <comment>achievement_settings_login_button</comment>
+        <translation>Entrar</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <comment>achievement_settings_login_cancel_button</comment>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>Login failed: %s</source>
+        <comment>achievement_settings_login_failed</comment>
+        <translation>Falha na entrada: %s</translation>
+    </message>
+    <message numerus="yes">
+        <source>%1$d points</source>
+        <comment>achievement_points_format_string</comment>
+        <extracomment>Android plural quantities: one=&quot;%1$d point&quot;; other=&quot;%1$d points&quot;</extracomment>
+        <translation>
+            <numerusform>%1$d ponto</numerusform>
+            <numerusform>%1$d pontos</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>You have unlocked %1$d of %2$d achievements, earning %3$d of %4$d possible points.</source>
+        <comment>achievement_summary_format_string</comment>
+        <extracomment>Android plural quantities: one=&quot;You have unlocked %1$d of %2$d achievement, earning %3$d of %4$d possible points.&quot;; other=&quot;You have unlocked %1$d of %2$d achievements, earning %3$d of %4$d possible points.&quot;</extracomment>
+        <translation>
+            <numerusform>Você desbloqueou %1$d de %2$d conquista, ganhando %3$d de %4$d pontos possíveis.</numerusform>
+            <numerusform>Você desbloqueou %1$d de %2$d conquistas, ganhando %3$d de %4$d pontos possíveis.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>You have unlocked all achievements and earned %1$d points!</source>
+        <comment>achievement_summary_all_unlocked_format_string</comment>
+        <extracomment>Android plural quantities: one=&quot;You have unlocked all achievements and earned %1$d point!&quot;; other=&quot;You have unlocked all achievements and earned %1$d points!&quot;</extracomment>
+        <translation>
+            <numerusform>Você desbloqueou todas as conquistas e ganhou %1$d pontos!</numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>You have unlocked %1$d of %2$d achievements in this subset, earning %3$d of %4$d possible points.</source>
+        <comment>achievement_subset_summary_format_string</comment>
+        <extracomment>Android plural quantities: one=&quot;You have unlocked %1$d of %2$d achievement in this subset, earning %3$d of %4$d possible points.&quot;; other=&quot;You have unlocked %1$d of %2$d achievements in this subset, earning %3$d of %4$d possible points.&quot;</extracomment>
+        <translation>
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>You have unlocked all achievements in this subset and earned %1$d points!</source>
+        <comment>achievement_subset_all_unlocked_format_string</comment>
+        <extracomment>Android plural quantities: one=&quot;You have unlocked all achievements in this subset and earned %1$d point!&quot;; other=&quot;You have unlocked all achievements in this subset and earned %1$d points!&quot;</extracomment>
+        <translation>
+            <numerusform>Você desbloqueou todas as conquistas deste subconjunto e ganhou %1$d pontos!</numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%1$d achievements are not supported by DuckStation and cannot be unlocked.</source>
+        <comment>achievement_unsupported_count_format_string</comment>
+        <extracomment>Android plural quantities: one=&quot;%1$d achievement is not supported by DuckStation and cannot be unlocked.&quot;; other=&quot;%1$d achievements are not supported by DuckStation and cannot be unlocked.&quot;</extracomment>
+        <translation>
+            <numerusform>%1$d conquistas não são compatíveis com o DuckStation e não podem ser desbloqueadas.</numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Game was beaten on %1$s, and completed on %2$s.</source>
+        <comment>achievement_game_beaten_completed_format_string</comment>
+        <translation>Jogo terminado em %1$s e concluído em %2$s.</translation>
+    </message>
+    <message>
+        <source>Subset was beaten on %1$s, and completed on %2$s.</source>
+        <comment>achievement_subset_beaten_completed_format_string</comment>
+        <translation>O grupo foi terminado em %1$s e concluído em %2$s.</translation>
+    </message>
+    <message>
+        <source>Game was beaten on %1$s.</source>
+        <comment>achievement_game_beaten_format_string</comment>
+        <translation>O jogo foi zerado em %1$s.</translation>
+    </message>
+    <message>
+        <source>Subset was beaten on %1$s.</source>
+        <comment>achievement_subset_beaten_format_string</comment>
+        <translation>O gruo foi zerado em %1$s.</translation>
+    </message>
+    <message>
+        <source>Game was completed on %1$s.</source>
+        <comment>achievement_game_completed_format_string</comment>
+        <translation>O jogo foi concluído em %1$s.</translation>
+    </message>
+    <message>
+        <source>Subset was completed on %1$s.</source>
+        <comment>achievement_subset_completed_format_string</comment>
+        <translation>Subgrupo concluído em %1$s.</translation>
+    </message>
+    <message>
+        <source>Unlocked %1$s</source>
+        <comment>achievement_unlocked_format_string</comment>
+        <translation>Desbloqueado %1$s</translation>
+    </message>
+    <message>
+        <source>%1$.1f%% of players have this achievement</source>
+        <comment>achievement_rarity_format_string</comment>
+        <translation>%1$.1f%% dos jogadores possuem essa conquista</translation>
+    </message>
+    <message>
+        <source>%s (Hardcore Mode)</source>
+        <comment>achievement_title_challenge_mode_format_string</comment>
+        <translation>%s (Modo hardcore)</translation>
+    </message>
+    <message>
+        <source>Missable</source>
+        <comment>achievement_type_missable</comment>
+        <translation>Perdível</translation>
+    </message>
+    <message>
+        <source>Progression</source>
+        <comment>achievement_type_progression</comment>
+        <translation>Progressão</translation>
+    </message>
+    <message>
+        <source>Win Condition</source>
+        <comment>achievement_type_win_condition</comment>
+        <translation>Condição de vitória</translation>
+    </message>
+    <message>
+        <source>Open on RetroAchievements</source>
+        <comment>achievement_open_on_retroachievements</comment>
+        <translation>Abrir no RetroAchievements</translation>
+    </message>
+    <message>
+        <source>Pin to OSD</source>
+        <comment>achievement_pin_to_osd</comment>
+        <translation>Fixar em tela</translation>
+    </message>
+    <message>
+        <source>Unpin from OSD</source>
+        <comment>achievement_unpin_from_osd</comment>
+        <translation>Desafixar da tela</translation>
+    </message>
+    <message>
+        <source>Reset Unlock</source>
+        <comment>achievement_reset_unlock</comment>
+        <translation>Redefinir desbloqueio</translation>
+    </message>
+    <message>
+        <source>Pinned to OSD</source>
+        <comment>achievement_pinned_to_osd_icon</comment>
+        <translation>Fixo em tela</translation>
+    </message>
+    <message>
+        <source>%1$s pinned to OSD.</source>
+        <comment>achievement_pinned_to_osd</comment>
+        <translation>%1$s fixado em tela.</translation>
+    </message>
+    <message>
+        <source>%1$s unpinned from OSD.</source>
+        <comment>achievement_unpinned_from_osd</comment>
+        <translation>%1$s desafixado em tela.</translation>
+    </message>
+    <message numerus="yes">
+        <source>This game has %d leaderboards.</source>
+        <comment>leaderboard_summary_format_string</comment>
+        <extracomment>Android plural quantities: one=&quot;This game has %d leaderboard.&quot;; other=&quot;This game has %d leaderboards.&quot;</extracomment>
+        <translation>
+            <numerusform>Este jogo tem %d tabelas de classificação.</numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>This game has %d leaderboards. Submission requires hardcore mode.</source>
+        <comment>leaderboard_summary_no_submission_format_string</comment>
+        <extracomment>Android plural quantities: one=&quot;This game has %d leaderboard. Submission requires hardcore mode.&quot;; other=&quot;This game has %d leaderboards. Submission requires hardcore mode.&quot;</extracomment>
+        <translation>
+            <numerusform>Este jogo tem %d tabelas de classificação. Para enviar sua pontuação, é necessário jogar no modo hardcore.</numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Rank</source>
+        <comment>leaderboard_heading_rank</comment>
+        <translation>Classificação</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <comment>leaderboard_heading_name</comment>
+        <translation>Nome</translation>
+    </message>
+    <message>
+        <source>Time</source>
+        <comment>leaderboard_heading_time</comment>
+        <translation>Tempo</translation>
+    </message>
+    <message>
+        <source>Score</source>
+        <comment>leaderboard_heading_score</comment>
+        <translation>Placar</translation>
+    </message>
+    <message>
+        <source>Value</source>
+        <comment>leaderboard_heading_value</comment>
+        <translation>Valor</translation>
+    </message>
+    <message>
+        <source>Date Submitted</source>
+        <comment>leaderboard_heading_date_submitted</comment>
+        <translation>Data do envio</translation>
+    </message>
+    <message>
+        <source>Show Nearby</source>
+        <comment>leaderboard_show_nearby</comment>
+        <translation>Mostrar nas redondezas</translation>
+    </message>
+    <message>
+        <source>Show All</source>
+        <comment>leaderboard_show_all</comment>
+        <translation>Mostrar tudo</translation>
+    </message>
+    <message>
+        <source>No entries found.</source>
+        <comment>leaderboard_no_entries</comment>
+        <translation>Nenhuma entrada encontrada.</translation>
+    </message>
+    <message>
+        <source>DuckStation uses RetroAchievements (retroachievements.org) as an achievement database and for tracking progress. A RetroAchievements account is not required to use DuckStation.</source>
+        <comment>settings_achievements_disclaimer</comment>
+        <translation>O DuckStation utiliza o RetroAchievements (retroachievements.org) como banco de dados de conquistas para acompanhar o progresso. Não é necessário ter uma conta no RetroAchievements para usar o DuckStation.</translation>
+    </message>
+    <message>
+        <source>Confirm Logout</source>
+        <comment>settings_achievements_confirm_logout_title</comment>
+        <translation>Confirmar ao desconectar</translation>
+    </message>
+    <message>
+        <source>After logging out, no more achievements will be unlocked until you log back in again. Achievements already unlocked will not be lost.</source>
+        <comment>settings_achievements_confirm_logout_message</comment>
+        <translation>Após sair da conta, nenhuma outra conquista será desbloqueada até que você conecte-se novamente. As conquistas já desbloqueadas não serão perdidas.</translation>
+    </message>
+    <message>
+        <source>Player %d</source>
+        <comment>controller_player_format</comment>
+        <translation>Jogador %d</translation>
+    </message>
+    <message>
+        <source>Settings</source>
+        <comment>controller_category_settings</comment>
+        <translation>Configurações</translation>
+    </message>
+    <message>
+        <source>Hotkeys</source>
+        <comment>controller_settings_tab_hotkeys</comment>
+        <translation>Atalhos</translation>
+    </message>
+    <message>
+        <source>Touchscreen</source>
+        <comment>controller_settings_tab_touchscreen</comment>
+        <translation>Tela sensível ao toque</translation>
+    </message>
+    <message>
+        <source>Port %1$s</source>
+        <comment>controller_port_format</comment>
+        <translation>Porta %1$s</translation>
+    </message>
+    <message>
+        <source>Controller Type</source>
+        <comment>controller_type</comment>
+        <translation>Tipo de controle</translation>
+    </message>
+    <message>
+        <source>Selects the emulated controller type.</source>
+        <comment>controller_type_message</comment>
+        <translation>Seleciona o tipo de controle será emulado.</translation>
+    </message>
+    <message>
+        <source>Bindings</source>
+        <comment>controller_settings_category_bindings</comment>
+        <translation>Atribuições</translation>
+    </message>
+    <message>
+        <source>Macros</source>
+        <comment>controller_settings_category_macros</comment>
+        <translation>Macros</translation>
+    </message>
+    <message>
+        <source>Perform Automatic Mapping</source>
+        <comment>controller_settings_automatic_mapping</comment>
+        <translation>Mapeamento automático</translation>
+    </message>
+    <message>
+        <source>Attempts to automatically bind all buttons/axes to a connected controller.</source>
+        <comment>controller_settings_summary_automatic_mapping</comment>
+        <translation>Tenta associar automaticamente todos os botões/eixos a um controle conectado.</translation>
+    </message>
+    <message>
+        <source>Clear Bindings</source>
+        <comment>controller_settings_clear_controller_bindings</comment>
+        <translation>Limpar atribuições</translation>
+    </message>
+    <message>
+        <source>Unbinds all buttons/axes for this controller.</source>
+        <comment>controller_settings_summary_clear_controller_bindings</comment>
+        <translation>Desvincula todos os botões/eixos deste controle.</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to clear all bindings? This cannot be reversed.</source>
+        <comment>controller_settings_clear_controller_bindings_confirm</comment>
+        <translation>Tem certeza de que deseja limpar todas as atribuições? Essa ação não pode ser revertida.</translation>
+    </message>
+    <message>
+        <source>All bindings cleared for Controller %d.</source>
+        <comment>controller_settings_clear_controller_bindings_done</comment>
+        <translation>Todas as atribuições foram limpas para o controle %d.</translation>
+    </message>
+    <message>
+        <source>No suitable devices found. Automatic binding only supports gamepad devices, but you can still bind other device types manually.</source>
+        <comment>controller_auto_mapping_no_devices</comment>
+        <translation>Não foram encontrados dispositivos adequados. A configuração automática de botões é compatível apenas com gamepads, mas você ainda pode configurar outros tipos de dispositivos manualmente.</translation>
+    </message>
+    <message>
+        <source>Select Device</source>
+        <comment>controller_auto_mapping_select_device</comment>
+        <translation>Selecionar dispositivo</translation>
+    </message>
+    <message>
+        <source>Automatic mapping complete. You may still need to adjust some bindings.</source>
+        <comment>controller_auto_mapping_complete</comment>
+        <translation>O mapeamento automático foi concluído. Talvez seja necessário ajustar algumas configurações.</translation>
+    </message>
+    <message>
+        <source>Choose Binding</source>
+        <comment>controller_binding_choose_other</comment>
+        <translation>Escolher atribuições</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <comment>controller_binding_set_other</comment>
+        <translation>Outros</translation>
+    </message>
+    <message>
+        <source>Show Controller Input</source>
+        <comment>settings_show_inputs</comment>
+        <translation>Mostrar controles na tela</translation>
+    </message>
+    <message>
+        <source>Shows the current controller state of the system in the bottom-left corner of the display.</source>
+        <comment>settings_summary_show_inputs</comment>
+        <translation>Mostra quais botões estão sendo pressionados no canto inferior esquerdo da tela.</translation>
+    </message>
+    <message>
+        <source>Edit Menu</source>
+        <comment>touchscreen_controller_edit_menu</comment>
+        <translation>Editar menu</translation>
+    </message>
+    <message>
+        <source>Change Opacity</source>
+        <comment>touchscreen_controller_change_opacity</comment>
+        <translation>Alterar opacidade</translation>
+    </message>
+    <message>
+        <source>Resize Buttons</source>
+        <comment>touchscreen_controller_resize_buttons</comment>
+        <translation>Redimencionar botões</translation>
+    </message>
+    <message>
+        <source>Exit Editor</source>
+        <comment>touchscreen_controller_exit_editor</comment>
+        <translation>Sair do editor</translation>
+    </message>
+    <message>
+        <source>This will reset the position, size and visibility of every button in this view and orientation. Do you want to continue?</source>
+        <comment>touchscreen_controller_reset_layout_confirm</comment>
+        <translation>Esta opção redefinirá a posição, o tamanho e a visibilidade de todos os botões e orientação. Deseja continuar?</translation>
+    </message>
+    <message>
+        <source>Editing layout in &apos;%s&apos;.</source>
+        <comment>touchscreen_controller_editing_layout</comment>
+        <translation>Editando o layout em ‘%s’.</translation>
+    </message>
+    <message>
+        <source>Enable Touchscreen Controller</source>
+        <comment>settings_enable_touchscreen_controller</comment>
+        <translation>Ativar os controles em tela</translation>
+    </message>
+    <message>
+        <source>Controller settings initialized with global settings.</source>
+        <comment>input_settings_store_initialized</comment>
+        <translation>As configurações do controle foram inicializadas globalmente.</translation>
+    </message>
+    <message>
+        <source>Game Specific Settings</source>
+        <comment>input_settings_game_specific</comment>
+        <translation>Configurações específicas do jogo</translation>
+    </message>
+    <message>
+        <source>Game Specific Controller Settings</source>
+        <comment>input_settings_game_specific_input</comment>
+        <translation>Configurações específicas de controle</translation>
+    </message>
+    <message>
+        <source>Uses separate controller settings for this game instead of the global settings.</source>
+        <comment>input_settings_game_specific_summary</comment>
+        <translation>Utiliza configurações de controle específicas para este jogo, em vez das configurações globais.</translation>
+    </message>
+    <message>
+        <source>Settings are unavailable for this game.</source>
+        <comment>game_settings_unavailable</comment>
+        <translation>As configurações não estão disponíveis para este jogo.</translation>
+    </message>
+    <message>
+        <source>BIOS</source>
+        <comment>settings_folder_bios</comment>
+        <translation>BIOS</translation>
+    </message>
+    <message>
+        <source>Memory Cards</source>
+        <comment>settings_folder_memory_cards</comment>
+        <translation>Cartões de memória</translation>
+    </message>
+    <message>
+        <source>Game Settings</source>
+        <comment>settings_folder_game_settings</comment>
+        <translation>Configurações de jogo</translation>
+    </message>
+    <message>
+        <source>Input Profiles</source>
+        <comment>settings_folder_input_profiles</comment>
+        <translation>Perfil de entrada</translation>
+    </message>
+    <message>
+        <source>Textures</source>
+        <comment>settings_folder_textures</comment>
+        <translation>Texturas</translation>
+    </message>
+    <message>
+        <source>Shaders</source>
+        <comment>settings_folder_shaders</comment>
+        <translation>Sombreadores</translation>
+    </message>
+    <message>
+        <source>Overlays</source>
+        <comment>settings_folder_overlays</comment>
+        <translation>Sobreposições (OSD)</translation>
+    </message>
+    <message>
+        <source>Screenshots</source>
+        <comment>settings_folder_screenshots</comment>
+        <translation>Captura de tela</translation>
+    </message>
+    <message>
+        <source>If the touchscreen controller is not used, an external controller must be mapped.</source>
+        <comment>settings_summary_enable_touchscreen_controller</comment>
+        <translation>Caso o controle da tela de toque não seja utilizado, é necessário mapear um controle externo.</translation>
+    </message>
+    <message>
+        <source>Touchscreen Player</source>
+        <comment>settings_touchscreen_controller_port</comment>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Selects the player which touchscreen input will simulate.</source>
+        <comment>settings_summary_touchscreen_controller_port</comment>
+        <translation>Seleciona qual tipo de controle de entrada na tela sensível ao toque será simulada.</translation>
+    </message>
+    <message>
+        <source>Load State</source>
+        <comment>emulation_menu_load_state</comment>
+        <translation>Carregar estado</translation>
+    </message>
+    <message>
+        <source>Save State</source>
+        <comment>emulation_menu_save_state</comment>
+        <translation>Salvar estado</translation>
+    </message>
+    <message>
+        <source>No save states have been created for this game.</source>
+        <comment>save_state_grid_empty</comment>
+        <translation>Não foram criados salvamentos para este jogo.</translation>
+    </message>
+    <message>
+        <source>Toggle Fast Forward</source>
+        <comment>emulation_menu_toggle_fast_forward</comment>
+        <translation>Alternar pulo de quadros</translation>
+    </message>
+    <message>
+        <source>Toggle Analog Mode</source>
+        <comment>emulation_menu_toggle_analog_mode</comment>
+        <translation>Alternar modo analógico</translation>
+    </message>
+    <message>
+        <source>Toggle Software Rendering</source>
+        <comment>emulation_menu_toggle_software_rendering</comment>
+        <translation>Alternar para renderizador por software</translation>
+    </message>
+    <message>
+        <source>Achievements</source>
+        <comment>emulation_menu_achievements</comment>
+        <translation>Conquistas</translation>
+    </message>
+    <message>
+        <source>Leaderboards</source>
+        <comment>emulation_menu_leaderboards</comment>
+        <translation>Classificações</translation>
+    </message>
+    <message>
+        <source>Cheats</source>
+        <comment>emulation_menu_cheats</comment>
+        <translation>Trapaças</translation>
+    </message>
+    <message>
+        <source>Change Disc</source>
+        <comment>emulation_menu_change_media</comment>
+        <translation>Mudar disco</translation>
+    </message>
+    <message>
+        <source>Save Screenshot</source>
+        <comment>emulation_menu_save_screenshot</comment>
+        <translation>Salvar captura de tela</translation>
+    </message>
+    <message>
+        <source>Rewind</source>
+        <comment>emulation_menu_rewind</comment>
+        <translation>Rebobinar</translation>
+    </message>
+    <message>
+        <source>No rewind states are available.</source>
+        <comment>emulation_menu_rewind_empty</comment>
+        <translation>Não há estados de retrocesso disponíveis.</translation>
+    </message>
+    <message>
+        <source>Screenshot unavailable</source>
+        <comment>emulation_menu_rewind_no_screenshot</comment>
+        <translation>Captura de tela indisponível</translation>
+    </message>
+    <message>
+        <source>Rewind state screenshot</source>
+        <comment>emulation_menu_rewind_screenshot</comment>
+        <translation>Captura de tela do estado do retrocesso</translation>
+    </message>
+    <message>
+        <source>Restart Game</source>
+        <comment>emulation_menu_restart_game</comment>
+        <translation>Reinicializar jogo</translation>
+    </message>
+    <message>
+        <source>Close Game</source>
+        <comment>emulation_menu_close_game</comment>
+        <translation>Fechar o jogo</translation>
+    </message>
+    <message>
+        <source>Game Properties</source>
+        <comment>emulation_menu_game_properties</comment>
+        <translation>Propriedades do jogo</translation>
+    </message>
+    <message>
+        <source>Controller Settings</source>
+        <comment>emulation_menu_input_settings</comment>
+        <translation>Configurações de controle</translation>
+    </message>
+    <message>
+        <source>Edit Menu</source>
+        <comment>emulation_menu_edit</comment>
+        <translation>Editar menu</translation>
+    </message>
+    <message>
+        <source>Tap to show or hide, hold and drag to rearrange</source>
+        <comment>emulation_menu_edit_hint</comment>
+        <translation>Toque para mostrar ou ocultar; mantenha pressionado e arraste para reorganizar</translation>
+    </message>
+    <message>
+        <source>Hidden</source>
+        <comment>emulation_menu_edit_hidden</comment>
+        <translation>Oculto</translation>
+    </message>
+    <message>
+        <source>Drag items here to hide them</source>
+        <comment>emulation_menu_edit_hidden_empty</comment>
+        <translation>Arraste os itens para para ocultá-los</translation>
+    </message>
+    <message>
+        <source>Reset Layout</source>
+        <comment>emulation_menu_edit_reset</comment>
+        <translation>Redefinir layout</translation>
+    </message>
+    <message>
+        <source>Show</source>
+        <comment>emulation_menu_edit_show</comment>
+        <translation>Mostrar</translation>
+    </message>
+    <message>
+        <source>Hide</source>
+        <comment>emulation_menu_edit_hide</comment>
+        <translation>Ocultar</translation>
+    </message>
+    <message>
+        <source>Custom Aspect Ratio</source>
+        <comment>settings_custom_aspect_ratio</comment>
+        <translation>Proporção personalizada</translation>
+    </message>
+    <message>
+        <source>Used when aspect ratio is set to Custom.</source>
+        <comment>settings_summary_custom_aspect_ratio</comment>
+        <translation>Usado quando a proporção da tela está definida como “Personalizada”.</translation>
+    </message>
+    <message>
+        <source>Expand To Cutout Area</source>
+        <comment>settings_expand_to_cutout</comment>
+        <translation>Expandir até a área recortada</translation>
+    </message>
+    <message>
+        <source>Expands the display area to include the cutout (or notch) area.</source>
+        <comment>settings_summary_expand_to_cutout</comment>
+        <translation>Expande a área de exibição para incluir a área do recorte.</translation>
+    </message>
+    <message>
+        <source>Runahead</source>
+        <comment>settings_category_runahead</comment>
+        <translation>Avançar</translation>
+    </message>
+    <message>
+        <source>Rewind</source>
+        <comment>settings_category_rewind</comment>
+        <translation>Rebobinar</translation>
+    </message>
+    <message>
+        <source>Save States</source>
+        <comment>settings_category_save_states</comment>
+        <translation>Estados salvos</translation>
+    </message>
+    <message>
+        <source>Enable Rewinding</source>
+        <comment>settings_rewind_enable</comment>
+        <translation>Ativar retrocesso</translation>
+    </message>
+    <message>
+        <source>Saves state periodically so you can rewind any mistakes while playing.</source>
+        <comment>settings_summary_rewind_enable</comment>
+        <translation>Salva o estado periodicamente para que você possa retroceder qualquer erro durante a reprodução.</translation>
+    </message>
+    <message>
+        <source>Save Frequency</source>
+        <comment>settings_rewind_save_frequency</comment>
+        <translation>Salvar frequência</translation>
+    </message>
+    <message>
+        <source>A rewind save will be created each time this interval lapses.</source>
+        <comment>settings_summary_rewind_save_frequency</comment>
+        <translation>Sempre que esse intervalo terminar, será criado um arquivo de retrocesso.</translation>
+    </message>
+    <message>
+        <source>Buffer Size</source>
+        <comment>settings_rewind_buffer_size</comment>
+        <translation>Tamanho do buffer</translation>
+    </message>
+    <message>
+        <source>How much memory will be reserved for rewind states. Determines how far back you can rewind.</source>
+        <comment>settings_summary_rewind_buffer_size</comment>
+        <translation>Quanta de memória será reservada para os estados de retrocesso. Determina até onde é possível retroceder.</translation>
+    </message>
+    <message>
+        <source>Unlimited</source>
+        <comment>settings_speed_unlimited</comment>
+        <translation>Sem limite</translation>
+    </message>
+    <message>
+        <source>%1$s px</source>
+        <comment>settings_value_pixels</comment>
+        <translation></translation>
+    </message>
+    <message>
+        <source>%1$s×</source>
+        <comment>settings_value_scale</comment>
+        <translation></translation>
+    </message>
+    <message>
+        <source>%s copied to clipboard.</source>
+        <comment>preference_text_copied_to_clipboard</comment>
+        <translation>%s copiada para a área de transferência.</translation>
+    </message>
+    <message>
+        <source>Controller %1$d / Macro %2$d</source>
+        <comment>edit_macro_button_title</comment>
+        <translation>Controle %1$d / Macro %2$d</translation>
+    </message>
+    <message>
+        <source>No trigger set</source>
+        <comment>edit_macro_button_no_trigger</comment>
+        <translation>Nenhum gatilho definido</translation>
+    </message>
+    <message>
+        <source>No buttons set</source>
+        <comment>edit_macro_buttons_no_bindings</comment>
+        <translation>Nenhum botão definido</translation>
+    </message>
+    <message>
+        <source>Macro will not repeat.</source>
+        <comment>edit_macro_button_no_repeat</comment>
+        <translation>O macro não se repetirá.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Macro will toggle every %d frames.</source>
+        <comment>edit_macro_button_repeat</comment>
+        <extracomment>Android plural quantities: one=&quot;Macro will toggle every %d frame.&quot;; other=&quot;Macro will toggle every %d frames.&quot;</extracomment>
+        <translation>
+            <numerusform>A macro será ativada a cada %d quadros.</numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Choose Bindings</source>
+        <comment>edit_macro_button_choose_bindings</comment>
+        <translation>Escolher atribuições</translation>
+    </message>
+    <message>
+        <source>%1$s triggers %2$s</source>
+        <comment>edit_macro_button_summary_no_repeat</comment>
+        <translation>%1$s aciona %2$s</translation>
+    </message>
+    <message numerus="yes">
+        <source>%1$s triggers %2$s every %3$d frames.</source>
+        <comment>edit_macro_button_summary_repeat</comment>
+        <extracomment>Android plural quantities: one=&quot;%1$s triggers %2$s every %3$d frame.&quot;; other=&quot;%1$s triggers %2$s every %3$d frames.&quot;</extracomment>
+        <translation>
+            <numerusform>%1$s aciona %2$s a cada %3$d quadros.</numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Trigger</source>
+        <comment>edit_macro_button_trigger</comment>
+        <translation>Gatilho</translation>
+    </message>
+    <message>
+        <source>Buttons</source>
+        <comment>edit_macro_button_buttons</comment>
+        <translation>Botões</translation>
+    </message>
+    <message>
+        <source>Frequency</source>
+        <comment>edit_macro_button_frequency</comment>
+        <translation>Frequência</translation>
+    </message>
+    <message>
+        <source>Macro %d</source>
+        <comment>macro_binding_template</comment>
+        <translation></translation>
+    </message>
+    <message>
+        <source>No vibrators found. Your controller or driver may not support vibration.</source>
+        <comment>binding_no_vibrators_found</comment>
+        <translation>Não foram encontrados motores. É possível que seu controle ou driver não seja compatível com a função de vibrar.</translation>
+    </message>
+    <message>
+        <source>Select Vibrator Binding</source>
+        <comment>select_vibrator_binding</comment>
+        <translation>Seleciona a atribuição de vibrar</translation>
+    </message>
+    <message>
+        <source>Vibration</source>
+        <comment>controller_settings_category_vibration</comment>
+        <translation>Vibração</translation>
+    </message>
+    <message>
+        <source>Enable Game Vibration</source>
+        <comment>settings_touchscreen_enable_vibration</comment>
+        <translation>Ativar a vibração no jogo</translation>
+    </message>
+    <message>
+        <source>Forwards vibration from the game to your device&apos;s vibration motor, if present.</source>
+        <comment>settings_summary_touchscreen_enable_vibration</comment>
+        <translation>Transmite a vibração do jogo para o motor de vibração do seu dispositivo, se houver.</translation>
+    </message>
+    <message>
+        <source>Vibration Update Frequency</source>
+        <comment>settings_vibration_update_frequency</comment>
+        <translation>Frequência de atualização da vibração</translation>
+    </message>
+    <message>
+        <source>Throttles the frequency at which vibration updates are sent. May help with controller disconnection/lag issues.</source>
+        <comment>settings_summary_vibration_update_frequency</comment>
+        <translation>Limita a frequência com que as atualizações de vibração são enviadas. Pode ajudar a resolver problemas de desconexão ou atraso do controle.</translation>
+    </message>
+    <message>
+        <source>Settings cleared.</source>
+        <comment>game_properties_settings_cleared</comment>
+        <translation>As configurações foram apagadas.</translation>
+    </message>
+    <message>
+        <source>Use Global Setting</source>
+        <comment>game_properties_use_global_setting</comment>
+        <translation>Usar configuração global</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <comment>game_setting_follow_default</comment>
+        <translation>Padrão</translation>
+    </message>
+    <message>
+        <source>Add/Remove Buttons</source>
+        <comment>settings_touchscreen_controller_add_remove_buttons</comment>
+        <translation>Adicionar/remover botões</translation>
+    </message>
+    <message>
+        <source>Move Buttons</source>
+        <comment>settings_touchscreen_controller_move_buttons</comment>
+        <translation>Mover botões</translation>
+    </message>
+    <message>
+        <source>Overlay Opacity</source>
+        <comment>settings_touchscreen_controller_opacity</comment>
+        <translation>Opacidade da sobreposição</translation>
+    </message>
+    <message>
+        <source>Controls the transparency level of the touchscreen controller.</source>
+        <comment>settings_summary_touchscreen_controller_opacity</comment>
+        <translation>Controla o nível de transparência do controle da tela sensível ao toque.</translation>
+    </message>
+    <message>
+        <source>Button Style</source>
+        <comment>settings_touchscreen_controller_theme</comment>
+        <translation>Estilo do botão</translation>
+    </message>
+    <message>
+        <source>Selects whether the touchscreen controller buttons are drawn as outlines or filled.</source>
+        <comment>settings_summary_touchscreen_controller_theme</comment>
+        <translation>Determina se os botões do controle da tela sensível ao toque serão exibidos como contornos ou preenchidos.</translation>
+    </message>
+    <message>
+        <source>Outline</source>
+        <comment>touchscreen_controller_theme_outline</comment>
+        <translation>Contorno</translation>
+    </message>
+    <message>
+        <source>Filled</source>
+        <comment>touchscreen_controller_theme_filled</comment>
+        <translation>Preenchido</translation>
+    </message>
+    <message>
+        <source>Tap To Hold</source>
+        <comment>settings_touchscreen_controller_toggle_buttons</comment>
+        <translation>Toque para manter pressionado</translation>
+    </message>
+    <message>
+        <source>Swipe Horizontal Sensitivity</source>
+        <comment>settings_touchscreen_controller_x_scale</comment>
+        <translation>Sensibilidade do deslize horizontal</translation>
+    </message>
+    <message>
+        <source>Swipe Vertical Sensitivity</source>
+        <comment>settings_touchscreen_controller_y_scale</comment>
+        <translation>Sensibilidade do deslize vertical</translation>
+    </message>
+    <message>
+        <source>Adjusts the ratio of touch movement to stick pressure. Lower values imply more stick pressure.</source>
+        <comment>settings_touchscreen_controller_scale_summary</comment>
+        <translation>Ajusta a relação entre o movimento do toque e a pressão no controle. Valores mais baixos significam maior pressão no controle.</translation>
+    </message>
+    <message>
+        <source>Failed to take persistable permission.</source>
+        <comment>game_list_settings_failed_to_take_persistable_permission</comment>
+        <translation>Falha ao obter a permissão persistível.</translation>
+    </message>
+    <message>
+        <source>Save Slot %d</source>
+        <comment>save_slot_n</comment>
+        <translation>Compartimento %d</translation>
+    </message>
+    <message>
+        <source>No save present in this slot.</source>
+        <comment>save_slot_not_present</comment>
+        <translation>Não há nenhum arquivo salvo neste espaço.</translation>
+    </message>
+    <message>
+        <source>Resume Save</source>
+        <comment>save_slot_resume_save</comment>
+        <translation>Continuar jogo</translation>
+    </message>
+    <message>
+        <source>Global Save %d</source>
+        <comment>save_slot_global_n</comment>
+        <translation>Compartimento global %d</translation>
+    </message>
+    <message>
+        <source>Undo Load State</source>
+        <comment>save_slot_undo_load_state</comment>
+        <translation>Desfazer o carregamento</translation>
+    </message>
+    <message>
+        <source>Save State Manager</source>
+        <comment>save_state_manager_title</comment>
+        <translation>Gerenciador de arquivos salvos</translation>
+    </message>
+    <message>
+        <source>No save states found.</source>
+        <comment>save_state_manager_empty</comment>
+        <translation>Não foram encontrados estados salvos.</translation>
+    </message>
+    <message>
+        <source>Memory Card Editor</source>
+        <comment>title_activity_memory_card_editor</comment>
+        <translation>Editor de cartão de memória</translation>
+    </message>
+    <message>
+        <source>Memory Card Editor</source>
+        <comment>action_memory_card_editor</comment>
+        <translation>Editor de cartão de memória</translation>
+    </message>
+    <message>
+        <source>Import Card</source>
+        <comment>action_memory_card_editor_import_card</comment>
+        <translation>Importar cartão</translation>
+    </message>
+    <message>
+        <source>Open Card</source>
+        <comment>action_memory_card_editor_open_card</comment>
+        <translation>Abrir cartão</translation>
+    </message>
+    <message>
+        <source>New Card</source>
+        <comment>action_memory_card_editor_new_card</comment>
+        <translation>Novo cartão</translation>
+    </message>
+    <message>
+        <source>Format Card</source>
+        <comment>action_memory_card_editor_format_card</comment>
+        <translation>Formatar cartão</translation>
+    </message>
+    <message>
+        <source>Delete Card</source>
+        <comment>action_memory_card_editor_delete_card</comment>
+        <translation>Apagar cartão</translation>
+    </message>
+    <message>
+        <source>Close Card</source>
+        <comment>action_memory_card_editor_close_card</comment>
+        <translation>Fechar cartão</translation>
+    </message>
+    <message>
+        <source>No memory cards are open.</source>
+        <comment>memory_card_editor_no_cards_open</comment>
+        <translation>Não há cartões de memória abertos.</translation>
+    </message>
+    <message>
+        <source>This memory card is empty.</source>
+        <comment>memory_card_editor_no_saves</comment>
+        <translation>Este cartão de memória está vazio.</translation>
+    </message>
+    <message>
+        <source>%d blocks free</source>
+        <comment>memory_card_editor_free_blocks</comment>
+        <translation>%d blocos livros</translation>
+    </message>
+    <message>
+        <source>%d Blocks</source>
+        <comment>memory_card_editor_blocks</comment>
+        <translation>%d blocos</translation>
+    </message>
+    <message>
+        <source>%.1f KB</source>
+        <comment>memory_card_editor_file_size</comment>
+        <translation></translation>
+    </message>
+    <message>
+        <source>%s (Deleted)</source>
+        <comment>memory_card_editor_deleted_title</comment>
+        <translation>%s (apagado)</translation>
+    </message>
+    <message>
+        <source>Copy Save</source>
+        <comment>memory_card_editor_copy_save</comment>
+        <translation>Copiar arquivo</translation>
+    </message>
+    <message>
+        <source>Delete Save</source>
+        <comment>memory_card_editor_delete_save</comment>
+        <translation>Apagar salvar</translation>
+    </message>
+    <message>
+        <source>Undelete Save</source>
+        <comment>memory_card_editor_undelete_save</comment>
+        <translation>Recuperar arquivo</translation>
+    </message>
+    <message>
+        <source>Permanently Delete Save</source>
+        <comment>memory_card_editor_permanently_delete_save</comment>
+        <translation>Excluir definitivamente</translation>
+    </message>
+    <message>
+        <source>No memory cards found.</source>
+        <comment>memory_card_editor_no_cards_found</comment>
+        <translation>Nenhum cartão de memória encontrado.</translation>
+    </message>
+    <message>
+        <source>This card is already open.</source>
+        <comment>memory_card_editor_card_already_open</comment>
+        <translation>Este cartão já foi aberto.</translation>
+    </message>
+    <message>
+        <source>Failed to open or read memory card.</source>
+        <comment>memory_card_editor_failed_to_open_card</comment>
+        <translation>Não foi possível abrir ou ler o cartão de memória.</translation>
+    </message>
+    <message>
+        <source>Must have at least two cards open to copy.</source>
+        <comment>memory_card_editor_must_have_at_least_two_cards_to_copy</comment>
+        <translation>É necessário ter pelo menos dois cartões para criar uma cópia.</translation>
+    </message>
+    <message>
+        <source>Copy %s to…</source>
+        <comment>memory_card_editor_copy_save_to</comment>
+        <translation>Copiar %s para…</translation>
+    </message>
+    <message>
+        <source>Select Card</source>
+        <comment>memory_card_editor_select_card</comment>
+        <translation>Escolher cartão</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <comment>memory_card_editor_error</comment>
+        <translation>Erro</translation>
+    </message>
+    <message>
+        <source>This file requires %1$d blocks, but only %2$d blocks are free.</source>
+        <comment>memory_card_editor_copy_insufficient_blocks</comment>
+        <translation>Este arquivo requer %1$d blocos, mas há apenas %2$d blocos livres.</translation>
+    </message>
+    <message>
+        <source>File &apos;%s&apos; already exists on destination card.</source>
+        <comment>memory_card_editor_copy_already_exists</comment>
+        <translation>O arquivo ‘%s’ já existe no cartão de destino.</translation>
+    </message>
+    <message>
+        <source>Failed to read file &apos;%s&apos; from source card.</source>
+        <comment>memory_card_editor_copy_read_failed</comment>
+        <translation>Não foi possível ler o arquivo ‘%s’ do cartão de origem.</translation>
+    </message>
+    <message>
+        <source>Failed to write file &apos;%s&apos; to destination card.</source>
+        <comment>memory_card_editor_copy_write_failed</comment>
+        <translation>Não foi possível gravar o arquivo ‘%s’ no cartão de destino.</translation>
+    </message>
+    <message>
+        <source>Copied &apos;%1$s&apos; to &apos;%2$s&apos;.</source>
+        <comment>memory_card_editor_copy_success</comment>
+        <translation>Copiado ‘%1$s’ para ‘%2$s’.</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to delete the save &apos;%s&apos;?</source>
+        <comment>memory_card_editor_delete_confirm</comment>
+        <translation>Tem certeza de que deseja excluir o arquivo salvo ‘%s’?</translation>
+    </message>
+    <message>
+        <source>Deleted save &apos;%s&apos;.</source>
+        <comment>memory_card_editor_delete_success</comment>
+        <translation>Apagado arquivo &apos;%s&apos;.</translation>
+    </message>
+    <message>
+        <source>Failed to delete file &apos;%s&apos;.</source>
+        <comment>memory_card_editor_delete_failed</comment>
+        <translation>Falha ao apagar o arquivo &apos;%s&apos;.</translation>
+    </message>
+    <message>
+        <source>Failed to import card. It may not be a supported format.</source>
+        <comment>memory_card_editor_import_failed</comment>
+        <translation>Não foi possível importar o cartão. Talvez o formato não seja compatível.</translation>
+    </message>
+    <message>
+        <source>Memory card &apos;%s&apos; will be deleted, and cannot be recovered. Are you sure you want to delete this card?</source>
+        <comment>memory_card_editor_delete_card_confirm_message</comment>
+        <translation>O cartão de memória ‘%s’ será excluído e não poderá ser recuperado. Tem certeza de que deseja excluir este cartão?</translation>
+    </message>
+    <message>
+        <source>Failed to delete &apos;%s&apos;.</source>
+        <comment>memory_card_editor_delete_card_failed</comment>
+        <translation>Falha ao apagar &apos;%s&apos;.</translation>
+    </message>
+    <message>
+        <source>Deleted card &apos;%s&apos;.</source>
+        <comment>memory_card_editor_delete_card_success</comment>
+        <translation>Apagado &apos;%s&apos;.</translation>
+    </message>
+    <message>
+        <source>Memory card &apos;%s&apos; will be formatted, clearing all saves. Are you sure you want to format this card?</source>
+        <comment>memory_card_editor_format_card_confirm_message</comment>
+        <translation>O cartão de memória ‘%s’ será formatado, o que apagará todos os jogos salvos. Tem certeza de que deseja formatar este cartão?</translation>
+    </message>
+    <message>
+        <source>Failed to format &apos;%s&apos;.</source>
+        <comment>memory_card_editor_format_card_failed</comment>
+        <translation>Falha ao formatar &apos;%s&apos;.</translation>
+    </message>
+    <message>
+        <source>Formatted card &apos;%s&apos;.</source>
+        <comment>memory_card_editor_format_card_success</comment>
+        <translation>Formatado cartão &apos;%s&apos;.</translation>
+    </message>
+    <message>
+        <source>Importing &apos;%1$s&apos; will remove all saves in &apos;%2$s&apos;. Do you want to continue?</source>
+        <comment>memory_card_editor_import_card_confirm_message</comment>
+        <translation>A importação de ‘%1$s’ removerá todos os arquivos salvos em ‘%2$s’. Deseja continuar?</translation>
+    </message>
+    <message>
+        <source>Failed to read &apos;%s&apos;.</source>
+        <comment>memory_card_editor_import_card_read_failed</comment>
+        <translation>Falha ao ler &apos;%s&apos;.</translation>
+    </message>
+    <message>
+        <source>Imported card &apos;%s&apos;.</source>
+        <comment>memory_card_editor_import_card_success</comment>
+        <translation>Importado cartão &apos;%s&apos;.</translation>
+    </message>
+    <message>
+        <source>Undeleted save &apos;%s&apos;.</source>
+        <comment>memory_card_editor_undelete_success</comment>
+        <translation>Arquivo recuperado “%s”.</translation>
+    </message>
+    <message>
+        <source>Failed to undelete save &apos;%s&apos;. The save may already be partially overwritten.</source>
+        <comment>memory_card_editor_undelete_failed</comment>
+        <translation>Não foi possível recuperar o arquivo ‘%s’. O arquivo talvez já tenha sido parcialmente sobrescrito.</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to permanently delete the save &apos;%s&apos;? You cannot recover the save afterwards.</source>
+        <comment>memory_card_editor_permanently_delete_confirm</comment>
+        <translation>Tem certeza de que deseja excluir definitivamente o arquivo “%s”? Não será possível recuperá-lo posteriormente.</translation>
+    </message>
+    <message>
+        <source>Memory Card Name</source>
+        <comment>create_memory_card_title</comment>
+        <translation>Nome do cartão de memória</translation>
+    </message>
+    <message>
+        <source>You must enter a card name.</source>
+        <comment>create_memory_card_no_name</comment>
+        <translation>É preciso inserir um nome para o cartão.</translation>
+    </message>
+    <message>
+        <source>&apos;%s&apos; is not a valid card name.</source>
+        <comment>create_memory_card_invalid_name</comment>
+        <translation>&apos;%s&apos; não é um nome válido para o cartão.</translation>
+    </message>
+    <message>
+        <source>A memory card named &apos;%s&apos; already exists.</source>
+        <comment>create_memory_card_exists</comment>
+        <translation>Já existe um cartão de memória chamado “%s”.</translation>
+    </message>
+    <message>
+        <source>Failed to create memory card &apos;%s&apos;.</source>
+        <comment>create_memory_card_failed</comment>
+        <translation>Falha ao criar cartão de memória &apos;%s&apos;.</translation>
+    </message>
+    <message>
+        <source>Memory card &apos;%s&apos; created.</source>
+        <comment>create_memory_card_done</comment>
+        <translation>Cartão de memória &apos;%s&apos; criado.</translation>
+    </message>
+    <message>
+        <source>Memory Cards</source>
+        <comment>settings_tab_memory_cards</comment>
+        <translation>Cartões de memória</translation>
+    </message>
+    <message>
+        <source>Create New Card</source>
+        <comment>memory_card_create_new_card</comment>
+        <translation>Criar novo cartão de memória</translation>
+    </message>
+    <message>
+        <source>Creates a new, formatted memory card.</source>
+        <comment>memory_card_summary_create_new_card</comment>
+        <translation>Cria um novo cartão de memória formatado.</translation>
+    </message>
+    <message>
+        <source>Import Memory Card</source>
+        <comment>memory_card_import</comment>
+        <translation>Importar cartão de memória</translation>
+    </message>
+    <message>
+        <source>Imports a memory card from storage, converting it if necessary.</source>
+        <comment>memory_card_summary_import</comment>
+        <translation>Importa um cartão de memória do armazenamento, convertendo-o, se necessário.</translation>
+    </message>
+    <message>
+        <source>Memory card &apos;%s&apos; imported.</source>
+        <comment>memory_card_imported</comment>
+        <translation>Cartão de memória &apos;%s&apos; importado.</translation>
+    </message>
+    <message>
+        <source>A memory card named &apos;%s&apos; already exists. Do you want to overwrite it? Any existing data will be lost.</source>
+        <comment>memory_card_import_already_exists</comment>
+        <translation>Já existe um cartão de memória com o nome “%s”. Deseja sobrescrevê-lo? Todos os dados existentes serão perdidos.</translation>
+    </message>
+    <message>
+        <source>Use Single Card For Multi-Disc Games</source>
+        <comment>settings_memory_card_use_playlist_title</comment>
+        <translation>Use cartão único para jogos com vários discos</translation>
+    </message>
+    <message>
+        <source>When playing a multi-disc game with per-game (title) memory cards, uses a single card for all discs. If disabled, each disc uses a separate card.</source>
+        <comment>settings_summary_memory_card_use_playlist_title</comment>
+        <translation>Ao jogar um jogo com vários discos que utilize cartões de memória específicos para cada jogo (título), utiliza-se um único cartão para todos os discos. Se essa opção estiver desativada, cada disco utiliza um cartão separado.</translation>
+    </message>
+    <message>
+        <source>The number of memory cards that can be used depends on multitap and game support.</source>
+        <comment>settings_memory_card_multitap_message</comment>
+        <translation>O número de cartões de memória que podem ser usados depende do multitap e da compatibilidade do jogo.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Current Multitap Mode: %1$s (%2$d Cards)</source>
+        <comment>settings_memory_card_multitap_mode</comment>
+        <extracomment>Android plural quantities: one=&quot;Current Multitap Mode: %1$s (%2$d Card)&quot;; other=&quot;Current Multitap Mode: %1$s (%2$d Cards)&quot;</extracomment>
+        <translation>
+            <numerusform>Modo Multitap atual: %1$s (%2$d cartões)</numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Memory Card Type</source>
+        <comment>settings_memory_card_type</comment>
+        <translation>Tipo de cartão de memória</translation>
+    </message>
+    <message>
+        <source>Selects which memory card image is inserted in this slot.</source>
+        <comment>settings_summary_memory_card_type</comment>
+        <translation>Seleciona qual imagem do cartão de memória está inserida neste compartimento.</translation>
+    </message>
+    <message>
+        <source>Shared Card Name</source>
+        <comment>settings_memory_card_name</comment>
+        <translation>Nome do cartão compartilhado</translation>
+    </message>
+    <message>
+        <source>Selects the card used when the type is shared between all games.</source>
+        <comment>settings_summary_memory_card_name</comment>
+        <translation>Seleciona o cartão utilizado quando o tipo é compartilhado entre todos os jogos.</translation>
+    </message>
+    <message>
+        <source>Edit Memory Cards</source>
+        <comment>game_list_bottom_sheet_edit_memory_cards</comment>
+        <translation>Editar cartões de memória</translation>
+    </message>
+    <message>
+        <source>No memory cards found for this game.</source>
+        <comment>game_list_bottom_sheet_no_memory_cards_found</comment>
+        <translation>Não foram encontrados cartões de memória para este jogo.</translation>
+    </message>
+    <message>
+        <source>Confirm Deletion</source>
+        <comment>confirm_deletion</comment>
+        <translation>Confirmar exclusão</translation>
+    </message>
+    <message>
+        <source>Are you sure you wish to delete this save state? It cannot be recovered.</source>
+        <comment>confirm_delete_save_state</comment>
+        <translation>Tem certeza de que deseja excluir este estado salvo? Ele não poderá ser recuperado.</translation>
+    </message>
+    <message>
+        <source>Failed to delete save state.</source>
+        <comment>save_state_manager_failed_to_delete</comment>
+        <translation>Falha ao excluir o estado salvo.</translation>
+    </message>
+    <message>
+        <source>Delete State</source>
+        <comment>resume_game_delete</comment>
+        <translation>Apagar estado salvo</translation>
+    </message>
+    <message>
+        <source>Refresh</source>
+        <comment>menu_refresh</comment>
+        <translation>Atualizar</translation>
+    </message>
+    <message>
+        <source>Failed to open/decode image.</source>
+        <comment>choose_cover_image_failed_decode</comment>
+        <translation>Não foi possível abrir/decodificar a imagem.</translation>
+    </message>
+    <message>
+        <source>Failed to save image.</source>
+        <comment>choose_cover_image_failed_save</comment>
+        <translation>Falha ao salvar imagem.</translation>
+    </message>
+    <message>
+        <source>Title</source>
+        <comment>game_properties_title</comment>
+        <translation>Título</translation>
+    </message>
+    <message>
+        <source>Serial</source>
+        <comment>game_properties_serial</comment>
+        <translation>Nº de série</translation>
+    </message>
+    <message>
+        <source>Game Hash</source>
+        <comment>game_properties_hash</comment>
+        <translation>Hash do jogo</translation>
+    </message>
+    <message>
+        <source>RA Hash</source>
+        <comment>game_properties_achievements_hash</comment>
+        <translation></translation>
+    </message>
+    <message>
+        <source>More Details</source>
+        <comment>game_properties_more_details</comment>
+        <translation>Mais detalhes</translation>
+    </message>
+    <message>
+        <source>Languages</source>
+        <comment>game_properties_languages</comment>
+        <translation>Idiomas</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <comment>game_properties_type</comment>
+        <translation>Tipo</translation>
+    </message>
+    <message>
+        <source>Region</source>
+        <comment>game_properties_region</comment>
+        <translation>Região</translation>
+    </message>
+    <message>
+        <source>Language</source>
+        <comment>game_properties_language</comment>
+        <translation>Idioma</translation>
+    </message>
+    <message>
+        <source>File Name</source>
+        <comment>game_properties_file_name</comment>
+        <translation>Nome do arquivo</translation>
+    </message>
+    <message>
+        <source>Path</source>
+        <comment>game_properties_path</comment>
+        <translation>Caminho</translation>
+    </message>
+    <message>
+        <source>Achievements</source>
+        <comment>game_properties_achievements</comment>
+        <translation>Conquistas</translation>
+    </message>
+    <message>
+        <source>RA Game ID</source>
+        <comment>game_properties_achievements_game_id</comment>
+        <translation>ID do jogo</translation>
+    </message>
+    <message>
+        <source>Time Played</source>
+        <comment>game_properties_time_played</comment>
+        <translation>Tempo de jogo</translation>
+    </message>
+    <message>
+        <source>Last Played</source>
+        <comment>game_properties_last_played</comment>
+        <translation>Jogou pela última vez</translation>
+    </message>
+    <message>
+        <source>Never</source>
+        <comment>game_properties_last_played_never</comment>
+        <translation>Nunca</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <comment>game_properties_time_played_none</comment>
+        <translation>Nenhum</translation>
+    </message>
+    <message>
+        <source>Copy Settings</source>
+        <comment>game_settings_copy_settings</comment>
+        <translation>Copiar configurações</translation>
+    </message>
+    <message>
+        <source>Any settings currently set for this game will be
+        overwritten. Are you sure you want to continue?</source>
+        <comment>game_settings_confirm_copy_settings</comment>
+        <translation>Quaisquer configurações definidas atualmente para este jogo serão
+        substituídas. Tem certeza de que deseja continuar?</translation>
+    </message>
+    <message>
+        <source>Clear Settings</source>
+        <comment>game_settings_clear_settings</comment>
+        <translation>Limpar configurações</translation>
+    </message>
+    <message>
+        <source>Any settings currently set for this game will be
+        removed. Are you sure you want to continue?</source>
+        <comment>game_settings_confirm_clear_settings</comment>
+        <translation>Quaisquer configurações definidas atualmente para este jogo serão
+        substituídas. Tem certeza de que deseja continuar?</translation>
+    </message>
+    <message>
+        <source>Controller settings reset.</source>
+        <comment>controller_settings_reset_done</comment>
+        <translation>As configurações do controle foram redefinidas.</translation>
+    </message>
+    <message>
+        <source>Restore Defaults</source>
+        <comment>settings_restore_defaults</comment>
+        <translation>Restaurar padrões</translation>
+    </message>
+    <message>
+        <source>This will restore all application settings to their defaults. You will not be able to recover these changes.</source>
+        <comment>settings_restore_defaults_message</comment>
+        <translation>Isso restaurará todas as configurações do aplicativo para os valores padrão. Você não poderá reverter essas alterações.</translation>
+    </message>
+    <message>
+        <source>This will restore all controller settings, including the touchscreen, to their defaults. Do you want to continue?</source>
+        <comment>controller_settings_restore_defaults_message</comment>
+        <translation>Isso restaurará todas as configurações do controle, incluindo a tela sensível ao toque, para os valores padrão. Deseja continuar?</translation>
+    </message>
+    <message>
+        <source>Settings reset.</source>
+        <comment>main_settings_reset_done</comment>
+        <translation>Redefinir configurações.</translation>
+    </message>
+    <message>
+        <source>Run Setup Wizard</source>
+        <comment>settings_run_setup_wizard</comment>
+        <translation>Executar o assistente de configuração</translation>
+    </message>
+    <message>
+        <source>Show Advanced Settings</source>
+        <comment>settings_show_advanced_settings</comment>
+        <translation>Mostrar configurações avançadas</translation>
+    </message>
+    <message>
+        <source>Finish</source>
+        <comment>setup_wizard_finish</comment>
+        <translation>Terminar</translation>
+    </message>
+    <message>
+        <source>Next</source>
+        <comment>setup_wizard_next</comment>
+        <translation>Próximo</translation>
+    </message>
+    <message>
+        <source>Back</source>
+        <comment>setup_wizard_back</comment>
+        <translation>Voltar</translation>
+    </message>
+    <message>
+        <source>Welcome to DuckStation!</source>
+        <comment>setup_wizard_welcome_title</comment>
+        <translation>Bem-vindo ao Duckstation!</translation>
+    </message>
+    <message>
+        <source>Just a few setup steps are necessary before you can run games.</source>
+        <comment>setup_wizard_welcome_first_paragraph</comment>
+        <translation>São necessárias apenas algumas etapas de configuração antes de você poder rodar os jogos.</translation>
+    </message>
+    <message>
+        <source>Please choose a theme and language, then tap Next to get started.</source>
+        <comment>setup_wizard_welcome_second_paragraph</comment>
+        <translation>Escolha um tema e idioma e, em seguida, toque em “Avançar” para começar.</translation>
+    </message>
+    <message>
+        <source>Game Folders</source>
+        <comment>setup_wizard_game_folders_title</comment>
+        <translation>Pastas de jogos</translation>
+    </message>
+    <message>
+        <source>DuckStation will automatically detect games in the folders you specify here. You should add at least one folder to scan. Please do not add the top of your storage volume, otherwise scanning will take a very long time.</source>
+        <comment>setup_wizard_game_folders_message</comment>
+        <translation>DuckStation detectará automaticamente os jogos nas pastas que você escolher. É recomendável adicionar pelo menos uma pasta para verificação. Por favor, não adicione a raiz do seu volume de armazenamento, caso contrário, a verificação demorará muito tempo.</translation>
+    </message>
+    <message>
+        <source>Controller Setup</source>
+        <comment>setup_wizard_input_setup</comment>
+        <translation>Configuração do controle</translation>
+    </message>
+    <message>
+        <source>Connect a controller and use automatic mapping for either player. Detailed bindings can be changed later in Input Settings.</source>
+        <comment>setup_wizard_input_setup_message</comment>
+        <translation>Conecte um controle e use o mapeamento automático para qualquer um dos jogadores. As configurações detalhadas dos botões podem ser alteradas posteriormente nas Configurações de Entrada.</translation>
+    </message>
+    <message>
+        <source>Mapped Device</source>
+        <comment>setup_wizard_mapped_device</comment>
+        <translation>Dispositivo mapeado</translation>
+    </message>
+    <message>
+        <source>Pause Menu Hotkey</source>
+        <comment>setup_wizard_pause_hotkey_title</comment>
+        <translation>Tecla de atalho do menu de pausa</translation>
+    </message>
+    <message>
+        <source>Graphics Setup</source>
+        <comment>setup_wizard_graphics_title</comment>
+        <translation>Configuração gráfica</translation>
+    </message>
+    <message>
+        <source>These commonly used video options can be changed again after setup.</source>
+        <comment>setup_wizard_graphics_message</comment>
+        <translation>Essas opções de vídeo comumente utilizadas podem ser alteradas novamente após a configuração.</translation>
+    </message>
+    <message>
+        <source>Supported formats: %s</source>
+        <comment>setup_wizard_game_folders_supported_formats</comment>
+        <translation>Formatos suportados: %s</translation>
+    </message>
+    <message>
+        <source>No Game Folders Selected</source>
+        <comment>setup_wizard_no_directories_title</comment>
+        <translation>Nenhuma pasta de jogos selecionada</translation>
+    </message>
+    <message>
+        <source>The game list will be empty until you add a folder. Continue anyway?</source>
+        <comment>setup_wizard_no_directories_message</comment>
+        <translation>A lista de jogos ficará vazia até você adicionar uma pasta. Deseja continuar mesmo assim?</translation>
+    </message>
+    <message>
+        <source>Interface Selection</source>
+        <comment>setup_wizard_interface_title</comment>
+        <translation>Seleção da interface</translation>
+    </message>
+    <message>
+        <source>Choose the interface DuckStation should show when it starts. Standard Mode is designed for touchscreens, while Big Picture Mode is a fullscreen interface designed for navigation with a controller.
+
+You can change this later with the &quot;Start in Big Picture Mode&quot; option in Interface Settings.</source>
+        <comment>setup_wizard_interface_message</comment>
+        <translation>Escolha a interface que o DuckStation deve exibir ao iniciar. O Modo Padrão foi projetado para telas sensíveis ao toque, enquanto o Modo Big Picture é uma interface em tela cheia projetada para navegação com um controle.
+
+Você pode alterar essa configuração posteriormente usando a opção “Iniciar no Modo Big Picture” nas Configurações de Interface.</translation>
+    </message>
+    <message>
+        <source>Standard Mode</source>
+        <comment>setup_wizard_standard_mode</comment>
+        <translation>Modo padrão</translation>
+    </message>
+    <message>
+        <source>Big Picture Mode</source>
+        <comment>setup_wizard_big_picture_mode</comment>
+        <translation>Modo big picture</translation>
+    </message>
+    <message>
+        <source>Big Picture Mode is not recommended for phones</source>
+        <comment>setup_wizard_big_picture_warning_title</comment>
+        <translation>O Modo Big Picture não é recomendado para celulares</translation>
+    </message>
+    <message>
+        <source>It is intended for TVs and handheld gaming devices used with a controller. It currently uses more battery than Standard Mode.</source>
+        <comment>setup_wizard_big_picture_warning_message</comment>
+        <translation>Este modo foi desenvolvido para TVs e consoles portáteis usados com um controle. Atualmente, ele consome mais bateria do que o Modo Padrão.</translation>
+    </message>
+    <message>
+        <source>View Selection</source>
+        <comment>setup_wizard_view_title</comment>
+        <translation>Modo de visualização</translation>
+    </message>
+    <message>
+        <source>Choose how games should be displayed in the main list.</source>
+        <comment>setup_wizard_view_message</comment>
+        <translation>Escolha como os jogos devem ser exibidos na lista principal.</translation>
+    </message>
+    <message>
+        <source>List View</source>
+        <comment>setup_wizard_list_view</comment>
+        <translation>Visualização em lista</translation>
+    </message>
+    <message>
+        <source>Grid View</source>
+        <comment>setup_wizard_grid_view</comment>
+        <translation>Visualização em grade</translation>
+    </message>
+    <message>
+        <source>Exit Setup?</source>
+        <comment>setup_wizard_exit_title</comment>
+        <translation>Sair da configuração?</translation>
+    </message>
+    <message>
+        <source>Setup is not complete. Are you sure you want to exit?</source>
+        <comment>setup_wizard_exit_message</comment>
+        <translation>A configuração não foi concluída. Tem certeza de que deseja sair?</translation>
+    </message>
+    <message>
+        <source>Setup Complete</source>
+        <comment>setup_wizard_complete_title</comment>
+        <translation>Configuração concluída</translation>
+    </message>
+    <message>
+        <source>Press finish to open the game list and start scanning for games. If you need to, you can re-run this setup wizard again from within App Settings.</source>
+        <comment>setup_wizard_complete_message</comment>
+        <translation>Toque em “Concluir” para abrir a lista de jogos e iniciar a busca por jogos. Se necessário, você pode executar novamente este assistente de configuração nas Configurações do aplicativo.</translation>
+    </message>
+    <message>
+        <source>Add New</source>
+        <comment>controller_binding_add_new_multibinding</comment>
+        <translation>Adicionar novo</translation>
+    </message>
+    <message numerus="yes">
+        <source>&lt;%d Bindings&gt;</source>
+        <comment>controller_binding_multiple_bindings</comment>
+        <extracomment>Android plural quantities: one=&quot;&lt;%d Binding&gt;&quot;; other=&quot;&lt;%d Bindings&gt;&quot;</extracomment>
+        <translation>
+            <numerusform>&lt;%d atribuições&gt;</numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Edit %s Bindings</source>
+        <comment>controller_binding_multibind_title</comment>
+        <translation>Editar %s atribuições</translation>
+    </message>
+    <message>
+        <source>Alignment (Landscape)</source>
+        <comment>settings_display_alignment_landscape</comment>
+        <translation>Alinhamento (horizontal)</translation>
+    </message>
+    <message>
+        <source>Selects where the screen will be rendered in landscape mode.</source>
+        <comment>settings_summary_display_alignment_landscape</comment>
+        <translation>Determina onde a tela será exibida no modo paisagem.</translation>
+    </message>
+    <message>
+        <source>Alignment (Portrait)</source>
+        <comment>settings_display_alignment_portrait</comment>
+        <translation>Alinhamento (Retrato)</translation>
+    </message>
+    <message>
+        <source>Selects where the screen will be rendered in portrait mode.</source>
+        <comment>settings_summary_display_alignment_portrait</comment>
+        <translation>Determina onde a tela será exibida no modo retrato.</translation>
+    </message>
+    <message>
+        <source>Auto-Hide Delay</source>
+        <comment>settings_touchscreen_auto_hide_time</comment>
+        <translation>Atraso na ocultação automática</translation>
+    </message>
+    <message>
+        <source>Hides touch controls after the specified time. A delay of zero will not hide the controls.</source>
+        <comment>settings_summary_touchscreen_auto_hide_time</comment>
+        <translation>Oculta os controles sensíveis ao toque após o tempo especificado. Um atraso igual a zero não ocultará os controles.</translation>
+    </message>
+    <message>
+        <source>Advanced Settings</source>
+        <comment>settings_advanced</comment>
+        <translation>Configurações avançadas</translation>
+    </message>
+    <message>
+        <source>Use Debug GPU Device</source>
+        <comment>settings_use_debug_device</comment>
+        <translation>Usar dispositivo de depuração</translation>
+    </message>
+    <message>
+        <source>Enable debugging when supported by the host&apos;s renderer API. Only for developer use.</source>
+        <comment>settings_summary_use_debug_device</comment>
+        <translation>Habilita a depuração quando suportada pela API do renderizador do host. somente para uso do desenvolvedor.</translation>
+    </message>
+    <message>
+        <source>Prefer OpenGL ES Context</source>
+        <comment>settings_prefer_gles_context</comment>
+        <translation>Contexto OpenGL ES adequado</translation>
+    </message>
+    <message>
+        <source>Uses OpenGL ES even when desktop OpenGL is supported. May improve performance on some SBC drivers.</source>
+        <comment>settings_summary_prefer_gles_context</comment>
+        <translation>Utiliza OpenGL ES mesmo quando o mesmo Opengl padrão de desktop é suportado. Pode melhorar o desempenho em alguns drivers SBC.</translation>
+    </message>
+    <message>
+        <source>Disable Shader Caches</source>
+        <comment>settings_disable_shader_cache</comment>
+        <translation>Desativar armazenamento de sombreadores</translation>
+    </message>
+    <message>
+        <source>Prevents the caching of shaders, forcing them to be recompiled every time.</source>
+        <comment>settings_summary_disable_shader_cache</comment>
+        <translation>Impede o armazenamento em cache dos sombreadores, forçando que eles sejam recompilados a cada vez que o jogo é iniciado.</translation>
+    </message>
+    <message>
+        <source>Shader &apos;%s&apos; added.</source>
+        <comment>postfx_shader_added</comment>
+        <translation>Sombreador &apos;%s&apos; adicionado.</translation>
+    </message>
+    <message>
+        <source>Shaders cleared.</source>
+        <comment>postfx_shaders_cleared</comment>
+        <translation>Sombreadores limpos.</translation>
+    </message>
+    <message>
+        <source>Confirm Shader Clear</source>
+        <comment>postfx_confirm_clear_title</comment>
+        <translation>Confirmar limpeza de sombreadores</translation>
+    </message>
+    <message>
+        <source>This will remove all shaders from the chain. Their configuration cannot be recovered. Are you sure you want to clear all shaders?</source>
+        <comment>postfx_confirm_clear_message</comment>
+        <translation>Isso removerá todos os sombreadores. Sua configuração não poderá ser recuperada. Tem certeza de que deseja limpar todos os sombreadores?</translation>
+    </message>
+    <message>
+        <source>Stage %d removed.</source>
+        <comment>postfx_shader_removed</comment>
+        <translation>%d removida.</translation>
+    </message>
+    <message>
+        <source>Enable Post Processing</source>
+        <comment>postfx_setting_enable</comment>
+        <translation>Ativar pós-processamento</translation>
+    </message>
+    <message>
+        <source>Applies the post-processing chain configured below.</source>
+        <comment>postfx_setting_summary_enable</comment>
+        <translation>Aplica a cadeia de pós-processamento configurada abaixo.</translation>
+    </message>
+    <message>
+        <source>Add Shader</source>
+        <comment>postfx_setting_add_shader</comment>
+        <translation>Adicionar shader</translation>
+    </message>
+    <message>
+        <source>Adds a new shader to the chain.</source>
+        <comment>postfx_setting_summary_add_shader</comment>
+        <translation>Adiciona um novo shader à lista.</translation>
+    </message>
+    <message>
+        <source>Clear Shaders</source>
+        <comment>postfx_setting_clear_shaders</comment>
+        <translation>Limpar shaders</translation>
+    </message>
+    <message>
+        <source>Removes all shaders from the chain.</source>
+        <comment>postfx_setting_summary_clear_shaders</comment>
+        <translation>Remove todos os sombreadores.</translation>
+    </message>
+    <message>
+        <source>Stage %1$d: %2$s</source>
+        <comment>postfx_stage_category</comment>
+        <translation>%1$d: %2$s</translation>
+    </message>
+    <message>
+        <source>Options</source>
+        <comment>postfx_setting_options</comment>
+        <translation>Opções</translation>
+    </message>
+    <message>
+        <source>Edits options for this shader.</source>
+        <comment>postfx_setting_summary_options</comment>
+        <translation>Edita as opções deste sombreador.</translation>
+    </message>
+    <message>
+        <source>Move Up</source>
+        <comment>postfx_setting_move_up</comment>
+        <translation>Para cima</translation>
+    </message>
+    <message>
+        <source>Moves this shader up in the application order.</source>
+        <comment>postfx_setting_summary_move_up</comment>
+        <translation>Aumenta a prioridade desse sombreador na ordem de execução.</translation>
+    </message>
+    <message>
+        <source>Shader %1$d swapped with shader %2$d.</source>
+        <comment>postfx_shader_swapped</comment>
+        <translation>Sombreador %1$d trocado com %2$d.</translation>
+    </message>
+    <message>
+        <source>Removes this shader from the post-processing pipeline.</source>
+        <comment>postfx_setting_summary_remove_shader</comment>
+        <translation>Remove este sombreador do pipeline de pós-processamento.</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <comment>postfx_setting_remove_shader</comment>
+        <translation>Remover</translation>
+    </message>
+    <message>
+        <source>Move Down</source>
+        <comment>postfx_setting_move_down</comment>
+        <translation>Para baixo</translation>
+    </message>
+    <message>
+        <source>Moves this shader down in the application order.</source>
+        <comment>postfx_setting_summary_move_down</comment>
+        <translation>Mova este sombreador para uma posição inferior na ordem de aplicação.</translation>
+    </message>
+    <message>
+        <source>Select Shader</source>
+        <comment>postfx_add_select_shader</comment>
+        <translation>Escolher sombreador</translation>
+    </message>
+    <message>
+        <source>No shaders found.</source>
+        <comment>postfx_add_no_shaders_found</comment>
+        <translation>Não foram encontrados sombreadores.</translation>
+    </message>
+    <message>
+        <source>This shader does not have any configurable options.</source>
+        <comment>postfx_no_options</comment>
+        <translation>Este sombreador não possui opções configuráveis.</translation>
+    </message>
+    <message>
+        <source>Additional GLSL, ReShade, and Slang shaders can be added in
+        [storage]/Android/data/com.github.stenzek.duckstation/files/shaders.
+Additional border overlays can be added in
+        [storage]/Android/data/com.github.stenzek.duckstation/files/resources/overlays.</source>
+        <comment>postfx_additional_shaders_notice</comment>
+        <translation>É possível adicionar sombreadores do tipo GLSL, ReShade e Slang adicionais em
+        [armazenamento]/Android/data/com.github.stenzek.duckstation/files/shaders.
+É possível adicionar sobreposições de borda adicionais em
+        [armazenamento]/Android/data/com.github.stenzek.duckstation/files/resources/overlays.</translation>
+    </message>
+    <message>
+        <source>Border Overlay</source>
+        <comment>postfx_border_overlay_preset</comment>
+        <translation>Sobreposição de bordas</translation>
+    </message>
+    <message>
+        <source>Patches Unavailable</source>
+        <comment>game_properties_patches_unavailable</comment>
+        <translation>Modificações indisponíveis</translation>
+    </message>
+    <message>
+        <source>No patches are available for this game.</source>
+        <comment>game_properties_patches_unavailable_summary</comment>
+        <translation>Não há modificações disponíveis para este jogo.</translation>
+    </message>
+    <message>
+        <source>Patch Codes Unavailable</source>
+        <comment>game_properties_patch_codes_unavailable</comment>
+        <translation>Modificações indisponíveis</translation>
+    </message>
+    <message>
+        <source>No patch codes are available for this game.</source>
+        <comment>game_properties_patch_codes_unavailable_summary</comment>
+        <translation>Não há modificações disponíveis para este jogo.</translation>
+    </message>
+    <message>
+        <source>Enable Codes</source>
+        <comment>game_properties_enable_patch_codes</comment>
+        <translation>Ativar códigos</translation>
+    </message>
+    <message>
+        <source>Enabling this option will enable any codes selected below to be applied.</source>
+        <comment>game_properties_enable_patch_codes_summary</comment>
+        <translation>Ao ativar esta opção, os códigos selecionados abaixo serão aplicados.</translation>
+    </message>
+    <message>
+        <source>Load Database Codes</source>
+        <comment>game_properties_load_database_codes</comment>
+        <translation>Carregar banco de dados de códigos</translation>
+    </message>
+    <message>
+        <source>Import Codes</source>
+        <comment>game_properties_import_patch_codes</comment>
+        <translation>Importar códigos</translation>
+    </message>
+    <message>
+        <source>Patch codes can be imported directly from text,
+        or from files in various formats. Please choose the type of codes to import.</source>
+        <comment>game_properties_import_patch_codes_message</comment>
+        <translation>Os códigos de modificação podem ser importados diretamente de um texto,
+        ou de arquivos em diversos formatos. Escolha o tipo de códigos a serem importados.</translation>
+    </message>
+    <message>
+        <source>Text</source>
+        <comment>game_properties_import_patch_codes_text</comment>
+        <translation>Texto</translation>
+    </message>
+    <message>
+        <source>File</source>
+        <comment>game_properties_import_patch_codes_file</comment>
+        <translation>Arquivo</translation>
+    </message>
+    <message>
+        <source>Disable All</source>
+        <comment>game_properties_disable_patch_codes</comment>
+        <translation>Desativar tudo</translation>
+    </message>
+    <message>
+        <source>Import Failed</source>
+        <comment>game_properties_import_failed</comment>
+        <translation>Falha na importação</translation>
+    </message>
+    <message numerus="yes">
+        <source>%d patch codes were added.</source>
+        <comment>game_properties_import_count</comment>
+        <extracomment>Android plural quantities: one=&quot;%d patch code was added.&quot;; other=&quot;%d patch codes were added.&quot;</extracomment>
+        <translation>
+            <numerusform>%d códigos foram adicionados.</numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Confirm Removal</source>
+        <comment>game_properties_remove_patch_codes</comment>
+        <translation>Confirmar remoção</translation>
+    </message>
+    <message>
+        <source>You are removing all patch codes manually added for this game. This action cannot be reversed.
+
+Any database cheats will still be loaded and present unless you uncheck the &quot;Load Database Cheats&quot; option.
+
+Are you sure you want to continue?</source>
+        <comment>game_properties_remove_patch_codes_message</comment>
+        <translation>Você está removendo todos os códigos de modificações adicionados manualmente para este jogo. Essa ação não pode ser revertida.
+
+Quaisquer trapaças do banco de dados continuarão sendo carregados e permanecerão ativas, a menos que você desmarque a opção “Carregar trapaças do banco de dados”.
+
+Tem certeza de que deseja continuar?</translation>
+    </message>
+    <message>
+        <source>Patch Codes Disabled</source>
+        <comment>game_properties_should_enable_patch_codes</comment>
+        <translation>Códigos de modificações desativados</translation>
+    </message>
+    <message>
+        <source>Enabling this code will not have any effect until codes are enabled for this game. Do you want to do this now?</source>
+        <comment>game_properties_should_enable_patch_codes_message</comment>
+        <translation>Ativar este código não terá efeito algum enquanto os códigos não forem habilitados para este jogo. Deseja fazer isso agora?</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <comment>game_properties_patch_code_disabled</comment>
+        <translation>Desativado</translation>
+    </message>
+    <message>
+        <source>Failed to update custom properties.</source>
+        <comment>game_properties_custom_properties_update_failed</comment>
+        <translation>Falha ao atualizar propriedades personalizadas.</translation>
+    </message>
+    <message>
+        <source>Edit Details</source>
+        <comment>game_properties_edit_details</comment>
+        <translation>Editar detalhes</translation>
+    </message>
+    <message>
+        <source>Default (%1$s)</source>
+        <comment>game_properties_default_value</comment>
+        <translation>Padrão (%1$s)</translation>
+    </message>
+    <message>
+        <source>Disable All Patches</source>
+        <comment>patch_codes_disable_all_patches</comment>
+        <translation>Desativar todas as modificações</translation>
+    </message>
+    <message>
+        <source>Disables every patch currently enabled for this game.</source>
+        <comment>patch_codes_disable_all_patches_summary</comment>
+        <translation>Desativa todos as modificações atualmente habilitadas para este jogo.</translation>
+    </message>
+    <message>
+        <source>Author: %1$s</source>
+        <comment>patch_codes_author</comment>
+        <translation>Autores: %1$s</translation>
+    </message>
+    <message>
+        <source>Add</source>
+        <comment>cheat_codes_add</comment>
+        <translation>Adicionar</translation>
+    </message>
+    <message>
+        <source>Import</source>
+        <comment>cheat_codes_import</comment>
+        <translation>Importar</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <comment>cheat_codes_export</comment>
+        <translation>Exportar</translation>
+    </message>
+    <message>
+        <source>Search codes</source>
+        <comment>cheat_codes_search</comment>
+        <translation>Procurar códigos</translation>
+    </message>
+    <message>
+        <source>Remove All</source>
+        <comment>cheat_codes_remove_all</comment>
+        <translation>Remover tudo</translation>
+    </message>
+    <message>
+        <source>Sort By Name</source>
+        <comment>cheat_codes_sort</comment>
+        <translation>Ordernar por nome</translation>
+    </message>
+    <message>
+        <source>Database code</source>
+        <comment>cheat_codes_database</comment>
+        <translation>Código interno</translation>
+    </message>
+    <message>
+        <source>Save Copy</source>
+        <comment>cheat_codes_save_copy</comment>
+        <translation>Salvar cópia</translation>
+    </message>
+    <message>
+        <source>Name</source>
+        <comment>cheat_codes_name</comment>
+        <translation>Nome</translation>
+    </message>
+    <message>
+        <source>Group</source>
+        <comment>cheat_codes_group</comment>
+        <translation>Grupo</translation>
+    </message>
+    <message>
+        <source>Ungrouped</source>
+        <comment>cheat_codes_ungrouped</comment>
+        <translation>Não agrupado</translation>
+    </message>
+    <message>
+        <source>Description</source>
+        <comment>cheat_codes_description</comment>
+        <translation>Descrição</translation>
+    </message>
+    <message>
+        <source>Instructions</source>
+        <comment>cheat_codes_instructions</comment>
+        <translation>Instruções</translation>
+    </message>
+    <message>
+        <source>Type</source>
+        <comment>cheat_codes_type</comment>
+        <translation>Tipo</translation>
+    </message>
+    <message>
+        <source>Activation</source>
+        <comment>cheat_codes_activation</comment>
+        <translation>Ativação</translation>
+    </message>
+    <message>
+        <source>Options Type</source>
+        <comment>cheat_codes_options_type</comment>
+        <translation>Tipo de opções</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <comment>cheat_codes_options_none</comment>
+        <translation>Nenhum</translation>
+    </message>
+    <message>
+        <source>Choice</source>
+        <comment>cheat_codes_options_choice</comment>
+        <translation>Escolha</translation>
+    </message>
+    <message>
+        <source>Range</source>
+        <comment>cheat_codes_options_range</comment>
+        <translation>Intervalo</translation>
+    </message>
+    <message>
+        <source>Option name</source>
+        <comment>cheat_codes_option_name</comment>
+        <translation>Opções de nome</translation>
+    </message>
+    <message>
+        <source>Value</source>
+        <comment>cheat_codes_option_value</comment>
+        <translation>Valor</translation>
+    </message>
+    <message>
+        <source>Add Option</source>
+        <comment>cheat_codes_option_add</comment>
+        <translation>Adicionar opção</translation>
+    </message>
+    <message>
+        <source>Remove Option</source>
+        <comment>cheat_codes_option_remove</comment>
+        <translation>Remover opção</translation>
+    </message>
+    <message>
+        <source>Minimum</source>
+        <comment>cheat_codes_range_minimum</comment>
+        <translation>Minímo</translation>
+    </message>
+    <message>
+        <source>Maximum</source>
+        <comment>cheat_codes_range_maximum</comment>
+        <translation>Máximo</translation>
+    </message>
+    <message>
+        <source>Save</source>
+        <comment>cheat_codes_save</comment>
+        <translation>Salvar</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <comment>cheat_codes_delete</comment>
+        <translation>Apagar</translation>
+    </message>
+    <message>
+        <source>Delete this user code?</source>
+        <comment>cheat_codes_confirm_delete</comment>
+        <translation>Apagar este código de usuário?</translation>
+    </message>
+    <message>
+        <source>Name must not be blank.</source>
+        <comment>cheat_codes_validation_name</comment>
+        <translation>O nome não pode estar em branco.</translation>
+    </message>
+    <message>
+        <source>Instructions must not be blank.</source>
+        <comment>cheat_codes_validation_body</comment>
+        <translation>Instruções não podem estar em branco.</translation>
+    </message>
+    <message>
+        <source>The full name contains an invalid section delimiter or line break.</source>
+        <comment>cheat_codes_validation_section</comment>
+        <translation>O nome não contém uma seção ou linha em branco.</translation>
+    </message>
+    <message>
+        <source>Another code already has this name.</source>
+        <comment>cheat_codes_validation_collision</comment>
+        <translation>Outro código já possui este nome.</translation>
+    </message>
+    <message>
+        <source>Choice options need unique nonblank names and unsigned 32-bit values.</source>
+        <comment>cheat_codes_validation_choice</comment>
+        <translation>As opções precisam de nomes exclusivos (não vazios) e valores de 32 bits sem acentos.</translation>
+    </message>
+    <message>
+        <source>Choice mode requires at least one option.</source>
+        <comment>cheat_codes_validation_choice_empty</comment>
+        <translation>O modo de seleção exige pelo menos uma opção.</translation>
+    </message>
+    <message>
+        <source>Range must satisfy 0 ≤ minimum &lt; maximum ≤ 65535.</source>
+        <comment>cheat_codes_validation_range</comment>
+        <translation>O intervalo deve satisfazer a condição 0 ≤ mínimo &lt; máximo ≤ 65535.</translation>
+    </message>
+    <message>
+        <source>Cheat file operation failed: %1$s</source>
+        <comment>cheat_codes_io_failed</comment>
+        <translation>Falha na operação de arquivo de trapaças: %1$s</translation>
+    </message>
+    <message>
+        <source>Codes exported successfully.</source>
+        <comment>cheat_codes_export_complete</comment>
+        <translation>Códigos exportados com sucesso.</translation>
+    </message>
+    <message>
+        <source>Verify</source>
+        <comment>game_verification_verify</comment>
+        <translation>Verificar</translation>
+    </message>
+    <message>
+        <source>Verifying Content…</source>
+        <comment>game_verification_progress_title</comment>
+        <translation>Verificando conteúdo…</translation>
+    </message>
+    <message>
+        <source>Reading and checking game…</source>
+        <comment>game_verification_progress_status</comment>
+        <translation>Lendo e verificando o jogo…</translation>
+    </message>
+    <message>
+        <source>Content verification could not be completed.</source>
+        <comment>game_verification_failed_to_run</comment>
+        <translation>A verificação de conteúdo não pôde ser concluída.</translation>
+    </message>
+    <message>
+        <source>Content Verification Error</source>
+        <comment>game_verification_error_title</comment>
+        <translation>Erro de verificação de conteúdo</translation>
+    </message>
+    <message>
+        <source>Valid</source>
+        <comment>game_verification_item_valid</comment>
+        <translation>Válido</translation>
+    </message>
+    <message>
+        <source>Invalid</source>
+        <comment>game_verification_item_invalid</comment>
+        <translation>Inválido</translation>
+    </message>
+    <message>
+        <source>Track %1$d (Audio)</source>
+        <comment>disc_verify_audio_track</comment>
+        <translation>Faixa %1$d (Áudio)</translation>
+    </message>
+    <message>
+        <source>Track %1$d (Data)</source>
+        <comment>disc_verify_data_track</comment>
+        <translation>Faixa %1$d (Dados)</translation>
+    </message>
+    <message>
+        <source>Start: %1$s | Length: %2$s</source>
+        <comment>disc_verify_track_times</comment>
+        <translation>Início: %1$s | Duração: %2$s</translation>
+    </message>
+    <message>
+        <source>Hash: %1$s</source>
+        <comment>disc_verify_track_hash</comment>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Search on redump.info</source>
+        <comment>disc_verify_search_redump</comment>
+        <translation>Pesquisar no redump.info</translation>
+    </message>
+    <message>
+        <source>Save State Compression</source>
+        <comment>settings_save_state_compression</comment>
+        <translation>Compressão de dados de estado salvo</translation>
+    </message>
+    <message>
+        <source>Create Save State Backups</source>
+        <comment>settings_create_save_state_backups</comment>
+        <translation>Criar cópia de segurança de save states</translation>
+    </message>
+    <message>
+        <source>Enable Global Save States</source>
+        <comment>settings_enable_global_save_states</comment>
+        <translation>Ativar save states globais</translation>
+    </message>
+    <message>
+        <source>Makes the legacy global save state slots available. These slots are independent of the current game.</source>
+        <comment>settings_summary_enable_global_save_states</comment>
+        <translation>Torna disponíveis os compartimentos de estado de salvamento global legados. Esses compartimentos são independentes do jogo atual.</translation>
+    </message>
+    <message>
+        <source>Logged in as %s</source>
+        <comment>setup_wizard_achievements_logged_in</comment>
+        <translation>Conectado como %s</translation>
+    </message>
+    <message>
+        <source>Screenshot saved.</source>
+        <comment>screenshot_saved</comment>
+        <translation>Captura de tela salva.</translation>
+    </message>
+    <message>
+        <source>Screenshot Size</source>
+        <comment>settings_screenshot_mode</comment>
+        <translation>Tamanho da captura de tela</translation>
+    </message>
+    <message>
+        <source>Determines the size of screenshots created by DuckStation.</source>
+        <comment>settings_summary_screenshot_mode</comment>
+        <translation>Determina o tamanho das capturas de tela criadas pelo DuckStation.</translation>
+    </message>
+    <message>
+        <source>Screenshot Format</source>
+        <comment>settings_screenshot_format</comment>
+        <translation>Formato de captura de tela</translation>
+    </message>
+    <message>
+        <source>Determines the format that screenshots will be saved/compressed with.</source>
+        <comment>settings_summary_screenshot_format</comment>
+        <translation>Determina o formato em que as capturas de tela serão salvas/comprimidas.</translation>
+    </message>
+    <message>
+        <source>Screenshot Quality</source>
+        <comment>settings_screenshot_quality</comment>
+        <translation>Qualidade da captura de tela</translation>
+    </message>
+    <message>
+        <source>Selects the quality at which screenshots will be compressed.</source>
+        <comment>settings_summary_screenshot_quality</comment>
+        <translation>Seleciona a qualidade na qual as capturas de tela serão compactadas.</translation>
+    </message>
+    <message>
+        <source>Screenshot File Name Format</source>
+        <comment>settings_screenshot_file_name_format</comment>
+        <translation>Formato do nome do arquivo das capturas de tela</translation>
+    </message>
+    <message>
+        <source>Determines the format of the screenshot file names.</source>
+        <comment>settings_summary_screenshot_file_name_format</comment>
+        <translation>Define o formato dos nomes dos arquivos das capturas de tela.</translation>
+    </message>
+    <message>
+        <source>Fine Crop Mode</source>
+        <comment>settings_fine_crop_mode</comment>
+        <translation>Modo do ajuste fino</translation>
+    </message>
+    <message>
+        <source>Enables manual fine cropping of the display area while preserving the aspect ratio. Useful for removing black borders.</source>
+        <comment>settings_summary_fine_crop_mode</comment>
+        <translation>Permite o recorte manual preciso da área de exibição, preservando a proporção de aspecto. Útil para remover bordas pretas.</translation>
+    </message>
+    <message>
+        <source>Left Crop</source>
+        <comment>settings_fine_crop_left</comment>
+        <translation>Recorte à esquerda</translation>
+    </message>
+    <message>
+        <source>Adjusts the left crop edge in pixels.</source>
+        <comment>settings_summary_fine_crop_left</comment>
+        <translation>Ajusta a borda esquerda do recorte em pixels.</translation>
+    </message>
+    <message>
+        <source>Top Crop</source>
+        <comment>settings_fine_crop_top</comment>
+        <translation>Recorte ao topo</translation>
+    </message>
+    <message>
+        <source>Adjusts the top crop edge in pixels.</source>
+        <comment>settings_summary_fine_crop_top</comment>
+        <translation>Ajusta a borda superior do recorte em pixels.</translation>
+    </message>
+    <message>
+        <source>Right Crop</source>
+        <comment>settings_fine_crop_right</comment>
+        <translation>Recorte a direita</translation>
+    </message>
+    <message>
+        <source>Adjusts the right crop edge in pixels.</source>
+        <comment>settings_summary_fine_crop_right</comment>
+        <translation>Ajusta a borda direita do recorte em pixels.</translation>
+    </message>
+    <message>
+        <source>Bottom Crop</source>
+        <comment>settings_fine_crop_bottom</comment>
+        <translation>Recorte abaixo</translation>
+    </message>
+    <message>
+        <source>Adjusts the bottom crop edge in pixels.</source>
+        <comment>settings_summary_fine_crop_bottom</comment>
+        <translation>Ajusta a borda inferior do recorte em pixels.</translation>
+    </message>
+    <message>
+        <source>Pre-Frame Sleep</source>
+        <comment>settings_pre_frame_sleep</comment>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Sleeps briefly before presenting each frame to reduce latency.</source>
+        <comment>settings_summary_pre_frame_sleep</comment>
+        <translation>Faz uma breve pausa antes de exibir cada quadro, a fim de reduzir a latência.</translation>
+    </message>
+    <message>
+        <source>Pre-Frame Sleep Buffer</source>
+        <comment>settings_pre_frame_sleep_buffer</comment>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Time to sleep before presenting each frame, in milliseconds.</source>
+        <comment>settings_summary_pre_frame_sleep_buffer</comment>
+        <translation>Tempo de espera antes de apresentar cada quadro, em milissegundos.</translation>
+    </message>
+    <message>
+        <source>Disable Mailbox Presentation</source>
+        <comment>settings_disable_mailbox_presentation</comment>
+        <translation>Desativar apresentação de entrada</translation>
+    </message>
+    <message>
+        <source>Forces the use of FIFO over mailbox presentation, which may be needed for some drivers.</source>
+        <comment>settings_summary_disable_mailbox_presentation</comment>
+        <translation>Força o uso do FIFO em vez de apresentação via entrada, o que pode ser necessário para alguns drivers.</translation>
+    </message>
+    <message>
+        <source>Minimal Output Latency</source>
+        <comment>settings_output_latency_minimal</comment>
+        <translation>Latência de saída mínima</translation>
+    </message>
+    <message>
+        <source>When enabled, the minimum supported output latency will be used for the host API.</source>
+        <comment>settings_summary_output_latency_minimal</comment>
+        <translation>Quando ativada, a latência mínima de saída suportada será usada para a API do host.</translation>
+    </message>
+    <message>
+        <source>Sequence Length</source>
+        <comment>settings_stretch_sequence_length_ms</comment>
+        <translation>Comprimento da sequência</translation>
+    </message>
+    <message>
+        <source>Sets the length of each audio stretch sequence in milliseconds.</source>
+        <comment>settings_summary_stretch_sequence_length_ms</comment>
+        <translation>Define a duração de cada sequência de extensão de áudio, em milissegundos.</translation>
+    </message>
+    <message>
+        <source>Seek Window</source>
+        <comment>settings_stretch_seek_window_ms</comment>
+        <translation>Janela de busca</translation>
+    </message>
+    <message>
+        <source>Sets the search window used when stretching audio, in milliseconds.</source>
+        <comment>settings_summary_stretch_seek_window_ms</comment>
+        <translation>Define a janela de busca utilizada ao realizar o alongamento de áudio, em milissegundos.</translation>
+    </message>
+    <message>
+        <source>Overlap</source>
+        <comment>settings_stretch_overlap_ms</comment>
+        <translation>Sobreposição</translation>
+    </message>
+    <message>
+        <source>Sets how much neighboring audio stretch sequences overlap, in milliseconds.</source>
+        <comment>settings_summary_stretch_overlap_ms</comment>
+        <translation>Define, em milissegundos, o quanto sequências adjacentes de alongamento de áudio se sobrepõem.</translation>
+    </message>
+    <message>
+        <source>Use Quick Seek</source>
+        <comment>settings_stretch_use_quick_seek</comment>
+        <translation>Usar a Pesquisa rápida</translation>
+    </message>
+    <message>
+        <source>Uses a quicker seek method when stretching audio. May reduce quality.</source>
+        <comment>settings_summary_stretch_use_quick_seek</comment>
+        <translation>Utiliza um método de busca mais rápido ao realizar o alongamento de áudio. Pode reduzir a qualidade.</translation>
+    </message>
+    <message>
+        <source>Use Anti-Aliasing Filter</source>
+        <comment>settings_stretch_use_aa_filter</comment>
+        <translation>Usar filtro anti-serrilhamento</translation>
+    </message>
+    <message>
+        <source>Uses an anti-aliasing filter when stretching audio.</source>
+        <comment>settings_summary_stretch_use_aa_filter</comment>
+        <translation>Utiliza um filtro anti-serrilhamento ao alongar o áudio.</translation>
+    </message>
+    <message>
+        <source>Time Stretching</source>
+        <comment>settings_category_time_stretching</comment>
+        <translation>Tempo de alongamento</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <comment>controller_type_none</comment>
+        <translation>Nenhum</translation>
+    </message>
+    <message>
+        <source>Fast Forward</source>
+        <comment>touchscreen_controller_fast_forward</comment>
+        <translation>Avanço rápido</translation>
+    </message>
+    <message>
+        <source>Switch View</source>
+        <comment>touchscreen_controller_switch_view</comment>
+        <translation>Alternar visualização</translation>
+    </message>
+    <message>
+        <source>Open Pause Menu</source>
+        <comment>touchscreen_controller_open_pause_menu</comment>
+        <translation>Abrir menu rápido</translation>
+    </message>
+    <message>
+        <source>Quick Load</source>
+        <comment>touchscreen_controller_quick_load</comment>
+        <translation>Carregamento rápido</translation>
+    </message>
+    <message>
+        <source>Quick Save</source>
+        <comment>touchscreen_controller_quick_save</comment>
+        <translation>Salvamento rápido</translation>
+    </message>
+    <message>
+        <source>Rewind</source>
+        <comment>touchscreen_controller_rewind</comment>
+        <translation>Rebobinar</translation>
+    </message>
+    <message>
+        <source>D-Pad</source>
+        <comment>touchscreen_controller_dpad</comment>
+        <translation>Direcionais</translation>
+    </message>
+    <message>
+        <source>Left Stick</source>
+        <comment>touchscreen_controller_left_stick</comment>
+        <translation>Analógico esquerdo</translation>
+    </message>
+    <message>
+        <source>Left Stick Button</source>
+        <comment>touchscreen_controller_left_stick_button</comment>
+        <translation>Botão do analógico esquerdo</translation>
+    </message>
+    <message>
+        <source>Right Stick</source>
+        <comment>touchscreen_controller_right_stick</comment>
+        <translation>Analógico direito</translation>
+    </message>
+    <message>
+        <source>Right Stick Button</source>
+        <comment>touchscreen_controller_right_stick_button</comment>
+        <translation>Botão do analógico direito</translation>
+    </message>
+    <message>
+        <source>Analog Toggle</source>
+        <comment>touchscreen_controller_analog</comment>
+        <translation>Alternância do analógico</translation>
+    </message>
+    <message>
+        <source>L1</source>
+        <comment>touchscreen_controller_l1</comment>
+        <translation>L1</translation>
+    </message>
+    <message>
+        <source>L2</source>
+        <comment>touchscreen_controller_l2</comment>
+        <translation>L2</translation>
+    </message>
+    <message>
+        <source>R1</source>
+        <comment>touchscreen_controller_r1</comment>
+        <translation>R1</translation>
+    </message>
+    <message>
+        <source>R2</source>
+        <comment>touchscreen_controller_r2</comment>
+        <translation>R2</translation>
+    </message>
+    <message>
+        <source>Triangle</source>
+        <comment>touchscreen_controller_triangle</comment>
+        <translation>Triângulo</translation>
+    </message>
+    <message>
+        <source>Circle</source>
+        <comment>touchscreen_controller_circle</comment>
+        <translation>Círculo</translation>
+    </message>
+    <message>
+        <source>Cross</source>
+        <comment>touchscreen_controller_cross</comment>
+        <translation>Cruz</translation>
+    </message>
+    <message>
+        <source>Square</source>
+        <comment>touchscreen_controller_square</comment>
+        <translation>Quadrado</translation>
+    </message>
+    <message>
+        <source>Select</source>
+        <comment>touchscreen_controller_select</comment>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Start</source>
+        <comment>touchscreen_controller_start</comment>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Back</source>
+        <comment>touchscreen_controller_back</comment>
+        <translation>Voltar</translation>
+    </message>
+    <message>
+        <source>A</source>
+        <comment>touchscreen_controller_a</comment>
+        <translation>A</translation>
+    </message>
+    <message>
+        <source>B</source>
+        <comment>touchscreen_controller_b</comment>
+        <translation>B</translation>
+    </message>
+    <message>
+        <source>Left Button</source>
+        <comment>touchscreen_controller_mouse_left</comment>
+        <translation>Botão esquerdo</translation>
+    </message>
+    <message>
+        <source>Right Button</source>
+        <comment>touchscreen_controller_mouse_right</comment>
+        <translation>Botão direito</translation>
+    </message>
+    <message>
+        <source>Macro 1</source>
+        <comment>touchscreen_controller_macro_1</comment>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Macro 2</source>
+        <comment>touchscreen_controller_macro_2</comment>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Macro 3</source>
+        <comment>touchscreen_controller_macro_3</comment>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Macro 4</source>
+        <comment>touchscreen_controller_macro_4</comment>
+        <translation></translation>
+    </message>
+    <message>
+        <source>N/A</source>
+        <comment>game_list_no_achievements</comment>
+        <translation></translation>
+    </message>
+    <message>
+        <source>All Files</source>
+        <comment>game_list_filter_all</comment>
+        <translation>Todos os arquivos</translation>
+    </message>
+    <message>
+        <source>Type: %s</source>
+        <comment>game_list_filter_type_template</comment>
+        <translation>Tipo: %s</translation>
+    </message>
+    <message>
+        <source>Sort By: %s</source>
+        <comment>game_list_sort_template</comment>
+        <translation>Ordernar por: %s</translation>
+    </message>
+    <message>
+        <source>Search…</source>
+        <comment>game_list_search</comment>
+        <translation>Buscar...</translation>
+    </message>
+    <message>
+        <source>Search Settings</source>
+        <comment>settings_search</comment>
+        <translation>Configurações de busca</translation>
+    </message>
+    <message>
+        <source>No matching settings.</source>
+        <comment>settings_search_no_results</comment>
+        <translation>Nenhuma configuração correspondente.</translation>
+    </message>
+    <message>
+        <source>Merge Disc Sets</source>
+        <comment>game_list_merge_media_sets</comment>
+        <translation>Mesclar conjuntos de discos</translation>
+    </message>
+    <message>
+        <source>Start File</source>
+        <comment>game_list_start_file</comment>
+        <translation>Iniciar arquivo</translation>
+    </message>
+    <message>
+        <source>Scan For New Games</source>
+        <comment>game_list_scan_new</comment>
+        <translation>Examinar por novos jogos</translation>
+    </message>
+    <message>
+        <source>Rescan All Games</source>
+        <comment>game_list_rescan_all</comment>
+        <translation>Examinar tudo</translation>
+    </message>
+    <message>
+        <source>Save State Manager</source>
+        <comment>game_list_save_state_manager</comment>
+        <translation>Gerenciador de arquivos salvos</translation>
+    </message>
+    <message>
+        <source>Download Covers</source>
+        <comment>game_list_download_covers</comment>
+        <translation>Baixar capas</translation>
+    </message>
+    <message>
+        <source>Change Background</source>
+        <comment>game_list_change_background</comment>
+        <translation>Alterar plano de fundo</translation>
+    </message>
+    <message>
+        <source>Show Version</source>
+        <comment>game_list_show_version</comment>
+        <translation>Mostrar versão</translation>
+    </message>
+    <message>
+        <source>App Version</source>
+        <comment>version_dialog_title</comment>
+        <translation>Versão do aplicativo</translation>
+    </message>
+    <message>
+        <source>Third-Party Notices</source>
+        <comment>game_list_third_party_notices</comment>
+        <translation>Avisos de terceiros</translation>
+    </message>
+    <message>
+        <source>No games were found. Please add a directory with games to begin.</source>
+        <comment>game_list_empty_title</comment>
+        <translation>Nenhum jogo foi encontrado. Adicione um diretório contendo jogos para começar.</translation>
+    </message>
+    <message>
+        <source>.cue (Cue Sheets)
+.iso (Single Track Image)
+.ecm (Error Code Modeling Image)
+.mds (Media Descriptor Sidecar)
+.ccd (CloneCD Image)
+.chd (Compressed Hunks of Data)
+.pbp (PlayStation Portable, Only Decrypted)</source>
+        <comment>game_list_supported_formats</comment>
+        <translation>.cue (Cue Sheets)
+.iso (Single Track Image)
+.ecm (Error Code Modeling Image)
+.mds (Media Descriptor Sidecar)
+.ccd (CloneCD Image)
+.chd (Compressed Hunks of Data)
+.pbp (PlayStation Portable, Only Decrypted)</translation>
+    </message>
+    <message>
+        <source>Supported formats are:
+
+%s
+
+Multi-track games in bin format require a cuesheet (.cue) to start.</source>
+        <comment>game_list_empty_supported_formats</comment>
+        <translation>Os formatos suportados são:
+
+%s
+
+Jogos com múltiplas faixas no formato bin exigem um arquivo de descrição (.cue) para serem iniciados.</translation>
+    </message>
+    <message>
+        <source>Add Game Directory</source>
+        <comment>game_list_empty_add_directory</comment>
+        <translation>Adicionar diretório de jogos</translation>
+    </message>
+    <message>
+        <source>Show Grid</source>
+        <comment>game_list_show_grid</comment>
+        <translation>Mostrar grade</translation>
+    </message>
+    <message>
+        <source>Show List</source>
+        <comment>game_list_show_list</comment>
+        <translation>Mostrar lista</translation>
+    </message>
+    <message>
+        <source>Favorite</source>
+        <comment>game_list_favorite</comment>
+        <translation>Favorito</translation>
+    </message>
+    <message>
+        <source>Start Game</source>
+        <comment>game_list_bottom_sheet_start</comment>
+        <translation>Iniciar jogo</translation>
+    </message>
+    <message>
+        <source>Favorite</source>
+        <comment>game_list_bottom_sheet_favorite</comment>
+        <translation>Favorito</translation>
+    </message>
+    <message>
+        <source>Unfavorite</source>
+        <comment>game_list_bottom_sheet_unfavorite</comment>
+        <translation>Remover dos favoritos</translation>
+    </message>
+    <message>
+        <source>Load State</source>
+        <comment>game_list_bottom_sheet_load_state</comment>
+        <translation>Carregar estado</translation>
+    </message>
+    <message>
+        <source>Game Properties</source>
+        <comment>game_list_bottom_sheet_properties</comment>
+        <translation>Propriedades do jogo</translation>
+    </message>
+    <message>
+        <source>Choose Cover Image</source>
+        <comment>game_list_bottom_sheet_choose_cover</comment>
+        <translation>Escolher imagem de capa</translation>
+    </message>
+    <message>
+        <source>Delete Cover Image</source>
+        <comment>game_list_bottom_sheet_delete_cover</comment>
+        <translation>Apagar imagem de capa</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to delete the cover image for this game? It cannot be recovered.</source>
+        <comment>game_list_bottom_sheet_delete_cover_message</comment>
+        <translation>Tem certeza de que deseja excluir a imagem de capa deste jogo? Ela não poderá ser recuperada.</translation>
+    </message>
+    <message>
+        <source>Cover Already Exists</source>
+        <comment>game_replace_cover_title</comment>
+        <translation>Capa já existe</translation>
+    </message>
+    <message>
+        <source>A cover image for this game already exists, do you wish to replace it?</source>
+        <comment>game_replace_cover_message</comment>
+        <translation>A capa para este jogo já existe, deseja substituí-lá?</translation>
+    </message>
+    <message>
+        <source>Create Launcher Shortcut</source>
+        <comment>game_list_bottom_sheet_create_shortcut</comment>
+        <translation>Criar atalho do lançador</translation>
+    </message>
+    <message>
+        <source>Exclude From List</source>
+        <comment>game_list_bottom_sheet_exclude_from_list</comment>
+        <translation>Excluir da lista</translation>
+    </message>
+    <message>
+        <source>Achievements</source>
+        <comment>game_list_bottom_sheet_achievements</comment>
+        <translation>Conquistas</translation>
+    </message>
+    <message>
+        <source>Do you want to load the automatic save created %s?
+</source>
+        <comment>game_resume_summary</comment>
+        <translation>Você deseja carregar o salvamento automático criado em %s?
+</translation>
+    </message>
+    <message>
+        <source>Clean Boot</source>
+        <comment>game_resume_clean_boot</comment>
+        <translation>Inicialização padrão</translation>
+    </message>
+    <message>
+        <source>Delete State</source>
+        <comment>game_resume_delete_state</comment>
+        <translation>Apagar estado salvo</translation>
+    </message>
+    <message>
+        <source>Do you want to clear or set a new background image?</source>
+        <comment>game_list_background_prompt</comment>
+        <translation>Você deseja remover a imagem de fundo ou definir uma nova?</translation>
+    </message>
+    <message>
+        <source>Change</source>
+        <comment>game_list_background_change</comment>
+        <translation>Alterar</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <comment>game_list_background_clear</comment>
+        <translation>Limpar</translation>
+    </message>
+    <message>
+        <source>Scaling</source>
+        <comment>game_list_background_mode</comment>
+        <translation>Dimensionamento</translation>
+    </message>
+    <message>
+        <source>Fit</source>
+        <comment>game_list_background_mode_fit</comment>
+        <translation>Ajustar</translation>
+    </message>
+    <message>
+        <source>Fill</source>
+        <comment>game_list_background_mode_fill</comment>
+        <translation>Preencher</translation>
+    </message>
+    <message>
+        <source>Stretch</source>
+        <comment>game_list_background_mode_stretch</comment>
+        <translation>Esticar</translation>
+    </message>
+    <message>
+        <source>Shortcut created for %s.</source>
+        <comment>game_shortcut_created</comment>
+        <translation>Atalho criado para %s.</translation>
+    </message>
+    <message>
+        <source>Cannot create shortcut. Make sure your launcher supports it.</source>
+        <comment>game_shortcut_failed</comment>
+        <translation>Não é possível criar um atalho. Certifique-se de que seu inicializador ofereça suporte a isso.</translation>
+    </message>
+    <message>
+        <source>Download</source>
+        <comment>game_list_download_covers_start</comment>
+        <translation>Baixar</translation>
+    </message>
+    <message>
+        <source>URL does not contain ${title}, ${savetitle}, ${localizedtitle}, ${filetitle}, or ${serial}.</source>
+        <comment>game_list_download_covers_invalid_url</comment>
+        <translation>A URL não contém ${title}, ${savetitle}, ${localizedtitle}, ${filetitle} ou ${serial}.</translation>
+    </message>
+    <message>
+        <source>Use Serial File Names</source>
+        <comment>game_list_download_covers_use_serial</comment>
+        <translation>Usar números de série</translation>
+    </message>
+    <message>
+        <source>Stopping…</source>
+        <comment>game_list_download_covers_stopping</comment>
+        <translation>Parando...</translation>
+    </message>
+    <message>
+        <source>Download complete.</source>
+        <comment>game_list_download_covers_complete</comment>
+        <translation>Download terminado.</translation>
+    </message>
+    <message>
+        <source>Digital</source>
+        <comment>touchscreen_layout_digital</comment>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Analog Stick</source>
+        <comment>touchscreen_layout_analog_stick</comment>
+        <translation>Controle analógico</translation>
+    </message>
+    <message>
+        <source>Twin Analog Sticks</source>
+        <comment>touchscreen_layout_analog_sticks</comment>
+        <translation>Dois analógicos</translation>
+    </message>
+    <message>
+        <source>Light Gun</source>
+        <comment>touchscreen_layout_lightgun</comment>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Mouse</source>
+        <comment>touchscreen_layout_mouse</comment>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Edit Layout</source>
+        <comment>settings_touchscreen_controller_edit_layout</comment>
+        <translation>Editar layout</translation>
+    </message>
+    <message>
+        <source>Reposition, resize, and show or hide touchscreen buttons.</source>
+        <comment>settings_touchscreen_controller_edit_layout_summary</comment>
+        <translation>Reposicione, redimensione e exiba ou oculte os botões da tela sensível ao toque.</translation>
+    </message>
+    <message>
+        <source>Folder Locations</source>
+        <comment>settings_folder_experimental_category</comment>
+        <translation>Locais das pastas</translation>
+    </message>
+    <message>
+        <source>This feature is experimental</source>
+        <comment>settings_folder_experimental_title</comment>
+        <translation>Este recurso é experimental</translation>
+    </message>
+    <message>
+        <source>Changing folders may cause data loss. Make a backup first. Copy Files is recommended over Move Files because it preserves the original data.</source>
+        <comment>settings_folder_experimental_summary</comment>
+        <translation>Alterar pastas pode causar perda de dados. Faça uma cópia de segurança antes. Recomenda-se copiar os arquivos, em vez de movê-los, pois isso preserva os dados originais.</translation>
+    </message>
+    <message>
+        <source>Folder Changes Unavailable</source>
+        <comment>settings_folder_unavailable_title</comment>
+        <translation>Alterações na pasta indisponíveis</translation>
+    </message>
+    <message>
+        <source>Folder locations cannot be changed while a session is active.</source>
+        <comment>settings_folder_session_active</comment>
+        <translation>Os locais das pastas não podem ser alterados enquanto uma sessão estiver ativa.</translation>
+    </message>
+    <message>
+        <source>%1$s (Modified)</source>
+        <comment>settings_folder_modified_title</comment>
+        <translation>%1$s (Modificado)</translation>
+    </message>
+    <message>
+        <source>Save States</source>
+        <comment>settings_folder_save_states</comment>
+        <translation>Estados salvos</translation>
+    </message>
+    <message>
+        <source>Cheats</source>
+        <comment>settings_folder_cheats</comment>
+        <translation>Trapaças</translation>
+    </message>
+    <message>
+        <source>Covers</source>
+        <comment>settings_folder_covers</comment>
+        <translation>Capas</translation>
+    </message>
+    <message>
+        <source>Choose New Location</source>
+        <comment>settings_folder_choose_location</comment>
+        <translation>Escolher uma nova localização</translation>
+    </message>
+    <message>
+        <source>Restore Default</source>
+        <comment>settings_folder_restore_default</comment>
+        <translation>Restaura padrão</translation>
+    </message>
+    <message>
+        <source>Transfer Existing Files?</source>
+        <comment>settings_folder_transfer_title</comment>
+        <translation>Transferir arquivos existentes?</translation>
+    </message>
+    <message>
+        <source>Copy Files is the safer, recommended choice because it preserves the old contents. Move Files copies first and removes copied originals only after the new setting is saved.</source>
+        <comment>settings_folder_transfer_summary</comment>
+        <translation>&quot;Copiar arquivos&quot; é a opção mais segura e recomendada, pois preserva o conteúdo original. &quot;Mover arquivos&quot; realiza uma cópia primeiro e só remove os originais após a nova configuração ser salva.</translation>
+    </message>
+    <message>
+        <source>Copy Files (Recommended)</source>
+        <comment>settings_folder_copy_files</comment>
+        <translation>Copiar arquivos (recomendado)</translation>
+    </message>
+    <message>
+        <source>Move Files</source>
+        <comment>settings_folder_move_files</comment>
+        <translation>Mover arquivos</translation>
+    </message>
+    <message>
+        <source>Do Nothing</source>
+        <comment>settings_folder_do_nothing</comment>
+        <translation>Não fazer nada</translation>
+    </message>
+    <message>
+        <source>A file already exists at the destination:
+%1$s</source>
+        <comment>settings_folder_file_conflict</comment>
+        <translation>Já existe um arquivo no destino:
+%1$s</translation>
+    </message>
+    <message>
+        <source>Overwrite</source>
+        <comment>settings_folder_overwrite</comment>
+        <translation>Sobrepor</translation>
+    </message>
+    <message>
+        <source>Keep Existing</source>
+        <comment>settings_folder_keep_existing</comment>
+        <translation>Manter existente</translation>
+    </message>
+    <message>
+        <source>That location overlaps another managed folder: %1$s</source>
+        <comment>settings_folder_overlap_error</comment>
+        <translation>Esse local sobrepõe-se a outra pasta gerenciada: %1$s</translation>
+    </message>
+    <message>
+        <source>Could not retain read and write access to that folder.</source>
+        <comment>settings_folder_permission_error</comment>
+        <translation>Não foi possível manter o acesso de leitura e gravação a essa pasta.</translation>
+    </message>
+    <message>
+        <source>This document provider does not expose a path-based folder and cannot be used here.</source>
+        <comment>settings_folder_provider_unsupported</comment>
+        <translation>Este provedor de documentos não disponibiliza uma pasta baseada em caminho e não pode ser utilizado aqui.</translation>
+    </message>
+    <message>
+        <source>Copying files</source>
+        <comment>settings_folder_copying</comment>
+        <translation>Copiando arquivos</translation>
+    </message>
+    <message>
+        <source>Removing old files</source>
+        <comment>settings_folder_removing</comment>
+        <translation>Removendo arquivos antigos</translation>
+    </message>
+    <message>
+        <source>The files could not be transferred. The previous setting remains active.</source>
+        <comment>settings_folder_copy_error</comment>
+        <translation>Estes arquivos não puderam ser transferidos. A versão anterior será mantida.</translation>
+    </message>
+    <message>
+        <source>The new folder is active, but some old files could not be removed and remain as duplicates.</source>
+        <comment>settings_folder_cleanup_warning</comment>
+        <translation>A nova pasta está ativa, mas alguns arquivos antigos não puderam ser removidos e permanecem como duplicatas.</translation>
+    </message>
+    <message>
+        <source>Transfer Data</source>
+        <comment>transfer_data_title</comment>
+        <translation>Transferir dados</translation>
+    </message>
+    <message>
+        <source>Back up or move your data</source>
+        <comment>transfer_data_help_title</comment>
+        <translation>Fazer cópia de segurança ou mover seus dados</translation>
+    </message>
+    <message>
+        <source>Exporting copies your saves, settings and other files to a folder or ZIP file. Importing adds the files from one to this device, which lets you move them between devices.</source>
+        <comment>transfer_data_help_summary</comment>
+        <translation>A exportação copia seus arquivos de salvamento, configurações e outros arquivos para uma pasta ou um arquivo ZIP. A importação adiciona esses arquivos a este dispositivo, o que permite transferi-los entre diferentes dispositivos.</translation>
+    </message>
+    <message>
+        <source>Transfer Unavailable</source>
+        <comment>transfer_data_unavailable_title</comment>
+        <translation>Transferência indisponível</translation>
+    </message>
+    <message>
+        <source>Data cannot be transferred while a game is running.</source>
+        <comment>transfer_data_session_active</comment>
+        <translation>Não é possível transferir dados enquanto o jogo estiver em execução.</translation>
+    </message>
+    <message>
+        <source>Import</source>
+        <comment>transfer_data_import_category</comment>
+        <translation>Importar</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <comment>transfer_data_export_category</comment>
+        <translation>Exportar</translation>
+    </message>
+    <message>
+        <source>Import From Folder</source>
+        <comment>transfer_data_import_folder</comment>
+        <translation>Importar da pasta</translation>
+    </message>
+    <message>
+        <source>Copies files from a folder which was exported earlier.</source>
+        <comment>transfer_data_import_folder_summary</comment>
+        <translation>Copia arquivos de uma pasta que foi exportada anteriormente.</translation>
+    </message>
+    <message>
+        <source>Import From ZIP File</source>
+        <comment>transfer_data_import_zip</comment>
+        <translation>Importar de arquivo ZIP</translation>
+    </message>
+    <message>
+        <source>Copies files from a ZIP file which was exported earlier.</source>
+        <comment>transfer_data_import_zip_summary</comment>
+        <translation>Copia arquivos de um arquivo ZIP que foi exportado anteriormente.</translation>
+    </message>
+    <message>
+        <source>Export To Folder</source>
+        <comment>transfer_data_export_folder</comment>
+        <translation>Exportar para pasta</translation>
+    </message>
+    <message>
+        <source>Copies your files into a folder you choose.</source>
+        <comment>transfer_data_export_folder_summary</comment>
+        <translation>Copia seus arquivos para uma pasta que você escolher.</translation>
+    </message>
+    <message>
+        <source>Export To ZIP File</source>
+        <comment>transfer_data_export_zip</comment>
+        <translation>Exportar para um arquivo ZIP</translation>
+    </message>
+    <message>
+        <source>Saves your files to a single ZIP file.</source>
+        <comment>transfer_data_export_zip_summary</comment>
+        <translation>Salva seus arquivos em um único arquivo ZIP.</translation>
+    </message>
+    <message>
+        <source>Patches</source>
+        <comment>transfer_data_category_patches</comment>
+        <translation>Modificações</translation>
+    </message>
+    <message>
+        <source>Select Files</source>
+        <comment>transfer_data_select_files</comment>
+        <translation>Escolha os arquivos</translation>
+    </message>
+    <message>
+        <source>%1$s (%2$d files, %3$s)</source>
+        <comment>transfer_data_category_summary</comment>
+        <translation>%1$s (%2$d arquivos, %3$s)</translation>
+    </message>
+    <message>
+        <source>Import</source>
+        <comment>transfer_data_import</comment>
+        <translation>Importar</translation>
+    </message>
+    <message>
+        <source>Export</source>
+        <comment>transfer_data_export</comment>
+        <translation>Exportar</translation>
+    </message>
+    <message>
+        <source>No compatible files were found.</source>
+        <comment>transfer_data_no_files_found</comment>
+        <translation>Não foram encontrados arquivos compatíveis.</translation>
+    </message>
+    <message>
+        <source>Looking for files</source>
+        <comment>transfer_data_scanning</comment>
+        <translation>Procurando arquivos</translation>
+    </message>
+    <message>
+        <source>Importing files</source>
+        <comment>transfer_data_importing</comment>
+        <translation>Importando arquivos</translation>
+    </message>
+    <message>
+        <source>Exporting files</source>
+        <comment>transfer_data_exporting</comment>
+        <translation>Exportando arquivos</translation>
+    </message>
+    <message>
+        <source>The file &apos;%1$s&apos; already exists. Do you want to overwrite it? Any existing data will be lost.</source>
+        <comment>transfer_data_conflict_message</comment>
+        <translation>O arquivo &apos;%1$s&apos; já existe. Deseja substituí-lo? Todos os dados existentes serão perdidos.</translation>
+    </message>
+    <message>
+        <source>Apply to the remaining %1$d files</source>
+        <comment>transfer_data_apply_to_remaining</comment>
+        <translation>Aplicar aos %1$d arquivos restantes</translation>
+    </message>
+    <message>
+        <source>Overwrite</source>
+        <comment>transfer_data_overwrite</comment>
+        <translation>Sobrepor</translation>
+    </message>
+    <message>
+        <source>Skip</source>
+        <comment>transfer_data_skip</comment>
+        <translation>Pular</translation>
+    </message>
+    <message>
+        <source>Transfer complete. %1$d files copied, %2$d skipped.</source>
+        <comment>transfer_data_result_complete</comment>
+        <translation>Transferência concluída. %1$d arquivos copiados, %2$d ignorados.</translation>
+    </message>
+    <message>
+        <source>Transfer finished with errors. %1$d files copied, %2$d skipped, %3$d failed.</source>
+        <comment>transfer_data_result_failures</comment>
+        <translation>Transferência concluída com erros. %1$d arquivos copiados, %2$d ignorados, %3$d com falha.</translation>
+    </message>
+    <message>
+        <source>Transfer cancelled. %1$d files copied, %2$d skipped, %3$d failed.</source>
+        <comment>transfer_data_result_cancelled</comment>
+        <translation>Transferência cancelada. %1$d arquivos copiados, %2$d ignorados, %3$d com falha.</translation>
+    </message>
+    <message>
+        <source>The transfer failed.</source>
+        <comment>transfer_data_result_error</comment>
+        <translation>A transferência falhou.</translation>
+    </message>
+    <message>
+        <source>Increase</source>
+        <comment>preference_increase</comment>
+        <translation>Aumentar</translation>
+    </message>
+    <message>
+        <source>Decrease</source>
+        <comment>preference_decrease</comment>
+        <translation>Diminuir</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <comment>preference_enabled</comment>
+        <translation>Ativado</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <comment>preference_disabled</comment>
+        <translation>Desativado</translation>
+    </message>
+    <message>
+        <source>Reset to Default</source>
+        <comment>preference_reset_to_default</comment>
+        <translation>Redefinir para o padrão</translation>
+    </message>
+    <message>
+        <source>Current Value</source>
+        <comment>preference_reset_current_value</comment>
+        <translation>Valor atual</translation>
+    </message>
+    <message>
+        <source>Default Value</source>
+        <comment>preference_reset_default_value</comment>
+        <translation>Valor padrão</translation>
+    </message>
+    <message>
+        <source>Global Setting</source>
+        <comment>preference_reset_global_value</comment>
+        <translation>Configuração global</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <comment>postfx_border_overlay_none</comment>
+        <translation>Nenhum</translation>
+    </message>
+    <message>
+        <source>Red</source>
+        <comment>postfx_component_red</comment>
+        <translation>Vermelho</translation>
+    </message>
+    <message>
+        <source>Green</source>
+        <comment>postfx_component_green</comment>
+        <translation>Verde</translation>
+    </message>
+    <message>
+        <source>Blue</source>
+        <comment>postfx_component_blue</comment>
+        <translation>Azul</translation>
+    </message>
+    <message>
+        <source>Alpha</source>
+        <comment>postfx_component_alpha</comment>
+        <translation>Alfa</translation>
+    </message>
+    <message>
+        <source>%1$s [%2$s]</source>
+        <comment>postfx_option_component</comment>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Unknown (%1$d)</source>
+        <comment>postfx_choice_unknown</comment>
+        <translation>Desconhecido (%1$d)</translation>
+    </message>
+    <message>
+        <source>Selected URI is not a document tree.</source>
+        <comment>game_folders_not_document_tree</comment>
+        <translation>A URI selecionada não é uma árvore de documentos.</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <comment>settings_runahead_disabled</comment>
+        <translation>Desativado</translation>
+    </message>
+    <message numerus="yes">
+        <source>%d seconds</source>
+        <comment>settings_duration_seconds</comment>
+        <extracomment>Android plural quantities: one=&quot;%d second&quot;; other=&quot;%d seconds&quot;</extracomment>
+        <translation>
+            <numerusform>%d segundos</numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%d Frames</source>
+        <comment>settings_runahead_frames</comment>
+        <extracomment>Android plural quantities: one=&quot;%d Frame&quot;; other=&quot;%d Frames&quot;</extracomment>
+        <translation>
+            <numerusform>%d Quadros</numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>CPU Settings</source>
+        <comment>settings_category_cpu</comment>
+        <translation>Configurações de CPU</translation>
+    </message>
+    <message>
+        <source>CD-ROM Settings</source>
+        <comment>settings_category_cdrom</comment>
+        <translation>Configurações de CD-ROM</translation>
+    </message>
+    <message>
+        <source>Region</source>
+        <comment>settings_region</comment>
+        <translation>Região</translation>
+    </message>
+    <message>
+        <source>Determines the emulated hardware type.</source>
+        <comment>settings_summary_region</comment>
+        <translation>Determina o tipo de hardware emulado.</translation>
+    </message>
+    <message>
+        <source>Safe Mode</source>
+        <comment>settings_disable_all_enhancements</comment>
+        <translation>Modo seguro</translation>
+    </message>
+    <message>
+        <source>Temporarily disables all enhancements, useful when testing.</source>
+        <comment>settings_summary_disable_all_enhancements</comment>
+        <translation>Desativa temporariamente todos os aprimoramentos, útil para testes.</translation>
+    </message>
+    <message>
+        <source>Fast Boot</source>
+        <comment>settings_patch_fast_boot</comment>
+        <translation>Início rápido</translation>
+    </message>
+    <message>
+        <source>Patches the BIOS to skip the boot animation. Safe to enable.</source>
+        <comment>settings_summary_patch_fast_boot</comment>
+        <translation>Modifica o BIOS para ignorar a animação de inicialização. É seguro ativar.</translation>
+    </message>
+    <message>
+        <source>Fast Forward Boot</source>
+        <comment>settings_fast_forward_boot</comment>
+        <translation>Inicialização rápida</translation>
+    </message>
+    <message>
+        <source>Fast forwards through the early loading process when fast booting, saving time. Results may vary between games.</source>
+        <comment>settings_summary_fast_forward_boot</comment>
+        <translation>Avança rapidamente durante o processo de carregamento inicial, economizando tempo. Os resultados podem variar entre os jogos.</translation>
+    </message>
+    <message>
+        <source>Fast Forward Memory Card Access</source>
+        <comment>settings_fast_forward_access</comment>
+        <translation>Acesso rápido ao cartão de memória</translation>
+    </message>
+    <message>
+        <source>Fast forwards through memory card access, both loading and saving. Can reduce waiting times in games that frequently access memory cards.</source>
+        <comment>settings_summary_fast_forward_access</comment>
+        <translation>Avança rapidamente no acesso ao cartão de memória, tanto para carregar quanto para salvar. Pode reduzir o tempo de espera em jogos que acessam cartões de memória com frequência.</translation>
+    </message>
+    <message>
+        <source>Overclocking Percentage</source>
+        <comment>settings_overclock</comment>
+        <translation>Porcentagem de sobrecarga do CPU</translation>
+    </message>
+    <message>
+        <source>Selects the percentage of the normal clock speed the emulated hardware will run at.</source>
+        <comment>settings_summary_overclock</comment>
+        <translation>Escolhe a porcentagem de velocidade na qual o console emulado será executado.</translation>
+    </message>
+    <message>
+        <source>From Game List</source>
+        <comment>emulation_menu_change_media_game_list</comment>
+        <translation>Da lista de jogos</translation>
+    </message>
+    <message>
+        <source>No discs were found in your game folders.</source>
+        <comment>emulation_menu_change_media_game_list_empty</comment>
+        <translation>Nenhum disco foi encontrado nas suas pastas de jogos.</translation>
+    </message>
+    <message>
+        <source>From File</source>
+        <comment>emulation_menu_change_media_other_file</comment>
+        <translation>Do arquivo</translation>
+    </message>
+    <message>
+        <source>Remove Disc</source>
+        <comment>emulation_menu_change_media_remove_disc</comment>
+        <translation>Remover disco</translation>
+    </message>
+    <message>
+        <source>Discs</source>
+        <comment>emulation_menu_change_media_discs</comment>
+        <translation>Discos</translation>
+    </message>
+    <message>
+        <source>WARNING: Your game is still saving to a memory card. Continuing now may result in data corruption. We recommend resuming your game and waiting 5 seconds, then trying again.</source>
+        <comment>emulation_menu_safety_check_message</comment>
+        <translation>AVISO: Seu jogo ainda está sendo salvo em um cartão de memória. Continuar agora pode resultar em corrupção de dados. Recomendamos retomar o jogo, aguardar 5 segundos e, então, tentar novamente.</translation>
+    </message>
+    <message>
+        <source>Do you want to close the game anyway?</source>
+        <comment>emulation_menu_safety_check_close_game</comment>
+        <translation>Você quer fechar o jogo mesmo assim?</translation>
+    </message>
+    <message>
+        <source>Do you want to restart the game anyway?</source>
+        <comment>emulation_menu_safety_check_restart_game</comment>
+        <translation>Você quer reiniciar o jogo mesmo assim?</translation>
+    </message>
+    <message>
+        <source>Do you want to load a state anyway?</source>
+        <comment>emulation_menu_safety_check_load_state</comment>
+        <translation>Você quer carregar o jogo mesmo assim?</translation>
+    </message>
+    <message>
+        <source>Do you want to save a state anyway?</source>
+        <comment>emulation_menu_safety_check_save_state</comment>
+        <translation>Você quer salvar o jogo mesmo assim?</translation>
+    </message>
+    <message>
+        <source>Do you want to change the disc anyway?</source>
+        <comment>emulation_menu_safety_check_change_disc</comment>
+        <translation>Você quer trocar o disco mesmo assim?</translation>
+    </message>
+    <message>
+        <source>Track Unpromoted Achievements</source>
+        <comment>settings_track_unpromoted_achievements</comment>
+        <translation>Testar conquistas não populares</translation>
+    </message>
+    <message>
+        <source>When enabled, DuckStation will track unpromoted achievements. Unlocks will be saved locally and not sent to RetroAchievements.</source>
+        <comment>settings_summary_track_unpromoted_achievements</comment>
+        <translation>Quando ativado, o DuckStation rastreará conquistas não promovidas. As conquistas desbloqueadas serão salvas localmente e não enviadas ao RetroAchievements.</translation>
+    </message>
+    <message>
+        <source>Logged in since %s</source>
+        <comment>settings_achievements_logged_in_since</comment>
+        <translation>Conectado desde %s</translation>
+    </message>
+    <message numerus="yes">
+        <source>You have unlocked %1$d of %2$d unpromoted achievements, earning %3$d of %4$d possible points.</source>
+        <comment>achievement_unpromoted_summary_format_string</comment>
+        <extracomment>Android plural quantities: one=&quot;You have unlocked %1$d of %2$d unpromoted achievement, earning %3$d of %4$d possible points.&quot;; other=&quot;You have unlocked %1$d of %2$d unpromoted achievements, earning %3$d of %4$d possible points.&quot;</extracomment>
+        <translation>
+            <numerusform>Você desbloqueou %1$d de %2$d conquistas ainda não conhecidas, obtendo %3$d de %4$d pontos possíveis.</numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Unpromoted</source>
+        <comment>achievement_unpromoted</comment>
+        <translation>Não conhecidas</translation>
+    </message>
+    <message>
+        <source>Reset Unpromoted Achievement</source>
+        <comment>achievement_reset_unpromoted_title</comment>
+        <translation>Testar conquistas não conhecidas</translation>
+    </message>
+    <message>
+        <source>The unlock state for &apos;%1$s&apos; will be removed. This cannot be undone.</source>
+        <comment>achievement_reset_unpromoted_message</comment>
+        <translation>A situação de desbloqueio de ‘%1$s’ será removida. Essa ação não pode ser revertida.</translation>
+    </message>
+    <message>
+        <source>Unpromoted achievement unlock reset.</source>
+        <comment>achievement_unpromoted_unlock_reset</comment>
+        <translation>Redefinição de desbloqueio de conquistas não conhecidas.</translation>
+    </message>
+    <message>
+        <source>Skip</source>
+        <comment>controller_binding_skip</comment>
+        <translation>Pular</translation>
+    </message>
+    <message>
+        <source>Bind All Inputs</source>
+        <comment>controller_settings_bind_all</comment>
+        <translation>Atribuir todos os botões</translation>
+    </message>
+    <message>
+        <source>Asks for each button and axis in turn, so you can bind them by pressing them on your controller.</source>
+        <comment>controller_settings_summary_bind_all</comment>
+        <translation>Solicita cada botão e eixo, um por um, para que você possa atribuí-los pressionando-os no seu controle.</translation>
+    </message>
+    <message>
+        <source>%1$s (%2$d of %3$d)</source>
+        <comment>controller_bind_all_title</comment>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Enable Sensor Mapping</source>
+        <comment>controller_settings_enable_sensor_mapping</comment>
+        <translation>Ativar mapeamento de sensores</translation>
+    </message>
+    <message>
+        <source>Move Left</source>
+        <comment>touchscreen_controller_nudge_left</comment>
+        <translation>Mover para a esquerda</translation>
+    </message>
+    <message>
+        <source>Move Right</source>
+        <comment>touchscreen_controller_nudge_right</comment>
+        <translation>Mover para a direita</translation>
+    </message>
+    <message>
+        <source>Move Up</source>
+        <comment>touchscreen_controller_nudge_up</comment>
+        <translation>Para cima</translation>
+    </message>
+    <message>
+        <source>Move Down</source>
+        <comment>touchscreen_controller_nudge_down</comment>
+        <translation>Para baixo</translation>
+    </message>
+    <message>
+        <source>Change Multitap Mode</source>
+        <comment>settings_change_multitap_mode</comment>
+        <translation>Alterar modo Multitap</translation>
+    </message>
+    <message>
+        <source>Multitap: %1$s</source>
+        <comment>settings_multitap_mode_format</comment>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Show Touchscreen Controller</source>
+        <comment>settings_show_touchscreen_controller</comment>
+        <translation>Mostrar os controles em tela</translation>
+    </message>
+    <message>
+        <source>Chooses when the touchscreen controller is shown.</source>
+        <comment>settings_summary_show_touchscreen_controller</comment>
+        <translation>Define quando o controle de tela sensível ao toque é exibido.</translation>
+    </message>
+    <message>
+        <source>Never</source>
+        <comment>touchscreen_controller_show_never</comment>
+        <translation>Nunca</translation>
+    </message>
+    <message>
+        <source>Without a Controller</source>
+        <comment>touchscreen_controller_show_no_controller</comment>
+        <translation>Sem um controle</translation>
+    </message>
+    <message>
+        <source>Outside Big Picture</source>
+        <comment>touchscreen_controller_show_outside_big_picture</comment>
+        <translation>Fora do big picture</translation>
+    </message>
+    <message>
+        <source>Always</source>
+        <comment>touchscreen_controller_show_always</comment>
+        <translation>Sempre</translation>
+    </message>
+    <message>
+        <source>Rewind Here</source>
+        <comment>emulation_menu_rewind_load</comment>
+        <translation>Retroceder daqui</translation>
+    </message>
+    <message>
+        <source>State %1$d of %2$d</source>
+        <comment>emulation_menu_rewind_position</comment>
+        <translation>Estado %1$d de %2$d</translation>
+    </message>
+    <message>
+        <source>-%1$s</source>
+        <comment>emulation_menu_rewind_seconds_behind</comment>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Latest</source>
+        <comment>emulation_menu_rewind_latest</comment>
+        <translation>Último</translation>
+    </message>
+    <message>
+        <source>Swipe for Right Stick</source>
+        <comment>settings_bind_to_right_stick</comment>
+        <translation>Deslize para o analógico direito</translation>
+    </message>
+    <message>
+        <source>Swiping outside the controls moves the right stick. With Floating Left Stick on, only the right half of the screen does.</source>
+        <comment>settings_summary_bind_to_right_stick</comment>
+        <translation>Deslizar o dedo fora dos controles move o analógico direito. Com o recurso &quot;Analógico Esquerdo Flutuante&quot; ativado, apenas a metade direita da tela realiza essa função.</translation>
+    </message>
+    <message>
+        <source>Floating Left Stick</source>
+        <comment>settings_floating_left_stick</comment>
+        <translation>Alavanca esquerda</translation>
+    </message>
+    <message>
+        <source>Touching the left half of the screen places the left stick under your finger, instead of at a fixed position.</source>
+        <comment>settings_summary_floating_left_stick</comment>
+        <translation>Ao tocar na metade esquerda da tela, o direcional esquerdo é posicionado sob o seu dedo, em vez de ficar em uma posição fixa.</translation>
+    </message>
+    <message>
+        <source>Use GPU-Based Validation</source>
+        <comment>settings_use_gpu_based_validation</comment>
+        <translation>Usar a validação baseada em GPU</translation>
+    </message>
+    <message>
+        <source>Enable GPU-based validation when supported by the host&apos;s renderer API. Only for developer use.</source>
+        <comment>settings_summary_use_gpu_based_validation</comment>
+        <translation>Habilita a validação baseada em GPU quando suportada pela API. &lt;strong&gt;do renderizador. Somente para uso do desenvolvedor.</translation>
+    </message>
+    <message>
+        <source>Display Shaders</source>
+        <comment>postfx_display_chain</comment>
+        <translation>Mostrar sombreadores</translation>
+    </message>
+    <message>
+        <source>Internal Shaders</source>
+        <comment>postfx_internal_chain</comment>
+        <translation>Sombreadores interno</translation>
+    </message>
+    <message>
+        <source>Enable Display Shaders</source>
+        <comment>postfx_setting_enable_display</comment>
+        <translation>Ativar mostrar sombreadores</translation>
+    </message>
+    <message>
+        <source>Applied after scaling to the screen, e.g. CRT filters.</source>
+        <comment>postfx_setting_summary_enable_display</comment>
+        <translation>Aplicado após o redimensionamento para a tela; por exemplo, filtros CRT.</translation>
+    </message>
+    <message>
+        <source>Enable Internal Shaders</source>
+        <comment>postfx_setting_enable_internal</comment>
+        <translation>Ativar mostrar sombreadores internos</translation>
+    </message>
+    <message>
+        <source>Applied at the internal resolution before scaling, e.g. SSAO.</source>
+        <comment>postfx_setting_summary_enable_internal</comment>
+        <translation>Aplicado na resolução interna antes do redimensionamento, por exemplo, SSAO.</translation>
+    </message>
+    <message>
+        <source>Subframes</source>
+        <comment>postfx_setting_subframes</comment>
+        <translation>Subquadros</translation>
+    </message>
+    <message>
+        <source>Presents extra frames for effects such as black frame insertion.</source>
+        <comment>postfx_setting_summary_subframes</comment>
+        <translation>Oferece quadros extras para efeitos como a inserção de quadros pretos.</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <comment>postfx_subframes_automatic</comment>
+        <translation>Automático</translation>
+    </message>
+    <message numerus="yes">
+        <source>%d Frames</source>
+        <comment>postfx_subframes_frames</comment>
+        <extracomment>Android plural quantities: one=&quot;%d Frame&quot;; other=&quot;%d Frames&quot;</extracomment>
+        <translation>
+            <numerusform>%d Quadros</numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Stage actions</source>
+        <comment>postfx_stage_actions</comment>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Tap to change shader options.</source>
+        <comment>postfx_stage_summary</comment>
+        <translation>Toque para alterar as opções de shader.</translation>
+    </message>
+    <message>
+        <source>Preset</source>
+        <comment>postfx_border_overlay_preset_name</comment>
+        <translation>Predefinição</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <comment>postfx_border_overlay_custom</comment>
+        <translation>Personalizado</translation>
+    </message>
+    <message>
+        <source>Image Path</source>
+        <comment>postfx_border_overlay_image_path</comment>
+        <translation>Caminho da imagem</translation>
+    </message>
+    <message>
+        <source>No image selected.</source>
+        <comment>postfx_border_overlay_image_path_unset</comment>
+        <translation>Nenhuma imagem selecionada.</translation>
+    </message>
+    <message>
+        <source>Display Start X</source>
+        <comment>postfx_border_overlay_display_start_x</comment>
+        <translation>Início X da exibição</translation>
+    </message>
+    <message>
+        <source>Display Start Y</source>
+        <comment>postfx_border_overlay_display_start_y</comment>
+        <translation>Início Y da exibição</translation>
+    </message>
+    <message>
+        <source>Display End X</source>
+        <comment>postfx_border_overlay_display_end_x</comment>
+        <translation>Fim X da exibição</translation>
+    </message>
+    <message>
+        <source>Display End Y</source>
+        <comment>postfx_border_overlay_display_end_y</comment>
+        <translation>Fim Y da exibição</translation>
+    </message>
+    <message>
+        <source>Alpha Blending</source>
+        <comment>postfx_border_overlay_alpha_blend</comment>
+        <translation>Combinação de alfa</translation>
+    </message>
+    <message>
+        <source>Applies the transparency of the overlay image.</source>
+        <comment>postfx_border_overlay_summary_alpha_blend</comment>
+        <translation>Aplica a transparência à imagem de sobreposição.</translation>
+    </message>
+    <message>
+        <source>Destination Alpha Blending</source>
+        <comment>postfx_border_overlay_destination_alpha_blend</comment>
+        <translation>Mesclagem de destino alpha</translation>
+    </message>
+    <message>
+        <source>Blends the game with the transparency of the overlay image.</source>
+        <comment>postfx_border_overlay_summary_destination_alpha_blend</comment>
+        <translation>Combina o jogo com a transparência da imagem sobreposta.</translation>
+    </message>
+    <message>
+        <source>Additional GLSL, ReShade, and Slang shaders can be added in %1$s.</source>
+        <comment>postfx_additional_shaders_location</comment>
+        <translation>Shaders adicionais em GLSL, ReShade e Slang podem ser adicionados em %1$s.</translation>
+    </message>
+    <message>
+        <source>Additional border overlays can be added in %1$s.</source>
+        <comment>postfx_additional_overlays_location</comment>
+        <translation>É possível adicionar sobreposições de borda adicionais em %1$s.</translation>
+    </message>
+    <message>
+        <source>Unavailable while RetroAchievements hardcore mode is active.</source>
+        <comment>patch_codes_hardcore_restricted</comment>
+        <translation>Indisponível enquanto o modo hardcore do RetroAchievements estiver ativo.</translation>
+    </message>
+    <message>
+        <source>I</source>
+        <comment>touchscreen_controller_i</comment>
+        <translation>I</translation>
+    </message>
+    <message>
+        <source>II</source>
+        <comment>touchscreen_controller_ii</comment>
+        <translation>II</translation>
+    </message>
+    <message>
+        <source>L</source>
+        <comment>touchscreen_controller_l</comment>
+        <translation>L</translation>
+    </message>
+    <message>
+        <source>R</source>
+        <comment>touchscreen_controller_r</comment>
+        <translation>R</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <comment>touchscreen_controller_mode</comment>
+        <translation>Modo</translation>
+    </message>
+    <message>
+        <source>Steering</source>
+        <comment>touchscreen_controller_steering</comment>
+        <translation>Direção</translation>
+    </message>
+    <message>
+        <source>No matching items.</source>
+        <comment>list_selection_no_matches</comment>
+        <translation>Nenhum item correspondente.</translation>
+    </message>
+    <message>
+        <source>DuckStation can automatically download covers for games which do not currently have a cover set. Depending on your jurisdiction, game covers may be copyrighted. You are only authorized to use this tool with your own servers and images, we do not provide any.</source>
+        <comment>game_list_download_covers_description</comment>
+        <translation>O DuckStation pode baixar automaticamente capas para jogos que ainda não possuem uma capa definida. Dependendo da sua jurisdição, as capas de jogos podem estar protegidas por direitos autorais. Você só tem autorização para utilizar esta ferramenta com seus próprios servidores e imagens; nós não fornecemos nenhum deles.</translation>
+    </message>
+    <message>
+        <source>Cover URLs</source>
+        <comment>game_list_download_covers_urls_category</comment>
+        <translation>URLs de capa</translation>
+    </message>
+    <message>
+        <source>Specify the URLs to download covers from, with one template URL per line. Tap a variable below to insert it at the cursor.</source>
+        <comment>game_list_download_covers_instructions</comment>
+        <translation>Especifique as URLs para baixar capas, com um modelo de URL por linha. Toque em uma variável abaixo para inseri-la na posição do cursor.</translation>
+    </message>
+    <message>
+        <source>Example: https://www.example-not-a-real-domain.com/covers/${serial}.jpg</source>
+        <comment>game_list_download_covers_example</comment>
+        <translation>Exemplo: https://www.exemplo-nao-eh-um-site.com/capas/${serial}.jpg</translation>
+    </message>
+    <message>
+        <source>${title}: Title of the game.
+${savetitle}: Save title for the game, including the region suffix.
+${localizedtitle}: Localized title for the game in its native language.
+${filetitle}: Name component of the game&apos;s filename.
+${serial}: Serial of the game.</source>
+        <comment>game_list_download_covers_variables</comment>
+        <translation>${title}: Título do jogo.
+${savetitle}: Título do arquivo de salvamento do jogo, incluindo o sufixo da região.
+${localizedtitle}: Título do jogo adaptado para o idioma local (idioma nativo).
+${filetitle}: Parte referente ao nome no nome do arquivo do jogo.
+${serial}: Número de série do jogo.</translation>
+    </message>
+    <message>
+        <source>Save covers using the game&apos;s serial instead of its title, which prevents conflicts when multiple regions of the same game are used.</source>
+        <comment>game_list_download_covers_use_serial_description</comment>
+        <translation>Salve as capas usando o número de série do jogo em vez do título; isso evita conflitos quando várias regiões do mesmo jogo são utilizadas.</translation>
+    </message>
+    <message>
+        <source>NeGcon</source>
+        <comment>touchscreen_layout_negcon</comment>
+        <translation>NeGcon</translation>
+    </message>
+    <message>
+        <source>JogCon</source>
+        <comment>touchscreen_layout_jogcon</comment>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Installed RAM</source>
+        <comment>settings_ram_size</comment>
+        <translation>RAM instalada</translation>
+    </message>
+    <message>
+        <source>Changes the amount of RAM installed in the emulated console. Retail games do not use extra RAM.</source>
+        <comment>settings_summary_ram_size</comment>
+        <translation>Altera a quantidade de memória RAM instalada no console emulado. Jogos de varejo não utilizam memória RAM extra.</translation>
+    </message>
+    <message>
+        <source>Installed VRAM</source>
+        <comment>settings_vram_size</comment>
+        <translation>VRAM instalada</translation>
+    </message>
+    <message>
+        <source>Changes the amount of VRAM installed in the emulated console. Retail games do not use extra VRAM.</source>
+        <comment>settings_summary_vram_size</comment>
+        <translation>Altera a quantidade de memória RAM instalada no console emulado. Jogos de varejo não utilizam memória RAM extra.</translation>
+    </message>
+    <message>
+        <source>Fast Forward While Loading</source>
+        <comment>settings_fast_forward_loading</comment>
+        <translation>Avanço rápido durante o carregamento</translation>
+    </message>
+    <message>
+        <source>Fast forwards when the game stops updating the screen while reading from the disc. Does not apply to animated loading screens.</source>
+        <comment>settings_summary_fast_forward_loading</comment>
+        <translation>Avança rapidamente nos momentos em que o jogo para de atualizar a tela durante a leitura do disco. Não se aplica a telas de carregamento animadas.</translation>
+    </message>
+    <message>
+        <source>Scale Idle Timeout</source>
+        <comment>settings_idle_timeout_scale</comment>
+        <translation>Tempo limite de inatividade para redimensionamento</translation>
+    </message>
+    <message>
+        <source>Stops games from timing out while waiting for vertical blank when overclocking.</source>
+        <comment>settings_summary_idle_timeout_scale</comment>
+        <translation>Impede que os jogos sofram timeout enquanto aguardam o intervalo de liberação vertical (v-blank) durante o overclock.</translation>
+    </message>
+    <message>
+        <source>Preload Images to RAM</source>
+        <comment>settings_load_image_to_ram</comment>
+        <translation>Carregar jogo para RAM</translation>
+    </message>
+    <message>
+        <source>Loads the game image into RAM. Useful for network paths that may become unreliable during gameplay.</source>
+        <comment>settings_summary_load_image_to_ram</comment>
+        <translation>Carrega o jogo na memória RAM. Útil para evitar certas instabilidades durante o jogo.</translation>
+    </message>
+    <message>
+        <source>Apply Image Patches</source>
+        <comment>settings_load_image_patches</comment>
+        <translation>Aplicar modificações (PPF)</translation>
+    </message>
+    <message>
+        <source>Automatically applies patches to disc images when they are present, currently only PPF is supported.</source>
+        <comment>settings_summary_load_image_patches</comment>
+        <translation>Aplica automaticamente correções a imagens de disco quando existirem; atualmente, somente arquivos PPF são compatíveis.</translation>
+    </message>
+    <message>
+        <source>Switch to Next Disc on Stop</source>
+        <comment>settings_auto_disc_change</comment>
+        <translation>Alternar para o próximo disco ao parar</translation>
+    </message>
+    <message>
+        <source>Automatically switches to the next disc in the game when the game stops the CD-ROM. Does not work for all games.</source>
+        <comment>settings_summary_auto_disc_change</comment>
+        <translation>Alterna automaticamente para o próximo disco quando o jogo interrompe o motor do CD-ROM. Não funciona em todos os jogos.</translation>
+    </message>
+    <message>
+        <source>Read Speedup</source>
+        <comment>settings_read_speedup</comment>
+        <translation>Velocidade de leitura</translation>
+    </message>
+    <message>
+        <source>Speeds up CD-ROM reads by the specified factor. May improve loading speeds in some games, and break others.</source>
+        <comment>settings_summary_read_speedup</comment>
+        <translation>Acelera a leitura de CD-ROM pelo valor configurado. Pode melhorar a velocidade de carregamento em alguns jogos e prejudicar outros.</translation>
+    </message>
+    <message>
+        <source>Seek Speedup</source>
+        <comment>settings_seek_speedup</comment>
+        <translation>Velocidade de busca</translation>
+    </message>
+    <message>
+        <source>Speeds up CD-ROM seeks by the specified factor. May improve loading speeds in some games, and break others.</source>
+        <comment>settings_summary_seek_speedup</comment>
+        <translation>Acelera a leitura de CD-ROM pelo valor configurado. Pode melhorar a velocidade de carregamento em alguns jogos e prejudicar outros.</translation>
+    </message>
+    <message>
+        <source>Auto-Detect</source>
+        <comment>bios_auto_detect</comment>
+        <translation>Detectar automaticamente</translation>
+    </message>
+    <message>
+        <source>No BIOS images found, you must import one first.</source>
+        <comment>bios_select_no_images</comment>
+        <translation>Nenhuma imagem de BIOS encontrada. Instale uma para continuar.</translation>
+    </message>
+    <message>
+        <source>Are you sure you want to remove the BIOS named &apos;%s&apos;? This action is permanent.</source>
+        <comment>bios_delete_confirm</comment>
+        <translation>Tem certeza de que deseja remover o BIOS &apos;%s&apos;? Esta ação é permanente.</translation>
+    </message>
+    <message>
+        <source>Import BIOS</source>
+        <comment>setup_wizard_bios_title</comment>
+        <translation>Importar BIOS</translation>
+    </message>
+    <message>
+        <source>A PS1 or PS2 BIOS image is required to play games and is not optional.
+        This image should be dumped from your own console, using tools such as Caetla or Unirom. There are plenty of
+        guides available online on how to dump your console&apos;s BIOS.</source>
+        <comment>setup_wizard_bios_message</comment>
+        <translation>É necessária uma imagem do BIOS do PS1 ou PS2 para jogar; ela não é opcional.
+        Essa imagem deve ser extraída do seu próprio console, utilizando ferramentas como Caetla ou Unirom. Existem muitos
+        guias disponíveis online sobre como extrair a BIOS do seu console.</translation>
+    </message>
+    <message>
+        <source>Console</source>
+        <comment>settings_tab_console</comment>
+        <translation>Console</translation>
+    </message>
+    <message>
+        <source>%1$d%% (%2$d MHz)</source>
+        <comment>settings_cpu_overclock_value_format</comment>
+        <translation></translation>
+    </message>
+    <message>
+        <source>BIOS</source>
+        <comment>settings_tab_bios</comment>
+        <translation>BIOS</translation>
+    </message>
+    <message>
+        <source>Folders</source>
+        <comment>settings_tab_folders</comment>
+        <translation>Pastas</translation>
+    </message>
+    <message>
+        <source>Language, theme, game list and behavior</source>
+        <comment>settings_tab_interface_summary</comment>
+        <translation>Idioma, tema, lista de jogos e comportamento</translation>
+    </message>
+    <message>
+        <source>On-Screen Display</source>
+        <comment>settings_tab_osd</comment>
+        <translation>Exibição na tela</translation>
+    </message>
+    <message>
+        <source>Theme, fonts, messages and statistics overlays</source>
+        <comment>settings_tab_osd_summary</comment>
+        <translation>Sobreposições de tema, fontes, mensagens e estatísticas</translation>
+    </message>
+    <message>
+        <source>Region, CPU and CD-ROM</source>
+        <comment>settings_tab_console_summary</comment>
+        <translation>Região, CPU e CD-ROM</translation>
+    </message>
+    <message>
+        <source>Speed, latency, rewind and save states</source>
+        <comment>settings_tab_emulation_summary</comment>
+        <translation>Velocidade, latência, retrocesso e estados de salvamento</translation>
+    </message>
+    <message>
+        <source>Renderer, resolution, display and screenshots</source>
+        <comment>settings_tab_video_summary</comment>
+        <translation>Renderizador, resolução, exibição e capturas de tela</translation>
+    </message>
+    <message>
+        <source>Volume and sound output configuration</source>
+        <comment>settings_tab_audio_summary</comment>
+        <translation>Configuração de volume e saída de som</translation>
+    </message>
+    <message>
+        <source>Shader chains and border overlays</source>
+        <comment>settings_tab_post_processing_summary</comment>
+        <translation>Cadeias de shaders e sobreposições de borda</translation>
+    </message>
+    <message>
+        <source>RetroAchievements account and notifications</source>
+        <comment>settings_tab_achievements_summary</comment>
+        <translation>Conta e notificações do RetroAchievements</translation>
+    </message>
+    <message>
+        <source>Memory card types and locations</source>
+        <comment>settings_tab_memory_cards_summary</comment>
+        <translation>Tipos e locais de cartões de memória</translation>
+    </message>
+    <message>
+        <source>BIOS image selection and installation</source>
+        <comment>settings_tab_bios_summary</comment>
+        <translation>Seleção e instalação de imagem de BIOS</translation>
+    </message>
+    <message>
+        <source>Locations for data storage</source>
+        <comment>settings_tab_folders_summary</comment>
+        <translation>Locais de armazenamento de dados</translation>
+    </message>
+    <message>
+        <source>Logging, debugging and low-level options</source>
+        <comment>settings_tab_advanced_summary</comment>
+        <translation>Opções de registro, depuração e de baixo nível</translation>
+    </message>
+    <message>
+        <source>Game details and verification</source>
+        <comment>settings_tab_information_summary</comment>
+        <translation>Detalhes e verificação do jogo</translation>
+    </message>
+    <message>
+        <source>Fixes and enhancements for this game</source>
+        <comment>settings_tab_patches_summary</comment>
+        <translation>Correções e melhorias para este jogo</translation>
+    </message>
+    <message>
+        <source>Cheat codes for this game</source>
+        <comment>settings_tab_cheats_summary</comment>
+        <translation>Códigos de trapaça para este jogo</translation>
+    </message>
+    <message>
+        <source>On-screen controller layout and appearance</source>
+        <comment>controller_settings_tab_touchscreen_summary</comment>
+        <translation>Disposição e aparência dos controles na tela</translation>
+    </message>
+    <message>
+        <source>Controller type and bindings</source>
+        <comment>controller_settings_tab_port_summary</comment>
+        <translation>Tipo de controle e atribuições</translation>
+    </message>
+    <message>
+        <source>Shortcuts for emulator actions</source>
+        <comment>controller_settings_tab_hotkeys_summary</comment>
+        <translation>Atalhos para ações do emulador</translation>
+    </message>
+    <message>
+        <source>Folders which are scanned for games</source>
+        <comment>game_folders_tab_folders_summary</comment>
+        <translation>Pastas que são verificadas pela busca de jogos</translation>
+    </message>
+    <message>
+        <source>Paths left out of the game list</source>
+        <comment>game_folders_tab_excluded_summary</comment>
+        <translation>Caminhos excluídos da lista de jogos</translation>
+    </message>
+    <message>
+        <source>Games stored in the app&apos;s own storage</source>
+        <comment>game_folders_tab_local_storage_summary</comment>
+        <translation>Jogos armazenados no próprio armazenamento do aplicativo</translation>
+    </message>
+    <message>
+        <source>Install BIOS</source>
+        <comment>bios_install</comment>
+        <translation>Instalar BIOS</translation>
+    </message>
+    <message>
+        <source>Imports a new image to the BIOS directory.</source>
+        <comment>bios_install_summary</comment>
+        <translation>Importa uma nova imagem para o diretório de BIOS.</translation>
+    </message>
+    <message>
+        <source>Delete BIOS</source>
+        <comment>bios_delete</comment>
+        <translation>Apagar BIOS</translation>
+    </message>
+    <message>
+        <source>Selected BIOS Images</source>
+        <comment>bios_selected_images</comment>
+        <translation>Imagens de BIOS selecionadas</translation>
+    </message>
+    <message>
+        <source>Installed BIOS Images</source>
+        <comment>bios_installed_images</comment>
+        <translation>Imagens de BIOS instaladas</translation>
+    </message>
+    <message>
+        <source>Unknown / Any Region</source>
+        <comment>bios_unknown_region</comment>
+        <translation>Desconhecido / Qualquer região</translation>
+    </message>
+    <message>
+        <source>Importing BIOS image…</source>
+        <comment>bios_installing</comment>
+        <translation>Importando imagem de BIOS...</translation>
+    </message>
+    <message>
+        <source>Missing BIOS Image</source>
+        <comment>bios_missing_title</comment>
+        <translation>Nenhum BIOS encontrado</translation>
+    </message>
+    <message>
+        <source>A BIOS image is required to start this game.
+
+%1$s
+
+Would you like to import one now?</source>
+        <comment>bios_missing_message</comment>
+        <translation>É necessária uma imagem de BIOS para iniciar este jogo.
+
+%1$s
+
+Você gostaria de importar uma agora?</translation>
+    </message>
+    <message>
+        <source>BIOS Imported</source>
+        <comment>bios_import_success_title</comment>
+        <translation>BIOS importada</translation>
+    </message>
+    <message>
+        <source>The BIOS image was imported successfully. Would you like to retry starting the game?</source>
+        <comment>bios_import_success_retry</comment>
+        <translation>A imagem do BIOS foi importada com sucesso. Você deseja tentar iniciar o jogo novamente?</translation>
+    </message>
+    <message>
+        <source>Internal Resolution</source>
+        <comment>settings_resolution_scale</comment>
+        <translation>Resolução interna</translation>
+    </message>
+    <message>
+        <source>Upscales the game&apos;s rendering by the specified multiplier.</source>
+        <comment>settings_summary_resolution_scale</comment>
+        <translation>Aumenta a escala da renderização do jogo pelo multiplicador especificado.</translation>
+    </message>
+    <message>
+        <source>Mute CD Audio</source>
+        <comment>settings_mute_cd_audio</comment>
+        <translation>Silenciar áudio CDs</translation>
+    </message>
+    <message>
+        <source>Forcibly mutes both CD-DA and XA audio from the CD-ROM. Can be used to disable background music in some games.</source>
+        <comment>settings_summary_mute_cd_audio</comment>
+        <translation>Opção útil para silenciar tanto CDs de áudio quanto sons de fundo em alguns jogos.</translation>
+    </message>
+    <message>
+        <source>Crop Mode</source>
+        <comment>settings_crop_mode</comment>
+        <translation>Modo de corte</translation>
+    </message>
+    <message>
+        <source>Determines how much of the area typically not visible on a consumer TV set to crop/hide.</source>
+        <comment>settings_summary_crop_mode</comment>
+        <translation>Determina quanto da área normalmente não visível em um aparelho de TV deve ser cortada/oculta.</translation>
+    </message>
+    <message>
+        <source>Deinterlacing Mode</source>
+        <comment>settings_deinterlacing_mode</comment>
+        <translation>Modo de desentrelaçamento</translation>
+    </message>
+    <message>
+        <source>Determines which algorithm is used to convert interlaced frames to progressive for display on your system.</source>
+        <comment>settings_summary_deinterlacing_mode</comment>
+        <translation>Determina qual algoritmo é usado para converter quadros entrelaçados em  progressivos para exibição em seu sistema.</translation>
+    </message>
+    <message>
+        <source>Force Video Timing</source>
+        <comment>settings_force_video_timing</comment>
+        <translation>Forçar temporização de vídeo</translation>
+    </message>
+    <message>
+        <source>Utilizes the chosen frame rate regardless of the game&apos;s setting.</source>
+        <comment>settings_summary_force_video_timing</comment>
+        <translation>Utiliza a taxa de quadros escolhida, independentemente da configuração do jogo.</translation>
+    </message>
+    <message>
+        <source>Show GPU Statistics</source>
+        <comment>settings_show_gpu_statistics</comment>
+        <translation>Mostrar estatísticas da GPU</translation>
+    </message>
+    <message>
+        <source>Shows information about the emulated GPU in the top-right corner of the display.</source>
+        <comment>settings_summary_show_gpu_statistics</comment>
+        <translation>Mostra informações sobre a GPU no canto superior direito da tela.</translation>
+    </message>
+    <message>
+        <source>Show Enhancement Settings</source>
+        <comment>settings_show_enhancements</comment>
+        <translation>Mostrar configurações de aprimoramento</translation>
+    </message>
+    <message>
+        <source>Shows enhancement settings in the bottom-right corner of the screen.</source>
+        <comment>settings_summary_show_enhancements</comment>
+        <translation>Mostra as configurações de aprimoramento no canto inferior direito da tela.</translation>
+    </message>
+    <message>
+        <source>Dithering</source>
+        <comment>settings_dithering_mode</comment>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Controls how dithering is applied in the emulated GPU. True Color disables dithering and produces the nicest looking gradients.</source>
+        <comment>settings_summary_dithering_mode</comment>
+        <translation>Controla como o dithering é aplicado na GPU emulada. A função cores reais desativa o dithering e produz gradientes de melhor aparência.</translation>
+    </message>
+    <message>
+        <source>Texture Filtering</source>
+        <comment>settings_texture_filter</comment>
+        <translation>Filtro de textura</translation>
+    </message>
+    <message>
+        <source>Smooths out the blockiness of magnified textures on 3D objects.</source>
+        <comment>settings_summary_texture_filter</comment>
+        <translation>Suaviza as texturas em objetos 3D.</translation>
+    </message>
+    <message>
+        <source>Sprite Texture Filtering</source>
+        <comment>settings_sprite_texture_filter</comment>
+        <translation>Filtro de textura de sprites</translation>
+    </message>
+    <message>
+        <source>Smooths out the blockiness of magnified textures on 2D objects.</source>
+        <comment>settings_summary_sprite_texture_filter</comment>
+        <translation>Suaviza artefatos de texturas ampliadas em objetos 2D.</translation>
+    </message>
+    <message>
+        <source>Widescreen Rendering</source>
+        <comment>settings_widescreen_hack</comment>
+        <translation>Renderização em tela panorâmica</translation>
+    </message>
+    <message>
+        <source>Increases the field of view from 4:3 to the chosen display aspect ratio in 3D games.</source>
+        <comment>settings_summary_widescreen_hack</comment>
+        <translation>Aumenta o campo de visão de 4:3 para a proporção de tela escolhida em jogos 3D.</translation>
+    </message>
+    <message>
+        <source>Force 4:3 For FMVs</source>
+        <comment>settings_force_4_3_for_24_bit</comment>
+        <translation>Forçar 4:3 para FMVs</translation>
+    </message>
+    <message>
+        <source>Switches back to 4:3 display aspect ratio when displaying 24-bit content, usually FMVs.</source>
+        <comment>settings_summary_force_4_3_for_24_bit</comment>
+        <translation>Retorna à proporção de tela 4:3 ao exibir conteúdo de 24 bits, geralmente sequências de vídeo (FMVs).</translation>
+    </message>
+    <message>
+        <source>FMV Chroma Smoothing</source>
+        <comment>settings_chroma_smoothing_24_bit</comment>
+        <translation>Suavização de croma do FMV</translation>
+    </message>
+    <message>
+        <source>Smooths out blockyness between colour transitions in 24-bit content, usually FMVs.</source>
+        <comment>settings_summary_chroma_smoothing_24_bit</comment>
+        <translation>Suaviza a imagem entre as transições de cores em conteúdo de 24 bits, geralmente FMVs.</translation>
+    </message>
+    <message>
+        <source>PGXP Geometry Correction</source>
+        <comment>settings_pgxp_enable</comment>
+        <translation>PGXP correção geométrica</translation>
+    </message>
+    <message>
+        <source>Reduces &quot;wobbly&quot; polygons and &quot;warping&quot; textures that are common in PS1 games. Only works with the hardware renderers.</source>
+        <comment>settings_summary_pgxp_enable</comment>
+        <translation>Reduz polígonos &quot;instáveis&quot; e texturas &quot;distorcidas&quot;, problemas comuns em jogos de PS1. Funciona apenas com renderizadores de hardware.</translation>
+    </message>
+    <message>
+        <source>PGXP Depth Buffer</source>
+        <comment>settings_pgxp_depth_buffer</comment>
+        <translation>PGXP Buffer de profundidade</translation>
+    </message>
+    <message>
+        <source>Reduces polygon Z-fighting through depth testing. Low compatibility with games.</source>
+        <comment>settings_summary_pgxp_depth_buffer</comment>
+        <translation>Reduz o conflito de polígonos Z por meio de testes de profundidade. Tem baixa compatibilidade com jogos.</translation>
+    </message>
+    <message>
+        <source>Downsampling</source>
+        <comment>settings_downsample_mode</comment>
+        <translation>Suavização</translation>
+    </message>
+    <message>
+        <source>Downsamples the rendered image prior to displaying it. Can improve overall image quality in mixed 2D/3D games.</source>
+        <comment>settings_summary_downsample_mode</comment>
+        <translation>Reduz a amostragem da imagem renderizada antes de exibi-la. Pode melhorar a qualidade geral da imagem em jogos 2D/3D mistos.</translation>
+    </message>
+    <message>
+        <source>Downsampling Display Scale</source>
+        <comment>settings_downsample_scale</comment>
+        <translation>Escala de suavização da imagem</translation>
+    </message>
+    <message>
+        <source>Selects the resolution scale that will be applied to the final image. 1x will downsample to the original console resolution.</source>
+        <comment>settings_summary_downsample_scale</comment>
+        <translation>Escolha a escala de resolução que será aplicada à imagem final. 1x reduzirá a resolução original do console.</translation>
+    </message>
+    <message>
+        <source>Show Resolution</source>
+        <comment>settings_show_resolution</comment>
+        <translation>Mostrar resolução</translation>
+    </message>
+    <message>
+        <source>Shows the current rendering resolution of the system in the top-right corner of the display.</source>
+        <comment>settings_summary_show_resolution</comment>
+        <translation>Mostra a resolução de renderização atual do sistema no canto superior direito da tela.</translation>
+    </message>
+    <message>
+        <source>Use Software Renderer For Readbacks</source>
+        <comment>settings_use_software_renderer_for_readbacks</comment>
+        <translation>Usar modo software para releituras</translation>
+    </message>
+    <message>
+        <source>Runs the software renderer in parallel for VRAM readbacks, which may improve performance with the hardware renderer.</source>
+        <comment>settings_summary_use_software_renderer_for_readbacks</comment>
+        <translation>Executa o renderizador via software em paralelo para leituras da VRAM, o que pode melhorar o desempenho com o renderizador via hardware.</translation>
+    </message>
+    <message>
+        <source>Texture Replacement</source>
+        <comment>settings_category_texture_replacements</comment>
+        <translation>Texturas personalizadas</translation>
+    </message>
+    <message>
+        <source>Enable Texture Cache</source>
+        <comment>settings_enable_texture_cache</comment>
+        <translation>Ativar armazenamento de textura</translation>
+    </message>
+    <message>
+        <source>Enables caching of guest textures, required for texture replacement.</source>
+        <comment>settings_summary_enable_texture_cache</comment>
+        <translation>Permite o armazenamento em lote de texturas, necessário para a substituição de texturas.</translation>
+    </message>
+    <message>
+        <source>Use Old MDEC Routines</source>
+        <comment>settings_use_old_mdec_routines</comment>
+        <translation>Usar rotinas MDEC antigas</translation>
+    </message>
+    <message>
+        <source>Enables the older, less accurate MDEC decoding routines. May be required for old replacement backgrounds to match/load.</source>
+        <comment>settings_summary_use_old_mdec_routines</comment>
+        <translation>Habilita as rotinas de decodificação MDEC mais antigas e menos precisas. Pode ser necessário para que fundos antigos sejam carregados ou exibidos corretamente.</translation>
+    </message>
+    <message>
+        <source>Enable Texture Replacements</source>
+        <comment>settings_enable_texture_replacements</comment>
+        <translation>Ativar substituições de textura</translation>
+    </message>
+    <message>
+        <source>Enables loading of replacement textures. Not compatible with all games.</source>
+        <comment>settings_summary_enable_texture_replacements</comment>
+        <translation>Permite o carregamento de texturas de personalizadas. Não é compatível com todos os jogos.</translation>
+    </message>
+    <message>
+        <source>Enable VRAM Write Replacement</source>
+        <comment>settings_enable_vram_write_replacements</comment>
+        <translation>Ativar a substituição de gravação na VRAM</translation>
+    </message>
+    <message>
+        <source>Enables the replacement of background textures in supported games.</source>
+        <comment>settings_summary_enable_vram_write_replacements</comment>
+        <translation>Permite a substituição de texturas de fundo em jogos compatíveis.</translation>
+    </message>
+    <message>
+        <source>Preload Replacement Textures</source>
+        <comment>settings_preload_textures</comment>
+        <translation>Pré-carregar texturas personalizadas</translation>
+    </message>
+    <message>
+        <source>Loads all replacement texture to RAM, reducing stuttering at runtime.</source>
+        <comment>settings_summary_preload_textures</comment>
+        <translation>Carrega todas as texturas de substituição na RAM, reduzindo engasgos no tempo de execução.</translation>
+    </message>
+    <message>
+        <source>Screenshots</source>
+        <comment>settings_category_screenshots</comment>
+        <translation>Captura de tela</translation>
+    </message>
+    <message>
+        <source>Numerator</source>
+        <comment>preference_ratio_numerator</comment>
+        <translation>Numerador</translation>
+    </message>
+    <message>
+        <source>Denominator</source>
+        <comment>preference_ratio_denominator</comment>
+        <translation>Denominador</translation>
+    </message>
+    <message>
+        <source>Apply Compatibility Settings</source>
+        <comment>settings_apply_compatibility_settings</comment>
+        <translation>Aplicar configurações de compatibilidade</translation>
+    </message>
+    <message>
+        <source>Readahead Sectors</source>
+        <comment>settings_readahead_sectors</comment>
+        <translation>Pré-leitura de setores</translation>
+    </message>
+    <message numerus="yes">
+        <source>%d Sectors</source>
+        <comment>settings_readahead_sectors_value</comment>
+        <extracomment>Android plural quantities: one=&quot;%d Sector&quot;; other=&quot;%d Sectors&quot;</extracomment>
+        <translation>
+            <numerusform>%d Setores</numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Reduces hitches in emulation by reading/decompressing CD data asynchronously on a worker thread.</source>
+        <comment>settings_summary_readahead_sectors</comment>
+        <translation>Reduz engasgos na emulação lendo / descomprimindo os arquivos da mídia de forma assincrona.</translation>
+    </message>
+    <message>
+        <source>Enable Region Check</source>
+        <comment>settings_region_check</comment>
+        <translation>Ativar verificaçao de região</translation>
+    </message>
+    <message>
+        <source>Enable TTY Logging</source>
+        <comment>settings_tty_logging</comment>
+        <translation>Habilitar registro TTY</translation>
+    </message>
+    <message>
+        <source>Enable Recompiler Block Linking</source>
+        <comment>settings_recompiler_block_linking</comment>
+        <translation>Ativar conexão de bloco recompilador</translation>
+    </message>
+    <message>
+        <source>Recompiler Fast Memory Access</source>
+        <comment>settings_fastmem_mode</comment>
+        <translation>Acesso rápido à memória do recompilador</translation>
+    </message>
+    <message>
+        <source>Enable Recompiler Idle Loop Fast Forward</source>
+        <comment>settings_idle_fast_forward</comment>
+        <translation>Ativar avanço rápido do loop de ociosidade no recompilador</translation>
+    </message>
+    <message>
+        <source>Skips over the busy loop that games use to wait for vertical blank.</source>
+        <comment>settings_summary_idle_fast_forward</comment>
+        <translation>Ignora o loop de espera que os jogos utilizam para aguardar o intervalo de renderização do V-blank.</translation>
+    </message>
+    <message>
+        <source>Enable Recompiler ICache</source>
+        <comment>settings_recompiler_icache</comment>
+        <translation>Ativar recompilador ICache</translation>
+    </message>
+    <message>
+        <source>Disable Dual-Source Blending</source>
+        <comment>settings_disable_dual_source_blend</comment>
+        <translation>Desativar mesclagem de fonte dupla</translation>
+    </message>
+    <message>
+        <source>Disable Framebuffer Fetch</source>
+        <comment>settings_disable_framebuffer_fetch</comment>
+        <translation>Desativar a busca de buffer por quadros</translation>
+    </message>
+    <message>
+        <source>Disable Texture Buffers</source>
+        <comment>settings_disable_texture_buffers</comment>
+        <translation>Desativar texturas armazenadas</translation>
+    </message>
+    <message>
+        <source>Disable Texture Copy To Self</source>
+        <comment>settings_disable_texture_copy_to_self</comment>
+        <translation>Desativar cópia de textura</translation>
+    </message>
+    <message>
+        <source>Line Detection</source>
+        <comment>settings_line_detect_mode</comment>
+        <translation>Detecção de linha</translation>
+    </message>
+    <message>
+        <source>Attempts to detect one pixel high/wide lines that rely on non-upscaled rasterization behavior, filling in gaps introduced by upscaling.</source>
+        <comment>settings_summary_line_detect_mode</comment>
+        <translation>Tentativas de detectar linhas com um pixel de altura/largura que se baseiam no comportamento de rasterização sem redimensionamento, preenchendo lacunas introduzidas pelo redimensionamento.</translation>
+    </message>
+    <message>
+        <source>Multisample Antialiasing</source>
+        <comment>settings_multisamples</comment>
+        <translation>Suavização de serrilhado</translation>
+    </message>
+    <message>
+        <source>Smooths polygon edges by rendering multiple samples per pixel. Increases GPU load.</source>
+        <comment>settings_summary_multisamples</comment>
+        <translation>Suaviza as bordas de polígonos ao renderizar múltiplas amostras por pixel. Aumenta a carga sobre a GPU.</translation>
+    </message>
+    <message>
+        <source>Perspective Correct Colors</source>
+        <comment>settings_pgxp_color_correction</comment>
+        <translation>Perspectiva de correção de cores</translation>
+    </message>
+    <message>
+        <source>CPU Mode</source>
+        <comment>settings_pgxp_cpu</comment>
+        <translation>Modo CPU</translation>
+    </message>
+    <message>
+        <source>Culling Correction</source>
+        <comment>settings_pgxp_culling</comment>
+        <translation>Correção de curvas</translation>
+    </message>
+    <message>
+        <source>Disable on 2D Polygons</source>
+        <comment>settings_pgxp_disable_on_2d_polygons</comment>
+        <translation>Desativa PGXP em jogos com polígonos 2D</translation>
+    </message>
+    <message>
+        <source>Preserve Projection Precision</source>
+        <comment>settings_pgxp_preserve_proj_fp</comment>
+        <translation>Preservar precisão e projeção</translation>
+    </message>
+    <message>
+        <source>Perspective Correct Textures</source>
+        <comment>settings_pgxp_texture_correction</comment>
+        <translation>Perspectiva de correção de texturas</translation>
+    </message>
+    <message>
+        <source>Vertex Cache</source>
+        <comment>settings_pgxp_vertex_cache</comment>
+        <translation>Cache de vértices</translation>
+    </message>
+    <message>
+        <source>Round Upscaled Texture Coordinates</source>
+        <comment>settings_force_round_texture_coordinates</comment>
+        <translation>Coordenadas de textura ampliada</translation>
+    </message>
+    <message>
+        <source>Scaled Interlacing</source>
+        <comment>settings_scaled_interlacing</comment>
+        <translation>Entrelaçamento dimensionado</translation>
+    </message>
+    <message>
+        <source>Show VRAM</source>
+        <comment>settings_show_vram</comment>
+        <translation>Mostrar VRAM</translation>
+    </message>
+    <message>
+        <source>Automatically disable enhancements when they are not supported by games.</source>
+        <comment>settings_summary_apply_compatibility_settings</comment>
+        <translation>Desativa automaticamente os aprimoramentos quando eles não são suportados pelos jogos.</translation>
+    </message>
+    <message>
+        <source>Sets the minimum delay for the &apos;Maximum&apos; read speedup level.</source>
+        <comment>settings_summary_max_read_speedup_cycles</comment>
+        <translation>Define o atraso mínimo para o nível de aceleração de busca “Máxima”.</translation>
+    </message>
+    <message>
+        <source>Simulates the region check present in original, unmodified consoles.</source>
+        <comment>settings_summary_region_check</comment>
+        <translation>Simula a verificação de região conforme no console sem nenhum tipo de modificação.</translation>
+    </message>
+    <message>
+        <source>Logs BIOS calls to printf(). Not all games contain debugging messages.</source>
+        <comment>settings_summary_tty_logging</comment>
+        <translation>Registra chamadas do BIOS no console. Nem todos os jogos contêm mensagens de depuração.</translation>
+    </message>
+    <message>
+        <source>Reset SPU On Game Start</source>
+        <comment>settings_reset_spu_on_game_start</comment>
+        <translation>Reiniciar SPU ao iniciar o jogo</translation>
+    </message>
+    <message>
+        <source>Resets the SPU when the game starts, removing leftover BIOS reverb echoes in games that do not initialize it. Has no effect when fast booting.</source>
+        <comment>settings_summary_reset_spu_on_game_start</comment>
+        <translation>Reinicia a SPU ao iniciar o jogo, removendo sobras de reverbe do BIOS que permanecem em jogos que não a inicializam. Não tem efeito ao utilizar a inicialização rápida.</translation>
+    </message>
+    <message>
+        <source>Performance enhancement - jumps directly between blocks instead of returning to the dispatcher.</source>
+        <comment>settings_summary_recompiler_block_linking</comment>
+        <translation>Aprimoramento do desempenho - salta diretamente entre blocos antes de renderiza-los na tela.</translation>
+    </message>
+    <message>
+        <source>Avoids calls to C++ code, significantly speeding up the recompiler.</source>
+        <comment>settings_summary_fastmem_mode</comment>
+        <translation>Evita invocações de código C++, acelerando significativamente o recompilador.</translation>
+    </message>
+    <message>
+        <source>Determines whether the CPU&apos;s instruction cache is simulated in the recompiler. Improves accuracy at a small cost to performance. If games are running too fast, try enabling this option.</source>
+        <comment>settings_summary_recompiler_icache</comment>
+        <translation>Determina se o cache de instruções do CPU é simulado no recompilador. Melhora a precisão, com um pequeno impacto no desempenho. Se os jogos estiverem rodando rápido demais, tente ativar esta opção.</translation>
+    </message>
+    <message>
+        <source>Prevents the use of the dual-source blending extensions.</source>
+        <comment>settings_summary_disable_dual_source_blend</comment>
+        <translation>Impede o uso das extensões de mesclagem de fonte duplicada.</translation>
+    </message>
+    <message>
+        <source>Prevents the use of the framebuffer fetch extensions.</source>
+        <comment>settings_summary_disable_framebuffer_fetch</comment>
+        <translation>Impede o uso das extensões de busca por texturas armazenadas.</translation>
+    </message>
+    <message>
+        <source>Prevents the use of the texture/shader storage buffers. Will reduce performance.</source>
+        <comment>settings_summary_disable_texture_buffers</comment>
+        <translation>Impede o uso do armazenamento de texturas/shaders. Isso reduzirá o desempenho.</translation>
+    </message>
+    <message>
+        <source>Always copies through the shadow texture. Will reduce performance.</source>
+        <comment>settings_summary_disable_texture_copy_to_self</comment>
+        <translation>Sempre realiza cópias por meio da textura de sombra. Isso reduzirá o desempenho.</translation>
+    </message>
+    <message>
+        <source>Uses perspective-correct interpolation for colors, which can improve visuals in some games.</source>
+        <comment>settings_summary_pgxp_color_correction</comment>
+        <translation>Usa interpolação com correção de perspectiva para cores, o que pode melhorar o visual em alguns jogos.</translation>
+    </message>
+    <message>
+        <source>Uses PGXP for all instructions, not just memory operations. Automatic uses the game database setting.</source>
+        <comment>settings_summary_pgxp_cpu</comment>
+        <translation>Utiliza o PGXP para todas as instruções, não apenas para operações de memória. A opção &quot;Automático&quot; utiliza a configuração do banco de dados de jogos.</translation>
+    </message>
+    <message>
+        <source>Increases the precision of polygon culling, reducing the number of holes in geometry.</source>
+        <comment>settings_summary_pgxp_culling</comment>
+        <translation>Aumenta a precisão das curvas nos polígonos, reduzindo o número de buracos na geometria do mesmo. Requer a Correção geometrica ativada.</translation>
+    </message>
+    <message>
+        <source>Uses native resolution coordinates for 2D polygons, instead of precise coordinates. Can fix misaligned UI in some games, but otherwise should be left disabled.</source>
+        <comment>settings_summary_pgxp_disable_on_2d_polygons</comment>
+        <translation>Usa coordenadas de resolução nativa para jogos com polígonos 2D, em vez de coordenadas precisas. Pode corrigir interfaces de usuário desalinhadas em alguns jogos, caso contrário, deve ser desativada.</translation>
+    </message>
+    <message>
+        <source>Depth Clear Threshold</source>
+        <comment>settings_pgxp_depth_clear_threshold</comment>
+        <translation>Limite de compensação de profundidade</translation>
+    </message>
+    <message>
+        <source>Determines the increase in depth that will result in the depth buffer being cleared. Can help with depth issues in some games, but is still a hack/workaround.</source>
+        <comment>settings_summary_pgxp_depth_clear_threshold</comment>
+        <translation>Determina o aumento de profundidade que fará com que o buffer de profundidade seja limpo. Pode ajudar com problemas de profundidade em alguns jogos, mas ainda é um hack/contorno.</translation>
+    </message>
+    <message>
+        <source>Depth Bias</source>
+        <comment>settings_pgxp_depth_bias</comment>
+        <translation>Desvio de profundidade</translation>
+    </message>
+    <message>
+        <source>Offsets each polygon towards the camera to reduce flickering decals and shadows. Too high can show hidden surfaces.</source>
+        <comment>settings_summary_pgxp_depth_bias</comment>
+        <translation>Desloca cada polígono em direção à câmera para reduzir a cintilação de decalques e sombras. Valores muito altos podem tornar visíveis superfícies que deveriam estar ocultas.</translation>
+    </message>
+    <message>
+        <source>Normalize Depth Scale</source>
+        <comment>settings_pgxp_normalize_depth</comment>
+        <translation>Normalizar escala de profundidade</translation>
+    </message>
+    <message>
+        <source>Fixes missing geometry with the depth buffer in some games, but breaks others.</source>
+        <comment>settings_summary_pgxp_normalize_depth</comment>
+        <translation>Corrige a ausência de geometria no armazenamento de profundidade em alguns jogos, mas causa problemas em outros.</translation>
+    </message>
+    <message>
+        <source>Adds additional precision to PGXP data post-projection. May improve visuals in some games.</source>
+        <comment>settings_summary_pgxp_preserve_proj_fp</comment>
+        <translation>Precisão adicional ao PGXP dados pós-projeção. Pode melhorar visualmente alguns jogos.</translation>
+    </message>
+    <message>
+        <source>Uses perspective-correct interpolation for texture coordinates, straightening out warped textures.</source>
+        <comment>settings_summary_pgxp_texture_correction</comment>
+        <translation>Usa interpolação com correção de perspectiva para coordenadas de textura, endireitando texturas distorcidas.</translation>
+    </message>
+    <message>
+        <source>Uses screen positions to resolve PGXP data. May improve visuals in some games. Automatic uses the game database setting.</source>
+        <comment>settings_summary_pgxp_vertex_cache</comment>
+        <translation>Utiliza posições na tela para processar os dados do PGXP. Pode melhorar o visual em alguns jogos. A opção &quot;Automático&quot; utiliza a configuração presente no banco de dados de jogos.</translation>
+    </message>
+    <message>
+        <source>Rounds texture coordinates instead of flooring when upscaling. Can fix misaligned textures in some games, but break others.</source>
+        <comment>settings_summary_force_round_texture_coordinates</comment>
+        <translation>Arredonda as coordenadas de textura em vez de usar o arredondamento inferior ao realizar o aumento de escala. Pode corrigir texturas desalinhadas em alguns jogos, mas causar problemas em outros.</translation>
+    </message>
+    <message>
+        <source>Scales line skipping in interlaced rendering to the internal resolution, making it less noticeable. Usually safe to enable.</source>
+        <comment>settings_summary_scaled_interlacing</comment>
+        <translation>Dimensiona o salto na renderização entrelaçada para a resolução interna, tornando-o menos perceptível. Normalmente, é seguro ativá-lo.</translation>
+    </message>
+    <message>
+        <source>Texture Modulation Cropping (&quot;Old/v0&quot; GPU)</source>
+        <comment>settings_enable_modulation_crop</comment>
+        <translation>Recorte da modulação de textura (GPU &quot;Antigo/v0&quot;)</translation>
+    </message>
+    <message>
+        <source>Crops vertex colours to 5:5:5 before modulating with the texture colour, which typically results in more visible banding.</source>
+        <comment>settings_summary_enable_modulation_crop</comment>
+        <translation>Corta as cores dos vértices para 5:5:5 antes de modular com a cor da textura, o que normalmente resulta em faixas mais visíveis.</translation>
+    </message>
+    <message>
+        <source>Disable Upscaled Direct Textures</source>
+        <comment>settings_disable_upscaled_direct_textures</comment>
+        <translation>Desativar texturas ampliadas</translation>
+    </message>
+    <message>
+        <source>Samples 16-bit direct-color textures at native resolution when upscaling. Can fix filtering of FMVs/backgrounds in some games.</source>
+        <comment>settings_summary_disable_upscaled_direct_textures</comment>
+        <translation>Amostra texturas em cores de 16 bits na resolução nativa durante o redimensionamento. Pode corrigir a filtragem em vídeo (FMVs) ou planos de fundo em alguns jogos.</translation>
+    </message>
+    <message>
+        <source>Filter Framebuffer Uploads</source>
+        <comment>settings_filter_framebuffer_uploads</comment>
+        <translation>Filtro de transferência</translation>
+    </message>
+    <message>
+        <source>Applies the selected sprite texture filter to framebuffer uploads, smoothing backgrounds in some games while preserving 24-bit video.</source>
+        <comment>settings_summary_filter_framebuffer_uploads</comment>
+        <translation>Aplica o filtro de textura de sprite selecionado, suavizando fundos em alguns jogos e, ao mesmo tempo, preservando o vídeo de 24 bits.</translation>
+    </message>
+    <message>
+        <source>Minimum Framebuffer Upload Width</source>
+        <comment>settings_filter_framebuffer_uploads_minimum_width</comment>
+        <translation>Largura mínima da transferência do framebuffer</translation>
+    </message>
+    <message>
+        <source>Only filters framebuffer uploads at least this wide. Increase this value to avoid filtering texture data.</source>
+        <comment>settings_summary_filter_framebuffer_uploads_minimum_width</comment>
+        <translation>Filtra apenas transferências do framebuffer com pelo menos esta largura. Aumente este valor para evitar filtrar dados de textura.</translation>
+    </message>
+    <message>
+        <source>Minimum Framebuffer Upload Height</source>
+        <comment>settings_filter_framebuffer_uploads_minimum_height</comment>
+        <translation>Altura mínima da transferência do framebuffer</translation>
+    </message>
+    <message>
+        <source>Only filters framebuffer uploads at least this tall. Increase this value to avoid filtering texture data.</source>
+        <comment>settings_summary_filter_framebuffer_uploads_minimum_height</comment>
+        <translation>Filtra apenas transferências do framebuffer com pelo menos esta altura. Aumente este valor para evitar filtrar dados de textura.</translation>
+    </message>
+    <message>
+        <source>Shows the entirety of the console&apos;s VRAM instead of the display area (debugging feature).</source>
+        <comment>settings_summary_show_vram</comment>
+        <translation>Exibe a totalidade da VRAM do console, em vez da área de exibição (recurso de depuração).</translation>
+    </message>
+    <message>
+        <source>Global settings copied.</source>
+        <comment>game_properties_settings_copied</comment>
+        <translation>Configurações globais copiadas.</translation>
+    </message>
+    <message>
+        <source>Compatibility</source>
+        <comment>game_properties_compatibility_rating</comment>
+        <translation>Compatibilidade</translation>
+    </message>
+    <message>
+        <source>Database Title</source>
+        <comment>game_properties_database_title</comment>
+        <translation>Título do banco de dados</translation>
+    </message>
+    <message>
+        <source>Disc Set</source>
+        <comment>game_properties_disc_set_title</comment>
+        <translation>Conjunto de discos</translation>
+    </message>
+    <message>
+        <source>Developer</source>
+        <comment>game_properties_developer</comment>
+        <translation>Desenvolvedor</translation>
+    </message>
+    <message>
+        <source>Publisher</source>
+        <comment>game_properties_publisher</comment>
+        <translation>Publicado por</translation>
+    </message>
+    <message>
+        <source>Genre</source>
+        <comment>game_properties_genre</comment>
+        <translation>Genêro</translation>
+    </message>
+    <message>
+        <source>Released</source>
+        <comment>game_properties_release_date</comment>
+        <translation>Lançamento</translation>
+    </message>
+    <message>
+        <source>Players</source>
+        <comment>game_properties_players</comment>
+        <translation>Jogadores</translation>
+    </message>
+    <message>
+        <source>Save Blocks</source>
+        <comment>game_properties_memory_card_blocks</comment>
+        <translation>Salvar blocos</translation>
+    </message>
+    <message>
+        <source>Use Separate Disc Settings</source>
+        <comment>game_settings_use_separate_disc_settings</comment>
+        <translation>Usar configurações de disco separadas</translation>
+    </message>
+    <message>
+        <source>Uses separate game settings for each disc in a set. Can only be changed on the first disc.</source>
+        <comment>game_settings_use_separate_disc_settings_summary</comment>
+        <translation>Utiliza configurações de jogo separadas para cada disco de um conjunto. Só podem ser alteradas no primeiro disco.</translation>
+    </message>
+    <message>
+        <source>Select Disc</source>
+        <comment>game_select_disc</comment>
+        <translation>Escolher disco</translation>
+    </message>
+    <message>
+        <source>Maximum Read Speedup Cycles</source>
+        <comment>settings_max_read_speedup_cycles</comment>
+        <translation>Ciclos de velocidade máxima de leitura de CD-ROM</translation>
+    </message>
+    <message>
+        <source>Maximum Seek Speedup Cycles</source>
+        <comment>settings_max_seek_speedup_cycles</comment>
+        <translation>Ciclos de aceleração máxima de busca de CD-ROM</translation>
+    </message>
+    <message>
+        <source>Sets the minimum delay for the &apos;Maximum&apos; seek speedup level.</source>
+        <comment>settings_summary_max_seek_speedup_cycles</comment>
+        <translation>Define o atraso mínimo para o nível de aceleração de busca “Máxima”.</translation>
+    </message>
+    <message>
+        <source>Skip Duplicate Frames</source>
+        <comment>settings_skip_duplicate_frames</comment>
+        <translation>Ignorar quadros duplicados</translation>
+    </message>
+    <message>
+        <source>Skip presenting frames when the image has not changed. Can help performance on very slow devices.</source>
+        <comment>settings_summary_skip_duplicate_frames</comment>
+        <translation>Evite exibir quadros quando a imagem não tiver sofrido alterações. Isso pode ajudar no desempenho em dispositivos muito lentos.</translation>
+    </message>
+    <message>
+        <source>Enable Overclocking</source>
+        <comment>settings_overclock_enable</comment>
+        <translation>Ativar overclocking</translation>
+    </message>
+    <message>
+        <source>When enabled, the clock speed set below will be used. Overclocking may break games.</source>
+        <comment>settings_summary_overclock_enable</comment>
+        <translation>Quando ativado, a velocidade de clock definida abaixo será utilizada. O overclock pode causar problemas em jogos.</translation>
+    </message>
+    <message>
+        <source>Auto (Game Native)</source>
+        <comment>settings_video_aspect_ratio_entries[0]</comment>
+        <translation>Auto (resolução nativa)</translation>
+    </message>
+    <message>
+        <source>Stretch To Fill</source>
+        <comment>settings_video_aspect_ratio_entries[1]</comment>
+        <translation>Esticar para preencher</translation>
+    </message>
+    <message>
+        <source>4:3</source>
+        <comment>settings_video_aspect_ratio_entries[2]</comment>
+        <translation></translation>
+    </message>
+    <message>
+        <source>16:9</source>
+        <comment>settings_video_aspect_ratio_entries[3]</comment>
+        <translation></translation>
+    </message>
+    <message>
+        <source>19:9</source>
+        <comment>settings_video_aspect_ratio_entries[4]</comment>
+        <translation></translation>
+    </message>
+    <message>
+        <source>20:9</source>
+        <comment>settings_video_aspect_ratio_entries[5]</comment>
+        <translation></translation>
+    </message>
+    <message>
+        <source>21:9</source>
+        <comment>settings_video_aspect_ratio_entries[6]</comment>
+        <translation></translation>
+    </message>
+    <message>
+        <source>16:10</source>
+        <comment>settings_video_aspect_ratio_entries[7]</comment>
+        <translation></translation>
+    </message>
+    <message>
+        <source>PAR 1:1</source>
+        <comment>settings_video_aspect_ratio_entries[8]</comment>
+        <translation>PAR 1:1</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <comment>settings_video_aspect_ratio_entries[9]</comment>
+        <translation>Personalizado</translation>
+    </message>
+    <message>
+        <source>Use Device Setting</source>
+        <comment>settings_emulation_screen_orientation_entries[0]</comment>
+        <translation>Usa configurações do dispositivo</translation>
+    </message>
+    <message>
+        <source>Portrait</source>
+        <comment>settings_emulation_screen_orientation_entries[1]</comment>
+        <translation>Retrato</translation>
+    </message>
+    <message>
+        <source>Landscape</source>
+        <comment>settings_emulation_screen_orientation_entries[2]</comment>
+        <translation>Paisagem</translation>
+    </message>
+    <message>
+        <source>Sensor Based</source>
+        <comment>settings_emulation_screen_orientation_entries[3]</comment>
+        <translation>Baseado no sensor</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <comment>settings_achievement_scale_entries[0]</comment>
+        <translation>Automático</translation>
+    </message>
+    <message>
+        <source>Use OSD Scale</source>
+        <comment>settings_achievement_scale_entries[1]</comment>
+        <translation>Usar escalonamento do OSD</translation>
+    </message>
+    <message>
+        <source>Custom</source>
+        <comment>settings_achievement_scale_entries[2]</comment>
+        <translation>Personalizado</translation>
+    </message>
+    <message>
+        <source>Follow System</source>
+        <comment>settings_theme_entries[0]</comment>
+        <translation>Seguir o sistema</translation>
+    </message>
+    <message>
+        <source>Light</source>
+        <comment>settings_theme_entries[1]</comment>
+        <translation>Claro</translation>
+    </message>
+    <message>
+        <source>Dark</source>
+        <comment>settings_theme_entries[2]</comment>
+        <translation>Escuro</translation>
+    </message>
+    <message>
+        <source>Dark Ocean</source>
+        <comment>settings_theme_entries[3]</comment>
+        <translation></translation>
+    </message>
+    <message>
+        <source>AMOLED</source>
+        <comment>settings_theme_entries[4]</comment>
+        <translation>Amoled</translation>
+    </message>
+    <message>
+        <source>Cobalt Sky</source>
+        <comment>settings_theme_entries[5]</comment>
+        <translation>Cobalto (azul)</translation>
+    </message>
+    <message>
+        <source>Dark Ruby</source>
+        <comment>settings_theme_entries[6]</comment>
+        <translation>Rubi escuro</translation>
+    </message>
+    <message>
+        <source>Grey Matter</source>
+        <comment>settings_theme_entries[7]</comment>
+        <translation>Matéria cinza</translation>
+    </message>
+    <message>
+        <source>Purple Rain</source>
+        <comment>settings_theme_entries[8]</comment>
+        <translation>Purple Rain (roxo)</translation>
+    </message>
+    <message>
+        <source>Green Giant</source>
+        <comment>settings_theme_entries[9]</comment>
+        <translation>Gigante verde</translation>
+    </message>
+    <message>
+        <source>Pinky Pals</source>
+        <comment>settings_theme_entries[10]</comment>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Midnight Amber</source>
+        <comment>settings_theme_entries[11]</comment>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Touchscreen Press</source>
+        <comment>controller_other_binding_entries[0]</comment>
+        <translation>Pressionar a tela sensível ao toque</translation>
+    </message>
+    <message>
+        <source>Touchscreen Swipe Left</source>
+        <comment>controller_other_binding_entries[1]</comment>
+        <translation>Tela sensível ao toque: deslize para a esquerda</translation>
+    </message>
+    <message>
+        <source>Touchscreen Swipe Right</source>
+        <comment>controller_other_binding_entries[2]</comment>
+        <translation>Tela sensível ao toque: deslize para a direita</translation>
+    </message>
+    <message>
+        <source>Touchscreen Swipe Up</source>
+        <comment>controller_other_binding_entries[3]</comment>
+        <translation>Deslizar para cima na tela sensível ao toque</translation>
+    </message>
+    <message>
+        <source>Touchscreen Swipe Down</source>
+        <comment>controller_other_binding_entries[4]</comment>
+        <translation>Deslizar para baixo na tela sensível ao toque</translation>
+    </message>
+    <message>
+        <source>Accelerometer Turn Left (X)</source>
+        <comment>controller_other_binding_entries[5]</comment>
+        <translation>Acelerômetro: Virar à esquerda (X)</translation>
+    </message>
+    <message>
+        <source>Accelerometer Turn Right (X)</source>
+        <comment>controller_other_binding_entries[6]</comment>
+        <translation>Acelerômetro: Virar à direita (X)</translation>
+    </message>
+    <message>
+        <source>Accelerometer Tilt Backwards (Y)</source>
+        <comment>controller_other_binding_entries[7]</comment>
+        <translation>Inclinação para trás (eixo Y) – acelerômetro</translation>
+    </message>
+    <message>
+        <source>Accelerometer Tilt Forwards (Y)</source>
+        <comment>controller_other_binding_entries[8]</comment>
+        <translation>Acelerômetro: Inclinação para frente (Y)</translation>
+    </message>
+    <message>
+        <source>Accelerometer Rotate Left (Z)</source>
+        <comment>controller_other_binding_entries[9]</comment>
+        <translation>Acelerômetro: Rotação para a esquerda (Z)</translation>
+    </message>
+    <message>
+        <source>Accelerometer Rotate Right (Z)</source>
+        <comment>controller_other_binding_entries[10]</comment>
+        <translation>Acelerômetro: Rotação para a direita (Z)</translation>
+    </message>
+    <message>
+        <source>None (Double Speed)</source>
+        <comment>settings_cdrom_read_speedup_entries[0]</comment>
+        <translation>Nenhuma</translation>
+    </message>
+    <message>
+        <source>2x (Quad Speed)</source>
+        <comment>settings_cdrom_read_speedup_entries[1]</comment>
+        <translation>2x (4x velocidade)</translation>
+    </message>
+    <message>
+        <source>3x (6x Speed)</source>
+        <comment>settings_cdrom_read_speedup_entries[2]</comment>
+        <translation>3x (6X velocidade)</translation>
+    </message>
+    <message>
+        <source>4x (8x Speed)</source>
+        <comment>settings_cdrom_read_speedup_entries[3]</comment>
+        <translation>4x (8X velocidade)</translation>
+    </message>
+    <message>
+        <source>5x (10x Speed)</source>
+        <comment>settings_cdrom_read_speedup_entries[4]</comment>
+        <translation>5x (10X velocidade)</translation>
+    </message>
+    <message>
+        <source>6x (12x Speed)</source>
+        <comment>settings_cdrom_read_speedup_entries[5]</comment>
+        <translation>6x (12X velocidade)</translation>
+    </message>
+    <message>
+        <source>Maximum (Safer)</source>
+        <comment>settings_cdrom_read_speedup_entries[6]</comment>
+        <translation>Máximo (mais seguro)</translation>
+    </message>
+    <message>
+        <source>None (Normal Speed)</source>
+        <comment>settings_cdrom_seek_speedup_entries[0]</comment>
+        <translation>Nenhuma (velocidade normal)</translation>
+    </message>
+    <message>
+        <source>2x</source>
+        <comment>settings_cdrom_seek_speedup_entries[1]</comment>
+        <translation></translation>
+    </message>
+    <message>
+        <source>3x</source>
+        <comment>settings_cdrom_seek_speedup_entries[2]</comment>
+        <translation></translation>
+    </message>
+    <message>
+        <source>4x</source>
+        <comment>settings_cdrom_seek_speedup_entries[3]</comment>
+        <translation></translation>
+    </message>
+    <message>
+        <source>5x</source>
+        <comment>settings_cdrom_seek_speedup_entries[4]</comment>
+        <translation></translation>
+    </message>
+    <message>
+        <source>6x</source>
+        <comment>settings_cdrom_seek_speedup_entries[5]</comment>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Maximum (Safer)</source>
+        <comment>settings_cdrom_seek_speedup_entries[6]</comment>
+        <translation>Máximo (mais seguro)</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <comment>settings_gpu_resolution_scale_entries[0]</comment>
+        <translation>Automático</translation>
+    </message>
+    <message>
+        <source>1x</source>
+        <comment>settings_gpu_resolution_scale_entries[1]</comment>
+        <translation>1x</translation>
+    </message>
+    <message>
+        <source>2x</source>
+        <comment>settings_gpu_resolution_scale_entries[2]</comment>
+        <translation></translation>
+    </message>
+    <message>
+        <source>3x (for 720p)</source>
+        <comment>settings_gpu_resolution_scale_entries[3]</comment>
+        <translation>3x (720p)</translation>
+    </message>
+    <message>
+        <source>4x</source>
+        <comment>settings_gpu_resolution_scale_entries[4]</comment>
+        <translation></translation>
+    </message>
+    <message>
+        <source>5x (for 1080p)</source>
+        <comment>settings_gpu_resolution_scale_entries[5]</comment>
+        <translation>5x (1080p)</translation>
+    </message>
+    <message>
+        <source>6x (for 1440p)</source>
+        <comment>settings_gpu_resolution_scale_entries[6]</comment>
+        <translation>6x (1440p)</translation>
+    </message>
+    <message>
+        <source>7x</source>
+        <comment>settings_gpu_resolution_scale_entries[7]</comment>
+        <translation>7x</translation>
+    </message>
+    <message>
+        <source>8x</source>
+        <comment>settings_gpu_resolution_scale_entries[8]</comment>
+        <translation>8x</translation>
+    </message>
+    <message>
+        <source>9x (for 4K)</source>
+        <comment>settings_gpu_resolution_scale_entries[9]</comment>
+        <translation>9x (4K)</translation>
+    </message>
+    <message>
+        <source>10x</source>
+        <comment>settings_gpu_resolution_scale_entries[10]</comment>
+        <translation>10x</translation>
+    </message>
+    <message>
+        <source>11x</source>
+        <comment>settings_gpu_resolution_scale_entries[11]</comment>
+        <translation>11x</translation>
+    </message>
+    <message>
+        <source>12x</source>
+        <comment>settings_gpu_resolution_scale_entries[12]</comment>
+        <translation>12x</translation>
+    </message>
+    <message>
+        <source>13x</source>
+        <comment>settings_gpu_resolution_scale_entries[13]</comment>
+        <translation>13x</translation>
+    </message>
+    <message>
+        <source>14x</source>
+        <comment>settings_gpu_resolution_scale_entries[14]</comment>
+        <translation>14x</translation>
+    </message>
+    <message>
+        <source>15x</source>
+        <comment>settings_gpu_resolution_scale_entries[15]</comment>
+        <translation>15x</translation>
+    </message>
+    <message>
+        <source>16x</source>
+        <comment>settings_gpu_resolution_scale_entries[16]</comment>
+        <translation>16x</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <comment>settings_gpu_msaa_entries[0]</comment>
+        <translation>Desativado</translation>
+    </message>
+    <message>
+        <source>2x MSAA</source>
+        <comment>settings_gpu_msaa_entries[1]</comment>
+        <translation></translation>
+    </message>
+    <message>
+        <source>4x MSAA</source>
+        <comment>settings_gpu_msaa_entries[2]</comment>
+        <translation></translation>
+    </message>
+    <message>
+        <source>8x MSAA</source>
+        <comment>settings_gpu_msaa_entries[3]</comment>
+        <translation></translation>
+    </message>
+    <message>
+        <source>2x SSAA</source>
+        <comment>settings_gpu_msaa_entries[4]</comment>
+        <translation></translation>
+    </message>
+    <message>
+        <source>4x SSAA</source>
+        <comment>settings_gpu_msaa_entries[5]</comment>
+        <translation></translation>
+    </message>
+    <message>
+        <source>8x SSAA</source>
+        <comment>settings_gpu_msaa_entries[6]</comment>
+        <translation></translation>
+    </message>
+</context>
+<context>
     <name>AudioSettingsWidget</name>
     <message>
         <source>Configuration</source>
@@ -1631,6 +8230,18 @@ Esta sessão será iniciada no modo offline.</translation>
         <translation>Latência de saída:</translation>
     </message>
     <message>
+        <source>Menu Volume:</source>
+        <translation>Volume do menu:</translation>
+    </message>
+    <message>
+        <source>Reset Menu Volume</source>
+        <translation>Redefinir menu de volume</translation>
+    </message>
+    <message>
+        <source>Mute Game Audio</source>
+        <translation>Silenciar áudio do jogo</translation>
+    </message>
+    <message>
         <source>Stretch Mode:</source>
         <translation>Modo de alongamento:</translation>
     </message>
@@ -1640,7 +8251,7 @@ Esta sessão será iniciada no modo offline.</translation>
     </message>
     <message>
         <source>0 ms</source>
-        <translation></translation>
+        <translation>0 ms</translation>
     </message>
     <message>
         <source>Controls</source>
@@ -1657,10 +8268,6 @@ Esta sessão será iniciada no modo offline.</translation>
     <message>
         <source>Fast Forward Volume:</source>
         <translation>Volume do avanço rápido:</translation>
-    </message>
-    <message>
-        <source>Mute All Sound</source>
-        <translation>Silenciar tudo</translation>
     </message>
     <message>
         <source>Mute CD Audio</source>
@@ -1743,8 +8350,20 @@ Esta sessão será iniciada no modo offline.</translation>
         <translation>Controla o volume do áudio quando o avanço rápido é usado. Caso não queira escutar o som do jogo muito rápido ou distorcido diminua o volume. Valores medidos em porcentagem.</translation>
     </message>
     <message>
+        <source>Menu Volume</source>
+        <translation>Volume do menu</translation>
+    </message>
+    <message>
+        <source>Controls the volume of sound effects played by the Big Picture UI and achievement notifications.</source>
+        <translation>Controla o volume dos efeitos tocados enquanto está no modo tela cheia e das notificações de conquista.</translation>
+    </message>
+    <message>
+        <source>Prevents the game from producing any audible sound.</source>
+        <translation>Impede o jogo de produzir qualquer som.</translation>
+    </message>
+    <message>
         <source>N/A</source>
-        <translation></translation>
+        <translation>N/A</translation>
     </message>
     <message>
         <source>Stretch Mode</source>
@@ -1788,15 +8407,15 @@ Esta sessão será iniciada no modo offline.</translation>
     </message>
     <message>
         <source>%</source>
-        <translation></translation>
+        <translation>%</translation>
     </message>
     <message>
         <source> ms</source>
-        <translation></translation>
+        <translation> ms</translation>
     </message>
     <message>
         <source>%1 ms</source>
-        <translation></translation>
+        <translation>%1 ms</translation>
     </message>
     <message>
         <source>Buffer Size</source>
@@ -1813,10 +8432,6 @@ Esta sessão será iniciada no modo offline.</translation>
     <message>
         <source>When enabled, the minimum supported output latency will be used for the host API.</source>
         <translation>Quando ativada, a latência mínima de saída suportada será usada para a API do host.</translation>
-    </message>
-    <message>
-        <source>Prevents the emulator from producing any audible sound.</source>
-        <translation>Silencia totalmente o emulador.</translation>
     </message>
     <message>
         <source>Forcibly mutes both CD-DA and XA audio from the CD-ROM. Can be used to disable background music in some games.</source>
@@ -1965,10 +8580,6 @@ Você pode atualizar manualmente o DuckStation baixando novamente a versão mais
         <translation>%1 (%2)</translation>
     </message>
     <message>
-        <source>%1 MB</source>
-        <translation></translation>
-    </message>
-    <message>
         <source>Loading...</source>
         <translation>Carregando...</translation>
     </message>
@@ -1982,8 +8593,7 @@ Você pode atualizar manualmente o DuckStation baixando novamente a versão mais
     </message>
     <message>
         <source>&lt;h1&gt;Inconsistent Application State&lt;/h1&gt;&lt;h3&gt;The update zip is missing the current executable:&lt;/h3&gt;&lt;div align=&quot;center&quot;&gt;&lt;pre&gt;%1&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;&lt;strong&gt;This is usually a result of manually renaming the file.&lt;/strong&gt; Continuing to install this update may result in a broken installation if the renamed executable is used. The DuckStation executable should be named:&lt;/p&gt;&lt;div align=&quot;center&quot;&gt;&lt;pre&gt;%2&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Do you want to continue anyway?&lt;/p&gt;</source>
-        <translation>&lt;h1&gt;Estado inconsistente da aplicação&lt;/h1&gt;&lt;h3&gt;O arquivo ZIP da atualização não contém o executável mais recente:&lt;/h3&gt;&lt;div align=&quot;center&quot;&gt;&lt;pre&gt;%1&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;&lt;strong&gt;Isso geralmente acontece porque o arquivo foi renomeado manualmente.&lt;/strong&gt; Continuar a instalar esta atualização pode resultar em uma instalação corrompida se o executável renomeado estiver sendo usado. O executável do emulador deve ter o seguinte nome:&lt;/p&gt;&lt;div align=&quot;center&quot;&gt;&lt;pre&gt;%2&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Deseja continuar mesmo assim?&lt;/p&gt;
-</translation>
+        <translation>&lt;h1&gt;Estado do aplicativo inconsistente&lt;/h1&gt;&lt;h3&gt;O arquivo zip de atualização não contém o executável atual:&lt;/h3&gt;&lt;div align=&quot;center&quot;&gt;&lt;pre&gt;%1&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;&lt;strong&gt;Isso geralmente ocorre devido à renomeação manual do arquivo.&lt;/strong&gt; Prosseguir com a instalação desta atualização pode resultar em uma instalação corrompida caso o executável renomeado seja utilizado. O executável do DuckStation deve ter o seguinte nome:&lt;/p&gt;&lt;div align=&quot;center&quot;&gt;&lt;pre&gt;%2&lt;/pre&gt;&lt;/div&gt;&lt;p&gt;Deseja continuar mesmo assim?&lt;/p&gt;</translation>
     </message>
     <message>
         <source>Updater Warning</source>
@@ -2046,16 +8656,16 @@ Você pode atualizar manualmente o DuckStation baixando novamente a versão mais
         <translation>Duckstation procurará o BIOS no seguinte diretório.</translation>
     </message>
     <message>
+        <source>More Options</source>
+        <translation>Mais opções</translation>
+    </message>
+    <message>
         <source>Browse...</source>
         <translation>Buscar...</translation>
     </message>
     <message>
-        <source>Open...</source>
-        <translation>Abrir...</translation>
-    </message>
-    <message>
-        <source>Reset</source>
-        <translation>Redefinir</translation>
+        <source>Reset SPU On Game Start</source>
+        <translation>Reiniciar SPU ao iniciar o jogo</translation>
     </message>
     <message>
         <source>Options</source>
@@ -2150,6 +8760,10 @@ Você pode atualizar manualmente o DuckStation baixando novamente a versão mais
         <translation>Desconhecido</translation>
     </message>
     <message>
+        <source>Resets the SPU when the game starts, removing leftover BIOS reverb echoes in games that do not initialize it. Has no effect when fast booting.</source>
+        <translation>Reinicia a SPU ao iniciar o jogo, removendo sobras do BIOS que permanecem em jogos que não a inicializam. Não tem efeito ao utilizar a inicialização rápida.</translation>
+    </message>
+    <message>
         <source>Select BIOS Image</source>
         <translation>Escolha uma imagem de BIOS</translation>
     </message>
@@ -2237,8 +8851,8 @@ Você pode atualizar manualmente o DuckStation baixando novamente a versão mais
         <source>%n tracks covering {0} MB ({1} MB on disk)</source>
         <comment>Number of tracks</comment>
         <translation>
+            <numerusform>%n trilha {0} MB ({1} MB em disco)</numerusform>
             <numerusform>%n trilhas totalizando {0} MB ({1} MB em disco)</numerusform>
-            <numerusform></numerusform>
         </translation>
     </message>
     <message>
@@ -2315,7 +8929,7 @@ Seu despejo pode estar corrompido ou o disco físico pode estar riscado.</transl
     </message>
     <message>
         <source>%</source>
-        <translation></translation>
+        <translation>%</translation>
     </message>
     <message>
         <source>File Name Format:</source>
@@ -2328,14 +8942,6 @@ Seu despejo pode estar corrompido ou o disco físico pode estar riscado.</transl
     <message>
         <source>Browse...</source>
         <translation>Buscar...</translation>
-    </message>
-    <message>
-        <source>Open...</source>
-        <translation>Abrir...</translation>
-    </message>
-    <message>
-        <source>Reset</source>
-        <translation>Redefinir</translation>
     </message>
     <message>
         <source>Media Capture</source>
@@ -2356,7 +8962,7 @@ Seu despejo pode estar corrompido ou o disco físico pode estar riscado.</transl
     <message>
         <source> kbps</source>
         <extracomment>Unit that will appear next to a number. Alter the space or whatever is needed before the text depending on your language.</extracomment>
-        <translation></translation>
+        <translation> kbps</translation>
     </message>
     <message>
         <source>Extra Arguments</source>
@@ -2364,7 +8970,11 @@ Seu despejo pode estar corrompido ou o disco físico pode estar riscado.</transl
     </message>
     <message>
         <source>Codec:</source>
-        <translation></translation>
+        <translation>Codec:</translation>
+    </message>
+    <message>
+        <source>More Options</source>
+        <translation>Mais opções</translation>
     </message>
     <message>
         <source>Resolution:</source>
@@ -2372,7 +8982,7 @@ Seu despejo pode estar corrompido ou o disco físico pode estar riscado.</transl
     </message>
     <message>
         <source>x</source>
-        <translation></translation>
+        <translation>x</translation>
     </message>
     <message>
         <source>Auto</source>
@@ -2408,7 +9018,7 @@ Seu despejo pode estar corrompido ou o disco físico pode estar riscado.</transl
     </message>
     <message>
         <source>Backend</source>
-        <translation></translation>
+        <translation>Backend</translation>
     </message>
     <message>
         <source>Selects the framework that is used to encode video/audio.</source>
@@ -2460,7 +9070,7 @@ Seu despejo pode estar corrompido ou o disco físico pode estar riscado.</transl
     </message>
     <message>
         <source>Selects which Video Codec to be used for media capture. &lt;b&gt;If unsure, leave it on default.&lt;/b&gt;</source>
-        <translation>Seleciona o codec de vídeo usado na captura de vídeo. &lt;b&gt; Se não tiver certeza, deixe no padrão.&lt;b&gt;</translation>
+        <translation>Escolhe o codec de vídeo usado na captura de vídeo. &lt;b&gt; Se não tiver certeza, deixe no padrão.&lt;/b&gt;</translation>
     </message>
     <message>
         <source>Video Bitrate</source>
@@ -2468,7 +9078,7 @@ Seu despejo pode estar corrompido ou o disco físico pode estar riscado.</transl
     </message>
     <message>
         <source>%1 kbps</source>
-        <translation></translation>
+        <translation>%1 kbps</translation>
     </message>
     <message>
         <source>Sets the video bitrate to be used. Larger bitrate generally yields better video quality at the cost of larger resulting file size.</source>
@@ -2484,7 +9094,7 @@ Seu despejo pode estar corrompido ou o disco físico pode estar riscado.</transl
     </message>
     <message>
         <source>When checked, the video capture resolution will follows the internal resolution of the running game. &lt;b&gt;Be careful when using this setting especially when you are upscaling, as higher internal resolutions (above 4x) can cause system slowdown.&lt;/b&gt;</source>
-        <translation>Quando marcada, a resolução da captura de vídeo seguirá a resolução interna do jogo em execução. &lt;b&gt;Tenha cuidado ao usar essa configuração, especialmente quando estiver usando aumento de resolução, pois resoluções internas mais altas (acima de 4x) podem causar lentidão no sistema.&lt;b&gt;</translation>
+        <translation>Ao marcar esta opção, a resolução de captura de vídeo seguirá a resolução interna do jogo em execução. &lt;b&gt;Tenha cuidado ao usar essa configuração, especialmente ao realizar aumento de resolução, já que resoluções internas mais altas (acima de 4x) podem causar lentidão no sistema.&lt;/b&gt;</translation>
     </message>
     <message>
         <source>Enable Extra Video Arguments</source>
@@ -2504,7 +9114,7 @@ Seu despejo pode estar corrompido ou o disco físico pode estar riscado.</transl
     </message>
     <message>
         <source>Parameters passed to the selected video codec.&lt;br&gt;&lt;b&gt;You must use &apos;=&apos; to separate key from value and &apos;:&apos; to separate two pairs from each other.&lt;/b&gt;&lt;br&gt;For example: &quot;crf = 21 : preset = veryfast&quot;</source>
-        <translation>Parâmetros passados para o codec de vídeo escolhido.&lt;br&gt;&lt;br&gt;Você deve usar &apos;=&apos; para separar os valores e &apos;:&apos; para separar dois pares de valores um do outro. Por exemplo: &quot;compression_level = 4 : joint_stereo = 1&quot;</translation>
+        <translation>Parâmetros passados ​​para o codec de vídeo selecionado.&lt;br&gt;&lt;b&gt;Você deve usar &apos;=&apos; para separar a chave do valor e &apos;:&apos; para separar pares entre si.&lt;/b&gt;&lt;br&gt;Por exemplo: &quot;crf = 21 : preset = veryfast&quot;</translation>
     </message>
     <message>
         <source>Determines the file format used to contain the captured audio.</source>
@@ -2512,7 +9122,7 @@ Seu despejo pode estar corrompido ou o disco físico pode estar riscado.</transl
     </message>
     <message>
         <source>Selects which Audio Codec to be used for media capture. &lt;b&gt;If unsure, leave it on default.&lt;/b&gt;</source>
-        <translation>Seleciona o codec de áudio a ser usado na captura de mídia. &lt;b&gt;Se não tiver certeza, deixe-o no padrão.&lt;b&gt;</translation>
+        <translation>Seleciona o codec de áudio a ser usado na captura de mídia. &lt;b&gt;Se não tiver certeza, deixe-o no padrão.&lt;/b&gt;</translation>
     </message>
     <message>
         <source>%1 (Unknown)</source>
@@ -2544,7 +9154,7 @@ Seu despejo pode estar corrompido ou o disco físico pode estar riscado.</transl
     </message>
     <message>
         <source>Parameters passed to the selected audio codec.&lt;br&gt;&lt;b&gt;You must use &apos;=&apos; to separate key from value and &apos;:&apos; to separate two pairs from each other.&lt;/b&gt;&lt;br&gt;For example: &quot;compression_level = 4 : joint_stereo = 1&quot;</source>
-        <translation>Parâmetros passados para o codec de áudio escolhido.&lt;br&gt;&lt;br&gt;Você deve usar &apos;=&apos; para separar os valores e &apos;:&apos; para separar dois pares de valor um do outro. Por exemplo: &quot;compression_level = 4 : joint_stereo = 1&quot;</translation>
+        <translation>Parâmetros passados ​​para o codec de áudio selecionado.&lt;br&gt;&lt;b&gt;Você deve usar &apos;=&apos; para separar a chave do valor e &apos;:&apos; para separar pares entre si.&lt;/b&gt;&lt;br&gt;Por exemplo: &quot;nivel de _compressão = 4 : joint_stereo = 1&quot;</translation>
     </message>
     <message>
         <source>%1 (%2)</source>
@@ -2553,6 +9163,10 @@ Seu despejo pode estar corrompido ou o disco físico pode estar riscado.</transl
 </context>
 <context>
     <name>CheatCodeEditorDialog</name>
+    <message>
+        <source>Patch Editor</source>
+        <translation>Editor de modificações</translation>
+    </message>
     <message>
         <source>Enter Group Name</source>
         <translation>Inserir nome do grupo</translation>
@@ -2590,10 +9204,14 @@ Usar esta trapaça não funcionará como esperado. Deseja continuar?</translatio
         <translation>Já existe um código com o nome &apos;%1&apos;.</translation>
     </message>
     <message>
-        <source>Failed to save cheat code:
+        <source>Failed to save code:
 %1</source>
-        <translation>Falha ao salvar o código de trapaça:
+        <translation>Falha ao salvar código:
 %1</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>Nenhum</translation>
     </message>
     <message>
         <source>Ungrouped</source>
@@ -2612,7 +9230,7 @@ Usar esta trapaça não funcionará como esperado. Deseja continuar?</translatio
     </message>
     <message>
         <source>Assembly</source>
-        <translation></translation>
+        <translation>Montagem</translation>
     </message>
     <message>
         <source>Manual</source>
@@ -2622,20 +9240,24 @@ Usar esta trapaça não funcionará como esperado. Deseja continuar?</translatio
         <source>Automatic (Frame End)</source>
         <translation>Automático (quadro final)</translation>
     </message>
+    <message>
+        <source>Automatic (Frame Start)</source>
+        <translation>Automático (Quadro inicial)</translation>
+    </message>
     <message numerus="yes">
         <source>%n game patches are active.</source>
         <comment>OSD Message</comment>
         <translation>
+            <numerusform>%n modificação ativada.</numerusform>
             <numerusform>%n modificações foram ativadas.</numerusform>
-            <numerusform></numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n cheats are enabled.</source>
         <comment>OSD Message</comment>
         <translation>
+            <numerusform>%n trapaça ativada.</numerusform>
             <numerusform>%n trapaças ativadas.</numerusform>
-            <numerusform></numerusform>
         </translation>
     </message>
     <message>
@@ -2650,16 +9272,16 @@ Usar esta trapaça não funcionará como esperado. Deseja continuar?</translatio
         <source>%n cheats</source>
         <comment>Cheats blocked by hardcore mode</comment>
         <translation>
+            <numerusform>%n trapaça</numerusform>
             <numerusform>%n trapaças</numerusform>
-            <numerusform></numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n patches</source>
         <comment>Patches blocked by hardcore mode</comment>
         <translation>
+            <numerusform>%n modificação</numerusform>
             <numerusform>%n modificações</numerusform>
-            <numerusform></numerusform>
         </translation>
     </message>
     <message>
@@ -2721,20 +9343,20 @@ Usar esta trapaça não funcionará como esperado. Deseja continuar?</translatio
         <translation>Modo de execução:</translation>
     </message>
     <message>
-        <source>Enable 8MB RAM (Dev Console)</source>
-        <translation>Ativar modo 8MB RAM (console desenvolvedor)</translation>
-    </message>
-    <message>
         <source>Enable Clock Speed Control (Overclocking/Underclocking)</source>
         <translation>Ativar aumento de velocidade do CPU</translation>
     </message>
     <message>
         <source>100% (33.87MHz)</source>
-        <translation></translation>
+        <translation>100% (33.87MHz)</translation>
     </message>
     <message>
         <source>Enable Recompiler ICache</source>
         <translation>Ativar recompilador ICache</translation>
+    </message>
+    <message>
+        <source>Scale Idle Timeout</source>
+        <translation>Tempo limite de inatividade para redimensionamento</translation>
     </message>
     <message>
         <source>CD-ROM Emulation</source>
@@ -2785,6 +9407,18 @@ Usar esta trapaça não funcionará como esperado. Deseja continuar?</translatio
         <translation>Velocidade de busca:</translation>
     </message>
     <message>
+        <source>Installed RAM:</source>
+        <translation>RAM instalada:</translation>
+    </message>
+    <message>
+        <source>Installed VRAM:</source>
+        <translation>VRAM instalada:</translation>
+    </message>
+    <message>
+        <source>Fast Forward While Loading</source>
+        <translation>Avanço rápido durante o carregamento</translation>
+    </message>
+    <message>
         <source>None (Normal Speed)</source>
         <translation>Nenhuma (velocidade normal)</translation>
     </message>
@@ -2809,10 +9443,6 @@ Usar esta trapaça não funcionará como esperado. Deseja continuar?</translatio
         <translation>6 vezes</translation>
     </message>
     <message>
-        <source>Ignore Drive Subcode</source>
-        <translation>Ignorar subfaixa de unidade óptica</translation>
-    </message>
-    <message>
         <source>Unchecked</source>
         <translation>Desmarcado</translation>
     </message>
@@ -2831,10 +9461,6 @@ Usar esta trapaça não funcionará como esperado. Deseja continuar?</translatio
     <message>
         <source>Region</source>
         <translation>Região</translation>
-    </message>
-    <message>
-        <source>Auto-Detect</source>
-        <translation>Detectar automaticamente</translation>
     </message>
     <message>
         <source>Determines the emulated hardware type.</source>
@@ -2857,12 +9483,28 @@ Usar esta trapaça não funcionará como esperado. Deseja continuar?</translatio
         <translation>Avança rapidamente no acesso ao cartão de memória, tanto para carregar quanto para salvar. Pode reduzir o tempo de espera em jogos que acessam cartões de memória com frequência.</translation>
     </message>
     <message>
-        <source>Execution Mode</source>
-        <translation>Modo de execução</translation>
+        <source>Fast forwards when the game stops updating the screen while reading from the disc. Does not apply to animated loading screens.</source>
+        <translation>Avança rapidamente nos momentos em que o jogo para de atualizar a tela durante a leitura do disco. Não se aplica a telas de carregamento animadas.</translation>
     </message>
     <message>
-        <source>Recompiler (Fastest)</source>
-        <translation>Recompilador (Mais rápido)</translation>
+        <source>Installed RAM</source>
+        <translation>RAM instalada</translation>
+    </message>
+    <message>
+        <source>Changes the amount of RAM installed in the emulated console. Retail games do not use extra RAM. Forced maps all installed RAM regardless of game configuration, needed for 16MB with retail BIOSes.</source>
+        <translation>Altera a quantidade de memória RAM instalada no console emulado. Jogos originais (versão comercial) não utilizam memória RAM extra. Força o mapeamento de toda a memória RAM instalada, independentemente da configuração do jogo; isso é necessário para obter 16 MB ao utilizar BIOS originais.</translation>
+    </message>
+    <message>
+        <source>Installed VRAM</source>
+        <translation>VRAM instalada</translation>
+    </message>
+    <message>
+        <source>Changes the amount of VRAM installed in the emulated console. Retail games do not use extra VRAM. Forced makes the second VRAM bank accessible regardless of the game enabling it or not.</source>
+        <translation>Altera a quantidade de VRAM instalada no console emulado. Jogos de varejo não utilizam VRAM extra. A opção forçada torna o segundo banco de VRAM acessível, independentemente de o jogo habilitá-lo ou não.</translation>
+    </message>
+    <message>
+        <source>Execution Mode</source>
+        <translation>Modo de execução</translation>
     </message>
     <message>
         <source>Determines how the emulated CPU executes instructions.</source>
@@ -2889,10 +9531,6 @@ Usar esta trapaça não funcionará como esperado. Deseja continuar?</translatio
         <translation>Simula travas nos recompiladores quando o CPU emulado precisa buscar instruções em seu cache. Faz os jogos rodarem mais perto da taxa de quadros do console, com um pequeno custo no desempenho. O modo interpretador sempre simula as instruções do cache.</translation>
     </message>
     <message>
-        <source>Enables an additional 6MB of RAM to obtain a total of 2+6 = 8MB, usually present on dev consoles. Games have to use a larger heap size for this additional RAM to be usable. Titles which rely on memory mirrors may break, so it should only be used with compatible mods.</source>
-        <translation>Ativa mais 6MB de memória RAM, normalmente usado em consoles de desenvolvimento. Os jogos precisam ser modificados para usar tamanha quantidade de memória adicional, podendo quebrar em jogos que não possuem tal característica portanto só ative esta opção com jogos já modificados para este fim.</translation>
-    </message>
-    <message>
         <source>CD-ROM Read Speedup</source>
         <translation>Velocidade de leitura CD-ROM</translation>
     </message>
@@ -2911,10 +9549,6 @@ Usar esta trapaça não funcionará como esperado. Deseja continuar?</translatio
     <message>
         <source>Automatically switches to the next disc in the game when the game stops the CD-ROM motor. No switch will occur if the last disc in the game is already selected. &lt;strong&gt;Does not work for all games.&lt;/strong&gt;</source>
         <translation>Alterna automaticamente para o próximo disco quando o jogo parar o motor do CD-ROM. Não haverá troca se o último disco do jogo já tiver sido escolhido. &lt;strong&gt;Não funciona com todos os jogos.&lt;/strong&gt;</translation>
-    </message>
-    <message>
-        <source>Ignores the subchannel provided by the drive when using physical discs, instead always generating subchannel data. Won&apos;t work with libcrypt games, but can improve read reliability on some drives.</source>
-        <translation>Ignora o subcanal gerado pela unidade leitora de CD-rom ao usar discos físicos, e sempre gera dados de subcanal. Não funciona com jogos libcrypt (PAL/Europeus), mas pode melhorar a confiabilidade da leitura em algumas unidades.</translation>
     </message>
     <message>
         <source>Enabling CPU overclocking will break games, cause bugs, reduce performance and can significantly increase system requirements.
@@ -2939,6 +9573,14 @@ This warning will only be shown once.</source>
     <message>
         <source>Frame Rate</source>
         <translation>Taxa de quadro</translation>
+    </message>
+    <message>
+        <source>Checked</source>
+        <translation>Marcado</translation>
+    </message>
+    <message>
+        <source>Games give up waiting for vertical blank after a fixed number of loop iterations, which pass faster when overclocking. Scales this timeout to keep games synchronized to vertical blank.</source>
+        <translation>Os jogos não irão aguardar pelo evento vertical (nulo) após um número fixo de iterações de loop — iterações que ocorrem mais rapidamente em situações de overclock. Esse tempo limite é ajustado proporcionalmente para manter os jogos sincronizados com o intervalo de Vblank.</translation>
     </message>
     <message>
         <source>%1% (%2MHz)</source>
@@ -2995,6 +9637,10 @@ This warning will only be shown once.</source>
         <translation>Mapeamento automático</translation>
     </message>
     <message>
+        <source>Bind All</source>
+        <translation>Atribuir tudo</translation>
+    </message>
+    <message>
         <source>Clear Mapping</source>
         <translation>Limpar mapeamento</translation>
     </message>
@@ -3005,6 +9651,10 @@ This warning will only be shown once.</source>
     <message>
         <source>No devices available</source>
         <translation>Nenhum dispositivo disponível</translation>
+    </message>
+    <message>
+        <source>Bind All - Port %1</source>
+        <translation>Atribuir tudo - Porta %1</translation>
     </message>
     <message>
         <source>Are you sure you want to clear all mappings for this controller? This action cannot be undone.</source>
@@ -3376,7 +10026,7 @@ This warning will only be shown once.</source>
     </message>
     <message>
         <source>Start</source>
-        <translation></translation>
+        <translation>Start</translation>
     </message>
     <message>
         <source>Relative Aiming</source>
@@ -3514,7 +10164,7 @@ This warning will only be shown once.</source>
     </message>
     <message>
         <source>Start</source>
-        <translation></translation>
+        <translation>Start</translation>
     </message>
     <message>
         <source>L</source>
@@ -3648,7 +10298,7 @@ This warning will only be shown once.</source>
     </message>
     <message>
         <source>LEDs</source>
-        <translation></translation>
+        <translation>LEDs</translation>
     </message>
     <message>
         <source>Enables the SDL input source and detection of controllers.</source>
@@ -3845,9 +10495,10 @@ A cor &quot;alternativa&quot; é usada quando o modo analógico está ativo.</tr
     </message>
     <message numerus="yes">
         <source>Macro will toggle buttons every %n frame(s).</source>
+        <translatorcomment>Não sei se deveria mudar esse bendito %n pro meio lembrar de testar depois antes da PR.</translatorcomment>
         <translation>
+            <numerusform>O macro alternará o botão a cada %n quadro.</numerusform>
             <numerusform>O macro alternará os botões a cada %n quadro(s).</numerusform>
-            <numerusform></numerusform>
         </translation>
     </message>
 </context>
@@ -3997,7 +10648,8 @@ Todos os vínculos e configurações serão perdidos. Não é possível desfazer
     </message>
     <message>
         <source>Densha de Go! Controller</source>
-        <translation>Controle Densha de Go!</translation>
+        <translatorcomment>Sério que deu erro só por conta da exclamação, c&apos;mon sten lol</translatorcomment>
+        <translation>Controle Densha de Go</translation>
     </message>
     <message>
         <source>Analog Joystick</source>
@@ -4021,11 +10673,12 @@ Todos os vínculos e configurações serão perdidos. Não é possível desfazer
     </message>
     <message>
         <source>Justifier</source>
-        <translation></translation>
+        <translation>Justifier</translation>
     </message>
     <message>
         <source>Mouse</source>
-        <translation></translation>
+        <translatorcomment>Muito antigamente eu só precisava confirmar as strings e não repetir urgh hue</translatorcomment>
+        <translation>Mouse</translation>
     </message>
     <message>
         <source>NeGcon (Rumble)</source>
@@ -4033,7 +10686,7 @@ Todos os vínculos e configurações serão perdidos. Não é possível desfazer
     </message>
     <message>
         <source>JogCon</source>
-        <translation></translation>
+        <translation>JogCon</translation>
     </message>
 </context>
 <context>
@@ -4087,10 +10740,6 @@ Deseja %2 mesmo assim?</translation>
         <translation>mudar disco</translation>
     </message>
     <message>
-        <source>Failed to switch to subimage %1</source>
-        <translation>Falha ao alternar para a subimagem %1</translation>
-    </message>
-    <message>
         <source>Confirm Download</source>
         <translation>Confirmar download</translation>
     </message>
@@ -4142,6 +10791,10 @@ Esse arquivo tem aproximadamente 206 KB. Deseja baixa-lo agora?</translation>
         <translation>O DuckStation pode baixar automaticamente capas para jogos que ainda não possuem suas capas definidas. Não hospedamos nenhuma imagem de capa, o usuário deve fornecer sua própria fonte de imagens.</translation>
     </message>
     <message>
+        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Depending on your jurisdiction, &lt;span style=&quot; font-weight:700;&quot;&gt;game covers may be copyrighted&lt;/span&gt;. You are only authorized to use this tool with &lt;span style=&quot; font-weight:700;&quot;&gt;your own servers and images&lt;/span&gt;.&lt;/p&gt;&lt;p&gt;In the box below, specify the URLs to download covers from, with one template URL per line. The following variables are available:&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;${title}:&lt;/span&gt; Title of the game.&lt;br/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;${savetitle}:&lt;/span&gt; Save title for the game, including the region suffix.&lt;br/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;${localizedtitle}:&lt;/span&gt; Localized title for the game in its native language.&lt;br/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;${filetitle}:&lt;/span&gt; Name component of the game&apos;s filename.&lt;br/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;${serial}:&lt;/span&gt; Serial of the game.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Example:&lt;/span&gt; https://www.example-not-a-real-domain.com/covers/${serial}.jpg&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Dependendo da sua jurisdição, &lt;span style=&quot; font-weight:700;&quot;&gt;as capas de jogos podem estar protegidas por direitos autorais&lt;/span&gt;. Você só tem autorização para usar esta ferramenta com &lt;span style=&quot; font-weight:700;&quot;&gt;suas imagens próprias&lt;/span&gt;.&lt;/p&gt;&lt;p&gt;Na caixa abaixo, especifique o endereço de onde as capas serão baixadas, usando um endereço modelo por linha. As seguintes variáveis estão disponíveis:&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;${title}:&lt;/span&gt; Título do jogo.&lt;br/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;${savetitle}:&lt;/span&gt; Título de salvamento do jogo, incluindo o sufixo da região.&lt;br/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;${localizedtitle}:&lt;/span&gt; Título do jogo traduzido para seu idioma nativo.&lt;br/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;${filetitle}:&lt;/span&gt; Nome do jogo usado no nome do arquivo.&lt;br/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;${serial}:&lt;/span&gt; Número de série do jogo.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Exemplo:&lt;/span&gt; https://www.examplo-nao-real-de-um-domain.com/covers/${serial}.jpg&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+    </message>
+    <message>
         <source>By default, the downloaded covers will be saved with the game&apos;s title. If this is not desired, you can check the &quot;Use Serial File Names&quot; box below. Using serials instead of game titles will prevent conflicts when multiple regions of the same game are used.</source>
         <translation>Por padrão, as capas baixadas serão salvas com o título do jogo. Se não quiser desta forma, você pode marcar a caixa &quot;Usar nomes de arquivos seriais&quot; abaixo. O uso de número de séries em vez de títulos de jogos evitará conflitos quando várias regiões do mesmo jogo forem usadas.</translation>
     </message>
@@ -4169,20 +10822,16 @@ Esse arquivo tem aproximadamente 206 KB. Deseja baixa-lo agora?</translation>
         <source>Stop</source>
         <translation>Parar</translation>
     </message>
-    <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Depending on your jurisdiction, &lt;span style=&quot; font-weight:700;&quot;&gt;game covers may be copyrighted&lt;/span&gt;. You are only authorized to use this tool with &lt;span style=&quot; font-weight:700;&quot;&gt;your own servers and images&lt;/span&gt;.&lt;/p&gt;&lt;p&gt;In the box below, specify the URLs to download covers from, with one template URL per line. The following variables are available:&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;${title}:&lt;/span&gt; Title of the game.&lt;br/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;${savetitle}:&lt;/span&gt; Save title for the game, including the region suffix.&lt;br/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;${localizedtitle}:&lt;/span&gt; Localized title for the game in its native language.&lt;br/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;${filetitle}:&lt;/span&gt; Name component of the game&apos;s filename.&lt;br/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;${serial}:&lt;/span&gt; Serial of the game.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Example:&lt;/span&gt; https://www.example-not-a-real-domain.com/covers/${serial}.jpg&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Dependendo da sua jurisdição local, &lt;span style=&quot; font-weight:700;&quot;&gt;as capas de jogos podem estar protegidas por direitos autorais&lt;/span&gt;. Você só está autorizado a usar esta ferramenta com &lt;span style=&quot; font-weight:700;&quot;&gt;seus próprios servidores e imagens&lt;/span&gt;.&lt;/p&gt;&lt;p&gt;Na caixa abaixo, especifique as URLs para baixar as capas, com uma URL de modelo por linha. As seguintes variáveis estão disponíveis:&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;${title}:&lt;/span&gt; Título do jogo.&lt;br/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;${savetitle}:&lt;/span&gt; Título usado para salvar o jogo, incluindo o sufixo da região.&lt;br/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;${localizedtitle}:&lt;/span&gt; Título localizado do jogo em seu idioma nativo.&lt;br/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;${filetitle}:&lt;/span&gt; Parte do nome do arquivo do jogo, sem a extensão.&lt;br/&gt;&lt;span style=&quot; font-style:italic;&quot;&gt;${serial}:&lt;/span&gt; Número de série do jogo.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Exemplo:&lt;/span&gt; https://www.example-not-a-real-domain.com/covers/${serial}.jpg&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
-    </message>
 </context>
 <context>
     <name>DDGoController</name>
     <message>
         <source>Select</source>
-        <translation></translation>
+        <translation>Select</translation>
     </message>
     <message>
         <source>Start</source>
-        <translation></translation>
+        <translation>Start</translation>
     </message>
     <message>
         <source>A</source>
@@ -4194,7 +10843,7 @@ Esse arquivo tem aproximadamente 206 KB. Deseja baixa-lo agora?</translation>
     </message>
     <message>
         <source>C</source>
-        <translation></translation>
+        <translation>C</translation>
     </message>
     <message>
         <source>Power Off</source>
@@ -4254,7 +10903,7 @@ Esse arquivo tem aproximadamente 206 KB. Deseja baixa-lo agora?</translation>
     </message>
     <message>
         <source>Power</source>
-        <translation></translation>
+        <translation>Power</translation>
     </message>
     <message>
         <source>Brake</source>
@@ -4391,6 +11040,14 @@ Esse arquivo tem aproximadamente 206 KB. Deseja baixa-lo agora?</translation>
         <translation>Pontos de interrupção</translation>
     </message>
     <message>
+        <source>&amp;Symbols</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>&amp;Window</source>
+        <translation></translation>
+    </message>
+    <message>
         <source>Disassembly</source>
         <translation>Desmontar</translation>
     </message>
@@ -4420,11 +11077,11 @@ Esse arquivo tem aproximadamente 206 KB. Deseja baixa-lo agora?</translation>
     </message>
     <message>
         <source>VRAM</source>
-        <translation></translation>
+        <translation>VRAM</translation>
     </message>
     <message>
         <source>SPU RAM</source>
-        <translation></translation>
+        <translation>SPU RAM</translation>
     </message>
     <message>
         <source>Search</source>
@@ -4452,11 +11109,12 @@ Esse arquivo tem aproximadamente 206 KB. Deseja baixa-lo agora?</translation>
     </message>
     <message>
         <source>Threads</source>
-        <translation></translation>
+        <translation>Threads</translation>
     </message>
     <message>
         <source>Call Stack</source>
-        <translation></translation>
+        <translatorcomment>Muito ao pé da letra...preciso validar acho..</translatorcomment>
+        <translation>Chamada da pilha</translation>
     </message>
     <message>
         <source>Pause/Continue</source>
@@ -4468,11 +11126,11 @@ Esse arquivo tem aproximadamente 206 KB. Deseja baixa-lo agora?</translation>
     </message>
     <message>
         <source>F5</source>
-        <translation></translation>
+        <translation>F5</translation>
     </message>
     <message>
         <source>Step Into</source>
-        <translation></translation>
+        <translation>Entre</translation>
     </message>
     <message>
         <source>&amp;Step Into</source>
@@ -4488,7 +11146,7 @@ Esse arquivo tem aproximadamente 206 KB. Deseja baixa-lo agora?</translation>
     </message>
     <message>
         <source>Step &amp;Over</source>
-        <translation></translation>
+        <translation>&amp;Pular</translation>
     </message>
     <message>
         <source>F10</source>
@@ -4516,7 +11174,7 @@ Esse arquivo tem aproximadamente 206 KB. Deseja baixa-lo agora?</translation>
     </message>
     <message>
         <source>Step O&amp;ut</source>
-        <translation></translation>
+        <translation>&amp;Sair</translation>
     </message>
     <message>
         <source>Ctrl+F11</source>
@@ -4576,11 +11234,27 @@ Esse arquivo tem aproximadamente 206 KB. Deseja baixa-lo agora?</translation>
     </message>
     <message>
         <source>Toolbar</source>
+        <translation>Barra de ferramentas</translation>
+    </message>
+    <message>
+        <source>Use &amp;Automatic Symbols</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>&amp;Load Symbols...</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>&amp;Reload Symbols</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>&amp;Disable Symbols</source>
         <translation></translation>
     </message>
     <message>
         <source>&amp;Add Breakpoint</source>
-        <translation>Adicionar ponto de interrupção</translation>
+        <translation>&amp;Adicionar ponto de interrupção</translation>
     </message>
     <message>
         <source>Ctrl+G</source>
@@ -4611,14 +11285,6 @@ Esse arquivo tem aproximadamente 206 KB. Deseja baixa-lo agora?</translation>
         <translation>Nenhum endereço selecionado.</translation>
     </message>
     <message>
-        <source>Enter code address:</source>
-        <translation>Digite o código do endereço:</translation>
-    </message>
-    <message>
-        <source>Enter memory address:</source>
-        <translation>Insira o endereço de memória:</translation>
-    </message>
-    <message>
         <source>Trace logging started to cpu_log.txt.
 This file can be several gigabytes, so be aware of SSD wear.</source>
         <translation>Rastreamento iniciado. este arquivo pode ter vários gigabytes, portanto, fique atento quanto ao desgaste do SSD.</translation>
@@ -4629,7 +11295,7 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
     </message>
     <message>
         <source>&amp;Remove</source>
-        <translation>Remover</translation>
+        <translation>&amp;Remover</translation>
     </message>
     <message>
         <source>Debugger</source>
@@ -4641,44 +11307,103 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
     </message>
     <message>
         <source>&amp;Patch Instruction</source>
-        <translation>Instrução modificada</translation>
+        <translation>&amp;Instrução modificada</translation>
     </message>
     <message numerus="yes">
         <source>&amp;Nop %n Instruction(s)</source>
         <translation>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>&amp;Instrução %n nula</numerusform>
+            <numerusform>&amp;Instruções %n nula(s)</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>&amp;Copy %n Instruction(s)</source>
         <translation>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>&amp;Copiar %n Instrução</numerusform>
+            <numerusform>&amp;Copiar %n instruções</numerusform>
         </translation>
     </message>
     <message>
         <source>Failed to write one or more patched instructions. Patched %1 of %2 instructions; the first failure was at 0x%3.</source>
-        <translation></translation>
+        <translation>Falha ao gravar uma ou mais instruções modificadas. %1 de %2 instruções foram modificadas; a primeira falha ocorreu em 0x%3.</translation>
     </message>
     <message>
         <source>Patched %1 of %2 selected instructions.</source>
-        <translation></translation>
+        <translation>Modificado %1 de %2 instruções selecionadas.</translation>
     </message>
     <message numerus="yes">
         <source>Loaded %n saved breakpoint(s).</source>
         <translation>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>%n ponto de interrupção salvo carregado.</numerusform>
+            <numerusform>%n ponto(s) de interrupção salvo(s) carregado(s).</numerusform>
         </translation>
     </message>
     <message>
         <source>View in &amp;Dump</source>
         <translation>Ver no &amp;despejo</translation>
     </message>
+    <message numerus="yes">
+        <source>Loaded %n symbol(s) from %1.</source>
+        <translation>
+            <numerusform></numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Failed to load symbols from %1: %2</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Enter code address or symbol:</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Enter memory address or symbol:</source>
+        <translation></translation>
+    </message>
     <message>
         <source>&amp;Follow Load/Store</source>
-        <translation>Carregar/armazenar</translation>
+        <translation>&amp;Carregar/armazenar</translation>
+    </message>
+    <message>
+        <source>Go To &amp;Code</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Go To &amp;Stack</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Copy Symbol &amp;Name</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Copy &amp;Address</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Copy &amp;Frame Address</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>&amp;Copy</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Modify Register</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Enter new value for %1:</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>The PC must be a 4-byte aligned address.</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Set %1 to 0x%2.</source>
+        <translation></translation>
     </message>
     <message>
         <source>Failed to read the instruction at 0x%1.</source>
@@ -4702,14 +11427,14 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
     </message>
     <message>
         <source>Patched %1 instructions.</source>
-        <translation></translation>
+        <translation>Instrução modificada %1.</translation>
     </message>
     <message numerus="yes">
         <source>Copied %n instruction(s) to the clipboard.</source>
         <comment>CopyRange</comment>
         <translation>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>%n instrução copiada para a área de transferência.</numerusform>
+            <numerusform>%n instrução(ões) copiada(s) para a área de transferência.</numerusform>
         </translation>
     </message>
     <message>
@@ -4729,6 +11454,22 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
         <translation>Padrão encontrado em 0x%1.</translation>
     </message>
     <message>
+        <source>Load Symbols</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Symbol Files (*.elf *.map);;All Files (*)</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Failed to load symbols: %1</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>&amp;Reset Layout</source>
+        <translation>&amp;Redefinir layout</translation>
+    </message>
+    <message>
         <source>Failed to add breakpoint. A breakpoint may already exist at this address.</source>
         <translation>Falha ao adicionar ponto de interrupção. Pode ser que já exista algum neste endereço.</translation>
     </message>
@@ -4737,8 +11478,12 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
         <translation>Falha ao remover ponto de interrupção. O mesmo pode não existir.</translation>
     </message>
     <message>
-        <source>Invalid address. It should be in hex (0x12345678 or 12345678)</source>
-        <translation>Endereço inválido! Valores devem ser em hexadecimal (0x12345678 ou 12345678)</translation>
+        <source>Invalid address. It should be a symbol name or in hex (0x12345678 or 12345678).</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Invalid value. It should be in hex (0x12345678 or 12345678)</source>
+        <translation></translation>
     </message>
 </context>
 <context>
@@ -4784,28 +11529,8 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
         <translation>Exibir desvio final da linha</translation>
     </message>
     <message>
-        <source>DMA Max Slice Ticks</source>
-        <translation>DMA Max Slice Ticks</translation>
-    </message>
-    <message>
         <source> cycles</source>
         <translation> ciclos</translation>
-    </message>
-    <message>
-        <source>DMA Halt Ticks</source>
-        <translation>DMA Halt Ticks</translation>
-    </message>
-    <message>
-        <source>GPU FIFO Size</source>
-        <translation>Tamanho de FIFO da GPU</translation>
-    </message>
-    <message>
-        <source> words</source>
-        <translation> palavras</translation>
-    </message>
-    <message>
-        <source>GPU Max Runahead</source>
-        <translation>Execução máxima antecipada da GPU</translation>
     </message>
     <message>
         <source>Enable Recompiler Memory Exceptions</source>
@@ -4824,12 +11549,20 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
         <translation>Versão do Mechacon CD-Rom</translation>
     </message>
     <message>
-        <source>CD-ROM Readahead Sectors</source>
-        <translation>Pré-leitura de setores do CD-ROM</translation>
+        <source>DMA Max Slice Cycles</source>
+        <translation></translation>
     </message>
     <message>
-        <source> sectors</source>
-        <translation> setores</translation>
+        <source>DMA Halt Cycles</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>GPU Max Runahead Cycles</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>Enable Recompiler Idle Loop Fast Forward</source>
+        <translation></translation>
     </message>
     <message>
         <source>CD-ROM Max Read Speedup Cycles</source>
@@ -5081,7 +11814,7 @@ Clicar em Redefinir restaurará o número de série para o valor lido da imagem 
     </message>
     <message>
         <source>%</source>
-        <translation></translation>
+        <translation>%</translation>
     </message>
     <message>
         <source>Reset Normal Speed</source>
@@ -5165,7 +11898,7 @@ Clicar em Redefinir restaurará o número de série para o valor lido da imagem 
     </message>
     <message>
         <source>N/A</source>
-        <translation></translation>
+        <translation>N/A</translation>
     </message>
     <message>
         <source>% (Normal Speed)</source>
@@ -5204,20 +11937,34 @@ Clicar em Redefinir restaurará o número de série para o valor lido da imagem 
         <translation>Desmarcado</translation>
     </message>
     <message>
-        <source>Synchronizes presentation of the console&apos;s frames to the host. Enabling may result in smoother animations, at the cost of increased input lag. &lt;strong&gt;GSync/FreeSync users should enable Optimal Frame Pacing instead.&lt;/strong&gt;</source>
-        <translation>Sincroniza a apresentação dos quadros do console para o monitor. A ativação pode resultar em animações mais suaves, ao custo de maior atraso de entrada.&lt;strong&gt;Aos que utiizam GSync/FreeSync devem ativar a opção otimização de quadros.&lt;/strong&gt;</translation>
+        <source>Waits for your display to refresh before showing each frame. This stops tearing, where the top and bottom of the screen show different frames. &lt;strong&gt;Leave this on if you have a GSync/FreeSync display, or you can still get tearing.&lt;/strong&gt;</source>
+        <translation>Aguarda a atualização da sua tela antes de exibir cada quadro. Isso evita o tearing (imagem cortando), fenômeno em que a parte superior e a inferior da tela exibem quadros diferentes. &lt;strong&gt;Mantenha essa opção ativada caso utilize um monitor com G-Sync/FreeSync; do contrário, ainda poderá ocorrer o tearing.&lt;/strong&gt;</translation>
     </message>
     <message>
-        <source>Adjusts the emulation speed so the console&apos;s refresh rate matches the host&apos;s refresh rate when VSync is enabled. This results in the smoothest animations possible, at the cost of potentially increasing the emulation speed by less than 1%. Sync To Host Refresh Rate will not take effect if the console&apos;s refresh rate is too far from the host&apos;s refresh rate. Users with variable refresh rate displays should disable this option.</source>
-        <translation>Ajusta a velocidade de emulação para que a taxa de atualização do console corresponda à taxa de atualização do monitor quando o V-Sync estiver ativado. Resultando em animações mais suaves, ao custo de aumentar potencialmente a velocidade de emulação em menos de 1%. A opção Sincronização de taxa de atualização não terá efeito se a taxa de atualização do console estiver muito distante da taxa de atualização do monitor. Usuários com monitores com taxa de atualização variável devem desativar essa opção.</translation>
+        <source>Runs the game very slightly faster or slower so its frame rate exactly matches your display&apos;s refresh rate. With VSync on, this gives the smoothest motion, but the game may run up to 1% faster than it should. It has no effect if the two rates are too far apart. &lt;strong&gt;Turn this off if you have a GSync/FreeSync display, since the display already changes its refresh rate to match the game.&lt;/strong&gt;</source>
+        <translation>Executa o jogo de forma ligeiramente mais rápida ou mais lenta, de modo que a taxa de quadros corresponda exatamente à taxa de atualização do seu monitor. Com o VSync ativado, obtém-se um movimento mais fluido, mas o jogo pode rodar até 1% mais rápido do que deveria. O recurso não surte efeito caso as duas taxas apresentem uma diferença muito grande. &lt;strong&gt;Desative esta opção se você utiliza um monitor com G-Sync ou FreeSync, já que, nesses casos, o próprio monitor ajusta sua taxa de atualização para acompanhar o jogo.&lt;/strong&gt;</translation>
+    </message>
+    <message>
+        <source>Shows every frame the game draws, evenly spaced, for the smoothest motion. Only turn this off if your computer can&apos;t keep the game at full speed. With it off, an occasional slow frame is less likely to cause stuttering or crackling sound, but motion won&apos;t be as even.</source>
+        <translation>Exibe cada quadro renderizado pelo jogo, uniformemente, para garantir o movimento mais fluido possível. Desative essa opção apenas se o seu computador não conseguir manter o jogo na velocidade máxima. Com ela desativada, a ocorrência ocasional de um quadro mais lento tem menos chances de causar travamentos ou estalos no áudio, mas o movimento não será tão uniforme.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Rewind for %n frame(s), lasting %1 second(s) will require %2 of RAM and %3 of VRAM.</source>
+        <translation>
+            <numerusform>Rebobinar %n quadro(s), com duração de %1 segundo(s), exigirá %2 de RAM e %3 de VRAM.</numerusform>
+            <numerusform></numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Rewind for %n frame(s), lasting %1 second(s) will require %2 of RAM.</source>
+        <translation>
+            <numerusform>Para retroceder por %n quadro(s), com duração de %1 segundo(s), serão necessários %2 de RAM.</numerusform>
+            <numerusform></numerusform>
+        </translation>
     </message>
     <message>
         <source>Checked</source>
         <translation>Marcado</translation>
-    </message>
-    <message>
-        <source>Enabling this option will ensure every frame the console renders is displayed to the screen, at a consistent rate, for optimal frame pacing. If you have a GSync/FreeSync display, enable this option. If you are having difficulties maintaining full speed, or are getting audio glitches, try disabling this option.</source>
-        <translation>A ativação dessa opção garantirá que todos os quadros renderizados pelo console sejam exibidos na tela, a uma taxa consistente, para otimizar o ritmo dos quadros. Se você tiver um monitor com função GSync/FreeSync, ative essa opção. Se estiver tendo dificuldades para manter a velocidade total ou estiver recebendo falhas de áudio, tente desativar essa opção.</translation>
     </message>
     <message>
         <source>Reduces input latency by delaying the start of frame until closer to the presentation time. This may cause dropped frames on slower systems with higher frame time variance, if the buffer size is not sufficient.</source>
@@ -5229,7 +11976,7 @@ Clicar em Redefinir restaurará o número de série para o valor lido da imagem 
     </message>
     <message>
         <source>%1 ms</source>
-        <translation></translation>
+        <translation>%1 ms</translation>
     </message>
     <message>
         <source>Specifies the amount of buffer time added, which reduces the additional sleep time introduced. Higher values increase input latency, but decrease the risk of overrun, or missed frames. Lower values require faster hardware.</source>
@@ -5271,20 +12018,6 @@ Clicar em Redefinir restaurará o número de série para o valor lido da imagem 
         <source>Unlimited</source>
         <translation>Sem limite</translation>
     </message>
-    <message numerus="yes">
-        <source>Rewind for %n frame(s), lasting %1 second(s) will require %2MB of RAM and %3MB of VRAM.</source>
-        <translation>
-            <numerusform>Retroceder por %n quadro, durará %1 segundo o que exigirá pouco mais de %2MB de RAM e %3MB de V-RAM.</numerusform>
-            <numerusform></numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>Rewind for %n frame(s), lasting %1 second(s) will require %2MB of RAM.</source>
-        <translation>
-            <numerusform>Retroceder por %n quadro(s), duração %1 segundo(s) exigirá %2MB de RAM.</numerusform>
-            <numerusform></numerusform>
-        </translation>
-    </message>
     <message>
         <source>Rewind is disabled because runahead is enabled. Runahead will significantly increase system requirements.</source>
         <translation>O retrocesso não está ativado porque o pulo de quadros está ativado; Tenha em mente que ativando esta função poderá aumentar muito os requisitos do sistema. (Uso de RAM e V-RAM).</translation>
@@ -5295,11 +12028,11 @@ Clicar em Redefinir restaurará o número de série para o valor lido da imagem 
     </message>
     <message>
         <source> MB</source>
-        <translation> MB</translation>
+        <translation></translation>
     </message>
     <message>
         <source>Saves state periodically so you can rewind any mistakes while playing.</source>
-        <translation>Salva o estado periodicamente para que você possa desfazer erros enquanto joga.</translation>
+        <translation>Salva o estado periodicamente para que você possa retroceder qualquer erro durante a reprodução.</translation>
     </message>
     <message>
         <source>How often a rewind state will be created. Higher frequencies have greater system requirements.</source>
@@ -5307,26 +12040,125 @@ Clicar em Redefinir restaurará o número de série para o valor lido da imagem 
     </message>
     <message>
         <source>How much memory will be reserved for rewind states. Determines how far back you can rewind.</source>
-        <translation>Quantidade de memória reservada para estados de retrocesso. Determina até onde é possível retroceder.</translation>
+        <translation>Quantidade de memória reservada que será usada para retrocessos. Determinará quão longe o retrocesso poderá chegar.</translation>
     </message>
     <message>
         <source>A %1MB rewind buffer holds %n state(s), allowing you to rewind up to %2 second(s).</source>
-        <translation>Um buffer de retrocesso de %1MB armazena %n estado(s), permitindo retroceder até %2 segundo(s).</translation>
+        <translation>Um buffer de retrocesso de %1 MB armazena %n estado(s), permitindo retroceder até %2 segundo(s).</translation>
     </message>
     <message>
         <source>The rewind buffer is too small to hold a single state.</source>
-        <translation>O buffer de retrocesso é pequeno demais para armazenar um único estado.</translation>
+        <translation>O buffer de retrocesso é pequeno demais para comportar um único estado.</translation>
     </message>
     <message>
         <source>A {0} MB rewind buffer holds {1} states, allowing you to rewind up to {2:.2f} seconds.</source>
-        <translation>Um buffer de retrocesso de {0} MB armazena {1} estados, permitindo retroceder até {2:.2f} segundos.</translation>
+        <translation>Um armazenamento de retrocesso de {0} MB armazena {1} estados, permitindo retroceder até {2:.2f} segundos.</translation>
+    </message>
+</context>
+<context>
+    <name>FoldersSettingsWidget</name>
+    <message>
+        <source>Cache Directory</source>
+        <translation>Diretório de cache</translation>
+    </message>
+    <message>
+        <source>Used for storing compiled shaders, game list data, and downloaded achievement images.</source>
+        <translation>Utilizado para armazenar shaders compilados, dados da lista de jogos e imagens de conquistas baixadas.</translation>
+    </message>
+    <message>
+        <source>Cheats Directory</source>
+        <translation>Diretório de trapaças</translation>
+    </message>
+    <message>
+        <source>Stores cheat files (.cht) that you have created or imported. These are used in addition to the built-in cheat database.</source>
+        <translation>Armazena arquivos de modificação (.cht) que você criou ou importou. Eles são usados ​​em complemento ao banco de dados de patches integrado.</translation>
+    </message>
+    <message>
+        <source>Covers Directory</source>
+        <translation>Diretório de capas</translation>
+    </message>
+    <message>
+        <source>Used for storing covers in the game grid/Big Picture UIs.</source>
+        <translation>Usado para armazenar capas no modo grade e no modo tela grande.</translation>
+    </message>
+    <message>
+        <source>Game Icons Directory</source>
+        <translation>Diretório de ícones de jogos</translation>
+    </message>
+    <message>
+        <source>Stores game list icons extracted from memory card saves. A PNG named after a game&apos;s serial can be placed here to use a custom icon.</source>
+        <translation>Armazena ícones da lista de jogos extraídos de arquivos salvos no cartão de memória. É possível colocar aqui um arquivo PNG, nomeado com o código de série de um jogo, para utilizar um ícone personalizado.</translation>
+    </message>
+    <message>
+        <source>Game Settings Directory</source>
+        <translation>Diretório de configurações do jogo</translation>
+    </message>
+    <message>
+        <source>Stores per-game settings files, named by game serial.</source>
+        <translation>Armazena arquivos de configurações por jogo, nomeados de acordo com o número de série do jogo.</translation>
+    </message>
+    <message>
+        <source>Input Profiles Directory</source>
+        <translation>Diretório de perfis de entrada</translation>
+    </message>
+    <message>
+        <source>Stores controller input profiles.</source>
+        <translation>Armazena perfis de entrada de controle.</translation>
+    </message>
+    <message>
+        <source>Patches Directory</source>
+        <translation>Diretório de modificações</translation>
+    </message>
+    <message>
+        <source>Stores patch files (.cht) that you have created or imported. These are used in addition to the built-in patch database.</source>
+        <translation>Armazena arquivos de modificação (.cht) que você criou ou importou. Eles são usados ​​em complemento ao banco de dados de patches integrado.</translation>
+    </message>
+    <message>
+        <source>Shaders Directory</source>
+        <translation>Diretório de shaders</translation>
+    </message>
+    <message>
+        <source>Searched for post-processing shaders: GLSL shaders in this directory, ReShade shaders in reshade/Shaders, and slang presets in slang.</source>
+        <translation>Procurou por shaders de pós-processamento: shaders GLSL neste diretório, reshade em reshade/Shaders e predefinições no formato slang em slang.</translation>
+    </message>
+    <message>
+        <source>Subchannels Directory</source>
+        <translation>Diretório de subcanais</translation>
+    </message>
+    <message>
+        <source>Searched for SBI/LSD subchannel files, which are required by LibCrypt-protected games, when they are not found next to the disc image.</source>
+        <translation>Buscou por arquivos de subcanal SBI/LSD, necessários para jogos protegidos por LibCrypt, caso não sejam encontrados junto à imagem de disco.</translation>
+    </message>
+    <message>
+        <source>User Resources Directory</source>
+        <translation>Diretório de recursos para o usuário</translation>
+    </message>
+    <message>
+        <source>Files placed here override the bundled resources. Also used for custom themes and Big Picture backgrounds.</source>
+        <translation>Arquivos colocados aqui substituem os recursos padrões. Também são usados ​​para temas personalizados e planos de fundo do modo big picture.</translation>
+    </message>
+    <message>
+        <source>Browse...</source>
+        <translation>Buscar...</translation>
+    </message>
+    <message>
+        <source>More Options</source>
+        <translation>Mais opções</translation>
+    </message>
+    <message>
+        <source>Select %1</source>
+        <translation>Selecionar %1</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Padrão</translation>
     </message>
 </context>
 <context>
     <name>FullscreenUI</name>
     <message>
         <source>-</source>
-        <translation></translation>
+        <translation>-</translation>
     </message>
     <message>
         <source>1 Frame</source>
@@ -5473,10 +12305,6 @@ Clicar em Redefinir restaurará o número de série para o valor lido da imagem 
         <translation>Amoled</translation>
     </message>
     <message>
-        <source>All unofficial achievement progress for the current game will be removed. This cannot be undone.</source>
-        <translation>Todo o progresso não oficial das conquistas do jogo atual serão removidos. Essa ação não pode ser revertida.</translation>
-    </message>
-    <message>
         <source>Animate Messages</source>
         <translation>Animar mensagens</translation>
     </message>
@@ -5611,10 +12439,6 @@ Clicar em Redefinir restaurará o número de série para o valor lido da imagem 
     <message>
         <source>Adds a new shader to the chain.</source>
         <translation>Adiciona um novo shader à lista.</translation>
-    </message>
-    <message>
-        <source>Adds additional precision to PGXP data post-projection. May improve visuals in some games.</source>
-        <translation>Precisão adicional ao PGXP dados pós-projeção. Pode melhorar visualmente alguns jogos.</translation>
     </message>
     <message>
         <source>Animates windows opening/closing and changes between views in the Big Picture UI.</source>
@@ -6066,7 +12890,8 @@ Esta ação não pode ser desfeita.</translation>
     </message>
     <message>
         <source>Dark Ocean</source>
-        <translation></translation>
+        <translatorcomment>Nomes manter em Inglês</translatorcomment>
+        <translation>Dark Ocean</translation>
     </message>
     <message>
         <source>Dark Ruby</source>
@@ -6317,10 +13142,6 @@ Esta ação não pode ser desfeita.</translation>
         <translation>Velocidade da emulação</translation>
     </message>
     <message>
-        <source>Enable 8MB RAM</source>
-        <translation>Ativar 8 MB de RAM</translation>
-    </message>
-    <message>
         <source>Enable Achievements</source>
         <translation>Ativar conquistas</translation>
     </message>
@@ -6342,7 +13163,7 @@ Esta ação não pode ser desfeita.</translation>
     </message>
     <message>
         <source>Enable GPU-based validation when supported by the host&apos;s renderer API. Only for developer use.</source>
-        <translation>Habilita a validação baseada em GPU quando suportada pela API. &lt;strong&gt;do renderizador. Somente para uso do desenvolvedor.</translation>
+        <translation>Habilite a validação baseada em GPU quando suportada pela API de renderização do host. Apenas para uso por desenvolvedores.</translation>
     </message>
     <message>
         <source>Enable Overclocking</source>
@@ -6447,10 +13268,6 @@ Esta ação não pode ser desfeita.</translation>
     <message>
         <source>Encore Mode</source>
         <translation>Modo de repetição</translation>
-    </message>
-    <message>
-        <source>Ensures every frame generated is displayed for optimal pacing. Enable for variable refresh displays, such as GSync/FreeSync. Disable if you are having speed or sound issues.</source>
-        <translation>Garante que todos os quadros gerados sejam exibidos para otimizar o ritmo da emulação. Ative esta opção caso tenha monitores com função de  atualização variável, como GSync/FreeSync. Desative se estiver tendo problemas de velocidade ou de som.</translation>
     </message>
     <message>
         <source>Enter Value</source>
@@ -6626,6 +13443,14 @@ Error was:</source>
         <translation>Duração da mensagem de informação</translation>
     </message>
     <message>
+        <source>Installed RAM</source>
+        <translation>RAM instalada</translation>
+    </message>
+    <message>
+        <source>Installed VRAM</source>
+        <translation>VRAM instalada</translation>
+    </message>
+    <message>
         <source>Internal Resolution</source>
         <translation>Resolução interna</translation>
     </message>
@@ -6674,6 +13499,10 @@ Error was:</source>
         <translation>Modo de lista compacta</translation>
     </message>
     <message>
+        <source>List Icons</source>
+        <translation>Ícones em modo lista</translation>
+    </message>
+    <message>
         <source>Load Database Cheats</source>
         <translation>Carregar banco de dados de trapaças</translation>
     </message>
@@ -6718,6 +13547,14 @@ Por favor verifique seu nome de usuário e senha, e tente novamente.</translatio
         <translation>Plano de fundo do menu</translation>
     </message>
     <message>
+        <source>Menu Volume</source>
+        <translation>Volume do menu</translation>
+    </message>
+    <message>
+        <source>Midnight Amber</source>
+        <translation></translation>
+    </message>
+    <message>
         <source>Minimum Framebuffer Upload Height</source>
         <translation>Altura mínima da transferência do framebuffer</translation>
     </message>
@@ -6728,6 +13565,10 @@ Por favor verifique seu nome de usuário e senha, e tente novamente.</translatio
     <message>
         <source>Minimum: {}</source>
         <translation>Minímo: {}</translation>
+    </message>
+    <message>
+        <source>Mute Game Audio</source>
+        <translation>Silenciar áudio do jogo</translation>
     </message>
     <message>
         <source>Navigate</source>
@@ -6782,6 +13623,10 @@ Por favor verifique seu nome de usuário e senha, e tente novamente.</translatio
         <translation>Digite seu nome de usuário e senha para o retroachievements.org abaixo. Sua senha não será salva no DuckStation; será gerado e usado um token de acesso no lugar.</translation>
     </message>
     <message>
+        <source>Presents extra frames for effects such as black frame insertion.</source>
+        <translation>Oferece quadros extras para efeitos como a inserção de quadros pretos.</translation>
+    </message>
+    <message>
         <source>Press To Toggle</source>
         <translation>Pressione para alternar</translation>
     </message>
@@ -6790,8 +13635,16 @@ Por favor verifique seu nome de usuário e senha, e tente novamente.</translatio
         <translation>Pressão</translation>
     </message>
     <message>
+        <source>Prevents the game from producing any audible sound.</source>
+        <translation>Impede que o jogo emita qualquer som.</translation>
+    </message>
+    <message>
         <source>Removes all bindings for this controller port.</source>
         <translation>Remove todos os vínculos dessa porta do controle.</translation>
+    </message>
+    <message>
+        <source>Removes the scale of each object&apos;s transform from depth values. Fixes missing geometry in some games, but breaks others. Automatic uses the game database setting.</source>
+        <translation>Remove a escala da transformação de cada objeto dos valores de profundidade. Corrige a ausência de geometria em alguns jogos, mas causa problemas em outros. A opção &quot;Automático&quot; utiliza a configuração presente no banco de dados de jogos.</translation>
     </message>
     <message>
         <source>Replaces these settings with a previously saved controller preset.</source>
@@ -6800,6 +13653,22 @@ Por favor verifique seu nome de usuário e senha, e tente novamente.</translatio
     <message>
         <source>Reset Controller Settings</source>
         <translation>Redefinir as configurações do controle</translation>
+    </message>
+    <message>
+        <source>Reset SPU On Game Start</source>
+        <translation>Reiniciar SPU ao iniciar o jogo</translation>
+    </message>
+    <message>
+        <source>Reset Unpromoted Achievement</source>
+        <translation>Testar conquistas não populares</translation>
+    </message>
+    <message>
+        <source>Reset Unpromoted Achievement Unlocks</source>
+        <translation>Redefine desbloqueios de conquistas não conhecidas</translation>
+    </message>
+    <message>
+        <source>Resets the SPU when the game starts, removing leftover BIOS reverb echoes in games that do not initialize it. Has no effect when fast booting.</source>
+        <translation>Reinicia a SPU ao iniciar o jogo, removendo resquício do BIOS que permanecem em jogos que não inicializam. Não tem efeito ao utilizar a inicialização rápida.</translation>
     </message>
     <message>
         <source>Restart Game</source>
@@ -6820,6 +13689,14 @@ Por favor verifique seu nome de usuário e senha, e tente novamente.</translatio
     <message>
         <source>Return to the previous menu.</source>
         <translation>Retornar ao menu anterior.</translation>
+    </message>
+    <message>
+        <source>Rewind for {0} frames, lasting {1:.2f} seconds will require {2} of RAM and {3} of VRAM.</source>
+        <translation>Retroceder {0} quadros, com duração de {1:.2f} segundos, exigirá {2} de RAM e {3} de VRAM.</translation>
+    </message>
+    <message>
+        <source>Rewind for {0} frames, lasting {1:.2f} seconds will require {2} of RAM.</source>
+        <translation>Retroceder {0} quadros, com duração de {1:.2f} segundos, exigirá {2} de memória RAM.</translation>
     </message>
     <message>
         <source>Rewind is disabled because runahead is enabled. Runahead will significantly increase system requirements.</source>
@@ -6864,6 +13741,10 @@ Por favor verifique seu nome de usuário e senha, e tente novamente.</translatio
     <message>
         <source>Saves supported controllers by serial or device identity so bindings survive port and connection-order changes when possible.</source>
         <translation>Salva os controles compatíveis pelo número de série ou pela identidade do dispositivo, para que as configurações dos controles sejam mantidas mesmo com alterações na porta ou na ordem de conexão, quando possível.</translation>
+    </message>
+    <message>
+        <source>Scale Idle Timeout</source>
+        <translation>Tempo limite de inatividade para redimensionamento</translation>
     </message>
     <message>
         <source>Screen Margins</source>
@@ -6970,6 +13851,14 @@ Por favor verifique seu nome de usuário e senha, e tente novamente.</translatio
         <translation>Mostra o uso do CPU sequencialmente por sistema no topo superior direito da tela.</translation>
     </message>
     <message>
+        <source>Skip</source>
+        <translation>Pular</translation>
+    </message>
+    <message>
+        <source>Skips over the busy loop that games use to wait for vertical blank.</source>
+        <translation>Ignora o loop em que os jogos utilizam para aguardar o intervalo vertical.</translation>
+    </message>
+    <message>
         <source>Smooths out blockyness between colour transitions in 24-bit content, usually FMVs.</source>
         <translation>Suaviza a imagem entre as transições de cores em conteúdo de 24 bits, geralmente FMVs.</translation>
     </message>
@@ -7006,8 +13895,20 @@ Por favor verifique seu nome de usuário e senha, e tente novamente.</translatio
         <translation>Inicio: {}</translation>
     </message>
     <message>
+        <source>Step {} of {}</source>
+        <translation>Etapa {} de {}</translation>
+    </message>
+    <message>
+        <source>Stops games from timing out while waiting for vertical blank when overclocking.</source>
+        <translation>Impede que os jogos sofram timeout enquanto aguardam o intervalo de liberação vertical (v-blank) durante o overclock.</translation>
+    </message>
+    <message>
         <source>Stores the current settings to a controller preset.</source>
         <translation>Armazena as configurações atuais em uma predefinição de controle.</translation>
+    </message>
+    <message>
+        <source>Subframes</source>
+        <translation>Subquadros</translation>
     </message>
     <message>
         <source>Swap Gamepad Confirm/Cancel Buttons</source>
@@ -7018,16 +13919,8 @@ Por favor verifique seu nome de usuário e senha, e tente novamente.</translatio
         <translation>Troca os botões de confirmar/cancelar no controle, usando {0} para confirmar e {1} para cancelar.</translation>
     </message>
     <message>
-        <source>Synchronizes presentation of the console&apos;s frames to the host. GSync/FreeSync users should enable Optimal Frame Pacing instead.</source>
-        <translation>Sincroniza a apresentação dos quadros do console para o monitor. Quem faz o uso de GSync/FreeSync deve ativar o Otimização de quadros.</translation>
-    </message>
-    <message>
         <source>Textures Directory</source>
         <translation>Diretório de texturas</translation>
-    </message>
-    <message>
-        <source>Timing out in {:.0f} seconds...</source>
-        <translation>Tempo limite em {:.0f} segundos...</translation>
     </message>
     <message>
         <source>Toggle Fullscreen</source>
@@ -7091,7 +13984,7 @@ Por favor verifique seu nome de usuário e senha, e tente novamente.</translatio
     </message>
     <message>
         <source>%.1f ms</source>
-        <translation></translation>
+        <translation>%.1f ms</translation>
     </message>
     <message>
         <source>${filetitle}: Name component of the game&apos;s filename.</source>
@@ -7135,7 +14028,7 @@ Por favor verifique seu nome de usuário e senha, e tente novamente.</translatio
     </message>
     <message>
         <source>%u MB</source>
-        <translation></translation>
+        <translation>%u MB</translation>
     </message>
     <message>
         <source>A resume save state was found for this game, but it is corrupted and cannot be loaded:
@@ -7160,10 +14053,6 @@ Deseja excluir o save state e iniciar o jogo mesmo assim?</translation>
     <message>
         <source>Activates runahead when analog input changes, which significantly increases system requirements.</source>
         <translation>Ativa o pulo de quadro quando o controle muda para o modo analógico, o que aumenta significativamente os requisitos do sistema.</translation>
-    </message>
-    <message>
-        <source>Adjusts the emulation speed so the console&apos;s refresh rate matches the host when VSync is enabled.</source>
-        <translation>Ajusta a velocidade de emulação para que a taxa de atualização do console corresponda à do monitor do usuário quando o VSync estiver ativado.</translation>
     </message>
     <message>
         <source>Advanced Display Options</source>
@@ -7279,7 +14168,7 @@ Deseja excluir o save state e iniciar o jogo mesmo assim?</translation>
     </message>
     <message>
         <source>Dithering</source>
-        <translation></translation>
+        <translation>Dithering</translation>
     </message>
     <message>
         <source>Downloads all locked achievement badges while starting the game. This will reduce delays in the images being shown when unlocking achievements.</source>
@@ -7316,10 +14205,6 @@ Deseja excluir o save state e iniciar o jogo mesmo assim?</translation>
     <message>
         <source>Enables alignment and bus exceptions. Not needed for any known games.</source>
         <translation>Ativa o alinhamento e as exceções de barramento. Não é necessário para nenhum jogo conhecido.</translation>
-    </message>
-    <message>
-        <source>Enables an additional 6MB of RAM to obtain a total of 2+6 = 8MB, usually present on dev consoles.</source>
-        <translation>Permite um adicional de 6 MB de RAM para obter um total de 2+6 = 8 MB, geralmente presente em consoles de desenvolvimento.</translation>
     </message>
     <message>
         <source>Enables an additional three controller slots on each port. Not supported in all games.</source>
@@ -7710,10 +14595,6 @@ Deseja excluir o save state e iniciar o jogo mesmo assim?</translation>
         <translation>Modo multitap</translation>
     </message>
     <message>
-        <source>Mute All Sound</source>
-        <translation>Silenciar tudo</translation>
-    </message>
-    <message>
         <source>Mute CD Audio</source>
         <translation>Silenciar áudio CDs</translation>
     </message>
@@ -7724,6 +14605,78 @@ Deseja excluir o save state e iniciar o jogo mesmo assim?</translation>
     <message>
         <source>Fine Crop Amount</source>
         <translation>Ajuste fino do recorte</translation>
+    </message>
+    <message>
+        <source>Adds additional precision to PGXP data post-projection. May improve visuals in some games. Automatic uses the game database setting.</source>
+        <translation>Adiciona precisão extra aos dados do PGXP após a projeção. Pode melhorar o visual em alguns jogos. A opção &quot;automática&quot; utiliza a configuração presente no banco de dados de jogos.</translation>
+    </message>
+    <message>
+        <source>All unpromoted achievement progress for the current game will be removed. This cannot be undone.</source>
+        <translation>Todo o progresso de conquistas ainda não consolidado na partida atual será removido. Essa ação não pode ser desfeita.</translation>
+    </message>
+    <message>
+        <source>Applies changes to the displayed framebuffer partway through a frame. Needed for split-screen effects in some games, but causes tearing in others.</source>
+        <translation>Aplica alterações armazenadas no meio de um quadro. É necessário para efeitos de tela dividida em alguns jogos, mas causa distorção em outros.</translation>
+    </message>
+    <message>
+        <source>Asks for each button and axis of this controller in turn.</source>
+        <translation>Solicita, um a um, cada botão e eixo deste controle.</translation>
+    </message>
+    <message>
+        <source>Automatic Mapping Failed</source>
+        <translation>Falha no mapeamento automático</translation>
+    </message>
+    <message>
+        <source>BIOS Images</source>
+        <translation>Imagem do BIOS</translation>
+    </message>
+    <message>
+        <source>Bind All Buttons</source>
+        <translation>Atribuir todos os botões</translation>
+    </message>
+    <message>
+        <source>Brings later polygons closer to the camera, in millionths of depth. Reduces flickering of decals.</source>
+        <translation>Aproxima da câmera os polígonos renderizados posteriormente, em milionésimos de profundidade. Reduz a cintilação de decalques.</translation>
+    </message>
+    <message>
+        <source>Changes the amount of RAM installed in the emulated console. Retail games do not use extra RAM.</source>
+        <translation>Altera a quantidade de memória RAM instalada no console emulado. Jogos de varejo não utilizam memória RAM extra.</translation>
+    </message>
+    <message>
+        <source>Changes the amount of video RAM installed in the emulated console. Retail games do not use extra VRAM.</source>
+        <translation>Altera a quantidade de memória de vídeo (VRAM) instalada no console emulado. Jogos comerciais não utilizam VRAM adicional.</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>Limpar</translation>
+    </message>
+    <message>
+        <source>Clear Binding</source>
+        <translation>Limpar atribuição</translation>
+    </message>
+    <message>
+        <source>Controls the volume of sound effects played by the Big Picture UI and achievement notifications.</source>
+        <translation>Controla o volume dos efeitos sonoros reproduzidos pela interface Big Picture e das notificações de conquistas.</translation>
+    </message>
+    <message>
+        <source>Depth Bias</source>
+        <translation>Desvio de profundidade</translation>
+    </message>
+    <message>
+        <source>Determines the image shown next to each game in the list view.</source>
+        <translation>Define a imagem exibida ao lado de cada jogo na visualização em lista.</translation>
+    </message>
+    <message>
+        <source>Enable Recompiler Idle Loop Fast Forward</source>
+        <translation>Ativar avanço rápido do loop de ociosidade no recompilador</translation>
+    </message>
+    <message>
+        <source>Fast Forward While Loading</source>
+        <translation>Avanço rápido durante o carregamento</translation>
+    </message>
+    <message>
+        <source>Fast forwards when the game stops updating the screen while reading from the disc. Does not apply to animated loading screens.</source>
+        <translation>Avança rapidamente nos momentos em que o jogo para de atualizar a tela durante a leitura do disco. Não se aplica a telas de carregamento animadas.</translation>
     </message>
     <message>
         <source>Fine Crop Mode</source>
@@ -7739,7 +14692,11 @@ Deseja excluir o save state e iniciar o jogo mesmo assim?</translation>
     </message>
     <message>
         <source>Global</source>
-        <translation></translation>
+        <translation>Global</translation>
+    </message>
+    <message>
+        <source>Grid View</source>
+        <translation>Visualização em grade</translation>
     </message>
     <message>
         <source>Hardcore mode will not be enabled until the game is restarted. Do you want to restart the game now?</source>
@@ -7758,16 +14715,24 @@ Deseja excluir o save state e iniciar o jogo mesmo assim?</translation>
         <translation>Instalar BIOS</translation>
     </message>
     <message>
+        <source>Loading Game List...</source>
+        <translation>Carregando lista de jogos...</translation>
+    </message>
+    <message>
         <source>Login token generated {}</source>
         <translation>Token de conexão gerado {}</translation>
     </message>
     <message>
         <source>Macro {}</source>
-        <translation></translation>
+        <translation>Macro {}</translation>
     </message>
     <message>
         <source>Message Location</source>
         <translation>Localização da mensagem</translation>
+    </message>
+    <message>
+        <source>Mid-Frame Scanout</source>
+        <translation>Varredura no meio do quadro</translation>
     </message>
     <message>
         <source>Move Cursor</source>
@@ -7775,7 +14740,7 @@ Deseja excluir o save state e iniciar o jogo mesmo assim?</translation>
     </message>
     <message>
         <source>N/A</source>
-        <translation></translation>
+        <translation>N/A</translation>
     </message>
     <message>
         <source>No controller presets available.</source>
@@ -7810,6 +14775,10 @@ Deseja excluir o save state e iniciar o jogo mesmo assim?</translation>
         <translation>Nenhuma (velocidade normal)</translation>
     </message>
     <message>
+        <source>Normalize Depth Scale</source>
+        <translation>Normalizar escala de profundidade</translation>
+    </message>
+    <message>
         <source>Not Logged In</source>
         <translation>Não conectado</translation>
     </message>
@@ -7831,7 +14800,7 @@ Deseja excluir o save state e iniciar o jogo mesmo assim?</translation>
     </message>
     <message>
         <source>OK</source>
-        <translation></translation>
+        <translation>OK</translation>
     </message>
     <message>
         <source>OSD Scale</source>
@@ -7971,11 +14940,11 @@ Deseja excluir o save state e iniciar o jogo mesmo assim?</translation>
     </message>
     <message>
         <source>Pinky Pals</source>
-        <translation></translation>
+        <translation>Pinky Pals</translation>
     </message>
     <message>
         <source>PlayStation</source>
-        <translation></translation>
+        <translation>PlayStation</translation>
     </message>
     <message>
         <source>Plays sound effects for events such as achievement unlocks and leaderboard submissions.</source>
@@ -8082,12 +15051,8 @@ Deseja excluir o save state e iniciar o jogo mesmo assim?</translation>
         <translation>Redefinir desbloqueio</translation>
     </message>
     <message>
-        <source>Reset Unofficial Achievement</source>
-        <translation>Redefinir conquista não oficial</translation>
-    </message>
-    <message>
-        <source>Reset Unofficial Achievement Unlocks</source>
-        <translation>Redefinir desbloqueios não oficiais de conquistas</translation>
+        <source>Runs the game very slightly faster or slower to match your display&apos;s refresh rate when VSync is on. Turn this off with GSync/FreeSync displays.</source>
+        <translation>Executa o jogo de forma ligeiramente mais rápida ou mais lenta para corresponder à taxa de atualização da sua tela quando o VSync está ativado. Desative essa opção caso utilize telas com G-Sync ou FreeSync.</translation>
     </message>
     <message>
         <source>Save</source>
@@ -8135,11 +15100,27 @@ Deseja excluir o save state e iniciar o jogo mesmo assim?</translation>
     </message>
     <message>
         <source>Serial (*)</source>
-        <translation></translation>
+        <translation>Número de série (*)</translation>
     </message>
     <message>
         <source>Serial:</source>
         <translation>Serial:</translation>
+    </message>
+    <message>
+        <source>Show Frame Number</source>
+        <translation>Exibir número do quadro</translation>
+    </message>
+    <message>
+        <source>Shows every frame the game draws, evenly spaced. Only turn this off if your computer can&apos;t keep the game at full speed, and you&apos;re getting stuttering or crackling sound.</source>
+        <translation>Exibe todos os quadros que o jogo renderiza, com espaçamento uniforme. Desative essa opção apenas se o seu computador não conseguir manter o jogo na velocidade máxima e você estiver enfrentando travamentos ou ruídos no áudio.</translation>
+    </message>
+    <message>
+        <source>Shows the game list as a grid instead of a vertical list.</source>
+        <translation>Exibe a lista de jogos em formato de grade, em vez de uma lista vertical.</translation>
+    </message>
+    <message>
+        <source>Shows the number of the current frame in the top-right corner of the display.</source>
+        <translation>Exibe o número do quadro atual no canto superior direito da tela.</translation>
     </message>
     <message>
         <source>Start In Big Picture Mode</source>
@@ -8174,20 +15155,8 @@ Deseja excluir o save state e iniciar o jogo mesmo assim?</translation>
         <translation>Faixa</translation>
     </message>
     <message>
-        <source>Track Unofficial Achievements</source>
-        <translation>Acompanhar conquistas não oficiais</translation>
-    </message>
-    <message>
         <source>Track hash copied to clipboard.</source>
         <translation>Código hash da faixa foi copiado para a área de transferência.</translation>
-    </message>
-    <message>
-        <source>Unofficial achievement unlock reset.</source>
-        <translation>Redefinição de desbloqueios de conquistas não oficiais.</translation>
-    </message>
-    <message>
-        <source>Unofficial achievement unlocks reset.</source>
-        <translation>Redefinição de desbloqueios de conquistas não oficiais.</translation>
     </message>
     <message>
         <source>Update Database</source>
@@ -8202,6 +15171,14 @@ Deseja excluir o save state e iniciar o jogo mesmo assim?</translation>
         <translation>Usar este diretório</translation>
     </message>
     <message>
+        <source>Uses PGXP for all instructions, not just memory operations. Automatic uses the game database setting.</source>
+        <translation>Utiliza o PGXP para todas as instruções, não apenas para operações de memória. A opção &quot;automática&quot; utiliza a configuração do banco de dados de jogos.</translation>
+    </message>
+    <message>
+        <source>Uses screen positions to resolve PGXP data. May improve visuals in some games. Automatic uses the game database setting.</source>
+        <translation>Utiliza posições na tela para processar os dados do PGXP. Pode melhorar o visual em alguns jogos. A opção &quot;Automático&quot; utiliza a configuração presente no banco de dados de jogos.</translation>
+    </message>
+    <message>
         <source>Verify</source>
         <translation>Verificar</translation>
     </message>
@@ -8210,16 +15187,12 @@ Deseja excluir o save state e iniciar o jogo mesmo assim?</translation>
         <translation>Verificando imagem</translation>
     </message>
     <message>
-        <source>Web Cache Size: {0} MB ({1} MB in {2} objects)</source>
-        <translation>Tamanho do cachê da Web: {0} MB ({1} MB em {2} objetos)</translation>
+        <source>Waits for your display to refresh before showing each frame, which stops tearing. Leave this on with GSync/FreeSync displays too.</source>
+        <translation>Aguarda a atualização da sua tela antes de exibir cada quadro, o que evita o *tearing* (rompimento da imagem). Mantenha essa opção ativada também ao usar monitores com G-Sync/FreeSync.</translation>
     </message>
     <message>
         <source>Web cache cleared.</source>
         <translation>Cachê da Web limpo.</translation>
-    </message>
-    <message>
-        <source>When enabled, DuckStation will track unofficial achievements. Unlocks will be saved locally and not sent to RetroAchievements.</source>
-        <translation>Quando ativado, o DuckStation registrará conquistas não oficiais. As conquistas serão salvas localmente e não serão enviadas para o RetroAchievements.</translation>
     </message>
     <message>
         <source>When enabled, the legacy global save state slots will be available. These slots are independent of the current game.</source>
@@ -8244,14 +15217,6 @@ Deseja excluir o save state e iniciar o jogo mesmo assim?</translation>
     <message>
         <source>Restore Defaults</source>
         <translation>Restaurar padrões</translation>
-    </message>
-    <message>
-        <source>Rewind for {0} frames, lasting {1:.2f} seconds will require {2} MB of RAM and {3} MB of VRAM.</source>
-        <translation>Rebobinar para {0} quadros, com duração de {1:.2f} segundos, exigirá até {2} MB de RAM e {3} MB de VRAM.</translation>
-    </message>
-    <message>
-        <source>Rewind for {0} frames, lasting {1:.2f} seconds will require {2} MB of RAM.</source>
-        <translation>Rebobinar para {0} quadros, com duração de {1:.2f} segundos, exigirá até {2} MB de RAM.</translation>
     </message>
     <message>
         <source>Right: </source>
@@ -8374,12 +15339,24 @@ Deseja excluir o save state e iniciar o jogo mesmo assim?</translation>
         <translation>Superior: </translation>
     </message>
     <message>
+        <source>Track Unpromoted Achievements</source>
+        <translation>Testar conquistas não populares</translation>
+    </message>
+    <message>
         <source>Tries to detect FMVs and disable read speedup during games that don&apos;t use XA streaming audio.</source>
         <translation>Tenta detectar FMVs e desativar o aumento da velocidade de leitura durante jogos que não utilizam áudio streaming XA.</translation>
     </message>
     <message>
         <source>Unpin from OSD</source>
         <translation>Desafixar da tela</translation>
+    </message>
+    <message>
+        <source>Unpromoted achievement unlock reset.</source>
+        <translation>Redefinição de desbloqueio de conquistas não conhecidas.</translation>
+    </message>
+    <message>
+        <source>Unpromoted achievement unlocks reset.</source>
+        <translation>O desbloqueio de uma conquista não promovida é redefinido.</translation>
     </message>
     <message>
         <source>Update Progress</source>
@@ -8446,8 +15423,16 @@ Deseja excluir o save state e iniciar o jogo mesmo assim?</translation>
         <translation>Duração da mensagem de alerta</translation>
     </message>
     <message>
+        <source>Web Cache Size: {0} ({1} in {2} objects)</source>
+        <translation>Tamanho do cache da Web: {0} ({1} em {2} objetos)</translation>
+    </message>
+    <message>
         <source>When Big Picture mode is started, the game list will be displayed instead of the main menu.</source>
         <translation>Quando o modo Tela cheia for iniciado, a lista de jogos será exibida em vez do menu principal.</translation>
+    </message>
+    <message>
+        <source>When enabled, DuckStation will track unpromoted achievements. Unlocks will be saved locally and not sent to RetroAchievements.</source>
+        <translation>Quando ativado, o DuckStation rastreará conquistas não conhecidas. As conquistas desbloqueadas serão salvas localmente e não enviadas ao RetroAchievements.</translation>
     </message>
     <message>
         <source>Window Animations</source>
@@ -8459,7 +15444,7 @@ Deseja excluir o save state e iniciar o jogo mesmo assim?</translation>
     </message>
     <message>
         <source>Xbox</source>
-        <translation></translation>
+        <translation>Xbox</translation>
     </message>
     <message>
         <source>Yes</source>
@@ -8484,10 +15469,6 @@ Deseja {1} mesmo assim?</translation>
     <message>
         <source>Preserve Projection Precision</source>
         <translation>Preservar precisão e projeção</translation>
-    </message>
-    <message>
-        <source>Prevents the emulator from producing any audible sound.</source>
-        <translation>Silencia totalmente o emulador.</translation>
     </message>
     <message>
         <source>Prevents the screen saver from activating and the host from sleeping while emulation is running.</source>
@@ -8722,10 +15703,6 @@ Deseja {1} mesmo assim?</translation>
         <translation>Sessão: {}</translation>
     </message>
     <message>
-        <source>Set Input Binding</source>
-        <translation>Definir atribuição de entrada</translation>
-    </message>
-    <message>
         <source>Sets a threshold for discarding precise values when exceeded. May help with glitches in some games.</source>
         <translation>Define um limite para descartar valores quando excedido. Pode ajudar com falhas em alguns jogos.</translation>
     </message>
@@ -8919,7 +15896,7 @@ Deseja {1} mesmo assim?</translation>
     </message>
     <message>
         <source>Stage {}: {}</source>
-        <translation></translation>
+        <translation>Stage {}: {}</translation>
     </message>
     <message>
         <source>Start BIOS</source>
@@ -9038,10 +16015,6 @@ Deseja {1} mesmo assim?</translation>
         <translation>Usar modo software para releituras</translation>
     </message>
     <message>
-        <source>Uses PGXP for all instructions, not just memory operations.</source>
-        <translation>Usa PGXP para todas as instruções, não apenas para operações de memória.</translation>
-    </message>
-    <message>
         <source>Uses a blit presentation model instead of flipping. This may be needed on some systems.</source>
         <translation>Usa um modelo de apresentação blit em vez de flipping.</translation>
     </message>
@@ -9060,10 +16033,6 @@ Deseja {1} mesmo assim?</translation>
     <message>
         <source>Uses perspective-correct interpolation for texture coordinates, straightening out warped textures.</source>
         <translation>Usa interpolação com correção de perspectiva para coordenadas de textura, endireitando texturas distorcidas.</translation>
-    </message>
-    <message>
-        <source>Uses screen positions to resolve PGXP data. May improve visuals in some games.</source>
-        <translation>Usa as posições da tela para resolver os dados do PGXP. Pode melhorar o visual em alguns jogos.</translation>
     </message>
     <message>
         <source>WARNING: Your game is still saving to the memory card. Continuing to {0} may IRREVERSIBLY DESTROY YOUR MEMORY CARD. We recommend resuming your game and waiting 5 seconds for it to finish saving.
@@ -9143,51 +16112,39 @@ Deseja fazer {0} mesmo assim?</translation>
     </message>
     <message>
         <source>%d ms</source>
-        <translation></translation>
+        <translation>%d ms</translation>
     </message>
     <message numerus="yes">
         <source>%n seconds remaining</source>
         <comment>Loading time</comment>
         <translation>
+            <numerusform>%n segundo restante</numerusform>
             <numerusform>%n segundos restantes</numerusform>
-            <numerusform></numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n minutes remaining</source>
         <comment>Loading time</comment>
         <translation>
+            <numerusform>%n minuto restante</numerusform>
             <numerusform>%n minutos restantes</numerusform>
-            <numerusform></numerusform>
         </translation>
     </message>
     <message>
-        <source>%d MB</source>
-        <translation>%d MB</translation>
-    </message>
-    <message>
         <source>Change State</source>
-        <translation>Mudar estado</translation>
+        <translation>Alterar estado</translation>
     </message>
     <message>
         <source>Fast Scroll</source>
         <translation>Rolagem rápida</translation>
     </message>
     <message>
-        <source>Rewind states could not be allocated.</source>
-        <translation>Não foi possível alocar os estados de retrocesso.</translation>
-    </message>
-    <message>
-        <source>Grid View</source>
-        <translation>Visualização em grade</translation>
+        <source>%d MB</source>
+        <translation></translation>
     </message>
     <message>
         <source>How much memory will be reserved for rewind states. Determines how far back you can rewind.</source>
-        <translation>Quantidade de memória reservada para estados de retrocesso. Determina até onde é possível retroceder.</translation>
-    </message>
-    <message>
-        <source>Loading Game List...</source>
-        <translation>Carregando lista de jogos...</translation>
+        <translation>Quanto de memória será reservado para os estados de retrocesso determina até que ponto no passado você pode retroceder.</translation>
     </message>
     <message>
         <source>No rewind states are available yet.</source>
@@ -9195,15 +16152,11 @@ Deseja fazer {0} mesmo assim?</translation>
     </message>
     <message>
         <source>Rewind</source>
-        <translation>Retroceder</translation>
+        <translation>Rebobinar</translation>
     </message>
     <message>
         <source>Rewind Buffer Size</source>
-        <translation>Tamanho do buffer de retrocesso</translation>
-    </message>
-    <message>
-        <source>Shows the game list as a grid instead of a vertical list.</source>
-        <translation>Exibe a lista de jogos como uma grade em vez de uma lista vertical.</translation>
+        <translation>Tamanho do retrocesso</translation>
     </message>
     <message>
         <source>State {0} of {1} (frame {2})</source>
@@ -9211,19 +16164,19 @@ Deseja fazer {0} mesmo assim?</translation>
     </message>
     <message>
         <source>The rewind buffer is too small to hold a single state.</source>
-        <translation>O buffer de retrocesso é pequeno demais para armazenar um único estado.</translation>
+        <translation>O buffer de retrocesso é pequeno demais para comportar um único estado.</translation>
     </message>
     <message>
-        <source>Automatic Mapping Failed</source>
-        <translation>Falha no mapeamento automático</translation>
+        <source>Rewind states could not be allocated.</source>
+        <translation>Não foi possível alocar os estados de retrocesso.</translation>
     </message>
-    <message>
-        <source>Show Frame Number</source>
-        <translation>Mostrar número do quadro</translation>
-    </message>
-    <message>
-        <source>Shows the number of the current frame in the top-right corner of the display.</source>
-        <translation>Mostra o número do quadro atual no canto superior direito da tela.</translation>
+    <message numerus="yes">
+        <source>%n Frames</source>
+        <comment>Subframe count</comment>
+        <translation>
+            <numerusform>%n Quadros</numerusform>
+            <numerusform></numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -9363,8 +16316,8 @@ Deseja fazer {0} mesmo assim?</translation>
         <source>%n replacement textures found.</source>
         <comment>Replacement texture count</comment>
         <translation>
+            <numerusform>%n textura personalida encontrada.</numerusform>
             <numerusform>%n texturas personalidas encontradas.</numerusform>
-            <numerusform></numerusform>
         </translation>
     </message>
     <message>
@@ -9457,6 +16410,42 @@ Deseja fazer {0} mesmo assim?</translation>
         <source>Edit Choices...</source>
         <translation>Editar escolhas...</translation>
     </message>
+    <message>
+        <source>Setting Overrides</source>
+        <translation>Substituição de configurações</translation>
+    </message>
+    <message>
+        <source>Aspect Ratio:</source>
+        <translation>Razão de aspecto:</translation>
+    </message>
+    <message>
+        <source>CPU Overclock:</source>
+        <translation>Overclock de CPU:</translation>
+    </message>
+    <message>
+        <source>%</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>RAM Size:</source>
+        <translation>Tamanho da memória:</translation>
+    </message>
+    <message>
+        <source>VRAM Size:</source>
+        <translation>Memória de vídeo:</translation>
+    </message>
+    <message>
+        <source>Disable Widescreen Rendering</source>
+        <translation>Desativar renderização em tela panorâmica</translation>
+    </message>
+    <message>
+        <source>Disallow in Hardcore Mode</source>
+        <translation>Desativar no modo dificílimo</translation>
+    </message>
+    <message>
+        <source>Force PGXP Preserve Projection Precision</source>
+        <translation>Forçar PGXP</translation>
+    </message>
 </context>
 <context>
     <name>GameCheatSettingsWidget</name>
@@ -9542,7 +16531,7 @@ Deseja ativar as trapaças agora?</translation>
     </message>
     <message>
         <source>PCSXR/Libretro Cheat Files (*.cht *.txt);;All Files (*.*)</source>
-        <translation>PCSXR/Libretro arquivos de trapaça (*.cht);;Todos os arquivos (*.*)</translation>
+        <translation>PCSXR/Libretro arquivos de trapaça (*.cht *.txt);;Todos os arquivos (*.*)</translation>
     </message>
     <message>
         <source>Import Cheats</source>
@@ -9582,7 +16571,7 @@ Deseja ativar as trapaças agora?</translation>
     </message>
     <message>
         <source>PCSXR Cheat Files (*.cht);;All Files (*.*)</source>
-        <translation>Arquivos suportados (*.cht *.txt);;Todos os tipos de arquivo (*.*)</translation>
+        <translation>Arquivos suportados (*.cht);;Todos os tipos de arquivo (*.*)</translation>
     </message>
     <message>
         <source>Export Cheats</source>
@@ -9628,7 +16617,7 @@ Tem certeza de que deseja continuar?</translation>
     <message>
         <source>Force Deinterlacing</source>
         <comment>GameDatabase::Trait</comment>
-        <translation></translation>
+        <translation>Forçar desentrelaçamento</translation>
     </message>
     <message>
         <source>Force Full Boot</source>
@@ -9718,6 +16707,11 @@ Tem certeza de que deseja continuar?</translation>
         <source>Disable Multitap</source>
         <comment>GameDatabase::Trait</comment>
         <translation>Desativar Multitap</translation>
+    </message>
+    <message>
+        <source>Disable Fast Forward While Loading</source>
+        <comment>GameDatabase::Trait</comment>
+        <translation>Desativar avanço rápido durante o carregamento</translation>
     </message>
     <message>
         <source>Disable CD-ROM Read Speedup</source>
@@ -9840,6 +16834,11 @@ Tem certeza de que deseja continuar?</translation>
         <translation>Filtro de transferência</translation>
     </message>
     <message>
+        <source>Force Mid-Frame Scanout</source>
+        <comment>GameDatabase::Trait</comment>
+        <translation>Forçar varredura de quadro intermediário</translation>
+    </message>
+    <message>
         <source>Fast boot disabled.</source>
         <translation>Inicialização rápida desativada.</translation>
     </message>
@@ -9864,8 +16863,12 @@ Tem certeza de que deseja continuar?</translation>
         <translation>Correção de perspectiva de cores desativadas.</translation>
     </message>
     <message>
-        <source>PGXP preserve projection precision disabled.</source>
-        <translation>Correção de projeção precisa desativado.</translation>
+        <source>PGXP Vertex Cache is required for this game, but it is disabled. This may cause rendering errors.</source>
+        <translation>O PGXP vertex cache é necessário para este jogo, mas está desativado. Pode causar erros de renderização.</translation>
+    </message>
+    <message>
+        <source>PGXP CPU mode is required for this game, but it is disabled. This may cause rendering errors.</source>
+        <translation>O modo PGXP do CPU é necessário para este jogo, mas está desativado. Isso pode causar erros de renderização.</translation>
     </message>
     <message>
         <source>PGXP vertex cache enabled.</source>
@@ -9952,8 +16955,25 @@ Tem certeza de que deseja continuar?</translation>
         <translation>Banco de dados::Comportamento</translation>
     </message>
     <message>
+        <source>Reset SPU On Game Start</source>
+        <comment>GameDatabase::Trait</comment>
+        <translation>Reiniciar SPU ao iniciar o jogo</translation>
+    </message>
+    <message>
         <source>Fast forward memory card access disabled.</source>
         <translation>Acesso ao cartão de memória desativado.</translation>
+    </message>
+    <message>
+        <source>Fast forward while loading disabled.</source>
+        <translation>Avanço rápido desativado durante o carregamento.</translation>
+    </message>
+    <message>
+        <source>PGXP preserve projection precision differs from the game database setting. This may cause rendering errors.</source>
+        <translation>A configuração de preservação da precisão de projeção do PGXP difere daquela definida no banco de dados de jogos. Isso pode causar erros de renderização.</translation>
+    </message>
+    <message>
+        <source>PGXP depth normalization differs from the game database setting. This may cause rendering errors.</source>
+        <translation>A normalização de profundidade do PGXP difere da configuração do banco de dados de jogos. Isso pode causar erros de renderização.</translation>
     </message>
     <message>
         <source>Please configure a supported controller from the following list:</source>
@@ -10052,10 +17072,6 @@ Tem certeza de que deseja continuar?</translation>
         <translation>Ciclos de velocidade máxima de leitura de CD-ROM</translation>
     </message>
     <message>
-        <source>GPU FIFO Size</source>
-        <translation>Tamanho de FIFO da GPU</translation>
-    </message>
-    <message>
         <source>GPU Max Runahead</source>
         <translation>Execução máxima antecipada da GPU</translation>
     </message>
@@ -10066,6 +17082,14 @@ Tem certeza de que deseja continuar?</translation>
     <message>
         <source>Filter Framebuffer Uploads Minimum Height</source>
         <translation>Filtro de transferência miníma de altura</translation>
+    </message>
+    <message>
+        <source>PGXP Depth Bias</source>
+        <translation>Desvio de profundidade PGXP</translation>
+    </message>
+    <message>
+        <source>PGXP Depth Normalization</source>
+        <translation>Normalização de profundidade PGXP</translation>
     </message>
     <message>
         <source>Verifying Image</source>
@@ -10126,7 +17150,7 @@ CD de áudio</translation>
     <message>
         <source>PS-EXE</source>
         <comment>EntryType</comment>
-        <translation></translation>
+        <translation>PS-EXE</translation>
     </message>
     <message>
         <source>Playlist</source>
@@ -10136,27 +17160,7 @@ CD de áudio</translation>
     <message>
         <source>PSF</source>
         <comment>EntryType</comment>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Scanning directory &apos;{}&apos;...</source>
-        <translation>Varrendo diretório &apos;{}&apos;...</translation>
-    </message>
-    <message>
-        <source>Scanning &apos;{}&apos;...</source>
-        <translation>Varredura &apos;{}&apos;...</translation>
-    </message>
-    <message>
-        <source>URL template must contain at least one of ${title}, ${localizedtitle}, ${savetitle}, ${filetitle}, or ${serial}.</source>
-        <translation>O modelo de link deve conter pelo menos um dos seguintes elementos: ${title}, ${savetitle}, ${filetitle} ou ${serial}.</translation>
-    </message>
-    <message>
-        <source>Unknown</source>
-        <translation>Desconhecido</translation>
-    </message>
-    <message>
-        <source>No URLs to download enumerated.</source>
-        <translation>Nenhuma URL para download listado.</translation>
+        <translation>PSF</translation>
     </message>
     <message>
         <source>Type</source>
@@ -10176,12 +17180,12 @@ CD de áudio</translation>
     <message>
         <source>File Title</source>
         <comment>Column</comment>
-        <translation>Título do arquivo</translation>
+        <translation>Título do jogo (na pasta)</translation>
     </message>
     <message>
         <source>Developer</source>
         <comment>Column</comment>
-        <translation>Desenvolvedor</translation>
+        <translation>Desenvolvido por</translation>
     </message>
     <message>
         <source>Publisher</source>
@@ -10191,7 +17195,7 @@ CD de áudio</translation>
     <message>
         <source>Genre</source>
         <comment>Column</comment>
-        <translation>Gênero</translation>
+        <translation>Genêro</translation>
     </message>
     <message>
         <source>Year</source>
@@ -10221,7 +17225,7 @@ CD de áudio</translation>
     <message>
         <source>Data Size</source>
         <comment>Column</comment>
-        <translation>Tamanho dos dados</translation>
+        <translation>Tamanho</translation>
     </message>
     <message>
         <source>Region</source>
@@ -10238,6 +17242,51 @@ CD de áudio</translation>
         <comment>Column</comment>
         <translation>Compatibilidade</translation>
     </message>
+    <message>
+        <source>None</source>
+        <comment>IconSource</comment>
+        <translation>Nenhum</translation>
+    </message>
+    <message>
+        <source>Cover</source>
+        <comment>IconSource</comment>
+        <translation>Capa</translation>
+    </message>
+    <message>
+        <source>Memory Cards</source>
+        <comment>IconSource</comment>
+        <translation>Cartões de memória</translation>
+    </message>
+    <message>
+        <source>RetroAchievements</source>
+        <comment>IconSource</comment>
+        <translation>Retroachievements</translation>
+    </message>
+    <message>
+        <source>Scanning directory &apos;{}&apos;...</source>
+        <translation>Varrendo diretório &apos;{}&apos;...</translation>
+    </message>
+    <message>
+        <source>Scanning &apos;{}&apos;...</source>
+        <translation>Varredura &apos;{}&apos;...</translation>
+    </message>
+    <message>
+        <source>URL template must contain at least one of ${title}, ${localizedtitle}, ${savetitle}, ${filetitle}, or ${serial}.</source>
+        <translation>O modelo de URL deve conter pelo menos um dos seguintes elementos: ${title}, ${localizedtitle}, ${savetitle}, ${filetitle} ou ${serial}.</translation>
+    </message>
+    <message>
+        <source>Unknown</source>
+        <translation>Desconhecido</translation>
+    </message>
+    <message>
+        <source>No URLs to download enumerated.</source>
+        <translation>Nenhuma URL para download listado.</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <comment>IconSource</comment>
+        <translation>Automático</translation>
+    </message>
 </context>
 <context>
     <name>GameListModel</name>
@@ -10252,6 +17301,10 @@ CD de áudio</translation>
     <message>
         <source>%1 unlocked in hardcore mode</source>
         <translation>%1 desbloqueado no modo hardcore</translation>
+    </message>
+    <message>
+        <source>Icon</source>
+        <translation>Ícone</translation>
     </message>
 </context>
 <context>
@@ -10284,14 +17337,6 @@ CD de áudio</translation>
         <translation>Caminhos excluídos (não será feita busca por jogos)</translation>
     </message>
     <message>
-        <source>File...</source>
-        <translation>Arquivo...</translation>
-    </message>
-    <message>
-        <source>Folder...</source>
-        <translation>Pasta...</translation>
-    </message>
-    <message>
         <source>Scan For New Games</source>
         <translation>Examinar por novos jogos</translation>
     </message>
@@ -10300,8 +17345,40 @@ CD de áudio</translation>
         <translation>Examinar tudo</translation>
     </message>
     <message>
+        <source>Search Directories</source>
+        <translation>Pesquisar diretórios</translation>
+    </message>
+    <message>
+        <source>Directories which will be scanned for games. Enable Scan Recursively to also search subdirectories, which takes longer but finds games stored in nested folders. Folders can also be dragged here from your file manager.</source>
+        <translation>Diretórios que serão verificados por jogos. Ative a opção de verificação recursiva para pesquisar também em subdiretórios; isso leva mais tempo, mas permite encontrar jogos armazenados em pastas aninhadas. Você também pode arrastar pastas para cá a partir do seu gerenciador de arquivos.</translation>
+    </message>
+    <message>
+        <source>Excluded Paths</source>
+        <translation>Caminhos ignorados</translation>
+    </message>
+    <message>
+        <source>Files and directories which will be skipped when scanning for games, for example images you do not want to appear in the game list. Files and folders can also be dragged here from your file manager.</source>
+        <translation>Arquivos e diretórios que serão ignorados durante a busca por jogos; por exemplo, imagens que você não deseja que apareçam na lista de jogos. Arquivos e pastas também podem ser arrastados para cá a partir do seu gerenciador de arquivos.</translation>
+    </message>
+    <message>
+        <source>Scans the search directories for files which are not already in the game list. Previously-scanned games are loaded from the cache, so this is usually quick.</source>
+        <translation>Examina os diretórios de busca em busca de arquivos que ainda não constam na lista de jogos. Jogos examinados anteriormente são carregados a partir do cache, por isso o processo costuma ser rápido.</translation>
+    </message>
+    <message>
+        <source>Discards the game list cache and scans every file in the search directories again. Use this if game details such as titles or serials are incorrect. May take a while for large collections.</source>
+        <translation>Descartar o cache da lista de jogos e verificar novamente todos os arquivos nos diretórios de busca. Utilize esta opção caso detalhes dos jogos, como títulos ou números de série, estejam incorretos. O processo pode levar algum tempo no caso de coleções grandes.</translation>
+    </message>
+    <message>
         <source>Open Directory...</source>
         <translation>Abrir diretório...</translation>
+    </message>
+    <message>
+        <source>No search directories. Add a folder, or drag one here, to choose where your games are stored.</source>
+        <translation>Nenhum diretório de busca. Adicione uma pasta, ou arraste uma para cá, para definir onde seus jogos serão armazenados.</translation>
+    </message>
+    <message>
+        <source>No excluded paths. Files or folders added here will be skipped when scanning.</source>
+        <translation>Nenhum caminho excluído. Arquivos ou pastas adicionados aqui serão ignorados durante a verificação.</translation>
     </message>
     <message>
         <source>Select Search Directory</source>
@@ -10355,8 +17432,8 @@ Escanear o diretório desta forma demora mais tempo porém, identificará arquiv
         <translation>Mostrar títulos localizados</translation>
     </message>
     <message>
-        <source>Show Game Icons</source>
-        <translation>Mostrar ícones dos jogos</translation>
+        <source>Game List Icons</source>
+        <translation>Lista de jogos e ícones</translation>
     </message>
     <message>
         <source>Show Titles</source>
@@ -10387,6 +17464,10 @@ Escanear o diretório desta forma demora mais tempo porém, identificará arquiv
 .pbp (PlayStation Portable, Only Decrypted)</translation>
     </message>
     <message>
+        <source>Game List Icons: %1</source>
+        <translation>Lista de jogos e ícones: %1</translation>
+    </message>
+    <message>
         <source>Cover scale: %1%</source>
         <translation>Tamanho da capa: %1%</translation>
     </message>
@@ -10404,6 +17485,14 @@ Escanear o diretório desta forma demora mais tempo porém, identificará arquiv
     <message>
         <source>Enabled</source>
         <translation>Ativado</translation>
+    </message>
+    <message>
+        <source>Edit Patch</source>
+        <translation>Editar modificação</translation>
+    </message>
+    <message>
+        <source>Remove Patch</source>
+        <translation>Remover modificação</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Author: &lt;/span&gt;Patch Author&lt;/p&gt;&lt;p&gt;Description would go here&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
@@ -10425,9 +17514,17 @@ Escanear o diretório desta forma demora mais tempo porém, identificará arquiv
         <source>No description provided.</source>
         <translation>Não foi fornecida nenhuma descrição.</translation>
     </message>
+    <message>
+        <source>Option:</source>
+        <translation>Opção:</translation>
+    </message>
 </context>
 <context>
     <name>GamePatchSettingsWidget</name>
+    <message>
+        <source>Add Patch</source>
+        <translation>Adicionar modificação</translation>
+    </message>
     <message>
         <source>Disable All Patches</source>
         <translation>Desativar todas as modificações</translation>
@@ -10473,7 +17570,7 @@ Escanear o diretório desta forma demora mais tempo porém, identificará arquiv
     </message>
     <message>
         <source>Hashes:</source>
-        <translation></translation>
+        <translation>Hashes:</translation>
     </message>
     <message>
         <source>Metadata:</source>
@@ -10566,15 +17663,15 @@ Escanear o diretório desta forma demora mais tempo porém, identificará arquiv
     <message numerus="yes">
         <source>%n player(s)</source>
         <translation>
+            <numerusform>%n jogador</numerusform>
             <numerusform>%n jogador(es)</numerusform>
-            <numerusform></numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n memory card block(s)</source>
         <translation>
             <numerusform>%n bloco(s) de cartão de memória</numerusform>
-            <numerusform></numerusform>
+            <numerusform>%n blocos de cartões de memória</numerusform>
         </translation>
     </message>
     <message>
@@ -10587,7 +17684,7 @@ Escanear o diretório desta forma demora mais tempo porém, identificará arquiv
     </message>
     <message>
         <source>N/A</source>
-        <translation></translation>
+        <translation>N/A</translation>
     </message>
     <message>
         <source> by </source>
@@ -10611,8 +17708,7 @@ Escanear o diretório desta forma demora mais tempo porém, identificará arquiv
     </message>
     <message>
         <source>Game ID: %1</source>
-        <translatorcomment>ID do jogo: %1</translatorcomment>
-        <translation></translation>
+        <translation>ID do jogo: %1</translation>
     </message>
     <message>
         <source>This game was not scanned by DuckStation. Some functionality is not available.</source>
@@ -10675,7 +17771,7 @@ Escanear o diretório desta forma demora mais tempo porém, identificará arquiv
     </message>
     <message>
         <source>Dithering:</source>
-        <translation></translation>
+        <translation>Dithering:</translation>
     </message>
     <message>
         <source>Crop:</source>
@@ -10727,7 +17823,7 @@ Escanear o diretório desta forma demora mais tempo porém, identificará arquiv
     </message>
     <message>
         <source>x</source>
-        <translation></translation>
+        <translation>x</translation>
     </message>
     <message>
         <source>Advanced</source>
@@ -10748,6 +17844,14 @@ Escanear o diretório desta forma demora mais tempo porém, identificará arquiv
     <message>
         <source>Scaled Interlacing</source>
         <translation>Entrelaçamento dimensionado</translation>
+    </message>
+    <message>
+        <source>Preserve Projection Precision:</source>
+        <translation>Preservar precisão e projeção:</translation>
+    </message>
+    <message>
+        <source>Normalize Depth Scale:</source>
+        <translation>Normalizar escala de profundidade:</translation>
     </message>
     <message>
         <source>Texture Replacement</source>
@@ -10778,20 +17882,12 @@ Escanear o diretório desta forma demora mais tempo porém, identificará arquiv
         <translation>Diretório de texturas</translation>
     </message>
     <message>
-        <source>Open...</source>
-        <translation>Abrir...</translation>
-    </message>
-    <message>
         <source>Directory to load replacement textures from, and save dumps to.</source>
         <translation>Diretório para carregar texturas de personalizadas e de despejos armazenados.</translation>
     </message>
     <message>
         <source>Browse...</source>
         <translation>Buscar...</translation>
-    </message>
-    <message>
-        <source>Reset</source>
-        <translation>Redefinir</translation>
     </message>
     <message>
         <source>Threaded Rendering</source>
@@ -10823,7 +17919,7 @@ Escanear o diretório desta forma demora mais tempo porém, identificará arquiv
     </message>
     <message>
         <source>PGXP</source>
-        <translation></translation>
+        <translation>PGXP</translation>
     </message>
     <message>
         <source>Automatic (Based on Window Size)</source>
@@ -10871,7 +17967,7 @@ Escanear o diretório desta forma demora mais tempo porém, identificará arquiv
     </message>
     <message>
         <source>px</source>
-        <translation></translation>
+        <translation>px</translation>
     </message>
     <message>
         <source>Reset Geometry Tolerance</source>
@@ -10931,7 +18027,7 @@ Escanear o diretório desta forma demora mais tempo porém, identificará arquiv
     </message>
     <message>
         <source>Reset Fine Cropping</source>
-        <translation>Redefinir ajuste fino de corte:</translation>
+        <translation>Redefinir ajuste fino de corte</translation>
     </message>
     <message>
         <source>Fine Crop Size:</source>
@@ -10967,7 +18063,11 @@ Escanear o diretório desta forma demora mais tempo porém, identificará arquiv
     </message>
     <message>
         <source>Always Track Uploads</source>
-        <translation>Máximo de quadros na fila:</translation>
+        <translation>Máximo de quadros na fila</translation>
+    </message>
+    <message>
+        <source>More Options</source>
+        <translation>Mais opções</translation>
     </message>
     <message>
         <source>Prefer OpenGL ES Context</source>
@@ -11004,6 +18104,30 @@ Escanear o diretório desta forma demora mais tempo porém, identificará arquiv
     <message>
         <source>Enable VRAM Write Dumping</source>
         <translation>Ativar o despejo de gravação da VRAM</translation>
+    </message>
+    <message>
+        <source>Mid-Frame Scanout</source>
+        <translation>Varredura no meio do quadro</translation>
+    </message>
+    <message>
+        <source>Depth Bias:</source>
+        <translation>Desvio de profundidade:</translation>
+    </message>
+    <message>
+        <source>Reset Depth Bias</source>
+        <translation>Redefinir o desvio de profundidade</translation>
+    </message>
+    <message>
+        <source>CPU Mode:</source>
+        <translation>Modo CPU:</translation>
+    </message>
+    <message>
+        <source>Vertex Cache:</source>
+        <translation>Armazenamento de vértices:</translation>
+    </message>
+    <message>
+        <source>Normalize Depth Scale</source>
+        <translation>Normalizar escala de profundidade</translation>
     </message>
     <message>
         <source>Debugging</source>
@@ -11079,7 +18203,7 @@ Escanear o diretório desta forma demora mais tempo porém, identificará arquiv
     </message>
     <message>
         <source>If your system contains multiple GPUs or adapters, you can select which GPU you wish to use for the hardware renderers. &lt;br&gt;This option is only supported in Direct3D and Vulkan. OpenGL will always use the default device.</source>
-        <translation>Se o seu sistema contém várias placas de vídeo, você pode selecionar qual delas deseja usar para os renderizadores de hardware. Esta opção é suportada apenas no uso com Direct3D e no Vulkan, OpenGL sempre usará o dispositivo padrão.</translation>
+        <translation>Se o seu sistema tiver várias GPUs, você pode selecionar qual delas deseja usar para os renderizadores de hardware. &lt;br&gt;Essa opção é compatível apenas com Direct3D e Vulkan. O OpenGL sempre utilizará o dispositivo padrão.</translation>
     </message>
     <message>
         <source>Downsamples the rendered image prior to displaying it. Can improve overall image quality in mixed 2D/3D games, but should be disabled for pure 3D games.</source>
@@ -11127,7 +18251,7 @@ Escanear o diretório desta forma demora mais tempo porém, identificará arquiv
     </message>
     <message>
         <source>Setting this beyond 1x will enhance the resolution of rendered 3D polygons and lines. Only applies to the hardware backends. &lt;br&gt;This option is usually safe, with most games looking fine at higher resolutions. Higher resolutions require a more powerful GPU.</source>
-        <translation>Aumentar a resolução para mais de 1x aumentará a resolução dos polígonos e linhas em jogos 3D. Só é utilizável quando usado com placas de vídeo dedicadas. Geralmente é seguro ativar esta opção deixando assim a maior parte dos jogos com visual muito melhor em resoluções mais altas porém utiliza mais da sua placa de vídeo.</translation>
+        <translation>Definir esse valor para mais de 1x aumentará a resolução dos polígonos e linhas 3D renderizados. Aplica-se apenas aos backends de hardware. &lt;br&gt;Essa opção geralmente é segura, e a maioria dos jogos fica com boa aparência em resoluções mais altas. Resoluções mais altas exigem uma GPU mais potente.</translation>
     </message>
     <message>
         <source>Reduces &quot;wobbly&quot; polygons and &quot;warping&quot; textures that are common in PS1 games. &lt;strong&gt;May not be compatible with all games.&lt;/strong&gt;</source>
@@ -11147,7 +18271,7 @@ Escanear o diretório desta forma demora mais tempo porém, identificará arquiv
     </message>
     <message>
         <source>Uses multi-sampled anti-aliasing when rendering 3D polygons. Can improve visuals with a lower performance requirement compared to upscaling, &lt;strong&gt;but often introduces rendering errors.&lt;/strong&gt;</source>
-        <translation>Usa suavização de serrilhado em diversos pontos ao renderizar polígonos 3D. Pode melhorar o visual com um requisito de desempenho mais baixo em comparação com o escalonamento,&lt;strong&gt; mas geralmente gera erros &lt;/strong&gt;de renderização.</translation>
+        <translation>Utiliza anti-aliasing com amostragem múltipla ao renderizar polígonos 3D. Pode melhorar a qualidade visual com menor exigência de desempenho em comparação com o aumento de textura, &lt;strong&gt;mas frequentemente causa erros de renderização.&lt;/strong&gt;</translation>
     </message>
     <message>
         <source>Down-Sampling</source>
@@ -11175,15 +18299,15 @@ Escanear o diretório desta forma demora mais tempo porém, identificará arquiv
     </message>
     <message>
         <source>Smooths out the blockiness of magnified textures on 3D objects by using filtering. &lt;br&gt;Will have a greater effect on higher resolution scales.</source>
-        <translation>Suaviza artefatos de texturas ampliadas em objetos 2D. Esse filtro se aplica somente a sprites e outros elementos 2D, como o HUD (elementos exibidos em tela).</translation>
+        <translation>Suaviza o efeito pixelado das texturas ampliadas em objetos 3D por meio de filtragem. &lt;br&gt;Terá um efeito mais acentuado em escalas de resolução mais altas.</translation>
     </message>
     <message>
         <source>Dithering</source>
-        <translation></translation>
+        <translation>Dithering</translation>
     </message>
     <message>
         <source>Controls how dithering is applied in the emulated GPU. True Color disables dithering and produces the nicest looking gradients. Scaled options make the dither pattern less noticeable at higher resolutions. Shader Blending options perform blending in software, and are more accurate but have a &lt;strong&gt;significant&lt;/strong&gt; performance penalty.</source>
-        <translation>Controla como o pontilhamento na imagem é aplicado na GPU emulada. A opção Cores reais desativa o pontilhamento e produz os gradientes de aparência mais agradável. As opções em escala tornam o padrão de pontilhamento menos perceptível em resoluções mais altas. As opções Mistura e Sombreamento realizam a mistura no software e são mais precisas, mas têm uma penalidade de desempenho significativa.</translation>
+        <translation>Controla como o dithering é aplicado na GPU emulada. A opção “Cores reais” desativa o dithering e produz os gradientes mais bonitos. As opções “escalonado” tornam o padrão de dithering menos perceptível em resoluções mais altas. As opções “Mistura de sombreador” realizam a mistura por software e são mais precisas, mas apresentam uma &lt;strong&gt;significativa&lt;/strong&gt; perda de desempenho.</translation>
     </message>
     <message>
         <source>FMV Scaling</source>
@@ -11214,6 +18338,10 @@ Escanear o diretório desta forma demora mais tempo porém, identificará arquiv
         <translation>Usa texturas de cores de 16 bits na resolução nativa ao aplicar aumento de textura. Isso pode corrigir a filtragem de vídeos e planos de fundo em alguns jogos, mas pode reduzir a qualidade dos efeitos de renderização em textura.</translation>
     </message>
     <message>
+        <source>Applies changes to the displayed framebuffer partway through a frame, instead of at the start of the next frame. Some games rely on this for split-screen effects, but it causes tearing in games that switch framebuffers mid-frame, so only enable it for games that need it.</source>
+        <translation>Aplica alterações ao quado exibido durante a renderização, em vez de no início do quadro seguinte. Alguns jogos dependem disso para criar efeitos de tela dividida, mas o recurso causa o fenômeno de tearing em jogos que alternam os quadros no meio do processo; portanto, ative-o apenas para jogos que realmente precisem dele.</translation>
+    </message>
+    <message>
         <source>Applies the selected sprite texture filter to framebuffer uploads. This can smooth backgrounds in some games while preserving texture data and 24-bit video.</source>
         <translation>Aplica o filtro de textura de sprites selecionado às transferências do framebuffer. Isso pode suavizar os planos de fundo em alguns jogos, preservando os dados das texturas e vídeos de 24 bits.</translation>
     </message>
@@ -11223,7 +18351,7 @@ Escanear o diretório desta forma demora mais tempo porém, identificará arquiv
     </message>
     <message>
         <source>1 px</source>
-        <translation></translation>
+        <translation>1 px</translation>
     </message>
     <message>
         <source>Only filters framebuffer uploads at least this wide. Increase this value to avoid filtering texture data.</source>
@@ -11236,6 +18364,26 @@ Escanear o diretório desta forma demora mais tempo porém, identificará arquiv
     <message>
         <source>Only filters framebuffer uploads at least this tall. Increase this value to avoid filtering texture data.</source>
         <translation>Filtra apenas transferências do framebuffer com pelo menos esta altura. Aumente este valor para evitar filtrar dados de textura.</translation>
+    </message>
+    <message>
+        <source>Depth Bias</source>
+        <translation>Desvio de profundidade</translation>
+    </message>
+    <message>
+        <source>Brings each polygon closer to the camera than the polygons drawn before it, in millionths of depth. Higher values reduce flickering of decals and shadows, but can cause polygons to show through surfaces in front of them.</source>
+        <translation>Aproxima cada polígono da câmera em relação aos polígonos desenhados anteriormente, em milionésimos de profundidade. Valores mais altos reduzem a cintilação de decalques e sombras, mas podem fazer com que polígonos apareçam através de superfícies que estão à frente deles.</translation>
+    </message>
+    <message>
+        <source>Adds additional precision to PGXP data post-projection. May improve visuals in some games. Automatic uses the game database setting, and is otherwise disabled.</source>
+        <translation>Adiciona precisão extra aos dados do PGXP após a projeção. Pode melhorar o visual em alguns jogos. A opção &quot;Automático&quot; utiliza a configuração do banco de dados de jogos; caso contrário, o recurso permanece desativado.</translation>
+    </message>
+    <message>
+        <source>Uses PGXP for all instructions, not just memory operations. Required for PGXP to correct wobble in some games, but has a high performance cost. Automatic enables it only for games that require it according to the game database.</source>
+        <translation>Utiliza o PGXP para todas as instruções, e não apenas para operações de memória. É necessário para que o PGXP corrija a instabilidade visual (oscilações) em alguns jogos, mas acarreta um alto custo de desempenho. A opção &quot;Automático&quot; ativa o recurso apenas para os jogos que, de acordo com o banco de dados, necessitam dele.</translation>
+    </message>
+    <message>
+        <source>Uses screen-space vertex positions to obtain precise positions, instead of tracking memory accesses. Can provide PGXP compatibility for some games, but &lt;strong&gt;generally provides no benefit.&lt;/strong&gt; Automatic enables it only for games that require it according to the game database.</source>
+        <translation>Utiliza posições de vértices no espaço da tela para obter posições precisas, em vez de acessos à memória. Pode oferecer compatibilidade PGXP para alguns jogos, mas, &lt;strong&gt;geralmente, não traz nenhum benefício.&lt;/strong&gt; A opção automática a ativa apenas para jogos que, de acordo com o banco de dados, exigem esse recurso.</translation>
     </message>
     <message>
         <source>Disables texture emulation in the GPU, forcing all primitives to only show vertex colours.</source>
@@ -11259,7 +18407,7 @@ Escanear o diretório desta forma demora mais tempo porém, identificará arquiv
     </message>
     <message>
         <source>Scales vertex positions in screen-space to a widescreen aspect ratio, essentially increasing the field of view from 4:3 to the chosen display aspect ratio in 3D games. &lt;b&gt;&lt;u&gt;May not be compatible with all games.&lt;/u&gt;&lt;/b&gt;</source>
-        <translation>Dimensiona as posições dos vértices no espaço da tela para uma proporção de tela panorâmica (widescreen), essencialmente aumentando o campo de visão de 4:3 para a proporção de tela escolhida em jogos 3D.&lt;b&gt;&lt;u&gt;Pode não ser compatível com todos os jogos.</translation>
+        <translation>Ajusta as posições dos vértices no espaço da tela para uma proporção de tela 16:9, aumentando, essencialmente, o campo de visão de 4:3 para a proporção de tela escolhida em jogos 3D. &lt;b&gt;&lt;u&gt;Pode não ser compatível com todos os jogos.&lt;/u&gt;&lt;/b&gt;</translation>
     </message>
     <message>
         <source>PGXP Depth Buffer</source>
@@ -11390,10 +18538,6 @@ Escanear o diretório desta forma demora mais tempo porém, identificará arquiv
         <translation>Tolerância de geometria</translation>
     </message>
     <message>
-        <source>-1.00px (Disabled)</source>
-        <translation>-1.00px (Desativado)</translation>
-    </message>
-    <message>
         <source>Discards precise geometry when it is found to be offset past the specified threshold. This can help with games that have vertices significantly moved by PGXP, but is still a hack/workaround.</source>
         <translation>Descarta a geometria precisa quando aparenta estar deslocada além do limite especificado. Isso pode ajudar nos jogos que têm vértices significativamente movidos pelo PGXP, mas ainda é um hack/contorno.</translation>
     </message>
@@ -11418,18 +18562,6 @@ Escanear o diretório desta forma demora mais tempo porém, identificará arquiv
         <translation>Aumenta a precisão das curvas nos polígonos reduzindo o número de buracos na geometria do mesmo requer ativada a opção: correção geométrica.</translation>
     </message>
     <message>
-        <source>Adds additional precision to PGXP data post-projection. May improve visuals in some games.</source>
-        <translation>Precisão adicional ao PGXP dados pós-projeção. Pode melhorar visualmente alguns jogos.</translation>
-    </message>
-    <message>
-        <source>Uses PGXP for all instructions, not just memory operations. Required for PGXP to correct wobble in some games, but has a high performance cost.</source>
-        <translation>Usa o PGXP para todas as instruções, não apenas para operações de memória. Necessário para que o PGXP corrija a oscilação em alguns jogos, mas tem um alto custo de desempenho.</translation>
-    </message>
-    <message>
-        <source>Uses screen-space vertex positions to obtain precise positions, instead of tracking memory accesses. Can provide PGXP compatibility for some games, but &lt;strong&gt;generally provides no benefit.&lt;/strong&gt;</source>
-        <translation>Usa as posições dos vértices no espaço da tela para obter posições precisas, em vez de fazer a busca na memória. Pode fornecer compatibilidade com PGXP para alguns jogos, &lt;strong&gt;mas geralmente não oferece nenhum benefício.&lt;/strong&gt;</translation>
-    </message>
-    <message>
         <source>Uses native resolution coordinates for 2D polygons, instead of precise coordinates. Can fix misaligned UI in some games, but otherwise should be left disabled. The game database will enable this automatically when needed.</source>
         <translation>Usa coordenadas de resolução nativa para jogos com polígonos 2D, em vez de coordenadas precisas. Pode corrigir a interface do usuário desalinhada em alguns jogos, caso contrário, deve ser desativada. O banco de dados do jogo ativará automaticamente quando for preciso.</translation>
     </message>
@@ -11447,7 +18579,7 @@ Escanear o diretório desta forma demora mais tempo porém, identificará arquiv
     </message>
     <message>
         <source>Enable GPU-based validation when supported by the renderer API. &lt;strong&gt;Only for developer use.&lt;/strong&gt;</source>
-        <translation>Habilita a validação baseada em GPU quando suportada pela API. &lt;strong&gt;do renderizador. Somente para uso do desenvolvedor.</translation>
+        <translation>Ativar a validação baseada em GPU quando for compatível com a API do renderizador. &lt;strong&gt;Apenas para uso por desenvolvedores.&lt;/strong&gt;</translation>
     </message>
     <message>
         <source>Uses OpenGL ES even when desktop OpenGL is supported. May improve performance on some SBC drivers.</source>
@@ -11459,7 +18591,7 @@ Escanear o diretório desta forma demora mais tempo porém, identificará arquiv
     </message>
     <message>
         <source>Disables the use of compressed textures. Useful for testing broken graphics drivers. &lt;strong&gt;Only for developer use.&lt;/strong&gt;</source>
-        <translation>Desativa o uso de texturas compactadas. Útil para testar drivers gráficos quebrados. &lt;strong&gt;Uso apenas para desenvolvedores.&lt;/strong&gt;Desativa o uso de texturas compactadas.</translation>
+        <translation>Desativa o uso de texturas compactadas. Útil para testar drivers gráficos com falhas. &lt;strong&gt;Apenas para uso por desenvolvedores.&lt;/strong&gt;</translation>
     </message>
     <message>
         <source>Custom</source>
@@ -11478,8 +18610,12 @@ Escanear o diretório desta forma demora mais tempo porém, identificará arquiv
         <translation>Grava os planos de fundo que podem ser substituídos no diretório de despejo.</translation>
     </message>
     <message>
+        <source>Removes the scale of each object&apos;s transform from depth values. Fixes missing geometry with the depth buffer in games which shrink the transforms of distant objects, but breaks games which scale models through the transform. Also applying it to texture correction fixes warped textures where differently scaled objects meet. Automatic uses the game database setting, and is otherwise disabled.</source>
+        <translation>Remove a escala da transformação de cada objeto dos valores de profundidade. Corrige a ausência de geometria de profundidade em jogos que reduzem a escala das transformações de objetos distantes, mas causa problemas em jogos que aplicam escala a modelos por meio da transformação. A aplicação desse recurso também corrige texturas distorcidas em pontos onde se encontram objetos com escalas diferentes. A opção &quot;Automático&quot; utiliza a configuração presente no banco de dados de jogos; caso contrário, o recurso permanece desativado.</translation>
+    </message>
+    <message>
         <source>Enable debugging when supported by the host&apos;s renderer API. &lt;strong&gt;Only for developer use.&lt;/strong&gt;</source>
-        <translation>Habilita a depuração quando suportada pela API &lt;strong&gt;do renderizador do PC. &lt;/strong&gt;Somente para uso do desenvolvedor.</translation>
+        <translation>Ativar a depuração quando for compatível com a API de renderização do host. &lt;strong&gt;Apenas para uso por desenvolvedores.&lt;/strong&gt;</translation>
     </message>
     <message>
         <source>Forces shaders to be compiled for every run of the program. &lt;strong&gt;Only for developer use.&lt;/strong&gt;</source>
@@ -11542,11 +18678,11 @@ Escanear o diretório desta forma demora mais tempo porém, identificará arquiv
     </message>
     <message>
         <source>A</source>
-        <translation></translation>
+        <translation>A</translation>
     </message>
     <message>
         <source>B</source>
-        <translation></translation>
+        <translation>B</translation>
     </message>
     <message>
         <source>Relative Left</source>
@@ -11618,22 +18754,22 @@ Escanear o diretório desta forma demora mais tempo porém, identificará arquiv
     <message numerus="yes">
         <source>%n seconds</source>
         <translation>
+            <numerusform>%n segundo</numerusform>
             <numerusform>%n segundos</numerusform>
-            <numerusform></numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n minutes</source>
         <translation>
+            <numerusform>%n minuto</numerusform>
             <numerusform>%n minutos</numerusform>
-            <numerusform></numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n hours</source>
         <translation>
+            <numerusform>%n hora</numerusform>
             <numerusform>%n horas</numerusform>
-            <numerusform></numerusform>
         </translation>
     </message>
     <message>
@@ -11660,8 +18796,8 @@ Escanear o diretório desta forma demora mais tempo porém, identificará arquiv
         <source>%n days ago</source>
         <comment>Date difference</comment>
         <translation>
+            <numerusform>%n dia atrás</numerusform>
             <numerusform>%n dias atrás</numerusform>
-            <numerusform></numerusform>
         </translation>
     </message>
     <message>
@@ -11680,48 +18816,48 @@ Escanear o diretório desta forma demora mais tempo porém, identificará arquiv
         <source>%n seconds ago</source>
         <comment>Time difference</comment>
         <translation>
+            <numerusform>%n segundo atrás</numerusform>
             <numerusform>%n segundos atrás</numerusform>
-            <numerusform></numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n minutes ago</source>
         <comment>Time difference</comment>
         <translation>
+            <numerusform>%n minuto atrás</numerusform>
             <numerusform>%n minutos atrás</numerusform>
-            <numerusform></numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n hours ago</source>
         <comment>Time difference</comment>
         <translation>
+            <numerusform>%n hora atrás</numerusform>
             <numerusform>%n horas atrás</numerusform>
-            <numerusform></numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n weeks ago</source>
         <comment>Time difference</comment>
         <translation>
+            <numerusform>%n semana atrás</numerusform>
             <numerusform>%n semanas atrás</numerusform>
-            <numerusform></numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n months ago</source>
         <comment>Time difference</comment>
         <translation>
+            <numerusform>%n mês atrás</numerusform>
             <numerusform>%n meses atrás</numerusform>
-            <numerusform></numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n years ago</source>
         <comment>Time difference</comment>
         <translation>
+            <numerusform>%n ano atrás</numerusform>
             <numerusform>%n anos atrás</numerusform>
-            <numerusform></numerusform>
         </translation>
     </message>
     <message>
@@ -11747,6 +18883,30 @@ Escanear o diretório desta forma demora mais tempo porém, identificará arquiv
     <message>
         <source>None</source>
         <translation>Nenhum</translation>
+    </message>
+    <message>
+        <source>{:.1f} GB</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>{:.1f} MB</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>{} MB</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>{:.1f} KB</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>{} KB</source>
+        <translation></translation>
+    </message>
+    <message>
+        <source>{} B</source>
+        <translation></translation>
     </message>
 </context>
 <context>
@@ -12272,19 +19432,19 @@ Escanear o diretório desta forma demora mais tempo porém, identificará arquiv
     </message>
     <message>
         <source>&amp;Open</source>
-        <translation>Abrir</translation>
+        <translation>&amp;Abrir</translation>
     </message>
     <message>
         <source>&amp;Extract</source>
-        <translation>Extrair</translation>
+        <translation>&amp;Extrair</translation>
     </message>
     <message>
         <source>Extract (&amp;XA)</source>
-        <translation>Extrair (XA)</translation>
+        <translation>Extrair (&amp;XA)</translation>
     </message>
     <message>
         <source>Extract (&amp;Raw)</source>
-        <translation>Extrair (Raw)</translation>
+        <translation>Extrair (&amp;cru)</translation>
     </message>
     <message>
         <source>Extract File</source>
@@ -12295,12 +19455,43 @@ Escanear o diretório desta forma demora mais tempo porém, identificará arquiv
         <translation>Extraindo {}...</translation>
     </message>
     <message>
-        <source>%1 KB</source>
-        <translation></translation>
-    </message>
-    <message>
         <source>&lt;Parent Directory&gt;</source>
         <translation>&lt;Diretório pai&gt;</translation>
+    </message>
+</context>
+<context>
+    <name>InputBindingAllDialog</name>
+    <message>
+        <source>Bind All</source>
+        <translation>Atribuir tudo</translation>
+    </message>
+    <message>
+        <source>Step 1 of 1</source>
+        <translation>Passo 1 de 1</translation>
+    </message>
+    <message>
+        <source>Binding</source>
+        <translation>Atribuição</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>Limpar</translation>
+    </message>
+    <message>
+        <source>Skip</source>
+        <translation>Pular</translation>
+    </message>
+    <message>
+        <source>Cancel</source>
+        <translation>Cancelar</translation>
+    </message>
+    <message>
+        <source>Step %1 of %2</source>
+        <translation>Passo %1 de %2</translation>
+    </message>
+    <message>
+        <source>Push a button or axis now.</source>
+        <translation>Pressione um botão ou mova um eixo agora.</translation>
     </message>
 </context>
 <context>
@@ -12377,8 +19568,8 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     <message numerus="yes">
         <source>%n bindings</source>
         <translation>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>%n atribuição</numerusform>
+            <numerusform>%n atribuições</numerusform>
         </translation>
     </message>
     <message>
@@ -12406,11 +19597,11 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     <name>InputManager</name>
     <message>
         <source>X</source>
-        <translation></translation>
+        <translation>X</translation>
     </message>
     <message>
         <source>Y</source>
-        <translation></translation>
+        <translation>Y</translation>
     </message>
     <message>
         <source>WheelX</source>
@@ -12441,6 +19632,10 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
         <translation>Ponteiro-{0}/{1}</translation>
     </message>
     <message>
+        <source>No mappings were added. {} may not support automatic binding, or no matches were found for your controller.</source>
+        <translation>Nenhum mapeamento foi adicionado. {} pode não oferecer suporte ao mapeamento automático, ou não foram encontradas correspondências para o seu controle.</translation>
+    </message>
+    <message>
         <source>Multiple Devices</source>
         <translation>Múltiplos dispositivos</translation>
     </message>
@@ -12449,12 +19644,20 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
         <translation>Nenhum</translation>
     </message>
     <message>
+        <source>System resumed by controller.</source>
+        <translation>Sistema retomado pelo controle.</translation>
+    </message>
+    <message>
+        <source>{} was reconnected.</source>
+        <translation>{} foi reconectado.</translation>
+    </message>
+    <message>
         <source>Controller {} connected.</source>
         <translation>Controle {} conectado.</translation>
     </message>
     <message>
-        <source>System paused because controller {} was disconnected.</source>
-        <translation>O sistema foi pausado porque o controle {} foi desconectado.</translation>
+        <source>System paused by controller.</source>
+        <translation>Sistema pausado pelo controle.</translation>
     </message>
     <message>
         <source>Keyboard</source>
@@ -12462,15 +19665,11 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>Mouse</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>No mappings were added. {} may not support automatic binding, or no matches were found for your controller.</source>
-        <translation>Nenhum mapeamento foi adicionado. {} pode não oferecer suporte ao mapeamento automático, ou nenhuma correspondência foi encontrada para seu controle.</translation>
+        <translation>Mouse</translation>
     </message>
     <message>
         <source>No generic bindings were generated for device &apos;{}&apos;. The controller/source may not support automatic mapping.</source>
-        <translation>Nenhum mapeamento genérico foi gerado para o dispositivo &apos;{}&apos;. O controle ou a fonte de entrada pode não oferecer suporte ao mapeamento automático.</translation>
+        <translation>Não foram gerados vínculos genéricos para o dispositivo &apos;{}&apos;. O controle/dispositivo de origem pode não oferecer suporte ao mapeamento automático.</translation>
     </message>
 </context>
 <context>
@@ -12762,11 +19961,11 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>Select</source>
-        <translation></translation>
+        <translation>Select</translation>
     </message>
     <message>
         <source>Start</source>
-        <translation></translation>
+        <translation>Start</translation>
     </message>
     <message>
         <source>L1</source>
@@ -12857,7 +20056,7 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>Start</source>
-        <translation></translation>
+        <translation>Start</translation>
     </message>
     <message>
         <source>Back</source>
@@ -12977,43 +20176,43 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>&amp;Clear</source>
-        <translation>Limpar</translation>
+        <translation>&amp;Limpar</translation>
     </message>
     <message>
         <source>&amp;Save...</source>
-        <translation>Salvar...</translation>
+        <translation>&amp;Salvar...</translation>
     </message>
     <message>
         <source>&amp;Settings</source>
-        <translation>Configurações</translation>
+        <translation>&amp;Configurações</translation>
     </message>
     <message>
         <source>Log To &amp;System Console</source>
-        <translation>Registro no console do sistema</translation>
+        <translation>Registro &amp;no console do sistema</translation>
     </message>
     <message>
         <source>Log To &amp;Debug Console</source>
-        <translation>Registrar no console de depuração</translation>
+        <translation>Registrar no console &amp;de depuração</translation>
     </message>
     <message>
         <source>Log To &amp;File</source>
-        <translation>Registro em arquivo</translation>
+        <translation>Registro em &amp;arquivo</translation>
     </message>
     <message>
         <source>Attach To &amp;Main Window</source>
-        <translation>Anexar à janela principal</translation>
+        <translation>Anexar a &amp;janela principal</translation>
     </message>
     <message>
         <source>Show &amp;Timestamps</source>
-        <translation>Mostrar registros de data e hora</translation>
+        <translation>Mostrar registros de &amp;data e hora</translation>
     </message>
     <message>
         <source>&amp;Log Level</source>
-        <translation>Nível do registro</translation>
+        <translation>Nível do &amp;registro</translation>
     </message>
     <message>
         <source>&amp;Channels</source>
-        <translation>Canais</translation>
+        <translation>&amp;Canais</translation>
     </message>
     <message>
         <source>Select Log File</source>
@@ -13113,7 +20312,7 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>Sort B&amp;y</source>
-        <translation>Ordernar por</translation>
+        <translation>Ordernar &amp;por</translation>
     </message>
     <message>
         <source>&amp;Tools</source>
@@ -13141,7 +20340,7 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>&amp;Rescan All Games</source>
-        <translation>Examinar todos os jogos</translation>
+        <translation>&amp;Rexaminar todos os jogos</translation>
     </message>
     <message>
         <source>Rescans all games, discarding any cached information.</source>
@@ -13169,19 +20368,23 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>Cha&amp;nge Disc</source>
-        <translation>Mudar disco</translation>
+        <translation>&amp;Mudar disco</translation>
     </message>
     <message>
         <source>&amp;Cheats</source>
-        <translation>Trapaças</translation>
+        <translation>&amp;Trapaças</translation>
     </message>
     <message>
         <source>Sa&amp;ve State</source>
-        <translation>Salvar estado</translation>
+        <translation>&amp;Salvar estado</translation>
+    </message>
+    <message>
+        <source>Game List &amp;Icons</source>
+        <translation>Lista de jogos e &amp;ícones</translation>
     </message>
     <message>
         <source>Media Capt&amp;ure</source>
-        <translation>Mídia e captura</translation>
+        <translation>&amp;Mídia e captura</translation>
     </message>
     <message>
         <source>Restores the session state from the selected slot.</source>
@@ -13209,7 +20412,7 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>C&amp;onsole</source>
-        <translation>Console</translation>
+        <translation>&amp;Console</translation>
     </message>
     <message>
         <source>Configures options related to the simulated console.</source>
@@ -13221,7 +20424,7 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>&amp;Controllers</source>
-        <translation>Controles</translation>
+        <translation>&amp;Controles</translation>
     </message>
     <message>
         <source>Configures options and bindings for the emulated controllers.</source>
@@ -13241,7 +20444,7 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>On-&amp;Screen Display</source>
-        <translation>OSD</translation>
+        <translation>&amp;OSD</translation>
     </message>
     <message>
         <source>These options determine the behavior of the messages that are displayed while content is running.</source>
@@ -13249,7 +20452,7 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>Capt&amp;ure</source>
-        <translation>Captura</translation>
+        <translation>&amp;Captura</translation>
     </message>
     <message>
         <source>These options determine how screenshots and videos are captured by the application.</source>
@@ -13257,7 +20460,7 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>&amp;Fullscreen</source>
-        <translation>Tela cheia</translation>
+        <translation>&amp;Tela cheia</translation>
     </message>
     <message>
         <source>Switches between fullscreen and windowed modes.</source>
@@ -13300,36 +20503,36 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
         <translation>Mostra a lista de trapaças disponíveis para este jogo.</translation>
     </message>
     <message>
+        <source>&amp;Folders</source>
+        <translation>&amp;Pastas</translation>
+    </message>
+    <message>
         <source>Ad&amp;vanced</source>
-        <translation>Avançado</translation>
+        <translation>&amp;Avançado</translation>
     </message>
     <message>
         <source>&amp;Debugging</source>
-        <translation>Depurando</translation>
+        <translation>&amp;Depurando</translation>
     </message>
     <message>
         <source>Enable &amp;Safe Mode</source>
-        <translation>Ativar modo seguro</translation>
+        <translation>Ativar &amp;modo seguro</translation>
     </message>
     <message>
         <source>Show Grid Ca&amp;ptions</source>
-        <translation>Mostrar legendas no modo grade</translation>
+        <translation>Mostrar legendas &amp;no modo grade</translation>
     </message>
     <message>
         <source>&amp;Refresh Grid Covers</source>
-        <translation>Atualizar capas no modo grade</translation>
+        <translation>Atualizar &amp;capas no modo grade</translation>
     </message>
     <message>
         <source>Clear List Backgro&amp;und</source>
-        <translation>Limpar o plano de fundo da lista</translation>
+        <translation>Limpar o &amp;plano de fundo da lista</translation>
     </message>
     <message>
         <source>&amp;Animate Game Icons</source>
-        <translation>Animar ícones de jogos</translation>
-    </message>
-    <message>
-        <source>Prefer Ac&amp;hievement Icons</source>
-        <translation>Preferir ícones de conquistas</translation>
+        <translation>&amp;Animar ícones de jogos</translation>
     </message>
     <message>
         <source>Configures options related to how audio from the content is played.</source>
@@ -13357,7 +20560,7 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>Add Game Director&amp;y...</source>
-        <translation>Adicionar diretório de jogo...</translation>
+        <translation>&amp;Adicionar diretório de jogo...</translation>
     </message>
     <message>
         <source>Adds a new directory that will be searched for game files.</source>
@@ -13393,31 +20596,35 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>&amp;Memory Cards</source>
-        <translation>Cartões de memória</translation>
+        <translation>&amp;Cartões de memória</translation>
     </message>
     <message>
         <source>Res&amp;ume</source>
-        <translation>Continuar</translation>
+        <translation>&amp;Continuar</translation>
     </message>
     <message>
         <source>&amp;Show Toolbar</source>
-        <translation>Mostrar barra de ferramentas</translation>
+        <translation>&amp;Mostrar barra de ferramentas</translation>
     </message>
     <message>
         <source>S&amp;mall Icons</source>
-        <translation>Ícones pequenos</translation>
+        <translation>Ícones &amp;pequenos</translation>
     </message>
     <message>
         <source>Show &amp;Labels</source>
-        <translation>Mostrar etiquetas</translation>
+        <translation>&amp;Mostrar etiquetas</translation>
     </message>
     <message>
         <source>Show Labels &amp;Beside Icons</source>
-        <translation>Mostrar etiquetas ao lado dos ícones</translation>
+        <translation>Mostrar etiquetas ao &amp;lado dos ícones</translation>
     </message>
     <message>
         <source>Opens the debugger for the emulated CPU.</source>
         <translation>Abre o depurador para o CPU emulado.</translation>
+    </message>
+    <message>
+        <source>TTY Window</source>
+        <translation>Janela de registro TTY</translation>
     </message>
     <message>
         <source>Switches to the list of available games in grid/cover view.</source>
@@ -13425,7 +20632,7 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>&amp;Merge Multi-Disc Games</source>
-        <translation>Mesclar jogos com vários discos</translation>
+        <translation>&amp;Mesclar jogos com vários discos</translation>
     </message>
     <message>
         <source>Merges multiple discs that belong to the same game into a single item in the game list.</source>
@@ -13433,7 +20640,7 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>Close Game &amp;Without Saving</source>
-        <translation>Fechar jogo sem salvar</translation>
+        <translation>&amp;Fechar jogo sem salvar</translation>
     </message>
     <message>
         <source>Close (No Save)</source>
@@ -13441,19 +20648,15 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>Start Bi&amp;g Picture Mode</source>
-        <translation>Iniciar em modo tela grande</translation>
+        <translation>Iniciar em &amp;modo tela grande</translation>
     </message>
     <message>
         <source>Cover &amp;Downloader</source>
-        <translation>Baixar capas</translation>
+        <translation>&amp;Baixar capas</translation>
     </message>
     <message>
         <source>Scanner</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Show Game Ico&amp;ns</source>
-        <translation>Mostrar ícones dos jogos</translation>
+        <translation>Leitor</translation>
     </message>
     <message>
         <source>Capture</source>
@@ -13461,31 +20664,31 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>Open Te&amp;xture Directory...</source>
-        <translation>Abrir o diretório de texturas...</translation>
+        <translation>Abrir o &amp;diretório de texturas...</translation>
     </message>
     <message>
         <source>&amp;Reload Texture Replacements</source>
-        <translation>Recarregar texturas personalizadas</translation>
+        <translation>&amp;Recarregar texturas personalizadas</translation>
     </message>
     <message>
         <source>Capture &amp;GPU Frame</source>
-        <translation>Captura de quadros da GPU</translation>
+        <translation>&amp;Captura de quadros da GPU</translation>
     </message>
     <message>
         <source>&amp;ISO Browser</source>
-        <translation>Navegador de ISO</translation>
+        <translation>Navegador de &amp;ISO</translation>
     </message>
     <message>
         <source>&amp;Free Camera</source>
-        <translation>Câmera livre</translation>
+        <translation>&amp;Câmera livre</translation>
     </message>
     <message>
         <source>Controller &amp;Test</source>
-        <translation>Teste de controle</translation>
+        <translation>&amp;Teste de controle</translation>
     </message>
     <message>
         <source>Controller Prese&amp;ts</source>
-        <translation>Predefinições de controle</translation>
+        <translation>&amp;Predefinições de controle</translation>
     </message>
     <message>
         <source>Updates the database for achievements shown in the game list.</source>
@@ -13493,19 +20696,15 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>Editor</source>
-        <translation></translation>
-    </message>
-    <message>
-        <source>Prioritizes the games badges used for RetroAchievements over memory card icons.</source>
-        <translation>Prioriza as etiquetas dos jogos usados para RetroAchievements em relação aos ícones do cartão de memória.</translation>
+        <translation>Editor</translation>
     </message>
     <message>
         <source>Syst&amp;em Log</source>
-        <translation>Registro de sistema</translation>
+        <translation>&amp;Registro de sistema</translation>
     </message>
     <message>
         <source>Start &amp;Capture</source>
-        <translation>Iniciar captura</translation>
+        <translation>Iniciar &amp;captura</translation>
     </message>
     <message>
         <source>Starts recording audio and video.</source>
@@ -13513,11 +20712,11 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>Stop &amp;Capture</source>
-        <translation>Parar captura</translation>
+        <translation>Parar &amp;captura</translation>
     </message>
     <message>
         <source>Start &amp;Video-Only Capture</source>
-        <translation>Iniciar captura somente de vídeo</translation>
+        <translation>Iniciar &amp;captura somente de vídeo</translation>
     </message>
     <message>
         <source>Starts a video-only recording.</source>
@@ -13525,7 +20724,7 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>Start &amp;Audio-Only Capture</source>
-        <translation>Iniciar captura somente de áudio</translation>
+        <translation>Iniciar &amp;captura somente de áudio</translation>
     </message>
     <message>
         <source>Starts an audio-only recording.</source>
@@ -13549,7 +20748,7 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>Zoom &amp;In</source>
-        <translation>Aumentar</translation>
+        <translation>&amp;Aumentar</translation>
     </message>
     <message>
         <source>Increases the size of game icons or covers.</source>
@@ -13557,7 +20756,7 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>Zoom &amp;Out</source>
-        <translation>Diminuir</translation>
+        <translation>&amp;Diminuir</translation>
     </message>
     <message>
         <source>Decreases the size of game icons or covers.</source>
@@ -13569,15 +20768,11 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>&amp;Open Data Directory...</source>
-        <translation>Abrir diretório de arquivos...</translation>
+        <translation>&amp;Abrir diretório de arquivos...</translation>
     </message>
     <message>
         <source>Opens the memory scanner window.</source>
         <translation>Abre a janela de busca de memória.</translation>
-    </message>
-    <message>
-        <source>Shows icons from the memory card of each game in list view.</source>
-        <translation>Mostra ícones do cartão de memória de cada jogo em modo lista.</translation>
     </message>
     <message>
         <source>Creates or edits controller presets that can be applied to games.</source>
@@ -13585,7 +20780,7 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>&amp;Change List Background...</source>
-        <translation>Alterar plano de fundo da lista...</translation>
+        <translation>&amp;Alterar plano de fundo da lista...</translation>
     </message>
     <message>
         <source>Changes the background image shown in the game list/grid.</source>
@@ -13601,11 +20796,11 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>Refresh &amp;Achievement Database</source>
-        <translation>Atualizar banco de dados de conquistas</translation>
+        <translation>&amp;Atualizar banco de dados de conquistas</translation>
     </message>
     <message>
         <source>Show Locali&amp;zed Titles</source>
-        <translation>Mostrar títulos localizados</translation>
+        <translation>&amp;Mostrar títulos localizados</translation>
     </message>
     <message>
         <source>Shows titles for games in their native language.</source>
@@ -13613,7 +20808,7 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>Memory &amp;Editor</source>
-        <translation>Editor de memória</translation>
+        <translation>&amp;Editor de memória</translation>
     </message>
     <message>
         <source>Opens the memory editor window.</source>
@@ -13633,7 +20828,7 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>Media Ca&amp;pture</source>
-        <translation>Mídia e captura</translation>
+        <translation>&amp;Mídia e captura</translation>
     </message>
     <message>
         <source>Starts or stops capture of video and audio from the content.</source>
@@ -13685,7 +20880,7 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>Refresh Achievement &amp;Progress</source>
-        <translation>Atualizar conquistas e progresso</translation>
+        <translation>&amp;Atualizar conquistas e progresso</translation>
     </message>
     <message>
         <source>&amp;GitHub Repository...</source>
@@ -13717,7 +20912,7 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>Start &amp;File...</source>
-        <translation>Iniciar arquivo...</translation>
+        <translation>&amp;Iniciar arquivo...</translation>
     </message>
     <message>
         <source>Starts a new session using the selected file.</source>
@@ -13725,7 +20920,7 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>&amp;Restart Game</source>
-        <translation>Reinicializar o jogo</translation>
+        <translation>&amp;Reinicializar o jogo</translation>
     </message>
     <message>
         <source>Restart</source>
@@ -13733,15 +20928,15 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>&amp;BIOS</source>
-        <translation></translation>
+        <translation>&amp;BIOS</translation>
     </message>
     <message>
         <source>&amp;Emulation</source>
-        <translation>Emulação</translation>
+        <translation>&amp;Emulação</translation>
     </message>
     <message>
         <source>Hot&amp;keys</source>
-        <translation>Atalhos</translation>
+        <translation>&amp;Atalhos</translation>
     </message>
     <message>
         <source>&amp;Graphics</source>
@@ -13749,7 +20944,7 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>Post-Processi&amp;ng</source>
-        <translation>Pós-processamento</translation>
+        <translation>&amp;Pós-processamento</translation>
     </message>
     <message>
         <source>About &amp;Qt...</source>
@@ -13757,11 +20952,11 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>&amp;About DuckStation...</source>
-        <translation>Sobre o emulador...</translation>
+        <translation>&amp;Sobre o emulador...</translation>
     </message>
     <message>
         <source>&amp;Interface</source>
-        <translation>Interface</translation>
+        <translation>&amp;Interface</translation>
     </message>
     <message>
         <source>From File...</source>
@@ -13841,7 +21036,7 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>Resumes the last save state created.</source>
-        <translation>Continua pelo último estado salvo criado</translation>
+        <translation>Continua pelo último estado salvo criado.</translation>
     </message>
     <message>
         <source>&amp;Toolbar</source>
@@ -13865,11 +21060,11 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>&amp;Audio</source>
-        <translation>Áudio</translation>
+        <translation>&amp;Áudio</translation>
     </message>
     <message>
         <source>Ac&amp;hievements</source>
-        <translation>Conquistas</translation>
+        <translation>&amp;Conquistas</translation>
     </message>
     <message>
         <source>Game &amp;Properties</source>
@@ -13881,11 +21076,11 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>CPU D&amp;ebugger</source>
-        <translation>Depurador de CPU</translation>
+        <translation>&amp;Depurador de CPU</translation>
     </message>
     <message>
         <source>Game &amp;Grid</source>
-        <translation>Jogos em modo grade</translation>
+        <translation>Jogos em modo &amp;grade</translation>
     </message>
     <message>
         <source>Show Titles (Grid View)</source>
@@ -13909,7 +21104,7 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>Memory &amp;Scanner</source>
-        <translation>Leitor de memória</translation>
+        <translation>Leitor de &amp;memória</translation>
     </message>
     <message>
         <source>System &amp;Display</source>
@@ -13917,7 +21112,7 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>Cl&amp;ose Game</source>
-        <translation>Fechar jogo</translation>
+        <translation>&amp;Fechar jogo</translation>
     </message>
     <message>
         <source>Close</source>
@@ -13929,7 +21124,7 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>Loc&amp;k Toolbar</source>
-        <translation>Bloquear barra de ferramentas</translation>
+        <translation>&amp;Bloquear barra de ferramentas</translation>
     </message>
     <message>
         <source>Controls whether the toolbar can be moved.</source>
@@ -13965,7 +21160,7 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>Memory &amp;Card Editor</source>
-        <translation>Editor de cartão de memória</translation>
+        <translation>&amp;Editor de cartão de memória</translation>
     </message>
     <message>
         <source>Select Disc Image</source>
@@ -13997,7 +21192,7 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>All File Types (*.bin *.img *.iso *.cue *.chd *.cpe *.ecm *.mds *.pbp *.ccd *.elf *.exe *.psexe *.ps-exe *.psx *.psf *.minipsf *.m3u *.psxgpu);;Single-Track Raw Images (*.bin *.img *.iso);;Cue Sheets (*.cue);;MAME CHD Images (*.chd);;Error Code Modeler Images (*.ecm);;Media Descriptor Sidecar Images (*.mds);;CloneCD Images (*.ccd);;PlayStation EBOOTs (*.pbp *.PBP);;PlayStation Executables (*.cpe *.elf *.exe *.psexe *.ps-exe, *.psx);;Portable Sound Format Files (*.psf *.minipsf);;Playlists (*.m3u);;PSX GPU Dumps (*.psxgpu *.psxgpu.zst *.psxgpu.xz)</source>
-        <translation>Todos os tipos (*.bin *.img *.iso *.cue *.chd *.cpe *.ecm *.mds *.pbp *.elf *.exe *.psexe *.ps-exe *.psx *.psf *.minipsf *.m3u *.psxgpu);;Single-Track Raw Images (*.bin *.img *.iso);;Cue Sheets (*.cue);;Imagem MAME CHD (*.chd);;Error Code Modeler Images (*.ecm);;Media Descriptor Sidecar Images (*.mds);;PlayStation EBOOTs (*.pbp *.PBP);;Executaveis do PlayStation (*.cpe *.elf *.exe *.psexe *.ps-exe, *.psx);;Formato portatil de audio (*.psf *.minipsf);;Playlists (*.m3u);;PSX GPU Dumps (*.psxgpu *.psxgpu.zst *.psxgpu.xz)</translation>
+        <translation>Todos os tipos de arquivo (*.bin *.img *.iso *.cue *.chd *.cpe *.ecm *.mds *.pbp *.ccd *.elf *.exe *.psexe *.ps-exe *.psx *.psf *.minipsf *.m3u *.psxgpu);;Imagens brutas (raw) de trilha única (*.bin *.img *.iso);;Arquivos de descrição de trilhas (Cue Sheets) (*.cue);;Imagens MAME CHD (*.chd);;Imagens ECM (Error Code Modeler) (*.ecm);;Imagens MDS (Media Descriptor Sidecar) (*.mds);;Imagens CloneCD (*.ccd);;Arquivos EBOOT do PlayStation (*.pbp *.PBP);;Executáveis ​​do PlayStation (*.cpe *.elf *.exe *.psexe *.ps-exe, *.psx);;Arquivos no formato PSF (Portable Sound Format) (*.psf *.minipsf);;Listas de reprodução (Playlists) (*.m3u);;Dumps de GPU de PSX (*.psxgpu *.psxgpu.zst *.psxgpu.xz)</translation>
     </message>
     <message>
         <source>%1 (%2)</source>
@@ -14119,11 +21314,11 @@ The saves will not be recoverable.</source>
     </message>
     <message>
         <source>&amp;Ascending</source>
-        <translation>Ascendente</translation>
+        <translation>&amp;Ascendente</translation>
     </message>
     <message>
         <source>&amp;Descending</source>
-        <translation>Decrescente</translation>
+        <translation>&amp;Decrescente</translation>
     </message>
     <message>
         <source>Small Icons</source>
@@ -14195,7 +21390,7 @@ The saves will not be recoverable.</source>
     </message>
     <message>
         <source>You must select a disc to change discs.</source>
-        <translation>Você deve escolher um disco para confirmar a troca</translation>
+        <translation>Você deve escolher um disco para confirmar a troca.</translation>
     </message>
     <message>
         <source>You must select a different file to the current cover image.</source>
@@ -14231,7 +21426,7 @@ Esta ação não poderá ser desfeita.</translation>
     </message>
     <message>
         <source>&amp;Apply Cheat</source>
-        <translation>Aplicar trapaça</translation>
+        <translation>Aplicar &amp;trapaça</translation>
     </message>
     <message>
         <source>A resume save state was found for this game, but it is corrupted and cannot be loaded:
@@ -14369,7 +21564,7 @@ Deseja excluir o save state e iniciar o jogo mesmo assim?</translation>
     </message>
     <message>
         <source>Pinky Pals</source>
-        <translation></translation>
+        <translation>Pinky Pals</translation>
     </message>
     <message>
         <source>Grey Matter</source>
@@ -14381,7 +21576,7 @@ Deseja excluir o save state e iniciar o jogo mesmo assim?</translation>
     </message>
     <message>
         <source>Dark Ocean</source>
-        <translation></translation>
+        <translation>Dark Ocean</translation>
     </message>
     <message>
         <source>Dark Ruby</source>
@@ -14392,8 +21587,12 @@ Deseja excluir o save state e iniciar o jogo mesmo assim?</translation>
         <translation>Purple Rain (roxo)</translation>
     </message>
     <message>
-        <source>QDarkStyle</source>
+        <source>Midnight Amber</source>
         <translation></translation>
+    </message>
+    <message>
+        <source>QDarkStyle</source>
+        <translation>QDarkStyle</translation>
     </message>
     <message>
         <source>Save State For Resume</source>
@@ -14459,7 +21658,7 @@ Deseja excluir o save state e iniciar o jogo mesmo assim?</translation>
     </message>
     <message>
         <source>Failed to load Media Foundation libraries: </source>
-        <translation>Falha ao carregar bibliotecas de mídia:</translation>
+        <translation>Falha ao carregar bibliotecas de mídia: </translation>
     </message>
     <message>
         <source>MPEG-4 Part 14</source>
@@ -14491,14 +21690,15 @@ This build of DuckStation requires FFmpeg v{}, with library versions:
   libswscale: {}
   libswresample: {}
 </source>
-        <translation>FFmpeg não foi encontrado ou não está em sua versão atual.
+        <translation>O FFmpeg não foi encontrado ou não é a versão correta.
 Você pode baixar o FFmpeg em {}.
-Esta versão do DuckStation requer o FFmpeg {}, com as seguintes versões de biblioteca:
+Esta versão do DuckStation requer o FFmpeg v{}, com as seguintes versões de biblioteca:
   libavcodec: {}
   libavformat: {}
   libavutil: {}
   libswscale: {}
-  libswresample: {}</translation>
+  libswresample: {}
+</translation>
     </message>
     <message>
         <source>Audio codec &apos;{0}&apos; does not support {1} Hz samples, using {2} Hz.</source>
@@ -14522,7 +21722,7 @@ Esta versão do DuckStation requer o FFmpeg {}, com as seguintes versões de bib
     <message>
         <source>FFmpeg</source>
         <comment>MediaCaptureBackend</comment>
-        <translation></translation>
+        <translation>FFmpeg</translation>
     </message>
 </context>
 <context>
@@ -14810,8 +22010,8 @@ Erro: {1}</translation>
     <message numerus="yes">
         <source>%n block(s) free</source>
         <translation>
+            <numerusform>%n bloco livre</numerusform>
             <numerusform>%n bloco(s) livre</numerusform>
-            <numerusform></numerusform>
         </translation>
     </message>
     <message>
@@ -14889,10 +22089,6 @@ Erro: {1}</translation>
         <translation>Todos os tipos de cartão de memória (*.mcd *.mcr *.mc)</translation>
     </message>
     <message>
-        <source>Open...</source>
-        <translation>Abrir...</translation>
-    </message>
-    <message>
         <source>Checked</source>
         <translation>Marcado</translation>
     </message>
@@ -14931,6 +22127,10 @@ Erro: {1}</translation>
     <message>
         <source>Memory Cards:</source>
         <translation>Cartões de memória:</translation>
+    </message>
+    <message>
+        <source>More Options</source>
+        <translation>Mais opções</translation>
     </message>
     <message>
         <source>Memory Cards Location</source>
@@ -14974,7 +22174,7 @@ Erro: {1}</translation>
     </message>
     <message>
         <source>Enable Global Save States</source>
-        <translation></translation>
+        <translation>Ativar salvamentos globais</translation>
     </message>
     <message>
         <source>Unchecked</source>
@@ -14996,8 +22196,8 @@ Erro: {1}</translation>
         <source>Current Multitap Mode: %1 (%n Cards)</source>
         <comment>Card Count</comment>
         <translation>
-            <numerusform>Modo Multitap Atual: %1 (%n Cartões)</numerusform>
-            <numerusform></numerusform>
+            <numerusform>Modo multitap atual: %1 (%n cartão)</numerusform>
+            <numerusform>Modo multitap atual: %1 (%n cartões)</numerusform>
         </translation>
     </message>
     <message>
@@ -15037,11 +22237,11 @@ Erro: {1}</translation>
     </message>
     <message>
         <source>VRAM</source>
-        <translation></translation>
+        <translation>VRAM</translation>
     </message>
     <message>
         <source>SPU RAM</source>
-        <translation></translation>
+        <translation>SPU RAM</translation>
     </message>
     <message>
         <source>Search</source>
@@ -15065,11 +22265,11 @@ Erro: {1}</translation>
     </message>
     <message>
         <source>Hexadecimal</source>
-        <translation></translation>
+        <translation>Hexadecimal</translation>
     </message>
     <message>
         <source>Octal</source>
-        <translation></translation>
+        <translation>Octal</translation>
     </message>
     <message>
         <source>Unsigned Byte:</source>
@@ -15077,7 +22277,7 @@ Erro: {1}</translation>
     </message>
     <message>
         <source>Little Endian</source>
-        <translation></translation>
+        <translation>Little endian</translation>
     </message>
     <message>
         <source>Big Endian</source>
@@ -15085,7 +22285,7 @@ Erro: {1}</translation>
     </message>
     <message>
         <source>Unsigned Halfword:</source>
-        <translation></translation>
+        <translation>Meia-palavra:</translation>
     </message>
     <message>
         <source>32-Bit Float:</source>
@@ -15093,11 +22293,11 @@ Erro: {1}</translation>
     </message>
     <message>
         <source>Unsigned Doubleword:</source>
-        <translation></translation>
+        <translation>Palavra dupla:</translation>
     </message>
     <message>
         <source>UTF-8 String:</source>
-        <translation></translation>
+        <translation>UTF-8 String:</translation>
     </message>
     <message>
         <source>64-Bit Float:</source>
@@ -15105,19 +22305,19 @@ Erro: {1}</translation>
     </message>
     <message>
         <source>Unsigned Word:</source>
-        <translation></translation>
+        <translation>Não assinada:</translation>
     </message>
     <message>
         <source>Signed Word:</source>
-        <translation></translation>
+        <translation>Palavra assinada:</translation>
     </message>
     <message>
         <source>Signed Halfword:</source>
-        <translation></translation>
+        <translation>Meia palavra atribuída:</translation>
     </message>
     <message>
         <source>Signed Doubleword:</source>
-        <translation></translation>
+        <translation>Palavra dupla assinada:</translation>
     </message>
     <message>
         <source>Enter memory address:</source>
@@ -15196,19 +22396,20 @@ Erro: {1}</translation>
     </message>
     <message>
         <source>Equal to Value</source>
-        <translation>Equivale a...</translation>
+        <translatorcomment>De onde eu tirei essas redicências nota: não traduzir á noite mais.</translatorcomment>
+        <translation>Equivale a</translation>
     </message>
     <message>
         <source>Not Equal to Value</source>
-        <translation>Diferente de...</translation>
+        <translation>Diferente de</translation>
     </message>
     <message>
         <source>Greater Than Value</source>
-        <translation>Maior que...</translation>
+        <translation>Maior que</translation>
     </message>
     <message>
         <source>Greater or Equal to Value</source>
-        <translation>Maior ou igual...</translation>
+        <translation>Maior ou igual</translation>
     </message>
     <message>
         <source>Freeze Selected Entries</source>
@@ -15220,23 +22421,23 @@ Erro: {1}</translation>
     </message>
     <message>
         <source>Less Than Value</source>
-        <translation>Menor que...</translation>
+        <translation>Menor que</translation>
     </message>
     <message>
         <source>Less or Equal to Value</source>
-        <translation>Menor ou igual...</translation>
+        <translation>Menor ou igual</translation>
     </message>
     <message>
         <source>Increased By Value</source>
-        <translation>Aumentado por...</translation>
+        <translation>Aumentado por</translation>
     </message>
     <message>
         <source>Decreased By Value</source>
-        <translation>Diminuir por...</translation>
+        <translation>Diminuir por</translation>
     </message>
     <message>
         <source>Changed By Value</source>
-        <translation>Alterado por...</translation>
+        <translation>Alterado por</translation>
     </message>
     <message>
         <source>Equal to Previous Result (Unchanged Value)</source>
@@ -15840,7 +23041,7 @@ Erro: {1}</translation>
     </message>
     <message>
         <source>%</source>
-        <translation></translation>
+        <translation>%</translation>
     </message>
     <message>
         <source>Display Margins:</source>
@@ -16177,26 +23378,26 @@ Erro: {1}</translation>
     </message>
     <message>
         <source>Select</source>
-        <translation></translation>
+        <translation>Select</translation>
     </message>
     <message>
         <source>Start</source>
-        <translation></translation>
+        <translation>Start</translation>
     </message>
 </context>
 <context>
     <name>PostProcessing</name>
     <message>
         <source>GLSL</source>
-        <translation></translation>
+        <translation>GLSL</translation>
     </message>
     <message>
         <source>ReShade</source>
-        <translation></translation>
+        <translation>ReShade</translation>
     </message>
     <message>
         <source>Slang</source>
-        <translation></translation>
+        <translation>Slang</translation>
     </message>
     <message>
         <source>Unknown Error</source>
@@ -16226,10 +23427,6 @@ Erro: {1}</translation>
         <translation>&amp;Recarregar shaders</translation>
     </message>
     <message>
-        <source>Post Processing Chain</source>
-        <translation>Lista de pós-processamentos</translation>
-    </message>
-    <message>
         <source>Add</source>
         <translation>Adicionar</translation>
     </message>
@@ -16248,6 +23445,26 @@ Erro: {1}</translation>
     <message>
         <source>Move Down</source>
         <translation>Para baixo</translation>
+    </message>
+    <message>
+        <source>Subframes (post-processing frames per game frame):</source>
+        <translation>Subquadros (quadros de pós-processamento por quadro do jogo):</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>Automático</translation>
+    </message>
+    <message>
+        <source> Frames</source>
+        <translation> Quadro(s)</translation>
+    </message>
+    <message>
+        <source>Subframes</source>
+        <translation>Subquadros</translation>
+    </message>
+    <message>
+        <source>Presents additional frames between each frame the console renders, which post-processing shaders can use for effects such as black frame insertion. Automatic presents as many subframes as the display&apos;s refresh rate allows, but only when a shader that uses them is active. Set to 0 to disable subframes if they cause problems with a shader.</source>
+        <translation>Apresenta quadros adicionais entre cada quadro renderizado pelo console, que os sombreadores de pós-processamento podem usar para efeitos como a inserção de quadros pretos. O recurso automático apresenta tantos subquadros quanto a taxa de atualização da tela permitir, mas somente quando um shader que os utilize estiver ativo. Defina como 0 para desativar os subquadros caso eles causem problemas com um sombreador.</translation>
     </message>
     <message>
         <source>Clear Shader Stages</source>
@@ -16269,10 +23486,6 @@ Erro: {1}</translation>
         <translation>Selecione uma predefinição:</translation>
     </message>
     <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;A border overlay is an image that is drawn around the system display. Border overlays are applied after post-processing. You can choose from the border list below, or manually configure a custom border.&lt;/p&gt;&lt;p&gt;Additional preset borders can be added to the &lt;span style=&quot; font-weight:700;&quot;&gt;resources\overlays&lt;/span&gt; folder within in the data directory.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Uma sobreposição de borda é uma imagem (moldura) desenhada ao redor da tela do sistema. As molduras são aplicadas após o pós-processamento. Você pode escolher na lista de molduras abaixo ou configurar manualmente uma moladura personalizada.&lt;/p&gt;&lt;p&gt;Outras molduras predefinidas podem ser adicionadas ao seguinte caminho &lt;span style=&quot;font-weight:700;&quot;&gt;resources\overlays&lt;/span&gt;dentro do diretório raiz do emulador.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
-    </message>
-    <message>
         <source>Refresh Overlay List</source>
         <translation>Atualizar a lista de sobreposições</translation>
     </message>
@@ -16289,20 +23502,28 @@ Erro: {1}</translation>
         <translation>Buscar...</translation>
     </message>
     <message>
+        <source>Overlays Directory:</source>
+        <translation>Diretório de sobreposições:</translation>
+    </message>
+    <message>
+        <source>More Options</source>
+        <translation>Mais opções</translation>
+    </message>
+    <message>
         <source>Display Start:</source>
         <translation>Início da exibição:</translation>
     </message>
     <message>
         <source>X:</source>
-        <translation></translation>
+        <translation>X:</translation>
     </message>
     <message>
         <source> pixels</source>
-        <translation></translation>
+        <translation> pixels</translation>
     </message>
     <message>
         <source>Y:</source>
-        <translation></translation>
+        <translation>Y:</translation>
     </message>
     <message>
         <source>Display End:</source>
@@ -16331,6 +23552,22 @@ Erro: {1}</translation>
     <message>
         <source>Image Path</source>
         <translation>Caminho da imagem</translation>
+    </message>
+    <message>
+        <source>Select Overlays Directory</source>
+        <translation>Selecionar diretório de sobreposições</translation>
+    </message>
+    <message>
+        <source>Overlays Directory</source>
+        <translation>Diretório de sobreposições</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Padrão</translation>
+    </message>
+    <message>
+        <source>Stores additional border overlay presets. Use Refresh Overlay List to find presets after changing this directory.</source>
+        <translation>Armazena predefinições adicionais de sobreposição de borda. Use &quot;Atualizar lista de sobreposições&quot; para localizar as predefinições após alterar este diretório.</translation>
     </message>
     <message>
         <source>Unspecified</source>
@@ -16397,15 +23634,15 @@ Erro: {1}</translation>
     </message>
     <message>
         <source>GLSL</source>
-        <translation></translation>
+        <translation>GLSL</translation>
     </message>
     <message>
         <source>Reshade</source>
-        <translation></translation>
+        <translation>Reshade</translation>
     </message>
     <message>
         <source>Slang</source>
-        <translation></translation>
+        <translation>Slang</translation>
     </message>
     <message>
         <source>Add</source>
@@ -16425,6 +23662,18 @@ Erro: {1}</translation>
     <message>
         <source>Border Overlay</source>
         <translation>Moldura de borda</translation>
+    </message>
+    <message>
+        <source>Display shaders are applied to the final picture after it has been scaled to fit your screen. Use these for screen effects, such as CRT filters and scanlines.</source>
+        <translation>Os sombreadores são aplicados à imagem final após ela ser redimensionada para se ajustar à sua tela. Use-os para aplicar efeitos, como filtros CRT e linhas verticais (scanlines).</translation>
+    </message>
+    <message>
+        <source>Internal shaders are applied to the game&apos;s picture before it is scaled, at the resolution the game is rendered at. Use these for effects that change how the game itself looks, such as SSAO.</source>
+        <translation>Os sombreadores internos são aplicados à imagem do jogo antes de ela ser redimensionada, na resolução em que o jogo é renderizado. Use-os para efeitos que alteram a aparência do próprio jogo, como o SSAO (oclusão de ambiente em espaço de tela).</translation>
+    </message>
+    <message>
+        <source>A border overlay is an image drawn around the game&apos;s picture, such as a TV or handheld frame. It is drawn on top of everything else, after all shaders have been applied.</source>
+        <translation>Uma moldura é uma imagem exibida ao redor da imagem do jogo, como uma moldura de TV ou de console portátil. Ela é renderizada sobre todos os outros elementos, após a aplicação de todos os sombreadores.</translation>
     </message>
 </context>
 <context>
@@ -16583,6 +23832,10 @@ Deseja atualizar o atalho para apontar para o local atual?</translation>
         <translation>Desconhecido</translation>
     </message>
     <message>
+        <source>{} was disconnected.</source>
+        <translation>{} foi reconectado.</translation>
+    </message>
+    <message>
         <source>Controller {} disconnected.</source>
         <translation>Controle {} desconectado.</translation>
     </message>
@@ -16647,11 +23900,11 @@ Deseja atualizar o atalho para apontar para o local atual?</translation>
     </message>
     <message>
         <source>X</source>
-        <translation></translation>
+        <translation>X</translation>
     </message>
     <message>
         <source>Y</source>
-        <translation></translation>
+        <translation>Y</translation>
     </message>
     <message>
         <source>Back</source>
@@ -16663,7 +23916,7 @@ Deseja atualizar o atalho para apontar para o local atual?</translation>
     </message>
     <message>
         <source>Start</source>
-        <translation></translation>
+        <translation>Start</translation>
     </message>
     <message>
         <source>LeftStick</source>
@@ -16699,7 +23952,7 @@ Deseja atualizar o atalho para apontar para o local atual?</translation>
     </message>
     <message>
         <source>Misc1</source>
-        <translation></translation>
+        <translation>Misc1</translation>
     </message>
     <message>
         <source>RightPaddle1</source>
@@ -16723,23 +23976,23 @@ Deseja atualizar o atalho para apontar para o local atual?</translation>
     </message>
     <message>
         <source>Misc2</source>
-        <translation></translation>
+        <translation>Misc2</translation>
     </message>
     <message>
         <source>Misc3</source>
-        <translation></translation>
+        <translation>Misc3</translation>
     </message>
     <message>
         <source>Misc4</source>
-        <translation></translation>
+        <translation>Misc4</translation>
     </message>
     <message>
         <source>Misc5</source>
-        <translation></translation>
+        <translation>Misc5</translation>
     </message>
     <message>
         <source>Misc6</source>
-        <translation></translation>
+        <translation>Misc6</translation>
     </message>
     <message>
         <source>Cross</source>
@@ -16763,7 +24016,7 @@ Deseja atualizar o atalho para apontar para o local atual?</translation>
     </message>
     <message>
         <source>PS</source>
-        <translation></translation>
+        <translation>PS</translation>
     </message>
     <message>
         <source>Options</source>
@@ -16883,7 +24136,7 @@ Deseja atualizar o atalho para apontar para o local atual?</translation>
     </message>
     <message>
         <source>SDL-{0}  {1}</source>
-        <translation></translation>
+        <translation>SDL-{0}  {1}</translation>
     </message>
     <message>
         <source>SDL-{0}/{1}</source>
@@ -16891,7 +24144,7 @@ Deseja atualizar o atalho para apontar para o local atual?</translation>
     </message>
     <message>
         <source>SDL-{0}/Hat{1}{2}</source>
-        <translation></translation>
+        <translation>SDL-{0}/Hat{1}{2}</translation>
     </message>
     <message>
         <source>SmallMotor</source>
@@ -16915,7 +24168,7 @@ Deseja atualizar o atalho para apontar para o local atual?</translation>
     </message>
     <message>
         <source>SDL-{0}/{1}{2}{3}</source>
-        <translation></translation>
+        <translation>SDL-{0}/{1}{2}{3}</translation>
     </message>
 </context>
 <context>
@@ -16951,7 +24204,19 @@ Deseja atualizar o atalho para apontar para o local atual?</translation>
     </message>
     <message>
         <source>{} ({})</source>
-        <translation></translation>
+        <translation>{} ({})</translation>
+    </message>
+    <message>
+        <source>Empty</source>
+        <translation>Vazio</translation>
+    </message>
+    <message>
+        <source>Save States</source>
+        <translation>Estados salvos</translation>
+    </message>
+    <message>
+        <source>{} of {} slots in use</source>
+        <translation>{} of {} espaços em uso</translation>
     </message>
     <message>
         <source>Saved {}</source>
@@ -16980,10 +24245,6 @@ Deseja atualizar o atalho para apontar para o local atual?</translation>
     <message>
         <source>Game Slot {}</source>
         <translation>Compartimento {}</translation>
-    </message>
-    <message>
-        <source>No save present in this slot.</source>
-        <translation>Não há dados nesse compartimento.</translation>
     </message>
 </context>
 <context>
@@ -17027,16 +24288,16 @@ Deseja atualizar o atalho para apontar para o local atual?</translation>
 <context>
     <name>SettingWidgetBinder</name>
     <message>
-        <source>Use Global Setting [Enabled]</source>
-        <translation>Usar configuração global [Ligado]</translation>
-    </message>
-    <message>
-        <source>Use Global Setting [Disabled]</source>
-        <translation>Usar configuração global [Desligado]</translation>
-    </message>
-    <message>
         <source>Global: </source>
         <translation>Global: </translation>
+    </message>
+    <message>
+        <source>Open Folder</source>
+        <translation>Abrir pasta</translation>
+    </message>
+    <message>
+        <source>Reset to Default</source>
+        <translation>Redefinir para o padrão</translation>
     </message>
     <message>
         <source>Confirm Folder</source>
@@ -17184,27 +24445,27 @@ Deseja criar esse diretório?</translation>
     <message>
         <source>Direct3D 11</source>
         <comment>GPURenderer</comment>
-        <translation></translation>
+        <translation>Direct3D 11</translation>
     </message>
     <message>
         <source>Direct3D 12</source>
         <comment>GPURenderer</comment>
-        <translation></translation>
+        <translation>Direct3D 12</translation>
     </message>
     <message>
         <source>Metal</source>
         <comment>GPURenderer</comment>
-        <translation></translation>
+        <translation>Metal</translation>
     </message>
     <message>
         <source>Vulkan</source>
         <comment>GPURenderer</comment>
-        <translation></translation>
+        <translation>Vulkan</translation>
     </message>
     <message>
         <source>OpenGL</source>
         <comment>GPURenderer</comment>
-        <translation></translation>
+        <translation>OpenGL</translation>
     </message>
     <message>
         <source>Software</source>
@@ -17544,17 +24805,72 @@ Deseja criar esse diretório?</translation>
     <message>
         <source>NTSC-J</source>
         <comment>DiscRegion</comment>
-        <translation></translation>
+        <translation>NTSC-J</translation>
     </message>
     <message>
         <source>NTSC-U/C</source>
         <comment>DiscRegion</comment>
-        <translation></translation>
+        <translation>NTSC-U/C</translation>
     </message>
     <message>
         <source>PAL</source>
         <comment>DiscRegion</comment>
+        <translation>PAL</translation>
+    </message>
+    <message>
+        <source>2MB (Standard)</source>
+        <comment>CPURAMSize</comment>
+        <translation>2MB (Padrão)</translation>
+    </message>
+    <message>
+        <source>4MB</source>
+        <comment>CPURAMSize</comment>
         <translation></translation>
+    </message>
+    <message>
+        <source>4MB (Forced)</source>
+        <comment>CPURAMSize</comment>
+        <translation>4MB (Forçada)</translation>
+    </message>
+    <message>
+        <source>8MB</source>
+        <comment>CPURAMSize</comment>
+        <translation></translation>
+    </message>
+    <message>
+        <source>8MB (Forced)</source>
+        <comment>CPURAMSize</comment>
+        <translation>8MB (Forçada)</translation>
+    </message>
+    <message>
+        <source>16MB</source>
+        <comment>CPURAMSize</comment>
+        <translation></translation>
+    </message>
+    <message>
+        <source>16MB (Forced)</source>
+        <comment>CPURAMSize</comment>
+        <translation>16MB (Forçada)</translation>
+    </message>
+    <message>
+        <source>1MB (Standard)</source>
+        <comment>GPUVRAMSize</comment>
+        <translation>1MB (Padrão)</translation>
+    </message>
+    <message>
+        <source>2MB</source>
+        <comment>GPUVRAMSize</comment>
+        <translation></translation>
+    </message>
+    <message>
+        <source>2MB (Forced)</source>
+        <comment>GPUVRAMSize</comment>
+        <translation>2MB (Forçada)</translation>
+    </message>
+    <message>
+        <source>MMap (Fastest)</source>
+        <comment>CPUFastmemMode</comment>
+        <translation>MMap (Rápido)</translation>
     </message>
     <message>
         <source>MMPX Advanced (Very Slow)</source>
@@ -17562,14 +24878,34 @@ Deseja criar esse diretório?</translation>
         <translation>MMPX avançado (Muito lento)</translation>
     </message>
     <message>
+        <source>Automatic</source>
+        <comment>GPUPGXPDepthNormalization</comment>
+        <translation>Automático</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <comment>GPUPGXPDepthNormalization</comment>
+        <translation>Desativado</translation>
+    </message>
+    <message>
+        <source>Depth Buffer Only</source>
+        <comment>GPUPGXPDepthNormalization</comment>
+        <translation>Somente buffer de profundidade</translation>
+    </message>
+    <message>
+        <source>Depth Buffer and Texture Correction</source>
+        <comment>GPUPGXPDepthNormalization</comment>
+        <translation>Correção de textura do PGXP</translation>
+    </message>
+    <message>
         <source>NTSC (60 Hz)</source>
         <comment>ForceVideoTiming</comment>
-        <translation></translation>
+        <translation>NTSC (60 Hz)</translation>
     </message>
     <message>
         <source>PAL (50 Hz)</source>
         <comment>ForceVideoTiming</comment>
-        <translation></translation>
+        <translation>PAL (50 Hz)</translation>
     </message>
     <message>
         <source>Nearest-Neighbor</source>
@@ -17608,6 +24944,21 @@ Deseja criar esse diretório?</translation>
     </message>
     <message>
         <source>Automatic</source>
+        <comment>SettingOverrideMode</comment>
+        <translation>Automático</translation>
+    </message>
+    <message>
+        <source>Enabled</source>
+        <comment>SettingOverrideMode</comment>
+        <translation>Ativado</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <comment>SettingOverrideMode</comment>
+        <translation>Desativado</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
         <comment>DisplayExclusiveFullscreenControl</comment>
         <translation>Automático</translation>
     </message>
@@ -17639,17 +24990,17 @@ Deseja criar esse diretório?</translation>
     <message>
         <source>PNG</source>
         <comment>DisplayScreenshotFormat</comment>
-        <translation></translation>
+        <translation>PNG</translation>
     </message>
     <message>
         <source>JPEG</source>
         <comment>DisplayScreenshotFormat</comment>
-        <translation></translation>
+        <translation>JPEG</translation>
     </message>
     <message>
         <source>WebP</source>
         <comment>DisplayScreenshotFormat</comment>
-        <translation></translation>
+        <translation>WebP</translation>
     </message>
     <message>
         <source>Timestamp</source>
@@ -17859,12 +25210,12 @@ Deseja criar esse diretório?</translation>
     <message>
         <source>SDL</source>
         <comment>AudioBackend</comment>
-        <translation></translation>
+        <translation>SDL</translation>
     </message>
     <message>
         <source>XAudio2</source>
         <comment>AudioBackend</comment>
-        <translation></translation>
+        <translation>XAudio2</translation>
     </message>
     <message>
         <source>Off (Noisy)</source>
@@ -17882,24 +25233,19 @@ Deseja criar esse diretório?</translation>
         <translation>Extensão do tempo (mudança de tempo, melhor qualidade)</translation>
     </message>
     <message>
-        <source>MMap (Fastest)</source>
-        <comment>CPUFastmemMode</comment>
-        <translation>MMap (mais rápido)</translation>
-    </message>
-    <message>
         <source>Off</source>
         <comment>AudioStretchMode</comment>
-        <translation>Desativado</translation>
+        <translation>Desligado</translation>
     </message>
     <message>
         <source>Resampling</source>
         <comment>AudioStretchMode</comment>
-        <translation>Reamostragem</translation>
+        <translation>Suavização</translation>
     </message>
     <message>
         <source>Time Stretch</source>
         <comment>AudioStretchMode</comment>
-        <translation>Alongamento temporal</translation>
+        <translation>Tempo de alongamento</translation>
     </message>
 </context>
 <context>
@@ -17941,10 +25287,6 @@ Deseja criar esse diretório?</translation>
         <translation>Lista de jogos</translation>
     </message>
     <message>
-        <source>&lt;strong&gt;Game List Settings&lt;/strong&gt;&lt;hr&gt;The list above shows the directories which will be searched by DuckStation to populate the game list. Search directories can be added, removed, and switched to recursive/non-recursive.</source>
-        <translation>&lt;strong&gt;Configurações da lista de jogos&lt;/strong&gt;&lt;hr&gt;A lista acima mostra os diretórios de pesquisa aos quais o emulador irá popular com seus jogos. esses diretórios podem ser adicionados, removidos e alterados para recursivo ou não recursivo.</translation>
-    </message>
-    <message>
         <source>BIOS</source>
         <translation>BIOS</translation>
     </message>
@@ -17963,6 +25305,10 @@ Deseja criar esse diretório?</translation>
     <message>
         <source>&lt;strong&gt;Console Settings&lt;/strong&gt;&lt;hr&gt;These options determine the configuration of the simulated console.&lt;br&gt;&lt;br&gt;Mouse over an option for additional information, and Shift+Wheel to scroll this panel.</source>
         <translation>&lt;strong&gt;Configurações do console&lt;/strong&gt;&lt;hr&gt;Essas opções determinam a configuração do console emulado.&lt;br&gt;&lt;br&gt;Passe o mouse sobre uma opção para obter informações adicionais.</translation>
+    </message>
+    <message>
+        <source>&lt;strong&gt;Game List Settings&lt;/strong&gt;&lt;hr&gt;These options control which directories are scanned to populate the game list.&lt;br&gt;&lt;br&gt;Mouse over an option for additional information.</source>
+        <translation>&lt;strong&gt;Configurações da lista de jogos&lt;/strong&gt;&lt;hr&gt;Estas opções controlam quais diretórios são verificados para preencher a lista de jogos.&lt;br&gt;&lt;br&gt;Passe o cursor sobre uma opção para obter mais informações.</translation>
     </message>
     <message>
         <source>&lt;strong&gt;Emulation Settings&lt;/strong&gt;&lt;hr&gt;These options determine the speed and runahead behavior of the system.&lt;br&gt;&lt;br&gt;Mouse over an option for additional information, and Shift+Wheel to scroll this panel.</source>
@@ -18007,7 +25353,7 @@ Deseja criar esse diretório?</translation>
     </message>
     <message>
         <source>&lt;strong&gt;Achievement Settings&lt;/strong&gt;&lt;hr&gt;DuckStation uses RetroAchievements as an achievement database and for tracking progress. To use achievements, please sign up for an account at &lt;a href=&quot;%1&quot;&gt;%1&lt;/a&gt;. To view the achievement list in-game, press the hotkey for &lt;strong&gt;Open Pause Menu&lt;/strong&gt; and select &lt;strong&gt;Achievements&lt;/strong&gt; from the menu. Mouse over an option for additional information, and Shift+Wheel to scroll this panel.</source>
-        <translation>Configurações de conquistas DuckStation usa o sistema do RetroAchievements como um banco de dados de conquistas bem como para acompanhar o seu progresso. Para usar as conquistas, crie sua conta em&lt;a href=&quot;%1&quot;&gt;%1&lt;/a&gt;Para visualizar a lista de conquistas no jogo, pressione a tecla de atalho para abrir menu de pausa e escolha conquistas a partir do menu. Passe o ponteiro do mouse sobre a opção para obter informações adicionais e pressione Shift+barra de rolagem do mouse para rolar esse painel.</translation>
+        <translation>&lt;strong&gt;Configurações de conquistas&lt;/strong&gt;&lt;hr&gt;DuckStation utiliza o retroachievements como base de dados de conquistas e para acompanhar o seu progresso. Para usar as conquistas, crie uma conta em &lt;a href=&quot;%1&quot;&gt;%1&lt;/a&gt;. Para visualizar a lista de conquistas durante o jogo, pressione a tecla de atalho para &lt;strong&gt;Abrir menu de pausa&lt;/strong&gt; e selecione &lt;strong&gt;Conquistas&lt;/strong&gt; no menu. Passe o cursor sobre uma opção para obter mais informações e utilize Shift + roda do mouse para rolar este painel.</translation>
     </message>
     <message>
         <source>Capture</source>
@@ -18016,6 +25362,14 @@ Deseja criar esse diretório?</translation>
     <message>
         <source>&lt;strong&gt;Capture Settings&lt;/strong&gt;&lt;hr&gt;These options determine how screenshots and videos are captured by the application.</source>
         <translation>&lt;strong&gt;Configurações de captura&lt;/strong&gt;&lt;hr&gt;Estas opções determinam como capturas de tela e vídeos são capturados pelo aplicativo.</translation>
+    </message>
+    <message>
+        <source>Folders</source>
+        <translation>Pastas</translation>
+    </message>
+    <message>
+        <source>&lt;strong&gt;Folder Settings&lt;/strong&gt;&lt;hr&gt;These options control where DuckStation reads and stores its files.&lt;br&gt;&lt;br&gt;Mouse over an option for additional information, and Shift+Wheel to scroll this panel.</source>
+        <translation>&lt;strong&gt;Configurações de pastas&lt;/strong&gt;&lt;hr&gt;Estas opções controlam onde o DuckStation lê e armazena seus arquivos.&lt;br&gt;&lt;br&gt;Passe o cursor sobre uma opção para obter mais informações e use Shift+roda do mouse para rolar este painel.</translation>
     </message>
     <message>
         <source>&lt;strong&gt;Advanced Settings&lt;/strong&gt;&lt;hr&gt;These options control logging and internal behavior of the emulator. Mouse over an option for additional information, and Shift+Wheel to scroll this panel.</source>
@@ -18138,7 +25492,7 @@ Deseja continuar?</translation>
     </message>
     <message>
         <source>RetroAchievements</source>
-        <translation></translation>
+        <translation>RetroAchievements</translation>
     </message>
     <message>
         <source>Interface Selection</source>
@@ -18150,7 +25504,7 @@ Deseja continuar?</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;h1 style=&quot; margin-top:18px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-size:xx-large; font-weight:700;&quot;&gt;Welcome to DuckStation!&lt;/span&gt;&lt;/h1&gt;&lt;p&gt;This wizard will help guide you through the configuration steps required to use the application. It is recommended if this is your first time installing DuckStation that you view the setup guide at &lt;a href=&quot;https://github.com/stenzek/duckstation#downloading-and-running&quot;&gt;https://github.com/stenzek/duckstation#downloading-and-running&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;By default, DuckStation will connect to the server at &lt;a href=&quot;https://github.com/&quot;&gt;github.com&lt;/a&gt; to check for updates, and if available and confirmed, download update packages from &lt;a href=&quot;https://github.com/&quot;&gt;github.com&lt;/a&gt;. If you do not wish for DuckStation to make any network connections on startup, you should uncheck the Automatic Updates option now. The Automatic Update setting can be changed later at any time in Interface Settings.&lt;/p&gt;&lt;p&gt;Please choose a language and theme to begin.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;h1 style=&quot; margin-top:18px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-size:xx-large; font-weight:700;&quot;&gt;Bem-vindo ao DuckStation!&lt;/span&gt;&lt;/h1&gt;&lt;p&gt;Este assistente ajudará a guiá-lo através das etapas de configuração necessárias para usar o aplicativo. Se esta for a primeira vez que você instala o emulador, recomendamos que consulte o guia de configuração em &lt;a href=&quot;https://github.com/stenzek/duckstation#downloading-and-running&quot;&gt;https://github.com/stenzek/duckstation#downloading-and-running&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;Por padrão, o DuckStation se conectará ao site &lt;a href=&quot;https://github.com/&quot;&gt;github.com&lt;/a&gt; para verificar se há atualizações disponíveis. Se você não deseja que o DuckStation faça nenhuma conexão de rede na inicialização, você deverá desmarcar a opção Atualizações Automáticas. A configuração de atualização automática pode ser alteradas posteriormente nas configurações da interface.&lt;/p&gt;&lt;p&gt;Escolha um idioma e um tema para começar..&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;h1 style=&quot; margin-top:18px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-size:xx-large; font-weight:700;&quot;&gt;Bem-vindo ao DuckStation!&lt;/span&gt;&lt;/h1&gt;&lt;p&gt;Este assistente o guiará pelas etapas de configuração necessárias para utilizar o aplicativo. Se esta for a primeira vez que você instala o DuckStation, recomenda-se consultar o guia de configuração disponível em &lt;a href=&quot;https://github.com/stenzek/duckstation#downloading-and-running&quot;&gt;https://github.com/stenzek/duckstation#downloading-and-running&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;Por padrão, o DuckStation se conectará ao servidor em &lt;a href=&quot;https://github.com/&quot;&gt;github.com&lt;/a&gt; para verificar se há atualizações e, caso existam e sejam confirmadas, baixará os pacotes de atualização a partir de &lt;a href=&quot;https://github.com/&quot;&gt;github.com&lt;/a&gt;. Se você não deseja que o DuckStation realize conexões de rede ao iniciar, desmarque a opção &quot;Atualizações Automáticas&quot; agora. Essa configuração pode ser alterada posteriormente, a qualquer momento, nas &quot;Configurações de Interface&quot;.&lt;/p&gt;&lt;p&gt;Escolha um idioma e um tema para começar.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Language:</source>
@@ -18173,10 +25527,6 @@ Deseja continuar?</translation>
         <translation>Buscar...</translation>
     </message>
     <message>
-        <source>Reset</source>
-        <translation>Redefinir</translation>
-    </message>
-    <message>
         <source>NTSC-J (Japan):</source>
         <translation>NTSC-J (Japão):</translation>
     </message>
@@ -18187,10 +25537,6 @@ Deseja continuar?</translation>
     <message>
         <source>PAL (Europe, Australia):</source>
         <translation>PAL (Europa, Austrália):</translation>
-    </message>
-    <message>
-        <source>Open in Explorer...</source>
-        <translation>Abrir pasta...</translation>
     </message>
     <message>
         <source>Refresh List</source>
@@ -18229,6 +25575,10 @@ Deseja continuar?</translation>
         <translation>Tipo de controle:</translation>
     </message>
     <message>
+        <source>More Options</source>
+        <translation>Mais opções</translation>
+    </message>
+    <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;DuckStation will automatically scan and identify games from the selected directories below, and populate the game list. These games should be dumped from discs you own. Utilities such as ImgBurn can be used to create images of game discs in .bin/.cue format.&lt;/p&gt;&lt;p&gt;Supported formats for dumps include: %1&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;O DuckStation verificará e identificará automaticamente os jogos nos diretórios selecionados abaixo e preencherá a lista de jogos. Esses jogos devem ter sido extraídos de discos que você possui. Utilitários como o ImgBurn podem ser usados para criar imagens de discos de jogos nos formatos .bin/.cue.&lt;/p&gt;&lt;p&gt;Os formatos de extração compatíveis incluem: %1&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
@@ -18254,7 +25604,7 @@ Deseja continuar?</translation>
     </message>
     <message>
         <source>Setting this beyond 1x will enhance the resolution of rendered 3D polygons and lines. Only applies to the hardware backends. &lt;br&gt;This option is usually safe, with most games looking fine at higher resolutions. Higher resolutions require a more powerful GPU.</source>
-        <translation>Aumentar a resolução para mais de 1x aumentará a resolução dos polígonos e linhas em jogos 3D. Só é utilizável quando usado com placas de vídeo dedicadas. Geralmente é seguro ativar esta opção deixando assim a maior parte dos jogos com visual muito melhor em resoluções mais altas porém utiliza mais da sua placa de vídeo.</translation>
+        <translation>Definir um valor acima de 1x aumentará a resolução dos polígonos e linhas 3D renderizados. Isso se aplica apenas aos backends de hardware. &lt;br&gt;Esta opção geralmente é segura, e a maioria dos jogos apresenta um bom visual em resoluções mais altas. Resoluções maiores exigem uma GPU mais potente.</translation>
     </message>
     <message>
         <source>Texture Filtering:</source>
@@ -18262,7 +25612,7 @@ Deseja continuar?</translation>
     </message>
     <message>
         <source>Smooths out the blockiness of magnified textures on 3D objects by using filtering. &lt;br&gt;Will have a greater effect on higher resolution scales.</source>
-        <translation>Suaviza artefatos de texturas ampliadas em objetos 2D. Esse filtro se aplica somente a sprites e outros elementos 2D, como o HUD (elementos exibidos em tela).</translation>
+        <translation>Suaviza o aspecto pixelado de texturas ampliadas em objetos 3D por meio de filtragem. &lt;br&gt;Terá um efeito mais acentuado em escalas de resolução mais alta.</translation>
     </message>
     <message>
         <source>Sprite Texture Filtering:</source>
@@ -18302,7 +25652,7 @@ Deseja continuar?</translation>
     </message>
     <message>
         <source>Scales vertex positions in screen-space to a widescreen aspect ratio, essentially increasing the field of view from 4:3 to the chosen display aspect ratio in 3D games. &lt;b&gt;&lt;u&gt;May not be compatible with all games.&lt;/u&gt;&lt;/b&gt;</source>
-        <translation>Dimensiona as posições dos vértices no espaço da tela para uma proporção de tela panorâmica (widescreen), essencialmente aumentando o campo de visão de 4:3 para a proporção de tela escolhida em jogos 3D. &lt;b&gt;&lt;u&gt;Pode não ser compatível com todos os jogos.</translation>
+        <translation>Ajusta as posições dos vértices no espaço da tela para uma proporção de tela ampla 16:9, ampliando, na prática, o campo de visão de 4:3 para a proporção de tela escolhida em jogos 3D. &lt;b&gt;&lt;u&gt;Pode não ser compatível com todos os jogos.&lt;/u&gt;&lt;/b&gt;</translation>
     </message>
     <message>
         <source>Widescreen Rendering</source>
@@ -18318,7 +25668,7 @@ Deseja continuar?</translation>
     </message>
     <message>
         <source>Dithering:</source>
-        <translation></translation>
+        <translation>Dithering:</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;DuckStation requires a PS1 or PS2 BIOS in order to run.&lt;/p&gt;&lt;p&gt;For legal reasons, you must obtain a BIOS &lt;span style=&quot; font-weight:700;&quot;&gt;from an actual PS1/PS2 unit that you own&lt;/span&gt; (borrowing doesn&apos;t count). You should use Caetla or another utility to create an image from your console&apos;s BIOS ROM on your PC.&lt;/p&gt;&lt;p&gt;Once you have dumped the BIOS from your console, you can click the &amp;quot;Install BIOS&amp;quot; button below to add this image to DuckStation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
@@ -18342,11 +25692,11 @@ Deseja continuar?</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;This page includes some of the commonly set graphics options in DuckStation.&lt;/p&gt;&lt;p&gt;These options are generally safe to enable, and compatible with most games. Changing the internal resolution and enabling PGXP geometry correction will significantly improve the graphical fidelity of most games.&lt;/p&gt;&lt;p&gt;You can change these options and others in &lt;span style=&quot; font-weight:700;&quot;&gt;Graphics Settings &lt;/span&gt;after completing setup.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Esta página inclui algumas das opções gráficas mais utilizadas no DuckStation.&lt;/p&gt;&lt;p&gt;Essas opções geralmente são seguras para ativar e compatíveis com a maioria dos jogos. Alterar a resolução interna e ativar a correção de geometria PGXP melhorará significativamente a qualidade gráfica da maioria dos jogos.&lt;/p&gt;&lt;p&gt;Você poderá alterar essas e outras opções em &lt;span style=&quot; font-weight:700;&quot;&gt;Configurações gráficas&lt;/span&gt; após concluir a configuração.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;.</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Esta página apresenta algumas das opções gráficas mais comumente configuradas no DuckStation.&lt;/p&gt;&lt;p&gt;Geralmente, é seguro ativar essas opções, que são compatíveis com a maioria dos jogos. Alterar a resolução interna e ativar a correção de geometria PGXP melhorará significativamente a fidelidade gráfica da maior parte dos títulos.&lt;/p&gt;&lt;p&gt;Você pode ajustar essas e outras opções em &lt;span style=&quot; font-weight:700;&quot;&gt;Configurações gráficas&lt;/span&gt; após concluir a configuração inicial.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Controls how dithering is applied in the emulated GPU. True Color disables dithering and produces the nicest looking gradients. Scaled options make the dither pattern less noticeable at higher resolutions. Shader Blending options perform blending in software, and are more accurate but have a &lt;strong&gt;significant&lt;/strong&gt; performance penalty.</source>
-        <translation>Controla como o pontilhamento na imagem é aplicado na GPU emulada. A opção Cores reais desativa o pontilhamento e produz os gradientes de aparência mais agradável. As opções em escala tornam o padrão de pontilhamento menos perceptível em resoluções mais altas. As opções Mistura e Sombreamento realizam a mistura no software e são mais precisas, mas têm uma penalidade de desempenho significativa.</translation>
+        <translation>Controla como o *dithering* (pontilhamento) é aplicado na GPU. A opção &quot;Cores reais&quot; desativa o *dithering* e produz gradientes com a melhor aparência. As opções com redimensionamento tornam o padrão de *dithering* menos perceptível em resoluções mais altas. As opções de *Shader Blending* (mistura via *shader*) realizam a mistura via software; são mais precisas, porém acarretam uma perda de desempenho &lt;strong&gt;significativa&lt;/strong&gt;.</translation>
     </message>
     <message>
         <source>FMV Scaling:</source>
@@ -18495,9 +25845,13 @@ Todas as alterações foram salvas e o assistente será executado novamente na p
         <source>%n BIOS images found. You can install additional BIOS images if desired.</source>
         <comment>BIOS Count</comment>
         <translation>
+            <numerusform>%n imagem de BIOS encontrada. Você pode instalar a imagem de BIOS adicional, se desejar.</numerusform>
             <numerusform>%n imagens de BIOS encontradas. Você pode instalar imagens de BIOS adicionais, se desejar.</numerusform>
-            <numerusform></numerusform>
         </translation>
+    </message>
+    <message>
+        <source>No search directories. Add a folder, or drag one here, to choose where your games are stored.</source>
+        <translation>Nenhum diretório de busca. Adicione uma pasta, ou arraste uma para cá, para definir onde seus jogos serão armazenados.</translation>
     </message>
     <message>
         <source>Open Directory...</source>
@@ -18527,6 +25881,10 @@ Escanear o diretório desta forma demora mais tempo porém, identificará arquiv
         <translation>Múltiplos dispositivos...</translation>
     </message>
     <message>
+        <source>Automatic Mapping Failed</source>
+        <translation>Falha no mapeamento automático</translation>
+    </message>
+    <message>
         <source>PGXP is not enabled. Increasing the resolution without enabling PGXP will result in visible polygon glitches.</source>
         <translation>PGXP não está ativado. Aumentar a resolução sem ativar o PGXP resultará em falhas visíveis nos polígonos.</translation>
     </message>
@@ -18547,10 +25905,6 @@ Token gerado em %2</translation>
     <message>
         <source>No devices available</source>
         <translation>Nenhum dispositivo disponível</translation>
-    </message>
-    <message>
-        <source>Automatic Mapping Failed</source>
-        <translation>Falha no mapeamento automático</translation>
     </message>
 </context>
 <context>
@@ -18616,10 +25970,6 @@ Seu arquivo de jogo está incompleto, você deve adicionar o arquivo SBI para ex
 O nome do arquivo SBI deve corresponder ao nome da imagem do disco.</translation>
     </message>
     <message>
-        <source>Failed to switch to subimage {} in &apos;{}&apos;: {}.</source>
-        <translation>Falha ao alternar para a subimagem {} em &apos;{}&apos;: {}.</translation>
-    </message>
-    <message>
         <source>Switched to sub-image {} ({}) in &apos;{}&apos;.</source>
         <translation>Alternado para a subimagem {} ({}) em &apos;{}&apos;.</translation>
     </message>
@@ -18662,10 +26012,6 @@ Salve em um cartão de memória e reinicialize o jogo para limpar quaisquer muda
         <translation>A opção de arredondamento das coordenadas de textura com escalas maiores está ativada. Isso pode causar erros de renderização.</translation>
     </message>
     <message>
-        <source>8MB RAM is enabled, this may be incompatible with some games.</source>
-        <translation>Modo de 8 MB de RAM está ativado, o que pode ser incompatível com alguns jogos.</translation>
-    </message>
-    <message>
         <source>Startup was cancelled.</source>
         <translation>A inicialização foi cancelada.</translation>
     </message>
@@ -18684,10 +26030,6 @@ Salve em um cartão de memória e reinicialize o jogo para limpar quaisquer muda
     <message>
         <source>Overclock disabled.</source>
         <translation>Overclock desligado.</translation>
-    </message>
-    <message>
-        <source>8MB RAM disabled.</source>
-        <translation>8MB RAM desligado.</translation>
     </message>
     <message>
         <source>Resolution scale set to 1x.</source>
@@ -18718,9 +26060,19 @@ Salve em um cartão de memória e reinicialize o jogo para limpar quaisquer muda
         <translation>Dithering definido para não dimensionado.</translation>
     </message>
     <message>
+        <source>Expanded RAM</source>
+        <comment>Taint</comment>
+        <translation>Expandir RAM</translation>
+    </message>
+    <message>
         <source>Memory Card Mismatch</source>
         <comment>Taint</comment>
         <translation>Incompatibilidade do cartão de memória</translation>
+    </message>
+    <message>
+        <source>Expanded VRAM</source>
+        <comment>Taint</comment>
+        <translation>Expandir VRAM</translation>
     </message>
     <message>
         <source>This save state was created with a different console region, and may be unstable.</source>
@@ -18737,6 +26089,10 @@ Configuration: {1}%</source>
         <translation>O estado salvo não corresponde com a configuração atual.
 Estado salvo: {0}%
 Configuração: {1}%</translation>
+    </message>
+    <message>
+        <source>Unknown BIOS</source>
+        <translation>BIOS desconhecida</translation>
     </message>
     <message>
         <source>Failed to open CD image from save state.</source>
@@ -18811,8 +26167,20 @@ Usando imagem de disco, isso pode resultar em instabilidade.</translation>
         <translation>Cartão alterado para {}.</translation>
     </message>
     <message>
+        <source>Physical Disc</source>
+        <translation>Disco físico</translation>
+    </message>
+    <message>
         <source>No valid game is running.</source>
         <translation>Nenhum jogo em execução.</translation>
+    </message>
+    <message>
+        <source>RAM size set to default.</source>
+        <translation>Tamanho da RAM definido como padrão.</translation>
+    </message>
+    <message>
+        <source>2MB VRAM disabled.</source>
+        <translation>2 MB de VRAM desativados.</translation>
     </message>
     <message>
         <source>Texture filtering disabled.</source>
@@ -18897,6 +26265,18 @@ Usando imagem de disco, isso pode resultar em instabilidade.</translation>
     <message>
         <source>Fast boot disabled.</source>
         <translation>Inicialização rápida desativada.</translation>
+    </message>
+    <message>
+        <source>Reset SPU on game start disabled.</source>
+        <translation>Redefinição da SPU ao iniciar o jogo desativada.</translation>
+    </message>
+    <message>
+        <source>RAM size is set to {}, this may be incompatible with some games.</source>
+        <translation>O tamanho da memória RAM está definido como {}; pode ser incompatível com alguns jogos.</translation>
+    </message>
+    <message>
+        <source>VRAM size is set to {}, this may be incompatible with some games.</source>
+        <translation>O tamanho da VRAM está definido como {}; pode ser incompatível com alguns jogos.</translation>
     </message>
     <message>
         <source>CD-ROM SubQ Skew is enabled. This will break games.</source>
@@ -19001,11 +26381,6 @@ Um cartão de memória compartilhado será usado.</translation>
         <translation>Forçar temporizadores de quadro</translation>
     </message>
     <message>
-        <source>8MB RAM</source>
-        <comment>Taint</comment>
-        <translation></translation>
-    </message>
-    <message>
         <source>Cheats</source>
         <comment>Taint</comment>
         <translation>Trapaças</translation>
@@ -19018,8 +26393,8 @@ Um cartão de memória compartilhado será usado.</translation>
     <message numerus="yes">
         <source>You cannot pause until another %n second(s) have passed.</source>
         <translation>
+            <numerusform>Você não pode pausar até que mais %n segundo tenham se passado.</numerusform>
             <numerusform>Você não pode pausar até que mais %n segundo(s) tenham se passado.</numerusform>
-            <numerusform></numerusform>
         </translation>
     </message>
     <message>
@@ -19064,11 +26439,11 @@ Por motivos legais, você deve obter o BIOS de um console PS1/PS2 que seja de su
     </message>
     <message>
         <source>Runahead Disabled</source>
-        <translation>Antecipação de quadros desativada</translation>
+        <translation>Runahead desativado</translation>
     </message>
     <message>
         <source>Failed to allocate runahead states: {}</source>
-        <translation>Falha ao alocar estados de antecipação de quadros: {}</translation>
+        <translation>Falha ao desfazer o carregamento: {}</translation>
     </message>
     <message>
         <source>Rewind Disabled</source>
@@ -19080,15 +26455,38 @@ Por motivos legais, você deve obter o BIOS de um console PS1/PS2 que seja de su
     </message>
     <message>
         <source>Rewind buffer size is too small to hold a single save state.</source>
-        <translation>O buffer de retrocesso é pequeno demais para armazenar um único save state.</translation>
+        <translation>O tamanho do retrocesso armazenado é pequeno demais para comportar um único estado salvo.</translation>
     </message>
     <message>
         <source>Failed to load rewind state</source>
-        <translation>Falha ao carregar estado de retrocesso</translation>
+        <translation>Falha ao carregar o estado de retrocesso</translation>
     </message>
     <message>
         <source>Invalid rewind slot {}.</source>
-        <translation>Slot de retrocesso {} inválido.</translation>
+        <translation>Compartimento de retrocesso inválido {}.</translation>
+    </message>
+</context>
+<context>
+    <name>TTYWindow</name>
+    <message>
+        <source>TTY Window</source>
+        <translation>Janela de registro</translation>
+    </message>
+    <message>
+        <source>TTY Window - %1 [%2]</source>
+        <translation>Janela de registro - %1 [%2]</translation>
+    </message>
+    <message>
+        <source>&amp;Settings</source>
+        <translation>&amp;Configurações</translation>
+    </message>
+    <message>
+        <source>Enable BIOS &amp;TTY Logging</source>
+        <translation>&amp;Habilitar registro TTY</translation>
+    </message>
+    <message>
+        <source>Show &amp;Timestamps</source>
+        <translation>&amp;Mostrar registros de data e hora</translation>
     </message>
 </context>
 <context>
@@ -19135,11 +26533,11 @@ Por motivos legais, você deve obter o BIOS de um console PS1/PS2 que seja de su
     </message>
     <message>
         <source>px</source>
-        <translation></translation>
+        <translation>px</translation>
     </message>
     <message>
         <source>x</source>
-        <translation></translation>
+        <translation>x</translation>
     </message>
     <message>
         <source>Maximum Write Splits:</source>
@@ -19254,7 +26652,7 @@ Por motivos legais, você deve obter o BIOS de um console PS1/PS2 que seja de su
     </message>
     <message>
         <source>Start</source>
-        <translation></translation>
+        <translation>Start</translation>
     </message>
     <message>
         <source>Back</source>
@@ -19290,7 +26688,7 @@ Por motivos legais, você deve obter o BIOS de um console PS1/PS2 que seja de su
     </message>
     <message>
         <source>Y</source>
-        <translation></translation>
+        <translation>Y</translation>
     </message>
     <message>
         <source>Guide</source>
@@ -19298,7 +26696,7 @@ Por motivos legais, você deve obter o BIOS de um console PS1/PS2 que seja de su
     </message>
     <message>
         <source>XInput-{0}  {1}</source>
-        <translation></translation>
+        <translation>XInput-{0}  {1}</translation>
     </message>
     <message>
         <source>XInput-{0}/{1}</source>
@@ -19306,7 +26704,7 @@ Por motivos legais, você deve obter o BIOS de um console PS1/PS2 que seja de su
     </message>
     <message>
         <source>XInput-{0}/{1}{2}</source>
-        <translation></translation>
+        <translation>XInput-{0}/{1}{2}</translation>
     </message>
     <message>
         <source>SmallMotor</source>
@@ -19315,5784 +26713,6 @@ Por motivos legais, você deve obter o BIOS de um console PS1/PS2 que seja de su
     <message>
         <source>LargeMotor</source>
         <translation>Motor grande</translation>
-    </message>
-</context>
-<context>
-    <name>Android</name>
-    <message>
-        <source>Use Device Setting</source>
-        <comment>settings_emulation_screen_orientation_entries[0]</comment>
-        <translation>Usar configuração do dispositivo</translation>
-    </message>
-    <message>
-        <source>Portrait</source>
-        <comment>settings_emulation_screen_orientation_entries[1]</comment>
-        <translation>Retrato</translation>
-    </message>
-    <message>
-        <source>Landscape</source>
-        <comment>settings_emulation_screen_orientation_entries[2]</comment>
-        <translation>Paisagem</translation>
-    </message>
-    <message>
-        <source>Sensor Based</source>
-        <comment>settings_emulation_screen_orientation_entries[3]</comment>
-        <translation>Baseada no sensor</translation>
-    </message>
-    <message>
-        <source>Follow System</source>
-        <comment>settings_theme_entries[0]</comment>
-        <translation>Seguir o sistema</translation>
-    </message>
-    <message>
-        <source>Light</source>
-        <comment>settings_theme_entries[1]</comment>
-        <translation>Claro</translation>
-    </message>
-    <message>
-        <source>Dark</source>
-        <comment>settings_theme_entries[2]</comment>
-        <translation>Escuro</translation>
-    </message>
-    <message>
-        <source>Dark Ocean</source>
-        <comment>settings_theme_entries[3]</comment>
-        <translation>Oceano escuro</translation>
-    </message>
-    <message>
-        <source>Touchscreen Press</source>
-        <comment>controller_other_binding_entries[0]</comment>
-        <translation>Toque na tela</translation>
-    </message>
-    <message>
-        <source>Touchscreen Swipe Left</source>
-        <comment>controller_other_binding_entries[1]</comment>
-        <translation>Deslizar para a esquerda na tela</translation>
-    </message>
-    <message>
-        <source>Touchscreen Swipe Right</source>
-        <comment>controller_other_binding_entries[2]</comment>
-        <translation>Deslizar para a direita na tela</translation>
-    </message>
-    <message>
-        <source>Touchscreen Swipe Up</source>
-        <comment>controller_other_binding_entries[3]</comment>
-        <translation>Deslizar para cima na tela</translation>
-    </message>
-    <message>
-        <source>Touchscreen Swipe Down</source>
-        <comment>controller_other_binding_entries[4]</comment>
-        <translation>Deslizar para baixo na tela</translation>
-    </message>
-    <message>
-        <source>Accelerometer Turn Left (X)</source>
-        <comment>controller_other_binding_entries[5]</comment>
-        <translation>Acelerômetro: virar à esquerda (X)</translation>
-    </message>
-    <message>
-        <source>Accelerometer Turn Right (X)</source>
-        <comment>controller_other_binding_entries[6]</comment>
-        <translation>Acelerômetro: virar à direita (X)</translation>
-    </message>
-    <message>
-        <source>Accelerometer Tilt Backwards (Y)</source>
-        <comment>controller_other_binding_entries[7]</comment>
-        <translation>Acelerômetro: inclinar para trás (Y)</translation>
-    </message>
-    <message>
-        <source>Accelerometer Tilt Forwards (Y)</source>
-        <comment>controller_other_binding_entries[8]</comment>
-        <translation>Acelerômetro: inclinar para a frente (Y)</translation>
-    </message>
-    <message>
-        <source>Accelerometer Rotate Left (Z)</source>
-        <comment>controller_other_binding_entries[9]</comment>
-        <translation>Acelerômetro: girar à esquerda (Z)</translation>
-    </message>
-    <message>
-        <source>Accelerometer Rotate Right (Z)</source>
-        <comment>controller_other_binding_entries[10]</comment>
-        <translation>Acelerômetro: girar à direita (Z)</translation>
-    </message>
-    <message>
-        <source>Interface</source>
-        <comment>settings_tab_interface</comment>
-        <translation>Interface</translation>
-    </message>
-    <message>
-        <source>Video</source>
-        <comment>settings_tab_video</comment>
-        <translation>Vídeo</translation>
-    </message>
-    <message>
-        <source>Audio</source>
-        <comment>settings_tab_audio</comment>
-        <translation>Áudio</translation>
-    </message>
-    <message>
-        <source>Post-Processing</source>
-        <comment>settings_tab_post_processing</comment>
-        <translation>Pós-processamento</translation>
-    </message>
-    <message>
-        <source>Achievements</source>
-        <comment>settings_tab_achievements</comment>
-        <translation>Conquistas</translation>
-    </message>
-    <message>
-        <source>Advanced</source>
-        <comment>settings_tab_advanced</comment>
-        <translation>Avançado</translation>
-    </message>
-    <message>
-        <source>Information</source>
-        <comment>settings_tab_information</comment>
-        <translation>Informação</translation>
-    </message>
-    <message>
-        <source>Patches</source>
-        <comment>settings_tab_patches</comment>
-        <translation>Modificações</translation>
-    </message>
-    <message>
-        <source>Cheats</source>
-        <comment>settings_tab_cheats</comment>
-        <translation>Trapaças</translation>
-    </message>
-    <message>
-        <source>Yes</source>
-        <comment>dialog_yes</comment>
-        <translation>Sim</translation>
-    </message>
-    <message>
-        <source>No</source>
-        <comment>dialog_no</comment>
-        <translation>Não</translation>
-    </message>
-    <message>
-        <source>Close</source>
-        <comment>dialog_close</comment>
-        <translation>Fechar</translation>
-    </message>
-    <message>
-        <source>Done</source>
-        <comment>dialog_done</comment>
-        <translation>Concluído</translation>
-    </message>
-    <message>
-        <source>Clear</source>
-        <comment>dialog_clear</comment>
-        <translation>Limpar</translation>
-    </message>
-    <message>
-        <source>OK</source>
-        <comment>dialog_ok</comment>
-        <translation>Confirmar</translation>
-    </message>
-    <message>
-        <source>App Settings</source>
-        <comment>action_settings</comment>
-        <translation>Configurações do aplicativo</translation>
-    </message>
-    <message>
-        <source>Normal Speed</source>
-        <comment>settings_normal_speed</comment>
-        <translation>Velocidade normal</translation>
-    </message>
-    <message>
-        <source>Fast Forward Speed</source>
-        <comment>settings_fast_forward_speed</comment>
-        <translation>Velocidade do avanço rápido</translation>
-    </message>
-    <message>
-        <source>Turbo Speed</source>
-        <comment>settings_turbo_speed</comment>
-        <translation>Velocidade do turbo</translation>
-    </message>
-    <message>
-        <source>Frame Count</source>
-        <comment>settings_runahead</comment>
-        <translation>Contagem de quadros</translation>
-    </message>
-    <message>
-        <source>Save State On Exit</source>
-        <comment>settings_save_state_on_exit</comment>
-        <translation>Salvar estado ao sair</translation>
-    </message>
-    <message>
-        <source>Pause On Controller Disconnection</source>
-        <comment>settings_pause_on_controller_disconnection</comment>
-        <translation>Pausar na desconexão do controle</translation>
-    </message>
-    <message>
-        <source>Apply Game Settings</source>
-        <comment>settings_apply_game_settings</comment>
-        <translation>Aplicar configurações por jogo</translation>
-    </message>
-    <message>
-        <source>Enables loading of per-game configuration. If this option is disabled, only the global configuration will be used.</source>
-        <comment>settings_summary_apply_game_settings</comment>
-        <translation>Ativa o carregamento das configurações por jogo. Se esta opção estiver desativada, apenas a configuração global será usada.</translation>
-    </message>
-    <message>
-        <source>Vertical Sync (VSync)</source>
-        <comment>settings_video_sync</comment>
-        <translation>Sincronização vertical (Vsync)</translation>
-    </message>
-    <message>
-        <source>Synchronizes presentation of the console&apos;s frames to the host.
-        Not needed on most devices, and can cause slowdown.</source>
-        <comment>settings_summary_video_sync</comment>
-        <translation>Sincroniza a apresentação dos quadros do console com o dispositivo.
-        Não é necessário na maioria dos dispositivos e pode causar lentidão.</translation>
-    </message>
-    <message>
-        <source>Sync To Host Refresh Rate</source>
-        <comment>settings_general_sync_to_host_refresh_rate</comment>
-        <translation>Sincronizar com a taxa de atualização do dispositivo</translation>
-    </message>
-    <message>
-        <source>Adjusts the emulation speed so the console&apos;s refresh rate matches the host.</source>
-        <comment>settings_summary_general_sync_to_host_refresh_rate</comment>
-        <translation>Ajusta a velocidade de emulação para que a taxa de atualização do console corresponda à do dispositivo.</translation>
-    </message>
-    <message>
-        <source>Optimal Frame Pacing</source>
-        <comment>settings_optimal_frame_pacing</comment>
-        <translation>Cadência ideal de quadros</translation>
-    </message>
-    <message>
-        <source>Log To File</source>
-        <comment>settings_log_to_file</comment>
-        <translation>Registrar em arquivo</translation>
-    </message>
-    <message>
-        <source>Fast Forward Volume</source>
-        <comment>settings_fast_forward_volume</comment>
-        <translation>Volume do avanço rápido</translation>
-    </message>
-    <message>
-        <source>Auto-Hide Touchscreen Controller</source>
-        <comment>settings_auto_hide_touchscreen_controller</comment>
-        <translation>Ocultar automaticamente o controle na tela</translation>
-    </message>
-    <message>
-        <source>Hides the touchscreen controller when an external controller is detected.</source>
-        <comment>settings_summary_auto_hide_touchscreen_controller</comment>
-        <translation>Oculta o controle na tela quando um controle externo é detectado.</translation>
-    </message>
-    <message>
-        <source>Vibrate On Press</source>
-        <comment>settings_vibrate_on_press</comment>
-        <translation>Vibrar ao pressionar</translation>
-    </message>
-    <message>
-        <source>Enables a short vibration when a touchscreen button is pressed. Requires &quot;Vibrate on Touch&quot; to be enabled on your device.</source>
-        <comment>settings_summary_vibrate_on_press</comment>
-        <translation>Ativa uma vibração curta ao pressionar um botão na tela. Requer que a opção &quot;Vibrar ao tocar&quot; esteja ativada no dispositivo.</translation>
-    </message>
-    <message>
-        <source>Device Vibration</source>
-        <comment>settings_enable_vibration</comment>
-        <translation>Vibração do dispositivo</translation>
-    </message>
-    <message>
-        <source>Aspect Ratio</source>
-        <comment>settings_aspect_ratio</comment>
-        <translation>Proporção</translation>
-    </message>
-    <message>
-        <source>Sets the target normal speed for gameplay.</source>
-        <comment>settings_summary_normal_speed</comment>
-        <translation>Define a velocidade normal desejada durante o jogo.</translation>
-    </message>
-    <message>
-        <source>Sets the target fast forward speed.</source>
-        <comment>settings_summary_fast_forward_speed</comment>
-        <translation>Define a velocidade desejada para o avanço rápido.</translation>
-    </message>
-    <message>
-        <source>Sets the target turbo speed.</source>
-        <comment>settings_summary_turbo_speed</comment>
-        <translation>Define a velocidade desejada para o turbo.</translation>
-    </message>
-    <message>
-        <source>Sets how many frames to run ahead to reduce input latency.</source>
-        <comment>settings_summary_runahead</comment>
-        <translation>Define quantos quadros executar antecipadamente para reduzir a latência de entrada.</translation>
-    </message>
-    <message>
-        <source>Selects how save states are compressed when they are written.</source>
-        <comment>settings_summary_save_state_compression</comment>
-        <translation>Seleciona como os estados salvos são compactados ao serem gravados.</translation>
-    </message>
-    <message>
-        <source>Keeps a .bak backup of the previous save state when creating a new one.</source>
-        <comment>settings_summary_create_save_state_backups</comment>
-        <translation>Mantém uma cópia de segurança .bak do estado salvo anterior ao criar um novo.</translation>
-    </message>
-    <message>
-        <source>OSD Scale</source>
-        <comment>settings_osd_scale</comment>
-        <translation>Tamanho das mensagens em tela</translation>
-    </message>
-    <message>
-        <source>Show Latency Statistics</source>
-        <comment>settings_show_latency_statistics</comment>
-        <translation>Exibir estatísticas de latência</translation>
-    </message>
-    <message>
-        <source>Shows information about input and audio latency in the top-right corner of the display.</source>
-        <comment>settings_summary_show_latency_statistics</comment>
-        <translation>Mostra informações sobre a latência de entrada e de áudio no canto superior direito da tela.</translation>
-    </message>
-    <message>
-        <source>Show Frame Times</source>
-        <comment>settings_show_frame_times</comment>
-        <translation>Mostrar tempos por quadro</translation>
-    </message>
-    <message>
-        <source>Please wait…</source>
-        <comment>android_progress_callback_please_wait</comment>
-        <translation>Aguarde…</translation>
-    </message>
-    <message>
-        <source>Startup Failed</source>
-        <comment>emulation_activity_boot_error</comment>
-        <translation>Falha na inicialização</translation>
-    </message>
-    <message>
-        <source>Fatal Error</source>
-        <comment>emulation_activity_fatal_error</comment>
-        <translation>Erro fatal</translation>
-    </message>
-    <message>
-        <source>Shutting Down…</source>
-        <comment>emulation_activity_shutting_down</comment>
-        <translation>Desligando…</translation>
-    </message>
-    <message>
-        <source>Maximum Queued Frames</source>
-        <comment>settings_max_queued_frames</comment>
-        <translation>Máximo de quadros na fila</translation>
-    </message>
-    <message>
-        <source>Sets the maximum number of frames that can be queued for rendering or presentation before the main thread is throttled.</source>
-        <comment>settings_summary_max_queued_frames</comment>
-        <translation>Define o número máximo de quadros que podem ser enfileirados para renderização ou apresentação antes de limitar a thread principal.</translation>
-    </message>
-    <message>
-        <source>Language</source>
-        <comment>settings_language</comment>
-        <translation>Idioma</translation>
-    </message>
-    <message>
-        <source>Use Device Setting</source>
-        <comment>settings_language_use_device</comment>
-        <translation>Usar configuração do dispositivo</translation>
-    </message>
-    <message>
-        <source>Selects the language used by the app.</source>
-        <comment>settings_summary_language</comment>
-        <translation>Seleciona o idioma usado pelo aplicativo.</translation>
-    </message>
-    <message>
-        <source>Reset Layout</source>
-        <comment>touchscreen_controller_reset_layout</comment>
-        <translation>Redefinir disposição</translation>
-    </message>
-    <message>
-        <source>Touchscreen controller is not active.</source>
-        <comment>emulation_activity_touchscreen_controller_not_active</comment>
-        <translation>O controle na tela não está ativo.</translation>
-    </message>
-    <message>
-        <source>Theme</source>
-        <comment>settings_theme</comment>
-        <translation>Tema</translation>
-    </message>
-    <message>
-        <source>Selects the app theme used by the interface.</source>
-        <comment>settings_summary_theme</comment>
-        <translation>Seleciona o tema usado na interface do aplicativo.</translation>
-    </message>
-    <message>
-        <source>Press button on controller to set new binding.
-
-Current Binding: %s</source>
-        <comment>controller_binding_dialog_message</comment>
-        <translation>Pressione um botão no controle para definir uma nova vinculação.
-
-Vinculação atual: %s</translation>
-    </message>
-    <message>
-        <source>&lt;No Binding&gt;</source>
-        <comment>controller_binding_dialog_no_binding</comment>
-        <translation>&lt;Sem vinculação&gt;</translation>
-    </message>
-    <message>
-        <source>Clear</source>
-        <comment>controller_binding_dialog_clear</comment>
-        <translation>Limpar</translation>
-    </message>
-    <message>
-        <source>Scanning subfolders.</source>
-        <comment>game_folders_scanning_subdirectories</comment>
-        <translation>Buscando nas subpastas.</translation>
-    </message>
-    <message>
-        <source>Not scanning subfolders.</source>
-        <comment>game_folders_not_scanning_subdirectories</comment>
-        <translation>Sem buscar nas subpastas.</translation>
-    </message>
-    <message>
-        <source>Back</source>
-        <comment>game_folders_back</comment>
-        <translation>Voltar</translation>
-    </message>
-    <message>
-        <source>More folder actions</source>
-        <comment>game_folders_more_actions</comment>
-        <translation>Mais ações da pasta</translation>
-    </message>
-    <message>
-        <source>Scan Subfolders</source>
-        <comment>game_folders_enable_recursive</comment>
-        <translation>Buscar nas subpastas</translation>
-    </message>
-    <message>
-        <source>Do Not Scan Subfolders</source>
-        <comment>game_folders_disable_recursive</comment>
-        <translation>Não buscar nas subpastas</translation>
-    </message>
-    <message>
-        <source>Remove Folder</source>
-        <comment>game_folders_remove</comment>
-        <translation>Remover pasta</translation>
-    </message>
-    <message>
-        <source>Global Settings</source>
-        <comment>settings_category_global</comment>
-        <translation>Configurações globais</translation>
-    </message>
-    <message>
-        <source>Latency Control</source>
-        <comment>settings_category_latency_control</comment>
-        <translation>Controle de latência</translation>
-    </message>
-    <message>
-        <source>Configuration</source>
-        <comment>settings_category_audio_configuration</comment>
-        <translation>Configuração</translation>
-    </message>
-    <message>
-        <source>Volume Control</source>
-        <comment>settings_category_audio_volume</comment>
-        <translation>Controle de volume</translation>
-    </message>
-    <message>
-        <source>Console Settings</source>
-        <comment>settings_category_console</comment>
-        <translation>Configurações do console</translation>
-    </message>
-    <message>
-        <source>Logging Settings</source>
-        <comment>settings_category_logging</comment>
-        <translation>Configurações de registro</translation>
-    </message>
-    <message>
-        <source>Debug Settings</source>
-        <comment>settings_category_debug</comment>
-        <translation>Configurações de depuração</translation>
-    </message>
-    <message>
-        <source>On-Screen Display</source>
-        <comment>settings_category_osd</comment>
-        <translation>Mensagens em tela</translation>
-    </message>
-    <message>
-        <source>Speed Control</source>
-        <comment>settings_category_speed_control</comment>
-        <translation>Controle de velocidade</translation>
-    </message>
-    <message>
-        <source>Settings</source>
-        <comment>settings_category_settings</comment>
-        <translation>Configurações</translation>
-    </message>
-    <message>
-        <source>Behavior</source>
-        <comment>settings_category_behavior</comment>
-        <translation>Comportamento</translation>
-    </message>
-    <message>
-        <source>Video Settings</source>
-        <comment>settings_category_video_settings</comment>
-        <translation>Configurações de vídeo</translation>
-    </message>
-    <message>
-        <source>Notifications</source>
-        <comment>settings_category_achievement_notifications</comment>
-        <translation>Notificações</translation>
-    </message>
-    <message>
-        <source>Overlays</source>
-        <comment>settings_category_achievement_overlays</comment>
-        <translation>Sobreposições (OSD)</translation>
-    </message>
-    <message>
-        <source>Touchscreen Controller Opacity</source>
-        <comment>dialog_touchscreen_controller_opacity</comment>
-        <translation>Opacidade do controle na tela</translation>
-    </message>
-    <message>
-        <source>Touch Gliding</source>
-        <comment>settings_touch_gliding</comment>
-        <translation>Deslizamento do toque</translation>
-    </message>
-    <message>
-        <source>Allows you to press multiple controller face buttons by dragging your finger along the screen.</source>
-        <comment>settings_summary_touch_gliding</comment>
-        <translation>Permite pressionar vários botões frontais do controle arrastando o dedo pela tela.</translation>
-    </message>
-    <message>
-        <source>Other File…</source>
-        <comment>emulation_menu_change_media_other_file</comment>
-        <translation>Outro arquivo…</translation>
-    </message>
-    <message>
-        <source>Current</source>
-        <comment>emulation_menu_change_media_current</comment>
-        <translation>Atual</translation>
-    </message>
-    <message>
-        <source>Selected file could not be opened.</source>
-        <comment>emulation_menu_change_media_invalid_file</comment>
-        <translation>Não foi possível abrir o arquivo selecionado.</translation>
-    </message>
-    <message>
-        <source>Safety Check Failed</source>
-        <comment>emulation_menu_safety_check_title</comment>
-        <translation>Falha na verificação de segurança</translation>
-    </message>
-    <message>
-        <source>WARNING: It is not currently safe to %1$s, and doing so may result in data corruption. We recommend resuming your game and waiting 5 seconds, then trying again.
-
-Do you want to %1$s anyway?</source>
-        <comment>emulation_menu_safety_check_message</comment>
-        <translation>AVISO: No momento, não é seguro %1$s, e isso pode causar corrupção de dados. Recomendamos retomar o jogo, aguardar 5 segundos e tentar novamente.
-
-Deseja %1$s mesmo assim?</translation>
-    </message>
-    <message>
-        <source>Token Generation Time</source>
-        <comment>settings_achievements_token_generation_time</comment>
-        <translation>Horário de geração do token</translation>
-    </message>
-    <message>
-        <source>Not Logged In.</source>
-        <comment>settings_achievements_not_logged_in</comment>
-        <translation>Não conectado.</translation>
-    </message>
-    <message>
-        <source>Login</source>
-        <comment>settings_achievements_login</comment>
-        <translation>Entrar</translation>
-    </message>
-    <message>
-        <source>Register</source>
-        <comment>settings_achievements_register</comment>
-        <translation>Cadastrar</translation>
-    </message>
-    <message>
-        <source>Logout</source>
-        <comment>settings_achievements_logout</comment>
-        <translation>Sair</translation>
-    </message>
-    <message>
-        <source>View Profile</source>
-        <comment>settings_achievements_view_profile</comment>
-        <translation>Ver perfil</translation>
-    </message>
-    <message>
-        <source>RetroAchievements Login</source>
-        <comment>achievement_settings_login_title</comment>
-        <translation>Credenciais do RetroAchievements</translation>
-    </message>
-    <message>
-        <source>Please enter user name and password for retroachievements.org below. Your password will not be saved in DuckStation, an access token will be generated and used instead.</source>
-        <comment>achievement_settings_login_help</comment>
-        <translation>Insira abaixo o nome de usuário e a senha de retroachievements.org. Sua senha não será salva no DuckStation; um token de acesso será gerado e usado em seu lugar.</translation>
-    </message>
-    <message>
-        <source>Your login token for retroachievements.org has expired. You must log in again. Your password will not be saved in DuckStation.</source>
-        <comment>achievement_settings_login_help_expired</comment>
-        <translation>Seu token de acesso de retroachievements.org expirou. Você precisa entrar novamente. Sua senha não será salva no DuckStation.</translation>
-    </message>
-    <message>
-        <source>Username</source>
-        <comment>achievement_settings_login_username_hint</comment>
-        <translation>Nome de usuário</translation>
-    </message>
-    <message>
-        <source>Password</source>
-        <comment>achievement_settings_login_password_hint</comment>
-        <translation>Senha</translation>
-    </message>
-    <message>
-        <source>Login</source>
-        <comment>achievement_settings_login_button</comment>
-        <translation>Entrar</translation>
-    </message>
-    <message>
-        <source>Cancel</source>
-        <comment>achievement_settings_login_cancel_button</comment>
-        <translation>Cancelar</translation>
-    </message>
-    <message>
-        <source>Login failed: %s</source>
-        <comment>achievement_settings_login_failed</comment>
-        <translation>Falha ao entrar: %s</translation>
-    </message>
-    <message numerus="yes">
-        <source>%1$d points</source>
-        <comment>achievement_points_format_string</comment>
-        <extracomment>Android plural quantities: one=&quot;%1$d point&quot;; other=&quot;%1$d points&quot;</extracomment>
-        <translation>
-            <numerusform>%1$d ponto</numerusform>
-            <numerusform>%1$d pontos</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>You have unlocked %1$d of %2$d achievements, earning %3$d of %4$d possible points.</source>
-        <comment>achievement_summary_format_string</comment>
-        <extracomment>Android plural quantities: one=&quot;You have unlocked %1$d of %2$d achievement, earning %3$d of %4$d possible points.&quot;; other=&quot;You have unlocked %1$d of %2$d achievements, earning %3$d of %4$d possible points.&quot;</extracomment>
-        <translation>
-            <numerusform>Você desbloqueou %1$d de %2$d conquistas, obtendo %3$d de %4$d pontos possíveis.</numerusform>
-            <numerusform>Você desbloqueou %1$d de %2$d conquistas, obtendo %3$d de %4$d pontos possíveis.</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>You have unlocked all achievements and earned %1$d points!</source>
-        <comment>achievement_summary_all_unlocked_format_string</comment>
-        <extracomment>Android plural quantities: one=&quot;You have unlocked all achievements and earned %1$d point!&quot;; other=&quot;You have unlocked all achievements and earned %1$d points!&quot;</extracomment>
-        <translation>
-            <numerusform>Você desbloqueou todas as conquistas e obteve %1$d ponto!</numerusform>
-            <numerusform>Você desbloqueou todas as conquistas e obteve %1$d pontos!</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>You have unlocked %1$d of %2$d achievements in this subset, earning %3$d of %4$d possible points.</source>
-        <comment>achievement_subset_summary_format_string</comment>
-        <extracomment>Android plural quantities: one=&quot;You have unlocked %1$d of %2$d achievement in this subset, earning %3$d of %4$d possible points.&quot;; other=&quot;You have unlocked %1$d of %2$d achievements in this subset, earning %3$d of %4$d possible points.&quot;</extracomment>
-        <translation>
-            <numerusform>Você desbloqueou %1$d de %2$d conquistas neste subconjunto, obtendo %3$d de %4$d pontos possíveis.</numerusform>
-            <numerusform>Você desbloqueou %1$d de %2$d conquistas neste subconjunto, obtendo %3$d de %4$d pontos possíveis.</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>You have unlocked all achievements in this subset and earned %1$d points!</source>
-        <comment>achievement_subset_all_unlocked_format_string</comment>
-        <extracomment>Android plural quantities: one=&quot;You have unlocked all achievements in this subset and earned %1$d point!&quot;; other=&quot;You have unlocked all achievements in this subset and earned %1$d points!&quot;</extracomment>
-        <translation>
-            <numerusform>Você desbloqueou todas as conquistas neste subconjunto e obteve %1$d ponto!</numerusform>
-            <numerusform>Você desbloqueou todas as conquistas neste subconjunto e obteve %1$d pontos!</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>You have unlocked %1$d of %2$d unofficial achievements, earning %3$d of %4$d possible points.</source>
-        <comment>achievement_unofficial_summary_format_string</comment>
-        <extracomment>Android plural quantities: one=&quot;You have unlocked %1$d of %2$d unofficial achievement, earning %3$d of %4$d possible points.&quot;; other=&quot;You have unlocked %1$d of %2$d unofficial achievements, earning %3$d of %4$d possible points.&quot;</extracomment>
-        <translation>
-            <numerusform>Você desbloqueou %1$d de %2$d conquistas não oficiais, obtendo %3$d de %4$d pontos possíveis.</numerusform>
-            <numerusform>Você desbloqueou %1$d de %2$d conquistas não oficiais, obtendo %3$d de %4$d pontos possíveis.</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>Game was beaten on %1$s, and completed on %2$s.</source>
-        <comment>achievement_game_beaten_completed_format_string</comment>
-        <translation>O jogo foi vencido em %1$s e concluído em %2$s.</translation>
-    </message>
-    <message>
-        <source>Subset was beaten on %1$s, and completed on %2$s.</source>
-        <comment>achievement_subset_beaten_completed_format_string</comment>
-        <translation>O subconjunto foi vencido em %1$s e concluído em %2$s.</translation>
-    </message>
-    <message>
-        <source>Game was beaten on %1$s.</source>
-        <comment>achievement_game_beaten_format_string</comment>
-        <translation>O jogo foi vencido em %1$s.</translation>
-    </message>
-    <message>
-        <source>Subset was beaten on %1$s.</source>
-        <comment>achievement_subset_beaten_format_string</comment>
-        <translation>O subconjunto foi vencido em %1$s.</translation>
-    </message>
-    <message>
-        <source>Game was completed on %1$s.</source>
-        <comment>achievement_game_completed_format_string</comment>
-        <translation>O jogo foi concluído em %1$s.</translation>
-    </message>
-    <message>
-        <source>Subset was completed on %1$s.</source>
-        <comment>achievement_subset_completed_format_string</comment>
-        <translation>O subconjunto foi concluído em %1$s.</translation>
-    </message>
-    <message>
-        <source>Unlocked %1$s</source>
-        <comment>achievement_unlocked_format_string</comment>
-        <translation>Desbloqueada em %1$s</translation>
-    </message>
-    <message>
-        <source>%1$.1f%% of players have this achievement</source>
-        <comment>achievement_rarity_format_string</comment>
-        <translation>%1$.1f%% dos jogadores possuem esta conquista</translation>
-    </message>
-    <message>
-        <source>%s (Hardcore Mode)</source>
-        <comment>achievement_title_challenge_mode_format_string</comment>
-        <translation>%s (modo hardcore)</translation>
-    </message>
-    <message>
-        <source>Missable</source>
-        <comment>achievement_type_missable</comment>
-        <translation>Perdível</translation>
-    </message>
-    <message>
-        <source>Progression</source>
-        <comment>achievement_type_progression</comment>
-        <translation>Progressão</translation>
-    </message>
-    <message>
-        <source>Win Condition</source>
-        <comment>achievement_type_win_condition</comment>
-        <translation>Condição de vitória</translation>
-    </message>
-    <message>
-        <source>Unofficial</source>
-        <comment>achievement_unofficial</comment>
-        <translation>Não oficial</translation>
-    </message>
-    <message>
-        <source>Open on RetroAchievements</source>
-        <comment>achievement_open_on_retroachievements</comment>
-        <translation>Abrir no RetroAchievements</translation>
-    </message>
-    <message>
-        <source>Pin to OSD</source>
-        <comment>achievement_pin_to_osd</comment>
-        <translation>Fixar em tela</translation>
-    </message>
-    <message>
-        <source>Unpin from OSD</source>
-        <comment>achievement_unpin_from_osd</comment>
-        <translation>Desafixar da tela</translation>
-    </message>
-    <message>
-        <source>Reset Unlock</source>
-        <comment>achievement_reset_unlock</comment>
-        <translation>Redefinir desbloqueio</translation>
-    </message>
-    <message>
-        <source>Reset Unofficial Achievement</source>
-        <comment>achievement_reset_unofficial_title</comment>
-        <translation>Redefinir conquista não oficial</translation>
-    </message>
-    <message>
-        <source>The unlock state for &apos;%1$s&apos; will be removed. This cannot be undone.</source>
-        <comment>achievement_reset_unofficial_message</comment>
-        <translation>O estado de desbloqueio de &apos;%1$s&apos; será removido. Isso não pode ser desfeito.</translation>
-    </message>
-    <message>
-        <source>Unofficial achievement unlock reset.</source>
-        <comment>achievement_unofficial_unlock_reset</comment>
-        <translation>Desbloqueio da conquista não oficial redefinido.</translation>
-    </message>
-    <message>
-        <source>Pinned to OSD</source>
-        <comment>achievement_pinned_to_osd_icon</comment>
-        <translation>Fixada em tela</translation>
-    </message>
-    <message>
-        <source>%1$s pinned to OSD.</source>
-        <comment>achievement_pinned_to_osd</comment>
-        <translation>%1$s fixada em tela.</translation>
-    </message>
-    <message>
-        <source>%1$s unpinned from OSD.</source>
-        <comment>achievement_unpinned_from_osd</comment>
-        <translation>%1$s desafixada da tela.</translation>
-    </message>
-    <message numerus="yes">
-        <source>This game has %d leaderboards.</source>
-        <comment>leaderboard_summary_format_string</comment>
-        <extracomment>Android plural quantities: one=&quot;This game has %d leaderboard.&quot;; other=&quot;This game has %d leaderboards.&quot;</extracomment>
-        <translation>
-            <numerusform>Este jogo possui %d placar.</numerusform>
-            <numerusform>Este jogo possui %d placares.</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>This game has %d leaderboards. Submission requires hardcore mode.</source>
-        <comment>leaderboard_summary_no_submission_format_string</comment>
-        <extracomment>Android plural quantities: one=&quot;This game has %d leaderboard. Submission requires hardcore mode.&quot;; other=&quot;This game has %d leaderboards. Submission requires hardcore mode.&quot;</extracomment>
-        <translation>
-            <numerusform>Este jogo possui %d placar. O envio requer o modo hardcore.</numerusform>
-            <numerusform>Este jogo possui %d placares. O envio requer o modo hardcore.</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>Rank</source>
-        <comment>leaderboard_heading_rank</comment>
-        <translation>Classificação</translation>
-    </message>
-    <message>
-        <source>Name</source>
-        <comment>leaderboard_heading_name</comment>
-        <translation>Nome</translation>
-    </message>
-    <message>
-        <source>Time</source>
-        <comment>leaderboard_heading_time</comment>
-        <translation>Tempo</translation>
-    </message>
-    <message>
-        <source>Score</source>
-        <comment>leaderboard_heading_score</comment>
-        <translation>Placar</translation>
-    </message>
-    <message>
-        <source>Value</source>
-        <comment>leaderboard_heading_value</comment>
-        <translation>Valor</translation>
-    </message>
-    <message>
-        <source>Date Submitted</source>
-        <comment>leaderboard_heading_date_submitted</comment>
-        <translation>Data do envio</translation>
-    </message>
-    <message>
-        <source>Show Nearby</source>
-        <comment>leaderboard_show_nearby</comment>
-        <translation>Mostrar posições próximas</translation>
-    </message>
-    <message>
-        <source>Show All</source>
-        <comment>leaderboard_show_all</comment>
-        <translation>Mostrar tudo</translation>
-    </message>
-    <message>
-        <source>No entries found.</source>
-        <comment>leaderboard_no_entries</comment>
-        <translation>Nenhuma entrada encontrada.</translation>
-    </message>
-    <message>
-        <source>Confirm Logout</source>
-        <comment>settings_achievements_confirm_logout_title</comment>
-        <translation>Confirmar saída</translation>
-    </message>
-    <message>
-        <source>After logging out, no more achievements will be unlocked until you log back in again. Achievements already unlocked will not be lost.</source>
-        <comment>settings_achievements_confirm_logout_message</comment>
-        <translation>Após sair, nenhuma conquista será desbloqueada até que você entre novamente. As conquistas já desbloqueadas não serão perdidas.</translation>
-    </message>
-    <message>
-        <source>Player %d</source>
-        <comment>controller_player_format</comment>
-        <translation>Jogador %d</translation>
-    </message>
-    <message>
-        <source>Settings</source>
-        <comment>controller_category_settings</comment>
-        <translation>Configurações</translation>
-    </message>
-    <message>
-        <source>Hotkeys</source>
-        <comment>controller_settings_tab_hotkeys</comment>
-        <translation>Atalhos</translation>
-    </message>
-    <message>
-        <source>Touchscreen</source>
-        <comment>controller_settings_tab_touchscreen</comment>
-        <translation>Tela sensível ao toque</translation>
-    </message>
-    <message>
-        <source>Bindings</source>
-        <comment>controller_settings_category_bindings</comment>
-        <translation>Atribuições</translation>
-    </message>
-    <message>
-        <source>Macros</source>
-        <comment>controller_settings_category_macros</comment>
-        <translation>Macros</translation>
-    </message>
-    <message>
-        <source>Perform Automatic Mapping</source>
-        <comment>controller_settings_automatic_mapping</comment>
-        <translation>Realizar mapeamento automático</translation>
-    </message>
-    <message>
-        <source>Attempts to automatically bind all buttons/axes to a connected controller.</source>
-        <comment>controller_settings_summary_automatic_mapping</comment>
-        <translation>Tenta atribuir automaticamente todos os botões e eixos a um controle conectado.</translation>
-    </message>
-    <message>
-        <source>Clear Bindings</source>
-        <comment>controller_settings_clear_controller_bindings</comment>
-        <translation>Limpar atribuições</translation>
-    </message>
-    <message>
-        <source>Unbinds all buttons/axes for this controller.</source>
-        <comment>controller_settings_summary_clear_controller_bindings</comment>
-        <translation>Remove todas as atribuições de botões e eixos deste controle.</translation>
-    </message>
-    <message>
-        <source>Are you sure you want to clear all bindings? This cannot be reversed.</source>
-        <comment>controller_settings_clear_controller_bindings_confirm</comment>
-        <translation>Tem certeza de que deseja limpar todas as atribuições? Isso não pode ser desfeito.</translation>
-    </message>
-    <message>
-        <source>All bindings cleared for Controller %d.</source>
-        <comment>controller_settings_clear_controller_bindings_done</comment>
-        <translation>Todas as atribuições do controle %d foram removidas.</translation>
-    </message>
-    <message>
-        <source>No suitable devices found. Automatic binding only supports gamepad devices, but you can still bind other device types manually.</source>
-        <comment>controller_auto_mapping_no_devices</comment>
-        <translation>Nenhum dispositivo adequado encontrado. A atribuição automática só suporta gamepads, mas você ainda pode atribuir outros tipos de dispositivo manualmente.</translation>
-    </message>
-    <message>
-        <source>Select Device</source>
-        <comment>controller_auto_mapping_select_device</comment>
-        <translation>Selecionar dispositivo</translation>
-    </message>
-    <message>
-        <source>Automatic mapping complete. You may still need to adjust some bindings.</source>
-        <comment>controller_auto_mapping_complete</comment>
-        <translation>Mapeamento automático concluído. Talvez você ainda precise ajustar algumas atribuições.</translation>
-    </message>
-    <message>
-        <source>Choose Binding</source>
-        <comment>controller_binding_choose_other</comment>
-        <translation>Escolher atribuição</translation>
-    </message>
-    <message>
-        <source>Other</source>
-        <comment>controller_binding_set_other</comment>
-        <translation>Outros</translation>
-    </message>
-    <message>
-        <source>Edit Menu</source>
-        <comment>touchscreen_controller_edit_menu</comment>
-        <translation>Menu de edição</translation>
-    </message>
-    <message>
-        <source>Change Opacity</source>
-        <comment>touchscreen_controller_change_opacity</comment>
-        <translation>Alterar opacidade</translation>
-    </message>
-    <message>
-        <source>Resize Buttons</source>
-        <comment>touchscreen_controller_resize_buttons</comment>
-        <translation>Redimensionar botões</translation>
-    </message>
-    <message>
-        <source>Exit Editor</source>
-        <comment>touchscreen_controller_exit_editor</comment>
-        <translation>Sair do editor</translation>
-    </message>
-    <message>
-        <source>Multitap Mode</source>
-        <comment>settings_multitap_mode</comment>
-        <translation>Modo multitap</translation>
-    </message>
-    <message>
-        <source>Enable Touchscreen Controller</source>
-        <comment>settings_enable_touchscreen_controller</comment>
-        <translation>Ativar controle na tela</translation>
-    </message>
-    <message>
-        <source>Controller settings initialized with global settings.</source>
-        <comment>input_settings_store_initialized</comment>
-        <translation>Configurações do controle inicializadas com as configurações globais.</translation>
-    </message>
-    <message>
-        <source>If the touchscreen controller is not used, an external controller must be mapped.</source>
-        <comment>settings_summary_enable_touchscreen_controller</comment>
-        <translation>Se o controle na tela não for usado, um controle externo deverá ser mapeado.</translation>
-    </message>
-    <message>
-        <source>Touchscreen Player</source>
-        <comment>settings_touchscreen_controller_port</comment>
-        <translation>Jogador do controle na tela</translation>
-    </message>
-    <message>
-        <source>Selects the player which touchscreen input will simulate.</source>
-        <comment>settings_summary_touchscreen_controller_port</comment>
-        <translation>Seleciona o jogador que as entradas da tela sensível ao toque irão simular.</translation>
-    </message>
-    <message>
-        <source>Load State</source>
-        <comment>emulation_menu_load_state</comment>
-        <translation>Carregar estado</translation>
-    </message>
-    <message>
-        <source>Save State</source>
-        <comment>emulation_menu_save_state</comment>
-        <translation>Salvar estado</translation>
-    </message>
-    <message>
-        <source>Toggle Fast Forward</source>
-        <comment>emulation_menu_toggle_fast_forward</comment>
-        <translation>Alternar avanço rápido</translation>
-    </message>
-    <message>
-        <source>Achievements</source>
-        <comment>emulation_menu_achievements</comment>
-        <translation>Conquistas</translation>
-    </message>
-    <message>
-        <source>Leaderboards</source>
-        <comment>emulation_menu_leaderboards</comment>
-        <translation>Classificações</translation>
-    </message>
-    <message>
-        <source>Cheats</source>
-        <comment>emulation_menu_cheats</comment>
-        <translation>Trapaças</translation>
-    </message>
-    <message>
-        <source>Save Screenshot</source>
-        <comment>emulation_menu_save_screenshot</comment>
-        <translation>Salvar captura de tela</translation>
-    </message>
-    <message>
-        <source>Rewind</source>
-        <comment>emulation_menu_rewind</comment>
-        <translation>Rebobinar</translation>
-    </message>
-    <message>
-        <source>Load Rewind State</source>
-        <comment>emulation_menu_rewind_load</comment>
-        <translation>Carregar estado de retrocesso</translation>
-    </message>
-    <message>
-        <source>Frame %1$d</source>
-        <comment>emulation_menu_rewind_frame</comment>
-        <translation>Quadro %1$d</translation>
-    </message>
-    <message>
-        <source>No rewind states are available.</source>
-        <comment>emulation_menu_rewind_empty</comment>
-        <translation>Nenhum estado de retrocesso disponível.</translation>
-    </message>
-    <message>
-        <source>Screenshot unavailable</source>
-        <comment>emulation_menu_rewind_no_screenshot</comment>
-        <translation>Captura de tela indisponível</translation>
-    </message>
-    <message>
-        <source>Rewind state screenshot</source>
-        <comment>emulation_menu_rewind_screenshot</comment>
-        <translation>Captura de tela do estado de retrocesso</translation>
-    </message>
-    <message>
-        <source>Requires Restart</source>
-        <comment>settings_requires_restart</comment>
-        <translation>Requer reinicialização</translation>
-    </message>
-    <message>
-        <source>Edit Menu</source>
-        <comment>emulation_menu_edit</comment>
-        <translation>Editar menu</translation>
-    </message>
-    <message>
-        <source>Tap to show or hide, hold and drag to rearrange</source>
-        <comment>emulation_menu_edit_hint</comment>
-        <translation>Toque para mostrar ou ocultar, mantenha pressionado e arraste para reorganizar</translation>
-    </message>
-    <message>
-        <source>Hidden</source>
-        <comment>emulation_menu_edit_hidden</comment>
-        <translation>Ocultos</translation>
-    </message>
-    <message>
-        <source>Drag items here to hide them</source>
-        <comment>emulation_menu_edit_hidden_empty</comment>
-        <translation>Arraste os itens para cá para ocultá-los</translation>
-    </message>
-    <message>
-        <source>Reset Layout</source>
-        <comment>emulation_menu_edit_reset</comment>
-        <translation>Redefinir disposição</translation>
-    </message>
-    <message>
-        <source>Show</source>
-        <comment>emulation_menu_edit_show</comment>
-        <translation>Mostrar</translation>
-    </message>
-    <message>
-        <source>Hide</source>
-        <comment>emulation_menu_edit_hide</comment>
-        <translation>Ocultar</translation>
-    </message>
-    <message>
-        <source>Custom Aspect Ratio</source>
-        <comment>settings_custom_aspect_ratio</comment>
-        <translation>Proporção personalizada</translation>
-    </message>
-    <message>
-        <source>Used when aspect ratio is set to Custom.</source>
-        <comment>settings_summary_custom_aspect_ratio</comment>
-        <translation>Usada quando a proporção está definida como Personalizado.</translation>
-    </message>
-    <message>
-        <source>Expand To Cutout Area</source>
-        <comment>settings_expand_to_cutout</comment>
-        <translation>Expandir para a área do recorte</translation>
-    </message>
-    <message>
-        <source>Expands the display area to include the cutout (or notch) area.</source>
-        <comment>settings_summary_expand_to_cutout</comment>
-        <translation>Expande a área de exibição para incluir a área do recorte (ou notch).</translation>
-    </message>
-    <message>
-        <source>Runahead</source>
-        <comment>settings_category_runahead</comment>
-        <translation>Antecipação de quadros</translation>
-    </message>
-    <message>
-        <source>Rewind</source>
-        <comment>settings_category_rewind</comment>
-        <translation>Rebobinar</translation>
-    </message>
-    <message>
-        <source>Save States</source>
-        <comment>settings_category_save_states</comment>
-        <translation>Estados salvos</translation>
-    </message>
-    <message>
-        <source>Enable Rewinding</source>
-        <comment>settings_rewind_enable</comment>
-        <translation>Ativar retrocesso</translation>
-    </message>
-    <message>
-        <source>How often a rewind state will be created. Higher frequencies have greater system requirements.</source>
-        <comment>settings_summary_rewind_enable</comment>
-        <translation>Com que frequência um estado de retrocesso será criado. Frequências mais altas têm requisitos de sistema maiores.</translation>
-    </message>
-    <message>
-        <source>Save Frequency</source>
-        <comment>settings_rewind_save_frequency</comment>
-        <translation>Frequência de salvamento</translation>
-    </message>
-    <message>
-        <source>A rewind save will be created each time this interval lapses.</source>
-        <comment>settings_summary_rewind_save_frequency</comment>
-        <translation>Um estado de retrocesso será salvo sempre que este intervalo decorrer.</translation>
-    </message>
-    <message>
-        <source>Buffer Size</source>
-        <comment>settings_rewind_buffer_size</comment>
-        <translation>Tamanho do buffer</translation>
-    </message>
-    <message>
-        <source>How much memory will be reserved for rewind states. Determines how far back you can rewind.</source>
-        <comment>settings_summary_rewind_buffer_size</comment>
-        <translation>Quantidade de memória reservada para estados de retrocesso. Determina até onde é possível retroceder.</translation>
-    </message>
-    <message>
-        <source>%s copied to clipboard.</source>
-        <comment>preference_text_copied_to_clipboard</comment>
-        <translation>%s copiado para a área de transferência.</translation>
-    </message>
-    <message>
-        <source>Controller %1$d / Macro %2$d</source>
-        <comment>edit_macro_button_title</comment>
-        <translation>Controle %1$d / Macro %2$d</translation>
-    </message>
-    <message>
-        <source>No trigger set</source>
-        <comment>edit_macro_button_no_trigger</comment>
-        <translation>Nenhum acionador definido</translation>
-    </message>
-    <message>
-        <source>No buttons set</source>
-        <comment>edit_macro_buttons_no_bindings</comment>
-        <translation>Nenhum botão definido</translation>
-    </message>
-    <message>
-        <source>Macro will not repeat.</source>
-        <comment>edit_macro_button_no_repeat</comment>
-        <translation>O macro não se repetirá.</translation>
-    </message>
-    <message numerus="yes">
-        <source>Macro will toggle every %d frames.</source>
-        <comment>edit_macro_button_repeat</comment>
-        <extracomment>Android plural quantities: one=&quot;Macro will toggle every %d frame.&quot;; other=&quot;Macro will toggle every %d frames.&quot;</extracomment>
-        <translation>
-            <numerusform>O macro alternará a cada %d quadro.</numerusform>
-            <numerusform>O macro alternará a cada %d quadros.</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>Choose Bindings</source>
-        <comment>edit_macro_button_choose_bindings</comment>
-        <translation>Escolher atribuições</translation>
-    </message>
-    <message>
-        <source>%1$s triggers %2$s</source>
-        <comment>edit_macro_button_summary_no_repeat</comment>
-        <translation>%1$s aciona %2$s</translation>
-    </message>
-    <message numerus="yes">
-        <source>%1$s triggers %2$s every %3$d frames.</source>
-        <comment>edit_macro_button_summary_repeat</comment>
-        <extracomment>Android plural quantities: one=&quot;%1$s triggers %2$s every %3$d frame.&quot;; other=&quot;%1$s triggers %2$s every %3$d frames.&quot;</extracomment>
-        <translation>
-            <numerusform>%1$s aciona %2$s a cada %3$d quadro.</numerusform>
-            <numerusform>%1$s aciona %2$s a cada %3$d quadros.</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>Trigger</source>
-        <comment>edit_macro_button_trigger</comment>
-        <translation>Gatilho</translation>
-    </message>
-    <message>
-        <source>Buttons</source>
-        <comment>edit_macro_button_buttons</comment>
-        <translation>Botões</translation>
-    </message>
-    <message>
-        <source>Frequency</source>
-        <comment>edit_macro_button_frequency</comment>
-        <translation>Frequência</translation>
-    </message>
-    <message>
-        <source>Macro %d</source>
-        <comment>macro_binding_template</comment>
-        <translation>Macro %d</translation>
-    </message>
-    <message>
-        <source>No vibrators found. Your controller or driver may not support vibration.</source>
-        <comment>binding_no_vibrators_found</comment>
-        <translation>Nenhum motor de vibração encontrado. Seu controle ou driver pode não suportar vibração.</translation>
-    </message>
-    <message>
-        <source>Select Vibrator Binding</source>
-        <comment>select_vibrator_binding</comment>
-        <translation>Selecionar atribuição de vibração</translation>
-    </message>
-    <message>
-        <source>Vibration</source>
-        <comment>controller_settings_category_vibration</comment>
-        <translation>Vibração</translation>
-    </message>
-    <message>
-        <source>Vibration Update Frequency</source>
-        <comment>settings_vibration_update_frequency</comment>
-        <translation>Frequência de atualização da vibração</translation>
-    </message>
-    <message>
-        <source>Throttles the frequency at which vibration updates are sent. May help with controller disconnection/lag issues.</source>
-        <comment>settings_summary_vibration_update_frequency</comment>
-        <translation>Limita a frequência de envio das atualizações de vibração. Pode ajudar com problemas de desconexão ou atraso do controle.</translation>
-    </message>
-    <message>
-        <source>Settings cleared.</source>
-        <comment>game_properties_settings_cleared</comment>
-        <translation>Configurações removidas.</translation>
-    </message>
-    <message>
-        <source>Use Global Setting</source>
-        <comment>game_properties_use_global_setting</comment>
-        <translation>Usar configuração global</translation>
-    </message>
-    <message>
-        <source>Default</source>
-        <comment>game_setting_follow_default</comment>
-        <translation>Padrão</translation>
-    </message>
-    <message>
-        <source>Add/Remove Buttons</source>
-        <comment>settings_touchscreen_controller_add_remove_buttons</comment>
-        <translation>Adicionar/remover botões</translation>
-    </message>
-    <message>
-        <source>Move Buttons</source>
-        <comment>settings_touchscreen_controller_move_buttons</comment>
-        <translation>Mover botões</translation>
-    </message>
-    <message>
-        <source>Overlay Opacity</source>
-        <comment>settings_touchscreen_controller_opacity</comment>
-        <translation>Opacidade da sobreposição</translation>
-    </message>
-    <message>
-        <source>Controls the transparency level of the touchscreen controller.</source>
-        <comment>settings_summary_touchscreen_controller_opacity</comment>
-        <translation>Controla o nível de transparência do controle na tela.</translation>
-    </message>
-    <message>
-        <source>Tap To Hold</source>
-        <comment>settings_touchscreen_controller_toggle_buttons</comment>
-        <translation>Tocar para manter pressionado</translation>
-    </message>
-    <message>
-        <source>Swipe Horizontal Sensitivity</source>
-        <comment>settings_touchscreen_controller_x_scale</comment>
-        <translation>Sensibilidade do deslizamento horizontal</translation>
-    </message>
-    <message>
-        <source>Swipe Vertical Sensitivity</source>
-        <comment>settings_touchscreen_controller_y_scale</comment>
-        <translation>Sensibilidade do deslizamento vertical</translation>
-    </message>
-    <message>
-        <source>Adjusts the ratio of touch movement to stick pressure. Lower values imply more stick pressure.</source>
-        <comment>settings_touchscreen_controller_scale_summary</comment>
-        <translation>Ajusta a proporção entre o movimento do toque e a pressão no analógico. Valores menores implicam maior pressão no analógico.</translation>
-    </message>
-    <message>
-        <source>Failed to take persistable permission.</source>
-        <comment>game_list_settings_failed_to_take_persistable_permission</comment>
-        <translation>Falha ao obter permissão persistente.</translation>
-    </message>
-    <message>
-        <source>Save Slot %d</source>
-        <comment>save_slot_n</comment>
-        <translation>Compartimento de salvamento %d</translation>
-    </message>
-    <message>
-        <source>No save present in this slot.</source>
-        <comment>save_slot_not_present</comment>
-        <translation>Não há salvamento neste compartimento.</translation>
-    </message>
-    <message>
-        <source>Resume Save</source>
-        <comment>save_slot_resume_save</comment>
-        <translation>Salvamento para retomada</translation>
-    </message>
-    <message>
-        <source>Save State Manager</source>
-        <comment>save_state_manager_title</comment>
-        <translation>Gerenciador de estados salvos</translation>
-    </message>
-    <message>
-        <source>Confirm Deletion</source>
-        <comment>confirm_deletion</comment>
-        <translation>Confirmar exclusão</translation>
-    </message>
-    <message>
-        <source>Are you sure you wish to delete this save state? It cannot be recovered.</source>
-        <comment>confirm_delete_save_state</comment>
-        <translation>Tem certeza de que deseja excluir este estado salvo? Ele não poderá ser recuperado.</translation>
-    </message>
-    <message>
-        <source>Failed to delete save state.</source>
-        <comment>save_state_manager_failed_to_delete</comment>
-        <translation>Falha ao excluir o estado salvo.</translation>
-    </message>
-    <message>
-        <source>Delete State</source>
-        <comment>resume_game_delete</comment>
-        <translation>Apagar estado salvo</translation>
-    </message>
-    <message>
-        <source>Refresh</source>
-        <comment>menu_refresh</comment>
-        <translation>Atualizar</translation>
-    </message>
-    <message>
-        <source>Failed to open/decode image.</source>
-        <comment>choose_cover_image_failed_decode</comment>
-        <translation>Falha ao abrir ou decodificar a imagem.</translation>
-    </message>
-    <message>
-        <source>Failed to save image.</source>
-        <comment>choose_cover_image_failed_save</comment>
-        <translation>Falha ao salvar a imagem.</translation>
-    </message>
-    <message>
-        <source>Title</source>
-        <comment>game_properties_title</comment>
-        <translation>Título</translation>
-    </message>
-    <message>
-        <source>Serial</source>
-        <comment>game_properties_serial</comment>
-        <translation>Nº de série</translation>
-    </message>
-    <message>
-        <source>More Details</source>
-        <comment>game_properties_more_details</comment>
-        <translation>Mais detalhes</translation>
-    </message>
-    <message>
-        <source>Languages</source>
-        <comment>game_properties_languages</comment>
-        <translation>Idiomas</translation>
-    </message>
-    <message>
-        <source>Type</source>
-        <comment>game_properties_type</comment>
-        <translation>Tipo</translation>
-    </message>
-    <message>
-        <source>Region</source>
-        <comment>game_properties_region</comment>
-        <translation>Região</translation>
-    </message>
-    <message>
-        <source>Language</source>
-        <comment>game_properties_language</comment>
-        <translation>Idioma</translation>
-    </message>
-    <message>
-        <source>Path</source>
-        <comment>game_properties_path</comment>
-        <translation>Caminho</translation>
-    </message>
-    <message>
-        <source>Time Played</source>
-        <comment>game_properties_time_played</comment>
-        <translation>Tempo de jogo</translation>
-    </message>
-    <message>
-        <source>Last Played</source>
-        <comment>game_properties_last_played</comment>
-        <translation>Jogou pela última vez</translation>
-    </message>
-    <message>
-        <source>Never</source>
-        <comment>game_properties_last_played_never</comment>
-        <translation>Nunca</translation>
-    </message>
-    <message>
-        <source>None</source>
-        <comment>game_properties_time_played_none</comment>
-        <translation>Nenhum</translation>
-    </message>
-    <message>
-        <source>Copy Settings</source>
-        <comment>game_settings_copy_settings</comment>
-        <translation>Copiar configurações</translation>
-    </message>
-    <message>
-        <source>Any settings currently set for this game will be
-        overwritten. Are you sure you want to continue?</source>
-        <comment>game_settings_confirm_copy_settings</comment>
-        <translation>Todas as configurações atuais deste jogo serão
-        substituídas. Tem certeza de que deseja continuar?</translation>
-    </message>
-    <message>
-        <source>Clear Settings</source>
-        <comment>game_settings_clear_settings</comment>
-        <translation>Limpar configurações</translation>
-    </message>
-    <message>
-        <source>Any settings currently set for this game will be
-        removed. Are you sure you want to continue?</source>
-        <comment>game_settings_confirm_clear_settings</comment>
-        <translation>Todas as configurações atuais deste jogo serão
-        removidas. Tem certeza de que deseja continuar?</translation>
-    </message>
-    <message>
-        <source>Controller settings reset.</source>
-        <comment>controller_settings_reset_done</comment>
-        <translation>Configurações do controle redefinidas.</translation>
-    </message>
-    <message>
-        <source>Restore Defaults</source>
-        <comment>settings_restore_defaults</comment>
-        <translation>Restaurar padrões</translation>
-    </message>
-    <message>
-        <source>This will restore all application settings to their defaults. You will not be able to recover these changes.</source>
-        <comment>settings_restore_defaults_message</comment>
-        <translation>Isso restaurará todas as configurações do aplicativo para os valores padrão. Você não poderá recuperar essas alterações.</translation>
-    </message>
-    <message>
-        <source>This will restore all controller settings, including the touchscreen, to their defaults. Do you want to continue?</source>
-        <comment>controller_settings_restore_defaults_message</comment>
-        <translation>Isso restaurará todas as configurações do controle, incluindo as do controle na tela, para os valores padrão. Deseja continuar?</translation>
-    </message>
-    <message>
-        <source>Settings reset.</source>
-        <comment>main_settings_reset_done</comment>
-        <translation>Configurações redefinidas.</translation>
-    </message>
-    <message>
-        <source>Run Setup Wizard</source>
-        <comment>settings_run_setup_wizard</comment>
-        <translation>Executar assistente de configuração</translation>
-    </message>
-    <message>
-        <source>Finish</source>
-        <comment>setup_wizard_finish</comment>
-        <translation>Concluir</translation>
-    </message>
-    <message>
-        <source>Next</source>
-        <comment>setup_wizard_next</comment>
-        <translation>Próximo</translation>
-    </message>
-    <message>
-        <source>Back</source>
-        <comment>setup_wizard_back</comment>
-        <translation>Voltar</translation>
-    </message>
-    <message>
-        <source>Welcome to DuckStation!</source>
-        <comment>setup_wizard_welcome_title</comment>
-        <translation>Bem-vindo ao DuckStation!</translation>
-    </message>
-    <message>
-        <source>Please choose a theme and language, then tap Next to get started.</source>
-        <comment>setup_wizard_welcome_second_paragraph</comment>
-        <translation>Escolha um tema e um idioma e toque em Próximo para começar.</translation>
-    </message>
-    <message>
-        <source>Connect a controller and use automatic mapping for either player. Detailed bindings can be changed later in Input Settings.</source>
-        <comment>setup_wizard_input_setup_message</comment>
-        <translation>Conecte um controle e use o mapeamento automático para qualquer um dos jogadores. As atribuições detalhadas podem ser alteradas depois nas Configurações de entrada.</translation>
-    </message>
-    <message>
-        <source>Mapped Device</source>
-        <comment>setup_wizard_mapped_device</comment>
-        <translation>Dispositivo mapeado</translation>
-    </message>
-    <message>
-        <source>Pause Menu Hotkey</source>
-        <comment>setup_wizard_pause_hotkey_title</comment>
-        <translation>Tecla de atalho do menu de pausa</translation>
-    </message>
-    <message>
-        <source>Graphics Setup</source>
-        <comment>setup_wizard_graphics_title</comment>
-        <translation>Configuração gráfica</translation>
-    </message>
-    <message>
-        <source>These commonly used video options can be changed again after setup.</source>
-        <comment>setup_wizard_graphics_message</comment>
-        <translation>Estas opções de vídeo comuns podem ser alteradas novamente após a configuração.</translation>
-    </message>
-    <message>
-        <source>View Selection</source>
-        <comment>setup_wizard_view_title</comment>
-        <translation>Modo de visualização</translation>
-    </message>
-    <message>
-        <source>List View</source>
-        <comment>setup_wizard_list_view</comment>
-        <translation>Visualização em lista</translation>
-    </message>
-    <message>
-        <source>Grid View</source>
-        <comment>setup_wizard_grid_view</comment>
-        <translation>Visualização em grade</translation>
-    </message>
-    <message>
-        <source>Exit Setup?</source>
-        <comment>setup_wizard_exit_title</comment>
-        <translation>Sair da configuração?</translation>
-    </message>
-    <message>
-        <source>Setup is not complete. Are you sure you want to exit?</source>
-        <comment>setup_wizard_exit_message</comment>
-        <translation>A configuração não está concluída. Tem certeza de que deseja sair?</translation>
-    </message>
-    <message>
-        <source>Setup Complete</source>
-        <comment>setup_wizard_complete_title</comment>
-        <translation>Configuração concluída</translation>
-    </message>
-    <message>
-        <source>Press finish to open the game list and start scanning for games. If you need to, you can re-run this setup wizard again from within App Settings.</source>
-        <comment>setup_wizard_complete_message</comment>
-        <translation>Pressione Concluir para abrir a lista de jogos e começar a busca por jogos. Se precisar, você pode executar este assistente novamente nas Configurações do aplicativo.</translation>
-    </message>
-    <message>
-        <source>Add New</source>
-        <comment>controller_binding_add_new_multibinding</comment>
-        <translation>Adicionar nova</translation>
-    </message>
-    <message numerus="yes">
-        <source>&lt;%d Bindings&gt;</source>
-        <comment>controller_binding_multiple_bindings</comment>
-        <extracomment>Android plural quantities: one=&quot;&lt;%d Binding&gt;&quot;; other=&quot;&lt;%d Bindings&gt;&quot;</extracomment>
-        <translation>
-            <numerusform>&lt;%d atribuição&gt;</numerusform>
-            <numerusform>&lt;%d atribuições&gt;</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>Edit %s Bindings</source>
-        <comment>controller_binding_multibind_title</comment>
-        <translation>Editar atribuições de %s</translation>
-    </message>
-    <message>
-        <source>Auto-Hide Delay</source>
-        <comment>settings_touchscreen_auto_hide_time</comment>
-        <translation>Tempo para ocultar automaticamente</translation>
-    </message>
-    <message>
-        <source>Hides touch controls after the specified time. A delay of zero will not hide the controls.</source>
-        <comment>settings_summary_touchscreen_auto_hide_time</comment>
-        <translation>Oculta os controles de toque após o tempo especificado. Um tempo de zero não ocultará os controles.</translation>
-    </message>
-    <message>
-        <source>Bind To Right Stick</source>
-        <comment>settings_bind_to_right_stick</comment>
-        <translation>Atribuir ao analógico direito</translation>
-    </message>
-    <message>
-        <source>Binds touchscreen swipe gestures to the right stick, if any.</source>
-        <comment>settings_summary_bind_to_right_stick</comment>
-        <translation>Atribui os gestos de deslizamento na tela ao analógico direito, se houver.</translation>
-    </message>
-    <message>
-        <source>Advanced Settings</source>
-        <comment>settings_advanced</comment>
-        <translation>Configurações avançadas</translation>
-    </message>
-    <message>
-        <source>Disable All</source>
-        <comment>game_properties_disable_patch_codes</comment>
-        <translation>Desativar todos</translation>
-    </message>
-    <message>
-        <source>Add</source>
-        <comment>cheat_codes_add</comment>
-        <translation>Adicionar</translation>
-    </message>
-    <message>
-        <source>Import</source>
-        <comment>cheat_codes_import</comment>
-        <translation>Importar</translation>
-    </message>
-    <message>
-        <source>Export</source>
-        <comment>cheat_codes_export</comment>
-        <translation>Exportar</translation>
-    </message>
-    <message>
-        <source>Remove All</source>
-        <comment>cheat_codes_remove_all</comment>
-        <translation>Remover todos</translation>
-    </message>
-    <message>
-        <source>Auto (Game Native)</source>
-        <comment>settings_video_aspect_ratio_entries[0]</comment>
-        <translation>Auto (proporção nativa do jogo)</translation>
-    </message>
-    <message>
-        <source>Stretch To Fill</source>
-        <comment>settings_video_aspect_ratio_entries[1]</comment>
-        <translation>Esticar para preencher</translation>
-    </message>
-    <message>
-        <source>4:3</source>
-        <comment>settings_video_aspect_ratio_entries[2]</comment>
-        <translation>4:3</translation>
-    </message>
-    <message>
-        <source>16:9</source>
-        <comment>settings_video_aspect_ratio_entries[3]</comment>
-        <translation>16:9</translation>
-    </message>
-    <message>
-        <source>19:9</source>
-        <comment>settings_video_aspect_ratio_entries[4]</comment>
-        <translation>19:9</translation>
-    </message>
-    <message>
-        <source>20:9</source>
-        <comment>settings_video_aspect_ratio_entries[5]</comment>
-        <translation>20:9</translation>
-    </message>
-    <message>
-        <source>21:9</source>
-        <comment>settings_video_aspect_ratio_entries[6]</comment>
-        <translation>21:9</translation>
-    </message>
-    <message>
-        <source>16:10</source>
-        <comment>settings_video_aspect_ratio_entries[7]</comment>
-        <translation>16:10</translation>
-    </message>
-    <message>
-        <source>PAR 1:1</source>
-        <comment>settings_video_aspect_ratio_entries[8]</comment>
-        <translation>PAR 1:1</translation>
-    </message>
-    <message>
-        <source>Custom</source>
-        <comment>settings_video_aspect_ratio_entries[9]</comment>
-        <translation>Personalizado</translation>
-    </message>
-    <message>
-        <source>Automatic</source>
-        <comment>settings_achievement_scale_entries[0]</comment>
-        <translation>Automático</translation>
-    </message>
-    <message>
-        <source>Use OSD Scale</source>
-        <comment>settings_achievement_scale_entries[1]</comment>
-        <translation>Usar escalonamento do OSD</translation>
-    </message>
-    <message>
-        <source>Custom</source>
-        <comment>settings_achievement_scale_entries[2]</comment>
-        <translation>Personalizado</translation>
-    </message>
-    <message>
-        <source>AMOLED</source>
-        <comment>settings_theme_entries[4]</comment>
-        <translation>Amoled</translation>
-    </message>
-    <message>
-        <source>Cobalt Sky</source>
-        <comment>settings_theme_entries[5]</comment>
-        <translation>Cobalto (azul)</translation>
-    </message>
-    <message>
-        <source>Dark Ruby</source>
-        <comment>settings_theme_entries[6]</comment>
-        <translation>Rubi escuro</translation>
-    </message>
-    <message>
-        <source>Grey Matter</source>
-        <comment>settings_theme_entries[7]</comment>
-        <translation>Matéria cinza</translation>
-    </message>
-    <message>
-        <source>Purple Rain</source>
-        <comment>settings_theme_entries[8]</comment>
-        <translation>Purple Rain (roxo)</translation>
-    </message>
-    <message>
-        <source>Green Giant</source>
-        <comment>settings_theme_entries[9]</comment>
-        <translation>Gigante verde</translation>
-    </message>
-    <message>
-        <source>Pinky Pals</source>
-        <comment>settings_theme_entries[10]</comment>
-        <translation>Pinky Pals</translation>
-    </message>
-    <message>
-        <source>None (Double Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[0]</comment>
-        <translation>Nenhuma (velocidade dupla)</translation>
-    </message>
-    <message>
-        <source>2x (Quad Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[1]</comment>
-        <translation>2x (velocidade quádrupla)</translation>
-    </message>
-    <message>
-        <source>3x (6x Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[2]</comment>
-        <translation>3x (6x velocidade)</translation>
-    </message>
-    <message>
-        <source>4x (8x Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[3]</comment>
-        <translation>4x (8x velocidade)</translation>
-    </message>
-    <message>
-        <source>5x (10x Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[4]</comment>
-        <translation>5x (10x velocidade)</translation>
-    </message>
-    <message>
-        <source>6x (12x Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[5]</comment>
-        <translation>6x (12x velocidade)</translation>
-    </message>
-    <message>
-        <source>Maximum (Safer)</source>
-        <comment>settings_cdrom_read_speedup_entries[6]</comment>
-        <translation>Máximo (mais seguro)</translation>
-    </message>
-    <message>
-        <source>None (Normal Speed)</source>
-        <comment>settings_cdrom_seek_speedup_entries[0]</comment>
-        <translation>Nenhuma (velocidade normal)</translation>
-    </message>
-    <message>
-        <source>2x</source>
-        <comment>settings_cdrom_seek_speedup_entries[1]</comment>
-        <translation>2x</translation>
-    </message>
-    <message>
-        <source>3x</source>
-        <comment>settings_cdrom_seek_speedup_entries[2]</comment>
-        <translation>3x</translation>
-    </message>
-    <message>
-        <source>4x</source>
-        <comment>settings_cdrom_seek_speedup_entries[3]</comment>
-        <translation>4x</translation>
-    </message>
-    <message>
-        <source>5x</source>
-        <comment>settings_cdrom_seek_speedup_entries[4]</comment>
-        <translation>5x</translation>
-    </message>
-    <message>
-        <source>6x</source>
-        <comment>settings_cdrom_seek_speedup_entries[5]</comment>
-        <translation>6x</translation>
-    </message>
-    <message>
-        <source>Maximum (Safer)</source>
-        <comment>settings_cdrom_seek_speedup_entries[6]</comment>
-        <translation>Máximo (mais seguro)</translation>
-    </message>
-    <message>
-        <source>Emulation</source>
-        <comment>settings_tab_emulation</comment>
-        <translation>Emulação</translation>
-    </message>
-    <message>
-        <source>Start BIOS</source>
-        <comment>game_list_start_bios</comment>
-        <translation>Iniciar o BIOS</translation>
-    </message>
-    <message>
-        <source>DuckStation</source>
-        <comment>app_name</comment>
-        <translation>DuckStation</translation>
-    </message>
-    <message>
-        <source>Copy</source>
-        <comment>dialog_copy</comment>
-        <translation>Copiar</translation>
-    </message>
-    <message>
-        <source>Back</source>
-        <comment>dialog_back</comment>
-        <translation>Voltar</translation>
-    </message>
-    <message>
-        <source>Controller Settings</source>
-        <comment>action_input_settings</comment>
-        <translation>Configurações de controle</translation>
-    </message>
-    <message>
-        <source>Show Messages</source>
-        <comment>settings_show_osd_messages</comment>
-        <translation>Mostrar mensagens</translation>
-    </message>
-    <message>
-        <source>Show Speed</source>
-        <comment>settings_show_speed</comment>
-        <translation>Mostrar Velocidade</translation>
-    </message>
-    <message>
-        <source>Show FPS</source>
-        <comment>settings_show_fps</comment>
-        <translation>Mostrar FPS</translation>
-    </message>
-    <message>
-        <source>Execution Mode</source>
-        <comment>settings_execution_mode</comment>
-        <translation>Modo de execução</translation>
-    </message>
-    <message>
-        <source>Selects the method used to emulate the CPU. The recompiler is the fastest and is recommended.</source>
-        <comment>settings_summary_execution_mode</comment>
-        <translation>Seleciona o método usado para emular a CPU. O recompilador é o mais rápido e é recomendado.</translation>
-    </message>
-    <message>
-        <source>GPU Renderer</source>
-        <comment>settings_renderer</comment>
-        <translation>Renderizador de GPU</translation>
-    </message>
-    <message>
-        <source>Selects the backend to use for rendering the console/game visuals.</source>
-        <comment>settings_summary_renderer</comment>
-        <translation>Seleciona o backend a ser usado para renderizar os visuais do console/jogo.</translation>
-    </message>
-    <message>
-        <source>Automatically saves the current state when closing a game or leaving the app.</source>
-        <comment>settings_summary_save_state_on_exit</comment>
-        <translation>Salva automaticamente o estado atual ao fechar um jogo ou sair do aplicativo.</translation>
-    </message>
-    <message>
-        <source>Pauses the emulator when a controller with bindings is disconnected.</source>
-        <comment>settings_summary_pause_on_controller_disconnection</comment>
-        <translation>Pausa o emulador quando um controle já configurado é desconectado.</translation>
-    </message>
-    <message>
-        <source>Game Screen Orientation</source>
-        <comment>settings_emulation_screen_orientation</comment>
-        <translation>Orientação da tela do jogo</translation>
-    </message>
-    <message>
-        <source>Sets the screen orientation while games are running.</source>
-        <comment>settings_summary_emulation_screen_orientation</comment>
-        <translation>Define a orientação da tela durante a execução dos jogos.</translation>
-    </message>
-    <message>
-        <source>Immersive Pause Menu</source>
-        <comment>settings_immersive_pause_menu</comment>
-        <translation>Menu de pausa imersivo</translation>
-    </message>
-    <message>
-        <source>Keeps the status and navigation bars hidden while the pause menu is open.</source>
-        <comment>settings_summary_immersive_pause_menu</comment>
-        <translation>Mantém as barras de status e de navegação ocultas enquanto o menu de pausa está aberto.</translation>
-    </message>
-    <message>
-        <source>Improves frame pacing and presentation time, but can increase battery usage. Do not enable on slow devices.</source>
-        <comment>settings_summary_optimal_frame_pacing</comment>
-        <translation>Melhora a regularidade dos quadros e o tempo de apresentação, mas pode aumentar o consumo da bateria. Não ative em dispositivos lentos.</translation>
-    </message>
-    <message>
-        <source>Log Level</source>
-        <comment>settings_log_level</comment>
-        <translation>Nível do registro</translation>
-    </message>
-    <message>
-        <source>Sets the verbosity of messages logged. Higher levels will log more messages.</source>
-        <comment>settings_summary_log_level</comment>
-        <translation>Define o nível de detalhamento das mensagens registradas. Níveis mais altos registram mais mensagens.</translation>
-    </message>
-    <message>
-        <source>Logs messages to duckstation.log in the user directory.</source>
-        <comment>settings_summary_log_to_file</comment>
-        <translation>Cria um arquivo de registro (duckstation.log) no diretório do usuário.</translation>
-    </message>
-    <message>
-        <source>Log To Logcat</source>
-        <comment>settings_log_to_debug</comment>
-        <translation>Registrar no Logcat</translation>
-    </message>
-    <message>
-        <source>Writes log messages to the Android message logger. Only useful when attached to a computer with adb.</source>
-        <comment>settings_summary_log_to_debug</comment>
-        <translation>Grava mensagens no sistema de registro de mensagens do Android. Só é útil quando conectado a um computador com adb.</translation>
-    </message>
-    <message>
-        <source>Audio Backend</source>
-        <comment>settings_backend</comment>
-        <translation>Backend de áudio</translation>
-    </message>
-    <message>
-        <source>The audio backend determines how frames produced by the emulator are submitted to the host.</source>
-        <comment>settings_summary_backend</comment>
-        <translation>O backend de áudio determina como os quadros produzidos pelo emulador são enviados ao host.</translation>
-    </message>
-    <message>
-        <source>Stretch Mode</source>
-        <comment>settings_stretch_mode</comment>
-        <translation>Modo de alongamento</translation>
-    </message>
-    <message>
-        <source>Determines quality of audio when not running at 100% speed.</source>
-        <comment>settings_summary_stretch_mode</comment>
-        <translation>Determina a qualidade do áudio quando não está sendo executado a 100% da velocidade.</translation>
-    </message>
-    <message>
-        <source>Output Volume</source>
-        <comment>settings_output_volume</comment>
-        <translation>Volume de saída</translation>
-    </message>
-    <message>
-        <source>Controls the volume of the audio played on the host.</source>
-        <comment>settings_summary_output_volume</comment>
-        <translation>Controla o volume do áudio do emulador.</translation>
-    </message>
-    <message>
-        <source>Controls the volume of the audio played on the host when fast forwarding.</source>
-        <comment>settings_summary_fast_forward_volume</comment>
-        <translation>Controla o volume do áudio reproduzido no dispositivo durante o avanço rápido.</translation>
-    </message>
-    <message>
-        <source>Mute All Sound</source>
-        <comment>settings_output_muted</comment>
-        <translation>Silenciar tudo</translation>
-    </message>
-    <message>
-        <source>Prevents the app from emitting any sound.</source>
-        <comment>settings_summary_output_muted</comment>
-        <translation>Impede que o aplicativo emita qualquer som.</translation>
-    </message>
-    <message>
-        <source>Output Latency</source>
-        <comment>settings_output_latency_ms</comment>
-        <translation>Latência de saída</translation>
-    </message>
-    <message>
-        <source>Determines how much latency there is between the audio being picked up by the host API, and played through speakers.</source>
-        <comment>settings_summary_output_latency_ms</comment>
-        <translation>Determina a latência entre a captação do áudio pela API do host e sua reprodução pelos alto-falantes.</translation>
-    </message>
-    <message>
-        <source>Buffer Size</source>
-        <comment>settings_buffer_ms</comment>
-        <translation>Tamanho do buffer</translation>
-    </message>
-    <message>
-        <source>Determines the amount of audio buffered before being pulled by the host API.</source>
-        <comment>settings_summary_buffer_ms</comment>
-        <translation>Determina a quantidade de áudio armazenada antes de ser extraída pela API do host.</translation>
-    </message>
-    <message>
-        <source>Changes the aspect ratio used to display the console&apos;s output to the screen.</source>
-        <comment>settings_summary_aspect_ratio</comment>
-        <translation>Altera a proporção de aspecto usada para exibir a saída do console na tela.</translation>
-    </message>
-    <message>
-        <source>Scaling</source>
-        <comment>settings_scaling</comment>
-        <translation>Dimensionamento</translation>
-    </message>
-    <message>
-        <source>Determines how the emulated console&apos;s output is upscaled or downscaled to your monitor&apos;s resolution.</source>
-        <comment>settings_summary_scaling</comment>
-        <translation>Determina como a imagem do console emulado é aumentada ou reduzida de acordo com a resolução do seu monitor.</translation>
-    </message>
-    <message>
-        <source>FMV Scaling</source>
-        <comment>settings_scaling_24_bit</comment>
-        <translation>Dimensionamento de FMV</translation>
-    </message>
-    <message>
-        <source>Determines the scaling algorithm used when 24-bit content is active, typically FMVs.</source>
-        <comment>settings_summary_scaling_24_bit</comment>
-        <translation>Determina o algoritmo de escala usado quando o conteúdo de 24 bits está ativo, normalmente FMVs.</translation>
-    </message>
-    <message>
-        <source>Screen Rotation</source>
-        <comment>settings_rotation</comment>
-        <translation>Rotação da tela</translation>
-    </message>
-    <message>
-        <source>Determines the rotation of the simulated TV screen.</source>
-        <comment>settings_summary_rotation</comment>
-        <translation>Determina a rotação da tela de TV emulada.</translation>
-    </message>
-    <message>
-        <source>Shows on-screen-display messages when events occur. Errors and warnings are still displayed regardless of this setting.</source>
-        <comment>settings_summary_show_osd_messages</comment>
-        <translation>Mostra mensagens na tela quando ocorrem eventos. Erros e avisos continuam sendo exibidos independentemente dessa configuração.</translation>
-    </message>
-    <message>
-        <source>Shows the current emulation speed of the system in the top-right corner of the display as a percentage.</source>
-        <comment>settings_summary_show_speed</comment>
-        <translation>Mostra a velocidade de emulação atual do sistema no canto superior direito da tela registrado em porcentagem.</translation>
-    </message>
-    <message>
-        <source>Shows the number of frames (or v-syncs) displayed per second by the system in the top-right corner of the display.</source>
-        <comment>settings_summary_show_fps</comment>
-        <translation>Mostra o número de quadros (ou v-syncs) por segundo pelo sistema no canto superior direito da tela.</translation>
-    </message>
-    <message>
-        <source>Determines how large the on-screen messages and monitor are.</source>
-        <comment>settings_summary_osd_scale</comment>
-        <translation>Determina o tamanho das mensagens na tela e do monitor.</translation>
-    </message>
-    <message>
-        <source>Screen Margins</source>
-        <comment>settings_osd_margin</comment>
-        <translation>Margens da tela</translation>
-    </message>
-    <message>
-        <source>Determines the margin between the edge of the screen and on-screen messages.</source>
-        <comment>settings_summary_osd_margin</comment>
-        <translation>Determina a margem entre a borda da tela e as mensagens na tela.</translation>
-    </message>
-    <message>
-        <source>Message Location</source>
-        <comment>settings_osd_message_location</comment>
-        <translation>Localização da mensagem</translation>
-    </message>
-    <message>
-        <source>Selects which location on the screen messages are displayed.</source>
-        <comment>settings_summary_osd_message_location</comment>
-        <translation>Seleciona em que local da tela as mensagens são exibidas.</translation>
-    </message>
-    <message>
-        <source>Animate Messages</source>
-        <comment>settings_animate_osd_messages</comment>
-        <translation>Animar mensagens</translation>
-    </message>
-    <message>
-        <source>Enables animation for on-screen messages when they appear and disappear.</source>
-        <comment>settings_summary_animate_osd_messages</comment>
-        <translation>Ativa a animação das mensagens na tela quando elas aparecem e desaparecem.</translation>
-    </message>
-    <message>
-        <source>Blur Message Backgrounds</source>
-        <comment>settings_blur_osd_message_backgrounds</comment>
-        <translation>Desfocar o fundo das mensagens</translation>
-    </message>
-    <message>
-        <source>Enables a blur effect on the background behind on-screen messages to improve readability.</source>
-        <comment>settings_summary_blur_osd_message_backgrounds</comment>
-        <translation>Ativa um efeito de desfoque no fundo atrás das mensagens na tela para melhorar a legibilidade.</translation>
-    </message>
-    <message>
-        <source>Error Duration</source>
-        <comment>settings_osd_error_duration</comment>
-        <translation>Duração dos erros</translation>
-    </message>
-    <message>
-        <source>Determines how long error messages are displayed on screen.</source>
-        <comment>settings_summary_osd_error_duration</comment>
-        <translation>Define por quanto tempo as mensagens de erro são exibidas na tela.</translation>
-    </message>
-    <message>
-        <source>Warning Duration</source>
-        <comment>settings_osd_warning_duration</comment>
-        <translation>Duração dos alertas</translation>
-    </message>
-    <message>
-        <source>Determines how long warning messages are displayed on screen.</source>
-        <comment>settings_summary_osd_warning_duration</comment>
-        <translation>Define por quanto tempo as mensagens de alerta são exibidas na tela.</translation>
-    </message>
-    <message>
-        <source>Information Duration</source>
-        <comment>settings_osd_info_duration</comment>
-        <translation>Duração das informações</translation>
-    </message>
-    <message>
-        <source>Determines how long information messages are displayed on screen.</source>
-        <comment>settings_summary_osd_info_duration</comment>
-        <translation>Define por quanto tempo as mensagens informativas são exibidas na tela.</translation>
-    </message>
-    <message>
-        <source>Action Duration</source>
-        <comment>settings_osd_quick_duration</comment>
-        <translation>Duração das ações</translation>
-    </message>
-    <message>
-        <source>Determines how long messages for quick actions, such as saving or loading states, are displayed on screen.</source>
-        <comment>settings_summary_osd_quick_duration</comment>
-        <translation>Define por quanto tempo as mensagens de ações rápidas, como salvar ou carregar estados, são exibidas na tela.</translation>
-    </message>
-    <message>
-        <source>Show CPU Usage</source>
-        <comment>settings_show_cpu</comment>
-        <translation>Mostrar uso da CPU</translation>
-    </message>
-    <message>
-        <source>Shows the host&apos;s CPU usage of each system thread in the top-right corner of the display.</source>
-        <comment>settings_summary_show_cpu</comment>
-        <translation>Mostra o uso da CPU do dispositivo por cada thread do sistema no canto superior direito da tela.</translation>
-    </message>
-    <message>
-        <source>Show Status Indicators</source>
-        <comment>settings_show_status_indicators</comment>
-        <translation>Mostrar indicadores de situação</translation>
-    </message>
-    <message>
-        <source>Shows indicators when running outside normal parameters (e.g. fast forward).</source>
-        <comment>settings_summary_show_status_indicators</comment>
-        <translation>Mostra indicadores ao executar fora dos parâmetros normais (por exemplo, durante o avanço rápido).</translation>
-    </message>
-    <message>
-        <source>Shows a visual history of frame times in the upper-left corner of the display.</source>
-        <comment>settings_summary_show_frame_times</comment>
-        <translation>Mostra o histórico dos tempos de quadro no canto superior esquerdo da tela.</translation>
-    </message>
-    <message>
-        <source>Threaded Rendering</source>
-        <comment>settings_use_thread</comment>
-        <translation>Renderização em thread separada</translation>
-    </message>
-    <message>
-        <source>Uses a second thread for drawing graphics. Provides a significant speed improvement and is safe to use.</source>
-        <comment>settings_summary_use_thread</comment>
-        <translation>Usa uma segunda thread para desenhar os gráficos. Proporciona uma melhoria significativa de velocidade e é seguro de usar.</translation>
-    </message>
-    <message>
-        <source>OSD Theme</source>
-        <comment>settings_fullscreen_ui_theme</comment>
-        <translation>Tema das mensagens em tela</translation>
-    </message>
-    <message>
-        <source>Selects the theme used to render on-screen display elements.</source>
-        <comment>settings_summary_fullscreen_ui_theme</comment>
-        <translation>Seleciona o tema usado para renderizar os elementos exibidos na tela.</translation>
-    </message>
-    <message>
-        <source>OSD Font</source>
-        <comment>settings_imgui_text_font</comment>
-        <translation>Fonte das mensagens em tela</translation>
-    </message>
-    <message>
-        <source>Selects the font used to render on-screen display elements.</source>
-        <comment>settings_summary_imgui_text_font</comment>
-        <translation>Seleciona a fonte usada para renderizar os elementos exibidos na tela.</translation>
-    </message>
-    <message>
-        <source>Overlay Font</source>
-        <comment>settings_imgui_fixed_font</comment>
-        <translation>Fonte da sobreposição</translation>
-    </message>
-    <message>
-        <source>Selects the font used for the performance overlay.</source>
-        <comment>settings_summary_imgui_fixed_font</comment>
-        <translation>Seleciona a fonte usada na sobreposição de desempenho.</translation>
-    </message>
-    <message>
-        <source>Game Folders</source>
-        <comment>game_folders_title</comment>
-        <translation>Pastas de jogos</translation>
-    </message>
-    <message>
-        <source>Add game folder</source>
-        <comment>game_folders_add</comment>
-        <translation>Adicionar pasta de jogos</translation>
-    </message>
-    <message>
-        <source>Game Folders</source>
-        <comment>game_folders_tab_folders</comment>
-        <translation>Pastas de jogos</translation>
-    </message>
-    <message>
-        <source>Excluded Paths</source>
-        <comment>game_folders_tab_excluded</comment>
-        <translation>Caminhos excluídos</translation>
-    </message>
-    <message>
-        <source>No games have been excluded.</source>
-        <comment>game_folders_excluded_empty</comment>
-        <translation>Nenhum jogo foi excluído.</translation>
-    </message>
-    <message>
-        <source>More excluded path actions</source>
-        <comment>game_folders_excluded_more_actions</comment>
-        <translation>Mais ações para caminhos excluídos</translation>
-    </message>
-    <message>
-        <source>Remove From Excluded Paths</source>
-        <comment>game_folders_excluded_remove</comment>
-        <translation>Remover dos caminhos excluídos</translation>
-    </message>
-    <message>
-        <source>Game Display</source>
-        <comment>settings_category_game_display</comment>
-        <translation>Exibição do jogo</translation>
-    </message>
-    <message>
-        <source>Basic Rendering</source>
-        <comment>settings_category_graphics_basic_rendering</comment>
-        <translation>Renderização básica</translation>
-    </message>
-    <message>
-        <source>Advanced Rendering</source>
-        <comment>settings_category_graphics_advanced_rendering</comment>
-        <translation>Renderização avançada</translation>
-    </message>
-    <message>
-        <source>Enable Achievements</source>
-        <comment>settings_enabled</comment>
-        <translation>Ativar conquistas</translation>
-    </message>
-    <message>
-        <source>When enabled and logged in, DuckStation will scan for achievements on startup.</source>
-        <comment>settings_summary_enabled</comment>
-        <translation>Quando ativado e conectado o DuckStation irá buscar por conquistas assim que o jogo for iniciado.</translation>
-    </message>
-    <message>
-        <source>Hardcore Mode</source>
-        <comment>settings_challenge_mode</comment>
-        <translation>Modo hardcore</translation>
-    </message>
-    <message>
-        <source>&quot;Challenge&quot; mode for achievements, including leaderboard tracking. Disables save state, cheats, and slowdown functions.</source>
-        <comment>settings_summary_challenge_mode</comment>
-        <translation>Modo de &quot;desafio&quot; para conquistas, incluindo acompanhamento de placares. Desativa estados salvos, trapaças e funções de redução de velocidade.</translation>
-    </message>
-    <message>
-        <source>Encore Mode</source>
-        <comment>settings_encore_mode</comment>
-        <translation>Modo de repetição</translation>
-    </message>
-    <message>
-        <source>When enabled, each session will behave as if no achievements have been unlocked.</source>
-        <comment>settings_summary_encore_mode</comment>
-        <translation>Quando ativada, cada sessão se comportará como se nenhuma conquista tivesse sido desbloqueada.</translation>
-    </message>
-    <message>
-        <source>Spectator Mode</source>
-        <comment>settings_spectator_mode</comment>
-        <translation>Modo espectador</translation>
-    </message>
-    <message>
-        <source>When enabled, DuckStation will assume all achievements are locked and not send any unlock notifications to the server.</source>
-        <comment>settings_summary_spectator_mode</comment>
-        <translation>Quando ativado, o DuckStation considerará todas as conquistas bloqueadas e não enviará notificações de desbloqueio ao servidor.</translation>
-    </message>
-    <message>
-        <source>Sound Effects</source>
-        <comment>settings_sound_effects</comment>
-        <translation>Efeitos sonoros</translation>
-    </message>
-    <message>
-        <source>Plays sound effects for events such as achievement unlocks and leaderboard submissions.</source>
-        <comment>settings_summary_sound_effects</comment>
-        <translation>Reproduz efeitos sonoros para eventos como desbloqueios de conquistas e envios de placar.</translation>
-    </message>
-    <message>
-        <source>Achievement Notifications</source>
-        <comment>settings_notifications</comment>
-        <translation>Notificações de conquistas</translation>
-    </message>
-    <message>
-        <source>Displays popup messages on events such as achievement unlocks and leaderboard submissions.</source>
-        <comment>settings_summary_notifications</comment>
-        <translation>Exibe mensagens de alerta em eventos como desbloqueios de conquistas e envios de placar.</translation>
-    </message>
-    <message>
-        <source>Leaderboard Notifications</source>
-        <comment>settings_leaderboard_notifications</comment>
-        <translation>Notificações do placar de líderes</translation>
-    </message>
-    <message>
-        <source>Displays popup messages when starting, submitting, or failing a leaderboard challenge.</source>
-        <comment>settings_summary_leaderboard_notifications</comment>
-        <translation>Exibe mensagens de alerta ao iniciar, enviar ou falhar em um desafio do placar de líderes.</translation>
-    </message>
-    <message>
-        <source>Achievement Notification Duration</source>
-        <comment>settings_notifications_duration</comment>
-        <translation>Duração das notificações de conquistas</translation>
-    </message>
-    <message>
-        <source>Controls how long achievement notifications stay on screen, in seconds.</source>
-        <comment>settings_summary_notifications_duration</comment>
-        <translation>Controla por quantos segundos as notificações de conquistas permanecem na tela.</translation>
-    </message>
-    <message>
-        <source>Leaderboard Notification Duration</source>
-        <comment>settings_leaderboards_duration</comment>
-        <translation>Duração das notificações de placar</translation>
-    </message>
-    <message>
-        <source>Controls how long leaderboard notifications stay on screen, in seconds.</source>
-        <comment>settings_summary_leaderboards_duration</comment>
-        <translation>Controla por quantos segundos as notificações de placar permanecem na tela.</translation>
-    </message>
-    <message>
-        <source>Notification Location</source>
-        <comment>settings_notification_location</comment>
-        <translation>Local da notificação</translation>
-    </message>
-    <message>
-        <source>Selects the screen location for achievement and leaderboard notifications.</source>
-        <comment>settings_summary_notification_location</comment>
-        <translation>Seleciona o local da tela para notificações de conquistas e placares.</translation>
-    </message>
-    <message>
-        <source>Notification Size</source>
-        <comment>settings_notification_scale</comment>
-        <translation>Tamanho da notificação</translation>
-    </message>
-    <message>
-        <source>Determines the size of achievement notification popups. Automatic will use the same scaling as the Big Picture UI.</source>
-        <comment>settings_summary_notification_scale</comment>
-        <translation>Define o tamanho dos pop-ups de notificação de conquistas. Automático usará a mesma escala da interface no modo tela cheia.</translation>
-    </message>
-    <message>
-        <source>Custom Notification Scale</source>
-        <comment>settings_notification_scale_custom</comment>
-        <translation>Escala personalizada das notificações</translation>
-    </message>
-    <message>
-        <source>Sets the custom scale percentage for achievement notifications.</source>
-        <comment>settings_summary_notification_scale_custom</comment>
-        <translation>Define a porcentagem de escala personalizada para as notificações de conquistas.</translation>
-    </message>
-    <message>
-        <source>Achievement tracking is not currently enabled. Your login will have no effect until achievements are enabled. Do you want to enable them now?</source>
-        <comment>settings_achievements_enable_prompt</comment>
-        <translation>O acompanhamento de conquistas não está ativado. Seu login não terá efeito até que as conquistas sejam ativadas. Deseja ativá-las agora?</translation>
-    </message>
-    <message>
-        <source>Hardcore mode will not be enabled until the game is restarted. Do you want to restart the game now?</source>
-        <comment>settings_achievements_hardcore_restart_prompt</comment>
-        <translation>O modo hardcore só será ativado após reiniciar o jogo. Deseja reiniciar o jogo agora?</translation>
-    </message>
-    <message>
-        <source>Indicator Size</source>
-        <comment>settings_indicator_scale</comment>
-        <translation>Tamanho do indicador</translation>
-    </message>
-    <message>
-        <source>Determines the size of challenge/progress indicators. Automatic will use the same scaling as the Big Picture UI.</source>
-        <comment>settings_summary_indicator_scale</comment>
-        <translation>Define o tamanho dos indicadores de desafio/progresso. Automático usará a mesma escala da interface no modo tela cheia.</translation>
-    </message>
-    <message>
-        <source>Custom Indicator Scale</source>
-        <comment>settings_indicator_scale_custom</comment>
-        <translation>Escala personalizada dos indicadores</translation>
-    </message>
-    <message>
-        <source>Sets the custom scale percentage for challenge/progress indicators.</source>
-        <comment>settings_summary_indicator_scale_custom</comment>
-        <translation>Define a porcentagem de escala personalizada para os indicadores de desafio/progresso.</translation>
-    </message>
-    <message>
-        <source>Challenge Indicators</source>
-        <comment>settings_challenge_indicator_mode</comment>
-        <translation>Indicadores de desafios</translation>
-    </message>
-    <message>
-        <source>Shows a notification or icons in the selected location when a challenge/primed achievement is active.</source>
-        <comment>settings_summary_challenge_indicator_mode</comment>
-        <translation>Mostra uma notificação ou ícones no local selecionado quando um desafio ou uma conquista prestes a ser desbloqueada está ativo.</translation>
-    </message>
-    <message>
-        <source>Indicator Location</source>
-        <comment>settings_indicator_location</comment>
-        <translation>Localização do indicador</translation>
-    </message>
-    <message>
-        <source>Selects the screen location for challenge/progress indicators, and leaderboard trackers.</source>
-        <comment>settings_summary_indicator_location</comment>
-        <translation>Seleciona a localização na tela para indicadores de desafio/progresso e registros de placares.</translation>
-    </message>
-    <message>
-        <source>Leaderboard Trackers</source>
-        <comment>settings_leaderboard_trackers</comment>
-        <translation>Rastreadores de placar</translation>
-    </message>
-    <message>
-        <source>Shows a timer in the selected location when leaderboard challenges are active.</source>
-        <comment>settings_summary_leaderboard_trackers</comment>
-        <translation>Mostra um cronômetro no local selecionado quando os desafios da tabela de classificação estão ativos.</translation>
-    </message>
-    <message>
-        <source>Progress Indicators</source>
-        <comment>settings_progress_indicator_mode</comment>
-        <translation>Indicadores de progresso</translation>
-    </message>
-    <message>
-        <source>Shows a popup in the selected location when progress towards a measured achievement changes.</source>
-        <comment>settings_summary_progress_indicator_mode</comment>
-        <translation>Mostra um pop-up no local selecionado quando o progresso de uma conquista mensurável muda.</translation>
-    </message>
-    <message>
-        <source>Prefetch Badges</source>
-        <comment>settings_prefetch_badges</comment>
-        <translation>Baixar emblemas antecipadamente</translation>
-    </message>
-    <message>
-        <source>Downloads all locked achievement badges when starting the game, reducing delays when showing unlock images.</source>
-        <comment>settings_summary_prefetch_badges</comment>
-        <translation>Baixa todos os emblemas das conquistas bloqueadas ao iniciar o jogo, reduzindo atrasos na exibição das imagens de desbloqueio.</translation>
-    </message>
-    <message>
-        <source>Track Unofficial Achievements</source>
-        <comment>settings_unofficial_test_mode</comment>
-        <translation>Acompanhar conquistas não oficiais</translation>
-    </message>
-    <message>
-        <source>When enabled, DuckStation will track unofficial achievements. Unlocks will be saved locally and not sent to RetroAchievements.</source>
-        <comment>settings_summary_unofficial_test_mode</comment>
-        <translation>Quando ativado, o DuckStation registrará conquistas não oficiais. As conquistas serão salvas localmente e não serão enviadas para o RetroAchievements.</translation>
-    </message>
-    <message>
-        <source>Test RetroAchievements Offline Mode</source>
-        <comment>settings_test_offline_mode</comment>
-        <translation>Testar modo offline do RetroAchievements</translation>
-    </message>
-    <message>
-        <source>Forces all RetroAchievements server calls to fail, useful for testing offline mode.</source>
-        <comment>settings_summary_test_offline_mode</comment>
-        <translation>Força a falha de todas as chamadas ao servidor do RetroAchievements, útil para testar o modo offline.</translation>
-    </message>
-    <message>
-        <source>Rich Presence Monitor</source>
-        <comment>settings_rich_presence_monitor</comment>
-        <translation>Monitor de presença conectada</translation>
-    </message>
-    <message>
-        <source>Always displays the current RetroAchievements rich presence string in the indicator area.</source>
-        <comment>settings_summary_rich_presence_monitor</comment>
-        <translation>Exibe sempre o texto de presença atual do RetroAchievements na área do indicador.</translation>
-    </message>
-    <message numerus="yes">
-        <source>%1$d achievements are not supported by DuckStation and cannot be unlocked.</source>
-        <comment>achievement_unsupported_count_format_string</comment>
-        <extracomment>Android plural quantities: one=&quot;%1$d achievement is not supported by DuckStation and cannot be unlocked.&quot;; other=&quot;%1$d achievements are not supported by DuckStation and cannot be unlocked.&quot;</extracomment>
-        <translation>
-            <numerusform>%1$d conquista não é compatível com o DuckStation e não pode ser desbloqueada.</numerusform>
-            <numerusform>%1$d conquistas não são compatíveis com o DuckStation e não podem ser desbloqueadas.</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>DuckStation uses RetroAchievements (retroachievements.org) as an achievement database and for tracking progress. A RetroAchievements account is not required to use DuckStation.</source>
-        <comment>settings_achievements_disclaimer</comment>
-        <translation>O DuckStation usa o RetroAchievements (retroachievements.org) como banco de dados de conquistas e para acompanhar o progresso. Não é necessário ter uma conta no RetroAchievements para usar o DuckStation.</translation>
-    </message>
-    <message>
-        <source>Port %1$d</source>
-        <comment>controller_port_format</comment>
-        <translation>Porta %1$d</translation>
-    </message>
-    <message>
-        <source>Controller Type</source>
-        <comment>controller_type</comment>
-        <translation>Tipo de controle</translation>
-    </message>
-    <message>
-        <source>Selects the emulated controller type.</source>
-        <comment>controller_type_message</comment>
-        <translation>Seleciona o tipo de controle emulado.</translation>
-    </message>
-    <message>
-        <source>Show Controller Input</source>
-        <comment>settings_show_inputs</comment>
-        <translation>Mostrar entradas do controle</translation>
-    </message>
-    <message>
-        <source>Shows the current controller state of the system in the bottom-left corner of the display.</source>
-        <comment>settings_summary_show_inputs</comment>
-        <translation>Mostra quais botões estão sendo pressionados no canto inferior esquerdo da tela.</translation>
-    </message>
-    <message>
-        <source>This will reset the position, size and visibility of every button in this view and orientation. Do you want to continue?</source>
-        <comment>touchscreen_controller_reset_layout_confirm</comment>
-        <translation>Isso restaurará a posição, o tamanho e a visibilidade de todos os botões nesta visualização e orientação. Deseja continuar?</translation>
-    </message>
-    <message>
-        <source>Editing layout in &apos;%s&apos;.</source>
-        <comment>touchscreen_controller_editing_layout</comment>
-        <translation>Editando o layout em &apos;%s&apos;.</translation>
-    </message>
-    <message>
-        <source>Game Specific Settings</source>
-        <comment>input_settings_game_specific</comment>
-        <translation>Configurações específicas do jogo</translation>
-    </message>
-    <message>
-        <source>Settings are unavailable for this game.</source>
-        <comment>game_settings_unavailable</comment>
-        <translation>As configurações não estão disponíveis para este jogo.</translation>
-    </message>
-    <message>
-        <source>BIOS</source>
-        <comment>settings_folder_bios</comment>
-        <translation>BIOS</translation>
-    </message>
-    <message>
-        <source>Memory Cards</source>
-        <comment>settings_folder_memory_cards</comment>
-        <translation>Cartões de memória</translation>
-    </message>
-    <message>
-        <source>Game Settings</source>
-        <comment>settings_folder_game_settings</comment>
-        <translation>Configurações do jogo</translation>
-    </message>
-    <message>
-        <source>Input Profiles</source>
-        <comment>settings_folder_input_profiles</comment>
-        <translation>Perfis de controle</translation>
-    </message>
-    <message>
-        <source>Textures</source>
-        <comment>settings_folder_textures</comment>
-        <translation>Texturas</translation>
-    </message>
-    <message>
-        <source>Shaders</source>
-        <comment>settings_folder_shaders</comment>
-        <translation>Shaders</translation>
-    </message>
-    <message>
-        <source>Overlays</source>
-        <comment>settings_folder_overlays</comment>
-        <translation>Sobreposições</translation>
-    </message>
-    <message>
-        <source>Screenshots</source>
-        <comment>settings_folder_screenshots</comment>
-        <translation>Capturas de tela</translation>
-    </message>
-    <message>
-        <source>No save states have been created for this game.</source>
-        <comment>save_state_grid_empty</comment>
-        <translation>Nenhum save state foi criado para este jogo.</translation>
-    </message>
-    <message>
-        <source>Toggle Analog Mode</source>
-        <comment>emulation_menu_toggle_analog_mode</comment>
-        <translation>Alternar modo analógico</translation>
-    </message>
-    <message>
-        <source>Change Disc</source>
-        <comment>emulation_menu_change_media</comment>
-        <translation>Mudar disco</translation>
-    </message>
-    <message>
-        <source>Restart Game</source>
-        <comment>emulation_menu_restart_game</comment>
-        <translation>Reiniciar o jogo</translation>
-    </message>
-    <message>
-        <source>Close Game</source>
-        <comment>emulation_menu_close_game</comment>
-        <translation>Fechar o jogo</translation>
-    </message>
-    <message>
-        <source>Game Properties</source>
-        <comment>emulation_menu_game_properties</comment>
-        <translation>Propriedades do jogo</translation>
-    </message>
-    <message>
-        <source>Controller Settings</source>
-        <comment>emulation_menu_input_settings</comment>
-        <translation>Configurações de controle</translation>
-    </message>
-    <message>
-        <source>Unlimited</source>
-        <comment>settings_speed_unlimited</comment>
-        <translation>Sem limite</translation>
-    </message>
-    <message>
-        <source>%1$s px</source>
-        <comment>settings_value_pixels</comment>
-        <translation>%1$s px</translation>
-    </message>
-    <message>
-        <source>%1$s×</source>
-        <comment>settings_value_scale</comment>
-        <translation>%1$s×</translation>
-    </message>
-    <message>
-        <source>Enable Game Vibration</source>
-        <comment>settings_touchscreen_enable_vibration</comment>
-        <translation>Ativar vibração do jogo</translation>
-    </message>
-    <message>
-        <source>Forwards vibration from the game to your device&apos;s vibration motor, if present.</source>
-        <comment>settings_summary_touchscreen_enable_vibration</comment>
-        <translation>Transmite a vibração do jogo para o motor de vibração do seu dispositivo, se houver.</translation>
-    </message>
-    <message>
-        <source>Global Save %d</source>
-        <comment>save_slot_global_n</comment>
-        <translation>Save global %d</translation>
-    </message>
-    <message>
-        <source>Undo Load State</source>
-        <comment>save_slot_undo_load_state</comment>
-        <translation>Desfazer estado carregado</translation>
-    </message>
-    <message>
-        <source>No save states found.</source>
-        <comment>save_state_manager_empty</comment>
-        <translation>Não foram encontrados estados salvos.</translation>
-    </message>
-    <message>
-        <source>Memory Card Editor</source>
-        <comment>title_activity_memory_card_editor</comment>
-        <translation>Editor de cartão de memória</translation>
-    </message>
-    <message>
-        <source>Memory Card Editor</source>
-        <comment>action_memory_card_editor</comment>
-        <translation>Editor de cartão de memória</translation>
-    </message>
-    <message>
-        <source>Import Card</source>
-        <comment>action_memory_card_editor_import_card</comment>
-        <translation>Importar cartão</translation>
-    </message>
-    <message>
-        <source>Open Card</source>
-        <comment>action_memory_card_editor_open_card</comment>
-        <translation>Abrir cartão</translation>
-    </message>
-    <message>
-        <source>New Card</source>
-        <comment>action_memory_card_editor_new_card</comment>
-        <translation>Novo cartão</translation>
-    </message>
-    <message>
-        <source>Format Card</source>
-        <comment>action_memory_card_editor_format_card</comment>
-        <translation>Formatar cartão</translation>
-    </message>
-    <message>
-        <source>Delete Card</source>
-        <comment>action_memory_card_editor_delete_card</comment>
-        <translation>Apagar cartão</translation>
-    </message>
-    <message>
-        <source>Close Card</source>
-        <comment>action_memory_card_editor_close_card</comment>
-        <translation>Fechar cartão</translation>
-    </message>
-    <message>
-        <source>No memory cards are open.</source>
-        <comment>memory_card_editor_no_cards_open</comment>
-        <translation>Nenhum cartão de memória está aberto.</translation>
-    </message>
-    <message>
-        <source>This memory card is empty.</source>
-        <comment>memory_card_editor_no_saves</comment>
-        <translation>Este cartão de memória está vazio.</translation>
-    </message>
-    <message>
-        <source>%d blocks free</source>
-        <comment>memory_card_editor_free_blocks</comment>
-        <translation>%d blocos livres</translation>
-    </message>
-    <message>
-        <source>%d Blocks</source>
-        <comment>memory_card_editor_blocks</comment>
-        <translation>%d blocos</translation>
-    </message>
-    <message>
-        <source>%.1f KB</source>
-        <comment>memory_card_editor_file_size</comment>
-        <translation>%.1f KB</translation>
-    </message>
-    <message>
-        <source>%s (Deleted)</source>
-        <comment>memory_card_editor_deleted_title</comment>
-        <translation>%s (apagado)</translation>
-    </message>
-    <message>
-        <source>Copy Save</source>
-        <comment>memory_card_editor_copy_save</comment>
-        <translation>Copiar salvamento</translation>
-    </message>
-    <message>
-        <source>Delete Save</source>
-        <comment>memory_card_editor_delete_save</comment>
-        <translation>Apagar salvamento</translation>
-    </message>
-    <message>
-        <source>Undelete Save</source>
-        <comment>memory_card_editor_undelete_save</comment>
-        <translation>Restaurar salvamento apagado</translation>
-    </message>
-    <message>
-        <source>Permanently Delete Save</source>
-        <comment>memory_card_editor_permanently_delete_save</comment>
-        <translation>Apagar salvamento permanentemente</translation>
-    </message>
-    <message>
-        <source>No memory cards found.</source>
-        <comment>memory_card_editor_no_cards_found</comment>
-        <translation>Nenhum cartão de memória encontrado.</translation>
-    </message>
-    <message>
-        <source>This card is already open.</source>
-        <comment>memory_card_editor_card_already_open</comment>
-        <translation>Este cartão já está aberto.</translation>
-    </message>
-    <message>
-        <source>Failed to open or read memory card.</source>
-        <comment>memory_card_editor_failed_to_open_card</comment>
-        <translation>Falha ao abrir ou ler o cartão de memória.</translation>
-    </message>
-    <message>
-        <source>Must have at least two cards open to copy.</source>
-        <comment>memory_card_editor_must_have_at_least_two_cards_to_copy</comment>
-        <translation>É necessário ter pelo menos dois cartões abertos para copiar.</translation>
-    </message>
-    <message>
-        <source>Select Card</source>
-        <comment>memory_card_editor_select_card</comment>
-        <translation>Selecionar cartão</translation>
-    </message>
-    <message>
-        <source>Error</source>
-        <comment>memory_card_editor_error</comment>
-        <translation>Erro</translation>
-    </message>
-    <message>
-        <source>This file requires %1$d blocks, but only %2$d blocks are free.</source>
-        <comment>memory_card_editor_copy_insufficient_blocks</comment>
-        <translation>Este arquivo requer %1$d blocos, mas apenas %2$d blocos estão livres.</translation>
-    </message>
-    <message>
-        <source>File &apos;%s&apos; already exists on destination card.</source>
-        <comment>memory_card_editor_copy_already_exists</comment>
-        <translation>O arquivo &apos;%s&apos; já existe no cartão de destino.</translation>
-    </message>
-    <message>
-        <source>Failed to read file &apos;%s&apos; from source card.</source>
-        <comment>memory_card_editor_copy_read_failed</comment>
-        <translation>Falha ao ler o arquivo &apos;%s&apos; do cartão de origem.</translation>
-    </message>
-    <message>
-        <source>Failed to write file &apos;%s&apos; to destination card.</source>
-        <comment>memory_card_editor_copy_write_failed</comment>
-        <translation>Falha ao gravar o arquivo &apos;%s&apos; no cartão de destino.</translation>
-    </message>
-    <message>
-        <source>Copied &apos;%1$s&apos; to &apos;%2$s&apos;.</source>
-        <comment>memory_card_editor_copy_success</comment>
-        <translation>&apos;%1$s&apos; copiado para &apos;%2$s&apos;.</translation>
-    </message>
-    <message>
-        <source>Are you sure you want to delete the save &apos;%s&apos;?</source>
-        <comment>memory_card_editor_delete_confirm</comment>
-        <translation>Tem certeza de que deseja apagar o salvamento &apos;%s&apos;?</translation>
-    </message>
-    <message>
-        <source>Deleted save &apos;%s&apos;.</source>
-        <comment>memory_card_editor_delete_success</comment>
-        <translation>Salvamento &apos;%s&apos; apagado.</translation>
-    </message>
-    <message>
-        <source>Failed to delete file &apos;%s&apos;.</source>
-        <comment>memory_card_editor_delete_failed</comment>
-        <translation>Falha ao apagar o arquivo &apos;%s&apos;.</translation>
-    </message>
-    <message>
-        <source>Failed to import card. It may not be a supported format.</source>
-        <comment>memory_card_editor_import_failed</comment>
-        <translation>Falha ao importar o cartão. O formato pode não ser compatível.</translation>
-    </message>
-    <message>
-        <source>Memory card &apos;%s&apos; will be deleted, and cannot be recovered. Are you sure you want to delete this card?</source>
-        <comment>memory_card_editor_delete_card_confirm_message</comment>
-        <translation>O cartão de memória &apos;%s&apos; será apagado e não poderá ser recuperado. Tem certeza de que deseja apagar este cartão?</translation>
-    </message>
-    <message>
-        <source>Failed to delete &apos;%s&apos;.</source>
-        <comment>memory_card_editor_delete_card_failed</comment>
-        <translation>Falha ao apagar &apos;%s&apos;.</translation>
-    </message>
-    <message>
-        <source>Deleted card &apos;%s&apos;.</source>
-        <comment>memory_card_editor_delete_card_success</comment>
-        <translation>Cartão &apos;%s&apos; apagado.</translation>
-    </message>
-    <message>
-        <source>Memory card &apos;%s&apos; will be formatted, clearing all saves. Are you sure you want to format this card?</source>
-        <comment>memory_card_editor_format_card_confirm_message</comment>
-        <translation>O cartão de memória &apos;%s&apos; será formatado, apagando todos os salvamentos. Tem certeza de que deseja formatar este cartão?</translation>
-    </message>
-    <message>
-        <source>Failed to format &apos;%s&apos;.</source>
-        <comment>memory_card_editor_format_card_failed</comment>
-        <translation>Falha ao formatar &apos;%s&apos;.</translation>
-    </message>
-    <message>
-        <source>Formatted card &apos;%s&apos;.</source>
-        <comment>memory_card_editor_format_card_success</comment>
-        <translation>Cartão &apos;%s&apos; formatado.</translation>
-    </message>
-    <message>
-        <source>Importing &apos;%1$s&apos; will remove all saves in &apos;%2$s&apos;. Do you want to continue?</source>
-        <comment>memory_card_editor_import_card_confirm_message</comment>
-        <translation>Importar &apos;%1$s&apos; removerá todos os salvamentos de &apos;%2$s&apos;. Deseja continuar?</translation>
-    </message>
-    <message>
-        <source>Failed to read &apos;%s&apos;.</source>
-        <comment>memory_card_editor_import_card_read_failed</comment>
-        <translation>Falha ao ler &apos;%s&apos;.</translation>
-    </message>
-    <message>
-        <source>Imported card &apos;%s&apos;.</source>
-        <comment>memory_card_editor_import_card_success</comment>
-        <translation>Cartão &apos;%s&apos; importado.</translation>
-    </message>
-    <message>
-        <source>Undeleted save &apos;%s&apos;.</source>
-        <comment>memory_card_editor_undelete_success</comment>
-        <translation>Salvamento &apos;%s&apos; restaurado.</translation>
-    </message>
-    <message>
-        <source>Failed to undelete save &apos;%s&apos;. The save may already be partially overwritten.</source>
-        <comment>memory_card_editor_undelete_failed</comment>
-        <translation>Falha ao restaurar o salvamento &apos;%s&apos;. O salvamento pode já ter sido parcialmente sobrescrito.</translation>
-    </message>
-    <message>
-        <source>Are you sure you want to permanently delete the save &apos;%s&apos;? You cannot recover the save afterwards.</source>
-        <comment>memory_card_editor_permanently_delete_confirm</comment>
-        <translation>Tem certeza de que deseja apagar permanentemente o salvamento &apos;%s&apos;? Você não poderá recuperá-lo depois.</translation>
-    </message>
-    <message>
-        <source>Memory Card Name</source>
-        <comment>create_memory_card_title</comment>
-        <translation>Nome do cartão de memória</translation>
-    </message>
-    <message>
-        <source>You must enter a card name.</source>
-        <comment>create_memory_card_no_name</comment>
-        <translation>Você deve inserir um nome para o cartão.</translation>
-    </message>
-    <message>
-        <source>&apos;%s&apos; is not a valid card name.</source>
-        <comment>create_memory_card_invalid_name</comment>
-        <translation>&apos;%s&apos; não é um nome válido para o cartão.</translation>
-    </message>
-    <message>
-        <source>A memory card named &apos;%s&apos; already exists.</source>
-        <comment>create_memory_card_exists</comment>
-        <translation>Já existe um cartão de memória chamado &apos;%s&apos;.</translation>
-    </message>
-    <message>
-        <source>Failed to create memory card &apos;%s&apos;.</source>
-        <comment>create_memory_card_failed</comment>
-        <translation>Falha ao criar o cartão de memória &apos;%s&apos;.</translation>
-    </message>
-    <message>
-        <source>Memory card &apos;%s&apos; created.</source>
-        <comment>create_memory_card_done</comment>
-        <translation>Cartão de memória &apos;%s&apos; criado.</translation>
-    </message>
-    <message>
-        <source>Edit Memory Cards</source>
-        <comment>game_list_bottom_sheet_edit_memory_cards</comment>
-        <translation>Editar cartões de memória</translation>
-    </message>
-    <message>
-        <source>No memory cards found for this game.</source>
-        <comment>game_list_bottom_sheet_no_memory_cards_found</comment>
-        <translation>Nenhum cartão de memória encontrado para este jogo.</translation>
-    </message>
-    <message>
-        <source>Game Hash</source>
-        <comment>game_properties_hash</comment>
-        <translation>Hash do jogo</translation>
-    </message>
-    <message>
-        <source>RA Hash</source>
-        <comment>game_properties_achievements_hash</comment>
-        <translation>Hash do RA</translation>
-    </message>
-    <message>
-        <source>Just a few setup steps are necessary before you can run games.</source>
-        <comment>setup_wizard_welcome_first_paragraph</comment>
-        <translation>São necessárias apenas algumas etapas de configuração antes de você poder executar jogos.</translation>
-    </message>
-    <message>
-        <source>DuckStation will automatically detect games in the folders you specify here. You should add at least one folder to scan. Please do not add the top of your storage volume, otherwise scanning will take a very long time.</source>
-        <comment>setup_wizard_game_folders_message</comment>
-        <translation>O DuckStation detectará automaticamente os jogos nas pastas que você especificar aqui. Adicione pelo menos uma pasta para examinar. Não adicione a raiz do seu volume de armazenamento, pois a busca demorará muito tempo.</translation>
-    </message>
-    <message>
-        <source>Controller Setup</source>
-        <comment>setup_wizard_input_setup</comment>
-        <translation>Configuração do controle</translation>
-    </message>
-    <message>
-        <source>No Game Folders Selected</source>
-        <comment>setup_wizard_no_directories_title</comment>
-        <translation>Nenhuma pasta de jogos selecionada</translation>
-    </message>
-    <message>
-        <source>The game list will be empty until you add a folder. Continue anyway?</source>
-        <comment>setup_wizard_no_directories_message</comment>
-        <translation>A lista de jogos ficará vazia até você adicionar uma pasta. Continuar mesmo assim?</translation>
-    </message>
-    <message>
-        <source>Choose how games should be displayed in the main list.</source>
-        <comment>setup_wizard_view_message</comment>
-        <translation>Escolha como os jogos devem ser exibidos na lista principal.</translation>
-    </message>
-    <message>
-        <source>Alignment (Landscape)</source>
-        <comment>settings_display_alignment_landscape</comment>
-        <translation>Alinhamento (paisagem)</translation>
-    </message>
-    <message>
-        <source>Selects where the screen will be rendered in landscape mode.</source>
-        <comment>settings_summary_display_alignment_landscape</comment>
-        <translation>Seleciona onde a imagem será renderizada no modo paisagem.</translation>
-    </message>
-    <message>
-        <source>Alignment (Portrait)</source>
-        <comment>settings_display_alignment_portrait</comment>
-        <translation>Alinhamento (retrato)</translation>
-    </message>
-    <message>
-        <source>Selects where the screen will be rendered in portrait mode.</source>
-        <comment>settings_summary_display_alignment_portrait</comment>
-        <translation>Seleciona onde a imagem será renderizada no modo retrato.</translation>
-    </message>
-    <message>
-        <source>Use Debug GPU Device</source>
-        <comment>settings_use_debug_device</comment>
-        <translation>Usar dispositivo de GPU de depuração</translation>
-    </message>
-    <message>
-        <source>Enable debugging when supported by the host&apos;s renderer API. Only for developer use.</source>
-        <comment>settings_summary_use_debug_device</comment>
-        <translation>Ativa a depuração quando suportada pela API do renderizador do dispositivo. Apenas para uso de desenvolvedores.</translation>
-    </message>
-    <message>
-        <source>Prefer OpenGL ES Context</source>
-        <comment>settings_prefer_gles_context</comment>
-        <translation>Preferir contexto OpenGL ES</translation>
-    </message>
-    <message>
-        <source>Uses OpenGL ES even when desktop OpenGL is supported. May improve performance on some SBC drivers.</source>
-        <comment>settings_summary_prefer_gles_context</comment>
-        <translation>Usa OpenGL ES mesmo quando o OpenGL para desktop é suportado. Pode melhorar o desempenho com alguns drivers de computadores de placa única (SBC).</translation>
-    </message>
-    <message>
-        <source>Disable Shader Caches</source>
-        <comment>settings_disable_shader_cache</comment>
-        <translation>Desativar caches de shaders</translation>
-    </message>
-    <message>
-        <source>Prevents the caching of shaders, forcing them to be recompiled every time.</source>
-        <comment>settings_summary_disable_shader_cache</comment>
-        <translation>Impede o armazenamento de shaders em cache, forçando sua recompilação a cada vez.</translation>
-    </message>
-    <message>
-        <source>Shader &apos;%s&apos; added.</source>
-        <comment>postfx_shader_added</comment>
-        <translation>Shader &apos;%s&apos; adicionado.</translation>
-    </message>
-    <message>
-        <source>Shaders cleared.</source>
-        <comment>postfx_shaders_cleared</comment>
-        <translation>Shaders removidos.</translation>
-    </message>
-    <message>
-        <source>Confirm Shader Clear</source>
-        <comment>postfx_confirm_clear_title</comment>
-        <translation>Confirmar remoção dos shaders</translation>
-    </message>
-    <message>
-        <source>This will remove all shaders from the chain. Their configuration cannot be recovered. Are you sure you want to clear all shaders?</source>
-        <comment>postfx_confirm_clear_message</comment>
-        <translation>Isso removerá todos os shaders da sequência. Suas configurações não poderão ser recuperadas. Tem certeza de que deseja remover todos os shaders?</translation>
-    </message>
-    <message>
-        <source>Stage %d removed.</source>
-        <comment>postfx_shader_removed</comment>
-        <translation>Etapa %d removida.</translation>
-    </message>
-    <message>
-        <source>Enable Post Processing</source>
-        <comment>postfx_setting_enable</comment>
-        <translation>Ativar pós-processamento</translation>
-    </message>
-    <message>
-        <source>Applies the post-processing chain configured below.</source>
-        <comment>postfx_setting_summary_enable</comment>
-        <translation>Aplica a sequência de pós-processamento configurada abaixo.</translation>
-    </message>
-    <message>
-        <source>Add Shader</source>
-        <comment>postfx_setting_add_shader</comment>
-        <translation>Adicionar shader</translation>
-    </message>
-    <message>
-        <source>Adds a new shader to the chain.</source>
-        <comment>postfx_setting_summary_add_shader</comment>
-        <translation>Adiciona um novo shader à sequência.</translation>
-    </message>
-    <message>
-        <source>Clear Shaders</source>
-        <comment>postfx_setting_clear_shaders</comment>
-        <translation>Limpar shaders</translation>
-    </message>
-    <message>
-        <source>Removes all shaders from the chain.</source>
-        <comment>postfx_setting_summary_clear_shaders</comment>
-        <translation>Remove todos os shaders da sequência.</translation>
-    </message>
-    <message>
-        <source>Stage %1$d: %2$s</source>
-        <comment>postfx_stage_category</comment>
-        <translation>Etapa %1$d: %2$s</translation>
-    </message>
-    <message>
-        <source>Options</source>
-        <comment>postfx_setting_options</comment>
-        <translation>Opções</translation>
-    </message>
-    <message>
-        <source>Edits options for this shader.</source>
-        <comment>postfx_setting_summary_options</comment>
-        <translation>Edita as opções deste shader.</translation>
-    </message>
-    <message>
-        <source>Move Up</source>
-        <comment>postfx_setting_move_up</comment>
-        <translation>Para cima</translation>
-    </message>
-    <message>
-        <source>Moves this shader up in the application order.</source>
-        <comment>postfx_setting_summary_move_up</comment>
-        <translation>Move este shader para cima na ordem de aplicação.</translation>
-    </message>
-    <message>
-        <source>Shader %1$d swapped with shader %2$d.</source>
-        <comment>postfx_shader_swapped</comment>
-        <translation>Shader %1$d trocado de posição com o shader %2$d.</translation>
-    </message>
-    <message>
-        <source>Removes this shader from the post-processing pipeline.</source>
-        <comment>postfx_setting_summary_remove_shader</comment>
-        <translation>Remove este shader da sequência de pós-processamento.</translation>
-    </message>
-    <message>
-        <source>Remove</source>
-        <comment>postfx_setting_remove_shader</comment>
-        <translation>Remover</translation>
-    </message>
-    <message>
-        <source>Move Down</source>
-        <comment>postfx_setting_move_down</comment>
-        <translation>Para baixo</translation>
-    </message>
-    <message>
-        <source>Moves this shader down in the application order.</source>
-        <comment>postfx_setting_summary_move_down</comment>
-        <translation>Move este shader para baixo na ordem de aplicação.</translation>
-    </message>
-    <message>
-        <source>Select Shader</source>
-        <comment>postfx_add_select_shader</comment>
-        <translation>Selecionar shader</translation>
-    </message>
-    <message>
-        <source>No shaders found.</source>
-        <comment>postfx_add_no_shaders_found</comment>
-        <translation>Nenhum shader encontrado.</translation>
-    </message>
-    <message>
-        <source>This shader does not have any configurable options.</source>
-        <comment>postfx_no_options</comment>
-        <translation>Este shader não possui opções configuráveis.</translation>
-    </message>
-    <message>
-        <source>Additional GLSL, ReShade, and Slang shaders can be added in
-        [storage]/Android/data/com.github.stenzek.duckstation/files/shaders.
-Additional border overlays can be added in
-        [storage]/Android/data/com.github.stenzek.duckstation/files/resources/overlays.</source>
-        <comment>postfx_additional_shaders_notice</comment>
-        <translation>Shaders adicionais GLSL, ReShade e Slang podem ser adicionados em
-        [storage]/Android/data/com.github.stenzek.duckstation/files/shaders.
-Sobreposições de borda adicionais podem ser adicionadas em
-        [storage]/Android/data/com.github.stenzek.duckstation/files/resources/overlays.</translation>
-    </message>
-    <message>
-        <source>Border Overlay</source>
-        <comment>postfx_border_overlay_preset</comment>
-        <translation>Sobreposição de borda</translation>
-    </message>
-    <message>
-        <source>Patches Unavailable</source>
-        <comment>game_properties_patches_unavailable</comment>
-        <translation>Modificações indisponíveis</translation>
-    </message>
-    <message>
-        <source>No patches are available for this game.</source>
-        <comment>game_properties_patches_unavailable_summary</comment>
-        <translation>Não há modificações disponíveis para este jogo.</translation>
-    </message>
-    <message>
-        <source>Patch Codes Unavailable</source>
-        <comment>game_properties_patch_codes_unavailable</comment>
-        <translation>Códigos de modificação indisponíveis</translation>
-    </message>
-    <message>
-        <source>No patch codes are available for this game.</source>
-        <comment>game_properties_patch_codes_unavailable_summary</comment>
-        <translation>Não há códigos de modificação disponíveis para este jogo.</translation>
-    </message>
-    <message>
-        <source>Enable Codes</source>
-        <comment>game_properties_enable_patch_codes</comment>
-        <translation>Ativar códigos</translation>
-    </message>
-    <message>
-        <source>Enabling this option will enable any codes selected below to be applied.</source>
-        <comment>game_properties_enable_patch_codes_summary</comment>
-        <translation>Ativar esta opção permite aplicar os códigos selecionados abaixo.</translation>
-    </message>
-    <message>
-        <source>Load Database Codes</source>
-        <comment>game_properties_load_database_codes</comment>
-        <translation>Carregar códigos do banco de dados</translation>
-    </message>
-    <message>
-        <source>Import Codes</source>
-        <comment>game_properties_import_patch_codes</comment>
-        <translation>Importar códigos</translation>
-    </message>
-    <message>
-        <source>Patch codes can be imported directly from text,
-        or from files in various formats. Please choose the type of codes to import.</source>
-        <comment>game_properties_import_patch_codes_message</comment>
-        <translation>Códigos de modificação podem ser importados diretamente de texto
-        ou de arquivos em vários formatos. Escolha o tipo de código a importar.</translation>
-    </message>
-    <message>
-        <source>Text</source>
-        <comment>game_properties_import_patch_codes_text</comment>
-        <translation>Texto</translation>
-    </message>
-    <message>
-        <source>File</source>
-        <comment>game_properties_import_patch_codes_file</comment>
-        <translation>Arquivo</translation>
-    </message>
-    <message>
-        <source>Import Failed</source>
-        <comment>game_properties_import_failed</comment>
-        <translation>Falha na importação</translation>
-    </message>
-    <message numerus="yes">
-        <source>%d patch codes were added.</source>
-        <comment>game_properties_import_count</comment>
-        <extracomment>Android plural quantities: one=&quot;%d patch code was added.&quot;; other=&quot;%d patch codes were added.&quot;</extracomment>
-        <translation>
-            <numerusform>%d código de modificação foi adicionado.</numerusform>
-            <numerusform>%d códigos de modificação foram adicionados.</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>Confirm Removal</source>
-        <comment>game_properties_remove_patch_codes</comment>
-        <translation>Confirmar remoção</translation>
-    </message>
-    <message>
-        <source>You are removing all patch codes manually added for this game. This action cannot be reversed.
-
-Any database cheats will still be loaded and present unless you uncheck the &quot;Load Database Cheats&quot; option.
-
-Are you sure you want to continue?</source>
-        <comment>game_properties_remove_patch_codes_message</comment>
-        <translation>Você está removendo todos os códigos de modificação adicionados manualmente a este jogo. Esta ação não pode ser desfeita.
-
-As trapaças do banco de dados continuarão sendo carregadas e estarão presentes, a menos que você desmarque a opção &quot;Carregar trapaças do banco de dados&quot;.
-
-Tem certeza de que deseja continuar?</translation>
-    </message>
-    <message>
-        <source>Patch Codes Disabled</source>
-        <comment>game_properties_should_enable_patch_codes</comment>
-        <translation>Códigos de modificação desativados</translation>
-    </message>
-    <message>
-        <source>Enabling this code will not have any effect until codes are enabled for this game. Do you want to do this now?</source>
-        <comment>game_properties_should_enable_patch_codes_message</comment>
-        <translation>Ativar este código não terá efeito até que os códigos estejam ativados para este jogo. Deseja ativá-los agora?</translation>
-    </message>
-    <message>
-        <source>Disabled</source>
-        <comment>game_properties_patch_code_disabled</comment>
-        <translation>Desativado</translation>
-    </message>
-    <message>
-        <source>Failed to update custom properties.</source>
-        <comment>game_properties_custom_properties_update_failed</comment>
-        <translation>Falha ao atualizar as propriedades personalizadas.</translation>
-    </message>
-    <message>
-        <source>Edit Details</source>
-        <comment>game_properties_edit_details</comment>
-        <translation>Editar detalhes</translation>
-    </message>
-    <message>
-        <source>Default (%1$s)</source>
-        <comment>game_properties_default_value</comment>
-        <translation>Padrão (%1$s)</translation>
-    </message>
-    <message>
-        <source>Disable All Patches</source>
-        <comment>patch_codes_disable_all_patches</comment>
-        <translation>Desativar todas as modificações</translation>
-    </message>
-    <message>
-        <source>Disables every patch currently enabled for this game.</source>
-        <comment>patch_codes_disable_all_patches_summary</comment>
-        <translation>Desativa todas as modificações atualmente ativadas para este jogo.</translation>
-    </message>
-    <message>
-        <source>Unavailable while RetroAchievements hardcode mode is active.</source>
-        <comment>patch_codes_hardcore_restricted</comment>
-        <translation>Indisponível enquanto o modo hardcore do RetroAchievements estiver ativo.</translation>
-    </message>
-    <message>
-        <source>Search codes</source>
-        <comment>cheat_codes_search</comment>
-        <translation>Buscar códigos</translation>
-    </message>
-    <message>
-        <source>Sort By Name</source>
-        <comment>cheat_codes_sort</comment>
-        <translation>Ordenar por nome</translation>
-    </message>
-    <message>
-        <source>Database code</source>
-        <comment>cheat_codes_database</comment>
-        <translation>Código do banco de dados</translation>
-    </message>
-    <message>
-        <source>Save Copy</source>
-        <comment>cheat_codes_save_copy</comment>
-        <translation>Salvar cópia</translation>
-    </message>
-    <message>
-        <source>Name</source>
-        <comment>cheat_codes_name</comment>
-        <translation>Nome</translation>
-    </message>
-    <message>
-        <source>Group</source>
-        <comment>cheat_codes_group</comment>
-        <translation>Grupo</translation>
-    </message>
-    <message>
-        <source>Ungrouped</source>
-        <comment>cheat_codes_ungrouped</comment>
-        <translation>Não agrupado</translation>
-    </message>
-    <message>
-        <source>Description</source>
-        <comment>cheat_codes_description</comment>
-        <translation>Descrição</translation>
-    </message>
-    <message>
-        <source>Instructions</source>
-        <comment>cheat_codes_instructions</comment>
-        <translation>Instruções</translation>
-    </message>
-    <message>
-        <source>Type</source>
-        <comment>cheat_codes_type</comment>
-        <translation>Tipo</translation>
-    </message>
-    <message>
-        <source>Activation</source>
-        <comment>cheat_codes_activation</comment>
-        <translation>Ativação</translation>
-    </message>
-    <message>
-        <source>Options Type</source>
-        <comment>cheat_codes_options_type</comment>
-        <translation>Tipo de opções</translation>
-    </message>
-    <message>
-        <source>None</source>
-        <comment>cheat_codes_options_none</comment>
-        <translation>Nenhum</translation>
-    </message>
-    <message>
-        <source>Choice</source>
-        <comment>cheat_codes_options_choice</comment>
-        <translation>Escolha</translation>
-    </message>
-    <message>
-        <source>Range</source>
-        <comment>cheat_codes_options_range</comment>
-        <translation>Intervalo</translation>
-    </message>
-    <message>
-        <source>Option name</source>
-        <comment>cheat_codes_option_name</comment>
-        <translation>Nome da opção</translation>
-    </message>
-    <message>
-        <source>Value</source>
-        <comment>cheat_codes_option_value</comment>
-        <translation>Valor</translation>
-    </message>
-    <message>
-        <source>Add Option</source>
-        <comment>cheat_codes_option_add</comment>
-        <translation>Adicionar opção</translation>
-    </message>
-    <message>
-        <source>Remove Option</source>
-        <comment>cheat_codes_option_remove</comment>
-        <translation>Remover opção</translation>
-    </message>
-    <message>
-        <source>Minimum</source>
-        <comment>cheat_codes_range_minimum</comment>
-        <translation>Mínimo</translation>
-    </message>
-    <message>
-        <source>Maximum</source>
-        <comment>cheat_codes_range_maximum</comment>
-        <translation>Máximo</translation>
-    </message>
-    <message>
-        <source>Save</source>
-        <comment>cheat_codes_save</comment>
-        <translation>Salvar</translation>
-    </message>
-    <message>
-        <source>Delete</source>
-        <comment>cheat_codes_delete</comment>
-        <translation>Apagar</translation>
-    </message>
-    <message>
-        <source>Delete this user code?</source>
-        <comment>cheat_codes_confirm_delete</comment>
-        <translation>Apagar este código do usuário?</translation>
-    </message>
-    <message>
-        <source>Name must not be blank.</source>
-        <comment>cheat_codes_validation_name</comment>
-        <translation>O nome não pode ficar em branco.</translation>
-    </message>
-    <message>
-        <source>Instructions must not be blank.</source>
-        <comment>cheat_codes_validation_body</comment>
-        <translation>As instruções não podem ficar em branco.</translation>
-    </message>
-    <message>
-        <source>The full name contains an invalid section delimiter or line break.</source>
-        <comment>cheat_codes_validation_section</comment>
-        <translation>O nome completo contém um delimitador de seção ou uma quebra de linha inválidos.</translation>
-    </message>
-    <message>
-        <source>Another code already has this name.</source>
-        <comment>cheat_codes_validation_collision</comment>
-        <translation>Outro código já possui este nome.</translation>
-    </message>
-    <message>
-        <source>Choice options need unique nonblank names and unsigned 32-bit values.</source>
-        <comment>cheat_codes_validation_choice</comment>
-        <translation>As opções de escolha precisam de nomes únicos que não estejam em branco e de valores de 32 bits sem sinal.</translation>
-    </message>
-    <message>
-        <source>Choice mode requires at least one option.</source>
-        <comment>cheat_codes_validation_choice_empty</comment>
-        <translation>O modo de escolha requer pelo menos uma opção.</translation>
-    </message>
-    <message>
-        <source>Range must satisfy 0 ≤ minimum &lt; maximum ≤ 65535.</source>
-        <comment>cheat_codes_validation_range</comment>
-        <translation>O intervalo deve satisfazer 0 ≤ mínimo &lt; máximo ≤ 65535.</translation>
-    </message>
-    <message>
-        <source>Cheat file operation failed: %1$s</source>
-        <comment>cheat_codes_io_failed</comment>
-        <translation>Falha na operação com o arquivo de trapaças: %1$s</translation>
-    </message>
-    <message>
-        <source>Codes exported successfully.</source>
-        <comment>cheat_codes_export_complete</comment>
-        <translation>Códigos exportados com sucesso.</translation>
-    </message>
-    <message>
-        <source>Verify</source>
-        <comment>game_verification_verify</comment>
-        <translation>Verificar</translation>
-    </message>
-    <message>
-        <source>Reading and checking game…</source>
-        <comment>game_verification_progress_status</comment>
-        <translation>Lendo e verificando o jogo…</translation>
-    </message>
-    <message>
-        <source>Enable Global Save States</source>
-        <comment>settings_enable_global_save_states</comment>
-        <translation>Ativar save states globais</translation>
-    </message>
-    <message>
-        <source>Makes the legacy global save state slots available. These slots are independent of the current game.</source>
-        <comment>settings_summary_enable_global_save_states</comment>
-        <translation>Disponibiliza os slots antigos de save states globais. Esses slots são independentes do jogo atual.</translation>
-    </message>
-    <message>
-        <source>Screenshot Size</source>
-        <comment>settings_screenshot_mode</comment>
-        <translation>Tamanho da captura de tela</translation>
-    </message>
-    <message>
-        <source>Determines the size of screenshots created by DuckStation.</source>
-        <comment>settings_summary_screenshot_mode</comment>
-        <translation>Determina o tamanho das capturas de tela criadas pelo DuckStation.</translation>
-    </message>
-    <message>
-        <source>Determines the format that screenshots will be saved/compressed with.</source>
-        <comment>settings_summary_screenshot_format</comment>
-        <translation>Determina o formato em que as capturas de tela serão salvas/comprimidas.</translation>
-    </message>
-    <message>
-        <source>Screenshot Quality</source>
-        <comment>settings_screenshot_quality</comment>
-        <translation>Qualidade da captura de tela</translation>
-    </message>
-    <message>
-        <source>Selects the quality at which screenshots will be compressed.</source>
-        <comment>settings_summary_screenshot_quality</comment>
-        <translation>Seleciona a qualidade na qual as capturas de tela serão compactadas.</translation>
-    </message>
-    <message>
-        <source>Screenshot File Name Format</source>
-        <comment>settings_screenshot_file_name_format</comment>
-        <translation>Formato do nome do arquivo das capturas de tela</translation>
-    </message>
-    <message>
-        <source>Determines the format of the screenshot file names.</source>
-        <comment>settings_summary_screenshot_file_name_format</comment>
-        <translation>Define o formato dos nomes dos arquivos das capturas de tela.</translation>
-    </message>
-    <message>
-        <source>Enables manual fine cropping of the display area while preserving the aspect ratio. Useful for removing black borders.</source>
-        <comment>settings_summary_fine_crop_mode</comment>
-        <translation>Permite ajustar manualmente o recorte da área de exibição preservando a proporção de aspecto. Útil para remover bordas pretas.</translation>
-    </message>
-    <message>
-        <source>Minimal Output Latency</source>
-        <comment>settings_output_latency_minimal</comment>
-        <translation>Latência de saída mínima</translation>
-    </message>
-    <message>
-        <source>When enabled, the minimum supported output latency will be used for the host API.</source>
-        <comment>settings_summary_output_latency_minimal</comment>
-        <translation>Quando ativada, a latência mínima de saída suportada será usada para a API do host.</translation>
-    </message>
-    <message>
-        <source>Sequence Length</source>
-        <comment>settings_stretch_sequence_length_ms</comment>
-        <translation>Duração da sequência</translation>
-    </message>
-    <message>
-        <source>Sets the length of each audio stretch sequence in milliseconds.</source>
-        <comment>settings_summary_stretch_sequence_length_ms</comment>
-        <translation>Define a duração de cada sequência de alongamento de áudio em milissegundos.</translation>
-    </message>
-    <message>
-        <source>Seek Window</source>
-        <comment>settings_stretch_seek_window_ms</comment>
-        <translation>Janela de busca</translation>
-    </message>
-    <message>
-        <source>Sets the search window used when stretching audio, in milliseconds.</source>
-        <comment>settings_summary_stretch_seek_window_ms</comment>
-        <translation>Define a janela de busca usada ao alongar o áudio, em milissegundos.</translation>
-    </message>
-    <message>
-        <source>Overlap</source>
-        <comment>settings_stretch_overlap_ms</comment>
-        <translation>Sobreposição</translation>
-    </message>
-    <message>
-        <source>Sets how much neighboring audio stretch sequences overlap, in milliseconds.</source>
-        <comment>settings_summary_stretch_overlap_ms</comment>
-        <translation>Define o quanto as sequências de alongamento de áudio adjacentes se sobrepõem, em milissegundos.</translation>
-    </message>
-    <message>
-        <source>Use Quick Seek</source>
-        <comment>settings_stretch_use_quick_seek</comment>
-        <translation>Usar busca rápida</translation>
-    </message>
-    <message>
-        <source>Uses a quicker seek method when stretching audio. May reduce quality.</source>
-        <comment>settings_summary_stretch_use_quick_seek</comment>
-        <translation>Usa um método de busca mais rápido ao alongar o áudio. Pode reduzir a qualidade.</translation>
-    </message>
-    <message>
-        <source>Use Anti-Aliasing Filter</source>
-        <comment>settings_stretch_use_aa_filter</comment>
-        <translation>Usar filtro antialiasing</translation>
-    </message>
-    <message>
-        <source>Uses an anti-aliasing filter when stretching audio.</source>
-        <comment>settings_summary_stretch_use_aa_filter</comment>
-        <translation>Usa um filtro antialiasing ao alongar o áudio.</translation>
-    </message>
-    <message>
-        <source>Analog Toggle</source>
-        <comment>touchscreen_controller_analog</comment>
-        <translation>Alternância do analógico</translation>
-    </message>
-    <message>
-        <source>L1</source>
-        <comment>touchscreen_controller_l1</comment>
-        <translation>L1</translation>
-    </message>
-    <message>
-        <source>L2</source>
-        <comment>touchscreen_controller_l2</comment>
-        <translation>L2</translation>
-    </message>
-    <message>
-        <source>R1</source>
-        <comment>touchscreen_controller_r1</comment>
-        <translation>R1</translation>
-    </message>
-    <message>
-        <source>R2</source>
-        <comment>touchscreen_controller_r2</comment>
-        <translation>R2</translation>
-    </message>
-    <message>
-        <source>Triangle</source>
-        <comment>touchscreen_controller_triangle</comment>
-        <translation>Triângulo</translation>
-    </message>
-    <message>
-        <source>Circle</source>
-        <comment>touchscreen_controller_circle</comment>
-        <translation>Círculo</translation>
-    </message>
-    <message>
-        <source>Cross</source>
-        <comment>touchscreen_controller_cross</comment>
-        <translation>Cruz</translation>
-    </message>
-    <message>
-        <source>Square</source>
-        <comment>touchscreen_controller_square</comment>
-        <translation>Quadrado</translation>
-    </message>
-    <message>
-        <source>Select</source>
-        <comment>touchscreen_controller_select</comment>
-        <translation>Select</translation>
-    </message>
-    <message>
-        <source>Back</source>
-        <comment>touchscreen_controller_back</comment>
-        <translation>Voltar</translation>
-    </message>
-    <message>
-        <source>A</source>
-        <comment>touchscreen_controller_a</comment>
-        <translation>A</translation>
-    </message>
-    <message>
-        <source>B</source>
-        <comment>touchscreen_controller_b</comment>
-        <translation>B</translation>
-    </message>
-    <message>
-        <source>N/A</source>
-        <comment>game_list_no_achievements</comment>
-        <translation>Não se aplica</translation>
-    </message>
-    <message>
-        <source>All Files</source>
-        <comment>game_list_filter_all</comment>
-        <translation>Todos os arquivos</translation>
-    </message>
-    <message>
-        <source>Merge Disc Sets</source>
-        <comment>game_list_merge_media_sets</comment>
-        <translation>Unificar conjuntos de discos</translation>
-    </message>
-    <message>
-        <source>Scan For New Games</source>
-        <comment>game_list_scan_new</comment>
-        <translation>Examinar por novos jogos</translation>
-    </message>
-    <message>
-        <source>Rescan All Games</source>
-        <comment>game_list_rescan_all</comment>
-        <translation>Examinar todos os jogos novamente</translation>
-    </message>
-    <message>
-        <source>No games were found. Please add a directory with games to begin.</source>
-        <comment>game_list_empty_title</comment>
-        <translation>Nenhum jogo foi encontrado. Adicione um diretório com jogos para começar.</translation>
-    </message>
-    <message>
-        <source>Add Game Directory</source>
-        <comment>game_list_empty_add_directory</comment>
-        <translation>Adicionar diretório de jogos</translation>
-    </message>
-    <message>
-        <source>Start Game</source>
-        <comment>game_list_bottom_sheet_start</comment>
-        <translation>Iniciar jogo</translation>
-    </message>
-    <message>
-        <source>Game Properties</source>
-        <comment>game_list_bottom_sheet_properties</comment>
-        <translation>Propriedades do jogo</translation>
-    </message>
-    <message>
-        <source>Are you sure you want to delete the cover image for this game? It cannot be recovered.</source>
-        <comment>game_list_bottom_sheet_delete_cover_message</comment>
-        <translation>Tem certeza de que deseja apagar a imagem de capa deste jogo? Ela não poderá ser recuperada.</translation>
-    </message>
-    <message>
-        <source>DuckStation can automatically download covers for games which do not currently have a cover set. We do not host any cover images, the user must provide their own source for images.</source>
-        <comment>game_list_download_covers_description</comment>
-        <translation>O DuckStation pode baixar automaticamente capas para jogos que ainda não possuem suas capas definidas. Não hospedamos nenhuma imagem de capa, o usuário deve fornecer sua própria fonte de imagens.</translation>
-    </message>
-    <message>
-        <source>Depending on your jurisdiction, game covers may be copyrighted. You are only authorized to use this tool with your own servers and images.</source>
-        <comment>game_list_download_covers_copyright</comment>
-        <translation>Dependendo da sua jurisdição local, as capas de jogos podem estar protegidas por direitos autorais. Você só está autorizado a usar esta ferramenta com seus próprios servidores e imagens.</translation>
-    </message>
-    <message>
-        <source>In the box below, specify the URLs to download covers from, with one template URL per line. The following variables are available:
-
-${title}: Title of the game.
-${savetitle}: Save title for the game, including the region suffix.
-${localizedtitle}: Localized title for the game in its native language.
-${filetitle}: Name component of the game&apos;s filename.
-${serial}: Serial of the game.
-
-Example: https://www.example-not-a-real-domain.com/covers/${serial}.jpg</source>
-        <comment>game_list_download_covers_hint</comment>
-        <translation>Na caixa abaixo, especifique as URLs para baixar as capas, com uma URL de modelo por linha. As seguintes variáveis estão disponíveis:
-
-${title}: Título do jogo.
-${savetitle}: Título usado para salvar o jogo, incluindo o sufixo da região.
-${localizedtitle}: Título localizado do jogo em seu idioma nativo.
-${filetitle}: Parte do nome do arquivo do jogo, sem a extensão.
-${serial}: Número de série do jogo.
-
-Exemplo: https://www.example-not-a-real-domain.com/covers/${serial}.jpg</translation>
-    </message>
-    <message>
-        <source>URL does not contain ${title}, ${savetitle}, ${localizedtitle}, ${filetitle}, or ${serial}.</source>
-        <comment>game_list_download_covers_invalid_url</comment>
-        <translation>A URL não contém ${title}, ${savetitle}, ${localizedtitle}, ${filetitle} ou ${serial}.</translation>
-    </message>
-    <message>
-        <source>By default, the downloaded covers will be saved with the game&apos;s title. If this is not desired, you can enable &quot;Use Serial File Names&quot; below. Using serials instead of game titles will prevent conflicts when multiple regions of the same game are used.</source>
-        <comment>game_list_download_covers_use_serial_description</comment>
-        <translation>Por padrão, as capas baixadas serão salvas com o título do jogo. Se não desejar isso, você pode ativar &quot;Usar números de série&quot; abaixo. Usar números de série em vez de títulos de jogos evitará conflitos quando forem usadas várias regiões do mesmo jogo.</translation>
-    </message>
-    <message>
-        <source>Use Serial File Names</source>
-        <comment>game_list_download_covers_use_serial</comment>
-        <translation>Usar números de série</translation>
-    </message>
-    <message>
-        <source>Stopping…</source>
-        <comment>game_list_download_covers_stopping</comment>
-        <translation>Parando…</translation>
-    </message>
-    <message>
-        <source>Download complete.</source>
-        <comment>game_list_download_covers_complete</comment>
-        <translation>Download terminado.</translation>
-    </message>
-    <message>
-        <source>Transfer Data</source>
-        <comment>transfer_data_title</comment>
-        <translation>Transferir dados</translation>
-    </message>
-    <message>
-        <source>Back up or move your data</source>
-        <comment>transfer_data_help_title</comment>
-        <translation>Faça uma cópia de segurança ou mova seus dados</translation>
-    </message>
-    <message>
-        <source>Exporting copies your saves, settings and other files to a folder or ZIP file. Importing adds the files from one to this device, which lets you move them between devices.</source>
-        <comment>transfer_data_help_summary</comment>
-        <translation>A exportação copia seus saves, configurações e outros arquivos para uma pasta ou um arquivo ZIP. A importação adiciona os arquivos de uma pasta ou arquivo ZIP a este dispositivo, permitindo movê-los entre dispositivos.</translation>
-    </message>
-    <message>
-        <source>Transfer Unavailable</source>
-        <comment>transfer_data_unavailable_title</comment>
-        <translation>Transferência indisponível</translation>
-    </message>
-    <message>
-        <source>Data cannot be transferred while a game is running.</source>
-        <comment>transfer_data_session_active</comment>
-        <translation>Não é possível transferir dados enquanto um jogo está em execução.</translation>
-    </message>
-    <message>
-        <source>Import</source>
-        <comment>transfer_data_import_category</comment>
-        <translation>Importar</translation>
-    </message>
-    <message>
-        <source>Export</source>
-        <comment>transfer_data_export_category</comment>
-        <translation>Exportar</translation>
-    </message>
-    <message>
-        <source>Import From Folder</source>
-        <comment>transfer_data_import_folder</comment>
-        <translation>Importar de uma pasta</translation>
-    </message>
-    <message>
-        <source>Copies files from a folder which was exported earlier.</source>
-        <comment>transfer_data_import_folder_summary</comment>
-        <translation>Copia arquivos de uma pasta exportada anteriormente.</translation>
-    </message>
-    <message>
-        <source>Import From ZIP File</source>
-        <comment>transfer_data_import_zip</comment>
-        <translation>Importar de um arquivo ZIP</translation>
-    </message>
-    <message>
-        <source>Copies files from a ZIP file which was exported earlier.</source>
-        <comment>transfer_data_import_zip_summary</comment>
-        <translation>Copia arquivos de um arquivo ZIP exportado anteriormente.</translation>
-    </message>
-    <message>
-        <source>Export To Folder</source>
-        <comment>transfer_data_export_folder</comment>
-        <translation>Exportar para uma pasta</translation>
-    </message>
-    <message>
-        <source>Copies your files into a folder you choose.</source>
-        <comment>transfer_data_export_folder_summary</comment>
-        <translation>Copia seus arquivos para uma pasta de sua escolha.</translation>
-    </message>
-    <message>
-        <source>Export To ZIP File</source>
-        <comment>transfer_data_export_zip</comment>
-        <translation>Exportar para um arquivo ZIP</translation>
-    </message>
-    <message>
-        <source>Saves your files to a single ZIP file.</source>
-        <comment>transfer_data_export_zip_summary</comment>
-        <translation>Salva seus arquivos em um único arquivo ZIP.</translation>
-    </message>
-    <message>
-        <source>Patches</source>
-        <comment>transfer_data_category_patches</comment>
-        <translation>Modificações</translation>
-    </message>
-    <message>
-        <source>Select Files</source>
-        <comment>transfer_data_select_files</comment>
-        <translation>Selecionar arquivos</translation>
-    </message>
-    <message>
-        <source>%1$s (%2$d files, %3$s)</source>
-        <comment>transfer_data_category_summary</comment>
-        <translation>%1$s (%2$d arquivos, %3$s)</translation>
-    </message>
-    <message>
-        <source>Import</source>
-        <comment>transfer_data_import</comment>
-        <translation>Importar</translation>
-    </message>
-    <message>
-        <source>Export</source>
-        <comment>transfer_data_export</comment>
-        <translation>Exportar</translation>
-    </message>
-    <message>
-        <source>No compatible files were found.</source>
-        <comment>transfer_data_no_files_found</comment>
-        <translation>Nenhum arquivo compatível foi encontrado.</translation>
-    </message>
-    <message>
-        <source>Looking for files</source>
-        <comment>transfer_data_scanning</comment>
-        <translation>Procurando arquivos</translation>
-    </message>
-    <message>
-        <source>Importing files</source>
-        <comment>transfer_data_importing</comment>
-        <translation>Importando arquivos</translation>
-    </message>
-    <message>
-        <source>Exporting files</source>
-        <comment>transfer_data_exporting</comment>
-        <translation>Exportando arquivos</translation>
-    </message>
-    <message>
-        <source>The file &apos;%1$s&apos; already exists. Do you want to overwrite it? Any existing data will be lost.</source>
-        <comment>transfer_data_conflict_message</comment>
-        <translation>O arquivo &apos;%1$s&apos; já existe. Deseja substituí-lo? Todos os dados existentes serão perdidos.</translation>
-    </message>
-    <message>
-        <source>Apply to the remaining %1$d files</source>
-        <comment>transfer_data_apply_to_remaining</comment>
-        <translation>Aplicar aos %1$d arquivos restantes</translation>
-    </message>
-    <message>
-        <source>Overwrite</source>
-        <comment>transfer_data_overwrite</comment>
-        <translation>Substituir</translation>
-    </message>
-    <message>
-        <source>Skip</source>
-        <comment>transfer_data_skip</comment>
-        <translation>Ignorar</translation>
-    </message>
-    <message>
-        <source>Transfer complete. %1$d files copied, %2$d skipped.</source>
-        <comment>transfer_data_result_complete</comment>
-        <translation>Transferência concluída. %1$d arquivos copiados, %2$d ignorados.</translation>
-    </message>
-    <message>
-        <source>Transfer finished with errors. %1$d files copied, %2$d skipped, %3$d failed.</source>
-        <comment>transfer_data_result_failures</comment>
-        <translation>Transferência concluída com erros. %1$d arquivos copiados, %2$d ignorados, %3$d com falha.</translation>
-    </message>
-    <message>
-        <source>Transfer cancelled. %1$d files copied, %2$d skipped, %3$d failed.</source>
-        <comment>transfer_data_result_cancelled</comment>
-        <translation>Transferência cancelada. %1$d arquivos copiados, %2$d ignorados, %3$d com falha.</translation>
-    </message>
-    <message>
-        <source>The transfer failed.</source>
-        <comment>transfer_data_result_error</comment>
-        <translation>A transferência falhou.</translation>
-    </message>
-    <message>
-        <source>Increase</source>
-        <comment>preference_increase</comment>
-        <translation>Aumentar</translation>
-    </message>
-    <message>
-        <source>Decrease</source>
-        <comment>preference_decrease</comment>
-        <translation>Diminuir</translation>
-    </message>
-    <message>
-        <source>Enabled</source>
-        <comment>preference_enabled</comment>
-        <translation>Ativado</translation>
-    </message>
-    <message>
-        <source>Disabled</source>
-        <comment>preference_disabled</comment>
-        <translation>Desativado</translation>
-    </message>
-    <message>
-        <source>None</source>
-        <comment>postfx_border_overlay_none</comment>
-        <translation>Nenhum</translation>
-    </message>
-    <message>
-        <source>Red</source>
-        <comment>postfx_component_red</comment>
-        <translation>Vermelho</translation>
-    </message>
-    <message>
-        <source>Green</source>
-        <comment>postfx_component_green</comment>
-        <translation>Verde</translation>
-    </message>
-    <message>
-        <source>Blue</source>
-        <comment>postfx_component_blue</comment>
-        <translation>Azul</translation>
-    </message>
-    <message>
-        <source>Alpha</source>
-        <comment>postfx_component_alpha</comment>
-        <translation>Alfa</translation>
-    </message>
-    <message>
-        <source>%1$s [%2$s]</source>
-        <comment>postfx_option_component</comment>
-        <translation>%1$s [%2$s]</translation>
-    </message>
-    <message>
-        <source>Unknown (%1$d)</source>
-        <comment>postfx_choice_unknown</comment>
-        <translation>Desconhecido (%1$d)</translation>
-    </message>
-    <message>
-        <source>Selected URI is not a document tree.</source>
-        <comment>game_folders_not_document_tree</comment>
-        <translation>O URI selecionado não é uma árvore de documentos.</translation>
-    </message>
-    <message>
-        <source>Disabled</source>
-        <comment>settings_runahead_disabled</comment>
-        <translation>Desativado</translation>
-    </message>
-    <message numerus="yes">
-        <source>%d seconds</source>
-        <comment>settings_duration_seconds</comment>
-        <extracomment>Android plural quantities: one=&quot;%d second&quot;; other=&quot;%d seconds&quot;</extracomment>
-        <translation>
-            <numerusform>%d segundo</numerusform>
-            <numerusform>%d segundos</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>%d Frames</source>
-        <comment>settings_runahead_frames</comment>
-        <extracomment>Android plural quantities: one=&quot;%d Frame&quot;; other=&quot;%d Frames&quot;</extracomment>
-        <translation>
-            <numerusform>%d quadro</numerusform>
-            <numerusform>%d quadros</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>CPU Settings</source>
-        <comment>settings_category_cpu</comment>
-        <translation>Configurações da CPU</translation>
-    </message>
-    <message>
-        <source>CD-ROM Settings</source>
-        <comment>settings_category_cdrom</comment>
-        <translation>Configurações do CD-ROM</translation>
-    </message>
-    <message>
-        <source>Downsampling Display Scale</source>
-        <comment>settings_downsample_scale</comment>
-        <translation>Escala de suavização da imagem</translation>
-    </message>
-    <message>
-        <source>Selects the resolution scale that will be applied to the final image. 1x will downsample to the original console resolution.</source>
-        <comment>settings_summary_downsample_scale</comment>
-        <translation>Escolha a escala de resolução que será aplicada à imagem final. 1x reduzirá a resolução para a resolução original do console.</translation>
-    </message>
-    <message>
-        <source>Skip presenting frames when the image has not changed. Can help performance on very slow devices.</source>
-        <comment>settings_summary_skip_duplicate_frames</comment>
-        <translation>Pula a apresentação de quadros quando a imagem não muda. Pode melhorar o desempenho em dispositivos muito lentos.</translation>
-    </message>
-    <message>
-        <source>When enabled, the clock speed set below will be used. Overclocking may break games.</source>
-        <comment>settings_summary_overclock_enable</comment>
-        <translation>Quando ativado, será usada a frequência de clock definida abaixo. O overclock pode causar problemas nos jogos.</translation>
-    </message>
-    <message>
-        <source>Region</source>
-        <comment>settings_region</comment>
-        <translation>Região</translation>
-    </message>
-    <message>
-        <source>Game Specific Controller Settings</source>
-        <comment>input_settings_game_specific_input</comment>
-        <translation>Configurações de controle específicas do jogo</translation>
-    </message>
-    <message>
-        <source>Uses separate controller settings for this game instead of the global settings.</source>
-        <comment>input_settings_game_specific_summary</comment>
-        <translation>Usa configurações de controle separadas para este jogo, em vez das configurações globais.</translation>
-    </message>
-    <message>
-        <source>Copy %s to…</source>
-        <comment>memory_card_editor_copy_save_to</comment>
-        <translation>Copiar %s para…</translation>
-    </message>
-    <message>
-        <source>File Name</source>
-        <comment>game_properties_file_name</comment>
-        <translation>Nome do arquivo</translation>
-    </message>
-    <message>
-        <source>Achievements</source>
-        <comment>game_properties_achievements</comment>
-        <translation>Conquistas</translation>
-    </message>
-    <message>
-        <source>RA Game ID</source>
-        <comment>game_properties_achievements_game_id</comment>
-        <translation>ID do jogo no RA</translation>
-    </message>
-    <message>
-        <source>Show Advanced Settings</source>
-        <comment>settings_show_advanced_settings</comment>
-        <translation>Mostrar configurações avançadas</translation>
-    </message>
-    <message>
-        <source>Search Settings</source>
-        <comment>settings_search</comment>
-        <translation>Buscar configurações</translation>
-    </message>
-    <message>
-        <source>No matching settings.</source>
-        <comment>settings_search_no_results</comment>
-        <translation>Nenhuma configuração correspondente.</translation>
-    </message>
-    <message>
-        <source>Achievements</source>
-        <comment>game_list_bottom_sheet_achievements</comment>
-        <translation>Conquistas</translation>
-    </message>
-    <message>
-        <source>Determines the emulated hardware type.</source>
-        <comment>settings_summary_region</comment>
-        <translation>Determina o tipo de hardware emulado.</translation>
-    </message>
-    <message>
-        <source>Safe Mode</source>
-        <comment>settings_disable_all_enhancements</comment>
-        <translation>Modo seguro</translation>
-    </message>
-    <message>
-        <source>Temporarily disables all enhancements, useful when testing.</source>
-        <comment>settings_summary_disable_all_enhancements</comment>
-        <translation>Desativa temporariamente todos os aprimoramentos, útil para testes.</translation>
-    </message>
-    <message>
-        <source>Fast Boot</source>
-        <comment>settings_patch_fast_boot</comment>
-        <translation>Inicialização rápida</translation>
-    </message>
-    <message>
-        <source>Patches the BIOS to skip the boot animation. Safe to enable.</source>
-        <comment>settings_summary_patch_fast_boot</comment>
-        <translation>Modifica o BIOS para ignorar a animação de inicialização. É seguro ativar.</translation>
-    </message>
-    <message>
-        <source>Fast Forward Boot</source>
-        <comment>settings_fast_forward_boot</comment>
-        <translation>Avanço rápido na inicialização</translation>
-    </message>
-    <message>
-        <source>Fast forwards through the early loading process when fast booting, saving time. Results may vary between games.</source>
-        <comment>settings_summary_fast_forward_boot</comment>
-        <translation>Avança rapidamente durante o carregamento inicial ao usar a inicialização rápida, economizando tempo. Os resultados podem variar entre os jogos.</translation>
-    </message>
-    <message>
-        <source>Fast Forward Memory Card Access</source>
-        <comment>settings_fast_forward_access</comment>
-        <translation>Acesso rápido ao cartão de memória</translation>
-    </message>
-    <message>
-        <source>Fast forwards through memory card access, both loading and saving. Can reduce waiting times in games that frequently access memory cards.</source>
-        <comment>settings_summary_fast_forward_access</comment>
-        <translation>Avança rapidamente no acesso ao cartão de memória, tanto para carregar quanto para salvar. Pode reduzir o tempo de espera em jogos que acessam cartões de memória com frequência.</translation>
-    </message>
-    <message>
-        <source>Overclocking Percentage</source>
-        <comment>settings_overclock</comment>
-        <translation>Porcentagem de overclock</translation>
-    </message>
-    <message>
-        <source>Selects the percentage of the normal clock speed the emulated hardware will run at.</source>
-        <comment>settings_summary_overclock</comment>
-        <translation>Seleciona a porcentagem da frequência de clock normal na qual o hardware emulado será executado.</translation>
-    </message>
-    <message>
-        <source>Enable 8MB RAM</source>
-        <comment>settings_enable_8mb_ram</comment>
-        <translation>Ativar 8 MB de RAM</translation>
-    </message>
-    <message>
-        <source>Enables an additional 6MB of RAM to obtain a total of 2+6 = 8MB, usually present on dev consoles.</source>
-        <comment>settings_summary_enable_8mb_ram</comment>
-        <translation>Permite um adicional de 6 MB de RAM para obter um total de 2+6 = 8 MB, geralmente presente em consoles de desenvolvimento.</translation>
-    </message>
-    <message>
-        <source>Preload Images to RAM</source>
-        <comment>settings_load_image_to_ram</comment>
-        <translation>Pré-carregar imagens na RAM</translation>
-    </message>
-    <message>
-        <source>Loads the game image into RAM. Useful for network paths that may become unreliable during gameplay.</source>
-        <comment>settings_summary_load_image_to_ram</comment>
-        <translation>Carrega a imagem do jogo na RAM. Útil para caminhos de rede que podem se tornar instáveis durante o jogo.</translation>
-    </message>
-    <message>
-        <source>Apply Image Patches</source>
-        <comment>settings_load_image_patches</comment>
-        <translation>Aplicar modificações (PPF)</translation>
-    </message>
-    <message>
-        <source>Automatically applies patches to disc images when they are present, currently only PPF is supported.</source>
-        <comment>settings_summary_load_image_patches</comment>
-        <translation>Aplica automaticamente correções a imagens de disco quando existirem; atualmente, somente arquivos PPF são compatíveis.</translation>
-    </message>
-    <message>
-        <source>Read Speedup</source>
-        <comment>settings_read_speedup</comment>
-        <translation>Velocidade de leitura</translation>
-    </message>
-    <message>
-        <source>Speeds up CD-ROM reads by the specified factor. May improve loading speeds in some games, and break others.</source>
-        <comment>settings_summary_read_speedup</comment>
-        <translation>Acelera a leitura de CD-ROM pelo valor configurado. Pode melhorar a velocidade de carregamento em alguns jogos e prejudicar outros.</translation>
-    </message>
-    <message>
-        <source>Seek Speedup</source>
-        <comment>settings_seek_speedup</comment>
-        <translation>Velocidade de busca</translation>
-    </message>
-    <message>
-        <source>Speeds up CD-ROM seeks by the specified factor. May improve loading speeds in some games, and break others.</source>
-        <comment>settings_summary_seek_speedup</comment>
-        <translation>Acelera as buscas do CD-ROM pelo fator especificado. Pode melhorar a velocidade de carregamento em alguns jogos e prejudicar outros.</translation>
-    </message>
-    <message>
-        <source>Auto-Detect</source>
-        <comment>bios_auto_detect</comment>
-        <translation>Detectar automaticamente</translation>
-    </message>
-    <message>
-        <source>No BIOS images found, you must import one first.</source>
-        <comment>bios_select_no_images</comment>
-        <translation>Nenhuma imagem de BIOS encontrada. Você deve importar uma primeiro.</translation>
-    </message>
-    <message>
-        <source>Are you sure you want to remove the BIOS named &apos;%s&apos;? This action is permanent.</source>
-        <comment>bios_delete_confirm</comment>
-        <translation>Tem certeza de que deseja remover o BIOS chamado &apos;%s&apos;? Esta ação é permanente.</translation>
-    </message>
-    <message>
-        <source>Import BIOS</source>
-        <comment>setup_wizard_bios_title</comment>
-        <translation>Importar BIOS</translation>
-    </message>
-    <message>
-        <source>A PS1 or PS2 BIOS image is required to play games and is not optional.
-        This image should be dumped from your own console, using tools such as Caetla or Unirom. There are plenty of
-        guides available online on how to dump your console&apos;s BIOS.</source>
-        <comment>setup_wizard_bios_message</comment>
-        <translation>Uma imagem de BIOS de PS1 ou PS2 é obrigatória para jogar.
-        Esta imagem deve ser extraída do seu próprio console, usando ferramentas como Caetla ou Unirom. Há muitos
-        guias disponíveis na internet sobre como extrair o BIOS do seu console.</translation>
-    </message>
-    <message>
-        <source>Console</source>
-        <comment>settings_tab_console</comment>
-        <translation>Console</translation>
-    </message>
-    <message>
-        <source>%1$d%% (%2$d MHz)</source>
-        <comment>settings_cpu_overclock_value_format</comment>
-        <translation>%1$d%% (%2$d MHz)</translation>
-    </message>
-    <message>
-        <source>BIOS</source>
-        <comment>settings_tab_bios</comment>
-        <translation>BIOS</translation>
-    </message>
-    <message>
-        <source>Folders</source>
-        <comment>settings_tab_folders</comment>
-        <translation>Pastas</translation>
-    </message>
-    <message>
-        <source>Install BIOS</source>
-        <comment>bios_install</comment>
-        <translation>Instalar BIOS</translation>
-    </message>
-    <message>
-        <source>Imports a new image to the BIOS directory.</source>
-        <comment>bios_install_summary</comment>
-        <translation>Importa uma nova imagem para o diretório de BIOS.</translation>
-    </message>
-    <message>
-        <source>Delete BIOS</source>
-        <comment>bios_delete</comment>
-        <translation>Apagar BIOS</translation>
-    </message>
-    <message>
-        <source>Selected BIOS Images</source>
-        <comment>bios_selected_images</comment>
-        <translation>Imagens de BIOS selecionadas</translation>
-    </message>
-    <message>
-        <source>Installed BIOS Images</source>
-        <comment>bios_installed_images</comment>
-        <translation>Imagens de BIOS instaladas</translation>
-    </message>
-    <message>
-        <source>Unknown / Any Region</source>
-        <comment>bios_unknown_region</comment>
-        <translation>Desconhecida / Qualquer região</translation>
-    </message>
-    <message>
-        <source>Importing BIOS image…</source>
-        <comment>bios_installing</comment>
-        <translation>Importando imagem de BIOS…</translation>
-    </message>
-    <message>
-        <source>Missing BIOS Image</source>
-        <comment>bios_missing_title</comment>
-        <translation>Imagem de BIOS ausente</translation>
-    </message>
-    <message>
-        <source>A BIOS image is required to start this game.
-
-%1$s
-
-Would you like to import one now?</source>
-        <comment>bios_missing_message</comment>
-        <translation>Uma imagem de BIOS é necessária para iniciar este jogo.
-
-%1$s
-
-Deseja importar uma agora?</translation>
-    </message>
-    <message>
-        <source>BIOS Imported</source>
-        <comment>bios_import_success_title</comment>
-        <translation>BIOS importado</translation>
-    </message>
-    <message>
-        <source>The BIOS image was imported successfully. Would you like to retry starting the game?</source>
-        <comment>bios_import_success_retry</comment>
-        <translation>A imagem de BIOS foi importada com sucesso. Deseja tentar iniciar o jogo novamente?</translation>
-    </message>
-    <message>
-        <source>Internal Resolution</source>
-        <comment>settings_resolution_scale</comment>
-        <translation>Resolução interna</translation>
-    </message>
-    <message>
-        <source>Upscales the game&apos;s rendering by the specified multiplier.</source>
-        <comment>settings_summary_resolution_scale</comment>
-        <translation>Aumenta a escala da renderização do jogo pelo multiplicador especificado.</translation>
-    </message>
-    <message>
-        <source>Mute CD Audio</source>
-        <comment>settings_mute_cd_audio</comment>
-        <translation>Silenciar áudio do CD</translation>
-    </message>
-    <message>
-        <source>Forcibly mutes both CD-DA and XA audio from the CD-ROM. Can be used to disable background music in some games.</source>
-        <comment>settings_summary_mute_cd_audio</comment>
-        <translation>Silencia à força os áudios CD-DA e XA do CD-ROM. Pode ser usado para desativar a música de fundo em alguns jogos.</translation>
-    </message>
-    <message>
-        <source>Crop Mode</source>
-        <comment>settings_crop_mode</comment>
-        <translation>Modo de corte</translation>
-    </message>
-    <message>
-        <source>Determines how much of the area typically not visible on a consumer TV set to crop/hide.</source>
-        <comment>settings_summary_crop_mode</comment>
-        <translation>Determina quanto da área normalmente não visível em um aparelho de TV deve ser cortada/oculta.</translation>
-    </message>
-    <message>
-        <source>Deinterlacing Mode</source>
-        <comment>settings_deinterlacing_mode</comment>
-        <translation>Modo de desentrelaçamento</translation>
-    </message>
-    <message>
-        <source>Determines which algorithm is used to convert interlaced frames to progressive for display on your system.</source>
-        <comment>settings_summary_deinterlacing_mode</comment>
-        <translation>Determina qual algoritmo é usado para converter quadros entrelaçados em progressivos para exibição em seu sistema.</translation>
-    </message>
-    <message>
-        <source>Force Video Timing</source>
-        <comment>settings_force_video_timing</comment>
-        <translation>Forçar temporização de vídeo</translation>
-    </message>
-    <message>
-        <source>Utilizes the chosen frame rate regardless of the game&apos;s setting.</source>
-        <comment>settings_summary_force_video_timing</comment>
-        <translation>Utiliza a taxa de quadros escolhida, independentemente da configuração do jogo.</translation>
-    </message>
-    <message>
-        <source>Show GPU Statistics</source>
-        <comment>settings_show_gpu_statistics</comment>
-        <translation>Mostrar estatísticas da GPU</translation>
-    </message>
-    <message>
-        <source>Shows information about the emulated GPU in the top-right corner of the display.</source>
-        <comment>settings_summary_show_gpu_statistics</comment>
-        <translation>Mostra informações sobre a GPU emulada no canto superior direito da tela.</translation>
-    </message>
-    <message>
-        <source>Show Enhancement Settings</source>
-        <comment>settings_show_enhancements</comment>
-        <translation>Mostrar configurações de aprimoramento</translation>
-    </message>
-    <message>
-        <source>Shows enhancement settings in the bottom-right corner of the screen.</source>
-        <comment>settings_summary_show_enhancements</comment>
-        <translation>Mostra as configurações de aprimoramento no canto inferior direito da tela.</translation>
-    </message>
-    <message>
-        <source>Dithering</source>
-        <comment>settings_dithering_mode</comment>
-        <translation>Dithering</translation>
-    </message>
-    <message>
-        <source>Controls how dithering is applied in the emulated GPU. True Color disables dithering and produces the nicest looking gradients.</source>
-        <comment>settings_summary_dithering_mode</comment>
-        <translation>Controla como o dithering é aplicado na GPU emulada. A função cores reais desativa o dithering e produz gradientes de melhor aparência.</translation>
-    </message>
-    <message>
-        <source>Texture Filtering</source>
-        <comment>settings_texture_filter</comment>
-        <translation>Filtro de textura</translation>
-    </message>
-    <message>
-        <source>Smooths out the blockiness of magnified textures on 3D objects.</source>
-        <comment>settings_summary_texture_filter</comment>
-        <translation>Suaviza o aspecto quadriculado das texturas ampliadas em objetos 3D.</translation>
-    </message>
-    <message>
-        <source>Sprite Texture Filtering</source>
-        <comment>settings_sprite_texture_filter</comment>
-        <translation>Filtro de textura de sprites</translation>
-    </message>
-    <message>
-        <source>Smooths out the blockiness of magnified textures on 2D objects.</source>
-        <comment>settings_summary_sprite_texture_filter</comment>
-        <translation>Suaviza artefatos de texturas ampliadas em objetos 2D.</translation>
-    </message>
-    <message>
-        <source>Widescreen Rendering</source>
-        <comment>settings_widescreen_hack</comment>
-        <translation>Renderização em tela panorâmica</translation>
-    </message>
-    <message>
-        <source>Increases the field of view from 4:3 to the chosen display aspect ratio in 3D games.</source>
-        <comment>settings_summary_widescreen_hack</comment>
-        <translation>Aumenta o campo de visão de 4:3 para a proporção de tela escolhida em jogos 3D.</translation>
-    </message>
-    <message>
-        <source>Force 4:3 For FMVs</source>
-        <comment>settings_force_4_3_for_24_bit</comment>
-        <translation>Forçar 4:3 para FMVs</translation>
-    </message>
-    <message>
-        <source>Switches back to 4:3 display aspect ratio when displaying 24-bit content, usually FMVs.</source>
-        <comment>settings_summary_force_4_3_for_24_bit</comment>
-        <translation>Volta para a proporção de aspecto de exibição 4:3 ao exibir conteúdo de 24 bits, geralmente FMVs.</translation>
-    </message>
-    <message>
-        <source>FMV Chroma Smoothing</source>
-        <comment>settings_chroma_smoothing_24_bit</comment>
-        <translation>Suavização de croma do FMV</translation>
-    </message>
-    <message>
-        <source>Smooths out blockyness between colour transitions in 24-bit content, usually FMVs.</source>
-        <comment>settings_summary_chroma_smoothing_24_bit</comment>
-        <translation>Suaviza a imagem entre as transições de cores em conteúdo de 24 bits, geralmente FMVs.</translation>
-    </message>
-    <message>
-        <source>PGXP Geometry Correction</source>
-        <comment>settings_pgxp_enable</comment>
-        <translation>Correção geométrica PGXP</translation>
-    </message>
-    <message>
-        <source>Reduces &quot;wobbly&quot; polygons and &quot;warping&quot; textures that are common in PS1 games. Only works with the hardware renderers.</source>
-        <comment>settings_summary_pgxp_enable</comment>
-        <translation>Reduz a oscilação de polígonos e a deformação de texturas comuns em jogos de PS1. Funciona apenas com os renderizadores por hardware.</translation>
-    </message>
-    <message>
-        <source>PGXP Depth Buffer</source>
-        <comment>settings_pgxp_depth_buffer</comment>
-        <translation>Buffer de profundidade PGXP</translation>
-    </message>
-    <message>
-        <source>Reduces polygon Z-fighting through depth testing. Low compatibility with games.</source>
-        <comment>settings_summary_pgxp_depth_buffer</comment>
-        <translation>Reduz o conflito de polígonos Z por meio de testes de profundidade. Tem baixa compatibilidade com jogos.</translation>
-    </message>
-    <message>
-        <source>Downsampling</source>
-        <comment>settings_downsample_mode</comment>
-        <translation>Redução de amostragem</translation>
-    </message>
-    <message>
-        <source>Downsamples the rendered image prior to displaying it. Can improve overall image quality in mixed 2D/3D games.</source>
-        <comment>settings_summary_downsample_mode</comment>
-        <translation>Reduz a amostragem da imagem renderizada antes de exibi-la. Pode melhorar a qualidade geral da imagem em jogos 2D/3D mistos.</translation>
-    </message>
-    <message>
-        <source>Show Resolution</source>
-        <comment>settings_show_resolution</comment>
-        <translation>Mostrar resolução</translation>
-    </message>
-    <message>
-        <source>Shows the current rendering resolution of the system in the top-right corner of the display.</source>
-        <comment>settings_summary_show_resolution</comment>
-        <translation>Mostra a resolução de renderização atual do sistema no canto superior direito da tela.</translation>
-    </message>
-    <message>
-        <source>Use Software Renderer For Readbacks</source>
-        <comment>settings_use_software_renderer_for_readbacks</comment>
-        <translation>Usar renderizador por software para releituras</translation>
-    </message>
-    <message>
-        <source>Runs the software renderer in parallel for VRAM readbacks, which may improve performance with the hardware renderer.</source>
-        <comment>settings_summary_use_software_renderer_for_readbacks</comment>
-        <translation>Executa o renderizador por software em paralelo para releituras da VRAM, o que pode melhorar o desempenho do renderizador por hardware.</translation>
-    </message>
-    <message>
-        <source>Texture Replacement</source>
-        <comment>settings_category_texture_replacements</comment>
-        <translation>Texturas personalizadas</translation>
-    </message>
-    <message>
-        <source>Enable Texture Cache</source>
-        <comment>settings_enable_texture_cache</comment>
-        <translation>Ativar cache de texturas</translation>
-    </message>
-    <message>
-        <source>Enables caching of guest textures, required for texture replacement.</source>
-        <comment>settings_summary_enable_texture_cache</comment>
-        <translation>Ativa o armazenamento em cache das texturas do sistema emulado, necessário para a substituição de texturas.</translation>
-    </message>
-    <message>
-        <source>Use Old MDEC Routines</source>
-        <comment>settings_use_old_mdec_routines</comment>
-        <translation>Usar rotinas MDEC antigas</translation>
-    </message>
-    <message>
-        <source>Enables the older, less accurate MDEC decoding routines. May be required for old replacement backgrounds to match/load.</source>
-        <comment>settings_summary_use_old_mdec_routines</comment>
-        <translation>Ativa as rotinas de decodificação MDEC mais antigas e menos precisas. Pode ser necessário para reconhecer e carregar fundos de substituição antigos.</translation>
-    </message>
-    <message>
-        <source>Enable Texture Replacements</source>
-        <comment>settings_enable_texture_replacements</comment>
-        <translation>Ativar substituições de textura</translation>
-    </message>
-    <message>
-        <source>Enables loading of replacement textures. Not compatible with all games.</source>
-        <comment>settings_summary_enable_texture_replacements</comment>
-        <translation>Permite o carregamento de texturas personalizadas. Não é compatível com todos os jogos.</translation>
-    </message>
-    <message>
-        <source>Enable VRAM Write Replacement</source>
-        <comment>settings_enable_vram_write_replacements</comment>
-        <translation>Ativar a substituição de gravação na VRAM</translation>
-    </message>
-    <message>
-        <source>Enables the replacement of background textures in supported games.</source>
-        <comment>settings_summary_enable_vram_write_replacements</comment>
-        <translation>Permite a substituição de texturas de fundo em jogos compatíveis.</translation>
-    </message>
-    <message>
-        <source>Preload Replacement Textures</source>
-        <comment>settings_preload_textures</comment>
-        <translation>Pré-carregar texturas personalizadas</translation>
-    </message>
-    <message>
-        <source>Loads all replacement texture to RAM, reducing stuttering at runtime.</source>
-        <comment>settings_summary_preload_textures</comment>
-        <translation>Carrega todas as texturas de substituição na RAM, reduzindo engasgos no tempo de execução.</translation>
-    </message>
-    <message>
-        <source>Screenshots</source>
-        <comment>settings_category_screenshots</comment>
-        <translation>Capturas de tela</translation>
-    </message>
-    <message>
-        <source>Numerator</source>
-        <comment>preference_ratio_numerator</comment>
-        <translation>Numerador</translation>
-    </message>
-    <message>
-        <source>Denominator</source>
-        <comment>preference_ratio_denominator</comment>
-        <translation>Denominador</translation>
-    </message>
-    <message>
-        <source>Apply Compatibility Settings</source>
-        <comment>settings_apply_compatibility_settings</comment>
-        <translation>Aplicar configurações de compatibilidade</translation>
-    </message>
-    <message>
-        <source>Readahead Sectors</source>
-        <comment>settings_readahead_sectors</comment>
-        <translation>Pré-leitura de setores</translation>
-    </message>
-    <message numerus="yes">
-        <source>%d Sectors</source>
-        <comment>settings_readahead_sectors_value</comment>
-        <extracomment>Android plural quantities: one=&quot;%d Sector&quot;; other=&quot;%d Sectors&quot;</extracomment>
-        <translation>
-            <numerusform>%d setor</numerusform>
-            <numerusform>%d setores</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>Reduces hitches in emulation by reading/decompressing CD data asynchronously on a worker thread.</source>
-        <comment>settings_summary_readahead_sectors</comment>
-        <translation>Reduz engasgos na emulação lendo e descomprimindo dados do CD de forma assíncrona em uma thread de trabalho.</translation>
-    </message>
-    <message>
-        <source>Enable Region Check</source>
-        <comment>settings_region_check</comment>
-        <translation>Ativar verificação de região</translation>
-    </message>
-    <message>
-        <source>Enable TTY Logging</source>
-        <comment>settings_tty_logging</comment>
-        <translation>Habilitar registro TTY</translation>
-    </message>
-    <message>
-        <source>Enable Recompiler Block Linking</source>
-        <comment>settings_recompiler_block_linking</comment>
-        <translation>Ativar vinculação de blocos do recompilador</translation>
-    </message>
-    <message>
-        <source>Recompiler Fast Memory Access</source>
-        <comment>settings_fastmem_mode</comment>
-        <translation>Acesso rápido à memória do recompilador</translation>
-    </message>
-    <message>
-        <source>Enable Recompiler ICache</source>
-        <comment>settings_recompiler_icache</comment>
-        <translation>Ativar ICache do recompilador</translation>
-    </message>
-    <message>
-        <source>Disable Dual-Source Blending</source>
-        <comment>settings_disable_dual_source_blend</comment>
-        <translation>Desativar mesclagem de fonte dupla</translation>
-    </message>
-    <message>
-        <source>Disable Framebuffer Fetch</source>
-        <comment>settings_disable_framebuffer_fetch</comment>
-        <translation>Desativar busca do framebuffer</translation>
-    </message>
-    <message>
-        <source>Disable Texture Buffers</source>
-        <comment>settings_disable_texture_buffers</comment>
-        <translation>Desativar buffers de textura</translation>
-    </message>
-    <message>
-        <source>Disable Texture Copy To Self</source>
-        <comment>settings_disable_texture_copy_to_self</comment>
-        <translation>Desativar cópia de textura para si mesma</translation>
-    </message>
-    <message>
-        <source>Line Detection</source>
-        <comment>settings_line_detect_mode</comment>
-        <translation>Detecção de linha</translation>
-    </message>
-    <message>
-        <source>Attempts to detect one pixel high/wide lines that rely on non-upscaled rasterization behavior, filling in gaps introduced by upscaling.</source>
-        <comment>settings_summary_line_detect_mode</comment>
-        <translation>Tenta detectar linhas de um pixel de altura/largura que dependem do comportamento de rasterização sem aumento de escala, preenchendo as lacunas introduzidas pelo aumento de escala.</translation>
-    </message>
-    <message>
-        <source>Multisample Antialiasing</source>
-        <comment>settings_multisamples</comment>
-        <translation>Antialiasing por multiamostragem</translation>
-    </message>
-    <message>
-        <source>Smooths polygon edges by rendering multiple samples per pixel. Increases GPU load.</source>
-        <comment>settings_summary_multisamples</comment>
-        <translation>Suaviza as bordas dos polígonos renderizando várias amostras por pixel. Aumenta a carga da GPU.</translation>
-    </message>
-    <message>
-        <source>Perspective Correct Colors</source>
-        <comment>settings_pgxp_color_correction</comment>
-        <translation>Corrigir perspectiva das cores</translation>
-    </message>
-    <message>
-        <source>CPU Mode</source>
-        <comment>settings_pgxp_cpu</comment>
-        <translation>Modo CPU</translation>
-    </message>
-    <message>
-        <source>Culling Correction</source>
-        <comment>settings_pgxp_culling</comment>
-        <translation>Correção do descarte de polígonos</translation>
-    </message>
-    <message>
-        <source>Disable on 2D Polygons</source>
-        <comment>settings_pgxp_disable_on_2d_polygons</comment>
-        <translation>Desativar em polígonos 2D</translation>
-    </message>
-    <message>
-        <source>Preserve Projection Precision</source>
-        <comment>settings_pgxp_preserve_proj_fp</comment>
-        <translation>Preservar precisão da projeção</translation>
-    </message>
-    <message>
-        <source>Perspective Correct Textures</source>
-        <comment>settings_pgxp_texture_correction</comment>
-        <translation>Corrigir perspectiva das texturas</translation>
-    </message>
-    <message>
-        <source>Vertex Cache</source>
-        <comment>settings_pgxp_vertex_cache</comment>
-        <translation>Cache de vértices</translation>
-    </message>
-    <message>
-        <source>Round Upscaled Texture Coordinates</source>
-        <comment>settings_force_round_texture_coordinates</comment>
-        <translation>Arredondar coordenadas de textura ampliadas</translation>
-    </message>
-    <message>
-        <source>Scaled Interlacing</source>
-        <comment>settings_scaled_interlacing</comment>
-        <translation>Entrelaçamento dimensionado</translation>
-    </message>
-    <message>
-        <source>Show VRAM</source>
-        <comment>settings_show_vram</comment>
-        <translation>Mostrar VRAM</translation>
-    </message>
-    <message>
-        <source>Automatically disable enhancements when they are not supported by games.</source>
-        <comment>settings_summary_apply_compatibility_settings</comment>
-        <translation>Desativa automaticamente os aprimoramentos quando não são suportados pelos jogos.</translation>
-    </message>
-    <message>
-        <source>Sets the minimum delay for the &apos;Maximum&apos; read speedup level.</source>
-        <comment>settings_summary_max_read_speedup_cycles</comment>
-        <translation>Define o atraso mínimo para o nível de aceleração de leitura “Máxima”.</translation>
-    </message>
-    <message>
-        <source>Simulates the region check present in original, unmodified consoles.</source>
-        <comment>settings_summary_region_check</comment>
-        <translation>Simula a verificação de região conforme no console sem nenhum tipo de modificação.</translation>
-    </message>
-    <message>
-        <source>Logs BIOS calls to printf(). Not all games contain debugging messages.</source>
-        <comment>settings_summary_tty_logging</comment>
-        <translation>Registra chamadas do BIOS a printf(). Nem todos os jogos contêm mensagens de depuração.</translation>
-    </message>
-    <message>
-        <source>Performance enhancement - jumps directly between blocks instead of returning to the dispatcher.</source>
-        <comment>settings_summary_recompiler_block_linking</comment>
-        <translation>Melhoria de desempenho: salta diretamente entre blocos em vez de retornar ao despachante.</translation>
-    </message>
-    <message>
-        <source>Avoids calls to C++ code, significantly speeding up the recompiler.</source>
-        <comment>settings_summary_fastmem_mode</comment>
-        <translation>Evita invocações de código C++, acelerando significativamente o recompilador.</translation>
-    </message>
-    <message>
-        <source>Determines whether the CPU&apos;s instruction cache is simulated in the recompiler. Improves accuracy at a small cost to performance. If games are running too fast, try enabling this option.</source>
-        <comment>settings_summary_recompiler_icache</comment>
-        <translation>Determina se o cache de instruções da CPU é simulado no recompilador. Melhora a precisão com um pequeno custo de desempenho. Se os jogos estiverem rápidos demais, tente ativar esta opção.</translation>
-    </message>
-    <message>
-        <source>Prevents the use of the dual-source blending extensions.</source>
-        <comment>settings_summary_disable_dual_source_blend</comment>
-        <translation>Impede o uso das extensões de mesclagem de fonte dupla.</translation>
-    </message>
-    <message>
-        <source>Prevents the use of the framebuffer fetch extensions.</source>
-        <comment>settings_summary_disable_framebuffer_fetch</comment>
-        <translation>Impede o uso das extensões de busca do framebuffer.</translation>
-    </message>
-    <message>
-        <source>Prevents the use of the texture/shader storage buffers. Will reduce performance.</source>
-        <comment>settings_summary_disable_texture_buffers</comment>
-        <translation>Impede o uso dos buffers de armazenamento de texturas/shaders. Reduz o desempenho.</translation>
-    </message>
-    <message>
-        <source>Always copies through the shadow texture. Will reduce performance.</source>
-        <comment>settings_summary_disable_texture_copy_to_self</comment>
-        <translation>Sempre copia por meio da textura auxiliar. Reduz o desempenho.</translation>
-    </message>
-    <message>
-        <source>Uses perspective-correct interpolation for colors, which can improve visuals in some games.</source>
-        <comment>settings_summary_pgxp_color_correction</comment>
-        <translation>Usa interpolação com correção de perspectiva para cores, o que pode melhorar o visual em alguns jogos.</translation>
-    </message>
-    <message>
-        <source>Uses PGXP for all instructions, not just memory operations.</source>
-        <comment>settings_summary_pgxp_cpu</comment>
-        <translation>Usa PGXP para todas as instruções, não apenas para operações de memória.</translation>
-    </message>
-    <message>
-        <source>Increases the precision of polygon culling, reducing the number of holes in geometry.</source>
-        <comment>settings_summary_pgxp_culling</comment>
-        <translation>Aumenta a precisão do descarte de polígonos, reduzindo o número de buracos na geometria.</translation>
-    </message>
-    <message>
-        <source>Uses native resolution coordinates for 2D polygons, instead of precise coordinates. Can fix misaligned UI in some games, but otherwise should be left disabled.</source>
-        <comment>settings_summary_pgxp_disable_on_2d_polygons</comment>
-        <translation>Usa coordenadas de resolução nativa para polígonos 2D em vez de coordenadas precisas. Pode corrigir interfaces desalinhadas em alguns jogos, mas deve permanecer desativado nos demais casos.</translation>
-    </message>
-    <message>
-        <source>Adds additional precision to PGXP data post-projection. May improve visuals in some games.</source>
-        <comment>settings_summary_pgxp_preserve_proj_fp</comment>
-        <translation>Adiciona precisão aos dados do PGXP após a projeção. Pode melhorar o visual em alguns jogos.</translation>
-    </message>
-    <message>
-        <source>Uses perspective-correct interpolation for texture coordinates, straightening out warped textures.</source>
-        <comment>settings_summary_pgxp_texture_correction</comment>
-        <translation>Usa interpolação com correção de perspectiva para coordenadas de textura, endireitando texturas distorcidas.</translation>
-    </message>
-    <message>
-        <source>Uses screen positions to resolve PGXP data. May improve visuals in some games.</source>
-        <comment>settings_summary_pgxp_vertex_cache</comment>
-        <translation>Usa as posições da tela para resolver os dados do PGXP. Pode melhorar o visual em alguns jogos.</translation>
-    </message>
-    <message>
-        <source>Rounds texture coordinates instead of flooring when upscaling. Can fix misaligned textures in some games, but break others.</source>
-        <comment>settings_summary_force_round_texture_coordinates</comment>
-        <translation>Arredonda as coordenadas de textura para o inteiro mais próximo em vez de sempre para baixo ao aumentar a escala. Pode corrigir texturas desalinhadas em alguns jogos, mas causar problemas em outros.</translation>
-    </message>
-    <message>
-        <source>Scales line skipping in interlaced rendering to the internal resolution, making it less noticeable. Usually safe to enable.</source>
-        <comment>settings_summary_scaled_interlacing</comment>
-        <translation>Dimensiona o salto na renderização entrelaçada para a resolução interna, tornando-o menos perceptível. Normalmente, é seguro ativá-lo.</translation>
-    </message>
-    <message>
-        <source>Texture Modulation Cropping (&quot;Old/v0&quot; GPU)</source>
-        <comment>settings_enable_modulation_crop</comment>
-        <translation>Recorte da modulação de textura (GPU &quot;Antiga/v0&quot;)</translation>
-    </message>
-    <message>
-        <source>Crops vertex colours to 5:5:5 before modulating with the texture colour, which typically results in more visible banding.</source>
-        <comment>settings_summary_enable_modulation_crop</comment>
-        <translation>Corta as cores dos vértices para 5:5:5 antes de modular com a cor da textura, o que normalmente resulta em faixas mais visíveis.</translation>
-    </message>
-    <message>
-        <source>Disable Upscaled Direct Textures</source>
-        <comment>settings_disable_upscaled_direct_textures</comment>
-        <translation>Desativar ampliação de texturas de cor direta</translation>
-    </message>
-    <message>
-        <source>Samples 16-bit direct-color textures at native resolution when upscaling. Can fix filtering of FMVs/backgrounds in some games.</source>
-        <comment>settings_summary_disable_upscaled_direct_textures</comment>
-        <translation>Amostra texturas de cor direta de 16 bits na resolução nativa ao aumentar a escala. Pode corrigir a filtragem de FMVs/fundos em alguns jogos.</translation>
-    </message>
-    <message>
-        <source>Filter Framebuffer Uploads</source>
-        <comment>settings_filter_framebuffer_uploads</comment>
-        <translation>Filtrar transferências do framebuffer</translation>
-    </message>
-    <message>
-        <source>Applies the selected sprite texture filter to framebuffer uploads, smoothing backgrounds in some games while preserving 24-bit video.</source>
-        <comment>settings_summary_filter_framebuffer_uploads</comment>
-        <translation>Aplica o filtro de textura de sprites selecionado às transferências do framebuffer, suavizando fundos em alguns jogos e preservando o vídeo de 24 bits.</translation>
-    </message>
-    <message>
-        <source>Minimum Framebuffer Upload Width</source>
-        <comment>settings_filter_framebuffer_uploads_minimum_width</comment>
-        <translation>Largura mínima da transferência do framebuffer</translation>
-    </message>
-    <message>
-        <source>Only filters framebuffer uploads at least this wide. Increase this value to avoid filtering texture data.</source>
-        <comment>settings_summary_filter_framebuffer_uploads_minimum_width</comment>
-        <translation>Filtra apenas transferências do framebuffer com pelo menos esta largura. Aumente este valor para evitar filtrar dados de textura.</translation>
-    </message>
-    <message>
-        <source>Minimum Framebuffer Upload Height</source>
-        <comment>settings_filter_framebuffer_uploads_minimum_height</comment>
-        <translation>Altura mínima da transferência do framebuffer</translation>
-    </message>
-    <message>
-        <source>Only filters framebuffer uploads at least this tall. Increase this value to avoid filtering texture data.</source>
-        <comment>settings_summary_filter_framebuffer_uploads_minimum_height</comment>
-        <translation>Filtra apenas transferências do framebuffer com pelo menos esta altura. Aumente este valor para evitar filtrar dados de textura.</translation>
-    </message>
-    <message>
-        <source>Shows the entirety of the console&apos;s VRAM instead of the display area (debugging feature).</source>
-        <comment>settings_summary_show_vram</comment>
-        <translation>Mostra toda a VRAM do console em vez da área de exibição (recurso de depuração).</translation>
-    </message>
-    <message>
-        <source>Global settings copied.</source>
-        <comment>game_properties_settings_copied</comment>
-        <translation>Configurações globais copiadas.</translation>
-    </message>
-    <message>
-        <source>Compatibility</source>
-        <comment>game_properties_compatibility_rating</comment>
-        <translation>Compatibilidade</translation>
-    </message>
-    <message>
-        <source>Database Title</source>
-        <comment>game_properties_database_title</comment>
-        <translation>Título na base de dados</translation>
-    </message>
-    <message>
-        <source>Disc Set</source>
-        <comment>game_properties_disc_set_title</comment>
-        <translation>Conjunto de discos</translation>
-    </message>
-    <message>
-        <source>Developer</source>
-        <comment>game_properties_developer</comment>
-        <translation>Desenvolvedor</translation>
-    </message>
-    <message>
-        <source>Publisher</source>
-        <comment>game_properties_publisher</comment>
-        <translation>Publicado por</translation>
-    </message>
-    <message>
-        <source>Genre</source>
-        <comment>game_properties_genre</comment>
-        <translation>Gênero</translation>
-    </message>
-    <message>
-        <source>Released</source>
-        <comment>game_properties_release_date</comment>
-        <translation>Lançamento</translation>
-    </message>
-    <message>
-        <source>Players</source>
-        <comment>game_properties_players</comment>
-        <translation>Jogadores</translation>
-    </message>
-    <message>
-        <source>Save Blocks</source>
-        <comment>game_properties_memory_card_blocks</comment>
-        <translation>Blocos de salvamento</translation>
-    </message>
-    <message>
-        <source>Use Separate Disc Settings</source>
-        <comment>game_settings_use_separate_disc_settings</comment>
-        <translation>Usar configurações de disco separadas</translation>
-    </message>
-    <message>
-        <source>Uses separate game settings for each disc in a set. Can only be changed on the first disc.</source>
-        <comment>game_settings_use_separate_disc_settings_summary</comment>
-        <translation>Usa configurações de jogo separadas para cada disco de um conjunto. Só pode ser alterado no primeiro disco.</translation>
-    </message>
-    <message>
-        <source>Select Disc</source>
-        <comment>game_select_disc</comment>
-        <translation>Escolher disco</translation>
-    </message>
-    <message>
-        <source>Maximum Read Speedup Cycles</source>
-        <comment>settings_max_read_speedup_cycles</comment>
-        <translation>Ciclos de velocidade máxima de leitura de CD-ROM</translation>
-    </message>
-    <message>
-        <source>Maximum Seek Speedup Cycles</source>
-        <comment>settings_max_seek_speedup_cycles</comment>
-        <translation>Ciclos de aceleração máxima de busca de CD-ROM</translation>
-    </message>
-    <message>
-        <source>Sets the minimum delay for the &apos;Maximum&apos; seek speedup level.</source>
-        <comment>settings_summary_max_seek_speedup_cycles</comment>
-        <translation>Define o atraso mínimo para o nível de aceleração de busca “Máxima”.</translation>
-    </message>
-    <message>
-        <source>Skip Duplicate Frames</source>
-        <comment>settings_skip_duplicate_frames</comment>
-        <translation>Pular quadros duplicados</translation>
-    </message>
-    <message>
-        <source>Enable Overclocking</source>
-        <comment>settings_overclock_enable</comment>
-        <translation>Ativar overclocking</translation>
-    </message>
-    <message>
-        <source>Automatic</source>
-        <comment>settings_gpu_resolution_scale_entries[0]</comment>
-        <translation>Automático</translation>
-    </message>
-    <message>
-        <source>1x</source>
-        <comment>settings_gpu_resolution_scale_entries[1]</comment>
-        <translation>1x</translation>
-    </message>
-    <message>
-        <source>2x</source>
-        <comment>settings_gpu_resolution_scale_entries[2]</comment>
-        <translation>2x</translation>
-    </message>
-    <message>
-        <source>3x (for 720p)</source>
-        <comment>settings_gpu_resolution_scale_entries[3]</comment>
-        <translation>3x (720p)</translation>
-    </message>
-    <message>
-        <source>4x</source>
-        <comment>settings_gpu_resolution_scale_entries[4]</comment>
-        <translation>4x</translation>
-    </message>
-    <message>
-        <source>5x (for 1080p)</source>
-        <comment>settings_gpu_resolution_scale_entries[5]</comment>
-        <translation>5x (1080p)</translation>
-    </message>
-    <message>
-        <source>6x (for 1440p)</source>
-        <comment>settings_gpu_resolution_scale_entries[6]</comment>
-        <translation>6x (1440p)</translation>
-    </message>
-    <message>
-        <source>7x</source>
-        <comment>settings_gpu_resolution_scale_entries[7]</comment>
-        <translation>7x</translation>
-    </message>
-    <message>
-        <source>8x</source>
-        <comment>settings_gpu_resolution_scale_entries[8]</comment>
-        <translation>8x</translation>
-    </message>
-    <message>
-        <source>9x (for 4K)</source>
-        <comment>settings_gpu_resolution_scale_entries[9]</comment>
-        <translation>9x (4K)</translation>
-    </message>
-    <message>
-        <source>10x</source>
-        <comment>settings_gpu_resolution_scale_entries[10]</comment>
-        <translation>10x</translation>
-    </message>
-    <message>
-        <source>11x</source>
-        <comment>settings_gpu_resolution_scale_entries[11]</comment>
-        <translation>11x</translation>
-    </message>
-    <message>
-        <source>12x</source>
-        <comment>settings_gpu_resolution_scale_entries[12]</comment>
-        <translation>12x</translation>
-    </message>
-    <message>
-        <source>13x</source>
-        <comment>settings_gpu_resolution_scale_entries[13]</comment>
-        <translation>13x</translation>
-    </message>
-    <message>
-        <source>14x</source>
-        <comment>settings_gpu_resolution_scale_entries[14]</comment>
-        <translation>14x</translation>
-    </message>
-    <message>
-        <source>15x</source>
-        <comment>settings_gpu_resolution_scale_entries[15]</comment>
-        <translation>15x</translation>
-    </message>
-    <message>
-        <source>16x</source>
-        <comment>settings_gpu_resolution_scale_entries[16]</comment>
-        <translation>16x</translation>
-    </message>
-    <message>
-        <source>Disabled</source>
-        <comment>settings_gpu_msaa_entries[0]</comment>
-        <translation>Desativado</translation>
-    </message>
-    <message>
-        <source>2x MSAA</source>
-        <comment>settings_gpu_msaa_entries[1]</comment>
-        <translation>2x MSAA</translation>
-    </message>
-    <message>
-        <source>4x MSAA</source>
-        <comment>settings_gpu_msaa_entries[2]</comment>
-        <translation>4x MSAA</translation>
-    </message>
-    <message>
-        <source>8x MSAA</source>
-        <comment>settings_gpu_msaa_entries[3]</comment>
-        <translation>8x MSAA</translation>
-    </message>
-    <message>
-        <source>2x SSAA</source>
-        <comment>settings_gpu_msaa_entries[4]</comment>
-        <translation>2x SSAA</translation>
-    </message>
-    <message>
-        <source>4x SSAA</source>
-        <comment>settings_gpu_msaa_entries[5]</comment>
-        <translation>4x SSAA</translation>
-    </message>
-    <message>
-        <source>8x SSAA</source>
-        <comment>settings_gpu_msaa_entries[6]</comment>
-        <translation>8x SSAA</translation>
-    </message>
-    <message>
-        <source>Verifying Content…</source>
-        <comment>game_verification_progress_title</comment>
-        <translation>Verificando conteúdo…</translation>
-    </message>
-    <message>
-        <source>Content verification could not be completed.</source>
-        <comment>game_verification_failed_to_run</comment>
-        <translation>Não foi possível concluir a verificação do conteúdo.</translation>
-    </message>
-    <message>
-        <source>Content Verification Error</source>
-        <comment>game_verification_error_title</comment>
-        <translation>Erro de verificação do conteúdo</translation>
-    </message>
-    <message>
-        <source>Valid</source>
-        <comment>game_verification_item_valid</comment>
-        <translation>Válido</translation>
-    </message>
-    <message>
-        <source>Invalid</source>
-        <comment>game_verification_item_invalid</comment>
-        <translation>Inválido</translation>
-    </message>
-    <message>
-        <source>Track %1$d (Audio)</source>
-        <comment>disc_verify_audio_track</comment>
-        <translation>Faixa %1$d (áudio)</translation>
-    </message>
-    <message>
-        <source>Track %1$d (Data)</source>
-        <comment>disc_verify_data_track</comment>
-        <translation>Faixa %1$d (dados)</translation>
-    </message>
-    <message>
-        <source>Start: %1$s | Length: %2$s</source>
-        <comment>disc_verify_track_times</comment>
-        <translation>Início: %1$s | Duração: %2$s</translation>
-    </message>
-    <message>
-        <source>Hash: %1$s</source>
-        <comment>disc_verify_track_hash</comment>
-        <translation>Hash: %1$s</translation>
-    </message>
-    <message>
-        <source>Search on redump.info</source>
-        <comment>disc_verify_search_redump</comment>
-        <translation>Pesquisar no redump.info</translation>
-    </message>
-    <message>
-        <source>Save State Compression</source>
-        <comment>settings_save_state_compression</comment>
-        <translation>Compressão de dados de estado salvo</translation>
-    </message>
-    <message>
-        <source>Create Save State Backups</source>
-        <comment>settings_create_save_state_backups</comment>
-        <translation>Criar cópias de segurança de estados salvos</translation>
-    </message>
-    <message>
-        <source>Logged in as %s</source>
-        <comment>setup_wizard_achievements_logged_in</comment>
-        <translation>Conectado como %s</translation>
-    </message>
-    <message>
-        <source>Screenshot saved.</source>
-        <comment>screenshot_saved</comment>
-        <translation>Captura de tela salva.</translation>
-    </message>
-    <message>
-        <source>Screenshot Format</source>
-        <comment>settings_screenshot_format</comment>
-        <translation>Formato de captura de tela</translation>
-    </message>
-    <message>
-        <source>Fine Crop Mode</source>
-        <comment>settings_fine_crop_mode</comment>
-        <translation>Modo de recorte fino</translation>
-    </message>
-    <message>
-        <source>Left Crop</source>
-        <comment>settings_fine_crop_left</comment>
-        <translation>Recorte esquerdo</translation>
-    </message>
-    <message>
-        <source>Adjusts the left crop edge in pixels.</source>
-        <comment>settings_summary_fine_crop_left</comment>
-        <translation>Ajusta a borda esquerda do recorte em pixels.</translation>
-    </message>
-    <message>
-        <source>Top Crop</source>
-        <comment>settings_fine_crop_top</comment>
-        <translation>Recorte superior</translation>
-    </message>
-    <message>
-        <source>Adjusts the top crop edge in pixels.</source>
-        <comment>settings_summary_fine_crop_top</comment>
-        <translation>Ajusta a borda superior do recorte em pixels.</translation>
-    </message>
-    <message>
-        <source>Right Crop</source>
-        <comment>settings_fine_crop_right</comment>
-        <translation>Recorte direito</translation>
-    </message>
-    <message>
-        <source>Adjusts the right crop edge in pixels.</source>
-        <comment>settings_summary_fine_crop_right</comment>
-        <translation>Ajusta a borda direita do recorte em pixels.</translation>
-    </message>
-    <message>
-        <source>Bottom Crop</source>
-        <comment>settings_fine_crop_bottom</comment>
-        <translation>Recorte inferior</translation>
-    </message>
-    <message>
-        <source>Adjusts the bottom crop edge in pixels.</source>
-        <comment>settings_summary_fine_crop_bottom</comment>
-        <translation>Ajusta a borda inferior do recorte em pixels.</translation>
-    </message>
-    <message>
-        <source>Pre-Frame Sleep</source>
-        <comment>settings_pre_frame_sleep</comment>
-        <translation>Espera antes do quadro</translation>
-    </message>
-    <message>
-        <source>Sleeps briefly before presenting each frame to reduce latency.</source>
-        <comment>settings_summary_pre_frame_sleep</comment>
-        <translation>Aguarda brevemente antes de apresentar cada quadro para reduzir a latência.</translation>
-    </message>
-    <message>
-        <source>Pre-Frame Sleep Buffer</source>
-        <comment>settings_pre_frame_sleep_buffer</comment>
-        <translation>Margem da espera antes do quadro</translation>
-    </message>
-    <message>
-        <source>Time to sleep before presenting each frame, in milliseconds.</source>
-        <comment>settings_summary_pre_frame_sleep_buffer</comment>
-        <translation>Tempo de espera antes de apresentar cada quadro, em milissegundos.</translation>
-    </message>
-    <message>
-        <source>Disable Mailbox Presentation</source>
-        <comment>settings_disable_mailbox_presentation</comment>
-        <translation>Desativar apresentação mailbox</translation>
-    </message>
-    <message>
-        <source>Forces the use of FIFO over mailbox presentation, which may be needed for some drivers.</source>
-        <comment>settings_summary_disable_mailbox_presentation</comment>
-        <translation>Força o uso de FIFO em vez da apresentação mailbox, o que pode ser necessário para alguns drivers.</translation>
-    </message>
-    <message>
-        <source>Time Stretching</source>
-        <comment>settings_category_time_stretching</comment>
-        <translation>Alongamento temporal</translation>
-    </message>
-    <message>
-        <source>None</source>
-        <comment>controller_type_none</comment>
-        <translation>Nenhum</translation>
-    </message>
-    <message>
-        <source>Fast Forward</source>
-        <comment>touchscreen_controller_fast_forward</comment>
-        <translation>Avanço rápido</translation>
-    </message>
-    <message>
-        <source>Switch View</source>
-        <comment>touchscreen_controller_switch_view</comment>
-        <translation>Alternar visualização</translation>
-    </message>
-    <message>
-        <source>Open Pause Menu</source>
-        <comment>touchscreen_controller_open_pause_menu</comment>
-        <translation>Abrir menu de pausa</translation>
-    </message>
-    <message>
-        <source>Quick Load</source>
-        <comment>touchscreen_controller_quick_load</comment>
-        <translation>Carregamento rápido</translation>
-    </message>
-    <message>
-        <source>Quick Save</source>
-        <comment>touchscreen_controller_quick_save</comment>
-        <translation>Salvamento rápido</translation>
-    </message>
-    <message>
-        <source>D-Pad</source>
-        <comment>touchscreen_controller_dpad</comment>
-        <translation>Direcionais</translation>
-    </message>
-    <message>
-        <source>Left Stick</source>
-        <comment>touchscreen_controller_left_stick</comment>
-        <translation>Analógico esquerdo</translation>
-    </message>
-    <message>
-        <source>Left Stick Button</source>
-        <comment>touchscreen_controller_left_stick_button</comment>
-        <translation>Botão do analógico esquerdo</translation>
-    </message>
-    <message>
-        <source>Right Stick</source>
-        <comment>touchscreen_controller_right_stick</comment>
-        <translation>Analógico direito</translation>
-    </message>
-    <message>
-        <source>Right Stick Button</source>
-        <comment>touchscreen_controller_right_stick_button</comment>
-        <translation>Botão do analógico direito</translation>
-    </message>
-    <message>
-        <source>Start</source>
-        <comment>touchscreen_controller_start</comment>
-        <translation>Start</translation>
-    </message>
-    <message>
-        <source>Macro 1</source>
-        <comment>touchscreen_controller_macro_1</comment>
-        <translation>Macro 1</translation>
-    </message>
-    <message>
-        <source>Macro 2</source>
-        <comment>touchscreen_controller_macro_2</comment>
-        <translation>Macro 2</translation>
-    </message>
-    <message>
-        <source>Macro 3</source>
-        <comment>touchscreen_controller_macro_3</comment>
-        <translation>Macro 3</translation>
-    </message>
-    <message>
-        <source>Macro 4</source>
-        <comment>touchscreen_controller_macro_4</comment>
-        <translation>Macro 4</translation>
-    </message>
-    <message>
-        <source>Type: %s</source>
-        <comment>game_list_filter_type_template</comment>
-        <translation>Tipo: %s</translation>
-    </message>
-    <message>
-        <source>Sort By: %s</source>
-        <comment>game_list_sort_template</comment>
-        <translation>Ordenar por: %s</translation>
-    </message>
-    <message>
-        <source>Search…</source>
-        <comment>game_list_search</comment>
-        <translation>Buscar…</translation>
-    </message>
-    <message>
-        <source>Start File</source>
-        <comment>game_list_start_file</comment>
-        <translation>Iniciar arquivo</translation>
-    </message>
-    <message>
-        <source>Save State Manager</source>
-        <comment>game_list_save_state_manager</comment>
-        <translation>Gerenciador de estados salvos</translation>
-    </message>
-    <message>
-        <source>Download Covers</source>
-        <comment>game_list_download_covers</comment>
-        <translation>Baixar capas</translation>
-    </message>
-    <message>
-        <source>Change Background</source>
-        <comment>game_list_change_background</comment>
-        <translation>Alterar fundo</translation>
-    </message>
-    <message>
-        <source>Show Version</source>
-        <comment>game_list_show_version</comment>
-        <translation>Mostrar versão</translation>
-    </message>
-    <message>
-        <source>App Version</source>
-        <comment>version_dialog_title</comment>
-        <translation>Versão do aplicativo</translation>
-    </message>
-    <message>
-        <source>Third-Party Notices</source>
-        <comment>game_list_third_party_notices</comment>
-        <translation>Avisos de terceiros</translation>
-    </message>
-    <message>
-        <source>Show Grid</source>
-        <comment>game_list_show_grid</comment>
-        <translation>Mostrar grade</translation>
-    </message>
-    <message>
-        <source>Show List</source>
-        <comment>game_list_show_list</comment>
-        <translation>Mostrar lista</translation>
-    </message>
-    <message>
-        <source>Load State</source>
-        <comment>game_list_bottom_sheet_load_state</comment>
-        <translation>Carregar estado</translation>
-    </message>
-    <message>
-        <source>Choose Cover Image</source>
-        <comment>game_list_bottom_sheet_choose_cover</comment>
-        <translation>Escolher imagem de capa</translation>
-    </message>
-    <message>
-        <source>Delete Cover Image</source>
-        <comment>game_list_bottom_sheet_delete_cover</comment>
-        <translation>Apagar imagem de capa</translation>
-    </message>
-    <message>
-        <source>Create Launcher Shortcut</source>
-        <comment>game_list_bottom_sheet_create_shortcut</comment>
-        <translation>Criar atalho no inicializador</translation>
-    </message>
-    <message>
-        <source>Exclude From List</source>
-        <comment>game_list_bottom_sheet_exclude_from_list</comment>
-        <translation>Excluir da lista</translation>
-    </message>
-    <message>
-        <source>Do you want to load the automatic save created %s?
-</source>
-        <comment>game_resume_summary</comment>
-        <translation>Deseja carregar o salvamento automático criado %s?
-</translation>
-    </message>
-    <message>
-        <source>Clean Boot</source>
-        <comment>game_resume_clean_boot</comment>
-        <translation>Inicialização padrão</translation>
-    </message>
-    <message>
-        <source>Delete State</source>
-        <comment>game_resume_delete_state</comment>
-        <translation>Apagar estado salvo</translation>
-    </message>
-    <message>
-        <source>Do you want to clear or set a new background image?</source>
-        <comment>game_list_background_prompt</comment>
-        <translation>Deseja remover ou definir uma nova imagem de fundo?</translation>
-    </message>
-    <message>
-        <source>Change</source>
-        <comment>game_list_background_change</comment>
-        <translation>Alterar</translation>
-    </message>
-    <message>
-        <source>Clear</source>
-        <comment>game_list_background_clear</comment>
-        <translation>Limpar</translation>
-    </message>
-    <message>
-        <source>Shortcut created for %s.</source>
-        <comment>game_shortcut_created</comment>
-        <translation>Atalho criado para %s.</translation>
-    </message>
-    <message>
-        <source>Cannot create shortcut. Make sure your launcher supports it.</source>
-        <comment>game_shortcut_failed</comment>
-        <translation>Não foi possível criar o atalho. Verifique se o seu inicializador suporta esse recurso.</translation>
-    </message>
-    <message>
-        <source>Download</source>
-        <comment>game_list_download_covers_start</comment>
-        <translation>Baixar</translation>
-    </message>
-    <message>
-        <source>Digital</source>
-        <comment>touchscreen_layout_digital</comment>
-        <translation>Controle digital</translation>
-    </message>
-    <message>
-        <source>Analog Stick</source>
-        <comment>touchscreen_layout_analog_stick</comment>
-        <translation>Analógico</translation>
-    </message>
-    <message>
-        <source>Twin Analog Sticks</source>
-        <comment>touchscreen_layout_analog_sticks</comment>
-        <translation>Dois analógicos</translation>
-    </message>
-    <message>
-        <source>Light Gun</source>
-        <comment>touchscreen_layout_lightgun</comment>
-        <translation>Pistola de luz</translation>
-    </message>
-    <message>
-        <source>Edit Layout</source>
-        <comment>settings_touchscreen_controller_edit_layout</comment>
-        <translation>Editar disposição</translation>
-    </message>
-    <message>
-        <source>Reposition, resize, and show or hide touchscreen buttons.</source>
-        <comment>settings_touchscreen_controller_edit_layout_summary</comment>
-        <translation>Reposicione, redimensione e mostre ou oculte os botões na tela.</translation>
-    </message>
-    <message>
-        <source>Folder Locations</source>
-        <comment>settings_folder_experimental_category</comment>
-        <translation>Locais das pastas</translation>
-    </message>
-    <message>
-        <source>This feature is experimental</source>
-        <comment>settings_folder_experimental_title</comment>
-        <translation>Este recurso é experimental</translation>
-    </message>
-    <message>
-        <source>Changing folders may cause data loss. Make a backup first. Copy Files is recommended over Move Files because it preserves the original data.</source>
-        <comment>settings_folder_experimental_summary</comment>
-        <translation>Alterar as pastas pode causar perda de dados. Faça uma cópia de segurança primeiro. A opção Copiar arquivos é recomendada em vez de Mover arquivos, pois preserva os dados originais.</translation>
-    </message>
-    <message>
-        <source>Folder Changes Unavailable</source>
-        <comment>settings_folder_unavailable_title</comment>
-        <translation>Alteração de pastas indisponível</translation>
-    </message>
-    <message>
-        <source>Folder locations cannot be changed while a session is active.</source>
-        <comment>settings_folder_session_active</comment>
-        <translation>Os locais das pastas não podem ser alterados enquanto uma sessão estiver ativa.</translation>
-    </message>
-    <message>
-        <source>%1$s (Modified)</source>
-        <comment>settings_folder_modified_title</comment>
-        <translation>%1$s (modificado)</translation>
-    </message>
-    <message>
-        <source>Save States</source>
-        <comment>settings_folder_save_states</comment>
-        <translation>Estados salvos</translation>
-    </message>
-    <message>
-        <source>Cheats</source>
-        <comment>settings_folder_cheats</comment>
-        <translation>Trapaças</translation>
-    </message>
-    <message>
-        <source>Covers</source>
-        <comment>settings_folder_covers</comment>
-        <translation>Capas</translation>
-    </message>
-    <message>
-        <source>Choose New Location</source>
-        <comment>settings_folder_choose_location</comment>
-        <translation>Escolher novo local</translation>
-    </message>
-    <message>
-        <source>Restore Default</source>
-        <comment>settings_folder_restore_default</comment>
-        <translation>Restaurar padrão</translation>
-    </message>
-    <message>
-        <source>Transfer Existing Files?</source>
-        <comment>settings_folder_transfer_title</comment>
-        <translation>Transferir arquivos existentes?</translation>
-    </message>
-    <message>
-        <source>Copy Files is the safer, recommended choice because it preserves the old contents. Move Files copies first and removes copied originals only after the new setting is saved.</source>
-        <comment>settings_folder_transfer_summary</comment>
-        <translation>Copiar arquivos é a opção mais segura e recomendada, pois preserva o conteúdo antigo. Mover arquivos primeiro copia os arquivos e só remove os originais copiados após salvar a nova configuração.</translation>
-    </message>
-    <message>
-        <source>Copy Files (Recommended)</source>
-        <comment>settings_folder_copy_files</comment>
-        <translation>Copiar arquivos (recomendado)</translation>
-    </message>
-    <message>
-        <source>Move Files</source>
-        <comment>settings_folder_move_files</comment>
-        <translation>Mover arquivos</translation>
-    </message>
-    <message>
-        <source>Do Nothing</source>
-        <comment>settings_folder_do_nothing</comment>
-        <translation>Não fazer nada</translation>
-    </message>
-    <message>
-        <source>A file already exists at the destination:
-%1$s</source>
-        <comment>settings_folder_file_conflict</comment>
-        <translation>Já existe um arquivo no destino:
-%1$s</translation>
-    </message>
-    <message>
-        <source>Overwrite</source>
-        <comment>settings_folder_overwrite</comment>
-        <translation>Substituir</translation>
-    </message>
-    <message>
-        <source>Keep Existing</source>
-        <comment>settings_folder_keep_existing</comment>
-        <translation>Manter existente</translation>
-    </message>
-    <message>
-        <source>That location overlaps another managed folder: %1$s</source>
-        <comment>settings_folder_overlap_error</comment>
-        <translation>Esse local se sobrepõe a outra pasta gerenciada: %1$s</translation>
-    </message>
-    <message>
-        <source>Could not retain read and write access to that folder.</source>
-        <comment>settings_folder_permission_error</comment>
-        <translation>Não foi possível manter o acesso de leitura e escrita a essa pasta.</translation>
-    </message>
-    <message>
-        <source>This document provider does not expose a path-based folder and cannot be used here.</source>
-        <comment>settings_folder_provider_unsupported</comment>
-        <translation>Este provedor de documentos não disponibiliza uma pasta acessível por caminho e não pode ser usado aqui.</translation>
-    </message>
-    <message>
-        <source>Copying files</source>
-        <comment>settings_folder_copying</comment>
-        <translation>Copiando arquivos</translation>
-    </message>
-    <message>
-        <source>Removing old files</source>
-        <comment>settings_folder_removing</comment>
-        <translation>Removendo arquivos antigos</translation>
-    </message>
-    <message>
-        <source>The files could not be transferred. The previous setting remains active.</source>
-        <comment>settings_folder_copy_error</comment>
-        <translation>Não foi possível transferir os arquivos. A configuração anterior permanece ativa.</translation>
-    </message>
-    <message>
-        <source>The new folder is active, but some old files could not be removed and remain as duplicates.</source>
-        <comment>settings_folder_cleanup_warning</comment>
-        <translation>A nova pasta está ativa, mas alguns arquivos antigos não puderam ser removidos e permanecem como duplicatas.</translation>
-    </message>
-    <message>
-        <source>Start Big Picture Mode</source>
-        <comment>game_list_start_fullscreen_ui</comment>
-        <translation>Iniciar em modo tela grande</translation>
-    </message>
-    <message>
-        <source>Start in Big Picture Mode</source>
-        <comment>settings_start_fullscreen_ui</comment>
-        <translation>Iniciar em modo tela grande</translation>
-    </message>
-    <message>
-        <source>Opens the controller-friendly fullscreen interface when the app starts.</source>
-        <comment>settings_summary_start_fullscreen_ui</comment>
-        <translation>Abre a interface de tela cheia adaptada para controles ao iniciar o aplicativo.</translation>
-    </message>
-    <message>
-        <source>Show Frame Number</source>
-        <comment>settings_show_frame_number</comment>
-        <translation>Mostrar número do quadro</translation>
-    </message>
-    <message>
-        <source>Shows the number of the current frame in the top-right corner of the display.</source>
-        <comment>settings_summary_show_frame_number</comment>
-        <translation>Mostra o número do quadro atual no canto superior direito da tela.</translation>
-    </message>
-    <message>
-        <source>Appearance</source>
-        <comment>settings_category_appearance</comment>
-        <translation>Aparência</translation>
-    </message>
-    <message>
-        <source>Game List</source>
-        <comment>settings_category_game_list</comment>
-        <translation>Lista de jogos</translation>
-    </message>
-    <message>
-        <source>Prefer Achievement Icons</source>
-        <comment>settings_prefer_achievement_icons</comment>
-        <translation>Preferir ícones de conquistas</translation>
-    </message>
-    <message>
-        <source>Prioritizes the game&apos;s badges used for RetroAchievements over memory card icons.</source>
-        <comment>settings_summary_prefer_achievement_icons</comment>
-        <translation>Prioriza os emblemas do jogo usados no RetroAchievements em vez dos ícones do cartão de memória.</translation>
-    </message>
-    <message>
-        <source>Show Grid Captions</source>
-        <comment>settings_show_grid_captions</comment>
-        <translation>Mostrar legendas na grade</translation>
-    </message>
-    <message>
-        <source>Shows the title of each game below its cover in the grid view.</source>
-        <comment>settings_summary_show_grid_captions</comment>
-        <translation>Mostra o título de cada jogo abaixo de sua capa na visualização em grade.</translation>
-    </message>
-    <message>
-        <source>Show Localized Titles</source>
-        <comment>settings_show_localized_titles</comment>
-        <translation>Mostrar títulos localizados</translation>
-    </message>
-    <message>
-        <source>Uses localized game titles from the database instead of the English titles, when available.</source>
-        <comment>settings_summary_show_localized_titles</comment>
-        <translation>Usa os títulos localizados dos jogos do banco de dados em vez dos títulos em inglês, quando disponíveis.</translation>
-    </message>
-    <message>
-        <source>Button Style</source>
-        <comment>settings_touchscreen_controller_theme</comment>
-        <translation>Estilo dos botões</translation>
-    </message>
-    <message>
-        <source>Selects whether the touchscreen controller buttons are drawn as outlines or filled.</source>
-        <comment>settings_summary_touchscreen_controller_theme</comment>
-        <translation>Seleciona se os botões do controle na tela sensível ao toque são desenhados com contornos ou preenchidos.</translation>
-    </message>
-    <message>
-        <source>Outline</source>
-        <comment>touchscreen_controller_theme_outline</comment>
-        <translation>Contorno</translation>
-    </message>
-    <message>
-        <source>Filled</source>
-        <comment>touchscreen_controller_theme_filled</comment>
-        <translation>Preenchido</translation>
-    </message>
-    <message>
-        <source>Game Folders</source>
-        <comment>setup_wizard_game_folders_title</comment>
-        <translation>Pastas de jogos</translation>
-    </message>
-    <message>
-        <source>Supported formats: %s</source>
-        <comment>setup_wizard_game_folders_supported_formats</comment>
-        <translation>Formatos compatíveis: %s</translation>
-    </message>
-    <message>
-        <source>Interface Selection</source>
-        <comment>setup_wizard_interface_title</comment>
-        <translation>Seleção da interface</translation>
-    </message>
-    <message>
-        <source>Choose the interface DuckStation should show when it starts. Standard Mode is designed for touchscreens, while Big Picture Mode is a fullscreen interface designed for navigation with a controller.
-
-You can change this later with the &quot;Start in Big Picture Mode&quot; option in Interface Settings.</source>
-        <comment>setup_wizard_interface_message</comment>
-        <translation>Escolha a interface que o DuckStation deve exibir ao iniciar. O modo padrão foi projetado para telas sensíveis ao toque, enquanto o modo tela grande é uma interface de tela cheia projetada para navegação com um controle.
-
-Você pode alterar isso depois com a opção &quot;Iniciar em modo tela grande&quot; nas configurações de interface.</translation>
-    </message>
-    <message>
-        <source>Standard Mode</source>
-        <comment>setup_wizard_standard_mode</comment>
-        <translation>Modo padrão</translation>
-    </message>
-    <message>
-        <source>Big Picture Mode</source>
-        <comment>setup_wizard_big_picture_mode</comment>
-        <translation>Modo tela grande</translation>
-    </message>
-    <message>
-        <source>Big Picture Mode is not recommended for phones</source>
-        <comment>setup_wizard_big_picture_warning_title</comment>
-        <translation>O modo tela grande não é recomendado para celulares</translation>
-    </message>
-    <message>
-        <source>It is intended for TVs and handheld gaming devices used with a controller. It currently uses more battery than Standard Mode.</source>
-        <comment>setup_wizard_big_picture_warning_message</comment>
-        <translation>Ele se destina a TVs e dispositivos portáteis de jogos usados com um controle. Atualmente, consome mais bateria que o modo padrão.</translation>
-    </message>
-    <message>
-        <source>Author: %1$s</source>
-        <comment>patch_codes_author</comment>
-        <translation>Autor: %1$s</translation>
-    </message>
-    <message>
-        <source>.cue (Cue Sheets)
-.iso (Single Track Image)
-.ecm (Error Code Modeling Image)
-.mds (Media Descriptor Sidecar)
-.ccd (CloneCD Image)
-.chd (Compressed Hunks of Data)
-.pbp (PlayStation Portable, Only Decrypted)</source>
-        <comment>game_list_supported_formats</comment>
-        <translation>.cue (Folhas de referência)
-.iso (Imagem de faixa única)
-.ecm (Imagem Error Code Modeling)
-.mds (Arquivo auxiliar de descrição de mídia)
-.ccd (Imagem CloneCD)
-.chd (Compressed Hunks of Data)
-.pbp (PlayStation Portable, somente descriptografado)</translation>
-    </message>
-    <message>
-        <source>Supported formats are:
-
-%s
-
-Multi-track games in bin format require a cuesheet (.cue) to start.</source>
-        <comment>game_list_empty_supported_formats</comment>
-        <translation>Os formatos compatíveis são:
-
-%s
-
-Jogos com várias faixas em formato bin precisam de uma folha de referência (.cue) para iniciar.</translation>
-    </message>
-    <message>
-        <source>Favorite</source>
-        <comment>game_list_favorite</comment>
-        <translation>Favorito</translation>
-    </message>
-    <message>
-        <source>Favorite</source>
-        <comment>game_list_bottom_sheet_favorite</comment>
-        <translation>Adicionar aos favoritos</translation>
-    </message>
-    <message>
-        <source>Unfavorite</source>
-        <comment>game_list_bottom_sheet_unfavorite</comment>
-        <translation>Remover dos favoritos</translation>
-    </message>
-    <message>
-        <source>Cover Already Exists</source>
-        <comment>game_replace_cover_title</comment>
-        <translation>Capa já existe</translation>
-    </message>
-    <message>
-        <source>A cover image for this game already exists, do you wish to replace it?</source>
-        <comment>game_replace_cover_message</comment>
-        <translation>Uma imagem de capa para este jogo já existe. Deseja substituí-la?</translation>
     </message>
 </context>
 </TS>
