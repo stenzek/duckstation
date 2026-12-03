@@ -173764,7 +173764,6 @@ SCUS-94640:
     - AnalogJoystick
     - DigitalController
   traits:
-    - ForcePGXPVertexCache
     - ForcePGXPCPUMode # Reduces wobble.
   metadata:
     publisher: "989 Studios"
