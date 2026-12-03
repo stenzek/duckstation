@@ -179,7 +179,7 @@ Deseja ativar o modo hardcore?</translation>
     </message>
     <message>
         <source>%</source>
-        <translation></translation>
+        <translation>%</translation>
     </message>
     <message>
         <source>Progress Indicators:</source>
@@ -199,7 +199,7 @@ Deseja ativar o modo hardcore?</translation>
     </message>
     <message>
         <source>Register</source>
-        <translation></translation>
+        <translation>Registrar</translation>
     </message>
     <message>
         <source>Progress Tracking</source>
@@ -263,7 +263,7 @@ Deseja ativar o modo hardcore?</translation>
     </message>
     <message>
         <source>N/A</source>
-        <translation></translation>
+        <translation>N/A</translation>
     </message>
     <message>
         <source>Resets the duration to the global setting.</source>
@@ -456,8 +456,8 @@ Token gerado em %2</translation>
         <source>%n points</source>
         <comment>Achievement points</comment>
         <translation>
+            <numerusform>%n ponto</numerusform>
             <numerusform>%n pontos</numerusform>
-            <numerusform></numerusform>
         </translation>
     </message>
     <message>
@@ -524,8 +524,8 @@ Erro: {}</translation>
         <source>Prefetching achievement badges (%n remaining)...</source>
         <comment>Achievement badge prefetch count</comment>
         <translation>
-            <numerusform>Carregando antecipadamente as etiquetas de conquistas (%n restantes)...</numerusform>
-            <numerusform></numerusform>
+            <numerusform>Carregando a etiqueta de conquista (%n restando)...</numerusform>
+            <numerusform>Carregando as etiquetas de conquistas (%n restantes)...</numerusform>
         </translation>
     </message>
     <message>
@@ -541,7 +541,7 @@ Erro: {}</translation>
         <comment>Point count</comment>
         <translation>
             <numerusform>Você desbloqueou todas as conquistas e ganhou %n pontos!</numerusform>
-            <numerusform></numerusform>
+            <numerusform>Você desbloqueou todas as conquistas e ganhou %n pontos!</numerusform>
         </translation>
     </message>
     <message>
@@ -644,8 +644,8 @@ Erro: {}</translation>
         <source>This game has %n leaderboards.</source>
         <comment>Leaderboard count</comment>
         <translation>
+            <numerusform>Este jogo tem %n classificação.</numerusform>
             <numerusform>Este jogo tem %n placares de líderes.</numerusform>
-            <numerusform></numerusform>
         </translation>
     </message>
     <message>
@@ -674,22 +674,22 @@ Erro: {}</translation>
     </message>
     <message>
         <source>{0}, {1}.</source>
-        <translation></translation>
+        <translation>{0}, {1}.</translation>
     </message>
     <message numerus="yes">
         <source>You have unlocked {} of %n achievements</source>
         <comment>Achievement popup</comment>
         <translation>
             <numerusform>Você desbloqueou {} de %n conquistas</numerusform>
-            <numerusform></numerusform>
+            <numerusform>Você desbloqueou {} de %n conquistas</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>and earned {} of %n points</source>
         <comment>Achievement popup</comment>
         <translation>
+            <numerusform>e ganhou {} de %n ponto</numerusform>
             <numerusform>e ganhou {} de %n pontos</numerusform>
-            <numerusform></numerusform>
         </translation>
     </message>
     <message>
@@ -708,8 +708,8 @@ Erro: {}</translation>
         <source>%n achievements are not supported by DuckStation.</source>
         <comment>Achievement popup</comment>
         <translation>
+            <numerusform>%n conquista não suportada pelo DuckStation.</numerusform>
             <numerusform>%n conquistas não suportadas pelo DuckStation.</numerusform>
-            <numerusform></numerusform>
         </translation>
     </message>
     <message>
@@ -736,8 +736,8 @@ Erro: {}</translation>
         <source>%n achievements</source>
         <comment>Mastery popup</comment>
         <translation>
+            <numerusform>%n conquista</numerusform>
             <numerusform>%n conquistas</numerusform>
-            <numerusform></numerusform>
         </translation>
     </message>
     <message>
@@ -814,8 +814,8 @@ Continuaremos tentando enviar essa solicitação.</translation>
         <source>%n unlocks have not been confirmed by the server.</source>
         <comment>Pause Menu</comment>
         <translation>
+            <numerusform>%n não foi confirmado pelo servidor.</numerusform>
             <numerusform>%n não foram confirmados pelo servidor.</numerusform>
-            <numerusform></numerusform>
         </translation>
     </message>
     <message>
@@ -863,8 +863,8 @@ Continuaremos tentando enviar essa solicitação.</translation>
         <source>You have unlocked all achievements in this subset and earned %n points!</source>
         <comment>Point count</comment>
         <translation>
+            <numerusform>Você desbloqueou a conquista neste subconjunto e ganhou %n ponto!</numerusform>
             <numerusform>Você desbloqueou todas as conquistas neste subconjunto e ganhou %n pontos!</numerusform>
-            <numerusform></numerusform>
         </translation>
     </message>
     <message>
@@ -879,8 +879,8 @@ Continuaremos tentando enviar essa solicitação.</translation>
         <source>%n achievements are not supported by DuckStation and cannot be unlocked.</source>
         <comment>Unsupported achievement count</comment>
         <translation>
+            <numerusform>%n conquista não compatível com o DuckStation e não pode ser desbloqueada.</numerusform>
             <numerusform>%n conquistas não são compatíveis com o DuckStation e não podem ser desbloqueadas.</numerusform>
-            <numerusform></numerusform>
         </translation>
     </message>
     <message>
@@ -927,8 +927,8 @@ Continuaremos tentando enviar essa solicitação.</translation>
         <source>This subset has %n leaderboards.</source>
         <comment>Leaderboard count</comment>
         <translation>
+            <numerusform>Este subgrupo tem %n placar.</numerusform>
             <numerusform>Este subgrupo tem %n placares.</numerusform>
-            <numerusform></numerusform>
         </translation>
     </message>
     <message>
@@ -997,8 +997,8 @@ Esta seção será iniciada localmente.</translation>
         <source>Synchronizing %n offline unlocks with the server.</source>
         <comment>Synchronizing Unlocks</comment>
         <translation>
-            <numerusform>Sincronizando %n conquista local com o servidor.</numerusform>
             <numerusform>Sincronizando %n conquistas locais com o servidor.</numerusform>
+            <numerusform></numerusform>
         </translation>
     </message>
     <message>
@@ -1086,7 +1086,7 @@ Esta seção será iniciada localmente.</translation>
     </message>
     <message>
         <source>x</source>
-        <translation>X</translation>
+        <translation></translation>
     </message>
     <message>
         <source>Ignore Physical Disc Drive Subcode</source>
@@ -1171,8 +1171,8 @@ Esta seção será iniciada localmente.</translation>
     <message numerus="yes">
         <source>%n sectors</source>
         <translation>
-            <numerusform>%n setor</numerusform>
             <numerusform>%n setores</numerusform>
+            <numerusform></numerusform>
         </translation>
     </message>
     <message>
@@ -3006,8 +3006,8 @@ Configuração atual: %s</translation>
         <comment>achievement_points_format_string</comment>
         <extracomment>Android plural quantities: one=&quot;%1$d point&quot;; other=&quot;%1$d points&quot;</extracomment>
         <translation>
-            <numerusform>%1$d ponto</numerusform>
             <numerusform>%1$d pontos</numerusform>
+            <numerusform></numerusform>
         </translation>
     </message>
     <message numerus="yes">
@@ -3024,8 +3024,8 @@ Configuração atual: %s</translation>
         <comment>achievement_summary_all_unlocked_format_string</comment>
         <extracomment>Android plural quantities: one=&quot;You have unlocked all achievements and earned %1$d point!&quot;; other=&quot;You have unlocked all achievements and earned %1$d points!&quot;</extracomment>
         <translation>
-            <numerusform>Você desbloqueou uma conquista e ganhou %1$d ponto!</numerusform>
             <numerusform>Você desbloqueou todas as conquistas e ganhou %1$d pontos!</numerusform>
+            <numerusform></numerusform>
         </translation>
     </message>
     <message numerus="yes">
@@ -3033,8 +3033,8 @@ Configuração atual: %s</translation>
         <comment>achievement_subset_summary_format_string</comment>
         <extracomment>Android plural quantities: one=&quot;You have unlocked %1$d of %2$d achievement in this subset, earning %3$d of %4$d possible points.&quot;; other=&quot;You have unlocked %1$d of %2$d achievements in this subset, earning %3$d of %4$d possible points.&quot;</extracomment>
         <translation>
-            <numerusform>Você desbloqueou %1$d de %2$d conquista neste subgrupo, ganhando %3$d de %4$d ponto.</numerusform>
-            <numerusform>Você desbloqueou %1$d de %2$d conquistas nestes subgrupos, ganhando %3$d de %4$d pontos.</numerusform>
+            <numerusform></numerusform>
+            <numerusform></numerusform>
         </translation>
     </message>
     <message numerus="yes">
@@ -3042,8 +3042,8 @@ Configuração atual: %s</translation>
         <comment>achievement_subset_all_unlocked_format_string</comment>
         <extracomment>Android plural quantities: one=&quot;You have unlocked all achievements in this subset and earned %1$d point!&quot;; other=&quot;You have unlocked all achievements in this subset and earned %1$d points!&quot;</extracomment>
         <translation>
-            <numerusform>Você desbloqueou uma das conquistas deste subconjunto e ganhou %1$d ponto!</numerusform>
             <numerusform>Você desbloqueou todas as conquistas deste subconjunto e ganhou %1$d pontos!</numerusform>
+            <numerusform></numerusform>
         </translation>
     </message>
     <message numerus="yes">
@@ -3052,7 +3052,7 @@ Configuração atual: %s</translation>
         <extracomment>Android plural quantities: one=&quot;%1$d achievement is not supported by DuckStation and cannot be unlocked.&quot;; other=&quot;%1$d achievements are not supported by DuckStation and cannot be unlocked.&quot;</extracomment>
         <translation>
             <numerusform>%1$d conquistas não são compatíveis com o DuckStation e não podem ser desbloqueadas.</numerusform>
-            <numerusform>Conquistas %1$d não são suportadas pelo DuckStation e não podem ser desbloqueadas.</numerusform>
+            <numerusform></numerusform>
         </translation>
     </message>
     <message>
@@ -3155,8 +3155,8 @@ Configuração atual: %s</translation>
         <comment>leaderboard_summary_format_string</comment>
         <extracomment>Android plural quantities: one=&quot;This game has %d leaderboard.&quot;; other=&quot;This game has %d leaderboards.&quot;</extracomment>
         <translation>
-            <numerusform>Este jogo tem %d classificação.</numerusform>
-            <numerusform>Este jogo tem %d classificações.</numerusform>
+            <numerusform>Este jogo tem %d tabelas de classificação.</numerusform>
+            <numerusform></numerusform>
         </translation>
     </message>
     <message numerus="yes">
@@ -3165,7 +3165,7 @@ Configuração atual: %s</translation>
         <extracomment>Android plural quantities: one=&quot;This game has %d leaderboard. Submission requires hardcore mode.&quot;; other=&quot;This game has %d leaderboards. Submission requires hardcore mode.&quot;</extracomment>
         <translation>
             <numerusform>Este jogo tem %d tabelas de classificação. Para enviar sua pontuação, é necessário jogar no modo hardcore.</numerusform>
-            <numerusform>Este jogo possui %d placares de líderes. Requer o modo hardcore.</numerusform>
+            <numerusform></numerusform>
         </translation>
     </message>
     <message>
@@ -3446,7 +3446,7 @@ Configuração atual: %s</translation>
     <message>
         <source>Touchscreen Player</source>
         <comment>settings_touchscreen_controller_port</comment>
-        <translation>Reprodutor com tela sensível ao toque</translation>
+        <translation></translation>
     </message>
     <message>
         <source>Selects the player which touchscreen input will simulate.</source>
@@ -3656,12 +3656,12 @@ Configuração atual: %s</translation>
     <message>
         <source>%1$s px</source>
         <comment>settings_value_pixels</comment>
-        <translation>%1$s px</translation>
+        <translation></translation>
     </message>
     <message>
         <source>%1$s×</source>
         <comment>settings_value_scale</comment>
-        <translation>%1$s×</translation>
+        <translation></translation>
     </message>
     <message>
         <source>%s copied to clipboard.</source>
@@ -3693,8 +3693,8 @@ Configuração atual: %s</translation>
         <comment>edit_macro_button_repeat</comment>
         <extracomment>Android plural quantities: one=&quot;Macro will toggle every %d frame.&quot;; other=&quot;Macro will toggle every %d frames.&quot;</extracomment>
         <translation>
-            <numerusform>A macro será ativada a cada %d quadro.</numerusform>
-            <numerusform>As macro serão ativadas a cada %d quadros.</numerusform>
+            <numerusform>A macro será ativada a cada %d quadros.</numerusform>
+            <numerusform></numerusform>
         </translation>
     </message>
     <message>
@@ -3712,8 +3712,8 @@ Configuração atual: %s</translation>
         <comment>edit_macro_button_summary_repeat</comment>
         <extracomment>Android plural quantities: one=&quot;%1$s triggers %2$s every %3$d frame.&quot;; other=&quot;%1$s triggers %2$s every %3$d frames.&quot;</extracomment>
         <translation>
-            <numerusform>%1$s aciona %2$s a cada %3$d quadro.</numerusform>
             <numerusform>%1$s aciona %2$s a cada %3$d quadros.</numerusform>
+            <numerusform></numerusform>
         </translation>
     </message>
     <message>
@@ -3734,7 +3734,7 @@ Configuração atual: %s</translation>
     <message>
         <source>Macro %d</source>
         <comment>macro_binding_template</comment>
-        <translation>Macro %d</translation>
+        <translation></translation>
     </message>
     <message>
         <source>No vibrators found. Your controller or driver may not support vibration.</source>
@@ -3949,7 +3949,7 @@ Configuração atual: %s</translation>
     <message>
         <source>%.1f KB</source>
         <comment>memory_card_editor_file_size</comment>
-        <translation>%.1f KB</translation>
+        <translation></translation>
     </message>
     <message>
         <source>%s (Deleted)</source>
@@ -4201,8 +4201,8 @@ Configuração atual: %s</translation>
         <comment>settings_memory_card_multitap_mode</comment>
         <extracomment>Android plural quantities: one=&quot;Current Multitap Mode: %1$s (%2$d Card)&quot;; other=&quot;Current Multitap Mode: %1$s (%2$d Cards)&quot;</extracomment>
         <translation>
-            <numerusform>Modo Multitap atual: %1$s (%2$d cartão)</numerusform>
             <numerusform>Modo Multitap atual: %1$s (%2$d cartões)</numerusform>
+            <numerusform></numerusform>
         </translation>
     </message>
     <message>
@@ -4288,7 +4288,7 @@ Configuração atual: %s</translation>
     <message>
         <source>RA Hash</source>
         <comment>game_properties_achievements_hash</comment>
-        <translation>RA Hash</translation>
+        <translation></translation>
     </message>
     <message>
         <source>More Details</source>
@@ -4583,8 +4583,8 @@ Você pode alterar essa configuração posteriormente usando a opção “Inicia
         <comment>controller_binding_multiple_bindings</comment>
         <extracomment>Android plural quantities: one=&quot;&lt;%d Binding&gt;&quot;; other=&quot;&lt;%d Bindings&gt;&quot;</extracomment>
         <translation>
-            <numerusform>&lt;%d vínculo&gt;</numerusform>
-            <numerusform>&lt;%d vínculos&gt;</numerusform>
+            <numerusform>&lt;%d atribuições&gt;</numerusform>
+            <numerusform></numerusform>
         </translation>
     </message>
     <message>
@@ -4865,8 +4865,8 @@ Additional border overlays can be added in
         <comment>game_properties_import_count</comment>
         <extracomment>Android plural quantities: one=&quot;%d patch code was added.&quot;; other=&quot;%d patch codes were added.&quot;</extracomment>
         <translation>
-            <numerusform>%d código foi adicionado.</numerusform>
             <numerusform>%d códigos foram adicionados.</numerusform>
+            <numerusform></numerusform>
         </translation>
     </message>
     <message>
@@ -5170,7 +5170,7 @@ Tem certeza de que deseja continuar?</translation>
     <message>
         <source>Hash: %1$s</source>
         <comment>disc_verify_track_hash</comment>
-        <translation>Hash: %1$s</translation>
+        <translation></translation>
     </message>
     <message>
         <source>Search on redump.info</source>
@@ -5300,7 +5300,7 @@ Tem certeza de que deseja continuar?</translation>
     <message>
         <source>Pre-Frame Sleep</source>
         <comment>settings_pre_frame_sleep</comment>
-        <translation>Preparação para hibernação</translation>
+        <translation></translation>
     </message>
     <message>
         <source>Sleeps briefly before presenting each frame to reduce latency.</source>
@@ -5310,7 +5310,7 @@ Tem certeza de que deseja continuar?</translation>
     <message>
         <source>Pre-Frame Sleep Buffer</source>
         <comment>settings_pre_frame_sleep_buffer</comment>
-        <translation>Intervalo para hibernação</translation>
+        <translation></translation>
     </message>
     <message>
         <source>Time to sleep before presenting each frame, in milliseconds.</source>
@@ -5500,12 +5500,12 @@ Tem certeza de que deseja continuar?</translation>
     <message>
         <source>Select</source>
         <comment>touchscreen_controller_select</comment>
-        <translation>Select</translation>
+        <translation></translation>
     </message>
     <message>
         <source>Start</source>
         <comment>touchscreen_controller_start</comment>
-        <translation>Start</translation>
+        <translation></translation>
     </message>
     <message>
         <source>Back</source>
@@ -5535,27 +5535,27 @@ Tem certeza de que deseja continuar?</translation>
     <message>
         <source>Macro 1</source>
         <comment>touchscreen_controller_macro_1</comment>
-        <translation>Macro 1</translation>
+        <translation></translation>
     </message>
     <message>
         <source>Macro 2</source>
         <comment>touchscreen_controller_macro_2</comment>
-        <translation>Macro 2</translation>
+        <translation></translation>
     </message>
     <message>
         <source>Macro 3</source>
         <comment>touchscreen_controller_macro_3</comment>
-        <translation>Macro 3</translation>
+        <translation></translation>
     </message>
     <message>
         <source>Macro 4</source>
         <comment>touchscreen_controller_macro_4</comment>
-        <translation>Macro 4</translation>
+        <translation></translation>
     </message>
     <message>
         <source>N/A</source>
         <comment>game_list_no_achievements</comment>
-        <translation>N/A</translation>
+        <translation></translation>
     </message>
     <message>
         <source>All Files</source>
@@ -5847,7 +5847,7 @@ Jogos com múltiplas faixas no formato bin exigem um arquivo de descrição (.cu
     <message>
         <source>Digital</source>
         <comment>touchscreen_layout_digital</comment>
-        <translation>Digital</translation>
+        <translation></translation>
     </message>
     <message>
         <source>Analog Stick</source>
@@ -5862,12 +5862,12 @@ Jogos com múltiplas faixas no formato bin exigem um arquivo de descrição (.cu
     <message>
         <source>Light Gun</source>
         <comment>touchscreen_layout_lightgun</comment>
-        <translation>Light gun</translation>
+        <translation></translation>
     </message>
     <message>
         <source>Mouse</source>
         <comment>touchscreen_layout_mouse</comment>
-        <translation>Mouse</translation>
+        <translation></translation>
     </message>
     <message>
         <source>Edit Layout</source>
@@ -6239,7 +6239,7 @@ Jogos com múltiplas faixas no formato bin exigem um arquivo de descrição (.cu
     <message>
         <source>%1$s [%2$s]</source>
         <comment>postfx_option_component</comment>
-        <translation>%1$s [%2$s]</translation>
+        <translation></translation>
     </message>
     <message>
         <source>Unknown (%1$d)</source>
@@ -6261,8 +6261,8 @@ Jogos com múltiplas faixas no formato bin exigem um arquivo de descrição (.cu
         <comment>settings_duration_seconds</comment>
         <extracomment>Android plural quantities: one=&quot;%d second&quot;; other=&quot;%d seconds&quot;</extracomment>
         <translation>
-            <numerusform>%d segundo</numerusform>
             <numerusform>%d segundos</numerusform>
+            <numerusform></numerusform>
         </translation>
     </message>
     <message numerus="yes">
@@ -6270,8 +6270,8 @@ Jogos com múltiplas faixas no formato bin exigem um arquivo de descrição (.cu
         <comment>settings_runahead_frames</comment>
         <extracomment>Android plural quantities: one=&quot;%d Frame&quot;; other=&quot;%d Frames&quot;</extracomment>
         <translation>
-            <numerusform>%d Quadro</numerusform>
             <numerusform>%d Quadros</numerusform>
+            <numerusform></numerusform>
         </translation>
     </message>
     <message>
@@ -6419,8 +6419,8 @@ Jogos com múltiplas faixas no formato bin exigem um arquivo de descrição (.cu
         <comment>achievement_unpromoted_summary_format_string</comment>
         <extracomment>Android plural quantities: one=&quot;You have unlocked %1$d of %2$d unpromoted achievement, earning %3$d of %4$d possible points.&quot;; other=&quot;You have unlocked %1$d of %2$d unpromoted achievements, earning %3$d of %4$d possible points.&quot;</extracomment>
         <translation>
-            <numerusform>Você desbloqueou %1$d de %2$d conquista ainda não conhecida, obtendo %3$d de %4$d ponto possíveis.</numerusform>
             <numerusform>Você desbloqueou %1$d de %2$d conquistas ainda não conhecidas, obtendo %3$d de %4$d pontos possíveis.</numerusform>
+            <numerusform></numerusform>
         </translation>
     </message>
     <message>
@@ -6461,7 +6461,7 @@ Jogos com múltiplas faixas no formato bin exigem um arquivo de descrição (.cu
     <message>
         <source>%1$s (%2$d of %3$d)</source>
         <comment>controller_bind_all_title</comment>
-        <translation>%1$s (%2$d of %3$d)</translation>
+        <translation></translation>
     </message>
     <message>
         <source>Enable Sensor Mapping</source>
@@ -6496,7 +6496,7 @@ Jogos com múltiplas faixas no formato bin exigem um arquivo de descrição (.cu
     <message>
         <source>Multitap: %1$s</source>
         <comment>settings_multitap_mode_format</comment>
-        <translation>Multitap: %1$s</translation>
+        <translation></translation>
     </message>
     <message>
         <source>Show Touchscreen Controller</source>
@@ -6541,7 +6541,7 @@ Jogos com múltiplas faixas no formato bin exigem um arquivo de descrição (.cu
     <message>
         <source>-%1$s</source>
         <comment>emulation_menu_rewind_seconds_behind</comment>
-        <translation>-%1$s</translation>
+        <translation></translation>
     </message>
     <message>
         <source>Latest</source>
@@ -6576,7 +6576,7 @@ Jogos com múltiplas faixas no formato bin exigem um arquivo de descrição (.cu
     <message>
         <source>Enable GPU-based validation when supported by the host&apos;s renderer API. Only for developer use.</source>
         <comment>settings_summary_use_gpu_based_validation</comment>
-        <translation>Habilite a validação baseada em GPU quando suportada pela API de renderização da máquina. Apenas para uso por desenvolvedores.</translation>
+        <translation>Habilita a validação baseada em GPU quando suportada pela API. &lt;strong&gt;do renderizador. Somente para uso do desenvolvedor.</translation>
     </message>
     <message>
         <source>Display Shaders</source>
@@ -6628,14 +6628,14 @@ Jogos com múltiplas faixas no formato bin exigem um arquivo de descrição (.cu
         <comment>postfx_subframes_frames</comment>
         <extracomment>Android plural quantities: one=&quot;%d Frame&quot;; other=&quot;%d Frames&quot;</extracomment>
         <translation>
-            <numerusform>%d Quadro</numerusform>
             <numerusform>%d Quadros</numerusform>
+            <numerusform></numerusform>
         </translation>
     </message>
     <message>
         <source>Stage actions</source>
         <comment>postfx_stage_actions</comment>
-        <translation>Ações</translation>
+        <translation></translation>
     </message>
     <message>
         <source>Tap to change shader options.</source>
@@ -6798,7 +6798,7 @@ ${serial}: Número de série do jogo.</translation>
     <message>
         <source>JogCon</source>
         <comment>touchscreen_layout_jogcon</comment>
-        <translation>JogCon</translation>
+        <translation></translation>
     </message>
     <message>
         <source>Installed RAM</source>
@@ -6927,7 +6927,7 @@ ${serial}: Número de série do jogo.</translation>
     <message>
         <source>%1$d%% (%2$d MHz)</source>
         <comment>settings_cpu_overclock_value_format</comment>
-        <translation>%1$d%% (%2$d MHz)</translation>
+        <translation></translation>
     </message>
     <message>
         <source>BIOS</source>
@@ -7185,7 +7185,7 @@ Você gostaria de importar uma agora?</translation>
     <message>
         <source>Dithering</source>
         <comment>settings_dithering_mode</comment>
-        <translation>Dithering</translation>
+        <translation></translation>
     </message>
     <message>
         <source>Controls how dithering is applied in the emulated GPU. True Color disables dithering and produces the nicest looking gradients.</source>
@@ -7387,8 +7387,8 @@ Você gostaria de importar uma agora?</translation>
         <comment>settings_readahead_sectors_value</comment>
         <extracomment>Android plural quantities: one=&quot;%d Sector&quot;; other=&quot;%d Sectors&quot;</extracomment>
         <translation>
-            <numerusform>%d Setor</numerusform>
             <numerusform>%d Setores</numerusform>
+            <numerusform></numerusform>
         </translation>
     </message>
     <message>
@@ -7829,32 +7829,32 @@ Você gostaria de importar uma agora?</translation>
     <message>
         <source>4:3</source>
         <comment>settings_video_aspect_ratio_entries[2]</comment>
-        <translation>4:3</translation>
+        <translation></translation>
     </message>
     <message>
         <source>16:9</source>
         <comment>settings_video_aspect_ratio_entries[3]</comment>
-        <translation>16:9</translation>
+        <translation></translation>
     </message>
     <message>
         <source>19:9</source>
         <comment>settings_video_aspect_ratio_entries[4]</comment>
-        <translation>19:9</translation>
+        <translation></translation>
     </message>
     <message>
         <source>20:9</source>
         <comment>settings_video_aspect_ratio_entries[5]</comment>
-        <translation>20:9</translation>
+        <translation></translation>
     </message>
     <message>
         <source>21:9</source>
         <comment>settings_video_aspect_ratio_entries[6]</comment>
-        <translation>21:9</translation>
+        <translation></translation>
     </message>
     <message>
         <source>16:10</source>
         <comment>settings_video_aspect_ratio_entries[7]</comment>
-        <translation>16:10</translation>
+        <translation></translation>
     </message>
     <message>
         <source>PAR 1:1</source>
@@ -7919,8 +7919,7 @@ Você gostaria de importar uma agora?</translation>
     <message>
         <source>Dark Ocean</source>
         <comment>settings_theme_entries[3]</comment>
-        <translatorcomment>Again, names never be translated</translatorcomment>
-        <translation>Dark Ocean</translation>
+        <translation></translation>
     </message>
     <message>
         <source>AMOLED</source>
@@ -7955,13 +7954,12 @@ Você gostaria de importar uma agora?</translation>
     <message>
         <source>Pinky Pals</source>
         <comment>settings_theme_entries[10]</comment>
-        <translatorcomment>Esse que não vou traduzir mesmo hue hue</translatorcomment>
-        <translation>Pinky pals</translation>
+        <translation></translation>
     </message>
     <message>
         <source>Midnight Amber</source>
         <comment>settings_theme_entries[11]</comment>
-        <translation>Midnight amber</translation>
+        <translation></translation>
     </message>
     <message>
         <source>Touchscreen Press</source>
@@ -8061,27 +8059,27 @@ Você gostaria de importar uma agora?</translation>
     <message>
         <source>2x</source>
         <comment>settings_cdrom_seek_speedup_entries[1]</comment>
-        <translation>2x</translation>
+        <translation></translation>
     </message>
     <message>
         <source>3x</source>
         <comment>settings_cdrom_seek_speedup_entries[2]</comment>
-        <translation>3x</translation>
+        <translation></translation>
     </message>
     <message>
         <source>4x</source>
         <comment>settings_cdrom_seek_speedup_entries[3]</comment>
-        <translation>4x</translation>
+        <translation></translation>
     </message>
     <message>
         <source>5x</source>
         <comment>settings_cdrom_seek_speedup_entries[4]</comment>
-        <translation>5x</translation>
+        <translation></translation>
     </message>
     <message>
         <source>6x</source>
         <comment>settings_cdrom_seek_speedup_entries[5]</comment>
-        <translation>6x</translation>
+        <translation></translation>
     </message>
     <message>
         <source>Maximum (Safer)</source>
@@ -8101,7 +8099,7 @@ Você gostaria de importar uma agora?</translation>
     <message>
         <source>2x</source>
         <comment>settings_gpu_resolution_scale_entries[2]</comment>
-        <translation>2x</translation>
+        <translation></translation>
     </message>
     <message>
         <source>3x (for 720p)</source>
@@ -8111,7 +8109,7 @@ Você gostaria de importar uma agora?</translation>
     <message>
         <source>4x</source>
         <comment>settings_gpu_resolution_scale_entries[4]</comment>
-        <translation>4x</translation>
+        <translation></translation>
     </message>
     <message>
         <source>5x (for 1080p)</source>
@@ -8181,32 +8179,32 @@ Você gostaria de importar uma agora?</translation>
     <message>
         <source>2x MSAA</source>
         <comment>settings_gpu_msaa_entries[1]</comment>
-        <translation>2x MSAA</translation>
+        <translation></translation>
     </message>
     <message>
         <source>4x MSAA</source>
         <comment>settings_gpu_msaa_entries[2]</comment>
-        <translation>4x MSAA</translation>
+        <translation></translation>
     </message>
     <message>
         <source>8x MSAA</source>
         <comment>settings_gpu_msaa_entries[3]</comment>
-        <translation>8x MSAA</translation>
+        <translation></translation>
     </message>
     <message>
         <source>2x SSAA</source>
         <comment>settings_gpu_msaa_entries[4]</comment>
-        <translation>2x SSAA</translation>
+        <translation></translation>
     </message>
     <message>
         <source>4x SSAA</source>
         <comment>settings_gpu_msaa_entries[5]</comment>
-        <translation>4x SSAA</translation>
+        <translation></translation>
     </message>
     <message>
         <source>8x SSAA</source>
         <comment>settings_gpu_msaa_entries[6]</comment>
-        <translation>8x SSAA</translation>
+        <translation></translation>
     </message>
 </context>
 <context>
@@ -8253,7 +8251,7 @@ Você gostaria de importar uma agora?</translation>
     </message>
     <message>
         <source>0 ms</source>
-        <translation></translation>
+        <translation>0 ms</translation>
     </message>
     <message>
         <source>Controls</source>
@@ -8365,7 +8363,7 @@ Você gostaria de importar uma agora?</translation>
     </message>
     <message>
         <source>N/A</source>
-        <translation></translation>
+        <translation>N/A</translation>
     </message>
     <message>
         <source>Stretch Mode</source>
@@ -8409,15 +8407,15 @@ Você gostaria de importar uma agora?</translation>
     </message>
     <message>
         <source>%</source>
-        <translation></translation>
+        <translation>%</translation>
     </message>
     <message>
         <source> ms</source>
-        <translation></translation>
+        <translation> ms</translation>
     </message>
     <message>
         <source>%1 ms</source>
-        <translation></translation>
+        <translation>%1 ms</translation>
     </message>
     <message>
         <source>Buffer Size</source>
@@ -8854,8 +8852,8 @@ Você pode atualizar manualmente o DuckStation baixando novamente a versão mais
         <source>%n tracks covering {0} MB ({1} MB on disk)</source>
         <comment>Number of tracks</comment>
         <translation>
+            <numerusform>%n trilha {0} MB ({1} MB em disco)</numerusform>
             <numerusform>%n trilhas totalizando {0} MB ({1} MB em disco)</numerusform>
-            <numerusform></numerusform>
         </translation>
     </message>
     <message>
@@ -8932,7 +8930,7 @@ Seu despejo pode estar corrompido ou o disco físico pode estar riscado.</transl
     </message>
     <message>
         <source>%</source>
-        <translation></translation>
+        <translation>%</translation>
     </message>
     <message>
         <source>File Name Format:</source>
@@ -8965,7 +8963,7 @@ Seu despejo pode estar corrompido ou o disco físico pode estar riscado.</transl
     <message>
         <source> kbps</source>
         <extracomment>Unit that will appear next to a number. Alter the space or whatever is needed before the text depending on your language.</extracomment>
-        <translation></translation>
+        <translation> kbps</translation>
     </message>
     <message>
         <source>Extra Arguments</source>
@@ -8973,7 +8971,7 @@ Seu despejo pode estar corrompido ou o disco físico pode estar riscado.</transl
     </message>
     <message>
         <source>Codec:</source>
-        <translation></translation>
+        <translation>Codec:</translation>
     </message>
     <message>
         <source>More Options</source>
@@ -8985,7 +8983,7 @@ Seu despejo pode estar corrompido ou o disco físico pode estar riscado.</transl
     </message>
     <message>
         <source>x</source>
-        <translation></translation>
+        <translation>x</translation>
     </message>
     <message>
         <source>Auto</source>
@@ -9021,7 +9019,7 @@ Seu despejo pode estar corrompido ou o disco físico pode estar riscado.</transl
     </message>
     <message>
         <source>Backend</source>
-        <translation></translation>
+        <translation>Backend</translation>
     </message>
     <message>
         <source>Selects the framework that is used to encode video/audio.</source>
@@ -9073,7 +9071,7 @@ Seu despejo pode estar corrompido ou o disco físico pode estar riscado.</transl
     </message>
     <message>
         <source>Selects which Video Codec to be used for media capture. &lt;b&gt;If unsure, leave it on default.&lt;/b&gt;</source>
-        <translation>Seleciona o codec de vídeo usado na captura de vídeo. &lt;b&gt; Se não tiver certeza, deixe no padrão.&lt;b&gt;</translation>
+        <translation>Escolhe o codec de vídeo usado na captura de vídeo. &lt;b&gt; Se não tiver certeza, deixe no padrão.&lt;/b&gt;</translation>
     </message>
     <message>
         <source>Video Bitrate</source>
@@ -9081,7 +9079,7 @@ Seu despejo pode estar corrompido ou o disco físico pode estar riscado.</transl
     </message>
     <message>
         <source>%1 kbps</source>
-        <translation></translation>
+        <translation>%1 kbps</translation>
     </message>
     <message>
         <source>Sets the video bitrate to be used. Larger bitrate generally yields better video quality at the cost of larger resulting file size.</source>
@@ -9097,7 +9095,7 @@ Seu despejo pode estar corrompido ou o disco físico pode estar riscado.</transl
     </message>
     <message>
         <source>When checked, the video capture resolution will follows the internal resolution of the running game. &lt;b&gt;Be careful when using this setting especially when you are upscaling, as higher internal resolutions (above 4x) can cause system slowdown.&lt;/b&gt;</source>
-        <translation>Quando marcada, a resolução da captura de vídeo seguirá a resolução interna do jogo em execução. &lt;b&gt;Tenha cuidado ao usar essa configuração, especialmente quando estiver usando aumento de resolução, pois resoluções internas mais altas (acima de 4x) podem causar lentidão no sistema.&lt;b&gt;</translation>
+        <translation>Ao marcar esta opção, a resolução de captura de vídeo seguirá a resolução interna do jogo em execução. &lt;b&gt;Tenha cuidado ao usar essa configuração, especialmente ao realizar aumento de resolução, já que resoluções internas mais altas (acima de 4x) podem causar lentidão no sistema.&lt;/b&gt;</translation>
     </message>
     <message>
         <source>Enable Extra Video Arguments</source>
@@ -9117,7 +9115,7 @@ Seu despejo pode estar corrompido ou o disco físico pode estar riscado.</transl
     </message>
     <message>
         <source>Parameters passed to the selected video codec.&lt;br&gt;&lt;b&gt;You must use &apos;=&apos; to separate key from value and &apos;:&apos; to separate two pairs from each other.&lt;/b&gt;&lt;br&gt;For example: &quot;crf = 21 : preset = veryfast&quot;</source>
-        <translation>Parâmetros passados para o codec de vídeo escolhido.&lt;br&gt;&lt;br&gt;Você deve usar &apos;=&apos; para separar os valores e &apos;:&apos; para separar dois pares de valores um do outro. Por exemplo: &quot;compression_level = 4 : joint_stereo = 1&quot;</translation>
+        <translation>Parâmetros passados ​​para o codec de vídeo selecionado.&lt;br&gt;&lt;b&gt;Você deve usar &apos;=&apos; para separar a chave do valor e &apos;:&apos; para separar pares entre si.&lt;/b&gt;&lt;br&gt;Por exemplo: &quot;crf = 21 : preset = veryfast&quot;</translation>
     </message>
     <message>
         <source>Determines the file format used to contain the captured audio.</source>
@@ -9125,7 +9123,7 @@ Seu despejo pode estar corrompido ou o disco físico pode estar riscado.</transl
     </message>
     <message>
         <source>Selects which Audio Codec to be used for media capture. &lt;b&gt;If unsure, leave it on default.&lt;/b&gt;</source>
-        <translation>Seleciona o codec de áudio a ser usado na captura de mídia. &lt;b&gt;Se não tiver certeza, deixe-o no padrão.&lt;b&gt;</translation>
+        <translation>Seleciona o codec de áudio a ser usado na captura de mídia. &lt;b&gt;Se não tiver certeza, deixe-o no padrão.&lt;/b&gt;</translation>
     </message>
     <message>
         <source>%1 (Unknown)</source>
@@ -9157,7 +9155,7 @@ Seu despejo pode estar corrompido ou o disco físico pode estar riscado.</transl
     </message>
     <message>
         <source>Parameters passed to the selected audio codec.&lt;br&gt;&lt;b&gt;You must use &apos;=&apos; to separate key from value and &apos;:&apos; to separate two pairs from each other.&lt;/b&gt;&lt;br&gt;For example: &quot;compression_level = 4 : joint_stereo = 1&quot;</source>
-        <translation>Parâmetros passados para o codec de áudio escolhido.&lt;br&gt;&lt;br&gt;Você deve usar &apos;=&apos; para separar os valores e &apos;:&apos; para separar dois pares de valor um do outro. Por exemplo: &quot;compression_level = 4 : joint_stereo = 1&quot;</translation>
+        <translation>Parâmetros passados ​​para o codec de áudio selecionado.&lt;br&gt;&lt;b&gt;Você deve usar &apos;=&apos; para separar a chave do valor e &apos;:&apos; para separar pares entre si.&lt;/b&gt;&lt;br&gt;Por exemplo: &quot;nivel de _compressão = 4 : joint_stereo = 1&quot;</translation>
     </message>
     <message>
         <source>%1 (%2)</source>
@@ -9233,7 +9231,7 @@ Usar esta trapaça não funcionará como esperado. Deseja continuar?</translatio
     </message>
     <message>
         <source>Assembly</source>
-        <translation></translation>
+        <translation>Montagem</translation>
     </message>
     <message>
         <source>Manual</source>
@@ -9251,16 +9249,16 @@ Usar esta trapaça não funcionará como esperado. Deseja continuar?</translatio
         <source>%n game patches are active.</source>
         <comment>OSD Message</comment>
         <translation>
+            <numerusform>%n modificação ativada.</numerusform>
             <numerusform>%n modificações foram ativadas.</numerusform>
-            <numerusform></numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n cheats are enabled.</source>
         <comment>OSD Message</comment>
         <translation>
+            <numerusform>%n trapaça ativada.</numerusform>
             <numerusform>%n trapaças ativadas.</numerusform>
-            <numerusform></numerusform>
         </translation>
     </message>
     <message>
@@ -9275,16 +9273,16 @@ Usar esta trapaça não funcionará como esperado. Deseja continuar?</translatio
         <source>%n cheats</source>
         <comment>Cheats blocked by hardcore mode</comment>
         <translation>
+            <numerusform>%n trapaça</numerusform>
             <numerusform>%n trapaças</numerusform>
-            <numerusform></numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n patches</source>
         <comment>Patches blocked by hardcore mode</comment>
         <translation>
+            <numerusform>%n modificação</numerusform>
             <numerusform>%n modificações</numerusform>
-            <numerusform></numerusform>
         </translation>
     </message>
     <message>
@@ -9351,7 +9349,7 @@ Usar esta trapaça não funcionará como esperado. Deseja continuar?</translatio
     </message>
     <message>
         <source>100% (33.87MHz)</source>
-        <translation></translation>
+        <translation>100% (33.87MHz)</translation>
     </message>
     <message>
         <source>Enable Recompiler ICache</source>
@@ -10029,7 +10027,7 @@ This warning will only be shown once.</source>
     </message>
     <message>
         <source>Start</source>
-        <translation></translation>
+        <translation>Start</translation>
     </message>
     <message>
         <source>Relative Aiming</source>
@@ -10167,7 +10165,7 @@ This warning will only be shown once.</source>
     </message>
     <message>
         <source>Start</source>
-        <translation></translation>
+        <translation>Start</translation>
     </message>
     <message>
         <source>L</source>
@@ -10301,7 +10299,7 @@ This warning will only be shown once.</source>
     </message>
     <message>
         <source>LEDs</source>
-        <translation></translation>
+        <translation>LEDs</translation>
     </message>
     <message>
         <source>Enables the SDL input source and detection of controllers.</source>
@@ -10498,9 +10496,10 @@ A cor &quot;alternativa&quot; é usada quando o modo analógico está ativo.</tr
     </message>
     <message numerus="yes">
         <source>Macro will toggle buttons every %n frame(s).</source>
+        <translatorcomment>Não sei se deveria mudar esse bendito %n pro meio lembrar de testar depois antes da PR.</translatorcomment>
         <translation>
+            <numerusform>O macro alternará o botão a cada %n quadro.</numerusform>
             <numerusform>O macro alternará os botões a cada %n quadro(s).</numerusform>
-            <numerusform></numerusform>
         </translation>
     </message>
 </context>
@@ -10650,7 +10649,8 @@ Todos os vínculos e configurações serão perdidos. Não é possível desfazer
     </message>
     <message>
         <source>Densha de Go! Controller</source>
-        <translation>Controle Densha de Go!</translation>
+        <translatorcomment>Sério que deu erro só por conta da exclamação, c&apos;mon sten lol</translatorcomment>
+        <translation>Controle Densha de Go</translation>
     </message>
     <message>
         <source>Analog Joystick</source>
@@ -10674,11 +10674,12 @@ Todos os vínculos e configurações serão perdidos. Não é possível desfazer
     </message>
     <message>
         <source>Justifier</source>
-        <translation></translation>
+        <translation>Justifier</translation>
     </message>
     <message>
         <source>Mouse</source>
-        <translation></translation>
+        <translatorcomment>Muito antigamente eu só precisava confirmar as strings e não repetir urgh hue</translatorcomment>
+        <translation>Mouse</translation>
     </message>
     <message>
         <source>NeGcon (Rumble)</source>
@@ -10686,7 +10687,7 @@ Todos os vínculos e configurações serão perdidos. Não é possível desfazer
     </message>
     <message>
         <source>JogCon</source>
-        <translation></translation>
+        <translation>JogCon</translation>
     </message>
 </context>
 <context>
@@ -10827,11 +10828,11 @@ Esse arquivo tem aproximadamente 206 KB. Deseja baixa-lo agora?</translation>
     <name>DDGoController</name>
     <message>
         <source>Select</source>
-        <translation></translation>
+        <translation>Select</translation>
     </message>
     <message>
         <source>Start</source>
-        <translation></translation>
+        <translation>Start</translation>
     </message>
     <message>
         <source>A</source>
@@ -10843,7 +10844,7 @@ Esse arquivo tem aproximadamente 206 KB. Deseja baixa-lo agora?</translation>
     </message>
     <message>
         <source>C</source>
-        <translation></translation>
+        <translation>C</translation>
     </message>
     <message>
         <source>Power Off</source>
@@ -10903,7 +10904,7 @@ Esse arquivo tem aproximadamente 206 KB. Deseja baixa-lo agora?</translation>
     </message>
     <message>
         <source>Power</source>
-        <translation></translation>
+        <translation>Power</translation>
     </message>
     <message>
         <source>Brake</source>
@@ -11041,13 +11042,11 @@ Esse arquivo tem aproximadamente 206 KB. Deseja baixa-lo agora?</translation>
     </message>
     <message>
         <source>&amp;Symbols</source>
-        <translatorcomment>&amp;Simbolos</translatorcomment>
-        <translation>&amp;Simbolo</translation>
+        <translation></translation>
     </message>
     <message>
         <source>&amp;Window</source>
-        <translatorcomment>&amp;Janelas</translatorcomment>
-        <translation>&amp;Janela</translation>
+        <translation></translation>
     </message>
     <message>
         <source>Disassembly</source>
@@ -11079,11 +11078,11 @@ Esse arquivo tem aproximadamente 206 KB. Deseja baixa-lo agora?</translation>
     </message>
     <message>
         <source>VRAM</source>
-        <translation></translation>
+        <translation>VRAM</translation>
     </message>
     <message>
         <source>SPU RAM</source>
-        <translation></translation>
+        <translation>SPU RAM</translation>
     </message>
     <message>
         <source>Search</source>
@@ -11111,11 +11110,12 @@ Esse arquivo tem aproximadamente 206 KB. Deseja baixa-lo agora?</translation>
     </message>
     <message>
         <source>Threads</source>
-        <translation></translation>
+        <translation>Threads</translation>
     </message>
     <message>
         <source>Call Stack</source>
-        <translation></translation>
+        <translatorcomment>Muito ao pé da letra...preciso validar acho..</translatorcomment>
+        <translation>Chamada da pilha</translation>
     </message>
     <message>
         <source>Pause/Continue</source>
@@ -11127,11 +11127,11 @@ Esse arquivo tem aproximadamente 206 KB. Deseja baixa-lo agora?</translation>
     </message>
     <message>
         <source>F5</source>
-        <translation></translation>
+        <translation>F5</translation>
     </message>
     <message>
         <source>Step Into</source>
-        <translation></translation>
+        <translation>Entre</translation>
     </message>
     <message>
         <source>&amp;Step Into</source>
@@ -11147,7 +11147,7 @@ Esse arquivo tem aproximadamente 206 KB. Deseja baixa-lo agora?</translation>
     </message>
     <message>
         <source>Step &amp;Over</source>
-        <translation></translation>
+        <translation>&amp;Pular</translation>
     </message>
     <message>
         <source>F10</source>
@@ -11175,7 +11175,7 @@ Esse arquivo tem aproximadamente 206 KB. Deseja baixa-lo agora?</translation>
     </message>
     <message>
         <source>Step O&amp;ut</source>
-        <translation></translation>
+        <translation>&amp;Sair</translation>
     </message>
     <message>
         <source>Ctrl+F11</source>
@@ -11235,31 +11235,27 @@ Esse arquivo tem aproximadamente 206 KB. Deseja baixa-lo agora?</translation>
     </message>
     <message>
         <source>Toolbar</source>
-        <translation></translation>
+        <translation>Barra de ferramentas</translation>
     </message>
     <message>
         <source>Use &amp;Automatic Symbols</source>
-        <translatorcomment>Usar símbolos &amp;automáticos</translatorcomment>
-        <translation>Use símbolo &amp;automático</translation>
+        <translation></translation>
     </message>
     <message>
         <source>&amp;Load Symbols...</source>
-        <translatorcomment>&amp;Carregar simbolos...</translatorcomment>
-        <translation>&amp;Carregar simbolo...</translation>
+        <translation></translation>
     </message>
     <message>
         <source>&amp;Reload Symbols</source>
-        <translatorcomment>&amp;Recarregar simbolos...</translatorcomment>
-        <translation>&amp;Recarregar simbolo...</translation>
+        <translation></translation>
     </message>
     <message>
         <source>&amp;Disable Symbols</source>
-        <translatorcomment>&amp;Desativar simbolos...</translatorcomment>
-        <translation>&amp;Desativar simbolo...</translation>
+        <translation></translation>
     </message>
     <message>
         <source>&amp;Add Breakpoint</source>
-        <translation>Adicionar ponto de interrupção</translation>
+        <translation>&amp;Adicionar ponto de interrupção</translation>
     </message>
     <message>
         <source>Ctrl+G</source>
@@ -11300,7 +11296,7 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
     </message>
     <message>
         <source>&amp;Remove</source>
-        <translation>Remover</translation>
+        <translation>&amp;Remover</translation>
     </message>
     <message>
         <source>Debugger</source>
@@ -11312,35 +11308,35 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
     </message>
     <message>
         <source>&amp;Patch Instruction</source>
-        <translation>Instrução modificada</translation>
+        <translation>&amp;Instrução modificada</translation>
     </message>
     <message numerus="yes">
         <source>&amp;Nop %n Instruction(s)</source>
         <translation>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>&amp;Instrução %n nula</numerusform>
+            <numerusform>&amp;Instruções %n nula(s)</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>&amp;Copy %n Instruction(s)</source>
         <translation>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>&amp;Copiar %n Instrução</numerusform>
+            <numerusform>&amp;Copiar %n instruções</numerusform>
         </translation>
     </message>
     <message>
         <source>Failed to write one or more patched instructions. Patched %1 of %2 instructions; the first failure was at 0x%3.</source>
-        <translation></translation>
+        <translation>Falha ao gravar uma ou mais instruções modificadas. %1 de %2 instruções foram modificadas; a primeira falha ocorreu em 0x%3.</translation>
     </message>
     <message>
         <source>Patched %1 of %2 selected instructions.</source>
-        <translation></translation>
+        <translation>Modificado %1 de %2 instruções selecionadas.</translation>
     </message>
     <message numerus="yes">
         <source>Loaded %n saved breakpoint(s).</source>
         <translation>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>%n ponto de interrupção salvo carregado.</numerusform>
+            <numerusform>%n ponto(s) de interrupção salvo(s) carregado(s).</numerusform>
         </translation>
     </message>
     <message>
@@ -11350,24 +11346,21 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
     <message numerus="yes">
         <source>Loaded %n symbol(s) from %1.</source>
         <translation>
-            <numerusform>Carregado símbolo %n a partir de %1.</numerusform>
-            <numerusform>Carregados símbolos %n a partir de %1.</numerusform>
+            <numerusform></numerusform>
+            <numerusform></numerusform>
         </translation>
     </message>
     <message>
         <source>Failed to load symbols from %1: %2</source>
-        <translatorcomment>Falha ao carregar simbolos de %1: %2</translatorcomment>
-        <translation>Falha ao carregar simbolo de %1: %2</translation>
+        <translation></translation>
     </message>
     <message>
         <source>Enter code address or symbol:</source>
-        <translatorcomment>Digite código, endereço ou símbolo:</translatorcomment>
-        <translation>Digite código, endereço ou símbolo:</translation>
+        <translation></translation>
     </message>
     <message>
         <source>Enter memory address or symbol:</source>
-        <translatorcomment>Digite endereço ou símbolo de memória:</translatorcomment>
-        <translation>Digite endereço ou símbolo de memória:</translation>
+        <translation></translation>
     </message>
     <message>
         <source>&amp;Follow Load/Store</source>
@@ -11375,44 +11368,43 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
     </message>
     <message>
         <source>Go To &amp;Code</source>
-        <translation>Ir para &amp;Código</translation>
+        <translation></translation>
     </message>
     <message>
         <source>Go To &amp;Stack</source>
-        <translation>Ir para &amp;pilha</translation>
+        <translation></translation>
     </message>
     <message>
         <source>Copy Symbol &amp;Name</source>
-        <translatorcomment>Copiar nomes dos &amp;simbolos</translatorcomment>
-        <translation>Copiar nome do &amp;simbolo</translation>
+        <translation></translation>
     </message>
     <message>
         <source>Copy &amp;Address</source>
-        <translation>Copiar &amp;endereço</translation>
+        <translation></translation>
     </message>
     <message>
         <source>Copy &amp;Frame Address</source>
-        <translation>Copiar &amp;endereço do quadro</translation>
+        <translation></translation>
     </message>
     <message>
         <source>&amp;Copy</source>
-        <translation>&amp;Copiar</translation>
+        <translation></translation>
     </message>
     <message>
         <source>Modify Register</source>
-        <translation>Modificar registro</translation>
+        <translation></translation>
     </message>
     <message>
         <source>Enter new value for %1:</source>
-        <translation>Insira um novo valor para %1:</translation>
+        <translation></translation>
     </message>
     <message>
         <source>The PC must be a 4-byte aligned address.</source>
-        <translation>Deve ser um endereço alinhado a 4 bytes.</translation>
+        <translation></translation>
     </message>
     <message>
         <source>Set %1 to 0x%2.</source>
-        <translation>Defina %1 para 0x%2.</translation>
+        <translation></translation>
     </message>
     <message>
         <source>Failed to read the instruction at 0x%1.</source>
@@ -11436,14 +11428,14 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
     </message>
     <message>
         <source>Patched %1 instructions.</source>
-        <translation></translation>
+        <translation>Instrução modificada %1.</translation>
     </message>
     <message numerus="yes">
         <source>Copied %n instruction(s) to the clipboard.</source>
         <comment>CopyRange</comment>
         <translation>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>%n instrução copiada para a área de transferência.</numerusform>
+            <numerusform>%n instrução(ões) copiada(s) para a área de transferência.</numerusform>
         </translation>
     </message>
     <message>
@@ -11464,19 +11456,19 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
     </message>
     <message>
         <source>Load Symbols</source>
-        <translation>Carregar simbolo</translation>
+        <translation></translation>
     </message>
     <message>
         <source>Symbol Files (*.elf *.map);;All Files (*)</source>
-        <translation>Arquivos de símbolo (*.elf *.map);; Todos os arquivos (*)</translation>
+        <translation></translation>
     </message>
     <message>
         <source>Failed to load symbols: %1</source>
-        <translation>Falha ao carregar símbolos: %1</translation>
+        <translation></translation>
     </message>
     <message>
         <source>&amp;Reset Layout</source>
-        <translation>Redefinir layout</translation>
+        <translation>&amp;Redefinir layout</translation>
     </message>
     <message>
         <source>Failed to add breakpoint. A breakpoint may already exist at this address.</source>
@@ -11488,11 +11480,11 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
     </message>
     <message>
         <source>Invalid address. It should be a symbol name or in hex (0x12345678 or 12345678).</source>
-        <translation>Endereço inválido. Deve ser o nome de um símbolo ou em hexadecimo (0x12345678 ou 12345678).</translation>
+        <translation></translation>
     </message>
     <message>
         <source>Invalid value. It should be in hex (0x12345678 or 12345678)</source>
-        <translation>Valor inválido. Deve estar em hexadecimal (0x12345678 ou 12345678)</translation>
+        <translation></translation>
     </message>
 </context>
 <context>
@@ -11559,23 +11551,19 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
     </message>
     <message>
         <source>DMA Max Slice Cycles</source>
-        <translatorcomment>Ciclos de Corte Máximo DMA</translatorcomment>
-        <translation>Ciclo de corte máximo DMA</translation>
+        <translation></translation>
     </message>
     <message>
         <source>DMA Halt Cycles</source>
-        <translatorcomment>Ciclos de Parada DMA</translatorcomment>
-        <translation>Ciclo de parada DMA</translation>
+        <translation></translation>
     </message>
     <message>
         <source>GPU Max Runahead Cycles</source>
-        <translatorcomment>Ciclos de antecipações da GPU</translatorcomment>
-        <translation>Ciclos de antecipação máximo da GPU</translation>
+        <translation></translation>
     </message>
     <message>
         <source>Enable Recompiler Idle Loop Fast Forward</source>
-        <translatorcomment>Ativar o loop de inatividades do recompilador</translatorcomment>
-        <translation>Ativar o loop de inatividade do recompilador</translation>
+        <translation></translation>
     </message>
     <message>
         <source>CD-ROM Max Read Speedup Cycles</source>
@@ -11827,7 +11815,7 @@ Clicar em Redefinir restaurará o número de série para o valor lido da imagem 
     </message>
     <message>
         <source>%</source>
-        <translation></translation>
+        <translation>%</translation>
     </message>
     <message>
         <source>Reset Normal Speed</source>
@@ -11911,7 +11899,7 @@ Clicar em Redefinir restaurará o número de série para o valor lido da imagem 
     </message>
     <message>
         <source>N/A</source>
-        <translation></translation>
+        <translation>N/A</translation>
     </message>
     <message>
         <source>% (Normal Speed)</source>
@@ -11964,15 +11952,15 @@ Clicar em Redefinir restaurará o número de série para o valor lido da imagem 
     <message numerus="yes">
         <source>Rewind for %n frame(s), lasting %1 second(s) will require %2 of RAM and %3 of VRAM.</source>
         <translation>
-            <numerusform>Rebobinar %n quadro, com duração de %1 segundo, exigirá %2 de RAM e %3 de VRAM.</numerusform>
             <numerusform>Rebobinar %n quadro(s), com duração de %1 segundo(s), exigirá %2 de RAM e %3 de VRAM.</numerusform>
+            <numerusform></numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>Rewind for %n frame(s), lasting %1 second(s) will require %2 of RAM.</source>
         <translation>
-            <numerusform>Para retroceder por %n quadro, com duração de %1 segundo, será necessários %2 de RAM.</numerusform>
             <numerusform>Para retroceder por %n quadro(s), com duração de %1 segundo(s), serão necessários %2 de RAM.</numerusform>
+            <numerusform></numerusform>
         </translation>
     </message>
     <message>
@@ -11989,7 +11977,7 @@ Clicar em Redefinir restaurará o número de série para o valor lido da imagem 
     </message>
     <message>
         <source>%1 ms</source>
-        <translation></translation>
+        <translation>%1 ms</translation>
     </message>
     <message>
         <source>Specifies the amount of buffer time added, which reduces the additional sleep time introduced. Higher values increase input latency, but decrease the risk of overrun, or missed frames. Lower values require faster hardware.</source>
@@ -12041,7 +12029,7 @@ Clicar em Redefinir restaurará o número de série para o valor lido da imagem 
     </message>
     <message>
         <source> MB</source>
-        <translation> Mb</translation>
+        <translation></translation>
     </message>
     <message>
         <source>Saves state periodically so you can rewind any mistakes while playing.</source>
@@ -12171,7 +12159,7 @@ Clicar em Redefinir restaurará o número de série para o valor lido da imagem 
     <name>FullscreenUI</name>
     <message>
         <source>-</source>
-        <translation></translation>
+        <translation>-</translation>
     </message>
     <message>
         <source>1 Frame</source>
@@ -12903,7 +12891,7 @@ Esta ação não pode ser desfeita.</translation>
     </message>
     <message>
         <source>Dark Ocean</source>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Dark Ruby</source>
@@ -13175,7 +13163,7 @@ Esta ação não pode ser desfeita.</translation>
     </message>
     <message>
         <source>Enable GPU-based validation when supported by the host&apos;s renderer API. Only for developer use.</source>
-        <translation>Habilita a validação baseada em GPU quando suportada pela API. &lt;strong&gt;do renderizador. Somente para uso do desenvolvedor.</translation>
+        <translation type="unfinished">Habilita a validação baseada em GPU quando suportada pela API. &lt;strong&gt;do renderizador. Somente para uso do desenvolvedor.</translation>
     </message>
     <message>
         <source>Enable Overclocking</source>
@@ -13564,8 +13552,7 @@ Por favor verifique seu nome de usuário e senha, e tente novamente.</translatio
     </message>
     <message>
         <source>Midnight Amber</source>
-        <translatorcomment>Midnight amber</translatorcomment>
-        <translation>Midnight amber</translation>
+        <translation></translation>
     </message>
     <message>
         <source>Minimum Framebuffer Upload Height</source>
@@ -13997,7 +13984,7 @@ Por favor verifique seu nome de usuário e senha, e tente novamente.</translatio
     </message>
     <message>
         <source>%.1f ms</source>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>${filetitle}: Name component of the game&apos;s filename.</source>
@@ -14041,7 +14028,7 @@ Por favor verifique seu nome de usuário e senha, e tente novamente.</translatio
     </message>
     <message>
         <source>%u MB</source>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>A resume save state was found for this game, but it is corrupted and cannot be loaded:
@@ -14181,7 +14168,7 @@ Deseja excluir o save state e iniciar o jogo mesmo assim?</translation>
     </message>
     <message>
         <source>Dithering</source>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Downloads all locked achievement badges while starting the game. This will reduce delays in the images being shown when unlocking achievements.</source>
@@ -14705,7 +14692,7 @@ Deseja excluir o save state e iniciar o jogo mesmo assim?</translation>
     </message>
     <message>
         <source>Global</source>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Grid View</source>
@@ -14737,7 +14724,7 @@ Deseja excluir o save state e iniciar o jogo mesmo assim?</translation>
     </message>
     <message>
         <source>Macro {}</source>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Message Location</source>
@@ -14753,7 +14740,7 @@ Deseja excluir o save state e iniciar o jogo mesmo assim?</translation>
     </message>
     <message>
         <source>N/A</source>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>No controller presets available.</source>
@@ -14813,7 +14800,7 @@ Deseja excluir o save state e iniciar o jogo mesmo assim?</translation>
     </message>
     <message>
         <source>OK</source>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>OSD Scale</source>
@@ -14953,11 +14940,11 @@ Deseja excluir o save state e iniciar o jogo mesmo assim?</translation>
     </message>
     <message>
         <source>Pinky Pals</source>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>PlayStation</source>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Plays sound effects for events such as achievement unlocks and leaderboard submissions.</source>
@@ -15113,7 +15100,7 @@ Deseja excluir o save state e iniciar o jogo mesmo assim?</translation>
     </message>
     <message>
         <source>Serial (*)</source>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Serial:</source>
@@ -15457,7 +15444,7 @@ Deseja excluir o save state e iniciar o jogo mesmo assim?</translation>
     </message>
     <message>
         <source>Xbox</source>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Yes</source>
@@ -15909,7 +15896,7 @@ Deseja {1} mesmo assim?</translation>
     </message>
     <message>
         <source>Stage {}: {}</source>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Start BIOS</source>
@@ -16125,12 +16112,12 @@ Deseja fazer {0} mesmo assim?</translation>
     </message>
     <message>
         <source>%d ms</source>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message numerus="yes">
         <source>%n seconds remaining</source>
         <comment>Loading time</comment>
-        <translation>
+        <translation type="unfinished">
             <numerusform>%n segundos restantes</numerusform>
             <numerusform></numerusform>
         </translation>
@@ -16138,7 +16125,7 @@ Deseja fazer {0} mesmo assim?</translation>
     <message numerus="yes">
         <source>%n minutes remaining</source>
         <comment>Loading time</comment>
-        <translation>
+        <translation type="unfinished">
             <numerusform>%n minutos restantes</numerusform>
             <numerusform></numerusform>
         </translation>
@@ -16153,8 +16140,7 @@ Deseja fazer {0} mesmo assim?</translation>
     </message>
     <message>
         <source>%d MB</source>
-        <translatorcomment>%d MB</translatorcomment>
-        <translation>%d MB</translation>
+        <translation></translation>
     </message>
     <message>
         <source>How much memory will be reserved for rewind states. Determines how far back you can rewind.</source>
@@ -16188,8 +16174,8 @@ Deseja fazer {0} mesmo assim?</translation>
         <source>%n Frames</source>
         <comment>Subframe count</comment>
         <translation>
-            <numerusform>%n Quadro</numerusform>
             <numerusform>%n Quadros</numerusform>
+            <numerusform></numerusform>
         </translation>
     </message>
 </context>
@@ -16330,8 +16316,8 @@ Deseja fazer {0} mesmo assim?</translation>
         <source>%n replacement textures found.</source>
         <comment>Replacement texture count</comment>
         <translation>
+            <numerusform>%n textura personalida encontrada.</numerusform>
             <numerusform>%n texturas personalidas encontradas.</numerusform>
-            <numerusform></numerusform>
         </translation>
     </message>
     <message>
@@ -16434,12 +16420,11 @@ Deseja fazer {0} mesmo assim?</translation>
     </message>
     <message>
         <source>CPU Overclock:</source>
-        <translation>Overclock de CPU</translation>
+        <translation>Overclock de CPU:</translation>
     </message>
     <message>
         <source>%</source>
-        <translatorcomment>%</translatorcomment>
-        <translation>%</translation>
+        <translation></translation>
     </message>
     <message>
         <source>RAM Size:</source>
@@ -16546,7 +16531,7 @@ Deseja ativar as trapaças agora?</translation>
     </message>
     <message>
         <source>PCSXR/Libretro Cheat Files (*.cht *.txt);;All Files (*.*)</source>
-        <translation>PCSXR/Libretro arquivos de trapaça (*.cht);;Todos os arquivos (*.*)</translation>
+        <translation>PCSXR/Libretro arquivos de trapaça (*.cht *.txt);;Todos os arquivos (*.*)</translation>
     </message>
     <message>
         <source>Import Cheats</source>
@@ -16586,7 +16571,7 @@ Deseja ativar as trapaças agora?</translation>
     </message>
     <message>
         <source>PCSXR Cheat Files (*.cht);;All Files (*.*)</source>
-        <translation>Arquivos suportados (*.cht *.txt);;Todos os tipos de arquivo (*.*)</translation>
+        <translation>Arquivos suportados (*.cht);;Todos os tipos de arquivo (*.*)</translation>
     </message>
     <message>
         <source>Export Cheats</source>
@@ -16632,7 +16617,7 @@ Tem certeza de que deseja continuar?</translation>
     <message>
         <source>Force Deinterlacing</source>
         <comment>GameDatabase::Trait</comment>
-        <translation></translation>
+        <translation>Forçar desentrelaçamento</translation>
     </message>
     <message>
         <source>Force Full Boot</source>
@@ -17165,7 +17150,7 @@ CD de áudio</translation>
     <message>
         <source>PS-EXE</source>
         <comment>EntryType</comment>
-        <translation></translation>
+        <translation>PS-EXE</translation>
     </message>
     <message>
         <source>Playlist</source>
@@ -17175,7 +17160,7 @@ CD de áudio</translation>
     <message>
         <source>PSF</source>
         <comment>EntryType</comment>
-        <translation></translation>
+        <translation>PSF</translation>
     </message>
     <message>
         <source>Type</source>
@@ -17287,7 +17272,7 @@ CD de áudio</translation>
     </message>
     <message>
         <source>URL template must contain at least one of ${title}, ${localizedtitle}, ${savetitle}, ${filetitle}, or ${serial}.</source>
-        <translation>O modelo de link deve conter pelo menos um dos seguintes elementos: ${title}, ${savetitle}, ${filetitle} ou ${serial}.</translation>
+        <translation>O modelo de URL deve conter pelo menos um dos seguintes elementos: ${title}, ${localizedtitle}, ${savetitle}, ${filetitle} ou ${serial}.</translation>
     </message>
     <message>
         <source>Unknown</source>
@@ -17585,7 +17570,7 @@ Escanear o diretório desta forma demora mais tempo porém, identificará arquiv
     </message>
     <message>
         <source>Hashes:</source>
-        <translation></translation>
+        <translation>Hashes:</translation>
     </message>
     <message>
         <source>Metadata:</source>
@@ -17678,15 +17663,15 @@ Escanear o diretório desta forma demora mais tempo porém, identificará arquiv
     <message numerus="yes">
         <source>%n player(s)</source>
         <translation>
+            <numerusform>%n jogador</numerusform>
             <numerusform>%n jogador(es)</numerusform>
-            <numerusform></numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n memory card block(s)</source>
         <translation>
             <numerusform>%n bloco(s) de cartão de memória</numerusform>
-            <numerusform></numerusform>
+            <numerusform>%n blocos de cartões de memória</numerusform>
         </translation>
     </message>
     <message>
@@ -17699,7 +17684,7 @@ Escanear o diretório desta forma demora mais tempo porém, identificará arquiv
     </message>
     <message>
         <source>N/A</source>
-        <translation></translation>
+        <translation>N/A</translation>
     </message>
     <message>
         <source> by </source>
@@ -17723,8 +17708,7 @@ Escanear o diretório desta forma demora mais tempo porém, identificará arquiv
     </message>
     <message>
         <source>Game ID: %1</source>
-        <translatorcomment>ID do jogo: %1</translatorcomment>
-        <translation></translation>
+        <translation>ID do jogo: %1</translation>
     </message>
     <message>
         <source>This game was not scanned by DuckStation. Some functionality is not available.</source>
@@ -17787,7 +17771,7 @@ Escanear o diretório desta forma demora mais tempo porém, identificará arquiv
     </message>
     <message>
         <source>Dithering:</source>
-        <translation></translation>
+        <translation>Dithering:</translation>
     </message>
     <message>
         <source>Crop:</source>
@@ -17839,7 +17823,7 @@ Escanear o diretório desta forma demora mais tempo porém, identificará arquiv
     </message>
     <message>
         <source>x</source>
-        <translation></translation>
+        <translation>x</translation>
     </message>
     <message>
         <source>Advanced</source>
@@ -17935,7 +17919,7 @@ Escanear o diretório desta forma demora mais tempo porém, identificará arquiv
     </message>
     <message>
         <source>PGXP</source>
-        <translation></translation>
+        <translation>PGXP</translation>
     </message>
     <message>
         <source>Automatic (Based on Window Size)</source>
@@ -17983,7 +17967,7 @@ Escanear o diretório desta forma demora mais tempo porém, identificará arquiv
     </message>
     <message>
         <source>px</source>
-        <translation></translation>
+        <translation>px</translation>
     </message>
     <message>
         <source>Reset Geometry Tolerance</source>
@@ -18043,7 +18027,7 @@ Escanear o diretório desta forma demora mais tempo porém, identificará arquiv
     </message>
     <message>
         <source>Reset Fine Cropping</source>
-        <translation>Redefinir ajuste fino de corte:</translation>
+        <translation>Redefinir ajuste fino de corte</translation>
     </message>
     <message>
         <source>Fine Crop Size:</source>
@@ -18079,7 +18063,7 @@ Escanear o diretório desta forma demora mais tempo porém, identificará arquiv
     </message>
     <message>
         <source>Always Track Uploads</source>
-        <translation>Máximo de quadros na fila:</translation>
+        <translation>Máximo de quadros na fila</translation>
     </message>
     <message>
         <source>More Options</source>
@@ -18219,7 +18203,7 @@ Escanear o diretório desta forma demora mais tempo porém, identificará arquiv
     </message>
     <message>
         <source>If your system contains multiple GPUs or adapters, you can select which GPU you wish to use for the hardware renderers. &lt;br&gt;This option is only supported in Direct3D and Vulkan. OpenGL will always use the default device.</source>
-        <translation>Se o seu sistema contém várias placas de vídeo, você pode selecionar qual delas deseja usar para os renderizadores de hardware. Esta opção é suportada apenas no uso com Direct3D e no Vulkan, OpenGL sempre usará o dispositivo padrão.</translation>
+        <translation>Se o seu sistema tiver várias GPUs, você pode selecionar qual delas deseja usar para os renderizadores de hardware. &lt;br&gt;Essa opção é compatível apenas com Direct3D e Vulkan. O OpenGL sempre utilizará o dispositivo padrão.</translation>
     </message>
     <message>
         <source>Downsamples the rendered image prior to displaying it. Can improve overall image quality in mixed 2D/3D games, but should be disabled for pure 3D games.</source>
@@ -18267,7 +18251,7 @@ Escanear o diretório desta forma demora mais tempo porém, identificará arquiv
     </message>
     <message>
         <source>Setting this beyond 1x will enhance the resolution of rendered 3D polygons and lines. Only applies to the hardware backends. &lt;br&gt;This option is usually safe, with most games looking fine at higher resolutions. Higher resolutions require a more powerful GPU.</source>
-        <translation>Aumentar a resolução para mais de 1x aumentará a resolução dos polígonos e linhas em jogos 3D. Só é utilizável quando usado com placas de vídeo dedicadas. Geralmente é seguro ativar esta opção deixando assim a maior parte dos jogos com visual muito melhor em resoluções mais altas porém utiliza mais da sua placa de vídeo.</translation>
+        <translation>Definir esse valor para mais de 1x aumentará a resolução dos polígonos e linhas 3D renderizados. Aplica-se apenas aos backends de hardware. &lt;br&gt;Essa opção geralmente é segura, e a maioria dos jogos fica com boa aparência em resoluções mais altas. Resoluções mais altas exigem uma GPU mais potente.</translation>
     </message>
     <message>
         <source>Reduces &quot;wobbly&quot; polygons and &quot;warping&quot; textures that are common in PS1 games. &lt;strong&gt;May not be compatible with all games.&lt;/strong&gt;</source>
@@ -18287,7 +18271,7 @@ Escanear o diretório desta forma demora mais tempo porém, identificará arquiv
     </message>
     <message>
         <source>Uses multi-sampled anti-aliasing when rendering 3D polygons. Can improve visuals with a lower performance requirement compared to upscaling, &lt;strong&gt;but often introduces rendering errors.&lt;/strong&gt;</source>
-        <translation>Usa suavização de serrilhado em diversos pontos ao renderizar polígonos 3D. Pode melhorar o visual com um requisito de desempenho mais baixo em comparação com o escalonamento,&lt;strong&gt; mas geralmente gera erros &lt;/strong&gt;de renderização.</translation>
+        <translation>Utiliza anti-aliasing com amostragem múltipla ao renderizar polígonos 3D. Pode melhorar a qualidade visual com menor exigência de desempenho em comparação com o aumento de textura, &lt;strong&gt;mas frequentemente causa erros de renderização.&lt;/strong&gt;</translation>
     </message>
     <message>
         <source>Down-Sampling</source>
@@ -18315,15 +18299,15 @@ Escanear o diretório desta forma demora mais tempo porém, identificará arquiv
     </message>
     <message>
         <source>Smooths out the blockiness of magnified textures on 3D objects by using filtering. &lt;br&gt;Will have a greater effect on higher resolution scales.</source>
-        <translation>Suaviza artefatos de texturas ampliadas em objetos 2D. Esse filtro se aplica somente a sprites e outros elementos 2D, como o HUD (elementos exibidos em tela).</translation>
+        <translation>Suaviza o efeito pixelado das texturas ampliadas em objetos 3D por meio de filtragem. &lt;br&gt;Terá um efeito mais acentuado em escalas de resolução mais altas.</translation>
     </message>
     <message>
         <source>Dithering</source>
-        <translation></translation>
+        <translation>Dithering</translation>
     </message>
     <message>
         <source>Controls how dithering is applied in the emulated GPU. True Color disables dithering and produces the nicest looking gradients. Scaled options make the dither pattern less noticeable at higher resolutions. Shader Blending options perform blending in software, and are more accurate but have a &lt;strong&gt;significant&lt;/strong&gt; performance penalty.</source>
-        <translation>Controla como o pontilhamento na imagem é aplicado na GPU emulada. A opção Cores reais desativa o pontilhamento e produz os gradientes de aparência mais agradável. As opções em escala tornam o padrão de pontilhamento menos perceptível em resoluções mais altas. As opções Mistura e Sombreamento realizam a mistura no software e são mais precisas, mas têm uma penalidade de desempenho significativa.</translation>
+        <translation>Controla como o dithering é aplicado na GPU emulada. A opção “Cores reais” desativa o dithering e produz os gradientes mais bonitos. As opções “escalonado” tornam o padrão de dithering menos perceptível em resoluções mais altas. As opções “Mistura de sombreador” realizam a mistura por software e são mais precisas, mas apresentam uma &lt;strong&gt;significativa&lt;/strong&gt; perda de desempenho.</translation>
     </message>
     <message>
         <source>FMV Scaling</source>
@@ -18367,7 +18351,7 @@ Escanear o diretório desta forma demora mais tempo porém, identificará arquiv
     </message>
     <message>
         <source>1 px</source>
-        <translation></translation>
+        <translation>1 px</translation>
     </message>
     <message>
         <source>Only filters framebuffer uploads at least this wide. Increase this value to avoid filtering texture data.</source>
@@ -18423,7 +18407,7 @@ Escanear o diretório desta forma demora mais tempo porém, identificará arquiv
     </message>
     <message>
         <source>Scales vertex positions in screen-space to a widescreen aspect ratio, essentially increasing the field of view from 4:3 to the chosen display aspect ratio in 3D games. &lt;b&gt;&lt;u&gt;May not be compatible with all games.&lt;/u&gt;&lt;/b&gt;</source>
-        <translation>Dimensiona as posições dos vértices no espaço da tela para uma proporção de tela panorâmica (widescreen), essencialmente aumentando o campo de visão de 4:3 para a proporção de tela escolhida em jogos 3D.&lt;b&gt;&lt;u&gt;Pode não ser compatível com todos os jogos.</translation>
+        <translation>Ajusta as posições dos vértices no espaço da tela para uma proporção de tela 16:9, aumentando, essencialmente, o campo de visão de 4:3 para a proporção de tela escolhida em jogos 3D. &lt;b&gt;&lt;u&gt;Pode não ser compatível com todos os jogos.&lt;/u&gt;&lt;/b&gt;</translation>
     </message>
     <message>
         <source>PGXP Depth Buffer</source>
@@ -18595,7 +18579,7 @@ Escanear o diretório desta forma demora mais tempo porém, identificará arquiv
     </message>
     <message>
         <source>Enable GPU-based validation when supported by the renderer API. &lt;strong&gt;Only for developer use.&lt;/strong&gt;</source>
-        <translation>Habilita a validação baseada em GPU quando suportada pela API. &lt;strong&gt;do renderizador. Somente para uso do desenvolvedor.</translation>
+        <translation>Ativar a validação baseada em GPU quando for compatível com a API do renderizador. &lt;strong&gt;Apenas para uso por desenvolvedores.&lt;/strong&gt;</translation>
     </message>
     <message>
         <source>Uses OpenGL ES even when desktop OpenGL is supported. May improve performance on some SBC drivers.</source>
@@ -18607,7 +18591,7 @@ Escanear o diretório desta forma demora mais tempo porém, identificará arquiv
     </message>
     <message>
         <source>Disables the use of compressed textures. Useful for testing broken graphics drivers. &lt;strong&gt;Only for developer use.&lt;/strong&gt;</source>
-        <translation>Desativa o uso de texturas compactadas. Útil para testar drivers gráficos quebrados. &lt;strong&gt;Uso apenas para desenvolvedores.&lt;/strong&gt;Desativa o uso de texturas compactadas.</translation>
+        <translation>Desativa o uso de texturas compactadas. Útil para testar drivers gráficos com falhas. &lt;strong&gt;Apenas para uso por desenvolvedores.&lt;/strong&gt;</translation>
     </message>
     <message>
         <source>Custom</source>
@@ -18631,7 +18615,7 @@ Escanear o diretório desta forma demora mais tempo porém, identificará arquiv
     </message>
     <message>
         <source>Enable debugging when supported by the host&apos;s renderer API. &lt;strong&gt;Only for developer use.&lt;/strong&gt;</source>
-        <translation>Habilita a depuração quando suportada pela API &lt;strong&gt;do renderizador do PC. &lt;/strong&gt;Somente para uso do desenvolvedor.</translation>
+        <translation>Ativar a depuração quando for compatível com a API de renderização do host. &lt;strong&gt;Apenas para uso por desenvolvedores.&lt;/strong&gt;</translation>
     </message>
     <message>
         <source>Forces shaders to be compiled for every run of the program. &lt;strong&gt;Only for developer use.&lt;/strong&gt;</source>
@@ -18694,11 +18678,11 @@ Escanear o diretório desta forma demora mais tempo porém, identificará arquiv
     </message>
     <message>
         <source>A</source>
-        <translation></translation>
+        <translation>A</translation>
     </message>
     <message>
         <source>B</source>
-        <translation></translation>
+        <translation>B</translation>
     </message>
     <message>
         <source>Relative Left</source>
@@ -18770,22 +18754,22 @@ Escanear o diretório desta forma demora mais tempo porém, identificará arquiv
     <message numerus="yes">
         <source>%n seconds</source>
         <translation>
+            <numerusform>%n segundo</numerusform>
             <numerusform>%n segundos</numerusform>
-            <numerusform></numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n minutes</source>
         <translation>
+            <numerusform>%n minuto</numerusform>
             <numerusform>%n minutos</numerusform>
-            <numerusform></numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n hours</source>
         <translation>
+            <numerusform>%n hora</numerusform>
             <numerusform>%n horas</numerusform>
-            <numerusform></numerusform>
         </translation>
     </message>
     <message>
@@ -18812,8 +18796,8 @@ Escanear o diretório desta forma demora mais tempo porém, identificará arquiv
         <source>%n days ago</source>
         <comment>Date difference</comment>
         <translation>
+            <numerusform>%n dia atrás</numerusform>
             <numerusform>%n dias atrás</numerusform>
-            <numerusform></numerusform>
         </translation>
     </message>
     <message>
@@ -18832,48 +18816,48 @@ Escanear o diretório desta forma demora mais tempo porém, identificará arquiv
         <source>%n seconds ago</source>
         <comment>Time difference</comment>
         <translation>
+            <numerusform>%n segundo atrás</numerusform>
             <numerusform>%n segundos atrás</numerusform>
-            <numerusform></numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n minutes ago</source>
         <comment>Time difference</comment>
         <translation>
+            <numerusform>%n minuto atrás</numerusform>
             <numerusform>%n minutos atrás</numerusform>
-            <numerusform></numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n hours ago</source>
         <comment>Time difference</comment>
         <translation>
+            <numerusform>%n hora atrás</numerusform>
             <numerusform>%n horas atrás</numerusform>
-            <numerusform></numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n weeks ago</source>
         <comment>Time difference</comment>
         <translation>
+            <numerusform>%n semana atrás</numerusform>
             <numerusform>%n semanas atrás</numerusform>
-            <numerusform></numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n months ago</source>
         <comment>Time difference</comment>
         <translation>
+            <numerusform>%n mês atrás</numerusform>
             <numerusform>%n meses atrás</numerusform>
-            <numerusform></numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n years ago</source>
         <comment>Time difference</comment>
         <translation>
+            <numerusform>%n ano atrás</numerusform>
             <numerusform>%n anos atrás</numerusform>
-            <numerusform></numerusform>
         </translation>
     </message>
     <message>
@@ -18902,28 +18886,27 @@ Escanear o diretório desta forma demora mais tempo porém, identificará arquiv
     </message>
     <message>
         <source>{:.1f} GB</source>
-        <translation>{:.1f} GB</translation>
+        <translation></translation>
     </message>
     <message>
         <source>{:.1f} MB</source>
-        <translation>{:.1f} MB</translation>
+        <translation></translation>
     </message>
     <message>
         <source>{} MB</source>
-        <translation>{} MB</translation>
+        <translation></translation>
     </message>
     <message>
         <source>{:.1f} KB</source>
-        <translation>{:.1f} KB</translation>
+        <translation></translation>
     </message>
     <message>
         <source>{} KB</source>
-        <translation>{} KB</translation>
+        <translation></translation>
     </message>
     <message>
         <source>{} B</source>
-        <translatorcomment>Mental note, remember to always fill the blanks not only confirm lol</translatorcomment>
-        <translation>{} B</translation>
+        <translation></translation>
     </message>
 </context>
 <context>
@@ -19449,19 +19432,19 @@ Escanear o diretório desta forma demora mais tempo porém, identificará arquiv
     </message>
     <message>
         <source>&amp;Open</source>
-        <translation>Abrir</translation>
+        <translation>&amp;Abrir</translation>
     </message>
     <message>
         <source>&amp;Extract</source>
-        <translation>Extrair</translation>
+        <translation>&amp;Extrair</translation>
     </message>
     <message>
         <source>Extract (&amp;XA)</source>
-        <translation>Extrair (XA)</translation>
+        <translation>Extrair (&amp;XA)</translation>
     </message>
     <message>
         <source>Extract (&amp;Raw)</source>
-        <translation>Extrair (Raw)</translation>
+        <translation>Extrair (&amp;cru)</translation>
     </message>
     <message>
         <source>Extract File</source>
@@ -19585,8 +19568,8 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     <message numerus="yes">
         <source>%n bindings</source>
         <translation>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>%n atribuição</numerusform>
+            <numerusform>%n atribuições</numerusform>
         </translation>
     </message>
     <message>
@@ -19614,11 +19597,11 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     <name>InputManager</name>
     <message>
         <source>X</source>
-        <translation></translation>
+        <translation>X</translation>
     </message>
     <message>
         <source>Y</source>
-        <translation></translation>
+        <translation>Y</translation>
     </message>
     <message>
         <source>WheelX</source>
@@ -19682,7 +19665,7 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>Mouse</source>
-        <translation></translation>
+        <translation>Mouse</translation>
     </message>
     <message>
         <source>No generic bindings were generated for device &apos;{}&apos;. The controller/source may not support automatic mapping.</source>
@@ -19978,11 +19961,11 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>Select</source>
-        <translation></translation>
+        <translation>Select</translation>
     </message>
     <message>
         <source>Start</source>
-        <translation></translation>
+        <translation>Start</translation>
     </message>
     <message>
         <source>L1</source>
@@ -20073,7 +20056,7 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>Start</source>
-        <translation></translation>
+        <translation>Start</translation>
     </message>
     <message>
         <source>Back</source>
@@ -20193,43 +20176,43 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>&amp;Clear</source>
-        <translation>Limpar</translation>
+        <translation>&amp;Limpar</translation>
     </message>
     <message>
         <source>&amp;Save...</source>
-        <translation>Salvar...</translation>
+        <translation>&amp;Salvar...</translation>
     </message>
     <message>
         <source>&amp;Settings</source>
-        <translation>Configurações</translation>
+        <translation>&amp;Configurações</translation>
     </message>
     <message>
         <source>Log To &amp;System Console</source>
-        <translation>Registro no console do sistema</translation>
+        <translation>Registro &amp;no console do sistema</translation>
     </message>
     <message>
         <source>Log To &amp;Debug Console</source>
-        <translation>Registrar no console de depuração</translation>
+        <translation>Registrar no console &amp;de depuração</translation>
     </message>
     <message>
         <source>Log To &amp;File</source>
-        <translation>Registro em arquivo</translation>
+        <translation>Registro em &amp;arquivo</translation>
     </message>
     <message>
         <source>Attach To &amp;Main Window</source>
-        <translation>Anexar à janela principal</translation>
+        <translation>Anexar a &amp;janela principal</translation>
     </message>
     <message>
         <source>Show &amp;Timestamps</source>
-        <translation>Mostrar registros de data e hora</translation>
+        <translation>Mostrar registros de &amp;data e hora</translation>
     </message>
     <message>
         <source>&amp;Log Level</source>
-        <translation>Nível do registro</translation>
+        <translation>Nível do &amp;registro</translation>
     </message>
     <message>
         <source>&amp;Channels</source>
-        <translation>Canais</translation>
+        <translation>&amp;Canais</translation>
     </message>
     <message>
         <source>Select Log File</source>
@@ -20329,7 +20312,7 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>Sort B&amp;y</source>
-        <translation>Ordernar por</translation>
+        <translation>Ordernar &amp;por</translation>
     </message>
     <message>
         <source>&amp;Tools</source>
@@ -20357,7 +20340,7 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>&amp;Rescan All Games</source>
-        <translation>Examinar todos os jogos</translation>
+        <translation type="unfinished">Examinar todos os jogos</translation>
     </message>
     <message>
         <source>Rescans all games, discarding any cached information.</source>
@@ -20385,23 +20368,23 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>Cha&amp;nge Disc</source>
-        <translation>Mudar disco</translation>
+        <translation type="unfinished">Mudar disco</translation>
     </message>
     <message>
         <source>&amp;Cheats</source>
-        <translation>Trapaças</translation>
+        <translation type="unfinished">Trapaças</translation>
     </message>
     <message>
         <source>Sa&amp;ve State</source>
-        <translation>Salvar estado</translation>
+        <translation type="unfinished">Salvar estado</translation>
     </message>
     <message>
         <source>Game List &amp;Icons</source>
-        <translation>Lista de jogos e &amp;ícones</translation>
+        <translation>Lista de jogos e ícones</translation>
     </message>
     <message>
         <source>Media Capt&amp;ure</source>
-        <translation>Mídia e captura</translation>
+        <translation type="unfinished">Mídia e captura</translation>
     </message>
     <message>
         <source>Restores the session state from the selected slot.</source>
@@ -20429,7 +20412,7 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>C&amp;onsole</source>
-        <translation>Console</translation>
+        <translation type="unfinished">Console</translation>
     </message>
     <message>
         <source>Configures options related to the simulated console.</source>
@@ -20441,7 +20424,7 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>&amp;Controllers</source>
-        <translation>Controles</translation>
+        <translation type="unfinished">Controles</translation>
     </message>
     <message>
         <source>Configures options and bindings for the emulated controllers.</source>
@@ -20461,7 +20444,7 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>On-&amp;Screen Display</source>
-        <translation>OSD</translation>
+        <translation type="unfinished">OSD</translation>
     </message>
     <message>
         <source>These options determine the behavior of the messages that are displayed while content is running.</source>
@@ -20469,7 +20452,7 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>Capt&amp;ure</source>
-        <translation>Captura</translation>
+        <translation type="unfinished">Captura</translation>
     </message>
     <message>
         <source>These options determine how screenshots and videos are captured by the application.</source>
@@ -20477,7 +20460,7 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>&amp;Fullscreen</source>
-        <translation>Tela cheia</translation>
+        <translation type="unfinished">Tela cheia</translation>
     </message>
     <message>
         <source>Switches between fullscreen and windowed modes.</source>
@@ -20521,35 +20504,35 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>&amp;Folders</source>
-        <translation>&amp;Pastas</translation>
+        <translation>Pastas</translation>
     </message>
     <message>
         <source>Ad&amp;vanced</source>
-        <translation>Avançado</translation>
+        <translation type="unfinished">Avançado</translation>
     </message>
     <message>
         <source>&amp;Debugging</source>
-        <translation>Depurando</translation>
+        <translation type="unfinished">Depurando</translation>
     </message>
     <message>
         <source>Enable &amp;Safe Mode</source>
-        <translation>Ativar modo seguro</translation>
+        <translation type="unfinished">Ativar modo seguro</translation>
     </message>
     <message>
         <source>Show Grid Ca&amp;ptions</source>
-        <translation>Mostrar legendas no modo grade</translation>
+        <translation type="unfinished">Mostrar legendas no modo grade</translation>
     </message>
     <message>
         <source>&amp;Refresh Grid Covers</source>
-        <translation>Atualizar capas no modo grade</translation>
+        <translation type="unfinished">Atualizar capas no modo grade</translation>
     </message>
     <message>
         <source>Clear List Backgro&amp;und</source>
-        <translation>Limpar o plano de fundo da lista</translation>
+        <translation type="unfinished">Limpar o plano de fundo da lista</translation>
     </message>
     <message>
         <source>&amp;Animate Game Icons</source>
-        <translation>Animar ícones de jogos</translation>
+        <translation type="unfinished">Animar ícones de jogos</translation>
     </message>
     <message>
         <source>Configures options related to how audio from the content is played.</source>
@@ -20577,7 +20560,7 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>Add Game Director&amp;y...</source>
-        <translation>Adicionar diretório de jogo...</translation>
+        <translation type="unfinished">Adicionar diretório de jogo...</translation>
     </message>
     <message>
         <source>Adds a new directory that will be searched for game files.</source>
@@ -20613,27 +20596,27 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>&amp;Memory Cards</source>
-        <translation>Cartões de memória</translation>
+        <translation type="unfinished">Cartões de memória</translation>
     </message>
     <message>
         <source>Res&amp;ume</source>
-        <translation>Continuar</translation>
+        <translation type="unfinished">Continuar</translation>
     </message>
     <message>
         <source>&amp;Show Toolbar</source>
-        <translation>Mostrar barra de ferramentas</translation>
+        <translation type="unfinished">Mostrar barra de ferramentas</translation>
     </message>
     <message>
         <source>S&amp;mall Icons</source>
-        <translation>Ícones pequenos</translation>
+        <translation type="unfinished">Ícones pequenos</translation>
     </message>
     <message>
         <source>Show &amp;Labels</source>
-        <translation>Mostrar etiquetas</translation>
+        <translation type="unfinished">Mostrar etiquetas</translation>
     </message>
     <message>
         <source>Show Labels &amp;Beside Icons</source>
-        <translation>Mostrar etiquetas ao lado dos ícones</translation>
+        <translation type="unfinished">Mostrar etiquetas ao lado dos ícones</translation>
     </message>
     <message>
         <source>Opens the debugger for the emulated CPU.</source>
@@ -20649,7 +20632,7 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>&amp;Merge Multi-Disc Games</source>
-        <translation>Mesclar jogos com vários discos</translation>
+        <translation type="unfinished">Mesclar jogos com vários discos</translation>
     </message>
     <message>
         <source>Merges multiple discs that belong to the same game into a single item in the game list.</source>
@@ -20657,7 +20640,7 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>Close Game &amp;Without Saving</source>
-        <translation>Fechar jogo sem salvar</translation>
+        <translation type="unfinished">Fechar jogo sem salvar</translation>
     </message>
     <message>
         <source>Close (No Save)</source>
@@ -20665,15 +20648,15 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>Start Bi&amp;g Picture Mode</source>
-        <translation>Iniciar em modo tela grande</translation>
+        <translation type="unfinished">Iniciar em modo tela grande</translation>
     </message>
     <message>
         <source>Cover &amp;Downloader</source>
-        <translation>Baixar capas</translation>
+        <translation type="unfinished">Baixar capas</translation>
     </message>
     <message>
         <source>Scanner</source>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Capture</source>
@@ -20681,31 +20664,31 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>Open Te&amp;xture Directory...</source>
-        <translation>Abrir o diretório de texturas...</translation>
+        <translation type="unfinished">Abrir o diretório de texturas...</translation>
     </message>
     <message>
         <source>&amp;Reload Texture Replacements</source>
-        <translation>Recarregar texturas personalizadas</translation>
+        <translation type="unfinished">Recarregar texturas personalizadas</translation>
     </message>
     <message>
         <source>Capture &amp;GPU Frame</source>
-        <translation>Captura de quadros da GPU</translation>
+        <translation type="unfinished">Captura de quadros da GPU</translation>
     </message>
     <message>
         <source>&amp;ISO Browser</source>
-        <translation>Navegador de ISO</translation>
+        <translation type="unfinished">Navegador de ISO</translation>
     </message>
     <message>
         <source>&amp;Free Camera</source>
-        <translation>Câmera livre</translation>
+        <translation type="unfinished">Câmera livre</translation>
     </message>
     <message>
         <source>Controller &amp;Test</source>
-        <translation>Teste de controle</translation>
+        <translation type="unfinished">Teste de controle</translation>
     </message>
     <message>
         <source>Controller Prese&amp;ts</source>
-        <translation>Predefinições de controle</translation>
+        <translation type="unfinished">Predefinições de controle</translation>
     </message>
     <message>
         <source>Updates the database for achievements shown in the game list.</source>
@@ -20713,15 +20696,15 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>Editor</source>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Syst&amp;em Log</source>
-        <translation>Registro de sistema</translation>
+        <translation type="unfinished">Registro de sistema</translation>
     </message>
     <message>
         <source>Start &amp;Capture</source>
-        <translation>Iniciar captura</translation>
+        <translation type="unfinished">Iniciar captura</translation>
     </message>
     <message>
         <source>Starts recording audio and video.</source>
@@ -20729,11 +20712,11 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>Stop &amp;Capture</source>
-        <translation>Parar captura</translation>
+        <translation type="unfinished">Parar captura</translation>
     </message>
     <message>
         <source>Start &amp;Video-Only Capture</source>
-        <translation>Iniciar captura somente de vídeo</translation>
+        <translation type="unfinished">Iniciar captura somente de vídeo</translation>
     </message>
     <message>
         <source>Starts a video-only recording.</source>
@@ -20741,7 +20724,7 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>Start &amp;Audio-Only Capture</source>
-        <translation>Iniciar captura somente de áudio</translation>
+        <translation type="unfinished">Iniciar captura somente de áudio</translation>
     </message>
     <message>
         <source>Starts an audio-only recording.</source>
@@ -20765,7 +20748,7 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>Zoom &amp;In</source>
-        <translation>Aumentar</translation>
+        <translation type="unfinished">Aumentar</translation>
     </message>
     <message>
         <source>Increases the size of game icons or covers.</source>
@@ -20773,7 +20756,7 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>Zoom &amp;Out</source>
-        <translation>Diminuir</translation>
+        <translation type="unfinished">Diminuir</translation>
     </message>
     <message>
         <source>Decreases the size of game icons or covers.</source>
@@ -20785,7 +20768,7 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>&amp;Open Data Directory...</source>
-        <translation>Abrir diretório de arquivos...</translation>
+        <translation type="unfinished">Abrir diretório de arquivos...</translation>
     </message>
     <message>
         <source>Opens the memory scanner window.</source>
@@ -20797,7 +20780,7 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>&amp;Change List Background...</source>
-        <translation>Alterar plano de fundo da lista...</translation>
+        <translation type="unfinished">Alterar plano de fundo da lista...</translation>
     </message>
     <message>
         <source>Changes the background image shown in the game list/grid.</source>
@@ -20813,11 +20796,11 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>Refresh &amp;Achievement Database</source>
-        <translation>Atualizar banco de dados de conquistas</translation>
+        <translation type="unfinished">Atualizar banco de dados de conquistas</translation>
     </message>
     <message>
         <source>Show Locali&amp;zed Titles</source>
-        <translation>Mostrar títulos localizados</translation>
+        <translation type="unfinished">Mostrar títulos localizados</translation>
     </message>
     <message>
         <source>Shows titles for games in their native language.</source>
@@ -20825,7 +20808,7 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>Memory &amp;Editor</source>
-        <translation>Editor de memória</translation>
+        <translation type="unfinished">Editor de memória</translation>
     </message>
     <message>
         <source>Opens the memory editor window.</source>
@@ -20845,7 +20828,7 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>Media Ca&amp;pture</source>
-        <translation>Mídia e captura</translation>
+        <translation type="unfinished">Mídia e captura</translation>
     </message>
     <message>
         <source>Starts or stops capture of video and audio from the content.</source>
@@ -20897,7 +20880,7 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>Refresh Achievement &amp;Progress</source>
-        <translation>Atualizar conquistas e progresso</translation>
+        <translation type="unfinished">Atualizar conquistas e progresso</translation>
     </message>
     <message>
         <source>&amp;GitHub Repository...</source>
@@ -20929,7 +20912,7 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>Start &amp;File...</source>
-        <translation>Iniciar arquivo...</translation>
+        <translation type="unfinished">Iniciar arquivo...</translation>
     </message>
     <message>
         <source>Starts a new session using the selected file.</source>
@@ -20937,7 +20920,7 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>&amp;Restart Game</source>
-        <translation>Reinicializar o jogo</translation>
+        <translation type="unfinished">Reinicializar o jogo</translation>
     </message>
     <message>
         <source>Restart</source>
@@ -20945,15 +20928,15 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>&amp;BIOS</source>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>&amp;Emulation</source>
-        <translation>Emulação</translation>
+        <translation type="unfinished">Emulação</translation>
     </message>
     <message>
         <source>Hot&amp;keys</source>
-        <translation>Atalhos</translation>
+        <translation type="unfinished">Atalhos</translation>
     </message>
     <message>
         <source>&amp;Graphics</source>
@@ -20961,7 +20944,7 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>Post-Processi&amp;ng</source>
-        <translation>Pós-processamento</translation>
+        <translation type="unfinished">Pós-processamento</translation>
     </message>
     <message>
         <source>About &amp;Qt...</source>
@@ -20969,11 +20952,11 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>&amp;About DuckStation...</source>
-        <translation>Sobre o emulador...</translation>
+        <translation type="unfinished">Sobre o emulador...</translation>
     </message>
     <message>
         <source>&amp;Interface</source>
-        <translation>Interface</translation>
+        <translation type="unfinished">Interface</translation>
     </message>
     <message>
         <source>From File...</source>
@@ -21077,11 +21060,11 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>&amp;Audio</source>
-        <translation>Áudio</translation>
+        <translation type="unfinished">Áudio</translation>
     </message>
     <message>
         <source>Ac&amp;hievements</source>
-        <translation>Conquistas</translation>
+        <translation type="unfinished">Conquistas</translation>
     </message>
     <message>
         <source>Game &amp;Properties</source>
@@ -21093,11 +21076,11 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>CPU D&amp;ebugger</source>
-        <translation>Depurador de CPU</translation>
+        <translation type="unfinished">Depurador de CPU</translation>
     </message>
     <message>
         <source>Game &amp;Grid</source>
-        <translation>Jogos em modo grade</translation>
+        <translation type="unfinished">Jogos em modo grade</translation>
     </message>
     <message>
         <source>Show Titles (Grid View)</source>
@@ -21121,7 +21104,7 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>Memory &amp;Scanner</source>
-        <translation>Leitor de memória</translation>
+        <translation type="unfinished">Leitor de memória</translation>
     </message>
     <message>
         <source>System &amp;Display</source>
@@ -21129,7 +21112,7 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>Cl&amp;ose Game</source>
-        <translation>Fechar jogo</translation>
+        <translation type="unfinished">Fechar jogo</translation>
     </message>
     <message>
         <source>Close</source>
@@ -21141,7 +21124,7 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>Loc&amp;k Toolbar</source>
-        <translation>Bloquear barra de ferramentas</translation>
+        <translation type="unfinished">Bloquear barra de ferramentas</translation>
     </message>
     <message>
         <source>Controls whether the toolbar can be moved.</source>
@@ -21177,7 +21160,7 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>Memory &amp;Card Editor</source>
-        <translation>Editor de cartão de memória</translation>
+        <translation type="unfinished">Editor de cartão de memória</translation>
     </message>
     <message>
         <source>Select Disc Image</source>
@@ -21209,7 +21192,7 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     </message>
     <message>
         <source>All File Types (*.bin *.img *.iso *.cue *.chd *.cpe *.ecm *.mds *.pbp *.ccd *.elf *.exe *.psexe *.ps-exe *.psx *.psf *.minipsf *.m3u *.psxgpu);;Single-Track Raw Images (*.bin *.img *.iso);;Cue Sheets (*.cue);;MAME CHD Images (*.chd);;Error Code Modeler Images (*.ecm);;Media Descriptor Sidecar Images (*.mds);;CloneCD Images (*.ccd);;PlayStation EBOOTs (*.pbp *.PBP);;PlayStation Executables (*.cpe *.elf *.exe *.psexe *.ps-exe, *.psx);;Portable Sound Format Files (*.psf *.minipsf);;Playlists (*.m3u);;PSX GPU Dumps (*.psxgpu *.psxgpu.zst *.psxgpu.xz)</source>
-        <translation>Todos os tipos (*.bin *.img *.iso *.cue *.chd *.cpe *.ecm *.mds *.pbp *.elf *.exe *.psexe *.ps-exe *.psx *.psf *.minipsf *.m3u *.psxgpu);;Single-Track Raw Images (*.bin *.img *.iso);;Cue Sheets (*.cue);;Imagem MAME CHD (*.chd);;Error Code Modeler Images (*.ecm);;Media Descriptor Sidecar Images (*.mds);;PlayStation EBOOTs (*.pbp *.PBP);;Executaveis do PlayStation (*.cpe *.elf *.exe *.psexe *.ps-exe, *.psx);;Formato portatil de audio (*.psf *.minipsf);;Playlists (*.m3u);;PSX GPU Dumps (*.psxgpu *.psxgpu.zst *.psxgpu.xz)</translation>
+        <translation type="unfinished">Todos os tipos (*.bin *.img *.iso *.cue *.chd *.cpe *.ecm *.mds *.pbp *.elf *.exe *.psexe *.ps-exe *.psx *.psf *.minipsf *.m3u *.psxgpu);;Single-Track Raw Images (*.bin *.img *.iso);;Cue Sheets (*.cue);;Imagem MAME CHD (*.chd);;Error Code Modeler Images (*.ecm);;Media Descriptor Sidecar Images (*.mds);;PlayStation EBOOTs (*.pbp *.PBP);;Executaveis do PlayStation (*.cpe *.elf *.exe *.psexe *.ps-exe, *.psx);;Formato portatil de audio (*.psf *.minipsf);;Playlists (*.m3u);;PSX GPU Dumps (*.psxgpu *.psxgpu.zst *.psxgpu.xz)</translation>
     </message>
     <message>
         <source>%1 (%2)</source>
@@ -21331,11 +21314,11 @@ The saves will not be recoverable.</source>
     </message>
     <message>
         <source>&amp;Ascending</source>
-        <translation>Ascendente</translation>
+        <translation type="unfinished">Ascendente</translation>
     </message>
     <message>
         <source>&amp;Descending</source>
-        <translation>Decrescente</translation>
+        <translation type="unfinished">Decrescente</translation>
     </message>
     <message>
         <source>Small Icons</source>
@@ -21443,7 +21426,7 @@ Esta ação não poderá ser desfeita.</translation>
     </message>
     <message>
         <source>&amp;Apply Cheat</source>
-        <translation>Aplicar trapaça</translation>
+        <translation type="unfinished">Aplicar trapaça</translation>
     </message>
     <message>
         <source>A resume save state was found for this game, but it is corrupted and cannot be loaded:
@@ -21581,7 +21564,7 @@ Deseja excluir o save state e iniciar o jogo mesmo assim?</translation>
     </message>
     <message>
         <source>Pinky Pals</source>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Grey Matter</source>
@@ -21593,7 +21576,7 @@ Deseja excluir o save state e iniciar o jogo mesmo assim?</translation>
     </message>
     <message>
         <source>Dark Ocean</source>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Dark Ruby</source>
@@ -21605,12 +21588,11 @@ Deseja excluir o save state e iniciar o jogo mesmo assim?</translation>
     </message>
     <message>
         <source>Midnight Amber</source>
-        <translatorcomment>No need translation or adapt in Pt-br</translatorcomment>
-        <translation>Midnight Amber</translation>
+        <translation></translation>
     </message>
     <message>
         <source>QDarkStyle</source>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Save State For Resume</source>
@@ -21676,7 +21658,7 @@ Deseja excluir o save state e iniciar o jogo mesmo assim?</translation>
     </message>
     <message>
         <source>Failed to load Media Foundation libraries: </source>
-        <translation>Falha ao carregar bibliotecas de mídia:</translation>
+        <translation>Falha ao carregar bibliotecas de mídia: </translation>
     </message>
     <message>
         <source>MPEG-4 Part 14</source>
@@ -21708,14 +21690,15 @@ This build of DuckStation requires FFmpeg v{}, with library versions:
   libswscale: {}
   libswresample: {}
 </source>
-        <translation>FFmpeg não foi encontrado ou não está em sua versão atual.
+        <translation>O FFmpeg não foi encontrado ou não é a versão correta.
 Você pode baixar o FFmpeg em {}.
-Esta versão do DuckStation requer o FFmpeg {}, com as seguintes versões de biblioteca:
+Esta versão do DuckStation requer o FFmpeg v{}, com as seguintes versões de biblioteca:
   libavcodec: {}
   libavformat: {}
   libavutil: {}
   libswscale: {}
-  libswresample: {}</translation>
+  libswresample: {}
+</translation>
     </message>
     <message>
         <source>Audio codec &apos;{0}&apos; does not support {1} Hz samples, using {2} Hz.</source>
@@ -21739,7 +21722,7 @@ Esta versão do DuckStation requer o FFmpeg {}, com as seguintes versões de bib
     <message>
         <source>FFmpeg</source>
         <comment>MediaCaptureBackend</comment>
-        <translation></translation>
+        <translation>FFmpeg</translation>
     </message>
 </context>
 <context>
@@ -22027,8 +22010,8 @@ Erro: {1}</translation>
     <message numerus="yes">
         <source>%n block(s) free</source>
         <translation>
+            <numerusform>%n bloco livre</numerusform>
             <numerusform>%n bloco(s) livre</numerusform>
-            <numerusform></numerusform>
         </translation>
     </message>
     <message>
@@ -22191,7 +22174,7 @@ Erro: {1}</translation>
     </message>
     <message>
         <source>Enable Global Save States</source>
-        <translation></translation>
+        <translation>Ativar salvamentos globais</translation>
     </message>
     <message>
         <source>Unchecked</source>
@@ -22213,8 +22196,8 @@ Erro: {1}</translation>
         <source>Current Multitap Mode: %1 (%n Cards)</source>
         <comment>Card Count</comment>
         <translation>
-            <numerusform>Modo Multitap Atual: %1 (%n Cartões)</numerusform>
-            <numerusform></numerusform>
+            <numerusform>Modo multitap atual: %1 (%n cartão)</numerusform>
+            <numerusform>Modo multitap atual: %1 (%n cartões)</numerusform>
         </translation>
     </message>
     <message>
@@ -22254,11 +22237,11 @@ Erro: {1}</translation>
     </message>
     <message>
         <source>VRAM</source>
-        <translation></translation>
+        <translation>VRAM</translation>
     </message>
     <message>
         <source>SPU RAM</source>
-        <translation></translation>
+        <translation>SPU RAM</translation>
     </message>
     <message>
         <source>Search</source>
@@ -22282,11 +22265,11 @@ Erro: {1}</translation>
     </message>
     <message>
         <source>Hexadecimal</source>
-        <translation></translation>
+        <translation>Hexadecimal</translation>
     </message>
     <message>
         <source>Octal</source>
-        <translation></translation>
+        <translation>Octal</translation>
     </message>
     <message>
         <source>Unsigned Byte:</source>
@@ -22294,7 +22277,7 @@ Erro: {1}</translation>
     </message>
     <message>
         <source>Little Endian</source>
-        <translation></translation>
+        <translation>Little endian</translation>
     </message>
     <message>
         <source>Big Endian</source>
@@ -22302,7 +22285,7 @@ Erro: {1}</translation>
     </message>
     <message>
         <source>Unsigned Halfword:</source>
-        <translation></translation>
+        <translation>Meia-palavra:</translation>
     </message>
     <message>
         <source>32-Bit Float:</source>
@@ -22310,11 +22293,11 @@ Erro: {1}</translation>
     </message>
     <message>
         <source>Unsigned Doubleword:</source>
-        <translation></translation>
+        <translation>Palavra dupla:</translation>
     </message>
     <message>
         <source>UTF-8 String:</source>
-        <translation></translation>
+        <translation>UTF-8 String:</translation>
     </message>
     <message>
         <source>64-Bit Float:</source>
@@ -22322,19 +22305,19 @@ Erro: {1}</translation>
     </message>
     <message>
         <source>Unsigned Word:</source>
-        <translation></translation>
+        <translation>Não assinada:</translation>
     </message>
     <message>
         <source>Signed Word:</source>
-        <translation></translation>
+        <translation>Palavra assinada:</translation>
     </message>
     <message>
         <source>Signed Halfword:</source>
-        <translation></translation>
+        <translation>Meia palavra atribuída:</translation>
     </message>
     <message>
         <source>Signed Doubleword:</source>
-        <translation></translation>
+        <translation>Palavra dupla assinada:</translation>
     </message>
     <message>
         <source>Enter memory address:</source>
@@ -22413,19 +22396,20 @@ Erro: {1}</translation>
     </message>
     <message>
         <source>Equal to Value</source>
-        <translation>Equivale a...</translation>
+        <translatorcomment>De onde eu tirei essas redicências nota: não traduzir á noite mais.</translatorcomment>
+        <translation>Equivale a</translation>
     </message>
     <message>
         <source>Not Equal to Value</source>
-        <translation>Diferente de...</translation>
+        <translation>Diferente de</translation>
     </message>
     <message>
         <source>Greater Than Value</source>
-        <translation>Maior que...</translation>
+        <translation>Maior que</translation>
     </message>
     <message>
         <source>Greater or Equal to Value</source>
-        <translation>Maior ou igual...</translation>
+        <translation>Maior ou igual</translation>
     </message>
     <message>
         <source>Freeze Selected Entries</source>
@@ -22437,23 +22421,23 @@ Erro: {1}</translation>
     </message>
     <message>
         <source>Less Than Value</source>
-        <translation>Menor que...</translation>
+        <translation>Menor que</translation>
     </message>
     <message>
         <source>Less or Equal to Value</source>
-        <translation>Menor ou igual...</translation>
+        <translation>Menor ou igual</translation>
     </message>
     <message>
         <source>Increased By Value</source>
-        <translation>Aumentado por...</translation>
+        <translation>Aumentado por</translation>
     </message>
     <message>
         <source>Decreased By Value</source>
-        <translation>Diminuir por...</translation>
+        <translation>Diminuir por</translation>
     </message>
     <message>
         <source>Changed By Value</source>
-        <translation>Alterado por...</translation>
+        <translation>Alterado por</translation>
     </message>
     <message>
         <source>Equal to Previous Result (Unchanged Value)</source>
@@ -23057,7 +23041,7 @@ Erro: {1}</translation>
     </message>
     <message>
         <source>%</source>
-        <translation></translation>
+        <translation>%</translation>
     </message>
     <message>
         <source>Display Margins:</source>
@@ -23394,26 +23378,26 @@ Erro: {1}</translation>
     </message>
     <message>
         <source>Select</source>
-        <translation></translation>
+        <translation>Select</translation>
     </message>
     <message>
         <source>Start</source>
-        <translation></translation>
+        <translation>Start</translation>
     </message>
 </context>
 <context>
     <name>PostProcessing</name>
     <message>
         <source>GLSL</source>
-        <translation></translation>
+        <translation>GLSL</translation>
     </message>
     <message>
         <source>ReShade</source>
-        <translation></translation>
+        <translation>ReShade</translation>
     </message>
     <message>
         <source>Slang</source>
-        <translation></translation>
+        <translation>Slang</translation>
     </message>
     <message>
         <source>Unknown Error</source>
@@ -23531,15 +23515,15 @@ Erro: {1}</translation>
     </message>
     <message>
         <source>X:</source>
-        <translation></translation>
+        <translation>X:</translation>
     </message>
     <message>
         <source> pixels</source>
-        <translation></translation>
+        <translation> pixels</translation>
     </message>
     <message>
         <source>Y:</source>
-        <translation></translation>
+        <translation>Y:</translation>
     </message>
     <message>
         <source>Display End:</source>
@@ -23650,15 +23634,15 @@ Erro: {1}</translation>
     </message>
     <message>
         <source>GLSL</source>
-        <translation></translation>
+        <translation>GLSL</translation>
     </message>
     <message>
         <source>Reshade</source>
-        <translation></translation>
+        <translation>Reshade</translation>
     </message>
     <message>
         <source>Slang</source>
-        <translation></translation>
+        <translation>Slang</translation>
     </message>
     <message>
         <source>Add</source>
@@ -23916,11 +23900,11 @@ Deseja atualizar o atalho para apontar para o local atual?</translation>
     </message>
     <message>
         <source>X</source>
-        <translation></translation>
+        <translation>X</translation>
     </message>
     <message>
         <source>Y</source>
-        <translation></translation>
+        <translation>Y</translation>
     </message>
     <message>
         <source>Back</source>
@@ -23932,7 +23916,7 @@ Deseja atualizar o atalho para apontar para o local atual?</translation>
     </message>
     <message>
         <source>Start</source>
-        <translation></translation>
+        <translation>Start</translation>
     </message>
     <message>
         <source>LeftStick</source>
@@ -23968,7 +23952,7 @@ Deseja atualizar o atalho para apontar para o local atual?</translation>
     </message>
     <message>
         <source>Misc1</source>
-        <translation></translation>
+        <translation>Misc1</translation>
     </message>
     <message>
         <source>RightPaddle1</source>
@@ -23992,23 +23976,23 @@ Deseja atualizar o atalho para apontar para o local atual?</translation>
     </message>
     <message>
         <source>Misc2</source>
-        <translation></translation>
+        <translation>Misc2</translation>
     </message>
     <message>
         <source>Misc3</source>
-        <translation></translation>
+        <translation>Misc3</translation>
     </message>
     <message>
         <source>Misc4</source>
-        <translation></translation>
+        <translation>Misc4</translation>
     </message>
     <message>
         <source>Misc5</source>
-        <translation></translation>
+        <translation>Misc5</translation>
     </message>
     <message>
         <source>Misc6</source>
-        <translation></translation>
+        <translation>Misc6</translation>
     </message>
     <message>
         <source>Cross</source>
@@ -24032,7 +24016,7 @@ Deseja atualizar o atalho para apontar para o local atual?</translation>
     </message>
     <message>
         <source>PS</source>
-        <translation></translation>
+        <translation>PS</translation>
     </message>
     <message>
         <source>Options</source>
@@ -24152,7 +24136,7 @@ Deseja atualizar o atalho para apontar para o local atual?</translation>
     </message>
     <message>
         <source>SDL-{0}  {1}</source>
-        <translation></translation>
+        <translation>SDL-{0}  {1}</translation>
     </message>
     <message>
         <source>SDL-{0}/{1}</source>
@@ -24160,7 +24144,7 @@ Deseja atualizar o atalho para apontar para o local atual?</translation>
     </message>
     <message>
         <source>SDL-{0}/Hat{1}{2}</source>
-        <translation></translation>
+        <translation>SDL-{0}/Hat{1}{2}</translation>
     </message>
     <message>
         <source>SmallMotor</source>
@@ -24184,7 +24168,7 @@ Deseja atualizar o atalho para apontar para o local atual?</translation>
     </message>
     <message>
         <source>SDL-{0}/{1}{2}{3}</source>
-        <translation></translation>
+        <translation>SDL-{0}/{1}{2}{3}</translation>
     </message>
 </context>
 <context>
@@ -24220,7 +24204,7 @@ Deseja atualizar o atalho para apontar para o local atual?</translation>
     </message>
     <message>
         <source>{} ({})</source>
-        <translation></translation>
+        <translation>{} ({})</translation>
     </message>
     <message>
         <source>Empty</source>
@@ -24461,27 +24445,27 @@ Deseja criar esse diretório?</translation>
     <message>
         <source>Direct3D 11</source>
         <comment>GPURenderer</comment>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Direct3D 12</source>
         <comment>GPURenderer</comment>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Metal</source>
         <comment>GPURenderer</comment>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Vulkan</source>
         <comment>GPURenderer</comment>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>OpenGL</source>
         <comment>GPURenderer</comment>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Software</source>
@@ -24821,17 +24805,17 @@ Deseja criar esse diretório?</translation>
     <message>
         <source>NTSC-J</source>
         <comment>DiscRegion</comment>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>NTSC-U/C</source>
         <comment>DiscRegion</comment>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>PAL</source>
         <comment>DiscRegion</comment>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>2MB (Standard)</source>
@@ -24841,7 +24825,7 @@ Deseja criar esse diretório?</translation>
     <message>
         <source>4MB</source>
         <comment>CPURAMSize</comment>
-        <translation>4MB</translation>
+        <translation></translation>
     </message>
     <message>
         <source>4MB (Forced)</source>
@@ -24851,7 +24835,7 @@ Deseja criar esse diretório?</translation>
     <message>
         <source>8MB</source>
         <comment>CPURAMSize</comment>
-        <translation>8MB</translation>
+        <translation></translation>
     </message>
     <message>
         <source>8MB (Forced)</source>
@@ -24861,7 +24845,7 @@ Deseja criar esse diretório?</translation>
     <message>
         <source>16MB</source>
         <comment>CPURAMSize</comment>
-        <translation>16MB</translation>
+        <translation></translation>
     </message>
     <message>
         <source>16MB (Forced)</source>
@@ -24876,7 +24860,7 @@ Deseja criar esse diretório?</translation>
     <message>
         <source>2MB</source>
         <comment>GPUVRAMSize</comment>
-        <translation>2MB</translation>
+        <translation></translation>
     </message>
     <message>
         <source>2MB (Forced)</source>
@@ -24916,12 +24900,12 @@ Deseja criar esse diretório?</translation>
     <message>
         <source>NTSC (60 Hz)</source>
         <comment>ForceVideoTiming</comment>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>PAL (50 Hz)</source>
         <comment>ForceVideoTiming</comment>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Nearest-Neighbor</source>
@@ -25006,17 +24990,17 @@ Deseja criar esse diretório?</translation>
     <message>
         <source>PNG</source>
         <comment>DisplayScreenshotFormat</comment>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>JPEG</source>
         <comment>DisplayScreenshotFormat</comment>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>WebP</source>
         <comment>DisplayScreenshotFormat</comment>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Timestamp</source>
@@ -25226,12 +25210,12 @@ Deseja criar esse diretório?</translation>
     <message>
         <source>SDL</source>
         <comment>AudioBackend</comment>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>XAudio2</source>
         <comment>AudioBackend</comment>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Off (Noisy)</source>
@@ -25369,7 +25353,7 @@ Deseja criar esse diretório?</translation>
     </message>
     <message>
         <source>&lt;strong&gt;Achievement Settings&lt;/strong&gt;&lt;hr&gt;DuckStation uses RetroAchievements as an achievement database and for tracking progress. To use achievements, please sign up for an account at &lt;a href=&quot;%1&quot;&gt;%1&lt;/a&gt;. To view the achievement list in-game, press the hotkey for &lt;strong&gt;Open Pause Menu&lt;/strong&gt; and select &lt;strong&gt;Achievements&lt;/strong&gt; from the menu. Mouse over an option for additional information, and Shift+Wheel to scroll this panel.</source>
-        <translation>Configurações de conquistas DuckStation usa o sistema do RetroAchievements como um banco de dados de conquistas bem como para acompanhar o seu progresso. Para usar as conquistas, crie sua conta em&lt;a href=&quot;%1&quot;&gt;%1&lt;/a&gt;Para visualizar a lista de conquistas no jogo, pressione a tecla de atalho para abrir menu de pausa e escolha conquistas a partir do menu. Passe o ponteiro do mouse sobre a opção para obter informações adicionais e pressione Shift+barra de rolagem do mouse para rolar esse painel.</translation>
+        <translation>&lt;strong&gt;Configurações de conquistas&lt;/strong&gt;&lt;hr&gt;DuckStation utiliza o retroachievements como base de dados de conquistas e para acompanhar o seu progresso. Para usar as conquistas, crie uma conta em &lt;a href=&quot;%1&quot;&gt;%1&lt;/a&gt;. Para visualizar a lista de conquistas durante o jogo, pressione a tecla de atalho para &lt;strong&gt;Abrir menu de pausa&lt;/strong&gt; e selecione &lt;strong&gt;Conquistas&lt;/strong&gt; no menu. Passe o cursor sobre uma opção para obter mais informações e utilize Shift + roda do mouse para rolar este painel.</translation>
     </message>
     <message>
         <source>Capture</source>
@@ -25508,7 +25492,7 @@ Deseja continuar?</translation>
     </message>
     <message>
         <source>RetroAchievements</source>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Interface Selection</source>
@@ -25520,7 +25504,7 @@ Deseja continuar?</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;h1 style=&quot; margin-top:18px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-size:xx-large; font-weight:700;&quot;&gt;Welcome to DuckStation!&lt;/span&gt;&lt;/h1&gt;&lt;p&gt;This wizard will help guide you through the configuration steps required to use the application. It is recommended if this is your first time installing DuckStation that you view the setup guide at &lt;a href=&quot;https://github.com/stenzek/duckstation#downloading-and-running&quot;&gt;https://github.com/stenzek/duckstation#downloading-and-running&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;By default, DuckStation will connect to the server at &lt;a href=&quot;https://github.com/&quot;&gt;github.com&lt;/a&gt; to check for updates, and if available and confirmed, download update packages from &lt;a href=&quot;https://github.com/&quot;&gt;github.com&lt;/a&gt;. If you do not wish for DuckStation to make any network connections on startup, you should uncheck the Automatic Updates option now. The Automatic Update setting can be changed later at any time in Interface Settings.&lt;/p&gt;&lt;p&gt;Please choose a language and theme to begin.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;h1 style=&quot; margin-top:18px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-size:xx-large; font-weight:700;&quot;&gt;Bem-vindo ao DuckStation!&lt;/span&gt;&lt;/h1&gt;&lt;p&gt;Este assistente ajudará a guiá-lo através das etapas de configuração necessárias para usar o aplicativo. Se esta for a primeira vez que você instala o emulador, recomendamos que consulte o guia de configuração em &lt;a href=&quot;https://github.com/stenzek/duckstation#downloading-and-running&quot;&gt;https://github.com/stenzek/duckstation#downloading-and-running&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;Por padrão, o DuckStation se conectará ao site &lt;a href=&quot;https://github.com/&quot;&gt;github.com&lt;/a&gt; para verificar se há atualizações disponíveis. Se você não deseja que o DuckStation faça nenhuma conexão de rede na inicialização, você deverá desmarcar a opção Atualizações Automáticas. A configuração de atualização automática pode ser alteradas posteriormente nas configurações da interface.&lt;/p&gt;&lt;p&gt;Escolha um idioma e um tema para começar..&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation type="unfinished">&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;h1 style=&quot; margin-top:18px; margin-bottom:12px; margin-left:0px; margin-right:0px; -qt-block-indent:0; text-indent:0px;&quot;&gt;&lt;span style=&quot; font-size:xx-large; font-weight:700;&quot;&gt;Bem-vindo ao DuckStation!&lt;/span&gt;&lt;/h1&gt;&lt;p&gt;Este assistente ajudará a guiá-lo através das etapas de configuração necessárias para usar o aplicativo. Se esta for a primeira vez que você instala o emulador, recomendamos que consulte o guia de configuração em &lt;a href=&quot;https://github.com/stenzek/duckstation#downloading-and-running&quot;&gt;https://github.com/stenzek/duckstation#downloading-and-running&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;Por padrão, o DuckStation se conectará ao site &lt;a href=&quot;https://github.com/&quot;&gt;github.com&lt;/a&gt; para verificar se há atualizações disponíveis. Se você não deseja que o DuckStation faça nenhuma conexão de rede na inicialização, você deverá desmarcar a opção Atualizações Automáticas. A configuração de atualização automática pode ser alteradas posteriormente nas configurações da interface.&lt;/p&gt;&lt;p&gt;Escolha um idioma e um tema para começar..&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Language:</source>
@@ -25620,7 +25604,7 @@ Deseja continuar?</translation>
     </message>
     <message>
         <source>Setting this beyond 1x will enhance the resolution of rendered 3D polygons and lines. Only applies to the hardware backends. &lt;br&gt;This option is usually safe, with most games looking fine at higher resolutions. Higher resolutions require a more powerful GPU.</source>
-        <translation>Aumentar a resolução para mais de 1x aumentará a resolução dos polígonos e linhas em jogos 3D. Só é utilizável quando usado com placas de vídeo dedicadas. Geralmente é seguro ativar esta opção deixando assim a maior parte dos jogos com visual muito melhor em resoluções mais altas porém utiliza mais da sua placa de vídeo.</translation>
+        <translation type="unfinished">Aumentar a resolução para mais de 1x aumentará a resolução dos polígonos e linhas em jogos 3D. Só é utilizável quando usado com placas de vídeo dedicadas. Geralmente é seguro ativar esta opção deixando assim a maior parte dos jogos com visual muito melhor em resoluções mais altas porém utiliza mais da sua placa de vídeo.</translation>
     </message>
     <message>
         <source>Texture Filtering:</source>
@@ -25628,7 +25612,7 @@ Deseja continuar?</translation>
     </message>
     <message>
         <source>Smooths out the blockiness of magnified textures on 3D objects by using filtering. &lt;br&gt;Will have a greater effect on higher resolution scales.</source>
-        <translation>Suaviza artefatos de texturas ampliadas em objetos 2D. Esse filtro se aplica somente a sprites e outros elementos 2D, como o HUD (elementos exibidos em tela).</translation>
+        <translation type="unfinished">Suaviza artefatos de texturas ampliadas em objetos 2D. Esse filtro se aplica somente a sprites e outros elementos 2D, como o HUD (elementos exibidos em tela).</translation>
     </message>
     <message>
         <source>Sprite Texture Filtering:</source>
@@ -25668,7 +25652,7 @@ Deseja continuar?</translation>
     </message>
     <message>
         <source>Scales vertex positions in screen-space to a widescreen aspect ratio, essentially increasing the field of view from 4:3 to the chosen display aspect ratio in 3D games. &lt;b&gt;&lt;u&gt;May not be compatible with all games.&lt;/u&gt;&lt;/b&gt;</source>
-        <translation>Dimensiona as posições dos vértices no espaço da tela para uma proporção de tela panorâmica (widescreen), essencialmente aumentando o campo de visão de 4:3 para a proporção de tela escolhida em jogos 3D. &lt;b&gt;&lt;u&gt;Pode não ser compatível com todos os jogos.</translation>
+        <translation type="unfinished">Dimensiona as posições dos vértices no espaço da tela para uma proporção de tela panorâmica (widescreen), essencialmente aumentando o campo de visão de 4:3 para a proporção de tela escolhida em jogos 3D. &lt;b&gt;&lt;u&gt;Pode não ser compatível com todos os jogos.</translation>
     </message>
     <message>
         <source>Widescreen Rendering</source>
@@ -25684,7 +25668,7 @@ Deseja continuar?</translation>
     </message>
     <message>
         <source>Dithering:</source>
-        <translation></translation>
+        <translation type="unfinished"></translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;DuckStation requires a PS1 or PS2 BIOS in order to run.&lt;/p&gt;&lt;p&gt;For legal reasons, you must obtain a BIOS &lt;span style=&quot; font-weight:700;&quot;&gt;from an actual PS1/PS2 unit that you own&lt;/span&gt; (borrowing doesn&apos;t count). You should use Caetla or another utility to create an image from your console&apos;s BIOS ROM on your PC.&lt;/p&gt;&lt;p&gt;Once you have dumped the BIOS from your console, you can click the &amp;quot;Install BIOS&amp;quot; button below to add this image to DuckStation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
@@ -25712,7 +25696,7 @@ Deseja continuar?</translation>
     </message>
     <message>
         <source>Controls how dithering is applied in the emulated GPU. True Color disables dithering and produces the nicest looking gradients. Scaled options make the dither pattern less noticeable at higher resolutions. Shader Blending options perform blending in software, and are more accurate but have a &lt;strong&gt;significant&lt;/strong&gt; performance penalty.</source>
-        <translation>Controla como o pontilhamento na imagem é aplicado na GPU emulada. A opção Cores reais desativa o pontilhamento e produz os gradientes de aparência mais agradável. As opções em escala tornam o padrão de pontilhamento menos perceptível em resoluções mais altas. As opções Mistura e Sombreamento realizam a mistura no software e são mais precisas, mas têm uma penalidade de desempenho significativa.</translation>
+        <translation type="unfinished">Controla como o pontilhamento na imagem é aplicado na GPU emulada. A opção Cores reais desativa o pontilhamento e produz os gradientes de aparência mais agradável. As opções em escala tornam o padrão de pontilhamento menos perceptível em resoluções mais altas. As opções Mistura e Sombreamento realizam a mistura no software e são mais precisas, mas têm uma penalidade de desempenho significativa.</translation>
     </message>
     <message>
         <source>FMV Scaling:</source>
@@ -25860,7 +25844,7 @@ Todas as alterações foram salvas e o assistente será executado novamente na p
     <message numerus="yes">
         <source>%n BIOS images found. You can install additional BIOS images if desired.</source>
         <comment>BIOS Count</comment>
-        <translation>
+        <translation type="unfinished">
             <numerusform>%n imagens de BIOS encontradas. Você pode instalar imagens de BIOS adicionais, se desejar.</numerusform>
             <numerusform></numerusform>
         </translation>
@@ -26409,8 +26393,8 @@ Um cartão de memória compartilhado será usado.</translation>
     <message numerus="yes">
         <source>You cannot pause until another %n second(s) have passed.</source>
         <translation>
+            <numerusform>Você não pode pausar até que mais %n segundo tenham se passado.</numerusform>
             <numerusform>Você não pode pausar até que mais %n segundo(s) tenham se passado.</numerusform>
-            <numerusform></numerusform>
         </translation>
     </message>
     <message>
@@ -26494,15 +26478,15 @@ Por motivos legais, você deve obter o BIOS de um console PS1/PS2 que seja de su
     </message>
     <message>
         <source>&amp;Settings</source>
-        <translation>&amp;Configurações</translation>
+        <translation>Configurações</translation>
     </message>
     <message>
         <source>Enable BIOS &amp;TTY Logging</source>
-        <translation>Habilitar registro &amp;TTY</translation>
+        <translation>Habilitar registro TTY</translation>
     </message>
     <message>
         <source>Show &amp;Timestamps</source>
-        <translation>Mostrar &amp;registros de data e hora</translation>
+        <translation>Mostrar registros de data e hora</translation>
     </message>
 </context>
 <context>
@@ -26549,11 +26533,11 @@ Por motivos legais, você deve obter o BIOS de um console PS1/PS2 que seja de su
     </message>
     <message>
         <source>px</source>
-        <translation></translation>
+        <translation>px</translation>
     </message>
     <message>
         <source>x</source>
-        <translation></translation>
+        <translation>x</translation>
     </message>
     <message>
         <source>Maximum Write Splits:</source>
@@ -26668,7 +26652,7 @@ Por motivos legais, você deve obter o BIOS de um console PS1/PS2 que seja de su
     </message>
     <message>
         <source>Start</source>
-        <translation></translation>
+        <translation>Start</translation>
     </message>
     <message>
         <source>Back</source>
@@ -26704,7 +26688,7 @@ Por motivos legais, você deve obter o BIOS de um console PS1/PS2 que seja de su
     </message>
     <message>
         <source>Y</source>
-        <translation></translation>
+        <translation>Y</translation>
     </message>
     <message>
         <source>Guide</source>
@@ -26712,7 +26696,7 @@ Por motivos legais, você deve obter o BIOS de um console PS1/PS2 que seja de su
     </message>
     <message>
         <source>XInput-{0}  {1}</source>
-        <translation></translation>
+        <translation>XInput-{0}  {1}</translation>
     </message>
     <message>
         <source>XInput-{0}/{1}</source>
@@ -26720,7 +26704,7 @@ Por motivos legais, você deve obter o BIOS de um console PS1/PS2 que seja de su
     </message>
     <message>
         <source>XInput-{0}/{1}{2}</source>
-        <translation></translation>
+        <translation>XInput-{0}/{1}{2}</translation>
     </message>
     <message>
         <source>SmallMotor</source>
