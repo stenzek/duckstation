@@ -26,6 +26,7 @@
 #include "common/log.h"
 #include "common/path.h"
 #include "common/string_util.h"
+#include "common/threading.h"
 #include "common/timer.h"
 
 #include "IconsEmoji.h"
@@ -40,8 +41,10 @@
 #endif
 
 #include <algorithm>
+#include <atomic>
 #include <cmath>
 #include <limits>
+#include <mutex>
 #include <numeric>
 #include <unordered_set>
 
@@ -144,8 +147,8 @@ struct TextureReplacementSubImage
   GSVector4i dst_rect;
   GSVector4i src_rect;
   GPUTexture* texture;
-  float scale_x;
-  float scale_y;
+  const std::string* path;
+  GSVector2i size;
   bool invert_alpha;
 };
 
@@ -276,6 +279,9 @@ static Source* CreateSource(SourceKey key);
 static HashCacheKey GetHashCacheKey(SourceKey key, HashType tex_hash, HashType pal_hash);
 static HashCacheEntry* LookupHashCache(SourceKey key, HashType tex_hash, HashType pal_hash);
 static void ApplyTextureReplacements(SourceKey key, HashType tex_hash, HashType pal_hash, HashCacheEntry* entry);
+static void ComposeTextureReplacements(HashCacheEntry* entry, std::vector<TextureReplacementSubImage>& subimages);
+static void ProcessAsyncReplacementLoads();
+static void FlushAsyncReplacementLoads();
 static void RemoveFromHashCache(HashCacheEntry* entry, SourceKey key, HashType tex_hash, HashType pal_hash);
 static void RemoveFromHashCache(HashCache::iterator it);
 static void ClearHashCache();
@@ -337,6 +343,7 @@ static void LoadTextureReplacementAliases(const ryml::ConstNodeRef& root, bool l
 
 static const TextureReplacementImage* GetTextureReplacementImage(const std::string& path);
 static GPUTexture* GetTextureReplacementGPUImage(const std::string& path);
+static GPUTexture* UploadTextureReplacementImage(std::string path, const Image& image);
 static void CompactTextureReplacementGPUImages();
 static void PreloadReplacementTextures();
 static void PurgeUnreferencedTexturesFromCache();
@@ -571,6 +578,15 @@ struct GPUTextureCacheState
   size_t gpu_replacement_image_cache_vram_usage = 0;
   std::vector<std::pair<GPUReplacementImageCache::iterator, s32>> gpu_replacement_image_cache_purge_list;
   UnorderedStringSet failed_replacement_images;
+
+  /// Images being loaded asynchronously, and hash cache entries waiting on them.
+  UnorderedStringSet pending_replacement_images;
+  std::vector<std::pair<HashCacheKey, std::vector<TextureReplacementSubImage>>> pending_replacements;
+
+  /// Results from async image loads, written by worker threads.
+  Threading::Mutex async_load_mutex;
+  std::vector<std::pair<std::string, Image>> async_load_results;
+  std::atomic_uint32_t outstanding_async_loads{0};
 
   std::unordered_set<VRAMReplacementName, VRAMReplacementNameHash> dumped_vram_writes;
   std::unordered_set<DumpedTextureKey, DumpedTextureKeyHash> dumped_textures;
@@ -867,6 +883,9 @@ void GPUTextureCache::Shutdown(bool keep_vram_write_replacements)
 
   s_state.replacement_image_cache.clear();
   s_state.failed_replacement_images.clear();
+  FlushAsyncReplacementLoads();
+  s_state.pending_replacement_images.clear();
+  s_state.pending_replacements.clear();
   if (!keep_vram_write_replacements)
     s_state.vram_replacements.clear();
   s_state.vram_write_texture_replacements.clear();
@@ -2413,6 +2432,8 @@ void GPUTextureCache::Compact()
   const u32 max_hash_cache_size = s_state.config.max_hash_cache_entries;
   const size_t max_hash_cache_memory = static_cast<size_t>(s_state.config.max_hash_cache_vram_usage_mb) * 1048576;
 
+  ProcessAsyncReplacementLoads();
+
   bool might_need_cache_purge =
     (s_state.hash_cache.size() > max_hash_cache_size || s_state.hash_cache_memory_usage >= max_hash_cache_memory);
   if (might_need_cache_purge)
@@ -3004,10 +3025,6 @@ void GPUTextureCache::GetVRAMWriteTextureReplacements(std::vector<TextureReplace
     if (clamped_rect_in_page_space.rempty())
       continue;
 
-    GPUTexture* texture = GetTextureReplacementGPUImage(it->second.second);
-    if (!texture)
-      continue;
-
     const GSVector2i src_offset = clamped_rect_in_page_space.xy().sub32(rect_in_page_space.xy());
 
     // TODO: This fails in Wild Arms 2, writes that are wider than a page.
@@ -3015,10 +3032,9 @@ void GPUTextureCache::GetVRAMWriteTextureReplacements(std::vector<TextureReplace
     DebugAssert(clamped_rect_in_page_space.width() <= static_cast<s32>(TEXTURE_PAGE_WIDTH));
     DebugAssert(clamped_rect_in_page_space.height() <= static_cast<s32>(TEXTURE_PAGE_HEIGHT));
 
-    const GSVector2 scale = GSVector2(texture->GetSizeVec()) / GSVector2(name.GetSizeVec());
     replacements.push_back(TextureReplacementSubImage{
       clamped_rect_in_page_space, GSVector4i::xyxy(src_offset, src_offset.add32(clamped_rect_in_page_space.rsize())),
-      texture, scale.x, scale.y, name.IsSemitransparent()});
+      nullptr, &it->second.second, name.GetSizeVec(), name.IsSemitransparent()});
   }
 }
 
@@ -3072,13 +3088,8 @@ void GPUTextureCache::GetTexturePageTextureReplacements(std::vector<TextureRepla
         continue;
     }
 
-    GPUTexture* texture = GetTextureReplacementGPUImage(it->second.second);
-    if (!texture)
-      continue;
-
-    const GSVector2 scale = GSVector2(texture->GetSizeVec()) / GSVector2(name.GetSizeVec());
-    replacements.push_back(TextureReplacementSubImage{rect_in_page_space, GSVector4i::loadh(name.GetSizeVec()), texture,
-                                                      scale.x, scale.y, name.IsSemitransparent()});
+    replacements.push_back(TextureReplacementSubImage{rect_in_page_space, GSVector4i::loadh(name.GetSizeVec()), nullptr,
+                                                      &it->second.second, name.GetSizeVec(), name.IsSemitransparent()});
   }
 }
 
@@ -3390,29 +3401,31 @@ GPUTexture* GPUTextureCache::GetTextureReplacementGPUImage(const std::string& pa
   if (s_state.failed_replacement_images.contains(path))
     return nullptr;
 
-  // Need to upload it.
-  Error error;
-  std::unique_ptr<GPUTexture> tex;
-
   // Check CPU cache first.
   const auto it = s_state.replacement_image_cache.find(path);
   if (it != s_state.replacement_image_cache.end())
+    return UploadTextureReplacementImage(path, it->second);
+
+  // Need to load it.
+  Image cpu_image;
+  Error error;
+  if (!cpu_image.LoadFromFile(path.c_str(), &error))
   {
-    tex = g_gpu_device->FetchAndUploadTextureImage(it->second, GPUTexture::Flags::None, &error);
-  }
-  else
-  {
-    // Need to load it.
-    Image cpu_image;
-    if (cpu_image.LoadFromFile(path.c_str(), &error))
-      tex = g_gpu_device->FetchAndUploadTextureImage(cpu_image, GPUTexture::Flags::None, &error);
-    else
-      s_state.failed_replacement_images.emplace(path);
+    ERROR_LOG("Failed to load '{}': {}", Path::GetFileName(path), error.GetDescription());
+    s_state.failed_replacement_images.emplace(path);
+    return nullptr;
   }
 
+  return UploadTextureReplacementImage(path, cpu_image);
+}
+
+GPUTexture* GPUTextureCache::UploadTextureReplacementImage(std::string path, const Image& image)
+{
+  Error error;
+  std::unique_ptr<GPUTexture> tex = g_gpu_device->FetchAndUploadTextureImage(image, GPUTexture::Flags::None, &error);
   if (!tex)
   {
-    ERROR_LOG("Failed to load/upload '{}': {}", Path::GetFileName(path), error.GetDescription());
+    ERROR_LOG("Failed to upload '{}': {}", Path::GetFileName(path), error.GetDescription());
     return nullptr;
   }
 
@@ -3422,7 +3435,8 @@ GPUTexture* GPUTextureCache::GetTextureReplacementGPUImage(const std::string& pa
   VERBOSE_LOG("Uploaded '{}': {}x{} {} {:.2f} KB", Path::GetFileName(path), tex->GetWidth(), tex->GetHeight(),
               GPUTexture::GetFormatName(tex->GetFormat()), static_cast<float>(vram_usage) / 1024.0f);
 
-  return s_state.gpu_replacement_image_cache.emplace(path, std::make_pair(std::move(tex), System::GetFrameNumber()))
+  return s_state.gpu_replacement_image_cache
+    .emplace(std::move(path), std::make_pair(std::move(tex), System::GetFrameNumber()))
     .first->second.first.get();
 }
 
@@ -3724,6 +3738,9 @@ void GPUTextureCache::ReloadTextureReplacements(bool show_info, bool show_info_i
   s_state.dumped_textures.clear();
   s_state.dumped_vram_writes.clear();
   s_state.failed_replacement_images.clear();
+  FlushAsyncReplacementLoads();
+  s_state.pending_replacement_images.clear();
+  s_state.pending_replacements.clear();
   s_state.vram_replacements.clear();
   s_state.vram_write_texture_replacements.clear();
   s_state.texture_page_texture_replacements.clear();
@@ -3843,12 +3860,77 @@ void GPUTextureCache::ApplyTextureReplacements(SourceKey key, HashType tex_hash,
   if (subimages.empty())
     return;
 
-  float max_scale_x = subimages[0].scale_x, max_scale_y = subimages[0].scale_y;
-  for (size_t i = 0; i < subimages.size(); i++)
+  if (g_gpu_settings.texture_replacements.async_texture_loading)
   {
-    max_scale_x = std::max(max_scale_x, subimages[i].scale_x);
-    max_scale_y = std::max(max_scale_y, subimages[i].scale_y);
+    // Kick off loads for any images that aren't resident yet, and compose once they've all arrived.
+    bool deferred = false;
+    for (const TextureReplacementSubImage& si : subimages)
+    {
+      const std::string& path = *si.path;
+      if (s_state.gpu_replacement_image_cache.contains(path) || s_state.replacement_image_cache.contains(path) ||
+          s_state.failed_replacement_images.contains(path))
+      {
+        continue;
+      }
+
+      deferred = true;
+      if (!s_state.pending_replacement_images.emplace(path).second)
+        continue;
+
+      s_state.outstanding_async_loads.fetch_add(1, std::memory_order_acq_rel);
+      Host::QueueAsyncTask([path = std::string(path)]() mutable {
+        Image image;
+        Error error;
+        if (!image.LoadFromFile(path.c_str(), &error))
+          ERROR_LOG("Failed to load '{}': {}", Path::GetFileName(path), error.GetDescription());
+
+        {
+          const std::unique_lock lock(s_state.async_load_mutex);
+          s_state.async_load_results.emplace_back(std::move(path), std::move(image));
+        }
+
+        s_state.outstanding_async_loads.fetch_sub(1, std::memory_order_acq_rel);
+        s_state.outstanding_async_loads.notify_all();
+      });
+    }
+
+    if (deferred)
+    {
+      const HashCacheKey hkey = GetHashCacheKey(key, tex_hash, pal_hash);
+      const auto it =
+        std::ranges::find_if(s_state.pending_replacements, [&hkey](const auto& it) { return (it.first == hkey); });
+      if (it != s_state.pending_replacements.end())
+        it->second = std::move(subimages);
+      else
+        s_state.pending_replacements.emplace_back(hkey, std::move(subimages));
+      return;
+    }
   }
+
+  ComposeTextureReplacements(entry, subimages);
+}
+
+void GPUTextureCache::ComposeTextureReplacements(HashCacheEntry* entry,
+                                                 std::vector<TextureReplacementSubImage>& subimages)
+{
+  // Resolve the replacement textures, dropping any that failed to load.
+  float max_scale_x = 0.0f, max_scale_y = 0.0f;
+  for (auto it = subimages.begin(); it != subimages.end();)
+  {
+    it->texture = GetTextureReplacementGPUImage(*it->path);
+    if (!it->texture)
+    {
+      it = subimages.erase(it);
+      continue;
+    }
+
+    const GSVector2 scale = GSVector2(it->texture->GetSizeVec()) / GSVector2(it->size);
+    max_scale_x = std::max(max_scale_x, scale.x);
+    max_scale_y = std::max(max_scale_y, scale.y);
+    ++it;
+  }
+  if (subimages.empty())
+    return;
 
   // Clamp to max texture size
   const float max_possible_scale =
@@ -3882,8 +3964,7 @@ void GPUTextureCache::ApplyTextureReplacements(SourceKey key, HashType tex_hash,
     return;
   }
 
-  GL_SCOPE_FMT("ApplyTextureReplacements({:016X}, {:016X}) => {}x{}", tex_hash, pal_hash, replacement_tex->GetWidth(),
-               replacement_tex->GetHeight());
+  GL_SCOPE_FMT("ComposeTextureReplacements() => {}x{}", replacement_tex->GetWidth(), replacement_tex->GetHeight());
 
   // TODO: Use rects instead of fullscreen tris, maybe avoid the copy..
   g_gpu_device->InvalidateRenderTarget(s_state.replacement_texture_render_target.get());
@@ -3905,9 +3986,10 @@ void GPUTextureCache::ApplyTextureReplacements(SourceKey key, HashType tex_hash,
     GL_INS_FMT("Blit {}x{} replacement from {} to {}", si.texture->GetWidth(), si.texture->GetHeight(), si.src_rect,
                si.dst_rect);
 
-    const GSVector4 src_rect = (GSVector4(GSVector4i::xyxy(si.src_rect.xy(), si.src_rect.rsize())) *
-                                GSVector4::xyxy(GSVector2(si.scale_x, si.scale_y))) /
-                               GSVector4(GSVector4i::xyxy(si.texture->GetSizeVec()));
+    const GSVector2 scale = GSVector2(si.texture->GetSizeVec()) / GSVector2(si.size);
+    const GSVector4 src_rect =
+      (GSVector4(GSVector4i::xyxy(si.src_rect.xy(), si.src_rect.rsize())) * GSVector4::xyxy(scale)) /
+      GSVector4(GSVector4i::xyxy(si.texture->GetSizeVec()));
     const GSVector4i dst_rect = GSVector4i(GSVector4(si.dst_rect) * max_scale_v);
     texture_size = GSVector2(si.texture->GetSizeVec());
     GSVector4::store<true>(&uniforms[0], src_rect);
@@ -3928,4 +4010,73 @@ void GPUTextureCache::ApplyTextureReplacements(SourceKey key, HashType tex_hash,
   entry->texture = std::move(replacement_tex);
 
   static_cast<GPU_HW*>(VideoThread::GetGPUBackend())->RestoreDeviceContext();
+}
+
+void GPUTextureCache::ProcessAsyncReplacementLoads()
+{
+  std::vector<std::pair<std::string, Image>> results;
+  {
+    const std::unique_lock lock(s_state.async_load_mutex);
+    results = std::move(s_state.async_load_results);
+    s_state.async_load_results = {};
+  }
+  if (results.empty())
+    return;
+
+  for (auto& [path, image] : results)
+  {
+    // Ignore stale results from before the replacements were reloaded.
+    const auto it = s_state.pending_replacement_images.find(path);
+    if (it == s_state.pending_replacement_images.end())
+      continue;
+    s_state.pending_replacement_images.erase(it);
+
+    if (image.IsValid())
+    {
+      VERBOSE_LOG("Loaded '{}': {}x{} {}", Path::GetFileName(path), image.GetWidth(), image.GetHeight(),
+                  Image::GetFormatName(image.GetFormat()));
+      UploadTextureReplacementImage(std::move(path), image);
+    }
+    else
+    {
+      s_state.failed_replacement_images.emplace(std::move(path));
+    }
+  }
+
+  for (auto it = s_state.pending_replacements.begin(); it != s_state.pending_replacements.end();)
+  {
+    if (std::ranges::any_of(it->second, [](const TextureReplacementSubImage& si) {
+          return s_state.pending_replacement_images.contains(*si.path);
+        }))
+    {
+      ++it;
+      continue;
+    }
+
+    // Entry might have been evicted while the images were loading.
+    const auto hcit = s_state.hash_cache.find(it->first);
+    if (hcit != s_state.hash_cache.end())
+    {
+      HashCacheEntry* entry = &hcit->second;
+      s_state.hash_cache_memory_usage -= entry->texture->GetVRAMUsage();
+      ComposeTextureReplacements(entry, it->second);
+      s_state.hash_cache_memory_usage += entry->texture->GetVRAMUsage();
+
+      GPUTexture* const tex = entry->texture.get();
+      ListIterate(entry->sources, [tex](Source* src) { src->texture = tex; });
+    }
+
+    it = s_state.pending_replacements.erase(it);
+  }
+}
+
+void GPUTextureCache::FlushAsyncReplacementLoads()
+{
+  // Wait for in-flight loads, then discard their results.
+  u32 outstanding;
+  while ((outstanding = s_state.outstanding_async_loads.load(std::memory_order_acquire)) > 0)
+    s_state.outstanding_async_loads.wait(outstanding, std::memory_order_acquire);
+
+  const std::unique_lock lock(s_state.async_load_mutex);
+  s_state.async_load_results = {};
 }

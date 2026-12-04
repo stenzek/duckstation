@@ -5769,6 +5769,11 @@ void FullscreenUI::DrawGraphicsSettingsPage()
     ((texture_cache_enabled &&
       GetEffectiveBoolSetting(bsi, Settings::TEXTURE_REPLACEMENTS_SECTION_NAME, "EnableTextureReplacements", false)) ||
      GetEffectiveBoolSetting(bsi, Settings::TEXTURE_REPLACEMENTS_SECTION_NAME, "EnableVRAMWriteReplacements", false)));
+  DrawToggleSetting(bsi, FSUI_ICONVSTR(ICON_FA_SPINNER, "Load Replacements Asynchronously"),
+                    FSUI_VSTR("Loads replacement textures in the background, reducing stuttering at runtime."),
+                    Settings::TEXTURE_REPLACEMENTS_SECTION_NAME, "AsyncTextureLoading", true,
+                    texture_cache_enabled && GetEffectiveBoolSetting(bsi, Settings::TEXTURE_REPLACEMENTS_SECTION_NAME,
+                                                                     "EnableTextureReplacements", false));
 
   DrawToggleSetting(bsi, FSUI_ICONVSTR(ICON_FA_FILE_IMPORT, "Enable Texture Replacements"),
                     FSUI_VSTR("Enables loading of replacement textures. Not compatible with all games."),

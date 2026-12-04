@@ -272,6 +272,7 @@ struct GPUSettings
     bool enable_vram_write_replacements : 1 = false;
     bool always_track_uploads : 1 = false;
     bool preload_textures : 1 = false;
+    bool async_texture_loading : 1 = true;
 
     bool dump_textures : 1 = false;
     bool dump_replaced_textures : 1 = true;

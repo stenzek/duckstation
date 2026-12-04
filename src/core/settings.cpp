@@ -785,6 +785,8 @@ void Settings::Serialize(SettingsAccessor& intf)
   BOOL_SETTING(texture_replacements.always_track_uploads, TEXTURE_REPLACEMENTS_SECTION_NAME, "AlwaysTrackUploads",
                false);
   BOOL_SETTING(texture_replacements.preload_textures, TEXTURE_REPLACEMENTS_SECTION_NAME, "PreloadTextures", false);
+  BOOL_SETTING(texture_replacements.async_texture_loading, TEXTURE_REPLACEMENTS_SECTION_NAME, "AsyncTextureLoading",
+               true);
   BOOL_SETTING(texture_replacements.dump_textures, TEXTURE_REPLACEMENTS_SECTION_NAME, "DumpTextures", false);
   BOOL_SETTING(texture_replacements.dump_replaced_textures, TEXTURE_REPLACEMENTS_SECTION_NAME, "DumpReplacedTextures",
                true);
@@ -902,8 +904,9 @@ bool Settings::TextureReplacementSettings::operator==(const TextureReplacementSe
   return (enable_texture_replacements == rhs.enable_texture_replacements &&
           enable_vram_write_replacements == rhs.enable_vram_write_replacements &&
           always_track_uploads == rhs.always_track_uploads && preload_textures == rhs.preload_textures &&
-          dump_textures == rhs.dump_textures && dump_replaced_textures == rhs.dump_replaced_textures &&
-          dump_vram_writes == rhs.dump_vram_writes && config == rhs.config);
+          async_texture_loading == rhs.async_texture_loading && dump_textures == rhs.dump_textures &&
+          dump_replaced_textures == rhs.dump_replaced_textures && dump_vram_writes == rhs.dump_vram_writes &&
+          config == rhs.config);
 }
 
 bool Settings::TextureReplacementSettings::operator!=(const TextureReplacementSettings& rhs) const
