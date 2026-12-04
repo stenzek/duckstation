@@ -177,6 +177,47 @@ void armEmitCondBranch(vixl::aarch32::Assembler* armAsm, vixl::aarch32::Conditio
   }
 }
 
+// Branches to not_scratchpad if the address isn't in the scratchpad, otherwise leaves the offset in RARG3.
+static void armEmitScratchpadCheck(vixl::aarch32::Assembler* armAsm, const vixl::aarch32::Register& addr_reg,
+                                   vixl::aarch32::Label* not_scratchpad)
+{
+  DebugAssert(addr_reg.GetCode() != RARG3.GetCode());
+  armAsm->ubfx(RARG3, addr_reg, 10, 21);
+  armAsm->cmp(RARG3, CPU::SCRATCHPAD_ADDR >> 10);
+  armAsm->b(vixl::aarch32::ne, not_scratchpad);
+  armAsm->ubfx(RARG3, addr_reg, 0, 10);
+}
+
+// Clobbers RSCRATCH.
+static void armEmitScratchpadAccess(vixl::aarch32::Assembler* armAsm, const vixl::aarch32::Register& reg,
+                                    MemoryAccessSize size, bool sign, bool is_load)
+{
+  armEmitMov(armAsm, RSCRATCH, static_cast<u32>(OFFSETOF(CPU::State, scratchpad)));
+  armAsm->add(RSCRATCH, RSTATE, RSCRATCH);
+  const vixl::aarch32::MemOperand mem(RSCRATCH, RARG3);
+  switch (size)
+  {
+    case MemoryAccessSize::Byte:
+      is_load ? (sign ? armAsm->ldrsb(reg, mem) : armAsm->ldrb(reg, mem)) : armAsm->strb(reg, mem);
+      break;
+    case MemoryAccessSize::HalfWord:
+      is_load ? (sign ? armAsm->ldrsh(reg, mem) : armAsm->ldrh(reg, mem)) : armAsm->strh(reg, mem);
+      break;
+    case MemoryAccessSize::Word:
+      is_load ? armAsm->ldr(reg, mem) : armAsm->str(reg, mem);
+      break;
+  }
+}
+
+// Adds or removes RAM read ticks, which inline scratchpad sites only charge for the fastmem access. Clobbers RSCRATCH.
+static void armEmitAdjustRAMReadTicks(vixl::aarch32::Assembler* armAsm, bool add)
+{
+  using CPU::g_state;
+  armAsm->ldr(RSCRATCH, PTR(&g_state.pending_ticks));
+  add ? armAsm->add(RSCRATCH, RSCRATCH, Bus::RAM_READ_TICKS) : armAsm->sub(RSCRATCH, RSCRATCH, Bus::RAM_READ_TICKS);
+  armAsm->str(RSCRATCH, PTR(&g_state.pending_ticks));
+}
+
 void armEmitFarLoad(vixl::aarch32::Assembler* armAsm, const vixl::aarch32::Register& reg, const void* addr)
 {
   armMoveAddressToReg(armAsm, reg, addr);
@@ -1722,15 +1763,29 @@ CPU::ARM32Recompiler::ComputeLoadStoreAddressArg(CompileFlags cf, const std::opt
 template<typename RegAllocFn>
 vixl::aarch32::Register CPU::ARM32Recompiler::GenerateLoad(const vixl::aarch32::Register& addr_reg,
                                                            MemoryAccessSize size, bool sign, bool use_fastmem,
-                                                           const RegAllocFn& dst_reg_alloc)
+                                                           bool inline_scratchpad, const RegAllocFn& dst_reg_alloc)
 {
   if (use_fastmem)
   {
+    Label not_scratchpad, load_done;
     DebugAssert(g_settings.cpu_fastmem_mode == CPUFastmemMode::LUT);
-    m_cycles += Bus::RAM_READ_TICKS;
 
+    // scratchpad doesn't take RAM read ticks, so only add them when it's not scratchpad
+    if (!inline_scratchpad)
+      m_cycles += Bus::RAM_READ_TICKS;
+
+    // membase is loaded on first use in the block, so this must happen before the scratchpad branch
     const Register dst = dst_reg_alloc();
     const Register membase = GetMembaseReg();
+    if (inline_scratchpad)
+    {
+      armEmitScratchpadCheck(armAsm, addr_reg, &not_scratchpad);
+      armEmitScratchpadAccess(armAsm, dst, size, sign, true);
+      armAsm->b(&load_done);
+      armAsm->bind(&not_scratchpad);
+      armEmitAdjustRAMReadTicks(armAsm, true);
+    }
+
     DebugAssert(addr_reg.GetCode() != RARG3.GetCode());
     armAsm->lsr(RARG3, addr_reg, Bus::FASTMEM_LUT_PAGE_SHIFT);
     armAsm->ldr(RARG3, MemOperand(membase, RARG3, LSL, 2));
@@ -1753,6 +1808,8 @@ vixl::aarch32::Register CPU::ARM32Recompiler::GenerateLoad(const vixl::aarch32::
     }
 
     AddLoadStoreInfo(start, kA32InstructionSizeInBytes, addr_reg.GetCode(), dst.GetCode(), size, sign, true);
+    if (inline_scratchpad)
+      armAsm->bind(&load_done);
     return dst;
   }
 
@@ -1834,13 +1891,25 @@ vixl::aarch32::Register CPU::ARM32Recompiler::GenerateLoad(const vixl::aarch32::
 
 void CPU::ARM32Recompiler::GenerateStore(const vixl::aarch32::Register& addr_reg,
                                          const vixl::aarch32::Register& value_reg, MemoryAccessSize size,
-                                         bool use_fastmem)
+                                         bool use_fastmem, bool inline_scratchpad)
 {
   if (use_fastmem)
   {
+    Label not_scratchpad, store_done;
     DebugAssert(g_settings.cpu_fastmem_mode == CPUFastmemMode::LUT);
     DebugAssert(addr_reg.GetCode() != RARG3.GetCode());
+
+    // membase is loaded on first use in the block, so this must happen before the scratchpad branch
     const Register membase = GetMembaseReg();
+    if (inline_scratchpad)
+    {
+      DebugAssert(value_reg.GetCode() != RARG3.GetCode() && value_reg.GetCode() != RSCRATCH.GetCode());
+      armEmitScratchpadCheck(armAsm, addr_reg, &not_scratchpad);
+      armEmitScratchpadAccess(armAsm, value_reg, size, false, false);
+      armAsm->b(&store_done);
+      armAsm->bind(&not_scratchpad);
+    }
+
     armAsm->lsr(RARG3, addr_reg, Bus::FASTMEM_LUT_PAGE_SHIFT);
     armAsm->ldr(RARG3, MemOperand(membase, RARG3, LSL, 2));
 
@@ -1861,6 +1930,8 @@ void CPU::ARM32Recompiler::GenerateStore(const vixl::aarch32::Register& addr_reg
         break;
     }
     AddLoadStoreInfo(start, kA32InstructionSizeInBytes, addr_reg.GetCode(), value_reg.GetCode(), size, false, false);
+    if (inline_scratchpad)
+      armAsm->bind(&store_done);
     return;
   }
 
@@ -1919,14 +1990,14 @@ void CPU::ARM32Recompiler::GenerateStore(const vixl::aarch32::Register& addr_reg
 }
 
 void CPU::ARM32Recompiler::Compile_lxx(CompileFlags cf, MemoryAccessSize size, bool sign, bool use_fastmem,
-                                       const std::optional<VirtualMemoryAddress>& address)
+                                       bool inline_scratchpad, const std::optional<VirtualMemoryAddress>& address)
 {
   const std::optional<Register> addr_reg = (g_settings.gpu_pgxp_enable && cf.MipsT() != Reg::zero) ?
                                              std::optional<Register>(Register(AllocateTempHostReg(HR_CALLEE_SAVED))) :
                                              std::optional<Register>();
   FlushForLoadStore(address, false, use_fastmem);
   const Register addr = ComputeLoadStoreAddressArg(cf, address, addr_reg);
-  const Register data = GenerateLoad(addr, size, sign, use_fastmem, [this, cf]() {
+  const Register data = GenerateLoad(addr, size, sign, use_fastmem, inline_scratchpad, [this, cf]() {
     if (cf.MipsT() == Reg::zero)
       return RRET;
 
@@ -1947,7 +2018,7 @@ void CPU::ARM32Recompiler::Compile_lxx(CompileFlags cf, MemoryAccessSize size, b
 }
 
 void CPU::ARM32Recompiler::Compile_lwx(CompileFlags cf, MemoryAccessSize size, bool sign, bool use_fastmem,
-                                       const std::optional<VirtualMemoryAddress>& address)
+                                       bool inline_scratchpad, const std::optional<VirtualMemoryAddress>& address)
 {
   DebugAssert(size == MemoryAccessSize::Word && !sign);
 
@@ -1974,7 +2045,7 @@ void CPU::ARM32Recompiler::Compile_lwx(CompileFlags cf, MemoryAccessSize size, b
   }
 
   armAsm->bic(RARG1, addr, 3);
-  GenerateLoad(RARG1, MemoryAccessSize::Word, false, use_fastmem, []() { return RRET; });
+  GenerateLoad(RARG1, MemoryAccessSize::Word, false, use_fastmem, inline_scratchpad, []() { return RRET; });
 
   if (inst->r.rt == Reg::zero)
   {
@@ -2042,7 +2113,7 @@ void CPU::ARM32Recompiler::Compile_lwx(CompileFlags cf, MemoryAccessSize size, b
 }
 
 void CPU::ARM32Recompiler::Compile_lwc2(CompileFlags cf, MemoryAccessSize size, bool sign, bool use_fastmem,
-                                        const std::optional<VirtualMemoryAddress>& address)
+                                        bool inline_scratchpad, const std::optional<VirtualMemoryAddress>& address)
 {
   const u32 index = static_cast<u32>(inst->r.rt.GetValue());
   const auto [ptr, action] = GetGTERegisterPointer(index, true);
@@ -2051,11 +2122,12 @@ void CPU::ARM32Recompiler::Compile_lwc2(CompileFlags cf, MemoryAccessSize size, 
                                              std::optional<Register>();
   FlushForLoadStore(address, false, use_fastmem);
   const Register addr = ComputeLoadStoreAddressArg(cf, address, addr_reg);
-  const Register value = GenerateLoad(addr, MemoryAccessSize::Word, false, use_fastmem, [this, action = action]() {
-    return (action == GTERegisterAccessAction::CallHandler && g_settings.gpu_pgxp_enable) ?
-             Register(AllocateTempHostReg(HR_CALLEE_SAVED)) :
-             RRET;
-  });
+  const Register value =
+    GenerateLoad(addr, MemoryAccessSize::Word, false, use_fastmem, inline_scratchpad, [this, action = action]() {
+      return (action == GTERegisterAccessAction::CallHandler && g_settings.gpu_pgxp_enable) ?
+               Register(AllocateTempHostReg(HR_CALLEE_SAVED)) :
+               RRET;
+    });
 
   switch (action)
   {
@@ -2128,7 +2200,7 @@ void CPU::ARM32Recompiler::Compile_lwc2(CompileFlags cf, MemoryAccessSize size, 
 }
 
 void CPU::ARM32Recompiler::Compile_sxx(CompileFlags cf, MemoryAccessSize size, bool sign, bool use_fastmem,
-                                       const std::optional<VirtualMemoryAddress>& address)
+                                       bool inline_scratchpad, const std::optional<VirtualMemoryAddress>& address)
 {
   AssertRegOrConstS(cf);
   AssertRegOrConstT(cf);
@@ -2142,7 +2214,7 @@ void CPU::ARM32Recompiler::Compile_sxx(CompileFlags cf, MemoryAccessSize size, b
   if (!cf.valid_host_t)
     MoveTToReg(RARG2, cf);
 
-  GenerateStore(addr, data, size, use_fastmem);
+  GenerateStore(addr, data, size, use_fastmem, inline_scratchpad);
 
   if (g_settings.gpu_pgxp_enable)
   {
@@ -2156,7 +2228,7 @@ void CPU::ARM32Recompiler::Compile_sxx(CompileFlags cf, MemoryAccessSize size, b
 }
 
 void CPU::ARM32Recompiler::Compile_swx(CompileFlags cf, MemoryAccessSize size, bool sign, bool use_fastmem,
-                                       const std::optional<VirtualMemoryAddress>& address)
+                                       bool inline_scratchpad, const std::optional<VirtualMemoryAddress>& address)
 {
   DebugAssert(size == MemoryAccessSize::Word && !sign);
 
@@ -2180,7 +2252,7 @@ void CPU::ARM32Recompiler::Compile_swx(CompileFlags cf, MemoryAccessSize size, b
   }
 
   armAsm->bic(RARG1, addr, 3);
-  GenerateLoad(RARG1, MemoryAccessSize::Word, false, use_fastmem, []() { return RRET; });
+  GenerateLoad(RARG1, MemoryAccessSize::Word, false, use_fastmem, inline_scratchpad, []() { return RRET; });
 
   armAsm->and_(RSCRATCH, addr, 3);
   armAsm->lsl(RSCRATCH, RSCRATCH, 3); // *8
@@ -2213,12 +2285,12 @@ void CPU::ARM32Recompiler::Compile_swx(CompileFlags cf, MemoryAccessSize size, b
     armAsm->orr(RARG2, RARG2, RRET);
   }
 
-  GenerateStore(addr, RARG2, MemoryAccessSize::Word, use_fastmem);
+  GenerateStore(addr, RARG2, MemoryAccessSize::Word, use_fastmem, inline_scratchpad);
   FreeHostReg(addr.GetCode());
 }
 
 void CPU::ARM32Recompiler::Compile_swc2(CompileFlags cf, MemoryAccessSize size, bool sign, bool use_fastmem,
-                                        const std::optional<VirtualMemoryAddress>& address)
+                                        bool inline_scratchpad, const std::optional<VirtualMemoryAddress>& address)
 {
   const u32 index = static_cast<u32>(inst->r.rt.GetValue());
   const auto [ptr, action] = GetGTERegisterPointer(index, false);
@@ -2254,7 +2326,7 @@ void CPU::ARM32Recompiler::Compile_swc2(CompileFlags cf, MemoryAccessSize size, 
     break;
   }
 
-  GenerateStore(addr, data, size, use_fastmem);
+  GenerateStore(addr, data, size, use_fastmem, inline_scratchpad);
   if (!g_settings.gpu_pgxp_enable)
   {
     if (addr.GetCode() != RARG1.GetCode())
@@ -2541,7 +2613,7 @@ void CPU::ARM32Recompiler::Compile_cop2(CompileFlags cf)
 u32 CPU::Recompiler::CompileLoadStoreThunk(void* thunk_code, u32 thunk_space, void* code_address, u32 code_size,
                                            TickCount cycles_to_add, TickCount cycles_to_remove, u32 gpr_bitmask,
                                            u8 address_register, u8 data_register, MemoryAccessSize size, bool is_signed,
-                                           bool is_load)
+                                           bool is_load, bool inline_scratchpad)
 {
   Assembler arm_asm(static_cast<u8*>(thunk_code), thunk_space);
   Assembler* armAsm = &arm_asm;
@@ -2549,6 +2621,17 @@ u32 CPU::Recompiler::CompileLoadStoreThunk(void* thunk_code, u32 thunk_space, vo
 #ifdef VIXL_DEBUG
   vixl::CodeBufferCheckScope asm_check(armAsm, thunk_space, vixl::CodeBufferCheckScope::kDontReserveBufferSpace);
 #endif
+
+  if (inline_scratchpad)
+  {
+    Label not_scratchpad;
+    armEmitScratchpadCheck(armAsm, Register(address_register), &not_scratchpad);
+    armEmitScratchpadAccess(armAsm, Register(data_register), size, is_signed, is_load);
+    if (is_load)
+      armEmitAdjustRAMReadTicks(armAsm, false);
+    armEmitJmp(armAsm, static_cast<const u8*>(code_address) + code_size, true);
+    armAsm->bind(&not_scratchpad);
+  }
 
   // save regs
   RegisterList save_regs;

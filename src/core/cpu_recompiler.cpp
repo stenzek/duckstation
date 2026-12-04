@@ -1745,7 +1745,8 @@ void CPU::Recompiler::Recompiler::CompileTemplate(void (Recompiler::*const_func)
 }
 
 void CPU::Recompiler::Recompiler::CompileLoadStoreTemplate(
-  void (Recompiler::*func)(CompileFlags, MemoryAccessSize, bool, bool, const std::optional<VirtualMemoryAddress>&),
+  void (Recompiler::*func)(CompileFlags, MemoryAccessSize, bool, bool, bool,
+                           const std::optional<VirtualMemoryAddress>&),
   MemoryAccessSize size, bool store, bool sign, u32 tflags)
 {
   const Reg rs = inst->i.rs;
@@ -1773,15 +1774,17 @@ void CPU::Recompiler::Recompiler::CompileLoadStoreTemplate(
   // constant address?
   std::optional<VirtualMemoryAddress> addr;
   std::optional<VirtualMemoryAddress> spec_addr;
+  const CodeCache::FastmemFaultFlags fault_flags = CodeCache::GetFastmemFaultFlags(m_current_instruction_pc);
   bool use_fastmem = CodeCache::IsUsingFastmem() && !g_settings.cpu_recompiler_memory_exceptions &&
-                     !SpecIsCacheIsolated() && !CodeCache::HasPreviouslyFaultedOnPC(m_current_instruction_pc);
+                     !SpecIsCacheIsolated() &&
+                     (fault_flags & CodeCache::FastmemFaultFlags::Other) == CodeCache::FastmemFaultFlags::None;
   if (HasConstantReg(rs))
   {
     addr = GetConstantRegU32(rs) + inst->i.imm_sext32();
     spec_addr = addr;
     cf.const_s = true;
 
-    if (!Bus::CanUseFastmemForAddress(addr.value()))
+    if (!Bus::CanUseFastmemForAddress(addr.value()) && (addr.value() & SCRATCHPAD_ADDR_MASK) != SCRATCHPAD_ADDR)
     {
       DEBUG_LOG("Not using fastmem for {:08X}", addr.value());
       use_fastmem = false;
@@ -1790,7 +1793,8 @@ void CPU::Recompiler::Recompiler::CompileLoadStoreTemplate(
   else
   {
     spec_addr = SpecExec_LoadStoreAddr();
-    if (use_fastmem && spec_addr.has_value() && !Bus::CanUseFastmemForAddress(spec_addr.value()))
+    if (use_fastmem && spec_addr.has_value() && !Bus::CanUseFastmemForAddress(spec_addr.value()) &&
+        (spec_addr.value() & SCRATCHPAD_ADDR_MASK) != SCRATCHPAD_ADDR)
     {
       DEBUG_LOG("Not using fastmem for speculative {:08X}", spec_addr.value());
       use_fastmem = false;
@@ -1842,13 +1846,21 @@ void CPU::Recompiler::Recompiler::CompileLoadStoreTemplate(
     }
   }
 
+  // scratchpad isn't in fastmem, so check for it inline at sites likely to access it, falling back to fastmem.
+  // scratchpad addresses don't disable fastmem above for this reason, sites that fault elsewhere use the handler.
+  // cache isolation is ignored here, the BIOS doesn't access the scratchpad while the cache is isolated.
+  const bool inline_scratchpad =
+    use_fastmem && ((fault_flags & CodeCache::FastmemFaultFlags::Scratchpad) != CodeCache::FastmemFaultFlags::None ||
+                    (spec_addr.has_value() && (spec_addr.value() & SCRATCHPAD_ADDR_MASK) == SCRATCHPAD_ADDR));
+
   // when not using fastmem, flush GTE completion cycle
   // otherwise we end up consuming more cycles, because we're only counting a single cycle for loads
   // and ram loads would have normally used up all the cycles the GTE was busy for
-  if (!use_fastmem && !store)
+  // inline scratchpad sites add the ram read ticks at runtime, including the read for swl/swr, so they need it too
+  if ((!use_fastmem && !store) || inline_scratchpad)
     Flush(FLUSH_GTE_DONE_CYCLE);
 
-  (this->*func)(cf, size, sign, use_fastmem, addr);
+  (this->*func)(cf, size, sign, use_fastmem, inline_scratchpad, addr);
 
   if (store && !m_block_ended && !m_current_instruction_branch_delay_slot && spec_addr.has_value() &&
       GetSegmentForAddress(spec_addr.value()) != Segment::KSEG2)
@@ -2494,19 +2506,21 @@ void CPU::Recompiler::Recompiler::StallUntilGTEComplete()
   }
 }
 
-void CPU::Recompiler::BackpatchLoadStore(void* exception_pc, const CodeCache::LoadstoreBackpatchInfo& info)
+void CPU::Recompiler::BackpatchLoadStore(void* exception_pc, const CodeCache::LoadstoreBackpatchInfo& info,
+                                         bool inline_scratchpad)
 {
   // remove the cycles we added for the memory read, then take them off again after the backpatch
   // the normal rec path will add the ram read ticks later, so we need to take them off at the end
-  DebugAssert(!info.is_load || info.cycles >= Bus::RAM_READ_TICKS);
+  // inline scratchpad sites add the ram read ticks before the fastmem access instead, so this can be negative
   const TickCount cycles_to_add =
     static_cast<TickCount>(static_cast<u32>(info.cycles)) - (info.is_load ? Bus::RAM_READ_TICKS : 0);
   const TickCount cycles_to_remove = static_cast<TickCount>(static_cast<u32>(info.cycles));
 
   void* thunk_address = CPU::CodeCache::GetFreeFarCodePointer();
-  const u32 thunk_size = CompileLoadStoreThunk(
-    thunk_address, CPU::CodeCache::GetFreeFarCodeSpace(), exception_pc, info.code_size, cycles_to_add, cycles_to_remove,
-    info.gpr_bitmask, info.address_register, info.data_register, info.AccessSize(), info.is_signed, info.is_load);
+  const u32 thunk_size =
+    CompileLoadStoreThunk(thunk_address, CPU::CodeCache::GetFreeFarCodeSpace(), exception_pc, info.code_size,
+                          cycles_to_add, cycles_to_remove, info.gpr_bitmask, info.address_register, info.data_register,
+                          info.AccessSize(), info.is_signed, info.is_load, inline_scratchpad);
 
 #if 0
   Log_DebugPrint("**Backpatch Thunk**");

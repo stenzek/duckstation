@@ -96,20 +96,20 @@ protected:
                                           const std::optional<const biscuit::GPR>& reg = std::nullopt);
   template<typename RegAllocFn>
   biscuit::GPR GenerateLoad(const biscuit::GPR& addr_reg, MemoryAccessSize size, bool sign, bool use_fastmem,
-                            const RegAllocFn& dst_reg_alloc);
+                            bool inline_scratchpad, const RegAllocFn& dst_reg_alloc);
   void GenerateStore(const biscuit::GPR& addr_reg, const biscuit::GPR& value_reg, MemoryAccessSize size,
-                     bool use_fastmem);
-  void Compile_lxx(CompileFlags cf, MemoryAccessSize size, bool sign, bool use_fastmem,
+                     bool use_fastmem, bool inline_scratchpad);
+  void Compile_lxx(CompileFlags cf, MemoryAccessSize size, bool sign, bool use_fastmem, bool inline_scratchpad,
                    const std::optional<VirtualMemoryAddress>& address) override;
-  void Compile_lwx(CompileFlags cf, MemoryAccessSize size, bool sign, bool use_fastmem,
+  void Compile_lwx(CompileFlags cf, MemoryAccessSize size, bool sign, bool use_fastmem, bool inline_scratchpad,
                    const std::optional<VirtualMemoryAddress>& address) override;
-  void Compile_lwc2(CompileFlags cf, MemoryAccessSize size, bool sign, bool use_fastmem,
+  void Compile_lwc2(CompileFlags cf, MemoryAccessSize size, bool sign, bool use_fastmem, bool inline_scratchpad,
                     const std::optional<VirtualMemoryAddress>& address) override;
-  void Compile_sxx(CompileFlags cf, MemoryAccessSize size, bool sign, bool use_fastmem,
+  void Compile_sxx(CompileFlags cf, MemoryAccessSize size, bool sign, bool use_fastmem, bool inline_scratchpad,
                    const std::optional<VirtualMemoryAddress>& address) override;
-  void Compile_swx(CompileFlags cf, MemoryAccessSize size, bool sign, bool use_fastmem,
+  void Compile_swx(CompileFlags cf, MemoryAccessSize size, bool sign, bool use_fastmem, bool inline_scratchpad,
                    const std::optional<VirtualMemoryAddress>& address) override;
-  void Compile_swc2(CompileFlags cf, MemoryAccessSize size, bool sign, bool use_fastmem,
+  void Compile_swc2(CompileFlags cf, MemoryAccessSize size, bool sign, bool use_fastmem, bool inline_scratchpad,
                     const std::optional<VirtualMemoryAddress>& address) override;
 
   void TestInterrupts(const biscuit::GPR& sr);

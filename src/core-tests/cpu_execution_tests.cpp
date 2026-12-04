@@ -1407,3 +1407,137 @@ TEST_P(CPUMemoryExecution, Expanded16MBCodeUsesCodeCacheAfterStateLoad)
 
 INSTANTIATE_TEST_SUITE_P(ExecutionModes, CPUMemoryExecution, ::testing::ValuesIn(EXECUTION_MODES),
                          GetExecutionModeTestName);
+
+TEST_P(CPUMemoryExecution, InlineScratchpadRAMFallbackGTETiming)
+{
+  for (const CPUFastmemMode mode : FASTMEM_MODES)
+  {
+    if (mode == CPUFastmemMode::Disabled)
+      continue;
+    u64 ticks[2] = {};
+    for (const bool prime_scratchpad : {false, true})
+    {
+      ResetMemory(CPURAMSize::Default, mode);
+      g_settings.cpu_recompiler_memory_exceptions = false;
+      CPU::g_state.cop0_regs.sr.CE2 = true;
+      CPU::g_state.regs.r[8] = prime_scratchpad ? CPU::SCRATCHPAD_ADDR : RAM_TEST_ADDR;
+      Program prog;
+      for (u32 i = 0; i < 8; i++)
+        prog.Emit(nop());
+      for (u32 i = 0; i < 4; i++)
+      {
+        prog.Emit(0x4A180001u); // RTPS
+        prog.Emit(lw(Reg::T2, 0, Reg::T0));
+        prog.Emit(0x4849F800u); // cfc2 t1, FLAG
+        prog.Emit(nop());
+        prog.Emit(nop());
+      }
+      for (u32 i = 0; i < 8; i++)
+        prog.Emit(nop());
+      prog.Run();
+      CPU::g_state.regs.r[8] = RAM_TEST_ADDR;
+      const u64 before = TimingEvents::GetGlobalTickCounter() + CPU::GetPendingTicks();
+      CPU::SetPC(PROGRAM_BASE);
+      CPU::Execute();
+      ticks[prime_scratchpad] = TimingEvents::GetGlobalTickCounter() + CPU::GetPendingTicks() - before;
+    }
+    EXPECT_EQ(ticks[0], ticks[1]) << Settings::GetCPUFastmemModeName(mode);
+  }
+}
+
+TEST_P(CPUMemoryExecution, ScratchpadAccessesAcrossFaultAndRecompile)
+{
+  struct Case
+  {
+    u32 instruction;
+    u32 expected_register;
+    u32 expected_memory;
+    bool read_gte = false;
+  };
+  static constexpr u32 INITIAL_MEMORY = 0xF28AC731u;
+  static constexpr u32 INITIAL_REGISTER = 0x12345678u;
+  std::vector<Case> cases = {
+    {lb(Reg::T1, 1, Reg::T0), 0xFFFFFFC7u, INITIAL_MEMORY},
+    {lbu(Reg::T1, 3, Reg::T0), 0xF2u, INITIAL_MEMORY},
+    {lh(Reg::T1, 2, Reg::T0), 0xFFFFF28Au, INITIAL_MEMORY},
+    {lhu(Reg::T1, 2, Reg::T0), 0xF28Au, INITIAL_MEMORY},
+    {lw(Reg::T1, 0, Reg::T0), INITIAL_MEMORY, INITIAL_MEMORY},
+    {sb(Reg::T1, 1, Reg::T0), INITIAL_REGISTER, 0xF28A7831u},
+    {sh(Reg::T1, 2, Reg::T0), INITIAL_REGISTER, 0x5678C731u},
+    {sw(Reg::T1, 0, Reg::T0), INITIAL_REGISTER, INITIAL_REGISTER},
+    {0xC9190000u, INITIAL_MEMORY, INITIAL_MEMORY, true}, // lwc2 MAC1, (t0)
+    {0xE9190000u, INITIAL_REGISTER, INITIAL_REGISTER},   // swc2 MAC1, (t0)
+  };
+  for (u32 offset = 0; offset < 4; offset++)
+  {
+    const u32 shift = offset * 8;
+    cases.push_back({lwl(Reg::T1, offset, Reg::T0),
+                     (INITIAL_REGISTER & (0x00FFFFFFu >> shift)) | (INITIAL_MEMORY << (24 - shift)), INITIAL_MEMORY});
+    cases.push_back({lwr(Reg::T1, offset, Reg::T0),
+                     (INITIAL_REGISTER & (0xFFFFFF00u << (24 - shift))) | (INITIAL_MEMORY >> shift), INITIAL_MEMORY});
+    cases.push_back({swl(Reg::T1, offset, Reg::T0), INITIAL_REGISTER,
+                     (INITIAL_MEMORY & (0xFFFFFF00u << shift)) | (INITIAL_REGISTER >> (24 - shift))});
+    cases.push_back({swr(Reg::T1, offset, Reg::T0), INITIAL_REGISTER,
+                     (INITIAL_MEMORY & (0x00FFFFFFu >> (24 - shift))) | (INITIAL_REGISTER << shift)});
+  }
+  for (const CPUFastmemMode mode : FASTMEM_MODES)
+  {
+    if (mode == CPUFastmemMode::Disabled)
+      continue;
+    for (const bool pgxp : {false, true})
+    {
+      for (const Case& c : cases)
+      {
+        SCOPED_TRACE(c.instruction);
+        SCOPED_TRACE(Settings::GetCPUFastmemModeName(mode));
+        SCOPED_TRACE(pgxp);
+        ResetMemory(CPURAMSize::Default, mode);
+        g_settings.cpu_recompiler_memory_exceptions = false;
+        g_settings.gpu_pgxp_enable = pgxp;
+        if (pgxp)
+          CPU::PGXP::Initialize();
+        CPU::g_state.cop0_regs.sr.CE2 = true;
+        Program prog;
+        prog.LoadImmediate(Reg::T1, INITIAL_REGISTER);
+        prog.Emit(c.instruction);
+        prog.Emit(nop());
+        if (c.read_gte)
+        {
+          prog.Emit(0x4809C800u); // mfc2 t1, MAC1
+          prog.Emit(nop());
+        }
+        const u32 slot = prog.StoreResult(Reg::T1);
+        bool first = true;
+        // Compile for RAM, fault on scratchpad, recompile, then take the RAM fallback.
+        for (const u32 address :
+             std::array<u32, 5>{RAM_TEST_ADDR, CPU::SCRATCHPAD_ADDR, CPU::SCRATCHPAD_ADDR | 0x80000000u, RAM_TEST_ADDR,
+                                CPU::SCRATCHPAD_ADDR})
+        {
+          SCOPED_TRACE(address);
+          CPU::g_state.regs.r[8] = address;
+          CPU::g_state.load_delay_reg = CPU::Reg::count;
+          CPU::g_state.gte_regs.r32[25] = INITIAL_REGISTER;
+          u8* mem = (address == RAM_TEST_ADDR) ? &g_bus.ram[address & g_bus.ram_mask] : CPU::g_state.scratchpad.data();
+          std::memcpy(mem, &INITIAL_MEMORY, sizeof(INITIAL_MEMORY));
+          if (first)
+          {
+            prog.Run();
+            first = false;
+          }
+          else
+          {
+            CPU::SetPC(PROGRAM_BASE);
+            CPU::Execute();
+          }
+          EXPECT_EQ(prog.Result(slot), c.expected_register);
+          u32 actual;
+          std::memcpy(&actual, mem, sizeof(actual));
+          EXPECT_EQ(actual, c.expected_memory);
+        }
+        if (pgxp)
+          CPU::PGXP::Shutdown();
+        g_settings.gpu_pgxp_enable = false;
+      }
+    }
+  }
+}

@@ -35,7 +35,7 @@ LOG_CHANNEL(CodeCache);
 
 #include <atomic>
 #include <map>
-#include <unordered_set>
+#include <unordered_map>
 #include <zlib.h>
 
 namespace CPU::CodeCache {
@@ -112,7 +112,7 @@ static void JITWriteProtect(bool enabled);
 static void CompileASMFunctions();
 static bool CompileBlock(Block* block);
 static PageFaultHandler::HandlerResult HandleFastmemException(void* exception_pc, void* fault_address, bool is_write);
-static void BackpatchLoadStore(void* host_pc, const LoadstoreBackpatchInfo& info);
+static void BackpatchLoadStore(void* host_pc, const LoadstoreBackpatchInfo& info, bool inline_scratchpad);
 static void RemoveBackpatchInfoForRange(const void* host_code, u32 size);
 
 namespace {
@@ -125,7 +125,7 @@ struct Locals
 
   BlockLinkMap block_links;
   std::map<const void*, LoadstoreBackpatchInfo> fastmem_backpatch_info;
-  std::unordered_set<u32> fastmem_faulting_pcs;
+  std::unordered_map<u32, FastmemFaultFlags> fastmem_faulting_pcs;
 
   // for compiling - reuse to avoid allocations
   BlockInstructionList block_instructions;
@@ -2060,9 +2060,15 @@ PageFaultHandler::HandlerResult CPU::CodeCache::HandleFastmemException(void* exc
           static_cast<unsigned>(info.address_register), static_cast<unsigned>(info.data_register),
           info.AccessSizeInBytes(), static_cast<unsigned>(info.is_signed));
 
+  // store the pc in the faulting list, so that we don't emit another fastmem loadstore
+  // sites that have accessed scratchpad check for it inline, in the thunk and when recompiled
+  FastmemFaultFlags& fault_flags = s_locals.fastmem_faulting_pcs[info.guest_pc];
+  fault_flags |= ((guest_address & SCRATCHPAD_ADDR_MASK) == SCRATCHPAD_ADDR) ? FastmemFaultFlags::Scratchpad :
+                                                                               FastmemFaultFlags::Other;
+
   JITWriteProtect(false);
 
-  BackpatchLoadStore(exception_pc, info);
+  BackpatchLoadStore(exception_pc, info, (fault_flags & FastmemFaultFlags::Scratchpad) != FastmemFaultFlags::None);
 
   // queue block for recompilation later
   Block* block = LookupBlock(info.guest_block);
@@ -2080,22 +2086,21 @@ PageFaultHandler::HandlerResult CPU::CodeCache::HandleFastmemException(void* exc
 
   JITWriteProtect(true);
 
-  // and store the pc in the faulting list, so that we don't emit another fastmem loadstore
-  s_locals.fastmem_faulting_pcs.insert(info.guest_pc);
   s_locals.fastmem_backpatch_info.erase(iter);
   return PageFaultHandler::HandlerResult::ContinueExecution;
 }
 
-bool CPU::CodeCache::HasPreviouslyFaultedOnPC(u32 guest_pc)
+CPU::CodeCache::FastmemFaultFlags CPU::CodeCache::GetFastmemFaultFlags(u32 guest_pc)
 {
-  return (s_locals.fastmem_faulting_pcs.find(guest_pc) != s_locals.fastmem_faulting_pcs.end());
+  const auto iter = s_locals.fastmem_faulting_pcs.find(guest_pc);
+  return (iter != s_locals.fastmem_faulting_pcs.end()) ? iter->second : FastmemFaultFlags::None;
 }
 
-void CPU::CodeCache::BackpatchLoadStore(void* host_pc, const LoadstoreBackpatchInfo& info)
+void CPU::CodeCache::BackpatchLoadStore(void* host_pc, const LoadstoreBackpatchInfo& info, bool inline_scratchpad)
 {
 #ifdef ENABLE_RECOMPILER
   if (g_settings.cpu_execution_mode == CPUExecutionMode::Recompiler)
-    Recompiler::BackpatchLoadStore(host_pc, info);
+    Recompiler::BackpatchLoadStore(host_pc, info, inline_scratchpad);
 #endif
 }
 

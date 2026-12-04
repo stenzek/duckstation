@@ -150,6 +150,49 @@ void rvEmitFarLoad(biscuit::Assembler* rvAsm, const biscuit::GPR& reg, const voi
     rvAsm->LWU(reg, lo, reg);
 }
 
+// Branches to not_scratchpad if the address isn't in the scratchpad, otherwise leaves the offset in RARG3.
+// Clobbers RSCRATCH.
+static void rvEmitScratchpadCheck(biscuit::Assembler* rvAsm, const biscuit::GPR& addr_reg,
+                                  biscuit::Label* not_scratchpad)
+{
+  DebugAssert(addr_reg.Index() != RARG3.Index() && addr_reg.Index() != RSCRATCH.Index());
+  rvAsm->SLLI64(RARG3, addr_reg, 33);
+  rvAsm->SRLI64(RARG3, RARG3, 43);
+  rvEmitMov(rvAsm, RSCRATCH, CPU::SCRATCHPAD_ADDR >> 10);
+  rvAsm->BNE(RARG3, RSCRATCH, not_scratchpad);
+  rvAsm->ANDI(RARG3, addr_reg, CPU::SCRATCHPAD_OFFSET_MASK);
+}
+
+// Clobbers RSCRATCH.
+static void rvEmitScratchpadAccess(biscuit::Assembler* rvAsm, const biscuit::GPR& reg, MemoryAccessSize size, bool sign,
+                                   bool is_load)
+{
+  rvEmitMov(rvAsm, RSCRATCH, static_cast<u32>(OFFSETOF(CPU::State, scratchpad)));
+  rvAsm->ADD(RSCRATCH, RSCRATCH, RSTATE);
+  rvAsm->ADD(RSCRATCH, RSCRATCH, RARG3);
+  switch (size)
+  {
+    case MemoryAccessSize::Byte:
+      is_load ? (sign ? rvAsm->LB(reg, 0, RSCRATCH) : rvAsm->LBU(reg, 0, RSCRATCH)) : rvAsm->SB(reg, 0, RSCRATCH);
+      break;
+    case MemoryAccessSize::HalfWord:
+      is_load ? (sign ? rvAsm->LH(reg, 0, RSCRATCH) : rvAsm->LHU(reg, 0, RSCRATCH)) : rvAsm->SH(reg, 0, RSCRATCH);
+      break;
+    case MemoryAccessSize::Word:
+      is_load ? rvAsm->LW(reg, 0, RSCRATCH) : rvAsm->SW(reg, 0, RSCRATCH);
+      break;
+  }
+}
+
+// Adds or removes RAM read ticks, which inline scratchpad sites only charge for the fastmem access. Clobbers RSCRATCH.
+static void rvEmitAdjustRAMReadTicks(biscuit::Assembler* rvAsm, bool add)
+{
+  using CPU::g_state;
+  rvAsm->LW(RSCRATCH, PTR(&g_state.pending_ticks));
+  rvAsm->ADDIW(RSCRATCH, RSCRATCH, add ? Bus::RAM_READ_TICKS : -Bus::RAM_READ_TICKS);
+  rvAsm->SW(RSCRATCH, PTR(&g_state.pending_ticks));
+}
+
 [[maybe_unused]] void rvEmitFarStore(biscuit::Assembler* rvAsm, const biscuit::GPR& reg, const void* addr,
                                      const biscuit::GPR& tempreg)
 {
@@ -1704,15 +1747,28 @@ biscuit::GPR CPU::RISCV64Recompiler::ComputeLoadStoreAddressArg(CompileFlags cf,
 
 template<typename RegAllocFn>
 biscuit::GPR CPU::RISCV64Recompiler::GenerateLoad(const biscuit::GPR& addr_reg, MemoryAccessSize size, bool sign,
-                                                  bool use_fastmem, const RegAllocFn& dst_reg_alloc)
+                                                  bool use_fastmem, bool inline_scratchpad,
+                                                  const RegAllocFn& dst_reg_alloc)
 {
   if (use_fastmem)
   {
-    m_cycles += Bus::RAM_READ_TICKS;
+    // scratchpad doesn't take RAM read ticks, so only add them when it's not scratchpad
+    Label not_scratchpad, load_done;
+    if (!inline_scratchpad)
+      m_cycles += Bus::RAM_READ_TICKS;
 
     // TODO: Make this better. If we're loading the address from state, we can use LWU instead, and skip this.
     // TODO: LUT fastmem
     const GPR dst = dst_reg_alloc();
+    if (inline_scratchpad)
+    {
+      rvEmitScratchpadCheck(rvAsm, addr_reg, &not_scratchpad);
+      rvEmitScratchpadAccess(rvAsm, dst, size, sign, true);
+      rvAsm->J(&load_done);
+      rvAsm->Bind(&not_scratchpad);
+      rvEmitAdjustRAMReadTicks(rvAsm, true);
+    }
+
     rvAsm->SLLI64(RSCRATCH, addr_reg, 32);
     rvAsm->SRLI64(RSCRATCH, RSCRATCH, 32);
 
@@ -1750,6 +1806,8 @@ biscuit::GPR CPU::RISCV64Recompiler::GenerateLoad(const biscuit::GPR& addr_reg, 
     rvAsm->NOP();
 
     AddLoadStoreInfo(start, 8, addr_reg.Index(), dst.Index(), size, sign, true);
+    if (inline_scratchpad)
+      rvAsm->Bind(&load_done);
     return dst;
   }
 
@@ -1834,11 +1892,21 @@ biscuit::GPR CPU::RISCV64Recompiler::GenerateLoad(const biscuit::GPR& addr_reg, 
 }
 
 void CPU::RISCV64Recompiler::GenerateStore(const biscuit::GPR& addr_reg, const biscuit::GPR& value_reg,
-                                           MemoryAccessSize size, bool use_fastmem)
+                                           MemoryAccessSize size, bool use_fastmem, bool inline_scratchpad)
 {
   if (use_fastmem)
   {
+    Label not_scratchpad, store_done;
     DebugAssert(value_reg != RSCRATCH);
+    if (inline_scratchpad)
+    {
+      DebugAssert(value_reg.Index() != RARG3.Index());
+      rvEmitScratchpadCheck(rvAsm, addr_reg, &not_scratchpad);
+      rvEmitScratchpadAccess(rvAsm, value_reg, size, false, false);
+      rvAsm->J(&store_done);
+      rvAsm->Bind(&not_scratchpad);
+    }
+
     rvAsm->SLLI64(RSCRATCH, addr_reg, 32);
     rvAsm->SRLI64(RSCRATCH, RSCRATCH, 32);
 
@@ -1876,6 +1944,8 @@ void CPU::RISCV64Recompiler::GenerateStore(const biscuit::GPR& addr_reg, const b
     rvAsm->NOP();
 
     AddLoadStoreInfo(start, 8, addr_reg.Index(), value_reg.Index(), size, false, false);
+    if (inline_scratchpad)
+      rvAsm->Bind(&store_done);
     return;
   }
 
@@ -1934,14 +2004,14 @@ void CPU::RISCV64Recompiler::GenerateStore(const biscuit::GPR& addr_reg, const b
 }
 
 void CPU::RISCV64Recompiler::Compile_lxx(CompileFlags cf, MemoryAccessSize size, bool sign, bool use_fastmem,
-                                         const std::optional<VirtualMemoryAddress>& address)
+                                         bool inline_scratchpad, const std::optional<VirtualMemoryAddress>& address)
 {
   const std::optional<GPR> addr_reg = (g_settings.gpu_pgxp_enable && cf.MipsT() != Reg::zero) ?
                                         std::optional<GPR>(GPR(AllocateTempHostReg(HR_CALLEE_SAVED))) :
                                         std::optional<GPR>();
   FlushForLoadStore(address, false, use_fastmem);
   const GPR addr = ComputeLoadStoreAddressArg(cf, address, addr_reg);
-  const GPR data = GenerateLoad(addr, size, sign, use_fastmem, [this, cf]() {
+  const GPR data = GenerateLoad(addr, size, sign, use_fastmem, inline_scratchpad, [this, cf]() {
     if (cf.MipsT() == Reg::zero)
       return RRET;
 
@@ -1962,7 +2032,7 @@ void CPU::RISCV64Recompiler::Compile_lxx(CompileFlags cf, MemoryAccessSize size,
 }
 
 void CPU::RISCV64Recompiler::Compile_lwx(CompileFlags cf, MemoryAccessSize size, bool sign, bool use_fastmem,
-                                         const std::optional<VirtualMemoryAddress>& address)
+                                         bool inline_scratchpad, const std::optional<VirtualMemoryAddress>& address)
 {
   DebugAssert(size == MemoryAccessSize::Word && !sign);
 
@@ -1989,7 +2059,7 @@ void CPU::RISCV64Recompiler::Compile_lwx(CompileFlags cf, MemoryAccessSize size,
   }
 
   rvAsm->ANDI(RARG1, addr, ~0x3u);
-  GenerateLoad(RARG1, MemoryAccessSize::Word, false, use_fastmem, []() { return RRET; });
+  GenerateLoad(RARG1, MemoryAccessSize::Word, false, use_fastmem, inline_scratchpad, []() { return RRET; });
 
   if (inst->r.rt == Reg::zero)
   {
@@ -2058,7 +2128,7 @@ void CPU::RISCV64Recompiler::Compile_lwx(CompileFlags cf, MemoryAccessSize size,
 }
 
 void CPU::RISCV64Recompiler::Compile_lwc2(CompileFlags cf, MemoryAccessSize size, bool sign, bool use_fastmem,
-                                          const std::optional<VirtualMemoryAddress>& address)
+                                          bool inline_scratchpad, const std::optional<VirtualMemoryAddress>& address)
 {
   const u32 index = static_cast<u32>(inst->r.rt.GetValue());
   const auto [ptr, action] = GetGTERegisterPointer(index, true);
@@ -2066,11 +2136,12 @@ void CPU::RISCV64Recompiler::Compile_lwc2(CompileFlags cf, MemoryAccessSize size
     g_settings.gpu_pgxp_enable ? std::optional<GPR>(GPR(AllocateTempHostReg(HR_CALLEE_SAVED))) : std::optional<GPR>();
   FlushForLoadStore(address, false, use_fastmem);
   const GPR addr = ComputeLoadStoreAddressArg(cf, address, addr_reg);
-  const GPR value = GenerateLoad(addr, MemoryAccessSize::Word, false, use_fastmem, [this, action = action]() {
-    return (action == GTERegisterAccessAction::CallHandler && g_settings.gpu_pgxp_enable) ?
-             GPR(AllocateTempHostReg(HR_CALLEE_SAVED)) :
-             RRET;
-  });
+  const GPR value =
+    GenerateLoad(addr, MemoryAccessSize::Word, false, use_fastmem, inline_scratchpad, [this, action = action]() {
+      return (action == GTERegisterAccessAction::CallHandler && g_settings.gpu_pgxp_enable) ?
+               GPR(AllocateTempHostReg(HR_CALLEE_SAVED)) :
+               RRET;
+    });
 
   switch (action)
   {
@@ -2143,7 +2214,7 @@ void CPU::RISCV64Recompiler::Compile_lwc2(CompileFlags cf, MemoryAccessSize size
 }
 
 void CPU::RISCV64Recompiler::Compile_sxx(CompileFlags cf, MemoryAccessSize size, bool sign, bool use_fastmem,
-                                         const std::optional<VirtualMemoryAddress>& address)
+                                         bool inline_scratchpad, const std::optional<VirtualMemoryAddress>& address)
 {
   AssertRegOrConstS(cf);
   AssertRegOrConstT(cf);
@@ -2156,7 +2227,7 @@ void CPU::RISCV64Recompiler::Compile_sxx(CompileFlags cf, MemoryAccessSize size,
   if (!cf.valid_host_t)
     MoveTToReg(RARG2, cf);
 
-  GenerateStore(addr, data, size, use_fastmem);
+  GenerateStore(addr, data, size, use_fastmem, inline_scratchpad);
 
   if (g_settings.gpu_pgxp_enable)
   {
@@ -2170,7 +2241,7 @@ void CPU::RISCV64Recompiler::Compile_sxx(CompileFlags cf, MemoryAccessSize size,
 }
 
 void CPU::RISCV64Recompiler::Compile_swx(CompileFlags cf, MemoryAccessSize size, bool sign, bool use_fastmem,
-                                         const std::optional<VirtualMemoryAddress>& address)
+                                         bool inline_scratchpad, const std::optional<VirtualMemoryAddress>& address)
 {
   DebugAssert(size == MemoryAccessSize::Word && !sign);
 
@@ -2194,7 +2265,7 @@ void CPU::RISCV64Recompiler::Compile_swx(CompileFlags cf, MemoryAccessSize size,
   }
 
   rvAsm->ANDI(RARG1, addr, ~0x3u);
-  GenerateLoad(RARG1, MemoryAccessSize::Word, false, use_fastmem, []() { return RRET; });
+  GenerateLoad(RARG1, MemoryAccessSize::Word, false, use_fastmem, inline_scratchpad, []() { return RRET; });
 
   rvAsm->ANDI(RSCRATCH, addr, 3);
   rvAsm->SLLIW(RSCRATCH, RSCRATCH, 3); // *8
@@ -2231,12 +2302,12 @@ void CPU::RISCV64Recompiler::Compile_swx(CompileFlags cf, MemoryAccessSize size,
     rvAsm->OR(RARG2, RARG2, RRET);
   }
 
-  GenerateStore(addr, RARG2, MemoryAccessSize::Word, use_fastmem);
+  GenerateStore(addr, RARG2, MemoryAccessSize::Word, use_fastmem, inline_scratchpad);
   FreeHostReg(addr.Index());
 }
 
 void CPU::RISCV64Recompiler::Compile_swc2(CompileFlags cf, MemoryAccessSize size, bool sign, bool use_fastmem,
-                                          const std::optional<VirtualMemoryAddress>& address)
+                                          bool inline_scratchpad, const std::optional<VirtualMemoryAddress>& address)
 {
   const u32 index = static_cast<u32>(inst->r.rt.GetValue());
   const auto [ptr, action] = GetGTERegisterPointer(index, false);
@@ -2272,7 +2343,7 @@ void CPU::RISCV64Recompiler::Compile_swc2(CompileFlags cf, MemoryAccessSize size
     break;
   }
 
-  GenerateStore(addr, data, size, use_fastmem);
+  GenerateStore(addr, data, size, use_fastmem, inline_scratchpad);
 
   if (!g_settings.gpu_pgxp_enable)
   {
@@ -2560,10 +2631,21 @@ void CPU::RISCV64Recompiler::Compile_cop2(CompileFlags cf)
 u32 CPU::Recompiler::CompileLoadStoreThunk(void* thunk_code, u32 thunk_space, void* code_address, u32 code_size,
                                            TickCount cycles_to_add, TickCount cycles_to_remove, u32 gpr_bitmask,
                                            u8 address_register, u8 data_register, MemoryAccessSize size, bool is_signed,
-                                           bool is_load)
+                                           bool is_load, bool inline_scratchpad)
 {
   Assembler arm_asm(static_cast<u8*>(thunk_code), thunk_space);
   Assembler* rvAsm = &arm_asm;
+
+  if (inline_scratchpad)
+  {
+    Label not_scratchpad;
+    rvEmitScratchpadCheck(rvAsm, GPR(address_register), &not_scratchpad);
+    rvEmitScratchpadAccess(rvAsm, GPR(data_register), size, is_signed, is_load);
+    if (is_load)
+      rvEmitAdjustRAMReadTicks(rvAsm, false);
+    rvEmitJmp(rvAsm, static_cast<const u8*>(code_address) + code_size);
+    rvAsm->Bind(&not_scratchpad);
+  }
 
   static constexpr u32 GPR_SIZE = 8;
 

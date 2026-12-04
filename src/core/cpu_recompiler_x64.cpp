@@ -95,6 +95,38 @@ bool IsCallerSavedRegister(u32 id)
 #endif
 }
 
+// Branches to not_scratchpad if the address isn't in the scratchpad, otherwise leaves the offset in RXARG3.
+static void EmitScratchpadCheck(Xbyak::CodeGenerator* cg, const Xbyak::Reg32& addr_reg, Xbyak::Label& not_scratchpad)
+{
+  DebugAssert(addr_reg != RWARG3);
+  // ((addr - SCRATCHPAD_ADDR) & 0x7FFFFFFF) < SCRATCHPAD_SIZE matches both mirrors, and leaves the offset in RWARG3.
+  cg->lea(RWARG3, cg->dword[addr_reg.cvt64() - static_cast<s32>(CPU::SCRATCHPAD_ADDR)]);
+  cg->and_(RWARG3, 0x7FFFFFFF);
+  cg->cmp(RWARG3, CPU::SCRATCHPAD_SIZE);
+  cg->jae(not_scratchpad, Xbyak::CodeGenerator::T_SHORT);
+}
+
+static void EmitScratchpadAccess(Xbyak::CodeGenerator* cg, const Xbyak::Reg32& reg, MemoryAccessSize size, bool sign,
+                                 bool is_load)
+{
+  using CPU::g_state;
+  const Xbyak::RegExp ptr = PTR(g_state.scratchpad.data()) + RXARG3;
+  switch (size)
+  {
+    case MemoryAccessSize::Byte:
+      is_load ? (sign ? cg->movsx(reg, cg->byte[ptr]) : cg->movzx(reg, cg->byte[ptr])) :
+                cg->mov(cg->byte[ptr], reg.cvt8());
+      break;
+    case MemoryAccessSize::HalfWord:
+      is_load ? (sign ? cg->movsx(reg, cg->word[ptr]) : cg->movzx(reg, cg->word[ptr])) :
+                cg->mov(cg->word[ptr], reg.cvt16());
+      break;
+    case MemoryAccessSize::Word:
+      is_load ? cg->mov(reg, cg->dword[ptr]) : cg->mov(cg->dword[ptr], reg);
+      break;
+  }
+}
+
 u32 CPU::CodeCache::EmitASMFunctions(void* code, u32 code_size)
 {
   using namespace Xbyak;
@@ -1665,13 +1697,25 @@ CPU::X64Recompiler::ComputeLoadStoreAddressArg(CompileFlags cf, const std::optio
 
 template<typename RegAllocFn>
 Xbyak::Reg32 CPU::X64Recompiler::GenerateLoad(const Xbyak::Reg32& addr_reg, MemoryAccessSize size, bool sign,
-                                              bool use_fastmem, const RegAllocFn& dst_reg_alloc)
+                                              bool use_fastmem, bool inline_scratchpad, const RegAllocFn& dst_reg_alloc)
 {
   if (use_fastmem)
   {
-    m_cycles += Bus::RAM_READ_TICKS;
+    // scratchpad doesn't take RAM read ticks, so only add them when it's not scratchpad
+    Label not_scratchpad, load_done;
+    if (!inline_scratchpad)
+      m_cycles += Bus::RAM_READ_TICKS;
 
     const Reg32 dst = dst_reg_alloc();
+
+    if (inline_scratchpad)
+    {
+      EmitScratchpadCheck(cg, addr_reg, not_scratchpad);
+      EmitScratchpadAccess(cg, dst, size, sign, true);
+      cg->jmp(load_done, CodeGenerator::T_SHORT);
+      cg->L(not_scratchpad);
+      cg->add(cg->dword[PTR(&g_state.pending_ticks)], Bus::RAM_READ_TICKS);
+    }
 
     if (g_settings.cpu_fastmem_mode == CPUFastmemMode::LUT)
     {
@@ -1715,6 +1759,8 @@ Xbyak::Reg32 CPU::X64Recompiler::GenerateLoad(const Xbyak::Reg32& addr_reg, Memo
 
     AddLoadStoreInfo(start, static_cast<u32>(end - start), static_cast<u32>(addr_reg.getIdx()),
                      static_cast<u32>(dst.getIdx()), size, sign, true);
+    if (inline_scratchpad)
+      cg->L(load_done);
     return dst;
   }
 
@@ -1796,10 +1842,20 @@ Xbyak::Reg32 CPU::X64Recompiler::GenerateLoad(const Xbyak::Reg32& addr_reg, Memo
 }
 
 void CPU::X64Recompiler::GenerateStore(const Xbyak::Reg32& addr_reg, const Xbyak::Reg32& value_reg,
-                                       MemoryAccessSize size, bool use_fastmem)
+                                       MemoryAccessSize size, bool use_fastmem, bool inline_scratchpad)
 {
   if (use_fastmem)
   {
+    Label not_scratchpad, store_done;
+    if (inline_scratchpad)
+    {
+      DebugAssert(value_reg != RWARG3);
+      EmitScratchpadCheck(cg, addr_reg, not_scratchpad);
+      EmitScratchpadAccess(cg, value_reg, size, false, false);
+      cg->jmp(store_done, CodeGenerator::T_SHORT);
+      cg->L(not_scratchpad);
+    }
+
     if (g_settings.cpu_fastmem_mode == CPUFastmemMode::LUT)
     {
       DebugAssert(addr_reg != RWARG3 && value_reg != RWARG3);
@@ -1834,6 +1890,8 @@ void CPU::X64Recompiler::GenerateStore(const Xbyak::Reg32& addr_reg, const Xbyak
 
     AddLoadStoreInfo(start, static_cast<u32>(end - start), static_cast<u32>(addr_reg.getIdx()),
                      static_cast<u32>(value_reg.getIdx()), size, false, false);
+    if (inline_scratchpad)
+      cg->L(store_done);
     return;
   }
 
@@ -1893,7 +1951,7 @@ void CPU::X64Recompiler::GenerateStore(const Xbyak::Reg32& addr_reg, const Xbyak
 }
 
 void CPU::X64Recompiler::Compile_lxx(CompileFlags cf, MemoryAccessSize size, bool sign, bool use_fastmem,
-                                     const std::optional<VirtualMemoryAddress>& address)
+                                     bool inline_scratchpad, const std::optional<VirtualMemoryAddress>& address)
 {
   const std::optional<Reg32> addr_reg = (g_settings.gpu_pgxp_enable && cf.MipsT() != Reg::zero) ?
                                           std::optional<Reg32>(Reg32(AllocateTempHostReg(HR_CALLEE_SAVED))) :
@@ -1901,7 +1959,7 @@ void CPU::X64Recompiler::Compile_lxx(CompileFlags cf, MemoryAccessSize size, boo
   FlushForLoadStore(address, false, use_fastmem);
   const Reg32 addr = ComputeLoadStoreAddressArg(cf, address, addr_reg);
 
-  const Reg32 data = GenerateLoad(addr, size, sign, use_fastmem, [this, cf]() {
+  const Reg32 data = GenerateLoad(addr, size, sign, use_fastmem, inline_scratchpad, [this, cf]() {
     if (cf.MipsT() == Reg::zero)
       return RWRET;
 
@@ -1922,7 +1980,7 @@ void CPU::X64Recompiler::Compile_lxx(CompileFlags cf, MemoryAccessSize size, boo
 }
 
 void CPU::X64Recompiler::Compile_lwx(CompileFlags cf, MemoryAccessSize size, bool sign, bool use_fastmem,
-                                     const std::optional<VirtualMemoryAddress>& address)
+                                     bool inline_scratchpad, const std::optional<VirtualMemoryAddress>& address)
 {
   DebugAssert(size == MemoryAccessSize::Word && !sign);
 
@@ -1950,7 +2008,7 @@ void CPU::X64Recompiler::Compile_lwx(CompileFlags cf, MemoryAccessSize size, boo
 
   cg->mov(RWARG1, addr);
   cg->and_(RWARG1, ~0x3u);
-  GenerateLoad(RWARG1, MemoryAccessSize::Word, false, use_fastmem, []() { return RWRET; });
+  GenerateLoad(RWARG1, MemoryAccessSize::Word, false, use_fastmem, inline_scratchpad, []() { return RWRET; });
 
   if (inst->r.rt == Reg::zero)
   {
@@ -2025,7 +2083,7 @@ void CPU::X64Recompiler::Compile_lwx(CompileFlags cf, MemoryAccessSize size, boo
 }
 
 void CPU::X64Recompiler::Compile_lwc2(CompileFlags cf, MemoryAccessSize size, bool sign, bool use_fastmem,
-                                      const std::optional<VirtualMemoryAddress>& address)
+                                      bool inline_scratchpad, const std::optional<VirtualMemoryAddress>& address)
 {
   const u32 index = static_cast<u32>(inst->r.rt.GetValue());
   const auto [ptr, action] = GetGTERegisterPointer(index, true);
@@ -2034,11 +2092,12 @@ void CPU::X64Recompiler::Compile_lwc2(CompileFlags cf, MemoryAccessSize size, bo
                                           std::optional<Reg32>();
   FlushForLoadStore(address, false, use_fastmem);
   const Reg32 addr = ComputeLoadStoreAddressArg(cf, address, addr_reg);
-  const Reg32 value = GenerateLoad(addr, MemoryAccessSize::Word, false, use_fastmem, [this, action = action]() {
-    return (action == GTERegisterAccessAction::CallHandler && g_settings.gpu_pgxp_enable) ?
-             Reg32(AllocateTempHostReg(HR_CALLEE_SAVED)) :
-             RWRET;
-  });
+  const Reg32 value =
+    GenerateLoad(addr, MemoryAccessSize::Word, false, use_fastmem, inline_scratchpad, [this, action = action]() {
+      return (action == GTERegisterAccessAction::CallHandler && g_settings.gpu_pgxp_enable) ?
+               Reg32(AllocateTempHostReg(HR_CALLEE_SAVED)) :
+               RWRET;
+    });
 
   switch (action)
   {
@@ -2111,7 +2170,7 @@ void CPU::X64Recompiler::Compile_lwc2(CompileFlags cf, MemoryAccessSize size, bo
 }
 
 void CPU::X64Recompiler::Compile_sxx(CompileFlags cf, MemoryAccessSize size, bool sign, bool use_fastmem,
-                                     const std::optional<VirtualMemoryAddress>& address)
+                                     bool inline_scratchpad, const std::optional<VirtualMemoryAddress>& address)
 {
   const std::optional<Reg32> addr_reg = g_settings.gpu_pgxp_enable ?
                                           std::optional<Reg32>(Reg32(AllocateTempHostReg(HR_CALLEE_SAVED))) :
@@ -2122,7 +2181,7 @@ void CPU::X64Recompiler::Compile_sxx(CompileFlags cf, MemoryAccessSize size, boo
   if (!cf.valid_host_t)
     MoveTToReg(RWARG2, cf);
 
-  GenerateStore(addr, data, size, use_fastmem);
+  GenerateStore(addr, data, size, use_fastmem, inline_scratchpad);
 
   if (g_settings.gpu_pgxp_enable)
   {
@@ -2136,7 +2195,7 @@ void CPU::X64Recompiler::Compile_sxx(CompileFlags cf, MemoryAccessSize size, boo
 }
 
 void CPU::X64Recompiler::Compile_swx(CompileFlags cf, MemoryAccessSize size, bool sign, bool use_fastmem,
-                                     const std::optional<VirtualMemoryAddress>& address)
+                                     bool inline_scratchpad, const std::optional<VirtualMemoryAddress>& address)
 {
   DebugAssert(size == MemoryAccessSize::Word && !sign);
 
@@ -2160,7 +2219,7 @@ void CPU::X64Recompiler::Compile_swx(CompileFlags cf, MemoryAccessSize size, boo
 
   cg->mov(RWARG1, addr);
   cg->and_(RWARG1, ~0x3u);
-  GenerateLoad(RWARG1, MemoryAccessSize::Word, false, use_fastmem, []() { return RWRET; });
+  GenerateLoad(RWARG1, MemoryAccessSize::Word, false, use_fastmem, inline_scratchpad, []() { return RWRET; });
 
   cg->mov(cg->ecx, addr);
   cg->and_(cg->ecx, 3);
@@ -2199,12 +2258,12 @@ void CPU::X64Recompiler::Compile_swx(CompileFlags cf, MemoryAccessSize size, boo
     cg->or_(RWARG2, RWRET);
   }
 
-  GenerateStore(addr, RWARG2, MemoryAccessSize::Word, use_fastmem);
+  GenerateStore(addr, RWARG2, MemoryAccessSize::Word, use_fastmem, inline_scratchpad);
   FreeHostReg(addr.getIdx());
 }
 
 void CPU::X64Recompiler::Compile_swc2(CompileFlags cf, MemoryAccessSize size, bool sign, bool use_fastmem,
-                                      const std::optional<VirtualMemoryAddress>& address)
+                                      bool inline_scratchpad, const std::optional<VirtualMemoryAddress>& address)
 {
   const u32 index = static_cast<u32>(inst->r.rt.GetValue());
   const auto [ptr, action] = GetGTERegisterPointer(index, false);
@@ -2238,7 +2297,7 @@ void CPU::X64Recompiler::Compile_swc2(CompileFlags cf, MemoryAccessSize size, bo
   {
     FlushForLoadStore(address, true, use_fastmem);
     const Reg32 addr = ComputeLoadStoreAddressArg(cf, address);
-    GenerateStore(addr, RWARG2, size, use_fastmem);
+    GenerateStore(addr, RWARG2, size, use_fastmem, inline_scratchpad);
     return;
   }
 
@@ -2248,7 +2307,7 @@ void CPU::X64Recompiler::Compile_swc2(CompileFlags cf, MemoryAccessSize size, bo
   FlushForLoadStore(address, true, use_fastmem);
   ComputeLoadStoreAddressArg(cf, address, addr_reg);
   cg->mov(data_backup, RWARG2);
-  GenerateStore(addr_reg, RWARG2, size, use_fastmem);
+  GenerateStore(addr_reg, RWARG2, size, use_fastmem, inline_scratchpad);
 
   Flush(FLUSH_FOR_C_CALL);
   cg->mov(RWARG3, data_backup);
@@ -2543,10 +2602,22 @@ void CPU::X64Recompiler::Compile_cop2(CompileFlags cf)
 u32 CPU::Recompiler::CompileLoadStoreThunk(void* thunk_code, u32 thunk_space, void* code_address, u32 code_size,
                                            TickCount cycles_to_add, TickCount cycles_to_remove, u32 gpr_bitmask,
                                            u8 address_register, u8 data_register, MemoryAccessSize size, bool is_signed,
-                                           bool is_load)
+                                           bool is_load, bool inline_scratchpad)
 {
   CodeGenerator acg(thunk_space, thunk_code);
   CodeGenerator* cg = &acg;
+
+  if (inline_scratchpad)
+  {
+    // the fastmem access added RAM read ticks, so take them off again for scratchpad
+    Label not_scratchpad;
+    EmitScratchpadCheck(cg, Reg32(address_register), not_scratchpad);
+    EmitScratchpadAccess(cg, Reg32(data_register), size, is_signed, is_load);
+    if (is_load)
+      cg->sub(cg->dword[PTR(&g_state.pending_ticks)], Bus::RAM_READ_TICKS);
+    cg->jmp(static_cast<const u8*>(code_address) + code_size);
+    cg->L(not_scratchpad);
+  }
 
   static constexpr u32 GPR_SIZE = 8;
 

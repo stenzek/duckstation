@@ -26,8 +26,10 @@ public:
 
   // A reasonable "maximum" number of bytes per instruction.
   // Seems to hover around ~21 bytes without PGXP, and ~26 bytes with.
-  // Use an upper bound of 32 bytes to be safe.
-  static constexpr u32 MAX_NEAR_HOST_BYTES_PER_INSTRUCTION = 32;
+  // Inline scratchpad accesses are around 62 bytes each, and swl/swr emit two.
+  // Blocks over 512 bytes measured up to ~86 bytes per instruction with LUT fastmem.
+  // Use an upper bound of 160 bytes to be safe.
+  static constexpr u32 MAX_NEAR_HOST_BYTES_PER_INSTRUCTION = 160;
   static constexpr u32 MIN_CODE_RESERVE_FOR_BLOCK = 512;
 
   // Number of host registers.
@@ -40,7 +42,9 @@ public:
 #elif defined(CPU_ARCH_ARM32)
 
   // A reasonable "maximum" number of bytes per instruction.
-  static constexpr u32 MAX_NEAR_HOST_BYTES_PER_INSTRUCTION = 64;
+  // Inline scratchpad accesses are around 52 bytes each, and swl/swr emit two.
+  // Not measured, so use a larger margin than x64.
+  static constexpr u32 MAX_NEAR_HOST_BYTES_PER_INSTRUCTION = 208;
   static constexpr u32 MIN_CODE_RESERVE_FOR_BLOCK = 512;
 
   // Number of host registers.
@@ -54,8 +58,9 @@ public:
 
   // A reasonable "maximum" number of bytes per instruction.
   // Seems to hover around ~24 bytes without PGXP, and ~40 bytes with.
-  // Use an upper bound of 48 bytes to be safe.
-  static constexpr u32 MAX_NEAR_HOST_BYTES_PER_INSTRUCTION = 48;
+  // Inline scratchpad accesses are around 48 bytes each, and swl/swr emit two.
+  // Not measured, so use a larger margin than x64.
+  static constexpr u32 MAX_NEAR_HOST_BYTES_PER_INSTRUCTION = 192;
   static constexpr u32 MIN_CODE_RESERVE_FOR_BLOCK = 512;
 
   // Number of host registers.
@@ -73,8 +78,9 @@ public:
 
   // A reasonable "maximum" number of bytes per instruction.
   // Seems to hover around ~36-48 bytes without PGXP, and ~48-64 bytes with.
-  // Use an upper bound of 64 bytes to be safe.
-  static constexpr u32 MAX_NEAR_HOST_BYTES_PER_INSTRUCTION = 64;
+  // Inline scratchpad accesses are around 60 bytes each, and swl/swr emit two.
+  // Not measured, so use a larger margin than x64.
+  static constexpr u32 MAX_NEAR_HOST_BYTES_PER_INSTRUCTION = 224;
   static constexpr u32 MIN_CODE_RESERVE_FOR_BLOCK = 512;
 
   // Align functions to 16 bytes.
@@ -88,12 +94,14 @@ public:
 
   const void* CompileBlock(CodeCache::Block* block, u32* host_code_size, u32* host_far_code_size);
 
-  static void BackpatchLoadStore(void* exception_pc, const CodeCache::LoadstoreBackpatchInfo& info);
+  static void BackpatchLoadStore(void* exception_pc, const CodeCache::LoadstoreBackpatchInfo& info,
+                                 bool inline_scratchpad);
 
+  // With inline_scratchpad, scratchpad addresses are accessed directly instead of calling the handler.
   static u32 CompileLoadStoreThunk(void* thunk_code, u32 thunk_space, void* code_address, u32 code_size,
                                    TickCount cycles_to_add, TickCount cycles_to_remove, u32 gpr_bitmask,
                                    u8 address_register, u8 data_register, MemoryAccessSize size, bool is_signed,
-                                   bool is_load);
+                                   bool is_load, bool inline_scratchpad);
 
 protected:
   enum FlushFlags : u32
@@ -329,7 +337,7 @@ protected:
 
   void CompileTemplate(void (Recompiler::*const_func)(CompileFlags), void (Recompiler::*func)(CompileFlags),
                        const void* pgxp_cpu_func, u32 tflags);
-  void CompileLoadStoreTemplate(void (Recompiler::*func)(CompileFlags, MemoryAccessSize, bool, bool,
+  void CompileLoadStoreTemplate(void (Recompiler::*func)(CompileFlags, MemoryAccessSize, bool, bool, bool,
                                                          const std::optional<VirtualMemoryAddress>&),
                                 MemoryAccessSize size, bool store, bool sign, u32 tflags);
   void FlushForLoadStore(const std::optional<VirtualMemoryAddress>& address, bool store, bool use_fastmem);
@@ -419,17 +427,17 @@ protected:
   virtual void Compile_xori(CompileFlags cf) = 0;
   void Compile_lui();
 
-  virtual void Compile_lxx(CompileFlags cf, MemoryAccessSize size, bool sign, bool use_fastmem,
+  virtual void Compile_lxx(CompileFlags cf, MemoryAccessSize size, bool sign, bool use_fastmem, bool inline_scratchpad,
                            const std::optional<VirtualMemoryAddress>& address) = 0;
-  virtual void Compile_lwx(CompileFlags cf, MemoryAccessSize size, bool sign, bool use_fastmem,
+  virtual void Compile_lwx(CompileFlags cf, MemoryAccessSize size, bool sign, bool use_fastmem, bool inline_scratchpad,
                            const std::optional<VirtualMemoryAddress>& address) = 0; // lwl/lwr
-  virtual void Compile_lwc2(CompileFlags cf, MemoryAccessSize size, bool sign, bool use_fastmem,
+  virtual void Compile_lwc2(CompileFlags cf, MemoryAccessSize size, bool sign, bool use_fastmem, bool inline_scratchpad,
                             const std::optional<VirtualMemoryAddress>& address) = 0;
-  virtual void Compile_sxx(CompileFlags cf, MemoryAccessSize size, bool sign, bool use_fastmem,
+  virtual void Compile_sxx(CompileFlags cf, MemoryAccessSize size, bool sign, bool use_fastmem, bool inline_scratchpad,
                            const std::optional<VirtualMemoryAddress>& address) = 0;
-  virtual void Compile_swx(CompileFlags cf, MemoryAccessSize size, bool sign, bool use_fastmem,
+  virtual void Compile_swx(CompileFlags cf, MemoryAccessSize size, bool sign, bool use_fastmem, bool inline_scratchpad,
                            const std::optional<VirtualMemoryAddress>& address) = 0; // swl/swr
-  virtual void Compile_swc2(CompileFlags cf, MemoryAccessSize size, bool sign, bool use_fastmem,
+  virtual void Compile_swc2(CompileFlags cf, MemoryAccessSize size, bool sign, bool use_fastmem, bool inline_scratchpad,
                             const std::optional<VirtualMemoryAddress>& address) = 0;
 
   static void MIPSSignedDivide(s32 num, s32 denom, u32* lo, u32* hi);
