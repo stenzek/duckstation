@@ -168,6 +168,7 @@ ALWAYS_INLINE_RELEASE FP* OffsetHandlerArray(void** region_handlers, MemoryAcces
 }
 
 void* GetFastmemBase(bool isc);
+const u8* GetLUTFastmemScratchpadSentinel();
 void RemapFastmemViews();
 bool CanUseFastmemForAddress(VirtualMemoryAddress address);
 

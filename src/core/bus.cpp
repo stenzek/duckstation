@@ -137,6 +137,7 @@ struct Locals
 #endif
 
   u8** fastmem_lut = nullptr;
+  u8* fastmem_scratchpad_sentinel = nullptr;
 
   bool kernel_initialize_hook_run = false;
 };
@@ -321,6 +322,12 @@ void Bus::ReleaseMemory()
 
   std::free(s_locals.fastmem_lut);
   s_locals.fastmem_lut = nullptr;
+
+  if (s_locals.fastmem_scratchpad_sentinel)
+  {
+    MemMap::MemRelease(s_locals.fastmem_scratchpad_sentinel, HOST_PAGE_SIZE);
+    s_locals.fastmem_scratchpad_sentinel = nullptr;
+  }
 
   ReleaseMemoryMap();
 }
@@ -542,6 +549,11 @@ void* Bus::GetFastmemBase(bool isc)
   return nullptr;
 }
 
+const u8* Bus::GetLUTFastmemScratchpadSentinel()
+{
+  return s_locals.fastmem_scratchpad_sentinel;
+}
+
 u8* Bus::GetLUTFastmemPointer(u32 address, u8* ram_ptr)
 {
   return ram_ptr - address;
@@ -616,6 +628,9 @@ void Bus::MapFastmemViews()
       Assert(s_locals.fastmem_lut);
 
       INFO_LOG("Fastmem base (software): {}", static_cast<void*>(s_locals.fastmem_lut));
+
+      s_locals.fastmem_scratchpad_sentinel = static_cast<u8*>(MemMap::MemReserve(HOST_PAGE_SIZE));
+      Assert(s_locals.fastmem_scratchpad_sentinel);
     }
 
     // This assumes the top 4KB of address space is not mapped. It shouldn't be on any sane OSes.
@@ -635,6 +650,14 @@ void Bus::MapFastmemViews()
         s_locals.fastmem_lut[lut_index] =
           GetLUTFastmemPointer(base_address + address, g_bus.ram + (address & g_bus.ram_mask));
       }
+    }
+
+    // Scratchpad accesses fault in a no-access page instead, so the fault handler can identify them.
+    for (const u32 base_address : {0x00000000u, 0x80000000u})
+    {
+      const u32 address = base_address | CPU::SCRATCHPAD_ADDR;
+      s_locals.fastmem_lut[address >> FASTMEM_LUT_PAGE_SHIFT] =
+        GetLUTFastmemPointer(address, s_locals.fastmem_scratchpad_sentinel);
     }
   }
 

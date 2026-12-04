@@ -2042,9 +2042,15 @@ PageFaultHandler::HandlerResult CPU::CodeCache::HandleFastmemException(void* exc
   else
 #endif
   {
-    // LUT fastmem - we can't compute the address. With the cache isolated, don't rely on the OS reporting the correct
-    // fault address for the kernel half.
+    // LUT fastmem - we can't compute the address, except for scratchpad pages, which fault in a sentinel page. With
+    // the cache isolated, don't rely on the OS reporting the correct fault address for the kernel half.
     guest_address = std::numeric_limits<PhysicalMemoryAddress>::max();
+    if (const u8* sentinel = Bus::GetLUTFastmemScratchpadSentinel())
+    {
+      const uintptr_t offset = reinterpret_cast<uintptr_t>(fault_address) - reinterpret_cast<uintptr_t>(sentinel);
+      if (offset < SCRATCHPAD_SIZE)
+        guest_address = SCRATCHPAD_ADDR | static_cast<PhysicalMemoryAddress>(offset);
+    }
   }
 
   auto iter = s_locals.fastmem_backpatch_info.find(exception_pc);
