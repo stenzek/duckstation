@@ -205,6 +205,7 @@
     <addaction name="separator"/>
     <addaction name="actionDebugDumpCPUtoVRAMCopies"/>
     <addaction name="actionDebugDumpVRAMtoCPUCopies"/>
+    <addaction name="actionDebugDumpSPUVoices"/>
     <addaction name="separator"/>
     <addaction name="actionDebugShowVRAM"/>
     <addaction name="actionDebugShowGPUState"/>
@@ -934,6 +935,18 @@
    </property>
    <property name="text">
     <string>Dump VRAM to CPU Copies</string>
+   </property>
+  </action>
+  <action name="actionDebugDumpSPUVoices">
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
+   <property name="icon">
+    <iconset resource="resources/duckstation-qt.qrc">
+     <normaloff>:/icons/monochrome/svg/file-music-line.svg</normaloff>:/icons/monochrome/svg/file-music-line.svg</iconset>
+   </property>
+   <property name="text">
+    <string>Dump SPU Voices (Media Capture)</string>
    </property>
   </action>
   <action name="actionEnableSafeMode">

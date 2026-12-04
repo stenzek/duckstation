@@ -1263,6 +1263,7 @@ void System::SerializeSettings(SettingsAccessor& intf)
 #ifdef _WIN32
   intf.Key(Settings::DISPLAY_SECTION_NAME, "UseBlitSwapChain");
 #endif
+  intf.Key(Settings::DEBUG_SECTION_NAME, "DumpSPUVoices", SettingFlags::NoCopy);
 
   intf.Section(Settings::BORDER_OVERLAY_SECTION_NAME, SettingFlags::PostProcessing);
 
@@ -5248,6 +5249,9 @@ void System::CheckForSettingsChanges(const Settings& old_settings)
     if (g_settings.cdrom_readahead_sectors != old_settings.cdrom_readahead_sectors)
       CDROM::SetReadaheadSectors(g_settings.cdrom_readahead_sectors);
 
+    if (g_settings.debug_window_visibility != old_settings.debug_window_visibility)
+      SPU::UpdateDebugEnabled();
+
     bool controllers_updated = false;
     for (u32 i = 0; i < NUM_CONTROLLER_AND_CARD_PORTS; i++)
     {
@@ -6270,6 +6274,7 @@ bool System::StartMediaCapture(MediaCaptureMode mode, std::string path, u32 vide
                                                                s_state.media_capture->IsCapturingAudio()),
                                       Path::GetFileName(s_state.media_capture->GetPath())));
 
+  SPU::OnMediaCaptureStarted(s_state.media_capture.get());
   Host::OnMediaCaptureStarted(mode);
   return true;
 }
@@ -6278,6 +6283,8 @@ void System::StopMediaCapture()
 {
   if (!s_state.media_capture)
     return;
+
+  SPU::OnMediaCaptureStopped();
 
   if (s_state.media_capture->IsCapturingVideo())
   {

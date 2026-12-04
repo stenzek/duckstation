@@ -62,6 +62,9 @@ public:
   void SetInterval(TickCount interval) { m_interval = interval; }
   void SetPeriod(TickCount period) { m_period = period; }
 
+  // Changes the function invoked when the event fires.
+  void SetCallback(TimingEventCallback callback) { m_callback = callback; }
+
   TimingEvent* prev = nullptr;
   TimingEvent* next = nullptr;
 

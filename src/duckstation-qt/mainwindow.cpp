@@ -2850,6 +2850,8 @@ void MainWindow::connectSignals()
                                                Settings::DEBUG_SECTION_NAME, "DumpCPUToVRAMCopies", false);
   SettingWidgetBinder::BindWidgetToBoolSetting(nullptr, m_ui.actionDebugDumpVRAMtoCPUCopies,
                                                Settings::DEBUG_SECTION_NAME, "DumpVRAMToCPUCopies", false);
+  SettingWidgetBinder::BindWidgetToBoolSetting(nullptr, m_ui.actionDebugDumpSPUVoices, Settings::DEBUG_SECTION_NAME,
+                                               "DumpSPUVoices", false);
   connect(m_ui.actionDumpRAM, &QAction::triggered, [this]() {
     const QString filename = QDir::toNativeSeparators(
       QFileDialog::getSaveFileName(this, tr("Destination File"), QString(), tr("Binary Files (*.bin)")));

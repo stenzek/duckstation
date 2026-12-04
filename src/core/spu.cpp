@@ -3,6 +3,7 @@
 
 #include "spu.h"
 #include "cdrom.h"
+#include "core.h"
 #include "dma.h"
 #include "imgui_overlays.h"
 #include "interrupt_controller.h"
@@ -34,16 +35,8 @@
 
 LOG_CHANNEL(SPU);
 
-// Enable to dump all voices of the SPU audio individually.
-// #define SPU_DUMP_ALL_VOICES 1
-
 // Enable to check that IRQs are not triggered before the predicted frame.
 // #define SPU_VERIFY_IRQ_PREDICTION 1
-
-// VU meter is only enabled in devel builds due to speed impact.
-#if defined(_DEBUG) || defined(_DEVEL)
-#define SPU_ENABLE_VU_METER 1
-#endif
 
 ALWAYS_INLINE constexpr s32 Clamp16(s32 value)
 {
@@ -362,6 +355,7 @@ static void CheckForLateRAMIRQs();
 static void WriteToCaptureBuffers(s16 cd_left, s16 cd_right, s16 voice_1, s16 voice_3);
 
 static void ReadADPCMBlock(u16 address, ADPCMBlock* block);
+template<bool Debug>
 static std::tuple<s32, s32, s32> SampleVoice(Voice& voice, u32 voice_index, bool noise_enabled,
                                              bool pitch_modulation_enabled, bool irq9_enabled,
                                              s32 previous_voice_last_volume);
@@ -374,8 +368,10 @@ static void ReverbWrite(u32 address, s16 data);
 static void ProcessReverb(s32 left_in, s32 right_in, s32* left_out, s32* right_out);
 
 static void InternalGeneratePendingSamples();
+template<bool Debug>
 static void Execute(void* param, TickCount ticks);
 static void UpdateEventInterval();
+static void RecomputeActiveVoiceMask();
 
 static void ExecuteFIFOWriteToRAM(TickCount& ticks);
 static void ExecuteFIFOReadFromRAM(TickCount& ticks);
@@ -392,7 +388,8 @@ struct SPUState
 {
   TimingEvent transfer_event{"SPU Transfer", TRANSFER_TICKS_PER_HALFWORD, TRANSFER_TICKS_PER_HALFWORD,
                              &SPU::ExecuteTransfer, nullptr};
-  TimingEvent tick_event{"SPU Sample", SYSCLK_TICKS_PER_SPU_TICK, SYSCLK_TICKS_PER_SPU_TICK, &SPU::Execute, nullptr};
+  TimingEvent tick_event{"SPU Sample", SYSCLK_TICKS_PER_SPU_TICK, SYSCLK_TICKS_PER_SPU_TICK, &SPU::Execute<false>,
+                         nullptr};
 
   TickCount ticks_carry = 0;
   TickCount cpu_ticks_per_spu_tick = 0;
@@ -453,21 +450,17 @@ struct SPUState
 
   CoreAudioStream audio_stream;
 
-#ifdef SPU_DUMP_ALL_VOICES
   // +1 for reverb output
-  std::array<std::unique_ptr<WAVWriter>, NUM_VOICES + 1> s_voice_dump_writers;
-#endif
+  std::array<std::unique_ptr<WAVWriter>, NUM_VOICES + 1> voice_dump_writers;
 
-#ifdef SPU_VERIFY_IRQ_PREDICTION
-  u32 verify_predicted_frames = 0;
-  u32 verify_executed_frames = 0;
-#endif
-
-#ifdef SPU_ENABLE_VU_METER
   s16 output_peaks[2] = {};
   s16 cd_audio_peaks[2] = {};
   s16 reverb_peaks[2] = {};
   s16 voice_peaks[NUM_VOICES][2] = {};
+
+#ifdef SPU_VERIFY_IRQ_PREDICTION
+  u32 verify_predicted_frames = 0;
+  u32 verify_executed_frames = 0;
 #endif
 };
 } // namespace
@@ -477,8 +470,6 @@ ALIGN_TO_CACHE_LINE static std::array<u8, RAM_SIZE> s_ram{};
 ALIGN_TO_CACHE_LINE static std::array<s16, (44100 / 60) * 2> s_muted_output_buffer{};
 
 } // namespace SPU
-
-#ifdef SPU_ENABLE_VU_METER
 
 ALWAYS_INLINE static bool IsVUMeterActive()
 {
@@ -491,8 +482,6 @@ ALWAYS_INLINE_RELEASE static void UpdateDebugPeaks(s16 peaks[2], s32 left, s32 r
   peaks[1] = std::max(static_cast<s16>(std::abs(Clamp16(right))), peaks[1]);
 }
 
-#endif
-
 void SPU::Initialize()
 {
   // (X * D) / N / 768 -> (X * D) / (N * 768)
@@ -503,30 +492,63 @@ void SPU::Initialize()
 
   CreateOutputStream();
   Reset();
+  UpdateDebugEnabled();
+}
 
-#ifdef SPU_DUMP_ALL_VOICES
+void SPU::UpdateDebugEnabled()
+{
+  const bool debug =
+    IsVUMeterActive() || std::ranges::any_of(s_state.voice_dump_writers, [](const auto& w) { return w != nullptr; });
+  s_state.tick_event.SetCallback(debug ? &Execute<true> : &Execute<false>);
+
+  // The debug path doesn't clear the bits of voices that are off.
+  if (!debug)
+    RecomputeActiveVoiceMask();
+  else
+    WARNING_LOG("SPU debug path is enabled, performance will be reduced");
+}
+
+void SPU::RecomputeActiveVoiceMask()
+{
+  s_state.active_voice_mask = 0;
+  for (u32 i = 0; i < NUM_VOICES; i++)
+    s_state.active_voice_mask |= BoolToUInt32(s_state.voices[i].IsOn()) << i;
+}
+
+void SPU::OnMediaCaptureStarted(const MediaCapture* cap)
+{
+  if (!cap->IsCapturingAudio() || !Core::GetBoolSettingValue(Settings::DEBUG_SECTION_NAME, "DumpSPUVoices", false))
+    return;
+
+  const std::string& base_path = cap->GetPath();
+  for (size_t i = 0; i < s_state.voice_dump_writers.size(); i++)
   {
-    const std::string base_path = System::GetNewMediaCapturePath(System::GetGameTitle(), "wav");
-    for (size_t i = 0; i < s_state.s_voice_dump_writers.size(); i++)
+    s_state.voice_dump_writers[i].reset();
+    s_state.voice_dump_writers[i] = std::make_unique<WAVWriter>();
+
+    TinyString new_suffix;
+    if (i == NUM_VOICES)
+      new_suffix.assign("reverb.wav");
+    else
+      new_suffix.format("voice{}.wav", i);
+
+    const std::string voice_filename = Path::ReplaceExtension(base_path, new_suffix);
+    if (!s_state.voice_dump_writers[i]->Open(voice_filename.c_str(), SAMPLE_RATE, 2))
     {
-      s_state.s_voice_dump_writers[i].reset();
-      s_state.s_voice_dump_writers[i] = std::make_unique<WAVWriter>();
-
-      TinyString new_suffix;
-      if (i == NUM_VOICES)
-        new_suffix.assign("reverb.wav");
-      else
-        new_suffix.format("voice{}.wav", i);
-
-      const std::string voice_filename = Path::ReplaceExtension(base_path, new_suffix);
-      if (!s_state.s_voice_dump_writers[i]->Open(voice_filename.c_str(), SAMPLE_RATE, 2))
-      {
-        ERROR_LOG("Failed to open voice dump filename '{}'", voice_filename.c_str());
-        s_state.s_voice_dump_writers[i].reset();
-      }
+      ERROR_LOG("Failed to open voice dump filename '{}'", voice_filename.c_str());
+      s_state.voice_dump_writers[i].reset();
     }
   }
-#endif
+
+  UpdateDebugEnabled();
+}
+
+void SPU::OnMediaCaptureStopped()
+{
+  for (std::unique_ptr<WAVWriter>& writer : s_state.voice_dump_writers)
+    writer.reset();
+
+  UpdateDebugEnabled();
 }
 
 void SPU::CreateOutputStream()
@@ -571,10 +593,8 @@ void SPU::CPUClockChanged()
 
 void SPU::Shutdown()
 {
-#ifdef SPU_DUMP_ALL_VOICES
-  for (size_t i = 0; i < s_state.s_voice_dump_writers.size(); i++)
-    s_state.s_voice_dump_writers[i].reset();
-#endif
+  for (std::unique_ptr<WAVWriter>& writer : s_state.voice_dump_writers)
+    writer.reset();
 
   s_state.tick_event.Deactivate();
   s_state.transfer_event.Deactivate();
@@ -784,9 +804,7 @@ bool SPU::DoCompatibleState(StateWrapper& sw)
   {
     if (COMPATIBILITY && sw.GetVersion() < 106)
     {
-      s_state.active_voice_mask = 0;
-      for (u32 i = 0; i < NUM_VOICES; i++)
-        s_state.active_voice_mask |= BoolToUInt32(s_state.voices[i].IsOn()) << i;
+      RecomputeActiveVoiceMask();
     }
     else
     {
@@ -2038,7 +2056,7 @@ void SPU::Voice::TickADSR()
   }
 }
 
-void SPU::Voice::DecodeBlock(const ADPCMBlock& block)
+ALWAYS_INLINE_RELEASE void SPU::Voice::DecodeBlock(const ADPCMBlock& block)
 {
   static constexpr std::array<s8, 16> filter_table_pos = {{0, 60, 115, 98, 122, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}};
   static constexpr std::array<s8, 16> filter_table_neg = {{0, 0, -52, -55, -60, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}};
@@ -2222,15 +2240,17 @@ void SPU::ReadADPCMBlock(u16 address, ADPCMBlock* block)
   }
 }
 
+template<bool Debug>
 ALWAYS_INLINE_RELEASE std::tuple<s32, s32, s32> SPU::SampleVoice(Voice& voice, u32 voice_index, bool noise_enabled,
                                                                  bool pitch_modulation_enabled, bool irq9_enabled,
                                                                  s32 previous_voice_last_volume)
 {
-#ifdef SPU_DUMP_ALL_VOICES
-  // Otherwise handled by the caller.
-  if (!voice.IsOn() && !irq9_enabled)
-    return {};
-#endif
+  if constexpr (Debug)
+  {
+    // Otherwise handled by the caller.
+    if (!voice.IsOn() && !irq9_enabled)
+      return {};
+  }
 
   if (!voice.has_samples)
   {
@@ -2340,11 +2360,6 @@ ALWAYS_INLINE_RELEASE std::tuple<s32, s32, s32> SPU::SampleVoice(Voice& voice, u
   voice.left_volume.Tick();
   voice.right_volume.Tick();
 
-#ifdef SPU_ENABLE_VU_METER
-  if (IsVUMeterActive())
-    UpdateDebugPeaks(s_state.voice_peaks[voice_index], left, right);
-#endif
-
   return std::make_tuple(left, right, volume);
 }
 
@@ -2402,7 +2417,7 @@ void SPU::ReverbWrite(u32 address, s16 data)
   std::memcpy(&s_ram[real_address], &data, sizeof(data));
 }
 
-void SPU::ProcessReverb(s32 left_in, s32 right_in, s32* left_out, s32* right_out)
+ALWAYS_INLINE_RELEASE void SPU::ProcessReverb(s32 left_in, s32 right_in, s32* left_out, s32* right_out)
 {
   // From PSX-SPX:
   // Input and output to/from the reverb unit is resampled using a 39-tap FIR filter with the following coefficients.
@@ -2588,20 +2603,6 @@ void SPU::ProcessReverb(s32 left_in, s32 right_in, s32* left_out, s32* right_out
 
   s_state.last_reverb_output[0] = *left_out = ApplyVolume(out[0], s_state.reverb_registers.vLOUT);
   s_state.last_reverb_output[1] = *right_out = ApplyVolume(out[1], s_state.reverb_registers.vROUT);
-
-#ifdef SPU_ENABLE_VU_METER
-  if (IsVUMeterActive())
-    UpdateDebugPeaks(s_state.reverb_peaks, *left_out, *right_out);
-#endif
-
-#ifdef SPU_DUMP_ALL_VOICES
-  if (s_state.s_voice_dump_writers[NUM_VOICES])
-  {
-    const s16 dump_samples[2] = {static_cast<s16>(Clamp16(s_state.last_reverb_output[0])),
-                                 static_cast<s16>(Clamp16(s_state.last_reverb_output[1]))};
-    s_state.s_voice_dump_writers[NUM_VOICES]->WriteFrames(dump_samples, 1);
-  }
-#endif
 }
 
 u32 SPU::RunTransferUntilFrame(u32 remaining_frames)
@@ -2642,8 +2643,11 @@ u32 SPU::RunTransferUntilFrame(u32 remaining_frames)
   return frames_before_last - static_cast<u32>(min_frames_before_last) + 1;
 }
 
+template<bool Debug>
 void SPU::Execute(void* param, TickCount ticks)
 {
+  [[maybe_unused]] const bool vu_meter_active = Debug && IsVUMeterActive();
+
   u32 remaining_frames;
   if (g_settings.cpu_overclock_active)
   {
@@ -2701,11 +2705,7 @@ void SPU::Execute(void* param, TickCount ticks)
       const bool irq9_enabled = s_state.SPUCNT.irq9_enable;
 
       // Off voices contribute nothing unless they can still trigger an IRQ, or are being dumped.
-#ifdef SPU_DUMP_ALL_VOICES
-      u32 remaining_voices = (1u << NUM_VOICES) - 1;
-#else
-      u32 remaining_voices = irq9_enabled ? ((1u << NUM_VOICES) - 1) : s_state.active_voice_mask;
-#endif
+      u32 remaining_voices = (Debug || irq9_enabled) ? ((1u << NUM_VOICES) - 1) : s_state.active_voice_mask;
       u32 previous_voice_index = NUM_VOICES;
       while (remaining_voices != 0)
       {
@@ -2713,32 +2713,37 @@ void SPU::Execute(void* param, TickCount ticks)
         remaining_voices &= remaining_voices - 1;
         Voice& voice = s_state.voices[voice_index];
 
-#ifndef SPU_DUMP_ALL_VOICES
-        if (!voice.IsOn() && !irq9_enabled)
+        if constexpr (!Debug)
         {
-          s_state.active_voice_mask &= ~(1u << voice_index);
-          continue;
+          if (!voice.IsOn() && !irq9_enabled)
+          {
+            s_state.active_voice_mask &= ~(1u << voice_index);
+            continue;
+          }
         }
-#endif
 
         // Pitch modulation uses the adjacent voice, which is silent if it was skipped.
         if (voice_index != (previous_voice_index + 1))
           previous_voice_last_volume = 0;
 
         const auto [left, right, volume] =
-          SampleVoice(voice, voice_index, ConvertToBoolUnchecked((noise_mode >> voice_index) & 1u),
-                      ConvertToBoolUnchecked((pitch_modulation_enable >> voice_index) & 1u), irq9_enabled,
-                      previous_voice_last_volume);
+          SampleVoice<Debug>(voice, voice_index, ConvertToBoolUnchecked((noise_mode >> voice_index) & 1u),
+                             ConvertToBoolUnchecked((pitch_modulation_enable >> voice_index) & 1u), irq9_enabled,
+                             previous_voice_last_volume);
         left_sum += left;
         right_sum += right;
 
-#ifdef SPU_DUMP_ALL_VOICES
-        if (s_state.s_voice_dump_writers[voice_index])
+        if constexpr (Debug)
         {
-          const s16 dump_samples[2] = {static_cast<s16>(Clamp16(left)), static_cast<s16>(Clamp16(right))};
-          s_state.s_voice_dump_writers[voice_index]->WriteFrames(dump_samples, 1);
+          if (vu_meter_active)
+            UpdateDebugPeaks(s_state.voice_peaks[voice_index], left, right);
+
+          if (s_state.voice_dump_writers[voice_index])
+          {
+            const s16 dump_samples[2] = {static_cast<s16>(Clamp16(left)), static_cast<s16>(Clamp16(right))};
+            s_state.voice_dump_writers[voice_index]->WriteFrames(dump_samples, 1);
+          }
         }
-#endif
 
         if ((reverb_on_register >> voice_index) & 1u)
         {
@@ -2778,34 +2783,45 @@ void SPU::Execute(void* param, TickCount ticks)
           reverb_in_right += cd_audio_volume_right;
         }
 
-#ifdef SPU_ENABLE_VU_METER
-        if (IsVUMeterActive())
-          UpdateDebugPeaks(s_state.cd_audio_peaks, cd_audio_volume_left, cd_audio_volume_right);
-#endif
+        if constexpr (Debug)
+        {
+          if (vu_meter_active)
+            UpdateDebugPeaks(s_state.cd_audio_peaks, cd_audio_volume_left, cd_audio_volume_right);
+        }
       }
 
       // Compute reverb.
       s32 reverb_out_left, reverb_out_right;
       ProcessReverb(Clamp16(reverb_in_left), Clamp16(reverb_in_right), &reverb_out_left, &reverb_out_right);
+      if constexpr (Debug)
+      {
+        if (vu_meter_active)
+          UpdateDebugPeaks(s_state.reverb_peaks, reverb_out_left, reverb_out_right);
+
+        if (s_state.voice_dump_writers[NUM_VOICES])
+        {
+          const s16 dump_samples[2] = {static_cast<s16>(Clamp16(reverb_out_left)),
+                                       static_cast<s16>(Clamp16(reverb_out_right))};
+          s_state.voice_dump_writers[NUM_VOICES]->WriteFrames(dump_samples, 1);
+        }
+      }
 
       // Mix in reverb.
       left_sum += reverb_out_left;
       right_sum += reverb_out_right;
 
       // Apply main volume after clamping. A maximum volume should not overflow here because both are 16-bit values.
-#ifdef SPU_ENABLE_VU_METER
       const s16 final_left = static_cast<s16>(ApplyVolume(Clamp16(left_sum), s_state.main_volume_left.current_level));
       const s16 final_right =
         static_cast<s16>(ApplyVolume(Clamp16(right_sum), s_state.main_volume_right.current_level));
       *(output_frame++) = final_left;
       *(output_frame++) = final_right;
 
-      if (IsVUMeterActive())
-        UpdateDebugPeaks(s_state.output_peaks, final_left, final_right);
-#else
-      *(output_frame++) = static_cast<s16>(ApplyVolume(Clamp16(left_sum), s_state.main_volume_left.current_level));
-      *(output_frame++) = static_cast<s16>(ApplyVolume(Clamp16(right_sum), s_state.main_volume_right.current_level));
-#endif
+      if constexpr (Debug)
+      {
+        if (vu_meter_active)
+          UpdateDebugPeaks(s_state.output_peaks, final_left, final_right);
+      }
 
       s_state.main_volume_left.Tick();
       s_state.main_volume_right.Tick();
@@ -2979,7 +2995,6 @@ void SPU::DrawDebugStateWindow(float scale)
   ImVec4 inactive_color = ImGui::GetStyleColorVec4(ImGuiCol_Text);
   inactive_color.w *= 0.5f;
 
-#ifdef SPU_ENABLE_VU_METER
   const auto draw_vu_meter = [scale](s16* peaks) {
     constexpr s32 num_sections = 12;
     constexpr s32 amp_per_section = 32767 / num_sections;
@@ -3005,7 +3020,6 @@ void SPU::DrawDebugStateWindow(float scale)
     }
     ImGui::Dummy(ImVec2(width, ImGui::GetTextLineHeight()));
   };
-#endif
 
   const ImVec2 content_pos = ImGui::GetCursorScreenPos();
   const ImVec2 content_size = ImGui::GetContentRegionAvail();
@@ -3054,22 +3068,14 @@ void SPU::DrawDebugStateWindow(float scale)
         active_voices += BoolToUInt32(voice.IsOn());
       ImGui::SeparatorText(
         TinyString::from_format("Mixer ({} / {} voices active)", active_voices, static_cast<u32>(NUM_VOICES)).c_str());
-      if (ImGui::BeginTable("mixer",
-#ifdef SPU_ENABLE_VU_METER
-                            6,
-#else
-                            5,
-#endif
-                            table_flags))
+      if (ImGui::BeginTable("mixer", 6, table_flags))
       {
         ImGui::TableSetupColumn("Source", ImGuiTableColumnFlags_WidthStretch, 1.1f);
         ImGui::TableSetupColumn("State", ImGuiTableColumnFlags_WidthStretch, 1.1f);
         ImGui::TableSetupColumn("Left vol.", ImGuiTableColumnFlags_WidthStretch, 0.9f);
         ImGui::TableSetupColumn("Right vol.", ImGuiTableColumnFlags_WidthStretch, 0.9f);
         ImGui::TableSetupColumn("Reverb send", ImGuiTableColumnFlags_WidthStretch, 1.2f);
-#ifdef SPU_ENABLE_VU_METER
         ImGui::TableSetupColumn("Peaks L/R", ImGuiTableColumnFlags_WidthFixed, 108.0f * scale);
-#endif
         ImGui::TableHeadersRow();
         const auto mix_row = [](const char* source, bool enabled, s16 volume_left, s16 volume_right, const char* send) {
           ImGui::TableNextRow();
@@ -3086,28 +3092,20 @@ void SPU::DrawDebugStateWindow(float scale)
         };
         mix_row("Main", s_state.SPUCNT.enable, s_state.main_volume_left.current_level,
                 s_state.main_volume_right.current_level, "-");
-#ifdef SPU_ENABLE_VU_METER
         ImGui::TableNextColumn();
         draw_vu_meter(s_state.output_peaks);
-#endif
         mix_row("CD", s_state.SPUCNT.cd_audio_enable, s_state.cd_audio_volume_left, s_state.cd_audio_volume_right,
                 s_state.SPUCNT.cd_audio_reverb ? "Yes" : "No");
-#ifdef SPU_ENABLE_VU_METER
         ImGui::TableNextColumn();
         draw_vu_meter(s_state.cd_audio_peaks);
-#endif
         mix_row("External", s_state.SPUCNT.external_audio_enable, s_state.external_volume_left,
                 s_state.external_volume_right, s_state.SPUCNT.external_audio_reverb ? "Yes" : "No");
-#ifdef SPU_ENABLE_VU_METER
         ImGui::TableNextColumn();
         ImGui::TextUnformatted("-");
-#endif
         mix_row("Reverb", s_state.SPUCNT.reverb_master_enable, s_state.reverb_registers.vLOUT,
                 s_state.reverb_registers.vROUT, "-");
-#ifdef SPU_ENABLE_VU_METER
         ImGui::TableNextColumn();
         draw_vu_meter(s_state.reverb_peaks);
-#endif
         ImGui::EndTable();
       }
 
@@ -3200,12 +3198,7 @@ void SPU::DrawDebugStateWindow(float scale)
       // Clipboard logging includes both tabs, without retaining a separate snapshot.
       if (voices_tab || copy_state)
       {
-        static constexpr int num_columns =
-#ifdef SPU_ENABLE_VU_METER
-          14;
-#else
-          13;
-#endif
+        static constexpr int num_columns = 14;
         static constexpr std::array adsr_phases = {"Off", "Attack", "Decay", "Sustain", "Release"};
         const float table_height = std::max(1.0f, ImGui::GetContentRegionAvail().y - ImGui::GetStyle().ItemSpacing.y);
         ImGui::PushStyleVar(ImGuiStyleVar_CellPadding, ImVec2(6.0f * scale, 1.0f * scale));
@@ -3224,9 +3217,7 @@ void SPU::DrawDebugStateWindow(float scale)
           ImGui::TableSetupColumn("Ticks", ImGuiTableColumnFlags_WidthStretch, 1.15f);
           ImGui::TableSetupColumn("Reverb", ImGuiTableColumnFlags_WidthStretch, 0.8f);
           ImGui::TableSetupColumn("Pitch mod.", ImGuiTableColumnFlags_WidthStretch, 0.95f);
-#ifdef SPU_ENABLE_VU_METER
           ImGui::TableSetupColumn("Peaks L/R", ImGuiTableColumnFlags_WidthFixed, 108.0f * scale);
-#endif
           ImGui::TableSetupScrollFreeze(0, 1);
           ImGui::TableHeadersRow();
           for (u32 i = 0; i < NUM_VOICES; i++)
@@ -3264,10 +3255,8 @@ void SPU::DrawDebugStateWindow(float scale)
             ImGui::TextUnformatted(IsVoiceReverbEnabled(i) ? "Yes" : "-");
             ImGui::TableNextColumn();
             ImGui::TextUnformatted(IsPitchModulationEnabled(i) ? "Yes" : "-");
-#ifdef SPU_ENABLE_VU_METER
             ImGui::TableNextColumn();
             draw_vu_meter(s_state.voice_peaks[i]);
-#endif
             ImGui::PopStyleColor();
           }
           ImGui::EndTable();
