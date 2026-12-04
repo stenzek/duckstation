@@ -173763,8 +173763,6 @@ SCUS-94640:
     - AnalogController
     - AnalogJoystick
     - DigitalController
-  traits:
-    - ForcePGXPCPUMode # Reduces wobble.
   metadata:
     publisher: "989 Studios"
     developer: "Eidetic, Inc"
