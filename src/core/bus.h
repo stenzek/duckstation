@@ -158,7 +158,7 @@ void UpdateMappedRAMSize();
 using MemoryReadHandler = u32 (*)(VirtualMemoryAddress address);
 using MemoryWriteHandler = void (*)(VirtualMemoryAddress, u32);
 
-void*** GetMemoryHandlers(bool isolate_cache, bool swap_caches);
+void*** GetMemoryHandlers(bool isolate_cache);
 
 template<typename FP>
 ALWAYS_INLINE_RELEASE FP* OffsetHandlerArray(void** region_handlers, MemoryAccessSize size, MemoryAccessType type)

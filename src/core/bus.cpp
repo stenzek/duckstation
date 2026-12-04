@@ -1526,27 +1526,48 @@ void Bus::CacheControlWriteHandler(VirtualMemoryAddress address, u32 value)
 template<MemoryAccessSize size>
 u32 Bus::ICacheReadHandler(VirtualMemoryAddress address)
 {
+  // Only address bits 11-2 select the word, the tag is not compared, and the scratchpad is never read.
   const u32 line = CPU::GetICacheLine(address);
-  const u32* line_data = &CPU::g_state.icache_data[line * CPU::ICACHE_WORDS_PER_LINE];
-  const u32 offset = CPU::GetICacheLineOffset(address);
-  u32 result;
-  std::memcpy(&result, reinterpret_cast<const u8*>(line_data) + offset, sizeof(result));
-  return result;
+  u32 value;
+  if (CPU::g_state.cache_control.tag_test_mode)
+  {
+    // Valid bits in [3:0], and whether the tag's address matches in [4]. A scratchpad address always matches with
+    // the data cache enabled.
+    const u32 tag = CPU::g_state.icache_tags[line];
+    const bool match =
+      (((tag ^ address) & ~(CPU::ICACHE_SIZE - 1)) == 0) ||
+      (CPU::g_state.cache_control.dcache_enable && (address & CPU::SCRATCHPAD_ADDR_MASK) == CPU::SCRATCHPAD_ADDR);
+    value = (~tag & CPU::ICACHE_INVALID_BITS) | (static_cast<u32>(match) << 4);
+  }
+  else
+  {
+    value = CPU::g_state.icache_data[line * CPU::ICACHE_WORDS_PER_LINE + CPU::GetICacheLineWordOffset(address)];
+  }
+
+  return value >> ((address & 3u) * 8u);
 }
 
 template<MemoryAccessSize size>
 void Bus::ICacheWriteHandler(VirtualMemoryAddress address, u32 value)
 {
+  // Only address bits 11-2 select the word, and stores of any size write the whole register.
+  const CPU::CacheControl cc = CPU::g_state.cache_control;
+  if (!cc.icache_enable)
+    return;
+
   const u32 line = CPU::GetICacheLine(address);
-  u32* line_data = &CPU::g_state.icache_data[line * CPU::ICACHE_WORDS_PER_LINE];
-  const u32 offset = CPU::GetICacheLineOffset(address);
-  CPU::g_state.icache_tags[line] = CPU::GetICacheTagForAddress(address) | CPU::ICACHE_INVALID_BITS;
-  if constexpr (size == MemoryAccessSize::Byte)
-    std::memcpy(reinterpret_cast<u8*>(line_data) + offset, &value, sizeof(u8));
-  else if constexpr (size == MemoryAccessSize::HalfWord)
-    std::memcpy(reinterpret_cast<u8*>(line_data) + offset, &value, sizeof(u16));
-  else
-    std::memcpy(reinterpret_cast<u8*>(line_data) + offset, &value, sizeof(u32));
+  if (cc.tag_test_mode)
+  {
+    // The low bits of the data are the per-word valid bits, the tag's address comes from the store address.
+    CPU::g_state.icache_tags[line] = CPU::GetICacheTagForAddress(address) | (~value & CPU::ICACHE_INVALID_BITS);
+    return;
+  }
+
+  CPU::g_state.icache_data[line * CPU::ICACHE_WORDS_PER_LINE + CPU::GetICacheLineWordOffset(address)] = value;
+
+  // With the data cache enabled, scratchpad stores also write the scratchpad.
+  if (cc.dcache_enable && (address & CPU::SCRATCHPAD_ADDR_MASK) == CPU::SCRATCHPAD_ADDR)
+    std::memcpy(&CPU::g_state.scratchpad[address & CPU::SCRATCHPAD_OFFSET_MASK & ~3u], &value, sizeof(value));
 }
 
 template<MemoryAccessSize size>
@@ -2195,6 +2216,7 @@ void Bus::HardwareWriteHandler(VirtualMemoryAddress address, u32 value)
 static constexpr u32 KUSEG = 0;
 static constexpr u32 KSEG0 = 0x80000000U;
 static constexpr u32 KSEG1 = 0xA0000000U;
+static constexpr u32 KSEG2 = 0xC0000000U;
 
 // Regions containing more than one handler.
 static constexpr u32 IO_REGION_BASE = 0x1F800000;
@@ -2246,10 +2268,11 @@ void Bus::SetHandlers()
   }
   MapRegionHandlers(s_memory_handlers, CACHE_CONTROL_REGION_BASE, MEMORY_LUT_REGION_SIZE, CacheControl);
 
-  // Cache isolated appears to affect KUSEG+KSEG0.
+  // Cache isolation affects everything except KSEG1, including unmapped addresses and the cache control register.
   s_memory_handlers_isc = s_memory_handlers;
   MapRegionHandlers(s_memory_handlers_isc, KUSEG, 0x80000000, ICache);
   MapRegionHandlers(s_memory_handlers_isc, KSEG0, 0x20000000, ICache);
+  MapRegionHandlers(s_memory_handlers_isc, KSEG2, 0x40000000, ICache);
 }
 
 void Bus::UpdateMappedRAMSize()
@@ -2356,15 +2379,7 @@ void Bus::MapRegionHandlers(HandlerTable& table, VirtualMemoryAddress address, u
              size >> MEMORY_LUT_REGION_SHIFT);
 }
 
-void*** Bus::GetMemoryHandlers(bool isolate_cache, bool swap_caches)
+void*** Bus::GetMemoryHandlers(bool isolate_cache)
 {
-  if (!isolate_cache)
-    return s_memory_handlers.data();
-
-#if defined(_DEBUG) || defined(_DEVEL)
-  if (swap_caches)
-    WARNING_LOG("Cache isolated and swapped, icache will be written instead of scratchpad?");
-#endif
-
-  return s_memory_handlers_isc.data();
+  return isolate_cache ? s_memory_handlers_isc.data() : s_memory_handlers.data();
 }

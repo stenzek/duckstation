@@ -3095,7 +3095,7 @@ bool CPU::RecompilerThunks::InterpretInstructionPGXP()
 
 void CPU::UpdateMemoryPointers()
 {
-  g_state.memory_handlers = Bus::GetMemoryHandlers(g_state.cop0_regs.sr.Isc, g_state.cop0_regs.sr.Swc);
+  g_state.memory_handlers = Bus::GetMemoryHandlers(g_state.cop0_regs.sr.Isc);
   g_state.fastmem_base = Bus::GetFastmemBase(g_state.cop0_regs.sr.Isc);
 }
 

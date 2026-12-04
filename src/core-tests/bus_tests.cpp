@@ -59,6 +59,27 @@ protected:
     CPU::GetMemoryWriteHandler(address, MemoryAccessSize::Word)(address, value);
   }
 
+  static u32 Read(u32 address, MemoryAccessSize size) { return CPU::GetMemoryReadHandler(address, size)(address); }
+
+  static void Write(u32 address, MemoryAccessSize size, u32 value)
+  {
+    CPU::GetMemoryWriteHandler(address, size)(address, value);
+  }
+
+  // BCC values from the hardware tests: running, TAG, TAG with DS clear, DS clear, IS1 clear.
+  static constexpr u32 BCC_DEFAULT = 0x0001E988u;
+  static constexpr u32 BCC_TAG_DS = 0x0001E98Cu;
+  static constexpr u32 BCC_TAG = 0x0001E90Cu;
+  static constexpr u32 BCC_NODS = 0x0001E908u;
+  static constexpr u32 BCC_NOIS1 = 0x0001E188u;
+
+  static void Isolate(u32 bcc)
+  {
+    CPU::g_state.cache_control.bits = bcc;
+    CPU::g_state.cop0_regs.sr.Isc = true;
+    CPU::UpdateMemoryPointers();
+  }
+
   static bool SaveBus(std::vector<u8>* data)
   {
     data->resize(g_bus.ram_size + 64 * 1024);
@@ -169,6 +190,111 @@ TEST_F(BusMemory, CacheIsolatedLUTFastmemBaseIsWithinLUT)
     EXPECT_EQ(lut[index] + address, g_bus.ram + (address & g_bus.ram_mask));
     EXPECT_EQ(reinterpret_cast<uintptr_t>(isc_lut[index]) + address, 0u);
   }
+}
+
+TEST_F(BusMemory, CacheIsolatedTagModeAccessesTagOnly)
+{
+  // Line 0, word 0.
+  constexpr u32 addr = 0x80014000u;
+  Isolate(BCC_NODS);
+  WriteWord(addr, 0xC0DE0000u);
+
+  // Valid bits come from the data, the address from the store, and the code word is untouched.
+  for (const u32 bcc : {BCC_TAG, BCC_TAG_DS})
+  {
+    SCOPED_TRACE(bcc);
+    Isolate(bcc);
+    Write(addr + 2, MemoryAccessSize::HalfWord, 0xAABBCC05u);
+    EXPECT_EQ(CPU::g_state.icache_tags[0], addr | 0xAu);
+    EXPECT_EQ(CPU::g_state.icache_data[0], 0xC0DE0000u);
+    EXPECT_EQ(ReadWord(addr), 0x15u);
+    EXPECT_EQ(ReadWord(addr + 0xC), 0x15u);
+    EXPECT_EQ(ReadWord(0x00024000u), 0x05u);
+  }
+
+  // A scratchpad address matches only with the data cache enabled.
+  Isolate(BCC_TAG);
+  EXPECT_EQ(ReadWord(0x1F800000u), 0x05u);
+  Isolate(BCC_TAG_DS);
+  EXPECT_EQ(ReadWord(0x1F800000u), 0x15u);
+  EXPECT_EQ(ReadWord(0x9F800000u), 0x15u);
+
+  // Invalidating the line, as the BIOS does.
+  Isolate(BCC_TAG);
+  WriteWord(0, 0);
+  EXPECT_EQ(CPU::g_state.icache_tags[0], CPU::ICACHE_INVALID_BITS);
+  EXPECT_EQ(ReadWord(addr), 0u);
+}
+
+TEST_F(BusMemory, CacheIsolatedCodeStoresWriteWholeRegister)
+{
+  CPU::g_state.icache_tags[0] = 0x80014000u;
+  for (const u32 bcc : {BCC_DEFAULT, BCC_NODS})
+  {
+    SCOPED_TRACE(bcc);
+    Isolate(bcc);
+    Write(0x80014001u, MemoryAccessSize::Byte, 0xAABBCC05u);
+    EXPECT_EQ(CPU::g_state.icache_data[0], 0xAABBCC05u);
+    Write(0x00014006u, MemoryAccessSize::HalfWord, 0x11223344u);
+    EXPECT_EQ(CPU::g_state.icache_data[1], 0x11223344u);
+    EXPECT_EQ(CPU::g_state.icache_tags[0], 0x80014000u);
+    EXPECT_EQ(Truncate8(Read(0x80014001u, MemoryAccessSize::Byte)), 0xCCu);
+    EXPECT_EQ(Truncate16(Read(0x80014006u, MemoryAccessSize::HalfWord)), 0x1122u);
+    EXPECT_EQ(Read(0x80014004u, MemoryAccessSize::Word), 0x11223344u);
+  }
+
+  // With IS1 clear, nothing in the i-cache changes.
+  Isolate(BCC_NOIS1);
+  WriteWord(0x80014000u, 0x12345678u);
+  Isolate(BCC_TAG & ~0x800u);
+  WriteWord(0x80014000u, 0x12345678u);
+  EXPECT_EQ(CPU::g_state.icache_data[0], 0xAABBCC05u);
+  EXPECT_EQ(CPU::g_state.icache_tags[0], 0x80014000u);
+}
+
+TEST_F(BusMemory, CacheIsolatedScratchpadStores)
+{
+  std::memset(CPU::g_state.scratchpad.data(), 0x5A, CPU::g_state.scratchpad.size());
+
+  // With the data cache enabled, the store also writes the scratchpad, but loads only read the code word.
+  Isolate(BCC_DEFAULT);
+  Write(0x1F800002u, MemoryAccessSize::HalfWord, 0x11223344u);
+  EXPECT_EQ(CPU::g_state.icache_data[0], 0x11223344u);
+  u32 spad;
+  std::memcpy(&spad, &CPU::g_state.scratchpad[0], sizeof(spad));
+  EXPECT_EQ(spad, 0x11223344u);
+  CPU::g_state.icache_data[0] = 0xC0DE0000u;
+  EXPECT_EQ(ReadWord(0x1F800000u), 0xC0DE0000u);
+
+  // Otherwise only the code word, or tag, is written.
+  Isolate(BCC_NODS);
+  WriteWord(0x9F800004u, 0xAABBCC05u);
+  EXPECT_EQ(CPU::g_state.icache_data[1], 0xAABBCC05u);
+  Isolate(BCC_TAG_DS);
+  WriteWord(0x1F800008u, 0xAABBCC05u);
+  EXPECT_EQ(CPU::g_state.icache_tags[0], 0x1F800000u | 0xAu);
+  std::memcpy(&spad, &CPU::g_state.scratchpad[4], sizeof(spad));
+  EXPECT_EQ(spad, 0x5A5A5A5Au);
+  std::memcpy(&spad, &CPU::g_state.scratchpad[8], sizeof(spad));
+  EXPECT_EQ(spad, 0x5A5A5A5Au);
+}
+
+TEST_F(BusMemory, CacheIsolatedAccessesNeverBusError)
+{
+  // I/O gap, past the scratchpad, KUSEG above 512MB, KSEG2, past the RAM window, EXP1 and the cache control page.
+  static constexpr std::array<u32, 7> addresses = {0x1F801404u, 0x1F800414u, 0x20000428u, 0xC000043Cu,
+                                                   0x00800440u, 0x1F000454u, 0xFFFE0130u};
+  Isolate(BCC_DEFAULT);
+  for (const u32 address : addresses)
+  {
+    SCOPED_TRACE(address);
+    CPU::g_state.bus_error = false;
+    WriteWord(address, address);
+    EXPECT_EQ(CPU::g_state.icache_data[(address & 0xFFCu) / 4], address);
+    EXPECT_EQ(ReadWord(address), address);
+    EXPECT_FALSE(CPU::g_state.bus_error);
+  }
+  EXPECT_EQ(CPU::g_state.cache_control.bits, BCC_DEFAULT);
 }
 
 TEST_F(BusMemory, MemoryRegionsRecognizeRAMMirrors)
