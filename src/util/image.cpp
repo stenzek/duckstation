@@ -1313,6 +1313,7 @@ static bool WrapJPEGDecompress(Image* image, Error* error, T setup_func)
   if (fastjmp_set(&errhandler.jbuf) != 0)
   {
     g_dyn_libjpeg.jpeg_destroy_decompress(&info);
+    image->Invalidate();
     return false;
   }
 
@@ -1359,6 +1360,7 @@ static bool WrapJPEGDecompress(Image* image, Error* error, T setup_func)
     if (g_dyn_libjpeg.jpeg_read_scanlines(&info, scanline_buffer, 1) != 1)
     {
       Error::SetStringFmt(error, "jpeg_read_scanlines() failed at row {}", y);
+      image->Invalidate();
       result = false;
       break;
     }
@@ -2050,6 +2052,7 @@ bool DDSFileLoader(Image* image, std::string_view path, std::FILE* fp, Error* er
       if (std::fread(image->GetRowPixels(y), info.base_image_pitch, 1, fp) != 1)
       {
         Error::SetErrno(error, "fread() failed: ", errno);
+        image->Invalidate();
         return false;
       }
     }
@@ -2059,6 +2062,7 @@ bool DDSFileLoader(Image* image, std::string_view path, std::FILE* fp, Error* er
     if (std::fread(image->GetPixels(), static_cast<size_t>(info.base_image_pitch) * blocks, 1, fp) != 1)
     {
       Error::SetErrno(error, "fread() failed: ", errno);
+      image->Invalidate();
       return false;
     }
   }
