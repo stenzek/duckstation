@@ -116,14 +116,15 @@ struct State
   void* fastmem_base = nullptr;
   void*** memory_handlers = nullptr;
 
-  PGXPValue pgxp_gpr[static_cast<u8>(Reg::count)] = {};
-  PGXPValue pgxp_cop0[32] = {};
-  PGXPValue pgxp_gte[64] = {};
+  // scratchpad and icache tags are kept near the start, so that recompilers can use short immediate offsets
+  std::array<u8, SCRATCHPAD_SIZE> scratchpad = {};
 
   std::array<u32, ICACHE_LINES> icache_tags = {};
   std::array<u32, ICACHE_LINES * ICACHE_WORDS_PER_LINE> icache_data = {};
 
-  std::array<u8, SCRATCHPAD_SIZE> scratchpad = {};
+  PGXPValue pgxp_gpr[static_cast<u8>(Reg::count)] = {};
+  PGXPValue pgxp_cop0[32] = {};
+  PGXPValue pgxp_gte[64] = {};
 
   static constexpr u32 GPRRegisterOffset(u32 index) { return OFFSETOF(State, regs.r) + (sizeof(u32) * index); }
   static constexpr u32 GTERegisterOffset(u32 index) { return OFFSETOF(State, gte_regs.r32) + (sizeof(u32) * index); }

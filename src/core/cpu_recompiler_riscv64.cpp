@@ -167,19 +167,21 @@ static void rvEmitScratchpadCheck(biscuit::Assembler* rvAsm, const biscuit::GPR&
 static void rvEmitScratchpadAccess(biscuit::Assembler* rvAsm, const biscuit::GPR& reg, MemoryAccessSize size, bool sign,
                                    bool is_load)
 {
-  rvEmitMov(rvAsm, RSCRATCH, static_cast<u32>(OFFSETOF(CPU::State, scratchpad)));
-  rvAsm->ADD(RSCRATCH, RSCRATCH, RSTATE);
-  rvAsm->ADD(RSCRATCH, RSCRATCH, RARG3);
+  static constexpr s32 offset = static_cast<s32>(OFFSETOF(CPU::State, scratchpad));
+  static_assert(offset < 2048, "Scratchpad offset must fit in 12-bit immediate");
+  rvAsm->ADD(RSCRATCH, RSTATE, RARG3);
   switch (size)
   {
     case MemoryAccessSize::Byte:
-      is_load ? (sign ? rvAsm->LB(reg, 0, RSCRATCH) : rvAsm->LBU(reg, 0, RSCRATCH)) : rvAsm->SB(reg, 0, RSCRATCH);
+      is_load ? (sign ? rvAsm->LB(reg, offset, RSCRATCH) : rvAsm->LBU(reg, offset, RSCRATCH)) :
+                rvAsm->SB(reg, offset, RSCRATCH);
       break;
     case MemoryAccessSize::HalfWord:
-      is_load ? (sign ? rvAsm->LH(reg, 0, RSCRATCH) : rvAsm->LHU(reg, 0, RSCRATCH)) : rvAsm->SH(reg, 0, RSCRATCH);
+      is_load ? (sign ? rvAsm->LH(reg, offset, RSCRATCH) : rvAsm->LHU(reg, offset, RSCRATCH)) :
+                rvAsm->SH(reg, offset, RSCRATCH);
       break;
     case MemoryAccessSize::Word:
-      is_load ? rvAsm->LW(reg, 0, RSCRATCH) : rvAsm->SW(reg, 0, RSCRATCH);
+      is_load ? rvAsm->LW(reg, offset, RSCRATCH) : rvAsm->SW(reg, offset, RSCRATCH);
       break;
   }
 }

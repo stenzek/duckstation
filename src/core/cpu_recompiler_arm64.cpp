@@ -313,8 +313,8 @@ static void armEmitScratchpadCheck(vixl::aarch64::Assembler* armAsm, const vixl:
 static void armEmitScratchpadAccess(vixl::aarch64::Assembler* armAsm, const vixl::aarch64::Register& reg,
                                     MemoryAccessSize size, bool sign, bool is_load)
 {
-  armEmitMov(armAsm, RWSCRATCH, static_cast<u32>(OFFSETOF(CPU::State, scratchpad)));
-  armAsm->add(RXSCRATCH, RSTATE, RXSCRATCH);
+  static_assert(OFFSETOF(CPU::State, scratchpad) < 4096, "Scratchpad offset must fit in add immediate");
+  armAsm->add(RXSCRATCH, RSTATE, OFFSETOF(CPU::State, scratchpad));
   const vixl::aarch64::MemOperand mem(RXSCRATCH, RXARG3);
   switch (size)
   {
