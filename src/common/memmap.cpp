@@ -82,6 +82,32 @@ bool MemMap::MemProtect(void* baseaddr, size_t size, PageProtect mode)
   return true;
 }
 
+void* MemMap::MemReserve(size_t size)
+{
+  void* ptr = VirtualAlloc(nullptr, size, MEM_RESERVE, PAGE_NOACCESS);
+  if (!ptr) [[unlikely]]
+    ERROR_LOG("VirtualAlloc({}) failed with error {}", size, GetLastError());
+
+  return ptr;
+}
+
+bool MemMap::MemCommit(void* ptr, size_t size, PageProtect mode)
+{
+  if (!VirtualAlloc(ptr, size, MEM_COMMIT, static_cast<DWORD>(mode))) [[unlikely]]
+  {
+    ERROR_LOG("VirtualAlloc({}, {}) failed with error {}", ptr, size, GetLastError());
+    return false;
+  }
+
+  return true;
+}
+
+void MemMap::MemRelease(void* ptr, size_t size)
+{
+  if (!VirtualFree(ptr, 0, MEM_RELEASE))
+    ERROR_LOG("VirtualFree({}) failed with error {}", ptr, GetLastError());
+}
+
 std::string MemMap::GetFileMappingName(const char* prefix)
 {
   const unsigned pid = GetCurrentProcessId();
@@ -390,6 +416,33 @@ bool MemMap::MemProtect(void* baseaddr, size_t size, PageProtect mode)
   return true;
 }
 
+void* MemMap::MemReserve(size_t size)
+{
+  mach_vm_address_t addr = 0;
+  const kern_return_t ret = mach_vm_map(mach_task_self(), &addr, size, 0, VM_FLAGS_ANYWHERE, MEMORY_OBJECT_NULL, 0,
+                                        false, VM_PROT_NONE, VM_PROT_ALL, VM_INHERIT_NONE);
+  if (ret != KERN_SUCCESS) [[unlikely]]
+  {
+    ERROR_LOG("mach_vm_map() returned {}", ret);
+    return nullptr;
+  }
+
+  return reinterpret_cast<void*>(addr);
+}
+
+bool MemMap::MemCommit(void* ptr, size_t size, PageProtect mode)
+{
+  // Anonymous memory is only backed when touched, so committing is just making it accessible.
+  return MemProtect(ptr, size, mode);
+}
+
+void MemMap::MemRelease(void* ptr, size_t size)
+{
+  const kern_return_t res = mach_vm_deallocate(mach_task_self(), reinterpret_cast<mach_vm_address_t>(ptr), size);
+  if (res != KERN_SUCCESS)
+    ERROR_LOG("mach_vm_deallocate() failed: {}", res);
+}
+
 std::string MemMap::GetFileMappingName(const char* prefix)
 {
   // name actually is not used.
@@ -640,6 +693,30 @@ bool MemMap::MemProtect(void* baseaddr, size_t size, PageProtect mode)
   }
 
   return true;
+}
+
+void* MemMap::MemReserve(size_t size)
+{
+  void* ptr = mmap(nullptr, size, PROT_NONE, MAP_PRIVATE | MAP_ANONYMOUS | MAP_NORESERVE, -1, 0);
+  if (ptr == MAP_FAILED) [[unlikely]]
+  {
+    ERROR_LOG("mmap({}) failed: {}", size, errno);
+    return nullptr;
+  }
+
+  return ptr;
+}
+
+bool MemMap::MemCommit(void* ptr, size_t size, PageProtect mode)
+{
+  // Anonymous memory is only backed when touched, so committing is just making it accessible.
+  return MemProtect(ptr, size, mode);
+}
+
+void MemMap::MemRelease(void* ptr, size_t size)
+{
+  if (munmap(ptr, size) != 0)
+    ERROR_LOG("munmap({}) failed: {}", ptr, errno);
 }
 
 std::string MemMap::GetFileMappingName(const char* prefix)

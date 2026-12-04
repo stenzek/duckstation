@@ -62,6 +62,15 @@ void* MapSharedMemory(void* handle, size_t offset, void* baseaddr, size_t size, 
 void UnmapSharedMemory(void* baseaddr, size_t size);
 bool MemProtect(void* baseaddr, size_t size, PageProtect mode);
 
+/// Reserves page-aligned address space outside of the heap, without committing memory. Accesses fault until committed.
+void* MemReserve(size_t size);
+
+/// Commits memory in a range reserved with MemReserve(), with the specified protection.
+bool MemCommit(void* ptr, size_t size, PageProtect mode);
+
+/// Releases address space reserved with MemReserve().
+void MemRelease(void* ptr, size_t size);
+
 /// Returns the base address for the current process.
 const void* GetBaseAddress();
 
