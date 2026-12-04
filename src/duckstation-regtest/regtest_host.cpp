@@ -76,7 +76,7 @@ static bool OpenJSONFile();
 static void WriteJSONStart();
 static bool WriteJSONEnd(const char* result_name, double elapsed_time_ms);
 static int GetRunResult(bool is_gpu_dump, const char** result_name);
-static bool ParseTracePoint(std::string_view spec);
+static bool ParseTracePoint(std::string_view spec, CPU::BreakpointType type);
 static bool AddTracePoints();
 static CPU::BreakpointCallbackAction OnTracePointHit(CPU::BreakpointType type, VirtualMemoryAddress pc,
                                                      VirtualMemoryAddress memaddr);
@@ -106,10 +106,11 @@ struct TracePointItem
   u32 size;       // size of memory range, or zero for registers
 };
 
-// Items dumped every time the CPU is about to execute the instruction at pc.
+// Items dumped every time the CPU is about to execute the instruction at pc (Execute), or writes to pc (Write).
 struct TracePoint
 {
   VirtualMemoryAddress pc;
+  CPU::BreakpointType type;
   std::vector<TracePointItem> items;
 };
 
@@ -538,7 +539,7 @@ bool RegTestHost::OpenJSONFile()
   if (s_locals.json_path.empty())
   {
     if (!s_locals.trace_points.empty())
-      ERROR_LOG("-tracepoint requires -jsonout.");
+      ERROR_LOG("-tracepoint and -watch require -jsonout.");
 
     return s_locals.trace_points.empty();
   }
@@ -641,7 +642,7 @@ int RegTestHost::GetRunResult(bool is_gpu_dump, const char** result_name)
 // Breakpoints match addresses regardless of the segment (KUSEG/KSEG0/KSEG1), see CPU::HasBreakpointAtAddress().
 static constexpr u32 TRACE_POINT_ADDRESS_MASK = 0x0FFFFFFFu;
 
-bool RegTestHost::ParseTracePoint(std::string_view spec)
+bool RegTestHost::ParseTracePoint(std::string_view spec, CPU::BreakpointType type)
 {
   // <pc>:<item>[,<item>...], item = register name or <address or register>+<size> (hex)
   std::string_view end;
@@ -655,14 +656,14 @@ bool RegTestHost::ParseTracePoint(std::string_view spec)
 
   for (const TracePoint& tp : s_locals.trace_points)
   {
-    if ((tp.pc & TRACE_POINT_ADDRESS_MASK) == (pc.value() & TRACE_POINT_ADDRESS_MASK))
+    if (tp.type == type && (tp.pc & TRACE_POINT_ADDRESS_MASK) == (pc.value() & TRACE_POINT_ADDRESS_MASK))
     {
       ERROR_LOG("Duplicate trace point at 0x{:08X}.", pc.value());
       return false;
     }
   }
 
-  TracePoint tp{pc.value(), {}};
+  TracePoint tp{pc.value(), type, {}};
   for (const std::string_view item : StringUtil::SplitString(spec.substr(colon + 1), ','))
   {
     const std::string_view::size_type plus = item.find('+');
@@ -722,7 +723,7 @@ bool RegTestHost::AddTracePoints()
 {
   for (const TracePoint& tp : s_locals.trace_points)
   {
-    if (!CPU::AddBreakpointWithCallback(CPU::BreakpointType::Execute, tp.pc, &OnTracePointHit))
+    if (!CPU::AddBreakpointWithCallback(tp.type, tp.pc, &OnTracePointHit))
     {
       ERROR_LOG("Failed to add trace breakpoint at 0x{:08X}.", tp.pc);
       return false;
@@ -738,21 +739,27 @@ bool RegTestHost::AddTracePoints()
 }
 
 // Called before the instruction at a trace point executes.
-CPU::BreakpointCallbackAction RegTestHost::OnTracePointHit(CPU::BreakpointType /*type*/, VirtualMemoryAddress /*pc*/,
+CPU::BreakpointCallbackAction RegTestHost::OnTracePointHit(CPU::BreakpointType type, VirtualMemoryAddress /*pc*/,
                                                            VirtualMemoryAddress memaddr)
 {
-  const auto it = std::ranges::find_if(s_locals.trace_points, [memaddr](const TracePoint& tp) {
-    return (tp.pc & TRACE_POINT_ADDRESS_MASK) == (memaddr & TRACE_POINT_ADDRESS_MASK);
+  const auto it = std::ranges::find_if(s_locals.trace_points, [type, memaddr](const TracePoint& tp) {
+    return tp.type == type && (tp.pc & TRACE_POINT_ADDRESS_MASK) == (memaddr & TRACE_POINT_ADDRESS_MASK);
   });
   DebugAssert(it != s_locals.trace_points.end());
 
   JSONFileWriter& json = s_locals.json;
   json.StartObject();
   json.Key("type");
-  json.String("trace");
+  json.String((type == CPU::BreakpointType::Write) ? "watch" : "trace");
   json.Key("frame");
   json.UInt(GetFramesExecuted());
   json.Key("pc");
+  if (type == CPU::BreakpointType::Write)
+  {
+    // the store instruction, before it writes
+    json.Format("{:08x}", CPU::g_state.current_instruction_pc);
+    json.Key("addr");
+  }
   json.Format("{:08x}", it->pc);
   for (const TracePointItem& item : it->items)
   {
@@ -1206,6 +1213,10 @@ void RegTestHost::PrintCommandLineHelp(const char* progname)
                "    <address>+<size> or <register>+<size> for memory. Numbers are hex, use a 0x prefix for\n"
                "    addresses which are also register names. Memory is written in memory order, or null if\n"
                "    unreadable. Forces the interpreter. Can be repeated with different <pc> values.\n");
+  std::fprintf(stderr,
+               "  -watch <address>:<item>[,<item>...]: Like -tracepoint, but each time the CPU is about to write\n"
+               "    to exactly <address>. The record has type \"watch\", pc is the store instruction and addr is\n"
+               "    <address>; items show the state before the write.\n");
   std::fprintf(stderr, "  -state <path>: Loads the specified save state after booting.\n");
   std::fprintf(stderr, "  -log <level>: Sets the log level. Defaults to info.\n");
   std::fprintf(stderr, "  -console: Enables console logging output.\n");
@@ -1314,7 +1325,14 @@ bool RegTestHost::ParseCommandLineParameters(int argc, char* argv[], std::option
       }
       else if (CHECK_ARG_PARAM("-tracepoint"))
       {
-        if (!ParseTracePoint(argv[++i]))
+        if (!ParseTracePoint(argv[++i], CPU::BreakpointType::Execute))
+          return false;
+
+        continue;
+      }
+      else if (CHECK_ARG_PARAM("-watch"))
+      {
+        if (!ParseTracePoint(argv[++i], CPU::BreakpointType::Write))
           return false;
 
         continue;
