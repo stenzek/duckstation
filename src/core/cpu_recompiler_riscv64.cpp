@@ -317,6 +317,19 @@ u32 CPU::CodeCache::EmitASMFunctions(void* code, u32 code_size)
     rvAsm->J(&dispatch);
   }
 
+  // Commits a load delay carried over from the previous block, with the register index in RARG1.
+  // Only clobbers RARG1/RARG2/RSCRATCH.
+  g_recompiler_functions.flush_load_delay = rvAsm->GetCursorPointer();
+  {
+    rvAsm->LW(RARG2, PTR(&g_state.load_delay_value));
+    rvAsm->SLLI(RARG1, RARG1, 2); // *4
+    rvAsm->ADD(RARG1, RARG1, RSTATE);
+    rvAsm->SW(RARG2, OFFSETOF(CPU::State, regs.r[0]), RARG1);
+    rvAsm->LI(RSCRATCH, static_cast<u8>(Reg::count));
+    rvAsm->SB(RSCRATCH, PTR(&g_state.load_delay_reg));
+    rvAsm->RET();
+  }
+
   // TODO: align?
 
   return static_cast<u32>(rvAsm->GetCodeBuffer().GetSizeInBytes());
@@ -977,15 +990,14 @@ void CPU::RISCV64Recompiler::Flush(u32 flags)
 
   if (flags & FLUSH_LOAD_DELAY_FROM_STATE && m_load_delay_dirty)
   {
-    // This sucks :(
-    // TODO: make it a function?
+    // Rarely pending, so call the shared function instead of committing it inline in every block.
+    // RA is never allocated, so it's free to clobber.
+    Label no_load_delay;
     rvAsm->LBU(RARG1, PTR(&g_state.load_delay_reg));
-    rvAsm->LW(RARG2, PTR(&g_state.load_delay_value));
-    rvAsm->SLLI(RARG1, RARG1, 2); // *4
-    rvAsm->ADD(RARG1, RARG1, RSTATE);
-    rvAsm->SW(RARG2, OFFSETOF(CPU::State, regs.r[0]), RARG1);
     rvAsm->LI(RSCRATCH, static_cast<u8>(Reg::count));
-    rvAsm->SB(RSCRATCH, PTR(&g_state.load_delay_reg));
+    rvAsm->BEQ(RARG1, RSCRATCH, &no_load_delay);
+    rvEmitCall(rvAsm, CodeCache::g_recompiler_functions.flush_load_delay);
+    rvAsm->Bind(&no_load_delay);
     m_load_delay_dirty = false;
   }
 

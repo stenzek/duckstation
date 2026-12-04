@@ -343,6 +343,19 @@ u32 CPU::CodeCache::EmitASMFunctions(void* code, u32 code_size)
     armAsm->b(&dispatch);
   }
 
+  // Commits a load delay carried over from the previous block, with the register index in RARG1.
+  // Only clobbers RARG1/RARG2/RSCRATCH.
+  g_recompiler_functions.flush_load_delay = armAsm->GetCursorAddress<const void*>();
+  {
+    armAsm->ldr(RARG2, PTR(&g_state.load_delay_value));
+    armEmitMov(armAsm, RSCRATCH, OFFSETOF(CPU::State, regs.r[0]));
+    armAsm->add(RARG1, RSCRATCH, Operand(RARG1, LSL, 2));
+    armAsm->str(RARG2, MemOperand(RSTATE, RARG1));
+    armEmitMov(armAsm, RSCRATCH, static_cast<u8>(Reg::count));
+    armAsm->strb(RSCRATCH, PTR(&g_state.load_delay_reg));
+    armAsm->bx(lr);
+  }
+
   armAsm->FinalizeCode();
 
   s_trampoline_targets.clear();
@@ -1010,15 +1023,19 @@ void CPU::ARM32Recompiler::Flush(u32 flags)
 
   if (flags & FLUSH_LOAD_DELAY_FROM_STATE && m_load_delay_dirty)
   {
-    // This sucks :(
-    // TODO: make it a function?
+    // Rarely pending, so call the shared function instead of committing it inline in every block.
+    // LR can be allocated as a caller-saved register, so preserve it around the call if so.
+    Label no_load_delay;
     armAsm->ldrb(RARG1, PTR(&g_state.load_delay_reg));
-    armAsm->ldr(RARG2, PTR(&g_state.load_delay_value));
-    EmitMov(RSCRATCH, OFFSETOF(CPU::State, regs.r[0]));
-    armAsm->add(RARG1, RSCRATCH, vixl::aarch32::Operand(RARG1, LSL, 2));
-    armAsm->str(RARG2, MemOperand(RSTATE, RARG1));
-    EmitMov(RSCRATCH, static_cast<u8>(Reg::count));
-    armAsm->strb(RSCRATCH, PTR(&g_state.load_delay_reg));
+    armAsm->cmp(RARG1, static_cast<u8>(Reg::count));
+    armAsm->b(eq, &no_load_delay);
+    const bool save_lr = IsHostRegAllocated(lr.GetCode());
+    if (save_lr)
+      armAsm->push(lr);
+    EmitCall(CodeCache::g_recompiler_functions.flush_load_delay);
+    if (save_lr)
+      armAsm->pop(lr);
+    armAsm->bind(&no_load_delay);
     m_load_delay_dirty = false;
   }
 

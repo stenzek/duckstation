@@ -187,6 +187,17 @@ u32 CPU::CodeCache::EmitASMFunctions(void* code, u32 code_size)
     cg->jmp(dispatch);
   }
 
+  // Commits a load delay carried over from the previous block. Only clobbers RWARG1/RWARG2.
+  cg->align(FUNCTION_ALIGNMENT);
+  g_recompiler_functions.flush_load_delay = cg->getCurr();
+  {
+    cg->movzx(RWARG1, cg->byte[PTR(&g_state.load_delay_reg)]);
+    cg->mov(RWARG2, cg->dword[PTR(&g_state.load_delay_value)]);
+    cg->mov(cg->dword[PTR(&g_state.regs.r[0]) + RXARG1 * 4], RWARG2);
+    cg->mov(cg->byte[PTR(&g_state.load_delay_reg)], static_cast<u8>(Reg::count));
+    cg->ret();
+  }
+
   return static_cast<u32>(cg->getSize());
 }
 
@@ -927,12 +938,12 @@ void CPU::X64Recompiler::Flush(u32 flags)
 
   if (flags & FLUSH_LOAD_DELAY_FROM_STATE && m_load_delay_dirty)
   {
-    // This sucks :(
-    // TODO: make it a function?
-    cg->movzx(RWARG1, cg->byte[PTR(&g_state.load_delay_reg)]);
-    cg->mov(RWARG2, cg->dword[PTR(&g_state.load_delay_value)]);
-    cg->mov(cg->dword[PTR(&g_state.regs.r[0]) + RXARG1 * 4], RWARG2);
-    cg->mov(cg->byte[PTR(&g_state.load_delay_reg)], static_cast<u8>(Reg::count));
+    // Rarely pending, so call the shared function instead of committing it inline in every block.
+    Label no_load_delay;
+    cg->cmp(cg->byte[PTR(&g_state.load_delay_reg)], static_cast<u8>(Reg::count));
+    cg->je(no_load_delay, CodeGenerator::T_SHORT);
+    cg->call(CodeCache::g_recompiler_functions.flush_load_delay);
+    cg->L(no_load_delay);
     m_load_delay_dirty = false;
   }
 

@@ -266,6 +266,7 @@ struct RecompilerFunctions
   const void* block_dispatcher;
   const void* interpret_block;
   const void* discard_and_recompile_block;
+  const void* flush_load_delay;
 };
 
 extern RecompilerFunctions g_recompiler_functions;
