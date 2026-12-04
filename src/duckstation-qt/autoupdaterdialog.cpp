@@ -51,6 +51,7 @@ using namespace Qt::StringLiterals;
 #elif defined(__APPLE__)
 #include "common/cocoa_tools.h"
 #else
+#include <signal.h>
 #include <spawn.h>
 #include <sys/stat.h>
 #include <unistd.h>
@@ -1053,8 +1054,16 @@ bool AutoUpdaterDialog::processUpdate(const std::vector<u8>& update_data)
   {
     // Do not let the helper inherit the old AppImage's mount descriptor or other open files.
     spawn_error = posix_spawn_file_actions_addclosefrom_np(&file_actions, 3);
+    // We ignore SIGCHLD/SIGPIPE, and ignored signals are inherited across exec. fusermount3 needs SIGCHLD to wait
+    // for mount(8) when updating utab, otherwise it fails and leaves a dead mount behind.
+    sigset_t default_signals;
+    sigemptyset(&default_signals);
+    sigaddset(&default_signals, SIGCHLD);
+    sigaddset(&default_signals, SIGPIPE);
     if (spawn_error == 0)
-      spawn_error = posix_spawnattr_setflags(&attributes, POSIX_SPAWN_SETSID);
+      spawn_error = posix_spawnattr_setsigdefault(&attributes, &default_signals);
+    if (spawn_error == 0)
+      spawn_error = posix_spawnattr_setflags(&attributes, POSIX_SPAWN_SETSID | POSIX_SPAWN_SETSIGDEF);
     if (spawn_error == 0)
     {
       const std::string parent_pid = fmt::format("{}", QCoreApplication::applicationPid());
