@@ -251,6 +251,7 @@ struct VolumeSweep
   VolumeEnvelope envelope;
   s16 current_level;
   bool envelope_active;
+  u8 padding;
 
   void Reset(VolumeRegister reg);
   void Tick();
