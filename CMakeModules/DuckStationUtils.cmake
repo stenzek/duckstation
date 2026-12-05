@@ -486,7 +486,9 @@ function(add_binary_resources TARGET QRC_FILE OUTPUT_FILE)
     set(rcc_env "${CMAKE_COMMAND}" -E env "SOURCE_DATE_EPOCH=${source_date}")
   endif()
 
+  get_filename_component(output_dir "${OUTPUT_FILE}" DIRECTORY)
   add_custom_command(OUTPUT "${OUTPUT_FILE}"
+    COMMAND "${CMAKE_COMMAND}" -E make_directory "${output_dir}"
     COMMAND ${rcc_env} "$<TARGET_FILE:Qt6::rcc>" -no-compress --binary --name ${TARGET} --output "${OUTPUT_FILE}" "${qrc_path}"
     DEPENDS Qt6::rcc "${qrc_path}" ${qrc_depends}
     VERBATIM)
