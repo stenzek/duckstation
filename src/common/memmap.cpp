@@ -13,10 +13,10 @@
 
 #include <memory>
 
-#if defined(_WIN32)
+#ifdef _WIN32
 #include "windows_headers.h"
 #include <Psapi.h>
-#elif defined(__APPLE__)
+#elifdef __APPLE__
 #include <mach-o/dyld.h>
 #include <mach-o/getsect.h>
 #include <mach/mach_init.h>
