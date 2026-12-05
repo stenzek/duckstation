@@ -339,9 +339,6 @@ struct ReverbRegisters
 };
 } // namespace
 
-template<bool COMPATIBILITY>
-static bool DoCompatibleState(StateWrapper& sw);
-
 static ADSRPhase GetNextADSRPhase(ADSRPhase phase);
 
 static bool IsVoiceReverbEnabled(u32 i);
@@ -667,8 +664,7 @@ void SPU::Reset()
   UpdateEventInterval();
 }
 
-template<bool COMPATIBILITY>
-bool SPU::DoCompatibleState(StateWrapper& sw)
+bool SPU::DoState(StateWrapper& sw)
 {
   struct OldEnvelope
   {
@@ -686,34 +682,28 @@ bool SPU::DoCompatibleState(StateWrapper& sw)
   };
 
   static constexpr const auto do_compatible_volume_envelope = [](StateWrapper& sw, VolumeEnvelope* env) {
-    if constexpr (COMPATIBILITY)
+    if (sw.GetVersion() < 70) [[unlikely]]
     {
-      if (sw.GetVersion() < 70) [[unlikely]]
-      {
-        OldEnvelope oenv;
-        sw.DoPOD(&oenv);
-        env->Reset(oenv.rate, 0x7f, oenv.decreasing, oenv.exponential, oenv.phase_invert);
-        env->counter = oenv.counter; // wrong
-        return;
-      }
+      OldEnvelope oenv;
+      sw.DoPOD(&oenv);
+      env->Reset(oenv.rate, 0x7f, oenv.decreasing, oenv.exponential, oenv.phase_invert);
+      env->counter = oenv.counter; // wrong
+      return;
     }
 
     sw.DoPOD(env);
   };
   static constexpr const auto do_compatible_volume_sweep = [](StateWrapper& sw, VolumeSweep* sweep) {
-    if constexpr (COMPATIBILITY)
+    if (sw.GetVersion() < 70) [[unlikely]]
     {
-      if (sw.GetVersion() < 70) [[unlikely]]
-      {
-        OldSweep osweep;
-        sw.DoPOD(&osweep);
-        sweep->envelope.Reset(osweep.env.rate, 0x7f, osweep.env.decreasing, osweep.env.exponential,
-                              osweep.env.phase_invert);
-        sweep->envelope.counter = osweep.env.counter; // wrong
-        sweep->envelope_active = osweep.envelope_active;
-        sweep->current_level = osweep.current_level;
-        return;
-      }
+      OldSweep osweep;
+      sw.DoPOD(&osweep);
+      sweep->envelope.Reset(osweep.env.rate, 0x7f, osweep.env.decreasing, osweep.env.exponential,
+                            osweep.env.phase_invert);
+      sweep->envelope.counter = osweep.env.counter; // wrong
+      sweep->envelope_active = osweep.envelope_active;
+      sweep->current_level = osweep.current_level;
+      return;
     }
 
     sw.DoPOD(sweep);
@@ -739,7 +729,7 @@ bool SPU::DoCompatibleState(StateWrapper& sw)
   sw.Do(&s_state.key_off_register);
   sw.Do(&s_state.endx_register);
   sw.Do(&s_state.pitch_modulation_enable_register);
-  if (!COMPATIBILITY || sw.GetVersion() >= 106)
+  if (sw.GetVersion() >= 106)
     sw.Do(&s_state.active_voice_mask);
   sw.Do(&s_state.noise_mode_register);
   sw.Do(&s_state.noise_count);
@@ -762,20 +752,19 @@ bool SPU::DoCompatibleState(StateWrapper& sw)
     sw.Do(&v.current_address);
     sw.DoArray(v.regs.index, NUM_VOICE_REGISTERS);
     sw.Do(&v.counter.bits);
-    sw.Do(&v.current_block_flags.bits);
-    if constexpr (COMPATIBILITY)
+    if (sw.IsReading())
     {
-      if (sw.GetVersion() >= 47 && sw.GetVersion() < 90)
-        sw.SkipBytes(sizeof(bool)); // is_first_block, removed in version 90
+      // prevent reading beyond current_block_samples if the state file is corrupted
+      v.counter.sample_index = static_cast<u8>(std::min<u32>(v.counter.sample_index, NUM_SAMPLES_PER_ADPCM_BLOCK - 1));
     }
+    sw.Do(&v.current_block_flags.bits);
+    if (sw.GetVersion() >= 47 && sw.GetVersion() < 90)
+      sw.SkipBytes(sizeof(bool)); // is_first_block, removed in version 90
     sw.DoArray(&v.current_block_samples[NUM_SAMPLES_FROM_LAST_ADPCM_BLOCK], NUM_SAMPLES_PER_ADPCM_BLOCK);
     sw.DoArray(&v.current_block_samples[0], NUM_SAMPLES_FROM_LAST_ADPCM_BLOCK);
     sw.Do(&v.adpcm_last_samples);
-    if constexpr (COMPATIBILITY)
-    {
-      if (sw.GetVersion() < 91)
-        sw.SkipBytes(sizeof(s32)); // last_volume, removed in version 91
-    }
+    if (sw.GetVersion() < 91)
+      sw.SkipBytes(sizeof(s32)); // last_volume, removed in version 91
     do_compatible_volume_sweep(sw, &v.left_volume);
     do_compatible_volume_sweep(sw, &v.right_volume);
     do_compatible_volume_envelope(sw, &v.adsr_envelope);
@@ -783,15 +772,12 @@ bool SPU::DoCompatibleState(StateWrapper& sw)
     sw.Do(&v.adsr_target);
     sw.Do(&v.has_samples);
     sw.Do(&v.ignore_loop_address);
-    if constexpr (COMPATIBILITY)
-      sw.DoEx(&v.key_on_delay, 89, static_cast<u8>(0));
-    else
-      sw.Do(&v.key_on_delay);
+    sw.DoEx(&v.key_on_delay, 89, static_cast<u8>(0));
   }
 
   sw.Do(&s_state.transfer_fifo);
 
-  if (!COMPATIBILITY || sw.GetVersion() >= 92)
+  if (sw.GetVersion() >= 92)
   {
     sw.Do(&s_state.unused_registers_dbc);
     sw.Do(&s_state.unused_registers_e60);
@@ -806,7 +792,7 @@ bool SPU::DoCompatibleState(StateWrapper& sw)
 
   if (sw.IsReading())
   {
-    if (COMPATIBILITY && sw.GetVersion() < 106)
+    if (sw.GetVersion() < 106)
     {
       RecomputeActiveVoiceMask();
     }
@@ -816,6 +802,12 @@ bool SPU::DoCompatibleState(StateWrapper& sw)
       s_state.active_voice_mask &= (1u << NUM_VOICES) - 1;
     }
 
+    // prevent indexing beyond the resample buffers if the state file is corrupted
+    s_state.reverb_resample_buffer_position &= 0x3F;
+
+    // transfers access RAM by halfword without masking first
+    s_state.transfer_address &= RAM_MASK & ~1u;
+
     UpdateEventInterval();
     UpdateTransferEvent();
   }
@@ -823,12 +815,73 @@ bool SPU::DoCompatibleState(StateWrapper& sw)
   return !sw.HasError();
 }
 
-bool SPU::DoState(StateWrapper& sw)
+bool SPU::DoMemoryState(StateWrapper& sw)
 {
-  if (sw.GetVersion() < 106) [[unlikely]]
-    return DoCompatibleState<true>(sw);
-  else
-    return DoCompatibleState<false>(sw);
+  sw.Do(&s_state.ticks_carry);
+  sw.Do(&s_state.SPUCNT.bits);
+  sw.Do(&s_state.SPUSTAT.bits);
+  sw.Do(&s_state.transfer_control.bits);
+  sw.Do(&s_state.transfer_address);
+  sw.Do(&s_state.transfer_address_reg);
+  sw.Do(&s_state.irq_address);
+  sw.Do(&s_state.capture_buffer_position);
+  sw.Do(&s_state.main_volume_left_reg.bits);
+  sw.Do(&s_state.main_volume_right_reg.bits);
+  sw.DoPOD(&s_state.main_volume_left);
+  sw.DoPOD(&s_state.main_volume_right);
+  sw.Do(&s_state.cd_audio_volume_left);
+  sw.Do(&s_state.cd_audio_volume_right);
+  sw.Do(&s_state.external_volume_left);
+  sw.Do(&s_state.external_volume_right);
+  sw.Do(&s_state.key_on_register);
+  sw.Do(&s_state.key_off_register);
+  sw.Do(&s_state.endx_register);
+  sw.Do(&s_state.pitch_modulation_enable_register);
+  sw.Do(&s_state.active_voice_mask);
+  sw.Do(&s_state.noise_mode_register);
+  sw.Do(&s_state.noise_count);
+  sw.Do(&s_state.noise_level);
+  sw.Do(&s_state.reverb_on_register);
+  sw.Do(&s_state.reverb_base_address);
+  sw.Do(&s_state.reverb_current_address);
+  sw.Do(&s_state.reverb_registers.vLOUT);
+  sw.Do(&s_state.reverb_registers.vROUT);
+  sw.Do(&s_state.reverb_registers.mBASE);
+  sw.DoArray(s_state.reverb_registers.rev, NUM_REVERB_REGS);
+  sw.DoArray(s_state.reverb_downsample_buffer.data(), s_state.reverb_downsample_buffer.size());
+  sw.DoArray(s_state.reverb_upsample_buffer.data(), s_state.reverb_upsample_buffer.size());
+  sw.Do(&s_state.reverb_resample_buffer_position);
+  for (u32 i = 0; i < NUM_VOICES; i++)
+  {
+    Voice& v = s_state.voices[i];
+    sw.Do(&v.current_address);
+    sw.DoArray(v.regs.index, NUM_VOICE_REGISTERS);
+    sw.Do(&v.counter.bits);
+    sw.Do(&v.current_block_flags.bits);
+    sw.Do(&v.current_block_samples);
+    sw.Do(&v.adpcm_last_samples);
+    sw.DoPOD(&v.left_volume);
+    sw.DoPOD(&v.right_volume);
+    sw.DoPOD(&v.adsr_envelope);
+    sw.Do(&v.adsr_phase);
+    sw.Do(&v.adsr_target);
+    sw.Do(&v.has_samples);
+    sw.Do(&v.ignore_loop_address);
+    sw.Do(&v.key_on_delay);
+  }
+
+  sw.Do(&s_state.transfer_fifo);
+  sw.Do(&s_state.unused_registers_dbc);
+  sw.Do(&s_state.unused_registers_e60);
+  sw.DoBytes(s_ram.data(), RAM_SIZE);
+
+  if (sw.IsReading())
+  {
+    UpdateEventInterval();
+    UpdateTransferEvent();
+  }
+
+  return !sw.HasError();
 }
 
 u16 SPU::ReadRegister(u32 offset)

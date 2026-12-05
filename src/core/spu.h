@@ -26,6 +26,7 @@ void CPUClockChanged();
 void Shutdown();
 void Reset();
 bool DoState(StateWrapper& sw);
+bool DoMemoryState(StateWrapper& sw);
 
 u16 ReadRegister(u32 offset);
 void WriteRegister(u32 offset, u16 value);

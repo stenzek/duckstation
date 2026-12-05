@@ -3054,7 +3054,7 @@ void System::DoMemoryState(StateWrapper& sw, MemorySaveState& mss, bool update_d
   SAVE_COMPONENT("CDROM", CDROM::DoState(sw));
   SAVE_COMPONENT("Pad", Pad::DoState(sw, true));
   SAVE_COMPONENT("Timers", Timers::DoState(sw));
-  SAVE_COMPONENT("SPU", SPU::DoState(sw));
+  SAVE_COMPONENT("SPU", SPU::DoMemoryState(sw));
   SAVE_COMPONENT("MDEC", MDEC::DoState(sw));
   SAVE_COMPONENT("SIO", SIO::DoState(sw));
   SAVE_COMPONENT("Events", TimingEvents::DoState(sw));
