@@ -2817,6 +2817,14 @@ bool System::DoState(StateWrapper& sw, bool update_display)
   sw.Do(&cpu_overclock_numerator);
   sw.Do(&cpu_overclock_denominator);
 
+  // Same limit as Settings, the SPU's tick divider (numerator * 768) overflows above it.
+  if (cpu_overclock_numerator == 0 || cpu_overclock_denominator == 0 ||
+      cpu_overclock_numerator > static_cast<u32>(std::numeric_limits<TickCount>::max() / 768)) [[unlikely]]
+  {
+    ERROR_LOG("Invalid CPU overclock in save state: {}/{}", cpu_overclock_numerator, cpu_overclock_denominator);
+    return false;
+  }
+
   if (sw.IsReading() && (cpu_overclock_active != g_settings.cpu_overclock_active ||
                          (cpu_overclock_active && (g_settings.cpu_overclock_numerator != cpu_overclock_numerator ||
                                                    g_settings.cpu_overclock_denominator != cpu_overclock_denominator))))
