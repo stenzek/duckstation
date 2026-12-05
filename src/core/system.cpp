@@ -2821,16 +2821,11 @@ bool System::DoState(StateWrapper& sw, bool update_display)
                          (cpu_overclock_active && (g_settings.cpu_overclock_numerator != cpu_overclock_numerator ||
                                                    g_settings.cpu_overclock_denominator != cpu_overclock_denominator))))
   {
-    Host::AddIconOSDMessage(
-      OSDMessageType::Warning, "StateOverclockDifference", ICON_EMOJI_WARNING,
-      TRANSLATE_STR("System", "CPU Overclock Changed"),
-      fmt::format(
-        TRANSLATE_FS("System",
-                     "The save state does not match the current configuration.\nSave State: {0}%\nConfiguration: {1}%"),
-        cpu_overclock_active ?
-          Settings::CPUOverclockFractionToPercent(cpu_overclock_numerator, cpu_overclock_denominator) :
-          100u,
-        g_settings.cpu_overclock_enable ? g_settings.GetCPUOverclockPercent() : 100u));
+    WARNING_LOG("Save state overclock does not match current configuration (state: {}%, current: {}%)",
+                cpu_overclock_active ?
+                  Settings::CPUOverclockFractionToPercent(cpu_overclock_numerator, cpu_overclock_denominator) :
+                  100u,
+                g_settings.cpu_overclock_enable ? g_settings.GetCPUOverclockPercent() : 100u);
     UpdateOverclock(cpu_overclock_numerator, cpu_overclock_denominator, cpu_overclock_active);
   }
 
