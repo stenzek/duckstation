@@ -581,6 +581,20 @@ TEST_F(PadTest, SaveStateWhileTransmitting)
   EXPECT_NE(RunUntil(PadIRQPending, ACK_WINDOW), NOT_REACHED);
 }
 
+TEST_F(PadTest, SaveStateInvalidControllerType)
+{
+  PlugController(0);
+  std::vector<u8> state(4096);
+  StateWrapper write_sw(std::span<u8>(state), StateWrapper::Mode::Write, SAVE_STATE_VERSION);
+  ASSERT_TRUE(Pad::DoState(write_sw, false));
+
+  // The state starts with port 1's controller type.
+  const u32 invalid_type = static_cast<u32>(ControllerType::Count);
+  std::memcpy(state.data(), &invalid_type, sizeof(invalid_type));
+  StateWrapper read_sw(std::span<const u8>(state), StateWrapper::Mode::Read, SAVE_STATE_VERSION);
+  EXPECT_FALSE(Pad::DoState(read_sw, false));
+}
+
 TEST_F(PadTest, TXBufferOverwrite)
 {
   PlugController(0);

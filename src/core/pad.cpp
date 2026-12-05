@@ -252,6 +252,11 @@ bool Pad::DoStateController(StateWrapper& sw, u32 i)
   // Data type change...
   u32 state_controller_type_value = static_cast<u32>(controller_type_in_state);
   sw.Do(&state_controller_type_value);
+  if (state_controller_type_value >= static_cast<u32>(ControllerType::Count)) [[unlikely]]
+  {
+    ERROR_LOG("Invalid controller type {} in save state for port {}", state_controller_type_value, i + 1u);
+    return false;
+  }
   controller_type_in_state = static_cast<ControllerType>(state_controller_type_value);
 
   if (controller_type != controller_type_in_state)
@@ -1026,6 +1031,15 @@ bool Pad::DoStateMultitap(StateWrapper& sw, u32 port)
   // Older states have the previous replies in the buffer, rather than the bytes to send to the controllers.
   if (sw.IsReading() && sw.GetVersion() < 103)
     ResetMultitapCommands(port);
+
+  // Don't continue a transfer that would index beyond the controllers or the transfer buffer.
+  if (sw.IsReading() && (tap.selected_slot >= NUM_CONTROLLER_AND_CARD_PORTS_PER_MULTITAP ||
+                         tap.controller_transfer_step >= tap.transfer_buffer.size() ||
+                         (tap.transfer_state == MultitapTransferState::AllControllers &&
+                          tap.selected_slot != (tap.controller_transfer_step / 8)))) [[unlikely]]
+  {
+    ResetMultitapTransferState(port);
+  }
 
   return !sw.HasError();
 }
