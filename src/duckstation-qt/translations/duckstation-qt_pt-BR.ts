@@ -997,8 +997,8 @@ Esta seção será iniciada localmente.</translation>
         <source>Synchronizing %n offline unlocks with the server.</source>
         <comment>Synchronizing Unlocks</comment>
         <translation>
+            <numerusform>Sincronizando %n conquista local com o servidor.</numerusform>
             <numerusform>Sincronizando %n conquistas locais com o servidor.</numerusform>
-            <numerusform></numerusform>
         </translation>
     </message>
     <message>
@@ -6576,7 +6576,7 @@ Jogos com múltiplas faixas no formato bin exigem um arquivo de descrição (.cu
     <message>
         <source>Enable GPU-based validation when supported by the host&apos;s renderer API. Only for developer use.</source>
         <comment>settings_summary_use_gpu_based_validation</comment>
-        <translation>Habilita a validação baseada em GPU quando suportada pela API. &lt;strong&gt;do renderizador. Somente para uso do desenvolvedor.</translation>
+        <translation>Ativa a validação baseada na GPU quando compatível com a API de renderização do sistema hospedeiro. Destinado apenas ao uso por desenvolvedores.</translation>
     </message>
     <message>
         <source>Display Shaders</source>
