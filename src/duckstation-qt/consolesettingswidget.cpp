@@ -199,7 +199,7 @@ ConsoleSettingsWidget::ConsoleSettingsWidget(SettingsWindow* dialog, QWidget* pa
     tr("Automatically switches to the next disc in the game when the game stops the CD-ROM motor. No switch will occur "
        "if the last disc in the game is already selected. <strong>Does not work for all games.</strong>"));
 
-  m_ui.cpuClockSpeedIcon->setPixmap(QIcon(QStringLiteral(":/icons/monochrome/svg/dashboard-3-line.svg")).pixmap(16));
+  m_ui.cpuClockSpeedLabel->setIcon(QStringLiteral(":/icons/monochrome/svg/dashboard-3-line.svg"));
   m_ui.cpuClockSpeed->setRange(static_cast<int>(Settings::MIN_CPU_OVERCLOCK_PERCENT),
                                static_cast<int>(Settings::MAX_CPU_OVERCLOCK_PERCENT));
   m_ui.cpuClockSpeed->setStep(CPU_CLOCK_SPEED_STEP);
@@ -326,7 +326,7 @@ void ConsoleSettingsWidget::updateCPUClockSpeedControls()
 {
   const bool enabled = m_dialog->getEffectiveBoolValue(Settings::CPU_SECTION_NAME, "OverclockEnable", false);
   m_ui.cpuClockSpeed->setEnabled(enabled);
-  m_ui.cpuClockSpeedFrame->setEnabled(enabled);
+  m_ui.cpuClockSpeedLabel->setEnabled(enabled);
 
   const int percent = enabled ? m_ui.cpuClockSpeed->effectiveValue() : 100;
   const double frequency = (static_cast<double>(System::MASTER_CLOCK) * static_cast<double>(percent)) / 100.0;

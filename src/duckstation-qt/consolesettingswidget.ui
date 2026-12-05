@@ -133,33 +133,10 @@
          <widget class="PercentSelector" name="cpuClockSpeed"/>
         </item>
         <item>
-         <widget class="QFrame" name="cpuClockSpeedFrame">
+         <widget class="IconLabel" name="cpuClockSpeedLabel">
           <property name="class" stdset="0">
            <string notr="true">pill-label</string>
           </property>
-          <layout class="QHBoxLayout" name="cpuClockSpeedFrameLayout">
-           <property name="spacing">
-            <number>6</number>
-           </property>
-           <property name="leftMargin">
-            <number>0</number>
-           </property>
-           <property name="topMargin">
-            <number>0</number>
-           </property>
-           <property name="rightMargin">
-            <number>0</number>
-           </property>
-           <property name="bottomMargin">
-            <number>0</number>
-           </property>
-           <item>
-            <widget class="QLabel" name="cpuClockSpeedIcon"/>
-           </item>
-           <item>
-            <widget class="QLabel" name="cpuClockSpeedLabel"/>
-           </item>
-          </layout>
          </widget>
         </item>
        </layout>
@@ -255,6 +232,11 @@
   </layout>
  </widget>
  <customwidgets>
+  <customwidget>
+   <class>IconLabel</class>
+   <extends>QFrame</extends>
+   <header>iconlabel.h</header>
+  </customwidget>
   <customwidget>
    <class>PercentSelector</class>
    <extends>QWidget</extends>
