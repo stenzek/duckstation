@@ -18,8 +18,8 @@
 #include <QtWidgets/QComboBox>
 #include <QtWidgets/QGridLayout>
 #include <QtWidgets/QLabel>
+#include <QtWidgets/QPushButton>
 #include <QtWidgets/QSpinBox>
-#include <QtWidgets/QToolButton>
 
 #include <algorithm>
 
@@ -149,8 +149,14 @@ GamePatchDetailsWidget::GamePatchDetailsWidget(const Cheats::CodeInfo& info, boo
     option_widget = sb;
   }
 
+  // Right column holds the option and/or edit/remove buttons, next to the pills when present.
+  const bool has_buttons = !info.from_database;
+  const bool buttons_below_option = (pill_layout && option_widget);
   if (pill_layout)
-    layout->addLayout(pill_layout, 1, 0, 1, option_widget ? 1 : 2);
+  {
+    layout->addLayout(pill_layout, 1, 0, (buttons_below_option && has_buttons) ? 2 : 1,
+                      (option_widget || has_buttons) ? 1 : 2);
+  }
 
   if (option_widget)
   {
@@ -160,32 +166,34 @@ GamePatchDetailsWidget::GamePatchDetailsWidget(const Cheats::CodeInfo& info, boo
     if (pill_layout)
       layout->addLayout(option_layout, 1, 1, Qt::AlignRight | Qt::AlignTop);
     else
-      layout->addLayout(option_layout, 1, 0, 1, 2, Qt::AlignLeft);
+      layout->addLayout(option_layout, 1, 0, 1, has_buttons ? 1 : 2, Qt::AlignLeft);
   }
 
-  const int details_row = (pill_layout || option_widget) ? 2 : 1;
+  const int details_row = (pill_layout || option_widget) ? ((buttons_below_option && has_buttons) ? 3 : 2) : 1;
   QLabel* const author = new QLabel(
     tr("<strong>Author: </strong>%1").arg(info.author.empty() ? tr("Unknown") : QString::fromStdString(info.author)),
     this);
   author->setWordWrap(true);
   author->setEnabled(false);
-  layout->addWidget(author, details_row, 0, 1, info.from_database ? 2 : 1);
+  layout->addWidget(author, details_row, 0, 1, (has_buttons && details_row == 1) ? 1 : 2);
 
-  if (!info.from_database)
+  if (has_buttons)
   {
     QHBoxLayout* const button_layout = new QHBoxLayout();
-    QToolButton* const edit = new QToolButton(this);
+    QPushButton* const edit = new QPushButton(this);
     edit->setIcon(QIcon(u":/icons/monochrome/svg/edit-box-line.svg"_s));
     edit->setToolTip(tr("Edit Patch"));
     button_layout->addWidget(edit);
-    connect(edit, &QToolButton::clicked, this, &GamePatchDetailsWidget::editRequested);
+    connect(edit, &QPushButton::clicked, this, &GamePatchDetailsWidget::editRequested);
 
-    QToolButton* const remove = new QToolButton(this);
-    remove->setIcon(QIcon(u":/icons/monochrome/svg/minus-line.svg"_s));
+    QPushButton* const remove = new QPushButton(this);
+    remove->setIcon(QIcon(u":/icons/monochrome/svg/trash-fill.svg"_s));
     remove->setToolTip(tr("Remove Patch"));
     button_layout->addWidget(remove);
-    connect(remove, &QToolButton::clicked, this, &GamePatchDetailsWidget::removeRequested);
-    layout->addLayout(button_layout, details_row, 1, Qt::AlignRight | Qt::AlignTop);
+    connect(remove, &QPushButton::clicked, this, &GamePatchDetailsWidget::removeRequested);
+
+    const int button_row = (pill_layout || option_widget) ? (buttons_below_option ? 2 : 1) : details_row;
+    layout->addLayout(button_layout, button_row, 1, Qt::AlignRight | Qt::AlignTop);
   }
 
   QLabel* const description = new QLabel(
