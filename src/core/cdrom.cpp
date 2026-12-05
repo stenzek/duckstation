@@ -1945,7 +1945,7 @@ void CDROM::BeginCommand(Command command)
     // behavior is not correct. So, let's use a heuristic; if the number of parameters of the "old" command is
     // greater than the "new" command, empty the FIFO, which will return the error when the command executes.
     // Otherwise, override the command with the new one.
-    if (command <= Command::ValidCommandCount && s_state.command <= Command::ValidCommandCount &&
+    if (command < Command::ValidCommandCount && s_state.command < Command::ValidCommandCount &&
         s_command_info[static_cast<size_t>(s_state.command)].min_parameters >
           s_command_info[static_cast<size_t>(command)].min_parameters)
     {
