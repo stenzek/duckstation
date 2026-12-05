@@ -91,6 +91,8 @@ set(SRCS
   emulationsettingswidget.cpp
   emulationsettingswidget.h
   emulationsettingswidget.ui
+  flowlayout.cpp
+  flowlayout.h
   folderssettingswidget.cpp
   folderssettingswidget.h
   gamecheatcodechoiceeditordialog.ui
@@ -98,7 +100,6 @@ set(SRCS
   gamecheatsettingswidget.cpp
   gamecheatsettingswidget.h
   gamecheatsettingswidget.ui
-  gamepatchdetailswidget.ui
   gamepatchsettingswidget.cpp
   gamepatchsettingswidget.h
   gamepatchsettingswidget.ui
@@ -116,6 +117,8 @@ set(SRCS
   graphicssettingswidget.ui
   hotkeysettingswidget.cpp
   hotkeysettingswidget.h
+  iconlabel.cpp
+  iconlabel.h
   inputbindingalldialog.ui
   inputbindingdialog.cpp
   inputbindingdialog.h

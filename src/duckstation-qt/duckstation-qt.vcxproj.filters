@@ -51,6 +51,8 @@
     <ClCompile Include="debuggercodeview.cpp" />
     <ClCompile Include="togglebutton.cpp" />
     <ClCompile Include="memoryeditorwindow.cpp" />
+    <ClCompile Include="flowlayout.cpp" />
+    <ClCompile Include="iconlabel.cpp" />
     <ClCompile Include="qtwindowinfo.cpp" />
     <ClCompile Include="osdsettingswidget.cpp" />
     <ClCompile Include="percentselector.cpp" />
@@ -68,6 +70,7 @@
     <ClInclude Include="resource.h" />
     <ClInclude Include="controllersettingwidgetbinder.h" />
     <ClInclude Include="pch.h" />
+    <ClInclude Include="flowlayout.h" />
     <ClInclude Include="qtwindowinfo.h" />
   </ItemGroup>
   <ItemGroup>
@@ -133,6 +136,7 @@
     <QtMoc Include="cardradiobutton.h" />
     <QtMoc Include="animatedstackedwidget.h" />
     <QtMoc Include="searchbox.h" />
+    <QtMoc Include="iconlabel.h" />
     <QtMoc Include="collapsiblewidget.h" />
   </ItemGroup>
   <ItemGroup>
@@ -182,7 +186,6 @@
     <QtUi Include="texturereplacementsettingsdialog.ui" />
     <QtUi Include="gamepatchsettingswidget.ui" />
     <QtUi Include="gamecheatsettingswidget.ui" />
-    <QtUi Include="gamepatchdetailswidget.ui" />
     <QtUi Include="gamecheatcodechoiceeditordialog.ui" />
     <QtUi Include="memorycardrenamefiledialog.ui" />
     <QtUi Include="isobrowserwindow.ui" />

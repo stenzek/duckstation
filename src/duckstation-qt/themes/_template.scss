@@ -232,11 +232,20 @@ QDialog QPushButton {
   padding: 6px 12px;
 }
 
+.card {
+  border: none;
+  border-radius: 8px;
+  background-color: $bg-surface;
+}
+
 .pill-label {
   background-color: $bg-surface;
   border-radius: 8px;
   padding: 5px 10px;
   color: $text-color;
+}
+.card .pill-label {
+  background-color: color.mix($text-color, $bg-surface, 5%);
 }
 
 QLineEdit {
@@ -622,17 +631,6 @@ QTextBrowser {
   color: $text-active;
 }
 
-.settings-window GamePatchSettingsWidget QScrollArea,
-.settings-window GamePatchSettingsWidget #patches_container {
-  border: none;
-  border-radius: 8px;
-  background: $bg-control;
-}
-.settings-window GamePatchSettingsWidget #patches_container > QFrame {
-  border: none;
-  border-bottom: 1px solid $bg-active;
-  margin: 0px 8px;
-}
 .settings-window GameCheatSettingsWidget QTreeView::item:first,
 .settings-window GameCheatSettingsWidget QTreeView::item:last {
   border-radius: 0;

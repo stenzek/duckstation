@@ -3,11 +3,11 @@
 
 #pragma once
 
-#include "ui_gamepatchdetailswidget.h"
 #include "ui_gamepatchsettingswidget.h"
 
 #include "core/cheats.h"
 
+#include <QtWidgets/QFrame>
 #include <QtWidgets/QWidget>
 
 namespace GameList {
@@ -16,7 +16,7 @@ struct Entry;
 
 class SettingsWindow;
 
-class GamePatchDetailsWidget : public QWidget
+class GamePatchDetailsWidget : public QFrame
 {
   Q_OBJECT
 
@@ -32,7 +32,6 @@ private:
   void onEnabledStateChanged(Qt::CheckState state);
   void setOptionValue(u32 value);
 
-  Ui::GamePatchDetailsWidget m_ui;
   SettingsWindow* m_dialog;
   std::string m_name;
 };
@@ -47,6 +46,9 @@ public:
 
   void disableAllPatches();
 
+protected:
+  bool eventFilter(QObject* watched, QEvent* event) override;
+
 private:
   void reloadList();
 
@@ -58,4 +60,5 @@ private:
   Ui::GamePatchSettingsWidget m_ui;
   SettingsWindow* m_dialog;
   Cheats::CodeInfoList m_patches;
+  QWidget* m_patches_container = nullptr;
 };

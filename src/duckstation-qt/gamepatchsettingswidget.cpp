@@ -2,18 +2,24 @@
 // SPDX-License-Identifier: CC-BY-NC-ND-4.0
 
 #include "gamepatchsettingswidget.h"
+#include "flowlayout.h"
 #include "gamecheatsettingswidget.h"
+#include "iconlabel.h"
 #include "mainwindow.h"
 #include "qthost.h"
 #include "qtutils.h"
 #include "settingswindow.h"
+#include "togglebutton.h"
 
 #include "core/cheats.h"
 
 #include "common/assert.h"
 
 #include <QtWidgets/QComboBox>
+#include <QtWidgets/QGridLayout>
+#include <QtWidgets/QLabel>
 #include <QtWidgets/QSpinBox>
+#include <QtWidgets/QToolButton>
 
 #include <algorithm>
 
@@ -23,26 +29,98 @@ using namespace Qt::StringLiterals;
 
 GamePatchDetailsWidget::GamePatchDetailsWidget(const Cheats::CodeInfo& info, bool enabled, SettingsWindow* dialog,
                                                QWidget* parent)
-  : QWidget(parent), m_dialog(dialog), m_name(info.name)
+  : QFrame(parent), m_dialog(dialog), m_name(info.name)
 {
-  m_ui.setupUi(this);
+  setProperty("class", u"card"_s);
+  setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Minimum);
 
-  QFont title_font(m_ui.name->font());
+  QGridLayout* const layout = new QGridLayout(this);
+  layout->setContentsMargins(12, 12, 12, 12);
+  layout->setColumnStretch(0, 1);
+
+  QLabel* const title = new QLabel(QString::fromStdString(m_name), this);
+  QFont title_font(title->font());
   title_font.setPixelSize(17);
   title_font.setBold(true);
-  m_ui.name->setFont(title_font);
-  m_ui.name->setText(QString::fromStdString(m_name));
-  m_ui.description->setText(
-    tr("<strong>Author: </strong>%1%2<br>%3")
-      .arg(info.author.empty() ? tr("Unknown") : QString::fromStdString(info.author))
-      .arg(info.disallow_for_achievements ?
-             tr("<br><strong>Not permitted in RetroAchievements hardcore mode.</strong>") :
-             QString())
-      .arg(info.description.empty() ? tr("No description provided.") : QString::fromStdString(info.description)));
-  m_ui.description->setEnabled(false);
-  m_ui.edit->setVisible(!info.from_database);
-  m_ui.remove->setVisible(!info.from_database);
+  title->setFont(title_font);
+  title->setWordWrap(true);
+  layout->addWidget(title, 0, 0);
 
+  ToggleButton* const toggle = new ToggleButton(this);
+  toggle->setText(tr("Enabled"));
+  toggle->setChecked(enabled);
+  layout->addWidget(toggle, 0, 1, Qt::AlignRight | Qt::AlignTop);
+  connect(toggle, &ToggleButton::checkStateChanged, this, &GamePatchDetailsWidget::onEnabledStateChanged);
+
+  FlowLayout* pill_layout = nullptr;
+  const auto add_pill = [this, &pill_layout](const QString& icon_path, const QString& text, const QString& tooltip) {
+    if (!pill_layout)
+      pill_layout = new FlowLayout(0, 6, 6);
+
+    IconLabel* const pill = new IconLabel(icon_path, text, this);
+    pill->setPill(true);
+    pill->setToolTip(tooltip);
+    pill_layout->addWidget(pill);
+  };
+  if (info.override_aspect_ratio.has_value() && info.disable_widescreen_rendering)
+  {
+    const QString ar = QtUtils::StringViewToQString(
+      Settings::GetDisplayAspectRatioDisplayName(info.override_aspect_ratio.value()).view());
+    add_pill(u":/icons/monochrome/svg/fullscreen-line.svg"_s, tr("Enhanced %1 Widescreen Rendering").arg(ar),
+             tr("Automatically enabled when widescreen rendering is enabled and the aspect ratio is %1.").arg(ar));
+  }
+  else if (info.override_aspect_ratio.has_value())
+  {
+    const QString ar = QtUtils::StringViewToQString(
+      Settings::GetDisplayAspectRatioDisplayName(info.override_aspect_ratio.value()).view());
+    add_pill(u":/icons/monochrome/svg/fullscreen-line.svg"_s, tr("%1 Aspect Ratio").arg(ar),
+             tr("Sets the aspect ratio to %1 when enabled.").arg(ar));
+  }
+  else if (info.disable_widescreen_rendering)
+  {
+    add_pill(u":/icons/monochrome/svg/crop-line.svg"_s, tr("Enhanced Widescreen Rendering"),
+             tr("Disables built-in widescreen rendering when enabled."));
+  }
+  else if (info.enable_with_pgxp)
+  {
+    add_pill(u":/icons/monochrome/svg/shapes-line.svg"_s, tr("Enabled by PGXP"),
+             tr("Automatically enabled when PGXP geometry correction is enabled."));
+  }
+  if (info.override_ram_size.has_value())
+  {
+    add_pill(
+      u":/icons/monochrome/svg/ram-2-line.svg"_s,
+      tr("Enables %1 RAM").arg(QString::fromUtf8(Settings::GetCPURAMSizeDisplayName(info.override_ram_size.value()))),
+      tr("Increases the console RAM size when enabled."));
+  }
+  if (info.override_vram_size.has_value())
+  {
+    add_pill(u":/icons/monochrome/svg/chip-2-line.svg"_s,
+             tr("Enables %1 VRAM")
+               .arg(QString::fromUtf8(Settings::GetGPUVRAMSizeDisplayName(info.override_vram_size.value()))),
+             tr("Increases the video RAM size when enabled."));
+  }
+  if (info.override_cpu_overclock.has_value())
+  {
+    add_pill(u":/icons/monochrome/svg/dashboard-3-line.svg"_s,
+             tr("%1% Overclock").arg(info.override_cpu_overclock.value()),
+             tr("Overclocks the emulated CPU when enabled, unless an overclock is already set."));
+  }
+  if (info.force_pgxp_preserve_projection_precision)
+  {
+    add_pill(u":/icons/monochrome/svg/ruler-line.svg"_s, tr("Enables PGXP Projection Precision"),
+             tr("Enables PGXP preserve projection floating point precision when enabled."));
+  }
+  if (info.force_vsync_timeout_scaling)
+  {
+    add_pill(u":/icons/monochrome/svg/timer-line.svg"_s, tr("Enables Idle Timeout Scaling"),
+             tr("Enables idle fast forwarding and idle timeout scaling when enabled."));
+  }
+  if (info.disallow_for_achievements)
+  {
+    add_pill(u":/icons/monochrome/svg/trophy-line.svg"_s, tr("Restricted in Hardcore Mode"),
+             tr("This patch cannot be used in RetroAchievements hardcore mode."));
+  }
   DebugAssert(dialog->getSettingsInterface());
   const SettingsInterface* si = dialog->getSettingsInterface();
   QWidget* option_widget = nullptr;
@@ -71,19 +149,50 @@ GamePatchDetailsWidget::GamePatchDetailsWidget(const Cheats::CodeInfo& info, boo
     option_widget = sb;
   }
 
+  if (pill_layout)
+    layout->addLayout(pill_layout, 1, 0, 1, option_widget ? 1 : 2);
+
   if (option_widget)
   {
-    QHBoxLayout* option_layout = new QHBoxLayout();
+    QHBoxLayout* const option_layout = new QHBoxLayout();
     option_layout->addWidget(new QLabel(tr("Option:"), this));
     option_layout->addWidget(option_widget);
-    option_layout->addStretch(1);
-    m_ui.gridLayout->addLayout(option_layout, 2, 0);
+    if (pill_layout)
+      layout->addLayout(option_layout, 1, 1, Qt::AlignRight | Qt::AlignTop);
+    else
+      layout->addLayout(option_layout, 1, 0, 1, 2, Qt::AlignLeft);
   }
 
-  m_ui.enabled->setChecked(enabled);
-  connect(m_ui.enabled, &ToggleButton::checkStateChanged, this, &GamePatchDetailsWidget::onEnabledStateChanged);
-  connect(m_ui.edit, &QToolButton::clicked, this, &GamePatchDetailsWidget::editRequested);
-  connect(m_ui.remove, &QToolButton::clicked, this, &GamePatchDetailsWidget::removeRequested);
+  const int details_row = (pill_layout || option_widget) ? 2 : 1;
+  QLabel* const author = new QLabel(
+    tr("<strong>Author: </strong>%1").arg(info.author.empty() ? tr("Unknown") : QString::fromStdString(info.author)),
+    this);
+  author->setWordWrap(true);
+  author->setEnabled(false);
+  layout->addWidget(author, details_row, 0, 1, info.from_database ? 2 : 1);
+
+  if (!info.from_database)
+  {
+    QHBoxLayout* const button_layout = new QHBoxLayout();
+    QToolButton* const edit = new QToolButton(this);
+    edit->setIcon(QIcon(u":/icons/monochrome/svg/edit-box-line.svg"_s));
+    edit->setToolTip(tr("Edit Patch"));
+    button_layout->addWidget(edit);
+    connect(edit, &QToolButton::clicked, this, &GamePatchDetailsWidget::editRequested);
+
+    QToolButton* const remove = new QToolButton(this);
+    remove->setIcon(QIcon(u":/icons/monochrome/svg/minus-line.svg"_s));
+    remove->setToolTip(tr("Remove Patch"));
+    button_layout->addWidget(remove);
+    connect(remove, &QToolButton::clicked, this, &GamePatchDetailsWidget::removeRequested);
+    layout->addLayout(button_layout, details_row, 1, Qt::AlignRight | Qt::AlignTop);
+  }
+
+  QLabel* const description = new QLabel(
+    info.description.empty() ? tr("No description provided.") : QString::fromStdString(info.description), this);
+  description->setWordWrap(true);
+  description->setEnabled(false);
+  layout->addWidget(description, details_row + 1, 0, 1, 2);
 }
 
 GamePatchDetailsWidget::~GamePatchDetailsWidget() = default;
@@ -105,9 +214,12 @@ void GamePatchDetailsWidget::setOptionValue(u32 value)
   m_dialog->saveGameSettings();
 }
 
-GamePatchSettingsWidget::GamePatchSettingsWidget(SettingsWindow* dialog, QWidget* parent) : m_dialog(dialog)
+GamePatchSettingsWidget::GamePatchSettingsWidget(SettingsWindow* dialog, QWidget* parent)
+  : QWidget(parent), m_dialog(dialog)
 {
   m_ui.setupUi(this);
+
+  m_ui.scrollArea->viewport()->setAutoFillBackground(false);
 
   connect(m_ui.reload, &QPushButton::clicked, this, &GamePatchSettingsWidget::onReloadClicked);
   connect(m_ui.add, &QPushButton::clicked, this, &GamePatchSettingsWidget::onAddClicked);
@@ -166,40 +278,39 @@ void GamePatchSettingsWidget::disableAllPatches()
   reloadList();
 }
 
+bool GamePatchSettingsWidget::eventFilter(QObject* watched, QEvent* event)
+{
+  if (event->type() == QEvent::Paint && watched == m_patches_container)
+  {
+    QtUtils::PaintItemViewPlaceholderText(static_cast<QWidget*>(watched),
+                                          tr("No patches are available for this game."));
+    return true;
+  }
+
+  return QWidget::eventFilter(watched, event);
+}
+
 void GamePatchSettingsWidget::reloadList()
 {
   m_patches = Cheats::GetCodeInfoList(m_dialog->getGameSerial(), m_dialog->getGameHash(), false, true, true);
   std::vector<std::string> enabled_list =
     m_dialog->getSettingsInterface()->GetStringList(Cheats::PATCHES_CONFIG_SECTION, Cheats::PATCH_ENABLE_CONFIG_KEY);
 
-  QWidget* container = new QWidget(m_ui.scrollArea);
-  container->setObjectName(u"patches_container"_s);
-  QVBoxLayout* layout = new QVBoxLayout(container);
-  m_ui.scrollArea->setWidget(container);
+  m_patches_container = new QWidget(m_ui.scrollArea);
+  QVBoxLayout* const layout = new QVBoxLayout(m_patches_container);
+  layout->setContentsMargins(0, 0, 6, 0);
+  layout->setSpacing(8);
+  m_ui.scrollArea->setWidget(m_patches_container);
 
-  // for some reason, has to happen after the setWidget()...
-  container->setAutoFillBackground(false);
+  // QScrollArea enables auto-fill when installing its contents.
+  m_patches_container->setAutoFillBackground(false);
 
   if (!m_patches.empty())
   {
-    layout->setContentsMargins(0, 0, 0, 0);
-
-    bool first = true;
     for (const Cheats::CodeInfo& pi : m_patches)
     {
-      if (!first)
-      {
-        QFrame* frame = new QFrame(container);
-        frame->setFrameStyle(QFrame::HLine | QFrame::Sunken);
-        layout->addWidget(frame);
-      }
-      else
-      {
-        first = false;
-      }
-
       const bool enabled = (std::find(enabled_list.begin(), enabled_list.end(), pi.name) != enabled_list.end());
-      GamePatchDetailsWidget* it = new GamePatchDetailsWidget(pi, enabled, m_dialog, container);
+      GamePatchDetailsWidget* const it = new GamePatchDetailsWidget(pi, enabled, m_dialog, m_patches_container);
       layout->addWidget(it);
 
       // queued, because reloading the list destroys the widget that sent the signal
@@ -213,12 +324,7 @@ void GamePatchSettingsWidget::reloadList()
   }
   else
   {
-    QLabel* label = new QLabel(tr("No patches are available for this game."), container);
-    QFont font(label->font());
-    font.setPixelSize(15);
-    font.setBold(true);
-    label->setFont(font);
-    layout->addWidget(label);
+    m_patches_container->installEventFilter(this);
   }
 
   layout->addStretch();
