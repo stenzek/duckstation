@@ -48,6 +48,9 @@ public:
 
   void disableAllCheats();
 
+protected:
+  bool eventFilter(QObject *watched, QEvent *event) override;
+
 private:
   void onEnableCheatsChanged(Qt::CheckState state);
   void onSortCheatsClicked(bool checked);
