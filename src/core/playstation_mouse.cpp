@@ -77,10 +77,7 @@ void PlayStationMouse::SetBindState(u32 index, float value)
     return;
   }
 
-  if (value >= 0.5f)
-    m_button_state &= ~(u16(1) << s_button_indices[index]);
-  else
-    m_button_state |= u16(1) << s_button_indices[index];
+  SetButtonPressed(m_button_state, u16(1) << s_button_indices[index], (value >= 0.5f));
 }
 
 u32 PlayStationMouse::GetButtonStateBits() const
