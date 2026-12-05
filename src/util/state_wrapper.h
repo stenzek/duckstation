@@ -6,6 +6,7 @@
 #include "common/fifo_queue.h"
 #include "common/types.h"
 
+#include <algorithm>
 #include <cstring>
 #include <span>
 #include <string>
@@ -91,6 +92,15 @@ public:
       const TType temp = static_cast<TType>(*value_ptr);
       WriteData(&temp, sizeof(temp));
     }
+  }
+
+  /// Overload for integral types. Clamps the value to the given range when reading.
+  template<typename T, std::enable_if_t<std::is_integral_v<T>, int> = 0>
+  void DoClamped(T* value_ptr, T min_value, T max_value)
+  {
+    Do(value_ptr);
+    if (m_mode == Mode::Read)
+      *value_ptr = std::clamp(*value_ptr, min_value, max_value);
   }
 
   /// Overload for POD types, such as structs.
