@@ -163,7 +163,7 @@ protected:
   bool ClosePipelineCache(const std::string& path, Error* error) override;
 
 private:
-  static constexpr u8 NUM_TIMESTAMP_QUERIES = 3;
+  static constexpr u8 NUM_TIMESTAMP_QUERIES = 8;
 
   static constexpr GLenum UPDATE_TEXTURE_UNIT = GL_TEXTURE8;
 

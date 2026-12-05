@@ -1103,6 +1103,9 @@ void OpenGLDownloadTexture::CopyFromTexture(u32 dst_x, u32 dst_y, GPUTexture* sr
   GetTransferSize(dst_x, dst_y, width, height, m_current_pitch, &copy_offset, &copy_size, &copy_rows);
   dev.GetStatistics().num_downloads++;
 
+  // Adreno returns garbage for time elapsed queries that span a readback, so split the query around it.
+  dev.EndTimestampQuery();
+
   GLint alignment;
   if (m_current_pitch & 1)
     alignment = 1;
@@ -1163,6 +1166,9 @@ void OpenGLDownloadTexture::CopyFromTexture(u32 dst_x, u32 dst_y, GPUTexture* sr
   }
 
   glPixelStorei(GL_PACK_ROW_LENGTH, 0);
+
+  if (dev.m_gpu_timing_enabled)
+    dev.StartTimestampQuery();
 }
 
 void OpenGLDownloadTexture::RecordShaderWrite()
