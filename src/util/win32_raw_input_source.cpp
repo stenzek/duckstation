@@ -296,73 +296,72 @@ bool Win32RawInputSource::ReloadDevices()
       devices.clear();
   }
 
-  // close any devices no longer in the list
-  bool any_changed = false;
-  for (size_t i = 0; i < m_mice.size(); i++)
-  {
-    MouseState& ms = m_mice[i];
-    if (!ms.device)
-      continue;
-
-    if (std::ranges::none_of(devices, [&ms](const RAWINPUTDEVICELIST& rid) { return rid.hDevice == ms.device; }))
-    {
-      DEV_LOG("Detected raw input device {} removal", i);
-
-      {
-        const auto lock = InputManager::GetSourcesWriteLock();
-        ms = {};
-      }
-
-      InputManager::OnInputDeviceDisconnected(
-        MakeGenericControllerDeviceKey(InputSourceType::Pointer, static_cast<u32>(i)),
-        InputManager::GetPointerDeviceName(static_cast<u32>(i)));
-
-      any_changed = true;
-    }
-  }
-
+  // Sort mice by device path, so pointer indices don't depend on the order the devices were connected in.
+  std::vector<std::pair<std::wstring, HANDLE>> sorted_mice;
   for (const RAWINPUTDEVICELIST& rid : devices)
   {
-    // Already tracking?
-    if (std::ranges::any_of(m_mice, [&rid](const MouseState& ms) { return (rid.hDevice == ms.device); }))
-      continue;
-
     if (!IsAcceptableRawInputMouse(rid))
       continue;
 
-    // Find a free slot. Might have been closed above.
-    auto iter = std::ranges::find_if(m_mice, [](const MouseState& ms) { return !ms.device; });
-    if (iter == m_mice.end())
+    std::wstring path;
+    UINT size = 0;
+    if (GetRawInputDeviceInfoW(rid.hDevice, RIDI_DEVICENAME, nullptr, &size) != static_cast<UINT>(-1) && size > 0)
     {
-      const auto lock = InputManager::GetSourcesWriteLock();
-      m_mice.push_back({});
-      iter = std::prev(m_mice.end());
+      path.resize(size);
+      const UINT written = GetRawInputDeviceInfoW(rid.hDevice, RIDI_DEVICENAME, path.data(), &size);
+      path.resize((written != static_cast<UINT>(-1)) ? written : 0);
     }
 
-    iter->device = rid.hDevice;
-    iter->button_state = 0;
-    iter->last_x = 0;
-    iter->last_y = 0;
+    sorted_mice.emplace_back(std::move(path), rid.hDevice);
+  }
+  std::ranges::sort(sorted_mice, {}, &std::pair<std::wstring, HANDLE>::first);
 
-    const u32 pointer_index = static_cast<u32>(std::distance(m_mice.begin(), iter));
-    InputManager::OnInputDeviceConnected(MakeGenericControllerDeviceKey(InputSourceType::Pointer, pointer_index),
-                                         InputManager::GetPointerDeviceName(pointer_index),
-                                         GetMouseDeviceName(pointer_index), std::nullopt);
+  // Reassign slots in sorted order, keeping the state of any device that stays in the same slot.
+  std::vector<MouseState> old_mice;
+  {
+    const auto lock = InputManager::GetSourcesWriteLock();
+    old_mice = std::move(m_mice);
+    m_mice.clear();
+    m_mice.reserve(sorted_mice.size());
+    for (const auto& [path, device] : sorted_mice)
+    {
+      const size_t index = m_mice.size();
+      if (index < old_mice.size() && old_mice[index].device == device)
+        m_mice.push_back(old_mice[index]);
+      else
+        m_mice.push_back(MouseState{.device = device, .button_state = 0, .last_x = 0, .last_y = 0});
+    }
+  }
+
+  bool any_changed = false;
+  for (size_t i = 0; i < std::max(old_mice.size(), m_mice.size()); i++)
+  {
+    const HANDLE old_device = (i < old_mice.size()) ? old_mice[i].device : nullptr;
+    const HANDLE new_device = (i < m_mice.size()) ? m_mice[i].device : nullptr;
+    if (old_device == new_device)
+      continue;
+
+    const u32 pointer_index = static_cast<u32>(i);
+    if (old_device)
+    {
+      DEV_LOG("Raw input device {} removed or moved", pointer_index);
+      InputManager::OnInputDeviceDisconnected(MakeGenericControllerDeviceKey(InputSourceType::Pointer, pointer_index),
+                                              InputManager::GetPointerDeviceName(pointer_index));
+    }
+
+    if (new_device)
+    {
+      InputManager::OnInputDeviceConnected(MakeGenericControllerDeviceKey(InputSourceType::Pointer, pointer_index),
+                                           InputManager::GetPointerDeviceName(pointer_index),
+                                           GetMouseDeviceName(pointer_index), std::nullopt);
+    }
 
     any_changed = true;
   }
 
-  // Drop any trailing closed devices.
-  {
-    const auto lock = InputManager::GetSourcesWriteLock();
-    while (!m_mice.empty() && !m_mice.back().device)
-      m_mice.pop_back();
-  }
+  DEV_LOG("Found {} mice", m_mice.size());
 
-  const size_t num_mice = std::ranges::count_if(m_mice, [](const MouseState& ms) { return (ms.device != nullptr); });
-  DEV_LOG("Found {} mice", num_mice);
-
-  if (num_mice > 0)
+  if (!m_mice.empty())
     EnsureRawInputRegistered();
   else
     UnregisterRawInput();
