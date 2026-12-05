@@ -1853,25 +1853,18 @@ void SPU::Voice::ForceOff()
 
 SPU::ADSRPhase SPU::GetNextADSRPhase(ADSRPhase phase)
 {
-  switch (phase)
-  {
-    case ADSRPhase::Attack:
-      // attack -> decay
-      return ADSRPhase::Decay;
-
-    case ADSRPhase::Decay:
-      // decay -> sustain
-      return ADSRPhase::Sustain;
-
-    case ADSRPhase::Sustain:
-      // sustain stays in sustain until key off
-      return ADSRPhase::Sustain;
-
-    default:
-    case ADSRPhase::Release:
-      // end of release disables the voice
-      return ADSRPhase::Off;
-  }
+  // Padded to 8 and masked, so invalid phases from corrupted save states turn the voice off.
+  static constexpr std::array<ADSRPhase, 8> next_phase = {{
+    ADSRPhase::Off,     // Off
+    ADSRPhase::Decay,   // Attack -> Decay
+    ADSRPhase::Sustain, // Decay -> Sustain
+    ADSRPhase::Sustain, // Sustain stays in sustain until key off
+    ADSRPhase::Off,     // end of Release disables the voice
+    ADSRPhase::Off,
+    ADSRPhase::Off,
+    ADSRPhase::Off,
+  }};
+  return next_phase[static_cast<u8>(phase) & 7u];
 }
 
 void SPU::VolumeEnvelope::Reset(u8 rate_, u8 rate_mask_, bool decreasing_, bool exponential_, bool phase_invert_)
