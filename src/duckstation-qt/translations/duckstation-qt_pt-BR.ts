@@ -3023,9 +3023,9 @@ Configuração atual: %s</translation>
         <source>You have unlocked all achievements and earned %1$d points!</source>
         <comment>achievement_summary_all_unlocked_format_string</comment>
         <extracomment>Android plural quantities: one=&quot;You have unlocked all achievements and earned %1$d point!&quot;; other=&quot;You have unlocked all achievements and earned %1$d points!&quot;</extracomment>
-        <translation type="unfinished">
+        <translation>
             <numerusform>Você desbloqueou todas as conquistas e ganhou %1$d pontos!</numerusform>
-            <numerusform></numerusform>
+            <numerusform>Você desbloqueou todas as conquistas e ganhou %1$d pontos!</numerusform>
         </translation>
     </message>
     <message numerus="yes">
@@ -3033,26 +3033,26 @@ Configuração atual: %s</translation>
         <comment>achievement_subset_summary_format_string</comment>
         <extracomment>Android plural quantities: one=&quot;You have unlocked %1$d of %2$d achievement in this subset, earning %3$d of %4$d possible points.&quot;; other=&quot;You have unlocked %1$d of %2$d achievements in this subset, earning %3$d of %4$d possible points.&quot;</extracomment>
         <translation>
-            <numerusform></numerusform>
-            <numerusform></numerusform>
+            <numerusform>Você desbloqueou %1$d de %2$d conquista neste conjunto, obtendo %3$d de %4$d ponto possível.</numerusform>
+            <numerusform>Você desbloqueou %1$d de %2$d conquistas neste conjunto, obtendo %3$d de %4$d pontos possíveis.</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>You have unlocked all achievements in this subset and earned %1$d points!</source>
         <comment>achievement_subset_all_unlocked_format_string</comment>
         <extracomment>Android plural quantities: one=&quot;You have unlocked all achievements in this subset and earned %1$d point!&quot;; other=&quot;You have unlocked all achievements in this subset and earned %1$d points!&quot;</extracomment>
-        <translation type="unfinished">
+        <translation>
             <numerusform>Você desbloqueou todas as conquistas deste subconjunto e ganhou %1$d pontos!</numerusform>
-            <numerusform></numerusform>
+            <numerusform>Você desbloqueou todas as conquistas deste subconjunto e ganhou %1$d pontos!</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%1$d achievements are not supported by DuckStation and cannot be unlocked.</source>
         <comment>achievement_unsupported_count_format_string</comment>
         <extracomment>Android plural quantities: one=&quot;%1$d achievement is not supported by DuckStation and cannot be unlocked.&quot;; other=&quot;%1$d achievements are not supported by DuckStation and cannot be unlocked.&quot;</extracomment>
-        <translation type="unfinished">
+        <translation>
+            <numerusform>%1$d conquista não compatível com o DuckStation e não poder ser desbloqueada.</numerusform>
             <numerusform>%1$d conquistas não são compatíveis com o DuckStation e não podem ser desbloqueadas.</numerusform>
-            <numerusform></numerusform>
         </translation>
     </message>
     <message>
@@ -3154,18 +3154,18 @@ Configuração atual: %s</translation>
         <source>This game has %d leaderboards.</source>
         <comment>leaderboard_summary_format_string</comment>
         <extracomment>Android plural quantities: one=&quot;This game has %d leaderboard.&quot;; other=&quot;This game has %d leaderboards.&quot;</extracomment>
-        <translation type="unfinished">
+        <translation>
+            <numerusform>Este jogo tem %d tabela de classificação.</numerusform>
             <numerusform>Este jogo tem %d tabelas de classificação.</numerusform>
-            <numerusform></numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>This game has %d leaderboards. Submission requires hardcore mode.</source>
         <comment>leaderboard_summary_no_submission_format_string</comment>
         <extracomment>Android plural quantities: one=&quot;This game has %d leaderboard. Submission requires hardcore mode.&quot;; other=&quot;This game has %d leaderboards. Submission requires hardcore mode.&quot;</extracomment>
-        <translation type="unfinished">
+        <translation>
+            <numerusform>Este jogo tem %d tabela de classificação. Para enviar sua pontuação, é necessário jogar no modo hardcore.</numerusform>
             <numerusform>Este jogo tem %d tabelas de classificação. Para enviar sua pontuação, é necessário jogar no modo hardcore.</numerusform>
-            <numerusform></numerusform>
         </translation>
     </message>
     <message>
@@ -3446,7 +3446,7 @@ Configuração atual: %s</translation>
     <message>
         <source>Touchscreen Player</source>
         <comment>settings_touchscreen_controller_port</comment>
-        <translation type="unfinished"></translation>
+        <translation>Jogador da tela sensível ao toque</translation>
     </message>
     <message>
         <source>Selects the player which touchscreen input will simulate.</source>
@@ -3656,12 +3656,12 @@ Configuração atual: %s</translation>
     <message>
         <source>%1$s px</source>
         <comment>settings_value_pixels</comment>
-        <translation type="unfinished"></translation>
+        <translation>%1$s px</translation>
     </message>
     <message>
         <source>%1$s×</source>
         <comment>settings_value_scale</comment>
-        <translation type="unfinished"></translation>
+        <translation>%1$s×</translation>
     </message>
     <message>
         <source>%s copied to clipboard.</source>
@@ -3692,9 +3692,9 @@ Configuração atual: %s</translation>
         <source>Macro will toggle every %d frames.</source>
         <comment>edit_macro_button_repeat</comment>
         <extracomment>Android plural quantities: one=&quot;Macro will toggle every %d frame.&quot;; other=&quot;Macro will toggle every %d frames.&quot;</extracomment>
-        <translation type="unfinished">
+        <translation>
+            <numerusform>A macro será ativada a cada %d quadro.</numerusform>
             <numerusform>A macro será ativada a cada %d quadros.</numerusform>
-            <numerusform></numerusform>
         </translation>
     </message>
     <message>
@@ -3711,9 +3711,9 @@ Configuração atual: %s</translation>
         <source>%1$s triggers %2$s every %3$d frames.</source>
         <comment>edit_macro_button_summary_repeat</comment>
         <extracomment>Android plural quantities: one=&quot;%1$s triggers %2$s every %3$d frame.&quot;; other=&quot;%1$s triggers %2$s every %3$d frames.&quot;</extracomment>
-        <translation type="unfinished">
+        <translation>
+            <numerusform>%1$s aciona %2$s a cada %3$d quadro.</numerusform>
             <numerusform>%1$s aciona %2$s a cada %3$d quadros.</numerusform>
-            <numerusform></numerusform>
         </translation>
     </message>
     <message>
@@ -3734,7 +3734,7 @@ Configuração atual: %s</translation>
     <message>
         <source>Macro %d</source>
         <comment>macro_binding_template</comment>
-        <translation type="unfinished"></translation>
+        <translation>Macro %d</translation>
     </message>
     <message>
         <source>No vibrators found. Your controller or driver may not support vibration.</source>
@@ -3949,7 +3949,7 @@ Configuração atual: %s</translation>
     <message>
         <source>%.1f KB</source>
         <comment>memory_card_editor_file_size</comment>
-        <translation type="unfinished"></translation>
+        <translation>%.1f KB</translation>
     </message>
     <message>
         <source>%s (Deleted)</source>
@@ -4200,9 +4200,9 @@ Configuração atual: %s</translation>
         <source>Current Multitap Mode: %1$s (%2$d Cards)</source>
         <comment>settings_memory_card_multitap_mode</comment>
         <extracomment>Android plural quantities: one=&quot;Current Multitap Mode: %1$s (%2$d Card)&quot;; other=&quot;Current Multitap Mode: %1$s (%2$d Cards)&quot;</extracomment>
-        <translation type="unfinished">
-            <numerusform>Modo Multitap atual: %1$s (%2$d cartões)</numerusform>
-            <numerusform></numerusform>
+        <translation>
+            <numerusform>Modo multitap atual: %1$s (%2$d cartão)</numerusform>
+            <numerusform>Modo multitap atual: %1$s (%2$d cartões)</numerusform>
         </translation>
     </message>
     <message>
@@ -4288,7 +4288,7 @@ Configuração atual: %s</translation>
     <message>
         <source>RA Hash</source>
         <comment>game_properties_achievements_hash</comment>
-        <translation type="unfinished"></translation>
+        <translation>RA Hash</translation>
     </message>
     <message>
         <source>More Details</source>
@@ -4582,9 +4582,9 @@ Você pode alterar essa configuração posteriormente usando a opção “Inicia
         <source>&lt;%d Bindings&gt;</source>
         <comment>controller_binding_multiple_bindings</comment>
         <extracomment>Android plural quantities: one=&quot;&lt;%d Binding&gt;&quot;; other=&quot;&lt;%d Bindings&gt;&quot;</extracomment>
-        <translation type="unfinished">
+        <translation>
+            <numerusform>&lt;%d atribuição&gt;</numerusform>
             <numerusform>&lt;%d atribuições&gt;</numerusform>
-            <numerusform></numerusform>
         </translation>
     </message>
     <message>
@@ -4864,9 +4864,9 @@ Additional border overlays can be added in
         <source>%d patch codes were added.</source>
         <comment>game_properties_import_count</comment>
         <extracomment>Android plural quantities: one=&quot;%d patch code was added.&quot;; other=&quot;%d patch codes were added.&quot;</extracomment>
-        <translation type="unfinished">
+        <translation>
+            <numerusform>%d código foi adicionado.</numerusform>
             <numerusform>%d códigos foram adicionados.</numerusform>
-            <numerusform></numerusform>
         </translation>
     </message>
     <message>
@@ -5170,7 +5170,7 @@ Tem certeza de que deseja continuar?</translation>
     <message>
         <source>Hash: %1$s</source>
         <comment>disc_verify_track_hash</comment>
-        <translation type="unfinished"></translation>
+        <translation>Hash: %1$s</translation>
     </message>
     <message>
         <source>Search on redump.info</source>
@@ -5300,7 +5300,7 @@ Tem certeza de que deseja continuar?</translation>
     <message>
         <source>Pre-Frame Sleep</source>
         <comment>settings_pre_frame_sleep</comment>
-        <translation type="unfinished"></translation>
+        <translation>Pausa antes do quadro</translation>
     </message>
     <message>
         <source>Sleeps briefly before presenting each frame to reduce latency.</source>
@@ -5310,7 +5310,7 @@ Tem certeza de que deseja continuar?</translation>
     <message>
         <source>Pre-Frame Sleep Buffer</source>
         <comment>settings_pre_frame_sleep_buffer</comment>
-        <translation type="unfinished"></translation>
+        <translation>Buffer de pausa antes do quadro</translation>
     </message>
     <message>
         <source>Time to sleep before presenting each frame, in milliseconds.</source>
@@ -5500,12 +5500,12 @@ Tem certeza de que deseja continuar?</translation>
     <message>
         <source>Select</source>
         <comment>touchscreen_controller_select</comment>
-        <translation type="unfinished"></translation>
+        <translation>Select</translation>
     </message>
     <message>
         <source>Start</source>
         <comment>touchscreen_controller_start</comment>
-        <translation type="unfinished"></translation>
+        <translation>Start</translation>
     </message>
     <message>
         <source>Back</source>
@@ -5535,27 +5535,27 @@ Tem certeza de que deseja continuar?</translation>
     <message>
         <source>Macro 1</source>
         <comment>touchscreen_controller_macro_1</comment>
-        <translation type="unfinished"></translation>
+        <translation>Macro 1</translation>
     </message>
     <message>
         <source>Macro 2</source>
         <comment>touchscreen_controller_macro_2</comment>
-        <translation type="unfinished"></translation>
+        <translation>Macro 2</translation>
     </message>
     <message>
         <source>Macro 3</source>
         <comment>touchscreen_controller_macro_3</comment>
-        <translation type="unfinished"></translation>
+        <translation>Macro 3</translation>
     </message>
     <message>
         <source>Macro 4</source>
         <comment>touchscreen_controller_macro_4</comment>
-        <translation type="unfinished"></translation>
+        <translation>Macro 4</translation>
     </message>
     <message>
         <source>N/A</source>
         <comment>game_list_no_achievements</comment>
-        <translation type="unfinished"></translation>
+        <translation>N/A</translation>
     </message>
     <message>
         <source>All Files</source>
@@ -5847,7 +5847,7 @@ Jogos com múltiplas faixas no formato bin exigem um arquivo de descrição (.cu
     <message>
         <source>Digital</source>
         <comment>touchscreen_layout_digital</comment>
-        <translation type="unfinished"></translation>
+        <translation>Digital</translation>
     </message>
     <message>
         <source>Analog Stick</source>
@@ -5862,12 +5862,12 @@ Jogos com múltiplas faixas no formato bin exigem um arquivo de descrição (.cu
     <message>
         <source>Light Gun</source>
         <comment>touchscreen_layout_lightgun</comment>
-        <translation type="unfinished"></translation>
+        <translation>Light gun</translation>
     </message>
     <message>
         <source>Mouse</source>
         <comment>touchscreen_layout_mouse</comment>
-        <translation type="unfinished"></translation>
+        <translation>Mouse</translation>
     </message>
     <message>
         <source>Edit Layout</source>
@@ -6239,7 +6239,7 @@ Jogos com múltiplas faixas no formato bin exigem um arquivo de descrição (.cu
     <message>
         <source>%1$s [%2$s]</source>
         <comment>postfx_option_component</comment>
-        <translation type="unfinished"></translation>
+        <translation>%1$s [%2$s]</translation>
     </message>
     <message>
         <source>Unknown (%1$d)</source>
@@ -6260,18 +6260,18 @@ Jogos com múltiplas faixas no formato bin exigem um arquivo de descrição (.cu
         <source>%d seconds</source>
         <comment>settings_duration_seconds</comment>
         <extracomment>Android plural quantities: one=&quot;%d second&quot;; other=&quot;%d seconds&quot;</extracomment>
-        <translation type="unfinished">
+        <translation>
+            <numerusform>%d segundo</numerusform>
             <numerusform>%d segundos</numerusform>
-            <numerusform></numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%d Frames</source>
         <comment>settings_runahead_frames</comment>
         <extracomment>Android plural quantities: one=&quot;%d Frame&quot;; other=&quot;%d Frames&quot;</extracomment>
-        <translation type="unfinished">
+        <translation>
+            <numerusform>%d Quadro</numerusform>
             <numerusform>%d Quadros</numerusform>
-            <numerusform></numerusform>
         </translation>
     </message>
     <message>
@@ -6419,19 +6419,19 @@ Jogos com múltiplas faixas no formato bin exigem um arquivo de descrição (.cu
         <comment>achievement_unpromoted_summary_format_string</comment>
         <extracomment>Android plural quantities: one=&quot;You have unlocked %1$d of %2$d unpromoted achievement, earning %3$d of %4$d possible points.&quot;; other=&quot;You have unlocked %1$d of %2$d unpromoted achievements, earning %3$d of %4$d possible points.&quot;</extracomment>
         <translation>
-            <numerusform>Você desbloqueou %1$d de %2$d conquistas ainda não conhecidas, obtendo %3$d de %4$d pontos possíveis.</numerusform>
-            <numerusform></numerusform>
+            <numerusform>Você desbloqueou %1$d de %2$d conquista não promovida, obtendo %3$d de %4$d ponto possível.</numerusform>
+            <numerusform>Você desbloqueou %1$d de %2$d conquistas não promovidas, obtendo %3$d de %4$d pontos possíveis.</numerusform>
         </translation>
     </message>
     <message>
         <source>Unpromoted</source>
         <comment>achievement_unpromoted</comment>
-        <translation>Não conhecidas</translation>
+        <translation>Não destacada</translation>
     </message>
     <message>
         <source>Reset Unpromoted Achievement</source>
         <comment>achievement_reset_unpromoted_title</comment>
-        <translation>Testar conquistas não conhecidas</translation>
+        <translation>Testar conquistas não destacadas</translation>
     </message>
     <message>
         <source>The unlock state for &apos;%1$s&apos; will be removed. This cannot be undone.</source>
@@ -6441,7 +6441,7 @@ Jogos com múltiplas faixas no formato bin exigem um arquivo de descrição (.cu
     <message>
         <source>Unpromoted achievement unlock reset.</source>
         <comment>achievement_unpromoted_unlock_reset</comment>
-        <translation>Redefinição de desbloqueio de conquistas não conhecidas.</translation>
+        <translation>Redefinição de desbloqueio de conquistas não destacadas.</translation>
     </message>
     <message>
         <source>Skip</source>
@@ -6461,7 +6461,7 @@ Jogos com múltiplas faixas no formato bin exigem um arquivo de descrição (.cu
     <message>
         <source>%1$s (%2$d of %3$d)</source>
         <comment>controller_bind_all_title</comment>
-        <translation type="unfinished"></translation>
+        <translation>%1$s (%2$d of %3$d)</translation>
     </message>
     <message>
         <source>Enable Sensor Mapping</source>
@@ -6496,7 +6496,7 @@ Jogos com múltiplas faixas no formato bin exigem um arquivo de descrição (.cu
     <message>
         <source>Multitap: %1$s</source>
         <comment>settings_multitap_mode_format</comment>
-        <translation type="unfinished"></translation>
+        <translation>Multitap: %1$s</translation>
     </message>
     <message>
         <source>Show Touchscreen Controller</source>
@@ -6541,7 +6541,7 @@ Jogos com múltiplas faixas no formato bin exigem um arquivo de descrição (.cu
     <message>
         <source>-%1$s</source>
         <comment>emulation_menu_rewind_seconds_behind</comment>
-        <translation type="unfinished"></translation>
+        <translation>-%1$s</translation>
     </message>
     <message>
         <source>Latest</source>
@@ -6627,15 +6627,15 @@ Jogos com múltiplas faixas no formato bin exigem um arquivo de descrição (.cu
         <source>%d Frames</source>
         <comment>postfx_subframes_frames</comment>
         <extracomment>Android plural quantities: one=&quot;%d Frame&quot;; other=&quot;%d Frames&quot;</extracomment>
-        <translation type="unfinished">
+        <translation>
+            <numerusform>%d Quadro</numerusform>
             <numerusform>%d Quadros</numerusform>
-            <numerusform></numerusform>
         </translation>
     </message>
     <message>
         <source>Stage actions</source>
         <comment>postfx_stage_actions</comment>
-        <translation type="unfinished"></translation>
+        <translation>Ações da etapa</translation>
     </message>
     <message>
         <source>Tap to change shader options.</source>
@@ -6798,7 +6798,7 @@ ${serial}: Número de série do jogo.</translation>
     <message>
         <source>JogCon</source>
         <comment>touchscreen_layout_jogcon</comment>
-        <translation type="unfinished"></translation>
+        <translation>JogCon</translation>
     </message>
     <message>
         <source>Installed RAM</source>
@@ -6927,7 +6927,7 @@ ${serial}: Número de série do jogo.</translation>
     <message>
         <source>%1$d%% (%2$d MHz)</source>
         <comment>settings_cpu_overclock_value_format</comment>
-        <translation type="unfinished"></translation>
+        <translation>%1$d%% (%2$d MHz)</translation>
     </message>
     <message>
         <source>BIOS</source>
@@ -7185,7 +7185,7 @@ Você gostaria de importar uma agora?</translation>
     <message>
         <source>Dithering</source>
         <comment>settings_dithering_mode</comment>
-        <translation type="unfinished"></translation>
+        <translation>Dithering</translation>
     </message>
     <message>
         <source>Controls how dithering is applied in the emulated GPU. True Color disables dithering and produces the nicest looking gradients.</source>
@@ -7386,9 +7386,9 @@ Você gostaria de importar uma agora?</translation>
         <source>%d Sectors</source>
         <comment>settings_readahead_sectors_value</comment>
         <extracomment>Android plural quantities: one=&quot;%d Sector&quot;; other=&quot;%d Sectors&quot;</extracomment>
-        <translation type="unfinished">
+        <translation>
+            <numerusform>%d Setor</numerusform>
             <numerusform>%d Setores</numerusform>
-            <numerusform></numerusform>
         </translation>
     </message>
     <message>
@@ -7829,32 +7829,32 @@ Você gostaria de importar uma agora?</translation>
     <message>
         <source>4:3</source>
         <comment>settings_video_aspect_ratio_entries[2]</comment>
-        <translation type="unfinished"></translation>
+        <translation>4:3</translation>
     </message>
     <message>
         <source>16:9</source>
         <comment>settings_video_aspect_ratio_entries[3]</comment>
-        <translation type="unfinished"></translation>
+        <translation>16:9</translation>
     </message>
     <message>
         <source>19:9</source>
         <comment>settings_video_aspect_ratio_entries[4]</comment>
-        <translation type="unfinished"></translation>
+        <translation>19:9</translation>
     </message>
     <message>
         <source>20:9</source>
         <comment>settings_video_aspect_ratio_entries[5]</comment>
-        <translation type="unfinished"></translation>
+        <translation>20:9</translation>
     </message>
     <message>
         <source>21:9</source>
         <comment>settings_video_aspect_ratio_entries[6]</comment>
-        <translation type="unfinished"></translation>
+        <translation>21:9</translation>
     </message>
     <message>
         <source>16:10</source>
         <comment>settings_video_aspect_ratio_entries[7]</comment>
-        <translation type="unfinished"></translation>
+        <translation>16:10</translation>
     </message>
     <message>
         <source>PAR 1:1</source>
@@ -7919,7 +7919,7 @@ Você gostaria de importar uma agora?</translation>
     <message>
         <source>Dark Ocean</source>
         <comment>settings_theme_entries[3]</comment>
-        <translation type="unfinished"></translation>
+        <translation>Dark ocean</translation>
     </message>
     <message>
         <source>AMOLED</source>
@@ -7954,12 +7954,12 @@ Você gostaria de importar uma agora?</translation>
     <message>
         <source>Pinky Pals</source>
         <comment>settings_theme_entries[10]</comment>
-        <translation type="unfinished"></translation>
+        <translation>Pinky pals</translation>
     </message>
     <message>
         <source>Midnight Amber</source>
         <comment>settings_theme_entries[11]</comment>
-        <translation type="unfinished"></translation>
+        <translation>Midnight amber</translation>
     </message>
     <message>
         <source>Touchscreen Press</source>
@@ -8059,27 +8059,27 @@ Você gostaria de importar uma agora?</translation>
     <message>
         <source>2x</source>
         <comment>settings_cdrom_seek_speedup_entries[1]</comment>
-        <translation type="unfinished"></translation>
+        <translation>2x</translation>
     </message>
     <message>
         <source>3x</source>
         <comment>settings_cdrom_seek_speedup_entries[2]</comment>
-        <translation type="unfinished"></translation>
+        <translation>3x</translation>
     </message>
     <message>
         <source>4x</source>
         <comment>settings_cdrom_seek_speedup_entries[3]</comment>
-        <translation type="unfinished"></translation>
+        <translation>4x</translation>
     </message>
     <message>
         <source>5x</source>
         <comment>settings_cdrom_seek_speedup_entries[4]</comment>
-        <translation type="unfinished"></translation>
+        <translation>5x</translation>
     </message>
     <message>
         <source>6x</source>
         <comment>settings_cdrom_seek_speedup_entries[5]</comment>
-        <translation type="unfinished"></translation>
+        <translation>6x</translation>
     </message>
     <message>
         <source>Maximum (Safer)</source>
@@ -8099,7 +8099,7 @@ Você gostaria de importar uma agora?</translation>
     <message>
         <source>2x</source>
         <comment>settings_gpu_resolution_scale_entries[2]</comment>
-        <translation type="unfinished"></translation>
+        <translation>2x</translation>
     </message>
     <message>
         <source>3x (for 720p)</source>
@@ -8109,7 +8109,7 @@ Você gostaria de importar uma agora?</translation>
     <message>
         <source>4x</source>
         <comment>settings_gpu_resolution_scale_entries[4]</comment>
-        <translation type="unfinished"></translation>
+        <translation>4x</translation>
     </message>
     <message>
         <source>5x (for 1080p)</source>
@@ -8179,32 +8179,32 @@ Você gostaria de importar uma agora?</translation>
     <message>
         <source>2x MSAA</source>
         <comment>settings_gpu_msaa_entries[1]</comment>
-        <translation type="unfinished"></translation>
+        <translation>2x MSAA</translation>
     </message>
     <message>
         <source>4x MSAA</source>
         <comment>settings_gpu_msaa_entries[2]</comment>
-        <translation type="unfinished"></translation>
+        <translation>4x MSAA</translation>
     </message>
     <message>
         <source>8x MSAA</source>
         <comment>settings_gpu_msaa_entries[3]</comment>
-        <translation type="unfinished"></translation>
+        <translation>8x MSAA</translation>
     </message>
     <message>
         <source>2x SSAA</source>
         <comment>settings_gpu_msaa_entries[4]</comment>
-        <translation type="unfinished"></translation>
+        <translation>2x SSAA</translation>
     </message>
     <message>
         <source>4x SSAA</source>
         <comment>settings_gpu_msaa_entries[5]</comment>
-        <translation type="unfinished"></translation>
+        <translation>4x SSAA</translation>
     </message>
     <message>
         <source>8x SSAA</source>
         <comment>settings_gpu_msaa_entries[6]</comment>
-        <translation type="unfinished"></translation>
+        <translation>8x SSAA</translation>
     </message>
 </context>
 <context>
@@ -13664,7 +13664,7 @@ Por favor verifique seu nome de usuário e senha, e tente novamente.</translatio
     </message>
     <message>
         <source>Reset Unpromoted Achievement Unlocks</source>
-        <translation>Redefine desbloqueios de conquistas não conhecidas</translation>
+        <translation>Redefine desbloqueios de conquistas não destacadas</translation>
     </message>
     <message>
         <source>Resets the SPU when the game starts, removing leftover BIOS reverb echoes in games that do not initialize it. Has no effect when fast booting.</source>
@@ -15352,7 +15352,7 @@ Deseja excluir o save state e iniciar o jogo mesmo assim?</translation>
     </message>
     <message>
         <source>Unpromoted achievement unlock reset.</source>
-        <translation>Redefinição de desbloqueio de conquistas não conhecidas.</translation>
+        <translation>Redefinição de desbloqueio de conquistas não destacadas.</translation>
     </message>
     <message>
         <source>Unpromoted achievement unlocks reset.</source>
@@ -15432,7 +15432,7 @@ Deseja excluir o save state e iniciar o jogo mesmo assim?</translation>
     </message>
     <message>
         <source>When enabled, DuckStation will track unpromoted achievements. Unlocks will be saved locally and not sent to RetroAchievements.</source>
-        <translation>Quando ativado, o DuckStation rastreará conquistas não conhecidas. As conquistas desbloqueadas serão salvas localmente e não enviadas ao RetroAchievements.</translation>
+        <translation>Quando ativado, o DuckStation rastreará conquistas não destacadas. As conquistas desbloqueadas serão salvas localmente e não enviadas ao RetroAchievements.</translation>
     </message>
     <message>
         <source>Window Animations</source>
