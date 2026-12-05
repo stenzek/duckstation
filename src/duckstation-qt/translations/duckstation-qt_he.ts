@@ -1367,6 +1367,14 @@ This session will start in offline mode.</source>
         <translation>מעביר את הבקר בכפייה למצב אנלוגי בעת הפעלת המשחק או הפעלתו מחדש.</translation>
     </message>
     <message>
+        <source>Emulate Dual Analog (SCPH-1180)</source>
+        <translation>הדמיית בקר Dual Analog‏ (SCPH-1180)</translation>
+    </message>
+    <message>
+        <source>Emulates the original Dual Analog controller, which lacks the configuration mode and vibration of the DualShock. Games cannot switch or lock analog mode, or use vibration.</source>
+        <translation>מדמה את בקר ה־Dual Analog המקורי, שאין בו מצב ההגדרה ויכולת הרטט של ה־DualShock. משחקים אינם יכולים להחליף או לנעול את המצב האנלוגי, או להשתמש ברטט.</translation>
+    </message>
+    <message>
         <source>Use Left Analog for D-Pad in Digital Mode</source>
         <translation>שימוש במקל האנלוגי השמאלי כ־D-Pad במצב דיגיטלי</translation>
     </message>
@@ -1516,14 +1524,6 @@ This session will start in offline mode.</source>
     <message>
         <source>R2</source>
         <translation>R2</translation>
-    </message>
-    <message>
-        <source>L3</source>
-        <translation>L3</translation>
-    </message>
-    <message>
-        <source>R3</source>
-        <translation>R3</translation>
     </message>
     <message>
         <source>Left Stick Left</source>
@@ -3532,76 +3532,6 @@ Current Binding: %s</source>
         <translation>סינת׳ווייב</translation>
     </message>
     <message>
-        <source>None (Double Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[0]</comment>
-        <translation>ללא (מהירות כפולה)</translation>
-    </message>
-    <message>
-        <source>2x (Quad Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[1]</comment>
-        <translation>פי 2 (מהירות פי 4)</translation>
-    </message>
-    <message>
-        <source>3x (6x Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[2]</comment>
-        <translation>פי 3 (מהירות פי 6)</translation>
-    </message>
-    <message>
-        <source>4x (8x Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[3]</comment>
-        <translation>פי 4 (מהירות פי 8)</translation>
-    </message>
-    <message>
-        <source>5x (10x Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[4]</comment>
-        <translation>פי 5 (מהירות פי 10)</translation>
-    </message>
-    <message>
-        <source>6x (12x Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[5]</comment>
-        <translation>פי 6 (מהירות פי 12)</translation>
-    </message>
-    <message>
-        <source>Maximum (Safer)</source>
-        <comment>settings_cdrom_read_speedup_entries[6]</comment>
-        <translation>מרבי (בטוח יותר)</translation>
-    </message>
-    <message>
-        <source>None (Normal Speed)</source>
-        <comment>settings_cdrom_seek_speedup_entries[0]</comment>
-        <translation>ללא (מהירות רגילה)</translation>
-    </message>
-    <message>
-        <source>2x</source>
-        <comment>settings_cdrom_seek_speedup_entries[1]</comment>
-        <translation>2x</translation>
-    </message>
-    <message>
-        <source>3x</source>
-        <comment>settings_cdrom_seek_speedup_entries[2]</comment>
-        <translation>3x</translation>
-    </message>
-    <message>
-        <source>4x</source>
-        <comment>settings_cdrom_seek_speedup_entries[3]</comment>
-        <translation>4x</translation>
-    </message>
-    <message>
-        <source>5x</source>
-        <comment>settings_cdrom_seek_speedup_entries[4]</comment>
-        <translation>5x</translation>
-    </message>
-    <message>
-        <source>6x</source>
-        <comment>settings_cdrom_seek_speedup_entries[5]</comment>
-        <translation>6x</translation>
-    </message>
-    <message>
-        <source>Maximum (Safer)</source>
-        <comment>settings_cdrom_seek_speedup_entries[6]</comment>
-        <translation>מרבי (בטוח יותר)</translation>
-    </message>
-    <message>
         <source>Emulation</source>
         <comment>settings_tab_emulation</comment>
         <translation>אמולציה</translation>
@@ -4583,6 +4513,11 @@ Current Binding: %s</source>
         <source>Shows the current controller state of the system in the bottom-left corner of the display.</source>
         <comment>settings_summary_show_inputs</comment>
         <translation>מציג את מצב הבקר הנוכחי של המערכת בפינה השמאלית התחתונה של התצוגה.</translation>
+    </message>
+    <message>
+        <source>Move Screen</source>
+        <comment>touchscreen_controller_move_screen</comment>
+        <translation>הזזת המסך</translation>
     </message>
     <message>
         <source>Move Left</source>
@@ -6667,6 +6602,16 @@ Multi-track games in bin format require a cuesheet (.cue) to start.</source>
         <source>Selects the resolution scale that will be applied to the final image. 1x will downsample to the original console resolution.</source>
         <comment>settings_summary_downsample_scale</comment>
         <translation>בוחר את קנה המידה של הרזולוציה שיוחל על התמונה הסופית. בערך 1× התמונה תידגם מחדש ברזולוציה המקורית של הקונסולה.</translation>
+    </message>
+    <message>
+        <source>Load Replacements Asynchronously</source>
+        <comment>settings_async_texture_loading</comment>
+        <translation>טעינת טקסטורות חלופיות באופן אסינכרוני</translation>
+    </message>
+    <message>
+        <source>Loads replacement textures in the background, reducing stuttering at runtime. The original texture is shown for a few frames until the replacement has loaded.</source>
+        <comment>settings_summary_async_texture_loading</comment>
+        <translation>טוען טקסטורות חלופיות ברקע כדי להפחית קרטועים בזמן המשחק. הטקסטורה המקורית מוצגת במשך כמה פריימים, עד לסיום טעינת הטקסטורה החלופית.</translation>
     </message>
     <message>
         <source>Enable Texture Dumping</source>
@@ -9874,6 +9819,10 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
         <translation>גישה לכרטיס הזיכרון בהרצה מהירה</translation>
     </message>
     <message>
+        <source>Enable Overclock</source>
+        <translation>הפעלת המהרה</translation>
+    </message>
+    <message>
         <source>Fast Forward Boot</source>
         <translation>אתחול בהרצה מהירה</translation>
     </message>
@@ -9884,14 +9833,6 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
     <message>
         <source>Fast Forward While Loading</source>
         <translation>האצה בזמן טעינה</translation>
-    </message>
-    <message>
-        <source>Enable Clock Speed Control (Overclocking/Underclocking)</source>
-        <translation>הפעלת בקרת מהירות השעון (המהרה/האטה)</translation>
-    </message>
-    <message>
-        <source>100% (33.87MHz)</source>
-        <translation>100% (33.87MHz)</translation>
     </message>
     <message>
         <source>Enable Recompiler ICache</source>
@@ -9914,30 +9855,6 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
         <translation>ללא (מהירות כפולה)</translation>
     </message>
     <message>
-        <source>2x (Quad Speed)</source>
-        <translation>פי 2 (מהירות פי 4)</translation>
-    </message>
-    <message>
-        <source>3x (6x Speed)</source>
-        <translation>פי 3 (מהירות פי 6)</translation>
-    </message>
-    <message>
-        <source>4x (8x Speed)</source>
-        <translation>פי 4 (מהירות פי 8)</translation>
-    </message>
-    <message>
-        <source>5x (10x Speed)</source>
-        <translation>פי 5 (מהירות פי 10)</translation>
-    </message>
-    <message>
-        <source>6x (12x Speed)</source>
-        <translation>פי 6 (מהירות פי 12)</translation>
-    </message>
-    <message>
-        <source>Maximum (Safer)</source>
-        <translation>מרבי (בטוח יותר)</translation>
-    </message>
-    <message>
         <source>Switch to Next Disc on Stop</source>
         <translation>מעבר לתקליטור הבא בעצירה</translation>
     </message>
@@ -9952,26 +9869,6 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
     <message>
         <source>None (Normal Speed)</source>
         <translation>ללא (מהירות רגילה)</translation>
-    </message>
-    <message>
-        <source>2x</source>
-        <translation>2x</translation>
-    </message>
-    <message>
-        <source>3x</source>
-        <translation>3x</translation>
-    </message>
-    <message>
-        <source>4x</source>
-        <translation>4x</translation>
-    </message>
-    <message>
-        <source>5x</source>
-        <translation>5x</translation>
-    </message>
-    <message>
-        <source>6x</source>
-        <translation>6x</translation>
     </message>
     <message>
         <source>Apply Image Patches</source>
@@ -10038,12 +9935,12 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
         <translation>קובע כיצד המעבד המדומה מבצע הוראות.</translation>
     </message>
     <message>
-        <source>Unchecked</source>
-        <translation>לא מסומן</translation>
+        <source>%1 MHz</source>
+        <translation>%1 MHz</translation>
     </message>
     <message>
-        <source>When this option is chosen, the clock speed set below will be used.</source>
-        <translation>כאשר אפשרות זו נבחרת, ייעשה שימוש במהירות השעון שנקבעה למטה.</translation>
+        <source>Unchecked</source>
+        <translation>לא מסומן</translation>
     </message>
     <message>
         <source>Overclocking Percentage</source>
@@ -10052,10 +9949,6 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
     <message>
         <source>100%</source>
         <translation>100%</translation>
-    </message>
-    <message>
-        <source>Selects the percentage of the normal clock speed the emulated hardware will run at.</source>
-        <translation>בוחר את אחוז מהירות השעון הרגילה שבו תפעל החומרה המדומה.</translation>
     </message>
     <message>
         <source>Simulates stalls in the recompilers when the emulated CPU would have to fetch instructions into its cache. Makes games run closer to their console framerate, at a small cost to performance. Interpreter mode always simulates the instruction cache.</source>
@@ -10082,6 +9975,14 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
         <translation>זיכרון RAM מותקן</translation>
     </message>
     <message>
+        <source>When enabled, the emulated hardware runs at the selected percentage of its normal clock speed. Values below 100% underclock the console.</source>
+        <translation>כשהאפשרות מופעלת, החומרה המדומה פועלת באחוז שנבחר מתדר השעון הרגיל שלה. ערכים מתחת ל־100% מאטים את שעון הקונסולה.</translation>
+    </message>
+    <message>
+        <source>Selects the percentage of the normal clock speed the emulated hardware will run at. Choose a preset or type any value from 10% to 1000%.</source>
+        <translation>קובע באיזה אחוז מתדר השעון הרגיל תפעל החומרה המדומה. ניתן לבחור ערך מוגדר מראש או להזין ערך בין 10% ל־1000%.</translation>
+    </message>
+    <message>
         <source>Speeds up CD-ROM reads by the specified factor. Only applies to double-speed reads, and is ignored when audio is playing. May improve loading speeds in some games, at the cost of breaking others.</source>
         <translation>מאיץ קריאות CD-ROM בפקטור שצוין. חל רק על קריאות במהירות כפולה, ומתעלמים ממנו בזמן השמעת שמע. עשוי לשפר מהירויות טעינה במשחקים מסוימים, במחיר של שבירת משחקים אחרים.</translation>
     </message>
@@ -10104,10 +10005,6 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
     <message>
         <source>CPU Overclocking Warning</source>
         <translation>אזהרה לגבי המהרת המעבד</translation>
-    </message>
-    <message>
-        <source>%1% (%2MHz)</source>
-        <translation>%1% (%2MHz)</translation>
     </message>
     <message>
         <source>Preload Image to RAM</source>
@@ -12362,6 +12259,10 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
         <translation>הפעלת דילוג על לולאות המתנה באמצעות המהדר מחדש</translation>
     </message>
     <message>
+        <source>Auto-Enable PGXP Patches</source>
+        <translation>הפעלה אוטומטית של תיקוני PGXP</translation>
+    </message>
+    <message>
         <source>CD-ROM Mechacon Version</source>
         <translation>גרסת Mechacon של CD-ROM</translation>
     </message>
@@ -12578,22 +12479,6 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>מהירות רגילה:</translation>
     </message>
     <message>
-        <source>%</source>
-        <translation>%</translation>
-    </message>
-    <message>
-        <source>Reset Normal Speed</source>
-        <translation>איפוס המהירות הרגילה</translation>
-    </message>
-    <message>
-        <source>Reset Fast Forward Speed</source>
-        <translation>איפוס מהירות ההרצה המהירה</translation>
-    </message>
-    <message>
-        <source>Reset Turbo Speed</source>
-        <translation>איפוס מהירות הטורבו</translation>
-    </message>
-    <message>
         <source>Latency Control</source>
         <translation>בקרת השהיה</translation>
     </message>
@@ -12682,14 +12567,6 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>הפעלה עבור קלט אנלוגי</translation>
     </message>
     <message>
-        <source>N/A</source>
-        <translation>לא רלוונטי</translation>
-    </message>
-    <message>
-        <source>% (Normal Speed)</source>
-        <translation>% (מהירות רגילה)</translation>
-    </message>
-    <message>
         <source>Emulation Speed</source>
         <translation>מהירות אמולציה</translation>
     </message>
@@ -12750,6 +12627,10 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     <message>
         <source>Waits for your display to refresh before showing each frame. This stops tearing, where the top and bottom of the screen show different frames. &lt;strong&gt;Leave this on if you have a GSync/FreeSync display, or you can still get tearing.&lt;/strong&gt;</source>
         <translation>ממתין לרענון התצוגה לפני הצגת כל פריים. כך נמנעת קריעת תמונה, שבה החלק העליון והחלק התחתון של המסך מציגים פריימים שונים. &lt;strong&gt;יש להשאיר אפשרות זו מופעלת אם יש לך מסך GSync/FreeSync, אחרת עדיין עלולה להופיע קריעת תמונה.&lt;/strong&gt;</translation>
+    </message>
+    <message>
+        <source>100% (Normal Speed)</source>
+        <translation>100% (מהירות רגילה)</translation>
     </message>
     <message>
         <source>Runs the game very slightly faster or slower so its frame rate exactly matches your display&apos;s refresh rate. With VSync on, this gives the smoothest motion, but the game may run up to 1% faster than it should. It has no effect if the two rates are too far apart. &lt;strong&gt;Turn this off if you have a GSync/FreeSync display, since the display already changes its refresh rate to match the game.&lt;/strong&gt;</source>
@@ -12822,14 +12703,6 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     <message>
         <source>Simulates the system ahead of time and rolls back/replays to reduce input lag. Very high system requirements.</source>
         <translation>מדמה את המערכת כמה פריימים קדימה, חוזר למצב קודם ומריץ את הפריימים מחדש כדי להפחית את השהיית הקלט. דרישות המערכת גבוהות מאוד.</translation>
-    </message>
-    <message>
-        <source>Use Global Setting [Unlimited]</source>
-        <translation>שימוש בהגדרה הגלובלית [ללא הגבלה]</translation>
-    </message>
-    <message>
-        <source>Use Global Setting [%1%]</source>
-        <translation>שימוש בהגדרה הגלובלית [%1%]</translation>
     </message>
     <message>
         <source>Unlimited</source>
@@ -12994,20 +12867,8 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>2x</translation>
     </message>
     <message>
-        <source>2x (Quad Speed)</source>
-        <translation>2x (מהירות פי ארבעה)</translation>
-    </message>
-    <message>
         <source>3 Frames</source>
         <translation>3 פריימים</translation>
-    </message>
-    <message>
-        <source>3x</source>
-        <translation>3x</translation>
-    </message>
-    <message>
-        <source>3x (6x Speed)</source>
-        <translation>3x (מהירות פי 6)</translation>
     </message>
     <message>
         <source>3x (for 720p)</source>
@@ -13022,20 +12883,8 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>4x</translation>
     </message>
     <message>
-        <source>4x (8x Speed)</source>
-        <translation>4x (מהירות פי 8)</translation>
-    </message>
-    <message>
         <source>5 Frames</source>
         <translation>5 פריימים</translation>
-    </message>
-    <message>
-        <source>5x</source>
-        <translation>5x</translation>
-    </message>
-    <message>
-        <source>5x (10x Speed)</source>
-        <translation>5x (מהירות פי 10)</translation>
     </message>
     <message>
         <source>5x (for 1080p)</source>
@@ -13044,14 +12893,6 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     <message>
         <source>6 Frames</source>
         <translation>6 פריימים</translation>
-    </message>
-    <message>
-        <source>6x</source>
-        <translation>6x</translation>
-    </message>
-    <message>
-        <source>6x (12x Speed)</source>
-        <translation>6x (מהירות פי 12)</translation>
     </message>
     <message>
         <source>6x (for 1440p)</source>
@@ -13896,6 +13737,10 @@ Error was:</source>
         <translation>טעינת התקנים ממצבי שמירה</translation>
     </message>
     <message>
+        <source>Load Replacements Asynchronously</source>
+        <translation>טעינת טקסטורות חלופיות באופן אסינכרוני</translation>
+    </message>
+    <message>
         <source>Load Resume State</source>
         <translation>טעינת מצב המשך</translation>
     </message>
@@ -13906,6 +13751,10 @@ Error was:</source>
     <message>
         <source>Loads all replacement texture to RAM, reducing stuttering at runtime.</source>
         <translation>טוען את כל הטקסטורות החלופיות ל-RAM, ובכך מפחית קפיצות בזמן הריצה.</translation>
+    </message>
+    <message>
+        <source>Loads replacement textures in the background, reducing stuttering at runtime.</source>
+        <translation>טוען טקסטורות חלופיות ברקע כדי להפחית קרטועים בזמן המשחק.</translation>
     </message>
     <message>
         <source>Loads the game image into RAM. Useful for network paths that may become unreliable during gameplay.</source>
@@ -15104,10 +14953,6 @@ Please check your username and password, and try again.</source>
         <translation>מאקרו {}</translation>
     </message>
     <message>
-        <source>Maximum (Safer)</source>
-        <translation>מרבי (בטוח יותר)</translation>
-    </message>
-    <message>
         <source>Maximum Read Speedup Cycles</source>
         <translation>מחזורי האצת קריאה מרביים</translation>
     </message>
@@ -15246,14 +15091,6 @@ Please check your username and password, and try again.</source>
     <message>
         <source>None</source>
         <translation>ללא</translation>
-    </message>
-    <message>
-        <source>None (Double Speed)</source>
-        <translation>ללא (מהירות כפולה)</translation>
-    </message>
-    <message>
-        <source>None (Normal Speed)</source>
-        <translation>ללא (מהירות רגילה)</translation>
     </message>
     <message>
         <source>Normalize Depth Scale</source>
@@ -17462,6 +17299,10 @@ Do you want to enable cheats now?</source>
 %1</translation>
     </message>
     <message>
+        <source>No cheats are available for this game.</source>
+        <translation>אין צ'יטים זמינים למשחק זה.</translation>
+    </message>
+    <message>
         <source>PCSXR Cheat Files (*.cht);;All Files (*.*)</source>
         <translation>קובצי צ&apos;יטים של PCSXR (*.cht);;כל הקבצים (*.*)</translation>
     </message>
@@ -18377,6 +18218,90 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>מופעל</translation>
     </message>
     <message>
+        <source>Enhanced %1 Widescreen Rendering</source>
+        <translation>רינדור משופר במסך רחב %1</translation>
+    </message>
+    <message>
+        <source>Automatically enabled when widescreen rendering is enabled and the aspect ratio is %1.</source>
+        <translation>מופעל אוטומטית כאשר הרינדור במסך רחב מופעל ויחס הגובה־רוחב הוא %1.</translation>
+    </message>
+    <message>
+        <source>%1 Aspect Ratio</source>
+        <translation>יחס גובה־רוחב %1</translation>
+    </message>
+    <message>
+        <source>Sets the aspect ratio to %1 when enabled.</source>
+        <translation>מגדיר את יחס הגובה־רוחב ל־%1 כשהאפשרות מופעלת.</translation>
+    </message>
+    <message>
+        <source>Enhanced Widescreen Rendering</source>
+        <translation>רינדור משופר במסך רחב</translation>
+    </message>
+    <message>
+        <source>Disables built-in widescreen rendering when enabled.</source>
+        <translation>כשהאפשרות מופעלת, הרינדור המובנה במסך רחב מושבת.</translation>
+    </message>
+    <message>
+        <source>Enabled by PGXP</source>
+        <translation>מופעל באמצעות PGXP</translation>
+    </message>
+    <message>
+        <source>Automatically enabled when PGXP geometry correction is enabled.</source>
+        <translation>מופעל אוטומטית כאשר תיקון הגאומטריה של PGXP מופעל.</translation>
+    </message>
+    <message>
+        <source>Enables %1 RAM</source>
+        <translation>מפעיל זיכרון RAM בנפח %1</translation>
+    </message>
+    <message>
+        <source>Increases the console RAM size when enabled.</source>
+        <translation>מגדיל את נפח זיכרון ה־RAM של הקונסולה כשהאפשרות מופעלת.</translation>
+    </message>
+    <message>
+        <source>Enables %1 VRAM</source>
+        <translation>מפעיל זיכרון VRAM בנפח %1</translation>
+    </message>
+    <message>
+        <source>Increases the video RAM size when enabled.</source>
+        <translation>מגדיל את נפח זיכרון הווידאו כשהאפשרות מופעלת.</translation>
+    </message>
+    <message>
+        <source>%1% Overclock</source>
+        <translation>המהרה ל־%1%</translation>
+    </message>
+    <message>
+        <source>Overclocks the emulated CPU when enabled, unless an overclock is already set.</source>
+        <translation>ממהיר את המעבד המדומה כשהאפשרות מופעלת, אם טרם הוגדרה המהרה.</translation>
+    </message>
+    <message>
+        <source>Enables PGXP Projection Precision</source>
+        <translation>מפעיל שימור דיוק ההיטל של PGXP</translation>
+    </message>
+    <message>
+        <source>Enables PGXP preserve projection floating point precision when enabled.</source>
+        <translation>שומר על דיוק חישובי הנקודה הצפה בהיטל של PGXP כשהאפשרות מופעלת.</translation>
+    </message>
+    <message>
+        <source>Enables Idle Timeout Scaling</source>
+        <translation>מפעיל התאמה של מגבלת זמן ההמתנה במצב סרק</translation>
+    </message>
+    <message>
+        <source>Enables idle fast forwarding and idle timeout scaling when enabled.</source>
+        <translation>כשהתיקון מופעל, הוא מפעיל דילוג על לולאות המתנה באמצעות המהדר מחדש והתאמה של מגבלת זמן ההמתנה במצב סרק.</translation>
+    </message>
+    <message>
+        <source>Restricted in Hardcore Mode</source>
+        <translation>מוגבל במצב Hardcore</translation>
+    </message>
+    <message>
+        <source>This patch cannot be used in RetroAchievements hardcore mode.</source>
+        <translation>אי אפשר להשתמש בתיקון הזה במצב Hardcore של RetroAchievements.</translation>
+    </message>
+    <message>
+        <source>&lt;strong&gt;Author: &lt;/strong&gt;%1</source>
+        <translation>&lt;strong&gt;מחבר: &lt;/strong&gt;%1</translation>
+    </message>
+    <message>
         <source>Edit Patch</source>
         <translation>עריכת תיקון</translation>
     </message>
@@ -18385,24 +18310,8 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>הסרת תיקון</translation>
     </message>
     <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Author: &lt;/span&gt;Patch Author&lt;/p&gt;&lt;p&gt;Description would go here&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;מחבר: &lt;/span&gt;מחבר התיקון&lt;/p&gt;&lt;p&gt;התיאור יופיע כאן&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
-    </message>
-    <message>
-        <source>Patch Title</source>
-        <translation>כותרת תיקון</translation>
-    </message>
-    <message>
-        <source>&lt;strong&gt;Author: &lt;/strong&gt;%1%2&lt;br&gt;%3</source>
-        <translation>&lt;strong&gt;מחבר: &lt;/strong&gt;%1%2&lt;br&gt;%3</translation>
-    </message>
-    <message>
         <source>Unknown</source>
         <translation>לא ידוע</translation>
-    </message>
-    <message>
-        <source>&lt;br&gt;&lt;strong&gt;Not permitted in RetroAchievements hardcore mode.&lt;/strong&gt;</source>
-        <translation>&lt;br&gt;&lt;strong&gt;אסור במצב Hardcore של RetroAchievements.&lt;/strong&gt;</translation>
     </message>
     <message>
         <source>No description provided.</source>
@@ -18928,6 +18837,10 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>טעינת החלפות טקסטורות מראש</translation>
     </message>
     <message>
+        <source>Load Replacements Asynchronously</source>
+        <translation>טעינת טקסטורות חלופיות באופן אסינכרוני</translation>
+    </message>
+    <message>
         <source>Enable Texture Replacement</source>
         <translation>הפעלת החלפת טקסטורות</translation>
     </message>
@@ -19398,6 +19311,10 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <source>Loads all replacement texture to RAM, reducing stuttering at runtime.</source>
         <translation>טוען את כל הטקסטורות החלופיות ל-RAM, ובכך מפחית קפיצות בזמן הריצה.</translation>
+    </message>
+    <message>
+        <source>Loads replacement textures in the background, reducing stuttering at runtime. The original texture is shown for a few frames until the replacement has loaded.</source>
+        <translation>טוען טקסטורות חלופיות ברקע כדי להפחית קרטועים בזמן המשחק. הטקסטורה המקורית מוצגת במשך כמה פריימים, עד לסיום טעינת הטקסטורה החלופית.</translation>
     </message>
     <message>
         <source>Enable Texture Replacements</source>
@@ -19984,6 +19901,10 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <source>Toggle Texture Modulation Cropping</source>
         <translation>החלפת חיתוך ויסות טקסטורות</translation>
+    </message>
+    <message>
+        <source>Cycle Wireframe Mode</source>
+        <translation>מעבר בין מצבי רינדור בקווי מתאר</translation>
     </message>
     <message>
         <source>Record Single Frame GPU Trace</source>
@@ -21631,6 +21552,10 @@ Shift-click to set multiple bindings.</source>
     <message>
         <source>Removes the disc from the emulated system.</source>
         <translation>מסיר את הדיסק מהמערכת המדומה.</translation>
+    </message>
+    <message>
+        <source>Dump SPU Voices (Media Capture)</source>
+        <translation>ייצוא ערוצי קול של SPU (לכידת מדיה)</translation>
     </message>
     <message>
         <source>Takes a screenshot of the current content.</source>
@@ -24004,6 +23929,10 @@ Error: {1}</source>
         <translation>חיתוך ויסות המרקמים מושבת כעת.</translation>
     </message>
     <message>
+        <source>Wireframe rendering set to {}.</source>
+        <translation>רינדור בקווי מתאר הוגדר ל־{}.</translation>
+    </message>
+    <message>
         <source>Volume: {}%</source>
         <translation>עוצמת קול: {}%</translation>
     </message>
@@ -24296,36 +24225,28 @@ Error: {1}</source>
         <translation>משאיר את {0} מחובר.</translation>
     </message>
     <message>
-        <source>Memory card {} present in save state but not in system.</source>
-        <translation>כרטיס זיכרון {} קיים במצב השמירה אך לא במערכת.</translation>
+        <source>Card {}: Not in system, creating temporary card.</source>
+        <translation>כרטיס {}: חסר במערכת. נוצר כרטיס זמני.</translation>
     </message>
     <message>
-        <source>Creating temporary card.</source>
-        <translation>יוצר כרטיס זמני.</translation>
+        <source>Card {}: Not in system, ignoring card.</source>
+        <translation>כרטיס {}: חסר במערכת, ולכן המערכת מתעלמת ממנו.</translation>
     </message>
     <message>
-        <source>Memory card {} from save state does not match current card data.</source>
-        <translation>כרטיס זיכרון {} שבמצב השמירה אינו תואם לנתוני הכרטיס הנוכחיים.</translation>
+        <source>Card {}: Data does not match, simulating replugging.</source>
+        <translation>כרטיס {}: הנתונים אינם תואמים. מתבצעת הדמיה של ניתוק הכרטיס וחיבורו מחדש.</translation>
     </message>
     <message>
-        <source>Simulating replugging. The game may not be able to handle this.</source>
-        <translation>מדמה חיבור מחדש. ייתכן שהמשחק לא יוכל להתמודד עם פעולה זו.</translation>
+        <source>Card {}: Not in save state, removing card.</source>
+        <translation>כרטיס {}: חסר במצב השמור. הכרטיס מנותק.</translation>
     </message>
     <message>
-        <source>Ignoring card.</source>
-        <translation>מתעלם מהכרטיס.</translation>
+        <source>Card {}: Not in save state, replugging card.</source>
+        <translation>כרטיס {}: חסר במצב השמור. הכרטיס מחובר מחדש.</translation>
     </message>
     <message>
-        <source>Memory card {} present in system but not in save state.</source>
-        <translation>כרטיס זיכרון {} קיים במערכת אך לא במצב השמירה.</translation>
-    </message>
-    <message>
-        <source>Removing card.</source>
-        <translation>מסיר כרטיס.</translation>
-    </message>
-    <message>
-        <source>Replugging card.</source>
-        <translation>מחבר מחדש כרטיס.</translation>
+        <source>Memory cards changed by save state.</source>
+        <translation>כרטיסי הזיכרון השתנו בעקבות טעינת מצב שמור.</translation>
     </message>
 </context>
 <context>
@@ -26155,6 +26076,76 @@ Do you want to create this directory?</source>
         <translation>הפעלה ביציאות 1 ו-2</translation>
     </message>
     <message>
+        <source>Maximum (Safer)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>מרבי (בטוח יותר)</translation>
+    </message>
+    <message>
+        <source>None (Double Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>ללא (מהירות כפולה)</translation>
+    </message>
+    <message>
+        <source>2x (Quad Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>2x (מהירות פי ארבעה)</translation>
+    </message>
+    <message>
+        <source>3x (6x Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>3x (מהירות פי 6)</translation>
+    </message>
+    <message>
+        <source>4x (8x Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>4x (מהירות פי 8)</translation>
+    </message>
+    <message>
+        <source>5x (10x Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>5x (מהירות פי 10)</translation>
+    </message>
+    <message>
+        <source>6x (12x Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>6x (מהירות פי 12)</translation>
+    </message>
+    <message>
+        <source>Maximum (Safer)</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>מרבי (בטוח יותר)</translation>
+    </message>
+    <message>
+        <source>None (Normal Speed)</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>ללא (מהירות רגילה)</translation>
+    </message>
+    <message>
+        <source>2x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>2x</translation>
+    </message>
+    <message>
+        <source>3x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>3x</translation>
+    </message>
+    <message>
+        <source>4x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>4x</translation>
+    </message>
+    <message>
+        <source>5x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>5x</translation>
+    </message>
+    <message>
+        <source>6x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>6x</translation>
+    </message>
+    <message>
         <source>Uncompressed</source>
         <comment>SaveStateCompressionMode</comment>
         <translation>לא דחוס</translation>
@@ -27025,18 +27016,6 @@ Do you wish to continue?</source>
         <translation>מצב השמירה נוצר עם BIOS אחר. הדבר עלול לגרום לבעיות יציבות.</translation>
     </message>
     <message>
-        <source>CPU Overclock Changed</source>
-        <translation>המהרת המעבד השתנתה</translation>
-    </message>
-    <message>
-        <source>The save state does not match the current configuration.
-Save State: {0}%
-Configuration: {1}%</source>
-        <translation>מצב השמירה אינו תואם לתצורה הנוכחית.
-מצב שמירה: {0}%
-תצורה: {1}%</translation>
-    </message>
-    <message>
         <source>Unknown BIOS</source>
         <translation>BIOS לא ידוע</translation>
     </message>
@@ -27127,12 +27106,16 @@ Using current CD image, this may result in instability.</source>
         <translation>התרת שומר המסך נכשלה</translation>
     </message>
     <message>
-        <source>Memory Card Slot {}</source>
-        <translation>חריץ כרטיס זיכרון {}</translation>
+        <source>Slot {}: {}</source>
+        <translation>חריץ {}: {}</translation>
     </message>
     <message>
-        <source>Card changed to {}.</source>
-        <translation>הכרטיס הוחלף ל־{}.</translation>
+        <source>Memory cards changed.</source>
+        <translation>כרטיסי הזיכרון השתנו.</translation>
+    </message>
+    <message>
+        <source>Memory Card Slot {}</source>
+        <translation>חריץ כרטיס זיכרון {}</translation>
     </message>
     <message>
         <source>Physical Disc</source>

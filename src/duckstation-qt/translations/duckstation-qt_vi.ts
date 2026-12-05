@@ -1353,6 +1353,14 @@ Phiên này sẽ bắt đầu ở chế độ ngoại tuyến.</translation>
         <translation>Buộc tay cầm chuyển sang chế độ analog khi trò chơi bắt đầu/khởi động lại.</translation>
     </message>
     <message>
+        <source>Emulate Dual Analog (SCPH-1180)</source>
+        <translation>Mô phỏng Dual Analog (SCPH-1180)</translation>
+    </message>
+    <message>
+        <source>Emulates the original Dual Analog controller, which lacks the configuration mode and vibration of the DualShock. Games cannot switch or lock analog mode, or use vibration.</source>
+        <translation>Mô phỏng tay cầm Dual Analog đời đầu, vốn không có chế độ cấu hình và chức năng rung của DualShock. Trò chơi không thể chuyển đổi hay khóa chế độ analog, hoặc sử dụng chức năng rung.</translation>
+    </message>
+    <message>
         <source>Use Left Analog for D-Pad in Digital Mode</source>
         <translation>Dùng cần analog trái cho D-Pad trong chế độ kỹ thuật số</translation>
     </message>
@@ -1502,14 +1510,6 @@ Phiên này sẽ bắt đầu ở chế độ ngoại tuyến.</translation>
     <message>
         <source>R2</source>
         <translation>R2</translation>
-    </message>
-    <message>
-        <source>L3</source>
-        <translation>L3</translation>
-    </message>
-    <message>
-        <source>R3</source>
-        <translation>R3</translation>
     </message>
     <message>
         <source>Left Stick Left</source>
@@ -6183,6 +6183,11 @@ Trò chơi nhiều rãnh ở định dạng bin cần có tệp mô tả rãnh (
         <translation>Vuốt để điều khiển cần phải</translation>
     </message>
     <message>
+        <source>Move Screen</source>
+        <comment>touchscreen_controller_move_screen</comment>
+        <translation>Di chuyển màn hình</translation>
+    </message>
+    <message>
         <source>%1$s triggers %2$s</source>
         <comment>edit_macro_button_summary</comment>
         <translation>%1$s kích hoạt %2$s</translation>
@@ -7487,6 +7492,16 @@ Bạn có muốn nhập ngay không?</translation>
         <translation>Tải tất cả họa tiết thay thế vào RAM, giảm giật khi chạy.</translation>
     </message>
     <message>
+        <source>Load Replacements Asynchronously</source>
+        <comment>settings_async_texture_loading</comment>
+        <translation>Tải họa tiết thay thế bất đồng bộ</translation>
+    </message>
+    <message>
+        <source>Loads replacement textures in the background, reducing stuttering at runtime. The original texture is shown for a few frames until the replacement has loaded.</source>
+        <comment>settings_summary_async_texture_loading</comment>
+        <translation>Tải họa tiết thay thế trong nền để giảm hiện tượng giật khi chơi. Họa tiết gốc vẫn được hiển thị trong vài khung hình cho đến khi tải xong họa tiết thay thế.</translation>
+    </message>
+    <message>
         <source>Enable Texture Dumping</source>
         <comment>settings_enable_texture_dumping</comment>
         <translation>Bật trích xuất họa tiết</translation>
@@ -8528,76 +8543,6 @@ Bạn có muốn nhập ngay không?</translation>
         <source>Accelerometer Rotate Right (Z)</source>
         <comment>controller_other_binding_entries[10]</comment>
         <translation>Gia tốc kế xoay phải (Z)</translation>
-    </message>
-    <message>
-        <source>None (Double Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[0]</comment>
-        <translation>Không (Tốc độ gấp đôi)</translation>
-    </message>
-    <message>
-        <source>2x (Quad Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[1]</comment>
-        <translation>2x (Tốc độ gấp bốn)</translation>
-    </message>
-    <message>
-        <source>3x (6x Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[2]</comment>
-        <translation>3x (Tốc độ gấp 6)</translation>
-    </message>
-    <message>
-        <source>4x (8x Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[3]</comment>
-        <translation>4x (Tốc độ gấp 8)</translation>
-    </message>
-    <message>
-        <source>5x (10x Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[4]</comment>
-        <translation>5x (Tốc độ gấp 10)</translation>
-    </message>
-    <message>
-        <source>6x (12x Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[5]</comment>
-        <translation>6x (Tốc độ gấp 12)</translation>
-    </message>
-    <message>
-        <source>Maximum (Safer)</source>
-        <comment>settings_cdrom_read_speedup_entries[6]</comment>
-        <translation>Tối đa (An toàn hơn)</translation>
-    </message>
-    <message>
-        <source>None (Normal Speed)</source>
-        <comment>settings_cdrom_seek_speedup_entries[0]</comment>
-        <translation>Không (Tốc độ bình thường)</translation>
-    </message>
-    <message>
-        <source>2x</source>
-        <comment>settings_cdrom_seek_speedup_entries[1]</comment>
-        <translation>2x</translation>
-    </message>
-    <message>
-        <source>3x</source>
-        <comment>settings_cdrom_seek_speedup_entries[2]</comment>
-        <translation>3x</translation>
-    </message>
-    <message>
-        <source>4x</source>
-        <comment>settings_cdrom_seek_speedup_entries[3]</comment>
-        <translation>4x</translation>
-    </message>
-    <message>
-        <source>5x</source>
-        <comment>settings_cdrom_seek_speedup_entries[4]</comment>
-        <translation>5x</translation>
-    </message>
-    <message>
-        <source>6x</source>
-        <comment>settings_cdrom_seek_speedup_entries[5]</comment>
-        <translation>6x</translation>
-    </message>
-    <message>
-        <source>Maximum (Safer)</source>
-        <comment>settings_cdrom_seek_speedup_entries[6]</comment>
-        <translation>Tối đa (An toàn hơn)</translation>
     </message>
     <message>
         <source>Automatic</source>
@@ -9845,6 +9790,10 @@ Mã này sẽ không hoạt động như mong đợi. Bạn có muốn tiếp t�
         <translation>Tua nhanh khi truy cập thẻ nhớ</translation>
     </message>
     <message>
+        <source>Enable Overclock</source>
+        <translation>Bật ép xung</translation>
+    </message>
+    <message>
         <source>Fast Forward Boot</source>
         <translation>Tua nhanh khi khởi động</translation>
     </message>
@@ -9859,14 +9808,6 @@ Mã này sẽ không hoạt động như mong đợi. Bạn có muốn tiếp t�
     <message>
         <source>Execution Mode:</source>
         <translation>Chế độ thực thi:</translation>
-    </message>
-    <message>
-        <source>Enable Clock Speed Control (Overclocking/Underclocking)</source>
-        <translation>Bật điều chỉnh xung nhịp (Ép xung/Hạ xung)</translation>
-    </message>
-    <message>
-        <source>100% (33.87MHz)</source>
-        <translation>100% (33.87MHz)</translation>
     </message>
     <message>
         <source>Enable Recompiler ICache</source>
@@ -9889,56 +9830,12 @@ Mã này sẽ không hoạt động như mong đợi. Bạn có muốn tiếp t�
         <translation>Không (Tốc độ gấp đôi)</translation>
     </message>
     <message>
-        <source>2x (Quad Speed)</source>
-        <translation>2x (Tốc độ gấp bốn)</translation>
-    </message>
-    <message>
-        <source>3x (6x Speed)</source>
-        <translation>3x (Tốc độ gấp 6)</translation>
-    </message>
-    <message>
-        <source>4x (8x Speed)</source>
-        <translation>4x (Tốc độ gấp 8)</translation>
-    </message>
-    <message>
-        <source>5x (10x Speed)</source>
-        <translation>5x (Tốc độ gấp 10)</translation>
-    </message>
-    <message>
-        <source>6x (12x Speed)</source>
-        <translation>6x (Tốc độ gấp 12)</translation>
-    </message>
-    <message>
-        <source>Maximum (Safer)</source>
-        <translation>Tối đa (An toàn hơn)</translation>
-    </message>
-    <message>
         <source>Seek Speedup:</source>
         <translation>Tăng tốc tìm kiếm:</translation>
     </message>
     <message>
         <source>None (Normal Speed)</source>
         <translation>Không (Tốc độ bình thường)</translation>
-    </message>
-    <message>
-        <source>2x</source>
-        <translation>2x</translation>
-    </message>
-    <message>
-        <source>3x</source>
-        <translation>3x</translation>
-    </message>
-    <message>
-        <source>4x</source>
-        <translation>4x</translation>
-    </message>
-    <message>
-        <source>5x</source>
-        <translation>5x</translation>
-    </message>
-    <message>
-        <source>6x</source>
-        <translation>6x</translation>
     </message>
     <message>
         <source>Preload Image to RAM</source>
@@ -10005,6 +9902,18 @@ Mã này sẽ không hoạt động như mong đợi. Bạn có muốn tiếp t�
         <translation>Chế độ thực thi</translation>
     </message>
     <message>
+        <source>When enabled, the emulated hardware runs at the selected percentage of its normal clock speed. Values below 100% underclock the console.</source>
+        <translation>Khi bật, phần cứng mô phỏng hoạt động ở tỷ lệ phần trăm đã chọn so với xung nhịp thông thường. Giá trị dưới 100% làm giảm xung nhịp của máy.</translation>
+    </message>
+    <message>
+        <source>Selects the percentage of the normal clock speed the emulated hardware will run at. Choose a preset or type any value from 10% to 1000%.</source>
+        <translation>Đặt xung nhịp của phần cứng mô phỏng theo tỷ lệ phần trăm so với xung nhịp thông thường. Chọn một mức có sẵn hoặc nhập giá trị từ 10% đến 1000%.</translation>
+    </message>
+    <message>
+        <source>%1 MHz</source>
+        <translation>%1 MHz</translation>
+    </message>
+    <message>
         <source>Installed RAM</source>
         <translation>RAM được cài đặt</translation>
     </message>
@@ -10013,20 +9922,12 @@ Mã này sẽ không hoạt động như mong đợi. Bạn có muốn tiếp t�
         <translation>Xác định cách CPU được giả lập thực thi lệnh.</translation>
     </message>
     <message>
-        <source>When this option is chosen, the clock speed set below will be used.</source>
-        <translation>Khi chọn tùy chọn này, xung nhịp đặt bên dưới sẽ được sử dụng.</translation>
-    </message>
-    <message>
         <source>Overclocking Percentage</source>
         <translation>Tỷ lệ ép xung</translation>
     </message>
     <message>
         <source>100%</source>
         <translation>100%</translation>
-    </message>
-    <message>
-        <source>Selects the percentage of the normal clock speed the emulated hardware will run at.</source>
-        <translation>Chọn tỷ lệ phần trăm so với xung nhịp bình thường mà phần cứng được giả lập sẽ chạy.</translation>
     </message>
     <message>
         <source>Simulates stalls in the recompilers when the emulated CPU would have to fetch instructions into its cache. Makes games run closer to their console framerate, at a small cost to performance. Interpreter mode always simulates the instruction cache.</source>
@@ -10071,10 +9972,6 @@ Mã này sẽ không hoạt động như mong đợi. Bạn có muốn tiếp t�
     <message>
         <source>CPU Overclocking Warning</source>
         <translation>Cảnh báo ép xung CPU</translation>
-    </message>
-    <message>
-        <source>%1% (%2MHz)</source>
-        <translation>%1% (%2MHz)</translation>
     </message>
 </context>
 <context>
@@ -12317,6 +12214,10 @@ Tệp này có thể lên đến vài gigabyte, hãy lưu ý đến độ hao m�
         <translation>Bật tua nhanh vòng lặp chờ của trình biên dịch lại</translation>
     </message>
     <message>
+        <source>Auto-Enable PGXP Patches</source>
+        <translation>Tự động bật bản vá PGXP</translation>
+    </message>
+    <message>
         <source>CD-ROM Mechacon Version</source>
         <translation>Phiên bản Mechacon CD-ROM</translation>
     </message>
@@ -12505,24 +12406,8 @@ Nhấn Đặt lại sẽ khôi phục mã về giá trị quét được từ �
         <translation>Tốc độ Turbo:</translation>
     </message>
     <message>
-        <source>%</source>
-        <translation>%</translation>
-    </message>
-    <message>
         <source>Unlimited</source>
         <translation>Không giới hạn</translation>
-    </message>
-    <message>
-        <source>Reset Normal Speed</source>
-        <translation>Đặt lại tốc độ bình thường</translation>
-    </message>
-    <message>
-        <source>Reset Fast Forward Speed</source>
-        <translation>Đặt lại tốc độ tua nhanh</translation>
-    </message>
-    <message>
-        <source>Reset Turbo Speed</source>
-        <translation>Đặt lại tốc độ Turbo</translation>
     </message>
     <message>
         <source>Latency Control</source>
@@ -12641,20 +12526,8 @@ Nhấn Đặt lại sẽ khôi phục mã về giá trị quét được từ �
         <translation>Bật cho đầu vào analog</translation>
     </message>
     <message>
-        <source>Use Global Setting [Unlimited]</source>
-        <translation>Dùng cài đặt chung [Không giới hạn]</translation>
-    </message>
-    <message>
-        <source>Use Global Setting [%1%]</source>
-        <translation>Dùng cài đặt chung [%1%]</translation>
-    </message>
-    <message>
-        <source>N/A</source>
-        <translation>Không áp dụng</translation>
-    </message>
-    <message>
-        <source>% (Normal Speed)</source>
-        <translation>% (Tốc độ bình thường)</translation>
+        <source>100% (Normal Speed)</source>
+        <translation>100% (Tốc độ bình thường)</translation>
     </message>
     <message>
         <source>Emulation Speed</source>
@@ -13039,20 +12912,8 @@ Nhấn Đặt lại sẽ khôi phục mã về giá trị quét được từ �
         <translation>2x</translation>
     </message>
     <message>
-        <source>2x (Quad Speed)</source>
-        <translation>2x (Tốc độ gấp bốn)</translation>
-    </message>
-    <message>
         <source>3 Frames</source>
         <translation>3 khung hình</translation>
-    </message>
-    <message>
-        <source>3x</source>
-        <translation>3x</translation>
-    </message>
-    <message>
-        <source>3x (6x Speed)</source>
-        <translation>3x (Tốc độ gấp 6)</translation>
     </message>
     <message>
         <source>3x (for 720p)</source>
@@ -13067,20 +12928,8 @@ Nhấn Đặt lại sẽ khôi phục mã về giá trị quét được từ �
         <translation>4x</translation>
     </message>
     <message>
-        <source>4x (8x Speed)</source>
-        <translation>4x (Tốc độ gấp 8)</translation>
-    </message>
-    <message>
         <source>5 Frames</source>
         <translation>5 khung hình</translation>
-    </message>
-    <message>
-        <source>5x</source>
-        <translation>5x</translation>
-    </message>
-    <message>
-        <source>5x (10x Speed)</source>
-        <translation>5x (Tốc độ gấp 10)</translation>
     </message>
     <message>
         <source>5x (for 1080p)</source>
@@ -13089,14 +12938,6 @@ Nhấn Đặt lại sẽ khôi phục mã về giá trị quét được từ �
     <message>
         <source>6 Frames</source>
         <translation>6 khung hình</translation>
-    </message>
-    <message>
-        <source>6x</source>
-        <translation>6x</translation>
-    </message>
-    <message>
-        <source>6x (12x Speed)</source>
-        <translation>6x (Tốc độ gấp 12)</translation>
     </message>
     <message>
         <source>6x (for 1440p)</source>
@@ -15113,10 +14954,6 @@ Hãy kiểm tra tên người dùng và mật khẩu rồi thử lại.</transla
         <translation>Giúp trò chơi chạy gần tốc độ khung hình trên máy chơi game hơn, với một chút tổn thất hiệu suất.</translation>
     </message>
     <message>
-        <source>Maximum (Safer)</source>
-        <translation>Tối đa (An toàn hơn)</translation>
-    </message>
-    <message>
         <source>Maximum Read Speedup Cycles</source>
         <translation>Số chu kỳ tăng tốc đọc tối đa</translation>
     </message>
@@ -15299,14 +15136,6 @@ Hãy kiểm tra tên người dùng và mật khẩu rồi thử lại.</transla
     <message>
         <source>None</source>
         <translation>Không có</translation>
-    </message>
-    <message>
-        <source>None (Double Speed)</source>
-        <translation>Không (Tốc độ gấp đôi)</translation>
-    </message>
-    <message>
-        <source>None (Normal Speed)</source>
-        <translation>Không (Tốc độ bình thường)</translation>
     </message>
     <message>
         <source>Normalize Depth Scale</source>
@@ -15571,6 +15400,14 @@ Hãy kiểm tra tên người dùng và mật khẩu rồi thử lại.</transla
     <message>
         <source>Copy</source>
         <translation>Sao chép</translation>
+    </message>
+    <message>
+        <source>Load Replacements Asynchronously</source>
+        <translation>Tải họa tiết thay thế bất đồng bộ</translation>
+    </message>
+    <message>
+        <source>Loads replacement textures in the background, reducing stuttering at runtime.</source>
+        <translation>Tải họa tiết thay thế trong nền để giảm hiện tượng giật khi chơi.</translation>
     </message>
     <message>
         <source>Mute On Focus Loss</source>
@@ -17388,6 +17225,10 @@ Bạn có muốn bật mã gian lận ngay không?</translation>
         <translation>Từ văn bản...</translation>
     </message>
     <message>
+        <source>No cheats are available for this game.</source>
+        <translation>Không có mã gian lận nào cho trò chơi này.</translation>
+    </message>
+    <message>
         <source>PCSXR/Libretro Cheat Files (*.cht *.txt);;All Files (*.*)</source>
         <translation>Tệp mã gian lận PCSXR/Libretro (*.cht *.txt);;Tất cả tệp (*.*)</translation>
     </message>
@@ -18325,6 +18166,90 @@ Quét đệ quy mất nhiều thời gian hơn nhưng sẽ phát hiện tệp tr
         <translation>Đã bật</translation>
     </message>
     <message>
+        <source>Enhanced %1 Widescreen Rendering</source>
+        <translation>Kết xuất màn hình rộng nâng cao (%1)</translation>
+    </message>
+    <message>
+        <source>Automatically enabled when widescreen rendering is enabled and the aspect ratio is %1.</source>
+        <translation>Tự động bật khi kết xuất màn hình rộng được bật và tỷ lệ khung hình là %1.</translation>
+    </message>
+    <message>
+        <source>%1 Aspect Ratio</source>
+        <translation>Tỷ lệ khung hình %1</translation>
+    </message>
+    <message>
+        <source>Sets the aspect ratio to %1 when enabled.</source>
+        <translation>Đặt tỷ lệ khung hình thành %1 khi bật.</translation>
+    </message>
+    <message>
+        <source>Enhanced Widescreen Rendering</source>
+        <translation>Kết xuất màn hình rộng nâng cao</translation>
+    </message>
+    <message>
+        <source>Disables built-in widescreen rendering when enabled.</source>
+        <translation>Tắt tính năng kết xuất màn hình rộng tích hợp khi bật.</translation>
+    </message>
+    <message>
+        <source>Enabled by PGXP</source>
+        <translation>Do PGXP kích hoạt</translation>
+    </message>
+    <message>
+        <source>Automatically enabled when PGXP geometry correction is enabled.</source>
+        <translation>Tự động bật khi bật hiệu chỉnh hình học PGXP.</translation>
+    </message>
+    <message>
+        <source>Enables %1 RAM</source>
+        <translation>Bật RAM %1</translation>
+    </message>
+    <message>
+        <source>Increases the console RAM size when enabled.</source>
+        <translation>Tăng dung lượng RAM của máy khi bật.</translation>
+    </message>
+    <message>
+        <source>Enables %1 VRAM</source>
+        <translation>Bật VRAM %1</translation>
+    </message>
+    <message>
+        <source>Increases the video RAM size when enabled.</source>
+        <translation>Tăng dung lượng bộ nhớ video khi bật.</translation>
+    </message>
+    <message>
+        <source>%1% Overclock</source>
+        <translation>Ép xung %1%</translation>
+    </message>
+    <message>
+        <source>Overclocks the emulated CPU when enabled, unless an overclock is already set.</source>
+        <translation>Ép xung CPU mô phỏng khi bật, trừ khi đã thiết lập ép xung.</translation>
+    </message>
+    <message>
+        <source>Enables PGXP Projection Precision</source>
+        <translation>Bật tính năng giữ độ chính xác phép chiếu PGXP</translation>
+    </message>
+    <message>
+        <source>Enables PGXP preserve projection floating point precision when enabled.</source>
+        <translation>Giữ độ chính xác dấu phẩy động của phép chiếu PGXP khi bật.</translation>
+    </message>
+    <message>
+        <source>Enables Idle Timeout Scaling</source>
+        <translation>Bật điều chỉnh thời gian chờ khoảng trống quét dọc</translation>
+    </message>
+    <message>
+        <source>Enables idle fast forwarding and idle timeout scaling when enabled.</source>
+        <translation>Khi bật, hệ thống tua nhanh vòng lặp chờ và điều chỉnh thời gian chờ khoảng trống quét dọc.</translation>
+    </message>
+    <message>
+        <source>Restricted in Hardcore Mode</source>
+        <translation>Bị giới hạn trong chế độ Hardcore</translation>
+    </message>
+    <message>
+        <source>This patch cannot be used in RetroAchievements hardcore mode.</source>
+        <translation>Không thể dùng bản vá này trong chế độ Hardcore của RetroAchievements.</translation>
+    </message>
+    <message>
+        <source>&lt;strong&gt;Author: &lt;/strong&gt;%1</source>
+        <translation>&lt;strong&gt;Tác giả: &lt;/strong&gt;%1</translation>
+    </message>
+    <message>
         <source>Edit Patch</source>
         <translation>Chỉnh sửa bản vá</translation>
     </message>
@@ -18333,24 +18258,8 @@ Quét đệ quy mất nhiều thời gian hơn nhưng sẽ phát hiện tệp tr
         <translation>Xóa bản vá</translation>
     </message>
     <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Author: &lt;/span&gt;Patch Author&lt;/p&gt;&lt;p&gt;Description would go here&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Tác giả: &lt;/span&gt;Tác giả bản vá&lt;/p&gt;&lt;p&gt;Mô tả ở đây&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
-    </message>
-    <message>
-        <source>Patch Title</source>
-        <translation>Tên bản vá</translation>
-    </message>
-    <message>
-        <source>&lt;strong&gt;Author: &lt;/strong&gt;%1%2&lt;br&gt;%3</source>
-        <translation>&lt;strong&gt;Tác giả: &lt;/strong&gt;%1%2&lt;br&gt;%3</translation>
-    </message>
-    <message>
         <source>Unknown</source>
         <translation>Không rõ</translation>
-    </message>
-    <message>
-        <source>&lt;br&gt;&lt;strong&gt;Not permitted in RetroAchievements hardcore mode.&lt;/strong&gt;</source>
-        <translation>&lt;br&gt;&lt;strong&gt;Không được phép trong chế độ Hardcore của RetroAchievements.&lt;/strong&gt;</translation>
     </message>
     <message>
         <source>No description provided.</source>
@@ -18862,6 +18771,10 @@ Quét đệ quy mất nhiều thời gian hơn nhưng sẽ phát hiện tệp tr
         <translation>Tải trước họa tiết thay thế</translation>
     </message>
     <message>
+        <source>Load Replacements Asynchronously</source>
+        <translation>Tải họa tiết thay thế bất đồng bộ</translation>
+    </message>
+    <message>
         <source>Enable Texture Replacement</source>
         <translation>Bật thay thế họa tiết</translation>
     </message>
@@ -19344,6 +19257,10 @@ Quét đệ quy mất nhiều thời gian hơn nhưng sẽ phát hiện tệp tr
     <message>
         <source>Loads all replacement texture to RAM, reducing stuttering at runtime.</source>
         <translation>Tải tất cả họa tiết thay thế vào RAM, giảm giật khi chạy.</translation>
+    </message>
+    <message>
+        <source>Loads replacement textures in the background, reducing stuttering at runtime. The original texture is shown for a few frames until the replacement has loaded.</source>
+        <translation>Tải họa tiết thay thế trong nền để giảm hiện tượng giật khi chơi. Họa tiết gốc vẫn được hiển thị trong vài khung hình cho đến khi tải xong họa tiết thay thế.</translation>
     </message>
     <message>
         <source>Enable Texture Replacements</source>
@@ -19892,6 +19809,10 @@ Quét đệ quy mất nhiều thời gian hơn nhưng sẽ phát hiện tệp tr
     <message>
         <source>Toggle Texture Modulation Cropping</source>
         <translation>Bật/tắt cắt xén điều biến họa tiết</translation>
+    </message>
+    <message>
+        <source>Cycle Wireframe Mode</source>
+        <translation>Chuyển qua các chế độ khung dây</translation>
     </message>
     <message>
         <source>Toggle Post-Processing</source>
@@ -21550,6 +21471,10 @@ Giữ Shift và nhấp để đặt nhiều phép gán.</translation>
     <message>
         <source>Dump VRAM to CPU Copies</source>
         <translation>Xuất dữ liệu sao chép từ VRAM sang CPU</translation>
+    </message>
+    <message>
+        <source>Dump SPU Voices (Media Capture)</source>
+        <translation>Xuất các kênh âm thanh SPU (Ghi hình và âm thanh)</translation>
     </message>
     <message>
         <source>Enable &amp;Safe Mode</source>
@@ -23835,6 +23760,10 @@ Lỗi: {1}</translation>
         <translation>Đã tắt cắt xén điều biến họa tiết.</translation>
     </message>
     <message>
+        <source>Wireframe rendering set to {}.</source>
+        <translation>Đã đặt chế độ kết xuất khung dây thành {}.</translation>
+    </message>
+    <message>
         <source>Volume: Muted</source>
         <translation>Âm lượng: Đã tắt tiếng</translation>
     </message>
@@ -24229,36 +24158,28 @@ Lỗi: {1}</translation>
         <translation>Giữ kết nối {0}.</translation>
     </message>
     <message>
-        <source>Memory card {} present in save state but not in system.</source>
-        <translation>Thẻ nhớ {} có trong trạng thái lưu nhưng không có trong hệ thống.</translation>
+        <source>Card {}: Not in system, creating temporary card.</source>
+        <translation>Thẻ {}: Không có trong máy, đang tạo thẻ tạm.</translation>
     </message>
     <message>
-        <source>Creating temporary card.</source>
-        <translation>Đang tạo thẻ tạm thời.</translation>
+        <source>Card {}: Not in system, ignoring card.</source>
+        <translation>Thẻ {}: Không có trong máy, bỏ qua thẻ.</translation>
     </message>
     <message>
-        <source>Memory card {} from save state does not match current card data.</source>
-        <translation>Thẻ nhớ {} từ trạng thái lưu không khớp với dữ liệu thẻ hiện tại.</translation>
+        <source>Card {}: Data does not match, simulating replugging.</source>
+        <translation>Thẻ {}: Dữ liệu không khớp, đang mô phỏng tháo và cắm lại thẻ.</translation>
     </message>
     <message>
-        <source>Simulating replugging. The game may not be able to handle this.</source>
-        <translation>Đang mô phỏng cắm lại thẻ. Trò chơi có thể không xử lý được thao tác này.</translation>
+        <source>Card {}: Not in save state, removing card.</source>
+        <translation>Thẻ {}: Không có trong trạng thái đã lưu, đang tháo thẻ.</translation>
     </message>
     <message>
-        <source>Ignoring card.</source>
-        <translation>Đang bỏ qua thẻ.</translation>
+        <source>Card {}: Not in save state, replugging card.</source>
+        <translation>Thẻ {}: Không có trong trạng thái đã lưu, đang cắm lại thẻ.</translation>
     </message>
     <message>
-        <source>Memory card {} present in system but not in save state.</source>
-        <translation>Thẻ nhớ {} có trong hệ thống nhưng không có trong trạng thái lưu.</translation>
-    </message>
-    <message>
-        <source>Removing card.</source>
-        <translation>Đang tháo thẻ.</translation>
-    </message>
-    <message>
-        <source>Replugging card.</source>
-        <translation>Đang cắm lại thẻ.</translation>
+        <source>Memory cards changed by save state.</source>
+        <translation>Thẻ nhớ đã thay đổi do nạp trạng thái đã lưu.</translation>
     </message>
 </context>
 <context>
@@ -26103,6 +26024,76 @@ Bạn có muốn tạo thư mục này không?</translation>
         <translation>Bật trên cổng 1 và 2</translation>
     </message>
     <message>
+        <source>Maximum (Safer)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>Tối đa (an toàn hơn)</translation>
+    </message>
+    <message>
+        <source>None (Double Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>Không tăng tốc (tốc độ gấp đôi)</translation>
+    </message>
+    <message>
+        <source>2x (Quad Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>2x (tốc độ gấp 4)</translation>
+    </message>
+    <message>
+        <source>3x (6x Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>3x (tốc độ gấp 6)</translation>
+    </message>
+    <message>
+        <source>4x (8x Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>4x (tốc độ gấp 8)</translation>
+    </message>
+    <message>
+        <source>5x (10x Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>5x (tốc độ gấp 10)</translation>
+    </message>
+    <message>
+        <source>6x (12x Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>6x (tốc độ gấp 12)</translation>
+    </message>
+    <message>
+        <source>Maximum (Safer)</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>Tối đa (an toàn hơn)</translation>
+    </message>
+    <message>
+        <source>None (Normal Speed)</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>Không tăng tốc (tốc độ bình thường)</translation>
+    </message>
+    <message>
+        <source>2x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>2x</translation>
+    </message>
+    <message>
+        <source>3x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>3x</translation>
+    </message>
+    <message>
+        <source>4x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>4x</translation>
+    </message>
+    <message>
+        <source>5x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>5x</translation>
+    </message>
+    <message>
+        <source>6x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>6x</translation>
+    </message>
+    <message>
         <source>Uncompressed</source>
         <comment>SaveStateCompressionMode</comment>
         <translation>Không nén</translation>
@@ -26991,18 +26982,6 @@ Bạn có muốn tiếp tục không?</translation>
         <translation>Trạng thái lưu này được tạo với BIOS khác. Điều này có thể gây vấn đề về độ ổn định.</translation>
     </message>
     <message>
-        <source>CPU Overclock Changed</source>
-        <translation>Đã thay đổi ép xung CPU</translation>
-    </message>
-    <message>
-        <source>The save state does not match the current configuration.
-Save State: {0}%
-Configuration: {1}%</source>
-        <translation>Trạng thái lưu không khớp cấu hình hiện tại.
-Trạng thái lưu: {0}%
-Cấu hình: {1}%</translation>
-    </message>
-    <message>
         <source>System is not in correct state.</source>
         <translation>Hệ thống không ở trạng thái đúng.</translation>
     </message>
@@ -27093,10 +27072,6 @@ Lỗi: {1}
         <translation>Khe thẻ nhớ {}</translation>
     </message>
     <message>
-        <source>Card changed to {}.</source>
-        <translation>Đã đổi thẻ sang {}.</translation>
-    </message>
-    <message>
         <source>No valid game is running.</source>
         <translation>Không có trò chơi hợp lệ nào đang chạy.</translation>
     </message>
@@ -27149,6 +27124,14 @@ Tên tệp SBI phải khớp tên ảnh đĩa.</translation>
     <message>
         <source>Unknown BIOS</source>
         <translation>BIOS không xác định</translation>
+    </message>
+    <message>
+        <source>Slot {}: {}</source>
+        <translation>Khe {}: {}</translation>
+    </message>
+    <message>
+        <source>Memory cards changed.</source>
+        <translation>Thẻ nhớ đã thay đổi.</translation>
     </message>
     <message>
         <source>Physical Disc</source>

@@ -381,6 +381,7 @@ TRANSLATE_DISAMBIG_NOOP("Android", "Shows the current controller state of the sy
 TRANSLATE_DISAMBIG_NOOP("Android", "Edit Menu", "touchscreen_controller_edit_menu");
 TRANSLATE_DISAMBIG_NOOP("Android", "Change Opacity", "touchscreen_controller_change_opacity");
 TRANSLATE_DISAMBIG_NOOP("Android", "Resize Buttons", "touchscreen_controller_resize_buttons");
+TRANSLATE_DISAMBIG_NOOP("Android", "Move Screen", "touchscreen_controller_move_screen");
 TRANSLATE_DISAMBIG_NOOP("Android", "Move Left", "touchscreen_controller_nudge_left");
 TRANSLATE_DISAMBIG_NOOP("Android", "Move Right", "touchscreen_controller_nudge_right");
 TRANSLATE_DISAMBIG_NOOP("Android", "Move Up", "touchscreen_controller_nudge_up");
@@ -1176,6 +1177,8 @@ TRANSLATE_DISAMBIG_NOOP("Android", "Enable VRAM Write Replacement", "settings_en
 TRANSLATE_DISAMBIG_NOOP("Android", "Enables the replacement of background textures in supported games.", "settings_summary_enable_vram_write_replacements");
 TRANSLATE_DISAMBIG_NOOP("Android", "Preload Replacement Textures", "settings_preload_textures");
 TRANSLATE_DISAMBIG_NOOP("Android", "Loads all replacement texture to RAM, reducing stuttering at runtime.", "settings_summary_preload_textures");
+TRANSLATE_DISAMBIG_NOOP("Android", "Load Replacements Asynchronously", "settings_async_texture_loading");
+TRANSLATE_DISAMBIG_NOOP("Android", "Loads replacement textures in the background, reducing stuttering at runtime. The original texture is shown for a few frames until the replacement has loaded.", "settings_summary_async_texture_loading");
 TRANSLATE_DISAMBIG_NOOP("Android", "Enable Texture Dumping", "settings_enable_texture_dumping");
 TRANSLATE_DISAMBIG_NOOP("Android", "Enables dumping of textures to image files, which can be replaced. Not compatible with all games. Dumping can use a large amount of storage space.", "settings_summary_enable_texture_dumping");
 TRANSLATE_DISAMBIG_NOOP("Android", "Always Track Uploads", "settings_always_track_uploads");
@@ -1385,20 +1388,6 @@ TRANSLATE_DISAMBIG_NOOP("Android", "Accelerometer Tilt Backwards (Y)", "controll
 TRANSLATE_DISAMBIG_NOOP("Android", "Accelerometer Tilt Forwards (Y)", "controller_other_binding_entries[8]");
 TRANSLATE_DISAMBIG_NOOP("Android", "Accelerometer Rotate Left (Z)", "controller_other_binding_entries[9]");
 TRANSLATE_DISAMBIG_NOOP("Android", "Accelerometer Rotate Right (Z)", "controller_other_binding_entries[10]");
-TRANSLATE_DISAMBIG_NOOP("Android", "None (Double Speed)", "settings_cdrom_read_speedup_entries[0]");
-TRANSLATE_DISAMBIG_NOOP("Android", "2x (Quad Speed)", "settings_cdrom_read_speedup_entries[1]");
-TRANSLATE_DISAMBIG_NOOP("Android", "3x (6x Speed)", "settings_cdrom_read_speedup_entries[2]");
-TRANSLATE_DISAMBIG_NOOP("Android", "4x (8x Speed)", "settings_cdrom_read_speedup_entries[3]");
-TRANSLATE_DISAMBIG_NOOP("Android", "5x (10x Speed)", "settings_cdrom_read_speedup_entries[4]");
-TRANSLATE_DISAMBIG_NOOP("Android", "6x (12x Speed)", "settings_cdrom_read_speedup_entries[5]");
-TRANSLATE_DISAMBIG_NOOP("Android", "Maximum (Safer)", "settings_cdrom_read_speedup_entries[6]");
-TRANSLATE_DISAMBIG_NOOP("Android", "None (Normal Speed)", "settings_cdrom_seek_speedup_entries[0]");
-TRANSLATE_DISAMBIG_NOOP("Android", "2x", "settings_cdrom_seek_speedup_entries[1]");
-TRANSLATE_DISAMBIG_NOOP("Android", "3x", "settings_cdrom_seek_speedup_entries[2]");
-TRANSLATE_DISAMBIG_NOOP("Android", "4x", "settings_cdrom_seek_speedup_entries[3]");
-TRANSLATE_DISAMBIG_NOOP("Android", "5x", "settings_cdrom_seek_speedup_entries[4]");
-TRANSLATE_DISAMBIG_NOOP("Android", "6x", "settings_cdrom_seek_speedup_entries[5]");
-TRANSLATE_DISAMBIG_NOOP("Android", "Maximum (Safer)", "settings_cdrom_seek_speedup_entries[6]");
 TRANSLATE_DISAMBIG_NOOP("Android", "Automatic", "settings_gpu_resolution_scale_entries[0]");
 TRANSLATE_DISAMBIG_NOOP("Android", "1x", "settings_gpu_resolution_scale_entries[1]");
 TRANSLATE_DISAMBIG_NOOP("Android", "2x", "settings_gpu_resolution_scale_entries[2]");

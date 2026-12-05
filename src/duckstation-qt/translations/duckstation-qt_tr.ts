@@ -1353,6 +1353,14 @@ Bu oturum çevrimdışı modda başlayacak.</translation>
         <translation>Oyun başlatıldığında/yeniden başlatıldığında denetleyiciyi analog moda zorlar.</translation>
     </message>
     <message>
+        <source>Emulate Dual Analog (SCPH-1180)</source>
+        <translation>Dual Analog'u (SCPH-1180) Taklit Et</translation>
+    </message>
+    <message>
+        <source>Emulates the original Dual Analog controller, which lacks the configuration mode and vibration of the DualShock. Games cannot switch or lock analog mode, or use vibration.</source>
+        <translation>DualShock'un yapılandırma modu ve titreşim özelliği bulunmayan orijinal Dual Analog kumandasını taklit eder. Oyunlar analog modu değiştiremez veya kilitleyemez ve titreşimi kullanamaz.</translation>
+    </message>
+    <message>
         <source>Allows you to use the right analog stick to control the shoulder buttons (L1/R1), as well as the buttons.</source>
         <translation>Sağ analog çubuğu omuz düğmelerini (L1/R1) ve düğmeleri kontrol etmek için kullanmanızı sağlar.</translation>
     </message>
@@ -1594,14 +1602,6 @@ Bu oturum çevrimdışı modda başlayacak.</translation>
     <message>
         <source>R2</source>
         <translation>R2</translation>
-    </message>
-    <message>
-        <source>L3</source>
-        <translation>L3</translation>
-    </message>
-    <message>
-        <source>R3</source>
-        <translation>R3</translation>
     </message>
 </context>
 <context>
@@ -3509,76 +3509,6 @@ Mevcut Atama: %s</translation>
         <translation>Synthwave</translation>
     </message>
     <message>
-        <source>None (Double Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[0]</comment>
-        <translation>Hiç (2x)</translation>
-    </message>
-    <message>
-        <source>2x (Quad Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[1]</comment>
-        <translation>2x (4x)</translation>
-    </message>
-    <message>
-        <source>3x (6x Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[2]</comment>
-        <translation>3x (6x)</translation>
-    </message>
-    <message>
-        <source>4x (8x Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[3]</comment>
-        <translation>4x (8x)</translation>
-    </message>
-    <message>
-        <source>5x (10x Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[4]</comment>
-        <translation>5x (10x)</translation>
-    </message>
-    <message>
-        <source>6x (12x Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[5]</comment>
-        <translation>6x (12x)</translation>
-    </message>
-    <message>
-        <source>Maximum (Safer)</source>
-        <comment>settings_cdrom_read_speedup_entries[6]</comment>
-        <translation>Maksimum (Daha Güvenli)</translation>
-    </message>
-    <message>
-        <source>None (Normal Speed)</source>
-        <comment>settings_cdrom_seek_speedup_entries[0]</comment>
-        <translation>Hiç (Normal Hız)</translation>
-    </message>
-    <message>
-        <source>2x</source>
-        <comment>settings_cdrom_seek_speedup_entries[1]</comment>
-        <translation>2x</translation>
-    </message>
-    <message>
-        <source>3x</source>
-        <comment>settings_cdrom_seek_speedup_entries[2]</comment>
-        <translation>3x</translation>
-    </message>
-    <message>
-        <source>4x</source>
-        <comment>settings_cdrom_seek_speedup_entries[3]</comment>
-        <translation>4x</translation>
-    </message>
-    <message>
-        <source>5x</source>
-        <comment>settings_cdrom_seek_speedup_entries[4]</comment>
-        <translation>5x</translation>
-    </message>
-    <message>
-        <source>6x</source>
-        <comment>settings_cdrom_seek_speedup_entries[5]</comment>
-        <translation>6x</translation>
-    </message>
-    <message>
-        <source>Maximum (Safer)</source>
-        <comment>settings_cdrom_seek_speedup_entries[6]</comment>
-        <translation>Maksimum (Daha Güvenli)</translation>
-    </message>
-    <message>
         <source>Emulation</source>
         <comment>settings_tab_emulation</comment>
         <translation>Emülasyon</translation>
@@ -4558,6 +4488,11 @@ Mevcut Atama: %s</translation>
         <source>Shows the current controller state of the system in the bottom-left corner of the display.</source>
         <comment>settings_summary_show_inputs</comment>
         <translation>Oyun kolunun mevcut giriş durumunu ekranın sol alt köşesinde gösterir.</translation>
+    </message>
+    <message>
+        <source>Move Screen</source>
+        <comment>touchscreen_controller_move_screen</comment>
+        <translation>Ekranı Taşı</translation>
     </message>
     <message>
         <source>Move Left</source>
@@ -6636,6 +6571,16 @@ Birden çok iz içeren BIN biçimindeki oyunları başlatmak için bir cue dosya
         <source>Selects the resolution scale that will be applied to the final image. 1x will downsample to the original console resolution.</source>
         <comment>settings_summary_downsample_scale</comment>
         <translation>Son görüntüye uygulanacak çözünürlük ölçeğini seçer. 1x, görüntüyü konsolun orijinal çözünürlüğüne küçültür.</translation>
+    </message>
+    <message>
+        <source>Load Replacements Asynchronously</source>
+        <comment>settings_async_texture_loading</comment>
+        <translation>Değiştirme Dokularını Eşzamansız Yükle</translation>
+    </message>
+    <message>
+        <source>Loads replacement textures in the background, reducing stuttering at runtime. The original texture is shown for a few frames until the replacement has loaded.</source>
+        <comment>settings_summary_async_texture_loading</comment>
+        <translation>Değiştirme dokularını arka planda yükleyerek oyun sırasında takılmaları azaltır. Değiştirme dokusu yüklenene kadar birkaç kare boyunca orijinal doku gösterilir.</translation>
     </message>
     <message>
         <source>Enable Texture Dumping</source>
@@ -9833,8 +9778,8 @@ Bu hileyi kullanmaya çalışmak beklenen sonucu vermeyecek. Devam etmek istiyor
         <translation>Yürütme Modu:</translation>
     </message>
     <message>
-        <source>Enable Clock Speed Control (Overclocking/Underclocking)</source>
-        <translation>İşlemci Saat Hızı Denetimini Etkinleştir (Hız Aşırtma/Hız Düşürme)</translation>
+        <source>Enable Overclock</source>
+        <translation>Hız Aşırtmayı Etkinleştir</translation>
     </message>
     <message>
         <source>Enable Recompiler ICache</source>
@@ -9861,10 +9806,6 @@ Bu hileyi kullanmaya çalışmak beklenen sonucu vermeyecek. Devam etmek istiyor
         <translation>Takılı RAM:</translation>
     </message>
     <message>
-        <source>100% (33.87MHz)</source>
-        <translation>100% (33.87MHz)</translation>
-    </message>
-    <message>
         <source>Scale Idle Timeout</source>
         <translation>Boşta Kalma Zaman Aşımını Ölçekle</translation>
     </message>
@@ -9879,30 +9820,6 @@ Bu hileyi kullanmaya çalışmak beklenen sonucu vermeyecek. Devam etmek istiyor
     <message>
         <source>None (Double Speed)</source>
         <translation>Hiç (2x)</translation>
-    </message>
-    <message>
-        <source>2x (Quad Speed)</source>
-        <translation>2x (4x)</translation>
-    </message>
-    <message>
-        <source>3x (6x Speed)</source>
-        <translation>3x (6x)</translation>
-    </message>
-    <message>
-        <source>4x (8x Speed)</source>
-        <translation>4x (8x)</translation>
-    </message>
-    <message>
-        <source>5x (10x Speed)</source>
-        <translation>5x (10x)</translation>
-    </message>
-    <message>
-        <source>6x (12x Speed)</source>
-        <translation>6x (12x)</translation>
-    </message>
-    <message>
-        <source>Maximum (Safer)</source>
-        <translation>Maksimum (Daha Güvenli)</translation>
     </message>
     <message>
         <source>Apply Image Patches</source>
@@ -9927,26 +9844,6 @@ Bu hileyi kullanmaya çalışmak beklenen sonucu vermeyecek. Devam etmek istiyor
     <message>
         <source>None (Normal Speed)</source>
         <translation>Hiç (Normal Hız)</translation>
-    </message>
-    <message>
-        <source>2x</source>
-        <translation>2x</translation>
-    </message>
-    <message>
-        <source>3x</source>
-        <translation>3x</translation>
-    </message>
-    <message>
-        <source>4x</source>
-        <translation>4x</translation>
-    </message>
-    <message>
-        <source>5x</source>
-        <translation>5x</translation>
-    </message>
-    <message>
-        <source>6x</source>
-        <translation>6x</translation>
     </message>
     <message>
         <source>Region</source>
@@ -9997,6 +9894,10 @@ Bu hileyi kullanmaya çalışmak beklenen sonucu vermeyecek. Devam etmek istiyor
         <translation>Emüle edilen CPU&apos;nun komutları nasıl yürüteceğini belirler.</translation>
     </message>
     <message>
+        <source>%1 MHz</source>
+        <translation>%1 MHz</translation>
+    </message>
+    <message>
         <source>Unchecked</source>
         <translation>İşaretsiz</translation>
     </message>
@@ -10005,20 +9906,12 @@ Bu hileyi kullanmaya çalışmak beklenen sonucu vermeyecek. Devam etmek istiyor
         <translation>Kare Hızı</translation>
     </message>
     <message>
-        <source>When this option is chosen, the clock speed set below will be used.</source>
-        <translation>Bu seçenek etkinse aşağıda ayarlanan saat hızı kullanılır.</translation>
-    </message>
-    <message>
         <source>Overclocking Percentage</source>
         <translation>Hız Aşırtma Yüzdesi</translation>
     </message>
     <message>
         <source>100%</source>
         <translation>100%</translation>
-    </message>
-    <message>
-        <source>Selects the percentage of the normal clock speed the emulated hardware will run at.</source>
-        <translation>Emüle edilen donanımın normal saat hızının yüzde kaçında çalışacağını seçer.</translation>
     </message>
     <message>
         <source>Simulates stalls in the recompilers when the emulated CPU would have to fetch instructions into its cache. Makes games run closer to their console framerate, at a small cost to performance. Interpreter mode always simulates the instruction cache.</source>
@@ -10039,6 +9932,14 @@ Bu hileyi kullanmaya çalışmak beklenen sonucu vermeyecek. Devam etmek istiyor
     <message>
         <source>Installed RAM</source>
         <translation>Takılı RAM</translation>
+    </message>
+    <message>
+        <source>When enabled, the emulated hardware runs at the selected percentage of its normal clock speed. Values below 100% underclock the console.</source>
+        <translation>Etkinleştirildiğinde taklit edilen donanım, normal saat hızının seçilen yüzdesinde çalışır. Yüzde 100'ün altındaki değerler konsolun saat hızını düşürür.</translation>
+    </message>
+    <message>
+        <source>Selects the percentage of the normal clock speed the emulated hardware will run at. Choose a preset or type any value from 10% to 1000%.</source>
+        <translation>Taklit edilen donanımın normal saat hızının yüzde kaçında çalışacağını belirler. Bir ön ayar seçin veya yüzde 10 ile yüzde 1000 arasında bir değer girin.</translation>
     </message>
     <message>
         <source>Speeds up CD-ROM reads by the specified factor. Only applies to double-speed reads, and is ignored when audio is playing. May improve loading speeds in some games, at the cost of breaking others.</source>
@@ -10071,10 +9972,6 @@ Bu hileyi kullanmaya çalışmak beklenen sonucu vermeyecek. Devam etmek istiyor
     <message>
         <source>Games give up waiting for vertical blank after a fixed number of loop iterations, which pass faster when overclocking. Scales this timeout to keep games synchronized to vertical blank.</source>
         <translation>Oyunlar sabit sayıda döngü yinelemesinden sonra dikey boşluk aralığını beklemeyi bırakır. Hız aşırtma bu yinelemeleri hızlandırır. Oyunları dikey boşluk aralığıyla eşzamanlı tutmak için bu zaman aşımını ölçekler.</translation>
-    </message>
-    <message>
-        <source>%1% (%2MHz)</source>
-        <translation>%1% (%2MHz)</translation>
     </message>
 </context>
 <context>
@@ -12317,6 +12214,10 @@ Bu dosyanın boyutu birkaç gigabayta ulaşabilir; bu nedenle SSD aşınmasına 
         <translation>Yeniden Derleyicide Bekleme Döngülerini Hızlandır</translation>
     </message>
     <message>
+        <source>Auto-Enable PGXP Patches</source>
+        <translation>PGXP Yamalarını Otomatik Etkinleştir</translation>
+    </message>
+    <message>
         <source>CD-ROM Mechacon Version</source>
         <translation>CD-ROM Mechacon Sürümü</translation>
     </message>
@@ -12557,22 +12458,6 @@ Sıfırla’ya tıklarsanız disk kalıbından okunan seri numarası geri yükle
         <translation>Normal Hız:</translation>
     </message>
     <message>
-        <source>%</source>
-        <translation>%</translation>
-    </message>
-    <message>
-        <source>Reset Normal Speed</source>
-        <translation>Normal Hızı Sıfırla</translation>
-    </message>
-    <message>
-        <source>Reset Fast Forward Speed</source>
-        <translation>İleri Sarma Hızını Sıfırla</translation>
-    </message>
-    <message>
-        <source>Reset Turbo Speed</source>
-        <translation>Turbo Hızını Sıfırla</translation>
-    </message>
-    <message>
         <source>Rewind</source>
         <translation>Geri Sar</translation>
     </message>
@@ -12637,14 +12522,6 @@ Sıfırla’ya tıklarsanız disk kalıbından okunan seri numarası geri yükle
         <translation>Analog Girdi İçin Etkinleştir</translation>
     </message>
     <message>
-        <source>N/A</source>
-        <translation>Yok</translation>
-    </message>
-    <message>
-        <source>% (Normal Speed)</source>
-        <translation> % (Normal Hız)</translation>
-    </message>
-    <message>
         <source>Emulation Speed</source>
         <translation>Emülasyon Hızı</translation>
     </message>
@@ -12707,6 +12584,10 @@ Sıfırla’ya tıklarsanız disk kalıbından okunan seri numarası geri yükle
     <message>
         <source>Waits for your display to refresh before showing each frame. This stops tearing, where the top and bottom of the screen show different frames. &lt;strong&gt;Leave this on if you have a GSync/FreeSync display, or you can still get tearing.&lt;/strong&gt;</source>
         <translation>Her kareyi göstermeden önce ekranınızın yenilenmesini bekler. Bu, ekranın üst ve alt kısımlarında farklı karelerin göründüğü yırtılmayı önler. &lt;strong&gt;GSync/FreeSync ekranınız varsa bunu açık bırakın; aksi halde yine yırtılma oluşabilir.&lt;/strong&gt;</translation>
+    </message>
+    <message>
+        <source>100% (Normal Speed)</source>
+        <translation>100% (Normal Hız)</translation>
     </message>
     <message>
         <source>Runs the game very slightly faster or slower so its frame rate exactly matches your display&apos;s refresh rate. With VSync on, this gives the smoothest motion, but the game may run up to 1% faster than it should. It has no effect if the two rates are too far apart. &lt;strong&gt;Turn this off if you have a GSync/FreeSync display, since the display already changes its refresh rate to match the game.&lt;/strong&gt;</source>
@@ -12775,14 +12656,6 @@ Sıfırla’ya tıklarsanız disk kalıbından okunan seri numarası geri yükle
     <message>
         <source>Simulates the system ahead of time and rolls back/replays to reduce input lag. Very high system requirements.</source>
         <translation>Girdi gecikmesini azaltmak için sistemi önceden simüle eder ve geri alıp yeniden oynatır. Sistem gereksinimleri çok yüksektir.</translation>
-    </message>
-    <message>
-        <source>Use Global Setting [Unlimited]</source>
-        <translation>Evrensel Ayarı Kullan [Sınırsız]</translation>
-    </message>
-    <message>
-        <source>Use Global Setting [%1%]</source>
-        <translation>Evrensel Ayarı Kullan [%1%]</translation>
     </message>
     <message>
         <source>Unlimited</source>
@@ -12947,20 +12820,8 @@ Sıfırla’ya tıklarsanız disk kalıbından okunan seri numarası geri yükle
         <translation>2 Katı</translation>
     </message>
     <message>
-        <source>2x (Quad Speed)</source>
-        <translation>2 Katı (4 Katı Hız)</translation>
-    </message>
-    <message>
         <source>3 Frames</source>
         <translation>3 Kare</translation>
-    </message>
-    <message>
-        <source>3x</source>
-        <translation>3 Katı</translation>
-    </message>
-    <message>
-        <source>3x (6x Speed)</source>
-        <translation>3 Katı (6 Katı Hız)</translation>
     </message>
     <message>
         <source>3x (for 720p)</source>
@@ -12975,20 +12836,8 @@ Sıfırla’ya tıklarsanız disk kalıbından okunan seri numarası geri yükle
         <translation>4 Katı</translation>
     </message>
     <message>
-        <source>4x (8x Speed)</source>
-        <translation>4 Katı (8 Katı Hız)</translation>
-    </message>
-    <message>
         <source>5 Frames</source>
         <translation>5 Kare</translation>
-    </message>
-    <message>
-        <source>5x</source>
-        <translation>5 Katı</translation>
-    </message>
-    <message>
-        <source>5x (10x Speed)</source>
-        <translation>5 Katı (10 Katı Hız)</translation>
     </message>
     <message>
         <source>5x (for 1080p)</source>
@@ -12997,14 +12846,6 @@ Sıfırla’ya tıklarsanız disk kalıbından okunan seri numarası geri yükle
     <message>
         <source>6 Frames</source>
         <translation>6 Kare</translation>
-    </message>
-    <message>
-        <source>6x</source>
-        <translation>6 Katı</translation>
-    </message>
-    <message>
-        <source>6x (12x Speed)</source>
-        <translation>6 Katı (12 Katı)</translation>
     </message>
     <message>
         <source>6x (for 1440p)</source>
@@ -13993,6 +13834,10 @@ Hata:</translation>
         <translation>Cihazları Durum Kayıtlarından Yükle</translation>
     </message>
     <message>
+        <source>Load Replacements Asynchronously</source>
+        <translation>Değiştirme Dokularını Eşzamansız Yükle</translation>
+    </message>
+    <message>
         <source>Load Resume State</source>
         <translation>Devam Kaydını Yükle</translation>
     </message>
@@ -14007,6 +13852,10 @@ Hata:</translation>
     <message>
         <source>Loads all replacement texture to RAM, reducing stuttering at runtime.</source>
         <translation>Tüm değiştirme dokularını RAM&apos;e yükleyerek çalışma sırasındaki takılmaları azaltır.</translation>
+    </message>
+    <message>
+        <source>Loads replacement textures in the background, reducing stuttering at runtime.</source>
+        <translation>Değiştirme dokularını arka planda yükleyerek oyun sırasında takılmaları azaltır.</translation>
     </message>
     <message>
         <source>Loads the game image into RAM. Useful for network paths that may become unreliable during gameplay.</source>
@@ -15781,10 +15630,6 @@ Kullanıcı adınızı ve şifrenizi kontrol edip tekrar deneyin.</translation>
         <translation>Makro {}</translation>
     </message>
     <message>
-        <source>Maximum (Safer)</source>
-        <translation>Maksimum (Daha Güvenli)</translation>
-    </message>
-    <message>
         <source>Message Location</source>
         <translation>Mesaj Konumu</translation>
     </message>
@@ -15835,14 +15680,6 @@ Kullanıcı adınızı ve şifrenizi kontrol edip tekrar deneyin.</translation>
     <message>
         <source>None</source>
         <translation>Hiç</translation>
-    </message>
-    <message>
-        <source>None (Double Speed)</source>
-        <translation>Hiç (2x)</translation>
-    </message>
-    <message>
-        <source>None (Normal Speed)</source>
-        <translation>Hiç (Normal Hız)</translation>
     </message>
     <message>
         <source>Not Logged In</source>
@@ -17411,6 +17248,10 @@ Hileleri şimdi etkinleştirmek istiyor musunuz?</translation>
         <translation>&apos;%1&apos; adlı hileyi siliyorsunuz. Bu işlemi geri alamazsınız. Bu hileyi silmek istediğinizden emin misiniz?</translation>
     </message>
     <message>
+        <source>No cheats are available for this game.</source>
+        <translation>Bu oyun için kullanılabilir hile yok.</translation>
+    </message>
+    <message>
         <source>PCSXR Cheat Files (*.cht);;All Files (*.*)</source>
         <translation>PCSXR Hile Dosyaları (*.cht);;Tüm Dosyalar (*.*)</translation>
     </message>
@@ -18326,6 +18167,90 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
         <translation>Açık</translation>
     </message>
     <message>
+        <source>Enhanced %1 Widescreen Rendering</source>
+        <translation>Geliştirilmiş %1 Geniş Ekran Çizimi</translation>
+    </message>
+    <message>
+        <source>Automatically enabled when widescreen rendering is enabled and the aspect ratio is %1.</source>
+        <translation>Geniş ekran çizimi açık ve en boy oranı %1 ise otomatik olarak etkinleşir.</translation>
+    </message>
+    <message>
+        <source>%1 Aspect Ratio</source>
+        <translation>%1 En Boy Oranı</translation>
+    </message>
+    <message>
+        <source>Sets the aspect ratio to %1 when enabled.</source>
+        <translation>Etkinleştirildiğinde en boy oranını %1 olarak ayarlar.</translation>
+    </message>
+    <message>
+        <source>Enhanced Widescreen Rendering</source>
+        <translation>Geliştirilmiş Geniş Ekran Çizimi</translation>
+    </message>
+    <message>
+        <source>Disables built-in widescreen rendering when enabled.</source>
+        <translation>Etkinleştirildiğinde yerleşik geniş ekran çizimini devre dışı bırakır.</translation>
+    </message>
+    <message>
+        <source>Enabled by PGXP</source>
+        <translation>PGXP ile Etkinleşir</translation>
+    </message>
+    <message>
+        <source>Automatically enabled when PGXP geometry correction is enabled.</source>
+        <translation>PGXP geometri düzeltmesi açıldığında otomatik olarak etkinleşir.</translation>
+    </message>
+    <message>
+        <source>Enables %1 RAM</source>
+        <translation>%1 RAM'i Etkinleştirir</translation>
+    </message>
+    <message>
+        <source>Increases the console RAM size when enabled.</source>
+        <translation>Etkinleştirildiğinde konsolun RAM kapasitesini artırır.</translation>
+    </message>
+    <message>
+        <source>Enables %1 VRAM</source>
+        <translation>%1 VRAM'i Etkinleştirir</translation>
+    </message>
+    <message>
+        <source>Increases the video RAM size when enabled.</source>
+        <translation>Etkinleştirildiğinde video belleğinin kapasitesini artırır.</translation>
+    </message>
+    <message>
+        <source>%1% Overclock</source>
+        <translation>Hız Aşırtma (%1%)</translation>
+    </message>
+    <message>
+        <source>Overclocks the emulated CPU when enabled, unless an overclock is already set.</source>
+        <translation>Etkinleştirildiğinde, daha önce bir hız aşırtma ayarlanmadıysa taklit edilen işlemcinin saat hızını artırır.</translation>
+    </message>
+    <message>
+        <source>Enables PGXP Projection Precision</source>
+        <translation>PGXP Projeksiyon Hassasiyetini Korumayı Etkinleştirir</translation>
+    </message>
+    <message>
+        <source>Enables PGXP preserve projection floating point precision when enabled.</source>
+        <translation>Etkinleştirildiğinde PGXP projeksiyon hesaplamalarının kayan nokta hassasiyetini korur.</translation>
+    </message>
+    <message>
+        <source>Enables Idle Timeout Scaling</source>
+        <translation>Boşta Kalma Zaman Aşımı Ölçeklemesini Etkinleştirir</translation>
+    </message>
+    <message>
+        <source>Enables idle fast forwarding and idle timeout scaling when enabled.</source>
+        <translation>Etkinleştirildiğinde yeniden derleyicide bekleme döngülerini hızlandırır ve boşta kalma zaman aşımını ölçekler.</translation>
+    </message>
+    <message>
+        <source>Restricted in Hardcore Mode</source>
+        <translation>Hardcore Modunda Kısıtlı</translation>
+    </message>
+    <message>
+        <source>This patch cannot be used in RetroAchievements hardcore mode.</source>
+        <translation>Bu yama RetroAchievements Hardcore modunda kullanılamaz.</translation>
+    </message>
+    <message>
+        <source>&lt;strong&gt;Author: &lt;/strong&gt;%1</source>
+        <translation>&lt;strong&gt;Yazar: &lt;/strong&gt;%1</translation>
+    </message>
+    <message>
         <source>Edit Patch</source>
         <translation>Yamayı Düzenle</translation>
     </message>
@@ -18334,24 +18259,8 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
         <translation>Yamayı Kaldır</translation>
     </message>
     <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Author: &lt;/span&gt;Patch Author&lt;/p&gt;&lt;p&gt;Description would go here&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Yazar: &lt;/span&gt;Yama Yazarı&lt;/p&gt;&lt;p&gt;Burada açıklama gösterilir&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
-    </message>
-    <message>
-        <source>Patch Title</source>
-        <translation>Yama İsmi</translation>
-    </message>
-    <message>
-        <source>&lt;strong&gt;Author: &lt;/strong&gt;%1%2&lt;br&gt;%3</source>
-        <translation>&lt;strong&gt;Yazar: &lt;/strong&gt;%1%2&lt;br&gt;%3</translation>
-    </message>
-    <message>
         <source>Unknown</source>
         <translation>Bilinmiyor</translation>
-    </message>
-    <message>
-        <source>&lt;br&gt;&lt;strong&gt;Not permitted in RetroAchievements hardcore mode.&lt;/strong&gt;</source>
-        <translation>&lt;br&gt;&lt;strong&gt;RetroAchievements Zor/Hardcore modunda izin verilmiyor.&lt;/strong&gt;</translation>
     </message>
     <message>
         <source>No description provided.</source>
@@ -18847,6 +18756,10 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
         <translation>Doku Önbelleğini Aç</translation>
     </message>
     <message>
+        <source>Load Replacements Asynchronously</source>
+        <translation>Değiştirme Dokularını Eşzamansız Yükle</translation>
+    </message>
+    <message>
         <source>Enable Texture Replacement</source>
         <translation>Doku Değiştirmeyi Aç</translation>
     </message>
@@ -19337,6 +19250,10 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
     <message>
         <source>Enables caching of guest textures, required for texture replacement. &lt;strong&gt;The texture cache is currently experimental, and may cause rendering errors in some games.&lt;/strong&gt;</source>
         <translation>Emüle edilen sistemin dokularını önbelleğe almayı etkinleştirir; doku değiştirme için gereklidir. &lt;strong&gt;Doku önbelleği şu anda deneyseldir ve bazı oyunlarda çizim hatalarına neden olabilir.&lt;/strong&gt;</translation>
+    </message>
+    <message>
+        <source>Loads replacement textures in the background, reducing stuttering at runtime. The original texture is shown for a few frames until the replacement has loaded.</source>
+        <translation>Değiştirme dokularını arka planda yükleyerek oyun sırasında takılmaları azaltır. Değiştirme dokusu yüklenene kadar birkaç kare boyunca orijinal doku gösterilir.</translation>
     </message>
     <message>
         <source>Enable Texture Replacements</source>
@@ -19905,6 +19822,10 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
     <message>
         <source>Toggle Texture Modulation Cropping</source>
         <translation>Doku Modülasyonu Kırpmasını Aç/Kapat</translation>
+    </message>
+    <message>
+        <source>Cycle Wireframe Mode</source>
+        <translation>Tel Kafes Modları Arasında Geçiş Yap</translation>
     </message>
     <message>
         <source>Record Single Frame GPU Trace</source>
@@ -21511,6 +21432,10 @@ Birden çok atama yapmak için Shift tuşunu basılı tutarak tıklayın.</trans
     <message>
         <source>Removes the disc from the emulated system.</source>
         <translation>Diski öykünülen sistemden çıkarır.</translation>
+    </message>
+    <message>
+        <source>Dump SPU Voices (Media Capture)</source>
+        <translation>SPU Ses Kanallarını Dışa Aktar (Medya Yakalama)</translation>
     </message>
     <message>
         <source>Takes a screenshot of the current content.</source>
@@ -23870,6 +23795,10 @@ Hata: {1}</translation>
         <translation>Doku modülasyonu kırpma özelliği devre dışı bırakıldı.</translation>
     </message>
     <message>
+        <source>Wireframe rendering set to {}.</source>
+        <translation>Tel kafes çizimi {} olarak ayarlandı.</translation>
+    </message>
+    <message>
         <source>PGXP Preserve Projection Precision is now enabled.</source>
         <translation>PGXP projeksiyon hassasiyetini koruma özelliği etkinleştirildi.</translation>
     </message>
@@ -24230,36 +24159,28 @@ Hata: {1}</translation>
         <translation>{0} bağlı bırakılıyor.</translation>
     </message>
     <message>
-        <source>Memory card {} present in save state but not in system.</source>
-        <translation>Durum kaydında {} numaralı hafıza kartı mevcut, ancak sistemde değil.</translation>
+        <source>Card {}: Not in system, creating temporary card.</source>
+        <translation>Kart {}: Sistemde yok, geçici kart oluşturuluyor.</translation>
     </message>
     <message>
-        <source>Creating temporary card.</source>
-        <translation>Geçici kart oluşturuluyor.</translation>
+        <source>Card {}: Not in system, ignoring card.</source>
+        <translation>Kart {}: Sistemde yok, kart yok sayılıyor.</translation>
     </message>
     <message>
-        <source>Memory card {} from save state does not match current card data.</source>
-        <translation>Durum kaydındaki {} numaralı hafıza kartı mevcut kart verileriyle eşleşmiyor.</translation>
+        <source>Card {}: Data does not match, simulating replugging.</source>
+        <translation>Kart {}: Veriler eşleşmiyor, kart çıkarılıp yeniden takılmış gibi yapılıyor.</translation>
     </message>
     <message>
-        <source>Simulating replugging. The game may not be able to handle this.</source>
-        <translation>Kart çıkarılıp yeniden takılmış gibi davranılıyor. Oyun bunu desteklemeyebilir.</translation>
+        <source>Card {}: Not in save state, removing card.</source>
+        <translation>Kart {}: Durum kaydında yok, kart çıkarılıyor.</translation>
     </message>
     <message>
-        <source>Ignoring card.</source>
-        <translation>Kart yok sayılıyor.</translation>
+        <source>Card {}: Not in save state, replugging card.</source>
+        <translation>Kart {}: Durum kaydında yok, kart yeniden takılıyor.</translation>
     </message>
     <message>
-        <source>Memory card {} present in system but not in save state.</source>
-        <translation>Sistemde {} numaralı hafıza kartı mevcut, ancak durum kaydında değil.</translation>
-    </message>
-    <message>
-        <source>Removing card.</source>
-        <translation>Kart çıkarılıyor.</translation>
-    </message>
-    <message>
-        <source>Replugging card.</source>
-        <translation>Kart yeniden takılıyor.</translation>
+        <source>Memory cards changed by save state.</source>
+        <translation>Hafıza kartları durum kaydı yüklenirken değişti.</translation>
     </message>
 </context>
 <context>
@@ -26089,6 +26010,76 @@ Bu dizini oluşturmak istiyor musunuz?</translation>
         <translation>Port 1 Ve Port 2&apos;de</translation>
     </message>
     <message>
+        <source>Maximum (Safer)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>Maksimum (Daha Güvenli)</translation>
+    </message>
+    <message>
+        <source>None (Double Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>Hız Artışı Yok (Çift Hız)</translation>
+    </message>
+    <message>
+        <source>2x (Quad Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>2x (Dört Kat Hız)</translation>
+    </message>
+    <message>
+        <source>3x (6x Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>3x (6 Kat Hız)</translation>
+    </message>
+    <message>
+        <source>4x (8x Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>4x (8 Kat Hız)</translation>
+    </message>
+    <message>
+        <source>5x (10x Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>5x (10 Kat Hız)</translation>
+    </message>
+    <message>
+        <source>6x (12x Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>6x (12 Kat Hız)</translation>
+    </message>
+    <message>
+        <source>Maximum (Safer)</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>Maksimum (Daha Güvenli)</translation>
+    </message>
+    <message>
+        <source>None (Normal Speed)</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>Hız Artışı Yok (Normal Hız)</translation>
+    </message>
+    <message>
+        <source>2x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>2x</translation>
+    </message>
+    <message>
+        <source>3x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>3x</translation>
+    </message>
+    <message>
+        <source>4x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>4x</translation>
+    </message>
+    <message>
+        <source>5x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>5x</translation>
+    </message>
+    <message>
+        <source>6x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>6x</translation>
+    </message>
+    <message>
         <source>Uncompressed</source>
         <comment>SaveStateCompressionMode</comment>
         <translation>Sıkıştırmasız</translation>
@@ -27080,18 +27071,6 @@ SBI dosyasının adı disk kalıbının adıyla aynı olmalıdır.</translation>
         <translation>Bu durum kaydı farklı bir konsol bölgesiyle oluşturulmuştur ve kararsız çalışabilir.</translation>
     </message>
     <message>
-        <source>CPU Overclock Changed</source>
-        <translation>İşlemci Hız Aşırtması Değiştirildi</translation>
-    </message>
-    <message>
-        <source>The save state does not match the current configuration.
-Save State: {0}%
-Configuration: {1}%</source>
-        <translation>Durum kaydı mevcut yapılandırmayla eşleşmiyor.
-Durum Kaydı: %{0}
-Yapılandırma: %{1}</translation>
-    </message>
-    <message>
         <source>Runahead Disabled</source>
         <translation>İleriyi Hesaplama Devre Dışı</translation>
     </message>
@@ -27172,12 +27151,16 @@ Mevcut disk kalıbı kullanılıyor. Bu durum kararlılık sorunlarına neden ol
         <translation>Ekran koruyucunun çalışmasına izin verilemedi</translation>
     </message>
     <message>
-        <source>Memory Card Slot {}</source>
-        <translation>Hafıza Kartı Yuvası {}</translation>
+        <source>Slot {}: {}</source>
+        <translation>Yuva {}: {}</translation>
     </message>
     <message>
-        <source>Card changed to {}.</source>
-        <translation>Kart {} olarak değiştirildi.</translation>
+        <source>Memory cards changed.</source>
+        <translation>Hafıza kartları değişti.</translation>
+    </message>
+    <message>
+        <source>Memory Card Slot {}</source>
+        <translation>Hafıza Kartı Yuvası {}</translation>
     </message>
     <message>
         <source>Physical Disc</source>

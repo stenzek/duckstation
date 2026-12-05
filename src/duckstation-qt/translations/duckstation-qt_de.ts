@@ -1367,6 +1367,14 @@ Diese Sitzung startet im Offline-Modus.</translation>
         <translation>Erzwingt den Analogmodus für den Controller, wenn das Spiel gestartet/neu gestartet wird.</translation>
     </message>
     <message>
+        <source>Emulate Dual Analog (SCPH-1180)</source>
+        <translation>Dual Analog (SCPH-1180) emulieren</translation>
+    </message>
+    <message>
+        <source>Emulates the original Dual Analog controller, which lacks the configuration mode and vibration of the DualShock. Games cannot switch or lock analog mode, or use vibration.</source>
+        <translation>Emuliert den ursprünglichen Dual-Analog-Controller, der im Gegensatz zum DualShock weder einen Konfigurationsmodus noch eine Vibrationsfunktion hat. Spiele können den Analogmodus weder umschalten noch sperren und keine Vibration auslösen.</translation>
+    </message>
+    <message>
         <source>Use Left Analog for D-Pad in Digital Mode</source>
         <translation>Linken Analogstick im Digitalmodus für das Steuerkreuz verwenden</translation>
     </message>
@@ -1500,14 +1508,6 @@ Diese Sitzung startet im Offline-Modus.</translation>
     <message>
         <source>R2</source>
         <translation>R2</translation>
-    </message>
-    <message>
-        <source>L3</source>
-        <translation>L3</translation>
-    </message>
-    <message>
-        <source>R3</source>
-        <translation>R3</translation>
     </message>
     <message>
         <source>Left Stick Left</source>
@@ -3532,76 +3532,6 @@ Aktuelle Belegung: %s</translation>
         <translation>Synthwave</translation>
     </message>
     <message>
-        <source>None (Double Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[0]</comment>
-        <translation>Standard (2x Geschwindigkeit)</translation>
-    </message>
-    <message>
-        <source>2x (Quad Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[1]</comment>
-        <translation>2x (4x Geschwindigkeit)</translation>
-    </message>
-    <message>
-        <source>3x (6x Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[2]</comment>
-        <translation>3x (6x Geschwindigkeit)</translation>
-    </message>
-    <message>
-        <source>4x (8x Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[3]</comment>
-        <translation>4x (8x Geschwindigkeit)</translation>
-    </message>
-    <message>
-        <source>5x (10x Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[4]</comment>
-        <translation>5x (10x Geschwindigkeit)</translation>
-    </message>
-    <message>
-        <source>6x (12x Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[5]</comment>
-        <translation>6x (12x Geschwindigkeit)</translation>
-    </message>
-    <message>
-        <source>Maximum (Safer)</source>
-        <comment>settings_cdrom_read_speedup_entries[6]</comment>
-        <translation>Maximum (sicherer)</translation>
-    </message>
-    <message>
-        <source>None (Normal Speed)</source>
-        <comment>settings_cdrom_seek_speedup_entries[0]</comment>
-        <translation>Standard (1x Geschwindigkeit)</translation>
-    </message>
-    <message>
-        <source>2x</source>
-        <comment>settings_cdrom_seek_speedup_entries[1]</comment>
-        <translation>2x</translation>
-    </message>
-    <message>
-        <source>3x</source>
-        <comment>settings_cdrom_seek_speedup_entries[2]</comment>
-        <translation>3x</translation>
-    </message>
-    <message>
-        <source>4x</source>
-        <comment>settings_cdrom_seek_speedup_entries[3]</comment>
-        <translation>4x</translation>
-    </message>
-    <message>
-        <source>5x</source>
-        <comment>settings_cdrom_seek_speedup_entries[4]</comment>
-        <translation>5x</translation>
-    </message>
-    <message>
-        <source>6x</source>
-        <comment>settings_cdrom_seek_speedup_entries[5]</comment>
-        <translation>6x</translation>
-    </message>
-    <message>
-        <source>Maximum (Safer)</source>
-        <comment>settings_cdrom_seek_speedup_entries[6]</comment>
-        <translation>Maximum (sicherer)</translation>
-    </message>
-    <message>
         <source>Emulation</source>
         <comment>settings_tab_emulation</comment>
         <translation>Emulation</translation>
@@ -4583,6 +4513,11 @@ Aktuelle Belegung: %s</translation>
         <source>Shows the current controller state of the system in the bottom-left corner of the display.</source>
         <comment>settings_summary_show_inputs</comment>
         <translation>Zeigt den aktuellen Controllerzustand des Systems in der unteren linken Ecke des Bildschirms an.</translation>
+    </message>
+    <message>
+        <source>Move Screen</source>
+        <comment>touchscreen_controller_move_screen</comment>
+        <translation>Bildschirm verschieben</translation>
     </message>
     <message>
         <source>Move Left</source>
@@ -6667,6 +6602,16 @@ Spiele im BIN-Format mit mehreren Spuren benötigen zum Starten ein Cuesheet (.c
         <source>Selects the resolution scale that will be applied to the final image. 1x will downsample to the original console resolution.</source>
         <comment>settings_summary_downsample_scale</comment>
         <translation>Wählt die Auflösungsskala, die auf das Endbild angewendet wird. 1x skaliert auf die ursprüngliche Konsolenauflösung herunter.</translation>
+    </message>
+    <message>
+        <source>Load Replacements Asynchronously</source>
+        <comment>settings_async_texture_loading</comment>
+        <translation>Ersatztexturen asynchron laden</translation>
+    </message>
+    <message>
+        <source>Loads replacement textures in the background, reducing stuttering at runtime. The original texture is shown for a few frames until the replacement has loaded.</source>
+        <comment>settings_summary_async_texture_loading</comment>
+        <translation>Lädt Ersatztexturen im Hintergrund, um Ruckler zur Laufzeit zu reduzieren. Die ursprüngliche Textur bleibt einige Bilder lang sichtbar, bis die Ersatztextur geladen ist.</translation>
     </message>
     <message>
         <source>Enable Texture Dumping</source>
@@ -9886,14 +9831,6 @@ Wenn Sie diesen Cheat verwenden, wird er nicht wie erwartet funktionieren. Möch
         <translation>Beim Laden vorspulen</translation>
     </message>
     <message>
-        <source>Enable Clock Speed Control (Overclocking/Underclocking)</source>
-        <translation>Taktfrequenz-Steuerung aktivieren (Übertaktung/Untertaktung)</translation>
-    </message>
-    <message>
-        <source>100% (33.87MHz)</source>
-        <translation>100 % (33.87 MHz)</translation>
-    </message>
-    <message>
         <source>Enable Recompiler ICache</source>
         <translation>Recompiler-ICache aktivieren</translation>
     </message>
@@ -9914,30 +9851,6 @@ Wenn Sie diesen Cheat verwenden, wird er nicht wie erwartet funktionieren. Möch
         <translation>Standard (2x Geschwindigkeit)</translation>
     </message>
     <message>
-        <source>2x (Quad Speed)</source>
-        <translation>2x (4x Geschwindigkeit)</translation>
-    </message>
-    <message>
-        <source>3x (6x Speed)</source>
-        <translation>3x (6x Geschwindigkeit)</translation>
-    </message>
-    <message>
-        <source>4x (8x Speed)</source>
-        <translation>4x (8x Geschwindigkeit)</translation>
-    </message>
-    <message>
-        <source>5x (10x Speed)</source>
-        <translation>5x (10x Geschwindigkeit)</translation>
-    </message>
-    <message>
-        <source>6x (12x Speed)</source>
-        <translation>6x (12x Geschwindigkeit)</translation>
-    </message>
-    <message>
-        <source>Maximum (Safer)</source>
-        <translation>Maximum (sicherer)</translation>
-    </message>
-    <message>
         <source>Switch to Next Disc on Stop</source>
         <translation>Beim Anhalten zur nächsten Disc wechseln</translation>
     </message>
@@ -9954,26 +9867,6 @@ Wenn Sie diesen Cheat verwenden, wird er nicht wie erwartet funktionieren. Möch
         <translation>Standard (1x Geschwindigkeit)</translation>
     </message>
     <message>
-        <source>2x</source>
-        <translation>2x</translation>
-    </message>
-    <message>
-        <source>3x</source>
-        <translation>3x</translation>
-    </message>
-    <message>
-        <source>4x</source>
-        <translation>4x</translation>
-    </message>
-    <message>
-        <source>5x</source>
-        <translation>5x</translation>
-    </message>
-    <message>
-        <source>6x</source>
-        <translation>6x</translation>
-    </message>
-    <message>
         <source>Apply Image Patches</source>
         <translation>Image-Patches verwenden</translation>
     </message>
@@ -9984,6 +9877,10 @@ Wenn Sie diesen Cheat verwenden, wird er nicht wie erwartet funktionieren. Möch
     <message>
         <source>Execution Mode:</source>
         <translation>Ausführmodus:</translation>
+    </message>
+    <message>
+        <source>Enable Overclock</source>
+        <translation>Übertaktung aktivieren</translation>
     </message>
     <message>
         <source>Preload Image to RAM</source>
@@ -10050,8 +9947,8 @@ Wenn Sie diesen Cheat verwenden, wird er nicht wie erwartet funktionieren. Möch
         <translation>Bestimmt, wie die emulierte CPU Befehle ausführt.</translation>
     </message>
     <message>
-        <source>When this option is chosen, the clock speed set below will be used.</source>
-        <translation>Wenn diese Option ausgewählt ist, wird die unten eingestellte Taktfrequenz verwendet.</translation>
+        <source>%1 MHz</source>
+        <translation>%1 MHz</translation>
     </message>
     <message>
         <source>Overclocking Percentage</source>
@@ -10060,10 +9957,6 @@ Wenn Sie diesen Cheat verwenden, wird er nicht wie erwartet funktionieren. Möch
     <message>
         <source>100%</source>
         <translation>100%</translation>
-    </message>
-    <message>
-        <source>Selects the percentage of the normal clock speed the emulated hardware will run at.</source>
-        <translation>Legt fest, mit welchem Prozentsatz der normalen Taktfrequenz die emulierte Hardware läuft.</translation>
     </message>
     <message>
         <source>Simulates stalls in the recompilers when the emulated CPU would have to fetch instructions into its cache. Makes games run closer to their console framerate, at a small cost to performance. Interpreter mode always simulates the instruction cache.</source>
@@ -10094,6 +9987,14 @@ Wenn Sie diesen Cheat verwenden, wird er nicht wie erwartet funktionieren. Möch
         <translation>Installierter RAM</translation>
     </message>
     <message>
+        <source>When enabled, the emulated hardware runs at the selected percentage of its normal clock speed. Values below 100% underclock the console.</source>
+        <translation>Wenn diese Einstellung aktiviert ist, läuft die emulierte Hardware mit dem gewählten Prozentsatz ihrer normalen Taktfrequenz. Werte unter 100 % takten die Konsole herunter.</translation>
+    </message>
+    <message>
+        <source>Selects the percentage of the normal clock speed the emulated hardware will run at. Choose a preset or type any value from 10% to 1000%.</source>
+        <translation>Legt fest, mit welchem Prozentsatz der normalen Taktfrequenz die emulierte Hardware läuft. Wählen Sie eine Vorgabe aus oder geben Sie einen beliebigen Wert zwischen 10 % und 1000 % ein.</translation>
+    </message>
+    <message>
         <source>Reduces the simulated time for the CD-ROM sled to move to different areas of the disc. Can improve loading times, but crash games which do not expect the CD-ROM to operate faster.</source>
         <translation>Verringert die simulierte Zeit, die der CD-ROM-Schlitten benötigt, um sich zu verschiedenen Bereichen der CD zu bewegen. Dies kann die Ladezeiten verkürzen, aber Spiele zum Absturz bringen, die nicht erwarten, dass die CD-ROM schneller reagiert.</translation>
     </message>
@@ -10108,10 +10009,6 @@ Wenn Sie diesen Cheat verwenden, wird er nicht wie erwartet funktionieren. Möch
     <message>
         <source>CPU Overclocking Warning</source>
         <translation>Warnung zur CPU-Übertaktung</translation>
-    </message>
-    <message>
-        <source>%1% (%2MHz)</source>
-        <translation>%1% (%2MHz)</translation>
     </message>
 </context>
 <context>
@@ -12362,6 +12259,10 @@ Diese Datei kann mehrere Gigabyte groß sein, achte also auf die Abnutzung der S
         <translation>Vorspulen von Warteschleifen im Recompiler aktivieren</translation>
     </message>
     <message>
+        <source>Auto-Enable PGXP Patches</source>
+        <translation>PGXP-Patches automatisch aktivieren</translation>
+    </message>
+    <message>
         <source>CD-ROM Mechacon Version</source>
         <translation>CD-ROM-Mechacon-Version</translation>
     </message>
@@ -12578,22 +12479,6 @@ Wenn Sie auf Zurücksetzen klicken, wird die Seriennummer wieder auf den aus dem
         <translation>Normalgeschwindigkeit:</translation>
     </message>
     <message>
-        <source>%</source>
-        <translation>%</translation>
-    </message>
-    <message>
-        <source>Reset Normal Speed</source>
-        <translation>Normalgeschwindigkeit zurücksetzen</translation>
-    </message>
-    <message>
-        <source>Reset Fast Forward Speed</source>
-        <translation>Schnellvorlaufgeschwindigkeit zurücksetzen</translation>
-    </message>
-    <message>
-        <source>Reset Turbo Speed</source>
-        <translation>Turbogeschwindigkeit zurücksetzen</translation>
-    </message>
-    <message>
         <source>Latency Control</source>
         <translation>Latenzsteuerung</translation>
     </message>
@@ -12682,14 +12567,6 @@ Wenn Sie auf Zurücksetzen klicken, wird die Seriennummer wieder auf den aus dem
         <translation>Für analoge Eingabe aktivieren</translation>
     </message>
     <message>
-        <source>N/A</source>
-        <translation>k. A.</translation>
-    </message>
-    <message>
-        <source>% (Normal Speed)</source>
-        <translation>% (Normalgeschwindigkeit)</translation>
-    </message>
-    <message>
         <source>Emulation Speed</source>
         <translation>Emulationsgeschwindigkeit</translation>
     </message>
@@ -12764,6 +12641,10 @@ Wenn Sie auf Zurücksetzen klicken, wird die Seriennummer wieder auf den aus dem
         <translation>Aktiv</translation>
     </message>
     <message>
+        <source>100% (Normal Speed)</source>
+        <translation>100 % (Normalgeschwindigkeit)</translation>
+    </message>
+    <message>
         <source>Reduces input latency by delaying the start of frame until closer to the presentation time. This may cause dropped frames on slower systems with higher frame time variance, if the buffer size is not sufficient.</source>
         <translation>Reduziert die Eingabelatenz, indem der Start des Frames näher an die Ausgabezeit verschoben wird. Dies kann auf langsameren Systemen mit stärker schwankender Framezeit zu ausgelassenen Frames führen, wenn die Puffergröße nicht ausreicht.</translation>
     </message>
@@ -12822,14 +12703,6 @@ Wenn Sie auf Zurücksetzen klicken, wird die Seriennummer wieder auf den aus dem
     <message>
         <source>Simulates the system ahead of time and rolls back/replays to reduce input lag. Very high system requirements.</source>
         <translation>Simuliert das System im Voraus und setzt den Zustand zurück bzw. führt die Simulation erneut aus, um die Eingabeverzögerung zu reduzieren. Sehr hohe Systemanforderungen.</translation>
-    </message>
-    <message>
-        <source>Use Global Setting [Unlimited]</source>
-        <translation>Globale Einstellung verwenden [Unbeschränkt]</translation>
-    </message>
-    <message>
-        <source>Use Global Setting [%1%]</source>
-        <translation>Globale Einstellung verwenden [%1%]</translation>
     </message>
     <message>
         <source>Unlimited</source>
@@ -12994,20 +12867,8 @@ Wenn Sie auf Zurücksetzen klicken, wird die Seriennummer wieder auf den aus dem
         <translation>2x</translation>
     </message>
     <message>
-        <source>2x (Quad Speed)</source>
-        <translation>2x (4x Geschwindigkeit)</translation>
-    </message>
-    <message>
         <source>3 Frames</source>
         <translation>3 Bilder</translation>
-    </message>
-    <message>
-        <source>3x</source>
-        <translation>3x</translation>
-    </message>
-    <message>
-        <source>3x (6x Speed)</source>
-        <translation>3x (6x Geschwindigkeit)</translation>
     </message>
     <message>
         <source>3x (for 720p)</source>
@@ -13022,20 +12883,8 @@ Wenn Sie auf Zurücksetzen klicken, wird die Seriennummer wieder auf den aus dem
         <translation>4x</translation>
     </message>
     <message>
-        <source>4x (8x Speed)</source>
-        <translation>4x (8x Geschwindigkeit)</translation>
-    </message>
-    <message>
         <source>5 Frames</source>
         <translation>5 Bilder</translation>
-    </message>
-    <message>
-        <source>5x</source>
-        <translation>5x</translation>
-    </message>
-    <message>
-        <source>5x (10x Speed)</source>
-        <translation>5x (10x Geschwindigkeit)</translation>
     </message>
     <message>
         <source>5x (for 1080p)</source>
@@ -13044,14 +12893,6 @@ Wenn Sie auf Zurücksetzen klicken, wird die Seriennummer wieder auf den aus dem
     <message>
         <source>6 Frames</source>
         <translation>6 Bilder</translation>
-    </message>
-    <message>
-        <source>6x</source>
-        <translation>6x</translation>
-    </message>
-    <message>
-        <source>6x (12x Speed)</source>
-        <translation>6x (12x Geschwindigkeit)</translation>
     </message>
     <message>
         <source>6x (for 1440p)</source>
@@ -13897,6 +13738,10 @@ Fehler war:
         <translation>Geräte aus den Spielständen laden</translation>
     </message>
     <message>
+        <source>Load Replacements Asynchronously</source>
+        <translation>Ersatztexturen asynchron laden</translation>
+    </message>
+    <message>
         <source>Load Resume State</source>
         <translation>Fortsetzungs-Spielstand laden</translation>
     </message>
@@ -13907,6 +13752,10 @@ Fehler war:
     <message>
         <source>Loads all replacement texture to RAM, reducing stuttering at runtime.</source>
         <translation>Lädt alle Ersatztexturen in den RAM und reduziert so Ruckler zur Laufzeit.</translation>
+    </message>
+    <message>
+        <source>Loads replacement textures in the background, reducing stuttering at runtime.</source>
+        <translation>Lädt Ersatztexturen im Hintergrund, um Ruckler zur Laufzeit zu reduzieren.</translation>
     </message>
     <message>
         <source>Loads the game image into RAM. Useful for network paths that may become unreliable during gameplay.</source>
@@ -15105,10 +14954,6 @@ Bitte überprüfen Sie Ihren Benutzernamen und Ihr Passwort und versuchen Sie es
         <translation>Makro {}</translation>
     </message>
     <message>
-        <source>Maximum (Safer)</source>
-        <translation>Maximum (sicherer)</translation>
-    </message>
-    <message>
         <source>Maximum Read Speedup Cycles</source>
         <translation>Maximale Zyklen für Lese-Beschleunigung</translation>
     </message>
@@ -15247,14 +15092,6 @@ Bitte überprüfen Sie Ihren Benutzernamen und Ihr Passwort und versuchen Sie es
     <message>
         <source>None</source>
         <translation>Keine</translation>
-    </message>
-    <message>
-        <source>None (Double Speed)</source>
-        <translation>Standard (2x Geschwindigkeit)</translation>
-    </message>
-    <message>
-        <source>None (Normal Speed)</source>
-        <translation>Standard (1x Geschwindigkeit)</translation>
     </message>
     <message>
         <source>Normalize Depth Scale</source>
@@ -17463,6 +17300,10 @@ Möchten Sie Cheats jetzt aktivieren?</translation>
 %1</translation>
     </message>
     <message>
+        <source>No cheats are available for this game.</source>
+        <translation>Für dieses Spiel sind keine Cheats verfügbar.</translation>
+    </message>
+    <message>
         <source>PCSXR Cheat Files (*.cht);;All Files (*.*)</source>
         <translation>PCSXR-Cheatdateien (*.cht);;Alle Dateien (*.*)</translation>
     </message>
@@ -18378,6 +18219,90 @@ Rekursives Durchsuchen benötigt mehr Zeit, erkennt allerdings auch Dateien in U
         <translation>Aktiviert</translation>
     </message>
     <message>
+        <source>Enhanced %1 Widescreen Rendering</source>
+        <translation>Verbesserte Breitbilddarstellung in %1</translation>
+    </message>
+    <message>
+        <source>Automatically enabled when widescreen rendering is enabled and the aspect ratio is %1.</source>
+        <translation>Wird automatisch aktiviert, wenn die Breitbilddarstellung eingeschaltet ist und das Seitenverhältnis %1 beträgt.</translation>
+    </message>
+    <message>
+        <source>%1 Aspect Ratio</source>
+        <translation>Seitenverhältnis %1</translation>
+    </message>
+    <message>
+        <source>Sets the aspect ratio to %1 when enabled.</source>
+        <translation>Stellt das Seitenverhältnis auf %1 ein, wenn der Patch aktiviert ist.</translation>
+    </message>
+    <message>
+        <source>Enhanced Widescreen Rendering</source>
+        <translation>Verbesserte Breitbilddarstellung</translation>
+    </message>
+    <message>
+        <source>Disables built-in widescreen rendering when enabled.</source>
+        <translation>Deaktiviert die integrierte Breitbilddarstellung, wenn der Patch aktiviert ist.</translation>
+    </message>
+    <message>
+        <source>Enabled by PGXP</source>
+        <translation>Aktivierung durch PGXP</translation>
+    </message>
+    <message>
+        <source>Automatically enabled when PGXP geometry correction is enabled.</source>
+        <translation>Wird automatisch aktiviert, wenn die PGXP-Geometriekorrektur eingeschaltet ist.</translation>
+    </message>
+    <message>
+        <source>Enables %1 RAM</source>
+        <translation>Aktiviert %1 RAM</translation>
+    </message>
+    <message>
+        <source>Increases the console RAM size when enabled.</source>
+        <translation>Vergrößert den Arbeitsspeicher der Konsole, wenn der Patch aktiviert ist.</translation>
+    </message>
+    <message>
+        <source>Enables %1 VRAM</source>
+        <translation>Aktiviert %1 VRAM</translation>
+    </message>
+    <message>
+        <source>Increases the video RAM size when enabled.</source>
+        <translation>Vergrößert den Grafikspeicher, wenn der Patch aktiviert ist.</translation>
+    </message>
+    <message>
+        <source>%1% Overclock</source>
+        <translation>Übertaktung auf %1 %</translation>
+    </message>
+    <message>
+        <source>Overclocks the emulated CPU when enabled, unless an overclock is already set.</source>
+        <translation>Übertaktet die emulierte CPU, wenn der Patch aktiviert ist und noch keine Übertaktung eingestellt wurde.</translation>
+    </message>
+    <message>
+        <source>Enables PGXP Projection Precision</source>
+        <translation>Aktiviert den Erhalt der PGXP-Projektionsgenauigkeit</translation>
+    </message>
+    <message>
+        <source>Enables PGXP preserve projection floating point precision when enabled.</source>
+        <translation>Behält bei PGXP-Projektionen die Gleitkommagenauigkeit bei, wenn der Patch aktiviert ist.</translation>
+    </message>
+    <message>
+        <source>Enables Idle Timeout Scaling</source>
+        <translation>Aktiviert die Skalierung des Zeitlimits für Warteschleifen</translation>
+    </message>
+    <message>
+        <source>Enables idle fast forwarding and idle timeout scaling when enabled.</source>
+        <translation>Beschleunigt Leerlaufschleifen und skaliert das Zeitlimit für Warteschleifen, wenn der Patch aktiviert ist.</translation>
+    </message>
+    <message>
+        <source>Restricted in Hardcore Mode</source>
+        <translation>Im Hardcore-Modus eingeschränkt</translation>
+    </message>
+    <message>
+        <source>This patch cannot be used in RetroAchievements hardcore mode.</source>
+        <translation>Dieser Patch kann im Hardcore-Modus von RetroAchievements nicht verwendet werden.</translation>
+    </message>
+    <message>
+        <source>&lt;strong&gt;Author: &lt;/strong&gt;%1</source>
+        <translation>&lt;strong&gt;Autor: &lt;/strong&gt;%1</translation>
+    </message>
+    <message>
         <source>Edit Patch</source>
         <translation>Patch bearbeiten</translation>
     </message>
@@ -18386,24 +18311,8 @@ Rekursives Durchsuchen benötigt mehr Zeit, erkennt allerdings auch Dateien in U
         <translation>Patch entfernen</translation>
     </message>
     <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Author: &lt;/span&gt;Patch Author&lt;/p&gt;&lt;p&gt;Description would go here&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Autor: &lt;/span&gt;Patch Author&lt;/p&gt;&lt;p&gt;Hier würde die Beschreibung stehen&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
-    </message>
-    <message>
-        <source>Patch Title</source>
-        <translation>Patch-Titel</translation>
-    </message>
-    <message>
-        <source>&lt;strong&gt;Author: &lt;/strong&gt;%1%2&lt;br&gt;%3</source>
-        <translation>&lt;strong&gt;Autor: &lt;/strong&gt;%1%2&lt;br&gt;%3</translation>
-    </message>
-    <message>
         <source>Unknown</source>
         <translation>Unbekannt</translation>
-    </message>
-    <message>
-        <source>&lt;br&gt;&lt;strong&gt;Not permitted in RetroAchievements hardcore mode.&lt;/strong&gt;</source>
-        <translation>&lt;br&gt;&lt;strong&gt;Im Hardcore-Modus von RetroAchievements nicht erlaubt.&lt;/strong&gt;</translation>
     </message>
     <message>
         <source>No description provided.</source>
@@ -18929,6 +18838,10 @@ Rekursives Durchsuchen benötigt mehr Zeit, erkennt allerdings auch Dateien in U
         <translation>Texturersetzungen vorladen</translation>
     </message>
     <message>
+        <source>Load Replacements Asynchronously</source>
+        <translation>Ersatztexturen asynchron laden</translation>
+    </message>
+    <message>
         <source>Enable Texture Replacement</source>
         <translation>Texturersetzungen aktivieren</translation>
     </message>
@@ -19399,6 +19312,10 @@ Rekursives Durchsuchen benötigt mehr Zeit, erkennt allerdings auch Dateien in U
     <message>
         <source>Loads all replacement texture to RAM, reducing stuttering at runtime.</source>
         <translation>Lädt alle Ersatztexturen in den RAM und reduziert so Ruckler zur Laufzeit.</translation>
+    </message>
+    <message>
+        <source>Loads replacement textures in the background, reducing stuttering at runtime. The original texture is shown for a few frames until the replacement has loaded.</source>
+        <translation>Lädt Ersatztexturen im Hintergrund, um Ruckler zur Laufzeit zu reduzieren. Die ursprüngliche Textur bleibt einige Bilder lang sichtbar, bis die Ersatztextur geladen ist.</translation>
     </message>
     <message>
         <source>Enable Texture Replacements</source>
@@ -20053,6 +19970,10 @@ Rekursives Durchsuchen benötigt mehr Zeit, erkennt allerdings auch Dateien in U
     <message>
         <source>Toggle Texture Modulation Cropping</source>
         <translation>Texturmodulations-Zuschnitt umschalten</translation>
+    </message>
+    <message>
+        <source>Cycle Wireframe Mode</source>
+        <translation>Drahtgittermodus wechseln</translation>
     </message>
     <message>
         <source>Record Single Frame GPU Trace</source>
@@ -21496,6 +21417,10 @@ Mit Umschalt+Klick mehrere Belegungen festlegen.</translation>
     <message>
         <source>&amp;Debugging</source>
         <translation>&amp;Fehlersuche</translation>
+    </message>
+    <message>
+        <source>Dump SPU Voices (Media Capture)</source>
+        <translation>SPU-Stimmen als Dateien ausgeben (Medienaufnahme)</translation>
     </message>
     <message>
         <source>Enable &amp;Safe Mode</source>
@@ -23931,6 +23856,10 @@ Fehler: {1}</translation>
         <translation>Das Abschneiden der Texturmodulation ist jetzt deaktiviert.</translation>
     </message>
     <message>
+        <source>Wireframe rendering set to {}.</source>
+        <translation>Drahtgitterdarstellung wurde auf {} eingestellt.</translation>
+    </message>
+    <message>
         <source>CD Audio Muted.</source>
         <translation>CD-Audio-Stummschaltung aktiviert.</translation>
     </message>
@@ -24297,36 +24226,28 @@ Fehler: {1}</translation>
         <translation>{0} bleibt verbunden.</translation>
     </message>
     <message>
-        <source>Memory card {} present in save state but not in system.</source>
-        <translation>Speicherkarte {} ist im Speicherstand vorhanden, aber nicht im System.</translation>
+        <source>Card {}: Not in system, creating temporary card.</source>
+        <translation>Speicherkarte {}: Nicht im System vorhanden. Eine temporäre Karte wird erstellt.</translation>
     </message>
     <message>
-        <source>Creating temporary card.</source>
-        <translation>Temporäre Speicherkarte wird erstellt.</translation>
+        <source>Card {}: Not in system, ignoring card.</source>
+        <translation>Speicherkarte {}: Nicht im System vorhanden. Die Karte wird ignoriert.</translation>
     </message>
     <message>
-        <source>Memory card {} from save state does not match current card data.</source>
-        <translation>Speicherkarte {} aus dem Speicherstand stimmt nicht mit den aktuellen Speicherkartendaten überein.</translation>
+        <source>Card {}: Data does not match, simulating replugging.</source>
+        <translation>Speicherkarte {}: Die Daten stimmen nicht überein. Das erneute Einstecken wird simuliert.</translation>
     </message>
     <message>
-        <source>Simulating replugging. The game may not be able to handle this.</source>
-        <translation>Das erneute Einstecken wird simuliert. Das Spiel kann damit möglicherweise nicht umgehen.</translation>
+        <source>Card {}: Not in save state, removing card.</source>
+        <translation>Speicherkarte {}: Im Speicherstand nicht vorhanden. Die Karte wird entfernt.</translation>
     </message>
     <message>
-        <source>Ignoring card.</source>
-        <translation>Karte wird ignoriert.</translation>
+        <source>Card {}: Not in save state, replugging card.</source>
+        <translation>Speicherkarte {}: Im Speicherstand nicht vorhanden. Die Karte wird erneut eingesteckt.</translation>
     </message>
     <message>
-        <source>Memory card {} present in system but not in save state.</source>
-        <translation>Speicherkarte {} ist im System vorhanden, aber nicht im Speicherstand.</translation>
-    </message>
-    <message>
-        <source>Removing card.</source>
-        <translation>Karte wird entfernt.</translation>
-    </message>
-    <message>
-        <source>Replugging card.</source>
-        <translation>Karte wird erneut eingesteckt.</translation>
+        <source>Memory cards changed by save state.</source>
+        <translation>Speicherkarten wurden durch den Speicherstand geändert.</translation>
     </message>
 </context>
 <context>
@@ -26156,6 +26077,76 @@ Möchten Sie dieses Verzeichnis erstellen?</translation>
         <translation>An den Anschlüssen 1 und 2 aktivieren</translation>
     </message>
     <message>
+        <source>Maximum (Safer)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>Maximum (sicherer)</translation>
+    </message>
+    <message>
+        <source>None (Double Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>Keine (doppelte Geschwindigkeit)</translation>
+    </message>
+    <message>
+        <source>2x (Quad Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>2x (4x Geschwindigkeit)</translation>
+    </message>
+    <message>
+        <source>3x (6x Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>3x (6x Geschwindigkeit)</translation>
+    </message>
+    <message>
+        <source>4x (8x Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>4x (8x Geschwindigkeit)</translation>
+    </message>
+    <message>
+        <source>5x (10x Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>5x (10x Geschwindigkeit)</translation>
+    </message>
+    <message>
+        <source>6x (12x Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>6x (12x Geschwindigkeit)</translation>
+    </message>
+    <message>
+        <source>Maximum (Safer)</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>Maximum (sicherer)</translation>
+    </message>
+    <message>
+        <source>None (Normal Speed)</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>Keine (einfache Geschwindigkeit)</translation>
+    </message>
+    <message>
+        <source>2x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>2x</translation>
+    </message>
+    <message>
+        <source>3x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>3x</translation>
+    </message>
+    <message>
+        <source>4x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>4x</translation>
+    </message>
+    <message>
+        <source>5x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>5x</translation>
+    </message>
+    <message>
+        <source>6x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>6x</translation>
+    </message>
+    <message>
         <source>Uncompressed</source>
         <comment>SaveStateCompressionMode</comment>
         <translation>Unkomprimiert</translation>
@@ -27026,18 +27017,6 @@ Möchten Sie fortfahren?</translation>
         <translation>Dieser Speicherstand wurde mit einem anderen BIOS erstellt. Dies kann zu Stabilitätsproblemen führen.</translation>
     </message>
     <message>
-        <source>CPU Overclock Changed</source>
-        <translation>CPU-Übertaktung geändert</translation>
-    </message>
-    <message>
-        <source>The save state does not match the current configuration.
-Save State: {0}%
-Configuration: {1}%</source>
-        <translation>Der Speicherstand stimmt nicht mit der aktuellen Konfiguration überein.
-Speicherstand: {0}%
-Konfiguration: {1}%</translation>
-    </message>
-    <message>
         <source>Unknown BIOS</source>
         <translation>Unbekanntes BIOS</translation>
     </message>
@@ -27128,12 +27107,16 @@ Das aktuelle CD-Image wird verwendet; dies kann zu Instabilität führen.</trans
         <translation>Bildschirmschoner konnte nicht wieder aktiviert werden</translation>
     </message>
     <message>
-        <source>Memory Card Slot {}</source>
-        <translation>Speicherkarten-Slot {}</translation>
+        <source>Slot {}: {}</source>
+        <translation>Steckplatz {}: {}</translation>
     </message>
     <message>
-        <source>Card changed to {}.</source>
-        <translation>Karte geändert zu {}.</translation>
+        <source>Memory cards changed.</source>
+        <translation>Speicherkarten wurden geändert.</translation>
+    </message>
+    <message>
+        <source>Memory Card Slot {}</source>
+        <translation>Speicherkarten-Slot {}</translation>
     </message>
     <message>
         <source>Physical Disc</source>

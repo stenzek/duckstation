@@ -1367,6 +1367,14 @@ Denne session starter i offlinetilstand.</translation>
         <translation>Tvinger controlleren i analog tilstand, når spillet startes eller genstartes.</translation>
     </message>
     <message>
+        <source>Emulate Dual Analog (SCPH-1180)</source>
+        <translation>Emulér Dual Analog (SCPH-1180)</translation>
+    </message>
+    <message>
+        <source>Emulates the original Dual Analog controller, which lacks the configuration mode and vibration of the DualShock. Games cannot switch or lock analog mode, or use vibration.</source>
+        <translation>Emulerer den originale Dual Analog-controller, som mangler DualShock-controllerens konfigurationstilstand og vibration. Spil kan ikke skifte eller låse analog tilstand eller bruge vibration.</translation>
+    </message>
+    <message>
         <source>Use Left Analog for D-Pad in Digital Mode</source>
         <translation>Brug venstre analoge pind til retningsknapper i digital tilstand</translation>
     </message>
@@ -1516,14 +1524,6 @@ Denne session starter i offlinetilstand.</translation>
     <message>
         <source>R2</source>
         <translation>R2</translation>
-    </message>
-    <message>
-        <source>L3</source>
-        <translation>L3</translation>
-    </message>
-    <message>
-        <source>R3</source>
-        <translation>R3</translation>
     </message>
     <message>
         <source>Left Stick Left</source>
@@ -6210,6 +6210,11 @@ Spil med flere spor i bin-format kræver en cuesheet-fil (.cue) for at kunne sta
         <translation>Stryg for at styre højre pind</translation>
     </message>
     <message>
+        <source>Move Screen</source>
+        <comment>touchscreen_controller_move_screen</comment>
+        <translation>Flyt skærm</translation>
+    </message>
+    <message>
         <source>%1$s triggers %2$s</source>
         <comment>edit_macro_button_summary</comment>
         <translation>%1$s udløser %2$s</translation>
@@ -7518,6 +7523,16 @@ Vil du importere et nu?</translation>
         <translation>Indlæser alle erstatningsteksturer i RAM og reducerer dermed hakken under kørslen.</translation>
     </message>
     <message>
+        <source>Load Replacements Asynchronously</source>
+        <comment>settings_async_texture_loading</comment>
+        <translation>Indlæs erstatningsteksturer asynkront</translation>
+    </message>
+    <message>
+        <source>Loads replacement textures in the background, reducing stuttering at runtime. The original texture is shown for a few frames until the replacement has loaded.</source>
+        <comment>settings_summary_async_texture_loading</comment>
+        <translation>Indlæser erstatningsteksturer i baggrunden, så spillet hakker mindre. Den oprindelige tekstur vises i nogle få billeder, indtil erstatningen er indlæst.</translation>
+    </message>
+    <message>
         <source>Enable Texture Dumping</source>
         <comment>settings_enable_texture_dumping</comment>
         <translation>Aktivér teksturdumpning</translation>
@@ -8560,76 +8575,6 @@ Vil du importere et nu?</translation>
         <source>Accelerometer Rotate Right (Z)</source>
         <comment>controller_other_binding_entries[10]</comment>
         <translation>Accelerometer: rotér til højre (Z)</translation>
-    </message>
-    <message>
-        <source>None (Double Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[0]</comment>
-        <translation>Ingen (dobbelt hastighed)</translation>
-    </message>
-    <message>
-        <source>2x (Quad Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[1]</comment>
-        <translation>2x (firdobbelt hastighed)</translation>
-    </message>
-    <message>
-        <source>3x (6x Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[2]</comment>
-        <translation>3x (6x hastighed)</translation>
-    </message>
-    <message>
-        <source>4x (8x Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[3]</comment>
-        <translation>4x (8x hastighed)</translation>
-    </message>
-    <message>
-        <source>5x (10x Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[4]</comment>
-        <translation>5x (10x hastighed)</translation>
-    </message>
-    <message>
-        <source>6x (12x Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[5]</comment>
-        <translation>6x (12x hastighed)</translation>
-    </message>
-    <message>
-        <source>Maximum (Safer)</source>
-        <comment>settings_cdrom_read_speedup_entries[6]</comment>
-        <translation>Maksimum (sikrere)</translation>
-    </message>
-    <message>
-        <source>None (Normal Speed)</source>
-        <comment>settings_cdrom_seek_speedup_entries[0]</comment>
-        <translation>Ingen (normal hastighed)</translation>
-    </message>
-    <message>
-        <source>2x</source>
-        <comment>settings_cdrom_seek_speedup_entries[1]</comment>
-        <translation>2x</translation>
-    </message>
-    <message>
-        <source>3x</source>
-        <comment>settings_cdrom_seek_speedup_entries[2]</comment>
-        <translation>3x</translation>
-    </message>
-    <message>
-        <source>4x</source>
-        <comment>settings_cdrom_seek_speedup_entries[3]</comment>
-        <translation>4x</translation>
-    </message>
-    <message>
-        <source>5x</source>
-        <comment>settings_cdrom_seek_speedup_entries[4]</comment>
-        <translation>5x</translation>
-    </message>
-    <message>
-        <source>6x</source>
-        <comment>settings_cdrom_seek_speedup_entries[5]</comment>
-        <translation>6x</translation>
-    </message>
-    <message>
-        <source>Maximum (Safer)</source>
-        <comment>settings_cdrom_seek_speedup_entries[6]</comment>
-        <translation>Maksimum (sikrere)</translation>
     </message>
     <message>
         <source>Automatic</source>
@@ -9882,6 +9827,10 @@ Forsøg på at bruge denne snydekode vil ikke virke som forventet. Vil du forts�
         <translation>Hurtig fremspoling ved adgang til hukommelseskort</translation>
     </message>
     <message>
+        <source>Enable Overclock</source>
+        <translation>Aktivér overclocking</translation>
+    </message>
+    <message>
         <source>Fast Forward Boot</source>
         <translation>Hurtig fremspoling ved opstart</translation>
     </message>
@@ -9896,14 +9845,6 @@ Forsøg på at bruge denne snydekode vil ikke virke som forventet. Vil du forts�
     <message>
         <source>Execution Mode:</source>
         <translation>Udførelsestilstand:</translation>
-    </message>
-    <message>
-        <source>Enable Clock Speed Control (Overclocking/Underclocking)</source>
-        <translation>Aktivér clockhastighedsstyring (overclocking/underclocking)</translation>
-    </message>
-    <message>
-        <source>100% (33.87MHz)</source>
-        <translation>100% (33,87 MHz)</translation>
     </message>
     <message>
         <source>Enable Recompiler ICache</source>
@@ -9926,56 +9867,12 @@ Forsøg på at bruge denne snydekode vil ikke virke som forventet. Vil du forts�
         <translation>Ingen (dobbelt hastighed)</translation>
     </message>
     <message>
-        <source>2x (Quad Speed)</source>
-        <translation>2x (firdobbelt hastighed)</translation>
-    </message>
-    <message>
-        <source>3x (6x Speed)</source>
-        <translation>3x (6x hastighed)</translation>
-    </message>
-    <message>
-        <source>4x (8x Speed)</source>
-        <translation>4x (8x hastighed)</translation>
-    </message>
-    <message>
-        <source>5x (10x Speed)</source>
-        <translation>5x (10x hastighed)</translation>
-    </message>
-    <message>
-        <source>6x (12x Speed)</source>
-        <translation>6x (12x hastighed)</translation>
-    </message>
-    <message>
-        <source>Maximum (Safer)</source>
-        <translation>Maksimum (sikrere)</translation>
-    </message>
-    <message>
         <source>Seek Speedup:</source>
         <translation>Søgehastighedsforøgelse:</translation>
     </message>
     <message>
         <source>None (Normal Speed)</source>
         <translation>Ingen (normal hastighed)</translation>
-    </message>
-    <message>
-        <source>2x</source>
-        <translation>2x</translation>
-    </message>
-    <message>
-        <source>3x</source>
-        <translation>3x</translation>
-    </message>
-    <message>
-        <source>4x</source>
-        <translation>4x</translation>
-    </message>
-    <message>
-        <source>5x</source>
-        <translation>5x</translation>
-    </message>
-    <message>
-        <source>6x</source>
-        <translation>6x</translation>
     </message>
     <message>
         <source>Preload Image to RAM</source>
@@ -10042,6 +9939,18 @@ Forsøg på at bruge denne snydekode vil ikke virke som forventet. Vil du forts�
         <translation>Udførelsestilstand</translation>
     </message>
     <message>
+        <source>When enabled, the emulated hardware runs at the selected percentage of its normal clock speed. Values below 100% underclock the console.</source>
+        <translation>Når indstillingen er aktiveret, kører den emulerede hardware ved den valgte procentdel af den normale clockhastighed. Værdier under 100 % sænker konsollens clockhastighed.</translation>
+    </message>
+    <message>
+        <source>Selects the percentage of the normal clock speed the emulated hardware will run at. Choose a preset or type any value from 10% to 1000%.</source>
+        <translation>Angiver, hvilken procentdel af den normale clockhastighed den emulerede hardware kører ved. Vælg en forudindstilling, eller indtast en værdi fra 10 % til 1000 %.</translation>
+    </message>
+    <message>
+        <source>%1 MHz</source>
+        <translation>%1 MHz</translation>
+    </message>
+    <message>
         <source>Installed RAM</source>
         <translation>Installeret RAM</translation>
     </message>
@@ -10050,20 +9959,12 @@ Forsøg på at bruge denne snydekode vil ikke virke som forventet. Vil du forts�
         <translation>Bestemmer, hvordan den emulerede CPU udfører instruktioner.</translation>
     </message>
     <message>
-        <source>When this option is chosen, the clock speed set below will be used.</source>
-        <translation>Når denne indstilling er valgt, bruges den clockhastighed, der er angivet nedenfor.</translation>
-    </message>
-    <message>
         <source>Overclocking Percentage</source>
         <translation>Overclockingprocent</translation>
     </message>
     <message>
         <source>100%</source>
         <translation>100%</translation>
-    </message>
-    <message>
-        <source>Selects the percentage of the normal clock speed the emulated hardware will run at.</source>
-        <translation>Vælger, hvor stor en procentdel af den normale clockhastighed den emulerede hardware skal køre med.</translation>
     </message>
     <message>
         <source>Simulates stalls in the recompilers when the emulated CPU would have to fetch instructions into its cache. Makes games run closer to their console framerate, at a small cost to performance. Interpreter mode always simulates the instruction cache.</source>
@@ -10108,10 +10009,6 @@ Forsøg på at bruge denne snydekode vil ikke virke som forventet. Vil du forts�
     <message>
         <source>CPU Overclocking Warning</source>
         <translation>Advarsel om CPU-overclocking</translation>
-    </message>
-    <message>
-        <source>%1% (%2MHz)</source>
-        <translation>%1% (%2 MHz)</translation>
     </message>
 </context>
 <context>
@@ -12362,6 +12259,10 @@ Denne fil kan fylde flere gigabyte, så vær opmærksom på slid på SSD&apos;en
         <translation>Spring venteløkker over i recompileren</translation>
     </message>
     <message>
+        <source>Auto-Enable PGXP Patches</source>
+        <translation>Aktivér PGXP-patches automatisk</translation>
+    </message>
+    <message>
         <source>CD-ROM Mechacon Version</source>
         <translation>CD-ROM-Mechacon-version</translation>
     </message>
@@ -12550,24 +12451,8 @@ Klik på Nulstil for at gendanne serienummeret til værdien, der blev aflæst fr
         <translation>Turbohastighed:</translation>
     </message>
     <message>
-        <source>%</source>
-        <translation>%</translation>
-    </message>
-    <message>
         <source>Unlimited</source>
         <translation>Ubegrænset</translation>
-    </message>
-    <message>
-        <source>Reset Normal Speed</source>
-        <translation>Nulstil normal hastighed</translation>
-    </message>
-    <message>
-        <source>Reset Fast Forward Speed</source>
-        <translation>Nulstil hastighed ved hurtig fremspoling</translation>
-    </message>
-    <message>
-        <source>Reset Turbo Speed</source>
-        <translation>Nulstil turbohastighed</translation>
     </message>
     <message>
         <source>Latency Control</source>
@@ -12686,20 +12571,8 @@ Klik på Nulstil for at gendanne serienummeret til værdien, der blev aflæst fr
         <translation>Aktivér ved analogt input</translation>
     </message>
     <message>
-        <source>Use Global Setting [Unlimited]</source>
-        <translation>Brug global indstilling [Ubegrænset]</translation>
-    </message>
-    <message>
-        <source>Use Global Setting [%1%]</source>
-        <translation>Brug global indstilling [%1%]</translation>
-    </message>
-    <message>
-        <source>N/A</source>
-        <translation>Ikke relevant</translation>
-    </message>
-    <message>
-        <source>% (Normal Speed)</source>
-        <translation>% (normal hastighed)</translation>
+        <source>100% (Normal Speed)</source>
+        <translation>100 % (normal hastighed)</translation>
     </message>
     <message>
         <source>Emulation Speed</source>
@@ -13086,20 +12959,8 @@ Klik på Nulstil for at gendanne serienummeret til værdien, der blev aflæst fr
         <translation>2x</translation>
     </message>
     <message>
-        <source>2x (Quad Speed)</source>
-        <translation>2x (firdobbelt hastighed)</translation>
-    </message>
-    <message>
         <source>3 Frames</source>
         <translation>3 billeder</translation>
-    </message>
-    <message>
-        <source>3x</source>
-        <translation>3x</translation>
-    </message>
-    <message>
-        <source>3x (6x Speed)</source>
-        <translation>3x (6x hastighed)</translation>
     </message>
     <message>
         <source>3x (for 720p)</source>
@@ -13114,20 +12975,8 @@ Klik på Nulstil for at gendanne serienummeret til værdien, der blev aflæst fr
         <translation>4x</translation>
     </message>
     <message>
-        <source>4x (8x Speed)</source>
-        <translation>4x (8x hastighed)</translation>
-    </message>
-    <message>
         <source>5 Frames</source>
         <translation>5 billeder</translation>
-    </message>
-    <message>
-        <source>5x</source>
-        <translation>5x</translation>
-    </message>
-    <message>
-        <source>5x (10x Speed)</source>
-        <translation>5x (10x hastighed)</translation>
     </message>
     <message>
         <source>5x (for 1080p)</source>
@@ -13136,14 +12985,6 @@ Klik på Nulstil for at gendanne serienummeret til værdien, der blev aflæst fr
     <message>
         <source>6 Frames</source>
         <translation>6 billeder</translation>
-    </message>
-    <message>
-        <source>6x</source>
-        <translation>6x</translation>
-    </message>
-    <message>
-        <source>6x (12x Speed)</source>
-        <translation>6x (12x hastighed)</translation>
     </message>
     <message>
         <source>6x (for 1440p)</source>
@@ -15160,10 +15001,6 @@ Kontrollér dit brugernavn og din adgangskode, og prøv igen.</translation>
         <translation>Får spil til at køre tættere på konsollens billedfrekvens med en mindre omkostning i ydelse.</translation>
     </message>
     <message>
-        <source>Maximum (Safer)</source>
-        <translation>Maksimal (sikrere)</translation>
-    </message>
-    <message>
         <source>Maximum Read Speedup Cycles</source>
         <translation>Maksimalt antal cyklusser med hurtigere læsning</translation>
     </message>
@@ -15346,14 +15183,6 @@ Kontrollér dit brugernavn og din adgangskode, og prøv igen.</translation>
     <message>
         <source>None</source>
         <translation>Ingen</translation>
-    </message>
-    <message>
-        <source>None (Double Speed)</source>
-        <translation>Ingen (dobbelt hastighed)</translation>
-    </message>
-    <message>
-        <source>None (Normal Speed)</source>
-        <translation>Ingen (normal hastighed)</translation>
     </message>
     <message>
         <source>Normalize Depth Scale</source>
@@ -15618,6 +15447,14 @@ Kontrollér dit brugernavn og din adgangskode, og prøv igen.</translation>
     <message>
         <source>Copy</source>
         <translation>Kopiér</translation>
+    </message>
+    <message>
+        <source>Load Replacements Asynchronously</source>
+        <translation>Indlæs erstatningsteksturer asynkront</translation>
+    </message>
+    <message>
+        <source>Loads replacement textures in the background, reducing stuttering at runtime.</source>
+        <translation>Indlæser erstatningsteksturer i baggrunden, så spillet hakker mindre.</translation>
     </message>
     <message>
         <source>Mute On Focus Loss</source>
@@ -17440,6 +17277,10 @@ Vil du aktivere snydekoder nu?</translation>
         <translation>Fra tekst...</translation>
     </message>
     <message>
+        <source>No cheats are available for this game.</source>
+        <translation>Der er ingen snydekoder til dette spil.</translation>
+    </message>
+    <message>
         <source>PCSXR/Libretro Cheat Files (*.cht *.txt);;All Files (*.*)</source>
         <translation>PCSXR-/Libretro-snydekodefiler (*.cht *.txt);;Alle filer (*.*)</translation>
     </message>
@@ -18377,6 +18218,90 @@ Rekursiv scanning tager længere tid, men finder filer i undermapper.</translati
         <translation>Aktiveret</translation>
     </message>
     <message>
+        <source>Enhanced %1 Widescreen Rendering</source>
+        <translation>Forbedret bredskærmsrendering i %1</translation>
+    </message>
+    <message>
+        <source>Automatically enabled when widescreen rendering is enabled and the aspect ratio is %1.</source>
+        <translation>Aktiveres automatisk, når bredskærmsrendering er slået til, og billedformatet er %1.</translation>
+    </message>
+    <message>
+        <source>%1 Aspect Ratio</source>
+        <translation>Billedformat %1</translation>
+    </message>
+    <message>
+        <source>Sets the aspect ratio to %1 when enabled.</source>
+        <translation>Indstiller billedformatet til %1, når patchen er aktiveret.</translation>
+    </message>
+    <message>
+        <source>Enhanced Widescreen Rendering</source>
+        <translation>Forbedret bredskærmsrendering</translation>
+    </message>
+    <message>
+        <source>Disables built-in widescreen rendering when enabled.</source>
+        <translation>Slår den indbyggede bredskærmsrendering fra, når patchen er aktiveret.</translation>
+    </message>
+    <message>
+        <source>Enabled by PGXP</source>
+        <translation>Aktiveres af PGXP</translation>
+    </message>
+    <message>
+        <source>Automatically enabled when PGXP geometry correction is enabled.</source>
+        <translation>Aktiveres automatisk, når PGXP-geometrikorrektion er slået til.</translation>
+    </message>
+    <message>
+        <source>Enables %1 RAM</source>
+        <translation>Aktiverer %1 RAM</translation>
+    </message>
+    <message>
+        <source>Increases the console RAM size when enabled.</source>
+        <translation>Øger mængden af RAM i konsollen, når patchen er aktiveret.</translation>
+    </message>
+    <message>
+        <source>Enables %1 VRAM</source>
+        <translation>Aktiverer %1 VRAM</translation>
+    </message>
+    <message>
+        <source>Increases the video RAM size when enabled.</source>
+        <translation>Øger mængden af videohukommelse, når patchen er aktiveret.</translation>
+    </message>
+    <message>
+        <source>%1% Overclock</source>
+        <translation>Overclocking til %1 %</translation>
+    </message>
+    <message>
+        <source>Overclocks the emulated CPU when enabled, unless an overclock is already set.</source>
+        <translation>Hæver den emulerede CPU's clockhastighed, når patchen er aktiveret, medmindre der allerede er indstillet overclocking.</translation>
+    </message>
+    <message>
+        <source>Enables PGXP Projection Precision</source>
+        <translation>Aktiverer bevarelse af PGXP-projektionspræcision</translation>
+    </message>
+    <message>
+        <source>Enables PGXP preserve projection floating point precision when enabled.</source>
+        <translation>Bevarer præcisionen af flydende kommatal ved projektion med PGXP, når patchen er aktiveret.</translation>
+    </message>
+    <message>
+        <source>Enables Idle Timeout Scaling</source>
+        <translation>Aktiverer skalering af tidsgrænsen for lodret blanking</translation>
+    </message>
+    <message>
+        <source>Enables idle fast forwarding and idle timeout scaling when enabled.</source>
+        <translation>Fremskynder tomgangsløkker og skalerer tidsgrænsen for venten på lodret blanking, når patchen er aktiveret.</translation>
+    </message>
+    <message>
+        <source>Restricted in Hardcore Mode</source>
+        <translation>Begrænset i Hardcore-tilstand</translation>
+    </message>
+    <message>
+        <source>This patch cannot be used in RetroAchievements hardcore mode.</source>
+        <translation>Denne patch kan ikke bruges i RetroAchievements' Hardcore-tilstand.</translation>
+    </message>
+    <message>
+        <source>&lt;strong&gt;Author: &lt;/strong&gt;%1</source>
+        <translation>&lt;strong&gt;Forfatter: &lt;/strong&gt;%1</translation>
+    </message>
+    <message>
         <source>Edit Patch</source>
         <translation>Rediger rettelse</translation>
     </message>
@@ -18385,24 +18310,8 @@ Rekursiv scanning tager længere tid, men finder filer i undermapper.</translati
         <translation>Fjern rettelse</translation>
     </message>
     <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Author: &lt;/span&gt;Patch Author&lt;/p&gt;&lt;p&gt;Description would go here&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Forfatter: &lt;/span&gt;Rettelsens forfatter&lt;/p&gt;&lt;p&gt;Beskrivelsen placeres her&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
-    </message>
-    <message>
-        <source>Patch Title</source>
-        <translation>Rettelsens titel</translation>
-    </message>
-    <message>
-        <source>&lt;strong&gt;Author: &lt;/strong&gt;%1%2&lt;br&gt;%3</source>
-        <translation>&lt;strong&gt;Forfatter: &lt;/strong&gt;%1%2&lt;br&gt;%3</translation>
-    </message>
-    <message>
         <source>Unknown</source>
         <translation>Ukendt</translation>
-    </message>
-    <message>
-        <source>&lt;br&gt;&lt;strong&gt;Not permitted in RetroAchievements hardcore mode.&lt;/strong&gt;</source>
-        <translation>&lt;br&gt;&lt;strong&gt;Ikke tilladt i RetroAchievements-Hardcore-tilstand.&lt;/strong&gt;</translation>
     </message>
     <message>
         <source>No description provided.</source>
@@ -18916,6 +18825,10 @@ Rekursiv scanning tager længere tid, men finder filer i undermapper.</translati
         <translation>Forudindlæs teksturerstatninger</translation>
     </message>
     <message>
+        <source>Load Replacements Asynchronously</source>
+        <translation>Indlæs erstatningsteksturer asynkront</translation>
+    </message>
+    <message>
         <source>Enable Texture Replacement</source>
         <translation>Aktivér teksturerstatning</translation>
     </message>
@@ -19398,6 +19311,10 @@ Rekursiv scanning tager længere tid, men finder filer i undermapper.</translati
     <message>
         <source>Loads all replacement texture to RAM, reducing stuttering at runtime.</source>
         <translation>Indlæser alle erstatningsteksturer i RAM, hvilket reducerer hakken under spillet.</translation>
+    </message>
+    <message>
+        <source>Loads replacement textures in the background, reducing stuttering at runtime. The original texture is shown for a few frames until the replacement has loaded.</source>
+        <translation>Indlæser erstatningsteksturer i baggrunden, så spillet hakker mindre. Den oprindelige tekstur vises i nogle få billeder, indtil erstatningen er indlæst.</translation>
     </message>
     <message>
         <source>Enable Texture Replacements</source>
@@ -19956,6 +19873,10 @@ Rekursiv scanning tager længere tid, men finder filer i undermapper.</translati
     <message>
         <source>Toggle Texture Modulation Cropping</source>
         <translation>Slå beskæring af teksturmodulation til/fra</translation>
+    </message>
+    <message>
+        <source>Cycle Wireframe Mode</source>
+        <translation>Skift mellem trådgittertilstande</translation>
     </message>
     <message>
         <source>Toggle Post-Processing</source>
@@ -21615,6 +21536,10 @@ Skift-klik for at angive flere tilknytninger.</translation>
     <message>
         <source>Dump VRAM to CPU Copies</source>
         <translation>Dump kopier fra VRAM til CPU</translation>
+    </message>
+    <message>
+        <source>Dump SPU Voices (Media Capture)</source>
+        <translation>Dump SPU-stemmer (medieoptagelse)</translation>
     </message>
     <message>
         <source>Enable &amp;Safe Mode</source>
@@ -23902,6 +23827,10 @@ Fejl: {1}</translation>
         <translation>Beskæring af teksturmodulation er nu deaktiveret.</translation>
     </message>
     <message>
+        <source>Wireframe rendering set to {}.</source>
+        <translation>Trådgitterrendering er indstillet til {}.</translation>
+    </message>
+    <message>
         <source>Volume: Muted</source>
         <translation>Lydstyrke: Lydløs</translation>
     </message>
@@ -24296,36 +24225,28 @@ Fejl: {1}</translation>
         <translation>Lader {0} være tilsluttet.</translation>
     </message>
     <message>
-        <source>Memory card {} present in save state but not in system.</source>
-        <translation>Hukommelseskort {} findes i den gemte tilstand, men ikke i systemet.</translation>
+        <source>Card {}: Not in system, creating temporary card.</source>
+        <translation>Kort {}: Ikke i systemet, opretter et midlertidigt kort.</translation>
     </message>
     <message>
-        <source>Creating temporary card.</source>
-        <translation>Opretter midlertidigt kort.</translation>
+        <source>Card {}: Not in system, ignoring card.</source>
+        <translation>Kort {}: Ikke i systemet, ignorerer kortet.</translation>
     </message>
     <message>
-        <source>Memory card {} from save state does not match current card data.</source>
-        <translation>Hukommelseskort {} fra den gemte tilstand svarer ikke til de aktuelle kortdata.</translation>
+        <source>Card {}: Data does not match, simulating replugging.</source>
+        <translation>Kort {}: Data stemmer ikke overens, simulerer at kortet tages ud og sættes i igen.</translation>
     </message>
     <message>
-        <source>Simulating replugging. The game may not be able to handle this.</source>
-        <translation>Simulerer genindsættelse. Spillet kan muligvis ikke håndtere dette.</translation>
+        <source>Card {}: Not in save state, removing card.</source>
+        <translation>Kort {}: Ikke i den gemte tilstand, fjerner kortet.</translation>
     </message>
     <message>
-        <source>Ignoring card.</source>
-        <translation>Ignorerer kortet.</translation>
+        <source>Card {}: Not in save state, replugging card.</source>
+        <translation>Kort {}: Ikke i den gemte tilstand, tilslutter kortet igen.</translation>
     </message>
     <message>
-        <source>Memory card {} present in system but not in save state.</source>
-        <translation>Hukommelseskort {} findes i systemet, men ikke i den gemte tilstand.</translation>
-    </message>
-    <message>
-        <source>Removing card.</source>
-        <translation>Fjerner kortet.</translation>
-    </message>
-    <message>
-        <source>Replugging card.</source>
-        <translation>Genindsætter kortet.</translation>
+        <source>Memory cards changed by save state.</source>
+        <translation>Hukommelseskortene blev ændret af den gemte tilstand.</translation>
     </message>
 </context>
 <context>
@@ -26170,6 +26091,76 @@ Vil du oprette denne mappe?</translation>
         <translation>Aktiver på port 1 og 2</translation>
     </message>
     <message>
+        <source>Maximum (Safer)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>Maksimum (mere sikkert)</translation>
+    </message>
+    <message>
+        <source>None (Double Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>Ingen (dobbelt hastighed)</translation>
+    </message>
+    <message>
+        <source>2x (Quad Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>2x (firdobbelt hastighed)</translation>
+    </message>
+    <message>
+        <source>3x (6x Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>3x (6 gange normal hastighed)</translation>
+    </message>
+    <message>
+        <source>4x (8x Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>4x (8 gange normal hastighed)</translation>
+    </message>
+    <message>
+        <source>5x (10x Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>5x (10 gange normal hastighed)</translation>
+    </message>
+    <message>
+        <source>6x (12x Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>6x (12 gange normal hastighed)</translation>
+    </message>
+    <message>
+        <source>Maximum (Safer)</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>Maksimum (mere sikkert)</translation>
+    </message>
+    <message>
+        <source>None (Normal Speed)</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>Ingen (normal hastighed)</translation>
+    </message>
+    <message>
+        <source>2x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>2x</translation>
+    </message>
+    <message>
+        <source>3x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>3x</translation>
+    </message>
+    <message>
+        <source>4x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>4x</translation>
+    </message>
+    <message>
+        <source>5x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>5x</translation>
+    </message>
+    <message>
+        <source>6x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>6x</translation>
+    </message>
+    <message>
         <source>Uncompressed</source>
         <comment>SaveStateCompressionMode</comment>
         <translation>Ukomprimeret</translation>
@@ -27060,18 +27051,6 @@ Vil du fortsætte?</translation>
         <translation>Denne gemte tilstand blev oprettet med en anden BIOS. Dette kan give stabilitetsproblemer.</translation>
     </message>
     <message>
-        <source>CPU Overclock Changed</source>
-        <translation>CPU-overclocking ændret</translation>
-    </message>
-    <message>
-        <source>The save state does not match the current configuration.
-Save State: {0}%
-Configuration: {1}%</source>
-        <translation>Den gemte tilstand svarer ikke til de aktuelle indstillinger.
-Gemt tilstand: {0}%
-Indstillinger: {1}%</translation>
-    </message>
-    <message>
         <source>System is not in correct state.</source>
         <translation>Systemet er ikke i den korrekte tilstand.</translation>
     </message>
@@ -27162,10 +27141,6 @@ Bruger den aktuelle CD-afbildning; dette kan medføre ustabilitet.</translation>
         <translation>Hukommelseskortplads {}</translation>
     </message>
     <message>
-        <source>Card changed to {}.</source>
-        <translation>Kort skiftet til {}.</translation>
-    </message>
-    <message>
         <source>No valid game is running.</source>
         <translation>Intet gyldigt spil kører.</translation>
     </message>
@@ -27218,6 +27193,14 @@ SBI-filens navn skal svare til diskafbildningens navn.</translation>
     <message>
         <source>Unknown BIOS</source>
         <translation>Ukendt BIOS</translation>
+    </message>
+    <message>
+        <source>Slot {}: {}</source>
+        <translation>Plads {}: {}</translation>
+    </message>
+    <message>
+        <source>Memory cards changed.</source>
+        <translation>Hukommelseskortene er ændret.</translation>
     </message>
     <message>
         <source>Physical Disc</source>

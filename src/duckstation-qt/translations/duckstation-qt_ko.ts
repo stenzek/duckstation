@@ -1311,6 +1311,14 @@ Error: {}</source>
         <translation>게임을 시작하거나 다시 시작할 때 컨트롤러를 아날로그 모드로 강제합니다.</translation>
     </message>
     <message>
+        <source>Emulate Dual Analog (SCPH-1180)</source>
+        <translation>듀얼 아날로그 컨트롤러(SCPH-1180) 에뮬레이션</translation>
+    </message>
+    <message>
+        <source>Emulates the original Dual Analog controller, which lacks the configuration mode and vibration of the DualShock. Games cannot switch or lock analog mode, or use vibration.</source>
+        <translation>초기형 듀얼 아날로그 컨트롤러를 에뮬레이션합니다. DualShock과 달리 설정 모드와 진동 기능이 없습니다. 게임에서 아날로그 모드를 전환하거나 고정할 수 없으며, 진동도 사용할 수 없습니다.</translation>
+    </message>
+    <message>
         <source>Disable Simultaneous Opposing Cardinal Directions</source>
         <translation>동시 반대 방향 입력 비활성화</translation>
     </message>
@@ -1600,14 +1608,6 @@ Error: {}</source>
     <message>
         <source>R2</source>
         <translation>R2</translation>
-    </message>
-    <message>
-        <source>L3</source>
-        <translation>L3</translation>
-    </message>
-    <message>
-        <source>R3</source>
-        <translation>R3</translation>
     </message>
 </context>
 <context>
@@ -3515,76 +3515,6 @@ Current Binding: %s</source>
         <translation>신스웨이브</translation>
     </message>
     <message>
-        <source>None (Double Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[0]</comment>
-        <translation>없음(2배속)</translation>
-    </message>
-    <message>
-        <source>2x (Quad Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[1]</comment>
-        <translation>2배(4배속)</translation>
-    </message>
-    <message>
-        <source>3x (6x Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[2]</comment>
-        <translation>3배(6배속)</translation>
-    </message>
-    <message>
-        <source>4x (8x Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[3]</comment>
-        <translation>4배(8배속)</translation>
-    </message>
-    <message>
-        <source>5x (10x Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[4]</comment>
-        <translation>5배(10배속)</translation>
-    </message>
-    <message>
-        <source>6x (12x Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[5]</comment>
-        <translation>6배(12배속)</translation>
-    </message>
-    <message>
-        <source>Maximum (Safer)</source>
-        <comment>settings_cdrom_read_speedup_entries[6]</comment>
-        <translation>최대(더 안전함)</translation>
-    </message>
-    <message>
-        <source>None (Normal Speed)</source>
-        <comment>settings_cdrom_seek_speedup_entries[0]</comment>
-        <translation>없음(정상 속도)</translation>
-    </message>
-    <message>
-        <source>2x</source>
-        <comment>settings_cdrom_seek_speedup_entries[1]</comment>
-        <translation>2배</translation>
-    </message>
-    <message>
-        <source>3x</source>
-        <comment>settings_cdrom_seek_speedup_entries[2]</comment>
-        <translation>3배</translation>
-    </message>
-    <message>
-        <source>4x</source>
-        <comment>settings_cdrom_seek_speedup_entries[3]</comment>
-        <translation>4배</translation>
-    </message>
-    <message>
-        <source>5x</source>
-        <comment>settings_cdrom_seek_speedup_entries[4]</comment>
-        <translation>5배</translation>
-    </message>
-    <message>
-        <source>6x</source>
-        <comment>settings_cdrom_seek_speedup_entries[5]</comment>
-        <translation>6배</translation>
-    </message>
-    <message>
-        <source>Maximum (Safer)</source>
-        <comment>settings_cdrom_seek_speedup_entries[6]</comment>
-        <translation>최대(더 안전함)</translation>
-    </message>
-    <message>
         <source>Emulation</source>
         <comment>settings_tab_emulation</comment>
         <translation>에뮬레이션</translation>
@@ -4564,6 +4494,11 @@ Current Binding: %s</source>
         <source>Shows the current controller state of the system in the bottom-left corner of the display.</source>
         <comment>settings_summary_show_inputs</comment>
         <translation>화면 왼쪽 하단에 시스템의 현재 컨트롤러 상태를 표시합니다.</translation>
+    </message>
+    <message>
+        <source>Move Screen</source>
+        <comment>touchscreen_controller_move_screen</comment>
+        <translation>게임 화면 이동</translation>
     </message>
     <message>
         <source>Move Left</source>
@@ -6642,6 +6577,16 @@ bin 형식의 멀티트랙 게임을 시작하려면 큐 시트(.cue)가 필요�
         <source>Selects the resolution scale that will be applied to the final image. 1x will downsample to the original console resolution.</source>
         <comment>settings_summary_downsample_scale</comment>
         <translation>최종 이미지에 적용할 해상도 배율을 선택합니다. 1배를 선택하면 원래 콘솔 해상도로 다운샘플링됩니다.</translation>
+    </message>
+    <message>
+        <source>Load Replacements Asynchronously</source>
+        <comment>settings_async_texture_loading</comment>
+        <translation>대체 텍스처 비동기 불러오기</translation>
+    </message>
+    <message>
+        <source>Loads replacement textures in the background, reducing stuttering at runtime. The original texture is shown for a few frames until the replacement has loaded.</source>
+        <comment>settings_summary_async_texture_loading</comment>
+        <translation>대체 텍스처를 백그라운드에서 불러와 실행 중 끊김을 줄입니다. 대체 텍스처를 불러오는 동안 몇 프레임은 원래 텍스처로 표시됩니다.</translation>
     </message>
     <message>
         <source>Enable Texture Dumping</source>
@@ -9868,8 +9813,8 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
         <translation>실행 모드 :</translation>
     </message>
     <message>
-        <source>Enable Clock Speed Control (Overclocking/Underclocking)</source>
-        <translation>클럭 속도 제어 활성화(오버클럭/언더클럭)</translation>
+        <source>Enable Overclock</source>
+        <translation>오버클럭 활성화</translation>
     </message>
     <message>
         <source>Enable Recompiler ICache</source>
@@ -9892,26 +9837,6 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
         <translation>없음(2배속)</translation>
     </message>
     <message>
-        <source>2x (Quad Speed)</source>
-        <translation>2배(4배속)</translation>
-    </message>
-    <message>
-        <source>3x (6x Speed)</source>
-        <translation>3배(6배속)</translation>
-    </message>
-    <message>
-        <source>4x (8x Speed)</source>
-        <translation>4배(8배속)</translation>
-    </message>
-    <message>
-        <source>5x (10x Speed)</source>
-        <translation>5배(10배속)</translation>
-    </message>
-    <message>
-        <source>6x (12x Speed)</source>
-        <translation>6배(12배속)</translation>
-    </message>
-    <message>
         <source>Apply Image Patches</source>
         <translation>이미지 패치 적용</translation>
     </message>
@@ -9928,36 +9853,8 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
         <translation>설치된 RAM:</translation>
     </message>
     <message>
-        <source>100% (33.87MHz)</source>
-        <translation>100% (33.87MHz)</translation>
-    </message>
-    <message>
-        <source>Maximum (Safer)</source>
-        <translation>최대(더 안전함)</translation>
-    </message>
-    <message>
         <source>None (Normal Speed)</source>
         <translation>없음(정상 속도)</translation>
-    </message>
-    <message>
-        <source>2x</source>
-        <translation>2배</translation>
-    </message>
-    <message>
-        <source>3x</source>
-        <translation>3배</translation>
-    </message>
-    <message>
-        <source>4x</source>
-        <translation>4배</translation>
-    </message>
-    <message>
-        <source>5x</source>
-        <translation>5배</translation>
-    </message>
-    <message>
-        <source>6x</source>
-        <translation>6배</translation>
     </message>
     <message>
         <source>Unchecked</source>
@@ -10016,8 +9913,16 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
         <translation>에뮬레이트된 CPU가 명령을 실행하는 방식을 결정합니다.</translation>
     </message>
     <message>
-        <source>When this option is chosen, the clock speed set below will be used.</source>
-        <translation>이 옵션을 선택하면 아래에 설정된 클럭 속도가 사용됩니다.</translation>
+        <source>When enabled, the emulated hardware runs at the selected percentage of its normal clock speed. Values below 100% underclock the console.</source>
+        <translation>활성화하면 에뮬레이션되는 하드웨어가 선택한 비율의 클럭으로 작동합니다. 100% 미만을 지정하면 콘솔이 기본 클럭보다 낮은 속도로 작동합니다.</translation>
+    </message>
+    <message>
+        <source>Selects the percentage of the normal clock speed the emulated hardware will run at. Choose a preset or type any value from 10% to 1000%.</source>
+        <translation>에뮬레이션되는 하드웨어의 동작 클럭을 기본 클럭에 대한 백분율로 지정합니다. 사전 설정을 선택하거나 10%에서 1000% 사이의 값을 입력하세요.</translation>
+    </message>
+    <message>
+        <source>%1 MHz</source>
+        <translation>%1 MHz</translation>
     </message>
     <message>
         <source>Overclocking Percentage</source>
@@ -10026,10 +9931,6 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
     <message>
         <source>100%</source>
         <translation>100%</translation>
-    </message>
-    <message>
-        <source>Selects the percentage of the normal clock speed the emulated hardware will run at.</source>
-        <translation>에뮬레이트된 하드웨어가 실행될 정상 클럭 속도의 배율을 선택합니다.</translation>
     </message>
     <message>
         <source>Simulates stalls in the recompilers when the emulated CPU would have to fetch instructions into its cache. Makes games run closer to their console framerate, at a small cost to performance. Interpreter mode always simulates the instruction cache.</source>
@@ -10082,10 +9983,6 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
     <message>
         <source>Changes the amount of VRAM installed in the emulated console. Retail games do not use extra VRAM. Forced makes the second VRAM bank accessible regardless of the game enabling it or not.</source>
         <translation>에뮬레이션된 콘솔에 설치된 VRAM 용량을 변경합니다. 정식 게임은 추가 VRAM을 사용하지 않습니다. 강제 모드는 게임에서 활성화했는지와 관계없이 두 번째 VRAM 뱅크에 접근할 수 있게 합니다.</translation>
-    </message>
-    <message>
-        <source>%1% (%2MHz)</source>
-        <translation>%1%(%2MHz)</translation>
     </message>
 </context>
 <context>
@@ -12338,6 +12235,10 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
         <translation>재컴파일러 유휴 루프 빨리 감기 활성화</translation>
     </message>
     <message>
+        <source>Auto-Enable PGXP Patches</source>
+        <translation>PGXP 패치 자동 활성화</translation>
+    </message>
+    <message>
         <source>CD-ROM Mechacon Version</source>
         <translation>CD-ROM Mechacon 버전</translation>
     </message>
@@ -12578,22 +12479,6 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>일반 속도:</translation>
     </message>
     <message>
-        <source>%</source>
-        <translation>%</translation>
-    </message>
-    <message>
-        <source>Reset Normal Speed</source>
-        <translation>일반 속도 초기화</translation>
-    </message>
-    <message>
-        <source>Reset Fast Forward Speed</source>
-        <translation>빨리 감기 속도 초기화</translation>
-    </message>
-    <message>
-        <source>Reset Turbo Speed</source>
-        <translation>터보 속도 초기화</translation>
-    </message>
-    <message>
         <source>Rewind</source>
         <translation>되감기</translation>
     </message>
@@ -12662,14 +12547,6 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>선행 실행</translation>
     </message>
     <message>
-        <source>N/A</source>
-        <translation>해당 없음</translation>
-    </message>
-    <message>
-        <source>% (Normal Speed)</source>
-        <translation>% (일반 속도)</translation>
-    </message>
-    <message>
         <source>Emulation Speed</source>
         <translation>에뮬레이션 속도</translation>
     </message>
@@ -12734,6 +12611,10 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>디스플레이가 새로 고쳐질 때까지 기다렸다가 각 프레임을 표시합니다. 화면 위쪽과 아래쪽에 서로 다른 프레임이 표시되는 티어링 현상을 방지합니다. &lt;strong&gt;GSync/FreeSync 디스플레이에서도 이 설정을 켜 두세요. 그렇지 않으면 티어링이 발생할 수 있습니다.&lt;/strong&gt;</translation>
     </message>
     <message>
+        <source>100% (Normal Speed)</source>
+        <translation>100%(일반 속도)</translation>
+    </message>
+    <message>
         <source>Runs the game very slightly faster or slower so its frame rate exactly matches your display&apos;s refresh rate. With VSync on, this gives the smoothest motion, but the game may run up to 1% faster than it should. It has no effect if the two rates are too far apart. &lt;strong&gt;Turn this off if you have a GSync/FreeSync display, since the display already changes its refresh rate to match the game.&lt;/strong&gt;</source>
         <translation>게임의 프레임 속도가 디스플레이의 주사율과 정확히 일치하도록 게임을 아주 조금 빠르게 또는 느리게 실행합니다. VSync가 켜져 있으면 가장 부드러운 움직임을 제공하지만, 게임이 원래보다 최대 1% 빠르게 실행될 수 있습니다. 두 값의 차이가 너무 크면 효과가 없습니다. &lt;strong&gt;GSync/FreeSync 디스플레이는 이미 게임에 맞춰 주사율을 변경하므로 이 설정을 끄세요.&lt;/strong&gt;</translation>
     </message>
@@ -12796,14 +12677,6 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     <message>
         <source>Activates runahead when analog input changes, which significantly increases system requirements.</source>
         <translation>아날로그 입력이 변경될 때 런어헤드를 활성화하며, 시스템 요구 사항이 크게 증가합니다.</translation>
-    </message>
-    <message>
-        <source>Use Global Setting [Unlimited]</source>
-        <translation>전체 설정 사용[무제한]</translation>
-    </message>
-    <message>
-        <source>Use Global Setting [%1%]</source>
-        <translation>전체 설정 사용[%1%]</translation>
     </message>
     <message>
         <source>Unlimited</source>
@@ -12968,20 +12841,8 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>2배</translation>
     </message>
     <message>
-        <source>2x (Quad Speed)</source>
-        <translation>2배(4배속)</translation>
-    </message>
-    <message>
         <source>3 Frames</source>
         <translation>3프레임</translation>
-    </message>
-    <message>
-        <source>3x</source>
-        <translation>3배</translation>
-    </message>
-    <message>
-        <source>3x (6x Speed)</source>
-        <translation>3배(6배속)</translation>
     </message>
     <message>
         <source>3x (for 720p)</source>
@@ -12996,20 +12857,8 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>4배</translation>
     </message>
     <message>
-        <source>4x (8x Speed)</source>
-        <translation>4배(8배속)</translation>
-    </message>
-    <message>
         <source>5 Frames</source>
         <translation>5프레임</translation>
-    </message>
-    <message>
-        <source>5x</source>
-        <translation>5배</translation>
-    </message>
-    <message>
-        <source>5x (10x Speed)</source>
-        <translation>5배(10배속)</translation>
     </message>
     <message>
         <source>5x (for 1080p)</source>
@@ -13018,14 +12867,6 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     <message>
         <source>6 Frames</source>
         <translation>6프레임</translation>
-    </message>
-    <message>
-        <source>6x</source>
-        <translation>6배</translation>
-    </message>
-    <message>
-        <source>6x (12x Speed)</source>
-        <translation>6배(12배속)</translation>
     </message>
     <message>
         <source>6x (for 1440p)</source>
@@ -14036,8 +13877,16 @@ Error was:</source>
         <translation>사전 설정 불러오기</translation>
     </message>
     <message>
+        <source>Load Replacements Asynchronously</source>
+        <translation>대체 텍스처 비동기 불러오기</translation>
+    </message>
+    <message>
         <source>Loading Game List...</source>
         <translation>게임 목록 불러오는 중...</translation>
+    </message>
+    <message>
+        <source>Loads replacement textures in the background, reducing stuttering at runtime.</source>
+        <translation>대체 텍스처를 백그라운드에서 불러와 실행 중 끊김을 줄입니다.</translation>
     </message>
     <message>
         <source>Log File Timestamps</source>
@@ -15061,14 +14910,6 @@ Please check your username and password, and try again.</source>
         <translation>아니요, 게임을 재개하세요.</translation>
     </message>
     <message>
-        <source>None (Double Speed)</source>
-        <translation>없음(2배속)</translation>
-    </message>
-    <message>
-        <source>None (Normal Speed)</source>
-        <translation>없음(정상 속도)</translation>
-    </message>
-    <message>
         <source>Not Configured</source>
         <translation>설정되지 않음</translation>
     </message>
@@ -15861,10 +15702,6 @@ Do you want to delete the save state and boot the game anyway?</source>
     <message>
         <source>Macro {}</source>
         <translation>매크로 {}</translation>
-    </message>
-    <message>
-        <source>Maximum (Safer)</source>
-        <translation>최대(더 안전함)</translation>
     </message>
     <message>
         <source>Message Location</source>
@@ -17444,6 +17281,10 @@ Do you want to enable cheats now?</source>
         <translation>&apos;%1&apos;이라는 코드를 삭제하고 있습니다. 이 작업은 취소할 수 없습니다. 정말 이 코드를 삭제하시겠습니까?</translation>
     </message>
     <message>
+        <source>No cheats are available for this game.</source>
+        <translation>이 게임에 사용할 수 있는 치트가 없습니다.</translation>
+    </message>
+    <message>
         <source>PCSXR Cheat Files (*.cht);;All Files (*.*)</source>
         <translation>PCSXR 치트 파일 (*.cht);;모든 파일 (*.*)</translation>
     </message>
@@ -18367,12 +18208,92 @@ Scanning recursively takes more time, but will identify files in subdirectories.
 <context>
     <name>GamePatchDetailsWidget</name>
     <message>
-        <source>Patch Title</source>
-        <translation>패치 제목</translation>
-    </message>
-    <message>
         <source>Enabled</source>
         <translation>활성화됨</translation>
+    </message>
+    <message>
+        <source>Enhanced %1 Widescreen Rendering</source>
+        <translation>향상된 %1 와이드스크린 렌더링</translation>
+    </message>
+    <message>
+        <source>Automatically enabled when widescreen rendering is enabled and the aspect ratio is %1.</source>
+        <translation>와이드스크린 렌더링이 켜져 있고 종횡비가 %1일 때 자동으로 활성화됩니다.</translation>
+    </message>
+    <message>
+        <source>%1 Aspect Ratio</source>
+        <translation>%1 종횡비</translation>
+    </message>
+    <message>
+        <source>Sets the aspect ratio to %1 when enabled.</source>
+        <translation>활성화하면 종횡비를 %1로 설정합니다.</translation>
+    </message>
+    <message>
+        <source>Enhanced Widescreen Rendering</source>
+        <translation>향상된 와이드스크린 렌더링</translation>
+    </message>
+    <message>
+        <source>Disables built-in widescreen rendering when enabled.</source>
+        <translation>활성화하면 내장 와이드스크린 렌더링이 비활성화됩니다.</translation>
+    </message>
+    <message>
+        <source>Enabled by PGXP</source>
+        <translation>PGXP와 연동</translation>
+    </message>
+    <message>
+        <source>Automatically enabled when PGXP geometry correction is enabled.</source>
+        <translation>PGXP 기하학 보정이 켜지면 자동으로 활성화됩니다.</translation>
+    </message>
+    <message>
+        <source>Enables %1 RAM</source>
+        <translation>RAM을 %1로 확장</translation>
+    </message>
+    <message>
+        <source>Increases the console RAM size when enabled.</source>
+        <translation>활성화하면 콘솔의 RAM 용량이 늘어납니다.</translation>
+    </message>
+    <message>
+        <source>Enables %1 VRAM</source>
+        <translation>VRAM을 %1로 확장</translation>
+    </message>
+    <message>
+        <source>Increases the video RAM size when enabled.</source>
+        <translation>활성화하면 비디오 RAM 용량이 늘어납니다.</translation>
+    </message>
+    <message>
+        <source>%1% Overclock</source>
+        <translation>%1%로 오버클럭</translation>
+    </message>
+    <message>
+        <source>Overclocks the emulated CPU when enabled, unless an overclock is already set.</source>
+        <translation>활성화하면 에뮬레이션되는 CPU를 오버클럭합니다. 이미 오버클럭이 설정되어 있으면 기존 설정을 유지합니다.</translation>
+    </message>
+    <message>
+        <source>Enables PGXP Projection Precision</source>
+        <translation>PGXP 투영 정밀도 유지 활성화</translation>
+    </message>
+    <message>
+        <source>Enables PGXP preserve projection floating point precision when enabled.</source>
+        <translation>활성화하면 PGXP가 투영 계산의 부동 소수점 정밀도를 유지합니다.</translation>
+    </message>
+    <message>
+        <source>Enables Idle Timeout Scaling</source>
+        <translation>유휴 대기 시간 조정 활성화</translation>
+    </message>
+    <message>
+        <source>Enables idle fast forwarding and idle timeout scaling when enabled.</source>
+        <translation>활성화하면 유휴 루프 빨리 감기와 유휴 대기 시간 조정 기능을 사용합니다.</translation>
+    </message>
+    <message>
+        <source>Restricted in Hardcore Mode</source>
+        <translation>하드코어 모드에서 제한됨</translation>
+    </message>
+    <message>
+        <source>This patch cannot be used in RetroAchievements hardcore mode.</source>
+        <translation>RetroAchievements 하드코어 모드에서는 이 패치를 사용할 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>&lt;strong&gt;Author: &lt;/strong&gt;%1</source>
+        <translation>&lt;strong&gt;제작자: &lt;/strong&gt;%1</translation>
     </message>
     <message>
         <source>Edit Patch</source>
@@ -18383,20 +18304,8 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>패치 제거</translation>
     </message>
     <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Author: &lt;/span&gt;Patch Author&lt;/p&gt;&lt;p&gt;Description would go here&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;작성자: &lt;/span&gt;패치 작성자&lt;/p&gt;&lt;p&gt;설명은 여기에&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;strong&gt;Author: &lt;/strong&gt;%1%2&lt;br&gt;%3</source>
-        <translation>&lt;strong&gt;작성자 : &lt;/strong&gt;%1%2&lt;br&gt;%3</translation>
-    </message>
-    <message>
         <source>Unknown</source>
         <translation>알 수 없음</translation>
-    </message>
-    <message>
-        <source>&lt;br&gt;&lt;strong&gt;Not permitted in RetroAchievements hardcore mode.&lt;/strong&gt;</source>
-        <translation>&lt;br&gt;&lt;strong&gt;레트로어치브먼트 하드코어 모드에서는 허용되지 않습니다.&lt;/strong&gt;</translation>
     </message>
     <message>
         <source>No description provided.</source>
@@ -19013,6 +18922,10 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>심도 배율 정규화:</translation>
     </message>
     <message>
+        <source>Load Replacements Asynchronously</source>
+        <translation>대체 텍스처 비동기 불러오기</translation>
+    </message>
+    <message>
         <source>More Options</source>
         <translation>추가 옵션</translation>
     </message>
@@ -19484,6 +19397,10 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <source>Uses screen-space vertex positions to obtain precise positions, instead of tracking memory accesses. Can provide PGXP compatibility for some games, but &lt;strong&gt;generally provides no benefit.&lt;/strong&gt; Automatic enables it only for games that require it according to the game database.</source>
         <translation>메모리 접근을 추적하는 대신 화면 공간의 정점 위치를 사용하여 정밀한 위치를 구합니다. 일부 게임에서 PGXP 호환성을 제공할 수 있지만 &lt;strong&gt;일반적으로는 이점이 없습니다.&lt;/strong&gt; 자동으로 설정하면 게임 데이터베이스에 따라 필요한 게임에서만 활성화합니다.</translation>
+    </message>
+    <message>
+        <source>Loads replacement textures in the background, reducing stuttering at runtime. The original texture is shown for a few frames until the replacement has loaded.</source>
+        <translation>대체 텍스처를 백그라운드에서 불러와 실행 중 끊김을 줄입니다. 대체 텍스처를 불러오는 동안 몇 프레임은 원래 텍스처로 표시됩니다.</translation>
     </message>
     <message>
         <source>Disables texture emulation in the GPU, forcing all primitives to only show vertex colours.</source>
@@ -19976,6 +19893,10 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <source>Toggle Texture Modulation Cropping</source>
         <translation>텍스처 변조 자르기 전환</translation>
+    </message>
+    <message>
+        <source>Cycle Wireframe Mode</source>
+        <translation>와이어프레임 모드 순환 전환</translation>
     </message>
     <message>
         <source>Freecam Toggle</source>
@@ -21562,6 +21483,10 @@ Shift 키를 누른 채 클릭하면 여러 할당을 설정할 수 있습니다
     <message>
         <source>Removes the disc from the emulated system.</source>
         <translation>에뮬레이션된 시스템에서 디스크를 꺼냅니다.</translation>
+    </message>
+    <message>
+        <source>Dump SPU Voices (Media Capture)</source>
+        <translation>SPU 보이스 덤프(미디어 캡처)</translation>
     </message>
     <message>
         <source>Takes a screenshot of the current content.</source>
@@ -23884,6 +23809,10 @@ Error: {1}</source>
         <translation>텍스처 변조 자르기가 비활성화되었습니다.</translation>
     </message>
     <message>
+        <source>Wireframe rendering set to {}.</source>
+        <translation>와이어프레임 렌더링 설정: {}.</translation>
+    </message>
+    <message>
         <source>PGXP CPU mode is now enabled.</source>
         <translation>이제 PGXP CPU 모드가 활성화되었습니다.</translation>
     </message>
@@ -24286,36 +24215,28 @@ Error: {1}</source>
         <translation>{0} 연결을 유지합니다.</translation>
     </message>
     <message>
-        <source>Memory card {} present in save state but not in system.</source>
-        <translation>저장 상태에는 메모리 카드 {}이(가) 있지만 시스템에는 없습니다.</translation>
+        <source>Card {}: Not in system, creating temporary card.</source>
+        <translation>카드 {}: 콘솔에 카드가 없어 임시 카드를 만듭니다.</translation>
     </message>
     <message>
-        <source>Creating temporary card.</source>
-        <translation>임시 카드를 만드는 중입니다.</translation>
+        <source>Card {}: Not in system, ignoring card.</source>
+        <translation>카드 {}: 콘솔에 카드가 없어 무시합니다.</translation>
     </message>
     <message>
-        <source>Memory card {} from save state does not match current card data.</source>
-        <translation>저장 상태의 메모리 카드 {}이(가) 현재 카드 데이터와 일치하지 않습니다.</translation>
+        <source>Card {}: Data does not match, simulating replugging.</source>
+        <translation>카드 {}: 데이터가 일치하지 않아 카드를 뺐다가 다시 꽂는 동작을 시뮬레이션합니다.</translation>
     </message>
     <message>
-        <source>Simulating replugging. The game may not be able to handle this.</source>
-        <translation>카드를 다시 연결하는 것을 시뮬레이션합니다. 게임에서 이를 처리하지 못할 수 있습니다.</translation>
+        <source>Card {}: Not in save state, removing card.</source>
+        <translation>카드 {}: 저장 상태에 카드가 없어 제거합니다.</translation>
     </message>
     <message>
-        <source>Ignoring card.</source>
-        <translation>카드를 무시합니다.</translation>
+        <source>Card {}: Not in save state, replugging card.</source>
+        <translation>카드 {}: 저장 상태에 카드가 없어 다시 꽂습니다.</translation>
     </message>
     <message>
-        <source>Memory card {} present in system but not in save state.</source>
-        <translation>시스템에는 메모리 카드 {}이(가) 있지만 저장 상태에는 없습니다.</translation>
-    </message>
-    <message>
-        <source>Removing card.</source>
-        <translation>카드를 제거하는 중입니다.</translation>
-    </message>
-    <message>
-        <source>Replugging card.</source>
-        <translation>카드를 다시 연결하는 중입니다.</translation>
+        <source>Memory cards changed by save state.</source>
+        <translation>저장 상태를 불러오면서 메모리 카드가 변경되었습니다.</translation>
     </message>
 </context>
 <context>
@@ -26162,6 +26083,76 @@ Do you want to create this directory?</source>
         <translation>포트1/2 활성화</translation>
     </message>
     <message>
+        <source>Maximum (Safer)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>최대(더 안전함)</translation>
+    </message>
+    <message>
+        <source>None (Double Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>없음(2배속)</translation>
+    </message>
+    <message>
+        <source>2x (Quad Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>2배(4배속)</translation>
+    </message>
+    <message>
+        <source>3x (6x Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>3배(6배속)</translation>
+    </message>
+    <message>
+        <source>4x (8x Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>4배(8배속)</translation>
+    </message>
+    <message>
+        <source>5x (10x Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>5배(10배속)</translation>
+    </message>
+    <message>
+        <source>6x (12x Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>6배(12배속)</translation>
+    </message>
+    <message>
+        <source>Maximum (Safer)</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>최대(더 안전함)</translation>
+    </message>
+    <message>
+        <source>None (Normal Speed)</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>없음(정상 속도)</translation>
+    </message>
+    <message>
+        <source>2x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>2배</translation>
+    </message>
+    <message>
+        <source>3x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>3배</translation>
+    </message>
+    <message>
+        <source>4x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>4배</translation>
+    </message>
+    <message>
+        <source>5x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>5배</translation>
+    </message>
+    <message>
+        <source>6x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>6배</translation>
+    </message>
+    <message>
         <source>Uncompressed</source>
         <comment>SaveStateCompressionMode</comment>
         <translation>압축되지 않음</translation>
@@ -27107,18 +27098,6 @@ SBI 파일 이름은 디스크 이미지의 이름과 일치해야 합니다.</t
         <translation>이 저장 상태는 다른 콘솔 지역 설정으로 생성되었으며, 불안정할 수 있습니다.</translation>
     </message>
     <message>
-        <source>CPU Overclock Changed</source>
-        <translation>CPU 오버클럭이 변경되었습니다.</translation>
-    </message>
-    <message>
-        <source>The save state does not match the current configuration.
-Save State: {0}%
-Configuration: {1}%</source>
-        <translation>저장 상태가 현재 구성과 일치하지 않습니다.
-저장 상태: {0}%
-구성: {1}%</translation>
-    </message>
-    <message>
         <source>Runahead Disabled</source>
         <translation>선행 실행 비활성화됨</translation>
     </message>
@@ -27199,12 +27178,16 @@ Using current CD image, this may result in instability.</source>
         <translation>화면 보호기 사용을 허용하지 못했습니다</translation>
     </message>
     <message>
-        <source>Memory Card Slot {}</source>
-        <translation>메모리 카드 슬롯 {}</translation>
+        <source>Slot {}: {}</source>
+        <translation>슬롯 {}: {}</translation>
     </message>
     <message>
-        <source>Card changed to {}.</source>
-        <translation>카드가 {}(으)로 변경되었습니다.</translation>
+        <source>Memory cards changed.</source>
+        <translation>메모리 카드가 변경되었습니다.</translation>
+    </message>
+    <message>
+        <source>Memory Card Slot {}</source>
+        <translation>메모리 카드 슬롯 {}</translation>
     </message>
     <message>
         <source>Physical Disc</source>

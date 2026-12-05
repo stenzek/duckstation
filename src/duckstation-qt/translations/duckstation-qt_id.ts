@@ -1353,6 +1353,14 @@ Sesi ini akan dimulai dalam mode offline.</translation>
         <translation>Memaksa pengontrol ke mode analog saat permainan dimulai/dimulai ulang.</translation>
     </message>
     <message>
+        <source>Emulate Dual Analog (SCPH-1180)</source>
+        <translation>Emulasikan Dual Analog (SCPH-1180)</translation>
+    </message>
+    <message>
+        <source>Emulates the original Dual Analog controller, which lacks the configuration mode and vibration of the DualShock. Games cannot switch or lock analog mode, or use vibration.</source>
+        <translation>Mengemulasikan kontroler Dual Analog asli, yang tidak memiliki mode konfigurasi dan getaran seperti DualShock. Gim tidak dapat mengganti atau mengunci mode analog ataupun menggunakan getaran.</translation>
+    </message>
+    <message>
         <source>Disable Simultaneous Opposing Cardinal Directions</source>
         <translation>Nonaktifkan Input Arah Berlawanan Secara Bersamaan</translation>
     </message>
@@ -1502,14 +1510,6 @@ Sesi ini akan dimulai dalam mode offline.</translation>
     <message>
         <source>R2</source>
         <translation>R2</translation>
-    </message>
-    <message>
-        <source>L3</source>
-        <translation>L3</translation>
-    </message>
-    <message>
-        <source>R3</source>
-        <translation>R3</translation>
     </message>
     <message>
         <source>Left Stick Left</source>
@@ -3509,76 +3509,6 @@ Pemetaan Saat Ini: %s</translation>
         <translation>Synthwave</translation>
     </message>
     <message>
-        <source>None (Double Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[0]</comment>
-        <translation>Tidak Ada (Kecepatan Dua Kali Lipat)</translation>
-    </message>
-    <message>
-        <source>2x (Quad Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[1]</comment>
-        <translation>2x (Kecepatan Empat Kali Lipat)</translation>
-    </message>
-    <message>
-        <source>3x (6x Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[2]</comment>
-        <translation>3x (Kecepatan 6x)</translation>
-    </message>
-    <message>
-        <source>4x (8x Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[3]</comment>
-        <translation>4x (Kecepatan 8x)</translation>
-    </message>
-    <message>
-        <source>5x (10x Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[4]</comment>
-        <translation>5x (Kecepatan 10x)</translation>
-    </message>
-    <message>
-        <source>6x (12x Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[5]</comment>
-        <translation>6x (Kecepatan 12x)</translation>
-    </message>
-    <message>
-        <source>Maximum (Safer)</source>
-        <comment>settings_cdrom_read_speedup_entries[6]</comment>
-        <translation>Maksimum (Lebih Aman)</translation>
-    </message>
-    <message>
-        <source>None (Normal Speed)</source>
-        <comment>settings_cdrom_seek_speedup_entries[0]</comment>
-        <translation>Tidak Ada (Kecepatan Normal)</translation>
-    </message>
-    <message>
-        <source>2x</source>
-        <comment>settings_cdrom_seek_speedup_entries[1]</comment>
-        <translation>2x</translation>
-    </message>
-    <message>
-        <source>3x</source>
-        <comment>settings_cdrom_seek_speedup_entries[2]</comment>
-        <translation>3x</translation>
-    </message>
-    <message>
-        <source>4x</source>
-        <comment>settings_cdrom_seek_speedup_entries[3]</comment>
-        <translation>4x</translation>
-    </message>
-    <message>
-        <source>5x</source>
-        <comment>settings_cdrom_seek_speedup_entries[4]</comment>
-        <translation>5x</translation>
-    </message>
-    <message>
-        <source>6x</source>
-        <comment>settings_cdrom_seek_speedup_entries[5]</comment>
-        <translation>6x</translation>
-    </message>
-    <message>
-        <source>Maximum (Safer)</source>
-        <comment>settings_cdrom_seek_speedup_entries[6]</comment>
-        <translation>Maksimum (Lebih Aman)</translation>
-    </message>
-    <message>
         <source>Emulation</source>
         <comment>settings_tab_emulation</comment>
         <translation>Emulasi</translation>
@@ -4558,6 +4488,11 @@ Pemetaan Saat Ini: %s</translation>
         <source>Shows the current controller state of the system in the bottom-left corner of the display.</source>
         <comment>settings_summary_show_inputs</comment>
         <translation>Menampilkan status kontroler sistem saat ini di sudut kiri bawah layar.</translation>
+    </message>
+    <message>
+        <source>Move Screen</source>
+        <comment>touchscreen_controller_move_screen</comment>
+        <translation>Geser Layar</translation>
     </message>
     <message>
         <source>Move Left</source>
@@ -6636,6 +6571,16 @@ Game dengan beberapa trek dalam format bin memerlukan lembar cue (.cue) agar dap
         <source>Selects the resolution scale that will be applied to the final image. 1x will downsample to the original console resolution.</source>
         <comment>settings_summary_downsample_scale</comment>
         <translation>Memilih skala resolusi yang diterapkan pada citra akhir. 1x akan menurunkan sampel ke resolusi konsol asli.</translation>
+    </message>
+    <message>
+        <source>Load Replacements Asynchronously</source>
+        <comment>settings_async_texture_loading</comment>
+        <translation>Muat Tekstur Pengganti Secara Asinkron</translation>
+    </message>
+    <message>
+        <source>Loads replacement textures in the background, reducing stuttering at runtime. The original texture is shown for a few frames until the replacement has loaded.</source>
+        <comment>settings_summary_async_texture_loading</comment>
+        <translation>Memuat tekstur pengganti di latar belakang untuk mengurangi tersendatnya gim saat berjalan. Tekstur asli ditampilkan selama beberapa bingkai hingga tekstur pengganti selesai dimuat.</translation>
     </message>
     <message>
         <source>Enable Texture Dumping</source>
@@ -9853,12 +9798,12 @@ Mencoba menggunakan kode curang ini tidak akan bekerja seperti yang diharapkan. 
         <translation>Emulasi CPU</translation>
     </message>
     <message>
-        <source>Enable Recompiler ICache</source>
-        <translation>Aktifkan ICache Kompiler Ulang</translation>
+        <source>Enable Overclock</source>
+        <translation>Aktifkan Overclock</translation>
     </message>
     <message>
-        <source>Enable Clock Speed Control (Overclocking/Underclocking)</source>
-        <translation>Aktifkan Kontrol Kecepatan Clock (Overclocking/Underclocking)</translation>
+        <source>Enable Recompiler ICache</source>
+        <translation>Aktifkan ICache Kompiler Ulang</translation>
     </message>
     <message>
         <source>Installed RAM:</source>
@@ -9867,10 +9812,6 @@ Mencoba menggunakan kode curang ini tidak akan bekerja seperti yang diharapkan. 
     <message>
         <source>Execution Mode:</source>
         <translation>Mode Eksekusi:</translation>
-    </message>
-    <message>
-        <source>100% (33.87MHz)</source>
-        <translation>100% (33,87MHz)</translation>
     </message>
     <message>
         <source>Scale Idle Timeout</source>
@@ -9889,26 +9830,6 @@ Mencoba menggunakan kode curang ini tidak akan bekerja seperti yang diharapkan. 
         <translation>Tidak Ada (Kecepatan Dua Kali Lipat)</translation>
     </message>
     <message>
-        <source>2x (Quad Speed)</source>
-        <translation>2x (Kecepatan Empat Kali Lipat)</translation>
-    </message>
-    <message>
-        <source>3x (6x Speed)</source>
-        <translation>3x (Kecepatan 6x)</translation>
-    </message>
-    <message>
-        <source>4x (8x Speed)</source>
-        <translation>4x (Kecepatan 8x)</translation>
-    </message>
-    <message>
-        <source>5x (10x Speed)</source>
-        <translation>5x (Kecepatan 10x)</translation>
-    </message>
-    <message>
-        <source>6x (12x Speed)</source>
-        <translation>6x (Kecepatan 12x)</translation>
-    </message>
-    <message>
         <source>Seek Speedup:</source>
         <translation>Percepatan Seek Disk:</translation>
     </message>
@@ -9917,32 +9838,8 @@ Mencoba menggunakan kode curang ini tidak akan bekerja seperti yang diharapkan. 
         <translation>Tidak Ada (Kecepatan Normal)</translation>
     </message>
     <message>
-        <source>2x</source>
-        <translation>2x</translation>
-    </message>
-    <message>
-        <source>3x</source>
-        <translation>3x</translation>
-    </message>
-    <message>
-        <source>4x</source>
-        <translation>4x</translation>
-    </message>
-    <message>
-        <source>5x</source>
-        <translation>5x</translation>
-    </message>
-    <message>
-        <source>6x</source>
-        <translation>6x</translation>
-    </message>
-    <message>
         <source>Apply Image Patches</source>
         <translation>Terapkan Patch Citra</translation>
-    </message>
-    <message>
-        <source>Maximum (Safer)</source>
-        <translation>Maksimum (Lebih Aman)</translation>
     </message>
     <message>
         <source>Switch to Next Disc on Stop</source>
@@ -10009,8 +9906,16 @@ Mencoba menggunakan kode curang ini tidak akan bekerja seperti yang diharapkan. 
         <translation>Menentukan cara CPU yang diemulasikan menjalankan instruksi.</translation>
     </message>
     <message>
-        <source>When this option is chosen, the clock speed set below will be used.</source>
-        <translation>Saat opsi ini dipilih, kecepatan clock yang ditetapkan di bawah akan digunakan.</translation>
+        <source>When enabled, the emulated hardware runs at the selected percentage of its normal clock speed. Values below 100% underclock the console.</source>
+        <translation>Jika diaktifkan, perangkat keras yang diemulasikan berjalan pada persentase yang dipilih dari kecepatan clock normalnya. Nilai di bawah 100% menurunkan kecepatan clock konsol.</translation>
+    </message>
+    <message>
+        <source>Selects the percentage of the normal clock speed the emulated hardware will run at. Choose a preset or type any value from 10% to 1000%.</source>
+        <translation>Menentukan persentase kecepatan clock normal untuk perangkat keras yang diemulasikan. Pilih nilai prasetel atau masukkan nilai dari 10% hingga 1000%.</translation>
+    </message>
+    <message>
+        <source>%1 MHz</source>
+        <translation>%1 MHz</translation>
     </message>
     <message>
         <source>Overclocking Percentage</source>
@@ -10019,10 +9924,6 @@ Mencoba menggunakan kode curang ini tidak akan bekerja seperti yang diharapkan. 
     <message>
         <source>100%</source>
         <translation>100%</translation>
-    </message>
-    <message>
-        <source>Selects the percentage of the normal clock speed the emulated hardware will run at.</source>
-        <translation>Memilih persentase kecepatan clock normal yang akan digunakan perangkat keras emulasi.</translation>
     </message>
     <message>
         <source>Simulates stalls in the recompilers when the emulated CPU would have to fetch instructions into its cache. Makes games run closer to their console framerate, at a small cost to performance. Interpreter mode always simulates the instruction cache.</source>
@@ -10071,10 +9972,6 @@ Mencoba menggunakan kode curang ini tidak akan bekerja seperti yang diharapkan. 
     <message>
         <source>CPU Overclocking Warning</source>
         <translation>Peringatan Overclocking CPU</translation>
-    </message>
-    <message>
-        <source>%1% (%2MHz)</source>
-        <translation>%1% (%2MHz)</translation>
     </message>
 </context>
 <context>
@@ -12317,6 +12214,10 @@ Berkas ini dapat berukuran beberapa gigabita, jadi perhatikan keausan SSD.</tran
         <translation>Aktifkan Percepatan Loop Tunggu pada Recompiler</translation>
     </message>
     <message>
+        <source>Auto-Enable PGXP Patches</source>
+        <translation>Aktifkan Patch PGXP Secara Otomatis</translation>
+    </message>
+    <message>
         <source>CD-ROM Mechacon Version</source>
         <translation>Versi Mechacon CD-ROM</translation>
     </message>
@@ -12549,22 +12450,6 @@ Mengklik Atur Ulang akan mengembalikan nomor seri ke nilai yang dipindai dari ci
         <translation>Kecepatan Normal:</translation>
     </message>
     <message>
-        <source>%</source>
-        <translation>%</translation>
-    </message>
-    <message>
-        <source>Reset Normal Speed</source>
-        <translation>Atur Ulang Kecepatan Normal</translation>
-    </message>
-    <message>
-        <source>Reset Fast Forward Speed</source>
-        <translation>Atur Ulang Kecepatan Fast Forward</translation>
-    </message>
-    <message>
-        <source>Reset Turbo Speed</source>
-        <translation>Atur Ulang Kecepatan Turbo</translation>
-    </message>
-    <message>
         <source>Rewind</source>
         <translation>Putar Mundur</translation>
     </message>
@@ -12633,12 +12518,8 @@ Mengklik Atur Ulang akan mengembalikan nomor seri ke nilai yang dipindai dari ci
         <translation>Sinkronisasi Vertikal (VSync)</translation>
     </message>
     <message>
-        <source>N/A</source>
-        <translation>N/A</translation>
-    </message>
-    <message>
-        <source>% (Normal Speed)</source>
-        <translation>% (Kecepatan Normal)</translation>
+        <source>100% (Normal Speed)</source>
+        <translation>100% (Kecepatan Normal)</translation>
     </message>
     <message>
         <source>Emulation Speed</source>
@@ -12733,10 +12614,6 @@ Mengklik Atur Ulang akan mengembalikan nomor seri ke nilai yang dipindai dari ci
         <translation>Mensimulasikan sistem lebih awal dan melakukan rollback/pemutaran ulang untuk mengurangi jeda input. Kebutuhan sistem sangat tinggi.</translation>
     </message>
     <message>
-        <source>Use Global Setting [Unlimited]</source>
-        <translation>Gunakan Pengaturan Global [Tanpa Batas]</translation>
-    </message>
-    <message>
         <source>Waits for your display to refresh before showing each frame. This stops tearing, where the top and bottom of the screen show different frames. &lt;strong&gt;Leave this on if you have a GSync/FreeSync display, or you can still get tearing.&lt;/strong&gt;</source>
         <translation>Menunggu layar Anda disegarkan sebelum menampilkan setiap bingkai. Ini mencegah gambar terbelah (tearing), yaitu ketika bagian atas dan bawah layar menampilkan bingkai yang berbeda. &lt;strong&gt;Biarkan opsi ini aktif jika Anda menggunakan layar GSync/FreeSync, karena tearing masih dapat terjadi jika opsi ini dimatikan.&lt;/strong&gt;</translation>
     </message>
@@ -12783,10 +12660,6 @@ Mengklik Atur Ulang akan mengembalikan nomor seri ke nilai yang dipindai dari ci
     <message>
         <source>2 Frames</source>
         <translation>2 Frame</translation>
-    </message>
-    <message>
-        <source>Use Global Setting [%1%]</source>
-        <translation>Gunakan Pengaturan Global [%1%]</translation>
     </message>
     <message>
         <source>Unlimited</source>
@@ -13007,18 +12880,6 @@ Mengklik Atur Ulang akan mengembalikan nomor seri ke nilai yang dipindai dari ci
         <translation>1x</translation>
     </message>
     <message>
-        <source>2x (Quad Speed)</source>
-        <translation>2x (Kecepatan Empat Kali Lipat)</translation>
-    </message>
-    <message>
-        <source>3x</source>
-        <translation>3x</translation>
-    </message>
-    <message>
-        <source>3x (6x Speed)</source>
-        <translation>3x (Kecepatan 6x)</translation>
-    </message>
-    <message>
         <source>3x (for 720p)</source>
         <translation>3x (untuk 720p)</translation>
     </message>
@@ -13027,20 +12888,8 @@ Mengklik Atur Ulang akan mengembalikan nomor seri ke nilai yang dipindai dari ci
         <translation>4 Bingkai</translation>
     </message>
     <message>
-        <source>4x (8x Speed)</source>
-        <translation>4x (Kecepatan 8x)</translation>
-    </message>
-    <message>
         <source>5 Frames</source>
         <translation>5 Bingkai</translation>
-    </message>
-    <message>
-        <source>5x</source>
-        <translation>5x</translation>
-    </message>
-    <message>
-        <source>5x (10x Speed)</source>
-        <translation>5x (Kecepatan 10x)</translation>
     </message>
     <message>
         <source>5x (for 1080p)</source>
@@ -13049,14 +12898,6 @@ Mengklik Atur Ulang akan mengembalikan nomor seri ke nilai yang dipindai dari ci
     <message>
         <source>6 Frames</source>
         <translation>6 Bingkai</translation>
-    </message>
-    <message>
-        <source>6x</source>
-        <translation>6x</translation>
-    </message>
-    <message>
-        <source>6x (12x Speed)</source>
-        <translation>6x (Kecepatan 12x)</translation>
     </message>
     <message>
         <source>6x (for 1440p)</source>
@@ -14037,12 +13878,20 @@ Kesalahannya:</translation>
         <translation>Muat Preset</translation>
     </message>
     <message>
+        <source>Load Replacements Asynchronously</source>
+        <translation>Muat Tekstur Pengganti Secara Asinkron</translation>
+    </message>
+    <message>
         <source>Loading Game List...</source>
         <translation>Memuat Daftar Game...</translation>
     </message>
     <message>
         <source>Loads all replacement texture to RAM, reducing stuttering at runtime.</source>
         <translation>Memuat semua tekstur pengganti ke RAM, sehingga mengurangi tersendat saat berjalan.</translation>
+    </message>
+    <message>
+        <source>Loads replacement textures in the background, reducing stuttering at runtime.</source>
+        <translation>Memuat tekstur pengganti di latar belakang untuk mengurangi tersendatnya gim saat berjalan.</translation>
     </message>
     <message>
         <source>Loads the game image into RAM. Useful for network paths that may become unreliable during gameplay.</source>
@@ -14203,14 +14052,6 @@ Silakan periksa nama pengguna dan kata sandi Anda, lalu coba lagi.</translation>
     <message>
         <source>No, resume the game.</source>
         <translation>Tidak, lanjutkan game.</translation>
-    </message>
-    <message>
-        <source>None (Double Speed)</source>
-        <translation>Tidak Ada (Kecepatan Ganda)</translation>
-    </message>
-    <message>
-        <source>None (Normal Speed)</source>
-        <translation>Tidak Ada (Kecepatan Normal)</translation>
     </message>
     <message>
         <source>Only filters framebuffer uploads at least this tall. Increase this value to avoid filtering texture data.</source>
@@ -16173,10 +16014,6 @@ Apakah Anda ingin menghapus status simpanan tersebut dan tetap mem-boot game?</t
         <translation>Urutan makro {}</translation>
     </message>
     <message>
-        <source>Maximum (Safer)</source>
-        <translation>Maksimum (Lebih Aman)</translation>
-    </message>
-    <message>
         <source>Maximum amount of video memory used to cache cover art and other images in the Big Picture UI.</source>
         <translation>Jumlah maksimum memori video untuk menyimpan sampul dan gambar lainnya di cache antarmuka Big Picture.</translation>
     </message>
@@ -17410,6 +17247,10 @@ Apakah Anda ingin mengaktifkan cheat sekarang?</translation>
         <translation>Anda akan menghapus kode bernama &apos;%1&apos;. Tindakan ini tidak dapat dibatalkan. Apakah Anda yakin ingin menghapus kode ini?</translation>
     </message>
     <message>
+        <source>No cheats are available for this game.</source>
+        <translation>Tidak ada cheat yang tersedia untuk gim ini.</translation>
+    </message>
+    <message>
         <source>PCSXR Cheat Files (*.cht);;All Files (*.*)</source>
         <translation>Berkas Cheat PCSXR (*.cht);;Semua Berkas (*.*)</translation>
     </message>
@@ -18321,12 +18162,92 @@ Pemindaian rekursif akan membuat proses pencarian menjadi lebih lama, namun dapa
 <context>
     <name>GamePatchDetailsWidget</name>
     <message>
-        <source>Patch Title</source>
-        <translation>Judul Patch</translation>
-    </message>
-    <message>
         <source>Enabled</source>
         <translation>Aktif</translation>
+    </message>
+    <message>
+        <source>Enhanced %1 Widescreen Rendering</source>
+        <translation>Perenderan Layar Lebar %1 yang Disempurnakan</translation>
+    </message>
+    <message>
+        <source>Automatically enabled when widescreen rendering is enabled and the aspect ratio is %1.</source>
+        <translation>Diaktifkan secara otomatis jika perenderan layar lebar aktif dan rasio aspek adalah %1.</translation>
+    </message>
+    <message>
+        <source>%1 Aspect Ratio</source>
+        <translation>Rasio Aspek %1</translation>
+    </message>
+    <message>
+        <source>Sets the aspect ratio to %1 when enabled.</source>
+        <translation>Menetapkan rasio aspek ke %1 saat diaktifkan.</translation>
+    </message>
+    <message>
+        <source>Enhanced Widescreen Rendering</source>
+        <translation>Perenderan Layar Lebar yang Disempurnakan</translation>
+    </message>
+    <message>
+        <source>Disables built-in widescreen rendering when enabled.</source>
+        <translation>Menonaktifkan perenderan layar lebar bawaan saat diaktifkan.</translation>
+    </message>
+    <message>
+        <source>Enabled by PGXP</source>
+        <translation>Diaktifkan oleh PGXP</translation>
+    </message>
+    <message>
+        <source>Automatically enabled when PGXP geometry correction is enabled.</source>
+        <translation>Diaktifkan secara otomatis saat koreksi geometri PGXP aktif.</translation>
+    </message>
+    <message>
+        <source>Enables %1 RAM</source>
+        <translation>Mengaktifkan RAM %1</translation>
+    </message>
+    <message>
+        <source>Increases the console RAM size when enabled.</source>
+        <translation>Menambah kapasitas RAM konsol saat diaktifkan.</translation>
+    </message>
+    <message>
+        <source>Enables %1 VRAM</source>
+        <translation>Mengaktifkan VRAM %1</translation>
+    </message>
+    <message>
+        <source>Increases the video RAM size when enabled.</source>
+        <translation>Menambah kapasitas RAM video saat diaktifkan.</translation>
+    </message>
+    <message>
+        <source>%1% Overclock</source>
+        <translation>Overclock %1%</translation>
+    </message>
+    <message>
+        <source>Overclocks the emulated CPU when enabled, unless an overclock is already set.</source>
+        <translation>Menaikkan kecepatan clock CPU yang diemulasikan saat diaktifkan, kecuali overclock sudah diatur.</translation>
+    </message>
+    <message>
+        <source>Enables PGXP Projection Precision</source>
+        <translation>Mengaktifkan Pemeliharaan Presisi Proyeksi PGXP</translation>
+    </message>
+    <message>
+        <source>Enables PGXP preserve projection floating point precision when enabled.</source>
+        <translation>Mempertahankan presisi titik mengambang pada proyeksi PGXP saat diaktifkan.</translation>
+    </message>
+    <message>
+        <source>Enables Idle Timeout Scaling</source>
+        <translation>Mengaktifkan Penskalaan Batas Waktu Idle</translation>
+    </message>
+    <message>
+        <source>Enables idle fast forwarding and idle timeout scaling when enabled.</source>
+        <translation>Mengaktifkan percepatan loop tunggu dan penskalaan batas waktu idle saat diaktifkan.</translation>
+    </message>
+    <message>
+        <source>Restricted in Hardcore Mode</source>
+        <translation>Dibatasi dalam Mode Hardcore</translation>
+    </message>
+    <message>
+        <source>This patch cannot be used in RetroAchievements hardcore mode.</source>
+        <translation>Patch ini tidak dapat digunakan dalam mode hardcore RetroAchievements.</translation>
+    </message>
+    <message>
+        <source>&lt;strong&gt;Author: &lt;/strong&gt;%1</source>
+        <translation>&lt;strong&gt;Penulis: &lt;/strong&gt;%1</translation>
     </message>
     <message>
         <source>Edit Patch</source>
@@ -18337,20 +18258,8 @@ Pemindaian rekursif akan membuat proses pencarian menjadi lebih lama, namun dapa
         <translation>Hapus Patch</translation>
     </message>
     <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Author: &lt;/span&gt;Patch Author&lt;/p&gt;&lt;p&gt;Description would go here&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Pembuat: &lt;/span&gt;Pembuat Patch&lt;/p&gt;&lt;p&gt;Deskripsi di sini&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;strong&gt;Author: &lt;/strong&gt;%1%2&lt;br&gt;%3</source>
-        <translation>&lt;strong&gt;Pembuat: &lt;/strong&gt;%1%2&lt;br&gt;%3</translation>
-    </message>
-    <message>
         <source>Unknown</source>
         <translation>Tidak diketahui</translation>
-    </message>
-    <message>
-        <source>&lt;br&gt;&lt;strong&gt;Not permitted in RetroAchievements hardcore mode.&lt;/strong&gt;</source>
-        <translation>&lt;br&gt;&lt;strong&gt;Tidak diizinkan dalam mode hardcore RetroAchievements.&lt;/strong&gt;</translation>
     </message>
     <message>
         <source>No description provided.</source>
@@ -18820,6 +18729,10 @@ Pemindaian rekursif akan membuat proses pencarian menjadi lebih lama, namun dapa
     <message>
         <source>Uses screen-space vertex positions to obtain precise positions, instead of tracking memory accesses. Can provide PGXP compatibility for some games, but &lt;strong&gt;generally provides no benefit.&lt;/strong&gt; Automatic enables it only for games that require it according to the game database.</source>
         <translation>Menggunakan posisi vertex dalam ruang layar untuk memperoleh posisi presisi, bukan melacak akses memori. Dapat memberikan kompatibilitas PGXP untuk beberapa game, tetapi &lt;strong&gt;umumnya tidak memberikan manfaat.&lt;/strong&gt; Otomatis mengaktifkannya hanya untuk game yang memerlukannya menurut basis data game.</translation>
+    </message>
+    <message>
+        <source>Loads replacement textures in the background, reducing stuttering at runtime. The original texture is shown for a few frames until the replacement has loaded.</source>
+        <translation>Memuat tekstur pengganti di latar belakang untuk mengurangi tersendatnya gim saat berjalan. Tekstur asli ditampilkan selama beberapa bingkai hingga tekstur pengganti selesai dimuat.</translation>
     </message>
     <message>
         <source>Wireframe Mode</source>
@@ -19356,6 +19269,10 @@ Pemindaian rekursif akan membuat proses pencarian menjadi lebih lama, namun dapa
     <message>
         <source>Depth Test Transparent Polygons</source>
         <translation>Uji Kedalaman Poligon Transparan</translation>
+    </message>
+    <message>
+        <source>Load Replacements Asynchronously</source>
+        <translation>Muat Tekstur Pengganti Secara Asinkron</translation>
     </message>
     <message>
         <source>More Options</source>
@@ -19900,6 +19817,10 @@ Pemindaian rekursif akan membuat proses pencarian menjadi lebih lama, namun dapa
     <message>
         <source>Toggle Texture Modulation Cropping</source>
         <translation>Aktifkan/Nonaktifkan Pemangkasan Modulasi Tekstur</translation>
+    </message>
+    <message>
+        <source>Cycle Wireframe Mode</source>
+        <translation>Beralih ke Mode Wireframe Berikutnya</translation>
     </message>
     <message>
         <source>Toggle Post-Processing</source>
@@ -21518,6 +21439,10 @@ Shift-klik untuk menetapkan beberapa penetapan.</translation>
     <message>
         <source>Removes the disc from the emulated system.</source>
         <translation>Mengeluarkan cakram dari sistem yang diemulasikan.</translation>
+    </message>
+    <message>
+        <source>Dump SPU Voices (Media Capture)</source>
+        <translation>Ekspor Kanal Suara SPU (Perekaman Media)</translation>
     </message>
     <message>
         <source>Enable &amp;Safe Mode</source>
@@ -23849,6 +23774,10 @@ Kesalahan: {1}</translation>
         <translation>Pemangkasan modulasi tekstur kini dinonaktifkan.</translation>
     </message>
     <message>
+        <source>Wireframe rendering set to {}.</source>
+        <translation>Perenderan wireframe diatur ke {}.</translation>
+    </message>
+    <message>
         <source>Volume: Muted</source>
         <translation>Volume: Bisu</translation>
     </message>
@@ -24229,36 +24158,28 @@ Kesalahan: {1}</translation>
         <translation>Membiarkan {0} tetap terhubung.</translation>
     </message>
     <message>
-        <source>Memory card {} present in save state but not in system.</source>
-        <translation>Kartu memori {} ada dalam save state tetapi tidak ada di sistem.</translation>
+        <source>Card {}: Not in system, creating temporary card.</source>
+        <translation>Kartu {}: Tidak ada di sistem, membuat kartu sementara.</translation>
     </message>
     <message>
-        <source>Creating temporary card.</source>
-        <translation>Membuat kartu sementara.</translation>
+        <source>Card {}: Not in system, ignoring card.</source>
+        <translation>Kartu {}: Tidak ada di sistem, mengabaikan kartu.</translation>
     </message>
     <message>
-        <source>Memory card {} from save state does not match current card data.</source>
-        <translation>Kartu memori {} dari save state tidak cocok dengan data kartu saat ini.</translation>
+        <source>Card {}: Data does not match, simulating replugging.</source>
+        <translation>Kartu {}: Data berbeda, menyimulasikan pencabutan dan pemasangan ulang.</translation>
     </message>
     <message>
-        <source>Simulating replugging. The game may not be able to handle this.</source>
-        <translation>Mensimulasikan pencabutan dan pemasangan ulang. Game mungkin tidak dapat menanganinya.</translation>
+        <source>Card {}: Not in save state, removing card.</source>
+        <translation>Kartu {}: Tidak ada dalam savestate, melepas kartu.</translation>
     </message>
     <message>
-        <source>Ignoring card.</source>
-        <translation>Mengabaikan kartu.</translation>
+        <source>Card {}: Not in save state, replugging card.</source>
+        <translation>Kartu {}: Tidak ada dalam savestate, memasang ulang kartu.</translation>
     </message>
     <message>
-        <source>Memory card {} present in system but not in save state.</source>
-        <translation>Kartu memori {} ada di sistem tetapi tidak ada dalam save state.</translation>
-    </message>
-    <message>
-        <source>Removing card.</source>
-        <translation>Melepas kartu.</translation>
-    </message>
-    <message>
-        <source>Replugging card.</source>
-        <translation>Memasang ulang kartu.</translation>
+        <source>Memory cards changed by save state.</source>
+        <translation>Kartu memori berubah akibat pemuatan savestate.</translation>
     </message>
 </context>
 <context>
@@ -26088,6 +26009,76 @@ Apakah Anda ingin membuat direktori ini?</translation>
         <translation>Aktifkan di Port 1 dan 2</translation>
     </message>
     <message>
+        <source>Maximum (Safer)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>Maksimum (Lebih Aman)</translation>
+    </message>
+    <message>
+        <source>None (Double Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>Tidak Ada (Kecepatan 2x)</translation>
+    </message>
+    <message>
+        <source>2x (Quad Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>2x (Kecepatan 4x)</translation>
+    </message>
+    <message>
+        <source>3x (6x Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>3x (Kecepatan 6x)</translation>
+    </message>
+    <message>
+        <source>4x (8x Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>4x (Kecepatan 8x)</translation>
+    </message>
+    <message>
+        <source>5x (10x Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>5x (Kecepatan 10x)</translation>
+    </message>
+    <message>
+        <source>6x (12x Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>6x (Kecepatan 12x)</translation>
+    </message>
+    <message>
+        <source>Maximum (Safer)</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>Maksimum (Lebih Aman)</translation>
+    </message>
+    <message>
+        <source>None (Normal Speed)</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>Tidak Ada (Kecepatan Normal)</translation>
+    </message>
+    <message>
+        <source>2x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>2x</translation>
+    </message>
+    <message>
+        <source>3x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>3x</translation>
+    </message>
+    <message>
+        <source>4x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>4x</translation>
+    </message>
+    <message>
+        <source>5x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>5x</translation>
+    </message>
+    <message>
+        <source>6x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>6x</translation>
+    </message>
+    <message>
         <source>Uncompressed</source>
         <comment>SaveStateCompressionMode</comment>
         <translation>Tidak Dikompres</translation>
@@ -26961,6 +26952,14 @@ Hal ini mungkin disebabkan GPU Anda tidak mendukung perender yang dipilih ({1}),
         <translation>Tidak dapat menyimpan status saat kartu memori sedang disimpan.</translation>
     </message>
     <message>
+        <source>Slot {}: {}</source>
+        <translation>Slot {}: {}</translation>
+    </message>
+    <message>
+        <source>Memory cards changed.</source>
+        <translation>Kartu memori berubah.</translation>
+    </message>
+    <message>
         <source>RAM size set to default.</source>
         <translation>Ukuran RAM diatur ke bawaan.</translation>
     </message>
@@ -27097,18 +27096,6 @@ Nama file SBI harus sama dengan nama citra disc.</translation>
         <translation>Status simpanan ini dibuat dengan wilayah konsol yang berbeda dan mungkin tidak stabil.</translation>
     </message>
     <message>
-        <source>CPU Overclock Changed</source>
-        <translation>Overclock CPU Berubah</translation>
-    </message>
-    <message>
-        <source>The save state does not match the current configuration.
-Save State: {0}%
-Configuration: {1}%</source>
-        <translation>Status simpanan tidak cocok dengan konfigurasi saat ini.
-Status Simpanan: {0}%
-Konfigurasi: {1}%</translation>
-    </message>
-    <message>
         <source>Runahead Disabled</source>
         <translation>Runahead Dinonaktifkan</translation>
     </message>
@@ -27191,10 +27178,6 @@ Menggunakan citra CD saat ini; hal ini dapat menyebabkan ketidakstabilan.</trans
     <message>
         <source>Memory Card Slot {}</source>
         <translation>Slot Kartu Memori {}</translation>
-    </message>
-    <message>
-        <source>Card changed to {}.</source>
-        <translation>Kartu diubah menjadi {}.</translation>
     </message>
     <message>
         <source>Physical Disc</source>

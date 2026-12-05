@@ -1393,6 +1393,14 @@ This session will start in offline mode.</source>
         <translation>Під час запуску або перезапуску гри примусово переводить контролер в аналоговий режим.</translation>
     </message>
     <message>
+        <source>Emulate Dual Analog (SCPH-1180)</source>
+        <translation>Емулювати Dual Analog (SCPH-1180)</translation>
+    </message>
+    <message>
+        <source>Emulates the original Dual Analog controller, which lacks the configuration mode and vibration of the DualShock. Games cannot switch or lock analog mode, or use vibration.</source>
+        <translation>Емулює оригінальний контролер Dual Analog, у якого, на відміну від DualShock, немає режиму налаштування та вібрації. Ігри не можуть перемикати чи блокувати аналоговий режим або використовувати вібрацію.</translation>
+    </message>
+    <message>
         <source>Disable Simultaneous Opposing Cardinal Directions</source>
         <translation>Вимкнути одночасні протилежні напрямки</translation>
     </message>
@@ -1530,14 +1538,6 @@ This session will start in offline mode.</source>
     <message>
         <source>R2</source>
         <translation>R2</translation>
-    </message>
-    <message>
-        <source>L3</source>
-        <translation>L3</translation>
-    </message>
-    <message>
-        <source>R3</source>
-        <translation>R3</translation>
     </message>
     <message>
         <source>Left Stick Left</source>
@@ -3555,76 +3555,6 @@ Current Binding: %s</source>
         <translation>Синтвейв</translation>
     </message>
     <message>
-        <source>None (Double Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[0]</comment>
-        <translation>Вимкнено (подвійна швидкість)</translation>
-    </message>
-    <message>
-        <source>2x (Quad Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[1]</comment>
-        <translation>2x (4-кратна швидкість)</translation>
-    </message>
-    <message>
-        <source>3x (6x Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[2]</comment>
-        <translation>3x (6-кратна швидкість)</translation>
-    </message>
-    <message>
-        <source>4x (8x Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[3]</comment>
-        <translation>4x (8-кратна швидкість)</translation>
-    </message>
-    <message>
-        <source>5x (10x Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[4]</comment>
-        <translation>5x (10-кратна швидкість)</translation>
-    </message>
-    <message>
-        <source>6x (12x Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[5]</comment>
-        <translation>6x (12-кратна швидкість)</translation>
-    </message>
-    <message>
-        <source>Maximum (Safer)</source>
-        <comment>settings_cdrom_read_speedup_entries[6]</comment>
-        <translation>Максимальне (безпечніше)</translation>
-    </message>
-    <message>
-        <source>None (Normal Speed)</source>
-        <comment>settings_cdrom_seek_speedup_entries[0]</comment>
-        <translation>Вимкнено (нормальна швидкість)</translation>
-    </message>
-    <message>
-        <source>2x</source>
-        <comment>settings_cdrom_seek_speedup_entries[1]</comment>
-        <translation>2x</translation>
-    </message>
-    <message>
-        <source>3x</source>
-        <comment>settings_cdrom_seek_speedup_entries[2]</comment>
-        <translation>3x</translation>
-    </message>
-    <message>
-        <source>4x</source>
-        <comment>settings_cdrom_seek_speedup_entries[3]</comment>
-        <translation>4x</translation>
-    </message>
-    <message>
-        <source>5x</source>
-        <comment>settings_cdrom_seek_speedup_entries[4]</comment>
-        <translation>5x</translation>
-    </message>
-    <message>
-        <source>6x</source>
-        <comment>settings_cdrom_seek_speedup_entries[5]</comment>
-        <translation>6x</translation>
-    </message>
-    <message>
-        <source>Maximum (Safer)</source>
-        <comment>settings_cdrom_seek_speedup_entries[6]</comment>
-        <translation>Максимальне (безпечніше)</translation>
-    </message>
-    <message>
         <source>Emulation</source>
         <comment>settings_tab_emulation</comment>
         <translation>Емуляція</translation>
@@ -4608,6 +4538,11 @@ Current Binding: %s</source>
         <source>Shows the current controller state of the system in the bottom-left corner of the display.</source>
         <comment>settings_summary_show_inputs</comment>
         <translation>Відображає поточний стан контролера системи в нижньому лівому кутку екрана.</translation>
+    </message>
+    <message>
+        <source>Move Screen</source>
+        <comment>touchscreen_controller_move_screen</comment>
+        <translation>Перемістити екран</translation>
     </message>
     <message>
         <source>Move Left</source>
@@ -6698,6 +6633,16 @@ Multi-track games in bin format require a cuesheet (.cue) to start.</source>
         <source>Selects the resolution scale that will be applied to the final image. 1x will downsample to the original console resolution.</source>
         <comment>settings_summary_downsample_scale</comment>
         <translation>Вибір масштабу роздільної здатності, який буде застосовано до кінцевого зображення. Значення 1x знизить роздільну здатність до початкової роздільної здатності консолі.</translation>
+    </message>
+    <message>
+        <source>Load Replacements Asynchronously</source>
+        <comment>settings_async_texture_loading</comment>
+        <translation>Завантажувати текстури заміни асинхронно</translation>
+    </message>
+    <message>
+        <source>Loads replacement textures in the background, reducing stuttering at runtime. The original texture is shown for a few frames until the replacement has loaded.</source>
+        <comment>settings_summary_async_texture_loading</comment>
+        <translation>Завантажує текстури заміни у фоновому режимі, зменшуючи посмикування під час гри. Початкова текстура відображається ще кілька кадрів, доки не завантажиться текстура заміни.</translation>
     </message>
     <message>
         <source>Enable Texture Dumping</source>
@@ -9907,8 +9852,8 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
         <translation>Прискорення під час завантаження</translation>
     </message>
     <message>
-        <source>Enable Clock Speed Control (Overclocking/Underclocking)</source>
-        <translation>Увімкнути керування тактовою частотою (розгін/зниження частоти)</translation>
+        <source>Enable Overclock</source>
+        <translation>Увімкнути розгін</translation>
     </message>
     <message>
         <source>Enable Recompiler ICache</source>
@@ -9931,22 +9876,6 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
         <translation>Вимкнено (подвійна швидкість)</translation>
     </message>
     <message>
-        <source>2x (Quad Speed)</source>
-        <translation>2x (4-кратна швидкість)</translation>
-    </message>
-    <message>
-        <source>4x (8x Speed)</source>
-        <translation>4x (8-кратна швидкість)</translation>
-    </message>
-    <message>
-        <source>5x (10x Speed)</source>
-        <translation>5x (10-кратна швидкість)</translation>
-    </message>
-    <message>
-        <source>6x (12x Speed)</source>
-        <translation>6x (12-кратна швидкість)</translation>
-    </message>
-    <message>
         <source>Apply Image Patches</source>
         <translation>Застосувати патчі до образів</translation>
     </message>
@@ -9963,40 +9892,8 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
         <translation>Встановлена ОЗП:</translation>
     </message>
     <message>
-        <source>100% (33.87MHz)</source>
-        <translation>100% (33,87 МГц)</translation>
-    </message>
-    <message>
-        <source>3x (6x Speed)</source>
-        <translation>3× (швидкість 6×)</translation>
-    </message>
-    <message>
-        <source>Maximum (Safer)</source>
-        <translation>Максимальне (безпечніше)</translation>
-    </message>
-    <message>
         <source>None (Normal Speed)</source>
         <translation>Вимкнено (нормальна швидкість)</translation>
-    </message>
-    <message>
-        <source>2x</source>
-        <translation>2x</translation>
-    </message>
-    <message>
-        <source>3x</source>
-        <translation>3x</translation>
-    </message>
-    <message>
-        <source>4x</source>
-        <translation>4x</translation>
-    </message>
-    <message>
-        <source>5x</source>
-        <translation>5x</translation>
-    </message>
-    <message>
-        <source>6x</source>
-        <translation>6x</translation>
     </message>
     <message>
         <source>CPU Emulation</source>
@@ -10075,8 +9972,16 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
         <translation>Визначає, як емульований процесор виконує інструкції.</translation>
     </message>
     <message>
-        <source>When this option is chosen, the clock speed set below will be used.</source>
-        <translation>Якщо цей параметр увімкнено, використовуватиметься вказана нижче тактова частота.</translation>
+        <source>When enabled, the emulated hardware runs at the selected percentage of its normal clock speed. Values below 100% underclock the console.</source>
+        <translation>Якщо цей параметр увімкнено, емульоване обладнання працює на вибраному відсотку від звичайної тактової частоти. Значення нижче 100 % знижують тактову частоту консолі.</translation>
+    </message>
+    <message>
+        <source>Selects the percentage of the normal clock speed the emulated hardware will run at. Choose a preset or type any value from 10% to 1000%.</source>
+        <translation>Задає тактову частоту емульованого обладнання у відсотках від звичайної. Виберіть готове значення або введіть будь-яке число від 10 % до 1000 %.</translation>
+    </message>
+    <message>
+        <source>%1 MHz</source>
+        <translation>%1 МГц</translation>
     </message>
     <message>
         <source>Overclocking Percentage</source>
@@ -10085,10 +9990,6 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
     <message>
         <source>100%</source>
         <translation>100%</translation>
-    </message>
-    <message>
-        <source>Selects the percentage of the normal clock speed the emulated hardware will run at.</source>
-        <translation>Визначає відсоток від штатної тактової частоти, на якій працюватиме емульоване обладнання.</translation>
     </message>
     <message>
         <source>Simulates stalls in the recompilers when the emulated CPU would have to fetch instructions into its cache. Makes games run closer to their console framerate, at a small cost to performance. Interpreter mode always simulates the instruction cache.</source>
@@ -10145,10 +10046,6 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
     <message>
         <source>Changes the amount of VRAM installed in the emulated console. Retail games do not use extra VRAM. Forced makes the second VRAM bank accessible regardless of the game enabling it or not.</source>
         <translation>Змінює обсяг VRAM, встановленої в емульованій консолі. Комерційні ігри не використовують додаткову VRAM. Примусовий режим відкриває доступ до другого банку VRAM незалежно від того, чи ввімкнула його гра.</translation>
-    </message>
-    <message>
-        <source>%1% (%2MHz)</source>
-        <translation>%1% (%2 МГц)</translation>
     </message>
 </context>
 <context>
@@ -12391,6 +12288,10 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
         <translation>Увімкнути прискорення циклу бездіяльності рекомпілятора</translation>
     </message>
     <message>
+        <source>Auto-Enable PGXP Patches</source>
+        <translation>Автоматично вмикати патчі PGXP</translation>
+    </message>
+    <message>
         <source>CD-ROM Mechacon Version</source>
         <translation>Версія Мехакона дисководу</translation>
     </message>
@@ -12647,22 +12548,6 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>Звичайна швидкість:</translation>
     </message>
     <message>
-        <source>%</source>
-        <translation>%</translation>
-    </message>
-    <message>
-        <source>Reset Normal Speed</source>
-        <translation>Скинути звичайну швидкість</translation>
-    </message>
-    <message>
-        <source>Reset Fast Forward Speed</source>
-        <translation>Скинути швидкість перемотування вперед</translation>
-    </message>
-    <message>
-        <source>Reset Turbo Speed</source>
-        <translation>Скинути турбошвидкість</translation>
-    </message>
-    <message>
         <source>Rewind</source>
         <translation>Перемотування назад</translation>
     </message>
@@ -12725,14 +12610,6 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     <message>
         <source>Enable for Analog Input</source>
         <translation>Увімкнути для аналогового введення</translation>
-    </message>
-    <message>
-        <source>N/A</source>
-        <translation>N/A</translation>
-    </message>
-    <message>
-        <source>% (Normal Speed)</source>
-        <translation>% (звичайна швидкість)</translation>
     </message>
     <message>
         <source>Emulation Speed</source>
@@ -12803,6 +12680,10 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>Очікує оновлення дисплея перед показом кожного кадру. Це запобігає розривам зображення, коли верхня та нижня частини екрана показують різні кадри. &lt;strong&gt;Залиште цей параметр увімкненим, якщо у вас дисплей із GSync/FreeSync, інакше розриви зображення все ще можуть виникати.&lt;/strong&gt;</translation>
     </message>
     <message>
+        <source>100% (Normal Speed)</source>
+        <translation>100 % (звичайна швидкість)</translation>
+    </message>
+    <message>
         <source>Runs the game very slightly faster or slower so its frame rate exactly matches your display&apos;s refresh rate. With VSync on, this gives the smoothest motion, but the game may run up to 1% faster than it should. It has no effect if the two rates are too far apart. &lt;strong&gt;Turn this off if you have a GSync/FreeSync display, since the display already changes its refresh rate to match the game.&lt;/strong&gt;</source>
         <translation>Трохи прискорює або сповільнює гру, щоб її частота кадрів точно відповідала частоті оновлення дисплея. З увімкненим VSync це забезпечує найплавніший рух, але гра може працювати до 1% швидше, ніж має. Параметр не діє, якщо ці дві частоти надто сильно відрізняються. &lt;strong&gt;Вимкніть цей параметр, якщо у вас дисплей із GSync/FreeSync, оскільки такий дисплей уже змінює частоту оновлення відповідно до гри.&lt;/strong&gt;</translation>
     </message>
@@ -12869,14 +12750,6 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     <message>
         <source>Activates runahead when analog input changes, which significantly increases system requirements.</source>
         <translation>Активує випередження під час зміни аналогового введення, що значно підвищує системні вимоги.</translation>
-    </message>
-    <message>
-        <source>Use Global Setting [Unlimited]</source>
-        <translation>Глобальне налаштування [Необмежено]</translation>
-    </message>
-    <message>
-        <source>Use Global Setting [%1%]</source>
-        <translation>Глобальне налаштування [%1%]</translation>
     </message>
     <message>
         <source>Unlimited</source>
@@ -13037,20 +12910,8 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>2x</translation>
     </message>
     <message>
-        <source>2x (Quad Speed)</source>
-        <translation>2x (чотиришвидкісна)</translation>
-    </message>
-    <message>
         <source>3 Frames</source>
         <translation>3 кадри</translation>
-    </message>
-    <message>
-        <source>3x</source>
-        <translation>3x</translation>
-    </message>
-    <message>
-        <source>3x (6x Speed)</source>
-        <translation>3x (6x швидкість)</translation>
     </message>
     <message>
         <source>3x (for 720p)</source>
@@ -13065,20 +12926,8 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>4x</translation>
     </message>
     <message>
-        <source>4x (8x Speed)</source>
-        <translation>4x (8x швидкість)</translation>
-    </message>
-    <message>
         <source>5 Frames</source>
         <translation>5 кадрів</translation>
-    </message>
-    <message>
-        <source>5x</source>
-        <translation>5x</translation>
-    </message>
-    <message>
-        <source>5x (10x Speed)</source>
-        <translation>5x (10x швидкість)</translation>
     </message>
     <message>
         <source>5x (for 1080p)</source>
@@ -13087,14 +12936,6 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     <message>
         <source>6 Frames</source>
         <translation>6 кадрів</translation>
-    </message>
-    <message>
-        <source>6x</source>
-        <translation>6x</translation>
-    </message>
-    <message>
-        <source>6x (12x Speed)</source>
-        <translation>6x (12x швидкість)</translation>
     </message>
     <message>
         <source>6x (for 1440p)</source>
@@ -15555,10 +15396,6 @@ Do you want to delete the save state and boot the game anyway?</source>
         <translation>Дозволяє іграм працювати з частотою кадрів, близькою до консольної, з невеликою шкодою для продуктивності.</translation>
     </message>
     <message>
-        <source>Maximum (Safer)</source>
-        <translation>Максимальний (безпечніше)</translation>
-    </message>
-    <message>
         <source>Maximum amount of video memory used to cache cover art and other images in the Big Picture UI.</source>
         <translation>Максимальний обсяг відеопам’яті для кешування обкладинок та інших зображень в інтерфейсі Big Picture.</translation>
     </message>
@@ -15665,14 +15502,6 @@ Do you want to delete the save state and boot the game anyway?</source>
     <message>
         <source>No, resume the game.</source>
         <translation>Ні, відновити гру.</translation>
-    </message>
-    <message>
-        <source>None (Double Speed)</source>
-        <translation>Немає (подвійна швидкість)</translation>
-    </message>
-    <message>
-        <source>None (Normal Speed)</source>
-        <translation>Ні (нормальна швидкість)</translation>
     </message>
     <message>
         <source>Not Configured</source>
@@ -16225,6 +16054,14 @@ Do you want to delete the save state and boot the game anyway?</source>
     <message>
         <source>Last Played</source>
         <translation>Востаннє грали</translation>
+    </message>
+    <message>
+        <source>Load Replacements Asynchronously</source>
+        <translation>Завантажувати текстури заміни асинхронно</translation>
+    </message>
+    <message>
+        <source>Loads replacement textures in the background, reducing stuttering at runtime.</source>
+        <translation>Завантажує текстури заміни у фоновому режимі, зменшуючи посмикування під час гри.</translation>
     </message>
     <message>
         <source>Memory Card</source>
@@ -17514,6 +17351,10 @@ Do you want to enable cheats now?</source>
         <translation>Ви видаляєте код з назвою «%1». Ви не зможете скасувати цю дію. Ви впевнені, що хочете видалити цей код?</translation>
     </message>
     <message>
+        <source>No cheats are available for this game.</source>
+        <translation>Для цієї гри немає чітів.</translation>
+    </message>
+    <message>
         <source>PCSXR Cheat Files (*.cht);;All Files (*.*)</source>
         <translation>Файли читів PCSXR (*.cht);;Усі файли (*.*)</translation>
     </message>
@@ -18425,12 +18266,92 @@ Scanning recursively takes more time, but will identify files in subdirectories.
 <context>
     <name>GamePatchDetailsWidget</name>
     <message>
-        <source>Patch Title</source>
-        <translation>Назва патча</translation>
-    </message>
-    <message>
         <source>Enabled</source>
         <translation>Увімкнено</translation>
+    </message>
+    <message>
+        <source>Enhanced %1 Widescreen Rendering</source>
+        <translation>Покращений широкоекранний рендеринг у форматі %1</translation>
+    </message>
+    <message>
+        <source>Automatically enabled when widescreen rendering is enabled and the aspect ratio is %1.</source>
+        <translation>Вмикається автоматично, якщо ввімкнено широкоекранний рендеринг і співвідношення сторін становить %1.</translation>
+    </message>
+    <message>
+        <source>%1 Aspect Ratio</source>
+        <translation>Співвідношення сторін %1</translation>
+    </message>
+    <message>
+        <source>Sets the aspect ratio to %1 when enabled.</source>
+        <translation>Якщо патч увімкнено, встановлює співвідношення сторін %1.</translation>
+    </message>
+    <message>
+        <source>Enhanced Widescreen Rendering</source>
+        <translation>Покращений широкоекранний рендеринг</translation>
+    </message>
+    <message>
+        <source>Disables built-in widescreen rendering when enabled.</source>
+        <translation>Якщо патч увімкнено, вимикає вбудований широкоекранний рендеринг.</translation>
+    </message>
+    <message>
+        <source>Enabled by PGXP</source>
+        <translation>Вмикається разом із PGXP</translation>
+    </message>
+    <message>
+        <source>Automatically enabled when PGXP geometry correction is enabled.</source>
+        <translation>Вмикається автоматично, якщо ввімкнено коригування геометрії PGXP.</translation>
+    </message>
+    <message>
+        <source>Enables %1 RAM</source>
+        <translation>Вмикає %1 ОЗП</translation>
+    </message>
+    <message>
+        <source>Increases the console RAM size when enabled.</source>
+        <translation>Якщо патч увімкнено, збільшує обсяг оперативної пам’яті консолі.</translation>
+    </message>
+    <message>
+        <source>Enables %1 VRAM</source>
+        <translation>Вмикає %1 відеопам’яті</translation>
+    </message>
+    <message>
+        <source>Increases the video RAM size when enabled.</source>
+        <translation>Якщо патч увімкнено, збільшує обсяг відеопам’яті.</translation>
+    </message>
+    <message>
+        <source>%1% Overclock</source>
+        <translation>Розгін до %1 %</translation>
+    </message>
+    <message>
+        <source>Overclocks the emulated CPU when enabled, unless an overclock is already set.</source>
+        <translation>Розганяє емульований процесор, якщо патч увімкнено й розгін ще не налаштовано.</translation>
+    </message>
+    <message>
+        <source>Enables PGXP Projection Precision</source>
+        <translation>Вмикає збереження точності проєкції PGXP</translation>
+    </message>
+    <message>
+        <source>Enables PGXP preserve projection floating point precision when enabled.</source>
+        <translation>Якщо патч увімкнено, зберігає точність обчислень із рухомою комою під час проєкції PGXP.</translation>
+    </message>
+    <message>
+        <source>Enables Idle Timeout Scaling</source>
+        <translation>Вмикає масштабування часу очікування вертикального гасіння</translation>
+    </message>
+    <message>
+        <source>Enables idle fast forwarding and idle timeout scaling when enabled.</source>
+        <translation>Якщо патч увімкнено, прискорює цикли очікування та масштабує граничний час очікування вертикального гасіння.</translation>
+    </message>
+    <message>
+        <source>Restricted in Hardcore Mode</source>
+        <translation>Обмеження в режимі «Хардкору»</translation>
+    </message>
+    <message>
+        <source>This patch cannot be used in RetroAchievements hardcore mode.</source>
+        <translation>Цей патч не можна використовувати в режимі «Хардкору» RetroAchievements.</translation>
+    </message>
+    <message>
+        <source>&lt;strong&gt;Author: &lt;/strong&gt;%1</source>
+        <translation>&lt;strong&gt;Автор: &lt;/strong&gt;%1</translation>
     </message>
     <message>
         <source>Edit Patch</source>
@@ -18441,20 +18362,8 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>Видалити патч</translation>
     </message>
     <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Author: &lt;/span&gt;Patch Author&lt;/p&gt;&lt;p&gt;Description would go here&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot;font-weight:700;&quot;&gt;Автор: &lt;/span&gt;Автор патча&lt;/p&gt;&lt;p&gt;Тут буде розміщено опис&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;strong&gt;Author: &lt;/strong&gt;%1%2&lt;br&gt;%3</source>
-        <translation>&lt;strong&gt;Автор: &lt;/strong&gt;%1%2&lt;br&gt;%3</translation>
-    </message>
-    <message>
         <source>Unknown</source>
         <translation>Невідомо</translation>
-    </message>
-    <message>
-        <source>&lt;br&gt;&lt;strong&gt;Not permitted in RetroAchievements hardcore mode.&lt;/strong&gt;</source>
-        <translation>&lt;br&gt;&lt;strong&gt;Не допускається у хардкорному режимі RetroAchievements.&lt;/strong&gt;</translation>
     </message>
     <message>
         <source>No description provided.</source>
@@ -18860,6 +18769,10 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <source>Always Track Uploads</source>
         <translation>Завжди відстежувати вивантаження</translation>
+    </message>
+    <message>
+        <source>Load Replacements Asynchronously</source>
+        <translation>Завантажувати текстури заміни асинхронно</translation>
     </message>
     <message>
         <source>VRAM Write (Background) Replacement</source>
@@ -19304,6 +19217,10 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <source>Uses screen-space vertex positions to obtain precise positions, instead of tracking memory accesses. Can provide PGXP compatibility for some games, but &lt;strong&gt;generally provides no benefit.&lt;/strong&gt; Automatic enables it only for games that require it according to the game database.</source>
         <translation>Використовує положення вершин у просторі екрана для отримання точних положень замість відстеження звернень до пам&apos;яті. Може забезпечити сумісність із PGXP у деяких іграх, але &lt;strong&gt;зазвичай не дає жодних переваг.&lt;/strong&gt; У режимі «Автоматично» вмикається лише для ігор, яким це потрібно за даними бази ігор.</translation>
+    </message>
+    <message>
+        <source>Loads replacement textures in the background, reducing stuttering at runtime. The original texture is shown for a few frames until the replacement has loaded.</source>
+        <translation>Завантажує текстури заміни у фоновому режимі, зменшуючи посмикування під час гри. Початкова текстура відображається ще кілька кадрів, доки не завантажиться текстура заміни.</translation>
     </message>
     <message>
         <source>Disables texture emulation in the GPU, forcing all primitives to only show vertex colours.</source>
@@ -20056,6 +19973,10 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <source>Toggle Texture Modulation Cropping</source>
         <translation>Перемкнути обрізання модуляції текстур</translation>
+    </message>
+    <message>
+        <source>Cycle Wireframe Mode</source>
+        <translation>Перемикати режими каркасного рендерингу</translation>
     </message>
     <message>
         <source>Freecam Toggle</source>
@@ -21534,6 +21455,10 @@ Shift-click to set multiple bindings.</source>
     <message>
         <source>Removes the disc from the emulated system.</source>
         <translation>Вилучає диск із емульованої системи.</translation>
+    </message>
+    <message>
+        <source>Dump SPU Voices (Media Capture)</source>
+        <translation>Зберігати голоси SPU у файли (запис медіа)</translation>
     </message>
     <message>
         <source>TTY Window</source>
@@ -23966,6 +23891,10 @@ Error: {1}</source>
         <translation>Вимкнено «Обрізка з модуляцією текстури».</translation>
     </message>
     <message>
+        <source>Wireframe rendering set to {}.</source>
+        <translation>Каркасний рендеринг: {}.</translation>
+    </message>
+    <message>
         <source>PGXP CPU mode is now enabled.</source>
         <translation>Режим процесора PGXP увімкнено.</translation>
     </message>
@@ -24360,36 +24289,28 @@ Error: {1}</source>
         <translation>Залишаємо {0} підключеним.</translation>
     </message>
     <message>
-        <source>Memory card {} present in save state but not in system.</source>
-        <translation>Карта пам&apos;яті {} є в стані збереження, але відсутня в системі.</translation>
+        <source>Card {}: Not in system, creating temporary card.</source>
+        <translation>Картка {}: немає в системі. Створюється тимчасова картка.</translation>
     </message>
     <message>
-        <source>Creating temporary card.</source>
-        <translation>Створення тимчасової картки.</translation>
+        <source>Card {}: Not in system, ignoring card.</source>
+        <translation>Картка {}: немає в системі. Картка ігнорується.</translation>
     </message>
     <message>
-        <source>Memory card {} from save state does not match current card data.</source>
-        <translation>Дані картки пам&apos;яті {} зі збереження не відповідають поточним даним картки.</translation>
+        <source>Card {}: Data does not match, simulating replugging.</source>
+        <translation>Картка {}: дані не збігаються. Імітується повторне підключення картки.</translation>
     </message>
     <message>
-        <source>Simulating replugging. The game may not be able to handle this.</source>
-        <translation>Симуляція перепідключення. Гра може не впоратися із цим.</translation>
+        <source>Card {}: Not in save state, removing card.</source>
+        <translation>Картка {}: немає в збереженому стані. Картка виймається.</translation>
     </message>
     <message>
-        <source>Ignoring card.</source>
-        <translation>Ігнорування картки.</translation>
+        <source>Card {}: Not in save state, replugging card.</source>
+        <translation>Картка {}: немає в збереженому стані. Картка підключається повторно.</translation>
     </message>
     <message>
-        <source>Memory card {} present in system but not in save state.</source>
-        <translation>Картка пам&apos;яті {} є в системі, але відсутня у збереженому стані.</translation>
-    </message>
-    <message>
-        <source>Removing card.</source>
-        <translation>Вилучення картки.</translation>
-    </message>
-    <message>
-        <source>Replugging card.</source>
-        <translation>Перепідключення картки.</translation>
+        <source>Memory cards changed by save state.</source>
+        <translation>Збережений стан змінив картки пам’яті.</translation>
     </message>
 </context>
 <context>
@@ -26219,6 +26140,76 @@ Do you want to create this directory?</source>
         <translation>Увімкнути на портах 1 та 2</translation>
     </message>
     <message>
+        <source>Maximum (Safer)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>Максимум (безпечніше)</translation>
+    </message>
+    <message>
+        <source>None (Double Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>Вимкнено (подвійна швидкість)</translation>
+    </message>
+    <message>
+        <source>2x (Quad Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>2x (чотирикратна швидкість)</translation>
+    </message>
+    <message>
+        <source>3x (6x Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>3x (швидкість 6x)</translation>
+    </message>
+    <message>
+        <source>4x (8x Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>4x (швидкість 8x)</translation>
+    </message>
+    <message>
+        <source>5x (10x Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>5x (швидкість 10x)</translation>
+    </message>
+    <message>
+        <source>6x (12x Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>6x (швидкість 12x)</translation>
+    </message>
+    <message>
+        <source>Maximum (Safer)</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>Максимум (безпечніше)</translation>
+    </message>
+    <message>
+        <source>None (Normal Speed)</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>Вимкнено (нормальна швидкість)</translation>
+    </message>
+    <message>
+        <source>2x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>2x</translation>
+    </message>
+    <message>
+        <source>3x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>3x</translation>
+    </message>
+    <message>
+        <source>4x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>4x</translation>
+    </message>
+    <message>
+        <source>5x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>5x</translation>
+    </message>
+    <message>
+        <source>6x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>6x</translation>
+    </message>
+    <message>
         <source>Uncompressed</source>
         <comment>SaveStateCompressionMode</comment>
         <translation>Нестиснений</translation>
@@ -27226,18 +27217,6 @@ You must save to a memory card and reset the game to clear any effects.</source>
         <translation>Цей збережений стан створено з іншим регіоном консолі, тому він може працювати нестабільно.</translation>
     </message>
     <message>
-        <source>CPU Overclock Changed</source>
-        <translation>Змінено розгін ЦП</translation>
-    </message>
-    <message>
-        <source>The save state does not match the current configuration.
-Save State: {0}%
-Configuration: {1}%</source>
-        <translation>Збережений стан не відповідає поточній конфігурації.
-Збережений стан: {0}%
-Конфігурація: {1}%</translation>
-    </message>
-    <message>
         <source>Runahead Disabled</source>
         <translation>Випередження вимкнено</translation>
     </message>
@@ -27318,12 +27297,16 @@ Using current CD image, this may result in instability.</source>
         <translation>Не вдалося дозволити запуск заставки</translation>
     </message>
     <message>
-        <source>Memory Card Slot {}</source>
-        <translation>Слот картки пам&apos;яті {}</translation>
+        <source>Slot {}: {}</source>
+        <translation>Гніздо {}: {}</translation>
     </message>
     <message>
-        <source>Card changed to {}.</source>
-        <translation>Картку змінено на {}.</translation>
+        <source>Memory cards changed.</source>
+        <translation>Картки пам’яті змінено.</translation>
+    </message>
+    <message>
+        <source>Memory Card Slot {}</source>
+        <translation>Слот картки пам&apos;яті {}</translation>
     </message>
     <message>
         <source>Physical Disc</source>

@@ -1413,6 +1413,14 @@ Unread messages: {}</source>
         <translation>小电机</translation>
     </message>
     <message>
+        <source>Emulate Dual Analog (SCPH-1180)</source>
+        <translation>模拟 Dual Analog 手柄（SCPH-1180）</translation>
+    </message>
+    <message>
+        <source>Emulates the original Dual Analog controller, which lacks the configuration mode and vibration of the DualShock. Games cannot switch or lock analog mode, or use vibration.</source>
+        <translation>模拟初代 Dual Analog 手柄。它不具备 DualShock 手柄的配置模式和振动功能，游戏无法切换或锁定模拟模式，也无法使用振动。</translation>
+    </message>
+    <message>
         <source>Disable Simultaneous Opposing Cardinal Directions</source>
         <translation>禁止同时输入相反方向</translation>
     </message>
@@ -1452,20 +1460,12 @@ Unread messages: {}</source>
         <translation>L2</translation>
     </message>
     <message>
-        <source>L3</source>
-        <translation>L3</translation>
-    </message>
-    <message>
         <source>R1</source>
         <translation>R1</translation>
     </message>
     <message>
         <source>R2</source>
         <translation>R2</translation>
-    </message>
-    <message>
-        <source>R3</source>
-        <translation>R3</translation>
     </message>
     <message>
         <source>Cross</source>
@@ -3509,76 +3509,6 @@ Current Binding: %s</source>
         <translation>合成波</translation>
     </message>
     <message>
-        <source>None (Double Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[0]</comment>
-        <translation>无 (2倍速)</translation>
-    </message>
-    <message>
-        <source>2x (Quad Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[1]</comment>
-        <translation>2x (4倍速)</translation>
-    </message>
-    <message>
-        <source>3x (6x Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[2]</comment>
-        <translation>3x (6倍速)</translation>
-    </message>
-    <message>
-        <source>4x (8x Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[3]</comment>
-        <translation>4x (8倍速)</translation>
-    </message>
-    <message>
-        <source>5x (10x Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[4]</comment>
-        <translation>5x (10倍速)</translation>
-    </message>
-    <message>
-        <source>6x (12x Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[5]</comment>
-        <translation>6x (12倍速)</translation>
-    </message>
-    <message>
-        <source>Maximum (Safer)</source>
-        <comment>settings_cdrom_read_speedup_entries[6]</comment>
-        <translation>最大 (更安全)</translation>
-    </message>
-    <message>
-        <source>None (Normal Speed)</source>
-        <comment>settings_cdrom_seek_speedup_entries[0]</comment>
-        <translation>无 (正常速度)</translation>
-    </message>
-    <message>
-        <source>2x</source>
-        <comment>settings_cdrom_seek_speedup_entries[1]</comment>
-        <translation>2x</translation>
-    </message>
-    <message>
-        <source>3x</source>
-        <comment>settings_cdrom_seek_speedup_entries[2]</comment>
-        <translation>3x</translation>
-    </message>
-    <message>
-        <source>4x</source>
-        <comment>settings_cdrom_seek_speedup_entries[3]</comment>
-        <translation>4x</translation>
-    </message>
-    <message>
-        <source>5x</source>
-        <comment>settings_cdrom_seek_speedup_entries[4]</comment>
-        <translation>5x</translation>
-    </message>
-    <message>
-        <source>6x</source>
-        <comment>settings_cdrom_seek_speedup_entries[5]</comment>
-        <translation>6x</translation>
-    </message>
-    <message>
-        <source>Maximum (Safer)</source>
-        <comment>settings_cdrom_seek_speedup_entries[6]</comment>
-        <translation>最大 (更安全)</translation>
-    </message>
-    <message>
         <source>Emulation</source>
         <comment>settings_tab_emulation</comment>
         <translation>模拟</translation>
@@ -4558,6 +4488,11 @@ Current Binding: %s</source>
         <source>Shows the current controller state of the system in the bottom-left corner of the display.</source>
         <comment>settings_summary_show_inputs</comment>
         <translation>在显示左下角显示系统的当前控制器状态。</translation>
+    </message>
+    <message>
+        <source>Move Screen</source>
+        <comment>touchscreen_controller_move_screen</comment>
+        <translation>移动游戏画面</translation>
     </message>
     <message>
         <source>Move Left</source>
@@ -6636,6 +6571,16 @@ bin格式的多轨游戏需要提示单（.cue）才能启动。</translation>
         <source>Selects the resolution scale that will be applied to the final image. 1x will downsample to the original console resolution.</source>
         <comment>settings_summary_downsample_scale</comment>
         <translation>选择将应用于最终图像的分辨率比例。1x将缩减采样到原始的游戏机分辨率。</translation>
+    </message>
+    <message>
+        <source>Load Replacements Asynchronously</source>
+        <comment>settings_async_texture_loading</comment>
+        <translation>异步加载替换纹理</translation>
+    </message>
+    <message>
+        <source>Loads replacement textures in the background, reducing stuttering at runtime. The original texture is shown for a few frames until the replacement has loaded.</source>
+        <comment>settings_summary_async_texture_loading</comment>
+        <translation>在后台加载替换纹理，减少运行时的卡顿。替换纹理加载完成前的几帧仍会显示原始纹理。</translation>
     </message>
     <message>
         <source>Enable Texture Dumping</source>
@@ -9817,32 +9762,8 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
 <context>
     <name>ConsoleSettingsWidget</name>
     <message>
-        <source>100% (33.87MHz)</source>
-        <translation>100% (33.87MHz)</translation>
-    </message>
-    <message>
         <source>Scale Idle Timeout</source>
         <translation>缩放空闲超时</translation>
-    </message>
-    <message>
-        <source>2x</source>
-        <translation>2x</translation>
-    </message>
-    <message>
-        <source>3x</source>
-        <translation>3x</translation>
-    </message>
-    <message>
-        <source>4x</source>
-        <translation>4x</translation>
-    </message>
-    <message>
-        <source>5x</source>
-        <translation>5x</translation>
-    </message>
-    <message>
-        <source>6x</source>
-        <translation>6x</translation>
     </message>
     <message>
         <source>Switch to Next Disc on Stop</source>
@@ -9855,10 +9776,6 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
     <message>
         <source>Reduces the simulated time for the CD-ROM sled to move to different areas of the disc. Can improve loading times, but crash games which do not expect the CD-ROM to operate faster.</source>
         <translation>减少CD-ROM光头滑架移动到光盘不同区域的模拟时间。这能缩短加载时间，但可能导致那些未预期CD-ROM运行速度更快的游戏崩溃。</translation>
-    </message>
-    <message>
-        <source>Enable Clock Speed Control (Overclocking/Underclocking)</source>
-        <translation>启用主频控制 (超频/降频)</translation>
     </message>
     <message>
         <source>Utilizes the chosen frame timing regardless of the active region. This feature can be used to force PAL games to run at 60Hz and NTSC games to run at 50Hz. For most games which have a speed tied to the framerate, this will result in the game running approximately 17% faster or slower. For variable frame rate games, it may not affect the speed.</source>
@@ -9921,6 +9838,14 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
         <translation>更改模拟主机中安装的 VRAM 容量。零售版游戏不会使用额外 VRAM。强制模式会开放第二个 VRAM 区块，无论游戏是否启用该区块。</translation>
     </message>
     <message>
+        <source>When enabled, the emulated hardware runs at the selected percentage of its normal clock speed. Values below 100% underclock the console.</source>
+        <translation>启用后，模拟硬件将以所选的正常时钟频率百分比运行。低于 100% 的值会使主机降频。</translation>
+    </message>
+    <message>
+        <source>Selects the percentage of the normal clock speed the emulated hardware will run at. Choose a preset or type any value from 10% to 1000%.</source>
+        <translation>设置模拟硬件的运行频率相对于正常时钟频率的百分比。请选择预设值，或输入 10% 到 1000% 之间的任意值。</translation>
+    </message>
+    <message>
         <source>Checked</source>
         <translation>已选中</translation>
     </message>
@@ -9933,12 +9858,8 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
         <translation>无 (2倍速)</translation>
     </message>
     <message>
-        <source>2x (Quad Speed)</source>
-        <translation>2x (4倍速)</translation>
-    </message>
-    <message>
-        <source>Maximum (Safer)</source>
-        <translation>最大 (更安全)</translation>
+        <source>%1 MHz</source>
+        <translation>%1 MHz</translation>
     </message>
     <message>
         <source>None (Normal Speed)</source>
@@ -9969,10 +9890,6 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
         <translation>区域:</translation>
     </message>
     <message>
-        <source>Selects the percentage of the normal clock speed the emulated hardware will run at.</source>
-        <translation>选择模拟硬件运行时的主频相对于正常主频的百分比。</translation>
-    </message>
-    <message>
         <source>Loads the game image into RAM. Useful for network paths that may become unreliable during gameplay. In some cases also eliminates stutter when games initiate audio track playback.</source>
         <translation>将游戏镜像加载到内存中。对于在游戏过程中可能变得不可靠的网络路径非常有用。在某些情况下，还可以消除游戏启动音轨播放时的卡顿。</translation>
     </message>
@@ -9983,10 +9900,6 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
     <message>
         <source>Console</source>
         <translation>游戏机</translation>
-    </message>
-    <message>
-        <source>%1% (%2MHz)</source>
-        <translation>%1% (%2MHz)</translation>
     </message>
     <message>
         <source>Preload Image to RAM</source>
@@ -10007,10 +9920,6 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
     <message>
         <source>CD-ROM Emulation</source>
         <translation>CD-ROM模拟</translation>
-    </message>
-    <message>
-        <source>4x (8x Speed)</source>
-        <translation>4x (8倍速)</translation>
     </message>
     <message>
         <source>Read Speedup:</source>
@@ -10041,6 +9950,10 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
         <translation>已安装 RAM：</translation>
     </message>
     <message>
+        <source>Enable Overclock</source>
+        <translation>启用超频</translation>
+    </message>
+    <message>
         <source>Apply Image Patches</source>
         <translation>应用镜像补丁</translation>
     </message>
@@ -10053,24 +9966,8 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
         <translation>加载时快进</translation>
     </message>
     <message>
-        <source>3x (6x Speed)</source>
-        <translation>3x (6倍速)</translation>
-    </message>
-    <message>
-        <source>When this option is chosen, the clock speed set below will be used.</source>
-        <translation>当选择此选项时，将使用下列设置的主频。</translation>
-    </message>
-    <message>
         <source>Automatically applies patches to disc images when they are present in the same directory. Currently only PPF patches are supported with this option.</source>
         <translation>当补丁和光盘镜像共存于同一目录中时，自动应用补丁，目前这个选项仅支持PPF补丁。</translation>
-    </message>
-    <message>
-        <source>6x (12x Speed)</source>
-        <translation>6x (12倍速)</translation>
-    </message>
-    <message>
-        <source>5x (10x Speed)</source>
-        <translation>5x (10倍速)</translation>
     </message>
     <message>
         <source>CPU Overclocking Warning</source>
@@ -12317,6 +12214,10 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
         <translation>启用重编译器空闲循环快进</translation>
     </message>
     <message>
+        <source>Auto-Enable PGXP Patches</source>
+        <translation>自动启用 PGXP 补丁</translation>
+    </message>
+    <message>
         <source>CD-ROM Mechacon Version</source>
         <translation>CD-ROM机械控制器版本</translation>
     </message>
@@ -12609,22 +12510,6 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>正常速度:</translation>
     </message>
     <message>
-        <source>%</source>
-        <translation>%</translation>
-    </message>
-    <message>
-        <source>Reset Normal Speed</source>
-        <translation>重置正常速度</translation>
-    </message>
-    <message>
-        <source>Reset Fast Forward Speed</source>
-        <translation>重置快进速度</translation>
-    </message>
-    <message>
-        <source>Reset Turbo Speed</source>
-        <translation>重置涡轮速度</translation>
-    </message>
-    <message>
         <source>Latency Control</source>
         <translation>延迟控制</translation>
     </message>
@@ -12725,28 +12610,16 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>设置快进速度。这个速度将在快进热键被按下/切换时使用。</translation>
     </message>
     <message>
-        <source>Use Global Setting [Unlimited]</source>
-        <translation>使用全局设置 [无限制]</translation>
-    </message>
-    <message>
-        <source>Use Global Setting [%1%]</source>
-        <translation>使用全局设置 [%1%]</translation>
-    </message>
-    <message>
-        <source>N/A</source>
-        <translation>N/A</translation>
-    </message>
-    <message>
-        <source>% (Normal Speed)</source>
-        <translation>%（正常速度）</translation>
-    </message>
-    <message>
         <source>Sets the turbo speed. This speed will be used when the turbo hotkey is pressed/toggled. Turboing will take priority over fast forwarding if both hotkeys are pressed/toggled.</source>
         <translation>设置涡轮速度。这个速度将在涡轮热键被按下/切换时使用。如果同时按下/切换两个热键，涡轮将优先于快进。</translation>
     </message>
     <message>
         <source>Sets the target emulation speed. It is not guaranteed that this speed will be reached, and if not, the emulator will run as fast as it can manage.</source>
         <translation>设置目标模拟速度。不能保证达到这个速度，如果不能，模拟器将以其能达到的最快速度运行。</translation>
+    </message>
+    <message>
+        <source>100% (Normal Speed)</source>
+        <translation>100%（正常速度）</translation>
     </message>
     <message>
         <source>Waits for your display to refresh before showing each frame. This stops tearing, where the top and bottom of the screen show different frames. &lt;strong&gt;Leave this on if you have a GSync/FreeSync display, or you can still get tearing.&lt;/strong&gt;</source>
@@ -12903,20 +12776,8 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>2x</translation>
     </message>
     <message>
-        <source>3x</source>
-        <translation>3x</translation>
-    </message>
-    <message>
         <source>4x</source>
         <translation>4x</translation>
-    </message>
-    <message>
-        <source>5x</source>
-        <translation>5x</translation>
-    </message>
-    <message>
-        <source>6x</source>
-        <translation>6x</translation>
     </message>
     <message>
         <source>7x</source>
@@ -13775,6 +13636,14 @@ You cannot undo this action.</source>
         <translation>列表图标</translation>
     </message>
     <message>
+        <source>Load Replacements Asynchronously</source>
+        <translation>异步加载替换纹理</translation>
+    </message>
+    <message>
+        <source>Loads replacement textures in the background, reducing stuttering at runtime.</source>
+        <translation>在后台加载替换纹理，减少运行时的卡顿。</translation>
+    </message>
+    <message>
         <source>Loop While Active</source>
         <translation>激活时循环</translation>
     </message>
@@ -13961,10 +13830,6 @@ You cannot undo this action.</source>
     <message>
         <source>FMV Scaling</source>
         <translation>FMV缩放</translation>
-    </message>
-    <message>
-        <source>Maximum (Safer)</source>
-        <translation>最大 (更安全)</translation>
     </message>
     <message>
         <source>Prefer OpenGL ES Context</source>
@@ -14809,10 +14674,6 @@ Error was:</source>
         <translation>从链中清除一个着色器。</translation>
     </message>
     <message>
-        <source>None (Double Speed)</source>
-        <translation>无 (2倍速)</translation>
-    </message>
-    <message>
         <source>SDL DualShock 4 / DualSense Enhanced Mode</source>
         <translation>SDL DualShock 4 / DualSense增强模式</translation>
     </message>
@@ -14973,10 +14834,6 @@ Error was:</source>
         <translation>保存即时档案</translation>
     </message>
     <message>
-        <source>2x (Quad Speed)</source>
-        <translation>2x (4倍速)</translation>
-    </message>
-    <message>
         <source>Makes games run closer to their console framerate, at a small cost to performance.</source>
         <translation>这能让游戏运行帧率更接近主机水平，但会略微损耗性能。</translation>
     </message>
@@ -14999,10 +14856,6 @@ Error was:</source>
     <message>
         <source>Preserve Projection Precision</source>
         <translation>保留投影精度</translation>
-    </message>
-    <message>
-        <source>None (Normal Speed)</source>
-        <translation>无 (正常速度)</translation>
     </message>
     <message>
         <source>Overclocking Percentage</source>
@@ -16857,10 +16710,6 @@ Do you want to {1} anyway?</source>
         <translation>清除设置</translation>
     </message>
     <message>
-        <source>4x (8x Speed)</source>
-        <translation>4x (8倍速)</translation>
-    </message>
-    <message>
         <source>Readahead Sectors</source>
         <translation>预读扇区</translation>
     </message>
@@ -16917,10 +16766,6 @@ Do you want to {1} anyway?</source>
         <translation>应用镜像补丁</translation>
     </message>
     <message>
-        <source>3x (6x Speed)</source>
-        <translation>3x (6倍速)</translation>
-    </message>
-    <message>
         <source>When this option is chosen, the clock speed set below will be used.</source>
         <translation>当选择此选项时，将使用下列设置的主频。</translation>
     </message>
@@ -16955,14 +16800,6 @@ Do you want to {1} anyway?</source>
     <message>
         <source>Copies the global controller configuration to this game.</source>
         <translation>套用全局控制器配置到此游戏中。</translation>
-    </message>
-    <message>
-        <source>6x (12x Speed)</source>
-        <translation>6x (12倍速)</translation>
-    </message>
-    <message>
-        <source>5x (10x Speed)</source>
-        <translation>5x (10倍速)</translation>
     </message>
     <message>
         <source>Sets a threshold for discarding the emulated depth buffer. May help in some games.</source>
@@ -17408,6 +17245,10 @@ Do you want to enable cheats now?</source>
     <message>
         <source>You are removing the code named &apos;%1&apos;. You cannot undo this action, are you sure you wish to delete this code?</source>
         <translation>您正在删除名为&apos;%1&apos;的代码。您无法撤销此操作，您确定要删除此代码吗？</translation>
+    </message>
+    <message>
+        <source>No cheats are available for this game.</source>
+        <translation>此游戏没有可用的金手指。</translation>
     </message>
     <message>
         <source>PCSXR Cheat Files (*.cht);;All Files (*.*)</source>
@@ -18321,12 +18162,92 @@ Scanning recursively takes more time, but will identify files in subdirectories.
 <context>
     <name>GamePatchDetailsWidget</name>
     <message>
-        <source>Patch Title</source>
-        <translation>补丁标题</translation>
-    </message>
-    <message>
         <source>Enabled</source>
         <translation>启用</translation>
+    </message>
+    <message>
+        <source>Enhanced %1 Widescreen Rendering</source>
+        <translation>增强型 %1 宽屏渲染</translation>
+    </message>
+    <message>
+        <source>Automatically enabled when widescreen rendering is enabled and the aspect ratio is %1.</source>
+        <translation>启用宽屏渲染且宽高比为 %1 时自动启用。</translation>
+    </message>
+    <message>
+        <source>%1 Aspect Ratio</source>
+        <translation>%1 宽高比</translation>
+    </message>
+    <message>
+        <source>Sets the aspect ratio to %1 when enabled.</source>
+        <translation>启用后将宽高比设为 %1。</translation>
+    </message>
+    <message>
+        <source>Enhanced Widescreen Rendering</source>
+        <translation>增强型宽屏渲染</translation>
+    </message>
+    <message>
+        <source>Disables built-in widescreen rendering when enabled.</source>
+        <translation>启用后禁用内置的宽屏渲染。</translation>
+    </message>
+    <message>
+        <source>Enabled by PGXP</source>
+        <translation>随 PGXP 启用</translation>
+    </message>
+    <message>
+        <source>Automatically enabled when PGXP geometry correction is enabled.</source>
+        <translation>启用 PGXP 几何校正时自动启用。</translation>
+    </message>
+    <message>
+        <source>Enables %1 RAM</source>
+        <translation>启用 %1 内存</translation>
+    </message>
+    <message>
+        <source>Increases the console RAM size when enabled.</source>
+        <translation>启用后增大主机内存容量。</translation>
+    </message>
+    <message>
+        <source>Enables %1 VRAM</source>
+        <translation>启用 %1 显存</translation>
+    </message>
+    <message>
+        <source>Increases the video RAM size when enabled.</source>
+        <translation>启用后增大显存容量。</translation>
+    </message>
+    <message>
+        <source>%1% Overclock</source>
+        <translation>超频至 %1%</translation>
+    </message>
+    <message>
+        <source>Overclocks the emulated CPU when enabled, unless an overclock is already set.</source>
+        <translation>启用后对模拟 CPU 超频，但已有超频设置时保留原设置。</translation>
+    </message>
+    <message>
+        <source>Enables PGXP Projection Precision</source>
+        <translation>启用 PGXP 保留投影精度</translation>
+    </message>
+    <message>
+        <source>Enables PGXP preserve projection floating point precision when enabled.</source>
+        <translation>启用后，PGXP 将保留投影计算的浮点精度。</translation>
+    </message>
+    <message>
+        <source>Enables Idle Timeout Scaling</source>
+        <translation>启用垂直消隐等待超时缩放</translation>
+    </message>
+    <message>
+        <source>Enables idle fast forwarding and idle timeout scaling when enabled.</source>
+        <translation>启用后，将加速空闲循环，并缩放等待垂直消隐的超时。</translation>
+    </message>
+    <message>
+        <source>Restricted in Hardcore Mode</source>
+        <translation>硬核模式下受限</translation>
+    </message>
+    <message>
+        <source>This patch cannot be used in RetroAchievements hardcore mode.</source>
+        <translation>此补丁无法在 RetroAchievements 硬核模式下使用。</translation>
+    </message>
+    <message>
+        <source>&lt;strong&gt;Author: &lt;/strong&gt;%1</source>
+        <translation>&lt;strong&gt;作者：&lt;/strong&gt;%1</translation>
     </message>
     <message>
         <source>Edit Patch</source>
@@ -18337,20 +18258,8 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>移除补丁</translation>
     </message>
     <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Author: &lt;/span&gt;Patch Author&lt;/p&gt;&lt;p&gt;Description would go here&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;作者: &lt;/span&gt;补丁作者&lt;/p&gt;&lt;p&gt;描述将放在这里&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
-    </message>
-    <message>
-        <source>&lt;strong&gt;Author: &lt;/strong&gt;%1%2&lt;br&gt;%3</source>
-        <translation>&lt;strong&gt;作者: &lt;/strong&gt;%1%2&lt;br&gt;%3</translation>
-    </message>
-    <message>
         <source>Unknown</source>
         <translation>未知</translation>
-    </message>
-    <message>
-        <source>&lt;br&gt;&lt;strong&gt;Not permitted in RetroAchievements hardcore mode.&lt;/strong&gt;</source>
-        <translation>&lt;br&gt;&lt;strong&gt;不允许在RetroAchievements硬核模式中使用。&lt;/strong&gt;</translation>
     </message>
     <message>
         <source>No description provided.</source>
@@ -18816,6 +18725,10 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <source>FMV Scaling:</source>
         <translation>FMV缩放:</translation>
+    </message>
+    <message>
+        <source>Load Replacements Asynchronously</source>
+        <translation>异步加载替换纹理</translation>
     </message>
     <message>
         <source>More Options</source>
@@ -19356,6 +19269,10 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <source>Enables caching of guest textures, required for texture replacement. &lt;strong&gt;The texture cache is currently experimental, and may cause rendering errors in some games.&lt;/strong&gt;</source>
         <translation>启用游戏纹理缓存，纹理替换需要此功能。&lt;strong&gt;纹理缓存目前还处于试验阶段，并可能在某些游戏中导致渲染错误。&lt;/strong&gt;</translation>
+    </message>
+    <message>
+        <source>Loads replacement textures in the background, reducing stuttering at runtime. The original texture is shown for a few frames until the replacement has loaded.</source>
+        <translation>在后台加载替换纹理，减少运行时的卡顿。替换纹理加载完成前的几帧仍会显示原始纹理。</translation>
     </message>
     <message>
         <source>Enable Texture Replacements</source>
@@ -20044,6 +19961,10 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <source>Toggle Texture Modulation Cropping</source>
         <translation>切换纹理调制裁剪</translation>
+    </message>
+    <message>
+        <source>Cycle Wireframe Mode</source>
+        <translation>循环切换线框模式</translation>
     </message>
     <message>
         <source>Record Single Frame GPU Trace</source>
@@ -21802,6 +21723,10 @@ This action cannot be undone.</source>
     <message>
         <source>&amp;Folders</source>
         <translation>文件夹(&amp;F)</translation>
+    </message>
+    <message>
+        <source>Dump SPU Voices (Media Capture)</source>
+        <translation>转储 SPU 声部（媒体捕获）</translation>
     </message>
     <message>
         <source>TTY Window</source>
@@ -23867,6 +23792,10 @@ Error: {1}</source>
         <translation>纹理调制裁剪现已禁用。</translation>
     </message>
     <message>
+        <source>Wireframe rendering set to {}.</source>
+        <translation>线框渲染已设为 {}。</translation>
+    </message>
+    <message>
         <source>Volume: {}%</source>
         <translation>音量: {}%</translation>
     </message>
@@ -24229,36 +24158,28 @@ Error: {1}</source>
         <translation>保持{0}处于连接状态。</translation>
     </message>
     <message>
-        <source>Memory card {} present in save state but not in system.</source>
-        <translation>记忆卡{}已接入即时存档，但未接入系统。</translation>
+        <source>Card {}: Not in system, creating temporary card.</source>
+        <translation>记忆卡 {}：主机中未插入此卡，正在创建临时记忆卡。</translation>
     </message>
     <message>
-        <source>Creating temporary card.</source>
-        <translation>创建临时记忆卡。</translation>
+        <source>Card {}: Not in system, ignoring card.</source>
+        <translation>记忆卡 {}：主机中未插入此卡，将忽略此卡。</translation>
     </message>
     <message>
-        <source>Memory card {} from save state does not match current card data.</source>
-        <translation>即时存档中的记忆卡{}数据与当前记忆卡数据不匹配。</translation>
+        <source>Card {}: Data does not match, simulating replugging.</source>
+        <translation>记忆卡 {}：数据不匹配，正在模拟重新插卡。</translation>
     </message>
     <message>
-        <source>Simulating replugging. The game may not be able to handle this.</source>
-        <translation>模拟重插。游戏可能无法兼容该操作。</translation>
+        <source>Card {}: Not in save state, removing card.</source>
+        <translation>记忆卡 {}：即时档案中没有此卡，正在移除。</translation>
     </message>
     <message>
-        <source>Ignoring card.</source>
-        <translation>忽略记忆卡。</translation>
+        <source>Card {}: Not in save state, replugging card.</source>
+        <translation>记忆卡 {}：即时档案中没有此卡，正在重新插入。</translation>
     </message>
     <message>
-        <source>Memory card {} present in system but not in save state.</source>
-        <translation>记忆卡{}已接入系统，但未接入即时存档。</translation>
-    </message>
-    <message>
-        <source>Removing card.</source>
-        <translation>移除记忆卡。</translation>
-    </message>
-    <message>
-        <source>Replugging card.</source>
-        <translation>重插记忆卡。</translation>
+        <source>Memory cards changed by save state.</source>
+        <translation>加载即时档案导致记忆卡发生变化。</translation>
     </message>
 </context>
 <context>
@@ -26088,6 +26009,76 @@ Do you want to create this directory?</source>
         <translation>在接口1和接口2启用</translation>
     </message>
     <message>
+        <source>Maximum (Safer)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>最大 (更安全)</translation>
+    </message>
+    <message>
+        <source>None (Double Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>无 (2倍速)</translation>
+    </message>
+    <message>
+        <source>2x (Quad Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>2x (4倍速)</translation>
+    </message>
+    <message>
+        <source>3x (6x Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>3x (6倍速)</translation>
+    </message>
+    <message>
+        <source>4x (8x Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>4x (8倍速)</translation>
+    </message>
+    <message>
+        <source>5x (10x Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>5x (10倍速)</translation>
+    </message>
+    <message>
+        <source>6x (12x Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>6x (12倍速)</translation>
+    </message>
+    <message>
+        <source>Maximum (Safer)</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>最大 (更安全)</translation>
+    </message>
+    <message>
+        <source>None (Normal Speed)</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>无 (正常速度)</translation>
+    </message>
+    <message>
+        <source>2x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>2 倍</translation>
+    </message>
+    <message>
+        <source>3x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>3 倍</translation>
+    </message>
+    <message>
+        <source>4x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>4 倍</translation>
+    </message>
+    <message>
+        <source>5x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>5 倍</translation>
+    </message>
+    <message>
+        <source>6x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>6 倍</translation>
+    </message>
+    <message>
         <source>Uncompressed</source>
         <comment>SaveStateCompressionMode</comment>
         <translation>不压缩</translation>
@@ -26945,18 +26936,6 @@ Are you sure you want to continue?</source>
         </translation>
     </message>
     <message>
-        <source>CPU Overclock Changed</source>
-        <translation>CPU超频已更改</translation>
-    </message>
-    <message>
-        <source>The save state does not match the current configuration.
-Save State: {0}%
-Configuration: {1}%</source>
-        <translation>即时存档与当前配置不匹配。
-即时存档: {0}%
-配置: {1}%</translation>
-    </message>
-    <message>
         <source>Unknown BIOS</source>
         <translation>未知 BIOS</translation>
     </message>
@@ -27175,12 +27154,16 @@ SBI文件的名称必须匹配光盘镜像的名称。</translation>
         <translation>无法允许屏幕保护程序</translation>
     </message>
     <message>
-        <source>Memory Card Slot {}</source>
-        <translation>记忆卡插槽{}</translation>
+        <source>Slot {}: {}</source>
+        <translation>插槽 {}：{}</translation>
     </message>
     <message>
-        <source>Card changed to {}.</source>
-        <translation>记忆卡已切换至{}。</translation>
+        <source>Memory cards changed.</source>
+        <translation>记忆卡已更改。</translation>
+    </message>
+    <message>
+        <source>Memory Card Slot {}</source>
+        <translation>记忆卡插槽{}</translation>
     </message>
     <message>
         <source>Physical Disc</source>

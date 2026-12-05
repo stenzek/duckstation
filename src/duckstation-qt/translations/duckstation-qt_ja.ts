@@ -1353,6 +1353,14 @@ This session will start in offline mode.</source>
         <translation>ゲームの開始時または再起動時に、コントローラーを強制的にアナログモードにします。</translation>
     </message>
     <message>
+        <source>Emulate Dual Analog (SCPH-1180)</source>
+        <translation>デュアルアナログコントローラ（SCPH-1180）をエミュレート</translation>
+    </message>
+    <message>
+        <source>Emulates the original Dual Analog controller, which lacks the configuration mode and vibration of the DualShock. Games cannot switch or lock analog mode, or use vibration.</source>
+        <translation>初代デュアルアナログコントローラをエミュレートします。DUALSHOCK と異なり、設定モードと振動機能はありません。ゲームからアナログモードの切り替えや固定、振動機能の使用はできません。</translation>
+    </message>
+    <message>
         <source>Use Left Analog for D-Pad in Digital Mode</source>
         <translation>デジタルモードで左アナログスティックを方向キーとして使用</translation>
     </message>
@@ -1502,14 +1510,6 @@ This session will start in offline mode.</source>
     <message>
         <source>R2</source>
         <translation>R2</translation>
-    </message>
-    <message>
-        <source>L3</source>
-        <translation>L3</translation>
-    </message>
-    <message>
-        <source>R3</source>
-        <translation>R3</translation>
     </message>
     <message>
         <source>Left Stick Left</source>
@@ -3509,76 +3509,6 @@ Current Binding: %s</source>
         <translation>シンセウェーブ</translation>
     </message>
     <message>
-        <source>None (Double Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[0]</comment>
-        <translation>なし (実機通り、倍速)</translation>
-    </message>
-    <message>
-        <source>2x (Quad Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[1]</comment>
-        <translation>2x (4倍速)</translation>
-    </message>
-    <message>
-        <source>3x (6x Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[2]</comment>
-        <translation>3x (6倍速)</translation>
-    </message>
-    <message>
-        <source>4x (8x Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[3]</comment>
-        <translation>4x (8倍速)</translation>
-    </message>
-    <message>
-        <source>5x (10x Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[4]</comment>
-        <translation>5x (10倍速)</translation>
-    </message>
-    <message>
-        <source>6x (12x Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[5]</comment>
-        <translation>6x (12倍速)</translation>
-    </message>
-    <message>
-        <source>Maximum (Safer)</source>
-        <comment>settings_cdrom_read_speedup_entries[6]</comment>
-        <translation>最大 (より安全)</translation>
-    </message>
-    <message>
-        <source>None (Normal Speed)</source>
-        <comment>settings_cdrom_seek_speedup_entries[0]</comment>
-        <translation>なし (実機通り)</translation>
-    </message>
-    <message>
-        <source>2x</source>
-        <comment>settings_cdrom_seek_speedup_entries[1]</comment>
-        <translation>2x</translation>
-    </message>
-    <message>
-        <source>3x</source>
-        <comment>settings_cdrom_seek_speedup_entries[2]</comment>
-        <translation>3x</translation>
-    </message>
-    <message>
-        <source>4x</source>
-        <comment>settings_cdrom_seek_speedup_entries[3]</comment>
-        <translation>4x</translation>
-    </message>
-    <message>
-        <source>5x</source>
-        <comment>settings_cdrom_seek_speedup_entries[4]</comment>
-        <translation>5x</translation>
-    </message>
-    <message>
-        <source>6x</source>
-        <comment>settings_cdrom_seek_speedup_entries[5]</comment>
-        <translation>6x</translation>
-    </message>
-    <message>
-        <source>Maximum (Safer)</source>
-        <comment>settings_cdrom_seek_speedup_entries[6]</comment>
-        <translation>最大 (より安全)</translation>
-    </message>
-    <message>
         <source>Emulation</source>
         <comment>settings_tab_emulation</comment>
         <translation>エミュレーション</translation>
@@ -4558,6 +4488,11 @@ Current Binding: %s</source>
         <source>Shows the current controller state of the system in the bottom-left corner of the display.</source>
         <comment>settings_summary_show_inputs</comment>
         <translation>ディスプレイの左下隅にシステムの現在のコントローラーの状態を表示します。</translation>
+    </message>
+    <message>
+        <source>Move Screen</source>
+        <comment>touchscreen_controller_move_screen</comment>
+        <translation>ゲーム画面を移動</translation>
     </message>
     <message>
         <source>Move Left</source>
@@ -6636,6 +6571,16 @@ bin 形式のマルチトラックゲームを起動するには、キューシ�
         <source>Selects the resolution scale that will be applied to the final image. 1x will downsample to the original console resolution.</source>
         <comment>settings_summary_downsample_scale</comment>
         <translation>最終画像に適用される解像度のスケールを選択します。1xは元のコンソールの解像度にダウンサンプリングします。</translation>
+    </message>
+    <message>
+        <source>Load Replacements Asynchronously</source>
+        <comment>settings_async_texture_loading</comment>
+        <translation>置換テクスチャを非同期で読み込む</translation>
+    </message>
+    <message>
+        <source>Loads replacement textures in the background, reducing stuttering at runtime. The original texture is shown for a few frames until the replacement has loaded.</source>
+        <comment>settings_summary_async_texture_loading</comment>
+        <translation>置換テクスチャをバックグラウンドで読み込み、実行時のスタッタリングを軽減します。読み込みが完了するまでの数フレームは、元のテクスチャが表示されます。</translation>
     </message>
     <message>
         <source>Enable Texture Dumping</source>
@@ -9857,14 +9802,6 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
         <translation>実行モード:</translation>
     </message>
     <message>
-        <source>Enable Clock Speed Control (Overclocking/Underclocking)</source>
-        <translation>クロック速度制御を有効にする (オーバークロック/アンダークロック)</translation>
-    </message>
-    <message>
-        <source>100% (33.87MHz)</source>
-        <translation>100% (33.87MHz)</translation>
-    </message>
-    <message>
         <source>Enable Recompiler ICache</source>
         <translation>リコンパイラの命令キャッシュを有効にする</translation>
     </message>
@@ -9885,30 +9822,6 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
         <translation>なし (実機通り、倍速)</translation>
     </message>
     <message>
-        <source>2x (Quad Speed)</source>
-        <translation>2x (4倍速)</translation>
-    </message>
-    <message>
-        <source>3x (6x Speed)</source>
-        <translation>3x (6倍速)</translation>
-    </message>
-    <message>
-        <source>4x (8x Speed)</source>
-        <translation>4x (8倍速)</translation>
-    </message>
-    <message>
-        <source>5x (10x Speed)</source>
-        <translation>5x (10倍速)</translation>
-    </message>
-    <message>
-        <source>6x (12x Speed)</source>
-        <translation>6x (12倍速)</translation>
-    </message>
-    <message>
-        <source>Maximum (Safer)</source>
-        <translation>最大 (より安全)</translation>
-    </message>
-    <message>
         <source>Switch to Next Disc on Stop</source>
         <translation>停止時に次のディスクへ切り替え</translation>
     </message>
@@ -9921,32 +9834,16 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
         <translation>搭載 RAM:</translation>
     </message>
     <message>
+        <source>Enable Overclock</source>
+        <translation>オーバークロックを有効にする</translation>
+    </message>
+    <message>
         <source>Seek Speedup:</source>
         <translation>シーク高速化:</translation>
     </message>
     <message>
         <source>None (Normal Speed)</source>
         <translation>なし (実機通り)</translation>
-    </message>
-    <message>
-        <source>2x</source>
-        <translation>2x</translation>
-    </message>
-    <message>
-        <source>3x</source>
-        <translation>3x</translation>
-    </message>
-    <message>
-        <source>4x</source>
-        <translation>4x</translation>
-    </message>
-    <message>
-        <source>5x</source>
-        <translation>5x</translation>
-    </message>
-    <message>
-        <source>6x</source>
-        <translation>6x</translation>
     </message>
     <message>
         <source>Unchecked</source>
@@ -10009,8 +9906,16 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
         <translation>エミュレートされた CPU が命令を実行する方法を決定します。</translation>
     </message>
     <message>
-        <source>When this option is chosen, the clock speed set below will be used.</source>
-        <translation>このオプションを選択すると、以下に設定されているクロック速度が使用されます。</translation>
+        <source>When enabled, the emulated hardware runs at the selected percentage of its normal clock speed. Values below 100% underclock the console.</source>
+        <translation>有効にすると、エミュレートするハードウェアは通常のクロック周波数に対して指定した割合の周波数で動作します。100% 未満では、通常よりも低いクロック周波数で動作します。</translation>
+    </message>
+    <message>
+        <source>Selects the percentage of the normal clock speed the emulated hardware will run at. Choose a preset or type any value from 10% to 1000%.</source>
+        <translation>エミュレートするハードウェアの動作クロックを、通常のクロック周波数に対する割合で指定します。プリセットを選ぶか、10% から 1000% までの任意の値を入力してください。</translation>
+    </message>
+    <message>
+        <source>%1 MHz</source>
+        <translation>%1 MHz</translation>
     </message>
     <message>
         <source>Overclocking Percentage</source>
@@ -10019,10 +9924,6 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
     <message>
         <source>100%</source>
         <translation>100%</translation>
-    </message>
-    <message>
-        <source>Selects the percentage of the normal clock speed the emulated hardware will run at.</source>
-        <translation>エミュレートされたハードウェアが実行される通常のクロック速度のパーセンテージを選択します。</translation>
     </message>
     <message>
         <source>Simulates stalls in the recompilers when the emulated CPU would have to fetch instructions into its cache. Makes games run closer to their console framerate, at a small cost to performance. Interpreter mode always simulates the instruction cache.</source>
@@ -10071,10 +9972,6 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
     <message>
         <source>Changes the amount of VRAM installed in the emulated console. Retail games do not use extra VRAM. Forced makes the second VRAM bank accessible regardless of the game enabling it or not.</source>
         <translation>エミュレートされた本体に搭載する VRAM の容量を変更します。市販ゲームは追加 VRAM を使用しません。強制モードでは、ゲームが有効にするかどうかにかかわらず 2 つ目の VRAM バンクを利用できます。</translation>
-    </message>
-    <message>
-        <source>%1% (%2MHz)</source>
-        <translation>%1% (%2MHz)</translation>
     </message>
 </context>
 <context>
@@ -12318,6 +12215,10 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
         <translation>リコンパイラーのアイドルループ早送りを有効化</translation>
     </message>
     <message>
+        <source>Auto-Enable PGXP Patches</source>
+        <translation>PGXP パッチを自動で有効にする</translation>
+    </message>
+    <message>
         <source>CD-ROM Mechacon Version</source>
         <translation>CD-ROM Mechacon バージョン</translation>
     </message>
@@ -12558,22 +12459,6 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>通常速度:</translation>
     </message>
     <message>
-        <source>%</source>
-        <translation>%</translation>
-    </message>
-    <message>
-        <source>Reset Normal Speed</source>
-        <translation>通常速度をリセット</translation>
-    </message>
-    <message>
-        <source>Reset Fast Forward Speed</source>
-        <translation>早送り速度をリセット</translation>
-    </message>
-    <message>
-        <source>Reset Turbo Speed</source>
-        <translation>ターボ速度をリセット</translation>
-    </message>
-    <message>
         <source>Rewind</source>
         <translation>巻き戻し</translation>
     </message>
@@ -12640,22 +12525,6 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     <message>
         <source>Runahead</source>
         <translation>先行実行</translation>
-    </message>
-    <message>
-        <source>Use Global Setting [Unlimited]</source>
-        <translation>グローバル設定を使用 [無制限]</translation>
-    </message>
-    <message>
-        <source>Use Global Setting [%1%]</source>
-        <translation>グローバル設定を使用 [%1%]</translation>
-    </message>
-    <message>
-        <source>N/A</source>
-        <translation>なし</translation>
-    </message>
-    <message>
-        <source>% (Normal Speed)</source>
-        <translation>% (通常速度)</translation>
     </message>
     <message>
         <source>Emulation Speed</source>
@@ -12728,6 +12597,10 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     <message>
         <source>Checked</source>
         <translation>オン</translation>
+    </message>
+    <message>
+        <source>100% (Normal Speed)</source>
+        <translation>100%（通常速度）</translation>
     </message>
     <message>
         <source>Reduces input latency by delaying the start of frame until closer to the presentation time. This may cause dropped frames on slower systems with higher frame time variance, if the buffer size is not sufficient.</source>
@@ -12949,20 +12822,8 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>2x</translation>
     </message>
     <message>
-        <source>2x (Quad Speed)</source>
-        <translation>2x (4倍速)</translation>
-    </message>
-    <message>
         <source>3 Frames</source>
         <translation>3 フレーム</translation>
-    </message>
-    <message>
-        <source>3x</source>
-        <translation>3x</translation>
-    </message>
-    <message>
-        <source>3x (6x Speed)</source>
-        <translation>3x (6倍速)</translation>
     </message>
     <message>
         <source>3x (for 720p)</source>
@@ -12977,20 +12838,8 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>4x</translation>
     </message>
     <message>
-        <source>4x (8x Speed)</source>
-        <translation>4x (8倍速)</translation>
-    </message>
-    <message>
         <source>5 Frames</source>
         <translation>5 フレーム</translation>
-    </message>
-    <message>
-        <source>5x</source>
-        <translation>5x</translation>
-    </message>
-    <message>
-        <source>5x (10x Speed)</source>
-        <translation>5x (10倍速)</translation>
     </message>
     <message>
         <source>5x (for 1080p)</source>
@@ -12999,14 +12848,6 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     <message>
         <source>6 Frames</source>
         <translation>6 フレーム</translation>
-    </message>
-    <message>
-        <source>6x</source>
-        <translation>6x</translation>
-    </message>
-    <message>
-        <source>6x (12x Speed)</source>
-        <translation>6x (12倍速)</translation>
     </message>
     <message>
         <source>6x (for 1440p)</source>
@@ -14035,6 +13876,10 @@ Error was:</source>
         <translation>ステートセーブからデバイスを読み込む</translation>
     </message>
     <message>
+        <source>Load Replacements Asynchronously</source>
+        <translation>置換テクスチャを非同期で読み込む</translation>
+    </message>
+    <message>
         <source>Load Resume State</source>
         <translation>ステートセーブからの再開</translation>
     </message>
@@ -14049,6 +13894,10 @@ Error was:</source>
     <message>
         <source>Loads all replacement texture to RAM, reducing stuttering at runtime.</source>
         <translation>すべての置換テクスチャをRAMにロードし、実行時のスタッタリングを軽減します。</translation>
+    </message>
+    <message>
+        <source>Loads replacement textures in the background, reducing stuttering at runtime.</source>
+        <translation>置換テクスチャをバックグラウンドで読み込み、実行時のスタッタリングを軽減します。</translation>
     </message>
     <message>
         <source>Loads the game image into RAM. Useful for network paths that may become unreliable during gameplay.</source>
@@ -14121,10 +13970,6 @@ Please check your username and password, and try again.</source>
     <message>
         <source>Makes games run closer to their console framerate, at a small cost to performance.</source>
         <translation>わずかなパフォーマンス低下と引き換えに、ゲームを実機のフレームレートに近づけます。</translation>
-    </message>
-    <message>
-        <source>Maximum (Safer)</source>
-        <translation>最大 (より安全)</translation>
     </message>
     <message>
         <source>Maximum Read Speedup Cycles</source>
@@ -15577,14 +15422,6 @@ Do you want to {1} anyway?</source>
     <message>
         <source>None</source>
         <translation>なし</translation>
-    </message>
-    <message>
-        <source>None (Double Speed)</source>
-        <translation>なし (実機通り、倍速)</translation>
-    </message>
-    <message>
-        <source>None (Normal Speed)</source>
-        <translation>なし (実機通り)</translation>
     </message>
     <message>
         <source>Not Logged In</source>
@@ -17413,6 +17250,10 @@ Do you want to enable cheats now?</source>
 %1</translation>
     </message>
     <message>
+        <source>No cheats are available for this game.</source>
+        <translation>このゲームで使用できるチートはありません。</translation>
+    </message>
+    <message>
         <source>PCSXR Cheat Files (*.cht);;All Files (*.*)</source>
         <translation>PCSXR チートファイル (*.cht);;すべてのファイル (*.*)</translation>
     </message>
@@ -18328,6 +18169,90 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>有効</translation>
     </message>
     <message>
+        <source>Enhanced %1 Widescreen Rendering</source>
+        <translation>ワイドスクリーンレンダリング強化（%1）</translation>
+    </message>
+    <message>
+        <source>Automatically enabled when widescreen rendering is enabled and the aspect ratio is %1.</source>
+        <translation>ワイドスクリーンレンダリングが有効で、アスペクト比が %1 の場合に自動で有効になります。</translation>
+    </message>
+    <message>
+        <source>%1 Aspect Ratio</source>
+        <translation>アスペクト比 %1</translation>
+    </message>
+    <message>
+        <source>Sets the aspect ratio to %1 when enabled.</source>
+        <translation>有効にすると、アスペクト比を %1 に設定します。</translation>
+    </message>
+    <message>
+        <source>Enhanced Widescreen Rendering</source>
+        <translation>ワイドスクリーンレンダリング強化</translation>
+    </message>
+    <message>
+        <source>Disables built-in widescreen rendering when enabled.</source>
+        <translation>有効にすると、標準のワイドスクリーンレンダリングを無効にします。</translation>
+    </message>
+    <message>
+        <source>Enabled by PGXP</source>
+        <translation>PGXP と連動</translation>
+    </message>
+    <message>
+        <source>Automatically enabled when PGXP geometry correction is enabled.</source>
+        <translation>PGXP ジオメトリ補正が有効なときに自動で有効になります。</translation>
+    </message>
+    <message>
+        <source>Enables %1 RAM</source>
+        <translation>RAM を %1 に拡張</translation>
+    </message>
+    <message>
+        <source>Increases the console RAM size when enabled.</source>
+        <translation>有効にすると、本体の RAM 容量を増やします。</translation>
+    </message>
+    <message>
+        <source>Enables %1 VRAM</source>
+        <translation>VRAM を %1 に拡張</translation>
+    </message>
+    <message>
+        <source>Increases the video RAM size when enabled.</source>
+        <translation>有効にすると、VRAM の容量を増やします。</translation>
+    </message>
+    <message>
+        <source>%1% Overclock</source>
+        <translation>%1% にオーバークロック</translation>
+    </message>
+    <message>
+        <source>Overclocks the emulated CPU when enabled, unless an overclock is already set.</source>
+        <translation>有効にすると、エミュレートする CPU をオーバークロックします。すでにオーバークロックが設定されている場合は、その設定を維持します。</translation>
+    </message>
+    <message>
+        <source>Enables PGXP Projection Precision</source>
+        <translation>PGXP の投影精度維持を有効化</translation>
+    </message>
+    <message>
+        <source>Enables PGXP preserve projection floating point precision when enabled.</source>
+        <translation>有効にすると、PGXP の投影計算で浮動小数点精度を維持します。</translation>
+    </message>
+    <message>
+        <source>Enables Idle Timeout Scaling</source>
+        <translation>アイドルタイムアウトの調整を有効化</translation>
+    </message>
+    <message>
+        <source>Enables idle fast forwarding and idle timeout scaling when enabled.</source>
+        <translation>有効にすると、アイドルループの早送りとアイドルタイムアウトの調整が有効になります。</translation>
+    </message>
+    <message>
+        <source>Restricted in Hardcore Mode</source>
+        <translation>ハードコアモードで制限</translation>
+    </message>
+    <message>
+        <source>This patch cannot be used in RetroAchievements hardcore mode.</source>
+        <translation>このパッチは RetroAchievements のハードコアモードでは使用できません。</translation>
+    </message>
+    <message>
+        <source>&lt;strong&gt;Author: &lt;/strong&gt;%1</source>
+        <translation>&lt;strong&gt;作者: &lt;/strong&gt;%1</translation>
+    </message>
+    <message>
         <source>Edit Patch</source>
         <translation>パッチを編集</translation>
     </message>
@@ -18336,24 +18261,8 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>パッチを削除</translation>
     </message>
     <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Author: &lt;/span&gt;Patch Author&lt;/p&gt;&lt;p&gt;Description would go here&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;作者: &lt;/span&gt;パッチの作者&lt;/p&gt;&lt;p&gt;ここに説明が表示されます&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
-    </message>
-    <message>
-        <source>Patch Title</source>
-        <translation>パッチのタイトル</translation>
-    </message>
-    <message>
-        <source>&lt;strong&gt;Author: &lt;/strong&gt;%1%2&lt;br&gt;%3</source>
-        <translation>&lt;strong&gt;作者: &lt;/strong&gt;%1%2&lt;br&gt;%3</translation>
-    </message>
-    <message>
         <source>Unknown</source>
         <translation>不明</translation>
-    </message>
-    <message>
-        <source>&lt;br&gt;&lt;strong&gt;Not permitted in RetroAchievements hardcore mode.&lt;/strong&gt;</source>
-        <translation>&lt;br&gt;&lt;strong&gt;RetroAchievements のハードコアモードでは使用できません。&lt;/strong&gt;</translation>
     </message>
     <message>
         <source>No description provided.</source>
@@ -18933,6 +18842,10 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>テクスチャキャッシュを有効化</translation>
     </message>
     <message>
+        <source>Load Replacements Asynchronously</source>
+        <translation>置換テクスチャを非同期で読み込む</translation>
+    </message>
+    <message>
         <source>Enable Texture Replacement</source>
         <translation>テクスチャ置換を有効化</translation>
     </message>
@@ -19371,6 +19284,10 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <source>Loads all replacement texture to RAM, reducing stuttering at runtime.</source>
         <translation>すべての置換テクスチャをRAMにロードし、実行時のスタッタリングを軽減します。</translation>
+    </message>
+    <message>
+        <source>Loads replacement textures in the background, reducing stuttering at runtime. The original texture is shown for a few frames until the replacement has loaded.</source>
+        <translation>置換テクスチャをバックグラウンドで読み込み、実行時のスタッタリングを軽減します。読み込みが完了するまでの数フレームは、元のテクスチャが表示されます。</translation>
     </message>
     <message>
         <source>Enable Texture Replacements</source>
@@ -19991,6 +19908,10 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <source>Toggle Texture Modulation Cropping</source>
         <translation>テクスチャ変調の切り詰めを切り替え</translation>
+    </message>
+    <message>
+        <source>Cycle Wireframe Mode</source>
+        <translation>ワイヤーフレームモードを順に切り替える</translation>
     </message>
     <message>
         <source>Record Single Frame GPU Trace</source>
@@ -21497,6 +21418,10 @@ Shift+クリックで複数のバインドを設定します。</translation>
     <message>
         <source>&amp;Debugging</source>
         <translation>デバッグ(&amp;D)</translation>
+    </message>
+    <message>
+        <source>Dump SPU Voices (Media Capture)</source>
+        <translation>SPU の各ボイスをダンプ（メディアキャプチャ）</translation>
     </message>
     <message>
         <source>Enable &amp;Safe Mode</source>
@@ -23827,6 +23752,10 @@ Error: {1}</source>
         <translation>テクスチャ変調クロッピングを無効にしました。</translation>
     </message>
     <message>
+        <source>Wireframe rendering set to {}.</source>
+        <translation>ワイヤーフレームレンダリングを「{}」に設定しました。</translation>
+    </message>
+    <message>
         <source>Volume: {}%</source>
         <translation>音量: {}%</translation>
     </message>
@@ -24233,36 +24162,28 @@ Error: {1}</source>
         <translation>{0} を接続したままにします。</translation>
     </message>
     <message>
-        <source>Memory card {} present in save state but not in system.</source>
-        <translation>セーブステートにはメモリーカード {} がありますが、現在のシステムにはありません。</translation>
+        <source>Card {}: Not in system, creating temporary card.</source>
+        <translation>カード {}: 本体にないため、一時カードを作成します。</translation>
     </message>
     <message>
-        <source>Creating temporary card.</source>
-        <translation>一時的なカードを作成します。</translation>
+        <source>Card {}: Not in system, ignoring card.</source>
+        <translation>カード {}: 本体にないため、このカードを無視します。</translation>
     </message>
     <message>
-        <source>Memory card {} from save state does not match current card data.</source>
-        <translation>セーブステートのメモリーカード {} は現在のカードデータと一致しません。</translation>
+        <source>Card {}: Data does not match, simulating replugging.</source>
+        <translation>カード {}: データが一致しないため、カードの抜き差しをシミュレートします。</translation>
     </message>
     <message>
-        <source>Simulating replugging. The game may not be able to handle this.</source>
-        <translation>カードの再挿入をエミュレートします。ゲームが正しく処理できない場合があります。</translation>
+        <source>Card {}: Not in save state, removing card.</source>
+        <translation>カード {}: セーブステートにないため、カードを取り外します。</translation>
     </message>
     <message>
-        <source>Ignoring card.</source>
-        <translation>カードを無視します。</translation>
+        <source>Card {}: Not in save state, replugging card.</source>
+        <translation>カード {}: セーブステートにないため、カードを差し直します。</translation>
     </message>
     <message>
-        <source>Memory card {} present in system but not in save state.</source>
-        <translation>現在のシステムにはメモリーカード {} がありますが、セーブステートにはありません。</translation>
-    </message>
-    <message>
-        <source>Removing card.</source>
-        <translation>カードを取り外します。</translation>
-    </message>
-    <message>
-        <source>Replugging card.</source>
-        <translation>カードを再挿入します。</translation>
+        <source>Memory cards changed by save state.</source>
+        <translation>ステートロードによりメモリーカードが変更されました。</translation>
     </message>
 </context>
 <context>
@@ -26092,6 +26013,76 @@ Do you want to create this directory?</source>
         <translation>ポート1および2で有効にする</translation>
     </message>
     <message>
+        <source>Maximum (Safer)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>最大 (より安全)</translation>
+    </message>
+    <message>
+        <source>None (Double Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>なし (実機通り、倍速)</translation>
+    </message>
+    <message>
+        <source>2x (Quad Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>2x (4倍速)</translation>
+    </message>
+    <message>
+        <source>3x (6x Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>3x (6倍速)</translation>
+    </message>
+    <message>
+        <source>4x (8x Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>4x (8倍速)</translation>
+    </message>
+    <message>
+        <source>5x (10x Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>5x (10倍速)</translation>
+    </message>
+    <message>
+        <source>6x (12x Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>6x (12倍速)</translation>
+    </message>
+    <message>
+        <source>Maximum (Safer)</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>最大 (より安全)</translation>
+    </message>
+    <message>
+        <source>None (Normal Speed)</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>なし (実機通り)</translation>
+    </message>
+    <message>
+        <source>2x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>2 倍</translation>
+    </message>
+    <message>
+        <source>3x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>3 倍</translation>
+    </message>
+    <message>
+        <source>4x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>4 倍</translation>
+    </message>
+    <message>
+        <source>5x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>5 倍</translation>
+    </message>
+    <message>
+        <source>6x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>6 倍</translation>
+    </message>
+    <message>
         <source>Uncompressed</source>
         <comment>SaveStateCompressionMode</comment>
         <translation>非圧縮</translation>
@@ -27003,18 +26994,6 @@ SBIファイルの追加方法についてはREADMEを確認してください�
         <translation>このセーブステートは異なる本体地域の設定で作成されたため、動作が不安定になる可能性があります。</translation>
     </message>
     <message>
-        <source>CPU Overclock Changed</source>
-        <translation>CPUオーバークロックの変更</translation>
-    </message>
-    <message>
-        <source>The save state does not match the current configuration.
-Save State: {0}%
-Configuration: {1}%</source>
-        <translation>ステートセーブが現在の設定と一致しません。
-ステートセーブ: {0}%
-現在の設定: {1}%</translation>
-    </message>
-    <message>
         <source>Unknown BIOS</source>
         <translation>不明な BIOS</translation>
     </message>
@@ -27087,12 +27066,16 @@ Using current CD image, this may result in instability.</source>
         <translation>スクリーンセーバーの許可に失敗しました</translation>
     </message>
     <message>
-        <source>Memory Card Slot {}</source>
-        <translation>メモリーカードスロット {}</translation>
+        <source>Slot {}: {}</source>
+        <translation>スロット {}: {}</translation>
     </message>
     <message>
-        <source>Card changed to {}.</source>
-        <translation>カードを{}に変更しました。</translation>
+        <source>Memory cards changed.</source>
+        <translation>メモリーカードが変更されました。</translation>
+    </message>
+    <message>
+        <source>Memory Card Slot {}</source>
+        <translation>メモリーカードスロット {}</translation>
     </message>
     <message>
         <source>Physical Disc</source>

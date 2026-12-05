@@ -1359,6 +1359,14 @@ Oxunmayan mesajlar: {}</translation>
         <translation>Analoq və rəqəmsal rejimlər</translation>
     </message>
     <message>
+        <source>Emulate Dual Analog (SCPH-1180)</source>
+        <translation>Dual Analog (SCPH-1180) idarəedicisini emulyasiya et</translation>
+    </message>
+    <message>
+        <source>Emulates the original Dual Analog controller, which lacks the configuration mode and vibration of the DualShock. Games cannot switch or lock analog mode, or use vibration.</source>
+        <translation>DualShock-dakı sazlama rejimi və titrəmə funksiyası olmayan orijinal Dual Analog idarəedicisini emulyasiya edir. Oyunlar analoq rejimini dəyişə və ya kilidləyə, yaxud titrəmə funksiyasından istifadə edə bilmir.</translation>
+    </message>
+    <message>
         <source>Use Left Analog for D-Pad in Digital Mode</source>
         <translation>Rəqəmsal rejimdə istiqamət düymələri üçün sol analoq çubuğundan istifadə et</translation>
     </message>
@@ -1516,14 +1524,6 @@ Oxunmayan mesajlar: {}</translation>
     <message>
         <source>R2</source>
         <translation>R2</translation>
-    </message>
-    <message>
-        <source>L3</source>
-        <translation>L3</translation>
-    </message>
-    <message>
-        <source>R3</source>
-        <translation>R3</translation>
     </message>
     <message>
         <source>Left Stick Left</source>
@@ -3532,76 +3532,6 @@ Cari bağlama: %s</translation>
         <translation>Synthwave</translation>
     </message>
     <message>
-        <source>None (Double Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[0]</comment>
-        <translation>Sürətləndirmə yoxdur (ikiqat sürət)</translation>
-    </message>
-    <message>
-        <source>2x (Quad Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[1]</comment>
-        <translation>2x (Dördqat Sürət)</translation>
-    </message>
-    <message>
-        <source>3x (6x Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[2]</comment>
-        <translation>3x (6x Sürət)</translation>
-    </message>
-    <message>
-        <source>4x (8x Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[3]</comment>
-        <translation>4x (8x Sürət)</translation>
-    </message>
-    <message>
-        <source>5x (10x Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[4]</comment>
-        <translation>5x (10x Sürət)</translation>
-    </message>
-    <message>
-        <source>6x (12x Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[5]</comment>
-        <translation>6x (12x Sürət)</translation>
-    </message>
-    <message>
-        <source>Maximum (Safer)</source>
-        <comment>settings_cdrom_read_speedup_entries[6]</comment>
-        <translation>Ən Yüksək (Daha Güvənli)</translation>
-    </message>
-    <message>
-        <source>None (Normal Speed)</source>
-        <comment>settings_cdrom_seek_speedup_entries[0]</comment>
-        <translation>Sürətləndirmə yoxdur (normal sürət)</translation>
-    </message>
-    <message>
-        <source>2x</source>
-        <comment>settings_cdrom_seek_speedup_entries[1]</comment>
-        <translation>2x</translation>
-    </message>
-    <message>
-        <source>3x</source>
-        <comment>settings_cdrom_seek_speedup_entries[2]</comment>
-        <translation>3x</translation>
-    </message>
-    <message>
-        <source>4x</source>
-        <comment>settings_cdrom_seek_speedup_entries[3]</comment>
-        <translation>4x</translation>
-    </message>
-    <message>
-        <source>5x</source>
-        <comment>settings_cdrom_seek_speedup_entries[4]</comment>
-        <translation>5x</translation>
-    </message>
-    <message>
-        <source>6x</source>
-        <comment>settings_cdrom_seek_speedup_entries[5]</comment>
-        <translation>6x</translation>
-    </message>
-    <message>
-        <source>Maximum (Safer)</source>
-        <comment>settings_cdrom_seek_speedup_entries[6]</comment>
-        <translation>Ən Yüksək (Daha Güvənli)</translation>
-    </message>
-    <message>
         <source>Emulation</source>
         <comment>settings_tab_emulation</comment>
         <translation>Yamsılanış</translation>
@@ -4583,6 +4513,11 @@ Cari bağlama: %s</translation>
         <source>Shows the current controller state of the system in the bottom-left corner of the display.</source>
         <comment>settings_summary_show_inputs</comment>
         <translation>Sistemin cari yönəldən durumunu ekranın aşağı sol küncündə göstərir.</translation>
+    </message>
+    <message>
+        <source>Move Screen</source>
+        <comment>touchscreen_controller_move_screen</comment>
+        <translation>Ekranı köçür</translation>
     </message>
     <message>
         <source>Move Left</source>
@@ -6667,6 +6602,16 @@ Bin formatında olan çoxcığırlı oyunları başlatmaq üçün cığır cədv
         <source>Selects the resolution scale that will be applied to the final image. 1x will downsample to the original console resolution.</source>
         <comment>settings_summary_downsample_scale</comment>
         <translation>Son görüntüyə tətbiq ediləcək ayırdetmə ölçəyini seçir. 1x seçildikdə görüntü konsolun ilkin ayırdetməsinə qədər kiçildilir.</translation>
+    </message>
+    <message>
+        <source>Load Replacements Asynchronously</source>
+        <comment>settings_async_texture_loading</comment>
+        <translation>Əvəzləyici teksturaları asinxron yüklə</translation>
+    </message>
+    <message>
+        <source>Loads replacement textures in the background, reducing stuttering at runtime. The original texture is shown for a few frames until the replacement has loaded.</source>
+        <comment>settings_summary_async_texture_loading</comment>
+        <translation>Oyun zamanı ilişmələri azaltmaq üçün əvəzləyici teksturaları arxa planda yükləyir. Əvəzləyici tekstura yüklənənədək bir neçə kadr ərzində orijinal tekstura göstərilir.</translation>
     </message>
     <message>
         <source>Enable Texture Dumping</source>
@@ -9882,6 +9827,10 @@ Bu hiyləni istifadə etsəniz, gözlənildiyi kimi işləməyəcək. Davam etm�
         <translation>Yaddaş kartı əməliyyatlarını sürətləndir</translation>
     </message>
     <message>
+        <source>Enable Overclock</source>
+        <translation>Saat tezliyinin artırılmasını aktiv et</translation>
+    </message>
+    <message>
         <source>Fast Forward Boot</source>
         <translation>Açılışda sürətli irəliləyiş</translation>
     </message>
@@ -9896,10 +9845,6 @@ Bu hiyləni istifadə etsəniz, gözlənildiyi kimi işləməyəcək. Davam etm�
     <message>
         <source>Execution Mode:</source>
         <translation>İcra rejimi:</translation>
-    </message>
-    <message>
-        <source>Enable Clock Speed Control (Overclocking/Underclocking)</source>
-        <translation>Takt tezliyinin tənzimlənməsini qoş (tezliyi artır/azalt)</translation>
     </message>
     <message>
         <source>Enable Recompiler ICache</source>
@@ -9922,56 +9867,12 @@ Bu hiyləni istifadə etsəniz, gözlənildiyi kimi işləməyəcək. Davam etm�
         <translation>Sürətləndirmə yoxdur (ikiqat sürət)</translation>
     </message>
     <message>
-        <source>2x (Quad Speed)</source>
-        <translation>2x (Dördqat Sürət)</translation>
-    </message>
-    <message>
-        <source>3x (6x Speed)</source>
-        <translation>3x (6x Sürət)</translation>
-    </message>
-    <message>
-        <source>4x (8x Speed)</source>
-        <translation>4x (8x Sürət)</translation>
-    </message>
-    <message>
-        <source>5x (10x Speed)</source>
-        <translation>5x (10x Sürət)</translation>
-    </message>
-    <message>
-        <source>6x (12x Speed)</source>
-        <translation>6x (12x Sürət)</translation>
-    </message>
-    <message>
-        <source>Maximum (Safer)</source>
-        <translation>Maksimum (daha təhlükəsiz)</translation>
-    </message>
-    <message>
         <source>Seek Speedup:</source>
         <translation>Lazer başlığının hərəkətini sürətləndir:</translation>
     </message>
     <message>
         <source>None (Normal Speed)</source>
         <translation>Sürətləndirmə yoxdur (normal sürət)</translation>
-    </message>
-    <message>
-        <source>2x</source>
-        <translation>2x</translation>
-    </message>
-    <message>
-        <source>3x</source>
-        <translation>3x</translation>
-    </message>
-    <message>
-        <source>4x</source>
-        <translation>4x</translation>
-    </message>
-    <message>
-        <source>5x</source>
-        <translation>5x</translation>
-    </message>
-    <message>
-        <source>6x</source>
-        <translation>6x</translation>
     </message>
     <message>
         <source>Apply Image Patches</source>
@@ -10042,8 +9943,16 @@ Bu hiyləni istifadə etsəniz, gözlənildiyi kimi işləməyəcək. Davam etm�
         <translation>Yamsılanan OİB-nin təlimatları necə icra etdiyini müəyyən edir.</translation>
     </message>
     <message>
-        <source>When this option is chosen, the clock speed set below will be used.</source>
-        <translation>Bu seçim qoşulduqda aşağıda təyin edilmiş takt tezliyi tətbiq ediləcək.</translation>
+        <source>When enabled, the emulated hardware runs at the selected percentage of its normal clock speed. Values below 100% underclock the console.</source>
+        <translation>Aktiv olduqda emulyasiya edilən avadanlıq normal saat tezliyinin seçilmiş faizi ilə işləyir. 100% həddinə çatmayan dəyərlər konsolun saat tezliyini azaldır.</translation>
+    </message>
+    <message>
+        <source>Selects the percentage of the normal clock speed the emulated hardware will run at. Choose a preset or type any value from 10% to 1000%.</source>
+        <translation>Emulyasiya edilən avadanlığın normal saat tezliyinin neçə faizi ilə işləyəcəyini müəyyən edir. Hazır dəyər seçin və ya 10% ilə 1000% arasında dəyər daxil edin.</translation>
+    </message>
+    <message>
+        <source>%1 MHz</source>
+        <translation>%1 MHz</translation>
     </message>
     <message>
         <source>Overclocking Percentage</source>
@@ -10052,10 +9961,6 @@ Bu hiyləni istifadə etsəniz, gözlənildiyi kimi işləməyəcək. Davam etm�
     <message>
         <source>100%</source>
         <translation>100%</translation>
-    </message>
-    <message>
-        <source>Selects the percentage of the normal clock speed the emulated hardware will run at.</source>
-        <translation>Yamsılanan qurğu üçün normal takt tezliyinin neçə faizindən istifadə olunacağını seçir.</translation>
     </message>
     <message>
         <source>Simulates stalls in the recompilers when the emulated CPU would have to fetch instructions into its cache. Makes games run closer to their console framerate, at a small cost to performance. Interpreter mode always simulates the instruction cache.</source>
@@ -10104,14 +10009,6 @@ Bu hiyləni istifadə etsəniz, gözlənildiyi kimi işləməyəcək. Davam etm�
     <message>
         <source>CPU Overclocking Warning</source>
         <translation>OİB takt tezliyinin artırılması barədə xəbərdarlıq</translation>
-    </message>
-    <message>
-        <source>%1% (%2MHz)</source>
-        <translation>%1% (%2 MHz)</translation>
-    </message>
-    <message>
-        <source>100% (33.87MHz)</source>
-        <translation>100% (33,87 MHz)</translation>
     </message>
 </context>
 <context>
@@ -12346,6 +12243,10 @@ Fayl bir neçə giqabayt ola bilər. Bunun SSD-nin aşınmasına səbəb ola bil
         <translation>Təkrar dərləyicidə boş gözləmə dövrəsini sürətlə atla</translation>
     </message>
     <message>
+        <source>Auto-Enable PGXP Patches</source>
+        <translation>PGXP yamaqlarını avtomatik aktiv et</translation>
+    </message>
+    <message>
         <source>CD-ROM Mechacon Version</source>
         <translation>CD-ROM Mechacon versiyası</translation>
     </message>
@@ -12590,22 +12491,6 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>Normal Sürət:</translation>
     </message>
     <message>
-        <source>%</source>
-        <translation>%</translation>
-    </message>
-    <message>
-        <source>Reset Normal Speed</source>
-        <translation>Normal Sürəti Sıfırla</translation>
-    </message>
-    <message>
-        <source>Reset Fast Forward Speed</source>
-        <translation>Sürətli irəliləyiş sürətini sıfırla</translation>
-    </message>
-    <message>
-        <source>Reset Turbo Speed</source>
-        <translation>Turbo Sürətini Sıfırla</translation>
-    </message>
-    <message>
         <source> MB</source>
         <translation> MB</translation>
     </message>
@@ -12684,14 +12569,6 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     <message>
         <source>Enable for Analog Input</source>
         <translation>Analoq giriş üçün qoş</translation>
-    </message>
-    <message>
-        <source>N/A</source>
-        <translation>Tətbiq edilmir</translation>
-    </message>
-    <message>
-        <source>% (Normal Speed)</source>
-        <translation>% (Normal Sürət)</translation>
     </message>
     <message>
         <source>Emulation Speed</source>
@@ -12820,16 +12697,12 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>Analoq giriş dəyişdikdə önə atlayışı işə salır, bu da sistem tələblərini xeyli artırır.</translation>
     </message>
     <message>
-        <source>Use Global Setting [Unlimited]</source>
-        <translation>Qlobal Quruluşları İşlət [Limitsizdir]</translation>
-    </message>
-    <message>
-        <source>Use Global Setting [%1%]</source>
-        <translation>Qlobal Quruluşları İşlət [%1%]</translation>
-    </message>
-    <message>
         <source>Unlimited</source>
         <translation>Limitsiz</translation>
+    </message>
+    <message>
+        <source>100% (Normal Speed)</source>
+        <translation>100% (normal sürət)</translation>
     </message>
     <message>
         <source>Rewind is not enabled. Please note that enabling rewind may significantly increase system requirements.</source>
@@ -13026,20 +12899,8 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>2x</translation>
     </message>
     <message>
-        <source>2x (Quad Speed)</source>
-        <translation>2x (Dördqat Sürət)</translation>
-    </message>
-    <message>
         <source>3 Frames</source>
         <translation>3 Kadr</translation>
-    </message>
-    <message>
-        <source>3x</source>
-        <translation>3x</translation>
-    </message>
-    <message>
-        <source>3x (6x Speed)</source>
-        <translation>3x (6x Sürət)</translation>
     </message>
     <message>
         <source>3x (for 720p)</source>
@@ -13054,20 +12915,8 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>4x</translation>
     </message>
     <message>
-        <source>4x (8x Speed)</source>
-        <translation>4x (8x Sürət)</translation>
-    </message>
-    <message>
         <source>5 Frames</source>
         <translation>5 Kadr</translation>
-    </message>
-    <message>
-        <source>5x</source>
-        <translation>5x</translation>
-    </message>
-    <message>
-        <source>5x (10x Speed)</source>
-        <translation>5x (10x Sürət)</translation>
     </message>
     <message>
         <source>5x (for 1080p)</source>
@@ -13076,14 +12925,6 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     <message>
         <source>6 Frames</source>
         <translation>6 Kadr</translation>
-    </message>
-    <message>
-        <source>6x</source>
-        <translation>6x</translation>
-    </message>
-    <message>
-        <source>6x (12x Speed)</source>
-        <translation>6x (12x Sürət)</translation>
     </message>
     <message>
         <source>6x (for 1440p)</source>
@@ -14624,10 +14465,6 @@ Xəta: {}
         <translation>Performansı bir qədər azaldır, amma oyunların kadr tezliyini konsoldakı dəyərə yaxınlaşdırır.</translation>
     </message>
     <message>
-        <source>Maximum (Safer)</source>
-        <translation>Maksimum (daha təhlükəsiz)</translation>
-    </message>
-    <message>
         <source>Maximum Read Speedup Cycles</source>
         <translation>Maksimum oxuma sürətləndirməsinin takt sayı</translation>
     </message>
@@ -14782,14 +14619,6 @@ Xəta: {}
     <message>
         <source>None</source>
         <translation>Heç biri</translation>
-    </message>
-    <message>
-        <source>None (Double Speed)</source>
-        <translation>Sürətləndirmə yoxdur (ikiqat sürət)</translation>
-    </message>
-    <message>
-        <source>None (Normal Speed)</source>
-        <translation>Sürətləndirmə yoxdur (normal sürət)</translation>
     </message>
     <message>
         <source>Not Logged In</source>
@@ -16396,8 +16225,16 @@ Durum qorunuşunu silib oyunu yenə də başlatmaq istəyirsiniz?</translation>
         <translation>Son Oynanmış</translation>
     </message>
     <message>
+        <source>Load Replacements Asynchronously</source>
+        <translation>Əvəzləyici teksturaları asinxron yüklə</translation>
+    </message>
+    <message>
         <source>Load Resume State</source>
         <translation>Davam etmək üçün durum qorunuşunu yüklə</translation>
+    </message>
+    <message>
+        <source>Loads replacement textures in the background, reducing stuttering at runtime.</source>
+        <translation>Oyun zamanı ilişmələri azaltmaq üçün əvəzləyici teksturaları arxa planda yükləyir.</translation>
     </message>
     <message>
         <source>Login token generated {}</source>
@@ -17442,6 +17279,10 @@ Yenə də «{1}» əməliyyatını yerinə yetirmək istəyirsiniz?</translation
         <translation>«%1» adlı kod silinəcək. Bu əməliyyatı geri qaytarmaq olmaz. Kodu silmək istədiyinizə əminsiniz?</translation>
     </message>
     <message>
+        <source>No cheats are available for this game.</source>
+        <translation>Bu oyun üçün heç bir fırıldaq kodu mövcud deyil.</translation>
+    </message>
+    <message>
         <source>PCSXR Cheat Files (*.cht);;All Files (*.*)</source>
         <translation>PCSXR Hiylə Faylları (*.cht);;Bütün Fayllar (*.*)</translation>
     </message>
@@ -18377,6 +18218,90 @@ Alt qovluqları yoxlamaq daha çox vaxt aparır, amma onların içindəki faylla
         <translation>Qoşulub</translation>
     </message>
     <message>
+        <source>Enhanced %1 Widescreen Rendering</source>
+        <translation>Təkmilləşdirilmiş geniş ekran işlənişi (%1)</translation>
+    </message>
+    <message>
+        <source>Automatically enabled when widescreen rendering is enabled and the aspect ratio is %1.</source>
+        <translation>Geniş ekran işlənişi aktiv və en-boy nisbəti %1 olduqda avtomatik aktivləşir.</translation>
+    </message>
+    <message>
+        <source>%1 Aspect Ratio</source>
+        <translation>%1 en-boy nisbəti</translation>
+    </message>
+    <message>
+        <source>Sets the aspect ratio to %1 when enabled.</source>
+        <translation>Aktiv olduqda en-boy nisbətini %1 olaraq təyin edir.</translation>
+    </message>
+    <message>
+        <source>Enhanced Widescreen Rendering</source>
+        <translation>Təkmilləşdirilmiş geniş ekran işlənişi</translation>
+    </message>
+    <message>
+        <source>Disables built-in widescreen rendering when enabled.</source>
+        <translation>Aktiv olduqda daxili geniş ekran işlənişini deaktiv edir.</translation>
+    </message>
+    <message>
+        <source>Enabled by PGXP</source>
+        <translation>PGXP ilə aktivləşir</translation>
+    </message>
+    <message>
+        <source>Automatically enabled when PGXP geometry correction is enabled.</source>
+        <translation>PGXP həndəsə düzəlişi aktiv olduqda avtomatik aktivləşir.</translation>
+    </message>
+    <message>
+        <source>Enables %1 RAM</source>
+        <translation>%1 RAM-ı aktiv edir</translation>
+    </message>
+    <message>
+        <source>Increases the console RAM size when enabled.</source>
+        <translation>Aktiv olduqda konsolun RAM tutumunu artırır.</translation>
+    </message>
+    <message>
+        <source>Enables %1 VRAM</source>
+        <translation>%1 VRAM-ı aktiv edir</translation>
+    </message>
+    <message>
+        <source>Increases the video RAM size when enabled.</source>
+        <translation>Aktiv olduqda video yaddaşının tutumunu artırır.</translation>
+    </message>
+    <message>
+        <source>%1% Overclock</source>
+        <translation>Saat tezliyini artır (%1%)</translation>
+    </message>
+    <message>
+        <source>Overclocks the emulated CPU when enabled, unless an overclock is already set.</source>
+        <translation>Aktiv olduqda, tezlik artımı əvvəlcədən təyin edilməyibsə, emulyasiya edilən prosessorun saat tezliyini artırır.</translation>
+    </message>
+    <message>
+        <source>Enables PGXP Projection Precision</source>
+        <translation>PGXP proyeksiya dəqiqliyinin qorunmasını aktiv edir</translation>
+    </message>
+    <message>
+        <source>Enables PGXP preserve projection floating point precision when enabled.</source>
+        <translation>Aktiv olduqda PGXP proyeksiyasında üzən nöqtəli hesablamaların dəqiqliyini qoruyur.</translation>
+    </message>
+    <message>
+        <source>Enables Idle Timeout Scaling</source>
+        <translation>Boşdayanma vaxt həddinin miqyaslanmasını aktiv edir</translation>
+    </message>
+    <message>
+        <source>Enables idle fast forwarding and idle timeout scaling when enabled.</source>
+        <translation>Aktiv olduqda boş gözləmə dövrələrinin sürətlə atlanmasını və boşdayanma vaxt həddinin miqyaslanmasını işə salır.</translation>
+    </message>
+    <message>
+        <source>Restricted in Hardcore Mode</source>
+        <translation>Hardkor rejimində məhdudlaşdırılıb</translation>
+    </message>
+    <message>
+        <source>This patch cannot be used in RetroAchievements hardcore mode.</source>
+        <translation>Bu yamaq RetroAchievements hardkor rejimində istifadə edilə bilməz.</translation>
+    </message>
+    <message>
+        <source>&lt;strong&gt;Author: &lt;/strong&gt;%1</source>
+        <translation>&lt;strong&gt;Müəllif: &lt;/strong&gt;%1</translation>
+    </message>
+    <message>
         <source>Edit Patch</source>
         <translation>Yamağı Düzəlt</translation>
     </message>
@@ -18385,24 +18310,8 @@ Alt qovluqları yoxlamaq daha çox vaxt aparır, amma onların içindəki faylla
         <translation>Yamağı Sil</translation>
     </message>
     <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Author: &lt;/span&gt;Patch Author&lt;/p&gt;&lt;p&gt;Description would go here&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Müəllif: &lt;/span&gt;Yamağın Müəllifi&lt;/p&gt;&lt;p&gt;Açıqlama burada yazılmalıdır&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
-    </message>
-    <message>
-        <source>Patch Title</source>
-        <translation>Yamaq Başlığı</translation>
-    </message>
-    <message>
-        <source>&lt;strong&gt;Author: &lt;/strong&gt;%1%2&lt;br&gt;%3</source>
-        <translation>&lt;strong&gt;Müəllif: &lt;/strong&gt;%1%2&lt;br&gt;%3</translation>
-    </message>
-    <message>
         <source>Unknown</source>
         <translation>Bilinməyən</translation>
-    </message>
-    <message>
-        <source>&lt;br&gt;&lt;strong&gt;Not permitted in RetroAchievements hardcore mode.&lt;/strong&gt;</source>
-        <translation>&lt;br&gt;&lt;strong&gt;RetroAchievements-in Hardkor rejimində qadağandır.&lt;/strong&gt;</translation>
     </message>
     <message>
         <source>No description provided.</source>
@@ -18900,6 +18809,10 @@ Alt qovluqları yoxlamaq daha çox vaxt aparır, amma onların içindəki faylla
         <translation>Əvəzedici teksturaları əvvəlcədən yüklə</translation>
     </message>
     <message>
+        <source>Load Replacements Asynchronously</source>
+        <translation>Əvəzləyici teksturaları asinxron yüklə</translation>
+    </message>
+    <message>
         <source>Enable Texture Replacement</source>
         <translation>Tekstura əvəzetməsini qoş</translation>
     </message>
@@ -19254,6 +19167,10 @@ Alt qovluqları yoxlamaq daha çox vaxt aparır, amma onların içindəki faylla
     <message>
         <source>Uses screen-space vertex positions to obtain precise positions, instead of tracking memory accesses. Can provide PGXP compatibility for some games, but &lt;strong&gt;generally provides no benefit.&lt;/strong&gt; Automatic enables it only for games that require it according to the game database.</source>
         <translation>Dəqiq mövqeləri əldə etmək üçün yaddaşa müraciətləri izləmək əvəzinə ekran fəzasındakı təpə nöqtələrinin mövqelərindən istifadə edir. Bəzi oyunlarda PGXP uyğunluğunu təmin edə bilər, amma &lt;strong&gt;adətən heç bir fayda vermir.&lt;/strong&gt; «Avtomatik» seçildikdə yalnız verilənlər bazasında bu rejimi tələb edən oyunlar üçün qoşulur.</translation>
+    </message>
+    <message>
+        <source>Loads replacement textures in the background, reducing stuttering at runtime. The original texture is shown for a few frames until the replacement has loaded.</source>
+        <translation>Oyun zamanı ilişmələri azaltmaq üçün əvəzləyici teksturaları arxa planda yükləyir. Əvəzləyici tekstura yüklənənədək bir neçə kadr ərzində orijinal tekstura göstərilir.</translation>
     </message>
     <message>
         <source>Wireframe Mode</source>
@@ -19948,6 +19865,10 @@ Alt qovluqları yoxlamaq daha çox vaxt aparır, amma onların içindəki faylla
     <message>
         <source>Toggle Widescreen</source>
         <translation>Geniş ekran işlənişini aç/söndür</translation>
+    </message>
+    <message>
+        <source>Cycle Wireframe Mode</source>
+        <translation>Xətli karkas rejimləri arasında keç</translation>
     </message>
     <message>
         <source>Toggle Post-Processing</source>
@@ -21519,6 +21440,10 @@ Bir neçə bağlanış qurmaq üçün Shift düyməsini basılı saxlayıb klikl
     <message>
         <source>Dump VRAM to CPU Copies</source>
         <translation>VRAM-dan OİB-ə kopyalamaları fayla çıxar</translation>
+    </message>
+    <message>
+        <source>Dump SPU Voices (Media Capture)</source>
+        <translation>SPU səs kanallarını fayla çıxar (media alışı)</translation>
     </message>
     <message>
         <source>Dump RAM...</source>
@@ -23904,6 +23829,10 @@ Xəta: {1}</translation>
         <translation>PGXP Dərinlik Buferi qoşulu deyil.</translation>
     </message>
     <message>
+        <source>Wireframe rendering set to {}.</source>
+        <translation>Xətli karkas işlənişi {} olaraq təyin edildi.</translation>
+    </message>
+    <message>
         <source>Volume: Muted</source>
         <translation>Səs səviyyəsi: Səssiz</translation>
     </message>
@@ -24296,36 +24225,28 @@ Xəta: {1}</translation>
         <translation>{0} taxılı saxlanır.</translation>
     </message>
     <message>
-        <source>Memory card {} present in save state but not in system.</source>
-        <translation>{} nömrəli yaddaş kartı durum qorunuşunda var, sistemdə isə yoxdur.</translation>
+        <source>Card {}: Not in system, creating temporary card.</source>
+        <translation>Kart {}: Sistemdə yoxdur, müvəqqəti kart yaradılır.</translation>
     </message>
     <message>
-        <source>Creating temporary card.</source>
-        <translation>Müvəqqəti kart yaradılır.</translation>
+        <source>Card {}: Not in system, ignoring card.</source>
+        <translation>Kart {}: Sistemdə yoxdur, kart nəzərə alınmır.</translation>
     </message>
     <message>
-        <source>Memory card {} from save state does not match current card data.</source>
-        <translation>Durum qorunuşundakı {} nömrəli yaddaş kartı cari kartın məlumatlarına uyğun gəlmir.</translation>
+        <source>Card {}: Data does not match, simulating replugging.</source>
+        <translation>Kart {}: Məlumatlar uyğun gəlmir, kartın çıxarılıb yenidən taxılması simulyasiya edilir.</translation>
     </message>
     <message>
-        <source>Simulating replugging. The game may not be able to handle this.</source>
-        <translation>Kartın çıxarılıb yenidən taxılması yamsılanır. Oyun bunu dəstəkləməyə bilər.</translation>
+        <source>Card {}: Not in save state, removing card.</source>
+        <translation>Kart {}: Saxlanmış vəziyyətdə yoxdur, kart çıxarılır.</translation>
     </message>
     <message>
-        <source>Ignoring card.</source>
-        <translation>Kart yox sayılır.</translation>
+        <source>Card {}: Not in save state, replugging card.</source>
+        <translation>Kart {}: Saxlanmış vəziyyətdə yoxdur, kart yenidən taxılır.</translation>
     </message>
     <message>
-        <source>Memory card {} present in system but not in save state.</source>
-        <translation>{} nömrəli yaddaş kartı sistemdə var, durum qorunuşunda isə yoxdur.</translation>
-    </message>
-    <message>
-        <source>Removing card.</source>
-        <translation>Kart çıxarılır.</translation>
-    </message>
-    <message>
-        <source>Replugging card.</source>
-        <translation>Kart yenidən taxılır.</translation>
+        <source>Memory cards changed by save state.</source>
+        <translation>Saxlanmış vəziyyət yüklənərkən yaddaş kartları dəyişdi.</translation>
     </message>
 </context>
 <context>
@@ -26095,6 +26016,76 @@ Bu qovluğu yaratmaq istəyirsiniz?</translation>
         <translation>1 və 2 nömrəli portlarda qoş</translation>
     </message>
     <message>
+        <source>Maximum (Safer)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>Maksimum (daha təhlükəsiz)</translation>
+    </message>
+    <message>
+        <source>None (Double Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>Sürətləndirmə yoxdur (ikiqat sürət)</translation>
+    </message>
+    <message>
+        <source>2x (Quad Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>2x (dördqat sürət)</translation>
+    </message>
+    <message>
+        <source>3x (6x Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>3x (6x sürət)</translation>
+    </message>
+    <message>
+        <source>4x (8x Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>4x (8x sürət)</translation>
+    </message>
+    <message>
+        <source>5x (10x Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>5x (10x sürət)</translation>
+    </message>
+    <message>
+        <source>6x (12x Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>6x (12x sürət)</translation>
+    </message>
+    <message>
+        <source>Maximum (Safer)</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>Maksimum (daha təhlükəsiz)</translation>
+    </message>
+    <message>
+        <source>None (Normal Speed)</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>Sürətləndirmə yoxdur (normal sürət)</translation>
+    </message>
+    <message>
+        <source>2x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>2x</translation>
+    </message>
+    <message>
+        <source>3x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>3x</translation>
+    </message>
+    <message>
+        <source>4x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>4x</translation>
+    </message>
+    <message>
+        <source>5x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>5x</translation>
+    </message>
+    <message>
+        <source>6x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>6x</translation>
+    </message>
+    <message>
         <source>Uncompressed</source>
         <comment>SaveStateCompressionMode</comment>
         <translation>Sıxılmamış</translation>
@@ -27324,18 +27315,6 @@ SBI faylının adı disk görüntüsünün adı ilə eyni olmalıdır.</translat
         <translation>Genişləndirilmiş VRAM</translation>
     </message>
     <message>
-        <source>CPU Overclock Changed</source>
-        <translation>OİB tezliyi dəyişib</translation>
-    </message>
-    <message>
-        <source>The save state does not match the current configuration.
-Save State: {0}%
-Configuration: {1}%</source>
-        <translation>Durum qorunuşu cari konfiqurasiyaya uyğun deyil.
-Durum qorunuşu: {0}%
-Konfiqurasiya: {1}%</translation>
-    </message>
-    <message>
         <source>Unknown BIOS</source>
         <translation>Naməlum BIOS</translation>
     </message>
@@ -27404,12 +27383,16 @@ Cari CD görüntüsü istifadə olunur. Bu, qeyri-sabitliyə səbəb ola bilər.
         <translation>Ekran qoruyucusunun işə düşməsinə icazəni bərpa etmək mümkün olmadı.</translation>
     </message>
     <message>
-        <source>Memory Card Slot {}</source>
-        <translation>Yaddaş Kartı Yuvası {}</translation>
+        <source>Slot {}: {}</source>
+        <translation>Yuva {}: {}</translation>
     </message>
     <message>
-        <source>Card changed to {}.</source>
-        <translation>Yaddaş kartı dəyişdirildi. Yeni kart: {}.</translation>
+        <source>Memory cards changed.</source>
+        <translation>Yaddaş kartları dəyişdi.</translation>
+    </message>
+    <message>
+        <source>Memory Card Slot {}</source>
+        <translation>Yaddaş Kartı Yuvası {}</translation>
     </message>
     <message>
         <source>Physical Disc</source>

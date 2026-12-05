@@ -1376,6 +1376,14 @@ Deze sessie wordt in offlinemodus gestart.</translation>
         <translation>Dwingt de controller naar de analoge modus wanneer de game wordt gestart/opnieuw gestart.</translation>
     </message>
     <message>
+        <source>Emulate Dual Analog (SCPH-1180)</source>
+        <translation>Dual Analog (SCPH-1180) emuleren</translation>
+    </message>
+    <message>
+        <source>Emulates the original Dual Analog controller, which lacks the configuration mode and vibration of the DualShock. Games cannot switch or lock analog mode, or use vibration.</source>
+        <translation>Emuleert de oorspronkelijke Dual Analog-controller, die de configuratiemodus en de trilfunctie van de DualShock mist. Games kunnen de analoge modus niet omschakelen of vergrendelen en kunnen de trilfunctie niet gebruiken.</translation>
+    </message>
+    <message>
         <source>Use Left Analog for D-Pad in Digital Mode</source>
         <translation>Linker analoge stick gebruiken voor d-pad in digitale modus</translation>
     </message>
@@ -1517,14 +1525,6 @@ Deze sessie wordt in offlinemodus gestart.</translation>
     <message>
         <source>R2</source>
         <translation>R2</translation>
-    </message>
-    <message>
-        <source>L3</source>
-        <translation>L3</translation>
-    </message>
-    <message>
-        <source>R3</source>
-        <translation>R3</translation>
     </message>
     <message>
         <source>Left Stick Left</source>
@@ -3533,76 +3533,6 @@ Huidige toewijzing: %s</translation>
         <translation>Synthwave</translation>
     </message>
     <message>
-        <source>None (Double Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[0]</comment>
-        <translation>Geen (dubbele snelheid)</translation>
-    </message>
-    <message>
-        <source>2x (Quad Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[1]</comment>
-        <translation>2x (viervoudige snelheid)</translation>
-    </message>
-    <message>
-        <source>3x (6x Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[2]</comment>
-        <translation>3x (6x snelheid)</translation>
-    </message>
-    <message>
-        <source>4x (8x Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[3]</comment>
-        <translation>4x (8x snelheid)</translation>
-    </message>
-    <message>
-        <source>5x (10x Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[4]</comment>
-        <translation>5x (10x snelheid)</translation>
-    </message>
-    <message>
-        <source>6x (12x Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[5]</comment>
-        <translation>6x (12x snelheid)</translation>
-    </message>
-    <message>
-        <source>Maximum (Safer)</source>
-        <comment>settings_cdrom_read_speedup_entries[6]</comment>
-        <translation>Maximum (veiliger)</translation>
-    </message>
-    <message>
-        <source>None (Normal Speed)</source>
-        <comment>settings_cdrom_seek_speedup_entries[0]</comment>
-        <translation>Geen (normale snelheid)</translation>
-    </message>
-    <message>
-        <source>2x</source>
-        <comment>settings_cdrom_seek_speedup_entries[1]</comment>
-        <translation>2x</translation>
-    </message>
-    <message>
-        <source>3x</source>
-        <comment>settings_cdrom_seek_speedup_entries[2]</comment>
-        <translation>3x</translation>
-    </message>
-    <message>
-        <source>4x</source>
-        <comment>settings_cdrom_seek_speedup_entries[3]</comment>
-        <translation>4x</translation>
-    </message>
-    <message>
-        <source>5x</source>
-        <comment>settings_cdrom_seek_speedup_entries[4]</comment>
-        <translation>5x</translation>
-    </message>
-    <message>
-        <source>6x</source>
-        <comment>settings_cdrom_seek_speedup_entries[5]</comment>
-        <translation>6x</translation>
-    </message>
-    <message>
-        <source>Maximum (Safer)</source>
-        <comment>settings_cdrom_seek_speedup_entries[6]</comment>
-        <translation>Maximum (veiliger)</translation>
-    </message>
-    <message>
         <source>Emulation</source>
         <comment>settings_tab_emulation</comment>
         <translation>Emulatie</translation>
@@ -4584,6 +4514,11 @@ Huidige toewijzing: %s</translation>
         <source>Shows the current controller state of the system in the bottom-left corner of the display.</source>
         <comment>settings_summary_show_inputs</comment>
         <translation>Toont de huidige controllerstatus van het systeem linksonder in het scherm.</translation>
+    </message>
+    <message>
+        <source>Move Screen</source>
+        <comment>touchscreen_controller_move_screen</comment>
+        <translation>Scherm verplaatsen</translation>
     </message>
     <message>
         <source>Move Left</source>
@@ -6668,6 +6603,16 @@ Games met meerdere tracks in bin-formaat hebben een cuesheet (.cue) nodig om te 
         <source>Selects the resolution scale that will be applied to the final image. 1x will downsample to the original console resolution.</source>
         <comment>settings_summary_downsample_scale</comment>
         <translation>Selecteert de resolutieschaal die op het uiteindelijke beeld wordt toegepast. Bij 1x wordt teruggeschaald naar de oorspronkelijke console-resolutie.</translation>
+    </message>
+    <message>
+        <source>Load Replacements Asynchronously</source>
+        <comment>settings_async_texture_loading</comment>
+        <translation>Vervangende texturen asynchroon laden</translation>
+    </message>
+    <message>
+        <source>Loads replacement textures in the background, reducing stuttering at runtime. The original texture is shown for a few frames until the replacement has loaded.</source>
+        <comment>settings_summary_async_texture_loading</comment>
+        <translation>Laadt vervangende texturen op de achtergrond, waardoor de game minder hapert. De oorspronkelijke textuur blijft enkele frames zichtbaar totdat de vervangende textuur is geladen.</translation>
     </message>
     <message>
         <source>Enable Texture Dumping</source>
@@ -9872,8 +9817,8 @@ Deze cheat gebruiken zal niet het verwachte resultaat opleveren. Wilt u doorgaan
         <translation>Uitvoeringsmodus:</translation>
     </message>
     <message>
-        <source>Enable Clock Speed Control (Overclocking/Underclocking)</source>
-        <translation>Kloksnelheidsregeling inschakelen (overklokken/onderklokken)</translation>
+        <source>Enable Overclock</source>
+        <translation>Overklokken inschakelen</translation>
     </message>
     <message>
         <source>CD-ROM Emulation</source>
@@ -9908,10 +9853,6 @@ Deze cheat gebruiken zal niet het verwachte resultaat opleveren. Wilt u doorgaan
         <translation>Versnellen tijdens laden</translation>
     </message>
     <message>
-        <source>100% (33.87MHz)</source>
-        <translation>100% (33.87MHz)</translation>
-    </message>
-    <message>
         <source>Enable Recompiler ICache</source>
         <translation>Recompiler-ICache inschakelen</translation>
     </message>
@@ -9922,30 +9863,6 @@ Deze cheat gebruiken zal niet het verwachte resultaat opleveren. Wilt u doorgaan
     <message>
         <source>None (Double Speed)</source>
         <translation>Geen (Dubbele Snelheid)</translation>
-    </message>
-    <message>
-        <source>2x (Quad Speed)</source>
-        <translation>2x (Viervoudige Snelheid)</translation>
-    </message>
-    <message>
-        <source>3x (6x Speed)</source>
-        <translation>3x (6x Snelheid)</translation>
-    </message>
-    <message>
-        <source>4x (8x Speed)</source>
-        <translation>4x (8x Snelheid)</translation>
-    </message>
-    <message>
-        <source>5x (10x Speed)</source>
-        <translation>5x (10x Snelheid)</translation>
-    </message>
-    <message>
-        <source>6x (12x Speed)</source>
-        <translation>6x (12x Snelheid)</translation>
-    </message>
-    <message>
-        <source>Maximum (Safer)</source>
-        <translation>Maximum (veiliger)</translation>
     </message>
     <message>
         <source>Switch to Next Disc on Stop</source>
@@ -9962,26 +9879,6 @@ Deze cheat gebruiken zal niet het verwachte resultaat opleveren. Wilt u doorgaan
     <message>
         <source>None (Normal Speed)</source>
         <translation>Geen (normale snelheid)</translation>
-    </message>
-    <message>
-        <source>2x</source>
-        <translation>2x</translation>
-    </message>
-    <message>
-        <source>3x</source>
-        <translation>3x</translation>
-    </message>
-    <message>
-        <source>4x</source>
-        <translation>4x</translation>
-    </message>
-    <message>
-        <source>5x</source>
-        <translation>5x</translation>
-    </message>
-    <message>
-        <source>6x</source>
-        <translation>6x</translation>
     </message>
     <message>
         <source>Apply Image Patches</source>
@@ -10048,8 +9945,8 @@ Deze cheat gebruiken zal niet het verwachte resultaat opleveren. Wilt u doorgaan
         <translation>Bepaalt hoe de geëmuleerde CPU instructies uitvoert.</translation>
     </message>
     <message>
-        <source>When this option is chosen, the clock speed set below will be used.</source>
-        <translation>Wanneer deze optie is geselecteerd, wordt de hieronder ingestelde kloksnelheid gebruikt.</translation>
+        <source>%1 MHz</source>
+        <translation>%1 MHz</translation>
     </message>
     <message>
         <source>Overclocking Percentage</source>
@@ -10058,10 +9955,6 @@ Deze cheat gebruiken zal niet het verwachte resultaat opleveren. Wilt u doorgaan
     <message>
         <source>100%</source>
         <translation>100%</translation>
-    </message>
-    <message>
-        <source>Selects the percentage of the normal clock speed the emulated hardware will run at.</source>
-        <translation>Selecteert het percentage van de normale kloksnelheid waarop de geëmuleerde hardware draait.</translation>
     </message>
     <message>
         <source>Simulates stalls in the recompilers when the emulated CPU would have to fetch instructions into its cache. Makes games run closer to their console framerate, at a small cost to performance. Interpreter mode always simulates the instruction cache.</source>
@@ -10088,6 +9981,14 @@ Deze cheat gebruiken zal niet het verwachte resultaat opleveren. Wilt u doorgaan
         <translation>Geïnstalleerd RAM</translation>
     </message>
     <message>
+        <source>When enabled, the emulated hardware runs at the selected percentage of its normal clock speed. Values below 100% underclock the console.</source>
+        <translation>Als deze instelling is ingeschakeld, draait de geëmuleerde hardware op het gekozen percentage van de normale kloksnelheid. Waarden onder 100% verlagen de kloksnelheid van de console.</translation>
+    </message>
+    <message>
+        <source>Selects the percentage of the normal clock speed the emulated hardware will run at. Choose a preset or type any value from 10% to 1000%.</source>
+        <translation>Bepaalt op welk percentage van de normale kloksnelheid de geëmuleerde hardware draait. Kies een voorinstelling of voer een waarde tussen 10% en 1000% in.</translation>
+    </message>
+    <message>
         <source>CD-ROM Seek Speedup</source>
         <translation>CD-ROM-zoeksnelheid verhogen</translation>
     </message>
@@ -10110,10 +10011,6 @@ Deze cheat gebruiken zal niet het verwachte resultaat opleveren. Wilt u doorgaan
     <message>
         <source>CD-ROM Read Speedup</source>
         <translation>CD-ROM-leessnelheid verhogen</translation>
-    </message>
-    <message>
-        <source>%1% (%2MHz)</source>
-        <translation>%1% (%2 MHz)</translation>
     </message>
 </context>
 <context>
@@ -12364,6 +12261,10 @@ Dit bestand kan meerdere gigabytes groot worden, dus let op SSD-slijtage.</trans
         <translation>Versnellen van wachtlussen in de recompiler inschakelen</translation>
     </message>
     <message>
+        <source>Auto-Enable PGXP Patches</source>
+        <translation>PGXP-patches automatisch inschakelen</translation>
+    </message>
+    <message>
         <source>CD-ROM Mechacon Version</source>
         <translation>CD-ROM-MechaCon-versie</translation>
     </message>
@@ -12580,22 +12481,6 @@ Als u op Resetten klikt, wordt het serienummer teruggezet naar de waarde die uit
         <translation>Normale snelheid:</translation>
     </message>
     <message>
-        <source>%</source>
-        <translation>%</translation>
-    </message>
-    <message>
-        <source>Reset Normal Speed</source>
-        <translation>Normale snelheid resetten</translation>
-    </message>
-    <message>
-        <source>Reset Fast Forward Speed</source>
-        <translation>Snelheid voor vooruitspoelen resetten</translation>
-    </message>
-    <message>
-        <source>Reset Turbo Speed</source>
-        <translation>Turbosnelheid resetten</translation>
-    </message>
-    <message>
         <source>Latency Control</source>
         <translation>Latentieregeling</translation>
     </message>
@@ -12684,14 +12569,6 @@ Als u op Resetten klikt, wordt het serienummer teruggezet naar de waarde die uit
         <translation>Inschakelen voor analoge invoer</translation>
     </message>
     <message>
-        <source>N/A</source>
-        <translation>Niet van toepassing</translation>
-    </message>
-    <message>
-        <source>% (Normal Speed)</source>
-        <translation>% (Normale snelheid)</translation>
-    </message>
-    <message>
         <source>Emulation Speed</source>
         <translation>Emulatiesnelheid</translation>
     </message>
@@ -12752,6 +12629,10 @@ Als u op Resetten klikt, wordt het serienummer teruggezet naar de waarde die uit
     <message>
         <source>Waits for your display to refresh before showing each frame. This stops tearing, where the top and bottom of the screen show different frames. &lt;strong&gt;Leave this on if you have a GSync/FreeSync display, or you can still get tearing.&lt;/strong&gt;</source>
         <translation>Wacht tot je beeldscherm wordt ververst voordat elk frame wordt weergegeven. Dit voorkomt tearing, waarbij de boven- en onderkant van het scherm verschillende frames weergeven. &lt;strong&gt;Laat dit ingeschakeld als je een GSync/FreeSync-beeldscherm hebt, anders kan er nog steeds tearing optreden.&lt;/strong&gt;</translation>
+    </message>
+    <message>
+        <source>100% (Normal Speed)</source>
+        <translation>100% (normale snelheid)</translation>
     </message>
     <message>
         <source>Runs the game very slightly faster or slower so its frame rate exactly matches your display&apos;s refresh rate. With VSync on, this gives the smoothest motion, but the game may run up to 1% faster than it should. It has no effect if the two rates are too far apart. &lt;strong&gt;Turn this off if you have a GSync/FreeSync display, since the display already changes its refresh rate to match the game.&lt;/strong&gt;</source>
@@ -12824,14 +12705,6 @@ Als u op Resetten klikt, wordt het serienummer teruggezet naar de waarde die uit
     <message>
         <source>Simulates the system ahead of time and rolls back/replays to reduce input lag. Very high system requirements.</source>
         <translation>Simuleert het systeem vooruit en rolt terug of speelt opnieuw af om invoervertraging te verminderen. Zeer hoge systeemvereisten.</translation>
-    </message>
-    <message>
-        <source>Use Global Setting [Unlimited]</source>
-        <translation>Globale instelling gebruiken [Onbeperkt]</translation>
-    </message>
-    <message>
-        <source>Use Global Setting [%1%]</source>
-        <translation>Globale instelling gebruiken [%1%]</translation>
     </message>
     <message>
         <source>Unlimited</source>
@@ -12996,20 +12869,8 @@ Als u op Resetten klikt, wordt het serienummer teruggezet naar de waarde die uit
         <translation>2x</translation>
     </message>
     <message>
-        <source>2x (Quad Speed)</source>
-        <translation>2x (viervoudige snelheid)</translation>
-    </message>
-    <message>
         <source>3 Frames</source>
         <translation>3 frames</translation>
-    </message>
-    <message>
-        <source>3x</source>
-        <translation>3x</translation>
-    </message>
-    <message>
-        <source>3x (6x Speed)</source>
-        <translation>3x (6x snelheid)</translation>
     </message>
     <message>
         <source>3x (for 720p)</source>
@@ -13024,20 +12885,8 @@ Als u op Resetten klikt, wordt het serienummer teruggezet naar de waarde die uit
         <translation>4x</translation>
     </message>
     <message>
-        <source>4x (8x Speed)</source>
-        <translation>4x (8x snelheid)</translation>
-    </message>
-    <message>
         <source>5 Frames</source>
         <translation>5 frames</translation>
-    </message>
-    <message>
-        <source>5x</source>
-        <translation>5x</translation>
-    </message>
-    <message>
-        <source>5x (10x Speed)</source>
-        <translation>5x (10x snelheid)</translation>
     </message>
     <message>
         <source>5x (for 1080p)</source>
@@ -13046,14 +12895,6 @@ Als u op Resetten klikt, wordt het serienummer teruggezet naar de waarde die uit
     <message>
         <source>6 Frames</source>
         <translation>6 frames</translation>
-    </message>
-    <message>
-        <source>6x</source>
-        <translation>6x</translation>
-    </message>
-    <message>
-        <source>6x (12x Speed)</source>
-        <translation>6x (12x snelheid)</translation>
     </message>
     <message>
         <source>6x (for 1440p)</source>
@@ -13898,6 +13739,10 @@ De fout was:</translation>
         <translation>Apparaten uit save states laden</translation>
     </message>
     <message>
+        <source>Load Replacements Asynchronously</source>
+        <translation>Vervangende texturen asynchroon laden</translation>
+    </message>
+    <message>
         <source>Load Resume State</source>
         <translation>Hervattingsstatus laden</translation>
     </message>
@@ -13908,6 +13753,10 @@ De fout was:</translation>
     <message>
         <source>Loads all replacement texture to RAM, reducing stuttering at runtime.</source>
         <translation>Laadt alle vervangende texturen in RAM, waardoor haperingen tijdens het uitvoeren worden verminderd.</translation>
+    </message>
+    <message>
+        <source>Loads replacement textures in the background, reducing stuttering at runtime.</source>
+        <translation>Laadt vervangende texturen op de achtergrond, waardoor de game minder hapert.</translation>
     </message>
     <message>
         <source>Loads the game image into RAM. Useful for network paths that may become unreliable during gameplay.</source>
@@ -15106,10 +14955,6 @@ Controleer uw gebruikersnaam en wachtwoord en probeer het opnieuw.</translation>
         <translation>Macro {}</translation>
     </message>
     <message>
-        <source>Maximum (Safer)</source>
-        <translation>Maximum (veiliger)</translation>
-    </message>
-    <message>
         <source>Maximum Read Speedup Cycles</source>
         <translation>Maximum aantal cycli voor leesversnelling</translation>
     </message>
@@ -15248,14 +15093,6 @@ Controleer uw gebruikersnaam en wachtwoord en probeer het opnieuw.</translation>
     <message>
         <source>None</source>
         <translation>Geen</translation>
-    </message>
-    <message>
-        <source>None (Double Speed)</source>
-        <translation>Geen (dubbele snelheid)</translation>
-    </message>
-    <message>
-        <source>None (Normal Speed)</source>
-        <translation>Geen (normale snelheid)</translation>
     </message>
     <message>
         <source>Normalize Depth Scale</source>
@@ -17464,6 +17301,10 @@ Wilt u cheats nu inschakelen?</translation>
 %1</translation>
     </message>
     <message>
+        <source>No cheats are available for this game.</source>
+        <translation>Er zijn geen cheats beschikbaar voor deze game.</translation>
+    </message>
+    <message>
         <source>PCSXR Cheat Files (*.cht);;All Files (*.*)</source>
         <translation>PCSXR-cheatbestanden (*.cht);;Alle bestanden (*.*)</translation>
     </message>
@@ -18379,6 +18220,90 @@ Recursief doorzoeken kost meer tijd, maar zal bestanden in subfolders vinden.</t
         <translation>Ingeschakeld</translation>
     </message>
     <message>
+        <source>Enhanced %1 Widescreen Rendering</source>
+        <translation>Verbeterde breedbeeldrendering in %1</translation>
+    </message>
+    <message>
+        <source>Automatically enabled when widescreen rendering is enabled and the aspect ratio is %1.</source>
+        <translation>Wordt automatisch ingeschakeld als breedbeeldrendering aanstaat en de beeldverhouding %1 is.</translation>
+    </message>
+    <message>
+        <source>%1 Aspect Ratio</source>
+        <translation>Beeldverhouding %1</translation>
+    </message>
+    <message>
+        <source>Sets the aspect ratio to %1 when enabled.</source>
+        <translation>Stelt de beeldverhouding in op %1 als de patch is ingeschakeld.</translation>
+    </message>
+    <message>
+        <source>Enhanced Widescreen Rendering</source>
+        <translation>Verbeterde breedbeeldrendering</translation>
+    </message>
+    <message>
+        <source>Disables built-in widescreen rendering when enabled.</source>
+        <translation>Schakelt de ingebouwde breedbeeldrendering uit als de patch is ingeschakeld.</translation>
+    </message>
+    <message>
+        <source>Enabled by PGXP</source>
+        <translation>Ingeschakeld door PGXP</translation>
+    </message>
+    <message>
+        <source>Automatically enabled when PGXP geometry correction is enabled.</source>
+        <translation>Wordt automatisch ingeschakeld als PGXP-geometriecorrectie aanstaat.</translation>
+    </message>
+    <message>
+        <source>Enables %1 RAM</source>
+        <translation>Schakelt %1 RAM in</translation>
+    </message>
+    <message>
+        <source>Increases the console RAM size when enabled.</source>
+        <translation>Vergroot het RAM-geheugen van de console als de patch is ingeschakeld.</translation>
+    </message>
+    <message>
+        <source>Enables %1 VRAM</source>
+        <translation>Schakelt %1 VRAM in</translation>
+    </message>
+    <message>
+        <source>Increases the video RAM size when enabled.</source>
+        <translation>Vergroot het videogeheugen als de patch is ingeschakeld.</translation>
+    </message>
+    <message>
+        <source>%1% Overclock</source>
+        <translation>Overklokken naar %1%</translation>
+    </message>
+    <message>
+        <source>Overclocks the emulated CPU when enabled, unless an overclock is already set.</source>
+        <translation>Overklokt de geëmuleerde CPU als de patch is ingeschakeld, tenzij er al een overklok is ingesteld.</translation>
+    </message>
+    <message>
+        <source>Enables PGXP Projection Precision</source>
+        <translation>Schakelt behoud van PGXP-projectieprecisie in</translation>
+    </message>
+    <message>
+        <source>Enables PGXP preserve projection floating point precision when enabled.</source>
+        <translation>Behoudt bij PGXP-projecties de precisie van zwevendekommagetallen als de patch is ingeschakeld.</translation>
+    </message>
+    <message>
+        <source>Enables Idle Timeout Scaling</source>
+        <translation>Schakelt het schalen van de time-out voor wachten op verticale blanking in</translation>
+    </message>
+    <message>
+        <source>Enables idle fast forwarding and idle timeout scaling when enabled.</source>
+        <translation>Versnelt wachtlussen en schaalt de time-out voor wachten op verticale blanking als de patch is ingeschakeld.</translation>
+    </message>
+    <message>
+        <source>Restricted in Hardcore Mode</source>
+        <translation>Beperkt in de hardcoremodus</translation>
+    </message>
+    <message>
+        <source>This patch cannot be used in RetroAchievements hardcore mode.</source>
+        <translation>Deze patch is niet beschikbaar in de hardcoremodus van RetroAchievements.</translation>
+    </message>
+    <message>
+        <source>&lt;strong&gt;Author: &lt;/strong&gt;%1</source>
+        <translation>&lt;strong&gt;Auteur: &lt;/strong&gt;%1</translation>
+    </message>
+    <message>
         <source>Edit Patch</source>
         <translation>Patch bewerken</translation>
     </message>
@@ -18387,24 +18312,8 @@ Recursief doorzoeken kost meer tijd, maar zal bestanden in subfolders vinden.</t
         <translation>Patch verwijderen</translation>
     </message>
     <message>
-        <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Author: &lt;/span&gt;Patch Author&lt;/p&gt;&lt;p&gt;Description would go here&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Auteur: &lt;/span&gt;Patch-auteur&lt;/p&gt;&lt;p&gt;Beschrijving komt hier&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
-    </message>
-    <message>
-        <source>Patch Title</source>
-        <translation>Patchtitel</translation>
-    </message>
-    <message>
-        <source>&lt;strong&gt;Author: &lt;/strong&gt;%1%2&lt;br&gt;%3</source>
-        <translation>&lt;strong&gt;Auteur: &lt;/strong&gt;%1%2&lt;br&gt;%3</translation>
-    </message>
-    <message>
         <source>Unknown</source>
         <translation>Onbekend</translation>
-    </message>
-    <message>
-        <source>&lt;br&gt;&lt;strong&gt;Not permitted in RetroAchievements hardcore mode.&lt;/strong&gt;</source>
-        <translation>&lt;br&gt;&lt;strong&gt;Niet toegestaan in de hardcoremodus van RetroAchievements.&lt;/strong&gt;</translation>
     </message>
     <message>
         <source>No description provided.</source>
@@ -18930,6 +18839,10 @@ Recursief doorzoeken kost meer tijd, maar zal bestanden in subfolders vinden.</t
         <translation>Textuurvervangingen vooraf laden</translation>
     </message>
     <message>
+        <source>Load Replacements Asynchronously</source>
+        <translation>Vervangende texturen asynchroon laden</translation>
+    </message>
+    <message>
         <source>Enable Texture Replacement</source>
         <translation>Textuurvervanging inschakelen</translation>
     </message>
@@ -19400,6 +19313,10 @@ Recursief doorzoeken kost meer tijd, maar zal bestanden in subfolders vinden.</t
     <message>
         <source>Loads all replacement texture to RAM, reducing stuttering at runtime.</source>
         <translation>Laadt alle vervangende texturen in het RAM, waardoor haperingen tijdens het uitvoeren worden verminderd.</translation>
+    </message>
+    <message>
+        <source>Loads replacement textures in the background, reducing stuttering at runtime. The original texture is shown for a few frames until the replacement has loaded.</source>
+        <translation>Laadt vervangende texturen op de achtergrond, waardoor de game minder hapert. De oorspronkelijke textuur blijft enkele frames zichtbaar totdat de vervangende textuur is geladen.</translation>
     </message>
     <message>
         <source>Enable Texture Replacements</source>
@@ -20054,6 +19971,10 @@ Recursief doorzoeken kost meer tijd, maar zal bestanden in subfolders vinden.</t
     <message>
         <source>Toggle Texture Modulation Cropping</source>
         <translation>Bijsnijden van textuurmodulatie aan/uit</translation>
+    </message>
+    <message>
+        <source>Cycle Wireframe Mode</source>
+        <translation>Wisselen tussen draadmodelmodi</translation>
     </message>
     <message>
         <source>Record Single Frame GPU Trace</source>
@@ -21741,6 +21662,10 @@ Shift-klik om meerdere bindingen in te stellen.</translation>
     <message>
         <source>Removes the disc from the emulated system.</source>
         <translation>Verwijdert de schijf uit het geëmuleerde systeem.</translation>
+    </message>
+    <message>
+        <source>Dump SPU Voices (Media Capture)</source>
+        <translation>SPU-stemmen naar bestanden wegschrijven (mediaopname)</translation>
     </message>
     <message>
         <source>Takes a screenshot of the current content.</source>
@@ -23912,6 +23837,10 @@ Fout: {1}</translation>
         <translation>Bijsnijden van textuurmodulatie is nu uitgeschakeld.</translation>
     </message>
     <message>
+        <source>Wireframe rendering set to {}.</source>
+        <translation>Rendering met draadmodel ingesteld op {}.</translation>
+    </message>
+    <message>
         <source>Volume: {}%</source>
         <translation>Volume: {}%</translation>
     </message>
@@ -24298,36 +24227,28 @@ Fout: {1}</translation>
         <translation>{0} aangesloten laten.</translation>
     </message>
     <message>
-        <source>Memory card {} present in save state but not in system.</source>
-        <translation>Geheugenkaart {} staat in de opslagstatus, maar niet in het systeem.</translation>
+        <source>Card {}: Not in system, creating temporary card.</source>
+        <translation>Kaart {}: niet aanwezig in het systeem. Er wordt een tijdelijke kaart aangemaakt.</translation>
     </message>
     <message>
-        <source>Creating temporary card.</source>
-        <translation>Tijdelijke kaart wordt gemaakt.</translation>
+        <source>Card {}: Not in system, ignoring card.</source>
+        <translation>Kaart {}: niet aanwezig in het systeem. De kaart wordt genegeerd.</translation>
     </message>
     <message>
-        <source>Memory card {} from save state does not match current card data.</source>
-        <translation>Geheugenkaart {} uit de opslagstatus komt niet overeen met de huidige kaartgegevens.</translation>
+        <source>Card {}: Data does not match, simulating replugging.</source>
+        <translation>Kaart {}: de gegevens komen niet overeen. Het opnieuw plaatsen van de kaart wordt gesimuleerd.</translation>
     </message>
     <message>
-        <source>Simulating replugging. The game may not be able to handle this.</source>
-        <translation>Opnieuw aansluiten wordt gesimuleerd. Het spel kan hier mogelijk niet mee omgaan.</translation>
+        <source>Card {}: Not in save state, removing card.</source>
+        <translation>Kaart {}: niet aanwezig in de save state. De kaart wordt verwijderd.</translation>
     </message>
     <message>
-        <source>Ignoring card.</source>
-        <translation>Kaart wordt genegeerd.</translation>
+        <source>Card {}: Not in save state, replugging card.</source>
+        <translation>Kaart {}: niet aanwezig in de save state. De kaart wordt opnieuw geplaatst.</translation>
     </message>
     <message>
-        <source>Memory card {} present in system but not in save state.</source>
-        <translation>Geheugenkaart {} staat in het systeem, maar niet in de opslagstatus.</translation>
-    </message>
-    <message>
-        <source>Removing card.</source>
-        <translation>Kaart wordt verwijderd.</translation>
-    </message>
-    <message>
-        <source>Replugging card.</source>
-        <translation>Kaart wordt opnieuw aangesloten.</translation>
+        <source>Memory cards changed by save state.</source>
+        <translation>De save state heeft de geheugenkaarten gewijzigd.</translation>
     </message>
 </context>
 <context>
@@ -26157,6 +26078,76 @@ Wilt u deze map maken?</translation>
         <translation>Op poort 1 en 2 inschakelen</translation>
     </message>
     <message>
+        <source>Maximum (Safer)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>Maximum (veiliger)</translation>
+    </message>
+    <message>
+        <source>None (Double Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>Geen (dubbele snelheid)</translation>
+    </message>
+    <message>
+        <source>2x (Quad Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>2x (viervoudige snelheid)</translation>
+    </message>
+    <message>
+        <source>3x (6x Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>3x (6x de normale snelheid)</translation>
+    </message>
+    <message>
+        <source>4x (8x Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>4x (8x de normale snelheid)</translation>
+    </message>
+    <message>
+        <source>5x (10x Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>5x (10x de normale snelheid)</translation>
+    </message>
+    <message>
+        <source>6x (12x Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>6x (12x de normale snelheid)</translation>
+    </message>
+    <message>
+        <source>Maximum (Safer)</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>Maximum (veiliger)</translation>
+    </message>
+    <message>
+        <source>None (Normal Speed)</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>Geen (normale snelheid)</translation>
+    </message>
+    <message>
+        <source>2x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>2x</translation>
+    </message>
+    <message>
+        <source>3x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>3x</translation>
+    </message>
+    <message>
+        <source>4x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>4x</translation>
+    </message>
+    <message>
+        <source>5x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>5x</translation>
+    </message>
+    <message>
+        <source>6x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>6x</translation>
+    </message>
+    <message>
         <source>Uncompressed</source>
         <comment>SaveStateCompressionMode</comment>
         <translation>Ongecomprimeerd</translation>
@@ -27027,18 +27018,6 @@ Wilt u doorgaan?</translation>
         <translation>Deze savestate is gemaakt met een ander BIOS. Dit kan stabiliteitsproblemen veroorzaken.</translation>
     </message>
     <message>
-        <source>CPU Overclock Changed</source>
-        <translation>CPU-overklokken gewijzigd</translation>
-    </message>
-    <message>
-        <source>The save state does not match the current configuration.
-Save State: {0}%
-Configuration: {1}%</source>
-        <translation>De savestate komt niet overeen met de huidige configuratie.
-Savestate: {0}%
-Configuratie: {1}%</translation>
-    </message>
-    <message>
         <source>Unknown BIOS</source>
         <translation>Onbekende BIOS</translation>
     </message>
@@ -27129,12 +27108,16 @@ De huidige CD-image wordt gebruikt; dit kan instabiliteit veroorzaken.</translat
         <translation>Toestaan van de schermbeveiliging mislukt</translation>
     </message>
     <message>
-        <source>Memory Card Slot {}</source>
-        <translation>Geheugenkaartsleuf {}</translation>
+        <source>Slot {}: {}</source>
+        <translation>Sleuf {}: {}</translation>
     </message>
     <message>
-        <source>Card changed to {}.</source>
-        <translation>Kaart gewijzigd in {}.</translation>
+        <source>Memory cards changed.</source>
+        <translation>De geheugenkaarten zijn gewijzigd.</translation>
+    </message>
+    <message>
+        <source>Memory Card Slot {}</source>
+        <translation>Geheugenkaartsleuf {}</translation>
     </message>
     <message>
         <source>Physical Disc</source>
