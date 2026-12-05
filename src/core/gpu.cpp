@@ -805,7 +805,8 @@ bool GPU::DoState(StateWrapper& sw)
   sw.Do(&s_locals.drawing_area.bottom);
   sw.Do(&s_locals.drawing_offset.x);
   sw.Do(&s_locals.drawing_offset.y);
-  sw.Do(&s_locals.drawing_offset.x);
+  if (sw.GetVersion() < 109) [[unlikely]]
+    sw.SkipBytes(sizeof(s_locals.drawing_offset.x)); // drawing_offset.x was written twice before version 109
 
   if (sw.GetVersion() < 87) [[unlikely]]
     sw.SkipBytes(1); // console_is_pal

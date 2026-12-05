@@ -741,10 +741,12 @@ bool SPU::DoState(StateWrapper& sw)
   sw.Do(&s_state.reverb_registers.vROUT);
   sw.Do(&s_state.reverb_registers.mBASE);
   sw.DoArray(s_state.reverb_registers.rev, NUM_REVERB_REGS);
-  for (u32 i = 0; i < 2; i++)
-    sw.DoArray(s_state.reverb_downsample_buffer.data(), s_state.reverb_downsample_buffer.size());
-  for (u32 i = 0; i < 2; i++)
-    sw.DoArray(s_state.reverb_upsample_buffer.data(), s_state.reverb_upsample_buffer.size());
+  sw.Do(&s_state.reverb_downsample_buffer);
+  if (sw.GetVersion() < 109) [[unlikely]]
+    sw.SkipBytes(sizeof(s_state.reverb_downsample_buffer)); // written twice before version 109
+  sw.Do(&s_state.reverb_upsample_buffer);
+  if (sw.GetVersion() < 109) [[unlikely]]
+    sw.SkipBytes(sizeof(s_state.reverb_upsample_buffer));
   sw.Do(&s_state.reverb_resample_buffer_position);
   for (u32 i = 0; i < NUM_VOICES; i++)
   {
@@ -848,8 +850,8 @@ bool SPU::DoMemoryState(StateWrapper& sw)
   sw.Do(&s_state.reverb_registers.vROUT);
   sw.Do(&s_state.reverb_registers.mBASE);
   sw.DoArray(s_state.reverb_registers.rev, NUM_REVERB_REGS);
-  sw.DoArray(s_state.reverb_downsample_buffer.data(), s_state.reverb_downsample_buffer.size());
-  sw.DoArray(s_state.reverb_upsample_buffer.data(), s_state.reverb_upsample_buffer.size());
+  sw.Do(&s_state.reverb_downsample_buffer);
+  sw.Do(&s_state.reverb_upsample_buffer);
   sw.Do(&s_state.reverb_resample_buffer_position);
   for (u32 i = 0; i < NUM_VOICES; i++)
   {
