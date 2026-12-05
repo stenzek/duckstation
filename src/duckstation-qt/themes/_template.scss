@@ -97,10 +97,22 @@ $focus-color: color.mix($text-color, $bg-control, 50%) !default;
 // Line on the page-facing edge of the selected tab, or null for none
 $tab-indicator: null !default;
 
-// Control icon style — "white" or "black" icon set for checkboxes and arrows
+// Control icon style: "white" or "black" icon set for checkboxes and arrows
 $checkbox-icon-style: "white" !default;
 
-// Theme brightness — "dark" or "light"
+// Cards match the settings list views. Widgets placed on a card are raised from its background toward the text
+// colour, with inputs raised less than buttons. Insetting doesn't work across themes, as very dark/light surfaces have
+// no room to go further, and some themes' window colour is lighter than their surface colour.
+$card-background: $bg-control !default;
+$card-pill: color.mix($text-color, $card-background, 5%) !default;
+$card-button: color.mix($text-color, $card-background, 8%) !default;
+$card-button-hover: color.mix($text-color, $card-background, 14%) !default;
+$card-pressed: color.mix($text-color, $card-background, 20%) !default;
+$card-control: color.mix($text-color, $card-background, 5%) !default;
+$card-control-hover: color.mix($text-color, $card-background, 10%) !default;
+$card-disabled: color.mix($text-color, $card-background, 3%) !default;
+
+// Theme brightness: "dark" or "light"
 $theme-mode: "dark" !default;
 
 // ============================================================================
@@ -235,7 +247,7 @@ QDialog QPushButton {
 .card {
   border: none;
   border-radius: 8px;
-  background-color: $bg-surface;
+  background-color: $card-background;
 }
 
 .pill-label {
@@ -245,7 +257,7 @@ QDialog QPushButton {
   color: $text-color;
 }
 .card .pill-label {
-  background-color: color.mix($text-color, $bg-surface, 5%);
+  background-color: $card-pill;
 }
 
 QLineEdit {
@@ -280,7 +292,7 @@ QCheckBox {
   padding: 2px 0;
 }
 
-// Keep native group-box geometry so titles remain above the frame.
+// Keep native group-box geometry so titles remain above the frame, except in settings windows (below).
 // Bold titles are opt-in, since pages with many small groups (e.g. controller bindings) look too heavy.
 .bold-groups QGroupBox,
 .bold-title {
@@ -288,6 +300,28 @@ QCheckBox {
 }
 QGroupBox::title {
   padding-bottom: 2px;
+}
+
+// Settings window group boxes are drawn as cards, with the title above the card.
+.settings-window QGroupBox {
+  border: none;
+  border-radius: 8px;
+  background-color: $card-background;
+  margin-top: 1.6em; // room for the title
+  padding: 2px 4px;
+}
+.settings-window QGroupBox::title {
+  subcontrol-origin: margin;
+  subcontrol-position: top left;
+  padding: 0 0 4px 2px;
+}
+// QSS can't match an empty title, so untitled group boxes are marked with a class.
+.settings-window QGroupBox.untitled {
+  margin-top: 0;
+}
+// Untitled cards directly below tabs join the tab bar.
+.settings-window QTabWidget QGroupBox.untitled {
+  border-top-left-radius: 0;
 }
 
 QCheckBox::indicator {
@@ -634,4 +668,48 @@ QTextBrowser {
 .settings-window GameCheatSettingsWidget QTreeView::item:first,
 .settings-window GameCheatSettingsWidget QTreeView::item:last {
   border-radius: 0;
+}
+
+// Widgets on cards. These must come after the generic rules, since .card QPushButton has the same specificity as
+// QPushButton:hover, so every state is restated here.
+.card,
+.settings-window QGroupBox {
+  QPushButton {
+    background-color: $card-button;
+  }
+  QPushButton:checked {
+    background-color: $card-pressed;
+  }
+  QPushButton:hover {
+    background-color: $card-button-hover;
+  }
+  QPushButton:pressed {
+    background-color: $card-pressed;
+  }
+  QPushButton:disabled {
+    background-color: $card-disabled;
+  }
+  // Views and other widgets that would otherwise share the card's background.
+  QLineEdit,
+  QPlainTextEdit,
+  QAbstractSpinBox,
+  QComboBox,
+  QListView,
+  QTreeView,
+  QTextBrowser,
+  QProgressBar,
+  QScrollBar {
+    background-color: $card-control;
+  }
+  QLineEdit:hover,
+  QAbstractSpinBox:hover,
+  QComboBox:hover {
+    background-color: $card-control-hover;
+  }
+  QLineEdit:disabled,
+  QPlainTextEdit:disabled,
+  QAbstractSpinBox:disabled,
+  QComboBox:disabled {
+    background-color: $card-disabled;
+  }
 }

@@ -50,6 +50,7 @@ void MemoryCardSettingsWidget::createUi()
 
   {
     QGroupBox* const box = new QGroupBox(this);
+    box->setProperty("class", u"untitled"_s);
     QGridLayout* const box_layout = new QGridLayout(box);
     layout->addWidget(box);
 
@@ -212,6 +213,7 @@ void MemoryCardSettingsWidget::createPortSettings(MultitapMode mtap_mode)
 void MemoryCardSettingsWidget::createPortSettingsUi(u32 index, PortSettingsUI* ui)
 {
   ui->container = new QGroupBox(m_port_tabs);
+  ui->container->setProperty("class", u"untitled"_s);
   ui->layout = new QVBoxLayout(ui->container);
   ui->layout->setContentsMargins(9, 9, 9, 9);
 

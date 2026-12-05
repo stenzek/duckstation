@@ -40,6 +40,7 @@ PostProcessingSettingsWidget::PostProcessingSettingsWidget(SettingsWindow* dialo
   layout->setContentsMargins(0, 0, 0, 0);
 
   QGroupBox* const box = new QGroupBox(this);
+  box->setProperty("class", u"untitled"_s);
   QHBoxLayout* const box_layout = new QHBoxLayout(box);
   layout->addWidget(box);
 

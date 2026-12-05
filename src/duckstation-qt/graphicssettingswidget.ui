@@ -25,6 +25,9 @@
    </property>
    <item>
     <widget class="QGroupBox" name="groupBox_3">
+     <property name="class" stdset="0">
+      <string notr="true">untitled</string>
+     </property>
      <property name="title">
       <string/>
      </property>
@@ -79,6 +82,9 @@
        </property>
        <item>
         <widget class="QGroupBox" name="groupBox_6">
+         <property name="class" stdset="0">
+          <string notr="true">untitled</string>
+         </property>
          <property name="title">
           <string/>
          </property>
@@ -704,6 +710,9 @@
        </property>
        <item>
         <widget class="QGroupBox" name="groupBox_7">
+         <property name="class" stdset="0">
+          <string notr="true">untitled</string>
+         </property>
          <property name="title">
           <string/>
          </property>

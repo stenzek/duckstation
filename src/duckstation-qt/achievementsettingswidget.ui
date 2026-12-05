@@ -25,6 +25,9 @@
    </property>
    <item>
     <widget class="QGroupBox" name="loginBox">
+     <property name="class" stdset="0">
+      <string notr="true">untitled</string>
+     </property>
      <layout class="QHBoxLayout" name="horizontalLayout" stretch="0,1,0,0,0,0">
       <property name="spacing">
        <number>10</number>
