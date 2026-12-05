@@ -28661,6 +28661,8 @@ SLES-00870:
   controllers:
     - DigitalController
     - PlayStationMouse
+  traits:
+    - DisableFastForwardMemoryCardAccess # Menu gets stuck at thousands of FPS.
   metadata:
     publisher: "ASCII Entertainment"
     developer: "Human"
@@ -28682,6 +28684,8 @@ SLES-00871:
   controllers:
     - DigitalController
     - PlayStationMouse
+  traits:
+    - DisableFastForwardMemoryCardAccess # Menu gets stuck at thousands of FPS.
   metadata:
     publisher: "ASCII Entertainment"
     developer: "Human"
@@ -28703,6 +28707,8 @@ SLES-00872:
   controllers:
     - DigitalController
     - PlayStationMouse
+  traits:
+    - DisableFastForwardMemoryCardAccess # Menu gets stuck at thousands of FPS.
   metadata:
     publisher: "ASCII Entertainment"
     developer: "Human"
@@ -28727,6 +28733,8 @@ SLUS-00539:
   controllers:
     - DigitalController
     - PlayStationMouse
+  traits:
+    - DisableFastForwardMemoryCardAccess # Menu gets stuck at thousands of FPS.
   metadata:
     publisher: "ASCII Entertainment"
     developer: "Human"
@@ -28748,6 +28756,8 @@ SCPS-45173:
     - AnalogController
     - DigitalController
     - PlayStationMouse
+  traits:
+    - DisableFastForwardMemoryCardAccess # Menu gets stuck at thousands of FPS.
   metadata:
     publisher: "Human Entertaiment"
     developer: "Human"
@@ -28771,6 +28781,8 @@ SLPS-01290:
     - AnalogController
     - DigitalController
     - PlayStationMouse
+  traits:
+    - DisableFastForwardMemoryCardAccess # Menu gets stuck at thousands of FPS.
   metadata:
     publisher: "Human Entertaiment"
     developer: "Human"
@@ -28790,6 +28802,8 @@ SLPM-80219:
   localizedName: "クロックタワー　～ゴーストヘッド～"
   sortName: "Clock Tower 3 (Demo)"
   saveName: "Clock Tower - Ghost Head (Japan) (Demo)"
+  traits:
+    - DisableFastForwardMemoryCardAccess # Menu gets stuck at thousands of FPS.
   metadata:
     genre: "** DEMO **"
 SLPS-91175:
@@ -28799,6 +28813,8 @@ SLPS-91175:
     - AnalogController
     - DigitalController
     - PlayStationMouse
+  traits:
+    - DisableFastForwardMemoryCardAccess # Menu gets stuck at thousands of FPS.
   metadata:
     publisher: "Human Entertaiment"
     developer: "Human"
@@ -28824,6 +28840,8 @@ SLPS-00917:
   controllers:
     - DigitalController
     - PlayStationMouse
+  traits:
+    - DisableFastForwardMemoryCardAccess # Menu gets stuck at thousands of FPS.
   metadata:
     publisher: "Human Entertainment"
     developer: "Human Entertainment"
@@ -28849,6 +28867,8 @@ SLPS-00657:
   codes:
     - SLPS-00657
     - SLPS-91056
+  traits:
+    - DisableFastForwardMemoryCardAccess # Menu gets stuck at thousands of FPS.
   metadata:
     publisher: "Human Entertaiment"
     developer: "Human"
@@ -28867,12 +28887,16 @@ SLPM-80062:
   name: "Clock Tower 2 (Demo 1)"
   localizedName: "クロックタワー２"
   saveName: "Clock Tower 2 (Japan) (Demo 1)"
+  traits:
+    - DisableFastForwardMemoryCardAccess # Menu gets stuck at thousands of FPS.
   metadata:
     genre: "** DEMO **"
 SLPM-80063:
   name: "Clock Tower 2 (Demo 2)"
   localizedName: "クロックタワー２"
   saveName: "Clock Tower 2 (Japan) (Demo 2)"
+  traits:
+    - DisableFastForwardMemoryCardAccess # Menu gets stuck at thousands of FPS.
   metadata:
     genre: "** DEMO **"
 SLUS-00695:
@@ -28883,6 +28907,8 @@ SLUS-00695:
     - AnalogController
     - DigitalController
     - PlayStationMouse
+  traits:
+    - DisableFastForwardMemoryCardAccess # Menu gets stuck at thousands of FPS.
   metadata:
     publisher: "Agetec Inc."
     developer: "Human"
