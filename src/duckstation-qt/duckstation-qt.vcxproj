@@ -26,11 +26,13 @@
     <ClCompile Include="folderssettingswidget.cpp" />
     <ClCompile Include="debuggermodels.cpp" />
     <ClCompile Include="debuggerwindow.cpp" />
+    <ClCompile Include="flowlayout.cpp" />
     <ClCompile Include="gamecheatsettingswidget.cpp" />
     <ClCompile Include="gamepatchsettingswidget.cpp" />
     <ClCompile Include="interfacesettingswidget.cpp" />
     <ClCompile Include="graphicssettingswidget.cpp" />
     <ClCompile Include="hotkeysettingswidget.cpp" />
+    <ClCompile Include="iconlabel.cpp" />
     <ClCompile Include="inputbindingdialog.cpp" />
     <ClCompile Include="inputbindingwidgets.cpp" />
     <ClCompile Include="isobrowserwindow.cpp" />
@@ -83,6 +85,7 @@
     <QtMoc Include="displaywidget.h" />
     <QtMoc Include="interfacesettingswidget.h" />
     <QtMoc Include="hotkeysettingswidget.h" />
+    <QtMoc Include="iconlabel.h" />
     <QtMoc Include="inputbindingwidgets.h" />
     <QtMoc Include="advancedsettingswidget.h" />
     <QtMoc Include="qtprogresscallback.h" />
@@ -112,6 +115,7 @@
     <QtMoc Include="osdsettingswidget.h" />
     <QtMoc Include="percentselector.h" />
     <QtMoc Include="debuggingsettingswidget.h" />
+    <ClInclude Include="flowlayout.h" />
     <ClInclude Include="pch.h" />
     <ClInclude Include="qtwindowinfo.h" />
     <ClInclude Include="resource.h" />

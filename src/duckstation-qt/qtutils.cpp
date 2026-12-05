@@ -192,14 +192,19 @@ void QtUtils::SetColumnWidthsForTreeView(QTreeView* view, const std::initializer
 
 bool QtUtils::DrawItemViewPlaceholderText(QAbstractItemView* view, const QString& text)
 {
-  if (!view->model() || view->model()->rowCount(view->rootIndex()) > 0)
+  QAbstractItemModel* const model = view->model();
+  if (!model || model->rowCount(view->rootIndex()) > 0)
     return false;
 
-  QWidget* const viewport = view->viewport();
-  QPainter painter(viewport);
-  painter.setPen(viewport->palette().color(QPalette::PlaceholderText));
-  painter.drawText(viewport->rect().adjusted(16, 16, -16, -16), Qt::AlignCenter | Qt::TextWordWrap, text);
+  PaintItemViewPlaceholderText(view->viewport(), text);
   return true;
+}
+
+void QtUtils::PaintItemViewPlaceholderText(QWidget* view, const QString& text)
+{
+  QPainter painter(view);
+  painter.setPen(view->palette().color(QPalette::PlaceholderText));
+  painter.drawText(view->rect().adjusted(16, 16, -16, -16), Qt::AlignCenter | Qt::TextWordWrap, text);
 }
 
 void QtUtils::OpenURL(QWidget* parent, const QUrl& qurl)
