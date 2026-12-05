@@ -20,6 +20,7 @@
 #include <optional>
 
 class QLabel;
+class IconLabel;
 class QProgressBar;
 class QShortcut;
 
@@ -335,11 +336,11 @@ private:
 
   QProgressBar* m_status_progress_widget = nullptr;
   QWidget* m_status_performance_widget = nullptr;
-  QLabel* m_status_renderer_widget = nullptr;
-  QLabel* m_status_fps_widget = nullptr;
-  QLabel* m_status_vps_widget = nullptr;
-  QLabel* m_status_speed_widget = nullptr;
-  QLabel* m_status_resolution_widget = nullptr;
+  IconLabel* m_status_renderer_widget = nullptr;
+  IconLabel* m_status_fps_widget = nullptr;
+  IconLabel* m_status_vps_widget = nullptr;
+  IconLabel* m_status_speed_widget = nullptr;
+  IconLabel* m_status_resolution_widget = nullptr;
 
   QMenu* m_settings_toolbar_menu = nullptr;
 
