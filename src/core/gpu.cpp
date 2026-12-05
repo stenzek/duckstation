@@ -908,6 +908,21 @@ bool GPU::DoState(StateWrapper& sw)
       Set2MBVRAM(vram_height == VRAM_2MB_HEIGHT);
     }
 
+    // Finishing a CPU->VRAM transfer copies width * height pixels out of the blit buffer.
+    if (s_locals.blitter_state == BlitterState::WritingVRAM)
+    {
+      const auto& vt = s_locals.vram_transfer;
+      if (vt.x >= VRAM_WIDTH || vt.y >= GetAddressableVRAMHeight() || vt.width == 0 || vt.width > VRAM_WIDTH ||
+          vt.height == 0 || vt.height > (VRAM_TRANSFER_HEIGHT_MASK + 1) ||
+          (s_locals.blit_buffer.size() + s_locals.blit_remaining_words) !=
+            ((ZeroExtend32(vt.width) * ZeroExtend32(vt.height) + 1) / 2)) [[unlikely]]
+      {
+        ERROR_LOG("Invalid VRAM write in save state: {},{} {}x{} with {}+{} words", vt.x, vt.y, vt.width, vt.height,
+                  s_locals.blit_buffer.size(), s_locals.blit_remaining_words);
+        return false;
+      }
+    }
+
     // Need to calculate the TC data size. But skip over VRAM first, we'll grab it later.
     const size_t vram_start_pos = sw.GetPosition();
     sw.SkipBytes(vram_size);
