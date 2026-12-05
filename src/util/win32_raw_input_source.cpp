@@ -412,7 +412,7 @@ void Win32RawInputSource::UnregisterRawInput()
   if (!m_raw_input_registered)
     return;
 
-  const RAWINPUTDEVICE rrid = {HID_USAGE_PAGE_GENERIC, HID_USAGE_GENERIC_KEYBOARD, RIDEV_REMOVE, m_dummy_window};
+  const RAWINPUTDEVICE rrid = {HID_USAGE_PAGE_GENERIC, HID_USAGE_GENERIC_MOUSE, RIDEV_REMOVE, nullptr};
   if (!RegisterRawInputDevices(&rrid, 1, sizeof(rrid)))
     ERROR_LOG("RegisterRawInputDevices() to remove failed: {}", GetLastError());
 
