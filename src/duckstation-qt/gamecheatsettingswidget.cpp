@@ -197,6 +197,7 @@ GameCheatSettingsWidget::GameCheatSettingsWidget(SettingsWindow* dialog, QWidget
   m_sort_model->sort(sorting_enabled ? 0 : -1, Qt::AscendingOrder);
   m_ui.cheatList->setModel(m_sort_model);
   m_ui.cheatList->setItemDelegate(new CheatListOptionDelegate(this, m_ui.cheatList));
+  m_ui.cheatList->viewport()->installEventFilter(this);
   reloadList();
 
   // We don't use the binder here, because they're binary - either enabled, or not in the file.
@@ -490,6 +491,14 @@ Cheats::CodeInfo* GameCheatSettingsWidget::getSelectedCode()
 void GameCheatSettingsWidget::disableAllCheats()
 {
   setStateForAll(false);
+}
+
+bool GameCheatSettingsWidget::eventFilter(QObject* watched, QEvent* event)
+{
+  if (event->type() == QEvent::Paint && watched == m_ui.cheatList->viewport())
+    return QtUtils::DrawItemViewPlaceholderText(m_ui.cheatList, tr("No cheats are available for this game."));
+
+  return QWidget::eventFilter(watched, event);
 }
 
 void GameCheatSettingsWidget::setCheatEnabled(std::string name, bool enabled, bool save_and_reload_settings)
