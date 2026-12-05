@@ -352,7 +352,7 @@ bool PIO::Flash::DoState(StateWrapper& sw)
   sw.Do(&m_program_write_timeout);
   sw.Do(&m_write_toggle_result);
   sw.Do(&m_image_modified);
-  sw.Do(&m_max_data_address);
+  sw.DoClamped(&m_max_data_address, 0u, TOTAL_SIZE);
   return !sw.HasError();
 }
 
