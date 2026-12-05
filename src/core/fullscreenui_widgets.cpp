@@ -4104,14 +4104,15 @@ void FullscreenUI::DetailsPanelStats(std::span<const std::pair<std::string_view,
     return;
 
   const float column_width = ImFloor((window->WorkRect.Max.x - pos.x) / static_cast<float>(stats.size()));
-  const float label_y = pos.y + height - UIStyle.SmallMutedText.font_size;
+  const float value_y = pos.y + height - UIStyle.TitleText.font_size;
   float x = pos.x;
   for (const auto& [value, label] : stats)
   {
     const float max_x = x + column_width - LayoutScale(8.0f);
-    RenderShadowedTextEllipsis(window->DrawList, ImVec2(x, pos.y), ImVec2(max_x, label_y), UIStyle.TitleText, value);
-    RenderShadowedTextEllipsis(window->DrawList, ImVec2(x, label_y), ImVec2(max_x, pos.y + height),
-                               UIStyle.SmallMutedText, label);
+    RenderShadowedTextEllipsis(window->DrawList, ImVec2(x, pos.y), ImVec2(max_x, value_y), UIStyle.SmallMutedText,
+                               label);
+    RenderShadowedTextEllipsis(window->DrawList, ImVec2(x, value_y), ImVec2(max_x, pos.y + height), UIStyle.TitleText,
+                               value);
     x += column_width;
   }
 }
