@@ -36,7 +36,11 @@ LOG_CHANNEL(CodeCache);
 #include <atomic>
 #include <map>
 #include <unordered_map>
+
+#if 0
+// Only needed for LogCurrentState()
 #include <zlib.h>
+#endif
 
 namespace CPU::CodeCache {
 
@@ -1056,6 +1060,8 @@ void CPU::CodeCache::HLEVWaitIdleLoop(const Block* block)
   }
 }
 
+#if 0
+
 void CPU::CodeCache::LogCurrentState()
 {
 #if 0
@@ -1081,6 +1087,8 @@ void CPU::CodeCache::LogCurrentState()
     (g_state.next_load_delay_reg == Reg::count) ? 0 : g_state.next_load_delay_value, g_state.cop0_regs.cause.bits,
     g_state.cop0_regs.sr.bits, static_cast<u32>(crc32(0, (const Bytef*)&g_state.gte_regs, sizeof(g_state.gte_regs))));
 }
+
+#endif
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // MARK: - Block Compilation: Shared Code
