@@ -783,6 +783,16 @@ bool GPUTextureCache::DoState(StateWrapper& sw, bool skip)
           return false;
         }
 
+        // Drop writes that would index pages or VRAM out of bounds.
+        static constexpr GSVector4i vram_rect = GSVector4i::cxpr(0, 0, VRAM_WIDTH, VRAM_2MB_HEIGHT);
+        if (vrw->active_rect.rempty() || vrw->write_rect.rempty() || !vram_rect.rcontains(vrw->active_rect) ||
+            !vram_rect.rcontains(vrw->write_rect)) [[unlikely]]
+        {
+          WARNING_LOG("Dropping invalid VRAM write {} in save state", vrw->active_rect);
+          delete vrw;
+          continue;
+        }
+
         if (i == last_vram_write_index)
           s_state.last_vram_write = vrw;
 
