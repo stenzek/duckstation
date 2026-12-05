@@ -30,6 +30,7 @@
 #include "util/imgui_manager.h"
 #include "util/input_manager.h"
 #include "util/input_manager_private.h"
+#include "util/media_capture.h"
 #include "util/translation.h"
 
 #include "common/assert.h"
@@ -71,6 +72,7 @@ static bool ResolveScheduledInputs();
 static void ApplyScheduledInputs(u32 frame);
 static bool ParseScheduledDump(std::string_view spec);
 static void RunScheduledDumps(u32 frame);
+static void RunScheduledCapture(u32 frame);
 static u32 GetFramesExecuted();
 static bool OpenJSONFile();
 static void WriteJSONStart();
@@ -131,6 +133,11 @@ struct Locals
 
   std::vector<ScheduledDump> scheduled_dumps;
   bool dump_failed = false;
+
+  std::optional<MediaCaptureMode> capture_mode;
+  std::string capture_path;
+  u32 capture_start = 0;
+  u32 capture_end = 0; // zero means until the end of the run
   bool game_started = false;
   bool running = false;
 
@@ -408,6 +415,7 @@ void Host::PumpMessagesOnCoreThread(u64 wait_until)
 
   const u32 frame = GetFramesExecuted();
   RunScheduledDumps(frame);
+  RunScheduledCapture(frame);
   if (s_locals.hash_interval > 0 && s_locals.frames_remaining > 0 && (frame % s_locals.hash_interval) == 0)
     DumpSystemStateHashes();
 
@@ -526,6 +534,33 @@ void RegTestHost::RunScheduledDumps(u32 frame)
       ERROR_LOG("Failed to dump {} to '{}': {}", dump.type, dump.path, error.GetDescription());
       s_locals.dump_failed = true;
     }
+  }
+}
+
+void RegTestHost::RunScheduledCapture(u32 frame)
+{
+  if (!s_locals.capture_mode.has_value())
+    return;
+
+  if (frame == s_locals.capture_start)
+  {
+    INFO_LOG("Frame {}: starting media capture to '{}'", frame, s_locals.capture_path);
+    System::StartMediaCapture(s_locals.capture_mode.value(), s_locals.capture_path);
+
+    // With VideoAutoSize, the size is queried on the video thread, then the capture is started via RunOnCoreThread().
+    // Finish that now, otherwise the next frame would be missed.
+    VideoThread::SyncThread(false);
+    ProcessCoreThreadEvents();
+    if (!System::GetMediaCapture())
+    {
+      ERROR_LOG("Failed to start media capture to '{}'", s_locals.capture_path);
+      s_locals.dump_failed = true;
+    }
+  }
+  else if (s_locals.capture_end != 0 && frame == s_locals.capture_end)
+  {
+    INFO_LOG("Frame {}: stopping media capture", frame);
+    System::StopMediaCapture();
   }
 }
 
@@ -1203,6 +1238,12 @@ void RegTestHost::PrintCommandLineHelp(const char* progname)
                "  -dump <frame>:<type>:<path>: Dumps state, ram, vram or spuram to path after frame completes,\n"
                "    before any inputs for that frame are applied. The path for vram must end in .png or .bin.\n"
                "    Can be repeated.\n");
+  std::fprintf(stderr,
+               "  -capture <video|audio|both>:<path>: Captures video, audio or both to path. The container is\n"
+               "    chosen from the extension (e.g. .mp4, .mkv, .wav). Use -setting MediaCapture/<key>=<value>\n"
+               "    for codec, bitrate and size options.\n");
+  std::fprintf(stderr, "  -capturerange <start>-<end>: Only captures after frame <start> completes until frame <end>\n"
+                       "    completes. Frame 0 is before execution.\n");
   std::fprintf(stderr, "  -hashinterval <frames>: Hashes system state every N frames, as well as at the end.\n");
   std::fprintf(stderr,
                "  -jsonout <path>: Writes hashes, trace points and the result to path, one JSON object per line.\n"
@@ -1350,6 +1391,48 @@ bool RegTestHost::ParseCommandLineParameters(int argc, char* argv[], std::option
           return false;
         }
 
+        continue;
+      }
+      else if (CHECK_ARG_PARAM("-capture"))
+      {
+        // <mode>:<path>, path can contain colons
+        const std::string_view spec = argv[++i];
+        const std::string_view::size_type path_pos = spec.find(':');
+        const std::string_view mode = spec.substr(0, path_pos);
+        if (path_pos != std::string_view::npos && path_pos + 1 < spec.size())
+        {
+          if (mode == "video")
+            s_locals.capture_mode = MediaCaptureMode::VideoOnly;
+          else if (mode == "audio")
+            s_locals.capture_mode = MediaCaptureMode::AudioOnly;
+          else if (mode == "both")
+            s_locals.capture_mode = MediaCaptureMode::AudioAndVideo;
+        }
+        if (!s_locals.capture_mode.has_value())
+        {
+          ERROR_LOG("Invalid capture: {}", spec);
+          return false;
+        }
+
+        s_locals.capture_path = spec.substr(path_pos + 1);
+        continue;
+      }
+      else if (CHECK_ARG_PARAM("-capturerange"))
+      {
+        const std::string_view spec = argv[++i];
+        const std::string_view::size_type end_pos = spec.find('-');
+        const std::optional<u32> start = StringUtil::FromCharsExact<u32>(spec.substr(0, end_pos));
+        const std::optional<u32> end = (end_pos != std::string_view::npos) ?
+                                         StringUtil::FromCharsExact<u32>(spec.substr(end_pos + 1)) :
+                                         std::nullopt;
+        if (!start.has_value() || !end.has_value() || end.value() <= start.value())
+        {
+          ERROR_LOG("Invalid capture range: {}", spec);
+          return false;
+        }
+
+        s_locals.capture_start = start.value();
+        s_locals.capture_end = end.value();
         continue;
       }
       else if (CHECK_ARG_PARAM("-hashinterval"))
@@ -1612,6 +1695,20 @@ int main(int argc, char* argv[])
     }
   }
 
+  if (s_locals.capture_end != 0 && !s_locals.capture_mode.has_value())
+  {
+    ERROR_LOG("-capturerange requires -capture.");
+    System::ShutdownSystem(false);
+    goto cleanup;
+  }
+  else if (s_locals.capture_end > s_locals.frames_to_run)
+  {
+    ERROR_LOG("Capture end frame {} must not be greater than the run length {}.", s_locals.capture_end,
+              s_locals.frames_to_run);
+    System::ShutdownSystem(false);
+    goto cleanup;
+  }
+
   if (!ResolveScheduledInputs() || !AddTracePoints())
   {
     System::ShutdownSystem(false);
@@ -1622,6 +1719,7 @@ int main(int argc, char* argv[])
   s_locals.frames_remaining = s_locals.frames_to_run;
   WriteJSONStart();
   RunScheduledDumps(0);
+  RunScheduledCapture(0);
   ApplyScheduledInputs(0);
 
   {
