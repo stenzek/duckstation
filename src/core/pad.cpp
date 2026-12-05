@@ -17,6 +17,7 @@
 #include "common/bitutils.h"
 #include "common/fifo_queue.h"
 #include "common/log.h"
+#include "common/small_string.h"
 
 #include "IconsEmoji.h"
 #include "IconsPromptFont.h"
@@ -143,7 +144,7 @@ static bool MultitapTransferController(u32 port, u32 slot, u8 data_in, u8* data_
 static bool MultitapTransferMemoryCard(u32 port, u32 slot, u8 data_in, u8* data_out);
 
 static bool DoStateController(StateWrapper& sw, u32 i);
-static bool DoStateMemcard(StateWrapper& sw, u32 i, bool is_memory_state);
+static bool DoStateMemcard(StateWrapper& sw, u32 i, SmallStringBase& messages, OSDMessageType& message_type);
 static void BackupMemoryCardState();
 static void RestoreMemoryCardState();
 static void UpdateMemoryCardTransferFrame();
@@ -286,7 +287,7 @@ bool Pad::DoStateController(StateWrapper& sw, u32 i)
   return true;
 }
 
-bool Pad::DoStateMemcard(StateWrapper& sw, u32 i, bool is_memory_state)
+bool Pad::DoStateMemcard(StateWrapper& sw, u32 i, SmallStringBase& messages, OSDMessageType& message_type)
 {
   bool card_present_in_state = static_cast<bool>(s_state.memory_cards[i]);
 
@@ -294,10 +295,9 @@ bool Pad::DoStateMemcard(StateWrapper& sw, u32 i, bool is_memory_state)
 
   if (card_present_in_state && !s_state.memory_cards[i] && g_settings.load_devices_from_save_states)
   {
-    Host::AddIconOSDMessage(
-      OSDMessageType::Error, fmt::format("CardLoadWarning{}", i), ICON_PF_MEMORY_CARD,
-      fmt::format(TRANSLATE_FS("Pad", "Memory card {} present in save state but not in system."), i + 1u),
-      TRANSLATE_STR("Pad", "Creating temporary card."));
+    messages.append("\n \u2022 ");
+    messages.append_format(TRANSLATE_FS("Pad", "Card {}: Not in system, creating temporary card."), i + 1u);
+    message_type = OSDMessageType::Error;
     s_state.memory_cards[i] = MemoryCard::Create(i);
   }
 
@@ -308,17 +308,27 @@ bool Pad::DoStateMemcard(StateWrapper& sw, u32 i, bool is_memory_state)
 
     if (!s_state.memory_cards[i])
     {
-      Host::AddIconOSDMessage(
-        OSDMessageType::Error, fmt::format("CardLoadWarning{}", i), ICON_EMOJI_WARNING,
-        fmt::format(TRANSLATE_FS("Pad", "Memory card {} present in save state but not in system."), i + 1u),
-        TRANSLATE_STR("Pad", "Ignoring card."));
+      messages.append("\n \u2022 ");
+      messages.append_format(TRANSLATE_FS("Pad", "Card {}: Not in system, ignoring card."), i + 1u);
+      message_type = OSDMessageType::Error;
       sw.SkipBytes(MemoryCard::STATE_SIZE);
       return !sw.HasError();
     }
 
     // When not loading devices, a card whose data differs from the save state is kept and reinserted.
-    if (!s_state.memory_cards[i]->DoState(sw, sw.IsReading() && !g_settings.load_devices_from_save_states))
+    bool data_mismatch = false;
+    if (!s_state.memory_cards[i]->DoState(sw, sw.IsReading() && !g_settings.load_devices_from_save_states,
+                                          &data_mismatch))
+    {
       return false;
+    }
+
+    if (data_mismatch)
+    {
+      messages.append("\n \u2022 ");
+      messages.append_format(TRANSLATE_FS("Pad", "Card {}: Data does not match, simulating replugging."), i + 1u);
+      message_type = OSDMessageType::Error;
+    }
   }
 
   if (sw.IsWriting())
@@ -328,18 +338,15 @@ bool Pad::DoStateMemcard(StateWrapper& sw, u32 i, bool is_memory_state)
   {
     if (g_settings.load_devices_from_save_states)
     {
-      Host::AddIconOSDMessage(
-        OSDMessageType::Error, fmt::format("CardLoadWarning{}", i), ICON_EMOJI_WARNING,
-        fmt::format(TRANSLATE_FS("Pad", "Memory card {} present in system but not in save state."), i + 1u),
-        TRANSLATE_STR("Pad", "Removing card."));
+      messages.append("\n \u2022 ");
+      messages.append_format(TRANSLATE_FS("Pad", "Card {}: Not in save state, removing card."), i + 1u);
+      message_type = OSDMessageType::Error;
       s_state.memory_cards[i].reset();
     }
     else
     {
-      Host::AddIconOSDMessage(
-        OSDMessageType::Warning, fmt::format("CardLoadWarning{}", i), ICON_EMOJI_WARNING,
-        fmt::format(TRANSLATE_FS("Pad", "Memory card {} present in system but not in save state."), i + 1u),
-        TRANSLATE_STR("Pad", "Replugging card."));
+      messages.append("\n \u2022 ");
+      messages.append_format(TRANSLATE_FS("Pad", "Card {}: Not in save state, replugging card."), i + 1u);
       s_state.memory_cards[i]->Reset();
     }
   }
@@ -480,6 +487,8 @@ bool Pad::DoState(StateWrapper& sw, bool is_memory_state)
   }
   else
   {
+    SmallString card_messages;
+    OSDMessageType card_message_type = OSDMessageType::Warning;
     for (u32 i = 0; i < NUM_CONTROLLER_AND_CARD_PORTS; i++)
     {
       if (sw.GetVersion() < 50 && i >= 2) [[unlikely]]
@@ -506,8 +515,15 @@ bool Pad::DoState(StateWrapper& sw, bool is_memory_state)
       if (!DoStateController(sw, i))
         return false;
 
-      if (!DoStateMemcard(sw, i, is_memory_state))
+      if (!DoStateMemcard(sw, i, card_messages, card_message_type))
         return false;
+    }
+
+    if (!card_messages.empty())
+    {
+      Host::AddIconOSDMessage(card_message_type, "CardLoadWarning", ICON_PF_MEMORY_CARD,
+                              TRANSLATE_STR("Pad", "Memory cards changed by save state."),
+                              std::string(card_messages.view().substr(1)));
     }
   }
 

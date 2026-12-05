@@ -4324,6 +4324,7 @@ void System::UpdateMemoryCards()
       card->Flush();
   }
 
+  SmallString changed_cards;
   for (u32 i = 0; i < NUM_CONTROLLER_AND_CARD_PORTS; i++)
   {
     const MemoryCardType type = g_settings.memory_card_types[i];
@@ -4343,9 +4344,8 @@ void System::UpdateMemoryCards()
 
     if (current_card)
     {
-      Host::AddIconOSDMessage(OSDMessageType::Info, fmt::format("MemoryCardChange{}", i), ICON_PF_MEMORY_CARD,
-                              fmt::format(TRANSLATE_FS("System", "Memory Card Slot {}"), i + 1),
-                              fmt::format(TRANSLATE_FS("System", "Card changed to {}."), Path::GetFileName(path)));
+      changed_cards.append("\n \u2022 ");
+      changed_cards.append_format(TRANSLATE_FS("System", "Slot {}: {}"), i + 1, Path::GetFileName(path));
     }
 
     std::unique_ptr<MemoryCard> card;
@@ -4355,6 +4355,13 @@ void System::UpdateMemoryCards()
       card = MemoryCard::Create(i);
 
     Pad::SetMemoryCard(i, std::move(card));
+  }
+
+  if (!changed_cards.empty())
+  {
+    Host::AddIconOSDMessage(OSDMessageType::Info, "MemoryCardChange", ICON_PF_MEMORY_CARD,
+                            TRANSLATE_STR("System", "Memory cards changed."),
+                            std::string(changed_cards.view().substr(1)));
   }
 }
 

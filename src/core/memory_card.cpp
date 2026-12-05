@@ -91,7 +91,7 @@ void MemoryCard::Flush()
   s_save_pending[m_index].wait(true, std::memory_order_acquire);
 }
 
-bool MemoryCard::DoState(StateWrapper& sw, bool ignore_state_on_data_mismatch)
+bool MemoryCard::DoState(StateWrapper& sw, bool ignore_state_on_data_mismatch, bool* data_mismatch)
 {
   if (sw.IsReading())
   {
@@ -104,16 +104,12 @@ bool MemoryCard::DoState(StateWrapper& sw, bool ignore_state_on_data_mismatch)
 
       if (std::memcmp(sw.GetData() + sw.GetPosition() + DATA_OFFSET, m_data.data(), m_data.size()) != 0)
       {
-        Host::AddIconOSDMessage(
-          OSDMessageType::Error, fmt::format("CardLoadWarning{}", m_index), ICON_EMOJI_WARNING,
-          fmt::format(TRANSLATE_FS("Pad", "Memory card {} from save state does not match current card data."),
-                      m_index + 1u),
-          TRANSLATE_STR("Pad", "Simulating replugging. The game may not be able to handle this."));
-
         WARNING_LOG("Memory card {} data mismatch. Using current data via instant-replugging.", m_index + 1u);
         System::SetTaint(System::Taint::MemoryCardMismatch);
         sw.SkipBytes(STATE_SIZE);
         Reset();
+        if (data_mismatch)
+          *data_mismatch = true;
         return !sw.HasError();
       }
 
