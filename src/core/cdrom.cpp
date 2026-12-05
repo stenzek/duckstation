@@ -756,7 +756,7 @@ bool CDROM::DoState(StateWrapper& sw)
 {
   sw.Do(&s_state.command);
   sw.DoEx(&s_state.command_second_response, 53, Command::None);
-  sw.Do(&s_state.drive_state);
+  sw.Do(&s_state.drive_state, DriveState::ChangingSpeedOrTOCRead);
   sw.Do(&s_state.status.bits);
   sw.Do(&s_state.secondary_status.bits);
   sw.Do(&s_state.mode.bits);
@@ -827,8 +827,8 @@ bool CDROM::DoState(StateWrapper& sw)
   sw.Do(&s_state.next_cd_audio_volume_matrix);
   sw.Do(&s_state.xa_last_samples);
   sw.Do(&s_state.xa_resample_ring_buffer);
-  sw.Do(&s_state.xa_resample_p);
-  sw.Do(&s_state.xa_resample_sixstep);
+  sw.DoClamped(&s_state.xa_resample_p, u8(0), u8(XA_RESAMPLE_RING_BUFFER_SIZE - 1));
+  sw.DoClamped(&s_state.xa_resample_sixstep, u8(1), u8(6));
   sw.Do(&s_state.param_fifo);
   sw.Do(&s_state.response_fifo);
   sw.Do(&s_state.async_response_fifo);
@@ -845,13 +845,18 @@ bool CDROM::DoState(StateWrapper& sw)
     sw.Do(&old_fifo_size);
     sw.SkipBytes(old_fifo_size);
 
-    sw.Do(&s_state.current_read_sector_buffer);
-    sw.Do(&s_state.current_write_sector_buffer);
+    sw.DoClamped(&s_state.current_read_sector_buffer, 0u, NUM_SECTOR_BUFFERS - 1u);
+    sw.DoClamped(&s_state.current_write_sector_buffer, 0u, NUM_SECTOR_BUFFERS - 1u);
     for (SectorBuffer& sb : s_state.sector_buffers)
     {
       sw.DoArray(sb.data.data(), sb.data.size());
       sw.Do(&sb.size);
       sb.position = 0;
+      if (sb.size > RAW_SECTOR_OUTPUT_SIZE) [[unlikely]]
+      {
+        ERROR_LOG("Invalid sector buffer size in save state: {}", sb.size);
+        return false;
+      }
     }
 
     // Try to transplant the old "data fifo" into the current sector buffer's read position.
@@ -868,13 +873,18 @@ bool CDROM::DoState(StateWrapper& sw)
   }
   else
   {
-    sw.Do(&s_state.current_read_sector_buffer);
-    sw.Do(&s_state.current_write_sector_buffer);
+    sw.DoClamped(&s_state.current_read_sector_buffer, 0u, NUM_SECTOR_BUFFERS - 1u);
+    sw.DoClamped(&s_state.current_write_sector_buffer, 0u, NUM_SECTOR_BUFFERS - 1u);
 
     for (SectorBuffer& sb : s_state.sector_buffers)
     {
       sw.Do(&sb.size);
       sw.Do(&sb.position);
+      if (sb.size > RAW_SECTOR_OUTPUT_SIZE || sb.position > sb.size) [[unlikely]]
+      {
+        ERROR_LOG("Invalid sector buffer size/position in save state: {}/{}", sb.size, sb.position);
+        return false;
+      }
 
       // We're never going to access data that has already been read out, so skip saving it.
       if (sb.position < sb.size)
