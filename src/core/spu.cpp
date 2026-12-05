@@ -342,7 +342,6 @@ static ADSRPhase GetNextADSRPhase(ADSRPhase phase);
 static bool IsVoiceReverbEnabled(u32 i);
 static bool IsVoiceNoiseEnabled(u32 i);
 static bool IsPitchModulationEnabled(u32 i);
-static s16 GetVoiceNoiseLevel();
 
 static u16 ReadVoiceRegister(u32 offset);
 static void WriteVoiceRegister(u32 offset, u16 value);
@@ -1415,11 +1414,6 @@ bool SPU::IsPitchModulationEnabled(u32 i)
   return ((i > 0) && ConvertToBoolUnchecked((s_state.pitch_modulation_enable_register >> i) & u32(1)));
 }
 
-s16 SPU::GetVoiceNoiseLevel()
-{
-  return static_cast<s16>(static_cast<u16>(s_state.noise_level));
-}
-
 bool SPU::IsRAMIRQTriggerable()
 {
   return s_state.SPUCNT.irq9_enable && !s_state.SPUSTAT.irq9_flag;
@@ -2036,7 +2030,7 @@ void SPU::Voice::UpdateADSREnvelope()
   }
 }
 
-void SPU::Voice::TickADSR()
+ALWAYS_INLINE_RELEASE void SPU::Voice::TickADSR()
 {
   if (adsr_envelope.counter_increment > 0)
     adsr_envelope.Tick(regs.adsr_volume);
@@ -2198,7 +2192,7 @@ static constexpr std::array<std::array<u32, 4>, 0x100> GenerateInterpolationCoef
   return ret;
 }
 
-s32 SPU::Voice::Interpolate() const
+ALWAYS_INLINE_RELEASE s32 SPU::Voice::Interpolate() const
 {
   alignas(VECTOR_ALIGNMENT) static constexpr std::array<std::array<u32, 4>, 0x100> coefficients =
     GenerateInterpolationCoefficients();
@@ -2293,7 +2287,7 @@ ALWAYS_INLINE_RELEASE std::tuple<s32, s32, s32> SPU::SampleVoice(Voice& voice, u
     // interpolate/sample and apply ADSR volume
     s32 sample;
     if (noise_enabled)
-      sample = GetVoiceNoiseLevel();
+      sample = static_cast<s16>(static_cast<u16>(s_state.noise_level));
     else
       sample = voice.Interpolate();
 
