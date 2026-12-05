@@ -325,9 +325,6 @@ static bool HasPendingInterrupt();
 static bool HasPendingAsyncInterrupt();
 static void AddCDAudioFrame(s16 left, s16 right);
 
-static s32 ApplyVolume(s16 sample, u8 volume);
-static s16 SaturateVolume(s32 volume);
-
 static void SetInterrupt(Interrupt interrupt);
 static void SetAsyncInterrupt(Interrupt interrupt);
 static void ClearAsyncInterrupt();
@@ -3825,31 +3822,24 @@ ALWAYS_INLINE_RELEASE void CDROM::ProcessDataSector(const u8* raw_sector, const 
   SetAsyncInterrupt(Interrupt::DataReady);
 }
 
-std::tuple<s16, s16> CDROM::GetAudioFrame()
+void CDROM::GetAudioFrame(GSVector2i* frame)
 {
-  const u32 frame = s_state.audio_fifo.IsEmpty() ? 0u : s_state.audio_fifo.Pop();
-  const s16 left = static_cast<s16>(Truncate16(frame));
-  const s16 right = static_cast<s16>(Truncate16(frame >> 16));
-  const s16 left_out = SaturateVolume(ApplyVolume(left, s_state.cd_audio_volume_matrix[0][0]) +
-                                      ApplyVolume(right, s_state.cd_audio_volume_matrix[1][0]));
-  const s16 right_out = SaturateVolume(ApplyVolume(left, s_state.cd_audio_volume_matrix[0][1]) +
-                                       ApplyVolume(right, s_state.cd_audio_volume_matrix[1][1]));
-  return std::tuple<s16, s16>(left_out, right_out);
+  GSVector4i samples = GSVector4i::zero();
+  if (!s_state.audio_fifo.IsEmpty())
+  {
+    samples = GSVector4i::load32(&s_state.audio_fifo.Peek());
+    s_state.audio_fifo.RemoveOne();
+  }
+
+  // {L * [0][0], L * [0][1], R * [1][0], R * [1][1]} >> 7, then sum the left and right halves and saturate.
+  const GSVector4i products =
+    samples.s16to32().xxyy().mul32l(GSVector4i::load32(s_state.cd_audio_volume_matrix.data()).u8to32()).sra32<7>();
+  *frame = products.xy().add32(products.zw()).ps32().s16to32();
 }
 
 void CDROM::AddCDAudioFrame(s16 left, s16 right)
 {
   s_state.audio_fifo.Push(ZeroExtend32(static_cast<u16>(left)) | (ZeroExtend32(static_cast<u16>(right)) << 16));
-}
-
-s32 CDROM::ApplyVolume(s16 sample, u8 volume)
-{
-  return s32(sample) * static_cast<s32>(ZeroExtend32(volume)) >> 7;
-}
-
-s16 CDROM::SaturateVolume(s32 volume)
-{
-  return static_cast<s16>((volume < -0x8000) ? -0x8000 : ((volume > 0x7FFF) ? 0x7FFF : volume));
 }
 
 template<bool IS_STEREO, bool IS_8BIT>

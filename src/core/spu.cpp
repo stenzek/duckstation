@@ -48,6 +48,11 @@ ALWAYS_INLINE constexpr s32 ApplyVolume(s32 sample, s16 volume)
   return (sample * s32(volume)) >> 15;
 }
 
+ALWAYS_INLINE GSVector2i ApplyVolume(GSVector2i samples, GSVector2i volumes)
+{
+  return samples.mul32l(volumes).sra32<15>();
+}
+
 ALWAYS_INLINE constexpr float ApplyVolumeF(float sample, s16 volume)
 {
   return (sample * static_cast<float>(volume)) / static_cast<float>(0x8000);
@@ -355,16 +360,16 @@ static void WriteToCaptureBuffers(s16 cd_left, s16 cd_right, s16 voice_1, s16 vo
 
 static void ReadADPCMBlock(u16 address, ADPCMBlock* block);
 template<bool Debug>
-static std::tuple<s32, s32, s32> SampleVoice(Voice& voice, u32 voice_index, bool noise_enabled,
-                                             bool pitch_modulation_enabled, bool irq9_enabled,
-                                             s32 previous_voice_last_volume);
+static std::pair<GSVector2i, s32> SampleVoice(Voice& voice, u32 voice_index, bool noise_enabled,
+                                              bool pitch_modulation_enabled, bool irq9_enabled,
+                                              s32 previous_voice_last_volume);
 
 static void UpdateNoise();
 
 static u32 ReverbMemoryAddress(u32 address);
 static s16 ReverbRead(u32 address, s32 offset = 0);
 static void ReverbWrite(u32 address, s16 data);
-static void ProcessReverb(s32 left_in, s32 right_in, s32* left_out, s32* right_out);
+static GSVector2i ProcessReverb(GSVector2i input);
 
 static void InternalGeneratePendingSamples();
 template<bool Debug>
@@ -1979,7 +1984,7 @@ void SPU::VolumeSweep::Reset(VolumeRegister reg)
   envelope_active = (envelope.counter_increment > 0);
 }
 
-void SPU::VolumeSweep::Tick()
+ALWAYS_INLINE_RELEASE void SPU::VolumeSweep::Tick()
 {
   if (!envelope_active)
     return;
@@ -2228,15 +2233,15 @@ void SPU::ReadADPCMBlock(u16 address, ADPCMBlock* block)
 }
 
 template<bool Debug>
-ALWAYS_INLINE_RELEASE std::tuple<s32, s32, s32> SPU::SampleVoice(Voice& voice, u32 voice_index, bool noise_enabled,
-                                                                 bool pitch_modulation_enabled, bool irq9_enabled,
-                                                                 s32 previous_voice_last_volume)
+ALWAYS_INLINE_RELEASE std::pair<GSVector2i, s32> SPU::SampleVoice(Voice& voice, u32 voice_index, bool noise_enabled,
+                                                                  bool pitch_modulation_enabled, bool irq9_enabled,
+                                                                  s32 previous_voice_last_volume)
 {
   if constexpr (Debug)
   {
     // Otherwise handled by the caller.
     if (!voice.IsOn() && !irq9_enabled)
-      return {};
+      return {GSVector2i::zero(), 0};
   }
 
   if (!voice.has_samples)
@@ -2258,7 +2263,7 @@ ALWAYS_INLINE_RELEASE std::tuple<s32, s32, s32> SPU::SampleVoice(Voice& voice, u
       }
 
       voice.key_on_delay--;
-      return {};
+      return {GSVector2i::zero(), 0};
     }
 
     ADPCMBlock block;
@@ -2342,12 +2347,12 @@ ALWAYS_INLINE_RELEASE std::tuple<s32, s32, s32> SPU::SampleVoice(Voice& voice, u
   }
 
   // apply per-channel volume
-  const s32 left = ApplyVolume(volume, voice.left_volume.current_level);
-  const s32 right = ApplyVolume(volume, voice.right_volume.current_level);
+  const GSVector2i output = ApplyVolume(
+    GSVector2i(volume), GSVector2i(s32(voice.left_volume.current_level), s32(voice.right_volume.current_level)));
   voice.left_volume.Tick();
   voice.right_volume.Tick();
 
-  return std::make_tuple(left, right, volume);
+  return {output, volume};
 }
 
 void SPU::UpdateNoise()
@@ -2404,7 +2409,7 @@ void SPU::ReverbWrite(u32 address, s16 data)
   std::memcpy(&s_ram[real_address], &data, sizeof(data));
 }
 
-ALWAYS_INLINE_RELEASE void SPU::ProcessReverb(s32 left_in, s32 right_in, s32* left_out, s32* right_out)
+ALWAYS_INLINE_RELEASE GSVector2i SPU::ProcessReverb(GSVector2i input)
 {
   // From PSX-SPX:
   // Input and output to/from the reverb unit is resampled using a 39-tap FIR filter with the following coefficients.
@@ -2429,8 +2434,9 @@ ALWAYS_INLINE_RELEASE void SPU::ProcessReverb(s32 left_in, s32 right_in, s32* le
 
   static constexpr auto neg = [](s32 samp) { return (samp == -32768) ? 0x7FFF : -samp; };
 
-  s_state.last_reverb_input[0] = Truncate16(left_in);
-  s_state.last_reverb_input[1] = Truncate16(right_in);
+  // Input is left/right packed as 16-bit.
+  const s32 left_in = static_cast<s16>(input.extract16<0>());
+  const s32 right_in = static_cast<s16>(input.extract16<1>());
 
   // Resampling buffer is duplicated to avoid having to manually wrap the index.
   s_state.reverb_downsample_buffer[0][s_state.reverb_resample_buffer_position | 0x00] =
@@ -2588,8 +2594,10 @@ ALWAYS_INLINE_RELEASE void SPU::ProcessReverb(s32 left_in, s32 right_in, s32* le
 
   s_state.reverb_resample_buffer_position = (s_state.reverb_resample_buffer_position + 1) & 0x3F;
 
-  s_state.last_reverb_output[0] = *left_out = ApplyVolume(out[0], s_state.reverb_registers.vLOUT);
-  s_state.last_reverb_output[1] = *right_out = ApplyVolume(out[1], s_state.reverb_registers.vROUT);
+  // vLOUT and vROUT are adjacent.
+  static_assert(offsetof(ReverbRegisters, vROUT) == (offsetof(ReverbRegisters, vLOUT) + sizeof(s16)),
+                "vLOUT/vROUT are loaded together");
+  return ApplyVolume(GSVector2i::load<false>(out), GSVector2i::load32(&s_state.reverb_registers.vLOUT).s16to32());
 }
 
 u32 SPU::RunTransferUntilFrame(u32 remaining_frames)
@@ -2635,6 +2643,11 @@ void SPU::Execute(void* param, TickCount ticks)
 {
   [[maybe_unused]] const bool vu_meter_active = Debug && IsVUMeterActive();
 
+  // Masks off the reverb lanes when CD audio reverb is disabled. SPUCNT can't change here, writes generate samples
+  // first.
+  const GSVector4i cd_audio_mask =
+    GSVector4i::cxpr(-1, -1, 0, 0) | GSVector4i(-static_cast<s32>(s_state.SPUCNT.cd_audio_reverb.GetValue()));
+
   u32 remaining_frames;
   if (g_settings.cpu_overclock_active)
   {
@@ -2678,10 +2691,8 @@ void SPU::Execute(void* param, TickCount ticks)
       }
 #endif
 
-      s32 left_sum = 0;
-      s32 right_sum = 0;
-      s32 reverb_in_left = 0;
-      s32 reverb_in_right = 0;
+      // Accumulated as left, right, reverb left, reverb right, to keep register pressure down in the voice loop.
+      GSVector4i sums = GSVector4i::zero();
 
       const u32 noise_mode = s_state.noise_mode_register;
       const u32 pitch_modulation_enable = s_state.pitch_modulation_enable_register & ~1u;
@@ -2713,15 +2724,15 @@ void SPU::Execute(void* param, TickCount ticks)
         if (voice_index != (previous_voice_index + 1))
           previous_voice_last_volume = 0;
 
-        const auto [left, right, volume] =
+        const auto [output, volume] =
           SampleVoice<Debug>(voice, voice_index, ConvertToBoolUnchecked((noise_mode >> voice_index) & 1u),
                              ConvertToBoolUnchecked((pitch_modulation_enable >> voice_index) & 1u), irq9_enabled,
                              previous_voice_last_volume);
-        left_sum += left;
-        right_sum += right;
 
         if constexpr (Debug)
         {
+          const s32 left = output.template extract32<0>();
+          const s32 right = output.template extract32<1>();
           if (vu_meter_active)
             UpdateDebugPeaks(s_state.voice_peaks[voice_index], left, right);
 
@@ -2732,56 +2743,48 @@ void SPU::Execute(void* param, TickCount ticks)
           }
         }
 
-        if ((reverb_on_register >> voice_index) & 1u)
-        {
-          reverb_in_left += left;
-          reverb_in_right += right;
-        }
+        const s32 reverb_mask = -static_cast<s32>((reverb_on_register >> voice_index) & 1u);
+        sums = sums.add32(GSVector4i::xyxy(output) & (GSVector4i::cxpr(-1, -1, 0, 0) | GSVector4i(reverb_mask)));
         capture_voice1_volume = (voice_index == 1) ? volume : capture_voice1_volume;
         capture_voice3_volume = (voice_index == 3) ? volume : capture_voice3_volume;
         previous_voice_last_volume = volume;
         previous_voice_index = voice_index;
       }
 
-      if (!s_state.SPUCNT.mute_n)
-      {
-        left_sum = 0;
-        right_sum = 0;
-        reverb_in_left = 0;
-        reverb_in_right = 0;
-      }
+      sums = s_state.SPUCNT.mute_n ? sums : GSVector4i::zero();
 
       // Update noise once per frame.
       UpdateNoise();
 
       // Mix in CD audio.
-      const auto [cd_audio_left, cd_audio_right] = CDROM::GetAudioFrame();
+      GSVector2i cd_audio_frame;
+      CDROM::GetAudioFrame(&cd_audio_frame);
       if (s_state.SPUCNT.cd_audio_enable)
       {
-        const s32 cd_audio_volume_left = ApplyVolume(s32(cd_audio_left), s_state.cd_audio_volume_left);
-        const s32 cd_audio_volume_right = ApplyVolume(s32(cd_audio_right), s_state.cd_audio_volume_right);
-
-        left_sum += cd_audio_volume_left;
-        right_sum += cd_audio_volume_right;
-
-        if (s_state.SPUCNT.cd_audio_reverb)
-        {
-          reverb_in_left += cd_audio_volume_left;
-          reverb_in_right += cd_audio_volume_right;
-        }
+        const GSVector2i cd_audio_volume = ApplyVolume(
+          cd_audio_frame, GSVector2i(s32(s_state.cd_audio_volume_left), s32(s_state.cd_audio_volume_right)));
+        sums = sums.add32(GSVector4i::xyxy(cd_audio_volume) & cd_audio_mask);
 
         if constexpr (Debug)
         {
           if (vu_meter_active)
-            UpdateDebugPeaks(s_state.cd_audio_peaks, cd_audio_volume_left, cd_audio_volume_right);
+          {
+            UpdateDebugPeaks(s_state.cd_audio_peaks, cd_audio_volume.extract32<0>(), cd_audio_volume.extract32<1>());
+          }
         }
       }
 
-      // Compute reverb.
-      s32 reverb_out_left, reverb_out_right;
-      ProcessReverb(Clamp16(reverb_in_left), Clamp16(reverb_in_right), &reverb_out_left, &reverb_out_right);
+      // Compute reverb. Saturating pack is Clamp16().
+      const GSVector2i reverb_in = sums.zw().ps32();
+      const GSVector2i reverb_out = ProcessReverb(reverb_in);
       if constexpr (Debug)
       {
+        // Only shown in the debug window, which uses this path.
+        GSVector2i::store32(s_state.last_reverb_input, reverb_in);
+        GSVector2i::store<false>(s_state.last_reverb_output, reverb_out);
+
+        const s32 reverb_out_left = reverb_out.extract32<0>();
+        const s32 reverb_out_right = reverb_out.extract32<1>();
         if (vu_meter_active)
           UpdateDebugPeaks(s_state.reverb_peaks, reverb_out_left, reverb_out_right);
 
@@ -2793,29 +2796,33 @@ void SPU::Execute(void* param, TickCount ticks)
         }
       }
 
-      // Mix in reverb.
-      left_sum += reverb_out_left;
-      right_sum += reverb_out_right;
-
-      // Apply main volume after clamping. A maximum volume should not overflow here because both are 16-bit values.
-      const s16 final_left = static_cast<s16>(ApplyVolume(Clamp16(left_sum), s_state.main_volume_left.current_level));
-      const s16 final_right =
-        static_cast<s16>(ApplyVolume(Clamp16(right_sum), s_state.main_volume_right.current_level));
-      *(output_frame++) = final_left;
-      *(output_frame++) = final_right;
+      // Mix in reverb, then apply main volume after clamping. -8000h * -8000h gives 8000h, which is truncated to 16
+      // bits (wrapping to -8000h), so sign-extend the low half before the final saturating pack.
+      const GSVector2i final_output = ApplyVolume(sums.xy().add32(reverb_out).ps32().s16to32(),
+                                                  GSVector2i(s32(s_state.main_volume_left.current_level),
+                                                             s32(s_state.main_volume_right.current_level)))
+                                        .sll32<16>()
+                                        .sra32<16>()
+                                        .ps32();
+      GSVector2i::store32(output_frame, final_output);
+      output_frame += 2;
 
       if constexpr (Debug)
       {
         if (vu_meter_active)
-          UpdateDebugPeaks(s_state.output_peaks, final_left, final_right);
+        {
+          UpdateDebugPeaks(s_state.output_peaks, static_cast<s16>(final_output.extract16<0>()),
+                           static_cast<s16>(final_output.extract16<1>()));
+        }
       }
 
       s_state.main_volume_left.Tick();
       s_state.main_volume_right.Tick();
 
       // Write to capture buffers.
-      WriteToCaptureBuffers(cd_audio_left, cd_audio_right, static_cast<s16>(Clamp16(capture_voice1_volume)),
-                            static_cast<s16>(Clamp16(capture_voice3_volume)));
+      WriteToCaptureBuffers(
+        static_cast<s16>(cd_audio_frame.extract32<0>()), static_cast<s16>(cd_audio_frame.extract32<1>()),
+        static_cast<s16>(Clamp16(capture_voice1_volume)), static_cast<s16>(Clamp16(capture_voice3_volume)));
 
 #ifdef SPU_VERIFY_IRQ_PREDICTION
       if (verify_irq && !IsRAMIRQTriggerable() && s_state.verify_executed_frames < s_state.verify_predicted_frames)

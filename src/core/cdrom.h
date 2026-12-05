@@ -13,6 +13,7 @@
 class Error;
 class CDImage;
 class StateWrapper;
+class GSVector2i;
 
 namespace CDROM {
 
@@ -50,7 +51,8 @@ void DrawDebugWindow(float scale);
 void SetReadaheadSectors(u32 readahead_sectors);
 void DisableReadSpeedup();
 
-/// Reads a frame from the audio FIFO, used by the SPU.
-std::tuple<s16, s16> GetAudioFrame();
+/// Reads a frame from the audio FIFO, used by the SPU. Writes left/right samples, sign-extended to 32 bits.
+/// Output parameter rather than return value, because GSVector2i is returned in GPRs on SysV.
+void GetAudioFrame(GSVector2i* frame);
 
 } // namespace CDROM
