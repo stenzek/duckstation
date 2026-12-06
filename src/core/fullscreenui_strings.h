@@ -293,7 +293,7 @@ TRANSLATE_NOOP("FullscreenUI", "Disc Set Title (*)");
 TRANSLATE_NOOP("FullscreenUI", "Disc set title copied to clipboard.");
 TRANSLATE_NOOP("FullscreenUI", "Discord Server");
 TRANSLATE_NOOP("FullscreenUI", "Display Area");
-TRANSLATE_NOOP("FullscreenUI", "Displays only the game title in the list, instead of the title and serial/file name.");
+TRANSLATE_NOOP("FullscreenUI", "Displays only the game title in the list, instead of the title and game information.");
 TRANSLATE_NOOP("FullscreenUI", "Displays popup messages on events such as achievement unlocks and leaderboard submissions.");
 TRANSLATE_NOOP("FullscreenUI", "Displays popup messages when starting, submitting, or failing a leaderboard challenge.");
 TRANSLATE_NOOP("FullscreenUI", "Dithering");

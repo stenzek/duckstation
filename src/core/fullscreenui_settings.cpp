@@ -3606,7 +3606,7 @@ void FullscreenUI::DrawGameListSettingsPage()
                         GameList::UI_SECTION_NAME, GameList::SETTING_KEY_COVER_TITLES, GameList::DEFAULT_COVER_TITLES);
     settings_changed |= DrawToggleSetting(
       bsi, FSUI_ICONVSTR(ICON_FA_TEXT_SLASH, "List Compact Mode"),
-      FSUI_VSTR("Displays only the game title in the list, instead of the title and serial/file name."),
+      FSUI_VSTR("Displays only the game title in the list, instead of the title and game information."),
       GameList::UI_SECTION_NAME, "GameListCompactMode", true);
 
     // Need to queue because we have the settings lock...
