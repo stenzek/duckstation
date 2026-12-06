@@ -191,8 +191,8 @@ void SoundEffectManager::EnsureInitialized()
 
   Error error;
   s_locals.audio_stream =
-    AudioStream::CreateStream(audio_backend, SAMPLE_RATE, NUM_CHANNELS, OUTPUT_LATENCY_FRAMES, false, audio_driver,
-                              audio_output_device, &s_locals.audio_stream_source, false, &error);
+    AudioStream::CreateStream(audio_backend, SAMPLE_RATE, AudioChannelLayout::Stereo, OUTPUT_LATENCY_FRAMES, false,
+                              audio_driver, audio_output_device, &s_locals.audio_stream_source, false, &error);
   if (!s_locals.audio_stream)
   {
     ERROR_LOG("Failed to create stream: {}", error.GetDescription());

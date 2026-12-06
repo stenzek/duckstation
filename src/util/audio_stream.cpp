@@ -142,7 +142,19 @@ std::vector<AudioStream::DeviceInfo> AudioStream::GetOutputDevices(AudioBackend 
   return ret;
 }
 
-std::unique_ptr<AudioStream> AudioStream::CreateStream(AudioBackend backend, u32 sample_rate, u32 channels,
+u32 AudioStream::GetChannelCount(AudioChannelLayout layout)
+{
+  static constexpr std::array<u8, static_cast<size_t>(AudioChannelLayout::Count)> channel_counts = {
+    2, // Stereo
+    4, // Quadraphonic
+    5, // QuadraphonicLFE
+    6, // Surround51
+  };
+
+  return channel_counts[static_cast<size_t>(layout)];
+}
+
+std::unique_ptr<AudioStream> AudioStream::CreateStream(AudioBackend backend, u32 sample_rate, AudioChannelLayout layout,
                                                        u32 output_latency_frames, bool output_latency_minimal,
                                                        std::string_view driver_name, std::string_view device_name,
                                                        AudioStreamSource* source, bool auto_start, Error* error)
@@ -150,15 +162,15 @@ std::unique_ptr<AudioStream> AudioStream::CreateStream(AudioBackend backend, u32
   switch (backend)
   {
     case AudioBackend::Cubeb:
-      return CreateCubebAudioStream(sample_rate, channels, output_latency_frames, output_latency_minimal, driver_name,
+      return CreateCubebAudioStream(sample_rate, layout, output_latency_frames, output_latency_minimal, driver_name,
                                     device_name, source, auto_start, error);
 
     case AudioBackend::SDL:
-      return CreateSDLAudioStream(sample_rate, channels, output_latency_frames, output_latency_minimal, source,
+      return CreateSDLAudioStream(sample_rate, layout, output_latency_frames, output_latency_minimal, source,
                                   auto_start, error);
 #ifdef _WIN32
     case AudioBackend::XAudio2:
-      return CreateXAudio2AudioStream(sample_rate, channels, output_latency_frames, output_latency_minimal, device_name,
+      return CreateXAudio2AudioStream(sample_rate, layout, output_latency_frames, output_latency_minimal, device_name,
                                       source, auto_start, error);
 #endif
 

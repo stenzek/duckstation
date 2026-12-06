@@ -85,7 +85,7 @@ bool CoreAudioStream::Initialize(AudioBackend backend, u32 sample_rate, const Au
   const u32 output_latency_frames =
     GetBufferSizeForMS(sample_rate, (params.output_latency_ms != 0) ? params.output_latency_ms : params.buffer_ms);
   if (backend != AudioBackend::Null && !(m_stream = AudioStream::CreateStream(
-                                           backend, sample_rate, NUM_CHANNELS, output_latency_frames,
+                                           backend, sample_rate, AudioChannelLayout::Stereo, output_latency_frames,
                                            params.output_latency_minimal, driver_name, device_name, this, true, error)))
   {
     Destroy();

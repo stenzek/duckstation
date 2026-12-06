@@ -40,7 +40,7 @@ public:
   XAudio2AudioStream(AudioStreamSource* source, u32 channels);
   ~XAudio2AudioStream() override;
 
-  bool Initialize(u32 sample_rate, u32 channels, u32 output_latency_frames, bool output_latency_minimal,
+  bool Initialize(u32 sample_rate, AudioChannelLayout layout, u32 output_latency_frames, bool output_latency_minimal,
                   std::string_view device_name, bool auto_start, Error* error);
 
   bool Start(Error* error) override;
@@ -99,10 +99,12 @@ XAudio2AudioStream::~XAudio2AudioStream()
   m_xaudio2.Reset();
 }
 
-bool XAudio2AudioStream::Initialize(u32 sample_rate, u32 channels, u32 output_latency_frames,
+bool XAudio2AudioStream::Initialize(u32 sample_rate, AudioChannelLayout layout, u32 output_latency_frames,
                                     bool output_latency_minimal, std::string_view device_name, bool auto_start,
                                     Error* error)
 {
+  const u32 channels = GetChannelCount(layout);
+
   if (!m_library.IsOpen() && !m_library.Open(XAUDIO2_DLL_A, error))
     return false;
 
@@ -150,23 +152,12 @@ bool XAudio2AudioStream::Initialize(u32 sample_rate, u32 channels, u32 output_la
     }
   }
 
-  // Same layouts as the cubeb backend.
-  static constexpr std::array<DWORD, 9> channel_mask_mapping = {
-    0,                                                      // 0
-    KSAUDIO_SPEAKER_MONO,                                   // 1
-    KSAUDIO_SPEAKER_STEREO,                                 // 2
-    KSAUDIO_SPEAKER_STEREO | SPEAKER_LOW_FREQUENCY,         // 3
-    KSAUDIO_SPEAKER_QUAD,                                   // 4
-    KSAUDIO_SPEAKER_QUAD | SPEAKER_LOW_FREQUENCY,           // 5
-    KSAUDIO_SPEAKER_5POINT1,                                // 6
-    KSAUDIO_SPEAKER_5POINT1_SURROUND | SPEAKER_BACK_CENTER, // 7
-    KSAUDIO_SPEAKER_7POINT1_SURROUND,                       // 8
+  static constexpr std::array<DWORD, static_cast<size_t>(AudioChannelLayout::Count)> channel_mask_mapping = {
+    KSAUDIO_SPEAKER_STEREO,                       // Stereo
+    KSAUDIO_SPEAKER_QUAD,                         // Quadraphonic
+    KSAUDIO_SPEAKER_QUAD | SPEAKER_LOW_FREQUENCY, // QuadraphonicLFE
+    KSAUDIO_SPEAKER_5POINT1,                      // Surround51
   };
-  if (channels >= channel_mask_mapping.size())
-  {
-    Error::SetStringFmt(error, "Unsupported channel count: {}", channels);
-    return false;
-  }
 
   WAVEFORMATEXTENSIBLE wfx = {};
   wfx.Format.wFormatTag = WAVE_FORMAT_EXTENSIBLE;
@@ -177,7 +168,7 @@ bool XAudio2AudioStream::Initialize(u32 sample_rate, u32 channels, u32 output_la
   wfx.Format.nAvgBytesPerSec = sample_rate * wfx.Format.nBlockAlign;
   wfx.Format.cbSize = sizeof(WAVEFORMATEXTENSIBLE) - sizeof(WAVEFORMATEX);
   wfx.Samples.wValidBitsPerSample = 16;
-  wfx.dwChannelMask = channel_mask_mapping[channels];
+  wfx.dwChannelMask = channel_mask_mapping[static_cast<size_t>(layout)];
   wfx.SubFormat = KSDATAFORMAT_SUBTYPE_PCM;
 
   hr = m_xaudio2->CreateSourceVoice(&m_source_voice, &wfx.Format, 0, 1.0f, this);
@@ -323,12 +314,12 @@ std::vector<AudioStream::DeviceInfo> AudioStream::GetXAudio2OutputDevices(u32 sa
 }
 
 std::unique_ptr<AudioStream>
-AudioStream::CreateXAudio2AudioStream(u32 sample_rate, u32 channels, u32 output_latency_frames,
+AudioStream::CreateXAudio2AudioStream(u32 sample_rate, AudioChannelLayout layout, u32 output_latency_frames,
                                       bool output_latency_minimal, std::string_view device_name,
                                       AudioStreamSource* source, bool auto_start, Error* error)
 {
-  std::unique_ptr<XAudio2AudioStream> stream = std::make_unique<XAudio2AudioStream>(source, channels);
-  if (!stream->Initialize(sample_rate, channels, output_latency_frames, output_latency_minimal, device_name, auto_start,
+  std::unique_ptr<XAudio2AudioStream> stream = std::make_unique<XAudio2AudioStream>(source, GetChannelCount(layout));
+  if (!stream->Initialize(sample_rate, layout, output_latency_frames, output_latency_minimal, device_name, auto_start,
                           error))
   {
     stream.reset();

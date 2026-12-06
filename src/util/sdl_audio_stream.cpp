@@ -103,14 +103,16 @@ void SDLAudioStream::AudioCallback(void* userdata, SDL_AudioStream* stream, int 
   }
 }
 
-std::unique_ptr<AudioStream> AudioStream::CreateSDLAudioStream(u32 sample_rate, u32 channels, u32 output_latency_frames,
-                                                               bool output_latency_minimal, AudioStreamSource* source,
-                                                               bool auto_start, Error* error)
+std::unique_ptr<AudioStream> AudioStream::CreateSDLAudioStream(u32 sample_rate, AudioChannelLayout layout,
+                                                               u32 output_latency_frames, bool output_latency_minimal,
+                                                               AudioStreamSource* source, bool auto_start, Error* error)
 {
   // May as well keep it alive until the process exits.
   if (!g_dyn_sdl.Open(error) || !g_dyn_sdl.InitSubSystem(SDL_INIT_AUDIO, error))
     return {};
 
+  // SDL's default channel order for each count matches the layouts.
+  const u32 channels = GetChannelCount(layout);
   std::unique_ptr<SDLAudioStream> stream = std::make_unique<SDLAudioStream>(source, channels);
   if (!stream->Initialize(sample_rate, channels, output_latency_frames, output_latency_minimal, auto_start, error))
     stream.reset();

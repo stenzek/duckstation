@@ -23,6 +23,16 @@ enum class AudioBackend : u8
   Count
 };
 
+/// Speaker layout of the output, channels are interleaved in this order.
+enum class AudioChannelLayout : u8
+{
+  Stereo,          // FL FR
+  Quadraphonic,    // FL FR BL BR
+  QuadraphonicLFE, // FL FR LFE BL BR
+  Surround51,      // FL FR C LFE BL BR
+  Count
+};
+
 class AudioStreamSource
 {
 public:
@@ -56,6 +66,9 @@ public:
 
   static u32 FramesToMS(u32 sample_rate, u32 frames);
 
+  /// Returns the number of interleaved channels in the specified layout.
+  static u32 GetChannelCount(AudioChannelLayout layout);
+
   /// Scales samples by the specified volume, in percent.
   static void ApplyVolume(SampleType* samples, u32 num_samples, u32 volume);
 
@@ -66,7 +79,7 @@ public:
   static std::vector<DeviceInfo> GetOutputDevices(AudioBackend backend, std::string_view driver, u32 sample_rate);
 
   /// Creates an audio stream with the specified parameters.
-  static std::unique_ptr<AudioStream> CreateStream(AudioBackend backend, u32 sample_rate, u32 channels,
+  static std::unique_ptr<AudioStream> CreateStream(AudioBackend backend, u32 sample_rate, AudioChannelLayout layout,
                                                    u32 output_latency_frames, bool output_latency_minimal,
                                                    std::string_view driver_name, std::string_view device_name,
                                                    AudioStreamSource* source, bool auto_start, Error* error);
@@ -83,17 +96,17 @@ protected:
 private:
   static std::vector<std::pair<std::string, std::string>> GetCubebDriverNames();
   static std::vector<DeviceInfo> GetCubebOutputDevices(std::string_view driver, u32 sample_rate);
-  static std::unique_ptr<AudioStream> CreateCubebAudioStream(u32 sample_rate, u32 channels, u32 output_latency_frames,
-                                                             bool output_latency_minimal, std::string_view driver_name,
-                                                             std::string_view device_name, AudioStreamSource* source,
-                                                             bool auto_start, Error* error);
-  static std::unique_ptr<AudioStream> CreateSDLAudioStream(u32 sample_rate, u32 channels, u32 output_latency_frames,
-                                                           bool output_latency_minimal, AudioStreamSource* source,
-                                                           bool auto_start, Error* error);
+  static std::unique_ptr<AudioStream> CreateCubebAudioStream(u32 sample_rate, AudioChannelLayout layout,
+                                                             u32 output_latency_frames, bool output_latency_minimal,
+                                                             std::string_view driver_name, std::string_view device_name,
+                                                             AudioStreamSource* source, bool auto_start, Error* error);
+  static std::unique_ptr<AudioStream> CreateSDLAudioStream(u32 sample_rate, AudioChannelLayout layout,
+                                                           u32 output_latency_frames, bool output_latency_minimal,
+                                                           AudioStreamSource* source, bool auto_start, Error* error);
 #ifdef _WIN32
   static std::vector<DeviceInfo> GetXAudio2OutputDevices(u32 sample_rate);
-  static std::unique_ptr<AudioStream> CreateXAudio2AudioStream(u32 sample_rate, u32 channels, u32 output_latency_frames,
-                                                               bool output_latency_minimal,
+  static std::unique_ptr<AudioStream> CreateXAudio2AudioStream(u32 sample_rate, AudioChannelLayout layout,
+                                                               u32 output_latency_frames, bool output_latency_minimal,
                                                                std::string_view device_name, AudioStreamSource* source,
                                                                bool auto_start, Error* error);
 #endif
