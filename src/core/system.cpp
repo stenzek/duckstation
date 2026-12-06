@@ -157,6 +157,7 @@ static bool ShouldStartPaused();
 
 /// Checks for settings changes, std::move() the old settings away for comparing beforehand.
 static void CheckForSettingsChanges(const Settings& old_settings);
+static void CheckForMemorySizeChanges(bool booting);
 static void SetTaintsFromSettings();
 static void WarnAboutStateTaints(u32 state_taints);
 static void WarnAboutUnsafeSettings();
@@ -1703,6 +1704,26 @@ void System::ResetSystem()
   {
     ClearMemorySaveStates(true, false);
     Cheats::ReloadCheats(false, false, false, true, false);
+
+    SmallString details;
+    if (g_bus.ram_size != old_ram_size)
+    {
+      details.append(" " ICON_EMOJI_BULLET " ");
+      details.append_format(TRANSLATE_FS("System", "RAM changed to {}."),
+                            Settings::GetCPURAMSizeDisplayName(g_settings.cpu_ram_size));
+      details.append('\n');
+    }
+    if (GPU::GetVRAMHeight() != old_vram_height)
+    {
+      details.append(" " ICON_EMOJI_BULLET " ");
+      details.append_format(TRANSLATE_FS("System", "VRAM changed to {}."),
+                            Settings::GetGPUVRAMSizeDisplayName(g_settings.gpu_vram_size));
+      details.append('\n');
+    }
+    details.pop_back();
+
+    Host::AddIconOSDMessage(OSDMessageType::Info, "MemorySizeChanged", ICON_FA_MEMORY,
+                            TRANSLATE_STR("System", "Memory size changed."), std::string(details.view()));
   }
 
   s_state.frame_number = 1;
@@ -2035,6 +2056,9 @@ System::BootResult System::BootSystem(SystemBootParameters parameters, Error* er
     DestroySystem();
     return BootResult::Failure;
   }
+
+  // Must be done after state because it can change RAM size.
+  CheckForMemorySizeChanges(true);
 
   InputManager::UpdateHostMouseMode();
   InputManager::SynchronizeBindingHandlerState();
@@ -5077,6 +5101,10 @@ void System::CheckForSettingsChanges(const Settings& old_settings)
       Bus::UpdateMappedRAMSize();
     }
 
+    // RAM/VRAM size changes only take effect on reset.
+    if (g_settings.cpu_ram_size != old_settings.cpu_ram_size || g_settings.gpu_vram_size != old_settings.gpu_vram_size)
+      CheckForMemorySizeChanges(false);
+
     SPU::GetOutputStream().SetOutputVolume(GetAudioOutputVolume());
 
     // Console region can be changed
@@ -5423,6 +5451,40 @@ void System::CheckForSettingsChanges(const Settings& old_settings)
     [[unlikely]]
   {
     VideoThread::SyncThread(false);
+  }
+}
+
+void System::CheckForMemorySizeChanges(bool booting)
+{
+  // RAM/VRAM size changes only take effect on reset.
+  const bool ram_pending = (Settings::GetCPURAMSizeBytes(g_settings.cpu_ram_size) != g_bus.ram_size);
+  const bool vram_pending = ((g_settings.gpu_vram_size != GPUVRAMSize::Default) != GPU::Is2MBVRAMEnabled());
+  if (ram_pending || vram_pending)
+  {
+    SmallString details;
+    if (ram_pending)
+    {
+      details.append(" " ICON_EMOJI_BULLET " ");
+      details.append_format(TRANSLATE_FS("System", "RAM will change to {}."),
+                            Settings::GetCPURAMSizeDisplayName(g_settings.cpu_ram_size));
+      details.append('\n');
+    }
+    if (vram_pending)
+    {
+      details.append(" " ICON_EMOJI_BULLET " ");
+      details.append_format(TRANSLATE_FS("System", "VRAM will change to {}."),
+                            Settings::GetGPUVRAMSizeDisplayName(g_settings.gpu_vram_size));
+      details.append('\n');
+    }
+    details.pop_back();
+
+    Host::AddIconOSDMessage(OSDMessageType::Warning, "MemorySizeChanged", ICON_FA_MEMORY,
+                            TRANSLATE_STR("System", "Memory size changes will apply when the game is reset."),
+                            std::string(details.view()));
+  }
+  else if (!booting)
+  {
+    Host::RemoveKeyedOSDMessage("MemorySizeChanged");
   }
 }
 
