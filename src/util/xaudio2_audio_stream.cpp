@@ -19,8 +19,11 @@
 
 #include <mmdeviceapi.h> // must be included before functiondiscoverykeys_devpkey.h
 
+#include <ks.h> // must be included before ksmedia.h
+
 #include <devpkey.h>
 #include <functiondiscoverykeys_devpkey.h>
+#include <ksmedia.h>
 #include <propsys.h>
 #include <wrl/client.h>
 #include <xaudio2.h>
@@ -147,16 +150,37 @@ bool XAudio2AudioStream::Initialize(u32 sample_rate, u32 channels, u32 output_la
     }
   }
 
-  WAVEFORMATEX wfx = {};
-  wfx.wFormatTag = WAVE_FORMAT_PCM;
-  wfx.nChannels = static_cast<WORD>(channels);
-  wfx.nSamplesPerSec = sample_rate;
-  wfx.wBitsPerSample = 16;
-  wfx.nBlockAlign = static_cast<WORD>((channels * 16) / 8);
-  wfx.nAvgBytesPerSec = sample_rate * wfx.nBlockAlign;
-  wfx.cbSize = 0;
+  // Same layouts as the cubeb backend.
+  static constexpr std::array<DWORD, 9> channel_mask_mapping = {
+    0,                                                      // 0
+    KSAUDIO_SPEAKER_MONO,                                   // 1
+    KSAUDIO_SPEAKER_STEREO,                                 // 2
+    KSAUDIO_SPEAKER_STEREO | SPEAKER_LOW_FREQUENCY,         // 3
+    KSAUDIO_SPEAKER_QUAD,                                   // 4
+    KSAUDIO_SPEAKER_QUAD | SPEAKER_LOW_FREQUENCY,           // 5
+    KSAUDIO_SPEAKER_5POINT1,                                // 6
+    KSAUDIO_SPEAKER_5POINT1_SURROUND | SPEAKER_BACK_CENTER, // 7
+    KSAUDIO_SPEAKER_7POINT1_SURROUND,                       // 8
+  };
+  if (channels >= channel_mask_mapping.size())
+  {
+    Error::SetStringFmt(error, "Unsupported channel count: {}", channels);
+    return false;
+  }
 
-  hr = m_xaudio2->CreateSourceVoice(&m_source_voice, &wfx, 0, 1.0f, this);
+  WAVEFORMATEXTENSIBLE wfx = {};
+  wfx.Format.wFormatTag = WAVE_FORMAT_EXTENSIBLE;
+  wfx.Format.nChannels = static_cast<WORD>(channels);
+  wfx.Format.nSamplesPerSec = sample_rate;
+  wfx.Format.wBitsPerSample = 16;
+  wfx.Format.nBlockAlign = static_cast<WORD>((channels * 16) / 8);
+  wfx.Format.nAvgBytesPerSec = sample_rate * wfx.Format.nBlockAlign;
+  wfx.Format.cbSize = sizeof(WAVEFORMATEXTENSIBLE) - sizeof(WAVEFORMATEX);
+  wfx.Samples.wValidBitsPerSample = 16;
+  wfx.dwChannelMask = channel_mask_mapping[channels];
+  wfx.SubFormat = KSDATAFORMAT_SUBTYPE_PCM;
+
+  hr = m_xaudio2->CreateSourceVoice(&m_source_voice, &wfx.Format, 0, 1.0f, this);
   if (FAILED(hr))
   {
     Error::SetHResult(error, "IXAudio2::CreateSourceVoice() failed: ", hr);
