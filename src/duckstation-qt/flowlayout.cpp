@@ -61,7 +61,7 @@ int FlowLayout::verticalSpacing() const
 //! [5]
 int FlowLayout::count() const
 {
-  return itemList.size();
+  return static_cast<int>(itemList.size());
 }
 
 QLayoutItem* FlowLayout::itemAt(int index) const
