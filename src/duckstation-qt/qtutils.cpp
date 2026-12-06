@@ -303,6 +303,15 @@ void QtUtils::SetWidgetFontForInheritedSetting(QWidget* widget, bool inherited)
   }
 }
 
+void QtUtils::RepolishWidget(QWidget* widget)
+{
+  widget->style()->unpolish(widget);
+  widget->style()->polish(widget);
+
+  QEvent style_change(QEvent::StyleChange);
+  QCoreApplication::sendEvent(widget, &style_change);
+}
+
 void QtUtils::BindLabelToSlider(QSlider* slider, QLabel* label, float range /*= 1.0f*/,
                                 const QString& format /*= QStringLiteral()*/)
 {

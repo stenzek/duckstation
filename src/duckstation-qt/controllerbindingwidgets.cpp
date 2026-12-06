@@ -65,6 +65,10 @@ ControllerBindingWidget::ControllerBindingWidget(QWidget* parent, ControllerSett
   : QWidget(parent), m_dialog(dialog), m_config_section(Controller::GetSettingsSection(port)), m_port_number(port)
 {
   m_ui.setupUi(this);
+
+  // Group boxes calculate their margins on creation, before uic sets the untitled class, so recalculate them.
+  QtUtils::RepolishWidget(m_ui.typeGroup);
+
   m_ui.boundDeviceIcon->setPixmap(QIcon(u":/icons/monochrome/svg/gamepad-line.svg"_s).pixmap(16));
   populateControllerTypes();
   populateWidgets();
