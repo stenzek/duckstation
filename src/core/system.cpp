@@ -1674,7 +1674,17 @@ void System::ResetSystem()
   if (g_settings.gpu_pgxp_enable)
     CPU::PGXP::Reset();
 
+  const u32 old_ram_size = g_bus.ram_size;
+  const u32 old_vram_height = GPU::GetVRAMHeight();
   Bus::Reset();
+
+  // PGXP memory is sized from the RAM size, and the reset can change it.
+  if (g_settings.gpu_pgxp_enable && g_bus.ram_size != old_ram_size) [[unlikely]]
+  {
+    CPU::PGXP::Shutdown();
+    CPU::PGXP::Initialize();
+  }
+
   PIO::Reset();
   DMA::Reset();
   InterruptController::Reset();
@@ -1687,6 +1697,13 @@ void System::ResetSystem()
   SIO::Reset();
   PCDrv::Reset();
   Achievements::OnSystemReset();
+
+  // Memory state buffers are sized for the previous RAM/VRAM size, and patches may need the new size.
+  if (g_bus.ram_size != old_ram_size || GPU::GetVRAMHeight() != old_vram_height) [[unlikely]]
+  {
+    ClearMemorySaveStates(true, false);
+    Cheats::ReloadCheats(false, false, false, true, false);
+  }
 
   s_state.frame_number = 1;
   s_state.internal_frame_number = 0;

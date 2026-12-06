@@ -404,6 +404,16 @@ void Bus::Shutdown()
 
 void Bus::Reset()
 {
+  // Changes to the RAM size setting take effect on reset.
+  if (Settings::GetCPURAMSizeBytes(g_settings.cpu_ram_size) != g_bus.ram_size)
+  {
+    SetRAMSize(g_settings.cpu_ram_size);
+    RemapFastmemViews();
+
+    // COP0 breakpoint coverage depends on the RAM size.
+    CPU::UpdateDebugDispatcherFlag();
+  }
+
   std::memset(g_bus.ram, 0, g_bus.ram_size);
   s_locals.MEMCTRL.exp1_base = 0x1F000000;
   s_locals.MEMCTRL.exp2_base = 0x1F802000;
