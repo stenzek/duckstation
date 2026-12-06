@@ -160,6 +160,7 @@ void ControllerBindingWidget::populateWidgets()
 
   const bool has_settings = !m_controller_info->settings.empty();
   const bool has_macros = !m_controller_info->bindings.empty();
+  m_ui.bindings->setEnabled(m_controller_info->type != ControllerType::None);
   m_ui.settings->setEnabled(has_settings);
   m_ui.macros->setEnabled(has_macros);
 
