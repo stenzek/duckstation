@@ -132,11 +132,11 @@
 <context>
     <name>Cheats</name>
     <message numerus="yes">
-        <source>%n game patches need more RAM than is installed.</source>
+        <source>%n game patches need more RAM/VRAM than is installed.</source>
         <comment>OSD Message</comment>
         <translation>
-            <numerusform>%n game patch needs more RAM than is installed.</numerusform>
-            <numerusform>%n game patches need more RAM than is installed.</numerusform>
+            <numerusform>%n game patch needs more RAM/VRAM than is installed.</numerusform>
+            <numerusform>%n game patches need more RAM/VRAM than is installed.</numerusform>
         </translation>
     </message>
     <message numerus="yes">

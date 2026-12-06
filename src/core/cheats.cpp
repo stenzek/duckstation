@@ -186,11 +186,11 @@ static void AppendCheatToList(CodeInfoList* dst, CodeInfo code);
 
 static bool ShouldLoadDatabaseCheats();
 static std::optional<DisplayAspectRatio> GetWantedAspectRatio();
-static bool HasRequiredRAMSize(const CheatCode& code);
+static bool HasRequiredMemorySize(const CheatCode& code);
 static bool AreAnyPatchesEnabled();
 static void ReloadEnabledLists();
 static u32 EnablePatches(const CheatCodeList& patches, const EnableCodeList& enable_list, const char* section,
-                         bool hc_mode_active, u32* insufficient_ram_count);
+                         bool hc_mode_active, u32* insufficient_memory_count);
 static bool EnableWidescreenPatch(const CheatCodeList& patches, bool hc_mode_active, const DisplayAspectRatio& ar);
 static void UpdateActiveCodes(bool reload_enabled_list, bool verbose, bool verbose_if_changed,
                               bool show_disabled_codes);
@@ -238,7 +238,7 @@ struct Locals
 
   u32 active_patch_count = 0;
   u32 active_cheat_count = 0;
-  u32 insufficient_ram_patch_count = 0;
+  u32 insufficient_memory_patch_count = 0;
   bool patches_enabled = false;
   bool cheats_enabled = false;
   bool has_widescreen_patch = false;
@@ -917,14 +917,17 @@ std::optional<DisplayAspectRatio> Cheats::GetWantedAspectRatio()
   return (ar.IsValid() && ar != DisplayAspectRatio{4, 3}) ? std::optional<DisplayAspectRatio>(ar) : std::nullopt;
 }
 
-bool Cheats::HasRequiredRAMSize(const CheatCode& code)
+bool Cheats::HasRequiredMemorySize(const CheatCode& code)
 {
-  // Nothing to check before the system starts: RAM is allocated on boot taking patch overrides into account.
+  // Nothing to check before the system starts: RAM/VRAM is allocated on boot taking patch overrides into account.
   if (!System::IsValid())
     return true;
 
-  const std::optional<CPURAMSize>& size = code.GetMetadata().override_ram_size;
-  return (!size.has_value() || g_bus.ram_size >= Settings::GetCPURAMSizeBytes(size.value()));
+  const CodeMetadata& metadata = code.GetMetadata();
+  const std::optional<CPURAMSize>& ram_size = metadata.override_ram_size;
+  const std::optional<GPUVRAMSize>& vram_size = metadata.override_vram_size;
+  return ((!ram_size.has_value() || g_bus.ram_size >= Settings::GetCPURAMSizeBytes(ram_size.value())) &&
+          (!vram_size.has_value() || vram_size.value() == GPUVRAMSize::Default || GPU::Is2MBVRAMEnabled()));
 }
 
 bool Cheats::AreAnyPatchesEnabled()
@@ -965,7 +968,7 @@ void Cheats::ReloadEnabledLists()
 }
 
 u32 Cheats::EnablePatches(const CheatCodeList& patches, const EnableCodeList& enable_list, const char* section,
-                          bool hc_mode_active, u32* insufficient_ram_count)
+                          bool hc_mode_active, u32* insufficient_memory_count)
 {
   u32 count = 0;
   for (const std::unique_ptr<CheatCode>& p : patches)
@@ -981,12 +984,15 @@ u32 Cheats::EnablePatches(const CheatCodeList& patches, const EnableCodeList& en
     if (std::find(enable_list.begin(), enable_list.end(), p->GetName()) == enable_list.end())
       continue;
 
-    // don't load patches that need more RAM than is installed
-    if (insufficient_ram_count && !HasRequiredRAMSize(*p))
+    // don't load patches that need more RAM/VRAM than is installed
+    if (insufficient_memory_count && !HasRequiredMemorySize(*p))
     {
-      WARNING_LOG("Patch needs {} RAM, not enabling until next boot: {}",
-                  Settings::GetCPURAMSizeName(p->GetMetadata().override_ram_size.value()), p->GetName());
-      (*insufficient_ram_count)++;
+      const CodeMetadata& metadata = p->GetMetadata();
+      WARNING_LOG("Patch needs {} RAM and {} VRAM, not enabling until reset: {}",
+                  Settings::GetCPURAMSizeName(metadata.override_ram_size.value_or(CPURAMSize::Default)),
+                  Settings::GetGPUVRAMSizeName(metadata.override_vram_size.value_or(GPUVRAMSize::Default)),
+                  p->GetName());
+      (*insufficient_memory_count)++;
       continue;
     }
 
@@ -1185,13 +1191,13 @@ void Cheats::UpdateActiveCodes(bool reload_enabled_list, bool verbose, bool verb
     ReloadEnabledLists();
 
   const size_t prev_count = s_locals.frame_end_codes.size() + s_locals.vblank_end_codes.size();
-  const u32 prev_insufficient_ram_patch_count = s_locals.insufficient_ram_patch_count;
+  const u32 prev_insufficient_memory_patch_count = s_locals.insufficient_memory_patch_count;
   s_locals.frame_end_codes.clear();
   s_locals.vblank_end_codes.clear();
 
   s_locals.active_patch_count = 0;
   s_locals.active_cheat_count = 0;
-  s_locals.insufficient_ram_patch_count = 0;
+  s_locals.insufficient_memory_patch_count = 0;
 
   const bool hc_mode_active = Achievements::IsHardcoreModeActive();
 
@@ -1215,7 +1221,7 @@ void Cheats::UpdateActiveCodes(bool reload_enabled_list, bool verbose, bool verb
       }
     }
     s_locals.active_patch_count = EnablePatches(s_locals.patch_codes, s_locals.enabled_patches, PATCHES_CONFIG_SECTION,
-                                                hc_mode_active, &s_locals.insufficient_ram_patch_count);
+                                                hc_mode_active, &s_locals.insufficient_memory_patch_count);
     s_locals.active_cheat_count = AreCheatsEnabled() ? EnablePatches(s_locals.cheat_codes, s_locals.enabled_cheats,
                                                                      CHEATS_CONFIG_SECTION, hc_mode_active, nullptr) :
                                                        0;
@@ -1227,19 +1233,19 @@ void Cheats::UpdateActiveCodes(bool reload_enabled_list, bool verbose, bool verb
   // Except when it's just GameDB.
   const size_t new_count = s_locals.frame_end_codes.size() + s_locals.vblank_end_codes.size();
   const bool changed =
-    (prev_count != new_count || prev_insufficient_ram_patch_count != s_locals.insufficient_ram_patch_count);
+    (prev_count != new_count || prev_insufficient_memory_patch_count != s_locals.insufficient_memory_patch_count);
   if (verbose || (verbose_if_changed && changed))
   {
-    if (s_locals.insufficient_ram_patch_count > 0)
+    if (s_locals.insufficient_memory_patch_count > 0)
     {
-      Host::AddIconOSDMessage(OSDMessageType::Warning, "PatchesInsufficientRAM", ICON_EMOJI_WARNING,
-                              TRANSLATE_PLURAL_STR("Cheats", "%n game patches need more RAM than is installed.",
-                                                   "OSD Message", s_locals.insufficient_ram_patch_count),
-                              TRANSLATE_STR("Cheats", "Close the game and start it again to enable them."));
+      Host::AddIconOSDMessage(OSDMessageType::Warning, "PatchesInsufficientMemory", ICON_EMOJI_WARNING,
+                              TRANSLATE_PLURAL_STR("Cheats", "%n game patches need more RAM/VRAM than is installed.",
+                                                   "OSD Message", s_locals.insufficient_memory_patch_count),
+                              TRANSLATE_STR("Cheats", "Restart the game to enable them."));
     }
     else
     {
-      Host::RemoveKeyedOSDMessage("PatchesInsufficientRAM");
+      Host::RemoveKeyedOSDMessage("PatchesInsufficientMemory");
     }
 
     if (s_locals.active_patch_count > 0)
@@ -1260,7 +1266,7 @@ void Cheats::UpdateActiveCodes(bool reload_enabled_list, bool verbose, bool verb
     else if (s_locals.active_patch_count == 0)
     {
       Host::RemoveKeyedOSDMessage("LoadCheats");
-      if (s_locals.insufficient_ram_patch_count == 0)
+      if (s_locals.insufficient_memory_patch_count == 0)
       {
         Host::AddIconOSDMessage(OSDMessageType::Info, "LoadCheats", ICON_FA_BANDAGE,
                                 TRANSLATE_STR("Cheats", "No cheats/patches are found or enabled."));
@@ -1369,11 +1375,6 @@ void Cheats::ApplyAllOnDisableCodes()
     if (code->HasRestorableOnDisableEffects())
       code->Apply();
   }
-}
-
-void Cheats::OnRAMSizeChanged()
-{
-  UpdateActiveCodes(false, false, true, false);
 }
 
 bool Cheats::EnumerateManualCodes(MoveOnlyFunction<bool(const std::string& name)> callback)

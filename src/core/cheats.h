@@ -188,9 +188,6 @@ void ReapplyOnDisableCodes(const RollbackLog& rollback_list);
 /// Reapplies any any codes that have restorable effects after loading a save state.
 void ApplyAllOnDisableCodes();
 
-/// Enables or disables patches that need expanded RAM, after loading a save state changed the RAM size.
-void OnRAMSizeChanged();
-
 /// Returns true if cheats are enabled in the current game's configuration.
 bool AreCheatsEnabled();
 

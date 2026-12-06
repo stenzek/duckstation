@@ -3350,6 +3350,9 @@ bool System::LoadStateFromBuffer(const SaveStateBuffer& buffer, Error* error, bo
     }
 
     ClearMemorySaveStates(true, false);
+
+    // Enable or disable patches that need expanded RAM/VRAM.
+    Cheats::ReloadCheats(false, false, false, true, false);
   }
   else if (!s_state.memory_save_states.empty() &&
            s_state.memory_save_states.front().state_data.size() < GetMaxSaveStateSize(true)) [[unlikely]]
@@ -3357,9 +3360,6 @@ bool System::LoadStateFromBuffer(const SaveStateBuffer& buffer, Error* error, bo
     // States can insert memory cards.
     ClearMemorySaveStates(true, false);
   }
-
-  if (g_bus.ram_size != old_ram_size) [[unlikely]]
-    Cheats::OnRAMSizeChanged();
 
   Cheats::ApplyAllOnDisableCodes();
 
