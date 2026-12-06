@@ -104,7 +104,6 @@ $checkbox-icon-style: "white" !default;
 // colour, with inputs raised less than buttons. Insetting doesn't work across themes, as very dark/light surfaces have
 // no room to go further, and some themes' window colour is lighter than their surface colour.
 $card-background: $bg-control !default;
-$card-pill: color.mix($text-color, $card-background, 5%) !default;
 $card-button: color.mix($text-color, $card-background, 8%) !default;
 $card-button-hover: color.mix($text-color, $card-background, 14%) !default;
 $card-pressed: color.mix($text-color, $card-background, 20%) !default;
@@ -257,7 +256,14 @@ QDialog QPushButton {
   color: $text-color;
 }
 .card .pill-label {
-  background-color: $card-pill;
+  background-color: $card-button;
+}
+// The bound device pill in the controller page header is outlined rather than filled, so it reads as a status label
+// rather than one of the buttons beside it.
+ControllerBindingWidget .card .pill-label {
+  background-color: transparent;
+  border: 1px solid $card-button-hover;
+  padding: 4px 9px; // 1px less than .pill-label, to keep the size with the border
 }
 
 QLineEdit {
@@ -689,6 +695,9 @@ QTextBrowser {
   QPushButton:disabled {
     background-color: $card-disabled;
   }
+  QPushButton.unbound {
+    color: $text-disabled;
+  }
   // Views and other widgets that would otherwise share the card's background.
   QLineEdit,
   QPlainTextEdit,
@@ -711,5 +720,43 @@ QTextBrowser {
   QAbstractSpinBox:disabled,
   QComboBox:disabled {
     background-color: $card-disabled;
+  }
+}
+
+// Checked tool buttons (e.g. page selectors) on cards share the card button colour so they stand out.
+.card {
+  QToolButton:checked {
+    background-color: $card-button;
+  }
+  QToolButton:hover {
+    background-color: $card-button-hover;
+  }
+  QToolButton:pressed {
+    background-color: $card-pressed;
+  }
+}
+
+// Controller bindings page. Titles are drawn inside the cards: binding captions are centred and dimmer, above their
+// button, and section titles (e.g. D-Pad) are left-aligned headings. Bindings within a section share its card.
+// Sections must keep the same margins as bindings, since margins are calculated when the group box is created,
+// before uic sets the section class.
+.settings-window .controller-bindings {
+  QGroupBox {
+    margin-top: 0;
+    padding-top: 1.4em; // room for the title inside the card
+  }
+  QGroupBox::title {
+    subcontrol-origin: padding;
+    subcontrol-position: top center;
+    padding: 4px 0 0 0;
+    color: color.mix($text-color, $card-background, 70%);
+  }
+  QGroupBox.section::title {
+    subcontrol-position: top left;
+    padding: 4px 0 0 8px;
+    color: $text-color;
+  }
+  QGroupBox.section QGroupBox {
+    background-color: transparent;
   }
 }
