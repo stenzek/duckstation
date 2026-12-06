@@ -25,6 +25,7 @@ private:
   AudioBackend getEffectiveBackend() const;
 
   void onStretchModeChanged();
+  void onSurroundModeChanged();
   void updateDriverNames();
   void queueUpdateDeviceNames();
   void updateMinimumLatencyLabel();

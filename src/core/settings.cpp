@@ -687,6 +687,14 @@ void Settings::Serialize(SettingsAccessor& intf)
                AudioStreamParameters::DEFAULT_STRETCH_USE_QUICKSEEK);
   BOOL_SETTING(audio_stream_parameters.stretch_use_aa_filter, AUDIO_SECTION_NAME, "StretchUseAAFilter",
                AudioStreamParameters::DEFAULT_STRETCH_USE_AA_FILTER);
+  ENUM_SETTING(audio_stream_parameters.surround_mode, AUDIO_SECTION_NAME, "SurroundMode",
+               AudioStreamParameters::DEFAULT_SURROUND_MODE, &AudioMatrixDecoder::ParseMode);
+  BOOL_SETTING(audio_stream_parameters.surround_lfe, AUDIO_SECTION_NAME, "SurroundLFE",
+               AudioStreamParameters::DEFAULT_SURROUND_LFE);
+  BOOL_SETTING(audio_stream_parameters.surround_rear_ambience, AUDIO_SECTION_NAME, "SurroundRearAmbience",
+               AudioStreamParameters::DEFAULT_SURROUND_REAR_AMBIENCE);
+  BOOL_SETTING(audio_stream_parameters.surround_multiband, AUDIO_SECTION_NAME, "SurroundMultiBand",
+               AudioStreamParameters::DEFAULT_SURROUND_MULTIBAND);
   INT_SETTING(audio_output_volume, AUDIO_SECTION_NAME, "OutputVolume", 100);
   INT_SETTING(audio_fast_forward_volume, AUDIO_SECTION_NAME, "FastForwardVolume", 100);
   INT_SETTING(audio_sound_effect_volume, AUDIO_SECTION_NAME, "SoundEffectVolume", 100);

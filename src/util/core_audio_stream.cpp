@@ -37,6 +37,11 @@ void AudioStreamParameters::Clear(SettingsInterface& si, const char* section)
   si.DeleteValue(section, "StretchOverlapMS");
   si.DeleteValue(section, "StretchUseQuickSeek");
   si.DeleteValue(section, "StretchUseAAFilter");
+
+  si.DeleteValue(section, "SurroundMode");
+  si.DeleteValue(section, "SurroundLFE");
+  si.DeleteValue(section, "SurroundRearAmbience");
+  si.DeleteValue(section, "SurroundMultiBand");
 }
 
 bool AudioStreamParameters::operator!=(const AudioStreamParameters& rhs) const
@@ -82,10 +87,18 @@ bool CoreAudioStream::Initialize(AudioBackend backend, u32 sample_rate, const Au
   AllocateBuffer();
   StretchAllocate();
 
+  if (m_parameters.surround_mode != AudioSurroundMode::Disabled)
+  {
+    m_matrix_decoder.Reset(m_parameters.surround_mode, m_parameters.surround_lfe, m_parameters.surround_rear_ambience,
+                           m_parameters.surround_multiband, sample_rate);
+  }
+
   const u32 output_latency_frames =
     GetBufferSizeForMS(sample_rate, (params.output_latency_ms != 0) ? params.output_latency_ms : params.buffer_ms);
+  const AudioChannelLayout output_layout =
+    AudioMatrixDecoder::GetOutputLayout(m_parameters.surround_mode, m_parameters.surround_lfe);
   if (backend != AudioBackend::Null && !(m_stream = AudioStream::CreateStream(
-                                           backend, sample_rate, AudioChannelLayout::Stereo, output_latency_frames,
+                                           backend, sample_rate, output_layout, output_latency_frames,
                                            params.output_latency_minimal, driver_name, device_name, this, true, error)))
   {
     Destroy();
@@ -222,6 +235,13 @@ u32 CoreAudioStream::ReadBufferFrames(SampleType* samples, u32 rpos, u32 num_fra
 }
 
 void CoreAudioStream::ReadFrames(SampleType* samples, u32 num_frames)
+{
+  ReadStereoFrames(samples, num_frames);
+  if (m_parameters.surround_mode != AudioSurroundMode::Disabled)
+    m_matrix_decoder.Decode(samples, num_frames);
+}
+
+void CoreAudioStream::ReadStereoFrames(SampleType* samples, u32 num_frames)
 {
   m_callback_frames.store(num_frames, std::memory_order_relaxed);
 

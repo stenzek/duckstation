@@ -7,6 +7,8 @@
 add_library(util
   animated_image.cpp
   animated_image.h
+  audio_matrix_decoder.cpp
+  audio_matrix_decoder.h
   audio_stream.cpp
   audio_stream.h
   cd_image.cpp

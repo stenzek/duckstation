@@ -6320,6 +6320,7 @@ void FullscreenUI::DrawAudioSettingsPage()
                   Settings::AUDIO_SECTION_NAME, "StretchMode", AudioStreamParameters::DEFAULT_STRETCH_MODE,
                   &CoreAudioStream::ParseStretchMode, &CoreAudioStream::GetStretchModeName,
                   &CoreAudioStream::GetStretchModeDisplayName, AudioStretchMode::Count);
+
   DrawIntRangeSetting(bsi, FSUI_ICONVSTR(ICON_FA_BUCKET, "Buffer Size"),
                       FSUI_VSTR("Determines the amount of audio buffered before being pulled by the host API."),
                       Settings::AUDIO_SECTION_NAME, "BufferMS", AudioStreamParameters::DEFAULT_BUFFER_MS, 10, 500,
@@ -6338,6 +6339,29 @@ void FullscreenUI::DrawAudioSettingsPage()
                     FSUI_VSTR("When enabled, the minimum supported output latency will be used for the host API."),
                     Settings::AUDIO_SECTION_NAME, "OutputLatencyMinimal",
                     AudioStreamParameters::DEFAULT_OUTPUT_LATENCY_MINIMAL);
+
+  MenuHeading(FSUI_VSTR("Surround Decoding"));
+
+  DrawEnumSetting(bsi, FSUI_ICONVSTR(ICON_FA_EAR_LISTEN, "Speaker Layout"),
+                  FSUI_VSTR("Decodes matrix-encoded surround from the stereo output to quadraphonic or 5.1 speakers."),
+                  Settings::AUDIO_SECTION_NAME, "SurroundMode", AudioStreamParameters::DEFAULT_SURROUND_MODE,
+                  &AudioMatrixDecoder::ParseMode, &AudioMatrixDecoder::GetModeName,
+                  &AudioMatrixDecoder::GetModeDisplayName, AudioSurroundMode::Count);
+  const bool surround_enabled =
+    (AudioMatrixDecoder::ParseMode(GetEffectiveTinyStringSetting(bsi, Settings::AUDIO_SECTION_NAME, "SurroundMode"))
+       .value_or(AudioStreamParameters::DEFAULT_SURROUND_MODE) != AudioSurroundMode::Disabled);
+  DrawToggleSetting(bsi, FSUI_ICONVSTR(ICON_FA_DRUM, "Enable LFE Channel"),
+                    FSUI_VSTR("Sends low frequencies to the LFE (subwoofer) channel."), Settings::AUDIO_SECTION_NAME,
+                    "SurroundLFE", AudioStreamParameters::DEFAULT_SURROUND_LFE, surround_enabled);
+  DrawToggleSetting(bsi, FSUI_ICONVSTR(ICON_FA_WIND, "Send Ambience to Rear Channels"),
+                    FSUI_VSTR("Sends the diffuse stereo component of the audio to the rear speakers."),
+                    Settings::AUDIO_SECTION_NAME, "SurroundRearAmbience",
+                    AudioStreamParameters::DEFAULT_SURROUND_REAR_AMBIENCE, surround_enabled);
+  DrawToggleSetting(
+    bsi, FSUI_ICONVSTR(ICON_FA_CHART_SIMPLE, "Multi-Band Steering"),
+    FSUI_VSTR("Steers low, mid and high frequencies separately, to better separate simultaneous sounds."),
+    Settings::AUDIO_SECTION_NAME, "SurroundMultiBand", AudioStreamParameters::DEFAULT_SURROUND_MULTIBAND,
+    surround_enabled);
 
   EndMenuButtons();
 }

@@ -21,6 +21,7 @@
     <ClInclude Include="image.h" />
     <ClInclude Include="imgui_animated.h" />
     <ClInclude Include="audio_stream.h" />
+    <ClInclude Include="audio_matrix_decoder.h" />
     <ClInclude Include="cd_image.h" />
     <ClInclude Include="cd_image_hasher.h" />
     <ClInclude Include="cue_parser.h" />
@@ -126,6 +127,7 @@
   <ItemGroup>
     <ClCompile Include="animated_image.cpp" />
     <ClCompile Include="audio_stream.cpp" />
+    <ClCompile Include="audio_matrix_decoder.cpp" />
     <ClCompile Include="dyn_libs.cpp" />
     <ClCompile Include="http_cache.cpp" />
     <ClCompile Include="object_archive.cpp" />

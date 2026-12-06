@@ -6,6 +6,7 @@
 
 add_executable(util-tests
   animated_image_tests.cpp
+  audio_matrix_decoder_tests.cpp
   cd_image_tests.cpp
   core_audio_stream_tests.cpp
   elf_parser_tests.cpp

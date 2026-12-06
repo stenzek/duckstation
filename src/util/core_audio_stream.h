@@ -3,6 +3,7 @@
 
 #pragma once
 
+#include "audio_matrix_decoder.h"
 #include "audio_stream.h"
 
 #include "common/align.h"
@@ -36,6 +37,11 @@ struct AudioStreamParameters
   bool stretch_use_quickseek = DEFAULT_STRETCH_USE_QUICKSEEK;
   bool stretch_use_aa_filter = DEFAULT_STRETCH_USE_AA_FILTER;
 
+  AudioSurroundMode surround_mode = DEFAULT_SURROUND_MODE;
+  bool surround_lfe = DEFAULT_SURROUND_LFE;
+  bool surround_rear_ambience = DEFAULT_SURROUND_REAR_AMBIENCE;
+  bool surround_multiband = DEFAULT_SURROUND_MULTIBAND;
+
   static constexpr AudioStretchMode DEFAULT_STRETCH_MODE = AudioStretchMode::TimeStretch;
   static constexpr u16 DEFAULT_BUFFER_MS = 50;
   static constexpr u16 DEFAULT_OUTPUT_LATENCY_MS = 20;
@@ -47,6 +53,11 @@ struct AudioStreamParameters
 
   static constexpr bool DEFAULT_STRETCH_USE_QUICKSEEK = false;
   static constexpr bool DEFAULT_STRETCH_USE_AA_FILTER = false;
+
+  static constexpr AudioSurroundMode DEFAULT_SURROUND_MODE = AudioSurroundMode::Disabled;
+  static constexpr bool DEFAULT_SURROUND_LFE = false;
+  static constexpr bool DEFAULT_SURROUND_REAR_AMBIENCE = false;
+  static constexpr bool DEFAULT_SURROUND_MULTIBAND = false;
 
   void Clear(SettingsInterface& si, const char* section);
 
@@ -127,6 +138,7 @@ private:
 
   void UpdateStretchTempo(float nominal_rate);
 
+  void ReadStereoFrames(SampleType* samples, u32 num_frames);
   void ReadFrames(SampleType* samples, u32 num_frames) override;
 
   std::unique_ptr<AudioStream> m_stream;
@@ -157,6 +169,9 @@ private:
   std::atomic<u32> m_callback_frames{0};
 
   void* m_soundtouch = nullptr;
+
+  // expands the stereo output on the audio thread when surround is enabled
+  AudioMatrixDecoder m_matrix_decoder;
 
   u32 m_target_buffer_size = 0;
   u32 m_stretch_reset = 0;

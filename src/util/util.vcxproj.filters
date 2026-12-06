@@ -3,6 +3,7 @@
   <ItemGroup>
     <ClInclude Include="state_wrapper.h" />
     <ClInclude Include="audio_stream.h" />
+    <ClInclude Include="audio_matrix_decoder.h" />
     <ClInclude Include="iso_reader.h" />
     <ClInclude Include="cd_image.h" />
     <ClInclude Include="wav_reader_writer.h" />
@@ -96,6 +97,7 @@
     <ClCompile Include="state_wrapper.cpp" />
     <ClCompile Include="cd_image.cpp" />
     <ClCompile Include="audio_stream.cpp" />
+    <ClCompile Include="audio_matrix_decoder.cpp" />
     <ClCompile Include="cd_image_cue.cpp" />
     <ClCompile Include="iso_reader.cpp" />
     <ClCompile Include="cd_image_chd.cpp" />
