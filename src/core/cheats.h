@@ -55,13 +55,13 @@ struct CodeMetadata
   std::optional<DisplayAspectRatio> override_aspect_ratio;
   std::optional<CPURAMSize> override_ram_size;
   std::optional<GPUVRAMSize> override_vram_size;
-  bool disable_widescreen_rendering = false;
-  bool force_pgxp_preserve_projection_precision = false;
-  bool force_vsync_timeout_scaling = false;
-  bool disallow_for_achievements = false;
-  bool enable_with_pgxp = false;
-  bool enable_with_pgxp_depth = false;
-  bool has_options = false; // unused in CodeInfo
+  bool disable_widescreen_rendering : 1 = false;
+  bool force_pgxp_preserve_projection_precision : 1 = false;
+  bool force_vsync_timeout_scaling : 1 = false;
+  bool disallow_for_achievements : 1 = false;
+  bool enable_with_pgxp : 1 = false;
+  bool enable_with_pgxp_depth : 1 = false;
+  bool has_options : 1 = false; // unused in CodeInfo
 };
 
 /// Contains all the information required to present a cheat code to the user.
