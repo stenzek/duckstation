@@ -3234,11 +3234,6 @@ Pemetaan Saat Ini: %s</translation>
         <translation>Nonaktifkan Semua</translation>
     </message>
     <message>
-        <source>Unavailable while RetroAchievements hardcore mode is active.</source>
-        <comment>patch_codes_hardcore_restricted</comment>
-        <translation>Tidak tersedia saat mode hardcore RetroAchievements aktif.</translation>
-    </message>
-    <message>
         <source>Add</source>
         <comment>cheat_codes_add</comment>
         <translation>Tambah</translation>
@@ -5750,6 +5745,61 @@ Apakah Anda yakin ingin melanjutkan?</translation>
         <source>Author: %1$s</source>
         <comment>patch_codes_author</comment>
         <translation>Pembuat: %1$s</translation>
+    </message>
+    <message>
+        <source>Enhanced %1$s Widescreen Rendering</source>
+        <comment>patch_codes_effect_widescreen_aspect_ratio</comment>
+        <translation>Perenderan Layar Lebar %1$s yang Disempurnakan</translation>
+    </message>
+    <message>
+        <source>%1$s Aspect Ratio</source>
+        <comment>patch_codes_effect_aspect_ratio</comment>
+        <translation>Rasio Aspek %1$s</translation>
+    </message>
+    <message>
+        <source>Enhanced Widescreen Rendering</source>
+        <comment>patch_codes_effect_widescreen</comment>
+        <translation>Perenderan Layar Lebar yang Disempurnakan</translation>
+    </message>
+    <message>
+        <source>Enabled by PGXP</source>
+        <comment>patch_codes_effect_pgxp</comment>
+        <translation>Diaktifkan oleh PGXP</translation>
+    </message>
+    <message>
+        <source>Enabled by PGXP Depth Buffer</source>
+        <comment>patch_codes_effect_pgxp_depth</comment>
+        <translation>Diaktifkan oleh Buffer Kedalaman PGXP</translation>
+    </message>
+    <message>
+        <source>Enables %1$s RAM</source>
+        <comment>patch_codes_effect_ram_size</comment>
+        <translation>Mengaktifkan RAM %1$s</translation>
+    </message>
+    <message>
+        <source>Enables %1$s VRAM</source>
+        <comment>patch_codes_effect_vram_size</comment>
+        <translation>Mengaktifkan VRAM %1$s</translation>
+    </message>
+    <message>
+        <source>%1$d%% Overclock</source>
+        <comment>patch_codes_effect_overclock</comment>
+        <translation>Overclock %1$d%%</translation>
+    </message>
+    <message>
+        <source>Enables PGXP Projection Precision</source>
+        <comment>patch_codes_effect_pgxp_projection_precision</comment>
+        <translation>Mengaktifkan Pemeliharaan Presisi Proyeksi PGXP</translation>
+    </message>
+    <message>
+        <source>Enables Idle Timeout Scaling</source>
+        <comment>patch_codes_effect_vsync_timeout_scaling</comment>
+        <translation>Mengaktifkan Penskalaan Batas Waktu Idle</translation>
+    </message>
+    <message>
+        <source>Restricted in Hardcore Mode</source>
+        <comment>patch_codes_effect_hardcore_restricted</comment>
+        <translation>Dibatasi dalam Mode Hardcore</translation>
     </message>
     <message>
         <source>Search codes</source>
@@ -9700,6 +9750,17 @@ Mencoba menggunakan kode curang ini tidak akan bekerja seperti yang diharapkan. 
         <translation>Otomatis (Awal Bingkai)</translation>
     </message>
     <message numerus="yes">
+        <source>%n game patches need more RAM/VRAM than is installed.</source>
+        <comment>OSD Message</comment>
+        <translation>
+            <numerusform>%n patch game memerlukan RAM/VRAM lebih besar daripada yang terpasang.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Restart the game to enable them.</source>
+        <translation>Mulai ulang game untuk mengaktifkannya.</translation>
+    </message>
+    <message numerus="yes">
         <source>%n game patches are active.</source>
         <comment>OSD Message</comment>
         <translation>
@@ -9995,10 +10056,6 @@ Mencoba menggunakan kode curang ini tidak akan bekerja seperti yang diharapkan. 
 </context>
 <context>
     <name>ControllerBindingWidget</name>
-    <message>
-        <source>Controller Type</source>
-        <translation>Tipe Kontroler</translation>
-    </message>
     <message>
         <source>Bindings</source>
         <translation>Penetapan Tombol</translation>
@@ -13476,6 +13533,10 @@ Tindakan ini tidak dapat dibatalkan.</translation>
         <translation>Area Tampilan</translation>
     </message>
     <message>
+        <source>Displays only the game title in the list, instead of the title and game information.</source>
+        <translation>Hanya menampilkan judul game dalam daftar, bukan judul beserta informasi game.</translation>
+    </message>
+    <message>
         <source>Do you want to continue from the automatic save created {}?</source>
         <translation>Apakah Anda ingin melanjutkan dari simpanan otomatis yang dibuat {}?</translation>
     </message>
@@ -15808,10 +15869,6 @@ Apakah Anda ingin menghapus status simpanan tersebut dan tetap mem-boot game?</t
     <message>
         <source>Disc set title copied to clipboard.</source>
         <translation>Judul set disc disalin ke papan klip.</translation>
-    </message>
-    <message>
-        <source>Displays only the game title in the list, instead of the title and serial/file name.</source>
-        <translation>Hanya menampilkan judul game dalam daftar, bukan judul dan nama serial/file.</translation>
     </message>
     <message>
         <source>Downloads all locked achievement badges while starting the game. This will reduce delays in the images being shown when unlocking achievements.</source>
@@ -18198,6 +18255,14 @@ Pemindaian rekursif akan membuat proses pencarian menjadi lebih lama, namun dapa
         <translation>Diaktifkan secara otomatis saat koreksi geometri PGXP aktif.</translation>
     </message>
     <message>
+        <source>Enabled by PGXP Depth Buffer</source>
+        <translation>Diaktifkan oleh Buffer Kedalaman PGXP</translation>
+    </message>
+    <message>
+        <source>Automatically enabled when the PGXP depth buffer is enabled.</source>
+        <translation>Diaktifkan secara otomatis saat buffer kedalaman PGXP aktif.</translation>
+    </message>
+    <message>
         <source>Enables %1 RAM</source>
         <translation>Mengaktifkan RAM %1</translation>
     </message>
@@ -20311,6 +20376,10 @@ Shift-klik untuk menetapkan beberapa penetapan.</translation>
     <message>
         <source>Right-click to remove binding.</source>
         <translation>Klik kanan untuk menghapus penetapan.</translation>
+    </message>
+    <message>
+        <source>Unbound</source>
+        <translation>Belum ditetapkan</translation>
     </message>
     <message>
         <source>No binding set.</source>
@@ -27184,8 +27253,32 @@ Menggunakan citra CD saat ini; hal ini dapat menyebabkan ketidakstabilan.</trans
         <translation>Cakram Fisik</translation>
     </message>
     <message>
+        <source>RAM changed to {}.</source>
+        <translation>RAM telah diubah menjadi {}.</translation>
+    </message>
+    <message>
+        <source>VRAM changed to {}.</source>
+        <translation>VRAM telah diubah menjadi {}.</translation>
+    </message>
+    <message>
+        <source>Memory size changed.</source>
+        <translation>Ukuran memori telah berubah.</translation>
+    </message>
+    <message>
         <source>No valid game is running.</source>
         <translation>Tidak ada game valid yang sedang berjalan.</translation>
+    </message>
+    <message>
+        <source>RAM will change to {}.</source>
+        <translation>RAM akan diubah menjadi {}.</translation>
+    </message>
+    <message>
+        <source>VRAM will change to {}.</source>
+        <translation>VRAM akan diubah menjadi {}.</translation>
+    </message>
+    <message>
+        <source>Memory size changes will apply when the game is reset.</source>
+        <translation>Perubahan ukuran memori akan diterapkan saat game direset.</translation>
     </message>
     <message>
         <source>This save state was created with the following tainted options, and may be unstable.

@@ -3281,11 +3281,6 @@ Bieżące powiązanie: %s</translation>
         <translation>Wyłącz wszystkie</translation>
     </message>
     <message>
-        <source>Unavailable while RetroAchievements hardcore mode is active.</source>
-        <comment>patch_codes_hardcore_restricted</comment>
-        <translation>Niedostępne, gdy aktywny jest tryb hardcore RetroAchievements.</translation>
-    </message>
-    <message>
         <source>Add</source>
         <comment>cheat_codes_add</comment>
         <translation>Dodaj</translation>
@@ -5809,6 +5804,61 @@ Czy na pewno chcesz kontynuować?</translation>
         <source>Author: %1$s</source>
         <comment>patch_codes_author</comment>
         <translation>Autor: %1$s</translation>
+    </message>
+    <message>
+        <source>Enhanced %1$s Widescreen Rendering</source>
+        <comment>patch_codes_effect_widescreen_aspect_ratio</comment>
+        <translation>Ulepszone renderowanie panoramiczne %1$s</translation>
+    </message>
+    <message>
+        <source>%1$s Aspect Ratio</source>
+        <comment>patch_codes_effect_aspect_ratio</comment>
+        <translation>Proporcje obrazu %1$s</translation>
+    </message>
+    <message>
+        <source>Enhanced Widescreen Rendering</source>
+        <comment>patch_codes_effect_widescreen</comment>
+        <translation>Ulepszone renderowanie panoramiczne</translation>
+    </message>
+    <message>
+        <source>Enabled by PGXP</source>
+        <comment>patch_codes_effect_pgxp</comment>
+        <translation>Włączane przez PGXP</translation>
+    </message>
+    <message>
+        <source>Enabled by PGXP Depth Buffer</source>
+        <comment>patch_codes_effect_pgxp_depth</comment>
+        <translation>Włączane przez bufor głębi PGXP</translation>
+    </message>
+    <message>
+        <source>Enables %1$s RAM</source>
+        <comment>patch_codes_effect_ram_size</comment>
+        <translation>Włącza %1$s pamięci RAM</translation>
+    </message>
+    <message>
+        <source>Enables %1$s VRAM</source>
+        <comment>patch_codes_effect_vram_size</comment>
+        <translation>Włącza %1$s pamięci VRAM</translation>
+    </message>
+    <message>
+        <source>%1$d%% Overclock</source>
+        <comment>patch_codes_effect_overclock</comment>
+        <translation>Podkręcanie do %1$d%%</translation>
+    </message>
+    <message>
+        <source>Enables PGXP Projection Precision</source>
+        <comment>patch_codes_effect_pgxp_projection_precision</comment>
+        <translation>Włącza zachowywanie precyzji projekcji PGXP</translation>
+    </message>
+    <message>
+        <source>Enables Idle Timeout Scaling</source>
+        <comment>patch_codes_effect_vsync_timeout_scaling</comment>
+        <translation>Włącza skalowanie limitu oczekiwania na wygaszanie pionowe</translation>
+    </message>
+    <message>
+        <source>Restricted in Hardcore Mode</source>
+        <comment>patch_codes_effect_hardcore_restricted</comment>
+        <translation>Ograniczenie w trybie Hardcore</translation>
     </message>
     <message>
         <source>Search codes</source>
@@ -9767,6 +9817,19 @@ Próba użycia tego kodu nie zadziała zgodnie z oczekiwaniami. Czy chcesz konty
         <translation>Automatyczne (początek klatki)</translation>
     </message>
     <message numerus="yes">
+        <source>%n game patches need more RAM/VRAM than is installed.</source>
+        <comment>OSD Message</comment>
+        <translation>
+            <numerusform>%n poprawka do gry wymaga więcej pamięci RAM/VRAM, niż jest zainstalowane.</numerusform>
+            <numerusform>%n poprawki do gry wymagają więcej pamięci RAM/VRAM, niż jest zainstalowane.</numerusform>
+            <numerusform>%n poprawek do gry wymaga więcej pamięci RAM/VRAM, niż jest zainstalowane.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Restart the game to enable them.</source>
+        <translation>Uruchom grę ponownie, aby je włączyć.</translation>
+    </message>
+    <message numerus="yes">
         <source>%n game patches are active.</source>
         <comment>OSD Message</comment>
         <translation>
@@ -10070,10 +10133,6 @@ Próba użycia tego kodu nie zadziała zgodnie z oczekiwaniami. Czy chcesz konty
 </context>
 <context>
     <name>ControllerBindingWidget</name>
-    <message>
-        <source>Controller Type</source>
-        <translation>Typ kontrolera</translation>
-    </message>
     <message>
         <source>Bindings</source>
         <translation>Powiązania</translation>
@@ -13902,6 +13961,10 @@ Błąd:</translation>
         <translation>Wyłącz na wielokątach 2D</translation>
     </message>
     <message>
+        <source>Displays only the game title in the list, instead of the title and game information.</source>
+        <translation>Wyświetla na liście tylko tytuł gry zamiast tytułu i informacji o grze.</translation>
+    </message>
+    <message>
         <source>DuckStation is a free simulator/emulator of the Sony PlayStation(TM) console, focusing on playability, speed, and long-term maintainability.</source>
         <translation>DuckStation to darmowy symulator/emulator konsoli Sony PlayStation(TM), skupiający się na grywalności, prędkości i długotrwałym wsparciu.</translation>
     </message>
@@ -15353,10 +15416,6 @@ Tej operacji nie można cofnąć.</translation>
     <message>
         <source>Display Area</source>
         <translation>Obszar wyświetlania</translation>
-    </message>
-    <message>
-        <source>Displays only the game title in the list, instead of the title and serial/file name.</source>
-        <translation>Wyświetla na liście tylko tytuł gry zamiast tytułu i numeru seryjnego/nazwy pliku.</translation>
     </message>
     <message>
         <source>Dithering</source>
@@ -18306,6 +18365,14 @@ Skanowanie rekursywne zajmuje więcej czasu, ale identyfikuje pliki w podkatalog
         <translation>Włącza się automatycznie po włączeniu korekcji geometrii PGXP.</translation>
     </message>
     <message>
+        <source>Enabled by PGXP Depth Buffer</source>
+        <translation>Włączane przez bufor głębi PGXP</translation>
+    </message>
+    <message>
+        <source>Automatically enabled when the PGXP depth buffer is enabled.</source>
+        <translation>Włączane automatycznie, gdy włączony jest bufor głębi PGXP.</translation>
+    </message>
+    <message>
         <source>Enables %1 RAM</source>
         <translation>Włącza %1 RAM</translation>
     </message>
@@ -20443,6 +20510,10 @@ Kliknij z klawiszem Shift, aby ustawić wiele powiązań.</translation>
     <message>
         <source>Right-click to remove binding.</source>
         <translation>Kliknij prawym przyciskiem, aby usunąć powiązanie.</translation>
+    </message>
+    <message>
+        <source>Unbound</source>
+        <translation>Nieprzypisane</translation>
     </message>
     <message>
         <source>No binding set.</source>
@@ -27160,6 +27231,18 @@ Nazwa pliku SBI musi odpowiadać nazwie obrazu płyty.</translation>
         <comment>Taint</comment>
         <translation>Rozszerzona pamięć VRAM</translation>
     </message>
+    <message>
+        <source>RAM changed to {}.</source>
+        <translation>Zmieniono rozmiar pamięci RAM na {}.</translation>
+    </message>
+    <message>
+        <source>VRAM changed to {}.</source>
+        <translation>Zmieniono rozmiar pamięci VRAM na {}.</translation>
+    </message>
+    <message>
+        <source>Memory size changed.</source>
+        <translation>Zmieniono rozmiar pamięci.</translation>
+    </message>
     <message numerus="yes">
         <source>You cannot pause until another %n second(s) have passed.</source>
         <translation>
@@ -27299,6 +27382,18 @@ Używanie bieżącego obrazu płyty CD może spowodować niestabilność.</trans
     <message>
         <source>No disc found for serial {}.</source>
         <translation>Nie znaleziono płyty o numerze seryjnym {}.</translation>
+    </message>
+    <message>
+        <source>RAM will change to {}.</source>
+        <translation>Rozmiar pamięci RAM zostanie zmieniony na {}.</translation>
+    </message>
+    <message>
+        <source>VRAM will change to {}.</source>
+        <translation>Rozmiar pamięci VRAM zostanie zmieniony na {}.</translation>
+    </message>
+    <message>
+        <source>Memory size changes will apply when the game is reset.</source>
+        <translation>Zmiany rozmiaru pamięci zostaną zastosowane po zresetowaniu gry.</translation>
     </message>
     <message>
         <source>This save state was created with the following tainted options, and may be unstable.

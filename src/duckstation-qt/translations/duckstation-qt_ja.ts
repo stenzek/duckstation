@@ -3234,11 +3234,6 @@ Current Binding: %s</source>
         <translation>すべて無効化</translation>
     </message>
     <message>
-        <source>Unavailable while RetroAchievements hardcore mode is active.</source>
-        <comment>patch_codes_hardcore_restricted</comment>
-        <translation>RetroAchievements のハードコアモード中は利用できません。</translation>
-    </message>
-    <message>
         <source>Add</source>
         <comment>cheat_codes_add</comment>
         <translation>追加</translation>
@@ -5750,6 +5745,61 @@ Are you sure you want to continue?</source>
         <source>Author: %1$s</source>
         <comment>patch_codes_author</comment>
         <translation>作者: %1$s</translation>
+    </message>
+    <message>
+        <source>Enhanced %1$s Widescreen Rendering</source>
+        <comment>patch_codes_effect_widescreen_aspect_ratio</comment>
+        <translation>%1$s ワイドスクリーンレンダリング強化</translation>
+    </message>
+    <message>
+        <source>%1$s Aspect Ratio</source>
+        <comment>patch_codes_effect_aspect_ratio</comment>
+        <translation>アスペクト比 %1$s</translation>
+    </message>
+    <message>
+        <source>Enhanced Widescreen Rendering</source>
+        <comment>patch_codes_effect_widescreen</comment>
+        <translation>ワイドスクリーンレンダリング強化</translation>
+    </message>
+    <message>
+        <source>Enabled by PGXP</source>
+        <comment>patch_codes_effect_pgxp</comment>
+        <translation>PGXP と連動</translation>
+    </message>
+    <message>
+        <source>Enabled by PGXP Depth Buffer</source>
+        <comment>patch_codes_effect_pgxp_depth</comment>
+        <translation>PGXP 深度バッファーと連動</translation>
+    </message>
+    <message>
+        <source>Enables %1$s RAM</source>
+        <comment>patch_codes_effect_ram_size</comment>
+        <translation>RAM を %1$s に拡張</translation>
+    </message>
+    <message>
+        <source>Enables %1$s VRAM</source>
+        <comment>patch_codes_effect_vram_size</comment>
+        <translation>VRAM を %1$s に拡張</translation>
+    </message>
+    <message>
+        <source>%1$d%% Overclock</source>
+        <comment>patch_codes_effect_overclock</comment>
+        <translation>%1$d%% オーバークロック</translation>
+    </message>
+    <message>
+        <source>Enables PGXP Projection Precision</source>
+        <comment>patch_codes_effect_pgxp_projection_precision</comment>
+        <translation>PGXP の投影精度維持を有効化</translation>
+    </message>
+    <message>
+        <source>Enables Idle Timeout Scaling</source>
+        <comment>patch_codes_effect_vsync_timeout_scaling</comment>
+        <translation>アイドルタイムアウトの調整を有効化</translation>
+    </message>
+    <message>
+        <source>Restricted in Hardcore Mode</source>
+        <comment>patch_codes_effect_hardcore_restricted</comment>
+        <translation>ハードコアモードで制限</translation>
     </message>
     <message>
         <source>Search codes</source>
@@ -9700,6 +9750,17 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
         <translation>自動 (フレーム開始時)</translation>
     </message>
     <message numerus="yes">
+        <source>%n game patches need more RAM/VRAM than is installed.</source>
+        <comment>OSD Message</comment>
+        <translation>
+            <numerusform>%n 個のゲームパッチには、現在搭載されている量よりも多くの RAM/VRAM が必要です。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Restart the game to enable them.</source>
+        <translation>有効にするにはゲームを再起動してください。</translation>
+    </message>
+    <message numerus="yes">
         <source>%n game patches are active.</source>
         <comment>OSD Message</comment>
         <translation>
@@ -9995,10 +10056,6 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
 </context>
 <context>
     <name>ControllerBindingWidget</name>
-    <message>
-        <source>Controller Type</source>
-        <translation>コントローラータイプ</translation>
-    </message>
     <message>
         <source>Bindings</source>
         <translation>割り当て</translation>
@@ -13454,6 +13511,10 @@ You cannot undo this action.</source>
         <translation>Discord サーバー</translation>
     </message>
     <message>
+        <source>Displays only the game title in the list, instead of the title and game information.</source>
+        <translation>一覧にゲームのタイトルと情報を表示する代わりに、タイトルのみを表示します。</translation>
+    </message>
+    <message>
         <source>Displays popup messages on events such as achievement unlocks and leaderboard submissions.</source>
         <translation>実績の解除やリーダーボードへのスコア送信などのイベント時に、ポップアップメッセージを表示します。</translation>
     </message>
@@ -14358,10 +14419,6 @@ You cannot undo this action.</source>
     <message>
         <source>Display Area</source>
         <translation>表示領域</translation>
-    </message>
-    <message>
-        <source>Displays only the game title in the list, instead of the title and serial/file name.</source>
-        <translation>リストにタイトルとシリアル/ファイル名ではなく、ゲームタイトルのみを表示します。</translation>
     </message>
     <message>
         <source>DuckStation is a free simulator/emulator of the Sony PlayStation(TM) console, focusing on playability, speed, and long-term maintainability.</source>
@@ -18201,6 +18258,14 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>PGXP ジオメトリ補正が有効なときに自動で有効になります。</translation>
     </message>
     <message>
+        <source>Enabled by PGXP Depth Buffer</source>
+        <translation>PGXP 深度バッファーと連動</translation>
+    </message>
+    <message>
+        <source>Automatically enabled when the PGXP depth buffer is enabled.</source>
+        <translation>PGXP 深度バッファーが有効な場合、自動的に有効になります。</translation>
+    </message>
+    <message>
         <source>Enables %1 RAM</source>
         <translation>RAM を %1 に拡張</translation>
     </message>
@@ -20314,6 +20379,10 @@ Shift+クリックで複数のバインドを設定します。</translation>
     <message>
         <source>Right-click to remove binding.</source>
         <translation>右クリックでバインドを削除します。</translation>
+    </message>
+    <message>
+        <source>Unbound</source>
+        <translation>未割り当て</translation>
     </message>
     <message>
         <source>No binding set.</source>
@@ -26963,6 +27032,18 @@ Token generated %2</source>
         <comment>Taint</comment>
         <translation>拡張 VRAM</translation>
     </message>
+    <message>
+        <source>RAM changed to {}.</source>
+        <translation>RAM を {} に変更しました。</translation>
+    </message>
+    <message>
+        <source>VRAM changed to {}.</source>
+        <translation>VRAM を {} に変更しました。</translation>
+    </message>
+    <message>
+        <source>Memory size changed.</source>
+        <translation>メモリーサイズを変更しました。</translation>
+    </message>
     <message numerus="yes">
         <source>You cannot pause until another %n second(s) have passed.</source>
         <translation>
@@ -27140,6 +27221,18 @@ SBIファイルの名前はディスクイメージの名前と一致させて�
     <message>
         <source>No disc found for serial {}.</source>
         <translation>シリアル{}のディスクが見つかりません。</translation>
+    </message>
+    <message>
+        <source>RAM will change to {}.</source>
+        <translation>RAM は {} に変更されます。</translation>
+    </message>
+    <message>
+        <source>VRAM will change to {}.</source>
+        <translation>VRAM は {} に変更されます。</translation>
+    </message>
+    <message>
+        <source>Memory size changes will apply when the game is reset.</source>
+        <translation>メモリーサイズの変更は、ゲームをリセットすると適用されます。</translation>
     </message>
     <message>
         <source>This save state was created with the following tainted options, and may be unstable.

@@ -5482,6 +5482,61 @@ Vuoi davvero continuare?</translation>
         <translation>Disabilita tutte le patch attualmente abilitate per questo gioco.</translation>
     </message>
     <message>
+        <source>Enhanced %1$s Widescreen Rendering</source>
+        <comment>patch_codes_effect_widescreen_aspect_ratio</comment>
+        <translation>Rendering widescreen %1$s migliorato</translation>
+    </message>
+    <message>
+        <source>%1$s Aspect Ratio</source>
+        <comment>patch_codes_effect_aspect_ratio</comment>
+        <translation>Rapporto d’aspetto %1$s</translation>
+    </message>
+    <message>
+        <source>Enhanced Widescreen Rendering</source>
+        <comment>patch_codes_effect_widescreen</comment>
+        <translation>Rendering widescreen migliorato</translation>
+    </message>
+    <message>
+        <source>Enabled by PGXP</source>
+        <comment>patch_codes_effect_pgxp</comment>
+        <translation>Abilitato da PGXP</translation>
+    </message>
+    <message>
+        <source>Enabled by PGXP Depth Buffer</source>
+        <comment>patch_codes_effect_pgxp_depth</comment>
+        <translation>Abilitato dal buffer di profondità PGXP</translation>
+    </message>
+    <message>
+        <source>Enables %1$s RAM</source>
+        <comment>patch_codes_effect_ram_size</comment>
+        <translation>Abilita %1$s di RAM</translation>
+    </message>
+    <message>
+        <source>Enables %1$s VRAM</source>
+        <comment>patch_codes_effect_vram_size</comment>
+        <translation>Abilita %1$s di VRAM</translation>
+    </message>
+    <message>
+        <source>%1$d%% Overclock</source>
+        <comment>patch_codes_effect_overclock</comment>
+        <translation>Overclock al %1$d%%</translation>
+    </message>
+    <message>
+        <source>Enables PGXP Projection Precision</source>
+        <comment>patch_codes_effect_pgxp_projection_precision</comment>
+        <translation>Abilita la conservazione della precisione di proiezione PGXP</translation>
+    </message>
+    <message>
+        <source>Enables Idle Timeout Scaling</source>
+        <comment>patch_codes_effect_vsync_timeout_scaling</comment>
+        <translation>Abilita l’adattamento del tempo di attesa del blanking verticale</translation>
+    </message>
+    <message>
+        <source>Restricted in Hardcore Mode</source>
+        <comment>patch_codes_effect_hardcore_restricted</comment>
+        <translation>Limitato in modalità Hardcore</translation>
+    </message>
+    <message>
         <source>Search codes</source>
         <comment>cheat_codes_search</comment>
         <translation>Cerca codici</translation>
@@ -7865,11 +7920,6 @@ Vuoi importarne una ora?</translation>
         <translation>Puoi aggiungere altre immagini di sovrapposizione del bordo in %1$s.</translation>
     </message>
     <message>
-        <source>Unavailable while RetroAchievements hardcore mode is active.</source>
-        <comment>patch_codes_hardcore_restricted</comment>
-        <translation>Non disponibile mentre è attiva la modalità Hardcore di RetroAchievements.</translation>
-    </message>
-    <message>
         <source>Content verification could not be completed.</source>
         <comment>game_verification_failed_to_run</comment>
         <translation>Impossibile completare la verifica dei contenuti.</translation>
@@ -9754,6 +9804,18 @@ Il trucco non funzionerà come previsto. Vuoi continuare?</translation>
         <translation>Automatico (inizio fotogramma)</translation>
     </message>
     <message numerus="yes">
+        <source>%n game patches need more RAM/VRAM than is installed.</source>
+        <comment>OSD Message</comment>
+        <translation>
+            <numerusform>%n patch del gioco richiede più RAM/VRAM di quella installata.</numerusform>
+            <numerusform>%n patch del gioco richiedono più RAM/VRAM di quella installata.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Restart the game to enable them.</source>
+        <translation>Riavvia il gioco per abilitarle.</translation>
+    </message>
+    <message numerus="yes">
         <source>%n game patches are active.</source>
         <comment>OSD Message</comment>
         <translation>
@@ -9969,11 +10031,11 @@ Il trucco non funzionerà come previsto. Vuoi continuare?</translation>
     </message>
     <message>
         <source>When enabled, the emulated hardware runs at the selected percentage of its normal clock speed. Values below 100% underclock the console.</source>
-        <translation>Quando questa opzione è attiva, l'hardware emulato funziona alla percentuale selezionata della sua normale frequenza di clock. Con valori inferiori al 100% si riduce la frequenza della console.</translation>
+        <translation>Quando questa opzione è attiva, l&apos;hardware emulato funziona alla percentuale selezionata della sua normale frequenza di clock. Con valori inferiori al 100% si riduce la frequenza della console.</translation>
     </message>
     <message>
         <source>Selects the percentage of the normal clock speed the emulated hardware will run at. Choose a preset or type any value from 10% to 1000%.</source>
-        <translation>Imposta la percentuale della normale frequenza di clock a cui funziona l'hardware emulato. Scegli un valore preimpostato o immetti un valore compreso tra il 10% e il 1000%.</translation>
+        <translation>Imposta la percentuale della normale frequenza di clock a cui funziona l&apos;hardware emulato. Scegli un valore preimpostato o immetti un valore compreso tra il 10% e il 1000%.</translation>
     </message>
     <message>
         <source>Checked</source>
@@ -10053,10 +10115,6 @@ Il trucco non funzionerà come previsto. Vuoi continuare?</translation>
 </context>
 <context>
     <name>ControllerBindingWidget</name>
-    <message>
-        <source>Controller Type</source>
-        <translation>Tipo di controller</translation>
-    </message>
     <message>
         <source>Bindings</source>
         <translation>Associazioni</translation>
@@ -13400,6 +13458,10 @@ Fai clic su Ripristina per tornare al numero di serie rilevato nell&apos;immagin
         <translation>Server Discord</translation>
     </message>
     <message>
+        <source>Displays only the game title in the list, instead of the title and game information.</source>
+        <translation>Mostra solo il titolo del gioco nell’elenco, anziché il titolo e le informazioni sul gioco.</translation>
+    </message>
+    <message>
         <source>Displays popup messages on events such as achievement unlocks and leaderboard submissions.</source>
         <translation>Mostra messaggi popup su eventi quali lo sblocco degli obiettivi e gli invii alle classifiche.</translation>
     </message>
@@ -14468,10 +14530,6 @@ Questa azione non può essere annullata.</translation>
     <message>
         <source>Display Area</source>
         <translation>Area dello schermo</translation>
-    </message>
-    <message>
-        <source>Displays only the game title in the list, instead of the title and serial/file name.</source>
-        <translation>Mostra nell&apos;elenco solo il titolo del gioco, senza il numero di serie o il nome del file.</translation>
     </message>
     <message>
         <source>Dithering</source>
@@ -18261,15 +18319,15 @@ Cercare ricorsivamente richiede più tempo, ma permette di identificare file anc
     </message>
     <message>
         <source>Automatically enabled when widescreen rendering is enabled and the aspect ratio is %1.</source>
-        <translation>Si abilita automaticamente se il rendering widescreen è attivo e il rapporto d'aspetto è %1.</translation>
+        <translation>Si abilita automaticamente se il rendering widescreen è attivo e il rapporto d&apos;aspetto è %1.</translation>
     </message>
     <message>
         <source>%1 Aspect Ratio</source>
-        <translation>Rapporto d'aspetto %1</translation>
+        <translation>Rapporto d&apos;aspetto %1</translation>
     </message>
     <message>
         <source>Sets the aspect ratio to %1 when enabled.</source>
-        <translation>Imposta il rapporto d'aspetto su %1 quando la patch è abilitata.</translation>
+        <translation>Imposta il rapporto d&apos;aspetto su %1 quando la patch è abilitata.</translation>
     </message>
     <message>
         <source>Enhanced Widescreen Rendering</source>
@@ -18286,6 +18344,14 @@ Cercare ricorsivamente richiede più tempo, ma permette di identificare file anc
     <message>
         <source>Automatically enabled when PGXP geometry correction is enabled.</source>
         <translation>Si abilita automaticamente quando la correzione della geometria PGXP è attiva.</translation>
+    </message>
+    <message>
+        <source>Enabled by PGXP Depth Buffer</source>
+        <translation>Abilitato dal buffer di profondità PGXP</translation>
+    </message>
+    <message>
+        <source>Automatically enabled when the PGXP depth buffer is enabled.</source>
+        <translation>Abilitato automaticamente quando il buffer di profondità PGXP è abilitato.</translation>
     </message>
     <message>
         <source>Enables %1 RAM</source>
@@ -20419,6 +20485,10 @@ Fai clic tenendo premuto Maiusc per impostare più associazioni.</translation>
     <message>
         <source>Right-click to remove binding.</source>
         <translation>Fai clic con il pulsante destro per rimuovere l&apos;associazione.</translation>
+    </message>
+    <message>
+        <source>Unbound</source>
+        <translation>Non assegnato</translation>
     </message>
     <message>
         <source>No binding set.</source>
@@ -27222,6 +27292,18 @@ Il nome del file SBI deve coincidere con quello dell&apos;immagine del disco.</t
         <translation>Non c&apos;è alcun disco precedente a cui passare.</translation>
     </message>
     <message>
+        <source>RAM changed to {}.</source>
+        <translation>RAM modificata a {}.</translation>
+    </message>
+    <message>
+        <source>VRAM changed to {}.</source>
+        <translation>VRAM modificata a {}.</translation>
+    </message>
+    <message>
+        <source>Memory size changed.</source>
+        <translation>Dimensione della memoria modificata.</translation>
+    </message>
+    <message>
         <source>Slot {}: {}</source>
         <translation>Slot {}: {}</translation>
     </message>
@@ -27236,6 +27318,18 @@ Il nome del file SBI deve coincidere con quello dell&apos;immagine del disco.</t
     <message>
         <source>No disc found for serial {}.</source>
         <translation>Nessun disco trovato per il seriale {}.</translation>
+    </message>
+    <message>
+        <source>RAM will change to {}.</source>
+        <translation>La RAM verrà modificata a {}.</translation>
+    </message>
+    <message>
+        <source>VRAM will change to {}.</source>
+        <translation>La VRAM verrà modificata a {}.</translation>
+    </message>
+    <message>
+        <source>Memory size changes will apply when the game is reset.</source>
+        <translation>Le modifiche alla dimensione della memoria verranno applicate al ripristino del gioco.</translation>
     </message>
     <message>
         <source>This save state was created with the following tainted options, and may be unstable.

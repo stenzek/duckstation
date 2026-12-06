@@ -1372,7 +1372,7 @@ Messages non lus : {}</translation>
     </message>
     <message>
         <source>Emulates the original Dual Analog controller, which lacks the configuration mode and vibration of the DualShock. Games cannot switch or lock analog mode, or use vibration.</source>
-        <translation>Émule la manette Dual Analog d'origine, qui ne dispose ni du mode de configuration ni des vibrations de la manette DualShock. Les jeux ne peuvent ni changer ni verrouiller le mode analogique, ni déclencher de vibrations.</translation>
+        <translation>Émule la manette Dual Analog d&apos;origine, qui ne dispose ni du mode de configuration ni des vibrations de la manette DualShock. Les jeux ne peuvent ni changer ni verrouiller le mode analogique, ni déclencher de vibrations.</translation>
     </message>
     <message>
         <source>Use Left Analog for D-Pad in Digital Mode</source>
@@ -3257,11 +3257,6 @@ Affectation actuelle : %s</translation>
         <translation>Tout désactiver</translation>
     </message>
     <message>
-        <source>Unavailable while RetroAchievements hardcore mode is active.</source>
-        <comment>patch_codes_hardcore_restricted</comment>
-        <translation>Indisponible lorsque le mode hardcore de RetroAchievements est actif.</translation>
-    </message>
-    <message>
         <source>Add</source>
         <comment>cheat_codes_add</comment>
         <translation>Ajouter</translation>
@@ -4517,7 +4512,7 @@ Affectation actuelle : %s</translation>
     <message>
         <source>Move Screen</source>
         <comment>touchscreen_controller_move_screen</comment>
-        <translation>Déplacer l'écran</translation>
+        <translation>Déplacer l&apos;écran</translation>
     </message>
     <message>
         <source>Move Left</source>
@@ -5781,6 +5776,61 @@ Voulez-vous vraiment continuer ?</translation>
         <translation>Auteur : %1$s</translation>
     </message>
     <message>
+        <source>Enhanced %1$s Widescreen Rendering</source>
+        <comment>patch_codes_effect_widescreen_aspect_ratio</comment>
+        <translation>Rendu écran large amélioré en %1$s</translation>
+    </message>
+    <message>
+        <source>%1$s Aspect Ratio</source>
+        <comment>patch_codes_effect_aspect_ratio</comment>
+        <translation>Format d'image %1$s</translation>
+    </message>
+    <message>
+        <source>Enhanced Widescreen Rendering</source>
+        <comment>patch_codes_effect_widescreen</comment>
+        <translation>Rendu écran large amélioré</translation>
+    </message>
+    <message>
+        <source>Enabled by PGXP</source>
+        <comment>patch_codes_effect_pgxp</comment>
+        <translation>Activé par PGXP</translation>
+    </message>
+    <message>
+        <source>Enabled by PGXP Depth Buffer</source>
+        <comment>patch_codes_effect_pgxp_depth</comment>
+        <translation>Activé par le tampon de profondeur PGXP</translation>
+    </message>
+    <message>
+        <source>Enables %1$s RAM</source>
+        <comment>patch_codes_effect_ram_size</comment>
+        <translation>Active %1$s de RAM</translation>
+    </message>
+    <message>
+        <source>Enables %1$s VRAM</source>
+        <comment>patch_codes_effect_vram_size</comment>
+        <translation>Active %1$s de VRAM</translation>
+    </message>
+    <message>
+        <source>%1$d%% Overclock</source>
+        <comment>patch_codes_effect_overclock</comment>
+        <translation>Surcadençage à %1$d%%</translation>
+    </message>
+    <message>
+        <source>Enables PGXP Projection Precision</source>
+        <comment>patch_codes_effect_pgxp_projection_precision</comment>
+        <translation>Préserve la précision de projection PGXP</translation>
+    </message>
+    <message>
+        <source>Enables Idle Timeout Scaling</source>
+        <comment>patch_codes_effect_vsync_timeout_scaling</comment>
+        <translation>Active la mise à l'échelle du délai d'attente du retour vertical</translation>
+    </message>
+    <message>
+        <source>Restricted in Hardcore Mode</source>
+        <comment>patch_codes_effect_hardcore_restricted</comment>
+        <translation>Restreint en mode Hardcore</translation>
+    </message>
+    <message>
         <source>Search codes</source>
         <comment>cheat_codes_search</comment>
         <translation>Rechercher des codes</translation>
@@ -6611,7 +6661,7 @@ Les jeux multipistes au format bin nécessitent une feuille CUE (.cue) pour dém
     <message>
         <source>Loads replacement textures in the background, reducing stuttering at runtime. The original texture is shown for a few frames until the replacement has loaded.</source>
         <comment>settings_summary_async_texture_loading</comment>
-        <translation>Charge les textures de remplacement en arrière-plan pour réduire les saccades en cours de jeu. La texture d'origine reste affichée pendant quelques images, le temps de charger la texture de remplacement.</translation>
+        <translation>Charge les textures de remplacement en arrière-plan pour réduire les saccades en cours de jeu. La texture d&apos;origine reste affichée pendant quelques images, le temps de charger la texture de remplacement.</translation>
     </message>
     <message>
         <source>Enable Texture Dumping</source>
@@ -9733,6 +9783,18 @@ L&apos;utilisation de ce code de triche ne fonctionnera pas comme prévu. Voulez
         <translation>Automatique (début d&apos;image)</translation>
     </message>
     <message numerus="yes">
+        <source>%n game patches need more RAM/VRAM than is installed.</source>
+        <comment>OSD Message</comment>
+        <translation>
+            <numerusform>%n correctif de jeu nécessite plus de RAM/VRAM que la quantité installée.</numerusform>
+            <numerusform>%n correctifs de jeu nécessitent plus de RAM/VRAM que la quantité installée.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Restart the game to enable them.</source>
+        <translation>Redémarrez le jeu pour les activer.</translation>
+    </message>
+    <message numerus="yes">
         <source>%n game patches are active.</source>
         <comment>OSD Message</comment>
         <translation>
@@ -9816,7 +9878,7 @@ L&apos;utilisation de ce code de triche ne fonctionnera pas comme prévu. Voulez
     </message>
     <message>
         <source>Enable Overclock</source>
-        <translation>Activer l'overclocking</translation>
+        <translation>Activer l&apos;overclocking</translation>
     </message>
     <message>
         <source>CD-ROM Emulation</source>
@@ -9981,11 +10043,11 @@ L&apos;utilisation de ce code de triche ne fonctionnera pas comme prévu. Voulez
     </message>
     <message>
         <source>When enabled, the emulated hardware runs at the selected percentage of its normal clock speed. Values below 100% underclock the console.</source>
-        <translation>Lorsque cette option est activée, le matériel émulé fonctionne au pourcentage sélectionné de sa fréquence d'horloge normale. Les valeurs inférieures à 100 % réduisent la fréquence de la console.</translation>
+        <translation>Lorsque cette option est activée, le matériel émulé fonctionne au pourcentage sélectionné de sa fréquence d&apos;horloge normale. Les valeurs inférieures à 100 % réduisent la fréquence de la console.</translation>
     </message>
     <message>
         <source>Selects the percentage of the normal clock speed the emulated hardware will run at. Choose a preset or type any value from 10% to 1000%.</source>
-        <translation>Définit le pourcentage de la fréquence d'horloge normale auquel le matériel émulé fonctionnera. Choisissez une valeur prédéfinie ou saisissez une valeur comprise entre 10 % et 1000 %.</translation>
+        <translation>Définit le pourcentage de la fréquence d&apos;horloge normale auquel le matériel émulé fonctionnera. Choisissez une valeur prédéfinie ou saisissez une valeur comprise entre 10 % et 1000 %.</translation>
     </message>
     <message>
         <source>CD-ROM Seek Speedup</source>
@@ -10033,10 +10095,6 @@ L&apos;utilisation de ce code de triche ne fonctionnera pas comme prévu. Voulez
 </context>
 <context>
     <name>ControllerBindingWidget</name>
-    <message>
-        <source>Controller Type</source>
-        <translation>Type de manette</translation>
-    </message>
     <message>
         <source>Bindings</source>
         <translation>Mappage des boutons</translation>
@@ -13204,10 +13262,6 @@ Vous ne pourrez pas annuler cette action.</translation>
         <translation>Zone d&apos;affichage</translation>
     </message>
     <message>
-        <source>Displays only the game title in the list, instead of the title and serial/file name.</source>
-        <translation>Affiche uniquement le titre du jeu dans la liste, au lieu du titre et du numéro de série/nom de fichier.</translation>
-    </message>
-    <message>
         <source>DuckStation is a free simulator/emulator of the Sony PlayStation(TM) console, focusing on playability, speed, and long-term maintainability.</source>
         <translation>DuckStation est un simulateur/émulateur gratuit de la console Sony PlayStation(TM), axé sur la jouabilité, la vitesse et la maintenabilité à long terme.</translation>
     </message>
@@ -14842,6 +14896,10 @@ Vous ne pouvez pas annuler cette action.</translation>
     <message>
         <source>Discord Server</source>
         <translation>Serveur Discord</translation>
+    </message>
+    <message>
+        <source>Displays only the game title in the list, instead of the title and game information.</source>
+        <translation>Affiche uniquement le titre du jeu dans la liste, au lieu du titre et des informations du jeu.</translation>
     </message>
     <message>
         <source>Displays popup messages on events such as achievement unlocks and leaderboard submissions.</source>
@@ -17301,7 +17359,7 @@ Voulez-vous activer les codes de triche maintenant ?</translation>
     </message>
     <message>
         <source>No cheats are available for this game.</source>
-        <translation>Aucun cheat n'est disponible pour ce jeu.</translation>
+        <translation>Aucun cheat n&apos;est disponible pour ce jeu.</translation>
     </message>
     <message>
         <source>PCSXR Cheat Files (*.cht);;All Files (*.*)</source>
@@ -18224,15 +18282,15 @@ L&apos;analyse récursive prend plus de temps, mais elle permet d&apos;identifie
     </message>
     <message>
         <source>Automatically enabled when widescreen rendering is enabled and the aspect ratio is %1.</source>
-        <translation>S'active automatiquement si le rendu écran large est activé et que le format d'image est %1.</translation>
+        <translation>S&apos;active automatiquement si le rendu écran large est activé et que le format d&apos;image est %1.</translation>
     </message>
     <message>
         <source>%1 Aspect Ratio</source>
-        <translation>Format d'image %1</translation>
+        <translation>Format d&apos;image %1</translation>
     </message>
     <message>
         <source>Sets the aspect ratio to %1 when enabled.</source>
-        <translation>Règle le format d'image sur %1 lorsque le correctif est activé.</translation>
+        <translation>Règle le format d&apos;image sur %1 lorsque le correctif est activé.</translation>
     </message>
     <message>
         <source>Enhanced Widescreen Rendering</source>
@@ -18248,7 +18306,15 @@ L&apos;analyse récursive prend plus de temps, mais elle permet d&apos;identifie
     </message>
     <message>
         <source>Automatically enabled when PGXP geometry correction is enabled.</source>
-        <translation>S'active automatiquement lorsque la correction de géométrie PGXP est activée.</translation>
+        <translation>S&apos;active automatiquement lorsque la correction de géométrie PGXP est activée.</translation>
+    </message>
+    <message>
+        <source>Enabled by PGXP Depth Buffer</source>
+        <translation>Activé par le tampon de profondeur PGXP</translation>
+    </message>
+    <message>
+        <source>Automatically enabled when the PGXP depth buffer is enabled.</source>
+        <translation>Activé automatiquement lorsque le tampon de profondeur PGXP est activé.</translation>
     </message>
     <message>
         <source>Enables %1 RAM</source>
@@ -18284,11 +18350,11 @@ L&apos;analyse récursive prend plus de temps, mais elle permet d&apos;identifie
     </message>
     <message>
         <source>Enables Idle Timeout Scaling</source>
-        <translation>Ajuste le délai d'attente du retour vertical</translation>
+        <translation>Ajuste le délai d&apos;attente du retour vertical</translation>
     </message>
     <message>
         <source>Enables idle fast forwarding and idle timeout scaling when enabled.</source>
-        <translation>Accélère les boucles d'attente du CPU et ajuste le délai d'attente du retour vertical lorsque le correctif est activé.</translation>
+        <translation>Accélère les boucles d&apos;attente du CPU et ajuste le délai d&apos;attente du retour vertical lorsque le correctif est activé.</translation>
     </message>
     <message>
         <source>Restricted in Hardcore Mode</source>
@@ -19316,7 +19382,7 @@ L&apos;analyse récursive prend plus de temps, mais elle permet d&apos;identifie
     </message>
     <message>
         <source>Loads replacement textures in the background, reducing stuttering at runtime. The original texture is shown for a few frames until the replacement has loaded.</source>
-        <translation>Charge les textures de remplacement en arrière-plan pour réduire les saccades en cours de jeu. La texture d'origine reste affichée pendant quelques images, le temps de charger la texture de remplacement.</translation>
+        <translation>Charge les textures de remplacement en arrière-plan pour réduire les saccades en cours de jeu. La texture d&apos;origine reste affichée pendant quelques images, le temps de charger la texture de remplacement.</translation>
     </message>
     <message>
         <source>Enable Texture Replacements</source>
@@ -20377,6 +20443,10 @@ Shift+clic pour définir plusieurs assignations.</translation>
     <message>
         <source>Right-click to remove binding.</source>
         <translation>Clic droit pour supprimer l&apos;assignation.</translation>
+    </message>
+    <message>
+        <source>Unbound</source>
+        <translation>Non assigné</translation>
     </message>
     <message>
         <source>No binding set.</source>
@@ -24228,7 +24298,7 @@ Erreur : {1}</translation>
     </message>
     <message>
         <source>Card {}: Not in system, creating temporary card.</source>
-        <translation>Carte {} : absente de la console, création d'une carte temporaire.</translation>
+        <translation>Carte {} : absente de la console, création d&apos;une carte temporaire.</translation>
     </message>
     <message>
         <source>Card {}: Not in system, ignoring card.</source>
@@ -24236,19 +24306,19 @@ Erreur : {1}</translation>
     </message>
     <message>
         <source>Card {}: Data does not match, simulating replugging.</source>
-        <translation>Carte {} : les données diffèrent, simulation d'une réinsertion.</translation>
+        <translation>Carte {} : les données diffèrent, simulation d&apos;une réinsertion.</translation>
     </message>
     <message>
         <source>Card {}: Not in save state, removing card.</source>
-        <translation>Carte {} : absente de l'état sauvegardé, retrait de la carte.</translation>
+        <translation>Carte {} : absente de l&apos;état sauvegardé, retrait de la carte.</translation>
     </message>
     <message>
         <source>Card {}: Not in save state, replugging card.</source>
-        <translation>Carte {} : absente de l'état sauvegardé, réinsertion de la carte.</translation>
+        <translation>Carte {} : absente de l&apos;état sauvegardé, réinsertion de la carte.</translation>
     </message>
     <message>
         <source>Memory cards changed by save state.</source>
-        <translation>L'état sauvegardé a changé les cartes mémoire.</translation>
+        <translation>L&apos;état sauvegardé a changé les cartes mémoire.</translation>
     </message>
 </context>
 <context>
@@ -27002,6 +27072,18 @@ Souhaitez-vous continuer ?</translation>
         <comment>Taint</comment>
         <translation>VRAM étendue</translation>
     </message>
+    <message>
+        <source>RAM changed to {}.</source>
+        <translation>La RAM est passée à {}.</translation>
+    </message>
+    <message>
+        <source>VRAM changed to {}.</source>
+        <translation>La VRAM est passée à {}.</translation>
+    </message>
+    <message>
+        <source>Memory size changed.</source>
+        <translation>La taille de la mémoire a changé.</translation>
+    </message>
     <message numerus="yes">
         <source>You cannot pause until another %n second(s) have passed.</source>
         <translation>
@@ -27195,6 +27277,18 @@ Le nom du fichier SBI doit correspondre au nom de l&apos;image disque.</translat
     <message>
         <source>No disc found for serial {}.</source>
         <translation>Aucun disque trouvé pour le numéro de série {}.</translation>
+    </message>
+    <message>
+        <source>RAM will change to {}.</source>
+        <translation>La RAM passera à {}.</translation>
+    </message>
+    <message>
+        <source>VRAM will change to {}.</source>
+        <translation>La VRAM passera à {}.</translation>
+    </message>
+    <message>
+        <source>Memory size changes will apply when the game is reset.</source>
+        <translation>Les changements de taille de la mémoire seront appliqués à la réinitialisation du jeu.</translation>
     </message>
     <message>
         <source>This save state was created with the following tainted options, and may be unstable.

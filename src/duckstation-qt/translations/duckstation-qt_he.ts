@@ -3257,11 +3257,6 @@ Current Binding: %s</source>
         <translation>השבתת הכול</translation>
     </message>
     <message>
-        <source>Unavailable while RetroAchievements hardcore mode is active.</source>
-        <comment>patch_codes_hardcore_restricted</comment>
-        <translation>לא זמין כאשר מצב Hardcore של RetroAchievements פעיל.</translation>
-    </message>
-    <message>
         <source>Add</source>
         <comment>cheat_codes_add</comment>
         <translation>הוסף</translation>
@@ -5779,6 +5774,61 @@ Are you sure you want to continue?</source>
         <source>Author: %1$s</source>
         <comment>patch_codes_author</comment>
         <translation>יוצר: %1$s</translation>
+    </message>
+    <message>
+        <source>Enhanced %1$s Widescreen Rendering</source>
+        <comment>patch_codes_effect_widescreen_aspect_ratio</comment>
+        <translation>רינדור משופר במסך רחב ביחס %1$s</translation>
+    </message>
+    <message>
+        <source>%1$s Aspect Ratio</source>
+        <comment>patch_codes_effect_aspect_ratio</comment>
+        <translation>יחס תמונה %1$s</translation>
+    </message>
+    <message>
+        <source>Enhanced Widescreen Rendering</source>
+        <comment>patch_codes_effect_widescreen</comment>
+        <translation>רינדור משופר במסך רחב</translation>
+    </message>
+    <message>
+        <source>Enabled by PGXP</source>
+        <comment>patch_codes_effect_pgxp</comment>
+        <translation>מופעל באמצעות PGXP</translation>
+    </message>
+    <message>
+        <source>Enabled by PGXP Depth Buffer</source>
+        <comment>patch_codes_effect_pgxp_depth</comment>
+        <translation>מופעל באמצעות מאגר העומק של PGXP</translation>
+    </message>
+    <message>
+        <source>Enables %1$s RAM</source>
+        <comment>patch_codes_effect_ram_size</comment>
+        <translation>מאפשר %1$s של RAM</translation>
+    </message>
+    <message>
+        <source>Enables %1$s VRAM</source>
+        <comment>patch_codes_effect_vram_size</comment>
+        <translation>מאפשר %1$s של VRAM</translation>
+    </message>
+    <message>
+        <source>%1$d%% Overclock</source>
+        <comment>patch_codes_effect_overclock</comment>
+        <translation>המהרה ל־%1$d%%</translation>
+    </message>
+    <message>
+        <source>Enables PGXP Projection Precision</source>
+        <comment>patch_codes_effect_pgxp_projection_precision</comment>
+        <translation>מפעיל שימור דיוק ההיטל של PGXP</translation>
+    </message>
+    <message>
+        <source>Enables Idle Timeout Scaling</source>
+        <comment>patch_codes_effect_vsync_timeout_scaling</comment>
+        <translation>מפעיל התאמה של מגבלת זמן ההמתנה במצב סרק</translation>
+    </message>
+    <message>
+        <source>Restricted in Hardcore Mode</source>
+        <comment>patch_codes_effect_hardcore_restricted</comment>
+        <translation>מוגבל במצב Hardcore</translation>
     </message>
     <message>
         <source>Search codes</source>
@@ -9733,6 +9783,18 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
         <translation>אוטומטי (תחילת פריים)</translation>
     </message>
     <message numerus="yes">
+        <source>%n game patches need more RAM/VRAM than is installed.</source>
+        <comment>OSD Message</comment>
+        <translation>
+            <numerusform>תיקון משחק אחד דורש יותר RAM/VRAM מהכמות המותקנת.</numerusform>
+            <numerusform>%n תיקוני משחק דורשים יותר RAM/VRAM מהכמות המותקנת.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Restart the game to enable them.</source>
+        <translation>יש להפעיל מחדש את המשחק כדי להפעיל אותם.</translation>
+    </message>
+    <message numerus="yes">
         <source>%n game patches are active.</source>
         <comment>OSD Message</comment>
         <translation>
@@ -10032,10 +10094,6 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
 </context>
 <context>
     <name>ControllerBindingWidget</name>
-    <message>
-        <source>Controller Type</source>
-        <translation>סוג בקר</translation>
-    </message>
     <message>
         <source>Bindings</source>
         <translation>מיפויים</translation>
@@ -13351,6 +13409,10 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>שרת Discord</translation>
     </message>
     <message>
+        <source>Displays only the game title in the list, instead of the title and game information.</source>
+        <translation>מציג ברשימה רק את שם המשחק, במקום את השם ופרטי המשחק.</translation>
+    </message>
+    <message>
         <source>Displays popup messages on events such as achievement unlocks and leaderboard submissions.</source>
         <translation>מציג הודעות קופצות באירועים כגון פתיחת הישגים ושליחת תוצאות ללוח התוצאות.</translation>
     </message>
@@ -14491,10 +14553,6 @@ You cannot undo this action.</source>
     <message>
         <source>Display Area</source>
         <translation>אזור תצוגה</translation>
-    </message>
-    <message>
-        <source>Displays only the game title in the list, instead of the title and serial/file name.</source>
-        <translation>מציג ברשימה את שם המשחק בלבד, במקום את השם ואת המספר הסידורי/שם הקובץ.</translation>
     </message>
     <message>
         <source>Dithering</source>
@@ -17300,7 +17358,7 @@ Do you want to enable cheats now?</source>
     </message>
     <message>
         <source>No cheats are available for this game.</source>
-        <translation>אין צ'יטים זמינים למשחק זה.</translation>
+        <translation>אין צ&apos;יטים זמינים למשחק זה.</translation>
     </message>
     <message>
         <source>PCSXR Cheat Files (*.cht);;All Files (*.*)</source>
@@ -18248,6 +18306,14 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <source>Automatically enabled when PGXP geometry correction is enabled.</source>
         <translation>מופעל אוטומטית כאשר תיקון הגאומטריה של PGXP מופעל.</translation>
+    </message>
+    <message>
+        <source>Enabled by PGXP Depth Buffer</source>
+        <translation>מופעל באמצעות מאגר העומק של PGXP</translation>
+    </message>
+    <message>
+        <source>Automatically enabled when the PGXP depth buffer is enabled.</source>
+        <translation>מופעל אוטומטית כאשר מאגר העומק של PGXP מופעל.</translation>
     </message>
     <message>
         <source>Enables %1 RAM</source>
@@ -20375,6 +20441,10 @@ Shift-click to set multiple bindings.</source>
     <message>
         <source>Right-click to remove binding.</source>
         <translation>לחיצה ימנית מסירה את המיפוי.</translation>
+    </message>
+    <message>
+        <source>Unbound</source>
+        <translation>לא משויך</translation>
     </message>
     <message>
         <source>No binding set.</source>
@@ -26980,6 +27050,18 @@ Token generated %2</source>
         <comment>Taint</comment>
         <translation>VRAM מורחב</translation>
     </message>
+    <message>
+        <source>RAM changed to {}.</source>
+        <translation>גודל ה־RAM שונה ל־{}.</translation>
+    </message>
+    <message>
+        <source>VRAM changed to {}.</source>
+        <translation>גודל ה־VRAM שונה ל־{}.</translation>
+    </message>
+    <message>
+        <source>Memory size changed.</source>
+        <translation>גודל הזיכרון השתנה.</translation>
+    </message>
     <message numerus="yes">
         <source>You cannot pause until another %n second(s) have passed.</source>
         <translation>
@@ -27193,6 +27275,18 @@ The name of the SBI file must match the name of the disc image.</source>
     <message>
         <source>No disc found for serial {}.</source>
         <translation>לא נמצא תקליטור עבור המספר הסידורי {}.</translation>
+    </message>
+    <message>
+        <source>RAM will change to {}.</source>
+        <translation>גודל ה־RAM ישתנה ל־{}.</translation>
+    </message>
+    <message>
+        <source>VRAM will change to {}.</source>
+        <translation>גודל ה־VRAM ישתנה ל־{}.</translation>
+    </message>
+    <message>
+        <source>Memory size changes will apply when the game is reset.</source>
+        <translation>השינויים בגודל הזיכרון ייכנסו לתוקף עם איפוס המשחק.</translation>
     </message>
     <message>
         <source>This save state was created with the following tainted options, and may be unstable.

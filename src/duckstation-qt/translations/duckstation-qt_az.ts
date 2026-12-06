@@ -3257,11 +3257,6 @@ Cari bağlama: %s</translation>
         <translation>Hamısını Söndür</translation>
     </message>
     <message>
-        <source>Unavailable while RetroAchievements hardcore mode is active.</source>
-        <comment>patch_codes_hardcore_restricted</comment>
-        <translation>RetroAchievements-in Hardkor rejimi aktiv olduqda əlçatan deyil.</translation>
-    </message>
-    <message>
         <source>Add</source>
         <comment>cheat_codes_add</comment>
         <translation>Əlavə et</translation>
@@ -5779,6 +5774,61 @@ Davam etmək istədiyinizə əminsiniz?</translation>
         <source>Author: %1$s</source>
         <comment>patch_codes_author</comment>
         <translation>Müəllif: %1$s</translation>
+    </message>
+    <message>
+        <source>Enhanced %1$s Widescreen Rendering</source>
+        <comment>patch_codes_effect_widescreen_aspect_ratio</comment>
+        <translation>Təkmilləşdirilmiş %1$s geniş ekran işlənişi</translation>
+    </message>
+    <message>
+        <source>%1$s Aspect Ratio</source>
+        <comment>patch_codes_effect_aspect_ratio</comment>
+        <translation>%1$s en-boy nisbəti</translation>
+    </message>
+    <message>
+        <source>Enhanced Widescreen Rendering</source>
+        <comment>patch_codes_effect_widescreen</comment>
+        <translation>Təkmilləşdirilmiş geniş ekran işlənişi</translation>
+    </message>
+    <message>
+        <source>Enabled by PGXP</source>
+        <comment>patch_codes_effect_pgxp</comment>
+        <translation>PGXP ilə aktivləşir</translation>
+    </message>
+    <message>
+        <source>Enabled by PGXP Depth Buffer</source>
+        <comment>patch_codes_effect_pgxp_depth</comment>
+        <translation>PGXP dərinlik buferi ilə aktivləşir</translation>
+    </message>
+    <message>
+        <source>Enables %1$s RAM</source>
+        <comment>patch_codes_effect_ram_size</comment>
+        <translation>%1$s RAM-ı aktiv edir</translation>
+    </message>
+    <message>
+        <source>Enables %1$s VRAM</source>
+        <comment>patch_codes_effect_vram_size</comment>
+        <translation>%1$s VRAM-ı aktiv edir</translation>
+    </message>
+    <message>
+        <source>%1$d%% Overclock</source>
+        <comment>patch_codes_effect_overclock</comment>
+        <translation>%1$d%% sürətaşırtma</translation>
+    </message>
+    <message>
+        <source>Enables PGXP Projection Precision</source>
+        <comment>patch_codes_effect_pgxp_projection_precision</comment>
+        <translation>PGXP proyeksiya dəqiqliyinin qorunmasını aktiv edir</translation>
+    </message>
+    <message>
+        <source>Enables Idle Timeout Scaling</source>
+        <comment>patch_codes_effect_vsync_timeout_scaling</comment>
+        <translation>Boşdayanma vaxt həddinin miqyaslanmasını aktiv edir</translation>
+    </message>
+    <message>
+        <source>Restricted in Hardcore Mode</source>
+        <comment>patch_codes_effect_hardcore_restricted</comment>
+        <translation>Hardkor rejimində məhdudlaşdırılıb</translation>
     </message>
     <message>
         <source>Search codes</source>
@@ -9733,6 +9783,18 @@ Bu hiyləni istifadə etsəniz, gözlənildiyi kimi işləməyəcək. Davam etm�
         <translation>Özbaşına (Kadrın Başlanğıcı)</translation>
     </message>
     <message numerus="yes">
+        <source>%n game patches need more RAM/VRAM than is installed.</source>
+        <comment>OSD Message</comment>
+        <translation>
+            <numerusform>%n oyun yaması quraşdırılandan daha çox RAM/VRAM tələb edir.</numerusform>
+            <numerusform>%n oyun yaması quraşdırılandan daha çox RAM/VRAM tələb edir.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Restart the game to enable them.</source>
+        <translation>Onları aktivləşdirmək üçün oyunu yenidən başladın.</translation>
+    </message>
+    <message numerus="yes">
         <source>%n game patches are active.</source>
         <comment>OSD Message</comment>
         <translation>
@@ -10032,10 +10094,6 @@ Bu hiyləni istifadə etsəniz, gözlənildiyi kimi işləməyəcək. Davam etm�
 </context>
 <context>
     <name>ControllerBindingWidget</name>
-    <message>
-        <source>Controller Type</source>
-        <translation>Yönəldən növü</translation>
-    </message>
     <message>
         <source>Bindings</source>
         <translation>Bağlanışlar</translation>
@@ -13707,10 +13765,6 @@ Bu əməliyyatı geri qaytarmaq olmaz.</translation>
         <translation>Ekran sahəsi</translation>
     </message>
     <message>
-        <source>Displays only the game title in the list, instead of the title and serial/file name.</source>
-        <translation>Siyahıda seriya nömrəsini və ya fayl adını göstərmədən yalnız oyunun adını göstərir.</translation>
-    </message>
-    <message>
         <source>Displays popup messages on events such as achievement unlocks and leaderboard submissions.</source>
         <translation>Uğur açılması və öndərlik taxtasına nəticə göndərilməsi kimi hadisələrdə ekranda bildiriş göstərir.</translation>
     </message>
@@ -16117,6 +16171,10 @@ Durum qorunuşunu silib oyunu yenə də başlatmaq istəyirsiniz?</translation>
         <translation>Pəncərənin ölçüsünün dəyişdirilməsini söndür</translation>
     </message>
     <message>
+        <source>Displays only the game title in the list, instead of the title and game information.</source>
+        <translation>Siyahıda oyun adı və məlumatları əvəzinə yalnız oyun adını göstərir.</translation>
+    </message>
+    <message>
         <source>Downloads all locked achievement badges while starting the game. This will reduce delays in the images being shown when unlocking achievements.</source>
         <translation>Oyun başladılarkən hələ açılmamış bütün uğurların simgəciklərini endirir. Bu, uğurlar açıldıqda simgəciklərin göstərilməsindəki gecikməni azaldır.</translation>
     </message>
@@ -18250,6 +18308,14 @@ Alt qovluqları yoxlamaq daha çox vaxt aparır, amma onların içindəki faylla
         <translation>PGXP həndəsə düzəlişi aktiv olduqda avtomatik aktivləşir.</translation>
     </message>
     <message>
+        <source>Enabled by PGXP Depth Buffer</source>
+        <translation>PGXP dərinlik buferi ilə aktivləşir</translation>
+    </message>
+    <message>
+        <source>Automatically enabled when the PGXP depth buffer is enabled.</source>
+        <translation>PGXP dərinlik buferi aktiv olduqda avtomatik aktivləşir.</translation>
+    </message>
+    <message>
         <source>Enables %1 RAM</source>
         <translation>%1 RAM-ı aktiv edir</translation>
     </message>
@@ -20375,6 +20441,10 @@ Bir neçə bağlanış qurmaq üçün Shift düyməsini basılı saxlayıb klikl
     <message>
         <source>Right-click to remove binding.</source>
         <translation>Bağlanışı silmək üçün sağ düymə ilə klikləyin.</translation>
+    </message>
+    <message>
+        <source>Unbound</source>
+        <translation>Təyin edilməyib</translation>
     </message>
     <message>
         <source>No binding set.</source>
@@ -27315,6 +27385,18 @@ SBI faylının adı disk görüntüsünün adı ilə eyni olmalıdır.</translat
         <translation>Genişləndirilmiş VRAM</translation>
     </message>
     <message>
+        <source>RAM changed to {}.</source>
+        <translation>RAM {} olaraq dəyişdirildi.</translation>
+    </message>
+    <message>
+        <source>VRAM changed to {}.</source>
+        <translation>VRAM {} olaraq dəyişdirildi.</translation>
+    </message>
+    <message>
+        <source>Memory size changed.</source>
+        <translation>Yaddaş ölçüsü dəyişdirildi.</translation>
+    </message>
+    <message>
         <source>Unknown BIOS</source>
         <translation>Naməlum BIOS</translation>
     </message>
@@ -27389,6 +27471,18 @@ Cari CD görüntüsü istifadə olunur. Bu, qeyri-sabitliyə səbəb ola bilər.
     <message>
         <source>Memory cards changed.</source>
         <translation>Yaddaş kartları dəyişdi.</translation>
+    </message>
+    <message>
+        <source>RAM will change to {}.</source>
+        <translation>RAM {} olaraq dəyişdiriləcək.</translation>
+    </message>
+    <message>
+        <source>VRAM will change to {}.</source>
+        <translation>VRAM {} olaraq dəyişdiriləcək.</translation>
+    </message>
+    <message>
+        <source>Memory size changes will apply when the game is reset.</source>
+        <translation>Yaddaş ölçüsü dəyişiklikləri oyun sıfırlandıqda tətbiq ediləcək.</translation>
     </message>
     <message>
         <source>Memory Card Slot {}</source>

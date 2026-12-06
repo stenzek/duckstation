@@ -3280,11 +3280,6 @@ Current Binding: %s</source>
         <translation>Вимкнути всі</translation>
     </message>
     <message>
-        <source>Unavailable while RetroAchievements hardcore mode is active.</source>
-        <comment>patch_codes_hardcore_restricted</comment>
-        <translation>Недоступно, коли активний хардкорний режим RetroAchievements.</translation>
-    </message>
-    <message>
         <source>Add</source>
         <comment>cheat_codes_add</comment>
         <translation>Додати</translation>
@@ -5808,6 +5803,61 @@ Are you sure you want to continue?</source>
         <source>Author: %1$s</source>
         <comment>patch_codes_author</comment>
         <translation>Автор: %1$s</translation>
+    </message>
+    <message>
+        <source>Enhanced %1$s Widescreen Rendering</source>
+        <comment>patch_codes_effect_widescreen_aspect_ratio</comment>
+        <translation>Покращений широкоекранний рендеринг %1$s</translation>
+    </message>
+    <message>
+        <source>%1$s Aspect Ratio</source>
+        <comment>patch_codes_effect_aspect_ratio</comment>
+        <translation>Співвідношення сторін %1$s</translation>
+    </message>
+    <message>
+        <source>Enhanced Widescreen Rendering</source>
+        <comment>patch_codes_effect_widescreen</comment>
+        <translation>Покращений широкоекранний рендеринг</translation>
+    </message>
+    <message>
+        <source>Enabled by PGXP</source>
+        <comment>patch_codes_effect_pgxp</comment>
+        <translation>Вмикається разом із PGXP</translation>
+    </message>
+    <message>
+        <source>Enabled by PGXP Depth Buffer</source>
+        <comment>patch_codes_effect_pgxp_depth</comment>
+        <translation>Вмикається разом із буфером глибини PGXP</translation>
+    </message>
+    <message>
+        <source>Enables %1$s RAM</source>
+        <comment>patch_codes_effect_ram_size</comment>
+        <translation>Вмикає %1$s RAM</translation>
+    </message>
+    <message>
+        <source>Enables %1$s VRAM</source>
+        <comment>patch_codes_effect_vram_size</comment>
+        <translation>Вмикає %1$s VRAM</translation>
+    </message>
+    <message>
+        <source>%1$d%% Overclock</source>
+        <comment>patch_codes_effect_overclock</comment>
+        <translation>Розгін до %1$d%%</translation>
+    </message>
+    <message>
+        <source>Enables PGXP Projection Precision</source>
+        <comment>patch_codes_effect_pgxp_projection_precision</comment>
+        <translation>Вмикає збереження точності проєкції PGXP</translation>
+    </message>
+    <message>
+        <source>Enables Idle Timeout Scaling</source>
+        <comment>patch_codes_effect_vsync_timeout_scaling</comment>
+        <translation>Вмикає масштабування часу очікування вертикального гасіння</translation>
+    </message>
+    <message>
+        <source>Restricted in Hardcore Mode</source>
+        <comment>patch_codes_effect_hardcore_restricted</comment>
+        <translation>Обмеження в режимі «Хардкору»</translation>
     </message>
     <message>
         <source>Search codes</source>
@@ -9766,6 +9816,19 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
         <translation>Автоматично (на початку кадру)</translation>
     </message>
     <message numerus="yes">
+        <source>%n game patches need more RAM/VRAM than is installed.</source>
+        <comment>OSD Message</comment>
+        <translation>
+            <numerusform>%n патч гри потребує більше RAM/VRAM, ніж установлено.</numerusform>
+            <numerusform>%n патчі гри потребують більше RAM/VRAM, ніж установлено.</numerusform>
+            <numerusform>%n патчів гри потребують більше RAM/VRAM, ніж установлено.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Restart the game to enable them.</source>
+        <translation>Перезапустіть гру, щоб увімкнути їх.</translation>
+    </message>
+    <message numerus="yes">
         <source>%n game patches are active.</source>
         <comment>OSD Message</comment>
         <translation>
@@ -10069,10 +10132,6 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
 </context>
 <context>
     <name>ControllerBindingWidget</name>
-    <message>
-        <source>Controller Type</source>
-        <translation>Тип контролера</translation>
-    </message>
     <message>
         <source>Bindings</source>
         <translation>Прив’язки</translation>
@@ -13742,10 +13801,6 @@ You cannot undo this action.</source>
         <translation>Сервер Discord</translation>
     </message>
     <message>
-        <source>Displays only the game title in the list, instead of the title and serial/file name.</source>
-        <translation>Відображає у списку лише назву гри замість назви разом із серійним номером або ім&apos;ям файлу.</translation>
-    </message>
-    <message>
         <source>Displays popup messages on events such as achievement unlocks and leaderboard submissions.</source>
         <translation>Відображає спливаючі повідомлення про такі події, як розблокування досягнень та надсилання результатів до таблиці лідерів.</translation>
     </message>
@@ -16010,6 +16065,10 @@ Do you want to delete the save state and boot the game anyway?</source>
     <message>
         <source>Depth Bias</source>
         <translation>Зсув глибини</translation>
+    </message>
+    <message>
+        <source>Displays only the game title in the list, instead of the title and game information.</source>
+        <translation>Показує у списку лише назву гри замість назви та відомостей про гру.</translation>
     </message>
     <message>
         <source>Enable Recompiler Idle Loop Fast Forward</source>
@@ -18302,6 +18361,14 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>Вмикається автоматично, якщо ввімкнено коригування геометрії PGXP.</translation>
     </message>
     <message>
+        <source>Enabled by PGXP Depth Buffer</source>
+        <translation>Вмикається разом із буфером глибини PGXP</translation>
+    </message>
+    <message>
+        <source>Automatically enabled when the PGXP depth buffer is enabled.</source>
+        <translation>Автоматично вмикається, коли ввімкнено буфер глибини PGXP.</translation>
+    </message>
+    <message>
         <source>Enables %1 RAM</source>
         <translation>Вмикає %1 ОЗП</translation>
     </message>
@@ -20439,6 +20506,10 @@ Shift-click to set multiple bindings.</source>
     <message>
         <source>Right-click to remove binding.</source>
         <translation>Натисніть праву кнопку миші, щоб видалити прив&apos;язку.</translation>
+    </message>
+    <message>
+        <source>Unbound</source>
+        <translation>Не призначено</translation>
     </message>
     <message>
         <source>No binding set.</source>
@@ -27311,6 +27382,30 @@ Using current CD image, this may result in instability.</source>
     <message>
         <source>Physical Disc</source>
         <translation>Фізичний диск</translation>
+    </message>
+    <message>
+        <source>RAM changed to {}.</source>
+        <translation>Обсяг RAM змінено на {}.</translation>
+    </message>
+    <message>
+        <source>VRAM changed to {}.</source>
+        <translation>Обсяг VRAM змінено на {}.</translation>
+    </message>
+    <message>
+        <source>Memory size changed.</source>
+        <translation>Обсяг пам’яті змінено.</translation>
+    </message>
+    <message>
+        <source>RAM will change to {}.</source>
+        <translation>Обсяг RAM буде змінено на {}.</translation>
+    </message>
+    <message>
+        <source>VRAM will change to {}.</source>
+        <translation>Обсяг VRAM буде змінено на {}.</translation>
+    </message>
+    <message>
+        <source>Memory size changes will apply when the game is reset.</source>
+        <translation>Зміни обсягу пам’яті буде застосовано після скидання гри.</translation>
     </message>
     <message>
         <source>RAM size set to default.</source>

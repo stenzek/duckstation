@@ -3258,11 +3258,6 @@ Huidige toewijzing: %s</translation>
         <translation>Alles uitschakelen</translation>
     </message>
     <message>
-        <source>Unavailable while RetroAchievements hardcore mode is active.</source>
-        <comment>patch_codes_hardcore_restricted</comment>
-        <translation>Niet beschikbaar zolang de hardcoremodus van RetroAchievements actief is.</translation>
-    </message>
-    <message>
         <source>Add</source>
         <comment>cheat_codes_add</comment>
         <translation>Toevoegen</translation>
@@ -5780,6 +5775,61 @@ Weet je zeker dat je wilt doorgaan?</translation>
         <source>Author: %1$s</source>
         <comment>patch_codes_author</comment>
         <translation>Auteur: %1$s</translation>
+    </message>
+    <message>
+        <source>Enhanced %1$s Widescreen Rendering</source>
+        <comment>patch_codes_effect_widescreen_aspect_ratio</comment>
+        <translation>Verbeterde breedbeeldrendering in %1$s</translation>
+    </message>
+    <message>
+        <source>%1$s Aspect Ratio</source>
+        <comment>patch_codes_effect_aspect_ratio</comment>
+        <translation>Beeldverhouding %1$s</translation>
+    </message>
+    <message>
+        <source>Enhanced Widescreen Rendering</source>
+        <comment>patch_codes_effect_widescreen</comment>
+        <translation>Verbeterde breedbeeldrendering</translation>
+    </message>
+    <message>
+        <source>Enabled by PGXP</source>
+        <comment>patch_codes_effect_pgxp</comment>
+        <translation>Ingeschakeld door PGXP</translation>
+    </message>
+    <message>
+        <source>Enabled by PGXP Depth Buffer</source>
+        <comment>patch_codes_effect_pgxp_depth</comment>
+        <translation>Ingeschakeld door de PGXP-dieptebuffer</translation>
+    </message>
+    <message>
+        <source>Enables %1$s RAM</source>
+        <comment>patch_codes_effect_ram_size</comment>
+        <translation>Schakelt %1$s RAM in</translation>
+    </message>
+    <message>
+        <source>Enables %1$s VRAM</source>
+        <comment>patch_codes_effect_vram_size</comment>
+        <translation>Schakelt %1$s VRAM in</translation>
+    </message>
+    <message>
+        <source>%1$d%% Overclock</source>
+        <comment>patch_codes_effect_overclock</comment>
+        <translation>Overklok op %1$d%%</translation>
+    </message>
+    <message>
+        <source>Enables PGXP Projection Precision</source>
+        <comment>patch_codes_effect_pgxp_projection_precision</comment>
+        <translation>Schakelt behoud van PGXP-projectieprecisie in</translation>
+    </message>
+    <message>
+        <source>Enables Idle Timeout Scaling</source>
+        <comment>patch_codes_effect_vsync_timeout_scaling</comment>
+        <translation>Schakelt het schalen van de time-out voor wachten op verticale blanking in</translation>
+    </message>
+    <message>
+        <source>Restricted in Hardcore Mode</source>
+        <comment>patch_codes_effect_hardcore_restricted</comment>
+        <translation>Beperkt in de hardcoremodus</translation>
     </message>
     <message>
         <source>Search codes</source>
@@ -9735,6 +9785,18 @@ Deze cheat gebruiken zal niet het verwachte resultaat opleveren. Wilt u doorgaan
         <translation>Automatisch (begin van frame)</translation>
     </message>
     <message numerus="yes">
+        <source>%n game patches need more RAM/VRAM than is installed.</source>
+        <comment>OSD Message</comment>
+        <translation>
+            <numerusform>%n spelpatch vereist meer RAM/VRAM dan er is geïnstalleerd.</numerusform>
+            <numerusform>%n spelpatches vereisen meer RAM/VRAM dan er is geïnstalleerd.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Restart the game to enable them.</source>
+        <translation>Start het spel opnieuw om ze in te schakelen.</translation>
+    </message>
+    <message numerus="yes">
         <source>%n game patches are active.</source>
         <comment>OSD Message</comment>
         <translation>
@@ -10034,10 +10096,6 @@ Deze cheat gebruiken zal niet het verwachte resultaat opleveren. Wilt u doorgaan
 </context>
 <context>
     <name>ControllerBindingWidget</name>
-    <message>
-        <source>Controller Type</source>
-        <translation>Controllertype</translation>
-    </message>
     <message>
         <source>Bindings</source>
         <translation>Toewijzingen</translation>
@@ -13353,6 +13411,10 @@ Als u op Resetten klikt, wordt het serienummer teruggezet naar de waarde die uit
         <translation>Discord-server</translation>
     </message>
     <message>
+        <source>Displays only the game title in the list, instead of the title and game information.</source>
+        <translation>Toont alleen de speltitel in de lijst, in plaats van de titel en spelinformatie.</translation>
+    </message>
+    <message>
         <source>Displays popup messages on events such as achievement unlocks and leaderboard submissions.</source>
         <translation>Toont pop-upberichten bij gebeurtenissen zoals het behalen van prestaties en het indienen van klassementresultaten.</translation>
     </message>
@@ -14493,10 +14555,6 @@ U kunt deze actie niet ongedaan maken.</translation>
     <message>
         <source>Display Area</source>
         <translation>Weergavegebied</translation>
-    </message>
-    <message>
-        <source>Displays only the game title in the list, instead of the title and serial/file name.</source>
-        <translation>Geeft alleen de gametitel in de lijst weer, in plaats van de titel en serienummer/bestandsnaam.</translation>
     </message>
     <message>
         <source>Dithering</source>
@@ -18252,6 +18310,14 @@ Recursief doorzoeken kost meer tijd, maar zal bestanden in subfolders vinden.</t
         <translation>Wordt automatisch ingeschakeld als PGXP-geometriecorrectie aanstaat.</translation>
     </message>
     <message>
+        <source>Enabled by PGXP Depth Buffer</source>
+        <translation>Ingeschakeld door de PGXP-dieptebuffer</translation>
+    </message>
+    <message>
+        <source>Automatically enabled when the PGXP depth buffer is enabled.</source>
+        <translation>Wordt automatisch ingeschakeld als de PGXP-dieptebuffer is ingeschakeld.</translation>
+    </message>
+    <message>
         <source>Enables %1 RAM</source>
         <translation>Schakelt %1 RAM in</translation>
     </message>
@@ -20377,6 +20443,10 @@ Shift-klik om meerdere bindingen in te stellen.</translation>
     <message>
         <source>Right-click to remove binding.</source>
         <translation>Klik met de rechtermuisknop om de binding te verwijderen.</translation>
+    </message>
+    <message>
+        <source>Unbound</source>
+        <translation>Niet toegewezen</translation>
     </message>
     <message>
         <source>No binding set.</source>
@@ -26982,6 +27052,18 @@ Token gegenereerd %2</translation>
         <comment>Taint</comment>
         <translation>Uitgebreid VRAM</translation>
     </message>
+    <message>
+        <source>RAM changed to {}.</source>
+        <translation>RAM gewijzigd naar {}.</translation>
+    </message>
+    <message>
+        <source>VRAM changed to {}.</source>
+        <translation>VRAM gewijzigd naar {}.</translation>
+    </message>
+    <message>
+        <source>Memory size changed.</source>
+        <translation>Geheugengrootte gewijzigd.</translation>
+    </message>
     <message numerus="yes">
         <source>You cannot pause until another %n second(s) have passed.</source>
         <translation>
@@ -27195,6 +27277,18 @@ De naam van het SBI-bestand moet overeenkomen met de naam van de schijfimage.</t
     <message>
         <source>No disc found for serial {}.</source>
         <translation>Geen schijf gevonden voor serienummer {}.</translation>
+    </message>
+    <message>
+        <source>RAM will change to {}.</source>
+        <translation>RAM wordt gewijzigd naar {}.</translation>
+    </message>
+    <message>
+        <source>VRAM will change to {}.</source>
+        <translation>VRAM wordt gewijzigd naar {}.</translation>
+    </message>
+    <message>
+        <source>Memory size changes will apply when the game is reset.</source>
+        <translation>Wijzigingen in de geheugengrootte worden toegepast wanneer het spel wordt gereset.</translation>
     </message>
     <message>
         <source>This save state was created with the following tainted options, and may be unstable.

@@ -3240,11 +3240,6 @@ Current Binding: %s</source>
         <translation>모두 비활성화</translation>
     </message>
     <message>
-        <source>Unavailable while RetroAchievements hardcore mode is active.</source>
-        <comment>patch_codes_hardcore_restricted</comment>
-        <translation>RetroAchievements 하드코어 모드가 활성화되어 있으면 사용할 수 없습니다.</translation>
-    </message>
-    <message>
         <source>Add</source>
         <comment>cheat_codes_add</comment>
         <translation>추가</translation>
@@ -5756,6 +5751,61 @@ Are you sure you want to continue?</source>
         <source>Author: %1$s</source>
         <comment>patch_codes_author</comment>
         <translation>작성자: %1$s</translation>
+    </message>
+    <message>
+        <source>Enhanced %1$s Widescreen Rendering</source>
+        <comment>patch_codes_effect_widescreen_aspect_ratio</comment>
+        <translation>향상된 %1$s 와이드스크린 렌더링</translation>
+    </message>
+    <message>
+        <source>%1$s Aspect Ratio</source>
+        <comment>patch_codes_effect_aspect_ratio</comment>
+        <translation>%1$s 화면 비율</translation>
+    </message>
+    <message>
+        <source>Enhanced Widescreen Rendering</source>
+        <comment>patch_codes_effect_widescreen</comment>
+        <translation>향상된 와이드스크린 렌더링</translation>
+    </message>
+    <message>
+        <source>Enabled by PGXP</source>
+        <comment>patch_codes_effect_pgxp</comment>
+        <translation>PGXP와 연동</translation>
+    </message>
+    <message>
+        <source>Enabled by PGXP Depth Buffer</source>
+        <comment>patch_codes_effect_pgxp_depth</comment>
+        <translation>PGXP 심도 버퍼와 연동</translation>
+    </message>
+    <message>
+        <source>Enables %1$s RAM</source>
+        <comment>patch_codes_effect_ram_size</comment>
+        <translation>%1$s RAM 활성화</translation>
+    </message>
+    <message>
+        <source>Enables %1$s VRAM</source>
+        <comment>patch_codes_effect_vram_size</comment>
+        <translation>%1$s VRAM 활성화</translation>
+    </message>
+    <message>
+        <source>%1$d%% Overclock</source>
+        <comment>patch_codes_effect_overclock</comment>
+        <translation>%1$d%% 오버클록</translation>
+    </message>
+    <message>
+        <source>Enables PGXP Projection Precision</source>
+        <comment>patch_codes_effect_pgxp_projection_precision</comment>
+        <translation>PGXP 투영 정밀도 유지 활성화</translation>
+    </message>
+    <message>
+        <source>Enables Idle Timeout Scaling</source>
+        <comment>patch_codes_effect_vsync_timeout_scaling</comment>
+        <translation>유휴 시간 초과 조정 활성화</translation>
+    </message>
+    <message>
+        <source>Restricted in Hardcore Mode</source>
+        <comment>patch_codes_effect_hardcore_restricted</comment>
+        <translation>하드코어 모드에서 제한됨</translation>
     </message>
     <message>
         <source>Search codes</source>
@@ -9711,6 +9761,17 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
         <translation>자동 (프레임 시작)</translation>
     </message>
     <message numerus="yes">
+        <source>%n game patches need more RAM/VRAM than is installed.</source>
+        <comment>OSD Message</comment>
+        <translation>
+            <numerusform>%n개의 게임 패치에 현재 설치된 용량보다 많은 RAM/VRAM이 필요합니다.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Restart the game to enable them.</source>
+        <translation>활성화하려면 게임을 다시 시작하세요.</translation>
+    </message>
+    <message numerus="yes">
         <source>%n game patches are active.</source>
         <comment>OSD Message</comment>
         <translation>
@@ -10006,10 +10067,6 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
 </context>
 <context>
     <name>ControllerBindingWidget</name>
-    <message>
-        <source>Controller Type</source>
-        <translation>컨트롤러 유형</translation>
-    </message>
     <message>
         <source>Bindings</source>
         <translation>할당</translation>
@@ -13507,6 +13564,10 @@ You cannot undo this action.</source>
         <translation>디스코드 서버</translation>
     </message>
     <message>
+        <source>Displays only the game title in the list, instead of the title and game information.</source>
+        <translation>목록에 게임 제목과 정보를 표시하는 대신 제목만 표시합니다.</translation>
+    </message>
+    <message>
         <source>Displays popup messages on events such as achievement unlocks and leaderboard submissions.</source>
         <translation>도전 과제 잠금 해제 및 순위표 제출과 같은 이벤트에 대한 팝업 메시지를 표시합니다.</translation>
     </message>
@@ -14460,10 +14521,6 @@ Please check your username and password, and try again.</source>
     <message>
         <source>Display Area</source>
         <translation>화면 영역</translation>
-    </message>
-    <message>
-        <source>Displays only the game title in the list, instead of the title and serial/file name.</source>
-        <translation>제목과 일련번호/파일 이름 대신 게임 타이틀만 목록에 표시됩니다.</translation>
     </message>
     <message>
         <source>Dithering</source>
@@ -18244,6 +18301,14 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>PGXP 기하학 보정이 켜지면 자동으로 활성화됩니다.</translation>
     </message>
     <message>
+        <source>Enabled by PGXP Depth Buffer</source>
+        <translation>PGXP 심도 버퍼와 연동</translation>
+    </message>
+    <message>
+        <source>Automatically enabled when the PGXP depth buffer is enabled.</source>
+        <translation>PGXP 심도 버퍼가 활성화되면 자동으로 활성화됩니다.</translation>
+    </message>
+    <message>
         <source>Enables %1 RAM</source>
         <translation>RAM을 %1로 확장</translation>
     </message>
@@ -20359,6 +20424,10 @@ Shift 키를 누른 채 클릭하면 여러 할당을 설정할 수 있습니다
     <message>
         <source>Right-click to remove binding.</source>
         <translation>할당을 제거하려면 마우스 오른쪽 버튼을 클릭하세요.</translation>
+    </message>
+    <message>
+        <source>Unbound</source>
+        <translation>할당되지 않음</translation>
     </message>
     <message>
         <source>No binding set.</source>
@@ -27194,8 +27263,32 @@ Using current CD image, this may result in instability.</source>
         <translation>실제 디스크</translation>
     </message>
     <message>
+        <source>RAM changed to {}.</source>
+        <translation>RAM이 {}(으)로 변경되었습니다.</translation>
+    </message>
+    <message>
+        <source>VRAM changed to {}.</source>
+        <translation>VRAM이 {}(으)로 변경되었습니다.</translation>
+    </message>
+    <message>
+        <source>Memory size changed.</source>
+        <translation>메모리 크기가 변경되었습니다.</translation>
+    </message>
+    <message>
         <source>No valid game is running.</source>
         <translation>유효한 게임이 실행되고 있지 않습니다.</translation>
+    </message>
+    <message>
+        <source>RAM will change to {}.</source>
+        <translation>RAM이 {}(으)로 변경됩니다.</translation>
+    </message>
+    <message>
+        <source>VRAM will change to {}.</source>
+        <translation>VRAM이 {}(으)로 변경됩니다.</translation>
+    </message>
+    <message>
+        <source>Memory size changes will apply when the game is reset.</source>
+        <translation>메모리 크기 변경 사항은 게임을 리셋하면 적용됩니다.</translation>
     </message>
     <message>
         <source>This save state was created with the following tainted options, and may be unstable.

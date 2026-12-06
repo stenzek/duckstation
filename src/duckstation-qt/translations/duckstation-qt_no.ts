@@ -3489,6 +3489,61 @@ Gjeldende tilordning: %s</translation>
         <translation>Tilbakespoling</translation>
     </message>
     <message>
+        <source>Enhanced %1$s Widescreen Rendering</source>
+        <comment>patch_codes_effect_widescreen_aspect_ratio</comment>
+        <translation>Forbedret bredskjermgjengivelse i %1$s</translation>
+    </message>
+    <message>
+        <source>%1$s Aspect Ratio</source>
+        <comment>patch_codes_effect_aspect_ratio</comment>
+        <translation>Sideforhold %1$s</translation>
+    </message>
+    <message>
+        <source>Enhanced Widescreen Rendering</source>
+        <comment>patch_codes_effect_widescreen</comment>
+        <translation>Forbedret bredskjermgjengivelse</translation>
+    </message>
+    <message>
+        <source>Enabled by PGXP</source>
+        <comment>patch_codes_effect_pgxp</comment>
+        <translation>Aktiveres av PGXP</translation>
+    </message>
+    <message>
+        <source>Enabled by PGXP Depth Buffer</source>
+        <comment>patch_codes_effect_pgxp_depth</comment>
+        <translation>Aktiveres av PGXP-dybdebufferen</translation>
+    </message>
+    <message>
+        <source>Enables %1$s RAM</source>
+        <comment>patch_codes_effect_ram_size</comment>
+        <translation>Aktiverer %1$s RAM</translation>
+    </message>
+    <message>
+        <source>Enables %1$s VRAM</source>
+        <comment>patch_codes_effect_vram_size</comment>
+        <translation>Aktiverer %1$s VRAM</translation>
+    </message>
+    <message>
+        <source>%1$d%% Overclock</source>
+        <comment>patch_codes_effect_overclock</comment>
+        <translation>%1$d%% overklokking</translation>
+    </message>
+    <message>
+        <source>Enables PGXP Projection Precision</source>
+        <comment>patch_codes_effect_pgxp_projection_precision</comment>
+        <translation>Aktiverer bevaring av PGXP-projeksjonspresisjon</translation>
+    </message>
+    <message>
+        <source>Enables Idle Timeout Scaling</source>
+        <comment>patch_codes_effect_vsync_timeout_scaling</comment>
+        <translation>Aktiverer skalering av tidsgrensen for venting på vertikal blanking</translation>
+    </message>
+    <message>
+        <source>Restricted in Hardcore Mode</source>
+        <comment>patch_codes_effect_hardcore_restricted</comment>
+        <translation>Begrenset i Hardcore-modus</translation>
+    </message>
+    <message>
         <source>Renderer, resolution, display and screenshots</source>
         <comment>settings_tab_graphics_summary</comment>
         <translation>Gjengiver, oppløsning, visning og skjermbilder</translation>
@@ -6421,11 +6476,6 @@ Spill med flere spor i bin-format krever et CUE-ark (.cue) for å starte.</trans
         <source>Move Down</source>
         <comment>list_item_move_down</comment>
         <translation>Flytt ned</translation>
-    </message>
-    <message>
-        <source>Unavailable while RetroAchievements hardcore mode is active.</source>
-        <comment>patch_codes_hardcore_restricted</comment>
-        <translation>Utilgjengelig mens hardcore-modus for RetroAchievements er aktiv.</translation>
     </message>
     <message>
         <source>Macro 5</source>
@@ -9733,6 +9783,18 @@ Denne juksekoden vil ikke fungere som forventet. Vil du fortsette?</translation>
         <translation>Automatisk (bildestart)</translation>
     </message>
     <message numerus="yes">
+        <source>%n game patches need more RAM/VRAM than is installed.</source>
+        <comment>OSD Message</comment>
+        <translation>
+            <numerusform>%n spillrettelse krever mer RAM/VRAM enn det som er installert.</numerusform>
+            <numerusform>%n spillrettelser krever mer RAM/VRAM enn det som er installert.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Restart the game to enable them.</source>
+        <translation>Start spillet på nytt for å aktivere dem.</translation>
+    </message>
+    <message numerus="yes">
         <source>%n game patches are active.</source>
         <comment>OSD Message</comment>
         <translation>
@@ -10032,10 +10094,6 @@ Denne juksekoden vil ikke fungere som forventet. Vil du fortsette?</translation>
 </context>
 <context>
     <name>ControllerBindingWidget</name>
-    <message>
-        <source>Controller Type</source>
-        <translation>Kontrollertype</translation>
-    </message>
     <message>
         <source>Bindings</source>
         <translation>Tilordninger</translation>
@@ -13947,10 +14005,6 @@ Denne handlingen kan ikke angres.</translation>
         <translation>Visningsområde</translation>
     </message>
     <message>
-        <source>Displays only the game title in the list, instead of the title and serial/file name.</source>
-        <translation>Viser bare spilltittelen i listen, i stedet for tittel og serienummer/filnavn.</translation>
-    </message>
-    <message>
         <source>Displays popup messages on events such as achievement unlocks and leaderboard submissions.</source>
         <translation>Viser sprettoppmeldinger ved hendelser som opplåsing av prestasjoner og innsending til resultatlister.</translation>
     </message>
@@ -15447,6 +15501,10 @@ Kontroller brukernavnet og passordet, og prøv igjen.</translation>
     <message>
         <source>Copy</source>
         <translation>Kopier</translation>
+    </message>
+    <message>
+        <source>Displays only the game title in the list, instead of the title and game information.</source>
+        <translation>Viser bare spilltittelen i listen, i stedet for tittelen og spillinformasjonen.</translation>
     </message>
     <message>
         <source>Load Replacements Asynchronously</source>
@@ -18250,6 +18308,14 @@ Rekursiv skanning tar lengre tid, men finner filer i undermapper.</translation>
         <translation>Aktiveres automatisk når PGXP-geometrikorrigering er slått på.</translation>
     </message>
     <message>
+        <source>Enabled by PGXP Depth Buffer</source>
+        <translation>Aktiveres av PGXP-dybdebufferen</translation>
+    </message>
+    <message>
+        <source>Automatically enabled when the PGXP depth buffer is enabled.</source>
+        <translation>Aktiveres automatisk når PGXP-dybdebufferen er aktivert.</translation>
+    </message>
+    <message>
         <source>Enables %1 RAM</source>
         <translation>Aktiverer %1 RAM</translation>
     </message>
@@ -20375,6 +20441,10 @@ Shift-klikk for å angi flere tilordninger.</translation>
     <message>
         <source>Right-click to remove binding.</source>
         <translation>Høyreklikk for å fjerne tilordningen.</translation>
+    </message>
+    <message>
+        <source>Unbound</source>
+        <translation>Ikke tilordnet</translation>
     </message>
     <message>
         <source>No binding set.</source>
@@ -27191,6 +27261,18 @@ SBI-filen må ha samme navn som plateavbildningen.</translation>
         <translation>Utvidet VRAM</translation>
     </message>
     <message>
+        <source>RAM changed to {}.</source>
+        <translation>RAM er endret til {}.</translation>
+    </message>
+    <message>
+        <source>VRAM changed to {}.</source>
+        <translation>VRAM er endret til {}.</translation>
+    </message>
+    <message>
+        <source>Memory size changed.</source>
+        <translation>Minnestørrelsen er endret.</translation>
+    </message>
+    <message>
         <source>Unknown BIOS</source>
         <translation>Ukjent BIOS</translation>
     </message>
@@ -27213,6 +27295,18 @@ SBI-filen må ha samme navn som plateavbildningen.</translation>
     <message>
         <source>No disc found for serial {}.</source>
         <translation>Fant ingen plate med serienummer {}.</translation>
+    </message>
+    <message>
+        <source>RAM will change to {}.</source>
+        <translation>RAM vil bli endret til {}.</translation>
+    </message>
+    <message>
+        <source>VRAM will change to {}.</source>
+        <translation>VRAM vil bli endret til {}.</translation>
+    </message>
+    <message>
+        <source>Memory size changes will apply when the game is reset.</source>
+        <translation>Endringer i minnestørrelsen tas i bruk når spillet tilbakestilles.</translation>
     </message>
     <message>
         <source>This save state was created with the following tainted options, and may be unstable.

@@ -3234,11 +3234,6 @@ Current Binding: %s</source>
         <translation>禁用全部</translation>
     </message>
     <message>
-        <source>Unavailable while RetroAchievements hardcore mode is active.</source>
-        <comment>patch_codes_hardcore_restricted</comment>
-        <translation>RetroAchievements 硬核模式启用时不可用。</translation>
-    </message>
-    <message>
         <source>Add</source>
         <comment>cheat_codes_add</comment>
         <translation>添加</translation>
@@ -5750,6 +5745,61 @@ Are you sure you want to continue?</source>
         <source>Author: %1$s</source>
         <comment>patch_codes_author</comment>
         <translation>作者：%1$s</translation>
+    </message>
+    <message>
+        <source>Enhanced %1$s Widescreen Rendering</source>
+        <comment>patch_codes_effect_widescreen_aspect_ratio</comment>
+        <translation>增强型 %1$s 宽屏渲染</translation>
+    </message>
+    <message>
+        <source>%1$s Aspect Ratio</source>
+        <comment>patch_codes_effect_aspect_ratio</comment>
+        <translation>%1$s 宽高比</translation>
+    </message>
+    <message>
+        <source>Enhanced Widescreen Rendering</source>
+        <comment>patch_codes_effect_widescreen</comment>
+        <translation>增强型宽屏渲染</translation>
+    </message>
+    <message>
+        <source>Enabled by PGXP</source>
+        <comment>patch_codes_effect_pgxp</comment>
+        <translation>随 PGXP 启用</translation>
+    </message>
+    <message>
+        <source>Enabled by PGXP Depth Buffer</source>
+        <comment>patch_codes_effect_pgxp_depth</comment>
+        <translation>随 PGXP 深度缓冲启用</translation>
+    </message>
+    <message>
+        <source>Enables %1$s RAM</source>
+        <comment>patch_codes_effect_ram_size</comment>
+        <translation>启用 %1$s RAM</translation>
+    </message>
+    <message>
+        <source>Enables %1$s VRAM</source>
+        <comment>patch_codes_effect_vram_size</comment>
+        <translation>启用 %1$s VRAM</translation>
+    </message>
+    <message>
+        <source>%1$d%% Overclock</source>
+        <comment>patch_codes_effect_overclock</comment>
+        <translation>%1$d%% 超频</translation>
+    </message>
+    <message>
+        <source>Enables PGXP Projection Precision</source>
+        <comment>patch_codes_effect_pgxp_projection_precision</comment>
+        <translation>启用 PGXP 保留投影精度</translation>
+    </message>
+    <message>
+        <source>Enables Idle Timeout Scaling</source>
+        <comment>patch_codes_effect_vsync_timeout_scaling</comment>
+        <translation>启用垂直消隐等待超时缩放</translation>
+    </message>
+    <message>
+        <source>Restricted in Hardcore Mode</source>
+        <comment>patch_codes_effect_hardcore_restricted</comment>
+        <translation>硬核模式下受限</translation>
     </message>
     <message>
         <source>Search codes</source>
@@ -9700,6 +9750,17 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
         <translation>自动（帧开始时）</translation>
     </message>
     <message numerus="yes">
+        <source>%n game patches need more RAM/VRAM than is installed.</source>
+        <comment>OSD Message</comment>
+        <translation>
+            <numerusform>%n 个游戏补丁需要的 RAM/VRAM 超出了当前安装的容量。</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Restart the game to enable them.</source>
+        <translation>请重新启动游戏以启用这些补丁。</translation>
+    </message>
+    <message numerus="yes">
         <source>%n game patches are active.</source>
         <comment>OSD Message</comment>
         <translation>
@@ -10014,10 +10075,6 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
     <message>
         <source>Clear Mapping</source>
         <translation>清除映射</translation>
-    </message>
-    <message>
-        <source>Controller Type</source>
-        <translation>控制器类型</translation>
     </message>
     <message>
         <source>Multiple devices...</source>
@@ -12920,6 +12977,10 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>禁用Mailbox呈现</translation>
     </message>
     <message>
+        <source>Displays only the game title in the list, instead of the title and game information.</source>
+        <translation>列表中仅显示游戏标题，而不显示标题和游戏信息。</translation>
+    </message>
+    <message>
         <source>Enable Cheats</source>
         <translation>启用金手指</translation>
     </message>
@@ -13526,10 +13587,6 @@ You cannot undo this action.</source>
     <message>
         <source>Disc set title copied to clipboard.</source>
         <translation>光盘集标题已复制到剪贴板。</translation>
-    </message>
-    <message>
-        <source>Displays only the game title in the list, instead of the title and serial/file name.</source>
-        <translation>仅在列表中显示游戏标题，而非标题与序列号/文件名。</translation>
     </message>
     <message>
         <source>Dithering</source>
@@ -18198,6 +18255,14 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>启用 PGXP 几何校正时自动启用。</translation>
     </message>
     <message>
+        <source>Enabled by PGXP Depth Buffer</source>
+        <translation>随 PGXP 深度缓冲启用</translation>
+    </message>
+    <message>
+        <source>Automatically enabled when the PGXP depth buffer is enabled.</source>
+        <translation>启用 PGXP 深度缓冲时自动启用。</translation>
+    </message>
+    <message>
         <source>Enables %1 RAM</source>
         <translation>启用 %1 内存</translation>
     </message>
@@ -20311,6 +20376,10 @@ Shift-click to set multiple bindings.</source>
     <message>
         <source>Right-click to remove binding.</source>
         <translation>右键单击以移除绑定。</translation>
+    </message>
+    <message>
+        <source>Unbound</source>
+        <translation>未绑定</translation>
     </message>
     <message>
         <source>No binding set.</source>
@@ -27170,8 +27239,32 @@ SBI文件的名称必须匹配光盘镜像的名称。</translation>
         <translation>实体光盘</translation>
     </message>
     <message>
+        <source>RAM changed to {}.</source>
+        <translation>RAM 已更改为 {}。</translation>
+    </message>
+    <message>
+        <source>VRAM changed to {}.</source>
+        <translation>VRAM 已更改为 {}。</translation>
+    </message>
+    <message>
+        <source>Memory size changed.</source>
+        <translation>内存容量已更改。</translation>
+    </message>
+    <message>
         <source>No valid game is running.</source>
         <translation>没有正在运行的有效游戏。</translation>
+    </message>
+    <message>
+        <source>RAM will change to {}.</source>
+        <translation>RAM 将更改为 {}。</translation>
+    </message>
+    <message>
+        <source>VRAM will change to {}.</source>
+        <translation>VRAM 将更改为 {}。</translation>
+    </message>
+    <message>
+        <source>Memory size changes will apply when the game is reset.</source>
+        <translation>内存容量的更改将在重置游戏时生效。</translation>
     </message>
     <message>
         <source>This save state was created with the following tainted options, and may be unstable.

@@ -3257,11 +3257,6 @@ Aktuelle Belegung: %s</translation>
         <translation>Alle deaktivieren</translation>
     </message>
     <message>
-        <source>Unavailable while RetroAchievements hardcore mode is active.</source>
-        <comment>patch_codes_hardcore_restricted</comment>
-        <translation>Nicht verfügbar, solange der Hardcore-Modus von RetroAchievements aktiv ist.</translation>
-    </message>
-    <message>
         <source>Add</source>
         <comment>cheat_codes_add</comment>
         <translation>Hinzufügen</translation>
@@ -5779,6 +5774,61 @@ Möchten Sie wirklich fortfahren?</translation>
         <source>Author: %1$s</source>
         <comment>patch_codes_author</comment>
         <translation>Autor: %1$s</translation>
+    </message>
+    <message>
+        <source>Enhanced %1$s Widescreen Rendering</source>
+        <comment>patch_codes_effect_widescreen_aspect_ratio</comment>
+        <translation>Verbesserte Breitbilddarstellung in %1$s</translation>
+    </message>
+    <message>
+        <source>%1$s Aspect Ratio</source>
+        <comment>patch_codes_effect_aspect_ratio</comment>
+        <translation>Seitenverhältnis %1$s</translation>
+    </message>
+    <message>
+        <source>Enhanced Widescreen Rendering</source>
+        <comment>patch_codes_effect_widescreen</comment>
+        <translation>Verbesserte Breitbilddarstellung</translation>
+    </message>
+    <message>
+        <source>Enabled by PGXP</source>
+        <comment>patch_codes_effect_pgxp</comment>
+        <translation>Aktivierung durch PGXP</translation>
+    </message>
+    <message>
+        <source>Enabled by PGXP Depth Buffer</source>
+        <comment>patch_codes_effect_pgxp_depth</comment>
+        <translation>Aktivierung durch PGXP-Tiefenpuffer</translation>
+    </message>
+    <message>
+        <source>Enables %1$s RAM</source>
+        <comment>patch_codes_effect_ram_size</comment>
+        <translation>Aktiviert %1$s RAM</translation>
+    </message>
+    <message>
+        <source>Enables %1$s VRAM</source>
+        <comment>patch_codes_effect_vram_size</comment>
+        <translation>Aktiviert %1$s VRAM</translation>
+    </message>
+    <message>
+        <source>%1$d%% Overclock</source>
+        <comment>patch_codes_effect_overclock</comment>
+        <translation>%1$d%% Übertaktung</translation>
+    </message>
+    <message>
+        <source>Enables PGXP Projection Precision</source>
+        <comment>patch_codes_effect_pgxp_projection_precision</comment>
+        <translation>Aktiviert den Erhalt der PGXP-Projektionsgenauigkeit</translation>
+    </message>
+    <message>
+        <source>Enables Idle Timeout Scaling</source>
+        <comment>patch_codes_effect_vsync_timeout_scaling</comment>
+        <translation>Aktiviert die Skalierung des Zeitlimits für Warteschleifen</translation>
+    </message>
+    <message>
+        <source>Restricted in Hardcore Mode</source>
+        <comment>patch_codes_effect_hardcore_restricted</comment>
+        <translation>Im Hardcore-Modus eingeschränkt</translation>
     </message>
     <message>
         <source>Search codes</source>
@@ -9733,6 +9783,18 @@ Wenn Sie diesen Cheat verwenden, wird er nicht wie erwartet funktionieren. Möch
         <translation>Automatisch (Bildbeginn)</translation>
     </message>
     <message numerus="yes">
+        <source>%n game patches need more RAM/VRAM than is installed.</source>
+        <comment>OSD Message</comment>
+        <translation>
+            <numerusform>%n Spielpatch benötigt mehr RAM/VRAM, als installiert ist.</numerusform>
+            <numerusform>%n Spielpatches benötigen mehr RAM/VRAM, als installiert ist.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Restart the game to enable them.</source>
+        <translation>Starte das Spiel neu, um sie zu aktivieren.</translation>
+    </message>
+    <message numerus="yes">
         <source>%n game patches are active.</source>
         <comment>OSD Message</comment>
         <translation>
@@ -10032,10 +10094,6 @@ Wenn Sie diesen Cheat verwenden, wird er nicht wie erwartet funktionieren. Möch
 </context>
 <context>
     <name>ControllerBindingWidget</name>
-    <message>
-        <source>Controller Type</source>
-        <translation>Controllertyp</translation>
-    </message>
     <message>
         <source>Bindings</source>
         <translation>Zuordnungen</translation>
@@ -13351,6 +13409,10 @@ Wenn Sie auf Zurücksetzen klicken, wird die Seriennummer wieder auf den aus dem
         <translation>Discord-Server</translation>
     </message>
     <message>
+        <source>Displays only the game title in the list, instead of the title and game information.</source>
+        <translation>Zeigt in der Liste nur den Spieltitel anstelle des Titels und der Spielinformationen an.</translation>
+    </message>
+    <message>
         <source>Displays popup messages on events such as achievement unlocks and leaderboard submissions.</source>
         <translation>Zeigt Popup-Meldungen bei Ereignissen wie Erfolgsfreischaltungen und Bestenlisten-Einträgen an.</translation>
     </message>
@@ -14492,10 +14554,6 @@ Diese Aktion kann nicht rückgängig gemacht werden.</translation>
     <message>
         <source>Display Area</source>
         <translation>Anzeigebereich</translation>
-    </message>
-    <message>
-        <source>Displays only the game title in the list, instead of the title and serial/file name.</source>
-        <translation>Zeigt in der Liste nur den Spieletitel an, statt Titel und Seriennummer/Dateinamen.</translation>
     </message>
     <message>
         <source>Dithering</source>
@@ -18251,6 +18309,14 @@ Rekursives Durchsuchen benötigt mehr Zeit, erkennt allerdings auch Dateien in U
         <translation>Wird automatisch aktiviert, wenn die PGXP-Geometriekorrektur eingeschaltet ist.</translation>
     </message>
     <message>
+        <source>Enabled by PGXP Depth Buffer</source>
+        <translation>Aktivierung durch PGXP-Tiefenpuffer</translation>
+    </message>
+    <message>
+        <source>Automatically enabled when the PGXP depth buffer is enabled.</source>
+        <translation>Wird automatisch aktiviert, wenn der PGXP-Tiefenpuffer aktiviert ist.</translation>
+    </message>
+    <message>
         <source>Enables %1 RAM</source>
         <translation>Aktiviert %1 RAM</translation>
     </message>
@@ -20376,6 +20442,10 @@ Mit Umschalt+Klick mehrere Belegungen festlegen.</translation>
     <message>
         <source>Right-click to remove binding.</source>
         <translation>Mit rechter Maustaste die Belegung entfernen.</translation>
+    </message>
+    <message>
+        <source>Unbound</source>
+        <translation>Nicht zugewiesen</translation>
     </message>
     <message>
         <source>No binding set.</source>
@@ -26981,6 +27051,18 @@ Token erstellt %2</translation>
         <comment>Taint</comment>
         <translation>Erweiterter VRAM</translation>
     </message>
+    <message>
+        <source>RAM changed to {}.</source>
+        <translation>RAM auf {} geändert.</translation>
+    </message>
+    <message>
+        <source>VRAM changed to {}.</source>
+        <translation>VRAM auf {} geändert.</translation>
+    </message>
+    <message>
+        <source>Memory size changed.</source>
+        <translation>Speichergröße geändert.</translation>
+    </message>
     <message numerus="yes">
         <source>You cannot pause until another %n second(s) have passed.</source>
         <translation>
@@ -27173,6 +27255,18 @@ Das aktuelle CD-Image wird verwendet; dies kann zu Instabilität führen.</trans
     <message>
         <source>No disc found for serial {}.</source>
         <translation>Keine Disc für Seriennummer {} gefunden.</translation>
+    </message>
+    <message>
+        <source>RAM will change to {}.</source>
+        <translation>RAM wird auf {} geändert.</translation>
+    </message>
+    <message>
+        <source>VRAM will change to {}.</source>
+        <translation>VRAM wird auf {} geändert.</translation>
+    </message>
+    <message>
+        <source>Memory size changes will apply when the game is reset.</source>
+        <translation>Änderungen der Speichergröße werden beim Zurücksetzen des Spiels übernommen.</translation>
     </message>
     <message>
         <source>This save state was created with the following tainted options, and may be unstable.

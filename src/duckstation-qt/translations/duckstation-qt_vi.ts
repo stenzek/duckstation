@@ -3467,6 +3467,61 @@ Nút gán hiện tại: %s</translation>
         <translation>Tua lại</translation>
     </message>
     <message>
+        <source>Enhanced %1$s Widescreen Rendering</source>
+        <comment>patch_codes_effect_widescreen_aspect_ratio</comment>
+        <translation>Kết xuất màn hình rộng %1$s nâng cao</translation>
+    </message>
+    <message>
+        <source>%1$s Aspect Ratio</source>
+        <comment>patch_codes_effect_aspect_ratio</comment>
+        <translation>Tỷ lệ khung hình %1$s</translation>
+    </message>
+    <message>
+        <source>Enhanced Widescreen Rendering</source>
+        <comment>patch_codes_effect_widescreen</comment>
+        <translation>Kết xuất màn hình rộng nâng cao</translation>
+    </message>
+    <message>
+        <source>Enabled by PGXP</source>
+        <comment>patch_codes_effect_pgxp</comment>
+        <translation>Do PGXP kích hoạt</translation>
+    </message>
+    <message>
+        <source>Enabled by PGXP Depth Buffer</source>
+        <comment>patch_codes_effect_pgxp_depth</comment>
+        <translation>Do bộ đệm độ sâu PGXP kích hoạt</translation>
+    </message>
+    <message>
+        <source>Enables %1$s RAM</source>
+        <comment>patch_codes_effect_ram_size</comment>
+        <translation>Bật RAM %1$s</translation>
+    </message>
+    <message>
+        <source>Enables %1$s VRAM</source>
+        <comment>patch_codes_effect_vram_size</comment>
+        <translation>Bật VRAM %1$s</translation>
+    </message>
+    <message>
+        <source>%1$d%% Overclock</source>
+        <comment>patch_codes_effect_overclock</comment>
+        <translation>Ép xung %1$d%%</translation>
+    </message>
+    <message>
+        <source>Enables PGXP Projection Precision</source>
+        <comment>patch_codes_effect_pgxp_projection_precision</comment>
+        <translation>Bật tính năng giữ độ chính xác phép chiếu PGXP</translation>
+    </message>
+    <message>
+        <source>Enables Idle Timeout Scaling</source>
+        <comment>patch_codes_effect_vsync_timeout_scaling</comment>
+        <translation>Bật điều chỉnh thời gian chờ khoảng trống quét dọc</translation>
+    </message>
+    <message>
+        <source>Restricted in Hardcore Mode</source>
+        <comment>patch_codes_effect_hardcore_restricted</comment>
+        <translation>Bị giới hạn trong chế độ Hardcore</translation>
+    </message>
+    <message>
         <source>Renderer, resolution, display and screenshots</source>
         <comment>settings_tab_graphics_summary</comment>
         <translation>Bộ kết xuất, độ phân giải, hiển thị và ảnh chụp màn hình</translation>
@@ -6392,11 +6447,6 @@ Trò chơi nhiều rãnh ở định dạng bin cần có tệp mô tả rãnh (
         <source>Move Down</source>
         <comment>list_item_move_down</comment>
         <translation>Di chuyển xuống</translation>
-    </message>
-    <message>
-        <source>Unavailable while RetroAchievements hardcore mode is active.</source>
-        <comment>patch_codes_hardcore_restricted</comment>
-        <translation>Không khả dụng khi chế độ Hardcore của RetroAchievements đang bật.</translation>
     </message>
     <message>
         <source>Macro 5</source>
@@ -9700,6 +9750,17 @@ Mã này sẽ không hoạt động như mong đợi. Bạn có muốn tiếp t�
         <translation>Tự động (đầu khung hình)</translation>
     </message>
     <message numerus="yes">
+        <source>%n game patches need more RAM/VRAM than is installed.</source>
+        <comment>OSD Message</comment>
+        <translation>
+            <numerusform>%n bản vá trò chơi cần nhiều RAM/VRAM hơn dung lượng hiện có.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Restart the game to enable them.</source>
+        <translation>Khởi động lại trò chơi để bật các bản vá này.</translation>
+    </message>
+    <message numerus="yes">
         <source>%n game patches are active.</source>
         <comment>OSD Message</comment>
         <translation>
@@ -9995,10 +10056,6 @@ Mã này sẽ không hoạt động như mong đợi. Bạn có muốn tiếp t�
 </context>
 <context>
     <name>ControllerBindingWidget</name>
-    <message>
-        <source>Controller Type</source>
-        <translation>Loại tay cầm</translation>
-    </message>
     <message>
         <source>Bindings</source>
         <translation>Gán nút</translation>
@@ -13900,10 +13957,6 @@ Bạn không thể hoàn tác thao tác này.</translation>
         <translation>Vùng hiển thị</translation>
     </message>
     <message>
-        <source>Displays only the game title in the list, instead of the title and serial/file name.</source>
-        <translation>Chỉ hiển thị tên trò chơi trong danh sách, thay vì tên và mã sê-ri/tên tệp.</translation>
-    </message>
-    <message>
         <source>Displays popup messages on events such as achievement unlocks and leaderboard submissions.</source>
         <translation>Hiện thông báo bật lên khi có sự kiện như mở khóa thành tích và gửi kết quả bảng xếp hạng.</translation>
     </message>
@@ -15400,6 +15453,10 @@ Hãy kiểm tra tên người dùng và mật khẩu rồi thử lại.</transla
     <message>
         <source>Copy</source>
         <translation>Sao chép</translation>
+    </message>
+    <message>
+        <source>Displays only the game title in the list, instead of the title and game information.</source>
+        <translation>Chỉ hiển thị tên trò chơi trong danh sách thay vì tên và thông tin trò chơi.</translation>
     </message>
     <message>
         <source>Load Replacements Asynchronously</source>
@@ -18198,6 +18255,14 @@ Quét đệ quy mất nhiều thời gian hơn nhưng sẽ phát hiện tệp tr
         <translation>Tự động bật khi bật hiệu chỉnh hình học PGXP.</translation>
     </message>
     <message>
+        <source>Enabled by PGXP Depth Buffer</source>
+        <translation>Do bộ đệm độ sâu PGXP kích hoạt</translation>
+    </message>
+    <message>
+        <source>Automatically enabled when the PGXP depth buffer is enabled.</source>
+        <translation>Tự động bật khi bộ đệm độ sâu PGXP được bật.</translation>
+    </message>
+    <message>
         <source>Enables %1 RAM</source>
         <translation>Bật RAM %1</translation>
     </message>
@@ -20311,6 +20376,10 @@ Giữ Shift và nhấp để đặt nhiều phép gán.</translation>
     <message>
         <source>Right-click to remove binding.</source>
         <translation>Nhấp phải để xóa phép gán.</translation>
+    </message>
+    <message>
+        <source>Unbound</source>
+        <translation>Chưa gán</translation>
     </message>
     <message>
         <source>No binding set.</source>
@@ -27122,6 +27191,18 @@ Tên tệp SBI phải khớp tên ảnh đĩa.</translation>
         <translation>VRAM mở rộng</translation>
     </message>
     <message>
+        <source>RAM changed to {}.</source>
+        <translation>RAM đã được đổi thành {}.</translation>
+    </message>
+    <message>
+        <source>VRAM changed to {}.</source>
+        <translation>VRAM đã được đổi thành {}.</translation>
+    </message>
+    <message>
+        <source>Memory size changed.</source>
+        <translation>Dung lượng bộ nhớ đã thay đổi.</translation>
+    </message>
+    <message>
         <source>Unknown BIOS</source>
         <translation>BIOS không xác định</translation>
     </message>
@@ -27144,6 +27225,18 @@ Tên tệp SBI phải khớp tên ảnh đĩa.</translation>
     <message>
         <source>No disc found for serial {}.</source>
         <translation>Không tìm thấy đĩa cho mã sê-ri {}.</translation>
+    </message>
+    <message>
+        <source>RAM will change to {}.</source>
+        <translation>RAM sẽ được đổi thành {}.</translation>
+    </message>
+    <message>
+        <source>VRAM will change to {}.</source>
+        <translation>VRAM sẽ được đổi thành {}.</translation>
+    </message>
+    <message>
+        <source>Memory size changes will apply when the game is reset.</source>
+        <translation>Các thay đổi về dung lượng bộ nhớ sẽ được áp dụng khi đặt lại trò chơi.</translation>
     </message>
     <message>
         <source>This save state was created with the following tainted options, and may be unstable.

@@ -1354,11 +1354,11 @@ Bu oturum çevrimdışı modda başlayacak.</translation>
     </message>
     <message>
         <source>Emulate Dual Analog (SCPH-1180)</source>
-        <translation>Dual Analog'u (SCPH-1180) Taklit Et</translation>
+        <translation>Dual Analog&apos;u (SCPH-1180) Taklit Et</translation>
     </message>
     <message>
         <source>Emulates the original Dual Analog controller, which lacks the configuration mode and vibration of the DualShock. Games cannot switch or lock analog mode, or use vibration.</source>
-        <translation>DualShock'un yapılandırma modu ve titreşim özelliği bulunmayan orijinal Dual Analog kumandasını taklit eder. Oyunlar analog modu değiştiremez veya kilitleyemez ve titreşimi kullanamaz.</translation>
+        <translation>DualShock&apos;un yapılandırma modu ve titreşim özelliği bulunmayan orijinal Dual Analog kumandasını taklit eder. Oyunlar analog modu değiştiremez veya kilitleyemez ve titreşimi kullanamaz.</translation>
     </message>
     <message>
         <source>Allows you to use the right analog stick to control the shoulder buttons (L1/R1), as well as the buttons.</source>
@@ -3232,11 +3232,6 @@ Mevcut Atama: %s</translation>
         <source>Disable All</source>
         <comment>game_properties_disable_patch_codes</comment>
         <translation>Tümünü Devre Dışı Bırak</translation>
-    </message>
-    <message>
-        <source>Unavailable while RetroAchievements hardcore mode is active.</source>
-        <comment>patch_codes_hardcore_restricted</comment>
-        <translation>RetroAchievements&apos;in Hardcore modu etkin olduğunda kullanılamaz.</translation>
     </message>
     <message>
         <source>Add</source>
@@ -5750,6 +5745,61 @@ Devam etmek istediğinizden emin misiniz?</translation>
         <source>Author: %1$s</source>
         <comment>patch_codes_author</comment>
         <translation>Yazar: %1$s</translation>
+    </message>
+    <message>
+        <source>Enhanced %1$s Widescreen Rendering</source>
+        <comment>patch_codes_effect_widescreen_aspect_ratio</comment>
+        <translation>Geliştirilmiş %1$s Geniş Ekran Çizimi</translation>
+    </message>
+    <message>
+        <source>%1$s Aspect Ratio</source>
+        <comment>patch_codes_effect_aspect_ratio</comment>
+        <translation>%1$s En Boy Oranı</translation>
+    </message>
+    <message>
+        <source>Enhanced Widescreen Rendering</source>
+        <comment>patch_codes_effect_widescreen</comment>
+        <translation>Geliştirilmiş Geniş Ekran Çizimi</translation>
+    </message>
+    <message>
+        <source>Enabled by PGXP</source>
+        <comment>patch_codes_effect_pgxp</comment>
+        <translation>PGXP ile Etkinleşir</translation>
+    </message>
+    <message>
+        <source>Enabled by PGXP Depth Buffer</source>
+        <comment>patch_codes_effect_pgxp_depth</comment>
+        <translation>PGXP Derinlik Arabelleği ile Etkinleşir</translation>
+    </message>
+    <message>
+        <source>Enables %1$s RAM</source>
+        <comment>patch_codes_effect_ram_size</comment>
+        <translation>%1$s RAM Etkinleştirir</translation>
+    </message>
+    <message>
+        <source>Enables %1$s VRAM</source>
+        <comment>patch_codes_effect_vram_size</comment>
+        <translation>%1$s VRAM Etkinleştirir</translation>
+    </message>
+    <message>
+        <source>%1$d%% Overclock</source>
+        <comment>patch_codes_effect_overclock</comment>
+        <translation>%1$d%% Hız Aşırtma</translation>
+    </message>
+    <message>
+        <source>Enables PGXP Projection Precision</source>
+        <comment>patch_codes_effect_pgxp_projection_precision</comment>
+        <translation>PGXP Projeksiyon Hassasiyetini Korumayı Etkinleştirir</translation>
+    </message>
+    <message>
+        <source>Enables Idle Timeout Scaling</source>
+        <comment>patch_codes_effect_vsync_timeout_scaling</comment>
+        <translation>Boşta Kalma Zaman Aşımı Ölçeklemesini Etkinleştirir</translation>
+    </message>
+    <message>
+        <source>Restricted in Hardcore Mode</source>
+        <comment>patch_codes_effect_hardcore_restricted</comment>
+        <translation>Hardcore Modunda Kısıtlı</translation>
     </message>
     <message>
         <source>Search codes</source>
@@ -9700,6 +9750,17 @@ Bu hileyi kullanmaya çalışmak beklenen sonucu vermeyecek. Devam etmek istiyor
         <translation>Otomatik (Kare Başlangıcı)</translation>
     </message>
     <message numerus="yes">
+        <source>%n game patches need more RAM/VRAM than is installed.</source>
+        <comment>OSD Message</comment>
+        <translation>
+            <numerusform>%n oyun yaması, kurulu olandan daha fazla RAM/VRAM gerektiriyor.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Restart the game to enable them.</source>
+        <translation>Bunları etkinleştirmek için oyunu yeniden başlatın.</translation>
+    </message>
+    <message numerus="yes">
         <source>%n game patches are active.</source>
         <comment>OSD Message</comment>
         <translation>
@@ -9935,7 +9996,7 @@ Bu hileyi kullanmaya çalışmak beklenen sonucu vermeyecek. Devam etmek istiyor
     </message>
     <message>
         <source>When enabled, the emulated hardware runs at the selected percentage of its normal clock speed. Values below 100% underclock the console.</source>
-        <translation>Etkinleştirildiğinde taklit edilen donanım, normal saat hızının seçilen yüzdesinde çalışır. Yüzde 100'ün altındaki değerler konsolun saat hızını düşürür.</translation>
+        <translation>Etkinleştirildiğinde taklit edilen donanım, normal saat hızının seçilen yüzdesinde çalışır. Yüzde 100&apos;ün altındaki değerler konsolun saat hızını düşürür.</translation>
     </message>
     <message>
         <source>Selects the percentage of the normal clock speed the emulated hardware will run at. Choose a preset or type any value from 10% to 1000%.</source>
@@ -9995,10 +10056,6 @@ Bu hileyi kullanmaya çalışmak beklenen sonucu vermeyecek. Devam etmek istiyor
 </context>
 <context>
     <name>ControllerBindingWidget</name>
-    <message>
-        <source>Controller Type</source>
-        <translation>Kol Tipi</translation>
-    </message>
     <message>
         <source>Bindings</source>
         <translation>Tuş Atamaları</translation>
@@ -13464,6 +13521,10 @@ Bu işlemi geri alamazsınız.</translation>
         <translation>Discord Sunucusu</translation>
     </message>
     <message>
+        <source>Displays only the game title in the list, instead of the title and game information.</source>
+        <translation>Listede oyun başlığı ve bilgileri yerine yalnızca oyun başlığını gösterir.</translation>
+    </message>
+    <message>
         <source>Displays popup messages on events such as achievement unlocks and leaderboard submissions.</source>
         <translation>Başarım kazanma veya liderlik tablosuna sonuç gönderme gibi olaylarda açılır bildirimler gösterir.</translation>
     </message>
@@ -15432,10 +15493,6 @@ Kullanıcı adınızı ve şifrenizi kontrol edip tekrar deneyin.</translation>
     <message>
         <source>Disc set title copied to clipboard.</source>
         <translation>Disk kümesi başlığı panoya kopyalandı.</translation>
-    </message>
-    <message>
-        <source>Displays only the game title in the list, instead of the title and serial/file name.</source>
-        <translation>Listede başlık ile seri/dosya adı yerine yalnızca oyun başlığını gösterir.</translation>
     </message>
     <message>
         <source>Downloads all locked achievement badges while starting the game. This will reduce delays in the images being shown when unlocking achievements.</source>
@@ -18199,8 +18256,16 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
         <translation>PGXP geometri düzeltmesi açıldığında otomatik olarak etkinleşir.</translation>
     </message>
     <message>
+        <source>Enabled by PGXP Depth Buffer</source>
+        <translation>PGXP Derinlik Arabelleği ile Etkinleşir</translation>
+    </message>
+    <message>
+        <source>Automatically enabled when the PGXP depth buffer is enabled.</source>
+        <translation>PGXP derinlik arabelleği etkinleştirildiğinde otomatik olarak etkinleşir.</translation>
+    </message>
+    <message>
         <source>Enables %1 RAM</source>
-        <translation>%1 RAM'i Etkinleştirir</translation>
+        <translation>%1 RAM&apos;i Etkinleştirir</translation>
     </message>
     <message>
         <source>Increases the console RAM size when enabled.</source>
@@ -18208,7 +18273,7 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
     </message>
     <message>
         <source>Enables %1 VRAM</source>
-        <translation>%1 VRAM'i Etkinleştirir</translation>
+        <translation>%1 VRAM&apos;i Etkinleştirir</translation>
     </message>
     <message>
         <source>Increases the video RAM size when enabled.</source>
@@ -20312,6 +20377,10 @@ Birden çok atama yapmak için Shift tuşunu basılı tutarak tıklayın.</trans
     <message>
         <source>Right-click to remove binding.</source>
         <translation>Atamayı kaldırmak için sağ tıklayın.</translation>
+    </message>
+    <message>
+        <source>Unbound</source>
+        <translation>Atanmamış</translation>
     </message>
     <message>
         <source>No binding set.</source>
@@ -27167,8 +27236,32 @@ Mevcut disk kalıbı kullanılıyor. Bu durum kararlılık sorunlarına neden ol
         <translation>Fiziksel Disk</translation>
     </message>
     <message>
+        <source>RAM changed to {}.</source>
+        <translation>RAM {} olarak değiştirildi.</translation>
+    </message>
+    <message>
+        <source>VRAM changed to {}.</source>
+        <translation>VRAM {} olarak değiştirildi.</translation>
+    </message>
+    <message>
+        <source>Memory size changed.</source>
+        <translation>Bellek boyutu değiştirildi.</translation>
+    </message>
+    <message>
         <source>No valid game is running.</source>
         <translation>Geçerli bir oyun çalışmıyor.</translation>
+    </message>
+    <message>
+        <source>RAM will change to {}.</source>
+        <translation>RAM {} olarak değiştirilecek.</translation>
+    </message>
+    <message>
+        <source>VRAM will change to {}.</source>
+        <translation>VRAM {} olarak değiştirilecek.</translation>
+    </message>
+    <message>
+        <source>Memory size changes will apply when the game is reset.</source>
+        <translation>Bellek boyutu değişiklikleri oyun sıfırlandığında uygulanacak.</translation>
     </message>
     <message>
         <source>This save state was created with the following tainted options, and may be unstable.
