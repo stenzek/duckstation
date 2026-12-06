@@ -3358,6 +3358,9 @@ bool System::LoadStateFromBuffer(const SaveStateBuffer& buffer, Error* error, bo
     ClearMemorySaveStates(true, false);
   }
 
+  if (g_bus.ram_size != old_ram_size) [[unlikely]]
+    Cheats::OnRAMSizeChanged();
+
   Cheats::ApplyAllOnDisableCodes();
 
   InterruptExecution();
