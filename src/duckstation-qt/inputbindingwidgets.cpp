@@ -146,7 +146,7 @@ void InputBindingWidget::updateTextAndToolTip()
   if (m_bindings.empty())
   {
     m_full_text.clear();
-    setText(QString());
+    setText(tr("Unbound"));
     setToolTip(QStringLiteral("%1:\n\n%2\n\n%3").arg(m_display_name, tr("No binding set."), tr(help_text)));
   }
   else
@@ -200,6 +200,15 @@ void InputBindingWidget::updateTextAndToolTip()
                  .arg(bindings_qstr)
                  .arg(tr(help_text))
                  .arg(tr(help_clear_text)));
+  }
+
+  // Dim unbound buttons. Dynamic property changes need a re-polish for the stylesheet to pick them up.
+  const bool unbound = m_bindings.empty();
+  if (property("class").isValid() != unbound)
+  {
+    setProperty("class", unbound ? QVariant(u"unbound"_s) : QVariant());
+    style()->unpolish(this);
+    style()->polish(this);
   }
 }
 
