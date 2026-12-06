@@ -1605,24 +1605,28 @@ ControllerCustomSettingsWidget::ControllerCustomSettingsWidget(ControllerBinding
   QWidget* swidget = new QWidget(sarea);
   sarea->setWidget(swidget);
   sarea->setWidgetResizable(true);
-  sarea->setFrameShape(QFrame::StyledPanel);
-  sarea->setFrameShadow(QFrame::Sunken);
+  sarea->setFrameShape(QFrame::NoFrame);
 
-  QGridLayout* swidget_layout = new QGridLayout(swidget);
-  createSettingWidgets(parent->getDialog()->getEditingSettingsInterface(), swidget, swidget_layout,
+  // Settings are drawn on a card, like the rest of the controller page.
+  QVBoxLayout* swidget_vlayout = new QVBoxLayout(swidget);
+  swidget_vlayout->setContentsMargins(0, 0, 0, 0);
+  QFrame* card = new QFrame(swidget);
+  card->setProperty("class", u"card"_s);
+  card->setFrameShape(QFrame::StyledPanel);
+  swidget_vlayout->addWidget(card);
+  swidget_vlayout->addStretch(1);
+
+  QGridLayout* card_layout = new QGridLayout(card);
+  createSettingWidgets(parent->getDialog()->getEditingSettingsInterface(), card, card_layout,
                        parent->getConfigSection(), cinfo->settings, cinfo->name);
 
-  int current_row = swidget_layout->rowCount();
-
   QHBoxLayout* bottom_hlayout = new QHBoxLayout();
-  QPushButton* restore_defaults = new QPushButton(tr("Restore Default Settings"), swidget);
+  QPushButton* restore_defaults = new QPushButton(tr("Restore Default Settings"), card);
   restore_defaults->setIcon(QIcon(u":/icons/monochrome/svg/restart-line.svg"_s));
   bottom_hlayout->addStretch(1);
   bottom_hlayout->addWidget(restore_defaults);
-  swidget_layout->addLayout(bottom_hlayout, current_row++, 0, 1, 4);
+  card_layout->addLayout(bottom_hlayout, card_layout->rowCount(), 0, 1, 4);
   connect(restore_defaults, &QPushButton::clicked, this, &ControllerCustomSettingsWidget::restoreDefaults);
-
-  swidget_layout->addItem(new QSpacerItem(1, 1, QSizePolicy::Minimum, QSizePolicy::Expanding), current_row++, 0, 1, 4);
 
   QVBoxLayout* layout = new QVBoxLayout(this);
   layout->setContentsMargins(0, 0, 0, 0);
