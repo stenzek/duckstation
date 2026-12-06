@@ -593,14 +593,25 @@ void FullscreenUI::DrawGameList(const ImVec2& heading_size)
     ImDrawList* const dl = window->DrawList;
     window->WorkRect.Max.x = window->Pos.x + window->Size.x - LayoutScale(info_window_width + scrollbar_width);
 
+    // flat rows sit on one panel matching the details panel, rather than having their own backgrounds
+    if (s_game_list_locals.compact_mode)
+    {
+      const ImVec2 panel_min = window->Pos + window->WindowPadding;
+      const ImVec2 panel_max = ImVec2(window->WorkRect.Max.x, window->Pos.y + window->Size.y - window->WindowPadding.y);
+      dl->AddRectFilled(panel_min, panel_max, ImGui::GetColorU32(ModAlpha(UIStyle.SurfaceColor, 0.8f)),
+                        LayoutScale(LAYOUT_MENU_ITEM_BORDER_ROUNDING));
+      ImGui::PushClipRect(panel_min, panel_max, true);
+    }
+
     ResetFocusHere();
-    BeginSegmentedList();
+    BeginSegmentedList(s_game_list_locals.compact_mode);
 
     for (const GameList::Entry* entry : entries)
     {
       ImRect bb;
       bool visible, hovered;
-      const bool pressed = SegmentedListItem(GetKeyForGameListEntry(entry), row_height, &bb, &visible, &hovered);
+      const bool pressed = SegmentedListItem(GetKeyForGameListEntry(entry), row_height, &bb, &visible, &hovered,
+                                             s_game_list_locals.compact_mode);
       if (!visible)
         continue;
 
@@ -616,8 +627,9 @@ void FullscreenUI::DrawGameList(const ImVec2& heading_size)
       // the title isn't bold when there's no other text to stand out from
       const float text_left = bb.Min.x + row_left_margin;
       InlineRun run(LayoutScale(12.0f));
-      run.Text(s_game_list_locals.compact_mode ? UIStyle.HeadingText.WithWeight(UIStyle.NormalFontWeight) :
-                                                 UIStyle.HeadingText,
+      run.Text(s_game_list_locals.compact_mode ?
+                 UIStyle.HeadingText.WithSizeAndWeight(UIStyle.MediumLargeFontSize, UIStyle.NormalFontWeight) :
+                 UIStyle.HeadingText,
                title, InlineRun::Shrink);
       run.Fill();
 
@@ -690,6 +702,8 @@ void FullscreenUI::DrawGameList(const ImVec2& heading_size)
     }
 
     EndSegmentedList();
+    if (s_game_list_locals.compact_mode)
+      ImGui::PopClipRect();
   }
   SetWindowNavWrapping(false, true);
   EndFullscreenColumnWindow();

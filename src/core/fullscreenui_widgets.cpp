@@ -3214,8 +3214,8 @@ void FullscreenUI::EndScrollFade()
   if (top_strength <= 0.0f && bottom_strength <= 0.0f)
     return;
 
-  const float top = window->InnerRect.Min.y;
-  const float bottom = window->InnerRect.Max.y;
+  const float top = window->ClipRect.Min.y;
+  const float bottom = window->ClipRect.Max.y;
   ImDrawList* const dl = window->DrawList;
   for (ImDrawVert* vtx = dl->VtxBuffer.Data + s_state.scroll_fade_vtx_start; vtx != dl->VtxBuffer.end(); ++vtx)
   {
@@ -3957,11 +3957,11 @@ float FullscreenUI::DrawPill(ImDrawList* dl, const ImVec2& pos, float height, st
   return size.x;
 }
 
-void FullscreenUI::BeginSegmentedList()
+void FullscreenUI::BeginSegmentedList(bool flat /* = false */)
 {
   BeginScrollFade();
   BeginMenuButtons(0, 0.0f, LAYOUT_MENU_BUTTON_X_PADDING, LAYOUT_MENU_BUTTON_Y_PADDING, 0.0f,
-                   LAYOUT_SEGMENTED_LIST_SPACING);
+                   flat ? 0.0f : LAYOUT_SEGMENTED_LIST_SPACING);
 }
 
 void FullscreenUI::EndSegmentedList()
@@ -3971,14 +3971,28 @@ void FullscreenUI::EndSegmentedList()
 }
 
 bool FullscreenUI::SegmentedListItem(std::string_view str_id, float height, ImRect* item_bb, bool* visible,
-                                     bool* hovered)
+                                     bool* hovered, bool flat /* = false */)
 {
+  ImGuiWindow* const window = ImGui::GetCurrentWindow();
+  const bool first_item = (window->DC.CursorPos.y == window->DC.CursorStartPos.y);
   const bool pressed = MenuButtonFrame(str_id, height, true, item_bb, visible, hovered);
   if (!*visible)
     return pressed;
 
-  DrawMenuButtonBackground(
-    ImGui::GetColorU32(ModAlpha(UIStyle.SurfaceRaisedColor, LAYOUT_SEGMENTED_LIST_BACKGROUND_ALPHA)));
+  if (!flat)
+  {
+    DrawMenuButtonBackground(
+      ImGui::GetColorU32(ModAlpha(UIStyle.SurfaceRaisedColor, LAYOUT_SEGMENTED_LIST_BACKGROUND_ALPHA)));
+  }
+  else if (!first_item)
+  {
+    // flat rows are separated by a line along the top edge, under the highlight
+    const float y = ImGui::GetItemRectMin().y;
+    SetMenuButtonSplitLayer(MENU_BUTTON_SPLIT_LAYER_BACKGROUND);
+    window->DrawList->AddLine(ImVec2(item_bb->Min.x, y), ImVec2(item_bb->Max.x, y),
+                              ImGui::GetColorU32(ImGuiCol_TextDisabled, 0.2f), LayoutScale(1.0f));
+    SetMenuButtonSplitLayer(MENU_BUTTON_SPLIT_LAYER_FOREGROUND);
+  }
 
   if (GImGui->NavJustMovedToId == ImGui::GetItemID())
   {

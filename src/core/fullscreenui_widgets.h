@@ -658,9 +658,10 @@ void ResetMenuButtonFrame();
 /// List of rows with their own background, which keeps them readable on top of page backgrounds. Fades out towards
 /// the top/bottom edges of the current window, and keeps the focused row clear of the fade. Items return true when
 /// activated, and are the last item. Nothing should be drawn for the row when it's not visible.
-void BeginSegmentedList();
+void BeginSegmentedList(bool flat = false);
 void EndSegmentedList();
-bool SegmentedListItem(std::string_view str_id, float height, ImRect* item_bb, bool* visible, bool* hovered);
+bool SegmentedListItem(std::string_view str_id, float height, ImRect* item_bb, bool* visible, bool* hovered,
+                       bool flat = false);
 
 /// Horizontal progress bar, frac is clamped to [0, 1].
 void DrawProgressBar(ImDrawList* dl, const ImRect& rect, float frac, u32 bg_color, u32 fill_color, float rounding);
