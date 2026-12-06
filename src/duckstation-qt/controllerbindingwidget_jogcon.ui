@@ -39,6 +39,9 @@
     <layout class="QVBoxLayout" name="verticalLayout">
      <item>
       <widget class="QGroupBox" name="groupBox_4">
+       <property name="class" stdset="0">
+        <string notr="true">section</string>
+       </property>
        <property name="title">
         <string>D-Pad</string>
        </property>
@@ -496,6 +499,9 @@
     <layout class="QVBoxLayout" name="verticalLayout_1">
      <item>
       <widget class="QGroupBox" name="groupBox_18">
+       <property name="class" stdset="0">
+        <string notr="true">section</string>
+       </property>
        <property name="title">
         <string>Face Buttons</string>
        </property>
@@ -753,6 +759,9 @@
     <layout class="QGridLayout" name="gridLayout_24">
      <item row="0" column="0">
       <widget class="QGroupBox" name="groupBox_22">
+       <property name="class" stdset="0">
+        <string notr="true">section</string>
+       </property>
        <property name="title">
         <string>Steering</string>
        </property>

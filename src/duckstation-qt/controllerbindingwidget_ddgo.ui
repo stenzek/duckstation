@@ -39,6 +39,9 @@
     <layout class="QVBoxLayout" name="verticalLayout">
      <item>
       <widget class="QGroupBox" name="groupBox_7">
+       <property name="class" stdset="0">
+        <string notr="true">section</string>
+       </property>
        <property name="title">
         <string>Power Lever</string>
        </property>
@@ -384,6 +387,9 @@
     <layout class="QVBoxLayout" name="verticalLayout_1">
      <item>
       <widget class="QGroupBox" name="groupBox_21">
+       <property name="class" stdset="0">
+        <string notr="true">section</string>
+       </property>
        <property name="title">
         <string>Brake Lever</string>
        </property>

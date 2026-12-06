@@ -180,6 +180,9 @@
      </item>
      <item>
       <widget class="QGroupBox" name="groupBox_16">
+       <property name="class" stdset="0">
+        <string notr="true">section</string>
+       </property>
        <property name="title">
         <string>Face Buttons</string>
        </property>
@@ -436,6 +439,9 @@
      </item>
      <item>
       <widget class="QGroupBox" name="groupBox">
+       <property name="class" stdset="0">
+        <string notr="true">section</string>
+       </property>
        <property name="title">
         <string>D-Pad</string>
        </property>

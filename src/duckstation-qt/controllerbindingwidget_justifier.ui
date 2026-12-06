@@ -61,6 +61,9 @@
      </item>
      <item>
       <widget class="QGroupBox" name="groupBox_20">
+       <property name="class" stdset="0">
+        <string notr="true">section</string>
+       </property>
        <property name="title">
         <string extracomment="Try to use Sony's official terminology for this. A good place to start would be in the console or the DualShock 2's manual. If this element was officially translated to your language by Sony in later DualShocks, you may use that term.">Relative Aiming</string>
        </property>
@@ -363,6 +366,9 @@
      </item>
      <item>
       <widget class="QGroupBox" name="groupBox_8">
+       <property name="class" stdset="0">
+        <string notr="true">section</string>
+       </property>
        <property name="title">
         <string>Trigger</string>
        </property>
@@ -446,6 +452,9 @@
      </item>
      <item>
       <widget class="QGroupBox" name="groupBox_26">
+       <property name="class" stdset="0">
+        <string notr="true">section</string>
+       </property>
        <property name="title">
         <string>Side Buttons</string>
        </property>

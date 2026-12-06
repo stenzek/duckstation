@@ -166,6 +166,7 @@ void ControllerBindingWidget::populateWidgets()
 
   m_image_widget = nullptr;
   m_bindings_widget = new QWidget(this);
+  m_bindings_widget->setProperty("class", u"controller-bindings"_s);
   m_icon = getIconForControllerType(m_controller_info->type);
   switch (m_controller_info->type)
   {
@@ -683,6 +684,7 @@ void ControllerBindingWidget::createBindingWidgets(QWidget* parent)
       if (!axis_gbox)
       {
         axis_gbox = new QGroupBox(tr("Axes"), scrollarea_widget);
+        axis_gbox->setProperty("class", u"section"_s);
         axis_layout = new QGridLayout(axis_gbox);
       }
 
@@ -715,6 +717,7 @@ void ControllerBindingWidget::createBindingWidgets(QWidget* parent)
       if (!button_gbox)
       {
         button_gbox = new QGroupBox(tr("Buttons"), scrollarea_widget);
+        button_gbox->setProperty("class", u"section"_s);
         button_layout = new QGridLayout(button_gbox);
       }
 

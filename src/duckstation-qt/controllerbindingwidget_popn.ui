@@ -52,6 +52,9 @@
      </item>
      <item>
       <widget class="QGroupBox" name="groupBox_4">
+       <property name="class" stdset="0">
+        <string notr="true">section</string>
+       </property>
        <property name="title">
         <string>Left Buttons</string>
        </property>
@@ -305,6 +308,9 @@
      </item>
      <item>
       <widget class="QGroupBox" name="groupBox_11">
+       <property name="class" stdset="0">
+        <string notr="true">section</string>
+       </property>
        <property name="title">
         <string>Right Buttons</string>
        </property>
