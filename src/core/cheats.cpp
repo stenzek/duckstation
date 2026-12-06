@@ -692,6 +692,8 @@ std::string Cheats::FormatCodeForFile(const CodeInfo& code)
     fmt::format_to(appender, "DisallowForAchievements = true\n");
   if (code.enable_with_pgxp)
     fmt::format_to(appender, "EnableWithPGXP = true\n");
+  if (code.enable_with_pgxp_depth)
+    fmt::format_to(appender, "EnableWithPGXPDepth = true\n");
 
   // remove trailing whitespace
   std::string_view code_body = code.body;
@@ -1207,12 +1209,14 @@ void Cheats::UpdateActiveCodes(bool reload_enabled_list, bool verbose, bool verb
     s_locals.has_widescreen_patch =
       wanted_ar.has_value() && EnableWidescreenPatch(s_locals.patch_codes, hc_mode_active, wanted_ar.value());
 
-    // Patches that fix games under PGXP are enabled whenever PGXP is.
+    // Patches that fix games under PGXP are enabled whenever PGXP is, or only with the depth buffer.
     if (g_settings.UsingPGXPPatches())
     {
+      const bool using_depth_buffer = g_settings.gpu_pgxp_depth_buffer;
       for (const std::unique_ptr<CheatCode>& p : s_locals.patch_codes)
       {
-        if (p->GetMetadata().enable_with_pgxp &&
+        const CodeMetadata& md = p->GetMetadata();
+        if ((md.enable_with_pgxp || (using_depth_buffer && md.enable_with_pgxp_depth)) &&
             std::ranges::find(s_locals.enabled_patches, p->GetName()) == s_locals.enabled_patches.end())
         {
           INFO_LOG("Enabling PGXP patch: {}", p->GetName());
@@ -1923,6 +1927,10 @@ bool Cheats::ParseSettingOverride(CodeMetadata* metadata, const std::string_view
   else if (key == "EnableWithPGXP")
   {
     metadata->enable_with_pgxp = StringUtil::FromChars<bool>(value).value_or(false);
+  }
+  else if (key == "EnableWithPGXPDepth")
+  {
+    metadata->enable_with_pgxp_depth = StringUtil::FromChars<bool>(value).value_or(false);
   }
   else
   {

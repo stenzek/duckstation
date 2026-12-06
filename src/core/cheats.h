@@ -60,6 +60,7 @@ struct CodeMetadata
   bool force_vsync_timeout_scaling = false;
   bool disallow_for_achievements = false;
   bool enable_with_pgxp = false;
+  bool enable_with_pgxp_depth = false;
   bool has_options = false; // unused in CodeInfo
 };
 

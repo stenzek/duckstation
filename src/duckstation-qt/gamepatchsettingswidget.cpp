@@ -86,6 +86,11 @@ GamePatchDetailsWidget::GamePatchDetailsWidget(const Cheats::CodeInfo& info, boo
     add_pill(u":/icons/monochrome/svg/shapes-line.svg"_s, tr("Enabled by PGXP"),
              tr("Automatically enabled when PGXP geometry correction is enabled."));
   }
+  else if (info.enable_with_pgxp_depth)
+  {
+    add_pill(u":/icons/monochrome/svg/shapes-line.svg"_s, tr("Enabled by PGXP Depth Buffer"),
+             tr("Automatically enabled when the PGXP depth buffer is enabled."));
+  }
   if (info.override_ram_size.has_value())
   {
     add_pill(

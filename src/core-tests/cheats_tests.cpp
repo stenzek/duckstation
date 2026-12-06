@@ -175,6 +175,7 @@ TEST(Cheats, ParseAndFormatCodeInfoOverrides)
                                             "OverrideVRAMSize = 2MBForced\n"
                                             "DisallowForAchievements = true\n"
                                             "EnableWithPGXP = true\n"
+                                            "EnableWithPGXPDepth = true\n"
                                             "80010000 0001\n";
 
   Cheats::CodeInfoList codes;
@@ -194,6 +195,7 @@ TEST(Cheats, ParseAndFormatCodeInfoOverrides)
   EXPECT_EQ(code.override_vram_size, std::make_optional(GPUVRAMSize::Expanded2MBForced));
   EXPECT_TRUE(code.disallow_for_achievements);
   EXPECT_TRUE(code.enable_with_pgxp);
+  EXPECT_TRUE(code.enable_with_pgxp_depth);
 
   // writing the code back out should preserve the overrides
   EXPECT_EQ(Cheats::FormatCodeForFile(code), input);

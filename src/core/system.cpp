@@ -1319,8 +1319,9 @@ void System::ApplySettings(bool display_osd_messages)
         LoadSettings(false);
     }
 
-    // Reload patches if PGXP is toggled, since some patches are enabled with it.
-    if (g_settings.UsingPGXPPatches() != old_settings.UsingPGXPPatches())
+    // Reload patches if PGXP or its depth buffer is toggled, since some patches are enabled with them.
+    if (g_settings.UsingPGXPPatches() != old_settings.UsingPGXPPatches() ||
+        (g_settings.UsingPGXPPatches() && g_settings.gpu_pgxp_depth_buffer != old_settings.gpu_pgxp_depth_buffer))
     {
       const bool had_setting_overrides = Cheats::HasAnySettingOverrides();
       Cheats::ReloadCheats(false, true, false, true, true);
