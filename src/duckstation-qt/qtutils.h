@@ -28,6 +28,7 @@ class QGridLayout;
 class QIODevice;
 class QKeyEvent;
 class QLabel;
+class QScrollArea;
 class QMenu;
 class QMenuBar;
 class QSlider;
@@ -56,6 +57,10 @@ bool ReadFileToByteArray(QIODevice* dev, DynamicHeapArray<u8, 0>& out_data);
 
 /// Creates a horizontal line widget.
 QFrame* CreateHorizontalLine(QWidget* parent);
+
+/// Wraps a page in a frameless scroll area that shows a vertical scroll bar only when the page doesn't fit, leaving a
+/// gap between the page and the scroll bar while it's shown.
+QScrollArea* CreateVerticalScrollArea(QWidget* page, QWidget* parent);
 
 /// Shows or raises a window (brings it to the front).
 /// If the window was hidden and parent_window is provided, the window is centered on parent_window.

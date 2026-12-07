@@ -108,7 +108,8 @@ void SettingsWindow::addPages()
     new InterfaceSettingsWidget(this, m_ui.settingsContainer), tr("Interface"),
     u":/icons/monochrome/svg/settings-3-line.svg"_s,
     tr("<strong>Interface Settings</strong><hr>These options control how the emulator looks and "
-       "behaves.<br><br>Mouse over an option for additional information, and Shift+Wheel to scroll this panel."));
+       "behaves.<br><br>Mouse over an option for additional information, and Shift+Wheel to scroll this panel."),
+    true);
 
   if (!isPerGameSettings())
   {
@@ -121,17 +122,19 @@ void SettingsWindow::addPages()
 
   addWidget(new BIOSSettingsWidget(this, m_ui.settingsContainer), tr("BIOS"), u":/icons/monochrome/svg/chip-line.svg"_s,
             tr("<strong>BIOS Settings</strong><hr>These options control which BIOS and expansion port is "
-               "used.<br><br>Mouse over an option for additional information, and Shift+Wheel to scroll this panel."));
+               "used.<br><br>Mouse over an option for additional information, and Shift+Wheel to scroll this panel."),
+            true);
   addWidget(
     new ConsoleSettingsWidget(this, m_ui.settingsContainer), tr("Console"),
     u":/icons/monochrome/svg/emulation-line.svg"_s,
     tr("<strong>Console Settings</strong><hr>These options determine the configuration of the simulated "
-       "console.<br><br>Mouse over an option for additional information, and Shift+Wheel to scroll this panel."));
-  addWidget(
-    new EmulationSettingsWidget(this, m_ui.settingsContainer), tr("Emulation"),
-    u":/icons/monochrome/svg/chip-2-line.svg"_s,
-    tr("<strong>Emulation Settings</strong><hr>These options determine the speed and runahead behavior of the "
-       "system.<br><br>Mouse over an option for additional information, and Shift+Wheel to scroll this panel."));
+       "console.<br><br>Mouse over an option for additional information, and Shift+Wheel to scroll this panel."),
+    true);
+  addWidget(new EmulationSettingsWidget(this, m_ui.settingsContainer), tr("Emulation"),
+            u":/icons/monochrome/svg/chip-2-line.svg"_s,
+            tr("<strong>Emulation Settings</strong><hr>These options determine the speed and runahead behavior of the "
+               "system.<br><br>Mouse over an option for additional information, and Shift+Wheel to scroll this panel."),
+            true);
 
   if (isPerGameSettings())
   {
@@ -153,7 +156,8 @@ void SettingsWindow::addPages()
     new MemoryCardSettingsWidget(this, m_ui.settingsContainer), tr("Memory Cards"),
     u":/icons/monochrome/svg/memcard-line.svg"_s,
     tr("<strong>Memory Card Settings</strong><hr>This page lets you control what mode the memory card emulation will "
-       "function in, and where the images for these cards will be stored on disk."));
+       "function in, and where the images for these cards will be stored on disk."),
+    true);
   addWidget(new GraphicsSettingsWidget(this, m_ui.settingsContainer), tr("Graphics"),
             u":/icons/monochrome/svg/image-fill.svg"_s,
             tr("<strong>Graphics Settings</strong><hr>These options control how the graphics of the emulated console "
@@ -163,7 +167,8 @@ void SettingsWindow::addPages()
   addWidget(new OSDSettingsWidget(this, m_ui.settingsContainer), tr("On-Screen Display"),
             u":/icons/monochrome/svg/numbers-fill.svg"_s,
             tr("<strong>On-Screen Display Settings</strong><hr>These options determine the behavior of the messages "
-               "that are displayed while content is running."));
+               "that are displayed while content is running."),
+            true);
   addWidget(
     new PostProcessingSettingsWidget(this, m_ui.settingsContainer), tr("Post-Processing"),
     u":/icons/monochrome/svg/sun-fill.svg"_s,
@@ -174,7 +179,8 @@ void SettingsWindow::addPages()
   addWidget(
     new AudioSettingsWidget(this, m_ui.settingsContainer), tr("Audio"), u":/icons/monochrome/svg/volume-up-line.svg"_s,
     tr("<strong>Audio Settings</strong><hr>These options control the audio output of the console. Mouse over an option "
-       "for additional information."));
+       "for additional information."),
+    true);
   addWidget(
     new AchievementSettingsWidget(this, m_ui.settingsContainer), tr("Achievements"),
     u":/icons/monochrome/svg/trophy-line.svg"_s,
@@ -183,11 +189,13 @@ void SettingsWindow::addPages()
        "the achievement list in-game, press the hotkey for <strong>Open Pause Menu</strong> and select "
        "<strong>Achievements</strong> from the menu. Mouse over an option for additional information, and "
        "Shift+Wheel to scroll this panel.")
-      .arg("https://retroachievements.org/"));
+      .arg("https://retroachievements.org/"),
+    true);
   addWidget(new CaptureSettingsWidget(this, m_ui.settingsContainer), tr("Capture"),
             u":/icons/monochrome/svg/vidicon-line.svg"_s,
             tr("<strong>Capture Settings</strong><hr>These options determine how screenshots and videos are captured "
-               "by the application."));
+               "by the application."),
+            true);
 
   if (!isPerGameSettings())
   {
@@ -195,11 +203,13 @@ void SettingsWindow::addPages()
       new FoldersSettingsWidget(this, m_ui.settingsContainer), tr("Folders"),
       u":/icons/monochrome/svg/folder-line.svg"_s,
       tr("<strong>Folder Settings</strong><hr>These options control where DuckStation reads and stores its "
-         "files.<br><br>Mouse over an option for additional information, and Shift+Wheel to scroll this panel."));
+         "files.<br><br>Mouse over an option for additional information, and Shift+Wheel to scroll this panel."),
+      true);
     addWidget(new AdvancedSettingsWidget(this, m_ui.settingsContainer), tr("Advanced"),
               u":/icons/monochrome/svg/alert-line.svg"_s,
               tr("<strong>Advanced Settings</strong><hr>These options control logging and internal behavior of the "
-                 "emulator. Mouse over an option for additional information, and Shift+Wheel to scroll this panel."));
+                 "emulator. Mouse over an option for additional information, and Shift+Wheel to scroll this panel."),
+              true);
   }
 
   if (QtHost::ShouldShowDebugOptions())
@@ -294,7 +304,7 @@ void SettingsWindow::connectUi()
   }
 }
 
-void SettingsWindow::addWidget(QWidget* widget, QString title, QString icon, QString help_text)
+void SettingsWindow::addWidget(QWidget* widget, QString title, QString icon, QString help_text, bool scrollable)
 {
   const int index = m_ui.settingsCategory->count();
 
@@ -303,7 +313,8 @@ void SettingsWindow::addWidget(QWidget* widget, QString title, QString icon, QSt
   if (!icon.isEmpty())
     item->setIcon(QIcon(icon));
 
-  m_ui.settingsContainer->addWidget(widget);
+  m_ui.settingsContainer->addWidget(scrollable ? QtUtils::CreateVerticalScrollArea(widget, m_ui.settingsContainer) :
+                                                 widget);
 
   m_category_help_text[index] = std::move(help_text);
 }

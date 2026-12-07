@@ -12,7 +12,6 @@
 #include <QtWidgets/QLabel>
 #include <QtWidgets/QLineEdit>
 #include <QtWidgets/QPushButton>
-#include <QtWidgets/QScrollArea>
 #include <QtWidgets/QVBoxLayout>
 
 #include <tuple>
@@ -60,28 +59,15 @@ static constexpr const std::tuple<const char*, const std::string*, const char*, 
 
 FoldersSettingsWidget::FoldersSettingsWidget(SettingsWindow* dialog, QWidget* parent) : QWidget(parent)
 {
-  QVBoxLayout* const layout = new QVBoxLayout(this);
-  layout->setContentsMargins(0, 0, 0, 0);
-
-  QScrollArea* const scroll_area = new QScrollArea(this);
-  scroll_area->setFrameShape(QFrame::NoFrame);
-  scroll_area->setWidgetResizable(true);
-  scroll_area->viewport()->setBackgroundRole(QPalette::Window);
-  layout->addWidget(scroll_area);
-
-  QWidget* const contents = new QWidget(scroll_area);
-  contents->setBackgroundRole(QPalette::Window);
-  QVBoxLayout* const groups_layout = new QVBoxLayout(contents);
-  // leave a gap so the right edge of the group boxes is not hidden against the scroll bar
-  groups_layout->setContentsMargins(0, 0, groups_layout->spacing(), 0);
-  scroll_area->setWidget(contents);
+  QVBoxLayout* const groups_layout = new QVBoxLayout(this);
+  groups_layout->setContentsMargins(0, 0, 0, 0);
 
   for (const auto& [key, folder, title_str, description_str] : s_folders)
   {
     const QString title = tr(title_str);
     const QString description_text = tr(description_str);
 
-    QGroupBox* const group = new QGroupBox(title, contents);
+    QGroupBox* const group = new QGroupBox(title, this);
     QGridLayout* const grid = new QGridLayout(group);
     grid->setColumnStretch(0, 1);
     groups_layout->addWidget(group);
