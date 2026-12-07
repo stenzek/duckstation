@@ -312,7 +312,7 @@ GraphicsSettingsWidget::GraphicsSettingsWidget(SettingsWindow* dialog, QWidget* 
   }
   else
   {
-    m_ui.tabTextureReplacementsLayout->removeWidget(m_ui.texturesDirectoryGroup);
+    m_ui.textureReplacementSectionCardLayout->removeWidget(m_ui.texturesDirectoryGroup);
     delete m_ui.texturesDirectoryGroup;
     m_ui.texturesDirectoryGroup = nullptr;
     m_ui.texturesDirectoryBrowse = nullptr;
