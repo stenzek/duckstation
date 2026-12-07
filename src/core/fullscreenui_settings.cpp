@@ -7047,8 +7047,10 @@ void FullscreenUI::DrawAdvancedSettingsPage()
                     Settings::CDROM_SECTION_NAME, "RegionCheck", false);
 
   DrawToggleSetting(
-    bsi, FSUI_VSTR("Allow Booting Without SBI File"),
-    FSUI_VSTR("Allows booting to continue even without a required SBI file. These games will not run correctly."),
+    bsi, FSUI_VSTR("Allow Booting Without Subchannel"),
+    FSUI_VSTR(
+      "Allows booting libcrypt-protected games without the required subchannel data, such as an SBI file. These "
+      "games will not run correctly."),
     Settings::CDROM_SECTION_NAME, "AllowBootingWithoutSBIFile", false);
 
   EndMenuButtons();

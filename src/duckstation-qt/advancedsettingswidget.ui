@@ -7,7 +7,7 @@
     <x>0</x>
     <y>0</y>
     <width>634</width>
-    <height>514</height>
+    <height>594</height>
    </rect>
   </property>
   <layout class="QVBoxLayout" name="verticalLayout_4">
@@ -28,7 +28,7 @@
      <property name="title">
       <string>Logging</string>
      </property>
-     <layout class="QGridLayout" name="gridLayout_3">
+     <layout class="QGridLayout" name="gridLayout_3" columnminimumwidth="150,0,0">
       <item row="0" column="0">
        <widget class="QLabel" name="label">
         <property name="text">
@@ -130,18 +130,48 @@
     </widget>
    </item>
    <item>
+    <widget class="QGroupBox" name="emulationGroup">
+     <property name="title">
+      <string>Emulation Settings</string>
+     </property>
+     <layout class="QGridLayout" name="emulationLayout" columnstretch="0,1" columnminimumwidth="150,0">
+      <item row="0" column="0">
+       <widget class="QLabel" name="saveStateCompressionLabel">
+        <property name="text">
+         <string>Save State Compression:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="1">
+       <widget class="QComboBox" name="saveStateCompression"/>
+      </item>
+      <item row="1" column="0" colspan="2">
+       <layout class="QGridLayout" name="emulationCheckBoxLayout">
+        <item row="0" column="0">
+         <widget class="QCheckBox" name="pauseOnStart">
+          <property name="text">
+           <string>Pause On Start</string>
+          </property>
+         </widget>
+        </item>
+        <item row="0" column="1">
+         <widget class="QCheckBox" name="pgxpEnablePatches">
+          <property name="text">
+           <string>Auto-Enable PGXP Patches</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
     <widget class="QGroupBox" name="cdromGroup">
      <property name="title">
       <string>CD-ROM Emulation</string>
      </property>
-     <layout class="QGridLayout" name="cdromLayout" columnstretch="0,1">
-      <item row="0" column="0">
-       <widget class="QLabel" name="cdromReadaheadSectorsLabel">
-        <property name="text">
-         <string>Readahead Sectors:</string>
-        </property>
-       </widget>
-      </item>
+     <layout class="QGridLayout" name="cdromLayout" columnstretch="0,1" columnminimumwidth="150,0">
       <item row="0" column="1">
        <widget class="QSpinBox" name="cdromReadaheadSectors">
         <property name="suffix">
@@ -149,6 +179,13 @@
         </property>
         <property name="maximum">
          <number>32</number>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="0">
+       <widget class="QLabel" name="cdromReadaheadSectorsLabel">
+        <property name="text">
+         <string>Readahead Sectors:</string>
         </property>
        </widget>
       </item>
@@ -173,11 +210,22 @@
        </widget>
       </item>
       <item row="2" column="0" colspan="2">
-       <widget class="QCheckBox" name="cdromIgnoreHostSubcode">
-        <property name="text">
-         <string>Ignore Physical Disc Drive Subcode</string>
-        </property>
-       </widget>
+       <layout class="QGridLayout" name="gridLayout">
+        <item row="0" column="1">
+         <widget class="QCheckBox" name="cdromIgnoreHostSubcode">
+          <property name="text">
+           <string>Ignore Physical Disc Drive Subcode</string>
+          </property>
+         </widget>
+        </item>
+        <item row="0" column="0">
+         <widget class="QCheckBox" name="allowBootingWithoutSubchannel">
+          <property name="text">
+           <string>Allow Booting Without Subchannel</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
       </item>
      </layout>
     </widget>

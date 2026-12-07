@@ -102,7 +102,7 @@ protected:
 private:
   enum : u32
   {
-    MAX_SETTINGS_WIDGETS = 15
+    MAX_SETTINGS_WIDGETS = 16
   };
 
   // Private constructor used by openGamePropertiesDialog()

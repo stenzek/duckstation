@@ -205,12 +205,13 @@ void SettingsWindow::addPages()
       tr("<strong>Folder Settings</strong><hr>These options control where DuckStation reads and stores its "
          "files.<br><br>Mouse over an option for additional information, and Shift+Wheel to scroll this panel."),
       true);
-    addWidget(new AdvancedSettingsWidget(this, m_ui.settingsContainer), tr("Advanced"),
-              u":/icons/monochrome/svg/alert-line.svg"_s,
-              tr("<strong>Advanced Settings</strong><hr>These options control logging and internal behavior of the "
-                 "emulator. Mouse over an option for additional information, and Shift+Wheel to scroll this panel."),
-              true);
   }
+
+  addWidget(new AdvancedSettingsWidget(this, m_ui.settingsContainer), tr("Advanced"),
+            u":/icons/monochrome/svg/alert-line.svg"_s,
+            tr("<strong>Advanced Settings</strong><hr>These options control logging and internal behavior of the "
+               "emulator. Mouse over an option for additional information, and Shift+Wheel to scroll this panel."),
+            true);
 
   if (QtHost::ShouldShowDebugOptions())
   {

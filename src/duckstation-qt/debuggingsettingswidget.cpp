@@ -162,13 +162,6 @@ void DebuggingSettingsWidget::addTweakOptions()
                         Settings::INTERFACE_SECTION_NAME, "ApplyCompatibilitySettings", true);
   addBooleanTweakOption(m_dialog, m_ui.tweakOptionTable, tr("Load Devices From Save States"),
                         Settings::INTERFACE_SECTION_NAME, "LoadDevicesFromSaveStates", false);
-  addBooleanTweakOption(m_dialog, m_ui.tweakOptionTable, tr("Pause On Start"), Settings::INTERFACE_SECTION_NAME,
-                        "StartPaused", false);
-  addChoiceTweakOption(m_dialog, m_ui.tweakOptionTable, tr("Save State Compression"), Settings::INTERFACE_SECTION_NAME,
-                       "SaveStateCompression", &Settings::ParseSaveStateCompressionModeName,
-                       &Settings::GetSaveStateCompressionModeName, &Settings::GetSaveStateCompressionModeDisplayName,
-                       static_cast<u32>(SaveStateCompressionMode::Count),
-                       Settings::DEFAULT_SAVE_STATE_COMPRESSION_MODE);
 
   if (m_dialog->isPerGameSettings())
   {
@@ -199,8 +192,6 @@ void DebuggingSettingsWidget::addTweakOptions()
                        static_cast<u32>(CPUFastmemMode::Count), Settings::DEFAULT_CPU_FASTMEM_MODE);
   addBooleanTweakOption(m_dialog, m_ui.tweakOptionTable, tr("Enable Recompiler Idle Loop Fast Forward"),
                         Settings::CPU_SECTION_NAME, "IdleFastForward", true);
-  addBooleanTweakOption(m_dialog, m_ui.tweakOptionTable, tr("Auto-Enable PGXP Patches"), Settings::GPU_SECTION_NAME,
-                        "PGXPEnablePatches", true);
 
   addChoiceTweakOption(m_dialog, m_ui.tweakOptionTable, tr("CD-ROM Mechacon Version"), Settings::CDROM_SECTION_NAME,
                        "MechaconVersion", Settings::ParseCDROMMechVersionName, Settings::GetCDROMMechVersionName,
@@ -218,8 +209,6 @@ void DebuggingSettingsWidget::addTweakOptions()
                         "RegionCheck", false);
   addBooleanTweakOption(m_dialog, m_ui.tweakOptionTable, tr("CD-ROM SubQ Skew"), Settings::CDROM_SECTION_NAME,
                         "SubQSkew", false);
-  addBooleanTweakOption(m_dialog, m_ui.tweakOptionTable, tr("Allow Booting Without SBI File"),
-                        Settings::CDROM_SECTION_NAME, "AllowBootingWithoutSBIFile", false);
 
   addBooleanTweakOption(m_dialog, m_ui.tweakOptionTable, tr("Enable GDB Server"), Settings::DEBUG_SECTION_NAME,
                         "EnableGDBServer", false);
@@ -248,8 +237,6 @@ void DebuggingSettingsWidget::onResetToDefaultClicked()
                                         static_cast<INISettingsInterface*>(Core::GetBaseSettingsLayer());
     sif->DeleteValue(Settings::INTERFACE_SECTION_NAME, "ApplyCompatibilitySettings");
     sif->DeleteValue(Settings::INTERFACE_SECTION_NAME, "LoadDevicesFromSaveStates");
-    sif->DeleteValue(Settings::INTERFACE_SECTION_NAME, "StartPaused");
-    sif->DeleteValue(Settings::INTERFACE_SECTION_NAME, "SaveStateCompression");
     sif->DeleteValue(Settings::DISPLAY_SECTION_NAME, "ActiveStartOffset");
     sif->DeleteValue(Settings::DISPLAY_SECTION_NAME, "ActiveEndOffset");
     sif->DeleteValue(Settings::DISPLAY_SECTION_NAME, "LineStartOffset");
@@ -262,14 +249,12 @@ void DebuggingSettingsWidget::onResetToDefaultClicked()
     sif->DeleteValue(Settings::CPU_SECTION_NAME, "RecompilerBlockLinking");
     sif->DeleteValue(Settings::CPU_SECTION_NAME, "FastmemMode");
     sif->DeleteValue(Settings::CPU_SECTION_NAME, "IdleFastForward");
-    sif->DeleteValue(Settings::GPU_SECTION_NAME, "PGXPEnablePatches");
     sif->DeleteValue(Settings::CDROM_SECTION_NAME, "MechaconVersion");
     sif->DeleteValue(Settings::CDROM_SECTION_NAME, "MaxReadSpeedupCycles");
     sif->DeleteValue(Settings::CDROM_SECTION_NAME, "MaxSeekSpeedupCycles");
     sif->DeleteValue(Settings::CDROM_SECTION_NAME, "DisableSpeedupOnMDEC");
     sif->DeleteValue(Settings::CDROM_SECTION_NAME, "RegionCheck");
     sif->DeleteValue(Settings::CDROM_SECTION_NAME, "SubQSkew");
-    sif->DeleteValue(Settings::CDROM_SECTION_NAME, "AllowBootingWithoutSBIFile");
     sif->DeleteValue(Settings::DEBUG_SECTION_NAME, "EnableGDBServer");
     sif->DeleteValue(Settings::DEBUG_SECTION_NAME, "GDBServerPort");
     sif->DeleteValue(Settings::DEBUG_SECTION_NAME, "PCSXExpansionRegion");
