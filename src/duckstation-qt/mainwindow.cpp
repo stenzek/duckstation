@@ -2809,7 +2809,7 @@ void MainWindow::connectSignals()
                                              Settings::DEFAULT_CPU_EXECUTION_MODE, CPUExecutionMode::Count);
   SettingWidgetBinder::BindMenuToEnumSetting(
     m_ui.menuRenderer, Settings::GPU_SECTION_NAME, "Renderer", &Settings::ParseRendererName, &Settings::GetRendererName,
-    &Settings::GetRendererDisplayName, Settings::DEFAULT_GPU_RENDERER, GPURenderer::Count);
+    &Settings::GetRendererDisplayName, Settings::DEFAULT_GPU_RENDERER, GPURenderer::VisibleCount);
   SettingWidgetBinder::BindMenuToEnumSetting(m_ui.menuCropMode, Settings::DISPLAY_SECTION_NAME, "CropMode",
                                              &Settings::ParseDisplayCropMode, &Settings::GetDisplayCropModeName,
                                              &Settings::GetDisplayCropModeDisplayName,

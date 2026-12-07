@@ -1263,7 +1263,8 @@ void RegTestHost::PrintCommandLineHelp(const char* progname)
   std::fprintf(stderr, "  -console: Enables console logging output.\n");
   std::fprintf(stderr, "  -pgxp: Enables PGXP.\n");
   std::fprintf(stderr, "  -pgxp-cpu: Forces PGXP CPU mode.\n");
-  std::fprintf(stderr, "  -renderer <renderer>: Sets the graphics renderer. Default to software.\n");
+  std::fprintf(stderr, "  -renderer <renderer>: Sets the graphics renderer. Default to software. Null drops all GPU\n"
+                       "    commands, for benchmarking; frame, VRAM, state and video dumps are not supported.\n");
   std::fprintf(stderr, "  -upscale <multiplier>: Enables upscaled rendering at the specified multiplier.\n");
   std::fprintf(stderr, "  -setting <section>/<key>=<value>: Sets a setting, e.g. GPU/ResolutionScale=2.\n");
   std::fprintf(stderr, "  --: Signals that no more arguments will follow and the remaining\n"
@@ -1664,6 +1665,18 @@ int main(int argc, char* argv[])
     s_locals.frame_dump_interval = 1;
     s_locals.frames_to_run = static_cast<u32>(System::GetGPUDumpFrameCount());
     s_locals.frames_remaining = s_locals.frames_to_run;
+  }
+
+  // The null renderer never writes VRAM, so anything derived from it would be garbage.
+  if (g_settings.gpu_renderer == GPURenderer::Null &&
+      (s_locals.frame_dump_interval > 0 ||
+       std::ranges::any_of(s_locals.scheduled_dumps,
+                           [](const ScheduledDump& dump) { return (dump.type == "vram" || dump.type == "state"); }) ||
+       (s_locals.capture_mode.has_value() && s_locals.capture_mode.value() != MediaCaptureMode::AudioOnly)))
+  {
+    ERROR_LOG("Frame, VRAM, state and video dumps are not supported with the null renderer.");
+    System::ShutdownSystem(false);
+    goto cleanup;
   }
 
   if (s_locals.frame_dump_interval > 0)

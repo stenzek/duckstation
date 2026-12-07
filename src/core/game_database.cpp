@@ -694,7 +694,7 @@ void GameDatabase::Entry::ApplySettings(Settings& settings, bool display_osd_mes
     settings.display_crop_mode = new_mode;
   }
 
-  if (HasTrait(Trait::ForceSoftwareRenderer))
+  if (HasTrait(Trait::ForceSoftwareRenderer) && settings.gpu_renderer != GPURenderer::Null)
   {
     if (display_osd_messages && settings.gpu_renderer != GPURenderer::Software)
       append_message(TRANSLATE_SV("GameDatabase", "Hardware rendering disabled."));

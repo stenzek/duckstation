@@ -88,7 +88,7 @@ static void RenderWindowResizedOnThread();
 static bool CheckExclusiveFullscreenOnThread();
 
 static void ReconfigureOnThread(VideoThreadReconfigureCommand* cmd);
-static bool CreateGPUBackendOnThread(bool hardware_renderer, bool enable_2mb_vram, bool upload_vram,
+static bool CreateGPUBackendOnThread(GPURenderer renderer, bool enable_2mb_vram, bool upload_vram,
                                      const GPUSettings* old_settings, GPURenderer* out_renderer, Error* error);
 static void DestroyGPUBackendOnThread();
 static void DestroyGPUPresenterOnThread();
@@ -946,7 +946,7 @@ void VideoThread::DestroyDeviceOnThread(bool preserve_imgui_state)
   s_state.per_present_vsync = false;
 }
 
-bool VideoThread::CreateGPUBackendOnThread(bool hardware_renderer, bool enable_2mb_vram, bool upload_vram,
+bool VideoThread::CreateGPUBackendOnThread(GPURenderer renderer, bool enable_2mb_vram, bool upload_vram,
                                            const GPUSettings* old_settings, GPURenderer* out_renderer, Error* error)
 {
   Error local_error;
@@ -975,7 +975,10 @@ bool VideoThread::CreateGPUBackendOnThread(bool hardware_renderer, bool enable_2
 
   ImGuiManager::UpdateDebugWindowConfig(g_gpu_settings.debug_window_visibility);
 
-  if (hardware_renderer)
+  bool hardware_renderer = (renderer != GPURenderer::Software && renderer != GPURenderer::Null);
+  if (renderer == GPURenderer::Null)
+    s_state.gpu_backend = GPUBackend::CreateNullBackend(enable_2mb_vram);
+  else if (hardware_renderer)
     s_state.gpu_backend = GPUBackend::CreateHardwareBackend(enable_2mb_vram);
   else
     s_state.gpu_backend = GPUBackend::CreateSoftwareBackend(enable_2mb_vram);
@@ -1013,8 +1016,8 @@ bool VideoThread::CreateGPUBackendOnThread(bool hardware_renderer, bool enable_2
     }
   }
 
-  *out_renderer =
-    hardware_renderer ? Settings::GetRendererForRenderAPI(g_gpu_device->GetRenderAPI()) : GPURenderer::Software;
+  *out_renderer = hardware_renderer ? Settings::GetRendererForRenderAPI(g_gpu_device->GetRenderAPI()) :
+                                      (renderer == GPURenderer::Null ? GPURenderer::Null : GPURenderer::Software);
 
   g_gpu_device->SetGPUTimingEnabled(g_gpu_settings.display_show_gpu_usage);
   s_state.gpu_backend->RestoreDeviceContext();
@@ -1066,7 +1069,8 @@ void VideoThread::ReconfigureOnThread(VideoThreadReconfigureCommand* cmd)
   const RenderAPI current_api = g_gpu_device ? g_gpu_device->GetRenderAPI() : RenderAPI::None;
   const RenderAPI expected_api =
     (!cmd->force_recreate_device && current_api != RenderAPI::None &&
-     (!cmd->renderer.has_value() || cmd->renderer.value() == GPURenderer::Software)) ?
+     (!cmd->renderer.has_value() || cmd->renderer.value() == GPURenderer::Software ||
+      cmd->renderer.value() == GPURenderer::Null)) ?
       current_api :
       Settings::GetRenderAPIForRenderer(cmd->renderer.value_or(g_gpu_settings.gpu_renderer));
   if (cmd->force_recreate_device || !GPUDevice::IsSameRenderAPI(current_api, expected_api))
@@ -1110,8 +1114,8 @@ void VideoThread::ReconfigureOnThread(VideoThreadReconfigureCommand* cmd)
       g_gpu_settings.gpu_resolution_scale = GPU::CalculateAutomaticResolutionScale();
 
     // Do we want a renderer?
-    if (CreateGPUBackendOnThread(cmd->renderer.value() != GPURenderer::Software, enable_2mb_vram, cmd->upload_vram,
-                                 &old_settings, cmd->out_created_renderer, cmd->error_ptr))
+    if (CreateGPUBackendOnThread(cmd->renderer.value(), enable_2mb_vram, cmd->upload_vram, &old_settings,
+                                 cmd->out_created_renderer, cmd->error_ptr))
     {
       *cmd->out_result = VideoThreadReconfigureCommand::Result::Success;
       INFO_LOG("GPU backend created in {:.2f}ms", timer.GetTimeMilliseconds());

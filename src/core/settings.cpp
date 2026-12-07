@@ -1603,7 +1603,7 @@ static constexpr const std::array s_gpu_renderer_names = {
 #ifdef ENABLE_OPENGL
   "OpenGL",
 #endif
-  "Software",
+  "Software",  "Null",
 };
 static constexpr const std::array s_gpu_renderer_display_names = {
   TRANSLATE_DISAMBIG_NOOP("Settings", "Automatic", "GPURenderer"),
@@ -1621,6 +1621,7 @@ static constexpr const std::array s_gpu_renderer_display_names = {
   TRANSLATE_DISAMBIG_NOOP("Settings", "OpenGL", "GPURenderer"),
 #endif
   TRANSLATE_DISAMBIG_NOOP("Settings", "Software", "GPURenderer"),
+  "Null",
 };
 
 std::optional<GPURenderer> Settings::ParseRendererName(std::string_view str)

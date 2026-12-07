@@ -6800,7 +6800,7 @@ void System::ToggleWidescreen()
 
 void System::ToggleSoftwareRendering()
 {
-  if (IsShutdown() || g_settings.gpu_renderer == GPURenderer::Software)
+  if (IsShutdown() || g_settings.gpu_renderer == GPURenderer::Software || g_settings.gpu_renderer == GPURenderer::Null)
     return;
 
   const GPURenderer new_renderer =

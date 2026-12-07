@@ -5251,7 +5251,7 @@ void FullscreenUI::DrawGraphicsSettingsPage()
   DrawEnumSetting(bsi, FSUI_ICONVSTR(ICON_PF_PICTURE, "GPU Renderer"),
                   FSUI_VSTR("Selects the backend to use for rendering the console/game visuals."),
                   Settings::GPU_SECTION_NAME, "Renderer", Settings::DEFAULT_GPU_RENDERER, &Settings::ParseRendererName,
-                  &Settings::GetRendererName, &Settings::GetRendererDisplayName, GPURenderer::Count);
+                  &Settings::GetRendererName, &Settings::GetRendererDisplayName, GPURenderer::VisibleCount);
 
   const GPURenderer renderer =
     Settings::ParseRendererName(GetEffectiveTinyStringSetting(bsi, Settings::GPU_SECTION_NAME, "Renderer",

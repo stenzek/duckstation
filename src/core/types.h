@@ -75,7 +75,10 @@ enum class GPURenderer : u8
   HardwareOpenGL,
 #endif
   Software,
-  Count
+  Null, // Drops all commands, used for benchmarking. Not shown in the UI.
+
+  Count,
+  VisibleCount = Null,
 };
 
 enum class DisplayDeinterlacingMode : u8

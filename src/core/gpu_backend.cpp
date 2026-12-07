@@ -285,7 +285,8 @@ void GPUBackend::PushCommandAndSync(VideoThreadCommand* cmd, bool spin)
 
 bool GPUBackend::IsUsingHardwareBackend()
 {
-  return (VideoThread::GetRequestedRenderer().value_or(GPURenderer::Software) != GPURenderer::Software);
+  const GPURenderer renderer = VideoThread::GetRequestedRenderer().value_or(GPURenderer::Software);
+  return (renderer != GPURenderer::Software && renderer != GPURenderer::Null);
 }
 
 bool GPUBackend::BeginQueueFrame()
