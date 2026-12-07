@@ -4152,10 +4152,6 @@ void GPU_HW::CopyVRAM(u32 src_x, u32 src_y, u32 dst_x, u32 dst_y, u32 width, u32
                     dst_bounds, false);
     return;
   }
-  else if (m_draw_with_software_renderer)
-  {
-    GPU_SW_Rasterizer::CopyVRAM(src_x, src_y, dst_x, dst_y, width, height, set_mask, check_mask);
-  }
 
   if (overlaps_with_self && src_x != dst_x && src_y != dst_y &&
       SpansOverlap(src_x, src_x + width, dst_x, dst_x + width) &&
@@ -4177,6 +4173,9 @@ void GPU_HW::CopyVRAM(u32 src_x, u32 src_y, u32 dst_x, u32 dst_y, u32 width, u32
 
     return;
   }
+
+  if (m_draw_with_software_renderer)
+    GPU_SW_Rasterizer::CopyVRAM(src_x, src_y, dst_x, dst_y, width, height, set_mask, check_mask);
 
   if (use_shader || IsUsingMultisampling())
   {
