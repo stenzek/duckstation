@@ -190,8 +190,7 @@ void SettingsWindow::addPages()
        "the achievement list in-game, press the hotkey for <strong>Open Pause Menu</strong> and select "
        "<strong>Achievements</strong> from the menu. Mouse over an option for additional information, and "
        "Shift+Wheel to scroll this panel.")
-      .arg("https://retroachievements.org/"),
-    true);
+      .arg("https://retroachievements.org/"));
   addWidget(new CaptureSettingsWidget(this, m_ui.settingsContainer), tr("Capture"),
             u":/icons/monochrome/svg/vidicon-line.svg"_s,
             tr("<strong>Capture Settings</strong><hr>These options determine how screenshots and videos are captured "
