@@ -574,7 +574,7 @@ bool RegTestHost::OpenJSONFile()
   if (s_locals.json_path.empty())
   {
     if (!s_locals.trace_points.empty())
-      ERROR_LOG("-tracepoint and -watch require -jsonout.");
+      ERROR_LOG("-tracepoint, -watch and -readwatch require -jsonout.");
 
     return s_locals.trace_points.empty();
   }
@@ -785,13 +785,14 @@ CPU::BreakpointCallbackAction RegTestHost::OnTracePointHit(CPU::BreakpointType t
   JSONFileWriter& json = s_locals.json;
   json.StartObject();
   json.Key("type");
-  json.String((type == CPU::BreakpointType::Write) ? "watch" : "trace");
+  json.String((type == CPU::BreakpointType::Write) ? "watch" :
+                                                     ((type == CPU::BreakpointType::Read) ? "readwatch" : "trace"));
   json.Key("frame");
   json.UInt(GetFramesExecuted());
   json.Key("pc");
-  if (type == CPU::BreakpointType::Write)
+  if (type != CPU::BreakpointType::Execute)
   {
-    // the store instruction, before it writes
+    // the load/store instruction, before it reads/writes
     json.Format("{:08x}", CPU::g_state.current_instruction_pc);
     json.Key("addr");
   }
@@ -1258,6 +1259,9 @@ void RegTestHost::PrintCommandLineHelp(const char* progname)
                "  -watch <address>:<item>[,<item>...]: Like -tracepoint, but each time the CPU is about to write\n"
                "    to exactly <address>. The record has type \"watch\", pc is the store instruction and addr is\n"
                "    <address>; items show the state before the write.\n");
+  std::fprintf(stderr,
+               "  -readwatch <address>:<item>[,<item>...]: Like -watch, but each time the CPU is about to read\n"
+               "    from exactly <address>. The record has type \"readwatch\", pc is the load instruction.\n");
   std::fprintf(stderr, "  -state <path>: Loads the specified save state after booting.\n");
   std::fprintf(stderr, "  -log <level>: Sets the log level. Defaults to info.\n");
   std::fprintf(stderr, "  -console: Enables console logging output.\n");
@@ -1375,6 +1379,13 @@ bool RegTestHost::ParseCommandLineParameters(int argc, char* argv[], std::option
       else if (CHECK_ARG_PARAM("-watch"))
       {
         if (!ParseTracePoint(argv[++i], CPU::BreakpointType::Write))
+          return false;
+
+        continue;
+      }
+      else if (CHECK_ARG_PARAM("-readwatch"))
+      {
+        if (!ParseTracePoint(argv[++i], CPU::BreakpointType::Read))
           return false;
 
         continue;
