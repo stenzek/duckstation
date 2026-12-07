@@ -227,15 +227,44 @@
       <Build Solution="Release|x64" Project="false" />
     </Project>
   </Folder>
-  <Project Path="src/common-tests/common-tests.vcxproj">
-    <BuildType Solution="Debug-Clang-SSE2|ARM64" Project="Debug-Clang" />
-    <BuildType Solution="DebugFast|ARM64" Project="DebugFast-Clang" />
-    <BuildType Solution="Debug|ARM64" Project="Debug-Clang" />
-    <BuildType Solution="ReleaseLTCG-Clang-SSE2|ARM64" Project="ReleaseLTCG-Clang" />
-    <BuildType Solution="ReleaseLTCG|ARM64" Project="ReleaseLTCG-Clang" />
-    <BuildType Solution="Release|ARM64" Project="Release-Clang" />
-    <Build Project="false" />
-  </Project>
+  <Folder Name="/Tests/">
+    <Project Path="src/common-tests/common-tests.vcxproj">
+      <BuildType Solution="Debug-Clang-SSE2|ARM64" Project="Debug-Clang" />
+      <BuildType Solution="DebugFast|ARM64" Project="DebugFast-Clang" />
+      <BuildType Solution="Debug|ARM64" Project="Debug-Clang" />
+      <BuildType Solution="ReleaseLTCG-Clang-SSE2|ARM64" Project="ReleaseLTCG-Clang" />
+      <BuildType Solution="ReleaseLTCG|ARM64" Project="ReleaseLTCG-Clang" />
+      <BuildType Solution="Release|ARM64" Project="Release-Clang" />
+      <Build Project="false" />
+    </Project>
+    <Project Path="src/core-tests/core-tests.vcxproj" Id="93d9300c-b64a-4b21-a4b5-30173de88747">
+      <BuildType Solution="Debug-Clang-SSE2|ARM64" Project="Debug-Clang" />
+      <BuildType Solution="DebugFast|ARM64" Project="DebugFast-Clang" />
+      <BuildType Solution="Debug|ARM64" Project="Debug-Clang" />
+      <BuildType Solution="ReleaseLTCG-Clang-SSE2|ARM64" Project="ReleaseLTCG-Clang" />
+      <BuildType Solution="ReleaseLTCG|ARM64" Project="ReleaseLTCG-Clang" />
+      <BuildType Solution="Release|ARM64" Project="Release-Clang" />
+      <Build Project="false" />
+    </Project>
+    <Project Path="src/util-tests/util-tests.vcxproj" Id="15538ad7-2201-45c2-b088-bbb7f37bd7f5">
+      <BuildType Solution="Debug-Clang-SSE2|ARM64" Project="Debug-Clang" />
+      <BuildType Solution="DebugFast|ARM64" Project="DebugFast-Clang" />
+      <BuildType Solution="Debug|ARM64" Project="Debug-Clang" />
+      <BuildType Solution="ReleaseLTCG-Clang-SSE2|ARM64" Project="ReleaseLTCG-Clang" />
+      <BuildType Solution="ReleaseLTCG|ARM64" Project="ReleaseLTCG-Clang" />
+      <BuildType Solution="Release|ARM64" Project="Release-Clang" />
+      <Build Solution="*|x64" Project="false" />
+      <Build Solution="Debug-Clang-SSE2|ARM64" Project="false" />
+      <Build Solution="DebugFast-Clang|ARM64" Project="false" />
+      <Build Solution="DebugFast|ARM64" Project="false" />
+      <Build Solution="Debug|ARM64" Project="false" />
+      <Build Solution="Devel-Clang|ARM64" Project="false" />
+      <Build Solution="Release-Clang|ARM64" Project="false" />
+      <Build Solution="ReleaseLTCG-Clang-SSE2|ARM64" Project="false" />
+      <Build Solution="ReleaseLTCG-Clang|ARM64" Project="false" />
+      <Build Solution="ReleaseLTCG|ARM64" Project="false" />
+    </Project>
+  </Folder>
   <Project Path="src/common/common.vcxproj" Id="ee054e08-3799-4a59-a422-18259c105ffd">
     <BuildType Solution="Debug-Clang-SSE2|ARM64" Project="Debug-Clang" />
     <BuildType Solution="DebugFast|ARM64" Project="DebugFast-Clang" />
@@ -249,15 +278,6 @@
     <Build Solution="ReleaseLTCG-Clang-SSE2|ARM64" Project="false" />
     <Build Solution="ReleaseLTCG|ARM64" Project="false" />
     <Build Solution="Release|ARM64" Project="false" />
-  </Project>
-  <Project Path="src/core-tests/core-tests.vcxproj" Id="93d9300c-b64a-4b21-a4b5-30173de88747">
-    <BuildType Solution="Debug-Clang-SSE2|ARM64" Project="Debug-Clang" />
-    <BuildType Solution="DebugFast|ARM64" Project="DebugFast-Clang" />
-    <BuildType Solution="Debug|ARM64" Project="Debug-Clang" />
-    <BuildType Solution="ReleaseLTCG-Clang-SSE2|ARM64" Project="ReleaseLTCG-Clang" />
-    <BuildType Solution="ReleaseLTCG|ARM64" Project="ReleaseLTCG-Clang" />
-    <BuildType Solution="Release|ARM64" Project="Release-Clang" />
-    <Build Project="false" />
   </Project>
   <Project Path="src/core/core.vcxproj" Id="868b98c8-65a1-494b-8346-250a73a48c0a">
     <BuildType Solution="Debug-Clang-SSE2|ARM64" Project="Debug-Clang" />
@@ -390,24 +410,6 @@
     <Build Solution="ReleaseLTCG-Clang-SSE2|ARM64" Project="false" />
     <Build Solution="ReleaseLTCG|*" Project="false" />
     <Build Solution="Release|*" Project="false" />
-  </Project>
-  <Project Path="src/util-tests/util-tests.vcxproj" Id="15538ad7-2201-45c2-b088-bbb7f37bd7f5">
-    <BuildType Solution="Debug-Clang-SSE2|ARM64" Project="Debug-Clang" />
-    <BuildType Solution="DebugFast|ARM64" Project="DebugFast-Clang" />
-    <BuildType Solution="Debug|ARM64" Project="Debug-Clang" />
-    <BuildType Solution="ReleaseLTCG-Clang-SSE2|ARM64" Project="ReleaseLTCG-Clang" />
-    <BuildType Solution="ReleaseLTCG|ARM64" Project="ReleaseLTCG-Clang" />
-    <BuildType Solution="Release|ARM64" Project="Release-Clang" />
-    <Build Solution="*|x64" Project="false" />
-    <Build Solution="Debug-Clang-SSE2|ARM64" Project="false" />
-    <Build Solution="DebugFast-Clang|ARM64" Project="false" />
-    <Build Solution="DebugFast|ARM64" Project="false" />
-    <Build Solution="Debug|ARM64" Project="false" />
-    <Build Solution="Devel-Clang|ARM64" Project="false" />
-    <Build Solution="Release-Clang|ARM64" Project="false" />
-    <Build Solution="ReleaseLTCG-Clang-SSE2|ARM64" Project="false" />
-    <Build Solution="ReleaseLTCG-Clang|ARM64" Project="false" />
-    <Build Solution="ReleaseLTCG|ARM64" Project="false" />
   </Project>
   <Project Path="src/util/util.vcxproj" Id="57f6206d-f264-4b07-baf8-11b9bbe1f455">
     <BuildType Solution="Debug-Clang-SSE2|ARM64" Project="Debug-Clang" />
