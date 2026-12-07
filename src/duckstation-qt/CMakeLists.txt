@@ -38,6 +38,8 @@ set(SRCS
   biossettingswidget.ui
   cardradiobutton.cpp
   cardradiobutton.h
+  collapsiblecardbutton.cpp
+  collapsiblecardbutton.h
   collapsiblewidget.cpp
   collapsiblewidget.h
   colorpickerbutton.cpp

@@ -63,6 +63,7 @@
     <ClCompile Include="svgwidget.cpp" />
     <ClCompile Include="searchbox.cpp" />
     <ClCompile Include="collapsiblewidget.cpp" />
+    <ClCompile Include="collapsiblecardbutton.cpp" />
     <ClCompile Include="verticalscrollarea.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -139,6 +140,7 @@
     <QtMoc Include="searchbox.h" />
     <QtMoc Include="iconlabel.h" />
     <QtMoc Include="collapsiblewidget.h" />
+    <QtMoc Include="collapsiblecardbutton.h" />
     <QtMoc Include="verticalscrollarea.h" />
   </ItemGroup>
   <ItemGroup>
