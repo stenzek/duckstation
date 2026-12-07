@@ -145262,6 +145262,9 @@ SLPS-02501:
   controllers:
     - AnalogController
     - DigitalController
+  traits:
+    - DisableAutoAnalogMode # Analog input non-functional in FMV.
+    - DisablePGXPCulling # Stack overflow in game's selection routine, 10 entries, culling on => 22 => pointer overwrite.
   metadata:
     publisher: "Gust"
     developer: "Gust"
