@@ -55,7 +55,7 @@ static ThemesLocals s_themes_locals;
 const char* QtHost::GetDefaultThemeName()
 {
 #ifndef __APPLE__
-  return "darkerfusion";
+  return "darkocean";
 #else
   return "";
 #endif
