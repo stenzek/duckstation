@@ -847,10 +847,20 @@ void QtUtils::CenterWindowRelativeToParent(QWidget* window, const QWidget* paren
                                    QGuiApplication::primaryScreen()->availableGeometry();
   const QPoint parent_center_pos = parent_geometry.center();
 
-  QRect window_geometry = window->geometry();
+  QRect window_geometry = window->frameGeometry();
   window_geometry.moveCenter(parent_center_pos);
 
-  window->setGeometry(window_geometry);
+  // A window larger than its parent can end up with its title bar off the top or left of the screen, where it can't be
+  // moved, resized or closed. Keep the frame's top-left corner on the screen.
+  if (const QScreen* screen = QGuiApplication::screenAt(parent_center_pos))
+  {
+    const QRect screen_geometry = screen->availableGeometry();
+    window_geometry.moveTo(std::max(window_geometry.x(), screen_geometry.x()),
+                           std::max(window_geometry.y(), screen_geometry.y()));
+  }
+
+  // move() positions the frame, unlike setGeometry().
+  window->move(window_geometry.topLeft());
 }
 
 void QtUtils::SetIsMaskForMonochromeMenuBarActionIcons(QMenu* const menu)
