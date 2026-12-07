@@ -11,7 +11,7 @@
    </rect>
   </property>
   <property name="class" stdset="0">
-   <string notr="true">settings-window</string>
+   <string notr="true">card-window</string>
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
    <item>

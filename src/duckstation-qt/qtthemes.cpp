@@ -422,11 +422,11 @@ QToolButton {
     padding: 5px;
     border-radius: 10px;
 }
-.settings-window GamePatchSettingsWidget QScrollArea,
-.settings-window GamePatchSettingsWidget #patches_container {
+.card-window GamePatchSettingsWidget QScrollArea,
+.card-window GamePatchSettingsWidget #patches_container {
   border: none;
 }
-.settings-window GamePatchSettingsWidget #patches_container > QFrame {
+.card-window GamePatchSettingsWidget #patches_container > QFrame {
   border: none;
   margin: 0px 8px;
 })"_L1;
@@ -463,11 +463,11 @@ QToolButton:hover {
 QToolButton:pressed {
     background-color: #808180;
 }
-.settings-window GamePatchSettingsWidget QScrollArea,
-.settings-window GamePatchSettingsWidget #patches_container {
+.card-window GamePatchSettingsWidget QScrollArea,
+.card-window GamePatchSettingsWidget #patches_container {
   background: #171717;
 }
-.settings-window GamePatchSettingsWidget #patches_container > QFrame {
+.card-window GamePatchSettingsWidget #patches_container > QFrame {
   border-bottom: 1px solid #414141;
 })"_L1;
   }
@@ -504,11 +504,11 @@ QToolButton:hover {
 QToolButton:pressed {
     background-color: #8c8c8c;
 }
-.settings-window GamePatchSettingsWidget QScrollArea,
-.settings-window GamePatchSettingsWidget #patches_container {
+.card-window GamePatchSettingsWidget QScrollArea,
+.card-window GamePatchSettingsWidget #patches_container {
   background: #ffffff;
 }
-.settings-window GamePatchSettingsWidget #patches_container > QFrame {
+.card-window GamePatchSettingsWidget #patches_container > QFrame {
   border-bottom: 1px solid #414141;
 })"_L1;
   }

@@ -32,7 +32,7 @@ $palette-button: #282828 !default;
 $palette-text: #ffffff !default;
 $palette-highlight: #5a5a5a !default;
 $palette-highlight-text: #ffffff !default;
-$palette-disabled-text: #c8c8c8 !default;
+$palette-disabled-text: #808080 !default;
 $palette-placeholder-text: #c8c8c8 !default;
 $palette-link: #c6eeff !default;
 
@@ -56,7 +56,7 @@ $palette-disabled-light: $palette-window !default;
 // Background hierarchy (darkest to lightest)
 $bg-disabled: #1e1e1e !default;           // disabled control backgrounds
 $bg-menu: #232323 !default;               // menu / tooltip backgrounds
-$bg-control: #2d2d2d !default;            // input fields, scrollbars, sliders, headers
+$bg-control: #2d2d2d !default;            // input fields, sliders, headers
 $bg-surface: #303030 !default;            // buttons, tabs, header sections
 $bg-hover: #3a3a3a !default;              // hover state for inputs and list items
 $bg-active: #414141 !default;             // selected / checked / active state
@@ -85,17 +85,14 @@ $slider-groove: color.mix($text-color, $bg-control, 15%) !default;
 $slider-fill: $slider-handle !default;
 
 // Scrollbar handle
-$scrollbar-handle: $bg-active !default;
-$scrollbar-handle-hover: $bg-pressed !default;
+$scrollbar-handle: color.mix($text-color, $bg-control, 40%) !default;
+$scrollbar-handle-hover: color.mix($text-color, $bg-control, 55%) !default;
 
 // Progress bar chunk; the percentage text is drawn in $text-color over it
 $progress-color: $accent-color !default;
 
 // Keyboard focus ring on inputs
 $focus-color: color.mix($text-color, $bg-control, 50%) !default;
-
-// Line on the page-facing edge of the selected tab, or null for none
-$tab-indicator: null !default;
 
 // Control icon style: "white" or "black" icon set for checkboxes and arrows
 $checkbox-icon-style: "white" !default;
@@ -184,7 +181,6 @@ QMenuBar::item {
 QMenuBar::item:selected, QMenuBar::item:pressed {
   background: $bg-active;
   color: $text-active;
-  border-radius: 4px;
 }
 
 QToolTip {
@@ -192,16 +188,16 @@ QToolTip {
   background-color: $bg-menu;
   border: 1px solid $border-color;
   border-radius: 6px;
-  padding: 2px;
+  padding: 4px 6px;
 }
 
 QToolBar {
   border: none;
 }
 QToolButton {
-  border: none;
+  border: 1px solid transparent;
   background: transparent;
-  padding: 3px;
+  padding: 2px;
   border-radius: 8px;
 }
 QToolButton:checked {
@@ -214,6 +210,10 @@ QToolButton:hover {
 QToolButton:pressed {
   background-color: $bg-pressed;
   color: $text-active;
+}
+// Tool buttons only take focus from the keyboard.
+QToolButton:focus {
+  border-color: $focus-color;
 }
 
 QPushButton {
@@ -254,6 +254,9 @@ QDialog QPushButton {
   border-radius: 8px;
   padding: 5px 10px;
   color: $text-color;
+}
+.pill-label:disabled {
+  color: $palette-disabled-window-text;
 }
 .card .pill-label {
   background-color: $card-button;
@@ -298,7 +301,7 @@ QCheckBox {
   padding: 2px 0;
 }
 
-// Keep native group-box geometry so titles remain above the frame, except in settings windows (below).
+// Keep native group-box geometry so titles remain above the frame, except in card windows (below).
 // Bold titles are opt-in, since pages with many small groups (e.g. controller bindings) look too heavy.
 .bold-groups QGroupBox,
 .bold-title {
@@ -308,52 +311,52 @@ QGroupBox::title {
   padding-bottom: 2px;
 }
 
-// Settings window group boxes are drawn as cards, with the title above the card.
-.settings-window QGroupBox {
+// Card window group boxes are drawn as cards, with the title above the card.
+.card-window QGroupBox {
   border: none;
   border-radius: 8px;
   background-color: $card-background;
   margin-top: 1.6em; // room for the title
   padding: 2px 4px;
 }
-.settings-window QGroupBox::title {
+.card-window QGroupBox::title {
   subcontrol-origin: margin;
   subcontrol-position: top left;
   padding: 0 0 4px 2px;
 }
 // QSS can't match an empty title, so untitled group boxes are marked with a class.
-.settings-window QGroupBox.untitled {
+.card-window QGroupBox.untitled {
   margin-top: 0;
 }
 // Untitled cards directly below tabs join the tab bar.
-.settings-window QTabWidget QGroupBox.untitled {
+.card-window QTabWidget QGroupBox.untitled {
   border-top-left-radius: 0;
 }
 
 // Several group boxes drawn as one card, with each group box's title as a heading inside it. Without a stylesheet the
 // container draws nothing, so the group boxes keep their native frames.
-.settings-window .section-card {
+.card-window .section-card {
   border: none;
   border-radius: 8px;
   background-color: $card-background;
 }
-.settings-window QTabWidget .section-card {
+.card-window QTabWidget .section-card {
   border-top-left-radius: 0;
 }
-.settings-window .section-card QGroupBox {
+.card-window .section-card QGroupBox {
   background-color: transparent;
   margin-top: 0;
   padding-top: 1.6em; // room for the title
 }
-.settings-window .section-card QGroupBox::title {
+.card-window .section-card QGroupBox::title {
   subcontrol-origin: padding;
   subcontrol-position: top left;
   padding: 8px 0 0 11px;
 }
 
 QCheckBox::indicator {
-  width: 14px;
-  height: 14px;
+  width: 16px;
+  height: 16px;
 }
 QCheckBox::indicator::unchecked {
   image: url(":/icons/#{$checkbox-icon-style}/svg/checkbox-unchecked.svg");
@@ -383,6 +386,42 @@ QCheckBox::indicator::indeterminate:disabled {
   image: url(":/icons/#{$checkbox-icon-style}/svg/checkbox-indeterminate-disabled.svg");
 }
 
+// Radio buttons are drawn to match the checkbox icons. Qt's gradient syntax is quoted so that Sass passes it through.
+$radio-box: #2b2b2b;
+$radio-box-disabled: #505050;
+$radio-dot: #d4d4d4;
+$radio-dot-disabled: #d4d4d4;
+@if $checkbox-icon-style == "black" {
+  $radio-box: #d4d4d4;
+  $radio-box-disabled: #e4e4e4;
+  $radio-dot: #2b2b2b;
+  $radio-dot-disabled: #505050;
+}
+QRadioButton::indicator {
+  width: 14px;
+  height: 14px;
+  border: 1px solid #515151;
+  border-radius: 8px;
+}
+QRadioButton::indicator:unchecked:pressed {
+  background-color: #4b4b4b;
+}
+QRadioButton::indicator:unchecked:disabled {
+  border-color: #777777;
+}
+QRadioButton::indicator:checked {
+  border-color: $radio-box;
+  background: #{"qradialgradient(cx:0.5, cy:0.5, radius:0.5, fx:0.5, fy:0.5, stop:0 #{$radio-dot}, stop:0.4 #{$radio-dot}, stop:0.5 #{$radio-box})"};
+}
+QRadioButton::indicator:checked:pressed {
+  border-color: #4d4d4d;
+  background: #{"qradialgradient(cx:0.5, cy:0.5, radius:0.5, fx:0.5, fy:0.5, stop:0 #d4d4d4, stop:0.4 #d4d4d4, stop:0.5 #4d4d4d)"};
+}
+QRadioButton::indicator:checked:disabled {
+  border-color: $radio-box-disabled;
+  background: #{"qradialgradient(cx:0.5, cy:0.5, radius:0.5, fx:0.5, fy:0.5, stop:0 #{$radio-dot-disabled}, stop:0.4 #{$radio-dot-disabled}, stop:0.5 #{$radio-box-disabled})"};
+}
+
 QAbstractSpinBox {
   border: 1px solid transparent;
   border-radius: 8px;
@@ -402,16 +441,16 @@ QAbstractSpinBox:disabled {
 QAbstractSpinBox::up-button,
 QAbstractSpinBox::down-button {
   subcontrol-origin: border;
-  width: 8px;
+  width: 10px;
   border: none;
-  padding: 0 8px;
+  padding: 0 7px;
 }
 QAbstractSpinBox::up-button {
   subcontrol-position: top right; /* position at the top right corner */
 }
 QAbstractSpinBox::up-arrow {
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
   image: url(":/icons/#{$checkbox-icon-style}/svg/arrow-up.svg");
 }
 QAbstractSpinBox::up-arrow:disabled {
@@ -421,8 +460,8 @@ QAbstractSpinBox::down-button {
   subcontrol-position: bottom right; /* position at the top right corner */
 }
 QAbstractSpinBox::down-arrow {
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
   image: url(":/icons/#{$checkbox-icon-style}/svg/arrow-down.svg");
 }
 QAbstractSpinBox::down-arrow:disabled {
@@ -493,24 +532,53 @@ QComboBox QAbstractItemView::item:selected {
   color: $text-active;
 }
 QScrollBar {
-  background: $bg-control;
+  background: transparent;
   width: 12px;
   margin: 0px;
+}
+QScrollBar:horizontal {
+  height: 12px;
+}
+// The track only shows while the pointer is over the scrollbar.
+QScrollBar:hover {
+  background: $bg-hover;
   border-radius: 6px;
 }
+// The handle is inset to look skinny, and widens when hovered or dragged.
 QScrollBar::handle {
   background-color: $scrollbar-handle;
-  min-height: 20px;
-  border-radius: 6px;
+  border-radius: 3px;
 }
-QScrollBar::handle:hover {
+QScrollBar::handle:vertical {
+  min-height: 20px;
+  margin: 0 3px;
+}
+QScrollBar::handle:horizontal {
+  min-width: 20px;
+  margin: 3px 0;
+}
+QScrollBar::handle:hover,
+QScrollBar::handle:pressed {
   background: $scrollbar-handle-hover;
+  border-radius: 5px;
+}
+QScrollBar::handle:vertical:hover,
+QScrollBar::handle:vertical:pressed {
+  margin: 0 1px;
+}
+QScrollBar::handle:horizontal:hover,
+QScrollBar::handle:horizontal:pressed {
+  margin: 1px 0;
 }
 QScrollBar::add-line:vertical,
 QScrollBar::sub-line:vertical,
 QScrollBar::add-line:horizontal,
 QScrollBar::sub-line:horizontal {
   height: 0;
+}
+QScrollBar::add-page,
+QScrollBar::sub-page {
+  background: none;
 }
 QHeaderView {
   background-color: $bg-control;
@@ -549,30 +617,14 @@ QTabBar::tab:bottom {
   border-bottom-left-radius: 8px;
   border-bottom-right-radius: 8px;
 }
-QTabBar::tab:selected {
-  background: $bg-active;
-  color: $text-active;
-}
 QTabBar::tab:hover {
   background: $bg-hover;
   color: $text-color;
 }
-@if $tab-indicator {
-  // Reserve the line on every tab so the selected one isn't taller.
-  QTabBar::tab:top {
-    border-bottom: 2px solid transparent;
-    padding-bottom: 4px;
-  }
-  QTabBar::tab:bottom {
-    border-top: 2px solid transparent;
-    padding-top: 4px;
-  }
-  QTabBar::tab:top:selected {
-    border-bottom: 2px solid $tab-indicator;
-  }
-  QTabBar::tab:bottom:selected {
-    border-top: 2px solid $tab-indicator;
-  }
+// Must come after :hover, so that hovering the selected tab doesn't change it.
+QTabBar::tab:selected {
+  background: $bg-active;
+  color: $text-active;
 }
 
 QProgressBar {
@@ -616,6 +668,10 @@ QSlider::handle:hover {
 QSlider::handle:pressed {
   background-color: $slider-handle-pressed;
 }
+QSlider::handle:horizontal:focus {
+  width: 12px; // 4px less than the handle, to keep the size with the border
+  border: 2px solid $text-color;
+}
 QSlider::groove:disabled {
   background-color: $bg-disabled;
 }
@@ -642,7 +698,7 @@ QTextBrowser {
   color: $text-color;
 }
 
-.settings-window QListView {
+.card-window QListView {
   border: none;
   border-radius: 8px;
   background-color: $bg-control;
@@ -651,27 +707,27 @@ QTextBrowser {
   selection-color: $text-active;
   padding: 4px;
 }
-.settings-window QListView::item {
+.card-window QListView::item {
   border: none;
   padding: 2px 4px;
   border-radius: 8px;
 }
-.settings-window QListView::item:hover {
+.card-window QListView::item:hover {
   background-color: $bg-hover;
 }
-.settings-window QListView::item:selected {
+.card-window QListView::item:selected {
   background-color: $bg-active;
   color: $text-active;
 }
 /* Remove dotted focus rectangle / outline around QListView items when focused/selected */
-.settings-window QListView:focus,
-.settings-window QListView::item:focus,
-.settings-window QListView::item:selected:focus {
+.card-window QListView:focus,
+.card-window QListView::item:focus,
+.card-window QListView::item:selected:focus {
   outline: none;
   border: none;
 }
 
-.settings-window QTreeView {
+.card-window QTreeView {
   border: none;
   border-radius: 8px;
   background-color: $bg-control;
@@ -680,36 +736,48 @@ QTextBrowser {
   selection-color: $text-active;
   padding: 4px;
 }
-.settings-window QTreeView::item {
+.card-window QTreeView::item {
   border: none;
   padding: 2px 4px;
 }
-.settings-window QTreeView::item:first {
+.card-window QTreeView::item:first {
   border-top-left-radius: 8px;
   border-bottom-left-radius: 8px;
 }
-.settings-window QTreeView::item:last {
+.card-window QTreeView::item:last {
   border-top-right-radius: 8px;
   border-bottom-right-radius: 8px;
 }
 
-.settings-window QTreeView::item:hover {
+.card-window QTreeView::item:hover {
   background-color: $bg-hover;
 }
-.settings-window QTreeView::item:selected {
+.card-window QTreeView::item:selected {
   background-color: $bg-active;
   color: $text-active;
 }
 
-.settings-window GameCheatSettingsWidget QTreeView::item:first,
-.settings-window GameCheatSettingsWidget QTreeView::item:last {
+.card-window GameCheatSettingsWidget QTreeView::item:first,
+.card-window GameCheatSettingsWidget QTreeView::item:last {
   border-radius: 0;
+}
+
+// Tables and the memory editor's hex view. The padding keeps their square viewports inside the rounded corners.
+.card-window QTableView,
+.card-window MemoryViewWidget {
+  border: none;
+  border-radius: 8px;
+  background-color: $bg-control;
+  color: $text-color;
+  selection-background-color: $bg-active;
+  selection-color: $text-active;
+  padding: 4px;
 }
 
 // Widgets on cards. These must come after the generic rules, since .card QPushButton has the same specificity as
 // QPushButton:hover, so every state is restated here.
 .card,
-.settings-window QGroupBox {
+.card-window QGroupBox {
   QPushButton {
     background-color: $card-button;
   }
@@ -735,9 +803,9 @@ QTextBrowser {
   QComboBox,
   QListView,
   QTreeView,
+  QTableView,
   QTextBrowser,
-  QProgressBar,
-  QScrollBar {
+  QProgressBar {
     background-color: $card-control;
   }
   QLineEdit:hover,
@@ -770,7 +838,7 @@ QTextBrowser {
 // button, and section titles (e.g. D-Pad) are left-aligned headings. Bindings within a section share its card.
 // Sections must keep the same margins as bindings, since margins are calculated when the group box is created,
 // before uic sets the section class.
-.settings-window .controller-bindings {
+.card-window .controller-bindings {
   QGroupBox {
     margin-top: 0;
     padding-top: 1.4em; // room for the title inside the card
