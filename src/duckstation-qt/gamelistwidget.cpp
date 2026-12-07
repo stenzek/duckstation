@@ -238,7 +238,6 @@ static void drawGeneratedArtwork(QImage* image, std::string_view title, const QI
   QFont font;
   font.setFamilies(QtHost::GetRobotoFontFamilies());
   font.setBold(true);
-  font.setVariableAxis(QFont::Tag("wght"), 700.0f); // otherwise large text from the variable font is drawn thin
 
   // Covers have a large faint monogram behind the title, which gives covers of different games distinct shapes.
   const QString monogram = QtUtils::StringViewToQString(GetMonogram(title).view());
