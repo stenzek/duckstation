@@ -59,6 +59,9 @@
       </item>
       <item>
        <widget class="QLabel" name="loginStatus">
+        <property name="textFormat">
+         <enum>Qt::TextFormat::RichText</enum>
+        </property>
         <property name="alignment">
          <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignTop</set>
         </property>
@@ -120,6 +123,14 @@
       <bool>true</bool>
      </property>
      <widget class="QWidget" name="scrollAreaContents">
+      <property name="geometry">
+       <rect>
+        <x>0</x>
+        <y>0</y>
+        <width>586</width>
+        <height>500</height>
+       </rect>
+      </property>
       <layout class="QVBoxLayout" name="scrollAreaLayout">
        <property name="leftMargin">
         <number>0</number>

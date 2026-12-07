@@ -22,6 +22,8 @@
 
 #include "moc_achievementsettingswidget.cpp"
 
+using namespace Qt::StringLiterals;
+
 AchievementSettingsWidget::AchievementSettingsWidget(SettingsWindow* dialog, QWidget* parent)
   : QWidget(parent), m_dialog(dialog)
 {
@@ -313,13 +315,16 @@ void AchievementSettingsWidget::updateLoginState()
         .value_or(0);
     const TinyString login_timestamp =
       Host::FormatRelativeDateTime(static_cast<std::time_t>(login_unix_timestamp), false, false);
-    m_ui.loginStatus->setText(tr("Logged in as %1\nToken generated %2")
-                                .arg(QtUtils::StringViewToQStringView(username))
-                                .arg(QtUtils::StringViewToQStringView(login_timestamp)));
+    m_ui.loginStatus->setText(
+      u"<span><strong>%1</strong></span><br><span>%2</span>"_s
+        .arg(tr("Logged in as %1").arg(QtUtils::StringViewToQStringView(username)).toHtmlEscaped())
+        .arg(tr("Token generated %1").arg(QtUtils::StringViewToQStringView(login_timestamp))));
   }
   else
   {
-    m_ui.loginStatus->setText(tr("Not Logged In."));
+    m_ui.loginStatus->setText(
+      u"<span><strong>%1</strong></span><br><span>%2</span>"_s.arg(tr("Not Logged In.").toHtmlEscaped())
+        .arg(tr("Create an account or log in to use RetroAchievements.").toHtmlEscaped()));
   }
 
   m_ui.viewProfile->setVisible(logged_in);
