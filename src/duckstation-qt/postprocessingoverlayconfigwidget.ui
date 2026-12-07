@@ -12,259 +12,280 @@
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
    <property name="leftMargin">
-    <number>3</number>
+    <number>0</number>
    </property>
    <property name="topMargin">
-    <number>6</number>
+    <number>0</number>
    </property>
    <property name="rightMargin">
-    <number>3</number>
+    <number>0</number>
    </property>
    <property name="bottomMargin">
     <number>0</number>
    </property>
    <item>
-    <widget class="QGroupBox" name="groupBox">
-     <property name="title">
-      <string>Basic Configuration</string>
+    <widget class="QFrame" name="sectionCard">
+     <property name="class" stdset="0">
+      <string notr="true">section-card</string>
      </property>
-     <layout class="QGridLayout" name="gridLayout" columnstretch="0,1,0">
-      <item row="0" column="0">
-       <widget class="QLabel" name="label_2">
-        <property name="text">
-         <string>Selected Preset:</string>
-        </property>
-       </widget>
-      </item>
-      <item row="0" column="1">
-       <widget class="QComboBox" name="overlayName"/>
-      </item>
-      <item row="0" column="2">
-       <widget class="QPushButton" name="refreshOverlayList">
-        <property name="sizePolicy">
-         <sizepolicy hsizetype="Maximum" vsizetype="Fixed">
-          <horstretch>0</horstretch>
-          <verstretch>0</verstretch>
-         </sizepolicy>
-        </property>
-        <property name="toolTip">
-         <string>Refresh Overlay List</string>
-        </property>
-        <property name="icon">
-         <iconset resource="resources/duckstation-qt.qrc">
-          <normaloff>:/icons/monochrome/svg/refresh-line.svg</normaloff>:/icons/monochrome/svg/refresh-line.svg</iconset>
-        </property>
-       </widget>
-      </item>
-      <item row="1" column="0">
-       <widget class="QLabel" name="overlaysDirectoryLabel">
-        <property name="text">
-         <string>Overlays Directory:</string>
-        </property>
-        <property name="buddy">
-         <cstring>overlaysDirectory</cstring>
-        </property>
-       </widget>
-      </item>
-      <item row="1" column="1" colspan="2">
-       <layout class="QHBoxLayout" name="overlaysDirectoryLayout">
-        <item>
-         <widget class="QLineEdit" name="overlaysDirectory"/>
-        </item>
-        <item>
-         <widget class="QPushButton" name="overlaysDirectoryBrowse">
-          <property name="toolTip">
-           <string>Browse...</string>
-          </property>
-          <property name="icon">
-           <iconset resource="resources/duckstation-qt.qrc">
-            <normaloff>:/icons/monochrome/svg/folder-open-line.svg</normaloff>:/icons/monochrome/svg/folder-open-line.svg</iconset>
-          </property>
-         </widget>
-        </item>
-        <item>
-         <widget class="QPushButton" name="overlaysDirectoryMore">
-          <property name="toolTip">
-           <string>More Options</string>
-          </property>
-          <property name="icon">
-           <iconset resource="resources/duckstation-qt.qrc">
-            <normaloff>:/icons/monochrome/svg/more-fill.svg</normaloff>:/icons/monochrome/svg/more-fill.svg</iconset>
-          </property>
-         </widget>
-        </item>
-       </layout>
-      </item>
-     </layout>
-    </widget>
-   </item>
-   <item>
-    <widget class="QGroupBox" name="customConfiguration">
-     <property name="title">
-      <string>Custom Configuration</string>
-     </property>
-     <layout class="QGridLayout" name="gridLayout_2" columnstretch="0,1">
-      <item row="0" column="0">
-       <widget class="QLabel" name="label_3">
-        <property name="text">
-         <string>Image Path:</string>
-        </property>
-       </widget>
-      </item>
-      <item row="0" column="1">
-       <layout class="QHBoxLayout" name="horizontalLayout_2">
-        <item>
-         <widget class="QLineEdit" name="imagePath"/>
-        </item>
-        <item>
-         <widget class="QPushButton" name="imagePathBrowse">
-          <property name="toolTip">
-           <string>Browse...</string>
-          </property>
-          <property name="icon">
-           <iconset resource="resources/duckstation-qt.qrc">
-            <normaloff>:/icons/monochrome/svg/folder-open-line.svg</normaloff>:/icons/monochrome/svg/folder-open-line.svg</iconset>
-          </property>
-         </widget>
-        </item>
-       </layout>
-      </item>
-      <item row="1" column="0">
-       <widget class="QLabel" name="label_4">
-        <property name="text">
-         <string>Display Start:</string>
-        </property>
-       </widget>
-      </item>
-      <item row="1" column="1">
-       <layout class="QHBoxLayout" name="horizontalLayout" stretch="0,1,0,1">
-        <item>
-         <widget class="QLabel" name="label_5">
-          <property name="text">
-           <string>X:</string>
-          </property>
-         </widget>
-        </item>
-        <item>
-         <widget class="QSpinBox" name="displayStartX">
-          <property name="suffix">
-           <string> pixels</string>
-          </property>
-          <property name="maximum">
-           <number>65535</number>
-          </property>
-         </widget>
-        </item>
-        <item>
-         <widget class="QLabel" name="label_6">
-          <property name="text">
-           <string>Y:</string>
-          </property>
-         </widget>
-        </item>
-        <item>
-         <widget class="QSpinBox" name="displayStartY">
-          <property name="suffix">
-           <string> pixels</string>
-          </property>
-          <property name="maximum">
-           <number>65535</number>
-          </property>
-         </widget>
-        </item>
-       </layout>
-      </item>
-      <item row="2" column="0">
-       <widget class="QLabel" name="label_9">
-        <property name="text">
-         <string>Display End:</string>
-        </property>
-       </widget>
-      </item>
-      <item row="2" column="1">
-       <layout class="QHBoxLayout" name="horizontalLayout_3" stretch="0,1,0,1">
-        <item>
-         <widget class="QLabel" name="label_7">
-          <property name="text">
-           <string>X:</string>
-          </property>
-         </widget>
-        </item>
-        <item>
-         <widget class="QSpinBox" name="displayEndX">
-          <property name="suffix">
-           <string> pixels</string>
-          </property>
-          <property name="maximum">
-           <number>65535</number>
-          </property>
-         </widget>
-        </item>
-        <item>
-         <widget class="QLabel" name="label_8">
-          <property name="text">
-           <string>Y:</string>
-          </property>
-         </widget>
-        </item>
-        <item>
-         <widget class="QSpinBox" name="displayEndY">
-          <property name="suffix">
-           <string> pixels</string>
-          </property>
-          <property name="maximum">
-           <number>65535</number>
-          </property>
-         </widget>
-        </item>
-       </layout>
-      </item>
-      <item row="3" column="0" colspan="2">
-       <layout class="QGridLayout" name="customConfigOptionsLayout" columnstretch="1,1">
-        <item row="0" column="1">
-         <widget class="QCheckBox" name="destinationAlphaBlend">
-          <property name="text">
-           <string>Destination Alpha Blending</string>
-          </property>
-         </widget>
-        </item>
+     <layout class="QVBoxLayout" name="sectionCardLayout">
+      <property name="leftMargin">
+       <number>0</number>
+      </property>
+      <property name="topMargin">
+       <number>0</number>
+      </property>
+      <property name="rightMargin">
+       <number>0</number>
+      </property>
+      <property name="bottomMargin">
+       <number>0</number>
+      </property>
+     <item>
+      <widget class="QGroupBox" name="groupBox">
+       <property name="title">
+        <string>Basic Configuration</string>
+       </property>
+       <layout class="QGridLayout" name="gridLayout" columnstretch="0,1,0" columnminimumwidth="160,0,0">
         <item row="0" column="0">
-         <widget class="QCheckBox" name="alphaBlend">
+         <widget class="QLabel" name="label_2">
           <property name="text">
-           <string>Alpha Blending</string>
+           <string>Selected Preset:</string>
           </property>
          </widget>
         </item>
-        <item row="1" column="1">
-         <layout class="QHBoxLayout" name="exportCustomConfigLayout">
+        <item row="0" column="1">
+         <widget class="QComboBox" name="overlayName"/>
+        </item>
+        <item row="0" column="2">
+         <widget class="QPushButton" name="refreshOverlayList">
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="Maximum" vsizetype="Fixed">
+            <horstretch>0</horstretch>
+            <verstretch>0</verstretch>
+           </sizepolicy>
+          </property>
+          <property name="toolTip">
+           <string>Refresh Overlay List</string>
+          </property>
+          <property name="icon">
+           <iconset resource="resources/duckstation-qt.qrc">
+            <normaloff>:/icons/monochrome/svg/refresh-line.svg</normaloff>:/icons/monochrome/svg/refresh-line.svg</iconset>
+          </property>
+         </widget>
+        </item>
+        <item row="1" column="0">
+         <widget class="QLabel" name="overlaysDirectoryLabel">
+          <property name="text">
+           <string>Overlays Directory:</string>
+          </property>
+          <property name="buddy">
+           <cstring>overlaysDirectory</cstring>
+          </property>
+         </widget>
+        </item>
+        <item row="1" column="1" colspan="2">
+         <layout class="QHBoxLayout" name="overlaysDirectoryLayout">
           <item>
-           <spacer name="exportSpacer">
-            <property name="orientation">
-             <enum>Qt::Orientation::Horizontal</enum>
-            </property>
-            <property name="sizeHint" stdset="0">
-             <size>
-              <width>1</width>
-              <height>1</height>
-             </size>
-            </property>
-           </spacer>
+           <widget class="QLineEdit" name="overlaysDirectory"/>
           </item>
           <item>
-           <widget class="QPushButton" name="exportCustomConfig">
-            <property name="text">
-             <string>Export...</string>
+           <widget class="QPushButton" name="overlaysDirectoryBrowse">
+            <property name="toolTip">
+             <string>Browse...</string>
             </property>
             <property name="icon">
              <iconset resource="resources/duckstation-qt.qrc">
-              <normaloff>:/icons/monochrome/svg/export-line.svg</normaloff>:/icons/monochrome/svg/export-line.svg</iconset>
+              <normaloff>:/icons/monochrome/svg/folder-open-line.svg</normaloff>:/icons/monochrome/svg/folder-open-line.svg</iconset>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="overlaysDirectoryMore">
+            <property name="toolTip">
+             <string>More Options</string>
+            </property>
+            <property name="icon">
+             <iconset resource="resources/duckstation-qt.qrc">
+              <normaloff>:/icons/monochrome/svg/more-fill.svg</normaloff>:/icons/monochrome/svg/more-fill.svg</iconset>
             </property>
            </widget>
           </item>
          </layout>
         </item>
        </layout>
-      </item>
+      </widget>
+     </item>
+     <item>
+      <widget class="QGroupBox" name="customConfiguration">
+       <property name="title">
+        <string>Custom Configuration</string>
+       </property>
+       <layout class="QGridLayout" name="gridLayout_2" columnstretch="0,1" columnminimumwidth="160,0">
+        <item row="0" column="0">
+         <widget class="QLabel" name="label_3">
+          <property name="text">
+           <string>Image Path:</string>
+          </property>
+         </widget>
+        </item>
+        <item row="0" column="1">
+         <layout class="QHBoxLayout" name="horizontalLayout_2">
+          <item>
+           <widget class="QLineEdit" name="imagePath"/>
+          </item>
+          <item>
+           <widget class="QPushButton" name="imagePathBrowse">
+            <property name="toolTip">
+             <string>Browse...</string>
+            </property>
+            <property name="icon">
+             <iconset resource="resources/duckstation-qt.qrc">
+              <normaloff>:/icons/monochrome/svg/folder-open-line.svg</normaloff>:/icons/monochrome/svg/folder-open-line.svg</iconset>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item row="1" column="0">
+         <widget class="QLabel" name="label_4">
+          <property name="text">
+           <string>Display Start:</string>
+          </property>
+         </widget>
+        </item>
+        <item row="1" column="1">
+         <layout class="QHBoxLayout" name="horizontalLayout" stretch="0,1,0,1">
+          <item>
+           <widget class="QLabel" name="label_5">
+            <property name="text">
+             <string>X:</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QSpinBox" name="displayStartX">
+            <property name="suffix">
+             <string> pixels</string>
+            </property>
+            <property name="maximum">
+             <number>65535</number>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="label_6">
+            <property name="text">
+             <string>Y:</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QSpinBox" name="displayStartY">
+            <property name="suffix">
+             <string> pixels</string>
+            </property>
+            <property name="maximum">
+             <number>65535</number>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item row="2" column="0">
+         <widget class="QLabel" name="label_9">
+          <property name="text">
+           <string>Display End:</string>
+          </property>
+         </widget>
+        </item>
+        <item row="2" column="1">
+         <layout class="QHBoxLayout" name="horizontalLayout_3" stretch="0,1,0,1">
+          <item>
+           <widget class="QLabel" name="label_7">
+            <property name="text">
+             <string>X:</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QSpinBox" name="displayEndX">
+            <property name="suffix">
+             <string> pixels</string>
+            </property>
+            <property name="maximum">
+             <number>65535</number>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="label_8">
+            <property name="text">
+             <string>Y:</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QSpinBox" name="displayEndY">
+            <property name="suffix">
+             <string> pixels</string>
+            </property>
+            <property name="maximum">
+             <number>65535</number>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item row="3" column="0" colspan="2">
+         <layout class="QGridLayout" name="customConfigOptionsLayout" columnstretch="1,1">
+          <item row="0" column="1">
+           <widget class="QCheckBox" name="destinationAlphaBlend">
+            <property name="text">
+             <string>Destination Alpha Blending</string>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="0">
+           <widget class="QCheckBox" name="alphaBlend">
+            <property name="text">
+             <string>Alpha Blending</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="1">
+           <layout class="QHBoxLayout" name="exportCustomConfigLayout">
+            <item>
+             <spacer name="exportSpacer">
+              <property name="orientation">
+               <enum>Qt::Orientation::Horizontal</enum>
+              </property>
+              <property name="sizeHint" stdset="0">
+               <size>
+                <width>1</width>
+                <height>1</height>
+               </size>
+              </property>
+             </spacer>
+            </item>
+            <item>
+             <widget class="QPushButton" name="exportCustomConfig">
+              <property name="text">
+               <string>Export...</string>
+              </property>
+              <property name="icon">
+               <iconset resource="resources/duckstation-qt.qrc">
+                <normaloff>:/icons/monochrome/svg/export-line.svg</normaloff>:/icons/monochrome/svg/export-line.svg</iconset>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+         </layout>
+        </item>
+       </layout>
+      </widget>
+     </item>
      </layout>
     </widget>
    </item>

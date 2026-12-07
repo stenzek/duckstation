@@ -235,6 +235,7 @@ void PostProcessingChainConfigWidget::updateButtonsAndConfigPane(std::optional<u
 
   m_ui.scrollArea->setWidget(nullptr);
   m_ui.scrollArea->setVisible(false);
+  m_ui.shaderHeader->setVisible(false);
 
   if (m_shader_config)
   {
@@ -256,6 +257,10 @@ void PostProcessingChainConfigWidget::updateButtonsAndConfigPane(std::optional<u
     new PostProcessingShaderConfigWidget(m_ui.scrollArea, this, m_section, index.value(), std::move(options));
   m_ui.scrollArea->setWidget(m_shader_config);
   m_ui.scrollArea->setVisible(true);
+  m_ui.shaderName->setText(tr("Options for %1").arg(m_ui.stages->item(static_cast<int>(index.value()))->text()));
+  m_ui.shaderHeader->setVisible(true);
+  connect(m_ui.restoreDefaults, &QPushButton::clicked, m_shader_config,
+          &PostProcessingShaderConfigWidget::onResetDefaultsClicked);
 }
 
 void PostProcessingChainConfigWidget::onAddButtonClicked()
@@ -401,7 +406,8 @@ PostProcessingShaderConfigWidget::PostProcessingShaderConfigWidget(QWidget* pare
                                                                    std::vector<PostProcessing::ShaderOption> options)
   : QWidget(parent), m_widget(widget), m_section(section), m_stage_index(stage_index), m_options(std::move(options))
 {
-  m_layout = new QGridLayout(this);
+  m_layout = new QVBoxLayout(this);
+  m_layout->setContentsMargins(0, 0, 0, 0);
 
   createUi();
 }
@@ -435,17 +441,18 @@ void PostProcessingShaderConfigWidget::onResetDefaultsClicked()
   }
 
   // Toss and recreate UI.
-  for (auto it = m_widgets.rbegin(); it != m_widgets.rend(); ++it)
+  while (QLayoutItem* const item = m_layout->takeAt(0))
   {
-    m_layout->removeWidget(*it);
-    delete *it;
+    delete item->widget();
+    delete item;
   }
-  m_widgets.clear();
   createUi();
 }
 
 void PostProcessingShaderConfigWidget::createUi()
 {
+  QWidget* card = nullptr;
+  QGridLayout* layout = nullptr;
   u32 row = 0;
 
   const std::string* last_category = nullptr;
@@ -456,29 +463,23 @@ void PostProcessingShaderConfigWidget::createUi()
     if (should_hide && option.help_text.empty())
       continue;
 
+    // Each category is drawn on its own card, titled with the category name.
     if (!last_category || option.category != *last_category)
     {
-      if (last_category)
-        m_layout->addItem(new QSpacerItem(1, 4), row++, 0);
-
-      if (!option.category.empty())
+      if (option.category.empty())
       {
-        QLabel* label = new QLabel(QString::fromStdString(option.category), this);
-        QFont label_font(label->font());
-        label_font.setPixelSize(16);
-        label_font.setBold(true);
-        label->setFont(label_font);
-        m_layout->addWidget(label, row++, 0, 1, 3, Qt::AlignLeft);
+        // Untitled group boxes in tabs are drawn joined to the tab bar, so use a plain card instead.
+        card = new QFrame(this);
+        card->setProperty("class", u"card"_s);
+      }
+      else
+      {
+        card = new QGroupBox(QString::fromStdString(option.category), this);
       }
 
-      if (last_category || !option.category.empty())
-      {
-        QLabel* line = new QLabel(this);
-        line->setFrameShape(QFrame::HLine);
-        line->setFixedHeight(4);
-        line->setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
-        m_layout->addWidget(line, row++, 0, 1, 3);
-      }
+      layout = new QGridLayout(card);
+      m_layout->addWidget(card);
+      row = 0;
 
       last_category = &option.category;
     }
@@ -487,10 +488,9 @@ void PostProcessingShaderConfigWidget::createUi()
 
     if (!option.help_text.empty())
     {
-      QLabel* label = new QLabel(QString::fromStdString(option.help_text), this);
+      QLabel* label = new QLabel(QString::fromStdString(option.help_text), card);
       label->setWordWrap(true);
-      m_layout->addWidget(label, row++, 0, 1, 3);
-      m_widgets.push_back(label);
+      layout->addWidget(label, row++, 0, 1, 3);
     }
 
     if (should_hide)
@@ -498,24 +498,23 @@ void PostProcessingShaderConfigWidget::createUi()
 
     if (option.type == PostProcessing::ShaderOption::Type::Bool)
     {
-      QCheckBox* checkbox = new QCheckBox(QString::fromStdString(option.ui_name), this);
+      QCheckBox* checkbox = new QCheckBox(QString::fromStdString(option.ui_name), card);
       checkbox->setToolTip(tooltip);
       checkbox->setChecked(option.value[0].int_value != 0);
       connect(checkbox, &QCheckBox::checkStateChanged, [this, &option](Qt::CheckState state) {
         option.value[0].int_value = (state == Qt::Checked) ? 1 : 0;
         updateConfigForOption(option);
       });
-      m_layout->addWidget(checkbox, row, 0, 1, 3, Qt::AlignLeft);
-      m_widgets.push_back(checkbox);
+      layout->addWidget(checkbox, row, 0, 1, 3, Qt::AlignLeft);
       row++;
     }
     else if (option.type == PostProcessing::ShaderOption::Type::Int && !option.choice_options.empty())
     {
-      QLabel* label = new QLabel(QString::fromStdString(option.ui_name), this);
+      QLabel* label = new QLabel(QString::fromStdString(option.ui_name), card);
       label->setToolTip(tooltip);
-      m_layout->addWidget(label, row, 0, 1, 1, Qt::AlignLeft);
+      layout->addWidget(label, row, 0, 1, 1, Qt::AlignLeft);
 
-      QComboBox* combo = new QComboBox(this);
+      QComboBox* combo = new QComboBox(card);
       combo->setToolTip(tooltip);
       for (const std::string& combo_option : option.choice_options)
         combo->addItem(QString::fromStdString(combo_option));
@@ -524,8 +523,7 @@ void PostProcessingShaderConfigWidget::createUi()
         option.value[0].int_value = index;
         updateConfigForOption(option);
       });
-      m_layout->addWidget(combo, row, 1, 1, 2, Qt::AlignLeft);
-      m_widgets.push_back(combo);
+      layout->addWidget(combo, row, 1, 1, 2, Qt::AlignLeft);
       row++;
     }
     else
@@ -544,20 +542,17 @@ void PostProcessingShaderConfigWidget::createUi()
           label = tr("%1 (%2)").arg(QString::fromStdString(option.ui_name), tr(suffixes[i]));
         }
 
-        QWidget* label_w = new QLabel(label, this);
+        QWidget* label_w = new QLabel(label, card);
         label_w->setToolTip(tooltip);
-        m_layout->addWidget(label_w, row, 0, 1, 1, Qt::AlignLeft);
-        m_widgets.push_back(label_w);
+        layout->addWidget(label_w, row, 0, 1, 1, Qt::AlignLeft);
 
-        QSlider* slider = new QSlider(Qt::Horizontal, this);
+        QSlider* slider = new QSlider(Qt::Horizontal, card);
         slider->setToolTip(tooltip);
-        m_layout->addWidget(slider, row, 1, 1, 1, Qt::AlignLeft);
-        m_widgets.push_back(slider);
+        layout->addWidget(slider, row, 1, 1, 1, Qt::AlignLeft);
 
-        QLabel* slider_label = new QLabel(this);
+        QLabel* slider_label = new QLabel(card);
         slider_label->setToolTip(tooltip);
-        m_layout->addWidget(slider_label, row, 2, 1, 1, Qt::AlignLeft);
-        m_widgets.push_back(slider_label);
+        layout->addWidget(slider_label, row, 2, 1, 1, Qt::AlignLeft);
 
         if (option.type == PostProcessing::ShaderOption::Type::Int)
         {
@@ -609,12 +604,7 @@ void PostProcessingShaderConfigWidget::createUi()
     }
   }
 
-  QDialogButtonBox* button_box = new QDialogButtonBox(QDialogButtonBox::RestoreDefaults, this);
-  connect(button_box, &QDialogButtonBox::clicked, this, &PostProcessingShaderConfigWidget::onResetDefaultsClicked);
-  m_layout->addWidget(button_box, row, 0, 1, -1);
-
-  row++;
-  m_layout->addItem(new QSpacerItem(1, 1, QSizePolicy::Minimum, QSizePolicy::Expanding), row, 0, 1, 3);
+  m_layout->addStretch(1);
 }
 
 PostProcessingOverlayConfigWidget::PostProcessingOverlayConfigWidget(SettingsWindow* dialog, QWidget* parent)
@@ -725,7 +715,7 @@ void PostProcessingOverlayConfigWidget::onOverlayNameCurrentIndexChanged(int ind
 {
   const int custom_idx = m_dialog->isPerGameSettings() ? 2 : 1;
   const bool enable_custom = (index == custom_idx);
-  m_ui.customConfiguration->setEnabled(enable_custom);
+  m_ui.customConfiguration->setVisible(enable_custom);
 }
 
 void PostProcessingOverlayConfigWidget::onImagePathBrowseClicked()

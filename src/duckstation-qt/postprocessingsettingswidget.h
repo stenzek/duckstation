@@ -80,16 +80,15 @@ public:
                                    u32 stage_index, std::vector<PostProcessing::ShaderOption> options);
   ~PostProcessingShaderConfigWidget();
 
+  void onResetDefaultsClicked();
+
 private:
   void createUi();
   void updateConfigForOption(const PostProcessing::ShaderOption& option);
 
-  void onResetDefaultsClicked();
-
-  QGridLayout* m_layout;
+  QVBoxLayout* m_layout;
 
   PostProcessingChainConfigWidget* m_widget;
-  std::vector<QWidget*> m_widgets;
 
   const char* m_section;
   u32 m_stage_index;

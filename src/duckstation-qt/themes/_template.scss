@@ -330,6 +330,27 @@ QGroupBox::title {
   border-top-left-radius: 0;
 }
 
+// Several group boxes drawn as one card, with each group box's title as a heading inside it. Without a stylesheet the
+// container draws nothing, so the group boxes keep their native frames.
+.settings-window .section-card {
+  border: none;
+  border-radius: 8px;
+  background-color: $card-background;
+}
+.settings-window QTabWidget .section-card {
+  border-top-left-radius: 0;
+}
+.settings-window .section-card QGroupBox {
+  background-color: transparent;
+  margin-top: 0;
+  padding-top: 1.6em; // room for the title
+}
+.settings-window .section-card QGroupBox::title {
+  subcontrol-origin: padding;
+  subcontrol-position: top left;
+  padding: 8px 0 0 11px;
+}
+
 QCheckBox::indicator {
   width: 14px;
   height: 14px;
