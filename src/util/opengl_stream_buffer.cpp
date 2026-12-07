@@ -482,8 +482,7 @@ private:
 
 } // namespace
 
-std::unique_ptr<OpenGLStreamBuffer> OpenGLStreamBuffer::Create(GLenum target, u32 size, Error* error /* = nullptr */,
-                                                               bool coherent /* = true */)
+std::unique_ptr<OpenGLStreamBuffer> OpenGLStreamBuffer::Create(GLenum target, u32 size, Error* error /* = nullptr */)
 {
   // The syncing buffers split the buffer into equally-sized blocks, so the size has to be divisible.
   size = Common::AlignUp(size, static_cast<u32>(SyncingStreamBuffer::NUM_SYNC_POINTS));
@@ -493,7 +492,7 @@ std::unique_ptr<OpenGLStreamBuffer> OpenGLStreamBuffer::Create(GLenum target, u3
   std::unique_ptr<OpenGLStreamBuffer> buf;
   if (GLAD_GL_VERSION_4_4 || GLAD_GL_ARB_buffer_storage || GLAD_GL_EXT_buffer_storage)
   {
-    buf = BufferStorageStreamBuffer::Create(target, size, error, coherent);
+    buf = BufferStorageStreamBuffer::Create(target, size, error);
     if (buf)
     {
       DEV_LOG("Using BufferStorageStreamBuffer for {} byte 0x{:X} buffer.", size, target);
