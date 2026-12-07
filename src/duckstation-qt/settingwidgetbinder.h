@@ -6,6 +6,7 @@
 #include "percentselector.h"
 #include "qthost.h"
 #include "qtutils.h"
+#include "togglebutton.h"
 
 #include "core/core.h"
 #include "core/host.h"
@@ -303,6 +304,79 @@ struct SettingAccessor<QCheckBox>
   static void disconnect(QCheckBox* widget)
   {
     QObject::disconnect(widget, &QCheckBox::checkStateChanged, nullptr, nullptr);
+  }
+};
+
+template<>
+struct SettingAccessor<ToggleButton>
+{
+  static bool getBoolValue(const ToggleButton* widget) { return widget->isChecked(); }
+  static void setBoolValue(ToggleButton* widget, bool value) { widget->setChecked(value); }
+  static void makeNullableBool(ToggleButton* widget, bool globalValue) { widget->setTristate(true); }
+  static std::optional<bool> getNullableBoolValue(const ToggleButton* widget)
+  {
+    return (widget->checkState() == Qt::PartiallyChecked) ? std::nullopt : std::optional<bool>(widget->isChecked());
+  }
+  static void setNullableBoolValue(ToggleButton* widget, std::optional<bool> value)
+  {
+    widget->setCheckState(value.has_value() ? (value.value() ? Qt::Checked : Qt::Unchecked) : Qt::PartiallyChecked);
+  }
+
+  static int getIntValue(const ToggleButton* widget) { return widget->isChecked() ? 1 : 0; }
+  static void setIntValue(ToggleButton* widget, int value) { widget->setChecked(value != 0); }
+  static void makeNullableInt(ToggleButton* widget, int globalValue) { widget->setTristate(true); }
+  static std::optional<int> getNullableIntValue(const ToggleButton* widget)
+  {
+    return (widget->checkState() == Qt::PartiallyChecked) ? std::nullopt :
+                                                            std::optional<int>(widget->isChecked() ? 1 : 0);
+  }
+  static void setNullableIntValue(ToggleButton* widget, std::optional<int> value)
+  {
+    widget->setCheckState(value.has_value() ? ((value.value() != 0) ? Qt::Checked : Qt::Unchecked) :
+                                              Qt::PartiallyChecked);
+  }
+
+  static float getFloatValue(const ToggleButton* widget) { return widget->isChecked() ? 1.0f : 0.0f; }
+  static void setFloatValue(ToggleButton* widget, float value) { widget->setChecked(value != 0.0f); }
+  static void makeNullableFloat(ToggleButton* widget, float globalValue) { widget->setTristate(true); }
+  static std::optional<float> getNullableFloatValue(const ToggleButton* widget)
+  {
+    return (widget->checkState() == Qt::PartiallyChecked) ? std::nullopt :
+                                                            std::optional<float>(widget->isChecked() ? 1.0f : 0.0f);
+  }
+  static void setNullableFloatValue(ToggleButton* widget, std::optional<float> value)
+  {
+    widget->setCheckState(value.has_value() ? ((value.value() != 0.0f) ? Qt::Checked : Qt::Unchecked) :
+                                              Qt::PartiallyChecked);
+  }
+
+  static QString getStringValue(const ToggleButton* widget)
+  {
+    return widget->isChecked() ? QStringLiteral("1") : QStringLiteral("0");
+  }
+  static void setStringValue(ToggleButton* widget, const QString& value) { widget->setChecked(value.toInt() != 0); }
+  static void makeNullableString(ToggleButton* widget, const QString& globalValue) { widget->setTristate(true); }
+  static std::optional<QString> getNullableStringValue(const ToggleButton* widget)
+  {
+    return (widget->checkState() == Qt::PartiallyChecked) ?
+             std::nullopt :
+             std::optional<QString>(widget->isChecked() ? QStringLiteral("1") : QStringLiteral("0"));
+  }
+  static void setNullableStringValue(ToggleButton* widget, std::optional<QString> value)
+  {
+    widget->setCheckState(value.has_value() ? ((value->toInt() != 0) ? Qt::Checked : Qt::Unchecked) :
+                                              Qt::PartiallyChecked);
+  }
+
+  template<typename F>
+  static void connectValueChanged(ToggleButton* widget, F func)
+  {
+    widget->connect(widget, &ToggleButton::checkStateChanged, func);
+  }
+
+  static void disconnect(ToggleButton* widget)
+  {
+    QObject::disconnect(widget, &ToggleButton::checkStateChanged, nullptr, nullptr);
   }
 };
 

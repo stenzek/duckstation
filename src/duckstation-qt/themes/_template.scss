@@ -623,6 +623,15 @@ QSlider::handle:disabled {
   background-color: $text-disabled;
 }
 
+// Toggle button track, matching QSlider. The thumb color is chosen to contrast with it.
+ToggleButton {
+  background-color: $slider-groove;
+  selection-background-color: $slider-fill;
+}
+ToggleButton:disabled {
+  background-color: $bg-disabled;
+}
+
 QTextBrowser {
   border: none;
   border-radius: 8px;

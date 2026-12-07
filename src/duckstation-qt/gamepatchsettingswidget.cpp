@@ -38,18 +38,14 @@ GamePatchDetailsWidget::GamePatchDetailsWidget(const Cheats::CodeInfo& info, boo
   layout->setContentsMargins(12, 12, 12, 12);
   layout->setColumnStretch(0, 1);
 
-  QLabel* const title = new QLabel(QString::fromStdString(m_name), this);
-  QFont title_font(title->font());
+  ToggleButton* const toggle = new ToggleButton(this);
+  QFont title_font(toggle->font());
   title_font.setPixelSize(17);
   title_font.setBold(true);
-  title->setFont(title_font);
-  title->setWordWrap(true);
-  layout->addWidget(title, 0, 0);
-
-  ToggleButton* const toggle = new ToggleButton(this);
-  toggle->setText(tr("Enabled"));
+  toggle->setFont(title_font);
+  toggle->setText(QString::fromStdString(m_name).replace("&"_L1, "&&"_L1));
   toggle->setChecked(enabled);
-  layout->addWidget(toggle, 0, 1, Qt::AlignRight | Qt::AlignTop);
+  layout->addWidget(toggle, 0, 0, 1, 2);
   connect(toggle, &ToggleButton::checkStateChanged, this, &GamePatchDetailsWidget::onEnabledStateChanged);
 
   FlowLayout* pill_layout = nullptr;
