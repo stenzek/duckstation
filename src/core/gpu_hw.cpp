@@ -4169,9 +4169,9 @@ void GPU_HW::CopyVRAM(u32 src_x, u32 src_y, u32 dst_x, u32 dst_y, u32 width, u32
         CopyVRAM(src_x, chunk_src_y, dst_x, chunk_dst_y & vram_height_mask, width, current_chunk_height, set_mask,
                  check_mask);
       }
-    }
 
-    return;
+      return;
+    }
   }
 
   if (m_draw_with_software_renderer)
