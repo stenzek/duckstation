@@ -6363,6 +6363,35 @@ void FullscreenUI::DrawAudioSettingsPage()
     Settings::AUDIO_SECTION_NAME, "SurroundMultiBand", AudioStreamParameters::DEFAULT_SURROUND_MULTIBAND,
     surround_enabled);
 
+  MenuHeading(FSUI_VSTR("Time Stretching"));
+
+  const bool time_stretch_enabled =
+    (CoreAudioStream::ParseStretchMode(GetEffectiveTinyStringSetting(bsi, Settings::AUDIO_SECTION_NAME, "StretchMode"))
+       .value_or(AudioStreamParameters::DEFAULT_STRETCH_MODE) == AudioStretchMode::TimeStretch);
+  DrawIntRangeSetting(
+    bsi, FSUI_ICONVSTR(ICON_FA_RULER, "Sequence Length"),
+    FSUI_VSTR(
+      "Determines how long individual sequences are. Longer sequences can improve quality but increase latency."),
+    Settings::AUDIO_SECTION_NAME, "StretchSequenceLengthMS", AudioStreamParameters::DEFAULT_STRETCH_SEQUENCE_LENGTH, 20,
+    100, FSUI_CSTR("%d ms"), time_stretch_enabled);
+  DrawIntRangeSetting(bsi, FSUI_ICONVSTR(ICON_FA_MAGNIFYING_GLASS, "Seek Window"),
+                      FSUI_VSTR("Controls how wide a window is searched for the best position to join sequences."),
+                      Settings::AUDIO_SECTION_NAME, "StretchSeekWindowMS",
+                      AudioStreamParameters::DEFAULT_STRETCH_SEEKWINDOW, 10, 30, FSUI_CSTR("%d ms"),
+                      time_stretch_enabled);
+  DrawIntRangeSetting(bsi, FSUI_ICONVSTR(ICON_FA_LAYER_GROUP, "Overlap"),
+                      FSUI_VSTR("Specifies how long consecutive sequences are overlapped when mixed back together."),
+                      Settings::AUDIO_SECTION_NAME, "StretchOverlapMS", AudioStreamParameters::DEFAULT_STRETCH_OVERLAP,
+                      5, 15, FSUI_CSTR("%d ms"), time_stretch_enabled);
+  DrawToggleSetting(bsi, FSUI_ICONVSTR(ICON_FA_BOLT, "Use Quick Seek"),
+                    FSUI_VSTR("Reduces CPU usage of time stretching at a minor cost to audio quality."),
+                    Settings::AUDIO_SECTION_NAME, "StretchUseQuickSeek",
+                    AudioStreamParameters::DEFAULT_STRETCH_USE_QUICKSEEK, time_stretch_enabled);
+  DrawToggleSetting(bsi, FSUI_ICONVSTR(ICON_FA_FILTER, "Use Anti-Aliasing Filter"),
+                    FSUI_VSTR("Enables an anti-aliasing filter used by the pitch transposer."),
+                    Settings::AUDIO_SECTION_NAME, "StretchUseAAFilter",
+                    AudioStreamParameters::DEFAULT_STRETCH_USE_AA_FILTER, time_stretch_enabled);
+
   EndMenuButtons();
 }
 
