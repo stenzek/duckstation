@@ -70,8 +70,10 @@
     </ClCompile>
     <ClCompile Include="togglebutton.cpp" />
     <ClCompile Include="vcruntimecheck.cpp" />
+    <ClCompile Include="verticalscrollarea.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <QtMoc Include="verticalscrollarea.h" />
     <QtMoc Include="svgwidget.h" />
     <QtMoc Include="svgiconengine.h" />
     <QtMoc Include="togglebutton.h" />

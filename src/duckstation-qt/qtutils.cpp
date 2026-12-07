@@ -39,8 +39,6 @@
 #include <QtWidgets/QMenu>
 #include <QtWidgets/QMenuBar>
 #include <QtWidgets/QMessageBox>
-#include <QtWidgets/QScrollArea>
-#include <QtWidgets/QScrollBar>
 #include <QtWidgets/QSlider>
 #include <QtWidgets/QStatusBar>
 #include <QtWidgets/QStyle>
@@ -122,37 +120,6 @@ QFrame* QtUtils::CreateHorizontalLine(QWidget* parent)
   line->setFrameShape(QFrame::HLine);
   line->setFrameShadow(QFrame::Sunken);
   return line;
-}
-
-namespace {
-class VerticalScrollArea final : public QScrollArea
-{
-public:
-  explicit VerticalScrollArea(QWidget* page, QWidget* parent) : QScrollArea(parent)
-  {
-    setFrameShape(QFrame::NoFrame);
-    setWidgetResizable(true);
-    setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
-    viewport()->setBackgroundRole(QPalette::Window);
-    page->setBackgroundRole(QPalette::Window);
-
-    // Squash the page to the viewport width like a page outside a scroll area would be, rather than clipping it at its
-    // minimum width, since there's no horizontal scroll bar.
-    page->setMinimumWidth(1);
-    setWidget(page);
-
-    // Only leave a gap between the page and the scroll bar while it's shown, so cards aren't drawn against it.
-    connect(verticalScrollBar(), &QScrollBar::rangeChanged, this, [this](int min, int max) {
-      setViewportMargins(0, 0,
-                         (max > min) ? style()->pixelMetric(QStyle::PM_LayoutHorizontalSpacing, nullptr, this) : 0, 0);
-    });
-  }
-};
-} // namespace
-
-QScrollArea* QtUtils::CreateVerticalScrollArea(QWidget* page, QWidget* parent)
-{
-  return new VerticalScrollArea(page, parent);
 }
 
 void QtUtils::ShowOrRaiseWindow(QWidget* window, const QWidget* parent_window, bool restore_geometry)

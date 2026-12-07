@@ -23,6 +23,7 @@
 #include "postprocessingsettingswidget.h"
 #include "qthost.h"
 #include "settingwidgetbinder.h"
+#include "verticalscrollarea.h"
 
 #include "core/achievements.h"
 #include "core/host.h"
@@ -313,8 +314,7 @@ void SettingsWindow::addWidget(QWidget* widget, QString title, QString icon, QSt
   if (!icon.isEmpty())
     item->setIcon(QIcon(icon));
 
-  m_ui.settingsContainer->addWidget(scrollable ? QtUtils::CreateVerticalScrollArea(widget, m_ui.settingsContainer) :
-                                                 widget);
+  m_ui.settingsContainer->addWidget(scrollable ? new VerticalScrollArea(widget, m_ui.settingsContainer) : widget);
 
   m_category_help_text[index] = std::move(help_text);
 }

@@ -7,6 +7,7 @@
 #include "qtwindowinfo.h"
 #include "settingswindow.h"
 #include "settingwidgetbinder.h"
+#include "verticalscrollarea.h"
 
 #include "core/core.h"
 #include "core/fullscreenui_widgets.h"
@@ -71,7 +72,7 @@ GraphicsSettingsWidget::GraphicsSettingsWidget(SettingsWindow* dialog, QWidget* 
     const QIcon icon = m_ui.tabs->tabIcon(i);
     const QString text = m_ui.tabs->tabText(i);
     m_ui.tabs->removeTab(i);
-    m_ui.tabs->insertTab(i, QtUtils::CreateVerticalScrollArea(tab, m_ui.tabs), icon, text);
+    m_ui.tabs->insertTab(i, new VerticalScrollArea(tab, m_ui.tabs), icon, text);
   }
   m_ui.tabs->setCurrentIndex(current_tab);
 

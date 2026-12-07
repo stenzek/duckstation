@@ -190,6 +190,8 @@ set(SRCS
   texturereplacementsettingsdialog.ui
   togglebutton.cpp
   togglebutton.h
+  verticalscrollarea.cpp
+  verticalscrollarea.h
 )
 
 set(TS_FILES
