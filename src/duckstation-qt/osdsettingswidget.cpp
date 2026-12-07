@@ -35,7 +35,8 @@ OSDSettingsWidget::OSDSettingsWidget(SettingsWindow* dialog, QWidget* parent) : 
                                                    "ImGuiTextFont", ImGuiManager::GetDefaultTextFontName());
     SettingWidgetBinder::BindWidgetToStringSetting(sif, m_ui.imguiFixedFont, Settings::INTERFACE_SECTION_NAME,
                                                    "ImGuiFixedFont", ImGuiManager::GetDefaultFixedFontName());
-    connect(m_ui.fullscreenUITheme, &QComboBox::currentIndexChanged, g_core_thread, &CoreThread::updateFullscreenUITheme);
+    connect(m_ui.fullscreenUITheme, &QComboBox::currentIndexChanged, g_core_thread,
+            &CoreThread::updateFullscreenUITheme);
     connect(m_ui.imguiFont, &QComboBox::currentIndexChanged, g_core_thread, []() {
       // don't bother if nothing is running
       if (VideoThread::IsFullscreenUIRequested() || VideoThread::IsGPUBackendRequested())
@@ -86,6 +87,8 @@ OSDSettingsWidget::OSDSettingsWidget(SettingsWindow* dialog, QWidget* parent) : 
                                                "ShowFrameTimes", false);
   SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.showSettings, Settings::DISPLAY_SECTION_NAME,
                                                "ShowEnhancements", false);
+  SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.showFrameNumber, Settings::DISPLAY_SECTION_NAME,
+                                               "ShowFrameNumber", false);
 
   SettingWidgetBinder::BindWidgetToFloatSetting(
     sif, m_ui.osdErrorDuration, Settings::DISPLAY_SECTION_NAME, "OSDErrorDuration",
@@ -111,17 +114,17 @@ OSDSettingsWidget::OSDSettingsWidget(SettingsWindow* dialog, QWidget* parent) : 
                              tr("Determines the margin between the edge of the screen and on-screen messages."));
   if (!m_dialog->isPerGameSettings())
   {
-    dialog->registerWidgetHelp(m_ui.fullscreenUITheme, tr("Theme"), tr("Automatic"),
-                               tr("Determines the theme to use for on-screen display elements and the Big Picture UI."));
+    dialog->registerWidgetHelp(
+      m_ui.fullscreenUITheme, tr("Theme"), tr("Automatic"),
+      tr("Determines the theme to use for on-screen display elements and the Big Picture UI."));
     dialog->registerWidgetHelp(
       m_ui.imguiFont, tr("Font"),
       m_ui.imguiFont->itemText(m_ui.imguiFont->findData(QString::fromUtf8(ImGuiManager::GetDefaultTextFontName()))),
       tr("Determines the font to use for on-screen display elements and the Big Picture UI."));
-    dialog->registerWidgetHelp(
-      m_ui.imguiFixedFont, tr("Overlay Font"),
-      m_ui.imguiFixedFont->itemText(
-        m_ui.imguiFixedFont->findData(QString::fromUtf8(ImGuiManager::GetDefaultFixedFontName()))),
-      tr("Determines the font to use for the performance overlay."));
+    dialog->registerWidgetHelp(m_ui.imguiFixedFont, tr("Overlay Font"),
+                               m_ui.imguiFixedFont->itemText(m_ui.imguiFixedFont->findData(
+                                 QString::fromUtf8(ImGuiManager::GetDefaultFixedFontName()))),
+                               tr("Determines the font to use for the performance overlay."));
   }
   dialog->registerWidgetHelp(
     m_ui.showMessages, tr("Show Messages"), tr("Checked"),
@@ -164,6 +167,8 @@ OSDSettingsWidget::OSDSettingsWidget(SettingsWindow* dialog, QWidget* parent) : 
     tr("Shows the current controller state of the system in the bottom-left corner of the display."));
   dialog->registerWidgetHelp(m_ui.showSettings, tr("Show Settings"), tr("Unchecked"),
                              tr("Shows a summary of current settings in the bottom-right corner of the display."));
+  dialog->registerWidgetHelp(m_ui.showFrameNumber, tr("Show Frame Number"), tr("Unchecked"),
+                             tr("Shows the number of the current frame in the top-right corner of the display."));
 }
 
 OSDSettingsWidget::~OSDSettingsWidget() = default;
@@ -176,7 +181,8 @@ void OSDSettingsWidget::setupAdditionalUi()
       for (size_t i = 0; i < values.size(); i++)
         cb->addItem(QString::fromUtf8(QByteArrayView(display_names[i])), QString::fromUtf8(values[i]));
     };
-    populate_combobox(m_ui.fullscreenUITheme, FullscreenUI::GetThemeNames(), FullscreenUI::GetLocalizedThemeDisplayNames());
+    populate_combobox(m_ui.fullscreenUITheme, FullscreenUI::GetThemeNames(),
+                      FullscreenUI::GetLocalizedThemeDisplayNames());
     populate_combobox(m_ui.imguiFont, ImGuiManager::GetTextFontNames(), ImGuiManager::GetTextFontDisplayNames());
     populate_combobox(m_ui.imguiFixedFont, ImGuiManager::GetFixedFontNames(), ImGuiManager::GetFixedFontDisplayNames());
   }

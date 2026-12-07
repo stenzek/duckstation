@@ -64,8 +64,6 @@ AdvancedSettingsWidget::AdvancedSettingsWidget(SettingsWindow* dialog, QWidget* 
           &AdvancedSettingsWidget::onShowDebugOptionsStateChanged);
   SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.richPresenceMonitor, Settings::ACHIEVEMENTS_SECTION_NAME,
                                                "RichPresenceMonitor", false);
-  SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.showFrameNumber, Settings::DISPLAY_SECTION_NAME,
-                                               "ShowFrameNumber", false);
   SettingWidgetBinder::BindWidgetToIntSetting(sif, m_ui.cdromReadaheadSectors, Settings::CDROM_SECTION_NAME,
                                               "ReadaheadSectors", Settings::DEFAULT_CDROM_READAHEAD_SECTORS);
   SettingWidgetBinder::BindWidgetToIntSetting(sif, m_ui.cdromHostReadSpeed, Settings::CDROM_SECTION_NAME,
@@ -97,8 +95,6 @@ AdvancedSettingsWidget::AdvancedSettingsWidget(SettingsWindow* dialog, QWidget* 
   dialog->registerWidgetHelp(
     m_ui.richPresenceMonitor, tr("Rich Presence Monitor"), tr("Unchecked"),
     tr("Always displays the current RetroAchievements rich presence string in the indicator area."));
-  dialog->registerWidgetHelp(m_ui.showFrameNumber, tr("Show Frame Number"), tr("Unchecked"),
-                             tr("Shows the number of the current frame in the top-right corner of the display."));
   dialog->registerWidgetHelp(
     m_ui.cdromReadaheadSectors, tr("Readahead Sectors"),
     tr("%n sectors", nullptr, Settings::DEFAULT_CDROM_READAHEAD_SECTORS),
