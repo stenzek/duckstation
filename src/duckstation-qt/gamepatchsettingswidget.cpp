@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: CC-BY-NC-ND-4.0
 
 #include "gamepatchsettingswidget.h"
+#include "collapsiblecardbutton.h"
 #include "flowlayout.h"
 #include "gamecheatsettingswidget.h"
 #include "iconlabel.h"
@@ -45,16 +46,24 @@ GamePatchDetailsWidget::GamePatchDetailsWidget(const Cheats::CodeInfo& info, boo
   toggle->setFont(title_font);
   toggle->setText(QString::fromStdString(m_name).replace("&"_L1, "&&"_L1));
   toggle->setChecked(enabled);
+  if ((info.enable_with_pgxp || info.enable_with_pgxp_depth) &&
+      dialog->getEffectiveBoolValue(Settings::GPU_SECTION_NAME, "PGXPEnablePatches", true))
+  {
+    toggle->setEnabled(false);
+    toggle->setToolTip(tr("This patch is enabled automatically when it is needed."));
+  }
   layout->addWidget(toggle, 0, 0, 1, 2);
   connect(toggle, &ToggleButton::checkStateChanged, this, &GamePatchDetailsWidget::onEnabledStateChanged);
 
   FlowLayout* pill_layout = nullptr;
-  const auto add_pill = [this, &pill_layout](const QString& icon_path, const QString& text, const QString& tooltip) {
+  const auto add_pill = [this, toggle, &pill_layout](const QString& icon_path, const QString& text,
+                                                     const QString& tooltip) {
     if (!pill_layout)
       pill_layout = new FlowLayout(0, 6, 6);
 
     IconLabel* const pill = new IconLabel(icon_path, text, this);
     pill->setPill(true);
+    pill->setEnabled(toggle->isEnabled());
     pill->setToolTip(tooltip);
     pill_layout->addWidget(pill);
   };
@@ -314,13 +323,38 @@ void GamePatchSettingsWidget::reloadList()
   // QScrollArea enables auto-fill when installing its contents.
   m_patches_container->setAutoFillBackground(false);
 
+  // The minimum size hint overestimates wrapped text, which would leave a gap after the last patch.
+  m_patches_container->setMinimumHeight(1);
+
+  // PGXP patches are normally enabled automatically, so they're tucked away in a collapsed section at the bottom.
+  CollapsibleCardButton* pgxp_header = nullptr;
+  QWidget* pgxp_container = nullptr;
+  QVBoxLayout* pgxp_layout = nullptr;
+
   if (!m_patches.empty())
   {
     for (const Cheats::CodeInfo& pi : m_patches)
     {
       const bool enabled = (std::find(enabled_list.begin(), enabled_list.end(), pi.name) != enabled_list.end());
-      GamePatchDetailsWidget* const it = new GamePatchDetailsWidget(pi, enabled, m_dialog, m_patches_container);
-      layout->addWidget(it);
+      const bool is_pgxp_patch = (pi.enable_with_pgxp || pi.enable_with_pgxp_depth);
+      if (is_pgxp_patch && !pgxp_container)
+      {
+        pgxp_container = new QWidget(m_patches_container);
+        pgxp_layout = new QVBoxLayout(pgxp_container);
+        pgxp_layout->setContentsMargins(0, 0, 0, 0);
+        pgxp_layout->setSpacing(8);
+
+        pgxp_header = new CollapsibleCardButton(
+          tr("Compatibility Patches"),
+          m_dialog->getEffectiveBoolValue(Settings::GPU_SECTION_NAME, "PGXPEnablePatches", true) ?
+            tr("These patches are enabled automatically when needed.") :
+            tr("Automatic enabling is turned off, so these patches must be enabled manually."),
+          pgxp_container, m_patches_container);
+      }
+
+      GamePatchDetailsWidget* const it =
+        new GamePatchDetailsWidget(pi, enabled, m_dialog, is_pgxp_patch ? pgxp_container : m_patches_container);
+      (is_pgxp_patch ? pgxp_layout : layout)->addWidget(it);
 
       // queued, because reloading the list destroys the widget that sent the signal
       connect(
@@ -334,6 +368,12 @@ void GamePatchSettingsWidget::reloadList()
   else
   {
     m_patches_container->installEventFilter(this);
+  }
+
+  if (pgxp_container)
+  {
+    layout->addWidget(pgxp_header);
+    layout->addWidget(pgxp_container);
   }
 
   layout->addStretch();

@@ -292,6 +292,7 @@ struct SettingsLocals
   std::vector<std::string> fullscreen_mode_list_cache;
   Cheats::CodeInfoList game_patch_list;
   std::vector<std::string> enabled_game_patch_cache;
+  bool compatibility_patches_expanded = false;
   Cheats::CodeInfoList game_cheats_list;
   std::vector<std::string> enabled_game_cheat_cache;
   std::vector<std::string_view> game_cheat_groups;
@@ -2410,6 +2411,7 @@ void FullscreenUI::SwitchToGameSettings(const GameList::Entry* entry, SettingsPa
     s_settings_locals.game_settings_entry->dbentry, s_settings_locals.game_settings_entry->serial, false);
   PopulateImageTrackList();
   PopulatePatchesAndCheatsList();
+  s_settings_locals.compatibility_patches_expanded = false;
   PopulatePostProcessingChain(*s_settings_locals.game_settings_interface,
                               PostProcessing::Config::DISPLAY_CHAIN_SECTION_NAME);
   // Memory state size depends on the running system, so has to be queried on the core thread.
@@ -7066,7 +7068,7 @@ void FullscreenUI::DrawPatchesOrCheatsSettingsPage(bool cheats)
   ResetFocusHere();
 
   static constexpr auto draw_code = [](SettingsInterface* bsi, const char* section, const Cheats::CodeInfo& ci,
-                                       std::vector<std::string>& enable_list, bool cheats) {
+                                       std::vector<std::string>& enable_list, bool cheats, bool toggle_enabled) {
     const auto enable_it = std::find(enable_list.begin(), enable_list.end(), ci.name);
 
     SmallString title;
@@ -7215,7 +7217,7 @@ void FullscreenUI::DrawPatchesOrCheatsSettingsPage(bool cheats)
     }
     else
     {
-      const bool changed = ToggleButton(title.c_str(), ci.description.c_str(), &state);
+      const bool changed = ToggleButton(title.c_str(), ci.description.c_str(), &state, toggle_enabled);
       if (changed)
       {
         if (state)
@@ -7296,7 +7298,7 @@ void FullscreenUI::DrawPatchesOrCheatsSettingsPage(bool cheats)
           if (ci.GetNameParentPart() != group)
             continue;
 
-          draw_code(bsi, section, ci, enable_list, true);
+          draw_code(bsi, section, ci, enable_list, true, true);
         }
       }
     }
@@ -7316,10 +7318,45 @@ void FullscreenUI::DrawPatchesOrCheatsSettingsPage(bool cheats)
     }
     else
     {
-      MenuHeading(FSUI_VSTR("Game Patches"));
+      // PGXP patches are normally enabled automatically, so they're tucked away in a collapsed section at the bottom.
+      static constexpr auto is_pgxp_patch = [](const Cheats::CodeInfo& ci) {
+        return (ci.enable_with_pgxp || ci.enable_with_pgxp_depth);
+      };
 
-      for (const Cheats::CodeInfo& ci : code_list)
-        draw_code(bsi, section, ci, enable_list, false);
+      if (!std::ranges::all_of(code_list, is_pgxp_patch))
+      {
+        MenuHeading(FSUI_VSTR("Game Patches"));
+
+        for (const Cheats::CodeInfo& ci : code_list)
+        {
+          if (!is_pgxp_patch(ci))
+            draw_code(bsi, section, ci, enable_list, false, true);
+        }
+      }
+
+      if (std::ranges::any_of(code_list, is_pgxp_patch))
+      {
+        bool& expanded = s_settings_locals.compatibility_patches_expanded;
+        if (MenuHeadingButton(FSUI_VSTR("Compatibility Patches"), expanded ? ICON_FA_CHEVRON_UP : ICON_FA_CHEVRON_DOWN))
+        {
+          expanded = !expanded;
+        }
+
+        if (expanded)
+        {
+          const bool automatic = GetEffectiveBoolSetting(bsi, Settings::GPU_SECTION_NAME, "PGXPEnablePatches", true);
+          MenuButtonWithoutSummary(
+            automatic ? FSUI_VSTR("These patches are enabled automatically when needed.") :
+                        FSUI_VSTR("Automatic enabling is turned off, so these patches must be enabled manually."),
+            false);
+
+          for (const Cheats::CodeInfo& ci : code_list)
+          {
+            if (is_pgxp_patch(ci))
+              draw_code(bsi, section, ci, enable_list, false, !automatic);
+          }
+        }
+      }
     }
   }
 
