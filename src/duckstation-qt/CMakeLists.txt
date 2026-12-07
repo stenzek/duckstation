@@ -223,7 +223,7 @@ target_include_directories(duckstation-qt PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}" 
 target_link_libraries(duckstation-qt PRIVATE core common imgui minizip scmversion Qt6::Core Qt6::Gui Qt6::GuiPrivate Qt6::Widgets)
 
 if(LINUX)
-  target_link_libraries(duckstation-qt PRIVATE Qt6::DBus)
+  target_link_libraries(duckstation-qt PRIVATE Qt6::DBus Fontconfig::Fontconfig)
   target_include_directories(duckstation-qt PRIVATE "${X11_xcb_INCLUDE_PATH}")
 endif()
 

@@ -58,6 +58,8 @@
 
 #ifdef __linux__
 #include "util/x11_tools.h"
+
+#include <fontconfig/fontconfig.h>
 #endif
 
 #include "scmversion/scmversion.h"
@@ -320,6 +322,18 @@ bool QtHost::EarlyProcessStartup()
   icon_theme_search_paths.emplace_back(u":/standard-icons"_s);
   QIcon::setThemeSearchPaths(icon_theme_search_paths);
   QIcon::setThemeName("monochrome");
+
+#ifdef __linux__
+  // Qt's fontconfig database only registers the default instance of application variable fonts, so bold text gets
+  // synthetically emboldened. Registering it with fontconfig before Qt populates its database exposes the named
+  // instances (Medium, SemiBold, Bold, etc), matching Windows.
+  if (const std::string path = Path::Combine(EmuFolders::Resources, "fonts/Roboto-VariableFont_wdth,wght.ttf");
+      !FcConfigAppFontAddFile(nullptr, reinterpret_cast<const FcChar8*>(path.c_str())))
+  {
+    WARNING_LOG("FcConfigAppFontAddFile() failed for Roboto font.");
+  }
+#endif
+
   return true;
 }
 
