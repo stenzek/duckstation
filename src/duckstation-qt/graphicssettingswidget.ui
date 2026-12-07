@@ -63,1315 +63,1363 @@
      <property name="documentMode">
       <bool>true</bool>
      </property>
-     <widget class="QWidget" name="basicTab">
+     <widget class="VerticalScrollArea" name="basicScrollArea">
+      <property name="frameShape">
+       <enum>QFrame::Shape::NoFrame</enum>
+      </property>
+      <property name="widgetResizable">
+       <bool>true</bool>
+      </property>
       <attribute name="title">
        <string>Rendering</string>
       </attribute>
-      <layout class="QVBoxLayout" name="verticalLayout_4">
-       <property name="leftMargin">
-        <number>0</number>
-       </property>
-       <property name="topMargin">
-        <number>0</number>
-       </property>
-       <property name="rightMargin">
-        <number>0</number>
-       </property>
-       <property name="bottomMargin">
-        <number>0</number>
-       </property>
-       <item>
-        <widget class="QGroupBox" name="groupBox_6">
-         <property name="class" stdset="0">
-          <string notr="true">untitled</string>
-         </property>
-         <property name="title">
-          <string/>
-         </property>
-         <layout class="QGridLayout" name="gridLayout_4" columnstretch="0,1">
-          <item row="0" column="0">
-           <layout class="QHBoxLayout" name="resolutionScaleLabelLayout">
-            <property name="spacing">
-             <number>4</number>
-            </property>
-            <property name="leftMargin">
-             <number>0</number>
-            </property>
-            <property name="topMargin">
-             <number>0</number>
-            </property>
-            <property name="rightMargin">
-             <number>0</number>
-            </property>
-            <property name="bottomMargin">
-             <number>0</number>
-            </property>
-            <item>
-             <widget class="QLabel" name="resolutionScaleLabel">
-              <property name="text">
-               <string>Internal Resolution:</string>
-              </property>
-             </widget>
-            </item>
-            <item>
-             <widget class="QLabel" name="resolutionScaleWarningIcon">
-              <property name="minimumSize">
-               <size>
-                <width>16</width>
-                <height>16</height>
-               </size>
-              </property>
-              <property name="maximumSize">
-               <size>
-                <width>16</width>
-                <height>16</height>
-               </size>
-              </property>
-              <property name="visible">
-               <bool>false</bool>
-              </property>
-             </widget>
-            </item>
-           </layout>
-          </item>
-          <item row="0" column="1">
-           <widget class="QComboBox" name="resolutionScale"/>
-          </item>
-          <item row="1" column="0">
-           <widget class="QLabel" name="gpuDownsampleLabel">
-            <property name="text">
-             <string>Down-Sampling:</string>
-            </property>
-           </widget>
-          </item>
-          <item row="1" column="1">
-           <layout class="QHBoxLayout" name="gpuDownsampleLayout" stretch="1,0">
-            <item>
-             <widget class="QComboBox" name="gpuDownsampleMode"/>
-            </item>
-            <item>
-             <widget class="QSpinBox" name="gpuDownsampleScale">
-              <property name="suffix">
-               <string>x</string>
-              </property>
-              <property name="minimum">
-               <number>1</number>
-              </property>
-              <property name="maximum">
-               <number>16</number>
-              </property>
-             </widget>
-            </item>
-           </layout>
-          </item>
-          <item row="2" column="0">
-           <widget class="QLabel" name="textureFilteringLabel">
-            <property name="text">
-             <string>Texture Filtering:</string>
-            </property>
-           </widget>
-          </item>
-          <item row="2" column="1">
-           <widget class="QComboBox" name="textureFiltering"/>
-          </item>
-          <item row="3" column="0">
-           <widget class="QLabel" name="spriteTextureFilteringLabel">
-            <property name="text">
-             <string>Sprite Texture Filtering:</string>
-            </property>
-           </widget>
-          </item>
-          <item row="3" column="1">
-           <widget class="QComboBox" name="spriteTextureFiltering"/>
-          </item>
-          <item row="4" column="0">
-           <widget class="QLabel" name="gpuDitheringModeLabel">
-            <property name="text">
-             <string>Dithering:</string>
-            </property>
-           </widget>
-          </item>
-          <item row="4" column="1">
-           <widget class="QComboBox" name="gpuDitheringMode"/>
-          </item>
-          <item row="5" column="0">
-           <widget class="QLabel" name="label_3">
-            <property name="text">
-             <string>Deinterlacing:</string>
-            </property>
-           </widget>
-          </item>
-          <item row="5" column="1">
-           <widget class="QComboBox" name="displayDeinterlacing"/>
-          </item>
-          <item row="6" column="0">
-           <widget class="QLabel" name="label_6">
-            <property name="text">
-             <string>Aspect Ratio:</string>
-            </property>
-           </widget>
-          </item>
-          <item row="6" column="1">
-           <layout class="QHBoxLayout" name="horizontalLayout_2" stretch="1,0,0,0">
-            <item>
-             <widget class="QComboBox" name="displayAspectRatio"/>
-            </item>
-            <item>
-             <widget class="QSpinBox" name="customAspectRatioNumerator">
-              <property name="minimum">
-               <number>1</number>
-              </property>
-              <property name="maximum">
-               <number>9999</number>
-              </property>
-             </widget>
-            </item>
-            <item>
-             <widget class="QLabel" name="customAspectRatioSeparator">
-              <property name="text">
-               <string>:</string>
-              </property>
-             </widget>
-            </item>
-            <item>
-             <widget class="QSpinBox" name="customAspectRatioDenominator">
-              <property name="minimum">
-               <number>1</number>
-              </property>
-              <property name="maximum">
-               <number>9999</number>
-              </property>
-             </widget>
-            </item>
-           </layout>
-          </item>
-          <item row="7" column="0">
-           <widget class="QLabel" name="label_7">
-            <property name="text">
-             <string>Crop:</string>
-            </property>
-           </widget>
-          </item>
-          <item row="7" column="1">
-           <widget class="QComboBox" name="displayCropMode"/>
-          </item>
-          <item row="8" column="0">
-           <widget class="QLabel" name="label_8">
-            <property name="text">
-             <string>Scaling:</string>
-            </property>
-           </widget>
-          </item>
-          <item row="8" column="1">
-           <widget class="QComboBox" name="displayScaling"/>
-          </item>
-          <item row="9" column="0">
-           <widget class="QLabel" name="label_9">
-            <property name="text">
-             <string>FMV Scaling:</string>
-            </property>
-           </widget>
-          </item>
-          <item row="9" column="1">
-           <widget class="QComboBox" name="displayScaling24Bit"/>
-          </item>
-          <item row="10" column="0" colspan="2">
-           <layout class="QGridLayout" name="gridLayout_2">
-            <item row="0" column="0">
-             <widget class="QCheckBox" name="pgxpEnable">
-              <property name="text">
-               <string>PGXP Geometry Correction</string>
-              </property>
-             </widget>
-            </item>
-            <item row="0" column="1">
-             <widget class="QCheckBox" name="pgxpDepthBuffer">
-              <property name="text">
-               <string>PGXP Depth Buffer (Low Compatibility)</string>
-              </property>
-             </widget>
-            </item>
-            <item row="1" column="0">
-             <widget class="QCheckBox" name="force43For24Bit">
-              <property name="text">
-               <string>Force 4:3 For FMVs</string>
-              </property>
-             </widget>
-            </item>
-            <item row="1" column="1">
-             <widget class="QCheckBox" name="chromaSmoothingFor24Bit">
-              <property name="text">
-               <string>FMV Chroma Smoothing</string>
-              </property>
-             </widget>
-            </item>
-            <item row="2" column="0">
-             <widget class="QCheckBox" name="widescreenHack">
-              <property name="text">
-               <string>Widescreen Rendering</string>
-              </property>
-             </widget>
-            </item>
-            <item row="2" column="1">
-             <widget class="QCheckBox" name="forceRoundedTexcoords">
-              <property name="text">
-               <string>Round Upscaled Texture Coordinates</string>
-              </property>
-             </widget>
-            </item>
-           </layout>
-          </item>
-         </layout>
-        </widget>
-       </item>
-       <item>
-        <spacer name="verticalSpacer_3">
-         <property name="orientation">
-          <enum>Qt::Orientation::Vertical</enum>
-         </property>
-         <property name="sizeHint" stdset="0">
-          <size>
-           <width>0</width>
-           <height>0</height>
-          </size>
-         </property>
-        </spacer>
-       </item>
-      </layout>
+      <widget class="QWidget" name="basicTab">
+       <layout class="QVBoxLayout" name="verticalLayout_4">
+        <property name="leftMargin">
+         <number>0</number>
+        </property>
+        <property name="topMargin">
+         <number>0</number>
+        </property>
+        <property name="rightMargin">
+         <number>0</number>
+        </property>
+        <property name="bottomMargin">
+         <number>0</number>
+        </property>
+        <item>
+         <widget class="QGroupBox" name="groupBox_6">
+          <property name="class" stdset="0">
+           <string notr="true">untitled</string>
+          </property>
+          <property name="title">
+           <string/>
+          </property>
+          <layout class="QGridLayout" name="gridLayout_4" columnstretch="0,1">
+           <item row="0" column="0">
+            <layout class="QHBoxLayout" name="resolutionScaleLabelLayout">
+             <property name="spacing">
+              <number>4</number>
+             </property>
+             <property name="leftMargin">
+              <number>0</number>
+             </property>
+             <property name="topMargin">
+              <number>0</number>
+             </property>
+             <property name="rightMargin">
+              <number>0</number>
+             </property>
+             <property name="bottomMargin">
+              <number>0</number>
+             </property>
+             <item>
+              <widget class="QLabel" name="resolutionScaleLabel">
+               <property name="text">
+                <string>Internal Resolution:</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="resolutionScaleWarningIcon">
+               <property name="minimumSize">
+                <size>
+                 <width>16</width>
+                 <height>16</height>
+                </size>
+               </property>
+               <property name="maximumSize">
+                <size>
+                 <width>16</width>
+                 <height>16</height>
+                </size>
+               </property>
+               <property name="visible">
+                <bool>false</bool>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item row="0" column="1">
+            <widget class="QComboBox" name="resolutionScale"/>
+           </item>
+           <item row="1" column="0">
+            <widget class="QLabel" name="gpuDownsampleLabel">
+             <property name="text">
+              <string>Down-Sampling:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="1">
+            <layout class="QHBoxLayout" name="gpuDownsampleLayout" stretch="1,0">
+             <item>
+              <widget class="QComboBox" name="gpuDownsampleMode"/>
+             </item>
+             <item>
+              <widget class="QSpinBox" name="gpuDownsampleScale">
+               <property name="suffix">
+                <string>x</string>
+               </property>
+               <property name="minimum">
+                <number>1</number>
+               </property>
+               <property name="maximum">
+                <number>16</number>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item row="2" column="0">
+            <widget class="QLabel" name="textureFilteringLabel">
+             <property name="text">
+              <string>Texture Filtering:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="2" column="1">
+            <widget class="QComboBox" name="textureFiltering"/>
+           </item>
+           <item row="3" column="0">
+            <widget class="QLabel" name="spriteTextureFilteringLabel">
+             <property name="text">
+              <string>Sprite Texture Filtering:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="3" column="1">
+            <widget class="QComboBox" name="spriteTextureFiltering"/>
+           </item>
+           <item row="4" column="0">
+            <widget class="QLabel" name="gpuDitheringModeLabel">
+             <property name="text">
+              <string>Dithering:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="4" column="1">
+            <widget class="QComboBox" name="gpuDitheringMode"/>
+           </item>
+           <item row="5" column="0">
+            <widget class="QLabel" name="label_3">
+             <property name="text">
+              <string>Deinterlacing:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="5" column="1">
+            <widget class="QComboBox" name="displayDeinterlacing"/>
+           </item>
+           <item row="6" column="0">
+            <widget class="QLabel" name="label_6">
+             <property name="text">
+              <string>Aspect Ratio:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="6" column="1">
+            <layout class="QHBoxLayout" name="horizontalLayout_2" stretch="1,0,0,0">
+             <item>
+              <widget class="QComboBox" name="displayAspectRatio"/>
+             </item>
+             <item>
+              <widget class="QSpinBox" name="customAspectRatioNumerator">
+               <property name="minimum">
+                <number>1</number>
+               </property>
+               <property name="maximum">
+                <number>9999</number>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="customAspectRatioSeparator">
+               <property name="text">
+                <string>:</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QSpinBox" name="customAspectRatioDenominator">
+               <property name="minimum">
+                <number>1</number>
+               </property>
+               <property name="maximum">
+                <number>9999</number>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item row="7" column="0">
+            <widget class="QLabel" name="label_7">
+             <property name="text">
+              <string>Crop:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="7" column="1">
+            <widget class="QComboBox" name="displayCropMode"/>
+           </item>
+           <item row="8" column="0">
+            <widget class="QLabel" name="label_8">
+             <property name="text">
+              <string>Scaling:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="8" column="1">
+            <widget class="QComboBox" name="displayScaling"/>
+           </item>
+           <item row="9" column="0">
+            <widget class="QLabel" name="label_9">
+             <property name="text">
+              <string>FMV Scaling:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="9" column="1">
+            <widget class="QComboBox" name="displayScaling24Bit"/>
+           </item>
+           <item row="10" column="0" colspan="2">
+            <layout class="QGridLayout" name="gridLayout_2">
+             <item row="0" column="0">
+              <widget class="QCheckBox" name="pgxpEnable">
+               <property name="text">
+                <string>PGXP Geometry Correction</string>
+               </property>
+              </widget>
+             </item>
+             <item row="0" column="1">
+              <widget class="QCheckBox" name="pgxpDepthBuffer">
+               <property name="text">
+                <string>PGXP Depth Buffer (Low Compatibility)</string>
+               </property>
+              </widget>
+             </item>
+             <item row="1" column="0">
+              <widget class="QCheckBox" name="force43For24Bit">
+               <property name="text">
+                <string>Force 4:3 For FMVs</string>
+               </property>
+              </widget>
+             </item>
+             <item row="1" column="1">
+              <widget class="QCheckBox" name="chromaSmoothingFor24Bit">
+               <property name="text">
+                <string>FMV Chroma Smoothing</string>
+               </property>
+              </widget>
+             </item>
+             <item row="2" column="0">
+              <widget class="QCheckBox" name="widescreenHack">
+               <property name="text">
+                <string>Widescreen Rendering</string>
+               </property>
+              </widget>
+             </item>
+             <item row="2" column="1">
+              <widget class="QCheckBox" name="forceRoundedTexcoords">
+               <property name="text">
+                <string>Round Upscaled Texture Coordinates</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <spacer name="verticalSpacer_3">
+          <property name="orientation">
+           <enum>Qt::Orientation::Vertical</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>0</width>
+            <height>0</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+       </layout>
+      </widget>
      </widget>
-     <widget class="QWidget" name="advancedTab">
+     <widget class="VerticalScrollArea" name="advancedScrollArea">
+      <property name="frameShape">
+       <enum>QFrame::Shape::NoFrame</enum>
+      </property>
+      <property name="widgetResizable">
+       <bool>true</bool>
+      </property>
       <attribute name="title">
        <string>Advanced</string>
       </attribute>
-      <layout class="QVBoxLayout" name="verticalLayout">
-       <property name="leftMargin">
-        <number>0</number>
-       </property>
-       <property name="topMargin">
-        <number>0</number>
-       </property>
-       <property name="rightMargin">
-        <number>0</number>
-       </property>
-       <property name="bottomMargin">
-        <number>0</number>
-       </property>
-       <item>
-        <widget class="QFrame" name="advancedSectionCard">
-         <property name="class" stdset="0">
-          <string notr="true">section-card</string>
-         </property>
-         <layout class="QVBoxLayout" name="advancedSectionCardLayout">
-          <property name="leftMargin">
-           <number>0</number>
+      <widget class="QWidget" name="advancedTab">
+       <layout class="QVBoxLayout" name="verticalLayout">
+        <property name="leftMargin">
+         <number>0</number>
+        </property>
+        <property name="topMargin">
+         <number>0</number>
+        </property>
+        <property name="rightMargin">
+         <number>0</number>
+        </property>
+        <property name="bottomMargin">
+         <number>0</number>
+        </property>
+        <item>
+         <widget class="QFrame" name="advancedSectionCard">
+          <property name="class" stdset="0">
+           <string notr="true">section-card</string>
           </property>
-          <property name="topMargin">
-           <number>0</number>
-          </property>
-          <property name="rightMargin">
-           <number>0</number>
-          </property>
-          <property name="bottomMargin">
-           <number>0</number>
-          </property>
-         <item>
-          <widget class="QGroupBox" name="groupBox_2">
-           <property name="title">
-            <string>Display Options</string>
+          <layout class="QVBoxLayout" name="advancedSectionCardLayout">
+           <property name="leftMargin">
+            <number>0</number>
            </property>
-           <layout class="QGridLayout" name="gridLayout_11" columnstretch="0,1" columnminimumwidth="120,0">
-            <item row="0" column="0">
-             <widget class="QLabel" name="exclusiveFullscreenLabel">
-              <property name="text">
-               <string>Exclusive Fullscreen:</string>
-              </property>
-             </widget>
-            </item>
-            <item row="0" column="1">
-             <layout class="QHBoxLayout" name="horizontalLayout_8">
-              <item>
-               <widget class="QComboBox" name="fullscreenMode"/>
-              </item>
-              <item>
-               <widget class="QComboBox" name="exclusiveFullscreenControl"/>
-              </item>
-             </layout>
-            </item>
-            <item row="1" column="0">
-             <widget class="QLabel" name="label_11">
-              <property name="text">
-               <string>Screen Position:</string>
-              </property>
-             </widget>
-            </item>
-            <item row="1" column="1">
-             <layout class="QHBoxLayout" name="horizontalLayout">
-              <item>
-               <widget class="QComboBox" name="displayAlignment"/>
-              </item>
-              <item>
-               <widget class="QComboBox" name="displayRotation"/>
-              </item>
-             </layout>
-            </item>
-            <item row="2" column="0">
-             <widget class="QLabel" name="displayFineCropModeLabel">
-              <property name="text">
-               <string>Fine Crop Mode:</string>
-              </property>
-             </widget>
-            </item>
-            <item row="2" column="1">
-             <layout class="QHBoxLayout" name="horizontalLayout_4" stretch="1,0">
-              <item>
-               <widget class="QComboBox" name="displayFineCropMode"/>
-              </item>
-              <item>
-               <widget class="QPushButton" name="displayFineCropReset">
-                <property name="sizePolicy">
-                 <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
-                  <horstretch>0</horstretch>
-                  <verstretch>0</verstretch>
-                 </sizepolicy>
-                </property>
-                <property name="toolTip">
-                 <string>Reset Fine Cropping</string>
-                </property>
-                <property name="icon">
-                 <iconset resource="resources/duckstation-qt.qrc">
-                  <normaloff>:/icons/monochrome/svg/delete-back-2-line.svg</normaloff>:/icons/monochrome/svg/delete-back-2-line.svg</iconset>
-                </property>
-               </widget>
-              </item>
-             </layout>
-            </item>
-            <item row="3" column="0">
-             <widget class="QLabel" name="displayFineCropLabel">
-              <property name="text">
-               <string>Fine Crop Size:</string>
-              </property>
-             </widget>
-            </item>
-            <item row="3" column="1">
-             <layout class="QHBoxLayout" name="horizontalLayout_3" stretch="0,1,0,1,0,1,0,1">
-              <item>
-               <widget class="QLabel" name="displayFineCropLeftLabel">
-                <property name="text">
-                 <string>Left:</string>
-                </property>
-               </widget>
-              </item>
-              <item>
-               <widget class="QSpinBox" name="displayFineCropLeft">
-                <property name="suffix">
-                 <string>px</string>
-                </property>
-                <property name="minimum">
-                 <number>-32768</number>
-                </property>
-                <property name="maximum">
-                 <number>32767</number>
-                </property>
-               </widget>
-              </item>
-              <item>
-               <widget class="QLabel" name="displayFineCropTopLabel">
-                <property name="text">
-                 <string>Top:</string>
-                </property>
-               </widget>
-              </item>
-              <item>
-               <widget class="QSpinBox" name="displayFineCropTop">
-                <property name="suffix">
-                 <string>px</string>
-                </property>
-                <property name="minimum">
-                 <number>-32768</number>
-                </property>
-                <property name="maximum">
-                 <number>32767</number>
-                </property>
-               </widget>
-              </item>
-              <item>
-               <widget class="QLabel" name="displayFineCropRightLabel">
-                <property name="text">
-                 <string>Right:</string>
-                </property>
-               </widget>
-              </item>
-              <item>
-               <widget class="QSpinBox" name="displayFineCropRight">
-                <property name="suffix">
-                 <string>px</string>
-                </property>
-                <property name="minimum">
-                 <number>-32768</number>
-                </property>
-                <property name="maximum">
-                 <number>32767</number>
-                </property>
-               </widget>
-              </item>
-              <item>
-               <widget class="QLabel" name="displayFineCropBottomLabel">
-                <property name="text">
-                 <string>Bottom:</string>
-                </property>
-               </widget>
-              </item>
-              <item>
-               <widget class="QSpinBox" name="displayFineCropBottom">
-                <property name="suffix">
-                 <string>px</string>
-                </property>
-                <property name="minimum">
-                 <number>-32768</number>
-                </property>
-                <property name="maximum">
-                 <number>32767</number>
-                </property>
-               </widget>
-              </item>
-             </layout>
-            </item>
-            <item row="4" column="0" colspan="2">
-             <layout class="QGridLayout" name="advancedDisplayOptionsLayout">
-              <item row="0" column="0">
-               <widget class="QCheckBox" name="disableMailboxPresentation">
-                <property name="text">
-                 <string>Disable Mailbox Presentation</string>
-                </property>
-               </widget>
-              </item>
-              <item row="0" column="1">
-               <widget class="QCheckBox" name="blitSwapChain">
-                <property name="text">
-                 <string>Use Blit Swap Chain</string>
-                </property>
-               </widget>
-              </item>
-             </layout>
-            </item>
-           </layout>
-          </widget>
-         </item>
-         <item>
-          <widget class="QGroupBox" name="groupBox">
-           <property name="title">
-            <string>Rendering Options</string>
+           <property name="topMargin">
+            <number>0</number>
            </property>
-           <layout class="QGridLayout" name="gridLayout_12" columnstretch="0,1" columnminimumwidth="120,0">
-            <item row="0" column="0">
-             <widget class="QLabel" name="msaaModeLabel">
-              <property name="text">
-               <string>Multi-Sampling:</string>
-              </property>
-             </widget>
-            </item>
-            <item row="0" column="1">
-             <widget class="QComboBox" name="msaaMode"/>
-            </item>
-            <item row="1" column="0">
-             <widget class="QLabel" name="gpuLineDetectModeLabel">
-              <property name="text">
-               <string>Line Detection:</string>
-              </property>
-             </widget>
-            </item>
-            <item row="1" column="1">
-             <widget class="QComboBox" name="gpuLineDetectMode"/>
-            </item>
-            <item row="2" column="0" colspan="2">
-             <layout class="QGridLayout" name="gridLayout_5">
-              <item row="0" column="0">
-               <widget class="QCheckBox" name="gpuThread">
-                <property name="text">
-                 <string>Threaded Rendering</string>
-                </property>
-               </widget>
-              </item>
-              <item row="0" column="1">
-               <layout class="QHBoxLayout" name="horizontalLayout_12" stretch="0,0">
-                <item>
-                 <widget class="QLabel" name="maxQueuedFramesLabel">
-                  <property name="text">
-                   <string>Max Queued Frames:</string>
-                  </property>
-                 </widget>
-                </item>
-                <item>
-                 <widget class="QSpinBox" name="maxQueuedFrames">
-                  <property name="maximum">
-                   <number>10</number>
-                  </property>
-                 </widget>
-                </item>
-               </layout>
-              </item>
-              <item row="1" column="0">
-               <widget class="QCheckBox" name="filterFramebufferUploads">
-                <property name="text">
-                 <string>Filter Framebuffer Uploads</string>
-                </property>
-               </widget>
-              </item>
-              <item row="1" column="1">
-               <layout class="QHBoxLayout" name="filterFramebufferUploadsMinimumSizeLayout">
-                <item>
-                 <widget class="QLabel" name="filterFramebufferUploadsMinimumSizeLabel">
-                  <property name="text">
-                   <string>Minimum Size:</string>
-                  </property>
-                 </widget>
-                </item>
-                <item>
-                 <widget class="QSpinBox" name="filterFramebufferUploadsMinimumWidth">
-                  <property name="suffix">
-                   <string>px</string>
-                  </property>
-                  <property name="minimum">
-                   <number>1</number>
-                  </property>
-                  <property name="maximum">
-                   <number>1024</number>
-                  </property>
-                 </widget>
-                </item>
-                <item>
-                 <widget class="QLabel" name="filterFramebufferUploadsMinimumSizeSeparatorLabel">
-                  <property name="text">
-                   <string>x</string>
-                  </property>
-                 </widget>
-                </item>
-                <item>
-                 <widget class="QSpinBox" name="filterFramebufferUploadsMinimumHeight">
-                  <property name="suffix">
-                   <string>px</string>
-                  </property>
-                  <property name="minimum">
-                   <number>1</number>
-                  </property>
-                  <property name="maximum">
-                   <number>512</number>
-                  </property>
-                 </widget>
-                </item>
-               </layout>
-              </item>
-              <item row="2" column="0">
-               <widget class="QCheckBox" name="useSoftwareRendererForReadbacks">
-                <property name="text">
-                 <string>Software Renderer Readbacks</string>
-                </property>
-               </widget>
-              </item>
-              <item row="2" column="1">
-               <widget class="QCheckBox" name="midFrameScanout">
-                <property name="text">
-                 <string>Mid-Frame Scanout</string>
-                </property>
-               </widget>
-              </item>
-              <item row="3" column="0">
-               <widget class="QCheckBox" name="scaledInterlacing">
-                <property name="text">
-                 <string>Scaled Interlacing</string>
-                </property>
-               </widget>
-              </item>
-              <item row="3" column="1">
-               <widget class="QCheckBox" name="disableUpscaledDirectTextures">
-                <property name="text">
-                 <string>Disable Upscaled Direct Textures</string>
-                </property>
-               </widget>
-              </item>
-             </layout>
-            </item>
-           </layout>
-          </widget>
-         </item>
-         </layout>
-        </widget>
-       </item>
-       <item>
-        <spacer name="verticalSpacer">
-         <property name="orientation">
-          <enum>Qt::Orientation::Vertical</enum>
-         </property>
-         <property name="sizeHint" stdset="0">
-          <size>
-           <width>20</width>
-           <height>0</height>
-          </size>
-         </property>
-        </spacer>
-       </item>
-      </layout>
+           <property name="rightMargin">
+            <number>0</number>
+           </property>
+           <property name="bottomMargin">
+            <number>0</number>
+           </property>
+          <item>
+           <widget class="QGroupBox" name="groupBox_2">
+            <property name="title">
+             <string>Display Options</string>
+            </property>
+            <layout class="QGridLayout" name="gridLayout_11" columnstretch="0,1" columnminimumwidth="120,0">
+             <item row="0" column="0">
+              <widget class="QLabel" name="exclusiveFullscreenLabel">
+               <property name="text">
+                <string>Exclusive Fullscreen:</string>
+               </property>
+              </widget>
+             </item>
+             <item row="0" column="1">
+              <layout class="QHBoxLayout" name="horizontalLayout_8">
+               <item>
+                <widget class="QComboBox" name="fullscreenMode"/>
+               </item>
+               <item>
+                <widget class="QComboBox" name="exclusiveFullscreenControl"/>
+               </item>
+              </layout>
+             </item>
+             <item row="1" column="0">
+              <widget class="QLabel" name="label_11">
+               <property name="text">
+                <string>Screen Position:</string>
+               </property>
+              </widget>
+             </item>
+             <item row="1" column="1">
+              <layout class="QHBoxLayout" name="horizontalLayout">
+               <item>
+                <widget class="QComboBox" name="displayAlignment"/>
+               </item>
+               <item>
+                <widget class="QComboBox" name="displayRotation"/>
+               </item>
+              </layout>
+             </item>
+             <item row="2" column="0">
+              <widget class="QLabel" name="displayFineCropModeLabel">
+               <property name="text">
+                <string>Fine Crop Mode:</string>
+               </property>
+              </widget>
+             </item>
+             <item row="2" column="1">
+              <layout class="QHBoxLayout" name="horizontalLayout_4" stretch="1,0">
+               <item>
+                <widget class="QComboBox" name="displayFineCropMode"/>
+               </item>
+               <item>
+                <widget class="QPushButton" name="displayFineCropReset">
+                 <property name="sizePolicy">
+                  <sizepolicy hsizetype="Preferred" vsizetype="Fixed">
+                   <horstretch>0</horstretch>
+                   <verstretch>0</verstretch>
+                  </sizepolicy>
+                 </property>
+                 <property name="toolTip">
+                  <string>Reset Fine Cropping</string>
+                 </property>
+                 <property name="icon">
+                  <iconset resource="resources/duckstation-qt.qrc">
+                   <normaloff>:/icons/monochrome/svg/delete-back-2-line.svg</normaloff>:/icons/monochrome/svg/delete-back-2-line.svg</iconset>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+             <item row="3" column="0">
+              <widget class="QLabel" name="displayFineCropLabel">
+               <property name="text">
+                <string>Fine Crop Size:</string>
+               </property>
+              </widget>
+             </item>
+             <item row="3" column="1">
+              <layout class="QHBoxLayout" name="horizontalLayout_3" stretch="0,1,0,1,0,1,0,1">
+               <item>
+                <widget class="QLabel" name="displayFineCropLeftLabel">
+                 <property name="text">
+                  <string>Left:</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QSpinBox" name="displayFineCropLeft">
+                 <property name="suffix">
+                  <string>px</string>
+                 </property>
+                 <property name="minimum">
+                  <number>-32768</number>
+                 </property>
+                 <property name="maximum">
+                  <number>32767</number>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="displayFineCropTopLabel">
+                 <property name="text">
+                  <string>Top:</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QSpinBox" name="displayFineCropTop">
+                 <property name="suffix">
+                  <string>px</string>
+                 </property>
+                 <property name="minimum">
+                  <number>-32768</number>
+                 </property>
+                 <property name="maximum">
+                  <number>32767</number>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="displayFineCropRightLabel">
+                 <property name="text">
+                  <string>Right:</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QSpinBox" name="displayFineCropRight">
+                 <property name="suffix">
+                  <string>px</string>
+                 </property>
+                 <property name="minimum">
+                  <number>-32768</number>
+                 </property>
+                 <property name="maximum">
+                  <number>32767</number>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="displayFineCropBottomLabel">
+                 <property name="text">
+                  <string>Bottom:</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QSpinBox" name="displayFineCropBottom">
+                 <property name="suffix">
+                  <string>px</string>
+                 </property>
+                 <property name="minimum">
+                  <number>-32768</number>
+                 </property>
+                 <property name="maximum">
+                  <number>32767</number>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+             <item row="4" column="0" colspan="2">
+              <layout class="QGridLayout" name="advancedDisplayOptionsLayout">
+               <item row="0" column="0">
+                <widget class="QCheckBox" name="disableMailboxPresentation">
+                 <property name="text">
+                  <string>Disable Mailbox Presentation</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="0" column="1">
+                <widget class="QCheckBox" name="blitSwapChain">
+                 <property name="text">
+                  <string>Use Blit Swap Chain</string>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="QGroupBox" name="groupBox">
+            <property name="title">
+             <string>Rendering Options</string>
+            </property>
+            <layout class="QGridLayout" name="gridLayout_12" columnstretch="0,1" columnminimumwidth="120,0">
+             <item row="0" column="0">
+              <widget class="QLabel" name="msaaModeLabel">
+               <property name="text">
+                <string>Multi-Sampling:</string>
+               </property>
+              </widget>
+             </item>
+             <item row="0" column="1">
+              <widget class="QComboBox" name="msaaMode"/>
+             </item>
+             <item row="1" column="0">
+              <widget class="QLabel" name="gpuLineDetectModeLabel">
+               <property name="text">
+                <string>Line Detection:</string>
+               </property>
+              </widget>
+             </item>
+             <item row="1" column="1">
+              <widget class="QComboBox" name="gpuLineDetectMode"/>
+             </item>
+             <item row="2" column="0" colspan="2">
+              <layout class="QGridLayout" name="gridLayout_5">
+               <item row="0" column="0">
+                <widget class="QCheckBox" name="gpuThread">
+                 <property name="text">
+                  <string>Threaded Rendering</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="0" column="1">
+                <layout class="QHBoxLayout" name="horizontalLayout_12" stretch="0,0">
+                 <item>
+                  <widget class="QLabel" name="maxQueuedFramesLabel">
+                   <property name="text">
+                    <string>Max Queued Frames:</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QSpinBox" name="maxQueuedFrames">
+                   <property name="maximum">
+                    <number>10</number>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
+               </item>
+               <item row="1" column="0">
+                <widget class="QCheckBox" name="filterFramebufferUploads">
+                 <property name="text">
+                  <string>Filter Framebuffer Uploads</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="1" column="1">
+                <layout class="QHBoxLayout" name="filterFramebufferUploadsMinimumSizeLayout">
+                 <item>
+                  <widget class="QLabel" name="filterFramebufferUploadsMinimumSizeLabel">
+                   <property name="text">
+                    <string>Minimum Size:</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QSpinBox" name="filterFramebufferUploadsMinimumWidth">
+                   <property name="suffix">
+                    <string>px</string>
+                   </property>
+                   <property name="minimum">
+                    <number>1</number>
+                   </property>
+                   <property name="maximum">
+                    <number>1024</number>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QLabel" name="filterFramebufferUploadsMinimumSizeSeparatorLabel">
+                   <property name="text">
+                    <string>x</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QSpinBox" name="filterFramebufferUploadsMinimumHeight">
+                   <property name="suffix">
+                    <string>px</string>
+                   </property>
+                   <property name="minimum">
+                    <number>1</number>
+                   </property>
+                   <property name="maximum">
+                    <number>512</number>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
+               </item>
+               <item row="2" column="0">
+                <widget class="QCheckBox" name="useSoftwareRendererForReadbacks">
+                 <property name="text">
+                  <string>Software Renderer Readbacks</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="2" column="1">
+                <widget class="QCheckBox" name="midFrameScanout">
+                 <property name="text">
+                  <string>Mid-Frame Scanout</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="3" column="0">
+                <widget class="QCheckBox" name="scaledInterlacing">
+                 <property name="text">
+                  <string>Scaled Interlacing</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="3" column="1">
+                <widget class="QCheckBox" name="disableUpscaledDirectTextures">
+                 <property name="text">
+                  <string>Disable Upscaled Direct Textures</string>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <spacer name="verticalSpacer">
+          <property name="orientation">
+           <enum>Qt::Orientation::Vertical</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>20</width>
+            <height>0</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+       </layout>
+      </widget>
      </widget>
-     <widget class="QWidget" name="pgxpTab">
+     <widget class="VerticalScrollArea" name="pgxpScrollArea">
+      <property name="frameShape">
+       <enum>QFrame::Shape::NoFrame</enum>
+      </property>
+      <property name="widgetResizable">
+       <bool>true</bool>
+      </property>
       <attribute name="title">
        <string>PGXP</string>
       </attribute>
-      <layout class="QVBoxLayout" name="verticalLayout_5">
-       <property name="leftMargin">
-        <number>0</number>
-       </property>
-       <property name="topMargin">
-        <number>0</number>
-       </property>
-       <property name="rightMargin">
-        <number>0</number>
-       </property>
-       <property name="bottomMargin">
-        <number>0</number>
-       </property>
-       <item>
-        <widget class="QGroupBox" name="groupBox_7">
-         <property name="class" stdset="0">
-          <string notr="true">untitled</string>
-         </property>
-         <property name="title">
-          <string/>
-         </property>
-         <layout class="QGridLayout" name="gridLayout_13" columnstretch="0,1">
-          <item row="0" column="0">
-           <widget class="QLabel" name="pgxpGeometryToleranceLabel">
-            <property name="text">
-             <string>Geometry Tolerance:</string>
-            </property>
-           </widget>
-          </item>
-          <item row="0" column="1">
-           <layout class="QHBoxLayout" name="pgxpGeometryToleranceLayout" stretch="1,0">
-            <item>
-             <widget class="QDoubleSpinBox" name="pgxpGeometryTolerance">
-              <property name="specialValueText">
-               <string>Disabled</string>
-              </property>
-              <property name="prefix">
-               <string/>
-              </property>
-              <property name="suffix">
-               <string>px</string>
-              </property>
-              <property name="minimum">
-               <double>-1.000000000000000</double>
-              </property>
-              <property name="maximum">
-               <double>100.000000000000000</double>
-              </property>
-              <property name="singleStep">
-               <double>0.250000000000000</double>
-              </property>
-              <property name="value">
-               <double>-1.000000000000000</double>
-              </property>
-             </widget>
-            </item>
-            <item>
-             <widget class="QPushButton" name="resetPGXPGeometryTolerance">
-              <property name="toolTip">
-               <string>Reset Geometry Tolerance</string>
-              </property>
-              <property name="icon">
-               <iconset resource="resources/duckstation-qt.qrc">
-                <normaloff>:/icons/monochrome/svg/delete-back-2-line.svg</normaloff>:/icons/monochrome/svg/delete-back-2-line.svg</iconset>
-              </property>
-             </widget>
-            </item>
-           </layout>
-          </item>
-          <item row="1" column="0">
-           <widget class="QLabel" name="pgxpDepthClearThresholdLabel">
-            <property name="text">
-             <string>Depth Clear Threshold:</string>
-            </property>
-           </widget>
-          </item>
-          <item row="1" column="1">
-           <layout class="QHBoxLayout" name="pgxpDepthClearThresholdLayout" stretch="1,0">
-            <item>
-             <widget class="QDoubleSpinBox" name="pgxpDepthClearThreshold">
-              <property name="maximum">
-               <double>65536.000000000000000</double>
-              </property>
-             </widget>
-            </item>
-            <item>
-             <widget class="QPushButton" name="resetPGXPDepthClearThreshold">
-              <property name="toolTip">
-               <string>Reset Depth Clear Threshold</string>
-              </property>
-              <property name="icon">
-               <iconset resource="resources/duckstation-qt.qrc">
-                <normaloff>:/icons/monochrome/svg/delete-back-2-line.svg</normaloff>:/icons/monochrome/svg/delete-back-2-line.svg</iconset>
-              </property>
-             </widget>
-            </item>
-           </layout>
-          </item>
-          <item row="2" column="0">
-           <widget class="QLabel" name="pgxpDepthBiasLabel">
-            <property name="text">
-             <string>Depth Bias:</string>
-            </property>
-           </widget>
-          </item>
-          <item row="2" column="1">
-           <layout class="QHBoxLayout" name="pgxpDepthBiasLayout" stretch="1,0">
-            <item>
-             <widget class="QDoubleSpinBox" name="pgxpDepthBias">
-              <property name="maximum">
-               <double>1000.000000000000000</double>
-              </property>
-             </widget>
-            </item>
-            <item>
-             <widget class="QPushButton" name="resetPGXPDepthBias">
-              <property name="toolTip">
-               <string>Reset Depth Bias</string>
-              </property>
-              <property name="icon">
-               <iconset resource="resources/duckstation-qt.qrc">
-                <normaloff>:/icons/monochrome/svg/delete-back-2-line.svg</normaloff>:/icons/monochrome/svg/delete-back-2-line.svg</iconset>
-              </property>
-             </widget>
-            </item>
-           </layout>
-          </item>
-          <item row="3" column="0">
-           <widget class="QLabel" name="pgxpCPULabel">
-            <property name="text">
-             <string>CPU Mode:</string>
-            </property>
-           </widget>
-          </item>
-          <item row="3" column="1">
-           <widget class="QComboBox" name="pgxpCPU"/>
-          </item>
-          <item row="4" column="0">
-           <widget class="QLabel" name="pgxpVertexCacheLabel">
-            <property name="text">
-             <string>Vertex Cache:</string>
-            </property>
-           </widget>
-          </item>
-          <item row="4" column="1">
-           <widget class="QComboBox" name="pgxpVertexCache"/>
-          </item>
-          <item row="5" column="0">
-           <widget class="QLabel" name="pgxpPreserveProjPrecisionLabel">
-            <property name="text">
-             <string>Preserve Projection Precision:</string>
-            </property>
-           </widget>
-          </item>
-          <item row="5" column="1">
-           <widget class="QComboBox" name="pgxpPreserveProjPrecision"/>
-          </item>
-          <item row="6" column="0">
-           <widget class="QLabel" name="pgxpNormalizeDepthLabel">
-            <property name="text">
-             <string>Normalize Depth Scale:</string>
-            </property>
-           </widget>
-          </item>
-          <item row="6" column="1">
-           <widget class="QComboBox" name="pgxpNormalizeDepth"/>
-          </item>
-          <item row="7" column="0" colspan="2">
-           <layout class="QGridLayout" name="gridLayout">
-            <item row="0" column="0">
-             <widget class="QCheckBox" name="pgxpTextureCorrection">
-              <property name="text">
-               <string>Perspective Correct Textures</string>
-              </property>
-             </widget>
-            </item>
-            <item row="0" column="1">
-             <widget class="QCheckBox" name="pgxpColorCorrection">
-              <property name="text">
-               <string>Perspective Correct Colors</string>
-              </property>
-             </widget>
-            </item>
-            <item row="1" column="0">
-             <widget class="QCheckBox" name="pgxpCulling">
-              <property name="text">
-               <string>Culling Correction</string>
-              </property>
-             </widget>
-            </item>
-            <item row="1" column="1">
-             <widget class="QCheckBox" name="pgxpDisableOn2DPolygons">
-              <property name="text">
-               <string>Disable on 2D Polygons</string>
-              </property>
-             </widget>
-            </item>
-            <item row="2" column="0">
-             <widget class="QCheckBox" name="pgxpTransparentDepthTest">
-              <property name="text">
-               <string>Depth Test Transparent Polygons</string>
-              </property>
-             </widget>
-            </item>
-           </layout>
-          </item>
-         </layout>
-        </widget>
-       </item>
-       <item>
-        <spacer name="verticalSpacer_4">
-         <property name="orientation">
-          <enum>Qt::Orientation::Vertical</enum>
-         </property>
-         <property name="sizeHint" stdset="0">
-          <size>
-           <width>20</width>
-           <height>0</height>
-          </size>
-         </property>
-        </spacer>
-       </item>
-      </layout>
+      <widget class="QWidget" name="pgxpTab">
+       <layout class="QVBoxLayout" name="verticalLayout_5">
+        <property name="leftMargin">
+         <number>0</number>
+        </property>
+        <property name="topMargin">
+         <number>0</number>
+        </property>
+        <property name="rightMargin">
+         <number>0</number>
+        </property>
+        <property name="bottomMargin">
+         <number>0</number>
+        </property>
+        <item>
+         <widget class="QGroupBox" name="groupBox_7">
+          <property name="class" stdset="0">
+           <string notr="true">untitled</string>
+          </property>
+          <property name="title">
+           <string/>
+          </property>
+          <layout class="QGridLayout" name="gridLayout_13" columnstretch="0,1">
+           <item row="0" column="0">
+            <widget class="QLabel" name="pgxpGeometryToleranceLabel">
+             <property name="text">
+              <string>Geometry Tolerance:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="1">
+            <layout class="QHBoxLayout" name="pgxpGeometryToleranceLayout" stretch="1,0">
+             <item>
+              <widget class="QDoubleSpinBox" name="pgxpGeometryTolerance">
+               <property name="specialValueText">
+                <string>Disabled</string>
+               </property>
+               <property name="prefix">
+                <string/>
+               </property>
+               <property name="suffix">
+                <string>px</string>
+               </property>
+               <property name="minimum">
+                <double>-1.000000000000000</double>
+               </property>
+               <property name="maximum">
+                <double>100.000000000000000</double>
+               </property>
+               <property name="singleStep">
+                <double>0.250000000000000</double>
+               </property>
+               <property name="value">
+                <double>-1.000000000000000</double>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="resetPGXPGeometryTolerance">
+               <property name="toolTip">
+                <string>Reset Geometry Tolerance</string>
+               </property>
+               <property name="icon">
+                <iconset resource="resources/duckstation-qt.qrc">
+                 <normaloff>:/icons/monochrome/svg/delete-back-2-line.svg</normaloff>:/icons/monochrome/svg/delete-back-2-line.svg</iconset>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item row="1" column="0">
+            <widget class="QLabel" name="pgxpDepthClearThresholdLabel">
+             <property name="text">
+              <string>Depth Clear Threshold:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="1" column="1">
+            <layout class="QHBoxLayout" name="pgxpDepthClearThresholdLayout" stretch="1,0">
+             <item>
+              <widget class="QDoubleSpinBox" name="pgxpDepthClearThreshold">
+               <property name="maximum">
+                <double>65536.000000000000000</double>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="resetPGXPDepthClearThreshold">
+               <property name="toolTip">
+                <string>Reset Depth Clear Threshold</string>
+               </property>
+               <property name="icon">
+                <iconset resource="resources/duckstation-qt.qrc">
+                 <normaloff>:/icons/monochrome/svg/delete-back-2-line.svg</normaloff>:/icons/monochrome/svg/delete-back-2-line.svg</iconset>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item row="2" column="0">
+            <widget class="QLabel" name="pgxpDepthBiasLabel">
+             <property name="text">
+              <string>Depth Bias:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="2" column="1">
+            <layout class="QHBoxLayout" name="pgxpDepthBiasLayout" stretch="1,0">
+             <item>
+              <widget class="QDoubleSpinBox" name="pgxpDepthBias">
+               <property name="maximum">
+                <double>1000.000000000000000</double>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="resetPGXPDepthBias">
+               <property name="toolTip">
+                <string>Reset Depth Bias</string>
+               </property>
+               <property name="icon">
+                <iconset resource="resources/duckstation-qt.qrc">
+                 <normaloff>:/icons/monochrome/svg/delete-back-2-line.svg</normaloff>:/icons/monochrome/svg/delete-back-2-line.svg</iconset>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item row="3" column="0">
+            <widget class="QLabel" name="pgxpCPULabel">
+             <property name="text">
+              <string>CPU Mode:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="3" column="1">
+            <widget class="QComboBox" name="pgxpCPU"/>
+           </item>
+           <item row="4" column="0">
+            <widget class="QLabel" name="pgxpVertexCacheLabel">
+             <property name="text">
+              <string>Vertex Cache:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="4" column="1">
+            <widget class="QComboBox" name="pgxpVertexCache"/>
+           </item>
+           <item row="5" column="0">
+            <widget class="QLabel" name="pgxpPreserveProjPrecisionLabel">
+             <property name="text">
+              <string>Preserve Projection Precision:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="5" column="1">
+            <widget class="QComboBox" name="pgxpPreserveProjPrecision"/>
+           </item>
+           <item row="6" column="0">
+            <widget class="QLabel" name="pgxpNormalizeDepthLabel">
+             <property name="text">
+              <string>Normalize Depth Scale:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="6" column="1">
+            <widget class="QComboBox" name="pgxpNormalizeDepth"/>
+           </item>
+           <item row="7" column="0" colspan="2">
+            <layout class="QGridLayout" name="gridLayout">
+             <item row="0" column="0">
+              <widget class="QCheckBox" name="pgxpTextureCorrection">
+               <property name="text">
+                <string>Perspective Correct Textures</string>
+               </property>
+              </widget>
+             </item>
+             <item row="0" column="1">
+              <widget class="QCheckBox" name="pgxpColorCorrection">
+               <property name="text">
+                <string>Perspective Correct Colors</string>
+               </property>
+              </widget>
+             </item>
+             <item row="1" column="0">
+              <widget class="QCheckBox" name="pgxpCulling">
+               <property name="text">
+                <string>Culling Correction</string>
+               </property>
+              </widget>
+             </item>
+             <item row="1" column="1">
+              <widget class="QCheckBox" name="pgxpDisableOn2DPolygons">
+               <property name="text">
+                <string>Disable on 2D Polygons</string>
+               </property>
+              </widget>
+             </item>
+             <item row="2" column="0">
+              <widget class="QCheckBox" name="pgxpTransparentDepthTest">
+               <property name="text">
+                <string>Depth Test Transparent Polygons</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <spacer name="verticalSpacer_4">
+          <property name="orientation">
+           <enum>Qt::Orientation::Vertical</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>20</width>
+            <height>0</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+       </layout>
+      </widget>
      </widget>
-     <widget class="QWidget" name="tabTextureReplacements">
+     <widget class="VerticalScrollArea" name="textureReplacementsScrollArea">
+      <property name="frameShape">
+       <enum>QFrame::Shape::NoFrame</enum>
+      </property>
+      <property name="widgetResizable">
+       <bool>true</bool>
+      </property>
       <attribute name="title">
        <string>Texture Replacement</string>
       </attribute>
-      <layout class="QVBoxLayout" name="tabTextureReplacementsLayout">
-       <property name="leftMargin">
-        <number>0</number>
-       </property>
-       <property name="topMargin">
-        <number>0</number>
-       </property>
-       <property name="rightMargin">
-        <number>0</number>
-       </property>
-       <property name="bottomMargin">
-        <number>0</number>
-       </property>
-       <item>
-        <widget class="QFrame" name="textureReplacementSectionCard">
-         <property name="class" stdset="0">
-          <string notr="true">section-card</string>
-         </property>
-         <layout class="QVBoxLayout" name="textureReplacementSectionCardLayout">
-          <property name="leftMargin">
-           <number>0</number>
+      <widget class="QWidget" name="tabTextureReplacements">
+       <layout class="QVBoxLayout" name="tabTextureReplacementsLayout">
+        <property name="leftMargin">
+         <number>0</number>
+        </property>
+        <property name="topMargin">
+         <number>0</number>
+        </property>
+        <property name="rightMargin">
+         <number>0</number>
+        </property>
+        <property name="bottomMargin">
+         <number>0</number>
+        </property>
+        <item>
+         <widget class="QFrame" name="textureReplacementSectionCard">
+          <property name="class" stdset="0">
+           <string notr="true">section-card</string>
           </property>
-          <property name="topMargin">
-           <number>0</number>
+          <layout class="QVBoxLayout" name="textureReplacementSectionCardLayout">
+           <property name="leftMargin">
+            <number>0</number>
+           </property>
+           <property name="topMargin">
+            <number>0</number>
+           </property>
+           <property name="rightMargin">
+            <number>0</number>
+           </property>
+           <property name="bottomMargin">
+            <number>0</number>
+           </property>
+          <item>
+           <widget class="QGroupBox" name="groupBox_12">
+            <property name="title">
+             <string>General Settings</string>
+            </property>
+            <layout class="QGridLayout" name="gridLayout_9">
+             <item row="0" column="0">
+              <widget class="QCheckBox" name="enableTextureCache">
+               <property name="text">
+                <string>Enable Texture Cache</string>
+               </property>
+              </widget>
+             </item>
+             <item row="0" column="1">
+              <widget class="QCheckBox" name="preloadTextureReplacements">
+               <property name="text">
+                <string>Preload Texture Replacements</string>
+               </property>
+              </widget>
+             </item>
+             <item row="1" column="0">
+              <widget class="QCheckBox" name="asyncTextureLoading">
+               <property name="text">
+                <string>Load Replacements Asynchronously</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="QGroupBox" name="groupBox_5">
+            <property name="title">
+             <string>Texture Replacement</string>
+            </property>
+            <layout class="QGridLayout" name="gridLayout_6">
+             <item row="0" column="0">
+              <widget class="QCheckBox" name="enableTextureReplacements">
+               <property name="text">
+                <string>Enable Texture Replacement</string>
+               </property>
+              </widget>
+             </item>
+             <item row="0" column="1">
+              <layout class="QHBoxLayout" name="horizontalLayout_6">
+               <item>
+                <widget class="QCheckBox" name="enableTextureDumping">
+                 <property name="text">
+                  <string>Enable Texture Dumping</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QPushButton" name="textureReplacementOptions">
+                 <property name="sizePolicy">
+                  <sizepolicy hsizetype="Maximum" vsizetype="Fixed">
+                   <horstretch>0</horstretch>
+                   <verstretch>0</verstretch>
+                  </sizepolicy>
+                 </property>
+                 <property name="icon">
+                  <iconset resource="resources/duckstation-qt.qrc">
+                   <normaloff>:/icons/monochrome/svg/settings-3-line.svg</normaloff>:/icons/monochrome/svg/settings-3-line.svg</iconset>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+             <item row="1" column="0">
+              <widget class="QCheckBox" name="alwaysTrackUploads">
+               <property name="text">
+                <string>Always Track Uploads</string>
+               </property>
+              </widget>
+             </item>
+             <item row="1" column="1">
+              <widget class="QCheckBox" name="dumpReplacedTextures">
+               <property name="text">
+                <string>Dump Replaced Textures</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="QGroupBox" name="groupBox_4">
+            <property name="title">
+             <string>VRAM Write (Background) Replacement</string>
+            </property>
+            <layout class="QGridLayout" name="gridLayout_7">
+             <item row="0" column="0">
+              <widget class="QCheckBox" name="vramWriteReplacement">
+               <property name="text">
+                <string>Enable VRAM Write Replacement</string>
+               </property>
+              </widget>
+             </item>
+             <item row="0" column="1">
+              <widget class="QCheckBox" name="vramWriteDumping">
+               <property name="text">
+                <string>Enable VRAM Write Dumping</string>
+               </property>
+              </widget>
+             </item>
+             <item row="1" column="0">
+              <widget class="QCheckBox" name="useOldMDECRoutines">
+               <property name="text">
+                <string>Use Old MDEC Routines</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="QGroupBox" name="texturesDirectoryGroup">
+            <property name="title">
+             <string>Textures Directory</string>
+            </property>
+            <layout class="QGridLayout" name="gridLayout_10">
+             <item row="0" column="0" colspan="2">
+              <widget class="QLabel" name="texturesDirectoryLabel">
+               <property name="text">
+                <string>Directory to load replacement textures from, and save dumps to.</string>
+               </property>
+               <property name="wordWrap">
+                <bool>true</bool>
+               </property>
+              </widget>
+             </item>
+             <item row="0" column="2" alignment="Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTop">
+              <widget class="QPushButton" name="texturesDirectoryMore">
+               <property name="toolTip">
+                <string>More Options</string>
+               </property>
+               <property name="icon">
+                <iconset resource="resources/duckstation-qt.qrc">
+                 <normaloff>:/icons/monochrome/svg/more-fill.svg</normaloff>:/icons/monochrome/svg/more-fill.svg</iconset>
+               </property>
+              </widget>
+             </item>
+             <item row="1" column="0">
+              <widget class="QLineEdit" name="texturesDirectory"/>
+             </item>
+             <item row="1" column="1" colspan="2">
+              <widget class="QPushButton" name="texturesDirectoryBrowse">
+               <property name="text">
+                <string>Browse...</string>
+               </property>
+               <property name="icon">
+                <iconset resource="resources/duckstation-qt.qrc">
+                 <normaloff>:/icons/monochrome/svg/folder-open-line.svg</normaloff>:/icons/monochrome/svg/folder-open-line.svg</iconset>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <spacer name="verticalSpacer_2">
+          <property name="orientation">
+           <enum>Qt::Orientation::Vertical</enum>
           </property>
-          <property name="rightMargin">
-           <number>0</number>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>20</width>
+            <height>0</height>
+           </size>
           </property>
-          <property name="bottomMargin">
-           <number>0</number>
-          </property>
-         <item>
-          <widget class="QGroupBox" name="groupBox_12">
-           <property name="title">
-            <string>General Settings</string>
-           </property>
-           <layout class="QGridLayout" name="gridLayout_9">
-            <item row="0" column="0">
-             <widget class="QCheckBox" name="enableTextureCache">
-              <property name="text">
-               <string>Enable Texture Cache</string>
-              </property>
-             </widget>
-            </item>
-            <item row="0" column="1">
-             <widget class="QCheckBox" name="preloadTextureReplacements">
-              <property name="text">
-               <string>Preload Texture Replacements</string>
-              </property>
-             </widget>
-            </item>
-            <item row="1" column="0">
-             <widget class="QCheckBox" name="asyncTextureLoading">
-              <property name="text">
-               <string>Load Replacements Asynchronously</string>
-              </property>
-             </widget>
-            </item>
-           </layout>
-          </widget>
-         </item>
-         <item>
-          <widget class="QGroupBox" name="groupBox_5">
-           <property name="title">
-            <string>Texture Replacement</string>
-           </property>
-           <layout class="QGridLayout" name="gridLayout_6">
-            <item row="0" column="0">
-             <widget class="QCheckBox" name="enableTextureReplacements">
-              <property name="text">
-               <string>Enable Texture Replacement</string>
-              </property>
-             </widget>
-            </item>
-            <item row="0" column="1">
-             <layout class="QHBoxLayout" name="horizontalLayout_6">
-              <item>
-               <widget class="QCheckBox" name="enableTextureDumping">
-                <property name="text">
-                 <string>Enable Texture Dumping</string>
-                </property>
-               </widget>
-              </item>
-              <item>
-               <widget class="QPushButton" name="textureReplacementOptions">
-                <property name="sizePolicy">
-                 <sizepolicy hsizetype="Maximum" vsizetype="Fixed">
-                  <horstretch>0</horstretch>
-                  <verstretch>0</verstretch>
-                 </sizepolicy>
-                </property>
-                <property name="icon">
-                 <iconset resource="resources/duckstation-qt.qrc">
-                  <normaloff>:/icons/monochrome/svg/settings-3-line.svg</normaloff>:/icons/monochrome/svg/settings-3-line.svg</iconset>
-                </property>
-               </widget>
-              </item>
-             </layout>
-            </item>
-            <item row="1" column="0">
-             <widget class="QCheckBox" name="alwaysTrackUploads">
-              <property name="text">
-               <string>Always Track Uploads</string>
-              </property>
-             </widget>
-            </item>
-            <item row="1" column="1">
-             <widget class="QCheckBox" name="dumpReplacedTextures">
-              <property name="text">
-               <string>Dump Replaced Textures</string>
-              </property>
-             </widget>
-            </item>
-           </layout>
-          </widget>
-         </item>
-         <item>
-          <widget class="QGroupBox" name="groupBox_4">
-           <property name="title">
-            <string>VRAM Write (Background) Replacement</string>
-           </property>
-           <layout class="QGridLayout" name="gridLayout_7">
-            <item row="0" column="0">
-             <widget class="QCheckBox" name="vramWriteReplacement">
-              <property name="text">
-               <string>Enable VRAM Write Replacement</string>
-              </property>
-             </widget>
-            </item>
-            <item row="0" column="1">
-             <widget class="QCheckBox" name="vramWriteDumping">
-              <property name="text">
-               <string>Enable VRAM Write Dumping</string>
-              </property>
-             </widget>
-            </item>
-            <item row="1" column="0">
-             <widget class="QCheckBox" name="useOldMDECRoutines">
-              <property name="text">
-               <string>Use Old MDEC Routines</string>
-              </property>
-             </widget>
-            </item>
-           </layout>
-          </widget>
-         </item>
-         <item>
-          <widget class="QGroupBox" name="texturesDirectoryGroup">
-           <property name="title">
-            <string>Textures Directory</string>
-           </property>
-           <layout class="QGridLayout" name="gridLayout_10">
-            <item row="0" column="0" colspan="2">
-             <widget class="QLabel" name="texturesDirectoryLabel">
-              <property name="text">
-               <string>Directory to load replacement textures from, and save dumps to.</string>
-              </property>
-              <property name="wordWrap">
-               <bool>true</bool>
-              </property>
-             </widget>
-            </item>
-            <item row="0" column="2" alignment="Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTop">
-             <widget class="QPushButton" name="texturesDirectoryMore">
-              <property name="toolTip">
-               <string>More Options</string>
-              </property>
-              <property name="icon">
-               <iconset resource="resources/duckstation-qt.qrc">
-                <normaloff>:/icons/monochrome/svg/more-fill.svg</normaloff>:/icons/monochrome/svg/more-fill.svg</iconset>
-              </property>
-             </widget>
-            </item>
-            <item row="1" column="0">
-             <widget class="QLineEdit" name="texturesDirectory"/>
-            </item>
-            <item row="1" column="1" colspan="2">
-             <widget class="QPushButton" name="texturesDirectoryBrowse">
-              <property name="text">
-               <string>Browse...</string>
-              </property>
-              <property name="icon">
-               <iconset resource="resources/duckstation-qt.qrc">
-                <normaloff>:/icons/monochrome/svg/folder-open-line.svg</normaloff>:/icons/monochrome/svg/folder-open-line.svg</iconset>
-              </property>
-             </widget>
-            </item>
-           </layout>
-          </widget>
-         </item>
-         </layout>
-        </widget>
-       </item>
-       <item>
-        <spacer name="verticalSpacer_2">
-         <property name="orientation">
-          <enum>Qt::Orientation::Vertical</enum>
-         </property>
-         <property name="sizeHint" stdset="0">
-          <size>
-           <width>20</width>
-           <height>0</height>
-          </size>
-         </property>
-        </spacer>
-       </item>
-      </layout>
+         </spacer>
+        </item>
+       </layout>
+      </widget>
      </widget>
-     <widget class="QWidget" name="debugTab">
+     <widget class="VerticalScrollArea" name="debugScrollArea">
+      <property name="frameShape">
+       <enum>QFrame::Shape::NoFrame</enum>
+      </property>
+      <property name="widgetResizable">
+       <bool>true</bool>
+      </property>
       <attribute name="title">
        <string>Debugging</string>
       </attribute>
-      <layout class="QVBoxLayout" name="verticalLayout_7">
-       <property name="leftMargin">
-        <number>0</number>
-       </property>
-       <property name="topMargin">
-        <number>0</number>
-       </property>
-       <property name="rightMargin">
-        <number>0</number>
-       </property>
-       <property name="bottomMargin">
-        <number>0</number>
-       </property>
-       <item>
-        <widget class="QFrame" name="debugSectionCard">
-         <property name="class" stdset="0">
-          <string notr="true">section-card</string>
-         </property>
-         <layout class="QVBoxLayout" name="debugSectionCardLayout">
-          <property name="leftMargin">
-           <number>0</number>
+      <widget class="QWidget" name="debugTab">
+       <layout class="QVBoxLayout" name="verticalLayout_7">
+        <property name="leftMargin">
+         <number>0</number>
+        </property>
+        <property name="topMargin">
+         <number>0</number>
+        </property>
+        <property name="rightMargin">
+         <number>0</number>
+        </property>
+        <property name="bottomMargin">
+         <number>0</number>
+        </property>
+        <item>
+         <widget class="QFrame" name="debugSectionCard">
+          <property name="class" stdset="0">
+           <string notr="true">section-card</string>
           </property>
-          <property name="topMargin">
-           <number>0</number>
-          </property>
-          <property name="rightMargin">
-           <number>0</number>
-          </property>
-          <property name="bottomMargin">
-           <number>0</number>
-          </property>
-         <item>
-          <widget class="QGroupBox" name="groupBox_11">
-           <property name="title">
-            <string>Rendering Options</string>
+          <layout class="QVBoxLayout" name="debugSectionCardLayout">
+           <property name="leftMargin">
+            <number>0</number>
            </property>
-           <layout class="QGridLayout" name="gridLayout_22" columnstretch="0,1" columnminimumwidth="160,0">
-            <item row="0" column="0">
-             <widget class="QLabel" name="gpuWireframeModeLabel">
-              <property name="text">
-               <string>Wireframe Mode:</string>
-              </property>
-             </widget>
-            </item>
-            <item row="0" column="1">
-             <widget class="QComboBox" name="gpuWireframeMode"/>
-            </item>
-            <item row="1" column="0" colspan="2">
-             <layout class="QGridLayout" name="gridLayout_3">
-              <item row="0" column="0">
-               <widget class="QCheckBox" name="gpuDisableTextures">
-                <property name="text">
-                 <string>Disable Textures</string>
-                </property>
-               </widget>
-              </item>
-              <item row="0" column="1">
-               <widget class="QCheckBox" name="gpuDisableVertexLighting">
-                <property name="text">
-                 <string>Disable Vertex Lighting</string>
-                </property>
-               </widget>
-              </item>
-              <item row="1" column="0">
-               <widget class="QCheckBox" name="modulationCrop">
-                <property name="text">
-                 <string>Texture Modulation Cropping (&quot;Old/v0&quot; GPU)</string>
-                </property>
-               </widget>
-              </item>
-             </layout>
-            </item>
-           </layout>
-          </widget>
-         </item>
-         <item>
-          <widget class="QGroupBox" name="gpuDumpGroup">
-           <property name="title">
-            <string>GPU Dump Recording/Playback</string>
+           <property name="topMargin">
+            <number>0</number>
            </property>
-           <layout class="QGridLayout" name="gridLayout_17" columnstretch="0,1" columnminimumwidth="160,0">
-            <item row="0" column="0">
-             <widget class="QLabel" name="groupDumpCompressionModeLabel">
-              <property name="text">
-               <string>Dump Compression Mode:</string>
-              </property>
-             </widget>
-            </item>
-            <item row="0" column="1">
-             <widget class="QComboBox" name="gpuDumpCompressionMode"/>
-            </item>
-            <item row="1" column="0" colspan="2">
-             <widget class="QCheckBox" name="gpuDumpFastReplayMode">
-              <property name="text">
-               <string>Fast Dump Playback</string>
-              </property>
-             </widget>
-            </item>
-           </layout>
-          </widget>
-         </item>
-         <item>
-          <widget class="QGroupBox" name="groupBox_9">
-           <property name="title">
-            <string>Device Options</string>
+           <property name="rightMargin">
+            <number>0</number>
            </property>
-           <layout class="QGridLayout" name="gridLayout_8">
-            <item row="0" column="0">
-             <widget class="QCheckBox" name="useDebugDevice">
-              <property name="text">
-               <string>Use Debug Device</string>
-              </property>
-             </widget>
-            </item>
-            <item row="0" column="1">
-             <widget class="QCheckBox" name="useGPUBasedValidation">
-              <property name="text">
-               <string>Use GPU-Based Validation</string>
-              </property>
-             </widget>
-            </item>
-            <item row="1" column="0">
-             <widget class="QCheckBox" name="preferGLESContext">
-              <property name="text">
-               <string>Prefer OpenGL ES Context</string>
-              </property>
-             </widget>
-            </item>
-            <item row="1" column="1">
-             <widget class="QCheckBox" name="disableShaderCache">
-              <property name="text">
-               <string>Disable Shader Cache</string>
-              </property>
-             </widget>
-            </item>
-            <item row="2" column="0">
-             <widget class="QCheckBox" name="disableCompressedTextures">
-              <property name="text">
-               <string>Disable Compressed Textures</string>
-              </property>
-             </widget>
-            </item>
-            <item row="2" column="1">
-             <widget class="QCheckBox" name="disableDualSource">
-              <property name="text">
-               <string>Disable Dual-Source Blending</string>
-              </property>
-             </widget>
-            </item>
-            <item row="3" column="0">
-             <widget class="QCheckBox" name="disableFramebufferFetch">
-              <property name="text">
-               <string>Disable Framebuffer Fetch</string>
-              </property>
-             </widget>
-            </item>
-            <item row="3" column="1">
-             <widget class="QCheckBox" name="disableTextureBuffers">
-              <property name="text">
-               <string>Disable Texture Buffers</string>
-              </property>
-             </widget>
-            </item>
-            <item row="4" column="0">
-             <widget class="QCheckBox" name="disableTextureCopyToSelf">
-              <property name="text">
-               <string>Disable Texture Copy To Self</string>
-              </property>
-             </widget>
-            </item>
-            <item row="4" column="1">
-             <widget class="QCheckBox" name="disableMemoryImport">
-              <property name="text">
-               <string>Disable Memory Import</string>
-              </property>
-             </widget>
-            </item>
-            <item row="5" column="0">
-             <widget class="QCheckBox" name="disableRasterOrderViews">
-              <property name="text">
-               <string>Disable Rasterizer Order Views</string>
-              </property>
-             </widget>
-            </item>
-            <item row="5" column="1">
-             <widget class="QCheckBox" name="disableComputeShaders">
-              <property name="text">
-               <string>Disable Compute Shaders</string>
-              </property>
-             </widget>
-            </item>
-           </layout>
-          </widget>
-         </item>
-         </layout>
-        </widget>
-       </item>
-       <item>
-        <spacer name="verticalSpacer_6">
-         <property name="orientation">
-          <enum>Qt::Orientation::Vertical</enum>
-         </property>
-         <property name="sizeHint" stdset="0">
-          <size>
-           <width>20</width>
-           <height>0</height>
-          </size>
-         </property>
-        </spacer>
-       </item>
-      </layout>
+           <property name="bottomMargin">
+            <number>0</number>
+           </property>
+          <item>
+           <widget class="QGroupBox" name="groupBox_11">
+            <property name="title">
+             <string>Rendering Options</string>
+            </property>
+            <layout class="QGridLayout" name="gridLayout_22" columnstretch="0,1" columnminimumwidth="160,0">
+             <item row="0" column="0">
+              <widget class="QLabel" name="gpuWireframeModeLabel">
+               <property name="text">
+                <string>Wireframe Mode:</string>
+               </property>
+              </widget>
+             </item>
+             <item row="0" column="1">
+              <widget class="QComboBox" name="gpuWireframeMode"/>
+             </item>
+             <item row="1" column="0" colspan="2">
+              <layout class="QGridLayout" name="gridLayout_3">
+               <item row="0" column="0">
+                <widget class="QCheckBox" name="gpuDisableTextures">
+                 <property name="text">
+                  <string>Disable Textures</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="0" column="1">
+                <widget class="QCheckBox" name="gpuDisableVertexLighting">
+                 <property name="text">
+                  <string>Disable Vertex Lighting</string>
+                 </property>
+                </widget>
+               </item>
+               <item row="1" column="0">
+                <widget class="QCheckBox" name="modulationCrop">
+                 <property name="text">
+                  <string>Texture Modulation Cropping (&quot;Old/v0&quot; GPU)</string>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="QGroupBox" name="gpuDumpGroup">
+            <property name="title">
+             <string>GPU Dump Recording/Playback</string>
+            </property>
+            <layout class="QGridLayout" name="gridLayout_17" columnstretch="0,1" columnminimumwidth="160,0">
+             <item row="0" column="0">
+              <widget class="QLabel" name="groupDumpCompressionModeLabel">
+               <property name="text">
+                <string>Dump Compression Mode:</string>
+               </property>
+              </widget>
+             </item>
+             <item row="0" column="1">
+              <widget class="QComboBox" name="gpuDumpCompressionMode"/>
+             </item>
+             <item row="1" column="0" colspan="2">
+              <widget class="QCheckBox" name="gpuDumpFastReplayMode">
+               <property name="text">
+                <string>Fast Dump Playback</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="QGroupBox" name="groupBox_9">
+            <property name="title">
+             <string>Device Options</string>
+            </property>
+            <layout class="QGridLayout" name="gridLayout_8">
+             <item row="0" column="0">
+              <widget class="QCheckBox" name="useDebugDevice">
+               <property name="text">
+                <string>Use Debug Device</string>
+               </property>
+              </widget>
+             </item>
+             <item row="0" column="1">
+              <widget class="QCheckBox" name="useGPUBasedValidation">
+               <property name="text">
+                <string>Use GPU-Based Validation</string>
+               </property>
+              </widget>
+             </item>
+             <item row="1" column="0">
+              <widget class="QCheckBox" name="preferGLESContext">
+               <property name="text">
+                <string>Prefer OpenGL ES Context</string>
+               </property>
+              </widget>
+             </item>
+             <item row="1" column="1">
+              <widget class="QCheckBox" name="disableShaderCache">
+               <property name="text">
+                <string>Disable Shader Cache</string>
+               </property>
+              </widget>
+             </item>
+             <item row="2" column="0">
+              <widget class="QCheckBox" name="disableCompressedTextures">
+               <property name="text">
+                <string>Disable Compressed Textures</string>
+               </property>
+              </widget>
+             </item>
+             <item row="2" column="1">
+              <widget class="QCheckBox" name="disableDualSource">
+               <property name="text">
+                <string>Disable Dual-Source Blending</string>
+               </property>
+              </widget>
+             </item>
+             <item row="3" column="0">
+              <widget class="QCheckBox" name="disableFramebufferFetch">
+               <property name="text">
+                <string>Disable Framebuffer Fetch</string>
+               </property>
+              </widget>
+             </item>
+             <item row="3" column="1">
+              <widget class="QCheckBox" name="disableTextureBuffers">
+               <property name="text">
+                <string>Disable Texture Buffers</string>
+               </property>
+              </widget>
+             </item>
+             <item row="4" column="0">
+              <widget class="QCheckBox" name="disableTextureCopyToSelf">
+               <property name="text">
+                <string>Disable Texture Copy To Self</string>
+               </property>
+              </widget>
+             </item>
+             <item row="4" column="1">
+              <widget class="QCheckBox" name="disableMemoryImport">
+               <property name="text">
+                <string>Disable Memory Import</string>
+               </property>
+              </widget>
+             </item>
+             <item row="5" column="0">
+              <widget class="QCheckBox" name="disableRasterOrderViews">
+               <property name="text">
+                <string>Disable Rasterizer Order Views</string>
+               </property>
+              </widget>
+             </item>
+             <item row="5" column="1">
+              <widget class="QCheckBox" name="disableComputeShaders">
+               <property name="text">
+                <string>Disable Compute Shaders</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <spacer name="verticalSpacer_6">
+          <property name="orientation">
+           <enum>Qt::Orientation::Vertical</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>20</width>
+            <height>0</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+       </layout>
+      </widget>
      </widget>
     </widget>
    </item>
   </layout>
  </widget>
+ <customwidgets>
+  <customwidget>
+   <class>VerticalScrollArea</class>
+   <extends>QScrollArea</extends>
+   <header>verticalscrollarea.h</header>
+   <container>1</container>
+  </customwidget>
+ </customwidgets>
  <resources>
   <include location="resources/duckstation-qt.qrc"/>
  </resources>

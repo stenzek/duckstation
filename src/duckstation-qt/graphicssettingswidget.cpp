@@ -7,7 +7,6 @@
 #include "qtwindowinfo.h"
 #include "settingswindow.h"
 #include "settingwidgetbinder.h"
-#include "verticalscrollarea.h"
 
 #include "core/core.h"
 #include "core/fullscreenui_widgets.h"
@@ -26,7 +25,6 @@
 #include <QtWidgets/QDialog>
 #include <QtWidgets/QFileDialog>
 #include <QtWidgets/QInputDialog>
-#include <QtWidgets/QScrollArea>
 #include <algorithm>
 
 #include "moc_graphicssettingswidget.cpp"
@@ -63,18 +61,6 @@ GraphicsSettingsWidget::GraphicsSettingsWidget(SettingsWindow* dialog, QWidget* 
 
   m_ui.setupUi(this);
   removePlatformSpecificUi();
-
-  // Scroll each tab's contents rather than the whole page, so the tab bar stays in view.
-  const int current_tab = m_ui.tabs->currentIndex();
-  for (int i = 0; i < m_ui.tabs->count(); i++)
-  {
-    QWidget* const tab = m_ui.tabs->widget(i);
-    const QIcon icon = m_ui.tabs->tabIcon(i);
-    const QString text = m_ui.tabs->tabText(i);
-    m_ui.tabs->removeTab(i);
-    m_ui.tabs->insertTab(i, new VerticalScrollArea(tab, m_ui.tabs), icon, text);
-  }
-  m_ui.tabs->setCurrentIndex(current_tab);
 
   // Rendering Tab
 
