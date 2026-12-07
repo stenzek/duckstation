@@ -39,7 +39,7 @@ AudioSettingsWidget::AudioSettingsWidget(SettingsWindow* dialog, QWidget* parent
                                                AudioBackend::Count);
   SettingWidgetBinder::BindWidgetToEnumSetting(sif, m_ui.stretchMode, Settings::AUDIO_SECTION_NAME, "StretchMode",
                                                &CoreAudioStream::ParseStretchMode, &CoreAudioStream::GetStretchModeName,
-                                               &CoreAudioStream::GetStretchModeDisplayName,
+                                               &CoreAudioStream::GetStretchModeLongDisplayName,
                                                AudioStreamParameters::DEFAULT_STRETCH_MODE, AudioStretchMode::Count);
   SettingWidgetBinder::BindWidgetToEnumSetting(sif, m_ui.surroundMode, Settings::AUDIO_SECTION_NAME, "SurroundMode",
                                                &AudioMatrixDecoder::ParseMode, &AudioMatrixDecoder::GetModeName,

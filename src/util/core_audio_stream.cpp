@@ -142,11 +142,6 @@ static constexpr const std::array s_stretch_mode_names = {
   "Resample",
   "TimeStretch",
 };
-static constexpr const std::array s_stretch_mode_display_names = {
-  TRANSLATE_DISAMBIG_NOOP("Settings", "Off (Noisy)", "AudioStretchMode"),
-  TRANSLATE_DISAMBIG_NOOP("Settings", "Resampling (Pitch Shift)", "AudioStretchMode"),
-  TRANSLATE_DISAMBIG_NOOP("Settings", "Time Stretch (Tempo Change, Best Sound)", "AudioStretchMode"),
-};
 
 const char* CoreAudioStream::GetStretchModeName(AudioStretchMode mode)
 {
@@ -156,9 +151,27 @@ const char* CoreAudioStream::GetStretchModeName(AudioStretchMode mode)
 
 const char* CoreAudioStream::GetStretchModeDisplayName(AudioStretchMode mode)
 {
-  return (static_cast<size_t>(mode) < s_stretch_mode_display_names.size()) ?
-           Host::TranslateToCString("Settings", s_stretch_mode_display_names[static_cast<size_t>(mode)],
-                                    "AudioStretchMode") :
+  static constexpr const std::array names = {
+    TRANSLATE_DISAMBIG_NOOP("Settings", "Off", "AudioStretchMode"),
+    TRANSLATE_DISAMBIG_NOOP("Settings", "Resampling", "AudioStretchMode"),
+    TRANSLATE_DISAMBIG_NOOP("Settings", "Time Stretch", "AudioStretchMode"),
+  };
+
+  return (static_cast<size_t>(mode) < names.size()) ?
+           Host::TranslateToCString("Settings", names[static_cast<size_t>(mode)], "AudioStretchMode") :
+           "";
+}
+
+const char* CoreAudioStream::GetStretchModeLongDisplayName(AudioStretchMode mode)
+{
+  static constexpr const std::array names = {
+    TRANSLATE_DISAMBIG_NOOP("Settings", "Off (Noisy)", "AudioStretchMode"),
+    TRANSLATE_DISAMBIG_NOOP("Settings", "Resampling (Pitch Shift)", "AudioStretchMode"),
+    TRANSLATE_DISAMBIG_NOOP("Settings", "Time Stretch (Tempo Change, Best Sound)", "AudioStretchMode"),
+  };
+
+  return (static_cast<size_t>(mode) < names.size()) ?
+           Host::TranslateToCString("Settings", names[static_cast<size_t>(mode)], "AudioStretchMode") :
            "";
 }
 

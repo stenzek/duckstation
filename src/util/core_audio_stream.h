@@ -84,6 +84,7 @@ public:
 
   static const char* GetStretchModeName(AudioStretchMode mode);
   static const char* GetStretchModeDisplayName(AudioStretchMode mode);
+  static const char* GetStretchModeLongDisplayName(AudioStretchMode mode);
   static std::optional<AudioStretchMode> ParseStretchMode(std::string_view name);
 
   ALWAYS_INLINE u32 GetSampleRate() const { return m_sample_rate; }
