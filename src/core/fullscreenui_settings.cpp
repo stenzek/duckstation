@@ -2780,7 +2780,7 @@ void FullscreenUI::DrawSettingsWindow()
       std::make_pair(ICON_PF_LEFT_TRIGGER_LT ICON_PF_RIGHT_TRIGGER_RT, FSUI_VSTR("Scroll Page")),
       std::make_pair(ICON_PF_XBOX_DPAD_LEFT_RIGHT, FSUI_VSTR("Change Page")),
       std::make_pair(ICON_PF_XBOX_DPAD_UP_DOWN, FSUI_VSTR("Navigate")),
-      is_split_window ? std::make_pair(ICON_PF_BUTTON_Y, FSUI_VSTR("Clear Binding")) :
+      is_split_window ? std::make_pair(ICON_PF_BUTTON_X, FSUI_VSTR("Clear Binding")) :
                         std::pair<const char*, std::string_view>(),
       std::make_pair(ICON_PF_BUTTON_A, FSUI_VSTR("Select")), std::make_pair(ICON_PF_BUTTON_B, FSUI_VSTR("Back"))});
   }
