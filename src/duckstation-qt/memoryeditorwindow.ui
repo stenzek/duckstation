@@ -17,22 +17,30 @@
    <iconset resource="resources/duckstation-qt.qrc">
     <normaloff>:/icons/monochrome/svg/chip-line.svg</normaloff>:/icons/monochrome/svg/chip-line.svg</iconset>
   </property>
+  <property name="class" stdset="0">
+   <string notr="true">card-window bold-groups</string>
+  </property>
   <layout class="QHBoxLayout" name="horizontalLayout_5" stretch="1,0">
    <item>
     <layout class="QVBoxLayout" name="verticalLayout">
      <item>
-      <layout class="QHBoxLayout" name="horizontalLayout">
-       <item>
-        <widget class="QLabel" name="label">
-         <property name="text">
-          <string>Address:</string>
-         </property>
-        </widget>
-       </item>
-       <item>
-        <widget class="QLineEdit" name="address"/>
-       </item>
-      </layout>
+      <widget class="QGroupBox" name="addressGroup">
+       <property name="class" stdset="0">
+        <string notr="true">untitled</string>
+       </property>
+       <layout class="QHBoxLayout" name="horizontalLayout">
+        <item>
+         <widget class="QLabel" name="label">
+          <property name="text">
+           <string>Address:</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLineEdit" name="address"/>
+        </item>
+       </layout>
+      </widget>
      </item>
      <item>
       <widget class="MemoryViewWidget" name="memoryView" native="true">
@@ -45,94 +53,99 @@
       </widget>
      </item>
      <item>
-      <layout class="QHBoxLayout" name="horizontalLayout_2">
-       <item>
-        <widget class="QRadioButton" name="memoryRegionRAM">
-         <property name="text">
-          <string>RAM</string>
-         </property>
-         <property name="checked">
-          <bool>true</bool>
-         </property>
-         <attribute name="buttonGroup">
-          <string notr="true">memoryRegionButtonGroup</string>
-         </attribute>
-        </widget>
-       </item>
-       <item>
-        <widget class="QRadioButton" name="memoryRegionScratchpad">
-         <property name="text">
-          <string>Scratchpad</string>
-         </property>
-         <attribute name="buttonGroup">
-          <string notr="true">memoryRegionButtonGroup</string>
-         </attribute>
-        </widget>
-       </item>
-       <item>
-        <widget class="QRadioButton" name="memoryRegionEXP1">
-         <property name="text">
-          <string>EXP1</string>
-         </property>
-         <attribute name="buttonGroup">
-          <string notr="true">memoryRegionButtonGroup</string>
-         </attribute>
-        </widget>
-       </item>
-       <item>
-        <widget class="QRadioButton" name="memoryRegionBIOS">
-         <property name="text">
-          <string>BIOS</string>
-         </property>
-         <attribute name="buttonGroup">
-          <string notr="true">memoryRegionButtonGroup</string>
-         </attribute>
-        </widget>
-       </item>
-       <item>
-        <widget class="QRadioButton" name="memoryRegionVRAM">
-         <property name="text">
-          <string>VRAM</string>
-         </property>
-         <attribute name="buttonGroup">
-          <string notr="true">memoryRegionButtonGroup</string>
-         </attribute>
-        </widget>
-       </item>
-       <item>
-        <widget class="QRadioButton" name="memoryRegionSPURAM">
-         <property name="text">
-          <string>SPU RAM</string>
-         </property>
-         <attribute name="buttonGroup">
-          <string notr="true">memoryRegionButtonGroup</string>
-         </attribute>
-        </widget>
-       </item>
-       <item>
-        <spacer name="horizontalSpacer">
-         <property name="orientation">
-          <enum>Qt::Orientation::Horizontal</enum>
-         </property>
-         <property name="sizeHint" stdset="0">
-          <size>
-           <width>40</width>
-           <height>20</height>
-          </size>
-         </property>
-        </spacer>
-       </item>
-       <item>
-        <widget class="QLineEdit" name="memorySearchString"/>
-       </item>
-       <item>
-        <widget class="QPushButton" name="memorySearch">
-         <property name="text">
-          <string>Search</string>
-         </property>
-        </widget>
-       </item>
-      </layout>
+      <widget class="QGroupBox" name="footerGroup">
+       <property name="class" stdset="0">
+        <string notr="true">untitled</string>
+       </property>
+       <layout class="QHBoxLayout" name="horizontalLayout_2">
+        <item>
+         <widget class="QRadioButton" name="memoryRegionRAM">
+          <property name="text">
+           <string>RAM</string>
+          </property>
+          <property name="checked">
+           <bool>true</bool>
+          </property>
+          <attribute name="buttonGroup">
+           <string notr="true">memoryRegionButtonGroup</string>
+          </attribute>
+         </widget>
+        </item>
+        <item>
+         <widget class="QRadioButton" name="memoryRegionScratchpad">
+          <property name="text">
+           <string>Scratchpad</string>
+          </property>
+          <attribute name="buttonGroup">
+           <string notr="true">memoryRegionButtonGroup</string>
+          </attribute>
+         </widget>
+        </item>
+        <item>
+         <widget class="QRadioButton" name="memoryRegionEXP1">
+          <property name="text">
+           <string>EXP1</string>
+          </property>
+          <attribute name="buttonGroup">
+           <string notr="true">memoryRegionButtonGroup</string>
+          </attribute>
+         </widget>
+        </item>
+        <item>
+         <widget class="QRadioButton" name="memoryRegionBIOS">
+          <property name="text">
+           <string>BIOS</string>
+          </property>
+          <attribute name="buttonGroup">
+           <string notr="true">memoryRegionButtonGroup</string>
+          </attribute>
+         </widget>
+        </item>
+        <item>
+         <widget class="QRadioButton" name="memoryRegionVRAM">
+          <property name="text">
+           <string>VRAM</string>
+          </property>
+          <attribute name="buttonGroup">
+           <string notr="true">memoryRegionButtonGroup</string>
+          </attribute>
+         </widget>
+        </item>
+        <item>
+         <widget class="QRadioButton" name="memoryRegionSPURAM">
+          <property name="text">
+           <string>SPU RAM</string>
+          </property>
+          <attribute name="buttonGroup">
+           <string notr="true">memoryRegionButtonGroup</string>
+          </attribute>
+         </widget>
+        </item>
+        <item>
+         <spacer name="horizontalSpacer">
+          <property name="orientation">
+           <enum>Qt::Orientation::Horizontal</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>40</width>
+            <height>20</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+        <item>
+         <widget class="QLineEdit" name="memorySearchString"/>
+        </item>
+        <item>
+         <widget class="QPushButton" name="memorySearch">
+          <property name="text">
+           <string>Search</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
      </item>
     </layout>
    </item>
