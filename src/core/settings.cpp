@@ -423,6 +423,10 @@ void Settings::Load(const SettingsInterface& si, const SettingsInterface& contro
 {
   SettingsLoader loader(si, controller_si);
   Serialize(loader);
+
+  // Mute is applied through the volume, the hotkey restores it from the config.
+  if (cdrom_mute_cd_audio)
+    cdrom_cd_audio_volume = 0;
 }
 
 void Settings::LoadPGXPSettings(const SettingsInterface& si)
@@ -656,6 +660,7 @@ void Settings::Serialize(SettingsAccessor& intf)
   BOOL_SETTING(cdrom_load_image_to_ram, CDROM_SECTION_NAME, "LoadImageToRAM", false);
   BOOL_SETTING(cdrom_load_image_patches, CDROM_SECTION_NAME, "LoadImagePatches", false);
   BOOL_SETTING(cdrom_mute_cd_audio, CDROM_SECTION_NAME, "MuteCDAudio", false);
+  INT_SETTING(cdrom_cd_audio_volume, CDROM_SECTION_NAME, "CDAudioVolume", 100, 0, 200);
   BOOL_SETTING(cdrom_auto_disc_change, CDROM_SECTION_NAME, "AutoDiscChange", false);
   INT_SETTING(cdrom_read_speedup, CDROM_SECTION_NAME, "ReadSpeedup", 1);
   INT_SETTING(cdrom_seek_speedup, CDROM_SECTION_NAME, "SeekSpeedup", 1);
@@ -1081,6 +1086,7 @@ void Settings::ApplySettingRestrictions()
     cdrom_read_speedup = 1;
     cdrom_seek_speedup = 1;
     cdrom_mute_cd_audio = false;
+    cdrom_cd_audio_volume = 100;
     cdrom_region_check = false;
     cdrom_subq_skew = false;
     cdrom_mechacon_version = DEFAULT_CDROM_MECHACON_VERSION;

@@ -3962,7 +3962,7 @@ ALWAYS_INLINE_RELEASE void CDROM::ProcessXAADPCMSector(const u8* raw_sector, con
   }
 
   // Only send to SPU if we're not muted.
-  if (s_state.muted || s_state.adpcm_muted || g_settings.cdrom_mute_cd_audio)
+  if (s_state.muted || s_state.adpcm_muted)
     return;
 
   if (s_state.last_sector_subheader.codinginfo.IsStereo())
@@ -4060,7 +4060,7 @@ ALWAYS_INLINE_RELEASE void CDROM::ProcessCDDASector(const u8* raw_sector, const 
   }
 
   // Apply volume when pushing sectors to SPU.
-  if (s_state.muted || s_state.cdda_auto_pause_pending || g_settings.cdrom_mute_cd_audio)
+  if (s_state.muted || s_state.cdda_auto_pause_pending)
     return;
 
   SPU::GeneratePendingSamples();

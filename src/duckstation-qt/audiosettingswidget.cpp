@@ -32,6 +32,9 @@ AudioSettingsWidget::AudioSettingsWidget(SettingsWindow* dialog, QWidget* parent
   SettingWidgetBinder::BindSliderAndLabelToIntSetting(sif, m_ui.soundEffectVolume, m_ui.soundEffectVolumeLabel,
                                                       m_ui.resetSoundEffectVolume, Settings::AUDIO_SECTION_NAME,
                                                       "SoundEffectVolume", 100, tr("%"));
+  SettingWidgetBinder::BindSliderAndLabelToIntSetting(sif, m_ui.cdAudioVolume, m_ui.cdAudioVolumeLabel,
+                                                      m_ui.resetCDAudioVolume, Settings::CDROM_SECTION_NAME,
+                                                      "CDAudioVolume", 100, tr("%"));
   SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.muted, Settings::AUDIO_SECTION_NAME, "OutputMuted", false);
   SettingWidgetBinder::BindWidgetToEnumSetting(sif, m_ui.audioBackend, Settings::AUDIO_SECTION_NAME, "Backend",
                                                &AudioStream::ParseBackendName, &AudioStream::GetBackendName,
@@ -120,6 +123,9 @@ AudioSettingsWidget::AudioSettingsWidget(SettingsWindow* dialog, QWidget* parent
   dialog->registerWidgetHelp(m_ui.soundEffectVolume, tr("Menu Volume"), "100%",
                              tr("Controls the volume of sound effects played by the Big Picture UI and "
                                 "achievement notifications."));
+  dialog->registerWidgetHelp(m_ui.cdAudioVolume, tr("CD Audio Volume"), "100%",
+                             tr("Controls the volume of CD-DA and XA audio from the CD-ROM, relative to the rest of "
+                                "the game's audio."));
   dialog->registerWidgetHelp(m_ui.muted, tr("Mute Game Audio"), tr("Unchecked"),
                              tr("Prevents the game from producing any audible sound."));
   dialog->registerWidgetHelp(m_ui.muteCDAudio, tr("Mute CD Audio"), tr("Unchecked"),
@@ -156,6 +162,9 @@ AudioSettingsWidget::AudioSettingsWidget(SettingsWindow* dialog, QWidget* parent
                              m_dialog->isPerGameSettings() ? tr("Resets volume back to the global/inherited setting.") :
                                                              tr("Resets volume back to the default, i.e. full."));
   dialog->registerWidgetHelp(m_ui.resetSoundEffectVolume, tr("Reset Menu Volume"), tr("N/A"),
+                             m_dialog->isPerGameSettings() ? tr("Resets volume back to the global/inherited setting.") :
+                                                             tr("Resets volume back to the default, i.e. full."));
+  dialog->registerWidgetHelp(m_ui.resetCDAudioVolume, tr("Reset CD Audio Volume"), tr("N/A"),
                              m_dialog->isPerGameSettings() ? tr("Resets volume back to the global/inherited setting.") :
                                                              tr("Resets volume back to the default, i.e. full."));
   dialog->registerWidgetHelp(m_ui.sequenceLength, tr("Stretch Sequence Length"),

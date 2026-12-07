@@ -666,6 +666,13 @@ static constexpr const HotkeyInfo s_hotkey_list[] = {
      if (event == InputButtonEvent::Released && System::IsValid())
      {
        g_settings.cdrom_mute_cd_audio = !g_settings.cdrom_mute_cd_audio;
+       g_settings.cdrom_cd_audio_volume =
+         g_settings.cdrom_mute_cd_audio ?
+           0 :
+           (g_settings.disable_all_enhancements ?
+              100 :
+              static_cast<u8>(
+                std::min(Core::GetUIntSettingValue(Settings::CDROM_SECTION_NAME, "CDAudioVolume", 100), 200u)));
        Host::AddIconOSDMessage(OSDMessageType::Quick, "AudioControlHotkey",
                                g_settings.cdrom_mute_cd_audio ? ICON_EMOJI_MUTED_SPEAKER :
                                                                 ICON_EMOJI_MEDIUM_VOLUME_SPEAKER,

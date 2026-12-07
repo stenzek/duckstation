@@ -6299,6 +6299,10 @@ void FullscreenUI::DrawAudioSettingsPage()
                       FSUI_VSTR("Controls the volume of the audio played on the host when fast forwarding."),
                       Settings::AUDIO_SECTION_NAME, "FastForwardVolume", 100, 0, 200, "%d%%");
   DrawIntRangeSetting(
+    bsi, FSUI_ICONVSTR(ICON_FA_MUSIC, "CD Audio Volume"),
+    FSUI_VSTR("Controls the volume of CD-DA and XA audio from the CD-ROM, relative to the rest of the game's audio."),
+    Settings::CDROM_SECTION_NAME, "CDAudioVolume", 100, 0, 200, "%d%%");
+  DrawIntRangeSetting(
     bsi, FSUI_ICONVSTR(ICON_FA_VOLUME_LOW, "Menu Volume"),
     FSUI_VSTR("Controls the volume of sound effects played by the Big Picture UI and achievement notifications."),
     Settings::AUDIO_SECTION_NAME, "SoundEffectVolume", 100, 0, 200, "%d%%");

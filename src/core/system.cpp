@@ -5605,6 +5605,8 @@ void System::WarnAboutUnsafeSettings()
       append(TRANSLATE_SV("System", "CD-ROM seek speedup disabled."));
     if (g_settings.cdrom_mute_cd_audio)
       append(TRANSLATE_SV("System", "Mute CD-ROM audio disabled."));
+    else if (g_settings.cdrom_cd_audio_volume != 100)
+      append(TRANSLATE_SV("System", "CD-ROM audio volume reset."));
     if (g_settings.texture_replacements.enable_vram_write_replacements)
       append(TRANSLATE_SV("System", "VRAM write texture replacements disabled."));
     if (g_settings.mdec_use_old_routines)

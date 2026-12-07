@@ -2703,6 +2703,13 @@ void SPU::Execute(void* param, TickCount ticks)
   const GSVector4i cd_audio_mask =
     GSVector4i::cxpr(-1, -1, 0, 0) | GSVector4i(-static_cast<s32>(s_state.SPUCNT.cd_audio_reverb.GetValue()));
 
+  // CD audio volume registers can't change here either, so premultiply them by the user's CD audio volume.
+  // Percent to 1.15 fixed point is * 327.68, rounded up so that 100% is exactly 0x8000. A volume of -0x8000
+  // and a user volume of 200% does cause a polarity flip, but this is unlikely to occur in practice.
+  const GSVector2i cd_audio_volume =
+    ApplyVolume(GSVector2i::load32(&s_state.cd_audio_volume_left).s16to32(),
+                GSVector2i(static_cast<s32>((ZeroExtend32(g_settings.cdrom_cd_audio_volume) * 83887u) >> 8)));
+
   u32 remaining_frames;
   if (g_settings.cpu_overclock_active)
   {
@@ -2816,16 +2823,13 @@ void SPU::Execute(void* param, TickCount ticks)
       CDROM::GetAudioFrame(&cd_audio_frame);
       if (s_state.SPUCNT.cd_audio_enable)
       {
-        const GSVector2i cd_audio_volume = ApplyVolume(
-          cd_audio_frame, GSVector2i(s32(s_state.cd_audio_volume_left), s32(s_state.cd_audio_volume_right)));
-        sums = sums.add32(GSVector4i::xyxy(cd_audio_volume) & cd_audio_mask);
+        const GSVector2i cd_audio_output = ApplyVolume(cd_audio_frame, cd_audio_volume);
+        sums = sums.add32(GSVector4i::xyxy(cd_audio_output) & cd_audio_mask);
 
         if constexpr (Debug)
         {
           if (vu_meter_active)
-          {
-            UpdateDebugPeaks(s_state.cd_audio_peaks, cd_audio_volume.extract32<0>(), cd_audio_volume.extract32<1>());
-          }
+            UpdateDebugPeaks(s_state.cd_audio_peaks, cd_audio_output.extract32<0>(), cd_audio_output.extract32<1>());
         }
       }
 

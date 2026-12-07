@@ -460,6 +460,7 @@ struct Settings : public GPUSettings
 
   u8 cdrom_read_speedup = 1;
   u8 cdrom_seek_speedup = 1;
+  u8 cdrom_cd_audio_volume = 100;
   u32 cdrom_max_seek_speedup_cycles = DEFAULT_CDROM_MAX_SEEK_SPEEDUP_CYCLES;
   u32 cdrom_max_read_speedup_cycles = DEFAULT_CDROM_MAX_READ_SPEEDUP_CYCLES;
 
