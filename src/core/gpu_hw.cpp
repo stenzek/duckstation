@@ -4168,9 +4168,10 @@ void GPU_HW::CopyVRAM(u32 src_x, u32 src_y, u32 dst_x, u32 dst_y, u32 width, u32
                   dst_x, dst_y);
       for (u32 chunk_dst_y = dst_y; chunk_dst_y < dst_y + height; chunk_dst_y += chunk_size)
       {
-        const u32 chunk_src_y = src_y + (chunk_dst_y - dst_y);
+        const u32 chunk_src_y = (src_y + (chunk_dst_y - dst_y)) & vram_height_mask;
         const u32 current_chunk_height = std::min(chunk_size, (dst_y + height) - chunk_dst_y);
-        CopyVRAM(src_x, chunk_src_y, dst_x, chunk_dst_y, width, current_chunk_height, set_mask, check_mask);
+        CopyVRAM(src_x, chunk_src_y, dst_x, chunk_dst_y & vram_height_mask, width, current_chunk_height, set_mask,
+                 check_mask);
       }
     }
 
