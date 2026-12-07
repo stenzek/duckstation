@@ -619,7 +619,7 @@ void SetupWizardDialog::setupAchievementsPage(bool initial)
                                                  false);
     SettingWidgetBinder::BindWidgetToBoolSetting(nullptr, m_ui.hardcoreMode, Settings::ACHIEVEMENTS_SECTION_NAME,
                                                  "ChallengeMode", false);
-    connect(m_ui.enable, &QCheckBox::checkStateChanged, this, &SetupWizardDialog::updateAchievementsEnableState);
+    connect(m_ui.enable, &ToggleButton::checkStateChanged, this, &SetupWizardDialog::updateAchievementsEnableState);
     connect(m_ui.achievementsLoginButton, &QPushButton::clicked, this, &SetupWizardDialog::onAchievementsLoginPressed);
     connect(m_ui.achievementsLogoutButton, &QPushButton::clicked, this,
             &SetupWizardDialog::onAchievementsLogoutPressed);

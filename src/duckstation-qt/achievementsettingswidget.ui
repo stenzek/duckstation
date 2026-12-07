@@ -7,7 +7,7 @@
     <x>0</x>
     <y>0</y>
     <width>598</width>
-    <height>552</height>
+    <height>595</height>
    </rect>
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
@@ -23,6 +23,62 @@
    <property name="bottomMargin">
     <number>0</number>
    </property>
+   <item>
+    <widget class="QGroupBox" name="enableGroup">
+     <property name="title">
+      <string/>
+     </property>
+     <property name="class" stdset="0">
+      <string notr="true">untitled</string>
+     </property>
+     <layout class="QHBoxLayout" name="horizontalLayout_5">
+      <property name="spacing">
+       <number>10</number>
+      </property>
+      <item>
+       <widget class="QLabel" name="iconLabel">
+        <property name="sizePolicy">
+         <sizepolicy hsizetype="Fixed" vsizetype="Fixed">
+          <horstretch>0</horstretch>
+          <verstretch>0</verstretch>
+         </sizepolicy>
+        </property>
+        <property name="minimumSize">
+         <size>
+          <width>32</width>
+          <height>18</height>
+         </size>
+        </property>
+        <property name="maximumSize">
+         <size>
+          <width>32</width>
+          <height>18</height>
+         </size>
+        </property>
+        <property name="text">
+         <string/>
+        </property>
+        <property name="scaledContents">
+         <bool>true</bool>
+        </property>
+        <property name="alignment">
+         <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignTop</set>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="ToggleButton" name="enable">
+        <property name="text">
+         <string>Enable Achievement Tracking</string>
+        </property>
+        <property name="description" stdset="0">
+         <string/>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
    <item>
     <widget class="QGroupBox" name="loginBox">
      <property name="class" stdset="0">
@@ -58,14 +114,34 @@
        </widget>
       </item>
       <item>
-       <widget class="QLabel" name="loginStatus">
-        <property name="textFormat">
-         <enum>Qt::TextFormat::RichText</enum>
+       <layout class="QVBoxLayout" name="loginStatusLayout">
+        <property name="spacing">
+         <number>2</number>
         </property>
-        <property name="alignment">
-         <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignTop</set>
-        </property>
-       </widget>
+        <item>
+         <widget class="QLabel" name="loginStatus">
+          <property name="textFormat">
+           <enum>Qt::TextFormat::PlainText</enum>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignTop</set>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="loginTime">
+          <property name="enabled">
+           <bool>false</bool>
+          </property>
+          <property name="textFormat">
+           <enum>Qt::TextFormat::PlainText</enum>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignTop</set>
+          </property>
+         </widget>
+        </item>
+       </layout>
       </item>
       <item>
        <widget class="QPushButton" name="registerUser">
@@ -149,25 +225,11 @@
          <property name="title">
           <string>Settings</string>
          </property>
-         <layout class="QGridLayout" name="settingsLayout">
-          <item row="0" column="0">
-           <widget class="QCheckBox" name="enable">
+         <layout class="QGridLayout" name="settingsLayout" columnstretch="1,1">
+          <item row="3" column="0">
+           <widget class="QCheckBox" name="unpromotedAchievements">
             <property name="text">
-             <string>Enable Achievements</string>
-            </property>
-           </widget>
-          </item>
-          <item row="0" column="1">
-           <widget class="QCheckBox" name="hardcoreMode">
-            <property name="text">
-             <string>Enable Hardcore Mode</string>
-            </property>
-           </widget>
-          </item>
-          <item row="1" column="0">
-           <widget class="QCheckBox" name="spectatorMode">
-            <property name="text">
-             <string>Enable Spectator Mode</string>
+             <string>Track Unpromoted Achievements</string>
             </property>
            </widget>
           </item>
@@ -179,16 +241,47 @@
            </widget>
           </item>
           <item row="2" column="0">
-           <widget class="QCheckBox" name="unpromotedAchievements">
+           <widget class="QCheckBox" name="spectatorMode">
             <property name="text">
-             <string>Track Unpromoted Achievements</string>
+             <string>Enable Spectator Mode</string>
             </property>
            </widget>
           </item>
           <item row="2" column="1">
+           <layout class="QHBoxLayout" name="soundEffectsLayout" stretch="0,1">
+            <property name="spacing">
+             <number>0</number>
+            </property>
+            <item>
+             <widget class="QCheckBox" name="soundEffects">
+              <property name="text">
+               <string>Enable Sound Effects</string>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <widget class="QLabel" name="changeSoundsLink">
+              <property name="openExternalLinks">
+               <bool>true</bool>
+              </property>
+              <property name="textInteractionFlags">
+               <set>Qt::TextInteractionFlag::LinksAccessibleByKeyboard|Qt::TextInteractionFlag::LinksAccessibleByMouse</set>
+              </property>
+             </widget>
+            </item>
+           </layout>
+          </item>
+          <item row="3" column="1">
            <widget class="QCheckBox" name="prefetchBadges">
             <property name="text">
              <string>Prefetch Badges</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="0">
+           <widget class="QCheckBox" name="hardcoreMode">
+            <property name="text">
+             <string>Enable Hardcore Mode</string>
             </property>
            </widget>
           </item>
@@ -209,7 +302,7 @@
            </widget>
           </item>
           <item row="0" column="1">
-           <layout class="QHBoxLayout" name="horizontalLayout_3" stretch="1,0,0">
+           <layout class="QHBoxLayout" name="achievementNotificationsLayout" stretch="1,0,0">
             <item>
              <widget class="QSlider" name="achievementNotificationsDuration">
               <property name="minimum">
@@ -266,7 +359,7 @@
            </widget>
           </item>
           <item row="1" column="1">
-           <layout class="QHBoxLayout" name="horizontalLayout_2" stretch="1,0,0">
+           <layout class="QHBoxLayout" name="leaderboardNotificationsLayout" stretch="1,0,0">
             <item>
              <widget class="QSlider" name="leaderboardNotificationsDuration">
               <property name="minimum">
@@ -310,37 +403,6 @@
               <property name="icon">
                <iconset resource="resources/duckstation-qt.qrc">
                 <normaloff>:/icons/monochrome/svg/delete-back-2-line.svg</normaloff>:/icons/monochrome/svg/delete-back-2-line.svg</iconset>
-              </property>
-             </widget>
-            </item>
-           </layout>
-          </item>
-          <item row="2" column="0">
-           <widget class="QCheckBox" name="leaderboardTrackers">
-            <property name="text">
-             <string>Show Leaderboard Trackers</string>
-            </property>
-           </widget>
-          </item>
-          <item row="2" column="1">
-           <layout class="QHBoxLayout" name="horizontalLayout_4" stretch="0,1">
-            <property name="spacing">
-             <number>0</number>
-            </property>
-            <item>
-             <widget class="QCheckBox" name="soundEffects">
-              <property name="text">
-               <string>Enable Sound Effects</string>
-              </property>
-             </widget>
-            </item>
-            <item>
-             <widget class="QLabel" name="changeSoundsLink">
-              <property name="openExternalLinks">
-               <bool>true</bool>
-              </property>
-              <property name="textInteractionFlags">
-               <set>Qt::TextInteractionFlag::LinksAccessibleByKeyboard|Qt::TextInteractionFlag::LinksAccessibleByMouse</set>
               </property>
              </widget>
             </item>
@@ -449,6 +511,20 @@
             </item>
            </layout>
           </item>
+          <item row="4" column="0">
+           <widget class="QCheckBox" name="leaderboardTrackers">
+            <property name="text">
+             <string>Show Leaderboard Trackers</string>
+            </property>
+           </widget>
+          </item>
+          <item row="4" column="1">
+           <widget class="QCheckBox" name="richPresenceMonitor">
+            <property name="text">
+             <string>Rich Presence Monitor</string>
+            </property>
+           </widget>
+          </item>
          </layout>
         </widget>
        </item>
@@ -477,6 +553,11 @@
    <extends>QScrollArea</extends>
    <header>verticalscrollarea.h</header>
    <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>ToggleButton</class>
+   <extends>QCheckBox</extends>
+   <header>togglebutton.h</header>
   </customwidget>
  </customwidgets>
  <resources>

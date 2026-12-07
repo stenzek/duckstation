@@ -79,14 +79,17 @@ AchievementSettingsWidget::AchievementSettingsWidget(SettingsWindow* dialog, QWi
     &Settings::ParseNotificationLocation, &Settings::GetNotificationLocationName,
     &Settings::GetNotificationLocationDisplayName, Settings::DEFAULT_ACHIEVEMENT_INDICATOR_LOCATION,
     NotificationLocation::MaxCount);
+  SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.richPresenceMonitor, Settings::ACHIEVEMENTS_SECTION_NAME,
+                                               "RichPresenceMonitor", false);
 
   m_ui.changeSoundsLink->setText(
     QStringLiteral("<a href=\"https://github.com/stenzek/duckstation/wiki/Resource-Overrides\"><span "
                    "style=\"text-decoration: none;\">&nbsp;%1</span></a>")
       .arg(tr("(Customize)")));
 
-  dialog->registerWidgetHelp(m_ui.enable, tr("Enable Achievements"), tr("Unchecked"),
-                             tr("When enabled and logged in, DuckStation will scan for achievements on startup."));
+  dialog->registerWidgetHelp(m_ui.enable, tr("Enable Achievement Tracking"), tr("Unchecked"),
+                             tr("When enabled and logged in, DuckStation will scan for achievements when starting a "
+                                "game, and track your progress."));
   dialog->registerWidgetHelp(m_ui.hardcoreMode, tr("Enable Hardcore Mode"), tr("Unchecked"),
                              tr("\"Challenge\" mode for achievements, including leaderboard tracking. Disables save "
                                 "state, cheats, and slowdown functions."));
@@ -140,8 +143,11 @@ AchievementSettingsWidget::AchievementSettingsWidget(SettingsWindow* dialog, QWi
   dialog->registerWidgetHelp(
     m_ui.progressIndicatorMode, tr("Progress Indicators"), tr("Checked"),
     tr("Shows a popup in the selected location when progress towards a measured achievement changes."));
+  dialog->registerWidgetHelp(
+    m_ui.richPresenceMonitor, tr("Rich Presence Monitor"), tr("Unchecked"),
+    tr("Always displays the current RetroAchievements rich presence string in the indicator area."));
 
-  connect(m_ui.enable, &QCheckBox::checkStateChanged, this, &AchievementSettingsWidget::updateEnableState);
+  connect(m_ui.enable, &ToggleButton::checkStateChanged, this, &AchievementSettingsWidget::updateEnableState);
   connect(m_ui.hardcoreMode, &QCheckBox::checkStateChanged, this,
           &AchievementSettingsWidget::onHardcoreModeStateChanged);
   connect(m_ui.spectatorMode, &QCheckBox::checkStateChanged, this, &AchievementSettingsWidget::updateEnableState);
@@ -163,8 +169,14 @@ AchievementSettingsWidget::AchievementSettingsWidget(SettingsWindow* dialog, QWi
   {
     // remove login, not relevant for per-game
     m_ui.verticalLayout->removeWidget(m_ui.loginBox);
-    m_ui.loginBox->deleteLater();
+    delete m_ui.loginBox;
     m_ui.loginBox = nullptr;
+    m_ui.userBadge = nullptr;
+    m_ui.loginStatus = nullptr;
+    m_ui.login = nullptr;
+    m_ui.logout = nullptr;
+    m_ui.viewProfile = nullptr;
+    m_ui.registerUser = nullptr;
   }
 
   updateEnableState();
@@ -174,6 +186,11 @@ AchievementSettingsWidget::~AchievementSettingsWidget() = default;
 
 void AchievementSettingsWidget::setupAdditionalUi()
 {
+  QFont title_font(m_ui.enable->font());
+  title_font.setPixelSize(14);
+  m_ui.enable->setFont(title_font);
+  m_ui.iconLabel->setPixmap(QPixmap(QtHost::GetResourceQPath(Achievements::RA_LOGO_SVG_ICON_NAME, true)));
+
   const auto setup_scale_option = [this](const char* key, QComboBox* cb, QSpinBox* sb) {
     if (m_dialog->isPerGameSettings())
     {
@@ -253,11 +270,12 @@ void AchievementSettingsWidget::updateEnableState()
   const bool enabled = m_dialog->getEffectiveBoolValue(Settings::ACHIEVEMENTS_SECTION_NAME, "Enabled", false);
   const bool spectator_enabled =
     m_dialog->getEffectiveBoolValue(Settings::ACHIEVEMENTS_SECTION_NAME, "SpectatorMode", false);
-  m_ui.hardcoreMode->setEnabled(enabled);
-  m_ui.spectatorMode->setEnabled(enabled);
+  if (m_ui.userBadge)
+    m_ui.userBadge->setEnabled(enabled);
+  if (m_ui.loginStatus)
+    m_ui.loginStatus->setEnabled(enabled);
+  m_ui.settingsGroup->setEnabled(enabled);
   m_ui.encoreMode->setEnabled(enabled && !spectator_enabled);
-  m_ui.unpromotedAchievements->setEnabled(enabled);
-  m_ui.prefetchBadges->setEnabled(enabled);
   m_ui.notificationsGroup->setEnabled(enabled);
   m_ui.progressTrackingGroup->setEnabled(enabled);
 
@@ -315,16 +333,13 @@ void AchievementSettingsWidget::updateLoginState()
         .value_or(0);
     const TinyString login_timestamp =
       Host::FormatRelativeDateTime(static_cast<std::time_t>(login_unix_timestamp), false, false);
-    m_ui.loginStatus->setText(
-      u"<span><strong>%1</strong></span><br><span>%2</span>"_s
-        .arg(tr("Logged in as %1").arg(QtUtils::StringViewToQStringView(username)).toHtmlEscaped())
-        .arg(tr("Token generated %1").arg(QtUtils::StringViewToQStringView(login_timestamp))));
+    m_ui.loginStatus->setText(tr("Logged in as %1").arg(QtUtils::StringViewToQStringView(username)));
+    m_ui.loginTime->setText(tr("Token generated %1").arg(QtUtils::StringViewToQStringView(login_timestamp)));
   }
   else
   {
-    m_ui.loginStatus->setText(
-      u"<span><strong>%1</strong></span><br><span>%2</span>"_s.arg(tr("Not Logged In.").toHtmlEscaped())
-        .arg(tr("Create an account or log in to use RetroAchievements.").toHtmlEscaped()));
+    m_ui.loginStatus->setText(tr("Not Logged In."));
+    m_ui.loginTime->setText(tr("Create an account or log in to use RetroAchievements."));
   }
 
   m_ui.viewProfile->setVisible(logged_in);

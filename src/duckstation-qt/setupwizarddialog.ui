@@ -1256,16 +1256,16 @@
          <property name="title">
           <string>Settings</string>
          </property>
-         <layout class="QGridLayout" name="achievementsSettingsLayout">
-          <item row="0" column="0">
-           <widget class="QCheckBox" name="enable">
+         <layout class="QVBoxLayout" name="verticalLayout_2">
+          <item>
+           <widget class="ToggleButton" name="enable">
             <property name="text">
-             <string>Enable Achievements</string>
+             <string>Enable Achievement Tracking</string>
             </property>
            </widget>
           </item>
-          <item row="0" column="1">
-           <widget class="QCheckBox" name="hardcoreMode">
+          <item>
+           <widget class="ToggleButton" name="hardcoreMode">
             <property name="text">
              <string>Enable Hardcore Mode</string>
             </property>
@@ -1532,6 +1532,11 @@ You can change this option at a later time by using the toolbar in Desktop Mode 
    <extends>QGroupBox</extends>
    <header>collapsiblewidget.h</header>
    <container>1</container>
+  </customwidget>
+  <customwidget>
+   <class>ToggleButton</class>
+   <extends>QCheckBox</extends>
+   <header>togglebutton.h</header>
   </customwidget>
  </customwidgets>
  <resources>

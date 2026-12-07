@@ -62,8 +62,18 @@ AdvancedSettingsWidget::AdvancedSettingsWidget(SettingsWindow* dialog, QWidget* 
                                                "ShowDebugMenu", false);
   connect(m_ui.showDebugMenu, &QCheckBox::checkStateChanged, this,
           &AdvancedSettingsWidget::onShowDebugOptionsStateChanged);
-  SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.richPresenceMonitor, Settings::ACHIEVEMENTS_SECTION_NAME,
-                                               "RichPresenceMonitor", false);
+
+  // RAIntegration is not available on non-win32/x64.
+  if (Achievements::IsRAIntegrationAvailable())
+  {
+    SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.useRAIntegration, Settings::ACHIEVEMENTS_SECTION_NAME,
+                                                 "UseRAIntegration", false);
+  }
+  else
+  {
+    m_ui.useRAIntegration->setEnabled(false);
+  }
+
   SettingWidgetBinder::BindWidgetToIntSetting(sif, m_ui.cdromReadaheadSectors, Settings::CDROM_SECTION_NAME,
                                               "ReadaheadSectors", Settings::DEFAULT_CDROM_READAHEAD_SECTORS);
   SettingWidgetBinder::BindWidgetToIntSetting(sif, m_ui.cdromHostReadSpeed, Settings::CDROM_SECTION_NAME,
@@ -93,8 +103,9 @@ AdvancedSettingsWidget::AdvancedSettingsWidget(SettingsWindow* dialog, QWidget* 
   dialog->registerWidgetHelp(m_ui.showDebugMenu, tr("Show Debug Menu"), tr("Unchecked"),
                              tr("Shows a debug menu bar with additional statistics and quick settings."));
   dialog->registerWidgetHelp(
-    m_ui.richPresenceMonitor, tr("Rich Presence Monitor"), tr("Unchecked"),
-    tr("Always displays the current RetroAchievements rich presence string in the indicator area."));
+    m_ui.useRAIntegration, tr("Enable RAIntegration (Development Only)"), tr("Unchecked"),
+    tr("When enabled, DuckStation will load the RAIntegration DLL which allows for achievement development.<br>The "
+       "RA_Integration.dll file must be placed in the same directory as the DuckStation executable."));
   dialog->registerWidgetHelp(
     m_ui.cdromReadaheadSectors, tr("Readahead Sectors"),
     tr("%n sectors", nullptr, Settings::DEFAULT_CDROM_READAHEAD_SECTORS),
@@ -107,24 +118,6 @@ AdvancedSettingsWidget::AdvancedSettingsWidget(SettingsWindow* dialog, QWidget* 
     m_ui.cdromIgnoreHostSubcode, tr("Ignore Physical Disc Drive Subcode"), tr("Unchecked"),
     tr("Ignores the subchannel provided by the drive when using physical discs, instead always generating subchannel "
        "data. Won't work with libcrypt games, but can improve read reliability on some drives."));
-
-  // RAIntegration is not available on non-win32/x64.
-#ifdef RC_CLIENT_SUPPORTS_RAINTEGRATION
-  if (Achievements::IsRAIntegrationAvailable())
-    SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.useRAIntegration, Settings::ACHIEVEMENTS_SECTION_NAME,
-                                                 "UseRAIntegration", false);
-  else
-    m_ui.useRAIntegration->setEnabled(false);
-
-  dialog->registerWidgetHelp(
-    m_ui.useRAIntegration, tr("Enable RAIntegration (Development Only)"), tr("Unchecked"),
-    tr("When enabled, DuckStation will load the RAIntegration DLL which allows for achievement development.<br>The "
-       "RA_Integration.dll file must be placed in the same directory as the DuckStation executable."));
-#else
-  m_ui.interfaceSettingsLayout->removeWidget(m_ui.useRAIntegration);
-  delete m_ui.useRAIntegration;
-  m_ui.useRAIntegration = nullptr;
-#endif
 }
 
 AdvancedSettingsWidget::~AdvancedSettingsWidget() = default;
