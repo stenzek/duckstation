@@ -2668,7 +2668,7 @@ void FullscreenUI::DrawAchievement(const rc_client_achievement_t* cheevo, const 
       if (can_reset_unpromoted)
         options.emplace_back(FSUI_ICONSTR(ICON_FA_ARROW_ROTATE_LEFT, "Reset Unlock"), false);
 
-      OpenChoiceDialog(cheevo->title, false, std::move(options),
+      OpenChoiceDialog(0, cheevo->title, false, std::move(options),
                        [achievement_id = cheevo->id, is_pinned, has_pin_option,
                         can_reset_unpromoted](s32 index, const std::string& title, bool checked) {
                          if (index == 0)
@@ -2735,7 +2735,7 @@ void FullscreenUI::ConfirmResetUnpromotedAchievementUnlock(u32 achievement_id)
     return;
 
   OpenConfirmMessageDialog(
-    ICON_EMOJI_WARNING, FSUI_STR("Reset Unpromoted Achievement"),
+    0, ICON_EMOJI_WARNING, FSUI_STR("Reset Unpromoted Achievement"),
     fmt::format(FSUI_FSTR("The unlock state for '{}' will be removed. This cannot be undone."), achievement->title),
     [achievement_id](bool confirmed) {
       if (!confirmed)
@@ -2752,7 +2752,7 @@ void FullscreenUI::ConfirmResetUnpromotedAchievementUnlock(u32 achievement_id)
 void FullscreenUI::ConfirmResetAllUnpromotedAchievementUnlocks()
 {
   OpenConfirmMessageDialog(
-    ICON_EMOJI_WARNING, FSUI_STR("Reset Unpromoted Achievement Unlocks"),
+    0, ICON_EMOJI_WARNING, FSUI_STR("Reset Unpromoted Achievement Unlocks"),
     FSUI_STR("All unpromoted achievement progress for the current game will be removed. This cannot be undone."),
     [](bool confirmed) {
       if (!confirmed)

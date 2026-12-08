@@ -2186,6 +2186,7 @@ System::BootResult System::BootSystem(SystemBootParameters parameters, Error* er
 
   Host::OnSystemStarted(s_state.running_game_path, s_state.running_game_serial, s_state.running_game_title,
                         s_state.running_game_hash, s_state.exe_override);
+  FullscreenUI::OnSystemStarted();
   DiscordPresence::Update(true);
 
   if (parameters.load_image_to_ram || g_settings.cdrom_load_image_to_ram)
@@ -2349,10 +2350,12 @@ void System::DestroySystem()
   s_state.link_cable_session_port = 0;
   s_state.link_cable_session_address = {};
 
+  // Failed boots go straight to destruction, even if loading a state already put us in State::Running.
+  const bool boot_failed = (s_state.state != State::Stopping);
   s_state.state = State::Shutdown;
 
   // NOTE: Must come after DestroyGPUBackend(), otherwise landing page will display.
-  FullscreenUI::OnSystemDestroyed();
+  FullscreenUI::OnSystemDestroyed(boot_failed);
 
   Host::OnSystemDestroyed();
 

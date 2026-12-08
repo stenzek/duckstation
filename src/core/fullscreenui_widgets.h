@@ -436,8 +436,8 @@ void EndFixedPopupDialog();
 /// dialog has been removed, however it was closed.
 using CustomDialogDrawCallback = MoveOnlyFunction<void()>;
 using CustomDialogCloseCallback = MoveOnlyFunction<void()>;
-void OpenCustomDialog(std::string title, float window_padding, float window_rounding, const ImVec2& window_size,
-                      const ImVec2& min_window_size, CustomDialogDrawCallback draw_callback,
+void OpenCustomDialog(u32 owner, std::string title, float window_padding, float window_rounding,
+                      const ImVec2& window_size, const ImVec2& min_window_size, CustomDialogDrawCallback draw_callback,
                       CustomDialogCloseCallback close_callback = {});
 
 /// Closes the dialog currently being drawn, i.e. call from within a custom dialog's draw callback.
@@ -447,6 +447,16 @@ u32 GetCurrentDialogSerial();
 
 /// Closes a dialog later, e.g. from an async callback. Does nothing if the dialog has already gone.
 void CloseDialog(u32 serial);
+
+/// Closes the dialogs owned by a screen, and any dialogs nested inside them, without animating. Their callbacks are
+/// not run, but are destroyed later, so close callbacks must not use the owner.
+void CloseDialogsForOwner(u32 owner);
+
+/// Returns true if the screen with this serial still exists. Dialogs whose owner has gone don't open.
+bool IsScreenOpen(u32 serial);
+
+/// Closes all dialogs and fixed popups without animating, e.g. when the screen they were opened on goes away.
+void CloseAllDialogsImmediately();
 
 void RenderOverlays();
 
@@ -898,43 +908,48 @@ T* FindDialog(u32 serial)
   return static_cast<T*>(FindDialog(serial));
 }
 
+/// The Open*() functions take an owner: the serial of the screen the dialog belongs to (Screen::GetSerial()), or 0.
+/// Owned dialogs are closed when their screen is destroyed, and don't open if it already has been (e.g. after an
+/// async hop), so their callbacks can use the screen.
+
 using FileSelectorCallback = MoveOnlyFunction<void(std::string path)>;
 using FileSelectorFilters = std::vector<std::string>;
-void OpenFileSelector(std::string_view title, FileSelectorFilters filters, std::string initial_directory,
+void OpenFileSelector(u32 owner, std::string_view title, FileSelectorFilters filters, std::string initial_directory,
                       FileSelectorCallback callback);
 
 using DirectorySelectorCallback = MoveOnlyFunction<void(std::string path)>;
-void OpenDirectorySelector(std::string_view title, std::string initial_directory, std::string default_directory,
-                           DirectorySelectorCallback callback);
+void OpenDirectorySelector(u32 owner, std::string_view title, std::string initial_directory,
+                           std::string default_directory, DirectorySelectorCallback callback);
 
 using ChoiceDialogCallback = MoveOnlyFunction<void(s32 index, const std::string& title, bool checked)>;
 using ChoiceDialogOptions = std::vector<std::pair<std::string, bool>>;
-void OpenChoiceDialog(std::string_view title, bool checkable, ChoiceDialogOptions options,
+void OpenChoiceDialog(u32 owner, std::string_view title, bool checkable, ChoiceDialogOptions options,
                       ChoiceDialogCallback callback);
 
 using DropdownDialogCallback = MoveOnlyFunction<void(s32 index, const std::string& title)>;
 using DropdownDialogOptions = std::vector<std::pair<std::string, bool>>;
-void OpenDropdownDialog(std::string_view hidden_title, DropdownDialogOptions options, DropdownDialogCallback callback,
-                        float min_width = 0.0f);
+void OpenDropdownDialog(u32 owner, std::string_view hidden_title, DropdownDialogOptions options,
+                        DropdownDialogCallback callback, float min_width = 0.0f);
 
 using InputStringDialogCallback = MoveOnlyFunction<void(std::string text)>;
-void OpenInputStringDialog(std::string_view title, std::string message, std::string caption, std::string ok_button_text,
-                           std::string initial_value, InputStringDialogCallback callback);
+void OpenInputStringDialog(u32 owner, std::string_view title, std::string message, std::string caption,
+                           std::string ok_button_text, std::string initial_value, InputStringDialogCallback callback);
 
 using ConfirmMessageDialogCallback = MoveOnlyFunction<void(bool)>;
 using InfoMessageDialogCallback = MoveOnlyFunction<void()>;
 using MessageDialogCallback = MoveOnlyFunction<void(s32)>;
-void OpenConfirmMessageDialog(std::string icon, std::string_view title, std::string message,
+void OpenConfirmMessageDialog(u32 owner, std::string icon, std::string_view title, std::string message,
                               ConfirmMessageDialogCallback callback,
                               std::string yes_button_text = FSUI_ICONSTR(ICON_FA_CHECK, "Yes"),
                               std::string no_button_text = FSUI_ICONSTR(ICON_FA_XMARK, "No"));
-void OpenInfoMessageDialog(std::string icon, std::string_view title, std::string message,
+void OpenInfoMessageDialog(u32 owner, std::string icon, std::string_view title, std::string message,
                            InfoMessageDialogCallback callback = {},
                            std::string button_text = FSUI_ICONSTR(ICON_FA_SQUARE_XMARK, "Close"));
-void OpenMessageDialog(std::string icon, std::string_view title, std::string message, MessageDialogCallback callback,
-                       std::string first_button_text, std::string second_button_text, std::string third_button_text);
+void OpenMessageDialog(u32 owner, std::string icon, std::string_view title, std::string message,
+                       MessageDialogCallback callback, std::string first_button_text, std::string second_button_text,
+                       std::string third_button_text);
 
-std::unique_ptr<ProgressCallbackWithPrompt> OpenModalProgressDialog(std::string title,
+std::unique_ptr<ProgressCallbackWithPrompt> OpenModalProgressDialog(u32 owner, std::string title,
                                                                     float window_unscaled_width = 500.0f);
 
 void OpenBackgroundProgressDialog(std::string_view str_id, std::string message, s32 min, s32 max, s32 value);
@@ -987,10 +1002,11 @@ void ShowToast(OSDMessageType type, std::string title, std::string message);
 class PopupDialog
 {
 public:
-  PopupDialog();
+  explicit PopupDialog(u32 owner);
   virtual ~PopupDialog();
 
   ALWAYS_INLINE u32 GetSerial() const { return m_serial; }
+  ALWAYS_INLINE u32 GetOwner() const { return m_owner; }
   ALWAYS_INLINE const std::string& GetTitle() const { return m_title; }
   ALWAYS_INLINE bool IsOpen() const { return (m_state != State::Inactive); }
   ALWAYS_INLINE bool IsInteractable() const { return (m_state >= State::Open && m_state <= State::Opening); }
@@ -1027,6 +1043,7 @@ protected:
   std::string m_title;
   float m_animation_time_remaining = 0.0f;
   u32 m_serial;
+  u32 m_owner;
   State m_state = State::Inactive;
   bool m_user_closeable = true;
   bool m_reverse_animation = false;

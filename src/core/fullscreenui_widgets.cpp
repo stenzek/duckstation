@@ -278,7 +278,7 @@ class MessageDialog : public PopupDialog
 public:
   using CallbackVariant = std::variant<InfoMessageDialogCallback, ConfirmMessageDialogCallback>;
 
-  MessageDialog();
+  explicit MessageDialog(u32 owner);
   ~MessageDialog();
 
   void Open(std::string icon, std::string_view title, std::string message, CallbackVariant callback,
@@ -299,7 +299,7 @@ private:
 class ChoiceDialog : public PopupDialog
 {
 public:
-  ChoiceDialog();
+  explicit ChoiceDialog(u32 owner);
   ~ChoiceDialog();
 
   void Open(std::string_view title, ChoiceDialogOptions options, ChoiceDialogCallback callback, bool checkable);
@@ -316,7 +316,7 @@ private:
 class DropdownDialog : public PopupDialog
 {
 public:
-  DropdownDialog();
+  explicit DropdownDialog(u32 owner);
   ~DropdownDialog();
 
   std::string_view GetHiddenTitle() const;
@@ -341,7 +341,7 @@ private:
 class FileSelectorDialog : public PopupDialog
 {
 public:
-  FileSelectorDialog();
+  explicit FileSelectorDialog(u32 owner);
   ~FileSelectorDialog();
 
   void Open(std::string_view title, FileSelectorCallback callback, FileSelectorFilters filters,
@@ -382,7 +382,7 @@ private:
 class DirectorySelectorDialog : public PopupDialog
 {
 public:
-  DirectorySelectorDialog();
+  explicit DirectorySelectorDialog(u32 owner);
   ~DirectorySelectorDialog();
 
   void Open(std::string_view title, DirectorySelectorCallback callback, std::string initial_directory,
@@ -423,7 +423,7 @@ private:
 class InputStringDialog : public PopupDialog
 {
 public:
-  InputStringDialog();
+  explicit InputStringDialog(u32 owner);
   ~InputStringDialog();
 
   void Open(std::string_view title, std::string message, std::string caption, std::string ok_button_text,
@@ -443,7 +443,7 @@ private:
 class ProgressDialog : public PopupDialog
 {
 public:
-  ProgressDialog();
+  explicit ProgressDialog(u32 owner);
   ~ProgressDialog();
 
   std::unique_ptr<ProgressCallbackWithPrompt> Open(std::string title, float window_unscaled_width);
@@ -508,7 +508,7 @@ private:
 class CustomDialog : public PopupDialog
 {
 public:
-  CustomDialog();
+  explicit CustomDialog(u32 owner);
   ~CustomDialog() override;
 
   void Open(std::string title, float window_padding, float window_rounding, const ImVec2& window_size,
@@ -2395,7 +2395,9 @@ float FullscreenUI::GetScreenBottomMargin()
                   LayoutScale(20.0f + (s_state.last_fullscreen_footer_text.empty() ? 0.0f : LAYOUT_FOOTER_HEIGHT)));
 }
 
-FullscreenUI::FixedPopupDialog::FixedPopupDialog() = default;
+FullscreenUI::FixedPopupDialog::FixedPopupDialog() : PopupDialog(0)
+{
+}
 
 FullscreenUI::FixedPopupDialog::~FixedPopupDialog() = default;
 
@@ -2454,7 +2456,9 @@ void FullscreenUI::EndFixedPopupDialog()
   s_state.fixed_popup_dialog.End();
 }
 
-FullscreenUI::CustomDialog::CustomDialog() = default;
+FullscreenUI::CustomDialog::CustomDialog(u32 owner) : PopupDialog(owner)
+{
+}
 
 FullscreenUI::CustomDialog::~CustomDialog()
 {
@@ -2498,13 +2502,13 @@ void FullscreenUI::CustomDialog::Draw()
   EndRender();
 }
 
-void FullscreenUI::OpenCustomDialog(std::string title, float window_padding, float window_rounding,
+void FullscreenUI::OpenCustomDialog(u32 owner, std::string title, float window_padding, float window_rounding,
                                     const ImVec2& window_size, const ImVec2& min_window_size,
                                     CustomDialogDrawCallback draw_callback,
                                     CustomDialogCloseCallback close_callback /* = {} */)
 {
-  PushDialog<CustomDialog>()->Open(std::move(title), window_padding, window_rounding, window_size, min_window_size,
-                                   std::move(draw_callback), std::move(close_callback));
+  PushDialog<CustomDialog>(owner)->Open(std::move(title), window_padding, window_rounding, window_size, min_window_size,
+                                        std::move(draw_callback), std::move(close_callback));
 }
 
 void FullscreenUI::CloseCurrentDialog()
@@ -2530,6 +2534,27 @@ void FullscreenUI::CloseDialog(u32 serial)
 {
   if (PopupDialog* const dialog = FindDialog(serial))
     dialog->StartClose();
+}
+
+void FullscreenUI::CloseDialogsForOwner(u32 owner)
+{
+  // Dialogs are only removed at the end of the frame, since one of them could be drawing.
+  const auto it = std::ranges::find_if(s_state.dialog_stack, [owner](const std::unique_ptr<PopupDialog>& dialog) {
+    return (dialog->IsOpen() && dialog->GetOwner() == owner);
+  });
+  for (auto cur = it; cur != s_state.dialog_stack.end(); ++cur)
+    (*cur)->ClearState();
+}
+
+void FullscreenUI::CloseAllDialogsImmediately()
+{
+  for (const std::unique_ptr<PopupDialog>& dialog : s_state.dialog_stack)
+    dialog->ClearState();
+  s_state.fixed_popup_dialog.ClearState();
+
+  // drop the imgui popups too, unless we're inside one, then they're closed when they're not drawn next frame
+  if (GImGui->BeginPopupStack.empty() && !GImGui->OpenPopupStack.empty())
+    ImGui::ClosePopupToLevel(0, false);
 }
 
 void FullscreenUI::RenderOverlays()
@@ -5014,7 +5039,7 @@ bool FullscreenUI::EnumChoiceButtonImpl(std::string_view title, std::string_view
     for (u32 i = 0; i < count; i++)
       options.emplace_back(to_display_name_function(static_cast<s32>(i), opaque),
                            static_cast<u32>(*value_pointer) == i);
-    OpenChoiceDialog(title, false, std::move(options), [](s32 index, const std::string& title, bool checked) {
+    OpenChoiceDialog(0, title, false, std::move(options), [](s32 index, const std::string& title, bool checked) {
       if (index >= 0)
         s_state.enum_choice_button_value = index;
 
@@ -6176,7 +6201,7 @@ bool FullscreenUI::InputTextWithSuffix(const char* str_id, std::string_view suff
   return result;
 }
 
-FullscreenUI::PopupDialog::PopupDialog() : m_serial(++s_state.last_dialog_serial)
+FullscreenUI::PopupDialog::PopupDialog(u32 owner) : m_serial(++s_state.last_dialog_serial), m_owner(owner)
 {
 }
 
@@ -6207,6 +6232,11 @@ void FullscreenUI::PopupDialog::ClearState()
 void FullscreenUI::PopupDialog::SetTitleAndOpen(std::string title, bool user_closeable /* = true */)
 {
   DebugAssert(!title.empty());
+
+  // The owner went away before the dialog could open, it's removed at the end of the frame.
+  if (m_owner != 0 && !IsScreenOpen(m_owner))
+    return;
+
   m_title = std::move(title);
   m_user_closeable = user_closeable;
   m_close_when_top = false;
@@ -6416,7 +6446,9 @@ void FullscreenUI::PopupDialog::EndRender()
   ImGui::PopFont();
 }
 
-FullscreenUI::FileSelectorDialog::FileSelectorDialog() = default;
+FullscreenUI::FileSelectorDialog::FileSelectorDialog(u32 owner) : PopupDialog(owner)
+{
+}
 
 FullscreenUI::FileSelectorDialog::~FileSelectorDialog() = default;
 
@@ -6603,13 +6635,16 @@ void FullscreenUI::FileSelectorDialog::Draw()
   }
 }
 
-void FullscreenUI::OpenFileSelector(std::string_view title, FileSelectorFilters filters, std::string initial_directory,
-                                    FileSelectorCallback callback)
+void FullscreenUI::OpenFileSelector(u32 owner, std::string_view title, FileSelectorFilters filters,
+                                    std::string initial_directory, FileSelectorCallback callback)
 {
-  PushDialog<FileSelectorDialog>()->Open(title, std::move(callback), std::move(filters), std::move(initial_directory));
+  PushDialog<FileSelectorDialog>(owner)->Open(title, std::move(callback), std::move(filters),
+                                              std::move(initial_directory));
 }
 
-FullscreenUI::DirectorySelectorDialog::DirectorySelectorDialog() = default;
+FullscreenUI::DirectorySelectorDialog::DirectorySelectorDialog(u32 owner) : PopupDialog(owner)
+{
+}
 
 FullscreenUI::DirectorySelectorDialog::~DirectorySelectorDialog() = default;
 
@@ -6797,14 +6832,16 @@ void FullscreenUI::DirectorySelectorDialog::Draw()
   }
 }
 
-void FullscreenUI::OpenDirectorySelector(std::string_view title, std::string initial_directory,
+void FullscreenUI::OpenDirectorySelector(u32 owner, std::string_view title, std::string initial_directory,
                                          std::string default_directory, DirectorySelectorCallback callback)
 {
-  PushDialog<DirectorySelectorDialog>()->Open(title, std::move(callback), std::move(initial_directory),
-                                              std::move(default_directory));
+  PushDialog<DirectorySelectorDialog>(owner)->Open(title, std::move(callback), std::move(initial_directory),
+                                                   std::move(default_directory));
 }
 
-FullscreenUI::ChoiceDialog::ChoiceDialog() = default;
+FullscreenUI::ChoiceDialog::ChoiceDialog(u32 owner) : PopupDialog(owner)
+{
+}
 
 FullscreenUI::ChoiceDialog::~ChoiceDialog() = default;
 
@@ -6938,13 +6975,15 @@ void FullscreenUI::ChoiceDialog::Draw()
   }
 }
 
-void FullscreenUI::OpenChoiceDialog(std::string_view title, bool checkable, ChoiceDialogOptions options,
+void FullscreenUI::OpenChoiceDialog(u32 owner, std::string_view title, bool checkable, ChoiceDialogOptions options,
                                     ChoiceDialogCallback callback)
 {
-  PushDialog<ChoiceDialog>()->Open(title, std::move(options), std::move(callback), checkable);
+  PushDialog<ChoiceDialog>(owner)->Open(title, std::move(options), std::move(callback), checkable);
 }
 
-FullscreenUI::DropdownDialog::DropdownDialog() = default;
+FullscreenUI::DropdownDialog::DropdownDialog(u32 owner) : PopupDialog(owner)
+{
+}
 
 FullscreenUI::DropdownDialog::~DropdownDialog() = default;
 
@@ -7116,25 +7155,27 @@ void FullscreenUI::DropdownDialog::Draw()
   }
 }
 
-void FullscreenUI::OpenDropdownDialog(std::string_view hidden_title, DropdownDialogOptions options,
+void FullscreenUI::OpenDropdownDialog(u32 owner, std::string_view hidden_title, DropdownDialogOptions options,
                                       DropdownDialogCallback callback, float min_width /* = 0.0f */)
 {
-  DropdownDialog* const dialog = PushDialog<DropdownDialog>();
+  DropdownDialog* const dialog = PushDialog<DropdownDialog>(owner);
   dialog->SetAnchorBounds(s_state.dropdown_anchor_value_bb, s_state.dropdown_anchor_frame_bb);
   dialog->Open(hidden_title, std::move(options), std::move(callback), min_width);
   s_state.dropdown_dialog_serial = dialog->GetSerial();
 }
 
-void FullscreenUI::OpenInputStringDialog(std::string_view title, std::string message, std::string caption,
+void FullscreenUI::OpenInputStringDialog(u32 owner, std::string_view title, std::string message, std::string caption,
                                          std::string ok_button_text, std::string initial_value,
                                          InputStringDialogCallback callback)
 {
-  PushDialog<InputStringDialog>()->Open(title, std::move(message), std::move(caption), std::move(ok_button_text),
-                                        std::move(initial_value), std::move(callback));
+  PushDialog<InputStringDialog>(owner)->Open(title, std::move(message), std::move(caption), std::move(ok_button_text),
+                                             std::move(initial_value), std::move(callback));
   QueueResetFocus(FocusResetType::PopupOpened);
 }
 
-FullscreenUI::InputStringDialog::InputStringDialog() = default;
+FullscreenUI::InputStringDialog::InputStringDialog(u32 owner) : PopupDialog(owner)
+{
+}
 
 FullscreenUI::InputStringDialog::~InputStringDialog() = default;
 
@@ -7231,7 +7272,9 @@ void FullscreenUI::InputStringDialog::Draw()
   EndRender();
 }
 
-FullscreenUI::MessageDialog::MessageDialog() = default;
+FullscreenUI::MessageDialog::MessageDialog(u32 owner) : PopupDialog(owner)
+{
+}
 
 FullscreenUI::MessageDialog::~MessageDialog() = default;
 
@@ -7354,31 +7397,33 @@ void FullscreenUI::MessageDialog::InvokeCallback(CallbackVariant& cb, std::optio
   }
 }
 
-void FullscreenUI::OpenConfirmMessageDialog(std::string icon, std::string_view title, std::string message,
+void FullscreenUI::OpenConfirmMessageDialog(u32 owner, std::string icon, std::string_view title, std::string message,
                                             ConfirmMessageDialogCallback callback, std::string yes_button_text,
                                             std::string no_button_text)
 {
-  PushDialog<MessageDialog>()->Open(std::move(icon), std::move(title), std::move(message), std::move(callback),
-                                    std::move(yes_button_text), std::move(no_button_text), std::string());
+  PushDialog<MessageDialog>(owner)->Open(std::move(icon), std::move(title), std::move(message), std::move(callback),
+                                         std::move(yes_button_text), std::move(no_button_text), std::string());
 }
 
-void FullscreenUI::OpenInfoMessageDialog(std::string icon, std::string_view title, std::string message,
+void FullscreenUI::OpenInfoMessageDialog(u32 owner, std::string icon, std::string_view title, std::string message,
                                          InfoMessageDialogCallback callback, std::string button_text)
 {
-  PushDialog<MessageDialog>()->Open(std::move(icon), std::move(title), std::move(message), std::move(callback),
-                                    std::move(button_text), std::string(), std::string());
+  PushDialog<MessageDialog>(owner)->Open(std::move(icon), std::move(title), std::move(message), std::move(callback),
+                                         std::move(button_text), std::string(), std::string());
 }
 
-void FullscreenUI::OpenMessageDialog(std::string icon, std::string_view title, std::string message,
+void FullscreenUI::OpenMessageDialog(u32 owner, std::string icon, std::string_view title, std::string message,
                                      MessageDialogCallback callback, std::string first_button_text,
                                      std::string second_button_text, std::string third_button_text)
 {
-  PushDialog<MessageDialog>()->Open(std::move(icon), std::move(title), std::move(message), std::move(callback),
-                                    std::move(first_button_text), std::move(second_button_text),
-                                    std::move(third_button_text));
+  PushDialog<MessageDialog>(owner)->Open(std::move(icon), std::move(title), std::move(message), std::move(callback),
+                                         std::move(first_button_text), std::move(second_button_text),
+                                         std::move(third_button_text));
 }
 
-FullscreenUI::ProgressDialog::ProgressDialog() = default;
+FullscreenUI::ProgressDialog::ProgressDialog(u32 owner) : PopupDialog(owner)
+{
+}
 FullscreenUI::ProgressDialog::~ProgressDialog()
 {
   // Closing the dialog by any means, e.g. the close button or back, cancels the worker. Otherwise only the cancel
@@ -7622,7 +7667,7 @@ void FullscreenUI::ProgressDialog::ProgressCallbackImpl::AlertPrompt(PromptIcon 
           return;
 
         // stacked on top of the progress dialog, which stays open underneath
-        OpenInfoMessageDialog(GetIconString(icon), dialog->GetTitle(), std::move(message),
+        OpenInfoMessageDialog(0, GetIconString(icon), dialog->GetTitle(), std::move(message),
                               [reply = std::move(reply)]() {});
       });
     });
@@ -7650,7 +7695,7 @@ bool FullscreenUI::ProgressDialog::ProgressCallbackImpl::ConfirmPrompt(PromptIco
       if (no_text.empty())
         no_text = FSUI_ICONSTR(ICON_FA_XMARK, "No");
 
-      OpenConfirmMessageDialog(GetIconString(icon), dialog->GetTitle(), std::move(message),
+      OpenConfirmMessageDialog(0, GetIconString(icon), dialog->GetTitle(), std::move(message),
                                [reply = std::move(reply)](bool result) {
                                  reply.state->prompt_result.store(result, std::memory_order_relaxed);
                                });
@@ -7661,10 +7706,10 @@ bool FullscreenUI::ProgressDialog::ProgressCallbackImpl::ConfirmPrompt(PromptIco
   return m_shared_state->prompt_result.load(std::memory_order_relaxed);
 }
 
-std::unique_ptr<ProgressCallbackWithPrompt> FullscreenUI::OpenModalProgressDialog(std::string title,
+std::unique_ptr<ProgressCallbackWithPrompt> FullscreenUI::OpenModalProgressDialog(u32 owner, std::string title,
                                                                                   float window_unscaled_width)
 {
-  return PushDialog<ProgressDialog>()->Open(std::move(title), window_unscaled_width);
+  return PushDialog<ProgressDialog>(owner)->Open(std::move(title), window_unscaled_width);
 }
 
 bool FullscreenUI::AreAnyWidgetsDialogOpen()

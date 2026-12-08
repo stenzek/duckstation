@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2019-2026 Connor McLaughlin <stenzek@gmail.com>
 // SPDX-License-Identifier: CC-BY-NC-ND-4.0
 
-#include "core/fullscreenui_widgets.h"
+#include "core/fullscreenui_private.h"
 
 #include "dyn_freetype.h"
 #include "dyn_plutosvg.h"
@@ -158,6 +158,41 @@ protected:
 };
 
 } // namespace
+
+TEST_F(FullscreenUIWidgets, HiddenScreensRetainNavigation)
+{
+  using namespace FullscreenUI;
+  SwitchToMainWindow(MainWindowType::Landing);
+  const u32 landing = GetCurrentScreen()->GetSerial();
+  SwitchToMainWindow(MainWindowType::StartGame);
+  const u32 start = GetCurrentScreen()->GetSerial();
+
+  SetScreensVisible(false);
+  EXPECT_EQ(GetCurrentScreen(), nullptr);
+  EXPECT_EQ(GetCurrentMainWindow(), MainWindowType::None);
+  EXPECT_TRUE(IsScreenOpen(landing));
+  EXPECT_TRUE(IsScreenOpen(start));
+
+  OpenInfoMessageDialog(0, {}, "Boot failed", "Missing BIOS");
+  EXPECT_TRUE(AreAnyDialogsOpen());
+  EXPECT_EQ(GetCurrentScreen(), nullptr);
+  SetScreensVisible(true);
+  EXPECT_TRUE(AreAnyDialogsOpen());
+  CloseAllDialogsImmediately();
+  EXPECT_EQ(GetCurrentMainWindow(), MainWindowType::StartGame);
+  EXPECT_TRUE(IsScreenOpen(start));
+
+  SetScreensVisible(false);
+  SwitchToMainWindow(MainWindowType::Settings);
+  EXPECT_FALSE(IsScreenOpen(landing));
+  EXPECT_FALSE(IsScreenOpen(start));
+  EXPECT_EQ(GetCurrentMainWindow(), MainWindowType::Settings);
+
+  SetScreensVisible(false);
+  SwitchToMainWindow(MainWindowType::None);
+  SetScreensVisible(true);
+  EXPECT_EQ(GetCurrentScreen(), nullptr);
+}
 
 TEST_F(FullscreenUIWidgets, SegmentsShareLineAfterBackButton)
 {
