@@ -54,6 +54,9 @@ static void DrawPauseMenu();
 static void DrawAboutWindow();
 static void FixStateIfPaused();
 static void UnpauseForMenuClose();
+static std::unique_ptr<Screen> CreateScreen(MainWindowType type);
+static void BeginScreenSwitch();
+static void FinishScreenSwitch();
 
 //////////////////////////////////////////////////////////////////////////
 // Backgrounds
@@ -117,6 +120,7 @@ static void ClearSaveStateEntryList();
 static u32 PopulateSaveStateListEntries(const std::string& serial, std::optional<ExtendedSaveStateInfo> undo_save_state,
                                         bool is_loading);
 static void DrawSaveStateSelector();
+static void RefreshSaveStateSelector();
 static void OpenResumeStateSelector();
 static void DrawResumeStateSelector();
 
@@ -155,10 +159,10 @@ namespace {
 struct Locals
 {
   // Main
-  MainWindowType current_main_window = MainWindowType::None;
+  std::vector<std::unique_ptr<Screen>> screen_stack;
+  u32 last_screen_serial = 0;
+  bool screens_visible = false;
   PauseSubMenu current_pause_submenu = PauseSubMenu::None;
-  MainWindowType previous_main_window = MainWindowType::None;
-  MainWindowType toggled_main_window = MainWindowType::None;
   bool initialized = false;
   bool background_loaded = false;
   bool was_paused_on_quick_menu_open = false;
@@ -207,8 +211,7 @@ void FullscreenUI::Initialize()
   ReloadGameListSettings();
 
   // in case we open the pause menu while the game is running
-  if (s_locals.current_main_window == MainWindowType::None && !VideoThread::HasGPUBackend() &&
-      !VideoThread::IsGPUBackendRequested())
+  if (s_locals.screen_stack.empty() && !VideoThread::HasGPUBackend() && !VideoThread::IsGPUBackendRequested())
   {
     ReturnToMainWindow();
     ForceKeyNavEnabled();
@@ -229,13 +232,13 @@ bool FullscreenUI::IsInitialized()
 
 bool FullscreenUI::HasActiveWindow()
 {
-  return s_locals.initialized && (s_locals.current_main_window != MainWindowType::None || AreAnyDialogsOpen());
+  return s_locals.initialized && (s_locals.screens_visible || AreAnyDialogsOpen());
 }
 
 bool FullscreenUI::HasActiveOrPendingWindow()
 {
-  return s_locals.initialized && (s_locals.current_main_window != MainWindowType::None ||
-                                  s_locals.has_pending_window_switch || AreAnyDialogsOpen());
+  return s_locals.initialized &&
+         (s_locals.screens_visible || s_locals.has_pending_window_switch || AreAnyDialogsOpen());
 }
 
 bool FullscreenUI::AreAnyDialogsOpen()
@@ -261,7 +264,6 @@ void FullscreenUI::UpdateRunIdleState()
 
 void FullscreenUI::OnSystemStarting()
 {
-  // NOTE: Called on CPU thread.
   if (!IsInitialized())
     return;
 
@@ -269,14 +271,25 @@ void FullscreenUI::OnSystemStarting()
     if (!IsInitialized())
       return;
 
-    BeginTransition(LONG_TRANSITION_TIME, []() {
-      ClearSaveStateEntryList();
-      ClearRewindScreenshotCache();
-      s_locals.current_main_window = MainWindowType::None;
-      s_locals.toggled_main_window = MainWindowType::None;
-      QueueResetFocus(FocusResetType::ViewChanged);
-      UpdateRunIdleState();
-    });
+    // Retain the launcher until boot succeeds, but leave the display free for loading screens and prompts.
+    SetScreensVisible(false);
+  });
+}
+
+void FullscreenUI::OnSystemStarted()
+{
+  if (!IsInitialized())
+    return;
+
+  VideoThread::RunOnThread([]() {
+    if (!IsInitialized())
+      return;
+
+    ClearSaveStateEntryList();
+    ClearRewindScreenshotCache();
+    s_locals.screen_stack.clear();
+    QueueResetFocus(FocusResetType::ViewChanged);
+    SetScreensVisible(false);
   });
 }
 
@@ -305,26 +318,34 @@ void FullscreenUI::OnSystemResumed()
       return;
 
     // get rid of pause menu if we unpaused another way
-    if (s_locals.current_main_window != MainWindowType::None)
+    if (s_locals.screens_visible)
       ClosePauseMenuImmediately();
 
     UpdateRunIdleState();
   });
 }
 
-void FullscreenUI::OnSystemDestroyed()
+void FullscreenUI::OnSystemDestroyed(bool boot_failed)
 {
-  // NOTE: Called on CPU thread.
   if (!IsInitialized())
     return;
 
-  VideoThread::RunOnThread([]() {
+  VideoThread::RunOnThread([boot_failed]() {
     if (!IsInitialized())
       return;
 
     s_locals.was_paused_on_quick_menu_open = false;
     s_locals.current_pause_submenu = PauseSubMenu::None;
-    s_locals.toggled_main_window = MainWindowType::None;
+
+    // Keep the launcher and any confirmation or error dialog opened during boot.
+    if (boot_failed && !s_locals.screen_stack.empty())
+    {
+      SetScreensVisible(true);
+      return;
+    }
+
+    // Screens that need a system can't be returned to.
+    SwitchToMainWindow(MainWindowType::None);
     ReturnToMainWindow(TransitionEffect::Fade, LONG_TRANSITION_TIME);
   });
 }
@@ -340,20 +361,12 @@ void FullscreenUI::PauseAndOpenMenuFromCoreThread(void (*callback)())
   const bool was_paused = System::IsPaused();
   bool should_pause = false;
   VideoThread::RunOnThreadAndSync([callback, was_paused, &should_pause]() {
-    if (s_locals.current_main_window != MainWindowType::None)
+    if (s_locals.screens_visible)
       return;
 
     Initialize();
     if (!SetPendingMainWindowSwitch())
       return;
-
-    // Explicit open actions supersede a menu which was hidden by PauseAndToggleMenuFromCoreThread().
-    if (s_locals.toggled_main_window != MainWindowType::None)
-    {
-      s_locals.toggled_main_window = MainWindowType::None;
-      s_locals.previous_main_window = MainWindowType::None;
-      s_locals.current_pause_submenu = PauseSubMenu::None;
-    }
 
     s_locals.was_paused_on_quick_menu_open = was_paused;
     callback();
@@ -388,63 +401,53 @@ void FullscreenUI::PauseAndToggleMenuFromCoreThread(MainWindowType expected_main
 
   const bool was_paused = System::IsPaused();
   bool should_pause = false;
-  VideoThread::RunOnThreadAndSync(
-    [open_callback, restored_callback, transition_time, expected_main_window, was_paused, &should_pause]() {
-      Initialize();
+  VideoThread::RunOnThreadAndSync([open_callback, restored_callback, transition_time, expected_main_window, was_paused,
+                                   &should_pause]() {
+    Initialize();
 
-      // Dialogs cannot be hidden safely, since doing so would leave their callbacks pending while the game is running.
-      // A pending switch means another action already owns the current transition.
-      if (AreAnyDialogsOpen() || !SetPendingMainWindowSwitch())
-        return;
+    // Dialogs cannot be hidden safely, since doing so would leave their callbacks pending while the game is running.
+    // A pending switch means another action already owns the current transition.
+    if (AreAnyDialogsOpen() || !SetPendingMainWindowSwitch())
+      return;
 
-      // Hide the current window without disturbing the state it owns.
-      if ((expected_main_window == MainWindowType::None) ? (s_locals.current_main_window != MainWindowType::None) :
-                                                           (s_locals.current_main_window == expected_main_window))
-      {
-        s_locals.toggled_main_window = s_locals.current_main_window;
-        BeginTransition(TransitionEffect::ZoomOut, SHORT_TRANSITION_TIME, []() {
-          s_locals.current_main_window = MainWindowType::None;
-          s_locals.has_pending_window_switch = false;
-          UpdateRunIdleState();
-          FixStateIfPaused();
-          UnpauseForMenuClose();
-        });
-        return;
-      }
-
-      // Restore the hidden window, or invoke the requested open action when there is no saved window. Start the
-      // transition before requesting the pause so an extra frame does not display the pause icon.
-      if (s_locals.current_main_window == MainWindowType::None)
-        s_locals.was_paused_on_quick_menu_open = was_paused;
-
-      const bool restoring = (expected_main_window == MainWindowType::None) ?
-                               (s_locals.toggled_main_window != MainWindowType::None) :
-                               (s_locals.toggled_main_window == expected_main_window);
-      BeginTransition(TransitionEffect::ZoomIn, transition_time, [open_callback, restored_callback, restoring]() {
-        ForceKeyNavEnabled();
-        EnqueueSoundEffect(SFX_NAV_ACTIVATE);
-
-        if (restoring)
-        {
-          s_locals.current_main_window = std::exchange(s_locals.toggled_main_window, MainWindowType::None);
-          s_locals.has_pending_window_switch = false;
-          UpdateRunIdleState();
-          FixStateIfPaused();
-
-          // States will have been added or replaced since the window was hidden.
-          if (s_locals.current_main_window == MainWindowType::Rewind)
-            SwitchToRewind();
-
-          if (restored_callback)
-            restored_callback();
-        }
-        else
-        {
-          open_callback();
-        }
+    const bool matches =
+      !s_locals.screen_stack.empty() &&
+      (expected_main_window == MainWindowType::None || s_locals.screen_stack.back()->GetType() == expected_main_window);
+    if (s_locals.screens_visible && matches)
+    {
+      BeginTransition(TransitionEffect::ZoomOut, SHORT_TRANSITION_TIME, []() {
+        SetScreensVisible(false);
+        UnpauseForMenuClose();
       });
-      should_pause = !was_paused;
+      return;
+    }
+
+    // Restore the hidden window, or invoke the requested open action when there is no saved window. Start the
+    // transition before requesting the pause so an extra frame does not display the pause icon.
+    if (!s_locals.screens_visible)
+      s_locals.was_paused_on_quick_menu_open = was_paused;
+
+    BeginTransition(TransitionEffect::ZoomIn, transition_time, [open_callback, restored_callback, matches]() {
+      ForceKeyNavEnabled();
+      EnqueueSoundEffect(SFX_NAV_ACTIVATE);
+
+      if (matches)
+      {
+        // The stack is gone if the system shut down during the transition.
+        SetScreensVisible(true);
+        if (Screen* screen = GetCurrentScreen())
+          screen->OnReturnedTo();
+
+        if (restored_callback)
+          restored_callback();
+      }
+      else
+      {
+        open_callback();
+      }
     });
+    should_pause = !was_paused;
+  });
 
   if (should_pause)
     System::PauseSystem(true);
@@ -506,7 +509,6 @@ void FullscreenUI::ClosePauseMenu(TransitionEffect effect /*= TransitionEffect::
   if (!VideoThread::HasGPUBackend())
     return;
 
-  s_locals.toggled_main_window = MainWindowType::None;
   BeginTransition(effect, transition_time, []() {
     s_locals.current_pause_submenu = PauseSubMenu::None;
     SwitchToMainWindow(MainWindowType::None);
@@ -523,7 +525,6 @@ void FullscreenUI::ClosePauseMenuImmediately()
   CancelTransition();
   UnpauseForMenuClose();
 
-  s_locals.toggled_main_window = MainWindowType::None;
   s_locals.current_pause_submenu = PauseSubMenu::None;
   s_locals.has_pending_window_switch = false;
   SwitchToMainWindow(MainWindowType::None);
@@ -533,15 +534,133 @@ void FullscreenUI::ClosePauseMenuImmediately()
     Host::RunOnCoreThread(&VideoThread::PresentCurrentFrame);
 }
 
-FullscreenUI::MainWindowType FullscreenUI::GetCurrentMainWindow()
+FullscreenUI::Screen::Screen(MainWindowType type) : m_serial(++s_locals.last_screen_serial), m_type(type)
 {
-  return s_locals.current_main_window;
 }
 
-bool FullscreenUI::CanCurrentMainWindowStack()
+FullscreenUI::Screen::~Screen()
 {
-  // windows that are actually stackable
-  return (s_locals.current_main_window < MainWindowType::SaveStateSelector);
+  CloseDialogsForOwner(m_serial);
+}
+
+bool FullscreenUI::IsScreenOpen(u32 serial)
+{
+  return std::ranges::any_of(s_locals.screen_stack,
+                             [serial](const auto& screen) { return screen->GetSerial() == serial; });
+}
+
+void FullscreenUI::Screen::HandleBack()
+{
+  if (WantsToCloseMenu())
+    ReturnToPreviousWindow(TransitionEffect::ZoomOut);
+}
+
+void FullscreenUI::Screen::OnReturnedTo()
+{
+}
+
+void FullscreenUI::Screen::BeginTransition(TransitionEffect effect, float time, TransitionStartCallback func)
+{
+  // Pending callbacks can be chained, so skip this one if the screen has gone by the time it runs.
+  FullscreenUI::BeginTransition(effect, time, [serial = m_serial, func = std::move(func)]() mutable {
+    if (func && IsScreenOpen(serial))
+      func();
+  });
+}
+
+namespace FullscreenUI {
+namespace {
+
+/// Screen that is drawn by a free function, for screens that keep their state elsewhere.
+class FunctionScreen final : public Screen
+{
+public:
+  FunctionScreen(MainWindowType type, void (*draw_function)(), void (*returned_function)())
+    : Screen(type), m_draw_function(draw_function), m_returned_function(returned_function)
+  {
+  }
+
+  void Draw() override { m_draw_function(); }
+
+  // The draw function handles Back itself.
+  void HandleBack() override {}
+
+  void OnReturnedTo() override
+  {
+    if (m_returned_function)
+      m_returned_function();
+  }
+
+private:
+  void (*m_draw_function)();
+  void (*m_returned_function)();
+};
+
+} // namespace
+} // namespace FullscreenUI
+
+std::unique_ptr<FullscreenUI::Screen> FullscreenUI::CreateScreen(MainWindowType type)
+{
+  void (*draw_function)() = nullptr;
+  void (*returned_function)() = nullptr;
+  switch (type)
+  {
+    case MainWindowType::Landing:
+      draw_function = &DrawLandingWindow;
+      break;
+    case MainWindowType::StartGame:
+      draw_function = &DrawStartGameWindow;
+      break;
+    case MainWindowType::Exit:
+      draw_function = &DrawExitWindow;
+      break;
+    case MainWindowType::GameList:
+      draw_function = &DrawGameListWindow;
+      break;
+    case MainWindowType::Settings:
+      draw_function = &DrawSettingsWindow;
+      break;
+    case MainWindowType::PauseMenu:
+      draw_function = &DrawPauseMenu;
+      break;
+    case MainWindowType::SaveStateSelector:
+      draw_function = &DrawSaveStateSelector;
+      returned_function = &RefreshSaveStateSelector;
+      break;
+    case MainWindowType::Achievements:
+      draw_function = &DrawAchievementsWindow;
+      returned_function = []() { SwitchToAchievements(); };
+      break;
+    case MainWindowType::Leaderboards:
+      draw_function = &DrawLeaderboardsWindow;
+      returned_function = &SwitchToLeaderboards;
+      break;
+    case MainWindowType::Rewind:
+      draw_function = &DrawRewindWindow;
+      returned_function = &SwitchToRewind;
+      break;
+    default:
+      return nullptr;
+  }
+
+  return std::make_unique<FunctionScreen>(type, draw_function, returned_function);
+}
+
+FullscreenUI::MainWindowType FullscreenUI::GetCurrentMainWindow()
+{
+  const Screen* screen = GetCurrentScreen();
+  return screen ? screen->GetType() : MainWindowType::None;
+}
+
+FullscreenUI::Screen* FullscreenUI::GetCurrentScreen()
+{
+  return s_locals.screens_visible ? s_locals.screen_stack.back().get() : nullptr;
+}
+
+void FullscreenUI::SetScreensVisible(bool visible)
+{
+  s_locals.screens_visible = visible && !s_locals.screen_stack.empty();
+  FinishScreenSwitch();
 }
 
 bool FullscreenUI::SetPendingMainWindowSwitch()
@@ -554,66 +673,87 @@ bool FullscreenUI::SetPendingMainWindowSwitch()
   return true;
 }
 
-void FullscreenUI::SwitchToMainWindow(MainWindowType type)
+void FullscreenUI::BeginScreenSwitch()
 {
   if (!AreAnyDialogsInteractable())
   {
     ImGui::SetWindowFocus(nullptr);
     QueueResetFocus(FocusResetType::ViewChanged);
   }
+}
 
-  if (s_locals.current_main_window == type)
-    return;
-
-  // avoid a race where if we shutdown with achievements up, we end up back at the pause menu
-  if (!VideoThread::HasGPUBackend() && (type == MainWindowType::PauseMenu || type >= MainWindowType::Achievements))
-  {
-    WARNING_LOG("Trying to switch to main window requiring system without one");
-    s_locals.current_main_window = MainWindowType::None;
-    type = MainWindowType::Landing;
-  }
-  // windows that are actually stacked
-  else if (type != MainWindowType::None && !CanCurrentMainWindowStack())
-  {
-    WARNING_LOG("Trying to stack incompatible window type {} on {}, ignoring", static_cast<u32>(type),
-                static_cast<u32>(s_locals.current_main_window));
-    s_locals.previous_main_window = MainWindowType::None;
-  }
-  else
-  {
-    s_locals.previous_main_window =
-      (type == MainWindowType::None) ? MainWindowType::None : s_locals.current_main_window;
-  }
-
-  s_locals.current_main_window = type;
+void FullscreenUI::FinishScreenSwitch()
+{
   s_locals.has_pending_window_switch = false;
 
   UpdateRunIdleState();
   FixStateIfPaused();
 }
 
-void FullscreenUI::ReturnToPreviousWindow(TransitionEffect effect)
+void FullscreenUI::SwitchToScreen(std::unique_ptr<Screen> screen)
 {
-  if (s_locals.previous_main_window == MainWindowType::None)
+  BeginScreenSwitch();
+
+  if (screen)
   {
-    // if we're coming from a pause menu, we need to release the pause
-    if (s_locals.current_main_window >= MainWindowType::Settings &&
-        s_locals.current_main_window <= MainWindowType::Rewind)
+    if (GetCurrentMainWindow() == screen->GetType())
+      return;
+
+    // Opening a different menu supersedes the hidden navigation history.
+    if (!s_locals.screens_visible)
     {
-      ClosePauseMenu(effect);
+      s_locals.screen_stack.clear();
+      s_locals.current_pause_submenu = PauseSubMenu::None;
     }
-    else
-    {
-      ReturnToMainWindow(effect);
-    }
+    s_locals.screen_stack.push_back(std::move(screen));
   }
   else
   {
-    BeginTransition(effect, DEFAULT_TRANSITION_TIME, [window = s_locals.previous_main_window]() {
-      SwitchToMainWindow(window);
+    // dialogs belong to the screen they were opened on
+    CloseAllDialogsImmediately();
+    s_locals.screen_stack.clear();
+  }
 
-      // return stack is only one deep
-      s_locals.previous_main_window = window;
+  s_locals.screens_visible = !s_locals.screen_stack.empty();
+  FinishScreenSwitch();
+}
+
+void FullscreenUI::SwitchToMainWindow(MainWindowType type)
+{
+  // avoid a race where if we shutdown with achievements up, we end up back at the pause menu
+  if (!VideoThread::HasGPUBackend() && (type == MainWindowType::PauseMenu || type >= MainWindowType::Achievements))
+  {
+    WARNING_LOG("Trying to switch to main window requiring system without one");
+    return;
+  }
+
+  SwitchToScreen(CreateScreen(type));
+}
+
+void FullscreenUI::ReturnToPreviousWindow(TransitionEffect effect)
+{
+  if (s_locals.screen_stack.size() < 2)
+  {
+    // if we're coming from a pause menu, we need to release the pause
+    if (VideoThread::HasGPUBackend())
+      ClosePauseMenu(effect);
+    else
+      ReturnToMainWindow(effect);
+  }
+  else
+  {
+    // Screens can call this on consecutive frames before the transition completes, only pop the one that asked.
+    BeginTransition(effect, DEFAULT_TRANSITION_TIME, [serial = s_locals.screen_stack.back()->GetSerial()]() {
+      // something else could have changed the stack in the meantime
+      if (s_locals.screen_stack.size() < 2)
+        return;
+      if (s_locals.screen_stack.back()->GetSerial() != serial)
+        return;
+
+      BeginScreenSwitch();
+      s_locals.screen_stack.pop_back();
+      FinishScreenSwitch();
+      s_locals.screen_stack.back()->OnReturnedTo();
     });
   }
 }
@@ -629,8 +769,7 @@ void FullscreenUI::ReturnToMainWindow(TransitionEffect effect)
 void FullscreenUI::ReturnToMainWindow(TransitionEffect effect, float transition_time)
 {
   BeginTransition(effect, transition_time, []() {
-    s_locals.previous_main_window = MainWindowType::None;
-    s_locals.toggled_main_window = MainWindowType::None;
+    CloseAllDialogsImmediately();
     s_locals.current_pause_submenu = PauseSubMenu::None;
     s_locals.has_pending_window_switch = false;
 
@@ -640,10 +779,12 @@ void FullscreenUI::ReturnToMainWindow(TransitionEffect effect, float transition_
     }
     else
     {
+      // the game list goes on top of the landing page, so backing out of it returns there
+      s_locals.screens_visible = false;
+      s_locals.screen_stack.clear();
+      SwitchToMainWindow(MainWindowType::Landing);
       if (ShouldOpenToGameList())
         SwitchToGameList();
-      else
-        SwitchToMainWindow(MainWindowType::Landing);
     }
   });
 }
@@ -668,10 +809,9 @@ void FullscreenUI::Shutdown()
 
   SoundEffectManager::Shutdown();
 
-  s_locals.current_main_window = MainWindowType::None;
+  s_locals.screens_visible = false;
+  s_locals.screen_stack.clear();
   s_locals.current_pause_submenu = PauseSubMenu::None;
-  s_locals.previous_main_window = MainWindowType::None;
-  s_locals.toggled_main_window = MainWindowType::None;
   s_locals.was_paused_on_quick_menu_open = false;
   s_locals.has_pending_window_switch = false;
 
@@ -707,45 +847,20 @@ void FullscreenUI::Render()
     return;
 
   // draw background before any overlays
-  if (!VideoThread::HasGPUBackend() && s_locals.current_main_window != MainWindowType::None)
+  if (s_locals.screens_visible && !VideoThread::HasGPUBackend())
     DrawBackground();
 
   BeginLayout();
 
-  switch (s_locals.current_main_window)
+  if (Screen* const screen = GetCurrentScreen())
   {
-    case MainWindowType::Landing:
-      DrawLandingWindow();
-      break;
-    case MainWindowType::StartGame:
-      DrawStartGameWindow();
-      break;
-    case MainWindowType::Exit:
-      DrawExitWindow();
-      break;
-    case MainWindowType::GameList:
-      DrawGameListWindow();
-      break;
-    case MainWindowType::Settings:
-      DrawSettingsWindow();
-      break;
-    case MainWindowType::PauseMenu:
-      DrawPauseMenu();
-      break;
-    case MainWindowType::SaveStateSelector:
-      DrawSaveStateSelector();
-      break;
-    case MainWindowType::Achievements:
-      DrawAchievementsWindow();
-      break;
-    case MainWindowType::Leaderboards:
-      DrawLeaderboardsWindow();
-      break;
-    case MainWindowType::Rewind:
-      DrawRewindWindow();
-      break;
-    default:
-      break;
+    screen->Draw();
+
+    if (GetTransitionState() != TransitionState::Starting && !AreAnyDialogsOpen())
+    {
+      // Skip Back if the screen started a transition this frame, e.g. to close itself, so it doesn't switch twice.
+      screen->HandleBack();
+    }
   }
 
   EndLayout();
@@ -855,17 +970,19 @@ void FullscreenUI::DoStartPath(std::string path, std::string state, std::optiona
         {
           fmt::format_to(std::back_inserter(message), "\n\n{}",
                          TRANSLATE_SV("System", "Do you want to install a BIOS file now?"));
-          OpenConfirmMessageDialog(ICON_EMOJI_NO_ENTRY_SIGN, std::move(title), std::move(message), [](bool result) {
+          OpenConfirmMessageDialog(0, ICON_EMOJI_NO_ENTRY_SIGN, std::move(title), std::move(message), [](bool result) {
             if (result)
               StartInstallBIOS();
           });
         }
         else
         {
-          OpenInfoMessageDialog(ICON_EMOJI_NO_ENTRY_SIGN, std::move(title), std::move(message));
+          OpenInfoMessageDialog(0, ICON_EMOJI_NO_ENTRY_SIGN, std::move(title), std::move(message));
         }
 
+        // the screens from before the boot are kept, the selector closes itself with an empty list
         ClearSaveStateEntryList();
+
         UpdateRunIdleState();
       });
     }
@@ -897,7 +1014,7 @@ void FullscreenUI::DoResume()
 
 void FullscreenUI::DoStartFile()
 {
-  OpenFileSelector(FSUI_ICONVSTR(ICON_EMOJI_OPTICAL_DISK, "Select Disc Image"), GetDiscImageFilters(), {},
+  OpenFileSelector(0, FSUI_ICONVSTR(ICON_EMOJI_OPTICAL_DISK, "Select Disc Image"), GetDiscImageFilters(), {},
                    [](const std::string& path) {
                      if (!path.empty())
                        DoStartPath(path);
@@ -936,7 +1053,7 @@ void FullscreenUI::DoStartDisc()
     options.emplace_back(std::move(name), false);
     paths.push_back(std::move(path));
   }
-  OpenChoiceDialog(FSUI_ICONVSTR(ICON_FA_COMPACT_DISC, "Select Disc Drive"), false, std::move(options),
+  OpenChoiceDialog(0, FSUI_ICONVSTR(ICON_FA_COMPACT_DISC, "Select Disc Drive"), false, std::move(options),
                    [paths = std::move(paths)](s32 index, const std::string&, bool) mutable {
                      if (index < 0)
                        return;
@@ -962,7 +1079,7 @@ void FullscreenUI::ConfirmWithSafetyCheck(std::string action, bool check_achieve
       if (was_saving)
       {
         OpenConfirmMessageDialog(
-          ICON_EMOJI_WARNING, FSUI_ICONVSTR(ICON_PF_MEMORY_CARD, "Memory Card Busy"),
+          0, ICON_EMOJI_WARNING, FSUI_ICONVSTR(ICON_PF_MEMORY_CARD, "Memory Card Busy"),
           fmt::format(
             FSUI_FSTR("WARNING: Your game is still saving to the memory card. Continuing to {0} may IRREVERSIBLY "
                       "DESTROY YOUR MEMORY CARD. We recommend resuming your game and waiting 5 seconds for it to "
@@ -977,7 +1094,7 @@ void FullscreenUI::ConfirmWithSafetyCheck(std::string action, bool check_achieve
       else
       {
         OpenConfirmMessageDialog(
-          ICON_EMOJI_WARNING, FSUI_ICONVSTR(ICON_FA_TROPHY, "Achievement Unlocks Unconfirmed"),
+          0, ICON_EMOJI_WARNING, FSUI_ICONVSTR(ICON_FA_TROPHY, "Achievement Unlocks Unconfirmed"),
           fmt::format(FSUI_FSTR("{0} achievement unlocks have not been confirmed by the server. Continuing to {1} will "
                                 "result in loss of these unlocks. Once network connectivity has been re-established, "
                                 "these unlocks will be confirmed automatically.\n\nDo you want to {1} anyway?"),
@@ -1032,7 +1149,7 @@ void FullscreenUI::DoToggleFastForward()
 void FullscreenUI::StartChangeDiscFromFile(bool return_to_game)
 {
   OpenFileSelector(
-    FSUI_ICONVSTR(ICON_FA_COMPACT_DISC, "Select Disc Image"), GetDiscImageFilters(),
+    0, FSUI_ICONVSTR(ICON_FA_COMPACT_DISC, "Select Disc Image"), GetDiscImageFilters(),
     std::string(Path::GetDirectory(VideoThread::GetGamePath())), [return_to_game](const std::string& path) {
       if (path.empty())
       {
@@ -1046,7 +1163,7 @@ void FullscreenUI::StartChangeDiscFromFile(bool return_to_game)
         {
           if (!GameList::IsScannableFilename(path))
           {
-            OpenInfoMessageDialog(ICON_EMOJI_NO_ENTRY_SIGN, FSUI_STR("Error"),
+            OpenInfoMessageDialog(0, ICON_EMOJI_NO_ENTRY_SIGN, FSUI_STR("Error"),
                                   fmt::format(FSUI_FSTR("{} is not a valid disc image."), Path::GetFileName(path)));
             if (return_to_game)
               UnpauseForMenuClose();
@@ -1115,7 +1232,7 @@ void FullscreenUI::BeginChangeDiscOnCoreThread(bool return_to_game)
     VideoThread::RunOnThread([options = std::move(options), entries = std::move(entries), return_to_game]() mutable {
       Initialize();
       OpenChoiceDialog(
-        FSUI_ICONVSTR(ICON_FA_COMPACT_DISC, "Select Disc Image"), false, std::move(options),
+        0, FSUI_ICONVSTR(ICON_FA_COMPACT_DISC, "Select Disc Image"), false, std::move(options),
         [entries = std::move(entries), return_to_game](s32 index, const std::string& title, bool checked) mutable {
           if (index == 0)
           {
@@ -1588,7 +1705,7 @@ void FullscreenUI::DrawLandingWindow()
     if (ImGui::IsKeyPressed(ImGuiKey_GamepadBack, false) || ImGui::IsKeyPressed(ImGuiKey_F1, false))
     {
       EnqueueSoundEffect(SFX_NAV_ACTIVATE);
-      OpenCustomDialog("##about_duckstation", LAYOUT_LARGE_POPUP_PADDING, LAYOUT_LARGE_POPUP_ROUNDING,
+      OpenCustomDialog(0, "##about_duckstation", LAYOUT_LARGE_POPUP_PADDING, LAYOUT_LARGE_POPUP_ROUNDING,
                        ImVec2(1100.0f, 0.0f), ImVec2(0.0f, 400.0f), &DrawAboutWindow);
     }
     else if (ImGui::IsKeyPressed(ImGuiKey_GamepadStart, false) || ImGui::IsKeyPressed(ImGuiKey_F3, false))
@@ -1658,7 +1775,7 @@ void FullscreenUI::DrawStartGameWindow()
                                       FSUI_VSTR("Return to the previous menu.")) ||
         (!AreAnyDialogsOpen() && WantsToCloseMenu()))
     {
-      BeginTransition([]() { SwitchToMainWindow(MainWindowType::Landing); });
+      ReturnToPreviousWindow();
     }
   }
   EndHorizontalMenu();
@@ -1705,7 +1822,7 @@ void FullscreenUI::DrawExitWindow()
                                       FSUI_VSTR("Return to the previous menu.")) ||
         WantsToCloseMenu())
     {
-      BeginTransition([]() { SwitchToMainWindow(MainWindowType::Landing); });
+      ReturnToPreviousWindow();
     }
 
     if (UserThemeableHorizontalButton("fullscreenui/exit.png", "fullscreenui/exit.svg", FSUI_VSTR("Exit DuckStation"),
@@ -1733,8 +1850,7 @@ float FullscreenUI::GetBackgroundAlpha()
   if (VideoThread::HasGPUBackend())
   {
     // reduce background opacity when changing postfx settings
-    if (s_locals.current_main_window == MainWindowType::Settings &&
-        GetCurrentSettingsPage() == SettingsPage::PostProcessing)
+    if (GetCurrentMainWindow() == MainWindowType::Settings && GetCurrentSettingsPage() == SettingsPage::PostProcessing)
     {
       return 0.50f;
     }
@@ -2177,6 +2293,21 @@ void FullscreenUI::OpenSaveStateSelector(const std::string& serial, const std::s
   }
 }
 
+void FullscreenUI::RefreshSaveStateSelector()
+{
+  // Only reached in-game, by restoring a hidden selector. The game or its states may have changed since.
+  Host::RunOnCoreThread([serial = VideoThread::GetGameSerial(), is_loading = s_locals.save_state_selector_loading]() {
+    std::optional<ExtendedSaveStateInfo> undo_state;
+    if (is_loading)
+      undo_state = System::GetUndoSaveStateInfo();
+    VideoThread::RunOnThread([serial = std::move(serial), undo_state = std::move(undo_state), is_loading]() mutable {
+      // The selector closes itself if the list ends up empty.
+      if (GetCurrentMainWindow() == MainWindowType::SaveStateSelector)
+        PopulateSaveStateListEntries(serial, std::move(undo_state), is_loading);
+    });
+  });
+}
+
 void FullscreenUI::DrawSaveStateSelector()
 {
   static constexpr auto do_load_state = [](const SaveStateListEntry& entry) {
@@ -2344,7 +2475,7 @@ void FullscreenUI::DrawSaveStateSelector()
           options.emplace_back(FSUI_ICONVSTR(ICON_FA_SQUARE_XMARK, "Close Menu"), false);
 
           OpenChoiceDialog(
-            std::move(title), false, std::move(options),
+            0, std::move(title), false, std::move(options),
             [i](s32 index, const std::string& title, bool checked) mutable {
               if (index < 0 || i >= s_locals.save_state_selector_slots.size())
                 return;
@@ -2463,7 +2594,7 @@ bool FullscreenUI::OpenLoadStateSelectorForGameResume(const GameList::Entry* ent
       return false;
 
     OpenConfirmMessageDialog(
-      ICON_EMOJI_NO_ENTRY_SIGN, FSUI_ICONVSTR(ICON_FA_FOLDER_OPEN, "Load Resume State"),
+      0, ICON_EMOJI_NO_ENTRY_SIGN, FSUI_ICONVSTR(ICON_FA_FOLDER_OPEN, "Load Resume State"),
       fmt::format(
         FSUI_FSTR("A resume save state was found for this game, but it is corrupted and cannot be loaded:\n\n{}\n\n"
                   "Do you want to delete the save state and boot the game anyway?"),
@@ -2493,7 +2624,7 @@ bool FullscreenUI::OpenLoadStateSelectorForGameResume(const GameList::Entry* ent
 
 void FullscreenUI::OpenResumeStateSelector()
 {
-  OpenCustomDialog("##resume_state_selector", 30.0f, 40.0f, ImVec2(850.0f, 0.0f), ImVec2(0.0f, 300.0f),
+  OpenCustomDialog(0, "##resume_state_selector", 30.0f, 40.0f, ImVec2(850.0f, 0.0f), ImVec2(0.0f, 300.0f),
                    &DrawResumeStateSelector, &ClearSaveStateEntryList);
 }
 
@@ -2685,7 +2816,7 @@ void FullscreenUI::DrawRewindWindow()
   if (available_slots == 0) [[unlikely]]
   {
     ClearRewindScreenshotCache();
-    ClosePauseMenuImmediately();
+    ClosePauseMenu();
     return;
   }
 

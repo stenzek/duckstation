@@ -26,9 +26,10 @@ bool HasActiveWindow();
 bool HasActiveOrPendingWindow();
 void CheckForConfigChanges(const GPUSettings& old_settings);
 void OnSystemStarting();
+void OnSystemStarted();
 void OnSystemPaused();
 void OnSystemResumed();
-void OnSystemDestroyed();
+void OnSystemDestroyed(bool boot_failed);
 
 /// Loads settings from the settings interface.
 void UpdateWidgetsSettings();

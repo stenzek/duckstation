@@ -185,7 +185,7 @@ void FullscreenUI::SetGameListSortColumn(GameList::Column column)
 
 void FullscreenUI::DoSetCoverImage(std::string entry_path)
 {
-  OpenFileSelector(FSUI_ICONVSTR(ICON_FA_IMAGE, "Set Cover Image"), GetImageFilters(), EmuFolders::Covers,
+  OpenFileSelector(0, FSUI_ICONVSTR(ICON_FA_IMAGE, "Set Cover Image"), GetImageFilters(), EmuFolders::Covers,
                    [entry_path = std::move(entry_path)](std::string path) {
                      if (path.empty())
                        return;
@@ -200,7 +200,7 @@ void FullscreenUI::DoSetCoverImage(std::string entry_path)
                      if (!existing_path.empty())
                      {
                        OpenConfirmMessageDialog(
-                         ICON_EMOJI_WARNING, FSUI_ICONVSTR(ICON_FA_IMAGE, "Set Cover Image"),
+                         0, ICON_EMOJI_WARNING, FSUI_ICONVSTR(ICON_FA_IMAGE, "Set Cover Image"),
                          FSUI_STR("A cover already exists for this game. Are you sure that you want to overwrite it?"),
                          [path = std::move(path), existing_path = std::move(existing_path),
                           new_path = std::move(new_path)](bool result) {
@@ -302,8 +302,7 @@ void FullscreenUI::DrawGameListWindow()
   {
     if (PageHeaderBackButton())
     {
-      BeginTransition(TransitionEffect::ZoomOut, DEFAULT_TRANSITION_TIME,
-                      []() { SwitchToMainWindow(MainWindowType::Landing); });
+      ReturnToPreviousWindow(TransitionEffect::ZoomOut);
     }
 
     PageHeaderTitle(FSUI_VSTR("Library"));
@@ -402,7 +401,7 @@ void FullscreenUI::DrawGameListWindow()
         options.emplace_back(GameList::GetColumnDisplayName(static_cast<GameList::Column>(i)),
                              static_cast<u32>(s_game_list_locals.sort_column) == i);
       }
-      OpenChoiceDialog(FSUI_ICONVSTR(ICON_FA_SORT, "Sort By"), false, std::move(options),
+      OpenChoiceDialog(0, FSUI_ICONVSTR(ICON_FA_SORT, "Sort By"), false, std::move(options),
                        [](s32 index, const std::string& title, bool checked) {
                          if (index >= 0)
                            SetGameListSortColumn(static_cast<GameList::Column>(index));
@@ -599,8 +598,7 @@ void FullscreenUI::DrawGameList(const ImVec2& heading_size)
 
   if (!AreAnyDialogsOpen() && WantsToCloseMenu())
   {
-    BeginTransition(TransitionEffect::ZoomOut, DEFAULT_TRANSITION_TIME,
-                    []() { SwitchToMainWindow(MainWindowType::Landing); });
+    ReturnToPreviousWindow(TransitionEffect::ZoomOut);
   }
 
   const auto& entries = s_game_list_locals.game_list_sorted_entries;
@@ -953,8 +951,7 @@ void FullscreenUI::DrawGameGrid(const ImVec2& heading_size)
 
   if (ImGui::IsWindowFocused() && WantsToCloseMenu())
   {
-    BeginTransition(TransitionEffect::ZoomOut, DEFAULT_TRANSITION_TIME,
-                    []() { SwitchToMainWindow(MainWindowType::Landing); });
+    ReturnToPreviousWindow(TransitionEffect::ZoomOut);
   }
 
   ResetFocusHere();
@@ -1141,8 +1138,7 @@ void FullscreenUI::DrawGameCarousel(const ImVec2& heading_size)
 
   if (ImGui::IsWindowFocused() && WantsToCloseMenu())
   {
-    BeginTransition(TransitionEffect::ZoomOut, DEFAULT_TRANSITION_TIME,
-                    []() { SwitchToMainWindow(MainWindowType::Landing); });
+    ReturnToPreviousWindow(TransitionEffect::ZoomOut);
   }
 
   ImGuiWindow* const window = ImGui::GetCurrentWindow();
@@ -1607,9 +1603,9 @@ void FullscreenUI::HandleGameListOptions(const GameList::Entry* entry)
       {FSUI_ICONSTR(ICON_FA_TAGS, "Categories"), false},
     };
 
-    const GameDatabase::DiscSetEntry* dsentry = entry->dbentry->disc_set;
-    OpenChoiceDialog(entry->GetDisplayTitle(s_game_list_locals.localized_titles), false, std::move(options),
-                     [dsentry, entry_path = entry->path](s32 index, const std::string& title, bool checked) mutable {
+    OpenChoiceDialog(0, entry->GetDisplayTitle(s_game_list_locals.localized_titles), false, std::move(options),
+                     [dsentry = entry->dbentry->disc_set, entry_path = entry->path](s32 index, const std::string& title,
+                                                                                    bool checked) mutable {
                        switch (index)
                        {
                          case 0: // Open Game Properties
@@ -1657,7 +1653,7 @@ void FullscreenUI::HandleGameListOptions(const GameList::Entry* entry)
       {FSUI_ICONSTR(ICON_FA_TAGS, "Categories"), false},
     };
 
-    OpenChoiceDialog(entry->GetDisplayTitle(s_game_list_locals.localized_titles), false, std::move(options),
+    OpenChoiceDialog(0, entry->GetDisplayTitle(s_game_list_locals.localized_titles), false, std::move(options),
                      [entry_path = entry->path, entry_serial = entry->serial](s32 index, const std::string& title,
                                                                               bool checked) mutable {
                        switch (index)
@@ -1716,7 +1712,7 @@ void FullscreenUI::HandleGameListOptions(const GameList::Entry* entry)
       {FSUI_ICONSTR(ICON_FA_TAGS, "Categories"), false},
     };
 
-    OpenChoiceDialog(entry->GetDisplayTitle(s_game_list_locals.localized_titles), false, std::move(options),
+    OpenChoiceDialog(0, entry->GetDisplayTitle(s_game_list_locals.localized_titles), false, std::move(options),
                      [entry_path = entry->path](s32 index, const std::string& title, bool checked) mutable {
                        switch (index)
                        {
@@ -1792,7 +1788,7 @@ void FullscreenUI::OpenGameListCategoriesDialog(std::string entry_path)
   }
 
   options.emplace_back(FSUI_ICONSTR(ICON_FA_PLUS, "New Category"), false);
-  OpenChoiceDialog(FSUI_ICONVSTR(ICON_FA_TAGS, "Categories"), true, std::move(options),
+  OpenChoiceDialog(0, FSUI_ICONVSTR(ICON_FA_TAGS, "Categories"), true, std::move(options),
                    [entry_path = std::move(entry_path), names = std::move(names)](s32 index, const std::string& title,
                                                                                   bool checked) mutable {
                      if (index < 0)
@@ -1811,7 +1807,7 @@ void FullscreenUI::OpenGameListCategoriesDialog(std::string entry_path)
 
 void FullscreenUI::OpenGameListNewCategoryDialog(std::string entry_path)
 {
-  OpenInputStringDialog(FSUI_ICONSTR(ICON_FA_TAGS, "New Category"),
+  OpenInputStringDialog(0, FSUI_ICONSTR(ICON_FA_TAGS, "New Category"),
                         FSUI_STR("Enter the name of the new category for this game."), FSUI_STR("Name:"),
                         FSUI_ICONSTR(ICON_FA_CHECK, "Create"), std::string(),
                         [entry_path = std::move(entry_path)](std::string name) {
@@ -1839,7 +1835,7 @@ void FullscreenUI::OpenGameListCategoryFilterDialog()
     }
   }
 
-  OpenChoiceDialog(FSUI_ICONVSTR(ICON_FA_TAGS, "Show Category"), false, std::move(options),
+  OpenChoiceDialog(0, FSUI_ICONVSTR(ICON_FA_TAGS, "Show Category"), false, std::move(options),
                    [names = std::move(names)](s32 index, const std::string& title, bool checked) {
                      if (index < 0)
                        return;
@@ -1902,7 +1898,8 @@ void FullscreenUI::HandleSelectDiscForDiscSet(const GameDatabase::DiscSetEntry* 
   options.emplace_back(FSUI_ICONVSTR(ICON_FA_SQUARE_XMARK, "Close Menu"), false);
 
   const GameList::Entry* dsgentry = GameList::GetEntryForPath(dsentry->GetSaveTitle());
-  OpenChoiceDialog(fmt::format(FSUI_FSTR("Select Disc for {}"),
+  OpenChoiceDialog(0,
+                   fmt::format(FSUI_FSTR("Select Disc for {}"),
                                dsgentry ? dsgentry->GetDisplayTitle(s_game_list_locals.localized_titles) :
                                           dsentry->GetDisplayTitle(s_game_list_locals.localized_titles)),
                    false, std::move(options),

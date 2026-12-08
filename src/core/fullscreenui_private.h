@@ -11,7 +11,7 @@ namespace GameList {
 enum class EntryType : u8;
 enum class IconSource : u8;
 struct Entry;
-}
+} // namespace GameList
 
 namespace FullscreenUI {
 
@@ -54,9 +54,46 @@ enum class SettingsPage : u8
 // Utility
 //////////////////////////////////////////////////////////////////////////
 
+/// A screen on the main window stack. Only the top screen is drawn.
+class Screen
+{
+public:
+  explicit Screen(MainWindowType type);
+  virtual ~Screen();
+
+  ALWAYS_INLINE MainWindowType GetType() const { return m_type; }
+
+  /// Identifies the screen as the owner of its dialogs.
+  ALWAYS_INLINE u32 GetSerial() const { return m_serial; }
+
+  virtual void Draw() = 0;
+
+  /// Called after Draw() each frame when no dialog is open. By default, returns to the previous window when Back is
+  /// pressed. Doesn't check for Back unless it handles it, since WantsToCloseMenu() tracks the button state.
+  virtual void HandleBack();
+
+  /// Called when the screen is on top again, after the screen above it was closed or the stack was restored. Lists
+  /// which depend on the running game should be rebuilt here, since it may have changed.
+  virtual void OnReturnedTo();
+
+protected:
+  /// Callbacks may capture this, they're dropped if the screen is destroyed before they run.
+  void BeginTransition(TransitionEffect effect, float time, TransitionStartCallback func);
+
+private:
+  u32 m_serial;
+  MainWindowType m_type;
+};
+
 MainWindowType GetCurrentMainWindow();
+Screen* GetCurrentScreen();
+void SetScreensVisible(bool visible);
 bool SetPendingMainWindowSwitch();
-bool CanCurrentMainWindowStack();
+
+/// Pushes a screen, replacing any hidden stack. Does nothing if the same screen type is already visible.
+/// Passing null clears the stack.
+/// Must not be called while a screen is drawing, use a transition instead.
+void SwitchToScreen(std::unique_ptr<Screen> screen);
 void SwitchToMainWindow(MainWindowType type);
 void ReturnToMainWindow(TransitionEffect effect = TransitionEffect::Fade);
 void ReturnToMainWindow(TransitionEffect effect, float transition_time);
