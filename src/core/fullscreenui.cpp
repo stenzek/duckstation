@@ -615,8 +615,7 @@ std::unique_ptr<FullscreenUI::Screen> FullscreenUI::CreateScreen(MainWindowType 
       draw_function = &DrawExitWindow;
       break;
     case MainWindowType::GameList:
-      draw_function = &DrawGameListWindow;
-      break;
+      return CreateGameListScreen();
     case MainWindowType::Settings:
       draw_function = &DrawSettingsWindow;
       break;
