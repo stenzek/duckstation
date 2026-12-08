@@ -142,10 +142,6 @@ Do you want to enable hardcore mode?</source>
 <context>
     <name>AchievementSettingsWidget</name>
     <message>
-        <source>Enable Achievements</source>
-        <translation>Увімкнути досягнення</translation>
-    </message>
-    <message>
         <source>Track Unpromoted Achievements</source>
         <translation>Відстежувати неофіційні досягнення</translation>
     </message>
@@ -186,6 +182,10 @@ Do you want to enable hardcore mode?</source>
         <translation>Розташування сповіщень:</translation>
     </message>
     <message>
+        <source>Enable Achievement Tracking</source>
+        <translation>Увімкнути відстеження досягнень</translation>
+    </message>
+    <message>
         <source>Notification Size:</source>
         <translation>Розмір сповіщень:</translation>
     </message>
@@ -212,6 +212,10 @@ Do you want to enable hardcore mode?</source>
     <message>
         <source>Indicator Size:</source>
         <translation>Розмір індикаторів:</translation>
+    </message>
+    <message>
+        <source>Rich Presence Monitor</source>
+        <translation>Монітор Rich Presence</translation>
     </message>
     <message>
         <source>Login...</source>
@@ -248,10 +252,6 @@ Do you want to enable hardcore mode?</source>
     <message>
         <source>Unchecked</source>
         <translation>Вимкнено</translation>
-    </message>
-    <message>
-        <source>When enabled and logged in, DuckStation will scan for achievements on startup.</source>
-        <translation>Якщо увімкнено та виконано вхід, DuckStation шукатиме досягнення під час запуску.</translation>
     </message>
     <message>
         <source>Test Unpromoted Achievements</source>
@@ -292,6 +292,10 @@ Do you want to enable hardcore mode?</source>
     <message>
         <source> seconds</source>
         <translation> сек.</translation>
+    </message>
+    <message>
+        <source>When enabled and logged in, DuckStation will scan for achievements when starting a game, and track your progress.</source>
+        <translation>Якщо цей параметр увімкнено й ви ввійшли в обліковий запис, DuckStation перевірятиме наявність досягнень під час запуску гри та відстежуватиме ваш поступ.</translation>
     </message>
     <message>
         <source>Checked</source>
@@ -402,6 +406,10 @@ Do you want to enable hardcore mode?</source>
         <translation>Відображає сповіщення у вибраному місці при зміні прогресу вимірюваного досягнення.</translation>
     </message>
     <message>
+        <source>Always displays the current RetroAchievements rich presence string in the indicator area.</source>
+        <translation>Завжди відображає поточний текст Rich Presence від RetroAchievements в області індикаторів.</translation>
+    </message>
+    <message>
         <source>Use OSD Scale</source>
         <translation>Використовувати масштаб OSD</translation>
     </message>
@@ -418,10 +426,16 @@ Do you want to enable hardcore mode?</source>
         <translation>Режим «Хардкор» не буде активовано до перезапуску гри. Бажаєте перезапустити гру зараз?</translation>
     </message>
     <message>
-        <source>Logged in as %1
-Token generated %2</source>
-        <translation>Виконано вхід як %1
-Токен згенеровано %2</translation>
+        <source>Logged in as %1</source>
+        <translation>Ви ввійшли як %1</translation>
+    </message>
+    <message>
+        <source>Token generated %1</source>
+        <translation>Час створення токена: %1</translation>
+    </message>
+    <message>
+        <source>Create an account or log in to use RetroAchievements.</source>
+        <translation>Створіть обліковий запис або ввійдіть, щоб користуватися RetroAchievements.</translation>
     </message>
     <message>
         <source>Logout</source>
@@ -1050,14 +1064,6 @@ This session will start in offline mode.</source>
         <translation>Налаштування інтерфейсу</translation>
     </message>
     <message>
-        <source>Show Frame Number</source>
-        <translation>Показати номер кадру</translation>
-    </message>
-    <message>
-        <source>Rich Presence Monitor</source>
-        <translation>Монітор Rich Presence</translation>
-    </message>
-    <message>
         <source>Test Achievements Offline Mode</source>
         <translation>Тестувати автономний режим досягнень</translation>
     </message>
@@ -1078,6 +1084,22 @@ This session will start in offline mode.</source>
         <translation> секторів</translation>
     </message>
     <message>
+        <source>Emulation Settings</source>
+        <translation>Налаштування емуляції</translation>
+    </message>
+    <message>
+        <source>Save State Compression:</source>
+        <translation>Стиснення збережених станів:</translation>
+    </message>
+    <message>
+        <source>Pause On Start</source>
+        <translation>Пауза під час запуску</translation>
+    </message>
+    <message>
+        <source>Auto-Enable PGXP Patches</source>
+        <translation>Автоматично вмикати патчі PGXP</translation>
+    </message>
+    <message>
         <source>Physical Disc Drive Speed:</source>
         <translation>Швидкість фізичного дисковода:</translation>
     </message>
@@ -1092,6 +1114,10 @@ This session will start in offline mode.</source>
     <message>
         <source>Ignore Physical Disc Drive Subcode</source>
         <translation>Ігнорувати підканал фізичного дисковода</translation>
+    </message>
+    <message>
+        <source>Allow Booting Without Subchannel</source>
+        <translation>Дозволити запуск без даних підканалів</translation>
     </message>
     <message>
         <source>Web Cache</source>
@@ -1174,14 +1200,6 @@ This session will start in offline mode.</source>
         <translation>Показує рядок меню налагодження з додатковою статистикою та швидкими налаштуваннями.</translation>
     </message>
     <message>
-        <source>Always displays the current RetroAchievements rich presence string in the indicator area.</source>
-        <translation>Завжди відображає поточний рядок Rich Presence RetroAchievements в області індикаторів.</translation>
-    </message>
-    <message>
-        <source>Shows the number of the current frame in the top-right corner of the display.</source>
-        <translation>Відображає номер поточного кадру у верхньому правому кутку екрана.</translation>
-    </message>
-    <message>
         <source>Readahead Sectors</source>
         <translation>Кількість секторів для попереднього читання</translation>
     </message>
@@ -1200,6 +1218,30 @@ This session will start in offline mode.</source>
     <message>
         <source>Physical Disc Drive Speed</source>
         <translation>Швидкість фізичного дисковода</translation>
+    </message>
+    <message>
+        <source>Save State Compression</source>
+        <translation>Стиснення збережених станів</translation>
+    </message>
+    <message>
+        <source>Reduces the size of save states by compressing the data before saving.</source>
+        <translation>Зменшує розмір збережених станів, стискаючи дані перед збереженням.</translation>
+    </message>
+    <message>
+        <source>Pauses the emulator when a game is started.</source>
+        <translation>Призупиняє емулятор під час запуску гри.</translation>
+    </message>
+    <message>
+        <source>Checked</source>
+        <translation>Позначено</translation>
+    </message>
+    <message>
+        <source>Automatically enables game patches made for PGXP, when available and PGXP is turned on.</source>
+        <translation>Автоматично вмикає доступні патчі для ігор, створені для PGXP, якщо PGXP увімкнено.</translation>
+    </message>
+    <message>
+        <source>Allows booting libcrypt-protected games without the required subchannel data, such as an SBI file. These games will not run correctly.</source>
+        <translation>Дозволяє запускати ігри із захистом LibCrypt без потрібних даних підканалів, наприклад без файлу SBI. Ці ігри працюватимуть некоректно.</translation>
     </message>
     <message>
         <source>8x</source>
@@ -1887,6 +1929,16 @@ This session will start in offline mode.</source>
         <translation>Гучність перемотування</translation>
     </message>
     <message>
+        <source>CD Audio Volume</source>
+        <comment>settings_cd_audio_volume</comment>
+        <translation>Гучність звуку з CD</translation>
+    </message>
+    <message>
+        <source>Controls the volume of CD-DA and XA audio from the CD-ROM, relative to the rest of the game&apos;s audio.</source>
+        <comment>settings_summary_cd_audio_volume</comment>
+        <translation>Регулює гучність звуку CD-DA та XA з CD-ROM відносно решти звуків гри.</translation>
+    </message>
+    <message>
         <source>Auto-Hide Touchscreen Controller</source>
         <comment>settings_auto_hide_touchscreen_controller</comment>
         <translation>Автоматично приховувати сенсорний контролер</translation>
@@ -1965,6 +2017,11 @@ This session will start in offline mode.</source>
         <source>Show Frame Times</source>
         <comment>settings_show_frame_times</comment>
         <translation>Показати час кадрів</translation>
+    </message>
+    <message>
+        <source>Shows a visual history of frame times in the top-right corner of the display.</source>
+        <comment>settings_summary_show_frame_times</comment>
+        <translation>Показує графік тривалості останніх кадрів у верхньому правому куті екрана.</translation>
     </message>
     <message>
         <source>Please wait…</source>
@@ -3940,11 +3997,6 @@ Current Binding: %s</source>
         <translation>Показує індикатори при роботі поза звичайними параметрами (наприклад, під час перемотування вперед).</translation>
     </message>
     <message>
-        <source>Shows a visual history of frame times in the upper-left corner of the display.</source>
-        <comment>settings_summary_show_frame_times</comment>
-        <translation>Відображає візуальну історію часу кадрів у верхньому лівому кутку екрана.</translation>
-    </message>
-    <message>
         <source>Show Frame Number</source>
         <comment>settings_show_frame_number</comment>
         <translation>Показати номер кадру</translation>
@@ -4098,6 +4150,11 @@ Current Binding: %s</source>
         <source>Are you sure you want to delete %s? This cannot be undone.</source>
         <comment>local_game_storage_delete_confirm</comment>
         <translation>Ви впевнені, що хочете видалити %s? Цю дію неможливо скасувати.</translation>
+    </message>
+    <message>
+        <source>Surround Decoding</source>
+        <comment>settings_category_audio_surround</comment>
+        <translation>Декодування об’ємного звуку</translation>
     </message>
     <message>
         <source>On-Screen Messages</source>
@@ -5800,6 +5857,21 @@ Are you sure you want to continue?</source>
         <translation>Вимикає всі патчі, які наразі ввімкнено для цієї гри.</translation>
     </message>
     <message>
+        <source>Compatibility Patches</source>
+        <comment>patch_codes_compatibility_patches</comment>
+        <translation>Патчі сумісності</translation>
+    </message>
+    <message>
+        <source>These patches are enabled automatically when needed.</source>
+        <comment>patch_codes_compatibility_patches_automatic</comment>
+        <translation>Ці патчі вмикаються автоматично за потреби.</translation>
+    </message>
+    <message>
+        <source>Automatic enabling is turned off, so these patches must be enabled manually.</source>
+        <comment>patch_codes_compatibility_patches_manual</comment>
+        <translation>Автоматичне ввімкнення вимкнено, тому ці патчі потрібно вмикати вручну.</translation>
+    </message>
+    <message>
         <source>Author: %1$s</source>
         <comment>patch_codes_author</comment>
         <translation>Автор: %1$s</translation>
@@ -6093,6 +6165,46 @@ Are you sure you want to continue?</source>
         <source>When enabled, the minimum supported output latency will be used for the host API.</source>
         <comment>settings_summary_output_latency_minimal</comment>
         <translation>Якщо увімкнено, для API хоста використовуватиметься мінімальна підтримувана затримка виведення.</translation>
+    </message>
+    <message>
+        <source>Speaker Layout</source>
+        <comment>settings_surround_mode</comment>
+        <translation>Конфігурація динаміків</translation>
+    </message>
+    <message>
+        <source>Decodes matrix-encoded surround from the stereo output to quadraphonic or 5.1 speakers.</source>
+        <comment>settings_summary_surround_mode</comment>
+        <translation>Декодує матрично закодований об’ємний звук зі стереовиходу для відтворення на чотириканальній системі або системі 5.1.</translation>
+    </message>
+    <message>
+        <source>Enable LFE Channel</source>
+        <comment>settings_surround_lfe</comment>
+        <translation>Увімкнути канал LFE</translation>
+    </message>
+    <message>
+        <source>Sends low frequencies to the LFE (subwoofer) channel.</source>
+        <comment>settings_summary_surround_lfe</comment>
+        <translation>Спрямовує низькі частоти в канал LFE (сабвуфера).</translation>
+    </message>
+    <message>
+        <source>Send Ambience to Rear Channels</source>
+        <comment>settings_surround_rear_ambience</comment>
+        <translation>Спрямовувати фоновий звук у тилові канали</translation>
+    </message>
+    <message>
+        <source>Sends the diffuse stereo component of the audio to the rear speakers.</source>
+        <comment>settings_summary_surround_rear_ambience</comment>
+        <translation>Спрямовує розсіяну складову стереосигналу в тилові динаміки.</translation>
+    </message>
+    <message>
+        <source>Multi-Band Steering</source>
+        <comment>settings_surround_multiband</comment>
+        <translation>Спрямування звуку за смугами частот</translation>
+    </message>
+    <message>
+        <source>Steers low, mid and high frequencies separately, to better separate simultaneous sounds.</source>
+        <comment>settings_summary_surround_multiband</comment>
+        <translation>Спрямовує низькі, середні й високі частоти окремо, щоб краще розділяти одночасні звуки.</translation>
     </message>
     <message>
         <source>Sequence Length</source>
@@ -6978,6 +7090,16 @@ Multi-track games in bin format require a cuesheet (.cue) to start.</source>
         <source>Enables alignment and bus exceptions. Not needed for any known games.</source>
         <comment>settings_summary_recompiler_memory_exceptions</comment>
         <translation>Вмикає винятки через порушення вирівнювання та помилки шини. Не потрібно для жодної відомої гри.</translation>
+    </message>
+    <message>
+        <source>Auto-Enable PGXP Patches</source>
+        <comment>settings_pgxp_enable_patches</comment>
+        <translation>Автоматично вмикати патчі PGXP</translation>
+    </message>
+    <message>
+        <source>Automatically enables game patches made for PGXP, when available and PGXP is turned on.</source>
+        <comment>settings_summary_pgxp_enable_patches</comment>
+        <translation>Автоматично вмикає доступні патчі для ігор, створені для PGXP, якщо PGXP увімкнено.</translation>
     </message>
     <message>
         <source>Depth Test Transparent Polygons</source>
@@ -8866,6 +8988,34 @@ Would you like to import one now?</source>
         <translation>Максимальна затримка: 0 мс (0 мс розтягування + 0 мс буфера + 0 мс виведення)</translation>
     </message>
     <message>
+        <source>CD Audio Volume:</source>
+        <translation>Гучність звуку з CD:</translation>
+    </message>
+    <message>
+        <source>Reset CD Audio Volume</source>
+        <translation>Скинути гучність звуку з CD</translation>
+    </message>
+    <message>
+        <source>Surround Decoding</source>
+        <translation>Декодування об’ємного звуку</translation>
+    </message>
+    <message>
+        <source>Speaker Layout:</source>
+        <translation>Конфігурація динаміків:</translation>
+    </message>
+    <message>
+        <source>Enable LFE Channel</source>
+        <translation>Увімкнути канал LFE</translation>
+    </message>
+    <message>
+        <source>Send Ambience to Rear Channels</source>
+        <translation>Спрямовувати фоновий звук у тилові канали</translation>
+    </message>
+    <message>
+        <source>Multi-Band Steering</source>
+        <translation>Спрямування звуку за смугами частот</translation>
+    </message>
+    <message>
         <source>Sequence Length:</source>
         <translation>Довжина послідовності:</translation>
     </message>
@@ -8990,12 +9140,40 @@ Would you like to import one now?</source>
         <translation>Керує гучністю звукових ефектів інтерфейсу Big Picture та сповіщень про досягнення.</translation>
     </message>
     <message>
+        <source>CD Audio Volume</source>
+        <translation>Гучність звуку з CD</translation>
+    </message>
+    <message>
+        <source>Controls the volume of CD-DA and XA audio from the CD-ROM, relative to the rest of the game&apos;s audio.</source>
+        <translation>Регулює гучність звуку CD-DA та XA з CD-ROM відносно решти звуків гри.</translation>
+    </message>
+    <message>
         <source>Prevents the game from producing any audible sound.</source>
         <translation>Повністю вимикає звук гри.</translation>
     </message>
     <message>
         <source>When running outside of 100% speed, adjusts the tempo on audio instead of dropping frames. Produces much nicer fast forward/slowdown audio at a small cost to performance.</source>
         <translation>Якщо швидкість гри відрізняється від 100%, цей режим налаштовує темп аудіо замість пропуску аудіокадрів. Це забезпечує значно приємніше звучання під час прискорення чи уповільнення ціною незначного зниження продуктивності.</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>Вимкнено</translation>
+    </message>
+    <message>
+        <source>Decodes matrix-encoded surround from the stereo output to quadraphonic or 5.1 speakers, without adding latency. Games which do not encode surround will mostly play from the front speakers.</source>
+        <translation>Декодує матрично закодований об’ємний звук зі стереовиходу для відтворення на чотириканальній системі або системі 5.1 без додаткової затримки. В іграх без закодованого об’ємного звуку звук лунатиме здебільшого з передніх динаміків.</translation>
+    </message>
+    <message>
+        <source>Sends low frequencies to the LFE (subwoofer) channel. Not needed if your receiver already redirects bass from the main speakers.</source>
+        <translation>Спрямовує низькі частоти в канал LFE (сабвуфера). Цей параметр не потрібен, якщо ваш ресивер уже перенаправляє баси з основних динаміків.</translation>
+    </message>
+    <message>
+        <source>Sends the diffuse stereo component of the audio to the rear speakers at a reduced volume, for a more enveloping sound with music.</source>
+        <translation>Спрямовує розсіяну складову стереосигналу в тилові динаміки зі зниженою гучністю, щоб музика звучала об’ємніше.</translation>
+    </message>
+    <message>
+        <source>Steers low, mid and high frequencies separately, so that simultaneous sounds in different directions are separated slightly better, at the cost of a less stable image for ambient sounds.</source>
+        <translation>Спрямовує низькі, середні й високі частоти окремо. Це дещо покращує розділення одночасних звуків із різних напрямків, але робить звукову картину фонових звуків менш стабільною.</translation>
     </message>
     <message>
         <source>Resets volume back to the global/inherited setting.</source>
@@ -9527,12 +9705,20 @@ Your dump may be corrupted, or the physical disc is scratched.</source>
         <translation>Бекенд:</translation>
     </message>
     <message>
+        <source>Video Capture</source>
+        <translation>Запис відео</translation>
+    </message>
+    <message>
         <source>Container:</source>
         <translation>Контейнер:</translation>
     </message>
     <message>
         <source>Codec:</source>
         <translation>Кодек:</translation>
+    </message>
+    <message>
+        <source>Audio Capture</source>
+        <translation>Запис звуку</translation>
     </message>
     <message>
         <source>Bitrate:</source>
@@ -12291,14 +12477,6 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
         <translation>Завантажити пристрої зі збережених станів</translation>
     </message>
     <message>
-        <source>Pause On Start</source>
-        <translation>Пауза під час запуску</translation>
-    </message>
-    <message>
-        <source>Save State Compression</source>
-        <translation>Стиснення збережених станів</translation>
-    </message>
-    <message>
         <source>Display Active Start Offset</source>
         <translation>Зміщення початку активної області відображення</translation>
     </message>
@@ -12347,10 +12525,6 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
         <translation>Увімкнути прискорення циклу бездіяльності рекомпілятора</translation>
     </message>
     <message>
-        <source>Auto-Enable PGXP Patches</source>
-        <translation>Автоматично вмикати патчі PGXP</translation>
-    </message>
-    <message>
         <source>CD-ROM Mechacon Version</source>
         <translation>Версія Мехакона дисководу</translation>
     </message>
@@ -12373,10 +12547,6 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
     <message>
         <source>CD-ROM SubQ Skew</source>
         <translation>Зсув SubQ CD-ROM</translation>
-    </message>
-    <message>
-        <source>Allow Booting Without SBI File</source>
-        <translation>Дозволити завантаження без файлу SBI</translation>
     </message>
     <message>
         <source>Enable GDB Server</source>
@@ -13183,10 +13353,6 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     <message>
         <source>All Time: {}</source>
         <translation>Весь час: {}</translation>
-    </message>
-    <message>
-        <source>Allow Booting Without SBI File</source>
-        <translation>Дозволити завантаження без SBI</translation>
     </message>
     <message>
         <source>Applies the selected sprite texture filter to framebuffer uploads. This can smooth backgrounds in some games while preserving texture data and 24-bit video.</source>
@@ -14859,10 +15025,6 @@ Do you want to delete the save state and boot the game anyway?</source>
         <translation>Розширені параметри рендерингу</translation>
     </message>
     <message>
-        <source>Allows booting to continue even without a required SBI file. These games will not run correctly.</source>
-        <translation>Дозволяє продовжити завантаження навіть за відсутності потрібного файлу SBI. Такі ігри не запускатимуться коректно.</translation>
-    </message>
-    <message>
         <source>Alpha Blending</source>
         <translation>Альфа-змішування</translation>
     </message>
@@ -16039,6 +16201,18 @@ Do you want to delete the save state and boot the game anyway?</source>
         <translation>Увесь прогрес неофіційних досягнень для поточної гри буде видалено. Цю дію неможливо скасувати.</translation>
     </message>
     <message>
+        <source>Allow Booting Without Subchannel</source>
+        <translation>Дозволити запуск без даних підканалів</translation>
+    </message>
+    <message>
+        <source>Allows booting libcrypt-protected games without the required subchannel data, such as an SBI file. These games will not run correctly.</source>
+        <translation>Дозволяє запускати ігри із захистом LibCrypt без потрібних даних підканалів, наприклад без файлу SBI. Ці ігри працюватимуть некоректно.</translation>
+    </message>
+    <message>
+        <source>Automatic enabling is turned off, so these patches must be enabled manually.</source>
+        <translation>Автоматичне ввімкнення вимкнено, тому ці патчі потрібно вмикати вручну.</translation>
+    </message>
+    <message>
         <source>Brings later polygons closer to the camera, in millionths of depth. Reduces flickering of decals.</source>
         <translation>Наближає пізніше намальовані полігони до камери, у мільйонних частках глибини. Зменшує мерехтіння декалей.</translation>
     </message>
@@ -16055,6 +16229,14 @@ Do you want to delete the save state and boot the game anyway?</source>
         <translation>Очистити прив&apos;язку</translation>
     </message>
     <message>
+        <source>Compatibility Patches</source>
+        <translation>Патчі сумісності</translation>
+    </message>
+    <message>
+        <source>Controls how wide a window is searched for the best position to join sequences.</source>
+        <translation>Визначає ширину вікна пошуку найкращої точки з’єднання послідовностей.</translation>
+    </message>
+    <message>
         <source>Controls the volume of sound effects played by the Big Picture UI and achievement notifications.</source>
         <translation>Керує гучністю звукових ефектів інтерфейсу Big Picture та сповіщень про досягнення.</translation>
     </message>
@@ -16063,16 +16245,32 @@ Do you want to delete the save state and boot the game anyway?</source>
         <translation>Копіювати</translation>
     </message>
     <message>
+        <source>Decodes matrix-encoded surround from the stereo output to quadraphonic or 5.1 speakers.</source>
+        <translation>Декодує матрично закодований об’ємний звук зі стереовиходу для відтворення на чотириканальній системі або системі 5.1.</translation>
+    </message>
+    <message>
         <source>Depth Bias</source>
         <translation>Зсув глибини</translation>
+    </message>
+    <message>
+        <source>Determines how long individual sequences are. Longer sequences can improve quality but increase latency.</source>
+        <translation>Визначає тривалість окремих послідовностей. Довші послідовності можуть покращити якість, але збільшують затримку.</translation>
     </message>
     <message>
         <source>Displays only the game title in the list, instead of the title and game information.</source>
         <translation>Показує у списку лише назву гри замість назви та відомостей про гру.</translation>
     </message>
     <message>
+        <source>Enable LFE Channel</source>
+        <translation>Увімкнути канал LFE</translation>
+    </message>
+    <message>
         <source>Enable Recompiler Idle Loop Fast Forward</source>
         <translation>Увімкнути прискорення циклу бездіяльності рекомпілятора</translation>
+    </message>
+    <message>
+        <source>Enables an anti-aliasing filter used by the pitch transposer.</source>
+        <translation>Умикає фільтр згладжування, який використовується під час зміни висоти тону.</translation>
     </message>
     <message>
         <source>Fast Forward While Loading</source>
@@ -16135,6 +16333,10 @@ Do you want to delete the save state and boot the game anyway?</source>
         <translation>Midnight Amber</translation>
     </message>
     <message>
+        <source>Multi-Band Steering</source>
+        <translation>Спрямування звуку за смугами частот</translation>
+    </message>
+    <message>
         <source>Mute Game Audio</source>
         <translation>Вимкнути звук гри</translation>
     </message>
@@ -16159,12 +16361,20 @@ Do you want to delete the save state and boot the game anyway?</source>
         <translation>Нормалізувати масштаб глибини</translation>
     </message>
     <message>
+        <source>Overlap</source>
+        <translation>Перекриття</translation>
+    </message>
+    <message>
         <source>Prevents the game from producing any audible sound.</source>
         <translation>Повністю вимикає звук гри.</translation>
     </message>
     <message>
         <source>Reduce Idle Frame Rate</source>
         <translation>Зменшувати частоту кадрів за неактивності</translation>
+    </message>
+    <message>
+        <source>Reduces CPU usage of time stretching at a minor cost to audio quality.</source>
+        <translation>Зменшує навантаження на процесор під час розтягування часу ціною незначного погіршення якості звуку.</translation>
     </message>
     <message>
         <source>Reduces the frame rate of the interface when you switch to another application, to save power.</source>
@@ -16307,6 +16517,10 @@ Do you want to delete the save state and boot the game anyway?</source>
         <translation>Прискорення пошуку</translation>
     </message>
     <message>
+        <source>Seek Window</source>
+        <translation>Вікно пошуку</translation>
+    </message>
+    <message>
         <source>Select Device</source>
         <translation>Вибрати пристрій</translation>
     </message>
@@ -16359,8 +16573,24 @@ Do you want to delete the save state and boot the game anyway?</source>
         <translation>Вибір місця на екрані, де відображатимуться повідомлення.</translation>
     </message>
     <message>
+        <source>Send Ambience to Rear Channels</source>
+        <translation>Спрямовувати фоновий звук у тилові канали</translation>
+    </message>
+    <message>
+        <source>Sends low frequencies to the LFE (subwoofer) channel.</source>
+        <translation>Спрямовує низькі частоти в канал LFE (сабвуфера).</translation>
+    </message>
+    <message>
+        <source>Sends the diffuse stereo component of the audio to the rear speakers.</source>
+        <translation>Спрямовує розсіяну складову стереосигналу в тилові динаміки.</translation>
+    </message>
+    <message>
         <source>Sequence</source>
         <translation>Послідовність</translation>
+    </message>
+    <message>
+        <source>Sequence Length</source>
+        <translation>Довжина послідовності</translation>
     </message>
     <message>
         <source>Serial</source>
@@ -16571,6 +16801,14 @@ Do you want to delete the save state and boot the game anyway?</source>
         <translation>Звукові ефекти</translation>
     </message>
     <message>
+        <source>Speaker Layout</source>
+        <translation>Конфігурація динаміків</translation>
+    </message>
+    <message>
+        <source>Specifies how long consecutive sequences are overlapped when mixed back together.</source>
+        <translation>Визначає, як довго сусідні послідовності перекриваються під час повторного зведення.</translation>
+    </message>
+    <message>
         <source>Specifies the amount of buffer time added, which reduces the additional sleep time introduced.</source>
         <translation>Вказує кількість буферного часу, що додається, що зменшує введений додатковий час очікування.</translation>
     </message>
@@ -16611,6 +16849,10 @@ Do you want to delete the save state and boot the game anyway?</source>
         <translation>Запустити консоль без вставленого диска.</translation>
     </message>
     <message>
+        <source>Steers low, mid and high frequencies separately, to better separate simultaneous sounds.</source>
+        <translation>Спрямовує низькі, середні й високі частоти окремо, щоб краще розділяти одночасні звуки.</translation>
+    </message>
+    <message>
         <source>Step {} of {}</source>
         <translation>Крок {} з {}</translation>
     </message>
@@ -16629,6 +16871,10 @@ Do you want to delete the save state and boot the game anyway?</source>
     <message>
         <source>Summary</source>
         <translation>Зведення</translation>
+    </message>
+    <message>
+        <source>Surround Decoding</source>
+        <translation>Декодування об’ємного звуку</translation>
     </message>
     <message>
         <source>Swap Gamepad Confirm/Cancel Buttons</source>
@@ -16703,6 +16949,10 @@ Any current setting values will be overwritten.</source>
         <translation>Вибраний образ карти пам&apos;яті використовуватиметься у спільному режимі для цього слота.</translation>
     </message>
     <message>
+        <source>These patches are enabled automatically when needed.</source>
+        <translation>Ці патчі вмикаються автоматично за потреби.</translation>
+    </message>
+    <message>
         <source>This game was not scanned by DuckStation. Some functionality is not available.</source>
         <translation>Цю гру не було відскановано DuckStation. Деякі функції недоступні.</translation>
     </message>
@@ -16713,6 +16963,10 @@ Any current setting values will be overwritten.</source>
     <message>
         <source>Time Played</source>
         <translation>Час у грі</translation>
+    </message>
+    <message>
+        <source>Time Stretching</source>
+        <translation>Розтягування часу</translation>
     </message>
     <message>
         <source>Title</source>
@@ -16783,6 +17037,10 @@ Any current setting values will be overwritten.</source>
         <translation>Масштабує рендеринг гри на вказаний множник.</translation>
     </message>
     <message>
+        <source>Use Anti-Aliasing Filter</source>
+        <translation>Використовувати фільтр згладжування</translation>
+    </message>
+    <message>
         <source>Use Blit Swap Chain</source>
         <translation>Використовувати ланцюжок обміну Blit</translation>
     </message>
@@ -16805,6 +17063,10 @@ Any current setting values will be overwritten.</source>
     <message>
         <source>Use Per-Game Input Sources</source>
         <translation>Використання джерел введення окремих ігор</translation>
+    </message>
+    <message>
+        <source>Use Quick Seek</source>
+        <translation>Використовувати швидкий пошук</translation>
     </message>
     <message>
         <source>Use Separate Disc Settings</source>
@@ -18325,10 +18587,6 @@ Scanning recursively takes more time, but will identify files in subdirectories.
 <context>
     <name>GamePatchDetailsWidget</name>
     <message>
-        <source>Enabled</source>
-        <translation>Увімкнено</translation>
-    </message>
-    <message>
         <source>Enhanced %1 Widescreen Rendering</source>
         <translation>Покращений широкоекранний рендеринг у форматі %1</translation>
     </message>
@@ -18433,6 +18691,10 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>Невідомо</translation>
     </message>
     <message>
+        <source>This patch is enabled automatically when it is needed.</source>
+        <translation>Цей патч умикається автоматично за потреби.</translation>
+    </message>
+    <message>
         <source>No description provided.</source>
         <translation>Опис не надано.</translation>
     </message>
@@ -18458,6 +18720,18 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <source>No patches are available for this game.</source>
         <translation>Для цієї гри немає патчів.</translation>
+    </message>
+    <message>
+        <source>Compatibility Patches</source>
+        <translation>Патчі сумісності</translation>
+    </message>
+    <message>
+        <source>These patches are enabled automatically when needed.</source>
+        <translation>Ці патчі вмикаються автоматично за потреби.</translation>
+    </message>
+    <message>
+        <source>Automatic enabling is turned off, so these patches must be enabled manually.</source>
+        <translation>Автоматичне ввімкнення вимкнено, тому ці патчі потрібно вмикати вручну.</translation>
     </message>
 </context>
 <context>
@@ -24233,6 +24507,10 @@ Error: {1}</source>
         <translation>Показати налаштування</translation>
     </message>
     <message>
+        <source>Show Frame Number</source>
+        <translation>Показати номер кадру</translation>
+    </message>
+    <message>
         <source>Display Scale</source>
         <translation>Масштаб відображення</translation>
     </message>
@@ -24343,6 +24621,10 @@ Error: {1}</source>
     <message>
         <source>Shows a summary of current settings in the bottom-right corner of the display.</source>
         <translation>У нижньому правому куті екрана відображається зведення поточних налаштувань.</translation>
+    </message>
+    <message>
+        <source>Shows the number of the current frame in the top-right corner of the display.</source>
+        <translation>Відображає номер поточного кадру у верхньому правому куті екрана.</translation>
     </message>
     <message>
         <source>Shows indicators on screen when the system is not running in its &quot;normal&quot; state. For example, fast forwarding, or being paused.</source>
@@ -24532,12 +24814,20 @@ Error: {1}</source>
         <translation> кадр.</translation>
     </message>
     <message>
+        <source>Restore Defaults</source>
+        <translation>Відновити типові налаштування</translation>
+    </message>
+    <message>
         <source>Subframes</source>
         <translation>Підкадри</translation>
     </message>
     <message>
         <source>Presents additional frames between each frame the console renders, which post-processing shaders can use for effects such as black frame insertion. Automatic presents as many subframes as the display&apos;s refresh rate allows, but only when a shader that uses them is active. Set to 0 to disable subframes if they cause problems with a shader.</source>
         <translation>Виводить додаткові кадри між кадрами, які рендерить консоль. Шейдери постобробки можуть використовувати їх для таких ефектів, як вставлення чорних кадрів. Автоматичний режим виводить стільки підкадрів, скільки дозволяє частота оновлення екрана, але лише коли активний шейдер, що їх використовує. Установіть 0, щоб вимкнути підкадри, якщо вони спричиняють проблеми з шейдером.</translation>
+    </message>
+    <message>
+        <source>Options for %1</source>
+        <translation>Параметри для %1</translation>
     </message>
     <message>
         <source>Clear Shader Stages</source>
@@ -26390,6 +26680,21 @@ Do you want to create this directory?</source>
         <comment>AudioStretchMode</comment>
         <translation>Розтягування часу</translation>
     </message>
+    <message>
+        <source>Stereo</source>
+        <comment>AudioSurroundMode</comment>
+        <translation>Стерео</translation>
+    </message>
+    <message>
+        <source>Quadraphonic</source>
+        <comment>AudioSurroundMode</comment>
+        <translation>Квадрофонічний</translation>
+    </message>
+    <message>
+        <source>Surround (5.1)</source>
+        <comment>AudioSurroundMode</comment>
+        <translation>Об’ємний звук (5.1)</translation>
+    </message>
 </context>
 <context>
     <name>SettingsWindow</name>
@@ -26843,10 +27148,6 @@ Do you want to continue?</source>
         <translation>Налаштування</translation>
     </message>
     <message>
-        <source>Enable Achievements</source>
-        <translation>Увімкнути досягнення</translation>
-    </message>
-    <message>
         <source>Enable Hardcore Mode</source>
         <translation>Увімкнути режим «Хардкор»</translation>
     </message>
@@ -26857,6 +27158,10 @@ Do you want to continue?</source>
     <message>
         <source>Login...</source>
         <translation>Авторизація...</translation>
+    </message>
+    <message>
+        <source>Enable Achievement Tracking</source>
+        <translation>Увімкнути відстеження досягнень</translation>
     </message>
     <message>
         <source>Choose the interface DuckStation should show when it starts. Desktop Mode is designed for mouse and keyboard use, while Big Picture Mode is optimized for navigation with a controller on a TV.
@@ -27474,6 +27779,10 @@ Using current CD image, this may result in instability.</source>
     <message>
         <source>Mute CD-ROM audio disabled.</source>
         <translation>Приглушення звуку CD-ROM вимкнено.</translation>
+    </message>
+    <message>
+        <source>CD-ROM audio volume reset.</source>
+        <translation>Відновлено типову гучність звуку з CD-ROM.</translation>
     </message>
     <message>
         <source>VRAM write texture replacements disabled.</source>

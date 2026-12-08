@@ -142,10 +142,6 @@ Apakah ingin mengaktifkan Mode Hardcore?</translation>
 <context>
     <name>AchievementSettingsWidget</name>
     <message>
-        <source>Enable Achievements</source>
-        <translation>Aktifkan Pencapaian</translation>
-    </message>
-    <message>
         <source>Enable Hardcore Mode</source>
         <translation>Aktifkan Mode Hardcore</translation>
     </message>
@@ -168,6 +164,10 @@ Apakah ingin mengaktifkan Mode Hardcore?</translation>
     <message>
         <source>Enable Sound Effects</source>
         <translation>Aktifkan Efek Suara</translation>
+    </message>
+    <message>
+        <source>Enable Achievement Tracking</source>
+        <translation>Aktifkan Pelacakan Pencapaian</translation>
     </message>
     <message>
         <source>Notification Location:</source>
@@ -200,6 +200,10 @@ Apakah ingin mengaktifkan Mode Hardcore?</translation>
     <message>
         <source>Indicator Size:</source>
         <translation>Ukuran Indikator:</translation>
+    </message>
+    <message>
+        <source>Rich Presence Monitor</source>
+        <translation>Monitor Rich Presence</translation>
     </message>
     <message>
         <source>Notifications</source>
@@ -248,6 +252,10 @@ Apakah ingin mengaktifkan Mode Hardcore?</translation>
     <message>
         <source>Unchecked</source>
         <translation>Tidak Dicentang</translation>
+    </message>
+    <message>
+        <source>When enabled and logged in, DuckStation will scan for achievements when starting a game, and track your progress.</source>
+        <translation>Jika fitur ini aktif dan Anda sudah masuk, DuckStation akan memeriksa pencapaian yang tersedia saat game dimulai dan melacak kemajuan Anda.</translation>
     </message>
     <message>
         <source>&quot;Challenge&quot; mode for achievements, including leaderboard tracking. Disables save state, cheats, and slowdown functions.</source>
@@ -366,6 +374,10 @@ Apakah ingin mengaktifkan Mode Hardcore?</translation>
         <translation>Menampilkan pop-up di lokasi yang dipilih saat kemajuan menuju pencapaian terukur berubah.</translation>
     </message>
     <message>
+        <source>Always displays the current RetroAchievements rich presence string in the indicator area.</source>
+        <translation>Selalu menampilkan teks Rich Presence RetroAchievements yang sedang aktif di area indikator.</translation>
+    </message>
+    <message>
         <source>Use OSD Scale</source>
         <translation>Gunakan Skala OSD</translation>
     </message>
@@ -382,10 +394,16 @@ Apakah ingin mengaktifkan Mode Hardcore?</translation>
         <translation>Mode hardcore tidak akan diaktifkan hingga game dimulai ulang. Apakah Anda ingin memulai ulang game sekarang?</translation>
     </message>
     <message>
-        <source>Logged in as %1
-Token generated %2</source>
-        <translation>Masuk sebagai %1
-Token dibuat pada %2</translation>
+        <source>Logged in as %1</source>
+        <translation>Masuk sebagai %1</translation>
+    </message>
+    <message>
+        <source>Token generated %1</source>
+        <translation>Waktu pembuatan token: %1</translation>
+    </message>
+    <message>
+        <source>Create an account or log in to use RetroAchievements.</source>
+        <translation>Buat akun atau masuk untuk menggunakan RetroAchievements.</translation>
     </message>
     <message>
         <source>Displays popup messages on events such as achievement unlocks and game completion.</source>
@@ -402,10 +420,6 @@ Token dibuat pada %2</translation>
     <message>
         <source>Displays popup messages when starting, submitting, or failing a leaderboard challenge.</source>
         <translation>Menampilkan pesan pop-up saat memulai, mengirimkan, atau gagal dalam tantangan papan peringkat.</translation>
-    </message>
-    <message>
-        <source>When enabled and logged in, DuckStation will scan for achievements on startup.</source>
-        <translation>Jika diaktifkan dan telah masuk, DuckStation akan memindai pencapaian saat memulai.</translation>
     </message>
     <message>
         <source> seconds</source>
@@ -1048,14 +1062,6 @@ Sesi ini akan dimulai dalam mode offline.</translation>
         <translation>Menampilkan bilah menu debug dengan statistik tambahan dan pengaturan cepat.</translation>
     </message>
     <message>
-        <source>Always displays the current RetroAchievements rich presence string in the indicator area.</source>
-        <translation>Selalu menampilkan string rich presence RetroAchievements saat ini di area indikator.</translation>
-    </message>
-    <message>
-        <source>Shows the number of the current frame in the top-right corner of the display.</source>
-        <translation>Menampilkan nomor frame saat ini di sudut kanan atas layar.</translation>
-    </message>
-    <message>
         <source>Readahead Sectors</source>
         <translation>Sektor Baca Awal</translation>
     </message>
@@ -1072,6 +1078,30 @@ Sesi ini akan dimulai dalam mode offline.</translation>
     <message>
         <source>Physical Disc Drive Speed</source>
         <translation>Kecepatan Drive Cakram Fisik</translation>
+    </message>
+    <message>
+        <source>Save State Compression</source>
+        <translation>Kompresi Save State</translation>
+    </message>
+    <message>
+        <source>Reduces the size of save states by compressing the data before saving.</source>
+        <translation>Memperkecil ukuran save state dengan mengompresi data sebelum disimpan.</translation>
+    </message>
+    <message>
+        <source>Pauses the emulator when a game is started.</source>
+        <translation>Menjeda emulator saat game dimulai.</translation>
+    </message>
+    <message>
+        <source>Checked</source>
+        <translation>Dicentang</translation>
+    </message>
+    <message>
+        <source>Automatically enables game patches made for PGXP, when available and PGXP is turned on.</source>
+        <translation>Otomatis mengaktifkan patch game yang ditujukan untuk PGXP jika tersedia dan PGXP sedang aktif.</translation>
+    </message>
+    <message>
+        <source>Allows booting libcrypt-protected games without the required subchannel data, such as an SBI file. These games will not run correctly.</source>
+        <translation>Mengizinkan game yang dilindungi libcrypt untuk dimulai tanpa data subkanal yang diperlukan, seperti berkas SBI. Game tersebut tidak akan berjalan dengan benar.</translation>
     </message>
     <message>
         <source>8x</source>
@@ -1134,14 +1164,6 @@ Sesi ini akan dimulai dalam mode offline.</translation>
         <translation>Pengaturan Antarmuka</translation>
     </message>
     <message>
-        <source>Show Frame Number</source>
-        <translation>Tampilkan Nomor Frame</translation>
-    </message>
-    <message>
-        <source>Rich Presence Monitor</source>
-        <translation>Monitor Rich Presence</translation>
-    </message>
-    <message>
         <source>Test Achievements Offline Mode</source>
         <translation>Uji Mode Offline Pencapaian</translation>
     </message>
@@ -1162,6 +1184,22 @@ Sesi ini akan dimulai dalam mode offline.</translation>
         <translation> sektor</translation>
     </message>
     <message>
+        <source>Emulation Settings</source>
+        <translation>Pengaturan Emulasi</translation>
+    </message>
+    <message>
+        <source>Save State Compression:</source>
+        <translation>Kompresi Save State:</translation>
+    </message>
+    <message>
+        <source>Pause On Start</source>
+        <translation>Jeda Saat Mulai</translation>
+    </message>
+    <message>
+        <source>Auto-Enable PGXP Patches</source>
+        <translation>Aktifkan Patch PGXP Secara Otomatis</translation>
+    </message>
+    <message>
         <source>Physical Disc Drive Speed:</source>
         <translation>Kecepatan Drive Cakram Fisik:</translation>
     </message>
@@ -1176,6 +1214,10 @@ Sesi ini akan dimulai dalam mode offline.</translation>
     <message>
         <source>Ignore Physical Disc Drive Subcode</source>
         <translation>Abaikan Subkode Drive Cakram Fisik</translation>
+    </message>
+    <message>
+        <source>Allow Booting Without Subchannel</source>
+        <translation>Izinkan Boot Tanpa Subkanal</translation>
     </message>
     <message>
         <source>Web Cache</source>
@@ -1859,6 +1901,16 @@ Sesi ini akan dimulai dalam mode offline.</translation>
         <translation>Volume Maju Cepat</translation>
     </message>
     <message>
+        <source>CD Audio Volume</source>
+        <comment>settings_cd_audio_volume</comment>
+        <translation>Volume Audio CD</translation>
+    </message>
+    <message>
+        <source>Controls the volume of CD-DA and XA audio from the CD-ROM, relative to the rest of the game&apos;s audio.</source>
+        <comment>settings_summary_cd_audio_volume</comment>
+        <translation>Mengatur volume audio CD-DA dan XA dari CD-ROM relatif terhadap audio game lainnya.</translation>
+    </message>
+    <message>
         <source>Auto-Hide Touchscreen Controller</source>
         <comment>settings_auto_hide_touchscreen_controller</comment>
         <translation>Sembunyikan Otomatis Kontroler Layar Sentuh</translation>
@@ -1937,6 +1989,11 @@ Sesi ini akan dimulai dalam mode offline.</translation>
         <source>Show Frame Times</source>
         <comment>settings_show_frame_times</comment>
         <translation>Tampilkan Waktu Frame</translation>
+    </message>
+    <message>
+        <source>Shows a visual history of frame times in the top-right corner of the display.</source>
+        <comment>settings_summary_show_frame_times</comment>
+        <translation>Menampilkan grafik riwayat waktu per frame di sudut kanan atas layar.</translation>
     </message>
     <message>
         <source>Please wait…</source>
@@ -3894,11 +3951,6 @@ Pemetaan Saat Ini: %s</translation>
         <translation>Menampilkan indikator saat berjalan di luar parameter normal (misalnya maju cepat).</translation>
     </message>
     <message>
-        <source>Shows a visual history of frame times in the upper-left corner of the display.</source>
-        <comment>settings_summary_show_frame_times</comment>
-        <translation>Menampilkan riwayat visual waktu bingkai di sudut kiri atas layar.</translation>
-    </message>
-    <message>
         <source>Show Frame Number</source>
         <comment>settings_show_frame_number</comment>
         <translation>Tampilkan Nomor Frame</translation>
@@ -4052,6 +4104,11 @@ Pemetaan Saat Ini: %s</translation>
         <source>Are you sure you want to delete %s? This cannot be undone.</source>
         <comment>local_game_storage_delete_confirm</comment>
         <translation>Apakah Anda yakin ingin menghapus %s? Tindakan ini tidak dapat dibatalkan.</translation>
+    </message>
+    <message>
+        <source>Surround Decoding</source>
+        <comment>settings_category_audio_surround</comment>
+        <translation>Dekode Suara Surround</translation>
     </message>
     <message>
         <source>On-Screen Messages</source>
@@ -5742,6 +5799,21 @@ Apakah Anda yakin ingin melanjutkan?</translation>
         <translation>Menonaktifkan setiap patch yang saat ini aktif untuk game ini.</translation>
     </message>
     <message>
+        <source>Compatibility Patches</source>
+        <comment>patch_codes_compatibility_patches</comment>
+        <translation>Patch Kompatibilitas</translation>
+    </message>
+    <message>
+        <source>These patches are enabled automatically when needed.</source>
+        <comment>patch_codes_compatibility_patches_automatic</comment>
+        <translation>Patch ini diaktifkan secara otomatis saat diperlukan.</translation>
+    </message>
+    <message>
+        <source>Automatic enabling is turned off, so these patches must be enabled manually.</source>
+        <comment>patch_codes_compatibility_patches_manual</comment>
+        <translation>Pengaktifan otomatis dinonaktifkan, jadi patch ini harus diaktifkan secara manual.</translation>
+    </message>
+    <message>
         <source>Author: %1$s</source>
         <comment>patch_codes_author</comment>
         <translation>Pembuat: %1$s</translation>
@@ -6035,6 +6107,46 @@ Apakah Anda yakin ingin melanjutkan?</translation>
         <source>When enabled, the minimum supported output latency will be used for the host API.</source>
         <comment>settings_summary_output_latency_minimal</comment>
         <translation>Apabila diaktifkan, latensi output minimum yang didukung akan digunakan untuk API host.</translation>
+    </message>
+    <message>
+        <source>Speaker Layout</source>
+        <comment>settings_surround_mode</comment>
+        <translation>Susunan Speaker</translation>
+    </message>
+    <message>
+        <source>Decodes matrix-encoded surround from the stereo output to quadraphonic or 5.1 speakers.</source>
+        <comment>settings_summary_surround_mode</comment>
+        <translation>Mendekode suara surround yang dikodekan dengan matriks pada keluaran stereo untuk diputar melalui speaker kuadrafonik atau 5.1.</translation>
+    </message>
+    <message>
+        <source>Enable LFE Channel</source>
+        <comment>settings_surround_lfe</comment>
+        <translation>Aktifkan Kanal LFE</translation>
+    </message>
+    <message>
+        <source>Sends low frequencies to the LFE (subwoofer) channel.</source>
+        <comment>settings_summary_surround_lfe</comment>
+        <translation>Menyalurkan frekuensi rendah ke kanal LFE (subwoofer).</translation>
+    </message>
+    <message>
+        <source>Send Ambience to Rear Channels</source>
+        <comment>settings_surround_rear_ambience</comment>
+        <translation>Salurkan Suara Ambien ke Kanal Belakang</translation>
+    </message>
+    <message>
+        <source>Sends the diffuse stereo component of the audio to the rear speakers.</source>
+        <comment>settings_summary_surround_rear_ambience</comment>
+        <translation>Menyalurkan komponen stereo yang menyebar ke speaker belakang.</translation>
+    </message>
+    <message>
+        <source>Multi-Band Steering</source>
+        <comment>settings_surround_multiband</comment>
+        <translation>Pengarahan Multiband</translation>
+    </message>
+    <message>
+        <source>Steers low, mid and high frequencies separately, to better separate simultaneous sounds.</source>
+        <comment>settings_summary_surround_multiband</comment>
+        <translation>Mengarahkan frekuensi rendah, menengah, dan tinggi secara terpisah agar suara yang muncul bersamaan lebih mudah dibedakan.</translation>
     </message>
     <message>
         <source>Sequence Length</source>
@@ -6916,6 +7028,16 @@ Game dengan beberapa trek dalam format bin memerlukan lembar cue (.cue) agar dap
         <source>Enables alignment and bus exceptions. Not needed for any known games.</source>
         <comment>settings_summary_recompiler_memory_exceptions</comment>
         <translation>Mengaktifkan pengecualian penyelarasan dan bus. Tidak ada gim yang diketahui memerlukannya.</translation>
+    </message>
+    <message>
+        <source>Auto-Enable PGXP Patches</source>
+        <comment>settings_pgxp_enable_patches</comment>
+        <translation>Aktifkan Patch PGXP Secara Otomatis</translation>
+    </message>
+    <message>
+        <source>Automatically enables game patches made for PGXP, when available and PGXP is turned on.</source>
+        <comment>settings_summary_pgxp_enable_patches</comment>
+        <translation>Otomatis mengaktifkan patch game yang ditujukan untuk PGXP jika tersedia dan PGXP sedang aktif.</translation>
     </message>
     <message>
         <source>Depth Test Transparent Polygons</source>
@@ -8794,6 +8916,34 @@ Apakah Anda ingin mengimpornya sekarang?</translation>
         <translation>Latensi Maksimum: 0 ms (0 ms peregangan + 0 ms buffer + 0 ms output)</translation>
     </message>
     <message>
+        <source>CD Audio Volume:</source>
+        <translation>Volume Audio CD:</translation>
+    </message>
+    <message>
+        <source>Reset CD Audio Volume</source>
+        <translation>Atur Ulang Volume Audio CD</translation>
+    </message>
+    <message>
+        <source>Surround Decoding</source>
+        <translation>Dekode Suara Surround</translation>
+    </message>
+    <message>
+        <source>Speaker Layout:</source>
+        <translation>Susunan Speaker:</translation>
+    </message>
+    <message>
+        <source>Enable LFE Channel</source>
+        <translation>Aktifkan Kanal LFE</translation>
+    </message>
+    <message>
+        <source>Send Ambience to Rear Channels</source>
+        <translation>Salurkan Suara Ambien ke Kanal Belakang</translation>
+    </message>
+    <message>
+        <source>Multi-Band Steering</source>
+        <translation>Pengarahan Multiband</translation>
+    </message>
+    <message>
         <source>Sequence Length:</source>
         <translation>Panjang Urutan:</translation>
     </message>
@@ -8850,8 +9000,36 @@ Apakah Anda ingin mengimpornya sekarang?</translation>
         <translation>Mengatur volume efek suara yang diputar oleh antarmuka Big Picture dan notifikasi pencapaian.</translation>
     </message>
     <message>
+        <source>CD Audio Volume</source>
+        <translation>Volume Audio CD</translation>
+    </message>
+    <message>
+        <source>Controls the volume of CD-DA and XA audio from the CD-ROM, relative to the rest of the game&apos;s audio.</source>
+        <translation>Mengatur volume audio CD-DA dan XA dari CD-ROM relatif terhadap audio game lainnya.</translation>
+    </message>
+    <message>
         <source>Prevents the game from producing any audible sound.</source>
         <translation>Mencegah game menghasilkan suara yang dapat didengar.</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>Nonaktif</translation>
+    </message>
+    <message>
+        <source>Decodes matrix-encoded surround from the stereo output to quadraphonic or 5.1 speakers, without adding latency. Games which do not encode surround will mostly play from the front speakers.</source>
+        <translation>Mendekode suara surround yang dikodekan dengan matriks pada keluaran stereo untuk diputar melalui speaker kuadrafonik atau 5.1 tanpa menambah latensi. Game yang tidak mengodekan suara surround akan terdengar terutama dari speaker depan.</translation>
+    </message>
+    <message>
+        <source>Sends low frequencies to the LFE (subwoofer) channel. Not needed if your receiver already redirects bass from the main speakers.</source>
+        <translation>Menyalurkan frekuensi rendah ke kanal LFE (subwoofer). Tidak diperlukan jika receiver sudah mengalihkan suara bas dari speaker utama ke subwoofer.</translation>
+    </message>
+    <message>
+        <source>Sends the diffuse stereo component of the audio to the rear speakers at a reduced volume, for a more enveloping sound with music.</source>
+        <translation>Menyalurkan komponen stereo yang menyebar ke speaker belakang dengan volume lebih rendah agar musik terasa lebih menyelubungi pendengar.</translation>
+    </message>
+    <message>
+        <source>Steers low, mid and high frequencies separately, so that simultaneous sounds in different directions are separated slightly better, at the cost of a less stable image for ambient sounds.</source>
+        <translation>Mengarahkan frekuensi rendah, menengah, dan tinggi secara terpisah agar suara yang muncul bersamaan dari arah berbeda sedikit lebih mudah dibedakan, tetapi citra spasial suara ambien menjadi kurang stabil.</translation>
     </message>
     <message>
         <source>Stretch Sequence Length</source>
@@ -9461,12 +9639,20 @@ Dump Anda mungkin rusak, atau disk fisiknya tergores.</translation>
         <translation>Backend:</translation>
     </message>
     <message>
+        <source>Video Capture</source>
+        <translation>Perekaman Video</translation>
+    </message>
+    <message>
         <source>Container:</source>
         <translation>Kontainer:</translation>
     </message>
     <message>
         <source>Codec:</source>
         <translation>Kodek:</translation>
+    </message>
+    <message>
+        <source>Audio Capture</source>
+        <translation>Perekaman Audio</translation>
     </message>
     <message>
         <source>Bitrate:</source>
@@ -12215,14 +12401,6 @@ Berkas ini dapat berukuran beberapa gigabita, jadi perhatikan keausan SSD.</tran
         <translation>Muat Perangkat dari Save State</translation>
     </message>
     <message>
-        <source>Pause On Start</source>
-        <translation>Jeda Saat Mulai</translation>
-    </message>
-    <message>
-        <source>Save State Compression</source>
-        <translation>Kompresi Save State</translation>
-    </message>
-    <message>
         <source>Display Active Start Offset</source>
         <translation>Offset Awal Area Aktif Tampilan</translation>
     </message>
@@ -12271,10 +12449,6 @@ Berkas ini dapat berukuran beberapa gigabita, jadi perhatikan keausan SSD.</tran
         <translation>Aktifkan Percepatan Loop Tunggu pada Recompiler</translation>
     </message>
     <message>
-        <source>Auto-Enable PGXP Patches</source>
-        <translation>Aktifkan Patch PGXP Secara Otomatis</translation>
-    </message>
-    <message>
         <source>CD-ROM Mechacon Version</source>
         <translation>Versi Mechacon CD-ROM</translation>
     </message>
@@ -12297,10 +12471,6 @@ Berkas ini dapat berukuran beberapa gigabita, jadi perhatikan keausan SSD.</tran
     <message>
         <source>CD-ROM SubQ Skew</source>
         <translation>Kemiringan SubQ CD-ROM</translation>
-    </message>
-    <message>
-        <source>Allow Booting Without SBI File</source>
-        <translation>Izinkan Boot Tanpa Berkas SBI</translation>
     </message>
     <message>
         <source>Enable GDB Server</source>
@@ -13005,14 +13175,6 @@ Mengklik Atur Ulang akan mengembalikan nomor seri ke nilai yang dipindai dari ci
         <translation>Opsi Rendering Lanjutan</translation>
     </message>
     <message>
-        <source>Allow Booting Without SBI File</source>
-        <translation>Izinkan Booting Tanpa Berkas SBI</translation>
-    </message>
-    <message>
-        <source>Allows booting to continue even without a required SBI file. These games will not run correctly.</source>
-        <translation>Memungkinkan booting berlanjut meskipun tanpa berkas SBI yang diperlukan. Permainan ini tidak akan berjalan dengan benar.</translation>
-    </message>
-    <message>
         <source>Alpha Blending</source>
         <translation>Pencampuran Alfa</translation>
     </message>
@@ -13289,6 +13451,10 @@ Tindakan ini tidak dapat dibatalkan.</translation>
         <translation>Menghapus shader dari rantai.</translation>
     </message>
     <message>
+        <source>Compatibility Patches</source>
+        <translation>Patch Kompatibilitas</translation>
+    </message>
+    <message>
         <source>Console Settings</source>
         <translation>Pengaturan Konsol</translation>
     </message>
@@ -13315,6 +13481,10 @@ Tindakan ini tidak dapat dibatalkan.</translation>
     <message>
         <source>Controls how dithering is applied in the emulated GPU. True Color disables dithering and produces the nicest looking gradients.</source>
         <translation>Mengatur penerapan dithering pada GPU yang diemulasikan. True Color menonaktifkan dithering dan menghasilkan gradasi dengan tampilan terbaik.</translation>
+    </message>
+    <message>
+        <source>Controls how wide a window is searched for the best position to join sequences.</source>
+        <translation>Menentukan lebar rentang pencarian posisi terbaik untuk menyambungkan segmen audio.</translation>
     </message>
     <message>
         <source>Controls the volume of sound effects played by the Big Picture UI and achievement notifications.</source>
@@ -13397,6 +13567,10 @@ Tindakan ini tidak dapat dibatalkan.</translation>
         <translation>Pengaturan Debug</translation>
     </message>
     <message>
+        <source>Decodes matrix-encoded surround from the stereo output to quadraphonic or 5.1 speakers.</source>
+        <translation>Mendekode suara surround yang dikodekan dengan matriks pada keluaran stereo untuk diputar melalui speaker kuadrafonik atau 5.1.</translation>
+    </message>
+    <message>
         <source>Default Value</source>
         <translation>Nilai Bawaan</translation>
     </message>
@@ -13443,6 +13617,10 @@ Tindakan ini tidak dapat dibatalkan.</translation>
     <message>
         <source>Destination Alpha Blending</source>
         <translation>Pencampuran Alfa Tujuan</translation>
+    </message>
+    <message>
+        <source>Determines how long individual sequences are. Longer sequences can improve quality but increase latency.</source>
+        <translation>Menentukan panjang setiap segmen audio. Segmen yang lebih panjang dapat memperbaiki kualitas suara, tetapi meningkatkan latensi.</translation>
     </message>
     <message>
         <source>Determines how much button pressure is ignored before activating the macro.</source>
@@ -13601,6 +13779,10 @@ Tindakan ini tidak dapat dibatalkan.</translation>
         <translation>Aktifkan Save State Global</translation>
     </message>
     <message>
+        <source>Enable LFE Channel</source>
+        <translation>Aktifkan Kanal LFE</translation>
+    </message>
+    <message>
         <source>Enable Overclocking</source>
         <translation>Aktifkan Overclocking</translation>
     </message>
@@ -13671,6 +13853,10 @@ Tindakan ini tidak dapat dibatalkan.</translation>
     <message>
         <source>Enables an additional three controller slots on each port. Not supported in all games.</source>
         <translation>Mengaktifkan tiga slot pengontrol tambahan pada setiap porta. Tidak didukung di semua permainan.</translation>
+    </message>
+    <message>
+        <source>Enables an anti-aliasing filter used by the pitch transposer.</source>
+        <translation>Mengaktifkan filter anti-aliasing yang digunakan pengubah tinggi nada.</translation>
     </message>
     <message>
         <source>Enables animation for on-screen messages when they appear and disappear.</source>
@@ -14671,6 +14857,10 @@ Silakan periksa nama pengguna dan kata sandi Anda, lalu coba lagi.</translation>
         <translation>Awal: {}</translation>
     </message>
     <message>
+        <source>Steers low, mid and high frequencies separately, to better separate simultaneous sounds.</source>
+        <translation>Mengarahkan frekuensi rendah, menengah, dan tinggi secara terpisah agar suara yang muncul bersamaan lebih mudah dibedakan.</translation>
+    </message>
+    <message>
         <source>Step {} of {}</source>
         <translation>Langkah {} dari {}</translation>
     </message>
@@ -14697,6 +14887,10 @@ Silakan periksa nama pengguna dan kata sandi Anda, lalu coba lagi.</translation>
     <message>
         <source>Support for controllers that use the XInput protocol. XInput should only be used if you are using a XInput wrapper library.</source>
         <translation>Dukungan untuk pengontrol yang menggunakan protokol XInput. XInput hanya boleh digunakan jika Anda menggunakan pustaka pembungkus XInput.</translation>
+    </message>
+    <message>
+        <source>Surround Decoding</source>
+        <translation>Dekode Suara Surround</translation>
     </message>
     <message>
         <source>Switch to Next Disc on Stop</source>
@@ -15231,6 +15425,14 @@ Semua nilai pengaturan yang ada akan ditimpa.</translation>
         <translation>Latensi Output Minimal</translation>
     </message>
     <message>
+        <source>These patches are enabled automatically when needed.</source>
+        <translation>Patch ini diaktifkan secara otomatis saat diperlukan.</translation>
+    </message>
+    <message>
+        <source>Time Stretching</source>
+        <translation>Peregangan Waktu</translation>
+    </message>
+    <message>
         <source>Track Unpromoted Achievements</source>
         <translation>Lacak Pencapaian yang Belum Dipromosikan</translation>
     </message>
@@ -15263,6 +15465,10 @@ Semua nilai pengaturan yang ada akan ditimpa.</translation>
         <translation>Meningkatkan skala perenderan game dengan pengali yang ditentukan.</translation>
     </message>
     <message>
+        <source>Use Anti-Aliasing Filter</source>
+        <translation>Gunakan Filter Anti-Aliasing</translation>
+    </message>
+    <message>
         <source>Use Blit Swap Chain</source>
         <translation>Gunakan Rantai Swap Blit</translation>
     </message>
@@ -15281,6 +15487,10 @@ Semua nilai pengaturan yang ada akan ditimpa.</translation>
     <message>
         <source>Use Per-Game Input Sources</source>
         <translation>Gunakan Sumber Input Per-Game</translation>
+    </message>
+    <message>
+        <source>Use Quick Seek</source>
+        <translation>Gunakan Pencarian Cepat</translation>
     </message>
     <message>
         <source>Use Separate Disc Settings</source>
@@ -15755,6 +15965,18 @@ Apakah Anda ingin menghapus status simpanan tersebut dan tetap mem-boot game?</t
         <translation>Semua progres pencapaian yang belum dipromosikan untuk game saat ini akan dihapus. Tindakan ini tidak dapat dibatalkan.</translation>
     </message>
     <message>
+        <source>Allow Booting Without Subchannel</source>
+        <translation>Izinkan Boot Tanpa Subkanal</translation>
+    </message>
+    <message>
+        <source>Allows booting libcrypt-protected games without the required subchannel data, such as an SBI file. These games will not run correctly.</source>
+        <translation>Mengizinkan game yang dilindungi libcrypt untuk dimulai tanpa data subkanal yang diperlukan, seperti berkas SBI. Game tersebut tidak akan berjalan dengan benar.</translation>
+    </message>
+    <message>
+        <source>Automatic enabling is turned off, so these patches must be enabled manually.</source>
+        <translation>Pengaktifan otomatis dinonaktifkan, jadi patch ini harus diaktifkan secara manual.</translation>
+    </message>
+    <message>
         <source>Changes the amount of RAM installed in the emulated console. Retail games do not use extra RAM.</source>
         <translation>Mengubah jumlah RAM yang dipasang di konsol yang diemulasikan. Game komersial tidak menggunakan RAM tambahan.</translation>
     </message>
@@ -16095,6 +16317,10 @@ Apakah Anda ingin menghapus status simpanan tersebut dan tetap mem-boot game?</t
         <translation>Midnight Amber</translation>
     </message>
     <message>
+        <source>Multi-Band Steering</source>
+        <translation>Pengarahan Multiband</translation>
+    </message>
+    <message>
         <source>Mute Game Audio</source>
         <translation>Bisukan Audio Game</translation>
     </message>
@@ -16175,6 +16401,10 @@ Apakah Anda ingin menghapus status simpanan tersebut dan tetap mem-boot game?</t
         <translation>Buka di RetroAchievements</translation>
     </message>
     <message>
+        <source>Overlap</source>
+        <translation>Tumpang Tindih</translation>
+    </message>
+    <message>
         <source>Overlay Font</source>
         <translation>Font Hamparan</translation>
     </message>
@@ -16237,6 +16467,10 @@ Apakah Anda ingin menghapus status simpanan tersebut dan tetap mem-boot game?</t
     <message>
         <source>Reduce Idle Frame Rate</source>
         <translation>Kurangi Kecepatan Bingkai saat Tidak Aktif</translation>
+    </message>
+    <message>
+        <source>Reduces CPU usage of time stretching at a minor cost to audio quality.</source>
+        <translation>Mengurangi penggunaan CPU untuk peregangan waktu dengan sedikit mengurangi kualitas audio.</translation>
     </message>
     <message>
         <source>Reduces the frame rate of the interface when you switch to another application, to save power.</source>
@@ -16375,6 +16609,10 @@ Apakah Anda ingin menghapus status simpanan tersebut dan tetap mem-boot game?</t
         <translation>Cari di redump.info</translation>
     </message>
     <message>
+        <source>Seek Window</source>
+        <translation>Jendela Pencarian</translation>
+    </message>
+    <message>
         <source>Select BIOS Image</source>
         <translation>Pilih Citra BIOS</translation>
     </message>
@@ -16407,8 +16645,24 @@ Apakah Anda ingin menghapus status simpanan tersebut dan tetap mem-boot game?</t
         <translation>Memilih lokasi di layar tempat pesan ditampilkan.</translation>
     </message>
     <message>
+        <source>Send Ambience to Rear Channels</source>
+        <translation>Salurkan Suara Ambien ke Kanal Belakang</translation>
+    </message>
+    <message>
+        <source>Sends low frequencies to the LFE (subwoofer) channel.</source>
+        <translation>Menyalurkan frekuensi rendah ke kanal LFE (subwoofer).</translation>
+    </message>
+    <message>
+        <source>Sends the diffuse stereo component of the audio to the rear speakers.</source>
+        <translation>Menyalurkan komponen stereo yang menyebar ke speaker belakang.</translation>
+    </message>
+    <message>
         <source>Sequence</source>
         <translation>Urutan</translation>
+    </message>
+    <message>
+        <source>Sequence Length</source>
+        <translation>Panjang Segmen</translation>
     </message>
     <message>
         <source>Serial (*)</source>
@@ -16473,6 +16727,14 @@ Apakah Anda ingin menghapus status simpanan tersebut dan tetap mem-boot game?</t
     <message>
         <source>Skips over the busy loop that games use to wait for vertical blank.</source>
         <translation>Melewati loop tunggu aktif yang digunakan game untuk menunggu vertical blank.</translation>
+    </message>
+    <message>
+        <source>Speaker Layout</source>
+        <translation>Susunan Speaker</translation>
+    </message>
+    <message>
+        <source>Specifies how long consecutive sequences are overlapped when mixed back together.</source>
+        <translation>Menentukan berapa lama segmen berurutan saling tumpang tindih saat dicampur kembali.</translation>
     </message>
     <message>
         <source>Start Download</source>
@@ -18219,10 +18481,6 @@ Pemindaian rekursif akan membuat proses pencarian menjadi lebih lama, namun dapa
 <context>
     <name>GamePatchDetailsWidget</name>
     <message>
-        <source>Enabled</source>
-        <translation>Aktif</translation>
-    </message>
-    <message>
         <source>Enhanced %1 Widescreen Rendering</source>
         <translation>Perenderan Layar Lebar %1 yang Disempurnakan</translation>
     </message>
@@ -18327,6 +18585,10 @@ Pemindaian rekursif akan membuat proses pencarian menjadi lebih lama, namun dapa
         <translation>Tidak diketahui</translation>
     </message>
     <message>
+        <source>This patch is enabled automatically when it is needed.</source>
+        <translation>Patch ini diaktifkan secara otomatis saat diperlukan.</translation>
+    </message>
+    <message>
         <source>No description provided.</source>
         <translation>Deskripsi tidak tersedia.</translation>
     </message>
@@ -18352,6 +18614,18 @@ Pemindaian rekursif akan membuat proses pencarian menjadi lebih lama, namun dapa
     <message>
         <source>No patches are available for this game.</source>
         <translation>Tidak ada patch yang tersedia untuk game ini.</translation>
+    </message>
+    <message>
+        <source>Compatibility Patches</source>
+        <translation>Patch Kompatibilitas</translation>
+    </message>
+    <message>
+        <source>These patches are enabled automatically when needed.</source>
+        <translation>Patch ini diaktifkan secara otomatis saat diperlukan.</translation>
+    </message>
+    <message>
+        <source>Automatic enabling is turned off, so these patches must be enabled manually.</source>
+        <translation>Pengaktifan otomatis dinonaktifkan, jadi patch ini harus diaktifkan secara manual.</translation>
     </message>
 </context>
 <context>
@@ -24100,6 +24374,10 @@ Kesalahan: {1}</translation>
         <translation>Tampilkan Pengaturan</translation>
     </message>
     <message>
+        <source>Show Frame Number</source>
+        <translation>Tampilkan Nomor Frame</translation>
+    </message>
+    <message>
         <source>Display Scale</source>
         <translation>Skala Tampilan</translation>
     </message>
@@ -24214,6 +24492,10 @@ Kesalahan: {1}</translation>
     <message>
         <source>Shows a summary of current settings in the bottom-right corner of the display.</source>
         <translation>Menampilkan ringkasan pengaturan saat ini di sudut kanan bawah tampilan.</translation>
+    </message>
+    <message>
+        <source>Shows the number of the current frame in the top-right corner of the display.</source>
+        <translation>Menampilkan nomor frame saat ini di sudut kanan atas layar.</translation>
     </message>
 </context>
 <context>
@@ -24399,12 +24681,20 @@ Kesalahan: {1}</translation>
         <translation> bingkai</translation>
     </message>
     <message>
+        <source>Restore Defaults</source>
+        <translation>Pulihkan Bawaan</translation>
+    </message>
+    <message>
         <source>Subframes</source>
         <translation>Subbingkai</translation>
     </message>
     <message>
         <source>Presents additional frames between each frame the console renders, which post-processing shaders can use for effects such as black frame insertion. Automatic presents as many subframes as the display&apos;s refresh rate allows, but only when a shader that uses them is active. Set to 0 to disable subframes if they cause problems with a shader.</source>
         <translation>Menampilkan bingkai tambahan di antara setiap bingkai yang dirender konsol, yang dapat digunakan shader pascapemrosesan untuk efek seperti penyisipan bingkai hitam. Otomatis menampilkan subbingkai sebanyak yang diizinkan laju penyegaran layar, tetapi hanya saat shader yang menggunakannya aktif. Atur ke 0 untuk menonaktifkan subbingkai jika menyebabkan masalah pada shader.</translation>
+    </message>
+    <message>
+        <source>Options for %1</source>
+        <translation>Opsi untuk %1</translation>
     </message>
     <message>
         <source>Clear Shader Stages</source>
@@ -26257,6 +26547,21 @@ Apakah Anda ingin membuat direktori ini?</translation>
         <comment>AudioStretchMode</comment>
         <translation>Peregangan Waktu</translation>
     </message>
+    <message>
+        <source>Stereo</source>
+        <comment>AudioSurroundMode</comment>
+        <translation>Stereo</translation>
+    </message>
+    <message>
+        <source>Quadraphonic</source>
+        <comment>AudioSurroundMode</comment>
+        <translation>Kuadrafonik</translation>
+    </message>
+    <message>
+        <source>Surround (5.1)</source>
+        <comment>AudioSurroundMode</comment>
+        <translation>Suara Surround (5.1)</translation>
+    </message>
 </context>
 <context>
     <name>SettingsWindow</name>
@@ -26688,10 +26993,6 @@ Apakah Anda ingin melanjutkan?</translation>
         <translation>Pengaturan</translation>
     </message>
     <message>
-        <source>Enable Achievements</source>
-        <translation>Aktifkan Pencapaian</translation>
-    </message>
-    <message>
         <source>Enable Hardcore Mode</source>
         <translation>Aktifkan Mode Hardcore</translation>
     </message>
@@ -26702,6 +27003,10 @@ Apakah Anda ingin melanjutkan?</translation>
     <message>
         <source>Login...</source>
         <translation>Masuk...</translation>
+    </message>
+    <message>
+        <source>Enable Achievement Tracking</source>
+        <translation>Aktifkan Pelacakan Pencapaian</translation>
     </message>
     <message>
         <source>Choose the interface DuckStation should show when it starts. Desktop Mode is designed for mouse and keyboard use, while Big Picture Mode is optimized for navigation with a controller on a TV.
@@ -27365,6 +27670,10 @@ Anda harus menyimpan ke kartu memori dan mengatur ulang game untuk menghapus sem
     <message>
         <source>Mute CD-ROM audio disabled.</source>
         <translation>Pembisuan audio CD-ROM dinonaktifkan.</translation>
+    </message>
+    <message>
+        <source>CD-ROM audio volume reset.</source>
+        <translation>Volume audio CD-ROM telah diatur ulang.</translation>
     </message>
     <message>
         <source>VRAM write texture replacements disabled.</source>

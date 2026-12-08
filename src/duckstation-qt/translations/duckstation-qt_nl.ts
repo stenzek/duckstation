@@ -142,16 +142,16 @@ Wilt u de hardcoremodus inschakelen?</translation>
 <context>
     <name>AchievementSettingsWidget</name>
     <message>
-        <source>Enable Achievements</source>
-        <translation>Prestaties inschakelen</translation>
-    </message>
-    <message>
         <source>Enable Hardcore Mode</source>
         <translation>Hardcoremodus inschakelen</translation>
     </message>
     <message>
         <source>Settings</source>
         <translation>Instellingen</translation>
+    </message>
+    <message>
+        <source>Enable Achievement Tracking</source>
+        <translation>Prestatievoortgang bijhouden</translation>
     </message>
     <message>
         <source>Register</source>
@@ -192,6 +192,10 @@ Wilt u de hardcoremodus inschakelen?</translation>
     <message>
         <source>Indicator Size:</source>
         <translation>Grootte van indicatoren:</translation>
+    </message>
+    <message>
+        <source>Rich Presence Monitor</source>
+        <translation>Rich Presence-monitor</translation>
     </message>
     <message>
         <source>Enable Encore Mode</source>
@@ -252,10 +256,6 @@ Wilt u de hardcoremodus inschakelen?</translation>
     <message>
         <source>Unchecked</source>
         <translation>Uit</translation>
-    </message>
-    <message>
-        <source>When enabled and logged in, DuckStation will scan for achievements on startup.</source>
-        <translation>Wanneer dit is ingeschakeld en u bent ingelogd, zoekt DuckStation bij het opstarten naar prestaties.</translation>
     </message>
     <message>
         <source>&quot;Challenge&quot; mode for achievements, including leaderboard tracking. Disables save state, cheats, and slowdown functions.</source>
@@ -390,6 +390,10 @@ Wilt u de hardcoremodus inschakelen?</translation>
         <translation>Toont een pop-up op de geselecteerde locatie wanneer de voortgang van een meetbare prestatie verandert.</translation>
     </message>
     <message>
+        <source>Always displays the current RetroAchievements rich presence string in the indicator area.</source>
+        <translation>Toont steeds de huidige Rich Presence-tekst van RetroAchievements in het indicatiegebied.</translation>
+    </message>
+    <message>
         <source>Use OSD Scale</source>
         <translation>OSD-schaal gebruiken</translation>
     </message>
@@ -406,10 +410,16 @@ Wilt u de hardcoremodus inschakelen?</translation>
         <translation>Hardcoremodus wordt pas ingeschakeld nadat de game opnieuw is gestart. Wilt u de game nu opnieuw starten?</translation>
     </message>
     <message>
-        <source>Logged in as %1
-Token generated %2</source>
-        <translation>Ingelogd als %1
-Token gegenereerd %2</translation>
+        <source>Logged in as %1</source>
+        <translation>Ingelogd als %1</translation>
+    </message>
+    <message>
+        <source>Token generated %1</source>
+        <translation>Token aangemaakt: %1</translation>
+    </message>
+    <message>
+        <source>Create an account or log in to use RetroAchievements.</source>
+        <translation>Maak een account aan of log in om RetroAchievements te gebruiken.</translation>
     </message>
     <message>
         <source>When enabled, each session will behave as if no achievements have been unlocked.</source>
@@ -418,6 +428,10 @@ Token gegenereerd %2</translation>
     <message>
         <source> seconds</source>
         <translation> seconden</translation>
+    </message>
+    <message>
+        <source>When enabled and logged in, DuckStation will scan for achievements when starting a game, and track your progress.</source>
+        <translation>Als deze optie is ingeschakeld en je bent ingelogd, zoekt DuckStation bij het starten van een spel naar prestaties en houdt het je voortgang bij.</translation>
     </message>
     <message>
         <source>When enabled, DuckStation will assume all achievements are locked and not send any unlock notifications to the server.</source>
@@ -1054,14 +1068,6 @@ Deze sessie wordt in offlinemodus gestart.</translation>
         <translation>Interface-instellingen</translation>
     </message>
     <message>
-        <source>Show Frame Number</source>
-        <translation>Framenummer tonen</translation>
-    </message>
-    <message>
-        <source>Rich Presence Monitor</source>
-        <translation>Rich Presence-monitor</translation>
-    </message>
-    <message>
         <source>Test Achievements Offline Mode</source>
         <translation>Offlinemodus voor prestaties testen</translation>
     </message>
@@ -1082,6 +1088,22 @@ Deze sessie wordt in offlinemodus gestart.</translation>
         <translation> sectoren</translation>
     </message>
     <message>
+        <source>Emulation Settings</source>
+        <translation>Emulatie-instellingen</translation>
+    </message>
+    <message>
+        <source>Save State Compression:</source>
+        <translation>Compressie van save states:</translation>
+    </message>
+    <message>
+        <source>Pause On Start</source>
+        <translation>Pauzeren bij het starten</translation>
+    </message>
+    <message>
+        <source>Auto-Enable PGXP Patches</source>
+        <translation>PGXP-patches automatisch inschakelen</translation>
+    </message>
+    <message>
         <source>Physical Disc Drive Speed:</source>
         <translation>Snelheid van het fysieke schijfstation:</translation>
     </message>
@@ -1096,6 +1118,10 @@ Deze sessie wordt in offlinemodus gestart.</translation>
     <message>
         <source>Ignore Physical Disc Drive Subcode</source>
         <translation>Subcode van het fysieke schijfstation negeren</translation>
+    </message>
+    <message>
+        <source>Allow Booting Without Subchannel</source>
+        <translation>Opstarten zonder subkanaalgegevens toestaan</translation>
     </message>
     <message>
         <source>Web Cache</source>
@@ -1162,14 +1188,6 @@ Deze sessie wordt in offlinemodus gestart.</translation>
         <translation>Toont een foutopsporingsmenubalk met aanvullende statistieken en snelle instellingen.</translation>
     </message>
     <message>
-        <source>Always displays the current RetroAchievements rich presence string in the indicator area.</source>
-        <translation>Geeft de huidige rich-presence-tekenreeks van RetroAchievements altijd weer in het indicatiegebied.</translation>
-    </message>
-    <message>
-        <source>Shows the number of the current frame in the top-right corner of the display.</source>
-        <translation>Toont het nummer van het huidige frame in de rechterbovenhoek van het scherm.</translation>
-    </message>
-    <message>
         <source>Readahead Sectors</source>
         <translation>Aantal vooruit te lezen sectoren</translation>
     </message>
@@ -1187,6 +1205,30 @@ Deze sessie wordt in offlinemodus gestart.</translation>
     <message>
         <source>Physical Disc Drive Speed</source>
         <translation>Snelheid van het fysieke schijfstation</translation>
+    </message>
+    <message>
+        <source>Save State Compression</source>
+        <translation>Compressie van save states</translation>
+    </message>
+    <message>
+        <source>Reduces the size of save states by compressing the data before saving.</source>
+        <translation>Maakt save states kleiner door de gegevens vóór het opslaan te comprimeren.</translation>
+    </message>
+    <message>
+        <source>Pauses the emulator when a game is started.</source>
+        <translation>Pauzeert de emulator wanneer een spel wordt gestart.</translation>
+    </message>
+    <message>
+        <source>Checked</source>
+        <translation>Aangevinkt</translation>
+    </message>
+    <message>
+        <source>Automatically enables game patches made for PGXP, when available and PGXP is turned on.</source>
+        <translation>Schakelt beschikbare gamepatches voor PGXP automatisch in wanneer PGXP is ingeschakeld.</translation>
+    </message>
+    <message>
+        <source>Allows booting libcrypt-protected games without the required subchannel data, such as an SBI file. These games will not run correctly.</source>
+        <translation>Staat toe dat spellen met LibCrypt-beveiliging worden gestart zonder de vereiste subkanaalgegevens, bijvoorbeeld uit een SBI-bestand. Deze spellen werken dan niet goed.</translation>
     </message>
     <message>
         <source>8x</source>
@@ -1874,6 +1916,16 @@ Deze sessie wordt in offlinemodus gestart.</translation>
         <translation>Volume voor versneld afspelen</translation>
     </message>
     <message>
+        <source>CD Audio Volume</source>
+        <comment>settings_cd_audio_volume</comment>
+        <translation>Volume van cd-audio</translation>
+    </message>
+    <message>
+        <source>Controls the volume of CD-DA and XA audio from the CD-ROM, relative to the rest of the game&apos;s audio.</source>
+        <comment>settings_summary_cd_audio_volume</comment>
+        <translation>Regelt het volume van CD-DA- en XA-audio van de cd-rom ten opzichte van de rest van het spelgeluid.</translation>
+    </message>
+    <message>
         <source>Auto-Hide Touchscreen Controller</source>
         <comment>settings_auto_hide_touchscreen_controller</comment>
         <translation>Aanraakschermcontroller automatisch verbergen</translation>
@@ -1952,6 +2004,11 @@ Deze sessie wordt in offlinemodus gestart.</translation>
         <source>Show Frame Times</source>
         <comment>settings_show_frame_times</comment>
         <translation>Frametijden tonen</translation>
+    </message>
+    <message>
+        <source>Shows a visual history of frame times in the top-right corner of the display.</source>
+        <comment>settings_summary_show_frame_times</comment>
+        <translation>Toont rechtsboven op het scherm een grafiek van de frametijden.</translation>
     </message>
     <message>
         <source>Please wait…</source>
@@ -3918,11 +3975,6 @@ Huidige toewijzing: %s</translation>
         <translation>Toont indicatoren bij uitvoering buiten de normale parameters (bijv. versneld afspelen).</translation>
     </message>
     <message>
-        <source>Shows a visual history of frame times in the upper-left corner of the display.</source>
-        <comment>settings_summary_show_frame_times</comment>
-        <translation>Toont een visuele geschiedenis van frametijden in de linkerbovenhoek van het scherm.</translation>
-    </message>
-    <message>
         <source>Show Frame Number</source>
         <comment>settings_show_frame_number</comment>
         <translation>Framenummer tonen</translation>
@@ -4076,6 +4128,11 @@ Huidige toewijzing: %s</translation>
         <source>Are you sure you want to delete %s? This cannot be undone.</source>
         <comment>local_game_storage_delete_confirm</comment>
         <translation>Weet je zeker dat je %s wilt verwijderen? Dit kan niet ongedaan worden gemaakt.</translation>
+    </message>
+    <message>
+        <source>Surround Decoding</source>
+        <comment>settings_category_audio_surround</comment>
+        <translation>Surrounddecodering</translation>
     </message>
     <message>
         <source>On-Screen Messages</source>
@@ -5772,6 +5829,21 @@ Weet je zeker dat je wilt doorgaan?</translation>
         <translation>Schakelt alle momenteel ingeschakelde patches voor deze game uit.</translation>
     </message>
     <message>
+        <source>Compatibility Patches</source>
+        <comment>patch_codes_compatibility_patches</comment>
+        <translation>Compatibiliteitspatches</translation>
+    </message>
+    <message>
+        <source>These patches are enabled automatically when needed.</source>
+        <comment>patch_codes_compatibility_patches_automatic</comment>
+        <translation>Deze patches worden automatisch ingeschakeld wanneer dat nodig is.</translation>
+    </message>
+    <message>
+        <source>Automatic enabling is turned off, so these patches must be enabled manually.</source>
+        <comment>patch_codes_compatibility_patches_manual</comment>
+        <translation>Automatisch inschakelen staat uit. Schakel deze patches daarom handmatig in.</translation>
+    </message>
+    <message>
         <source>Author: %1$s</source>
         <comment>patch_codes_author</comment>
         <translation>Auteur: %1$s</translation>
@@ -6065,6 +6137,46 @@ Weet je zeker dat je wilt doorgaan?</translation>
         <source>When enabled, the minimum supported output latency will be used for the host API.</source>
         <comment>settings_summary_output_latency_minimal</comment>
         <translation>Als deze optie is ingeschakeld, wordt de minimaal ondersteunde uitvoervertraging gebruikt voor de host-API.</translation>
+    </message>
+    <message>
+        <source>Speaker Layout</source>
+        <comment>settings_surround_mode</comment>
+        <translation>Luidsprekeropstelling</translation>
+    </message>
+    <message>
+        <source>Decodes matrix-encoded surround from the stereo output to quadraphonic or 5.1 speakers.</source>
+        <comment>settings_summary_surround_mode</comment>
+        <translation>Decodeert matrixgecodeerd surroundgeluid uit de stereo-uitvoer voor quadrafonische of 5.1-luidsprekers.</translation>
+    </message>
+    <message>
+        <source>Enable LFE Channel</source>
+        <comment>settings_surround_lfe</comment>
+        <translation>LFE-kanaal inschakelen</translation>
+    </message>
+    <message>
+        <source>Sends low frequencies to the LFE (subwoofer) channel.</source>
+        <comment>settings_summary_surround_lfe</comment>
+        <translation>Stuurt lage frequenties naar het LFE-kanaal (subwoofer).</translation>
+    </message>
+    <message>
+        <source>Send Ambience to Rear Channels</source>
+        <comment>settings_surround_rear_ambience</comment>
+        <translation>Omgevingsgeluid naar de achterkanalen sturen</translation>
+    </message>
+    <message>
+        <source>Sends the diffuse stereo component of the audio to the rear speakers.</source>
+        <comment>settings_summary_surround_rear_ambience</comment>
+        <translation>Stuurt de diffuse stereocomponent van het geluid naar de achterluidsprekers.</translation>
+    </message>
+    <message>
+        <source>Multi-Band Steering</source>
+        <comment>settings_surround_multiband</comment>
+        <translation>Sturing per frequentieband</translation>
+    </message>
+    <message>
+        <source>Steers low, mid and high frequencies separately, to better separate simultaneous sounds.</source>
+        <comment>settings_summary_surround_multiband</comment>
+        <translation>Stuurt de lage, midden- en hoge frequenties afzonderlijk om gelijktijdige geluiden beter te scheiden.</translation>
     </message>
     <message>
         <source>Sequence Length</source>
@@ -6948,6 +7060,16 @@ Games met meerdere tracks in bin-formaat hebben een cuesheet (.cue) nodig om te 
         <source>Enables alignment and bus exceptions. Not needed for any known games.</source>
         <comment>settings_summary_recompiler_memory_exceptions</comment>
         <translation>Schakelt uitzonderingen voor onjuist uitgelijnde adressen en busfouten in. Geen van de bekende games heeft dit nodig.</translation>
+    </message>
+    <message>
+        <source>Auto-Enable PGXP Patches</source>
+        <comment>settings_pgxp_enable_patches</comment>
+        <translation>PGXP-patches automatisch inschakelen</translation>
+    </message>
+    <message>
+        <source>Automatically enables game patches made for PGXP, when available and PGXP is turned on.</source>
+        <comment>settings_summary_pgxp_enable_patches</comment>
+        <translation>Schakelt beschikbare gamepatches voor PGXP automatisch in wanneer PGXP is ingeschakeld.</translation>
     </message>
     <message>
         <source>Depth Test Transparent Polygons</source>
@@ -8783,6 +8905,34 @@ Wil je er nu één importeren?</translation>
         <translation>Maximale latentie: 0 ms (0 ms rekken + 0 ms buffer + 0 ms uitvoer)</translation>
     </message>
     <message>
+        <source>CD Audio Volume:</source>
+        <translation>Volume van cd-audio:</translation>
+    </message>
+    <message>
+        <source>Reset CD Audio Volume</source>
+        <translation>Volume van cd-audio herstellen</translation>
+    </message>
+    <message>
+        <source>Surround Decoding</source>
+        <translation>Surrounddecodering</translation>
+    </message>
+    <message>
+        <source>Speaker Layout:</source>
+        <translation>Luidsprekeropstelling:</translation>
+    </message>
+    <message>
+        <source>Enable LFE Channel</source>
+        <translation>LFE-kanaal inschakelen</translation>
+    </message>
+    <message>
+        <source>Send Ambience to Rear Channels</source>
+        <translation>Omgevingsgeluid naar de achterkanalen sturen</translation>
+    </message>
+    <message>
+        <source>Multi-Band Steering</source>
+        <translation>Sturing per frequentieband</translation>
+    </message>
+    <message>
         <source>Sequence Length:</source>
         <translation>Sequentielengte:</translation>
     </message>
@@ -8959,8 +9109,36 @@ Wil je er nu één importeren?</translation>
         <translation>Uit</translation>
     </message>
     <message>
+        <source>CD Audio Volume</source>
+        <translation>Volume van cd-audio</translation>
+    </message>
+    <message>
+        <source>Controls the volume of CD-DA and XA audio from the CD-ROM, relative to the rest of the game&apos;s audio.</source>
+        <translation>Regelt het volume van CD-DA- en XA-audio van de cd-rom ten opzichte van de rest van het spelgeluid.</translation>
+    </message>
+    <message>
         <source>Forcibly mutes both CD-DA and XA audio from the CD-ROM. Can be used to disable background music in some games.</source>
         <translation>Dempt de CD-DA en XA audio van de CD-ROM. Kan gebruikt worden om achtergrondmuziek uit te schakelen voor sommige spellen.</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>Uitgeschakeld</translation>
+    </message>
+    <message>
+        <source>Decodes matrix-encoded surround from the stereo output to quadraphonic or 5.1 speakers, without adding latency. Games which do not encode surround will mostly play from the front speakers.</source>
+        <translation>Decodeert matrixgecodeerd surroundgeluid uit de stereo-uitvoer voor quadrafonische of 5.1-luidsprekers, zonder extra vertraging. Bij spellen zonder surroundcodering komt het geluid vooral uit de voorluidsprekers.</translation>
+    </message>
+    <message>
+        <source>Sends low frequencies to the LFE (subwoofer) channel. Not needed if your receiver already redirects bass from the main speakers.</source>
+        <translation>Stuurt lage frequenties naar het LFE-kanaal (subwoofer). Dit is niet nodig als je receiver de lage tonen van de hoofdluidsprekers al omleidt.</translation>
+    </message>
+    <message>
+        <source>Sends the diffuse stereo component of the audio to the rear speakers at a reduced volume, for a more enveloping sound with music.</source>
+        <translation>Stuurt de diffuse stereocomponent op een lager volume naar de achterluidsprekers, zodat muziek ruimtelijker klinkt.</translation>
+    </message>
+    <message>
+        <source>Steers low, mid and high frequencies separately, so that simultaneous sounds in different directions are separated slightly better, at the cost of a less stable image for ambient sounds.</source>
+        <translation>Stuurt de lage, midden- en hoge frequenties afzonderlijk. Daardoor worden gelijktijdige geluiden uit verschillende richtingen iets beter van elkaar gescheiden, maar wordt het ruimtelijke geluidsbeeld bij omgevingsgeluiden minder stabiel.</translation>
     </message>
     <message>
         <source>Reset Volume</source>
@@ -9496,12 +9674,20 @@ Uw dump is mogelijk beschadigd of de fysieke schijf is bekrast.</translation>
         <translation>Backend:</translation>
     </message>
     <message>
+        <source>Video Capture</source>
+        <translation>Video-opname</translation>
+    </message>
+    <message>
         <source>Container:</source>
         <translation>Container:</translation>
     </message>
     <message>
         <source>Codec:</source>
         <translation>Codec:</translation>
+    </message>
+    <message>
+        <source>Audio Capture</source>
+        <translation>Audio-opname</translation>
     </message>
     <message>
         <source>Bitrate:</source>
@@ -12263,14 +12449,6 @@ Dit bestand kan meerdere gigabytes groot worden, dus let op SSD-slijtage.</trans
         <translation>Laad apparaten van save states</translation>
     </message>
     <message>
-        <source>Pause On Start</source>
-        <translation>Pauzeren bij opstarten</translation>
-    </message>
-    <message>
-        <source>Save State Compression</source>
-        <translation>Compressie van opgeslagen toestanden</translation>
-    </message>
-    <message>
         <source>Display Active Start Offset</source>
         <translation>Startoffset van actieve weergave</translation>
     </message>
@@ -12319,10 +12497,6 @@ Dit bestand kan meerdere gigabytes groot worden, dus let op SSD-slijtage.</trans
         <translation>Versnellen van wachtlussen in de recompiler inschakelen</translation>
     </message>
     <message>
-        <source>Auto-Enable PGXP Patches</source>
-        <translation>PGXP-patches automatisch inschakelen</translation>
-    </message>
-    <message>
         <source>CD-ROM Mechacon Version</source>
         <translation>CD-ROM-MechaCon-versie</translation>
     </message>
@@ -12345,10 +12519,6 @@ Dit bestand kan meerdere gigabytes groot worden, dus let op SSD-slijtage.</trans
     <message>
         <source>CD-ROM SubQ Skew</source>
         <translation>CD-ROM SubQ-skew</translation>
-    </message>
-    <message>
-        <source>Allow Booting Without SBI File</source>
-        <translation>Opstarten zonder SBI-bestand toestaan</translation>
     </message>
     <message>
         <source>Enable GDB Server</source>
@@ -13019,8 +13189,12 @@ Als u op Resetten klikt, wordt het serienummer teruggezet naar de waarde die uit
         <translation>Totale tijd: {}</translation>
     </message>
     <message>
-        <source>Allow Booting Without SBI File</source>
-        <translation>Opstarten zonder SBI-bestand toestaan</translation>
+        <source>Allow Booting Without Subchannel</source>
+        <translation>Opstarten zonder subkanaalgegevens toestaan</translation>
+    </message>
+    <message>
+        <source>Allows booting libcrypt-protected games without the required subchannel data, such as an SBI file. These games will not run correctly.</source>
+        <translation>Staat toe dat spellen met LibCrypt-beveiliging worden gestart zonder de vereiste subkanaalgegevens, bijvoorbeeld uit een SBI-bestand. Deze spellen werken dan niet goed.</translation>
     </message>
     <message>
         <source>Applies changes to the displayed framebuffer partway through a frame. Needed for split-screen effects in some games, but causes tearing in others.</source>
@@ -13073,6 +13247,10 @@ Als u op Resetten klikt, wordt het serienummer teruggezet naar de waarde die uit
     <message>
         <source>Automatic based on window size</source>
         <translation>Automatisch op basis van venstergrootte</translation>
+    </message>
+    <message>
+        <source>Automatic enabling is turned off, so these patches must be enabled manually.</source>
+        <translation>Automatisch inschakelen staat uit. Schakel deze patches daarom handmatig in.</translation>
     </message>
     <message>
         <source>Automatic mapping completed for {}.</source>
@@ -13227,6 +13405,10 @@ Als u op Resetten klikt, wordt het serienummer teruggezet naar de waarde die uit
         <translation>Menu sluiten</translation>
     </message>
     <message>
+        <source>Compatibility Patches</source>
+        <translation>Compatibiliteitspatches</translation>
+    </message>
+    <message>
         <source>Configuration</source>
         <translation>Configuratie</translation>
     </message>
@@ -13253,6 +13435,10 @@ Als u op Resetten klikt, wordt het serienummer teruggezet naar de waarde die uit
     <message>
         <source>Controls</source>
         <translation>Bediening</translation>
+    </message>
+    <message>
+        <source>Controls how wide a window is searched for the best position to join sequences.</source>
+        <translation>Bepaalt hoe groot het zoekvenster is waarin naar het beste aansluitpunt tussen sequenties wordt gezocht.</translation>
     </message>
     <message>
         <source>Controls the volume of sound effects played by the Big Picture UI and achievement notifications.</source>
@@ -13315,6 +13501,10 @@ Als u op Resetten klikt, wordt het serienummer teruggezet naar de waarde die uit
         <translation>Foutopsporingsinstellingen</translation>
     </message>
     <message>
+        <source>Decodes matrix-encoded surround from the stereo output to quadraphonic or 5.1 speakers.</source>
+        <translation>Decodeert matrixgecodeerd surroundgeluid uit de stereo-uitvoer voor quadrafonische of 5.1-luidsprekers.</translation>
+    </message>
+    <message>
         <source>Default</source>
         <translation>Standaard</translation>
     </message>
@@ -13349,6 +13539,10 @@ Als u op Resetten klikt, wordt het serienummer teruggezet naar de waarde die uit
     <message>
         <source>Determines how large the on-screen messages and monitor are.</source>
         <translation>Bepaalt de grootte van berichten en prestatiegegevens op het scherm.</translation>
+    </message>
+    <message>
+        <source>Determines how long individual sequences are. Longer sequences can improve quality but increase latency.</source>
+        <translation>Bepaalt de lengte van afzonderlijke sequenties. Langere sequenties kunnen de kwaliteit verbeteren, maar verhogen de vertraging.</translation>
     </message>
     <message>
         <source>Determines how much latency there is between the audio being picked up by the host API, and played through speakers.</source>
@@ -13479,6 +13673,10 @@ Als u op Resetten klikt, wordt het serienummer teruggezet naar de waarde die uit
         <translation>Snel opstarten inschakelen</translation>
     </message>
     <message>
+        <source>Enable LFE Channel</source>
+        <translation>LFE-kanaal inschakelen</translation>
+    </message>
+    <message>
         <source>Enable Overclocking</source>
         <translation>Overclocking inschakelen</translation>
     </message>
@@ -13537,6 +13735,10 @@ Als u op Resetten klikt, wordt het serienummer teruggezet naar de waarde die uit
     <message>
         <source>Enables an additional three controller slots on each port. Not supported in all games.</source>
         <translation>Schakelt drie extra controllerslots per poort in. Niet door alle games ondersteund.</translation>
+    </message>
+    <message>
+        <source>Enables an anti-aliasing filter used by the pitch transposer.</source>
+        <translation>Schakelt het anti-aliasingfilter van de toonhoogteverschuiver in.</translation>
     </message>
     <message>
         <source>Enables the replacement of background textures in supported games.</source>
@@ -13933,6 +14135,10 @@ De fout was:</translation>
         <translation>Verplaatst deze shader lager in de keten, zodat deze later wordt toegepast.</translation>
     </message>
     <message>
+        <source>Multi-Band Steering</source>
+        <translation>Sturing per frequentieband</translation>
+    </message>
+    <message>
         <source>Multitap</source>
         <translation>Multitap</translation>
     </message>
@@ -13951,6 +14157,14 @@ De fout was:</translation>
     <message>
         <source>Mutes the audio when you minimize the window or switch to another application, and unmutes when you switch back.</source>
         <translation>Dempt het geluid als je het venster minimaliseert of naar een andere applicatie overschakelt. Als je terugkeert, wordt het geluid weer ingeschakeld.</translation>
+    </message>
+    <message>
+        <source>Overlap</source>
+        <translation>Overlap</translation>
+    </message>
+    <message>
+        <source>Reduces CPU usage of time stretching at a minor cost to audio quality.</source>
+        <translation>Verlaagt het CPU-gebruik bij tijdrekken, met een klein verlies aan geluidskwaliteit.</translation>
     </message>
     <message>
         <source>Release Date</source>
@@ -14063,10 +14277,6 @@ Wilt u de save state verwijderen en de game toch opstarten?</translation>
     <message>
         <source>All unpromoted achievement progress for the current game will be removed. This cannot be undone.</source>
         <translation>Alle voortgang van niet-gepromoveerde prestaties voor het huidige spel wordt verwijderd. Dit kan niet ongedaan worden gemaakt.</translation>
-    </message>
-    <message>
-        <source>Allows booting to continue even without a required SBI file. These games will not run correctly.</source>
-        <translation>Hiermee kan het opstarten doorgaan zonder een vereist SBI-bestand. Deze games werken niet correct.</translation>
     </message>
     <message>
         <source>Alpha Blending</source>
@@ -15461,6 +15671,10 @@ Controleer uw gebruikersnaam en wachtwoord en probeer het opnieuw.</translation>
         <translation>Zoeken</translation>
     </message>
     <message>
+        <source>Seek Window</source>
+        <translation>Zoekvenster</translation>
+    </message>
+    <message>
         <source>Select Button</source>
         <translation>Knop selecteren</translation>
     </message>
@@ -15469,8 +15683,24 @@ Controleer uw gebruikersnaam en wachtwoord en probeer het opnieuw.</translation>
         <translation>Toets selecteren</translation>
     </message>
     <message>
+        <source>Send Ambience to Rear Channels</source>
+        <translation>Omgevingsgeluid naar de achterkanalen sturen</translation>
+    </message>
+    <message>
+        <source>Sends low frequencies to the LFE (subwoofer) channel.</source>
+        <translation>Stuurt lage frequenties naar het LFE-kanaal (subwoofer).</translation>
+    </message>
+    <message>
+        <source>Sends the diffuse stereo component of the audio to the rear speakers.</source>
+        <translation>Stuurt de diffuse stereocomponent van het geluid naar de achterluidsprekers.</translation>
+    </message>
+    <message>
         <source>Sequence</source>
         <translation>Reeks</translation>
+    </message>
+    <message>
+        <source>Sequence Length</source>
+        <translation>Sequentielengte</translation>
     </message>
     <message>
         <source>Settings reset to default.</source>
@@ -15545,12 +15775,24 @@ Controleer uw gebruikersnaam en wachtwoord en probeer het opnieuw.</translation>
         <translation>Maakt de blokvorming van vergrote texturen op 2D-objecten vloeiender.</translation>
     </message>
     <message>
+        <source>Speaker Layout</source>
+        <translation>Luidsprekeropstelling</translation>
+    </message>
+    <message>
+        <source>Specifies how long consecutive sequences are overlapped when mixed back together.</source>
+        <translation>Bepaalt hoe lang opeenvolgende sequenties elkaar overlappen wanneer ze weer worden gemengd.</translation>
+    </message>
+    <message>
         <source>Start: {}</source>
         <translation>Begin: {}</translation>
     </message>
     <message>
         <source>Starts the application in Big Picture Mode instead of the desktop interface.</source>
         <translation>Start de toepassing in de Big Picture-modus in plaats van de desktopinterface.</translation>
+    </message>
+    <message>
+        <source>Steers low, mid and high frequencies separately, to better separate simultaneous sounds.</source>
+        <translation>Stuurt de lage, midden- en hoge frequenties afzonderlijk om gelijktijdige geluiden beter te scheiden.</translation>
     </message>
     <message>
         <source>Step {} of {}</source>
@@ -15571,6 +15813,10 @@ Controleer uw gebruikersnaam en wachtwoord en probeer het opnieuw.</translation>
     <message>
         <source>Subframes</source>
         <translation>Subframes</translation>
+    </message>
+    <message>
+        <source>Surround Decoding</source>
+        <translation>Surrounddecodering</translation>
     </message>
     <message>
         <source>Synthwave</source>
@@ -15605,8 +15851,16 @@ Alle bestaande instellingswaarden worden overschreven.</translation>
         <translation>Thema</translation>
     </message>
     <message>
+        <source>These patches are enabled automatically when needed.</source>
+        <translation>Deze patches worden automatisch ingeschakeld wanneer dat nodig is.</translation>
+    </message>
+    <message>
         <source>This game was not scanned by DuckStation. Some functionality is not available.</source>
         <translation>Deze game is niet door DuckStation gescand. Sommige functies zijn niet beschikbaar.</translation>
+    </message>
+    <message>
+        <source>Time Stretching</source>
+        <translation>Tijdrekken</translation>
     </message>
     <message>
         <source>Toggle Case</source>
@@ -15637,6 +15891,10 @@ Alle bestaande instellingswaarden worden overschreven.</translation>
         <translation>Trigger</translation>
     </message>
     <message>
+        <source>Use Anti-Aliasing Filter</source>
+        <translation>Antialiasingfilter gebruiken</translation>
+    </message>
+    <message>
         <source>Use OSD Scale</source>
         <translation>OSD-schaal gebruiken</translation>
     </message>
@@ -15651,6 +15909,10 @@ Alle bestaande instellingswaarden worden overschreven.</translation>
     <message>
         <source>Use Per-Game Input Sources</source>
         <translation>Invoerbronnen per game gebruiken</translation>
+    </message>
+    <message>
+        <source>Use Quick Seek</source>
+        <translation>Snel zoeken gebruiken</translation>
     </message>
     <message>
         <source>Use Separate Disc Settings</source>
@@ -18274,10 +18536,6 @@ Recursief doorzoeken kost meer tijd, maar zal bestanden in subfolders vinden.</t
 <context>
     <name>GamePatchDetailsWidget</name>
     <message>
-        <source>Enabled</source>
-        <translation>Ingeschakeld</translation>
-    </message>
-    <message>
         <source>Enhanced %1 Widescreen Rendering</source>
         <translation>Verbeterde breedbeeldrendering in %1</translation>
     </message>
@@ -18382,6 +18640,10 @@ Recursief doorzoeken kost meer tijd, maar zal bestanden in subfolders vinden.</t
         <translation>Onbekend</translation>
     </message>
     <message>
+        <source>This patch is enabled automatically when it is needed.</source>
+        <translation>Deze patch wordt automatisch ingeschakeld wanneer dat nodig is.</translation>
+    </message>
+    <message>
         <source>No description provided.</source>
         <translation>Geen beschrijving opgegeven.</translation>
     </message>
@@ -18407,6 +18669,18 @@ Recursief doorzoeken kost meer tijd, maar zal bestanden in subfolders vinden.</t
     <message>
         <source>No patches are available for this game.</source>
         <translation>Er zijn geen patches beschikbaar voor dit spel.</translation>
+    </message>
+    <message>
+        <source>Compatibility Patches</source>
+        <translation>Compatibiliteitspatches</translation>
+    </message>
+    <message>
+        <source>These patches are enabled automatically when needed.</source>
+        <translation>Deze patches worden automatisch ingeschakeld wanneer dat nodig is.</translation>
+    </message>
+    <message>
+        <source>Automatic enabling is turned off, so these patches must be enabled manually.</source>
+        <translation>Automatisch inschakelen staat uit. Schakel deze patches daarom handmatig in.</translation>
     </message>
 </context>
 <context>
@@ -24170,6 +24444,10 @@ Fout: {1}</translation>
         <translation>Instellingen weergeven</translation>
     </message>
     <message>
+        <source>Show Frame Number</source>
+        <translation>Framenummer tonen</translation>
+    </message>
+    <message>
         <source>Display Scale</source>
         <translation>Schaal van beeldscherm</translation>
     </message>
@@ -24284,6 +24562,10 @@ Fout: {1}</translation>
     <message>
         <source>Shows a summary of current settings in the bottom-right corner of the display.</source>
         <translation>Geeft een overzicht van de huidige instellingen weer in de rechteronderhoek van het scherm.</translation>
+    </message>
+    <message>
+        <source>Shows the number of the current frame in the top-right corner of the display.</source>
+        <translation>Toont het nummer van het huidige frame in de rechterbovenhoek van het scherm.</translation>
     </message>
 </context>
 <context>
@@ -24469,12 +24751,20 @@ Fout: {1}</translation>
         <translation> frames</translation>
     </message>
     <message>
+        <source>Restore Defaults</source>
+        <translation>Standaardwaarden herstellen</translation>
+    </message>
+    <message>
         <source>Subframes</source>
         <translation>Subframes</translation>
     </message>
     <message>
         <source>Presents additional frames between each frame the console renders, which post-processing shaders can use for effects such as black frame insertion. Automatic presents as many subframes as the display&apos;s refresh rate allows, but only when a shader that uses them is active. Set to 0 to disable subframes if they cause problems with a shader.</source>
         <translation>Toont extra frames tussen de frames die de console rendert. Nabewerkingsshaders kunnen deze gebruiken voor effecten zoals het invoegen van zwarte frames. Automatisch toont zoveel subframes als de verversingssnelheid van het scherm toelaat, maar alleen wanneer een shader actief is die ze gebruikt. Stel dit in op 0 om subframes uit te schakelen als ze problemen met een shader veroorzaken.</translation>
+    </message>
+    <message>
+        <source>Options for %1</source>
+        <translation>Opties voor %1</translation>
     </message>
     <message>
         <source>Clear Shader Stages</source>
@@ -26327,6 +26617,21 @@ Wilt u deze map maken?</translation>
         <comment>AudioStretchMode</comment>
         <translation>Tijd uitrekken</translation>
     </message>
+    <message>
+        <source>Stereo</source>
+        <comment>AudioSurroundMode</comment>
+        <translation>Stereo</translation>
+    </message>
+    <message>
+        <source>Quadraphonic</source>
+        <comment>AudioSurroundMode</comment>
+        <translation>Quadrafonie</translation>
+    </message>
+    <message>
+        <source>Surround (5.1)</source>
+        <comment>AudioSurroundMode</comment>
+        <translation>Surround (5.1)</translation>
+    </message>
 </context>
 <context>
     <name>SettingsWindow</name>
@@ -26792,8 +27097,8 @@ Wilt u doorgaan?</translation>
         <translation>Instellingen</translation>
     </message>
     <message>
-        <source>Enable Achievements</source>
-        <translation>Prestaties inschakelen</translation>
+        <source>Enable Achievement Tracking</source>
+        <translation>Prestatievoortgang bijhouden</translation>
     </message>
     <message>
         <source>Enable Hardcore Mode</source>
@@ -27375,6 +27680,10 @@ U moet op een geheugenkaart opslaan en de game resetten om alle effecten te wiss
     <message>
         <source>Mute CD-ROM audio disabled.</source>
         <translation>Dempen van CD-ROM-audio uitgeschakeld.</translation>
+    </message>
+    <message>
+        <source>CD-ROM audio volume reset.</source>
+        <translation>Standaardvolume voor cd-rom-audio hersteld.</translation>
     </message>
     <message>
         <source>VRAM write texture replacements disabled.</source>

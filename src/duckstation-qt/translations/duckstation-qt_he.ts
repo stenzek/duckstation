@@ -142,16 +142,16 @@ Do you want to enable hardcore mode?</source>
 <context>
     <name>AchievementSettingsWidget</name>
     <message>
-        <source>Enable Achievements</source>
-        <translation>הפעלת הישגים</translation>
-    </message>
-    <message>
         <source>Enable Hardcore Mode</source>
         <translation>הפעלת מצב Hardcore</translation>
     </message>
     <message>
         <source>Settings</source>
         <translation>הגדרות</translation>
+    </message>
+    <message>
+        <source>Enable Achievement Tracking</source>
+        <translation>הפעלת מעקב אחר הישגים</translation>
     </message>
     <message>
         <source>Register</source>
@@ -192,6 +192,10 @@ Do you want to enable hardcore mode?</source>
     <message>
         <source>Indicator Size:</source>
         <translation>גודל המחוון:</translation>
+    </message>
+    <message>
+        <source>Rich Presence Monitor</source>
+        <translation>מעקב Rich Presence</translation>
     </message>
     <message>
         <source>Enable Encore Mode</source>
@@ -252,10 +256,6 @@ Do you want to enable hardcore mode?</source>
     <message>
         <source>Unchecked</source>
         <translation>לא מסומן</translation>
-    </message>
-    <message>
-        <source>When enabled and logged in, DuckStation will scan for achievements on startup.</source>
-        <translation>כאשר האפשרות מופעלת והתחברת לחשבון, DuckStation יחפש הישגים בעת האתחול.</translation>
     </message>
     <message>
         <source>&quot;Challenge&quot; mode for achievements, including leaderboard tracking. Disables save state, cheats, and slowdown functions.</source>
@@ -390,6 +390,10 @@ Do you want to enable hardcore mode?</source>
         <translation>מציג חלון קופץ במיקום שנבחר כאשר ההתקדמות לקראת הישג מדיד משתנה.</translation>
     </message>
     <message>
+        <source>Always displays the current RetroAchievements rich presence string in the indicator area.</source>
+        <translation>מציג תמיד את טקסט ה־Rich Presence הנוכחי של RetroAchievements באזור המחוונים.</translation>
+    </message>
+    <message>
         <source>Use OSD Scale</source>
         <translation>שימוש בקנה המידה של OSD</translation>
     </message>
@@ -406,10 +410,16 @@ Do you want to enable hardcore mode?</source>
         <translation>מצב Hardcore לא יופעל עד להפעלה מחדש של המשחק. האם ברצונך להפעיל את המשחק מחדש כעת?</translation>
     </message>
     <message>
-        <source>Logged in as %1
-Token generated %2</source>
-        <translation>מחובר בתור %1
-האסימון נוצר %2</translation>
+        <source>Logged in as %1</source>
+        <translation>מחובר לחשבון %1</translation>
+    </message>
+    <message>
+        <source>Token generated %1</source>
+        <translation>מועד יצירת אסימון הגישה: %1</translation>
+    </message>
+    <message>
+        <source>Create an account or log in to use RetroAchievements.</source>
+        <translation>יש ליצור חשבון או להתחבר כדי להשתמש ב־RetroAchievements.</translation>
     </message>
     <message>
         <source>When enabled, each session will behave as if no achievements have been unlocked.</source>
@@ -418,6 +428,10 @@ Token generated %2</source>
     <message>
         <source> seconds</source>
         <translation> שניות</translation>
+    </message>
+    <message>
+        <source>When enabled and logged in, DuckStation will scan for achievements when starting a game, and track your progress.</source>
+        <translation>כשהאפשרות פעילה והחשבון מחובר, DuckStation יבדוק אילו הישגים זמינים בעת הפעלת המשחק ויעקוב אחר ההתקדמות שלך.</translation>
     </message>
     <message>
         <source>When enabled, DuckStation will assume all achievements are locked and not send any unlock notifications to the server.</source>
@@ -1057,14 +1071,6 @@ This session will start in offline mode.</source>
         <translation>הצגת תפריט ניפוי באגים</translation>
     </message>
     <message>
-        <source>Show Frame Number</source>
-        <translation>הצגת מספר הפריים</translation>
-    </message>
-    <message>
-        <source>Rich Presence Monitor</source>
-        <translation>מעקב Rich Presence</translation>
-    </message>
-    <message>
         <source>Test Achievements Offline Mode</source>
         <translation>בדיקת מצב לא מקוון של הישגים</translation>
     </message>
@@ -1085,6 +1091,22 @@ This session will start in offline mode.</source>
         <translation> סקטורים</translation>
     </message>
     <message>
+        <source>Emulation Settings</source>
+        <translation>הגדרות אמולציה</translation>
+    </message>
+    <message>
+        <source>Save State Compression:</source>
+        <translation>דחיסת מצבי שמירה:</translation>
+    </message>
+    <message>
+        <source>Pause On Start</source>
+        <translation>השהיה בעת ההפעלה</translation>
+    </message>
+    <message>
+        <source>Auto-Enable PGXP Patches</source>
+        <translation>הפעלה אוטומטית של תיקוני PGXP</translation>
+    </message>
+    <message>
         <source>Physical Disc Drive Speed:</source>
         <translation>מהירות הכונן הפיזי:</translation>
     </message>
@@ -1099,6 +1121,10 @@ This session will start in offline mode.</source>
     <message>
         <source>Ignore Physical Disc Drive Subcode</source>
         <translation>התעלמות מנתוני ערוץ המשנה של הכונן הפיזי</translation>
+    </message>
+    <message>
+        <source>Allow Booting Without Subchannel</source>
+        <translation>לאפשר הפעלה ללא נתוני ערוץ משנה</translation>
     </message>
     <message>
         <source>Web Cache</source>
@@ -1161,14 +1187,6 @@ This session will start in offline mode.</source>
         <translation>מציג שורת תפריטים של ניפוי באגים עם נתונים סטטיסטיים נוספים והגדרות מהירות.</translation>
     </message>
     <message>
-        <source>Always displays the current RetroAchievements rich presence string in the indicator area.</source>
-        <translation>מציג תמיד את מחרוזת ה־Rich Presence הנוכחית של RetroAchievements באזור המחוונים.</translation>
-    </message>
-    <message>
-        <source>Shows the number of the current frame in the top-right corner of the display.</source>
-        <translation>מציג את מספר הפריים הנוכחי בפינה הימנית העליונה של התצוגה.</translation>
-    </message>
-    <message>
         <source>Readahead Sectors</source>
         <translation>סקטורים לקריאה מראש</translation>
     </message>
@@ -1186,6 +1204,30 @@ This session will start in offline mode.</source>
     <message>
         <source>Physical Disc Drive Speed</source>
         <translation>מהירות הכונן הפיזי</translation>
+    </message>
+    <message>
+        <source>Save State Compression</source>
+        <translation>דחיסת מצבי שמירה</translation>
+    </message>
+    <message>
+        <source>Reduces the size of save states by compressing the data before saving.</source>
+        <translation>מקטין את הגודל של מצבי השמירה באמצעות דחיסת הנתונים לפני השמירה.</translation>
+    </message>
+    <message>
+        <source>Pauses the emulator when a game is started.</source>
+        <translation>משהה את האמולטור בעת הפעלת משחק.</translation>
+    </message>
+    <message>
+        <source>Checked</source>
+        <translation>מסומן</translation>
+    </message>
+    <message>
+        <source>Automatically enables game patches made for PGXP, when available and PGXP is turned on.</source>
+        <translation>מפעיל אוטומטית תיקוני משחק שנועדו ל־PGXP כאשר יש תיקונים מתאימים ו־PGXP מופעל.</translation>
+    </message>
+    <message>
+        <source>Allows booting libcrypt-protected games without the required subchannel data, such as an SBI file. These games will not run correctly.</source>
+        <translation>מאפשר להפעיל משחקים המוגנים באמצעות libcrypt גם ללא נתוני ערוץ המשנה הנדרשים, כגון אלה שבקובץ SBI. משחקים אלה לא יפעלו כהלכה.</translation>
     </message>
     <message>
         <source>8x</source>
@@ -1873,6 +1915,16 @@ This session will start in offline mode.</source>
         <translation>עוצמת השמע בהרצה מהירה</translation>
     </message>
     <message>
+        <source>CD Audio Volume</source>
+        <comment>settings_cd_audio_volume</comment>
+        <translation>עוצמת שמע התקליטור</translation>
+    </message>
+    <message>
+        <source>Controls the volume of CD-DA and XA audio from the CD-ROM, relative to the rest of the game&apos;s audio.</source>
+        <comment>settings_summary_cd_audio_volume</comment>
+        <translation>קובע את עוצמת שמע ה־CD-DA וה־XA מהתקליטור ביחס לשאר הצלילים במשחק.</translation>
+    </message>
+    <message>
         <source>Auto-Hide Touchscreen Controller</source>
         <comment>settings_auto_hide_touchscreen_controller</comment>
         <translation>הסתרה אוטומטית של בקר מסך המגע</translation>
@@ -1951,6 +2003,11 @@ This session will start in offline mode.</source>
         <source>Show Frame Times</source>
         <comment>settings_show_frame_times</comment>
         <translation>הצגת זמני פריימים</translation>
+    </message>
+    <message>
+        <source>Shows a visual history of frame times in the top-right corner of the display.</source>
+        <comment>settings_summary_show_frame_times</comment>
+        <translation>מציג בפינה הימנית העליונה של המסך גרף של זמני הפריימים האחרונים.</translation>
     </message>
     <message>
         <source>Please wait…</source>
@@ -3917,11 +3974,6 @@ Current Binding: %s</source>
         <translation>מציג מחוונים כאשר ההפעלה חורגת מהפרמטרים הרגילים (למשל בהרצה מהירה).</translation>
     </message>
     <message>
-        <source>Shows a visual history of frame times in the upper-left corner of the display.</source>
-        <comment>settings_summary_show_frame_times</comment>
-        <translation>מציג היסטוריה חזותית של זמני הפריימים בפינה השמאלית העליונה של התצוגה.</translation>
-    </message>
-    <message>
         <source>Show Frame Number</source>
         <comment>settings_show_frame_number</comment>
         <translation>הצגת מספר הפריים</translation>
@@ -4075,6 +4127,11 @@ Current Binding: %s</source>
         <source>Are you sure you want to delete %s? This cannot be undone.</source>
         <comment>local_game_storage_delete_confirm</comment>
         <translation>האם למחוק את %s? לא ניתן לבטל פעולה זו.</translation>
+    </message>
+    <message>
+        <source>Surround Decoding</source>
+        <comment>settings_category_audio_surround</comment>
+        <translation>פענוח צליל היקפי</translation>
     </message>
     <message>
         <source>On-Screen Messages</source>
@@ -5771,6 +5828,21 @@ Are you sure you want to continue?</source>
         <translation>משבית את כל התיקונים המופעלים כעת למשחק זה.</translation>
     </message>
     <message>
+        <source>Compatibility Patches</source>
+        <comment>patch_codes_compatibility_patches</comment>
+        <translation>תיקוני תאימות</translation>
+    </message>
+    <message>
+        <source>These patches are enabled automatically when needed.</source>
+        <comment>patch_codes_compatibility_patches_automatic</comment>
+        <translation>תיקונים אלה מופעלים אוטומטית בעת הצורך.</translation>
+    </message>
+    <message>
+        <source>Automatic enabling is turned off, so these patches must be enabled manually.</source>
+        <comment>patch_codes_compatibility_patches_manual</comment>
+        <translation>ההפעלה האוטומטית מושבתת, ולכן יש להפעיל תיקונים אלה ידנית.</translation>
+    </message>
+    <message>
         <source>Author: %1$s</source>
         <comment>patch_codes_author</comment>
         <translation>יוצר: %1$s</translation>
@@ -6064,6 +6136,46 @@ Are you sure you want to continue?</source>
         <source>When enabled, the minimum supported output latency will be used for the host API.</source>
         <comment>settings_summary_output_latency_minimal</comment>
         <translation>כאשר האפשרות מופעלת, ייעשה שימוש בהשהיית הפלט המינימלית הנתמכת עבור ממשק ה-API של המארח.</translation>
+    </message>
+    <message>
+        <source>Speaker Layout</source>
+        <comment>settings_surround_mode</comment>
+        <translation>תצורת רמקולים</translation>
+    </message>
+    <message>
+        <source>Decodes matrix-encoded surround from the stereo output to quadraphonic or 5.1 speakers.</source>
+        <comment>settings_summary_surround_mode</comment>
+        <translation>מפענח את הצליל ההיקפי המקודד במטריצה בפלט הסטריאו ומשמיע אותו דרך רמקולים בתצורת ארבעה ערוצים או 5.1.</translation>
+    </message>
+    <message>
+        <source>Enable LFE Channel</source>
+        <comment>settings_surround_lfe</comment>
+        <translation>הפעלת ערוץ LFE</translation>
+    </message>
+    <message>
+        <source>Sends low frequencies to the LFE (subwoofer) channel.</source>
+        <comment>settings_summary_surround_lfe</comment>
+        <translation>מעביר תדרים נמוכים לערוץ LFE (הסאבוופר).</translation>
+    </message>
+    <message>
+        <source>Send Ambience to Rear Channels</source>
+        <comment>settings_surround_rear_ambience</comment>
+        <translation>העברת רכיב האווירה לערוצים האחוריים</translation>
+    </message>
+    <message>
+        <source>Sends the diffuse stereo component of the audio to the rear speakers.</source>
+        <comment>settings_summary_surround_rear_ambience</comment>
+        <translation>מעביר את הרכיב המפוזר של אות הסטריאו לרמקולים האחוריים.</translation>
+    </message>
+    <message>
+        <source>Multi-Band Steering</source>
+        <comment>settings_surround_multiband</comment>
+        <translation>ניתוב לפי תחומי תדרים</translation>
+    </message>
+    <message>
+        <source>Steers low, mid and high frequencies separately, to better separate simultaneous sounds.</source>
+        <comment>settings_summary_surround_multiband</comment>
+        <translation>מנתב תדרים נמוכים, בינוניים וגבוהים בנפרד כדי לשפר את ההפרדה בין צלילים המושמעים במקביל.</translation>
     </message>
     <message>
         <source>Sequence Length</source>
@@ -6947,6 +7059,16 @@ Multi-track games in bin format require a cuesheet (.cue) to start.</source>
         <source>Enables alignment and bus exceptions. Not needed for any known games.</source>
         <comment>settings_summary_recompiler_memory_exceptions</comment>
         <translation>מפעיל חריגות יישור וחריגות אפיק. לא ידוע על משחקים שבהם הדבר נדרש.</translation>
+    </message>
+    <message>
+        <source>Auto-Enable PGXP Patches</source>
+        <comment>settings_pgxp_enable_patches</comment>
+        <translation>הפעלה אוטומטית של תיקוני PGXP</translation>
+    </message>
+    <message>
+        <source>Automatically enables game patches made for PGXP, when available and PGXP is turned on.</source>
+        <comment>settings_summary_pgxp_enable_patches</comment>
+        <translation>מפעיל אוטומטית תיקוני משחק שנועדו ל־PGXP כאשר יש תיקונים מתאימים ו־PGXP מופעל.</translation>
     </message>
     <message>
         <source>Depth Test Transparent Polygons</source>
@@ -8782,6 +8904,34 @@ Would you like to import one now?</source>
         <translation>השהיה מרבית: 0 ms (מתיחת 0 ms + מאגר 0 ms + פלט 0 ms)</translation>
     </message>
     <message>
+        <source>CD Audio Volume:</source>
+        <translation>עוצמת שמע התקליטור:</translation>
+    </message>
+    <message>
+        <source>Reset CD Audio Volume</source>
+        <translation>איפוס עוצמת שמע התקליטור</translation>
+    </message>
+    <message>
+        <source>Surround Decoding</source>
+        <translation>פענוח צליל היקפי</translation>
+    </message>
+    <message>
+        <source>Speaker Layout:</source>
+        <translation>תצורת רמקולים:</translation>
+    </message>
+    <message>
+        <source>Enable LFE Channel</source>
+        <translation>הפעלת ערוץ LFE</translation>
+    </message>
+    <message>
+        <source>Send Ambience to Rear Channels</source>
+        <translation>העברת רכיב האווירה לערוצים האחוריים</translation>
+    </message>
+    <message>
+        <source>Multi-Band Steering</source>
+        <translation>ניתוב לפי תחומי תדרים</translation>
+    </message>
+    <message>
         <source>Sequence Length:</source>
         <translation>אורך רצף:</translation>
     </message>
@@ -8930,6 +9080,14 @@ Would you like to import one now?</source>
         <translation>שולט בעוצמת האפקטים הקוליים של ממשק התמונה הגדולה ושל התראות ההישגים.</translation>
     </message>
     <message>
+        <source>CD Audio Volume</source>
+        <translation>עוצמת שמע התקליטור</translation>
+    </message>
+    <message>
+        <source>Controls the volume of CD-DA and XA audio from the CD-ROM, relative to the rest of the game&apos;s audio.</source>
+        <translation>קובע את עוצמת שמע ה־CD-DA וה־XA מהתקליטור ביחס לשאר הצלילים במשחק.</translation>
+    </message>
+    <message>
         <source>Prevents the game from producing any audible sound.</source>
         <translation>מונע מהמשחק להפיק צליל כלשהו.</translation>
     </message>
@@ -8948,6 +9106,26 @@ Would you like to import one now?</source>
     <message>
         <source>When running outside of 100% speed, adjusts the tempo on audio instead of dropping frames. Produces much nicer fast forward/slowdown audio at a small cost to performance.</source>
         <translation>כאשר המשחק פועל במהירות שאינה 100%, מתאים את הקצב בשמע במקום להשמיט פריימים. התוצאה היא שמע נעים בהרבה בהרצה מהירה ובהאטה, במחיר קטן של ביצועים.</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>מושבת</translation>
+    </message>
+    <message>
+        <source>Decodes matrix-encoded surround from the stereo output to quadraphonic or 5.1 speakers, without adding latency. Games which do not encode surround will mostly play from the front speakers.</source>
+        <translation>מפענח את הצליל ההיקפי המקודד במטריצה בפלט הסטריאו ומשמיע אותו דרך רמקולים בתצורת ארבעה ערוצים או 5.1, ללא תוספת השהיה. במשחקים שהשמע שלהם אינו מקודד לצליל היקפי, רוב הצליל יישמע מהרמקולים הקדמיים.</translation>
+    </message>
+    <message>
+        <source>Sends low frequencies to the LFE (subwoofer) channel. Not needed if your receiver already redirects bass from the main speakers.</source>
+        <translation>מעביר תדרים נמוכים לערוץ LFE (הסאבוופר). האפשרות אינה נחוצה אם הרסיבר כבר מנתב את הבס מהרמקולים הראשיים לסאבוופר.</translation>
+    </message>
+    <message>
+        <source>Sends the diffuse stereo component of the audio to the rear speakers at a reduced volume, for a more enveloping sound with music.</source>
+        <translation>מעביר את הרכיב המפוזר של אות הסטריאו לרמקולים האחוריים בעוצמה מופחתת, כך שהמוזיקה נשמעת עוטפת יותר.</translation>
+    </message>
+    <message>
+        <source>Steers low, mid and high frequencies separately, so that simultaneous sounds in different directions are separated slightly better, at the cost of a less stable image for ambient sounds.</source>
+        <translation>מנתב תדרים נמוכים, בינוניים וגבוהים בנפרד. כך צלילים המושמעים במקביל מכיוונים שונים מופרדים מעט טוב יותר, אבל המיקום הנתפס של צלילי האווירה נעשה יציב פחות.</translation>
     </message>
     <message>
         <source>Reset Volume</source>
@@ -9494,12 +9672,20 @@ Your dump may be corrupted, or the physical disc is scratched.</source>
         <translation>מנוע:</translation>
     </message>
     <message>
+        <source>Video Capture</source>
+        <translation>הקלטת וידאו</translation>
+    </message>
+    <message>
         <source>Container:</source>
         <translation>מכל מדיה:</translation>
     </message>
     <message>
         <source>Codec:</source>
         <translation>קודק:</translation>
+    </message>
+    <message>
+        <source>Audio Capture</source>
+        <translation>הקלטת שמע</translation>
     </message>
     <message>
         <source>Bitrate:</source>
@@ -12261,14 +12447,6 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
         <translation>טעינת התקנים ממצבי שמירה</translation>
     </message>
     <message>
-        <source>Pause On Start</source>
-        <translation>השהיה בעת ההפעלה</translation>
-    </message>
-    <message>
-        <source>Save State Compression</source>
-        <translation>דחיסת מצב שמירה</translation>
-    </message>
-    <message>
         <source>Display Active Start Offset</source>
         <translation>היסט תחילת האזור הפעיל</translation>
     </message>
@@ -12317,10 +12495,6 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
         <translation>הפעלת דילוג על לולאות המתנה באמצעות המהדר מחדש</translation>
     </message>
     <message>
-        <source>Auto-Enable PGXP Patches</source>
-        <translation>הפעלה אוטומטית של תיקוני PGXP</translation>
-    </message>
-    <message>
         <source>CD-ROM Mechacon Version</source>
         <translation>גרסת Mechacon של CD-ROM</translation>
     </message>
@@ -12343,10 +12517,6 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
     <message>
         <source>CD-ROM SubQ Skew</source>
         <translation>הטיית SubQ של CD-ROM</translation>
-    </message>
-    <message>
-        <source>Allow Booting Without SBI File</source>
-        <translation>אפשר אתחול ללא קובץ SBI</translation>
     </message>
     <message>
         <source>Enable GDB Server</source>
@@ -13017,8 +13187,12 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>זמן משחק כולל: {}</translation>
     </message>
     <message>
-        <source>Allow Booting Without SBI File</source>
-        <translation>אפשר הפעלה ללא קובץ SBI</translation>
+        <source>Allow Booting Without Subchannel</source>
+        <translation>לאפשר הפעלה ללא נתוני ערוץ משנה</translation>
+    </message>
+    <message>
+        <source>Allows booting libcrypt-protected games without the required subchannel data, such as an SBI file. These games will not run correctly.</source>
+        <translation>מאפשר להפעיל משחקים המוגנים באמצעות libcrypt גם ללא נתוני ערוץ המשנה הנדרשים, כגון אלה שבקובץ SBI. משחקים אלה לא יפעלו כהלכה.</translation>
     </message>
     <message>
         <source>Applies changes to the displayed framebuffer partway through a frame. Needed for split-screen effects in some games, but causes tearing in others.</source>
@@ -13071,6 +13245,10 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     <message>
         <source>Automatic based on window size</source>
         <translation>אוטומטי על סמך גודל החלון</translation>
+    </message>
+    <message>
+        <source>Automatic enabling is turned off, so these patches must be enabled manually.</source>
+        <translation>ההפעלה האוטומטית מושבתת, ולכן יש להפעיל תיקונים אלה ידנית.</translation>
     </message>
     <message>
         <source>Automatic mapping completed for {}.</source>
@@ -13225,6 +13403,10 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>סגירת התפריט</translation>
     </message>
     <message>
+        <source>Compatibility Patches</source>
+        <translation>תיקוני תאימות</translation>
+    </message>
+    <message>
         <source>Configuration</source>
         <translation>תצורה</translation>
     </message>
@@ -13251,6 +13433,10 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     <message>
         <source>Controls</source>
         <translation>בקרה</translation>
+    </message>
+    <message>
+        <source>Controls how wide a window is searched for the best position to join sequences.</source>
+        <translation>קובע את רוחב חלון החיפוש אחר נקודת החיבור הטובה ביותר בין מקטעי שמע.</translation>
     </message>
     <message>
         <source>Controls the volume of sound effects played by the Big Picture UI and achievement notifications.</source>
@@ -13313,6 +13499,10 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>הגדרות ניפוי באגים</translation>
     </message>
     <message>
+        <source>Decodes matrix-encoded surround from the stereo output to quadraphonic or 5.1 speakers.</source>
+        <translation>מפענח את הצליל ההיקפי המקודד במטריצה בפלט הסטריאו ומשמיע אותו דרך רמקולים בתצורת ארבעה ערוצים או 5.1.</translation>
+    </message>
+    <message>
         <source>Default</source>
         <translation>ברירת מחדל</translation>
     </message>
@@ -13347,6 +13537,10 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     <message>
         <source>Determines how large the on-screen messages and monitor are.</source>
         <translation>קובע את גודל ההודעות ונתוני הניטור שעל המסך.</translation>
+    </message>
+    <message>
+        <source>Determines how long individual sequences are. Longer sequences can improve quality but increase latency.</source>
+        <translation>קובע את אורכו של כל מקטע שמע. מקטעים ארוכים יותר עשויים לשפר את האיכות, אך להגדיל את ההשהיה.</translation>
     </message>
     <message>
         <source>Determines how much latency there is between the audio being picked up by the host API, and played through speakers.</source>
@@ -13477,6 +13671,10 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>הפעלת אתחול מהיר</translation>
     </message>
     <message>
+        <source>Enable LFE Channel</source>
+        <translation>הפעלת ערוץ LFE</translation>
+    </message>
+    <message>
         <source>Enable Overclocking</source>
         <translation>הפעלת המהרה</translation>
     </message>
@@ -13535,6 +13733,10 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     <message>
         <source>Enables an additional three controller slots on each port. Not supported in all games.</source>
         <translation>מפעיל שלושה חריצי בקר נוספים בכל יציאה. אינו נתמך בכל המשחקים.</translation>
+    </message>
+    <message>
+        <source>Enables an anti-aliasing filter used by the pitch transposer.</source>
+        <translation>מפעיל את המסנן למניעת קיפול תדרים המשמש לשינוי גובה הצליל.</translation>
     </message>
     <message>
         <source>Enables the replacement of background textures in supported games.</source>
@@ -13931,6 +14133,10 @@ Error was:</source>
         <translation>מוריד שיידר זה בשרשרת, ומחיל אותו מאוחר יותר.</translation>
     </message>
     <message>
+        <source>Multi-Band Steering</source>
+        <translation>ניתוב לפי תחומי תדרים</translation>
+    </message>
+    <message>
         <source>Multitap</source>
         <translation>Multitap</translation>
     </message>
@@ -13949,6 +14155,14 @@ Error was:</source>
     <message>
         <source>Mutes the audio when you minimize the window or switch to another application, and unmutes when you switch back.</source>
         <translation>משתיק את השמע בעת מזעור החלון או מעבר ליישום אחר ומחזיר אותו עם החזרה לחלון.</translation>
+    </message>
+    <message>
+        <source>Overlap</source>
+        <translation>חפיפה</translation>
+    </message>
+    <message>
+        <source>Reduces CPU usage of time stretching at a minor cost to audio quality.</source>
+        <translation>מפחית את עומס מתיחת הזמן על המעבד במחיר ירידה קלה באיכות השמע.</translation>
     </message>
     <message>
         <source>Release Date</source>
@@ -14061,10 +14275,6 @@ Do you want to delete the save state and boot the game anyway?</source>
     <message>
         <source>All unpromoted achievement progress for the current game will be removed. This cannot be undone.</source>
         <translation>כל ההתקדמות בהישגים שטרם קודמו עבור המשחק הנוכחי תוסר. אי אפשר לבטל פעולה זו.</translation>
-    </message>
-    <message>
-        <source>Allows booting to continue even without a required SBI file. These games will not run correctly.</source>
-        <translation>מאפשר להמשיך באתחול גם ללא קובץ SBI נדרש. משחקים אלה לא יפעלו כראוי.</translation>
     </message>
     <message>
         <source>Alpha Blending</source>
@@ -15459,6 +15669,10 @@ Please check your username and password, and try again.</source>
         <translation>חיפוש</translation>
     </message>
     <message>
+        <source>Seek Window</source>
+        <translation>חלון חיפוש</translation>
+    </message>
+    <message>
         <source>Select Button</source>
         <translation>בחירת כפתור</translation>
     </message>
@@ -15467,8 +15681,24 @@ Please check your username and password, and try again.</source>
         <translation>בחירת מקש</translation>
     </message>
     <message>
+        <source>Send Ambience to Rear Channels</source>
+        <translation>העברת רכיב האווירה לערוצים האחוריים</translation>
+    </message>
+    <message>
+        <source>Sends low frequencies to the LFE (subwoofer) channel.</source>
+        <translation>מעביר תדרים נמוכים לערוץ LFE (הסאבוופר).</translation>
+    </message>
+    <message>
+        <source>Sends the diffuse stereo component of the audio to the rear speakers.</source>
+        <translation>מעביר את הרכיב המפוזר של אות הסטריאו לרמקולים האחוריים.</translation>
+    </message>
+    <message>
         <source>Sequence</source>
         <translation>רצף</translation>
+    </message>
+    <message>
+        <source>Sequence Length</source>
+        <translation>אורך מקטע</translation>
     </message>
     <message>
         <source>Settings reset to default.</source>
@@ -15543,12 +15773,24 @@ Please check your username and password, and try again.</source>
         <translation>מחליק את המראה הגושי של טקסטורות מוגדלות בעצמים דו־ממדיים.</translation>
     </message>
     <message>
+        <source>Speaker Layout</source>
+        <translation>תצורת רמקולים</translation>
+    </message>
+    <message>
+        <source>Specifies how long consecutive sequences are overlapped when mixed back together.</source>
+        <translation>קובע את משך החפיפה בין מקטעים עוקבים כשמערבבים אותם מחדש.</translation>
+    </message>
+    <message>
         <source>Start: {}</source>
         <translation>התחלה: {}</translation>
     </message>
     <message>
         <source>Starts the application in Big Picture Mode instead of the desktop interface.</source>
         <translation>מפעיל את היישום במצב תמונה גדולה במקום בממשק שולחן העבודה.</translation>
+    </message>
+    <message>
+        <source>Steers low, mid and high frequencies separately, to better separate simultaneous sounds.</source>
+        <translation>מנתב תדרים נמוכים, בינוניים וגבוהים בנפרד כדי לשפר את ההפרדה בין צלילים המושמעים במקביל.</translation>
     </message>
     <message>
         <source>Step {} of {}</source>
@@ -15569,6 +15811,10 @@ Please check your username and password, and try again.</source>
     <message>
         <source>Subframes</source>
         <translation>תת־פריימים</translation>
+    </message>
+    <message>
+        <source>Surround Decoding</source>
+        <translation>פענוח צליל היקפי</translation>
     </message>
     <message>
         <source>Synthwave</source>
@@ -15603,8 +15849,16 @@ Any current setting values will be overwritten.</source>
         <translation>נושא</translation>
     </message>
     <message>
+        <source>These patches are enabled automatically when needed.</source>
+        <translation>תיקונים אלה מופעלים אוטומטית בעת הצורך.</translation>
+    </message>
+    <message>
         <source>This game was not scanned by DuckStation. Some functionality is not available.</source>
         <translation>משחק זה לא נסרק על ידי DuckStation. חלק מהפונקציות אינן זמינות.</translation>
+    </message>
+    <message>
+        <source>Time Stretching</source>
+        <translation>מתיחת זמן</translation>
     </message>
     <message>
         <source>Toggle Case</source>
@@ -15635,6 +15889,10 @@ Any current setting values will be overwritten.</source>
         <translation>קלט הפעלה</translation>
     </message>
     <message>
+        <source>Use Anti-Aliasing Filter</source>
+        <translation>שימוש במסנן למניעת קיפול תדרים</translation>
+    </message>
+    <message>
         <source>Use OSD Scale</source>
         <translation>שימוש בקנה המידה של התצוגה על המסך</translation>
     </message>
@@ -15649,6 +15907,10 @@ Any current setting values will be overwritten.</source>
     <message>
         <source>Use Per-Game Input Sources</source>
         <translation>שימוש במקורות קלט נפרדים לכל משחק</translation>
+    </message>
+    <message>
+        <source>Use Quick Seek</source>
+        <translation>שימוש בחיפוש מהיר</translation>
     </message>
     <message>
         <source>Use Separate Disc Settings</source>
@@ -18272,10 +18534,6 @@ Scanning recursively takes more time, but will identify files in subdirectories.
 <context>
     <name>GamePatchDetailsWidget</name>
     <message>
-        <source>Enabled</source>
-        <translation>מופעל</translation>
-    </message>
-    <message>
         <source>Enhanced %1 Widescreen Rendering</source>
         <translation>רינדור משופר במסך רחב %1</translation>
     </message>
@@ -18380,6 +18638,10 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>לא ידוע</translation>
     </message>
     <message>
+        <source>This patch is enabled automatically when it is needed.</source>
+        <translation>תיקון זה מופעל אוטומטית בעת הצורך.</translation>
+    </message>
+    <message>
         <source>No description provided.</source>
         <translation>לא סופק תיאור.</translation>
     </message>
@@ -18405,6 +18667,18 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <source>No patches are available for this game.</source>
         <translation>אין תיקונים זמינים למשחק זה.</translation>
+    </message>
+    <message>
+        <source>Compatibility Patches</source>
+        <translation>תיקוני תאימות</translation>
+    </message>
+    <message>
+        <source>These patches are enabled automatically when needed.</source>
+        <translation>תיקונים אלה מופעלים אוטומטית בעת הצורך.</translation>
+    </message>
+    <message>
+        <source>Automatic enabling is turned off, so these patches must be enabled manually.</source>
+        <translation>ההפעלה האוטומטית מושבתת, ולכן יש להפעיל תיקונים אלה ידנית.</translation>
     </message>
 </context>
 <context>
@@ -24168,6 +24442,10 @@ Error: {1}</source>
         <translation>הצג הגדרות</translation>
     </message>
     <message>
+        <source>Show Frame Number</source>
+        <translation>הצגת מספר הפריים</translation>
+    </message>
+    <message>
         <source>Display Scale</source>
         <translation>קנה מידה של התצוגה</translation>
     </message>
@@ -24282,6 +24560,10 @@ Error: {1}</source>
     <message>
         <source>Shows a summary of current settings in the bottom-right corner of the display.</source>
         <translation>מציג סיכום של ההגדרות הנוכחיות בפינה הימנית התחתונה של התצוגה.</translation>
+    </message>
+    <message>
+        <source>Shows the number of the current frame in the top-right corner of the display.</source>
+        <translation>מציג את מספר הפריים הנוכחי בפינה הימנית העליונה של המסך.</translation>
     </message>
 </context>
 <context>
@@ -24467,12 +24749,20 @@ Error: {1}</source>
         <translation> פריימים</translation>
     </message>
     <message>
+        <source>Restore Defaults</source>
+        <translation>שחזור ברירות המחדל</translation>
+    </message>
+    <message>
         <source>Subframes</source>
         <translation>תת־פריימים</translation>
     </message>
     <message>
         <source>Presents additional frames between each frame the console renders, which post-processing shaders can use for effects such as black frame insertion. Automatic presents as many subframes as the display&apos;s refresh rate allows, but only when a shader that uses them is active. Set to 0 to disable subframes if they cause problems with a shader.</source>
         <translation>מציג פריימים נוספים בין הפריימים שהקונסולה מרנדרת. מצללים של עיבוד לאחר רינדור יכולים להשתמש בהם לאפקטים כגון הוספת פריימים שחורים. במצב אוטומטי מוצגים תת־פריימים רבים ככל שקצב רענון המסך מאפשר, אך רק כשפעיל מצלל המשתמש בהם. הגדר ל־0 כדי להשבית תת־פריימים אם הם גורמים לבעיות במצלל.</translation>
+    </message>
+    <message>
+        <source>Options for %1</source>
+        <translation>אפשרויות עבור %1</translation>
     </message>
     <message>
         <source>Clear Shader Stages</source>
@@ -26325,6 +26615,21 @@ Do you want to create this directory?</source>
         <comment>AudioStretchMode</comment>
         <translation>מתיחת זמן</translation>
     </message>
+    <message>
+        <source>Stereo</source>
+        <comment>AudioSurroundMode</comment>
+        <translation>סטריאו</translation>
+    </message>
+    <message>
+        <source>Quadraphonic</source>
+        <comment>AudioSurroundMode</comment>
+        <translation>ארבעה ערוצים</translation>
+    </message>
+    <message>
+        <source>Surround (5.1)</source>
+        <comment>AudioSurroundMode</comment>
+        <translation>צליל היקפי (5.1)</translation>
+    </message>
 </context>
 <context>
     <name>SettingsWindow</name>
@@ -26790,8 +27095,8 @@ Do you want to continue?</source>
         <translation>הגדרות</translation>
     </message>
     <message>
-        <source>Enable Achievements</source>
-        <translation>הפעלת הישגים</translation>
+        <source>Enable Achievement Tracking</source>
+        <translation>הפעלת מעקב אחר הישגים</translation>
     </message>
     <message>
         <source>Enable Hardcore Mode</source>
@@ -27373,6 +27678,10 @@ You must save to a memory card and reset the game to clear any effects.</source>
     <message>
         <source>Mute CD-ROM audio disabled.</source>
         <translation>השתקת שמע CD-ROM מושבתת.</translation>
+    </message>
+    <message>
+        <source>CD-ROM audio volume reset.</source>
+        <translation>עוצמת שמע התקליטור אופסה.</translation>
     </message>
     <message>
         <source>VRAM write texture replacements disabled.</source>

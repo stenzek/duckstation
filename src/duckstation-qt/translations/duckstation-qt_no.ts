@@ -162,10 +162,6 @@ Vil du aktivere hardcore-modus?</translation>
         <translation>Innstillinger</translation>
     </message>
     <message>
-        <source>Enable Achievements</source>
-        <translation>Aktiver prestasjoner</translation>
-    </message>
-    <message>
         <source>Enable Hardcore Mode</source>
         <translation>Aktiver hardcore-modus</translation>
     </message>
@@ -180,6 +176,10 @@ Vil du aktivere hardcore-modus?</translation>
     <message>
         <source>Track Unpromoted Achievements</source>
         <translation>Spor uoffisielle prestasjoner</translation>
+    </message>
+    <message>
+        <source>Enable Achievement Tracking</source>
+        <translation>Aktiver sporing av prestasjoner</translation>
     </message>
     <message>
         <source>Prefetch Badges</source>
@@ -212,6 +212,10 @@ Vil du aktivere hardcore-modus?</translation>
     <message>
         <source>Show Leaderboard Trackers</source>
         <translation>Vis resultatlistetellere</translation>
+    </message>
+    <message>
+        <source>Rich Presence Monitor</source>
+        <translation>Overvåking av detaljert aktivitetsstatus</translation>
     </message>
     <message>
         <source>Enable Sound Effects</source>
@@ -262,8 +266,8 @@ Vil du aktivere hardcore-modus?</translation>
         <translation>Ikke avmerket</translation>
     </message>
     <message>
-        <source>When enabled and logged in, DuckStation will scan for achievements on startup.</source>
-        <translation>Når dette er aktivert og du er logget inn, søker DuckStation etter prestasjoner ved oppstart.</translation>
+        <source>When enabled and logged in, DuckStation will scan for achievements when starting a game, and track your progress.</source>
+        <translation>Når funksjonen er aktivert og du er logget inn, ser DuckStation etter prestasjoner ved spillstart og følger fremdriften din.</translation>
     </message>
     <message>
         <source>&quot;Challenge&quot; mode for achievements, including leaderboard tracking. Disables save state, cheats, and slowdown functions.</source>
@@ -406,6 +410,10 @@ Vil du aktivere hardcore-modus?</translation>
         <translation>Viser et sprettoppvarsel på valgt sted når fremdriften mot en målbar prestasjon endres.</translation>
     </message>
     <message>
+        <source>Always displays the current RetroAchievements rich presence string in the indicator area.</source>
+        <translation>Viser alltid den gjeldende teksten for detaljert aktivitetsstatus fra RetroAchievements i indikatorområdet.</translation>
+    </message>
+    <message>
         <source>Use OSD Scale</source>
         <translation>Bruk OSD-skalering</translation>
     </message>
@@ -422,10 +430,16 @@ Vil du aktivere hardcore-modus?</translation>
         <translation>Hardcore-modus aktiveres først når spillet startes på nytt. Vil du starte spillet på nytt nå?</translation>
     </message>
     <message>
-        <source>Logged in as %1
-Token generated %2</source>
-        <translation>Logget inn som %1
-Token opprettet %2</translation>
+        <source>Logged in as %1</source>
+        <translation>Logget inn som %1</translation>
+    </message>
+    <message>
+        <source>Token generated %1</source>
+        <translation>Tilgangstoken opprettet: %1</translation>
+    </message>
+    <message>
+        <source>Create an account or log in to use RetroAchievements.</source>
+        <translation>Opprett en konto eller logg inn for å bruke RetroAchievements.</translation>
     </message>
     <message>
         <source>Not Logged In.</source>
@@ -1057,14 +1071,6 @@ Denne økten starter i frakoblet modus.</translation>
         <translation>Vis feilsøkingsmeny</translation>
     </message>
     <message>
-        <source>Show Frame Number</source>
-        <translation>Vis bildenummer</translation>
-    </message>
-    <message>
-        <source>Rich Presence Monitor</source>
-        <translation>Overvåking av detaljert aktivitetsstatus</translation>
-    </message>
-    <message>
         <source>Enable RAIntegration</source>
         <translation>Aktiver RAIntegration</translation>
     </message>
@@ -1081,6 +1087,22 @@ Denne økten starter i frakoblet modus.</translation>
         <translation> sektorer</translation>
     </message>
     <message>
+        <source>Emulation Settings</source>
+        <translation>Emuleringsinnstillinger</translation>
+    </message>
+    <message>
+        <source>Save State Compression:</source>
+        <translation>Komprimering av lagringstilstander:</translation>
+    </message>
+    <message>
+        <source>Pause On Start</source>
+        <translation>Sett på pause ved oppstart</translation>
+    </message>
+    <message>
+        <source>Auto-Enable PGXP Patches</source>
+        <translation>Aktiver PGXP-spillrettelser automatisk</translation>
+    </message>
+    <message>
         <source>Physical Disc Drive Speed:</source>
         <translation>Hastighet for fysisk diskstasjon:</translation>
     </message>
@@ -1095,6 +1117,10 @@ Denne økten starter i frakoblet modus.</translation>
     <message>
         <source>Ignore Physical Disc Drive Subcode</source>
         <translation>Ignorer underkanal fra fysisk diskstasjon</translation>
+    </message>
+    <message>
+        <source>Allow Booting Without Subchannel</source>
+        <translation>Tillat oppstart uten underkanaldata</translation>
     </message>
     <message>
         <source>Web Cache</source>
@@ -1157,14 +1183,6 @@ Denne økten starter i frakoblet modus.</translation>
         <translation>Viser en feilsøkingsmenylinje med tilleggsstatistikk og hurtiginnstillinger.</translation>
     </message>
     <message>
-        <source>Always displays the current RetroAchievements rich presence string in the indicator area.</source>
-        <translation>Viser alltid den gjeldende teksten for detaljert aktivitetsstatus fra RetroAchievements i indikatorområdet.</translation>
-    </message>
-    <message>
-        <source>Shows the number of the current frame in the top-right corner of the display.</source>
-        <translation>Viser nummeret til gjeldende bilde øverst til høyre på skjermen.</translation>
-    </message>
-    <message>
         <source>Readahead Sectors</source>
         <translation>Antall sektorer som leses på forhånd</translation>
     </message>
@@ -1182,6 +1200,30 @@ Denne økten starter i frakoblet modus.</translation>
     <message>
         <source>Physical Disc Drive Speed</source>
         <translation>Hastighet for fysisk diskstasjon</translation>
+    </message>
+    <message>
+        <source>Save State Compression</source>
+        <translation>Komprimering av lagringstilstander</translation>
+    </message>
+    <message>
+        <source>Reduces the size of save states by compressing the data before saving.</source>
+        <translation>Reduserer størrelsen på lagringstilstander ved å komprimere dataene før lagring.</translation>
+    </message>
+    <message>
+        <source>Pauses the emulator when a game is started.</source>
+        <translation>Setter emulatoren på pause når et spill startes.</translation>
+    </message>
+    <message>
+        <source>Checked</source>
+        <translation>Avmerket</translation>
+    </message>
+    <message>
+        <source>Automatically enables game patches made for PGXP, when available and PGXP is turned on.</source>
+        <translation>Aktiverer tilgjengelige spillrettelser for PGXP automatisk når PGXP er slått på.</translation>
+    </message>
+    <message>
+        <source>Allows booting libcrypt-protected games without the required subchannel data, such as an SBI file. These games will not run correctly.</source>
+        <translation>Tillater oppstart av LibCrypt-beskyttede spill uten de nødvendige underkanaldataene, for eksempel fra en SBI-fil. Spillene vil ikke fungere som de skal.</translation>
     </message>
     <message>
         <source>8x</source>
@@ -2221,11 +2263,6 @@ Denne økten starter i frakoblet modus.</translation>
         <source>Show Frame Times</source>
         <comment>settings_show_frame_times</comment>
         <translation>Vis bildetider</translation>
-    </message>
-    <message>
-        <source>Shows a visual history of frame times in the upper-left corner of the display.</source>
-        <comment>settings_summary_show_frame_times</comment>
-        <translation>Viser en grafisk historikk over bildetider øverst til venstre på skjermen.</translation>
     </message>
     <message>
         <source>Show Frame Number</source>
@@ -6265,6 +6302,26 @@ Spill med flere spor i bin-format krever et CUE-ark (.cue) for å starte.</trans
         <translation>Sveip for høyre spak</translation>
     </message>
     <message>
+        <source>CD Audio Volume</source>
+        <comment>settings_cd_audio_volume</comment>
+        <translation>Volum for CD-lyd</translation>
+    </message>
+    <message>
+        <source>Controls the volume of CD-DA and XA audio from the CD-ROM, relative to the rest of the game&apos;s audio.</source>
+        <comment>settings_summary_cd_audio_volume</comment>
+        <translation>Justerer volumet på CD-DA- og XA-lyd fra CD-ROM-en i forhold til resten av spilllyden.</translation>
+    </message>
+    <message>
+        <source>Shows a visual history of frame times in the top-right corner of the display.</source>
+        <comment>settings_summary_show_frame_times</comment>
+        <translation>Viser en visuell historikk over bildetider øverst til høyre på skjermen.</translation>
+    </message>
+    <message>
+        <source>Surround Decoding</source>
+        <comment>settings_category_audio_surround</comment>
+        <translation>Surrounddekoding</translation>
+    </message>
+    <message>
         <source>Move Screen</source>
         <comment>touchscreen_controller_move_screen</comment>
         <translation>Flytt skjermen</translation>
@@ -6476,6 +6533,61 @@ Spill med flere spor i bin-format krever et CUE-ark (.cue) for å starte.</trans
         <source>Move Down</source>
         <comment>list_item_move_down</comment>
         <translation>Flytt ned</translation>
+    </message>
+    <message>
+        <source>Compatibility Patches</source>
+        <comment>patch_codes_compatibility_patches</comment>
+        <translation>Kompatibilitetsrettelser</translation>
+    </message>
+    <message>
+        <source>These patches are enabled automatically when needed.</source>
+        <comment>patch_codes_compatibility_patches_automatic</comment>
+        <translation>Disse rettelsene aktiveres automatisk ved behov.</translation>
+    </message>
+    <message>
+        <source>Automatic enabling is turned off, so these patches must be enabled manually.</source>
+        <comment>patch_codes_compatibility_patches_manual</comment>
+        <translation>Automatisk aktivering er slått av, så disse rettelsene må aktiveres manuelt.</translation>
+    </message>
+    <message>
+        <source>Speaker Layout</source>
+        <comment>settings_surround_mode</comment>
+        <translation>Høyttaleroppsett</translation>
+    </message>
+    <message>
+        <source>Decodes matrix-encoded surround from the stereo output to quadraphonic or 5.1 speakers.</source>
+        <comment>settings_summary_surround_mode</comment>
+        <translation>Dekoder matrisekodet surroundlyd fra stereoutgangen til kvadrofoniske høyttalere eller 5.1-høyttalere.</translation>
+    </message>
+    <message>
+        <source>Enable LFE Channel</source>
+        <comment>settings_surround_lfe</comment>
+        <translation>Aktiver LFE-kanal</translation>
+    </message>
+    <message>
+        <source>Sends low frequencies to the LFE (subwoofer) channel.</source>
+        <comment>settings_summary_surround_lfe</comment>
+        <translation>Sender lave frekvenser til LFE-kanalen (subwooferen).</translation>
+    </message>
+    <message>
+        <source>Send Ambience to Rear Channels</source>
+        <comment>settings_surround_rear_ambience</comment>
+        <translation>Send romlyd til bakkanalene</translation>
+    </message>
+    <message>
+        <source>Sends the diffuse stereo component of the audio to the rear speakers.</source>
+        <comment>settings_summary_surround_rear_ambience</comment>
+        <translation>Sender den diffuse stereokomponenten av lyden til bakhøyttalerne.</translation>
+    </message>
+    <message>
+        <source>Multi-Band Steering</source>
+        <comment>settings_surround_multiband</comment>
+        <translation>Styring i flere frekvensbånd</translation>
+    </message>
+    <message>
+        <source>Steers low, mid and high frequencies separately, to better separate simultaneous sounds.</source>
+        <comment>settings_summary_surround_multiband</comment>
+        <translation>Styrer lave, midtre og høye frekvenser hver for seg for å skille samtidige lyder bedre.</translation>
     </message>
     <message>
         <source>Macro 5</source>
@@ -8087,6 +8199,16 @@ Vil du importere en nå?</translation>
         <translation>Aktiverer unntak ved feiljusterte adresser og bussfeil. Ikke nødvendig for noen kjente spill.</translation>
     </message>
     <message>
+        <source>Auto-Enable PGXP Patches</source>
+        <comment>settings_pgxp_enable_patches</comment>
+        <translation>Aktiver PGXP-spillrettelser automatisk</translation>
+    </message>
+    <message>
+        <source>Automatically enables game patches made for PGXP, when available and PGXP is turned on.</source>
+        <comment>settings_summary_pgxp_enable_patches</comment>
+        <translation>Aktiverer tilgjengelige spillrettelser for PGXP automatisk når PGXP er slått på.</translation>
+    </message>
+    <message>
         <source>Depth Test Transparent Polygons</source>
         <comment>settings_pgxp_transparent_depth_test</comment>
         <translation>Dybdetest for delvis gjennomsiktige polygoner</translation>
@@ -8774,6 +8896,14 @@ Vil du importere en nå?</translation>
         <translation>Tilbakestill volum ved hurtigspoling</translation>
     </message>
     <message>
+        <source>CD Audio Volume:</source>
+        <translation>Volum for CD-lyd:</translation>
+    </message>
+    <message>
+        <source>Reset CD Audio Volume</source>
+        <translation>Tilbakestill volumet for CD-lyd</translation>
+    </message>
+    <message>
         <source>Menu Volume:</source>
         <translation>Menyvolum:</translation>
     </message>
@@ -8832,6 +8962,26 @@ Vil du importere en nå?</translation>
     <message>
         <source>Maximum Latency: 0 ms (0 ms stretch + 0 ms buffer + 0 ms output)</source>
         <translation>Maksimal forsinkelse: 0 ms (0 ms strekking + 0 ms buffer + 0 ms utgang)</translation>
+    </message>
+    <message>
+        <source>Surround Decoding</source>
+        <translation>Surrounddekoding</translation>
+    </message>
+    <message>
+        <source>Speaker Layout:</source>
+        <translation>Høyttaleroppsett:</translation>
+    </message>
+    <message>
+        <source>Enable LFE Channel</source>
+        <translation>Aktiver LFE-kanal</translation>
+    </message>
+    <message>
+        <source>Send Ambience to Rear Channels</source>
+        <translation>Send romlyd til bakkanalene</translation>
+    </message>
+    <message>
+        <source>Multi-Band Steering</source>
+        <translation>Styring i flere frekvensbånd</translation>
     </message>
     <message>
         <source>Time Stretching</source>
@@ -8942,6 +9092,14 @@ Vil du importere en nå?</translation>
         <translation>Styrer volumet på lydeffekter fra Big Picture-grensesnittet og prestasjonsvarsler.</translation>
     </message>
     <message>
+        <source>CD Audio Volume</source>
+        <translation>Volum for CD-lyd</translation>
+    </message>
+    <message>
+        <source>Controls the volume of CD-DA and XA audio from the CD-ROM, relative to the rest of the game&apos;s audio.</source>
+        <translation>Justerer volumet på CD-DA- og XA-lyd fra CD-ROM-en i forhold til resten av spilllyden.</translation>
+    </message>
+    <message>
         <source>Prevents the game from producing any audible sound.</source>
         <translation>Hindrer spillet i å produsere hørbar lyd.</translation>
     </message>
@@ -8956,6 +9114,26 @@ Vil du importere en nå?</translation>
     <message>
         <source>When running outside of 100% speed, adjusts the tempo on audio instead of dropping frames. Produces much nicer fast forward/slowdown audio at a small cost to performance.</source>
         <translation>Justerer lydtempoet i stedet for å hoppe over lydrammer når hastigheten avviker fra 100%. Gir mye bedre lyd ved hurtigspoling eller redusert hastighet, med et lite ytelsestap.</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>Deaktivert</translation>
+    </message>
+    <message>
+        <source>Decodes matrix-encoded surround from the stereo output to quadraphonic or 5.1 speakers, without adding latency. Games which do not encode surround will mostly play from the front speakers.</source>
+        <translation>Dekoder matrisekodet surroundlyd fra stereoutgangen til kvadrofoniske høyttalere eller 5.1-høyttalere uten ekstra forsinkelse. I spill uten surroundkoding kommer lyden hovedsakelig fra fronthøyttalerne.</translation>
+    </message>
+    <message>
+        <source>Sends low frequencies to the LFE (subwoofer) channel. Not needed if your receiver already redirects bass from the main speakers.</source>
+        <translation>Sender lave frekvenser til LFE-kanalen (subwooferen). Dette trengs ikke hvis receiveren allerede omdirigerer bassen fra hovedhøyttalerne.</translation>
+    </message>
+    <message>
+        <source>Sends the diffuse stereo component of the audio to the rear speakers at a reduced volume, for a more enveloping sound with music.</source>
+        <translation>Sender den diffuse stereokomponenten til bakhøyttalerne med lavere volum, slik at musikken høres mer omsluttende ut.</translation>
+    </message>
+    <message>
+        <source>Steers low, mid and high frequencies separately, so that simultaneous sounds in different directions are separated slightly better, at the cost of a less stable image for ambient sounds.</source>
+        <translation>Styrer lave, midtre og høye frekvenser hver for seg. Det skiller samtidige lyder fra ulike retninger litt bedre, men gjør lydbildet mindre stabilt for omgivelseslyder.</translation>
     </message>
     <message>
         <source>Reset Volume</source>
@@ -9494,12 +9672,20 @@ Avbildningen kan være skadet, eller den fysiske platen kan være ripete.</trans
         <translation>Opptakssystem:</translation>
     </message>
     <message>
+        <source>Video Capture</source>
+        <translation>Videoopptak</translation>
+    </message>
+    <message>
         <source>Container:</source>
         <translation>Beholderformat:</translation>
     </message>
     <message>
         <source>Codec:</source>
         <translation>Kodek:</translation>
+    </message>
+    <message>
+        <source>Audio Capture</source>
+        <translation>Lydopptak</translation>
     </message>
     <message>
         <source>Bitrate:</source>
@@ -12261,14 +12447,6 @@ Denne filen kan bli flere gigabyte stor, så vær oppmerksom på SSD-slitasje.</
         <translation>Last enheter fra lagringstilstander</translation>
     </message>
     <message>
-        <source>Pause On Start</source>
-        <translation>Sett på pause ved oppstart</translation>
-    </message>
-    <message>
-        <source>Save State Compression</source>
-        <translation>Komprimering av lagringstilstander</translation>
-    </message>
-    <message>
         <source>Display Active Start Offset</source>
         <translation>Startforskyvning for aktivt visningsområde</translation>
     </message>
@@ -12317,10 +12495,6 @@ Denne filen kan bli flere gigabyte stor, så vær oppmerksom på SSD-slitasje.</
         <translation>Aktiver hurtigspoling av venteløkken i rekompilatoren</translation>
     </message>
     <message>
-        <source>Auto-Enable PGXP Patches</source>
-        <translation>Aktiver PGXP-spillrettelser automatisk</translation>
-    </message>
-    <message>
         <source>CD-ROM Mechacon Version</source>
         <translation>CD-ROM Mechacon-versjon</translation>
     </message>
@@ -12343,10 +12517,6 @@ Denne filen kan bli flere gigabyte stor, så vær oppmerksom på SSD-slitasje.</
     <message>
         <source>CD-ROM SubQ Skew</source>
         <translation>CD-ROM SubQ-forskyvning</translation>
-    </message>
-    <message>
-        <source>Allow Booting Without SBI File</source>
-        <translation>Tillat oppstart uten SBI-fil</translation>
     </message>
     <message>
         <source>Enable GDB Server</source>
@@ -13151,14 +13321,6 @@ Vil du slette lagringstilstanden og starte spillet likevel?</translation>
     <message>
         <source>All Time: {}</source>
         <translation>Totalt: {}</translation>
-    </message>
-    <message>
-        <source>Allow Booting Without SBI File</source>
-        <translation>Tillat oppstart uten SBI-fil</translation>
-    </message>
-    <message>
-        <source>Allows booting to continue even without a required SBI file. These games will not run correctly.</source>
-        <translation>Lar oppstarten fortsette selv uten en påkrevd SBI-fil. Disse spillene vil ikke fungere riktig.</translation>
     </message>
     <message>
         <source>Alpha Blending</source>
@@ -15499,12 +15661,48 @@ Kontroller brukernavnet og passordet, og prøv igjen.</translation>
         <translation>Bevar projeksjonspresisjon</translation>
     </message>
     <message>
+        <source>Allow Booting Without Subchannel</source>
+        <translation>Tillat oppstart uten underkanaldata</translation>
+    </message>
+    <message>
+        <source>Allows booting libcrypt-protected games without the required subchannel data, such as an SBI file. These games will not run correctly.</source>
+        <translation>Tillater oppstart av LibCrypt-beskyttede spill uten de nødvendige underkanaldataene, for eksempel fra en SBI-fil. Spillene vil ikke fungere som de skal.</translation>
+    </message>
+    <message>
+        <source>Automatic enabling is turned off, so these patches must be enabled manually.</source>
+        <translation>Automatisk aktivering er slått av, så disse rettelsene må aktiveres manuelt.</translation>
+    </message>
+    <message>
+        <source>Compatibility Patches</source>
+        <translation>Kompatibilitetsrettelser</translation>
+    </message>
+    <message>
+        <source>Controls how wide a window is searched for the best position to join sequences.</source>
+        <translation>Bestemmer bredden på søkevinduet der det søkes etter det beste punktet for å skjøte sammen sekvenser.</translation>
+    </message>
+    <message>
         <source>Copy</source>
         <translation>Kopier</translation>
     </message>
     <message>
+        <source>Decodes matrix-encoded surround from the stereo output to quadraphonic or 5.1 speakers.</source>
+        <translation>Dekoder matrisekodet surroundlyd fra stereoutgangen til kvadrofoniske høyttalere eller 5.1-høyttalere.</translation>
+    </message>
+    <message>
+        <source>Determines how long individual sequences are. Longer sequences can improve quality but increase latency.</source>
+        <translation>Bestemmer lengden på hver sekvens. Lengre sekvenser kan gi bedre kvalitet, men øker forsinkelsen.</translation>
+    </message>
+    <message>
         <source>Displays only the game title in the list, instead of the title and game information.</source>
         <translation>Viser bare spilltittelen i listen, i stedet for tittelen og spillinformasjonen.</translation>
+    </message>
+    <message>
+        <source>Enable LFE Channel</source>
+        <translation>Aktiver LFE-kanal</translation>
+    </message>
+    <message>
+        <source>Enables an anti-aliasing filter used by the pitch transposer.</source>
+        <translation>Aktiverer anti-aliasing-filteret som brukes ved endring av tonehøyden.</translation>
     </message>
     <message>
         <source>Load Replacements Asynchronously</source>
@@ -15515,12 +15713,20 @@ Kontroller brukernavnet og passordet, og prøv igjen.</translation>
         <translation>Laster inn erstatningsteksturer i bakgrunnen, slik at spillet hakker mindre.</translation>
     </message>
     <message>
+        <source>Multi-Band Steering</source>
+        <translation>Styring i flere frekvensbånd</translation>
+    </message>
+    <message>
         <source>Mute On Focus Loss</source>
         <translation>Demp lyden ved tap av fokus</translation>
     </message>
     <message>
         <source>Mutes the audio when you minimize the window or switch to another application, and unmutes when you switch back.</source>
         <translation>Demper lyden når du minimerer vinduet eller bytter til et annet program, og slår lyden på igjen når du bytter tilbake.</translation>
+    </message>
+    <message>
+        <source>Overlap</source>
+        <translation>Overlapping</translation>
     </message>
     <message>
         <source>Press To Toggle</source>
@@ -15593,6 +15799,10 @@ Kontroller brukernavnet og passordet, og prøv igjen.</translation>
     <message>
         <source>Reduce Input Latency</source>
         <translation>Reduser inndataforsinkelse</translation>
+    </message>
+    <message>
+        <source>Reduces CPU usage of time stretching at a minor cost to audio quality.</source>
+        <translation>Reduserer CPU-bruken ved tidsstrekking på bekostning av litt lydkvalitet.</translation>
     </message>
     <message>
         <source>Reduces &quot;wobbly&quot; polygons by attempting to preserve the fractional component through memory transfers.</source>
@@ -15951,6 +16161,10 @@ Kontroller brukernavnet og passordet, og prøv igjen.</translation>
         <translation>Søkeakselerasjon</translation>
     </message>
     <message>
+        <source>Seek Window</source>
+        <translation>Søkevindu</translation>
+    </message>
+    <message>
         <source>Select</source>
         <translation>Velg</translation>
     </message>
@@ -16057,6 +16271,22 @@ Kontroller brukernavnet og passordet, og prøv igjen.</translation>
     <message>
         <source>Selects which location on the screen messages are displayed.</source>
         <translation>Velger hvor på skjermen meldinger vises.</translation>
+    </message>
+    <message>
+        <source>Send Ambience to Rear Channels</source>
+        <translation>Send romlyd til bakkanalene</translation>
+    </message>
+    <message>
+        <source>Sends low frequencies to the LFE (subwoofer) channel.</source>
+        <translation>Sender lave frekvenser til LFE-kanalen (subwooferen).</translation>
+    </message>
+    <message>
+        <source>Sends the diffuse stereo component of the audio to the rear speakers.</source>
+        <translation>Sender den diffuse stereokomponenten av lyden til bakhøyttalerne.</translation>
+    </message>
+    <message>
+        <source>Sequence Length</source>
+        <translation>Sekvenslengde</translation>
     </message>
     <message>
         <source>Serial</source>
@@ -16359,6 +16589,14 @@ Kontroller brukernavnet og passordet, og prøv igjen.</translation>
         <translation>Lydeffekter</translation>
     </message>
     <message>
+        <source>Speaker Layout</source>
+        <translation>Høyttaleroppsett</translation>
+    </message>
+    <message>
+        <source>Specifies how long consecutive sequences are overlapped when mixed back together.</source>
+        <translation>Angir hvor lenge påfølgende sekvenser overlapper når de blandes sammen igjen.</translation>
+    </message>
+    <message>
         <source>Specifies the amount of buffer time added, which reduces the additional sleep time introduced.</source>
         <translation>Angir hvor mye buffertid som legges til, og reduserer dermed den ekstra ventetiden som innføres.</translation>
     </message>
@@ -16431,6 +16669,10 @@ Kontroller brukernavnet og passordet, og prøv igjen.</translation>
         <translation>Starter programmet i Big Picture-modus i stedet for skrivebordsgrensesnittet.</translation>
     </message>
     <message>
+        <source>Steers low, mid and high frequencies separately, to better separate simultaneous sounds.</source>
+        <translation>Styrer lave, midtre og høye frekvenser hver for seg for å skille samtidige lyder bedre.</translation>
+    </message>
+    <message>
         <source>Step {} of {}</source>
         <translation>Trinn {} av {}</translation>
     </message>
@@ -16457,6 +16699,10 @@ Kontroller brukernavnet og passordet, og prøv igjen.</translation>
     <message>
         <source>Support for controllers that use the XInput protocol. XInput should only be used if you are using a XInput wrapper library.</source>
         <translation>Støtte for kontrollere som bruker XInput-protokollen. XInput bør bare brukes hvis du bruker et XInput-innpakningsbibliotek.</translation>
+    </message>
+    <message>
+        <source>Surround Decoding</source>
+        <translation>Surrounddekoding</translation>
     </message>
     <message>
         <source>Swap Gamepad Confirm/Cancel Buttons</source>
@@ -16539,12 +16785,20 @@ Kontroller brukernavnet og passordet, og prøv igjen.</translation>
         <translation>Tema</translation>
     </message>
     <message>
+        <source>These patches are enabled automatically when needed.</source>
+        <translation>Disse rettelsene aktiveres automatisk ved behov.</translation>
+    </message>
+    <message>
         <source>This game was not scanned by DuckStation. Some functionality is not available.</source>
         <translation>Dette spillet ble ikke skannet av DuckStation. Enkelte funksjoner er ikke tilgjengelige.</translation>
     </message>
     <message>
         <source>Threaded Rendering</source>
         <translation>Gjengivelse i egen tråd</translation>
+    </message>
+    <message>
+        <source>Time Stretching</source>
+        <translation>Tidsstrekking</translation>
     </message>
     <message>
         <source>Title</source>
@@ -16651,6 +16905,10 @@ Kontroller brukernavnet og passordet, og prøv igjen.</translation>
         <translation>Oppskalerer spillets gjengivelse med den angitte faktoren.</translation>
     </message>
     <message>
+        <source>Use Anti-Aliasing Filter</source>
+        <translation>Bruk anti-aliasing-filter</translation>
+    </message>
+    <message>
         <source>Use Blit Swap Chain</source>
         <translation>Bruk blit-byttekjede</translation>
     </message>
@@ -16677,6 +16935,10 @@ Kontroller brukernavnet og passordet, og prøv igjen.</translation>
     <message>
         <source>Use Per-Game Input Sources</source>
         <translation>Bruk spillspesifikke inndatakilder</translation>
+    </message>
+    <message>
+        <source>Use Quick Seek</source>
+        <translation>Bruk hurtigsøk</translation>
     </message>
     <message>
         <source>Use Separate Disc Settings</source>
@@ -18272,10 +18534,6 @@ Rekursiv skanning tar lengre tid, men finner filer i undermapper.</translation>
 <context>
     <name>GamePatchDetailsWidget</name>
     <message>
-        <source>Enabled</source>
-        <translation>Aktivert</translation>
-    </message>
-    <message>
         <source>Enhanced %1 Widescreen Rendering</source>
         <translation>Forbedret bredskjermgjengivelse i %1</translation>
     </message>
@@ -18380,6 +18638,10 @@ Rekursiv skanning tar lengre tid, men finner filer i undermapper.</translation>
         <translation>Ukjent</translation>
     </message>
     <message>
+        <source>This patch is enabled automatically when it is needed.</source>
+        <translation>Denne rettelsen aktiveres automatisk ved behov.</translation>
+    </message>
+    <message>
         <source>No description provided.</source>
         <translation>Ingen beskrivelse oppgitt.</translation>
     </message>
@@ -18405,6 +18667,18 @@ Rekursiv skanning tar lengre tid, men finner filer i undermapper.</translation>
     <message>
         <source>No patches are available for this game.</source>
         <translation>Ingen spillrettelser er tilgjengelige for dette spillet.</translation>
+    </message>
+    <message>
+        <source>Compatibility Patches</source>
+        <translation>Kompatibilitetsrettelser</translation>
+    </message>
+    <message>
+        <source>These patches are enabled automatically when needed.</source>
+        <translation>Disse rettelsene aktiveres automatisk ved behov.</translation>
+    </message>
+    <message>
+        <source>Automatic enabling is turned off, so these patches must be enabled manually.</source>
+        <translation>Automatisk aktivering er slått av, så disse rettelsene må aktiveres manuelt.</translation>
     </message>
 </context>
 <context>
@@ -24168,6 +24442,10 @@ Feil: {1}</translation>
         <translation>Vis innstillinger</translation>
     </message>
     <message>
+        <source>Show Frame Number</source>
+        <translation>Vis bildenummer</translation>
+    </message>
+    <message>
         <source>Display Scale</source>
         <translation>Visningsskalering</translation>
     </message>
@@ -24282,6 +24560,10 @@ Feil: {1}</translation>
     <message>
         <source>Shows a summary of current settings in the bottom-right corner of the display.</source>
         <translation>Viser et sammendrag av gjeldende innstillinger nederst til høyre på skjermen.</translation>
+    </message>
+    <message>
+        <source>Shows the number of the current frame in the top-right corner of the display.</source>
+        <translation>Viser nummeret på det gjeldende bildet øverst til høyre på skjermen.</translation>
     </message>
 </context>
 <context>
@@ -24467,12 +24749,20 @@ Feil: {1}</translation>
         <translation> bilder</translation>
     </message>
     <message>
+        <source>Restore Defaults</source>
+        <translation>Gjenopprett standardinnstillinger</translation>
+    </message>
+    <message>
         <source>Subframes</source>
         <translation>Underbilder</translation>
     </message>
     <message>
         <source>Presents additional frames between each frame the console renders, which post-processing shaders can use for effects such as black frame insertion. Automatic presents as many subframes as the display&apos;s refresh rate allows, but only when a shader that uses them is active. Set to 0 to disable subframes if they cause problems with a shader.</source>
         <translation>Viser ekstra bilder mellom hvert bilde konsollen gjengir. Etterbehandlingsshadere kan bruke disse til effekter som innsetting av svarte bilder. Automatisk viser så mange underbilder som skjermens oppdateringsfrekvens tillater, men bare når en shader som bruker dem er aktiv. Sett verdien til 0 for å deaktivere underbilder hvis de forårsaker problemer med en shader.</translation>
+    </message>
+    <message>
+        <source>Options for %1</source>
+        <translation>Innstillinger for %1</translation>
     </message>
     <message>
         <source>Clear Shader Stages</source>
@@ -26325,6 +26615,21 @@ Vil du opprette denne mappen?</translation>
         <comment>AudioStretchMode</comment>
         <translation>Tidsstrekking (tempoendring, best lyd)</translation>
     </message>
+    <message>
+        <source>Stereo</source>
+        <comment>AudioSurroundMode</comment>
+        <translation>Stereo</translation>
+    </message>
+    <message>
+        <source>Quadraphonic</source>
+        <comment>AudioSurroundMode</comment>
+        <translation>Kvadrofoni</translation>
+    </message>
+    <message>
+        <source>Surround (5.1)</source>
+        <comment>AudioSurroundMode</comment>
+        <translation>Surround (5.1)</translation>
+    </message>
 </context>
 <context>
     <name>SettingsWindow</name>
@@ -26838,8 +27143,8 @@ Vil du fortsette?</translation>
         <translation>Innstillinger</translation>
     </message>
     <message>
-        <source>Enable Achievements</source>
-        <translation>Aktiver prestasjoner</translation>
+        <source>Enable Achievement Tracking</source>
+        <translation>Aktiver sporing av prestasjoner</translation>
     </message>
     <message>
         <source>Enable Hardcore Mode</source>
@@ -27393,6 +27698,10 @@ Du må lagre til et minnekort og tilbakestille spillet for å fjerne virkningene
     <message>
         <source>Mute CD-ROM audio disabled.</source>
         <translation>Demping av CD-ROM-lyd deaktivert.</translation>
+    </message>
+    <message>
+        <source>CD-ROM audio volume reset.</source>
+        <translation>Volumet for CD-ROM-lyd er tilbakestilt.</translation>
     </message>
     <message>
         <source>VRAM write texture replacements disabled.</source>

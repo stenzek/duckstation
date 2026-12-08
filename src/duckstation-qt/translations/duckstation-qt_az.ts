@@ -146,10 +146,6 @@ Hardkor rejimini aktiv etmək istəyirsiniz?</translation>
         <translation>Quruluşlar</translation>
     </message>
     <message>
-        <source>Enable Achievements</source>
-        <translation>Uğurları Qoş</translation>
-    </message>
-    <message>
         <source>Enable Hardcore Mode</source>
         <translation>Hardkor rejimini aktiv et</translation>
     </message>
@@ -164,6 +160,10 @@ Hardkor rejimini aktiv etmək istəyirsiniz?</translation>
     <message>
         <source>Register</source>
         <translation>Qeydiyyatdan keç</translation>
+    </message>
+    <message>
+        <source>Enable Achievement Tracking</source>
+        <translation>Uğurların izlənməsini aktiv et</translation>
     </message>
     <message>
         <source>Track Unpromoted Achievements</source>
@@ -198,6 +198,10 @@ Hardkor rejimini aktiv etmək istəyirsiniz?</translation>
         <translation>Öndərlik Taxtası İzləyicilərini Göstər</translation>
     </message>
     <message>
+        <source>Rich Presence Monitor</source>
+        <translation>Rich Presence göstəricisi</translation>
+    </message>
+    <message>
         <source>Enable Sound Effects</source>
         <translation>Səs effektlərini aktiv et</translation>
     </message>
@@ -220,10 +224,6 @@ Hardkor rejimini aktiv etmək istəyirsiniz?</translation>
     <message>
         <source>Unchecked</source>
         <translation>Seçilməyib</translation>
-    </message>
-    <message>
-        <source>When enabled and logged in, DuckStation will scan for achievements on startup.</source>
-        <translation>Uğurlar aktivdirsə və hesabınıza daxil olmusunuzsa, DuckStation işə düşəndə uğurları axtaracaq.</translation>
     </message>
     <message>
         <source>&quot;Challenge&quot; mode for achievements, including leaderboard tracking. Disables save state, cheats, and slowdown functions.</source>
@@ -308,6 +308,10 @@ Hardkor rejimini aktiv etmək istəyirsiniz?</translation>
     <message>
         <source>(Customize)</source>
         <translation>(Fərdiləşdir)</translation>
+    </message>
+    <message>
+        <source>When enabled and logged in, DuckStation will scan for achievements when starting a game, and track your progress.</source>
+        <translation>Bu seçim aktivdirsə və hesabınıza daxil olmusunuzsa, DuckStation oyunu başladanda uğurları axtarır və irəliləyişinizi izləyir.</translation>
     </message>
     <message>
         <source>N/A</source>
@@ -410,6 +414,10 @@ Hardkor rejimini aktiv etmək istəyirsiniz?</translation>
         <translation>İrəliləyişi ölçülən uğurun göstəricisi dəyişdikdə seçilmiş yerdə bildiriş göstərir.</translation>
     </message>
     <message>
+        <source>Always displays the current RetroAchievements rich presence string in the indicator area.</source>
+        <translation>RetroAchievements xidmətinin cari Rich Presence mətnini həmişə göstəricilər sahəsində göstərir.</translation>
+    </message>
+    <message>
         <source>Use OSD Scale</source>
         <translation>EÜG Ölçəyini İşlət</translation>
     </message>
@@ -426,10 +434,16 @@ Hardkor rejimini aktiv etmək istəyirsiniz?</translation>
         <translation>Oyun yenidən başladılana qədər Hardkor rejimi aktiv olmayacaq. Oyunu indi yenidən başlatmaq istəyirsiniz?</translation>
     </message>
     <message>
-        <source>Logged in as %1
-Token generated %2</source>
-        <translation>%1 kimi daxil olunub
-Tokenin yaradılma vaxtı: %2</translation>
+        <source>Logged in as %1</source>
+        <translation>Daxil olan istifadəçi: %1</translation>
+    </message>
+    <message>
+        <source>Token generated %1</source>
+        <translation>Token yaradılıb: %1</translation>
+    </message>
+    <message>
+        <source>Create an account or log in to use RetroAchievements.</source>
+        <translation>RetroAchievements-dən istifadə etmək üçün hesab yaradın və ya hesabınıza daxil olun.</translation>
     </message>
 </context>
 <context>
@@ -1053,6 +1067,22 @@ Oxunmayan mesajlar: {}</translation>
         <translation>Sazlama menyusunu göstər</translation>
     </message>
     <message>
+        <source>Emulation Settings</source>
+        <translation>Yamsılanış Quruluşları</translation>
+    </message>
+    <message>
+        <source>Save State Compression:</source>
+        <translation>Durum qorunuşlarının sıxılması:</translation>
+    </message>
+    <message>
+        <source>Pause On Start</source>
+        <translation>Başlanğıcda fasilə ver</translation>
+    </message>
+    <message>
+        <source>Auto-Enable PGXP Patches</source>
+        <translation>PGXP yamalarını avtomatik aktiv et</translation>
+    </message>
+    <message>
         <source>CD-ROM Emulation</source>
         <translation>CD-ROM yamsılanışı</translation>
     </message>
@@ -1125,6 +1155,30 @@ Oxunmayan mesajlar: {}</translation>
         <translation>Seçilməyib</translation>
     </message>
     <message>
+        <source>Save State Compression</source>
+        <translation>Durum qorunuşlarının sıxılması</translation>
+    </message>
+    <message>
+        <source>Reduces the size of save states by compressing the data before saving.</source>
+        <translation>Məlumatları saxlamazdan əvvəl sıxaraq durum qorunuşlarının ölçüsünü azaldır.</translation>
+    </message>
+    <message>
+        <source>Pauses the emulator when a game is started.</source>
+        <translation>Oyun başlayanda yamsılayıcını fasiləyə keçirir.</translation>
+    </message>
+    <message>
+        <source>Checked</source>
+        <translation>İşarələnib</translation>
+    </message>
+    <message>
+        <source>Automatically enables game patches made for PGXP, when available and PGXP is turned on.</source>
+        <translation>PGXP aktivdirsə və onun üçün oyun yamaları varsa, bu yamaları avtomatik aktiv edir.</translation>
+    </message>
+    <message>
+        <source>Allows booting libcrypt-protected games without the required subchannel data, such as an SBI file. These games will not run correctly.</source>
+        <translation>LibCrypt ilə qorunan oyunları SBI faylı kimi zəruri alt kanal məlumatları olmadan başlatmağa imkan verir. Bu oyunlar düzgün işləməyəcək.</translation>
+    </message>
+    <message>
         <source>Shows a debug menu bar with additional statistics and quick settings.</source>
         <translation>Əlavə statistika və tez dəyişdirilə bilən parametrlər olan sazlama menyu zolağını göstərir.</translation>
     </message>
@@ -1168,20 +1222,16 @@ Oxunmayan mesajlar: {}</translation>
         <translation>Arayüz Quruluşları</translation>
     </message>
     <message>
-        <source>Show Frame Number</source>
-        <translation>Kadr Nömrəsini Göstər</translation>
-    </message>
-    <message>
-        <source>Rich Presence Monitor</source>
-        <translation>Genişləndirilmiş Mövcudluq İzləyicisi</translation>
-    </message>
-    <message>
         <source>Test Achievements Offline Mode</source>
         <translation>Uğurların Oflayn Rejimini Sına</translation>
     </message>
     <message>
         <source>Enable RAIntegration</source>
         <translation>RAIntegration-u aktivləşdir</translation>
+    </message>
+    <message>
+        <source>Allow Booting Without Subchannel</source>
+        <translation>Alt kanal məlumatları olmadan başlatmağa icazə ver</translation>
     </message>
     <message>
         <source>Web Cache</source>
@@ -1194,14 +1244,6 @@ Oxunmayan mesajlar: {}</translation>
     <message>
         <source>Clear</source>
         <translation>Təmizlə</translation>
-    </message>
-    <message>
-        <source>Always displays the current RetroAchievements rich presence string in the indicator area.</source>
-        <translation>Göstərici sahəsində həmişə cari RetroAchievements genişləndirilmiş mövcudluq mətnini göstərir.</translation>
-    </message>
-    <message>
-        <source>Shows the number of the current frame in the top-right corner of the display.</source>
-        <translation>Cari kadrın nömrəsini ekranın üst-sağ küncündə göstərir.</translation>
     </message>
     <message>
         <source>Forces all server calls to fail, useful for testing offline mode.</source>
@@ -1873,6 +1915,16 @@ Oxunmayan mesajlar: {}</translation>
         <translation>Sürətli İrəliləyiş Ucalığı</translation>
     </message>
     <message>
+        <source>CD Audio Volume</source>
+        <comment>settings_cd_audio_volume</comment>
+        <translation>CD səsinin səviyyəsi</translation>
+    </message>
+    <message>
+        <source>Controls the volume of CD-DA and XA audio from the CD-ROM, relative to the rest of the game&apos;s audio.</source>
+        <comment>settings_summary_cd_audio_volume</comment>
+        <translation>CD-ROM-dan oxunan CD-DA və XA səsinin səviyyəsini oyunun qalan səslərinə nisbətən tənzimləyir.</translation>
+    </message>
+    <message>
         <source>Auto-Hide Touchscreen Controller</source>
         <comment>settings_auto_hide_touchscreen_controller</comment>
         <translation>Toxunma ekranı yönəldənini avtomatik gizlət</translation>
@@ -1951,6 +2003,11 @@ Oxunmayan mesajlar: {}</translation>
         <source>Show Frame Times</source>
         <comment>settings_show_frame_times</comment>
         <translation>Kadr Vaxtlarını Göstər</translation>
+    </message>
+    <message>
+        <source>Shows a visual history of frame times in the top-right corner of the display.</source>
+        <comment>settings_summary_show_frame_times</comment>
+        <translation>Ekranın yuxarı sağ küncündə kadr müddətlərinin qrafikini göstərir.</translation>
     </message>
     <message>
         <source>Please wait…</source>
@@ -3917,11 +3974,6 @@ Cari bağlama: %s</translation>
         <translation>Normal parametrlərdən kənar işləyəndə (məsələn, sürətli irəliləyişdə) bildiricilər göstərir.</translation>
     </message>
     <message>
-        <source>Shows a visual history of frame times in the upper-left corner of the display.</source>
-        <comment>settings_summary_show_frame_times</comment>
-        <translation>Kadr müddətlərinin qrafikini ekranın yuxarı sol küncündə göstərir.</translation>
-    </message>
-    <message>
         <source>Show Frame Number</source>
         <comment>settings_show_frame_number</comment>
         <translation>Kadr Nömrəsini Göstər</translation>
@@ -4075,6 +4127,11 @@ Cari bağlama: %s</translation>
         <source>Are you sure you want to delete %s? This cannot be undone.</source>
         <comment>local_game_storage_delete_confirm</comment>
         <translation>%s faylını silmək istədiyinizə əminsiniz? Bu əməliyyatı geri qaytarmaq olmaz.</translation>
+    </message>
+    <message>
+        <source>Surround Decoding</source>
+        <comment>settings_category_audio_surround</comment>
+        <translation>Əhatəli səsin dekodlanması</translation>
     </message>
     <message>
         <source>On-Screen Messages</source>
@@ -5771,6 +5828,21 @@ Davam etmək istədiyinizə əminsiniz?</translation>
         <translation>Bu oyun üçün hazırda qoşulmuş bütün yamaları söndürür.</translation>
     </message>
     <message>
+        <source>Compatibility Patches</source>
+        <comment>patch_codes_compatibility_patches</comment>
+        <translation>Uyğunluq yamaları</translation>
+    </message>
+    <message>
+        <source>These patches are enabled automatically when needed.</source>
+        <comment>patch_codes_compatibility_patches_automatic</comment>
+        <translation>Bu yamalar lazım olduqda avtomatik aktiv edilir.</translation>
+    </message>
+    <message>
+        <source>Automatic enabling is turned off, so these patches must be enabled manually.</source>
+        <comment>patch_codes_compatibility_patches_manual</comment>
+        <translation>Avtomatik aktivləşdirmə söndürülüb, buna görə bu yamaları əl ilə aktiv etmək lazımdır.</translation>
+    </message>
+    <message>
         <source>Author: %1$s</source>
         <comment>patch_codes_author</comment>
         <translation>Müəllif: %1$s</translation>
@@ -6064,6 +6136,46 @@ Davam etmək istədiyinizə əminsiniz?</translation>
         <source>When enabled, the minimum supported output latency will be used for the host API.</source>
         <comment>settings_summary_output_latency_minimal</comment>
         <translation>Qoşulduqda cihazın API-si üçün dəstəklənən ən aşağı çıxış gecikməsi tətbiq ediləcək.</translation>
+    </message>
+    <message>
+        <source>Speaker Layout</source>
+        <comment>settings_surround_mode</comment>
+        <translation>Dinamik düzülüşü</translation>
+    </message>
+    <message>
+        <source>Decodes matrix-encoded surround from the stereo output to quadraphonic or 5.1 speakers.</source>
+        <comment>settings_summary_surround_mode</comment>
+        <translation>Stereo çıxışda matris üsulu ilə kodlaşdırılmış əhatəli səsi dördkanallı və ya 5.1 dinamik sistemi üçün dekodlayır.</translation>
+    </message>
+    <message>
+        <source>Enable LFE Channel</source>
+        <comment>settings_surround_lfe</comment>
+        <translation>LFE kanalını aktiv et</translation>
+    </message>
+    <message>
+        <source>Sends low frequencies to the LFE (subwoofer) channel.</source>
+        <comment>settings_summary_surround_lfe</comment>
+        <translation>Alçaq tezlikləri LFE (sabvufer) kanalına göndərir.</translation>
+    </message>
+    <message>
+        <source>Send Ambience to Rear Channels</source>
+        <comment>settings_surround_rear_ambience</comment>
+        <translation>Fon səslərini arxa kanallara göndər</translation>
+    </message>
+    <message>
+        <source>Sends the diffuse stereo component of the audio to the rear speakers.</source>
+        <comment>settings_summary_surround_rear_ambience</comment>
+        <translation>Stereo səsin səpələnmiş hissəsini arxa dinamiklərə göndərir.</translation>
+    </message>
+    <message>
+        <source>Multi-Band Steering</source>
+        <comment>settings_surround_multiband</comment>
+        <translation>Tezlik zolaqları üzrə yönləndirmə</translation>
+    </message>
+    <message>
+        <source>Steers low, mid and high frequencies separately, to better separate simultaneous sounds.</source>
+        <comment>settings_summary_surround_multiband</comment>
+        <translation>Eyni vaxtda eşidilən səsləri daha yaxşı ayırmaq üçün alçaq, orta və yüksək tezlikləri ayrı-ayrılıqda yönləndirir.</translation>
     </message>
     <message>
         <source>Sequence Length</source>
@@ -6947,6 +7059,16 @@ Bin formatında olan çoxcığırlı oyunları başlatmaq üçün cığır cədv
         <source>Enables alignment and bus exceptions. Not needed for any known games.</source>
         <comment>settings_summary_recompiler_memory_exceptions</comment>
         <translation>Ünvan düzləndirilməsi və şin istisnalarını aktiv edir. Məlum oyunların heç biri üçün lazım deyil.</translation>
+    </message>
+    <message>
+        <source>Auto-Enable PGXP Patches</source>
+        <comment>settings_pgxp_enable_patches</comment>
+        <translation>PGXP yamalarını avtomatik aktiv et</translation>
+    </message>
+    <message>
+        <source>Automatically enables game patches made for PGXP, when available and PGXP is turned on.</source>
+        <comment>settings_summary_pgxp_enable_patches</comment>
+        <translation>PGXP aktivdirsə və onun üçün oyun yamaları varsa, bu yamaları avtomatik aktiv edir.</translation>
     </message>
     <message>
         <source>Depth Test Transparent Polygons</source>
@@ -8882,6 +9004,14 @@ Would you like to import one now?</source>
         <translation>Böyük Görüntü interfeysinin və uğur bildirişlərinin səs effektlərinin ucalığını tənzimləyir.</translation>
     </message>
     <message>
+        <source>CD Audio Volume</source>
+        <translation>CD səsinin səviyyəsi</translation>
+    </message>
+    <message>
+        <source>Controls the volume of CD-DA and XA audio from the CD-ROM, relative to the rest of the game&apos;s audio.</source>
+        <translation>CD-ROM-dan oxunan CD-DA və XA səsinin səviyyəsini oyunun qalan səslərinə nisbətən tənzimləyir.</translation>
+    </message>
+    <message>
         <source>Prevents the game from producing any audible sound.</source>
         <translation>Oyunun hər hansı eşidilən səs çıxarmasının qarşısını alır.</translation>
     </message>
@@ -8954,6 +9084,34 @@ Would you like to import one now?</source>
         <translation>Maksimum gecikmə: 0 ms (temp tənzimləməsi 0 ms + bufer 0 ms + çıxış 0 ms)</translation>
     </message>
     <message>
+        <source>CD Audio Volume:</source>
+        <translation>CD səsinin səviyyəsi:</translation>
+    </message>
+    <message>
+        <source>Reset CD Audio Volume</source>
+        <translation>CD səsinin səviyyəsini sıfırla</translation>
+    </message>
+    <message>
+        <source>Surround Decoding</source>
+        <translation>Əhatəli səsin dekodlanması</translation>
+    </message>
+    <message>
+        <source>Speaker Layout:</source>
+        <translation>Dinamik düzülüşü:</translation>
+    </message>
+    <message>
+        <source>Enable LFE Channel</source>
+        <translation>LFE kanalını aktiv et</translation>
+    </message>
+    <message>
+        <source>Send Ambience to Rear Channels</source>
+        <translation>Fon səslərini arxa kanallara göndər</translation>
+    </message>
+    <message>
+        <source>Multi-Band Steering</source>
+        <translation>Tezlik zolaqları üzrə yönləndirmə</translation>
+    </message>
+    <message>
         <source>Sequence Length:</source>
         <translation>Ardıcıllıq Uzunluğu:</translation>
     </message>
@@ -9016,6 +9174,26 @@ Would you like to import one now?</source>
     <message>
         <source>Checked</source>
         <translation>Seçilib</translation>
+    </message>
+    <message>
+        <source>Disabled</source>
+        <translation>Söndürülüb</translation>
+    </message>
+    <message>
+        <source>Decodes matrix-encoded surround from the stereo output to quadraphonic or 5.1 speakers, without adding latency. Games which do not encode surround will mostly play from the front speakers.</source>
+        <translation>Stereo çıxışda matris üsulu ilə kodlaşdırılmış əhatəli səsi dördkanallı və ya 5.1 dinamik sistemi üçün əlavə gecikmə yaratmadan dekodlayır. Əhatəli səs kodlaşdırması olmayan oyunların səsi əsasən ön dinamiklərdən gələcək.</translation>
+    </message>
+    <message>
+        <source>Sends low frequencies to the LFE (subwoofer) channel. Not needed if your receiver already redirects bass from the main speakers.</source>
+        <translation>Alçaq tezlikləri LFE (sabvufer) kanalına göndərir. Resiveriniz əsas dinamiklərdəki bası artıq yönləndirirsə, bu seçimə ehtiyac yoxdur.</translation>
+    </message>
+    <message>
+        <source>Sends the diffuse stereo component of the audio to the rear speakers at a reduced volume, for a more enveloping sound with music.</source>
+        <translation>Musiqinin daha əhatəli səslənməsi üçün stereo səsin səpələnmiş hissəsini daha aşağı səslə arxa dinamiklərə göndərir.</translation>
+    </message>
+    <message>
+        <source>Steers low, mid and high frequencies separately, so that simultaneous sounds in different directions are separated slightly better, at the cost of a less stable image for ambient sounds.</source>
+        <translation>Alçaq, orta və yüksək tezlikləri ayrı-ayrılıqda yönləndirir. Bu, müxtəlif istiqamətlərdən eyni vaxtda gələn səsləri bir qədər yaxşı ayırır, lakin fon səslərinin məkan təsviri daha qeyri-sabit olur.</translation>
     </message>
     <message>
         <source>Enables the quick seeking algorithm in the time-stretch routine. Reduces CPU usage at a minor cost to audio quality.</source>
@@ -9494,12 +9672,20 @@ Disk görüntüsü zədələnmiş, yaxud fiziki disk cızılmış ola bilər.</t
         <translation>Kodlaşdırma sistemi:</translation>
     </message>
     <message>
+        <source>Video Capture</source>
+        <translation>Video yazısı</translation>
+    </message>
+    <message>
         <source>Container:</source>
         <translation>Konteyner:</translation>
     </message>
     <message>
         <source>Codec:</source>
         <translation>Kodek:</translation>
+    </message>
+    <message>
+        <source>Audio Capture</source>
+        <translation>Səs yazısı</translation>
     </message>
     <message>
         <source>Bitrate:</source>
@@ -12245,14 +12431,6 @@ Fayl bir neçə giqabayt ola bilər. Bunun SSD-nin aşınmasına səbəb ola bil
         <translation>Qurğuları Durum Qorunuşlarından Yüklə</translation>
     </message>
     <message>
-        <source>Pause On Start</source>
-        <translation>Başlanğıcda fasilə ver</translation>
-    </message>
-    <message>
-        <source>Save State Compression</source>
-        <translation>Durum qorunuşlarının sıxılması</translation>
-    </message>
-    <message>
         <source>Display Active Start Offset</source>
         <translation>Görüntünün aktiv sahəsinin başlanğıc sürüşməsi</translation>
     </message>
@@ -12301,10 +12479,6 @@ Fayl bir neçə giqabayt ola bilər. Bunun SSD-nin aşınmasına səbəb ola bil
         <translation>Təkrar dərləyicidə boş gözləmə dövrəsini sürətlə atla</translation>
     </message>
     <message>
-        <source>Auto-Enable PGXP Patches</source>
-        <translation>PGXP yamaqlarını avtomatik aktiv et</translation>
-    </message>
-    <message>
         <source>CD-ROM Mechacon Version</source>
         <translation>CD-ROM Mechacon versiyası</translation>
     </message>
@@ -12327,10 +12501,6 @@ Fayl bir neçə giqabayt ola bilər. Bunun SSD-nin aşınmasına səbəb ola bil
     <message>
         <source>CD-ROM SubQ Skew</source>
         <translation>CD-ROM SubQ Sürüşməsi</translation>
-    </message>
-    <message>
-        <source>Allow Booting Without SBI File</source>
-        <translation>SBI faylı olmadan başlatmağa icazə ver</translation>
     </message>
     <message>
         <source>Enable GDB Server</source>
@@ -13069,14 +13239,6 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>Cari oyun üçün statusu yüksəldilməmiş uğurlar üzrə bütün irəliləyiş silinəcək. Bu əməliyyatı geri qaytarmaq olmaz.</translation>
     </message>
     <message>
-        <source>Allow Booting Without SBI File</source>
-        <translation>SBI faylı olmadan başlatmağa icazə ver</translation>
-    </message>
-    <message>
-        <source>Allows booting to continue even without a required SBI file. These games will not run correctly.</source>
-        <translation>Tələb olunan SBI faylı olmadıqda belə oyunu başlatmağa imkan verir. Bu oyunlar düzgün işləməyəcək.</translation>
-    </message>
-    <message>
         <source>Alpha Blending</source>
         <translation>Alfa Qarışımı</translation>
     </message>
@@ -13429,6 +13591,10 @@ Bu əməliyyatı geri qaytarmaq olmaz.</translation>
         <translation>Kobalt Göy Üzü</translation>
     </message>
     <message>
+        <source>Compatibility Patches</source>
+        <translation>Uyğunluq yamaları</translation>
+    </message>
+    <message>
         <source>Completely exits the application, returning you to your desktop.</source>
         <translation>Tətbiqi tam bağlayır və sizi iş masasına qaytarır.</translation>
     </message>
@@ -13479,6 +13645,10 @@ Bu əməliyyatı geri qaytarmaq olmaz.</translation>
     <message>
         <source>Controls how dithering is applied in the emulated GPU. True Color disables dithering and produces the nicest looking gradients.</source>
         <translation>Yamsılanan GİB-də dizerinqin necə tətbiq olunacağını tənzimləyir. «Gerçək rəng» dizerinqi söndürür və ən hamar rəng keçidlərini yaradır.</translation>
+    </message>
+    <message>
+        <source>Controls how wide a window is searched for the best position to join sequences.</source>
+        <translation>Ardıcıllıqları birləşdirmək üçün ən yaxşı nöqtənin axtarıldığı intervalın genişliyini müəyyən edir.</translation>
     </message>
     <message>
         <source>Controls the volume of sound effects played by the Big Picture UI and achievement notifications.</source>
@@ -13589,6 +13759,10 @@ Bu əməliyyatı geri qaytarmaq olmaz.</translation>
         <translation>Sazlama quruluşları</translation>
     </message>
     <message>
+        <source>Decodes matrix-encoded surround from the stereo output to quadraphonic or 5.1 speakers.</source>
+        <translation>Stereo çıxışda matris üsulu ilə kodlaşdırılmış əhatəli səsi dördkanallı və ya 5.1 dinamik sistemi üçün dekodlayır.</translation>
+    </message>
+    <message>
         <source>Default</source>
         <translation>İlkin</translation>
     </message>
@@ -13655,6 +13829,10 @@ Bu əməliyyatı geri qaytarmaq olmaz.</translation>
     <message>
         <source>Determines how large the on-screen messages and monitor are.</source>
         <translation>Ekrandakı mesajların və monitorun ölçüsünü təyin edir.</translation>
+    </message>
+    <message>
+        <source>Determines how long individual sequences are. Longer sequences can improve quality but increase latency.</source>
+        <translation>Hər ardıcıllığın uzunluğunu müəyyən edir. Daha uzun ardıcıllıqlar keyfiyyəti yaxşılaşdıra bilər, lakin gecikməni artırır.</translation>
     </message>
     <message>
         <source>Determines how much button pressure is ignored before activating the macro.</source>
@@ -13865,6 +14043,10 @@ Bu əməliyyatı geri qaytarmaq olmaz.</translation>
         <translation>Qlobal durum qorunuşlarını qoş</translation>
     </message>
     <message>
+        <source>Enable LFE Channel</source>
+        <translation>LFE kanalını aktiv et</translation>
+    </message>
+    <message>
         <source>Enable Overclocking</source>
         <translation>Takt tezliyinin artırılmasını qoş</translation>
     </message>
@@ -13947,6 +14129,10 @@ Bu əməliyyatı geri qaytarmaq olmaz.</translation>
     <message>
         <source>Enables an additional three controller slots on each port. Not supported in all games.</source>
         <translation>Hər portda yönəldən üçün əlavə üç yuva açır. Bütün oyunlarda dəstəklənmir.</translation>
+    </message>
+    <message>
+        <source>Enables an anti-aliasing filter used by the pitch transposer.</source>
+        <translation>Səsin ton yüksəkliyini dəyişən modulun istifadə etdiyi antialiasinq süzgəcini aktiv edir.</translation>
     </message>
     <message>
         <source>Enables caching of guest textures, required for texture replacement.</source>
@@ -14595,6 +14781,10 @@ Xəta: {}
         <translation>Bu kölgələndiricini zəncirdə aşağı daşıyır ki, daha gec tətbiq olunsun.</translation>
     </message>
     <message>
+        <source>Multi-Band Steering</source>
+        <translation>Tezlik zolaqları üzrə yönləndirmə</translation>
+    </message>
+    <message>
         <source>Multitap</source>
         <translation>Multitap</translation>
     </message>
@@ -15207,6 +15397,10 @@ Xəta: {}
         <translation>Lazer başlığının hərəkətini sürətləndir</translation>
     </message>
     <message>
+        <source>Seek Window</source>
+        <translation>Axtarış pəncərəsi</translation>
+    </message>
+    <message>
         <source>Select</source>
         <translation>Seç</translation>
     </message>
@@ -15277,6 +15471,22 @@ Xəta: {}
     <message>
         <source>Selects the type of emulated controller for this port.</source>
         <translation>Bu port üçün yamsılanan yönəldənin növünü seçir.</translation>
+    </message>
+    <message>
+        <source>Send Ambience to Rear Channels</source>
+        <translation>Fon səslərini arxa kanallara göndər</translation>
+    </message>
+    <message>
+        <source>Sends low frequencies to the LFE (subwoofer) channel.</source>
+        <translation>Alçaq tezlikləri LFE (sabvufer) kanalına göndərir.</translation>
+    </message>
+    <message>
+        <source>Sends the diffuse stereo component of the audio to the rear speakers.</source>
+        <translation>Stereo səsin səpələnmiş hissəsini arxa dinamiklərə göndərir.</translation>
+    </message>
+    <message>
+        <source>Sequence Length</source>
+        <translation>Ardıcıllıq uzunluğu</translation>
     </message>
     <message>
         <source>Serial</source>
@@ -15537,6 +15747,14 @@ Xəta: {}
     <message>
         <source>Sound Effects</source>
         <translation>Səs effektləri</translation>
+    </message>
+    <message>
+        <source>Speaker Layout</source>
+        <translation>Dinamik düzülüşü</translation>
+    </message>
+    <message>
+        <source>Specifies how long consecutive sequences are overlapped when mixed back together.</source>
+        <translation>Qarışdırılarkən ardıcıl hissələrin nə qədər müddət üst-üstə salındığını müəyyən edir.</translation>
     </message>
     <message>
         <source>Specifies the amount of buffer time added, which reduces the additional sleep time introduced.</source>
@@ -16003,6 +16221,14 @@ Durum qorunuşunu silib oyunu yenə də başlatmaq istəyirsiniz?</translation>
         <translation>Gəlişmiş İşləniş Seçimləri</translation>
     </message>
     <message>
+        <source>Allow Booting Without Subchannel</source>
+        <translation>Alt kanal məlumatları olmadan başlatmağa icazə ver</translation>
+    </message>
+    <message>
+        <source>Allows booting libcrypt-protected games without the required subchannel data, such as an SBI file. These games will not run correctly.</source>
+        <translation>LibCrypt ilə qorunan oyunları SBI faylı kimi zəruri alt kanal məlumatları olmadan başlatmağa imkan verir. Bu oyunlar düzgün işləməyəcək.</translation>
+    </message>
+    <message>
         <source>Animate Messages</source>
         <translation>Mesajları animasiya ilə göstər</translation>
     </message>
@@ -16017,6 +16243,10 @@ Durum qorunuşunu silib oyunu yenə də başlatmaq istəyirsiniz?</translation>
     <message>
         <source>Applies the selected sprite texture filter to framebuffer uploads. This can smooth backgrounds in some games while preserving texture data and 24-bit video.</source>
         <translation>Seçilmiş sprayt teksturası süzgəcini kadr buferi yükləmələrinə tətbiq edir. Bu, tekstura məlumatlarını və 24 bitlik videonu dəyişmədən bəzi oyunlarda fonları yumşalda bilər.</translation>
+    </message>
+    <message>
+        <source>Automatic enabling is turned off, so these patches must be enabled manually.</source>
+        <translation>Avtomatik aktivləşdirmə söndürülüb, buna görə bu yamaları əl ilə aktiv etmək lazımdır.</translation>
     </message>
     <message>
         <source>Automatically saves the system state when closing the game or exiting. You can then resume directly from where you left off next time.</source>
@@ -16391,6 +16621,10 @@ Durum qorunuşunu silib oyunu yenə də başlatmaq istəyirsiniz?</translation>
         <translation>RetroAchievements-də aç</translation>
     </message>
     <message>
+        <source>Overlap</source>
+        <translation>Örtüşmə</translation>
+    </message>
+    <message>
         <source>Pin to OSD</source>
         <translation>EÜG-ə bərkit</translation>
     </message>
@@ -16441,6 +16675,10 @@ Durum qorunuşunu silib oyunu yenə də başlatmaq istəyirsiniz?</translation>
     <message>
         <source>Reduce Idle Frame Rate</source>
         <translation>Pəncərə fokusdan çıxanda kadr tezliyini azalt</translation>
+    </message>
+    <message>
+        <source>Reduces CPU usage of time stretching at a minor cost to audio quality.</source>
+        <translation>Səsin müddətini dəyişdirərkən prosessor yükünü azaldır, lakin səs keyfiyyəti bir qədər aşağı düşür.</translation>
     </message>
     <message>
         <source>Reduces the frame rate of the interface when you switch to another application, to save power.</source>
@@ -16619,6 +16857,10 @@ Durum qorunuşunu silib oyunu yenə də başlatmaq istəyirsiniz?</translation>
         <translation>Tətbiqi masaüstü interfeysinin əvəzinə Böyük Görüntü rejimində başladır.</translation>
     </message>
     <message>
+        <source>Steers low, mid and high frequencies separately, to better separate simultaneous sounds.</source>
+        <translation>Eyni vaxtda eşidilən səsləri daha yaxşı ayırmaq üçün alçaq, orta və yüksək tezlikləri ayrı-ayrılıqda yönləndirir.</translation>
+    </message>
+    <message>
         <source>Step {} of {}</source>
         <translation>Addım {} / {}</translation>
     </message>
@@ -16633,6 +16875,10 @@ Durum qorunuşunu silib oyunu yenə də başlatmaq istəyirsiniz?</translation>
     <message>
         <source>Subframes</source>
         <translation>Alt Kadrlar</translation>
+    </message>
+    <message>
+        <source>Surround Decoding</source>
+        <translation>Əhatəli səsin dekodlanması</translation>
     </message>
     <message>
         <source>Synthwave</source>
@@ -16667,12 +16913,20 @@ Bütün cari quruluş dəyərlərinin üzərinə yazılacaq.</translation>
         <translation>«{}» uğurunun açılma durumu silinəcək. Bu əməliyyatı geri qaytarmaq olmaz.</translation>
     </message>
     <message>
+        <source>These patches are enabled automatically when needed.</source>
+        <translation>Bu yamalar lazım olduqda avtomatik aktiv edilir.</translation>
+    </message>
+    <message>
         <source>This game was not scanned by DuckStation. Some functionality is not available.</source>
         <translation>DuckStation bu oyunu yoxlamayıb. Bəzi funksiyalar əlçatan deyil.</translation>
     </message>
     <message>
         <source>Time Played</source>
         <translation>Oyun Vaxtı</translation>
+    </message>
+    <message>
+        <source>Time Stretching</source>
+        <translation>Səs müddətinin tənzimlənməsi</translation>
     </message>
     <message>
         <source>Title (*)</source>
@@ -16701,6 +16955,14 @@ Bütün cari quruluş dəyərlərinin üzərinə yazılacaq.</translation>
     <message>
         <source>Updates the database for achievements shown in the game list.</source>
         <translation>Oyun siyahısında göstərilən uğurların verilənlər bazasını yeniləyir.</translation>
+    </message>
+    <message>
+        <source>Use Anti-Aliasing Filter</source>
+        <translation>Antialiasinq süzgəcindən istifadə et</translation>
+    </message>
+    <message>
+        <source>Use Quick Seek</source>
+        <translation>Sürətli axtarışdan istifadə et</translation>
     </message>
     <message>
         <source>Use Software Renderer (Low VRAM Mode)</source>
@@ -18272,10 +18534,6 @@ Alt qovluqları yoxlamaq daha çox vaxt aparır, amma onların içindəki faylla
 <context>
     <name>GamePatchDetailsWidget</name>
     <message>
-        <source>Enabled</source>
-        <translation>Qoşulub</translation>
-    </message>
-    <message>
         <source>Enhanced %1 Widescreen Rendering</source>
         <translation>Təkmilləşdirilmiş geniş ekran işlənişi (%1)</translation>
     </message>
@@ -18380,6 +18638,10 @@ Alt qovluqları yoxlamaq daha çox vaxt aparır, amma onların içindəki faylla
         <translation>Bilinməyən</translation>
     </message>
     <message>
+        <source>This patch is enabled automatically when it is needed.</source>
+        <translation>Bu yama lazım olduqda avtomatik aktiv edilir.</translation>
+    </message>
+    <message>
         <source>No description provided.</source>
         <translation>Açıqlama verilməyib.</translation>
     </message>
@@ -18405,6 +18667,18 @@ Alt qovluqları yoxlamaq daha çox vaxt aparır, amma onların içindəki faylla
     <message>
         <source>No patches are available for this game.</source>
         <translation>Bu oyun üçün əlçatan yamaq yoxdur.</translation>
+    </message>
+    <message>
+        <source>Compatibility Patches</source>
+        <translation>Uyğunluq yamaları</translation>
+    </message>
+    <message>
+        <source>These patches are enabled automatically when needed.</source>
+        <translation>Bu yamalar lazım olduqda avtomatik aktiv edilir.</translation>
+    </message>
+    <message>
+        <source>Automatic enabling is turned off, so these patches must be enabled manually.</source>
+        <translation>Avtomatik aktivləşdirmə söndürülüb, buna görə bu yamaları əl ilə aktiv etmək lazımdır.</translation>
     </message>
 </context>
 <context>
@@ -24168,6 +24442,10 @@ Xəta: {1}</translation>
         <translation>Quruluşları Göstər</translation>
     </message>
     <message>
+        <source>Show Frame Number</source>
+        <translation>Kadr nömrəsini göstər</translation>
+    </message>
+    <message>
         <source>Display Scale</source>
         <translation>Ekran Ölçəyi</translation>
     </message>
@@ -24278,6 +24556,10 @@ Xəta: {1}</translation>
     <message>
         <source>Shows a summary of current settings in the bottom-right corner of the display.</source>
         <translation>Cari quruluşların xülasəsini ekranın aşağı sağ küncündə göstərir.</translation>
+    </message>
+    <message>
+        <source>Shows the number of the current frame in the top-right corner of the display.</source>
+        <translation>Cari kadrın nömrəsini ekranın yuxarı sağ küncündə göstərir.</translation>
     </message>
     <message>
         <source>Shows indicators on screen when the system is not running in its &quot;normal&quot; state. For example, fast forwarding, or being paused.</source>
@@ -24463,12 +24745,20 @@ Xəta: {1}</translation>
         <translation> Kadr</translation>
     </message>
     <message>
+        <source>Restore Defaults</source>
+        <translation>Standart ayarları bərpa et</translation>
+    </message>
+    <message>
         <source>Subframes</source>
         <translation>Alt Kadrlar</translation>
     </message>
     <message>
         <source>Presents additional frames between each frame the console renders, which post-processing shaders can use for effects such as black frame insertion. Automatic presents as many subframes as the display&apos;s refresh rate allows, but only when a shader that uses them is active. Set to 0 to disable subframes if they cause problems with a shader.</source>
         <translation>Konsolun çəkdiyi hər kadr arasında əlavə kadrlar göstərir. Son emal şeyderləri bunlardan qara kadr əlavə etmə kimi effektlər üçün istifadə edə bilər. Özbaşına rejim ekranın yenilənmə tezliyinin imkan verdiyi qədər alt kadr göstərir, lakin yalnız onlardan istifadə edən şeyder aktiv olduqda. Alt kadrlar şeyderlə problem yaradırsa, onları söndürmək üçün 0 təyin edin.</translation>
+    </message>
+    <message>
+        <source>Options for %1</source>
+        <translation>%1 üçün seçimlər</translation>
     </message>
     <message>
         <source>Are you sure you want to clear all shader stages?</source>
@@ -26325,6 +26615,21 @@ Bu qovluğu yaratmaq istəyirsiniz?</translation>
         <comment>NotificationLocation</comment>
         <translation>Alt Sağ</translation>
     </message>
+    <message>
+        <source>Stereo</source>
+        <comment>AudioSurroundMode</comment>
+        <translation>Stereo</translation>
+    </message>
+    <message>
+        <source>Quadraphonic</source>
+        <comment>AudioSurroundMode</comment>
+        <translation>Dördkanallı</translation>
+    </message>
+    <message>
+        <source>Surround (5.1)</source>
+        <comment>AudioSurroundMode</comment>
+        <translation>Əhatəli səs (5.1)</translation>
+    </message>
 </context>
 <context>
     <name>SettingsWindow</name>
@@ -26826,10 +27131,6 @@ Davam etmək istəyirsiniz?</translation>
         <translation>Quruluşlar</translation>
     </message>
     <message>
-        <source>Enable Achievements</source>
-        <translation>Uğurları Qoş</translation>
-    </message>
-    <message>
         <source>Enable Hardcore Mode</source>
         <translation>Hardkor rejimini aktiv et</translation>
     </message>
@@ -26840,6 +27141,10 @@ Davam etmək istəyirsiniz?</translation>
     <message>
         <source>Login...</source>
         <translation>Daxil ol...</translation>
+    </message>
+    <message>
+        <source>Enable Achievement Tracking</source>
+        <translation>Uğurların izlənməsini aktiv et</translation>
     </message>
     <message>
         <source>Choose the interface DuckStation should show when it starts. Desktop Mode is designed for mouse and keyboard use, while Big Picture Mode is optimized for navigation with a controller on a TV.
@@ -27483,6 +27788,10 @@ Cari CD görüntüsü istifadə olunur. Bu, qeyri-sabitliyə səbəb ola bilər.
     <message>
         <source>Memory size changes will apply when the game is reset.</source>
         <translation>Yaddaş ölçüsü dəyişiklikləri oyun sıfırlandıqda tətbiq ediləcək.</translation>
+    </message>
+    <message>
+        <source>CD-ROM audio volume reset.</source>
+        <translation>CD-ROM səsinin standart səviyyəsi bərpa edildi.</translation>
     </message>
     <message>
         <source>Memory Card Slot {}</source>
