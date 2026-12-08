@@ -161,7 +161,7 @@ std::optional<GameListView> ParseGameListViewName(std::string_view name);
 void ClearGameListState();
 void SwitchToGameList();
 void ReloadGameListSettings();
-void DrawGameListWindow();
+std::unique_ptr<Screen> CreateGameListScreen();
 
 void DoStartPath(std::string path, std::string state = std::string(), std::optional<bool> fast_boot = std::nullopt);
 
