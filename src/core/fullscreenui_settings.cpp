@@ -55,7 +55,7 @@ namespace {
 class InputBindingDialog : public PopupDialog
 {
 public:
-  InputBindingDialog();
+  explicit InputBindingDialog(u32 owner);
   ~InputBindingDialog() override;
 
   void Draw() override;
@@ -94,7 +94,7 @@ private:
 class MacroDialog : public PopupDialog
 {
 public:
-  MacroDialog();
+  explicit MacroDialog(u32 owner);
   ~MacroDialog() override;
 
   void Draw() override;
@@ -498,7 +498,7 @@ void FullscreenUI::DrawInputBindingButton(SettingsInterface* bsi, InputBindingIn
     if (type == InputBindingInfo::Type::Motor || type == InputBindingInfo::Type::LED)
       BeginEffectBinding(bsi, type, section, name, display_name);
     else
-      PushDialog<InputBindingDialog>()->Start(bsi, type, section, name, display_name);
+      PushDialog<InputBindingDialog>(0)->Start(bsi, type, section, name, display_name);
   }
   else if (ImGui::IsItemClicked(ImGuiMouseButton_Right) ||
            (ImGui::IsItemFocused() && ImGui::IsKeyPressed(ImGuiKey_NavGamepadMenu, false)))
@@ -509,7 +509,9 @@ void FullscreenUI::DrawInputBindingButton(SettingsInterface* bsi, InputBindingIn
   }
 }
 
-FullscreenUI::InputBindingDialog::InputBindingDialog() = default;
+FullscreenUI::InputBindingDialog::InputBindingDialog(u32 owner) : PopupDialog(owner)
+{
+}
 
 FullscreenUI::InputBindingDialog::~InputBindingDialog()
 {
@@ -815,7 +817,9 @@ void FullscreenUI::SaveMacroSequence(SettingsInterface* bsi, const char* section
   SetSettingsChanged(bsi);
 }
 
-FullscreenUI::MacroDialog::MacroDialog() = default;
+FullscreenUI::MacroDialog::MacroDialog(u32 owner) : PopupDialog(owner)
+{
+}
 
 FullscreenUI::MacroDialog::~MacroDialog()
 {
@@ -874,7 +878,7 @@ void FullscreenUI::MacroDialog::OpenQuickSetupDialog()
   };
 
   OpenCustomDialog(
-    FSUI_STR("Quick Setup"), LAYOUT_SMALL_POPUP_PADDING, LAYOUT_SMALL_POPUP_PADDING, ImVec2(600.0f, 0.0f), ImVec2(),
+    0, FSUI_STR("Quick Setup"), LAYOUT_SMALL_POPUP_PADDING, LAYOUT_SMALL_POPUP_PADDING, ImVec2(600.0f, 0.0f), ImVec2(),
     [serial = GetSerial(), ci = m_ci, state = std::make_shared<QuickSetupState>()]() {
       BeginMenuButtons();
       ResetFocusHere();
@@ -894,7 +898,7 @@ void FullscreenUI::MacroDialog::OpenQuickSetupDialog()
           option_binds.push_back(obi.bind_index);
         }
 
-        OpenChoiceDialog(FSUI_VSTR("Select Button"), false, std::move(options),
+        OpenChoiceDialog(0, FSUI_VSTR("Select Button"), false, std::move(options),
                          [state, option_binds = std::move(option_binds)](s32 index, const std::string&, bool) {
                            if (index >= 0 && static_cast<size_t>(index) < option_binds.size())
                              state->bind_index = option_binds[index];
@@ -1223,7 +1227,7 @@ void FullscreenUI::BeginEffectBinding(SettingsInterface* bsi, InputBindingInfo::
       if (!current_binding.empty() && current_index == effect_names.size())
         options.emplace_back(std::make_pair(std::string(current_binding.view()), true));
 
-      OpenChoiceDialog(display_name, false, std::move(options),
+      OpenChoiceDialog(0, display_name, false, std::move(options),
                        [game_settings, section = std::string(section), key = std::string(key),
                         effect_names = std::move(effect_names)](s32 index, const std::string& title, bool checked) {
                          if (index < 0)
@@ -1309,7 +1313,7 @@ void FullscreenUI::DrawIntListSetting(SettingsInterface* bsi, std::string_view t
     }
     if (!use_dropdown)
     {
-      OpenChoiceDialog(title, false, std::move(cd_options),
+      OpenChoiceDialog(0, title, false, std::move(cd_options),
                        [game_settings, section = TinyString(section), key = TinyString(key),
                         option_offset](s32 index, const std::string& title, bool checked) {
                          if (index < 0)
@@ -1334,7 +1338,7 @@ void FullscreenUI::DrawIntListSetting(SettingsInterface* bsi, std::string_view t
     }
     else
     {
-      OpenDropdownDialog(title, std::move(cd_options),
+      OpenDropdownDialog(0, title, std::move(cd_options),
                          [game_settings, section = TinyString(section), key = TinyString(key),
                           option_offset](s32 index, const std::string& title) {
                            if (index < 0)
@@ -1393,7 +1397,7 @@ void FullscreenUI::DrawIntListSetting(SettingsInterface* bsi, std::string_view t
       cd_options.emplace_back(FSUI_STR("Use Global Setting"), !value.has_value());
     for (size_t i = 0; i < values.size(); i++)
       cd_options.emplace_back(to_display_name_function(values[i]), (i == static_cast<size_t>(index)));
-    OpenChoiceDialog(title, false, std::move(cd_options),
+    OpenChoiceDialog(0, title, false, std::move(cd_options),
                      [game_settings, section = TinyString(section), key = TinyString(key),
                       values](s32 index, const std::string& title, bool checked) {
                        if (index < 0)
@@ -1967,7 +1971,7 @@ void FullscreenUI::DrawStringListSetting(SettingsInterface* bsi, std::string_vie
 
     if (use_dropdown)
     {
-      OpenDropdownDialog(title, std::move(cd_options),
+      OpenDropdownDialog(0, title, std::move(cd_options),
                          [game_settings, section, key, default_value, option_values,
                           changed_callback](s32 index, const std::string& title) {
                            if (index < 0)
@@ -1998,7 +2002,7 @@ void FullscreenUI::DrawStringListSetting(SettingsInterface* bsi, std::string_vie
     }
     else
     {
-      OpenChoiceDialog(title, false, std::move(cd_options),
+      OpenChoiceDialog(0, title, false, std::move(cd_options),
                        [game_settings, section, key, default_value, option_values,
                         changed_callback](s32 index, const std::string& title, bool checked) {
                          if (index < 0)
@@ -2085,7 +2089,7 @@ void FullscreenUI::DrawEnumSetting(SettingsInterface* bsi, std::string_view titl
 
     if (use_dropdown)
     {
-      OpenDropdownDialog(title, std::move(cd_options),
+      OpenDropdownDialog(0, title, std::move(cd_options),
                          [section = TinyString(section), key = TinyString(key), to_string_function, changed_callback,
                           game_settings](s32 index, const std::string& title) {
                            apply_option(section, key, to_string_function, game_settings, index);
@@ -2095,7 +2099,7 @@ void FullscreenUI::DrawEnumSetting(SettingsInterface* bsi, std::string_view titl
     }
     else
     {
-      OpenChoiceDialog(title, false, std::move(cd_options),
+      OpenChoiceDialog(0, title, false, std::move(cd_options),
                        [section = TinyString(section), key = TinyString(key), to_string_function, changed_callback,
                         game_settings](s32 index, const std::string& title, bool checked) {
                          apply_option(section, key, to_string_function, game_settings, index);
@@ -2111,7 +2115,7 @@ void FullscreenUI::DrawFolderSetting(SettingsInterface* bsi, std::string_view ti
 {
   if (MenuButton(title, runtime_var))
   {
-    OpenDirectorySelector(title, runtime_var, EmuFolders::GetDefaultPath(&runtime_var),
+    OpenDirectorySelector(0, title, runtime_var, EmuFolders::GetDefaultPath(&runtime_var),
                           [game_settings = IsEditingGameSettings(bsi), section = TinyString(section),
                            key = TinyString(key)](const std::string& dir) {
                             if (dir.empty())
@@ -2150,7 +2154,7 @@ void FullscreenUI::StartAutomaticBindingForPort(u32 port)
         names.push_back(std::move(name));
         options.emplace_back(std::move(display_name), false);
       }
-      OpenChoiceDialog(FSUI_STR("Select Device"), false, std::move(options),
+      OpenChoiceDialog(0, FSUI_STR("Select Device"), false, std::move(options),
                        [port, names = std::move(names)](s32 index, const std::string& title, bool checked) {
                          if (index < 0)
                            return;
@@ -2159,8 +2163,9 @@ void FullscreenUI::StartAutomaticBindingForPort(u32 port)
                          GenericInputBindingMapping mapping;
                          if (!InputManager::GetGenericBindingMapping(names[index], &mapping, &error))
                          {
-                           FullscreenUI::OpenInfoMessageDialog(
-                             ICON_EMOJI_NO_ENTRY_SIGN, FSUI_VSTR("Automatic Mapping Failed"), error.TakeDescription());
+                           FullscreenUI::OpenInfoMessageDialog(0, ICON_EMOJI_NO_ENTRY_SIGN,
+                                                               FSUI_VSTR("Automatic Mapping Failed"),
+                                                               error.TakeDescription());
                            return;
                          }
 
@@ -2178,8 +2183,9 @@ void FullscreenUI::StartAutomaticBindingForPort(u32 port)
                          }
                          else
                          {
-                           FullscreenUI::OpenInfoMessageDialog(
-                             ICON_EMOJI_NO_ENTRY_SIGN, FSUI_VSTR("Automatic Mapping Failed"), error.TakeDescription());
+                           FullscreenUI::OpenInfoMessageDialog(0, ICON_EMOJI_NO_ENTRY_SIGN,
+                                                               FSUI_VSTR("Automatic Mapping Failed"),
+                                                               error.TakeDescription());
                          }
                        });
     });
@@ -2189,7 +2195,7 @@ void FullscreenUI::StartAutomaticBindingForPort(u32 port)
 void FullscreenUI::StartClearBindingsForPort(u32 port)
 {
   OpenConfirmMessageDialog(
-    ICON_EMOJI_WARNING, FSUI_STR("Clear Mappings"),
+    0, ICON_EMOJI_WARNING, FSUI_STR("Clear Mappings"),
     FSUI_STR("Are you sure you want to clear all mappings for this controller?\n\nYou cannot undo this action."),
     [port](bool result) {
       if (!result)
@@ -2391,7 +2397,7 @@ void FullscreenUI::PopulatePatchesAndCheatsList()
 
 void FullscreenUI::BeginResetSettings()
 {
-  OpenConfirmMessageDialog(ICON_EMOJI_WARNING, FSUI_STR("Restore Defaults"),
+  OpenConfirmMessageDialog(0, ICON_EMOJI_WARNING, FSUI_STR("Restore Defaults"),
                            FSUI_STR("Are you sure you want to restore the default settings? Any preferences will be "
                                     "lost.\n\nYou cannot undo this action."),
                            [](bool result) {
@@ -2409,7 +2415,7 @@ void FullscreenUI::DoCopyGameSettings()
     return;
 
   OpenCustomDialog(
-    FSUI_ICONSTR(ICON_FA_COPY, "Copy Global Settings"), LAYOUT_SMALL_POPUP_PADDING, LAYOUT_SMALL_POPUP_PADDING,
+    0, FSUI_ICONSTR(ICON_FA_COPY, "Copy Global Settings"), LAYOUT_SMALL_POPUP_PADDING, LAYOUT_SMALL_POPUP_PADDING,
     ImVec2(750.0f, 0.0f), ImVec2(), [copy_post_processing = false, copy_media_capture = false]() mutable {
       ImGui::PushFont(nullptr, LayoutScale(52.0f), 0.0f);
       ImGui::TextUnformatted(ICON_EMOJI_WARNING);
@@ -2745,7 +2751,7 @@ void FullscreenUI::DrawSettingsWindow()
           INFO_LOG("Removing empty game settings {}", s_settings_locals.game_settings_interface->GetPath());
           if (!FileSystem::DeleteFile(s_settings_locals.game_settings_interface->GetPath().c_str(), &error))
           {
-            OpenInfoMessageDialog(ICON_EMOJI_WARNING, FSUI_STR("Error"),
+            OpenInfoMessageDialog(0, ICON_EMOJI_WARNING, FSUI_STR("Error"),
                                   fmt::format(FSUI_FSTR("An error occurred while deleting empty game settings:\n{}"),
                                               error.GetDescription()));
           }
@@ -2758,7 +2764,7 @@ void FullscreenUI::DrawSettingsWindow()
         if (!s_settings_locals.game_settings_interface->Save(&error))
         {
           OpenInfoMessageDialog(
-            ICON_EMOJI_WARNING, FSUI_STR("Error"),
+            0, ICON_EMOJI_WARNING, FSUI_STR("Error"),
             fmt::format(FSUI_FSTR("An error occurred while saving game settings:\n{}"), error.GetDescription()));
         }
       }
@@ -2928,7 +2934,8 @@ void FullscreenUI::OpenGameTitleActions(const std::string_view& path, const std:
   options.emplace_back(FSUI_ICONSTR(ICON_FA_COPY, "Copy Title"), false);
   options.emplace_back(FSUI_ICONSTR(ICON_FA_SQUARE_XMARK, "Close Menu"), false);
 
-  OpenChoiceDialog(is_disc_set_title ? FSUI_ICONVSTR(ICON_FA_LAYER_GROUP, "Disc Set Title") :
+  OpenChoiceDialog(0,
+                   is_disc_set_title ? FSUI_ICONVSTR(ICON_FA_LAYER_GROUP, "Disc Set Title") :
                                        FSUI_ICONVSTR(ICON_FA_WINDOW_MAXIMIZE, "Game Title"),
                    false, std::move(options),
                    [path = std::string(path), title = std::string(title), has_custom_title,
@@ -2938,7 +2945,8 @@ void FullscreenUI::OpenGameTitleActions(const std::string_view& path, const std:
 
                      if (index == 0)
                      {
-                       OpenInputStringDialog(is_disc_set_title ?
+                       OpenInputStringDialog(0,
+                                             is_disc_set_title ?
                                                FSUI_ICONSTR(ICON_FA_LAYER_GROUP, "Change Disc Set Title") :
                                                FSUI_ICONSTR(ICON_FA_WINDOW_MAXIMIZE, "Change Game Title"),
                                              is_disc_set_title ? FSUI_STR("Enter a new title for this disc set.") :
@@ -2972,14 +2980,14 @@ void FullscreenUI::OpenGameSerialActions(const std::string& path, const std::str
   options.emplace_back(FSUI_ICONSTR(ICON_FA_COPY, "Copy Serial"), false);
   options.emplace_back(FSUI_ICONSTR(ICON_FA_SQUARE_XMARK, "Close Menu"), false);
 
-  OpenChoiceDialog(FSUI_ICONVSTR(ICON_FA_PAGER, "Game Serial"), false, std::move(options),
+  OpenChoiceDialog(0, FSUI_ICONVSTR(ICON_FA_PAGER, "Game Serial"), false, std::move(options),
                    [path, serial, has_custom_serial](s32 index, const std::string&, bool) mutable {
                      if (index < 0)
                        return;
 
                      if (index == 0)
                      {
-                       OpenInputStringDialog(FSUI_ICONSTR(ICON_FA_PAGER, "Change Game Serial"),
+                       OpenInputStringDialog(0, FSUI_ICONSTR(ICON_FA_PAGER, "Change Game Serial"),
                                              FSUI_STR("Enter a new serial for this game."), FSUI_STR("Serial:"),
                                              FSUI_ICONSTR(ICON_FA_CHECK, "Save"), serial,
                                              [path = std::move(path)](std::string new_serial) mutable {
@@ -3122,7 +3130,7 @@ void FullscreenUI::StartImageVerification()
 {
   const std::string path = s_settings_locals.game_settings_entry->path;
   const std::string serial = s_settings_locals.game_settings_entry->serial;
-  auto progress = OpenModalProgressDialog(FSUI_ICONSTR(ICON_FA_COMPACT_DISC, "Verifying Image"), 800.0f);
+  auto progress = OpenModalProgressDialog(0, FSUI_ICONSTR(ICON_FA_COMPACT_DISC, "Verifying Image"), 800.0f);
   Host::QueueAsyncTask([path, serial, progress = progress.release()]() {
     Error error;
     GameDatabase::TrackVerificationResult verification;
@@ -3150,7 +3158,7 @@ void FullscreenUI::ProcessImageVerificationResults(std::string path, GameDatabas
   if (!result)
   {
     if (!cancelled)
-      OpenInfoMessageDialog(ICON_EMOJI_NO_ENTRY_SIGN, FSUI_STR("Hash Calculation Failed"), error.TakeDescription());
+      OpenInfoMessageDialog(0, ICON_EMOJI_NO_ENTRY_SIGN, FSUI_STR("Hash Calculation Failed"), error.TakeDescription());
 
     return;
   }
@@ -3187,7 +3195,7 @@ void FullscreenUI::DrawInterfaceSettingsPage()
       ChoiceDialogOptions options;
       for (const auto& [language, code] : language_list)
         options.emplace_back(Host::GetLanguageName(code), (current_language == code));
-      OpenChoiceDialog(FSUI_ICONVSTR(ICON_FA_LANGUAGE, "Language"), false, std::move(options),
+      OpenChoiceDialog(0, FSUI_ICONVSTR(ICON_FA_LANGUAGE, "Language"), false, std::move(options),
                        [language_list](s32 index, const std::string& title, bool checked) {
                          if (static_cast<u32>(index) >= language_list.size())
                            return;
@@ -3222,7 +3230,7 @@ void FullscreenUI::DrawInterfaceSettingsPage()
                        (current_value == NONE_BACKGROUND_NAME) ? FSUI_VSTR("None") : current_value.view()))
   {
     ChoiceDialogOptions options = GetBackgroundOptions(current_value);
-    OpenChoiceDialog(FSUI_ICONVSTR(ICON_FA_IMAGE, "Menu Background"), false, std::move(options),
+    OpenChoiceDialog(0, FSUI_ICONVSTR(ICON_FA_IMAGE, "Menu Background"), false, std::move(options),
                      [](s32 index, const std::string& title, bool checked) {
                        if (index < 0)
                          return;
@@ -3545,7 +3553,7 @@ void FullscreenUI::DrawGameListSettingsPage()
   if (MenuButton(FSUI_ICONVSTR(ICON_FA_FOLDER_PLUS, "Add Search Directory"),
                  FSUI_VSTR("Adds a new directory to the game search list.")))
   {
-    OpenDirectorySelector(FSUI_ICONVSTR(ICON_FA_FOLDER_PLUS, "Add Search Directory"), {}, {},
+    OpenDirectorySelector(0, FSUI_ICONVSTR(ICON_FA_FOLDER_PLUS, "Add Search Directory"), {}, {},
                           [](const std::string& dir) {
                             if (!dir.empty())
                             {
@@ -3575,7 +3583,7 @@ void FullscreenUI::DrawGameListSettingsPage()
         {FSUI_ICONSTR(ICON_FA_SQUARE_XMARK, "Close Menu"), false},
       };
 
-      OpenChoiceDialog(it.first.c_str(), false, std::move(options),
+      OpenChoiceDialog(0, it.first.c_str(), false, std::move(options),
                        [dir = it.first, recursive = it.second](s32 index, const std::string& title, bool checked) {
                          if (index == 0)
                          {
@@ -3627,7 +3635,7 @@ void FullscreenUI::DrawGameListSettingsPage()
     if (MenuButton(FSUI_ICONVSTR(ICON_FA_DOWNLOAD, "Download Covers"),
                    FSUI_VSTR("Downloads covers from a user-specified URL template.")))
     {
-      OpenCustomDialog("##cover_downloader", LAYOUT_LARGE_POPUP_PADDING, LAYOUT_LARGE_POPUP_ROUNDING,
+      OpenCustomDialog(0, "##cover_downloader", LAYOUT_LARGE_POPUP_PADDING, LAYOUT_LARGE_POPUP_ROUNDING,
                        ImVec2(1000.0f, 0.0f), ImVec2(0.0f, 400.0f), &DrawCoverDownloaderWindow);
     }
   }
@@ -3715,7 +3723,7 @@ void FullscreenUI::DrawCoverDownloaderWindow()
     SaveCoverDownloaderURLs();
 
     // TODO: Remove release once using move_only_function
-    std::unique_ptr<ProgressCallback> progress = OpenModalProgressDialog(FSUI_STR("Cover Downloader"), 1000.0f);
+    std::unique_ptr<ProgressCallback> progress = OpenModalProgressDialog(0, FSUI_STR("Cover Downloader"), 1000.0f);
     Host::QueueAsyncTask([progress = progress.release(), dialog_serial = GetCurrentDialogSerial(),
                           urls = StringUtil::SplitNewString(s_settings_locals.cover_downloader_template_urls, '\n'),
                           use_serial_names = s_settings_locals.cover_downloader_use_serial_names]() {
@@ -3741,7 +3749,8 @@ void FullscreenUI::DrawCoverDownloaderWindow()
             CloseDialog(dialog_serial);
 
           if (!result)
-            OpenInfoMessageDialog(ICON_EMOJI_NO_ENTRY_SIGN, FSUI_STR("Cover Download Error"), error.TakeDescription());
+            OpenInfoMessageDialog(0, ICON_EMOJI_NO_ENTRY_SIGN, FSUI_STR("Cover Download Error"),
+                                  error.TakeDescription());
         });
       });
     });
@@ -3821,7 +3830,7 @@ void FullscreenUI::DrawBIOSSettingsPage()
       }
 
       OpenChoiceDialog(
-        title, false, std::move(options), [game_settings, i](s32 index, const std::string& path, bool checked) {
+        0, title, false, std::move(options), [game_settings, i](s32 index, const std::string& path, bool checked) {
           if (index < 0)
             return;
 
@@ -3867,7 +3876,7 @@ void FullscreenUI::DrawBIOSSettingsPage()
 
 void FullscreenUI::StartInstallBIOS()
 {
-  OpenFileSelector(FSUI_ICONVSTR(ICON_FA_FILE_IMPORT, "Select BIOS Image"), {}, {}, [](std::string path) {
+  OpenFileSelector(0, FSUI_ICONVSTR(ICON_FA_FILE_IMPORT, "Select BIOS Image"), {}, {}, [](std::string path) {
     if (!path.empty())
       InstallBIOS(std::move(path), false);
   });
@@ -3879,7 +3888,7 @@ void FullscreenUI::InstallBIOS(std::string source_path, bool replace)
   const std::optional<BIOS::Image> image = BIOS::LoadImageFromFile(source_path.c_str(), &error);
   if (!image.has_value())
   {
-    OpenInfoMessageDialog(ICON_EMOJI_NO_ENTRY_SIGN, FSUI_STR("BIOS Install Error"), error.TakeDescription());
+    OpenInfoMessageDialog(0, ICON_EMOJI_NO_ENTRY_SIGN, FSUI_STR("BIOS Install Error"), error.TakeDescription());
     return;
   }
 
@@ -3891,7 +3900,7 @@ void FullscreenUI::InstallBIOS(std::string source_path, bool replace)
   if (!replace && FileSystem::FileExists(destination_path.c_str()))
   {
     OpenConfirmMessageDialog(
-      ICON_EMOJI_WARNING, FSUI_STR("BIOS Already Installed"),
+      0, ICON_EMOJI_WARNING, FSUI_STR("BIOS Already Installed"),
       fmt::format(FSUI_FSTR("The BIOS file '{}' is already installed. Do you want to overwrite it?"),
                   destination_filename),
       [source_path = std::move(source_path)](bool result) mutable {
@@ -3904,11 +3913,11 @@ void FullscreenUI::InstallBIOS(std::string source_path, bool replace)
   // Copy the whole thing (PS2 BIOS only loads the first 512KB)
   if (!FileSystem::CopyFilePath(source_path.c_str(), destination_path.c_str(), replace, &error))
   {
-    OpenInfoMessageDialog(ICON_EMOJI_NO_ENTRY_SIGN, FSUI_STR("BIOS Install Error"), error.TakeDescription());
+    OpenInfoMessageDialog(0, ICON_EMOJI_NO_ENTRY_SIGN, FSUI_STR("BIOS Install Error"), error.TakeDescription());
     return;
   }
 
-  OpenInfoMessageDialog(ICON_EMOJI_CHECKMARK_BUTTON, FSUI_STR("BIOS Installed"),
+  OpenInfoMessageDialog(0, ICON_EMOJI_CHECKMARK_BUTTON, FSUI_STR("BIOS Installed"),
                         fmt::format(FSUI_FSTR("BIOS '{}' installed as '{}'."),
                                     image->info ? image->info->description : FSUI_VSTR("Unknown"),
                                     destination_filename));
@@ -4473,7 +4482,7 @@ void FullscreenUI::DoLoadInputProfile()
   coptions.reserve(profiles.size());
   for (std::string& name : profiles)
     coptions.emplace_back(std::move(name), false);
-  OpenChoiceDialog(FSUI_ICONVSTR(ICON_FA_FOLDER_OPEN, "Load Preset"), false, std::move(coptions),
+  OpenChoiceDialog(0, FSUI_ICONVSTR(ICON_FA_FOLDER_OPEN, "Load Preset"), false, std::move(coptions),
                    [](s32 index, const std::string& title, bool checked) {
                      if (index < 0)
                        return;
@@ -4513,7 +4522,7 @@ void FullscreenUI::DoSaveInputProfile(const std::string& name)
 
 void FullscreenUI::DoSaveNewInputProfile()
 {
-  OpenInputStringDialog(FSUI_ICONSTR(ICON_FA_FLOPPY_DISK, "Save Controller Preset"),
+  OpenInputStringDialog(0, FSUI_ICONSTR(ICON_FA_FLOPPY_DISK, "Save Controller Preset"),
                         FSUI_STR("Enter the name of the controller preset you wish to create."), std::string(),
                         FSUI_ICONSTR(ICON_FA_FOLDER_PLUS, "Create"), std::string(), [](std::string title) {
                           if (!title.empty())
@@ -4535,7 +4544,7 @@ void FullscreenUI::DoSaveInputProfile()
   coptions.emplace_back(FSUI_STR("Create New..."), false);
   for (std::string& name : profiles)
     coptions.emplace_back(std::move(name), false);
-  OpenChoiceDialog(FSUI_ICONVSTR(ICON_FA_FLOPPY_DISK, "Save Preset"), false, std::move(coptions),
+  OpenChoiceDialog(0, FSUI_ICONVSTR(ICON_FA_FLOPPY_DISK, "Save Preset"), false, std::move(coptions),
                    [](s32 index, const std::string& title, bool checked) {
                      if (index < 0)
                        return;
@@ -4549,7 +4558,7 @@ void FullscreenUI::DoSaveInputProfile()
 
 void FullscreenUI::BeginResetControllerSettings()
 {
-  OpenConfirmMessageDialog(ICON_EMOJI_WARNING, FSUI_STR("Reset Controller Settings"),
+  OpenConfirmMessageDialog(0, ICON_EMOJI_WARNING, FSUI_STR("Reset Controller Settings"),
                            FSUI_STR("Are you sure you want to restore the default controller configuration?\n\nAll "
                                     "bindings and configuration will be lost. You cannot undo this action."),
                            [](bool result) {
@@ -4810,7 +4819,7 @@ void FullscreenUI::DrawControllerSettingsPage()
           options.emplace_back(it->GetDisplayName(), type == it->name);
       }
 
-      OpenChoiceDialog(TinyString::from_format(FSUI_FSTR("Port {} Controller Type"), global_slot + 1), false,
+      OpenChoiceDialog(0, TinyString::from_format(FSUI_FSTR("Port {} Controller Type"), global_slot + 1), false,
                        std::move(options),
                        [game_settings, section, infos](s32 index, const std::string& title, bool checked) {
                          if (index < 0)
@@ -4839,7 +4848,7 @@ void FullscreenUI::DrawControllerSettingsPage()
     if (MenuButton(FSUI_ICONVSTR(ICON_FA_LIST_OL, "Bind All Buttons"),
                    FSUI_VSTR("Asks for each button and axis of this controller in turn.")))
     {
-      PushDialog<InputBindingDialog>()->StartBindAll(bsi, section, ci);
+      PushDialog<InputBindingDialog>(0)->StartBindAll(bsi, section, ci);
     }
 
     if (MenuButton(FSUI_ICONVSTR(ICON_FA_TRASH, "Clear Mappings"),
@@ -4947,7 +4956,7 @@ void FullscreenUI::DrawControllerSettingsPage()
                                 TRANSLATE_PLURAL_SSTR("FullscreenUI", "%n button(s)", "", num_binds).view() :
                                 FSUI_VSTR("Not Configured")))
       {
-        PushDialog<MacroDialog>()->Open(bsi, section, macro_index, ci);
+        PushDialog<MacroDialog>(0)->Open(bsi, section, macro_index, ci);
       }
 
       if (ToggleButton(FSUI_ICONVSTR(ICON_FA_REPEAT, "Loop While Active"),
@@ -5055,7 +5064,7 @@ void FullscreenUI::DrawMemoryCardSettingsPage()
         names.emplace_back(path_value.value().view());
       }
 
-      OpenChoiceDialog(title, false, std::move(options),
+      OpenChoiceDialog(0, title, false, std::move(options),
                        [names = std::move(names), i,
                         game_settings = IsEditingGameSettings(bsi)](s32 index, const std::string& title, bool checked) {
                          if (index < 0)
@@ -5184,7 +5193,7 @@ void FullscreenUI::DrawGraphicsSettingsPage()
       options.emplace_back(adapter.name, checked);
     }
 
-    OpenDropdownDialog(FSUI_ICONVSTR(ICON_PF_GPU_GRAPHICS_CARD, "GPU Adapter"), std::move(options),
+    OpenDropdownDialog(0, FSUI_ICONVSTR(ICON_PF_GPU_GRAPHICS_CARD, "GPU Adapter"), std::move(options),
                        [game_settings](s32 index, const std::string& title) {
                          if (index < 0)
                            return;
@@ -5282,7 +5291,7 @@ void FullscreenUI::DrawGraphicsSettingsPage()
     }
     for (const DisplayAspectRatio& ratio : Settings::GetPredefinedDisplayAspectRatios())
       options.emplace_back(Settings::GetDisplayAspectRatioDisplayName(ratio), current_ar == ratio);
-    OpenChoiceDialog(FSUI_ICONVSTR(ICON_FA_SHAPES, "Aspect Ratio"), false, std::move(options),
+    OpenChoiceDialog(0, FSUI_ICONVSTR(ICON_FA_SHAPES, "Aspect Ratio"), false, std::move(options),
                      [game_settings](s32 index, const std::string& title, bool checked) {
                        if (index < 0)
                          return;
@@ -5440,7 +5449,7 @@ void FullscreenUI::DrawGraphicsSettingsPage()
       if (VideoThread::IsFullscreen())
         VideoThread::RecreateRenderWindow();
     };
-    OpenChoiceDialog(FSUI_ICONVSTR(ICON_FA_TV, "Fullscreen Resolution"), false, std::move(options),
+    OpenChoiceDialog(0, FSUI_ICONVSTR(ICON_FA_TV, "Fullscreen Resolution"), false, std::move(options),
                      std::move(callback));
   }
 
@@ -5787,7 +5796,7 @@ void FullscreenUI::DrawPostProcessingSettingsPage()
       options.emplace_back(std::move(display_name), false);
     }
 
-    OpenChoiceDialog(FSUI_ICONVSTR(ICON_PF_ADD, "Add Shader"), false, std::move(options),
+    OpenChoiceDialog(0, FSUI_ICONVSTR(ICON_PF_ADD, "Add Shader"), false, std::move(options),
                      [shaders = std::move(shaders)](s32 index, const std::string& title, bool checked) {
                        if (index < 0 || static_cast<u32>(index) >= shaders.size())
                          return;
@@ -5815,7 +5824,7 @@ void FullscreenUI::DrawPostProcessingSettingsPage()
   if (MenuButton(FSUI_ICONVSTR(ICON_PF_TRASH, "Clear Shaders"), FSUI_VSTR("Clears a shader from the chain.")))
   {
     OpenConfirmMessageDialog(
-      ICON_EMOJI_WARNING, FSUI_ICONVSTR(ICON_PF_TRASH, "Clear Shaders"),
+      0, ICON_EMOJI_WARNING, FSUI_ICONVSTR(ICON_PF_TRASH, "Clear Shaders"),
       FSUI_STR("Are you sure you want to clear the current post-processing chain? All configuration will be lost."),
       [](bool confirmed) {
         if (!confirmed)
@@ -6118,7 +6127,7 @@ void FullscreenUI::DrawPostProcessingSettingsPage()
         options.emplace_back(std::move(name), is_selected);
       }
 
-      OpenChoiceDialog(FSUI_ICONVSTR(ICON_FA_BORDER_ALL, "Border Overlay"), false, std::move(options),
+      OpenChoiceDialog(0, FSUI_ICONVSTR(ICON_FA_BORDER_ALL, "Border Overlay"), false, std::move(options),
                        [game_settings = IsEditingGameSettings(bsi)](s32 index, const std::string& title, bool) mutable {
                          if (index < 0)
                            return;
@@ -6145,7 +6154,7 @@ void FullscreenUI::DrawPostProcessingSettingsPage()
       if (MenuButton(FSUI_ICONVSTR(ICON_FA_IMAGE, "Image Path"),
                      GetEffectiveTinyStringSetting(bsi, Settings::BORDER_OVERLAY_SECTION_NAME, "ImagePath", "")))
       {
-        OpenFileSelector(FSUI_ICONVSTR(ICON_FA_IMAGE, "Image Path"), GetImageFilters(), {},
+        OpenFileSelector(0, FSUI_ICONVSTR(ICON_FA_IMAGE, "Image Path"), GetImageFilters(), {},
                          [game_settings = IsEditingGameSettings(bsi)](const std::string& path) {
                            if (path.empty())
                              return;
@@ -6414,7 +6423,7 @@ void FullscreenUI::DrawAchievementsSettingsHeader(SettingsInterface* bsi,
         Host::RunOnCoreThread(&Achievements::Logout);
       else
       {
-        OpenCustomDialog("##achievements_login", LAYOUT_LARGE_POPUP_PADDING, LAYOUT_LARGE_POPUP_ROUNDING,
+        OpenCustomDialog(0, "##achievements_login", LAYOUT_LARGE_POPUP_PADDING, LAYOUT_LARGE_POPUP_ROUNDING,
                          ImVec2(600.0f, 0.0f), ImVec2(0.0f, 250.0f), &DrawAchievementsLoginWindow, []() {
                            // NOTE: Deliberately memset()'ed because it's credentials.
                            std::memset(s_settings_locals.achievements_login_username, 0,
@@ -6457,7 +6466,7 @@ void FullscreenUI::DrawAchievementsSettingsPage(std::unique_lock<Threading::Mute
       if (Achievements::HasActiveGame())
       {
         OpenConfirmMessageDialog(
-          ICON_EMOJI_INFORMATION, FSUI_ICONVSTR(ICON_FA_HAT_COWBOY, "Hardcore Mode"),
+          0, ICON_EMOJI_INFORMATION, FSUI_ICONVSTR(ICON_FA_HAT_COWBOY, "Hardcore Mode"),
           FSUI_STR(
             "Hardcore mode will not be enabled until the game is restarted. Do you want to restart the game now?"),
           [](bool result) {
@@ -6540,7 +6549,7 @@ void FullscreenUI::DrawAchievementsSettingsPage(std::unique_lock<Threading::Mute
       options.emplace_back(FSUI_STR("Use OSD Scale"), value.has_value() && value.value() < 0);
       options.emplace_back(FSUI_STR("Custom"), is_custom);
 
-      OpenDropdownDialog(title, std::move(options), [key, game_settings](s32 index, const std::string& title) {
+      OpenDropdownDialog(0, title, std::move(options), [key, game_settings](s32 index, const std::string& title) {
         if (index < 0)
           return;
 
@@ -6759,7 +6768,7 @@ void FullscreenUI::DrawAchievementsLoginWindow()
 
 void FullscreenUI::StartAchievementsDatabaseRefresh()
 {
-  auto progress = OpenModalProgressDialog(FSUI_STR("Refresh Achievement Database"));
+  auto progress = OpenModalProgressDialog(0, FSUI_STR("Refresh Achievement Database"));
 
   Host::QueueAsyncTask([progress = progress.release()]() {
     Error error;
@@ -6773,7 +6782,7 @@ void FullscreenUI::StartAchievementsDatabaseRefresh()
         }
         else
         {
-          FullscreenUI::OpenInfoMessageDialog(ICON_EMOJI_NO_ENTRY_SIGN, FSUI_STR("Update Database"),
+          FullscreenUI::OpenInfoMessageDialog(0, ICON_EMOJI_NO_ENTRY_SIGN, FSUI_STR("Update Database"),
                                               error.TakeDescription());
         }
       });
@@ -6783,7 +6792,7 @@ void FullscreenUI::StartAchievementsDatabaseRefresh()
 
 void FullscreenUI::StartAchievementsProgressRefresh()
 {
-  auto progress = OpenModalProgressDialog(FSUI_STR("Refresh Achievement Progress"));
+  auto progress = OpenModalProgressDialog(0, FSUI_STR("Refresh Achievement Progress"));
 
   Host::QueueAsyncTask([progress = progress.release()]() {
     Error error;
@@ -6797,7 +6806,7 @@ void FullscreenUI::StartAchievementsProgressRefresh()
         }
         else
         {
-          FullscreenUI::OpenInfoMessageDialog(ICON_EMOJI_NO_ENTRY_SIGN, FSUI_STR("Update Progress"),
+          FullscreenUI::OpenInfoMessageDialog(0, ICON_EMOJI_NO_ENTRY_SIGN, FSUI_STR("Update Progress"),
                                               error.TakeDescription());
         }
       });
@@ -6811,7 +6820,8 @@ void FullscreenUI::ClearWebCache()
   if (HTTPCache::Clear(&error))
     ShowToast(OSDMessageType::Info, {}, FSUI_STR("Web cache cleared."));
   else
-    FullscreenUI::OpenInfoMessageDialog(ICON_EMOJI_NO_ENTRY_SIGN, FSUI_STR("Clear Web Cache"), error.TakeDescription());
+    FullscreenUI::OpenInfoMessageDialog(0, ICON_EMOJI_NO_ENTRY_SIGN, FSUI_STR("Clear Web Cache"),
+                                        error.TakeDescription());
 }
 
 void FullscreenUI::DrawAdvancedSettingsPage()
@@ -7027,7 +7037,7 @@ void FullscreenUI::DrawPatchesOrCheatsSettingsPage(bool cheats)
           options.emplace_back(opt.first, has_option && (visible_value.view() == opt.first));
 
         OpenChoiceDialog(
-          ci.name, false, std::move(options),
+          0, ci.name, false, std::move(options),
           [cheat_name = ci.name, cheats, section](s32 index, const std::string& title, bool checked) {
             if (index < 0)
               return;

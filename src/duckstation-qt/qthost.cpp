@@ -2404,7 +2404,7 @@ void Host::ConfirmMessageAsync(std::string_view icon, std::string_view title, st
         icon = QtHost::GetResourcePath(icon, true);
 
       FullscreenUI::Initialize();
-      FullscreenUI::OpenConfirmMessageDialog(std::move(icon), std::move(title), std::move(message),
+      FullscreenUI::OpenConfirmMessageDialog(0, std::move(icon), std::move(title), std::move(message),
                                              std::move(final_callback), fmt::format(ICON_FA_CHECK " {}", yes_text),
                                              fmt::format(ICON_FA_XMARK " {}", no_text));
       FullscreenUI::UpdateRunIdleState();
