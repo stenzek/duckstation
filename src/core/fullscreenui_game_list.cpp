@@ -34,23 +34,12 @@ LOG_CHANNEL(FullscreenUI);
 
 namespace FullscreenUI {
 
-static void DrawGameList(const ImVec2& heading_size);
-static void DrawGameGrid(const ImVec2& heading_size);
-static void DrawGameCarousel(const ImVec2& heading_size);
 static void DrawCarouselCoverCallback(const ImDrawList* parent_list, const ImDrawCmd* cmd, u32 base_vertex,
                                       u32 base_index);
-static void SetGameListView(GameListView view);
-static void SetGameListSortColumn(GameList::Column column);
-static void HandleGameListActivate(const GameList::Entry* entry);
-static void HandleGameListOptions(const GameList::Entry* entry);
-static void HandleSelectDiscForDiscSet(const GameDatabase::DiscSetEntry* dsentry);
 static void ToggleGameListFavorite(const std::string& entry_path);
 static void OpenGameListCategoriesDialog(std::string entry_path);
 static void OpenGameListNewCategoryDialog(std::string entry_path);
-static void OpenGameListCategoryFilterDialog();
-static u32 GetGameListCategoryFilterIndex();
 static void DrawGameListFavoriteStar(ImDrawList* dl, const ImRect& rect, float size, const ImVec2& align, float margin);
-static void PopulateGameListEntryList();
 static TinyString GetGameListReleaseYear(const GameList::Entry* entry);
 static SmallString GetGameListAchievementsText(const GameList::Entry* entry);
 static std::string_view GetKeyForGameListEntry(const GameList::Entry* entry);
@@ -62,7 +51,6 @@ static GPUTexture* GetGameListCoverTrophy(const GameList::Entry* entry, const Im
 static void DrawGameListCover(const GameList::Entry* entry, bool fallback_to_achievements_icon, bool fallback_to_icon,
                               bool icon_style, bool show_localized_titles, ImDrawList* dl, const ImRect& rect);
 static GPUTexture* GetGeneratedArtwork(std::string_view title, GameList::EntryType type, bool icon_style, u32 tex_size);
-static void DoSetCoverImage(std::string entry_path);
 static void DoSetCoverImage(std::string source_path, std::string existing_path, std::string new_path);
 
 namespace {
@@ -83,33 +71,66 @@ struct CarouselDrawData
   GPUTexture* texture;
 };
 
+class GameListScreen final : public Screen
+{
+public:
+  GameListScreen();
+
+  void Draw() override;
+
+  // The views handle Back themselves.
+  void HandleBack() override {}
+
+  // Settings may have been changed on the screen that was on top.
+  void OnReturnedTo() override;
+
+private:
+  void LoadSettings();
+  void SetView(GameListView view);
+  void SetSortColumn(GameList::Column column);
+  void OpenCategoryFilterDialog();
+  u32 GetCategoryFilterIndex() const;
+  void DrawGameList(const ImVec2& heading_size);
+  void DrawGameGrid(const ImVec2& heading_size);
+  void DrawGameCarousel(const ImVec2& heading_size);
+  void HandleGameListActivate(const GameList::Entry* entry);
+  void HandleGameListOptions(const GameList::Entry* entry);
+  void HandleSelectDiscForDiscSet(const GameDatabase::DiscSetEntry* dsentry);
+  void PopulateGameListEntryList();
+  void DoSetCoverImage(std::string entry_path);
+
+  std::vector<const GameList::Entry*> m_sorted_entries;
+  std::string m_selection_path;
+  s32 m_carousel_index = 0;
+  float m_carousel_position = 0.0f;
+  float m_carousel_animation_start = 0.0f;
+  float m_carousel_animation_time = 0.0f;
+  s32 m_carousel_animation_target = 0;
+  float m_carousel_wheel_accum = 0.0f;
+  float m_search_expand_progress = 0.0f; // linear 0..1, eased when drawn
+  bool m_carousel_caught = false;
+
+  GameList::Column m_sort_column = GameList::DEFAULT_SORT_COLUMN;
+  bool m_sort_reversed = GameList::DEFAULT_SORT_REVERSED;
+  bool m_localized_titles = GameList::DEFAULT_LOCALIZED_TITLES;
+  bool m_merge_disc_sets = GameList::DEFAULT_MERGE_DISC_SETS;
+  bool m_favorites_first = GameList::DEFAULT_FAVORITES_FIRST;
+  GameListView m_view = DEFAULT_GAME_LIST_VIEW;
+  bool m_cover_titles = GameList::DEFAULT_COVER_TITLES;
+  bool m_compact_mode = true;
+  bool m_show_trophy_icons = true;
+
+  std::string m_category_filter; // by name, since category indices are reassigned when the list is refreshed
+  char m_search_string[256] = {};
+};
+
+// Shared with the pause menu and landing page, so not part of the game list screen.
 struct GameListLocals
 {
   // Lazily populated cover images.
   std::unordered_map<std::string, std::string> cover_image_map;
   std::unordered_map<std::string, std::string> icon_image_map;
-  std::vector<const GameList::Entry*> game_list_sorted_entries;
-  GameList::Column sort_column = GameList::DEFAULT_SORT_COLUMN;
   GameList::IconSource icon_source = GameList::DEFAULT_ICON_SOURCE;
-  bool sort_reversed = GameList::DEFAULT_SORT_REVERSED;
-  bool localized_titles = GameList::DEFAULT_LOCALIZED_TITLES;
-  bool merge_disc_sets = GameList::DEFAULT_MERGE_DISC_SETS;
-  bool favorites_first = GameList::DEFAULT_FAVORITES_FIRST;
-  std::string category_filter; // by name, since category indices are reassigned when the list is refreshed
-  GameListView view = DEFAULT_GAME_LIST_VIEW;
-  bool carousel_caught = false;
-  s32 carousel_index = 0;
-  float carousel_position = 0.0f;
-  float carousel_animation_start = 0.0f;
-  float carousel_animation_time = 0.0f;
-  s32 carousel_animation_target = 0;
-  float carousel_wheel_accum = 0.0f;
-  bool cover_titles = GameList::DEFAULT_COVER_TITLES;
-  bool compact_mode = true;
-  bool show_trophy_icons = true;
-  std::string game_list_current_selection_path;
-  char game_list_search_string[256];
-  float search_expand_progress = 0.0f; // linear 0..1, eased when drawn
 };
 
 } // namespace
@@ -133,7 +154,6 @@ void FullscreenUI::ClearGameListState()
 {
   s_game_list_locals.icon_image_map.clear();
   s_game_list_locals.cover_image_map.clear();
-  s_game_list_locals.game_list_sorted_entries = {};
 }
 
 static constexpr std::array<const char*, static_cast<size_t>(FullscreenUI::GameListView::MaxCount)>
@@ -166,27 +186,27 @@ std::optional<FullscreenUI::GameListView> FullscreenUI::ParseGameListViewName(st
   return std::nullopt;
 }
 
-void FullscreenUI::SetGameListView(GameListView view)
+void FullscreenUI::GameListScreen::SetView(GameListView view)
 {
-  s_game_list_locals.view = view;
+  m_view = view;
   Core::SetBaseStringSettingValue(GameList::UI_SECTION_NAME, GameList::SETTING_KEY_FULLSCREENUI_VIEW,
                                   GetGameListViewName(view));
   Host::CommitBaseSettingChanges();
   QueueResetFocus(FocusResetType::ViewChanged);
 }
 
-void FullscreenUI::SetGameListSortColumn(GameList::Column column)
+void FullscreenUI::GameListScreen::SetSortColumn(GameList::Column column)
 {
-  s_game_list_locals.sort_column = column;
+  m_sort_column = column;
   Core::SetBaseStringSettingValue(GameList::UI_SECTION_NAME, GameList::SETTING_KEY_SORT_COLUMN,
                                   GameList::GetColumnName(column));
   Host::CommitBaseSettingChanges();
 }
 
-void FullscreenUI::DoSetCoverImage(std::string entry_path)
+void FullscreenUI::GameListScreen::DoSetCoverImage(std::string entry_path)
 {
-  OpenFileSelector(0, FSUI_ICONVSTR(ICON_FA_IMAGE, "Set Cover Image"), GetImageFilters(), EmuFolders::Covers,
-                   [entry_path = std::move(entry_path)](std::string path) {
+  OpenFileSelector(GetSerial(), FSUI_ICONVSTR(ICON_FA_IMAGE, "Set Cover Image"), GetImageFilters(), EmuFolders::Covers,
+                   [this, entry_path = std::move(entry_path)](std::string path) {
                      if (path.empty())
                        return;
 
@@ -200,19 +220,20 @@ void FullscreenUI::DoSetCoverImage(std::string entry_path)
                      if (!existing_path.empty())
                      {
                        OpenConfirmMessageDialog(
-                         0, ICON_EMOJI_WARNING, FSUI_ICONVSTR(ICON_FA_IMAGE, "Set Cover Image"),
+                         GetSerial(), ICON_EMOJI_WARNING, FSUI_ICONVSTR(ICON_FA_IMAGE, "Set Cover Image"),
                          FSUI_STR("A cover already exists for this game. Are you sure that you want to overwrite it?"),
                          [path = std::move(path), existing_path = std::move(existing_path),
                           new_path = std::move(new_path)](bool result) {
                            if (!result)
                              return;
 
-                           DoSetCoverImage(std::move(path), std::move(existing_path), std::move(new_path));
+                           FullscreenUI::DoSetCoverImage(std::move(path), std::move(existing_path),
+                                                         std::move(new_path));
                          });
                      }
                      else
                      {
-                       DoSetCoverImage(std::move(path), std::move(existing_path), std::move(new_path));
+                       FullscreenUI::DoSetCoverImage(std::move(path), std::move(existing_path), std::move(new_path));
                      }
                    });
 }
@@ -246,16 +267,16 @@ void FullscreenUI::DoSetCoverImage(std::string source_path, std::string existing
   s_game_list_locals.cover_image_map.clear();
 }
 
-void FullscreenUI::PopulateGameListEntryList()
+void FullscreenUI::GameListScreen::PopulateGameListEntryList()
 {
-  const std::string_view string_filter = s_game_list_locals.game_list_search_string;
-  const u32 category_filter = GetGameListCategoryFilterIndex();
+  const std::string_view string_filter = m_search_string;
+  const u32 category_filter = GetCategoryFilterIndex();
 
-  s_game_list_locals.game_list_sorted_entries.clear();
-  s_game_list_locals.game_list_sorted_entries.reserve(GameList::GetEntryCount());
+  m_sorted_entries.clear();
+  m_sorted_entries.reserve(GameList::GetEntryCount());
   for (const GameList::Entry& entry : GameList::GetEntries())
   {
-    if (s_game_list_locals.merge_disc_sets)
+    if (m_merge_disc_sets)
     {
       if (entry.disc_set_member)
         continue;
@@ -280,17 +301,30 @@ void FullscreenUI::PopulateGameListEntryList()
       }
     }
 
-    s_game_list_locals.game_list_sorted_entries.push_back(&entry);
+    m_sorted_entries.push_back(&entry);
   }
 
-  std::ranges::sort(
-    s_game_list_locals.game_list_sorted_entries, [](const GameList::Entry* lhs, const GameList::Entry* rhs) {
-      return GameList::CompareEntryLessThan(lhs, rhs, s_game_list_locals.sort_column,
-                                            s_game_list_locals.favorites_first, s_game_list_locals.sort_reversed);
-    });
+  std::ranges::sort(m_sorted_entries, [this](const GameList::Entry* lhs, const GameList::Entry* rhs) {
+    return GameList::CompareEntryLessThan(lhs, rhs, m_sort_column, m_favorites_first, m_sort_reversed);
+  });
 }
 
-void FullscreenUI::DrawGameListWindow()
+FullscreenUI::GameListScreen::GameListScreen() : Screen(MainWindowType::GameList)
+{
+  LoadSettings();
+}
+
+void FullscreenUI::GameListScreen::OnReturnedTo()
+{
+  LoadSettings();
+}
+
+std::unique_ptr<FullscreenUI::Screen> FullscreenUI::CreateGameListScreen()
+{
+  return std::make_unique<GameListScreen>();
+}
+
+void FullscreenUI::GameListScreen::Draw()
 {
   auto game_list_lock = GameList::GetLock();
   PopulateGameListEntryList();
@@ -328,14 +362,14 @@ void FullscreenUI::DrawGameListWindow()
     for (size_t i = 0; i < view_labels.size(); i++)
     {
       const GameListView view = static_cast<GameListView>(i);
-      const bool active = (view == s_game_list_locals.view);
+      const bool active = (view == m_view);
       bool hovered;
       if (PillButton(window->GetID(GetGameListViewName(view)), view_labels[i], pill_height,
                      active ? ImGui::GetColorU32(UIStyle.BackgroundTextColor) : 0,
                      ImGui::GetColorU32(active ? UIStyle.SurfaceColor : UIStyle.MutedTextColor), 0, &hovered) &&
           !active)
       {
-        BeginTransition([view]() { SetGameListView(view); });
+        BeginTransition(TransitionEffect::Fade, DEFAULT_TRANSITION_TIME, [this, view]() { SetView(view); });
       }
       ImGui::SameLine(0.0f, LayoutScale(4.0f));
     }
@@ -345,15 +379,14 @@ void FullscreenUI::DrawGameListWindow()
                                   GetInputHint(ICON_PF_LEFT_SHOULDER_LB ICON_PF_RIGHT_SHOULDER_RB, ICON_PF_F4));
 
     // right to left: sort order (with the key that changes it inside the pill), search (collapsed until used)
-    const SmallString sort_label =
-      SmallString::from_format("{}  {}  {}", GetInputHint(ICON_PF_RIGHT_ANALOG_CLICK, ICON_PF_F6),
-                               GameList::GetColumnDisplayName(s_game_list_locals.sort_column),
-                               s_game_list_locals.sort_reversed ? ICON_FA_ARROW_DOWN : ICON_FA_ARROW_UP);
+    const SmallString sort_label = SmallString::from_format(
+      "{}  {}  {}", GetInputHint(ICON_PF_RIGHT_ANALOG_CLICK, ICON_PF_F6), GameList::GetColumnDisplayName(m_sort_column),
+      m_sort_reversed ? ICON_FA_ARROW_DOWN : ICON_FA_ARROW_UP);
     const float sort_left =
       window->WorkRect.Max.x - MeasurePill(sort_label, pill_height, UIStyle.MediumFontSize, UIStyle.BoldFontWeight).x;
 
     // category filter, left of the sort order
-    const u32 category_filter = GetGameListCategoryFilterIndex();
+    const u32 category_filter = GetCategoryFilterIndex();
     const SmallString category_label =
       (category_filter == GameList::MAX_CATEGORIES) ?
         SmallString::from_format("{}  {}", GetInputHint(ICON_PF_LEFT_ANALOG_CLICK, ICON_PF_F7),
@@ -367,10 +400,10 @@ void FullscreenUI::DrawGameListWindow()
     // stays open while focused or filtering, progress is linear so that reversing part way through doesn't jump
     static constexpr float SEARCH_ANIMATION_TIME = 0.1f;
     const ImGuiID search_id = window->GetID("##game_list_search");
-    const bool search_has_filter = (s_game_list_locals.game_list_search_string[0] != '\0');
+    const bool search_has_filter = (m_search_string[0] != '\0');
     const bool search_open = (GImGui->ActiveId == search_id || search_has_filter);
     const float search_step = UIStyle.Animations ? (io.DeltaTime / SEARCH_ANIMATION_TIME) : 1.0f;
-    float& search_progress = s_game_list_locals.search_expand_progress;
+    float& search_progress = m_search_expand_progress;
     search_progress = std::clamp(search_progress + (search_open ? search_step : -search_step), 0.0f, 1.0f);
 
     const std::string_view search_key = GetInputHint(ICON_PF_BUTTON_X, ICON_PF_F3);
@@ -399,12 +432,12 @@ void FullscreenUI::DrawGameListWindow()
       for (u32 i = 0; i < static_cast<u32>(GameList::Column::MaxCount); i++)
       {
         options.emplace_back(GameList::GetColumnDisplayName(static_cast<GameList::Column>(i)),
-                             static_cast<u32>(s_game_list_locals.sort_column) == i);
+                             static_cast<u32>(m_sort_column) == i);
       }
-      OpenChoiceDialog(0, FSUI_ICONVSTR(ICON_FA_SORT, "Sort By"), false, std::move(options),
-                       [](s32 index, const std::string& title, bool checked) {
+      OpenChoiceDialog(GetSerial(), FSUI_ICONVSTR(ICON_FA_SORT, "Sort By"), false, std::move(options),
+                       [this](s32 index, const std::string& title, bool checked) {
                          if (index >= 0)
-                           SetGameListSortColumn(static_cast<GameList::Column>(index));
+                           SetSortColumn(static_cast<GameList::Column>(index));
 
                          CloseCurrentDialog();
                        });
@@ -416,7 +449,7 @@ void FullscreenUI::DrawGameListWindow()
                    ImGui::GetColorU32(UIStyle.SurfaceRaisedColor), ImGui::GetColorU32(UIStyle.MutedTextColor), 0,
                    &category_hovered))
     {
-      OpenGameListCategoryFilterDialog();
+      OpenCategoryFilterDialog();
     }
 
     ImGui::PushStyleVar(ImGuiStyleVar_FramePadding, search_padding);
@@ -452,8 +485,7 @@ void FullscreenUI::DrawGameListWindow()
         ImGuiInputTextFlags_AlwaysActivate :
         0;
     if (InputTextWithIcon("##game_list_search", search_open ? ICON_FA_MAGNIFYING_GLASS : search_key, search_hint,
-                          s_game_list_locals.game_list_search_string,
-                          sizeof(s_game_list_locals.game_list_search_string), search_input_width, search_font_size,
+                          m_search_string, sizeof(m_search_string), search_input_width, search_font_size,
                           search_font_weight,
                           ImGuiInputTextFlags_AutoSelectAll | ImGuiInputTextFlags_EnterReturnsTrue | extra_flags) ||
         (ImGui::IsItemDeactivated() && ImGui::IsKeyPressed(ImGuiKey_Escape, false)))
@@ -461,7 +493,7 @@ void FullscreenUI::DrawGameListWindow()
       // Clear search on escape press, and don't let the same press close the game list.
       if (ImGui::IsKeyPressed(ImGuiKey_Escape, false))
       {
-        s_game_list_locals.game_list_search_string[0] = '\0';
+        m_search_string[0] = '\0';
         CancelPendingMenuClose();
       }
 
@@ -479,7 +511,7 @@ void FullscreenUI::DrawGameListWindow()
       if (PillButton(window->GetID("clear_search"), ICON_FA_XMARK, pill_height, 0,
                      ImGui::GetColorU32(UIStyle.MutedTextColor), 0, &clear_hovered))
       {
-        s_game_list_locals.game_list_search_string[0] = '\0';
+        m_search_string[0] = '\0';
         QueueResetFocus(FocusResetType::Other);
       }
 
@@ -491,14 +523,14 @@ void FullscreenUI::DrawGameListWindow()
   EndPageHeader();
 
   // behind the views, since their windows have to stay open to not take focus from the search box
-  if (s_game_list_locals.game_list_sorted_entries.empty())
+  if (m_sorted_entries.empty())
   {
     RenderShadowedTextClipped(ImGui::GetBackgroundDrawList(), ImVec2(0.0f, heading_size.y),
                               ImVec2(io.DisplaySize.x, io.DisplaySize.y - LayoutScale(LAYOUT_FOOTER_HEIGHT)),
                               UIStyle.HeadingText, FSUI_VSTR("No games found."), ImVec2(0.5f, 0.5f));
   }
 
-  switch (s_game_list_locals.view)
+  switch (m_view)
   {
     case GameListView::Carousel:
       DrawGameCarousel(heading_size);
@@ -521,21 +553,21 @@ void FullscreenUI::DrawGameListWindow()
       static constexpr u32 count = static_cast<u32>(GameListView::MaxCount);
       const u32 step = ImGui::IsKeyPressed(ImGuiKey_NavGamepadTweakSlow, false) ? (count - 1) : 1;
       EnqueueSoundEffect(SFX_NAV_MOVE);
-      BeginTransition([step]() {
-        SetGameListView(static_cast<GameListView>((static_cast<u32>(s_game_list_locals.view) + step) % count));
+      BeginTransition(TransitionEffect::Fade, DEFAULT_TRANSITION_TIME, [this, step]() {
+        SetView(static_cast<GameListView>((static_cast<u32>(m_view) + step) % count));
       });
     }
     else if (ImGui::IsKeyPressed(ImGuiKey_GamepadR3, false) || ImGui::IsKeyPressed(ImGuiKey_F6, false))
     {
       // flips the order, then moves on to the next column
       EnqueueSoundEffect(SFX_NAV_MOVE);
-      const bool reversed = !s_game_list_locals.sort_reversed;
-      s_game_list_locals.sort_reversed = reversed;
+      const bool reversed = !m_sort_reversed;
+      m_sort_reversed = reversed;
       Core::SetBaseBoolSettingValue(GameList::UI_SECTION_NAME, GameList::SETTING_KEY_SORT_REVERSED, reversed);
       if (!reversed)
       {
-        SetGameListSortColumn(static_cast<GameList::Column>((static_cast<u32>(s_game_list_locals.sort_column) + 1) %
-                                                            static_cast<u32>(GameList::Column::MaxCount)));
+        SetSortColumn(static_cast<GameList::Column>((static_cast<u32>(m_sort_column) + 1) %
+                                                    static_cast<u32>(GameList::Column::MaxCount)));
       }
       else
       {
@@ -545,12 +577,12 @@ void FullscreenUI::DrawGameListWindow()
     else if (ImGui::IsKeyPressed(ImGuiKey_GamepadL3, false) || ImGui::IsKeyPressed(ImGuiKey_F7, false))
     {
       EnqueueSoundEffect(SFX_NAV_ACTIVATE);
-      OpenGameListCategoryFilterDialog();
+      OpenCategoryFilterDialog();
     }
     else if (ImGui::IsKeyPressed(ImGuiKey_GamepadBack, false) || ImGui::IsKeyPressed(ImGuiKey_F2, false))
     {
       EnqueueSoundEffect(SFX_NAV_BACK);
-      BeginTransition(TransitionEffect::ZoomIn, DEFAULT_TRANSITION_TIME, []() {
+      FullscreenUI::BeginTransition(TransitionEffect::ZoomIn, DEFAULT_TRANSITION_TIME, []() {
         // if we're opening to game list, use the main page, otherwise game list settings
         const SettingsPage page = ShouldOpenToGameList() ? SettingsPage::Interface : SettingsPage::GameList;
         FullscreenUI::SwitchToSettings(page);
@@ -586,7 +618,7 @@ void FullscreenUI::DrawGameListWindow()
   }
 }
 
-void FullscreenUI::DrawGameList(const ImVec2& heading_size)
+void FullscreenUI::GameListScreen::DrawGameList(const ImVec2& heading_size)
 {
   static constexpr auto to_mb = [](s64 size) { return static_cast<u32>((size + 1048575) / 1048576); };
 
@@ -601,7 +633,7 @@ void FullscreenUI::DrawGameList(const ImVec2& heading_size)
     ReturnToPreviousWindow(TransitionEffect::ZoomOut);
   }
 
-  const auto& entries = s_game_list_locals.game_list_sorted_entries;
+  const auto& entries = m_sorted_entries;
   const GameList::Entry* selected_entry = nullptr;
 
   if (IsFocusResetFromWindowChange())
@@ -618,9 +650,8 @@ void FullscreenUI::DrawGameList(const ImVec2& heading_size)
   {
     const bool show_images = (s_game_list_locals.icon_source != GameList::IconSource::None);
     const float subtitle_spacing = LayoutScale(LAYOUT_MENU_ITEM_TITLE_SUMMARY_SPACING);
-    const float row_height = s_game_list_locals.compact_mode ?
-                               UIStyle.LargeFontSize :
-                               (UIStyle.LargeFontSize + subtitle_spacing + UIStyle.MediumFontSize);
+    const float row_height =
+      m_compact_mode ? UIStyle.LargeFontSize : (UIStyle.LargeFontSize + subtitle_spacing + UIStyle.MediumFontSize);
     const float row_left_margin = show_images ? (row_height + LayoutScale(15.0f)) : 0.0f;
     const ImVec2 flag_size = LayoutScale(23.0f, 16.0f);
     const float ring_size = LayoutScale(20.0f);
@@ -630,7 +661,7 @@ void FullscreenUI::DrawGameList(const ImVec2& heading_size)
     window->WorkRect.Max.x = window->Pos.x + window->Size.x - LayoutScale(info_window_width + scrollbar_width);
 
     // flat rows sit on one panel matching the details panel, rather than having their own backgrounds
-    if (s_game_list_locals.compact_mode)
+    if (m_compact_mode)
     {
       const ImVec2 panel_min = window->Pos + window->WindowPadding;
       const ImVec2 panel_max = ImVec2(window->WorkRect.Max.x, window->Pos.y + window->Size.y - window->WindowPadding.y);
@@ -640,18 +671,18 @@ void FullscreenUI::DrawGameList(const ImVec2& heading_size)
     }
 
     ResetFocusHere();
-    BeginSegmentedList(s_game_list_locals.compact_mode);
+    BeginSegmentedList(m_compact_mode);
 
     for (const GameList::Entry* entry : entries)
     {
       ImRect bb;
       bool visible, hovered;
-      const bool pressed = SegmentedListItem(GetKeyForGameListEntry(entry), row_height, &bb, &visible, &hovered,
-                                             s_game_list_locals.compact_mode);
+      const bool pressed =
+        SegmentedListItem(GetKeyForGameListEntry(entry), row_height, &bb, &visible, &hovered, m_compact_mode);
       if (!visible)
         continue;
 
-      const std::string_view title = entry->GetDisplayTitle(s_game_list_locals.localized_titles);
+      const std::string_view title = entry->GetDisplayTitle(m_localized_titles);
       if (show_images)
       {
         const ImRect icon_rect(bb.Min, bb.Min + ImVec2(row_height, row_height));
@@ -665,7 +696,7 @@ void FullscreenUI::DrawGameList(const ImVec2& heading_size)
       // the title isn't bold when there's no other text to stand out from
       const float text_left = bb.Min.x + row_left_margin;
       InlineRun run(LayoutScale(12.0f));
-      run.Text(s_game_list_locals.compact_mode ?
+      run.Text(m_compact_mode ?
                  UIStyle.HeadingText.WithSizeAndWeight(UIStyle.MediumLargeFontSize, UIStyle.NormalFontWeight) :
                  UIStyle.HeadingText,
                title, InlineRun::Shrink);
@@ -673,24 +704,24 @@ void FullscreenUI::DrawGameList(const ImVec2& heading_size)
 
       // one line in compact mode, otherwise achievements are next to the title, and last played next to the subtitle
       u32 ring_item = 0, flag_item = 0;
-      if (s_game_list_locals.compact_mode)
+      if (m_compact_mode)
         run.Text(UIStyle.MutedText, last_played, InlineRun::Shadow);
-      else if (s_game_list_locals.show_trophy_icons)
+      else if (m_show_trophy_icons)
         run.Text(UIStyle.MutedText, GetGameListAchievementsText(entry), InlineRun::Shadow);
-      if (s_game_list_locals.show_trophy_icons)
+      if (m_show_trophy_icons)
         ring_item = run.Space(flag_size.x, ring_size);
-      if (s_game_list_locals.compact_mode)
+      if (m_compact_mode)
         flag_item = run.Space(flag_size.x, flag_size.y);
       run.Draw(dl, ImRect(text_left, bb.Min.y, bb.Max.x, bb.Min.y + UIStyle.LargeFontSize));
 
-      if (s_game_list_locals.show_trophy_icons)
+      if (m_show_trophy_icons)
       {
         DrawAchievementProgressRing(dl, run.GetItemRect(ring_item), entry->unlocked_achievements,
                                     entry->unlocked_achievements_hc, entry->num_achievements);
       }
 
       ImRect flag_rect;
-      if (s_game_list_locals.compact_mode)
+      if (m_compact_mode)
       {
         flag_rect = run.GetItemRect(flag_item);
       }
@@ -740,7 +771,7 @@ void FullscreenUI::DrawGameList(const ImVec2& heading_size)
     }
 
     EndSegmentedList();
-    if (s_game_list_locals.compact_mode)
+    if (m_compact_mode)
       ImGui::PopClipRect();
   }
   SetWindowNavWrapping(false, true);
@@ -751,13 +782,12 @@ void FullscreenUI::DrawGameList(const ImVec2& heading_size)
   // keep showing the last game when nothing is hovered, unless it's no longer in the list
   if (selected_entry)
   {
-    if (s_game_list_locals.game_list_current_selection_path != selected_entry->path)
-      s_game_list_locals.game_list_current_selection_path = selected_entry->path;
+    if (m_selection_path != selected_entry->path)
+      m_selection_path = selected_entry->path;
   }
   else if (!entries.empty())
   {
-    const auto it =
-      std::ranges::find(entries, s_game_list_locals.game_list_current_selection_path, &GameList::Entry::path);
+    const auto it = std::ranges::find(entries, m_selection_path, &GameList::Entry::path);
     selected_entry = (it != entries.end()) ? *it : entries.front();
   }
 
@@ -814,11 +844,11 @@ void FullscreenUI::DrawGameList(const ImVec2& heading_size)
     const float cover_size =
       ImFloor(std::max(std::min(content_rect.GetWidth(), content_rect.GetHeight() - max_text_height), 1.0f));
     const ImVec2 cover_pos = ImVec2(ImFloor(content_rect.GetCenter().x - cover_size * 0.5f), content_rect.Min.y);
-    DrawGameListCover(selected_entry, false, false, false, s_game_list_locals.localized_titles, dl,
+    DrawGameListCover(selected_entry, false, false, false, m_localized_titles, dl,
                       ImRect(cover_pos, cover_pos + ImVec2(cover_size, cover_size)));
     ImGui::SetCursorScreenPos(ImVec2(content_rect.Min.x, cover_pos.y + cover_size + section_spacing));
 
-    DetailsPanelTitle(selected_entry->GetDisplayTitle(s_game_list_locals.localized_titles), MAX_TITLE_LINES);
+    DetailsPanelTitle(selected_entry->GetDisplayTitle(m_localized_titles), MAX_TITLE_LINES);
 
     // developer and year
     {
@@ -934,7 +964,7 @@ SmallString FullscreenUI::GetGameListAchievementsText(const GameList::Entry* ent
   return ret;
 }
 
-void FullscreenUI::DrawGameGrid(const ImVec2& heading_size)
+void FullscreenUI::GameListScreen::DrawGameGrid(const ImVec2& heading_size)
 {
   if (IsFocusResetFromWindowChange())
     ImGui::SetNextWindowScroll(ImVec2(0.0f, 0.0f));
@@ -982,14 +1012,14 @@ void FullscreenUI::DrawGameGrid(const ImVec2& heading_size)
 
   u32 grid_x = 0;
   float row_item_height = base_item_height;
-  if (!s_game_list_locals.game_list_sorted_entries.empty())
+  if (!m_sorted_entries.empty())
     ImGui::SetCursorPosX(ImGui::GetCursorPosX() + x_padding);
 
   // Prefetch two rows worth of covers.
   const ImVec2 prefetch_range =
     ImVec2(window->Pos.y + window->Scroll.y, window->Pos.y + window->Scroll.y + (window->ClipRect.GetHeight() * 2.0f));
 
-  for (size_t entry_index = 0; entry_index < s_game_list_locals.game_list_sorted_entries.size(); entry_index++)
+  for (size_t entry_index = 0; entry_index < m_sorted_entries.size(); entry_index++)
   {
     if (window->SkipItems)
       continue;
@@ -997,17 +1027,16 @@ void FullscreenUI::DrawGameGrid(const ImVec2& heading_size)
     // This is pretty annoying. If we don't use an equal sized item for each grid item, keyboard/gamepad navigation
     // tends to break when scrolling vertically - it goes left/right. Precompute the maximum item height for the row
     // first, and make all items the same size to work around this.
-    const GameList::Entry* entry = s_game_list_locals.game_list_sorted_entries[entry_index];
-    if (grid_x == 0 && s_game_list_locals.cover_titles)
+    const GameList::Entry* entry = m_sorted_entries[entry_index];
+    if (grid_x == 0 && m_cover_titles)
     {
       row_item_height = 0.0f;
 
-      const size_t row_entry_index_end =
-        std::min(entry_index + grid_count_x, s_game_list_locals.game_list_sorted_entries.size());
+      const size_t row_entry_index_end = std::min(entry_index + grid_count_x, m_sorted_entries.size());
       for (size_t row_entry_index = entry_index; row_entry_index < row_entry_index_end; row_entry_index++)
       {
-        const GameList::Entry* row_entry = s_game_list_locals.game_list_sorted_entries[row_entry_index];
-        const std::string_view row_title = row_entry->GetDisplayTitle(s_game_list_locals.localized_titles);
+        const GameList::Entry* row_entry = m_sorted_entries[row_entry_index];
+        const std::string_view row_title = row_entry->GetDisplayTitle(m_localized_titles);
         const ImVec2 this_title_size = UIStyle.Font->CalcTextSizeA(title_font_size, title_font_weight, image_width,
                                                                    image_width, IMSTR_START_END(row_title));
         row_item_height = std::max(row_item_height, this_title_size.y);
@@ -1017,9 +1046,9 @@ void FullscreenUI::DrawGameGrid(const ImVec2& heading_size)
     }
 
     ImVec2 title_size;
-    if (s_game_list_locals.cover_titles)
+    if (m_cover_titles)
     {
-      const std::string_view title = entry->GetDisplayTitle(s_game_list_locals.localized_titles);
+      const std::string_view title = entry->GetDisplayTitle(m_localized_titles);
       title_size = UIStyle.Font->CalcTextSizeA(title_font_size, title_font_weight, image_width, image_width,
                                                IMSTR_START_END(title));
     }
@@ -1041,8 +1070,7 @@ void FullscreenUI::DrawGameGrid(const ImVec2& heading_size)
       bb.Min += style.FramePadding;
       bb.Max -= style.FramePadding;
 
-      DrawGameListCover(entry, false, false, false, s_game_list_locals.localized_titles, dl,
-                        ImRect(bb.Min, bb.Min + image_size));
+      DrawGameListCover(entry, false, false, false, m_localized_titles, dl, ImRect(bb.Min, bb.Min + image_size));
 
       if (entry->IsFavorite())
       {
@@ -1050,7 +1078,7 @@ void FullscreenUI::DrawGameGrid(const ImVec2& heading_size)
                                  image_size.x * 0.04f);
       }
 
-      if (s_game_list_locals.show_trophy_icons)
+      if (m_show_trophy_icons)
       {
         GPUTexture* const cover_trophy = GetGameListCoverTrophy(entry, image_size);
         if (cover_trophy)
@@ -1062,12 +1090,11 @@ void FullscreenUI::DrawGameGrid(const ImVec2& heading_size)
         }
       }
 
-      if (s_game_list_locals.cover_titles)
+      if (m_cover_titles)
       {
         const ImRect title_bb(ImVec2(bb.Min.x, bb.Min.y + image_height + title_spacing), bb.Max);
         RenderMultiLineShadowedTextClipped(dl, UIStyle.Font, title_font_size, title_font_weight, title_bb.Min,
-                                           title_bb.Max, text_color,
-                                           entry->GetDisplayTitle(s_game_list_locals.localized_titles),
+                                           title_bb.Max, text_color, entry->GetDisplayTitle(m_localized_titles),
                                            LAYOUT_CENTER_ALIGN_TEXT, image_width, &title_bb);
       }
 
@@ -1089,9 +1116,9 @@ void FullscreenUI::DrawGameGrid(const ImVec2& heading_size)
         GetGameListCover(entry, false, false, false);
     }
 
-    if (entry == s_game_list_locals.game_list_sorted_entries.front())
+    if (entry == m_sorted_entries.front())
       ImGui::SetItemDefaultFocus();
-    else if (entry == s_game_list_locals.game_list_sorted_entries.back())
+    else if (entry == m_sorted_entries.back())
       break;
 
     grid_x++;
@@ -1123,7 +1150,7 @@ void FullscreenUI::DrawCarouselCoverCallback(const ImDrawList* parent_list, cons
   g_gpu_device->DrawWithPushConstants(4, 0, &data.push_constants, sizeof(data.push_constants));
 }
 
-void FullscreenUI::DrawGameCarousel(const ImVec2& heading_size)
+void FullscreenUI::GameListScreen::DrawGameCarousel(const ImVec2& heading_size)
 {
   ImGuiIO& io = ImGui::GetIO();
   if (!BeginFullscreenWindow(
@@ -1145,7 +1172,7 @@ void FullscreenUI::DrawGameCarousel(const ImVec2& heading_size)
   ImDrawList* const dl = ImGui::GetWindowDrawList();
   const ImVec2 window_pos = window->Pos;
   const ImVec2 window_size = window->Size;
-  const auto& entries = s_game_list_locals.game_list_sorted_entries;
+  const auto& entries = m_sorted_entries;
   ResetFocusHere();
   if (entries.empty())
   {
@@ -1155,8 +1182,8 @@ void FullscreenUI::DrawGameCarousel(const ImVec2& heading_size)
 
   const s32 count = static_cast<s32>(entries.size());
   const float max_position = static_cast<float>(count - 1);
-  s32& index = s_game_list_locals.carousel_index;
-  float& position = s_game_list_locals.carousel_position;
+  s32& index = m_carousel_index;
+  float& position = m_carousel_position;
   index = std::clamp(index, 0, count - 1);
   position = std::clamp(position, 0.0f, max_position);
 
@@ -1213,17 +1240,17 @@ void FullscreenUI::DrawGameCarousel(const ImVec2& heading_size)
 
   if (ImGui::IsWindowHovered() && !AreAnyDialogsOpen())
   {
-    s_game_list_locals.carousel_wheel_accum -= io.MouseWheel + io.MouseWheelH;
-    const float steps = std::trunc(s_game_list_locals.carousel_wheel_accum);
-    s_game_list_locals.carousel_wheel_accum -= steps;
+    m_carousel_wheel_accum -= io.MouseWheel + io.MouseWheelH;
+    const float steps = std::trunc(m_carousel_wheel_accum);
+    m_carousel_wheel_accum -= steps;
     index += static_cast<s32>(steps);
   }
 
   // Pressing while it's moving stops it, without activating anything.
   if (ImGui::IsItemActivated() && ImGui::IsMouseClicked(ImGuiMouseButton_Left))
   {
-    s_game_list_locals.carousel_caught = (std::abs(position - static_cast<float>(index)) > 0.5f);
-    if (s_game_list_locals.carousel_caught)
+    m_carousel_caught = (std::abs(position - static_cast<float>(index)) > 0.5f);
+    if (m_carousel_caught)
       index = static_cast<s32>(std::round(position));
   }
 
@@ -1238,7 +1265,7 @@ void FullscreenUI::DrawGameCarousel(const ImVec2& heading_size)
     index = static_cast<s32>(std::round(position + fling_distance.x / drag_item_width));
 
     // animate from wherever it's released
-    s_game_list_locals.carousel_animation_target = -1;
+    m_carousel_animation_target = -1;
   }
 
   index = std::clamp(index, 0, count - 1);
@@ -1252,18 +1279,17 @@ void FullscreenUI::DrawGameCarousel(const ImVec2& heading_size)
   else if (!dragging)
   {
     static constexpr float ANIMATION_TIME = 0.5f;
-    if (index != s_game_list_locals.carousel_animation_target)
+    if (index != m_carousel_animation_target)
     {
-      s_game_list_locals.carousel_animation_target = index;
-      s_game_list_locals.carousel_animation_start = position;
-      s_game_list_locals.carousel_animation_time = 0.0f;
+      m_carousel_animation_target = index;
+      m_carousel_animation_start = position;
+      m_carousel_animation_time = 0.0f;
     }
 
-    s_game_list_locals.carousel_animation_time += io.DeltaTime;
-    const float t = s_game_list_locals.carousel_animation_time / ANIMATION_TIME;
-    position = (t >= 1.0f) ?
-                 static_cast<float>(index) :
-                 std::lerp(s_game_list_locals.carousel_animation_start, static_cast<float>(index), Easing::OutExpo(t));
+    m_carousel_animation_time += io.DeltaTime;
+    const float t = m_carousel_animation_time / ANIMATION_TIME;
+    position = (t >= 1.0f) ? static_cast<float>(index) :
+                             std::lerp(m_carousel_animation_start, static_cast<float>(index), Easing::OutExpo(t));
   }
 
   // Covers are drawn back-to-front, since there's no depth buffer.
@@ -1297,8 +1323,8 @@ void FullscreenUI::DrawGameCarousel(const ImVec2& heading_size)
     const bool generated = !texture;
     if (generated)
     {
-      texture = GetGeneratedArtwork(entry->GetDisplayTitle(s_game_list_locals.localized_titles), entry->type, false,
-                                    generated_artwork_size);
+      texture =
+        GetGeneratedArtwork(entry->GetDisplayTitle(m_localized_titles), entry->type, false, generated_artwork_size);
       if (!texture)
         continue;
     }
@@ -1374,7 +1400,7 @@ void FullscreenUI::DrawGameCarousel(const ImVec2& heading_size)
   }
 
   const GameList::Entry* const selected_entry = entries[index];
-  if (pressed && !(s_game_list_locals.carousel_caught && ImGui::IsMouseReleased(ImGuiMouseButton_Left)))
+  if (pressed && !(m_carousel_caught && ImGui::IsMouseReleased(ImGuiMouseButton_Left)))
   {
     if (!ImGui::IsMouseReleased(ImGuiMouseButton_Left) || mouse_index == index)
     {
@@ -1407,7 +1433,7 @@ void FullscreenUI::DrawGameCarousel(const ImVec2& heading_size)
   }
 
   // Trophy icon on the centre cover, once it's settled.
-  if (s_game_list_locals.show_trophy_icons && std::abs(static_cast<float>(index) - position) < 0.05f &&
+  if (m_show_trophy_icons && std::abs(static_cast<float>(index) - position) < 0.05f &&
       cover_rects[draw_count - 1].Min.x < cover_rects[draw_count - 1].Max.x)
   {
     const ImRect& rect = cover_rects[draw_count - 1];
@@ -1430,11 +1456,11 @@ void FullscreenUI::DrawGameCarousel(const ImVec2& heading_size)
   const float flag_spacing = LayoutScale(6.0f);
   const float card_slide_distance = LayoutScale(100.0f);
   const auto draw_card = [&dl, &window_pos, &window_size, &global_alpha, &line_spacing, &chip_height, &panel_margin,
-                          &panel_padding, &flag_size,
-                          &flag_spacing](const GameList::Entry* entry, float card_x, float card_alpha) {
+                          &panel_padding, &flag_size, &flag_spacing,
+                          this](const GameList::Entry* entry, float card_x, float card_alpha) {
     ImGui::PushStyleVar(ImGuiStyleVar_Alpha, global_alpha * card_alpha);
     const GameDatabase::Entry* const dbentry = entry->dbentry;
-    const std::string_view title = entry->GetDisplayTitle(s_game_list_locals.localized_titles);
+    const std::string_view title = entry->GetDisplayTitle(m_localized_titles);
     const u32 chip_color = ImGui::GetColorU32(UIStyle.SurfaceRaisedColor);
     const u32 image_color = ImGui::GetColorU32(IM_COL32(255, 255, 255, 255));
 
@@ -1576,7 +1602,7 @@ void FullscreenUI::DrawGameCarousel(const ImVec2& heading_size)
   EndFullscreenWindow(false, false);
 }
 
-void FullscreenUI::HandleGameListActivate(const GameList::Entry* entry)
+void FullscreenUI::GameListScreen::HandleGameListActivate(const GameList::Entry* entry)
 {
   if (entry->IsDiscSet())
   {
@@ -1589,7 +1615,7 @@ void FullscreenUI::HandleGameListActivate(const GameList::Entry* entry)
     DoStartPath(entry->path);
 }
 
-void FullscreenUI::HandleGameListOptions(const GameList::Entry* entry)
+void FullscreenUI::GameListScreen::HandleGameListOptions(const GameList::Entry* entry)
 {
   if (entry->IsDiscSet())
   {
@@ -1603,13 +1629,13 @@ void FullscreenUI::HandleGameListOptions(const GameList::Entry* entry)
       {FSUI_ICONSTR(ICON_FA_TAGS, "Categories"), false},
     };
 
-    OpenChoiceDialog(0, entry->GetDisplayTitle(s_game_list_locals.localized_titles), false, std::move(options),
-                     [dsentry = entry->dbentry->disc_set, entry_path = entry->path](s32 index, const std::string& title,
-                                                                                    bool checked) mutable {
+    OpenChoiceDialog(GetSerial(), entry->GetDisplayTitle(m_localized_titles), false, std::move(options),
+                     [this, dsentry = entry->dbentry->disc_set,
+                      entry_path = entry->path](s32 index, const std::string& title, bool checked) mutable {
                        switch (index)
                        {
                          case 0: // Open Game Properties
-                           BeginTransition([dsentry]() {
+                           FullscreenUI::BeginTransition([dsentry]() {
                              // shouldn't fail
                              const GameList::Entry* first_disc_entry = GameList::GetFirstDiscSetMember(dsentry);
                              if (!first_disc_entry)
@@ -1653,13 +1679,13 @@ void FullscreenUI::HandleGameListOptions(const GameList::Entry* entry)
       {FSUI_ICONSTR(ICON_FA_TAGS, "Categories"), false},
     };
 
-    OpenChoiceDialog(0, entry->GetDisplayTitle(s_game_list_locals.localized_titles), false, std::move(options),
-                     [entry_path = entry->path, entry_serial = entry->serial](s32 index, const std::string& title,
-                                                                              bool checked) mutable {
+    OpenChoiceDialog(GetSerial(), entry->GetDisplayTitle(m_localized_titles), false, std::move(options),
+                     [this, entry_path = entry->path, entry_serial = entry->serial](s32 index, const std::string& title,
+                                                                                    bool checked) mutable {
                        switch (index)
                        {
                          case 0: // Open Game Properties
-                           BeginTransition(
+                           FullscreenUI::BeginTransition(
                              TransitionEffect::ZoomIn, DEFAULT_TRANSITION_TIME,
                              [entry_path = std::move(entry_path)]() { SwitchToGameSettingsForPath(entry_path); });
                            break;
@@ -1712,8 +1738,8 @@ void FullscreenUI::HandleGameListOptions(const GameList::Entry* entry)
       {FSUI_ICONSTR(ICON_FA_TAGS, "Categories"), false},
     };
 
-    OpenChoiceDialog(0, entry->GetDisplayTitle(s_game_list_locals.localized_titles), false, std::move(options),
-                     [entry_path = entry->path](s32 index, const std::string& title, bool checked) mutable {
+    OpenChoiceDialog(GetSerial(), entry->GetDisplayTitle(m_localized_titles), false, std::move(options),
+                     [this, entry_path = entry->path](s32 index, const std::string& title, bool checked) mutable {
                        switch (index)
                        {
                          case 0: // Open Containing Directory
@@ -1817,9 +1843,9 @@ void FullscreenUI::OpenGameListNewCategoryDialog(std::string entry_path)
                         });
 }
 
-void FullscreenUI::OpenGameListCategoryFilterDialog()
+void FullscreenUI::GameListScreen::OpenCategoryFilterDialog()
 {
-  const u32 current = GetGameListCategoryFilterIndex();
+  const u32 current = GetCategoryFilterIndex();
 
   ChoiceDialogOptions options;
   std::vector<std::string> names;
@@ -1835,25 +1861,25 @@ void FullscreenUI::OpenGameListCategoryFilterDialog()
     }
   }
 
-  OpenChoiceDialog(0, FSUI_ICONVSTR(ICON_FA_TAGS, "Show Category"), false, std::move(options),
-                   [names = std::move(names)](s32 index, const std::string& title, bool checked) {
+  OpenChoiceDialog(GetSerial(), FSUI_ICONVSTR(ICON_FA_TAGS, "Show Category"), false, std::move(options),
+                   [this, names = std::move(names)](s32 index, const std::string& title, bool checked) {
                      if (index < 0)
                        return;
 
-                     s_game_list_locals.category_filter = names[index];
+                     m_category_filter = names[index];
                      QueueResetFocus(FocusResetType::Other);
                    });
 }
 
-u32 FullscreenUI::GetGameListCategoryFilterIndex()
+u32 FullscreenUI::GameListScreen::GetCategoryFilterIndex() const
 {
-  if (s_game_list_locals.category_filter.empty())
+  if (m_category_filter.empty())
     return GameList::MAX_CATEGORIES;
 
   // categories that no longer exist show everything
   const auto lock = GameList::GetLock();
   const std::vector<std::string>& categories = GameList::GetCategoryNames();
-  const auto it = std::ranges::find(categories, s_game_list_locals.category_filter);
+  const auto it = std::ranges::find(categories, m_category_filter);
   if (it == categories.end())
     return GameList::MAX_CATEGORIES;
 
@@ -1876,7 +1902,7 @@ void FullscreenUI::DrawGameListFavoriteStar(ImDrawList* dl, const ImRect& rect, 
   dl->AddImage(texture, pos, pos + star_size);
 }
 
-void FullscreenUI::HandleSelectDiscForDiscSet(const GameDatabase::DiscSetEntry* dsentry)
+void FullscreenUI::GameListScreen::HandleSelectDiscForDiscSet(const GameDatabase::DiscSetEntry* dsentry)
 {
   auto lock = GameList::GetLock();
   const std::vector<const GameList::Entry*> entries = GameList::GetDiscSetMembers(dsentry, true);
@@ -1898,29 +1924,24 @@ void FullscreenUI::HandleSelectDiscForDiscSet(const GameDatabase::DiscSetEntry* 
   options.emplace_back(FSUI_ICONVSTR(ICON_FA_SQUARE_XMARK, "Close Menu"), false);
 
   const GameList::Entry* dsgentry = GameList::GetEntryForPath(dsentry->GetSaveTitle());
-  OpenChoiceDialog(0,
-                   fmt::format(FSUI_FSTR("Select Disc for {}"),
-                               dsgentry ? dsgentry->GetDisplayTitle(s_game_list_locals.localized_titles) :
-                                          dsentry->GetDisplayTitle(s_game_list_locals.localized_titles)),
-                   false, std::move(options),
-                   [paths = std::move(paths)](s32 index, const std::string& title, bool checked) {
-                     if (static_cast<u32>(index) >= paths.size())
-                       return;
+  OpenChoiceDialog(
+    GetSerial(),
+    fmt::format(FSUI_FSTR("Select Disc for {}"), dsgentry ? dsgentry->GetDisplayTitle(m_localized_titles) :
+                                                            dsentry->GetDisplayTitle(m_localized_titles)),
+    false, std::move(options), [this, paths = std::move(paths)](s32 index, const std::string& title, bool checked) {
+      if (static_cast<u32>(index) >= paths.size())
+        return;
 
-                     auto lock = GameList::GetLock();
-                     const GameList::Entry* entry = GameList::GetEntryForPath(paths[index]);
-                     if (entry)
-                       HandleGameListActivate(entry);
-                   });
+      auto lock = GameList::GetLock();
+      const GameList::Entry* entry = GameList::GetEntryForPath(paths[index]);
+      if (entry)
+        HandleGameListActivate(entry);
+    });
 }
 
 void FullscreenUI::SwitchToGameList()
 {
   ReloadGameListSettings();
-
-  s_game_list_locals.game_list_current_selection_path = {};
-  s_game_list_locals.game_list_search_string[0] = '\0';
-  s_game_list_locals.search_expand_progress = 0.0f;
 
   // Wipe icon map, because a new save might give us an icon.
   for (const auto& it : s_game_list_locals.icon_image_map)
@@ -1946,28 +1967,28 @@ void FullscreenUI::ReloadGameListSettings()
     s_game_list_locals.icon_source = icon_source;
     s_game_list_locals.icon_image_map.clear();
   }
+}
 
-  s_game_list_locals.sort_column =
-    GameList::ParseColumnName(
-      Core::GetBaseStringSettingValue(GameList::UI_SECTION_NAME, GameList::SETTING_KEY_SORT_COLUMN))
-      .value_or(GameList::DEFAULT_SORT_COLUMN);
-  s_game_list_locals.sort_reversed =
+void FullscreenUI::GameListScreen::LoadSettings()
+{
+  m_sort_column = GameList::ParseColumnName(
+                    Core::GetBaseStringSettingValue(GameList::UI_SECTION_NAME, GameList::SETTING_KEY_SORT_COLUMN))
+                    .value_or(GameList::DEFAULT_SORT_COLUMN);
+  m_sort_reversed =
     Core::GetBaseBoolSettingValue(GameList::UI_SECTION_NAME, GameList::SETTING_KEY_SORT_REVERSED, false);
-  s_game_list_locals.localized_titles = Core::GetBaseBoolSettingValue(
-    GameList::UI_SECTION_NAME, GameList::SETTING_KEY_LOCALIZED_TITLES, GameList::DEFAULT_LOCALIZED_TITLES);
-  s_game_list_locals.merge_disc_sets = Core::GetBaseBoolSettingValue(
-    GameList::UI_SECTION_NAME, GameList::SETTING_KEY_MERGE_DISC_SETS, GameList::DEFAULT_MERGE_DISC_SETS);
-  s_game_list_locals.favorites_first = Core::GetBaseBoolSettingValue(
-    GameList::UI_SECTION_NAME, GameList::SETTING_KEY_FAVORITES_FIRST, GameList::DEFAULT_FAVORITES_FIRST);
-  s_game_list_locals.view = ParseGameListViewName(Core::GetBaseStringSettingValue(
-                                                    GameList::UI_SECTION_NAME, GameList::SETTING_KEY_FULLSCREENUI_VIEW))
-                              .value_or(DEFAULT_GAME_LIST_VIEW);
-  s_game_list_locals.cover_titles = Core::GetBaseBoolSettingValue(
-    GameList::UI_SECTION_NAME, GameList::SETTING_KEY_COVER_TITLES, GameList::DEFAULT_COVER_TITLES);
-  s_game_list_locals.compact_mode =
-    Core::GetBaseBoolSettingValue(GameList::UI_SECTION_NAME, "GameListCompactMode", true);
-  s_game_list_locals.show_trophy_icons =
-    Core::GetBaseBoolSettingValue(GameList::UI_SECTION_NAME, "GameListGridTrophyIcons", true);
+  m_localized_titles = Core::GetBaseBoolSettingValue(GameList::UI_SECTION_NAME, GameList::SETTING_KEY_LOCALIZED_TITLES,
+                                                     GameList::DEFAULT_LOCALIZED_TITLES);
+  m_merge_disc_sets = Core::GetBaseBoolSettingValue(GameList::UI_SECTION_NAME, GameList::SETTING_KEY_MERGE_DISC_SETS,
+                                                    GameList::DEFAULT_MERGE_DISC_SETS);
+  m_favorites_first = Core::GetBaseBoolSettingValue(GameList::UI_SECTION_NAME, GameList::SETTING_KEY_FAVORITES_FIRST,
+                                                    GameList::DEFAULT_FAVORITES_FIRST);
+  m_view = ParseGameListViewName(
+             Core::GetBaseStringSettingValue(GameList::UI_SECTION_NAME, GameList::SETTING_KEY_FULLSCREENUI_VIEW))
+             .value_or(DEFAULT_GAME_LIST_VIEW);
+  m_cover_titles = Core::GetBaseBoolSettingValue(GameList::UI_SECTION_NAME, GameList::SETTING_KEY_COVER_TITLES,
+                                                 GameList::DEFAULT_COVER_TITLES);
+  m_compact_mode = Core::GetBaseBoolSettingValue(GameList::UI_SECTION_NAME, "GameListCompactMode", true);
+  m_show_trophy_icons = Core::GetBaseBoolSettingValue(GameList::UI_SECTION_NAME, "GameListGridTrophyIcons", true);
 }
 
 GPUTexture* FullscreenUI::GetGameListCover(const GameList::Entry* entry, bool fallback_to_achievements_icon,
