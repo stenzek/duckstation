@@ -199,6 +199,7 @@ TRANSLATE_NOOP("FullscreenUI", "Controls how wide a window is searched for the b
 TRANSLATE_NOOP("FullscreenUI", "Controls the volume of sound effects played by the Big Picture UI and achievement notifications.");
 TRANSLATE_NOOP("FullscreenUI", "Controls the volume of the audio played on the host when fast forwarding.");
 TRANSLATE_NOOP("FullscreenUI", "Controls the volume of the audio played on the host.");
+TRANSLATE_NOOP("FullscreenUI", "Controls whether Mailbox (triple-buffered) or FIFO (double-buffered) presentation is used when VSync is enabled. Automatic uses FIFO when syncing to the host refresh rate, and Mailbox otherwise.");
 TRANSLATE_NOOP("FullscreenUI", "Copies a BIOS image to the configured global BIOS directory.");
 TRANSLATE_NOOP("FullscreenUI", "Copies the current global settings to this game.");
 TRANSLATE_NOOP("FullscreenUI", "Copies the global controller configuration to this game.");
@@ -281,7 +282,6 @@ TRANSLATE_NOOP("FullscreenUI", "Determines whether a prompt will be displayed to
 TRANSLATE_NOOP("FullscreenUI", "Determines which algorithm is used to convert interlaced frames to progressive for display on your system.");
 TRANSLATE_NOOP("FullscreenUI", "Device Settings");
 TRANSLATE_NOOP("FullscreenUI", "Disable Background Input");
-TRANSLATE_NOOP("FullscreenUI", "Disable Mailbox Presentation");
 TRANSLATE_NOOP("FullscreenUI", "Disable Speedup on MDEC");
 TRANSLATE_NOOP("FullscreenUI", "Disable Subdirectory Scanning");
 TRANSLATE_NOOP("FullscreenUI", "Disable Textures");
@@ -403,7 +403,6 @@ TRANSLATE_NOOP("FullscreenUI", "Font");
 TRANSLATE_NOOP("FullscreenUI", "Force 4:3 For FMVs");
 TRANSLATE_NOOP("FullscreenUI", "Forces a full rescan of all games previously identified.");
 TRANSLATE_NOOP("FullscreenUI", "Forces texture upload tracking to be enabled regardless of whether it is needed.");
-TRANSLATE_NOOP("FullscreenUI", "Forces the use of FIFO over Mailbox presentation, i.e. double buffering instead of triple buffering. Usually results in worse frame pacing.");
 TRANSLATE_NOOP("FullscreenUI", "Forcibly mutes both CD-DA and XA audio from the CD-ROM. Can be used to disable background music in some games.");
 TRANSLATE_NOOP("FullscreenUI", "Frame Rate");
 TRANSLATE_NOOP("FullscreenUI", "Frame Time Buffer");
@@ -527,6 +526,7 @@ TRANSLATE_NOOP("FullscreenUI", "Logs messages to the debug console where support
 TRANSLATE_NOOP("FullscreenUI", "Loop While Active");
 TRANSLATE_NOOP("FullscreenUI", "Macro {}");
 TRANSLATE_NOOP("FullscreenUI", "Macro {} Sequence");
+TRANSLATE_NOOP("FullscreenUI", "Mailbox Presentation");
 TRANSLATE_NOOP("FullscreenUI", "Makes games run closer to their console framerate, at a small cost to performance.");
 TRANSLATE_NOOP("FullscreenUI", "Maximum Read Speedup Cycles");
 TRANSLATE_NOOP("FullscreenUI", "Maximum Seek Speedup Cycles");

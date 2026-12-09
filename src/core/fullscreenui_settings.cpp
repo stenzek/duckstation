@@ -5576,11 +5576,13 @@ void FullscreenUI::DrawGraphicsSettingsPage()
                        std::numeric_limits<s16>::min(), std::numeric_limits<s16>::max(), "%dpx");
   }
 
-  DrawToggleSetting(
-    bsi, FSUI_ICONVSTR(ICON_FA_ENVELOPE, "Disable Mailbox Presentation"),
-    FSUI_VSTR("Forces the use of FIFO over Mailbox presentation, i.e. double buffering instead of triple buffering. "
-              "Usually results in worse frame pacing."),
-    Settings::DISPLAY_SECTION_NAME, "DisableMailboxPresentation", false);
+  DrawEnumSetting(
+    bsi, FSUI_ICONVSTR(ICON_FA_ENVELOPE, "Mailbox Presentation"),
+    FSUI_VSTR("Controls whether Mailbox (triple-buffered) or FIFO (double-buffered) presentation is used when VSync "
+              "is enabled. Automatic uses FIFO when syncing to the host refresh rate, and Mailbox otherwise."),
+    Settings::DISPLAY_SECTION_NAME, "MailboxPresentation", SettingOverrideMode::Automatic,
+    &Settings::ParseSettingOverrideModeName, &Settings::GetSettingOverrideModeName,
+    &Settings::GetSettingOverrideModeDisplayName, SettingOverrideMode::Count);
 
 #ifdef _WIN32
   if (renderer == GPURenderer::HardwareD3D11 || renderer == GPURenderer::Software)

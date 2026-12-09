@@ -4204,11 +4204,14 @@ GPUVSyncMode System::GetEffectiveVSyncMode()
   if (!g_settings.display_vsync)
     return GPUVSyncMode::Disabled;
 
+  if (g_settings.display_mailbox_presentation == SettingOverrideMode::Enabled)
+    return GPUVSyncMode::Mailbox;
+
   // If there's no VM, or we're using vsync for timing, then we always use double-buffered (blocking).
   // Try to keep the same present mode whether we're running or not, since it'll avoid flicker.
   const bool valid_vm = (s_state.state != State::Shutdown && s_state.state != State::Stopping);
-  if (s_state.can_sync_to_host || (!valid_vm && g_settings.sync_to_host_refresh_rate) ||
-      g_settings.display_disable_mailbox_presentation)
+  if (g_settings.display_mailbox_presentation == SettingOverrideMode::Disabled || s_state.can_sync_to_host ||
+      (!valid_vm && g_settings.sync_to_host_refresh_rate))
   {
     // Turn vsync off while fast forwarding instead of skipping presents, if the device can switch it cheaply.
     if (s_state.state == State::Running && IsRunningAtNonStandardSpeed() &&
@@ -5349,7 +5352,7 @@ void System::CheckForSettingsChanges(const Settings& old_settings)
         g_settings.display_pre_frame_sleep != old_settings.display_pre_frame_sleep ||
         g_settings.display_pre_frame_sleep_buffer != old_settings.display_pre_frame_sleep_buffer ||
         g_settings.display_vsync != old_settings.display_vsync ||
-        g_settings.display_disable_mailbox_presentation != old_settings.display_disable_mailbox_presentation ||
+        g_settings.display_mailbox_presentation != old_settings.display_mailbox_presentation ||
         g_settings.sync_to_host_refresh_rate != old_settings.sync_to_host_refresh_rate)
     {
       UpdateSpeedLimiterState();
@@ -5400,7 +5403,7 @@ void System::CheckForSettingsChanges(const Settings& old_settings)
         VideoThread::UpdateSettings(false, device_changed, thread_changed);
 
       if (g_settings.display_vsync != old_settings.display_vsync ||
-          g_settings.display_disable_mailbox_presentation != old_settings.display_disable_mailbox_presentation)
+          g_settings.display_mailbox_presentation != old_settings.display_mailbox_presentation)
       {
         UpdateDisplayVSync();
       }

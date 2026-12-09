@@ -28,7 +28,7 @@
      <property name="title">
       <string>Speed Control</string>
      </property>
-     <layout class="QGridLayout" name="gridLayout_2" columnstretch="0,0" columnminimumwidth="160,0">
+     <layout class="QGridLayout" name="gridLayout_2" columnminimumwidth="160,0">
       <item row="0" column="0">
        <widget class="QLabel" name="normalSpeedLabel">
         <property name="text">
@@ -51,13 +51,13 @@
        </widget>
       </item>
       <item row="0" column="1">
-       <widget class="PercentSelector" name="normalSpeed"/>
+       <widget class="PercentSelector" name="normalSpeed" native="true"/>
       </item>
       <item row="1" column="1">
-       <widget class="PercentSelector" name="fastForwardSpeed"/>
+       <widget class="PercentSelector" name="fastForwardSpeed" native="true"/>
       </item>
       <item row="2" column="1">
-       <widget class="PercentSelector" name="turboSpeed"/>
+       <widget class="PercentSelector" name="turboSpeed" native="true"/>
       </item>
      </layout>
     </widget>
@@ -67,7 +67,7 @@
      <property name="title">
       <string>Latency Control</string>
      </property>
-     <layout class="QGridLayout" name="gridLayout">
+     <layout class="QGridLayout" name="gridLayout" columnstretch="1,1">
       <item row="0" column="0">
        <widget class="QCheckBox" name="vsync">
         <property name="text">
@@ -133,6 +133,16 @@
         </item>
        </layout>
       </item>
+      <item row="3" column="0">
+       <widget class="QLabel" name="mailboxPresentationLabel">
+        <property name="text">
+         <string>Mailbox Presentation:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="3" column="1">
+       <widget class="QComboBox" name="mailboxPresentation"/>
+      </item>
      </layout>
     </widget>
    </item>
@@ -141,7 +151,7 @@
      <property name="title">
       <string>Rewind</string>
      </property>
-     <layout class="QGridLayout" name="gridLayout_3" columnstretch="0,0">
+     <layout class="QGridLayout" name="gridLayout_3" columnstretch="1,1">
       <item row="1" column="0">
        <widget class="QLabel" name="label_2">
         <property name="text">
@@ -211,7 +221,7 @@
      <property name="title">
       <string>Runahead</string>
      </property>
-     <layout class="QGridLayout" name="gridLayout_4">
+     <layout class="QGridLayout" name="gridLayout_4" columnstretch="1,1">
       <item row="0" column="0">
        <widget class="QLabel" name="label_3">
         <property name="text">

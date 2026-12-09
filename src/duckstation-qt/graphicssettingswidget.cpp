@@ -176,8 +176,6 @@ GraphicsSettingsWidget::GraphicsSettingsWidget(SettingsWindow* dialog, QWidget* 
                                               "FineCropRight", 0);
   SettingWidgetBinder::BindWidgetToIntSetting(sif, m_ui.displayFineCropBottom, Settings::DISPLAY_SECTION_NAME,
                                               "FineCropBottom", 0);
-  SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.disableMailboxPresentation, Settings::DISPLAY_SECTION_NAME,
-                                               "DisableMailboxPresentation", false);
 #ifdef _WIN32
   SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.blitSwapChain, Settings::DISPLAY_SECTION_NAME,
                                                "UseBlitSwapChain", false);
@@ -487,10 +485,6 @@ GraphicsSettingsWidget::GraphicsSettingsWidget(SettingsWindow* dialog, QWidget* 
   dialog->registerWidgetHelp(m_ui.displayFineCropMode, tr("Fine Crop Mode"), tr("None"),
                              tr("Enables manual fine cropping of the display area, while preserving the aspect ratio "
                                 "of the image. Useful for removing black borders in certain games."));
-  dialog->registerWidgetHelp(
-    m_ui.disableMailboxPresentation, tr("Disable Mailbox Presentation"), tr("Unchecked"),
-    tr("Forces the use of FIFO over Mailbox presentation, i.e. double buffering instead of triple buffering. "
-       "Usually results in worse frame pacing."));
 #ifdef _WIN32
   dialog->registerWidgetHelp(m_ui.blitSwapChain, tr("Use Blit Swap Chain"), tr("Unchecked"),
                              tr("Uses a blit presentation model instead of flipping when using the Direct3D 11 "
@@ -681,7 +675,7 @@ GraphicsSettingsWidget::~GraphicsSettingsWidget() = default;
 void GraphicsSettingsWidget::removePlatformSpecificUi()
 {
 #ifndef _WIN32
-  m_ui.advancedDisplayOptionsLayout->removeWidget(m_ui.blitSwapChain);
+  m_ui.displayOptionsLayout->removeWidget(m_ui.blitSwapChain);
   delete m_ui.blitSwapChain;
   m_ui.blitSwapChain = nullptr;
 #endif

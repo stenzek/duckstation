@@ -611,7 +611,8 @@ void Settings::Serialize(SettingsAccessor& intf)
                 DEFAULT_DISPLAY_PRE_FRAME_SLEEP_BUFFER);
   BOOL_SETTING(display_skip_presenting_duplicate_frames, DISPLAY_SECTION_NAME, "SkipPresentingDuplicateFrames", false);
   BOOL_SETTING(display_vsync, DISPLAY_SECTION_NAME, "VSync", false);
-  BOOL_SETTING(display_disable_mailbox_presentation, DISPLAY_SECTION_NAME, "DisableMailboxPresentation", false);
+  ENUM_SETTING(display_mailbox_presentation, DISPLAY_SECTION_NAME, "MailboxPresentation",
+               SettingOverrideMode::Automatic, &ParseSettingOverrideModeName);
   BOOL_SETTING(display_force_4_3_for_24bit, DISPLAY_SECTION_NAME, "Force4_3For24Bit", false);
   INT_SETTING(display_active_start_offset, DISPLAY_SECTION_NAME, "ActiveStartOffset", 0, SettingFlags::NoCopy);
   INT_SETTING(display_active_end_offset, DISPLAY_SECTION_NAME, "ActiveEndOffset", 0, SettingFlags::NoCopy);

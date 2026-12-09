@@ -58,6 +58,10 @@ EmulationSettingsWidget::EmulationSettingsWidget(SettingsWindow* dialog, QWidget
   SettingWidgetBinder::BindWidgetToFloatSetting(sif, m_ui.preFrameSleepBuffer, Settings::DISPLAY_SECTION_NAME,
                                                 "PreFrameSleepBuffer",
                                                 Settings::DEFAULT_DISPLAY_PRE_FRAME_SLEEP_BUFFER);
+  SettingWidgetBinder::BindWidgetToEnumSetting(
+    sif, m_ui.mailboxPresentation, Settings::DISPLAY_SECTION_NAME, "MailboxPresentation",
+    &Settings::ParseSettingOverrideModeName, &Settings::GetSettingOverrideModeName,
+    &Settings::GetSettingOverrideModeDisplayName, SettingOverrideMode::Automatic, SettingOverrideMode::Count);
   SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.rewindEnable, Settings::INTERFACE_SECTION_NAME, "RewindEnable",
                                                false);
   SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.useSoftwareRendererForMemoryStates, Settings::GPU_SECTION_NAME,
@@ -74,7 +78,7 @@ EmulationSettingsWidget::EmulationSettingsWidget(SettingsWindow* dialog, QWidget
   BindSpeedControl(sif, m_ui.normalSpeed, "EmulationSpeed", 1.0f);
   BindSpeedControl(sif, m_ui.fastForwardSpeed, "FastForwardSpeed", 0.0f);
   BindSpeedControl(sif, m_ui.turboSpeed, "TurboSpeed", 0.0f);
-  connect(m_ui.vsync, &QCheckBox::checkStateChanged, this, &EmulationSettingsWidget::updateSkipDuplicateFramesEnabled);
+  connect(m_ui.vsync, &QCheckBox::checkStateChanged, this, &EmulationSettingsWidget::onVSyncChanged);
   connect(m_ui.syncToHostRefreshRate, &QCheckBox::checkStateChanged, this,
           &EmulationSettingsWidget::updateSkipDuplicateFramesEnabled);
   connect(m_ui.optimalFramePacing, &QCheckBox::checkStateChanged, this,
@@ -131,6 +135,11 @@ EmulationSettingsWidget::EmulationSettingsWidget(SettingsWindow* dialog, QWidget
        "generation to increase perceptible frame rate. Can result in worse frame pacing, and is not compatible with "
        "syncing to host refresh."));
   dialog->registerWidgetHelp(
+    m_ui.mailboxPresentation, tr("Mailbox Presentation"), tr("Automatic"),
+    tr("Controls whether Mailbox (triple-buffered) or FIFO (double-buffered) presentation is used when VSync is "
+       "enabled. Automatic uses FIFO when syncing to the host refresh rate, and Mailbox otherwise. Enabling Mailbox "
+       "can avoid frame rate drops on slower GPUs, while disabling it always uses FIFO."));
+  dialog->registerWidgetHelp(
     m_ui.rewindEnable, tr("Rewinding"), tr("Unchecked"),
     tr("<b>Enable Rewinding:</b> Saves state periodically so you can rewind any mistakes while playing.<br> "
        "<b>Rewind Save Frequency:</b> How often a rewind state will be created. Higher frequencies have greater system "
@@ -168,6 +177,14 @@ EmulationSettingsWidget::EmulationSettingsWidget(SettingsWindow* dialog, QWidget
 }
 
 EmulationSettingsWidget::~EmulationSettingsWidget() = default;
+
+void EmulationSettingsWidget::onVSyncChanged()
+{
+  const bool vsync = m_dialog->getEffectiveBoolValue(Settings::DISPLAY_SECTION_NAME, "VSync", false);
+  m_ui.mailboxPresentationLabel->setEnabled(vsync);
+  m_ui.mailboxPresentation->setEnabled(vsync);
+  updateSkipDuplicateFramesEnabled();
+}
 
 void EmulationSettingsWidget::onOptimalFramePacingChanged()
 {

@@ -18,6 +18,7 @@ public:
   ~EmulationSettingsWidget();
 
 private:
+  void onVSyncChanged();
   void onOptimalFramePacingChanged();
   void onPreFrameSleepChanged();
   void updateSkipDuplicateFramesEnabled();
