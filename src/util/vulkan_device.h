@@ -450,6 +450,7 @@ private:
   VkDescriptorSetLayout m_single_texture_ds_layout = VK_NULL_HANDLE;
   VkDescriptorSetLayout m_single_texture_buffer_ds_layout = VK_NULL_HANDLE;
   VkDescriptorSetLayout m_multi_texture_ds_layout = VK_NULL_HANDLE;
+  VkDescriptorSetLayout m_postprocessing_texture_ds_layout = VK_NULL_HANDLE;
   VkDescriptorSetLayout m_feedback_loop_ds_layout = VK_NULL_HANDLE;
   VkDescriptorSetLayout m_compute_buffer_ds_layout = VK_NULL_HANDLE;
   VkDescriptorSetLayout m_image_ds_layout = VK_NULL_HANDLE;

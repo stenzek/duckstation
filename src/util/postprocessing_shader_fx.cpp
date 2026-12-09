@@ -1478,7 +1478,7 @@ bool PostProcessing::ReShadeFXShader::CompilePipeline(GPUTextureFormat format, u
   };
 
   GPUPipeline::GraphicsConfig plconfig;
-  plconfig.layout = GPUPipeline::Layout::MultiTextureAndUBOAndPushConstants;
+  plconfig.layout = GPUPipeline::Layout::PostProcessing;
   plconfig.primitive = GPUPipeline::Primitive::Triangles;
   plconfig.depth_format = GPUTextureFormat::Unknown;
   plconfig.rasterization = GPUPipeline::RasterizationState::GetNoCullState();
@@ -1487,7 +1487,7 @@ bool PostProcessing::ReShadeFXShader::CompilePipeline(GPUTextureFormat format, u
   plconfig.render_pass_flags = GPUPipeline::NoRenderPassFlags;
 
   GPUPipeline::ComputeConfig cplconfig;
-  cplconfig.layout = GPUPipeline::Layout::ComputeImageOutput;
+  cplconfig.layout = GPUPipeline::Layout::ComputePostProcessing;
 
   progress->PushState();
 

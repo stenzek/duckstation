@@ -1625,7 +1625,7 @@ bool PostProcessing::SlangShader::CompilePass(Pass& pass, Error* error)
   };
 
   GPUPipeline::GraphicsConfig plconfig;
-  plconfig.layout = GPUPipeline::Layout::MultiTextureAndUBOAndPushConstants;
+  plconfig.layout = GPUPipeline::Layout::PostProcessing;
   plconfig.primitive = GPUPipeline::Primitive::TriangleStrips;
   plconfig.input_layout = {vertex_attributes, static_cast<u32>(sizeof(SlangShaderVertex))};
   plconfig.rasterization = GPUPipeline::RasterizationState::GetNoCullState();

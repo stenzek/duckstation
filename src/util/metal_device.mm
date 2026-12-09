@@ -1688,7 +1688,7 @@ void MetalDevice::ResolveTextureRegion(GPUTexture* dst, u32 dst_x, u32 dst_y, u3
         if (function == nil)
           Panic("Failed to get resolve kernel");
 
-        pipeline = CreateComputePipeline(function, GPUPipeline::Layout::ComputeImageOutput, nullptr);
+        pipeline = CreateComputePipeline(function, GPUPipeline::Layout::ComputePostProcessing, nullptr);
       }
 
       if (!pipeline)

@@ -2671,7 +2671,7 @@ bool VulkanDevice::CreatePipelineLayouts()
   {
     if (m_optional_extensions.vk_khr_push_descriptor)
       dslb.SetPushFlag();
-    for (u32 i = 0; i < MAX_TEXTURE_SAMPLERS; i++)
+    for (u32 i = 0; i < MAX_NON_POST_PROCESSING_TEXTURE_SAMPLERS; i++)
     {
       dslb.AddBinding(i, VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER, 1,
                       VK_SHADER_STAGE_FRAGMENT_BIT | VK_SHADER_STAGE_COMPUTE_BIT);
@@ -2679,6 +2679,19 @@ bool VulkanDevice::CreatePipelineLayouts()
     if ((m_multi_texture_ds_layout = dslb.Create(m_device)) == VK_NULL_HANDLE)
       return false;
     Vulkan::SetObjectName(m_device, m_multi_texture_ds_layout, "Multi Texture Descriptor Set Layout");
+  }
+
+  {
+    if (m_optional_extensions.vk_khr_push_descriptor)
+      dslb.SetPushFlag();
+    for (u32 i = 0; i < MAX_TEXTURE_SAMPLERS; i++)
+    {
+      dslb.AddBinding(i, VK_DESCRIPTOR_TYPE_COMBINED_IMAGE_SAMPLER, 1,
+                      VK_SHADER_STAGE_FRAGMENT_BIT | VK_SHADER_STAGE_COMPUTE_BIT);
+    }
+    if ((m_postprocessing_texture_ds_layout = dslb.Create(m_device)) == VK_NULL_HANDLE)
+      return false;
+    Vulkan::SetObjectName(m_device, m_postprocessing_texture_ds_layout, "Post-Processing Descriptor Set Layout");
   }
 
   if (m_features.feedback_loops)
@@ -2724,9 +2737,9 @@ bool VulkanDevice::CreatePipelineLayouts()
   }
 
   {
-    VkPipelineLayout& pl = m_pipeline_layouts[static_cast<u8>(GPUPipeline::Layout::MultiTextureAndUBOAndPushConstants)];
+    VkPipelineLayout& pl = m_pipeline_layouts[static_cast<u8>(GPUPipeline::Layout::PostProcessing)];
     plb.AddDescriptorSet(m_ubo_ds_layout);
-    plb.AddDescriptorSet(m_multi_texture_ds_layout);
+    plb.AddDescriptorSet(m_postprocessing_texture_ds_layout);
     plb.AddPushConstants(UNIFORM_PUSH_CONSTANTS_STAGES, 0, UNIFORM_PUSH_CONSTANTS_SIZE);
     if ((pl = plb.Create(m_device)) == VK_NULL_HANDLE)
       return false;
@@ -2759,13 +2772,20 @@ bool VulkanDevice::CreatePipelineLayouts()
   if ((m_compute_buffer_ds_layout = dslb.Create(m_device)) == VK_NULL_HANDLE)
     return false;
 
-  for (const auto layout : {GPUPipeline::Layout::ComputeImageOutput, GPUPipeline::Layout::ComputeBufferOutput})
   {
-    VkPipelineLayout& pl = m_pipeline_layouts[static_cast<u8>(layout)];
+    VkPipelineLayout& pl = m_pipeline_layouts[static_cast<u8>(GPUPipeline::Layout::ComputePostProcessing)];
     plb.AddDescriptorSet(m_ubo_ds_layout);
-    plb.AddDescriptorSet(m_multi_texture_ds_layout);
-    plb.AddDescriptorSet(layout == GPUPipeline::Layout::ComputeBufferOutput ? m_compute_buffer_ds_layout :
-                                                                              m_image_ds_layout);
+    plb.AddDescriptorSet(m_postprocessing_texture_ds_layout);
+    plb.AddDescriptorSet(m_image_ds_layout);
+    if ((pl = plb.Create(m_device)) == VK_NULL_HANDLE)
+      return false;
+  }
+
+  {
+    VkPipelineLayout& pl = m_pipeline_layouts[static_cast<u8>(GPUPipeline::Layout::ComputeBufferOutput)];
+    plb.AddDescriptorSet(m_ubo_ds_layout);
+    plb.AddDescriptorSet(m_single_texture_ds_layout);
+    plb.AddDescriptorSet(m_compute_buffer_ds_layout);
     if ((pl = plb.Create(m_device)) == VK_NULL_HANDLE)
       return false;
   }
@@ -2794,6 +2814,7 @@ void VulkanDevice::DestroyPipelineLayouts()
   destroy_dsl(m_compute_buffer_ds_layout);
   destroy_dsl(m_image_ds_layout);
   destroy_dsl(m_feedback_loop_ds_layout);
+  destroy_dsl(m_postprocessing_texture_ds_layout);
   destroy_dsl(m_multi_texture_ds_layout);
   destroy_dsl(m_single_texture_buffer_ds_layout);
   destroy_dsl(m_single_texture_ds_layout);
@@ -3596,9 +3617,8 @@ bool VulkanDevice::UpdateDescriptorSetsForLayout(u32 dirty)
 
   constexpr bool is_compute = IsComputeLayout(layout);
   constexpr bool has_ubo =
-    (layout == GPUPipeline::Layout::SingleTextureAndUBO ||
-     layout == GPUPipeline::Layout::MultiTextureAndUBOAndPushConstants ||
-     (layout == GPUPipeline::Layout::ComputeImageOutput || layout == GPUPipeline::Layout::ComputeBufferOutput));
+    (layout == GPUPipeline::Layout::SingleTextureAndUBO || layout == GPUPipeline::Layout::PostProcessing ||
+     (layout == GPUPipeline::Layout::ComputePostProcessing || layout == GPUPipeline::Layout::ComputeBufferOutput));
   constexpr VkPipelineBindPoint vk_bind_point =
     (is_compute ? VK_PIPELINE_BIND_POINT_COMPUTE : VK_PIPELINE_BIND_POINT_GRAPHICS);
   const VkPipelineLayout vk_pipeline_layout = m_pipeline_layouts[static_cast<size_t>(layout)];
@@ -3619,18 +3639,15 @@ bool VulkanDevice::UpdateDescriptorSetsForLayout(u32 dirty)
     }
   }
 
-  if constexpr (layout == GPUPipeline::Layout::SingleTextureAndUBO ||
-                layout == GPUPipeline::Layout::SingleTextureAndPushConstants)
+  constexpr u32 num_textures = GetActiveTexturesForLayout(layout);
+  if constexpr (num_textures == 1)
   {
     VulkanTexture* const tex =
       m_current_textures[0] ? m_current_textures[0] : static_cast<VulkanTexture*>(m_empty_texture.get());
     DebugAssert(tex && m_current_samplers[0] != VK_NULL_HANDLE);
     ds[num_ds++] = tex->GetDescriptorSetWithSampler(m_current_samplers[0]);
   }
-  else if constexpr (layout == GPUPipeline::Layout::MultiTextureAndPushConstants ||
-                     layout == GPUPipeline::Layout::MultiTextureAndUBOAndPushConstants ||
-                     (layout == GPUPipeline::Layout::ComputeImageOutput ||
-                      layout == GPUPipeline::Layout::ComputeBufferOutput))
+  else
   {
     Vulkan::DescriptorSetUpdateBuilder dsub;
 
@@ -3638,7 +3655,7 @@ bool VulkanDevice::UpdateDescriptorSetsForLayout(u32 dirty)
     const bool textures_dirty = ((dirty & DIRTY_FLAG_TEXTURES_OR_SAMPLERS) != 0);
     if (textures_dirty && m_optional_extensions.vk_khr_push_descriptor)
     {
-      for (u32 i = 0; i < MAX_TEXTURE_SAMPLERS; i++)
+      for (u32 i = 0; i < num_textures; i++)
       {
         VulkanTexture* const tex =
           m_current_textures[i] ? m_current_textures[i] : static_cast<VulkanTexture*>(m_empty_texture.get());
@@ -3652,13 +3669,15 @@ bool VulkanDevice::UpdateDescriptorSetsForLayout(u32 dirty)
     }
     else if (textures_dirty)
     {
-      VkDescriptorSet tds = AllocateDescriptorSet(m_multi_texture_ds_layout);
+      const VkDescriptorSet tds = AllocateDescriptorSet((layout == GPUPipeline::Layout::MultiTextureAndPushConstants) ?
+                                                          m_multi_texture_ds_layout :
+                                                          m_postprocessing_texture_ds_layout);
       if (tds == VK_NULL_HANDLE)
         return false;
 
       ds[num_ds++] = tds;
 
-      for (u32 i = 0; i < MAX_TEXTURE_SAMPLERS; i++)
+      for (u32 i = 0; i < num_textures; i++)
       {
         VulkanTexture* const tex =
           m_current_textures[i] ? m_current_textures[i] : static_cast<VulkanTexture*>(m_empty_texture.get());
@@ -3671,12 +3690,12 @@ bool VulkanDevice::UpdateDescriptorSetsForLayout(u32 dirty)
   }
 
   // Only the compute layout has a set for render targets. ROV is only used with HW batches, handled below.
-  if constexpr (layout == GPUPipeline::Layout::ComputeImageOutput)
+  if constexpr (layout == GPUPipeline::Layout::ComputePostProcessing)
   {
     if (m_num_current_render_targets > 0 && (dirty & (DIRTY_FLAG_RENDER_TARGETS | DIRTY_FLAG_PIPELINE_LAYOUT)) &&
         (m_current_render_pass_flags & GPUPipeline::BindRenderTargetsAsImages))
     {
-      VkDescriptorSet ids = AllocateDescriptorSet(m_image_ds_layout);
+      const VkDescriptorSet ids = AllocateDescriptorSet(m_image_ds_layout);
       if (ids == VK_NULL_HANDLE)
         return false;
 
@@ -3709,7 +3728,7 @@ bool VulkanDevice::UpdateDescriptorSetsForLayout(u32 dirty)
     if (dirty & (DIRTY_FLAG_COMPUTE_OUTPUT_BUFFER | DIRTY_FLAG_PIPELINE_LAYOUT))
     {
       DebugAssert(m_compute_output_buffer);
-      VkDescriptorSet bds = AllocateDescriptorSet(m_compute_buffer_ds_layout);
+      const VkDescriptorSet bds = AllocateDescriptorSet(m_compute_buffer_ds_layout);
       if (bds == VK_NULL_HANDLE)
         return false;
 
@@ -3832,8 +3851,8 @@ bool VulkanDevice::UpdateDescriptorSets(u32 dirty)
     case GPUPipeline::Layout::MultiTextureAndPushConstants:
       return UpdateDescriptorSetsForLayout<GPUPipeline::Layout::MultiTextureAndPushConstants>(dirty);
 
-    case GPUPipeline::Layout::MultiTextureAndUBOAndPushConstants:
-      return UpdateDescriptorSetsForLayout<GPUPipeline::Layout::MultiTextureAndUBOAndPushConstants>(dirty);
+    case GPUPipeline::Layout::PostProcessing:
+      return UpdateDescriptorSetsForLayout<GPUPipeline::Layout::PostProcessing>(dirty);
 
     case GPUPipeline::Layout::HWBatch:
       return UpdateDescriptorSetsForHWBatch<GPUPipeline::Layout::HWBatch>(dirty);
@@ -3844,8 +3863,8 @@ bool VulkanDevice::UpdateDescriptorSets(u32 dirty)
     case GPUPipeline::Layout::HWImageBatch:
       return UpdateDescriptorSetsForHWBatch<GPUPipeline::Layout::HWImageBatch>(dirty);
 
-    case GPUPipeline::Layout::ComputeImageOutput:
-      return UpdateDescriptorSetsForLayout<GPUPipeline::Layout::ComputeImageOutput>(dirty);
+    case GPUPipeline::Layout::ComputePostProcessing:
+      return UpdateDescriptorSetsForLayout<GPUPipeline::Layout::ComputePostProcessing>(dirty);
 
     case GPUPipeline::Layout::ComputeBufferOutput:
       return UpdateDescriptorSetsForLayout<GPUPipeline::Layout::ComputeBufferOutput>(dirty);

@@ -753,7 +753,7 @@ std::unique_ptr<GPUPipeline> OpenGLDevice::CreatePipeline(const GPUPipeline::Com
 {
   if (!m_features.compute_shaders ||
       (config.layout != GPUPipeline::Layout::ComputeBufferOutput &&
-       config.layout != GPUPipeline::Layout::ComputeImageOutput) ||
+       config.layout != GPUPipeline::Layout::ComputePostProcessing) ||
       !config.compute_shader || config.compute_shader->GetStage() != GPUShaderStage::Compute)
   {
     Error::SetStringView(error, "Unsupported OpenGL compute pipeline.");

@@ -1698,11 +1698,11 @@ void D3D12Device::PushUniformBuffer(ID3D12GraphicsCommandList4* const cmdlist, b
     0, // SingleTextureAndUBO
     2, // SingleTextureAndPushConstants
     2, // MultiTextureAndPushConstants
-    3, // MultiTextureAndUBOAndPushConstants
     0, // HWBatch
     0, // HWFeedbackLoopBatch
     0, // HWImageBatch
-    0, // ComputeImageOutput
+    3, // PostProcessing
+    0, // PostProcessingCompute
     0, // ComputeBufferOutput
   };
 
@@ -1762,32 +1762,17 @@ bool D3D12Device::CreateRootSignatures(Error* error)
     D3D12::SetObjectName(rs.Get(), "Single Texture Pipeline Layout");
   }
 
-  for (const GPUPipeline::Layout layout :
-       {GPUPipeline::Layout::MultiTextureAndPushConstants, GPUPipeline::Layout::MultiTextureAndUBOAndPushConstants})
   {
-    auto& rs = m_root_signatures[static_cast<u8>(layout)];
+    auto& rs = m_root_signatures[static_cast<u8>(GPUPipeline::Layout::MultiTextureAndPushConstants)];
     rsb.SetInputAssemblerFlag();
-    if (layout == GPUPipeline::Layout::MultiTextureAndUBOAndPushConstants)
-      rsb.AddCBVParameter(0, D3D12_SHADER_VISIBILITY_ALL);
-    rsb.AddDescriptorTable(D3D12_DESCRIPTOR_RANGE_TYPE_SRV, 0, MAX_TEXTURE_SAMPLERS, D3D12_SHADER_VISIBILITY_PIXEL);
-    rsb.AddDescriptorTable(D3D12_DESCRIPTOR_RANGE_TYPE_SAMPLER, 0, MAX_TEXTURE_SAMPLERS, D3D12_SHADER_VISIBILITY_PIXEL);
+    rsb.AddDescriptorTable(D3D12_DESCRIPTOR_RANGE_TYPE_SRV, 0, MAX_NON_POST_PROCESSING_TEXTURE_SAMPLERS,
+                           D3D12_SHADER_VISIBILITY_PIXEL);
+    rsb.AddDescriptorTable(D3D12_DESCRIPTOR_RANGE_TYPE_SAMPLER, 0, MAX_NON_POST_PROCESSING_TEXTURE_SAMPLERS,
+                           D3D12_SHADER_VISIBILITY_PIXEL);
     rsb.Add32BitConstants(1, UNIFORM_PUSH_CONSTANTS_SIZE / sizeof(u32), D3D12_SHADER_VISIBILITY_ALL);
     if (!(rs = rsb.Create(error, true)))
       return false;
     D3D12::SetObjectName(rs.Get(), "Multi Texture Pipeline Layout");
-  }
-
-  for (const auto layout : {GPUPipeline::Layout::ComputeImageOutput, GPUPipeline::Layout::ComputeBufferOutput})
-  {
-    auto& rs = m_root_signatures[static_cast<u8>(layout)];
-    rsb.AddCBVParameter(0, D3D12_SHADER_VISIBILITY_ALL);
-    rsb.AddDescriptorTable(D3D12_DESCRIPTOR_RANGE_TYPE_SRV, 0, MAX_TEXTURE_SAMPLERS, D3D12_SHADER_VISIBILITY_ALL);
-    rsb.AddDescriptorTable(D3D12_DESCRIPTOR_RANGE_TYPE_SAMPLER, 0, MAX_TEXTURE_SAMPLERS, D3D12_SHADER_VISIBILITY_ALL);
-    rsb.AddDescriptorTable(D3D12_DESCRIPTOR_RANGE_TYPE_UAV, 0,
-                           (layout == GPUPipeline::Layout::ComputeBufferOutput) ? 1 : MAX_IMAGE_RENDER_TARGETS,
-                           D3D12_SHADER_VISIBILITY_ALL);
-    if (!(rs = rsb.Create(error, true)))
-      return false;
   }
 
   {
@@ -1815,6 +1800,40 @@ bool D3D12Device::CreateRootSignatures(Error* error)
     if (!(rs = rsb.Create(error, true)))
       return false;
     D3D12::SetObjectName(rs.Get(), "GPU-HW Image Batch Pipeline Layout");
+  }
+
+  {
+    auto& rs = m_root_signatures[static_cast<u8>(GPUPipeline::Layout::PostProcessing)];
+    rsb.SetInputAssemblerFlag();
+    rsb.AddCBVParameter(0, D3D12_SHADER_VISIBILITY_ALL);
+    rsb.AddDescriptorTable(D3D12_DESCRIPTOR_RANGE_TYPE_SRV, 0, MAX_TEXTURE_SAMPLERS, D3D12_SHADER_VISIBILITY_PIXEL);
+    rsb.AddDescriptorTable(D3D12_DESCRIPTOR_RANGE_TYPE_SAMPLER, 0, MAX_TEXTURE_SAMPLERS, D3D12_SHADER_VISIBILITY_PIXEL);
+    rsb.Add32BitConstants(1, UNIFORM_PUSH_CONSTANTS_SIZE / sizeof(u32), D3D12_SHADER_VISIBILITY_ALL);
+    if (!(rs = rsb.Create(error, true)))
+      return false;
+    D3D12::SetObjectName(rs.Get(), "Post-Processing Pipeline Layout");
+  }
+
+  {
+    auto& rs = m_root_signatures[static_cast<u8>(GPUPipeline::Layout::ComputePostProcessing)];
+    rsb.AddCBVParameter(0, D3D12_SHADER_VISIBILITY_ALL);
+    rsb.AddDescriptorTable(D3D12_DESCRIPTOR_RANGE_TYPE_SRV, 0, MAX_TEXTURE_SAMPLERS, D3D12_SHADER_VISIBILITY_ALL);
+    rsb.AddDescriptorTable(D3D12_DESCRIPTOR_RANGE_TYPE_SAMPLER, 0, MAX_TEXTURE_SAMPLERS, D3D12_SHADER_VISIBILITY_ALL);
+    rsb.AddDescriptorTable(D3D12_DESCRIPTOR_RANGE_TYPE_UAV, 0, MAX_IMAGE_RENDER_TARGETS, D3D12_SHADER_VISIBILITY_ALL);
+    if (!(rs = rsb.Create(error, true)))
+      return false;
+    D3D12::SetObjectName(rs.Get(), "Compute Post-Processing Pipeline Layout");
+  }
+
+  {
+    auto& rs = m_root_signatures[static_cast<u8>(GPUPipeline::Layout::ComputeBufferOutput)];
+    rsb.AddCBVParameter(0, D3D12_SHADER_VISIBILITY_ALL);
+    rsb.AddDescriptorTable(D3D12_DESCRIPTOR_RANGE_TYPE_SRV, 0, 1, D3D12_SHADER_VISIBILITY_ALL);
+    rsb.AddDescriptorTable(D3D12_DESCRIPTOR_RANGE_TYPE_SAMPLER, 0, 1, D3D12_SHADER_VISIBILITY_ALL);
+    rsb.AddDescriptorTable(D3D12_DESCRIPTOR_RANGE_TYPE_UAV, 0, 1, D3D12_SHADER_VISIBILITY_ALL);
+    if (!(rs = rsb.Create(error, true)))
+      return false;
+    D3D12::SetObjectName(rs.Get(), "Compute Buffer Output Pipeline Layout");
   }
 
   {
@@ -2644,15 +2663,13 @@ bool D3D12Device::UpdateParametersForLayout(u32 dirty)
   static_assert(
     layout == GPUPipeline::Layout::SingleTextureAndUBO ||
     layout == GPUPipeline::Layout::SingleTextureAndPushConstants ||
-    layout == GPUPipeline::Layout::MultiTextureAndPushConstants ||
-    layout == GPUPipeline::Layout::MultiTextureAndUBOAndPushConstants ||
-    (layout == GPUPipeline::Layout::ComputeImageOutput || layout == GPUPipeline::Layout::ComputeBufferOutput));
+    layout == GPUPipeline::Layout::MultiTextureAndPushConstants || layout == GPUPipeline::Layout::PostProcessing ||
+    (layout == GPUPipeline::Layout::ComputePostProcessing || layout == GPUPipeline::Layout::ComputeBufferOutput));
 
   constexpr bool is_compute = IsComputeLayout(layout);
   constexpr bool has_ubo =
-    (layout == GPUPipeline::Layout::SingleTextureAndUBO ||
-     layout == GPUPipeline::Layout::MultiTextureAndUBOAndPushConstants ||
-     (layout == GPUPipeline::Layout::ComputeImageOutput || layout == GPUPipeline::Layout::ComputeBufferOutput));
+    (layout == GPUPipeline::Layout::SingleTextureAndUBO || layout == GPUPipeline::Layout::PostProcessing ||
+     (layout == GPUPipeline::Layout::ComputePostProcessing || layout == GPUPipeline::Layout::ComputeBufferOutput));
 
   if constexpr (has_ubo)
   {
@@ -2681,15 +2698,15 @@ bool D3D12Device::UpdateParametersForLayout(u32 dirty)
       if (!m_command_lists[m_current_command_list].descriptor_allocator.Allocate(num_textures, &gpu_handle))
         return false;
 
-      D3D12_CPU_DESCRIPTOR_HANDLE src_handles[MAX_TEXTURE_SAMPLERS];
-      UINT src_sizes[MAX_TEXTURE_SAMPLERS];
+      std::array<D3D12_CPU_DESCRIPTOR_HANDLE, num_textures> src_handles;
+      std::array<UINT, num_textures> src_sizes;
       for (u32 i = 0; i < num_textures; i++)
       {
         src_handles[i] = m_current_textures[i] ? m_current_textures[i]->GetSRVDescriptor() : m_null_srv_descriptor;
         src_sizes[i] = 1;
       }
-      m_device->CopyDescriptors(1, &gpu_handle.cpu_handle, &num_textures, num_textures, src_handles, src_sizes,
-                                D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV);
+      m_device->CopyDescriptors(1, &gpu_handle.cpu_handle, &num_textures, num_textures, src_handles.data(),
+                                src_sizes.data(), D3D12_DESCRIPTOR_HEAP_TYPE_CBV_SRV_UAV);
 
       if constexpr (!is_compute)
         cmdlist->SetGraphicsRootDescriptorTable(base_param, gpu_handle);
@@ -2699,9 +2716,9 @@ bool D3D12Device::UpdateParametersForLayout(u32 dirty)
 
     if (dirty & DIRTY_FLAG_SAMPLERS)
     {
-      static_assert(num_textures == MAX_TEXTURE_SAMPLERS);
+      // NOTE: Looks up a group of 16 even if only 4 are bound.
       std::array<D3D12DescriptorHandle, MAX_TEXTURE_SAMPLERS> sampler_descriptors;
-      for (u32 i = 0; i < num_textures; i++)
+      for (u32 i = 0; i < MAX_TEXTURE_SAMPLERS; i++)
         sampler_descriptors[i] = m_current_samplers[i]->GetDescriptor();
 
       D3D12DescriptorHandle gpu_handle;
@@ -2718,7 +2735,7 @@ bool D3D12Device::UpdateParametersForLayout(u32 dirty)
     }
   }
 
-  if constexpr (layout == GPUPipeline::Layout::ComputeImageOutput)
+  if constexpr (layout == GPUPipeline::Layout::ComputePostProcessing)
   {
     if (dirty & DIRTY_FLAG_RT_UAVS)
     {
@@ -2842,16 +2859,16 @@ bool D3D12Device::UpdateRootParameters(u32 dirty)
     case GPUPipeline::Layout::MultiTextureAndPushConstants:
       return UpdateParametersForLayout<GPUPipeline::Layout::MultiTextureAndPushConstants>(dirty);
 
-    case GPUPipeline::Layout::MultiTextureAndUBOAndPushConstants:
-      return UpdateParametersForLayout<GPUPipeline::Layout::MultiTextureAndUBOAndPushConstants>(dirty);
+    case GPUPipeline::Layout::PostProcessing:
+      return UpdateParametersForLayout<GPUPipeline::Layout::PostProcessing>(dirty);
 
     case GPUPipeline::Layout::HWBatch:
     case GPUPipeline::Layout::HWFeedbackLoopBatch:
     case GPUPipeline::Layout::HWImageBatch:
       return UpdateParametersForHWBatchLayout(m_current_pipeline_layout, dirty);
 
-    case GPUPipeline::Layout::ComputeImageOutput:
-      return UpdateParametersForLayout<GPUPipeline::Layout::ComputeImageOutput>(dirty);
+    case GPUPipeline::Layout::ComputePostProcessing:
+      return UpdateParametersForLayout<GPUPipeline::Layout::ComputePostProcessing>(dirty);
 
     case GPUPipeline::Layout::ComputeBufferOutput:
       return UpdateParametersForLayout<GPUPipeline::Layout::ComputeBufferOutput>(dirty);

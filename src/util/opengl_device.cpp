@@ -1247,7 +1247,7 @@ void OpenGLDevice::Dispatch(u32 threads_x, u32 threads_y, u32 threads_z, u32 gro
                             u32 group_size_z)
 {
   DebugAssert(m_current_pipeline && !m_current_pipeline->GetVAO());
-  const bool image_output = m_current_pipeline->GetLayout() == GPUPipeline::Layout::ComputeImageOutput;
+  const bool image_output = m_current_pipeline->GetLayout() == GPUPipeline::Layout::ComputePostProcessing;
   if (image_output)
   {
     DebugAssert(m_bind_render_targets_as_images);

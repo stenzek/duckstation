@@ -137,9 +137,6 @@ public:
     // Multiple textures, 128 byte UBO via push constants.
     MultiTextureAndPushConstants,
 
-    // Multiple textures, 1 streamed UBO, 128 byte push constants.
-    MultiTextureAndUBOAndPushConstants,
-
     // GPU-HW batch: 1 streamed UBO, 1 texture, 1 texture buffer/SSBO.
     HWBatch,
 
@@ -149,8 +146,11 @@ public:
     // GPU-HW batch with render targets bound as storage images.
     HWImageBatch,
 
+    // Post-processing, 16 textures, 1 streamed UBO, 128 byte push constants.
+    PostProcessing,
+
     // Multiple sampled textures, 1 streamed UBO, writable storage images.
-    ComputeImageOutput,
+    ComputePostProcessing,
 
     // Multiple sampled textures, 1 streamed UBO, 1 writable download buffer (uint elements).
     ComputeBufferOutput,
@@ -606,7 +606,8 @@ public:
   };
   using AutoRecycleTexture = std::unique_ptr<GPUTexture, PooledTextureDeleter>;
 
-  static constexpr u32 MAX_TEXTURE_SAMPLERS = 8;
+  static constexpr u32 MAX_TEXTURE_SAMPLERS = 16;
+  static constexpr u32 MAX_NON_POST_PROCESSING_TEXTURE_SAMPLERS = 4;
   static constexpr u32 MIN_TEXEL_BUFFER_ELEMENTS = 4 * 1024 * 512;
   static constexpr u32 MAX_RENDER_TARGETS = 4;
   static constexpr u32 MAX_IMAGE_RENDER_TARGETS = 2;
@@ -668,15 +669,15 @@ public:
   static constexpr u32 GetActiveTexturesForLayout(GPUPipeline::Layout layout)
   {
     constexpr std::array<u8, static_cast<u8>(GPUPipeline::Layout::MaxCount)> counts = {
-      1,                    // SingleTextureAndUBO
-      1,                    // SingleTextureAndPushConstants
-      MAX_TEXTURE_SAMPLERS, // MultiTextureAndPushConstants
-      MAX_TEXTURE_SAMPLERS, // MultiTextureAndUBOAndPushConstants
-      1,                    // HWBatch
-      1,                    // HWFeedbackLoopBatch
-      1,                    // HWImageBatch
-      MAX_TEXTURE_SAMPLERS, // ComputeImageOutput
-      MAX_TEXTURE_SAMPLERS, // ComputeBufferOutput
+      1,                                        // SingleTextureAndUBO
+      1,                                        // SingleTextureAndPushConstants
+      MAX_NON_POST_PROCESSING_TEXTURE_SAMPLERS, // MultiTextureAndPushConstants
+      1,                                        // HWBatch
+      1,                                        // HWFeedbackLoopBatch
+      1,                                        // HWImageBatch
+      MAX_TEXTURE_SAMPLERS,                     // PostProcessing
+      MAX_TEXTURE_SAMPLERS,                     // ComputePostProcessing
+      1,                                        // ComputeBufferOutput
     };
 
     return counts[static_cast<u8>(layout)];
@@ -691,7 +692,7 @@ public:
   /// Returns true if the given pipeline layout is used for compute shaders.
   static constexpr bool IsComputeLayout(GPUPipeline::Layout layout)
   {
-    return (layout >= GPUPipeline::Layout::ComputeImageOutput);
+    return (layout >= GPUPipeline::Layout::ComputePostProcessing);
   }
 
   /// Returns the number of thread groups to dispatch for a given total count and local size.
