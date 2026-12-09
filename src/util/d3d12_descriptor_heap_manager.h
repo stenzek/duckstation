@@ -3,6 +3,7 @@
 
 #pragma once
 
+#include "common/assert.h"
 #include "common/hash_combine.h"
 #include "common/types.h"
 #include "common/windows_headers.h"
@@ -10,6 +11,8 @@
 #include <bitset>
 #include <cstring>
 #include <d3d12.h>
+#include <span>
+#include <type_traits>
 #include <unordered_map>
 #include <vector>
 #include <wrl/client.h>
@@ -104,24 +107,26 @@ protected:
   D3D12_GPU_DESCRIPTOR_HANDLE m_heap_base_gpu = {};
 };
 
-template<u32 NumSamplers>
+template<u32 MaxSamplers>
 class D3D12GroupedSamplerAllocator : private D3D12DescriptorAllocator
 {
   struct Key
   {
-    u32 idx[NumSamplers];
+    u32 num_samplers;
+    u32 idx[MaxSamplers];
 
-    ALWAYS_INLINE bool operator==(const Key& rhs) const { return (std::memcmp(idx, rhs.idx, sizeof(idx)) == 0); }
-    ALWAYS_INLINE bool operator!=(const Key& rhs) const { return (std::memcmp(idx, rhs.idx, sizeof(idx)) != 0); }
+    ALWAYS_INLINE bool operator==(const Key& rhs) const { return (std::memcmp(this, &rhs, sizeof(*this)) == 0); }
   };
+  static_assert(sizeof(Key) == sizeof(u32) * (MaxSamplers + 1));
+  static_assert(std::has_unique_object_representations_v<Key>);
 
   struct KeyHash
   {
     ALWAYS_INLINE static std::size_t operator()(const Key& key)
     {
-      size_t seed = 0;
-      for (u32 i : key.idx)
-        hash_combine(seed, i);
+      size_t seed = key.num_samplers;
+      for (u32 i = 0; i < key.num_samplers; i++)
+        hash_combine(seed, key.idx[i]);
       return seed;
     }
   };
@@ -136,9 +141,9 @@ public:
   bool Create(ID3D12Device* device, u32 num_descriptors, Error* error);
   void Destroy();
 
-  bool LookupSingle(ID3D12Device* device, D3D12DescriptorHandle* gpu_handle, const D3D12DescriptorHandle& cpu_handle,
-                    const D3D12DescriptorHandle& fill_handle);
-  bool LookupGroup(ID3D12Device* device, D3D12DescriptorHandle* gpu_handle, const D3D12DescriptorHandle* cpu_handles);
+  bool LookupSingle(ID3D12Device* device, D3D12DescriptorHandle* gpu_handle, const D3D12DescriptorHandle& cpu_handle);
+  bool LookupGroup(ID3D12Device* device, D3D12DescriptorHandle* gpu_handle,
+                   std::span<const D3D12DescriptorHandle> cpu_handles);
 
   // Clears cache but doesn't reset allocator.
   void InvalidateCache();
@@ -150,81 +155,54 @@ private:
   std::unordered_map<Key, D3D12DescriptorHandle, KeyHash> m_groups;
 };
 
-template<u32 NumSamplers>
-D3D12GroupedSamplerAllocator<NumSamplers>::D3D12GroupedSamplerAllocator() = default;
+template<u32 MaxSamplers>
+D3D12GroupedSamplerAllocator<MaxSamplers>::D3D12GroupedSamplerAllocator() = default;
 
-template<u32 NumSamplers>
-D3D12GroupedSamplerAllocator<NumSamplers>::~D3D12GroupedSamplerAllocator() = default;
+template<u32 MaxSamplers>
+D3D12GroupedSamplerAllocator<MaxSamplers>::~D3D12GroupedSamplerAllocator() = default;
 
-template<u32 NumSamplers>
-bool D3D12GroupedSamplerAllocator<NumSamplers>::Create(ID3D12Device* device, u32 num_descriptors, Error* error)
+template<u32 MaxSamplers>
+bool D3D12GroupedSamplerAllocator<MaxSamplers>::Create(ID3D12Device* device, u32 num_descriptors, Error* error)
 {
   return D3D12DescriptorAllocator::Create(device, D3D12_DESCRIPTOR_HEAP_TYPE_SAMPLER, num_descriptors, error);
 }
 
-template<u32 NumSamplers>
-void D3D12GroupedSamplerAllocator<NumSamplers>::Destroy()
+template<u32 MaxSamplers>
+void D3D12GroupedSamplerAllocator<MaxSamplers>::Destroy()
 {
   D3D12DescriptorAllocator::Destroy();
 }
 
-template<u32 NumSamplers>
-void D3D12GroupedSamplerAllocator<NumSamplers>::Reset()
+template<u32 MaxSamplers>
+void D3D12GroupedSamplerAllocator<MaxSamplers>::Reset()
 {
   m_groups.clear();
   D3D12DescriptorAllocator::Reset();
 }
 
-template<u32 NumSamplers>
-void D3D12GroupedSamplerAllocator<NumSamplers>::InvalidateCache()
+template<u32 MaxSamplers>
+void D3D12GroupedSamplerAllocator<MaxSamplers>::InvalidateCache()
 {
   m_groups.clear();
 }
 
-template<u32 NumSamplers>
-bool D3D12GroupedSamplerAllocator<NumSamplers>::LookupSingle(ID3D12Device* device, D3D12DescriptorHandle* gpu_handle,
-                                                             const D3D12DescriptorHandle& cpu_handle,
-                                                             const D3D12DescriptorHandle& fill_handle)
+template<u32 MaxSamplers>
+bool D3D12GroupedSamplerAllocator<MaxSamplers>::LookupSingle(ID3D12Device* device, D3D12DescriptorHandle* gpu_handle,
+                                                             const D3D12DescriptorHandle& cpu_handle)
 {
-  Key key;
-  key.idx[0] = cpu_handle.index;
-  for (u32 i = 1; i < NumSamplers; i++)
-    key.idx[i] = fill_handle.index;
-
-  auto it = m_groups.find(key);
-  if (it != m_groups.end())
-  {
-    *gpu_handle = it->second;
-    return true;
-  }
-
-  if (!Allocate(NumSamplers, gpu_handle))
-    return false;
-
-  D3D12_CPU_DESCRIPTOR_HANDLE dst_handle = *gpu_handle;
-  UINT dst_size = NumSamplers;
-  D3D12_CPU_DESCRIPTOR_HANDLE src_handles[NumSamplers];
-  UINT src_sizes[NumSamplers];
-  src_handles[0] = cpu_handle;
-  src_sizes[0] = 1;
-  for (u32 i = 1; i < NumSamplers; i++)
-  {
-    src_handles[i] = fill_handle;
-    src_sizes[i] = 1;
-  }
-  device->CopyDescriptors(1, &dst_handle, &dst_size, NumSamplers, src_handles, src_sizes,
-                          D3D12_DESCRIPTOR_HEAP_TYPE_SAMPLER);
-
-  m_groups.emplace(key, *gpu_handle);
-  return true;
+  return LookupGroup(device, gpu_handle, std::span<const D3D12DescriptorHandle>(&cpu_handle, 1));
 }
 
-template<u32 NumSamplers>
-bool D3D12GroupedSamplerAllocator<NumSamplers>::LookupGroup(ID3D12Device* device, D3D12DescriptorHandle* gpu_handle,
-                                                            const D3D12DescriptorHandle* cpu_handles)
+template<u32 MaxSamplers>
+bool D3D12GroupedSamplerAllocator<MaxSamplers>::LookupGroup(ID3D12Device* device, D3D12DescriptorHandle* gpu_handle,
+                                                            std::span<const D3D12DescriptorHandle> cpu_handles)
 {
-  Key key;
-  for (u32 i = 0; i < NumSamplers; i++)
+  DebugAssert(!cpu_handles.empty() && cpu_handles.size() <= MaxSamplers);
+  const u32 num_samplers = static_cast<u32>(cpu_handles.size());
+
+  Key key = {};
+  key.num_samplers = num_samplers;
+  for (u32 i = 0; i < num_samplers; i++)
     key.idx[i] = cpu_handles[i].index;
 
   auto it = m_groups.find(key);
@@ -234,27 +212,26 @@ bool D3D12GroupedSamplerAllocator<NumSamplers>::LookupGroup(ID3D12Device* device
     return true;
   }
 
-  if (!Allocate(NumSamplers, gpu_handle))
+  if (!Allocate(num_samplers, gpu_handle))
     return false;
 
   D3D12_CPU_DESCRIPTOR_HANDLE dst_handle = *gpu_handle;
-  UINT dst_size = NumSamplers;
-  D3D12_CPU_DESCRIPTOR_HANDLE src_handles[NumSamplers];
-  UINT src_sizes[NumSamplers];
-  for (u32 i = 0; i < NumSamplers; i++)
+  D3D12_CPU_DESCRIPTOR_HANDLE src_handles[MaxSamplers];
+  UINT src_sizes[MaxSamplers];
+  for (u32 i = 0; i < num_samplers; i++)
   {
     src_handles[i] = cpu_handles[i];
     src_sizes[i] = 1;
   }
-  device->CopyDescriptors(1, &dst_handle, &dst_size, NumSamplers, src_handles, src_sizes,
+  device->CopyDescriptors(1, &dst_handle, &num_samplers, num_samplers, src_handles, src_sizes,
                           D3D12_DESCRIPTOR_HEAP_TYPE_SAMPLER);
 
   m_groups.emplace(key, *gpu_handle);
   return true;
 }
 
-template<u32 NumSamplers>
-bool D3D12GroupedSamplerAllocator<NumSamplers>::ShouldReset() const
+template<u32 MaxSamplers>
+bool D3D12GroupedSamplerAllocator<MaxSamplers>::ShouldReset() const
 {
   // We only reset the sampler heap if more than half of the descriptors are used.
   // This saves descriptor copying when there isn't a large number of sampler configs per frame.

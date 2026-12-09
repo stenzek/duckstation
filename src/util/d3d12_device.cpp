@@ -2639,9 +2639,8 @@ bool D3D12Device::UpdateSingleTextureRootParameter(ID3D12GraphicsCommandList4* c
   if (dirty & DIRTY_FLAG_SAMPLERS)
   {
     D3D12DescriptorHandle handle;
-    if (!m_command_lists[m_current_command_list].sampler_allocator.LookupSingle(
-          m_device.Get(), &handle, m_current_samplers[0]->GetDescriptor(),
-          static_cast<D3D12Sampler*>(m_nearest_sampler)->GetDescriptor()))
+    if (!m_command_lists[m_current_command_list].sampler_allocator.LookupSingle(m_device.Get(), &handle,
+                                                                                m_current_samplers[0]->GetDescriptor()))
     {
       return false;
     }
@@ -2716,14 +2715,13 @@ bool D3D12Device::UpdateParametersForLayout(u32 dirty)
 
     if (dirty & DIRTY_FLAG_SAMPLERS)
     {
-      // NOTE: Looks up a group of 16 even if only 4 are bound.
-      std::array<D3D12DescriptorHandle, MAX_TEXTURE_SAMPLERS> sampler_descriptors;
-      for (u32 i = 0; i < MAX_TEXTURE_SAMPLERS; i++)
+      std::array<D3D12DescriptorHandle, num_textures> sampler_descriptors;
+      for (u32 i = 0; i < num_textures; i++)
         sampler_descriptors[i] = m_current_samplers[i]->GetDescriptor();
 
       D3D12DescriptorHandle gpu_handle;
       if (!m_command_lists[m_current_command_list].sampler_allocator.LookupGroup(m_device.Get(), &gpu_handle,
-                                                                                 sampler_descriptors.data()))
+                                                                                 sampler_descriptors))
       {
         return false;
       }
