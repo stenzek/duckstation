@@ -1741,7 +1741,7 @@ bool VideoPresenter::PresentFrame(GPUBackend* backend, u64 present_time, u32 cur
     const bool explicit_present = (scheduled_present && (features.explicit_present && !features.timed_present));
     const bool timed_present = (scheduled_present && features.timed_present);
 
-    if (scheduled_present && !explicit_present && !swap_chain->IsVSyncModeBlocking())
+    if (scheduled_present && !explicit_present)
     {
       // No explicit present support, simulate it with Flush.
       g_gpu_device->FlushCommands();
@@ -1756,8 +1756,7 @@ bool VideoPresenter::PresentFrame(GPUBackend* backend, u64 present_time, u32 cur
 
     if (explicit_present)
     {
-      if (!swap_chain->IsVSyncModeBlocking())
-        Timer::SleepUntil(present_time, true);
+      Timer::SleepUntil(present_time, true);
       present_start_time = Timer::GetCurrentValue();
       pres = g_gpu_device->SubmitPresent(swap_chain);
     }
