@@ -494,7 +494,7 @@ CPU::CodeCache::Block* CPU::CodeCache::CreateBlock(u32 pc, const BlockInstructio
   // add it to the tracking list for its page
   AddBlockToPageList(block);
 
-#if 0
+#if 1
   SmallString disasm;
   u32 disasm_pc = block->pc;
   for (u32 i = 0; i < block->size; i++)

@@ -551,23 +551,22 @@
                </item>
               </layout>
              </item>
-             <item row="4" column="0" colspan="2">
-              <layout class="QGridLayout" name="advancedDisplayOptionsLayout">
-               <item row="0" column="0">
-                <widget class="QCheckBox" name="disableMailboxPresentation">
-                 <property name="text">
-                  <string>Disable Mailbox Presentation</string>
-                 </property>
-                </widget>
-               </item>
-               <item row="0" column="1">
-                <widget class="QCheckBox" name="blitSwapChain">
-                 <property name="text">
-                  <string>Use Blit Swap Chain</string>
-                 </property>
-                </widget>
-               </item>
-              </layout>
+             <item row="4" column="0">
+              <widget class="QLabel" name="mailboxPresentationLabel">
+               <property name="text">
+                <string>Mailbox Presentation:</string>
+               </property>
+              </widget>
+             </item>
+             <item row="4" column="1">
+              <widget class="QComboBox" name="mailboxPresentation"/>
+             </item>
+             <item row="5" column="0" colspan="2">
+              <widget class="QCheckBox" name="blitSwapChain">
+               <property name="text">
+                <string>Use Blit Swap Chain</string>
+               </property>
+              </widget>
              </item>
             </layout>
            </widget>

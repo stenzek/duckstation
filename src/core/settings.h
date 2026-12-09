@@ -132,6 +132,7 @@ struct GPUSettings
   DisplayScalingMode display_scaling_24bit = DEFAULT_DISPLAY_SCALING;
   DisplayExclusiveFullscreenControl display_exclusive_fullscreen_control = DEFAULT_DISPLAY_EXCLUSIVE_FULLSCREEN_CONTROL;
   DisplayScreenshotMode display_screenshot_mode = DEFAULT_DISPLAY_SCREENSHOT_MODE;
+  SettingOverrideMode display_mailbox_presentation = SettingOverrideMode::Automatic;
   u8 gpu_max_queued_frames = DEFAULT_GPU_MAX_QUEUED_FRAMES;
   u16 gpu_filter_framebuffer_uploads_minimum_width = 1;
   u16 gpu_filter_framebuffer_uploads_minimum_height = 1;
@@ -183,7 +184,6 @@ struct GPUSettings
   bool display_pre_frame_sleep : 1 = false;
   bool display_skip_presenting_duplicate_frames : 1 = false;
   bool display_vsync : 1 = false;
-  bool display_disable_mailbox_presentation : 1 = false;
   bool display_force_4_3_for_24bit : 1 = false;
   bool display_24bit_chroma_smoothing : 1 = false;
   bool display_show_messages : 1 = true;
