@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: CC-BY-NC-ND-4.0
 
 #include "achievements.h"
+#include "cheats.h"
 #include "core.h"
 #include "cpu_code_cache.h"
 #include "cpu_core.h"
@@ -20,6 +21,7 @@
 #include "video_thread.h"
 
 #include "util/gpu_device.h"
+#include "util/ini_settings_interface.h"
 #include "util/input_manager.h"
 #include "util/media_capture.h"
 #include "util/postprocessing.h"
@@ -32,6 +34,7 @@
 
 #include "IconsEmoji.h"
 #include "IconsFontAwesome.h"
+#include "IconsPromptFont.h"
 #include "fmt/format.h"
 
 #include <cmath>
@@ -249,6 +252,33 @@ static constexpr const HotkeyInfo s_hotkey_list[] = {
    [](InputButtonEvent event) {
      if (event == InputButtonEvent::Released)
        System::FrameStep();
+   }},
+
+  {"ToggleCheats", TRANSLATE_NOOP("Hotkeys", "System"), TRANSLATE_NOOP("Hotkeys", "Toggle Cheats"),
+   [](InputButtonEvent event) {
+     if (event != InputButtonEvent::Released || !System::IsValid() || System::IsReplayingGPUDump() ||
+         Achievements::IsHardcoreModeActive() || g_settings.disable_all_enhancements)
+       return;
+
+     // Pretty janky, but just swap the gameini master parameter. If the user applies settings, it'll re-enable.
+     {
+       const auto lock = Core::GetSettingsLock();
+       INISettingsInterface* const si = static_cast<INISettingsInterface*>(Core::GetGameSettingsLayer());
+       if (!si || si->GetStringListSize(Cheats::CHEATS_CONFIG_SECTION, Cheats::PATCH_ENABLE_CONFIG_KEY) == 0)
+       {
+         Host::AddIconOSDMessage(OSDMessageType::Quick, "ToggleOverclocking", ICON_PF_CHEATS,
+                                 TRANSLATE_STR("Hotkeys", "No cheats are enabled."));
+         return;
+       }
+
+       const bool enabled = si->GetBoolValue(Cheats::CHEATS_CONFIG_SECTION, "EnableCheats", false);
+       si->SetBoolValue(Cheats::CHEATS_CONFIG_SECTION, "EnableCheats", !enabled);
+
+       // Prevent the in-memory edit from being saved when the INI is destroyed.
+       si->SetDirty(false);
+     }
+
+     Cheats::ReloadCheats(false, true, false, true, false);
    }},
 
   {"ToggleMediaCapture", TRANSLATE_NOOP("Hotkeys", "System"), TRANSLATE_NOOP("Hotkeys", "Toggle Media Capture"),
