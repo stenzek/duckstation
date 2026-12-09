@@ -22,7 +22,10 @@ class Error;
   X(spvc_compiler_require_extension)                                                                                   \
   X(spvc_compiler_compile)                                                                                             \
   X(spvc_compiler_set_name)                                                                                            \
+  X(spvc_compiler_set_member_name)                                                                                     \
   X(spvc_compiler_set_decoration)                                                                                      \
+  X(spvc_compiler_has_decoration)                                                                                      \
+  X(spvc_compiler_has_member_decoration)                                                                               \
   X(spvc_compiler_get_decoration)                                                                                      \
   X(spvc_compiler_get_member_name)                                                                                     \
   X(spvc_compiler_get_member_decoration)                                                                               \
@@ -31,6 +34,8 @@ class Error;
   X(spvc_compiler_get_active_interface_variables)                                                                      \
   X(spvc_compiler_create_shader_resources_for_active_variables)                                                        \
   X(spvc_compiler_get_type_handle)                                                                                     \
+  X(spvc_type_get_num_member_types)                                                                                    \
+  X(spvc_type_get_member_type)                                                                                         \
   X(spvc_resources_get_resource_list_for_type)
 
 #ifdef _WIN32

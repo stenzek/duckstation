@@ -945,7 +945,7 @@ protected:
                                     bool preserve_stage_interface = false);
   bool TranslateVulkanSpvToLanguage(const std::span<const u8> spirv, GPUShaderStage stage,
                                     GPUShaderLanguage target_language, u32 target_version, std::string* output,
-                                    Error* error);
+                                    Error* error, bool rename_glsl_varyings);
   std::unique_ptr<GPUShader> TranspileAndCreateShaderFromSource(GPUShaderStage stage, GPUShaderLanguage source_language,
                                                                 std::string_view source, const char* entry_point,
                                                                 GPUShaderLanguage target_language, u32 target_version,

@@ -1669,9 +1669,72 @@ bool GPUDevice::CompileGLSLShaderToVulkanSpv(GPUShaderStage stage, GPUShaderLang
   return (status == shaderc_compilation_status_success);
 }
 
+static void RenameGLSLVaryingMembers(spvc_compiler compiler, spvc_type_id type_id)
+{
+  const spvc_type type = g_dyn_spirv_cross.spvc_compiler_get_type_handle(compiler, type_id);
+  const unsigned count = g_dyn_spirv_cross.spvc_type_get_num_member_types(type);
+  for (unsigned i = 0; i < count; i++)
+  {
+    const TinyString name = TinyString::from_format("m{}", i);
+    g_dyn_spirv_cross.spvc_compiler_set_member_name(compiler, type_id, i, name.c_str());
+    RenameGLSLVaryingMembers(compiler, g_dyn_spirv_cross.spvc_type_get_member_type(type, i));
+  }
+}
+
+static void RenameGLSLVarying(spvc_compiler compiler, const spvc_reflected_resource& varying)
+{
+  const bool is_block =
+    g_dyn_spirv_cross.spvc_compiler_has_decoration(compiler, varying.base_type_id, SpvDecorationBlock);
+  const bool has_location = g_dyn_spirv_cross.spvc_compiler_has_decoration(compiler, varying.id, SpvDecorationLocation);
+  unsigned location = g_dyn_spirv_cross.spvc_compiler_get_decoration(compiler, varying.id, SpvDecorationLocation);
+  unsigned component = g_dyn_spirv_cross.spvc_compiler_get_decoration(compiler, varying.id, SpvDecorationComponent);
+  if (!has_location)
+  {
+    if (!is_block)
+      return;
+
+    // A block can declare locations on the members instead of the instance.
+    const spvc_type type = g_dyn_spirv_cross.spvc_compiler_get_type_handle(compiler, varying.base_type_id);
+    const unsigned count = g_dyn_spirv_cross.spvc_type_get_num_member_types(type);
+    location = std::numeric_limits<unsigned>::max();
+    for (unsigned i = 0; i < count; i++)
+    {
+      if (!g_dyn_spirv_cross.spvc_compiler_has_member_decoration(compiler, varying.base_type_id, i,
+                                                                SpvDecorationLocation))
+      {
+        continue;
+      }
+
+      const unsigned member_location =
+        g_dyn_spirv_cross.spvc_compiler_get_member_decoration(compiler, varying.base_type_id, i, SpvDecorationLocation);
+      const unsigned member_component =
+        g_dyn_spirv_cross.spvc_compiler_get_member_decoration(compiler, varying.base_type_id, i, SpvDecorationComponent);
+      if (member_location < location || (member_location == location && member_component < component))
+      {
+        location = member_location;
+        component = member_component;
+      }
+    }
+
+    if (location == std::numeric_limits<unsigned>::max())
+      return;
+  }
+
+  if (is_block)
+  {
+    // GLSL matches blocks by type and member names. SPIRV-Cross uses the instance name when flattening a block.
+    const TinyString block_name = TinyString::from_format("VaryingBlock{}_{}", location, component);
+    g_dyn_spirv_cross.spvc_compiler_set_name(compiler, varying.base_type_id, block_name.c_str());
+    RenameGLSLVaryingMembers(compiler, varying.base_type_id);
+  }
+
+  const TinyString name = TinyString::from_format("v_loc{}_{}", location, component);
+  g_dyn_spirv_cross.spvc_compiler_set_name(compiler, varying.id, name.c_str());
+}
+
 bool GPUDevice::TranslateVulkanSpvToLanguage(const std::span<const u8> spirv, GPUShaderStage stage,
                                              GPUShaderLanguage target_language, u32 target_version, std::string* output,
-                                             Error* error)
+                                             Error* error, bool rename_glsl_varyings)
 {
   if (!g_dyn_spirv_cross.Open(error))
     return false;
@@ -1921,6 +1984,36 @@ bool GPUDevice::TranslateVulkanSpvToLanguage(const std::span<const u8> spirv, GP
         return {};
       }
 
+      if (rename_glsl_varyings)
+      {
+        const spvc_resource_type resource_type =
+          (stage == GPUShaderStage::Vertex) ? SPVC_RESOURCE_TYPE_STAGE_OUTPUT : SPVC_RESOURCE_TYPE_STAGE_INPUT;
+        const spvc_reflected_resource* varyings;
+        size_t num_varyings;
+        if ((sres = g_dyn_spirv_cross.spvc_resources_get_resource_list_for_type(
+               resources, resource_type, &varyings, &num_varyings)) != SPVC_SUCCESS)
+        {
+          Error::SetStringFmt(error, "spvc_resources_get_resource_list_for_type() for varyings failed: {}",
+                              static_cast<int>(sres));
+          return false;
+        }
+
+        for (const spvc_reflected_resource& varying : std::span(varyings, num_varyings))
+          RenameGLSLVarying(scompiler, varying);
+
+        // On older GLSL versions the program sets sampler units by name after linking.
+        if (!enable_420pack)
+        {
+          for (const spvc_reflected_resource& texture : std::span(textures, textures_count))
+          {
+            const unsigned binding =
+              g_dyn_spirv_cross.spvc_compiler_get_decoration(scompiler, texture.id, SpvDecorationBinding);
+            const TinyString name = TinyString::from_format("samp{}", binding);
+            g_dyn_spirv_cross.spvc_compiler_set_name(scompiler, texture.id, name.c_str());
+          }
+        }
+      }
+
       if (ubos_count > 0)
       {
         // Set name of UBO block to match our shaders, so that drivers without binding info can still find it.
@@ -2074,9 +2167,14 @@ std::unique_ptr<GPUShader> GPUDevice::TranspileAndCreateShaderFromSource(
   // HLSL packs varyings into registers using the declarations of each stage.
   const bool preserve_stage_interface = (target_language == GPUShaderLanguage::HLSL);
 
-  // Disable optimization when targeting OpenGL GLSL, otherwise, the name-based linking will fail.
-  const bool optimization =
-    (!m_debug_device && target_language != GPUShaderLanguage::GLSL && target_language != GPUShaderLanguage::GLSLES);
+  // Derive names on both sides of the vertex-fragment interface. Keep the existing path for
+  // older desktop GLSL, where vertex attributes and fragment outputs also require name-based bindings.
+  const bool glsl_target = (target_language == GPUShaderLanguage::GLSL || target_language == GPUShaderLanguage::GLSLES);
+  const bool rename_glsl_varyings =
+    glsl_target && (stage == GPUShaderStage::Vertex || stage == GPUShaderStage::Fragment) &&
+    (target_language == GPUShaderLanguage::GLSL ? target_version >= 330 : target_version >= 300);
+
+  const bool optimization = (!m_debug_device && (!glsl_target || rename_glsl_varyings));
 
   std::span<const u8> spv;
   DynamicHeapArray<u8> intermediate_spv;
@@ -2119,7 +2217,8 @@ std::unique_ptr<GPUShader> GPUDevice::TranspileAndCreateShaderFromSource(
   }
 
   std::string dest_source;
-  if (!TranslateVulkanSpvToLanguage(spv, stage, target_language, target_version, &dest_source, error))
+  if (!TranslateVulkanSpvToLanguage(spv, stage, target_language, target_version, &dest_source, error,
+                                    rename_glsl_varyings))
     return {};
 
 #ifdef __APPLE__
