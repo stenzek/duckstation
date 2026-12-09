@@ -941,7 +941,8 @@ protected:
 
   bool CompileGLSLShaderToVulkanSpv(GPUShaderStage stage, GPUShaderLanguage source_language, std::string_view source,
                                     const char* entry_point, bool optimization, bool nonsemantic_debug_info,
-                                    DynamicHeapArray<u8>* out_binary, Error* error);
+                                    DynamicHeapArray<u8>* out_binary, Error* error,
+                                    bool preserve_stage_interface = false);
   bool TranslateVulkanSpvToLanguage(const std::span<const u8> spirv, GPUShaderStage stage,
                                     GPUShaderLanguage target_language, u32 target_version, std::string* output,
                                     Error* error);
@@ -949,7 +950,8 @@ protected:
                                                                 std::string_view source, const char* entry_point,
                                                                 GPUShaderLanguage target_language, u32 target_version,
                                                                 DynamicHeapArray<u8>* out_binary, Error* error);
-  static std::optional<DynamicHeapArray<u8>> OptimizeVulkanSpv(const std::span<const u8> spirv, Error* error);
+  static std::optional<DynamicHeapArray<u8>> OptimizeVulkanSpv(std::span<const u8> spirv, Error* error,
+                                                             bool preserve_stage_interface = false);
 
   void SetDriverType(GPUDriverType type);
 

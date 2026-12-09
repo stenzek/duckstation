@@ -1535,7 +1535,8 @@ std::unique_ptr<GPUDevice> GPUDevice::CreateDeviceForAPI(RenderAPI api)
   }
 }
 
-std::optional<DynamicHeapArray<u8>> GPUDevice::OptimizeVulkanSpv(const std::span<const u8> spirv, Error* error)
+std::optional<DynamicHeapArray<u8>> GPUDevice::OptimizeVulkanSpv(std::span<const u8> spirv, Error* error,
+                                                                  bool preserve_stage_interface)
 {
   std::optional<DynamicHeapArray<u8>> ret;
 
@@ -1568,6 +1569,8 @@ std::optional<DynamicHeapArray<u8>> GPUDevice::OptimizeVulkanSpv(const std::span
   AssertMsg(options, "shaderc_compile_options_initialize() failed");
   g_dyn_shaderc.shaderc_compile_options_set_target_env(options, target_env, target_version);
   g_dyn_shaderc.shaderc_compile_options_set_optimization_level(options, shaderc_optimization_level_performance);
+  if (preserve_stage_interface)
+    g_dyn_shaderc.shaderc_compile_options_set_preserve_stage_interface(options, true);
 
   const shaderc_compilation_result_t result =
     g_dyn_shaderc.shaderc_optimize_spv(g_dyn_shaderc.compiler, spirv.data(), spirv.size(), options);
@@ -1596,7 +1599,7 @@ std::optional<DynamicHeapArray<u8>> GPUDevice::OptimizeVulkanSpv(const std::span
 bool GPUDevice::CompileGLSLShaderToVulkanSpv(GPUShaderStage stage, GPUShaderLanguage source_language,
                                              std::string_view source, const char* entry_point, bool optimization,
                                              bool nonsemantic_debug_info, DynamicHeapArray<u8>* out_binary,
-                                             Error* error)
+                                             Error* error, bool preserve_stage_interface)
 {
   static constexpr const std::array<shaderc_shader_kind, static_cast<size_t>(GPUShaderStage::MaxCount)> stage_kinds = {{
     shaderc_glsl_vertex_shader,
@@ -1631,6 +1634,8 @@ bool GPUDevice::CompileGLSLShaderToVulkanSpv(GPUShaderStage stage, GPUShaderLang
   }
   g_dyn_shaderc.shaderc_compile_options_set_optimization_level(
     options, optimization ? shaderc_optimization_level_performance : shaderc_optimization_level_zero);
+  if (optimization && preserve_stage_interface)
+    g_dyn_shaderc.shaderc_compile_options_set_preserve_stage_interface(options, true);
 
   const shaderc_compilation_result_t result =
     g_dyn_shaderc.shaderc_compile_into_spv(g_dyn_shaderc.compiler, source.data(), source.length(),
@@ -2066,6 +2071,9 @@ std::unique_ptr<GPUShader> GPUDevice::TranspileAndCreateShaderFromSource(
     return {};
   }
 
+  // HLSL packs varyings into registers using the declarations of each stage.
+  const bool preserve_stage_interface = (target_language == GPUShaderLanguage::HLSL);
+
   // Disable optimization when targeting OpenGL GLSL, otherwise, the name-based linking will fail.
   const bool optimization =
     (!m_debug_device && target_language != GPUShaderLanguage::GLSL && target_language != GPUShaderLanguage::GLSLES);
@@ -2075,7 +2083,7 @@ std::unique_ptr<GPUShader> GPUDevice::TranspileAndCreateShaderFromSource(
   if (source_language == GPUShaderLanguage::GLSLVK)
   {
     if (!CompileGLSLShaderToVulkanSpv(stage, source_language, source, entry_point, optimization, false,
-                                      &intermediate_spv, error))
+                                      &intermediate_spv, error, preserve_stage_interface))
     {
       return {};
     }
@@ -2089,7 +2097,8 @@ std::unique_ptr<GPUShader> GPUDevice::TranspileAndCreateShaderFromSource(
     if (optimization)
     {
       Error optimize_error;
-      std::optional<DynamicHeapArray<u8>> optimized_spv = GPUDevice::OptimizeVulkanSpv(spv, &optimize_error);
+      std::optional<DynamicHeapArray<u8>> optimized_spv =
+        OptimizeVulkanSpv(spv, &optimize_error, preserve_stage_interface);
       if (!optimized_spv.has_value())
       {
         WARNING_LOG("Failed to optimize SPIR-V: {}", optimize_error.GetDescription());
