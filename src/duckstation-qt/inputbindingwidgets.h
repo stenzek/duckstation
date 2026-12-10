@@ -45,6 +45,7 @@ public:
 
   const std::vector<std::string>& getBindings() const { return m_bindings; }
   void setHideDeviceName(bool hide);
+  void setShowUnboundText(bool show);
 
   void setNewBinding(std::span<const InputBindingKey> keys);
   void clearBinding();
@@ -90,4 +91,5 @@ protected:
   QPoint m_input_listen_start_position{};
   bool m_mouse_mapping_enabled = false;
   bool m_hide_device_name = false;
+  bool m_show_unbound_text = true;
 };

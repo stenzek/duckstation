@@ -149,6 +149,7 @@ void HotkeySettingsWidget::createButtons()
     InputBindingWidget* const bind =
       new InputBindingWidget(row, m_dialog->getEditingSettingsInterface(), InputBindingInfo::Type::Button,
                              Settings::HOTKEYS_SECTION_NAME, hotkey.name, display_name);
+    bind->setShowUnboundText(false);
     bind->setFixedWidth(300);
     row_layout->addWidget(bind);
   }
