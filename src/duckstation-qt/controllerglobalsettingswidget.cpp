@@ -85,16 +85,18 @@ ControllerGlobalSettingsWidget::ControllerGlobalSettingsWidget(QWidget* parent, 
     ControllerSettingWidgetBinder::BindWidgetToInputProfileBool(
       sif, m_ui.enableRawInput, InputManager::SOURCES_CONFIG_SECTION, "RawInput", false);
 #else
-    m_ui.groupsLayout->removeWidget(m_ui.xinputGroup);
+    m_ui.windowsSourcesLayout->removeWidget(m_ui.xinputGroup);
     QtUtils::SafeDeleteWidget(m_ui.xinputGroup);
     m_ui.xinputLayout = nullptr;
     m_ui.enableXInputSource = nullptr;
     m_ui.xinputDescription = nullptr;
-    m_ui.groupsLayout->removeWidget(m_ui.dinputGroup);
+    m_ui.windowsSourcesLayout->removeWidget(m_ui.dinputGroup);
     QtUtils::SafeDeleteWidget(m_ui.dinputGroup);
     m_ui.dinputLayout = nullptr;
     m_ui.enableDInputSource = nullptr;
     m_ui.dinputDescription = nullptr;
+    m_ui.groupsLayout->removeItem(m_ui.windowsSourcesLayout);
+    QtUtils::SafeDeleteWidget(m_ui.windowsSourcesLayout);
     m_ui.pointerLayout->removeWidget(m_ui.enableRawInput);
     m_ui.pointerLayout->removeWidget(m_ui.rawInputDescription);
     QtUtils::SafeDeleteWidget(m_ui.enableRawInput);
@@ -126,16 +128,18 @@ ControllerGlobalSettingsWidget::ControllerGlobalSettingsWidget(QWidget* parent, 
     m_ui.enableSDLEnhancedMode = nullptr;
     m_ui.sdlHelpText = nullptr;
     m_ui.enableTouchPadAsPointer = nullptr;
-    m_ui.groupsLayout->removeWidget(m_ui.xinputGroup);
+    m_ui.windowsSourcesLayout->removeWidget(m_ui.xinputGroup);
     QtUtils::SafeDeleteWidget(m_ui.xinputGroup);
     m_ui.xinputLayout = nullptr;
     m_ui.enableXInputSource = nullptr;
     m_ui.xinputDescription = nullptr;
-    m_ui.groupsLayout->removeWidget(m_ui.dinputGroup);
+    m_ui.windowsSourcesLayout->removeWidget(m_ui.dinputGroup);
     QtUtils::SafeDeleteWidget(m_ui.dinputGroup);
     m_ui.dinputLayout = nullptr;
     m_ui.enableDInputSource = nullptr;
     m_ui.dinputDescription = nullptr;
+    m_ui.groupsLayout->removeItem(m_ui.windowsSourcesLayout);
+    QtUtils::SafeDeleteWidget(m_ui.windowsSourcesLayout);
     m_ui.groupsLayout->removeWidget(m_ui.pointerGroup);
     QtUtils::SafeDeleteWidget(m_ui.pointerGroup);
     m_ui.pointerLayout = nullptr;

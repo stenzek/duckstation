@@ -112,56 +112,66 @@
       </widget>
      </item>
      <item>
-      <widget class="QGroupBox" name="xinputGroup">
-       <property name="title">
-        <string>XInput Source</string>
-       </property>
-       <layout class="QGridLayout" name="xinputLayout">
-        <item row="0" column="0">
-         <widget class="QLabel" name="xinputDescription">
-          <property name="text">
-           <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The XInput source provides support for controllers that use the XInput protocol. This source should &lt;span style=&quot; font-weight:700;&quot;&gt;only&lt;/span&gt; be used if you are using a XInput wrapper library.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
-          </property>
-          <property name="wordWrap">
-           <bool>true</bool>
-          </property>
-         </widget>
-        </item>
-        <item row="1" column="0">
-         <widget class="QCheckBox" name="enableXInputSource">
-          <property name="text">
-           <string>Enable XInput Source</string>
-          </property>
-         </widget>
-        </item>
-       </layout>
-      </widget>
-     </item>
-     <item>
-      <widget class="QGroupBox" name="dinputGroup">
-       <property name="title">
-        <string>DirectInput Source</string>
-       </property>
-       <layout class="QGridLayout" name="dinputLayout">
-        <item row="0" column="0">
-         <widget class="QLabel" name="dinputDescription">
-          <property name="text">
-           <string>The DirectInput source provides support for legacy controllers which do not support XInput. Accessing these controllers via SDL is recommended instead.</string>
-          </property>
-          <property name="wordWrap">
-           <bool>true</bool>
-          </property>
-         </widget>
-        </item>
-        <item row="1" column="0">
-         <widget class="QCheckBox" name="enableDInputSource">
-          <property name="text">
-           <string>Enable DirectInput Source</string>
-          </property>
-         </widget>
-        </item>
-       </layout>
-      </widget>
+      <layout class="QHBoxLayout" name="windowsSourcesLayout" stretch="1,1">
+       <item>
+        <widget class="QGroupBox" name="xinputGroup">
+         <property name="title">
+          <string>XInput Source</string>
+         </property>
+         <layout class="QGridLayout" name="xinputLayout" rowstretch="1,0">
+          <item row="0" column="0">
+           <widget class="QLabel" name="xinputDescription">
+            <property name="text">
+             <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The XInput source provides support for controllers that use the XInput protocol. This source should &lt;span style=&quot; font-weight:700;&quot;&gt;only&lt;/span&gt; be used if you are using a XInput wrapper library.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignTop</set>
+            </property>
+            <property name="wordWrap">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="0">
+           <widget class="QCheckBox" name="enableXInputSource">
+            <property name="text">
+             <string>Enable XInput Source</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <widget class="QGroupBox" name="dinputGroup">
+         <property name="title">
+          <string>DirectInput Source</string>
+         </property>
+         <layout class="QGridLayout" name="dinputLayout" rowstretch="1,0">
+          <item row="0" column="0">
+           <widget class="QLabel" name="dinputDescription">
+            <property name="text">
+             <string>The DirectInput source provides support for legacy controllers which do not support XInput. Accessing these controllers via SDL is recommended instead.</string>
+            </property>
+            <property name="alignment">
+             <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignTop</set>
+            </property>
+            <property name="wordWrap">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="0">
+           <widget class="QCheckBox" name="enableDInputSource">
+            <property name="text">
+             <string>Enable DirectInput Source</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+      </layout>
      </item>
      <item>
       <widget class="QGroupBox" name="pointerGroup">
