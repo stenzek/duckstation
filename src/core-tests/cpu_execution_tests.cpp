@@ -1115,6 +1115,55 @@ TEST_P(CPUMemoryExecution, MirrorBranchAcrossPageUsesManualProtectionWithoutInte
   }
 }
 
+TEST_P(CPUMemoryExecution, ManualProtectionTransitionCountsOnlyChangedCode)
+{
+  if (GetParam() != CPUExecutionMode::Recompiler)
+    GTEST_SKIP() << "Checks recompiler dispatch after the page protection changes.";
+
+  const auto run_again = []() {
+    CPU::ClearICache();
+    CPU::SetPC(PROGRAM_BASE);
+    CPU::Execute();
+  };
+  for (const bool change_on_transition : {false, true})
+  {
+    SCOPED_TRACE(change_on_transition);
+    ResetMemory(CPURAMSize::Default, CPUFastmemMode::Disabled);
+    const u32 page = Bus::GetRAMCodePageIndex(PROGRAM_BASE);
+    const u32 instruction_pc = PROGRAM_BASE + sizeof(u32); // After the test program's prologue.
+    Program prog;
+    prog.Emit(addiu(Reg::V0, Reg::R0, 1));
+    const u32 slot = prog.StoreResult(Reg::V0);
+    prog.Run();
+    ASSERT_EQ(prog.Result(slot), 1u);
+
+    CPU::CodeCache::InvalidateBlocksWithPageIndex(page);
+    WriteCode(instruction_pc, {addiu(Reg::V0, Reg::R0, 2)});
+    run_again();
+    ASSERT_EQ(prog.Result(slot), 2u);
+    ASSERT_TRUE(Bus::IsRAMCodePage(page));
+
+    // Leave this block invalidated while other writes push the page into manual protection.
+    for (u32 i = 0; i < 4; i++)
+      CPU::CodeCache::InvalidateBlocksWithPageIndex(page);
+    if (change_on_transition)
+      WriteCode(instruction_pc, {addiu(Reg::V0, Reg::R0, 3)});
+    run_again();
+    EXPECT_EQ(prog.Result(slot), change_on_transition ? 3u : 2u);
+    EXPECT_FALSE(Bus::IsRAMCodePage(page));
+    const void* const* code = &CPU::CodeCache::g_code_lut[PROGRAM_BASE >> CPU::CodeCache::LUT_TABLE_SHIFT][0];
+    EXPECT_EQ(*code == CPU::CodeCache::g_recompiler_functions.interpret_block, change_on_transition);
+
+    if (!change_on_transition)
+    {
+      WriteCode(instruction_pc, {addiu(Reg::V0, Reg::R0, 4)});
+      run_again();
+      EXPECT_EQ(prog.Result(slot), 4u);
+      EXPECT_EQ(*code, CPU::CodeCache::g_recompiler_functions.interpret_block);
+    }
+  }
+}
+
 TEST_P(CPUMemoryExecution, BlockWrappingPhysicalRAMSeesChangedDelaySlot)
 {
   for (const CPUFastmemMode mode : FASTMEM_MODES)

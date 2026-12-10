@@ -393,7 +393,7 @@ CPU::CodeCache::Block* CPU::CodeCache::CreateBlock(u32 pc, const BlockInstructio
   // retain from old block
   const u32 frame_number = System::GetFrameNumber();
   u32 recompile_frame = frame_number;
-  u8 recompile_count = 0;
+  u8 recompile_count = 1;
 
   const u32 idx = (pc & 0xFFFF) >> 2;
   Block* block = s_block_lut[table][idx];
@@ -402,9 +402,18 @@ CPU::CodeCache::Block* CPU::CodeCache::CreateBlock(u32 pc, const BlockInstructio
     // shouldn't be in the page list.. since we should come here after invalidating
     Assert(!block->next_block_in_page);
 
-    // keep recompile stats before resetting, that way we actually count recompiles
-    recompile_frame = block->compile_frame;
-    recompile_count = block->compile_count;
+    // A switch to manual protection can recompile or extend a block without changing its existing instructions.
+    if (block->protection == PageProtectionMode::WriteProtected && block->size <= size &&
+        GetProtectionModeForPC(pc) == PageProtectionMode::ManualCheck && IsBlockCodeCurrent(block))
+    {
+      recompile_frame = block->compile_frame;
+      recompile_count = block->compile_count;
+    }
+    else if ((frame_number - block->compile_frame) < RECOMPILE_FRAMES_FOR_INTERPRETER_FALLBACK)
+    {
+      recompile_frame = block->compile_frame;
+      recompile_count = block->compile_count + 1;
+    }
 
     // if it has the same number of instructions, we can reuse it
     if (block->size != size)
@@ -442,7 +451,7 @@ CPU::CodeCache::Block* CPU::CodeCache::CreateBlock(u32 pc, const BlockInstructio
   block->icache_line_count = metadata.icache_line_count;
   block->host_code_size = 0;
   block->compile_frame = recompile_frame;
-  block->compile_count = recompile_count + 1;
+  block->compile_count = recompile_count;
 
   // copy instructions/info
   {
@@ -460,15 +469,10 @@ CPU::CodeCache::Block* CPU::CodeCache::CreateBlock(u32 pc, const BlockInstructio
   s_block_lut[table][idx] = block;
 
   // if the block is being recompiled too often, leave it in the list, but don't compile it.
-  const u32 frame_delta = frame_number - recompile_frame;
-  if (frame_delta >= RECOMPILE_FRAMES_FOR_INTERPRETER_FALLBACK)
+  if (recompile_count >= RECOMPILE_COUNT_FOR_INTERPRETER_FALLBACK)
   {
-    block->compile_frame = frame_number;
-    block->compile_count = 1;
-  }
-  else if (block->compile_count >= RECOMPILE_COUNT_FOR_INTERPRETER_FALLBACK)
-  {
-    DEV_LOG("{} recompiles in {} frames to block 0x{:08X}, not caching.", block->compile_count, frame_delta, block->pc);
+    DEV_LOG("{} recompiles in {} frames to block 0x{:08X}, not caching.", recompile_count,
+            frame_number - recompile_frame, pc);
     block->size = 0;
   }
 
@@ -2093,9 +2097,9 @@ PageFaultHandler::HandlerResult CPU::CodeCache::HandleFastmemException(void* exc
     RemoveBlockFromPageList(block);
     InvalidateBlock(block, BlockState::NeedsRecompile);
 
-    // Need to reset the recompile count, otherwise it'll get trolled into an interpreter fallback.
+    // Need to reset the recompile count, otherwise it'll get trolled into an interpreter fallback for only backpatches.
     block->compile_frame = System::GetFrameNumber();
-    block->compile_count = 1;
+    block->compile_count = 0;
   }
 
   JITWriteProtect(true);
