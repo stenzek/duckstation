@@ -130,7 +130,7 @@ struct GPUSettings
   DisplayRotation display_rotation = DEFAULT_DISPLAY_ROTATION;
   DisplayScalingMode display_scaling = DEFAULT_DISPLAY_SCALING;
   DisplayScalingMode display_scaling_24bit = DEFAULT_DISPLAY_SCALING;
-  DisplayExclusiveFullscreenControl display_exclusive_fullscreen_control = DEFAULT_DISPLAY_EXCLUSIVE_FULLSCREEN_CONTROL;
+  SettingOverrideMode display_exclusive_fullscreen_control = SettingOverrideMode::Automatic;
   DisplayScreenshotMode display_screenshot_mode = DEFAULT_DISPLAY_SCREENSHOT_MODE;
   u8 gpu_max_queued_frames = DEFAULT_GPU_MAX_QUEUED_FRAMES;
   u16 gpu_filter_framebuffer_uploads_minimum_width = 1;
@@ -329,8 +329,6 @@ struct GPUSettings
   static constexpr DisplayAlignment DEFAULT_DISPLAY_ALIGNMENT = DisplayAlignment::Center;
   static constexpr DisplayRotation DEFAULT_DISPLAY_ROTATION = DisplayRotation::Normal;
   static constexpr DisplayScalingMode DEFAULT_DISPLAY_SCALING = DisplayScalingMode::BilinearSmooth;
-  static constexpr DisplayExclusiveFullscreenControl DEFAULT_DISPLAY_EXCLUSIVE_FULLSCREEN_CONTROL =
-    DisplayExclusiveFullscreenControl::Automatic;
   static constexpr DisplayScreenshotMode DEFAULT_DISPLAY_SCREENSHOT_MODE = DisplayScreenshotMode::ScreenResolution;
   static constexpr float DEFAULT_DISPLAY_PRE_FRAME_SLEEP_BUFFER = 2.0f;
   static constexpr float DEFAULT_OSD_SCALE = 100.0f;
@@ -664,10 +662,6 @@ struct Settings : public GPUSettings
   static std::optional<SettingOverrideMode> ParseSettingOverrideModeName(std::string_view str);
   static const char* GetSettingOverrideModeName(SettingOverrideMode mode);
   static const char* GetSettingOverrideModeDisplayName(SettingOverrideMode mode);
-
-  static std::optional<DisplayExclusiveFullscreenControl> ParseDisplayExclusiveFullscreenControl(std::string_view str);
-  static const char* GetDisplayExclusiveFullscreenControlName(DisplayExclusiveFullscreenControl mode);
-  static const char* GetDisplayExclusiveFullscreenControlDisplayName(DisplayExclusiveFullscreenControl mode);
 
   static std::optional<DisplayScreenshotMode> ParseDisplayScreenshotMode(std::string_view str);
   static const char* GetDisplayScreenshotModeName(DisplayScreenshotMode mode);

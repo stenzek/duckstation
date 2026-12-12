@@ -596,7 +596,7 @@ void Settings::Serialize(SettingsAccessor& intf)
   ENUM_SETTING(display_scaling_24bit, DISPLAY_SECTION_NAME, "Scaling24Bit", DEFAULT_DISPLAY_SCALING,
                &ParseDisplayScaling);
   ENUM_SETTING(display_exclusive_fullscreen_control, DISPLAY_SECTION_NAME, "ExclusiveFullscreenControl",
-               DEFAULT_DISPLAY_EXCLUSIVE_FULLSCREEN_CONTROL, &ParseDisplayExclusiveFullscreenControl);
+               SettingOverrideMode::Automatic, &ParseSettingOverrideModeName);
   ENUM_SETTING(display_screenshot_mode, DISPLAY_SECTION_NAME, "ScreenshotMode", DEFAULT_DISPLAY_SCREENSHOT_MODE,
                &ParseDisplayScreenshotMode);
   ENUM_SETTING(display_screenshot_format, DISPLAY_SECTION_NAME, "ScreenshotFormat", DEFAULT_DISPLAY_SCREENSHOT_FORMAT,
@@ -2374,43 +2374,6 @@ const char* Settings::GetSettingOverrideModeDisplayName(SettingOverrideMode mode
 {
   return Host::TranslateToCString("Settings", s_setting_override_mode_display_names[static_cast<size_t>(mode)],
                                   "SettingOverrideMode");
-}
-
-static constexpr const std::array s_display_exclusive_fullscreen_mode_names = {
-  "Automatic",
-  "Disallowed",
-  "Allowed",
-};
-static constexpr const std::array s_display_exclusive_fullscreen_mode_display_names = {
-  TRANSLATE_DISAMBIG_NOOP("Settings", "Automatic", "DisplayExclusiveFullscreenControl"),
-  TRANSLATE_DISAMBIG_NOOP("Settings", "Disallowed", "DisplayExclusiveFullscreenControl"),
-  TRANSLATE_DISAMBIG_NOOP("Settings", "Allowed", "DisplayExclusiveFullscreenControl"),
-};
-
-std::optional<DisplayExclusiveFullscreenControl> Settings::ParseDisplayExclusiveFullscreenControl(std::string_view str)
-{
-  int index = 0;
-  for (const char* name : s_display_exclusive_fullscreen_mode_names)
-  {
-    if (str == name)
-      return static_cast<DisplayExclusiveFullscreenControl>(index);
-
-    index++;
-  }
-
-  return std::nullopt;
-}
-
-const char* Settings::GetDisplayExclusiveFullscreenControlName(DisplayExclusiveFullscreenControl mode)
-{
-  return s_display_exclusive_fullscreen_mode_names[static_cast<size_t>(mode)];
-}
-
-const char* Settings::GetDisplayExclusiveFullscreenControlDisplayName(DisplayExclusiveFullscreenControl mode)
-{
-  return Host::TranslateToCString("Settings",
-                                  s_display_exclusive_fullscreen_mode_display_names[static_cast<size_t>(mode)],
-                                  "DisplayExclusiveFullscreenControl");
 }
 
 static constexpr const std::array s_display_screenshot_mode_names = {

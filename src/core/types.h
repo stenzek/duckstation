@@ -221,14 +221,6 @@ enum class DisplayScalingMode : u8
   Count
 };
 
-enum class DisplayExclusiveFullscreenControl : u8
-{
-  Automatic,
-  Disallowed,
-  Allowed,
-  Count
-};
-
 enum class DisplayScreenshotMode : u8
 {
   ScreenResolution,

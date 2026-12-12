@@ -154,9 +154,8 @@ GraphicsSettingsWidget::GraphicsSettingsWidget(SettingsWindow* dialog, QWidget* 
 
   SettingWidgetBinder::BindWidgetToEnumSetting(
     sif, m_ui.exclusiveFullscreenControl, Settings::DISPLAY_SECTION_NAME, "ExclusiveFullscreenControl",
-    &Settings::ParseDisplayExclusiveFullscreenControl, &Settings::GetDisplayExclusiveFullscreenControlName,
-    &Settings::GetDisplayExclusiveFullscreenControlDisplayName, Settings::DEFAULT_DISPLAY_EXCLUSIVE_FULLSCREEN_CONTROL,
-    DisplayExclusiveFullscreenControl::Count);
+    &Settings::ParseSettingOverrideModeName, &Settings::GetSettingOverrideModeName,
+    &Settings::GetSettingOverrideModeDisplayName, SettingOverrideMode::Automatic, SettingOverrideMode::Count);
   SettingWidgetBinder::BindWidgetToEnumSetting(sif, m_ui.displayAlignment, Settings::DISPLAY_SECTION_NAME, "Alignment",
                                                &Settings::ParseDisplayAlignment, &Settings::GetDisplayAlignmentName,
                                                &Settings::GetDisplayAlignmentDisplayName,

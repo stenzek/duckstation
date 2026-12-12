@@ -808,10 +808,10 @@ bool VideoThread::CreateDeviceOnThread(RenderAPI api, bool fullscreen, bool star
       Core::GetTinyStringSettingValue(Settings::GPU_SECTION_NAME, "FullscreenMode", ""));
   }
   std::optional<bool> exclusive_fullscreen_control;
-  if (g_gpu_settings.display_exclusive_fullscreen_control != DisplayExclusiveFullscreenControl::Automatic)
+  if (g_gpu_settings.display_exclusive_fullscreen_control != SettingOverrideMode::Automatic)
   {
     exclusive_fullscreen_control =
-      (g_gpu_settings.display_exclusive_fullscreen_control == DisplayExclusiveFullscreenControl::Allowed);
+      (g_gpu_settings.display_exclusive_fullscreen_control == SettingOverrideMode::Enabled);
   }
 
   GPUDevice::CreateFlags create_flags = GPUDevice::CreateFlags::None;
@@ -1636,10 +1636,10 @@ void VideoThread::RecreateRenderWindowOnThread(bool fullscreen, bool allow_exclu
     exclusive_fullscreen_requested = fullscreen_mode.has_value();
   }
   std::optional<bool> exclusive_fullscreen_control;
-  if (g_gpu_settings.display_exclusive_fullscreen_control != DisplayExclusiveFullscreenControl::Automatic)
+  if (g_gpu_settings.display_exclusive_fullscreen_control != SettingOverrideMode::Automatic)
   {
     exclusive_fullscreen_control =
-      (g_gpu_settings.display_exclusive_fullscreen_control == DisplayExclusiveFullscreenControl::Allowed);
+      (g_gpu_settings.display_exclusive_fullscreen_control == SettingOverrideMode::Enabled);
   }
 
   g_gpu_device->DestroyMainSwapChain();
