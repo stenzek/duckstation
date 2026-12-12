@@ -218,6 +218,7 @@ enum class DisplayScalingMode : u8
   BilinearSharp,
   BilinearInteger,
   Lanczos,
+  EdgeDirected,
   Count
 };
 

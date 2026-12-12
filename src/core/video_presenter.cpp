@@ -342,6 +342,10 @@ bool VideoPresenter::CompileDisplayPipelines(bool display, bool deinterlace, boo
           fs = shadergen.GenerateDisplayFragmentShader(true, false);
           break;
 
+        case DisplayScalingMode::EdgeDirected:
+          fs = shadergen.GenerateDisplayEdgeDirectedFragmentShader();
+          break;
+
         case DisplayScalingMode::Lanczos:
           fs = shadergen.GenerateDisplayLanczosFragmentShader();
           break;
@@ -935,6 +939,7 @@ void VideoPresenter::DrawDisplay(const GSVector2i target_size, const GSVector2i 
 
   switch (s_locals.display_texture_24bit ? g_gpu_settings.display_scaling_24bit : g_gpu_settings.display_scaling)
   {
+    case DisplayScalingMode::EdgeDirected:
     case DisplayScalingMode::Nearest:
     case DisplayScalingMode::NearestInteger:
       break;

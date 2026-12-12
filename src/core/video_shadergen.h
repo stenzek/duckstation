@@ -15,6 +15,7 @@ public:
   std::string GenerateDisplaySharpBilinearFragmentShader() const;
   std::string GenerateDisplayHybridBilinearFragmentShader() const;
   std::string GenerateDisplayLanczosFragmentShader() const;
+  std::string GenerateDisplayEdgeDirectedFragmentShader() const;
 
   std::string GenerateDeinterlaceWeaveFragmentShader() const;
   std::string GenerateDeinterlaceBlendFragmentShader() const;

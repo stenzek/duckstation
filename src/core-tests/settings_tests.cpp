@@ -218,3 +218,21 @@ TEST(Settings, ParseDisplayAspectRatio)
   EXPECT_FALSE(Settings::ParseDisplayAspectRatio("16:").has_value());
   EXPECT_FALSE(Settings::ParseDisplayAspectRatio("0:9").has_value());
 }
+
+TEST(Settings, DisplayScalingAndFMVScalingAreIndependent)
+{
+  INISettingsInterface si;
+  si.SetStringValue(Settings::DISPLAY_SECTION_NAME, "Scaling", "Lanczos");
+  si.SetStringValue(Settings::DISPLAY_SECTION_NAME, "Scaling24Bit", "EdgeDirected");
+
+  Settings s;
+  s.Load(si, si);
+  EXPECT_EQ(s.display_scaling, DisplayScalingMode::Lanczos);
+  EXPECT_EQ(s.display_scaling_24bit, DisplayScalingMode::EdgeDirected);
+  EXPECT_STREQ(Settings::GetDisplayScalingName(s.display_scaling_24bit), "EdgeDirected");
+
+  si.DeleteValue(Settings::DISPLAY_SECTION_NAME, "Scaling24Bit");
+  s.Load(si, si);
+  EXPECT_EQ(s.display_scaling, DisplayScalingMode::Lanczos);
+  EXPECT_EQ(s.display_scaling_24bit, Settings::DEFAULT_DISPLAY_SCALING);
+}

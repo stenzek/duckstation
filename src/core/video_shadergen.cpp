@@ -182,6 +182,74 @@ float lanczos(float x)
   return std::move(ss).str();
 }
 
+std::string VideoShaderGen::GenerateDisplayEdgeDirectedFragmentShader() const
+{
+  std::stringstream ss;
+  WriteHeader(ss);
+  WriteDisplayUniformBuffer(ss);
+  DeclareTexture(ss, "samp0", 0, false);
+  DeclareFragmentEntryPoint(ss, 0, 1);
+  ss << R"(
+{
+  float2 pixel = v_tex0 * u_src_size.xy - 0.5;
+  float2 base = floor(pixel);
+  float2 f = pixel - base;
+  float3 taps[16];
+  float luma[16];
+  FOR_UNROLL (int i = 0; i < 16; i++)
+  {
+    float2 uv = (base + float2(int2(i % 4, i / 4)) - 0.5) * u_src_size.zw;
+    taps[i] = SAMPLE_TEXTURE_LEVEL(samp0, ClampUV(uv), 0.0).rgb;
+    luma[i] = dot(taps[i], float3(0.299, 0.587, 0.114));
+  }
+
+  // Accumulate the structure tensor of the nine overlapping 2x2 cells.
+  // Opposite gradients on either side of a thin line reinforce each other.
+  float3 tensor = float3(0.0, 0.0, 0.0);
+  FOR_UNROLL (int j = 0; j < 9; j++)
+  {
+    int k = (j / 3) * 4 + j % 3;
+    float a = luma[k + 5] - luma[k];
+    float b = luma[k + 1] - luma[k + 4];
+    float2 g = float2(a + b, a - b);
+    float2 w = max(1.5 - abs(float2(int2(j % 3, j / 3)) - 0.5 - f), float2(0.0, 0.0));
+    tensor += (w.x * w.y) * float3(g.x * g.x, g.x * g.y, g.y * g.y);
+  }
+
+  // The anisotropic part vanishes in flat areas and at corners.
+  float2 axis = float2(tensor.x - tensor.z, 2.0 * tensor.y) / (tensor.x + tensor.z + 0.04);
+  // Keep a sharper centre where multiple directions compete, e.g. text and fine detail.
+  float falloff = lerp(0.78, 0.66, length(axis));
+  float3 color = float3(0.0, 0.0, 0.0);
+  float total_weight = 0.0;
+  float3 lo = float3(1.0, 1.0, 1.0);
+  float3 hi = float3(0.0, 0.0, 0.0);
+  FOR_UNROLL (int n = 0; n < 16; n++)
+  {
+    float2 d = float2(int2(n % 4, n / 4)) - 1.0 - f;
+    float r2 = dot(d, d);
+    float bias = dot(axis, float2(d.x * d.x - d.y * d.y, 2.0 * d.x * d.y));
+    // Narrow the filter across an edge and extend its positive lobe along it.
+    float window = max(1.0 - 0.25 * r2, 0.0);
+    float weight = window * window * window * (1.0 - falloff * r2 - 0.32 * bias);
+    color += taps[n] * weight;
+    total_weight += weight;
+
+    // Bound the result by all but the corner texels. Using only the centre four
+    // causes visible steps along diagonals where the set changes at texel centres.
+    if (n != 0 && n != 3 && n != 12 && n != 15)
+    {
+      lo = min(lo, taps[n]);
+      hi = max(hi, taps[n]);
+    }
+  }
+
+  o_col0 = float4(clamp(color / total_weight, lo, hi), 1.0);
+})";
+
+  return std::move(ss).str();
+}
+
 std::string VideoShaderGen::GenerateDeinterlaceWeaveFragmentShader() const
 {
   std::stringstream ss;

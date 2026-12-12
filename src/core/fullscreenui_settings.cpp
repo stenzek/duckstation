@@ -5435,11 +5435,12 @@ void FullscreenUI::DrawGraphicsSettingsPage()
     Settings::DISPLAY_SECTION_NAME, "Scaling", Settings::DEFAULT_DISPLAY_SCALING, &Settings::ParseDisplayScaling,
     &Settings::GetDisplayScalingName, &Settings::GetDisplayScalingDisplayName, DisplayScalingMode::Count);
 
-  DrawEnumSetting(bsi, FSUI_ICONVSTR(ICON_FA_VIDEO, "FMV Scaling"),
-                  FSUI_VSTR("Determines the scaling algorithm used when 24-bit content is active, typically FMVs."),
-                  Settings::DISPLAY_SECTION_NAME, "Scaling24Bit", Settings::DEFAULT_DISPLAY_SCALING,
-                  &Settings::ParseDisplayScaling, &Settings::GetDisplayScalingName,
-                  &Settings::GetDisplayScalingDisplayName, DisplayScalingMode::Count);
+  DrawEnumSetting(
+    bsi, FSUI_ICONVSTR(ICON_FA_VIDEO, "FMV Scaling"),
+    FSUI_VSTR(
+      "Scales 24-bit content, usually FMVs. Edge-Directed smooths diagonal lines. Lanczos preserves fine detail."),
+    Settings::DISPLAY_SECTION_NAME, "Scaling24Bit", Settings::DEFAULT_DISPLAY_SCALING, &Settings::ParseDisplayScaling,
+    &Settings::GetDisplayScalingName, &Settings::GetDisplayScalingDisplayName, DisplayScalingMode::Count);
 
   DrawToggleSetting(bsi, FSUI_ICONVSTR(ICON_FA_ARROWS_LEFT_RIGHT_TO_LINE, "Widescreen Rendering"),
                     FSUI_VSTR("Increases the field of view from 4:3 to the chosen display aspect ratio in 3D games."),

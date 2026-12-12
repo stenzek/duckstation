@@ -274,7 +274,6 @@ TRANSLATE_NOOP("FullscreenUI", "Determines the image shown next to each game in 
 TRANSLATE_NOOP("FullscreenUI", "Determines the margin between the edge of the screen and on-screen messages.");
 TRANSLATE_NOOP("FullscreenUI", "Determines the position on the screen when black borders must be added.");
 TRANSLATE_NOOP("FullscreenUI", "Determines the rotation of the simulated TV screen.");
-TRANSLATE_NOOP("FullscreenUI", "Determines the scaling algorithm used when 24-bit content is active, typically FMVs.");
 TRANSLATE_NOOP("FullscreenUI", "Determines the size of achievement notification popups.");
 TRANSLATE_NOOP("FullscreenUI", "Determines the size of challenge/progress indicators.");
 TRANSLATE_NOOP("FullscreenUI", "Determines the size of screenshots created by DuckStation.");
@@ -745,6 +744,7 @@ TRANSLATE_NOOP("FullscreenUI", "Saves state periodically so you can rewind any m
 TRANSLATE_NOOP("FullscreenUI", "Saves supported controllers by serial or device identity so bindings survive port and connection-order changes when possible.");
 TRANSLATE_NOOP("FullscreenUI", "Scale Idle Timeout");
 TRANSLATE_NOOP("FullscreenUI", "Scaled Interlacing");
+TRANSLATE_NOOP("FullscreenUI", "Scales 24-bit content, usually FMVs. Edge-Directed smooths diagonal lines. Lanczos preserves fine detail.");
 TRANSLATE_NOOP("FullscreenUI", "Scales line skipping in interlaced rendering to the internal resolution, making it less noticeable. Usually safe to enable.");
 TRANSLATE_NOOP("FullscreenUI", "Scaling");
 TRANSLATE_NOOP("FullscreenUI", "Scan For New Games");
