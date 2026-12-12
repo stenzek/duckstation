@@ -147,15 +147,49 @@
     </widget>
    </item>
    <item>
-    <widget class="QGroupBox" name="groupBox">
+    <widget class="QGroupBox" name="rewindGroup">
      <property name="title">
       <string>Rewind</string>
      </property>
-     <layout class="QGridLayout" name="gridLayout_3" columnstretch="1,1">
+     <layout class="QGridLayout" name="rewindLayout" columnstretch="1,1">
+      <item row="0" column="0">
+       <widget class="QCheckBox" name="rewindEnable">
+        <property name="text">
+         <string>Enable Rewinding</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="1">
+       <widget class="QCheckBox" name="useSoftwareRendererForMemoryStates">
+        <property name="text">
+         <string>Use Software Renderer (Low VRAM Mode)</string>
+        </property>
+       </widget>
+      </item>
       <item row="1" column="0">
-       <widget class="QLabel" name="label_2">
+       <widget class="QLabel" name="rewindSaveFrequencyLabel">
         <property name="text">
          <string>Rewind Save Frequency:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="1">
+       <widget class="QDoubleSpinBox" name="rewindSaveFrequency">
+        <property name="suffix">
+         <string> Seconds</string>
+        </property>
+        <property name="maximum">
+         <double>3600.000000000000000</double>
+        </property>
+        <property name="singleStep">
+         <double>0.100000000000000</double>
+        </property>
+       </widget>
+      </item>
+      <item row="2" column="0">
+       <widget class="QLabel" name="rewindSaveSlotsLabel">
+        <property name="text">
+         <string>Rewind Buffer Size:</string>
         </property>
        </widget>
       </item>
@@ -176,40 +210,6 @@
        <widget class="QLabel" name="rewindSummary">
         <property name="wordWrap">
          <bool>true</bool>
-        </property>
-       </widget>
-      </item>
-      <item row="2" column="0">
-       <widget class="QLabel" name="label">
-        <property name="text">
-         <string>Rewind Buffer Size:</string>
-        </property>
-       </widget>
-      </item>
-      <item row="1" column="1">
-       <widget class="QDoubleSpinBox" name="rewindSaveFrequency">
-        <property name="suffix">
-         <string> Seconds</string>
-        </property>
-        <property name="maximum">
-         <double>3600.000000000000000</double>
-        </property>
-        <property name="singleStep">
-         <double>0.100000000000000</double>
-        </property>
-       </widget>
-      </item>
-      <item row="0" column="0">
-       <widget class="QCheckBox" name="rewindEnable">
-        <property name="text">
-         <string>Enable Rewinding</string>
-        </property>
-       </widget>
-      </item>
-      <item row="0" column="1">
-       <widget class="QCheckBox" name="useSoftwareRendererForMemoryStates">
-        <property name="text">
-         <string>Use Software Renderer (Low VRAM Mode)</string>
         </property>
        </widget>
       </item>

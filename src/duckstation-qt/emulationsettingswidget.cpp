@@ -219,6 +219,11 @@ void EmulationSettingsWidget::updateRewind()
   m_ui.rewindEnable->setEnabled(!runahead_enabled);
   m_ui.runaheadForAnalogInput->setEnabled(runahead_enabled);
   m_ui.useSoftwareRendererForMemoryStates->setEnabled(rewind_active);
+  m_ui.rewindSaveFrequencyLabel->setEnabled(rewind_active);
+  m_ui.rewindSaveFrequency->setEnabled(rewind_active);
+  m_ui.rewindSaveSlotsLabel->setEnabled(rewind_active);
+  m_ui.rewindSaveSlots->setEnabled(rewind_active);
+  m_ui.rewindSummary->setEnabled(rewind_active);
 
   if (rewind_active)
   {
@@ -259,8 +264,6 @@ void EmulationSettingsWidget::updateRewind()
         tr("Rewind for %n frame(s), lasting %1 second(s) will require %2 of RAM.", "", frames)
           .arg(duration)
           .arg(QtUtils::StringViewToQString(Host::FormatByteSize(ram_usage))));
-    m_ui.rewindSaveFrequency->setEnabled(true);
-    m_ui.rewindSaveSlots->setEnabled(true);
   }
   else
   {
@@ -274,7 +277,5 @@ void EmulationSettingsWidget::updateRewind()
       m_ui.rewindSummary->setText(
         tr("Rewind is not enabled. Please note that enabling rewind may significantly increase system requirements."));
     }
-    m_ui.rewindSaveFrequency->setEnabled(false);
-    m_ui.rewindSaveSlots->setEnabled(false);
   }
 }
