@@ -4767,7 +4767,7 @@ void GPU_HW::UpdateDisplay(const GPUBackendUpdateDisplayCommand* cmd)
       VideoPresenter::SetDisplayTexture(postfx_output, postfx_output->GetRect());
     }
 
-    if (g_gpu_settings.display_24bit_chroma_smoothing)
+    if (cmd->display_24bit && g_gpu_settings.display_24bit_chroma_smoothing)
     {
       if (VideoPresenter::ApplyChromaSmoothing())
       {
