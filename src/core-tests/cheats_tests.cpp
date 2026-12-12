@@ -423,6 +423,30 @@ TEST(Cheats, ForceFullRAMMappingAlias)
   EXPECT_FALSE(codes[4].override_ram_size.has_value());
 }
 
+TEST(Cheats, CPUOverclockOverrideUsesHighestClock)
+{
+  const Settings old_settings = g_settings;
+  const ScopedGuard restore_settings([&old_settings]() { g_settings = old_settings; });
+
+  for (const auto& clocks : {std::array{150u, 200u}, std::array{200u, 150u}})
+  {
+    g_settings.SetCPUOverclockPercent(250);
+    g_settings.cpu_overclock_enable = false;
+    g_settings.UpdateOverclockActive();
+    for (const u32 percent : clocks)
+    {
+      Cheats::CodeMetadata metadata = MakeMetadata(Cheats::CodeType::Gameshark);
+      metadata.override_cpu_overclock = percent;
+      Error error;
+      auto code = Cheats::ParseCode(std::move(metadata), "80010000 0001\n", &error);
+      ASSERT_NE(code, nullptr) << error.GetDescription();
+      code->ApplySettingOverrides();
+    }
+    EXPECT_TRUE(g_settings.cpu_overclock_active);
+    EXPECT_EQ(g_settings.GetCPUOverclockPercent(), 200u);
+  }
+}
+
 TEST(Cheats, VRAMSizeOverride)
 {
   const Settings old_settings = g_settings;

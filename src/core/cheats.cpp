@@ -322,7 +322,9 @@ void Cheats::CheatCode::ApplySettingOverrides()
             Settings::GetForceVideoTimingDisplayName(m_metadata.override_video_timing.value()), GetName());
     g_settings.gpu_force_video_timing = m_metadata.override_video_timing.value();
   }
-  if (m_metadata.override_cpu_overclock.has_value() && !g_settings.cpu_overclock_active)
+  if (m_metadata.override_cpu_overclock.has_value() &&
+      m_metadata.override_cpu_overclock.value() >
+        (g_settings.cpu_overclock_active ? g_settings.GetCPUOverclockPercent() : 100u))
   {
     DEV_LOG("Setting CPU overclock to {} from {} patch.", m_metadata.override_cpu_overclock.value(), GetName());
     g_settings.SetCPUOverclockPercent(m_metadata.override_cpu_overclock.value());
