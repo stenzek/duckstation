@@ -1096,9 +1096,11 @@ bool PostProcessing::SlangShader::ParsePresetPass(std::string_view preset_path, 
 
   // OUTPUT SCALE
 
-  // Defaults to source scale.
-  pass.output_scale[0] = {ScaleType::Source, 1.0f};
-  pass.output_scale[1] = {ScaleType::Source, 1.0f};
+  // Defaults to source scale, except for the last pass, which is drawn at viewport size if no scale is specified.
+  const bool default_to_viewport = (is_final_pass && !parser.ContainsIndexedValue("scale_type_x", idx) &&
+                                    !parser.ContainsIndexedValue("scale_type_y", idx));
+  pass.output_scale[0] = {default_to_viewport ? ScaleType::Viewport : ScaleType::Source, 1.0f};
+  pass.output_scale[1] = pass.output_scale[0];
 
   for (u32 i = 0; i < 2; i++)
   {
