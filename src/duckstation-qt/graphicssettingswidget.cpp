@@ -466,7 +466,7 @@ GraphicsSettingsWidget::GraphicsSettingsWidget(SettingsWindow* dialog, QWidget* 
     m_ui.force43For24Bit, tr("Force 4:3 For FMVs"), tr("Unchecked"),
     tr("Switches back to 4:3 display aspect ratio when displaying 24-bit content, usually FMVs."));
   dialog->registerWidgetHelp(m_ui.chromaSmoothingFor24Bit, tr("FMV Chroma Smoothing"), tr("Unchecked"),
-                             tr("Smooths out blockyness between colour transitions in 24-bit content, usually FMVs."));
+                             tr("Smooths blocky colour transitions in 24-bit content while preserving sharp outlines."));
   dialog->registerWidgetHelp(
     m_ui.forceRoundedTexcoords, tr("Round Upscaled Texture Coordinates"), tr("Unchecked"),
     tr("Rounds texture coordinates instead of flooring when upscaling. Can fix misaligned textures in some games, but "

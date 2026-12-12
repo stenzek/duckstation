@@ -386,22 +386,43 @@ float3 SampleVRAMAverage2x2(uint2 icoords)
   ss << R"(
 {
   uint2 icoords = uint2(v_pos.xy) + u_sample_offset;
-  int2 base = int2(icoords) - 1;
-  uint2 low = uint2(max(base & ~1, int2(0, 0)));
-  uint2 high = min(low + 2u, u_clamp_size);
-  float2 coeff = vec2(base & 1) * 0.5 + 0.25;
-
   float3 p = LOAD_TEXTURE(samp0, int2(icoords), 0).rgb;
+  float y = RGBToYUV(p).x;
+  int2 clip_min = int2(u_sample_offset);
+  int2 clip_max = int2(u_clamp_size);
+  if (clip_max.x <= clip_min.x || clip_max.y <= clip_min.y)
+  {
+    o_col0 = float4(p, 1.0);
+    return;
+  }
+
+  // Clamp both footprints independently, including the second texel of each pair.
+  int2 base = int2(icoords) - 1;
+  int2 grid = base & ~1;
+  int2 last = clip_max - 1;
+  uint2 low = uint2(clamp(grid, clip_min, last));
+  uint2 high = uint2(clamp(grid + 2, clip_min, last));
+  float2 coeff = float2(base & 1) * 0.5 + 0.25;
+
   float3 p00 = SampleVRAMAverage2x2(low);
   float3 p01 = SampleVRAMAverage2x2(uint2(low.x, high.y));
   float3 p10 = SampleVRAMAverage2x2(uint2(high.x, low.y));
   float3 p11 = SampleVRAMAverage2x2(high);
 
-  float3 s = lerp(lerp(p00, p10, coeff.x),
-                  lerp(p01, p11, coeff.x),
-                  coeff.y);
+  // Guide the bilinear weights with full-resolution luma. Keep some contribution
+  // from every sample so fine luma detail cannot switch the colour abruptly.
+  float4 luma = float4(RGBToYUV(p00).x, RGBToYUV(p10).x, RGBToYUV(p01).x, RGBToYUV(p11).x);
+  float4 weights = float4(1.0 - coeff.x, coeff.x, 1.0 - coeff.x, coeff.x) *
+                   float4(1.0 - coeff.y, 1.0 - coeff.y, coeff.y, coeff.y);
 
-  float y = RGBToYUV(p).x;
+  // Fall back to bilinear if all four averages are far from the pixel's luma.
+  float4 diff = abs(luma - y) * 255.0;
+  float closest = min(min(diff.x, diff.y), min(diff.z, diff.w));
+  float confidence = 1.0 - smoothstep(12.0, 40.0, closest);
+  weights *= 1.0 - 0.85 * confidence * smoothstep(12.0, 64.0, diff);
+  float3 s = (p00 * weights.x + p10 * weights.y + p01 * weights.z + p11 * weights.w) /
+             dot(weights, float4(1.0, 1.0, 1.0, 1.0));
+
   float2 uv = RGBToYUV(s).yz;
   o_col0 = float4(YUVToRGB(float3(y, uv)), 1.0);
 }

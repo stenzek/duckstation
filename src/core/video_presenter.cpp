@@ -553,7 +553,9 @@ bool VideoPresenter::CompileDisplayPipelines(bool display, bool deinterlace, boo
   if (chroma_smoothing)
   {
     s_locals.chroma_smoothing_pipeline.reset();
-    g_gpu_device->RecycleTexture(std::move(s_locals.chroma_smoothing_texture));
+    // A paused frame may still be using the filter output.
+    if (s_locals.display_texture != s_locals.chroma_smoothing_texture.get())
+      g_gpu_device->RecycleTexture(std::move(s_locals.chroma_smoothing_texture));
 
     if (g_gpu_settings.display_24bit_chroma_smoothing)
     {
@@ -1436,7 +1438,7 @@ bool VideoPresenter::ApplyChromaSmoothing()
   g_gpu_device->SetTextureSampler(0, s_locals.display_texture, g_gpu_device->GetNearestSampler());
   g_gpu_device->SetViewportAndScissor(0, 0, width, height);
 
-  const u32 uniforms[] = {x, y, width - 1, height - 1};
+  const u32 uniforms[] = {x, y, x + width - 1, y + height - 1};
   g_gpu_device->DrawWithPushConstants(3, 0, uniforms, sizeof(uniforms));
 
   s_locals.chroma_smoothing_texture->MakeReadyForSampling();

@@ -5476,7 +5476,7 @@ void FullscreenUI::DrawGraphicsSettingsPage()
     Settings::DISPLAY_SECTION_NAME, "Force4_3For24Bit", false);
 
   DrawToggleSetting(bsi, FSUI_ICONVSTR(ICON_FA_PAINT_ROLLER, "FMV Chroma Smoothing"),
-                    FSUI_VSTR("Smooths out blockyness between colour transitions in 24-bit content, usually FMVs."),
+                    FSUI_VSTR("Smooths blocky colour transitions in 24-bit content while preserving sharp outlines."),
                     Settings::GPU_SECTION_NAME, "ChromaSmoothing24Bit", false);
 
   MenuHeading(FSUI_VSTR("Advanced Display Options"));
