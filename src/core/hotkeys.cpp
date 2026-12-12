@@ -428,8 +428,6 @@ static constexpr const HotkeyInfo s_hotkey_list[] = {
    [](InputButtonEvent event) {
      if (event == InputButtonEvent::Released && System::IsValid())
      {
-       System::ClearMemorySaveStates(true, true);
-
        // This is pretty yikes, if PGXP was off we'll have already disabled all the dependent settings.
        g_settings.gpu_pgxp_enable = !g_settings.gpu_pgxp_enable;
        {
@@ -450,6 +448,9 @@ static constexpr const HotkeyInfo s_hotkey_list[] = {
          CPU::PGXP::Initialize();
        else
          CPU::PGXP::Shutdown();
+
+       // PGXP state is included in runahead states, so this must come after toggling it
+       System::ClearMemorySaveStates(true, true);
 
        // we need to recompile all blocks if pgxp is toggled on/off
        CPU::CodeCache::Reset();
