@@ -121,7 +121,7 @@ CONSTANT int KERNEL_SIZE = 3;
 CONSTANT float PI = 3.14159265359;
 
 float lanczos(float x)
- {
+{
   x = abs(x);
 
   float px = PI * x;
@@ -139,25 +139,44 @@ float lanczos(float x)
   float2 pixel = v_tex0 * u_params.xy;
   float2 src_pixel = pixel * u_params.zw;
   float2 src = floor(src_pixel - 0.5) + 0.5;
-    
+
+  // src_pixel - src is in [0, 1), so the tap at -KERNEL_SIZE always has zero weight.
+  // Each axis weight is shared by a whole row or column.
+  const int first_tap = 1 - KERNEL_SIZE;
+  float2 weights[2 * KERNEL_SIZE];
+  FOR_UNROLL (int k = first_tap; k <= KERNEL_SIZE; k++)
+  {
+    float2 delta = src_pixel - (src + float(k));
+    weights[k - first_tap] = float2(lanczos(delta.x), lanczos(delta.y));
+  }
+
   float3 color = float3(0.0, 0.0, 0.0);
   float total_weight = 0.0;
-    
-  for (int i = -KERNEL_SIZE; i <= KERNEL_SIZE; i++)
+  float3 local_min = float3(1.0, 1.0, 1.0);
+  float3 local_max = float3(0.0, 0.0, 0.0);
+
+  FOR_UNROLL (int i = first_tap; i <= KERNEL_SIZE; i++)
   {
-    for (int j = -KERNEL_SIZE; j <= KERNEL_SIZE; j++)
+    FOR_UNROLL (int j = first_tap; j <= KERNEL_SIZE; j++)
     {
       float2 offset = float2(int2(i, j));
       float2 sample_pos = (src + offset) * u_src_size.zw;
-      float2 dxdy = src_pixel - (src + offset);
-      float weight = lanczos(dxdy.x) * lanczos(dxdy.y);
-            
-      color += SAMPLE_TEXTURE_LEVEL(samp0, ClampUV(sample_pos), 0.0).rgb * weight;
+      float weight = weights[i - first_tap].x * weights[j - first_tap].y;
+      float3 tap = SAMPLE_TEXTURE_LEVEL(samp0, ClampUV(sample_pos), 0.0).rgb;
+
+      // Bound the result by the four texels surrounding the sample position.
+      if (i >= 0 && i <= 1 && j >= 0 && j <= 1)
+      {
+        local_min = min(local_min, tap);
+        local_max = max(local_max, tap);
+      }
+
+      color += tap * weight;
       total_weight += weight;
     }
   }
-    
-  o_col0 = float4(color / total_weight, 1.0);
+
+  o_col0 = float4(clamp(color / total_weight, local_min, local_max), 1.0);
 })";
 
   return std::move(ss).str();
