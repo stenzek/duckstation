@@ -1919,11 +1919,14 @@ System::BootResult System::BootSystem(SystemBootParameters parameters, Error* er
   s_state.gpu_dump_player = std::move(gpu_dump);
   Host::OnSystemStarting();
   FullscreenUI::OnSystemStarting();
-  Achievements::OnSystemStarting(parameters.disable_achievements_hardcore_mode);
 
-  // Also reapplies settings after OnSystemStarting(), so newly-enabled hardcore-mode restrictions
-  // are picked up before Initialize().
+ // Update running game, this will apply settings as well.
   UpdateRunningGame(disc ? disc->GetPath() : parameters.path, disc.get(), true);
+
+  // Handle per-game hardcode. This has to come after UpdateRunningGame.
+  Achievements::OnSystemStarting(parameters.disable_achievements_hardcore_mode);
+  if (Achievements::IsHardcoreModeActive())
+    ApplySettings(false);
 
   // Determine console region. Has to be done here, because gamesettings can override it.
   s_state.region = (g_settings.region == ConsoleRegion::Auto) ? auto_console_region : g_settings.region;
