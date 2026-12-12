@@ -135,13 +135,12 @@ private:
                                                       GPUTexture* input_color) const;
 
   void BindPassUniforms(const Pass& pass, u8* const push_constant_data, GPUTexture* original_color,
-                        GPUTexture* input_color, GSVector2i output_size, GSVector4i final_rect, s32 orig_width,
-                        s32 orig_height, s32 native_width, s32 native_height, u32 target_width, u32 target_height,
-                        float time, u32 current_subframe, u32 total_subframes);
+                        GPUTexture* input_color, GSVector2i output_size, u32 current_subframe, u32 total_subframes);
 
   std::vector<Texture> m_textures;
   std::vector<Pass> m_passes;
   AliasMap m_aliases;
+  GSVector2i m_viewport_size = GSVector2i::zero();
   u32 m_frame_count = 0;
 
   std::vector<std::unique_ptr<GPUTexture>> m_original_history_textures;

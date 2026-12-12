@@ -1828,6 +1828,7 @@ std::optional<PostProcessing::SlangShader::Uniform> PostProcessing::SlangShader:
   static constexpr const BuiltinUniformEntry builtins[] = {
     {"MVP", BuiltinUniform::MVP, 64},
     {"OutputSize", BuiltinUniform::OutputSize, 16},
+    {"FinalViewportSize", BuiltinUniform::FinalViewportSize, 16},
     {"ViewportSize", BuiltinUniform::FinalViewportSize, 16},
     {"FrameCount", BuiltinUniform::FrameCount, 4},
     {"FrameDirection", BuiltinUniform::FrameDirection, 4},
@@ -2041,6 +2042,8 @@ GPUPresentResult PostProcessing::SlangShader::Apply(GPUTexture* original_color, 
   g_gpu_device->UploadVertexBuffer(vertices[vbuf_index].data(), sizeof(SlangShaderVertex),
                                    static_cast<u32>(vertices[0].size()), &base_vertex);
 
+  // Stages after the first process the full target, including any padding added by the first stage.
+  const GSVector4i viewport = m_viewport_size.eq(final_rect.rsize()) ? final_rect : GSVector4i::loadh(m_viewport_size);
   GPUTexture* last_framebuffer = nullptr;
   for (size_t i = 0; i < m_passes.size(); i++)
   {
@@ -2066,13 +2069,13 @@ GPUPresentResult PostProcessing::SlangShader::Apply(GPUTexture* original_color, 
     // because pillarboxes aren't post-processed with slang.
     GPUTexture* const framebuffer = m_textures[static_cast<size_t>(pass.output_texture_id)].texture.get();
     if (i == (m_passes.size() - 1) && !output_texture.needs_feedback && framebuffer->GetWidth() == target_width &&
-        framebuffer->GetHeight() == target_height)
+        framebuffer->GetHeight() == target_height && viewport.eq(GSVector4i::loadh(framebuffer->GetSizeVec())))
     {
       // last pass, can write directly to final target
       GL_INS("Last pass writing directly to final target");
 
       last_framebuffer = final_target;
-      if (const GPUPresentResult pres = bind_final_target(final_target, final_rect); pres != GPUPresentResult::OK)
+      if (const GPUPresentResult pres = bind_final_target(final_target, viewport); pres != GPUPresentResult::OK)
         return pres;
     }
     else
@@ -2089,8 +2092,7 @@ GPUPresentResult PostProcessing::SlangShader::Apply(GPUTexture* original_color, 
       g_gpu_device->SetTextureSampler(static_cast<u32>(j), textures[j], samplers[j]);
 
     alignas(VECTOR_ALIGNMENT) u8 push_constant_data[MAX_PUSH_CONSTANT_SIZE];
-    BindPassUniforms(pass, push_constant_data, original_color, input_color, output_size, final_rect, orig_width,
-                     orig_height, native_width, native_height, target_width, target_height, time, current_subframe,
+    BindPassUniforms(pass, push_constant_data, original_color, input_color, output_size, current_subframe,
                      total_subframes);
     if (pass.push_constants_size > 0)
       g_gpu_device->DrawWithPushConstants(4, base_vertex, push_constant_data, pass.push_constants_size);
@@ -2107,13 +2109,13 @@ GPUPresentResult PostProcessing::SlangShader::Apply(GPUTexture* original_color, 
   // blit pass if required
   if (last_framebuffer != final_target)
   {
-    GL_SCOPE_FMT("Blit {} to target: {}", last_framebuffer->GetSizeVec(), final_rect);
+    GL_SCOPE_FMT("Blit {} to target: {}", last_framebuffer->GetSizeVec(), viewport);
 
     last_framebuffer->MakeReadyForSampling();
-    if (const GPUPresentResult pres = bind_final_target(final_target, final_rect); pres != GPUPresentResult::OK)
+    if (const GPUPresentResult pres = bind_final_target(final_target, viewport); pres != GPUPresentResult::OK)
       return pres;
 
-    g_gpu_device->SetViewportAndScissor(final_rect);
+    g_gpu_device->SetViewportAndScissor(viewport);
     g_gpu_device->SetPipeline(m_output_blit_pipeline.get());
     g_gpu_device->SetTextureSampler(0, last_framebuffer, g_gpu_device->GetNearestSampler());
     g_gpu_device->Draw(4, 0);
@@ -2145,6 +2147,8 @@ bool PostProcessing::SlangShader::ResizeTargets(u32 source_width, u32 source_hei
         DefaultCaseIsUnreachable();
     }
   };
+
+  m_viewport_size = GSVector2i(viewport_width, viewport_height);
 
   u32 prev_width = source_width;
   u32 prev_height = source_height;
@@ -2272,10 +2276,7 @@ std::tuple<GPUTexture*, GPUSampler*> PostProcessing::SlangShader::GetTextureByID
 
 void PostProcessing::SlangShader::BindPassUniforms(const Pass& pass, u8* const push_constant_data,
                                                    GPUTexture* original_color, GPUTexture* input_color,
-                                                   GSVector2i output_size, GSVector4i final_rect, s32 orig_width,
-                                                   s32 orig_height, s32 native_width, s32 native_height,
-                                                   u32 target_width, u32 target_height, float time,
-                                                   u32 current_subframe, u32 total_subframes)
+                                                   GSVector2i output_size, u32 current_subframe, u32 total_subframes)
 {
   GL_INS_FMT("Uniform buffer: {} bytes", pass.uniforms_size);
   GL_INS_FMT("Push constants: {} bytes", pass.push_constants_size);
@@ -2305,7 +2306,7 @@ void PostProcessing::SlangShader::BindPassUniforms(const Pass& pass, u8* const p
 
         case BuiltinUniform::FinalViewportSize:
         {
-          const GSVector2 v = GSVector2(GSVector2i(target_width, target_height));
+          const GSVector2 v = GSVector2(m_viewport_size);
           GSVector4::store<false>(dst, GSVector4::xyxy(v, GSVector2::cxpr(1.0f, 1.0f) / v));
         }
         break;
