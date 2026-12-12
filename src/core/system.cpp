@@ -106,6 +106,8 @@ namespace System {
 static constexpr float PRE_FRAME_SLEEP_UPDATE_INTERVAL = 1.0f;
 static constexpr double VSYNC_PRESENT_MARGIN_MS = 2.0; // Initial target gap between a frame's present time and vblank.
 static constexpr double VSYNC_PRESENT_MARGIN_STEP_MS = 1.0; // Margin increase for each missed vblank.
+static constexpr u32 VSYNC_MISS_PENALTY = 30;               // Added for each vblank missed at the maximum margin.
+static constexpr u32 VSYNC_MISS_LIMIT = 300;                // Switches to mailbox at this value, drops by 1 per frame.
 static constexpr double VSYNC_PHASE_LOCK_TIMEOUT = 1.0;     // Ignore vblank times older than this, in seconds.
 static constexpr const char FALLBACK_EXE_NAME[] = "PSX.EXE";
 static constexpr u32 MAX_SKIPPED_DUPLICATE_FRAME_COUNT = 2; // 20fps minimum
@@ -257,7 +259,9 @@ struct StateVars
   bool pre_frame_sleep = false;
   bool vsync_phase_lock = false;
   bool vsync_phase_snap = false;
+  bool vsync_mailbox_fallback = false; // FIFO can't keep up, use mailbox until the system is shut down.
   u32 vsync_missed_vblank_count = 0;
+  u32 vsync_miss_score = 0;
   u32 vsync_presents_per_frame = 1; // Host refreshes per frame when syncing to host.
   Timer::Value vsync_present_margin = 0;
 
@@ -2229,6 +2233,7 @@ void System::DestroySystem()
   s_state.bios_image_info = nullptr;
   s_state.exe_override = {};
   s_state.boot_mode = BootMode::None;
+  s_state.vsync_mailbox_fallback = false;
 
   s_state.state = State::Shutdown;
 
@@ -2660,6 +2665,10 @@ void System::LockThrottlerToVBlank(Timer::Value current_time)
   // refresh. Frames which were presented late, e.g. because emulation or rendering took too long, don't count, since a
   // larger margin wouldn't have helped them. It resets when the speed limiter settings are updated.
   //
+  // If frames keep missing with the largest margin, the GPU can't finish them in time. Since a blocking present also
+  // stops the next frame from being rendered until this one is displayed, that halves the frame rate, even when the GPU
+  // could keep up with frames overlapping. So we switch to mailbox, which doesn't block, unless the user disabled it.
+  //
   // Only enabled when syncing to host (the periods must match), with optimal frame pacing (we need present_time), and
   // with vsync enabled (we need blocking presents for vblank times).
 
@@ -2681,12 +2690,29 @@ void System::LockThrottlerToVBlank(Timer::Value current_time)
   if (missed_vblank_count != s_state.vsync_missed_vblank_count)
   {
     s_state.vsync_missed_vblank_count = missed_vblank_count;
+    if (s_state.vsync_present_margin >= static_cast<Timer::Value>(period / 4))
+    {
+      s_state.vsync_miss_score += VSYNC_MISS_PENALTY;
+      if (s_state.vsync_miss_score >= VSYNC_MISS_LIMIT && !s_state.vsync_mailbox_fallback &&
+          g_settings.display_mailbox_presentation == SettingOverrideMode::Automatic)
+      {
+        WARNING_LOG("Frames are repeatedly missing vblank with FIFO, requesting Mailbox.");
+        s_state.vsync_mailbox_fallback = true;
+        UpdateDisplayVSync();
+        return;
+      }
+    }
+
     s_state.vsync_present_margin =
       std::max(s_state.vsync_present_margin,
                std::min(s_state.vsync_present_margin + Timer::ConvertMillisecondsToValue(VSYNC_PRESENT_MARGIN_STEP_MS),
                         static_cast<Timer::Value>(period / 4)));
     DEV_LOG("Frame missed vblank, increasing present margin to {:.2f} ms",
             Timer::ConvertValueToMilliseconds(s_state.vsync_present_margin));
+  }
+  else if (s_state.vsync_miss_score > 0)
+  {
+    s_state.vsync_miss_score--;
   }
 
   // Frames are presented at the next frame time, we want that to be just before vblank. Any vblank works as a
@@ -4129,6 +4155,7 @@ void System::UpdateSpeedLimiterState()
   // Throttler is only locked to vblank when the frame rate matches the host refresh rate.
   s_state.vsync_phase_lock = (s_state.syncing_to_host && s_state.optimal_frame_pacing && g_settings.display_vsync);
   s_state.vsync_missed_vblank_count = VideoPresenter::GetMissedVBlankCount();
+  s_state.vsync_miss_score = 0;
   s_state.vsync_present_margin = Timer::ConvertMillisecondsToValue(VSYNC_PRESENT_MARGIN_MS);
 
   VERBOSE_LOG("Target speed: {}%", s_state.target_speed * 100.0f);
@@ -4204,8 +4231,11 @@ GPUVSyncMode System::GetEffectiveVSyncMode()
   if (!g_settings.display_vsync)
     return GPUVSyncMode::Disabled;
 
-  if (g_settings.display_mailbox_presentation == SettingOverrideMode::Enabled)
+  if (g_settings.display_mailbox_presentation == SettingOverrideMode::Enabled ||
+      (g_settings.display_mailbox_presentation == SettingOverrideMode::Automatic && s_state.vsync_mailbox_fallback))
+  {
     return GPUVSyncMode::Mailbox;
+  }
 
   // If there's no VM, or we're using vsync for timing, then we always use double-buffered (blocking).
   // Try to keep the same present mode whether we're running or not, since it'll avoid flicker.
