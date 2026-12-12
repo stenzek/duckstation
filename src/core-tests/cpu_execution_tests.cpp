@@ -1494,6 +1494,55 @@ TEST_P(CPUMemoryExecution, InlineScratchpadRAMFallbackGTETiming)
   }
 }
 
+TEST_P(CPUMemoryExecution, FastmemBackpatchesLaterAccessesWithSameBase)
+{
+  if (GetParam() != CPUExecutionMode::Recompiler)
+    GTEST_SKIP() << "Checks recompiler fastmem backpatches.";
+
+  using CPU::CodeCache::FastmemFaultFlags;
+  using CPU::CodeCache::GetFastmemFaultFlags;
+  for (const CPUFastmemMode mode : FASTMEM_MODES)
+  {
+    if (mode == CPUFastmemMode::Disabled)
+      continue;
+
+    for (const u32 address : {u32(CPU::SCRATCHPAD_ADDR), 0xBF801070u}) // I_STAT
+    {
+      SCOPED_TRACE(Settings::GetCPUFastmemModeName(mode));
+      SCOPED_TRACE(address);
+      ResetMemory(CPURAMSize::Default, mode);
+      g_settings.cpu_recompiler_memory_exceptions = false;
+      CPU::g_state.regs.r[8] = RAM_TEST_ADDR;
+      CPU::g_state.regs.r[9] = RAM_TEST_ADDR;
+
+      // Exit before the remaining accesses so only lookahead can have recorded faults for them.
+      Program prog;
+      prog.Emit(lw(Reg::T2, 4, Reg::T0));
+      prog.Emit(sb(Reg::R0, static_cast<s16>(ADDR_EXIT), Reg::AT));
+      prog.Emit(sw(Reg::T2, 0, Reg::T0));
+      prog.Emit(sw(Reg::T2, 0, Reg::T1));
+      prog.Emit(sw(Reg::T2, 0x1000, Reg::T0));
+      prog.Emit(lw(Reg::T0, 0, Reg::T1));
+      prog.Emit(lw(Reg::T2, 0, Reg::T0)); // Still uses the old base.
+      prog.Emit(lw(Reg::T2, 0, Reg::T0));
+      prog.Run();
+
+      CPU::g_state.regs.r[8] = address;
+      CPU::SetPC(PROGRAM_BASE);
+      CPU::Execute();
+
+      const FastmemFaultFlags expected =
+        address == CPU::SCRATCHPAD_ADDR ? FastmemFaultFlags::Scratchpad : FastmemFaultFlags::Other;
+      EXPECT_EQ(GetFastmemFaultFlags(PROGRAM_BASE + 4), expected);
+      EXPECT_EQ(GetFastmemFaultFlags(PROGRAM_BASE + 12), expected);
+      EXPECT_EQ(GetFastmemFaultFlags(PROGRAM_BASE + 16), FastmemFaultFlags::None);
+      EXPECT_EQ(GetFastmemFaultFlags(PROGRAM_BASE + 20), FastmemFaultFlags::None);
+      EXPECT_EQ(GetFastmemFaultFlags(PROGRAM_BASE + 28), expected);
+      EXPECT_EQ(GetFastmemFaultFlags(PROGRAM_BASE + 32), FastmemFaultFlags::None);
+    }
+  }
+}
+
 TEST_P(CPUMemoryExecution, ScratchpadAccessesAcrossFaultAndRecompile)
 {
   struct Case

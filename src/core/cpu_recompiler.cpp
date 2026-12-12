@@ -1298,9 +1298,9 @@ void CPU::Recompiler::Recompiler::AddLoadStoreInfo(void* code_address, u32 code_
       gpr_bitmask |= (1u << i);
   }
 
-  CPU::CodeCache::AddLoadStoreInfo(code_address, code_size, m_current_instruction_pc, m_block->pc, m_cycles,
-                                   gpr_bitmask, static_cast<u8>(address_register), static_cast<u8>(data_register), size,
-                                   is_signed, is_load);
+  CPU::CodeCache::AddLoadStoreInfo(code_address, code_size, m_current_instruction_pc, m_block->pc, iinfo->base_version,
+                                   m_cycles, gpr_bitmask, static_cast<u8>(address_register),
+                                   static_cast<u8>(data_register), size, is_signed, is_load);
 }
 
 void CPU::Recompiler::Recompiler::CompileInstruction()

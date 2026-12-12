@@ -46,6 +46,7 @@ struct InstructionInfo
   bool is_load_delay_slot : 1;
   bool is_last_instruction : 1;
   bool has_load_delay : 1;
+  u8 base_version : 7; // Zero disables lookahead for this access.
 
   u8 reg_flags[static_cast<u8>(Reg::count)];
   // Reg write_reg[3];
@@ -188,6 +189,7 @@ struct LoadstoreBackpatchInfo
   u32 guest_pc;
   u32 guest_block;
   u8 code_size;
+  u8 base_version;
 
   MemoryAccessSize AccessSize() const { return static_cast<MemoryAccessSize>(size); }
   u32 AccessSizeInBytes() const { return 1u << size; }
@@ -251,9 +253,9 @@ const void* CreateBlockLink(Block* from_block, void* code, u32 newpc);
 const void* CreateSelfBlockLink(Block* block, void* code, const void* block_start);
 
 void AddLoadStoreInfo(void* code_address, u32 code_size, u32 guest_pc, const void* thunk_address);
-void AddLoadStoreInfo(void* code_address, u32 code_size, u32 guest_pc, u32 guest_block, TickCount cycles,
-                      u32 gpr_bitmask, u8 address_register, u8 data_register, MemoryAccessSize size, bool is_signed,
-                      bool is_load);
+void AddLoadStoreInfo(void* code_address, u32 code_size, u32 guest_pc, u32 guest_block, u8 base_version,
+                      TickCount cycles, u32 gpr_bitmask, u8 address_register, u8 data_register, MemoryAccessSize size,
+                      bool is_signed, bool is_load);
 FastmemFaultFlags GetFastmemFaultFlags(u32 guest_pc);
 
 u32 EmitASMFunctions(void* code, u32 code_size);

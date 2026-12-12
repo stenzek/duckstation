@@ -44,6 +44,7 @@ LOG_CHANNEL(CodeCache);
 
 namespace CPU::CodeCache {
 
+using BackpatchMap = std::map<void*, LoadstoreBackpatchInfo, std::less<>>;
 using PageProtectionArray = std::array<PageProtectionInfo, Bus::RAM_MAX_CODE_PAGE_COUNT>;
 using BlockInstructionInfoPair = std::pair<Instruction, InstructionInfo>;
 using BlockInstructionList = std::vector<BlockInstructionInfoPair>;
@@ -116,7 +117,9 @@ static void JITWriteProtect(bool enabled);
 static void CompileASMFunctions();
 static bool CompileBlock(Block* block);
 static PageFaultHandler::HandlerResult HandleFastmemException(void* exception_pc, void* fault_address, bool is_write);
-static void BackpatchLoadStore(void* host_pc, const LoadstoreBackpatchInfo& info, bool inline_scratchpad);
+static void BackpatchLoadStore(BackpatchMap::iterator iter, FastmemFaultFlags type);
+static void BackpatchLaterLoadStores(const Block* block, BackpatchMap::iterator iter, FastmemFaultFlags type,
+                                     u32 offset);
 static void RemoveBackpatchInfoForRange(const void* host_code, u32 size);
 
 namespace {
@@ -128,7 +131,7 @@ struct Locals
   std::vector<Block*> blocks;
 
   BlockLinkMap block_links;
-  std::map<const void*, LoadstoreBackpatchInfo> fastmem_backpatch_info;
+  BackpatchMap fastmem_backpatch_info;
   std::unordered_map<u32, FastmemFaultFlags> fastmem_faulting_pcs;
 
   // for compiling - reuse to avoid allocations
@@ -1402,6 +1405,8 @@ void CPU::CodeCache::SetRegAccess(InstructionInfo* inst, Reg reg, bool write)
     if (!(inst->reg_flags[static_cast<u8>(reg)] & RI_USED))                                                            \
       inst->reg_flags[static_cast<u8>(reg)] |= RI_LASTUSE;                                                             \
     inst->reg_flags[static_cast<u8>(reg)] |= RI_USED;                                                                  \
+    if (!inst->has_load_delay && (reg) != Reg::zero)                                                                   \
+      base_versions[static_cast<u8>(reg)]++;                                                                           \
     SetRegAccess(inst, reg, true);                                                                                     \
   } while (0)
 
@@ -1416,6 +1421,9 @@ void CPU::CodeCache::FillBlockRegInfo(Block* block)
   std::memset(inst->reg_flags, RI_LIVE, sizeof(inst->reg_flags));
   std::memset(inst->read_reg, 0, sizeof(inst->read_reg));
   // std::memset(inst->write_reg, 0, sizeof(inst->write_reg));
+
+  // Number each distinct value of a base register during the existing backwards pass.
+  u32 base_versions[static_cast<u8>(Reg::count)] = {};
 
   for (;;)
   {
@@ -1608,6 +1616,17 @@ void CPU::CodeCache::FillBlockRegInfo(Block* block)
         ERROR_LOG("Unknown op {}", static_cast<u32>(iinst->op.GetValue()));
         break;
     } // end switch
+
+    // Walking backwards, a delayed write separates the delay slot from the instruction after it.
+    if (inst->is_load_delay_slot && (iinst - 1)->i.rt != Reg::zero)
+      base_versions[static_cast<u8>((iinst - 1)->i.rt.GetValue())]++;
+
+    if (inst->is_load_instruction || inst->is_store_instruction)
+    {
+      const u32 version = base_versions[static_cast<u8>(rs)] + 1;
+      if (version < 128) // Never wrap and match an unrelated value in a long block.
+        inst->base_version = static_cast<u8>(version);
+    }
 
     if (inst == start)
       break;
@@ -1991,11 +2010,12 @@ void CPU::CodeCache::AddLoadStoreInfo(void* code_address, u32 code_size, u32 gue
   info.thunk_address = thunk_address;
   info.guest_pc = guest_pc;
   info.guest_block = 0;
+  info.base_version = 0;
   info.code_size = static_cast<u8>(code_size);
   s_locals.fastmem_backpatch_info.emplace(code_address, info);
 }
 
-void CPU::CodeCache::AddLoadStoreInfo(void* code_address, u32 code_size, u32 guest_pc, u32 guest_block,
+void CPU::CodeCache::AddLoadStoreInfo(void* code_address, u32 code_size, u32 guest_pc, u32 guest_block, u8 base_version,
                                       TickCount cycles, u32 gpr_bitmask, u8 address_register, u8 data_register,
                                       MemoryAccessSize size, bool is_signed, bool is_load)
 {
@@ -2010,6 +2030,7 @@ void CPU::CodeCache::AddLoadStoreInfo(void* code_address, u32 code_size, u32 gue
   info.thunk_address = nullptr;
   info.guest_pc = guest_pc;
   info.guest_block = guest_block;
+  info.base_version = base_version;
   info.gpr_bitmask = gpr_bitmask;
   info.cycles = static_cast<u16>(cycles);
   info.address_register = address_register;
@@ -2072,26 +2093,29 @@ PageFaultHandler::HandlerResult CPU::CodeCache::HandleFastmemException(void* exc
   DEV_LOG("Page fault handler invoked at PC={} Address={} {}, fastmem offset {:08X}", exception_pc, fault_address,
           is_write ? "(write)" : "(read)", guest_address);
 
-  LoadstoreBackpatchInfo& info = iter->second;
+  const LoadstoreBackpatchInfo& info = iter->second;
   DEV_LOG("Backpatching {} at {}[{}] (pc {:08X} addr {:08X}): Bitmask {:08X} Addr {} Data {} Size {} Signed {:02X}",
           info.is_load ? "load" : "store", exception_pc, info.code_size, info.guest_pc, guest_address, info.gpr_bitmask,
           static_cast<unsigned>(info.address_register), static_cast<unsigned>(info.data_register),
           info.AccessSizeInBytes(), static_cast<unsigned>(info.is_signed));
 
-  // store the pc in the faulting list, so that we don't emit another fastmem loadstore
-  // sites that have accessed scratchpad check for it inline, in the thunk and when recompiled
-  FastmemFaultFlags& fault_flags = s_locals.fastmem_faulting_pcs[info.guest_pc];
-  fault_flags |= ((guest_address & SCRATCHPAD_ADDR_MASK) == SCRATCHPAD_ADDR) ? FastmemFaultFlags::Scratchpad :
-                                                                               FastmemFaultFlags::Other;
-
   JITWriteProtect(false);
 
-  BackpatchLoadStore(exception_pc, info, (fault_flags & FastmemFaultFlags::Scratchpad) != FastmemFaultFlags::None);
+  const FastmemFaultFlags type = ((guest_address & SCRATCHPAD_ADDR_MASK) == SCRATCHPAD_ADDR) ?
+                                   FastmemFaultFlags::Scratchpad :
+                                   FastmemFaultFlags::Other;
+  BackpatchLoadStore(iter, type);
 
-  // queue block for recompilation later
   Block* block = LookupBlock(info.guest_block);
   if (block)
   {
+    if (info.base_version && !g_state.cop0_regs.sr.Isc && !Bus::CanUseFastmemForAddress(guest_address))
+    {
+      // The arena and sentinel are page-aligned, and unmapped LUT pages fault at the offset within the page.
+      BackpatchLaterLoadStores(
+        block, iter, type, static_cast<u32>(reinterpret_cast<uintptr_t>(fault_address) & Bus::FASTMEM_LUT_PAGE_MASK));
+    }
+
     // This is a bit annoying, we have to remove it from the page list if it's a RAM block.
     DEV_LOG("Queuing block {:08X} for recompilation due to backpatch", block->pc);
     RemoveBlockFromPageList(block);
@@ -2114,12 +2138,48 @@ CPU::CodeCache::FastmemFaultFlags CPU::CodeCache::GetFastmemFaultFlags(u32 guest
   return (iter != s_locals.fastmem_faulting_pcs.end()) ? iter->second : FastmemFaultFlags::None;
 }
 
-void CPU::CodeCache::BackpatchLoadStore(void* host_pc, const LoadstoreBackpatchInfo& info, bool inline_scratchpad)
+void CPU::CodeCache::BackpatchLoadStore(BackpatchMap::iterator iter, FastmemFaultFlags type)
 {
-#ifdef ENABLE_RECOMPILER
-  if (g_settings.cpu_execution_mode == CPUExecutionMode::Recompiler)
-    Recompiler::BackpatchLoadStore(host_pc, info, inline_scratchpad);
-#endif
+  // Remember the site for recompilation as well as patching the current execution.
+  const LoadstoreBackpatchInfo& info = iter->second;
+  FastmemFaultFlags& flags = s_locals.fastmem_faulting_pcs[info.guest_pc];
+  flags |= type;
+
+  Recompiler::BackpatchLoadStore(iter->first, info, (flags & FastmemFaultFlags::Scratchpad) != FastmemFaultFlags::None);
+}
+
+void CPU::CodeCache::BackpatchLaterLoadStores(const Block* block, BackpatchMap::iterator iter, FastmemFaultFlags type,
+                                              u32 offset)
+{
+  const LoadstoreBackpatchInfo& info = iter->second;
+  const Instruction fault = block->Instructions()[(info.guest_pc - block->pc) / sizeof(Instruction)];
+
+  const u32 base = offset - fault.i.imm_sext32();
+  const u32 limit =
+    (type == FastmemFaultFlags::Scratchpad) ? static_cast<u32>(SCRATCHPAD_SIZE) : Bus::FASTMEM_LUT_PAGE_SIZE;
+  const void* end = static_cast<const u8*>(block->host_code) + block->host_code_size;
+  for (++iter; iter != s_locals.fastmem_backpatch_info.end() && iter->first < end;)
+  {
+    if (GetFreeFarCodeSpace() < Recompiler::MIN_CODE_RESERVE_FOR_BLOCK)
+      break;
+
+    auto candidate = iter++;
+    const LoadstoreBackpatchInfo& site = candidate->second;
+    if (site.base_version != info.base_version)
+      continue;
+
+    const Instruction inst = block->Instructions()[(site.guest_pc - block->pc) / sizeof(Instruction)];
+    if (inst.i.rs != fault.i.rs)
+      continue;
+
+    // Stay within the faulting page or the scratchpad. Unsigned subtraction also rejects underflow.
+    const u32 predicted = base + inst.i.imm_sext32();
+    if (predicted >= limit)
+      continue;
+
+    BackpatchLoadStore(candidate, type);
+    s_locals.fastmem_backpatch_info.erase(candidate);
+  }
 }
 
 void CPU::CodeCache::RemoveBackpatchInfoForRange(const void* host_code, u32 size)
