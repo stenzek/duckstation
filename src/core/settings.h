@@ -114,32 +114,26 @@ struct GPUSettings
   GPURenderer gpu_renderer = DEFAULT_GPU_RENDERER;
   u8 gpu_resolution_scale = 1;
   u8 gpu_multisamples = 1;
-
-  GPUTextureFilter gpu_texture_filter = DEFAULT_GPU_TEXTURE_FILTER;
-  GPUTextureFilter gpu_sprite_texture_filter = DEFAULT_GPU_TEXTURE_FILTER;
-  GPUDitheringMode gpu_dithering_mode = DEFAULT_GPU_DITHERING_MODE;
-  GPULineDetectMode gpu_line_detect_mode = DEFAULT_GPU_LINE_DETECT_MODE;
-  GPUDownsampleMode gpu_downsample_mode = DEFAULT_GPU_DOWNSAMPLE_MODE;
   u8 gpu_downsample_scale = 1;
-  GPUWireframeMode gpu_wireframe_mode = DEFAULT_GPU_WIREFRAME_MODE;
-  DisplayAspectRatio display_aspect_ratio = DEFAULT_DISPLAY_ASPECT_RATIO;
+
+  GPUTextureFilter gpu_texture_filter : 5 = DEFAULT_GPU_TEXTURE_FILTER;
+  GPUDitheringMode gpu_dithering_mode : 3 = DEFAULT_GPU_DITHERING_MODE;
+  GPUTextureFilter gpu_sprite_texture_filter : 5 = DEFAULT_GPU_TEXTURE_FILTER;
+  GPULineDetectMode gpu_line_detect_mode : 3 = DEFAULT_GPU_LINE_DETECT_MODE;
+  GPUDownsampleMode gpu_downsample_mode : 2 = DEFAULT_GPU_DOWNSAMPLE_MODE;
+  GPUWireframeMode gpu_wireframe_mode : 2 = DEFAULT_GPU_WIREFRAME_MODE;
+  SettingOverrideMode display_exclusive_fullscreen_control : 2 = SettingOverrideMode::Automatic;
+
   DisplayDeinterlacingMode display_deinterlacing_mode = DEFAULT_DISPLAY_DEINTERLACING_MODE;
-  DisplayCropMode display_crop_mode = DEFAULT_DISPLAY_CROP_MODE;
   DisplayFineCropMode display_fine_crop_mode = DEFAULT_DISPLAY_FINE_CROP_MODE;
   DisplayAlignment display_alignment = DEFAULT_DISPLAY_ALIGNMENT;
   DisplayRotation display_rotation = DEFAULT_DISPLAY_ROTATION;
   DisplayScalingMode display_scaling = DEFAULT_DISPLAY_SCALING;
   DisplayScalingMode display_scaling_24bit = DEFAULT_DISPLAY_SCALING;
   DisplayScreenshotMode display_screenshot_mode = DEFAULT_DISPLAY_SCREENSHOT_MODE;
-  SettingOverrideMode display_exclusive_fullscreen_control = SettingOverrideMode::Automatic;
-  SettingOverrideMode display_mailbox_presentation = SettingOverrideMode::Automatic;
   u8 gpu_max_queued_frames = DEFAULT_GPU_MAX_QUEUED_FRAMES;
   u16 gpu_filter_framebuffer_uploads_minimum_width = 1;
   u16 gpu_filter_framebuffer_uploads_minimum_height = 1;
-  s16 display_active_start_offset = 0;
-  s16 display_active_end_offset = 0;
-  s8 display_line_start_offset = 0;
-  s8 display_line_end_offset = 0;
 
   bool gpu_use_thread : 1 = true;
   bool gpu_use_software_renderer_for_readbacks : 1 = false;
@@ -156,35 +150,22 @@ struct GPUSettings
   bool gpu_disable_raster_order_views : 1 = false;
   bool gpu_disable_compute_shaders : 1 = false;
   bool gpu_disable_compressed_textures : 1 = false;
-  bool gpu_disable_textures : 1 = false;
-  bool gpu_disable_vertex_lighting : 1 = false;
   bool gpu_automatic_resolution_scale : 1 = false;
   bool gpu_per_sample_shading : 1 = false;
   bool gpu_scaled_interlacing : 1 = true;
   bool gpu_force_round_texcoords : 1 = false;
   bool gpu_disable_upscaled_direct_textures : 1 = false;
   bool gpu_filter_framebuffer_uploads : 1 = false;
-  bool gpu_widescreen_rendering : 1 = false;
-  bool gpu_widescreen_hack : 1 = false;
   bool gpu_modulation_crop : 1 = false;
   bool gpu_texture_cache : 1 = false;
   bool gpu_show_vram : 1 = false;
 
   bool gpu_pgxp_enable : 1 = false;
-  bool gpu_pgxp_culling : 1 = true;
   bool gpu_pgxp_texture_correction : 1 = true;
   bool gpu_pgxp_color_correction : 1 = false;
-  bool gpu_pgxp_vertex_cache : 1 = false;
-  bool gpu_pgxp_cpu : 1 = false;
   bool gpu_pgxp_depth_buffer : 1 = false;
-  bool gpu_pgxp_disable_2d : 1 = false;
   bool gpu_pgxp_transparent_depth : 1 = false;
 
-  bool display_optimal_frame_pacing : 1 = DEFAULT_OPTIMAL_FRAME_PACING;
-  bool display_pre_frame_sleep : 1 = false;
-  bool display_skip_presenting_duplicate_frames : 1 = false;
-  bool display_vsync : 1 = false;
-  bool display_force_4_3_for_24bit : 1 = false;
   bool display_24bit_chroma_smoothing : 1 = false;
   bool display_show_messages : 1 = true;
   bool display_animate_messages : 1 = true;
@@ -225,7 +206,6 @@ struct GPUSettings
 
   std::array<float, 4> display_osd_message_duration = DEFAULT_DISPLAY_OSD_MESSAGE_DURATIONS;
 
-  float gpu_pgxp_tolerance = -1.0f;
   float gpu_pgxp_depth_clear_threshold = 0.0f;
   float gpu_pgxp_depth_bias = DEFAULT_GPU_PGXP_DEPTH_BIAS;
 
@@ -284,8 +264,6 @@ struct GPUSettings
     bool operator!=(const TextureReplacementSettings& rhs) const;
   } texture_replacements;
 
-  std::string overlay_image_path;
-
   float GetPGXPDepthClearThreshold() const;
   void SetPGXPDepthClearThreshold(float value);
 
@@ -308,7 +286,6 @@ struct GPUSettings
     return (mode == DisplayScalingMode::NearestInteger || mode == DisplayScalingMode::BilinearInteger);
   }
 
-  ALWAYS_INLINE bool UsingPGXPCPUMode() const { return gpu_pgxp_enable && gpu_pgxp_cpu; }
   ALWAYS_INLINE bool UsingPGXPDepthBuffer() const { return gpu_pgxp_enable && gpu_pgxp_depth_buffer; }
 
   static constexpr GPURenderer DEFAULT_GPU_RENDERER = GPURenderer::Automatic;
@@ -376,9 +353,23 @@ struct Settings : public GPUSettings
   bool cpu_idle_fast_forward : 1 = true;
   bool cpu_idle_timeout_scale : 1 = true;
 
+  bool gpu_disable_textures : 1 = false;
+  bool gpu_disable_vertex_lighting : 1 = false;
+  bool gpu_widescreen_rendering : 1 = false;
+  bool gpu_widescreen_hack : 1 = false;
+  bool gpu_pgxp_culling : 1 = true;
+  bool gpu_pgxp_vertex_cache : 1 = false;
+  bool gpu_pgxp_cpu : 1 = false;
+  bool gpu_pgxp_disable_2d : 1 = false;
   bool gpu_dump_cpu_to_vram_copies : 1 = false;
   bool gpu_dump_vram_to_cpu_copies : 1 = false;
   bool gpu_mid_frame_scanout : 1 = false;
+
+  bool display_optimal_frame_pacing : 1 = DEFAULT_OPTIMAL_FRAME_PACING;
+  bool display_pre_frame_sleep : 1 = false;
+  bool display_skip_presenting_duplicate_frames : 1 = false;
+  bool display_vsync : 1 = false;
+  bool display_force_4_3_for_24bit : 1 = false;
 
   bool mdec_use_old_routines : 1 = false;
   bool mdec_disable_cdrom_speedup : 1 = false;
@@ -451,8 +442,6 @@ struct Settings : public GPUSettings
   u16 rewind_save_slots = 10;
   u8 runahead_frames = 0;
 
-  SaveStateCompressionMode save_state_compression = DEFAULT_SAVE_STATE_COMPRESSION_MODE;
-
   u8 cdrom_readahead_sectors = DEFAULT_CDROM_READAHEAD_SECTORS;
   CDROMMechaconVersion cdrom_mechacon_version = DEFAULT_CDROM_MECHACON_VERSION;
 
@@ -466,6 +455,8 @@ struct Settings : public GPUSettings
   u8 display_screenshot_quality = DEFAULT_DISPLAY_SCREENSHOT_QUALITY;
   CaptureFileNameFormat display_screenshot_filename_format = DEFAULT_DISPLAY_SCREENSHOT_FILENAME_FORMAT;
 
+  SaveStateCompressionMode save_state_compression = DEFAULT_SAVE_STATE_COMPRESSION_MODE;
+
   u8 audio_output_volume = 100;
   u8 audio_fast_forward_volume = 100;
 
@@ -476,6 +467,15 @@ struct Settings : public GPUSettings
   SettingOverrideMode gpu_pgxp_cpu_mode = SettingOverrideMode::Automatic;
   SettingOverrideMode gpu_pgxp_preserve_proj_fp_mode = SettingOverrideMode::Automatic;
   GPUPGXPDepthNormalizationMode gpu_pgxp_normalize_depth_mode = GPUPGXPDepthNormalizationMode::Automatic;
+  float gpu_pgxp_tolerance = -1.0f;
+
+  DisplayAspectRatio display_aspect_ratio = DEFAULT_DISPLAY_ASPECT_RATIO;
+  s16 display_active_start_offset = 0;
+  s16 display_active_end_offset = 0;
+  s8 display_line_start_offset = 0;
+  s8 display_line_end_offset = 0;
+  DisplayCropMode display_crop_mode = DEFAULT_DISPLAY_CROP_MODE;
+  SettingOverrideMode display_mailbox_presentation = SettingOverrideMode::Automatic;
 
   float emulation_speed = 1.0f;
   float fast_forward_speed = 0.0f;
@@ -510,6 +510,7 @@ struct Settings : public GPUSettings
 
   ALWAYS_INLINE bool IsRunaheadEnabled() const { return (runahead_frames > 0); }
 
+  ALWAYS_INLINE bool UsingPGXPCPUMode() const { return gpu_pgxp_enable && gpu_pgxp_cpu; }
   ALWAYS_INLINE bool UsingPGXPPatches() const { return (gpu_pgxp_enable && gpu_pgxp_enable_patches); }
 
   /// Returns the default type for the specified port.

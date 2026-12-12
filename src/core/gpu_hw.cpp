@@ -174,13 +174,6 @@ ALWAYS_INLINE_RELEASE static GSVector4i GetVRAMTransferBounds(u32 x, u32 y, u32 
   return ret;
 }
 
-/// Returns true if the below function should be applied.
-ALWAYS_INLINE bool ShouldTruncate32To16(const GPUBackendDrawCommand* cmd)
-{
-  return (!cmd->texture_enable && !cmd->shading_enable && !cmd->dither_enable &&
-          g_gpu_settings.gpu_dithering_mode == GPUDitheringMode::TrueColor);
-}
-
 /// Truncates a 32-bit colour to 16-bit.
 ALWAYS_INLINE u32 Truncate32To16(u32 color)
 {
@@ -301,6 +294,7 @@ bool GPU_HW::Initialize(bool upload_vram, Error* error)
   m_supports_dual_source_blend = features.dual_source_blend;
   m_supports_framebuffer_fetch = features.framebuffer_fetch;
   m_true_color = g_gpu_settings.IsUsingTrueColor();
+  m_truncate_color = (g_gpu_settings.gpu_dithering_mode == GPUDitheringMode::TrueColor);
   m_pgxp_depth_buffer = g_gpu_settings.UsingPGXPDepthBuffer();
   m_clamp_uvs = ShouldClampUVs(m_texture_filtering) || ShouldClampUVs(m_sprite_texture_filtering);
   m_compute_uv_range = m_clamp_uvs;
@@ -647,6 +641,7 @@ bool GPU_HW::UpdateSettings(const GPUSettings& old_settings, Error* error)
   m_downsample_mode = GetDownsampleMode(resolution_scale);
   m_wireframe_mode = g_gpu_settings.gpu_wireframe_mode;
   m_true_color = g_gpu_settings.IsUsingTrueColor();
+  m_truncate_color = (g_gpu_settings.gpu_dithering_mode == GPUDitheringMode::TrueColor);
   m_clamp_uvs = clamp_uvs;
   m_compute_uv_range = m_clamp_uvs;
   m_allow_sprite_mode = ShouldAllowSpriteMode(resolution_scale, m_texture_filtering, m_sprite_texture_filtering);
@@ -2648,6 +2643,11 @@ ALWAYS_INLINE_RELEASE void GPU_HW::DrawBatchVertices(BatchRenderMode render_mode
   {
     g_gpu_device->DrawIndexed(num_indices, base_index, base_vertex);
   }
+}
+
+ALWAYS_INLINE bool GPU_HW::ShouldTruncate32To16(const GPUBackendDrawCommand* cmd) const
+{
+  return m_truncate_color && !cmd->texture_enable && !cmd->shading_enable && !cmd->dither_enable;
 }
 
 ALWAYS_INLINE_RELEASE void GPU_HW::ComputeUVPartialDerivatives(const BatchVertex* vertices, float* dudx, float* dudy,

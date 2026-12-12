@@ -249,6 +249,8 @@ private:
                        bool set_mask, bool check_mask, const GSVector4i bounds, bool allow_filtering);
   bool BlitVRAMReplacementTexture(GPUTexture* tex, u32 dst_x, u32 dst_y, u32 width, u32 height);
 
+  bool ShouldTruncate32To16(const GPUBackendDrawCommand* cmd) const;
+
   /// Expands a line into two triangles.
   void DrawLine(const GPUBackendDrawCommand* cmd, const GSVector4 bounds, u32 col0, u32 col1, float depth0,
                 float depth1);
@@ -331,6 +333,7 @@ private:
   bool m_batch_ubo_dirty = true;
   bool m_drawing_area_changed = true;
   BatchConfig m_batch = {};
+  bool m_truncate_color = true;
 
   // Changed state
   alignas(VECTOR_ALIGNMENT) BatchUBOData m_batch_ubo_data = {};
