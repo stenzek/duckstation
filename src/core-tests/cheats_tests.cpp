@@ -167,6 +167,7 @@ TEST(Cheats, ParseAndFormatCodeInfoOverrides)
                                             "Type = Gameshark\n"
                                             "Activation = EndFrame\n"
                                             "OverrideAspectRatio = 16:9\n"
+                                            "OverrideVideoTiming = NTSC120\n"
                                             "OverrideCPUOverclock = 200\n"
                                             "DisableWidescreenRendering = true\n"
                                             "ForcePGXPPreserveProjectionPrecision = true\n"
@@ -187,6 +188,7 @@ TEST(Cheats, ParseAndFormatCodeInfoOverrides)
   const Cheats::CodeInfo& code = codes.front();
   ASSERT_TRUE(code.override_aspect_ratio.has_value());
   EXPECT_EQ(code.override_aspect_ratio.value(), (DisplayAspectRatio{16, 9}));
+  EXPECT_EQ(code.override_video_timing, ForceVideoTimingMode::NTSC120);
   EXPECT_EQ(code.override_cpu_overclock, 200u);
   EXPECT_TRUE(code.disable_widescreen_rendering);
   EXPECT_TRUE(code.force_pgxp_preserve_projection_precision);

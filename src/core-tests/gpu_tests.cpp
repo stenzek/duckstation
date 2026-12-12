@@ -3,6 +3,7 @@
 
 #include "core/cpu_core.h"
 #include "core/gpu.h"
+#include "core/gpu_helpers.h"
 #include "core/gpu_sw_rasterizer.h"
 #include "core/interrupt_controller.h"
 #include "core/save_state_version.h"
@@ -484,6 +485,18 @@ TEST_F(GPUFrontend, ClockChangeKeepsTheBeamPosition)
   EXPECT_NEAR(tick, 2000u, 2u);
 }
 
+TEST(GPUStats, BusyPercentageScalesWithFrameRate)
+{
+  constexpr double clock_rate = System::MASTER_CLOCK;
+  for (const double rate : {50.0, 60.0})
+  {
+    const double active_ticks = clock_rate / rate / 4;
+    EXPECT_DOUBLE_EQ(ComputeGPUBusyPercentage(active_ticks, rate, clock_rate), 25.0);
+    EXPECT_DOUBLE_EQ(ComputeGPUBusyPercentage(active_ticks, rate * 2, clock_rate), 50.0);
+    EXPECT_DOUBLE_EQ(ComputeGPUBusyPercentage(active_ticks, rate * 2, clock_rate * 2), 25.0);
+  }
+}
+
 TEST_F(GPUFrontend, ForcedVideoTimingUsesTheSelectedLineLength)
 {
   GPU::WriteRegister(4, 0x08000008); // PAL output on the fixture's NTSC console clock.
@@ -499,6 +512,32 @@ TEST_F(GPUFrontend, ForcedVideoTimingUsesTheSelectedLineLength)
   GPU::UpdateSettings(old_settings);
   GPU::WriteRegister(4, 0x08000000);
   EXPECT_EQ(GPU::GetSystemTicksUntilTicksAndLine(0, 100), SystemTicksForGPUQuarterTicks(100 * 13620));
+
+  old_settings = g_settings;
+  g_settings.gpu_force_video_timing = ForceVideoTimingMode::PAL100;
+  GPU::UpdateSettings(old_settings);
+  EXPECT_EQ(GPU::GetSystemTicksUntilTicksAndLine(0, 100), SystemTicksForGPUQuarterTicks(50 * 13620));
+
+  GPU::WriteRegister(4, 0x08000008);
+  old_settings = g_settings;
+  g_settings.gpu_force_video_timing = ForceVideoTimingMode::NTSC120;
+  GPU::UpdateSettings(old_settings);
+  EXPECT_EQ(GPU::GetSystemTicksUntilTicksAndLine(0, 100), SystemTicksForGPUQuarterTicks(50 * 13650));
+}
+
+TEST_F(GPUFrontend, DoubleClockChangeKeepsTheBeamPosition)
+{
+  CPU::g_state.pending_ticks = SystemTicksForGPUQuarterTicks(10 * 13650);
+  const Settings old_settings = g_settings;
+  g_settings.gpu_force_video_timing = ForceVideoTimingMode::NTSC120;
+  GPU::UpdateSettings(old_settings);
+
+  u32 tick, line;
+  GPU::GetBeamPosition(&tick, &line);
+  EXPECT_EQ(line, 10u);
+  CPU::g_state.pending_ticks += SystemTicksForGPUQuarterTicks(5 * 13650);
+  GPU::GetBeamPosition(&tick, &line);
+  EXPECT_EQ(line, 20u);
 }
 
 static void RunGPUTicks(TickCount ticks)

@@ -998,6 +998,9 @@ void CheatCodeEditorDialog::saveClicked()
     const QVariant vram_size = m_ui.overrideVRAMSize->currentData();
     m_code.override_vram_size =
       vram_size.isNull() ? std::nullopt : std::make_optional(static_cast<GPUVRAMSize>(vram_size.toUInt()));
+    const auto timing = static_cast<ForceVideoTimingMode>(m_ui.overrideVideoTiming->currentIndex());
+    m_code.override_video_timing =
+      (timing == ForceVideoTimingMode::Disabled) ? std::nullopt : std::make_optional(timing);
     m_code.disallow_for_achievements = m_ui.disallowForAchievements->isChecked();
   }
 
@@ -1092,6 +1095,14 @@ void CheatCodeEditorDialog::setupAdditionalUi()
     if (size != Settings::DEFAULT_GPU_VRAM_SIZE)
       m_ui.overrideVRAMSize->addItem(Settings::GetGPUVRAMSizeDisplayName(size), static_cast<uint>(size));
   }
+
+  for (u8 i = 0; i < static_cast<u8>(ForceVideoTimingMode::Count); i++)
+  {
+    const ForceVideoTimingMode timing = static_cast<ForceVideoTimingMode>(i);
+    m_ui.overrideVideoTiming->addItem((timing == ForceVideoTimingMode::Disabled) ?
+                                        tr("None") :
+                                        QString::fromUtf8(Settings::GetForceVideoTimingDisplayName(timing)));
+  }
 }
 
 void CheatCodeEditorDialog::fillUi()
@@ -1152,6 +1163,8 @@ void CheatCodeEditorDialog::fillUi()
   if (m_code.override_vram_size.has_value())
     m_ui.overrideVRAMSize->setCurrentIndex(
       std::max(m_ui.overrideVRAMSize->findData(static_cast<uint>(m_code.override_vram_size.value())), 0));
+  m_ui.overrideVideoTiming->setCurrentIndex(
+    static_cast<int>(m_code.override_video_timing.value_or(ForceVideoTimingMode::Disabled)));
   m_ui.disallowForAchievements->setChecked(m_code.disallow_for_achievements);
   onCodeTypeChanged(m_ui.type->currentIndex());
   onOptionTypeChanged(m_ui.optionsType->currentIndex());

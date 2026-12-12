@@ -96,6 +96,15 @@ GamePatchDetailsWidget::GamePatchDetailsWidget(const Cheats::CodeInfo& info, boo
     add_pill(u":/icons/monochrome/svg/shapes-line.svg"_s, tr("Enabled by PGXP Depth Buffer"),
              tr("Automatically enabled when the PGXP depth buffer is enabled."));
   }
+  if (const ForceVideoTimingMode mode = info.override_video_timing.value_or(ForceVideoTimingMode::Disabled);
+      mode != ForceVideoTimingMode::Disabled)
+  {
+    const QString override_mode = QString::fromUtf8(Settings::GetForceVideoTimingDisplayName(mode));
+    add_pill(u":/icons/monochrome/svg/tv-2-line.svg"_s, override_mode,
+             tr("Uses %1 when Frame Rate is set to %2.")
+               .arg(override_mode)
+               .arg(QString::fromUtf8(Settings::GetForceVideoTimingDisplayName(ForceVideoTimingMode::Disabled))));
+  }
   if (info.override_ram_size.has_value())
   {
     add_pill(

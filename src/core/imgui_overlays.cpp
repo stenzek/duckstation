@@ -599,6 +599,10 @@ void ImGuiManager::DrawEnhancementsOverlay(const GPUBackend* gpu)
     text.append(" PAL60");
   if (g_settings.gpu_force_video_timing == ForceVideoTimingMode::PAL && System::GetRegion() != ConsoleRegion::PAL)
     text.append(" NTSC50");
+  if (g_settings.gpu_force_video_timing == ForceVideoTimingMode::NTSC120)
+    text.append(" NTSC120");
+  if (g_settings.gpu_force_video_timing == ForceVideoTimingMode::PAL100)
+    text.append(" PAL100");
   if (g_gpu_settings.gpu_texture_filter != GPUTextureFilter::Nearest)
   {
     if (g_gpu_settings.gpu_sprite_texture_filter != g_gpu_settings.gpu_texture_filter)

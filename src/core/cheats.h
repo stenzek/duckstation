@@ -53,6 +53,7 @@ struct CodeMetadata
   CodeActivation activation = CodeActivation::EndFrame;
   std::optional<u32> override_cpu_overclock;
   std::optional<DisplayAspectRatio> override_aspect_ratio;
+  std::optional<ForceVideoTimingMode> override_video_timing;
   std::optional<CPURAMSize> override_ram_size;
   std::optional<GPUVRAMSize> override_vram_size;
   bool disable_widescreen_rendering : 1 = false;

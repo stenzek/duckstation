@@ -37,7 +37,8 @@ ConsoleSettingsWidget::ConsoleSettingsWidget(SettingsWindow* dialog, QWidget* pa
       return QtUtils::GetIconForRegion(
         (mode == ForceVideoTimingMode::Disabled) ?
           ConsoleRegion::Auto :
-          ((mode == ForceVideoTimingMode::NTSC) ? ConsoleRegion::NTSC_U : ConsoleRegion::PAL));
+          ((mode == ForceVideoTimingMode::NTSC || mode == ForceVideoTimingMode::NTSC120) ? ConsoleRegion::NTSC_U :
+                                                                                           ConsoleRegion::PAL));
     });
   SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.fastBoot, Settings::BIOS_SECTION_NAME, "PatchFastBoot",
                                                Settings::DEFAULT_FAST_BOOT_VALUE);
@@ -136,7 +137,8 @@ ConsoleSettingsWidget::ConsoleSettingsWidget(SettingsWindow* dialog, QWidget* pa
     tr("Utilizes the chosen frame timing regardless of the active region. This feature can be used to force PAL games "
        "to run at 60Hz and NTSC games to run at 50Hz. For most games which have a speed tied to the framerate, this "
        "will result in the game running approximately 17% faster or slower. For variable frame rate games, it may not "
-       "affect the speed."));
+       "affect the speed. The 120Hz and 100Hz options double the rate of the video timers, most games must be patched "
+       "to run at this speed."));
   m_dialog->registerWidgetHelp(m_ui.fastBoot, tr("Fast Boot"), tr("Unchecked"),
                                tr("Skips the boot animation. Safe to enable."));
   m_dialog->registerWidgetHelp(m_ui.fastForwardBoot, tr("Fast Forward Boot"), tr("Unchecked"),

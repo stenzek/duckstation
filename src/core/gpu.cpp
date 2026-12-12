@@ -353,6 +353,7 @@ struct Locals
 
   bool force_progressive_scan : 1 = false;
   bool console_is_pal : 1 = false;
+  bool double_crtc_clock : 1 = false;
   bool vblank_end_cheats_enabled : 1 = false;
 
   bool enable_2mb_vram = false;
@@ -566,6 +567,8 @@ void GPU::UpdateSettings(const Settings& old_settings)
       s_locals.console_is_pal != console_is_pal ||
       g_settings.gpu_force_video_timing != old_settings.gpu_force_video_timing)
   {
+    // Convert pending ticks at the old clock rate before changing the video timing.
+    SynchronizeCRTC();
     s_locals.console_is_pal = console_is_pal;
     UpdateCRTCConfig();
   }
@@ -1244,12 +1247,15 @@ TickCount GPU::GetCRTCFrequency()
 
 u64 GPU::GetCRTCSubTicksPerSystemTick()
 {
-  return s_locals.console_is_pal ? 709379 : 715909;
+  return (s_locals.console_is_pal ? u64(709379) : u64(715909)) << BoolToUInt8(s_locals.double_crtc_clock);
 }
 
 TickCount GPU::CRTCSubTicksToSystemTicks(u64 subticks)
 {
-  // convert to master clock, rounding up as we want to overshoot not undershoot
+  // Round up at both steps so an event never fires early, even one subtick past a boundary.
+  if (s_locals.double_crtc_clock) [[unlikely]]
+    subticks = (subticks + 1) / 2;
+
   // deliberately uses the if to enable optimization of the integer divide
   if (!s_locals.console_is_pal)
     return static_cast<TickCount>((subticks + (715909 - 1)) / 715909);
@@ -1448,6 +1454,9 @@ void GPU::UpdateCRTCConfig(u16 old_vram_width, u16 old_vram_height, u16 old_vert
   static constexpr std::array<u16, 8> dot_clock_dividers = {{10, 8, 5, 4, 7, 7, 7, 7}};
   CRTCState& cs = s_locals.crtc_state;
 
+  const ForceVideoTimingMode timing = g_settings.gpu_force_video_timing;
+  s_locals.double_crtc_clock = (timing == ForceVideoTimingMode::NTSC120 || timing == ForceVideoTimingMode::PAL100);
+
   cs.vertical_total = s_locals.GPUSTAT.pal_mode ? PAL_TOTAL_LINES : NTSC_TOTAL_LINES;
   u16 half_ticks_per_line = s_locals.GPUSTAT.pal_mode ? PAL_HALF_TICKS_PER_LINE : NTSC_HALF_TICKS_PER_LINE;
   cs.horizontal_total = half_ticks_per_line / 2;
@@ -1464,7 +1473,7 @@ void GPU::UpdateCRTCConfig(u16 old_vram_width, u16 old_vram_height, u16 old_vert
   cs.vertical_display_start = std::min<u16>(cs.regs.Y1, cs.vertical_total);
   cs.vertical_display_end = std::min<u16>(cs.regs.Y2, cs.vertical_total);
 
-  if (s_locals.GPUSTAT.pal_mode && g_settings.gpu_force_video_timing == ForceVideoTimingMode::NTSC)
+  if (s_locals.GPUSTAT.pal_mode && (timing == ForceVideoTimingMode::NTSC || timing == ForceVideoTimingMode::NTSC120))
   {
     // scale to NTSC parameters
     cs.horizontal_display_start = static_cast<u16>(
@@ -1480,7 +1489,7 @@ void GPU::UpdateCRTCConfig(u16 old_vram_width, u16 old_vram_height, u16 old_vert
     cs.vertical_total = NTSC_TOTAL_LINES;
     half_ticks_per_line = NTSC_HALF_TICKS_PER_LINE;
   }
-  else if (!s_locals.GPUSTAT.pal_mode && g_settings.gpu_force_video_timing == ForceVideoTimingMode::PAL)
+  else if (!s_locals.GPUSTAT.pal_mode && (timing == ForceVideoTimingMode::PAL || timing == ForceVideoTimingMode::PAL100))
   {
     // scale to PAL parameters
     cs.horizontal_display_start = static_cast<u16>(
@@ -2145,17 +2154,17 @@ void GPU::UpdateCommandTickEvent()
 
 u8 GPU::UpdateOrGetGPUBusyPct()
 {
+  // Keep both divisors constant so the per-frame check avoids an integer divide.
   const u32 frame_number = System::GetFrameNumber();
   if ((s_locals.GPUSTAT.pal_mode ? (frame_number % 50) : (frame_number % 60)) != 0) [[likely]]
     return s_locals.last_gpu_busy_pct;
 
-  const double busy_frac = static_cast<double>(s_locals.active_ticks_since_last_update) /
-                           (static_cast<double>(System::ScaleTicksToOverclock(System::MASTER_CLOCK)) *
-                            (ComputeVerticalFrequency() / (s_locals.GPUSTAT.pal_mode ? 50.0f : 60.0f)));
-  const double usage_pct = busy_frac * 100.0;
+  const u32 sample_frames = s_locals.GPUSTAT.pal_mode ? 50 : 60;
+  const double ticks_per_frame = static_cast<double>(s_locals.active_ticks_since_last_update) / sample_frames;
+  const double usage_pct = ComputeGPUBusyPercentage(ticks_per_frame, ComputeVerticalFrequency(),
+                                                    System::ScaleTicksToOverclock(System::MASTER_CLOCK));
 
-  DEBUG_LOG("PSX GPU Usage: {:.2f}% [{:.0f} cycles avg per frame]", usage_pct,
-            static_cast<double>(s_locals.active_ticks_since_last_update) / (s_locals.GPUSTAT.pal_mode ? 50.0f : 60.0f));
+  DEBUG_LOG("PSX GPU Usage: {:.2f}% [{:.0f} cycles avg per frame]", usage_pct, ticks_per_frame);
   s_locals.active_ticks_since_last_update = 0;
 
   s_locals.last_gpu_busy_pct = static_cast<u8>(std::min<double>(std::round(usage_pct), 100));

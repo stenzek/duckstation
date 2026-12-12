@@ -395,6 +395,8 @@ enum class ForceVideoTimingMode : u8
   Disabled,
   NTSC,
   PAL,
+  NTSC120,
+  PAL100,
 
   Count,
 };

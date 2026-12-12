@@ -271,7 +271,7 @@ bool Cheats::CheatCode::HasAnySettingOverrides() const
   return (m_metadata.disable_widescreen_rendering || m_metadata.force_pgxp_preserve_projection_precision ||
           m_metadata.force_vsync_timeout_scaling || m_metadata.override_ram_size.has_value() ||
           m_metadata.override_vram_size.has_value() || m_metadata.override_aspect_ratio.has_value() ||
-          m_metadata.override_cpu_overclock.has_value());
+          m_metadata.override_video_timing.has_value() || m_metadata.override_cpu_overclock.has_value());
 }
 
 void Cheats::CheatCode::ApplySettingOverrides()
@@ -314,6 +314,13 @@ void Cheats::CheatCode::ApplySettingOverrides()
     DEV_LOG("Setting aspect ratio to {} from {} patch.",
             Settings::GetDisplayAspectRatioName(m_metadata.override_aspect_ratio.value()), GetName());
     g_settings.display_aspect_ratio = m_metadata.override_aspect_ratio.value();
+  }
+  if (m_metadata.override_video_timing.has_value() &&
+      g_settings.gpu_force_video_timing == ForceVideoTimingMode::Disabled)
+  {
+    DEV_LOG("Setting video timing to {} from {} patch.",
+            Settings::GetForceVideoTimingDisplayName(m_metadata.override_video_timing.value()), GetName());
+    g_settings.gpu_force_video_timing = m_metadata.override_video_timing.value();
   }
   if (m_metadata.override_cpu_overclock.has_value() && !g_settings.cpu_overclock_active)
   {
@@ -675,6 +682,11 @@ std::string Cheats::FormatCodeForFile(const CodeInfo& code)
   {
     fmt::format_to(appender, "OverrideAspectRatio = {}\n",
                    Settings::GetDisplayAspectRatioName(code.override_aspect_ratio.value()));
+  }
+  if (code.override_video_timing.has_value())
+  {
+    fmt::format_to(appender, "OverrideVideoTiming = {}\n",
+                   Settings::GetForceVideoTimingName(code.override_video_timing.value()));
   }
   if (code.override_cpu_overclock.has_value())
     fmt::format_to(appender, "OverrideCPUOverclock = {}\n", code.override_cpu_overclock.value());
@@ -1869,6 +1881,14 @@ bool Cheats::ParseSettingOverride(CodeMetadata* metadata, const std::string_view
       WARNING_LOG("Unknown aspect ratio at line {}: {}", line_number, value);
     else
       metadata->override_aspect_ratio = aspect_ratio;
+  }
+  else if (key == "OverrideVideoTiming")
+  {
+    const std::optional<ForceVideoTimingMode> video_timing = Settings::ParseForceVideoTimingName(value);
+    if (!video_timing.has_value())
+      WARNING_LOG("Unknown video timing at line {}: {}", line_number, value);
+    else
+      metadata->override_video_timing = video_timing;
   }
   else if (key == "OverrideCPUOverclock")
   {

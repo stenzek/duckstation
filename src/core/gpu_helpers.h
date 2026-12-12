@@ -10,6 +10,11 @@
 #include "common/bitutils.h"
 #include "common/gsvector.h"
 
+constexpr double ComputeGPUBusyPercentage(double active_ticks_per_frame, double frame_rate, double ticks_per_second)
+{
+  return (active_ticks_per_frame * frame_rate * 100.0) / ticks_per_second;
+}
+
 ALWAYS_INLINE constexpr bool TextureModeHasPalette(GPUTextureMode mode)
 {
   return (mode < GPUTextureMode::Direct16Bit);
