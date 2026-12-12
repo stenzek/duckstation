@@ -120,6 +120,8 @@ GraphicsSettingsWidget::GraphicsSettingsWidget(SettingsWindow* dialog, QWidget* 
                                                false);
   SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.force43For24Bit, Settings::DISPLAY_SECTION_NAME,
                                                "Force4_3For24Bit", false);
+  SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.deblockingFor24Bit, Settings::GPU_SECTION_NAME,
+                                               "Deblocking24Bit", false);
   SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.chromaSmoothingFor24Bit, Settings::GPU_SECTION_NAME,
                                                "ChromaSmoothing24Bit", false);
   SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.forceRoundedTexcoords, Settings::GPU_SECTION_NAME,
@@ -465,8 +467,11 @@ GraphicsSettingsWidget::GraphicsSettingsWidget(SettingsWindow* dialog, QWidget* 
   dialog->registerWidgetHelp(
     m_ui.force43For24Bit, tr("Force 4:3 For FMVs"), tr("Unchecked"),
     tr("Switches back to 4:3 display aspect ratio when displaying 24-bit content, usually FMVs."));
-  dialog->registerWidgetHelp(m_ui.chromaSmoothingFor24Bit, tr("FMV Chroma Smoothing"), tr("Unchecked"),
-                             tr("Smooths blocky colour transitions in 24-bit content while preserving sharp outlines."));
+  dialog->registerWidgetHelp(m_ui.deblockingFor24Bit, tr("FMV Deblocking"), tr("Unchecked"),
+                             tr("Reduces block edges and noise around outlines in supported 24-bit FMVs."));
+  dialog->registerWidgetHelp(
+    m_ui.chromaSmoothingFor24Bit, tr("FMV Chroma Smoothing"), tr("Unchecked"),
+    tr("Smooths blocky colour transitions in 24-bit content while preserving sharp outlines."));
   dialog->registerWidgetHelp(
     m_ui.forceRoundedTexcoords, tr("Round Upscaled Texture Coordinates"), tr("Unchecked"),
     tr("Rounds texture coordinates instead of flooring when upscaling. Can fix misaligned textures in some games, but "

@@ -5205,6 +5205,7 @@ void System::CheckForSettingsChanges(const Settings& old_settings)
              g_settings.gpu_modulation_crop != old_settings.gpu_modulation_crop ||
              g_settings.gpu_texture_cache != old_settings.gpu_texture_cache ||
              g_settings.display_deinterlacing_mode != old_settings.display_deinterlacing_mode ||
+             g_settings.display_24bit_deblocking != old_settings.display_24bit_deblocking ||
              g_settings.display_24bit_chroma_smoothing != old_settings.display_24bit_chroma_smoothing ||
              g_settings.display_aspect_ratio != old_settings.display_aspect_ratio ||
              g_settings.display_scaling != old_settings.display_scaling ||
@@ -5630,6 +5631,8 @@ void System::WarnAboutUnsafeSettings()
       append(TRANSLATE_SV("System", "Texture modulation cropping disabled."));
     if (g_settings.gpu_texture_cache)
       append(TRANSLATE_SV("System", "GPU texture cache disabled."));
+    if (g_settings.display_24bit_deblocking)
+      append(TRANSLATE_SV("System", "FMV deblocking disabled."));
     if (g_settings.display_24bit_chroma_smoothing)
       append(TRANSLATE_SV("System", "FMV chroma smoothing disabled."));
     if (g_settings.cdrom_read_speedup != 1)

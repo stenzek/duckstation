@@ -574,6 +574,7 @@ void Settings::Serialize(SettingsAccessor& intf)
   gpu_widescreen_rendering = gpu_widescreen_hack;
   BOOL_SETTING(gpu_modulation_crop, GPU_SECTION_NAME, "EnableModulationCrop", false);
   BOOL_SETTING(gpu_texture_cache, GPU_SECTION_NAME, "EnableTextureCache", false);
+  BOOL_SETTING(display_24bit_deblocking, GPU_SECTION_NAME, "Deblocking24Bit", false);
   BOOL_SETTING(display_24bit_chroma_smoothing, GPU_SECTION_NAME, "ChromaSmoothing24Bit", false);
   BOOL_SETTING(gpu_pgxp_enable, GPU_SECTION_NAME, "PGXPEnable", false);
   SerializePGXPSettings(intf);
@@ -1083,6 +1084,7 @@ void Settings::ApplySettingRestrictions()
     gpu_texture_cache = false;
     gpu_pgxp_enable = false;
     display_deinterlacing_mode = DisplayDeinterlacingMode::Adaptive;
+    display_24bit_deblocking = false;
     display_24bit_chroma_smoothing = false;
     cdrom_read_speedup = 1;
     cdrom_seek_speedup = 1;

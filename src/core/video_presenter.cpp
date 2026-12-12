@@ -57,7 +57,7 @@ namespace VideoPresenter {
 
 static bool HasBorderOverlay();
 
-static bool CompileDisplayPipelines(bool display, bool deinterlace, bool chroma_smoothing, Error* error);
+static bool CompileDisplayPipelines(bool display, bool deinterlace, bool fmv, Error* error);
 
 static void DrawOverlayBorders(const GSVector2i target_size, const GSVector2i final_target_size,
                                const GSVector4i overlay_display_rect, const GSVector4i draw_rect,
@@ -102,8 +102,8 @@ struct Locals
   std::array<std::unique_ptr<GPUTexture>, DEINTERLACE_BUFFER_COUNT> deinterlace_buffers;
   std::unique_ptr<GPUTexture> deinterlace_texture;
 
-  std::unique_ptr<GPUPipeline> chroma_smoothing_pipeline;
-  std::unique_ptr<GPUTexture> chroma_smoothing_texture;
+  std::unique_ptr<GPUPipeline> fmv_pipeline;
+  std::unique_ptr<GPUTexture> fmv_texture;
 
   std::unique_ptr<GPUPipeline> display_pipeline;
   std::unique_ptr<GPUPipeline> display_24bit_pipeline;
@@ -164,8 +164,8 @@ VideoPresenter::Locals::~Locals()
   for (std::unique_ptr<GPUTexture>& texture : deinterlace_buffers)
     DebugAssert(!texture);
   DebugAssert(!deinterlace_texture);
-  DebugAssert(!chroma_smoothing_pipeline);
-  DebugAssert(!chroma_smoothing_texture);
+  DebugAssert(!fmv_pipeline);
+  DebugAssert(!fmv_texture);
   DebugAssert(!display_pipeline);
   DebugAssert(!display_24bit_pipeline);
   DebugAssert(!display_texture);
@@ -221,7 +221,8 @@ bool VideoPresenter::Initialize(Error* error)
   if (LoadOverlaySettings())
     LoadOverlayTexture();
 
-  if (!CompileDisplayPipelines(true, true, g_gpu_settings.display_24bit_chroma_smoothing, error))
+  if (!CompileDisplayPipelines(
+        true, true, g_gpu_settings.display_24bit_chroma_smoothing || g_gpu_settings.display_24bit_deblocking, error))
   {
     Shutdown();
     return false;
@@ -238,7 +239,7 @@ void VideoPresenter::Shutdown()
   FullscreenUI::InvalidateBlurBackground();
 
   DestroyDeinterlaceTextures();
-  g_gpu_device->RecycleTexture(std::move(s_locals.chroma_smoothing_texture));
+  g_gpu_device->RecycleTexture(std::move(s_locals.fmv_texture));
   g_gpu_device->RecycleTexture(std::move(s_locals.border_overlay_texture));
 
   s_locals.video_size = GSVector2i::zero();
@@ -247,7 +248,7 @@ void VideoPresenter::Shutdown()
 
   s_locals.deinterlace_pipeline.reset();
 
-  s_locals.chroma_smoothing_pipeline.reset();
+  s_locals.fmv_pipeline.reset();
 
   s_locals.display_pipeline.reset();
   s_locals.display_24bit_pipeline.reset();
@@ -278,17 +279,20 @@ bool VideoPresenter::UpdateSettings(const GPUSettings& old_settings, Error* erro
   if (g_gpu_settings.display_scaling != old_settings.display_scaling ||
       g_gpu_settings.display_scaling_24bit != old_settings.display_scaling_24bit ||
       g_gpu_settings.display_deinterlacing_mode != old_settings.display_deinterlacing_mode ||
+      g_gpu_settings.display_24bit_deblocking != old_settings.display_24bit_deblocking ||
       g_gpu_settings.display_24bit_chroma_smoothing != old_settings.display_24bit_chroma_smoothing)
   {
     // Toss buffers on mode change.
     if (g_gpu_settings.display_deinterlacing_mode != old_settings.display_deinterlacing_mode)
       DestroyDeinterlaceTextures();
 
-    if (!CompileDisplayPipelines(
-          g_gpu_settings.display_scaling != old_settings.display_scaling ||
-            g_gpu_settings.display_scaling_24bit != old_settings.display_scaling_24bit,
-          g_gpu_settings.display_deinterlacing_mode != old_settings.display_deinterlacing_mode,
-          g_gpu_settings.display_24bit_chroma_smoothing != old_settings.display_24bit_chroma_smoothing, error))
+    if (!CompileDisplayPipelines(g_gpu_settings.display_scaling != old_settings.display_scaling ||
+                                   g_gpu_settings.display_scaling_24bit != old_settings.display_scaling_24bit,
+                                 g_gpu_settings.display_deinterlacing_mode != old_settings.display_deinterlacing_mode,
+                                 g_gpu_settings.display_24bit_deblocking != old_settings.display_24bit_deblocking ||
+                                   g_gpu_settings.display_24bit_chroma_smoothing !=
+                                     old_settings.display_24bit_chroma_smoothing,
+                                 error))
     {
       Error::AddPrefix(error, "Failed to compile display pipeline on settings change:\n");
       return false;
@@ -298,7 +302,7 @@ bool VideoPresenter::UpdateSettings(const GPUSettings& old_settings, Error* erro
   return true;
 }
 
-bool VideoPresenter::CompileDisplayPipelines(bool display, bool deinterlace, bool chroma_smoothing, Error* error)
+bool VideoPresenter::CompileDisplayPipelines(bool display, bool deinterlace, bool fmv, Error* error)
 {
   const VideoShaderGen shadergen(g_gpu_device->GetRenderAPI(), g_gpu_device->GetFeatures().dual_source_blend,
                                  g_gpu_device->GetFeatures().framebuffer_fetch);
@@ -550,32 +554,35 @@ bool VideoPresenter::CompileDisplayPipelines(bool display, bool deinterlace, boo
     }
   }
 
-  if (chroma_smoothing)
+  if (fmv)
   {
-    s_locals.chroma_smoothing_pipeline.reset();
+    s_locals.fmv_pipeline.reset();
     // A paused frame may still be using the filter output.
-    if (s_locals.display_texture != s_locals.chroma_smoothing_texture.get())
-      g_gpu_device->RecycleTexture(std::move(s_locals.chroma_smoothing_texture));
+    if (s_locals.display_texture != s_locals.fmv_texture.get())
+      g_gpu_device->RecycleTexture(std::move(s_locals.fmv_texture));
 
-    if (g_gpu_settings.display_24bit_chroma_smoothing)
+    if (g_gpu_settings.display_24bit_chroma_smoothing || g_gpu_settings.display_24bit_deblocking)
     {
       plconfig.layout = GPUPipeline::Layout::SingleTextureAndPushConstants;
       plconfig.SetTargetFormats(GPUTextureFormat::RGBA8);
 
       std::unique_ptr<GPUShader> vso = g_gpu_device->CreateShader(GPUShaderStage::Vertex, shadergen.GetLanguage(),
                                                                   shadergen.GenerateScreenQuadVertexShader(), error);
-      std::unique_ptr<GPUShader> fso = g_gpu_device->CreateShader(
-        GPUShaderStage::Fragment, shadergen.GetLanguage(), shadergen.GenerateChromaSmoothingFragmentShader(), error);
+      std::unique_ptr<GPUShader> fso =
+        g_gpu_device->CreateShader(GPUShaderStage::Fragment, shadergen.GetLanguage(),
+                                   shadergen.GenerateFMVFragmentShader(g_gpu_settings.display_24bit_chroma_smoothing,
+                                                                       g_gpu_settings.display_24bit_deblocking),
+                                   error);
       if (!vso || !fso)
         return false;
-      GL_OBJECT_NAME(vso, "Chroma Smoothing Vertex Shader");
-      GL_OBJECT_NAME(fso, "Chroma Smoothing Fragment Shader");
+      GL_OBJECT_NAME(vso, "FMV Vertex Shader");
+      GL_OBJECT_NAME(fso, "FMV Fragment Shader");
 
       plconfig.vertex_shader = vso.get();
       plconfig.fragment_shader = fso.get();
-      if (!(s_locals.chroma_smoothing_pipeline = g_gpu_device->CreatePipeline(plconfig, error)))
+      if (!(s_locals.fmv_pipeline = g_gpu_device->CreatePipeline(plconfig, error)))
         return false;
-      GL_OBJECT_NAME(s_locals.chroma_smoothing_pipeline, "Chroma Smoothing Pipeline");
+      GL_OBJECT_NAME(s_locals.fmv_pipeline, "FMV Pipeline");
     }
   }
 
@@ -1414,35 +1421,50 @@ bool VideoPresenter::DeinterlaceSetTargetSize(u32 width, u32 height, bool preser
   return true;
 }
 
-bool VideoPresenter::ApplyChromaSmoothing()
+bool VideoPresenter::ApplyFMVFilters(const GPUBackendUpdateDisplayCommand* cmd)
 {
+  if (!cmd->display_24bit || (!g_gpu_settings.display_24bit_chroma_smoothing &&
+                              !(g_gpu_settings.display_24bit_deblocking && cmd->fmv_luma_step != 0)))
+  {
+    return true;
+  }
+
   const u32 x = static_cast<u32>(s_locals.display_texture_rect.x);
   const u32 y = static_cast<u32>(s_locals.display_texture_rect.y);
   const u32 width = static_cast<u32>(s_locals.display_texture_rect.width());
   const u32 height = static_cast<u32>(s_locals.display_texture_rect.height());
-  if (!g_gpu_device->ResizeTexture(&s_locals.chroma_smoothing_texture, width, height, GPUTexture::Type::RenderTarget,
+  if (!g_gpu_device->ResizeTexture(&s_locals.fmv_texture, width, height, GPUTexture::Type::RenderTarget,
                                    GPUTextureFormat::RGBA8, GPUTexture::Flags::None, false))
   {
     ClearDisplayTexture();
     return false;
   }
 
-  GL_OBJECT_NAME(s_locals.chroma_smoothing_texture, "Chroma smoothing texture");
+  GL_OBJECT_NAME(s_locals.fmv_texture, "FMV texture");
 
-  GL_SCOPE_FMT("ApplyChromaSmoothing({{{},{}}}, {}x{})", x, y, width, height);
+  GL_SCOPE_FMT("ApplyFMVFilters({{{},{}}}, {}x{})", x, y, width, height);
 
   s_locals.display_texture->MakeReadyForSampling();
-  g_gpu_device->InvalidateRenderTarget(s_locals.chroma_smoothing_texture.get());
-  g_gpu_device->SetRenderTarget(s_locals.chroma_smoothing_texture.get());
-  g_gpu_device->SetPipeline(s_locals.chroma_smoothing_pipeline.get());
+  g_gpu_device->InvalidateRenderTarget(s_locals.fmv_texture.get());
+  g_gpu_device->SetRenderTarget(s_locals.fmv_texture.get());
+  g_gpu_device->SetPipeline(s_locals.fmv_pipeline.get());
   g_gpu_device->SetTextureSampler(0, s_locals.display_texture, g_gpu_device->GetNearestSampler());
   g_gpu_device->SetViewportAndScissor(0, 0, width, height);
 
-  const u32 uniforms[] = {x, y, x + width - 1, y + height - 1};
+  const u32 uniforms[] = {x,
+                          y,
+                          x + width - 1,
+                          y + height - 1,
+                          x + cmd->fmv_left,
+                          y + cmd->fmv_top,
+                          x + cmd->fmv_right,
+                          y + cmd->fmv_bottom,
+                          cmd->fmv_luma_step,
+                          cmd->fmv_chroma_step};
   g_gpu_device->DrawWithPushConstants(3, 0, uniforms, sizeof(uniforms));
 
-  s_locals.chroma_smoothing_texture->MakeReadyForSampling();
-  SetDisplayTexture(s_locals.chroma_smoothing_texture.get(), GSVector4i::loadh(GSVector2i(width, height)));
+  s_locals.fmv_texture->MakeReadyForSampling();
+  SetDisplayTexture(s_locals.fmv_texture.get(), GSVector4i::loadh(GSVector2i(width, height)));
   return true;
 }
 

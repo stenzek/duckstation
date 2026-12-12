@@ -441,40 +441,14 @@ void GPU_SW::UpdateDisplay(const GPUBackendUpdateDisplayCommand* cmd)
     GL_INS_FMT("Software scanout {}x{} from {},{} line_skip={} rows={}-{}", width, height, src_x, src_y, line_skip,
                cmd->scanout_start_row, cmd->scanout_end_row);
 
-    // The rest of the frame is scanned out later, once the display start address stops changing.
-    if (cmd->partial_scanout)
+    // Partial scanouts only update the texture. Filter the complete frame once.
+    if (CopyOut(src_x, src_y, skip_x, width, height, line_skip, is_24bit, cmd->scanout_start_row, cmd->scanout_end_row,
+                GPU_SW_Rasterizer::g_addressable_vram_height) &&
+        !cmd->partial_scanout)
     {
-      CopyOut(src_x, src_y, skip_x, width, height, line_skip, is_24bit, cmd->scanout_start_row, cmd->scanout_end_row,
-              GPU_SW_Rasterizer::g_addressable_vram_height);
-      return;
-    }
-
-    if (cmd->interlaced_display_enabled)
-    {
-      if (CopyOut(src_x, src_y, skip_x, width, height, line_skip, is_24bit, cmd->scanout_start_row,
-                  cmd->scanout_end_row, GPU_SW_Rasterizer::g_addressable_vram_height))
-      {
-        VideoPresenter::SetDisplayTexture(m_upload_texture.get(), GSVector4i::loadh(GSVector2i(width, height)));
-        if (is_24bit && g_gpu_settings.display_24bit_chroma_smoothing)
-        {
-          if (VideoPresenter::ApplyChromaSmoothing())
-            VideoPresenter::Deinterlace(field);
-        }
-        else
-        {
-          VideoPresenter::Deinterlace(field);
-        }
-      }
-    }
-    else
-    {
-      if (CopyOut(src_x, src_y, skip_x, width, height, 0, is_24bit, cmd->scanout_start_row, cmd->scanout_end_row,
-                  GPU_SW_Rasterizer::g_addressable_vram_height))
-      {
-        VideoPresenter::SetDisplayTexture(m_upload_texture.get(), GSVector4i::loadh(GSVector2i(width, height)));
-        if (is_24bit && g_gpu_settings.display_24bit_chroma_smoothing)
-          VideoPresenter::ApplyChromaSmoothing();
-      }
+      VideoPresenter::SetDisplayTexture(m_upload_texture.get(), GSVector4i::loadh(GSVector2i(width, height)));
+      if (VideoPresenter::ApplyFMVFilters(cmd) && cmd->interlaced_display_enabled)
+        VideoPresenter::Deinterlace(field);
     }
   }
   else

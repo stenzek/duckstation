@@ -21,7 +21,7 @@ public:
   std::string GenerateDeinterlaceBlendFragmentShader() const;
   std::string GenerateFastMADReconstructFragmentShader() const;
 
-  std::string GenerateChromaSmoothingFragmentShader() const;
+  std::string GenerateFMVFragmentShader(bool chroma_smoothing, bool deblocking) const;
 
 private:
   void WriteDisplayUniformBuffer(std::stringstream& ss) const;

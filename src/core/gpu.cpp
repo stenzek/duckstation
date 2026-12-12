@@ -15,6 +15,7 @@
 #include "host.h"
 #include "imgui_overlays.h"
 #include "interrupt_controller.h"
+#include "mdec.h"
 #include "performance_counters.h"
 #include "settings.h"
 #include "system.h"
@@ -418,6 +419,15 @@ struct Locals
   u32 vram_to_cpu_dump_id = 0;
 
   InlineFIFOQueue<u64, MAX_FIFO_SIZE> fifo;
+
+  // FMV frames in VRAM, most recent first. Two entries covers double buffering.
+  struct FMVUpload
+  {
+    GSVector4i rect;
+    u8 luma_step;
+    u8 chroma_step;
+  };
+  std::array<FMVUpload, 2> fmv_uploads = {};
 };
 } // namespace
 
@@ -647,6 +657,8 @@ std::pair<u32, u32> GPU::GetFullDisplayResolution()
 
 void GPU::Reset(bool clear_vram)
 {
+  s_locals.fmv_uploads = {};
+
   // Changes to the VRAM size setting take effect on reset.
   Set2MBVRAM(g_settings.gpu_vram_size != GPUVRAMSize::Default);
 
@@ -767,7 +779,11 @@ void GPU::ResetCRTCTiming(bool was_in_hblank)
 
 bool GPU::DoState(StateWrapper& sw)
 {
-  if (sw.IsWriting())
+  if (sw.IsReading())
+  {
+    s_locals.fmv_uploads = {};
+  }
+  else // if (sw.IsWriting())
   {
     // Need to ensure our copy of VRAM is good.
     ReadVRAM(0, 0, VRAM_WIDTH, Truncate16(GetVRAMHeight()));
@@ -1489,7 +1505,8 @@ void GPU::UpdateCRTCConfig(u16 old_vram_width, u16 old_vram_height, u16 old_vert
     cs.vertical_total = NTSC_TOTAL_LINES;
     half_ticks_per_line = NTSC_HALF_TICKS_PER_LINE;
   }
-  else if (!s_locals.GPUSTAT.pal_mode && (timing == ForceVideoTimingMode::PAL || timing == ForceVideoTimingMode::PAL100))
+  else if (!s_locals.GPUSTAT.pal_mode &&
+           (timing == ForceVideoTimingMode::PAL || timing == ForceVideoTimingMode::PAL100))
   {
     // scale to PAL parameters
     cs.horizontal_display_start = static_cast<u16>(
@@ -2899,6 +2916,36 @@ void GPU::ReadVRAM(u16 x, u16 y, u16 width, u16 height)
 
 void GPU::UpdateVRAM(u16 x, u16 y, u16 width, u16 height, const void* data, bool set_mask, bool check_mask)
 {
+  if (g_settings.display_24bit_deblocking)
+  {
+    const GSVector4i rect(x, y, x + width, y + height);
+    for (Locals::FMVUpload& upload : s_locals.fmv_uploads)
+    {
+      if (upload.rect.rintersects(rect))
+        upload = {};
+    }
+
+    // FMVs are uploaded in strips which are one macroblock wide.
+    if (width == 24 && (height % 16) == 0 && s_locals.GPUSTAT.display_area_color_depth_24 && MDEC::IsActive())
+    {
+      // Don't merge with an adjacent framebuffer. Uses the uncropped width, since games upload the cropped columns too.
+      const s32 max_width = (2560 / s_locals.crtc_state.dot_clock_divider) * 3 / 2;
+      Locals::FMVUpload& last = s_locals.fmv_uploads[0];
+      if (last.rect.right == rect.left && last.rect.top == rect.top && last.rect.bottom == rect.bottom &&
+          last.rect.width() < max_width)
+      {
+        last.rect.right = rect.right;
+      }
+      else
+      {
+        const auto [luma_step, chroma_step] = MDEC::GetQuantizationSteps();
+        if (last.luma_step != 0)
+          s_locals.fmv_uploads[1] = last;
+        last = {rect, luma_step, chroma_step};
+      }
+    }
+  }
+
   const u32 num_words = width * height;
   GPUBackendUpdateVRAMCommand* cmd = GPUBackend::NewUpdateVRAMCommand(num_words);
   cmd->x = x;
@@ -2938,6 +2985,35 @@ void GPU::FillUpdateDisplayCommand(GPUBackendUpdateDisplayCommand* cmd)
   cmd->interlaced_display_interleaved = line_skip;
   cmd->interleaved_480i_mode = s_locals.GPUSTAT.InInterleaved480iMode();
   cmd->display_24bit = s_locals.GPUSTAT.display_area_color_depth_24;
+  cmd->fmv_luma_step = 0;
+
+  if (g_settings.display_24bit_deblocking && cmd->display_24bit && !line_skip)
+  {
+    const s32 skip_x = (cmd->display_vram_left - cmd->X) & VRAM_WIDTH_MASK;
+    for (const Locals::FMVUpload& upload : s_locals.fmv_uploads)
+    {
+      // Every three halfwords store two pixels. Ignore scanouts which start part-way through a pair.
+      const s32 offset_x = upload.rect.left - cmd->X;
+      const s32 left = offset_x / 3 * 2 - skip_x;
+      const s32 top = upload.rect.top - cmd->display_vram_top;
+      const s32 right = left + upload.rect.width() / 3 * 2;
+      const s32 bottom = top + upload.rect.height();
+      if (upload.luma_step == 0 || (offset_x % 3) != 0 || left >= cmd->display_vram_width || right <= 0 ||
+          top >= cmd->display_vram_height || bottom <= 0)
+      {
+        continue;
+      }
+
+      cmd->fmv_left = static_cast<s16>(left);
+      cmd->fmv_top = static_cast<s16>(top);
+      cmd->fmv_right = static_cast<s16>(right);
+      cmd->fmv_bottom = static_cast<s16>(bottom);
+      cmd->fmv_luma_step = upload.luma_step;
+      cmd->fmv_chroma_step = upload.chroma_step;
+      break;
+    }
+  }
+
   cmd->display_disabled = IsDisplayDisabled();
   cmd->partial_scanout = false;
   cmd->display_pixel_aspect_ratio = ComputePixelAspectRatio();

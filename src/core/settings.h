@@ -166,6 +166,7 @@ struct GPUSettings
   bool gpu_pgxp_depth_buffer : 1 = false;
   bool gpu_pgxp_transparent_depth : 1 = false;
 
+  bool display_24bit_deblocking : 1 = false;
   bool display_24bit_chroma_smoothing : 1 = false;
   bool display_show_messages : 1 = true;
   bool display_animate_messages : 1 = true;

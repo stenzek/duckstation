@@ -241,6 +241,17 @@ bool MDEC::IsDecodingMacroblock()
   return (s_state.state == State::DecodingMacroblock);
 }
 
+std::pair<u8, u8> MDEC::GetQuantizationSteps()
+{
+  // Average the first horizontal and vertical AC steps. Scale zero uses a fixed step.
+  const u32 scale = s_state.current_q_scale;
+  const auto get_step = [scale](const std::array<u8, 64>& table) {
+    const u32 step = (scale != 0) ? ((scale * (table[1] + table[2]) + 8) / 16) : 2;
+    return static_cast<u8>(std::clamp(step, 1u, 255u));
+  };
+  return {get_step(s_state.iq_y), get_step(s_state.iq_uv)};
+}
+
 void MDEC::EndFrame()
 {
   s_state.active_frame_count = (s_state.active_frame_count > 0) ? (s_state.active_frame_count - 1) : 0;
@@ -351,9 +362,9 @@ void MDEC::SoftReset()
 
 void MDEC::ResetDecoder()
 {
+  // Leave current_q_scale alone, it's reloaded by each block, and used by GetQuantizationSteps().
   s_state.current_block = 0;
   s_state.current_coefficient = 64;
-  s_state.current_q_scale = 0;
 }
 
 void MDEC::UpdateStatus()

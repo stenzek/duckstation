@@ -5479,6 +5479,10 @@ void FullscreenUI::DrawGraphicsSettingsPage()
                     FSUI_VSTR("Smooths blocky colour transitions in 24-bit content while preserving sharp outlines."),
                     Settings::GPU_SECTION_NAME, "ChromaSmoothing24Bit", false);
 
+  DrawToggleSetting(bsi, FSUI_ICONVSTR(ICON_FA_PAINT_ROLLER, "FMV Deblocking"),
+                    FSUI_VSTR("Reduces block edges and noise around outlines in supported 24-bit FMVs."),
+                    Settings::GPU_SECTION_NAME, "Deblocking24Bit", false);
+
   MenuHeading(FSUI_VSTR("Advanced Display Options"));
 
   std::optional<SmallString> strvalue = bsi->GetOptionalSmallStringValue(

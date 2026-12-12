@@ -5,6 +5,8 @@
 
 #include "types.h"
 
+#include <utility>
+
 class StateWrapper;
 
 namespace MDEC {
@@ -16,6 +18,10 @@ bool DoState(StateWrapper& sw);
 
 bool IsActive();
 bool IsDecodingMacroblock();
+
+/// Returns approximate luma and chroma quantization steps of the last decoded macroblock.
+std::pair<u8, u8> GetQuantizationSteps();
+
 void EndFrame();
 
 // I/O

@@ -25,6 +25,7 @@ enum class WindowInfoPrerotation : u8;
 class GPUBackend;
 
 struct GPUSettings;
+struct GPUBackendUpdateDisplayCommand;
 
 namespace VideoPresenter {
 
@@ -45,7 +46,7 @@ void SetDisplayParameters(const GSVector2i& video_size, const GSVector4i& video_
                           float display_pixel_aspect_ratio, bool display_24bit);
 void SetDisplayTexture(GPUTexture* texture, const GSVector4i& source_rect);
 bool Deinterlace(u32 field);
-bool ApplyChromaSmoothing();
+bool ApplyFMVFilters(const GPUBackendUpdateDisplayCommand* cmd);
 
 /// Helper function for computing the draw rectangle in a larger window.
 void CalculateDrawRect(const GSVector2i& window_size, bool apply_aspect_ratio, bool integer_scale, bool apply_crop,
