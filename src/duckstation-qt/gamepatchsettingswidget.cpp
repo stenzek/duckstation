@@ -46,8 +46,7 @@ GamePatchDetailsWidget::GamePatchDetailsWidget(const Cheats::CodeInfo& info, boo
   toggle->setFont(title_font);
   toggle->setText(QString::fromStdString(m_name).replace("&"_L1, "&&"_L1));
   toggle->setChecked(enabled);
-  if ((info.enable_with_pgxp || info.enable_with_pgxp_depth) &&
-      dialog->getEffectiveBoolValue(Settings::GPU_SECTION_NAME, "PGXPEnablePatches", true))
+  if (info.IsEnabledAutomatically(dialog->getEffectiveBoolValue(Settings::GPU_SECTION_NAME, "PGXPEnablePatches", true)))
   {
     toggle->setEnabled(false);
     toggle->setToolTip(tr("This patch is enabled automatically when it is needed."));
@@ -95,6 +94,16 @@ GamePatchDetailsWidget::GamePatchDetailsWidget(const Cheats::CodeInfo& info, boo
   {
     add_pill(u":/icons/monochrome/svg/shapes-line.svg"_s, tr("Enabled by PGXP Depth Buffer"),
              tr("Automatically enabled when the PGXP depth buffer is enabled."));
+  }
+  if (info.enable_with_widescreen)
+  {
+    add_pill(u":/icons/monochrome/svg/fullscreen-line.svg"_s, tr("Enabled by Widescreen"),
+             tr("Automatically enabled when widescreen rendering or a widescreen patch is enabled."));
+  }
+  if (info.enable_with_overclock)
+  {
+    add_pill(u":/icons/monochrome/svg/dashboard-3-line.svg"_s, tr("Enabled by Overclock"),
+             tr("Automatically enabled when the emulated CPU is overclocked."));
   }
   if (const ForceVideoTimingMode mode = info.override_video_timing.value_or(ForceVideoTimingMode::Disabled);
       mode != ForceVideoTimingMode::Disabled)
@@ -335,35 +344,39 @@ void GamePatchSettingsWidget::reloadList()
   // The minimum size hint overestimates wrapped text, which would leave a gap after the last patch.
   m_patches_container->setMinimumHeight(1);
 
-  // PGXP patches are normally enabled automatically, so they're tucked away in a collapsed section at the bottom.
-  CollapsibleCardButton* pgxp_header = nullptr;
-  QWidget* pgxp_container = nullptr;
-  QVBoxLayout* pgxp_layout = nullptr;
+  // Patches that can be enabled automatically are tucked away in a collapsed section at the bottom.
+  CollapsibleCardButton* compat_header = nullptr;
+  QWidget* compat_container = nullptr;
+  QVBoxLayout* compat_layout = nullptr;
 
   if (!m_patches.empty())
   {
+    // Only PGXP patches can have automatic enabling turned off.
+    const bool pgxp_automatic = m_dialog->getEffectiveBoolValue(Settings::GPU_SECTION_NAME, "PGXPEnablePatches", true);
+    const bool any_automatic = std::ranges::any_of(
+      m_patches, [pgxp_automatic](const Cheats::CodeInfo& pi) { return pi.IsEnabledAutomatically(pgxp_automatic); });
+
     for (const Cheats::CodeInfo& pi : m_patches)
     {
       const bool enabled = (std::find(enabled_list.begin(), enabled_list.end(), pi.name) != enabled_list.end());
-      const bool is_pgxp_patch = (pi.enable_with_pgxp || pi.enable_with_pgxp_depth);
-      if (is_pgxp_patch && !pgxp_container)
+      const bool is_compat_patch = pi.CanBeEnabledAutomatically();
+      if (is_compat_patch && !compat_container)
       {
-        pgxp_container = new QWidget(m_patches_container);
-        pgxp_layout = new QVBoxLayout(pgxp_container);
-        pgxp_layout->setContentsMargins(0, 0, 0, 0);
-        pgxp_layout->setSpacing(8);
+        compat_container = new QWidget(m_patches_container);
+        compat_layout = new QVBoxLayout(compat_container);
+        compat_layout->setContentsMargins(0, 0, 0, 0);
+        compat_layout->setSpacing(8);
 
-        pgxp_header = new CollapsibleCardButton(
+        compat_header = new CollapsibleCardButton(
           tr("Compatibility Patches"),
-          m_dialog->getEffectiveBoolValue(Settings::GPU_SECTION_NAME, "PGXPEnablePatches", true) ?
-            tr("These patches are enabled automatically when needed.") :
-            tr("Automatic enabling is turned off, so these patches must be enabled manually."),
-          pgxp_container, m_patches_container);
+          any_automatic ? tr("These patches are enabled automatically when needed.") :
+                          tr("Automatic enabling is turned off, so these patches must be enabled manually."),
+          compat_container, m_patches_container);
       }
 
       GamePatchDetailsWidget* const it =
-        new GamePatchDetailsWidget(pi, enabled, m_dialog, is_pgxp_patch ? pgxp_container : m_patches_container);
-      (is_pgxp_patch ? pgxp_layout : layout)->addWidget(it);
+        new GamePatchDetailsWidget(pi, enabled, m_dialog, is_compat_patch ? compat_container : m_patches_container);
+      (is_compat_patch ? compat_layout : layout)->addWidget(it);
 
       // queued, because reloading the list destroys the widget that sent the signal
       connect(
@@ -379,10 +392,10 @@ void GamePatchSettingsWidget::reloadList()
     m_patches_container->installEventFilter(this);
   }
 
-  if (pgxp_container)
+  if (compat_container)
   {
-    layout->addWidget(pgxp_header);
-    layout->addWidget(pgxp_container);
+    layout->addWidget(compat_header);
+    layout->addWidget(compat_container);
   }
 
   layout->addStretch();

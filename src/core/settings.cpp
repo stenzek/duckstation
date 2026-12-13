@@ -277,6 +277,11 @@ void Settings::UpdateOverclockActive()
   cpu_overclock_active = (cpu_overclock_enable && (cpu_overclock_numerator != 1 || cpu_overclock_denominator != 1));
 }
 
+u32 Settings::GetEffectiveCPUClockPercent() const
+{
+  return cpu_overclock_active ? GetCPUOverclockPercent() : 100u;
+}
+
 SettingsAccessor::~SettingsAccessor() = default;
 
 bool SettingsAccessor::Bool(bool value, const char* section, const char* key, bool default_value, SettingFlags flags)

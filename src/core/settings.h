@@ -536,6 +536,9 @@ struct Settings : public GPUSettings
   u32 GetCPUOverclockPercent() const;
   void UpdateOverclockActive();
 
+  /// Returns the emulated CPU clock as a percentage of the console's, i.e. 100 when no overclock is active.
+  u32 GetEffectiveCPUClockPercent() const;
+
   enum : u32
   {
     DEFAULT_DMA_MAX_SLICE_CYCLES = 200,

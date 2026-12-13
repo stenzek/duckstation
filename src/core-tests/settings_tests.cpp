@@ -54,6 +54,22 @@ TEST(Settings, LoadReducesOverclockRatio)
   }
 }
 
+TEST(Settings, EffectiveCPUClockPercent)
+{
+  Settings s;
+  s.SetCPUOverclockPercent(200);
+  s.cpu_overclock_enable = false;
+  s.UpdateOverclockActive();
+  EXPECT_EQ(s.GetEffectiveCPUClockPercent(), 100u);
+
+  s.cpu_overclock_enable = true;
+  s.UpdateOverclockActive();
+  EXPECT_EQ(s.GetEffectiveCPUClockPercent(), 200u);
+
+  s.SetCPUOverclockPercent(50);
+  EXPECT_EQ(s.GetEffectiveCPUClockPercent(), 50u);
+}
+
 TEST(Settings, LoadNegativeUnsignedUsesDefault)
 {
   INISettingsInterface si;

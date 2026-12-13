@@ -1381,7 +1381,7 @@ void System::ApplySettings(bool display_osd_messages)
     {
       const bool had_setting_overrides = Cheats::HasAnySettingOverrides();
       Cheats::ReloadCheats(false, true, false, true, true);
-      if (had_setting_overrides != Cheats::HasAnySettingOverrides())
+      if (had_setting_overrides || Cheats::HasAnySettingOverrides())
         LoadSettings(false);
     }
 
@@ -1390,13 +1390,23 @@ void System::ApplySettings(bool display_osd_messages)
         (g_settings.gpu_widescreen_rendering && g_settings.display_aspect_ratio != old_settings.display_aspect_ratio) ||
         (Cheats::IsWidescreenPatchActive() && GetConfigurationAspectRatio() != g_settings.display_aspect_ratio))
     {
-      const bool prev_widescreen_patch = Cheats::IsWidescreenPatchActive();
+      const bool had_setting_overrides = Cheats::HasAnySettingOverrides();
       Cheats::ReloadCheats(false, true, false, true, true);
-      if (prev_widescreen_patch != Cheats::IsWidescreenPatchActive() ||
+      if (had_setting_overrides || Cheats::HasAnySettingOverrides() ||
           g_settings.display_aspect_ratio != old_settings.display_aspect_ratio)
       {
         LoadSettings(false);
       }
+    }
+
+    // Reload patches if the CPU overclock is toggled, since some patches are enabled with it.
+    // This goes last, because the patches reloaded above may change the overclock.
+    if ((g_settings.GetEffectiveCPUClockPercent() > 100) != (old_settings.GetEffectiveCPUClockPercent() > 100))
+    {
+      const bool had_setting_overrides = Cheats::HasAnySettingOverrides();
+      Cheats::ReloadCheats(false, true, false, true, true);
+      if (had_setting_overrides || Cheats::HasAnySettingOverrides())
+        LoadSettings(false);
     }
   }
 
@@ -2969,7 +2979,7 @@ bool System::DoState(StateWrapper& sw, bool update_display)
                 cpu_overclock_active ?
                   Settings::CPUOverclockFractionToPercent(cpu_overclock_numerator, cpu_overclock_denominator) :
                   100u,
-                g_settings.cpu_overclock_enable ? g_settings.GetCPUOverclockPercent() : 100u);
+                g_settings.GetEffectiveCPUClockPercent());
     UpdateOverclock(cpu_overclock_numerator, cpu_overclock_denominator, cpu_overclock_active);
   }
 
