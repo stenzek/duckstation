@@ -2816,14 +2816,15 @@ void FullscreenUI::DrawRewindWindow()
       ImGui::SetCursorScreenPos(button_pos);
       ImGui::PushFont(UIStyle.Font, UIStyle.MediumFontSize, UIStyle.BoldFontWeight);
       ImGui::PushStyleVar(ImGuiStyleVar_FrameRounding, button_size.y * 0.5f);
-      ImGui::PushStyleColor(ImGuiCol_Text, UIStyle.AccentTextColor);
-      ImGui::PushStyleColor(ImGuiCol_Button, UIStyle.AccentColor);
-      ImGui::PushStyleColor(ImGuiCol_ButtonHovered, DarkerColor(UIStyle.AccentColor, 1.1f));
-      ImGui::PushStyleColor(ImGuiCol_ButtonActive, DarkerColor(UIStyle.AccentColor, 0.9f));
+      ImGui::PushStyleColor(ImGuiCol_Text, UIStyle.SecondaryTextColor);
+      ImGui::PushStyleColor(ImGuiCol_Border, UIStyle.AccentColor);
+      ImGui::PushStyleColor(ImGuiCol_Button, UIStyle.SecondaryColor);
+      ImGui::PushStyleColor(ImGuiCol_ButtonHovered, DarkerColor(UIStyle.SecondaryColor, 1.1f));
+      ImGui::PushStyleColor(ImGuiCol_ButtonActive, DarkerColor(UIStyle.SecondaryColor, 0.9f));
       load_selected_slot = ImGui::Button(button_text.c_str(), button_size);
       if (reset_focus)
         ImGui::SetItemDefaultFocus();
-      ImGui::PopStyleColor(4);
+      ImGui::PopStyleColor(5);
       ImGui::PopStyleVar();
       ImGui::PopFont();
     }
