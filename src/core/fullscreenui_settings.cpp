@@ -1586,11 +1586,13 @@ void FullscreenUI::DrawFloatSpinBoxSetting(SettingsInterface* bsi, std::string_v
     const ImGuiInputTextFlags input_flags =
       ImGuiInputTextFlags_CharsDecimal |
       (std::exchange(activate_manual_input, false) ? ImGuiInputTextFlags_AlwaysActivate : ImGuiInputTextFlags_None);
+    ImGui::PushItemFlag(ImGuiItemFlags_LiveEditOnInputText, false);
     if (ImGui::InputText("##value", str_value, std::size(str_value), input_flags))
     {
       dlg_value = StringUtil::FromChars<float>(str_value).value_or(dlg_value);
       dlg_value_changed = true;
     }
+    ImGui::PopItemFlag();
     HandleOnScreenKeyboard(OnScreenKeyboardMode::Numeric, true, min_value < 0.0f);
 
     ImGui::PopStyleVar(2);
@@ -1855,11 +1857,13 @@ void FullscreenUI::DrawIntSpinBoxSetting(SettingsInterface* bsi, std::string_vie
     const ImGuiInputTextFlags input_flags =
       ImGuiInputTextFlags_CharsDecimal |
       (std::exchange(activate_manual_input, false) ? ImGuiInputTextFlags_AlwaysActivate : ImGuiInputTextFlags_None);
+    ImGui::PushItemFlag(ImGuiItemFlags_LiveEditOnInputText, false);
     if (ImGui::InputText("##value", str_value, std::size(str_value), input_flags))
     {
       dlg_value = StringUtil::FromChars<s32>(str_value).value_or(dlg_value);
       dlg_value_changed = true;
     }
+    ImGui::PopItemFlag();
     HandleOnScreenKeyboard(OnScreenKeyboardMode::Numeric, false, min_value < 0);
 
     ImGui::PopStyleVar(2);
@@ -4097,6 +4101,7 @@ void FullscreenUI::DrawSpeedSelectorSetting(SettingsInterface* bsi, std::string_
 
     ImGui::PushStyleVar(ImGuiStyleVar_FrameRounding, LayoutScale(LAYOUT_WIDGET_FRAME_ROUNDING));
     ImGui::PushStyleVar(ImGuiStyleVar_FrameBorderSize, 0.0f);
+    ImGui::PushItemFlag(ImGuiItemFlags_LiveEditOnInputText, false);
     if (InputTextWithSuffix("##value", "%", str_value, std::size(str_value),
                             ImGuiInputTextFlags_CharsDecimal |
                               (std::exchange(activate_manual_input, false) ? ImGuiInputTextFlags_AlwaysActivate :
@@ -4105,6 +4110,7 @@ void FullscreenUI::DrawSpeedSelectorSetting(SettingsInterface* bsi, std::string_
       dlg_value = std::max(MIN_VALUE, StringUtil::FromChars<int>(str_value).value_or(dlg_value));
       dlg_value_changed = true;
     }
+    ImGui::PopItemFlag();
     HandleOnScreenKeyboard(OnScreenKeyboardMode::Numeric, false, false);
     ImGui::PopStyleVar(2);
 
@@ -4241,6 +4247,7 @@ void FullscreenUI::DrawCPUOverclockSetting(SettingsInterface* bsi, std::string_v
 
     ImGui::PushStyleVar(ImGuiStyleVar_FrameRounding, LayoutScale(LAYOUT_WIDGET_FRAME_ROUNDING));
     ImGui::PushStyleVar(ImGuiStyleVar_FrameBorderSize, 0.0f);
+    ImGui::PushItemFlag(ImGuiItemFlags_LiveEditOnInputText, false);
     if (InputTextWithSuffix("##value", "%", str_value, std::size(str_value),
                             ImGuiInputTextFlags_CharsDecimal |
                               (std::exchange(activate_manual_input, false) ? ImGuiInputTextFlags_AlwaysActivate :
@@ -4249,6 +4256,7 @@ void FullscreenUI::DrawCPUOverclockSetting(SettingsInterface* bsi, std::string_v
       dlg_value = StringUtil::FromChars<u32>(str_value).value_or(dlg_value);
       dlg_value_changed = true;
     }
+    ImGui::PopItemFlag();
     HandleOnScreenKeyboard(OnScreenKeyboardMode::Numeric, false, false);
     ImGui::PopStyleVar(2);
 

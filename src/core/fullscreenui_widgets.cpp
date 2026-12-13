@@ -6149,10 +6149,12 @@ bool FullscreenUI::InputTextWithSuffix(const char* str_id, std::string_view suff
     return result;
 
   const ImGuiStyle& style = ImGui::GetStyle();
-  const float scroll_x =
-    (GImGui->ActiveId == id && GImGui->InputTextState.ID == id) ? GImGui->InputTextState.Scroll.x : 0.0f;
+  // buf is not updated while typing if live edit is disabled
+  const bool active = (GImGui->ActiveId == id && GImGui->InputTextState.ID == id);
+  const float scroll_x = active ? GImGui->InputTextState.Scroll.x : 0.0f;
+  const char* const text = active ? GImGui->InputTextState.TextA.Data : buf;
   const ImVec2 suffix_pos =
-    ImGui::GetItemRectMin() + style.FramePadding + ImVec2(ImGui::CalcTextSize(buf).x - scroll_x, 0.0f);
+    ImGui::GetItemRectMin() + style.FramePadding + ImVec2(ImGui::CalcTextSize(text).x - scroll_x, 0.0f);
 
   ImDrawList* const draw_list = window->DrawList;
   draw_list->PushClipRect(ImGui::GetItemRectMin(), ImGui::GetItemRectMax(), true);
@@ -9110,7 +9112,9 @@ bool FullscreenUI::HandleOnScreenKeyboard(OnScreenKeyboardMode mode /* = OnScree
       ImGui::KeepAliveID(id);
 
       // This is really horrible, but if we don't keep the text field as active, keys won't be directed to it.
-      ImGui::SetActiveID(id, ImGui::GetCurrentWindowRead());
+      // Don't set it again when it's already active, ImGui would forget that the text has been edited.
+      if (GImGui->ActiveId != id)
+        ImGui::SetActiveID(id, ImGui::GetCurrentWindowRead());
     }
 
     // Still open.
