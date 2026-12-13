@@ -1500,15 +1500,22 @@ void SaveStateSelectorUI::Draw()
       const bool old_has_image = (prev_entry && prev_entry->preview_texture);
 
       // The letterbox backing is drawn once under both, and the old screenshot stays opaque under the new one, so
-      // two screenshots blend linearly. The empty tile is translucent, so fading to or from one fades both sides.
+      // two screenshots blend linearly. Anything outside the new screenshot has to fade out by itself, as the aspect
+      // ratios can differ. The empty tile is translucent, so fading to or from one fades both sides.
       const float backing =
         (new_has_image ? (prev_entry ? fade : 1.0f) : 0.0f) + (old_has_image ? (1.0f - fade) : 0.0f);
       if (backing > 0.0f)
         dl->AddRectFilled(image_bb.Min, image_bb.Max, ImGui::GetColorU32(ImVec4(0.0f, 0.0f, 0.0f, backing)), rounding);
       if (prev_entry)
       {
-        draw_thumbnail(dl, *prev_entry, image_bb, rounding, false,
-                       (old_has_image && new_has_image) ? 1.0f : (1.0f - fade));
+        draw_thumbnail(dl, *prev_entry, image_bb, rounding, false, 1.0f - fade);
+        if (old_has_image && new_has_image)
+        {
+          const ImRect new_bb = FullscreenUI::CenterImage(image_bb, entry.preview_texture.get());
+          dl->PushClipRect(new_bb.Min, new_bb.Max, true);
+          draw_thumbnail(dl, *prev_entry, image_bb, rounding, false, 1.0f);
+          dl->PopClipRect();
+        }
       }
       draw_thumbnail(dl, entry, image_bb, rounding, false, prev_entry ? fade : 1.0f);
 
