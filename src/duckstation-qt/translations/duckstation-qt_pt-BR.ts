@@ -1319,6 +1319,14 @@ Esta seção será iniciada localmente.</translation>
         <translation>Força o controle para o modo analógico quando o jogo é iniciado/reiniciado.</translation>
     </message>
     <message>
+        <source>Emulate Dual Analog (SCPH-1180)</source>
+        <translation>Emular analógico duplo (SCPH-1180)</translation>
+    </message>
+    <message>
+        <source>Emulates the original Dual Analog controller, which lacks the configuration mode and vibration of the DualShock. Games cannot switch or lock analog mode, or use vibration.</source>
+        <translation>Emula o controle Dual analog original, que não possui o modo de configuração nem a vibração presentes no DualShock. Os jogos não conseguem alternar ou travar o modo analógico, nem utilizar a vibração.</translation>
+    </message>
+    <message>
         <source>Disable Simultaneous Opposing Cardinal Directions</source>
         <translation>Desativar direções opostas simultâneas</translation>
     </message>
@@ -1609,14 +1617,8 @@ Esta seção será iniciada localmente.</translation>
         <source>R2</source>
         <translation>R2</translation>
     </message>
-    <message>
-        <source>L3</source>
-        <translation>L3</translation>
-    </message>
-    <message>
-        <source>R3</source>
-        <translation>R3</translation>
-    </message>
+    
+    
 </context>
 <context>
     <name>Android</name>
@@ -1630,11 +1632,7 @@ Esta seção será iniciada localmente.</translation>
         <comment>settings_tab_emulation</comment>
         <translation>Emulação</translation>
     </message>
-    <message>
-        <source>Video</source>
-        <comment>settings_tab_video</comment>
-        <translation>Vídeo</translation>
-    </message>
+    
     <message>
         <source>Audio</source>
         <comment>settings_tab_audio</comment>
@@ -1729,6 +1727,11 @@ Esta seção será iniciada localmente.</translation>
         <source>Clear</source>
         <comment>dialog_clear</comment>
         <translation>Limpar</translation>
+    </message>
+    <message>
+        <source>Reset</source>
+        <comment>dialog_reset</comment>
+        <translation>Redefinir</translation>
     </message>
     <message>
         <source>App Settings</source>
@@ -2656,11 +2659,7 @@ Configuração atual: %s</translation>
         <comment>settings_category_graphics_advanced_rendering</comment>
         <translation>Renderização avançada</translation>
     </message>
-    <message>
-        <source>Video Settings</source>
-        <comment>settings_category_video_settings</comment>
-        <translation>Configurações de vídeo</translation>
-    </message>
+    
     <message>
         <source>Notifications</source>
         <comment>settings_category_achievement_notifications</comment>
@@ -3354,6 +3353,11 @@ Configuração atual: %s</translation>
         <translation>Redimencionar botões</translation>
     </message>
     <message>
+        <source>Move Screen</source>
+        <comment>touchscreen_controller_move_screen</comment>
+        <translation>Mover tela</translation>
+    </message>
+    <message>
         <source>Exit Editor</source>
         <comment>touchscreen_controller_exit_editor</comment>
         <translation>Sair do editor</translation>
@@ -3678,59 +3682,19 @@ Configuração atual: %s</translation>
         <comment>edit_macro_button_no_trigger</comment>
         <translation>Nenhum gatilho definido</translation>
     </message>
-    <message>
-        <source>No buttons set</source>
-        <comment>edit_macro_buttons_no_bindings</comment>
-        <translation>Nenhum botão definido</translation>
-    </message>
-    <message>
-        <source>Macro will not repeat.</source>
-        <comment>edit_macro_button_no_repeat</comment>
-        <translation>O macro não se repetirá.</translation>
-    </message>
-    <message numerus="yes">
-        <source>Macro will toggle every %d frames.</source>
-        <comment>edit_macro_button_repeat</comment>
-        <extracomment>Android plural quantities: one=&quot;Macro will toggle every %d frame.&quot;; other=&quot;Macro will toggle every %d frames.&quot;</extracomment>
-        <translation>
-            <numerusform>A macro será ativada a cada %d quadro.</numerusform>
-            <numerusform>A macro será ativada a cada %d quadros.</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>Choose Bindings</source>
-        <comment>edit_macro_button_choose_bindings</comment>
-        <translation>Escolher atribuições</translation>
-    </message>
-    <message>
-        <source>%1$s triggers %2$s</source>
-        <comment>edit_macro_button_summary_no_repeat</comment>
-        <translation>%1$s aciona %2$s</translation>
-    </message>
-    <message numerus="yes">
-        <source>%1$s triggers %2$s every %3$d frames.</source>
-        <comment>edit_macro_button_summary_repeat</comment>
-        <extracomment>Android plural quantities: one=&quot;%1$s triggers %2$s every %3$d frame.&quot;; other=&quot;%1$s triggers %2$s every %3$d frames.&quot;</extracomment>
-        <translation>
-            <numerusform>%1$s aciona %2$s a cada %3$d quadro.</numerusform>
-            <numerusform>%1$s aciona %2$s a cada %3$d quadros.</numerusform>
-        </translation>
-    </message>
+    
+    
+    
+    
+    
+    
     <message>
         <source>Trigger</source>
         <comment>edit_macro_button_trigger</comment>
         <translation>Gatilho</translation>
     </message>
-    <message>
-        <source>Buttons</source>
-        <comment>edit_macro_button_buttons</comment>
-        <translation>Botões</translation>
-    </message>
-    <message>
-        <source>Frequency</source>
-        <comment>edit_macro_button_frequency</comment>
-        <translation>Frequência</translation>
-    </message>
+    
+    
     <message>
         <source>Macro %d</source>
         <comment>macro_binding_template</comment>
@@ -4368,6 +4332,11 @@ Configuração atual: %s</translation>
         substituídas. Tem certeza de que deseja continuar?</translation>
     </message>
     <message>
+        <source>Copy post-processing settings</source>
+        <comment>game_settings_copy_post_processing</comment>
+        <translation>Copiar configurações de pós-processamento</translation>
+    </message>
+    <message>
         <source>Clear Settings</source>
         <comment>game_settings_clear_settings</comment>
         <translation>Limpar configurações</translation>
@@ -4727,11 +4696,7 @@ Você pode alterar essa configuração posteriormente usando a opção “Inicia
         <comment>postfx_setting_summary_options</comment>
         <translation>Edita as opções deste sombreador.</translation>
     </message>
-    <message>
-        <source>Move Up</source>
-        <comment>postfx_setting_move_up</comment>
-        <translation>Para cima</translation>
-    </message>
+    
     <message>
         <source>Moves this shader up in the application order.</source>
         <comment>postfx_setting_summary_move_up</comment>
@@ -4747,16 +4712,8 @@ Você pode alterar essa configuração posteriormente usando a opção “Inicia
         <comment>postfx_setting_summary_remove_shader</comment>
         <translation>Remove este sombreador do pipeline de pós-processamento.</translation>
     </message>
-    <message>
-        <source>Remove</source>
-        <comment>postfx_setting_remove_shader</comment>
-        <translation>Remover</translation>
-    </message>
-    <message>
-        <source>Move Down</source>
-        <comment>postfx_setting_move_down</comment>
-        <translation>Para baixo</translation>
-    </message>
+    
+    
     <message>
         <source>Moves this shader down in the application order.</source>
         <comment>postfx_setting_summary_move_down</comment>
@@ -4931,6 +4888,61 @@ Tem certeza de que deseja continuar?</translation>
         <source>Author: %1$s</source>
         <comment>patch_codes_author</comment>
         <translation>Autores: %1$s</translation>
+    </message>
+    <message>
+        <source>Enhanced %1$s Widescreen Rendering</source>
+        <comment>patch_codes_effect_widescreen_aspect_ratio</comment>
+        <translation>Renderização em 16:9 aprimorada de %1$s</translation>
+    </message>
+    <message>
+        <source>%1$s Aspect Ratio</source>
+        <comment>patch_codes_effect_aspect_ratio</comment>
+        <translation>Proporção de tela %1$s</translation>
+    </message>
+    <message>
+        <source>Enhanced Widescreen Rendering</source>
+        <comment>patch_codes_effect_widescreen</comment>
+        <translation>Renderização em 16:9 aprimorada</translation>
+    </message>
+    <message>
+        <source>Enabled by PGXP</source>
+        <comment>patch_codes_effect_pgxp</comment>
+        <translation>Ativado pelo PGXP</translation>
+    </message>
+    <message>
+        <source>Enabled by PGXP Depth Buffer</source>
+        <comment>patch_codes_effect_pgxp_depth</comment>
+        <translation>Habilitado pelo PGXP buffer de profundidade</translation>
+    </message>
+    <message>
+        <source>Enables %1$s RAM</source>
+        <comment>patch_codes_effect_ram_size</comment>
+        <translation>Ativa %1$s de RAM</translation>
+    </message>
+    <message>
+        <source>Enables %1$s VRAM</source>
+        <comment>patch_codes_effect_vram_size</comment>
+        <translation>Ativa %1$s de VRAM</translation>
+    </message>
+    <message>
+        <source>%1$d%% Overclock</source>
+        <comment>patch_codes_effect_overclock</comment>
+        <translation>%1$d%% overclock</translation>
+    </message>
+    <message>
+        <source>Enables PGXP Projection Precision</source>
+        <comment>patch_codes_effect_pgxp_projection_precision</comment>
+        <translation>Habilita a precisão de projeção PGXP</translation>
+    </message>
+    <message>
+        <source>Enables Idle Timeout Scaling</source>
+        <comment>patch_codes_effect_vsync_timeout_scaling</comment>
+        <translation>Ativa o ajuste do tempo de inatividade.</translation>
+    </message>
+    <message>
+        <source>Restricted in Hardcore Mode</source>
+        <comment>patch_codes_effect_hardcore_restricted</comment>
+        <translation>Restrito no modo hardcore</translation>
     </message>
     <message>
         <source>Add</source>
@@ -5551,6 +5563,26 @@ Tem certeza de que deseja continuar?</translation>
         <source>Macro 4</source>
         <comment>touchscreen_controller_macro_4</comment>
         <translation>Macro 4</translation>
+    </message>
+    <message>
+        <source>Macro 5</source>
+        <comment>touchscreen_controller_macro_5</comment>
+        <translation>Macro 5</translation>
+    </message>
+    <message>
+        <source>Macro 6</source>
+        <comment>touchscreen_controller_macro_6</comment>
+        <translation>Macro 6</translation>
+    </message>
+    <message>
+        <source>Macro 7</source>
+        <comment>touchscreen_controller_macro_7</comment>
+        <translation>Macro 7</translation>
+    </message>
+    <message>
+        <source>Macro 8</source>
+        <comment>touchscreen_controller_macro_8</comment>
+        <translation>Macro 8</translation>
     </message>
     <message>
         <source>N/A</source>
@@ -6345,9 +6377,29 @@ Jogos com múltiplas faixas no formato bin exigem um arquivo de descrição (.cu
         <translation>Escolhe a porcentagem de velocidade na qual o console emulado será executado.</translation>
     </message>
     <message>
+        <source>Renderer, resolution, display and screenshots</source>
+        <comment>settings_tab_graphics_summary</comment>
+        <translation>Renderizador, resolução, exibição e capturas de tela</translation>
+    </message>
+    <message>
+        <source>Frame Rate</source>
+        <comment>settings_frame_rate</comment>
+        <translation>Taxa de quadro</translation>
+    </message>
+    <message>
         <source>From Game List</source>
         <comment>emulation_menu_change_media_game_list</comment>
         <translation>Da lista de jogos</translation>
+    </message>
+    <message>
+        <source>Graphics</source>
+        <comment>settings_tab_graphics</comment>
+        <translation>Gráficos</translation>
+    </message>
+    <message>
+        <source>Graphics Settings</source>
+        <comment>settings_category_graphics_settings</comment>
+        <translation>Configurações gráficas</translation>
     </message>
     <message>
         <source>No discs were found in your game folders.</source>
@@ -6549,6 +6601,184 @@ Jogos com múltiplas faixas no formato bin exigem um arquivo de descrição (.cu
         <translation>Último</translation>
     </message>
     <message>
+        <source>%1$s triggers %2$s</source>
+        <comment>edit_macro_button_summary</comment>
+        <translation>%1$s aciona %2$s</translation>
+    </message>
+    <message>
+        <source>%1$s triggers %2$s, looping</source>
+        <comment>edit_macro_button_summary_loop</comment>
+        <translation>%1$s aciona %2$s, criando um loop</translation>
+    </message>
+    <message>
+        <source>Loop While Active</source>
+        <comment>edit_macro_loop</comment>
+        <translation>Repetir enquanto estiver ativo</translation>
+    </message>
+    <message>
+        <source>Repeats the sequence while the macro is active, instead of playing it once per press.</source>
+        <comment>edit_macro_loop_summary</comment>
+        <translation>Repete a sequência enquanto a macro estiver ativa, em vez de executá-la uma única vez por pressionamento.</translation>
+    </message>
+    <message>
+        <source>Press To Toggle</source>
+        <comment>edit_macro_toggle</comment>
+        <translation>Pressione para alternar</translation>
+    </message>
+    <message>
+        <source>The trigger turns the looping sequence on and off, instead of having to be held.</source>
+        <comment>edit_macro_toggle_summary</comment>
+        <translation>O gatilho liga e desliga a sequência em loop, sem a necessidade de ser mantido pressionado.</translation>
+    </message>
+    <message>
+        <source>Trigger Deadzone</source>
+        <comment>edit_macro_deadzone</comment>
+        <translation>Zona morta do gatilho</translation>
+    </message>
+    <message>
+        <source>How far an analog trigger must be pressed before the macro activates.</source>
+        <comment>edit_macro_deadzone_summary</comment>
+        <translation>O quanto um gatilho analógico precisa ser pressionado para que a macro seja ativada.</translation>
+    </message>
+    <message>
+        <source>Sequence</source>
+        <comment>edit_macro_sequence</comment>
+        <translation>Sequência</translation>
+    </message>
+    <message>
+        <source>The sequence is empty. Add inputs and waits, use Quick Setup, or record it from a controller.</source>
+        <comment>edit_macro_sequence_empty</comment>
+        <translation>A sequência está vazia. Adicione entradas e pausas, utilize a configuração rápida ou grave-a a partir de um controle.</translation>
+    </message>
+    <message>
+        <source>Add Input</source>
+        <comment>edit_macro_add_input</comment>
+        <translation>Adicionar entrada</translation>
+    </message>
+    <message>
+        <source>Adds a button or axis press to the end of the sequence.</source>
+        <comment>edit_macro_add_input_summary</comment>
+        <translation>Adiciona um acionamento de botão ou eixo ao final da sequência.</translation>
+    </message>
+    <message>
+        <source>Add Wait</source>
+        <comment>edit_macro_add_wait</comment>
+        <translation>Adicionar espera</translation>
+    </message>
+    <message>
+        <source>Adds a delay to the end of the sequence.</source>
+        <comment>edit_macro_add_wait_summary</comment>
+        <translation>Adiciona um atraso ao final da sequência.</translation>
+    </message>
+    <message>
+        <source>Quick Setup</source>
+        <comment>edit_macro_quick_setup</comment>
+        <translation>Configuração rápida</translation>
+    </message>
+    <message>
+        <source>Replaces the sequence with one input that is held, or toggled on and off as a turbo button.</source>
+        <comment>edit_macro_quick_setup_summary</comment>
+        <translation>Substitui a sequência por uma entrada que é mantida pressionada, ou alternada entre ligada e desligada, funcionando como um botão turbo.</translation>
+    </message>
+    <message>
+        <source>Turbo Interval for %1$s</source>
+        <comment>edit_macro_quick_setup_interval_title</comment>
+        <translation>Intervalo turbo para %1$s</translation>
+    </message>
+    <message>
+        <source>Hold</source>
+        <comment>edit_macro_hold</comment>
+        <translation>Segurar</translation>
+    </message>
+    <message numerus="yes">
+        <source>Toggle every %d frames</source>
+        <comment>edit_macro_toggle_every_frames</comment>
+        <extracomment>Android plural quantities: one=&quot;Toggle every %d frame&quot;; other=&quot;Toggle every %d frames&quot;</extracomment>
+        <translation>
+            <numerusform>Alternar a cada %d quadro</numerusform>
+            <numerusform>Alternar a cada %d quadros</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Clear Sequence</source>
+        <comment>edit_macro_clear_sequence</comment>
+        <translation>Sequência limpa</translation>
+    </message>
+    <message>
+        <source>Removes every action from the sequence.</source>
+        <comment>edit_macro_clear_sequence_summary</comment>
+        <translation>Remove todas as ações da sequência.</translation>
+    </message>
+    <message>
+        <source>Remove every action from this macro&apos;s sequence?</source>
+        <comment>edit_macro_clear_sequence_confirm</comment>
+        <translation>Remover todas as ações da sequência desta macro?</translation>
+    </message>
+    <message>
+        <source>Select Input</source>
+        <comment>edit_macro_select_input</comment>
+        <translation>Selecionar entrada</translation>
+    </message>
+    <message>
+        <source>Wait</source>
+        <comment>edit_macro_wait</comment>
+        <translation>Aguarde</translation>
+    </message>
+    <message numerus="yes">
+        <source>%d frames</source>
+        <comment>edit_macro_wait_frames</comment>
+        <extracomment>Android plural quantities: one=&quot;%d frame&quot;; other=&quot;%d frames&quot;</extracomment>
+        <translation>
+            <numerusform>%d quadro</numerusform>
+            <numerusform>%d quadros</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Wait Duration</source>
+        <comment>edit_macro_wait_title</comment>
+        <translation>Duração da espera</translation>
+    </message>
+    <message>
+        <source>%1$s Value</source>
+        <comment>edit_macro_value_title</comment>
+        <translation>%1$s valor</translation>
+    </message>
+    <message>
+        <source>Action options</source>
+        <comment>edit_macro_action_options</comment>
+        <translation>Opções de ação</translation>
+    </message>
+    <message>
+        <source>Change Input</source>
+        <comment>edit_macro_change_input</comment>
+        <translation>Alterar entrada</translation>
+    </message>
+    <message>
+        <source>Insert Input After</source>
+        <comment>edit_macro_insert_input_after</comment>
+        <translation>Inserir entrada após</translation>
+    </message>
+    <message>
+        <source>Insert Wait After</source>
+        <comment>edit_macro_insert_wait_after</comment>
+        <translation>Inserir espera após</translation>
+    </message>
+    <message>
+        <source>Record</source>
+        <comment>edit_macro_record</comment>
+        <translation>Gravar</translation>
+    </message>
+    <message>
+        <source>Stop Recording</source>
+        <comment>edit_macro_stop_recording</comment>
+        <translation>Parar gravação</translation>
+    </message>
+    <message>
+        <source>Recording. Press the inputs of the sequence on a controller or keyboard, then tap Stop. Touchscreen input is not recorded.</source>
+        <comment>edit_macro_recording_message</comment>
+        <translation>Gravação. Insira a sequência usando um control ou teclado e, em seguida, toque em parar. Entradas feitas por meio de tela sensível ao toque não são gravadas.</translation>
+    </message>
+    <message>
         <source>Swipe for Right Stick</source>
         <comment>settings_bind_to_right_stick</comment>
         <translation>Deslize para o analógico direito</translation>
@@ -6703,6 +6933,21 @@ Jogos com múltiplas faixas no formato bin exigem um arquivo de descrição (.cu
         <translation>Combina o jogo com a transparência da imagem sobreposta.</translation>
     </message>
     <message>
+        <source>Move Up</source>
+        <comment>list_item_move_up</comment>
+        <translation>Para cima</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <comment>list_item_remove</comment>
+        <translation>Remover</translation>
+    </message>
+    <message>
+        <source>Move Down</source>
+        <comment>list_item_move_down</comment>
+        <translation>Para baixo</translation>
+    </message>
+    <message>
         <source>Additional GLSL, ReShade, and Slang shaders can be added in %1$s.</source>
         <comment>postfx_additional_shaders_location</comment>
         <translation>Shaders adicionais em GLSL, ReShade e Slang podem ser adicionados em %1$s.</translation>
@@ -6712,11 +6957,7 @@ Jogos com múltiplas faixas no formato bin exigem um arquivo de descrição (.cu
         <comment>postfx_additional_overlays_location</comment>
         <translation>É possível adicionar sobreposições de borda adicionais em %1$s.</translation>
     </message>
-    <message>
-        <source>Unavailable while RetroAchievements hardcore mode is active.</source>
-        <comment>patch_codes_hardcore_restricted</comment>
-        <translation>Indisponível enquanto o modo hardcore do RetroAchievements estiver ativo.</translation>
-    </message>
+    
     <message>
         <source>I</source>
         <comment>touchscreen_controller_i</comment>
@@ -6964,11 +7205,7 @@ ${serial}: Número de série do jogo.</translation>
         <comment>settings_tab_emulation_summary</comment>
         <translation>Velocidade, latência, retrocesso e estados de salvamento</translation>
     </message>
-    <message>
-        <source>Renderer, resolution, display and screenshots</source>
-        <comment>settings_tab_video_summary</comment>
-        <translation>Renderizador, resolução, exibição e capturas de tela</translation>
-    </message>
+    
     <message>
         <source>Volume and sound output configuration</source>
         <comment>settings_tab_audio_summary</comment>
@@ -7152,11 +7389,7 @@ Você gostaria de importar uma agora?</translation>
         <comment>settings_summary_deinterlacing_mode</comment>
         <translation>Determina qual algoritmo é usado para converter quadros entrelaçados em  progressivos para exibição em seu sistema.</translation>
     </message>
-    <message>
-        <source>Force Video Timing</source>
-        <comment>settings_force_video_timing</comment>
-        <translation>Forçar temporização de vídeo</translation>
-    </message>
+    
     <message>
         <source>Utilizes the chosen frame rate regardless of the game&apos;s setting.</source>
         <comment>settings_summary_force_video_timing</comment>
@@ -7356,6 +7589,211 @@ Você gostaria de importar uma agora?</translation>
         <source>Loads all replacement texture to RAM, reducing stuttering at runtime.</source>
         <comment>settings_summary_preload_textures</comment>
         <translation>Carrega todas as texturas de substituição na RAM, reduzindo engasgos no tempo de execução.</translation>
+    </message>
+    <message>
+        <source>Load Replacements Asynchronously</source>
+        <comment>settings_async_texture_loading</comment>
+        <translation>Carregar substituições de forma assíncrona</translation>
+    </message>
+    <message>
+        <source>Loads replacement textures in the background, reducing stuttering at runtime. The original texture is shown for a few frames until the replacement has loaded.</source>
+        <comment>settings_summary_async_texture_loading</comment>
+        <translation>Carrega texturas de substituição em segundo plano, reduzindo travamentos durante a execução. A textura original é exibida por alguns quadros até que a textura de substituição tenha sido carregada.</translation>
+    </message>
+    <message>
+        <source>Enable Texture Dumping</source>
+        <comment>settings_enable_texture_dumping</comment>
+        <translation>Ativar o despejo de textura</translation>
+    </message>
+    <message>
+        <source>Enables dumping of textures to image files, which can be replaced. Not compatible with all games. Dumping can use a large amount of storage space.</source>
+        <comment>settings_summary_enable_texture_dumping</comment>
+        <translation>Permite extrair texturas para arquivos de imagem, que podem ser substituídos. Não é compatível com todos os jogos. A extração pode consumir uma grande quantidade de espaço de armazenamento.</translation>
+    </message>
+    <message>
+        <source>Always Track Uploads</source>
+        <comment>settings_always_track_uploads</comment>
+        <translation>Máximo de quadros na fila</translation>
+    </message>
+    <message>
+        <source>Forces texture upload tracking to be enabled regardless of whether it is needed.</source>
+        <comment>settings_summary_always_track_uploads</comment>
+        <translation>Força o carregamento de textura para o modo sempre ativado, independentemente se for preciso ou não.</translation>
+    </message>
+    <message>
+        <source>Dump Replaced Textures</source>
+        <comment>settings_dump_replaced_textures</comment>
+        <translation>Despejar texturas personalizadas</translation>
+    </message>
+    <message>
+        <source>Dumps textures that have replacements already loaded.</source>
+        <comment>settings_summary_dump_replaced_textures</comment>
+        <translation>Despeja texturas que já foram carregadas.</translation>
+    </message>
+    <message>
+        <source>Enable VRAM Write Dumping</source>
+        <comment>settings_enable_vram_write_dumping</comment>
+        <translation>Ativar o despejo de gravação da VRAM</translation>
+    </message>
+    <message>
+        <source>Writes backgrounds that can be replaced to the dump directory. Dumping can use a large amount of storage space.</source>
+        <comment>settings_summary_enable_vram_write_dumping</comment>
+        <translation>Grava planos de fundo que podem ser substituídos no diretório de despejo (dump). O processo de despejo pode consumir uma grande quantidade de espaço de armazenamento.</translation>
+    </message>
+    <message>
+        <source>Texture Replacement Settings</source>
+        <comment>settings_texture_replacement_settings</comment>
+        <translation>Configurações de substituição de textura</translation>
+    </message>
+    <message>
+        <source>These settings fine-tune the behavior of the texture replacement system.</source>
+        <comment>settings_summary_texture_replacement_settings</comment>
+        <translation>Estas configurações ajustam o comportamento do sistema de substituição de texturas.</translation>
+    </message>
+    <message>
+        <source>This will restore all texture replacement settings in this dialog to their defaults. Do you want to continue?</source>
+        <comment>settings_texture_replacement_restore_defaults_message</comment>
+        <translation>Serão restauradas todas as configurações de substituição de texturas nesta janela aos seus valores padrão. Deseja continuar?</translation>
+    </message>
+    <message>
+        <source>Texture Dumping Mode</source>
+        <comment>settings_category_texture_dumping_mode</comment>
+        <translation>Modo de despejo de textura</translation>
+    </message>
+    <message>
+        <source>Dump Texture Pages</source>
+        <comment>settings_dump_texture_pages</comment>
+        <translation>Despejar páginas de texturas</translation>
+    </message>
+    <message>
+        <source>The texture dumping system can either operate in page mode, or write-tracking mode. Replacements can be loaded from either dump method.</source>
+        <comment>settings_summary_dump_texture_pages</comment>
+        <translation>O sistema de despejo de textura pode operar no modo de paginação ou no modo de rastreamento de gravação. As substituições podem ser carregadas a partir de qualquer método de despejo.</translation>
+    </message>
+    <message>
+        <source>Dump Full Texture Pages</source>
+        <comment>settings_dump_full_texture_pages</comment>
+        <translation>Despejar páginas de textura completa</translation>
+    </message>
+    <message>
+        <source>Dumps and replaces whole 256x256 texture pages instead of the regions that are drawn. Only applies in page mode.</source>
+        <comment>settings_summary_dump_full_texture_pages</comment>
+        <translation>Exporta e substitui páginas de textura completas de 256x256, em vez das regiões que são renderizadas. Aplica-se apenas no modo de página.</translation>
+    </message>
+    <message>
+        <source>Dump C16 Textures</source>
+        <comment>settings_dump_c16_textures</comment>
+        <translation>Despejar texturas C16</translation>
+    </message>
+    <message>
+        <source>Dumps direct (16-bit) textures, which are mostly used for FMVs and post-processing. Leaving this off reduces garbage dumps, but some games require it.</source>
+        <comment>settings_summary_dump_c16_textures</comment>
+        <translation>Exporta texturas de 16 bits, que são usadas principalmente em sequências de vídeo (FMVs) e no pós-processamento. Desativar essa opção reduz a geração de arquivos inúteis, mas alguns jogos exigem que ela esteja ativada.</translation>
+    </message>
+    <message>
+        <source>Reduce Palette Range</source>
+        <comment>settings_reduce_palette_range</comment>
+        <translation>Reduzir a gama de paletas</translation>
+    </message>
+    <message>
+        <source>Reduces palettes to the colors that are used, reducing duplication and improving replacement reliability for 8-bit textures in some games, such as Metal Gear Solid.</source>
+        <comment>settings_summary_reduce_palette_range</comment>
+        <translation>Reduz as paletas às cores que são efetivamente utilizadas, diminuindo a duplicação e melhorando a confiabilidade da substituição de texturas de 8 bits em alguns jogos, como Metal Gear Solid.</translation>
+    </message>
+    <message>
+        <source>Write Tracking Options</source>
+        <comment>settings_category_write_tracking_options</comment>
+        <translation>Opções de rastreamento de escrita</translation>
+    </message>
+    <message>
+        <source>Maximum Write Coalesce Width</source>
+        <comment>settings_max_vram_write_coalesce_width</comment>
+        <translation>Largura máxima para agrupamento de gravações</translation>
+    </message>
+    <message>
+        <source>Maximum Write Coalesce Height</source>
+        <comment>settings_max_vram_write_coalesce_height</comment>
+        <translation>Altura máxima para agrupamento de gravações</translation>
+    </message>
+    <message>
+        <source>Merges VRAM writes up to this size with the previous write to the left or above. Needed for games that upload textures one line at a time.</source>
+        <comment>settings_summary_max_vram_write_coalesce_size</comment>
+        <translation>Combina gravações na VRAM, de até este tamanho, com a gravação anterior feita à esquerda ou acima. Necessário para jogos que carregam texturas uma linha de cada vez.</translation>
+    </message>
+    <message>
+        <source>Maximum Write Splits</source>
+        <comment>settings_max_vram_write_splits</comment>
+        <translation>Divisões máximas de gravação</translation>
+    </message>
+    <message>
+        <source>Determines how many times a VRAM write can be partially overwritten before it is no longer tracked. Needed for some games, such as Gran Turismo.</source>
+        <comment>settings_summary_max_vram_write_splits</comment>
+        <translation>Determina quantas vezes uma gravação na VRAM pode ser parcialmente sobrescrita antes de deixar de ser rastreada. Necessário para alguns jogos, como Gran Turismo.</translation>
+    </message>
+    <message>
+        <source>Convert Copies To Writes</source>
+        <comment>settings_convert_copies_to_writes</comment>
+        <translation>Converter cópias em gravações</translation>
+    </message>
+    <message>
+        <source>Treats VRAM copies into a tracked write as new writes. Needed for games that build animated textures from copies, such as Final Fantasy VIII, but causes duplicate dumps.</source>
+        <comment>settings_summary_convert_copies_to_writes</comment>
+        <translation>Trata cópias de VRAM, que fazem parte de uma operação de escrita monitorada, como novas operações de escrita. Isso é necessário para jogos que constroem texturas animadas a partir de cópias — como *Final Fantasy VIII* —, mas acaba gerando despejos duplicados.</translation>
+    </message>
+    <message>
+        <source>Bilinear Replacement Scaling</source>
+        <comment>settings_replacement_scale_linear_filter</comment>
+        <translation>Dimensionamento de substituição bilinear</translation>
+    </message>
+    <message>
+        <source>Uses bilinear filtering to resize replacements when textures in the same page have different scales, or do not cover the whole page.</source>
+        <comment>settings_summary_replacement_scale_linear_filter</comment>
+        <translation>Utiliza filtragem bilinear para redimensionar substituições quando texturas na mesma página possuem escalas diferentes ou não cobrem a página inteira.</translation>
+    </message>
+    <message>
+        <source>Texture Dumping Options</source>
+        <comment>settings_category_texture_dumping_options</comment>
+        <translation>Opções de despejo de textura</translation>
+    </message>
+    <message>
+        <source>Dump Size Threshold Width</source>
+        <comment>settings_dump_texture_width_threshold</comment>
+        <translation>Largura mínima para exportação de texturas</translation>
+    </message>
+    <message>
+        <source>Determines the minimum size of a texture that will be dumped. Textures with a size smaller than this value will be ignored.</source>
+        <comment>settings_summary_dump_texture_width_threshold</comment>
+        <translation>Determina o tamanho mínimo da textura que será descartada. As texturas com tamanho menor que esse valor serão ignoradas.</translation>
+    </message>
+    <message>
+        <source>Dump Size Threshold Height</source>
+        <comment>settings_dump_texture_height_threshold</comment>
+        <translation>Altura mínima para exportação de texturas</translation>
+    </message>
+    <message>
+        <source>Set Alpha Channel</source>
+        <comment>settings_dump_set_alpha_channel</comment>
+        <translation>Definir canal alfa</translation>
+    </message>
+    <message>
+        <source>Dumps textures with every pixel opaque, ignoring semi-transparency.</source>
+        <comment>settings_summary_dump_texture_set_alpha_channel</comment>
+        <translation>Exporta texturas com todos os pixels opacos, ignorando a semitransparência.</translation>
+    </message>
+    <message>
+        <source>Dumps backgrounds with every pixel opaque, ignoring semi-transparency.</source>
+        <comment>settings_summary_dump_vram_write_set_alpha_channel</comment>
+        <translation>Exporta planos de fundo com todos os pixels opacos, ignorando a semitransparência.</translation>
+    </message>
+    <message>
+        <source>Background Dumping Options</source>
+        <comment>settings_category_background_dumping_options</comment>
+        <translation>Opções de despejo de fundo</translation>
+    </message>
+    <message>
+        <source>Determines the minimum size of a VRAM write that will be dumped, in background dumping mode. Uploads smaller than this size will be ignored.</source>
+        <comment>settings_summary_dump_vram_write_width_threshold</comment>
+        <translation>Determina o tamanho mínimo de escrita de VRAM que será despejada, no modo em segundo plano. Os envios menores que esse tamanho serão ignorados.</translation>
     </message>
     <message>
         <source>Screenshots</source>
@@ -7585,6 +8023,166 @@ Você gostaria de importar uma agora?</translation>
         <source>Always copies through the shadow texture. Will reduce performance.</source>
         <comment>settings_summary_disable_texture_copy_to_self</comment>
         <translation>Sempre realiza cópias por meio da textura de sombra. Isso reduzirá o desempenho.</translation>
+    </message>
+    <message>
+        <source>Disable Compute Shaders</source>
+        <comment>settings_disable_compute_shaders</comment>
+        <translation>Desativar sombreadores calculados</translation>
+    </message>
+    <message>
+        <source>Prevents the use of compute shaders. Useful for testing broken graphics drivers.</source>
+        <comment>settings_summary_disable_compute_shaders</comment>
+        <translation>mpede o uso de shaders já registrados. Útil para testar drivers gráficos com problemas.</translation>
+    </message>
+    <message>
+        <source>Disable Compressed Textures</source>
+        <comment>settings_disable_compressed_textures</comment>
+        <translation>Desativar texturas compactadas</translation>
+    </message>
+    <message>
+        <source>Prevents the use of compressed textures. Useful for testing broken graphics drivers.</source>
+        <comment>settings_summary_disable_compressed_textures</comment>
+        <translation>Impede o uso de texturas compactadas. Útil para testar drivers gráficos com defeito.</translation>
+    </message>
+    <message>
+        <source>Disable Memory Import</source>
+        <comment>settings_disable_memory_import</comment>
+        <translation>Desativar importação de memória</translation>
+    </message>
+    <message>
+        <source>Prevents the use of host memory importing. Useful for testing broken graphics drivers.</source>
+        <comment>settings_summary_disable_memory_import</comment>
+        <translation>Impede o uso de importação de memória do host. Útil para testar drivers gráficos com defeito.</translation>
+    </message>
+    <message>
+        <source>Disable Rasterizer Order Views</source>
+        <comment>settings_disable_raster_order_views</comment>
+        <translation>Desativar exibição de rasterização</translation>
+    </message>
+    <message>
+        <source>Prevents the use of rasterizer order views. Useful for testing broken graphics drivers.</source>
+        <comment>settings_summary_disable_raster_order_views</comment>
+        <translation>Impede o uso de visualizações na ordem de rasterização. Útil para testar drivers gráficos com problemas.</translation>
+    </message>
+    <message>
+        <source>Wireframe Rendering</source>
+        <comment>settings_wireframe_mode</comment>
+        <translation>Modo de renderização Wireframe</translation>
+    </message>
+    <message>
+        <source>Overlays or replaces normal triangle drawing with a wireframe/line view.</source>
+        <comment>settings_summary_wireframe_mode</comment>
+        <translation>Sobrepõe os gráficos do jogo por linhas triangulares para visualização dos gráficos em forma de esboço.</translation>
+    </message>
+    <message>
+        <source>Disable Textures</source>
+        <comment>settings_disable_textures</comment>
+        <translation>Desativar texturas</translation>
+    </message>
+    <message>
+        <source>Disables texture emulation in the GPU, forcing all primitives to only show vertex colours.</source>
+        <comment>settings_summary_disable_textures</comment>
+        <translation>Desativa a emulação de texturas na GPU forçando a exibição apenas das cores da textura.</translation>
+    </message>
+    <message>
+        <source>Disable Vertex Lighting</source>
+        <comment>settings_disable_vertex_lighting</comment>
+        <translation>Desativar iluminação por vértice</translation>
+    </message>
+    <message>
+        <source>Disables vertex lighting in the GPU, forcing all primitives to only show raw texture colours.</source>
+        <comment>settings_summary_disable_vertex_lighting</comment>
+        <translation>Desativa a iluminação por vértice na GPU, forçando a exibição apenas das cores brutas da textura serem exibidas.</translation>
+    </message>
+    <message>
+        <source>Enable Recompiler Memory Exceptions</source>
+        <comment>settings_recompiler_memory_exceptions</comment>
+        <translation>Habilitar exceções de memória</translation>
+    </message>
+    <message>
+        <source>Enables alignment and bus exceptions. Not needed for any known games.</source>
+        <comment>settings_summary_recompiler_memory_exceptions</comment>
+        <translation>Ativa o alinhamento e as exceções de barramento. Não é necessário para nenhum jogo conhecido.</translation>
+    </message>
+    <message>
+        <source>Depth Test Transparent Polygons</source>
+        <comment>settings_pgxp_transparent_depth_test</comment>
+        <translation>Teste de profundidade de polígonos transparentes</translation>
+    </message>
+    <message>
+        <source>Enables depth testing for semi-transparent polygons. Usually these include shadows, and tend to clip through the ground when depth testing is enabled.</source>
+        <comment>settings_summary_pgxp_transparent_depth_test</comment>
+        <translation>Ativa o teste de profundidade para polígonos semitransparentes. Normalmente, esses polígonos incluem sombras e tendem a atravessar o solo quando o teste de profundidade está ativado.</translation>
+    </message>
+    <message>
+        <source>Geometry Tolerance</source>
+        <comment>settings_pgxp_tolerance</comment>
+        <translation>Tolerância de geometria</translation>
+    </message>
+    <message>
+        <source>Sets a threshold for discarding precise values when exceeded. May help with glitches in some games.</source>
+        <comment>settings_summary_pgxp_tolerance</comment>
+        <translation>Define um limite para descartar valores quando excedido. Pode ajudar com falhas em alguns jogos.</translation>
+    </message>
+    <message>
+        <source>Runahead for Analog Input</source>
+        <comment>settings_runahead_for_analog_input</comment>
+        <translation>Pulo de quadro para modo analógico</translation>
+    </message>
+    <message>
+        <source>Activates runahead when analog input changes, which significantly increases system requirements.</source>
+        <comment>settings_summary_runahead_for_analog_input</comment>
+        <translation>Ativa o pulo de quadro quando o controle muda para o modo analógico, o que aumenta significativamente os requisitos do sistema.</translation>
+    </message>
+    <message>
+        <source>Load Devices From Save States</source>
+        <comment>settings_load_devices_from_save_states</comment>
+        <translation>Carregar a partir do estado salvo</translation>
+    </message>
+    <message>
+        <source>When enabled, memory cards and controllers will be overwritten when save states are loaded.</source>
+        <comment>settings_summary_load_devices_from_save_states</comment>
+        <translation>Quando ativado, os cartões de memória e os controles serão sobrescritos quando os estados de salvamento forem carregados.</translation>
+    </message>
+    <message>
+        <source>Disable Speedup on MDEC</source>
+        <comment>settings_disable_speedup_on_mdec</comment>
+        <translation>Desativar aceleração no MDEC</translation>
+    </message>
+    <message>
+        <source>Tries to detect FMVs and disable read speedup during games that don&apos;t use XA streaming audio.</source>
+        <comment>settings_summary_disable_speedup_on_mdec</comment>
+        <translation>Tenta detectar FMVs e desativar o aumento da velocidade de leitura durante jogos que não utilizam áudio streaming XA.</translation>
+    </message>
+    <message>
+        <source>Allow Booting Without SBI File</source>
+        <comment>settings_allow_booting_without_sbi_file</comment>
+        <translation>Inicializar jogos sem arquivo SBI</translation>
+    </message>
+    <message>
+        <source>Allows booting to continue even without a required SBI file. These games will not run correctly.</source>
+        <comment>settings_summary_allow_booting_without_sbi_file</comment>
+        <translation>Permite que o jogo inicialize mesmo sem o arquivo SBI. Esses jogos não serão executados corretamente.</translation>
+    </message>
+    <message>
+        <source>Show GPU Usage</source>
+        <comment>settings_show_gpu</comment>
+        <translation>Mostrar uso da GPU</translation>
+    </message>
+    <message>
+        <source>Shows the host&apos;s GPU usage in the top-right corner of the display.</source>
+        <comment>settings_summary_show_gpu</comment>
+        <translation>Exibe o uso da GPU do host no canto superior direito da tela.</translation>
+    </message>
+    <message>
+        <source>Log File Timestamps</source>
+        <comment>settings_log_file_timestamps</comment>
+        <translation>Marcações de registro de arquivo</translation>
+    </message>
+    <message>
+        <source>Includes the elapsed time since the application start in file logs.</source>
+        <comment>settings_summary_log_file_timestamps</comment>
+        <translation>Inclui, nos logs, o tempo decorrido desde o início da aplicação.</translation>
     </message>
     <message>
         <source>Uses perspective-correct interpolation for colors, which can improve visuals in some games.</source>
@@ -7962,6 +8560,36 @@ Você gostaria de importar uma agora?</translation>
         <translation>Midnight amber</translation>
     </message>
     <message>
+        <source>Memory Card</source>
+        <comment>settings_theme_entries[12]</comment>
+        <translation>Cartão de memória</translation>
+    </message>
+    <message>
+        <source>Night Garden</source>
+        <comment>settings_theme_entries[13]</comment>
+        <translation>Night garden</translation>
+    </message>
+    <message>
+        <source>Newsprint</source>
+        <comment>settings_theme_entries[14]</comment>
+        <translation>Newsprint</translation>
+    </message>
+    <message>
+        <source>High Contrast</source>
+        <comment>settings_theme_entries[15]</comment>
+        <translation>Alto contraste</translation>
+    </message>
+    <message>
+        <source>Glacier</source>
+        <comment>settings_theme_entries[16]</comment>
+        <translation>Glacier</translation>
+    </message>
+    <message>
+        <source>Synthwave</source>
+        <comment>settings_theme_entries[17]</comment>
+        <translation>Onda sintética</translation>
+    </message>
+    <message>
         <source>Touchscreen Press</source>
         <comment>controller_other_binding_entries[0]</comment>
         <translation>Pressionar a tela sensível ao toque</translation>
@@ -8016,76 +8644,20 @@ Você gostaria de importar uma agora?</translation>
         <comment>controller_other_binding_entries[10]</comment>
         <translation>Acelerômetro: Rotação para a direita (Z)</translation>
     </message>
-    <message>
-        <source>None (Double Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[0]</comment>
-        <translation>Nenhuma</translation>
-    </message>
-    <message>
-        <source>2x (Quad Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[1]</comment>
-        <translation>2x (4x velocidade)</translation>
-    </message>
-    <message>
-        <source>3x (6x Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[2]</comment>
-        <translation>3x (6X velocidade)</translation>
-    </message>
-    <message>
-        <source>4x (8x Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[3]</comment>
-        <translation>4x (8X velocidade)</translation>
-    </message>
-    <message>
-        <source>5x (10x Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[4]</comment>
-        <translation>5x (10X velocidade)</translation>
-    </message>
-    <message>
-        <source>6x (12x Speed)</source>
-        <comment>settings_cdrom_read_speedup_entries[5]</comment>
-        <translation>6x (12X velocidade)</translation>
-    </message>
-    <message>
-        <source>Maximum (Safer)</source>
-        <comment>settings_cdrom_read_speedup_entries[6]</comment>
-        <translation>Máximo (mais seguro)</translation>
-    </message>
-    <message>
-        <source>None (Normal Speed)</source>
-        <comment>settings_cdrom_seek_speedup_entries[0]</comment>
-        <translation>Nenhuma (velocidade normal)</translation>
-    </message>
-    <message>
-        <source>2x</source>
-        <comment>settings_cdrom_seek_speedup_entries[1]</comment>
-        <translation>2x</translation>
-    </message>
-    <message>
-        <source>3x</source>
-        <comment>settings_cdrom_seek_speedup_entries[2]</comment>
-        <translation>3x</translation>
-    </message>
-    <message>
-        <source>4x</source>
-        <comment>settings_cdrom_seek_speedup_entries[3]</comment>
-        <translation>4x</translation>
-    </message>
-    <message>
-        <source>5x</source>
-        <comment>settings_cdrom_seek_speedup_entries[4]</comment>
-        <translation>5x</translation>
-    </message>
-    <message>
-        <source>6x</source>
-        <comment>settings_cdrom_seek_speedup_entries[5]</comment>
-        <translation>6x</translation>
-    </message>
-    <message>
-        <source>Maximum (Safer)</source>
-        <comment>settings_cdrom_seek_speedup_entries[6]</comment>
-        <translation>Máximo (mais seguro)</translation>
-    </message>
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
+    
     <message>
         <source>Automatic</source>
         <comment>settings_gpu_resolution_scale_entries[0]</comment>
@@ -9245,6 +9817,18 @@ Usar esta trapaça não funcionará como esperado. Deseja continuar?</translatio
         <translation>Automático (Quadro inicial)</translation>
     </message>
     <message numerus="yes">
+        <source>%n game patches need more RAM/VRAM than is installed.</source>
+        <comment>OSD Message</comment>
+        <translation>
+            <numerusform>%n A atualização do jogo exige mais memória RAM/Vram do que a que está instalada.</numerusform>
+            <numerusform>%n As atualizações do jogo exigem mais memória RAM/VRAM do que a que está instalada.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Restart the game to enable them.</source>
+        <translation>Reinicialize o jogo para ativá-las.</translation>
+    </message>
+    <message numerus="yes">
         <source>%n game patches are active.</source>
         <comment>OSD Message</comment>
         <translation>
@@ -9342,13 +9926,11 @@ Usar esta trapaça não funcionará como esperado. Deseja continuar?</translatio
         <source>Execution Mode:</source>
         <translation>Modo de execução:</translation>
     </message>
+    
+    
     <message>
-        <source>Enable Clock Speed Control (Overclocking/Underclocking)</source>
-        <translation>Ativar aumento de velocidade do CPU</translation>
-    </message>
-    <message>
-        <source>100% (33.87MHz)</source>
-        <translation>100% (33.87MHz)</translation>
+        <source>Enable Overclock</source>
+        <translation>Ativar overclock</translation>
     </message>
     <message>
         <source>Enable Recompiler ICache</source>
@@ -9370,30 +9952,12 @@ Usar esta trapaça não funcionará como esperado. Deseja continuar?</translatio
         <source>None (Double Speed)</source>
         <translation>Nenhuma</translation>
     </message>
-    <message>
-        <source>2x (Quad Speed)</source>
-        <translation>2x (4x velocidade)</translation>
-    </message>
-    <message>
-        <source>3x (6x Speed)</source>
-        <translation>3x (6X velocidade)</translation>
-    </message>
-    <message>
-        <source>4x (8x Speed)</source>
-        <translation>4x (8X velocidade)</translation>
-    </message>
-    <message>
-        <source>5x (10x Speed)</source>
-        <translation>5x (10X velocidade)</translation>
-    </message>
-    <message>
-        <source>6x (12x Speed)</source>
-        <translation>6x (12X velocidade)</translation>
-    </message>
-    <message>
-        <source>Maximum (Safer)</source>
-        <translation>Máximo (mais seguro)</translation>
-    </message>
+    
+    
+    
+    
+    
+    
     <message>
         <source>Apply Image Patches</source>
         <translation>Aplicar modificações (PPF)</translation>
@@ -9422,26 +9986,11 @@ Usar esta trapaça não funcionará como esperado. Deseja continuar?</translatio
         <source>None (Normal Speed)</source>
         <translation>Nenhuma (velocidade normal)</translation>
     </message>
-    <message>
-        <source>2x</source>
-        <translation>2 vezes</translation>
-    </message>
-    <message>
-        <source>3x</source>
-        <translation>3 vezes</translation>
-    </message>
-    <message>
-        <source>4x</source>
-        <translation>4 vezes</translation>
-    </message>
-    <message>
-        <source>5x</source>
-        <translation>5 vezes</translation>
-    </message>
-    <message>
-        <source>6x</source>
-        <translation>6 vezes</translation>
-    </message>
+    
+    
+    
+    
+    
     <message>
         <source>Unchecked</source>
         <translation>Desmarcado</translation>
@@ -9511,9 +10060,10 @@ Usar esta trapaça não funcionará como esperado. Deseja continuar?</translatio
         <translation>Determina como o CPU emulado executa suas instruções.</translation>
     </message>
     <message>
-        <source>When this option is chosen, the clock speed set below will be used.</source>
-        <translation>Quando ativado, a velocidade escolhida será usada.</translation>
+        <source>%1 MHz</source>
+        <translation>%1 MHz</translation>
     </message>
+    
     <message>
         <source>Overclocking Percentage</source>
         <translation>Porcentagem de sobrecarga do CPU</translation>
@@ -9522,10 +10072,7 @@ Usar esta trapaça não funcionará como esperado. Deseja continuar?</translatio
         <source>100%</source>
         <translation>100%</translation>
     </message>
-    <message>
-        <source>Selects the percentage of the normal clock speed the emulated hardware will run at.</source>
-        <translation>Escolhe a porcentagem de velocidade na qual o console emulado será executado.</translation>
-    </message>
+    
     <message>
         <source>Simulates stalls in the recompilers when the emulated CPU would have to fetch instructions into its cache. Makes games run closer to their console framerate, at a small cost to performance. Interpreter mode always simulates the instruction cache.</source>
         <translation>Simula travas nos recompiladores quando o CPU emulado precisa buscar instruções em seu cache. Faz os jogos rodarem mais perto da taxa de quadros do console, com um pequeno custo no desempenho. O modo interpretador sempre simula as instruções do cache.</translation>
@@ -9550,22 +10097,9 @@ Usar esta trapaça não funcionará como esperado. Deseja continuar?</translatio
         <source>Automatically switches to the next disc in the game when the game stops the CD-ROM motor. No switch will occur if the last disc in the game is already selected. &lt;strong&gt;Does not work for all games.&lt;/strong&gt;</source>
         <translation>Alterna automaticamente para o próximo disco quando o jogo parar o motor do CD-ROM. Não haverá troca se o último disco do jogo já tiver sido escolhido. &lt;strong&gt;Não funciona com todos os jogos.&lt;/strong&gt;</translation>
     </message>
-    <message>
-        <source>Enabling CPU overclocking will break games, cause bugs, reduce performance and can significantly increase system requirements.
-
-By enabling this option you are agreeing to not create any bug reports unless you have confirmed the bug also occurs with overclocking disabled.
-
-This warning will only be shown once.</source>
-        <translation>Ativar o aumento de velocidade do CPU quebra a experiência em alguns jogos, causa problemas, reduz o desempenho e pode aumentar muito o uso do computador. CPU e GPU como um todo! Ativando esta opção você concorda em não reportar nenhum bug relacionado sem ANTES confirmar que não foi causado por conta da ativação desta opção.</translation>
-    </message>
-    <message>
-        <source>Yes, I will confirm bugs without overclocking before reporting.</source>
-        <translation>Sim! e confirmo que não irei reportar problemas por conta de overclock.</translation>
-    </message>
-    <message>
-        <source>No, take me back to safety.</source>
-        <translation>Não, deixa pra lá.</translation>
-    </message>
+    
+    
+    
     <message>
         <source>CPU Overclocking Warning</source>
         <translation>Alerta de aumento de velocidade do CPU</translation>
@@ -9575,6 +10109,14 @@ This warning will only be shown once.</source>
         <translation>Taxa de quadro</translation>
     </message>
     <message>
+        <source>When enabled, the emulated hardware runs at the selected percentage of its normal clock speed. Values below 100% underclock the console.</source>
+        <translation>Quando ativado, o hardware emulado opera na porcentagem selecionada de sua velocidade normal. Valores abaixo de 100% reduzem a velocidade de clock do console.</translation>
+    </message>
+    <message>
+        <source>Selects the percentage of the normal clock speed the emulated hardware will run at. Choose a preset or type any value from 10% to 1000%.</source>
+        <translation>Define a porcentagem da velocidade de clock normal na qual o hardware emulado operará. Escolha uma opção predefinida ou digite qualquer valor entre 10% e 1000%.</translation>
+    </message>
+    <message>
         <source>Checked</source>
         <translation>Marcado</translation>
     </message>
@@ -9582,10 +10124,7 @@ This warning will only be shown once.</source>
         <source>Games give up waiting for vertical blank after a fixed number of loop iterations, which pass faster when overclocking. Scales this timeout to keep games synchronized to vertical blank.</source>
         <translation>Os jogos não irão aguardar pelo evento vertical (nulo) após um número fixo de iterações de loop — iterações que ocorrem mais rapidamente em situações de overclock. Esse tempo limite é ajustado proporcionalmente para manter os jogos sincronizados com o intervalo de Vblank.</translation>
     </message>
-    <message>
-        <source>%1% (%2MHz)</source>
-        <translation>%1% (%2MHz)</translation>
-    </message>
+    
 </context>
 <context>
     <name>Controller</name>
@@ -9605,21 +10144,12 @@ This warning will only be shown once.</source>
         <source>Controller {} is locked to digital mode by the game.</source>
         <translation>Controle {} está travado no modo digital pelo jogo.</translation>
     </message>
-    <message>
-        <source>Controller {} switched to JogCon mode.</source>
-        <translation>O controle {} mudou para o modo JogCon.</translation>
-    </message>
-    <message>
-        <source>Controller {} switched to Digital mode.</source>
-        <translation>O controle {} mudou para o modo digital.</translation>
-    </message>
+    
+    
 </context>
 <context>
     <name>ControllerBindingWidget</name>
-    <message>
-        <source>Controller Type</source>
-        <translation>Tipo de controle</translation>
-    </message>
+    
     <message>
         <source>Bindings</source>
         <translation>Atribuições</translation>
@@ -9667,6 +10197,12 @@ This warning will only be shown once.</source>
     <message>
         <source>Controller %1 %2</source>
         <translation>Controle %1 %2</translation>
+    </message>
+    <message>
+        <source>No controller is connected to Controller Port %1.
+Select a controller type above to connect one.</source>
+        <translation>Nenhum controle está conectado à Porta de Controle %1.
+Selecione um tipo de controle acima para conectar um.</translation>
     </message>
     <message>
         <source>Axes</source>
@@ -9835,6 +10371,10 @@ This warning will only be shown once.</source>
         <translation>Select</translation>
     </message>
     <message>
+        <source>Mode LED</source>
+        <translation>Modo do LED</translation>
+    </message>
+    <message>
         <source>Face Buttons</source>
         <translation>Botões frontais</translation>
     </message>
@@ -9869,6 +10409,89 @@ This warning will only be shown once.</source>
     <message>
         <source>Mode</source>
         <translation>Modo</translation>
+    </message>
+</context>
+<context>
+    <name>ControllerBindingWidget_DDGo</name>
+    <message>
+        <source>Power Lever</source>
+        <translation>Alavanca de potência</translation>
+    </message>
+    <message>
+        <source>Power</source>
+        <translation>Power</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Desligado</translation>
+    </message>
+    <message>
+        <source>1</source>
+        <translation>1</translation>
+    </message>
+    <message>
+        <source>2</source>
+        <translation>2</translation>
+    </message>
+    <message>
+        <source>3</source>
+        <translation>3</translation>
+    </message>
+    <message>
+        <source>4</source>
+        <translation>4</translation>
+    </message>
+    <message>
+        <source>5</source>
+        <translation>5</translation>
+    </message>
+    <message>
+        <source>Select</source>
+        <translation>Select</translation>
+    </message>
+    <message>
+        <source>Start</source>
+        <translation>Start</translation>
+    </message>
+    <message>
+        <source>Brake Lever</source>
+        <translation>Freio de mão</translation>
+    </message>
+    <message>
+        <source>Brake</source>
+        <translation>Freio</translation>
+    </message>
+    <message>
+        <source>Released</source>
+        <translation>Lançamento</translation>
+    </message>
+    <message>
+        <source>6</source>
+        <translation>6</translation>
+    </message>
+    <message>
+        <source>7</source>
+        <translation>7</translation>
+    </message>
+    <message>
+        <source>8</source>
+        <translation>8</translation>
+    </message>
+    <message>
+        <source>Emergency</source>
+        <translation>Emergência</translation>
+    </message>
+    <message>
+        <source>A</source>
+        <translation>A</translation>
+    </message>
+    <message>
+        <source>B</source>
+        <translation>B</translation>
+    </message>
+    <message>
+        <source>C</source>
+        <translation>C</translation>
     </message>
 </context>
 <context>
@@ -9996,6 +10619,93 @@ This warning will only be shown once.</source>
     <message>
         <source>Fire</source>
         <translation>Atirar</translation>
+    </message>
+</context>
+<context>
+    <name>ControllerBindingWidget_JogCon</name>
+    <message>
+        <source>D-Pad</source>
+        <translation>Direcionais</translation>
+    </message>
+    <message>
+        <source>Down</source>
+        <translation>Baixo</translation>
+    </message>
+    <message>
+        <source>Left</source>
+        <translation>Esquerda</translation>
+    </message>
+    <message>
+        <source>Up</source>
+        <translation>Cima</translation>
+    </message>
+    <message>
+        <source>Right</source>
+        <translation>Direita</translation>
+    </message>
+    <message>
+        <source>Vibration Motor</source>
+        <translation>Motor de vibração</translation>
+    </message>
+    <message>
+        <source>L2</source>
+        <translation>L2</translation>
+    </message>
+    <message>
+        <source>Select</source>
+        <translation>Select</translation>
+    </message>
+    <message>
+        <source>Start</source>
+        <translation>Start</translation>
+    </message>
+    <message>
+        <source>R2</source>
+        <translation>R2</translation>
+    </message>
+    <message>
+        <source>L1</source>
+        <translation>L1</translation>
+    </message>
+    <message>
+        <source>Mode</source>
+        <translation>Modo</translation>
+    </message>
+    <message>
+        <source>Mode LED</source>
+        <translation>Modo do LED</translation>
+    </message>
+    <message>
+        <source>R1</source>
+        <translation>R1</translation>
+    </message>
+    <message>
+        <source>Face Buttons</source>
+        <translation>Botões frontais</translation>
+    </message>
+    <message>
+        <source>Cross</source>
+        <translation>Cruz</translation>
+    </message>
+    <message>
+        <source>Square</source>
+        <translation>Quadrado</translation>
+    </message>
+    <message>
+        <source>Triangle</source>
+        <translation>Triângulo</translation>
+    </message>
+    <message>
+        <source>Circle</source>
+        <translation>Círculo</translation>
+    </message>
+    <message>
+        <source>Force Feedback Device</source>
+        <translation>Dispositivo de realimentação de força</translation>
+    </message>
+    <message>
+        <source>Steering</source>
+        <translation>Direção</translation>
     </message>
 </context>
 <context>
@@ -10175,6 +10885,10 @@ This warning will only be shown once.</source>
         <translation>R</translation>
     </message>
     <message>
+        <source>Mode LED</source>
+        <translation>Modo do LED</translation>
+    </message>
+    <message>
         <source>Face Buttons</source>
         <translation>Botões frontais</translation>
     </message>
@@ -10209,6 +10923,45 @@ This warning will only be shown once.</source>
     <message>
         <source>Small Motor</source>
         <translation>Motor menor</translation>
+    </message>
+</context>
+<context>
+    <name>ControllerBindingWidget_Popn</name>
+    <message>
+        <source>Left Buttons</source>
+        <translation>Botões esquerdo(s)</translation>
+    </message>
+    <message>
+        <source>Yellow</source>
+        <translation>Amarelo</translation>
+    </message>
+    <message>
+        <source>Blue/Sel</source>
+        <translation>Azul/Select</translation>
+    </message>
+    <message>
+        <source>White</source>
+        <translation>Branco</translation>
+    </message>
+    <message>
+        <source>Green</source>
+        <translation>Verde</translation>
+    </message>
+    <message>
+        <source>Select</source>
+        <translation>Select</translation>
+    </message>
+    <message>
+        <source>Start</source>
+        <translation>Start</translation>
+    </message>
+    <message>
+        <source>Right Buttons</source>
+        <translation>Botões direitos</translation>
+    </message>
+    <message>
+        <source>Middle Red/Okay</source>
+        <translation>Botão do meio vermelho/ok</translation>
     </message>
 </context>
 <context>
@@ -10425,50 +11178,94 @@ A cor &quot;alternativa&quot; é usada quando o modo analógico está ativo.</tr
 </context>
 <context>
     <name>ControllerMacroEditWidget</name>
+    
+    
+    
+    
     <message>
-        <source>Binds/Buttons</source>
-        <translation>Atribuir botões</translation>
+        <source>The trigger activates the macro, and can be a single button or combination of buttons. Shift-click for multiple triggers.</source>
+        <translation>O gatilho ativa a macro e pode ser um único botão ou uma combinação de botões. Use Shift + clique para definir múltiplos gatilhos.</translation>
     </message>
     <message>
-        <source>Select the buttons which you want to trigger with this macro. All buttons are activated concurrently.</source>
-        <translation>Selecione os botões que você deseja acionar com este macro. Todos os botões são ativados simultaneamente.</translation>
-    </message>
-    <message>
-        <source>Pressure</source>
-        <translation>Pressão</translation>
-    </message>
-    <message>
-        <source>For buttons which are pressure sensitive, this slider controls how much force will be simulated when the macro is active.</source>
-        <translation>Para botões sensíveis à pressão, esse controle deslizante controla a força que será simulada quando a macro estiver ativa.</translation>
+        <source>Activation Deadzone:</source>
+        <translation>Ativação da zona morta:</translation>
     </message>
     <message>
         <source>100%</source>
         <translation>100%</translation>
     </message>
     <message>
+        <source>Sequence</source>
+        <translation>Sequência</translation>
+    </message>
+    <message>
+        <source>Action</source>
+        <translation>Ação</translation>
+    </message>
+    <message>
+        <source>Value</source>
+        <translation>Valor</translation>
+    </message>
+    <message>
+        <source>Record</source>
+        <translation>Gravar</translation>
+    </message>
+    <message>
+        <source>Replaces the sequence with one which holds a button, or toggles it on and off every N frames (turbo).</source>
+        <translation>Substitui a sequência por uma que mantém um botão pressionado, ou que o alterna entre ligado e desligado a cada X quadro (modo turbo).</translation>
+    </message>
+    <message>
+        <source>Quick Setup</source>
+        <translation>Configuração rápida</translation>
+    </message>
+    <message>
+        <source>Add Input</source>
+        <translation>Adicionar entrada</translation>
+    </message>
+    <message>
+        <source>Add Wait</source>
+        <translation>Adicionar espera</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Remover</translation>
+    </message>
+    <message>
+        <source>Move Up</source>
+        <translation>Para cima</translation>
+    </message>
+    <message>
+        <source>Move Down</source>
+        <translation>Para baixo</translation>
+    </message>
+    <message>
+        <source>Clear</source>
+        <translation>Limpar</translation>
+    </message>
+    <message>
+        <source>Repeats the sequence while the macro is active, instead of playing it once for each press. The current repeat is always finished.</source>
+        <translation>Repete a sequência enquanto a macro estiver ativa, em vez de executá-la uma única vez a cada pressionamento. A repetição em andamento é sempre concluída.</translation>
+    </message>
+    <message>
+        <source>Loop While Active</source>
+        <translation>Repetir enquanto estiver ativo</translation>
+    </message>
+    <message>
+        <source>Activates and deactivates the macro when the button is tapped instead of held.</source>
+        <translation>Ativa e desativa a macro quando o botão é tocado, em vez de mantido pressionado.</translation>
+    </message>
+    <message>
         <source>Trigger</source>
         <translation>Gatilho</translation>
     </message>
-    <message>
-        <source>Select the trigger to activate this macro. This can be a single button, or combination of buttons (chord). Shift-click for multiple triggers.</source>
-        <translation>Selecione a tecla para ativar este macro. Pode ser um único botão ou uma combinação de botões. Mantenha a tecla shift pressionada para múltiplos botões.</translation>
-    </message>
+    
     <message>
         <source>Press To Toggle</source>
         <translation>Pressione para alternar</translation>
     </message>
-    <message>
-        <source>Deadzone:</source>
-        <translation>Zona morta:</translation>
-    </message>
-    <message>
-        <source>Frequency</source>
-        <translation>Frequência</translation>
-    </message>
-    <message>
-        <source>Macro will toggle every N frames.</source>
-        <translation>O macro alternará a cada N quadros.</translation>
-    </message>
+    
+    
+    
     <message>
         <source>Controller %1 Macro %2</source>
         <translation>Controle %1 Macro %2</translation>
@@ -10477,30 +11274,59 @@ A cor &quot;alternativa&quot; é usada quando o modo analógico está ativo.</tr
         <source>Not Configured</source>
         <translation>Não configurado</translation>
     </message>
+    <message numerus="yes">
+        <source>%n button(s)</source>
+        <translation>
+            <numerusform>%n botão</numerusform>
+            <numerusform>%n button(s)</numerusform>
+        </translation>
+    </message>
     <message>
         <source>%1%</source>
         <translation>%1%</translation>
     </message>
     <message>
-        <source>Set Frequency</source>
-        <translation>Definir frequência</translation>
+        <source>Frames to toggle %1 on and off for, or 0 to hold it:</source>
+        <translation>Quadros para ativar ou desativar %1 ou 0 para mantê-lo ativado:</translation>
     </message>
     <message>
-        <source>Frequency: </source>
-        <translation>Frequência: </translation>
+        <source>Stop</source>
+        <translation>Parar</translation>
     </message>
     <message>
-        <source>Macro will not repeat.</source>
-        <translation>O macro não se repetirá.</translation>
+        <source>Wait</source>
+        <translation>Esperar</translation>
     </message>
     <message numerus="yes">
-        <source>Macro will toggle buttons every %n frame(s).</source>
-        <translatorcomment>Não sei se deveria mudar esse bendito %n pro meio lembrar de testar depois antes da PR.</translatorcomment>
+        <source>%n frame(s)</source>
         <translation>
-            <numerusform>O macro alternará o botão a cada %n quadro.</numerusform>
-            <numerusform>O macro alternará os botões a cada %n quadro(s).</numerusform>
+            <numerusform>%n Quadro</numerusform>
+            <numerusform>%n Quadros</numerusform>
         </translation>
     </message>
+    <message>
+        <source> frames</source>
+        <translation> Quadros</translation>
+    </message>
+    <message>
+        <source>%</source>
+        <translation>%</translation>
+    </message>
+    <message>
+        <source>Sequence (%1, %2)</source>
+        <translation>Sequência (%1, %2)</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n action(s)</source>
+        <translation>
+            <numerusform>%n ação</numerusform>
+            <numerusform>%n ações</numerusform>
+        </translation>
+    </message>
+    
+    
+    
+    
 </context>
 <context>
     <name>ControllerMacroWidget</name>
@@ -10763,22 +11589,10 @@ Esse arquivo tem aproximadamente 206 KB. Deseja baixa-lo agora?</translation>
         <source>Failed to save state: %1</source>
         <translation>Falha ao salvar o estado: %1</translation>
     </message>
-    <message>
-        <source>%1x%2</source>
-        <translation>%1x%2</translation>
-    </message>
-    <message>
-        <source>No Image</source>
-        <translation>Sem imagem</translation>
-    </message>
-    <message>
-        <source>Game: %1 FPS</source>
-        <translation>Jogo: %1 FPS</translation>
-    </message>
-    <message>
-        <source>Video: %1 FPS (%2%)</source>
-        <translation>Vídeo: %1 FPS (%2%)</translation>
-    </message>
+    
+    
+    
+    
 </context>
 <context>
     <name>CoverDownloadWindow</name>
@@ -11565,6 +12379,10 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
         <translation>Ativar avanço rápido do loop de ociosidade no recompilador</translation>
     </message>
     <message>
+        <source>Auto-Enable PGXP Patches</source>
+        <translation>Ativar automaticamente modificações de PGXP</translation>
+    </message>
+    <message>
         <source>CD-ROM Max Read Speedup Cycles</source>
         <translation>Ciclos de velocidade máxima de leitura de CD-ROM</translation>
     </message>
@@ -11812,22 +12630,10 @@ Clicar em Redefinir restaurará o número de série para o valor lido da imagem 
         <source>Normal Speed:</source>
         <translation>Velocidade normal:</translation>
     </message>
-    <message>
-        <source>%</source>
-        <translation>%</translation>
-    </message>
-    <message>
-        <source>Reset Normal Speed</source>
-        <translation>Redefinir para a velocidade normal</translation>
-    </message>
-    <message>
-        <source>Reset Fast Forward Speed</source>
-        <translation>Redefinir velocidade de avanço rápido</translation>
-    </message>
-    <message>
-        <source>Reset Turbo Speed</source>
-        <translation>Redefinir velocidade turbo</translation>
-    </message>
+    
+    
+    
+    
     <message>
         <source>Rewind</source>
         <translation>Rebobinar</translation>
@@ -11896,14 +12702,8 @@ Clicar em Redefinir restaurará o número de série para o valor lido da imagem 
         <source>Runahead</source>
         <translation>Avançar</translation>
     </message>
-    <message>
-        <source>N/A</source>
-        <translation>N/A</translation>
-    </message>
-    <message>
-        <source>% (Normal Speed)</source>
-        <translation>% (Velocidade normal)</translation>
-    </message>
+    
+    
     <message>
         <source>Emulation Speed</source>
         <translation>Velocidade da emulação</translation>
@@ -11967,6 +12767,10 @@ Clicar em Redefinir restaurará o número de série para o valor lido da imagem 
         <translation>Marcado</translation>
     </message>
     <message>
+        <source>100% (Normal Speed)</source>
+        <translation>100% (velocidade normal)</translation>
+    </message>
+    <message>
         <source>Reduces input latency by delaying the start of frame until closer to the presentation time. This may cause dropped frames on slower systems with higher frame time variance, if the buffer size is not sufficient.</source>
         <translation>Reduz a latência de entrada atrasando o início do quadro para mais perto do tempo de apresentação. Pode causar queda de quadros em sistemas mais lentos com maior variação de tempo por quadro, se o tamanho do buffer não for suficiente.</translation>
     </message>
@@ -12006,14 +12810,8 @@ Clicar em Redefinir restaurará o número de série para o valor lido da imagem 
         <source>Activates runahead when analog input changes, which significantly increases system requirements.</source>
         <translation>Ativa o pulo de quadro quando o controle muda para o modo analógico, o que aumenta significativamente os requisitos do sistema.</translation>
     </message>
-    <message>
-        <source>Use Global Setting [Unlimited]</source>
-        <translation>Usar configuração global [Sem limite]</translation>
-    </message>
-    <message>
-        <source>Use Global Setting [%1%]</source>
-        <translation>Usar configuração global [%1]</translation>
-    </message>
+    
+    
     <message>
         <source>Unlimited</source>
         <translation>Sem limite</translation>
@@ -12208,22 +13006,13 @@ Clicar em Redefinir restaurará o número de série para o valor lido da imagem 
         <source>2x</source>
         <translation>2x</translation>
     </message>
-    <message>
-        <source>2x (Quad Speed)</source>
-        <translation>2x (4x velocidade)</translation>
-    </message>
+    
     <message>
         <source>3 Frames</source>
         <translation>3 quadros</translation>
     </message>
-    <message>
-        <source>3x</source>
-        <translation>3x</translation>
-    </message>
-    <message>
-        <source>3x (6x Speed)</source>
-        <translation>3x (6X velocidade)</translation>
-    </message>
+    
+    
     <message>
         <source>3x (for 720p)</source>
         <translation>3x (720p)</translation>
@@ -12236,22 +13025,13 @@ Clicar em Redefinir restaurará o número de série para o valor lido da imagem 
         <source>4x</source>
         <translation>4x</translation>
     </message>
-    <message>
-        <source>4x (8x Speed)</source>
-        <translation>4x (8X velocidade)</translation>
-    </message>
+    
     <message>
         <source>5 Frames</source>
         <translation>5 Quadros</translation>
     </message>
-    <message>
-        <source>5x</source>
-        <translation>5x</translation>
-    </message>
-    <message>
-        <source>5x (10x Speed)</source>
-        <translation>5x (10x velocidade)</translation>
-    </message>
+    
+    
     <message>
         <source>5x (for 1080p)</source>
         <translation>5x (1080p)</translation>
@@ -12260,14 +13040,8 @@ Clicar em Redefinir restaurará o número de série para o valor lido da imagem 
         <source>6 Frames</source>
         <translation>6 Quadros</translation>
     </message>
-    <message>
-        <source>6x</source>
-        <translation>6x</translation>
-    </message>
-    <message>
-        <source>6x (12x Speed)</source>
-        <translation>6x (12x velocidade)</translation>
-    </message>
+    
+    
     <message>
         <source>6x (for 1440p)</source>
         <translation>6x (1440p)</translation>
@@ -12325,6 +13099,14 @@ Clicar em Redefinir restaurará o número de série para o valor lido da imagem 
         <translation>Alterna automaticamente para o próximo disco quando o jogo interrompe o motor do CD-ROM. Não funciona em todos os jogos.</translation>
     </message>
     <message>
+        <source>Button</source>
+        <translation>Botão</translation>
+    </message>
+    <message>
+        <source>Carousel</source>
+        <translation>Carrossel</translation>
+    </message>
+    <message>
         <source>Clear Web Cache</source>
         <translation>Cachê da Web</translation>
     </message>
@@ -12339,6 +13121,10 @@ Clicar em Redefinir restaurará o número de série para o valor lido da imagem 
     <message>
         <source>Delete</source>
         <translation>Apagar</translation>
+    </message>
+    <message>
+        <source>Determines how the game list is displayed.</source>
+        <translation>Define como a lista de jogos é exibida.</translation>
     </message>
     <message>
         <source>Determines whether a prompt will be displayed to confirm closing the game.</source>
@@ -12408,10 +13194,7 @@ Clicar em Redefinir restaurará o número de série para o valor lido da imagem 
         <source>Enables smooth scrolling of menus in the Big Picture UI.</source>
         <translation>Permite a rolagem suave dos menus na interface do usuário no modo tela cheia.</translation>
     </message>
-    <message>
-        <source>Genre: </source>
-        <translation>Genêro: </translation>
-    </message>
+    
     <message>
         <source>Achievement Notifications</source>
         <translation>Notificações de conquistas</translation>
@@ -12475,6 +13258,10 @@ Clicar em Redefinir restaurará o número de série para o valor lido da imagem 
     <message>
         <source>Applies the selected sprite texture filter to framebuffer uploads. This can smooth backgrounds in some games while preserving texture data and 24-bit video.</source>
         <translation>Aplica o filtro de textura de sprites selecionado às transferências do framebuffer. Isso pode suavizar os planos de fundo em alguns jogos, preservando os dados das texturas e vídeos de 24 bits.</translation>
+    </message>
+    <message>
+        <source>Apply</source>
+        <translation>Aplicar</translation>
     </message>
     <message>
         <source>Apply Image Patches</source>
@@ -12656,10 +13443,7 @@ Esta ação não pode ser desfeita.</translation>
         <source>Buffer Size</source>
         <translation>Tamanho do buffer</translation>
     </message>
-    <message>
-        <source>Buttons</source>
-        <translation>Botões</translation>
-    </message>
+    
     <message>
         <source>CD-ROM Emulation</source>
         <translation>Emulação do CD-ROM</translation>
@@ -12748,10 +13532,7 @@ Esta ação não pode ser desfeita.</translation>
         <source>Close Menu</source>
         <translation>Fechar menu</translation>
     </message>
-    <message>
-        <source>Compatibility: </source>
-        <translation>Compatibilidade: </translation>
-    </message>
+    
     <message>
         <source>Configuration</source>
         <translation>Configuração</translation>
@@ -12817,8 +13598,20 @@ Esta ação não pode ser desfeita.</translation>
         <translation>Copia a configuração do controle global para esse jogo.</translation>
     </message>
     <message>
+        <source>Copy</source>
+        <translation>Copiar</translation>
+    </message>
+    <message>
         <source>Copy Global Settings</source>
         <translation>Copiar configurações globais</translation>
+    </message>
+    <message>
+        <source>Copy Media Capture Settings</source>
+        <translation>Copiar configurações de captura de mídia</translation>
+    </message>
+    <message>
+        <source>Copy Post-Processing Settings</source>
+        <translation>Copiar configurações de pós-processamento</translation>
     </message>
     <message>
         <source>Copy Serial</source>
@@ -12997,10 +13790,7 @@ Esta ação não pode ser desfeita.</translation>
         <source>Determines how much of the area typically not visible on a consumer TV set to crop/hide.</source>
         <translation>Determina quanto da área normalmente não visível em um aparelho de TV deve ser cortada/oculta.</translation>
     </message>
-    <message>
-        <source>Determines how much pressure is simulated when macro is active.</source>
-        <translation>Determina a quantidade de pressão será emulada quando a macro está ativa.</translation>
-    </message>
+    
     <message>
         <source>Determines how much to crop the display area.</source>
         <translation>Determina o quanto cortar a área de exibição.</translation>
@@ -13041,10 +13831,7 @@ Esta ação não pode ser desfeita.</translation>
         <source>Determines the format that screenshots will be saved/compressed with.</source>
         <translation>Determina o formato em que as capturas de tela serão salvas/comprimidas.</translation>
     </message>
-    <message>
-        <source>Determines the frequency at which the macro will toggle the buttons on and off (aka auto fire).</source>
-        <translation>Determina a frequência com que a macro ativará e desativará os botões (também conhecida como disparo automático).</translation>
-    </message>
+    
     <message>
         <source>Determines the margin between the edge of the screen and on-screen messages.</source>
         <translation>Determina a margem entre a borda da tela e as mensagens na tela.</translation>
@@ -13096,6 +13883,10 @@ Esta ação não pode ser desfeita.</translation>
     <message>
         <source>Discord Server</source>
         <translation>Servidor no Discord</translation>
+    </message>
+    <message>
+        <source>Displays only the game title in the list, instead of the title and game information.</source>
+        <translation>Exibe apenas o título do jogo na lista, em vez do título e das informações do jogo.</translation>
     </message>
     <message>
         <source>Displays popup messages on events such as achievement unlocks and leaderboard submissions.</source>
@@ -13370,10 +14161,7 @@ Error was:</source>
         <source>Forces texture upload tracking to be enabled regardless of whether it is needed.</source>
         <translation>Força o carregamento de textura para o modo sempre ativado, independentemente se for preciso ou não.</translation>
     </message>
-    <message>
-        <source>Frequency</source>
-        <translation>Frequência</translation>
-    </message>
+    
     <message>
         <source>Game Display</source>
         <translation>Exibição</translation>
@@ -13458,14 +14246,8 @@ Error was:</source>
         <source>Language</source>
         <translation>Idioma</translation>
     </message>
-    <message>
-        <source>Language: </source>
-        <translation>Idioma: </translation>
-    </message>
-    <message>
-        <source>Last Played: </source>
-        <translation>Jogou pela última vez: </translation>
-    </message>
+    
+    
     <message>
         <source>Launch Options</source>
         <translation>Opções de inicialização</translation>
@@ -13539,8 +14321,16 @@ Erro: {}
 Por favor verifique seu nome de usuário e senha, e tente novamente.</translation>
     </message>
     <message>
+        <source>Maximum amount of video memory used to cache cover art and other images in the Big Picture UI.</source>
+        <translation>Quantidade máxima de memória de vídeo utilizada para armazenar em cache capas e outras imagens na interface Big Picture.</translation>
+    </message>
+    <message>
         <source>Maximum: {}</source>
         <translation>Máximo: {}</translation>
+    </message>
+    <message>
+        <source>Memory Card</source>
+        <translation>Cartão de memória</translation>
     </message>
     <message>
         <source>Menu Background</source>
@@ -13571,8 +14361,24 @@ Por favor verifique seu nome de usuário e senha, e tente novamente.</translatio
         <translation>Silenciar áudio do jogo</translation>
     </message>
     <message>
+        <source>Mute On Focus Loss</source>
+        <translation>Silenciar ao perder o foco</translation>
+    </message>
+    <message>
+        <source>Mutes the audio when you minimize the window or switch to another application, and unmutes when you switch back.</source>
+        <translation>Silencia o áudio ao minimizar a janela ou alternar para outro aplicativo, e reativa o som ao retornar.</translation>
+    </message>
+    <message>
         <source>Navigate</source>
         <translation>Navegar</translation>
+    </message>
+    <message>
+        <source>Newsprint</source>
+        <translation>Newsprint</translation>
+    </message>
+    <message>
+        <source>Night Garden</source>
+        <translation>Night Garden</translation>
     </message>
     <message>
         <source>No</source>
@@ -13593,6 +14399,14 @@ Por favor verifique seu nome de usuário e senha, e tente novamente.</translatio
     <message>
         <source>No devices with vibration motors were detected.</source>
         <translation>Nenhum dispositivo com motores de vibração foi detectado.</translation>
+    </message>
+    <message>
+        <source>No games found.</source>
+        <translation>Nenhum jogo encontrado.</translation>
+    </message>
+    <message>
+        <source>No inputs.</source>
+        <translation>Sem entradas.</translation>
     </message>
     <message>
         <source>No patches are available for this game.</source>
@@ -13630,13 +14444,30 @@ Por favor verifique seu nome de usuário e senha, e tente novamente.</translatio
         <source>Press To Toggle</source>
         <translation>Pressione para alternar</translation>
     </message>
-    <message>
-        <source>Pressure</source>
-        <translation>Pressão</translation>
-    </message>
+    
     <message>
         <source>Prevents the game from producing any audible sound.</source>
         <translation>Impede que o jogo emita qualquer som.</translation>
+    </message>
+    <message>
+        <source>Quick Setup</source>
+        <translation>Configuração rápida</translation>
+    </message>
+    <message>
+        <source>Record</source>
+        <translation>Gravar</translation>
+    </message>
+    <message>
+        <source>Reduce Idle Frame Rate</source>
+        <translation>Reduzir a taxa de quadros em repouso</translation>
+    </message>
+    <message>
+        <source>Reduces the frame rate of the interface when you switch to another application, to save power.</source>
+        <translation>Reduz a taxa de quadros da interface ao alternar para outro aplicativo, para economizar energia.</translation>
+    </message>
+    <message>
+        <source>Release Date</source>
+        <translation>Data de lançamento</translation>
     </message>
     <message>
         <source>Removes all bindings for this controller port.</source>
@@ -13645,6 +14476,10 @@ Por favor verifique seu nome de usuário e senha, e tente novamente.</translatio
     <message>
         <source>Removes the scale of each object&apos;s transform from depth values. Fixes missing geometry in some games, but breaks others. Automatic uses the game database setting.</source>
         <translation>Remove a escala da transformação de cada objeto dos valores de profundidade. Corrige a ausência de geometria em alguns jogos, mas causa problemas em outros. A opção &quot;Automático&quot; utiliza a configuração presente no banco de dados de jogos.</translation>
+    </message>
+    <message>
+        <source>Repeats the sequence while the macro is active, instead of playing it once for each press. The current repeat is always finished.</source>
+        <translation>Repete a sequência enquanto a macro estiver ativa, em vez de executá-la uma única vez a cada pressionar de botão. A repetição em andamento é sempre concluída.</translation>
     </message>
     <message>
         <source>Replaces these settings with a previously saved controller preset.</source>
@@ -13773,6 +14608,10 @@ Por favor verifique seu nome de usuário e senha, e tente novamente.</translatio
     <message>
         <source>Select</source>
         <translation>Select</translation>
+    </message>
+    <message>
+        <source>Select Button</source>
+        <translation>Botão select</translation>
     </message>
     <message>
         <source>Select Disc Drive</source>
@@ -13938,10 +14777,7 @@ Por favor verifique seu nome de usuário e senha, e tente novamente.</translatio
         <source>Ungrouped</source>
         <translation>Não agrupado</translation>
     </message>
-    <message>
-        <source>Unknown File Size</source>
-        <translation>Tamanho de arquivo desconhecido</translation>
-    </message>
+    
     <message>
         <source>Use Old MDEC Routines</source>
         <translation>Usar rotinas MDEC antigas</translation>
@@ -14046,10 +14882,7 @@ Deseja excluir o save state e iniciar o jogo mesmo assim?</translation>
         <source>Achievement Unlocks Unconfirmed</source>
         <translation>Desbloqueios de conquistas não confirmados</translation>
     </message>
-    <message>
-        <source>Achievements: </source>
-        <translation>Conquistas: </translation>
-    </message>
+    
     <message>
         <source>Activates runahead when analog input changes, which significantly increases system requirements.</source>
         <translation>Ativa o pulo de quadro quando o controle muda para o modo analógico, o que aumenta significativamente os requisitos do sistema.</translation>
@@ -14094,10 +14927,7 @@ Deseja excluir o save state e iniciar o jogo mesmo assim?</translation>
         <source>Change Selection</source>
         <translation>Alterar seleção</translation>
     </message>
-    <message>
-        <source>Change View</source>
-        <translation>Alterar visualização</translation>
-    </message>
+    
     <message>
         <source>Changes settings for the application.</source>
         <translation>Altera as configurações do aplicativo.</translation>
@@ -14162,10 +14992,7 @@ Deseja excluir o save state e iniciar o jogo mesmo assim?</translation>
         <source>Display Area</source>
         <translation>Área de exibição</translation>
     </message>
-    <message>
-        <source>Displays only the game title in the list, instead of the title and serial/file name.</source>
-        <translation>Exibe apenas o título do jogo na lista, em vez do título e do número de série ou arquivo.</translation>
-    </message>
+    
     <message>
         <source>Dithering</source>
         <translation>Dithering</translation>
@@ -14290,14 +15117,8 @@ Deseja excluir o save state e iniciar o jogo mesmo assim?</translation>
         <source>GPU Renderer</source>
         <translation>Renderizador de GPU</translation>
     </message>
-    <message>
-        <source>Game Grid</source>
-        <translation>Grade de jogos</translation>
-    </message>
-    <message>
-        <source>Game List</source>
-        <translation>Lista de jogos</translation>
-    </message>
+    
+    
     <message>
         <source>Game List Settings</source>
         <translation>Configurar lista de jogos</translation>
@@ -14363,12 +15184,20 @@ Deseja excluir o save state e iniciar o jogo mesmo assim?</translation>
         <translation>Tipo de jogo copiado para a área de transferência.</translation>
     </message>
     <message>
+        <source>Genre</source>
+        <translation>Genêro</translation>
+    </message>
+    <message>
         <source>Geometry Tolerance</source>
         <translation>Tolerância de geometria</translation>
     </message>
     <message>
         <source>GitHub Repository</source>
         <translation>Repositório no Github</translation>
+    </message>
+    <message>
+        <source>Glacier</source>
+        <translation>Glacier</translation>
     </message>
     <message>
         <source>Global Settings</source>
@@ -14383,6 +15212,10 @@ Deseja excluir o save state e iniciar o jogo mesmo assim?</translation>
         <translation>Compartimento de jogo {0}##global_slot_{0}</translation>
     </message>
     <message>
+        <source>Grid</source>
+        <translation>Grade</translation>
+    </message>
+    <message>
         <source>Hardcore Mode</source>
         <translation>Modo hardcore</translation>
     </message>
@@ -14393,6 +15226,14 @@ Deseja excluir o save state e iniciar o jogo mesmo assim?</translation>
     <message>
         <source>Hides the mouse pointer/cursor when the emulator is in fullscreen mode.</source>
         <translation>Oculta o cursor do mouse quando o emulador está no modo de tela cheia.</translation>
+    </message>
+    <message>
+        <source>High Contrast</source>
+        <translation>Alto contraste</translation>
+    </message>
+    <message>
+        <source>Hold</source>
+        <translation>Segurar</translation>
     </message>
     <message>
         <source>How many saves will be kept for rewinding. Higher values have greater memory requirements.</source>
@@ -14409,6 +15250,14 @@ Deseja excluir o save state e iniciar o jogo mesmo assim?</translation>
     <message>
         <source>If not enabled, the current post processing chain will be ignored.</source>
         <translation>Se não estiver ativado, a cadeia de pós-processamento atual será ignorada.</translation>
+    </message>
+    <message>
+        <source>Includes the post-processing shaders and border overlay.</source>
+        <translation>Inclui os shaders de pós-processamento e a sobreposição de borda.</translation>
+    </message>
+    <message>
+        <source>Includes the video and audio capture options.</source>
+        <translation>Inclui as opções de captura de vídeo e áudio.</translation>
     </message>
     <message>
         <source>Increases the field of view from 4:3 to the chosen display aspect ratio in 3D games.</source>
@@ -14431,6 +15280,10 @@ Deseja excluir o save state e iniciar o jogo mesmo assim?</translation>
         <translation>Configurações de interface</translation>
     </message>
     <message>
+        <source>Last Played</source>
+        <translation>Jogou pela última vez</translation>
+    </message>
+    <message>
         <source>Latency Control</source>
         <translation>Controle de latência</translation>
     </message>
@@ -14451,12 +15304,24 @@ Deseja excluir o save state e iniciar o jogo mesmo assim?</translation>
         <translation>Classificações</translation>
     </message>
     <message>
+        <source>Library</source>
+        <translation>Biblioteca</translation>
+    </message>
+    <message>
+        <source>List</source>
+        <translation>Lista</translation>
+    </message>
+    <message>
         <source>List Settings</source>
         <translation>Configurações de lista</translation>
     </message>
     <message>
         <source>Load Devices From Save States</source>
         <translation>Carregar a partir do estado salvo</translation>
+    </message>
+    <message>
+        <source>Load Replacements Asynchronously</source>
+        <translation>Carregar substituições de forma assíncrona</translation>
     </message>
     <message>
         <source>Load Resume State</source>
@@ -14469,6 +15334,10 @@ Deseja excluir o save state e iniciar o jogo mesmo assim?</translation>
     <message>
         <source>Loads all replacement texture to RAM, reducing stuttering at runtime.</source>
         <translation>Carrega todas as texturas de substituição na RAM, reduzindo engasgos no tempo de execução.</translation>
+    </message>
+    <message>
+        <source>Loads replacement textures in the background, reducing stuttering at runtime.</source>
+        <translation>Carrega texturas personalizadas em segundo plano, reduzindo travamentos durante a execução.</translation>
     </message>
     <message>
         <source>Loads the game image into RAM. Useful for network paths that may become unreliable during gameplay.</source>
@@ -14519,13 +15388,18 @@ Deseja excluir o save state e iniciar o jogo mesmo assim?</translation>
         <translation>Mostra mensagens no console de depuração quando suportado.</translation>
     </message>
     <message>
+        <source>Loop While Active</source>
+        <translation>Repetir enquanto estiver ativo</translation>
+    </message>
+    <message>
+        <source>Macro {} Sequence</source>
+        <translation>Sequência de macros {}</translation>
+    </message>
+    <message>
         <source>Makes games run closer to their console framerate, at a small cost to performance.</source>
         <translation>Faz com que os jogos sejam executados mais próximos da taxa de quadros do console, com um pequeno custo para o desempenho.</translation>
     </message>
-    <message>
-        <source>Maximum (Safer)</source>
-        <translation>Máximo (mais seguro)</translation>
-    </message>
+    
     <message>
         <source>Maximum Read Speedup Cycles</source>
         <translation>Ciclos de velocidade máxima de leitura de CD-ROM</translation>
@@ -14598,10 +15472,7 @@ Deseja excluir o save state e iniciar o jogo mesmo assim?</translation>
         <source>Mute CD Audio</source>
         <translation>Silenciar áudio CDs</translation>
     </message>
-    <message>
-        <source>No Game Selected</source>
-        <translation>Nenhum jogo selecionado</translation>
-    </message>
+    
     <message>
         <source>Fine Crop Amount</source>
         <translation>Ajuste fino do recorte</translation>
@@ -14694,10 +15565,7 @@ Deseja excluir o save state e iniciar o jogo mesmo assim?</translation>
         <source>Global</source>
         <translation>Global</translation>
     </message>
-    <message>
-        <source>Grid View</source>
-        <translation>Visualização em grade</translation>
-    </message>
+    
     <message>
         <source>Hardcore mode will not be enabled until the game is restarted. Do you want to restart the game now?</source>
         <translation>O modo hardcore não será ativado até que o jogo seja reiniciado. Deseja reinicializar o jogo agora?</translation>
@@ -14766,17 +15634,15 @@ Deseja excluir o save state e iniciar o jogo mesmo assim?</translation>
         <source>No, resume the game.</source>
         <translation>Não, retomar ao jogo.</translation>
     </message>
-    <message>
-        <source>None (Double Speed)</source>
-        <translation>Nenhuma</translation>
-    </message>
-    <message>
-        <source>None (Normal Speed)</source>
-        <translation>Nenhuma (velocidade normal)</translation>
-    </message>
+    
+    
     <message>
         <source>Normalize Depth Scale</source>
         <translation>Normalizar escala de profundidade</translation>
+    </message>
+    <message>
+        <source>Not Configured</source>
+        <translation>Não configurado</translation>
     </message>
     <message>
         <source>Not Logged In</source>
@@ -15026,10 +15892,7 @@ Deseja excluir o save state e iniciar o jogo mesmo assim?</translation>
         <source>Refreshes the list of unlocked achievements.</source>
         <translation>Atualiza a lista de conquistas desbloqueadas.</translation>
     </message>
-    <message>
-        <source>Release Date: </source>
-        <translation>Data de lançamento: </translation>
-    </message>
+    
     <message>
         <source>Reset</source>
         <translation>Redefinir</translation>
@@ -15114,10 +15977,7 @@ Deseja excluir o save state e iniciar o jogo mesmo assim?</translation>
         <source>Shows every frame the game draws, evenly spaced. Only turn this off if your computer can&apos;t keep the game at full speed, and you&apos;re getting stuttering or crackling sound.</source>
         <translation>Exibe todos os quadros que o jogo renderiza, com espaçamento uniforme. Desative essa opção apenas se o seu computador não conseguir manter o jogo na velocidade máxima e você estiver enfrentando travamentos ou ruídos no áudio.</translation>
     </message>
-    <message>
-        <source>Shows the game list as a grid instead of a vertical list.</source>
-        <translation>Exibe a lista de jogos em formato de grade, em vez de uma lista vertical.</translation>
-    </message>
+    
     <message>
         <source>Shows the number of the current frame in the top-right corner of the display.</source>
         <translation>Exibe o número do quadro atual no canto superior direito da tela.</translation>
@@ -15298,10 +16158,7 @@ Deseja excluir o save state e iniciar o jogo mesmo assim?</translation>
         <source>Shows trophy icons in game grid when games have achievements or have been mastered.</source>
         <translation>Mostra ícones de troféus na grade de jogos quando os jogos têm conquistas ou foram terminados 100%.</translation>
     </message>
-    <message>
-        <source>Size: </source>
-        <translation>Tamanho: </translation>
-    </message>
+    
     <message>
         <source>Start Download</source>
         <translation>Iniciar download</translation>
@@ -15326,10 +16183,7 @@ Deseja excluir o save state e iniciar o jogo mesmo assim?</translation>
         <source>This game was not scanned by DuckStation. Some functionality is not available.</source>
         <translation>Este jogo não foi digitalizado pelo DuckStation. Algumas funcionalidades não estão disponíveis.</translation>
     </message>
-    <message>
-        <source>Time Played: </source>
-        <translation>Tempo de jogo: </translation>
-    </message>
+    
     <message>
         <source>To use achievements, please log in with your retroachievements.org account.</source>
         <translation>Para usar as conquistas, conecte-se com sua conta retroachievements.org.</translation>
@@ -15463,6 +16317,14 @@ Do you want to {1} anyway?</source>
 Deseja {1} mesmo assim?</translation>
     </message>
     <message>
+        <source>{0} inputs, {1} frames</source>
+        <translation>{0} entradas, {1} quadros</translation>
+    </message>
+    <message>
+        <source>{} frames</source>
+        <translation>{} quadros</translation>
+    </message>
+    <message>
         <source>{} of {}</source>
         <translation>{} de {}</translation>
     </message>
@@ -15526,10 +16388,7 @@ Deseja {1} mesmo assim?</translation>
         <source>Region</source>
         <translation>Região</translation>
     </message>
-    <message>
-        <source>Region: </source>
-        <translation>Região: </translation>
-    </message>
+    
     <message>
         <source>Reload Shaders</source>
         <translation>Recarregar shaders</translation>
@@ -15674,10 +16533,7 @@ Deseja {1} mesmo assim?</translation>
         <source>Select Disc Image</source>
         <translation>Escolha uma imagem de disco</translation>
     </message>
-    <message>
-        <source>Select Macro {} Binds</source>
-        <translation>Selecionar macro {} atribuições</translation>
-    </message>
+    
     <message>
         <source>Selects the GPU to use for rendering.</source>
         <translation>Seleciona a GPU a ser usada na renderização.</translation>
@@ -15693,6 +16549,10 @@ Deseja {1} mesmo assim?</translation>
     <message>
         <source>Selects the resolution to use in fullscreen modes.</source>
         <translation>Seleciona a resolução a ser usada nos modos de tela cheia.</translation>
+    </message>
+    <message>
+        <source>Sequence</source>
+        <translation>Sequência</translation>
     </message>
     <message>
         <source>Serial</source>
@@ -15843,6 +16703,10 @@ Deseja {1} mesmo assim?</translation>
         <translation>Simula o pulo de quadros para tentar reduzir atrasos. Requisitos de sistema muito altos.</translation>
     </message>
     <message>
+        <source>Size</source>
+        <translation>Tamanho</translation>
+    </message>
+    <message>
         <source>Skip Duplicate Frame Display</source>
         <translation>Ignorar exibição de quadro duplicado</translation>
     </message>
@@ -15915,6 +16779,10 @@ Deseja {1} mesmo assim?</translation>
         <translation>Ligue o console sem nenhum disco inserido.</translation>
     </message>
     <message>
+        <source>Stop</source>
+        <translation>Parar</translation>
+    </message>
+    <message>
         <source>Stretch Mode</source>
         <translation>Modo de alongamento</translation>
     </message>
@@ -15935,8 +16803,16 @@ Deseja {1} mesmo assim?</translation>
         <translation>Sincronizar taxa de atualização</translation>
     </message>
     <message>
+        <source>Synthwave</source>
+        <translation>Onda sintética</translation>
+    </message>
+    <message>
         <source>Temporarily disables all enhancements, useful when testing.</source>
         <translation>Desativa temporariamente todos os aprimoramentos, útil para testes.</translation>
+    </message>
+    <message>
+        <source>Texture Cache Size</source>
+        <translation>Tamanho do cache de textura</translation>
     </message>
     <message>
         <source>Texture Filtering</source>
@@ -15955,12 +16831,32 @@ Deseja {1} mesmo assim?</translation>
         <translation>O backend de áudio determina como os quadros produzidos pelo emulador são enviados ao host.</translation>
     </message>
     <message>
+        <source>The button to hold or toggle.</source>
+        <translation>O botão para manter pressionado ou alternar.</translation>
+    </message>
+    <message>
+        <source>The configuration for this game will be replaced by the current global settings.
+
+Any current setting values will be overwritten.</source>
+        <translation>A configuração para este jogo será substituída pelas definições globais atuais.
+
+Quaisquer valores de configuração existentes serão sobrescritos.</translation>
+    </message>
+    <message>
+        <source>The inputs this macro plays, recorded or set up from a single button.</source>
+        <translation>Os comandos que esta macro executa, gravados ou configurados a partir de um único botão.</translation>
+    </message>
+    <message>
         <source>The selected memory card image will be used in shared mode for this slot.</source>
         <translation>A imagem do cartão de memória escolhida será usada no modo compartilhado para esse compartimento.</translation>
     </message>
     <message>
         <source>Threaded Rendering</source>
         <translation>Renderização sequencial</translation>
+    </message>
+    <message>
+        <source>Time Played</source>
+        <translation>Tempo de jogo</translation>
     </message>
     <message>
         <source>Title</source>
@@ -16035,6 +16931,10 @@ Deseja {1} mesmo assim?</translation>
         <translation>Usa interpolação com correção de perspectiva para coordenadas de textura, endireitando texturas distorcidas.</translation>
     </message>
     <message>
+        <source>View</source>
+        <translation>Visualizar</translation>
+    </message>
+    <message>
         <source>WARNING: Your game is still saving to the memory card. Continuing to {0} may IRREVERSIBLY DESTROY YOUR MEMORY CARD. We recommend resuming your game and waiting 5 seconds for it to finish saving.
 
 Do you want to {0} anyway?</source>
@@ -16094,10 +16994,7 @@ Deseja fazer {0} mesmo assim?</translation>
         <source>shut down</source>
         <translation>desligar</translation>
     </message>
-    <message>
-        <source>{} Frames</source>
-        <translation>{} Quadros</translation>
-    </message>
+    
     <message>
         <source>{} deleted.</source>
         <translation>{} Apagado.</translation>
@@ -16169,6 +17066,13 @@ Deseja fazer {0} mesmo assim?</translation>
     <message>
         <source>Rewind states could not be allocated.</source>
         <translation>Não foi possível alocar os estados de retrocesso.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n button(s)</source>
+        <translation>
+            <numerusform>%n botão</numerusform>
+            <numerusform>%n botões</numerusform>
+        </translation>
     </message>
     <message numerus="yes">
         <source>%n Frames</source>
@@ -16570,6 +17474,10 @@ Deseja ativar as trapaças agora?</translation>
         <translation>Você está removendo o código &apos;%1&apos;. Esta ação não pode ser desfeita. Tem certeza de que deseja excluir esse código?</translation>
     </message>
     <message>
+        <source>No cheats are available for this game.</source>
+        <translation>Não há trapaças disponíveis para este jogo.</translation>
+    </message>
+    <message>
         <source>PCSXR Cheat Files (*.cht);;All Files (*.*)</source>
         <translation>Arquivos suportados (*.cht);;Todos os tipos de arquivo (*.*)</translation>
     </message>
@@ -16869,6 +17777,10 @@ Tem certeza de que deseja continuar?</translation>
     <message>
         <source>PGXP CPU mode is required for this game, but it is disabled. This may cause rendering errors.</source>
         <translation>O modo PGXP do CPU é necessário para este jogo, mas está desativado. Isso pode causar erros de renderização.</translation>
+    </message>
+    <message>
+        <source>Track Count Mismatch: Disc {} vs Database {}</source>
+        <translation>Inconsistência na contagem de faixas: disco {} vs. banco de dados {}</translation>
     </message>
     <message>
         <source>PGXP vertex cache enabled.</source>
@@ -17498,18 +18410,104 @@ Escanear o diretório desta forma demora mais tempo porém, identificará arquiv
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Author: &lt;/span&gt;Patch Author&lt;/p&gt;&lt;p&gt;Description would go here&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Autor: &lt;/span&gt;Autor da modificação&lt;/p&gt;&lt;p&gt;A descrição deve ser feita aqui&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
+    
     <message>
-        <source>&lt;strong&gt;Author: &lt;/strong&gt;%1%2&lt;br&gt;%3</source>
-        <translation>&lt;strong&gt;Autor: &lt;/strong&gt;%1%2&lt;br&gt;%3</translation>
+        <source>Enhanced %1 Widescreen Rendering</source>
+        <translation>Renderização em tela ampla (16:9) aprimorada em %1</translation>
+    </message>
+    <message>
+        <source>Automatically enabled when widescreen rendering is enabled and the aspect ratio is %1.</source>
+        <translation>Ativado automaticamente quando a renderização em 16:9 está habilitada e a proporção de tela é %1.</translation>
+    </message>
+    <message>
+        <source>%1 Aspect Ratio</source>
+        <translation>%1 Razão de aspecto</translation>
+    </message>
+    <message>
+        <source>Sets the aspect ratio to %1 when enabled.</source>
+        <translation>Define a proporção de aspecto como %1 quando ativado.</translation>
+    </message>
+    <message>
+        <source>Enhanced Widescreen Rendering</source>
+        <translation>Renderização em 16:9 Aprimorada</translation>
+    </message>
+    <message>
+        <source>Disables built-in widescreen rendering when enabled.</source>
+        <translation>Desativa a renderização em tela 16:9 integrada quando ativado.</translation>
+    </message>
+    <message>
+        <source>Enabled by PGXP</source>
+        <translation>Ativado pelo PGXP</translation>
+    </message>
+    <message>
+        <source>Automatically enabled when PGXP geometry correction is enabled.</source>
+        <translation>Ativado automaticamente quando a correção de geometria PGXP está ativada.</translation>
+    </message>
+    <message>
+        <source>Enabled by PGXP Depth Buffer</source>
+        <translation>Habilitado pelo PGXP buffer de profundidade</translation>
+    </message>
+    <message>
+        <source>Automatically enabled when the PGXP depth buffer is enabled.</source>
+        <translation>Ativado automaticamente quando o buffer de profundidade PGXP está ativado.</translation>
+    </message>
+    <message>
+        <source>Enables %1 RAM</source>
+        <translation>Habilita %1 de RAM</translation>
+    </message>
+    <message>
+        <source>Increases the console RAM size when enabled.</source>
+        <translation>Aumenta o tamanho da memória RAM do console quando ativado.</translation>
+    </message>
+    <message>
+        <source>Enables %1 VRAM</source>
+        <translation>Habilita %1 de VRAM</translation>
+    </message>
+    <message>
+        <source>Increases the video RAM size when enabled.</source>
+        <translation>Aumenta o tamanho da memória RAM de vídeo quando ativado.</translation>
+    </message>
+    <message>
+        <source>%1% Overclock</source>
+        <translation>%1% Overclock de CPU</translation>
+    </message>
+    <message>
+        <source>Overclocks the emulated CPU when enabled, unless an overclock is already set.</source>
+        <translation>Realiza overclock na CPU emulada quando ativado, a menos que um overclock já esteja definido.</translation>
+    </message>
+    <message>
+        <source>Enables PGXP Projection Precision</source>
+        <translation>Habilita a precisão de projeção PGXP</translation>
+    </message>
+    <message>
+        <source>Enables PGXP preserve projection floating point precision when enabled.</source>
+        <translation>Quando ativado, o PGXP preserva a precisão de ponto flutuante da projeção.</translation>
+    </message>
+    <message>
+        <source>Enables Idle Timeout Scaling</source>
+        <translation>Habilita o ajuste dinâmico do tempo limite de inatividade</translation>
+    </message>
+    <message>
+        <source>Enables idle fast forwarding and idle timeout scaling when enabled.</source>
+        <translation>Permite o avanço rápido durante períodos de inatividade e o ajuste dinâmico do tempo limite de inatividade, quando ativado.</translation>
+    </message>
+    <message>
+        <source>Restricted in Hardcore Mode</source>
+        <translation>Restrito no modo hardcore</translation>
+    </message>
+    <message>
+        <source>This patch cannot be used in RetroAchievements hardcore mode.</source>
+        <translation>Este patch não pode ser usado no modo hardcore do RetroAchievements.</translation>
     </message>
     <message>
         <source>Unknown</source>
         <translation>Desconhecido</translation>
     </message>
     <message>
-        <source>&lt;br&gt;&lt;strong&gt;Not permitted in RetroAchievements hardcore mode.&lt;/strong&gt;</source>
-        <translation>&lt;br&gt;&lt;strong&gt;Não permitido no modo hardcore do RetroAchievements.&lt;/strong&gt;</translation>
+        <source>&lt;strong&gt;Author: &lt;/strong&gt;%1</source>
+        <translation>&lt;strong&gt;Autor: &lt;/strong&gt;%1</translation>
     </message>
+    
     <message>
         <source>No description provided.</source>
         <translation>Não foi fornecida nenhuma descrição.</translation>
@@ -18062,6 +19060,10 @@ Escanear o diretório desta forma demora mais tempo porém, identificará arquiv
         <translation>Desativar texturas ampliadas</translation>
     </message>
     <message>
+        <source>Load Replacements Asynchronously</source>
+        <translation>Carregar substituições de forma assíncrona</translation>
+    </message>
+    <message>
         <source>Always Track Uploads</source>
         <translation>Máximo de quadros na fila</translation>
     </message>
@@ -18384,6 +19386,10 @@ Escanear o diretório desta forma demora mais tempo porém, identificará arquiv
     <message>
         <source>Uses screen-space vertex positions to obtain precise positions, instead of tracking memory accesses. Can provide PGXP compatibility for some games, but &lt;strong&gt;generally provides no benefit.&lt;/strong&gt; Automatic enables it only for games that require it according to the game database.</source>
         <translation>Utiliza posições de vértices no espaço da tela para obter posições precisas, em vez de acessos à memória. Pode oferecer compatibilidade PGXP para alguns jogos, mas, &lt;strong&gt;geralmente, não traz nenhum benefício.&lt;/strong&gt; A opção automática a ativa apenas para jogos que, de acordo com o banco de dados, exigem esse recurso.</translation>
+    </message>
+    <message>
+        <source>Loads replacement textures in the background, reducing stuttering at runtime. The original texture is shown for a few frames until the replacement has loaded.</source>
+        <translation>Carrega texturas personalizadas em segundo plano, reduzindo travamentos durante a execução. A textura original é exibida por alguns quadros até que a textura personalizada tenha sido carregada.</translation>
     </message>
     <message>
         <source>Disables texture emulation in the GPU, forcing all primitives to only show vertex colours.</source>
@@ -19100,6 +20106,10 @@ Escanear o diretório desta forma demora mais tempo porém, identificará arquiv
         <translation>Alternar recorte da modulação de textura</translation>
     </message>
     <message>
+        <source>Cycle Wireframe Mode</source>
+        <translation>Alternar modo de esboço</translation>
+    </message>
+    <message>
         <source>Freecam Toggle</source>
         <translation>Alternância da câmera livre</translation>
     </message>
@@ -19562,6 +20572,10 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
         <translation>Clique com o botão direito do mouse para remover a atribuição.</translation>
     </message>
     <message>
+        <source>Unbound</source>
+        <translation>ilimitado</translation>
+    </message>
+    <message>
         <source>No binding set.</source>
         <translation>Nada atribuído ainda.</translation>
     </message>
@@ -19703,8 +20717,16 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
         <translation>Salvar estado ao fechar</translation>
     </message>
     <message>
+        <source>Mute On Focus Loss</source>
+        <translation>Silenciar ao perder o foco</translation>
+    </message>
+    <message>
         <source>Start In Big Picture Mode</source>
         <translation>Iniciar o aplicativo no modo tela cheia</translation>
+    </message>
+    <message>
+        <source>Reduce Big Picture Idle Frame Rate</source>
+        <translation>Reduzir a taxa de quadros em repouso no modo Big Picture</translation>
     </message>
     <message>
         <source>Game Display</source>
@@ -19845,6 +20867,14 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     <message>
         <source>Pauses the emulator when you minimize the window or switch to another application, and unpauses when you switch back.</source>
         <translation>Pausa o emulador quando a janela é minimizada ou na mudança de foco para outro aplicativo aberto, e retoma quando volta ao foco.</translation>
+    </message>
+    <message>
+        <source>Mutes the audio when you minimize the window or switch to another application, and unmutes when you switch back.</source>
+        <translation>Silencia o áudio ao minimizar a janela ou alternar para outro aplicativo, e reativa o som ao retornar.</translation>
+    </message>
+    <message>
+        <source>Reduces the frame rate of the Big Picture UI and pause menus when you switch to another application, to save power.</source>
+        <translation>Reduz a taxa de quadros da interface do Big Picture e dos menus de pausa ao alternar para outro aplicativo, visando economizar energia.</translation>
     </message>
     <message>
         <source>Pauses the emulator when a controller with bindings is disconnected.</source>
@@ -20149,6 +21179,10 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     <message>
         <source>Number of frames that the trigger is held for an off-screen shot.</source>
         <translation>Número de quadros em que o gatilho é mantido para uma foto fora da tela.</translation>
+    </message>
+    <message>
+        <source>Off-Screen Release Frames</source>
+        <translation>Quadros de apresentação fora da tela</translation>
     </message>
     <message>
         <source>Number of frames that the Justifier is pointed out-of-bounds after the trigger is released, for an off-screen shot.</source>
@@ -20589,6 +21623,10 @@ Segure a tecla shift pressionada para definir vários vínculos.</translation>
     <message>
         <source>Removes the disc from the emulated system.</source>
         <translation>Remove o disco do sistema.</translation>
+    </message>
+    <message>
+        <source>Dump SPU Voices (Media Capture)</source>
+        <translation>Exportar vozes da SPU (captura de mídia)</translation>
     </message>
     <message>
         <source>Takes a screenshot of the current content.</source>
@@ -21313,6 +22351,26 @@ The saves will not be recoverable.</source>
         <translation>Escolher disco...</translation>
     </message>
     <message>
+        <source>%1 FPS</source>
+        <translation>%1 FPS</translation>
+    </message>
+    <message>
+        <source>Game frames per second</source>
+        <translation>Quadros por segundo no jogo</translation>
+    </message>
+    <message>
+        <source>%1 VPS</source>
+        <translation>%1 VPS</translation>
+    </message>
+    <message>
+        <source>Video frames per second</source>
+        <translation>Quadros por segundo em vídeo</translation>
+    </message>
+    <message>
+        <source>%1%</source>
+        <translation>%1%</translation>
+    </message>
+    <message>
         <source>&amp;Ascending</source>
         <translation>&amp;Ascendente</translation>
     </message>
@@ -21335,6 +22393,14 @@ The saves will not be recoverable.</source>
     <message>
         <source>Position</source>
         <translation>Posição</translation>
+    </message>
+    <message>
+        <source>%1x%2</source>
+        <translation>%1x%2</translation>
+    </message>
+    <message>
+        <source>No Image</source>
+        <translation>Sem imagem</translation>
     </message>
     <message>
         <source>Select Background Image</source>
@@ -21589,6 +22655,30 @@ Deseja excluir o save state e iniciar o jogo mesmo assim?</translation>
     <message>
         <source>Midnight Amber</source>
         <translation>Midnight Amber</translation>
+    </message>
+    <message>
+        <source>Memory Card</source>
+        <translation>Cartão de memória</translation>
+    </message>
+    <message>
+        <source>Night Garden</source>
+        <translation>Jardim noturno</translation>
+    </message>
+    <message>
+        <source>Newsprint</source>
+        <translation>Newsprint</translation>
+    </message>
+    <message>
+        <source>High Contrast</source>
+        <translation>Alto contraste</translation>
+    </message>
+    <message>
+        <source>Glacier</source>
+        <translation>Glacier</translation>
+    </message>
+    <message>
+        <source>Synthwave</source>
+        <translation>Synthwave</translation>
     </message>
     <message>
         <source>QDarkStyle</source>
@@ -22367,6 +23457,10 @@ Erro: {1}</translation>
         <translation>Não atríbuido</translation>
     </message>
     <message>
+        <source>Also controls how values are displayed in the results table.</source>
+        <translation>Também controla como os valores são exibidos na tabela de resultados.</translation>
+    </message>
+    <message>
         <source>Decimal</source>
         <translation>Decimal</translation>
     </message>
@@ -22395,6 +23489,10 @@ Erro: {1}</translation>
         <translation>Operador:</translation>
     </message>
     <message>
+        <source>Any Value (New Search)</source>
+        <translation>Qualquer valor (nova busca)</translation>
+    </message>
+    <message>
         <source>Equal to Value</source>
         <translatorcomment>De onde eu tirei essas redicências nota: não traduzir á noite mais.</translatorcomment>
         <translation>Equivale a</translation>
@@ -22412,13 +23510,27 @@ Erro: {1}</translation>
         <translation>Maior ou igual</translation>
     </message>
     <message>
-        <source>Freeze Selected Entries</source>
-        <translation>Congelar entradas selecionadas</translation>
+        <source>Watch Selected</source>
+        <translation>Monitorar selecionados</translation>
     </message>
     <message>
-        <source>Remove Selected Entries</source>
-        <translation>Remover entradas selecionadas</translation>
+        <source>Description</source>
+        <translation>Descrição</translation>
     </message>
+    <message>
+        <source>Add Address</source>
+        <translation>Adicionar endereço</translation>
+    </message>
+    <message>
+        <source>Toggle Freeze</source>
+        <translation>Alternar congelamento</translation>
+    </message>
+    <message>
+        <source>Remove Selected</source>
+        <translation>Remover selecionados</translation>
+    </message>
+    
+    
     <message>
         <source>Less Than Value</source>
         <translation>Menor que</translation>
@@ -22463,10 +23575,7 @@ Erro: {1}</translation>
         <source>Less or Equal to Previous Result</source>
         <translation>Menor ou igual ao anterior</translation>
     </message>
-    <message>
-        <source>Any Value (&apos;New Search&apos; or &apos;Reset Result Value&apos;)</source>
-        <translation>Qualquer valor</translation>
-    </message>
+    
     <message>
         <source>Start Address:</source>
         <translation>Endereço inicial:</translation>
@@ -22492,6 +23601,10 @@ Erro: {1}</translation>
         <translation>BIOS</translation>
     </message>
     <message>
+        <source>Custom</source>
+        <translation>Personalizado</translation>
+    </message>
+    <message>
         <source>Result Count:</source>
         <translation>Contagem de resultado:</translation>
     </message>
@@ -22511,14 +23624,8 @@ Erro: {1}</translation>
         <source>Clear Results</source>
         <translation>Limpar resultados</translation>
     </message>
-    <message>
-        <source>Add Selected Results To Watch List</source>
-        <translation>Adicionar resultados selecionados à lista</translation>
-    </message>
-    <message>
-        <source>Simple Cheat Code or Description</source>
-        <translation>Código de trapaça simples ou descrição</translation>
-    </message>
+    
+    
     <message>
         <source>Type</source>
         <translation>Tipo</translation>
@@ -22535,10 +23642,7 @@ Erro: {1}</translation>
         <source>Save Watch</source>
         <translation>Salvar temporizador</translation>
     </message>
-    <message>
-        <source>Add Manual Address</source>
-        <translation>Adicionar endereço manualmente</translation>
-    </message>
+    
     <message>
         <source>Byte</source>
         <translation>Byte</translation>
@@ -22564,9 +23668,54 @@ Erro: {1}</translation>
         <translation>Palavra atribuída</translation>
     </message>
     <message>
-        <source>Address of RAM for HxD Usage: 0x%1</source>
-        <translation>Endereço de memória RAM para uso do HxD: 0x%1</translation>
+        <source>%1 (initial value %2)</source>
+        <translation>%1 (valor inicial %2)</translation>
     </message>
+    <message>
+        <source>Host RAM Address: 0x%1</source>
+        <translation>Endereço RAM do PC: 0x%1</translation>
+    </message>
+    <message>
+        <source>Open in Memory Editor</source>
+        <translation>Abrir no editor de memória</translation>
+    </message>
+    <message>
+        <source>Copy Address</source>
+        <translation>Copiar endereço</translation>
+    </message>
+    <message>
+        <source>Copy Code</source>
+        <translation>Copiar código</translation>
+    </message>
+    <message>
+        <source>Remove</source>
+        <translation>Remover</translation>
+    </message>
+    <message>
+        <source>No matches found. Adjust the search parameters and click New Search.</source>
+        <translation>Nenhum resultado encontrado. Ajuste os parâmetros de busca e clique em nova busca.</translation>
+    </message>
+    <message>
+        <source>No results. Choose search parameters and click New Search.</source>
+        <translation>Nenhum resultado. Escolha os parâmetros de busca e clique em nova busca.</translation>
+    </message>
+    <message>
+        <source>Select results above and click Watch Selected, or add an address manually.</source>
+        <translation>Selecione os resultados acima e clique em monitorar selecionados, ou adicione um endereço manualmente.</translation>
+    </message>
+    <message>
+        <source>Double-click to change the value.</source>
+        <translation>Clique duas vezes para alterar o valor.</translation>
+    </message>
+    <message>
+        <source>%1 (showing first %2)</source>
+        <translation>%1 (exibindo os primeiros %2)</translation>
+    </message>
+    <message>
+        <source>Double-click to edit the description.</source>
+        <translation>Clique duas vezes para editar a descrição.</translation>
+    </message>
+    
     <message>
         <source>Enter manual address:</source>
         <translation>Inserir endereço manualmente:</translation>
@@ -22579,10 +23728,7 @@ Erro: {1}</translation>
         <source>Failed to open memory editor at specified address.</source>
         <translation>Não foi possível abrir o editor de memória no endereço especificado.</translation>
     </message>
-    <message>
-        <source>%1 (only showing first %2)</source>
-        <translation>%1 (mostrando apenas o primeiro %2)</translation>
-    </message>
+    
 </context>
 <context>
     <name>MultipleDeviceAutobindDialog</name>
@@ -22875,6 +24021,10 @@ Erro: {1}</translation>
     <message>
         <source>Texture modulation cropping is now disabled.</source>
         <translation>O recorte na modulação de textura agora está desativado.</translation>
+    </message>
+    <message>
+        <source>Wireframe rendering set to {}.</source>
+        <translation>Renderização em esboço definida como {}.</translation>
     </message>
     <message>
         <source>PGXP CPU mode is now enabled.</source>
@@ -23279,37 +24429,37 @@ Erro: {1}</translation>
         <translation>Deixando {0} conectado.</translation>
     </message>
     <message>
-        <source>Memory card {} present in save state but not in system.</source>
-        <translation>O cartão de memória {} existe, mas não no sistema.</translation>
+        <source>Card {}: Not in system, creating temporary card.</source>
+        <translation>Cartão {}: Não consta no sistema; criando cartão temporário.</translation>
     </message>
     <message>
-        <source>Creating temporary card.</source>
-        <translation>Criando cartão de memória temporário.</translation>
+        <source>Card {}: Not in system, ignoring card.</source>
+        <translation>Cartão {}: Não consta no sistema; ignorando cartão.</translation>
     </message>
     <message>
-        <source>Memory card {} from save state does not match current card data.</source>
-        <translation>Cartão de memória {} do estado salvo não corresponde aos dados do cartão atual.</translation>
+        <source>Card {}: Data does not match, simulating replugging.</source>
+        <translation>Cartão {}: Os dados não coincidem; simulando a reconexão.</translation>
     </message>
     <message>
-        <source>Simulating replugging. The game may not be able to handle this.</source>
-        <translation>Simulando a reconexão. Haverá conflito entre o jogo e o cartão.</translation>
+        <source>Card {}: Not in save state, removing card.</source>
+        <translation>Cartão {}: Não consta no estado salvo; removendo o cartão.</translation>
     </message>
     <message>
-        <source>Ignoring card.</source>
-        <translation>Ignorando cartão.</translation>
+        <source>Card {}: Not in save state, replugging card.</source>
+        <translation>Cartão {}: Não consta no estado salvo; reconectando o cartão.</translation>
     </message>
     <message>
-        <source>Memory card {} present in system but not in save state.</source>
-        <translation>Cartão de memória {} presente no sistema, mas não no estado salvo.</translation>
+        <source>Memory cards changed by save state.</source>
+        <translation>Cartões de memória alterados pelo estado de salvamento rápido .</translation>
     </message>
-    <message>
-        <source>Removing card.</source>
-        <translation>Removendo cartão.</translation>
-    </message>
-    <message>
-        <source>Replugging card.</source>
-        <translation>Reconectando o cartão.</translation>
-    </message>
+    
+    
+    
+    
+    
+    
+    
+    
 </context>
 <context>
     <name>PlayStationMouse</name>
@@ -24140,7 +25290,7 @@ Deseja atualizar o atalho para apontar para o local atual?</translation>
     </message>
     <message>
         <source>SDL-{0}/{1}</source>
-        <translation></translation>
+        <translation>SDL-{0}/{1}</translation>
     </message>
     <message>
         <source>SDL-{0}/Hat{1}{2}</source>
@@ -25138,6 +26288,76 @@ Deseja criar esse diretório?</translation>
         <translation>Ativar nas portas 1 e 2</translation>
     </message>
     <message>
+        <source>Maximum (Safer)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>Máximo (mais seguro)</translation>
+    </message>
+    <message>
+        <source>None (Double Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>Nenhum (Velocidade dobrada)</translation>
+    </message>
+    <message>
+        <source>2x (Quad Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>2x (4x velocidade)</translation>
+    </message>
+    <message>
+        <source>3x (6x Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>3x (6X velocidade)</translation>
+    </message>
+    <message>
+        <source>4x (8x Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>4x (8X velocidade)</translation>
+    </message>
+    <message>
+        <source>5x (10x Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>5x (10X velocidade)</translation>
+    </message>
+    <message>
+        <source>6x (12x Speed)</source>
+        <comment>CDROMReadSpeedup</comment>
+        <translation>6x (12X velocidade)</translation>
+    </message>
+    <message>
+        <source>Maximum (Safer)</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>Máximo (mais seguro)</translation>
+    </message>
+    <message>
+        <source>None (Normal Speed)</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>Nenhuma (velocidade normal)</translation>
+    </message>
+    <message>
+        <source>2x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>2x</translation>
+    </message>
+    <message>
+        <source>3x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>3x</translation>
+    </message>
+    <message>
+        <source>4x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>4x</translation>
+    </message>
+    <message>
+        <source>5x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>5x</translation>
+    </message>
+    <message>
+        <source>6x</source>
+        <comment>CDROMSeekSpeedup</comment>
+        <translation>6x</translation>
+    </message>
+    <message>
         <source>Uncompressed</source>
         <comment>SaveStateCompressionMode</comment>
         <translation>Não comprimido</translation>
@@ -25392,6 +26612,22 @@ You cannot undo this action.</source>
 Esta ação não pode ser desfeita.</translation>
     </message>
     <message>
+        <source>&lt;strong&gt;Copy Global Settings&lt;/strong&gt;&lt;br&gt;The configuration for this game will be replaced by the current global settings. Any current setting values will be overwritten.</source>
+        <translation>&lt;strong&gt;Copiar configurações globais&lt;/strong&gt;&lt;br&gt;A configuração deste jogo será substituída pelas configurações globais atuais. Todos os valores das configurações existentes serão sobrescritos.</translation>
+    </message>
+    <message>
+        <source>Copy post-processing settings</source>
+        <translation>Copiar configurações de pós-processamento</translation>
+    </message>
+    <message>
+        <source>Copy media capture settings</source>
+        <translation>Copiar configurações de captura de mídia</translation>
+    </message>
+    <message>
+        <source>Copy</source>
+        <translation>Copiar</translation>
+    </message>
+    <message>
         <source>Post-Processing</source>
         <translation>Pós-processamento</translation>
     </message>
@@ -25439,18 +26675,7 @@ Esta ação não pode ser desfeita.</translation>
         <source>Confirm Restore Defaults</source>
         <translation>Confirmar restaurar para os padrões</translation>
     </message>
-    <message>
-        <source>The configuration for this game will be replaced by the current global settings.
-
-Any current setting values will be overwritten.
-
-Do you want to continue?</source>
-        <translation>A configuração para este jogo será substituída pelas configurações globais.
-
-Todos os valores de configuração atuais serão substituídos.
-
-Deseja continuar?</translation>
-    </message>
+    
     <message>
         <source>Per-game configuration copied from global settings.</source>
         <translation>Configuração individual copiada das configurações globais.</translation>
@@ -26078,18 +27303,8 @@ Salve em um cartão de memória e reinicialize o jogo para limpar quaisquer muda
         <source>This save state was created with a different console region, and may be unstable.</source>
         <translation>Este estado salvo foi criado com uma região de console diferente e pode apresentar instabilidade.</translation>
     </message>
-    <message>
-        <source>CPU Overclock Changed</source>
-        <translation>Velocidade do CPU alterada</translation>
-    </message>
-    <message>
-        <source>The save state does not match the current configuration.
-Save State: {0}%
-Configuration: {1}%</source>
-        <translation>O estado salvo não corresponde com a configuração atual.
-Estado salvo: {0}%
-Configuração: {1}%</translation>
-    </message>
+    
+    
     <message>
         <source>Unknown BIOS</source>
         <translation>BIOS desconhecida</translation>
@@ -26159,13 +27374,18 @@ Usando imagem de disco, isso pode resultar em instabilidade.</translation>
         <translation>Falha ao permitir o protetor de tela</translation>
     </message>
     <message>
+        <source>Slot {}: {}</source>
+        <translation>Compartimento {}: {}</translation>
+    </message>
+    <message>
+        <source>Memory cards changed.</source>
+        <translation>Cartões de memória alterados.</translation>
+    </message>
+    <message>
         <source>Memory Card Slot {}</source>
         <translation>Compartimento de cartão de memória {}</translation>
     </message>
-    <message>
-        <source>Card changed to {}.</source>
-        <translation>Cartão alterado para {}.</translation>
-    </message>
+    
     <message>
         <source>Physical Disc</source>
         <translation>Disco físico</translation>
@@ -26173,6 +27393,18 @@ Usando imagem de disco, isso pode resultar em instabilidade.</translation>
     <message>
         <source>No valid game is running.</source>
         <translation>Nenhum jogo em execução.</translation>
+    </message>
+    <message>
+        <source>RAM will change to {}.</source>
+        <translation>A mémoria RAM será alterada para {}.</translation>
+    </message>
+    <message>
+        <source>VRAM will change to {}.</source>
+        <translation>A RAM de vídeo será alterada para {}.</translation>
+    </message>
+    <message>
+        <source>Memory size changes will apply when the game is reset.</source>
+        <translation>As alterações no tamanho da memória entrarão em vigor quando o jogo for reiniciado.</translation>
     </message>
     <message>
         <source>RAM size set to default.</source>
@@ -26390,6 +27622,18 @@ Um cartão de memória compartilhado será usado.</translation>
         <comment>Taint</comment>
         <translation>Modificações de jogos</translation>
     </message>
+    <message>
+        <source>RAM changed to {}.</source>
+        <translation>RAM alterada para {}.</translation>
+    </message>
+    <message>
+        <source>VRAM changed to {}.</source>
+        <translation>VRAM alterada para {}.</translation>
+    </message>
+    <message>
+        <source>Memory size changed.</source>
+        <translation>Tamanho do cartão de memória mudou.</translation>
+    </message>
     <message numerus="yes">
         <source>You cannot pause until another %n second(s) have passed.</source>
         <translation>
@@ -26504,6 +27748,10 @@ Por motivos legais, você deve obter o BIOS de um console PS1/PS2 que seja de su
         <translation>Modo de despejo de textura</translation>
     </message>
     <message>
+        <source>Reduces palettes to the colors that are used, reducing duplication and improving replacement reliability for 8-bit textures in some games, such as Metal Gear Solid.</source>
+        <translation>Reduz as paletas às cores efetivamente utilizadas, diminuindo a duplicação e melhorando a confiabilidade da substituição de texturas de 8 bits em alguns jogos, como Metal Gear Solid.</translation>
+    </message>
+    <message>
         <source>Reduce Palette Range</source>
         <translation>Reduzir a gama de paletas</translation>
     </message>
@@ -26512,8 +27760,16 @@ Por motivos legais, você deve obter o BIOS de um console PS1/PS2 que seja de su
         <translation>Despejar páginas de texturas</translation>
     </message>
     <message>
+        <source>Dumps direct (16-bit) textures, which are mostly used for FMVs and post-processing. Leaving this off reduces garbage dumps, but some games require it.</source>
+        <translation>Exporta texturas menores (16 bits), geralmente utilizadas em vídeos e efeitos de pós-processamento. Manter esta opção desativada reduz a exportação de arquivos desnecessários, mas alguns jogos precisam dela.</translation>
+    </message>
+    <message>
         <source>Dump C16 Textures</source>
         <translation>Despejar texturas C16</translation>
+    </message>
+    <message>
+        <source>Dumps and replaces whole 256x256 texture pages instead of the regions that are drawn. Only applies in page mode.</source>
+        <translation>Exporta e substitui páginas inteiras de textura de 256 × 256, em vez de apenas as áreas utilizadas na renderização. Funciona somente no modo de página.</translation>
     </message>
     <message>
         <source>Dump Full Texture Pages</source>
@@ -26528,6 +27784,10 @@ Por motivos legais, você deve obter o BIOS de um console PS1/PS2 que seja de su
         <translation>Opções de rastreamento de escrita</translation>
     </message>
     <message>
+        <source>Merges VRAM writes up to this size with the previous write to the left or above. Needed for games that upload textures one line at a time.</source>
+        <translation>Combina gravações na VRAM, de até este tamanho, com a gravação anterior feita à esquerda ou acima. Necessário para jogos que carregam texturas uma linha de cada vez.</translation>
+    </message>
+    <message>
         <source>Maximum Write Coalesce Size:</source>
         <translation>Tamanho máximo de gravação:</translation>
     </message>
@@ -26540,12 +27800,24 @@ Por motivos legais, você deve obter o BIOS de um console PS1/PS2 que seja de su
         <translation>x</translation>
     </message>
     <message>
+        <source>Determines how many times a VRAM write can be partially overwritten before it is no longer tracked. Needed for some games, such as Gran Turismo.</source>
+        <translation>Determina quantas vezes uma gravação na VRAM pode ser parcialmente sobrescrita antes de deixar de ser rastreada. Necessário para alguns jogos, como Gran Turismo.</translation>
+    </message>
+    <message>
         <source>Maximum Write Splits:</source>
         <translation>Divisão máxima de gravação:</translation>
     </message>
     <message>
+        <source>Treats VRAM copies into a tracked write as new writes. Needed for games that build animated textures from copies, such as Final Fantasy VIII, but causes duplicate dumps.</source>
+        <translation>Trata cópias de VRAM, que fazem parte de uma operação de escrita monitorada, como novas operações de escrita. É necessário para jogos que constroem texturas animadas a partir de cópias — como *Final Fantasy VIII* —, mas acaba gerando despejos duplicados.</translation>
+    </message>
+    <message>
         <source>Convert Copies To Writes</source>
         <translation>Converter cópias em gravações</translation>
+    </message>
+    <message>
+        <source>Uses bilinear filtering to resize replacements when textures in the same page have different scales, or do not cover the whole page.</source>
+        <translation>Utiliza filtragem bilinear para redimensionar texturas na mesma página que possuem escalas diferentes ou não cobrem a página inteira.</translation>
     </message>
     <message>
         <source>Bilinear Replacement Scaling</source>
@@ -26560,6 +27832,10 @@ Por motivos legais, você deve obter o BIOS de um console PS1/PS2 que seja de su
         <translation>Limite de tamanho de despejo:</translation>
     </message>
     <message>
+        <source>Dumps textures with every pixel opaque, ignoring semi-transparency.</source>
+        <translation>Exporta texturas com todos os pixels opacos, ignorando a semitransparência.</translation>
+    </message>
+    <message>
         <source>Set Alpha Channel</source>
         <translation>Definir canal alfa</translation>
     </message>
@@ -26570,6 +27846,10 @@ Por motivos legais, você deve obter o BIOS de um console PS1/PS2 que seja de su
     <message>
         <source>Background Dumping Options</source>
         <translation>Opções de despejo de fundo</translation>
+    </message>
+    <message>
+        <source>Dumps backgrounds with every pixel opaque, ignoring semi-transparency.</source>
+        <translation>Exporta planos de fundo com todos os pixels opacos, ignorando a semitransparência.</translation>
     </message>
     <message>
         <source>Determines the minimum size of a VRAM write that will be dumped, in background dumping mode. Uploads smaller than this size will be ignored.</source>
@@ -26684,7 +27964,7 @@ Por motivos legais, você deve obter o BIOS de um console PS1/PS2 que seja de su
     </message>
     <message>
         <source>X</source>
-        <translation></translation>
+        <translation>X</translation>
     </message>
     <message>
         <source>Y</source>
@@ -26700,7 +27980,7 @@ Por motivos legais, você deve obter o BIOS de um console PS1/PS2 que seja de su
     </message>
     <message>
         <source>XInput-{0}/{1}</source>
-        <translation></translation>
+        <translation>XInput-{0}/{1}</translation>
     </message>
     <message>
         <source>XInput-{0}/{1}{2}</source>
