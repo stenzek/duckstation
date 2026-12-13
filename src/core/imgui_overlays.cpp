@@ -1401,10 +1401,11 @@ void SaveStateSelectorUI::Draw()
         selected_index = i;
     }
 
-    static constexpr auto slot_title = [](const ListEntry& entry) {
-      return TinyString::from_format(entry.global ? TRANSLATE_FS("SaveStateSelectorUI", "Global Slot {}") :
-                                                    TRANSLATE_FS("SaveStateSelectorUI", "Game Slot {}"),
-                                     entry.slot);
+    static constexpr auto slot_title = [](SmallString& str, const ListEntry& entry) -> SmallString& {
+      str.format(entry.global ? TRANSLATE_FS("SaveStateSelectorUI", "Global Slot {}") :
+                                TRANSLATE_FS("SaveStateSelectorUI", "Game Slot {}"),
+                 entry.slot);
+      return str;
     };
     static constexpr auto draw_thumbnail = [](ImDrawList* dl, const ListEntry& entry, const ImRect& bb, float rounding,
                                               bool backing, float alpha) {
@@ -1423,12 +1424,13 @@ void SaveStateSelectorUI::Draw()
     };
 
     // Header: title and slot usage.
-    const std::string_view title = TRANSLATE_SV("SaveStateSelectorUI", "Save States");
+    SmallString str;
+    str.format(ICON_FA_FLOPPY_DISK "  {}", TRANSLATE_SV("SaveStateSelectorUI", "Save States"));
     const ImRect header_bb(content.Min, ImVec2(content.Max.x, content.Min.y + UIStyle.MediumLargeFontSize));
     const ImVec2 title_size =
-      font->CalcTextSizeA(UIStyle.MediumLargeFontSize, UIStyle.BoldFontWeight, FLT_MAX, 0.0f, IMSTR_START_END(title));
+      font->CalcTextSizeA(UIStyle.MediumLargeFontSize, UIStyle.BoldFontWeight, FLT_MAX, 0.0f, IMSTR_START_END(str));
     RenderShadowedTextClipped(dl, font, UIStyle.MediumLargeFontSize, UIStyle.BoldFontWeight, header_bb.Min,
-                              header_bb.Max, text_color, title, &title_size);
+                              header_bb.Max, text_color, str, &title_size);
     RenderShadowedTextClipped(dl, font, UIStyle.MediumFontSize, UIStyle.NormalFontWeight,
                               ImVec2(header_bb.Min.x + title_size.x + padding, header_bb.Min.y), header_bb.Max,
                               muted_color,
@@ -1522,7 +1524,7 @@ void SaveStateSelectorUI::Draw()
       float text_y = image_bb.Max.y + padding * 0.5f;
       RenderShadowedTextClipped(dl, font, UIStyle.MediumLargeFontSize, UIStyle.BoldFontWeight,
                                 ImVec2(image_bb.Min.x, text_y), ImVec2(image_bb.Max.x, body_bb.Max.y), text_color,
-                                slot_title(entry));
+                                slot_title(str, entry));
       text_y += UIStyle.MediumLargeFontSize + spacing;
       if (show_game)
       {
@@ -1531,12 +1533,13 @@ void SaveStateSelectorUI::Draw()
                                   entry.game_details);
         text_y += UIStyle.MediumFontSize + spacing;
       }
-      RenderShadowedTextClipped(
-        dl, font, UIStyle.MediumFontSize, UIStyle.NormalFontWeight, ImVec2(image_bb.Min.x, text_y),
-        ImVec2(image_bb.Max.x, body_bb.Max.y), muted_color,
-        (entry.date.empty() || entry.date == entry.summary) ?
-          SmallString(entry.summary) :
-          SmallString::from_format("{} " ICON_EMOJI_MIDDLE_DOT " {}", entry.summary, entry.date));
+      if (entry.date.empty() || entry.date == entry.summary)
+        str = entry.summary;
+      else
+        str.format("{} " ICON_EMOJI_MIDDLE_DOT " {}", entry.summary, entry.date);
+      RenderShadowedTextClipped(dl, font, UIStyle.MediumFontSize, UIStyle.NormalFontWeight,
+                                ImVec2(image_bb.Min.x, text_y), ImVec2(image_bb.Max.x, body_bb.Max.y), muted_color,
+                                str);
     }
 
     const ImRect list_bb(ImVec2(body_bb.Min.x + preview_width + padding, body_bb.Min.y), body_bb.Max);
@@ -1603,7 +1606,7 @@ void SaveStateSelectorUI::Draw()
         const ImVec2 text_min(thumb_bb.Max.x + row_padding * 1.5f, row_min.y + (row_height - text_height) * 0.5f);
         const ImVec2 text_max(row_min.x + row_width - row_padding, row_min.y + row_height);
         RenderShadowedTextClipped(list_dl, font, UIStyle.MediumFontSize, UIStyle.BoldFontWeight, text_min, text_max,
-                                  text_color, slot_title(entry));
+                                  text_color, slot_title(str, entry));
         RenderShadowedTextClipped(list_dl, font, UIStyle.MediumSmallFontSize, UIStyle.NormalFontWeight,
                                   ImVec2(text_min.x, text_min.y + UIStyle.MediumFontSize + spacing), text_max,
                                   muted_color, entry.summary);
