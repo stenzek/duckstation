@@ -16,7 +16,7 @@
 
 #include "moc_consolesettingswidget.cpp"
 
-static constexpr const u16 CPU_CLOCK_SPEED_PRESETS[] = {50, 100, 200, 300, 400, 500, 1000};
+static constexpr const u16 CPU_CLOCK_SPEED_PRESETS[] = {100, 200, 300, 400, 500, 600, 700, 800, 900, 1000};
 static constexpr int CPU_CLOCK_SPEED_STEP = 10;
 
 ConsoleSettingsWidget::ConsoleSettingsWidget(SettingsWindow* dialog, QWidget* parent)
