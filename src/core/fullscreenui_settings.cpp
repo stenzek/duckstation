@@ -1637,11 +1637,7 @@ void FullscreenUI::DrawFloatSpinBoxSetting(SettingsInterface* bsi, std::string_v
   if (dlg_value_changed)
   {
     dlg_value = std::clamp(dlg_value / multiplier, min_value, max_value);
-    if (IsEditingGameSettings(bsi) && dlg_value == default_value)
-      bsi->DeleteValue(section, key);
-    else
-      bsi->SetFloatValue(section, key, dlg_value);
-
+    bsi->SetFloatValue(section, key, dlg_value);
     SetSettingsChanged(bsi);
   }
 
@@ -1911,11 +1907,7 @@ void FullscreenUI::DrawIntSpinBoxSetting(SettingsInterface* bsi, std::string_vie
   if (dlg_value_changed)
   {
     dlg_value = std::clamp(dlg_value, min_value, max_value);
-    if (IsEditingGameSettings(bsi) && dlg_value == default_value)
-      bsi->DeleteValue(section, key);
-    else
-      bsi->SetIntValue(section, key, dlg_value);
-
+    bsi->SetIntValue(section, key, dlg_value);
     SetSettingsChanged(bsi);
 
     if (changed_callback)
@@ -4301,19 +4293,10 @@ void FullscreenUI::DrawCPUOverclockSetting(SettingsInterface* bsi, std::string_v
   if (dlg_value_changed)
   {
     dlg_value = std::clamp(dlg_value, Settings::MIN_CPU_OVERCLOCK_PERCENT, Settings::MAX_CPU_OVERCLOCK_PERCENT);
-    if (game_settings && dlg_value == DEFAULT_VALUE)
-    {
-      bsi->DeleteValue(Settings::CPU_SECTION_NAME, "OverclockNumerator");
-      bsi->DeleteValue(Settings::CPU_SECTION_NAME, "OverclockDenominator");
-    }
-    else
-    {
-      u32 new_numerator, new_denominator;
-      Settings::CPUOverclockPercentToFraction(dlg_value, &new_numerator, &new_denominator);
-      bsi->SetUIntValue(Settings::CPU_SECTION_NAME, "OverclockNumerator", new_numerator);
-      bsi->SetUIntValue(Settings::CPU_SECTION_NAME, "OverclockDenominator", new_denominator);
-    }
-
+    u32 new_numerator, new_denominator;
+    Settings::CPUOverclockPercentToFraction(dlg_value, &new_numerator, &new_denominator);
+    bsi->SetUIntValue(Settings::CPU_SECTION_NAME, "OverclockNumerator", new_numerator);
+    bsi->SetUIntValue(Settings::CPU_SECTION_NAME, "OverclockDenominator", new_denominator);
     SetSettingsChanged(bsi);
   }
 
