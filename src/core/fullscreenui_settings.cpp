@@ -226,11 +226,8 @@ static void DrawIntRangeSetting(SettingsInterface* bsi, std::string_view title, 
                                 void (*changed_callback)() = nullptr);
 static void DrawIntSpinBoxSetting(SettingsInterface* bsi, std::string_view title, std::string_view summary,
                                   const char* section, const char* key, int default_value, int min_value, int max_value,
-                                  int step_value, const char* format = "%d", bool enabled = true);
-static void DrawFloatRangeSetting(SettingsInterface* bsi, std::string_view title, std::string_view summary,
-                                  const char* section, const char* key, float default_value, float min_value,
-                                  float max_value, const char* format = "%f", float multiplier = 1.0f,
-                                  bool enabled = true);
+                                  int step_value, const char* format = "%d", bool enabled = true,
+                                  void (*changed_callback)() = nullptr);
 static void DrawFloatSpinBoxSetting(SettingsInterface* bsi, std::string_view title, std::string_view summary,
                                     const char* section, const char* key, float default_value, float min_value,
                                     float max_value, float step_value, float multiplier, const char* format = "%f",
@@ -1510,84 +1507,6 @@ void FullscreenUI::DrawIntRangeSetting(SettingsInterface* bsi, std::string_view 
   EndFixedPopupDialog();
 }
 
-void FullscreenUI::DrawFloatRangeSetting(SettingsInterface* bsi, std::string_view title, std::string_view summary,
-                                         const char* section, const char* key, float default_value, float min_value,
-                                         float max_value, const char* format /* = "%f" */,
-                                         float multiplier /* = 1.0f */, bool enabled /* = true */)
-{
-  const bool game_settings = IsEditingGameSettings(bsi);
-  const std::optional<float> value =
-    bsi->GetOptionalFloatValue(section, key, game_settings ? std::nullopt : std::optional<float>(default_value));
-  SmallString sstr = value.has_value() ? SmallString::from_sprintf(format, value.value() * multiplier) :
-                                         SmallString(FSUI_VSTR("Use Global Setting"));
-
-  const bool pressed = MenuActionButton(title, summary, sstr, false, enabled);
-
-  // use setting key to avoid id conflicts
-  sstr.format("{}##{}-floatrange", title, key);
-  if (pressed)
-    OpenFixedPopupDialog(sstr);
-
-  if (!IsFixedPopupDialogOpen(sstr) ||
-      !BeginFixedPopupDialog(LayoutScale(LAYOUT_SMALL_POPUP_PADDING), LayoutScale(LAYOUT_SMALL_POPUP_PADDING),
-                             LayoutScale(600.0f, 0.0f), LayoutScale(0.0, 250.0f)))
-  {
-    return;
-  }
-
-  ImGui::PushFont(UIStyle.Font, UIStyle.MediumLargeFontSize, UIStyle.NormalFontWeight);
-  TextAlignedMultiLine(0.0f, IMSTR_START_END(summary));
-  ImGui::PushFont(UIStyle.Font, UIStyle.MediumLargeFontSize, UIStyle.BoldFontWeight);
-  ImGui::Text("%s: ", FSUI_CSTR("Value Range"));
-  ImGui::PopFont();
-  ImGui::SameLine();
-  ImGui::Text(format, min_value * multiplier);
-  ImGui::SameLine();
-  ImGui::TextUnformatted(" - ");
-  ImGui::SameLine();
-  ImGui::Text(format, max_value * multiplier);
-  ImGui::PushFont(UIStyle.Font, UIStyle.MediumLargeFontSize, UIStyle.BoldFontWeight);
-  ImGui::Text("%s: ", FSUI_CSTR("Default Value"));
-  ImGui::PopFont();
-  ImGui::SameLine();
-  ImGui::Text(format, default_value * multiplier);
-  ImGui::PopFont();
-  ImGui::SetCursorPosY(ImGui::GetCursorPosY() + LayoutScale(10.0f));
-
-  BeginMenuButtons();
-  ResetFocusHere();
-
-  ImGui::PushStyleVar(ImGuiStyleVar_FrameRounding, LayoutScale(LAYOUT_WIDGET_FRAME_ROUNDING));
-  ImGui::PushStyleVar(ImGuiStyleVar_FrameBorderSize, 0.0f);
-  ImGui::PushStyleVar(ImGuiStyleVar_GrabRounding, LayoutScale(LAYOUT_WIDGET_FRAME_ROUNDING));
-  ImGui::PushStyleVar(ImGuiStyleVar_GrabMinSize, LayoutScale(15.0f));
-
-  const float end = ImGui::GetCurrentWindow()->WorkRect.GetWidth();
-  ImGui::SetNextItemWidth(end);
-  float dlg_value = value.value_or(default_value) * multiplier;
-  if (ImGui::SliderFloat("##value", &dlg_value, min_value * multiplier, max_value * multiplier, format,
-                         ImGuiSliderFlags_NoInput))
-  {
-    dlg_value /= multiplier;
-
-    if (IsEditingGameSettings(bsi) && dlg_value == default_value)
-      bsi->DeleteValue(section, key);
-    else
-      bsi->SetFloatValue(section, key, dlg_value);
-
-    SetSettingsChanged(bsi);
-  }
-
-  ImGui::PopStyleVar(4);
-
-  ImGui::SetCursorPosY(ImGui::GetCursorPosY() + LayoutScale(10.0f));
-  if (MenuButtonWithoutSummary(FSUI_VSTR("OK"), true, LAYOUT_CENTER_ALIGN_TEXT))
-    CloseFixedPopupDialog();
-  EndMenuButtons();
-
-  EndFixedPopupDialog();
-}
-
 void FullscreenUI::DrawFloatSpinBoxSetting(SettingsInterface* bsi, std::string_view title, std::string_view summary,
                                            const char* section, const char* key, float default_value, float min_value,
                                            float max_value, float step_value, float multiplier,
@@ -1863,7 +1782,7 @@ bool FullscreenUI::DrawIntRectSetting(SettingsInterface* bsi, std::string_view t
 void FullscreenUI::DrawIntSpinBoxSetting(SettingsInterface* bsi, std::string_view title, std::string_view summary,
                                          const char* section, const char* key, int default_value, int min_value,
                                          int max_value, int step_value, const char* format /* = "%d" */,
-                                         bool enabled /* = true */)
+                                         bool enabled /* = true */, void (*changed_callback)() /* = nullptr */)
 {
   const bool game_settings = IsEditingGameSettings(bsi);
   const std::optional<int> value =
@@ -1991,6 +1910,9 @@ void FullscreenUI::DrawIntSpinBoxSetting(SettingsInterface* bsi, std::string_vie
       bsi->SetIntValue(section, key, dlg_value);
 
     SetSettingsChanged(bsi);
+
+    if (changed_callback)
+      changed_callback();
   }
 
   if (MenuButtonWithoutSummary(FSUI_VSTR("OK"), true, LAYOUT_CENTER_ALIGN_TEXT))
@@ -4449,11 +4371,11 @@ void FullscreenUI::DrawEmulationSettingsPage()
      GetEffectiveBoolSetting(bsi, Settings::DISPLAY_SECTION_NAME, "PreFrameSleep", false));
   if (pre_frame_sleep_active)
   {
-    DrawFloatRangeSetting(
+    DrawFloatSpinBoxSetting(
       bsi, FSUI_ICONVSTR(ICON_FA_HOURGLASS, "Frame Time Buffer"),
       FSUI_VSTR("Specifies the amount of buffer time added, which reduces the additional sleep time introduced."),
       Settings::DISPLAY_SECTION_NAME, "PreFrameSleepBuffer", Settings::DEFAULT_DISPLAY_PRE_FRAME_SLEEP_BUFFER, 0.0f,
-      20.0f, FSUI_CSTR("%.1f ms"), 1.0f, pre_frame_sleep_active);
+      20.0f, 0.1f, 1.0f, FSUI_CSTR("%.1f ms"), pre_frame_sleep_active);
   }
 
   MenuHeading(FSUI_VSTR("Runahead/Rewind"));
@@ -4466,15 +4388,15 @@ void FullscreenUI::DrawEmulationSettingsPage()
                     FSUI_VSTR("Saves state periodically so you can rewind any mistakes while playing."),
                     Settings::INTERFACE_SECTION_NAME, "RewindEnable", false);
 
-  DrawFloatRangeSetting(
+  DrawFloatSpinBoxSetting(
     bsi, FSUI_ICONVSTR(ICON_FA_FLOPPY_DISK, "Rewind Save Frequency"),
     FSUI_VSTR("How often a rewind state will be created. Higher frequencies have greater system requirements."),
-    Settings::INTERFACE_SECTION_NAME, "RewindFrequency", 10.0f, 0.0f, 3600.0f, FSUI_CSTR("%.2f Seconds"), 1.0f,
+    Settings::INTERFACE_SECTION_NAME, "RewindFrequency", 10.0f, 0.0f, 3600.0f, 0.1f, 1.0f, FSUI_CSTR("%.2f Seconds"),
     rewind_enabled);
-  DrawIntRangeSetting(
+  DrawIntSpinBoxSetting(
     bsi, FSUI_ICONVSTR(ICON_FA_WHISKEY_GLASS, "Rewind Buffer Size"),
     FSUI_VSTR("How much memory will be reserved for rewind states. Determines how far back you can rewind."),
-    Settings::INTERFACE_SECTION_NAME, "RewindBufferSizeMB", Settings::DEFAULT_REWIND_BUFFER_SIZE_MB, 16, 16384,
+    Settings::INTERFACE_SECTION_NAME, "RewindBufferSizeMB", Settings::DEFAULT_REWIND_BUFFER_SIZE_MB, 16, 16384, 16,
     FSUI_CSTR("%d MB"), rewind_enabled);
 
   static constexpr const std::array runahead_options = {
@@ -4960,8 +4882,8 @@ void FullscreenUI::DrawControllerSettingsPage()
 
           case SettingInfo::Type::Integer:
           {
-            DrawIntRangeSetting(bsi, title, description, section.c_str(), si.name, si.IntegerDefaultValue(),
-                                si.IntegerMinValue(), si.IntegerMaxValue(), si.format, true);
+            DrawIntSpinBoxSetting(bsi, title, description, section.c_str(), si.name, si.IntegerDefaultValue(),
+                                  si.IntegerMinValue(), si.IntegerMaxValue(), si.IntegerStepValue(), si.format, true);
           }
           break;
 
@@ -5690,22 +5612,22 @@ void FullscreenUI::DrawGraphicsSettingsPage()
                     &Settings::GetPGXPDepthNormalizationModeDisplayName, GPUPGXPDepthNormalizationMode::Count,
                     pgxp_enabled);
 
-    DrawFloatRangeSetting(
+    DrawFloatSpinBoxSetting(
       bsi, FSUI_ICONVSTR(ICON_FA_PENTAGON, "Geometry Tolerance"),
       FSUI_VSTR("Sets a threshold for discarding precise values when exceeded. May help with glitches in some games."),
-      Settings::GPU_SECTION_NAME, "PGXPTolerance", -1.0f, -1.0f, 10.0f, "%.1f", pgxp_enabled);
+      Settings::GPU_SECTION_NAME, "PGXPTolerance", -1.0f, -1.0f, 10.0f, 0.1f, 1.0f, "%.1f", pgxp_enabled);
 
-    DrawFloatRangeSetting(
+    DrawFloatSpinBoxSetting(
       bsi, FSUI_ICONVSTR(ICON_FA_CIRCLE_MINUS, "Depth Clear Threshold"),
       FSUI_VSTR("Sets a threshold for discarding the emulated depth buffer. May help in some games."),
       Settings::GPU_SECTION_NAME, "PGXPDepthThreshold", Settings::DEFAULT_GPU_PGXP_DEPTH_THRESHOLD, 0.0f,
-      static_cast<float>(GTE::MAX_Z), "%.1f", pgxp_enabled);
+      static_cast<float>(GTE::MAX_Z), 128.0f, 1.0f, "%.1f", pgxp_enabled);
 
-    DrawFloatRangeSetting(
+    DrawFloatSpinBoxSetting(
       bsi, FSUI_ICONVSTR(ICON_FA_LAYER_GROUP, "Depth Bias"),
       FSUI_VSTR("Brings later polygons closer to the camera, in millionths of depth. Reduces flickering of decals."),
-      Settings::GPU_SECTION_NAME, "PGXPDepthBias", Settings::DEFAULT_GPU_PGXP_DEPTH_BIAS, 0.0f, 1000.0f, "%.2f",
-      pgxp_enabled);
+      Settings::GPU_SECTION_NAME, "PGXPDepthBias", Settings::DEFAULT_GPU_PGXP_DEPTH_BIAS, 0.0f, 1000.0f, 0.25f, 1.0f,
+      "%.2f", pgxp_enabled);
   }
 
   MenuHeading(FSUI_VSTR("Capture"));
@@ -6302,18 +6224,18 @@ void FullscreenUI::DrawAudioSettingsPage()
                   &CoreAudioStream::ParseStretchMode, &CoreAudioStream::GetStretchModeName,
                   &CoreAudioStream::GetStretchModeDisplayName, AudioStretchMode::Count);
 
-  DrawIntRangeSetting(bsi, FSUI_ICONVSTR(ICON_FA_BUCKET, "Buffer Size"),
-                      FSUI_VSTR("Determines the amount of audio buffered before being pulled by the host API."),
-                      Settings::AUDIO_SECTION_NAME, "BufferMS", AudioStreamParameters::DEFAULT_BUFFER_MS, 10, 500,
-                      FSUI_CSTR("%d ms"));
+  DrawIntSpinBoxSetting(bsi, FSUI_ICONVSTR(ICON_FA_BUCKET, "Buffer Size"),
+                        FSUI_VSTR("Determines the amount of audio buffered before being pulled by the host API."),
+                        Settings::AUDIO_SECTION_NAME, "BufferMS", AudioStreamParameters::DEFAULT_BUFFER_MS, 10, 500, 5,
+                        FSUI_CSTR("%d ms"));
   if (!GetEffectiveBoolSetting(bsi, Settings::AUDIO_SECTION_NAME, "OutputLatencyMinimal",
                                AudioStreamParameters::DEFAULT_OUTPUT_LATENCY_MINIMAL))
   {
-    DrawIntRangeSetting(
+    DrawIntSpinBoxSetting(
       bsi, FSUI_ICONVSTR(ICON_FA_STOPWATCH_20, "Output Latency"),
       FSUI_VSTR("Determines how much latency there is between the audio being picked up by the host API, and "
                 "played through speakers."),
-      Settings::AUDIO_SECTION_NAME, "OutputLatencyMS", AudioStreamParameters::DEFAULT_OUTPUT_LATENCY_MS, 1, 500,
+      Settings::AUDIO_SECTION_NAME, "OutputLatencyMS", AudioStreamParameters::DEFAULT_OUTPUT_LATENCY_MS, 1, 500, 1,
       FSUI_CSTR("%d ms"));
   }
   DrawToggleSetting(bsi, FSUI_ICONVSTR(ICON_FA_STOPWATCH, "Minimal Output Latency"),
@@ -6901,14 +6823,11 @@ void FullscreenUI::DrawAdvancedSettingsPage()
   MenuHeading(FSUI_VSTR("Interface Settings"));
   ResetFocusHere();
 
-  DrawIntRangeSetting(
+  DrawIntSpinBoxSetting(
     bsi, FSUI_VSTR("Texture Cache Size"),
     FSUI_VSTR("Maximum amount of video memory used to cache cover art and other images in the Big Picture UI."),
-    Settings::INTERFACE_SECTION_NAME, "FullscreenUITextureCacheSize", DEFAULT_TEXTURE_CACHE_SIZE_MB, 256, 4096,
-    [](const void* param, int value) {
-      return SmallString(Host::FormatByteSize(static_cast<u64>(value) * 1048576, false));
-    },
-    nullptr, true,
+    Settings::INTERFACE_SECTION_NAME, "FullscreenUITextureCacheSize", DEFAULT_TEXTURE_CACHE_SIZE_MB, 256, 4096, 64,
+    FSUI_CSTR("%d MB"), true,
     []() { Host::RunOnCoreThread([]() { VideoThread::RunOnThread(&FullscreenUI::UpdateWidgetsSettings); }); });
 
   MenuHeading(FSUI_VSTR("Logging Settings"));
@@ -7006,15 +6925,15 @@ void FullscreenUI::DrawAdvancedSettingsPage()
     Settings::CDROM_SECTION_NAME, "ReadaheadSectors", Settings::DEFAULT_CDROM_READAHEAD_SECTORS, 0, 32,
     FSUI_CSTR("%d sectors"));
 
-  DrawIntRangeSetting(bsi, FSUI_VSTR("Maximum Seek Speedup Cycles"),
-                      FSUI_VSTR("Sets the minimum delay for the 'Maximum' seek speedup level."),
-                      Settings::CDROM_SECTION_NAME, "MaxSeekSpeedupCycles",
-                      Settings::DEFAULT_CDROM_MAX_SEEK_SPEEDUP_CYCLES, 1, 1000000, FSUI_CSTR("%d cycles"));
+  DrawIntSpinBoxSetting(bsi, FSUI_VSTR("Maximum Seek Speedup Cycles"),
+                        FSUI_VSTR("Sets the minimum delay for the 'Maximum' seek speedup level."),
+                        Settings::CDROM_SECTION_NAME, "MaxSeekSpeedupCycles",
+                        Settings::DEFAULT_CDROM_MAX_SEEK_SPEEDUP_CYCLES, 1, 1000000, 1000, FSUI_CSTR("%d cycles"));
 
-  DrawIntRangeSetting(bsi, FSUI_VSTR("Maximum Read Speedup Cycles"),
-                      FSUI_VSTR("Sets the minimum delay for the 'Maximum' read speedup level."),
-                      Settings::CDROM_SECTION_NAME, "MaxReadSpeedupCycles",
-                      Settings::DEFAULT_CDROM_MAX_READ_SPEEDUP_CYCLES, 1, 1000000, FSUI_CSTR("%d cycles"));
+  DrawIntSpinBoxSetting(bsi, FSUI_VSTR("Maximum Read Speedup Cycles"),
+                        FSUI_VSTR("Sets the minimum delay for the 'Maximum' read speedup level."),
+                        Settings::CDROM_SECTION_NAME, "MaxReadSpeedupCycles",
+                        Settings::DEFAULT_CDROM_MAX_READ_SPEEDUP_CYCLES, 1, 1000000, 1000, FSUI_CSTR("%d cycles"));
 
   DrawToggleSetting(
     bsi, FSUI_VSTR("Disable Speedup on MDEC"),
