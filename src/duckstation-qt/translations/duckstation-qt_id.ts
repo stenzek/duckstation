@@ -2631,6 +2631,11 @@ Pemetaan Saat Ini: %s</translation>
         <translation>Ubah Ukuran Tombol</translation>
     </message>
     <message>
+        <source>Tap a button to resize it.</source>
+        <comment>touchscreen_controller_resize_hint</comment>
+        <translation>Ketuk tombol untuk mengubah ukurannya.</translation>
+    </message>
+    <message>
         <source>Exit Editor</source>
         <comment>touchscreen_controller_exit_editor</comment>
         <translation>Keluar dari Editor</translation>
@@ -2699,6 +2704,11 @@ Pemetaan Saat Ini: %s</translation>
         <source>Rewind</source>
         <comment>emulation_menu_rewind</comment>
         <translation>Putar Mundur</translation>
+    </message>
+    <message>
+        <source>Now</source>
+        <comment>emulation_menu_rewind_now</comment>
+        <translation>Sekarang</translation>
     </message>
     <message>
         <source>No rewind states are available.</source>
@@ -4692,19 +4702,9 @@ Pemetaan Saat Ini: %s</translation>
         <translation>Putar Mundur ke Sini</translation>
     </message>
     <message>
-        <source>State %1$d of %2$d</source>
-        <comment>emulation_menu_rewind_position</comment>
-        <translation>Titik putar mundur %1$d dari %2$d</translation>
-    </message>
-    <message>
         <source>-%1$s</source>
         <comment>emulation_menu_rewind_seconds_behind</comment>
         <translation>-%1$s</translation>
-    </message>
-    <message>
-        <source>Latest</source>
-        <comment>emulation_menu_rewind_latest</comment>
-        <translation>Terbaru</translation>
     </message>
     <message>
         <source>Restart Game</source>
@@ -6099,6 +6099,16 @@ Apakah Anda yakin ingin melanjutkan?</translation>
         <translation>Mengaktifkan pemangkasan halus area tampilan secara manual sambil mempertahankan rasio aspek. Berguna untuk menghilangkan tepi hitam.</translation>
     </message>
     <message>
+        <source>Mailbox Presentation</source>
+        <comment>settings_mailbox_presentation</comment>
+        <translation>Presentasi Mailbox</translation>
+    </message>
+    <message>
+        <source>Controls whether Mailbox (triple-buffered) or FIFO (double-buffered) presentation is used when VSync is enabled. Automatic uses FIFO when syncing to the host refresh rate, and Mailbox otherwise.</source>
+        <comment>settings_summary_mailbox_presentation</comment>
+        <translation>Menentukan apakah presentasi Mailbox (buffer tiga) atau FIFO (buffer ganda) digunakan saat VSync aktif. Otomatis menggunakan FIFO saat menyinkronkan dengan laju penyegaran host, dan Mailbox dalam kondisi lain.</translation>
+    </message>
+    <message>
         <source>Minimal Output Latency</source>
         <comment>settings_output_latency_minimal</comment>
         <translation>Latensi Output Minimal</translation>
@@ -6723,6 +6733,16 @@ Game dengan beberapa trek dalam format bin memerlukan lembar cue (.cue) agar dap
         <source>Frame Rate</source>
         <comment>settings_frame_rate</comment>
         <translation>Kecepatan Bingkai</translation>
+    </message>
+    <message>
+        <source>FMV Deblocking</source>
+        <comment>settings_deblocking_24_bit</comment>
+        <translation>Pengurangan Blok FMV</translation>
+    </message>
+    <message>
+        <source>Reduces block edges and noise around outlines in supported 24-bit FMVs.</source>
+        <comment>settings_summary_deblocking_24_bit</comment>
+        <translation>Mengurangi tepi blok dan derau di sekitar kontur pada FMV 24-bit yang didukung.</translation>
     </message>
     <message>
         <source>Downsampling Display Scale</source>
@@ -8448,16 +8468,6 @@ Apakah Anda ingin mengimpornya sekarang?</translation>
         <translation>Waktu jeda sebelum menyajikan setiap frame, dalam milidetik.</translation>
     </message>
     <message>
-        <source>Disable Mailbox Presentation</source>
-        <comment>settings_disable_mailbox_presentation</comment>
-        <translation>Nonaktifkan Presentasi Mailbox</translation>
-    </message>
-    <message>
-        <source>Forces the use of FIFO over mailbox presentation, which may be needed for some drivers.</source>
-        <comment>settings_summary_disable_mailbox_presentation</comment>
-        <translation>Memaksa penggunaan penyajian FIFO alih-alih mailbox, yang mungkin diperlukan untuk beberapa driver.</translation>
-    </message>
-    <message>
         <source>Time Stretching</source>
         <comment>settings_category_time_stretching</comment>
         <translation>Peregangan Waktu</translation>
@@ -10101,10 +10111,6 @@ Mencoba menggunakan kode curang ini tidak akan bekerja seperti yang diharapkan. 
         <translation>Menentukan jenis perangkat keras yang diemulasikan.</translation>
     </message>
     <message>
-        <source>Utilizes the chosen frame timing regardless of the active region. This feature can be used to force PAL games to run at 60Hz and NTSC games to run at 50Hz. For most games which have a speed tied to the framerate, this will result in the game running approximately 17% faster or slower. For variable frame rate games, it may not affect the speed.</source>
-        <translation>Menggunakan pengaturan waktu frame yang dipilih tanpa memandang wilayah aktif. Fitur ini dapat digunakan untuk memaksa game PAL berjalan pada 60 Hz dan game NTSC pada 50 Hz. Bagi kebanyakan game dengan kecepatan yang terikat pada laju frame, game akan berjalan kira-kira 17% lebih cepat atau lambat. Untuk game dengan laju frame variabel, ini mungkin tidak memengaruhi kecepatan.</translation>
-    </message>
-    <message>
         <source>Unchecked</source>
         <translation>Tidak Dicentang</translation>
     </message>
@@ -10123,6 +10129,10 @@ Mencoba menggunakan kode curang ini tidak akan bekerja seperti yang diharapkan. 
     <message>
         <source>Frame Rate</source>
         <translation>Kecepatan Bingkai</translation>
+    </message>
+    <message>
+        <source>Utilizes the chosen frame timing regardless of the active region. This feature can be used to force PAL games to run at 60Hz and NTSC games to run at 50Hz. For most games which have a speed tied to the framerate, this will result in the game running approximately 17% faster or slower. For variable frame rate games, it may not affect the speed. The 120Hz and 100Hz options double the rate of the video timers, most games must be patched to run at this speed.</source>
+        <translation>Menggunakan pengaturan waktu bingkai yang dipilih tanpa memperhatikan wilayah aktif. Fitur ini dapat memaksa game PAL berjalan pada 60 Hz dan game NTSC pada 50 Hz. Pada sebagian besar game yang kecepatannya terkait dengan laju bingkai, game akan berjalan sekitar 17% lebih cepat atau lebih lambat. Pada game dengan laju bingkai variabel, kecepatannya mungkin tidak terpengaruh. Opsi 120 Hz dan 100 Hz menggandakan laju pengatur waktu video; sebagian besar game harus ditambal agar berjalan pada kecepatan ini.</translation>
     </message>
     <message>
         <source>Fast forwards when the game stops updating the screen while reading from the disc. Does not apply to animated loading screens.</source>
@@ -12653,6 +12663,10 @@ Mengklik Atur Ulang akan mengembalikan nomor seri ke nilai yang dipindai dari ci
         <translation> Milidetik</translation>
     </message>
     <message>
+        <source>Mailbox Presentation:</source>
+        <translation>Presentasi Mailbox:</translation>
+    </message>
+    <message>
         <source> MB</source>
         <translation> MB</translation>
     </message>
@@ -12679,14 +12693,6 @@ Mengklik Atur Ulang akan mengembalikan nomor seri ke nilai yang dipindai dari ci
     <message>
         <source>Rewind</source>
         <translation>Putar Mundur</translation>
-    </message>
-    <message>
-        <source> Frames</source>
-        <translation> bingkai</translation>
-    </message>
-    <message>
-        <source>Use Software Renderer (Low VRAM Mode)</source>
-        <translation>Gunakan Perender Perangkat Lunak (Mode Hemat VRAM)</translation>
     </message>
     <message>
         <source>Runahead:</source>
@@ -12809,24 +12815,42 @@ Mengklik Atur Ulang akan mengembalikan nomor seri ke nilai yang dipindai dari ci
         <translation>Menyimpan save state secara berkala agar Anda dapat memutar mundur untuk memperbaiki kesalahan saat bermain.</translation>
     </message>
     <message>
+        <source>Mailbox Presentation</source>
+        <translation>Presentasi Mailbox</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>Otomatis</translation>
+    </message>
+    <message>
+        <source>Controls whether Mailbox (triple-buffered) or FIFO (double-buffered) presentation is used when VSync is enabled. Automatic uses FIFO when syncing to the host refresh rate, and Mailbox otherwise. Enabling Mailbox can avoid frame rate drops on slower GPUs, while disabling it always uses FIFO.</source>
+        <translation>Menentukan apakah presentasi Mailbox (buffer tiga) atau FIFO (buffer ganda) digunakan saat VSync aktif. Otomatis menggunakan FIFO saat menyinkronkan dengan laju penyegaran host, dan Mailbox dalam kondisi lain. Mengaktifkan Mailbox dapat mencegah penurunan laju bingkai pada GPU yang lebih lambat; jika dinonaktifkan, FIFO selalu digunakan.</translation>
+    </message>
+    <message>
+        <source>Rewind Save Frequency</source>
+        <translation>Frekuensi Penyimpanan Putar Mundur</translation>
+    </message>
+    <message>
         <source>How often a rewind state will be created. Higher frequencies have greater system requirements.</source>
         <translation>Seberapa sering save state putar mundur akan dibuat. Frekuensi yang lebih tinggi membutuhkan lebih banyak sumber daya sistem.</translation>
+    </message>
+    <message>
+        <source>Rewind Buffer Size</source>
+        <translation>Ukuran Buffer Putar Mundur</translation>
     </message>
     <message>
         <source>How much memory will be reserved for rewind states. Determines how far back you can rewind.</source>
         <translation>Jumlah memori yang akan dicadangkan untuk save state putar mundur. Menentukan seberapa jauh Anda dapat memutar mundur.</translation>
     </message>
-    <message>
+    <message numerus="yes">
         <source>A %1MB rewind buffer holds %n state(s), allowing you to rewind up to %2 second(s).</source>
-        <translation>Buffer putar mundur sebesar %1 MB menampung %n snapshot dan memungkinkan Anda memutar mundur hingga %2 detik.</translation>
+        <translation>
+            <numerusform>Buffer putar mundur sebesar %1 MB menampung %n save state dan memungkinkan Anda memutar mundur hingga %2 detik.</numerusform>
+        </translation>
     </message>
     <message>
         <source>The rewind buffer is too small to hold a single state.</source>
         <translation>Buffer putar mundur terlalu kecil untuk menampung satu save state.</translation>
-    </message>
-    <message>
-        <source>A {0} MB rewind buffer holds {1} states, allowing you to rewind up to {2:.2f} seconds.</source>
-        <translation>Buffer putar mundur sebesar {0} MB menampung {1} save state, sehingga Anda dapat memutar mundur hingga {2:.2f} detik.</translation>
     </message>
     <message>
         <source>Activates runahead when analog input changes, which significantly increases system requirements.</source>
@@ -12851,30 +12875,6 @@ Mengklik Atur Ulang akan mengembalikan nomor seri ke nilai yang dipindai dari ci
     <message>
         <source>Shows every frame the game draws, evenly spaced, for the smoothest motion. Only turn this off if your computer can&apos;t keep the game at full speed. With it off, an occasional slow frame is less likely to cause stuttering or crackling sound, but motion won&apos;t be as even.</source>
         <translation>Menampilkan setiap bingkai yang digambar game dengan interval yang merata agar gerakan paling mulus. Matikan opsi ini hanya jika komputer Anda tidak dapat menjalankan game pada kecepatan penuh. Jika opsi ini dimatikan, bingkai lambat yang sesekali terjadi lebih kecil kemungkinannya menyebabkan gerakan tersendat atau suara berderak, tetapi gerakan tidak akan semerata sebelumnya.</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Enable Rewinding:&lt;/b&gt; Saves state periodically so you can rewind any mistakes while playing.&lt;br&gt; &lt;b&gt;Rewind Save Frequency:&lt;/b&gt; How often a rewind state will be created. Higher frequencies have greater system requirements.&lt;br&gt; &lt;b&gt;Rewind Buffer Size:&lt;/b&gt; How many saves will be kept for rewinding. Higher values have greater memory requirements.</source>
-        <translation>&lt;b&gt;Aktifkan Putar Mundur:&lt;/b&gt; Menyimpan keadaan emulasi secara berkala agar Anda dapat memutar mundur jika melakukan kesalahan saat bermain.&lt;br&gt; &lt;b&gt;Frekuensi Simpan Putar Mundur:&lt;/b&gt; Menentukan seberapa sering keadaan emulasi disimpan untuk putar mundur. Semakin sering disimpan, semakin tinggi kebutuhan sistem.&lt;br&gt; &lt;b&gt;Ukuran Buffer Putar Mundur:&lt;/b&gt; Menentukan jumlah snapshot yang disimpan untuk putar mundur. Semakin besar nilainya, semakin banyak memori yang diperlukan.</translation>
-    </message>
-    <message>
-        <source>Uses the software renderer when creating rewind states to prevent additional VRAM usage. Especially useful when upscaling, as this will significantly reduce the system requirements for rewinding.</source>
-        <translation>Menggunakan perender perangkat lunak saat membuat snapshot untuk putar mundur agar tidak memakai VRAM tambahan. Opsi ini terutama berguna saat menaikkan resolusi karena dapat mengurangi kebutuhan sistem untuk putar mundur secara signifikan.</translation>
-    </message>
-    <message numerus="yes">
-        <source>Rewind for %n frame(s), lasting %1 second(s) will require %2 of RAM and %3 of VRAM.</source>
-        <translation>
-            <numerusform>Memutar mundur %n bingkai (%1 detik) memerlukan RAM sebesar %2 dan VRAM sebesar %3.</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>Rewind for %n frame(s), lasting %1 second(s) will require %2 of RAM.</source>
-        <translation>
-            <numerusform>Memutar mundur %n bingkai (%1 detik) memerlukan RAM sebesar %2.</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>Rewind is disabled because runahead is enabled. Runahead will significantly increase system requirements.</source>
-        <translation>Putar mundur dinonaktifkan karena runahead aktif. Runahead meningkatkan kebutuhan sistem secara signifikan.</translation>
     </message>
     <message>
         <source>Rewind is not enabled. Please note that enabling rewind may significantly increase system requirements.</source>
@@ -13055,10 +13055,6 @@ Mengklik Atur Ulang akan mengembalikan nomor seri ke nilai yang dipindai dari ci
         <translation>%.2f Detik</translation>
     </message>
     <message>
-        <source>%d Frames</source>
-        <translation>%d bingkai</translation>
-    </message>
-    <message>
         <source>%d cycles</source>
         <translation>%d siklus</translation>
     </message>
@@ -13073,6 +13069,14 @@ Mengklik Atur Ulang akan mengembalikan nomor seri ke nilai yang dipindai dari ci
     <message>
         <source>%u MB</source>
         <translation>%u MB</translation>
+    </message>
+    <message>
+        <source>-{0}m {1}s</source>
+        <translation>-{0} menit {1} detik</translation>
+    </message>
+    <message>
+        <source>-{:.1f}s</source>
+        <translation>-{:.1f} detik</translation>
     </message>
     <message>
         <source>10 Frames</source>
@@ -13153,6 +13157,10 @@ Mengklik Atur Ulang akan mengembalikan nomor seri ke nilai yang dipindai dari ci
     <message>
         <source>A cover already exists for this game. Are you sure that you want to overwrite it?</source>
         <translation>Sampul untuk permainan ini sudah ada. Apakah Anda yakin ingin menimpanya?</translation>
+    </message>
+    <message>
+        <source>A {0} MB rewind buffer holds {1} states, allowing you to rewind up to {2:.2f} seconds.</source>
+        <translation>Buffer putar mundur sebesar {0} MB menampung {1} save state, sehingga Anda dapat memutar mundur hingga {2:.2f} detik.</translation>
     </message>
     <message>
         <source>Activates runahead when analog input changes, which significantly increases system requirements.</source>
@@ -13367,6 +13375,10 @@ Tindakan ini tidak dapat dibatalkan.</translation>
         <translation>Tombol</translation>
     </message>
     <message>
+        <source>CD Audio Volume</source>
+        <translation>Volume Audio CD</translation>
+    </message>
+    <message>
         <source>CD-ROM Emulation</source>
         <translation>Emulasi CD-ROM</translation>
     </message>
@@ -13487,8 +13499,16 @@ Tindakan ini tidak dapat dibatalkan.</translation>
         <translation>Menentukan lebar rentang pencarian posisi terbaik untuk menyambungkan segmen audio.</translation>
     </message>
     <message>
+        <source>Controls the volume of CD-DA and XA audio from the CD-ROM, relative to the rest of the game&apos;s audio.</source>
+        <translation>Mengatur volume audio CD-DA dan XA dari CD-ROM relatif terhadap audio game lainnya.</translation>
+    </message>
+    <message>
         <source>Controls the volume of sound effects played by the Big Picture UI and achievement notifications.</source>
         <translation>Mengatur volume efek suara yang diputar oleh antarmuka Big Picture dan notifikasi pencapaian.</translation>
+    </message>
+    <message>
+        <source>Controls whether Mailbox (triple-buffered) or FIFO (double-buffered) presentation is used when VSync is enabled. Automatic uses FIFO when syncing to the host refresh rate, and Mailbox otherwise.</source>
+        <translation>Menentukan apakah presentasi Mailbox (buffer tiga) atau FIFO (buffer ganda) digunakan saat VSync aktif. Otomatis menggunakan FIFO saat menyinkronkan dengan laju penyegaran host, dan Mailbox dalam kondisi lain.</translation>
     </message>
     <message>
         <source>Copies a BIOS image to the configured global BIOS directory.</source>
@@ -13939,6 +13959,10 @@ Tindakan ini tidak dapat dibatalkan.</translation>
         <translation>Penghalusan Kroma FMV</translation>
     </message>
     <message>
+        <source>FMV Deblocking</source>
+        <translation>Pengurangan Blok FMV</translation>
+    </message>
+    <message>
         <source>FMV Scaling</source>
         <translation>Penskalaan FMV</translation>
     </message>
@@ -14197,6 +14221,10 @@ Silakan periksa nama pengguna dan kata sandi Anda, lalu coba lagi.</translation>
         <translation>Mencatat pesan ke konsol debug jika didukung.</translation>
     </message>
     <message>
+        <source>Mailbox Presentation</source>
+        <translation>Presentasi Mailbox</translation>
+    </message>
+    <message>
         <source>Makes games run closer to their console framerate, at a small cost to performance.</source>
         <translation>Membuat game berjalan lebih mendekati kecepatan bingkai konsolnya, dengan sedikit pengorbanan performa.</translation>
     </message>
@@ -14299,6 +14327,10 @@ Silakan periksa nama pengguna dan kata sandi Anda, lalu coba lagi.</translation>
     <message>
         <source>No, resume the game.</source>
         <translation>Tidak, lanjutkan game.</translation>
+    </message>
+    <message>
+        <source>Now</source>
+        <translation>Sekarang</translation>
     </message>
     <message>
         <source>Only filters framebuffer uploads at least this tall. Increase this value to avoid filtering texture data.</source>
@@ -14429,6 +14461,10 @@ Silakan periksa nama pengguna dan kata sandi Anda, lalu coba lagi.</translation>
         <translation>Mengurangi poligon yang “goyah” dengan mencoba mempertahankan komponen pecahan selama transfer memori.</translation>
     </message>
     <message>
+        <source>Reduces block edges and noise around outlines in supported 24-bit FMVs.</source>
+        <translation>Mengurangi tepi blok dan derau di sekitar kontur pada FMV 24-bit yang didukung.</translation>
+    </message>
+    <message>
         <source>Reduces hitches in emulation by reading/decompressing CD data asynchronously on a worker thread.</source>
         <translation>Mengurangi tersendat dalam emulasi dengan membaca/mendekompresi data CD secara asinkron pada thread pekerja.</translation>
     </message>
@@ -14509,10 +14545,6 @@ Silakan periksa nama pengguna dan kata sandi Anda, lalu coba lagi.</translation>
         <translation>Ukuran Buffer Putar Mundur</translation>
     </message>
     <message>
-        <source>Rewind states could not be allocated.</source>
-        <translation>Save state putar mundur tidak dapat dialokasikan.</translation>
-    </message>
-    <message>
         <source>Rewind Save Frequency</source>
         <translation>Frekuensi Simpan Mundur</translation>
     </message>
@@ -14531,10 +14563,6 @@ Silakan periksa nama pengguna dan kata sandi Anda, lalu coba lagi.</translation>
     <message>
         <source>Runahead</source>
         <translation>Runahead</translation>
-    </message>
-    <message>
-        <source>Runahead/Rewind</source>
-        <translation>Runahead/Mundur</translation>
     </message>
     <message>
         <source>Runs the software renderer in parallel for VRAM readbacks. On some systems, this may result in greater performance when using graphical enhancements with the hardware renderer.</source>
@@ -14579,6 +14607,10 @@ Silakan periksa nama pengguna dan kata sandi Anda, lalu coba lagi.</translation>
     <message>
         <source>Scaled Interlacing</source>
         <translation>Interlacing Berskala</translation>
+    </message>
+    <message>
+        <source>Scales 24-bit content, usually FMVs. Edge-Directed smooths diagonal lines. Lanczos preserves fine detail.</source>
+        <translation>Menskalakan konten 24-bit, biasanya FMV. Edge-Directed menghaluskan garis diagonal. Lanczos mempertahankan detail halus.</translation>
     </message>
     <message>
         <source>Scales line skipping in interlaced rendering to the internal resolution, making it less noticeable. Usually safe to enable.</source>
@@ -14811,10 +14843,6 @@ Silakan periksa nama pengguna dan kata sandi Anda, lalu coba lagi.</translation>
     <message>
         <source>Smooth Scrolling</source>
         <translation>Pengguliran Halus</translation>
-    </message>
-    <message>
-        <source>Smooths out blockyness between colour transitions in 24-bit content, usually FMVs.</source>
-        <translation>Menghaluskan kekotakan antara transisi warna dalam konten 24-bit, biasanya FMV.</translation>
     </message>
     <message>
         <source>Smooths out the blockiness of magnified textures on 2D objects.</source>
@@ -15369,14 +15397,6 @@ Semua nilai pengaturan yang ada akan ditimpa.</translation>
         <translation>Sinkronisasi Vertikal (VSync)</translation>
     </message>
     <message>
-        <source>Disable Mailbox Presentation</source>
-        <translation>Nonaktifkan Presentasi Mailbox</translation>
-    </message>
-    <message>
-        <source>Forces the use of FIFO over Mailbox presentation, i.e. double buffering instead of triple buffering. Usually results in worse frame pacing.</source>
-        <translation>Memaksakan penggunaan presentasi FIFO daripada Mailbox, yaitu double buffering daripada triple buffering. Biasanya menghasilkan frame pacing yang lebih buruk.</translation>
-    </message>
-    <message>
         <source>Audio Control</source>
         <translation>Kontrol Audio</translation>
     </message>
@@ -15423,6 +15443,10 @@ Semua nilai pengaturan yang ada akan ditimpa.</translation>
     <message>
         <source>Minimal Output Latency</source>
         <translation>Latensi Output Minimal</translation>
+    </message>
+    <message>
+        <source>Rewind Here</source>
+        <translation>Putar Mundur ke Sini</translation>
     </message>
     <message>
         <source>These patches are enabled automatically when needed.</source>
@@ -15501,10 +15525,6 @@ Semua nilai pengaturan yang ada akan ditimpa.</translation>
         <translation>Gunakan Satu Kartu untuk Game Multi-Disc</translation>
     </message>
     <message>
-        <source>Use Software Renderer (Low VRAM Mode)</source>
-        <translation>Gunakan Perender Perangkat Lunak (Mode Hemat VRAM)</translation>
-    </message>
-    <message>
         <source>Use Software Renderer For Readbacks</source>
         <translation>Gunakan Perender Perangkat Lunak untuk Pembacaan Balik</translation>
     </message>
@@ -15559,10 +15579,6 @@ Semua nilai pengaturan yang ada akan ditimpa.</translation>
     <message>
         <source>Uses separate game settings for each disc of multi-disc games. Can only be set on the first/main disc.</source>
         <translation>Menggunakan pengaturan game terpisah untuk setiap disc game multi-disc. Hanya dapat diatur pada disc pertama/utama.</translation>
-    </message>
-    <message>
-        <source>Uses the software renderer when creating rewind states to prevent additional VRAM usage. Especially useful when upscaling.</source>
-        <translation>Menggunakan perender perangkat lunak saat membuat snapshot untuk putar mundur agar tidak memakai VRAM tambahan. Opsi ini terutama berguna saat menaikkan resolusi.</translation>
     </message>
     <message>
         <source>Utilizes the chosen frame rate regardless of the game&apos;s setting.</source>
@@ -15663,10 +15679,6 @@ Apakah Anda tetap ingin {0}?</translation>
 {}</source>
         <translation>Terjadi kesalahan saat menyimpan setelan game:
 {}</translation>
-    </message>
-    <message>
-        <source>How many saves will be kept for rewinding. Higher values have greater memory requirements.</source>
-        <translation>Menentukan jumlah snapshot yang disimpan untuk putar mundur. Semakin besar nilainya, semakin banyak memori yang diperlukan.</translation>
     </message>
     <message>
         <source>Time Played</source>
@@ -16035,10 +16047,6 @@ Apakah Anda ingin menghapus status simpanan tersebut dan tetap mem-boot game?</t
     <message>
         <source>Determines the format of the screenshot file names.</source>
         <translation>Menentukan format nama file tangkapan layar.</translation>
-    </message>
-    <message>
-        <source>Determines the scaling algorithm used when 24-bit content is active, typically FMVs.</source>
-        <translation>Menentukan algoritme penskalaan yang digunakan saat konten 24-bit aktif, biasanya FMV.</translation>
     </message>
     <message>
         <source>Determines the size of achievement notification popups.</source>
@@ -16533,22 +16541,6 @@ Apakah Anda ingin menghapus status simpanan tersebut dan tetap mem-boot game?</t
         <translation>Mulai Ulang Game</translation>
     </message>
     <message>
-        <source>Rewind Save Slots</source>
-        <translation>Slot Simpan Putar Mundur</translation>
-    </message>
-    <message>
-        <source>Rewind for {0} frames, lasting {1:.2f} seconds will require {2} of RAM and {3} of VRAM.</source>
-        <translation>Memutar mundur {0} bingkai ({1:.2f} detik) memerlukan RAM sebesar {2} dan VRAM sebesar {3}.</translation>
-    </message>
-    <message>
-        <source>Rewind for {0} frames, lasting {1:.2f} seconds will require {2} of RAM.</source>
-        <translation>Memutar mundur {0} bingkai ({1:.2f} detik) memerlukan RAM sebesar {2}.</translation>
-    </message>
-    <message>
-        <source>Rewind is disabled because runahead is enabled. Runahead will significantly increase system requirements.</source>
-        <translation>Putar mundur dinonaktifkan karena runahead aktif. Runahead meningkatkan kebutuhan sistem secara signifikan.</translation>
-    </message>
-    <message>
         <source>Right: </source>
         <translation>Kanan: </translation>
     </message>
@@ -16729,6 +16721,10 @@ Apakah Anda ingin menghapus status simpanan tersebut dan tetap mem-boot game?</t
         <translation>Melewati loop tunggu aktif yang digunakan game untuk menunggu vertical blank.</translation>
     </message>
     <message>
+        <source>Smooths blocky colour transitions in 24-bit content while preserving sharp outlines.</source>
+        <translation>Menghaluskan transisi warna berbentuk blok pada konten 24-bit sambil mempertahankan ketajaman kontur.</translation>
+    </message>
+    <message>
         <source>Speaker Layout</source>
         <translation>Susunan Speaker</translation>
     </message>
@@ -16747,10 +16743,6 @@ Apakah Anda ingin menghapus status simpanan tersebut dan tetap mem-boot game?</t
     <message>
         <source>Starts the application in Big Picture Mode instead of the desktop interface.</source>
         <translation>Memulai aplikasi dalam Mode Big Picture, bukan antarmuka desktop.</translation>
-    </message>
-    <message>
-        <source>State {0} of {1} (frame {2})</source>
-        <translation>Save State {0} dari {1} (frame {2})</translation>
     </message>
     <message>
         <source>Swap Gamepad Confirm/Cancel Buttons</source>
@@ -16855,6 +16847,14 @@ Apakah Anda ingin menghapus status simpanan tersebut dan tetap mem-boot game?</t
     <message>
         <source>{0} inputs, {1} frames</source>
         <translation>{0} masukan, {1} bingkai</translation>
+    </message>
+    <message>
+        <source>{0}m {1}s ago</source>
+        <translation>{0} menit {1} detik lalu</translation>
+    </message>
+    <message>
+        <source>{:.1f} seconds ago</source>
+        <translation>{:.1f} detik lalu</translation>
     </message>
     <message>
         <source>{} frames</source>
@@ -17429,6 +17429,10 @@ Apakah Anda ingin menghapus status simpanan tersebut dan tetap mem-boot game?</t
     <message>
         <source>VRAM Size:</source>
         <translation>Ukuran VRAM:</translation>
+    </message>
+    <message>
+        <source>Frame Rate:</source>
+        <translation>Kecepatan Bingkai:</translation>
     </message>
     <message>
         <source>Disable Widescreen Rendering</source>
@@ -18521,6 +18525,10 @@ Pemindaian rekursif akan membuat proses pencarian menjadi lebih lama, namun dapa
         <translation>Diaktifkan secara otomatis saat buffer kedalaman PGXP aktif.</translation>
     </message>
     <message>
+        <source>Uses %1 when Frame Rate is set to %2.</source>
+        <translation>Menggunakan %1 saat kecepatan bingkai diatur ke %2.</translation>
+    </message>
+    <message>
         <source>Enables %1 RAM</source>
         <translation>Mengaktifkan RAM %1</translation>
     </message>
@@ -18954,10 +18962,6 @@ Pemindaian rekursif akan membuat proses pencarian menjadi lebih lama, namun dapa
         <translation>Penskalaan FMV</translation>
     </message>
     <message>
-        <source>Determines the scaling algorithm used when 24-bit content is active, typically FMVs.</source>
-        <translation>Menentukan algoritme penskalaan yang digunakan saat konten 24-bit aktif, biasanya FMV.</translation>
-    </message>
-    <message>
         <source>Scales vertex positions in screen-space to a widescreen aspect ratio, essentially increasing the field of view from 4:3 to the chosen display aspect ratio in 3D games. &lt;b&gt;&lt;u&gt;May not be compatible with all games.&lt;/u&gt;&lt;/b&gt;</source>
         <translation>Menskalakan posisi vertex dalam ruang layar ke rasio aspek layar lebar, yang pada dasarnya memperluas bidang pandang dari 4:3 ke rasio aspek layar yang dipilih dalam game 3D. &lt;b&gt;&lt;u&gt;Mungkin tidak kompatibel dengan semua game.&lt;/u&gt;&lt;/b&gt;</translation>
     </message>
@@ -18976,10 +18980,6 @@ Pemindaian rekursif akan membuat proses pencarian menjadi lebih lama, namun dapa
     <message>
         <source>Switches back to 4:3 display aspect ratio when displaying 24-bit content, usually FMVs.</source>
         <translation>Beralih kembali ke rasio aspek layar 4:3 saat menampilkan konten 24-bit, biasanya FMV.</translation>
-    </message>
-    <message>
-        <source>Smooths out blockyness between colour transitions in 24-bit content, usually FMVs.</source>
-        <translation>Menghaluskan kekotakan antara transisi warna dalam konten 24-bit, biasanya FMV.</translation>
     </message>
     <message>
         <source>Exclusive Fullscreen Control</source>
@@ -19342,6 +19342,10 @@ Pemindaian rekursif akan membuat proses pencarian menjadi lebih lama, namun dapa
         <translation>Penskalaan FMV:</translation>
     </message>
     <message>
+        <source>FMV Deblocking</source>
+        <translation>Pengurangan Blok FMV</translation>
+    </message>
+    <message>
         <source>Fine Crop Mode:</source>
         <translation>Mode Pemotongan Halus:</translation>
     </message>
@@ -19448,10 +19452,6 @@ Pemindaian rekursif akan membuat proses pencarian menjadi lebih lama, namun dapa
     <message>
         <source>Directory to load replacement textures from, and save dumps to.</source>
         <translation>Direktori untuk memuat tekstur pengganti dan menyimpan dump.</translation>
-    </message>
-    <message>
-        <source>Disable Mailbox Presentation</source>
-        <translation>Nonaktifkan Presentasi Mailbox</translation>
     </message>
     <message>
         <source>Disable Shader Cache</source>
@@ -19726,6 +19726,18 @@ Pemindaian rekursif akan membuat proses pencarian menjadi lebih lama, namun dapa
         <translation>Deinterlacing</translation>
     </message>
     <message>
+        <source>Scales 24-bit content, usually FMVs. Edge-Directed smooths diagonal lines. Lanczos preserves fine detail.</source>
+        <translation>Menskalakan konten 24-bit, biasanya FMV. Edge-Directed menghaluskan garis diagonal. Lanczos mempertahankan detail halus.</translation>
+    </message>
+    <message>
+        <source>Reduces block edges and noise around outlines in supported 24-bit FMVs.</source>
+        <translation>Mengurangi tepi blok dan derau di sekitar kontur pada FMV 24-bit yang didukung.</translation>
+    </message>
+    <message>
+        <source>Smooths blocky colour transitions in 24-bit content while preserving sharp outlines.</source>
+        <translation>Menghaluskan transisi warna berbentuk blok pada konten 24-bit sambil mempertahankan ketajaman kontur.</translation>
+    </message>
+    <message>
         <source>Fullscreen Mode</source>
         <translation>Mode Layar Penuh</translation>
     </message>
@@ -19752,10 +19764,6 @@ Pemindaian rekursif akan membuat proses pencarian menjadi lebih lama, namun dapa
     <message>
         <source>Default</source>
         <translation>Bawaan</translation>
-    </message>
-    <message>
-        <source>Forces the use of FIFO over Mailbox presentation, i.e. double buffering instead of triple buffering. Usually results in worse frame pacing.</source>
-        <translation>Memaksakan penggunaan presentasi FIFO daripada Mailbox, yaitu double buffering daripada triple buffering. Biasanya menghasilkan frame pacing yang lebih buruk.</translation>
     </message>
 </context>
 <context>
@@ -20074,10 +20082,6 @@ Pemindaian rekursif akan membuat proses pencarian menjadi lebih lama, namun dapa
         <translation>Beralih ke Disk Berikutnya</translation>
     </message>
     <message>
-        <source>Rewind</source>
-        <translation>Putar Mundur</translation>
-    </message>
-    <message>
         <source>Frame Step</source>
         <translation>Langkah Bingkai</translation>
     </message>
@@ -20108,6 +20112,22 @@ Pemindaian rekursif akan membuat proses pencarian menjadi lebih lama, namun dapa
     <message>
         <source>Restart Game</source>
         <translation>Mulai Ulang Permainan</translation>
+    </message>
+    <message>
+        <source>Rewind (Hold)</source>
+        <translation>Putar Mundur (Tahan)</translation>
+    </message>
+    <message>
+        <source>Open Rewind Menu</source>
+        <translation>Buka Menu Putar Mundur</translation>
+    </message>
+    <message>
+        <source>Toggle Cheats</source>
+        <translation>Aktifkan/Nonaktifkan Cheat</translation>
+    </message>
+    <message>
+        <source>No cheats are enabled.</source>
+        <translation>Tidak ada cheat yang aktif.</translation>
     </message>
     <message>
         <source>Toggle Audio Capture</source>
@@ -24073,8 +24093,8 @@ Kesalahan: {1}</translation>
         <translation>Putar mundur dinonaktifkan saat mode aman diaktifkan.</translation>
     </message>
     <message>
-        <source>Rewinding is disabled while runahead is enabled.</source>
-        <translation>Putar mundur dinonaktifkan selama runahead aktif.</translation>
+        <source>Rewind states could not be allocated.</source>
+        <translation>Save state putar mundur tidak dapat dialokasikan.</translation>
     </message>
     <message>
         <source>Rewinding unavailable.</source>
@@ -26138,6 +26158,16 @@ Apakah Anda ingin membuat direktori ini?</translation>
         <translation>PAL (50 Hz)</translation>
     </message>
     <message>
+        <source>NTSC (120 Hz)</source>
+        <comment>ForceVideoTiming</comment>
+        <translation>NTSC (120 Hz)</translation>
+    </message>
+    <message>
+        <source>PAL (100 Hz)</source>
+        <comment>ForceVideoTiming</comment>
+        <translation>PAL (100 Hz)</translation>
+    </message>
+    <message>
         <source>Nearest-Neighbor</source>
         <comment>DisplayScalingMode</comment>
         <translation>Tetangga Terdekat</translation>
@@ -26173,6 +26203,11 @@ Apakah Anda ingin membuat direktori ini?</translation>
         <translation>Lanczos (Tajam)</translation>
     </message>
     <message>
+        <source>Edge-Directed</source>
+        <comment>DisplayScalingMode</comment>
+        <translation>Edge-Directed</translation>
+    </message>
+    <message>
         <source>Automatic</source>
         <comment>SettingOverrideMode</comment>
         <translation>Otomatis</translation>
@@ -26186,21 +26221,6 @@ Apakah Anda ingin membuat direktori ini?</translation>
         <source>Disabled</source>
         <comment>SettingOverrideMode</comment>
         <translation>Nonaktif</translation>
-    </message>
-    <message>
-        <source>Automatic</source>
-        <comment>DisplayExclusiveFullscreenControl</comment>
-        <translation>Otomatis</translation>
-    </message>
-    <message>
-        <source>Disallowed</source>
-        <comment>DisplayExclusiveFullscreenControl</comment>
-        <translation>Dilarang</translation>
-    </message>
-    <message>
-        <source>Allowed</source>
-        <comment>DisplayExclusiveFullscreenControl</comment>
-        <translation>Diizinkan</translation>
     </message>
     <message>
         <source>Screen Resolution</source>
@@ -27482,10 +27502,6 @@ Nama file SBI harus sama dengan nama citra disc.</translation>
         <translation>Putar Mundur Dinonaktifkan</translation>
     </message>
     <message>
-        <source>Failed to allocate rewind states: {}</source>
-        <translation>Gagal mengalokasikan save state putar mundur: {}</translation>
-    </message>
-    <message>
         <source>Failed to open CD image from save state.</source>
         <translation>Gagal membuka citra CD dari status simpanan.</translation>
     </message>
@@ -27656,6 +27672,10 @@ Anda harus menyimpan ke kartu memori dan mengatur ulang game untuk menghapus sem
         <translation>Cache tekstur GPU dinonaktifkan.</translation>
     </message>
     <message>
+        <source>FMV deblocking disabled.</source>
+        <translation>Pengurangan blok FMV dinonaktifkan.</translation>
+    </message>
+    <message>
         <source>FMV chroma smoothing disabled.</source>
         <translation>Penghalusan kroma FMV dinonaktifkan.</translation>
     </message>
@@ -27722,6 +27742,10 @@ Anda harus menyimpan ke kartu memori dan mengatur ulang game untuk menghapus sem
     <message>
         <source>Rewind buffer size is too small to hold a single save state.</source>
         <translation>Ukuran buffer putar mundur terlalu kecil untuk menampung satu save state.</translation>
+    </message>
+    <message>
+        <source>Rewind/Runahead Disabled</source>
+        <translation>Putar Mundur/Runahead Dinonaktifkan</translation>
     </message>
     <message>
         <source>Failed to load rewind state</source>
@@ -27798,14 +27822,6 @@ For legal reasons, you must obtain a BIOS from an actual PS1/PS2 unit that you o
 DuckStation memerlukan BIOS PS1 atau PS2 agar dapat berjalan.
 
 Untuk alasan hukum, Anda harus mendapatkan BIOS dari unit PS1/PS2 asli yang Anda miliki (meminjam tidak dianggap sebagai kepemilikan).</translation>
-    </message>
-    <message>
-        <source>Rewind has been disabled.</source>
-        <translation>Putar mundur telah dinonaktifkan.</translation>
-    </message>
-    <message>
-        <source>Rewind and runahead cannot be used at the same time.</source>
-        <translation>Putar mundur dan runahead tidak dapat digunakan secara bersamaan.</translation>
     </message>
 </context>
 <context>

@@ -2652,6 +2652,11 @@ Current Binding: %s</source>
         <translation>שינוי גודל הכפתורים</translation>
     </message>
     <message>
+        <source>Tap a button to resize it.</source>
+        <comment>touchscreen_controller_resize_hint</comment>
+        <translation>יש להקיש על כפתור כדי לשנות את גודלו.</translation>
+    </message>
+    <message>
         <source>Exit Editor</source>
         <comment>touchscreen_controller_exit_editor</comment>
         <translation>יציאה מהעורך</translation>
@@ -2720,6 +2725,11 @@ Current Binding: %s</source>
         <source>Rewind</source>
         <comment>emulation_menu_rewind</comment>
         <translation>חזרה לאחור</translation>
+    </message>
+    <message>
+        <source>Now</source>
+        <comment>emulation_menu_rewind_now</comment>
+        <translation>כעת</translation>
     </message>
     <message>
         <source>No rewind states are available.</source>
@@ -4717,19 +4727,9 @@ Current Binding: %s</source>
         <translation>חזרה לאחור עד לכאן</translation>
     </message>
     <message>
-        <source>State %1$d of %2$d</source>
-        <comment>emulation_menu_rewind_position</comment>
-        <translation>מצב %1$d מתוך %2$d</translation>
-    </message>
-    <message>
         <source>-%1$s</source>
         <comment>emulation_menu_rewind_seconds_behind</comment>
         <translation>-%1$s</translation>
-    </message>
-    <message>
-        <source>Latest</source>
-        <comment>emulation_menu_rewind_latest</comment>
-        <translation>האחרון</translation>
     </message>
     <message>
         <source>Restart Game</source>
@@ -6128,6 +6128,16 @@ Are you sure you want to continue?</source>
         <translation>מאפשר חיתוך עדין ידני של אזור התצוגה תוך שמירה על יחס הגובה-רוחב. שימושי להסרת שוליים שחורים.</translation>
     </message>
     <message>
+        <source>Mailbox Presentation</source>
+        <comment>settings_mailbox_presentation</comment>
+        <translation>הצגת Mailbox</translation>
+    </message>
+    <message>
+        <source>Controls whether Mailbox (triple-buffered) or FIFO (double-buffered) presentation is used when VSync is enabled. Automatic uses FIFO when syncing to the host refresh rate, and Mailbox otherwise.</source>
+        <comment>settings_summary_mailbox_presentation</comment>
+        <translation>קובע אם להשתמש בהצגת Mailbox (חציצה משולשת) או FIFO (חציצה כפולה) כאשר סנכרון אנכי מופעל. במצב אוטומטי נעשה שימוש ב־FIFO בעת סנכרון לקצב הרענון של המערכת המארחת וב־Mailbox בשאר המקרים.</translation>
+    </message>
+    <message>
         <source>Minimal Output Latency</source>
         <comment>settings_output_latency_minimal</comment>
         <translation>השהיית פלט מינימלית</translation>
@@ -6754,6 +6764,16 @@ Multi-track games in bin format require a cuesheet (.cue) to start.</source>
         <source>Frame Rate</source>
         <comment>settings_frame_rate</comment>
         <translation>קצב פריימים</translation>
+    </message>
+    <message>
+        <source>FMV Deblocking</source>
+        <comment>settings_deblocking_24_bit</comment>
+        <translation>הפחתת בלוקים בסרטוני FMV</translation>
+    </message>
+    <message>
+        <source>Reduces block edges and noise around outlines in supported 24-bit FMVs.</source>
+        <comment>settings_summary_deblocking_24_bit</comment>
+        <translation>מפחית את קצוות הבלוקים ואת הרעש סביב קווי המתאר בסרטוני FMV נתמכים בעומק 24 סיביות.</translation>
     </message>
     <message>
         <source>Downsampling Display Scale</source>
@@ -8480,16 +8500,6 @@ Would you like to import one now?</source>
         <translation>זמן ההמתנה לפני הצגת כל פריים, במילישניות.</translation>
     </message>
     <message>
-        <source>Disable Mailbox Presentation</source>
-        <comment>settings_disable_mailbox_presentation</comment>
-        <translation>השבתת מצב ההצגה Mailbox</translation>
-    </message>
-    <message>
-        <source>Forces the use of FIFO over mailbox presentation, which may be needed for some drivers.</source>
-        <comment>settings_summary_disable_mailbox_presentation</comment>
-        <translation>מאלץ שימוש במצב ההצגה FIFO במקום Mailbox. ייתכן שהדבר נדרש עבור מנהלי התקנים מסוימים.</translation>
-    </message>
-    <message>
         <source>Time Stretching</source>
         <comment>settings_category_time_stretching</comment>
         <translation>מתיחת זמן</translation>
@@ -10143,10 +10153,6 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
         <translation>קצב פריימים</translation>
     </message>
     <message>
-        <source>Utilizes the chosen frame timing regardless of the active region. This feature can be used to force PAL games to run at 60Hz and NTSC games to run at 50Hz. For most games which have a speed tied to the framerate, this will result in the game running approximately 17% faster or slower. For variable frame rate games, it may not affect the speed.</source>
-        <translation>משתמש בתזמון הפריימים שנבחר ללא קשר לאזור הפעיל. ניתן להשתמש בתכונה זו כדי לאלץ משחקי PAL לפעול בתדר 60Hz ומשחקי NTSC לפעול בתדר 50Hz. ברוב המשחקים שבהם המהירות קשורה לקצב הפריימים, המשחק יפעל כתוצאה מכך מהר או לאט בכ־17%. במשחקים עם קצב פריימים משתנה, ייתכן שהמהירות לא תושפע.</translation>
-    </message>
-    <message>
         <source>Skips the boot animation. Safe to enable.</source>
         <translation>מדלג על אנימציית האתחול. בטוח להפעיל.</translation>
     </message>
@@ -10217,6 +10223,10 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
     <message>
         <source>CD-ROM Read Speedup</source>
         <translation>האצת קריאת CD-ROM</translation>
+    </message>
+    <message>
+        <source>Utilizes the chosen frame timing regardless of the active region. This feature can be used to force PAL games to run at 60Hz and NTSC games to run at 50Hz. For most games which have a speed tied to the framerate, this will result in the game running approximately 17% faster or slower. For variable frame rate games, it may not affect the speed. The 120Hz and 100Hz options double the rate of the video timers, most games must be patched to run at this speed.</source>
+        <translation>משתמש בתזמון הפריימים שנבחר ללא קשר לאזור הפעיל. אפשר להשתמש בתכונה כדי להפעיל משחקי PAL בתדר 60 הרץ ומשחקי NTSC בתדר 50 הרץ. ברוב המשחקים שמהירותם קשורה לקצב הפריימים, המשחק יפעל מהר או לאט יותר בכ־17%. במשחקים בעלי קצב פריימים משתנה ייתכן שהמהירות לא תושפע. האפשרויות 120 ו־100 הרץ מכפילות את קצב שעוני הווידאו; את רוב המשחקים יש לתקן באמצעות טלאי כדי שיפעלו במהירות זו.</translation>
     </message>
     <message>
         <source>Installed RAM</source>
@@ -12731,16 +12741,12 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation> מילישניות</translation>
     </message>
     <message>
+        <source>Mailbox Presentation:</source>
+        <translation>הצגת Mailbox:</translation>
+    </message>
+    <message>
         <source>Rewind</source>
         <translation>החזרה לאחור</translation>
-    </message>
-    <message>
-        <source> Frames</source>
-        <translation> פריימים</translation>
-    </message>
-    <message>
-        <source>Use Software Renderer (Low VRAM Mode)</source>
-        <translation>שימוש במרנדר תוכנה (צריכת VRAM מופחתת)</translation>
     </message>
     <message>
         <source>Runahead:</source>
@@ -12827,32 +12833,6 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>מסומן</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Enable Rewinding:&lt;/b&gt; Saves state periodically so you can rewind any mistakes while playing.&lt;br&gt; &lt;b&gt;Rewind Save Frequency:&lt;/b&gt; How often a rewind state will be created. Higher frequencies have greater system requirements.&lt;br&gt; &lt;b&gt;Rewind Buffer Size:&lt;/b&gt; How many saves will be kept for rewinding. Higher values have greater memory requirements.</source>
-        <translation>&lt;b&gt;הפעלת החזרה לאחור:&lt;/b&gt; שומר את מצב המשחק מעת לעת, כך שאפשר לחזור לאחור ולתקן טעויות במהלך המשחק.&lt;br&gt; &lt;b&gt;תדירות שמירה לחזרה לאחור:&lt;/b&gt; קובעת באיזו תדירות נשמר מצב לחזרה לאחור. שמירה בתדירות גבוהה יותר דורשת יותר משאבי מערכת.&lt;br&gt; &lt;b&gt;גודל מאגר החזרה לאחור:&lt;/b&gt; קובע כמה מצבים יישמרו לחזרה לאחור. ערך גבוה יותר דורש יותר זיכרון.</translation>
-    </message>
-    <message>
-        <source>Uses the software renderer when creating rewind states to prevent additional VRAM usage. Especially useful when upscaling, as this will significantly reduce the system requirements for rewinding.</source>
-        <translation>משתמש במרנדר תוכנה ליצירת מצבים לחזרה לאחור כדי לחסוך בזיכרון הווידאו. אפשרות זו שימושית במיוחד כשמגדילים את רזולוציית הרינדור, מכיוון שהיא מפחיתה משמעותית את דרישות המערכת לחזרה לאחור.</translation>
-    </message>
-    <message numerus="yes">
-        <source>Rewind for %n frame(s), lasting %1 second(s) will require %2 of RAM and %3 of VRAM.</source>
-        <translation>
-            <numerusform>חזרה לאחור של פריים אחד (%1 שנ׳) דורשת %2 זיכרון RAM ו־%3 זיכרון VRAM.</numerusform>
-            <numerusform>חזרה לאחור של %n פריימים (%1 שנ׳) דורשת %2 זיכרון RAM ו־%3 זיכרון VRAM.</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>Rewind for %n frame(s), lasting %1 second(s) will require %2 of RAM.</source>
-        <translation>
-            <numerusform>חזרה לאחור של פריים אחד (%1 שנ׳) דורשת %2 זיכרון RAM.</numerusform>
-            <numerusform>חזרה לאחור של %n פריימים (%1 שנ׳) דורשת %2 זיכרון RAM.</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>Rewind is disabled because runahead is enabled. Runahead will significantly increase system requirements.</source>
-        <translation>החזרה לאחור מושבתת מכיוון שהרצה מקדימה פעילה. הרצה מקדימה מגדילה משמעותית את דרישות המערכת.</translation>
-    </message>
-    <message>
         <source>Waits for your display to refresh before showing each frame. This stops tearing, where the top and bottom of the screen show different frames. &lt;strong&gt;Leave this on if you have a GSync/FreeSync display, or you can still get tearing.&lt;/strong&gt;</source>
         <translation>ממתין לרענון התצוגה לפני הצגת כל פריים. כך נמנעת קריעת תמונה, שבה החלק העליון והחלק התחתון של המסך מציגים פריימים שונים. &lt;strong&gt;יש להשאיר אפשרות זו מופעלת אם יש לך מסך GSync/FreeSync, אחרת עדיין עלולה להופיע קריעת תמונה.&lt;/strong&gt;</translation>
     </message>
@@ -12897,24 +12877,43 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>שומר את המצב מעת לעת כדי שתוכל לחזור לאחור ולתקן טעויות במהלך המשחק.</translation>
     </message>
     <message>
+        <source>Mailbox Presentation</source>
+        <translation>הצגת Mailbox</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>אוטומטי</translation>
+    </message>
+    <message>
+        <source>Controls whether Mailbox (triple-buffered) or FIFO (double-buffered) presentation is used when VSync is enabled. Automatic uses FIFO when syncing to the host refresh rate, and Mailbox otherwise. Enabling Mailbox can avoid frame rate drops on slower GPUs, while disabling it always uses FIFO.</source>
+        <translation>קובע אם להשתמש בהצגת Mailbox (חציצה משולשת) או FIFO (חציצה כפולה) כאשר סנכרון אנכי מופעל. במצב אוטומטי נעשה שימוש ב־FIFO בעת סנכרון לקצב הרענון של המערכת המארחת וב־Mailbox בשאר המקרים. הפעלת Mailbox עשויה למנוע ירידות בקצב הפריימים במעבדים גרפיים איטיים יותר; כשהיא כבויה נעשה תמיד שימוש ב־FIFO.</translation>
+    </message>
+    <message>
+        <source>Rewind Save Frequency</source>
+        <translation>תדירות שמירה לחזרה לאחור</translation>
+    </message>
+    <message>
         <source>How often a rewind state will be created. Higher frequencies have greater system requirements.</source>
         <translation>באיזו תדירות ייווצר מצב חזרה לאחור. תדירויות גבוהות יותר דורשות יותר משאבי מערכת.</translation>
+    </message>
+    <message>
+        <source>Rewind Buffer Size</source>
+        <translation>גודל מאגר החזרה לאחור</translation>
     </message>
     <message>
         <source>How much memory will be reserved for rewind states. Determines how far back you can rewind.</source>
         <translation>כמות הזיכרון שתוקצה למצבי חזרה לאחור. קובעת כמה רחוק ניתן לחזור לאחור.</translation>
     </message>
-    <message>
+    <message numerus="yes">
         <source>A %1MB rewind buffer holds %n state(s), allowing you to rewind up to %2 second(s).</source>
-        <translation>מאגר החזרה לאחור בנפח %1 MB מאפשר לשמור מצבים (מספר מצבים: %n) ולחזור לאחור עד %2 שנ׳.</translation>
+        <translation>
+            <numerusform>מאגר חזרה לאחור בנפח %1 MB מכיל %n מצב ומאפשר לחזור לאחור עד %2 שנ׳.</numerusform>
+            <numerusform>מאגר חזרה לאחור בנפח %1 MB מכיל %n מצבים ומאפשר לחזור לאחור עד %2 שנ׳.</numerusform>
+        </translation>
     </message>
     <message>
         <source>The rewind buffer is too small to hold a single state.</source>
         <translation>מאגר החזרה לאחור קטן מכדי להכיל אפילו מצב אחד.</translation>
-    </message>
-    <message>
-        <source>A {0} MB rewind buffer holds {1} states, allowing you to rewind up to {2:.2f} seconds.</source>
-        <translation>מאגר חזרה לאחור בגודל {0} MB מכיל {1} מצבים ומאפשר לחזור לאחור עד {2:.2f} שניות.</translation>
     </message>
     <message>
         <source>Activates runahead when analog input changes, which significantly increases system requirements.</source>
@@ -13047,6 +13046,14 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>-</translation>
     </message>
     <message>
+        <source>-{0}m {1}s</source>
+        <translation>-{0} דק׳ {1} שנ׳</translation>
+    </message>
+    <message>
+        <source>-{:.1f}s</source>
+        <translation>-{:.1f} שנ׳</translation>
+    </message>
+    <message>
         <source>1 Frame</source>
         <translation>פריים אחד</translation>
     </message>
@@ -13149,6 +13156,10 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     <message>
         <source>9x (for 4K)</source>
         <translation>9x (עבור 4K)</translation>
+    </message>
+    <message>
+        <source>A {0} MB rewind buffer holds {1} states, allowing you to rewind up to {2:.2f} seconds.</source>
+        <translation>מאגר חזרה לאחור בגודל {0} MB מכיל {1} מצבים ומאפשר לחזור לאחור עד {2:.2f} שניות.</translation>
     </message>
     <message>
         <source>Achievement Notifications</source>
@@ -13327,6 +13338,10 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>כפתור</translation>
     </message>
     <message>
+        <source>CD Audio Volume</source>
+        <translation>עוצמת שמע התקליטור</translation>
+    </message>
+    <message>
         <source>CD-ROM Emulation</source>
         <translation>אמולציית CD-ROM</translation>
     </message>
@@ -13439,6 +13454,10 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>קובע את רוחב חלון החיפוש אחר נקודת החיבור הטובה ביותר בין מקטעי שמע.</translation>
     </message>
     <message>
+        <source>Controls the volume of CD-DA and XA audio from the CD-ROM, relative to the rest of the game&apos;s audio.</source>
+        <translation>קובע את עוצמת שמע ה־CD-DA וה־XA מהתקליטור ביחס לשאר הצלילים במשחק.</translation>
+    </message>
+    <message>
         <source>Controls the volume of sound effects played by the Big Picture UI and achievement notifications.</source>
         <translation>שולט בעוצמת האפקטים הקוליים של ממשק התמונה הגדולה ושל התראות ההישגים.</translation>
     </message>
@@ -13449,6 +13468,10 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     <message>
         <source>Controls the volume of the audio played on the host.</source>
         <translation>שולט בעוצמת השמע המושמע במארח.</translation>
+    </message>
+    <message>
+        <source>Controls whether Mailbox (triple-buffered) or FIFO (double-buffered) presentation is used when VSync is enabled. Automatic uses FIFO when syncing to the host refresh rate, and Mailbox otherwise.</source>
+        <translation>קובע אם להשתמש בהצגת Mailbox (חציצה משולשת) או FIFO (חציצה כפולה) כאשר סנכרון אנכי מופעל. במצב אוטומטי נעשה שימוש ב־FIFO בעת סנכרון לקצב הרענון של המערכת המארחת וב־Mailbox בשאר המקרים.</translation>
     </message>
     <message>
         <source>Copies the current global settings to this game.</source>
@@ -13759,6 +13782,10 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>יציאה</translation>
     </message>
     <message>
+        <source>FMV Deblocking</source>
+        <translation>הפחתת בלוקים בסרטוני FMV</translation>
+    </message>
+    <message>
         <source>Failed to copy text to clipboard.</source>
         <translation>העתקת הטקסט ללוח נכשלה.</translation>
     </message>
@@ -13911,10 +13938,6 @@ Error was:</source>
     <message>
         <source>Hold</source>
         <translation>החזקה</translation>
-    </message>
-    <message>
-        <source>How many saves will be kept for rewinding. Higher values have greater memory requirements.</source>
-        <translation>קובע כמה מצבים יישמרו לחזרה לאחור. ערך גבוה יותר דורש יותר זיכרון.</translation>
     </message>
     <message>
         <source>How often a rewind state will be created. Higher frequencies have greater system requirements.</source>
@@ -14199,10 +14222,6 @@ Error was:</source>
     <message>
         <source>%.2f Seconds</source>
         <translation>%.2f שניות</translation>
-    </message>
-    <message>
-        <source>%d Frames</source>
-        <translation>מספר פריימים: %d</translation>
     </message>
     <message>
         <source>%d cycles</source>
@@ -14681,10 +14700,6 @@ You cannot undo this action.</source>
         <translation>קובע את סיבוב מסך הטלוויזיה המדומה.</translation>
     </message>
     <message>
-        <source>Determines the scaling algorithm used when 24-bit content is active, typically FMVs.</source>
-        <translation>קובע את אלגוריתם שינוי קנה המידה המשמש כאשר תוכן של 24 סיביות פעיל, בדרך כלל סרטוני FMV.</translation>
-    </message>
-    <message>
         <source>Determines the size of achievement notification popups.</source>
         <translation>קובע את גודל החלוניות של התראות הישגים.</translation>
     </message>
@@ -14707,10 +14722,6 @@ You cannot undo this action.</source>
     <message>
         <source>Disable Background Input</source>
         <translation>השבתת קלט ברקע</translation>
-    </message>
-    <message>
-        <source>Disable Mailbox Presentation</source>
-        <translation>השבתת מצב ההצגה Mailbox</translation>
     </message>
     <message>
         <source>Disable Speedup on MDEC</source>
@@ -14993,10 +15004,6 @@ You cannot undo this action.</source>
         <translation>מאלץ את מעקב העלאת המרקמים להיות מופעל, ללא קשר לשאלה אם הוא נדרש.</translation>
     </message>
     <message>
-        <source>Forces the use of FIFO over Mailbox presentation, i.e. double buffering instead of triple buffering. Usually results in worse frame pacing.</source>
-        <translation>מאלץ שימוש במצב ההצגה FIFO במקום Mailbox, כלומר אגירה כפולה במקום משולשת. בדרך כלל הדבר פוגע באחידות תזמון הפריימים.</translation>
-    </message>
-    <message>
         <source>Frame Rate</source>
         <translation>קצב פריימים</translation>
     </message>
@@ -15221,6 +15228,10 @@ Please check your username and password, and try again.</source>
         <translation>מאקרו {}</translation>
     </message>
     <message>
+        <source>Mailbox Presentation</source>
+        <translation>הצגת Mailbox</translation>
+    </message>
+    <message>
         <source>Maximum Read Speedup Cycles</source>
         <translation>מחזורי האצת קריאה מרביים</translation>
     </message>
@@ -15389,6 +15400,10 @@ Please check your username and password, and try again.</source>
         <translation>התראות</translation>
     </message>
     <message>
+        <source>Now</source>
+        <translation>כעת</translation>
+    </message>
+    <message>
         <source>OK</source>
         <translation>אישור</translation>
     </message>
@@ -15497,6 +15512,10 @@ Please check your username and password, and try again.</source>
         <translation>הפחתת קצב הפריימים בעת חוסר פעילות</translation>
     </message>
     <message>
+        <source>Reduces block edges and noise around outlines in supported 24-bit FMVs.</source>
+        <translation>מפחית את קצוות הבלוקים ואת הרעש סביב קווי המתאר בסרטוני FMV נתמכים בעומק 24 סיביות.</translation>
+    </message>
+    <message>
         <source>Reduces the frame rate of the interface when you switch to another application, to save power.</source>
         <translation>מפחית את קצב הפריימים של הממשק בעת מעבר ליישום אחר כדי לחסוך בחשמל.</translation>
     </message>
@@ -15547,6 +15566,10 @@ Please check your username and password, and try again.</source>
     <message>
         <source>Restore Defaults</source>
         <translation>שחזור ברירות המחדל</translation>
+    </message>
+    <message>
+        <source>Rewind Here</source>
+        <translation>חזרה לאחור עד לכאן</translation>
     </message>
     <message>
         <source>Right: </source>
@@ -15623,6 +15646,10 @@ Please check your username and password, and try again.</source>
     <message>
         <source>Scaled Interlacing</source>
         <translation>שזירה מותאמת לקנה מידה</translation>
+    </message>
+    <message>
+        <source>Scales 24-bit content, usually FMVs. Edge-Directed smooths diagonal lines. Lanczos preserves fine detail.</source>
+        <translation>משנה את גודל התוכן בעומק 24 סיביות, בדרך כלל סרטוני FMV. ‏Edge-Directed מחליק קווים אלכסוניים. ‏Lanczos משמר פרטים עדינים.</translation>
     </message>
     <message>
         <source>Scales line skipping in interlaced rendering to the internal resolution, making it less noticeable. Usually safe to enable.</source>
@@ -15763,10 +15790,6 @@ Please check your username and password, and try again.</source>
     <message>
         <source>Smooth Scrolling</source>
         <translation>גלילה חלקה</translation>
-    </message>
-    <message>
-        <source>Smooths out blockyness between colour transitions in 24-bit content, usually FMVs.</source>
-        <translation>מחליק את המדרגתיות בין מעברי צבע בתוכן של 24 סיביות, בדרך כלל סרטוני FMV.</translation>
     </message>
     <message>
         <source>Smooths out the blockiness of magnified textures on 2D objects.</source>
@@ -15991,6 +16014,14 @@ Any current setting values will be overwritten.</source>
     <message>
         <source>{0} inputs, {1} frames</source>
         <translation>{0} קלטים, {1} פריימים</translation>
+    </message>
+    <message>
+        <source>{0}m {1}s ago</source>
+        <translation>לפני {0} דקות ו־{1} שניות</translation>
+    </message>
+    <message>
+        <source>{:.1f} seconds ago</source>
+        <translation>לפני {:.1f} שניות</translation>
     </message>
     <message>
         <source>{} frames</source>
@@ -16337,28 +16368,8 @@ Any current setting values will be overwritten.</source>
         <translation>גודל מאגר החזרה לאחור</translation>
     </message>
     <message>
-        <source>Rewind states could not be allocated.</source>
-        <translation>לא ניתן היה להקצות זיכרון למצבי חזרה לאחור.</translation>
-    </message>
-    <message>
         <source>Rewind Save Frequency</source>
         <translation>תדירות שמירה לחזרה לאחור</translation>
-    </message>
-    <message>
-        <source>Rewind Save Slots</source>
-        <translation>מקומות שמירה לחזרה לאחור</translation>
-    </message>
-    <message>
-        <source>Rewind for {0} frames, lasting {1:.2f} seconds will require {2} of RAM and {3} of VRAM.</source>
-        <translation>חזרה לאחור של {0} פריימים ({1:.2f} שנ׳) דורשת {2} זיכרון RAM ו־{3} זיכרון VRAM.</translation>
-    </message>
-    <message>
-        <source>Rewind for {0} frames, lasting {1:.2f} seconds will require {2} of RAM.</source>
-        <translation>חזרה לאחור של {0} פריימים ({1:.2f} שנ׳) דורשת {2} זיכרון RAM.</translation>
-    </message>
-    <message>
-        <source>Rewind is disabled because runahead is enabled. Runahead will significantly increase system requirements.</source>
-        <translation>החזרה לאחור מושבתת מכיוון שהרצה מקדימה פעילה. הרצה מקדימה מגדילה משמעותית את דרישות המערכת.</translation>
     </message>
     <message>
         <source>Rewind is not enabled. Please note that enabling rewind may significantly increase system requirements.</source>
@@ -16371,10 +16382,6 @@ Any current setting values will be overwritten.</source>
     <message>
         <source>Runahead for Analog Input</source>
         <translation>הרצה מקדימה עבור קלט אנלוגי</translation>
-    </message>
-    <message>
-        <source>Runahead/Rewind</source>
-        <translation>הרצה מקדימה/חזרה לאחור</translation>
     </message>
     <message>
         <source>Runs the game very slightly faster or slower to match your display&apos;s refresh rate when VSync is on. Turn this off with GSync/FreeSync displays.</source>
@@ -16741,6 +16748,10 @@ Any current setting values will be overwritten.</source>
         <translation>אתחול איטי</translation>
     </message>
     <message>
+        <source>Smooths blocky colour transitions in 24-bit content while preserving sharp outlines.</source>
+        <translation>מחליק מעברי צבע גושיים בתוכן בעומק 24 סיביות תוך שמירה על קווי מתאר חדים.</translation>
+    </message>
+    <message>
         <source>Smooths out the blockiness of magnified textures on 3D objects.</source>
         <translation>מחליק את המראה הגושי של טקסטורות מוגדלות על עצמים תלת-ממדיים.</translation>
     </message>
@@ -16827,10 +16838,6 @@ Any current setting values will be overwritten.</source>
     <message>
         <source>Start the console without any disc inserted.</source>
         <translation>הפעל את הקונסולה ללא דיסק שהוכנס.</translation>
-    </message>
-    <message>
-        <source>State {0} of {1} (frame {2})</source>
-        <translation>מצב {0} מתוך {1} (פריים {2})</translation>
     </message>
     <message>
         <source>Stretch Mode</source>
@@ -17021,10 +17028,6 @@ Any current setting values will be overwritten.</source>
         <translation>שימוש בכרטיס יחיד למשחקים מרובי-דיסקים</translation>
     </message>
     <message>
-        <source>Use Software Renderer (Low VRAM Mode)</source>
-        <translation>שימוש במרנדר תוכנה (צריכת VRAM מופחתת)</translation>
-    </message>
-    <message>
         <source>Use Software Renderer For Readbacks</source>
         <translation>שימוש במרנדר תוכנה לקריאת נתונים חזרה</translation>
     </message>
@@ -17055,10 +17058,6 @@ Any current setting values will be overwritten.</source>
     <message>
         <source>Uses separate game settings for each disc of multi-disc games. Can only be set on the first/main disc.</source>
         <translation>משתמש בהגדרות משחק נפרדות לכל דיסק במשחקים מרובי-דיסקים. ניתן להגדיר זאת רק בדיסק הראשון/הראשי.</translation>
-    </message>
-    <message>
-        <source>Uses the software renderer when creating rewind states to prevent additional VRAM usage. Especially useful when upscaling.</source>
-        <translation>משתמש במרנדר תוכנה ליצירת מצבים לחזרה לאחור כדי לחסוך בזיכרון הווידאו. אפשרות זו שימושית במיוחד כשמגדילים את רזולוציית הרינדור.</translation>
     </message>
     <message>
         <source>Utilizes the chosen frame rate regardless of the game&apos;s setting.</source>
@@ -17482,6 +17481,10 @@ Do you want to {1} anyway?</source>
     <message>
         <source>VRAM Size:</source>
         <translation>גודל VRAM:</translation>
+    </message>
+    <message>
+        <source>Frame Rate:</source>
+        <translation>קצב פריימים:</translation>
     </message>
     <message>
         <source>Disable Widescreen Rendering</source>
@@ -18574,6 +18577,10 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>מופעל אוטומטית כאשר מאגר העומק של PGXP מופעל.</translation>
     </message>
     <message>
+        <source>Uses %1 when Frame Rate is set to %2.</source>
+        <translation>משתמש ב־%1 כאשר קצב הפריימים מוגדר ל־%2.</translation>
+    </message>
+    <message>
         <source>Enables %1 RAM</source>
         <translation>מפעיל זיכרון RAM בנפח %1</translation>
     </message>
@@ -18965,6 +18972,10 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>כפיית 4:3 עבור FMV</translation>
     </message>
     <message>
+        <source>FMV Deblocking</source>
+        <translation>הפחתת בלוקים בסרטוני FMV</translation>
+    </message>
+    <message>
         <source>FMV Chroma Smoothing</source>
         <translation>החלקת צבעי FMV</translation>
     </message>
@@ -19023,10 +19034,6 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <source>Bottom:</source>
         <translation>למטה:</translation>
-    </message>
-    <message>
-        <source>Disable Mailbox Presentation</source>
-        <translation>השבתת מצב ההצגה Mailbox</translation>
     </message>
     <message>
         <source>Use Blit Swap Chain</source>
@@ -19429,10 +19436,6 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>קנה מידה לסרטוני FMV</translation>
     </message>
     <message>
-        <source>Determines the scaling algorithm used when 24-bit content is active, typically FMVs.</source>
-        <translation>קובע את אלגוריתם קנה המידה המשמש כאשר תוכן של 24 סיביות פעיל, בדרך כלל סרטוני FMV.</translation>
-    </message>
-    <message>
         <source>Unchecked</source>
         <translation>לא מסומן</translation>
     </message>
@@ -19455,10 +19458,6 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <source>Switches back to 4:3 display aspect ratio when displaying 24-bit content, usually FMVs.</source>
         <translation>עובר חזרה ליחס גובה-רוחב של 4:3 בעת הצגת תוכן של 24 סיביות, בדרך כלל סרטוני FMV.</translation>
-    </message>
-    <message>
-        <source>Smooths out blockyness between colour transitions in 24-bit content, usually FMVs.</source>
-        <translation>מחליק את הגושיות בין מעברי צבע בתוכן של 24 סיביות, בדרך כלל סרטוני FMV.</translation>
     </message>
     <message>
         <source>Rounds texture coordinates instead of flooring when upscaling. Can fix misaligned textures in some games, but break others, and is incompatible with texture filtering.</source>
@@ -19509,10 +19508,6 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>מאפשר חיתוך ידני עדין של אזור התצוגה תוך שמירה על יחס הגובה־רוחב של התמונה. שימושי להסרת שוליים שחורים במשחקים מסוימים.</translation>
     </message>
     <message>
-        <source>Forces the use of FIFO over Mailbox presentation, i.e. double buffering instead of triple buffering. Usually results in worse frame pacing.</source>
-        <translation>מאלץ שימוש במצב ההצגה FIFO במקום Mailbox, כלומר אגירה כפולה במקום משולשת. בדרך כלל הדבר פוגע באחידות תזמון הפריימים.</translation>
-    </message>
-    <message>
         <source>Uses a blit presentation model instead of flipping when using the Direct3D 11 renderer. This usually results in slower performance, but may be required for some streaming applications, or to uncap framerates on some systems.</source>
         <translation>משתמש במודל הצגה מסוג Blit במקום בהיפוך בעת שימוש במרנדר Direct3D 11. בדרך כלל הדבר גורם לביצועים איטיים יותר, אך עשוי להידרש עבור יישומי הזרמה מסוימים או לביטול הגבלת קצב הפריימים במערכות מסוימות.</translation>
     </message>
@@ -19555,6 +19550,18 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <source>Texture Modulation Cropping (&quot;Old/v0&quot; GPU)</source>
         <translation>חיתוך ויסות טקסטורות (&quot;GPU ישן/v0&quot;)</translation>
+    </message>
+    <message>
+        <source>Scales 24-bit content, usually FMVs. Edge-Directed smooths diagonal lines. Lanczos preserves fine detail.</source>
+        <translation>משנה את גודל התוכן בעומק 24 סיביות, בדרך כלל סרטוני FMV. ‏Edge-Directed מחליק קווים אלכסוניים. ‏Lanczos משמר פרטים עדינים.</translation>
+    </message>
+    <message>
+        <source>Reduces block edges and noise around outlines in supported 24-bit FMVs.</source>
+        <translation>מפחית את קצוות הבלוקים ואת הרעש סביב קווי המתאר בסרטוני FMV נתמכים בעומק 24 סיביות.</translation>
+    </message>
+    <message>
+        <source>Smooths blocky colour transitions in 24-bit content while preserving sharp outlines.</source>
+        <translation>מחליק מעברי צבע גושיים בתוכן בעומק 24 סיביות תוך שמירה על קווי מתאר חדים.</translation>
     </message>
     <message>
         <source>Crops vertex colours to 5:5:5 before modulating with the texture colour, which typically results in more visible banding. This is a characteristic of the &quot;old&quot; GPUs found in early model consoles.</source>
@@ -20115,10 +20122,6 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>פתיחה/סגירה של רשימת לוחות התוצאות</translation>
     </message>
     <message>
-        <source>Rewind</source>
-        <translation>חזרה לאחור</translation>
-    </message>
-    <message>
         <source>Toggle Clock Speed Control (Overclocking)</source>
         <translation>החלפת בקרת מהירות שעון (המהרה)</translation>
     </message>
@@ -20213,6 +20216,22 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <source>Switch to Next Disc</source>
         <translation>מעבר לדיסק הבא</translation>
+    </message>
+    <message>
+        <source>Rewind (Hold)</source>
+        <translation>חזרה לאחור (החזקה)</translation>
+    </message>
+    <message>
+        <source>Open Rewind Menu</source>
+        <translation>פתיחת תפריט החזרה לאחור</translation>
+    </message>
+    <message>
+        <source>Toggle Cheats</source>
+        <translation>הפעלה או כיבוי של קודי רמאות</translation>
+    </message>
+    <message>
+        <source>No cheats are enabled.</source>
+        <translation>אין קודי רמאות מופעלים.</translation>
     </message>
     <message>
         <source>Toggle Media Capture</source>
@@ -24241,12 +24260,12 @@ Error: {1}</source>
         <translation>עוצמת קול: מושתק</translation>
     </message>
     <message>
-        <source>Rewinding is disabled while runahead is enabled.</source>
-        <translation>החזרה לאחור מושבתת כל עוד הרצה מקדימה פעילה.</translation>
-    </message>
-    <message>
         <source>Rewinding is disabled while safe mode is enabled.</source>
         <translation>החזרה לאחור מושבתת כל עוד מצב בטוח פעיל.</translation>
+    </message>
+    <message>
+        <source>Rewind states could not be allocated.</source>
+        <translation>לא ניתן היה להקצות זיכרון למצבי חזרה לאחור.</translation>
     </message>
     <message>
         <source>Rewinding unavailable.</source>
@@ -26206,6 +26225,16 @@ Do you want to create this directory?</source>
         <translation>PAL (50 הרץ)</translation>
     </message>
     <message>
+        <source>NTSC (120 Hz)</source>
+        <comment>ForceVideoTiming</comment>
+        <translation>NTSC (120 Hz)</translation>
+    </message>
+    <message>
+        <source>PAL (100 Hz)</source>
+        <comment>ForceVideoTiming</comment>
+        <translation>PAL (100 Hz)</translation>
+    </message>
+    <message>
         <source>Nearest-Neighbor</source>
         <comment>DisplayScalingMode</comment>
         <translation>השכן הקרוב ביותר</translation>
@@ -26241,6 +26270,11 @@ Do you want to create this directory?</source>
         <translation>Lanczos (חד)</translation>
     </message>
     <message>
+        <source>Edge-Directed</source>
+        <comment>DisplayScalingMode</comment>
+        <translation>Edge-Directed</translation>
+    </message>
+    <message>
         <source>Automatic</source>
         <comment>SettingOverrideMode</comment>
         <translation>אוטומטי</translation>
@@ -26254,21 +26288,6 @@ Do you want to create this directory?</source>
         <source>Disabled</source>
         <comment>SettingOverrideMode</comment>
         <translation>מושבת</translation>
-    </message>
-    <message>
-        <source>Automatic</source>
-        <comment>DisplayExclusiveFullscreenControl</comment>
-        <translation>אוטומטי</translation>
-    </message>
-    <message>
-        <source>Disallowed</source>
-        <comment>DisplayExclusiveFullscreenControl</comment>
-        <translation>אסור</translation>
-    </message>
-    <message>
-        <source>Allowed</source>
-        <comment>DisplayExclusiveFullscreenControl</comment>
-        <translation>מותר</translation>
     </message>
     <message>
         <source>Screen Resolution</source>
@@ -27570,10 +27589,6 @@ The name of the SBI file must match the name of the disc image.</source>
         <translation>החזרה לאחור הושבתה</translation>
     </message>
     <message>
-        <source>Failed to allocate rewind states: {}</source>
-        <translation>הקצאת זיכרון למצבי חזרה לאחור נכשלה: {}</translation>
-    </message>
-    <message>
         <source>There is no next disc to switch to.</source>
         <translation>אין תקליטור הבא שאליו ניתן לעבור.</translation>
     </message>
@@ -27662,6 +27677,10 @@ You must save to a memory card and reset the game to clear any effects.</source>
     <message>
         <source>GPU texture cache disabled.</source>
         <translation>מטמון המרקמים של ה־GPU מושבת.</translation>
+    </message>
+    <message>
+        <source>FMV deblocking disabled.</source>
+        <translation>הפחתת בלוקים בסרטוני FMV כובתה.</translation>
     </message>
     <message>
         <source>FMV chroma smoothing disabled.</source>
@@ -27754,6 +27773,10 @@ You must save to a memory card and reset the game to clear any effects.</source>
     <message>
         <source>Rewind buffer size is too small to hold a single save state.</source>
         <translation>מאגר החזרה לאחור קטן מכדי להכיל אפילו מצב שמירה אחד.</translation>
+    </message>
+    <message>
+        <source>Rewind/Runahead Disabled</source>
+        <translation>החזרה לאחור וההרצה המקדימה כבויות</translation>
     </message>
     <message>
         <source>Failed to load rewind state</source>
@@ -27866,14 +27889,6 @@ This may be due to your GPU not supporting the chosen renderer ({1}), or because
 {0}
 
 ייתכן שהסיבה לכך היא שה־GPU שלך אינו תומך במרנדר שנבחר ({1}), או שיש לעדכן את מנהלי ההתקן הגרפיים שלך.</translation>
-    </message>
-    <message>
-        <source>Rewind has been disabled.</source>
-        <translation>החזרה לאחור הושבתה.</translation>
-    </message>
-    <message>
-        <source>Rewind and runahead cannot be used at the same time.</source>
-        <translation>אי אפשר להשתמש בחזרה לאחור ובהרצה מקדימה בו־זמנית.</translation>
     </message>
 </context>
 <context>

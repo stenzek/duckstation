@@ -2602,6 +2602,11 @@ Aktuell bindning: %s</translation>
         <translation>Ändra knapparnas storlek</translation>
     </message>
     <message>
+        <source>Tap a button to resize it.</source>
+        <comment>touchscreen_controller_resize_hint</comment>
+        <translation>Tryck på en knapp för att ändra dess storlek.</translation>
+    </message>
+    <message>
         <source>Exit Editor</source>
         <comment>touchscreen_controller_exit_editor</comment>
         <translation>Avsluta redigeraren</translation>
@@ -2670,6 +2675,11 @@ Aktuell bindning: %s</translation>
         <source>Rewind</source>
         <comment>emulation_menu_rewind</comment>
         <translation>Spola tillbaka</translation>
+    </message>
+    <message>
+        <source>Now</source>
+        <comment>emulation_menu_rewind_now</comment>
+        <translation>Nu</translation>
     </message>
     <message>
         <source>No rewind states are available.</source>
@@ -4343,19 +4353,9 @@ Aktuell bindning: %s</translation>
         <translation>Spola tillbaka hit</translation>
     </message>
     <message>
-        <source>State %1$d of %2$d</source>
-        <comment>emulation_menu_rewind_position</comment>
-        <translation>Tillstånd %1$d av %2$d</translation>
-    </message>
-    <message>
         <source>-%1$s</source>
         <comment>emulation_menu_rewind_seconds_behind</comment>
         <translation>-%1$s</translation>
-    </message>
-    <message>
-        <source>Latest</source>
-        <comment>emulation_menu_rewind_latest</comment>
-        <translation>Senaste</translation>
     </message>
     <message>
         <source>Restart Game</source>
@@ -5680,6 +5680,16 @@ Databasfusk läses fortfarande in och finns kvar om du inte avmarkerar alternati
         <translation>Aktiverar manuell finbeskärning av visningsområdet med bibehållet bildförhållande. Användbart för att ta bort svarta kanter.</translation>
     </message>
     <message>
+        <source>Mailbox Presentation</source>
+        <comment>settings_mailbox_presentation</comment>
+        <translation>Mailbox-presentation</translation>
+    </message>
+    <message>
+        <source>Controls whether Mailbox (triple-buffered) or FIFO (double-buffered) presentation is used when VSync is enabled. Automatic uses FIFO when syncing to the host refresh rate, and Mailbox otherwise.</source>
+        <comment>settings_summary_mailbox_presentation</comment>
+        <translation>Styr om Mailbox-presentation (trippelbuffring) eller FIFO (dubbelbuffring) används när VSync är aktiverat. Automatiskt använder FIFO vid synkronisering med värdsystemets uppdateringsfrekvens och annars Mailbox.</translation>
+    </message>
+    <message>
         <source>Minimal Output Latency</source>
         <comment>settings_output_latency_minimal</comment>
         <translation>Minimal utdatalatens</translation>
@@ -6241,6 +6251,16 @@ Databasfusk läses fortfarande in och finns kvar om du inte avmarkerar alternati
         <source>Frame Rate</source>
         <comment>settings_frame_rate</comment>
         <translation>Bildfrekvens</translation>
+    </message>
+    <message>
+        <source>FMV Deblocking</source>
+        <comment>settings_deblocking_24_bit</comment>
+        <translation>Minska blockartefakter i FMV</translation>
+    </message>
+    <message>
+        <source>Reduces block edges and noise around outlines in supported 24-bit FMVs.</source>
+        <comment>settings_summary_deblocking_24_bit</comment>
+        <translation>Minskar blockkanter och brus runt konturer i 24-bitars FMV som stöds.</translation>
     </message>
     <message>
         <source>Downsampling Display Scale</source>
@@ -7970,16 +7990,6 @@ Vill du importera en nu?</translation>
         <source>Time to sleep before presenting each frame, in milliseconds.</source>
         <comment>settings_summary_pre_frame_sleep_buffer</comment>
         <translation>Väntetid före visningen av varje bildruta, i millisekunder.</translation>
-    </message>
-    <message>
-        <source>Disable Mailbox Presentation</source>
-        <comment>settings_disable_mailbox_presentation</comment>
-        <translation>Inaktivera mailbox-presentation</translation>
-    </message>
-    <message>
-        <source>Forces the use of FIFO over mailbox presentation, which may be needed for some drivers.</source>
-        <comment>settings_summary_disable_mailbox_presentation</comment>
-        <translation>Tvingar användning av FIFO i stället för mailbox-presentation, vilket kan krävas för vissa drivrutiner.</translation>
     </message>
     <message>
         <source>Time Stretching</source>
@@ -10127,6 +10137,10 @@ Om du försöker använda denna fuskkod kommer den inte att fungera som förvän
         <translation>Inte markerat</translation>
     </message>
     <message>
+        <source>Utilizes the chosen frame timing regardless of the active region. This feature can be used to force PAL games to run at 60Hz and NTSC games to run at 50Hz. For most games which have a speed tied to the framerate, this will result in the game running approximately 17% faster or slower. For variable frame rate games, it may not affect the speed. The 120Hz and 100Hz options double the rate of the video timers, most games must be patched to run at this speed.</source>
+        <translation>Använder vald bildtiming oavsett aktiv region. Funktionen kan tvinga PAL-spel att köras i 60 Hz och NTSC-spel i 50 Hz. För de flesta spel vars hastighet är knuten till bildfrekvensen körs spelet då ungefär 17 % snabbare eller långsammare. För spel med variabel bildfrekvens kanske hastigheten inte påverkas. Alternativen 120 Hz och 100 Hz fördubblar videotimrarnas frekvens; de flesta spel måste patchas för att köras i denna hastighet.</translation>
+    </message>
+    <message>
         <source>Fast forwards when the game stops updating the screen while reading from the disc. Does not apply to animated loading screens.</source>
         <translation>Snabbspolar när spelet slutar uppdatera bilden under läsning från skivan. Gäller inte animerade inläsningsskärmar.</translation>
     </message>
@@ -10241,10 +10255,6 @@ Om du försöker använda denna fuskkod kommer den inte att fungera som förvän
     <message>
         <source>Frame Rate:</source>
         <translation>Bildfrekvens:</translation>
-    </message>
-    <message>
-        <source>Utilizes the chosen frame timing regardless of the active region. This feature can be used to force PAL games to run at 60Hz and NTSC games to run at 50Hz. For most games which have a speed tied to the framerate, this will result in the game running approximately 17% faster or slower. For variable frame rate games, it may not affect the speed.</source>
-        <translation>Använder den valda bildtimingen oavsett vilken region som är aktiv. Denna funktion kan användas för att tvinga PAL-spel att köras med 60 Hz och NTSC-spel att köras med 50 Hz. För de flesta spel som har en hastighet som är knuten till bildfrekvensen kommer detta att resultera i att spelet körs ungefär 17 % snabbare eller långsammare. För spel med variabel bildfrekvens kanske det inte påverkar hastigheten.</translation>
     </message>
     <message>
         <source>Switch to Next Disc on Stop</source>
@@ -12699,6 +12709,10 @@ Om du klickar på Återställ återställs serienumret till värdet som lästes 
         <translation> millisekunder</translation>
     </message>
     <message>
+        <source>Mailbox Presentation:</source>
+        <translation>Mailbox-presentation:</translation>
+    </message>
+    <message>
         <source>Enable Rewinding</source>
         <translation>Aktivera tillbakaspolning</translation>
     </message>
@@ -12717,14 +12731,6 @@ Om du klickar på Återställ återställs serienumret till värdet som lästes 
     <message>
         <source>Normal Speed:</source>
         <translation>Normal hastighet:</translation>
-    </message>
-    <message>
-        <source> Frames</source>
-        <translation> bildrutor</translation>
-    </message>
-    <message>
-        <source>Use Software Renderer (Low VRAM Mode)</source>
-        <translation>Använd programvarurenderare (minskad VRAM-användning)</translation>
     </message>
     <message>
         <source>Runahead:</source>
@@ -12851,32 +12857,6 @@ Om du klickar på Återställ återställs serienumret till värdet som lästes 
         <translation>Visar varje bildruta som spelet ritar med jämna mellanrum för jämnast rörelser. Stäng bara av detta om datorn inte kan köra spelet i full hastighet. När det är avstängt är det mindre troligt att en enstaka långsam bildruta orsakar hack eller knastrande ljud, men rörelserna blir inte lika jämna.</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Enable Rewinding:&lt;/b&gt; Saves state periodically so you can rewind any mistakes while playing.&lt;br&gt; &lt;b&gt;Rewind Save Frequency:&lt;/b&gt; How often a rewind state will be created. Higher frequencies have greater system requirements.&lt;br&gt; &lt;b&gt;Rewind Buffer Size:&lt;/b&gt; How many saves will be kept for rewinding. Higher values have greater memory requirements.</source>
-        <translation>&lt;b&gt;Aktivera tillbakaspolning:&lt;/b&gt; Sparar speltillstånd med jämna mellanrum så att du kan spola tillbaka när du gör ett misstag.&lt;br&gt; &lt;b&gt;Frekvens för sparande av tillbakaspolning:&lt;/b&gt; Hur ofta ett tillstånd för tillbakaspolning sparas. Högre frekvens ger högre systemkrav.&lt;br&gt; &lt;b&gt;Buffertstorlek för tillbakaspolning:&lt;/b&gt; Hur många tillstånd som sparas för tillbakaspolning. Högre värden kräver mer minne.</translation>
-    </message>
-    <message>
-        <source>Uses the software renderer when creating rewind states to prevent additional VRAM usage. Especially useful when upscaling, as this will significantly reduce the system requirements for rewinding.</source>
-        <translation>Använder programvarurenderaren för att skapa tillstånd för tillbakaspolning utan att använda mer VRAM. Det är särskilt användbart vid uppskalning, eftersom det minskar systemkraven för tillbakaspolning avsevärt.</translation>
-    </message>
-    <message numerus="yes">
-        <source>Rewind for %n frame(s), lasting %1 second(s) will require %2 of RAM and %3 of VRAM.</source>
-        <translation>
-            <numerusform>Tillbakaspolning i %1 s (%n bildruta) kräver %2 RAM och %3 VRAM.</numerusform>
-            <numerusform>Tillbakaspolning i %1 s (%n bildrutor) kräver %2 RAM och %3 VRAM.</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>Rewind for %n frame(s), lasting %1 second(s) will require %2 of RAM.</source>
-        <translation>
-            <numerusform>Tillbakaspolning i %1 s (%n bildruta) kräver %2 RAM.</numerusform>
-            <numerusform>Tillbakaspolning i %1 s (%n bildrutor) kräver %2 RAM.</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>Rewind is disabled because runahead is enabled. Runahead will significantly increase system requirements.</source>
-        <translation>Tillbakaspolning är inaktiverad eftersom runahead är aktiverat. Runahead ökar systemkraven avsevärt.</translation>
-    </message>
-    <message>
         <source>Rewind is not enabled. Please note that enabling rewind may significantly increase system requirements.</source>
         <translation>Tillbakaspolning är inte aktiverad. Observera att aktivera tillbakaspolning kan öka systemkraven mycket.</translation>
     </message>
@@ -12921,24 +12901,43 @@ Om du klickar på Återställ återställs serienumret till värdet som lästes 
         <translation>Sparar tillståndet regelbundet så att du kan spola tillbaka eventuella misstag medan du spelar.</translation>
     </message>
     <message>
+        <source>Mailbox Presentation</source>
+        <translation>Mailbox-presentation</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>Automatiskt</translation>
+    </message>
+    <message>
+        <source>Controls whether Mailbox (triple-buffered) or FIFO (double-buffered) presentation is used when VSync is enabled. Automatic uses FIFO when syncing to the host refresh rate, and Mailbox otherwise. Enabling Mailbox can avoid frame rate drops on slower GPUs, while disabling it always uses FIFO.</source>
+        <translation>Styr om Mailbox-presentation (trippelbuffring) eller FIFO (dubbelbuffring) används när VSync är aktiverat. Automatiskt använder FIFO vid synkronisering med värdsystemets uppdateringsfrekvens och annars Mailbox. Mailbox kan förhindra bildfrekvensfall på långsammare GPU:er; när det är avaktiverat används alltid FIFO.</translation>
+    </message>
+    <message>
+        <source>Rewind Save Frequency</source>
+        <translation>Sparningsfrekvens för tillbakaspolning</translation>
+    </message>
+    <message>
         <source>How often a rewind state will be created. Higher frequencies have greater system requirements.</source>
         <translation>Hur ofta ett tillbakaspolningstillstånd ska skapas. Högre frekvenser ställer högre krav på systemet.</translation>
+    </message>
+    <message>
+        <source>Rewind Buffer Size</source>
+        <translation>Buffertstorlek för tillbakaspolning</translation>
     </message>
     <message>
         <source>How much memory will be reserved for rewind states. Determines how far back you can rewind.</source>
         <translation>Hur mycket minne som reserveras för tillbakaspolningstillstånd. Bestämmer hur långt tillbaka du kan spola.</translation>
     </message>
-    <message>
+    <message numerus="yes">
         <source>A %1MB rewind buffer holds %n state(s), allowing you to rewind up to %2 second(s).</source>
-        <translation>Buffertstorlek för tillbakaspolning: %1 MB. Antal sparade tillstånd: %n. Du kan spola tillbaka upp till %2 s.</translation>
+        <translation>
+            <numerusform>En tillbakaspolningsbuffert på %1 MB rymmer %n tillstånd och låter dig spola tillbaka upp till %2 s.</numerusform>
+            <numerusform>En tillbakaspolningsbuffert på %1 MB rymmer %n tillstånd och låter dig spola tillbaka upp till %2 s.</numerusform>
+        </translation>
     </message>
     <message>
         <source>The rewind buffer is too small to hold a single state.</source>
         <translation>Tillbakaspolningsbufferten är för liten för att rymma ett enda tillstånd.</translation>
-    </message>
-    <message>
-        <source>A {0} MB rewind buffer holds {1} states, allowing you to rewind up to {2:.2f} seconds.</source>
-        <translation>En tillbakaspolningsbuffert på {0} MB rymmer {1} tillstånd och låter dig spola tillbaka upp till {2:.2f} sekunder.</translation>
     </message>
 </context>
 <context>
@@ -13519,12 +13518,16 @@ Vill du {1} ändå?</translation>
         <translation>%.2f sekunder</translation>
     </message>
     <message>
-        <source>%d Frames</source>
-        <translation>Antal bildrutor: %d</translation>
-    </message>
-    <message>
         <source>%d sectors</source>
         <translation>%d sektorer</translation>
+    </message>
+    <message>
+        <source>-{0}m {1}s</source>
+        <translation>-{0} min {1} s</translation>
+    </message>
+    <message>
+        <source>-{:.1f}s</source>
+        <translation>-{:.1f} s</translation>
     </message>
     <message>
         <source>10 Frames</source>
@@ -13601,6 +13604,10 @@ Vill du {1} ändå?</translation>
     <message>
         <source>9x (for 4K)</source>
         <translation>9x (för 4K)</translation>
+    </message>
+    <message>
+        <source>A {0} MB rewind buffer holds {1} states, allowing you to rewind up to {2:.2f} seconds.</source>
+        <translation>En tillbakaspolningsbuffert på {0} MB rymmer {1} tillstånd och låter dig spola tillbaka upp till {2:.2f} sekunder.</translation>
     </message>
     <message>
         <source>Achievement Notifications</source>
@@ -13803,6 +13810,10 @@ Alla bindningar och konfigurationen kommer att förloras. Du kan inte ångra den
         <translation>Knapp</translation>
     </message>
     <message>
+        <source>CD Audio Volume</source>
+        <translation>Volym för CD-ljud</translation>
+    </message>
+    <message>
         <source>CD-ROM Emulation</source>
         <translation>CD-ROM-emulering</translation>
     </message>
@@ -13911,6 +13922,10 @@ Alla bindningar och konfigurationen kommer att förloras. Du kan inte ångra den
         <translation>Bestämmer hur brett sökfönstret är när den bästa punkten för att foga samman sekvenserna söks fram.</translation>
     </message>
     <message>
+        <source>Controls the volume of CD-DA and XA audio from the CD-ROM, relative to the rest of the game&apos;s audio.</source>
+        <translation>Justerar volymen för CD-DA- och XA-ljud från CD-ROM-skivan i förhållande till spelets övriga ljud.</translation>
+    </message>
+    <message>
         <source>Controls the volume of sound effects played by the Big Picture UI and achievement notifications.</source>
         <translation>Styr volymen på ljudeffekter från Big Picture-gränssnittet och aviseringar om prestationer.</translation>
     </message>
@@ -13921,6 +13936,10 @@ Alla bindningar och konfigurationen kommer att förloras. Du kan inte ångra den
     <message>
         <source>Controls the volume of the audio played on the host.</source>
         <translation>Styr volymen för ljudet som spelas på värden.</translation>
+    </message>
+    <message>
+        <source>Controls whether Mailbox (triple-buffered) or FIFO (double-buffered) presentation is used when VSync is enabled. Automatic uses FIFO when syncing to the host refresh rate, and Mailbox otherwise.</source>
+        <translation>Styr om Mailbox-presentation (trippelbuffring) eller FIFO (dubbelbuffring) används när VSync är aktiverat. Automatiskt använder FIFO vid synkronisering med värdsystemets uppdateringsfrekvens och annars Mailbox.</translation>
     </message>
     <message>
         <source>Copies a BIOS image to the configured global BIOS directory.</source>
@@ -14097,10 +14116,6 @@ Alla bindningar och konfigurationen kommer att förloras. Du kan inte ångra den
     <message>
         <source>Device Settings</source>
         <translation>Enhetsinställningar</translation>
-    </message>
-    <message>
-        <source>Disable Mailbox Presentation</source>
-        <translation>Inaktivera presentation av brevlåda</translation>
     </message>
     <message>
         <source>Disable Subdirectory Scanning</source>
@@ -14327,6 +14342,10 @@ Alla bindningar och konfigurationen kommer att förloras. Du kan inte ångra den
         <translation>FMV Chroma-utjämning</translation>
     </message>
     <message>
+        <source>FMV Deblocking</source>
+        <translation>Minska blockartefakter i FMV</translation>
+    </message>
+    <message>
         <source>Failed to copy text to clipboard.</source>
         <translation>Misslyckades med att kopiera text till urklipp.</translation>
     </message>
@@ -14391,10 +14410,6 @@ Felet var:</translation>
     <message>
         <source>Forces texture upload tracking to be enabled regardless of whether it is needed.</source>
         <translation>Tvingar att spårning av texturuppladdning aktiveras oavsett om det behövs eller inte.</translation>
-    </message>
-    <message>
-        <source>Forces the use of FIFO over Mailbox presentation, i.e. double buffering instead of triple buffering. Usually results in worse frame pacing.</source>
-        <translation>Tvingar fram användning av FIFO i stället för brevlådepresentation, dvs. dubbelbuffring i stället för trippelbuffring. Detta resulterar vanligen i sämre bildrytm.</translation>
     </message>
     <message>
         <source>Forcibly mutes both CD-DA and XA audio from the CD-ROM. Can be used to disable background music in some games.</source>
@@ -14653,6 +14668,10 @@ Kontrollera ditt användarnamn och lösenord. Försök igen.</translation>
         <translation>Loggar meddelanden till felsökningskonsollen där det stöds.</translation>
     </message>
     <message>
+        <source>Mailbox Presentation</source>
+        <translation>Mailbox-presentation</translation>
+    </message>
+    <message>
         <source>Makes games run closer to their console framerate, at a small cost to performance.</source>
         <translation>Gör att spelen körs närmare konsolens bildfrekvens, till en liten bekostnad av prestandan.</translation>
     </message>
@@ -14799,6 +14818,10 @@ Kontrollera ditt användarnamn och lösenord. Försök igen.</translation>
     <message>
         <source>Not Scanning Subdirectories</source>
         <translation>Söker inte igenom underkataloger</translation>
+    </message>
+    <message>
+        <source>Now</source>
+        <translation>Nu</translation>
     </message>
     <message>
         <source>OSD Scale</source>
@@ -15013,6 +15036,10 @@ Kontrollera ditt användarnamn och lösenord. Försök igen.</translation>
         <translation>Minskar &quot;vingliga&quot; polygoner genom att försöka bevara den fraktionerade komponenten genom minnesöverföringar.</translation>
     </message>
     <message>
+        <source>Reduces block edges and noise around outlines in supported 24-bit FMVs.</source>
+        <translation>Minskar blockkanter och brus runt konturer i 24-bitars FMV som stöds.</translation>
+    </message>
+    <message>
         <source>Reduces hitches in emulation by reading/decompressing CD data asynchronously on a worker thread.</source>
         <translation>Minskar problem i emuleringen genom att läsa/dekomprimera CD-data asynkront i en arbetstråd.</translation>
     </message>
@@ -15093,6 +15120,10 @@ Kontrollera ditt användarnamn och lösenord. Försök igen.</translation>
         <translation>Väntar på spellistans sorteringsordning från standard (vanligtvis stigande till fallande).</translation>
     </message>
     <message>
+        <source>Rewind Here</source>
+        <translation>Spola tillbaka hit</translation>
+    </message>
+    <message>
         <source>Rewind Save Frequency</source>
         <translation>Sparningsfrekvens för tillbakaspolning</translation>
     </message>
@@ -15111,10 +15142,6 @@ Kontrollera ditt användarnamn och lösenord. Försök igen.</translation>
     <message>
         <source>Runahead</source>
         <translation>Runahead</translation>
-    </message>
-    <message>
-        <source>Runahead/Rewind</source>
-        <translation>Runahead/Tillbakaspolning</translation>
     </message>
     <message>
         <source>SDL DualSense Player LED</source>
@@ -15163,6 +15190,10 @@ Kontrollera ditt användarnamn och lösenord. Försök igen.</translation>
     <message>
         <source>Scale Idle Timeout</source>
         <translation>Skala tidsgräns för inaktivitet</translation>
+    </message>
+    <message>
+        <source>Scales 24-bit content, usually FMVs. Edge-Directed smooths diagonal lines. Lanczos preserves fine detail.</source>
+        <translation>Skalar 24-bitars innehåll, vanligen FMV. Edge-Directed jämnar ut diagonala linjer. Lanczos bevarar fina detaljer.</translation>
     </message>
     <message>
         <source>Scaling</source>
@@ -15403,10 +15434,6 @@ Kontrollera ditt användarnamn och lösenord. Försök igen.</translation>
     <message>
         <source>Smooth Scrolling</source>
         <translation>Mjuk rullning</translation>
-    </message>
-    <message>
-        <source>Smooths out blockyness between colour transitions in 24-bit content, usually FMVs.</source>
-        <translation>Utjämnar blockighet mellan färgövergångar i 24-bitars innehåll, vanligtvis FMV.</translation>
     </message>
     <message>
         <source>Smooths out the blockiness of magnified textures on 2D objects.</source>
@@ -16114,10 +16141,6 @@ Du kan inte ångra den här åtgärden.</translation>
         <translation>Hämta omslagsbilder</translation>
     </message>
     <message>
-        <source>Determines the scaling algorithm used when 24-bit content is active, typically FMVs.</source>
-        <translation>Bestämmer skalningsalgoritmen som används när 24-bitarsinnehåll är aktivt, vanligtvis FMV.</translation>
-    </message>
-    <message>
         <source>Disable Speedup on MDEC</source>
         <translation>Inaktivera hastighetsökning på MDEC</translation>
     </message>
@@ -16232,6 +16255,14 @@ Du kan inte ångra den här åtgärden.</translation>
     <message>
         <source>Save State On Game Close</source>
         <translation>Spara tillstånd vid spelavstängning</translation>
+    </message>
+    <message>
+        <source>{0}m {1}s ago</source>
+        <translation>för {0} min {1} s sedan</translation>
+    </message>
+    <message>
+        <source>{:.1f} seconds ago</source>
+        <translation>för {:.1f} sekunder sedan</translation>
     </message>
     <message>
         <source>{} of {}</source>
@@ -16666,10 +16697,6 @@ Vill du ta bort det sparade tillståndet och starta spelet ändå?</translation>
         <translation>Snabbtangenter</translation>
     </message>
     <message>
-        <source>How many saves will be kept for rewinding. Higher values have greater memory requirements.</source>
-        <translation>Antalet tillstånd som sparas för tillbakaspolning. Högre värden kräver mer minne.</translation>
-    </message>
-    <message>
         <source>Includes the post-processing shaders and border overlay.</source>
         <translation>Inkluderar efterbehandlingens shaders och kantöverlägget.</translation>
     </message>
@@ -16878,22 +16905,6 @@ Vill du ta bort det sparade tillståndet och starta spelet ändå?</translation>
         <translation>Starta om spelet</translation>
     </message>
     <message>
-        <source>Rewind Save Slots</source>
-        <translation>Sparplatser för tillbakaspolning</translation>
-    </message>
-    <message>
-        <source>Rewind for {0} frames, lasting {1:.2f} seconds will require {2} of RAM and {3} of VRAM.</source>
-        <translation>Tillbakaspolning i {1:.2f} s kräver {2} RAM och {3} VRAM (antal bildrutor: {0}).</translation>
-    </message>
-    <message>
-        <source>Rewind for {0} frames, lasting {1:.2f} seconds will require {2} of RAM.</source>
-        <translation>Tillbakaspolning i {1:.2f} s kräver {2} RAM (antal bildrutor: {0}).</translation>
-    </message>
-    <message>
-        <source>Rewind is disabled because runahead is enabled. Runahead will significantly increase system requirements.</source>
-        <translation>Tillbakaspolning är inaktiverad eftersom runahead är aktiverat. Runahead ökar systemkraven avsevärt.</translation>
-    </message>
-    <message>
         <source>Runs the game very slightly faster or slower to match your display&apos;s refresh rate when VSync is on. Turn this off with GSync/FreeSync displays.</source>
         <translation>Kör spelet en aning snabbare eller långsammare för att matcha skärmens uppdateringsfrekvens när VSync är på. Stäng av detta för GSync/FreeSync-skärmar.</translation>
     </message>
@@ -17002,6 +17013,10 @@ Vill du ta bort det sparade tillståndet och starta spelet ändå?</translation>
         <translation>Storlek</translation>
     </message>
     <message>
+        <source>Smooths blocky colour transitions in 24-bit content while preserving sharp outlines.</source>
+        <translation>Jämnar ut blockiga färgövergångar i 24-bitars innehåll och bevarar skarpa konturer.</translation>
+    </message>
+    <message>
         <source>Start In Big Picture Mode</source>
         <translation>Starta i storbildsläge</translation>
     </message>
@@ -17082,10 +17097,6 @@ Alla nuvarande inställningsvärden skrivs över.</translation>
         <translation>Använd inmatningskällor per spel</translation>
     </message>
     <message>
-        <source>Use Software Renderer (Low VRAM Mode)</source>
-        <translation>Använd programvarurenderare (minskad VRAM-användning)</translation>
-    </message>
-    <message>
         <source>Use This Directory</source>
         <translation>Använd denna katalog</translation>
     </message>
@@ -17096,10 +17107,6 @@ Alla nuvarande inställningsvärden skrivs över.</translation>
     <message>
         <source>Uses game-specific configuration for input sources. If disabled, the global configuration will be used.</source>
         <translation>Använder spelspecifik konfiguration för inmatningskällor. Om den är inaktiverad kommer den globala konfigurationen att användas.</translation>
-    </message>
-    <message>
-        <source>Uses the software renderer when creating rewind states to prevent additional VRAM usage. Especially useful when upscaling.</source>
-        <translation>Använder programvarurenderaren för att skapa tillstånd för tillbakaspolning utan att använda mer VRAM. Det är särskilt användbart vid uppskalning.</translation>
     </message>
     <message>
         <source>Value: {}</source>
@@ -17146,10 +17153,6 @@ Alla nuvarande inställningsvärden skrivs över.</translation>
         <translation>Buffertstorlek för tillbakaspolning</translation>
     </message>
     <message>
-        <source>Rewind states could not be allocated.</source>
-        <translation>Tillbakaspolningstillstånd kunde inte allokeras.</translation>
-    </message>
-    <message>
         <source>%d MB</source>
         <translation>%d MB</translation>
     </message>
@@ -17164,10 +17167,6 @@ Alla nuvarande inställningsvärden skrivs över.</translation>
     <message>
         <source>How much memory will be reserved for rewind states. Determines how far back you can rewind.</source>
         <translation>Hur mycket minne som reserveras för tillbakaspolningstillstånd. Bestämmer hur långt tillbaka du kan spola.</translation>
-    </message>
-    <message>
-        <source>State {0} of {1} (frame {2})</source>
-        <translation>Tillstånd {0} av {1} (bildruta {2})</translation>
     </message>
     <message>
         <source>The rewind buffer is too small to hold a single state.</source>
@@ -17483,6 +17482,10 @@ Alla nuvarande inställningsvärden skrivs över.</translation>
     <message>
         <source>VRAM Size:</source>
         <translation>VRAM-storlek:</translation>
+    </message>
+    <message>
+        <source>Frame Rate:</source>
+        <translation>Bildfrekvens:</translation>
     </message>
     <message>
         <source>Disable Widescreen Rendering</source>
@@ -18575,6 +18578,10 @@ Söka igenom den rekursivt tar längre tid men identifierar filer i underkatalog
         <translation>Aktiveras automatiskt när PGXP-djupbufferten är aktiverad.</translation>
     </message>
     <message>
+        <source>Uses %1 when Frame Rate is set to %2.</source>
+        <translation>Använder %1 när bildfrekvensen är inställd på %2.</translation>
+    </message>
+    <message>
         <source>Enables %1 RAM</source>
         <translation>Aktiverar %1 RAM</translation>
     </message>
@@ -19170,6 +19177,10 @@ Söka igenom den rekursivt tar längre tid men identifierar filer i underkatalog
         <translation>Deinterlacing:</translation>
     </message>
     <message>
+        <source>FMV Deblocking</source>
+        <translation>Minska blockartefakter i FMV</translation>
+    </message>
+    <message>
         <source>Filter Framebuffer Uploads</source>
         <translation>Filtrera överföringar till framebufferten</translation>
     </message>
@@ -19216,10 +19227,6 @@ Söka igenom den rekursivt tar längre tid men identifierar filer i underkatalog
     <message>
         <source>Browse...</source>
         <translation>Bläddra...</translation>
-    </message>
-    <message>
-        <source>Disable Mailbox Presentation</source>
-        <translation>Inaktivera presentation av brevlåda</translation>
     </message>
     <message>
         <source>Disable Shader Cache</source>
@@ -19300,10 +19307,6 @@ Söka igenom den rekursivt tar längre tid men identifierar filer i underkatalog
     <message>
         <source>Default</source>
         <translation>Standard</translation>
-    </message>
-    <message>
-        <source>Forces the use of FIFO over Mailbox presentation, i.e. double buffering instead of triple buffering. Usually results in worse frame pacing.</source>
-        <translation>Tvingar fram användning av FIFO i stället för brevlådepresentation, dvs. dubbelbuffring i stället för trippelbuffring. Detta resulterar vanligen i sämre bildrytm.</translation>
     </message>
     <message>
         <source>Select Textures Directory</source>
@@ -19404,10 +19407,6 @@ Söka igenom den rekursivt tar längre tid men identifierar filer i underkatalog
     <message>
         <source>Switches back to 4:3 display aspect ratio when displaying 24-bit content, usually FMVs.</source>
         <translation>Växlar tillbaka till bildförhållandet 4:3 vid visning av 24-bitars innehåll, vanligtvis FMV.</translation>
-    </message>
-    <message>
-        <source>Smooths out blockyness between colour transitions in 24-bit content, usually FMVs.</source>
-        <translation>Utjämnar blockighet mellan färgövergångar i 24-bitars innehåll, vanligtvis FMV.</translation>
     </message>
     <message>
         <source>Exclusive Fullscreen Control</source>
@@ -19524,6 +19523,18 @@ Söka igenom den rekursivt tar längre tid men identifierar filer i underkatalog
     <message>
         <source>Enables loading of replacement textures. Not compatible with all games.</source>
         <translation>Aktiverar inläsning av ersättningstexturer. Inte kompatibelt med alla spel.</translation>
+    </message>
+    <message>
+        <source>Scales 24-bit content, usually FMVs. Edge-Directed smooths diagonal lines. Lanczos preserves fine detail.</source>
+        <translation>Skalar 24-bitars innehåll, vanligen FMV. Edge-Directed jämnar ut diagonala linjer. Lanczos bevarar fina detaljer.</translation>
+    </message>
+    <message>
+        <source>Reduces block edges and noise around outlines in supported 24-bit FMVs.</source>
+        <translation>Minskar blockkanter och brus runt konturer i 24-bitars FMV som stöds.</translation>
+    </message>
+    <message>
+        <source>Smooths blocky colour transitions in 24-bit content while preserving sharp outlines.</source>
+        <translation>Jämnar ut blockiga färgövergångar i 24-bitars innehåll och bevarar skarpa konturer.</translation>
     </message>
     <message>
         <source>Adds additional precision to PGXP data post-projection. May improve visuals in some games. Automatic uses the game database setting, and is otherwise disabled.</source>
@@ -19708,10 +19719,6 @@ Söka igenom den rekursivt tar längre tid men identifierar filer i underkatalog
     <message>
         <source>FMV Scaling</source>
         <translation>FMV-skalning</translation>
-    </message>
-    <message>
-        <source>Determines the scaling algorithm used when 24-bit content is active, typically FMVs.</source>
-        <translation>Bestämmer skalningsalgoritmen som används när 24-bitarsinnehåll är aktivt, vanligtvis FMV.</translation>
     </message>
     <message>
         <source>Uses OpenGL ES even when desktop OpenGL is supported. May improve performance on some SBC drivers.</source>
@@ -20116,10 +20123,6 @@ Söka igenom den rekursivt tar längre tid men identifierar filer i underkatalog
         <translation>Stega bildruta</translation>
     </message>
     <message>
-        <source>Rewind</source>
-        <translation>Spola tillbaka</translation>
-    </message>
-    <message>
         <source>Toggle Clock Speed Control (Overclocking)</source>
         <translation>Växla klockfrekvensstyrning (överklockning)</translation>
     </message>
@@ -20198,6 +20201,22 @@ Söka igenom den rekursivt tar längre tid men identifierar filer i underkatalog
     <message>
         <source>Restart Game</source>
         <translation>Starta om spelet</translation>
+    </message>
+    <message>
+        <source>Rewind (Hold)</source>
+        <translation>Spola tillbaka (håll ned)</translation>
+    </message>
+    <message>
+        <source>Open Rewind Menu</source>
+        <translation>Öppna menyn för tillbakaspolning</translation>
+    </message>
+    <message>
+        <source>Toggle Cheats</source>
+        <translation>Aktivera/inaktivera fusk</translation>
+    </message>
+    <message>
+        <source>No cheats are enabled.</source>
+        <translation>Inga fusk är aktiverade.</translation>
     </message>
     <message>
         <source>Toggle Audio Capture</source>
@@ -24156,12 +24175,12 @@ Fel: {1}</translation>
         <translation>Volym: Tyst</translation>
     </message>
     <message>
-        <source>Rewinding is disabled while runahead is enabled.</source>
-        <translation>Tillbakaspolning är inaktiverad så länge runahead är aktiverat.</translation>
-    </message>
-    <message>
         <source>Rewinding is disabled while safe mode is enabled.</source>
         <translation>Tillbakaspolning är inaktiverad när säkert läge är aktiverat.</translation>
+    </message>
+    <message>
+        <source>Rewind states could not be allocated.</source>
+        <translation>Tillbakaspolningstillstånd kunde inte allokeras.</translation>
     </message>
     <message>
         <source>Rewinding unavailable.</source>
@@ -26047,6 +26066,16 @@ Vill du skapa denna katalog?</translation>
         <translation>Rotera 270° (medurs)</translation>
     </message>
     <message>
+        <source>NTSC (120 Hz)</source>
+        <comment>ForceVideoTiming</comment>
+        <translation>NTSC (120 Hz)</translation>
+    </message>
+    <message>
+        <source>PAL (100 Hz)</source>
+        <comment>ForceVideoTiming</comment>
+        <translation>PAL (100 Hz)</translation>
+    </message>
+    <message>
         <source>Nearest-Neighbor</source>
         <comment>DisplayScalingMode</comment>
         <translation>Närmaste granne</translation>
@@ -26075,21 +26104,6 @@ Vill du skapa denna katalog?</translation>
         <source>Lanczos (Sharp)</source>
         <comment>DisplayScalingMode</comment>
         <translation>Lanczos (skarp)</translation>
-    </message>
-    <message>
-        <source>Automatic</source>
-        <comment>DisplayExclusiveFullscreenControl</comment>
-        <translation>Automatiskt</translation>
-    </message>
-    <message>
-        <source>Disallowed</source>
-        <comment>DisplayExclusiveFullscreenControl</comment>
-        <translation>Inte tillåten</translation>
-    </message>
-    <message>
-        <source>Allowed</source>
-        <comment>DisplayExclusiveFullscreenControl</comment>
-        <translation>Tillåten</translation>
     </message>
     <message>
         <source>Screen Resolution</source>
@@ -26490,6 +26504,11 @@ Vill du skapa denna katalog?</translation>
         <source>PAL (50 Hz)</source>
         <comment>ForceVideoTiming</comment>
         <translation>PAL (50 Hz)</translation>
+    </message>
+    <message>
+        <source>Edge-Directed</source>
+        <comment>DisplayScalingMode</comment>
+        <translation>Edge-Directed</translation>
     </message>
     <message>
         <source>Disabled</source>
@@ -27546,6 +27565,10 @@ Namnet på SBI-filen måste matcha namnet på skivavbilden.</translation>
         <translation>GPU-texturcache inaktiverad.</translation>
     </message>
     <message>
+        <source>FMV deblocking disabled.</source>
+        <translation>Minskning av blockartefakter i FMV är inaktiverad.</translation>
+    </message>
+    <message>
         <source>FMV chroma smoothing disabled.</source>
         <translation>Utjämning av FMV chroma inaktiverad.</translation>
     </message>
@@ -27600,6 +27623,10 @@ Namnet på SBI-filen måste matcha namnet på skivavbilden.</translation>
     <message>
         <source>CD-ROM SubQ Skew is enabled. This will break games.</source>
         <translation>CD-ROM SubQ Skew är aktiverat. Detta kommer att ge spelproblem.</translation>
+    </message>
+    <message>
+        <source>Rewind/Runahead Disabled</source>
+        <translation>Tillbakaspolning/Runahead inaktiverat</translation>
     </message>
     <message>
         <source>Failed to save resume state: {}</source>
@@ -27853,10 +27880,6 @@ Av juridiska skäl måste du skaffa ett BIOS från en faktisk PS1-/PS2-enhet som
         <translation>Tillbakaspolning inaktiverad</translation>
     </message>
     <message>
-        <source>Failed to allocate rewind states: {}</source>
-        <translation>Misslyckades med att allokera tillbakaspolningstillstånd: {}</translation>
-    </message>
-    <message>
         <source>Rewind buffer size is too small to hold a single save state.</source>
         <translation>Tillbakaspolningsbufferten är för liten för att rymma ett enda sparat tillstånd.</translation>
     </message>
@@ -27867,14 +27890,6 @@ Av juridiska skäl måste du skaffa ett BIOS från en faktisk PS1-/PS2-enhet som
     <message>
         <source>Invalid rewind slot {}.</source>
         <translation>Ogiltig tillbakaspolningsplats {}.</translation>
-    </message>
-    <message>
-        <source>Rewind has been disabled.</source>
-        <translation>Tillbakaspolning har inaktiverats.</translation>
-    </message>
-    <message>
-        <source>Rewind and runahead cannot be used at the same time.</source>
-        <translation>Tillbakaspolning och runahead kan inte användas samtidigt.</translation>
     </message>
 </context>
 <context>

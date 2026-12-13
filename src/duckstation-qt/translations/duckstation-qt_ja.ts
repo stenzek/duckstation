@@ -2631,6 +2631,11 @@ Current Binding: %s</source>
         <translation>ボタンのサイズを変更</translation>
     </message>
     <message>
+        <source>Tap a button to resize it.</source>
+        <comment>touchscreen_controller_resize_hint</comment>
+        <translation>サイズを変更するボタンをタップしてください。</translation>
+    </message>
+    <message>
         <source>Exit Editor</source>
         <comment>touchscreen_controller_exit_editor</comment>
         <translation>エディタを終了</translation>
@@ -2699,6 +2704,11 @@ Current Binding: %s</source>
         <source>Rewind</source>
         <comment>emulation_menu_rewind</comment>
         <translation>巻き戻し</translation>
+    </message>
+    <message>
+        <source>Now</source>
+        <comment>emulation_menu_rewind_now</comment>
+        <translation>現在</translation>
     </message>
     <message>
         <source>No rewind states are available.</source>
@@ -4692,19 +4702,9 @@ Current Binding: %s</source>
         <translation>ここまで巻き戻す</translation>
     </message>
     <message>
-        <source>State %1$d of %2$d</source>
-        <comment>emulation_menu_rewind_position</comment>
-        <translation>ステート %1$d / %2$d</translation>
-    </message>
-    <message>
         <source>-%1$s</source>
         <comment>emulation_menu_rewind_seconds_behind</comment>
         <translation>-%1$s</translation>
-    </message>
-    <message>
-        <source>Latest</source>
-        <comment>emulation_menu_rewind_latest</comment>
-        <translation>最新</translation>
     </message>
     <message>
         <source>Restart Game</source>
@@ -6099,6 +6099,16 @@ Are you sure you want to continue?</source>
         <translation>アスペクト比を維持しながら表示領域を手動で細かく切り抜けるようにします。黒い余白を取り除くのに便利です。</translation>
     </message>
     <message>
+        <source>Mailbox Presentation</source>
+        <comment>settings_mailbox_presentation</comment>
+        <translation>Mailbox プレゼンテーション</translation>
+    </message>
+    <message>
+        <source>Controls whether Mailbox (triple-buffered) or FIFO (double-buffered) presentation is used when VSync is enabled. Automatic uses FIFO when syncing to the host refresh rate, and Mailbox otherwise.</source>
+        <comment>settings_summary_mailbox_presentation</comment>
+        <translation>垂直同期が有効な場合に Mailbox（トリプルバッファ）と FIFO（ダブルバッファ）のどちらで表示するかを設定します。自動では、ホストのリフレッシュレートに同期する場合は FIFO、それ以外は Mailbox を使用します。</translation>
+    </message>
+    <message>
         <source>Minimal Output Latency</source>
         <comment>settings_output_latency_minimal</comment>
         <translation>最小出力遅延</translation>
@@ -6723,6 +6733,16 @@ bin 形式のマルチトラックゲームを起動するには、キューシ�
         <source>Frame Rate</source>
         <comment>settings_frame_rate</comment>
         <translation>フレームレート</translation>
+    </message>
+    <message>
+        <source>FMV Deblocking</source>
+        <comment>settings_deblocking_24_bit</comment>
+        <translation>FMV のブロックノイズ除去</translation>
+    </message>
+    <message>
+        <source>Reduces block edges and noise around outlines in supported 24-bit FMVs.</source>
+        <comment>settings_summary_deblocking_24_bit</comment>
+        <translation>対応する 24 ビット FMV でブロックの境界や輪郭周辺のノイズを軽減します。</translation>
     </message>
     <message>
         <source>Downsampling Display Scale</source>
@@ -8448,16 +8468,6 @@ Would you like to import one now?</source>
         <translation>各フレームの表示前にスリープする時間をミリ秒単位で設定します。</translation>
     </message>
     <message>
-        <source>Disable Mailbox Presentation</source>
-        <comment>settings_disable_mailbox_presentation</comment>
-        <translation>Mailboxプレゼンテーションを無効にする</translation>
-    </message>
-    <message>
-        <source>Forces the use of FIFO over mailbox presentation, which may be needed for some drivers.</source>
-        <comment>settings_summary_disable_mailbox_presentation</comment>
-        <translation>Mailbox の代わりに FIFO 表示を強制します。一部のドライバーで必要な場合があります。</translation>
-    </message>
-    <message>
         <source>Time Stretching</source>
         <comment>settings_category_time_stretching</comment>
         <translation>タイムストレッチ</translation>
@@ -10121,10 +10131,6 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
         <translation>フレームレート</translation>
     </message>
     <message>
-        <source>Utilizes the chosen frame timing regardless of the active region. This feature can be used to force PAL games to run at 60Hz and NTSC games to run at 50Hz. For most games which have a speed tied to the framerate, this will result in the game running approximately 17% faster or slower. For variable frame rate games, it may not affect the speed.</source>
-        <translation>現在のリージョンに関係なく、選択したフレームタイミングを使用します。PAL ゲームを 60 Hz、NTSC ゲームを 50 Hz で強制的に実行できます。速度がフレームレートに連動する多くのゲームでは、約 17% 高速または低速になります。可変フレームレートのゲームでは速度に影響しない場合があります。</translation>
-    </message>
-    <message>
         <source>Skips the boot animation. Safe to enable.</source>
         <translation>起動アニメーションをスキップします。有効にしても安全です。</translation>
     </message>
@@ -10167,6 +10173,10 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
     <message>
         <source>Overclocking Percentage</source>
         <translation>CPU オーバークロック倍率</translation>
+    </message>
+    <message>
+        <source>Utilizes the chosen frame timing regardless of the active region. This feature can be used to force PAL games to run at 60Hz and NTSC games to run at 50Hz. For most games which have a speed tied to the framerate, this will result in the game running approximately 17% faster or slower. For variable frame rate games, it may not affect the speed. The 120Hz and 100Hz options double the rate of the video timers, most games must be patched to run at this speed.</source>
+        <translation>現在のリージョンに関係なく、選択したフレームタイミングを使用します。この機能を使うと PAL ゲームを 60 Hz、NTSC ゲームを 50 Hz で動作させることができます。速度がフレームレートに依存するゲームの多くは、約 17% 速くまたは遅く動作します。可変フレームレートのゲームでは速度に影響しない場合があります。120 Hz と 100 Hz のオプションはビデオタイマーの速度を倍にします。多くのゲームをこの速度で動作させるにはパッチが必要です。</translation>
     </message>
     <message>
         <source>100%</source>
@@ -12662,6 +12672,10 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation> ミリ秒</translation>
     </message>
     <message>
+        <source>Mailbox Presentation:</source>
+        <translation>Mailbox プレゼンテーション:</translation>
+    </message>
+    <message>
         <source> MB</source>
         <translation> MB</translation>
     </message>
@@ -12688,14 +12702,6 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     <message>
         <source>Rewind</source>
         <translation>巻き戻し</translation>
-    </message>
-    <message>
-        <source> Frames</source>
-        <translation> フレーム</translation>
-    </message>
-    <message>
-        <source>Use Software Renderer (Low VRAM Mode)</source>
-        <translation>ソフトウェアレンダラーを使用（VRAM 節約モード）</translation>
     </message>
     <message>
         <source>Runahead:</source>
@@ -12798,30 +12804,6 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>ゲームが描画するすべてのフレームを等間隔で表示し、最も滑らかな動きにします。コンピューターがゲームをフルスピードで実行できない場合に限り、この設定を無効にしてください。無効にすると、一時的なフレームの遅延によるカクつきや音のノイズが発生しにくくなりますが、動きの滑らかさは低下します。</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Enable Rewinding:&lt;/b&gt; Saves state periodically so you can rewind any mistakes while playing.&lt;br&gt; &lt;b&gt;Rewind Save Frequency:&lt;/b&gt; How often a rewind state will be created. Higher frequencies have greater system requirements.&lt;br&gt; &lt;b&gt;Rewind Buffer Size:&lt;/b&gt; How many saves will be kept for rewinding. Higher values have greater memory requirements.</source>
-        <translation>&lt;b&gt;巻き戻しを有効化:&lt;/b&gt; エミュレーションの状態を定期的に保存し、プレイ中にミスをしたときに巻き戻せるようにします。&lt;br&gt; &lt;b&gt;巻き戻し保存頻度:&lt;/b&gt; 巻き戻し用のステートを保存する頻度です。頻度が高いほど、システムへの負荷が増えます。&lt;br&gt; &lt;b&gt;巻き戻しバッファサイズ:&lt;/b&gt; 巻き戻し用に保持するステートの数です。値が大きいほど、より多くのメモリーを必要とします。</translation>
-    </message>
-    <message>
-        <source>Uses the software renderer when creating rewind states to prevent additional VRAM usage. Especially useful when upscaling, as this will significantly reduce the system requirements for rewinding.</source>
-        <translation>VRAM の使用量が増えないよう、巻き戻し用のステートを作成するときにソフトウェアレンダラーを使用します。解像度を上げている場合は特に効果的で、巻き戻しに必要なシステムリソースを大幅に削減できます。</translation>
-    </message>
-    <message numerus="yes">
-        <source>Rewind for %n frame(s), lasting %1 second(s) will require %2 of RAM and %3 of VRAM.</source>
-        <translation>
-            <numerusform>%n フレーム（%1 秒）巻き戻すには、RAM が %2、VRAM が %3 必要です。</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>Rewind for %n frame(s), lasting %1 second(s) will require %2 of RAM.</source>
-        <translation>
-            <numerusform>%n フレーム（%1 秒）巻き戻すには、RAM が %2 必要です。</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>Rewind is disabled because runahead is enabled. Runahead will significantly increase system requirements.</source>
-        <translation>先行実行が有効なため、巻き戻しは無効です。先行実行はシステムへの負荷を大幅に増やします。</translation>
-    </message>
-    <message>
         <source>Checked</source>
         <translation>オン</translation>
     </message>
@@ -12858,24 +12840,42 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>定期的にステートセーブすることで、プレー中のミスを巻き戻すことができます。</translation>
     </message>
     <message>
+        <source>Mailbox Presentation</source>
+        <translation>Mailbox プレゼンテーション</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>自動</translation>
+    </message>
+    <message>
+        <source>Controls whether Mailbox (triple-buffered) or FIFO (double-buffered) presentation is used when VSync is enabled. Automatic uses FIFO when syncing to the host refresh rate, and Mailbox otherwise. Enabling Mailbox can avoid frame rate drops on slower GPUs, while disabling it always uses FIFO.</source>
+        <translation>垂直同期が有効な場合に Mailbox（トリプルバッファ）と FIFO（ダブルバッファ）のどちらで表示するかを設定します。自動では、ホストのリフレッシュレートに同期する場合は FIFO、それ以外は Mailbox を使用します。Mailbox を有効にすると低速な GPU でのフレームレート低下を回避できる場合があります。無効にすると常に FIFO を使用します。</translation>
+    </message>
+    <message>
+        <source>Rewind Save Frequency</source>
+        <translation>巻き戻しの保存頻度</translation>
+    </message>
+    <message>
         <source>How often a rewind state will be created. Higher frequencies have greater system requirements.</source>
         <translation>巻き戻しステートを作成する頻度を設定します。頻度が高いほどシステム要件が高くなります。</translation>
+    </message>
+    <message>
+        <source>Rewind Buffer Size</source>
+        <translation>巻き戻しバッファサイズ</translation>
     </message>
     <message>
         <source>How much memory will be reserved for rewind states. Determines how far back you can rewind.</source>
         <translation>巻き戻しステート用に予約するメモリ量です。どこまで巻き戻せるかを決定します。</translation>
     </message>
-    <message>
+    <message numerus="yes">
         <source>A %1MB rewind buffer holds %n state(s), allowing you to rewind up to %2 second(s).</source>
-        <translation>%1 MB の巻き戻しバッファには %n 個のステートを保持でき、最大 %2 秒間巻き戻せます。</translation>
+        <translation>
+            <numerusform>%1 MB の巻き戻しバッファには %n 個のステートを保持でき、最大 %2 秒間巻き戻せます。</numerusform>
+        </translation>
     </message>
     <message>
         <source>The rewind buffer is too small to hold a single state.</source>
         <translation>巻き戻しバッファが小さすぎるため、ステートを 1 つも保持できません。</translation>
-    </message>
-    <message>
-        <source>A {0} MB rewind buffer holds {1} states, allowing you to rewind up to {2:.2f} seconds.</source>
-        <translation>{0} MB の巻き戻しバッファには {1} 個のステートを保持でき、最大 {2:.2f} 秒巻き戻せます。</translation>
     </message>
     <message>
         <source>Simulates the system ahead of time and rolls back/replays to reduce input lag. Very high system requirements.</source>
@@ -13001,6 +13001,14 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>-</translation>
     </message>
     <message>
+        <source>-{0}m {1}s</source>
+        <translation>-{0} 分 {1} 秒</translation>
+    </message>
+    <message>
+        <source>-{:.1f}s</source>
+        <translation>-{:.1f} 秒</translation>
+    </message>
+    <message>
         <source>1 Frame</source>
         <translation>1 フレーム</translation>
     </message>
@@ -13103,6 +13111,10 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     <message>
         <source>9x (for 4K)</source>
         <translation>9x (4K 用)</translation>
+    </message>
+    <message>
+        <source>A {0} MB rewind buffer holds {1} states, allowing you to rewind up to {2:.2f} seconds.</source>
+        <translation>{0} MB の巻き戻しバッファには {1} 個のステートを保持でき、最大 {2:.2f} 秒巻き戻せます。</translation>
     </message>
     <message>
         <source>Achievement Notifications</source>
@@ -13329,6 +13341,10 @@ You cannot undo this action.</source>
         <translation>バッファサイズ</translation>
     </message>
     <message>
+        <source>CD Audio Volume</source>
+        <translation>CD オーディオの音量</translation>
+    </message>
+    <message>
         <source>CD-ROM Emulation</source>
         <translation>CD-ROM エミュレーション</translation>
     </message>
@@ -13469,6 +13485,10 @@ You cannot undo this action.</source>
         <translation>シーケンスをつなぐ最適な位置を探す範囲の幅を調整します。</translation>
     </message>
     <message>
+        <source>Controls the volume of CD-DA and XA audio from the CD-ROM, relative to the rest of the game&apos;s audio.</source>
+        <translation>ゲーム内のほかの音を基準に、CD-ROM の CD-DA および XA オーディオの音量を調整します。</translation>
+    </message>
+    <message>
         <source>Controls the volume of sound effects played by the Big Picture UI and achievement notifications.</source>
         <translation>ビッグピクチャー UI と実績通知で再生される効果音の音量を調整します。</translation>
     </message>
@@ -13479,6 +13499,10 @@ You cannot undo this action.</source>
     <message>
         <source>Controls the volume of the audio played on the host.</source>
         <translation>ホストで再生されるオーディオの音量を調整します。</translation>
+    </message>
+    <message>
+        <source>Controls whether Mailbox (triple-buffered) or FIFO (double-buffered) presentation is used when VSync is enabled. Automatic uses FIFO when syncing to the host refresh rate, and Mailbox otherwise.</source>
+        <translation>垂直同期が有効な場合に Mailbox（トリプルバッファ）と FIFO（ダブルバッファ）のどちらで表示するかを設定します。自動では、ホストのリフレッシュレートに同期する場合は FIFO、それ以外は Mailbox を使用します。</translation>
     </message>
     <message>
         <source>Copies a BIOS image to the configured global BIOS directory.</source>
@@ -13865,6 +13889,10 @@ You cannot undo this action.</source>
         <translation>閉じる</translation>
     </message>
     <message>
+        <source>FMV Deblocking</source>
+        <translation>FMV のブロックノイズ除去</translation>
+    </message>
+    <message>
         <source>Failed to copy text to clipboard.</source>
         <translation>テキストをクリップボードにコピーできませんでした。</translation>
     </message>
@@ -14045,10 +14073,6 @@ Error was:</source>
     <message>
         <source>High Contrast</source>
         <translation>ハイコントラスト</translation>
-    </message>
-    <message>
-        <source>How many saves will be kept for rewinding. Higher values have greater memory requirements.</source>
-        <translation>巻き戻し用に保持するステートの数です。値が大きいほど、より多くのメモリーを必要とします。</translation>
     </message>
     <message>
         <source>How often a rewind state will be created. Higher frequencies have greater system requirements.</source>
@@ -14863,6 +14887,10 @@ You cannot undo this action.</source>
         <translation>デフォルトに戻す</translation>
     </message>
     <message>
+        <source>Rewind Here</source>
+        <translation>ここまで巻き戻す</translation>
+    </message>
+    <message>
         <source>Right: </source>
         <translation>右: </translation>
     </message>
@@ -15033,10 +15061,6 @@ You cannot undo this action.</source>
     <message>
         <source>Smooth Scrolling</source>
         <translation>スムーズスクロール</translation>
-    </message>
-    <message>
-        <source>Smooths out blockyness between colour transitions in 24-bit content, usually FMVs.</source>
-        <translation>24ビットコンテンツ（通常はFMV）のブロッキーな色遷移を滑らかにする。</translation>
     </message>
     <message>
         <source>Smooths out the blockiness of magnified textures on 2D objects.</source>
@@ -15247,6 +15271,14 @@ Do you want to {1} anyway?</source>
         <translation>入力 {0} 件、{1} フレーム</translation>
     </message>
     <message>
+        <source>{0}m {1}s ago</source>
+        <translation>{0} 分 {1} 秒前</translation>
+    </message>
+    <message>
+        <source>{:.1f} seconds ago</source>
+        <translation>{:.1f} 秒前</translation>
+    </message>
+    <message>
         <source>{} frames</source>
         <translation>{} フレーム</translation>
     </message>
@@ -15299,10 +15331,6 @@ Do you want to {1} anyway?</source>
         <translation>シミュレートされたテレビ画面の回転を設定します。</translation>
     </message>
     <message>
-        <source>Determines the scaling algorithm used when 24-bit content is active, typically FMVs.</source>
-        <translation>通常は FMV などの 24 ビットコンテンツが有効なときに使用するスケーリングアルゴリズムを設定します。</translation>
-    </message>
-    <message>
         <source>Determines the size of achievement notification popups.</source>
         <translation>実績通知ポップアップのサイズを設定します。</translation>
     </message>
@@ -15325,10 +15353,6 @@ Do you want to {1} anyway?</source>
     <message>
         <source>Disable Background Input</source>
         <translation>バックグラウンド入力を無効化</translation>
-    </message>
-    <message>
-        <source>Disable Mailbox Presentation</source>
-        <translation>Mailboxプレゼンテーションを無効にする</translation>
     </message>
     <message>
         <source>Do you want to continue from the automatic save created {}?</source>
@@ -15457,10 +15481,6 @@ Do you want to {1} anyway?</source>
     <message>
         <source>Fast Scroll</source>
         <translation>高速スクロール</translation>
-    </message>
-    <message>
-        <source>Forces the use of FIFO over Mailbox presentation, i.e. double buffering instead of triple buffering. Usually results in worse frame pacing.</source>
-        <translation>Mailbox プレゼンテーションの代わりに FIFO の使用を強制します。つまり、トリプルバッファリングではなくダブルバッファリングを使用します。通常、フレームペーシングが悪化します。</translation>
     </message>
     <message>
         <source>Frame Rate</source>
@@ -15643,6 +15663,10 @@ Do you want to {1} anyway?</source>
         <translation>ログイントークンを {} に生成しました</translation>
     </message>
     <message>
+        <source>Mailbox Presentation</source>
+        <translation>Mailbox プレゼンテーション</translation>
+    </message>
+    <message>
         <source>Memory Card Busy</source>
         <translation>メモリーカード処理中</translation>
     </message>
@@ -15761,6 +15785,10 @@ Do you want to {1} anyway?</source>
     <message>
         <source>Notifications</source>
         <translation>通知</translation>
+    </message>
+    <message>
+        <source>Now</source>
+        <translation>現在</translation>
     </message>
     <message>
         <source>OK</source>
@@ -16039,6 +16067,10 @@ Do you want to {1} anyway?</source>
         <translation>メモリ転送を通じて分数成分の保持を試みることで、「グラグラ」したポリゴンを減らします。</translation>
     </message>
     <message>
+        <source>Reduces block edges and noise around outlines in supported 24-bit FMVs.</source>
+        <translation>対応する 24 ビット FMV でブロックの境界や輪郭周辺のノイズを軽減します。</translation>
+    </message>
+    <message>
         <source>Reduces hitches in emulation by reading/decompressing CD data asynchronously on a worker thread.</source>
         <translation>ワーカースレッドで CD データを非同期に読み込み/展開し、エミュレーションの引っかかりを軽減します。</translation>
     </message>
@@ -16139,10 +16171,6 @@ Do you want to {1} anyway?</source>
         <translation>巻き戻しバッファサイズ</translation>
     </message>
     <message>
-        <source>Rewind states could not be allocated.</source>
-        <translation>巻き戻しステートを確保できませんでした。</translation>
-    </message>
-    <message>
         <source>SDL Persistent Device Identifiers</source>
         <translation>SDL の永続的なデバイス識別子</translation>
     </message>
@@ -16167,20 +16195,12 @@ Do you want to {1} anyway?</source>
         <translation>デスクトップインターフェイスではなくビッグピクチャーモードでアプリケーションを起動します。</translation>
     </message>
     <message>
-        <source>State {0} of {1} (frame {2})</source>
-        <translation>ステート {0} / {1} (フレーム {2})</translation>
-    </message>
-    <message>
         <source>Stores the current settings to a controller preset.</source>
         <translation>現在の設定をコントローラープリセットに保存します。</translation>
     </message>
     <message>
         <source>Resume Game</source>
         <translation>ゲームを続ける</translation>
-    </message>
-    <message>
-        <source>%d Frames</source>
-        <translation>%d フレーム</translation>
     </message>
     <message>
         <source>Adds additional precision to PGXP data post-projection. May improve visuals in some games. Automatic uses the game database setting.</source>
@@ -16271,22 +16291,6 @@ Do you want to {1} anyway?</source>
         <translation>巻き戻しの保存頻度</translation>
     </message>
     <message>
-        <source>Rewind Save Slots</source>
-        <translation>巻き戻し保存枠数</translation>
-    </message>
-    <message>
-        <source>Rewind for {0} frames, lasting {1:.2f} seconds will require {2} of RAM and {3} of VRAM.</source>
-        <translation>{0} フレーム（{1:.2f} 秒）巻き戻すには、RAM が {2}、VRAM が {3} 必要です。</translation>
-    </message>
-    <message>
-        <source>Rewind for {0} frames, lasting {1:.2f} seconds will require {2} of RAM.</source>
-        <translation>{0} フレーム（{1:.2f} 秒）巻き戻すには、RAM が {2} 必要です。</translation>
-    </message>
-    <message>
-        <source>Rewind is disabled because runahead is enabled. Runahead will significantly increase system requirements.</source>
-        <translation>先行実行が有効なため、巻き戻しは無効です。先行実行はシステムへの負荷を大幅に増やします。</translation>
-    </message>
-    <message>
         <source>Rewind is not enabled. Please note that enabling rewind may significantly increase system requirements.</source>
         <translation>巻き戻しは有効になっていません。
 巻き戻しを有効にすると、システム要件が大幅に増加する可能性があることに注意してください。</translation>
@@ -16298,10 +16302,6 @@ Do you want to {1} anyway?</source>
     <message>
         <source>Runahead for Analog Input</source>
         <translation>アナログ入力の先行実行</translation>
-    </message>
-    <message>
-        <source>Runahead/Rewind</source>
-        <translation>先行実行/巻き戻し</translation>
     </message>
     <message>
         <source>SDL DualShock 4 / DualSense Enhanced Mode</source>
@@ -16326,6 +16326,10 @@ Do you want to {1} anyway?</source>
     <message>
         <source>Scale Idle Timeout</source>
         <translation>アイドルタイムアウトを調整</translation>
+    </message>
+    <message>
+        <source>Scales 24-bit content, usually FMVs. Edge-Directed smooths diagonal lines. Lanczos preserves fine detail.</source>
+        <translation>24 ビットコンテンツ（通常は FMV）を拡大します。Edge-Directed は斜めの線を滑らかにし、Lanczos は細部を保持します。</translation>
     </message>
     <message>
         <source>Scaling</source>
@@ -16700,6 +16704,10 @@ Do you want to {1} anyway?</source>
         <translation>低速起動</translation>
     </message>
     <message>
+        <source>Smooths blocky colour transitions in 24-bit content while preserving sharp outlines.</source>
+        <translation>24 ビットコンテンツのブロック状の色の変化を滑らかにし、輪郭の鮮明さを保持します。</translation>
+    </message>
+    <message>
         <source>Smooths out the blockiness of magnified textures on 3D objects.</source>
         <translation>3D オブジェクト上の拡大テクスチャの粗さを滑らかにします。</translation>
     </message>
@@ -16984,10 +16992,6 @@ Do you want to {1} anyway?</source>
         <translation>マルチディスクゲームに対して一つのカードを使用する</translation>
     </message>
     <message>
-        <source>Use Software Renderer (Low VRAM Mode)</source>
-        <translation>ソフトウェアレンダラーを使用（VRAM 節約モード）</translation>
-    </message>
-    <message>
         <source>Use Software Renderer For Readbacks</source>
         <translation>リードバックにソフトウェアレンダラーを使用</translation>
     </message>
@@ -17018,10 +17022,6 @@ Do you want to {1} anyway?</source>
     <message>
         <source>Uses separate game settings for each disc of multi-disc games. Can only be set on the first/main disc.</source>
         <translation>複数ディスクゲームの各ディスクに個別のゲーム設定を使用します。最初/メインのディスクでのみ設定できます。</translation>
-    </message>
-    <message>
-        <source>Uses the software renderer when creating rewind states to prevent additional VRAM usage. Especially useful when upscaling.</source>
-        <translation>VRAM の使用量が増えないよう、巻き戻し用のステートを作成するときにソフトウェアレンダラーを使用します。解像度を上げている場合は特に効果的です。</translation>
     </message>
     <message>
         <source>Utilizes the chosen frame rate regardless of the game&apos;s setting.</source>
@@ -17432,6 +17432,10 @@ Do you want to {0} anyway?</source>
     <message>
         <source>VRAM Size:</source>
         <translation>VRAM サイズ:</translation>
+    </message>
+    <message>
+        <source>Frame Rate:</source>
+        <translation>フレームレート:</translation>
     </message>
     <message>
         <source>Disable Widescreen Rendering</source>
@@ -18524,6 +18528,10 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>PGXP 深度バッファーが有効な場合、自動的に有効になります。</translation>
     </message>
     <message>
+        <source>Uses %1 when Frame Rate is set to %2.</source>
+        <translation>フレームレートが %2 に設定されている場合は %1 を使用します。</translation>
+    </message>
+    <message>
         <source>Enables %1 RAM</source>
         <translation>RAM を %1 に拡張</translation>
     </message>
@@ -18953,10 +18961,6 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>ブリットスワップチェーンを使用</translation>
     </message>
     <message>
-        <source>Disable Mailbox Presentation</source>
-        <translation>Mailboxプレゼンテーションを無効にする</translation>
-    </message>
-    <message>
         <source>Rendering Options</source>
         <translation>レンダリング設定</translation>
     </message>
@@ -18999,6 +19003,10 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <source>FMV Scaling:</source>
         <translation>FMV スケーリング:</translation>
+    </message>
+    <message>
+        <source>FMV Deblocking</source>
+        <translation>FMV のブロックノイズ除去</translation>
     </message>
     <message>
         <source>Round Upscaled Texture Coordinates</source>
@@ -19441,10 +19449,6 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>FMV スケーリング</translation>
     </message>
     <message>
-        <source>Determines the scaling algorithm used when 24-bit content is active, typically FMVs.</source>
-        <translation>通常は FMV である 24 ビットコンテンツが有効なときに使用するスケーリングアルゴリズムを指定します。</translation>
-    </message>
-    <message>
         <source>Rounds texture coordinates instead of flooring when upscaling. Can fix misaligned textures in some games, but break others, and is incompatible with texture filtering.</source>
         <translation>アップスケーリング時にテクスチャ座標を切り捨てず丸めます。一部のゲームでテクスチャのずれを修正できますが、別のゲームでは問題が生じる場合があり、テクスチャフィルタリングとは互換性がありません。</translation>
     </message>
@@ -19489,10 +19493,6 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>24ビットコンテンツ表示時(通常はムービー再生時)に、4:3 のアスペクト比表示に切り替えます。</translation>
     </message>
     <message>
-        <source>Smooths out blockyness between colour transitions in 24-bit content, usually FMVs.</source>
-        <translation>24ビットコンテンツ（通常はFMV）のブロッキーな色遷移を滑らかにする。</translation>
-    </message>
-    <message>
         <source>Fullscreen Mode</source>
         <translation>フルスクリーンモード</translation>
     </message>
@@ -19523,10 +19523,6 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <source>Determines the position on the screen when black borders must be added.</source>
         <translation>画面に黒枠を追加する場合の表示位置を決定します。</translation>
-    </message>
-    <message>
-        <source>Forces the use of FIFO over Mailbox presentation, i.e. double buffering instead of triple buffering. Usually results in worse frame pacing.</source>
-        <translation>Mailbox プレゼンテーションの代わりに FIFO の使用を強制します。つまり、トリプルバッファリングではなくダブルバッファリングを使用します。通常、フレームペーシングが悪化します。</translation>
     </message>
     <message>
         <source>Uses a blit presentation model instead of flipping when using the Direct3D 11 renderer. This usually results in slower performance, but may be required for some streaming applications, or to uncap framerates on some systems.</source>
@@ -19659,6 +19655,18 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <source>Writes backgrounds that can be replaced to the dump directory.</source>
         <translation>置換可能な背景をダンプ・ディレクトリに書き込みます。</translation>
+    </message>
+    <message>
+        <source>Scales 24-bit content, usually FMVs. Edge-Directed smooths diagonal lines. Lanczos preserves fine detail.</source>
+        <translation>24 ビットコンテンツ（通常は FMV）を拡大します。Edge-Directed は斜めの線を滑らかにし、Lanczos は細部を保持します。</translation>
+    </message>
+    <message>
+        <source>Reduces block edges and noise around outlines in supported 24-bit FMVs.</source>
+        <translation>対応する 24 ビット FMV でブロックの境界や輪郭周辺のノイズを軽減します。</translation>
+    </message>
+    <message>
+        <source>Smooths blocky colour transitions in 24-bit content while preserving sharp outlines.</source>
+        <translation>24 ビットコンテンツのブロック状の色の変化を滑らかにし、輪郭の鮮明さを保持します。</translation>
     </message>
     <message>
         <source>Adds additional precision to PGXP data post-projection. May improve visuals in some games. Automatic uses the game database setting, and is otherwise disabled.</source>
@@ -20025,10 +20033,6 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>コマ送り</translation>
     </message>
     <message>
-        <source>Rewind</source>
-        <translation>巻き戻し</translation>
-    </message>
-    <message>
         <source>Toggle Clock Speed Control (Overclocking)</source>
         <translation>クロック速度制御 有効/無効の切り替え (オーバークロック)</translation>
     </message>
@@ -20223,6 +20227,22 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <source>Switch to Next Disc</source>
         <translation>次のディスクに切り替え</translation>
+    </message>
+    <message>
+        <source>Rewind (Hold)</source>
+        <translation>巻き戻し（長押し）</translation>
+    </message>
+    <message>
+        <source>Open Rewind Menu</source>
+        <translation>巻き戻しメニューを開く</translation>
+    </message>
+    <message>
+        <source>Toggle Cheats</source>
+        <translation>チートの有効/無効を切り替え</translation>
+    </message>
+    <message>
+        <source>No cheats are enabled.</source>
+        <translation>有効なチートはありません。</translation>
     </message>
     <message>
         <source>Toggle Media Capture</source>
@@ -24123,10 +24143,6 @@ Error: {1}</source>
         <translation>巻き戻しが有効化されていません。</translation>
     </message>
     <message>
-        <source>Rewinding is disabled while runahead is enabled.</source>
-        <translation>先行実行が有効な間は、巻き戻しは無効です。</translation>
-    </message>
-    <message>
         <source>PGXP CPU mode is now enabled.</source>
         <translation>PGXP CPU モードが有効になりました。</translation>
     </message>
@@ -24141,6 +24157,10 @@ Error: {1}</source>
     <message>
         <source>Rewinding is disabled while safe mode is enabled.</source>
         <translation>セーフモードが有効な間は巻き戻しを使用できません。</translation>
+    </message>
+    <message>
+        <source>Rewind states could not be allocated.</source>
+        <translation>巻き戻しステートを確保できませんでした。</translation>
     </message>
     <message>
         <source>Rewinding unavailable.</source>
@@ -26142,6 +26162,16 @@ Do you want to create this directory?</source>
         <translation>PAL (50 Hz)</translation>
     </message>
     <message>
+        <source>NTSC (120 Hz)</source>
+        <comment>ForceVideoTiming</comment>
+        <translation>NTSC (120 Hz)</translation>
+    </message>
+    <message>
+        <source>PAL (100 Hz)</source>
+        <comment>ForceVideoTiming</comment>
+        <translation>PAL (100 Hz)</translation>
+    </message>
+    <message>
         <source>Nearest-Neighbor</source>
         <comment>DisplayScalingMode</comment>
         <translation>最近傍法</translation>
@@ -26177,6 +26207,11 @@ Do you want to create this directory?</source>
         <translation>Lanczos (シャープ)</translation>
     </message>
     <message>
+        <source>Edge-Directed</source>
+        <comment>DisplayScalingMode</comment>
+        <translation>Edge-Directed</translation>
+    </message>
+    <message>
         <source>Automatic</source>
         <comment>SettingOverrideMode</comment>
         <translation>自動</translation>
@@ -26190,21 +26225,6 @@ Do you want to create this directory?</source>
         <source>Disabled</source>
         <comment>SettingOverrideMode</comment>
         <translation>無効</translation>
-    </message>
-    <message>
-        <source>Automatic</source>
-        <comment>DisplayExclusiveFullscreenControl</comment>
-        <translation>自動</translation>
-    </message>
-    <message>
-        <source>Disallowed</source>
-        <comment>DisplayExclusiveFullscreenControl</comment>
-        <translation>許可しない</translation>
-    </message>
-    <message>
-        <source>Allowed</source>
-        <comment>DisplayExclusiveFullscreenControl</comment>
-        <translation>許可</translation>
     </message>
     <message>
         <source>Screen Resolution</source>
@@ -27516,10 +27536,6 @@ SBIファイルの名前はディスクイメージの名前と一致させて�
         <translation>巻き戻しを無効にしました</translation>
     </message>
     <message>
-        <source>Failed to allocate rewind states: {}</source>
-        <translation>巻き戻しステートを確保できませんでした: {}</translation>
-    </message>
-    <message>
         <source>There is no next disc to switch to.</source>
         <translation>切り替え可能な次のディスクがありません。</translation>
     </message>
@@ -27610,6 +27626,10 @@ You must save to a memory card and reset the game to clear any effects.</source>
         <translation>GPUテクスチャキャッシュが無効になりました。</translation>
     </message>
     <message>
+        <source>FMV deblocking disabled.</source>
+        <translation>FMV のブロックノイズ除去を無効にしました。</translation>
+    </message>
+    <message>
         <source>FMV chroma smoothing disabled.</source>
         <translation>FMVクロマスムージングが無効になりました。</translation>
     </message>
@@ -27696,6 +27716,10 @@ You must save to a memory card and reset the game to clear any effects.</source>
     <message>
         <source>Rewind buffer size is too small to hold a single save state.</source>
         <translation>巻き戻しバッファのサイズが小さすぎるため、セーブステートを 1 つも保持できません。</translation>
+    </message>
+    <message>
+        <source>Rewind/Runahead Disabled</source>
+        <translation>巻き戻し/先行実行は無効です</translation>
     </message>
     <message>
         <source>Failed to load rewind state</source>
@@ -27800,14 +27824,6 @@ For legal reasons, you must obtain a BIOS from an actual PS1/PS2 unit that you o
 DuckStationを実行するには、PS1またはPS2のBIOSが必要です。
 
 法的な理由により、所有している実機のPS1/PS2からBIOSを取得する必要があります（借りたものは使用できません）。</translation>
-    </message>
-    <message>
-        <source>Rewind has been disabled.</source>
-        <translation>巻き戻しが無効になりました。</translation>
-    </message>
-    <message>
-        <source>Rewind and runahead cannot be used at the same time.</source>
-        <translation>巻き戻しと先行実行は同時に使用できません。</translation>
     </message>
 </context>
 <context>

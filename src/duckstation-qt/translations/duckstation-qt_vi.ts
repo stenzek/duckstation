@@ -3787,19 +3787,9 @@ Nút gán hiện tại: %s</translation>
         <translation>Tua lại đến đây</translation>
     </message>
     <message>
-        <source>State %1$d of %2$d</source>
-        <comment>emulation_menu_rewind_position</comment>
-        <translation>Trạng thái %1$d trên %2$d</translation>
-    </message>
-    <message>
         <source>-%1$s</source>
         <comment>emulation_menu_rewind_seconds_behind</comment>
         <translation>-%1$s</translation>
-    </message>
-    <message>
-        <source>Latest</source>
-        <comment>emulation_menu_rewind_latest</comment>
-        <translation>Mới nhất</translation>
     </message>
     <message>
         <source>No rewind states are available.</source>
@@ -5723,16 +5713,6 @@ Bạn có chắc muốn tiếp tục không?</translation>
         <translation>Thời gian nghỉ trước khi trình bày mỗi khung hình, tính bằng mili giây.</translation>
     </message>
     <message>
-        <source>Disable Mailbox Presentation</source>
-        <comment>settings_disable_mailbox_presentation</comment>
-        <translation>Tắt trình bày Mailbox</translation>
-    </message>
-    <message>
-        <source>Forces the use of FIFO over mailbox presentation, which may be needed for some drivers.</source>
-        <comment>settings_summary_disable_mailbox_presentation</comment>
-        <translation>Buộc dùng FIFO thay cho trình bày Mailbox, có thể cần thiết với một số trình điều khiển.</translation>
-    </message>
-    <message>
         <source>Minimal Output Latency</source>
         <comment>settings_output_latency_minimal</comment>
         <translation>Độ trễ đầu ra tối thiểu</translation>
@@ -6295,9 +6275,19 @@ Trò chơi nhiều rãnh ở định dạng bin cần có tệp mô tả rãnh (
         <translation>Giải mã âm thanh vòm</translation>
     </message>
     <message>
+        <source>Tap a button to resize it.</source>
+        <comment>touchscreen_controller_resize_hint</comment>
+        <translation>Chạm vào nút để thay đổi kích thước.</translation>
+    </message>
+    <message>
         <source>Move Screen</source>
         <comment>touchscreen_controller_move_screen</comment>
         <translation>Di chuyển màn hình</translation>
+    </message>
+    <message>
+        <source>Now</source>
+        <comment>emulation_menu_rewind_now</comment>
+        <translation>Bây giờ</translation>
     </message>
     <message>
         <source>%1$s triggers %2$s</source>
@@ -6519,6 +6509,16 @@ Trò chơi nhiều rãnh ở định dạng bin cần có tệp mô tả rãnh (
         <source>Automatic enabling is turned off, so these patches must be enabled manually.</source>
         <comment>patch_codes_compatibility_patches_manual</comment>
         <translation>Tính năng tự động bật đã tắt, vì vậy phải bật các bản vá này theo cách thủ công.</translation>
+    </message>
+    <message>
+        <source>Mailbox Presentation</source>
+        <comment>settings_mailbox_presentation</comment>
+        <translation>Hiển thị Mailbox</translation>
+    </message>
+    <message>
+        <source>Controls whether Mailbox (triple-buffered) or FIFO (double-buffered) presentation is used when VSync is enabled. Automatic uses FIFO when syncing to the host refresh rate, and Mailbox otherwise.</source>
+        <comment>settings_summary_mailbox_presentation</comment>
+        <translation>Chọn chế độ hiển thị Mailbox (ba bộ đệm) hay FIFO (hai bộ đệm) khi bật VSync. Chế độ tự động dùng FIFO khi đồng bộ với tần số quét của hệ thống chủ và dùng Mailbox trong các trường hợp khác.</translation>
     </message>
     <message>
         <source>Speaker Layout</source>
@@ -7537,6 +7537,16 @@ Bạn có muốn nhập ngay không?</translation>
         <source>Smooths out blockyness between colour transitions in 24-bit content, usually FMVs.</source>
         <comment>settings_summary_chroma_smoothing_24_bit</comment>
         <translation>Làm mịn các ô vuông giữa những vùng chuyển màu trong nội dung 24 bit, thường là FMV.</translation>
+    </message>
+    <message>
+        <source>FMV Deblocking</source>
+        <comment>settings_deblocking_24_bit</comment>
+        <translation>Giảm khối trong FMV</translation>
+    </message>
+    <message>
+        <source>Reduces block edges and noise around outlines in supported 24-bit FMVs.</source>
+        <comment>settings_summary_deblocking_24_bit</comment>
+        <translation>Giảm cạnh khối và nhiễu quanh đường viền trong các video FMV 24 bit được hỗ trợ.</translation>
     </message>
     <message>
         <source>PGXP Geometry Correction</source>
@@ -10109,10 +10119,6 @@ Mã này sẽ không hoạt động như mong đợi. Bạn có muốn tiếp t�
         <translation>Tốc độ khung hình</translation>
     </message>
     <message>
-        <source>Utilizes the chosen frame timing regardless of the active region. This feature can be used to force PAL games to run at 60Hz and NTSC games to run at 50Hz. For most games which have a speed tied to the framerate, this will result in the game running approximately 17% faster or slower. For variable frame rate games, it may not affect the speed.</source>
-        <translation>Sử dụng thời gian khung hình đã chọn bất kể khu vực hiện tại. Tính năng này có thể buộc trò chơi PAL chạy ở 60Hz và trò chơi NTSC chạy ở 50Hz. Với phần lớn trò chơi có tốc độ phụ thuộc vào tốc độ khung hình, điều này khiến trò chơi chạy nhanh hoặc chậm hơn khoảng 17%. Với trò chơi có tốc độ khung hình thay đổi, tốc độ chơi có thể không bị ảnh hưởng.</translation>
-    </message>
-    <message>
         <source>Unchecked</source>
         <translation>Chưa chọn</translation>
     </message>
@@ -10163,6 +10169,10 @@ Mã này sẽ không hoạt động như mong đợi. Bạn có muốn tiếp t�
     <message>
         <source>Installed RAM</source>
         <translation>RAM được cài đặt</translation>
+    </message>
+    <message>
+        <source>Utilizes the chosen frame timing regardless of the active region. This feature can be used to force PAL games to run at 60Hz and NTSC games to run at 50Hz. For most games which have a speed tied to the framerate, this will result in the game running approximately 17% faster or slower. For variable frame rate games, it may not affect the speed. The 120Hz and 100Hz options double the rate of the video timers, most games must be patched to run at this speed.</source>
+        <translation>Sử dụng thời điểm khung hình đã chọn bất kể khu vực đang hoạt động. Tính năng này có thể buộc trò chơi PAL chạy ở 60 Hz và trò chơi NTSC chạy ở 50 Hz. Với phần lớn trò chơi có tốc độ gắn với tốc độ khung hình, trò chơi sẽ chạy nhanh hơn hoặc chậm hơn khoảng 17%. Với trò chơi có tốc độ khung hình thay đổi, tốc độ có thể không bị ảnh hưởng. Các tùy chọn 120 Hz và 100 Hz tăng gấp đôi tốc độ bộ định thời video; phần lớn trò chơi cần được vá để chạy ở tốc độ này.</translation>
     </message>
     <message>
         <source>Determines how the emulated CPU executes instructions.</source>
@@ -12669,16 +12679,16 @@ Nhấn Đặt lại sẽ khôi phục mã về giá trị quét được từ �
         <translation> mili giây</translation>
     </message>
     <message>
+        <source>Mailbox Presentation:</source>
+        <translation>Hiển thị Mailbox:</translation>
+    </message>
+    <message>
         <source>Rewind</source>
         <translation>Tua lại</translation>
     </message>
     <message>
         <source>Rewind Save Frequency:</source>
         <translation>Tần suất lưu tua lại:</translation>
-    </message>
-    <message>
-        <source> Frames</source>
-        <translation> khung hình</translation>
     </message>
     <message>
         <source>Rewind Buffer Size:</source>
@@ -12691,10 +12701,6 @@ Nhấn Đặt lại sẽ khôi phục mã về giá trị quét được từ �
     <message>
         <source>Enable Rewinding</source>
         <translation>Bật tua lại</translation>
-    </message>
-    <message>
-        <source>Use Software Renderer (Low VRAM Mode)</source>
-        <translation>Dùng bộ kết xuất phần mềm (chế độ tiết kiệm VRAM)</translation>
     </message>
     <message>
         <source>Runahead</source>
@@ -12829,36 +12835,12 @@ Nhấn Đặt lại sẽ khôi phục mã về giá trị quét được từ �
         <translation>Tua lại</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Enable Rewinding:&lt;/b&gt; Saves state periodically so you can rewind any mistakes while playing.&lt;br&gt; &lt;b&gt;Rewind Save Frequency:&lt;/b&gt; How often a rewind state will be created. Higher frequencies have greater system requirements.&lt;br&gt; &lt;b&gt;Rewind Buffer Size:&lt;/b&gt; How many saves will be kept for rewinding. Higher values have greater memory requirements.</source>
-        <translation>&lt;b&gt;Bật tua lại:&lt;/b&gt; Lưu trạng thái định kỳ để bạn có thể tua lại khi mắc lỗi trong lúc chơi.&lt;br&gt; &lt;b&gt;Tần suất lưu tua lại:&lt;/b&gt; Mức độ thường xuyên tạo trạng thái để tua lại. Lưu càng thường xuyên thì yêu cầu hệ thống càng cao.&lt;br&gt; &lt;b&gt;Kích thước bộ đệm tua lại:&lt;/b&gt; Số trạng thái được giữ lại để tua lại. Giá trị càng cao thì càng cần nhiều bộ nhớ.</translation>
-    </message>
-    <message>
-        <source>Uses the software renderer when creating rewind states to prevent additional VRAM usage. Especially useful when upscaling, as this will significantly reduce the system requirements for rewinding.</source>
-        <translation>Dùng bộ kết xuất phần mềm khi tạo trạng thái tua lại để tránh dùng thêm VRAM. Đặc biệt hữu ích khi tăng độ phân giải kết xuất vì cách này giảm đáng kể yêu cầu hệ thống của tính năng tua lại.</translation>
-    </message>
-    <message>
         <source>Simulates the system ahead of time and rolls back/replays to reduce input lag. Very high system requirements.</source>
         <translation>Mô phỏng hệ thống chạy trước rồi quay lại/phát lại để giảm độ trễ đầu vào. Đòi hỏi hệ thống rất mạnh.</translation>
     </message>
     <message>
         <source>Activates runahead when analog input changes, which significantly increases system requirements.</source>
         <translation>Kích hoạt chạy trước khi đầu vào analog thay đổi, làm tăng đáng kể yêu cầu hệ thống.</translation>
-    </message>
-    <message numerus="yes">
-        <source>Rewind for %n frame(s), lasting %1 second(s) will require %2 of RAM and %3 of VRAM.</source>
-        <translation>
-            <numerusform>Tua lại %n khung hình (%1 giây) cần %2 RAM và %3 VRAM.</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>Rewind for %n frame(s), lasting %1 second(s) will require %2 of RAM.</source>
-        <translation>
-            <numerusform>Tua lại %n khung hình (%1 giây) cần %2 RAM.</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>Rewind is disabled because runahead is enabled. Runahead will significantly increase system requirements.</source>
-        <translation>Tính năng tua lại bị tắt vì tính năng chạy trước đang bật. Chạy trước làm tăng đáng kể yêu cầu hệ thống.</translation>
     </message>
     <message>
         <source>Rewind is not enabled. Please note that enabling rewind may significantly increase system requirements.</source>
@@ -12873,24 +12855,42 @@ Nhấn Đặt lại sẽ khôi phục mã về giá trị quét được từ �
         <translation>Lưu trạng thái định kỳ để bạn có thể tua lại khi mắc lỗi trong lúc chơi.</translation>
     </message>
     <message>
+        <source>Mailbox Presentation</source>
+        <translation>Hiển thị Mailbox</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>Tự động</translation>
+    </message>
+    <message>
+        <source>Controls whether Mailbox (triple-buffered) or FIFO (double-buffered) presentation is used when VSync is enabled. Automatic uses FIFO when syncing to the host refresh rate, and Mailbox otherwise. Enabling Mailbox can avoid frame rate drops on slower GPUs, while disabling it always uses FIFO.</source>
+        <translation>Chọn chế độ hiển thị Mailbox (ba bộ đệm) hay FIFO (hai bộ đệm) khi bật VSync. Chế độ tự động dùng FIFO khi đồng bộ với tần số quét của hệ thống chủ và dùng Mailbox trong các trường hợp khác. Bật Mailbox có thể tránh tụt tốc độ khung hình trên GPU chậm hơn; khi tắt thì luôn dùng FIFO.</translation>
+    </message>
+    <message>
+        <source>Rewind Save Frequency</source>
+        <translation>Tần suất lưu để tua lại</translation>
+    </message>
+    <message>
         <source>How often a rewind state will be created. Higher frequencies have greater system requirements.</source>
         <translation>Tần suất tạo trạng thái tua lại. Tần suất cao hơn đòi hỏi hệ thống mạnh hơn.</translation>
+    </message>
+    <message>
+        <source>Rewind Buffer Size</source>
+        <translation>Kích thước bộ đệm tua lại</translation>
     </message>
     <message>
         <source>How much memory will be reserved for rewind states. Determines how far back you can rewind.</source>
         <translation>Dung lượng bộ nhớ dành cho các trạng thái tua lại. Xác định bạn có thể tua lại bao xa.</translation>
     </message>
-    <message>
+    <message numerus="yes">
         <source>A %1MB rewind buffer holds %n state(s), allowing you to rewind up to %2 second(s).</source>
-        <translation>Bộ đệm tua lại %1 MB chứa %n trạng thái, cho phép tua lại tối đa %2 giây.</translation>
+        <translation>
+            <numerusform>Bộ đệm tua lại %1 MB chứa %n trạng thái, cho phép tua lại tối đa %2 giây.</numerusform>
+        </translation>
     </message>
     <message>
         <source>The rewind buffer is too small to hold a single state.</source>
         <translation>Bộ đệm tua lại quá nhỏ để chứa dù chỉ một trạng thái.</translation>
-    </message>
-    <message>
-        <source>A {0} MB rewind buffer holds {1} states, allowing you to rewind up to {2:.2f} seconds.</source>
-        <translation>Bộ đệm tua lại {0} MB chứa {1} trạng thái, cho phép tua lại tối đa {2:.2f} giây.</translation>
     </message>
 </context>
 <context>
@@ -13023,16 +13023,8 @@ Nhấn Đặt lại sẽ khôi phục mã về giá trị quét được từ �
         <translation>Kích thước bộ đệm tua lại</translation>
     </message>
     <message>
-        <source>State {0} of {1} (frame {2})</source>
-        <translation>Trạng thái {0} trên {1} (khung hình {2})</translation>
-    </message>
-    <message>
         <source>The rewind buffer is too small to hold a single state.</source>
         <translation>Bộ đệm tua lại quá nhỏ để chứa dù chỉ một trạng thái.</translation>
-    </message>
-    <message>
-        <source>Rewind states could not be allocated.</source>
-        <translation>Không thể cấp phát trạng thái tua lại.</translation>
     </message>
     <message>
         <source> (%u MB on disk)</source>
@@ -13089,6 +13081,14 @@ Nhấn Đặt lại sẽ khôi phục mã về giá trị quét được từ �
     <message>
         <source>-</source>
         <translation>-</translation>
+    </message>
+    <message>
+        <source>-{0}m {1}s</source>
+        <translation>-{0} phút {1} giây</translation>
+    </message>
+    <message>
+        <source>-{:.1f}s</source>
+        <translation>-{:.1f} giây</translation>
     </message>
     <message>
         <source>1 Frame</source>
@@ -13213,6 +13213,10 @@ Do you want to delete the save state and boot the game anyway?</source>
 {}
 
 Bạn có muốn xóa trạng thái lưu và vẫn khởi động trò chơi không?</translation>
+    </message>
+    <message>
+        <source>A {0} MB rewind buffer holds {1} states, allowing you to rewind up to {2:.2f} seconds.</source>
+        <translation>Bộ đệm tua lại {0} MB chứa {1} trạng thái, cho phép tua lại tối đa {2:.2f} giây.</translation>
     </message>
     <message>
         <source>AMOLED</source>
@@ -13527,6 +13531,10 @@ Bạn không thể hoàn tác thao tác này.</translation>
         <translation>Kích thước bộ đệm</translation>
     </message>
     <message>
+        <source>CD Audio Volume</source>
+        <translation>Âm lượng âm thanh CD</translation>
+    </message>
+    <message>
         <source>CD-ROM Emulation</source>
         <translation>Giả lập CD-ROM</translation>
     </message>
@@ -13727,6 +13735,10 @@ Bạn không thể hoàn tác thao tác này.</translation>
         <translation>Điều khiển cách áp dụng phối màu trong GPU được giả lập. Màu thực tắt phối màu và tạo dải màu chuyển sắc đẹp nhất.</translation>
     </message>
     <message>
+        <source>Controls the volume of CD-DA and XA audio from the CD-ROM, relative to the rest of the game&apos;s audio.</source>
+        <translation>Điều chỉnh âm lượng của âm thanh CD-DA và XA từ CD-ROM so với các âm thanh khác trong trò chơi.</translation>
+    </message>
+    <message>
         <source>Controls the volume of sound effects played by the Big Picture UI and achievement notifications.</source>
         <translation>Điều chỉnh âm lượng hiệu ứng âm thanh của giao diện Big Picture và thông báo thành tích.</translation>
     </message>
@@ -13737,6 +13749,10 @@ Bạn không thể hoàn tác thao tác này.</translation>
     <message>
         <source>Controls the volume of the audio played on the host.</source>
         <translation>Điều chỉnh âm lượng phát trên thiết bị chủ.</translation>
+    </message>
+    <message>
+        <source>Controls whether Mailbox (triple-buffered) or FIFO (double-buffered) presentation is used when VSync is enabled. Automatic uses FIFO when syncing to the host refresh rate, and Mailbox otherwise.</source>
+        <translation>Chọn chế độ hiển thị Mailbox (ba bộ đệm) hay FIFO (hai bộ đệm) khi bật VSync. Chế độ tự động dùng FIFO khi đồng bộ với tần số quét của hệ thống chủ và dùng Mailbox trong các trường hợp khác.</translation>
     </message>
     <message>
         <source>Copies a BIOS image to the configured global BIOS directory.</source>
@@ -14019,10 +14035,6 @@ Bạn không thể hoàn tác thao tác này.</translation>
         <translation>Xác định góc xoay của màn hình TV mô phỏng.</translation>
     </message>
     <message>
-        <source>Determines the scaling algorithm used when 24-bit content is active, typically FMVs.</source>
-        <translation>Xác định thuật toán co giãn khi hiển thị nội dung 24 bit, thường là video FMV.</translation>
-    </message>
-    <message>
         <source>Determines the size of achievement notification popups.</source>
         <translation>Xác định kích thước thông báo thành tích bật lên.</translation>
     </message>
@@ -14049,10 +14061,6 @@ Bạn không thể hoàn tác thao tác này.</translation>
     <message>
         <source>Disable Background Input</source>
         <translation>Tắt đầu vào khi chạy nền</translation>
-    </message>
-    <message>
-        <source>Disable Mailbox Presentation</source>
-        <translation>Tắt trình bày Mailbox</translation>
     </message>
     <message>
         <source>Disable Speedup on MDEC</source>
@@ -14335,10 +14343,6 @@ Bạn không thể hoàn tác thao tác này.</translation>
         <translation>Độ tương phản cao</translation>
     </message>
     <message>
-        <source>How many saves will be kept for rewinding. Higher values have greater memory requirements.</source>
-        <translation>Số trạng thái được giữ lại để tua lại. Giá trị càng cao thì càng cần nhiều bộ nhớ.</translation>
-    </message>
-    <message>
         <source>Includes the post-processing shaders and border overlay.</source>
         <translation>Bao gồm shader hậu xử lý và lớp phủ viền.</translation>
     </message>
@@ -14381,22 +14385,6 @@ Bạn không thể hoàn tác thao tác này.</translation>
     <message>
         <source>Reset Unpromoted Achievement Unlocks</source>
         <translation>Đặt lại trạng thái mở khóa các thành tích chưa chính thức</translation>
-    </message>
-    <message>
-        <source>Rewind Save Slots</source>
-        <translation>Số ô lưu trạng thái tua lại</translation>
-    </message>
-    <message>
-        <source>Rewind for {0} frames, lasting {1:.2f} seconds will require {2} of RAM and {3} of VRAM.</source>
-        <translation>Tua lại {0} khung hình ({1:.2f} giây) cần {2} RAM và {3} VRAM.</translation>
-    </message>
-    <message>
-        <source>Rewind for {0} frames, lasting {1:.2f} seconds will require {2} of RAM.</source>
-        <translation>Tua lại {0} khung hình ({1:.2f} giây) cần {2} RAM.</translation>
-    </message>
-    <message>
-        <source>Rewind is disabled because runahead is enabled. Runahead will significantly increase system requirements.</source>
-        <translation>Tính năng tua lại bị tắt vì tính năng chạy trước đang bật. Chạy trước làm tăng đáng kể yêu cầu hệ thống.</translation>
     </message>
     <message>
         <source>Scale Idle Timeout</source>
@@ -14447,14 +14435,6 @@ Mọi giá trị cài đặt hiện có sẽ bị ghi đè.</translation>
         <translation>Đã đặt lại trạng thái mở khóa các thành tích chưa chính thức.</translation>
     </message>
     <message>
-        <source>Use Software Renderer (Low VRAM Mode)</source>
-        <translation>Dùng bộ kết xuất phần mềm (chế độ tiết kiệm VRAM)</translation>
-    </message>
-    <message>
-        <source>Uses the software renderer when creating rewind states to prevent additional VRAM usage. Especially useful when upscaling.</source>
-        <translation>Dùng bộ kết xuất phần mềm khi tạo trạng thái tua lại để tránh dùng thêm VRAM. Đặc biệt hữu ích khi tăng độ phân giải kết xuất.</translation>
-    </message>
-    <message>
         <source>Web Cache Size: {0} ({1} in {2} objects)</source>
         <translation>Kích thước bộ nhớ đệm web: {0} ({1} trong {2} đối tượng)</translation>
     </message>
@@ -14465,10 +14445,6 @@ Mọi giá trị cài đặt hiện có sẽ bị ghi đè.</translation>
     <message>
         <source>Adds additional precision to PGXP data post-projection. May improve visuals in some games. Automatic uses the game database setting.</source>
         <translation>Tăng độ chính xác của dữ liệu PGXP sau phép chiếu. Có thể cải thiện hình ảnh trong một số trò chơi. Tự động sẽ dùng cài đặt trong cơ sở dữ liệu trò chơi.</translation>
-    </message>
-    <message>
-        <source>%d Frames</source>
-        <translation>%d khung hình</translation>
     </message>
     <message>
         <source>All unpromoted achievement progress for the current game will be removed. This cannot be undone.</source>
@@ -14707,10 +14683,6 @@ Lỗi:</translation>
     <message>
         <source>Forces texture upload tracking to be enabled regardless of whether it is needed.</source>
         <translation>Buộc bật theo dõi tải lên họa tiết bất kể có cần thiết hay không.</translation>
-    </message>
-    <message>
-        <source>Forces the use of FIFO over Mailbox presentation, i.e. double buffering instead of triple buffering. Usually results in worse frame pacing.</source>
-        <translation>Buộc dùng FIFO thay cho trình bày Mailbox, tức là đệm đôi thay vì đệm ba. Thường khiến nhịp khung hình kém ổn định hơn.</translation>
     </message>
     <message>
         <source>Forcibly mutes both CD-DA and XA audio from the CD-ROM. Can be used to disable background music in some games.</source>
@@ -15165,6 +15137,10 @@ Hãy kiểm tra tên người dùng và mật khẩu rồi thử lại.</transla
         <translation>Chuỗi của macro {}</translation>
     </message>
     <message>
+        <source>Mailbox Presentation</source>
+        <translation>Hiển thị Mailbox</translation>
+    </message>
+    <message>
         <source>Makes games run closer to their console framerate, at a small cost to performance.</source>
         <translation>Giúp trò chơi chạy gần tốc độ khung hình trên máy chơi game hơn, với một chút tổn thất hiệu suất.</translation>
     </message>
@@ -15379,6 +15355,10 @@ Hãy kiểm tra tên người dùng và mật khẩu rồi thử lại.</transla
     <message>
         <source>Notifications</source>
         <translation>Thông báo</translation>
+    </message>
+    <message>
+        <source>Now</source>
+        <translation>Bây giờ</translation>
     </message>
     <message>
         <source>OK</source>
@@ -15601,8 +15581,24 @@ Hãy kiểm tra tên người dùng và mật khẩu rồi thử lại.</transla
         <translation>Ghi</translation>
     </message>
     <message>
+        <source>Reduces block edges and noise around outlines in supported 24-bit FMVs.</source>
+        <translation>Giảm cạnh khối và nhiễu quanh đường viền trong các video FMV 24 bit được hỗ trợ.</translation>
+    </message>
+    <message>
         <source>Removes the scale of each object&apos;s transform from depth values. Fixes missing geometry in some games, but breaks others. Automatic uses the game database setting.</source>
         <translation>Loại bỏ ảnh hưởng của hệ số co giãn trong phép biến đổi của từng đối tượng khỏi các giá trị độ sâu. Khắc phục hình học bị thiếu trong một số trò chơi, nhưng gây lỗi ở những trò chơi khác. Tự động sẽ dùng cài đặt trong cơ sở dữ liệu trò chơi.</translation>
+    </message>
+    <message>
+        <source>Rewind Here</source>
+        <translation>Tua lại đến đây</translation>
+    </message>
+    <message>
+        <source>Scales 24-bit content, usually FMVs. Edge-Directed smooths diagonal lines. Lanczos preserves fine detail.</source>
+        <translation>Thay đổi kích thước nội dung 24 bit, thường là FMV. Edge-Directed làm mượt đường chéo. Lanczos giữ lại chi tiết nhỏ.</translation>
+    </message>
+    <message>
+        <source>Smooths blocky colour transitions in 24-bit content while preserving sharp outlines.</source>
+        <translation>Làm mượt chuyển tiếp màu dạng khối trong nội dung 24 bit, đồng thời giữ đường viền sắc nét.</translation>
     </message>
     <message>
         <source>{0} inputs, {1} frames</source>
@@ -15655,6 +15651,10 @@ Hãy kiểm tra tên người dùng và mật khẩu rồi thử lại.</transla
     <message>
         <source>Enables an anti-aliasing filter used by the pitch transposer.</source>
         <translation>Bật bộ lọc chống chồng phổ dùng khi chuyển cao độ.</translation>
+    </message>
+    <message>
+        <source>FMV Deblocking</source>
+        <translation>Giảm khối trong FMV</translation>
     </message>
     <message>
         <source>Load Replacements Asynchronously</source>
@@ -15951,10 +15951,6 @@ Hãy kiểm tra tên người dùng và mật khẩu rồi thử lại.</transla
     <message>
         <source>Runahead for Analog Input</source>
         <translation>Chạy trước cho đầu vào analog</translation>
-    </message>
-    <message>
-        <source>Runahead/Rewind</source>
-        <translation>Chạy trước/Tua lại</translation>
     </message>
     <message>
         <source>Runs the game very slightly faster or slower to match your display&apos;s refresh rate when VSync is on. Turn this off with GSync/FreeSync displays.</source>
@@ -16507,10 +16503,6 @@ Hãy kiểm tra tên người dùng và mật khẩu rồi thử lại.</transla
     <message>
         <source>Smooth Scrolling</source>
         <translation>Cuộn mượt</translation>
-    </message>
-    <message>
-        <source>Smooths out blockyness between colour transitions in 24-bit content, usually FMVs.</source>
-        <translation>Làm mượt hiện tượng phân khối giữa các chuyển tiếp màu trong nội dung 24 bit, thường là FMV.</translation>
     </message>
     <message>
         <source>Smooths out the blockiness of magnified textures on 2D objects.</source>
@@ -17121,6 +17113,14 @@ Do you want to {1} anyway?</source>
 Bạn vẫn muốn {1} chứ?</translation>
     </message>
     <message>
+        <source>{0}m {1}s ago</source>
+        <translation>{0} phút {1} giây trước</translation>
+    </message>
+    <message>
+        <source>{:.1f} seconds ago</source>
+        <translation>{:.1f} giây trước</translation>
+    </message>
+    <message>
         <source>{} deleted.</source>
         <translation>Đã xóa {}.</translation>
     </message>
@@ -17429,6 +17429,10 @@ Bạn vẫn muốn {1} chứ?</translation>
     <message>
         <source>VRAM Size:</source>
         <translation>Dung lượng VRAM:</translation>
+    </message>
+    <message>
+        <source>Frame Rate:</source>
+        <translation>Tốc độ khung hình:</translation>
     </message>
     <message>
         <source>Disable Widescreen Rendering</source>
@@ -18521,6 +18525,10 @@ Quét đệ quy mất nhiều thời gian hơn nhưng sẽ phát hiện tệp tr
         <translation>Tự động bật khi bộ đệm độ sâu PGXP được bật.</translation>
     </message>
     <message>
+        <source>Uses %1 when Frame Rate is set to %2.</source>
+        <translation>Dùng %1 khi tốc độ khung hình được đặt thành %2.</translation>
+    </message>
+    <message>
         <source>Enables %1 RAM</source>
         <translation>Bật RAM %1</translation>
     </message>
@@ -18910,6 +18918,10 @@ Quét đệ quy mất nhiều thời gian hơn nhưng sẽ phát hiện tệp tr
         <translation>Buộc 4:3 cho FMV</translation>
     </message>
     <message>
+        <source>FMV Deblocking</source>
+        <translation>Giảm khối trong FMV</translation>
+    </message>
+    <message>
         <source>FMV Chroma Smoothing</source>
         <translation>Làm mịn sắc độ FMV</translation>
     </message>
@@ -18968,10 +18980,6 @@ Quét đệ quy mất nhiều thời gian hơn nhưng sẽ phát hiện tệp tr
     <message>
         <source>Bottom:</source>
         <translation>Dưới:</translation>
-    </message>
-    <message>
-        <source>Disable Mailbox Presentation</source>
-        <translation>Tắt chế độ hiển thị Mailbox</translation>
     </message>
     <message>
         <source>Use Blit Swap Chain</source>
@@ -19366,10 +19374,6 @@ Quét đệ quy mất nhiều thời gian hơn nhưng sẽ phát hiện tệp tr
         <translation>Co giãn FMV</translation>
     </message>
     <message>
-        <source>Determines the scaling algorithm used when 24-bit content is active, typically FMVs.</source>
-        <translation>Quyết định thuật toán co giãn khi nội dung 24 bit đang hoạt động, thường là FMV.</translation>
-    </message>
-    <message>
         <source>Unchecked</source>
         <translation>Chưa chọn</translation>
     </message>
@@ -19392,10 +19396,6 @@ Quét đệ quy mất nhiều thời gian hơn nhưng sẽ phát hiện tệp tr
     <message>
         <source>Switches back to 4:3 display aspect ratio when displaying 24-bit content, usually FMVs.</source>
         <translation>Chuyển về tỉ lệ khung hình hiển thị 4:3 khi hiển thị nội dung 24 bit, thường là FMV.</translation>
-    </message>
-    <message>
-        <source>Smooths out blockyness between colour transitions in 24-bit content, usually FMVs.</source>
-        <translation>Làm mịn các ô vuông giữa những vùng chuyển màu trong nội dung 24 bit, thường là FMV.</translation>
     </message>
     <message>
         <source>Rounds texture coordinates instead of flooring when upscaling. Can fix misaligned textures in some games, but break others, and is incompatible with texture filtering.</source>
@@ -19444,10 +19444,6 @@ Quét đệ quy mất nhiều thời gian hơn nhưng sẽ phát hiện tệp tr
     <message>
         <source>Enables manual fine cropping of the display area, while preserving the aspect ratio of the image. Useful for removing black borders in certain games.</source>
         <translation>Cho phép cắt xén tinh chỉnh thủ công vùng hiển thị đồng thời giữ tỉ lệ khung hình. Hữu ích để loại bỏ viền đen trong một số trò chơi.</translation>
-    </message>
-    <message>
-        <source>Forces the use of FIFO over Mailbox presentation, i.e. double buffering instead of triple buffering. Usually results in worse frame pacing.</source>
-        <translation>Buộc dùng FIFO thay cho chế độ hiển thị Mailbox, tức là bộ đệm kép thay cho bộ đệm ba. Thường khiến nhịp khung hình kém hơn.</translation>
     </message>
     <message>
         <source>Uses a blit presentation model instead of flipping when using the Direct3D 11 renderer. This usually results in slower performance, but may be required for some streaming applications, or to uncap framerates on some systems.</source>
@@ -19568,6 +19564,18 @@ Quét đệ quy mất nhiều thời gian hơn nhưng sẽ phát hiện tệp tr
     <message>
         <source>CPU Mode</source>
         <translation>Chế độ CPU</translation>
+    </message>
+    <message>
+        <source>Scales 24-bit content, usually FMVs. Edge-Directed smooths diagonal lines. Lanczos preserves fine detail.</source>
+        <translation>Thay đổi kích thước nội dung 24 bit, thường là FMV. Edge-Directed làm mượt đường chéo. Lanczos giữ lại chi tiết nhỏ.</translation>
+    </message>
+    <message>
+        <source>Reduces block edges and noise around outlines in supported 24-bit FMVs.</source>
+        <translation>Giảm cạnh khối và nhiễu quanh đường viền trong các video FMV 24 bit được hỗ trợ.</translation>
+    </message>
+    <message>
+        <source>Smooths blocky colour transitions in 24-bit content while preserving sharp outlines.</source>
+        <translation>Làm mượt chuyển tiếp màu dạng khối trong nội dung 24 bit, đồng thời giữ đường viền sắc nét.</translation>
     </message>
     <message>
         <source>Uses PGXP for all instructions, not just memory operations. Required for PGXP to correct wobble in some games, but has a high performance cost. Automatic enables it only for games that require it according to the game database.</source>
@@ -20074,12 +20082,24 @@ Quét đệ quy mất nhiều thời gian hơn nhưng sẽ phát hiện tệp tr
         <translation>Chuyển sang đĩa tiếp theo</translation>
     </message>
     <message>
-        <source>Rewind</source>
-        <translation>Tua lại</translation>
+        <source>Rewind (Hold)</source>
+        <translation>Tua lại (giữ)</translation>
+    </message>
+    <message>
+        <source>Open Rewind Menu</source>
+        <translation>Mở menu tua lại</translation>
     </message>
     <message>
         <source>Frame Step</source>
         <translation>Tiến một khung hình</translation>
+    </message>
+    <message>
+        <source>Toggle Cheats</source>
+        <translation>Bật/tắt mã gian lận</translation>
+    </message>
+    <message>
+        <source>No cheats are enabled.</source>
+        <translation>Không có mã gian lận nào được bật.</translation>
     </message>
     <message>
         <source>Toggle Media Capture</source>
@@ -24055,8 +24075,8 @@ Lỗi: {1}</translation>
         <translation>Tua lại bị tắt khi chế độ an toàn được bật.</translation>
     </message>
     <message>
-        <source>Rewinding is disabled while runahead is enabled.</source>
-        <translation>Tính năng tua lại bị tắt khi tính năng chạy trước đang bật.</translation>
+        <source>Rewind states could not be allocated.</source>
+        <translation>Không thể cấp phát trạng thái tua lại.</translation>
     </message>
     <message>
         <source>Rewinding is not enabled.</source>
@@ -26153,6 +26173,16 @@ Bạn có muốn tạo thư mục này không?</translation>
         <translation>PAL (50 Hz)</translation>
     </message>
     <message>
+        <source>NTSC (120 Hz)</source>
+        <comment>ForceVideoTiming</comment>
+        <translation>NTSC (120 Hz)</translation>
+    </message>
+    <message>
+        <source>PAL (100 Hz)</source>
+        <comment>ForceVideoTiming</comment>
+        <translation>PAL (100 Hz)</translation>
+    </message>
+    <message>
         <source>Nearest-Neighbor</source>
         <comment>DisplayScalingMode</comment>
         <translation>Láng giềng gần nhất</translation>
@@ -26188,6 +26218,11 @@ Bạn có muốn tạo thư mục này không?</translation>
         <translation>Lanczos (Sắc nét)</translation>
     </message>
     <message>
+        <source>Edge-Directed</source>
+        <comment>DisplayScalingMode</comment>
+        <translation>Edge-Directed</translation>
+    </message>
+    <message>
         <source>Automatic</source>
         <comment>SettingOverrideMode</comment>
         <translation>Tự động</translation>
@@ -26201,21 +26236,6 @@ Bạn có muốn tạo thư mục này không?</translation>
         <source>Disabled</source>
         <comment>SettingOverrideMode</comment>
         <translation>Đã tắt</translation>
-    </message>
-    <message>
-        <source>Automatic</source>
-        <comment>DisplayExclusiveFullscreenControl</comment>
-        <translation>Tự động</translation>
-    </message>
-    <message>
-        <source>Disallowed</source>
-        <comment>DisplayExclusiveFullscreenControl</comment>
-        <translation>Không cho phép</translation>
-    </message>
-    <message>
-        <source>Allowed</source>
-        <comment>DisplayExclusiveFullscreenControl</comment>
-        <translation>Cho phép</translation>
     </message>
     <message>
         <source>Screen Resolution</source>
@@ -27255,10 +27275,6 @@ Mã được tạo %2</translation>
         <translation>Đã tắt tua lại</translation>
     </message>
     <message>
-        <source>Failed to allocate rewind states: {}</source>
-        <translation>Không thể cấp phát trạng thái tua lại: {}</translation>
-    </message>
-    <message>
         <source>Rewind buffer size is too small to hold a single save state.</source>
         <translation>Bộ đệm tua lại quá nhỏ để chứa một trạng thái lưu.</translation>
     </message>
@@ -27614,6 +27630,10 @@ Bạn phải lưu vào thẻ nhớ và đặt lại trò chơi để xóa mọi 
         <translation>Đã tắt bộ nhớ đệm họa tiết GPU.</translation>
     </message>
     <message>
+        <source>FMV deblocking disabled.</source>
+        <translation>Đã tắt giảm khối trong FMV.</translation>
+    </message>
+    <message>
         <source>FMV chroma smoothing disabled.</source>
         <translation>Đã tắt làm mịn sắc độ FMV.</translation>
     </message>
@@ -27722,6 +27742,10 @@ Bạn phải lưu vào thẻ nhớ và đặt lại trò chơi để xóa mọi 
         <translation>Đang bật một hoặc nhiều cài đặt không an toàn.</translation>
     </message>
     <message>
+        <source>Rewind/Runahead Disabled</source>
+        <translation>Đã tắt tua lại/Runahead</translation>
+    </message>
+    <message>
         <source>Failed to save resume state: {}</source>
         <translation>Không thể lưu trạng thái tiếp tục: {}</translation>
     </message>
@@ -27796,14 +27820,6 @@ This may be due to your GPU not supporting the chosen renderer ({1}), or because
 {0}
 
 Có thể do GPU của bạn không hỗ trợ bộ kết xuất đã chọn ({1}) hoặc trình điều khiển đồ họa cần được cập nhật.</translation>
-    </message>
-    <message>
-        <source>Rewind has been disabled.</source>
-        <translation>Đã tắt tua lại.</translation>
-    </message>
-    <message>
-        <source>Rewind and runahead cannot be used at the same time.</source>
-        <translation>Không thể dùng tua lại và chạy trước cùng lúc.</translation>
     </message>
 </context>
 <context>

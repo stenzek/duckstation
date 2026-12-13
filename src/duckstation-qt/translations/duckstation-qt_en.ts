@@ -238,17 +238,10 @@
 <context>
     <name>EmulationSettingsWidget</name>
     <message numerus="yes">
-        <source>Rewind for %n frame(s), lasting %1 second(s) will require %2 of RAM and %3 of VRAM.</source>
+        <source>A %1MB rewind buffer holds %n state(s), allowing you to rewind up to %2 second(s).</source>
         <translation>
-            <numerusform>Rewind for %n frame, lasting %1 second(s) will require %2 of RAM and %3 of VRAM.</numerusform>
-            <numerusform>Rewind for %n frames, lasting %1 second(s) will require %2 of RAM and %3 of VRAM.</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>Rewind for %n frame(s), lasting %1 second(s) will require %2 of RAM.</source>
-        <translation>
-            <numerusform>Rewind for %n frame, lasting %1 second(s) will require %2 of RAM.</numerusform>
-            <numerusform>Rewind for %n frames, lasting %1 second(s) will require %2 of RAM.</numerusform>
+            <numerusform>A %1MB rewind buffer holds %n state, allowing you to rewind up to %2 second(s).</numerusform>
+            <numerusform>A %1MB rewind buffer holds %n states, allowing you to rewind up to %2 second(s).</numerusform>
         </translation>
     </message>
 </context>

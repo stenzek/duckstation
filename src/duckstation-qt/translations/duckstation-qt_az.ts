@@ -2652,6 +2652,11 @@ Cari bağlama: %s</translation>
         <translation>Düymələrin Ölçüsünü Dəyiş</translation>
     </message>
     <message>
+        <source>Tap a button to resize it.</source>
+        <comment>touchscreen_controller_resize_hint</comment>
+        <translation>Ölçüsünü dəyişmək üçün düyməyə toxunun.</translation>
+    </message>
+    <message>
         <source>Exit Editor</source>
         <comment>touchscreen_controller_exit_editor</comment>
         <translation>Redaktordan çıx</translation>
@@ -2720,6 +2725,11 @@ Cari bağlama: %s</translation>
         <source>Rewind</source>
         <comment>emulation_menu_rewind</comment>
         <translation>Geriyə Çək</translation>
+    </message>
+    <message>
+        <source>Now</source>
+        <comment>emulation_menu_rewind_now</comment>
+        <translation>İndi</translation>
     </message>
     <message>
         <source>No rewind states are available.</source>
@@ -4717,19 +4727,9 @@ Cari bağlama: %s</translation>
         <translation>Buraya Geri Sar</translation>
     </message>
     <message>
-        <source>State %1$d of %2$d</source>
-        <comment>emulation_menu_rewind_position</comment>
-        <translation>Vəziyyət %1$d / %2$d</translation>
-    </message>
-    <message>
         <source>-%1$s</source>
         <comment>emulation_menu_rewind_seconds_behind</comment>
         <translation>-%1$s</translation>
-    </message>
-    <message>
-        <source>Latest</source>
-        <comment>emulation_menu_rewind_latest</comment>
-        <translation>Ən Son</translation>
     </message>
     <message>
         <source>Restart Game</source>
@@ -6128,6 +6128,16 @@ Davam etmək istədiyinizə əminsiniz?</translation>
         <translation>En-boy nisbətini saxlayaraq görüntü sahəsini əl ilə dəqiq qırpmağa imkan verir. Qara kənarları silmək üçün faydalıdır.</translation>
     </message>
     <message>
+        <source>Mailbox Presentation</source>
+        <comment>settings_mailbox_presentation</comment>
+        <translation>Mailbox təqdimatı</translation>
+    </message>
+    <message>
+        <source>Controls whether Mailbox (triple-buffered) or FIFO (double-buffered) presentation is used when VSync is enabled. Automatic uses FIFO when syncing to the host refresh rate, and Mailbox otherwise.</source>
+        <comment>settings_summary_mailbox_presentation</comment>
+        <translation>Şaquli sinxronizasiya aktiv olduqda Mailbox (üçqat buferləmə) və ya FIFO (ikiqat buferləmə) təqdimatının istifadə olunmasını müəyyən edir. Avtomatik rejim əsas sistemin yeniləmə tezliyinə sinxronlaşarkən FIFO, digər hallarda isə Mailbox istifadə edir.</translation>
+    </message>
+    <message>
         <source>Minimal Output Latency</source>
         <comment>settings_output_latency_minimal</comment>
         <translation>Ən aşağı çıxış gecikməsi</translation>
@@ -6754,6 +6764,16 @@ Bin formatında olan çoxcığırlı oyunları başlatmaq üçün cığır cədv
         <source>Frame Rate</source>
         <comment>settings_frame_rate</comment>
         <translation>Kadr tezliyi</translation>
+    </message>
+    <message>
+        <source>FMV Deblocking</source>
+        <comment>settings_deblocking_24_bit</comment>
+        <translation>FMV bloklarının azaldılması</translation>
+    </message>
+    <message>
+        <source>Reduces block edges and noise around outlines in supported 24-bit FMVs.</source>
+        <comment>settings_summary_deblocking_24_bit</comment>
+        <translation>Dəstəklənən 24 bitlik FMV-lərdə blok kənarlarını və konturların ətrafındakı küyü azaldır.</translation>
     </message>
     <message>
         <source>Downsampling Display Scale</source>
@@ -8480,16 +8500,6 @@ Would you like to import one now?</source>
         <translation>Hər kadrı göstərməzdən əvvəl gözləmə vaxtı, millisaniyə ilə.</translation>
     </message>
     <message>
-        <source>Disable Mailbox Presentation</source>
-        <comment>settings_disable_mailbox_presentation</comment>
-        <translation>Mailbox göstərim rejimini söndür</translation>
-    </message>
-    <message>
-        <source>Forces the use of FIFO over mailbox presentation, which may be needed for some drivers.</source>
-        <comment>settings_summary_disable_mailbox_presentation</comment>
-        <translation>Kadrları göstərmək üçün Mailbox əvəzinə FIFO rejimindən istifadəni məcburi edir. Bəzi drayverlər üçün lazım ola bilər.</translation>
-    </message>
-    <message>
         <source>Time Stretching</source>
         <comment>settings_category_time_stretching</comment>
         <translation>Səs tempinin tənzimlənməsi</translation>
@@ -10143,10 +10153,6 @@ Bu hiyləni istifadə etsəniz, gözlənildiyi kimi işləməyəcək. Davam etm�
         <translation>Kadr Tezliyi</translation>
     </message>
     <message>
-        <source>Utilizes the chosen frame timing regardless of the active region. This feature can be used to force PAL games to run at 60Hz and NTSC games to run at 50Hz. For most games which have a speed tied to the framerate, this will result in the game running approximately 17% faster or slower. For variable frame rate games, it may not affect the speed.</source>
-        <translation>Aktiv bölgədən asılı olmayaraq seçilmiş kadr zamanlamasından istifadə edir. Bu funksiya PAL oyunlarını 60 Hz, NTSC oyunlarını isə 50 Hz tezlikdə işləməyə məcbur edə bilər. Sürəti kadr tezliyindən asılı olan əksər oyunlar təxminən 17% daha sürətli və ya yavaş işləyəcək. Kadr tezliyi dəyişkən olan oyunların sürətinə təsir etməyə bilər.</translation>
-    </message>
-    <message>
         <source>Unchecked</source>
         <translation>Seçilməyib</translation>
     </message>
@@ -10205,6 +10211,10 @@ Bu hiyləni istifadə etsəniz, gözlənildiyi kimi işləməyəcək. Davam etm�
     <message>
         <source>Overclocking Percentage</source>
         <translation>Takt tezliyi faizi</translation>
+    </message>
+    <message>
+        <source>Utilizes the chosen frame timing regardless of the active region. This feature can be used to force PAL games to run at 60Hz and NTSC games to run at 50Hz. For most games which have a speed tied to the framerate, this will result in the game running approximately 17% faster or slower. For variable frame rate games, it may not affect the speed. The 120Hz and 100Hz options double the rate of the video timers, most games must be patched to run at this speed.</source>
+        <translation>Aktiv bölgədən asılı olmayaraq seçilmiş kadr zamanlamasından istifadə edir. Bu xüsusiyyət PAL oyunlarını 60 Hz, NTSC oyunlarını isə 50 Hz tezliyində işlətməyə məcbur edə bilər. Sürəti kadr tezliyinə bağlı olan oyunların çoxu təxminən 17% daha sürətli və ya yavaş işləyəcək. Dəyişən kadr tezlikli oyunlarda sürətə təsir etməyə bilər. 120 Hz və 100 Hz seçimləri video taymerlərinin tezliyini ikiqat artırır; oyunların çoxunun bu sürətdə işləməsi üçün yamaq tələb olunur.</translation>
     </message>
     <message>
         <source>100%</source>
@@ -12707,6 +12717,10 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation> millisaniyə</translation>
     </message>
     <message>
+        <source>Mailbox Presentation:</source>
+        <translation>Mailbox təqdimatı:</translation>
+    </message>
+    <message>
         <source>Rewind</source>
         <translation>Geriyə Çək</translation>
     </message>
@@ -12723,10 +12737,6 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation> MB</translation>
     </message>
     <message>
-        <source> Frames</source>
-        <translation> kadr</translation>
-    </message>
-    <message>
         <source>Rewind Buffer Size:</source>
         <translation>Geri çəkiliş buferinin ölçüsü:</translation>
     </message>
@@ -12737,10 +12747,6 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     <message>
         <source>Enable Rewinding</source>
         <translation>Geri Çəkilişi Qoş</translation>
-    </message>
-    <message>
-        <source>Use Software Renderer (Low VRAM Mode)</source>
-        <translation>Yazılımlı işlənişçidən istifadə et (az VRAM sərfiyyatı)</translation>
     </message>
     <message>
         <source>Runahead</source>
@@ -12867,54 +12873,47 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>Geri Çəkiliş</translation>
     </message>
     <message>
-        <source>&lt;b&gt;Enable Rewinding:&lt;/b&gt; Saves state periodically so you can rewind any mistakes while playing.&lt;br&gt; &lt;b&gt;Rewind Save Frequency:&lt;/b&gt; How often a rewind state will be created. Higher frequencies have greater system requirements.&lt;br&gt; &lt;b&gt;Rewind Buffer Size:&lt;/b&gt; How many saves will be kept for rewinding. Higher values have greater memory requirements.</source>
-        <translation>&lt;b&gt;Geri çəkilişi qoş:&lt;/b&gt; Oyun zamanı səhvləri düzəltmək üçün geriyə qayıda biləsiniz deyə, oyunun durumunu vaxtaşırı saxlayır.&lt;br&gt; &lt;b&gt;Geri çəkiliş tezliyi:&lt;/b&gt; Geri çəkiliş durumunun nə qədər tez-tez yaradılacağını müəyyən edir. Daha yüksək tezlik daha çox sistem resursu tələb edir.&lt;br&gt; &lt;b&gt;Geri çəkiliş buferinin ölçüsü:&lt;/b&gt; Geri çəkiliş üçün neçə durumun saxlanacağını müəyyən edir. Daha böyük dəyər daha çox yaddaş tələb edir.</translation>
-    </message>
-    <message>
-        <source>Uses the software renderer when creating rewind states to prevent additional VRAM usage. Especially useful when upscaling, as this will significantly reduce the system requirements for rewinding.</source>
-        <translation>Əlavə VRAM sərfiyyatının qarşısını almaq üçün geri çəkiliş durumlarını yazılımlı işlənişçi ilə yaradır. Bu, xüsusilə görüntünün ayırdetməsi artırıldıqda faydalıdır, çünki geri çəkilişin sistem tələblərini xeyli azaldır.</translation>
-    </message>
-    <message numerus="yes">
-        <source>Rewind for %n frame(s), lasting %1 second(s) will require %2 of RAM and %3 of VRAM.</source>
-        <translation>
-            <numerusform>%n kadr (%1 saniyə) geri çəkilmək üçün %2 RAM və %3 VRAM tələb olunur.</numerusform>
-            <numerusform>%n kadr (%1 saniyə) geri çəkilmək üçün %2 RAM və %3 VRAM tələb olunur.</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>Rewind for %n frame(s), lasting %1 second(s) will require %2 of RAM.</source>
-        <translation>
-            <numerusform>%n kadr (%1 saniyə) geri çəkilmək üçün %2 RAM tələb olunur.</numerusform>
-            <numerusform>%n kadr (%1 saniyə) geri çəkilmək üçün %2 RAM tələb olunur.</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>Rewind is disabled because runahead is enabled. Runahead will significantly increase system requirements.</source>
-        <translation>Önə atlayış qoşulduğu üçün geri çəkiliş söndürülüb. Önə atlayış sistem tələblərini xeyli artırır.</translation>
-    </message>
-    <message>
         <source>Saves state periodically so you can rewind any mistakes while playing.</source>
         <translation>Oyun zamanı səhv etdikdə geri qayıda biləsiniz deyə, durumu vaxtaşırı saxlayır.</translation>
+    </message>
+    <message>
+        <source>Mailbox Presentation</source>
+        <translation>Mailbox təqdimatı</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>Avtomatik</translation>
+    </message>
+    <message>
+        <source>Controls whether Mailbox (triple-buffered) or FIFO (double-buffered) presentation is used when VSync is enabled. Automatic uses FIFO when syncing to the host refresh rate, and Mailbox otherwise. Enabling Mailbox can avoid frame rate drops on slower GPUs, while disabling it always uses FIFO.</source>
+        <translation>Şaquli sinxronizasiya aktiv olduqda Mailbox (üçqat buferləmə) və ya FIFO (ikiqat buferləmə) təqdimatının istifadə olunmasını müəyyən edir. Avtomatik rejim əsas sistemin yeniləmə tezliyinə sinxronlaşarkən FIFO, digər hallarda isə Mailbox istifadə edir. Mailbox-u aktivləşdirmək daha yavaş GPU-larda kadr tezliyinin düşməsinin qarşısını ala bilər; söndürüldükdə həmişə FIFO istifadə olunur.</translation>
+    </message>
+    <message>
+        <source>Rewind Save Frequency</source>
+        <translation>Geri çəkiliş üçün saxlama tezliyi</translation>
     </message>
     <message>
         <source>How often a rewind state will be created. Higher frequencies have greater system requirements.</source>
         <translation>Geri çəkiliş durumunun nə qədər tez-tez yaradılacağını müəyyən edir. Daha yüksək tezlik daha çox sistem resursu tələb edir.</translation>
     </message>
     <message>
+        <source>Rewind Buffer Size</source>
+        <translation>Geri çəkiliş buferinin ölçüsü</translation>
+    </message>
+    <message>
         <source>How much memory will be reserved for rewind states. Determines how far back you can rewind.</source>
         <translation>Geri çəkiliş durumları üçün ayrılacaq yaddaş miqdarı. Nə qədər geriyə çəkilə biləcəyinizi təyin edir.</translation>
     </message>
-    <message>
+    <message numerus="yes">
         <source>A %1MB rewind buffer holds %n state(s), allowing you to rewind up to %2 second(s).</source>
-        <translation>%1 MB-lıq geri çəkiliş buferi %n durum saxlayır və %2 saniyəyədək geri çəkilməyə imkan verir.</translation>
+        <translation>
+            <numerusform>%1 MB-lıq geri çəkiliş buferi %n durum saxlayır və %2 saniyəyədək geri çəkilməyə imkan verir.</numerusform>
+            <numerusform>%1 MB-lıq geri çəkiliş buferi %n durum saxlayır və %2 saniyəyədək geri çəkilməyə imkan verir.</numerusform>
+        </translation>
     </message>
     <message>
         <source>The rewind buffer is too small to hold a single state.</source>
         <translation>Geri çəkiliş buferi bir durum qorunuşunu belə saxlamaq üçün çox kiçikdir.</translation>
-    </message>
-    <message>
-        <source>A {0} MB rewind buffer holds {1} states, allowing you to rewind up to {2:.2f} seconds.</source>
-        <translation>{0} MB geri çəkiliş buferi {1} durum tutur və {2:.2f} saniyəyədək geriyə çəkilməyə imkan verir.</translation>
     </message>
     <message>
         <source>Simulates the system ahead of time and rolls back/replays to reduce input lag. Very high system requirements.</source>
@@ -13055,10 +13054,6 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>%.2f saniyə</translation>
     </message>
     <message>
-        <source>%d Frames</source>
-        <translation>%d kadr</translation>
-    </message>
-    <message>
         <source>%d cycles</source>
         <translation>%d takt</translation>
     </message>
@@ -13077,6 +13072,14 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     <message>
         <source>-</source>
         <translation>-</translation>
+    </message>
+    <message>
+        <source>-{0}m {1}s</source>
+        <translation>-{0} dəq {1} san</translation>
+    </message>
+    <message>
+        <source>-{:.1f}s</source>
+        <translation>-{:.1f} san</translation>
     </message>
     <message>
         <source>1 Frame</source>
@@ -13185,6 +13188,10 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     <message>
         <source>A cover already exists for this game. Are you sure that you want to overwrite it?</source>
         <translation>Bu oyunun üz qabığı artıq var. Üzərinə yazmaq istədiyinizə əminsiniz?</translation>
+    </message>
+    <message>
+        <source>A {0} MB rewind buffer holds {1} states, allowing you to rewind up to {2:.2f} seconds.</source>
+        <translation>{0} MB geri çəkiliş buferi {1} durum tutur və {2:.2f} saniyəyədək geriyə çəkilməyə imkan verir.</translation>
     </message>
     <message>
         <source>AMOLED</source>
@@ -13467,6 +13474,10 @@ Bu əməliyyatı geri qaytarmaq olmaz.</translation>
         <translation>Bufer Ölçüsü</translation>
     </message>
     <message>
+        <source>CD Audio Volume</source>
+        <translation>CD səsinin səviyyəsi</translation>
+    </message>
+    <message>
         <source>CD-ROM Emulation</source>
         <translation>CD-ROM Yamsılanışı</translation>
     </message>
@@ -13651,6 +13662,10 @@ Bu əməliyyatı geri qaytarmaq olmaz.</translation>
         <translation>Ardıcıllıqları birləşdirmək üçün ən yaxşı nöqtənin axtarıldığı intervalın genişliyini müəyyən edir.</translation>
     </message>
     <message>
+        <source>Controls the volume of CD-DA and XA audio from the CD-ROM, relative to the rest of the game&apos;s audio.</source>
+        <translation>CD-ROM-dan oxunan CD-DA və XA səsinin səviyyəsini oyunun qalan səslərinə nisbətən tənzimləyir.</translation>
+    </message>
+    <message>
         <source>Controls the volume of sound effects played by the Big Picture UI and achievement notifications.</source>
         <translation>Böyük Görüntü interfeysinin və uğur bildirişlərinin səs effektlərinin ucalığını tənzimləyir.</translation>
     </message>
@@ -13661,6 +13676,10 @@ Bu əməliyyatı geri qaytarmaq olmaz.</translation>
     <message>
         <source>Controls the volume of the audio played on the host.</source>
         <translation>Cihazda səslənən səsin ucalığını tənzimləyir.</translation>
+    </message>
+    <message>
+        <source>Controls whether Mailbox (triple-buffered) or FIFO (double-buffered) presentation is used when VSync is enabled. Automatic uses FIFO when syncing to the host refresh rate, and Mailbox otherwise.</source>
+        <translation>Şaquli sinxronizasiya aktiv olduqda Mailbox (üçqat buferləmə) və ya FIFO (ikiqat buferləmə) təqdimatının istifadə olunmasını müəyyən edir. Avtomatik rejim əsas sistemin yeniləmə tezliyinə sinxronlaşarkən FIFO, digər hallarda isə Mailbox istifadə edir.</translation>
     </message>
     <message>
         <source>Copies a BIOS image to the configured global BIOS directory.</source>
@@ -13895,10 +13914,6 @@ Bu əməliyyatı geri qaytarmaq olmaz.</translation>
         <translation>Yamsılanmış TV ekranının dönüşünü bəlirləyir.</translation>
     </message>
     <message>
-        <source>Determines the scaling algorithm used when 24-bit content is active, typically FMVs.</source>
-        <translation>24 bitlik görüntü, adətən tamhərəkətli video (FMV), göstərilərkən istifadə edilən miqyaslama alqoritmini müəyyən edir.</translation>
-    </message>
-    <message>
         <source>Determines the size of screenshots created by DuckStation.</source>
         <translation>DuckStation-ın yaratdığı ekran görüntülərinin ölçüsünü müəyyən edir.</translation>
     </message>
@@ -13909,10 +13924,6 @@ Bu əməliyyatı geri qaytarmaq olmaz.</translation>
     <message>
         <source>Device Settings</source>
         <translation>Qurğu Quruluşları</translation>
-    </message>
-    <message>
-        <source>Disable Mailbox Presentation</source>
-        <translation>Mailbox göstərim rejimini söndür</translation>
     </message>
     <message>
         <source>Disable Speedup on MDEC</source>
@@ -14303,10 +14314,6 @@ Xəta:</translation>
     <message>
         <source>Forces texture upload tracking to be enabled regardless of whether it is needed.</source>
         <translation>Lazım olub-olmamasından asılı olmayaraq, tekstura yükləmələrinin izlənməsini məcburi qoşur.</translation>
-    </message>
-    <message>
-        <source>Forces the use of FIFO over Mailbox presentation, i.e. double buffering instead of triple buffering. Usually results in worse frame pacing.</source>
-        <translation>Kadrlar göstərilərkən Mailbox əvəzinə FIFO-nu, yəni üçqat buferləmə əvəzinə ikiqat buferləməni məcburi tətbiq edir. Bu, adətən kadr tempini pisləşdirir.</translation>
     </message>
     <message>
         <source>Forcibly mutes both CD-DA and XA audio from the CD-ROM. Can be used to disable background music in some games.</source>
@@ -14701,6 +14708,10 @@ Xəta: {}
         <translation>{} nömrəli makronun ardıcıllığı</translation>
     </message>
     <message>
+        <source>Mailbox Presentation</source>
+        <translation>Mailbox təqdimatı</translation>
+    </message>
+    <message>
         <source>Makes games run closer to their console framerate, at a small cost to performance.</source>
         <translation>Performansı bir qədər azaldır, amma oyunların kadr tezliyini konsoldakı dəyərə yaxınlaşdırır.</translation>
     </message>
@@ -14871,6 +14882,10 @@ Xəta: {}
     <message>
         <source>Not Scanning Subdirectories</source>
         <translation>Alt qovluqlar yoxlanılmır</translation>
+    </message>
+    <message>
+        <source>Now</source>
+        <translation>İndi</translation>
     </message>
     <message>
         <source>OK</source>
@@ -15109,6 +15124,10 @@ Xəta: {}
         <translation>Yaddaş ötürmələri zamanı kəsr hissəsini qorumağa çalışaraq poliqonların titrəməsini azaldır.</translation>
     </message>
     <message>
+        <source>Reduces block edges and noise around outlines in supported 24-bit FMVs.</source>
+        <translation>Dəstəklənən 24 bitlik FMV-lərdə blok kənarlarını və konturların ətrafındakı küyü azaldır.</translation>
+    </message>
+    <message>
         <source>Reduces hitches in emulation by reading/decompressing CD data asynchronously on a worker thread.</source>
         <translation>CD məlumatlarını işçi axınında asinxron oxuyur və sıxılmadan çıxarır. Bu, yamsılanış zamanı ilişmələri azaldır.</translation>
     </message>
@@ -15253,8 +15272,8 @@ Xəta: {}
         <translation>Geri çəkiliş buferinin ölçüsü</translation>
     </message>
     <message>
-        <source>Rewind states could not be allocated.</source>
-        <translation>Geri çəkiliş durumları üçün yaddaş ayrıla bilmədi.</translation>
+        <source>Rewind Here</source>
+        <translation>Buraya qədər geri çək</translation>
     </message>
     <message>
         <source>Rewind Save Frequency</source>
@@ -15283,10 +15302,6 @@ Xəta: {}
     <message>
         <source>Runahead for Analog Input</source>
         <translation>Analoq giriş üçün önə atlayış</translation>
-    </message>
-    <message>
-        <source>Runahead/Rewind</source>
-        <translation>Önə Atlayış/Geri Çəkiliş</translation>
     </message>
     <message>
         <source>Runs the game very slightly faster or slower to match your display&apos;s refresh rate when VSync is on. Turn this off with GSync/FreeSync displays.</source>
@@ -15347,6 +15362,10 @@ Xəta: {}
     <message>
         <source>Scaled Interlacing</source>
         <translation>Miqyaslanan sətirarası işləniş</translation>
+    </message>
+    <message>
+        <source>Scales 24-bit content, usually FMVs. Edge-Directed smooths diagonal lines. Lanczos preserves fine detail.</source>
+        <translation>Adətən FMV olan 24 bitlik məzmunu miqyaslandırır. Edge-Directed diaqonal xətləri hamarlayır. Lanczos incə detalları qoruyur.</translation>
     </message>
     <message>
         <source>Scales line skipping in interlaced rendering to the internal resolution, making it less noticeable. Usually safe to enable.</source>
@@ -15717,10 +15736,6 @@ Xəta: {}
         <translation>Rəvan sürüşdürmə</translation>
     </message>
     <message>
-        <source>Smooths out blockyness between colour transitions in 24-bit content, usually FMVs.</source>
-        <translation>24 bitlik görüntüdə, adətən tamhərəkətli videolarda (FMV), rəng keçidlərinin bloklu görünüşünü yumşaldır.</translation>
-    </message>
-    <message>
         <source>Smooths out the blockiness of magnified textures on 2D objects.</source>
         <translation>2D obyektlərin böyüdülmüş teksturalarının bloklu görünüşünü yumşaldır.</translation>
     </message>
@@ -15815,10 +15830,6 @@ Xəta: {}
     <message>
         <source>Start the console without any disc inserted.</source>
         <translation>Taxılı disk olmadan konsolu başlat.</translation>
-    </message>
-    <message>
-        <source>State {0} of {1} (frame {2})</source>
-        <translation>Durum {0} / {1} (kadr {2})</translation>
     </message>
     <message>
         <source>Stores the current settings to a controller preset.</source>
@@ -16153,6 +16164,14 @@ Yenə də «{0}» əməliyyatını yerinə yetirmək istəyirsiniz?</translation
         <translation>söndürmək</translation>
     </message>
     <message>
+        <source>{0}m {1}s ago</source>
+        <translation>{0} dəq {1} san əvvəl</translation>
+    </message>
+    <message>
+        <source>{:.1f} seconds ago</source>
+        <translation>{:.1f} saniyə əvvəl</translation>
+    </message>
+    <message>
         <source>{} deleted.</source>
         <translation>{} silinib.</translation>
     </message>
@@ -16423,6 +16442,10 @@ Durum qorunuşunu silib oyunu yenə də başlatmaq istəyirsiniz?</translation>
     <message>
         <source>Error Message Duration</source>
         <translation>Xəta mesajının müddəti</translation>
+    </message>
+    <message>
+        <source>FMV Deblocking</source>
+        <translation>FMV bloklarının azaldılması</translation>
     </message>
     <message>
         <source>Failed to load resume save state info.</source>
@@ -16725,22 +16748,6 @@ Durum qorunuşunu silib oyunu yenə də başlatmaq istəyirsiniz?</translation>
         <translation>Oyunu Yenidən Başlat</translation>
     </message>
     <message>
-        <source>Rewind Save Slots</source>
-        <translation>Geri çəkiliş üçün saxlama yuvaları</translation>
-    </message>
-    <message>
-        <source>Rewind for {0} frames, lasting {1:.2f} seconds will require {2} of RAM and {3} of VRAM.</source>
-        <translation>{0} kadr ({1:.2f} saniyə) geri çəkilmək üçün {2} RAM və {3} VRAM tələb olunur.</translation>
-    </message>
-    <message>
-        <source>Rewind for {0} frames, lasting {1:.2f} seconds will require {2} of RAM.</source>
-        <translation>{0} kadr ({1:.2f} saniyə) geri çəkilmək üçün {2} RAM tələb olunur.</translation>
-    </message>
-    <message>
-        <source>Rewind is disabled because runahead is enabled. Runahead will significantly increase system requirements.</source>
-        <translation>Önə atlayış qoşulduğu üçün geri çəkiliş söndürülüb. Önə atlayış sistem tələblərini xeyli artırır.</translation>
-    </message>
-    <message>
         <source>SDL Persistent Device Identifiers</source>
         <translation>SDL Daimi Qurğu İdentifikatorları</translation>
     </message>
@@ -16843,6 +16850,10 @@ Durum qorunuşunu silib oyunu yenə də başlatmaq istəyirsiniz?</translation>
     <message>
         <source>Size</source>
         <translation>Ölçü</translation>
+    </message>
+    <message>
+        <source>Smooths blocky colour transitions in 24-bit content while preserving sharp outlines.</source>
+        <translation>24 bitlik məzmunda bloklu rəng keçidlərini hamarlayır və konturları kəskin saxlayır.</translation>
     </message>
     <message>
         <source>Start In Big Picture Mode</source>
@@ -16965,10 +16976,6 @@ Bütün cari quruluş dəyərlərinin üzərinə yazılacaq.</translation>
         <translation>Sürətli axtarışdan istifadə et</translation>
     </message>
     <message>
-        <source>Use Software Renderer (Low VRAM Mode)</source>
-        <translation>Yazılımlı işlənişçidən istifadə et (az VRAM sərfiyyatı)</translation>
-    </message>
-    <message>
         <source>Use This Directory</source>
         <translation>Bu Qovluqdan İstifadə Et</translation>
     </message>
@@ -16979,10 +16986,6 @@ Bütün cari quruluş dəyərlərinin üzərinə yazılacaq.</translation>
     <message>
         <source>Uses screen positions to resolve PGXP data. May improve visuals in some games. Automatic uses the game database setting.</source>
         <translation>PGXP verilənlərini müəyyənləşdirmək üçün ekran mövqelərindən istifadə edir. Bəzi oyunlarda görüntünü yaxşılaşdıra bilər. «Avtomatik» seçildikdə oyun verilənlər bazasındakı quruluş tətbiq olunur.</translation>
-    </message>
-    <message>
-        <source>Uses the software renderer when creating rewind states to prevent additional VRAM usage. Especially useful when upscaling.</source>
-        <translation>Əlavə VRAM sərfiyyatının qarşısını almaq üçün geri çəkiliş durumlarını yazılımlı işlənişçi ilə yaradır. Xüsusilə görüntünün ayırdetməsi artırıldıqda faydalıdır.</translation>
     </message>
     <message>
         <source>Value: {}</source>
@@ -17119,10 +17122,6 @@ Bütün cari quruluş dəyərlərinin üzərinə yazılacaq.</translation>
     <message>
         <source>Game title updated.</source>
         <translation>Oyunun başlığı yeniləndi.</translation>
-    </message>
-    <message>
-        <source>How many saves will be kept for rewinding. Higher values have greater memory requirements.</source>
-        <translation>Geri çəkiliş üçün neçə durumun saxlanacağını müəyyən edir. Daha böyük dəyər daha çox yaddaş tələb edir.</translation>
     </message>
     <message>
         <source>Scroll Page</source>
@@ -17482,6 +17481,10 @@ Yenə də «{1}» əməliyyatını yerinə yetirmək istəyirsiniz?</translation
     <message>
         <source>VRAM Size:</source>
         <translation>VRAM həcmi:</translation>
+    </message>
+    <message>
+        <source>Frame Rate:</source>
+        <translation>Kadr Tezliyi:</translation>
     </message>
     <message>
         <source>Disable Widescreen Rendering</source>
@@ -18574,6 +18577,10 @@ Alt qovluqları yoxlamaq daha çox vaxt aparır, amma onların içindəki faylla
         <translation>PGXP dərinlik buferi aktiv olduqda avtomatik aktivləşir.</translation>
     </message>
     <message>
+        <source>Uses %1 when Frame Rate is set to %2.</source>
+        <translation>Kadr tezliyi %2 olaraq seçildikdə %1 istifadə edir.</translation>
+    </message>
+    <message>
         <source>Enables %1 RAM</source>
         <translation>%1 RAM-ı aktiv edir</translation>
     </message>
@@ -18965,6 +18972,10 @@ Alt qovluqları yoxlamaq daha çox vaxt aparır, amma onların içindəki faylla
         <translation>FMV-lər üçün 4:3 nisbətini məcburi tətbiq et</translation>
     </message>
     <message>
+        <source>FMV Deblocking</source>
+        <translation>FMV bloklarının azaldılması</translation>
+    </message>
+    <message>
         <source>FMV Chroma Smoothing</source>
         <translation>FMV xromasını yumşaltma</translation>
     </message>
@@ -18987,10 +18998,6 @@ Alt qovluqları yoxlamaq daha çox vaxt aparır, amma onların içindəki faylla
     <message>
         <source>Screen Position:</source>
         <translation>Ekran Yerləşimi:</translation>
-    </message>
-    <message>
-        <source>Disable Mailbox Presentation</source>
-        <translation>Mailbox göstərim rejimini söndür</translation>
     </message>
     <message>
         <source>Use Blit Swap Chain</source>
@@ -19397,10 +19404,6 @@ Alt qovluqları yoxlamaq daha çox vaxt aparır, amma onların içindəki faylla
         <translation>FMV Ölçəklənişi</translation>
     </message>
     <message>
-        <source>Determines the scaling algorithm used when 24-bit content is active, typically FMVs.</source>
-        <translation>24 bitlik görüntü, adətən tamhərəkətli video (FMV), göstərilərkən istifadə edilən miqyaslama alqoritmini müəyyən edir.</translation>
-    </message>
-    <message>
         <source>Unchecked</source>
         <translation>Seçilməyib</translation>
     </message>
@@ -19423,10 +19426,6 @@ Alt qovluqları yoxlamaq daha çox vaxt aparır, amma onların içindəki faylla
     <message>
         <source>Switches back to 4:3 display aspect ratio when displaying 24-bit content, usually FMVs.</source>
         <translation>24 bitlik görüntü, adətən tamhərəkətli video (FMV), göstərilərkən ekranın en-boy nisbətini yenidən 4:3-ə qaytarır.</translation>
-    </message>
-    <message>
-        <source>Smooths out blockyness between colour transitions in 24-bit content, usually FMVs.</source>
-        <translation>24 bitlik görüntüdə, adətən tamhərəkətli videolarda (FMV), rəng keçidlərinin bloklu görünüşünü yumşaldır.</translation>
     </message>
     <message>
         <source>Fullscreen Mode</source>
@@ -19459,10 +19458,6 @@ Alt qovluqları yoxlamaq daha çox vaxt aparır, amma onların içindəki faylla
     <message>
         <source>Determines the position on the screen when black borders must be added.</source>
         <translation>Qara kənarlar əlavə edilməli olduqda görüntünün ekranda yerini müəyyən edir.</translation>
-    </message>
-    <message>
-        <source>Forces the use of FIFO over Mailbox presentation, i.e. double buffering instead of triple buffering. Usually results in worse frame pacing.</source>
-        <translation>Kadrlar göstərilərkən Mailbox əvəzinə FIFO-nu, yəni üçqat buferləmə əvəzinə ikiqat buferləməni məcburi tətbiq edir. Bu, adətən kadr tempini pisləşdirir.</translation>
     </message>
     <message>
         <source>Uses a blit presentation model instead of flipping when using the Direct3D 11 renderer. This usually results in slower performance, but may be required for some streaming applications, or to uncap framerates on some systems.</source>
@@ -19611,6 +19606,18 @@ Alt qovluqları yoxlamaq daha çox vaxt aparır, amma onların içindəki faylla
     <message>
         <source>Enables caching of guest textures, required for texture replacement. &lt;strong&gt;The texture cache is currently experimental, and may cause rendering errors in some games.&lt;/strong&gt;</source>
         <translation>Yamsılanan sistemin teksturalarını önyaddaşda saxlayır. Bu, teksturaları əvəz etmək üçün lazımdır. &lt;strong&gt;Tekstura önyaddaşı hazırda sınaq mərhələsindədir və bəzi oyunlarda görüntü xətalarına səbəb ola bilər.&lt;/strong&gt;</translation>
+    </message>
+    <message>
+        <source>Scales 24-bit content, usually FMVs. Edge-Directed smooths diagonal lines. Lanczos preserves fine detail.</source>
+        <translation>Adətən FMV olan 24 bitlik məzmunu miqyaslandırır. Edge-Directed diaqonal xətləri hamarlayır. Lanczos incə detalları qoruyur.</translation>
+    </message>
+    <message>
+        <source>Reduces block edges and noise around outlines in supported 24-bit FMVs.</source>
+        <translation>Dəstəklənən 24 bitlik FMV-lərdə blok kənarlarını və konturların ətrafındakı küyü azaldır.</translation>
+    </message>
+    <message>
+        <source>Smooths blocky colour transitions in 24-bit content while preserving sharp outlines.</source>
+        <translation>24 bitlik məzmunda bloklu rəng keçidlərini hamarlayır və konturları kəskin saxlayır.</translation>
     </message>
     <message>
         <source>Removes the scale of each object&apos;s transform from depth values. Fixes missing geometry with the depth buffer in games which shrink the transforms of distant objects, but breaks games which scale models through the transform. Also applying it to texture correction fixes warped textures where differently scaled objects meet. Automatic uses the game database setting, and is otherwise disabled.</source>
@@ -20119,10 +20126,6 @@ Alt qovluqları yoxlamaq daha çox vaxt aparır, amma onların içindəki faylla
         <translation>Sıradakı Diskə Keç</translation>
     </message>
     <message>
-        <source>Rewind</source>
-        <translation>Geriyə Çək</translation>
-    </message>
-    <message>
         <source>Frame Step</source>
         <translation>Bir kadr irəlilə</translation>
     </message>
@@ -20149,6 +20152,22 @@ Alt qovluqları yoxlamaq daha çox vaxt aparır, amma onların içindəki faylla
     <message>
         <source>Toggle Leaderboard List</source>
         <translation>Öndərlik taxtalarının siyahısını aç/bağla</translation>
+    </message>
+    <message>
+        <source>Rewind (Hold)</source>
+        <translation>Geri çək (basıb saxla)</translation>
+    </message>
+    <message>
+        <source>Open Rewind Menu</source>
+        <translation>Geri çəkiliş menyusunu aç</translation>
+    </message>
+    <message>
+        <source>Toggle Cheats</source>
+        <translation>Fırıldaqları aktivləşdir/deaktivləşdir</translation>
+    </message>
+    <message>
+        <source>No cheats are enabled.</source>
+        <translation>Aktiv fırıldaq yoxdur.</translation>
     </message>
     <message>
         <source>Toggle Audio Capture</source>
@@ -24137,8 +24156,8 @@ Xəta: {1}</translation>
         <translation>Təhlükəsiz rejim aktiv olduqda geri sarma söndürülür.</translation>
     </message>
     <message>
-        <source>Rewinding is disabled while runahead is enabled.</source>
-        <translation>Önə atlayış qoşulu olduğu müddətdə geri çəkilişdən istifadə etmək olmur.</translation>
+        <source>Rewind states could not be allocated.</source>
+        <translation>Geri çəkiliş durumları üçün yaddaş ayrıla bilmədi.</translation>
     </message>
     <message>
         <source>Rewinding unavailable.</source>
@@ -26176,6 +26195,16 @@ Bu qovluğu yaratmaq istəyirsiniz?</translation>
         <translation>Avtomatik aşkarlama</translation>
     </message>
     <message>
+        <source>NTSC (120 Hz)</source>
+        <comment>ForceVideoTiming</comment>
+        <translation>NTSC (120 Hz)</translation>
+    </message>
+    <message>
+        <source>PAL (100 Hz)</source>
+        <comment>ForceVideoTiming</comment>
+        <translation>PAL (100 Hz)</translation>
+    </message>
+    <message>
         <source>Nearest-Neighbor</source>
         <comment>DisplayScalingMode</comment>
         <translation>Ən yaxın qonşu</translation>
@@ -26211,6 +26240,11 @@ Bu qovluğu yaratmaq istəyirsiniz?</translation>
         <translation>Lanczos (İti)</translation>
     </message>
     <message>
+        <source>Edge-Directed</source>
+        <comment>DisplayScalingMode</comment>
+        <translation>Edge-Directed</translation>
+    </message>
+    <message>
         <source>Automatic</source>
         <comment>SettingOverrideMode</comment>
         <translation>Avtomatik</translation>
@@ -26224,21 +26258,6 @@ Bu qovluğu yaratmaq istəyirsiniz?</translation>
         <source>Disabled</source>
         <comment>SettingOverrideMode</comment>
         <translation>Qoşulmayıb</translation>
-    </message>
-    <message>
-        <source>Automatic</source>
-        <comment>DisplayExclusiveFullscreenControl</comment>
-        <translation>Avtomatik</translation>
-    </message>
-    <message>
-        <source>Disallowed</source>
-        <comment>DisplayExclusiveFullscreenControl</comment>
-        <translation>Yol verilməyib</translation>
-    </message>
-    <message>
-        <source>Allowed</source>
-        <comment>DisplayExclusiveFullscreenControl</comment>
-        <translation>Yol verilib</translation>
     </message>
     <message>
         <source>Screen Resolution</source>
@@ -27507,10 +27526,6 @@ SBI faylının adı disk görüntüsünün adı ilə eyni olmalıdır.</translat
         <translation>Geri Çəkiliş Qoşulmayıb</translation>
     </message>
     <message>
-        <source>Failed to allocate rewind states: {}</source>
-        <translation>Geri çəkiliş durumları üçün yaddaş ayırmaq mümkün olmadı: {}</translation>
-    </message>
-    <message>
         <source>Overclock disabled.</source>
         <translation>OİB tezliyinin artırılması söndürülüb.</translation>
     </message>
@@ -27557,6 +27572,10 @@ SBI faylının adı disk görüntüsünün adı ilə eyni olmalıdır.</translat
     <message>
         <source>GPU texture cache disabled.</source>
         <translation>GİB tekstura önyaddaşı söndürüldü.</translation>
+    </message>
+    <message>
+        <source>FMV deblocking disabled.</source>
+        <translation>FMV bloklarının azaldılması söndürüldü.</translation>
     </message>
     <message>
         <source>FMV chroma smoothing disabled.</source>
@@ -27621,6 +27640,10 @@ SBI faylının adı disk görüntüsünün adı ilə eyni olmalıdır.</translat
     <message>
         <source>Rewind buffer size is too small to hold a single save state.</source>
         <translation>Geri çəkiliş buferi bir durum qorunuşunu belə saxlamaq üçün çox kiçikdir.</translation>
+    </message>
+    <message>
+        <source>Rewind/Runahead Disabled</source>
+        <translation>Geri çəkiliş/Runahead söndürülüb</translation>
     </message>
     <message>
         <source>Failed to load rewind state</source>
@@ -27866,14 +27889,6 @@ For legal reasons, you must obtain a BIOS from an actual PS1/PS2 unit that you o
 DuckStation işləmək üçün PS1 və ya PS2 BIOS-u tələb edir.
 
 Hüquqi səbəblərə görə BIOS-u sahibi olduğunuz əsl PS1/PS2 qurğusundan əldə etməlisiniz (borc götürmək sayılmır).</translation>
-    </message>
-    <message>
-        <source>Rewind has been disabled.</source>
-        <translation>Geri çəkiliş söndürülüb.</translation>
-    </message>
-    <message>
-        <source>Rewind and runahead cannot be used at the same time.</source>
-        <translation>Geri çəkiliş və önə atlayış eyni vaxtda işlədilə bilməz.</translation>
     </message>
 </context>
 <context>
