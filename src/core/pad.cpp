@@ -530,6 +530,10 @@ bool Pad::DoState(StateWrapper& sw, bool is_memory_state)
                               TRANSLATE_STR("Pad", "Memory cards changed by save state."),
                               std::string(card_messages.view().substr(1)));
     }
+
+    // The last transfer may be in the future now, make sure the next one creates a new backup.
+    if (sw.IsReading())
+      s_state.last_memory_card_transfer_frame = System::GetFrameNumber() - GetMaximumRollbackFrames() - 1;
   }
 
   if (sw.GetVersion() >= 50) [[likely]]
