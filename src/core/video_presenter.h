@@ -55,9 +55,9 @@ void CalculateDrawRect(const GSVector2i& window_size, bool apply_aspect_ratio, b
 /// Helper function for computing screenshot bounds.
 GSVector2i CalculateScreenshotSize(DisplayScreenshotMode mode);
 
-/// Renders the display, optionally with postprocessing to the specified image.
-bool RenderScreenshotToBuffer(u32 width, u32 height, bool postfx, bool apply_aspect_ratio, Image* out_image,
-                              Error* error);
+/// Renders the display at the specified size, optionally with postprocessing, and copies crop_rect to the image.
+bool RenderScreenshotToBuffer(const GSVector2i& size, const GSVector4i& crop_rect, bool postfx, bool apply_aspect_ratio,
+                              Image* out_image, Error* error);
 
 /// Sends the current frame to media capture.
 void SendDisplayToMediaCapture(MediaCapture* cap);

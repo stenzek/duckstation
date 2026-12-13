@@ -1853,14 +1853,15 @@ u32 VideoPresenter::GetMissedVBlankCount()
   return s_locals.missed_vblank_count.load(std::memory_order_acquire);
 }
 
-bool VideoPresenter::RenderScreenshotToBuffer(u32 width, u32 height, bool postfx, bool apply_aspect_ratio,
-                                              Image* out_image, Error* error)
+bool VideoPresenter::RenderScreenshotToBuffer(const GSVector2i& size, const GSVector4i& crop_rect, bool postfx,
+                                              bool apply_aspect_ratio, Image* out_image, Error* error)
 {
   const ImageFormat image_format = GPUTexture::GetImageFormatForTextureFormat(s_locals.present_format);
   if (image_format == ImageFormat::None)
     return false;
 
-  auto render_texture = g_gpu_device->FetchAutoRecycleTexture(width, height, 1, 1, 1, GPUTexture::Type::RenderTarget,
+  auto render_texture = g_gpu_device->FetchAutoRecycleTexture(static_cast<u32>(size.x), static_cast<u32>(size.y), 1, 1,
+                                                              1, GPUTexture::Type::RenderTarget,
                                                               s_locals.present_format, GPUTexture::Flags::None);
   if (!render_texture)
     return false;
@@ -1873,6 +1874,8 @@ bool VideoPresenter::RenderScreenshotToBuffer(u32 width, u32 height, bool postfx
     return false;
   }
 
+  const u32 width = static_cast<u32>(crop_rect.width());
+  const u32 height = static_cast<u32>(crop_rect.height());
   Image image(width, height, image_format);
 
   std::unique_ptr<GPUDownloadTexture> dltex;
@@ -1890,7 +1893,10 @@ bool VideoPresenter::RenderScreenshotToBuffer(u32 width, u32 height, bool postfx
     }
   }
 
-  dltex->CopyFromTexture(0, 0, render_texture.get(), 0, 0, width, height, 0, 0, !dltex->IsImported());
+  const GSVector4i copy_rect =
+    g_gpu_device->UsesLowerLeftOrigin() ? GPUDevice::FlipToLowerLeft(crop_rect, size.y) : crop_rect;
+  dltex->CopyFromTexture(0, 0, render_texture.get(), copy_rect.x, copy_rect.y, width, height, 0, 0,
+                         !dltex->IsImported());
   if (!dltex->ReadTexels(0, 0, width, height, image.GetPixels(), image.GetPitch()))
     return false;
 
