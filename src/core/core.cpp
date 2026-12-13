@@ -632,6 +632,25 @@ bool Core::PerformEarlyHardwareChecks(Error* error)
              "this from <a href=\"https://www.duckstation.org/\">www.duckstation.org</a>.");
   }
 #endif
+
+  // Must come after the SSE checks, the ARM64 build is the right suggestion regardless of which x64 build is running.
+#if defined(_WIN32)
+  USHORT process_machine, native_machine;
+  const bool is_arm64_host = (IsWow64Process2(GetCurrentProcess(), &process_machine, &native_machine) &&
+                              native_machine == IMAGE_FILE_MACHINE_ARM64);
+#elif defined(__linux__)
+  // Emulators fake /proc/cpuinfo and uname(), but not this file, which only exists on ARM64 kernels.
+  const bool is_arm64_host = FileSystem::FileExists("/sys/devices/system/cpu/cpu0/regs/identification/midr_el1");
+#else
+  constexpr bool is_arm64_host = false;
+#endif
+  if (is_arm64_host)
+  {
+    Error::SetStringFmt(
+      error, "You are running the <strong>x64 DuckStation executable</strong> on an ARM64 machine, which will "
+             "significantly reduce performance due to emulation.\nPlease download and switch to the ARM64 version.\n"
+             "You can download this from <a href=\"https://www.duckstation.org/\">www.duckstation.org</a>.");
+  }
 #endif
 
 #ifndef DYNAMIC_HOST_PAGE_SIZE
