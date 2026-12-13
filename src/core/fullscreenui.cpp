@@ -1089,15 +1089,16 @@ void FullscreenUI::BeginChangeDiscOnCoreThread(bool return_to_game)
           }
           else if (index > 0)
           {
-            ConfirmWithSafetyCheck(FSUI_STR("change disc"), false, [entry = std::move(entries[index - 1])](bool result) {
-              if (result)
-              {
-                Host::RunOnCoreThread([path = entry.path, subimage_index = entry.subimage_index]() {
-                  System::InsertMedia(path.c_str(), subimage_index);
-                });
-                ClosePauseMenuImmediately();
-              }
-            });
+            ConfirmWithSafetyCheck(
+              FSUI_STR("change disc"), false, [entry = std::move(entries[index - 1])](bool result) {
+                if (result)
+                {
+                  Host::RunOnCoreThread([path = entry.path, subimage_index = entry.subimage_index]() {
+                    System::InsertMedia(path.c_str(), subimage_index);
+                  });
+                  ClosePauseMenuImmediately();
+                }
+              });
           }
           else
           {
@@ -1836,7 +1837,8 @@ void FullscreenUI::DrawPauseMenu()
   DrawAchievementsPauseMenuOverlays(scaled_top_bar_height);
 
   if (BeginFullscreenWindow(window_pos, window_size, "pause_menu", 0, 0.0f, ImVec2(10.0f, 10.0f),
-                            ImGuiWindowFlags_NoBackground))
+                            ImGuiWindowFlags_NoBackground | ImGuiWindowFlags_NoScrollbar |
+                              ImGuiWindowFlags_NoScrollWithMouse))
   {
     static constexpr u32 submenu_item_count[] = {
       11, // None
@@ -1847,7 +1849,7 @@ void FullscreenUI::DrawPauseMenu()
     // reduce spacing to fit all the buttons
     ResetFocusHere();
     BeginMenuButtons(submenu_item_count[static_cast<u32>(s_locals.current_pause_submenu)], 1.0f,
-                     LAYOUT_MENU_BUTTON_X_PADDING, LAYOUT_MENU_BUTTON_Y_PADDING, 0.0f, 4.0f);
+                     LAYOUT_MENU_BUTTON_X_PADDING, 8.5f, 0.0f, 3.0f);
 
     switch (s_locals.current_pause_submenu)
     {
