@@ -4370,7 +4370,7 @@ void FullscreenUI::DrawEmulationSettingsPage()
       20.0f, 0.1f, 1.0f, FSUI_CSTR("%.1f ms"), pre_frame_sleep_active);
   }
 
-  MenuHeading(FSUI_VSTR("Runahead/Rewind"));
+  MenuHeading(FSUI_VSTR("Rewind"));
 
   const s32 runahead_frames = GetEffectiveIntSetting(bsi, Settings::INTERFACE_SECTION_NAME, "RunaheadFrameCount", 0);
   const bool runahead_enabled = (runahead_frames > 0);
@@ -4391,26 +4391,11 @@ void FullscreenUI::DrawEmulationSettingsPage()
     Settings::INTERFACE_SECTION_NAME, "RewindBufferSizeMB", Settings::DEFAULT_REWIND_BUFFER_SIZE_MB, 16, 16384, 16,
     FSUI_CSTR("%d MB"), rewind_enabled);
 
-  static constexpr const std::array runahead_options = {
-    FSUI_NSTR("Disabled"), FSUI_NSTR("1 Frame"),  FSUI_NSTR("2 Frames"), FSUI_NSTR("3 Frames"),
-    FSUI_NSTR("4 Frames"), FSUI_NSTR("5 Frames"), FSUI_NSTR("6 Frames"), FSUI_NSTR("7 Frames"),
-    FSUI_NSTR("8 Frames"), FSUI_NSTR("9 Frames"), FSUI_NSTR("10 Frames")};
-
-  DrawIntListSetting(bsi, FSUI_ICONVSTR(ICON_FA_PERSON_RUNNING, "Runahead"),
-                     FSUI_VSTR("Simulates the system ahead of time and rolls back/replays to reduce input lag. Very "
-                               "high system requirements."),
-                     Settings::INTERFACE_SECTION_NAME, "RunaheadFrameCount", 0, runahead_options);
-
-  DrawToggleSetting(
-    bsi, FSUI_ICONVSTR(ICON_PF_ANALOG_ANY, "Runahead for Analog Input"),
-    FSUI_VSTR("Activates runahead when analog input changes, which significantly increases system requirements."),
-    Settings::INTERFACE_SECTION_NAME, "RunaheadForAnalogInput", false, runahead_enabled);
-
   TinyString rewind_summary;
   if (rewind_enabled)
   {
-    const float rewind_frequency =
-      GetEffectiveFloatSetting(bsi, Settings::INTERFACE_SECTION_NAME, "RewindFrequency", 10.0f);
+    const float rewind_frequency = GetEffectiveFloatSetting(bsi, Settings::INTERFACE_SECTION_NAME, "RewindFrequency",
+                                                            Settings::DEFAULT_REWIND_SAVE_FREQUENCY);
     const u32 rewind_buffer_size_mb = GetEffectiveUIntSetting(
       bsi, Settings::INTERFACE_SECTION_NAME, "RewindBufferSizeMB", Settings::DEFAULT_REWIND_BUFFER_SIZE_MB);
     const u32 rewind_slots =
@@ -4437,6 +4422,23 @@ void FullscreenUI::DrawEmulationSettingsPage()
   }
 
   MenuButtonWithoutSummary(rewind_summary, false);
+
+  MenuHeading(FSUI_VSTR("Runahead"));
+
+  static constexpr const std::array runahead_options = {
+    FSUI_NSTR("Disabled"), FSUI_NSTR("1 Frame"),  FSUI_NSTR("2 Frames"), FSUI_NSTR("3 Frames"),
+    FSUI_NSTR("4 Frames"), FSUI_NSTR("5 Frames"), FSUI_NSTR("6 Frames"), FSUI_NSTR("7 Frames"),
+    FSUI_NSTR("8 Frames"), FSUI_NSTR("9 Frames"), FSUI_NSTR("10 Frames")};
+
+  DrawIntListSetting(bsi, FSUI_ICONVSTR(ICON_FA_PERSON_RUNNING, "Runahead"),
+                     FSUI_VSTR("Simulates the system ahead of time and rolls back/replays to reduce input lag. Very "
+                               "high system requirements."),
+                     Settings::INTERFACE_SECTION_NAME, "RunaheadFrameCount", 0, runahead_options);
+
+  DrawToggleSetting(
+    bsi, FSUI_ICONVSTR(ICON_PF_ANALOG_ANY, "Runahead for Analog Input"),
+    FSUI_VSTR("Activates runahead when analog input changes, which significantly increases system requirements."),
+    Settings::INTERFACE_SECTION_NAME, "RunaheadForAnalogInput", false, runahead_enabled);
 
   EndMenuButtons();
 }
