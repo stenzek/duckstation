@@ -37,6 +37,8 @@
 #include "common/memmap.h"
 #include "common/path.h"
 #include "common/string_util.h"
+#include "common/timer.h"
+#include "common/xorshift_prng.h"
 
 #include <algorithm>
 #include <cstdio>
@@ -160,6 +162,7 @@ static u8* GetLUTFastmemPointer(u32 address, u8* ram_ptr);
 static void SetRAMPageWritable(u32 page_index, bool writable);
 
 static void KernelInitializedHook();
+static void HandlePCSXCommand(VirtualMemoryAddress address);
 static bool SideloadEXE(const std::string& path, Error* error);
 static bool InjectCPE(std::span<const u8> buffer, bool set_pc, Error* error);
 static bool InjectELF(const ELFFile& elf, bool set_pc, Error* error);
@@ -1696,6 +1699,10 @@ void Bus::EXP2WriteHandler(VirtualMemoryAddress address, u32 value)
       CPU::ExitExecution();
     }
   }
+  else if (size == MemoryAccessSize::Word && offset == 0xA4)
+  {
+    HandlePCSXCommand(value);
+  }
   else
   {
     WARNING_LOG("EXP2 write: 0x{:08X} <- 0x{:08X}", address, value);
@@ -1748,6 +1755,146 @@ void Bus::SIO2WriteHandler(PhysicalMemoryAddress address, u32 value)
   }
 
   WARNING_LOG("SIO2 write: 0x{:08X} <- 0x{:08X}", address, value);
+}
+
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+// PCSX Command Handlers
+////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+namespace Bus {
+namespace {
+
+// PCSX-Redux command port, see https://github.com/pcsx-redux/nugget/blob/main/common/hardware/pcsxcmd.h
+enum class PCSXCommand : u32
+{
+  Query = 0,
+  GetRandom = 5,
+  Count = 7, // Includes commands that we don't implement.
+};
+
+enum class PCSXCommandStatus : u32
+{
+  OK = 0,
+  BadMagic = 2,
+  UnknownOp = 3,
+  Unmapped = 5,
+  ShortStruct = 6,
+};
+
+struct PCSXCommandHeader
+{
+  static constexpr u32 MAGIC = 0x444D4358; // XCMD
+
+  u32 magic;
+  PCSXCommand op;
+  u32 size; // Includes the header.
+  PCSXCommandStatus status;
+};
+
+struct PCSXQueryResult
+{
+  static constexpr u32 PROTOCOL_VERSION = 1;
+
+  u32 protocol_version;
+  u32 op_count;
+  u32 op_bitmap[4];
+};
+
+struct PCSXGetRandomParams
+{
+  u32 buffer;
+  u32 length;
+};
+
+} // namespace
+
+static PCSXCommandStatus HandlePCSXGetRandom(const PCSXGetRandomParams& params);
+
+} // namespace Bus
+
+void Bus::HandlePCSXCommand(VirtualMemoryAddress address)
+{
+  PCSXCommandHeader header;
+  if (!CPU::SafeReadMemoryBytes(address, &header, sizeof(header)))
+  {
+    // Nowhere to write the status to.
+    WARNING_LOG("PCSX command at unmapped address 0x{:08X}", address);
+    return;
+  }
+
+  const VirtualMemoryAddress payload_address = address + sizeof(header);
+  PCSXCommandStatus status;
+  if (header.magic != PCSXCommandHeader::MAGIC)
+  {
+    status = PCSXCommandStatus::BadMagic;
+  }
+  else if (header.size < sizeof(header))
+  {
+    status = PCSXCommandStatus::ShortStruct;
+  }
+  else if (header.op == PCSXCommand::Query)
+  {
+    static constexpr PCSXQueryResult result = {
+      .protocol_version = PCSXQueryResult::PROTOCOL_VERSION,
+      .op_count = static_cast<u32>(PCSXCommand::Count),
+      .op_bitmap = {(1u << static_cast<u32>(PCSXCommand::Query)) | (1u << static_cast<u32>(PCSXCommand::GetRandom))},
+    };
+
+    if (header.size < (sizeof(header) + sizeof(result)))
+      status = PCSXCommandStatus::ShortStruct;
+    else if (!CPU::SafeWriteMemoryBytes(payload_address, &result, sizeof(result)))
+      status = PCSXCommandStatus::Unmapped;
+    else
+      status = PCSXCommandStatus::OK;
+  }
+  else if (header.op == PCSXCommand::GetRandom)
+  {
+    PCSXGetRandomParams params;
+    if (header.size < (sizeof(header) + sizeof(params)))
+      status = PCSXCommandStatus::ShortStruct;
+    else if (!CPU::SafeReadMemoryBytes(payload_address, &params, sizeof(params)))
+      status = PCSXCommandStatus::Unmapped;
+    else
+      status = HandlePCSXGetRandom(params);
+  }
+  else
+  {
+    status = PCSXCommandStatus::UnknownOp;
+  }
+
+  if (status != PCSXCommandStatus::OK)
+  {
+    WARNING_LOG("PCSX command {} at 0x{:08X} failed with status {}", static_cast<u32>(header.op), address,
+                static_cast<u32>(status));
+  }
+
+  CPU::SafeWriteMemoryWord(address + offsetof(PCSXCommandHeader, status), static_cast<u32>(status));
+}
+
+Bus::PCSXCommandStatus Bus::HandlePCSXGetRandom(const PCSXGetRandomParams& params)
+{
+  if (params.length == 0)
+    return PCSXCommandStatus::OK;
+
+  // Nothing should be written if any of the range is unmapped, so it has to be checked upfront.
+  const u32 segment = params.buffer >> 29;
+  const bool is_scratchpad = (segment != 5 && (params.buffer & CPU::SCRATCHPAD_ADDR_MASK) == CPU::SCRATCHPAD_ADDR);
+  const u32 offset = is_scratchpad ? (params.buffer & CPU::SCRATCHPAD_OFFSET_MASK) : (params.buffer & CPU::KSEG_MASK);
+  const u32 region_size = is_scratchpad ? CPU::SCRATCHPAD_SIZE : g_bus.ram_mapped_size;
+  if ((segment != 0 && segment != 4 && segment != 5) || (ZeroExtend64(offset) + params.length) > region_size)
+    return PCSXCommandStatus::Unmapped;
+
+  // Intentionally not part of the save state, the guest expects host randomness.
+  XorShift128PlusPlus prng(Timer::GetCurrentValue());
+  for (u32 pos = 0; pos < params.length;)
+  {
+    const u64 value = prng.Next();
+    const u32 size = std::min(params.length - pos, static_cast<u32>(sizeof(value)));
+    CPU::SafeWriteMemoryBytes(params.buffer + pos, &value, size);
+    pos += size;
+  }
+
+  return PCSXCommandStatus::OK;
 }
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////

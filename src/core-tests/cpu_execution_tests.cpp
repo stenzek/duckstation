@@ -576,6 +576,40 @@ TEST_P(CPUExecution, CallStackLeafAfterOutOfLineBlocks)
   EXPECT_EQ(frames[1].stack_pointer, SP);
 }
 
+TEST_P(CPUExecution, PCSXCommandGetRandom)
+{
+  static constexpr std::array<u32, 6> command = {0x444D4358u, 5, 24, 1, RAM_TEST_ADDR + 24, 8};
+
+  Program prog;
+  prog.LoadImmediate(Reg::T0, RAM_TEST_ADDR);
+  prog.Emit(lui(Reg::T1, 0x1F80));
+  for (u32 i = 0; i < command.size(); i++)
+  {
+    prog.LoadImmediate(Reg::T2, command[i]);
+    prog.Emit(sw(Reg::T2, static_cast<s16>(i * sizeof(u32)), Reg::T0));
+  }
+  prog.Emit(sw(Reg::R0, 24, Reg::T0));
+  prog.Emit(sw(Reg::R0, 28, Reg::T0));
+  prog.Emit(sw(Reg::T0, 0x20A4, Reg::T1));
+  prog.Emit(lw(Reg::T3, 12, Reg::T0));
+  prog.Emit(lw(Reg::T4, 24, Reg::T0));
+  prog.Emit(lw(Reg::T5, 28, Reg::T0));
+  prog.Emit(nop());
+  const u32 status = prog.StoreResult(Reg::T3);
+  const u32 low = prog.StoreResult(Reg::T4);
+  const u32 high = prog.StoreResult(Reg::T5);
+
+  prog.Run();
+  EXPECT_EQ(prog.Result(status), 0u);
+  const u64 first = (static_cast<u64>(prog.Result(high)) << 32) | prog.Result(low);
+  EXPECT_NE(first, 0u);
+
+  prog.Run();
+  EXPECT_EQ(prog.Result(status), 0u);
+  const u64 second = (static_cast<u64>(prog.Result(high)) << 32) | prog.Result(low);
+  EXPECT_NE(second, first);
+}
+
 INSTANTIATE_TEST_SUITE_P(ExecutionModes, CPUExecution, ::testing::ValuesIn(EXECUTION_MODES), GetExecutionModeTestName);
 
 TEST_P(CPUCop0Breakpoints, AddressEnablesAndTrapControl)

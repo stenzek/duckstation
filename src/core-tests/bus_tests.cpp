@@ -13,6 +13,7 @@
 #include "common/error.h"
 
 #include <array>
+#include <initializer_list>
 
 namespace {
 
@@ -78,6 +79,22 @@ protected:
     CPU::g_state.cache_control.bits = bcc;
     CPU::g_state.cop0_regs.sr.Isc = true;
     CPU::UpdateMemoryPointers();
+  }
+
+  static constexpr u32 PCSX_COMMAND_PORT = 0x1F8020A4;
+  static constexpr u32 PCSX_MAGIC = 0x444D4358;
+
+  // Returns the status written by the command.
+  static u32 IssuePCSXCommand(u32 address, std::initializer_list<u32> words)
+  {
+    u32 offset = 0;
+    for (const u32 word : words)
+    {
+      WriteWord(address + offset, word);
+      offset += sizeof(word);
+    }
+    WriteWord(PCSX_COMMAND_PORT, address);
+    return ReadWord(address + 12);
   }
 
   static bool SaveBus(std::vector<u8>* data)
@@ -499,4 +516,103 @@ TEST_F(BusMemory, ResetRestoresWindowAfterReallocatingMemoryWithoutVM)
     EXPECT_EQ(ReadWord(0x80010000), 0x12345678u);
     EXPECT_FALSE(CPU::g_state.bus_error);
   }
+}
+
+TEST_F(BusMemory, PCSXCommandQuery)
+{
+  // The port should always be available, even without the rest of the PCSX registers.
+  ASSERT_FALSE(g_settings.pcsx_expansion_region_enable);
+  for (const u32 address : {0x80010000u, 0xA0010000u, 0x1F800040u})
+  {
+    SCOPED_TRACE(address);
+    EXPECT_EQ(IssuePCSXCommand(address, {PCSX_MAGIC, 0, 40, 1, 0, 0, 0, 0, 0, 0}), 0u);
+    EXPECT_EQ(ReadWord(address + 16), 1u);    // protocolVersion
+    EXPECT_EQ(ReadWord(address + 20), 7u);    // opCount
+    EXPECT_EQ(ReadWord(address + 24), 0x21u); // opBitmap
+    EXPECT_EQ(ReadWord(address + 28), 0u);
+    EXPECT_EQ(ReadWord(address + 32), 0u);
+    EXPECT_EQ(ReadWord(address + 36), 0u);
+  }
+}
+
+TEST_F(BusMemory, PCSXCommandErrors)
+{
+  static constexpr u32 address = 0x80010000;
+  EXPECT_EQ(IssuePCSXCommand(address, {0x12345678, 0, 40, 1}), 2u);       // bad magic
+  EXPECT_EQ(IssuePCSXCommand(address, {PCSX_MAGIC, 1, 40, 1}), 3u);       // unimplemented
+  EXPECT_EQ(IssuePCSXCommand(address, {PCSX_MAGIC, 0x1000, 40, 1}), 3u);  // unknown
+  EXPECT_EQ(IssuePCSXCommand(address, {PCSX_MAGIC, 0, 12, 1}), 6u);       // smaller than the header
+  EXPECT_EQ(IssuePCSXCommand(address, {PCSX_MAGIC, 0, 36, 1}), 6u);       // smaller than the payload
+  EXPECT_EQ(IssuePCSXCommand(address, {PCSX_MAGIC, 5, 20, 1, 0, 0}), 6u); // smaller than the payload
+
+  // Payload running off the end of the scratchpad.
+  EXPECT_EQ(IssuePCSXCommand(0x1F8003F0, {PCSX_MAGIC, 0, 40, 1}), 5u);
+  EXPECT_EQ(IssuePCSXCommand(0x1F8003F0, {PCSX_MAGIC, 5, 24, 1}), 5u);
+
+  // Nowhere to write the status, shouldn't crash.
+  WriteWord(PCSX_COMMAND_PORT, 0);
+  WriteWord(PCSX_COMMAND_PORT, 0x1F801000);
+  WriteWord(PCSX_COMMAND_PORT, 0xFFFFFFFC);
+
+  // Only word writes are commands.
+  IssuePCSXCommand(address, {PCSX_MAGIC, 0, 40, 1});
+  WriteWord(address + 12, 1);
+  Write(PCSX_COMMAND_PORT, MemoryAccessSize::HalfWord, address);
+  Write(PCSX_COMMAND_PORT, MemoryAccessSize::Byte, address);
+  EXPECT_EQ(ReadWord(address + 12), 1u);
+}
+
+TEST_F(BusMemory, PCSXCommandGetRandom)
+{
+  static constexpr u32 address = 0x80010000;
+  const auto get_random = [](u32 buffer, u32 length) {
+    return IssuePCSXCommand(address, {PCSX_MAGIC, 5, 24, 1, buffer, length});
+  };
+
+  // Only the requested range should be written, regardless of alignment.
+  for (const u32 base : {0x00020000u, 0x80020000u, 0xA0020000u, 0x1F800000u, 0x9F800000u})
+  {
+    for (const u32 start : {16u, 17u, 19u})
+    {
+      for (const u32 length : {1u, 7u, 8u, 333u})
+      {
+        SCOPED_TRACE(testing::Message() << std::hex << base << std::dec << " " << start << " " << length);
+
+        // Repeat so that each byte has a negligible chance of matching the fill value every time.
+        std::array<bool, 512> changed = {};
+        for (u32 i = 0; i < 16; i++)
+        {
+          for (u32 offset = 0; offset < changed.size(); offset++)
+            ASSERT_TRUE(CPU::SafeWriteMemoryByte(base + offset, 0xCD));
+          ASSERT_EQ(get_random(base + start, length), 0u);
+          for (u32 offset = 0; offset < changed.size(); offset++)
+            changed[offset] |= (Read(base + offset, MemoryAccessSize::Byte) & 0xFF) != 0xCD;
+        }
+        for (u32 offset = 0; offset < changed.size(); offset++)
+          ASSERT_EQ(changed[offset], offset >= start && offset < (start + length)) << offset;
+      }
+    }
+  }
+
+  // Zero length doesn't look at the buffer.
+  EXPECT_EQ(get_random(0xFFFFFFFF, 0), 0u);
+
+  // Ranges up to the end of the region are fine, but nothing should be written when they go past it.
+  const u32 ram_end = 0x80000000u + g_bus.ram_mapped_size;
+  EXPECT_EQ(get_random(ram_end - 16, 16), 0u);
+  EXPECT_EQ(get_random(0x1F8003F0, 16), 0u);
+  for (const u32 buffer : {ram_end - 16, 0x1F8003F0u})
+  {
+    SCOPED_TRACE(buffer);
+    for (u32 i = 0; i < 16; i += 4)
+      WriteWord(buffer + i, 0xCDCDCDCD);
+    for (const u32 length : {17u, 0x10000000u, 0xFFFFFFFFu})
+      EXPECT_EQ(get_random(buffer, length), 5u);
+    for (u32 i = 0; i < 16; i += 4)
+      EXPECT_EQ(ReadWord(buffer + i), 0xCDCDCDCDu);
+  }
+
+  // BIOS, uncached scratchpad, I/O, KUSEG above 512MB, KSEG2.
+  for (const u32 buffer : {0xBFC00000u, 0xBF800000u, 0x1F801000u, 0x20000000u, 0xC0000000u, 0xFFFFFFF0u})
+    EXPECT_EQ(get_random(buffer, 16), 5u) << std::hex << buffer;
 }
