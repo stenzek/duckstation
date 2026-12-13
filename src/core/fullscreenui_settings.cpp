@@ -1619,8 +1619,8 @@ void FullscreenUI::DrawFloatSpinBoxSetting(SettingsInterface* bsi, std::string_v
     }
     if (HorizontalMenuButton(ICON_FA_ARROW_ROTATE_LEFT))
     {
-      dlg_value = default_value * multiplier;
-      dlg_value_changed = true;
+      bsi->DeleteValue(section, key);
+      SetSettingsChanged(bsi);
     }
 
     EndHorizontalMenuButtons(10.0f);
@@ -1890,8 +1890,11 @@ void FullscreenUI::DrawIntSpinBoxSetting(SettingsInterface* bsi, std::string_vie
     }
     if (HorizontalMenuButton(ICON_FA_ARROW_ROTATE_LEFT))
     {
-      dlg_value = default_value;
-      dlg_value_changed = true;
+      bsi->DeleteValue(section, key);
+      SetSettingsChanged(bsi);
+
+      if (changed_callback)
+        changed_callback();
     }
 
     EndHorizontalMenuButtons(10.0f);
@@ -4162,10 +4165,7 @@ void FullscreenUI::DrawSpeedSelectorSetting(SettingsInterface* bsi, std::string_
 
   if (HorizontalMenuButton(FSUI_ICONVSTR(ICON_FA_ARROW_ROTATE_LEFT, "Reset")))
   {
-    if (game_settings)
-      bsi->DeleteValue(section, key);
-    else
-      bsi->SetFloatValue(section, key, default_value);
+    bsi->DeleteValue(section, key);
     SetSettingsChanged(bsi);
   }
 
@@ -4282,8 +4282,9 @@ void FullscreenUI::DrawCPUOverclockSetting(SettingsInterface* bsi, std::string_v
     }
     if (HorizontalMenuButton(ICON_FA_ARROW_ROTATE_LEFT))
     {
-      dlg_value = DEFAULT_VALUE;
-      dlg_value_changed = true;
+      bsi->DeleteValue(Settings::CPU_SECTION_NAME, "OverclockNumerator");
+      bsi->DeleteValue(Settings::CPU_SECTION_NAME, "OverclockDenominator");
+      SetSettingsChanged(bsi);
     }
 
     EndHorizontalMenuButtons(10.0f);
