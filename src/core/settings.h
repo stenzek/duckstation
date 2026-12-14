@@ -511,8 +511,7 @@ struct Settings : public GPUSettings
 
   ALWAYS_INLINE bool IsRunaheadEnabled() const { return (runahead_frames > 0); }
 
-  ALWAYS_INLINE bool UsingPGXPCPUMode() const { return gpu_pgxp_enable && gpu_pgxp_cpu; }
-  ALWAYS_INLINE bool UsingPGXPPatches() const { return (gpu_pgxp_enable && auto_enable_patches); }
+  ALWAYS_INLINE bool UsingPGXPCPUMode() const { return (gpu_pgxp_enable && gpu_pgxp_cpu); }
 
   /// Returns the default type for the specified port.
   ALWAYS_INLINE static ControllerType GetDefaultControllerType(u32 pad)

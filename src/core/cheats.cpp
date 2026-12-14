@@ -969,7 +969,7 @@ bool Cheats::AreAnyPatchesEnabled()
     return true;
 
   // Look for PGXP patches.
-  if (g_settings.UsingPGXPPatches())
+  if (g_settings.auto_enable_patches && g_settings.gpu_pgxp_enable)
     return true;
 
   // Only in the gameini.
@@ -1261,7 +1261,7 @@ void Cheats::UpdateActiveCodes(bool reload_enabled_list, bool verbose, bool verb
       wanted_ar.has_value() && EnableWidescreenPatch(s_locals.patch_codes, hc_mode_active, wanted_ar.value());
 
     // Patches that fix games under PGXP are enabled whenever PGXP is, or only with the depth buffer.
-    if (g_settings.UsingPGXPPatches())
+    if (g_settings.auto_enable_patches && g_settings.gpu_pgxp_enable)
     {
       const bool using_depth_buffer = g_settings.gpu_pgxp_depth_buffer;
       AutoEnablePatches("PGXP", [using_depth_buffer](const CodeMetadata& md) {
