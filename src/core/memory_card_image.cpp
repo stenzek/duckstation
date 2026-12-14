@@ -198,7 +198,7 @@ void MemoryCardImage::Format(DataArray* data)
   }
 
   // write test frame
-  std::memcpy(GetFramePtr<u8>(data, 0, 63), GetFramePtr<u8>(data, 0, 0), FRAME_SIZE);
+  std::memcpy(GetFramePtr<u8>(data, 0, WRITE_TEST_FRAME), GetFramePtr<u8>(data, 0, 0), FRAME_SIZE);
 }
 
 std::optional<u32> MemoryCardImage::GetNextFreeBlock(const DataArray& data)

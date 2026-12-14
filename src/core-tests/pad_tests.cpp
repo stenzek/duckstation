@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: 2019-2026 Connor McLaughlin <stenzek@gmail.com>
 // SPDX-License-Identifier: CC-BY-NC-ND-4.0
 
+#include "common-tests/temp_file.h"
 #include "controller_test_utils.h"
 
 #include "core/save_state_version.h"
@@ -11,6 +12,11 @@
 
 #include <algorithm>
 #include <array>
+#include <cstring>
+#include <memory>
+#include <optional>
+#include <string>
+#include <string_view>
 #include <vector>
 
 // These tests check what is currently emulated. Comments starting with "psx-spx:" mark places where that differs from
@@ -744,6 +750,93 @@ TEST_F(PadTest, MemoryCardWrite_SaveState)
   EXPECT_EQ(Command(tx).back(), 0x47);
   Deselect();
   EXPECT_TRUE(std::equal(data.begin(), data.end(), card->GetData().begin() + SECTOR * MemoryCardImage::FRAME_SIZE));
+}
+
+// The file isn't written when it already matches the card, so it has to match after every save.
+TEST_F(PadTest, MemoryCardSaveToFile)
+{
+  static constexpr u16 SECTOR = 0x155;
+  static constexpr u16 LAST_SECTOR = MemoryCardImage::NUM_FRAMES - 1;
+
+  TempFile file("memory_card_test", "mcd");
+  ASSERT_TRUE(file.IsValid());
+
+  std::unique_ptr<MemoryCard> card = MemoryCard::Open(0, file.GetPath());
+  const auto write_sector = [&card](u16 sector, u8 value) {
+    // The data is an even number of identical bytes, so it cancels out of the checksum.
+    std::vector<u8> tx = {0x81, 0x57, 0x00, 0x00, Truncate8(sector >> 8), Truncate8(sector)};
+    tx.resize(tx.size() + MemoryCardImage::FRAME_SIZE, value);
+    tx.insert(tx.end(), {static_cast<u8>(Truncate8(sector >> 8) ^ Truncate8(sector)), 0x00, 0x00, 0x00});
+    u8 rx = 0;
+    for (const u8 tx_byte : tx)
+      card->Transfer(tx_byte, &rx);
+    EXPECT_EQ(rx, 0x47);
+  };
+  const auto check_file = [&card, &file]() {
+    const std::optional<std::string> contents = file.GetContents();
+    ASSERT_TRUE(contents.has_value());
+    ASSERT_EQ(contents->size(), card->GetData().size());
+    EXPECT_EQ(std::memcmp(contents->data(), card->GetData().data(), contents->size()), 0);
+  };
+  const auto write_file = [&file](std::string_view contents) {
+    ASSERT_TRUE(FileSystem::WriteStringToFile(file.GetPath().c_str(), contents));
+  };
+
+  // Missing file, with only the test frame changed.
+  write_sector(MemoryCardImage::WRITE_TEST_FRAME, 0x11);
+  card->Flush();
+  check_file();
+
+  // Only the test frame changed, then only other sectors, then both.
+  write_sector(MemoryCardImage::WRITE_TEST_FRAME, 0x22);
+  card->Flush();
+  check_file();
+  for (const u16 sector : {u16(0), SECTOR, LAST_SECTOR})
+  {
+    write_sector(sector, 0x33);
+    card->Flush();
+    check_file();
+  }
+  write_sector(MemoryCardImage::WRITE_TEST_FRAME, 0x44);
+  write_sector(SECTOR, 0x44);
+  card->Flush();
+  check_file();
+
+  // Changed and then changed back. Saving has to keep working after the write is skipped.
+  write_sector(SECTOR, 0x55);
+  write_sector(SECTOR, 0x44);
+  card->Flush();
+  check_file();
+  write_sector(SECTOR, 0x66);
+  card->Flush();
+  check_file();
+
+  // Something else truncated, extended, modified or deleted the file. All of these change and restore the card data, so
+  // only the file is different.
+  const std::string good_contents = file.GetContents().value_or(std::string());
+  std::string modified_contents = good_contents;
+  modified_contents.back() ^= 0x01;
+  for (const std::string& contents :
+       {std::string(), good_contents.substr(0, good_contents.size() - 1), good_contents + '\0', modified_contents})
+  {
+    write_file(contents);
+    write_sector(SECTOR, 0x77);
+    write_sector(SECTOR, 0x66);
+    card->Flush();
+    check_file();
+  }
+  ASSERT_TRUE(FileSystem::DeleteFile(file.GetPath().c_str()));
+  write_sector(SECTOR, 0x77);
+  write_sector(SECTOR, 0x66);
+  card->Flush();
+  check_file();
+
+  // Unsaved changes are written when the card is removed, and are there when it's opened again.
+  write_sector(SECTOR, 0x88);
+  const MemoryCardImage::DataArray expected = card->GetData();
+  card.reset();
+  card = MemoryCard::Open(0, file.GetPath());
+  EXPECT_EQ(card->GetData(), expected);
 }
 
 TEST_F(PadTest, MemoryCardWriteBadChecksum)

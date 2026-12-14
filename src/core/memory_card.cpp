@@ -447,8 +447,29 @@ bool MemoryCard::SaveIfChanged(bool display_osd_message)
     const std::string_view filename = Path::GetFileName(m_path);
     INFO_LOG("Saving memory card to {}...", filename);
 
+    // Compare against the current file, because m_changed only says that a byte was changed at some point:
+    //  - If the contents are the same, e.g. data was changed and then changed back, there is nothing to write.
+    //  - If only the write test frame differs, write the file, but don't tell the user that the card was saved. The
+    //    BIOS and games write to this frame when checking the card, and can write different contents, e.g. the BIOS
+    //    writes a copy of the header on boot, then the game writes something else in its load menu, so it flips between
+    //    the two every session. It's still written so that no data is lost if a game does store something there.
+    // If the file can't be read, it's always written, and the message is shown.
+    bool file_differs = true;
+    bool show_saved_message = display_osd_message;
+    if (MemoryCardImage::DataArray file_data; MemoryCardImage::LoadFromFile(&file_data, m_path.c_str(), nullptr))
+    {
+      static constexpr u32 TEST_FRAME_OFFSET = MemoryCardImage::WRITE_TEST_FRAME * MemoryCardImage::FRAME_SIZE;
+      file_differs = (file_data != data);
+      std::memcpy(&file_data[TEST_FRAME_OFFSET], &data[TEST_FRAME_OFFSET], MemoryCardImage::FRAME_SIZE);
+      show_saved_message &= (file_data != data);
+    }
+
     Error error;
-    if (!MemoryCardImage::SaveToFile(data, m_path.c_str(), &error))
+    if (!file_differs)
+    {
+      INFO_LOG("Memory card {} is unchanged, not writing.", filename);
+    }
+    else if (!MemoryCardImage::SaveToFile(data, m_path.c_str(), &error))
     {
       if (display_osd_message)
       {
@@ -458,7 +479,7 @@ bool MemoryCard::SaveIfChanged(bool display_osd_message)
           fmt::format(TRANSLATE_FS("MemoryCard", "File: {0}:\nError: {1}"), filename, error.GetDescription()));
       }
     }
-    else if (display_osd_message)
+    else if (show_saved_message)
     {
       // Game icon I/O is deliberately kept on the worker.
       std::string icon_path;
