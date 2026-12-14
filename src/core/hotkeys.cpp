@@ -273,7 +273,7 @@ static constexpr const HotkeyInfo s_hotkey_list[] = {
        INISettingsInterface* const si = static_cast<INISettingsInterface*>(Core::GetGameSettingsLayer());
        if (!si || si->GetStringListSize(Cheats::CHEATS_CONFIG_SECTION, Cheats::PATCH_ENABLE_CONFIG_KEY) == 0)
        {
-         Host::AddIconOSDMessage(OSDMessageType::Quick, "ToggleOverclocking", ICON_PF_CHEATS,
+         Host::AddIconOSDMessage(OSDMessageType::Quick, "ToggleCheats", ICON_PF_CHEATS,
                                  TRANSLATE_STR("Hotkeys", "No cheats are enabled."));
          return;
        }

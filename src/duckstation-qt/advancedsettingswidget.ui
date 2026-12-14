@@ -155,9 +155,9 @@
          </widget>
         </item>
         <item row="0" column="1">
-         <widget class="QCheckBox" name="pgxpEnablePatches">
+         <widget class="QCheckBox" name="autoEnablePatches">
           <property name="text">
-           <string>Auto-Enable PGXP Patches</string>
+           <string>Auto-Enable Patches</string>
           </property>
          </widget>
         </item>

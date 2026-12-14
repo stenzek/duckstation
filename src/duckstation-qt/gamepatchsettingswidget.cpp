@@ -47,7 +47,7 @@ GamePatchDetailsWidget::GamePatchDetailsWidget(const Cheats::CodeInfo& info, boo
   toggle->setText(QString::fromStdString(m_name).replace("&"_L1, "&&"_L1));
   toggle->setChecked(enabled);
   if ((info.enable_with_pgxp || info.enable_with_pgxp_depth) &&
-      dialog->getEffectiveBoolValue(Settings::GPU_SECTION_NAME, "PGXPEnablePatches", true))
+      dialog->getEffectiveBoolValue(Settings::INTERFACE_SECTION_NAME, "AutoEnablePatches", true))
   {
     toggle->setEnabled(false);
     toggle->setToolTip(tr("This patch is enabled automatically when it is needed."));
@@ -355,7 +355,7 @@ void GamePatchSettingsWidget::reloadList()
 
         pgxp_header = new CollapsibleCardButton(
           tr("Compatibility Patches"),
-          m_dialog->getEffectiveBoolValue(Settings::GPU_SECTION_NAME, "PGXPEnablePatches", true) ?
+          m_dialog->getEffectiveBoolValue(Settings::INTERFACE_SECTION_NAME, "AutoEnablePatches", true) ?
             tr("These patches are enabled automatically when needed.") :
             tr("Automatic enabling is turned off, so these patches must be enabled manually."),
           pgxp_container, m_patches_container);

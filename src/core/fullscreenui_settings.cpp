@@ -7238,7 +7238,8 @@ void FullscreenUI::DrawPatchesOrCheatsSettingsPage(bool cheats)
 
         if (expanded)
         {
-          const bool automatic = GetEffectiveBoolSetting(bsi, Settings::GPU_SECTION_NAME, "PGXPEnablePatches", true);
+          const bool automatic =
+            GetEffectiveBoolSetting(bsi, Settings::INTERFACE_SECTION_NAME, "AutoEnablePatches", true);
           MenuButtonWithoutSummary(
             automatic ? FSUI_VSTR("These patches are enabled automatically when needed.") :
                         FSUI_VSTR("Automatic enabling is turned off, so these patches must be enabled manually."),

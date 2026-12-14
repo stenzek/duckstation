@@ -926,7 +926,7 @@ bool Cheats::ShouldLoadDatabaseCheats()
 
 std::optional<DisplayAspectRatio> Cheats::GetWantedAspectRatio()
 {
-  if (!g_settings.gpu_widescreen_rendering)
+  if (!g_settings.gpu_widescreen_rendering || !g_settings.auto_enable_patches)
     return std::nullopt;
 
   const DisplayAspectRatio ar = System::GetConfigurationAspectRatio();
