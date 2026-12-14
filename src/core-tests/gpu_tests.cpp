@@ -243,6 +243,18 @@ TEST_F(GPUFrontend, ProgressiveInterlaceUsesOneBeamLinePerDisplayLine)
   EXPECT_EQ(line, first_line + 100);
 }
 
+TEST_F(GPUFrontend, BeamLineIsNotRoundedUp)
+{
+  const float last_line = static_cast<float>(GPU::GetCRTCVideoSize().y - 1);
+  u32 tick, line, first_line;
+  ASSERT_TRUE(GPU::ConvertDisplayCoordinatesToBeamTicksAndLines(GSVector2(0.0f, 0.0f), 1.0f, &tick, &first_line));
+  for (const float y : {0.0f, 100.0f, last_line})
+  {
+    ASSERT_TRUE(GPU::ConvertDisplayCoordinatesToBeamTicksAndLines(GSVector2(0.0f, y + 0.75f), 1.0f, &tick, &line));
+    EXPECT_EQ(line, first_line + static_cast<u32>(y)) << y;
+  }
+}
+
 TEST_F(GPUFrontend, V2InternalRegisterQueries)
 {
   GPU::WriteRegister(4, 0x10000007);
