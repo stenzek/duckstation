@@ -7,8 +7,6 @@
 #include "core/justifier.h"
 #include "core/lightgun_controller.h"
 
-#include "util/ini_settings_interface.h"
-
 #include <gtest/gtest.h>
 #include <memory>
 #include <string_view>
@@ -351,8 +349,7 @@ TEST(Justifier, Buttons)
   EXPECT_EQ(GetBindIndex(Justifier::INFO, "Pointer"), static_cast<u32>(Justifier::Binding::ButtonCount));
   EXPECT_EQ(Justifier::INFO.bindings.size(), 9u);
   for (const char* setting :
-       {"CrosshairImagePath", "CrosshairScale", "CrosshairColor", "XScale", "FirstLineOffset", "LastLineOffset",
-        "TickOffset", "OffscreenOOBFrames", "OffscreenTriggerFrames", "OffscreenReleaseFrames"})
+       {"CrosshairImagePath", "CrosshairScale", "CrosshairColor", "XScale", "LineOffset", "TickOffset"})
   {
     EXPECT_TRUE(HasSetting(Justifier::INFO, setting)) << setting;
   }
@@ -373,7 +370,7 @@ TEST(Justifier, IRQEnable)
 
 TEST(Justifier, ShootOffscreen)
 {
-  // With the default 5 frames each: out of bounds, trigger held, then released while still out of bounds.
+  // 5 frames each: out of bounds, trigger held, then released while still out of bounds.
   const auto justifier = MakeJustifier();
   const u32 trigger = static_cast<u32>(Justifier::Binding::Trigger);
   const u32 offscreen = static_cast<u32>(Justifier::Binding::ShootOffscreen);
@@ -401,65 +398,11 @@ TEST(Justifier, ShootOffscreen)
     justifier->ResetTransferState();
   }
   EXPECT_EQ(TransferCommand(*justifier, POLL), JustifierReply(NO_BUTTONS));
-
-  // Out of bounds for the out-of-bounds frames, then the trigger is held for the trigger frames, and released for the
-  // release frames.
-  INISettingsInterface si;
-  si.SetIntValue("Pad1", "OffscreenOOBFrames", 1);
-  si.SetIntValue("Pad1", "OffscreenTriggerFrames", 2);
-  si.SetIntValue("Pad1", "OffscreenReleaseFrames", 3);
-  const auto short_justifier = MakeJustifier();
-  short_justifier->LoadSettings(si, "Pad1", false);
-  PressBinding(*short_justifier, offscreen);
-  for (u32 poll = 1; poll <= 7; poll++)
-  {
-    const bool pressed = (poll >= 2 && poll <= 3);
-    EXPECT_EQ(TransferCommand(*short_justifier, POLL),
-              JustifierReply(pressed ? Low(JUSTIFIER_TRIGGER_BIT) : NO_BUTTONS))
-      << poll;
-  }
-
-  // With no trigger frames, the trigger isn't pressed.
-  si.SetIntValue("Pad1", "OffscreenTriggerFrames", 0);
-  short_justifier->LoadSettings(si, "Pad1", false);
-  PressBinding(*short_justifier, offscreen);
-  for (u32 poll = 1; poll <= 5; poll++)
-    EXPECT_EQ(TransferCommand(*short_justifier, POLL), JustifierReply(NO_BUTTONS)) << poll;
-  EXPECT_EQ(short_justifier->GetBindState(trigger), 0.0f);
-
-  // The release frames are at least 1, so the trigger is released.
-  si.SetIntValue("Pad1", "OffscreenTriggerFrames", 2);
-  si.SetIntValue("Pad1", "OffscreenReleaseFrames", 0);
-  short_justifier->LoadSettings(si, "Pad1", false);
-  PressBinding(*short_justifier, offscreen);
-  for (u32 poll = 1; poll <= 5; poll++)
-  {
-    const bool pressed = (poll >= 2 && poll <= 3);
-    EXPECT_EQ(TransferCommand(*short_justifier, POLL),
-              JustifierReply(pressed ? Low(JUSTIFIER_TRIGGER_BIT) : NO_BUTTONS))
-      << poll;
-  }
-  EXPECT_EQ(short_justifier->GetBindState(trigger), 0.0f);
-}
-
-TEST(Justifier, MemberDefaults)
-{
-  // Current behaviour: without LoadSettings(), the off-screen frames are all 0, so Shoot Offscreen does nothing.
-  Justifier justifier(0);
-  justifier.SetBindState(static_cast<u32>(Justifier::Binding::ShootOffscreen), 1.0f);
-  for (u32 poll = 1; poll <= 16; poll++)
-    EXPECT_EQ(TransferCommand(justifier, POLL), JustifierReply(NO_BUTTONS)) << poll;
 }
 
 TEST(Justifier, Settings)
 {
   ExpectSignedIntegerFormats(Justifier::INFO);
-
-  for (const SettingInfo& si : Justifier::INFO.settings)
-  {
-    if (std::string_view(si.name) == "OffscreenReleaseFrames")
-      EXPECT_EQ(std::string_view(si.display_name), "Off-Screen Release Frames");
-  }
 }
 
 TEST(Justifier, SaveState)
