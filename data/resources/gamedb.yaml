@@ -169284,6 +169284,8 @@ SLPS-01776:
   saveName: "Super Hero Sakusen (Japan)"
   controllers:
     - DigitalController
+  traits:
+    - ResetSPUOnGameStart # Fixes stuck note at name entry screen, game bug.
   metadata:
     publisher: "Banpresto"
     developer: "Japan Media Programming"
@@ -169304,6 +169306,8 @@ SLPM-80358:
   saveName: "Super Hero Sakusen (Japan) (Demo)"
   metadata:
     genre: "** DEMO **"
+  traits:
+    - ResetSPUOnGameStart # Fixes stuck note at name entry screen, game bug.
 SLPS-03020:
   name: "Super Hero Sakusen - Diedal no Yabou"
   localizedName: "スーパーヒーロー作戦　ダイダルの野望"
