@@ -136,7 +136,8 @@ AudioSettingsWidget::AudioSettingsWidget(SettingsWindow* dialog, QWidget* parent
     tr("When running outside of 100% speed, adjusts the tempo on audio instead of dropping frames. Produces "
        "much nicer fast forward/slowdown audio at a small cost to performance."));
   dialog->registerWidgetHelp(
-    m_ui.surroundMode, tr("Surround Decoding"), tr("Disabled"),
+    m_ui.surroundMode, tr("Surround Decoding"),
+    QString::fromUtf8(AudioMatrixDecoder::GetModeDisplayName(AudioStreamParameters::DEFAULT_SURROUND_MODE)),
     tr("Decodes matrix-encoded surround from the stereo output to quadraphonic or "
        "5.1 speakers, without adding latency. Games which do not encode surround will mostly play from the front "
        "speakers."));
