@@ -1,8 +1,6 @@
 # Contributing and Forks
 
-As per the terms of CC-BY-NC-ND, you may redistribute **unmodified** versions of this repository, and the compiled binaries. This includes GitHub forks without any changes. **You are not permitted to publish modified versions of this repository.**
-
-Please note that "patches", both binary and source are still considered derivative works, since they literally include the original code as part of the patch.
+Please refer to LICENSE for the applicable licensing terms. Distributing modifications as source patches, binary patches or automated patching scripts does not exempt them from applicable licensing requirements.
 
 The following exceptions apply:
  - Prior contributors are permitted to push changes to public forks for the purpose of making pull requests.
