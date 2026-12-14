@@ -280,6 +280,27 @@ bool Cheats::CheatCode::HasAnySettingOverrides() const
 
 void Cheats::CheatCode::ApplySettingOverrides()
 {
+  // Only ever increase the RAM size, so the largest size is used when multiple patches are enabled.
+  if (m_metadata.override_ram_size.has_value())
+  {
+    const CPURAMSize new_size = MergeRAMSize(g_settings.cpu_ram_size, m_metadata.override_ram_size.value());
+    if (new_size != g_settings.cpu_ram_size)
+    {
+      DEV_LOG("Setting RAM size to {} from {} patch.", Settings::GetCPURAMSizeName(new_size), GetName());
+      g_settings.cpu_ram_size = new_size;
+    }
+  }
+  if (m_metadata.override_vram_size.has_value() && g_settings.gpu_vram_size < m_metadata.override_vram_size.value())
+  {
+    DEV_LOG("Setting VRAM size to {} from {} patch.",
+            Settings::GetGPUVRAMSizeName(m_metadata.override_vram_size.value()), GetName());
+    g_settings.gpu_vram_size = m_metadata.override_vram_size.value();
+  }
+
+  // Memory size only changes on reset, don't apply anything else until the patch itself can be enabled.
+  if (!HasRequiredMemorySize(*this))
+    return;
+
   if (m_metadata.disable_widescreen_rendering && g_settings.gpu_widescreen_hack)
   {
     DEV_LOG("Disabling widescreen rendering from {} patch.", GetName());
@@ -296,22 +317,6 @@ void Cheats::CheatCode::ApplySettingOverrides()
     DEV_LOG("Enabling idle timeout scaling from {} patch.", GetName());
     g_settings.cpu_idle_fast_forward = true;
     g_settings.cpu_idle_timeout_scale = true;
-  }
-  // Only ever increase the RAM size, so the largest size is used when multiple patches are enabled.
-  if (m_metadata.override_ram_size.has_value())
-  {
-    const CPURAMSize new_size = MergeRAMSize(g_settings.cpu_ram_size, m_metadata.override_ram_size.value());
-    if (new_size != g_settings.cpu_ram_size)
-    {
-      DEV_LOG("Setting RAM size to {} from {} patch.", Settings::GetCPURAMSizeName(new_size), GetName());
-      g_settings.cpu_ram_size = new_size;
-    }
-  }
-  if (m_metadata.override_vram_size.has_value() && g_settings.gpu_vram_size < m_metadata.override_vram_size.value())
-  {
-    DEV_LOG("Setting VRAM size to {} from {} patch.",
-            Settings::GetGPUVRAMSizeName(m_metadata.override_vram_size.value()), GetName());
-    g_settings.gpu_vram_size = m_metadata.override_vram_size.value();
   }
   if (m_metadata.override_aspect_ratio.has_value() && g_settings.display_aspect_ratio == DisplayAspectRatio::Auto())
   {
@@ -1093,7 +1098,8 @@ bool Cheats::IsAnyWidescreenPatchEnabled(bool hc_mode_active)
   return std::ranges::any_of(s_locals.patch_codes, [hc_mode_active](const std::unique_ptr<CheatCode>& p) {
     const CodeMetadata& md = p->GetMetadata();
     return (md.override_aspect_ratio.has_value() && (!md.disallow_for_achievements || !hc_mode_active) &&
-            std::ranges::find(s_locals.enabled_patches, p->GetName()) != s_locals.enabled_patches.end());
+            std::ranges::find(s_locals.enabled_patches, p->GetName()) != s_locals.enabled_patches.end() &&
+            HasRequiredMemorySize(*p));
   });
 }
 

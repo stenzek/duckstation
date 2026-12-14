@@ -1715,9 +1715,6 @@ void System::ResetSystem()
   SaveUndoLoadState();
   ClearMemorySaveStates(false, false);
 
-  // reset and clear taints
-  SetTaintsFromSettings();
-
   TimingEvents::Reset();
   ResetGameStarted();
   CPU::Reset();
@@ -1753,7 +1750,9 @@ void System::ResetSystem()
   if (g_bus.ram_size != old_ram_size || GPU::GetVRAMHeight() != old_vram_height) [[unlikely]]
   {
     ClearMemorySaveStates(true, false);
-    Cheats::ReloadCheats(false, false, false, true, false);
+    Cheats::ReloadCheats(false, true, false, true, false);
+    if (Cheats::HasAnySettingOverrides())
+      ApplySettings(false);
 
     SmallString details;
     if (g_bus.ram_size != old_ram_size)
@@ -1775,6 +1774,9 @@ void System::ResetSystem()
     Host::AddIconOSDMessage(OSDMessageType::Info, "MemorySizeChanged", ICON_FA_MEMORY,
                             TRANSLATE_STR("System", "Memory size changed."), std::string(details.view()));
   }
+
+  // Reset and clear taints. Must come after the overrides from any newly-enabled patches are applied.
+  SetTaintsFromSettings();
 
   s_state.frame_number = 1;
   s_state.internal_frame_number = 0;
@@ -3507,8 +3509,10 @@ bool System::LoadStateFromBuffer(const SaveStateBuffer& buffer, Error* error, bo
 
     ClearMemorySaveStates(true, false);
 
-    // Enable or disable patches that need expanded RAM/VRAM.
-    Cheats::ReloadCheats(false, false, false, true, false);
+    // Enable or disable patches that need expanded RAM/VRAM, and their setting overrides.
+    Cheats::ReloadCheats(false, true, false, true, false);
+    if (Cheats::HasAnySettingOverrides())
+      ApplySettings(false);
   }
   else if ((!s_state.rewind_save_states.empty() &&
             s_state.rewind_save_states.front().state_data.size() < GetMaxSaveStateSize(true, false)) ||
