@@ -91,10 +91,11 @@ void GunCon::UpdatePosition()
   const Position pos = GetPosition();
   const GSVector2 display_pos(pos.display_x, pos.display_y);
 
-  // are we within the active display area?
+  // are we within the active display area? the borders around it are black, so the gun can't see them
+  const GSVector4 active_rect(GPU::GetCRTCVideoActiveRect());
   s32 offset_tick, offset_line;
   TickCount remainder = 0;
-  if (!pos.valid ||
+  if (!pos.valid || (display_pos < active_rect.xy()).anytrue() || (display_pos >= active_rect.zw()).anytrue() ||
       (offset_tick = System::UnscaleTicksToOverclock(static_cast<TickCount>(pos.tick), &remainder) + m_tick_offset) <
         0 ||
       (offset_line = static_cast<s32>(pos.line) + m_line_offset) < 0 || m_shoot_offscreen)
