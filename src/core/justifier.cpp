@@ -142,8 +142,10 @@ void Justifier::UpdatePosition()
   const Position pos = GetPosition();
   const GSVector2 display_pos(pos.display_x, pos.display_y);
 
-  // are we within the active display area?
-  if (!pos.valid || m_shoot_offscreen)
+  // are we within the active display area? the borders around it are black, so the gun can't see them
+  const GSVector4 active_rect(GPU::GetCRTCVideoActiveRect());
+  if (!pos.valid || m_shoot_offscreen || (display_pos < active_rect.xy()).anytrue() ||
+      (display_pos >= active_rect.zw()).anytrue())
   {
     DEV_LOG("Lightgun out of range for window coordinates {:.0f},{:.0f}", pos.window_x, pos.window_y);
     m_position_valid = false;
@@ -157,12 +159,16 @@ void Justifier::UpdatePosition()
   const TickCount scaled_offset =
     (m_tick_offset < 0) ? -System::ScaleTicksToOverclock(-m_tick_offset) : System::ScaleTicksToOverclock(m_tick_offset);
   m_irq_tick = static_cast<u32>(std::max<TickCount>(static_cast<TickCount>(pos.tick) + scaled_offset, 0));
-  m_irq_first_line = static_cast<u16>(std::clamp<s32>(static_cast<s32>(pos.line) + m_first_line_offset,
-                                                      static_cast<s32>(GPU::GetCRTCActiveStartLine()),
-                                                      static_cast<s32>(GPU::GetCRTCActiveEndLine())));
-  m_irq_last_line = static_cast<u16>(std::clamp<s32>(static_cast<s32>(pos.line) + m_last_line_offset,
-                                                     static_cast<s32>(GPU::GetCRTCActiveStartLine()),
-                                                     static_cast<s32>(GPU::GetCRTCActiveEndLine())));
+
+  // Move the whole range inside the display instead of clamping each end, otherwise there's fewer IRQs near the edges.
+  // Games can need several, Crypt Killer uses the first for Y, but the fourth onwards for X. The end line is the start
+  // of vblank, so it's not included.
+  const s32 start_line = static_cast<s32>(GPU::GetCRTCActiveStartLine());
+  const s32 last_line = std::max(static_cast<s32>(GPU::GetCRTCActiveEndLine()) - 1, start_line);
+  const s32 extra_lines = std::max(m_last_line_offset - m_first_line_offset, 0);
+  m_irq_first_line = static_cast<u16>(std::clamp(static_cast<s32>(pos.line) + m_first_line_offset, start_line,
+                                                 std::max(last_line - extra_lines, start_line)));
+  m_irq_last_line = static_cast<u16>(std::min(m_irq_first_line + extra_lines, last_line));
 
   DEV_LOG("Lightgun window coordinates {},{} -> dpy {} -> tick {} line {} [{}-{}]", pos.window_x, pos.window_y,
           display_pos, pos.tick, pos.line, m_irq_first_line, m_irq_last_line);
