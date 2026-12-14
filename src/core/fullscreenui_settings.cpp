@@ -7212,23 +7212,21 @@ void FullscreenUI::DrawPatchesOrCheatsSettingsPage(bool cheats)
     }
     else
     {
-      // PGXP patches are normally enabled automatically, so they're tucked away in a collapsed section at the bottom.
-      static constexpr auto is_pgxp_patch = [](const Cheats::CodeInfo& ci) {
-        return (ci.enable_with_pgxp || ci.enable_with_pgxp_depth);
-      };
+      // Patches that can be enabled automatically are tucked away in a collapsed section at the bottom.
+      static constexpr auto is_compat_patch = [](const Cheats::CodeInfo& ci) { return ci.CanBeEnabledAutomatically(); };
 
-      if (!std::ranges::all_of(code_list, is_pgxp_patch))
+      if (!std::ranges::all_of(code_list, is_compat_patch))
       {
         MenuHeading(FSUI_VSTR("Game Patches"));
 
         for (const Cheats::CodeInfo& ci : code_list)
         {
-          if (!is_pgxp_patch(ci))
+          if (!is_compat_patch(ci))
             draw_code(bsi, section, ci, enable_list, false, true);
         }
       }
 
-      if (std::ranges::any_of(code_list, is_pgxp_patch))
+      if (std::ranges::any_of(code_list, is_compat_patch))
       {
         bool& expanded = s_settings_locals.compatibility_patches_expanded;
         if (MenuHeadingButton(FSUI_VSTR("Compatibility Patches"), expanded ? ICON_FA_CHEVRON_UP : ICON_FA_CHEVRON_DOWN))
@@ -7247,7 +7245,7 @@ void FullscreenUI::DrawPatchesOrCheatsSettingsPage(bool cheats)
 
           for (const Cheats::CodeInfo& ci : code_list)
           {
-            if (is_pgxp_patch(ci))
+            if (is_compat_patch(ci))
               draw_code(bsi, section, ci, enable_list, false, !automatic);
           }
         }

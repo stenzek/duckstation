@@ -62,6 +62,7 @@ struct CodeMetadata
   bool disallow_for_achievements : 1 = false;
   bool enable_with_pgxp : 1 = false;
   bool enable_with_pgxp_depth : 1 = false;
+  bool enable_with_widescreen : 1 = false;
   bool has_options : 1 = false; // unused in CodeInfo
 };
 
@@ -81,6 +82,12 @@ struct CodeInfo : CodeMetadata
 
   std::string_view GetNamePart() const;
   std::string_view GetNameParentPart() const;
+
+  /// Returns true if the patch has a key that enables it automatically. Such patches are listed in a separate section.
+  bool CanBeEnabledAutomatically() const
+  {
+    return (enable_with_pgxp || enable_with_pgxp_depth || enable_with_widescreen);
+  }
 
   bool HasOptionChoices() const { return (!options.empty()); }
   bool HasOptionRange() const { return (option_range_end > option_range_start); }

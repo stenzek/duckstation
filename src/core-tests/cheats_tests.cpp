@@ -175,8 +175,6 @@ TEST(Cheats, ParseAndFormatCodeInfoOverrides)
                                             "OverrideRAMSize = 8MBForced\n"
                                             "OverrideVRAMSize = 2MBForced\n"
                                             "DisallowForAchievements = true\n"
-                                            "EnableWithPGXP = true\n"
-                                            "EnableWithPGXPDepth = true\n"
                                             "80010000 0001\n";
 
   Cheats::CodeInfoList codes;
@@ -196,11 +194,68 @@ TEST(Cheats, ParseAndFormatCodeInfoOverrides)
   EXPECT_EQ(code.override_ram_size, std::make_optional(CPURAMSize::Expanded8MBForced));
   EXPECT_EQ(code.override_vram_size, std::make_optional(GPUVRAMSize::Expanded2MBForced));
   EXPECT_TRUE(code.disallow_for_achievements);
-  EXPECT_TRUE(code.enable_with_pgxp);
-  EXPECT_TRUE(code.enable_with_pgxp_depth);
 
   // writing the code back out should preserve the overrides
   EXPECT_EQ(Cheats::FormatCodeForFile(code), input);
+}
+
+TEST(Cheats, ParseAndFormatAutoEnableKeys)
+{
+  static constexpr std::string_view input = "[Compatibility Fix]\n"
+                                            "Type = Gameshark\n"
+                                            "Activation = EndFrame\n"
+                                            "EnableWithPGXP = true\n"
+                                            "EnableWithPGXPDepth = true\n"
+                                            "EnableWithWidescreen = true\n"
+                                            "80010000 0001\n";
+
+  Cheats::CodeInfoList codes;
+  Error error;
+  ASSERT_TRUE(Cheats::ImportCodesFromString(&codes, input, Cheats::FileFormat::DuckStation, true, &error))
+    << error.GetDescription();
+  ASSERT_EQ(codes.size(), 1u);
+
+  const Cheats::CodeInfo& code = codes.front();
+  EXPECT_TRUE(code.enable_with_pgxp);
+  EXPECT_TRUE(code.enable_with_pgxp_depth);
+  EXPECT_TRUE(code.enable_with_widescreen);
+  EXPECT_EQ(Cheats::FormatCodeForFile(code), input);
+}
+
+TEST(Cheats, EnableWithWidescreenIgnoresAspectRatioOverride)
+{
+  // the overrides come before the key that enables the patches, so the test also checks the order doesn't matter
+  static constexpr std::string_view input = "[Enabled With Widescreen]\n"
+                                            "OverrideAspectRatio = 16:9\n"
+                                            "EnableWithWidescreen = true\n"
+                                            "80010000 0001\n"
+                                            "[Widescreen 16:9]\n"
+                                            "OverrideAspectRatio = 16:9\n"
+                                            "80010000 0001\n"
+                                            "[Partial Conflict]\n"
+                                            "OverrideAspectRatio = 16:9\n"
+                                            "OverrideCPUOverclock = 300\n"
+                                            "ForceVSyncTimeoutScaling = true\n"
+                                            "EnableWithWidescreen = true\n"
+                                            "80010000 0001\n";
+
+  Cheats::CodeInfoList codes;
+  Error error;
+  ASSERT_TRUE(Cheats::ImportCodesFromString(&codes, input, Cheats::FileFormat::DuckStation, true, &error))
+    << error.GetDescription();
+  ASSERT_EQ(codes.size(), 3u);
+
+  EXPECT_TRUE(codes[0].enable_with_widescreen);
+  EXPECT_FALSE(codes[0].override_aspect_ratio.has_value());
+
+  // the same override is kept in a patch without EnableWithWidescreen
+  EXPECT_EQ(codes[1].override_aspect_ratio, (DisplayAspectRatio{16, 9}));
+
+  // only the override that conflicts is dropped, the others are kept
+  EXPECT_TRUE(codes[2].enable_with_widescreen);
+  EXPECT_FALSE(codes[2].override_aspect_ratio.has_value());
+  EXPECT_EQ(codes[2].override_cpu_overclock, 300u);
+  EXPECT_TRUE(codes[2].force_vsync_timeout_scaling);
 }
 
 TEST(Cheats, ParseAndFormatStartFrameCode)
