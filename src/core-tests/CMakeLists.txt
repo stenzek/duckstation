@@ -1,5 +1,5 @@
 # SPDX-FileCopyrightText: 2019-2026 Connor McLaughlin <stenzek@gmail.com>
-# SPDX-License-Identifier: CC-BY-NC-ND-4.0 + Packaging Restriction
+# SPDX-License-Identifier: CC-BY-NC-ND-4.0
 
 add_executable(core-tests
   analog_controller_tests.cpp

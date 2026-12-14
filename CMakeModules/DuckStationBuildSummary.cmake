@@ -1,8 +1,5 @@
 # SPDX-FileCopyrightText: 2019-2026 Connor McLaughlin <stenzek@gmail.com>
-# SPDX-License-Identifier: CC-BY-NC-ND-4.0 + Packaging Restriction
-#
-# NOTE: In addition to the terms of CC-BY-NC-ND-4.0, you may not use this file to create
-# packages or build recipes without explicit permission from the copyright holder.
+# SPDX-License-Identifier: CC-BY-NC-ND-4.0
 
 message(STATUS "Build Type: ${CMAKE_BUILD_TYPE}")
 string(TOUPPER "${CMAKE_BUILD_TYPE}" CMAKE_BUILD_TYPE_UPPER)

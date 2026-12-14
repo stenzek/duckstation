@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2019-2026 Connor McLaughlin <stenzek@gmail.com>
+# SPDX-License-Identifier: PolyForm-Strict-1.0.0
+
 add_subdirectory(common)
 add_subdirectory(util)
 add_subdirectory(core)
