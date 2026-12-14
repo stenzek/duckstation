@@ -41100,7 +41100,7 @@ SLPS-00251:
     - DigitalController
     - PlayStationMouse
   settings:
-    cdromMaxReadSpeedupCycles: 80000 # Stops freeze on loading.
+    cdromMaxReadSpeedupCycles: 95000 # Stops freeze in-game.
   codes:
     - SLPS-00251
     - SLPS-02656
@@ -41125,7 +41125,7 @@ SLED-01109:
     - DigitalController
     - PlayStationMouse
   settings:
-    cdromMaxReadSpeedupCycles: 125000 # Stops freeze in game.
+    cdromMaxReadSpeedupCycles: 150000 # Stops freeze in game.
   metadata:
     genre: "** DEMO **"
 SLES-00793:
@@ -41138,7 +41138,7 @@ SLES-00793:
     - DigitalController
     - PlayStationMouse
   settings:
-    cdromMaxReadSpeedupCycles: 125000 # Stops freeze in game.
+    cdromMaxReadSpeedupCycles: 150000 # Stops freeze in game.
   metadata:
     publisher: "Psygnosis"
     developer: "Perfect Entertainment"
@@ -41165,7 +41165,7 @@ SCUS-94605:
     - DigitalController
     - PlayStationMouse
   settings:
-    cdromMaxReadSpeedupCycles: 125000 # Stops freeze in game.
+    cdromMaxReadSpeedupCycles: 150000 # Stops freeze in game.
   metadata:
     publisher: "Psygnosis"
     developer: "Perfect Entertainment"
@@ -41190,7 +41190,7 @@ SLES-00794:
     - DigitalController
     - PlayStationMouse
   settings:
-    cdromMaxReadSpeedupCycles: 125000 # Stops freeze in game.
+    cdromMaxReadSpeedupCycles: 150000 # Stops freeze in game.
   metadata:
     publisher: "Psygnosis"
     developer: "Perfect Entertainment"
@@ -41215,7 +41215,7 @@ SLES-00795:
     - DigitalController
     - PlayStationMouse
   settings:
-    cdromMaxReadSpeedupCycles: 125000 # Stops freeze in game.
+    cdromMaxReadSpeedupCycles: 150000 # Stops freeze in game.
   metadata:
     publisher: "Psygnosis"
     developer: "Perfect Entertainment"
@@ -177539,7 +177539,7 @@ SCES-00012:
     - DigitalController
     - PlayStationMouse
   settings:
-    cdromMaxReadSpeedupCycles: 80000 # Stops freeze on loading.
+    cdromMaxReadSpeedupCycles: 95000 # Stops freeze in-game.
   metadata:
     publisher: "Psygnosis"
     developer: "Perfect 10 Productions"
@@ -177568,7 +177568,7 @@ SLES-00193:
     - DigitalController
     - PlayStationMouse
   settings:
-    cdromMaxReadSpeedupCycles: 80000 # Stops freeze on loading.
+    cdromMaxReadSpeedupCycles: 95000 # Stops freeze in-game.
   metadata:
     publisher: "Psygnosis"
     developer: "Perfect 10 Productions"
@@ -177590,7 +177590,7 @@ SCUS-94600:
     - DigitalController
     - PlayStationMouse
   settings:
-    cdromMaxReadSpeedupCycles: 80000 # Stops freeze on loading.
+    cdromMaxReadSpeedupCycles: 95000 # Stops freeze in-game.
   metadata:
     publisher: "Psygnosis"
     developer: "Perfect 10 Productions"
@@ -189654,6 +189654,7 @@ SLES-02754:
     - AnalogController
     - DigitalController
   traits:
+    - DisableFastForwardMemoryCardAccess # Title screen constantly accesses card.
     - ForcePGXPCPUMode # Fixes jitter and misalignment in targeting sphere outline.
   settings:
     gpuPGXPPreserveProjFP: true # Improves jitter on character models.
@@ -189680,6 +189681,7 @@ SLES-02755:
     - AnalogController
     - DigitalController
   traits:
+    - DisableFastForwardMemoryCardAccess # Title screen constantly accesses card.
     - ForcePGXPCPUMode # Fixes jitter and misalignment in targeting sphere outline.
   settings:
     gpuPGXPPreserveProjFP: true # Improves jitter on character models.
@@ -189706,6 +189708,7 @@ SLES-02756:
     - AnalogController
     - DigitalController
   traits:
+    - DisableFastForwardMemoryCardAccess # Title screen constantly accesses card.
     - ForcePGXPCPUMode # Fixes jitter and misalignment in targeting sphere outline.
   settings:
     gpuPGXPPreserveProjFP: true # Improves jitter on character models.
@@ -189733,6 +189736,7 @@ SCPS-45486:
     - AnalogController
     - DigitalController
   traits:
+    - DisableFastForwardMemoryCardAccess # Title screen constantly accesses card.
     - ForcePGXPCPUMode # Fixes jitter and misalignment in targeting sphere outline.
   settings:
     gpuPGXPPreserveProjFP: true # Improves jitter on character models.
@@ -189761,6 +189765,7 @@ SLPS-91457:
     - AnalogController
     - DigitalController
   traits:
+    - DisableFastForwardMemoryCardAccess # Title screen constantly accesses card.
     - ForcePGXPCPUMode # Fixes jitter and misalignment in targeting sphere outline.
   settings:
     gpuPGXPPreserveProjFP: true # Improves jitter on character models.
@@ -189789,6 +189794,7 @@ SLUS-01040:
     - AnalogController
     - DigitalController
   traits:
+    - DisableFastForwardMemoryCardAccess # Title screen constantly accesses card.
     - ForcePGXPCPUMode # Fixes jitter and misalignment in targeting sphere outline.
   settings:
     displayActiveStartOffset: -8
