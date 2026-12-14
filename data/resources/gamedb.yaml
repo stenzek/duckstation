@@ -108808,6 +108808,8 @@ SLPS-00047:
     - DigitalController
   codes:
     - HASH-F6005ABBC40728D4
+  traits:
+    - ResetSPUOnGameStart # Late to reset SPU, reverb hangs around and ends up crackling.
   metadata:
     publisher: "Altron"
     developer: "Altron"
