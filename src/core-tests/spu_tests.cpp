@@ -4,6 +4,7 @@
 #include "common/bitutils.h"
 #include "common/gsvector.h"
 #include "common/types.h"
+#include "common/xorshift_prng.h"
 
 #include "core/cpu_core.h"
 #include "core/dma.h"
@@ -601,6 +602,98 @@ TEST_F(SPUHardwareTest, DecayCrossesSustainThreshold)
   SPU::WriteRegister(0x18C, 2);
   RunSamples(8192);
   EXPECT_EQ(Envelope(), 0u);
+}
+
+TEST_F(SPUHardwareTest, ReverbAddressWrapsOnce)
+{
+  // Hardware adds the 19-bit offset to the current address, and only wraps once at the end of RAM. Offsets larger than
+  // the work area, and negative offsets, therefore end up below it. Measured on SCPH-1001/5501/7001/9002.
+  struct TestCase
+  {
+    u16 mLSAME;
+    u16 mLAPF1;
+    u16 dAPF1;
+    u32 write_address;
+    u32 read_address;
+  };
+  static constexpr TestCase cases[] = {
+    {0x0100, 0x0280, 0x0000, 0x7D800, 0x7D7FE}, // inside the work area
+    {0x0600, 0x0280, 0x0000, 0x7D000, 0x7FFFE}, // exactly the size of the work area
+    {0x1000, 0x0280, 0x0000, 0x02000, 0x01FFE}, // larger than the work area
+    {0x1A31, 0x0280, 0x0000, 0x07188, 0x07186}, // larger than the work area
+    {0x0000, 0x0280, 0x0000, 0x7D000, 0x79FFE}, // [mLSAME-2] is negative
+    {0x0100, 0x0000, 0x0040, 0x7EC00, 0x79E00}, // [mLAPF1-dAPF1] is negative, copied to [mLAPF2]
+  };
+
+  auto& ram = SPU::GetWritableRAM();
+  XorShift128PlusPlus rng(0x52455642u);
+  for (const TestCase& tc : cases)
+  {
+    SCOPED_TRACE(::testing::Message() << std::hex << "mLSAME=" << tc.mLSAME << " mLAPF1=" << tc.mLAPF1
+                                      << " dAPF1=" << tc.dAPF1);
+
+    for (u8& value : ram)
+      value = static_cast<u8>(rng.Next());
+
+    // With all volumes zero, [mLSAME] = [mLSAME-2], and [mLAPF2] = [mLAPF1-dAPF1].
+    SPU::WriteRegister(0x1C0, tc.dAPF1);
+    SPU::WriteRegister(0x1D4, tc.mLSAME);
+    SPU::WriteRegister(0x1D6, 0x0180); // mRSAME
+    SPU::WriteRegister(0x1E4, 0x0080); // mLDIFF
+    SPU::WriteRegister(0x1E6, 0x0500); // mRDIFF
+    SPU::WriteRegister(0x1F4, tc.mLAPF1);
+    SPU::WriteRegister(0x1F6, 0x0300); // mRAPF1
+    SPU::WriteRegister(0x1F8, 0x0380); // mLAPF2
+    SPU::WriteRegister(0x1FA, 0x0480); // mRAPF2
+
+    u16 expected;
+    std::memcpy(&expected, &ram[tc.read_address], sizeof(expected));
+
+    // Reverb runs every second sample, so this is a single step at the start of the work area.
+    SPU::WriteRegister(0x1A2, 0xFA00);
+    SPU::WriteRegister(0x1AA, 0xC080);
+    RunSamples(2);
+    SPU::WriteRegister(0x1AA, 0xC000);
+
+    u16 written;
+    std::memcpy(&written, &ram[tc.write_address], sizeof(written));
+    EXPECT_EQ(written, expected);
+  }
+}
+
+TEST_F(SPUHardwareTest, ReverbPresetLargerThanWorkAreaWritesBelowBase)
+{
+  // Super Hero Sakusen sets a 16 byte work area, but leaves the BIOS shell's Space Echo preset in the other registers.
+  // Each of the eight writes then overwrites 16 bytes of sample data. The same blocks were measured on hardware.
+  static constexpr std::array<u16, 32> space_echo = {{0x033D, 0x0231, 0x7E00, 0x5000, 0xB400, 0xB000, 0x4C00, 0xB000,
+                                                      0x6000, 0x5400, 0x1ED6, 0x1A31, 0x1D14, 0x183B, 0x1BC2, 0x16B2,
+                                                      0x1A32, 0x15EF, 0x15EE, 0x1055, 0x1334, 0x0F2D, 0x11F6, 0x0C5D,
+                                                      0x1056, 0x0AE1, 0x0AE0, 0x07A2, 0x0464, 0x0232, 0x8000, 0x8000}};
+  static constexpr u32 CAPTURE_BUFFERS_SIZE = 0x1000;
+  static constexpr u32 BLOCK_SIZE = 16;
+  static constexpr std::array<u32, 8> written_blocks = {
+    {0x01170, 0x02300, 0x03CF0, 0x056E0, 0x08288, 0x0AF50, 0x0D168, 0x0F690}};
+
+  auto& ram = SPU::GetWritableRAM();
+  XorShift128PlusPlus rng(0x53484F53u);
+  for (u8& value : ram)
+    value = static_cast<u8>(rng.Next());
+  std::vector<u8> expected(ram.begin(), ram.end());
+
+  for (u32 i = 0; i < static_cast<u32>(space_echo.size()); i++)
+    SPU::WriteRegister(0x1C0 + i * 2, space_echo[i]);
+  SPU::WriteRegister(0x1A2, 0xFFFE);
+  SPU::WriteRegister(0x1AA, 0xC080);
+  RunSamples(64);
+
+  // Only the blocks should differ, so everything matches once they're copied over.
+  for (const u32 address : written_blocks)
+  {
+    EXPECT_NE(std::memcmp(&ram[address], &expected[address], BLOCK_SIZE), 0) << std::hex << address;
+    std::memcpy(&expected[address], &ram[address], BLOCK_SIZE);
+  }
+  EXPECT_EQ(
+    std::memcmp(&ram[CAPTURE_BUFFERS_SIZE], &expected[CAPTURE_BUFFERS_SIZE], SPU::RAM_SIZE - CAPTURE_BUFFERS_SIZE), 0);
 }
 
 TEST_F(SPUHardwareTest, KeyOnEnvelopeLatency)

@@ -2438,7 +2438,8 @@ void SPU::UpdateNoise()
 
 u32 SPU::ReverbMemoryAddress(u32 address)
 {
-  // Ensures address does not leave the reverb work area.
+  // Addresses only wrap once, at the end of RAM. Offsets larger than the work area, or negative offsets, end up below
+  // the base address. Confirmed on hardware. Super Hero Sakusen corrupts its own samples this way when not fast booted.
   static constexpr u32 MASK = (RAM_SIZE - 1) / 2;
   u32 offset = s_state.reverb_current_address + (address & MASK);
   offset += s_state.reverb_base_address & ((s32)(offset << 13) >> 31);
