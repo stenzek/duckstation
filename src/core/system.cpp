@@ -1381,18 +1381,19 @@ void System::ApplySettings(bool display_osd_messages)
     {
       const bool had_setting_overrides = Cheats::HasAnySettingOverrides();
       Cheats::ReloadCheats(false, true, false, true, true);
-      if (had_setting_overrides != Cheats::HasAnySettingOverrides())
+      if (had_setting_overrides || Cheats::HasAnySettingOverrides())
         LoadSettings(false);
     }
 
-    // Reload patches if widescreen rendering setting changed.
+    // Reload patches if widescreen rendering or automatic patch enabling is toggled.
     if (g_settings.gpu_widescreen_rendering != old_settings.gpu_widescreen_rendering ||
+        g_settings.auto_enable_patches != old_settings.auto_enable_patches ||
         (g_settings.gpu_widescreen_rendering && g_settings.display_aspect_ratio != old_settings.display_aspect_ratio) ||
         (Cheats::IsWidescreenPatchActive() && GetConfigurationAspectRatio() != g_settings.display_aspect_ratio))
     {
-      const bool prev_widescreen_patch = Cheats::IsWidescreenPatchActive();
+      const bool had_setting_overrides = Cheats::HasAnySettingOverrides();
       Cheats::ReloadCheats(false, true, false, true, true);
-      if (prev_widescreen_patch != Cheats::IsWidescreenPatchActive() ||
+      if (had_setting_overrides || Cheats::HasAnySettingOverrides() ||
           g_settings.display_aspect_ratio != old_settings.display_aspect_ratio)
       {
         LoadSettings(false);

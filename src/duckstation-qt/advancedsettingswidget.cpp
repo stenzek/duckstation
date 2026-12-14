@@ -36,8 +36,8 @@ AdvancedSettingsWidget::AdvancedSettingsWidget(SettingsWindow* dialog, QWidget* 
     SaveStateCompressionMode::Count);
   SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.pauseOnStart, Settings::INTERFACE_SECTION_NAME, "StartPaused",
                                                false);
-  SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.pgxpEnablePatches, Settings::GPU_SECTION_NAME,
-                                               "PGXPEnablePatches", true);
+  SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.autoEnablePatches, Settings::INTERFACE_SECTION_NAME,
+                                               "AutoEnablePatches", true);
   SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.allowBootingWithoutSubchannel, Settings::CDROM_SECTION_NAME,
                                                "AllowBootingWithoutSBIFile", false);
 
@@ -48,8 +48,9 @@ AdvancedSettingsWidget::AdvancedSettingsWidget(SettingsWindow* dialog, QWidget* 
   dialog->registerWidgetHelp(m_ui.pauseOnStart, tr("Pause On Start"), tr("Unchecked"),
                              tr("Pauses the emulator when a game is started."));
   dialog->registerWidgetHelp(
-    m_ui.pgxpEnablePatches, tr("Auto-Enable PGXP Patches"), tr("Checked"),
-    tr("Automatically enables game patches made for PGXP, when available and PGXP is turned on."));
+    m_ui.autoEnablePatches, tr("Auto-Enable Patches"), tr("Checked"),
+    tr("Automatically enables game patches made for enhancements such as PGXP and widescreen rendering, when available "
+       "and the enhancement is in use."));
   dialog->registerWidgetHelp(
     m_ui.allowBootingWithoutSubchannel, tr("Allow Booting Without Subchannel"), tr("Unchecked"),
     tr("Allows booting libcrypt-protected games without the required subchannel data, such as an SBI file. These games "

@@ -469,6 +469,7 @@ void Settings::Serialize(SettingsAccessor& intf)
   BOOL_SETTING(apply_compatibility_settings, INTERFACE_SECTION_NAME, "ApplyCompatibilitySettings", true,
                SettingFlags::NoCopy);
   BOOL_SETTING(apply_game_settings, INTERFACE_SECTION_NAME, "ApplyGameSettings", true, SettingFlags::NoCopy);
+  BOOL_SETTING(auto_enable_patches, INTERFACE_SECTION_NAME, "AutoEnablePatches", true);
   BOOL_SETTING(disable_all_enhancements, INTERFACE_SECTION_NAME, "DisableAllEnhancements", false, SettingFlags::NoCopy);
   BOOL_SETTING(enable_discord_presence, INTERFACE_SECTION_NAME, "EnableDiscordPresence", false, SettingFlags::NoCopy);
   BOOL_SETTING(rewind_enable, INTERFACE_SECTION_NAME, "RewindEnable", false);
@@ -872,7 +873,6 @@ void Settings::SerializePGXPSettings(SettingsAccessor& intf)
   BOOL_SETTING(gpu_pgxp_depth_buffer, GPU_SECTION_NAME, "PGXPDepthBuffer", false);
   BOOL_SETTING(gpu_pgxp_disable_2d, GPU_SECTION_NAME, "PGXPDisableOn2DPolygons", false);
   BOOL_SETTING(gpu_pgxp_transparent_depth, GPU_SECTION_NAME, "PGXPTransparentDepthTest", false);
-  BOOL_SETTING(gpu_pgxp_enable_patches, GPU_SECTION_NAME, "PGXPEnablePatches", true);
   ENUM_SETTING(gpu_pgxp_normalize_depth_mode, GPU_SECTION_NAME, "PGXPNormalizeDepth",
                GPUPGXPDepthNormalizationMode::Automatic, &ParsePGXPDepthNormalizationModeName);
   gpu_pgxp_normalize_depth = (gpu_pgxp_normalize_depth_mode >= GPUPGXPDepthNormalizationMode::DepthBufferOnly);

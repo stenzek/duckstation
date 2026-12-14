@@ -192,11 +192,14 @@ static void ReloadEnabledLists();
 static u32 EnablePatches(const CheatCodeList& patches, const EnableCodeList& enable_list, const char* section,
                          bool hc_mode_active, u32* insufficient_memory_count);
 static bool EnableWidescreenPatch(const CheatCodeList& patches, bool hc_mode_active, const DisplayAspectRatio& ar);
+static bool IsAnyWidescreenPatchEnabled(bool hc_mode_active);
+template<typename F>
+static void AutoEnablePatches(std::string_view reason, const F& predicate);
 static void UpdateActiveCodes(bool reload_enabled_list, bool verbose, bool verbose_if_changed,
                               bool show_disabled_codes);
 
 template<typename F>
-static bool SearchCheatArchive(CheatArchive& archive, std::string_view serial, std::optional<GameHash> hash,
+static bool SearchCheatArchive(const CheatArchive& archive, std::string_view serial, std::optional<GameHash> hash,
                                const F& f);
 
 template<typename F>
@@ -207,6 +210,7 @@ static void EnumerateChtFiles(const std::string_view serial, std::optional<GameH
 static CPURAMSize MergeRAMSize(std::optional<CPURAMSize> a, CPURAMSize b);
 static bool ParseSettingOverride(CodeMetadata* metadata, const std::string_view key, const std::string_view value,
                                  u32 line_number);
+static void IgnoreConflictingOverrides(CodeMetadata* metadata);
 static std::optional<CodeOption> ParseOption(const std::string_view value);
 static bool ParseOptionRange(const std::string_view value, u16* out_range_start, u16* out_range_end);
 static std::string_view StripComment(const std::string_view line);
@@ -428,7 +432,7 @@ std::vector<std::string> Cheats::FindChtFilesOnDisk(const std::string_view seria
 }
 
 template<typename F>
-bool Cheats::SearchCheatArchive(CheatArchive& archive, std::string_view serial, std::optional<GameHash> hash,
+bool Cheats::SearchCheatArchive(const CheatArchive& archive, std::string_view serial, std::optional<GameHash> hash,
                                 const F& f)
 {
   // Prefer filename with hash.
@@ -708,6 +712,8 @@ std::string Cheats::FormatCodeForFile(const CodeInfo& code)
     fmt::format_to(appender, "EnableWithPGXP = true\n");
   if (code.enable_with_pgxp_depth)
     fmt::format_to(appender, "EnableWithPGXPDepth = true\n");
+  if (code.enable_with_widescreen)
+    fmt::format_to(appender, "EnableWithWidescreen = true\n");
 
   // remove trailing whitespace
   std::string_view code_body = code.body;
@@ -926,7 +932,7 @@ bool Cheats::ShouldLoadDatabaseCheats()
 
 std::optional<DisplayAspectRatio> Cheats::GetWantedAspectRatio()
 {
-  if (!g_settings.gpu_widescreen_rendering)
+  if (!g_settings.gpu_widescreen_rendering || !g_settings.auto_enable_patches)
     return std::nullopt;
 
   const DisplayAspectRatio ar = System::GetConfigurationAspectRatio();
@@ -1080,6 +1086,29 @@ bool Cheats::EnableWidescreenPatch(const CheatCodeList& patches, bool hc_mode_ac
   return false;
 }
 
+bool Cheats::IsAnyWidescreenPatchEnabled(bool hc_mode_active)
+{
+  return std::ranges::any_of(s_locals.patch_codes, [hc_mode_active](const std::unique_ptr<CheatCode>& p) {
+    const CodeMetadata& md = p->GetMetadata();
+    return (md.override_aspect_ratio.has_value() && (!md.disallow_for_achievements || !hc_mode_active) &&
+            std::ranges::find(s_locals.enabled_patches, p->GetName()) != s_locals.enabled_patches.end());
+  });
+}
+
+template<typename F>
+void Cheats::AutoEnablePatches(std::string_view reason, const F& predicate)
+{
+  for (const std::unique_ptr<CheatCode>& p : s_locals.patch_codes)
+  {
+    if (predicate(p->GetMetadata()) &&
+        std::ranges::find(s_locals.enabled_patches, p->GetName()) == s_locals.enabled_patches.end())
+    {
+      INFO_LOG("Enabling {} patch: {}", reason, p->GetName());
+      s_locals.enabled_patches.push_back(p->GetName());
+    }
+  }
+}
+
 void Cheats::ReloadCheats(bool reload_files, bool reload_enabled_list, bool verbose, bool verbose_if_changed,
                           bool show_disabled_codes)
 {
@@ -1227,17 +1256,17 @@ void Cheats::UpdateActiveCodes(bool reload_enabled_list, bool verbose, bool verb
     if (g_settings.UsingPGXPPatches())
     {
       const bool using_depth_buffer = g_settings.gpu_pgxp_depth_buffer;
-      for (const std::unique_ptr<CheatCode>& p : s_locals.patch_codes)
-      {
-        const CodeMetadata& md = p->GetMetadata();
-        if ((md.enable_with_pgxp || (using_depth_buffer && md.enable_with_pgxp_depth)) &&
-            std::ranges::find(s_locals.enabled_patches, p->GetName()) == s_locals.enabled_patches.end())
-        {
-          INFO_LOG("Enabling PGXP patch: {}", p->GetName());
-          s_locals.enabled_patches.push_back(p->GetName());
-        }
-      }
+      AutoEnablePatches("PGXP", [using_depth_buffer](const CodeMetadata& md) {
+        return (md.enable_with_pgxp || (using_depth_buffer && md.enable_with_pgxp_depth));
+      });
     }
+
+    // Patches that complement widescreen are enabled with widescreen rendering, or with any enabled widescreen patch.
+    if (g_settings.auto_enable_patches && (wanted_ar.has_value() || IsAnyWidescreenPatchEnabled(hc_mode_active)))
+    {
+      AutoEnablePatches("widescreen", [](const CodeMetadata& md) { return md.enable_with_widescreen; });
+    }
+
     s_locals.active_patch_count = EnablePatches(s_locals.patch_codes, s_locals.enabled_patches, PATCHES_CONFIG_SECTION,
                                                 hc_mode_active, &s_locals.insufficient_memory_patch_count);
     s_locals.active_cheat_count = AreCheatsEnabled() ? EnablePatches(s_locals.cheat_codes, s_locals.enabled_cheats,
@@ -1468,7 +1497,10 @@ bool Cheats::ExtractCodeInfo(CodeInfoList* dst, std::string_view file_data, bool
     }
 
     if (!ignore_this_code)
+    {
+      IgnoreConflictingOverrides(&current_code);
       AppendCheatToList(dst, std::move(current_code));
+    }
 
     return true;
   };
@@ -1714,6 +1746,9 @@ void Cheats::ParseFile(CheatCodeList* dst_list, const std::string_view file_cont
     const std::string_view code_body =
       file_contents.substr(code_body_start.value(), reader.GetCurrentLineOffset() - code_body_start.value());
 
+    if (!next_code_ignored)
+      IgnoreConflictingOverrides(&next_code_metadata);
+
     Error error;
     std::unique_ptr<CheatCode> code = ParseCode(std::move(next_code_metadata), code_body, &error);
     if (!code)
@@ -1954,12 +1989,25 @@ bool Cheats::ParseSettingOverride(CodeMetadata* metadata, const std::string_view
   {
     metadata->enable_with_pgxp_depth = StringUtil::FromChars<bool>(value).value_or(false);
   }
+  else if (key == "EnableWithWidescreen")
+  {
+    metadata->enable_with_widescreen = StringUtil::FromChars<bool>(value).value_or(false);
+  }
   else
   {
     return false;
   }
 
   return true;
+}
+
+void Cheats::IgnoreConflictingOverrides(CodeMetadata* metadata)
+{
+  if (metadata->enable_with_widescreen && metadata->override_aspect_ratio.has_value())
+  {
+    WARNING_LOG("Ignoring OverrideAspectRatio conflicting with EnableWithWidescreen in '{}' patch.", metadata->name);
+    metadata->override_aspect_ratio.reset();
+  }
 }
 
 std::optional<Cheats::CodeOption> Cheats::ParseOption(const std::string_view value)
