@@ -33,6 +33,11 @@ TickCount GetTicksUntilIRQ(u32 timer);
 
 void AddTicks(u32 timer, TickCount ticks);
 
+/// Holds timer 0 for the number of CPU ticks an IRQ was late by, so the handler reads the position of the IRQ.
+/// Limited to 255 timer ticks, and only when it's counting CPU ticks and resetting every hblank, so it's correct
+/// again on the next line.
+void CompensateForLateIRQ(TickCount ticks_late);
+
 u32 ReadRegister(u32 offset);
 void WriteRegister(u32 offset, u32 value);
 

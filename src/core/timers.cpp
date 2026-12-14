@@ -293,6 +293,22 @@ void Timers::AddTicks(u32 timer, TickCount count)
   }
 }
 
+void Timers::CompensateForLateIRQ(TickCount ticks_late)
+{
+  CounterState& cs = s_state.counters[0];
+  if (cs.use_external_clock || !cs.mode.sync_enable || cs.mode.sync_mode != SyncMode::ResetOnGateEnd)
+    return;
+
+  // The counter has to be up to date, otherwise the ticks before the IRQ would be held too.
+  s_state.sysclk_event.InvokeEarlyNoReschedule();
+
+  // Holding it instead of setting it back means that it can't reach the target twice, or go below zero. The hold is
+  // over by the time the CPU takes the IRQ, so it's never read while held. Limited after scaling, underclocking
+  // increases it.
+  cs.counting_delay = static_cast<u8>(std::min<TickCount>(System::UnscaleTicksToOverclock(ticks_late), 255));
+  UpdateSysClkEvent();
+}
+
 void Timers::CheckForIRQ(u32 timer, u32 first_counter)
 {
   CounterState& cs = s_state.counters[timer];

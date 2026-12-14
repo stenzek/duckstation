@@ -74,10 +74,10 @@ protected:
       event->Deactivate();
   }
 
-  static void SetOverclock(bool enabled)
+  static void SetOverclock(bool enabled, u32 percent = 350)
   {
     g_settings.cpu_overclock_enable = enabled;
-    g_settings.SetCPUOverclockPercent(enabled ? 350 : 100);
+    g_settings.SetCPUOverclockPercent(enabled ? percent : 100);
     g_settings.UpdateOverclockActive();
 
     // This puts the other events back, and takes ours out with them.
@@ -749,4 +749,37 @@ TEST_F(TimersTest, ReadAfterOverdueGateChange)
         EXPECT_EQ(values[0][1], 1499u);
     }
   }
+}
+
+// Only a sysclk timer 0 which resets every hblank is held, anything else would stay wrong.
+TEST_F(TimersTest, CompensateForLateIRQ)
+{
+  static constexpr u32 RESET_AT_HBLANK = MODE_SYNC_ENABLE | (1u << 1);
+  for (const u32 mode : {RESET_AT_HBLANK, 0u, u32(MODE_SYNC_ENABLE), RESET_AT_HBLANK | MODE_CLOCK_SOURCE_1})
+  {
+    Timers::WriteRegister(TIMER0 + REG_MODE, mode);
+    FindCRTCEvent()->Deactivate();
+
+    // The ticks before the IRQ still count, even if there's less of them than it was late by.
+    Run(100);
+    Timers::CompensateForLateIRQ(200);
+    const u32 before = Timers::ReadRegister(TIMER0 + REG_COUNTER);
+    Run(210);
+
+    const u32 expected_ticks = (mode & MODE_CLOCK_SOURCE_1) ? 0 : ((mode == RESET_AT_HBLANK) ? 10 : 210);
+    EXPECT_EQ(Timers::ReadRegister(TIMER0 + REG_COUNTER), before + expected_ticks) << mode;
+    if (mode == RESET_AT_HBLANK)
+      EXPECT_EQ(before, 99u);
+  }
+
+  // The limit is in timer ticks, there's two of them for each CPU tick here.
+  SetOverclock(true, 50);
+  Timers::WriteRegister(TIMER0 + REG_MODE, RESET_AT_HBLANK);
+  FindCRTCEvent()->Deactivate();
+  Run(100);
+  Timers::CompensateForLateIRQ(200);
+  EXPECT_EQ(Timers::ReadRegister(TIMER0 + REG_COUNTER), 199u);
+  Run(200);
+  EXPECT_EQ(Timers::ReadRegister(TIMER0 + REG_COUNTER), 199u + (400u - 255u));
+  SetOverclock(false);
 }

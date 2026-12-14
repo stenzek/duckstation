@@ -5,6 +5,7 @@
 #include "gpu.h"
 #include "interrupt_controller.h"
 #include "system.h"
+#include "timers.h"
 
 #include "util/state_wrapper.h"
 #include "util/translation.h"
@@ -215,6 +216,11 @@ void Justifier::IRQEvent()
     WARNING_LOG("IRQ event fired {} ticks too late", ticks - m_irq_tick);
   s_irq_current_line = line;
 #endif
+
+  // Games read the X position from timer 0 in the IRQ handler. But the CPU only takes IRQs between blocks, which makes
+  // it late by a different amount on each line, so hide that from the timer, up to a limit.
+  Timers::CompensateForLateIRQ(
+    static_cast<TickCount>(TimingEvents::GetEventRunTickCounter() - TimingEvents::GetGlobalTickCounter()));
 
   InterruptController::SetLineState(InterruptController::IRQ::IRQ10, true);
   InterruptController::SetLineState(InterruptController::IRQ::IRQ10, false);
