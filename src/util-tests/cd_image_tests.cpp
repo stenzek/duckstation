@@ -18,6 +18,7 @@
 #include <array>
 #include <cstring>
 #include <string>
+#include <string_view>
 #include <vector>
 
 namespace {
@@ -205,4 +206,85 @@ TEST(CDImage, IsoRawDetectedAsRaw)
   std::array<u8, CDImage::RAW_SECTOR_SIZE> sector;
   ASSERT_TRUE(image->ReadRawSector(sector.data(), nullptr));
   EXPECT_EQ(std::memcmp(sector.data(), raw.data(), raw.size()), 0);
+}
+
+TEST(CDImage, PbpMultiDisc)
+{
+  static constexpr u32 NUM_SECTORS = 32;
+  static constexpr u32 BLOCK_SIZE = CDImage::RAW_SECTOR_SIZE * 16;
+  static constexpr u32 PSAR_OFFSET = 0x100;
+  static constexpr u32 DISC_OFFSET = 0x400;
+  static constexpr u32 ISO_OFFSET = 0x104000;
+
+  // The second disc points at sector data instead of a header, so fails to open.
+  std::vector<u8> data(PSAR_OFFSET + DISC_OFFSET + ISO_OFFSET + NUM_SECTORS * CDImage::RAW_SECTOR_SIZE);
+  const auto put = [&data](size_t offset, const auto& value) { std::memcpy(&data[offset], &value, sizeof(value)); };
+  const auto put_str = [&data](size_t offset, std::string_view str) {
+    std::memcpy(&data[offset], str.data(), str.size());
+  };
+
+  // Header, then SFO with three keys.
+  put_str(0, std::string_view("\0PBP", 4));
+  put(0x08, u32(0x28));
+  put(0x24, PSAR_OFFSET);
+  put_str(0x28, std::string_view("\0PSF", 4));
+  put(0x30, std::array<u32, 3>{0x44, 0x60, 3});
+  put(0x3C, std::array<u16, 8>{0, 0x0404, 4, 0, 4, 0, 0, 0});
+  put(0x4C, std::array<u16, 8>{9, 0x0204, 3, 0, 4, 0, 4, 0});
+  put(0x5C, std::array<u16, 8>{18, 0x0204, 5, 0, 8, 0, 8, 0});
+  put_str(0x6C, std::string_view("BOOTABLE\0CATEGORY\0TITLE", 23));
+  put(0x88, u32(1));
+  put_str(0x8C, "ME");
+  put_str(0x90, "Test");
+
+  put_str(PSAR_OFFSET, "PSTITLEIMG000000");
+  put(PSAR_OFFSET + 0x200, std::array<u32, 2>{DISC_OFFSET, DISC_OFFSET + ISO_OFFSET});
+
+  // Single track with two second pregap, and stored blocks.
+  const size_t disc = PSAR_OFFSET + DISC_OFFSET;
+  put_str(disc, "PSISOIMG0000");
+  put(disc + 0x800, std::array<u8, 40>{0x41, 0, 0xA0, 0, 0, 0, 0, 0x01, 0x20, 0,    //
+                                       0x41, 0, 0xA1, 0, 0, 0, 0, 0x01, 0,    0,    //
+                                       0x41, 0, 0xA2, 0, 0, 0, 0, 0,    0,    0x32, //
+                                       0x41, 0, 0x01, 0, 0, 0, 0, 0,    0x02, 0});
+  put(disc + 0xBFC, ISO_OFFSET);
+  for (u32 i = 0; i < NUM_SECTORS / 16; i++)
+  {
+    put(disc + 0x4000 + i * 32, u32(i * BLOCK_SIZE));
+    put(disc + 0x4004 + i * 32, static_cast<u16>(BLOCK_SIZE));
+  }
+  for (u32 i = 0; i < NUM_SECTORS; i++)
+    std::memset(&data[disc + ISO_OFFSET + i * CDImage::RAW_SECTOR_SIZE], i + 1, CDImage::RAW_SECTOR_SIZE);
+
+  TempFile pbp("duckstation_cd_image_pbp", "pbp");
+  ASSERT_TRUE(pbp.IsValid());
+  ASSERT_TRUE(FileSystem::WriteBinaryFile(pbp.GetPath().c_str(), data));
+
+  Error error;
+  std::unique_ptr<CDImage> image = CDImage::Open(pbp.GetPath().c_str(), false, &error);
+  ASSERT_TRUE(image) << error.GetDescription();
+  EXPECT_EQ(image->GetSubImageCount(), 2u);
+  EXPECT_EQ(image->GetSubImageTitle(0), "Test (Disc 1)");
+  EXPECT_EQ(image->GetLBACount(), 150u + NUM_SECTORS);
+
+  const auto check_sector = [&image](CDImage::LBA lba, u8 expected) {
+    std::array<u8, CDImage::RAW_SECTOR_SIZE> sector;
+    ASSERT_TRUE(image->Seek(lba));
+    ASSERT_TRUE(image->ReadRawSector(sector.data(), nullptr));
+    EXPECT_EQ(sector.front(), expected) << "LBA " << lba;
+    EXPECT_EQ(sector.back(), expected) << "LBA " << lba;
+  };
+
+  // Pregap is not in the file. Move between blocks to check the right one is used.
+  check_sector(0, 0);
+  for (const u32 sector : {0u, 1u, 16u, 31u, 15u})
+    check_sector(150 + sector, static_cast<u8>(sector + 1));
+
+  // Failing to switch should leave the current disc usable.
+  EXPECT_FALSE(image->SwitchSubImage(1, &error));
+  EXPECT_FALSE(error.GetDescription().empty());
+  EXPECT_EQ(image->GetCurrentSubImage(), 0u);
+  EXPECT_EQ(image->GetPositionOnDisc(), 150u + 16u);
+  check_sector(150 + 14, 15);
+  check_sector(150 + 20, 21);
 }
