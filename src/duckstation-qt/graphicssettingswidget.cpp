@@ -1155,7 +1155,7 @@ void GraphicsSettingsWidget::updateResolutionDependentOptions()
   m_ui.filterFramebufferUploadsMinimumWidth->setEnabled(filter_framebuffer_upload_sizes_enabled);
   m_ui.filterFramebufferUploadsMinimumSizeSeparatorLabel->setEnabled(filter_framebuffer_upload_sizes_enabled);
   m_ui.filterFramebufferUploadsMinimumHeight->setEnabled(filter_framebuffer_upload_sizes_enabled);
-  m_ui.resolutionScaleWarningIcon->setVisible(scale != 1 && !pgxp_enabled);
+  m_ui.resolutionScaleWarningIcon->setVisible(is_hardware && scale != 1 && !pgxp_enabled);
 }
 
 void GraphicsSettingsWidget::warnAboutRendererChange()
