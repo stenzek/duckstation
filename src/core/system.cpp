@@ -1375,18 +1375,10 @@ void System::ApplySettings(bool display_osd_messages)
         LoadSettings(false);
     }
 
-    // Reload patches if PGXP or its depth buffer is toggled, since some patches are enabled with them.
+    // Reload patches if PGXP, its depth buffer, widescreen rendering, or automatic patch enabling is toggled.
     if (g_settings.UsingPGXPPatches() != old_settings.UsingPGXPPatches() ||
-        (g_settings.UsingPGXPPatches() && g_settings.gpu_pgxp_depth_buffer != old_settings.gpu_pgxp_depth_buffer))
-    {
-      const bool had_setting_overrides = Cheats::HasAnySettingOverrides();
-      Cheats::ReloadCheats(false, true, false, true, true);
-      if (had_setting_overrides || Cheats::HasAnySettingOverrides())
-        LoadSettings(false);
-    }
-
-    // Reload patches if widescreen rendering or automatic patch enabling is toggled.
-    if (g_settings.gpu_widescreen_rendering != old_settings.gpu_widescreen_rendering ||
+        (g_settings.UsingPGXPPatches() && g_settings.gpu_pgxp_depth_buffer != old_settings.gpu_pgxp_depth_buffer) ||
+        g_settings.gpu_widescreen_rendering != old_settings.gpu_widescreen_rendering ||
         g_settings.auto_enable_patches != old_settings.auto_enable_patches ||
         (g_settings.gpu_widescreen_rendering && g_settings.display_aspect_ratio != old_settings.display_aspect_ratio) ||
         (Cheats::IsWidescreenPatchActive() && GetConfigurationAspectRatio() != g_settings.display_aspect_ratio))

@@ -936,7 +936,9 @@ std::optional<DisplayAspectRatio> Cheats::GetWantedAspectRatio()
     return std::nullopt;
 
   const DisplayAspectRatio ar = System::GetConfigurationAspectRatio();
-  return (ar.IsValid() && ar != DisplayAspectRatio{4, 3}) ? std::optional<DisplayAspectRatio>(ar) : std::nullopt;
+  return ((ar.IsValid() && ar != DisplayAspectRatio{4, 3}) || ar == DisplayAspectRatio::Stretch()) ?
+           std::optional<DisplayAspectRatio>(ar) :
+           std::nullopt;
 }
 
 bool Cheats::HasRequiredMemorySize(const CheatCode& code)
