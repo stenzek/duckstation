@@ -176,17 +176,6 @@ TEST(LightgunController, StateApplication)
   EXPECT_EQ(controller.GetBindState(1), 1.0f);
 }
 
-TEST(LightgunController, GunConOffscreenTrigger)
-{
-  GunCon controller(0);
-
-  controller.SetBindState(static_cast<u32>(GunCon::Binding::ShootOffscreen), 1.0f);
-  EXPECT_EQ(controller.GetBindState(static_cast<u32>(GunCon::Binding::Trigger)), 1.0f);
-
-  controller.SetBindState(static_cast<u32>(GunCon::Binding::ShootOffscreen), 0.0f);
-  EXPECT_EQ(controller.GetBindState(static_cast<u32>(GunCon::Binding::Trigger)), 0.0f);
-}
-
 TEST(GunCon, Poll)
 {
   const auto guncon = MakeGunCon();
@@ -248,9 +237,16 @@ TEST(GunCon, Buttons)
   PressBinding(*guncon, static_cast<u32>(GunCon::Binding::ShootOffscreen), 0.0f);
   EXPECT_EQ(TransferCommand(*guncon, LONG_POLL), GunConReply(NO_BUTTONS));
 
-  // Current behaviour: releasing Shoot Offscreen also releases a held trigger.
+  // Releasing Shoot Offscreen doesn't release a held trigger.
   PressBinding(*guncon, static_cast<u32>(GunCon::Binding::Trigger));
   PressBinding(*guncon, static_cast<u32>(GunCon::Binding::ShootOffscreen));
+  PressBinding(*guncon, static_cast<u32>(GunCon::Binding::ShootOffscreen), 0.0f);
+  EXPECT_EQ(TransferCommand(*guncon, LONG_POLL), GunConReply(Low(GUNCON_TRIGGER_BIT)));
+
+  // And releasing the trigger doesn't stop Shoot Offscreen.
+  PressBinding(*guncon, static_cast<u32>(GunCon::Binding::ShootOffscreen));
+  PressBinding(*guncon, static_cast<u32>(GunCon::Binding::Trigger), 0.0f);
+  EXPECT_EQ(TransferCommand(*guncon, LONG_POLL), GunConReply(Low(GUNCON_TRIGGER_BIT)));
   PressBinding(*guncon, static_cast<u32>(GunCon::Binding::ShootOffscreen), 0.0f);
   EXPECT_EQ(TransferCommand(*guncon, LONG_POLL), GunConReply(NO_BUTTONS));
 
