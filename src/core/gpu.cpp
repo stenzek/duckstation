@@ -224,6 +224,8 @@ static void FillDrawCommand(GPUBackendDrawCommand* RESTRICT cmd, GPURenderComman
 
 static void AddDrawTriangleTicks(GSVector2i v1, GSVector2i v2, GSVector2i v3, bool shaded, bool textured,
                                  bool semitransparent);
+static TickCount GetQuadTextureCacheTicks(GSVector2i v0, GSVector2i v1, GSVector2i v2, GSVector2i v3, u16 t0, u16 t1,
+                                          u16 t2, u16 t3, bool semitransparent);
 static void AddDrawRectangleTicks(const GSVector4i rect, bool textured, bool semitransparent);
 static void AddDrawLineTicks(const GSVector4i rect, bool shaded, bool semitransparent);
 
@@ -3572,6 +3574,92 @@ ALWAYS_INLINE_RELEASE void GPU::AddDrawTriangleTicks(GSVector2i v1, GSVector2i v
   AddCommandTicks((pixels * pixel_quarters + 3) / 4 + rows * row_ticks);
 }
 
+TickCount GPU::GetQuadTextureCacheTicks(GSVector2i v0, GSVector2i v1, GSVector2i v2, GSVector2i v3, u16 t0, u16 t1,
+                                        u16 t2, u16 t3, bool semitransparent)
+{
+  // Only sprites are modelled: axis-aligned quads whose texture coordinates follow the screen axes, flips and scaling
+  // allowed. Either edge 0-1 is horizontal and 0-2 vertical, or the other way around.
+  GSVector2i vx, vy;
+  u16 tx, ty;
+  if (v0.y == v1.y && v2.y == v3.y && v0.x == v2.x && v1.x == v3.x)
+  {
+    vx = v1, tx = t1;
+    vy = v2, ty = t2;
+  }
+  else if (v0.x == v1.x && v2.x == v3.x && v0.y == v2.y && v1.y == v3.y)
+  {
+    vx = v2, tx = t2;
+    vy = v1, ty = t1;
+  }
+  else
+  {
+    return 0;
+  }
+  if (((t0 ^ tx) & 0xFF00u) != 0 || ((t0 ^ ty) & 0x00FFu) != 0 || t3 != ((tx & 0x00FFu) | (ty & 0xFF00u)))
+    return 0;
+
+  const s32 dx = vx.x - v0.x, dy = vy.y - v0.y;
+  const GSVector4i rect = s_locals.clamped_drawing_area.rintersect(GSVector4i::xyxy(v0.min_s32(v3), v0.max_s32(v3)));
+  if (dx == 0 || dy == 0 || rect.rempty())
+    return 0;
+
+  // The 2KB cache has 256 direct-mapped entries of 8 bytes, which hold 16, 8 or 4 texels. They are arranged as
+  // blocks of 4x64 entries (64x64 texels at 4bpp, 32x64 at 8bpp) or 8x32 entries (32x32 texels at 15bpp).
+  const GPUTextureMode mode = s_locals.draw_mode_reg.texture_mode;
+  const u32 texel_shift = (mode == GPUTextureMode::Palette4Bit) ? 4 : ((mode == GPUTextureMode::Palette8Bit) ? 3 : 2);
+  const u32 block_columns = (texel_shift == 2) ? 8 : 4;
+  const u32 block_rows = (texel_shift == 2) ? 32 : 64;
+
+  // Texels sampled at the visible edges, interpolated from the vertices with the rasterizer's half-texel bias.
+  const s32 u0 = t0 & 0xFF, du = static_cast<s32>(tx & 0xFF) - u0, tv0 = t0 >> 8, dv = static_cast<s32>(ty >> 8) - tv0;
+  const s32 ua = ((2 * u0 + 1) * dx + 2 * (rect.left - v0.x) * du) / (2 * dx);
+  const s32 ub = ((2 * u0 + 1) * dx + 2 * (rect.right - 1 - v0.x) * du) / (2 * dx);
+  const s32 va = ((2 * tv0 + 1) * dy + 2 * (rect.top - v0.y) * dv) / (2 * dy);
+  const s32 vb = ((2 * tv0 + 1) * dy + 2 * (rect.bottom - 1 - v0.y) * dv) / (2 * dy);
+  const u32 u_min = static_cast<u32>(std::min(ua, ub)), u_max = static_cast<u32>(std::max(ua, ub));
+  const u32 v_min = static_cast<u32>(std::min(va, vb)), v_max = static_cast<u32>(std::max(va, vb));
+
+  // A texture window only keeps the unmasked bits that vary across the span. Those above the texel bits bound the
+  // entries in a row, and their low bits the cache slots the entries map to, which are fewer when the mask is sparse.
+  // At most one entry per pixel is sampled when the texture is shrunk, and only every other row when interlaced.
+  const GPUTextureWindow& window = s_locals.texture_window;
+  const u32 entry_bits = (window.and_x & ((1u << std::bit_width(u_min ^ u_max)) - 1)) >> texel_shift;
+  const u32 row_bits = window.and_y & ((1u << std::bit_width(v_min ^ v_max)) - 1);
+  const u32 drawn_width = static_cast<u32>(rect.width());
+  u32 drawn_height = static_cast<u32>(rect.height());
+  if (s_locals.GPUSTAT.SkipDrawingToActiveField())
+    drawn_height = std::max<u32>(drawn_height / 2, 1u);
+  const u32 span_x = (u_max >> texel_shift) - (u_min >> texel_shift) + 1;
+  const u32 span_y = v_max - v_min + 1;
+  const u32 entries_per_row = std::min({span_x, 1u << std::popcount(entry_bits), drawn_width});
+  const u32 texels_y = std::min(span_y, 1u << std::popcount(row_bits));
+  const u32 slot_columns =
+    std::min({entries_per_row, block_columns, 1u << std::popcount(entry_bits & (block_columns - 1))});
+  const u32 slot_rows = std::min({texels_y, block_rows, 1u << std::popcount(row_bits & (block_rows - 1))});
+
+  // A repeating window visits the same entries and rows more than once, and they miss again if they were evicted.
+  const u32 visited_per_row = std::max(
+    std::min((span_x << std::popcount(entry_bits)) >> std::bit_width(entry_bits), drawn_width), entries_per_row);
+  const u32 visited_y = std::max((span_y << std::popcount(row_bits)) >> std::bit_width(row_bits), texels_y);
+
+  // Sprites that fit in a cache block are assumed to be cached, as their misses depend on earlier draws. A taller
+  // sprite misses once per texture row, as repeated rows are consecutive and hit. A wider one also evicts its own
+  // entries, so repeated rows miss again in all but a cache row's worth of entries. That undershoots a little for most
+  // sprites, but the rows of each triangle are narrower than the sprite, and drawing too slowly is worse.
+  const u32 new_rows = std::min((texels_y > slot_rows) ? visited_y : texels_y, drawn_height);
+  u32 misses;
+  if (entries_per_row > slot_columns)
+    misses = visited_per_row * new_rows + (visited_per_row - slot_columns) * (drawn_height - new_rows);
+  else if (texels_y > slot_rows)
+    misses = entries_per_row * new_rows;
+  else
+    return 0;
+
+  // Measured on the v2 GPU: each miss adds about 10 cycles to the cached cost, or 12 when the framebuffer is read.
+  const bool semi = (semitransparent || s_locals.GPUSTAT.check_mask_before_draw);
+  return static_cast<TickCount>(misses * (semi ? 12 : 10));
+}
+
 ALWAYS_INLINE_RELEASE void GPU::AddDrawRectangleTicks(const GSVector4i rect, bool textured, bool semitransparent)
 {
   const GSVector4i clamped_rect = s_locals.clamped_drawing_area.rintersect(rect);
@@ -3779,11 +3867,20 @@ void GPU::HandleRenderPolygonCommand()
     // quads
     if (rc.quad_polygon)
     {
+      const GSVector2i v3 = GSVector2i::load<false>(&cmd->vertices[3].native_x);
+
+      // Texture cache misses of sprite quads, about half of which are in the first triangle.
+      const TickCount cache_ticks =
+        (textured && !first_tri_culled) ?
+          GetQuadTextureCacheTicks(v0, v1, v2, v3, cmd->vertices[0].texcoord, cmd->vertices[1].texcoord,
+                                   cmd->vertices[2].texcoord, cmd->vertices[3].texcoord, rc.transparency_enable) :
+          0;
+      AddCommandTicks(cache_ticks / 2);
+
       // The request is held until the first triangle is drawn, even if the second triangle is culled.
       if ((s_locals.pending_command_ticks - hold_start_ticks) > s_locals.max_run_ahead)
         s_locals.dreq_hold_ticks = s_locals.pending_command_ticks;
 
-      const GSVector2i v3 = GSVector2i::load<false>(&cmd->vertices[3].native_x);
       const GSVector4i draw_rect_123 = GSVector4i(min_pos_12.min_s32(v3))
                                          .upl64(GSVector4i(max_pos_12.max_s32(v3)))
                                          .add32(GSVector4i::cxpr(0, 0, 1, 1));
@@ -3814,6 +3911,7 @@ void GPU::HandleRenderPolygonCommand()
                              GSVector2i::load<false>(&cmd->vertices[1].native_x),
                              GSVector2i::load<false>(&cmd->vertices[3].native_x), rc.shading_enable, rc.texture_enable,
                              rc.transparency_enable);
+        AddCommandTicks(cache_ticks - cache_ticks / 2);
 
         // If first part was culled, move the second part to the first.
         if (first_tri_culled)
@@ -3879,11 +3977,20 @@ void GPU::HandleRenderPolygonCommand()
     // quads
     if (rc.quad_polygon)
     {
+      const GSVector2i v3 = GSVector2i::load<false>(&cmd->vertices[3].x);
+
+      // Texture cache misses of sprite quads, about half of which are in the first triangle.
+      const TickCount cache_ticks =
+        (textured && !first_tri_culled) ?
+          GetQuadTextureCacheTicks(v0, v1, v2, v3, cmd->vertices[0].texcoord, cmd->vertices[1].texcoord,
+                                   cmd->vertices[2].texcoord, cmd->vertices[3].texcoord, rc.transparency_enable) :
+          0;
+      AddCommandTicks(cache_ticks / 2);
+
       // The request is held until the first triangle is drawn, even if the second triangle is culled.
       if ((s_locals.pending_command_ticks - hold_start_ticks) > s_locals.max_run_ahead)
         s_locals.dreq_hold_ticks = s_locals.pending_command_ticks;
 
-      const GSVector2i v3 = GSVector2i::load<false>(&cmd->vertices[3].x);
       const GSVector4i draw_rect_123 = GSVector4i(min_pos_12.min_s32(v3))
                                          .upl64(GSVector4i(max_pos_12.max_s32(v3)))
                                          .add32(GSVector4i::cxpr(0, 0, 1, 1));
@@ -3910,6 +4017,7 @@ void GPU::HandleRenderPolygonCommand()
       else
       {
         AddDrawTriangleTicks(v2, v1, v3, rc.shading_enable, rc.texture_enable, rc.transparency_enable);
+        AddCommandTicks(cache_ticks - cache_ticks / 2);
 
         // If first part was culled, move the second part to the first.
         if (first_tri_culled)
