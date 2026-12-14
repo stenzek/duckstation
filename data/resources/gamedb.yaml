@@ -174449,18 +174449,94 @@ SLPM-86782:
   saveName: "Taiho Shichau zo - You're Under Arrest (Japan) (Disc 1)"
   compatibility:
     rating: NoIssues
+  controllers:
+    - DigitalController
+  codes:
+    - SLPS-86782
+    - SLPS-86783
+  metadata:
+    publisher: "Pioneer LDC"
+    developer: "Hamster"
+    releaseDate: "2001-03-29"
+    genre: "Adventure / Mini Games"
+    languages:
+      - Japanese
+    minPlayers: 1
+    maxPlayers: 1
+    minBlocks: 1
+    maxBlocks: 1
+    vibration: false
+    multitap: false
+    linkCable: false
 SLPM-86780:
   name: "Taiho Shichau zo - You're Under Arrest (Disc 1) (Shokai Genteiban)"
   localizedName: "逮捕しちゃうぞ　Ｙｏｕ’ｒｅ　Ｕｎｄｅｒ　Ａｒｒｅｓｔ"
   saveName: "Taiho Shichau zo - You're Under Arrest (Japan) (Disc 1) (Shokai Genteiban)"
+  controllers:
+    - DigitalController
+  codes:
+    - SLPS-86782
+    - SLPS-86783
+  metadata:
+    publisher: "Pioneer LDC"
+    developer: "Hamster"
+    releaseDate: "2001-03-29"
+    genre: "Adventure / Mini Games"
+    languages:
+      - Japanese
+    minPlayers: 1
+    maxPlayers: 1
+    minBlocks: 1
+    maxBlocks: 1
+    vibration: false
+    multitap: false
+    linkCable: false
 SLPM-86783:
   name: "Taiho Shichau zo - You're Under Arrest (Disc 2)"
   localizedName: "逮捕しちゃうぞ　Ｙｏｕ’ｒｅ　Ｕｎｄｅｒ　Ａｒｒｅｓｔ (DISC 2)"
   saveName: "Taiho Shichau zo - You're Under Arrest (Japan) (Disc 2)"
+  controllers:
+    - DigitalController
+  codes:
+    - SLPS-86782
+    - SLPS-86783
+  metadata:
+    publisher: "Pioneer LDC"
+    developer: "Hamster"
+    releaseDate: "2001-03-29"
+    genre: "Adventure / Mini Games"
+    languages:
+      - Japanese
+    minPlayers: 1
+    maxPlayers: 1
+    minBlocks: 1
+    maxBlocks: 1
+    vibration: false
+    multitap: false
+    linkCable: false
 SLPM-86781:
   name: "Taiho Shichau zo - You're Under Arrest (Disc 2) (Shokai Genteiban)"
   localizedName: "逮捕しちゃうぞ　Ｙｏｕ’ｒｅ　Ｕｎｄｅｒ　Ａｒｒｅｓｔ"
   saveName: "Taiho Shichau zo - You're Under Arrest (Japan) (Disc 2) (Shokai Genteiban)"
+  controllers:
+    - DigitalController
+  codes:
+    - SLPS-86782
+    - SLPS-86783
+  metadata:
+    publisher: "Pioneer LDC"
+    developer: "Hamster"
+    releaseDate: "2001-03-29"
+    genre: "Adventure / Mini Games"
+    languages:
+      - Japanese
+    minPlayers: 1
+    maxPlayers: 1
+    minBlocks: 1
+    maxBlocks: 1
+    vibration: false
+    multitap: false
+    linkCable: false
 SLPS-86782:
   name: "Taiho Shichauzo! - You're Under Arrest"
   controllers:
