@@ -598,7 +598,7 @@ bool MDEC::DecodeMonoMacroblock()
 
   YUVToMono(s_state.blocks[0]);
 
-  ScheduleBlockCopyOut(TICKS_PER_BLOCK * 6);
+  ScheduleBlockCopyOut(TICKS_PER_BLOCK);
 
 #if defined(_DEBUG) || defined(_DEVEL)
   s_state.total_blocks_decoded++;

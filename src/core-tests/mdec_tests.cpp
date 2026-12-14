@@ -429,3 +429,34 @@ TEST(MDEC, DataInRequestOnlyWhileCommandNeedsParameters)
   MDEC::Shutdown();
   idle_event.Deactivate();
 }
+
+TEST(MDEC, MonoBlocksTakeOneBlockOfTime)
+{
+  TimingEvent idle_event("MDEC Test Idle", 1, 1, [](void*, TickCount) {}, nullptr);
+  CPU::g_state.pending_ticks = 0;
+  TimingEvents::Reset();
+  idle_event.Schedule(std::numeric_limits<TickCount>::max());
+
+  MDEC::Initialize();
+
+  // One mono block versus the six blocks in a coloured macroblock, all with only a DC coefficient.
+  std::array<TickCount, 2> ticks;
+  for (u32 i = 0; i < 2; i++)
+  {
+    const u32 num_blocks = (i == 0) ? 1 : 6;
+    MDEC::WriteRegister(0, (1u << 29) | (((i == 0) ? DEPTH_8BIT : DEPTH_15BIT) << 27) | num_blocks);
+    for (u32 j = 0; j < num_blocks; j++)
+      MDEC::WriteRegister(0, 0xFE000400u);
+
+    ticks[i] = static_cast<TickCount>(CPU::g_state.downcount);
+    CPU::AddPendingTicks(ticks[i]);
+    TimingEvents::RunEvents();
+    ASSERT_FALSE(MDEC::ReadRegister(4) & STATUS_DATA_OUT_FIFO_EMPTY);
+    while (!(MDEC::ReadRegister(4) & STATUS_DATA_OUT_FIFO_EMPTY))
+      MDEC::ReadRegister(0);
+  }
+  EXPECT_EQ(ticks[0] * 6, ticks[1]);
+
+  MDEC::Shutdown();
+  idle_event.Deactivate();
+}
