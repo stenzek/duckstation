@@ -999,6 +999,17 @@ void CPU::RISCV64Recompiler::MoveMIPSRegToReg(const biscuit::GPR& dst, Reg reg, 
   {
     rvAsm->LW(dst, PTR(&g_state.regs.r[static_cast<u8>(reg)]));
   }
+
+  // the load delay could also be coming from another block
+  if (ignore_load_delays && m_load_delay_dirty)
+  {
+    Label no_load_delay;
+    rvAsm->LBU(RSCRATCH, PTR(&g_state.load_delay_reg));
+    rvAsm->ADDI(RSCRATCH, RSCRATCH, -static_cast<s32>(reg));
+    rvAsm->BNEZ(RSCRATCH, &no_load_delay);
+    rvAsm->LW(dst, PTR(&g_state.load_delay_value));
+    rvAsm->Bind(&no_load_delay);
+  }
 }
 
 void CPU::RISCV64Recompiler::GeneratePGXPCallWithMIPSRegs(const void* func, u32 arg1val, Reg arg2reg /* = Reg::count */,
@@ -2043,10 +2054,6 @@ void CPU::RISCV64Recompiler::Compile_lwx(CompileFlags cf, MemoryAccessSize size,
 
   // TODO: if address is constant, this can be simplified..
 
-  // If we're coming from another block, just flush the load delay and hope for the best..
-  if (m_load_delay_dirty)
-    UpdateLoadDelay();
-
   // We'd need to be careful here if we weren't overwriting it..
   ComputeLoadStoreAddressArg(cf, address, addr);
 
@@ -2086,12 +2093,7 @@ void CPU::RISCV64Recompiler::Compile_lwx(CompileFlags cf, MemoryAccessSize size,
     if constexpr (EMULATE_LOAD_DELAYS)
     {
       value = GPR(AllocateHostReg(HR_MODE_WRITE, HR_TYPE_NEXT_LOAD_DELAY_VALUE, rt));
-      if (const std::optional<u32> rtreg = CheckHostReg(HR_MODE_READ, HR_TYPE_CPU_REG, rt); rtreg.has_value())
-        rvAsm->MV(value, GPR(rtreg.value()));
-      else if (HasConstantReg(rt))
-        EmitMov(value, GetConstantRegU32(rt));
-      else
-        rvAsm->LW(value, PTR(&g_state.regs.r[static_cast<u8>(rt)]));
+      MoveMIPSRegToReg(value, rt, true);
     }
     else
     {

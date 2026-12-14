@@ -933,6 +933,13 @@ void CPU::X64Recompiler::MoveMIPSRegToReg(const Xbyak::Reg32& dst, Reg reg, bool
   {
     cg->mov(dst, MipsPtr(reg));
   }
+
+  // the load delay could also be coming from another block
+  if (ignore_load_delays && m_load_delay_dirty)
+  {
+    cg->cmp(cg->byte[PTR(&g_state.load_delay_reg)], static_cast<u8>(reg));
+    cg->cmove(dst, cg->dword[PTR(&g_state.load_delay_value)]);
+  }
 }
 
 void CPU::X64Recompiler::GeneratePGXPCallWithMIPSRegs(const void* func, u32 arg1val, Reg arg2reg /* = Reg::count */,
@@ -1989,10 +1996,6 @@ void CPU::X64Recompiler::Compile_lwx(CompileFlags cf, MemoryAccessSize size, boo
 
   // TODO: if address is constant, this can be simplified..
 
-  // If we're coming from another block, just flush the load delay and hope for the best..
-  if (m_load_delay_dirty)
-    UpdateLoadDelay();
-
   // We'd need to be careful here if we weren't overwriting it..
   ComputeLoadStoreAddressArg(cf, address, addr);
 
@@ -2033,12 +2036,7 @@ void CPU::X64Recompiler::Compile_lwx(CompileFlags cf, MemoryAccessSize size, boo
     if constexpr (EMULATE_LOAD_DELAYS)
     {
       value = Reg32(AllocateHostReg(HR_MODE_WRITE, HR_TYPE_NEXT_LOAD_DELAY_VALUE, rt));
-      if (HasConstantReg(rt))
-        cg->mov(value, GetConstantRegU32(rt));
-      else if (const std::optional<u32> rtreg = CheckHostReg(HR_MODE_READ, HR_TYPE_CPU_REG, rt); rtreg.has_value())
-        cg->mov(value, Reg32(rtreg.value()));
-      else
-        cg->mov(value, MipsPtr(rt));
+      MoveMIPSRegToReg(value, rt, true);
     }
     else
     {

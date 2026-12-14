@@ -1023,6 +1023,14 @@ void CPU::ARM32Recompiler::MoveMIPSRegToReg(const vixl::aarch32::Register& dst, 
   {
     armAsm->ldr(dst, MipsPtr(reg));
   }
+
+  // the load delay could also be coming from another block
+  if (ignore_load_delays && m_load_delay_dirty)
+  {
+    armAsm->ldrb(RSCRATCH, PTR(&g_state.load_delay_reg));
+    armAsm->cmp(RSCRATCH, static_cast<u8>(reg));
+    armAsm->ldr(eq, dst, PTR(&g_state.load_delay_value));
+  }
 }
 
 void CPU::ARM32Recompiler::GeneratePGXPCallWithMIPSRegs(const void* func, u32 arg1val, Reg arg2reg /* = Reg::count */,
@@ -2027,10 +2035,6 @@ void CPU::ARM32Recompiler::Compile_lwx(CompileFlags cf, MemoryAccessSize size, b
 
   // TODO: if address is constant, this can be simplified..
 
-  // If we're coming from another block, just flush the load delay and hope for the best..
-  if (m_load_delay_dirty)
-    UpdateLoadDelay();
-
   // We'd need to be careful here if we weren't overwriting it..
   ComputeLoadStoreAddressArg(cf, address, addr);
 
@@ -2070,12 +2074,7 @@ void CPU::ARM32Recompiler::Compile_lwx(CompileFlags cf, MemoryAccessSize size, b
     if constexpr (EMULATE_LOAD_DELAYS)
     {
       value = Register(AllocateHostReg(HR_MODE_WRITE, HR_TYPE_NEXT_LOAD_DELAY_VALUE, rt));
-      if (const std::optional<u32> rtreg = CheckHostReg(HR_MODE_READ, HR_TYPE_CPU_REG, rt); rtreg.has_value())
-        armAsm->mov(value, Register(rtreg.value()));
-      else if (HasConstantReg(rt))
-        EmitMov(value, GetConstantRegU32(rt));
-      else
-        armAsm->ldr(value, MipsPtr(rt));
+      MoveMIPSRegToReg(value, rt, true);
     }
     else
     {

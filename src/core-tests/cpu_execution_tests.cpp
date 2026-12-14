@@ -136,6 +136,51 @@ TEST_P(CPUExecution, DoubleLoadDelayAcrossBlocks)
   }
 }
 
+TEST_P(CPUExecution, UnalignedLoadAfterLoadDelayAcrossBlocks)
+{
+  // Unaligned loads merge with a value that is still load delayed, which then never reaches the register. The base
+  // register does not get the load delayed value.
+  for (const bool taken : {false, true})
+  {
+    for (const bool right : {false, true})
+    {
+      for (const bool base : {false, true})
+      {
+        Program prog;
+        prog.LoadImmediate(Reg::T0, RAM_TEST_ADDR);
+        prog.LoadImmediate(Reg::T2, 0xAAAAAAAAu);
+        prog.Emit(sw(Reg::T2, 0, Reg::T0));
+        prog.LoadImmediate(Reg::T2, 0x11223344u);
+        prog.Emit(sw(Reg::T2, 4, Reg::T0));
+        prog.LoadImmediate(Reg::T2, RAM_TEST_ADDR + 16);
+        prog.Emit(sw(Reg::T2, 8, Reg::T0));
+        prog.Emit(sw(Reg::R0, 20, Reg::T0));
+        prog.LoadImmediate(Reg::T1, 0x12345678u);
+        prog.LoadImmediate(Reg::A2, taken ? 0x12345678u : 0u);
+
+        // Either way ends up at the instruction after the delay slot.
+        prog.Emit(beq(Reg::A2, Reg::T1, 4));
+        prog.Emit(base ? lw(Reg::T0, 8, Reg::T0) : lw(Reg::T1, 0, Reg::T0));
+        prog.Emit(right ? lwr(Reg::T1, 6, Reg::T0) : lwl(Reg::T1, 5, Reg::T0));
+        prog.Emit(addu(Reg::A0, Reg::T1, Reg::R0));
+        prog.Emit(addu(Reg::A1, Reg::T1, Reg::R0));
+        const u32 before = prog.StoreResult(Reg::A0);
+        const u32 after = prog.StoreResult(Reg::A1);
+
+        // Avoid falling back to the interpreter from recompiling the same address.
+        CPU::CodeCache::Reset();
+        prog.Run();
+
+        const u32 merged = base ? (right ? 0x12341122u : 0x33445678u) : (right ? 0xAAAA1122u : 0x3344AAAAu);
+        EXPECT_EQ(prog.Result(before), 0x12345678u)
+          << (right ? "lwr" : "lwl") << (base ? " base" : "") << (taken ? " taken" : " not taken");
+        EXPECT_EQ(prog.Result(after), merged)
+          << (right ? "lwr" : "lwl") << (base ? " base" : "") << (taken ? " taken" : " not taken");
+      }
+    }
+  }
+}
+
 TEST_P(CPUExecution, VWaitIdleLoopFastForwardKeepsTiming)
 {
   // The PSX SDK's v_wait() loop, with Vcount never reaching the target so that the countdown expires.
