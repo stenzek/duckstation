@@ -941,6 +941,43 @@ TEST_F(SPUHardwareTest, DMAWriteDrainTimingAndBusyFlag)
   DMA::Reset();
 }
 
+TEST_F(SPUHardwareTest, DMAReadFillTimingAndBusyFlag)
+{
+  // psx-spx: bits 7/8 rise once the FIFO has been filled from RAM, and a block is ready 940-1165 cycles after the last.
+  DMA::Reset();
+  std::array<u32, 32> expected;
+  for (u32 i = 0; i < expected.size(); i++)
+    expected[i] = 0x10001u * (i * 2) + 0x10000u;
+  std::memcpy(&SPU::GetWritableRAM()[0x2000], expected.data(), sizeof(expected));
+  SPU::WriteRegister(0x1A6, 0x400); // Transfer address 2000h
+  SPU::WriteRegister(0x1AA, 0xC030);
+
+  static constexpr u32 POLL_INTERVAL = 17;
+  for (u32 block = 0; block < 2; block++)
+  {
+    EXPECT_EQ(SPU::ReadRegister(0x1AE) & 0x780u, 0x400u) << block;
+
+    u32 ticks = 0;
+    while ((SPU::ReadRegister(0x1AE) & 0x80u) == 0 && ticks < 4096)
+    {
+      CPU::AddPendingTicks(POLL_INTERVAL);
+      ticks += POLL_INTERVAL;
+      if (CPU::GetPendingTicks() >= CPU::g_state.downcount)
+        TimingEvents::RunEvents();
+    }
+
+    // 32 halfwords at 32 cycles each, seen on the first poll after they complete.
+    EXPECT_GE(ticks, 1024u) << block;
+    EXPECT_LT(ticks, 1024u + POLL_INTERVAL) << block;
+    EXPECT_EQ(SPU::ReadRegister(0x1AE) & 0x780u, 0x180u) << block;
+
+    std::array<u32, 16> words;
+    SPU::DMARead(words.data(), static_cast<u32>(words.size()));
+    EXPECT_EQ(std::memcmp(words.data(), &expected[block * words.size()], sizeof(words)), 0) << block;
+  }
+  DMA::Reset();
+}
+
 TEST_F(SPUHardwareTest, KeyOnHeaderFetchUpdatesRepeatAddress)
 {
   // The first header fetch after KON is serviced copies the first block's Loop-Start address to LSAX, four samples
