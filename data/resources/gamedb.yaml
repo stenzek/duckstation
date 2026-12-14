@@ -158725,6 +158725,9 @@ SLES-02947:
   controllers:
     - AnalogController
     - DigitalController
+  settings:
+    dmaMaxSliceTicks: 100 # Adds polygons to the OT while it is being drawn,
+    dmaHaltTicks: 200 # too fast DMA and they go missing in course select.
   metadata:
     publisher: "Midas Interactive"
     developer: "KID"
@@ -158746,6 +158749,9 @@ SLPS-01476:
   controllers:
     - AnalogController
     - DigitalController
+  settings:
+    dmaMaxSliceTicks: 100 # Adds polygons to the OT while it is being drawn,
+    dmaHaltTicks: 200 # too fast DMA and they go missing in course select.
   metadata:
     publisher: "KID"
     developer: "KID"
