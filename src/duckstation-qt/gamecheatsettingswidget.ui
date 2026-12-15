@@ -29,8 +29,14 @@
       <string notr="true">card</string>
      </property>
      <layout class="QHBoxLayout" name="horizontalLayout_2">
-      <item>
-       <widget class="QCheckBox" name="enableCheats">
+      <item alignment="Qt::AlignVCenter">
+       <widget class="ToggleButton" name="enableCheats">
+        <property name="compact" stdset="0">
+         <bool>true</bool>
+        </property>
+        <property name="switchOnLeft" stdset="0">
+         <bool>true</bool>
+        </property>
         <property name="text">
          <string>Enable Cheats</string>
         </property>
@@ -148,8 +154,14 @@
       <string notr="true">card</string>
      </property>
      <layout class="QHBoxLayout" name="horizontalLayout">
-      <item>
-       <widget class="QCheckBox" name="loadDatabaseCheats">
+      <item alignment="Qt::AlignVCenter">
+       <widget class="ToggleButton" name="loadDatabaseCheats">
+        <property name="compact" stdset="0">
+         <bool>true</bool>
+        </property>
+        <property name="switchOnLeft" stdset="0">
+         <bool>true</bool>
+        </property>
         <property name="text">
          <string>Load Database Cheats</string>
         </property>
@@ -217,6 +229,11 @@
    <class>SearchBox</class>
    <extends>QLineEdit</extends>
    <header>searchbox.h</header>
+  </customwidget>
+  <customwidget>
+   <class>ToggleButton</class>
+   <extends>QCheckBox</extends>
+   <header>togglebutton.h</header>
   </customwidget>
  </customwidgets>
  <resources>

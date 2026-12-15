@@ -23,6 +23,7 @@
 #include <QtGui/QPainter>
 #include <QtGui/QStandardItem>
 #include <QtGui/QStandardItemModel>
+#include <QtWidgets/QCheckBox>
 #include <QtWidgets/QInputDialog>
 #include <QtWidgets/QStyledItemDelegate>
 
@@ -206,11 +207,10 @@ GameCheatSettingsWidget::GameCheatSettingsWidget(SettingsWindow* dialog, QWidget
   m_ui.loadDatabaseCheats->setChecked(sif->GetBoolValue(Cheats::CHEATS_CONFIG_SECTION, "LoadCheatsFromDatabase", true));
   m_ui.sortCheats->setChecked(sorting_enabled);
 
-  connect(m_ui.enableCheats, &QCheckBox::checkStateChanged, this, &GameCheatSettingsWidget::onEnableCheatsChanged);
+  connect(m_ui.enableCheats, &ToggleButton::toggled, this, &GameCheatSettingsWidget::onEnableCheatsChanged);
   connect(m_ui.sortCheats, &QPushButton::clicked, this, &GameCheatSettingsWidget::onSortCheatsClicked);
   connect(m_ui.search, &QLineEdit::textChanged, this, &GameCheatSettingsWidget::onSearchFilterChanged);
-  connect(m_ui.loadDatabaseCheats, &QCheckBox::checkStateChanged, this,
-          &GameCheatSettingsWidget::onLoadDatabaseCheatsChanged);
+  connect(m_ui.loadDatabaseCheats, &ToggleButton::toggled, this, &GameCheatSettingsWidget::onLoadDatabaseCheatsChanged);
   connect(m_ui.cheatList, &QTreeView::doubleClicked, this, &GameCheatSettingsWidget::onCheatListItemDoubleClicked);
   connect(m_ui.cheatList, &QTreeView::customContextMenuRequested, this,
           &GameCheatSettingsWidget::onCheatListContextMenuRequested);
@@ -298,9 +298,9 @@ bool GameCheatSettingsWidget::removeCodeFromFile(QWidget* parent, SettingsWindow
   return true;
 }
 
-void GameCheatSettingsWidget::onEnableCheatsChanged(Qt::CheckState state)
+void GameCheatSettingsWidget::onEnableCheatsChanged(bool enabled)
 {
-  if (state == Qt::Checked)
+  if (enabled)
     m_dialog->getSettingsInterface()->SetBoolValue(Cheats::CHEATS_CONFIG_SECTION, "EnableCheats", true);
   else
     m_dialog->getSettingsInterface()->DeleteValue(Cheats::CHEATS_CONFIG_SECTION, "EnableCheats");
@@ -328,10 +328,10 @@ void GameCheatSettingsWidget::onSearchFilterChanged(const QString& text)
     expandAllItems();
 }
 
-void GameCheatSettingsWidget::onLoadDatabaseCheatsChanged(Qt::CheckState state)
+void GameCheatSettingsWidget::onLoadDatabaseCheatsChanged(bool enabled)
 {
   // Default is enabled.
-  if (state == Qt::Checked)
+  if (enabled)
     m_dialog->getSettingsInterface()->DeleteValue(Cheats::CHEATS_CONFIG_SECTION, "LoadCheatsFromDatabase");
   else
     m_dialog->getSettingsInterface()->SetBoolValue(Cheats::CHEATS_CONFIG_SECTION, "LoadCheatsFromDatabase", false);
@@ -465,7 +465,7 @@ void GameCheatSettingsWidget::checkForMasterDisable()
     cb->setChecked(m_master_enable_ignored);
     mbox->setCheckBox(cb);
 
-    connect(mbox, &QMessageBox::accepted, this, [this]() { m_ui.enableCheats->setChecked(true); });
+    connect(mbox, &QMessageBox::accepted, this, [this]() { m_ui.enableCheats->setCheckState(Qt::Checked); });
     connect(mbox, &QMessageBox::rejected, this, [this, cb]() { m_master_enable_ignored = cb->isChecked(); });
 
     mbox->open();
