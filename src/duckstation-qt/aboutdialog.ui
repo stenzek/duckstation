@@ -6,40 +6,27 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>600</width>
-    <height>320</height>
+    <width>660</width>
+    <height>380</height>
    </rect>
   </property>
   <property name="windowTitle">
    <string>About DuckStation</string>
   </property>
   <layout class="QGridLayout" name="gridLayout">
-   <item row="0" column="0">
-    <widget class="QLabel" name="icon">
-     <property name="maximumSize">
-      <size>
-       <width>260</width>
-       <height>260</height>
-      </size>
-     </property>
-     <property name="scaledContents">
-      <bool>true</bool>
-     </property>
-     <property name="alignment">
-      <set>Qt::AlignmentFlag::AlignHCenter|Qt::AlignmentFlag::AlignTop</set>
-     </property>
-    </widget>
-   </item>
+   <property name="topMargin">
+    <number>4</number>
+   </property>
    <item row="0" column="1">
     <layout class="QVBoxLayout" name="textLayout">
      <property name="spacing">
-      <number>9</number>
+      <number>16</number>
      </property>
      <property name="leftMargin">
       <number>9</number>
      </property>
      <property name="topMargin">
-      <number>9</number>
+      <number>12</number>
      </property>
      <property name="rightMargin">
       <number>9</number>
@@ -48,18 +35,52 @@
       <number>9</number>
      </property>
      <item>
-      <widget class="QLabel" name="title">
-       <property name="text">
-        <string>DuckStation</string>
+      <layout class="QVBoxLayout" name="headingLayout">
+       <property name="spacing">
+        <number>2</number>
        </property>
-      </widget>
-     </item>
-     <item>
-      <widget class="QLabel" name="scmversion">
-       <property name="textInteractionFlags">
-        <set>Qt::TextInteractionFlag::TextSelectableByMouse</set>
-       </property>
-      </widget>
+       <item>
+        <widget class="QLabel" name="title">
+         <property name="text">
+          <string>DuckStation</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="versionLayout" stretch="0,1">
+         <property name="spacing">
+          <number>6</number>
+         </property>
+         <item>
+          <widget class="QLabel" name="scmversion">
+           <property name="textInteractionFlags">
+            <set>Qt::TextInteractionFlag::TextSelectableByMouse</set>
+           </property>
+          </widget>
+         </item>
+         <item alignment="Qt::AlignLeft">
+          <widget class="QPushButton" name="copyVersion">
+           <property name="toolTip">
+            <string>Copy Version</string>
+           </property>
+           <property name="icon">
+            <iconset resource="resources/duckstation-qt.qrc">
+             <normaloff>:/icons/monochrome/svg/file-copy-line.svg</normaloff>:/icons/monochrome/svg/file-copy-line.svg</iconset>
+           </property>
+           <property name="iconSize">
+            <size>
+             <width>14</width>
+             <height>14</height>
+            </size>
+           </property>
+           <property name="autoDefault">
+            <bool>false</bool>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+      </layout>
      </item>
      <item>
       <widget class="QLabel" name="description">
@@ -74,17 +95,176 @@
        </property>
       </widget>
      </item>
+     <item>
+      <widget class="QLabel" name="disclaimer">
+       <property name="text">
+        <string>&quot;PlayStation&quot; and &quot;PSX&quot; are registered trademarks of Sony Interactive Entertainment Europe Limited. This project is not affiliated in any way with Sony Interactive Entertainment.</string>
+       </property>
+       <property name="wordWrap">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <layout class="QHBoxLayout" name="linksLayout">
+       <property name="spacing">
+        <number>8</number>
+       </property>
+       <item>
+        <widget class="QPushButton" name="github">
+         <property name="text">
+          <string notr="true">GitHub</string>
+         </property>
+         <property name="icon">
+          <iconset resource="resources/duckstation-qt.qrc">
+           <normaloff>:/icons/monochrome/svg/github.svg</normaloff>:/icons/monochrome/svg/github.svg</iconset>
+         </property>
+         <property name="iconSize">
+          <size>
+           <width>24</width>
+           <height>16</height>
+          </size>
+         </property>
+         <property name="autoDefault">
+          <bool>false</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="discord">
+         <property name="text">
+          <string notr="true">Discord</string>
+         </property>
+         <property name="icon">
+          <iconset resource="resources/duckstation-qt.qrc">
+           <normaloff>:/icons/monochrome/svg/discord.svg</normaloff>:/icons/monochrome/svg/discord.svg</iconset>
+         </property>
+         <property name="iconSize">
+          <size>
+           <width>24</width>
+           <height>16</height>
+          </size>
+         </property>
+         <property name="autoDefault">
+          <bool>false</bool>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <spacer name="linksSpacer">
+         <property name="orientation">
+          <enum>Qt::Orientation::Horizontal</enum>
+         </property>
+        </spacer>
+       </item>
+      </layout>
+     </item>
     </layout>
    </item>
    <item row="1" column="0" colspan="2">
-    <widget class="QDialogButtonBox" name="buttonBox">
-     <property name="standardButtons">
-      <set>QDialogButtonBox::StandardButton::Ok</set>
+    <widget class="Line" name="line">
+     <property name="orientation">
+      <enum>Qt::Orientation::Horizontal</enum>
      </property>
     </widget>
    </item>
+   <item row="2" column="0" colspan="2">
+    <layout class="QHBoxLayout" name="footerLayout">
+     <property name="spacing">
+      <number>6</number>
+     </property>
+     <item>
+      <widget class="QPushButton" name="license">
+       <property name="text">
+        <string>License</string>
+       </property>
+       <property name="icon">
+        <iconset resource="resources/duckstation-qt.qrc">
+         <normaloff>:/icons/monochrome/svg/file-check-line.svg</normaloff>:/icons/monochrome/svg/file-check-line.svg</iconset>
+       </property>
+       <property name="iconSize">
+        <size>
+         <width>24</width>
+         <height>16</height>
+        </size>
+       </property>
+       <property name="autoDefault">
+        <bool>false</bool>
+       </property>
+       <property name="flat">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="notices">
+       <property name="text">
+        <string>Third-Party Notices</string>
+       </property>
+       <property name="icon">
+        <iconset resource="resources/duckstation-qt.qrc">
+         <normaloff>:/icons/monochrome/svg/file-list-line.svg</normaloff>:/icons/monochrome/svg/file-list-line.svg</iconset>
+       </property>
+       <property name="iconSize">
+        <size>
+         <width>24</width>
+         <height>16</height>
+        </size>
+       </property>
+       <property name="autoDefault">
+        <bool>false</bool>
+       </property>
+       <property name="flat">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="credit">
+       <property name="text">
+        <string>Icon by icons8</string>
+       </property>
+       <property name="icon">
+        <iconset resource="resources/duckstation-qt.qrc">
+         <normaloff>:/icons/monochrome/svg/paint-brush-line.svg</normaloff>:/icons/monochrome/svg/paint-brush-line.svg</iconset>
+       </property>
+       <property name="iconSize">
+        <size>
+         <width>24</width>
+         <height>16</height>
+        </size>
+       </property>
+       <property name="autoDefault">
+        <bool>false</bool>
+       </property>
+       <property name="flat">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="footerSpacer">
+       <property name="orientation">
+        <enum>Qt::Orientation::Horizontal</enum>
+       </property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QPushButton" name="ok">
+       <property name="text">
+        <string>OK</string>
+       </property>
+       <property name="default">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
   </layout>
  </widget>
- <resources/>
+ <resources>
+  <include location="resources/duckstation-qt.qrc"/>
+ </resources>
  <connections/>
 </ui>
