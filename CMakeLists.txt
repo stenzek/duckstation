@@ -58,6 +58,18 @@ endif()
 # We don't need exceptions, disable them to save a bit of code size.
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fno-exceptions -fno-rtti")
 
+# Hide symbols by default, the few that need to be exported are marked explicitly.
+set(CMAKE_C_VISIBILITY_PRESET hidden)
+set(CMAKE_CXX_VISIBILITY_PRESET hidden)
+
+# Let LTO devirtualize calls to classes with a single implementation, e.g. the CPU recompiler.
+# C objects need split LTO units too, otherwise the linker refuses to mix them.
+if(COMPILER_CLANG AND CMAKE_INTERPROCEDURAL_OPTIMIZATION)
+  set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -fsplit-lto-unit")
+  set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fwhole-program-vtables")
+  set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -fwhole-program-vtables")
+endif()
+
 # Rewrite paths in macros and debug info to fixed names, so that the output does not depend
 # on where the source and build directories are located. Helpful for reproducible builds.
 # The build directory is mapped last, so it takes precedence when it is inside the source directory.
