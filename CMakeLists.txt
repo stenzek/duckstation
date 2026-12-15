@@ -63,9 +63,12 @@ set(CMAKE_C_VISIBILITY_PRESET hidden)
 set(CMAKE_CXX_VISIBILITY_PRESET hidden)
 
 # Let LTO devirtualize calls to classes with a single implementation, e.g. the CPU recompiler.
-# C objects need split LTO units too, otherwise the linker refuses to mix them.
 if(COMPILER_CLANG AND CMAKE_INTERPROCEDURAL_OPTIMIZATION)
-  set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -fsplit-lto-unit")
+  # Match the C++ split LTO setting in C objects. Clang leaves it off for Mach-O
+  # even with whole-program vtables enabled.
+  if(NOT APPLE)
+    set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -fsplit-lto-unit")
+  endif()
   set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fwhole-program-vtables")
   set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -fwhole-program-vtables")
 endif()
