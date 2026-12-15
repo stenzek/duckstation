@@ -224,7 +224,13 @@ endif()
 function(add_core_resources target)
   add_util_resources(${target})
 
-  add_resources(${target} "resources" ${CMAKE_SOURCE_DIR}/data/resources)
+  if(BUILD_MACOS_BUNDLE)
+    add_resources(${target} "resources" ${CMAKE_SOURCE_DIR}/data/resources)
+    target_sources(${target} PRIVATE "${CMAKE_SOURCE_DIR}/data/LICENSE.txt")
+    set_source_files_properties("${CMAKE_SOURCE_DIR}/data/LICENSE.txt" PROPERTIES MACOSX_PACKAGE_LOCATION MacOS)
+  else()
+    add_resources(${target} "." ${CMAKE_SOURCE_DIR}/data)
+  endif()
 
   # Copy dynamically-loaded libraries into the bundle.
   add_runtime_libraries(${target} DiscordRPC::discord-rpc)

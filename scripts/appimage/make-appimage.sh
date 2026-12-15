@@ -136,7 +136,7 @@ echo "Patching RPATH in $BINARY..."
 "$PATCHELF" --force-rpath --set-rpath '$ORIGIN/../lib' "$OUTDIR/usr/bin/$BINARY"
 
 echo "Copying resources into AppDir..."
-cp -a "$BUILDDIR/bin/resources" "$OUTDIR/usr/bin"
+cp -a "$BUILDDIR/bin/LICENSE.txt" "$BUILDDIR/bin/resources" "$OUTDIR/usr/bin"
 
 # Restore unstripped deps (for cache).
 rm -fr "$DEPSDIR"
