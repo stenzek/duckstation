@@ -290,6 +290,7 @@ struct SettingsLocals
   Cheats::CodeInfoList game_patch_list;
   std::vector<std::string> enabled_game_patch_cache;
   bool compatibility_patches_expanded = false;
+  std::vector<std::string> expanded_patch_groups;
   Cheats::CodeInfoList game_cheats_list;
   std::vector<std::string> enabled_game_cheat_cache;
   std::vector<std::string_view> game_cheat_groups;
@@ -2332,6 +2333,7 @@ void FullscreenUI::SwitchToGameSettings(const GameList::Entry* entry, SettingsPa
   PopulateImageTrackList();
   PopulatePatchesAndCheatsList();
   s_settings_locals.compatibility_patches_expanded = false;
+  s_settings_locals.expanded_patch_groups.clear();
   PopulatePostProcessingChain(*s_settings_locals.game_settings_interface,
                               PostProcessing::Config::DISPLAY_CHAIN_SECTION_NAME);
   // Rewind slot size depends on the running system, so has to be queried on the core thread.
@@ -6962,16 +6964,36 @@ void FullscreenUI::DrawPatchesOrCheatsSettingsPage(bool cheats)
   ResetFocusHere();
 
   static constexpr auto draw_code = [](SettingsInterface* bsi, const char* section, const Cheats::CodeInfo& ci,
-                                       std::vector<std::string>& enable_list, bool cheats, bool toggle_enabled) {
+                                       const Cheats::CodeInfoList& code_list, std::vector<std::string>& enable_list,
+                                       bool cheats, bool toggle_enabled) {
     const auto enable_it = std::find(enable_list.begin(), enable_list.end(), ci.name);
 
     SmallString title;
-    if (!cheats)
-      title = std::string_view(ci.name);
-    else
-      title.format("{}##{}", ci.GetNamePart(), ci.name);
+    title.format("{}##{}", ci.GetNamePart(), ci.name);
+
+    SmallString summary(ci.description);
+    if (!cheats && ci.requires_restart)
+    {
+      if (!summary.empty())
+        summary.append(' ');
+      summary.append(FSUI_VSTR("Takes effect after restarting the game."));
+    }
 
     bool state = (enable_it != enable_list.end());
+
+    if (!state && toggle_enabled && !ci.exclusive_group.empty())
+    {
+      // check for other enabled patches in the same group
+      for (const Cheats::CodeInfo& other : code_list)
+      {
+        if (&other != &ci && other.exclusive_group == ci.exclusive_group &&
+            std::ranges::find(enable_list, other.name) != enable_list.end())
+        {
+          toggle_enabled = false;
+          break;
+        }
+      }
+    }
 
     if (ci.HasOptionChoices())
     {
@@ -6984,7 +7006,7 @@ void FullscreenUI::DrawPatchesOrCheatsSettingsPage(bool cheats)
         has_option = true;
       }
 
-      if (MenuButtonWithValue(title.c_str(), ci.description.c_str(), visible_value))
+      if (MenuButtonWithValue(title.c_str(), summary.c_str(), visible_value, toggle_enabled))
       {
         ChoiceDialogOptions options;
         options.reserve(ci.options.size() + 1);
@@ -7043,7 +7065,7 @@ void FullscreenUI::DrawPatchesOrCheatsSettingsPage(bool cheats)
 
       constexpr s32 step_value = 1;
 
-      if (MenuButtonWithValue(title.c_str(), ci.description.c_str(), visible_value.c_str()))
+      if (MenuButtonWithValue(title.c_str(), summary.c_str(), visible_value.c_str(), toggle_enabled))
         OpenFixedPopupDialog(title);
 
       if (IsFixedPopupDialogOpen(title) &&
@@ -7111,7 +7133,7 @@ void FullscreenUI::DrawPatchesOrCheatsSettingsPage(bool cheats)
     }
     else
     {
-      const bool changed = ToggleButton(title.c_str(), ci.description.c_str(), &state, toggle_enabled);
+      const bool changed = ToggleButton(title.c_str(), summary.c_str(), &state, toggle_enabled);
       if (changed)
       {
         if (state)
@@ -7192,7 +7214,7 @@ void FullscreenUI::DrawPatchesOrCheatsSettingsPage(bool cheats)
           if (ci.GetNameParentPart() != group)
             continue;
 
-          draw_code(bsi, section, ci, enable_list, true, true);
+          draw_code(bsi, section, ci, code_list, enable_list, true, true);
         }
       }
     }
@@ -7206,7 +7228,7 @@ void FullscreenUI::DrawPatchesOrCheatsSettingsPage(bool cheats)
         "saved games."),
       false);
 
-    if (code_list.empty())
+    if (std::ranges::all_of(code_list, [](const Cheats::CodeInfo& ci) { return ci.hidden; }))
     {
       MenuButtonWithoutSummary(FSUI_ICONVSTR(ICON_FA_STORE_SLASH, "No patches are available for this game."), false);
     }
@@ -7215,18 +7237,49 @@ void FullscreenUI::DrawPatchesOrCheatsSettingsPage(bool cheats)
       // Patches that can be enabled automatically are tucked away in a collapsed section at the bottom.
       static constexpr auto is_compat_patch = [](const Cheats::CodeInfo& ci) { return ci.CanBeEnabledAutomatically(); };
 
-      if (!std::ranges::all_of(code_list, is_compat_patch))
+      // Patches named "Group\Name" are placed in a collapsed section per group, after the ungrouped patches.
+      static constexpr auto is_in_group = [](const Cheats::CodeInfo& ci, std::string_view group) {
+        return (!ci.hidden && !is_compat_patch(ci) && ci.GetNameParentPart() == group);
+      };
+
+      if (std::ranges::any_of(code_list, [](const Cheats::CodeInfo& ci) { return is_in_group(ci, {}); }))
       {
         MenuHeading(FSUI_VSTR("Game Patches"));
 
         for (const Cheats::CodeInfo& ci : code_list)
         {
-          if (!is_compat_patch(ci))
-            draw_code(bsi, section, ci, enable_list, false, true);
+          if (is_in_group(ci, {}))
+            draw_code(bsi, section, ci, code_list, enable_list, false, true);
         }
       }
 
-      if (std::ranges::any_of(code_list, is_compat_patch))
+      for (const std::string_view group : Cheats::GetCodeListUniquePrefixes(code_list, false))
+      {
+        if (std::ranges::none_of(code_list, [group](const Cheats::CodeInfo& ci) { return is_in_group(ci, group); }))
+          continue;
+
+        std::vector<std::string>& expanded_groups = s_settings_locals.expanded_patch_groups;
+        const auto expanded_it = std::ranges::find(expanded_groups, group);
+        const bool expanded = (expanded_it != expanded_groups.end());
+        if (MenuHeadingButton(group, expanded ? ICON_FA_CHEVRON_UP : ICON_FA_CHEVRON_DOWN))
+        {
+          if (expanded)
+            expanded_groups.erase(expanded_it);
+          else
+            expanded_groups.emplace_back(group);
+        }
+
+        if (expanded)
+        {
+          for (const Cheats::CodeInfo& ci : code_list)
+          {
+            if (is_in_group(ci, group))
+              draw_code(bsi, section, ci, code_list, enable_list, false, true);
+          }
+        }
+      }
+
+      if (std::ranges::any_of(code_list, [](const Cheats::CodeInfo& ci) { return !ci.hidden && is_compat_patch(ci); }))
       {
         bool& expanded = s_settings_locals.compatibility_patches_expanded;
         if (MenuHeadingButton(FSUI_VSTR("Compatibility Patches"), expanded ? ICON_FA_CHEVRON_UP : ICON_FA_CHEVRON_DOWN))
@@ -7245,8 +7298,8 @@ void FullscreenUI::DrawPatchesOrCheatsSettingsPage(bool cheats)
 
           for (const Cheats::CodeInfo& ci : code_list)
           {
-            if (is_compat_patch(ci))
-              draw_code(bsi, section, ci, enable_list, false, !automatic);
+            if (!ci.hidden && is_compat_patch(ci))
+              draw_code(bsi, section, ci, code_list, enable_list, false, !automatic);
           }
         }
       }

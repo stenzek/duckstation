@@ -285,7 +285,7 @@ static constexpr const HotkeyInfo s_hotkey_list[] = {
        si->SetDirty(false);
      }
 
-     Cheats::ReloadCheats(false, true, false, true, false);
+     Cheats::ReloadCheats(false, true, false, false, true, false);
    }},
 
   {"ToggleMediaCapture", TRANSLATE_NOOP("Hotkeys", "System"), TRANSLATE_NOOP("Hotkeys", "Toggle Media Capture"),

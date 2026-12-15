@@ -1370,7 +1370,7 @@ void System::ApplySettings(bool display_osd_messages)
     if (g_settings.disable_all_enhancements != old_settings.disable_all_enhancements)
     {
       const bool had_setting_overrides = Cheats::HasAnySettingOverrides();
-      Cheats::ReloadCheats(false, true, false, true, true);
+      Cheats::ReloadCheats(false, true, false, false, true, true);
       if (had_setting_overrides != Cheats::HasAnySettingOverrides())
         LoadSettings(false);
     }
@@ -1385,7 +1385,7 @@ void System::ApplySettings(bool display_osd_messages)
         (Cheats::IsWidescreenPatchActive() && GetConfigurationAspectRatio() != g_settings.display_aspect_ratio))
     {
       const bool had_setting_overrides = Cheats::HasAnySettingOverrides();
-      Cheats::ReloadCheats(false, true, false, true, true);
+      Cheats::ReloadCheats(false, true, false, false, true, true);
       if (had_setting_overrides || Cheats::HasAnySettingOverrides() ||
           g_settings.display_aspect_ratio != old_settings.display_aspect_ratio)
       {
@@ -1413,7 +1413,7 @@ void System::ReloadSettingsForPath(std::string_view path, bool reload_post_proce
       if (IsValid() && UpdateGameSettingsLayer(std::move(lock)))
       {
         if (!IsReplayingGPUDump())
-          Cheats::ReloadCheats(false, true, false, true, true);
+          Cheats::ReloadCheats(false, true, false, false, true, true);
 
         ApplySettings(false);
 
@@ -1427,7 +1427,7 @@ void System::ReloadSettingsForPath(std::string_view path, bool reload_post_proce
         if (IsValid() && UpdateGameSettingsLayer(Core::GetSettingsLock()))
         {
           if (!IsReplayingGPUDump())
-            Cheats::ReloadCheats(false, true, false, true, true);
+            Cheats::ReloadCheats(false, true, false, false, true, true);
 
           ApplySettings(false);
 
@@ -1495,8 +1495,8 @@ void System::UpdateFolderPaths()
     {
       if (!IsReplayingGPUDump())
       {
-        Cheats::ReloadCheats(old_cheats != EmuFolders::Cheats || old_patches != EmuFolders::Patches, true, false, true,
-                             false);
+        Cheats::ReloadCheats(old_cheats != EmuFolders::Cheats || old_patches != EmuFolders::Patches, true, false, false,
+                             true, false);
       }
 
       ApplySettings(false);
@@ -1504,7 +1504,7 @@ void System::UpdateFolderPaths()
     else if (old_cheats != EmuFolders::Cheats || old_patches != EmuFolders::Patches)
     {
       if (!IsReplayingGPUDump())
-        Cheats::ReloadCheats(true, false, false, true, false);
+        Cheats::ReloadCheats(true, false, false, false, true, false);
     }
 
     if (!s_state.input_profile_name.empty() && old_inputprofiles != EmuFolders::InputProfiles)
@@ -1716,6 +1716,9 @@ void System::ResetSystem()
   SaveUndoLoadState();
   ClearMemorySaveStates(false, false);
 
+  // Patches that need a restart are enabled or disabled on reset, which can change the memory size.
+  Cheats::OnSystemReset();
+
   TimingEvents::Reset();
   ResetGameStarted();
   CPU::Reset();
@@ -1751,9 +1754,6 @@ void System::ResetSystem()
   if (g_bus.ram_size != old_ram_size || GPU::GetVRAMHeight() != old_vram_height) [[unlikely]]
   {
     ClearMemorySaveStates(true, false);
-    Cheats::ReloadCheats(false, true, false, true, false);
-    if (Cheats::HasAnySettingOverrides())
-      ApplySettings(false);
 
     SmallString details;
     if (g_bus.ram_size != old_ram_size)
@@ -2160,9 +2160,9 @@ bool System::Initialize(std::unique_ptr<CDImage> disc, DiscRegion disc_region, b
   // Cheats have to be loaded first, otherwise we don't apply settings that are used below.
   if (!IsReplayingGPUDump())
   {
-    Cheats::ReloadCheats(true, true, false, true, true);
+    Cheats::ReloadCheats(true, true, true, false, true, true);
     if (Cheats::HasAnySettingOverrides())
-      ApplySettings(true);
+      LoadSettings(true);
   }
 
   s_state.ticks_per_second = ScaleTicksToOverclock(MASTER_CLOCK);
@@ -3511,8 +3511,9 @@ bool System::LoadStateFromBuffer(const SaveStateBuffer& buffer, Error* error, bo
     ClearMemorySaveStates(true, false);
 
     // Enable or disable patches that need expanded RAM/VRAM, and their setting overrides.
-    Cheats::ReloadCheats(false, true, false, true, false);
-    if (Cheats::HasAnySettingOverrides())
+    const bool had_setting_overrides = Cheats::HasAnySettingOverrides();
+    Cheats::ReloadCheats(false, true, false, false, true, false);
+    if (had_setting_overrides || Cheats::HasAnySettingOverrides())
       ApplySettings(false);
   }
   else if ((!s_state.rewind_save_states.empty() &&
@@ -4889,7 +4890,7 @@ void System::UpdateRunningGame(const std::string& path, CDImage* image, bool boo
     if (!booting)
     {
       const bool had_setting_overrides = Cheats::HasAnySettingOverrides();
-      Cheats::ReloadCheats(true, true, false, true, true);
+      Cheats::ReloadCheats(true, true, false, false, true, true);
       if (had_setting_overrides)
         ApplySettings(true);
 

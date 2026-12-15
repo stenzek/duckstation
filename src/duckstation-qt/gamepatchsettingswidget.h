@@ -15,6 +15,7 @@ struct Entry;
 }
 
 class SettingsWindow;
+class ToggleButton;
 
 class GamePatchDetailsWidget : public QFrame
 {
@@ -24,7 +25,11 @@ public:
   GamePatchDetailsWidget(const Cheats::CodeInfo& info, bool enabled, SettingsWindow* dialog, QWidget* parent);
   ~GamePatchDetailsWidget();
 
+  const std::string& getName() const;
+  bool isChecked() const;
+
 Q_SIGNALS:
+  void enabledChanged(bool enabled);
   void editRequested();
   void removeRequested();
 
@@ -33,6 +38,7 @@ private:
   void setOptionValue(u32 value);
 
   SettingsWindow* m_dialog;
+  ToggleButton* m_toggle;
   std::string m_name;
 };
 
@@ -51,6 +57,7 @@ protected:
 
 private:
   void reloadList();
+  void updateExclusiveGroups();
 
   void onReloadClicked();
   void onAddClicked();

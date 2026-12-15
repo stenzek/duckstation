@@ -39,31 +39,29 @@ GamePatchDetailsWidget::GamePatchDetailsWidget(const Cheats::CodeInfo& info, boo
   layout->setContentsMargins(12, 12, 12, 12);
   layout->setColumnStretch(0, 1);
 
-  ToggleButton* const toggle = new ToggleButton(this);
-  QFont title_font(toggle->font());
+  m_toggle = new ToggleButton(this);
+  QFont title_font(m_toggle->font());
   title_font.setPixelSize(17);
   title_font.setBold(true);
-  toggle->setFont(title_font);
-  toggle->setText(QString::fromStdString(m_name).replace("&"_L1, "&&"_L1));
-  toggle->setChecked(enabled);
+  m_toggle->setFont(title_font);
+  m_toggle->setText(QtUtils::StringViewToQString(info.GetNamePart()).replace("&"_L1, "&&"_L1));
+  m_toggle->setChecked(enabled);
   if (info.CanBeEnabledAutomatically() &&
       dialog->getEffectiveBoolValue(Settings::INTERFACE_SECTION_NAME, "AutoEnablePatches", true))
   {
-    toggle->setEnabled(false);
-    toggle->setToolTip(tr("This patch is enabled automatically when it is needed."));
+    m_toggle->setEnabled(false);
+    m_toggle->setToolTip(tr("This patch is enabled automatically when it is needed."));
   }
-  layout->addWidget(toggle, 0, 0, 1, 2);
-  connect(toggle, &ToggleButton::checkStateChanged, this, &GamePatchDetailsWidget::onEnabledStateChanged);
+  layout->addWidget(m_toggle, 0, 0, 1, 2);
+  connect(m_toggle, &ToggleButton::checkStateChanged, this, &GamePatchDetailsWidget::onEnabledStateChanged);
 
   FlowLayout* pill_layout = nullptr;
-  const auto add_pill = [this, toggle, &pill_layout](const QString& icon_path, const QString& text,
-                                                     const QString& tooltip) {
+  const auto add_pill = [this, &pill_layout](const QString& icon_path, const QString& text, const QString& tooltip) {
     if (!pill_layout)
       pill_layout = new FlowLayout(0, 6, 6);
 
     IconLabel* const pill = new IconLabel(icon_path, text, this);
     pill->setPill(true);
-    pill->setEnabled(toggle->isEnabled());
     pill->setToolTip(tooltip);
     pill_layout->addWidget(pill);
   };
@@ -139,6 +137,16 @@ GamePatchDetailsWidget::GamePatchDetailsWidget(const Cheats::CodeInfo& info, boo
   {
     add_pill(u":/icons/monochrome/svg/timer-line.svg"_s, tr("Enables Idle Timeout Scaling"),
              tr("Enables idle fast forwarding and idle timeout scaling when enabled."));
+  }
+  if (!info.exclusive_group.empty())
+  {
+    add_pill(u":/icons/monochrome/svg/swap-line.svg"_s, QString::fromStdString(info.exclusive_group),
+             tr("Only one of these patches can be enabled at a time. Enabling this patch disables the others."));
+  }
+  if (info.requires_restart)
+  {
+    add_pill(u":/icons/monochrome/svg/restart-line.svg"_s, tr("Requires Restart"),
+             tr("Enabling or disabling this patch takes effect when the game is restarted."));
   }
   if (info.disallow_for_achievements)
   {
@@ -229,6 +237,16 @@ GamePatchDetailsWidget::GamePatchDetailsWidget(const Cheats::CodeInfo& info, boo
 
 GamePatchDetailsWidget::~GamePatchDetailsWidget() = default;
 
+const std::string& GamePatchDetailsWidget::getName() const
+{
+  return m_name;
+}
+
+bool GamePatchDetailsWidget::isChecked() const
+{
+  return m_toggle->isChecked();
+}
+
 void GamePatchDetailsWidget::onEnabledStateChanged(Qt::CheckState state)
 {
   INISettingsInterface* si = m_dialog->getSettingsInterface();
@@ -238,6 +256,7 @@ void GamePatchDetailsWidget::onEnabledStateChanged(Qt::CheckState state)
     si->RemoveFromStringList(Cheats::PATCHES_CONFIG_SECTION, "Enable", m_name.c_str());
 
   QtHost::SaveSettingsInterface(si, true, true);
+  emit enabledChanged(state == Qt::Checked);
 }
 
 void GamePatchDetailsWidget::setOptionValue(u32 value)
@@ -345,10 +364,18 @@ void GamePatchSettingsWidget::reloadList()
   QWidget* compat_container = nullptr;
   QVBoxLayout* compat_layout = nullptr;
 
-  if (!m_patches.empty())
+  // Patches named "Group\Name" are placed in a collapsed section per group, after the ungrouped patches.
+  // The list is sorted with ungrouped patches first, so sections can be added as they are found.
+  std::vector<std::pair<std::string_view, QVBoxLayout*>> group_layouts;
+  bool has_exclusive_groups = false;
+
+  if (std::ranges::any_of(m_patches, [](const Cheats::CodeInfo& pi) { return !pi.hidden; }))
   {
     for (const Cheats::CodeInfo& pi : m_patches)
     {
+      if (pi.hidden)
+        continue;
+
       const bool enabled = (std::find(enabled_list.begin(), enabled_list.end(), pi.name) != enabled_list.end());
       const bool is_compat_patch = pi.CanBeEnabledAutomatically();
       if (is_compat_patch && !compat_container)
@@ -366,9 +393,34 @@ void GamePatchSettingsWidget::reloadList()
           compat_container, m_patches_container);
       }
 
-      GamePatchDetailsWidget* const it =
-        new GamePatchDetailsWidget(pi, enabled, m_dialog, is_compat_patch ? compat_container : m_patches_container);
-      (is_compat_patch ? compat_layout : layout)->addWidget(it);
+      QVBoxLayout* item_layout = is_compat_patch ? compat_layout : layout;
+      if (const std::string_view group = pi.GetNameParentPart(); !is_compat_patch && !group.empty())
+      {
+        const auto it = std::ranges::find(group_layouts, group, &std::pair<std::string_view, QVBoxLayout*>::first);
+        if (it != group_layouts.end())
+        {
+          item_layout = it->second;
+        }
+        else
+        {
+          QWidget* const group_container = new QWidget(m_patches_container);
+          item_layout = new QVBoxLayout(group_container);
+          item_layout->setContentsMargins(0, 0, 0, 0);
+          item_layout->setSpacing(8);
+
+          const int count = static_cast<int>(std::ranges::count_if(m_patches, [group](const Cheats::CodeInfo& other) {
+            return (!other.hidden && !other.CanBeEnabledAutomatically() && other.GetNameParentPart() == group);
+          }));
+          layout->addWidget(new CollapsibleCardButton(QtUtils::StringViewToQString(group),
+                                                      tr("%n patches", nullptr, count), group_container,
+                                                      m_patches_container));
+          layout->addWidget(group_container);
+          group_layouts.emplace_back(group, item_layout);
+        }
+      }
+
+      GamePatchDetailsWidget* const it = new GamePatchDetailsWidget(pi, enabled, m_dialog, item_layout->parentWidget());
+      item_layout->addWidget(it);
 
       // queued, because reloading the list destroys the widget that sent the signal
       connect(
@@ -377,7 +429,16 @@ void GamePatchSettingsWidget::reloadList()
       connect(
         it, &GamePatchDetailsWidget::removeRequested, this, [this, name = pi.name]() { removePatch(name); },
         Qt::QueuedConnection);
+
+      if (!pi.exclusive_group.empty())
+      {
+        has_exclusive_groups = true;
+        connect(it, &GamePatchDetailsWidget::enabledChanged, this, &GamePatchSettingsWidget::updateExclusiveGroups);
+      }
     }
+
+    if (has_exclusive_groups)
+      updateExclusiveGroups();
   }
   else
   {
@@ -391,4 +452,24 @@ void GamePatchSettingsWidget::reloadList()
   }
 
   layout->addStretch();
+}
+
+void GamePatchSettingsWidget::updateExclusiveGroups()
+{
+  const auto widgets = m_patches_container->findChildren<GamePatchDetailsWidget*>();
+  for (GamePatchDetailsWidget* widget : widgets)
+  {
+    const Cheats::CodeInfo* info = Cheats::FindCodeInInfoList(m_patches, widget->getName());
+    if (!info || info->exclusive_group.empty() || widget->isChecked())
+      continue;
+
+    const bool group_enabled = std::ranges::any_of(widgets, [this, info](GamePatchDetailsWidget* other) {
+      if (!other->isChecked())
+        return false;
+
+      const Cheats::CodeInfo* other_info = Cheats::FindCodeInInfoList(m_patches, other->getName());
+      return (other_info && other_info->exclusive_group == info->exclusive_group);
+    });
+    widget->setEnabled(!group_enabled);
+  }
 }

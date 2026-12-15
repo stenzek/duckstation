@@ -1911,7 +1911,7 @@ void Achievements::OnHardcoreModeChanged(bool enabled, bool display_message, boo
   if (System::IsValid())
   {
     // Make sure a pre-existing cheat file hasn't been loaded when resetting after enabling HC mode.
-    Cheats::ReloadCheats(true, true, false, true, true);
+    Cheats::ReloadCheats(true, true, false, false, true, true);
 
     // Defer settings update in case something is using it.
     Host::RunOnCoreThread([]() { System::ApplySettings(false); });

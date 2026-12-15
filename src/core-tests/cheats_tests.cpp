@@ -222,6 +222,40 @@ TEST(Cheats, ParseAndFormatAutoEnableKeys)
   EXPECT_EQ(Cheats::FormatCodeForFile(code), input);
 }
 
+TEST(Cheats, ParseAndFormatPatchRelationKeys)
+{
+  static constexpr std::string_view input = "[Frame Rate\\120 FPS]\n"
+                                            "Type = Gameshark\n"
+                                            "Activation = EndFrame\n"
+                                            "Requires = Frame Rate Common\n"
+                                            "Requires = Odd\\; Name\n"
+                                            "ExclusiveGroup = FrameRate\n"
+                                            "RequiresRestart = true\n"
+                                            "80010000 0001\n"
+                                            "[Frame Rate Common]\n"
+                                            "Type = Gameshark\n"
+                                            "Activation = EndFrame\n"
+                                            "Hidden = true\n"
+                                            "80010002 0001\n";
+
+  Cheats::CodeInfoList codes;
+  Error error;
+  ASSERT_TRUE(Cheats::ImportCodesFromString(&codes, input, Cheats::FileFormat::DuckStation, true, &error))
+    << error.GetDescription();
+  ASSERT_EQ(codes.size(), 2u);
+
+  EXPECT_EQ(codes[0].GetNameParentPart(), "Frame Rate");
+  EXPECT_EQ(codes[0].required_patches, (std::vector<std::string>{"Frame Rate Common", "Odd; Name"}));
+  EXPECT_EQ(codes[0].exclusive_group, "FrameRate");
+  EXPECT_TRUE(codes[0].requires_restart);
+  EXPECT_FALSE(codes[1].requires_restart);
+  EXPECT_FALSE(codes[0].hidden);
+  EXPECT_TRUE(codes[1].required_patches.empty());
+  EXPECT_TRUE(codes[1].exclusive_group.empty());
+  EXPECT_TRUE(codes[1].hidden);
+  EXPECT_EQ(Cheats::FormatCodeForFile(codes[0]) + Cheats::FormatCodeForFile(codes[1]), input);
+}
+
 TEST(Cheats, EnableWithWidescreenIgnoresAspectRatioOverride)
 {
   // the overrides come before the key that enables the patches, so the test also checks the order doesn't matter

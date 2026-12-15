@@ -132,11 +132,11 @@
 <context>
     <name>Cheats</name>
     <message numerus="yes">
-        <source>%n game patches need more RAM/VRAM than is installed.</source>
+        <source>%n game patch changes take effect after a restart.</source>
         <comment>OSD Message</comment>
         <translation>
-            <numerusform>%n game patch needs more RAM/VRAM than is installed.</numerusform>
-            <numerusform>%n game patches need more RAM/VRAM than is installed.</numerusform>
+            <numerusform>%n game patch change takes effect after a restart.</numerusform>
+            <numerusform>%n game patch changes take effect after a restart.</numerusform>
         </translation>
     </message>
     <message numerus="yes">

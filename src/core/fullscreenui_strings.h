@@ -918,6 +918,7 @@ TRANSLATE_NOOP("FullscreenUI", "Switches back to 4:3 display aspect ratio when d
 TRANSLATE_NOOP("FullscreenUI", "Switches between full screen and windowed when the window is double-clicked.");
 TRANSLATE_NOOP("FullscreenUI", "Sync To Host Refresh Rate");
 TRANSLATE_NOOP("FullscreenUI", "Synthwave");
+TRANSLATE_NOOP("FullscreenUI", "Takes effect after restarting the game.");
 TRANSLATE_NOOP("FullscreenUI", "Temporarily disables all enhancements, useful when testing.");
 TRANSLATE_NOOP("FullscreenUI", "Texture Cache Size");
 TRANSLATE_NOOP("FullscreenUI", "Texture Filtering");

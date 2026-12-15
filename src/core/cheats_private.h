@@ -27,7 +27,7 @@ public:
   ALWAYS_INLINE bool HasOptions() const { return m_metadata.has_options; }
 
   bool HasAnySettingOverrides() const;
-  void ApplySettingOverrides();
+  void ApplySettingOverrides() const;
 
   virtual void SetOptionValue(u32 value) = 0;
 

@@ -823,7 +823,7 @@ void QtHost::ReloadCheatFiles(const std::string& serial, bool verbose, bool verb
       if (!System::IsValid())
         return;
 
-      Cheats::ReloadCheats(true, false, verbose, verbose_if_changed, verbose);
+      Cheats::ReloadCheats(true, true, false, verbose, verbose_if_changed, verbose);
     });
   }
 }
