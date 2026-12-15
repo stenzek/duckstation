@@ -14,7 +14,7 @@
 
 namespace CPU {
 
-class Recompiler
+class NOVTABLE Recompiler
 {
 public:
   // Global options

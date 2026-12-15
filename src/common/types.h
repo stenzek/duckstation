@@ -107,6 +107,14 @@ char (&__countof_ArraySizeHelper(T (&array)[N]))[N];
 #define NO_UNIQUE_ADDRESS [[no_unique_address]]
 #endif
 
+// Abstract base classes on MSVC ABI, skips emitting the vtable full of _purecall.
+// Lets LTO devirtualize calls to classes with a single implementation.
+#ifdef _MSC_VER
+#define NOVTABLE __declspec(novtable)
+#else
+#define NOVTABLE
+#endif
+
 // disable warnings that show up at warning level 4
 // TODO: Move to build system instead
 #ifdef _MSC_VER
