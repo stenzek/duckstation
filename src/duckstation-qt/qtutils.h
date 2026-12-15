@@ -100,10 +100,10 @@ void SetColumnWidthsForTreeView(QTreeView* view, const std::initializer_list<int
 
 /// Draws placeholder text in place of an item view's contents, if it has no rows.
 /// Call from a paint event filter on the view's viewport, returning true from the filter if this returns true.
-bool DrawItemViewPlaceholderText(QAbstractItemView* view, const QString& text);
+bool DrawItemViewPlaceholderText(QAbstractItemView* view, const QString& text, const QIcon* icon = nullptr);
 
 /// Draws placeholder text in place of a widget.
-void PaintItemViewPlaceholderText(QWidget* view, const QString& text);
+void PaintItemViewPlaceholderText(QWidget* view, const QString& text, const QIcon* icon = nullptr);
 
 /// Returns a key id for a key event, including any modifiers that we need (e.g. Keypad).
 std::optional<u32> KeyEventToCode(const QKeyEvent* ev);

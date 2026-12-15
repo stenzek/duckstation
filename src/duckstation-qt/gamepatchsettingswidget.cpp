@@ -266,7 +266,7 @@ void GamePatchDetailsWidget::setOptionValue(u32 value)
 }
 
 GamePatchSettingsWidget::GamePatchSettingsWidget(SettingsWindow* dialog, QWidget* parent)
-  : QWidget(parent), m_dialog(dialog)
+  : QWidget(parent), m_dialog(dialog), m_placeholder_icon(u":/icons/monochrome/svg/search-close-line.svg"_s)
 {
   m_ui.setupUi(this);
 
@@ -333,8 +333,8 @@ bool GamePatchSettingsWidget::eventFilter(QObject* watched, QEvent* event)
 {
   if (event->type() == QEvent::Paint && watched == m_patches_container)
   {
-    QtUtils::PaintItemViewPlaceholderText(static_cast<QWidget*>(watched),
-                                          tr("No patches are available for this game."));
+    QtUtils::PaintItemViewPlaceholderText(static_cast<QWidget*>(watched), tr("No patches are available for this game."),
+                                          &m_placeholder_icon);
     return true;
   }
 
@@ -347,7 +347,12 @@ void GamePatchSettingsWidget::reloadList()
   std::vector<std::string> enabled_list =
     m_dialog->getSettingsInterface()->GetStringList(Cheats::PATCHES_CONFIG_SECTION, Cheats::PATCH_ENABLE_CONFIG_KEY);
 
+  const bool has_visible_patches =
+    std::ranges::any_of(m_patches, [](const Cheats::CodeInfo& pi) { return !pi.hidden; });
   m_patches_container = new QWidget(m_ui.scrollArea);
+  if (!has_visible_patches)
+    m_patches_container->setProperty("class", u"card"_s);
+
   QVBoxLayout* const layout = new QVBoxLayout(m_patches_container);
   layout->setContentsMargins(0, 0, 6, 0);
   layout->setSpacing(8);
@@ -369,7 +374,7 @@ void GamePatchSettingsWidget::reloadList()
   std::vector<std::pair<std::string_view, QVBoxLayout*>> group_layouts;
   bool has_exclusive_groups = false;
 
-  if (std::ranges::any_of(m_patches, [](const Cheats::CodeInfo& pi) { return !pi.hidden; }))
+  if (has_visible_patches)
   {
     for (const Cheats::CodeInfo& pi : m_patches)
     {

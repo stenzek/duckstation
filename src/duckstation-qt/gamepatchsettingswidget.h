@@ -66,6 +66,7 @@ private:
 
   Ui::GamePatchSettingsWidget m_ui;
   SettingsWindow* m_dialog;
+  const QIcon m_placeholder_icon;
   Cheats::CodeInfoList m_patches;
   QWidget* m_patches_container = nullptr;
 };

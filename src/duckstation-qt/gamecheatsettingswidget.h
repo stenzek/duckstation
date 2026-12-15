@@ -85,6 +85,7 @@ private:
 
   Ui::GameCheatSettingsWidget m_ui;
   SettingsWindow* m_dialog;
+  const QIcon m_placeholder_icon;
 
   UnorderedStringMap<QStandardItem*> m_parent_map;
   Cheats::CodeInfoList m_codes;

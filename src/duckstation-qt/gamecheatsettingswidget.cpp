@@ -181,7 +181,8 @@ void CheatListOptionDelegate::paint(QPainter* painter, const QStyleOptionViewIte
   }
 }
 
-GameCheatSettingsWidget::GameCheatSettingsWidget(SettingsWindow* dialog, QWidget* parent) : m_dialog(dialog)
+GameCheatSettingsWidget::GameCheatSettingsWidget(SettingsWindow* dialog, QWidget* parent)
+  : m_dialog(dialog), m_placeholder_icon(u":/icons/monochrome/svg/search-close-line.svg"_s)
 {
   SettingsInterface* sif = m_dialog->getSettingsInterface();
   const bool sorting_enabled = sif->GetBoolValue(Cheats::CHEATS_CONFIG_SECTION, "SortList", false);
@@ -496,7 +497,10 @@ void GameCheatSettingsWidget::disableAllCheats()
 bool GameCheatSettingsWidget::eventFilter(QObject* watched, QEvent* event)
 {
   if (event->type() == QEvent::Paint && watched == m_ui.cheatList->viewport())
-    return QtUtils::DrawItemViewPlaceholderText(m_ui.cheatList, tr("No cheats are available for this game."));
+  {
+    return QtUtils::DrawItemViewPlaceholderText(m_ui.cheatList, tr("No cheats are available for this game."),
+                                                &m_placeholder_icon);
+  }
 
   return QWidget::eventFilter(watched, event);
 }

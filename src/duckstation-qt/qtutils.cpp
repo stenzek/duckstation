@@ -193,21 +193,39 @@ void QtUtils::SetColumnWidthsForTreeView(QTreeView* view, const std::initializer
   SetColumnWidthForView(view, view->header(), widths);
 }
 
-bool QtUtils::DrawItemViewPlaceholderText(QAbstractItemView* view, const QString& text)
+bool QtUtils::DrawItemViewPlaceholderText(QAbstractItemView* view, const QString& text, const QIcon* icon)
 {
   QAbstractItemModel* const model = view->model();
   if (!model || model->rowCount(view->rootIndex()) > 0)
     return false;
 
-  PaintItemViewPlaceholderText(view->viewport(), text);
+  PaintItemViewPlaceholderText(view->viewport(), text, icon);
   return true;
 }
 
-void QtUtils::PaintItemViewPlaceholderText(QWidget* view, const QString& text)
+void QtUtils::PaintItemViewPlaceholderText(QWidget* view, const QString& text, const QIcon* icon)
 {
   QPainter painter(view);
   painter.setPen(view->palette().color(QPalette::PlaceholderText));
-  painter.drawText(view->rect().adjusted(16, 16, -16, -16), Qt::AlignCenter | Qt::TextWordWrap, text);
+  QRect rect = view->rect().adjusted(16, 16, -16, -16);
+  constexpr int flags = Qt::AlignCenter | Qt::TextWordWrap;
+  if (icon)
+  {
+    constexpr int icon_size = 48;
+    constexpr int spacing = 12;
+    const int height = icon_size + spacing + painter.boundingRect(rect, flags, text).height();
+    if (height <= rect.height() && icon_size <= rect.width())
+    {
+      const int top = rect.y() + (rect.height() - height) / 2;
+      painter.setOpacity(0.5);
+      icon->paint(&painter, rect.x() + (rect.width() - icon_size) / 2, top, icon_size, icon_size);
+      painter.setOpacity(1.0);
+      rect.setY(top + icon_size + spacing);
+      rect.setBottom(top + height - 1);
+    }
+  }
+
+  painter.drawText(rect, flags, text);
 }
 
 void QtUtils::OpenURL(QWidget* parent, const QUrl& qurl)
