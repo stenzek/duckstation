@@ -6,7 +6,6 @@
 
 #include "core/settings.h"
 
-#include "common/file_system.h"
 #include "common/path.h"
 
 #include "scmversion/scmversion.h"
@@ -19,10 +18,8 @@
 #include <QtGui/QMouseEvent>
 #include <QtGui/QPainter>
 #include <QtWidgets/QDialog>
-#include <QtWidgets/QDialogButtonBox>
 #include <QtWidgets/QPushButton>
 #include <QtWidgets/QStyle>
-#include <QtWidgets/QTextBrowser>
 
 #include <algorithm>
 #include <cmath>
@@ -191,8 +188,10 @@ AboutDialog::AboutDialog(QWidget* parent /* = nullptr */) : QDialog(parent)
   connect(m_ui.discord, &QPushButton::clicked, this,
           [this]() { QtUtils::OpenURL(this, "https://www.duckstation.org/discord.html"); });
 
-  connect(m_ui.license, &QPushButton::clicked, this,
-          [this]() { QtUtils::OpenURL(this, "https://github.com/stenzek/duckstation/blob/master/LICENSE"); });
+  connect(m_ui.license, &QPushButton::clicked, this, [this]() {
+    QtUtils::OpenTextFileDialog(this, tr("DuckStation License"), Path::Combine(EmuFolders::AppRoot, "LICENSE.txt"),
+                                Qt::PlainText, true);
+  });
   connect(m_ui.notices, &QPushButton::clicked, this, [this]() { openThirdPartyNotices(this); });
   connect(m_ui.credit, &QPushButton::clicked, this,
           [this]() { QtUtils::OpenURL(this, "https://icons8.com/icon/74847/platforms.undefined.short-title"); });
@@ -209,31 +208,6 @@ AboutDialog::~AboutDialog() = default;
 
 void AboutDialog::openThirdPartyNotices(QWidget* parent)
 {
-  QDialog* const dialog = new QDialog(parent);
-  dialog->setAttribute(Qt::WA_DeleteOnClose);
-  dialog->setMinimumSize(700, 400);
-  dialog->setWindowTitle(tr("DuckStation Third-Party Notices"));
-
-  QVBoxLayout* const layout = new QVBoxLayout(dialog);
-  QTextBrowser* const tb = new QTextBrowser(dialog);
-  tb->setAcceptRichText(true);
-  tb->setReadOnly(true);
-  tb->setOpenExternalLinks(true);
-  if (std::optional<std::string> notice =
-        FileSystem::ReadFileToString(Path::Combine(EmuFolders::Resources, "thirdparty.html").c_str());
-      notice.has_value())
-  {
-    tb->setText(QString::fromStdString(notice.value()));
-  }
-  else
-  {
-    tb->setText(tr("Missing thirdparty.html file. You should request it from where-ever you obtained DuckStation."));
-  }
-  layout->addWidget(tb, 1);
-
-  QDialogButtonBox* const bb = new QDialogButtonBox(QDialogButtonBox::Ok, dialog);
-  connect(bb, &QDialogButtonBox::accepted, dialog, &QDialog::accept);
-  layout->addWidget(bb, 0);
-
-  dialog->open();
+  QtUtils::OpenTextFileDialog(parent, tr("DuckStation Third-Party Notices"),
+                              Path::Combine(EmuFolders::Resources, "thirdparty.html"), Qt::RichText);
 }

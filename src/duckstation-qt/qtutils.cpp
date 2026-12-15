@@ -15,6 +15,7 @@
 
 #include "common/dynamic_library.h"
 #include "common/error.h"
+#include "common/file_system.h"
 #include "common/log.h"
 #include "common/path.h"
 #include "common/small_string.h"
@@ -30,6 +31,7 @@
 #include <QtGui/QScreen>
 #include <QtWidgets/QComboBox>
 #include <QtWidgets/QDialog>
+#include <QtWidgets/QDialogButtonBox>
 #include <QtWidgets/QGridLayout>
 #include <QtWidgets/QHeaderView>
 #include <QtWidgets/QInputDialog>
@@ -43,7 +45,9 @@
 #include <QtWidgets/QStatusBar>
 #include <QtWidgets/QStyle>
 #include <QtWidgets/QTableView>
+#include <QtWidgets/QTextBrowser>
 #include <QtWidgets/QTreeView>
+#include <QtWidgets/QVBoxLayout>
 #include <algorithm>
 #include <array>
 #include <cmath>
@@ -218,6 +222,52 @@ void QtUtils::OpenURL(QWidget* parent, const QUrl& qurl)
 void QtUtils::OpenURL(QWidget* parent, const std::string_view url)
 {
   return OpenURL(parent, QUrl::fromEncoded(QByteArray(url.data(), static_cast<int>(url.length()))));
+}
+
+void QtUtils::OpenTextFileDialog(QWidget* parent, const QString& title, const std::string& path, Qt::TextFormat format,
+                                 bool fixed_font)
+{
+  QDialog* const dialog = new QDialog(parent);
+  dialog->setAttribute(Qt::WA_DeleteOnClose);
+  dialog->setMinimumSize(700, 400);
+  dialog->setWindowTitle(title);
+
+  QVBoxLayout* const layout = new QVBoxLayout(dialog);
+  QTextBrowser* const browser = new QTextBrowser(dialog);
+  browser->setOpenExternalLinks(true);
+  if (fixed_font)
+    browser->setFont(QtHost::GetFixedFont());
+
+  if (const std::optional<std::string> contents = FileSystem::ReadFileToString(path.c_str()))
+  {
+    const QString text = QString::fromStdString(*contents);
+    switch (format)
+    {
+      case Qt::MarkdownText:
+        browser->setMarkdown(text);
+        break;
+      case Qt::RichText:
+        browser->setHtml(text);
+        break;
+      case Qt::PlainText:
+        browser->setPlainText(text);
+        break;
+      case Qt::AutoText:
+        browser->setText(text);
+        break;
+    }
+  }
+  else
+  {
+    browser->setPlainText(
+      QCoreApplication::translate("QtUtils", "Could not read %1.").arg(QString::fromStdString(path)));
+  }
+  layout->addWidget(browser, 1);
+
+  QDialogButtonBox* const buttons = new QDialogButtonBox(QDialogButtonBox::Ok, dialog);
+  QObject::connect(buttons, &QDialogButtonBox::accepted, dialog, &QDialog::accept);
+  layout->addWidget(buttons);
+  dialog->open();
 }
 
 std::optional<unsigned> QtUtils::PromptForHexValue(QWidget* parent, const QString& title, const QString& label,

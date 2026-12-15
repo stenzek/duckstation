@@ -114,6 +114,10 @@ void OpenURL(QWidget* parent, const QUrl& qurl);
 /// Opens a URL string with the default handler.
 void OpenURL(QWidget* parent, const std::string_view url);
 
+/// Displays a UTF-8 file in a read-only dialog.
+void OpenTextFileDialog(QWidget* parent, const QString& title, const std::string& path, Qt::TextFormat format,
+                        bool fixed_font = false);
+
 /// Prompts for a 32-bit value in hex.
 std::optional<unsigned> PromptForHexValue(QWidget* parent, const QString& title, const QString& label,
                                           std::optional<unsigned> initial_value = std::nullopt);
