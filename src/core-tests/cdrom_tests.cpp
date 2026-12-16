@@ -12,6 +12,7 @@
 
 #include "util/cd_image.h"
 
+#include "common/timer.h"
 #include "common/types.h"
 #include "common/xorshift_prng.h"
 
@@ -291,11 +292,15 @@ public:
   u32 subq_reads = 0;
   bool invalid_subq = false;
   std::atomic<LBA> fail_lba{~static_cast<LBA>(0)};
+  std::atomic<u32> read_delay_ms{0};
 
 protected:
   bool ReadSectorFromIndex(void* buffer, const Index& index, LBA lba_in_index) override
   {
     // Only fails once, so a second read of the same sector succeeds. Called from the async reader's worker thread.
+    if (const u32 delay_ms = read_delay_ms.load(std::memory_order_relaxed); delay_ms > 0)
+      Timer::NanoSleep(delay_ms * UINT64_C(1000000));
+
     LBA lba = index.start_lba_on_disc + lba_in_index;
     if (fail_lba.compare_exchange_strong(lba, ~static_cast<LBA>(0)))
       return false;
@@ -594,6 +599,70 @@ TEST_F(CDROMControllerTest, SeekRetryRereadsPhysicalDisc)
   EXPECT_EQ(retried->cause, INT_COMPLETE);
 
   // Go back to the non-threaded reader before stopping the worker.
+  g_settings.cdrom_physical_readahead_sectors = 0;
+  CDROM::UpdateReadaheadSectors();
+  CDROMAsyncReader::ProcessShutdown();
+}
+
+// A position query on a physical disc reads the drive, but mustn't wait for the readahead buffer to fill first.
+TEST_F(CDROMControllerTest, GetlocPDoesNotWaitForPhysicalReadahead)
+{
+  ASSERT_TRUE(CDROMAsyncReader::ProcessStartup(nullptr));
+  m_disc->SetPhysicalDevice(true);
+  g_settings.cdrom_physical_readahead_sectors = 32;
+  CDROM::UpdateReadaheadSectors();
+  ASSERT_EQ(CDROMAsyncReader::GetReadaheadCount(), 32u);
+
+  // Filling the buffer takes 160 ms, but the seek only waits for the first sector.
+  m_disc->read_delay_ms = 5;
+  ASSERT_EQ(Command(0x02, {0x00, 0x03, 0x00}).cause, INT_ACK);
+  ASSERT_EQ(Command(0x15).cause, INT_ACK);
+  const std::optional<Response> complete = WaitForInterrupt(Seconds(2.0));
+  ASSERT_TRUE(complete.has_value());
+  EXPECT_EQ(complete->cause, INT_COMPLETE);
+
+  // Let the position move on from the seek target, so GetlocP has to read the disc.
+  Run(Milliseconds(20));
+  ASSERT_EQ(Command(0x11).cause, INT_ACK);
+  EXPECT_LT(CDROMAsyncReader::GetBufferedSectorCount(), 32u);
+
+  // Readahead carries on afterwards.
+  Timer timer;
+  while (CDROMAsyncReader::GetBufferedSectorCount() < 32u && timer.GetTimeSeconds() < 5.0)
+    Timer::NanoSleep(UINT64_C(1000000));
+  EXPECT_EQ(CDROMAsyncReader::GetBufferedSectorCount(), 32u);
+
+  m_disc->read_delay_ms = 0;
+  g_settings.cdrom_physical_readahead_sectors = 0;
+  CDROM::UpdateReadaheadSectors();
+  CDROMAsyncReader::ProcessShutdown();
+}
+
+// If the sector being read fails while a position query waits for it, readahead must stay stopped.
+TEST_F(CDROMControllerTest, GetlocPDoesNotResumeReadaheadAfterFailedRead)
+{
+  ASSERT_TRUE(CDROMAsyncReader::ProcessStartup(nullptr));
+  m_disc->SetPhysicalDevice(true);
+  g_settings.cdrom_physical_readahead_sectors = 32;
+  CDROM::UpdateReadaheadSectors();
+  ASSERT_EQ(CDROMAsyncReader::GetReadaheadCount(), 32u);
+
+  // The seek waits for the first sector, then GetlocP waits for the second, which fails.
+  m_disc->read_delay_ms = 5;
+  m_disc->fail_lba = CDImage::Position{0, 3, 1}.ToLBA();
+  ASSERT_EQ(Command(0x02, {0x00, 0x03, 0x00}).cause, INT_ACK);
+  ASSERT_EQ(Command(0x15).cause, INT_ACK);
+  const std::optional<Response> complete = WaitForInterrupt(Seconds(2.0));
+  ASSERT_TRUE(complete.has_value());
+  EXPECT_EQ(complete->cause, INT_COMPLETE);
+  Run(Milliseconds(20));
+  ASSERT_EQ(Command(0x11).cause, INT_ACK);
+
+  // Give a wrongly resumed worker time to read more.
+  Timer::NanoSleep(UINT64_C(100000000));
+  EXPECT_EQ(CDROMAsyncReader::GetBufferedSectorCount(), 2u);
+
+  m_disc->read_delay_ms = 0;
   g_settings.cdrom_physical_readahead_sectors = 0;
   CDROM::UpdateReadaheadSectors();
   CDROMAsyncReader::ProcessShutdown();

@@ -244,7 +244,9 @@ bool CDROMAsyncReader::ReadSectorUncached(CDImage::LBA lba, CDImage::SubChannelQ
 
   std::unique_lock lock(s_locals.mutex);
 
-  // wait until the read thread is idle
+  // Pause readahead, so we only wait for the sector or seek in progress, not for the whole buffer to fill.
+  const bool was_reading_ahead = s_locals.can_readahead;
+  s_locals.can_readahead = false;
   s_locals.notify_read_complete_cv.wait(lock, []() { return !s_locals.is_reading; });
 
   // read while the lock is held so it has to wait
@@ -253,9 +255,23 @@ bool CDROMAsyncReader::ReadSectorUncached(CDImage::LBA lba, CDImage::SubChannelQ
   if (!s_locals.media->Seek(prev_lba)) [[unlikely]]
   {
     ERROR_LOG("Failed to re-seek to cached position {}", prev_lba);
-    s_locals.can_readahead = false;
+    return result;
   }
 
+  // Resume readahead, unless the worker stopped on a failed seek or read while we were waiting.
+  if (!was_reading_ahead)
+    return result;
+  if (s_locals.seek_error)
+    return result;
+
+  // A failed read doesn't advance the position, so resuming would read the same sector again.
+  const u32 last_slot =
+    (s_locals.buffer_back + static_cast<u32>(s_locals.buffers.size()) - 1) % static_cast<u32>(s_locals.buffers.size());
+  if (s_locals.buffer_count.load(std::memory_order_relaxed) > 0 && !s_locals.buffers[last_slot].result)
+    return result;
+
+  s_locals.can_readahead = true;
+  s_locals.do_read_cv.notify_one();
   return result;
 }
 
@@ -412,12 +428,11 @@ void CDROMAsyncReader::CancelReadahead()
 
   std::unique_lock lock(s_locals.mutex);
 
-  // wait until the read thread is idle
+  // Stop readahead first, so we only wait for the sector or seek in progress, not for the whole buffer to fill.
+  s_locals.can_readahead = false;
   s_locals.notify_read_complete_cv.wait(
     lock, []() { return !s_locals.is_reading && !s_locals.next_position_set.load(std::memory_order_relaxed); });
 
-  // prevent it from doing any more when it re-acquires the lock
-  s_locals.can_readahead = false;
   EmptyBuffers();
 }
 
@@ -448,6 +463,9 @@ void CDROMAsyncReader::WorkerThreadEntryPoint()
         s_locals.next_position_set.store(false, std::memory_order_release);
         s_locals.seek_error = false;
         s_locals.is_reading = true;
+
+        // Set before unlocking, so a cancel during the seek can clear it.
+        s_locals.can_readahead = true;
         lock.unlock();
 
         // seek without lock held in case it takes time
@@ -468,12 +486,17 @@ void CDROMAsyncReader::WorkerThreadEntryPoint()
           // add the error result, and don't try to read ahead
           WARNING_LOG("Seek to LBA {} failed", seek_location);
           s_locals.seek_error = true;
+          s_locals.can_readahead = false;
           s_locals.notify_read_complete_cv.notify_one();
           break;
         }
 
-        // go go read ahead!
-        s_locals.can_readahead = true;
+        // was readahead cancelled or paused while we were seeking?
+        if (!s_locals.can_readahead)
+        {
+          s_locals.notify_read_complete_cv.notify_one();
+          break;
+        }
       }
 
       if (!s_locals.can_readahead)
@@ -489,6 +512,10 @@ void CDROMAsyncReader::WorkerThreadEntryPoint()
           // a seek request came in while we're reading, so bail out
           break;
         }
+
+        // readahead was cancelled or paused after the last sector
+        if (!s_locals.can_readahead)
+          break;
 
         // stop reading if we hit the end or get an error
         if (!ReadSectorIntoBuffer(lock))
