@@ -55176,9 +55176,6 @@ SLES-00501:
   saveName: "Extreme Snow Break (Europe)"
   controllers:
     - DigitalController
-  settings:
-    dmaMaxSliceTicks: 10 # Very sensitive to DMA timing, otherwise polygon flicker.
-    dmaHaltTicks: 100 # CPU needs to run significantly faster than DMA.
   metadata:
     publisher: "Microids"
     developer: "Virtual Studio"
@@ -55198,9 +55195,6 @@ SLED-01193:
   saveName: "Extreme Snow Break (Europe) (Demo)"
   metadata:
     genre: "** DEMO **"
-  settings:
-    dmaMaxSliceTicks: 10 # Very sensitive to DMA timing, otherwise polygon flicker.
-    dmaHaltTicks: 100 # CPU needs to run significantly faster than DMA.
 PCPX-96178:
   name: "e-Jump (Disc 1)"
   localizedName: "ｅジャンプ (DISC 1)"
