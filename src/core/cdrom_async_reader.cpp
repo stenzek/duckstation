@@ -219,7 +219,11 @@ void CDROMAsyncReader::QueueReadSector(CDImage::LBA lba)
         s_locals.buffer_front.store(next_buffer, std::memory_order_relaxed);
         s_locals.buffer_count.store(buffer_count - offset, std::memory_order_relaxed);
         s_locals.can_readahead = true;
-        s_locals.do_read_cv.notify_one();
+
+        // A worker that's mid-read isn't waiting, and will see the free slots when it finishes.
+        if (!s_locals.is_reading)
+          s_locals.do_read_cv.notify_one();
+
         return;
       }
     }
@@ -361,7 +365,9 @@ bool CDROMAsyncReader::ReadSectorIntoBuffer(std::unique_lock<Threading::Mutex>& 
 
   // Release, because the core thread reads the sector without the lock once it sees the new count.
   s_locals.buffer_count.store(s_locals.buffer_count.load(std::memory_order_relaxed) + 1, std::memory_order_release);
-  s_locals.notify_read_complete_cv.notify_all();
+
+  // Only the core thread waits for reads.
+  s_locals.notify_read_complete_cv.notify_one();
   return read_result;
 }
 
@@ -462,7 +468,7 @@ void CDROMAsyncReader::WorkerThreadEntryPoint()
           // add the error result, and don't try to read ahead
           WARNING_LOG("Seek to LBA {} failed", seek_location);
           s_locals.seek_error = true;
-          s_locals.notify_read_complete_cv.notify_all();
+          s_locals.notify_read_complete_cv.notify_one();
           break;
         }
 
