@@ -65,24 +65,6 @@ enum class SCSIReadMode : u8
   cmd[11] = 0;
 }
 
-[[maybe_unused]] static void FillSCSISetSpeedCommand(u8 cmd[SCSI_CMD_LENGTH], u32 speed_multiplier)
-{
-  DebugAssert(speed_multiplier > 0);
-
-  cmd[0] = 0xDA; // SET CD-ROM SPEED
-  cmd[1] = 0x00;
-  cmd[2] = Truncate8(speed_multiplier - 1);
-  cmd[3] = 0x00;
-  cmd[4] = 0x00;
-  cmd[5] = 0x00;
-  cmd[6] = 0x00;
-  cmd[7] = 0x00;
-  cmd[8] = 0x00;
-  cmd[9] = 0x00;
-  cmd[10] = 0x00;
-  cmd[11] = 0x00;
-}
-
 [[maybe_unused]] static constexpr u32 SCSIReadCommandOutputSize(SCSIReadMode mode)
 {
   switch (mode)
@@ -230,7 +212,6 @@ private:
   std::optional<u32> DoSCSICommand(u8 cmd[SCSI_CMD_LENGTH], std::span<u8> out_buffer);
   std::optional<u32> DoSCSIRead(LBA lba, SCSIReadMode read_mode);
   bool DoRawRead(LBA lba);
-  bool DoSetSpeed(u32 speed_multiplier);
 
   bool ReadSectorToBuffer(LBA lba);
   bool DetermineReadMode(bool try_sptd);
@@ -514,13 +495,6 @@ std::optional<u32> CDImageDeviceWin32::DoSCSIRead(LBA lba, SCSIReadMode read_mod
 
   const u32 size = SCSIReadCommandOutputSize(read_mode);
   return DoSCSICommand(cmd, std::span<u8>(m_buffer.data(), size));
-}
-
-bool CDImageDeviceWin32::DoSetSpeed(u32 speed_multiplier)
-{
-  u8 cmd[SCSI_CMD_LENGTH];
-  FillSCSISetSpeedCommand(cmd, speed_multiplier);
-  return DoSCSICommand(cmd, {}).has_value();
 }
 
 bool CDImageDeviceWin32::DoRawRead(LBA lba)
