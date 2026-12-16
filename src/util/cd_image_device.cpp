@@ -169,8 +169,9 @@ enum class SCSIReadMode : u8
 
 [[maybe_unused]] static u32 GetReadSpeedMultiplier()
 {
-  // 8x by default. A good balance between readahead and spinning up way too high. 0 leaves the drive speed alone.
-  return Core::GetBaseUIntSettingValue(Settings::CDROM_SECTION_NAME, "HostReadSpeed", 8);
+  // 0 leaves the drive speed alone. Some drives seek much slower at 8x than at 4x, which is still twice the PS1 speed.
+  return Core::GetBaseUIntSettingValue(Settings::CDROM_SECTION_NAME, "HostReadSpeed",
+                                       Settings::DEFAULT_CDROM_HOST_READ_SPEED);
 }
 
 #if defined(_WIN32)

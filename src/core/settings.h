@@ -749,6 +749,7 @@ struct Settings : public GPUSettings
 
   static constexpr u8 DEFAULT_CDROM_READAHEAD_SECTORS = 8;
   static constexpr u8 DEFAULT_CDROM_PHYSICAL_READAHEAD_SECTORS = 32;
+  static constexpr u32 DEFAULT_CDROM_HOST_READ_SPEED = 4;
   static constexpr u32 DEFAULT_CDROM_MAX_SEEK_SPEEDUP_CYCLES = 30000;
   static constexpr u32 DEFAULT_CDROM_MAX_READ_SPEEDUP_CYCLES = 30000;
   static constexpr CDROMMechaconVersion DEFAULT_CDROM_MECHACON_VERSION = CDROMMechaconVersion::VC1A;

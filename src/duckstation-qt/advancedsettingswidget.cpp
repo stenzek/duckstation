@@ -110,7 +110,7 @@ AdvancedSettingsWidget::AdvancedSettingsWidget(SettingsWindow* dialog, QWidget* 
     connect(m_ui.showDebugMenu, &QCheckBox::checkStateChanged, this,
             &AdvancedSettingsWidget::onShowDebugOptionsStateChanged);
     SettingWidgetBinder::BindWidgetToIntSetting(sif, m_ui.cdromHostReadSpeed, Settings::CDROM_SECTION_NAME,
-                                                "HostReadSpeed", 8);
+                                                "HostReadSpeed", Settings::DEFAULT_CDROM_HOST_READ_SPEED);
     SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.cdromIgnoreHostSubcode, Settings::CDROM_SECTION_NAME,
                                                  "IgnoreHostSubcode", false);
 
@@ -121,7 +121,7 @@ AdvancedSettingsWidget::AdvancedSettingsWidget(SettingsWindow* dialog, QWidget* 
     dialog->registerWidgetHelp(m_ui.showDebugMenu, tr("Show Debug Menu"), tr("Unchecked"),
                                tr("Shows a debug menu bar with additional statistics and quick settings."));
     dialog->registerWidgetHelp(
-      m_ui.cdromHostReadSpeed, tr("Physical Disc Drive Speed"), tr("8x"),
+      m_ui.cdromHostReadSpeed, tr("Physical Disc Drive Speed"), tr("%1x").arg(Settings::DEFAULT_CDROM_HOST_READ_SPEED),
       tr("Sets the speed of the host drive when using physical discs. Higher speeds can reduce stutter, but make the "
          "drive louder. Set to \"Don't Change\" to leave the drive at its own speed. Not all drives support this."));
     dialog->registerWidgetHelp(
