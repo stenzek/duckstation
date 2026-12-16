@@ -1868,8 +1868,7 @@ CDImage::LBA CDROM::GetNextSectorToBeRead()
   if (!IsReadingOrPlaying() && !IsSeeking())
     return s_state.current_lba;
 
-  CDROMAsyncReader::WaitForReadToComplete();
-  return CDROMAsyncReader::GetLastReadSector();
+  return s_state.requested_lba;
 }
 
 void CDROM::BeginCommand(Command command)
