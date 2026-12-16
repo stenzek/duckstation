@@ -636,6 +636,7 @@ TRANSLATE_NOOP("FullscreenUI", "Per-game controller configuration initialized wi
 TRANSLATE_NOOP("FullscreenUI", "Performance enhancement - jumps directly between blocks instead of returning to the dispatcher.");
 TRANSLATE_NOOP("FullscreenUI", "Perspective Correct Colors");
 TRANSLATE_NOOP("FullscreenUI", "Perspective Correct Textures");
+TRANSLATE_NOOP("FullscreenUI", "Physical Disc Readahead");
 TRANSLATE_NOOP("FullscreenUI", "Pin to OSD");
 TRANSLATE_NOOP("FullscreenUI", "Pinky Pals");
 TRANSLATE_NOOP("FullscreenUI", "PlayStation");
@@ -811,6 +812,7 @@ TRANSLATE_NOOP("FullscreenUI", "Session: {}");
 TRANSLATE_NOOP("FullscreenUI", "Set Cover Image");
 TRANSLATE_NOOP("FullscreenUI", "Sets a threshold for discarding precise values when exceeded. May help with glitches in some games.");
 TRANSLATE_NOOP("FullscreenUI", "Sets a threshold for discarding the emulated depth buffer. May help in some games.");
+TRANSLATE_NOOP("FullscreenUI", "Sets how many sectors are read ahead when using physical discs, in place of Readahead Sectors. A larger buffer hides pauses in the drive without increasing its speed.");
 TRANSLATE_NOOP("FullscreenUI", "Sets the custom scale percentage for achievement notifications.");
 TRANSLATE_NOOP("FullscreenUI", "Sets the custom scale percentage for challenge/progress indicators.");
 TRANSLATE_NOOP("FullscreenUI", "Sets the fast forward speed. It is not guaranteed that this speed will be reached on all systems.");

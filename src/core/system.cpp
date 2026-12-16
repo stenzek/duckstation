@@ -5467,8 +5467,11 @@ void System::CheckForSettingsChanges(const Settings& old_settings)
       InterruptExecution();
     }
 
-    if (g_settings.cdrom_readahead_sectors != old_settings.cdrom_readahead_sectors)
-      CDROM::SetReadaheadSectors(g_settings.cdrom_readahead_sectors);
+    if (g_settings.cdrom_readahead_sectors != old_settings.cdrom_readahead_sectors ||
+        g_settings.cdrom_physical_readahead_sectors != old_settings.cdrom_physical_readahead_sectors)
+    {
+      CDROM::UpdateReadaheadSectors();
+    }
 
     if (g_settings.debug_window_visibility != old_settings.debug_window_visibility)
       SPU::UpdateDebugEnabled();

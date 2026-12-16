@@ -440,17 +440,15 @@ struct Settings : public GPUSettings
   bool achievements_sound_effects : 1 = true;
   bool achievements_prefetch_badges : 1 = DEFAULT_ACHIEVEMENT_BADGE_PREFETCH;
 
-  u16 rewind_buffer_size_mb = DEFAULT_REWIND_BUFFER_SIZE_MB;
-  u8 runahead_frames = 0;
-
-  u8 cdrom_readahead_sectors = DEFAULT_CDROM_READAHEAD_SECTORS;
-  CDROMMechaconVersion cdrom_mechacon_version = DEFAULT_CDROM_MECHACON_VERSION;
-
+  u32 cdrom_max_seek_speedup_cycles = DEFAULT_CDROM_MAX_SEEK_SPEEDUP_CYCLES;
+  u32 cdrom_max_read_speedup_cycles = DEFAULT_CDROM_MAX_READ_SPEEDUP_CYCLES;
   u8 cdrom_read_speedup = 1;
   u8 cdrom_seek_speedup = 1;
   u8 cdrom_cd_audio_volume = 100;
-  u32 cdrom_max_seek_speedup_cycles = DEFAULT_CDROM_MAX_SEEK_SPEEDUP_CYCLES;
-  u32 cdrom_max_read_speedup_cycles = DEFAULT_CDROM_MAX_READ_SPEEDUP_CYCLES;
+  CDROMMechaconVersion cdrom_mechacon_version = DEFAULT_CDROM_MECHACON_VERSION;
+
+  u16 rewind_buffer_size_mb = DEFAULT_REWIND_BUFFER_SIZE_MB;
+  u8 runahead_frames = 0;
 
   DisplayScreenshotFormat display_screenshot_format = DEFAULT_DISPLAY_SCREENSHOT_FORMAT;
   u8 display_screenshot_quality = DEFAULT_DISPLAY_SCREENSHOT_QUALITY;
@@ -493,6 +491,9 @@ struct Settings : public GPUSettings
   MultitapMode multitap_mode = DEFAULT_MULTITAP_MODE;
 
   PIODeviceType pio_device_type = DEFAULT_PIO_DEVICE_TYPE;
+
+  u8 cdrom_readahead_sectors = DEFAULT_CDROM_READAHEAD_SECTORS;
+  u8 cdrom_physical_readahead_sectors = DEFAULT_CDROM_PHYSICAL_READAHEAD_SECTORS;
 
   AudioBackend audio_backend = AudioStream::DEFAULT_BACKEND;
   u8 audio_sound_effect_volume = 100;
@@ -747,6 +748,7 @@ struct Settings : public GPUSettings
   static constexpr u32 MAX_CPU_OVERCLOCK_PERCENT = 5000;
 
   static constexpr u8 DEFAULT_CDROM_READAHEAD_SECTORS = 8;
+  static constexpr u8 DEFAULT_CDROM_PHYSICAL_READAHEAD_SECTORS = 32;
   static constexpr u32 DEFAULT_CDROM_MAX_SEEK_SPEEDUP_CYCLES = 30000;
   static constexpr u32 DEFAULT_CDROM_MAX_READ_SPEEDUP_CYCLES = 30000;
   static constexpr CDROMMechaconVersion DEFAULT_CDROM_MECHACON_VERSION = CDROMMechaconVersion::VC1A;

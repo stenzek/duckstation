@@ -190,13 +190,30 @@
        </widget>
       </item>
       <item row="1" column="0">
+       <widget class="QLabel" name="cdromPhysicalReadaheadSectorsLabel">
+        <property name="text">
+         <string>Physical Disc Readahead:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="1">
+       <widget class="QSpinBox" name="cdromPhysicalReadaheadSectors">
+        <property name="suffix">
+         <string> sectors</string>
+        </property>
+        <property name="maximum">
+         <number>64</number>
+        </property>
+       </widget>
+      </item>
+      <item row="2" column="0">
        <widget class="QLabel" name="cdromHostReadSpeedLabel">
         <property name="text">
          <string>Physical Disc Drive Speed:</string>
         </property>
        </widget>
       </item>
-      <item row="1" column="1">
+      <item row="2" column="1">
        <widget class="QSpinBox" name="cdromHostReadSpeed">
         <property name="specialValueText">
          <string>Don't Change</string>
@@ -209,7 +226,7 @@
         </property>
        </widget>
       </item>
-      <item row="2" column="0" colspan="2">
+      <item row="3" column="0" colspan="2">
        <layout class="QGridLayout" name="gridLayout">
         <item row="0" column="1">
          <widget class="QCheckBox" name="cdromIgnoreHostSubcode">

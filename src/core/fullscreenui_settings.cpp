@@ -6921,6 +6921,13 @@ void FullscreenUI::DrawAdvancedSettingsPage()
     Settings::CDROM_SECTION_NAME, "ReadaheadSectors", Settings::DEFAULT_CDROM_READAHEAD_SECTORS, 0, 32,
     FSUI_CSTR("%d sectors"));
 
+  DrawIntRangeSetting(bsi, FSUI_VSTR("Physical Disc Readahead"),
+                      FSUI_VSTR("Sets how many sectors are read ahead when using physical discs, in place of "
+                                "Readahead Sectors. A larger buffer hides pauses in the drive without increasing its "
+                                "speed."),
+                      Settings::CDROM_SECTION_NAME, "PhysicalReadaheadSectors",
+                      Settings::DEFAULT_CDROM_PHYSICAL_READAHEAD_SECTORS, 0, 64, FSUI_CSTR("%d sectors"));
+
   DrawIntSpinBoxSetting(bsi, FSUI_VSTR("Maximum Seek Speedup Cycles"),
                         FSUI_VSTR("Sets the minimum delay for the 'Maximum' seek speedup level."),
                         Settings::CDROM_SECTION_NAME, "MaxSeekSpeedupCycles",

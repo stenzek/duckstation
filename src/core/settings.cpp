@@ -655,6 +655,8 @@ void Settings::Serialize(SettingsAccessor& intf)
 
   INT_SETTING(cdrom_readahead_sectors, CDROM_SECTION_NAME, "ReadaheadSectors", DEFAULT_CDROM_READAHEAD_SECTORS,
               SettingFlags::NoCopy);
+  INT_SETTING(cdrom_physical_readahead_sectors, CDROM_SECTION_NAME, "PhysicalReadaheadSectors",
+              DEFAULT_CDROM_PHYSICAL_READAHEAD_SECTORS, SettingFlags::NoCopy);
   ENUM_SETTING(cdrom_mechacon_version, CDROM_SECTION_NAME, "MechaconVersion", DEFAULT_CDROM_MECHACON_VERSION,
                &ParseCDROMMechVersionName, SettingFlags::NoCopy);
   BOOL_SETTING(cdrom_region_check, CDROM_SECTION_NAME, "RegionCheck", false, SettingFlags::NoCopy);

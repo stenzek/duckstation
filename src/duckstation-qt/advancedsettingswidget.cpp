@@ -91,6 +91,9 @@ AdvancedSettingsWidget::AdvancedSettingsWidget(SettingsWindow* dialog, QWidget* 
 
   SettingWidgetBinder::BindWidgetToIntSetting(sif, m_ui.cdromReadaheadSectors, Settings::CDROM_SECTION_NAME,
                                               "ReadaheadSectors", Settings::DEFAULT_CDROM_READAHEAD_SECTORS);
+  SettingWidgetBinder::BindWidgetToIntSetting(sif, m_ui.cdromPhysicalReadaheadSectors, Settings::CDROM_SECTION_NAME,
+                                              "PhysicalReadaheadSectors",
+                                              Settings::DEFAULT_CDROM_PHYSICAL_READAHEAD_SECTORS);
 
   // These are only read from the global settings, so can't be overridden per-game.
   if (!dialog->isPerGameSettings())
@@ -160,6 +163,11 @@ AdvancedSettingsWidget::AdvancedSettingsWidget(SettingsWindow* dialog, QWidget* 
     m_ui.cdromReadaheadSectors, tr("Readahead Sectors"),
     tr("%n sectors", nullptr, Settings::DEFAULT_CDROM_READAHEAD_SECTORS),
     tr("Reduces hitches in emulation by reading/decompressing CD data asynchronously on a worker thread."));
+  dialog->registerWidgetHelp(
+    m_ui.cdromPhysicalReadaheadSectors, tr("Physical Disc Readahead"),
+    tr("%n sectors", nullptr, Settings::DEFAULT_CDROM_PHYSICAL_READAHEAD_SECTORS),
+    tr("Sets how many sectors are read ahead when using physical discs, in place of Readahead Sectors. A larger "
+       "buffer hides pauses in the drive without increasing its speed."));
 }
 
 AdvancedSettingsWidget::~AdvancedSettingsWidget() = default;

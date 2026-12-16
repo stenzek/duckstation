@@ -985,6 +985,8 @@ bool CDROM::InsertMedia(std::unique_ptr<CDImage>& media, DiscRegion region, std:
 
   s_state.subq_replacement = std::move(subq);
   s_state.disc_region = region;
+  CDROMAsyncReader::SetReadaheadSectors(media->IsPhysicalDevice() ? g_settings.cdrom_physical_readahead_sectors :
+                                                                    g_settings.cdrom_readahead_sectors);
   CDROMAsyncReader::SetMedia(std::move(media));
   SetHoldPosition(0, 0);
 
@@ -1115,8 +1117,11 @@ TinyString CDROM::LBAToMSFString(CDImage::LBA lba)
   return TinyString::from_format("{:02d}:{:02d}:{:02d}", pos.minute, pos.second, pos.frame);
 }
 
-void CDROM::SetReadaheadSectors(u32 readahead_sectors)
+void CDROM::UpdateReadaheadSectors()
 {
+  const u32 readahead_sectors = (HasMedia() && GetMedia()->IsPhysicalDevice()) ?
+                                  g_settings.cdrom_physical_readahead_sectors :
+                                  g_settings.cdrom_readahead_sectors;
   if (CDROMAsyncReader::GetReadaheadCount() == readahead_sectors)
     return;
 
