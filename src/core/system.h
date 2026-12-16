@@ -114,12 +114,14 @@ enum : TickCount
   MASTER_CLOCK = 44100 * 0x300 // 33868800Hz or 33.8688MHz, also used as CPU clock
 };
 
+// IsValid() and IsValidOrInitializing() check ranges of this enum, keep the order.
 enum class State : u8
 {
   Shutdown,
   Starting,
   Running,
   Paused,
+  Resetting,
   Stopping,
 };
 

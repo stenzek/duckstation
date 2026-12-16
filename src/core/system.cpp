@@ -464,12 +464,12 @@ bool System::IsShutdown()
 
 bool System::IsValid()
 {
-  return s_state.state == State::Running || s_state.state == State::Paused;
+  return (s_state.state >= State::Running && s_state.state <= State::Resetting);
 }
 
 bool System::IsValidOrInitializing()
 {
-  return s_state.state == State::Starting || s_state.state == State::Running || s_state.state == State::Paused;
+  return (s_state.state >= State::Starting && s_state.state <= State::Resetting);
 }
 
 bool System::IsExecuting()
@@ -1718,6 +1718,21 @@ void System::ResetSystem()
   if (!IsValid())
     return;
 
+  // Leave the event callback and CPU dispatcher before applying patches or resetting devices.
+  if (s_state.system_executing)
+  {
+    // Paused inside the callback (frame step, or a pause earlier in this pump). Resume like FrameStep() does, so the
+    // system pauses again at the end of the first frame after the reset.
+    if (IsPaused())
+    {
+      s_state.frame_step_request = true;
+      PauseSystem(false);
+    }
+
+    s_state.state = State::Resetting;
+    return;
+  }
+
   SaveUndoLoadState();
   ClearMemorySaveStates(false, false);
 
@@ -1803,13 +1818,20 @@ void System::ResetSystem()
 
   PerformanceCounters::Reset();
   ResetThrottler();
-  InterruptExecution();
 }
 
 void System::PauseSystem(bool paused)
 {
   if (paused == IsPaused() || !IsValid())
     return;
+
+  // Pausing now would drop the pending reset. Instead, borrow frame stepping: the reset runs,
+  // then the system pauses at the end of the next frame.
+  if (s_state.state == State::Resetting)
+  {
+    s_state.frame_step_request = true;
+    return;
+  }
 
   // Stay at the current state, the hotkey has to be pressed again after resuming.
   if (paused)
@@ -2361,6 +2383,13 @@ void System::Execute()
           CPU::Execute();
 
         s_state.system_executing = false;
+        continue;
+      }
+
+      case State::Resetting:
+      {
+        s_state.state = State::Running;
+        ResetSystem();
         continue;
       }
 
