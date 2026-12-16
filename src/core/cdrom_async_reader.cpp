@@ -429,9 +429,10 @@ void CDROMAsyncReader::CancelReadahead()
   std::unique_lock lock(s_locals.mutex);
 
   // Stop readahead first, so we only wait for the sector or seek in progress, not for the whole buffer to fill.
+  // A seek that hasn't started yet is dropped, because its buffers would be thrown away anyway.
   s_locals.can_readahead = false;
-  s_locals.notify_read_complete_cv.wait(
-    lock, []() { return !s_locals.is_reading && !s_locals.next_position_set.load(std::memory_order_relaxed); });
+  s_locals.next_position_set.store(false, std::memory_order_relaxed);
+  s_locals.notify_read_complete_cv.wait(lock, []() { return !s_locals.is_reading; });
 
   EmptyBuffers();
 }
