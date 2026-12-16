@@ -139,6 +139,7 @@ bool CDImageM3u::SwitchSubImage(u32 index, Error* error)
   }
 
   CopyTOC(new_image.get());
+  m_is_physical_device = new_image->IsPhysicalDevice();
   m_current_image = std::move(new_image);
   m_current_image_index = index;
   if (!Seek(1, Position{0, 0, 0}))

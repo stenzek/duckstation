@@ -215,6 +215,7 @@ public:
 
   // Accessors.
   const std::string& GetPath() const { return m_path; }
+  bool IsPhysicalDevice() const { return m_is_physical_device; }
   LBA GetPositionOnDisc() const { return m_position_on_disc; }
   Position GetMSFPositionOnDisc() const { return Position::FromLBA(m_position_on_disc); }
   LBA GetPositionInTrack() const { return m_position_in_track; }
@@ -305,6 +306,7 @@ protected:
 
   std::string m_path;
   u32 m_lba_count = 0;
+  bool m_is_physical_device = false;
 
   std::vector<Track> m_tracks;
   std::vector<Index> m_indices;

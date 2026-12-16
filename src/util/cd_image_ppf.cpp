@@ -92,6 +92,7 @@ bool CDImagePPF::Open(const char* path, std::unique_ptr<CDImage> parent_image, E
 
   // copy all the stuff from the parent image
   m_path = parent_image->GetPath();
+  m_is_physical_device = parent_image->IsPhysicalDevice();
   m_tracks = parent_image->GetTracks();
   m_indices = parent_image->GetIndices();
   m_parent_image = std::move(parent_image);

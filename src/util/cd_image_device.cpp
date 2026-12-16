@@ -260,6 +260,7 @@ bool CDImageDeviceWin32::Open(const char* path, Error* error)
   bool try_sptd = true;
 
   m_path = path;
+  m_is_physical_device = true;
   m_hDevice = CreateFileA(path, GENERIC_READ | GENERIC_WRITE, FILE_SHARE_READ | FILE_SHARE_WRITE, nullptr,
                           OPEN_EXISTING, 0, NULL);
   if (m_hDevice == INVALID_HANDLE_VALUE)
@@ -751,6 +752,7 @@ CDImageDeviceLinux::~CDImageDeviceLinux()
 bool CDImageDeviceLinux::Open(const char* filename, Error* error)
 {
   m_path = filename;
+  m_is_physical_device = true;
 
   m_fd = open(filename, O_RDONLY);
   if (m_fd < 0)
@@ -1245,6 +1247,7 @@ CDImageDeviceMacOS::~CDImageDeviceMacOS()
 bool CDImageDeviceMacOS::Open(const char* filename, Error* error)
 {
   m_path = filename;
+  m_is_physical_device = true;
 
   m_fd = open(filename, O_RDONLY);
   if (m_fd < 0)
