@@ -729,7 +729,6 @@ private:
   std::optional<u32> DoSCSICommand(u8 cmd[SCSI_CMD_LENGTH], std::span<u8> out_buffer);
   std::optional<u32> DoSCSIRead(LBA lba, SCSIReadMode read_mode);
   bool DoRawRead(LBA lba);
-  bool DoSetSpeed(u32 speed_multiplier);
 
   int m_fd = -1;
   LBA m_current_lba = ~static_cast<LBA>(0);
@@ -762,7 +761,7 @@ bool CDImageDeviceLinux::Open(const char* filename, Error* error)
   }
 
   if (const u32 read_speed = GetReadSpeedMultiplier();
-      read_speed > 0 && !DoSetSpeed(read_speed) && ioctl(m_fd, CDROM_SELECT_SPEED, static_cast<int>(read_speed)) != 0)
+      read_speed > 0 && ioctl(m_fd, CDROM_SELECT_SPEED, static_cast<int>(read_speed)) != 0)
   {
     WARNING_LOG("ioctl(CDROM_SELECT_SPEED) failed: {}", errno);
   }
@@ -997,13 +996,6 @@ std::optional<u32> CDImageDeviceLinux::DoSCSIRead(LBA lba, SCSIReadMode read_mod
 
   const u32 size = SCSIReadCommandOutputSize(read_mode);
   return DoSCSICommand(cmd, std::span<u8>(m_buffer.data(), size));
-}
-
-bool CDImageDeviceLinux::DoSetSpeed(u32 speed_multiplier)
-{
-  u8 cmd[SCSI_CMD_LENGTH];
-  FillSCSISetSpeedCommand(cmd, speed_multiplier);
-  return DoSCSICommand(cmd, {}).has_value();
 }
 
 bool CDImageDeviceLinux::DoRawRead(LBA lba)
