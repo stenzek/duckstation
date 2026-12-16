@@ -274,6 +274,21 @@ public:
     AddLeadOutIndex();
   }
 
+  void SetPhysicalDevice(bool physical) { m_is_physical_device = physical; }
+
+  bool ReadSubChannelQ(SubChannelQ* subq, const Index& index, LBA lba_in_index) override
+  {
+    subq_reads++;
+    if (!CDImage::ReadSubChannelQ(subq, index, lba_in_index))
+      return false;
+    if (invalid_subq)
+      subq->crc ^= 1;
+    return true;
+  }
+
+  u32 subq_reads = 0;
+  bool invalid_subq = false;
+
 protected:
   bool ReadSectorFromIndex(void* buffer, const Index& index, LBA lba_in_index) override
   {
@@ -333,6 +348,7 @@ protected:
     ASSERT_TRUE(CDROM::Initialize(nullptr, DiscRegion::NonPS1, {}, {}, {}, nullptr));
 
     std::unique_ptr<CDImage> image = std::make_unique<TestDiscImage>(70 * CDImage::FRAMES_PER_MINUTE);
+    m_disc = static_cast<TestDiscImage*>(image.get());
     ASSERT_TRUE(CDROM::InsertMedia(image, DiscRegion::NTSC_U, {}, {}, {}, nullptr));
 
     // Let the motor spin up, and clear the shell open bit.
@@ -445,6 +461,7 @@ protected:
     }
   }
 
+  TestDiscImage* m_disc = nullptr;
   Settings m_old_settings;
   TimingEvent m_idle_event{"Test Idle", 1000000, 1000000, [](void*, TickCount) {}, nullptr};
   GlobalTicks m_command_time = 0;
@@ -520,6 +537,29 @@ TEST_F(CDROMControllerTest, SeekCompletes)
   ASSERT_TRUE(complete.has_value());
   EXPECT_EQ(complete->cause, INT_COMPLETE);
   EXPECT_EQ(complete->bytes.at(0), STAT_MOTOR_ON);
+}
+
+TEST_F(CDROMControllerTest, GetlocPDuringPhysicalSeek)
+{
+  const Response before = Command(0x11);
+  m_disc->SetPhysicalDevice(true);
+  ASSERT_EQ(Command(0x02, {0x60, 0x00, 0x00}).cause, INT_ACK);
+  ASSERT_EQ(Command(0x15).cause, INT_ACK);
+  const u32 reads = m_disc->subq_reads;
+  Run(Milliseconds(20));
+  const Response first = Command(0x11);
+  ASSERT_EQ(first.bytes.size(), 8u);
+  EXPECT_EQ(first.bytes[0], 0x01);
+  Run(Milliseconds(20));
+  EXPECT_NE(Command(0x11).bytes, first.bytes);
+  EXPECT_EQ(m_disc->subq_reads, reads);
+
+  // An invalid image SubQ must fall back to the last real position, even after multiple synthetic responses.
+  m_disc->SetPhysicalDevice(false);
+  m_disc->invalid_subq = true;
+  Run(Milliseconds(20));
+  EXPECT_EQ(Command(0x11).bytes, before.bytes);
+  EXPECT_EQ(m_disc->subq_reads, reads + 1);
 }
 
 // Hardware: a GetStat during a long seek means the seek's INT2 is never sent, but the seek still finishes.

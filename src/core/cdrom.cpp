@@ -331,7 +331,7 @@ static void StopMotor();
 static void BeginSeeking(bool logical, bool read_after_seek, bool play_after_seek);
 static void UpdateSubQPositionWhileSeeking();
 static void UpdateSubQPosition(bool update_logical);
-static void EnsureLastSubQValid();
+static CDImage::SubChannelQ GetLocPSubQ();
 static void SetHoldPosition(CDImage::LBA lba, CDImage::LBA subq_lba);
 static void ResetCurrentXAFile();
 static void ResetAudioDecoder();
@@ -2534,22 +2534,21 @@ void CDROM::ExecuteCommand(void*, TickCount ticks)
         else
           UpdateSubQPosition(false);
 
-        EnsureLastSubQValid();
+        const CDImage::SubChannelQ subq = GetLocPSubQ();
 
         DEV_COLOR_LOG(StrongOrange, "GetlocP    T{:02x} I{:02x} R[{:02x}:{:02x}:{:02x}] A[{:02x}:{:02x}:{:02x}]",
-                      s_state.last_subq.track_number_bcd, s_state.last_subq.index_number_bcd,
-                      s_state.last_subq.relative_minute_bcd, s_state.last_subq.relative_second_bcd,
-                      s_state.last_subq.relative_frame_bcd, s_state.last_subq.absolute_minute_bcd,
-                      s_state.last_subq.absolute_second_bcd, s_state.last_subq.absolute_frame_bcd);
+                      subq.track_number_bcd, subq.index_number_bcd, subq.relative_minute_bcd, subq.relative_second_bcd,
+                      subq.relative_frame_bcd, subq.absolute_minute_bcd, subq.absolute_second_bcd,
+                      subq.absolute_frame_bcd);
 
-        s_state.response_fifo.Push(s_state.last_subq.track_number_bcd);
-        s_state.response_fifo.Push(s_state.last_subq.index_number_bcd);
-        s_state.response_fifo.Push(s_state.last_subq.relative_minute_bcd);
-        s_state.response_fifo.Push(s_state.last_subq.relative_second_bcd);
-        s_state.response_fifo.Push(s_state.last_subq.relative_frame_bcd);
-        s_state.response_fifo.Push(s_state.last_subq.absolute_minute_bcd);
-        s_state.response_fifo.Push(s_state.last_subq.absolute_second_bcd);
-        s_state.response_fifo.Push(s_state.last_subq.absolute_frame_bcd);
+        s_state.response_fifo.Push(subq.track_number_bcd);
+        s_state.response_fifo.Push(subq.index_number_bcd);
+        s_state.response_fifo.Push(subq.relative_minute_bcd);
+        s_state.response_fifo.Push(subq.relative_second_bcd);
+        s_state.response_fifo.Push(subq.relative_frame_bcd);
+        s_state.response_fifo.Push(subq.absolute_minute_bcd);
+        s_state.response_fifo.Push(subq.absolute_second_bcd);
+        s_state.response_fifo.Push(subq.absolute_frame_bcd);
         SetInterrupt(Interrupt::ACK);
       }
 
@@ -3168,7 +3167,7 @@ void CDROM::UpdateSubQPositionWhileSeeking()
   DEV_LOG("Update position while seeking from {} to {} - {} ({:.2f})", s_state.seek_start_lba, s_state.seek_end_lba,
           current_lba, completed_frac);
 
-  s_state.last_subq_needs_update = (s_state.current_subq_lba != current_lba);
+  s_state.last_subq_needs_update |= (s_state.current_subq_lba != current_lba);
   s_state.current_subq_lba = current_lba;
   s_state.subq_lba_update_tick = System::GetGlobalTickCounter();
   s_state.subq_lba_update_carry = 0;
@@ -3254,10 +3253,21 @@ void CDROM::SetHoldPosition(CDImage::LBA lba, CDImage::LBA subq_lba)
   s_state.subq_lba_update_carry = 0;
 }
 
-void CDROM::EnsureLastSubQValid()
+CDImage::SubChannelQ CDROM::GetLocPSubQ()
 {
   if (!s_state.last_subq_needs_update)
-    return;
+    return s_state.last_subq;
+
+  // Don't move the physical drive away from the seek target or cache an interpolated position.
+  if (IsSeeking() && GetMedia()->IsPhysicalDevice())
+  {
+    CDImage::SubChannelQ generated;
+    if (!GetMedia()->GenerateSubChannelQ(&generated, s_state.current_subq_lba))
+      return s_state.last_subq;
+
+    const CDImage::SubChannelQ& subq = GetSectorSubQ(s_state.current_subq_lba, generated);
+    return subq.IsCRCValid() ? subq : s_state.last_subq;
+  }
 
   s_state.last_subq_needs_update = false;
 
@@ -3268,6 +3278,8 @@ void CDROM::EnsureLastSubQValid()
   const CDImage::SubChannelQ& subq = GetSectorSubQ(s_state.current_subq_lba, real_subq);
   if (subq.IsCRCValid())
     s_state.last_subq = subq;
+
+  return s_state.last_subq;
 }
 
 void CDROM::DoShellOpenComplete()
