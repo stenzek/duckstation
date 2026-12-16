@@ -3655,8 +3655,8 @@ ALWAYS_INLINE_RELEASE void GPU_HW::FinishPolygonDraw(const GPUBackendDrawCommand
     for (u32 i = 0; i < num_quad_vertices; i++)
       m_batch_vertex_ptr[i].z = depth;
     m_batch_vertex_ptr += num_quad_vertices;
-    m_batch_vertex_count += num_quad_vertices;
-    m_batch_vertex_space -= num_quad_vertices;
+    m_batch_vertex_count += Truncate16(num_quad_vertices);
+    m_batch_vertex_space -= Truncate16(num_quad_vertices);
   }
   else
   {
