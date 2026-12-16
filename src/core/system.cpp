@@ -2297,6 +2297,7 @@ void System::DestroySystem()
   s_state.exe_override = {};
   s_state.boot_mode = BootMode::None;
   s_state.vsync_mailbox_fallback = false;
+  s_state.frame_step_request = false;
 
   s_state.state = State::Shutdown;
 
