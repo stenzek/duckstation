@@ -51,6 +51,9 @@ void QueueReadSector(CDImage::LBA lba);
 bool WaitForReadToComplete();
 void WaitForIdle();
 
+/// Waits for the worker to finish its current read, then discards all buffered sectors.
+void CancelReadahead();
+
 /// Bypasses the sector cache and reads directly from the image.
 bool ReadSectorUncached(CDImage::LBA lba, CDImage::SubChannelQ* subq, SectorBuffer* data);
 

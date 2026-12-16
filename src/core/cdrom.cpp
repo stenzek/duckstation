@@ -3411,6 +3411,10 @@ void CDROM::DoSeekComplete()
     s_state.secondary_status.ClearActiveBits();
     SendAsyncErrorResponse(STAT_SEEK_ERROR, 0x04);
     s_state.last_sector_header_valid = false;
+
+    // A drive can return a bad sector, so make a retry read it again instead of reusing the buffered one.
+    if (GetMedia()->IsPhysicalDevice())
+      CDROMAsyncReader::CancelReadahead();
   }
 
   s_state.setloc_pending = false;

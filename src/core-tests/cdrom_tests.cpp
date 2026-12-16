@@ -3,6 +3,7 @@
 
 #include "core/cdrom.h"
 #include "core/cdrom.inl"
+#include "core/cdrom_async_reader.h"
 #include "core/cpu_core.h"
 #include "core/interrupt_controller.h"
 #include "core/settings.h"
@@ -18,6 +19,7 @@
 
 #include <algorithm>
 #include <array>
+#include <atomic>
 #include <cstring>
 #include <limits>
 #include <optional>
@@ -288,10 +290,16 @@ public:
 
   u32 subq_reads = 0;
   bool invalid_subq = false;
+  std::atomic<LBA> fail_lba{~static_cast<LBA>(0)};
 
 protected:
   bool ReadSectorFromIndex(void* buffer, const Index& index, LBA lba_in_index) override
   {
+    // Only fails once, so a second read of the same sector succeeds. Called from the async reader's worker thread.
+    LBA lba = index.start_lba_on_disc + lba_in_index;
+    if (fail_lba.compare_exchange_strong(lba, ~static_cast<LBA>(0)))
+      return false;
+
     std::memset(buffer, 0, index.file_sector_size);
     return true;
   }
@@ -560,6 +568,35 @@ TEST_F(CDROMControllerTest, GetlocPDuringPhysicalSeek)
   Run(Milliseconds(20));
   EXPECT_EQ(Command(0x11).bytes, before.bytes);
   EXPECT_EQ(m_disc->subq_reads, reads + 1);
+}
+
+// A physical drive can return a bad sector. Retrying the seek must read it again, not reuse the failed sector.
+TEST_F(CDROMControllerTest, SeekRetryRereadsPhysicalDisc)
+{
+  // The same-sector reuse only happens with the threaded reader.
+  ASSERT_TRUE(CDROMAsyncReader::ProcessStartup(nullptr));
+  m_disc->SetPhysicalDevice(true);
+  g_settings.cdrom_physical_readahead_sectors = 8;
+  CDROM::UpdateReadaheadSectors();
+  ASSERT_EQ(CDROMAsyncReader::GetReadaheadCount(), 8u);
+
+  m_disc->fail_lba = CDImage::Position{0, 3, 0}.ToLBA();
+  ASSERT_EQ(Command(0x02, {0x00, 0x03, 0x00}).cause, INT_ACK);
+  ASSERT_EQ(Command(0x15).cause, INT_ACK);
+  const std::optional<Response> failed = WaitForInterrupt(Seconds(2.0));
+  ASSERT_TRUE(failed.has_value());
+  EXPECT_EQ(failed->cause, INT_ERROR);
+
+  ASSERT_EQ(Command(0x02, {0x00, 0x03, 0x00}).cause, INT_ACK);
+  ASSERT_EQ(Command(0x15).cause, INT_ACK);
+  const std::optional<Response> retried = WaitForInterrupt(Seconds(2.0));
+  ASSERT_TRUE(retried.has_value());
+  EXPECT_EQ(retried->cause, INT_COMPLETE);
+
+  // Go back to the non-threaded reader before stopping the worker.
+  g_settings.cdrom_physical_readahead_sectors = 0;
+  CDROM::UpdateReadaheadSectors();
+  CDROMAsyncReader::ProcessShutdown();
 }
 
 // Hardware: a GetStat during a long seek means the seek's INT2 is never sent, but the seek still finishes.

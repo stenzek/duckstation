@@ -19,7 +19,6 @@ static void EmptyBuffers();
 static bool ReadSectorIntoBuffer(std::unique_lock<Threading::Mutex>& lock);
 static void ReadSectorNonThreaded(CDImage::LBA lba);
 static bool InternalReadSectorUncached(CDImage::LBA lba, CDImage::SubChannelQ* subq, SectorBuffer* data);
-static void CancelReadahead();
 
 static void WorkerThreadEntryPoint();
 
