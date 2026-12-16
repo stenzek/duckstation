@@ -5,7 +5,7 @@
 
 #include "common/types.h"
 
-inline constexpr u32 SHADER_CACHE_VERSION = 49;
+inline constexpr u32 SHADER_CACHE_VERSION = 50;
 
 // Used to tag opaque keys.
 enum class ShaderCacheKeyType : u16
