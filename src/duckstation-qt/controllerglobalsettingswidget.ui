@@ -439,6 +439,9 @@
      <layout class="QGridLayout" name="deviceListLayout">
       <item row="0" column="0" colspan="2">
        <widget class="QListView" name="deviceList">
+        <property name="class" stdset="0">
+         <string notr="true">flat</string>
+        </property>
         <property name="minimumSize">
          <size>
           <width>200</width>

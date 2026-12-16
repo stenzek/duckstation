@@ -626,6 +626,10 @@ QTabBar::tab:selected {
   background: $bg-active;
   color: $text-active;
 }
+QTabBar::tab:disabled {
+  background: $bg-disabled;
+  color: $text-disabled;
+}
 
 QProgressBar {
   border: none;
@@ -819,6 +823,11 @@ QTextBrowser {
   QComboBox:disabled {
     background-color: $card-disabled;
   }
+}
+
+.card-window QGroupBox QListView.flat {
+  background-color: transparent;
+  padding: 0;
 }
 
 // Checked tool buttons (e.g. page selectors) on cards share the card button colour so they stand out.
