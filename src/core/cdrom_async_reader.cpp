@@ -330,9 +330,12 @@ void CDROMAsyncReader::WaitForIdle()
   if (!IsReadaheadEnabled())
     return;
 
+  // The worker may have been told to read ahead but not woken up yet, so wait for it to finish.
   std::unique_lock lock(s_locals.mutex);
-  s_locals.notify_read_complete_cv.wait(
-    lock, []() { return (!s_locals.is_reading && !s_locals.next_position_set.load(std::memory_order_relaxed)); });
+  s_locals.notify_read_complete_cv.wait(lock, []() {
+    return (!s_locals.is_reading && !s_locals.can_readahead &&
+            !s_locals.next_position_set.load(std::memory_order_relaxed));
+  });
 }
 
 bool CDROMAsyncReader::IsReadaheadEnabled()
@@ -525,6 +528,7 @@ void CDROMAsyncReader::WorkerThreadEntryPoint()
 
       // readahead buffer is full or errored at this point
       s_locals.can_readahead = false;
+      s_locals.notify_read_complete_cv.notify_one();
       break;
     }
   }

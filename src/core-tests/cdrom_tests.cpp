@@ -668,6 +668,35 @@ TEST_F(CDROMControllerTest, GetlocPDoesNotResumeReadaheadAfterFailedRead)
   CDROMAsyncReader::ProcessShutdown();
 }
 
+// Waiting for the reader to be idle must include readahead that was restarted but hasn't begun yet.
+TEST_F(CDROMControllerTest, WaitForIdleWaitsForRestartedReadahead)
+{
+  ASSERT_TRUE(CDROMAsyncReader::ProcessStartup(nullptr));
+  m_disc->SetPhysicalDevice(true);
+  g_settings.cdrom_physical_readahead_sectors = 32;
+  CDROM::UpdateReadaheadSectors();
+  ASSERT_EQ(CDROMAsyncReader::GetReadaheadCount(), 32u);
+
+  m_disc->read_delay_ms = 1;
+  ASSERT_EQ(Command(0x02, {0x00, 0x03, 0x00}).cause, INT_ACK);
+  ASSERT_EQ(Command(0x15).cause, INT_ACK);
+  const std::optional<Response> complete = WaitForInterrupt(Seconds(2.0));
+  ASSERT_TRUE(complete.has_value());
+  EXPECT_EQ(complete->cause, INT_COMPLETE);
+  CDROMAsyncReader::WaitForIdle();
+  ASSERT_EQ(CDROMAsyncReader::GetBufferedSectorCount(), 32u);
+
+  // A buffer hit frees a slot and restarts readahead, which must finish before the reader counts as idle.
+  CDROMAsyncReader::QueueReadSector(CDROMAsyncReader::GetLastReadSector() + 1);
+  CDROMAsyncReader::WaitForIdle();
+  EXPECT_EQ(CDROMAsyncReader::GetBufferedSectorCount(), 32u);
+
+  m_disc->read_delay_ms = 0;
+  g_settings.cdrom_physical_readahead_sectors = 0;
+  CDROM::UpdateReadaheadSectors();
+  CDROMAsyncReader::ProcessShutdown();
+}
+
 // Hardware: a GetStat during a long seek means the seek's INT2 is never sent, but the seek still finishes.
 TEST_F(CDROMControllerTest, CommandDuringSeekSuppressesComplete)
 {
