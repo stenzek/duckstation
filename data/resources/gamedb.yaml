@@ -93963,6 +93963,10 @@ SLPS-00777:
   saveName: "Kyousouba Ikusei Simulation - Derby Stallion (Japan)"
   controllers:
     - DigitalController
+  traits:
+    - ForceRecompilerICache # Avoids hang at the end of races.
+  settings:
+    cpuOverclockPercent: 97 # Avoids hang at the end of races.
   metadata:
     publisher: "ASCII Entertainment"
     developer: "ParityBit"
@@ -93983,6 +93987,10 @@ SLPS-02299:
   saveName: "Kyousouba Ikusei Simulation - Derby Stallion 99 (Japan)"
   controllers:
     - DigitalController
+  traits:
+    - ForceRecompilerICache # Avoids hang at the end of races.
+  settings:
+    cpuOverclockPercent: 97 # Avoids hang at the end of races.
   metadata:
     publisher: "ASCII Entertainment"
     developer: "ParityBit"
