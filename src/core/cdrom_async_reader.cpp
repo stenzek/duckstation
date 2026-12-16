@@ -205,14 +205,16 @@ void CDROMAsyncReader::QueueReadSector(CDImage::LBA lba)
         return;
       }
 
-      // did we readahead to the correct sector?
-      const u32 next_buffer = (buffer_front + 1) % static_cast<u32>(s_locals.buffers.size());
-      if (buffer_count > 1 && s_locals.buffers[next_buffer].lba == lba)
+      // The worker sets the in-flight slot's LBA before unlocking, but only counts it once the read completes.
+      const u32 offset = lba - s_locals.buffers[buffer_front].lba;
+      const u32 slots = buffer_count + (s_locals.is_reading.load(std::memory_order_relaxed) ? 1u : 0u);
+      const u32 next_buffer = (buffer_front + offset) % static_cast<u32>(s_locals.buffers.size());
+      if (offset < slots && s_locals.buffers[next_buffer].lba == lba)
       {
         // great, don't need a seek, but still kick the thread to start reading ahead again
         DEBUG_LOG("Readahead buffer hit for sector {}", lba);
         s_locals.buffer_front.store(next_buffer, std::memory_order_release);
-        s_locals.buffer_count.fetch_sub(1, std::memory_order_release);
+        s_locals.buffer_count.fetch_sub(offset, std::memory_order_release);
         s_locals.can_readahead.store(true, std::memory_order_release);
         s_locals.do_read_cv.notify_one();
         return;
