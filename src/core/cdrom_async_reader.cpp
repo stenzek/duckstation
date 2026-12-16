@@ -117,6 +117,9 @@ void CDROMAsyncReader::ProcessShutdown()
   }
 
   s_locals.read_thread.Join();
+
+  // Clear the flag so the worker doesn't exit straight away if it's started again.
+  s_locals.shutdown_flag.store(false, std::memory_order_relaxed);
 }
 
 void CDROMAsyncReader::SetReadaheadSectors(u32 readahead_sectors)
