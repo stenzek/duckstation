@@ -234,6 +234,9 @@ void CDROMAsyncReader::QueueReadSector(CDImage::LBA lba)
   DEBUG_LOG("Readahead buffer miss, queueing seek to {}", lba);
   s_locals.next_position = lba;
   s_locals.next_position_set.store(true, std::memory_order_relaxed);
+
+  // Read ahead after the seek, unless readahead is paused or cancelled before then.
+  s_locals.can_readahead = true;
   s_locals.do_read_cv.notify_one();
 }
 
@@ -245,9 +248,11 @@ bool CDROMAsyncReader::ReadSectorUncached(CDImage::LBA lba, CDImage::SubChannelQ
   std::unique_lock lock(s_locals.mutex);
 
   // Pause readahead, so we only wait for the sector or seek in progress, not for the whole buffer to fill.
+  // A queued seek still runs first, so the checks below don't see the buffers it replaces.
   const bool was_reading_ahead = s_locals.can_readahead;
   s_locals.can_readahead = false;
-  s_locals.notify_read_complete_cv.wait(lock, []() { return !s_locals.is_reading; });
+  s_locals.notify_read_complete_cv.wait(
+    lock, []() { return !s_locals.is_reading && !s_locals.next_position_set.load(std::memory_order_relaxed); });
 
   // read while the lock is held so it has to wait
   const CDImage::LBA prev_lba = s_locals.media->GetPositionOnDisc();
@@ -467,9 +472,6 @@ void CDROMAsyncReader::WorkerThreadEntryPoint()
         s_locals.next_position_set.store(false, std::memory_order_release);
         s_locals.seek_error = false;
         s_locals.is_reading = true;
-
-        // Set before unlocking, so a cancel during the seek can clear it.
-        s_locals.can_readahead = true;
         lock.unlock();
 
         // seek without lock held in case it takes time
@@ -525,6 +527,10 @@ void CDROMAsyncReader::WorkerThreadEntryPoint()
         if (!ReadSectorIntoBuffer(lock))
           break;
       }
+
+      // go straight to a new seek, keeping the readahead that was queued with it
+      if (s_locals.next_position_set.load(std::memory_order_relaxed))
+        continue;
 
       // readahead buffer is full or errored at this point
       s_locals.can_readahead = false;
