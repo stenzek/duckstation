@@ -31,6 +31,9 @@ LOG_CHANNEL(CDImage);
 [[maybe_unused]] static constexpr u32 MAX_TRACK_NUMBER = 99;
 [[maybe_unused]] static constexpr u32 SCSI_CMD_LENGTH = 12;
 
+// Round 75 raw sectors per second (176.4 kB/s) up to match Linux's CDROM_SELECT_SPEED.
+[[maybe_unused]] static constexpr u32 CD_SPEED_1X_KBPS = 177;
+
 enum class SCSIReadMode : u8
 {
   None,
@@ -264,7 +267,7 @@ bool CDImageDeviceWin32::Open(const char* path, Error* error)
 
   if (const u32 read_speed = GetReadSpeedMultiplier(); read_speed > 0)
   {
-    const u32 read_speed_kbs = (DATA_SECTOR_SIZE * FRAMES_PER_SECOND * read_speed) / 1024;
+    const u32 read_speed_kbs = CD_SPEED_1X_KBPS * read_speed;
     CDROM_SET_SPEED set_speed = {CdromSetSpeed, static_cast<USHORT>(read_speed_kbs), 0, CdromDefaultRotation};
     if (!DeviceIoControl(m_hDevice, IOCTL_CDROM_SET_SPEED, &set_speed, sizeof(set_speed), nullptr, 0, nullptr, nullptr))
       WARNING_LOG("DeviceIoControl(IOCTL_CDROM_SET_SPEED) failed: {:08X}", GetLastError());
@@ -1440,7 +1443,7 @@ bool CDImageDeviceMacOS::ReadSectorFromIndex(void* buffer, const Index& index, L
 
 bool CDImageDeviceMacOS::DoSetSpeed(u32 speed_multiplier)
 {
-  const u16 speed = static_cast<u16>((FRAMES_PER_SECOND * RAW_SECTOR_SIZE * speed_multiplier) / 1024);
+  const u16 speed = static_cast<u16>(CD_SPEED_1X_KBPS * speed_multiplier);
   if (ioctl(m_fd, DKIOCCDSETSPEED, &speed) != 0)
   {
     ERROR_LOG("DKIOCCDSETSPEED for speed {} failed: {}", speed, errno);
