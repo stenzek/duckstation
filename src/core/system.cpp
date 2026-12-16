@@ -579,7 +579,12 @@ void System::UpdateOverclock(u32 old_numerator, u32 old_denominator, bool old_ac
   g_settings.cpu_overclock_active = old_active;
   Timers::SynchronizeSysClk();
   SPU::GeneratePendingSamples();
-  GPU::SynchronizeCRTC();
+
+  // When changing the clock from FrameDone(), the CRTC has already advanced to vblank.
+  // Pending DMA ticks could otherwise cause us to recursively invoke the CRTC event.
+  if (!TimingEvents::IsRunningEvents())
+    GPU::SynchronizeCRTC();
+
   g_settings.cpu_overclock_numerator = new_numerator;
   g_settings.cpu_overclock_denominator = new_denominator;
   g_settings.cpu_overclock_active = new_active;
