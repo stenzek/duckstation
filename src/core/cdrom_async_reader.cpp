@@ -28,7 +28,7 @@ struct Locals
 
   // Only the atomics are read without the mutex held, the rest are protected by it.
   CDImage::LBA next_position = 0;
-  std::atomic_bool next_position_set{false};
+
   bool shutdown_flag = false;
   bool readahead_enabled = false;
 
@@ -36,11 +36,12 @@ struct Locals
   bool can_readahead = false;
   bool seek_error = false;
 
-  std::atomic<u32> buffer_front{0};
-  u32 buffer_back = 0;
-  std::atomic<u32> buffer_count{0};
-
   std::vector<BufferSlot> buffers;
+  u32 buffer_back = 0;
+
+  ALIGN_TO_CACHE_LINE std::atomic<u32> buffer_front{0};
+  std::atomic<u32> buffer_count{0};
+  std::atomic_bool next_position_set{false};
 
   Threading::Mutex mutex;
   Threading::ConditionVariable do_read_cv;
@@ -49,7 +50,7 @@ struct Locals
   Threading::Thread read_thread;
 };
 
-ALIGN_TO_CACHE_LINE static Locals s_locals;
+static Locals s_locals;
 
 } // namespace CDROMAsyncReader
 
