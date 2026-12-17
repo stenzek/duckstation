@@ -188176,6 +188176,8 @@ SLPS-01455:
   controllers:
     - AnalogController
     - DigitalController
+  traits:
+    - ResetSPUOnGameStart # Doesn't clear reverb work area before re-enabling.
   metadata:
     publisher: "Bandai"
     developer: "Bandai"
