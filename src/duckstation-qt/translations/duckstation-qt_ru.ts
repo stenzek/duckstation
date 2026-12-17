@@ -12,6 +12,26 @@
         <translation>DuckStation</translation>
     </message>
     <message>
+        <source>Copy Version</source>
+        <translation>Скопировать версию</translation>
+    </message>
+    <message>
+        <source>&quot;PlayStation&quot; and &quot;PSX&quot; are registered trademarks of Sony Interactive Entertainment Europe Limited. This project is not affiliated in any way with Sony Interactive Entertainment.</source>
+        <translation>«PlayStation» и «PSX» являются зарегистрированными торговыми марками Sony Interactive Entertainment Europe Limited. Это программное обеспечение никак не связано с Sony Interactive Entertainment.</translation>
+    </message>
+    <message>
+        <source>Third-Party Notices</source>
+        <translation>Сведения о компонентах</translation>
+    </message>
+    <message>
+        <source>Icon by icons8</source>
+        <translation>Автор иконки icons8</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
         <source>%1 (%2)</source>
         <translation>%1 (%2)</translation>
     </message>
@@ -20,16 +40,12 @@
         <translation>DuckStation - это бесплатный симулятор/эмулятор консоли Sony PlayStation&lt;span style=&quot;vertical-align:super;&quot;&gt;TM&lt;/span&gt;, ориентированный на удобство, скорость и долгосрочную поддержку.</translation>
     </message>
     <message>
-        <source>Authors</source>
-        <translation>Разработчики</translation>
+        <source>DuckStation License</source>
+        <translation>Лицензия DuckStation</translation>
     </message>
     <message>
         <source>and other contributors</source>
         <translation>и другие участники</translation>
-    </message>
-    <message>
-        <source>Icon by</source>
-        <translation>Автор иконки</translation>
     </message>
     <message>
         <source>License</source>
@@ -38,10 +54,6 @@
     <message>
         <source>DuckStation Third-Party Notices</source>
         <translation>Сведения о компонентах DuckStation</translation>
-    </message>
-    <message>
-        <source>Missing thirdparty.html file. You should request it from where-ever you obtained DuckStation.</source>
-        <translation>Отсутствует файл thirdparty.html. Запросите его там, где вы скачали DuckStation.</translation>
     </message>
 </context>
 <context>
@@ -96,7 +108,7 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>Enable Achievements</source>
-        <translation>Включение достижений</translation>
+        <translation>Включений достижений</translation>
     </message>
     <message>
         <source>Achievement tracking is not currently enabled. Your login will have no effect until after tracking is enabled.
@@ -142,10 +154,6 @@ Do you want to enable hardcore mode?</source>
 <context>
     <name>AchievementSettingsWidget</name>
     <message>
-        <source>Enable Achievements</source>
-        <translation>Включить достижения</translation>
-    </message>
-    <message>
         <source>Track Unpromoted Achievements</source>
         <translation>Неутверждённые достижения</translation>
     </message>
@@ -186,6 +194,10 @@ Do you want to enable hardcore mode?</source>
         <translation>Расположение уведомлений:</translation>
     </message>
     <message>
+        <source>Enable Achievement Tracking</source>
+        <translation>Включить отслеживание достижений</translation>
+    </message>
+    <message>
         <source>Notification Size:</source>
         <translation>Размер уведомлений:</translation>
     </message>
@@ -212,6 +224,10 @@ Do you want to enable hardcore mode?</source>
     <message>
         <source>Indicator Size:</source>
         <translation>Размер индикаторов:</translation>
+    </message>
+    <message>
+        <source>Rich Presence Monitor</source>
+        <translation>Отслеживание Rich Presence</translation>
     </message>
     <message>
         <source>Login...</source>
@@ -250,10 +266,6 @@ Do you want to enable hardcore mode?</source>
         <translation>Отключено</translation>
     </message>
     <message>
-        <source>When enabled and logged in, DuckStation will scan for achievements on startup.</source>
-        <translation>Авторизуйтесь и включите опцию для загрузки достижений при запуске DuckStation.</translation>
-    </message>
-    <message>
         <source>Test Unpromoted Achievements</source>
         <translation>Тестирование неутверждённых достижений</translation>
     </message>
@@ -287,11 +299,15 @@ Do you want to enable hardcore mode?</source>
     </message>
     <message>
         <source>&quot;Challenge&quot; mode for achievements, including leaderboard tracking. Disables save state, cheats, and slowdown functions.</source>
-        <translation>Соревновательный режим достижений с отслеживанием таблиц лидеров. Блокирует сохранение состояния, чит-коды и замедление игры.</translation>
+        <translation>Соревновательный режим достижений с отслеживанием таблиц лидеров. Отключает сохранение состояния, чит-коды и замедление игры.</translation>
     </message>
     <message>
         <source> seconds</source>
         <translation> сек.</translation>
+    </message>
+    <message>
+        <source>When enabled and logged in, DuckStation will scan for achievements when starting a game, and track your progress.</source>
+        <translation>Если включено и выполнен вход в систему, DuckStation будет искать достижения при запуске игры и отслеживать ваш прогресс.</translation>
     </message>
     <message>
         <source>Checked</source>
@@ -402,6 +418,10 @@ Do you want to enable hardcore mode?</source>
         <translation>Показывает всплывающее уведомление при изменении прогреса в накопительном достижении.</translation>
     </message>
     <message>
+        <source>Always displays the current RetroAchievements rich presence string in the indicator area.</source>
+        <translation>Всегда отображает строку расширенного статуса RetroAchievements в области индикаторов.</translation>
+    </message>
+    <message>
         <source>Use OSD Scale</source>
         <translation>Масштаб индикации</translation>
     </message>
@@ -418,10 +438,16 @@ Do you want to enable hardcore mode?</source>
         <translation>Режим хардкора не будет активирован до перезапуска игры. Перезапустить игру сейчас?</translation>
     </message>
     <message>
-        <source>Logged in as %1
-Token generated %2</source>
-        <translation>Выполнен вход для %1
-Токен сгенерирован %2</translation>
+        <source>Logged in as %1</source>
+        <translation>Выполнен вход для %1</translation>
+    </message>
+    <message>
+        <source>Token generated %1</source>
+        <translation>Токен сгенерирован %1</translation>
+    </message>
+    <message>
+        <source>Create an account or log in to use RetroAchievements.</source>
+        <translation>Авторизуйтесь или создайте учётную запись, чтобы использовать RetroAchievements.</translation>
     </message>
     <message>
         <source>Logout</source>
@@ -497,11 +523,11 @@ Token generated %2</source>
     </message>
     <message>
         <source>Challenge Started: {}</source>
-        <translation>Запуск испытания: {}</translation>
+        <translation>Запущено испытание: {}</translation>
     </message>
     <message>
         <source>Challenge Failed: {}</source>
-        <translation>Провал испытания: {}</translation>
+        <translation>Провалено испытание: {}</translation>
     </message>
     <message>
         <source>Score: {} ({} casual)
@@ -524,7 +550,7 @@ Unread messages: {}</source>
     </message>
     <message>
         <source>All pending unlock requests have completed.</source>
-        <translation>Вся очередь запросов на разблокировку выполнена.</translation>
+        <translation>Все ожидающие запросы на разблокировку выполнены.</translation>
     </message>
     <message>
         <source>Downloading achievements data...</source>
@@ -533,12 +559,12 @@ Unread messages: {}</source>
     <message>
         <source>Achievement unlocks will not be submitted for this session.
 Error: {}</source>
-        <translation>Разблокированные достижения в этой сессии не будут отправлены.
+        <translation>Разблокированные достижения для этой сессии не будут отправлены.
 Ошибка: {}</translation>
     </message>
     <message>
         <source>RetroAchievements Login Failed</source>
-        <translation>Ошибка входа в RetroAchievements</translation>
+        <translation>Ошибка авторизации в RetroAchievements</translation>
     </message>
     <message numerus="yes">
         <source>Prefetching achievement badges (%n remaining)...</source>
@@ -551,11 +577,11 @@ Error: {}</source>
     </message>
     <message>
         <source>Spectator mode enabled.</source>
-        <translation>Включен режим наблюдателя.</translation>
+        <translation>Режим наблюдателя включен.</translation>
     </message>
     <message>
         <source>All achievements are locked, and unlocks will not be recorded in your account.</source>
-        <translation>Все достижения заблокированы, и их разблокировка не будет записана в вашу учётную запись.</translation>
+        <translation>Все достижения закрыты и их разблокировка не будет отмечена в вашей учётной записи.</translation>
     </message>
     <message>
         <source>Encore mode enabled.</source>
@@ -563,7 +589,7 @@ Error: {}</source>
     </message>
     <message>
         <source>All achievements are locked, but unlocks will still be recorded in your account.</source>
-        <translation>Все достижения заблокированы, но их разблокировка всё равно будет записана в вашу учётную запись.</translation>
+        <translation>Все достижения закрыты, но их разблокировка всё равно будет отмечена в вашей учётной записи.</translation>
     </message>
     <message>
         <source>Hardcore mode will be enabled on game restart.</source>
@@ -589,15 +615,15 @@ Error: {}</source>
         <source>An unlock request could not be completed.
 We will keep trying to submit this request.</source>
         <translation>Не удалось выполнить запрос на разблокировку.
-Мы будем продолжать пытаться отправить этот запрос.</translation>
+Эмулятор продолжит попытки отправить этот запрос.</translation>
     </message>
     <message>
         <source>Hardcore mode enabled.</source>
-        <translation>Включен режим хардкора.</translation>
+        <translation>Режим хардкора включен.</translation>
     </message>
     <message>
         <source>Hardcore mode disabled.</source>
-        <translation>Отключен режим хардкора.</translation>
+        <translation>Режим хардкора отключен.</translation>
     </message>
     <message>
         <source>Restrictions are now active.</source>
@@ -643,7 +669,7 @@ This session will start in offline mode.</source>
     </message>
     <message>
         <source>Synchronizing Unlocks</source>
-        <translation>Синхронизация достижений</translation>
+        <translation>Синхронизация открытых достижений</translation>
     </message>
     <message numerus="yes">
         <source>Synchronizing %n offline unlocks with the server.</source>
@@ -656,7 +682,7 @@ This session will start in offline mode.</source>
     </message>
     <message>
         <source>No offline achievement data is available for this game.</source>
-        <translation>Нет данных об офлайн-достижениях для этой игры.</translation>
+        <translation>Нет данных по офлайн-достижениям для этой игры.</translation>
     </message>
     <message>
         <source>Failed to parse offline achievement data.</source>
@@ -684,7 +710,7 @@ This session will start in offline mode.</source>
     <message>
         <source>Nearest Completion</source>
         <comment>Pause Menu</comment>
-        <translation>Близко к завершению</translation>
+        <translation>Близкие к завершению</translation>
     </message>
     <message>
         <source>Last Progress Update</source>
@@ -753,7 +779,7 @@ This session will start in offline mode.</source>
     </message>
     <message>
         <source>Progress is already being updated.</source>
-        <translation>Прогресс уже обновляется.</translation>
+        <translation>Обновление прогресса уже идёт.</translation>
     </message>
     <message>
         <source>Refresh all progress failed</source>
@@ -822,7 +848,7 @@ This session will start in offline mode.</source>
     </message>
     <message>
         <source>Recently Unlocked</source>
-        <translation>Разблокированные недавно</translation>
+        <translation>Открытые недавно</translation>
     </message>
     <message>
         <source>Active Challenges</source>
@@ -830,11 +856,11 @@ This session will start in offline mode.</source>
     </message>
     <message>
         <source>Almost There</source>
-        <translation>Почти готово</translation>
+        <translation>Почти выполнены</translation>
     </message>
     <message>
         <source>Not Confirmed</source>
-        <translation>Не подтверждено</translation>
+        <translation>Неподтверждённые</translation>
     </message>
     <message>
         <source>Change Subset</source>
@@ -865,18 +891,18 @@ This session will start in offline mode.</source>
         <source>and earned {} of %n points</source>
         <comment>Achievement popup</comment>
         <translation>
-            <numerusform>и заработали {} из %n балла</numerusform>
-            <numerusform>и заработали {} из %n баллов</numerusform>
-            <numerusform>и заработали {} из %n баллов</numerusform>
+            <numerusform>набрав {} очко из %n</numerusform>
+            <numerusform>набрав {} очка из %n</numerusform>
+            <numerusform>набрав {} очков из %n</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>This game has %n leaderboards.</source>
         <comment>Leaderboard count</comment>
         <translation>
-            <numerusform>В этой игре %n таблица лидеров.</numerusform>
-            <numerusform>В этой игре %n таблицы лидеров.</numerusform>
-            <numerusform>В этой игре %n таблиц лидеров.</numerusform>
+            <numerusform>Для этой игры доступна %n таблица лидеров.</numerusform>
+            <numerusform>Для этой игры доступны %n таблицы лидеров.</numerusform>
+            <numerusform>Для этой игры доступно %n таблиц лидеров.</numerusform>
         </translation>
     </message>
     <message>
@@ -897,15 +923,15 @@ This session will start in offline mode.</source>
     </message>
     <message>
         <source>This game has no leaderboards.</source>
-        <translation>В этой игре нет таблиц лидеров.</translation>
+        <translation>Для этой игры нет таблиц лидеров.</translation>
     </message>
     <message numerus="yes">
         <source>This subset has %n leaderboards.</source>
         <comment>Leaderboard count</comment>
         <translation>
-            <numerusform>В этом сабсете %n таблица лидеров.</numerusform>
-            <numerusform>В этом сабсете %n таблицы лидеров.</numerusform>
-            <numerusform>В этом сабсете %n таблиц лидеров.</numerusform>
+            <numerusform>В этом сабсете доступна %n таблица лидеров.</numerusform>
+            <numerusform>В этом сабсете доступны %n таблицы лидеров.</numerusform>
+            <numerusform>В этом сабсете доступно %n таблиц лидеров.</numerusform>
         </translation>
     </message>
     <message>
@@ -918,7 +944,7 @@ This session will start in offline mode.</source>
     </message>
     <message>
         <source>Hardcore mode is enabled. Cheats and save states are unavailable.</source>
-        <translation>Включен режим хардкора. Чит-коды и сохранения состояний недоступны.</translation>
+        <translation>Режим хардкора включен. Чит-коды и сохранения состояний недоступны.</translation>
     </message>
     <message>
         <source>Hardcore mode is disabled. Leaderboards will not be tracked.</source>
@@ -926,7 +952,7 @@ This session will start in offline mode.</source>
     </message>
     <message>
         <source>This game has no achievements.</source>
-        <translation>В этой игре нет достижений.</translation>
+        <translation>Для этой игры нет достижений.</translation>
     </message>
     <message>
         <source>Unsupported Achievements</source>
@@ -992,7 +1018,7 @@ This session will start in offline mode.</source>
     </message>
     <message>
         <source>Rank</source>
-        <translation>Ранг</translation>
+        <translation>Место</translation>
     </message>
     <message>
         <source>Name</source>
@@ -1020,7 +1046,7 @@ This session will start in offline mode.</source>
     </message>
     <message>
         <source>Downloading leaderboard data, please wait...</source>
-        <translation>Загрузка данных таблицы лидеров. Пожалуйста, подождите...</translation>
+        <translation>Загрузка данных таблиц лидеров. Пожалуйста, подождите...</translation>
     </message>
 </context>
 <context>
@@ -1039,23 +1065,19 @@ This session will start in offline mode.</source>
     </message>
     <message>
         <source>Log To System Console</source>
-        <translation>Вывод лога в системную консоль</translation>
+        <translation>Вывод в системную консоль</translation>
     </message>
     <message>
         <source>Log To Window</source>
-        <translation>Вывод лога в окно</translation>
+        <translation>Вывод в окно лога</translation>
     </message>
     <message>
         <source>Interface Settings</source>
         <translation>Настройки интерфейса</translation>
     </message>
     <message>
-        <source>Show Frame Number</source>
-        <translation>Показывать номер кадра</translation>
-    </message>
-    <message>
-        <source>Rich Presence Monitor</source>
-        <translation>Отслеживание Rich Presence</translation>
+        <source>Auto-Enable Patches</source>
+        <translation>Автовключение патчей</translation>
     </message>
     <message>
         <source>CD-ROM Emulation</source>
@@ -1063,15 +1085,31 @@ This session will start in offline mode.</source>
     </message>
     <message>
         <source>Readahead Sectors:</source>
-        <translation>Упреждающее чтение:</translation>
+        <translation>Упреждение чтения секторов:</translation>
     </message>
     <message>
         <source> sectors</source>
         <translation> сектор.</translation>
     </message>
     <message>
+        <source>Emulation Settings</source>
+        <translation>Настройки эмуляции</translation>
+    </message>
+    <message>
+        <source>Save State Compression:</source>
+        <translation>Сжатие сохранений состояния:</translation>
+    </message>
+    <message>
+        <source>Pause On Start</source>
+        <translation>Пауза при запуске</translation>
+    </message>
+    <message>
+        <source>Physical Disc Readahead:</source>
+        <translation>Упреждение чтения с привода:</translation>
+    </message>
+    <message>
         <source>Physical Disc Drive Speed:</source>
-        <translation>Скорость физического CD-привода:</translation>
+        <translation>Скорость физического привода:</translation>
     </message>
     <message>
         <source>Don&apos;t Change</source>
@@ -1083,15 +1121,19 @@ This session will start in offline mode.</source>
     </message>
     <message>
         <source>Ignore Physical Disc Drive Subcode</source>
-        <translation>Игнорировать субкод CD-привода</translation>
+        <translation>Игнорировать субкод привода</translation>
     </message>
     <message>
         <source>Test Achievements Offline Mode</source>
-        <translation>Проверка офлайн-режима RetroAchievements</translation>
+        <translation>Проверка офлайн-режима достижений</translation>
     </message>
     <message>
         <source>Enable RAIntegration</source>
         <translation>Включить RAIntegration</translation>
+    </message>
+    <message>
+        <source>Allow Booting Without Subchannel</source>
+        <translation>Разрешить запуск без субканала</translation>
     </message>
     <message>
         <source>Web Cache</source>
@@ -1107,19 +1149,19 @@ This session will start in offline mode.</source>
     </message>
     <message>
         <source>Log To Debug Console</source>
-        <translation>Вывод лога в консоль отладки</translation>
+        <translation>Вывод в консоль отладки</translation>
     </message>
     <message>
         <source>Log To File</source>
-        <translation>Вывод лога в файл</translation>
+        <translation>Запись лога в файл</translation>
     </message>
     <message>
         <source>Log Timestamps</source>
-        <translation>Запись меток времени</translation>
+        <translation>Метки времени в логе</translation>
     </message>
     <message>
         <source>Log File Timestamps</source>
-        <translation>Запись меток времени в файл</translation>
+        <translation>Метки времени в имени файла</translation>
     </message>
     <message>
         <source>Show Debug Menu</source>
@@ -1159,31 +1201,31 @@ This session will start in offline mode.</source>
     </message>
     <message>
         <source>Includes the elapsed time since the application start in window and console logs.</source>
-        <translation>Добавляет время с момента запуска приложения в окно и консоль лога.</translation>
+        <translation>Показывает время с момента запуска приложения в окне и консоли с логом.</translation>
     </message>
     <message>
         <source>Includes the elapsed time since the application start in file logs.</source>
-        <translation>Добавляет время с момента запуска приложения в файл лога.</translation>
+        <translation>Включает в файл лога время с момента запуска приложения.</translation>
     </message>
     <message>
         <source>Unchecked</source>
         <translation>Отключено</translation>
     </message>
     <message>
+        <source>Automatically enables game patches made for enhancements such as PGXP and widescreen rendering, when available and the enhancement is in use.</source>
+        <translation>Автоматически применяет к играм патчи, предназначенные для таких улучшений, как PGXP и широкоэкранный рендеринг, если они доступны и включены соответствующие улучшения.</translation>
+    </message>
+    <message>
         <source>Shows a debug menu bar with additional statistics and quick settings.</source>
         <translation>Показывает вкладку меню отладки с расширенной статистикой и быстрыми настройками.</translation>
     </message>
     <message>
-        <source>Always displays the current RetroAchievements rich presence string in the indicator area.</source>
-        <translation>Всегда отображает текущую строку Rich Presence RetroAchievements в области индикаторов.</translation>
-    </message>
-    <message>
-        <source>Shows the number of the current frame in the top-right corner of the display.</source>
-        <translation>Показывает в правом верхнем углу экрана номер текущего кадра.</translation>
+        <source>%1x</source>
+        <translation>%1x</translation>
     </message>
     <message>
         <source>Readahead Sectors</source>
-        <translation>Упреждающее чтение</translation>
+        <translation>Упреждение чтения секторов</translation>
     </message>
     <message numerus="yes">
         <source>%n sectors</source>
@@ -1195,15 +1237,31 @@ This session will start in offline mode.</source>
     </message>
     <message>
         <source>Reduces hitches in emulation by reading/decompressing CD data asynchronously on a worker thread.</source>
-        <translation>Снижает задержки эмуляции за счёт асинхронного чтения и распаковки данных диска в отдельном потоке.</translation>
+        <translation>Снижает подтормаживания при эмуляции за счёт асинхронного чтения и распаковки данных диска в фоновом потоке.</translation>
     </message>
     <message>
         <source>Physical Disc Drive Speed</source>
-        <translation>Скорость физического CD-привода</translation>
+        <translation>Скорость физического привода</translation>
     </message>
     <message>
-        <source>8x</source>
-        <translation>8x</translation>
+        <source>Save State Compression</source>
+        <translation>Сжатие сохранений состояния</translation>
+    </message>
+    <message>
+        <source>Reduces the size of save states by compressing the data before saving.</source>
+        <translation>Уменьшает размер состояний сохранения за счёт сжатия данных перед сохранением.</translation>
+    </message>
+    <message>
+        <source>Pauses the emulator when a game is started.</source>
+        <translation>Приостанавливает работу эмулятора при запуске игры.</translation>
+    </message>
+    <message>
+        <source>Checked</source>
+        <translation>Включено</translation>
+    </message>
+    <message>
+        <source>Allows booting libcrypt-protected games without the required subchannel data, such as an SBI file. These games will not run correctly.</source>
+        <translation>Разрешает запуск игр с защитой LibCrypt без необходимых данных субканала (напр., файла SBI). Такие игры будут работать некорректно.</translation>
     </message>
     <message>
         <source>Sets the speed of the host drive when using physical discs. Higher speeds can reduce stutter, but make the drive louder. Set to &quot;Don&apos;t Change&quot; to leave the drive at its own speed. Not all drives support this.</source>
@@ -1211,7 +1269,15 @@ This session will start in offline mode.</source>
     </message>
     <message>
         <source>Ignores the subchannel provided by the drive when using physical discs, instead always generating subchannel data. Won&apos;t work with libcrypt games, but can improve read reliability on some drives.</source>
-        <translation>При использовании физических дисков игнорирует субканальные данные, передаваемые приводом, всегда генерируя их самостоятельно. Не работает для игр с защитой LibCrypt, но может повысить надёжность чтения на некоторых приводах.</translation>
+        <translation>При использовании физических дисков игнорирует данные субканала, передаваемые CD-приводом, всегда генерируя их самостоятельно. Не работает для игр с защитой LibCrypt, но может повысить надёжность чтения на некоторых приводах.</translation>
+    </message>
+    <message>
+        <source>Physical Disc Readahead</source>
+        <translation>Упреждение чтения с привода</translation>
+    </message>
+    <message>
+        <source>Sets how many sectors are read ahead when using physical discs, in place of Readahead Sectors. A larger buffer hides pauses in the drive without increasing its speed.</source>
+        <translation>Задаёт количество секторов для упреждающего чтения при использовании физических дисков вместо параметра «Упреждение чтения секторов». Буфер большего размера сглаживает паузы привода без увеличения скорости вращения.</translation>
     </message>
     <message>
         <source>Current Cache Size: %1 (%2 in %3 objects)</source>
@@ -1837,7 +1903,7 @@ This session will start in offline mode.</source>
     <message>
         <source>Enables loading of per-game configuration. If this option is disabled, only the global configuration will be used.</source>
         <comment>settings_summary_apply_game_settings</comment>
-        <translation>Включает загрузку конфигураций для каждой игры. Если выключено, используются только глобальные настройки.</translation>
+        <translation>Включает загрузку конфигураций для отдельных игр. Если выключено, используются только глобальные настройки.</translation>
     </message>
     <message>
         <source>Vertical Sync (VSync)</source>
@@ -1853,12 +1919,12 @@ This session will start in offline mode.</source>
     <message>
         <source>Sync To Host Refresh Rate</source>
         <comment>settings_general_sync_to_host_refresh_rate</comment>
-        <translation>Синхронизация с частотой обновления хоста</translation>
+        <translation>Синхронизация с частотой обновления экрана</translation>
     </message>
     <message>
         <source>Adjusts the emulation speed so the console&apos;s refresh rate matches the host.</source>
         <comment>settings_summary_general_sync_to_host_refresh_rate</comment>
-        <translation>Подстраивает скорость эмуляции до совпадения частоты обновления консоли с частотой хоста.</translation>
+        <translation>Подстраивает скорость эмуляции до совпадения частоты обновления консоли с частотой экрана.</translation>
     </message>
     <message>
         <source>Optimal Frame Pacing</source>
@@ -1868,12 +1934,12 @@ This session will start in offline mode.</source>
     <message>
         <source>Log To File</source>
         <comment>settings_log_to_file</comment>
-        <translation>Вывод лога в файл</translation>
+        <translation>Запись лога в файл</translation>
     </message>
     <message>
         <source>Fast Forward Volume</source>
         <comment>settings_fast_forward_volume</comment>
-        <translation>Громкость при ускоренной перемотке</translation>
+        <translation>Громкость при ускорении</translation>
     </message>
     <message>
         <source>Auto-Hide Touchscreen Controller</source>
@@ -1908,7 +1974,7 @@ This session will start in offline mode.</source>
     <message>
         <source>Sets the target normal speed for gameplay.</source>
         <comment>settings_summary_normal_speed</comment>
-        <translation>Задаёт целевую скорость эмуляции в обычном режиме.</translation>
+        <translation>Задаёт целевую скорость эмуляции в стандартном режиме.</translation>
     </message>
     <message>
         <source>Sets the target fast forward speed.</source>
@@ -1933,7 +1999,7 @@ This session will start in offline mode.</source>
     <message>
         <source>Keeps a .bak backup of the previous save state when creating a new one.</source>
         <comment>settings_summary_create_save_state_backups</comment>
-        <translation>При создании нового сохранения оставляет резервную копию с расширением .bak.</translation>
+        <translation>При перезаписи сохранения оставляет его резервную копию с расширением .bak.</translation>
     </message>
     <message>
         <source>OSD Scale</source>
@@ -1963,7 +2029,7 @@ This session will start in offline mode.</source>
     <message>
         <source>Startup Failed</source>
         <comment>emulation_activity_boot_error</comment>
-        <translation>Сбой запуска</translation>
+        <translation>Сбой при запуске</translation>
     </message>
     <message>
         <source>Fatal Error</source>
@@ -2008,7 +2074,7 @@ This session will start in offline mode.</source>
     <message>
         <source>Touchscreen controller is not active.</source>
         <comment>emulation_activity_touchscreen_controller_not_active</comment>
-        <translation>Экранный контроллер не активен.</translation>
+        <translation>Экранный контроллер неактивен.</translation>
     </message>
     <message>
         <source>Theme</source>
@@ -2025,7 +2091,7 @@ This session will start in offline mode.</source>
 
 Current Binding: %s</source>
         <comment>controller_binding_dialog_message</comment>
-        <translation>Нажмите кнопку контроллера для создания новой привязки.
+        <translation>Нажмите кнопку контроллера для установки новой привязки.
 
 Текущая привязка: %s</translation>
     </message>
@@ -2077,7 +2143,7 @@ Current Binding: %s</source>
     <message>
         <source>On-Screen Display</source>
         <comment>settings_category_osd</comment>
-        <translation>Экранная индикация</translation>
+        <translation>Индикация</translation>
     </message>
     <message>
         <source>Speed Control</source>
@@ -2387,7 +2453,7 @@ Current Binding: %s</source>
     <message>
         <source>Attempts to automatically bind all buttons/axes to a connected controller.</source>
         <comment>controller_settings_summary_automatic_mapping</comment>
-        <translation>Попытаться автоматически назначить все кнопки/оси для подключенного геймпада.</translation>
+        <translation>Пытается автоматически привязать все кнопки и оси к подключённому контроллеру.</translation>
     </message>
     <message>
         <source>Clear Bindings</source>
@@ -2397,17 +2463,17 @@ Current Binding: %s</source>
     <message>
         <source>Unbinds all buttons/axes for this controller.</source>
         <comment>controller_settings_summary_clear_controller_bindings</comment>
-        <translation>Сбрасывает все привязки кнопок/осей для этого контроллера.</translation>
+        <translation>Удаляет привязки всех кнопок/осей для этого контроллера.</translation>
     </message>
     <message>
         <source>Are you sure you want to clear all bindings? This cannot be reversed.</source>
         <comment>controller_settings_clear_controller_bindings_confirm</comment>
-        <translation>Вы уверены, что хотите удалить все привязки? Восстановление невозможно.</translation>
+        <translation>Вы действительно хотите удалить все привязки? Восстановление невозможно.</translation>
     </message>
     <message>
         <source>All bindings cleared for Controller %d.</source>
         <comment>controller_settings_clear_controller_bindings_done</comment>
-        <translation>Сброшены все привязки контроллера %d.</translation>
+        <translation>Сброшены все привязки для контроллера %d.</translation>
     </message>
     <message>
         <source>No suitable devices found. Automatic binding only supports gamepad devices, but you can still bind other device types manually.</source>
@@ -2467,7 +2533,7 @@ Current Binding: %s</source>
     <message>
         <source>If the touchscreen controller is not used, an external controller must be mapped.</source>
         <comment>settings_summary_enable_touchscreen_controller</comment>
-        <translation>Настройте внешний контроллер, если не используете сенсорный экран.</translation>
+        <translation>Настройте внешний контроллер, если сенсорный экран не используется.</translation>
     </message>
     <message>
         <source>Touchscreen Player</source>
@@ -2542,7 +2608,7 @@ Current Binding: %s</source>
     <message>
         <source>Tap to show or hide, hold and drag to rearrange</source>
         <comment>emulation_menu_edit_hint</comment>
-        <translation>Добавляйте или скрывайте нажатием, удерживайте для перемещения</translation>
+        <translation>Добавляйте или скрывайте элементы нажатием, удерживайте для перемещения</translation>
     </message>
     <message>
         <source>Hidden</source>
@@ -2557,7 +2623,7 @@ Current Binding: %s</source>
     <message>
         <source>Reset Layout</source>
         <comment>emulation_menu_edit_reset</comment>
-        <translation>Сброс макета</translation>
+        <translation>Сброс раскладки</translation>
     </message>
     <message>
         <source>Show</source>
@@ -2577,7 +2643,7 @@ Current Binding: %s</source>
     <message>
         <source>Used when aspect ratio is set to Custom.</source>
         <comment>settings_summary_custom_aspect_ratio</comment>
-        <translation>Используется, если выбрано «Пользовательское» соотношение сторон.</translation>
+        <translation>Используется, если установлено «Пользовательское» соотношение сторон.</translation>
     </message>
     <message>
         <source>Expand To Cutout Area</source>
@@ -2632,12 +2698,12 @@ Current Binding: %s</source>
     <message>
         <source>%s copied to clipboard.</source>
         <comment>preference_text_copied_to_clipboard</comment>
-        <translation>Строка «%s» скопирована в буфер обмена.</translation>
+        <translation>Содержимое строки «%s» скопировано в буфер обмена.</translation>
     </message>
     <message>
         <source>Controller %1$d / Macro %2$d</source>
         <comment>edit_macro_button_title</comment>
-        <translation>Контроллер %1$d / Макрос %2$d</translation>
+        <translation>Контроллер %1$d / макрос %2$d</translation>
     </message>
     <message>
         <source>No trigger set</source>
@@ -2732,7 +2798,7 @@ Current Binding: %s</source>
     <message>
         <source>Adjusts the ratio of touch movement to stick pressure. Lower values imply more stick pressure.</source>
         <comment>settings_touchscreen_controller_scale_summary</comment>
-        <translation>Регулирует соотношение движения пальца к отклонению стика. Низкие значения требуют большей амплитуды жеста.</translation>
+        <translation>Регулирует соотношение движения пальца к отклонению стика. Низкие значения повышают чувствительность отклонения.</translation>
     </message>
     <message>
         <source>Failed to take persistable permission.</source>
@@ -2777,7 +2843,7 @@ Current Binding: %s</source>
     <message>
         <source>Delete State</source>
         <comment>resume_game_delete</comment>
-        <translation>Удалить сохранение</translation>
+        <translation>Удалить состояние</translation>
     </message>
     <message>
         <source>Refresh</source>
@@ -3166,7 +3232,7 @@ Current Binding: %s</source>
     <message>
         <source>Opens the controller-friendly fullscreen interface when the app starts.</source>
         <comment>settings_summary_start_fullscreen_ui</comment>
-        <translation>Запускает приложение в полноэкранном интерфейсе, оптимизированном для геймпада.</translation>
+        <translation>При запуске приложения открывает полноэкранный интерфейс, оптимизированный для геймпада.</translation>
     </message>
     <message>
         <source>DuckStation</source>
@@ -3221,7 +3287,7 @@ Current Binding: %s</source>
     <message>
         <source>Selects the backend to use for rendering the console/game visuals.</source>
         <comment>settings_summary_renderer</comment>
-        <translation>Выбор программного интерфейса для рендеринга изображения.</translation>
+        <translation>Выбор программного интерфейса для рендеринга изображения в играх.</translation>
     </message>
     <message>
         <source>Automatically saves the current state when closing a game or leaving the app.</source>
@@ -3261,7 +3327,7 @@ Current Binding: %s</source>
     <message>
         <source>Log Level</source>
         <comment>settings_log_level</comment>
-        <translation>Уровень логирования</translation>
+        <translation>Уровень лога</translation>
     </message>
     <message>
         <source>Sets the verbosity of messages logged. Higher levels will log more messages.</source>
@@ -3276,7 +3342,7 @@ Current Binding: %s</source>
     <message>
         <source>Log To Logcat</source>
         <comment>settings_log_to_debug</comment>
-        <translation>Вывод лога в Logcat</translation>
+        <translation>Вывод в Logcat</translation>
     </message>
     <message>
         <source>Writes log messages to the Android message logger. Only useful when attached to a computer with adb.</source>
@@ -3336,7 +3402,7 @@ Current Binding: %s</source>
     <message>
         <source>Determines how much latency there is between the audio being picked up by the host API, and played through speakers.</source>
         <comment>settings_summary_output_latency_ms</comment>
-        <translation>Определяет задержку между обработкой данных аудиоинтерфейсом и выводом на устройстве.</translation>
+        <translation>Определяет задержку между обработкой данных аудиоинтерфейсом системы и воспроизведением на устройстве.</translation>
     </message>
     <message>
         <source>Buffer Size</source>
@@ -3371,7 +3437,7 @@ Current Binding: %s</source>
     <message>
         <source>Determines the scaling algorithm used when 24-bit content is active, typically FMVs.</source>
         <comment>settings_summary_scaling_24_bit</comment>
-        <translation>Определяет алгоритм масштабирования содержимого в 24-битном цвете (обычно видеозаставок).</translation>
+        <translation>Определяет алгоритм масштабирования 24-битного контента (обычно видеороликов).</translation>
     </message>
     <message>
         <source>Screen Rotation</source>
@@ -3504,11 +3570,6 @@ Current Binding: %s</source>
         <translation>Показывает индикаторы нестандартных режимов работы (напр., при ускорении).</translation>
     </message>
     <message>
-        <source>Shows a visual history of frame times in the upper-left corner of the display.</source>
-        <comment>settings_summary_show_frame_times</comment>
-        <translation>Показывает в правом верхнем углу экрана график времени кадра.</translation>
-    </message>
-    <message>
         <source>Show Frame Number</source>
         <comment>settings_show_frame_number</comment>
         <translation>Номер кадра</translation>
@@ -3536,7 +3597,7 @@ Current Binding: %s</source>
     <message>
         <source>Selects the theme used to render on-screen display elements.</source>
         <comment>settings_summary_fullscreen_ui_theme</comment>
-        <translation>Выбор темы, используемой для отображения элементов на экране.</translation>
+        <translation>Выбор темы, используемой для отрисовки элементов на экране.</translation>
     </message>
     <message>
         <source>OSD Font</source>
@@ -3546,7 +3607,7 @@ Current Binding: %s</source>
     <message>
         <source>Selects the font used to render on-screen display elements.</source>
         <comment>settings_summary_imgui_text_font</comment>
-        <translation>Выбор шрифта, используемого для элементов на экране.</translation>
+        <translation>Выбор шрифта, используемого для отрисовки элементов на экране.</translation>
     </message>
     <message>
         <source>Overlay Font</source>
@@ -3557,6 +3618,11 @@ Current Binding: %s</source>
         <source>Selects the font used for the performance overlay.</source>
         <comment>settings_summary_imgui_fixed_font</comment>
         <translation>Выбор шрифта, используемого для показателей производительности.</translation>
+    </message>
+    <message>
+        <source>Surround Decoding</source>
+        <comment>settings_category_audio_surround</comment>
+        <translation>Декодирование объёмного звука</translation>
     </message>
     <message>
         <source>Game Display</source>
@@ -3586,7 +3652,7 @@ Current Binding: %s</source>
     <message>
         <source>Uses localized game titles from the database instead of the English titles, when available.</source>
         <comment>settings_summary_show_localized_titles</comment>
-        <translation>Использует вместо англоязычных названий игр локализованные названия из базы данных (при их наличии).</translation>
+        <translation>Использует локализованные названия игр из базы данных вместо англоязычных (при их наличии).</translation>
     </message>
     <message>
         <source>Basic Rendering</source>
@@ -3606,7 +3672,7 @@ Current Binding: %s</source>
     <message>
         <source>When enabled and logged in, DuckStation will scan for achievements on startup.</source>
         <comment>settings_summary_enabled</comment>
-        <translation>Авторизуйтесь и включите опцию для загрузки достижений при запуске DuckStation.</translation>
+        <translation>Если включено и выполнен вход в учётную запись, DuckStation будет искать достижения при запуске.</translation>
     </message>
     <message>
         <source>Hardcore Mode</source>
@@ -3616,7 +3682,7 @@ Current Binding: %s</source>
     <message>
         <source>&quot;Challenge&quot; mode for achievements, including leaderboard tracking. Disables save state, cheats, and slowdown functions.</source>
         <comment>settings_summary_challenge_mode</comment>
-        <translation>Соревновательный режим достижений с отслеживанием таблиц лидеров. Отключает сохранение состояния, чит-коды и замедление геймплея.</translation>
+        <translation>Соревновательный режим достижений с отслеживанием таблиц лидеров. Отключает сохранение состояния, чит-коды и замедление игры.</translation>
     </message>
     <message>
         <source>Encore Mode</source>
@@ -3636,7 +3702,7 @@ Current Binding: %s</source>
     <message>
         <source>When enabled, DuckStation will assume all achievements are locked and not send any unlock notifications to the server.</source>
         <comment>settings_summary_spectator_mode</comment>
-        <translation>Если включено, DuckStation считает все достижения закрытыми и не уведомляет сервер при разблокировке.</translation>
+        <translation>Если включено, DuckStation считает все достижения закрытыми и не уведомляет сервер при их разблокировке.</translation>
     </message>
     <message>
         <source>Sound Effects</source>
@@ -3721,7 +3787,7 @@ Current Binding: %s</source>
     <message>
         <source>Achievement tracking is not currently enabled. Your login will have no effect until achievements are enabled. Do you want to enable them now?</source>
         <comment>settings_achievements_enable_prompt</comment>
-        <translation>Отслеживание достижений отключено. Авторизация не сработает, пока вы не активируете достижения. Сделать это сейчас?</translation>
+        <translation>Отслеживание достижений отключено. Авторизация не сработает, пока не активированы достижения. Сделать это сейчас?</translation>
     </message>
     <message>
         <source>Hardcore mode will not be enabled until the game is restarted. Do you want to restart the game now?</source>
@@ -3776,7 +3842,7 @@ Current Binding: %s</source>
     <message>
         <source>Shows a timer in the selected location when leaderboard challenges are active.</source>
         <comment>settings_summary_leaderboard_trackers</comment>
-        <translation>Показывает таймер при активных испытаниях таблиц лидеров.</translation>
+        <translation>Показывает таймер в выбранной области экрана при активных испытаниях таблиц лидеров.</translation>
     </message>
     <message>
         <source>Progress Indicators</source>
@@ -3786,7 +3852,7 @@ Current Binding: %s</source>
     <message>
         <source>Shows a popup in the selected location when progress towards a measured achievement changes.</source>
         <comment>settings_summary_progress_indicator_mode</comment>
-        <translation>Показывает всплывающее уведомление при изменении прогреса в накопительном достижении.</translation>
+        <translation>Показывает всплывающее уведомление в выбранной области экрана при изменении прогресса в накопительном достижении.</translation>
     </message>
     <message>
         <source>Prefetch Badges</source>
@@ -3796,7 +3862,7 @@ Current Binding: %s</source>
     <message>
         <source>Downloads all locked achievement badges when starting the game, reducing delays when showing unlock images.</source>
         <comment>settings_summary_prefetch_badges</comment>
-        <translation>Скачивает значки для всех закрытых достижений при запуске игры, снижая задержку вывода изображений при разблокировке.</translation>
+        <translation>При запуске игры скачивает значки всех заблокированных достижений для снижения задержки отображения при разблокировке.</translation>
     </message>
     <message>
         <source>Test RetroAchievements Offline Mode</source>
@@ -3816,12 +3882,12 @@ Current Binding: %s</source>
     <message>
         <source>Always displays the current RetroAchievements rich presence string in the indicator area.</source>
         <comment>settings_summary_rich_presence_monitor</comment>
-        <translation>Всегда отображает расширенный статус RetroAchievements в области индикаторов.</translation>
+        <translation>Всегда отображает строку расширенного статуса RetroAchievements в области индикаторов.</translation>
     </message>
     <message>
         <source>DuckStation uses RetroAchievements (retroachievements.org) as an achievement database and for tracking progress. A RetroAchievements account is not required to use DuckStation.</source>
         <comment>settings_achievements_disclaimer</comment>
-        <translation>DuckStation использует платформу RetroAchievements (retroachievements.org) в качестве базы данных достижений и для отслеживания прогресса. Учётная запись RetroAchievements не требуется для использования DuckStation.</translation>
+        <translation>DuckStation использует RetroAchievements (retroachievements.org) в качестве базы данных достижений и для отслеживания прогресса. Учётная запись RetroAchievements не требуется для использования DuckStation.</translation>
     </message>
     <message>
         <source>Controller Type</source>
@@ -3842,6 +3908,11 @@ Current Binding: %s</source>
         <source>Shows the current controller state of the system in the bottom-left corner of the display.</source>
         <comment>settings_summary_show_inputs</comment>
         <translation>Показывает в левом нижнем углу экрана текущее состояние контроллера.</translation>
+    </message>
+    <message>
+        <source>Tap a button to resize it.</source>
+        <comment>touchscreen_controller_resize_hint</comment>
+        <translation>Нажмите на кнопку для изменения её размера.</translation>
     </message>
     <message>
         <source>Move Screen</source>
@@ -3881,7 +3952,7 @@ Current Binding: %s</source>
     <message>
         <source>Game Settings</source>
         <comment>settings_folder_game_settings</comment>
-        <translation>Настройки игры</translation>
+        <translation>Настройки игр</translation>
     </message>
     <message>
         <source>Input Profiles</source>
@@ -3906,7 +3977,7 @@ Current Binding: %s</source>
     <message>
         <source>Screenshots</source>
         <comment>settings_folder_screenshots</comment>
-        <translation>Скриншоты</translation>
+        <translation>Снимки экрана</translation>
     </message>
     <message>
         <source>No save states have been created for this game.</source>
@@ -3922,6 +3993,11 @@ Current Binding: %s</source>
         <source>Change Disc</source>
         <comment>emulation_menu_change_media</comment>
         <translation>Сменить диск</translation>
+    </message>
+    <message>
+        <source>Now</source>
+        <comment>emulation_menu_rewind_now</comment>
+        <translation>Сейчас</translation>
     </message>
     <message>
         <source>Controller Settings</source>
@@ -4315,7 +4391,7 @@ You can change this later with the &quot;Start in Big Picture Mode&quot; option 
     <message>
         <source>Choose how games should be displayed in the main list.</source>
         <comment>setup_wizard_view_message</comment>
-        <translation>Выберите режим отображения игр в основном списке.</translation>
+        <translation>Выберите режим отображения игр на главном экране.</translation>
     </message>
     <message>
         <source>Alignment (Landscape)</source>
@@ -4325,7 +4401,7 @@ You can change this later with the &quot;Start in Big Picture Mode&quot; option 
     <message>
         <source>Selects where the screen will be rendered in landscape mode.</source>
         <comment>settings_summary_display_alignment_landscape</comment>
-        <translation>Задаёт область расположения экрана в альбомном режиме.</translation>
+        <translation>Задаёт область отрисовка экрана в альбомном режиме.</translation>
     </message>
     <message>
         <source>Alignment (Portrait)</source>
@@ -4335,7 +4411,7 @@ You can change this later with the &quot;Start in Big Picture Mode&quot; option 
     <message>
         <source>Selects where the screen will be rendered in portrait mode.</source>
         <comment>settings_summary_display_alignment_portrait</comment>
-        <translation>Задаёт область расположения экрана в портретном режиме.</translation>
+        <translation>Задаёт область отрисовки экрана в портретном режиме.</translation>
     </message>
     <message>
         <source>Use Debug GPU Device</source>
@@ -4345,7 +4421,7 @@ You can change this later with the &quot;Start in Big Picture Mode&quot; option 
     <message>
         <source>Enable debugging when supported by the host&apos;s renderer API. Only for developer use.</source>
         <comment>settings_summary_use_debug_device</comment>
-        <translation>Включает отладку, если это поддерживается графическим интерфейсом устройства. Только для разработчиков.</translation>
+        <translation>Включает отладку, если это поддерживается графическим интерфейсом системы. Только для разработчиков.</translation>
     </message>
     <message>
         <source>Prefer OpenGL ES Context</source>
@@ -4532,7 +4608,7 @@ Additional border overlays can be added in
         <source>Patch codes can be imported directly from text,
         or from files in various formats. Please choose the type of codes to import.</source>
         <comment>game_properties_import_patch_codes_message</comment>
-        <translation>Чит-коды можно импортировать напрямую из текста или из файлов различных форматов. Выберите способ импорта.</translation>
+        <translation>Чит-коды можно импортировать напрямую из текста или из файлов различных форматов. Выберите тип кодов для импорта.</translation>
     </message>
     <message>
         <source>Text</source>
@@ -4605,7 +4681,22 @@ Are you sure you want to continue?</source>
     <message>
         <source>Disables every patch currently enabled for this game.</source>
         <comment>patch_codes_disable_all_patches_summary</comment>
-        <translation>Выключает все активные патчи для игры.</translation>
+        <translation>Отключает все активные патчи для игры.</translation>
+    </message>
+    <message>
+        <source>Compatibility Patches</source>
+        <comment>patch_codes_compatibility_patches</comment>
+        <translation>Патчи совместимости</translation>
+    </message>
+    <message>
+        <source>These patches are enabled automatically when needed.</source>
+        <comment>patch_codes_compatibility_patches_automatic</comment>
+        <translation>Данные патчи включаются автоматически при необходимости.</translation>
+    </message>
+    <message>
+        <source>Automatic enabling is turned off, so these patches must be enabled manually.</source>
+        <comment>patch_codes_compatibility_patches_manual</comment>
+        <translation>Автоприменение отключено, поэтому данные патчи должны включаться вручную.</translation>
     </message>
     <message>
         <source>Author: %1$s</source>
@@ -4810,7 +4901,7 @@ Are you sure you want to continue?</source>
     <message>
         <source>Choice options need unique nonblank names and unsigned 32-bit values.</source>
         <comment>cheat_codes_validation_choice</comment>
-        <translation>Опции выбора должны иметь уникальные не пустые имена и беззнаковые 32-битные значения.</translation>
+        <translation>Варианты опций должны иметь уникальные не пустые имена и беззнаковые 32-битные значения.</translation>
     </message>
     <message>
         <source>Choice mode requires at least one option.</source>
@@ -4855,7 +4946,7 @@ Are you sure you want to continue?</source>
     <message>
         <source>Determines the format that screenshots will be saved/compressed with.</source>
         <comment>settings_summary_screenshot_format</comment>
-        <translation>Определяет формат для сохранения снимков экрана.</translation>
+        <translation>Определяет формат для сохранения/сжатия снимков экрана.</translation>
     </message>
     <message>
         <source>Screenshot Quality</source>
@@ -4883,6 +4974,16 @@ Are you sure you want to continue?</source>
         <translation>Включает ручное кадрирование изображения, с сохранением соотношения сторон. Полезно для удаления чёрных рамок.</translation>
     </message>
     <message>
+        <source>Mailbox Presentation</source>
+        <comment>settings_mailbox_presentation</comment>
+        <translation>Вывод в режиме Mailbox</translation>
+    </message>
+    <message>
+        <source>Controls whether Mailbox (triple-buffered) or FIFO (double-buffered) presentation is used when VSync is enabled. Automatic uses FIFO when syncing to the host refresh rate, and Mailbox otherwise.</source>
+        <comment>settings_summary_mailbox_presentation</comment>
+        <translation>Определяет используемый режим вывода кадров при включении вертикальной синхронизации: Mailbox (тройная буферизация) или FIFO (двойная буферизация). В режиме «Авто» используется FIFO при синхронизации с частотой обновления экрана и Mailbox в остальных случаях.</translation>
+    </message>
+    <message>
         <source>Minimal Output Latency</source>
         <comment>settings_output_latency_minimal</comment>
         <translation>Минимальная задержка вывода</translation>
@@ -4890,7 +4991,47 @@ Are you sure you want to continue?</source>
     <message>
         <source>When enabled, the minimum supported output latency will be used for the host API.</source>
         <comment>settings_summary_output_latency_minimal</comment>
-        <translation>При включении опции используется минимальная задержка, которую поддерживает аудиоинтерфейс системы.</translation>
+        <translation>Если включено, используется минимальная задержка, поддерживаемая аудиоинтерфейсом системы.</translation>
+    </message>
+    <message>
+        <source>Speaker Layout</source>
+        <comment>settings_surround_mode</comment>
+        <translation>Конфигурация динамиков</translation>
+    </message>
+    <message>
+        <source>Decodes matrix-encoded surround from the stereo output to quadraphonic or 5.1 speakers.</source>
+        <comment>settings_summary_surround_mode</comment>
+        <translation>Декодирует матричный объёмный звук из стерео для вывода на четырёхканальные системы или системы 5.1.</translation>
+    </message>
+    <message>
+        <source>Enable LFE Channel</source>
+        <comment>settings_surround_lfe</comment>
+        <translation>Включить канал LFE</translation>
+    </message>
+    <message>
+        <source>Sends low frequencies to the LFE (subwoofer) channel.</source>
+        <comment>settings_summary_surround_lfe</comment>
+        <translation>Направляет низкие частоты в канал LFE (сабвуфера).</translation>
+    </message>
+    <message>
+        <source>Send Ambience to Rear Channels</source>
+        <comment>settings_surround_rear_ambience</comment>
+        <translation>Окружение в тыловые каналы</translation>
+    </message>
+    <message>
+        <source>Sends the diffuse stereo component of the audio to the rear speakers.</source>
+        <comment>settings_summary_surround_rear_ambience</comment>
+        <translation>Направляет диффузную стереосоставляющую звука в тыловые динамики.</translation>
+    </message>
+    <message>
+        <source>Multi-Band Steering</source>
+        <comment>settings_surround_multiband</comment>
+        <translation>Многополосное разделение</translation>
+    </message>
+    <message>
+        <source>Steers low, mid and high frequencies separately, to better separate simultaneous sounds.</source>
+        <comment>settings_summary_surround_multiband</comment>
+        <translation>Распределяет низкие, средние и высокие частоты по каналам для лучшего разграничения одновременно звучащих эффектов.</translation>
     </message>
     <message>
         <source>Sequence Length</source>
@@ -4930,7 +5071,7 @@ Are you sure you want to continue?</source>
     <message>
         <source>Uses a quicker seek method when stretching audio. May reduce quality.</source>
         <comment>settings_summary_stretch_use_quick_seek</comment>
-        <translation>Использует ускоренный метод поиска при растяжении аудио. Возможно снижение качества.</translation>
+        <translation>Включает ускоренный метод поиска при растяжении звука. Возможно ухудшение качества.</translation>
     </message>
     <message>
         <source>Use Anti-Aliasing Filter</source>
@@ -4940,7 +5081,7 @@ Are you sure you want to continue?</source>
     <message>
         <source>Uses an anti-aliasing filter when stretching audio.</source>
         <comment>settings_summary_stretch_use_aa_filter</comment>
-        <translation>Применяет фильтр подавления искажений при растяжении аудио.</translation>
+        <translation>Применяет фильтр подавления искажений при растяжении звука.</translation>
     </message>
     <message>
         <source>Analog Toggle</source>
@@ -5015,7 +5156,7 @@ Are you sure you want to continue?</source>
     <message>
         <source>Back up or move your data</source>
         <comment>transfer_data_help_title</comment>
-        <translation>Резервируйте или перенесите ваши данные</translation>
+        <translation>Создайте резервную копию или перенесите ваши данные</translation>
     </message>
     <message>
         <source>Exporting copies your saves, settings and other files to a folder or ZIP file. Importing adds the files from one to this device, which lets you move them between devices.</source>
@@ -5150,17 +5291,17 @@ Are you sure you want to continue?</source>
     <message>
         <source>Transfer complete. %1$d files copied, %2$d skipped.</source>
         <comment>transfer_data_result_complete</comment>
-        <translation>Перенос завершён. Скопировано файлов: %1$d, пропропущено: %2$d.</translation>
+        <translation>Перенос завершён. Скопировано файлов: %1$d, пропущено: %2$d.</translation>
     </message>
     <message>
         <source>Transfer finished with errors. %1$d files copied, %2$d skipped, %3$d failed.</source>
         <comment>transfer_data_result_failures</comment>
-        <translation>Перенос завершён с ошибками. Скопировано файлов: %1$d, пропропущено: %2$d, ошибок: %3$d.</translation>
+        <translation>Перенос завершён с ошибками. Скопировано файлов: %1$d, пропущено: %2$d, ошибок: %3$d.</translation>
     </message>
     <message>
         <source>Transfer cancelled. %1$d files copied, %2$d skipped, %3$d failed.</source>
         <comment>transfer_data_result_cancelled</comment>
-        <translation>Перенос отменён. Скопировано файлов: %1$d, пропропущено: %2$d, ошибок: %3$d.</translation>
+        <translation>Перенос отменён. Скопировано файлов: %1$d, пропущено: %2$d, ошибок: %3$d.</translation>
     </message>
     <message>
         <source>The transfer failed.</source>
@@ -5238,6 +5379,16 @@ Are you sure you want to continue?</source>
         <translation>Настройки CD-ROM</translation>
     </message>
     <message>
+        <source>FMV Deblocking</source>
+        <comment>settings_deblocking_24_bit</comment>
+        <translation>Деблокинг FMV</translation>
+    </message>
+    <message>
+        <source>Reduces block edges and noise around outlines in supported 24-bit FMVs.</source>
+        <comment>settings_summary_deblocking_24_bit</comment>
+        <translation>Сглаживает границы блоков и уменьшает шум вокруг контуров в поддерживаемых 24-битных роликах.</translation>
+    </message>
+    <message>
         <source>Downsampling Display Scale</source>
         <comment>settings_downsample_scale</comment>
         <translation>Масштаб даунсэмплинга</translation>
@@ -5248,6 +5399,16 @@ Are you sure you want to continue?</source>
         <translation>Задаёт разрешение, применяемое к итоговому изображению. Значение 1x производит сжатие до оригинального разрешения консоли.</translation>
     </message>
     <message>
+        <source>Auto-Enable PGXP Patches</source>
+        <comment>settings_pgxp_enable_patches</comment>
+        <translation>Автовключение патчей PGXP</translation>
+    </message>
+    <message>
+        <source>Automatically enables game patches made for PGXP, when available and PGXP is turned on.</source>
+        <comment>settings_summary_pgxp_enable_patches</comment>
+        <translation>Автоматически включает PGXP-патчи для игр, если они доступны и активирован PGXP.</translation>
+    </message>
+    <message>
         <source>Skip presenting frames when the image has not changed. Can help performance on very slow devices.</source>
         <comment>settings_summary_skip_duplicate_frames</comment>
         <translation>Пропускает вывод кадров при отсутствии изменений изображения. Может повысить производительность на очень слабых устройствах.</translation>
@@ -5255,7 +5416,7 @@ Are you sure you want to continue?</source>
     <message>
         <source>When enabled, the clock speed set below will be used. Overclocking may break games.</source>
         <comment>settings_summary_overclock_enable</comment>
-        <translation>При включении опции будет использоваться заданное значение частоты. Разгон может нарушить работу игр.</translation>
+        <translation>При включении будет использоваться заданное значение частоты. Разгон может нарушить работу игр.</translation>
     </message>
     <message>
         <source>Region</source>
@@ -5265,12 +5426,12 @@ Are you sure you want to continue?</source>
     <message>
         <source>Game Specific Controller Settings</source>
         <comment>input_settings_game_specific_input</comment>
-        <translation>Настройки контроллеров для игры</translation>
+        <translation>Конфигурация контроллеров для игры</translation>
     </message>
     <message>
         <source>Uses separate controller settings for this game instead of the global settings.</source>
         <comment>input_settings_game_specific_summary</comment>
-        <translation>Включает отдельную конфигурацию контроллеров для игры вместо глобальных настроек.</translation>
+        <translation>Включает для игры отдельные настройки контроллеров вместо глобальных.</translation>
     </message>
     <message>
         <source>Copy %s to…</source>
@@ -5335,7 +5496,7 @@ Are you sure you want to continue?</source>
     <message>
         <source>Fast Forward Boot</source>
         <comment>settings_fast_forward_boot</comment>
-        <translation>Ускорение загрузки</translation>
+        <translation>Ускорение при запуске</translation>
     </message>
     <message>
         <source>Fast forwards through the early loading process when fast booting, saving time. Results may vary between games.</source>
@@ -5345,12 +5506,12 @@ Are you sure you want to continue?</source>
     <message>
         <source>Fast Forward Memory Card Access</source>
         <comment>settings_fast_forward_access</comment>
-        <translation>Ускорение карт памяти</translation>
+        <translation>Ускорение при доступе к карте памяти</translation>
     </message>
     <message>
         <source>Fast forwards through memory card access, both loading and saving. Can reduce waiting times in games that frequently access memory cards.</source>
         <comment>settings_summary_fast_forward_access</comment>
-        <translation>Ускоряет эмуляцию во время сохранения и загрузки. Снижает время ожидания в играх с частым обращением к карте памяти.</translation>
+        <translation>Ускоряет эмуляцию во время доступа к карте памяти для сохранения и загрузки. Уменьшает ожидание в играх с частым обращением к карте памяти.</translation>
     </message>
     <message>
         <source>Overclocking Percentage</source>
@@ -5370,7 +5531,7 @@ Are you sure you want to continue?</source>
     <message>
         <source>Loads the game image into RAM. Useful for network paths that may become unreliable during gameplay.</source>
         <comment>settings_summary_load_image_to_ram</comment>
-        <translation>Загружает образ игры в оперативную память. Полезно при нестабильной скорости накопителя или чтении по сети.</translation>
+        <translation>При запуске загружает образ игры в оперативную память. Полезно при нестабильной скорости накопителя или чтении по сети.</translation>
     </message>
     <message>
         <source>Apply Image Patches</source>
@@ -5482,7 +5643,7 @@ Are you sure you want to continue?</source>
     <message>
         <source>Unknown / Any Region</source>
         <comment>bios_unknown_region</comment>
-        <translation>Неизвестный / любой регион</translation>
+        <translation>Неизвестно / любой регион</translation>
     </message>
     <message>
         <source>Importing BIOS image…</source>
@@ -5525,7 +5686,7 @@ Would you like to import one now?</source>
     <message>
         <source>Upscales the game&apos;s rendering by the specified multiplier.</source>
         <comment>settings_summary_resolution_scale</comment>
-        <translation>Масштабирует рендеринг в игре на указанный множитель.</translation>
+        <translation>Повышает разрешение рендеринга игры на указанный множитель.</translation>
     </message>
     <message>
         <source>Mute CD Audio</source>
@@ -5535,7 +5696,7 @@ Would you like to import one now?</source>
     <message>
         <source>Forcibly mutes both CD-DA and XA audio from the CD-ROM. Can be used to disable background music in some games.</source>
         <comment>settings_summary_mute_cd_audio</comment>
-        <translation>Принудительно отключает вывод звука в формате XA и с дорожек диска. Может использоваться для отключения музыки в ряде игр.</translation>
+        <translation>Принудительно отключает аудио с диска в CD-DA и XA. Может использоваться для отключения фоновой музыки в некоторых играх.</translation>
     </message>
     <message>
         <source>Crop Mode</source>
@@ -5630,7 +5791,7 @@ Would you like to import one now?</source>
     <message>
         <source>Switches back to 4:3 display aspect ratio when displaying 24-bit content, usually FMVs.</source>
         <comment>settings_summary_force_4_3_for_24_bit</comment>
-        <translation>Переключает соотношение сторон обратно на 4:3 при выводе содержимого в 24-битном цвете (обычно видеозаставок).</translation>
+        <translation>Переключает соотношение сторон обратно на 4:3 при выводе 24-битного контента (обычно видеороликов).</translation>
     </message>
     <message>
         <source>FMV Chroma Smoothing</source>
@@ -5640,7 +5801,7 @@ Would you like to import one now?</source>
     <message>
         <source>Smooths out blockyness between colour transitions in 24-bit content, usually FMVs.</source>
         <comment>settings_summary_chroma_smoothing_24_bit</comment>
-        <translation>Уменьшает артефакты блочности цветовых переходов для содержимого в 24-битном цвете (обычно видеозаставок).</translation>
+        <translation>Сглаживает ступенчатые цветовые переходы в 24-битном контенте (обычно видеороликах).</translation>
     </message>
     <message>
         <source>PGXP Geometry Correction</source>
@@ -5700,12 +5861,12 @@ Would you like to import one now?</source>
     <message>
         <source>Enable Texture Cache</source>
         <comment>settings_enable_texture_cache</comment>
-        <translation>Кэш текстур</translation>
+        <translation>Включить кэш текстур</translation>
     </message>
     <message>
         <source>Enables caching of guest textures, required for texture replacement.</source>
         <comment>settings_summary_enable_texture_cache</comment>
-        <translation>Включает кэширование оригинальных текстур, необходимое для работы функции замены.</translation>
+        <translation>Включает кэширование текстур игры для работы функции замены.</translation>
     </message>
     <message>
         <source>Use Old MDEC Routines</source>
@@ -5715,42 +5876,42 @@ Would you like to import one now?</source>
     <message>
         <source>Enables the older, less accurate MDEC decoding routines. May be required for old replacement backgrounds to match/load.</source>
         <comment>settings_summary_use_old_mdec_routines</comment>
-        <translation>Включает менее точные процедуры декодирования MDEC. Может требоваться для корректной загрузки заменяемых текстур фона в старом формате.</translation>
+        <translation>Включает устаревшие, менее точные процедуры декодирования MDEC. Может требоваться для корректного совпадения и загрузки заменяемых фонов в старом формате.</translation>
     </message>
     <message>
         <source>Enable Texture Replacements</source>
         <comment>settings_enable_texture_replacements</comment>
-        <translation>Замена текстур</translation>
+        <translation>Включить замену текстур</translation>
     </message>
     <message>
         <source>Enables loading of replacement textures. Not compatible with all games.</source>
         <comment>settings_summary_enable_texture_replacements</comment>
-        <translation>Включает загрузку замен текстур. Совместимость зависит от игры.</translation>
+        <translation>Включает загрузку заменяемых текстур. Совместимость зависит от игры.</translation>
     </message>
     <message>
         <source>Enable VRAM Write Replacement</source>
         <comment>settings_enable_vram_write_replacements</comment>
-        <translation>Замена текстур в VRAM</translation>
+        <translation>Включить замену записей в VRAM</translation>
     </message>
     <message>
         <source>Enables the replacement of background textures in supported games.</source>
         <comment>settings_summary_enable_vram_write_replacements</comment>
-        <translation>Включает замещение текстур фона в поддерживаемых играх.</translation>
+        <translation>Включает замену фоновых текстур в поддерживаемых играх.</translation>
     </message>
     <message>
         <source>Preload Replacement Textures</source>
         <comment>settings_preload_textures</comment>
-        <translation>Предзагрузка замен текстур</translation>
+        <translation>Предзагрузка заменяемых текстур</translation>
     </message>
     <message>
         <source>Loads all replacement texture to RAM, reducing stuttering at runtime.</source>
         <comment>settings_summary_preload_textures</comment>
-        <translation>Загружает все замены текстур в ОЗУ, уменьшая подтормаживания во время игры.</translation>
+        <translation>Загружает все заменяемые текстуры в ОЗУ, уменьшая подтормаживания во время игры.</translation>
     </message>
     <message>
         <source>Screenshots</source>
         <comment>settings_category_screenshots</comment>
-        <translation>Скриншоты</translation>
+        <translation>Снимки экрана</translation>
     </message>
     <message>
         <source>Numerator</source>
@@ -5770,12 +5931,12 @@ Would you like to import one now?</source>
     <message>
         <source>Readahead Sectors</source>
         <comment>settings_readahead_sectors</comment>
-        <translation>Упреждающее чтение</translation>
+        <translation>Упреждение чтения секторов</translation>
     </message>
     <message>
         <source>Reduces hitches in emulation by reading/decompressing CD data asynchronously on a worker thread.</source>
         <comment>settings_summary_readahead_sectors</comment>
-        <translation>Снижает задержки эмуляции за счёт асинхронного чтения и распаковки данных диска в отдельном потоке.</translation>
+        <translation>Снижает подтормаживания при эмуляции за счёт асинхронного чтения и распаковки данных диска в фоновом потоке.</translation>
     </message>
     <message>
         <source>Enable Region Check</source>
@@ -5840,7 +6001,7 @@ Would you like to import one now?</source>
     <message>
         <source>Smooths polygon edges by rendering multiple samples per pixel. Increases GPU load.</source>
         <comment>settings_summary_multisamples</comment>
-        <translation>Сглаживает края полигонов за счёт множественной выборки пикселей. Увеличивает нагрузку на GPU.</translation>
+        <translation>Сглаживает края полигонов за счёт множественной выборки пикселей. Повышает нагрузку на GPU.</translation>
     </message>
     <message>
         <source>Perspective Correct Colors</source>
@@ -5850,7 +6011,7 @@ Would you like to import one now?</source>
     <message>
         <source>CPU Mode</source>
         <comment>settings_pgxp_cpu</comment>
-        <translation>Режим CPU</translation>
+        <translation>CPU-режим</translation>
     </message>
     <message>
         <source>Culling Correction</source>
@@ -5900,12 +6061,12 @@ Would you like to import one now?</source>
     <message>
         <source>Sets the minimum delay for the &apos;Maximum&apos; read speedup level.</source>
         <comment>settings_summary_max_read_speedup_cycles</comment>
-        <translation>Задаёт минимальную задержку в циклах для ускорения поиска в режиме «Максимум».</translation>
+        <translation>Задаёт минимальную задержку в циклах при ускорении поиска в режиме «Максимум».</translation>
     </message>
     <message>
         <source>Simulates the region check present in original, unmodified consoles.</source>
         <comment>settings_summary_region_check</comment>
-        <translation>Имитирует проверку региона немодифицированных оригинальных консолей.</translation>
+        <translation>Имитирует проверку региона в немодифицированных оригинальных консолях.</translation>
     </message>
     <message>
         <source>Logs BIOS calls to printf(). Not all games contain debugging messages.</source>
@@ -5950,7 +6111,7 @@ Would you like to import one now?</source>
     <message>
         <source>Uses perspective-correct interpolation for colors, which can improve visuals in some games.</source>
         <comment>settings_summary_pgxp_color_correction</comment>
-        <translation>Использует правильную интерполяцию цветов. Может улучшить качество графики.</translation>
+        <translation>Применяет правильную интерполяцию цветов. Может улучшить качество графики.</translation>
     </message>
     <message>
         <source>Increases the precision of polygon culling, reducing the number of holes in geometry.</source>
@@ -5970,7 +6131,7 @@ Would you like to import one now?</source>
     <message>
         <source>Uses perspective-correct interpolation for texture coordinates, straightening out warped textures.</source>
         <comment>settings_summary_pgxp_texture_correction</comment>
-        <translation>Использует правильную интерполяцию координат, выпрямляя искажения на поверхностях объектов.</translation>
+        <translation>Применяет правильную интерполяцию координат, выпрямляя искажения на поверхностях объектов.</translation>
     </message>
     <message>
         <source>Rounds texture coordinates instead of flooring when upscaling. Can fix misaligned textures in some games, but break others.</source>
@@ -6000,12 +6161,12 @@ Would you like to import one now?</source>
     <message>
         <source>Samples 16-bit direct-color textures at native resolution when upscaling. Can fix filtering of FMVs/backgrounds in some games.</source>
         <comment>settings_summary_disable_upscaled_direct_textures</comment>
-        <translation>Выполняет выборку 16-битных текстур прямого цвета в исходном разрешении при повышении разрешения. Может исправить фильтрацию видеозаставок и фона в ряде игр.</translation>
+        <translation>Выполняет выборку 16-битных текстур прямого цвета в исходном разрешении при повышении разрешения. Может исправить фильтрацию видеороликов и фона в ряде игр.</translation>
     </message>
     <message>
         <source>Filter Framebuffer Uploads</source>
         <comment>settings_filter_framebuffer_uploads</comment>
-        <translation>Фильтрация данных фреймбуфера</translation>
+        <translation>Фильтрация загрузок фреймбуфера</translation>
     </message>
     <message>
         <source>Applies the selected sprite texture filter to framebuffer uploads, smoothing backgrounds in some games while preserving 24-bit video.</source>
@@ -6035,7 +6196,7 @@ Would you like to import one now?</source>
     <message>
         <source>Shows the entirety of the console&apos;s VRAM instead of the display area (debugging feature).</source>
         <comment>settings_summary_show_vram</comment>
-        <translation>Показывает в области игры полное содержимое видеопамяти консоли (функция отладки).</translation>
+        <translation>Выводит на экран полное содержимое видеопамяти консоли (функция отладки).</translation>
     </message>
     <message>
         <source>Global settings copied.</source>
@@ -6080,7 +6241,7 @@ Would you like to import one now?</source>
     <message>
         <source>Players</source>
         <comment>game_properties_players</comment>
-        <translation>Игроки</translation>
+        <translation>Игроков</translation>
     </message>
     <message>
         <source>Save Blocks</source>
@@ -6095,7 +6256,7 @@ Would you like to import one now?</source>
     <message>
         <source>Uses separate game settings for each disc in a set. Can only be changed on the first disc.</source>
         <comment>game_settings_use_separate_disc_settings_summary</comment>
-        <translation>Включает раздельные настройки для дисков игры. Можно применить только к первому диску.</translation>
+        <translation>Включает раздельные настройки для всех дисков в сете. Можно применить только к первому диску.</translation>
     </message>
     <message>
         <source>Maximum Read Speedup Cycles</source>
@@ -6110,7 +6271,7 @@ Would you like to import one now?</source>
     <message>
         <source>Sets the minimum delay for the &apos;Maximum&apos; seek speedup level.</source>
         <comment>settings_summary_max_seek_speedup_cycles</comment>
-        <translation>Задаёт минимальную задержку в циклах для ускорения поиска в режиме «Максимум».</translation>
+        <translation>Задаёт минимальную задержку в циклах при ускорении поиска в режиме «Максимум».</translation>
     </message>
     <message>
         <source>Skip Duplicate Frames</source>
@@ -6140,7 +6301,7 @@ Would you like to import one now?</source>
     <message>
         <source>High Contrast</source>
         <comment>settings_theme_entries[15]</comment>
-        <translation>Высокая контрастность</translation>
+        <translation>Высокий контраст</translation>
     </message>
     <message>
         <source>Glacier</source>
@@ -6285,7 +6446,7 @@ Would you like to import one now?</source>
     <message>
         <source>Start: %1$s | Length: %2$s</source>
         <comment>disc_verify_track_times</comment>
-        <translation>Начало: %1\(s \vert{} Длина: \%2\)s</translation>
+        <translation>Начало: %1$s | Длина: %2$s</translation>
     </message>
     <message>
         <source>Hash: %1$s</source>
@@ -6325,7 +6486,7 @@ Would you like to import one now?</source>
     <message>
         <source>Fine Crop Mode</source>
         <comment>settings_fine_crop_mode</comment>
-        <translation>Режим точной обрезки</translation>
+        <translation>Режим точного кадрирования</translation>
     </message>
     <message>
         <source>Left Crop</source>
@@ -6335,7 +6496,7 @@ Would you like to import one now?</source>
     <message>
         <source>Adjusts the left crop edge in pixels.</source>
         <comment>settings_summary_fine_crop_left</comment>
-        <translation>Количество пикселей, срезаемых с левого края.</translation>
+        <translation>Количество пикселей, срезаемых по левому краю.</translation>
     </message>
     <message>
         <source>Top Crop</source>
@@ -6345,7 +6506,7 @@ Would you like to import one now?</source>
     <message>
         <source>Adjusts the top crop edge in pixels.</source>
         <comment>settings_summary_fine_crop_top</comment>
-        <translation>Количество пикселей, срезаемых с верхнего края.</translation>
+        <translation>Количество пикселей, срезаемых по верхнему краю.</translation>
     </message>
     <message>
         <source>Right Crop</source>
@@ -6355,7 +6516,7 @@ Would you like to import one now?</source>
     <message>
         <source>Adjusts the right crop edge in pixels.</source>
         <comment>settings_summary_fine_crop_right</comment>
-        <translation>Количество пикселей, срезаемых с правого края.</translation>
+        <translation>Количество пикселей, срезаемых по правому краю.</translation>
     </message>
     <message>
         <source>Bottom Crop</source>
@@ -6365,7 +6526,7 @@ Would you like to import one now?</source>
     <message>
         <source>Adjusts the bottom crop edge in pixels.</source>
         <comment>settings_summary_fine_crop_bottom</comment>
-        <translation>Количество пикселей, срезаемых с нижнего края.</translation>
+        <translation>Количество пикселей, срезаемых по нижнему краю.</translation>
     </message>
     <message>
         <source>Pre-Frame Sleep</source>
@@ -6388,19 +6549,9 @@ Would you like to import one now?</source>
         <translation>Задаёт длительность задержки перед выводом каждого кадра.</translation>
     </message>
     <message>
-        <source>Disable Mailbox Presentation</source>
-        <comment>settings_disable_mailbox_presentation</comment>
-        <translation>Отключить режим Mailbox</translation>
-    </message>
-    <message>
-        <source>Forces the use of FIFO over mailbox presentation, which may be needed for some drivers.</source>
-        <comment>settings_summary_disable_mailbox_presentation</comment>
-        <translation>Принудительно использует вывод в FIFO вместо Mailbox. Может требоваться для работы некоторых драйверов.</translation>
-    </message>
-    <message>
         <source>Time Stretching</source>
         <comment>settings_category_time_stretching</comment>
-        <translation>Растяжение звука</translation>
+        <translation>Растяжение по времени</translation>
     </message>
     <message>
         <source>None</source>
@@ -6415,7 +6566,7 @@ Would you like to import one now?</source>
     <message>
         <source>Switch View</source>
         <comment>touchscreen_controller_switch_view</comment>
-        <translation>Переключить вид</translation>
+        <translation>Сменить вид</translation>
     </message>
     <message>
         <source>Open Pause Menu</source>
@@ -6672,7 +6823,17 @@ Would you like to import one now?</source>
     <message>
         <source>Asks for confirmation before closing a game from the pause menu.</source>
         <comment>settings_summary_confirm_power_off</comment>
-        <translation>Запрашивает подтверждение при выходе из игры в меню паузы.</translation>
+        <translation>Запрашивает подтверждение при закрытии игры из меню паузы.</translation>
+    </message>
+    <message>
+        <source>CD Audio Volume</source>
+        <comment>settings_cd_audio_volume</comment>
+        <translation>Громкость CD-аудио</translation>
+    </message>
+    <message>
+        <source>Controls the volume of CD-DA and XA audio from the CD-ROM, relative to the rest of the game&apos;s audio.</source>
+        <comment>settings_summary_cd_audio_volume</comment>
+        <translation>Регулирует громкость аудио с диска в CD-DA и XA относительно остального звука в игре.</translation>
     </message>
     <message>
         <source>Menu Volume</source>
@@ -6683,6 +6844,11 @@ Would you like to import one now?</source>
         <source>Controls the volume of sound effects played by the Big Picture UI and achievement notifications.</source>
         <comment>settings_summary_menu_volume</comment>
         <translation>Регулирует громкость звуковых сигналов интерфейса Big Picture и уведомлений о достижениях.</translation>
+    </message>
+    <message>
+        <source>Shows a visual history of frame times in the top-right corner of the display.</source>
+        <comment>settings_summary_show_frame_times</comment>
+        <translation>Показывает в правом верхнем углу экрана график времени кадра.</translation>
     </message>
     <message>
         <source>Mid-Frame Scanout</source>
@@ -6957,7 +7123,7 @@ Would you like to import one now?</source>
     <message>
         <source>Bind All Inputs</source>
         <comment>controller_settings_bind_all</comment>
-        <translation>Привязка всех элементов управления</translation>
+        <translation>Привязка всех кнопок</translation>
     </message>
     <message>
         <source>Asks for each button and axis in turn, so you can bind them by pressing them on your controller.</source>
@@ -6990,19 +7156,9 @@ Would you like to import one now?</source>
         <translation>Отмотать сюда</translation>
     </message>
     <message>
-        <source>State %1$d of %2$d</source>
-        <comment>emulation_menu_rewind_position</comment>
-        <translation>Состояние %1$d из %2$d</translation>
-    </message>
-    <message>
         <source>-%1$s</source>
         <comment>emulation_menu_rewind_seconds_behind</comment>
         <translation>-%1$s</translation>
-    </message>
-    <message>
-        <source>Latest</source>
-        <comment>emulation_menu_rewind_latest</comment>
-        <translation>Последнее</translation>
     </message>
     <message>
         <source>Restart Game</source>
@@ -7212,12 +7368,12 @@ Would you like to import one now?</source>
     <message>
         <source>Memory card &apos;%s&apos; imported.</source>
         <comment>memory_card_imported</comment>
-        <translation>Карта памяти &apos;%s&apos; импортирована.</translation>
+        <translation>Карта памяти «%s» импортирована.</translation>
     </message>
     <message>
         <source>A memory card named &apos;%s&apos; already exists. Do you want to overwrite it? Any existing data will be lost.</source>
         <comment>memory_card_import_already_exists</comment>
-        <translation>Карта памяти с именем «&apos;%s» уже существует. Перезаписать её? Все данные будут утеряны.</translation>
+        <translation>Карта памяти с именем «%s» уже существует. Перезаписать её? Все данные будут утеряны.</translation>
     </message>
     <message>
         <source>Use Single Card For Multi-Disc Games</source>
@@ -7232,7 +7388,7 @@ Would you like to import one now?</source>
     <message>
         <source>The number of memory cards that can be used depends on multitap and game support.</source>
         <comment>settings_memory_card_multitap_message</comment>
-        <translation>Количество доступных карт памяти зависит от Multitap и поддержки в игре.</translation>
+        <translation>Количество доступных карт памяти зависит от режима Multitap и поддержки в игре.</translation>
     </message>
     <message>
         <source>Memory Card Type</source>
@@ -7277,7 +7433,7 @@ Would you like to import one now?</source>
     <message>
         <source>Supported formats: %s</source>
         <comment>setup_wizard_game_folders_supported_formats</comment>
-        <translation>Поддерживаемые форматы: %s</translation>
+        <translation>Поддержка форматов: %s</translation>
     </message>
     <message>
         <source>Use GPU-Based Validation</source>
@@ -7287,7 +7443,7 @@ Would you like to import one now?</source>
     <message>
         <source>Enable GPU-based validation when supported by the host&apos;s renderer API. Only for developer use.</source>
         <comment>settings_summary_use_gpu_based_validation</comment>
-        <translation>Включает валидацию на стороне GPU, если она поддерживается графическим интерфейсом устройства. Только для разработчиков.</translation>
+        <translation>Включает валидацию на стороне GPU, если она поддерживается графическим интерфейсом системы. Только для разработчиков.</translation>
     </message>
     <message>
         <source>Display Shaders</source>
@@ -7407,7 +7563,7 @@ Would you like to import one now?</source>
     <message>
         <source>Move Up</source>
         <comment>list_item_move_up</comment>
-        <translation>Переместить вверх</translation>
+        <translation>Переместить выше</translation>
     </message>
     <message>
         <source>Remove</source>
@@ -7417,7 +7573,7 @@ Would you like to import one now?</source>
     <message>
         <source>Move Down</source>
         <comment>list_item_move_down</comment>
-        <translation>Переместить вниз</translation>
+        <translation>Переместить ниже</translation>
     </message>
     <message>
         <source>Additional GLSL, ReShade, and Slang shaders can be added in %1$s.</source>
@@ -7492,7 +7648,7 @@ Would you like to import one now?</source>
     <message>
         <source>Mode</source>
         <comment>touchscreen_controller_mode</comment>
-        <translation>Режим</translation>
+        <translation>Кнопка Mode</translation>
     </message>
     <message>
         <source>Steering</source>
@@ -7587,7 +7743,7 @@ Would you like to import one now?</source>
     <message>
         <source>Download Covers</source>
         <comment>game_list_download_covers</comment>
-        <translation>Загрузить обложки</translation>
+        <translation>Загрузка обложек</translation>
     </message>
     <message>
         <source>Change Background</source>
@@ -7633,7 +7789,7 @@ Would you like to import one now?</source>
 
 Multi-track games in bin format require a cuesheet (.cue) to start.</source>
         <comment>game_list_empty_supported_formats</comment>
-        <translation>Поддерживаемые форматы:
+        <translation>Поддержка форматов:
 
 %s
 
@@ -7739,7 +7895,7 @@ Multi-track games in bin format require a cuesheet (.cue) to start.</source>
     <message>
         <source>Delete State</source>
         <comment>game_resume_delete_state</comment>
-        <translation>Удалить сохранение</translation>
+        <translation>Удалить состояние</translation>
     </message>
     <message>
         <source>Do you want to clear or set a new background image?</source>
@@ -7854,7 +8010,7 @@ Multi-track games in bin format require a cuesheet (.cue) to start.</source>
     <message>
         <source>Changes the amount of RAM installed in the emulated console. Retail games do not use extra RAM.</source>
         <comment>settings_summary_ram_size</comment>
-        <translation>Изменяет установленный объём ОЗУ эмулируемой консоли. Коммерческие игры не используют расширенную память.</translation>
+        <translation>Изменяет установленный объём ОЗУ эмулируемой консоли. Обычные игры не используют расширенную память.</translation>
     </message>
     <message>
         <source>Installed VRAM</source>
@@ -7864,7 +8020,7 @@ Multi-track games in bin format require a cuesheet (.cue) to start.</source>
     <message>
         <source>Changes the amount of VRAM installed in the emulated console. Retail games do not use extra VRAM.</source>
         <comment>settings_summary_vram_size</comment>
-        <translation>Изменяет установленный объём видеопамяти эмулируемой консоли. Коммерческие игры не используют расширенную видеопамять.</translation>
+        <translation>Изменяет установленный объём видеопамяти эмулируемой консоли. Обычные игры не используют расширенную видеопамять.</translation>
     </message>
     <message>
         <source>Fast Forward While Loading</source>
@@ -7874,7 +8030,7 @@ Multi-track games in bin format require a cuesheet (.cue) to start.</source>
     <message>
         <source>Fast forwards when the game stops updating the screen while reading from the disc. Does not apply to animated loading screens.</source>
         <comment>settings_summary_fast_forward_loading</comment>
-        <translation>Ускоряет эмуляцию, когда игра перестаёт обновлять экран при чтении с диска. Не работает на анимированных экранах загрузки.</translation>
+        <translation>Ускоряет эмуляцию, когда игра перестаёт обновлять экран при чтении с диска. Не работает для анимированных экранов загрузки.</translation>
     </message>
     <message>
         <source>Scale Idle Timeout</source>
@@ -7909,17 +8065,17 @@ Multi-track games in bin format require a cuesheet (.cue) to start.</source>
     <message>
         <source>Loads replacement textures in the background, reducing stuttering at runtime. The original texture is shown for a few frames until the replacement has loaded.</source>
         <comment>settings_summary_async_texture_loading</comment>
-        <translation>Загружает замены текстур в фоновом режиме, уменьшая подтормаживания во время игры. Оригинальная текстура отображается в течение нескольких кадров, пока не загрузится замена.</translation>
+        <translation>Загружает замены текстур в фоновом режиме, уменьшая подтормаживания во время игры. Оригинальная текстура отображается в течение нескольких кадров, пока не подгрузится замена.</translation>
     </message>
     <message>
         <source>Enable Texture Dumping</source>
         <comment>settings_enable_texture_dumping</comment>
-        <translation>Включить дамп текстур</translation>
+        <translation>Включить выгрузку текстур</translation>
     </message>
     <message>
         <source>Enables dumping of textures to image files, which can be replaced. Not compatible with all games. Dumping can use a large amount of storage space.</source>
         <comment>settings_summary_enable_texture_dumping</comment>
-        <translation>Включает сохранение текстур в файлы изображений для последующей замены. Совместимо не со всеми играми. Создание дампа может занять много места на накопителе.</translation>
+        <translation>Включает сохранение дампа текстур в файлы изображений для последующей замены. Совместимо не со всеми играми. Создание дампа может занять много места на накопителе.</translation>
     </message>
     <message>
         <source>Always Track Uploads</source>
@@ -7934,17 +8090,17 @@ Multi-track games in bin format require a cuesheet (.cue) to start.</source>
     <message>
         <source>Dump Replaced Textures</source>
         <comment>settings_dump_replaced_textures</comment>
-        <translation>Сохранять заменяемые текстуры</translation>
+        <translation>Выгружать заменённые текстуры</translation>
     </message>
     <message>
         <source>Dumps textures that have replacements already loaded.</source>
         <comment>settings_summary_dump_replaced_textures</comment>
-        <translation>Создаёт дамп текстур, для которых уже загружены замены.</translation>
+        <translation>Сохраняет дамп текстур, для которых уже загружены замены.</translation>
     </message>
     <message>
         <source>Enable VRAM Write Dumping</source>
         <comment>settings_enable_vram_write_dumping</comment>
-        <translation>Дамп записи в VRAM</translation>
+        <translation>Включить выгрузку записей в VRAM</translation>
     </message>
     <message>
         <source>Writes backgrounds that can be replaced to the dump directory. Dumping can use a large amount of storage space.</source>
@@ -7969,22 +8125,22 @@ Multi-track games in bin format require a cuesheet (.cue) to start.</source>
     <message>
         <source>Texture Dumping Mode</source>
         <comment>settings_category_texture_dumping_mode</comment>
-        <translation>Режим дампа текстур</translation>
+        <translation>Режим выгрузки текстур</translation>
     </message>
     <message>
         <source>Dump Texture Pages</source>
         <comment>settings_dump_texture_pages</comment>
-        <translation>Дамп страниц текстур</translation>
+        <translation>Выгружать страницы текстур</translation>
     </message>
     <message>
         <source>The texture dumping system can either operate in page mode, or write-tracking mode. Replacements can be loaded from either dump method.</source>
         <comment>settings_summary_dump_texture_pages</comment>
-        <translation>Система дампа текстур может работать в режиме страниц или в режиме отслеживания записи. Замены текстуры можно загружать с любым способом дампа.</translation>
+        <translation>Система выгрузки текстур может работать либо в страничном режиме, либо в режиме отслеживания записи. Загрузка заменяемых текстур поддерживается с любым методом дампа.</translation>
     </message>
     <message>
         <source>Dump Full Texture Pages</source>
         <comment>settings_dump_full_texture_pages</comment>
-        <translation>Дамп полных страниц текстур</translation>
+        <translation>Выгружать полные страницы текстур</translation>
     </message>
     <message>
         <source>Dumps and replaces whole 256x256 texture pages instead of the regions that are drawn. Only applies in page mode.</source>
@@ -7994,12 +8150,12 @@ Multi-track games in bin format require a cuesheet (.cue) to start.</source>
     <message>
         <source>Dump C16 Textures</source>
         <comment>settings_dump_c16_textures</comment>
-        <translation>Дамп текстур C16</translation>
+        <translation>Выгружать текстуры C16</translation>
     </message>
     <message>
         <source>Dumps direct (16-bit) textures, which are mostly used for FMVs and post-processing. Leaving this off reduces garbage dumps, but some games require it.</source>
         <comment>settings_summary_dump_c16_textures</comment>
-        <translation>Сохраняет прямые (16-битные) текстуры, которые чаще всего используются для видеозаставок и постобработки. Оставьте выключенным, чтобы уменьшить количество мусорных дампов, но некоторым играм требуется включение этого параметра.</translation>
+        <translation>Сохраняет прямые (16-битные) текстуры, которые чаще всего используются для видеороликов и постобработки. Оставьте выключенным, чтобы уменьшить количество мусорных дампов, но некоторым играм требуется включение этого параметра.</translation>
     </message>
     <message>
         <source>Reduce Palette Range</source>
@@ -8009,7 +8165,7 @@ Multi-track games in bin format require a cuesheet (.cue) to start.</source>
     <message>
         <source>Reduces palettes to the colors that are used, reducing duplication and improving replacement reliability for 8-bit textures in some games, such as Metal Gear Solid.</source>
         <comment>settings_summary_reduce_palette_range</comment>
-        <translation>Ограничивает палитры только до используемых цветов, уменьшая повторы и повышая надёжность замены 8-битных текстур в некоторых играх, например в Metal Gear Solid.</translation>
+        <translation>Ограничивает палитры только до используемых цветов, уменьшая повторы и повышая надёжность при замене 8-битных текстур в некоторых играх (напр., в Metal Gear Solid).</translation>
     </message>
     <message>
         <source>Write Tracking Options</source>
@@ -8064,7 +8220,7 @@ Multi-track games in bin format require a cuesheet (.cue) to start.</source>
     <message>
         <source>Texture Dumping Options</source>
         <comment>settings_category_texture_dumping_options</comment>
-        <translation>Параметры дампа текстур</translation>
+        <translation>Параметры выгрузки текстур</translation>
     </message>
     <message>
         <source>Dump Size Threshold Width</source>
@@ -8074,7 +8230,7 @@ Multi-track games in bin format require a cuesheet (.cue) to start.</source>
     <message>
         <source>Determines the minimum size of a texture that will be dumped. Textures with a size smaller than this value will be ignored.</source>
         <comment>settings_summary_dump_texture_width_threshold</comment>
-        <translation>Определяет минимальный размер дампов текстур. Текстуры меньше указанного значения игнорируются.</translation>
+        <translation>Определяет минимальный размер выгружаемых текстур. Текстуры меньше указанного значения игнорируются.</translation>
     </message>
     <message>
         <source>Dump Size Threshold Height</source>
@@ -8094,12 +8250,12 @@ Multi-track games in bin format require a cuesheet (.cue) to start.</source>
     <message>
         <source>Dumps backgrounds with every pixel opaque, ignoring semi-transparency.</source>
         <comment>settings_summary_dump_vram_write_set_alpha_channel</comment>
-        <translation>Сохраняет фоновые текстуры со всеми непрозрачными пикселями, игнорируя полупрозрачность.</translation>
+        <translation>Сохраняет текстуры фона со всеми непрозрачными пикселями, игнорируя полупрозрачность.</translation>
     </message>
     <message>
         <source>Background Dumping Options</source>
         <comment>settings_category_background_dumping_options</comment>
-        <translation>Параметры дампа фоновых текстур</translation>
+        <translation>Параметры дампа текстур фона</translation>
     </message>
     <message>
         <source>Determines the minimum size of a VRAM write that will be dumped, in background dumping mode. Uploads smaller than this size will be ignored.</source>
@@ -8234,7 +8390,7 @@ Multi-track games in bin format require a cuesheet (.cue) to start.</source>
     <message>
         <source>Activates runahead when analog input changes, which significantly increases system requirements.</source>
         <comment>settings_summary_runahead_for_analog_input</comment>
-        <translation>Активирует упреждение при изменении аналогового ввода, что значительно повышает системные требования.</translation>
+        <translation>Активирует упреждение при изменении аналогового ввода, что значительно повышает нагрузку на ресурсы.</translation>
     </message>
     <message>
         <source>Load Devices From Save States</source>
@@ -8254,7 +8410,7 @@ Multi-track games in bin format require a cuesheet (.cue) to start.</source>
     <message>
         <source>Tries to detect FMVs and disable read speedup during games that don&apos;t use XA streaming audio.</source>
         <comment>settings_summary_disable_speedup_on_mdec</comment>
-        <translation>Пытается распознавать видеозаставки и отключать ускорение чтения в играх, не использующих потоковое аудио в формате XA.</translation>
+        <translation>Пытается распознавать видеоролики и отключать ускорение чтения в играх, не использующих потоковое аудио в формате XA.</translation>
     </message>
     <message>
         <source>Allow Booting Without SBI File</source>
@@ -8279,7 +8435,7 @@ Multi-track games in bin format require a cuesheet (.cue) to start.</source>
     <message>
         <source>Log File Timestamps</source>
         <comment>settings_log_file_timestamps</comment>
-        <translation>Метки времени в файле лога</translation>
+        <translation>Метки времени в имени файла</translation>
     </message>
     <message>
         <source>Includes the elapsed time since the application start in file logs.</source>
@@ -8364,7 +8520,7 @@ Multi-track games in bin format require a cuesheet (.cue) to start.</source>
     <message>
         <source>Discs</source>
         <comment>emulation_menu_change_media_discs</comment>
-        <translation>Диски</translation>
+        <translation>Образы дисков</translation>
     </message>
     <message>
         <source>Logged in since %s</source>
@@ -8459,7 +8615,7 @@ Multi-track games in bin format require a cuesheet (.cue) to start.</source>
     <message>
         <source>Specify the URLs to download covers from, with one template URL per line. Tap a variable below to insert it at the cursor.</source>
         <comment>game_list_download_covers_instructions</comment>
-        <translation>Укажите ссылки для загрузки обложек, по одной в строке. Нажмите на переменную ниже, чтобы вставить её в позицию курсора.</translation>
+        <translation>Укажите ссылки для загрузки обложек, по одному шаблону в строке. Нажмите на переменную ниже, чтобы вставить её в позицию курсора.</translation>
     </message>
     <message>
         <source>Example: https://www.example-not-a-real-domain.com/covers/${serial}.jpg</source>
@@ -8474,7 +8630,7 @@ ${filetitle}: Name component of the game&apos;s filename.
 ${serial}: Serial of the game.</source>
         <comment>game_list_download_covers_variables</comment>
         <translation>${title}: название игры.
-${savetitle}: название сохранения для игры, с суффиксом региона.
+${savetitle}: название сохранения для игры, включая суффикс региона.
 ${localizedtitle}: локализованное название игры на языке оригинала.
 ${filetitle}: название в имени файла игры.
 ${serial}: серийный номер игры.</translation>
@@ -8497,7 +8653,7 @@ ${serial}: серийный номер игры.</translation>
     <message>
         <source>On-Screen Display</source>
         <comment>settings_tab_osd</comment>
-        <translation>Экранная индикация</translation>
+        <translation>Индикация</translation>
     </message>
     <message>
         <source>Theme, fonts, messages and statistics overlays</source>
@@ -8552,17 +8708,17 @@ ${serial}: серийный номер игры.</translation>
     <message>
         <source>Game details and verification</source>
         <comment>settings_tab_information_summary</comment>
-        <translation>Сведения и проверка игры</translation>
+        <translation>Сведения и проверка данных игры</translation>
     </message>
     <message>
         <source>Fixes and enhancements for this game</source>
         <comment>settings_tab_patches_summary</comment>
-        <translation>Исправления и улучшения для этой игры</translation>
+        <translation>Исправления и улучшения для текущей игры</translation>
     </message>
     <message>
         <source>Cheat codes for this game</source>
         <comment>settings_tab_cheats_summary</comment>
-        <translation>Чит-коды для этой игры</translation>
+        <translation>Чит-коды для текущей игры</translation>
     </message>
     <message>
         <source>On-screen controller layout and appearance</source>
@@ -8670,8 +8826,36 @@ ${serial}: серийный номер игры.</translation>
         <translation>Максимальная задержка: 0 мс (0 мс растяжение + 0 мс буфер + 0 мс вывод)</translation>
     </message>
     <message>
+        <source>CD Audio Volume:</source>
+        <translation>Громкость CD-аудио:</translation>
+    </message>
+    <message>
+        <source>Reset CD Audio Volume</source>
+        <translation>Сброс громкости CD-аудио</translation>
+    </message>
+    <message>
+        <source>Surround Decoding</source>
+        <translation>Декодирование объёмного звука</translation>
+    </message>
+    <message>
+        <source>Speaker Layout:</source>
+        <translation>Конфигурация динамиков:</translation>
+    </message>
+    <message>
+        <source>Enable LFE Channel</source>
+        <translation>Включить канал LFE</translation>
+    </message>
+    <message>
+        <source>Send Ambience to Rear Channels</source>
+        <translation>Окружение в тыловые каналы</translation>
+    </message>
+    <message>
+        <source>Multi-Band Steering</source>
+        <translation>Многополосное разделение</translation>
+    </message>
+    <message>
         <source>Sequence Length:</source>
-        <translation>Длина фрагмента:</translation>
+        <translation>Длина фрагментов:</translation>
     </message>
     <message>
         <source>Reset Sequence Length</source>
@@ -8755,7 +8939,7 @@ ${serial}: серийный номер игры.</translation>
     </message>
     <message>
         <source>Forcibly mutes both CD-DA and XA audio from the CD-ROM. Can be used to disable background music in some games.</source>
-        <translation>Принудительно отключает вывод звука в формате XA и с дорожек диска. Может использоваться для отключения музыки в некоторых играх.</translation>
+        <translation>Принудительно отключает аудио с диска в CD-DA и XA. Может использоваться для отключения фоновой музыки в некоторых играх.</translation>
     </message>
     <message>
         <source>N/A</source>
@@ -8771,7 +8955,7 @@ ${serial}: серийный номер игры.</translation>
     </message>
     <message>
         <source>Determines how much latency there is between the audio being picked up by the host API, and played through speakers.</source>
-        <translation>Определяет задержку между обработкой данных аудиоинтерфейсом и воспроизведением на устройстве.</translation>
+        <translation>Определяет задержку между обработкой данных аудиоинтерфейсом системы и воспроизведением на устройстве.</translation>
     </message>
     <message>
         <source>Minimal Output Latency</source>
@@ -8823,11 +9007,35 @@ ${serial}: серийный номер игры.</translation>
     </message>
     <message>
         <source>Enable Quick Seek</source>
-        <translation>Включение быстрого поиска</translation>
+        <translation>Быстрый поиск</translation>
     </message>
     <message>
         <source>Checked</source>
         <translation>Включено</translation>
+    </message>
+    <message>
+        <source>CD Audio Volume</source>
+        <translation>Громкость CD-аудио</translation>
+    </message>
+    <message>
+        <source>Controls the volume of CD-DA and XA audio from the CD-ROM, relative to the rest of the game&apos;s audio.</source>
+        <translation>Регулирует громкость аудио с диска в CD-DA и XA относительно остального звука в игре.</translation>
+    </message>
+    <message>
+        <source>Decodes matrix-encoded surround from the stereo output to quadraphonic or 5.1 speakers, without adding latency. Games which do not encode surround will mostly play from the front speakers.</source>
+        <translation>Декодирует матричный объёмный звук из стерео для вывода на четырёхканальные или 5.1 системы без дополнительной задержки. В играх без surround-кодирования звук будет воспроизводиться преимущественно через фронтальные динамики.</translation>
+    </message>
+    <message>
+        <source>Sends low frequencies to the LFE (subwoofer) channel. Not needed if your receiver already redirects bass from the main speakers.</source>
+        <translation>Направляет низкие частоты в канал LFE (сабвуфера). Не требуется, если ваш ресивер уже перенаправляет бас с основных динамиков.</translation>
+    </message>
+    <message>
+        <source>Sends the diffuse stereo component of the audio to the rear speakers at a reduced volume, for a more enveloping sound with music.</source>
+        <translation>Направляет диффузную стереосоставляющую звука в тыловые динамики с понижением громкости для более обволакивающего звучания музыки.</translation>
+    </message>
+    <message>
+        <source>Steers low, mid and high frequencies separately, so that simultaneous sounds in different directions are separated slightly better, at the cost of a less stable image for ambient sounds.</source>
+        <translation>Разделяет низкие, средние и высокие частоты по каналам для лучшего разграничения одновременно звучащих эффектов ценой менее стабильной панорамы фоновых звуков.</translation>
     </message>
     <message>
         <source>Enables the quick seeking algorithm in the time-stretch routine. Reduces CPU usage at a minor cost to audio quality.</source>
@@ -8835,7 +9043,7 @@ ${serial}: серийный номер игры.</translation>
     </message>
     <message>
         <source>Enable Anti-Alias Filter</source>
-        <translation>Включение фильтра сглаживания</translation>
+        <translation>Фильтр сглаживания</translation>
     </message>
     <message>
         <source>Enables an anti-aliasing filter used by the pitch transposer. Disabling it may reduce quality when pitch shifting but can slightly reduce CPU usage.</source>
@@ -9010,7 +9218,7 @@ You can manually update DuckStation by re-downloading the latest release. Do you
     </message>
     <message>
         <source>Processing Update...</source>
-        <translation>Обработка обновления...</translation>
+        <translation>Установка обновления...</translation>
     </message>
 </context>
 <context>
@@ -9085,11 +9293,11 @@ You can manually update DuckStation by re-downloading the latest release. Do you
     </message>
     <message>
         <source>Logs BIOS calls to printf(). Not all games contain debugging messages.</source>
-        <translation>Записывает вызовы BIOS в printf(). Не все игры содержат отладочные сообщения.</translation>
+        <translation>Записывает вызовы BIOS в printf(). Сообщения по отладке доступны не во всех играх.</translation>
     </message>
     <message>
         <source>Select BIOS Directory</source>
-        <translation>Выбор каталога BIOS</translation>
+        <translation>Выбрать папку BIOS</translation>
     </message>
     <message>
         <source>Refreshes the list of BIOS images that can be selected.</source>
@@ -9109,7 +9317,7 @@ You can manually update DuckStation by re-downloading the latest release. Do you
     </message>
     <message>
         <source>Simulates a device plugged into the console&apos;s parallel port. Usually these are flash cartridges, and require some sort of image dump to function.</source>
-        <translation>Симулирует устройство, подключенное к параллельному порту консоли. Обычно это флеш-картриджи, которые требуют наличия образа для корректной работы.</translation>
+        <translation>Имитирует устройство, подключенное к параллельному порту консоли. Обычно это флеш-картриджи, которые требуют наличия образа для корректной работы.</translation>
     </message>
     <message>
         <source>Image Path</source>
@@ -9165,8 +9373,6 @@ You can manually update DuckStation by re-downloading the latest release. Do you
     </message>
     <message>
         <source>Unknown</source>
-        <translatorcomment>**Неизвестный, неизвестен, неизвестно (список биос)
-неизвестный, неустановленный, незнакомый, неопознанный</translatorcomment>
         <translation>Неизвестный</translation>
     </message>
     <message>
@@ -9175,7 +9381,7 @@ You can manually update DuckStation by re-downloading the latest release. Do you
     </message>
     <message>
         <source>Select PIO Image</source>
-        <translation>Выбор образа PIO</translation>
+        <translation>Выбрать образ PIO</translation>
     </message>
     <message>
         <source>Unchecked</source>
@@ -9306,7 +9512,7 @@ Your dump may be corrupted, or the physical disc is scratched.</source>
     <name>CaptureSettingsWidget</name>
     <message>
         <source>Screenshots</source>
-        <translation>Снимки</translation>
+        <translation>Снимки экрана</translation>
     </message>
     <message>
         <source>Screenshot Size:</source>
@@ -9322,11 +9528,11 @@ Your dump may be corrupted, or the physical disc is scratched.</source>
     </message>
     <message>
         <source>File Name Format:</source>
-        <translation>Формат файла:</translation>
+        <translation>Шаблон имени файла:</translation>
     </message>
     <message>
         <source>Save Location:</source>
-        <translation>Расположение сохранения:</translation>
+        <translation>Место сохранения:</translation>
     </message>
     <message>
         <source>Browse...</source>
@@ -9338,11 +9544,15 @@ Your dump may be corrupted, or the physical disc is scratched.</source>
     </message>
     <message>
         <source>Media Capture</source>
-        <translation>Запись мультимедиа</translation>
+        <translation>Захват медиа</translation>
     </message>
     <message>
         <source>Backend:</source>
         <translation>Движок:</translation>
+    </message>
+    <message>
+        <source>Video Capture</source>
+        <translation>Захват видео</translation>
     </message>
     <message>
         <source>Container:</source>
@@ -9351,6 +9561,10 @@ Your dump may be corrupted, or the physical disc is scratched.</source>
     <message>
         <source>Codec:</source>
         <translation>Кодек:</translation>
+    </message>
+    <message>
+        <source>Audio Capture</source>
+        <translation>Захват аудио</translation>
     </message>
     <message>
         <source>Bitrate:</source>
@@ -9379,15 +9593,15 @@ Your dump may be corrupted, or the physical disc is scratched.</source>
     </message>
     <message>
         <source>Select Screenshots Directory</source>
-        <translation>Выбрать каталог снимков</translation>
+        <translation>Выберите папку скриншотов</translation>
     </message>
     <message>
         <source>Select Media Capture Directory</source>
-        <translation>Выбрать каталог для записи медиафайлов</translation>
+        <translation>Выберите папку захвата медиа</translation>
     </message>
     <message>
         <source>Screenshot Size</source>
-        <translation>Размер снимка</translation>
+        <translation>Размер снимков</translation>
     </message>
     <message>
         <source>Screen Resolution</source>
@@ -9395,11 +9609,11 @@ Your dump may be corrupted, or the physical disc is scratched.</source>
     </message>
     <message>
         <source>Determines the resolution at which screenshots will be saved. Internal resolutions preserve more detail at the cost of file size.</source>
-        <translation>Определить разрешение, в котором будут сохраняться снимки. Внутренние разрешения сохраняют больше деталей за счет размера файла.</translation>
+        <translation>Определяет разрешение сохраняемых скриншотов. Режимы с внутренним разрешением сохраняют больше деталей, но увеличивают размер файла.</translation>
     </message>
     <message>
         <source>Save Location</source>
-        <translation>Расположение сохранения</translation>
+        <translation>Место сохранения</translation>
     </message>
     <message>
         <source>Default</source>
@@ -9407,27 +9621,27 @@ Your dump may be corrupted, or the physical disc is scratched.</source>
     </message>
     <message>
         <source>Specifies the directory where screenshots will be saved.</source>
-        <translation>Указывает каталог, в который будут сохраняться снимки.</translation>
+        <translation>Задаёт папку для сохранения скриншотов.</translation>
     </message>
     <message>
         <source>Save Name</source>
-        <translation>Сохранить имя</translation>
+        <translation>Сохраняемое имя</translation>
     </message>
     <message>
         <source>Determines the format of the filename used when saving screenshots, and whether a subdirectory is created per-game.</source>
-        <translation>Определяет формат файла, используемый при сохранении снимков, а также то, создается ли отдельный подкаталог для каждой игры.</translation>
+        <translation>Определяет шаблон имени файла при сохранении скриншотов и необходимость создания отдельной подпапки для каждой игры.</translation>
     </message>
     <message>
         <source>Screenshot Format</source>
-        <translation>Формат скриншота</translation>
+        <translation>Формат снимков</translation>
     </message>
     <message>
         <source>Determines the file format used to contain the captured video.</source>
-        <translation>Определяет формат файла, используемый для сохранения записанного видео.</translation>
+        <translation>Определяет формат файла, используемый при записи видео.</translation>
     </message>
     <message>
         <source>Selects which Video Codec to be used for media capture. &lt;b&gt;If unsure, leave it on default.&lt;/b&gt;</source>
-        <translation>Выбирает видеокодек для записи. &lt;b&gt;Если не уверены, оставьте значение по умолчанию.&lt;/b&gt;</translation>
+        <translation>Задаёт видеокодек, используемый при захвате медиа. &lt;b&gt;Если не уверены, оставьте значение по умолчанию.&lt;/b&gt;</translation>
     </message>
     <message>
         <source>%1 kbps</source>
@@ -9435,27 +9649,27 @@ Your dump may be corrupted, or the physical disc is scratched.</source>
     </message>
     <message>
         <source>Determines the file format used to contain the captured audio.</source>
-        <translation>Определяет формат файла, используемый для сохранения записанного аудио.</translation>
+        <translation>Определяет формат файла, используемый при записи аудио.</translation>
     </message>
     <message>
         <source>Selects which Audio Codec to be used for media capture. &lt;b&gt;If unsure, leave it on default.&lt;/b&gt;</source>
-        <translation>Выбирает аудиокодек для записи. &lt;b&gt;Если не уверены, оставьте значение по умолчанию.&lt;/b&gt;</translation>
+        <translation>Задаёт аудиокодек, используемый при захвате медиа. &lt;b&gt;Если не уверены, оставьте значение по умолчанию.&lt;/b&gt;</translation>
     </message>
     <message>
         <source>%1 (Unknown)</source>
-        <translation>%1 (Неизвестно)</translation>
+        <translation>%1 (неизвестно)</translation>
     </message>
     <message>
         <source>Selects the format which will be used to save screenshots. JPEG produces smaller files, but loses detail.</source>
-        <translation>Выбор формата, который будет использоваться для сохранения снимков экрана. JPEG создает файлы меньшего размера, но теряет детали.</translation>
+        <translation>Задаёт формат для сохранения скриншотов. JPEG создаёт файлы меньшего размера, но снижает детализацию.</translation>
     </message>
     <message>
         <source>Screenshot Quality</source>
-        <translation>Качество снимка</translation>
+        <translation>Качество снимков</translation>
     </message>
     <message>
         <source>Selects the quality at which screenshots will be compressed. Higher values preserve more detail for JPEG, and reduce file size for PNG.</source>
-        <translation>Выбор качества сжатия снимков. Более высокие значения сохраняют больше деталей для JPEG и уменьшают размер файла для PNG.</translation>
+        <translation>Задаёт качество сжатия скриншотов. Более высокие значения сохраняют больше деталей для JPEG и уменьшают размер файла для PNG.</translation>
     </message>
     <message>
         <source>Backend</source>
@@ -9463,7 +9677,7 @@ Your dump may be corrupted, or the physical disc is scratched.</source>
     </message>
     <message>
         <source>Selects the framework that is used to encode video/audio.</source>
-        <translation>Выбирает платформу, которая используется для кодирования видео/аудио.</translation>
+        <translation>Задаёт программную платформу, используемую для кодирования видео и звука.</translation>
     </message>
     <message>
         <source>Container</source>
@@ -9471,7 +9685,7 @@ Your dump may be corrupted, or the physical disc is scratched.</source>
     </message>
     <message>
         <source>Specifies the directory where media capture (video/audio) will be saved.</source>
-        <translation>Указывает каталог, в который будут сохраняться записанные медиафайлы (видео/аудио).</translation>
+        <translation>Задаёт папку для сохранения записанных медиафайлов (видео и аудио).</translation>
     </message>
     <message>
         <source>Video Codec</source>
@@ -9483,11 +9697,11 @@ Your dump may be corrupted, or the physical disc is scratched.</source>
     </message>
     <message>
         <source>Sets the video bitrate to be used. Larger bitrate generally yields better video quality at the cost of larger resulting file size.</source>
-        <translation>Устанавливает битрейт видео, который будет использоваться. Более высокий битрейт обычно обеспечивает лучшее качество видео за счет увеличения размера файла.</translation>
+        <translation>Задаёт используемый битрейт видео. Более высокие значения обеспечивают лучшее качество, но увеличивают размер файла.</translation>
     </message>
     <message>
         <source>Automatic Resolution</source>
-        <translation>Автоматическое разрешение</translation>
+        <translation>Автовыбор разрешения</translation>
     </message>
     <message>
         <source>Unchecked</source>
@@ -9495,11 +9709,11 @@ Your dump may be corrupted, or the physical disc is scratched.</source>
     </message>
     <message>
         <source>When checked, the video capture resolution will follows the internal resolution of the running game. &lt;b&gt;Be careful when using this setting especially when you are upscaling, as higher internal resolutions (above 4x) can cause system slowdown.&lt;/b&gt;</source>
-        <translation>Если этот флажок установлен, разрешение записи видео будет соответствовать внутреннему разрешению запущенной игры. &lt;b&gt;Будьте осторожны при использовании этого параметра, особенно при масштабировании, поскольку более высокие внутренние разрешения (более 4x) могут привести к замедлению работы системы.&lt;/b&gt;</translation>
+        <translation>Если включено, разрешение записи видео будет соответствовать внутреннему разрешению запущенной игры. &lt;b&gt;Используйте с осторожностью, особенно при повышении разрешения, т.к. установка множителей выше 4x может замедлить работу системы.&lt;/b&gt;</translation>
     </message>
     <message>
         <source>Enable Extra Video Arguments</source>
-        <translation>Включить дополнительные аргументы видео</translation>
+        <translation>Включение дополнительных аргументов видео</translation>
     </message>
     <message>
         <source>Allows you to pass arguments to the selected video codec.</source>
@@ -9515,23 +9729,23 @@ Your dump may be corrupted, or the physical disc is scratched.</source>
     </message>
     <message>
         <source>Parameters passed to the selected video codec.&lt;br&gt;&lt;b&gt;You must use &apos;=&apos; to separate key from value and &apos;:&apos; to separate two pairs from each other.&lt;/b&gt;&lt;br&gt;For example: &quot;crf = 21 : preset = veryfast&quot;</source>
-        <translation>Параметры, передаваемые в выбранный кодек видео.&lt;br&gt;&lt;b&gt;Необходимо использовать знак &quot;=&quot;, чтобы отделить ключ от значения, и знак &quot;:&quot;, чтобы отделить две пары друг от друга.&lt;/b&gt;&lt;br&gt;Например: &quot;crf = 21: предустановка = очень быстро&quot;</translation>
+        <translation>Параметры, передаваемые выбранному видеокодеку.&lt;br&gt;&lt;b&gt;Для разделения ключа и значения используйте «=», а для разделения пар между собой символ «:».&lt;/b&gt;&lt;br&gt;Например: &quot;crf = 21: preset = veryfast&quot;</translation>
     </message>
     <message>
         <source>Audio Codec</source>
-        <translation>Кодек звука</translation>
+        <translation>Аудиокодек</translation>
     </message>
     <message>
         <source>Audio Bitrate</source>
-        <translation>Битрейт звука</translation>
+        <translation>Битрейт аудио</translation>
     </message>
     <message>
         <source>Sets the audio bitrate to be used.</source>
-        <translation>Устанавливает битрейт звука, который будет использоваться.</translation>
+        <translation>Задаёт используемый битрейт аудио.</translation>
     </message>
     <message>
         <source>Enable Extra Audio Arguments</source>
-        <translation>Включить дополнительные аргументы звука</translation>
+        <translation>Включение дополнительных аргументов аудио</translation>
     </message>
     <message>
         <source>Allows you to pass arguments to the selected audio codec.</source>
@@ -9539,11 +9753,11 @@ Your dump may be corrupted, or the physical disc is scratched.</source>
     </message>
     <message>
         <source>Extra Audio Arguments</source>
-        <translation>Дополнительные аргументы звука</translation>
+        <translation>Дополнительные аргументы аудио</translation>
     </message>
     <message>
         <source>Parameters passed to the selected audio codec.&lt;br&gt;&lt;b&gt;You must use &apos;=&apos; to separate key from value and &apos;:&apos; to separate two pairs from each other.&lt;/b&gt;&lt;br&gt;For example: &quot;compression_level = 4 : joint_stereo = 1&quot;</source>
-        <translation>Параметры, передаваемые в выбранный кодек звука.&lt;br&gt;&lt;b&gt;Необходимо использовать знак &quot;=&quot;, чтобы отделить ключ от значения, и символ &quot;:&quot;, чтобы отделить две пары друг от друга.&lt;/b&gt;&lt;br&gt;Например: &quot;compression_level = 4: Joint_stereo = 1&quot;</translation>
+        <translation>Параметры, передаваемые выбранному аудиокодеку.&lt;br&gt;&lt;b&gt;Для разделения ключа и значения используйте «=», а для разделения пар между собой символ «:».&lt;/b&gt;&lt;br&gt;Например: &quot;compression_level = 4: joint_stereo = 1&quot;</translation>
     </message>
     <message>
         <source>%1 (%2)</source>
@@ -9630,17 +9844,17 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
         <translation>Автоматически (в конце кадра)</translation>
     </message>
     <message numerus="yes">
-        <source>%n game patches need more RAM/VRAM than is installed.</source>
+        <source>%n game patch changes take effect after a restart.</source>
         <comment>OSD Message</comment>
         <translation>
-            <numerusform>%n патч для игры требует больше ОЗУ/видеопамяти, чем установлено.</numerusform>
-            <numerusform>%n патча для игры требуют больше ОЗУ/видеопамяти, чем установлено.</numerusform>
-            <numerusform>%n патчей для игры требуют больше ОЗУ/видеопамяти, чем установлено.</numerusform>
+            <numerusform>Изменения для %n патча игры вступят в силу после перезапуска.</numerusform>
+            <numerusform>Изменения для %n патчей игры вступят в силу после перезапуска.</numerusform>
+            <numerusform>Изменения для %n патчей игры вступят в силу после перезапуска.</numerusform>
         </translation>
     </message>
     <message>
-        <source>Restart the game to enable them.</source>
-        <translation>Перезагрузите игру, чтобы включить их.</translation>
+        <source>Restart the game to apply them.</source>
+        <translation>Перезагрузите игру для применения изменений.</translation>
     </message>
     <message numerus="yes">
         <source>%n game patches are active.</source>
@@ -9711,7 +9925,7 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
     <name>ColorPickerButton</name>
     <message>
         <source>Select LED Color</source>
-        <translation>Выберите цвет подсветки</translation>
+        <translation>Выберите цвет светодиода</translation>
     </message>
 </context>
 <context>
@@ -9738,7 +9952,7 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
     </message>
     <message>
         <source>Enable Recompiler ICache</source>
-        <translation>Включить ICache в рекомпиляторе</translation>
+        <translation>Кэш инструкций в рекомпиляторе</translation>
     </message>
     <message>
         <source>Scale Idle Timeout</source>
@@ -9746,7 +9960,7 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
     </message>
     <message>
         <source>CD-ROM Emulation</source>
-        <translation>Эмуляция дисковода</translation>
+        <translation>Эмуляция CD-ROM</translation>
     </message>
     <message>
         <source>Read Speedup:</source>
@@ -9758,7 +9972,7 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
     </message>
     <message>
         <source>Apply Image Patches</source>
-        <translation>Применение патчей для образов</translation>
+        <translation>Применять патчи к образам</translation>
     </message>
     <message>
         <source>Switch to Next Disc on Stop</source>
@@ -9779,15 +9993,15 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
     </message>
     <message>
         <source>Fast Boot</source>
-        <translation>Быстрая загрузка</translation>
+        <translation>Быстрый запуск</translation>
     </message>
     <message>
         <source>Fast Forward Boot</source>
-        <translation>Перемотка при загрузке</translation>
+        <translation>Ускорение при запуске</translation>
     </message>
     <message>
         <source>Fast Forward Memory Card Access</source>
-        <translation>Перемотка при доступе к карте памяти</translation>
+        <translation>Ускорение при доступе к карте памяти</translation>
     </message>
     <message>
         <source>Frame Rate:</source>
@@ -9804,7 +10018,7 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
     </message>
     <message>
         <source>Preload Image to RAM</source>
-        <translation>Предварительная загрузка образа в ОЗУ</translation>
+        <translation>Предзагрузка образа в ОЗУ</translation>
     </message>
     <message>
         <source>Loads the game image into RAM. Useful for network paths that may become unreliable during gameplay. In some cases also eliminates stutter when games initiate audio track playback.</source>
@@ -9819,28 +10033,24 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
         <translation>Определить эмулируемый тип оборудования.</translation>
     </message>
     <message>
-        <source>Utilizes the chosen frame timing regardless of the active region. This feature can be used to force PAL games to run at 60Hz and NTSC games to run at 50Hz. For most games which have a speed tied to the framerate, this will result in the game running approximately 17% faster or slower. For variable frame rate games, it may not affect the speed.</source>
-        <translation>Использует выбранную синхронизацию кадров независимо от активного региона. Эту функцию можно использовать, чтобы заставить игры PAL работать на частоте 60 Гц, а игры NTSC — на частоте 50 Гц. Для большинства игр, скорость которых привязана к частоте кадров, это приведет к работе примерно на 17% быстрее или медленнее. На скорость игр с переменной частотой кадров это может не повлиять.</translation>
-    </message>
-    <message>
         <source>Skips the boot animation. Safe to enable.</source>
         <translation>Пропускает анимацию загрузки. Безопасно для включения.</translation>
     </message>
     <message>
         <source>Fast forwards through the early loading process when fast booting, saving time. Results may vary between games.</source>
-        <translation>Перемотка в процессе ранней загрузки при быстрой загрузке, что позволяет сэкономить время. Результаты могут варьироваться в зависимости от игры.</translation>
+        <translation>Сокращает ожидание за счёт ускорения начального этапа загрузки, если включен «Быстрый запуск». Результат зависит от игры.</translation>
     </message>
     <message>
         <source>Fast forwards through memory card access, both loading and saving. Can reduce waiting times in games that frequently access memory cards.</source>
-        <translation>Перемотка при доступе к карте памяти, как при загрузке, так и при сохранении. Может сократить время ожидания в играх, которые часто обращаются к картам памяти.</translation>
+        <translation>Ускоряет эмуляцию при доступе к карте памяти для сохранения и загрузки. Уменьшает время ожидания в играх с частым обращением к карте памяти.</translation>
     </message>
     <message>
         <source>Fast forwards when the game stops updating the screen while reading from the disc. Does not apply to animated loading screens.</source>
-        <translation>Ускоряет эмуляцию, когда игра перестаёт обновлять экран при чтении с диска. Не работает на анимированных экранах загрузки.</translation>
+        <translation>Ускоряет эмуляцию, когда игра перестаёт обновлять экран при чтении с диска. Не работает для анимированных экранов загрузки.</translation>
     </message>
     <message>
         <source>Changes the amount of RAM installed in the emulated console. Retail games do not use extra RAM. Forced maps all installed RAM regardless of game configuration, needed for 16MB with retail BIOSes.</source>
-        <translation>Изменяет объём ОЗУ эмулируемой консоли. Коммерческие игры не используют расширенную память. В режимах «Принудительно» объём ОЗУ распределяется полностью независимо от конфигурации игры. Требуется для работы 16 МБ с BIOS серийных моделей.</translation>
+        <translation>Изменяет установленный объём ОЗУ эмулируемой консоли. Коммерческие игры не используют расширенную память. В режимах «Принудительно» объём ОЗУ распределяется полностью независимо от конфигурации игры. Требуется для работы 16 МБ с BIOS серийных моделей.</translation>
     </message>
     <message>
         <source>Installed VRAM</source>
@@ -9848,7 +10058,7 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
     </message>
     <message>
         <source>Changes the amount of VRAM installed in the emulated console. Retail games do not use extra VRAM. Forced makes the second VRAM bank accessible regardless of the game enabling it or not.</source>
-        <translation>Изменяет объём видеопамяти эмулируемой консоли. Коммерческие игры не используют расширенную видеопамять. В режимах «Принудительно» второй банк VRAM доступен независимо от поддержки в игре.</translation>
+        <translation>Изменяет установленный объём видеопамяти эмулируемой консоли. Коммерческие игры не используют расширенную видеопамять. В режимах «Принудительно» второй банк VRAM доступен независимо от поддержки в игре.</translation>
     </message>
     <message>
         <source>Execution Mode</source>
@@ -9877,6 +10087,10 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
         <translation>Процент разгона</translation>
     </message>
     <message>
+        <source>Utilizes the chosen frame timing regardless of the active region. This feature can be used to force PAL games to run at 60Hz and NTSC games to run at 50Hz. For most games which have a speed tied to the framerate, this will result in the game running approximately 17% faster or slower. For variable frame rate games, it may not affect the speed. The 120Hz and 100Hz options double the rate of the video timers, most games must be patched to run at this speed.</source>
+        <translation>Использует выбранную частоту развёртки независимо от текущего региона. Данная функция позволяет принудительно запускать PAL-игры в 60 Гц, а NTSC - в 50 Гц. В большинстве игр с привязкой скорости к частоте кадров это приведёт к ускорению или замедлению геймплея примерно на 17%. Может не оказывать влияния на игры с динамической частотой кадров. Режимы 120 Гц и 100 Гц удваивают частоту видеотаймеров, но для работы на такой скорости большинству игр потребуется применение патчей.</translation>
+    </message>
+    <message>
         <source>100%</source>
         <translation>100%</translation>
     </message>
@@ -9903,7 +10117,7 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
     </message>
     <message>
         <source>CD-ROM Seek Speedup</source>
-        <translation>Ускорение поиска на CD-ROM</translation>
+        <translation>Ускорение поиска CD-ROM</translation>
     </message>
     <message>
         <source>Reduces the simulated time for the CD-ROM sled to move to different areas of the disc. Can improve loading times, but crash games which do not expect the CD-ROM to operate faster.</source>
@@ -9916,7 +10130,7 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
     </message>
     <message>
         <source>Automatically switches to the next disc in the game when the game stops the CD-ROM motor. No switch will occur if the last disc in the game is already selected. &lt;strong&gt;Does not work for all games.&lt;/strong&gt;</source>
-        <translation>Автоматически переключается на следующий диск в игре, когда игра останавливает двигатель дисковода. Переключение не произойдет, если последний диск в игре уже выбран. &lt;strong&gt;Работает не со всеми играми.&lt;/strong&gt;</translation>
+        <translation>Автоматически переключается на следующий диск при остановке игрой двигателя CD-ROM. Переключение не сработает, если последний диск игры уже выбран. &lt;strong&gt;Работает не со всеми играми.&lt;/strong&gt;</translation>
     </message>
     <message>
         <source>CPU Overclocking Warning</source>
@@ -9928,11 +10142,11 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
     </message>
     <message>
         <source>Installed RAM:</source>
-        <translation>Установленный объём ОЗУ:</translation>
+        <translation>Объём ОЗУ:</translation>
     </message>
     <message>
         <source>Installed RAM</source>
-        <translation>Установленный объём ОЗУ</translation>
+        <translation>Объём ОЗУ</translation>
     </message>
 </context>
 <context>
@@ -10178,7 +10392,7 @@ Select a controller type above to connect one.</source>
     </message>
     <message>
         <source>Mode LED</source>
-        <translation>Светодиод Mode</translation>
+        <translation>Светодиод кнопки Mode</translation>
     </message>
     <message>
         <source>Face Buttons</source>
@@ -10285,7 +10499,7 @@ Select a controller type above to connect one.</source>
     </message>
     <message>
         <source>Emergency</source>
-        <translation>Экстренное торможение</translation>
+        <translation>Экстренный тормоз</translation>
     </message>
     <message>
         <source>A</source>
@@ -10475,7 +10689,7 @@ Select a controller type above to connect one.</source>
     </message>
     <message>
         <source>Mode</source>
-        <translation>Mode</translation>
+        <translation>Кнопка Mode</translation>
     </message>
     <message>
         <source>Mode LED</source>
@@ -10767,7 +10981,7 @@ Select a controller type above to connect one.</source>
     </message>
     <message>
         <source>Middle Red/Okay</source>
-        <translation>Красная посередине/ОК</translation>
+        <translation>Красная по центру/Okay</translation>
     </message>
 </context>
 <context>
@@ -10789,15 +11003,15 @@ Select a controller type above to connect one.</source>
     <name>ControllerGlobalSettingsWidget</name>
     <message>
         <source>Controller Multitap</source>
-        <translation>Мультитап контроллера</translation>
+        <translation>Адаптер Multitap</translation>
     </message>
     <message>
         <source>The multitap enables up to 8 controllers to be connected to the console. Each multitap provides 4 ports. Multitap is not supported by all games.</source>
-        <translation>Мультитап позволяет подключить к консоли до 8 контроллеров. Каждый мультитап предоставляет 4 порта. Мультитап поддерживается не всеми играми.</translation>
+        <translation>Multitap позволяет подключить к консоли до 8 контроллеров. Каждый адаптер предоставляет 4 порта. Поддерживается не всеми играми.</translation>
     </message>
     <message>
         <source>Multitap Mode:</source>
-        <translation>Режим мультитап:</translation>
+        <translation>Режим Multitap:</translation>
     </message>
     <message>
         <source>SDL Input Source</source>
@@ -10809,31 +11023,31 @@ Select a controller type above to connect one.</source>
     </message>
     <message>
         <source>Detected Devices</source>
-        <translation>Обнаруженные устройства</translation>
+        <translation>Найденные устройства</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The XInput source provides support for controllers that use the XInput protocol. This source should &lt;span style=&quot; font-weight:700;&quot;&gt;only&lt;/span&gt; be used if you are using a XInput wrapper library.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Источник XInput обеспечивает поддержку контроллеров, использующих протокол XInput. Этот источник следует использовать &lt;span style=&quot; font-weight:700;&quot;&gt;только&lt;/span&gt; в том случае, если вы используете библиотеку-обертку XInput.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Источник XInput обеспечивает поддержку контроллеров, использующих протокол XInput. Этот источник следует использовать &lt;span style=&quot; font-weight:700;&quot;&gt;только&lt;/span&gt; в том случае, если вы применяете библиотеку-обёртку для XInput.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>Enables the player LED on DualSense controllers.</source>
-        <translation>Включает светодиодный индикатор игрока на контроллерах DualSense.</translation>
+        <translation>Включает индикацию игрока на контроллерах DualSense.</translation>
     </message>
     <message>
         <source>Adjusts LED settings for controllers with configurable LEDs.</source>
-        <translation>Настраивает параметры светодиодов для контроллеров с настраиваемыми светодиодами.</translation>
+        <translation>Изменяет параметры светодиодов для контроллеров с настраиваемой подсветкой.</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Allows rumble and LED effects for DualShock 4 / DualSense controllers in Bluetooth mode. This option is not required for wired connections.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Enabling enhanced reports may result in your controller being unusable in other applications until it is turned off and on again.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Включает вибрацию и светодиодные эффекты для контроллеров DualShock 4 / DualSense в режиме Bluetooth. Для проводного подключения эта опция не требуется.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Включение расширенных отчетов может привести к тому, что контроллер перестанет работать в других приложениях до тех пор, пока его не выключат и снова не включат.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Включает эффекты вибрации и подсветки для контроллеров DualShock 4 / DualSense в режиме Bluetooth. Не требуется при проводном подключении.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Включение расширенных рапортов может привести к тому, что контроллер перестанет работать в других приложениях до переподключения.&lt;/span&gt;&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>DualShock 4 / DualSense Enhanced Mode (Bluetooth Only)</source>
-        <translation>DualShock 4 / DualSense в расширенном режиме (только по Bluetooth)</translation>
+        <translation>Расширенный режим DualShock 4 / DualSense (только по Bluetooth)</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;The SDL input source supports most controllers, and is the preferred option. Enhanced mode may be required for the Vibration/LED functionality of DualShock 4 / DualSense pads in Bluetooth mode. You can also edit &lt;a href=&quot;ADVANCED_SDL_OPTIONS&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#99ebff;&quot;&gt;advanced options&lt;/span&gt;&lt;/a&gt; which control device-specific behavior.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
-        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Источник ввода SDL поддерживает большинство контроллеров и является предпочтительным вариантом. Для работы функций вибрации и светодиодов контроллеров DualShock 4 / DualSense в режиме Bluetooth может потребоваться расширенный режим. Вы также можете редактировать &lt;a href=&quot;ADVANCED_SDL_OPTIONS&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#99ebff;&quot;&gt;расширенные настройки&lt;/span&gt;&lt;/a&gt;, которые управляют поведением конкретных устройств.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
+        <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;Источник ввода SDL поддерживает большинство контроллеров и является предпочтительным вариантом. Расширенный режим может требоваться для работы вибрации и светодиодов геймпадов DualShock 4 / DualSense в режиме Bluetooth. Вы также можете изменить &lt;a href=&quot;ADVANCED_SDL_OPTIONS&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#99ebff;&quot;&gt;расширенные параметры&lt;/span&gt;&lt;/a&gt;, управляющие поведением конкретных устройств.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
         <source>LEDs</source>
@@ -10841,11 +11055,11 @@ Select a controller type above to connect one.</source>
     </message>
     <message>
         <source>Enables the SDL input source and detection of controllers.</source>
-        <translation>Включает источник ввода SDL и обнаружение контроллеров.</translation>
+        <translation>Включает источник ввода SDL и определение контроллеров.</translation>
     </message>
     <message>
         <source>Allows use of the touchpad for DualShock 4 / DualSense controllers as a pointer, for use with lightguns.</source>
-        <translation>Позволяет использовать тачпад контроллеров DualShock 4 / DualSense в качестве указателя при игре с лазерными пистолетами.</translation>
+        <translation>Позволяет использовать тачпад контроллеров DualShock 4 / DualSense в качестве указателя для светового пистолета.</translation>
     </message>
     <message>
         <source>Saves supported controllers by serial or device identity so bindings survive port and connection-order changes when possible.</source>
@@ -10865,7 +11079,7 @@ Select a controller type above to connect one.</source>
     </message>
     <message>
         <source>The DirectInput source provides support for legacy controllers which do not support XInput. Accessing these controllers via SDL is recommended instead.</source>
-        <translation>Библиотека DirectInput обеспечивает поддержку устаревших контроллеров, не поддерживающих XInput. Вместо этого рекомендуется использовать доступ к этим контроллерам через SDL.</translation>
+        <translation>Источник DirectInput обеспечивает поддержку устаревших контроллеров, не поддерживающих XInput. Для доступа к таким контроллерам рекомендуется использовать SDL.</translation>
     </message>
     <message>
         <source>Enable DirectInput Source</source>
@@ -10873,7 +11087,7 @@ Select a controller type above to connect one.</source>
     </message>
     <message>
         <source>Mouse/Pointer Source</source>
-        <translation>Источник ввода мыши/указателя</translation>
+        <translation>Источник мыши/указателя</translation>
     </message>
     <message>
         <source>10</source>
@@ -10881,55 +11095,55 @@ Select a controller type above to connect one.</source>
     </message>
     <message>
         <source>Uses raw input for mice input. Enable if you wish to use multiple mice/lightguns.</source>
-        <translation>Использует необработанные данные ввода от мыши. Включите эту опцию, если хотите использовать несколько мышей или световых пистолетов.</translation>
+        <translation>Использует необработанные данные ввода от мыши. Включите эту опцию, чтобы использовать несколько мышей или световых пистолетов.</translation>
     </message>
     <message>
         <source>Using raw input improves precision when you bind controller sticks to the mouse pointer. Also enables multiple mice to be used.</source>
-        <translation>Использование необработанного ввода повышает точность при привязке джойстиков контроллера к указателю мыши. Также позволяет использовать несколько мышей.</translation>
+        <translation>Использование необработанного ввода повышает точность привязки аналоговых стиков контроллера к указателю мыши. Также позволяет использовать несколько мышей.</translation>
     </message>
     <message>
         <source>Allows sensors such as accelerometers to be mapped to emulated controls. By default sensors will be ignored.</source>
-        <translation>Позволяет привязывать датчики, такие как акселерометры, к эмулируемым элементам управления. По умолчанию датчики игнорируются.</translation>
+        <translation>Разрешает привязку датчиков (напр., акселерометров) к эмулируемым элементам управления. По умолчанию датчики игнорируются.</translation>
     </message>
     <message>
         <source>Enable Sensor Mapping</source>
-        <translation>Включить сопоставление датчиков</translation>
+        <translation>Включить привязку датчиков</translation>
     </message>
     <message>
         <source>When these options are enabled, input sources and hotkeys can be set in this input profile, and will be used instead of the global source/hotkey configuration. By default, sources and hotkeys are always shared between all profiles.</source>
-        <translation>Если эти параметры включены, в данном профиле ввода можно настроить источники ввода и горячие клавиши, которые будут использоваться вместо глобальных настроек источников и горячих клавиш. По умолчанию источники ввода и горячие клавиши всегда используются во всех профилях.</translation>
+        <translation>Включение этих параметров позволяет задать для текущего профиля ввода источники ввода и горячие клавиши, которые будут использоваться вместо источников и горячих клавиш в глобальных настройках. По умолчанию профили ввода используют общие источники ввода и горячие клавиши.</translation>
     </message>
     <message>
         <source>Use Profile Input Sources</source>
-        <translation>Использование источников профилей ввода</translation>
+        <translation>Использовать источники ввода профиля</translation>
     </message>
     <message>
         <source>Use Profile Hotkeys</source>
-        <translation>Использование горячих клавиш профиля</translation>
+        <translation>Использовать горячие клавиши профиля</translation>
     </message>
     <message>
         <source>Vertical Sensitivity:</source>
-        <translation>Вертикальная чувствительность:</translation>
+        <translation>Чувствительность по вертикали:</translation>
     </message>
     <message>
         <source>Horizontal Sensitivity:</source>
-        <translation>Горизонтальная чувствительность:</translation>
+        <translation>Чувствительность по горизонтали:</translation>
     </message>
     <message>
         <source>Mapping Settings</source>
-        <translation>Настройки сопоставления</translation>
+        <translation>Настройки привязки</translation>
     </message>
     <message>
         <source>By default, mapping mouse movement and device sensors is disabled to avoid accidential bindings when manually mapping.</source>
-        <translation>По умолчанию сопоставление движений мыши и датчиков устройства отключено, чтобы избежать случайных настроек при ручном сопоставлении.</translation>
+        <translation>По умолчанию привязка движений мыши и датчиков устройства отключена во избежание случайных назначений при ручной настройке.</translation>
     </message>
     <message>
         <source>Allows the mouse to be mapped to emulated controls. By default movement of the mouse will be ignored.</source>
-        <translation>Позволяет назначать кнопки мыши на эмулированные элементы управления. По умолчанию движения мыши игнорируются.</translation>
+        <translation>Разрешает привязку мыши к эмулируемым элементам управления. По умолчанию движения мыши игнорируются.</translation>
     </message>
     <message>
         <source>Enable Mouse Mapping</source>
-        <translation>Включить сопоставление мыши</translation>
+        <translation>Включить привязку мыши</translation>
     </message>
     <message>
         <source>Use Raw Input</source>
@@ -10937,19 +11151,19 @@ Select a controller type above to connect one.</source>
     </message>
     <message>
         <source>XInput Source</source>
-        <translation>Источник ввода XInput</translation>
+        <translation>Источник XInput</translation>
     </message>
     <message>
         <source>Controller LED Settings</source>
-        <translation>Настройки светодиодной подсветки контроллера</translation>
+        <translation>Настройки светодиодов контроллера</translation>
     </message>
     <message>
         <source>Enable Touchpad</source>
-        <translation>Включить сенсорную панель</translation>
+        <translation>Включить тачпад</translation>
     </message>
     <message>
         <source>Enable DualSense Player LED</source>
-        <translation>Включить светодиодную подсветку DualSense</translation>
+        <translation>Включить индикатор игрока DualSense</translation>
     </message>
     <message>
         <source>Profile Settings</source>
@@ -10971,7 +11185,7 @@ Select a controller type above to connect one.</source>
         <source>&lt;strong&gt;Controller LED Settings&lt;/strong&gt;&lt;br&gt;
 The &quot;alternate&quot; color is used when analog mode is active.</source>
         <translation>&lt;strong&gt;Настройки светодиодов контроллера&lt;/strong&gt;&lt;br&gt;
-«Альтернативный» цвет используется, когда активен аналоговый режим.</translation>
+«Альтернативный» цвет используется при включении аналогового режима.</translation>
     </message>
     <message>
         <source>Alternate Mode:</source>
@@ -10979,7 +11193,7 @@ The &quot;alternate&quot; color is used when analog mode is active.</source>
     </message>
     <message>
         <source>Normal Mode:</source>
-        <translation>Нормальный режим:</translation>
+        <translation>Обычный режим:</translation>
     </message>
 </context>
 <context>
@@ -11062,7 +11276,7 @@ The &quot;alternate&quot; color is used when analog mode is active.</source>
     </message>
     <message>
         <source>Press To Toggle</source>
-        <translation>Нажмите для переключения</translation>
+        <translation>Переключение по нажатию</translation>
     </message>
     <message>
         <source>Controller %1 Macro %2</source>
@@ -11214,7 +11428,7 @@ The &quot;alternate&quot; color is used when analog mode is active.</source>
 All current global bindings will be removed, and the preset bindings loaded.
 
 You cannot undo this action.</source>
-        <translation>Вы уверены, что хотите применить предустановку контроллера с именем &apos;%1&apos;?
+        <translation>Вы уверены, что хотите применить профиль контроллера &apos;%1&apos;?
 
 Все текущие глобальные привязки будут удалены, и будут загружены привязки предустановки.
 
@@ -12118,15 +12332,7 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
     </message>
     <message>
         <source>Load Devices From Save States</source>
-        <translation>Загрузить устройства из сохраненных состояний</translation>
-    </message>
-    <message>
-        <source>Pause On Start</source>
-        <translation>Пауза при запуске</translation>
-    </message>
-    <message>
-        <source>Save State Compression</source>
-        <translation>Сжатие сохранений состояния</translation>
+        <translation>Загружать устройства из сохранений состояния</translation>
     </message>
     <message>
         <source>Display Active Start Offset</source>
@@ -12138,11 +12344,11 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
     </message>
     <message>
         <source>Display Line Start Offset</source>
-        <translation>Смещение начала строки экрана</translation>
+        <translation>Смещение начала строки развёртки</translation>
     </message>
     <message>
         <source>Display Line End Offset</source>
-        <translation>Смещение конца строки экрана</translation>
+        <translation>Смещение конца строки развёртки</translation>
     </message>
     <message>
         <source> cycles</source>
@@ -12165,36 +12371,28 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
         <translation>Ускорение циклов простоя в рекомпиляторе</translation>
     </message>
     <message>
-        <source>Auto-Enable PGXP Patches</source>
-        <translation>Автоприменение патчей PGXP</translation>
-    </message>
-    <message>
         <source>CD-ROM Mechacon Version</source>
-        <translation>Версия Мехакона дисковода</translation>
+        <translation>Версия Mechacon CD-ROM</translation>
     </message>
     <message>
         <source>CD-ROM Max Read Speedup Cycles</source>
-        <translation>Максимальное ускорение циклов чтения дисковода</translation>
+        <translation>Задержка макс. ускорения чтения CD-ROM</translation>
     </message>
     <message>
         <source>CD-ROM Max Seek Speedup Cycles</source>
-        <translation>Максимальное количество циклов ускорения поиска на дисководе</translation>
+        <translation>Задержка макс. ускорения поиска CD-ROM</translation>
     </message>
     <message>
         <source>CD-ROM Disable Speedup on MDEC</source>
-        <translation>Отключить ускорение MDEC дисковода</translation>
+        <translation>Отключить ускорение CD-ROM для MDEC</translation>
     </message>
     <message>
         <source>CD-ROM Region Check</source>
-        <translation>Проверка региона дисковода</translation>
+        <translation>Проверка региона CD-ROM</translation>
     </message>
     <message>
         <source>CD-ROM SubQ Skew</source>
         <translation>Смещение SubQ CD-ROM</translation>
-    </message>
-    <message>
-        <source>Allow Booting Without SBI File</source>
-        <translation>Разрешить запуск без файла SBI</translation>
     </message>
     <message>
         <source>Enable GDB Server</source>
@@ -12214,7 +12412,7 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
     </message>
     <message>
         <source>Redirect SIO to TTY</source>
-        <translation>Перенаправление SIO на TTY</translation>
+        <translation>Перенаправлять SIO в TTY</translation>
     </message>
     <message>
         <source>Enable PCDrv</source>
@@ -12226,7 +12424,7 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
     </message>
     <message>
         <source>PCDrv Root Directory</source>
-        <translation>Корневой каталог PCDrv</translation>
+        <translation>Корневая папка PCDrv</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Changing these settings may cause games to become unstable or crash.&lt;/span&gt; Do not change any settings on this page if you do not know what you are doing, or understand what the impact of the change will be.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
@@ -12246,15 +12444,15 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
     </message>
     <message>
         <source>DMA Max Slice Cycles</source>
-        <translation>Макс. циклы порции DMA</translation>
+        <translation>Максимум циклов блока DMA</translation>
     </message>
     <message>
         <source>DMA Halt Cycles</source>
-        <translation>Циклы приостановки DMA</translation>
+        <translation>Циклы остановки DMA</translation>
     </message>
     <message>
         <source>GPU Max Runahead Cycles</source>
-        <translation>Макс. циклы упреждения GPU</translation>
+        <translation>Максимум циклов упреждения GPU</translation>
     </message>
 </context>
 <context>
@@ -12336,7 +12534,7 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
 Clicking Reset will restore the serial back to the value scanned from in the disc image.</source>
         <translation>После изменения серийного номера игры она начнёт отображаться как другая игра и не сможет использовать те же сохранения и настройки.
 
-Нажмите «Сброс», чтобы вернуть серийный номер, считанный из образа диска.</translation>
+Нажмите «Сброс», чтобы вернуть серийный номер из образа диска.</translation>
     </message>
     <message>
         <source>Path:</source>
@@ -12390,7 +12588,7 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     </message>
     <message>
         <source>Sync To Host Refresh Rate</source>
-        <translation>Синхронизация с частотой обновления хоста</translation>
+        <translation>Синхронизация с частотой обновления экрана</translation>
     </message>
     <message>
         <source>Optimal Frame Pacing</source>
@@ -12418,7 +12616,7 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     </message>
     <message>
         <source>Enable Rewinding</source>
-        <translation>Включить обратную перемотку</translation>
+        <translation>Включить перемотку</translation>
     </message>
     <message>
         <source>Rewind Save Frequency:</source>
@@ -12441,12 +12639,8 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>Обратная перемотка</translation>
     </message>
     <message>
-        <source> Frames</source>
-        <translation> кадр.</translation>
-    </message>
-    <message>
-        <source>Use Software Renderer (Low VRAM Mode)</source>
-        <translation>Программный рендерер (режим низкой VRAM)</translation>
+        <source>Mailbox Presentation:</source>
+        <translation>Вывод в режиме Mailbox:</translation>
     </message>
     <message>
         <source>Runahead:</source>
@@ -12498,7 +12692,7 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     </message>
     <message>
         <source>Enable for Analog Input</source>
-        <translation>Включить для аналогового ввода</translation>
+        <translation>Включать для аналогового ввода</translation>
     </message>
     <message>
         <source>Emulation Speed</source>
@@ -12557,60 +12751,52 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>Пропустить презентацию/отображение кадров, которые не являются уникальными. Может сочетаться с генерацией кадров на уровне драйвера для увеличения ощутимой частоты кадров. Может привести к ухудшению синхронизации кадров и несовместимо с синхронизацией с обновлением хоста.</translation>
     </message>
     <message>
+        <source>Mailbox Presentation</source>
+        <translation>Вывод в режиме Mailbox</translation>
+    </message>
+    <message>
+        <source>Automatic</source>
+        <translation>Авто</translation>
+    </message>
+    <message>
+        <source>Controls whether Mailbox (triple-buffered) or FIFO (double-buffered) presentation is used when VSync is enabled. Automatic uses FIFO when syncing to the host refresh rate, and Mailbox otherwise. Enabling Mailbox can avoid frame rate drops on slower GPUs, while disabling it always uses FIFO.</source>
+        <translation>Определяет, какой режим вывода кадров используется при включении вертикальной синхронизации: Mailbox (тройная буферизация) или FIFO (двойная буферизация). В режиме «Авто» используется FIFO при синхронизации с частотой обновления экрана и Mailbox в остальных случаях. Включение Mailbox позволяет избежать снижения частоты кадров на медленных GPU, а при отключении всегда используется FIFO.</translation>
+    </message>
+    <message>
         <source>Rewinding</source>
         <translation>Перемотка назад</translation>
-    </message>
-    <message>
-        <source>&lt;b&gt;Enable Rewinding:&lt;/b&gt; Saves state periodically so you can rewind any mistakes while playing.&lt;br&gt; &lt;b&gt;Rewind Save Frequency:&lt;/b&gt; How often a rewind state will be created. Higher frequencies have greater system requirements.&lt;br&gt; &lt;b&gt;Rewind Buffer Size:&lt;/b&gt; How many saves will be kept for rewinding. Higher values have greater memory requirements.</source>
-        <translation>&lt;b&gt;Включить перемотку назад:&lt;/b&gt; Периодически сохраняет состояние, чтобы вы могли перемотать назад и исправить ошибки во время игры.&lt;br&gt; &lt;b&gt;Частота сохранения перемотки назад:&lt;/b&gt; Как часто будет создаваться состояние для перемотки назад. Более высокая частота повышает системные требования.&lt;br&gt; &lt;b&gt;Размер буфера перемотки назад:&lt;/b&gt; Количество сохранений, хранящихся для перемотки назад. Более высокие значения требуют больше памяти.</translation>
-    </message>
-    <message>
-        <source>Uses the software renderer when creating rewind states to prevent additional VRAM usage. Especially useful when upscaling, as this will significantly reduce the system requirements for rewinding.</source>
-        <translation>Использует программную отрисовку при создании состояний для перемотки назад, чтобы избежать дополнительного расхода видеопамяти. Особенно полезно при повышении разрешения, так как значительно снижает системные требования для перемотки назад.</translation>
-    </message>
-    <message numerus="yes">
-        <source>Rewind for %n frame(s), lasting %1 second(s) will require %2 of RAM and %3 of VRAM.</source>
-        <translation>
-            <numerusform>Обратная перемотка на %n кадр (%1 сек.) потребует %2 ОЗУ и %3 видеопамяти.</numerusform>
-            <numerusform>Обратная перемотка на %n кадра (%1 сек.) потребует %2 ОЗУ и %3 видеопамяти.</numerusform>
-            <numerusform>Обратная перемотка на %n кадров (%1 сек.) потребует %2 ОЗУ и %3 видеопамяти.</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>Rewind for %n frame(s), lasting %1 second(s) will require %2 of RAM.</source>
-        <translation>
-            <numerusform>Обратная перемотка на %n кадр (%1 сек.) потребует %2 ОЗУ.</numerusform>
-            <numerusform>Обратная перемотка на %n кадра (%1 сек.) потребует %2 ОЗУ.</numerusform>
-            <numerusform>Обратная перемотка на %n кадров (%1 сек.) потребует %2 ОЗУ.</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>Rewind is disabled because runahead is enabled. Runahead will significantly increase system requirements.</source>
-        <translation>Перемотка назад отключена, поскольку включено опережение. Опережение значительно повышает системные требования.</translation>
     </message>
     <message>
         <source>Saves state periodically so you can rewind any mistakes while playing.</source>
         <translation>Периодически сохраняет состояние, чтобы вы могли перемотать назад и исправить ошибки во время игры.</translation>
     </message>
     <message>
+        <source>Rewind Save Frequency</source>
+        <translation>Частота сохранений перемотки</translation>
+    </message>
+    <message>
         <source>How often a rewind state will be created. Higher frequencies have greater system requirements.</source>
         <translation>Как часто будет создаваться состояние перемотки назад. Более высокие частоты предъявляют более высокие системные требования.</translation>
+    </message>
+    <message>
+        <source>Rewind Buffer Size</source>
+        <translation>Размер буфера перемотки</translation>
     </message>
     <message>
         <source>How much memory will be reserved for rewind states. Determines how far back you can rewind.</source>
         <translation>Объём памяти, зарезервированный для состояний перемотки назад. Определяет, насколько далеко можно перемотать назад.</translation>
     </message>
-    <message>
+    <message numerus="yes">
         <source>A %1MB rewind buffer holds %n state(s), allowing you to rewind up to %2 second(s).</source>
-        <translation>Буфер перемотки назад размером %1 МБ вмещает состояний: %n, позволяя перемотать назад на %2 сек.</translation>
+        <translation>
+            <numerusform>Буфер перемотки размером %1 МБ вмещает %n состояние, позволяя отмотать назад до %2 сек.</numerusform>
+            <numerusform>Буфер перемотки размером %1 МБ вмещает %n состояния, позволяя отмотать назад до %2 сек.</numerusform>
+            <numerusform>Буфер перемотки размером %1 МБ вмещает %n состояний, позволяя отмотать назад до %2 сек.</numerusform>
+        </translation>
     </message>
     <message>
         <source>The rewind buffer is too small to hold a single state.</source>
         <translation>Буфер перемотки назад слишком мал, чтобы вместить хотя бы одно состояние.</translation>
-    </message>
-    <message>
-        <source>A {0} MB rewind buffer holds {1} states, allowing you to rewind up to {2:.2f} seconds.</source>
-        <translation>Буфер перемотки назад размером {0} МБ вмещает состояний: {1}, позволяя перемотать назад на {2:.2f} сек.</translation>
     </message>
     <message>
         <source>Runahead</source>
@@ -12630,7 +12816,7 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     </message>
     <message>
         <source>Rewind is not enabled. Please note that enabling rewind may significantly increase system requirements.</source>
-        <translation>Перемотка назад не включена. Обратите внимание, что включение перемотки назад может значительно увеличить системные требования.</translation>
+        <translation>Обратная перемотка отключена. Включение обратной перемотки может существенно повысить нагрузку на систему.</translation>
     </message>
     <message>
         <source>Waits for your display to refresh before showing each frame. This stops tearing, where the top and bottom of the screen show different frames. &lt;strong&gt;Leave this on if you have a GSync/FreeSync display, or you can still get tearing.&lt;/strong&gt;</source>
@@ -12752,12 +12938,10 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     <name>FullscreenUI</name>
     <message>
         <source>1 Frame</source>
-        <translatorcomment>(BigP/Настройки эмуляции/Опережение/Вариант выбора)</translatorcomment>
         <translation>1 кадр</translation>
     </message>
     <message>
         <source>10 Frames</source>
-        <translatorcomment>(BigP/Настройки эмуляции/Опережение/Вариант выбора)</translatorcomment>
         <translation>10 кадров</translation>
     </message>
     <message>
@@ -12862,15 +13046,15 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     </message>
     <message>
         <source>A cover already exists for this game. Are you sure that you want to overwrite it?</source>
-        <translation>Для этой игры уже существует обложка. Вы уверены, что хотите ее перезаписать?</translation>
+        <translation>Для этой игры уже существует обложка. Вы уверены, что хотите её перезаписать?</translation>
     </message>
     <message>
         <source>All unpromoted achievement progress for the current game will be removed. This cannot be undone.</source>
-        <translation>Будет сброшен весь прогресс неофициальных достижений для текущей игры. Это действие нельзя отменить.</translation>
+        <translation>Весь прогресс неутверждённых достижений для текущей игры будет удалён. Это действие нельзя отменить.</translation>
     </message>
     <message>
         <source>Animates windows opening/closing and changes between views in the Big Picture UI.</source>
-        <translation>Анимация открытия/закрытия окон и переключения между видами в пользовательском интерфейсе Big Picture.</translation>
+        <translation>Включает анимацию открытия и закрытия окон, а также переключения между экранами в интерфейсе Big Picture.</translation>
     </message>
     <message>
         <source>Appearance</source>
@@ -12910,15 +13094,15 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     </message>
     <message>
         <source>Disc Set Title</source>
-        <translation>Название набора дисков</translation>
+        <translation>Название для сета дисков</translation>
     </message>
     <message>
         <source>Disc Set Title (*)</source>
-        <translation>Название набора дисков (*)</translation>
+        <translation>Название для сета дисков (*)</translation>
     </message>
     <message>
         <source>Disc set title copied to clipboard.</source>
-        <translation>Название набора дисков скопировано в буфер обмена.</translation>
+        <translation>Название сета дисков скопировано в буфер обмена.</translation>
     </message>
     <message>
         <source>Enables smooth scrolling of menus in the Big Picture UI.</source>
@@ -12930,7 +13114,7 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     </message>
     <message>
         <source>Fast forwards when the game stops updating the screen while reading from the disc. Does not apply to animated loading screens.</source>
-        <translation>Ускоряет эмуляцию, когда игра перестаёт обновлять экран при чтении с диска. Не работает на анимированных экранах загрузки.</translation>
+        <translation>Ускоряет эмуляцию, когда игра перестаёт обновлять экран при чтении с диска. Не работает для анимированных экранов загрузки.</translation>
     </message>
     <message>
         <source>Game serial updated.</source>
@@ -12961,6 +13145,10 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>Сброс разблокировки неутверждённых достижений</translation>
     </message>
     <message>
+        <source>Rewind Here</source>
+        <translation>Отмотать сюда</translation>
+    </message>
+    <message>
         <source>Shows a notification or icons in the selected location when a challenge/primed achievement is active.</source>
         <translation>Отображает уведомление или значки в выбранном месте, когда активно испытание или подготовленное достижение.</translation>
     </message>
@@ -12982,7 +13170,6 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     </message>
     <message>
         <source>Achievement Notifications</source>
-        <translatorcomment>(BigP/Настройки/Настройки достижений/Заголовок)</translatorcomment>
         <translation>Уведомления достижений</translation>
     </message>
     <message>
@@ -12991,25 +13178,22 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     </message>
     <message>
         <source>Achievements Settings</source>
-        <translatorcomment>(BigP/Настройки/Настройки достижений/Заголовок)</translatorcomment>
         <translation>Настройки достижений</translation>
     </message>
     <message>
         <source>Add Search Directory</source>
-        <translation>Добавить каталог поиска</translation>
+        <translation>Добавить папку поиска</translation>
     </message>
     <message>
         <source>Add Shader</source>
-        <translatorcomment>(BigP/Настройки/Настройки постобработки/Операции/)</translatorcomment>
         <translation>Добавить шейдер</translation>
     </message>
     <message>
         <source>Adds a new directory to the game search list.</source>
-        <translation>Добавляет новый каталог в список поиска игр.</translation>
+        <translation>Добавляет новую папку в список поиска игр.</translation>
     </message>
     <message>
         <source>Adds a new shader to the chain.</source>
-        <translatorcomment>(BigP/Настройки/Настройки постобработки/Добавить шейдер/Подсказка)</translatorcomment>
         <translation>Добавляет новый шейдер в цепочку.</translation>
     </message>
     <message>
@@ -13025,17 +13209,27 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>-</translation>
     </message>
     <message>
+        <source>-{0}m {1}s</source>
+        <translation>-{0} мин. {1} сек</translation>
+    </message>
+    <message>
+        <source>-{:.1f}s</source>
+        <translation>-{:.1f} сек</translation>
+    </message>
+    <message>
+        <source>A {0} MB rewind buffer holds {1} states, allowing you to rewind up to {2:.2f} seconds.</source>
+        <translation>Буфер перемотки размером {0} МБ вмещает {1} состояний, позволяя отмотать назад до {2:.2f} сек.</translation>
+    </message>
+    <message>
         <source>About</source>
-        <translatorcomment>(Подсказка F1)</translatorcomment>
-        <translation>О программе</translation>
+        <translation>О приложении</translation>
     </message>
     <message>
         <source>Activates runahead when analog input changes, which significantly increases system requirements.</source>
-        <translation>Активирует  функцию опережения при изменении аналогового ввода, что значительно увеличивает системные требования.</translation>
+        <translation>Активирует упреждение при изменении аналогового ввода, что значительно повышает нагрузку на систему.</translation>
     </message>
     <message>
         <source>Advanced Settings</source>
-        <translatorcomment>(BigP/Настройки/Заголовок)</translatorcomment>
         <translation>Расширенные настройки</translation>
     </message>
     <message>
@@ -13043,29 +13237,24 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>Все время: {}</translation>
     </message>
     <message>
-        <source>Allow Booting Without SBI File</source>
-        <translation>Разрешить загрузку без файла SBI</translation>
-    </message>
-    <message>
         <source>Applies the selected sprite texture filter to framebuffer uploads. This can smooth backgrounds in some games while preserving texture data and 24-bit video.</source>
-        <translation>Применяет выбранный фильтр текстур спрайтов к данным, загружаемым в буфер кадра. Это может сгладить фон в некоторых играх, сохраняя данные текстур и 24-битное видео.</translation>
+        <translation>Применяет выбранный фильтр текстур спрайтов к загрузкам во фреймбуфер. Может сгладить фоны в некоторых играх, не затрагивая данные текстур и 24-битное видео.</translation>
     </message>
     <message>
         <source>Apply Image Patches</source>
-        <translatorcomment>Настройки консоли</translatorcomment>
-        <translation>Применение патчей для образов</translation>
+        <translation>Применять патчи к образам</translation>
     </message>
     <message>
         <source>Are you sure you want to clear all mappings for this controller?
 
 You cannot undo this action.</source>
-        <translation>Вы уверены, что хотите очистить все привязки для этого контроллера?
+        <translation>Вы уверены, что хотите удалить все привязки для этого контроллера?
 
-Это действие нельзя отменить.</translation>
+Восстановление невозможно.</translation>
     </message>
     <message>
         <source>Are you sure you want to clear the current post-processing chain? All configuration will be lost.</source>
-        <translation>Вы уверены, что хотите очистить текущую цепочку постобработки? Вся конфигурация будет потеряна.</translation>
+        <translation>Вы уверены, что хотите очистить текущую цепочку постобработки? Вся конфигурация будет утеряна.</translation>
     </message>
     <message>
         <source>Are you sure you want to restore the default controller configuration?
@@ -13073,43 +13262,38 @@ You cannot undo this action.</source>
 All bindings and configuration will be lost. You cannot undo this action.</source>
         <translation>Вы уверены, что хотите восстановить конфигурацию контроллера по умолчанию?
 
-Все привязки и конфигурация будут потеряны. Отменить это действие невозможно.</translation>
+Все привязки и конфигурация будут утеряны. Это действие нельзя отменить.</translation>
     </message>
     <message>
         <source>Are you sure you want to restore the default settings? Any preferences will be lost.
 
 You cannot undo this action.</source>
-        <translation>Вы уверены, что хотите восстановить настройки по умолчанию? Любые предпочтения будут потеряны.
+        <translation>Вы уверены, что хотите восстановить настройки по умолчанию? Любые предпочтения будут утеряны.
 
-Отменить это действие нельзя.</translation>
+Это действие нельзя отменить.</translation>
     </message>
     <message>
         <source>Aspect Ratio</source>
-        <translatorcomment>Настройки графики</translatorcomment>
         <translation>Соотношение сторон</translation>
     </message>
     <message>
         <source>Attempts to detect one pixel high/wide lines that rely on non-upscaled rasterization behavior, filling in gaps introduced by upscaling.</source>
-        <translatorcomment>Настройки графики/Обнаружение линии(й)/Подсказка</translatorcomment>
-        <translation>Пытается обнаружить линии высотой или шириной в один пиксель, зависящие от поведения растеризации без масштабирования, и заполнить пробелы, возникшие при масштабировании.</translation>
+        <translation>Пытается определять линии толщиной в один пиксель, рассчитанные на оригинальное разрешение, устраняя разрывы от повышения разрешения.</translation>
     </message>
     <message>
         <source>Attempts to map the selected port to a chosen controller.</source>
-        <translation>Попытки сопоставить выбранный порт с выбранным контроллером.</translation>
+        <translation>Пытается привязать выбранный порт к указанному контроллеру.</translation>
     </message>
     <message>
         <source>Audio Backend</source>
-        <translatorcomment>Настройки звука</translatorcomment>
-        <translation>Движок звука</translation>
+        <translation>Звуковой движок</translation>
     </message>
     <message>
         <source>Audio Control</source>
-        <translatorcomment>Настройки звука</translatorcomment>
         <translation>Управление звуком</translation>
     </message>
     <message>
         <source>Audio Settings</source>
-        <translatorcomment>Заголовок</translatorcomment>
         <translation>Настройки звука</translation>
     </message>
     <message>
@@ -13118,7 +13302,7 @@ You cannot undo this action.</source>
     </message>
     <message>
         <source>Automatic</source>
-        <translation>Автоматический</translation>
+        <translation>Авто</translation>
     </message>
     <message>
         <source>Automatic Mapping</source>
@@ -13126,12 +13310,11 @@ You cannot undo this action.</source>
     </message>
     <message>
         <source>Automatic based on window size</source>
-        <translatorcomment>Настройки графики/Внутреннее разрешение/Вариант выбора</translatorcomment>
-        <translation>Автоматически в зависимости от размера окна</translation>
+        <translation>Авто (по размеру окна)</translation>
     </message>
     <message>
         <source>Automatic mapping completed for {}.</source>
-        <translation>Автонастройка для {}.завершена.</translation>
+        <translation>Выполнена автонастройка для {}.</translation>
     </message>
     <message>
         <source>Automatic mapping failed, no devices are available.</source>
@@ -13143,8 +13326,7 @@ You cannot undo this action.</source>
     </message>
     <message>
         <source>Automatically applies patches to disc images when they are present, currently only PPF is supported.</source>
-        <translatorcomment>Настройки консоли/Применение патчей для образов/Подсказка</translatorcomment>
-        <translation>Автоматически применять исправления к образам дисков, если они присутствуют, в настоящее время поддерживается только PPF.</translation>
+        <translation>Автоматически применяет патчи из папки с образами игр (при их наличии). Поддерживается только формат PPF.</translation>
     </message>
     <message>
         <source>Automatically resizes the window to match the internal resolution.</source>
@@ -13152,17 +13334,15 @@ You cannot undo this action.</source>
     </message>
     <message>
         <source>Automatically switches to fullscreen mode when the program is started.</source>
-        <translatorcomment>Настройки интерфейса/Запускать в полноэкранном режиме/Подсказка</translatorcomment>
-        <translation>Автоматически переключать в полноэкранный режим при запуске программы.</translation>
+        <translation>Автоматически переключается в полноэкранный режим при запуске приложения.</translation>
     </message>
     <message>
         <source>Automatically switches to the next disc in the game when the game stops the CD-ROM motor. Does not work for all games.</source>
-        <translation>Автоматически переключать на следующий диск в игре, когда игра останавливает двигатель CD-ROM. Работает не во всех играх.</translation>
+        <translation>Автоматически переключается на следующий диск игры при остановке привода. Работает не во всех играх.</translation>
     </message>
     <message>
         <source>Avoids calls to C++ code, significantly speeding up the recompiler.</source>
-        <translatorcomment>Расширенные настройки/Рекомпилятор быстрого доступа к памяти/Подсказка *Рекомпилятор</translatorcomment>
-        <translation>Избегает вызовов кода C++, что значительно ускоряет перекомпилятор.</translation>
+        <translation>Исключает вызовы функций C++, значительно ускоряя работу рекомпилятора.</translation>
     </message>
     <message>
         <source>BIOS &apos;{}&apos; installed as &apos;{}&apos;.</source>
@@ -13174,8 +13354,7 @@ You cannot undo this action.</source>
     </message>
     <message>
         <source>BIOS Directory</source>
-        <translatorcomment>Настройки BIOS</translatorcomment>
-        <translation>Каталог BIOS</translation>
+        <translation>Папка BIOS</translation>
     </message>
     <message>
         <source>BIOS Install Error</source>
@@ -13187,12 +13366,10 @@ You cannot undo this action.</source>
     </message>
     <message>
         <source>BIOS Selection</source>
-        <translatorcomment>Заголовок настроек BIOS</translatorcomment>
         <translation>Выбор BIOS</translation>
     </message>
     <message>
         <source>BIOS Settings</source>
-        <translatorcomment>Заголовок меню</translatorcomment>
         <translation>Настройки BIOS</translation>
     </message>
     <message>
@@ -13202,7 +13379,6 @@ You cannot undo this action.</source>
     </message>
     <message>
         <source>BIOS to use when emulating {} consoles.</source>
-        <translatorcomment>Настройки BIOS/Подсказка</translatorcomment>
         <translation>BIOS, используемый при эмуляции консолей {}.</translation>
     </message>
     <message>
@@ -13216,22 +13392,19 @@ You cannot undo this action.</source>
     </message>
     <message>
         <source>Backend Settings</source>
-        <translatorcomment>Настройки звука</translatorcomment>
         <translation>Настройки движка</translation>
     </message>
     <message>
         <source>Behavior</source>
-        <translatorcomment>Настройки интерфейса/Заголовок</translatorcomment>
         <translation>Поведение</translation>
     </message>
     <message>
         <source>Border Overlay</source>
-        <translation>Наложение границ</translation>
+        <translation>Оверлей рамки</translation>
     </message>
     <message>
         <source>Borderless Fullscreen</source>
-        <translatorcomment>Настройки графики/Полноэкранное разрешение/Вариант выбора</translatorcomment>
-        <translation>Полноэкранный режим без границ</translation>
+        <translation>Полноэкранный без рамок</translation>
     </message>
     <message>
         <source>Bottom: </source>
@@ -13239,12 +13412,14 @@ You cannot undo this action.</source>
     </message>
     <message>
         <source>Buffer Size</source>
-        <translatorcomment>Настройки звука</translatorcomment>
         <translation>Размер буфера</translation>
     </message>
     <message>
+        <source>CD Audio Volume</source>
+        <translation>Громкость CD-аудио</translation>
+    </message>
+    <message>
         <source>CD-ROM Emulation</source>
-        <translatorcomment>Настройки консоли/Заголовок</translatorcomment>
         <translation>Эмуляция CD-ROM</translation>
     </message>
     <message>
@@ -13255,16 +13430,15 @@ You cannot undo this action.</source>
     <message>
         <source>CPU Mode</source>
         <translatorcomment>Настройки графики</translatorcomment>
-        <translation>Режим процессора</translation>
+        <translation>CPU-режим</translation>
     </message>
     <message>
         <source>Cancel</source>
-        <translatorcomment>Подсказка внизу/При выборе варианта настроек</translatorcomment>
         <translation>Отмена</translation>
     </message>
     <message>
         <source>Capture</source>
-        <translation>Запись</translation>
+        <translation>Захват</translation>
     </message>
     <message>
         <source>Challenge Indicators</source>
@@ -13276,7 +13450,7 @@ You cannot undo this action.</source>
     </message>
     <message>
         <source>Change Disc Set Title</source>
-        <translation>Изменить название набора дисков</translation>
+        <translation>Изменить название сета дисков</translation>
     </message>
     <message>
         <source>Change Game Serial</source>
@@ -13300,25 +13474,23 @@ You cannot undo this action.</source>
     </message>
     <message>
         <source>Changes the amount of RAM installed in the emulated console. Retail games do not use extra RAM.</source>
-        <translation>Изменяет объём ОЗУ эмулируемой консоли. Коммерческие игры не используют расширенную память.</translation>
+        <translation>Изменяет установленный объём ОЗУ эмулируемой консоли. Обычные игры не используют расширенную память.</translation>
     </message>
     <message>
         <source>Changes the amount of video RAM installed in the emulated console. Retail games do not use extra VRAM.</source>
-        <translation>Изменяет объём VRAM эмулируемой консоли. Коммерческие игры не используют расширенную видеопамять.</translation>
+        <translation>Изменяет установленный объём видеопамяти эмулируемой консоли. Обычные игры не используют расширенную видеопамять.</translation>
     </message>
     <message>
         <source>Changes the aspect ratio used to display the console&apos;s output to the screen.</source>
-        <translatorcomment>Настройки экрана/(Отображение экрана)/Соотношение сторон/Подсказка</translatorcomment>
-        <translation>Изменяет соотношение сторон, используемое для отображения вывода консоли на экране.</translation>
+        <translation>Выбор соотношения сторон при выводе изображения на экран.</translation>
     </message>
     <message>
         <source>Chooses the language used for UI elements.</source>
-        <translation>Выбирает язык элементов пользовательского интерфейса.</translation>
+        <translation>Выбор языка для элементов пользовательского интерфейса.</translation>
     </message>
     <message>
         <source>Clean Boot</source>
-        <translatorcomment>Список игр/Запуск игры с сохранением состояния</translatorcomment>
-        <translation>Чистая загрузка</translation>
+        <translation>Чистый запуск</translation>
     </message>
     <message>
         <source>Clear Settings</source>
@@ -13330,8 +13502,7 @@ You cannot undo this action.</source>
     </message>
     <message>
         <source>Clears a shader from the chain.</source>
-        <translatorcomment>Настройки постобработки/Очистить шейдеры/Подсказка</translatorcomment>
-        <translation>Очищает шейдер из цепочки.</translation>
+        <translation>Удаляет шейдер из цепочки.</translation>
     </message>
     <message>
         <source>Clears all settings set for this game.</source>
@@ -13376,11 +13547,11 @@ You cannot undo this action.</source>
     </message>
     <message>
         <source>Controller preset &apos;{}&apos; loaded.</source>
-        <translation>Загружена предварительная установка контроллера &apos;{}&apos;.</translation>
+        <translation>Загружен профиль контроллера &apos;{}&apos;.</translation>
     </message>
     <message>
         <source>Controller preset &apos;{}&apos; saved.</source>
-        <translation>Предварительная настройка контроллера &apos;{}&apos; сохранена.</translation>
+        <translation>Сохранён профиль контроллера &apos;{}&apos;.</translation>
     </message>
     <message>
         <source>Controller settings reset to default.</source>
@@ -13395,24 +13566,28 @@ You cannot undo this action.</source>
         <translation>Управляет тем, как применяется дизеринг в эмулируемом ГП. True Color отключает дизеринг и создает наиболее приятные на вид градиенты.</translation>
     </message>
     <message>
+        <source>Controls the volume of CD-DA and XA audio from the CD-ROM, relative to the rest of the game&apos;s audio.</source>
+        <translation>Регулирует громкость аудио с диска в CD-DA и XA относительно остального звука в игре.</translation>
+    </message>
+    <message>
         <source>Controls the volume of the audio played on the host when fast forwarding.</source>
-        <translation>Регулирует громкость звука, воспроизводимого на хосте при перемотке.</translation>
+        <translation>Регулирует громкость звука в режиме ускоренной перемотки.</translation>
     </message>
     <message>
         <source>Controls the volume of the audio played on the host.</source>
-        <translation>Регулирует громкость звука, воспроизводимого на хосте.</translation>
+        <translation>Регулирует громкость звука, воспроизводимого системой.</translation>
     </message>
     <message>
         <source>Copies a BIOS image to the configured global BIOS directory.</source>
-        <translation>Копирует образ BIOS в настроенный глобальный каталог BIOS.</translation>
+        <translation>Копирует образ BIOS в настроенную глобальную папку BIOS.</translation>
     </message>
     <message>
         <source>Copies the current global settings to this game.</source>
-        <translation>Копирует текущие глобальные настройки в эту игру.</translation>
+        <translation>Копирует для игры текущие глобальные настройки.</translation>
     </message>
     <message>
         <source>Copies the global controller configuration to this game.</source>
-        <translation>Копирует глобальную конфигурацию контроллера в эту игру.</translation>
+        <translation>Копирует для игры глобальную конфигурацию контроллеров.</translation>
     </message>
     <message>
         <source>Copy</source>
@@ -13473,7 +13648,7 @@ You cannot undo this action.</source>
     </message>
     <message>
         <source>Crop Mode</source>
-        <translation>Режим обрезки</translation>
+        <translation>Режим кадрирования</translation>
     </message>
     <message>
         <source>Crops vertex colours to 5:5:5 before modulating with the texture colour, which typically results in more visible banding.</source>
@@ -13567,11 +13742,11 @@ You cannot undo this action.</source>
     </message>
     <message>
         <source>Depth Test Transparent Polygons</source>
-        <translation>Тест глубины: прозрачные многоугольники</translation>
+        <translation>Проверка глубины прозрачных полигонов</translation>
     </message>
     <message>
         <source>Desktop Mode</source>
-        <translation>Режим рабочего стола</translation>
+        <translation>Стандартный режим</translation>
     </message>
     <message>
         <source>Destination Alpha Blending</source>
@@ -13583,27 +13758,27 @@ You cannot undo this action.</source>
     </message>
     <message>
         <source>Determines how large the on-screen messages and monitor are.</source>
-        <translation>Определяет размер экранных сообщений и монитора.</translation>
+        <translation>Определяет размер экранных уведомлений и показателей производительности.</translation>
     </message>
     <message>
         <source>Determines how long action confirmation messages are displayed on screen.</source>
-        <translation>Определяет, как долго сообщения с подтверждением действий отображаются на экране.</translation>
+        <translation>Определяет длительность отображения подтверждения действий.</translation>
     </message>
     <message>
         <source>Determines how long error messages are displayed on screen.</source>
-        <translation>Определяет, как долго сообщения об ошибках отображаются на экране.</translation>
+        <translation>Определяет длительность отображения сообщений об ошибках.</translation>
     </message>
     <message>
         <source>Determines how long informational messages are displayed on screen.</source>
-        <translation>Определяет, как долго информационные сообщения отображаются на экране.</translation>
+        <translation>Определяет длительность отображения информационных сообщений.</translation>
     </message>
     <message>
         <source>Determines how long warning messages are displayed on screen.</source>
-        <translation>Определяет, как долго предупреждающие сообщения отображаются на экране.</translation>
+        <translation>Определяет длительность отображения предупреждающих сообщений.</translation>
     </message>
     <message>
         <source>Determines how much latency there is between the audio being picked up by the host API, and played through speakers.</source>
-        <translation>Определяет величину задержки между приемом аудиосигнала API хоста и его воспроизведением через динамики.</translation>
+        <translation>Определяет задержку между обработкой данных аудиоинтерфейсом системы и воспроизведением на устройстве.</translation>
     </message>
     <message>
         <source>Determines how much of the area typically not visible on a consumer TV set to crop/hide.</source>
@@ -13672,7 +13847,6 @@ You cannot undo this action.</source>
     </message>
     <message>
         <source>Device Settings</source>
-        <translatorcomment>Настройки графики/Заголовок</translatorcomment>
         <translation>Настройки устройства</translation>
     </message>
     <message>
@@ -13680,16 +13854,12 @@ You cannot undo this action.</source>
         <translation>Отключить фоновый ввод</translation>
     </message>
     <message>
-        <source>Disable Mailbox Presentation</source>
-        <translation>Отключить представление Mailbox</translation>
-    </message>
-    <message>
         <source>Disable Subdirectory Scanning</source>
-        <translation>Отключить сканирование подкаталогов</translation>
+        <translation>Отключить сканирование подпапок</translation>
     </message>
     <message>
         <source>Disable Upscaled Direct Textures</source>
-        <translation>Отключить повышение разрешения текстур с прямым цветом</translation>
+        <translation>Отключить масштабирование прямых текстур</translation>
     </message>
     <message>
         <source>Disable Window Resizing</source>
@@ -13701,7 +13871,6 @@ You cannot undo this action.</source>
     </message>
     <message>
         <source>Disabled</source>
-        <translatorcomment>Вариант выбора настроек/(Понижение разрешения/Обнаружение линии)</translatorcomment>
         <translation>Отключено</translation>
     </message>
     <message>
@@ -13718,11 +13887,11 @@ You cannot undo this action.</source>
     </message>
     <message>
         <source>Double-Click Toggles Fullscreen</source>
-        <translation>Двойной щелчок переключает полноэкранный режим</translation>
+        <translation>Полноэкранный режим двойным кликом</translation>
     </message>
     <message>
         <source>Download Covers</source>
-        <translation>Скачать обложки</translation>
+        <translation>Загрузка обложек</translation>
     </message>
     <message>
         <source>Downloads all locked achievement badges while starting the game. This will reduce delays in the images being shown when unlocking achievements.</source>
@@ -13734,15 +13903,15 @@ You cannot undo this action.</source>
     </message>
     <message>
         <source>Downsamples the rendered image prior to displaying it. Can improve overall image quality in mixed 2D/3D games.</source>
-        <translation>Понижение разрешения отрисованного изображения перед его отображением. Может улучшить общее качество изображения в смешанных 2D/3D играх.</translation>
+        <translation>Снижает разрешение итогового изображения перед выводом на экран. Может улучшить общее качество картинки в играх со смешанной 2D/3D-графикой.</translation>
     </message>
     <message>
         <source>Downsampling</source>
-        <translation>Понижение разрешения</translation>
+        <translation>Даунсэмплинг</translation>
     </message>
     <message>
         <source>Downsampling Display Scale</source>
-        <translation>Масштаб отображения с понижением разрешения</translation>
+        <translation>Масштаб даунсэмплинга</translation>
     </message>
     <message>
         <source>Draws a border around the currently-selected item for readability.</source>
@@ -13766,30 +13935,27 @@ You cannot undo this action.</source>
     </message>
     <message>
         <source>Enable Achievements</source>
-        <translatorcomment>Настройки достижений</translatorcomment>
         <translation>Включить достижения</translation>
     </message>
     <message>
         <source>Enable Achievements to see your user summary.</source>
-        <translation>Включите «Достижения», чтобы увидеть свои пользовательские итоги.</translation>
+        <translation>Включите достижения для просмотра сводки своего профиля.</translation>
     </message>
     <message>
         <source>Enable Cheats</source>
-        <translation>Включить читы</translation>
+        <translation>Включить чит-коды</translation>
     </message>
     <message>
         <source>Enable Discord Presence</source>
-        <translatorcomment>Настройки интерфейса/(Интеграция)</translatorcomment>
         <translation>Включить присутствие в Discord</translation>
     </message>
     <message>
         <source>Enable Fast Boot</source>
-        <translatorcomment>Настройки BIOS/(Патчи)</translatorcomment>
-        <translation>Включить быструю загрузку</translation>
+        <translation>Быстрый запуск</translation>
     </message>
     <message>
         <source>Enable GPU-Based Validation</source>
-        <translation>Включение проверки на основе GPU</translation>
+        <translation>Валидация на стороне GPU</translation>
     </message>
     <message>
         <source>Enable GPU-based validation when supported by the host&apos;s renderer API. Only for developer use.</source>
@@ -13797,7 +13963,7 @@ You cannot undo this action.</source>
     </message>
     <message>
         <source>Enable Global Save States</source>
-        <translation>Включить глобальные состояния сохранения</translation>
+        <translation>Глобальные сохранения состояний</translation>
     </message>
     <message>
         <source>Enable Overclocking</source>
@@ -13809,13 +13975,11 @@ You cannot undo this action.</source>
     </message>
     <message>
         <source>Enable Recompiler Block Linking</source>
-        <translatorcomment>*Рекомпилятор</translatorcomment>
-        <translation>Включить связывание блоков перекомпилятора</translation>
+        <translation>Связывание блоков в рекомпиляторе</translation>
     </message>
     <message>
         <source>Enable Recompiler ICache</source>
-        <translatorcomment>*Рекомпилятор</translatorcomment>
-        <translation>Включить ICache перекомпилятора</translation>
+        <translation>Кэш инструкций в рекомпиляторе</translation>
     </message>
     <message>
         <source>Enable Recompiler Idle Loop Fast Forward</source>
@@ -13823,16 +13987,15 @@ You cannot undo this action.</source>
     </message>
     <message>
         <source>Enable Recompiler Memory Exceptions</source>
-        <translatorcomment>#(BigP/Настройки/Расширенные настройки/Эмуляция процессора) (wUI/Настройки/Дополнительные/Твики/) *Рекомпилятор</translatorcomment>
-        <translation>Включить исключения памяти перекомпилятора</translation>
+        <translation>Исключения памяти в рекомпиляторе</translation>
     </message>
     <message>
         <source>Enable Region Check</source>
-        <translation>Включить проверку региона</translation>
+        <translation>Региональная проверка</translation>
     </message>
     <message>
         <source>Enable Rewinding</source>
-        <translation>Включить перемотку назад</translation>
+        <translation>Включить перемотку</translation>
     </message>
     <message>
         <source>Enable SDL Input Source</source>
@@ -13844,7 +14007,7 @@ You cannot undo this action.</source>
     </message>
     <message>
         <source>Enable TTY Logging</source>
-        <translation>Включить ведение журнала TTY</translation>
+        <translation>Логирование TTY</translation>
     </message>
     <message>
         <source>Enable Texture Cache</source>
@@ -13852,7 +14015,7 @@ You cannot undo this action.</source>
     </message>
     <message>
         <source>Enable Texture Dumping</source>
-        <translation>Включить дамп текстур</translation>
+        <translation>Включить выгрузку текстур</translation>
     </message>
     <message>
         <source>Enable Texture Replacements</source>
@@ -13860,11 +14023,11 @@ You cannot undo this action.</source>
     </message>
     <message>
         <source>Enable VRAM Write Dumping</source>
-        <translation>Включить дамп записи VRAM</translation>
+        <translation>Включить выгрузку записей в VRAM</translation>
     </message>
     <message>
         <source>Enable VRAM Write Replacement</source>
-        <translation>Включить замену записи VRAM</translation>
+        <translation>Включить замену записей в VRAM</translation>
     </message>
     <message>
         <source>Enable/Disable the Player LED on DualSense controllers.</source>
@@ -13872,11 +14035,11 @@ You cannot undo this action.</source>
     </message>
     <message>
         <source>Enables animation for on-screen messages when they appear and disappear.</source>
-        <translation>Включает анимацию появления и исчезновения экранных сообщений.</translation>
+        <translation>Включает анимацию появления и скрытия уведомлений.</translation>
     </message>
     <message>
         <source>Enables caching of guest textures, required for texture replacement.</source>
-        <translation>Включить кэширование гостевых текстур, необходимых для замены текстур.</translation>
+        <translation>Включает кэширование текстур игры для работы функции замены.</translation>
     </message>
     <message>
         <source>Enables depth testing for semi-transparent polygons. Usually these include shadows, and tend to clip through the ground when depth testing is enabled.</source>
@@ -13896,7 +14059,7 @@ You cannot undo this action.</source>
     </message>
     <message>
         <source>Enables manual fine cropping of the display area, while preserving the aspect ratio of the image. Useful for removing black borders in certain games.</source>
-        <translation>Позволяет вручную точно обрезать область отображения, сохраняя соотношение сторон изображения. Полезно для устранения чёрных полос в некоторых играх.</translation>
+        <translation>Включает ручное кадрирование изображения, с сохранением соотношения сторон. Полезно для удаления чёрных рамок.</translation>
     </message>
     <message>
         <source>Enables the cheats that are selected below.</source>
@@ -13904,11 +14067,11 @@ You cannot undo this action.</source>
     </message>
     <message>
         <source>Enables the older, less accurate MDEC decoding routines. May be required for old replacement backgrounds to match/load.</source>
-        <translation>Включает старые, менее точные процедуры декодирования MDEC. Может потребоваться для сопоставления/загрузки старых замен фонов.</translation>
+        <translation>Включает устаревшие, менее точные процедуры декодирования MDEC. Может требоваться для корректного совпадения и загрузки заменяемых фонов в старом формате.</translation>
     </message>
     <message>
         <source>Encore Mode</source>
-        <translation>Режим &quot;Encore&quot;</translation>
+        <translation>Режим переигровки</translation>
     </message>
     <message>
         <source>Enter Value</source>
@@ -13916,11 +14079,11 @@ You cannot undo this action.</source>
     </message>
     <message>
         <source>Enter a new serial for this game.</source>
-        <translation>Введите новый серийный номер для этой игры.</translation>
+        <translation>Введите новый серийный номер для игры.</translation>
     </message>
     <message>
         <source>Enter a new title for this disc set.</source>
-        <translation>Введите новое название для этого набора дисков.</translation>
+        <translation>Введите новое название для сета дисков.</translation>
     </message>
     <message>
         <source>Enter a new title for this game.</source>
@@ -13928,11 +14091,11 @@ You cannot undo this action.</source>
     </message>
     <message>
         <source>Enter the name of the controller preset you wish to create.</source>
-        <translation>Введите имя предустановки контроллера, который вы хотите создать.</translation>
+        <translation>Введите имя профиля контроллера, который вы хотите создать.</translation>
     </message>
     <message>
         <source>Error Message Duration</source>
-        <translation>Продолжительность отображения сообщения об ошибке</translation>
+        <translation>Длительность сообщений об ошибках</translation>
     </message>
     <message>
         <source>Example: https://www.example-not-a-real-domain.com/covers/${serial}.jpg</source>
@@ -13978,11 +14141,11 @@ Error was:</source>
     </message>
     <message>
         <source>Fast Forward Boot</source>
-        <translation>Ускорение загрузки</translation>
+        <translation>Ускорение при запуске</translation>
     </message>
     <message>
         <source>Fast Forward Memory Card Access</source>
-        <translation>Ускорение карт памяти</translation>
+        <translation>Ускорение при доступе к карте памяти</translation>
     </message>
     <message>
         <source>Fast Scroll</source>
@@ -13990,15 +14153,15 @@ Error was:</source>
     </message>
     <message>
         <source>Fast forwards through memory card access, both loading and saving. Can reduce waiting times in games that frequently access memory cards.</source>
-        <translation>Перемотка при доступе к карте памяти, как при загрузке, так и при сохранении. Может сократить время ожидания в играх, которые часто обращаются к картам памяти.</translation>
+        <translation>Ускоряет эмуляцию при доступе к карте памяти для сохранения и загрузки. Уменьшает ожидание в играх с частым обращением к карте памяти.</translation>
     </message>
     <message>
         <source>Fast forwards through the early loading process when fast booting, saving time. Results may vary between games.</source>
-        <translation>Перемотка ускоряет процесс ранней загрузки, экономя время. Результаты могут отличаться в разных играх.</translation>
+        <translation>Сокращает ожидание за счёт ускорения начального этапа загрузки, если включен «Быстрый запуск». Результат зависит от игры.</translation>
     </message>
     <message>
         <source>Filter Framebuffer Uploads</source>
-        <translation>Фильтровать данные, загружаемые в буфер кадра</translation>
+        <translation>Фильтрация загрузок фреймбуфера</translation>
     </message>
     <message>
         <source>Force 4:3 For FMVs</source>
@@ -14050,11 +14213,11 @@ Error was:</source>
     </message>
     <message>
         <source>Ignore Drive Subcode</source>
-        <translation>Игнорировать субканал диска</translation>
+        <translation>Игнорировать субкод привода</translation>
     </message>
     <message>
         <source>Ignores the subchannel provided by the drive when using physical discs, instead always generating subchannel data. Can improve read reliability on some drives.</source>
-        <translation>Игнорирует субканал, предоставляемый дисководом при использовании физических дисков, вместо этого всегда генерируя данные субканала. Может повысить надежность чтения на некоторых дисководах.</translation>
+        <translation>При использовании физических дисков игнорирует данные субканала, передаваемые CD-приводом, всегда генерируя их самостоятельно. Может повысить надёжность чтения на некоторых приводах.</translation>
     </message>
     <message>
         <source>Image Path</source>
@@ -14086,7 +14249,7 @@ Error was:</source>
     </message>
     <message>
         <source>Launch a game from a file, disc, or starts the console without any disc inserted.</source>
-        <translation>Запускает игру из файла или с диска либо запускает консоль без вставленного диска.</translation>
+        <translation>Запускает игру из файла или с диска, либо запускает консоль без вставленного диска.</translation>
     </message>
     <message>
         <source>Leaderboard Trackers</source>
@@ -14102,12 +14265,11 @@ Error was:</source>
     </message>
     <message>
         <source>Light</source>
-        <translatorcomment>Тема</translatorcomment>
         <translation>Светлая</translation>
     </message>
     <message>
         <source>Line Detection</source>
-        <translation>Обнаружение линий</translation>
+        <translation>Распознавание линий</translation>
     </message>
     <message>
         <source>List Compact Mode</source>
@@ -14123,7 +14285,7 @@ Error was:</source>
     </message>
     <message>
         <source>Load Preset</source>
-        <translation>Загрузка предустановки</translation>
+        <translation>Загрузить пресет</translation>
     </message>
     <message>
         <source>Loading Game List...</source>
@@ -14131,11 +14293,11 @@ Error was:</source>
     </message>
     <message>
         <source>Log File Timestamps</source>
-        <translation>Временные метки файлов журнала</translation>
+        <translation>Метки времени в имени файла</translation>
     </message>
     <message>
         <source>Log Timestamps</source>
-        <translation>Временные метки журнала</translation>
+        <translation>Метки времени в логе</translation>
     </message>
     <message>
         <source>Logging In...</source>
@@ -14160,11 +14322,11 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>Maximum Read Speedup Cycles</source>
-        <translation>Максимальное ускорение циклов чтения</translation>
+        <translation>Задержка макс. ускорения чтения</translation>
     </message>
     <message>
         <source>Maximum Seek Speedup Cycles</source>
-        <translation>Максимальное ускорение циклов поиска</translation>
+        <translation>Задержка макс. ускорения поиска</translation>
     </message>
     <message>
         <source>Maximum: {}</source>
@@ -14184,11 +14346,11 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>Minimum Framebuffer Upload Height</source>
-        <translation>Минимальная высота данных, загружаемых в буфер кадра</translation>
+        <translation>Минимальная высота загрузок фреймбуфера</translation>
     </message>
     <message>
         <source>Minimum Framebuffer Upload Width</source>
-        <translation>Минимальная ширина данных, загружаемых в буфер кадра</translation>
+        <translation>Минимальная ширина загрузок фреймбуфера</translation>
     </message>
     <message>
         <source>Minimum: {}</source>
@@ -14233,8 +14395,7 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>No Vibration</source>
-        <translatorcomment>*Без вибрации</translatorcomment>
-        <translation>Отсутствие вибрации</translation>
+        <translation>Вибрация отсутствует</translation>
     </message>
     <message>
         <source>No cheats are available for this game.</source>
@@ -14242,15 +14403,15 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>No controller presets available.</source>
-        <translation>Нет доступных пресетов контроллера.</translation>
+        <translation>Профили контроллеров не найдены.</translation>
     </message>
     <message>
         <source>No devices with LEDs were detected.</source>
-        <translation>Устройств со светодиодами обнаружено не было.</translation>
+        <translation>Устройства со светодиодами не найдены.</translation>
     </message>
     <message>
         <source>No devices with vibration motors were detected.</source>
-        <translation>Устройств с вибрационными двигателями не обнаружено.</translation>
+        <translation>Устройства с вибромоторами не найдены.</translation>
     </message>
     <message>
         <source>No patches are available for this game.</source>
@@ -14262,11 +14423,11 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>Only filters framebuffer uploads at least this tall. Increase this value to avoid filtering texture data.</source>
-        <translation>Фильтрует только данные, загружаемые в буфер кадра, высота которых не меньше этого значения. Увеличьте это значение, чтобы избежать фильтрации данных текстур.</translation>
+        <translation>Фильтрует загрузки во фреймбуфер только с высотой не менее заданной. Повысьте значение, чтобы избежать фильтрации данных текстур.</translation>
     </message>
     <message>
         <source>Only filters framebuffer uploads at least this wide. Increase this value to avoid filtering texture data.</source>
-        <translation>Фильтрует только данные, загружаемые в буфер кадра, ширина которых не меньше этого значения. Увеличьте это значение, чтобы избежать фильтрации данных текстур.</translation>
+        <translation>Фильтрует загрузки во фреймбуфер только с шириной не менее заданной. Повысьте значение, чтобы избежать фильтрации данных текстур.</translation>
     </message>
     <message>
         <source>PGXP Depth Buffer</source>
@@ -14274,24 +14435,27 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>Parent Directory</source>
-        <translatorcomment>*Корневой каталог</translatorcomment>
-        <translation>Родительский каталог</translation>
+        <translation>Родительская папка</translation>
     </message>
     <message>
         <source>Password</source>
         <translation>Пароль</translation>
     </message>
     <message>
+        <source>Physical Disc Readahead</source>
+        <translation>Упреждение чтения с привода</translation>
+    </message>
+    <message>
         <source>Please enter your user name and password for retroachievements.org below. Your password will not be saved in DuckStation, an access token will be generated and used instead.</source>
-        <translation>Пожалуйста, введите имя пользователя и пароль для retroachievements.org ниже. Ваш пароль не будет сохранен в DuckStation, вместо него будет сгенерирован и использован токен доступа.</translation>
+        <translation>Введите имя пользователя и пароль к retroachievements.org. Ваш пароль не будет храниться в DuckStation, вместо него будет использоваться сгенерированный токен доступа.</translation>
     </message>
     <message>
         <source>Prefer OpenGL ES Context</source>
-        <translation>Предпочитать контекст OpenGL ES</translation>
+        <translation>Приоритет контекста OpenGL ES</translation>
     </message>
     <message>
         <source>Press To Toggle</source>
-        <translation>Нажмите для переключения</translation>
+        <translation>Переключение по нажатию</translation>
     </message>
     <message>
         <source>Progress Indicators</source>
@@ -14315,11 +14479,11 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>Reset Unlock</source>
-        <translation>Сбросить разблокировку</translation>
+        <translation>Сброс разблокировки</translation>
     </message>
     <message>
         <source>Resets all settings to the defaults.</source>
-        <translation>Сброс всех настроек к значениям по умолчанию.</translation>
+        <translation>Сбрасывает все настройки к значениям по умолчанию.</translation>
     </message>
     <message>
         <source>Restart Game</source>
@@ -14331,11 +14495,10 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>Resume Last Session</source>
-        <translation>Возобновить последний сеанс</translation>
+        <translation>Продолжить последний сеанс</translation>
     </message>
     <message>
         <source>Return To Game</source>
-        <translatorcomment>*Вернуться к игре</translatorcomment>
         <translation>Вернуться в игру</translation>
     </message>
     <message>
@@ -14344,23 +14507,15 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>Return to the previous menu.</source>
-        <translation>Вернуться в предыдущее меню.</translation>
+        <translation>Возврат в предыдущее меню.</translation>
     </message>
     <message>
         <source>Reverses the game list sort order from the default (usually ascending to descending).</source>
-        <translation>Меняет порядок сортировки списка игр на обратный (обычно по возрастанию на убывание).</translation>
-    </message>
-    <message>
-        <source>Rewind for {0} frames, lasting {1:.2f} seconds will require {2} of RAM and {3} of VRAM.</source>
-        <translation>Обратная перемотка на {0} кадров ({1:.2f} сек.) потребует {2} ОЗУ и {3} видеопамяти.</translation>
-    </message>
-    <message>
-        <source>Rewind for {0} frames, lasting {1:.2f} seconds will require {2} of RAM.</source>
-        <translation>Обратная перемотка на {0} кадров ({1:.2f} сек.) потребует {2} ОЗУ.</translation>
+        <translation>Меняет порядок сортировки списка игр на обратный (обычно с возрастания на убывание).</translation>
     </message>
     <message>
         <source>Rewind is not enabled. Please note that enabling rewind may significantly increase system requirements.</source>
-        <translation>Перемотка назад не включена. Обратите внимание, что включение перемотки назад может значительно увеличить системные требования.</translation>
+        <translation>Обратная перемотка отключена. Включение обратной перемотки может существенно повысить нагрузку на систему.</translation>
     </message>
     <message>
         <source>Right: </source>
@@ -14400,7 +14555,6 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>Save as Serial File Names</source>
-        <translatorcomment>#Настройка списка игр/Настройки обложек/Скачивание обложек</translatorcomment>
         <translation>Серийные номера для имён файлов</translation>
     </message>
     <message>
@@ -14413,15 +14567,15 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>Scaled Interlacing</source>
-        <translation>Масштабированная чересстрочная развертка</translation>
+        <translation>Масштабирование чересстрочной развёртки</translation>
     </message>
     <message>
         <source>Scales line skipping in interlaced rendering to the internal resolution, making it less noticeable. Usually safe to enable.</source>
-        <translation>Масштабирует пропуск строк при чересстрочной отрисовки до внутреннего разрешения, делая его менее заметным. Обычно безопасно включать.</translation>
+        <translation>Маскирует чересстрочный рендеринг, масштабируя пропуск строк до внутреннего разрешения. Безопасно для включения.</translation>
     </message>
     <message>
         <source>Screen Margins</source>
-        <translation>Поля экрана</translation>
+        <translation>Отступы экрана</translation>
     </message>
     <message>
         <source>Screen Position</source>
@@ -14433,18 +14587,15 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>Screenshot Format</source>
-        <translatorcomment>Настройки графики</translatorcomment>
-        <translation>Формат снимков</translation>
+        <translation>Формат скриншотов</translation>
     </message>
     <message>
         <source>Screenshot Quality</source>
-        <translatorcomment>Настройки графики</translatorcomment>
-        <translation>Качество снимков</translation>
+        <translation>Качество скриншотов</translation>
     </message>
     <message>
         <source>Screenshot Size</source>
-        <translatorcomment>Настройки графики</translatorcomment>
-        <translation>Размер снимков</translation>
+        <translation>Разрешение скриншотов</translation>
     </message>
     <message>
         <source>Select</source>
@@ -14457,12 +14608,11 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>Select Disc Drive</source>
-        <translatorcomment>Подсказка внизу</translatorcomment>
-        <translation>Выбрать дисковод</translation>
+        <translation>Выберите CD-привод</translation>
     </message>
     <message>
         <source>Select Disc for {}</source>
-        <translation>Выбрать диск для {}</translation>
+        <translation>Выберите диск для {}</translation>
     </message>
     <message>
         <source>Select Game</source>
@@ -14488,7 +14638,7 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>Selects the backend to use for rendering the console/game visuals.</source>
-        <translation>Выбирает движок, который будет использоваться для отрисовки консоли/игры.</translation>
+        <translation>Выбор программного интерфейса для рендеринга изображения игры.</translation>
     </message>
     <message>
         <source>Selects the color style to be used for Big Picture UI.</source>
@@ -14496,7 +14646,7 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>Selects the quality at which screenshots will be compressed.</source>
-        <translation>Выбор качества сжатия снимков экрана.</translation>
+        <translation>Выбор степени сжатия снимков экрана.</translation>
     </message>
     <message>
         <source>Selects the type of emulated controller for this port.</source>
@@ -14505,6 +14655,10 @@ Please check your username and password, and try again.</source>
     <message>
         <source>Set Cover Image</source>
         <translation>Установить изображение обложки</translation>
+    </message>
+    <message>
+        <source>Sets how many sectors are read ahead when using physical discs, in place of Readahead Sectors. A larger buffer hides pauses in the drive without increasing its speed.</source>
+        <translation>Задаёт количество секторов для упреждающего чтения при использовании физических дисков вместо параметра «Упреждение чтения секторов». Буфер большего размера сглаживает паузы привода без увеличения скорости вращения.</translation>
     </message>
     <message>
         <source>Sets the minimum delay for the &apos;Maximum&apos; read speedup level.</source>
@@ -14520,7 +14674,7 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>Show Achievement Trophy Icons</source>
-        <translation>Показать значки трофеев достижений</translation>
+        <translation>Показать значки наград достижений</translation>
     </message>
     <message>
         <source>Show Grid View Titles</source>
@@ -14528,15 +14682,15 @@ Please check your username and password, and try again.</source>
     </message>
     <message>
         <source>Show Localized Titles</source>
-        <translation>Показать локализованные названия</translation>
+        <translation>Локализованные названия</translation>
     </message>
     <message>
         <source>Show Messages</source>
-        <translation>Показать сообщения</translation>
+        <translation>Отображение сообщений</translation>
     </message>
     <message>
         <source>Show Nearby</source>
-        <translation>Показать ближайшие</translation>
+        <translation>Ближайшие</translation>
     </message>
     <message>
         <source>Shows a background image or shader when a game isn&apos;t running. Backgrounds are located in resources/fullscreenui/backgrounds in the data directory.</source>
@@ -14565,16 +14719,12 @@ Please check your username and password, and try again.</source>
         <translation>Плавная прокрутка</translation>
     </message>
     <message>
-        <source>Smooths out blockyness between colour transitions in 24-bit content, usually FMVs.</source>
-        <translation>Сглаживает блочность между цветовыми переходами в 24-битном контенте, обычно в видеороликах.</translation>
-    </message>
-    <message>
         <source>Smooths out the blockiness of magnified textures on 2D objects.</source>
         <translation>Сглаживает блочность увеличенных текстур на 2D-объектах.</translation>
     </message>
     <message>
         <source>Sort Alphabetically</source>
-        <translation>Сортировать по алфавиту</translation>
+        <translation>Сортировка по алфавиту</translation>
     </message>
     <message>
         <source>Sorts the cheat list alphabetically by the name of the code.</source>
@@ -14618,6 +14768,10 @@ Please check your username and password, and try again.</source>
     <message>
         <source>Switch to Next Disc on Stop</source>
         <translation>Переход на следующий диск при остановке</translation>
+    </message>
+    <message>
+        <source>Takes effect after restarting the game.</source>
+        <translation>Вступает в силу после перезапуска игры.</translation>
     </message>
     <message>
         <source>Textures Directory</source>
@@ -14686,9 +14840,17 @@ Please check your username and password, and try again.</source>
         <source>{0} achievement unlocks have not been confirmed by the server. Continuing to {1} will result in loss of these unlocks. Once network connectivity has been re-established, these unlocks will be confirmed automatically.
 
 Do you want to {1} anyway?</source>
-        <translation>{0} достижения не подтверждены сервером. Если вы продолжите {1}, эти достижения будут утрачены. После восстановления сетевого соединения эти достижения будут подтверждены автоматически.
+        <translation>Разблокировка {0} достижений не подтверждена сервером. Если вы решите {1}, эти достижения будут утрачены. После восстановления сетевого соединения они будут подтверждены автоматически.
 
-Вы всё равно хотите {1}?</translation>
+Всё равно {1}?</translation>
+    </message>
+    <message>
+        <source>{0}m {1}s ago</source>
+        <translation>{0} мин. {1} сек. назад</translation>
+    </message>
+    <message>
+        <source>{:.1f} seconds ago</source>
+        <translation>{:.1f} сек. назад</translation>
     </message>
     <message>
         <source>{} of {}</source>
@@ -14713,7 +14875,7 @@ Do you want to {1} anyway?</source>
     </message>
     <message>
         <source>Enable Subdirectory Scanning</source>
-        <translation>Включить сканирование подкаталогов</translation>
+        <translation>Включить сканирование подпапок</translation>
     </message>
     <message>
         <source> (%u MB on disk)</source>
@@ -14721,32 +14883,27 @@ Do you want to {1} anyway?</source>
     </message>
     <message>
         <source>${filetitle}: Name component of the game&apos;s filename.</source>
-        <translation>${filetitle}: Имя файла игры без расширения.</translation>
+        <translation>${filetitle}: название игры в имени файла.</translation>
     </message>
     <message>
         <source>${localizedtitle}: Localized title for the game in its native language.</source>
-        <translation>${localizedtitle}: Локализованное название игры на её родном языке.</translation>
+        <translation>${localizedtitle}: локализованное название игры на языке оригинала.</translation>
     </message>
     <message>
         <source>${savetitle}: Save title for the game, including the region suffix.</source>
-        <translation>${savetitle}: Название игры для сохранений, включая суффикс региона.</translation>
+        <translation>${savetitle}: название для сохранений игры с суффиксом региона.</translation>
     </message>
     <message>
         <source>${serial}: Serial of the game.</source>
-        <translation>${serial}: Серийный номер игры.</translation>
+        <translation>${serial}: серийный номер игры.</translation>
     </message>
     <message>
         <source>${title}: Title of the game.</source>
-        <translation>${title}: Название игры.</translation>
+        <translation>${title}: название игры.</translation>
     </message>
     <message>
         <source>%.2f Seconds</source>
-        <translatorcomment>#Настройки эмуляции/Частота сохранений перемотки назад</translatorcomment>
         <translation>%.2f секунд</translation>
-    </message>
-    <message>
-        <source>%d Frames</source>
-        <translation>Кадров: %d</translation>
     </message>
     <message>
         <source>%d cycles</source>
@@ -14758,7 +14915,6 @@ Do you want to {1} anyway?</source>
     </message>
     <message>
         <source>%d sectors</source>
-        <translatorcomment>Настройки консоли/Упреждающее чтение секторов</translatorcomment>
         <translation>%d секторов</translation>
     </message>
     <message>
@@ -14775,11 +14931,11 @@ Do you want to {1} anyway?</source>
 {}
 
 Do you want to delete the save state and boot the game anyway?</source>
-        <translation>Для этой игры найден файл сохранения, но он повреждён и не может быть загружен:
+        <translation>Для игры найдено автосохранение, но оно повреждено и не может быть загружено:
 
 {}
 
-Хотите удалить файл сохранения и всё равно запустить игру?</translation>
+Удалить это сохранение состояния и продолжить запуск игры?</translation>
     </message>
     <message>
         <source>AMOLED</source>
@@ -14795,11 +14951,7 @@ Do you want to delete the save state and boot the game anyway?</source>
     </message>
     <message>
         <source>Advanced Rendering Options</source>
-        <translation>Расширенные настройки отрисовки</translation>
-    </message>
-    <message>
-        <source>Allows booting to continue even without a required SBI file. These games will not run correctly.</source>
-        <translation>Позволяет продолжить загрузку даже при отсутствии требуемого SBI-файла. Такие игры не будут запускаться корректно.</translation>
+        <translation>Расширенные настройки рендеринга</translation>
     </message>
     <message>
         <source>Alpha Blending</source>
@@ -14807,41 +14959,39 @@ Do you want to delete the save state and boot the game anyway?</source>
     </message>
     <message>
         <source>Always Track Uploads</source>
-        <translation>Всегда отслеживать выгрузку</translation>
+        <translation>Всегда отслеживать загрузки</translation>
     </message>
     <message>
         <source>An error occurred while deleting empty game settings:
 {}</source>
-        <translatorcomment>(QtHost)</translatorcomment>
         <translation>Произошла ошибка при удалении пустых настроек игры:
 {}</translation>
     </message>
     <message>
         <source>An error occurred while saving game settings:
 {}</source>
-        <translatorcomment>(QtHost)</translatorcomment>
         <translation>Произошла ошибка при сохранении настроек игры:
 {}</translation>
     </message>
     <message>
         <source>Animate Messages</source>
-        <translation>Анимированные сообщения</translation>
+        <translation>Анимация сообщений</translation>
     </message>
     <message>
         <source>Applies a blur effect to the background behind on-screen messages to improve readability.</source>
-        <translation>Применяет эффект размытия к фону за экранными сообщениями для улучшения читаемости.</translation>
+        <translation>Включает эффект размытия фона уведомлений для улучшения читаемости.</translation>
     </message>
     <message>
         <source>Applies a blur effect to the background when a menu is open to improve readability.</source>
-        <translation>При открытии меню на фоне применяется эффект размытия, чтобы улучшить читаемость.</translation>
+        <translation>Включает эффект размытия фона при открытии меню для улучшения читаемости.</translation>
     </message>
     <message>
         <source>Automatic Mapping Failed</source>
-        <translation>Ошибка автоматического сопоставления</translation>
+        <translation>Ошибка автонастройки</translation>
     </message>
     <message>
         <source>Automatically saves the system state when closing the game or exiting. You can then resume directly from where you left off next time.</source>
-        <translation>Автоматически сохраняет состояние системы при закрытии игры или выходе из нее. В следующий раз вы сможете возобновить игру прямо с того места, на котором остановились.</translation>
+        <translation>Автоматически сохраняет состояние системы при закрытии игры или выходе из приложения. Позволяет продолжить игру с места остановки при следующем запуске.</translation>
     </message>
     <message>
         <source>Bindings</source>
@@ -14853,12 +15003,11 @@ Do you want to delete the save state and boot the game anyway?</source>
     </message>
     <message>
         <source>Blur Message Backgrounds</source>
-        <translation>Размытие фона сообщений</translation>
+        <translation>Размытие фона уведомлений</translation>
     </message>
     <message>
         <source>Change Page</source>
-        <translatorcomment>Подсказка внизу</translatorcomment>
-        <translation>Изменить страницу</translation>
+        <translation>Сменить страницу</translation>
     </message>
     <message>
         <source>Change Selection</source>
@@ -14867,23 +15016,23 @@ Do you want to delete the save state and boot the game anyway?</source>
     </message>
     <message>
         <source>Changes settings for the application.</source>
-        <translation>Изменить настройки приложения.</translation>
+        <translation>Изменяет настройки приложения.</translation>
     </message>
     <message>
         <source>Cheats</source>
-        <translation>Читы</translation>
+        <translation>Чит-коды</translation>
     </message>
     <message>
         <source>Clear Mappings</source>
-        <translation>Очистить сопоставления</translation>
+        <translation>Очистить привязки</translation>
     </message>
     <message>
         <source>Clear Web Cache</source>
-        <translation>Очистить веб-кеш</translation>
+        <translation>Очистить веб-кэш</translation>
     </message>
     <message>
         <source>Clears all cached images in the web cache.</source>
-        <translation>Очищает все изображения из веб-кеша.</translation>
+        <translation>Удаляет все изображения из веб-кэша.</translation>
     </message>
     <message>
         <source>Close Without Saving</source>
@@ -14903,8 +15052,7 @@ Do you want to delete the save state and boot the game anyway?</source>
     </message>
     <message>
         <source>Completely exits the application, returning you to your desktop.</source>
-        <translatorcomment>Главное меню/Выход/Выйти из DuckStation/Подсказка</translatorcomment>
-        <translation>Полностью выйти из приложения, возвращая вас на рабочий стол.</translation>
+        <translation>Полностью закрывает приложение, возвращая вас на рабочий стол.</translation>
     </message>
     <message>
         <source>Confirm Game Close</source>
@@ -14912,7 +15060,6 @@ Do you want to delete the save state and boot the game anyway?</source>
     </message>
     <message>
         <source>Contributor List</source>
-        <translatorcomment>Спрака F1</translatorcomment>
         <translation>Список участников</translation>
     </message>
     <message>
@@ -14926,7 +15073,6 @@ Do you want to delete the save state and boot the game anyway?</source>
     </message>
     <message>
         <source>Deinterlacing Mode</source>
-        <translatorcomment>Настройки графики</translatorcomment>
         <translation>Режим деинтерлейсинга</translation>
     </message>
     <message>
@@ -14943,11 +15089,7 @@ Do you want to delete the save state and boot the game anyway?</source>
     </message>
     <message>
         <source>Determines the margin between the edge of the screen and on-screen messages.</source>
-        <translation>Определить границу между краем экрана и экранными сообщениями.</translation>
-    </message>
-    <message>
-        <source>Determines the scaling algorithm used when 24-bit content is active, typically FMVs.</source>
-        <translation>Определить алгоритм масштабирования, используемый при активном 24-битном контенте, обычно FMV.</translation>
+        <translation>Определяет расстояние между элементами индикации и краем экрана.</translation>
     </message>
     <message>
         <source>Determines which algorithm is used to convert interlaced frames to progressive for display on your system.</source>
@@ -14956,7 +15098,7 @@ Do you want to delete the save state and boot the game anyway?</source>
     </message>
     <message>
         <source>Disable Speedup on MDEC</source>
-        <translation>Отключить ускорение MDEC</translation>
+        <translation>Отключить ускорение для MDEC</translation>
     </message>
     <message>
         <source>Disc</source>
@@ -14972,7 +15114,7 @@ Do you want to delete the save state and boot the game anyway?</source>
     </message>
     <message>
         <source>Do you want to continue from the automatic save created {}?</source>
-        <translation>Хотите продолжить с автоматического сохранения, созданного {}?</translation>
+        <translation>Продолжить с автосохранения, созданного {}?</translation>
     </message>
     <message>
         <source>DuckStation is a free simulator/emulator of the Sony PlayStation(TM) console, focusing on playability, speed, and long-term maintainability.</source>
@@ -14980,21 +15122,19 @@ Do you want to delete the save state and boot the game anyway?</source>
     </message>
     <message>
         <source>Dump Replaced Textures</source>
-        <translation>Дамп замененных текстур</translation>
+        <translation>Выгружать заменённые текстуры</translation>
     </message>
     <message>
         <source>Dumps textures that have replacements already loaded.</source>
-        <translation>Дамп текстур, у которых уже загружены замены.</translation>
+        <translation>Сохраняет дамп текстур, для которых уже загружены замены.</translation>
     </message>
     <message>
         <source>Enable XInput Input Source</source>
-        <translatorcomment>Настройки контроллеров</translatorcomment>
         <translation>Включить источник ввода XInput</translation>
     </message>
     <message>
         <source>Enable debugging when supported by the host&apos;s renderer API. Only for developer use.</source>
-        <translatorcomment>*визуализатора хоста *хоста отрисовки</translatorcomment>
-        <translation>Включает отладку, если она поддерживается API отрисовки хоста. Только для разработчиков.</translation>
+        <translation>Включает отладку, если это поддерживается графическим интерфейсом системы. Только для разработчиков.</translation>
     </message>
     <message>
         <source>Enables alignment and bus exceptions. Not needed for any known games.</source>
@@ -15014,7 +15154,6 @@ Do you want to delete the save state and boot the game anyway?</source>
     </message>
     <message>
         <source>Execution Mode</source>
-        <translatorcomment>*выполнения *исполнения</translatorcomment>
         <translation>Режим выполнения</translation>
     </message>
     <message>
@@ -15051,21 +15190,19 @@ Do you want to delete the save state and boot the game anyway?</source>
     </message>
     <message>
         <source>Fast Forward Speed</source>
-        <translatorcomment>Настройки эмуляции/(Управление скоростью)</translatorcomment>
-        <translation>Скорость перемотки</translation>
+        <translation>Ускоренная перемотка</translation>
     </message>
     <message>
         <source>Fast Forward Volume</source>
-        <translatorcomment>Настройки звука/(Управление звуком)</translatorcomment>
-        <translation>Громкость перемотки</translation>
+        <translation>Громкость при ускорении</translation>
     </message>
     <message>
         <source>Fine Crop Amount</source>
-        <translation>Величина точной обрезки</translation>
+        <translation>Область точного кадрирования</translation>
     </message>
     <message>
         <source>Fine Crop Mode</source>
-        <translation>Режим точной обрезки</translation>
+        <translation>Режим точного кадрирования</translation>
     </message>
     <message>
         <source>Font</source>
@@ -15076,12 +15213,8 @@ Do you want to delete the save state and boot the game anyway?</source>
         <translation>Принудительно выполняет полное повторное сканирование всех ранее идентифицированных игр.</translation>
     </message>
     <message>
-        <source>Forces the use of FIFO over Mailbox presentation, i.e. double buffering instead of triple buffering. Usually results in worse frame pacing.</source>
-        <translation>Принудительное использование FIFO вместо представления Mailbox, т.е. двойная буферизация вместо тройной. Обычно это приводит к ухудшению частоты кадров.</translation>
-    </message>
-    <message>
         <source>Forcibly mutes both CD-DA and XA audio from the CD-ROM. Can be used to disable background music in some games.</source>
-        <translation>Принудительное отключение звука CD-DA и XA с CD-ROM. Может использоваться для отключения фоновой музыки в некоторых играх.</translation>
+        <translation>Принудительно отключает аудио с диска в CD-DA и XA. Может использоваться для отключения фоновой музыки в некоторых играх.</translation>
     </message>
     <message>
         <source>Frame Rate</source>
@@ -15089,7 +15222,6 @@ Do you want to delete the save state and boot the game anyway?</source>
     </message>
     <message>
         <source>Frame Time Buffer</source>
-        <translatorcomment>(Эмуляция-Управление задержкой)</translatorcomment>
         <translation>Буфер времени кадра</translation>
     </message>
     <message>
@@ -15126,7 +15258,7 @@ Do you want to delete the save state and boot the game anyway?</source>
     </message>
     <message>
         <source>Game Slot {0}##game_slot_{0}</source>
-        <translation>Игровая ячейка {0}##game_slot_{0}</translation>
+        <translation>Слот игры {0}##game_slot_{0}</translation>
     </message>
     <message>
         <source>Game Title</source>
@@ -15134,7 +15266,7 @@ Do you want to delete the save state and boot the game anyway?</source>
     </message>
     <message>
         <source>Game compatibility rating copied to clipboard.</source>
-        <translation>Рейтинг совместимости игры скопирован в буфер обмена.</translation>
+        <translation>Оценка совместимости игры скопирована в буфер обмена.</translation>
     </message>
     <message>
         <source>Game path copied to clipboard.</source>
@@ -15150,11 +15282,11 @@ Do you want to delete the save state and boot the game anyway?</source>
     </message>
     <message>
         <source>Game settings have been cleared for &apos;{}&apos;.</source>
-        <translation>Настройки игры для &apos;{}&apos; очищены.</translation>
+        <translation>Сброшены настройки игры для &apos;{}&apos;.</translation>
     </message>
     <message>
         <source>Game settings initialized with global settings for &apos;{}&apos;.</source>
-        <translation>Настройки игры инициализируются глобальными настройками для &apos;{}&apos;.</translation>
+        <translation>Для &apos;{}&apos; создана конфигурация игры на основе глобальных настроек.</translation>
     </message>
     <message>
         <source>Game title copied to clipboard.</source>
@@ -15182,11 +15314,11 @@ Do you want to delete the save state and boot the game anyway?</source>
     </message>
     <message>
         <source>Global Slot {0} - {1}##global_slot_{0}</source>
-        <translation>Глобальная ячейка {0} - {1}##global_slot_{0}</translation>
+        <translation>Глобальный слот {0} - {1}##global_slot_{0}</translation>
     </message>
     <message>
         <source>Global Slot {0}##global_slot_{0}</source>
-        <translation>Глобальная ячейка {0}##global_slot_{0}</translation>
+        <translation>Глобальный слот {0}##global_slot_{0}</translation>
     </message>
     <message>
         <source>Grid</source>
@@ -15210,15 +15342,11 @@ Do you want to delete the save state and boot the game anyway?</source>
     </message>
     <message>
         <source>High Contrast</source>
-        <translation>Высокая контрастность</translation>
+        <translation>Высокий контраст</translation>
     </message>
     <message>
         <source>Hold</source>
         <translation>Удерживать</translation>
-    </message>
-    <message>
-        <source>How many saves will be kept for rewinding. Higher values have greater memory requirements.</source>
-        <translation>Количество сохранений, хранящихся для перемотки назад. Более высокие значения требуют больше памяти.</translation>
     </message>
     <message>
         <source>How often a rewind state will be created. Higher frequencies have greater system requirements.</source>
@@ -15268,7 +15396,7 @@ Do you want to delete the save state and boot the game anyway?</source>
     </message>
     <message>
         <source>Inhibit Screensaver</source>
-        <translation>Запретить заставку</translation>
+        <translation>Блокировать заставку экрана</translation>
     </message>
     <message>
         <source>Input Sources</source>
@@ -15296,11 +15424,11 @@ Do you want to delete the save state and boot the game anyway?</source>
     </message>
     <message>
         <source>Launch a game by selecting a file/disc image.</source>
-        <translation>Запускает игру путем выбора файла или образа диска.</translation>
+        <translation>Запускает игру путём выбора файла или образа диска.</translation>
     </message>
     <message>
         <source>Launch a game from images scanned from your game directories.</source>
-        <translation>Запуск игры из образов, отсканированных из ваших игровых каталогов.</translation>
+        <translation>Запускает игру из образов, найденных при сканировании ваших папок с играми.</translation>
     </message>
     <message>
         <source>Leaderboard Notifications</source>
@@ -15328,7 +15456,7 @@ Do you want to delete the save state and boot the game anyway?</source>
     </message>
     <message>
         <source>Load Resume State</source>
-        <translation>Загрузить состояние возобновления</translation>
+        <translation>Загрузить автосохранение</translation>
     </message>
     <message>
         <source>Load State</source>
@@ -15336,31 +15464,31 @@ Do you want to delete the save state and boot the game anyway?</source>
     </message>
     <message>
         <source>Loads all replacement texture to RAM, reducing stuttering at runtime.</source>
-        <translation>Загружает все заменяющие текстуры в ОЗУ, уменьшая зависания во время выполнения.</translation>
+        <translation>Загружает все замены текстур в ОЗУ, снижая подтормаживания во время игры.</translation>
     </message>
     <message>
         <source>Loads the game image into RAM. Useful for network paths that may become unreliable during gameplay.</source>
-        <translation>Загружает образ игры в оперативную память. Полезно для сетевых путей, которые могут стать ненадежными во время игры.</translation>
+        <translation>Загружает образ игры в оперативную память. Полезно при запуске игр с потенциально нестабильных сетевых ресурсов.</translation>
     </message>
     <message>
         <source>Log Level</source>
-        <translation>Уровень журналирования</translation>
+        <translation>Уровень лога</translation>
     </message>
     <message>
         <source>Log To Debug Console</source>
-        <translation>Журнал в консоль отладки</translation>
+        <translation>Вывод в консоль отладки</translation>
     </message>
     <message>
         <source>Log To File</source>
-        <translation>Жунал в файл</translation>
+        <translation>Запись лога в файл</translation>
     </message>
     <message>
         <source>Log To System Console</source>
-        <translation>Журнал в системную консоль</translation>
+        <translation>Вывод в системную консоль</translation>
     </message>
     <message>
         <source>Logging Settings</source>
-        <translation>Настройки журналирования</translation>
+        <translation>Настройки логирования</translation>
     </message>
     <message>
         <source>Login</source>
@@ -15369,28 +15497,27 @@ Do you want to delete the save state and boot the game anyway?</source>
     </message>
     <message>
         <source>Logout</source>
-        <translatorcomment>(BigP/Настройки/Настройки достижений/Учетная запись/) (wUI/Настройки/Достижения/Учетная запись)</translatorcomment>
-        <translation>Выйти</translation>
+        <translation>Выход</translation>
     </message>
     <message>
         <source>Logs BIOS calls to printf(). Not all games contain debugging messages.</source>
-        <translation>Журналирует вызовы BIOS в printf(). Не все игры содержат отладочные сообщения.</translation>
+        <translation>Записывает вызовы BIOS в printf(). Сообщения по отладке доступны не во всех играх.</translation>
     </message>
     <message>
         <source>Logs messages to duckstation.log in the user directory.</source>
-        <translation>Записывает сообщения в duckstation.log в каталоге пользователя.</translation>
+        <translation>Сохраняет сообщения в файл duckstation.log в папке пользователя.</translation>
     </message>
     <message>
         <source>Logs messages to the console window.</source>
-        <translation>Записывает сообщения в окно консоли.</translation>
+        <translation>Выводит сообщения в окно консоли.</translation>
     </message>
     <message>
         <source>Logs messages to the debug console where supported.</source>
-        <translation>Записывает сообщения в консоль отладки там, где это поддерживается.</translation>
+        <translation>Выводит сообщения в консоль отладки там, где это поддерживается.</translation>
     </message>
     <message>
         <source>Loop While Active</source>
-        <translation>Цикл при удержании</translation>
+        <translation>Зациклить при удержании</translation>
     </message>
     <message>
         <source>Macro {}</source>
@@ -15532,6 +15659,10 @@ Do you want to delete the save state and boot the game anyway?</source>
         <translation>Уведомления</translation>
     </message>
     <message>
+        <source>Now</source>
+        <translation>Сейчас</translation>
+    </message>
+    <message>
         <source>OK</source>
         <translatorcomment>(BigP/Настройки/Настройки интерфейса/Экранное меню/Выбор/Кнопка)</translatorcomment>
         <translation>OK</translation>
@@ -15542,11 +15673,11 @@ Do you want to delete the save state and boot the game anyway?</source>
     </message>
     <message>
         <source>On-Screen Display</source>
-        <translation>Экранная индикация</translation>
+        <translation>Индикация</translation>
     </message>
     <message>
         <source>On-Screen Display Message Durations</source>
-        <translation>Время вывода экранных сообщений</translation>
+        <translation>Длительность экранных сообщений</translation>
     </message>
     <message>
         <source>Only measured achievements can be pinned.</source>
@@ -15607,8 +15738,7 @@ Do you want to delete the save state and boot the game anyway?</source>
     </message>
     <message>
         <source>PGXP Geometry Correction</source>
-        <translatorcomment>*Корректировка *Коррекция</translatorcomment>
-        <translation>Корректировка геометрии PGXP</translation>
+        <translation>Коррекция геометрии PGXP</translation>
     </message>
     <message>
         <source>Patches</source>
@@ -15713,11 +15843,11 @@ Do you want to delete the save state and boot the game anyway?</source>
     </message>
     <message>
         <source>Preload Images to RAM</source>
-        <translation>Предзагрузка образов в ОЗУ</translation>
+        <translation>Предзагрузка образа в ОЗУ</translation>
     </message>
     <message>
         <source>Preload Replacement Textures</source>
-        <translation>Предзагрузка внешних текстур</translation>
+        <translation>Предзагрузка заменяемых текстур</translation>
     </message>
     <message>
         <source>Preserve Projection Precision</source>
@@ -15745,7 +15875,7 @@ Do you want to delete the save state and boot the game anyway?</source>
     </message>
     <message>
         <source>Provides vibration and LED control support over Bluetooth.</source>
-        <translation>Обеспечивает поддержку управления вибрацией и светодиодами через Bluetooth.</translation>
+        <translation>Включает поддержку вибрации и управления светодиодами по Bluetooth.</translation>
     </message>
     <message>
         <source>Push a controller button or axis now.</source>
@@ -15753,7 +15883,7 @@ Do you want to delete the save state and boot the game anyway?</source>
     </message>
     <message>
         <source>Quick Message Duration</source>
-        <translation>Время вывода быстрых сообщений</translation>
+        <translation>Длительность быстрых сообщений</translation>
     </message>
     <message>
         <source>Quick Save</source>
@@ -15769,7 +15899,7 @@ Do you want to delete the save state and boot the game anyway?</source>
     </message>
     <message>
         <source>Readahead Sectors</source>
-        <translation>Упреждающее чтение</translation>
+        <translation>Упреждение чтения секторов</translation>
     </message>
     <message>
         <source>Recompiler Fast Memory Access</source>
@@ -15785,7 +15915,7 @@ Do you want to delete the save state and boot the game anyway?</source>
     </message>
     <message>
         <source>Reduce Input Latency</source>
-        <translation>Уменьшить задержку ввода</translation>
+        <translation>Снижение задержки ввода</translation>
     </message>
     <message>
         <source>Reduces &quot;wobbly&quot; polygons by attempting to preserve the fractional component through memory transfers.</source>
@@ -15793,7 +15923,7 @@ Do you want to delete the save state and boot the game anyway?</source>
     </message>
     <message>
         <source>Reduces hitches in emulation by reading/decompressing CD data asynchronously on a worker thread.</source>
-        <translation>Уменьшает подтормаживания эмуляции, асинхронно читая и распаковывая данные компакт-диска в рабочем потоке.</translation>
+        <translation>Снижает подтормаживания при эмуляции за счёт асинхронного чтения и распаковки данных диска в фоновом потоке.</translation>
     </message>
     <message>
         <source>Reduces input latency by delaying the start of frame until closer to the presentation time.</source>
@@ -15894,10 +16024,6 @@ Do you want to delete the save state and boot the game anyway?</source>
         <translation>Размер буфера перемотки назад</translation>
     </message>
     <message>
-        <source>Rewind states could not be allocated.</source>
-        <translation>Не удалось выделить память для состояний перемотки назад.</translation>
-    </message>
-    <message>
         <source>Save</source>
         <translation>Сохранить</translation>
     </message>
@@ -15931,11 +16057,7 @@ Do you want to delete the save state and boot the game anyway?</source>
     </message>
     <message>
         <source>Starts the application in Big Picture Mode instead of the desktop interface.</source>
-        <translation>Запускает приложение в режиме Big Picture вместо интерфейса рабочего стола.</translation>
-    </message>
-    <message>
-        <source>State {0} of {1} (frame {2})</source>
-        <translation>Состояние {0} из {1} (кадр {2})</translation>
+        <translation>Запускает приложение в режиме Big Picture вместо стандартного интерфейса.</translation>
     </message>
     <message>
         <source>The BIOS file &apos;{}&apos; is already installed. Do you want to overwrite it?</source>
@@ -15995,7 +16117,7 @@ Do you want to delete the save state and boot the game anyway?</source>
     </message>
     <message>
         <source>{0} inputs, {1} frames</source>
-        <translation>{0} действий, {1} кадров</translation>
+        <translation>{0} нажатий, {1} кадров</translation>
     </message>
     <message>
         <source>{} frames</source>
@@ -16014,8 +16136,52 @@ Do you want to delete the save state and boot the game anyway?</source>
         <translation>Сбросить время игры</translation>
     </message>
     <message>
+        <source>Allow Booting Without Subchannel</source>
+        <translation>Разрешить запуск без субканала</translation>
+    </message>
+    <message>
+        <source>Allows booting libcrypt-protected games without the required subchannel data, such as an SBI file. These games will not run correctly.</source>
+        <translation>Разрешает запуск игр с защитой LibCrypt без необходимых данных субканала (напр., файла SBI). Такие игры будут работать некорректно.</translation>
+    </message>
+    <message>
+        <source>Automatic enabling is turned off, so these patches must be enabled manually.</source>
+        <translation>Автоприменение отключено, поэтому данные патчи должны включаться вручную.</translation>
+    </message>
+    <message>
+        <source>Compatibility Patches</source>
+        <translation>Патчи совместимости</translation>
+    </message>
+    <message>
+        <source>Controls how wide a window is searched for the best position to join sequences.</source>
+        <translation>Регулирует ширину окна поиска оптимального места соединения фрагментов.</translation>
+    </message>
+    <message>
+        <source>Controls whether Mailbox (triple-buffered) or FIFO (double-buffered) presentation is used when VSync is enabled. Automatic uses FIFO when syncing to the host refresh rate, and Mailbox otherwise.</source>
+        <translation>Определяет используемый режим вывода кадров при включении вертикальной синхронизации: Mailbox (тройная буферизация) или FIFO (двойная буферизация). В режиме «Авто» используется FIFO при синхронизации с частотой обновления экрана и Mailbox в остальных случаях.</translation>
+    </message>
+    <message>
+        <source>Decodes matrix-encoded surround from the stereo output to quadraphonic or 5.1 speakers.</source>
+        <translation>Декодирует матричный объёмный звук из стерео для вывода на четырёхканальные системы или системы 5.1.</translation>
+    </message>
+    <message>
+        <source>Determines how long individual sequences are. Longer sequences can improve quality but increase latency.</source>
+        <translation>Определяет длину отдельных фрагментов. Более длинные фрагменты улучшают качество, но увеличивают задержку.</translation>
+    </message>
+    <message>
         <source>Displays only the game title in the list, instead of the title and game information.</source>
-        <translation>Показывает в списке только названия игр вместо названий и информации по играм.</translation>
+        <translation>Показывает в списке только название игры вместо названия и информации по игре.</translation>
+    </message>
+    <message>
+        <source>Enable LFE Channel</source>
+        <translation>Включить канал LFE</translation>
+    </message>
+    <message>
+        <source>Enables an anti-aliasing filter used by the pitch transposer.</source>
+        <translation>Включает фильтр сглаживания, используемый преобразователем высоты тона.</translation>
+    </message>
+    <message>
+        <source>FMV Deblocking</source>
+        <translation>Деблокинг FMV</translation>
     </message>
     <message>
         <source>Load Replacements Asynchronously</source>
@@ -16023,7 +16189,27 @@ Do you want to delete the save state and boot the game anyway?</source>
     </message>
     <message>
         <source>Loads replacement textures in the background, reducing stuttering at runtime.</source>
-        <translation>Загружает все замены текстур в ОЗУ, снижая подтормаживания во время игры.</translation>
+        <translation>Загружает замены текстур в фоновом режиме, снижая подтормаживания во время игры.</translation>
+    </message>
+    <message>
+        <source>Mailbox Presentation</source>
+        <translation>Вывод в режиме Mailbox</translation>
+    </message>
+    <message>
+        <source>Multi-Band Steering</source>
+        <translation>Многополосное разделение</translation>
+    </message>
+    <message>
+        <source>Overlap</source>
+        <translation>Перекрытие</translation>
+    </message>
+    <message>
+        <source>Reduces CPU usage of time stretching at a minor cost to audio quality.</source>
+        <translation>При растяжении по времени снижает нагрузку на процессор ценой небольшого ухудшения качества звука.</translation>
+    </message>
+    <message>
+        <source>Reduces block edges and noise around outlines in supported 24-bit FMVs.</source>
+        <translation>Сглаживает границы блоков и уменьшает шум вокруг контуров в поддерживаемых 24-битных роликах.</translation>
     </message>
     <message>
         <source>Reset Settings</source>
@@ -16043,14 +16229,6 @@ Do you want to delete the save state and boot the game anyway?</source>
         <translation>Частота сохранений перемотки</translation>
     </message>
     <message>
-        <source>Rewind Save Slots</source>
-        <translation>Слоты сохранения перемотки</translation>
-    </message>
-    <message>
-        <source>Rewind is disabled because runahead is enabled. Runahead will significantly increase system requirements.</source>
-        <translation>Перемотка назад отключена, поскольку включено опережение. Опережение значительно повышает системные требования.</translation>
-    </message>
-    <message>
         <source>Round Upscaled Texture Coordinates</source>
         <translation>Округление текстурных координат при апскейле</translation>
     </message>
@@ -16062,10 +16240,6 @@ Do you want to delete the save state and boot the game anyway?</source>
         <source>Runahead</source>
         <translatorcomment>Настройки  эмуляции</translatorcomment>
         <translation>Упреждение ввода</translation>
-    </message>
-    <message>
-        <source>Runahead/Rewind</source>
-        <translation>Упреждение ввода/обратная перемотка</translation>
     </message>
     <message>
         <source>SDL DualShock 4 / DualSense Enhanced Mode</source>
@@ -16094,7 +16268,7 @@ Do you want to delete the save state and boot the game anyway?</source>
     </message>
     <message>
         <source>Save state deleted.</source>
-        <translation>Сохранённое состояние удалено.</translation>
+        <translation>Сохранение состояние удалено.</translation>
     </message>
     <message>
         <source>Saved {}</source>
@@ -16103,6 +16277,10 @@ Do you want to delete the save state and boot the game anyway?</source>
     <message>
         <source>Saves state periodically so you can rewind any mistakes while playing.</source>
         <translation>Периодически сохраняет состояние, чтобы вы могли перематывать любые ошибки во время игры.</translation>
+    </message>
+    <message>
+        <source>Scales 24-bit content, usually FMVs. Edge-Directed smooths diagonal lines. Lanczos preserves fine detail.</source>
+        <translation>Масштабирует 24-битный контент (обычно видеоролики). Режим Edge-Directed сглаживает диагональные линии, а Lanczos сохраняет мелкие детали.</translation>
     </message>
     <message>
         <source>Scaling</source>
@@ -16135,6 +16313,10 @@ Do you want to delete the save state and boot the game anyway?</source>
     <message>
         <source>Seek Speedup</source>
         <translation>Ускорение поиска</translation>
+    </message>
+    <message>
+        <source>Seek Window</source>
+        <translation>Окно поиска</translation>
     </message>
     <message>
         <source>Select Device</source>
@@ -16174,7 +16356,7 @@ Do you want to delete the save state and boot the game anyway?</source>
     </message>
     <message>
         <source>Selects the resolution scale that will be applied to the final image. 1x will downsample to the original console resolution.</source>
-        <translation>Выбор масштаба разрешения, который будет применен к окончательному изображению. 1x будет понижать разрешение до исходного разрешения консоли.</translation>
+        <translation>Задаёт разрешение, применяемое к итоговому изображению. Значение 1x производит сжатие до оригинального разрешения консоли.</translation>
     </message>
     <message>
         <source>Selects the resolution to use in fullscreen modes.</source>
@@ -16193,12 +16375,27 @@ Do you want to delete the save state and boot the game anyway?</source>
         <translation>Определяет, в каком месте экрана будут отображаться сообщения.</translation>
     </message>
     <message>
+        <source>Send Ambience to Rear Channels</source>
+        <translation>Окружение в тыловые каналы</translation>
+    </message>
+    <message>
+        <source>Sends low frequencies to the LFE (subwoofer) channel.</source>
+        <translation>Направляет низкие частоты в канал LFE (сабвуфера).</translation>
+    </message>
+    <message>
+        <source>Sends the diffuse stereo component of the audio to the rear speakers.</source>
+        <translation>Направляет диффузную стереосоставляющую звука в тыловые динамики.</translation>
+    </message>
+    <message>
         <source>Sequence</source>
         <translation>Последовательность</translation>
     </message>
     <message>
+        <source>Sequence Length</source>
+        <translation>Длина фрагментов</translation>
+    </message>
+    <message>
         <source>Serial</source>
-        <translatorcomment>(BigP/Список игр/Параметры игры/Подробности)</translatorcomment>
         <translation>Серийный номер</translation>
     </message>
     <message>
@@ -16263,53 +16460,53 @@ Do you want to delete the save state and boot the game anyway?</source>
     </message>
     <message>
         <source>Show CPU Usage</source>
-        <translation>Показать использование процессора</translation>
+        <translation>Загрузка CPU</translation>
     </message>
     <message>
         <source>Show Controller Input</source>
-        <translation>Показать ввод контроллера</translation>
+        <translation>Нажатия контроллера</translation>
     </message>
     <message>
         <source>Show Enhancement Settings</source>
-        <translation>Показать настройки улучшений</translation>
+        <translation>Настройки улучшений</translation>
     </message>
     <message>
         <source>Show FPS</source>
-        <translation>Показать FPS</translation>
+        <translation>Частота кадров</translation>
     </message>
     <message>
         <source>Show Frame Number</source>
-        <translation>Показать номер кадра</translation>
+        <translation>Номер кадра</translation>
     </message>
     <message>
         <source>Show Frame Times</source>
-        <translation>Показать время кадров</translation>
+        <translation>Время вывода кадра</translation>
     </message>
     <message>
         <source>Show GPU Statistics</source>
         <translatorcomment>(такая-же в улучшениях)</translatorcomment>
-        <translation>Показать статистику ГП</translation>
+        <translation>Статистика GPU</translation>
     </message>
     <message>
         <source>Show GPU Usage</source>
-        <translation>Показать использование ГП</translation>
+        <translation>Загрузка GPU</translation>
     </message>
     <message>
         <source>Show Latency Statistics</source>
         <translatorcomment>(BigP/Настройки/Настройки интерфейса/Экранное меню) (wUI/Настройки/Графика/Экранное меню)</translatorcomment>
-        <translation>Показать статистику задержки</translation>
+        <translation>Статистика задержек</translation>
     </message>
     <message>
         <source>Show Resolution</source>
-        <translation>Показать разрешение</translation>
+        <translation>Разрешение рендеринга</translation>
     </message>
     <message>
         <source>Show Speed</source>
-        <translation>Показать скорость</translation>
+        <translation>Скорость эмуляции</translation>
     </message>
     <message>
         <source>Show Status Indicators</source>
-        <translation>Показать индикаторы состояния</translation>
+        <translation>Индикаторы состояния</translation>
     </message>
     <message>
         <source>Shows a visual history of frame times in the upper-left corner of the display.</source>
@@ -16323,8 +16520,7 @@ Do you want to delete the save state and boot the game anyway?</source>
     </message>
     <message>
         <source>Shows information about input and audio latency in the top-right corner of the display.</source>
-        <translatorcomment>**Отображает (BigP/Настройка/Настройка интерфейса/Экранное меню-Отображение на экране/Подсказка) (wUI/Настройка/Графика/Экранное меню-Отображение на экране/Подсказка)</translatorcomment>
-        <translation>Показывает информацию о вводе и задержке звука в правом верхнем углу дисплея.</translation>
+        <translation>Показывает в правом верхнем углу экрана сведения по задержке ввода и звука.</translation>
     </message>
     <message>
         <source>Shows information about the emulated GPU in the top-right corner of the display.</source>
@@ -16395,12 +16591,16 @@ Do you want to delete the save state and boot the game anyway?</source>
         <translation>Медленная загрузка</translation>
     </message>
     <message>
+        <source>Smooths blocky colour transitions in 24-bit content while preserving sharp outlines.</source>
+        <translation>Сглаживает ступенчатые цветовые переходы в 24-битном контенте, сохраняя чёткость контуров.</translation>
+    </message>
+    <message>
         <source>Smooths out the blockiness of magnified textures on 3D objects.</source>
         <translation>Сглаживает блочность увеличенных текстур на 3D-объектах.</translation>
     </message>
     <message>
         <source>Sort By</source>
-        <translation>Сортировать по</translation>
+        <translation>Сортировка по</translation>
     </message>
     <message>
         <source>Sort Reversed</source>
@@ -16410,6 +16610,14 @@ Do you want to delete the save state and boot the game anyway?</source>
         <source>Sound Effects</source>
         <translatorcomment>(BigP/Настройки/Настройки достижений/Настройки) (wUI/Настройки/Достижения/Уведомления)</translatorcomment>
         <translation>Звуковые эффекты</translation>
+    </message>
+    <message>
+        <source>Speaker Layout</source>
+        <translation>Конфигурация динамиков</translation>
+    </message>
+    <message>
+        <source>Specifies how long consecutive sequences are overlapped when mixed back together.</source>
+        <translation>Определяет длительность перекрытия последовательных фрагментов при их последующем смешивании.</translation>
     </message>
     <message>
         <source>Specifies the amount of buffer time added, which reduces the additional sleep time introduced.</source>
@@ -16426,11 +16634,11 @@ Do you want to delete the save state and boot the game anyway?</source>
     </message>
     <message>
         <source>Speeds up CD-ROM reads by the specified factor. May improve loading speeds in some games, and break others.</source>
-        <translation>Ускоряет чтение CD-ROM на указанный коэффициент. Может улучшить скорость загрузки в некоторых играх и сломать другие.</translation>
+        <translation>Ускоряет чтение данных диска на заданный множитель. Может снизить время загрузок, но нарушает работу некоторых игр.</translation>
     </message>
     <message>
         <source>Speeds up CD-ROM seeks by the specified factor. May improve loading speeds in some games, and break others.</source>
-        <translation>Ускоряет поиск CD-ROM на указанный коэффициент. Может улучшить скорость загрузки в некоторых играх и сломать другие.</translation>
+        <translation>Ускоряет поиск секторов диска на заданный множитель. Может снизить время загрузок, но нарушает работу некоторых игр.</translation>
     </message>
     <message>
         <source>Stage {}: {}</source>
@@ -16446,11 +16654,15 @@ Do you want to delete the save state and boot the game anyway?</source>
     </message>
     <message>
         <source>Start Fullscreen</source>
-        <translation>Запускать в полноэкранном режиме</translation>
+        <translation>Запуск в полноэкранном режиме</translation>
     </message>
     <message>
         <source>Start the console without any disc inserted.</source>
         <translation>Запустить консоль без вставленного диска.</translation>
+    </message>
+    <message>
+        <source>Steers low, mid and high frequencies separately, to better separate simultaneous sounds.</source>
+        <translation>Распределяет низкие, средние и высокие частоты по каналам для лучшего разграничения одновременно звучащих эффектов.</translation>
     </message>
     <message>
         <source>Stop</source>
@@ -16469,8 +16681,12 @@ Do you want to delete the save state and boot the game anyway?</source>
         <translation>Сводка</translation>
     </message>
     <message>
+        <source>Surround Decoding</source>
+        <translation>Декодирование объёмного звука</translation>
+    </message>
+    <message>
         <source>Swap Gamepad Confirm/Cancel Buttons</source>
-        <translation>Поменять местами кнопки «Подтвердить» и «Отменить» на геймпаде</translation>
+        <translation>Поменять местами кнопки геймпада «OK» и «Отмена»</translation>
     </message>
     <message>
         <source>Swaps the confirm/cancel buttons on the gamepad, using {0} for confirming and {1} for cancelling.</source>
@@ -16487,7 +16703,7 @@ Do you want to delete the save state and boot the game anyway?</source>
     </message>
     <message>
         <source>Sync To Host Refresh Rate</source>
-        <translation>Синхронизация с частотой обновления хоста</translation>
+        <translation>Синхронизация с частотой обновления экрана</translation>
     </message>
     <message>
         <source>Synthwave</source>
@@ -16499,7 +16715,7 @@ Do you want to delete the save state and boot the game anyway?</source>
     </message>
     <message>
         <source>Texture Cache Size</source>
-        <translation>Размер текстурного кэша</translation>
+        <translation>Размер кэша текстур</translation>
     </message>
     <message>
         <source>Texture Filtering</source>
@@ -16542,6 +16758,10 @@ Any current setting values will be overwritten.</source>
         <translation>Выбранный образ карты памяти будет использоваться для этой ячейки в общем режиме.</translation>
     </message>
     <message>
+        <source>These patches are enabled automatically when needed.</source>
+        <translation>Данные патчи включаются автоматически при необходимости.</translation>
+    </message>
+    <message>
         <source>This game was not scanned by DuckStation. Some functionality is not available.</source>
         <translation>Эта игра не была отсканирована DuckStation. Некоторые функции недоступны.</translation>
     </message>
@@ -16553,6 +16773,10 @@ Any current setting values will be overwritten.</source>
     <message>
         <source>Time Played</source>
         <translation>Время в игре</translation>
+    </message>
+    <message>
+        <source>Time Stretching</source>
+        <translation>Растяжение по времени</translation>
     </message>
     <message>
         <source>Title</source>
@@ -16627,6 +16851,10 @@ Any current setting values will be overwritten.</source>
         <translation>Масштабирует отрисовку игры с указанным множителем.</translation>
     </message>
     <message>
+        <source>Use Anti-Aliasing Filter</source>
+        <translation>Фильтр сглаживания</translation>
+    </message>
+    <message>
         <source>Use Blit Swap Chain</source>
         <translation>Использовать цепочку обмена Blit</translation>
     </message>
@@ -16652,19 +16880,19 @@ Any current setting values will be overwritten.</source>
         <translation>Использование источников ввода для отдельных игр</translation>
     </message>
     <message>
-        <source>Use Separate Disc Settings</source>
-        <translation>Использовать отдельные настройки диска</translation>
+        <source>Use Quick Seek</source>
+        <translation>Быстрый поиск</translation>
     </message>
     <message>
-        <source>Use Software Renderer (Low VRAM Mode)</source>
-        <translation>Использовать программную отрисовку (экономия видеопамяти)</translation>
+        <source>Use Separate Disc Settings</source>
+        <translation>Использовать отдельные настройки диска</translation>
     </message>
     <message>
         <source>Use Software Renderer For Readbacks</source>
         <translatorcomment>Настройки графики
 *Использование программной отрисовки для считывания данных
 *отображение *визуализация</translatorcomment>
-        <translation>Использовать считывание данных с программной отрисовки</translation>
+        <translation>Программный рендерер для чтения VRAM</translation>
     </message>
     <message>
         <source>User Name</source>
@@ -16703,10 +16931,6 @@ Any current setting values will be overwritten.</source>
         <translation>Использование отдельных настроек игры, в многодисковых играх для каждого диска. Можно установить только на первый/основной диск.</translation>
     </message>
     <message>
-        <source>Uses the software renderer when creating rewind states to prevent additional VRAM usage. Especially useful when upscaling.</source>
-        <translation>Использует программную отрисовку при создании состояний для перемотки назад, чтобы избежать дополнительного расхода видеопамяти. Особенно полезно при повышении разрешения.</translation>
-    </message>
-    <message>
         <source>Utilizes the chosen frame rate regardless of the game&apos;s setting.</source>
         <translation>Используется выбранная частота кадров независимо от настроек игры.</translation>
     </message>
@@ -16716,7 +16940,6 @@ Any current setting values will be overwritten.</source>
     </message>
     <message>
         <source>Vertical Sync (VSync)</source>
-        <translatorcomment>(BigP/Настройка/Настройка эмуляции/Управление задержкой) (wUI/Настройка/Эмуляция/Управление задержкой)</translatorcomment>
         <translation>Вертикальная синхронизация (VSync)</translation>
     </message>
     <message>
@@ -16742,7 +16965,7 @@ Do you want to {0} anyway?</source>
     </message>
     <message>
         <source>Warning Message Duration</source>
-        <translation>Продолжительность предупреждающего сообщения</translation>
+        <translation>Длительность предупреждений</translation>
     </message>
     <message>
         <source>Web cache cleared.</source>
@@ -16750,11 +16973,11 @@ Do you want to {0} anyway?</source>
     </message>
     <message>
         <source>When Big Picture mode is started, the game list will be displayed instead of the main menu.</source>
-        <translation>При запуске режима Big Picture вместо главного меню будет отображаться список игр.</translation>
+        <translation>При запуске в режиме Big Picture отображает список игр вместо главного меню.</translation>
     </message>
     <message>
         <source>When enabled and logged in, DuckStation will scan for achievements on startup.</source>
-        <translation>Если этот параметр включен и пользователь авторизован, DuckStation будет сканировать достижения при запуске.</translation>
+        <translation>Если включено и выполнен вход в систему, DuckStation будет искать достижения при запуске.</translation>
     </message>
     <message>
         <source>When enabled, DuckStation will assume all achievements are locked and not send any unlock notifications to the server.</source>
@@ -16804,16 +17027,15 @@ Do you want to {0} anyway?</source>
     <message>
         <source>&quot;Challenge&quot; mode for achievements, including leaderboard tracking. Disables save state, cheats, and slowdown functions.</source>
         <translatorcomment>Настройки достижений/Хардкорный режим/Подсказка</translatorcomment>
-        <translation>Режим &quot;Испытаний&quot; для достижений, включая отслеживание списка лидеров. Отключает функции сохранения состояния, читов и замедления.</translation>
+        <translation>Соревновательный режим достижений с отслеживанием таблиц лидеров. Отключает сохранение состояния, чит-коды и замедление игры.</translation>
     </message>
     <message>
         <source>&quot;PlayStation&quot; and &quot;PSX&quot; are registered trademarks of Sony Interactive Entertainment Europe Limited. This software is not affiliated in any way with Sony Interactive Entertainment.</source>
         <translatorcomment>(Подсказка F1)</translatorcomment>
-        <translation>&quot;PlayStation&quot; и &quot;PSX&quot; являются зарегистрированными торговыми марками Sony Interactive Entertainment Europe Limited. Это программное обеспечение никак не связано с Sony Interactive Entertainment.</translation>
+        <translation>«PlayStation» и «PSX» являются зарегистрированными торговыми марками Sony Interactive Entertainment Europe Limited. Это программное обеспечение никак не связано с Sony Interactive Entertainment.</translation>
     </message>
     <message>
         <source>change disc</source>
-        <translatorcomment>CoreThread</translatorcomment>
         <translation>смена диска</translation>
     </message>
     <message>
@@ -16823,7 +17045,7 @@ Do you want to {0} anyway?</source>
     </message>
     <message>
         <source>{} deleted.</source>
-        <translation>{} удален.</translation>
+        <translation>{} удалён.</translation>
     </message>
     <message>
         <source>{} does not exist.</source>
@@ -16831,15 +17053,15 @@ Do you want to {0} anyway?</source>
     </message>
     <message>
         <source>{} is not a valid disc image.</source>
-        <translation>{} не верный образ диска.</translation>
+        <translation>{} не является правильным образом диска.</translation>
     </message>
     <message numerus="yes">
         <source>%n seconds remaining</source>
         <comment>Loading time</comment>
         <translation>
-            <numerusform>%n секунда осталась</numerusform>
-            <numerusform>%n секунды осталось</numerusform>
-            <numerusform>%n секунд осталось</numerusform>
+            <numerusform>Осталась %n секунда</numerusform>
+            <numerusform>Осталось %n секунды</numerusform>
+            <numerusform>Осталось %n секунд</numerusform>
         </translation>
     </message>
     <message numerus="yes">
@@ -16870,7 +17092,7 @@ Do you want to {0} anyway?</source>
     </message>
     <message>
         <source>Adds additional precision to PGXP data post-projection. May improve visuals in some games. Automatic uses the game database setting.</source>
-        <translation>Повышает точность данных PGXP после проецирования. Может улучшить графику в некоторых играх. В режиме «Автоматически» применяется значение настройки из базы данных.</translation>
+        <translation>Повышает точность данных PGXP после проецирования. Может улучшить графику в некоторых играх. В режиме «Авто» применяется значение настройки из базы данных.</translation>
     </message>
     <message>
         <source>Applies changes to the displayed framebuffer partway through a frame. Needed for split-screen effects in some games, but causes tearing in others.</source>
@@ -16886,7 +17108,7 @@ Do you want to {0} anyway?</source>
     </message>
     <message>
         <source>Clear Binding</source>
-        <translation>Сбросить привязку</translation>
+        <translation>Удалить привязку</translation>
     </message>
     <message>
         <source>Controls the volume of sound effects played by the Big Picture UI and achievement notifications.</source>
@@ -16902,7 +17124,7 @@ Do you want to {0} anyway?</source>
     </message>
     <message>
         <source>Installed RAM</source>
-        <translation>Установленный объём ОЗУ</translation>
+        <translation>Объём ОЗУ</translation>
     </message>
     <message>
         <source>List Icons</source>
@@ -16978,7 +17200,7 @@ Do you want to {0} anyway?</source>
     </message>
     <message>
         <source>Bind All Buttons</source>
-        <translation>Привязка всех элементов управления</translation>
+        <translation>Привязка всех кнопок</translation>
     </message>
     <message>
         <source>Clear</source>
@@ -17074,7 +17296,7 @@ Do you want to {0} anyway?</source>
     </message>
     <message>
         <source>SSAA is not supported, using MSAA instead.</source>
-        <translation>SSAA не поддерживается, вместо этого используется MSAA.</translation>
+        <translation>SSAA не поддерживается, переключение на MSAA.</translation>
     </message>
     <message>
         <source>Texture filter &apos;{}/{}&apos; is not supported with the current renderer.</source>
@@ -17120,7 +17342,7 @@ Do you want to {0} anyway?</source>
     </message>
     <message>
         <source>Preloading replacement textures...</source>
-        <translation>Предзагрузка замен текстур...</translation>
+        <translation>Предзагрузка заменяемых текстур...</translation>
     </message>
     <message>
         <source>{0} of {1} textures</source>
@@ -17250,6 +17472,10 @@ Do you want to {0} anyway?</source>
         <translation>Объём VRAM:</translation>
     </message>
     <message>
+        <source>Frame Rate:</source>
+        <translation>Частота кадров:</translation>
+    </message>
+    <message>
         <source>Disable Widescreen Rendering</source>
         <translation>Откл. широкоэкранный рендеринг</translation>
     </message>
@@ -17266,31 +17492,31 @@ Do you want to {0} anyway?</source>
     <name>GameCheatSettingsWidget</name>
     <message>
         <source>Enable Cheats</source>
-        <translation>Включить читы</translation>
+        <translation>Включить чит-коды</translation>
     </message>
     <message>
         <source>Sort Alphabetically</source>
-        <translation>Сортировать по алфавиту</translation>
+        <translation>Сортировка по алфавиту</translation>
     </message>
     <message>
         <source>Add Cheat</source>
-        <translation>Добавить чит</translation>
+        <translation>Добавить чит-код</translation>
     </message>
     <message>
         <source>Remove Cheat</source>
-        <translation>Удалить чит</translation>
+        <translation>Удалить чит-код</translation>
     </message>
     <message>
         <source>Disable All Cheats</source>
-        <translation>Отключить все читы</translation>
+        <translation>Отключить все чит-коды</translation>
     </message>
     <message>
         <source>Reload Cheats</source>
-        <translation>Перезагрузить читы</translation>
+        <translation>Перезагрузить чит-коды</translation>
     </message>
     <message>
         <source>Load Database Cheats</source>
-        <translation>Загрузить читы из базы данных</translation>
+        <translation>Загружать чит-коды из базы</translation>
     </message>
     <message>
         <source>Clear List</source>
@@ -17306,15 +17532,15 @@ Do you want to {0} anyway?</source>
     </message>
     <message>
         <source>Add Cheat...</source>
-        <translation>Добавить чит...</translation>
+        <translation>Добавить чит-код...</translation>
     </message>
     <message>
         <source>Edit Cheat...</source>
-        <translation>Редактировать чит...</translation>
+        <translation>Изменить чит-код...</translation>
     </message>
     <message>
         <source>Do not show again</source>
-        <translation>Больше не показывать</translation>
+        <translation>Не показывать снова</translation>
     </message>
     <message>
         <source>From File...</source>
@@ -17326,11 +17552,11 @@ Do you want to {0} anyway?</source>
     </message>
     <message>
         <source>PCSXR/Libretro Cheat Files (*.cht *.txt);;All Files (*.*)</source>
-        <translation>Файлы читов PCSXR/Libretro (*.cht *.txt);;Все файлы (*.*)</translation>
+        <translation>Файлы чит-кодов PCSXR/Libretro (*.cht *.txt);;Все файлы (*.*)</translation>
     </message>
     <message>
         <source>Import Cheats</source>
-        <translation>Импорт читов</translation>
+        <translation>Импорт чит-кодов</translation>
     </message>
     <message>
         <source>Error</source>
@@ -17354,35 +17580,35 @@ Do you want to {0} anyway?</source>
     </message>
     <message>
         <source>This code is from the built-in cheat database, and cannot be removed. To hide this code, uncheck the &quot;Load Database Cheats&quot; option.</source>
-        <translation>Этот код взят из встроенной базы читов и не может быть удален. Чтобы скрыть этот код, снимите флажок «Загрузить чит-коды базы данных».</translation>
+        <translation>Этот код загружен из встроенной базы и не может быть удален. Чтобы скрыть его, отключите опцию «Загружать чит-коды из базы».</translation>
     </message>
     <message>
         <source>Enable Game Settings</source>
-        <translation>Включить настройки игры</translation>
+        <translation>Включить настройки игр</translation>
     </message>
     <message>
         <source>Game settings are currently disabled. This is NOT the default. Enabling this cheat will not have any effect until game settings are enabled.
 
 Do you want to enable game settings now?</source>
-        <translation>Настройки игры в данный момент отключены. Это НЕ является настройкой по умолчанию. Включение этого чита не будет иметь никакого эффекта, пока не будут включены настройки игры.
+        <translation>Настройки игр в данный момент отключены. Это НЕ является значением по умолчанию. Включение чит-кода не будет иметь эффект, пока не активированы настройки игр.
 
-Хотите включить настройки игры сейчас?</translation>
+Включить настройки игр сейчас?</translation>
     </message>
     <message>
         <source>Cheats are not currently enabled for this game. Enabling this cheat will not have any effect until cheats are enabled for this game.
 
 Do you want to enable cheats now?</source>
-        <translation>В данный момент читы для этой игры отключены. Включение этого чита не приведет к каким-либо изменениям, пока читы не будут включены для этой игры.
+        <translation>В данный момент чит-коды для этой игры отключены. Включение чит-кода не будет иметь эффект, пока не активированы чит-коды для этой игры.
 
-Хотите включить читы сейчас?</translation>
+Включить чит-коды сейчас?</translation>
     </message>
     <message>
         <source>Confirm Removal</source>
-        <translation>Подтвердить удаление</translation>
+        <translation>Подтвердите удаление</translation>
     </message>
     <message>
         <source>You are removing the code named &apos;%1&apos;. You cannot undo this action, are you sure you wish to delete this code?</source>
-        <translation>Вы удаляете код с именем «%1». Вы не можете отменить это действие. Вы уверены, что хотите удалить этот код?</translation>
+        <translation>Вы собираетесь удалить код «%1». Это действие нельзя отменить. Вы уверены, что хотите удалить этот код?</translation>
     </message>
     <message>
         <source>No cheats are available for this game.</source>
@@ -17390,16 +17616,16 @@ Do you want to enable cheats now?</source>
     </message>
     <message>
         <source>PCSXR Cheat Files (*.cht);;All Files (*.*)</source>
-        <translation>Файлы читов PCSXR (*.cht);;Все файлы (*.*)</translation>
+        <translation>Файлы чит-кодов PCSXR (*.cht);;Все файлы (*.*)</translation>
     </message>
     <message>
         <source>Export Cheats</source>
-        <translation>Экспорт читов</translation>
+        <translation>Экспорт чит-кодов</translation>
     </message>
     <message>
         <source>Failed to save cheat file:
 %1</source>
-        <translation>Не удалось сохранить чит-файл:
+        <translation>Не удалось сохранить файл чит-кодов:
 %1</translation>
     </message>
     <message>
@@ -17408,11 +17634,11 @@ Do you want to enable cheats now?</source>
 Any database cheats will still be loaded and present unless you uncheck the &quot;Load Database Cheats&quot; option.
 
 Are you sure you want to continue?</source>
-        <translation>Вы удаляете все читы, добавленные вручную для этой игры. Это действие не может быть отменено.
+        <translation>Вы собираетесь удалить все чит-коды, добавленные для игры вручную. Это действие нельзя отменить.
 
-Все читы из базы данных будут по-прежнему загружены и присутствовать, если вы не снимите флажок «Загружать читы из базы данных».
+Чит-коды из базы данных будут отображаться в списке, пока включена опция «Загружать читы-коды из базы».
 
-Вы уверены, что хотите продолжить?</translation>
+Продолжить?</translation>
     </message>
 </context>
 <context>
@@ -17423,98 +17649,94 @@ Are you sure you want to continue?</source>
     </message>
     <message>
         <source>CPU recompiler disabled.</source>
-        <translation>CPU-рекомпилятор отключен.</translation>
+        <translation>Отключен рекомпилятор CPU.</translation>
     </message>
     <message>
         <source>Multitap disabled.</source>
-        <translation>Multitap отключен.</translation>
+        <translation>Отключен Multitap.</translation>
     </message>
     <message>
         <source>Hardware rendering disabled.</source>
-        <translation>Аппаратный рендеринг отключен.</translation>
+        <translation>Отключен аппаратный рендеринг.</translation>
     </message>
     <message>
         <source>Software renderer readbacks enabled.</source>
-        <translation>Чтение в программном рендерере включено.</translation>
+        <translation>Включено обратное чтение в программном рендерере.</translation>
     </message>
     <message>
         <source>Upscaling disabled.</source>
-        <translation>Повышение разрешения отключено.</translation>
+        <translation>Отключено повышение разрешения.</translation>
     </message>
     <message>
         <source>Texture filtering disabled.</source>
-        <translation>Фильтрация текстур отключена.</translation>
+        <translation>Отключена фильтрация текстур.</translation>
     </message>
     <message>
         <source>Widescreen rendering disabled.</source>
-        <translation>Широкоэкранный рендеринг отключен.</translation>
+        <translation>Отключен широкоэкранный рендеринг.</translation>
     </message>
     <message>
         <source>PGXP geometry correction disabled.</source>
-        <translatorcomment>*Коррекция *Корректировка</translatorcomment>
-        <translation>Корректировка геометрии PGXP отключена.</translation>
+        <translation>Отключена коррекция геометрии PGXP.</translation>
     </message>
     <message>
         <source>PGXP culling correction disabled.</source>
-        <translatorcomment>*Отсечения *Отбраковки *Отсеивания *Корректировка *Коррекция</translatorcomment>
-        <translation>Корректировка отсеивания PGXP отключена.</translation>
+        <translation>Отключена коррекция отсечения PGXP.</translation>
     </message>
     <message>
         <source>PGXP perspective correct textures disabled.</source>
-        <translation>Текстуры с корректировкой перспективы PGXP отключены.</translation>
+        <translation>Отключена перспективная коррекция текстур PGXP.</translation>
     </message>
     <message>
         <source>PGXP perspective correct colors disabled.</source>
-        <translatorcomment>*Коррекцией</translatorcomment>
-        <translation>Цвета с корректировкой перспективы PGXP отключены.</translation>
+        <translation>Отключена перспективная коррекция цветов PGXP.</translation>
     </message>
     <message>
         <source>PGXP vertex cache enabled.</source>
-        <translation>Кэш вершин PGXP включен.</translation>
+        <translation>Включен кэш вершин PGXP.</translation>
     </message>
     <message>
         <source>Force Shader Blending</source>
         <comment>GameDatabase::Trait</comment>
-        <translation>Принудительно: Смешивание шейдеров</translation>
+        <translation>Принудительное включение смешивания в шейдере</translation>
     </message>
     <message>
         <source>Force Full True Color</source>
         <comment>GameDatabase::Trait</comment>
-        <translation>Принудительно: Full True Color</translation>
+        <translation>Принудительное включение True Color в полном диапазоне</translation>
     </message>
     <message>
         <source>Dithering set to {}.</source>
-        <translatorcomment>*в</translatorcomment>
         <translation>Дизеринг установлен на {}.</translation>
     </message>
     <message>
         <source>Scaled interlacing disabled.</source>
-        <translation>Масштабированный интерлейс отключен.</translation>
+        <translation>Отключено масштабирование чересстрочной развёртки.</translation>
     </message>
     <message>
         <source>PGXP Vertex Cache is enabled, but it is not required for this game. This may cause rendering errors.</source>
-        <translation>Кэш вершин PGXP включен, но для этой игры он не требуется. Это может вызвать ошибки отрисовки.</translation>
+        <translation>Кэш вершин PGXP включен, но не требуется для этой игры. Возможны ошибки рендеринга.</translation>
     </message>
     <message>
         <source>PGXP CPU mode enabled.</source>
-        <translation>Режим процессора PGXP включен.</translation>
+        <translation>Включен CPU-режим PGXP.</translation>
     </message>
     <message>
         <source>PGXP CPU mode is enabled, but it is not required for this game. This may cause rendering errors.</source>
-        <translation>Режим процессора PGXP включен, но для этой игры он не требуется. Это может вызвать ошибки отрисовки.</translation>
+        <translation>CPU-режим PGXP включен, но не требуется для этой игры. Возможны ошибки рендеринга.</translation>
     </message>
     <message>
         <source>PGXP depth buffer disabled.</source>
-        <translation>Буфер глубины PGXP отключен.</translation>
+        <translation>Отключен буфер глубины PGXP.</translation>
     </message>
     <message>
         <source>PGXP disabled on 2D polygons.</source>
-        <translation>PGXP отключен для 2D-полигонов.</translation>
+        <translation>Отключено PGXP для 2D-полигонов.</translation>
     </message>
     <message>
         <source>Unknown</source>
         <comment>CompatibilityRating</comment>
-        <translation>Неизвестен</translation>
+        <translation>Нет данных</translation>
     </message>
     <message>
         <source>Doesn&apos;t Boot</source>
@@ -17539,206 +17761,206 @@ Are you sure you want to continue?</source>
     <message>
         <source>No Issues</source>
         <comment>CompatibilityRating</comment>
-        <translation>Без проблем</translation>
+        <translation>Проблемы не обнаружены</translation>
     </message>
     <message>
         <source>Force Interpreter</source>
         <comment>GameDatabase::Trait</comment>
-        <translation>Принудительно: Интерпретатор</translation>
+        <translation>Принудительное включение интерпретатора</translation>
     </message>
     <message>
         <source>Force Software Renderer</source>
         <comment>GameDatabase::Trait</comment>
-        <translation>Принудительно: Программная отрисовка</translation>
+        <translation>Принудительное включение программного рендеринга</translation>
     </message>
     <message>
         <source>Force Software Renderer For Readbacks</source>
         <comment>GameDatabase::Trait</comment>
-        <translation>Принудительно: Считывание данных с программной отрисовки</translation>
+        <translation>Принудительное включение обратного чтения в программном рендерере</translation>
     </message>
     <message>
         <source>Force Round Texture Coordinates</source>
         <comment>GameDatabase::Trait</comment>
-        <translation>Принудительно: Скруглить координаты текстур</translation>
+        <translation>Принудительное включение округления координат текстур</translation>
     </message>
     <message>
         <source>Force Deinterlacing</source>
         <comment>GameDatabase::Trait</comment>
-        <translation>Принудительно: Деинтерлейсинг</translation>
+        <translation>Принудительное включение деинтерлейсинга</translation>
     </message>
     <message>
         <source>Force Full Boot</source>
         <comment>GameDatabase::Trait</comment>
-        <translation>Принудительно: Полная загрузка</translation>
+        <translation>Принудительное включение полной загрузки</translation>
     </message>
     <message>
         <source>Disable Automatic Analog Mode</source>
         <comment>GameDatabase::Trait</comment>
-        <translation>Отключить: Автоматический аналоговый режим</translation>
+        <translation>Отключение автоматического аналогового режима</translation>
     </message>
     <message>
         <source>Disable Multitap</source>
         <comment>GameDatabase::Trait</comment>
-        <translation>Отключить: Мультитап</translation>
+        <translation>Отключение Multitap</translation>
     </message>
     <message>
         <source>Disable Fast Forward Memory Card Access</source>
         <comment>GameDatabase::Trait</comment>
-        <translation>Отключить: Перемотка доступа к карте памяти</translation>
+        <translation>Отключение ускорения при доступе к карте памяти</translation>
     </message>
     <message>
         <source>Disable Fast Forward While Loading</source>
         <comment>GameDatabase::Trait</comment>
-        <translation>Отключать ускорение во время загрузок</translation>
+        <translation>Отключение ускорения во время загрузок</translation>
     </message>
     <message>
         <source>Disable CD-ROM Read Speedup</source>
         <comment>GameDatabase::Trait</comment>
-        <translation>Отключить: Ускорение чтения дисковода</translation>
+        <translation>Отключение ускорения чтения CD-ROM</translation>
     </message>
     <message>
         <source>Disable CD-ROM Seek Speedup</source>
         <comment>GameDatabase::Trait</comment>
-        <translation>Отключить: Ускорение поиска на дисководе</translation>
+        <translation>Отключение ускорения поиска CD-ROM</translation>
     </message>
     <message>
         <source>Disable CD-ROM Speedup on MDEC</source>
         <comment>GameDatabase::Trait</comment>
-        <translation>Отключить: Ускорение MDEC дисковода</translation>
+        <translation>Отключение ускорения CD-ROM для MDEC</translation>
     </message>
     <message>
         <source>Disable True Color</source>
         <comment>GameDatabase::Trait</comment>
-        <translation>Отключить: True Color</translation>
+        <translation>Отключение True Color</translation>
     </message>
     <message>
         <source>Disable Full True Color</source>
         <comment>GameDatabase::Trait</comment>
-        <translation>Отключить: Full True Color</translation>
+        <translation>Отключение True Color в полном диапазоне</translation>
     </message>
     <message>
         <source>Disable Upscaling</source>
         <comment>GameDatabase::Trait</comment>
-        <translation>Отключить: Масштабирование</translation>
+        <translation>Отключение повышения разрешения</translation>
     </message>
     <message>
         <source>Disable Texture Filtering</source>
         <comment>GameDatabase::Trait</comment>
-        <translation>Отключить: Фильтрация текстур</translation>
+        <translation>Отключение фильтрации текстур</translation>
     </message>
     <message>
         <source>Disable Sprite Texture Filtering</source>
         <comment>GameDatabase::Trait</comment>
-        <translation>Отключить: Фильтрация текстур спрайтов</translation>
+        <translation>Отключение фильтрации текстур спрайтов</translation>
     </message>
     <message>
         <source>Disable Scaled Dithering</source>
         <comment>GameDatabase::Trait</comment>
-        <translation>Отключить: Масштабированный дизеринг</translation>
+        <translation>Отключение масштабирования дизеринга</translation>
     </message>
     <message>
         <source>Disable Scaled Interlacing</source>
         <comment>GameDatabase::Trait</comment>
-        <translation>Отключить: Масштабированная чересстрочная развертка</translation>
+        <translation>Отключение масштабирования чересстрочной развёртки</translation>
     </message>
     <message>
         <source>Disable All Borders Crop</source>
         <comment>GameDatabase::Trait</comment>
-        <translation>Отключить: Обрезка всех границ</translation>
+        <translation>Отключение режима кадрирования «Все границы»</translation>
     </message>
     <message>
         <source>Disable Widescreen</source>
         <comment>GameDatabase::Trait</comment>
-        <translation>Отключить: Широкоэкранный режим</translation>
+        <translation>Отключение широкоэкранного рендеринга</translation>
     </message>
     <message>
         <source>Disable PGXP</source>
         <comment>GameDatabase::Trait</comment>
-        <translation>Отключить: PGXP</translation>
+        <translation>Отключение PGXP</translation>
     </message>
     <message>
         <source>Disable PGXP Culling</source>
         <comment>GameDatabase::Trait</comment>
-        <translation>Отключить: Корректировка отсеивания PGXP</translation>
+        <translation>Отключение коррекции отсечения PGXP</translation>
     </message>
     <message>
         <source>Disable PGXP Texture Correction</source>
         <comment>GameDatabase::Trait</comment>
-        <translation>Отключить: Текстуры с корректировкой перспективы PGXP</translation>
+        <translation>Отключение коррекции текстур PGXP</translation>
     </message>
     <message>
         <source>Disable PGXP Color Correction</source>
         <comment>GameDatabase::Trait</comment>
-        <translation>Отключить: Корректировка цвета PGXP</translation>
+        <translation>Отключение коррекции цветов PGXP</translation>
     </message>
     <message>
         <source>Disable PGXP Depth Buffer</source>
         <comment>GameDatabase::Trait</comment>
-        <translation>Отключить: Буфер глубины PGXP</translation>
+        <translation>Отключение буфера глубины PGXP</translation>
     </message>
     <message>
         <source>Disable PGXP on 2D Polygons</source>
         <comment>GameDatabase::Trait</comment>
-        <translation>Отключить: PGXP для 2D-полигонов</translation>
+        <translation>Отключение PGXP для 2D-полигонов</translation>
     </message>
     <message>
         <source>Force PGXP Vertex Cache</source>
         <comment>GameDatabase::Trait</comment>
-        <translation>Принудительно: Кэш вершин PGXP</translation>
+        <translation>Принудительное включение кэша вершин PGXP</translation>
     </message>
     <message>
         <source>Force PGXP CPU Mode</source>
         <comment>GameDatabase::Trait</comment>
-        <translation>Принудительно: Режим процессора PGXP</translation>
+        <translation>Принудительное включение CPU-режима PGXP</translation>
     </message>
     <message>
         <source>Force Recompiler ICache</source>
         <comment>GameDatabase::Trait</comment>
-        <translation>Принудительно: Перекомпилятор ICache</translation>
+        <translation>Принудительное включение ICache в рекомпиляторе</translation>
     </message>
     <message>
         <source>Force CD-ROM SubQ Skew</source>
         <comment>GameDatabase::Trait</comment>
-        <translation>Принудительное искажение SubQ CD-ROM</translation>
+        <translation>Принудительное включение смещения SubQ CD-ROM</translation>
     </message>
     <message>
         <source>Is LibCrypt Protected</source>
         <comment>GameDatabase::Trait</comment>
-        <translation>Защищен ли LibCrypt</translation>
+        <translation>Защита LibCrypt</translation>
     </message>
     <message>
         <source>Disable Upscaled Direct Textures</source>
         <comment>GameDatabase::Trait</comment>
-        <translation>Отключить повышение разрешения текстур с прямым цветом</translation>
+        <translation>Отключение масштабирования прямых текстур</translation>
     </message>
     <message>
         <source>Filter Framebuffer Uploads</source>
         <comment>GameDatabase::Trait</comment>
-        <translation>Фильтровать данные, загружаемые в буфер кадра</translation>
+        <translation>Фильтрация загрузок фреймбуфера</translation>
     </message>
     <message>
         <source>Fast forward memory card access disabled.</source>
-        <translation>Ускоренный доступ к карте памяти отключён.</translation>
+        <translation>Отключено ускорение при доступе к карте памяти.</translation>
     </message>
     <message>
         <source>Fast forward while loading disabled.</source>
-        <translation>Ускорение во время загрузок отключено.</translation>
+        <translation>Отключено ускорение во время загрузок.</translation>
     </message>
     <message>
         <source>CD-ROM read speedup disabled.</source>
-        <translation>Ускорение чтения дисковода отключено.</translation>
+        <translation>Отключено ускорение чтения CD-ROM.</translation>
     </message>
     <message>
         <source>CD-ROM seek speedup disabled.</source>
-        <translation>Ускорение поиска на дисководе отключено.</translation>
+        <translation>Отключено ускорение поиска CD-ROM.</translation>
     </message>
     <message>
         <source>Disable CD-ROM speedup on MDEC is enabled, but it is not required for this game.</source>
-        <translation>Отключение ускорения дисковода для MDEC включено, но для этой игры оно не требуется.</translation>
+        <translation>Отключение ускорения CD-ROM для MDEC включено, но не требуется для этой игры.</translation>
     </message>
     <message>
         <source>Display cropping set to {}.</source>
-        <translation>Режим обрезки экрана установлен на {}.</translation>
+        <translation>Режим кадрирования установлен на {}.</translation>
     </message>
     <message>
         <source>Deinterlacing set to {}.</source>
@@ -17746,11 +17968,11 @@ Are you sure you want to continue?</source>
     </message>
     <message>
         <source>Filter Framebuffer Uploads Minimum Width</source>
-        <translation>Минимальная ширина данных для фильтрации при загрузке в буфер кадра</translation>
+        <translation>Минимальная ширина фильтрации загрузок фреймбуфера</translation>
     </message>
     <message>
         <source>Filter Framebuffer Uploads Minimum Height</source>
-        <translation>Минимальная высота данных для фильтрации при загрузке в буфер кадра</translation>
+        <translation>Минимальная высота фильтрации загрузок фреймбуфера</translation>
     </message>
     <message>
         <source>Verifying Image</source>
@@ -17762,31 +17984,31 @@ Are you sure you want to continue?</source>
     </message>
     <message>
         <source>No known dump found that matches this hash.</source>
-        <translation>Не найдено ни одного известного дампа, соответствующего этому хэшу.</translation>
+        <translation>Не найдены дампы, соответствующие этой хеш-сумме.</translation>
     </message>
     <message>
         <source>Serial Mismatch: Disc {} vs Hash {}</source>
-        <translation>Несоответствие серийного номера: диск {} и хэш {}</translation>
+        <translation>Несоответствие серийного номера: диск {} и хеш {}</translation>
     </message>
     <message>
         <source>Track Count Mismatch: Disc {} vs Database {}</source>
-        <translation>Несовпадение числа дорожек: на диске {}, в базе данных {}</translation>
+        <translation>Несоответствие числа дорожек: на диске {}, в базе данных {}</translation>
     </message>
     <message>
         <source>Fast boot disabled.</source>
-        <translation>Быстрая загрузка отключена.</translation>
+        <translation>Отключен быстрый запуск.</translation>
     </message>
     <message>
         <source>MSAA disabled.</source>
-        <translation>MSAA отключен.</translation>
+        <translation>Отключено MSAA.</translation>
     </message>
     <message>
         <source>Sprite texture filtering disabled.</source>
-        <translation>Фильтрация текстур спрайтов отключена.</translation>
+        <translation>Отключена фильтрация текстур спрайтов.</translation>
     </message>
     <message>
         <source>Compatibility settings for this game have been applied.</source>
-        <translation>Настройки совместимости для этой игры были применены.</translation>
+        <translation>Для игры применены настройки совместимости.</translation>
     </message>
     <message>
         <source>Settings</source>
@@ -17794,7 +18016,7 @@ Are you sure you want to continue?</source>
     </message>
     <message>
         <source>Title</source>
-        <translation>Заголовок</translation>
+        <translation>Название</translation>
     </message>
     <message>
         <source>Serial</source>
@@ -17802,23 +18024,23 @@ Are you sure you want to continue?</source>
     </message>
     <message>
         <source>Please configure a supported controller from the following list:</source>
-        <translation>Пожалуйста, настройте один из поддерживаемых контроллеров из приведенного ниже списка:</translation>
+        <translation>Настройте один из поддерживаемых контроллеров из списка ниже:</translation>
     </message>
     <message>
         <source>Controller in Port {0} ({1}) is not supported for this game.</source>
-        <translation>Контроллер в порту {0} ({1}) не поддерживается в этой игре.</translation>
+        <translation>Контроллер, подключенный в порт {0} ({1}) не поддерживается этой игрой.</translation>
     </message>
     <message>
         <source>This game does not support multitap, but multitap is enabled.</source>
-        <translation>Эта игра не поддерживает мультитап, но мультитап включен.</translation>
+        <translation>Multitap включен, но не поддерживается игрой.</translation>
     </message>
     <message>
         <source>This may result in dropped controller inputs.</source>
-        <translation>Это может привести к потере сигналов с контроллера.</translation>
+        <translation>Это может привести к потере нажатий контроллера.</translation>
     </message>
     <message>
         <source>Sort Title</source>
-        <translation>Сортировать по названию</translation>
+        <translation>Сортировка по названиям</translation>
     </message>
     <message>
         <source>Localized Title</source>
@@ -17826,7 +18048,7 @@ Are you sure you want to continue?</source>
     </message>
     <message>
         <source>Save Title</source>
-        <translation>Сохранить название</translation>
+        <translation>Название для сохранений</translation>
     </message>
     <message>
         <source>Languages</source>
@@ -17834,11 +18056,11 @@ Are you sure you want to continue?</source>
     </message>
     <message>
         <source>Rating</source>
-        <translation>Рейтинг</translation>
+        <translation>Оценка</translation>
     </message>
     <message>
         <source>Version Tested</source>
-        <translation>Протестированная версия</translation>
+        <translation>Протестировано на версии</translation>
     </message>
     <message>
         <source>Comments</source>
@@ -17846,31 +18068,31 @@ Are you sure you want to continue?</source>
     </message>
     <message>
         <source>Supported Controllers</source>
-        <translation>Поддерживаемые контроллеры</translation>
+        <translation>Поддержка контроллеров</translation>
     </message>
     <message>
         <source>Traits</source>
-        <translation>Параметры</translation>
+        <translation>Особенности</translation>
     </message>
     <message>
         <source>Display Active Start Offset</source>
-        <translation>Смещение начала активной области отображения</translation>
+        <translation>Смещение начала активной области экрана</translation>
     </message>
     <message>
         <source>Display Active End Offset</source>
-        <translation>Смещение конца активной области отображения</translation>
+        <translation>Смещение конца активной области экрана</translation>
     </message>
     <message>
         <source>Display Line Start Offset</source>
-        <translation>Смещение начала строки отображения</translation>
+        <translation>Смещение начала строки развёртки</translation>
     </message>
     <message>
         <source>Display Line End Offset</source>
-        <translation>Смещение конца строки отображения</translation>
+        <translation>Смещение конца строки развёртки</translation>
     </message>
     <message>
         <source>Display Crop Mode</source>
-        <translation>Режим обрезки экрана</translation>
+        <translation>Режим кадрирования</translation>
     </message>
     <message>
         <source>Display Deinterlacing Mode</source>
@@ -17878,33 +18100,31 @@ Are you sure you want to continue?</source>
     </message>
     <message>
         <source>CPU Overclock Percent</source>
-        <translation>Процент разгона процессора</translation>
+        <translation>Процент разгона CPU</translation>
     </message>
     <message>
         <source>DMA Max Slice Ticks</source>
-        <translation>Максимальное число тактов среза DMA</translation>
+        <translation>Максимум тактов блока DMA</translation>
     </message>
     <message>
         <source>DMA Halt Ticks</source>
-        <translation>Такты приостановки DMA</translation>
+        <translation>Такты остановки DMA</translation>
     </message>
     <message>
         <source>CD-ROM Max Seek Speedup Cycles</source>
-        <translation>Максимальное количество циклов ускорения поиска на дисководе</translation>
+        <translation>Задержка макс. ускорения поиска CD-ROM</translation>
     </message>
     <message>
         <source>CD-ROM Max Read Speedup Cycles</source>
-        <translation>Максимальное ускорение циклов чтения дисковода</translation>
+        <translation>Задержка макс. ускорения чтения CD-ROM</translation>
     </message>
     <message>
         <source>GPU Max Runahead</source>
-        <translatorcomment>**GPU Max Run-Ahead (UI - advanced settings)</translatorcomment>
-        <translation>ГП: Максимальное опережение</translation>
+        <translation>Максимум кадров упреждения GPU</translation>
     </message>
     <message>
         <source>GPU Line Detect Mode</source>
-        <translatorcomment>**Line Detection **Линий</translatorcomment>
-        <translation>ГП: Режим обнаружения линии</translation>
+        <translation>Режим распознавания линий GPU</translation>
     </message>
     <message>
         <source>PGXP Tolerance</source>
@@ -17920,12 +18140,12 @@ Are you sure you want to continue?</source>
     </message>
     <message>
         <source>Disc Set</source>
-        <translation>Набор дисков</translation>
+        <translation>Сет дисков</translation>
     </message>
     <message>
         <source>Force Mid-Frame Scanout</source>
         <comment>GameDatabase::Trait</comment>
-        <translation>Принудительное развёртка в середине кадра</translation>
+        <translation>Принудительное включение развёртки в середине кадра</translation>
     </message>
     <message>
         <source>Reset SPU On Game Start</source>
@@ -17934,19 +18154,19 @@ Are you sure you want to continue?</source>
     </message>
     <message>
         <source>PGXP Vertex Cache is required for this game, but it is disabled. This may cause rendering errors.</source>
-        <translation>Отключен кэш вершин PGXP, необходимый для этой игры. Возможны ошибки рендеринга.</translation>
+        <translation>Кэш вершин PGXP отключен, но требуется для этой игры. Возможны ошибки рендеринга.</translation>
     </message>
     <message>
         <source>PGXP CPU mode is required for this game, but it is disabled. This may cause rendering errors.</source>
-        <translation>Отключен режим CPU PGXP, необходимый для этой игры. Возможны ошибки рендеринга.</translation>
+        <translation>CPU-режим CPU PGXP отключен, но требуется для этой игры. Возможны ошибки рендеринга.</translation>
     </message>
     <message>
         <source>PGXP preserve projection precision differs from the game database setting. This may cause rendering errors.</source>
-        <translation>Настройка сохранения точности проекции PGXP отличается от значения в базе данных. Возможны ошибки рендеринга.</translation>
+        <translation>Сохранение точности проекции PGXP отличается от значения в базе данных. Возможны ошибки рендеринга.</translation>
     </message>
     <message>
         <source>PGXP depth normalization differs from the game database setting. This may cause rendering errors.</source>
-        <translation>Настройка нормализации масштаба глубины PGXP отличается от значения в базе данных. Возможны ошибки рендеринга.</translation>
+        <translation>Нормализация масштаба глубины PGXP отличается от значения в базе данных. Возможны ошибки рендеринга.</translation>
     </message>
     <message>
         <source>PGXP Depth Bias</source>
@@ -17962,12 +18182,12 @@ Are you sure you want to continue?</source>
     <message>
         <source>Disc</source>
         <comment>EntryType</comment>
-        <translation>Диски</translation>
+        <translation>Образ диска</translation>
     </message>
     <message>
         <source>Disc Set</source>
         <comment>EntryType</comment>
-        <translation>Сеты дисков</translation>
+        <translation>Сет дисков</translation>
     </message>
     <message>
         <source>Audio CD</source>
@@ -17982,7 +18202,7 @@ Are you sure you want to continue?</source>
     <message>
         <source>Playlist</source>
         <comment>EntryType</comment>
-        <translation>Плейлисты</translation>
+        <translation>Плейлист</translation>
     </message>
     <message>
         <source>PSF</source>
@@ -18079,7 +18299,7 @@ Are you sure you want to continue?</source>
     </message>
     <message>
         <source>URL template must contain at least one of ${title}, ${localizedtitle}, ${savetitle}, ${filetitle}, or ${serial}.</source>
-        <translation>Шаблон адреса должен содержать хотя бы одну переменную ${title}, ${localizedtitle}, ${savetitle}, ${filetitle} или ${serial}.</translation>
+        <translation>Шаблон URL должен содержать хотя бы одну переменную ${title}, ${localizedtitle}, ${savetitle}, ${filetitle} или ${serial}.</translation>
     </message>
     <message>
         <source>Unknown</source>
@@ -18142,7 +18362,7 @@ Are you sure you want to continue?</source>
     </message>
     <message>
         <source>Scan Recursively</source>
-        <translation>Сканировать рекурсивно</translation>
+        <translation>Рекурсивный поиск</translation>
     </message>
 </context>
 <context>
@@ -18177,7 +18397,7 @@ Are you sure you want to continue?</source>
     </message>
     <message>
         <source>Directories which will be scanned for games. Enable Scan Recursively to also search subdirectories, which takes longer but finds games stored in nested folders. Folders can also be dragged here from your file manager.</source>
-        <translation>Папки, в которых будет выполняться поиск игр. Включите параметр «Сканировать рекурсивно», чтобы добавить в поиск подпапки (занимает больше времени). Папки можно перетаскивать прямо из проводника.</translation>
+        <translation>Папки, в которых будет выполняться поиск игр. Включите параметр «Рекурсивный поиск», чтобы добавить в поиск подпапки (занимает больше времени). Папки можно перетаскивать прямо из проводника.</translation>
     </message>
     <message>
         <source>Excluded Paths</source>
@@ -18205,7 +18425,7 @@ Are you sure you want to continue?</source>
     </message>
     <message>
         <source>No excluded paths. Files or folders added here will be skipped when scanning.</source>
-        <translation>Нет скрытых путей. Добавленные файлы или папки не будут сканироваться.</translation>
+        <translation>Нет скрытых путей. Файлы или папки, добавленные сюда не будут сканироваться.</translation>
     </message>
     <message>
         <source>Select Search Directory</source>
@@ -18318,6 +18538,10 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot;font-weight:700;&quot;&gt;Автор: &lt;/span&gt;Автор патча&lt;/p&gt;&lt;p&gt;Здесь размещается описание&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</translation>
     </message>
     <message>
+        <source>This patch is enabled automatically when it is needed.</source>
+        <translation>Этот патч включается автоматически по необходимости.</translation>
+    </message>
+    <message>
         <source>Enhanced %1 Widescreen Rendering</source>
         <translation>Улучшенный широкоэкранный рендеринг %1</translation>
     </message>
@@ -18358,6 +18582,18 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>Включается автоматически при активном буфере глубины PGXP.</translation>
     </message>
     <message>
+        <source>Enabled by Widescreen</source>
+        <translation>Включается широкоэкранным рендерингом</translation>
+    </message>
+    <message>
+        <source>Automatically enabled when widescreen rendering or a widescreen patch is enabled.</source>
+        <translation>Включается автоматически, если активен широкоэкранный рендеринг или широкоэкранный патч.</translation>
+    </message>
+    <message>
+        <source>Uses %1 when Frame Rate is set to %2.</source>
+        <translation>Использует %1 при установке частоты кадров на %2.</translation>
+    </message>
+    <message>
         <source>Enables %1 RAM</source>
         <translation>Включает %1 ОЗУ</translation>
     </message>
@@ -18396,6 +18632,18 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <source>Enables idle fast forwarding and idle timeout scaling when enabled.</source>
         <translation>При включении активирует ускорение при простое и масштабирование тайм-аута ожидания.</translation>
+    </message>
+    <message>
+        <source>Only one of these patches can be enabled at a time. Enabling this patch disables the others.</source>
+        <translation>Одновременно можно включить только один из перечисленных патчей. Включение этого патча отключит остальные.</translation>
+    </message>
+    <message>
+        <source>Requires Restart</source>
+        <translation>Требуется перезапуск</translation>
+    </message>
+    <message>
+        <source>Enabling or disabling this patch takes effect when the game is restarted.</source>
+        <translation>Включение или отключение этого патча вступит в силу после перезапуска игры.</translation>
     </message>
     <message>
         <source>Restricted in Hardcore Mode</source>
@@ -18445,6 +18693,26 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>Нет доступных патчей для этой игры.</translation>
     </message>
     <message>
+        <source>Compatibility Patches</source>
+        <translation>Патчи совместимости</translation>
+    </message>
+    <message>
+        <source>These patches are enabled automatically when needed.</source>
+        <translation>Данные патчи включаются автоматически при необходимости.</translation>
+    </message>
+    <message>
+        <source>Automatic enabling is turned off, so these patches must be enabled manually.</source>
+        <translation>Автоприменение отключено, поэтому данные патчи должны включаться вручную.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n patches</source>
+        <translation>
+            <numerusform>%n патч</numerusform>
+            <numerusform>%n патча</numerusform>
+            <numerusform>%n патчей</numerusform>
+        </translation>
+    </message>
+    <message>
         <source>Add Patch</source>
         <translation>Добавить патч</translation>
     </message>
@@ -18453,7 +18721,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <name>GameSummaryWidget</name>
     <message>
         <source>Image Path:</source>
-        <translation>Путь образа:</translation>
+        <translation>Путь к образу:</translation>
     </message>
     <message>
         <source>Restore Title</source>
@@ -18462,13 +18730,11 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Disc Set Title:</source>
-        <translatorcomment>*название</translatorcomment>
-        <translation>Заголовок набора дисков:</translation>
+        <translation>Название для сета дисков:</translation>
     </message>
     <message>
         <source>Restore Disc Set Title</source>
-        <translatorcomment>*название</translatorcomment>
-        <translation>Восстановить заголовок набора дисков</translation>
+        <translation>Восстановить название сета дисков</translation>
     </message>
     <message>
         <source>Serial:</source>
@@ -18484,7 +18750,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Hashes:</source>
-        <translation>Хэши:</translation>
+        <translation>Хеш-суммы:</translation>
     </message>
     <message>
         <source>Metadata:</source>
@@ -18528,11 +18794,11 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Uses separate game settings for each disc of multi-disc games. Can only be set on the first/main disc.</source>
-        <translation>В многодисковых играх для каждого диска используются отдельные настройки игры. Можно установить только на первый/основной диск.</translation>
+        <translation>Используетт раздельные настройки для всех дисков одной игры. Можно включить только для первого/основного диска.</translation>
     </message>
     <message>
         <source>Use Separate Disc Settings</source>
-        <translation>Использование отдельных настроек диска</translation>
+        <translation>Раздельные настройки дисков</translation>
     </message>
     <message>
         <source>Controllers:</source>
@@ -18540,11 +18806,10 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Release Info:</source>
-        <translation>Информация о выпуске:</translation>
+        <translation>Информация о релизе:</translation>
     </message>
     <message>
         <source>Verify</source>
-        <translatorcomment>**Проверить</translatorcomment>
         <translation>Проверка</translation>
     </message>
     <message>
@@ -18570,8 +18835,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Released %1</source>
-        <translatorcomment>*Выпущен</translatorcomment>
-        <translation>Издан %1</translation>
+        <translation>Выпущено %1</translation>
     </message>
     <message>
         <source>%1-%2 players</source>
@@ -18583,11 +18847,11 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Use Global Settings</source>
-        <translation>Использовать глобальные настройки</translation>
+        <translation>Глобальные настройки</translation>
     </message>
     <message>
         <source>Game Specific Configuration</source>
-        <translation>Конфигурация для конкретной игры</translation>
+        <translation>Конфигурация для игры</translation>
     </message>
     <message>
         <source>Show Default Flag</source>
@@ -18623,7 +18887,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>%1 (published by %2)</source>
-        <translation>%1 (издано %2)</translation>
+        <translation>%1 (выпущено %2)</translation>
     </message>
     <message>
         <source>published by %1</source>
@@ -18663,22 +18927,22 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Hash Calculation Failed</source>
-        <translation>Ошибка при вычислении хеша</translation>
+        <translation>Ошибка вычисления хеша</translation>
     </message>
 </context>
 <context>
     <name>GraphicsSettingsWidget</name>
     <message>
         <source>Renderer:</source>
-        <translation>Отрисовщик:</translation>
+        <translation>Графический движок:</translation>
     </message>
     <message>
         <source>Adapter:</source>
-        <translation>Адаптер:</translation>
+        <translation>Видеоадаптер:</translation>
     </message>
     <message>
         <source>Rendering</source>
-        <translation>Отрисовка</translation>
+        <translation>Рендеринг</translation>
     </message>
     <message>
         <source>Internal Resolution:</source>
@@ -18686,31 +18950,31 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Automatic (Based on Window Size)</source>
-        <translation>Автоматически (в зависимости от размера окна)</translation>
+        <translation>Авто (по размеру окна)</translation>
     </message>
     <message>
         <source>1x Native (Default)</source>
-        <translation>1x нативно (по умолчанию)</translation>
+        <translation>1x исходное (по умолчанию)</translation>
     </message>
     <message>
         <source>3x Native (for 720p)</source>
-        <translation>3x нативно (для 720p)</translation>
+        <translation>3x исходное (для 720p)</translation>
     </message>
     <message>
         <source>5x Native (for 1080p)</source>
-        <translation>5x нативно (для 1080p)</translation>
+        <translation>5x исходное (для 1080p)</translation>
     </message>
     <message>
         <source>6x Native (for 1440p)</source>
-        <translation>6x нативно (для 1440p)</translation>
+        <translation>6x исходное (для 1440p)</translation>
     </message>
     <message>
         <source>9x Native (for 4K)</source>
-        <translation>9x нативно (для 4K)</translation>
+        <translation>9x исходное (для 4K)</translation>
     </message>
     <message>
         <source>Down-Sampling:</source>
-        <translation>Понижение разрешения:</translation>
+        <translation>Даунсэмплинг:</translation>
     </message>
     <message>
         <source>x</source>
@@ -18742,8 +19006,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>PGXP Geometry Correction</source>
-        <translatorcomment>*Коррекция</translatorcomment>
-        <translation>Корректировка геометрии PGXP</translation>
+        <translation>Коррекция геометрии PGXP</translation>
     </message>
     <message>
         <source>PGXP Depth Buffer (Low Compatibility)</source>
@@ -18767,8 +19030,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Advanced</source>
-        <translatorcomment>**Расширенные</translatorcomment>
-        <translation>Дополнительные</translation>
+        <translation>Расширенные</translation>
     </message>
     <message>
         <source>Display Options</source>
@@ -18784,7 +19046,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Filter Framebuffer Uploads</source>
-        <translation>Фильтровать данные, загружаемые в буфер кадра</translation>
+        <translation>Фильтрация загрузок фреймбуфера</translation>
     </message>
     <message>
         <source>Minimum Size:</source>
@@ -18792,11 +19054,11 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Scaled Interlacing</source>
-        <translation>Масштабированная чересстрочная развертка</translation>
+        <translation>Масштабирование чересстрочной развёртки</translation>
     </message>
     <message>
         <source>Disable Upscaled Direct Textures</source>
-        <translation>Отключить повышение разрешения текстур с прямым цветом</translation>
+        <translation>Отключить масштабирование прямых текстур</translation>
     </message>
     <message>
         <source>Texture Replacement</source>
@@ -18812,7 +19074,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Enable Texture Dumping</source>
-        <translation>Включить дамп текстур</translation>
+        <translation>Включить выгрузку текстур</translation>
     </message>
     <message>
         <source>Enable Texture Replacement</source>
@@ -18820,23 +19082,23 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Dump Replaced Textures</source>
-        <translation>Дамп замененных текстур</translation>
+        <translation>Выгружать заменённые текстуры</translation>
     </message>
     <message>
         <source>Always Track Uploads</source>
-        <translation>Всегда отслеживать выгрузку</translation>
+        <translation>Всегда отслеживать загрузки</translation>
     </message>
     <message>
         <source>VRAM Write (Background) Replacement</source>
-        <translation>Замена записи в VRAM (фоновая запись)</translation>
+        <translation>Замена записей в VRAM (фоны)</translation>
     </message>
     <message>
         <source>Textures Directory</source>
-        <translation>Каталог текстур</translation>
+        <translation>Папка текстур</translation>
     </message>
     <message>
         <source>Directory to load replacement textures from, and save dumps to.</source>
-        <translation>Каталог для загрузки заменяющих текстур и сохранения дампов.</translation>
+        <translation>Папка, используемая для загрузки заменяемых текстур и сохранения дампов.</translation>
     </message>
     <message>
         <source>Browse...</source>
@@ -18844,7 +19106,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Threaded Rendering</source>
-        <translation>Потоковая отрисовка</translation>
+        <translation>Многопоточный рендеринг</translation>
     </message>
     <message>
         <source>Use Blit Swap Chain</source>
@@ -18852,12 +19114,11 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Rendering Options</source>
-        <translation>Параметры отрисовки</translation>
+        <translation>Параметры рендеринга</translation>
     </message>
     <message>
         <source>Line Detection:</source>
-        <translatorcomment>**Линий</translatorcomment>
-        <translation>Обнаружение линии:</translation>
+        <translation>Распознавание линий:</translation>
     </message>
     <message>
         <source>Software Renderer Readbacks</source>
@@ -18877,20 +19138,19 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>px</source>
-        <translation>пикс</translation>
+        <translation> пикс.</translation>
     </message>
     <message>
         <source>Depth Clear Threshold:</source>
-        <translation>Порог глубины очистки:</translation>
+        <translation>Порог очистки глубины:</translation>
     </message>
     <message>
         <source>Perspective Correct Textures</source>
-        <translation>Текстуры с корректировкой перспективы</translation>
+        <translation>Перспективная коррекция текстур</translation>
     </message>
     <message>
         <source>Perspective Correct Colors</source>
-        <translatorcomment>*Коррекцией</translatorcomment>
-        <translation>Цвета с корректировкой перспективы</translation>
+        <translation>Перспективная коррекция цветов</translation>
     </message>
     <message>
         <source>Culling Correction</source>
@@ -18903,7 +19163,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>CPU Mode</source>
-        <translation>Режим процессора</translation>
+        <translation>CPU-режим</translation>
     </message>
     <message>
         <source>Vertex Cache</source>
@@ -18914,24 +19174,20 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>Фильтрация текстур спрайтов:</translation>
     </message>
     <message>
-        <source>Disable Mailbox Presentation</source>
-        <translation>Отключить представление Mailbox</translation>
-    </message>
-    <message>
         <source>Round Upscaled Texture Coordinates</source>
         <translation>Округление масштабированных текстурных координат</translation>
     </message>
     <message>
         <source>Max Queued Frames:</source>
-        <translation>Максимальное количество кадров в очереди:</translation>
+        <translation>Максимум кадров в очереди:</translation>
     </message>
     <message>
         <source>Disable on 2D Polygons</source>
-        <translation>Отключить для 2D-полигонов</translation>
+        <translation>Отключать для 2D-полигонов</translation>
     </message>
     <message>
         <source>Depth Test Transparent Polygons</source>
-        <translation>Тест глубины: Прозрачные многоугольники</translation>
+        <translation>Проверка глубины прозрачных полигонов</translation>
     </message>
     <message>
         <source>FMV Scaling:</source>
@@ -18939,7 +19195,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Prefer OpenGL ES Context</source>
-        <translation>Предпочитать контекст OpenGL ES</translation>
+        <translation>Приоритет контекста OpenGL ES</translation>
     </message>
     <message>
         <source>Disable Compute Shaders</source>
@@ -18959,31 +19215,35 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Enable VRAM Write Replacement</source>
-        <translation>Включить замену записи VRAM</translation>
+        <translation>Включить замену записей в VRAM</translation>
     </message>
     <message>
         <source>Preload Texture Replacements</source>
-        <translation>Предварительная загрузка замены текстур</translation>
+        <translation>Предзагрузка заменяемых текстур</translation>
     </message>
     <message>
         <source>Use Old MDEC Routines</source>
-        <translation>Использовать старые процедуры MDEC</translation>
+        <translation>Старые алгоритмы MDEC</translation>
     </message>
     <message>
         <source>Enable VRAM Write Dumping</source>
-        <translation>Включить дамп записи VRAM</translation>
+        <translation>Включить выгрузку записей в VRAM</translation>
+    </message>
+    <message>
+        <source>FMV Deblocking</source>
+        <translation>Деблокинг FMV</translation>
     </message>
     <message>
         <source>Fine Crop Mode:</source>
-        <translation>Режим «Fine Crop»:</translation>
+        <translation>Режим точного кадрирования:</translation>
     </message>
     <message>
         <source>Reset Fine Cropping</source>
-        <translation>Сбросить «Fine Crop»</translation>
+        <translation>Сброс точного кадрирования</translation>
     </message>
     <message>
         <source>Fine Crop Size:</source>
-        <translation>Размер «Fine Crop»:</translation>
+        <translation>Область точного кадрирования:</translation>
     </message>
     <message>
         <source>Left:</source>
@@ -19003,11 +19263,11 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Reset Geometry Tolerance</source>
-        <translation>Сбросить допуск геометрии</translation>
+        <translation>Сброс допуска геометрии</translation>
     </message>
     <message>
         <source>Reset Depth Clear Threshold</source>
-        <translation>Сбросить порог очистки глубины</translation>
+        <translation>Сброс порога очистки буфера глубины</translation>
     </message>
     <message>
         <source>Load Replacements Asynchronously</source>
@@ -19035,7 +19295,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>GPU Dump Recording/Playback</source>
-        <translation>Запись/воспроизведение дампа графического процессора</translation>
+        <translation>Запись/просмотр дампа GPU</translation>
     </message>
     <message>
         <source>Dump Compression Mode:</source>
@@ -19043,7 +19303,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Fast Dump Playback</source>
-        <translation>Быстрое воспроизведение дампа</translation>
+        <translation>Быстрый просмотр дампа</translation>
     </message>
     <message>
         <source>Device Options</source>
@@ -19083,11 +19343,11 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Renderer</source>
-        <translation>Отрисовщик</translation>
+        <translation>Графический движок</translation>
     </message>
     <message>
         <source>Adapter</source>
-        <translation>Адаптер</translation>
+        <translation>Видеоадаптер</translation>
     </message>
     <message>
         <source>(Default)</source>
@@ -19107,7 +19367,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Down-Sampling</source>
-        <translation>Понижение разрешения</translation>
+        <translation>Даунсэмплинг</translation>
     </message>
     <message>
         <source>Disabled</source>
@@ -19115,7 +19375,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Down-Sampling Display Scale</source>
-        <translation>Масштаб отображения с понижающей выборкой</translation>
+        <translation>Масштаб даунсэмплинга</translation>
     </message>
     <message>
         <source>1x</source>
@@ -19123,7 +19383,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Selects the resolution scale that will be applied to the final image. 1x will downsample to the original console resolution.</source>
-        <translation>Выбор масштаба разрешения, который будет применяться к конечному изображению. 1x будет понижать разрешение до исходного разрешения консоли.</translation>
+        <translation>Задаёт разрешение, применяемое к итоговому изображению. Значение 1x производит сжатие до оригинального разрешения консоли.</translation>
     </message>
     <message>
         <source>Texture Filtering</source>
@@ -19167,7 +19427,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Bilinear (Smooth)</source>
-        <translation>Билинейный (мягкий)</translation>
+        <translation>Билинейное (сглаженное)</translation>
     </message>
     <message>
         <source>Determines how the emulated console&apos;s output is upscaled or downscaled to your monitor&apos;s resolution.</source>
@@ -19178,16 +19438,20 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>Масштабирование FMV</translation>
     </message>
     <message>
-        <source>Determines the scaling algorithm used when 24-bit content is active, typically FMVs.</source>
-        <translation>Определяет алгоритм масштабирования, используемый при активном 24-битном контенте, обычно FMV.</translation>
-    </message>
-    <message>
         <source>Unchecked</source>
         <translation>Отключено</translation>
     </message>
     <message>
+        <source>Reduces block edges and noise around outlines in supported 24-bit FMVs.</source>
+        <translation>Сглаживает границы блоков и уменьшает шум вокруг контуров в поддерживаемых 24-битных роликах.</translation>
+    </message>
+    <message>
+        <source>Smooths blocky colour transitions in 24-bit content while preserving sharp outlines.</source>
+        <translation>Сглаживает ступенчатые цветовые переходы в 24-битном контенте, сохраняя чёткость контуров.</translation>
+    </message>
+    <message>
         <source>Fine Crop Mode</source>
-        <translation>Режим «Fine Crop»</translation>
+        <translation>Режим точного кадрирования</translation>
     </message>
     <message>
         <source>None</source>
@@ -19195,7 +19459,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Enables manual fine cropping of the display area, while preserving the aspect ratio of the image. Useful for removing black borders in certain games.</source>
-        <translation>Позволяет вручную точно обрезать область отображения, сохраняя соотношение сторон изображения. Полезно для устранения чёрных полос в некоторых играх.</translation>
+        <translation>Включает ручное кадрирование изображения, с сохранением соотношения сторон. Полезно для удаления чёрных рамок.</translation>
     </message>
     <message>
         <source>Checked</source>
@@ -19207,11 +19471,11 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Applies the selected sprite texture filter to framebuffer uploads. This can smooth backgrounds in some games while preserving texture data and 24-bit video.</source>
-        <translation>Применяет выбранный фильтр текстур спрайтов к данным, загружаемым в буфер кадра. Это может сгладить фон в некоторых играх, сохраняя данные текстур и 24-битное видео.</translation>
+        <translation>Применяет выбранный фильтр текстур спрайтов к загрузкам во фреймбуфер. Может сгладить фоны в некоторых играх, не затрагивая данные текстур и 24-битное видео.</translation>
     </message>
     <message>
         <source>Minimum Framebuffer Upload Width</source>
-        <translation>Минимальная ширина данных, загружаемых в буфер кадра</translation>
+        <translation>Минимальная ширина загрузок фреймбуфера</translation>
     </message>
     <message>
         <source>1 px</source>
@@ -19219,15 +19483,15 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Only filters framebuffer uploads at least this wide. Increase this value to avoid filtering texture data.</source>
-        <translation>Фильтрует только данные, загружаемые в буфер кадра, ширина которых не меньше этого значения. Увеличьте это значение, чтобы избежать фильтрации данных текстур.</translation>
+        <translation>Фильтрует загрузки во фреймбуфер только с шириной не менее заданной. Повысьте значение, чтобы избежать фильтрации данных текстур.</translation>
     </message>
     <message>
         <source>Minimum Framebuffer Upload Height</source>
-        <translation>Минимальная высота данных, загружаемых в буфер кадра</translation>
+        <translation>Минимальная высота загрузок фреймбуфера</translation>
     </message>
     <message>
         <source>Only filters framebuffer uploads at least this tall. Increase this value to avoid filtering texture data.</source>
-        <translation>Фильтрует только данные, загружаемые в буфер кадра, высота которых не меньше этого значения. Увеличьте это значение, чтобы избежать фильтрации данных текстур.</translation>
+        <translation>Фильтрует загрузки во фреймбуфер только с высотой не менее заданной. Повысьте значение, чтобы избежать фильтрации данных текстур.</translation>
     </message>
     <message>
         <source>Loads replacement textures in the background, reducing stuttering at runtime. The original texture is shown for a few frames until the replacement has loaded.</source>
@@ -19255,7 +19519,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Select Textures Directory</source>
-        <translation>Выбор каталога текстур</translation>
+        <translation>Выберите папку текстур</translation>
     </message>
     <message>
         <source>Selects the backend to use for rendering the console/game visuals. &lt;br&gt;Depending on your system and hardware, Direct3D 11 and OpenGL hardware backends may be available. &lt;br&gt;The software renderer offers the best compatibility, but is the slowest and does not offer any enhancements.</source>
@@ -19264,6 +19528,10 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <source>Smooths out the blockiness of magnified textures on 3D objects by using filtering. &lt;br&gt;Will have a greater effect on higher resolution scales.</source>
         <translation>Сглаживает блочность увеличенных текстур на 3D-объектах с помощью фильтрации. &lt;br&gt;Будет иметь больший эффект в масштабах с более высоким разрешением.</translation>
+    </message>
+    <message>
+        <source>Scales 24-bit content, usually FMVs. Edge-Directed smooths diagonal lines. Lanczos preserves fine detail.</source>
+        <translation>Масштабирует 24-битный контент (обычно видеоролики). Режим «По направлениям границ» сглаживает диагональные линии, а «Ланцош» сохраняет мелкие детали.</translation>
     </message>
     <message>
         <source>Scales vertex positions in screen-space to a widescreen aspect ratio, essentially increasing the field of view from 4:3 to the chosen display aspect ratio in 3D games. &lt;b&gt;&lt;u&gt;May not be compatible with all games.&lt;/u&gt;&lt;/b&gt;</source>
@@ -19279,7 +19547,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Switches back to 4:3 display aspect ratio when displaying 24-bit content, usually FMVs.</source>
-        <translation>Возвращает соотношение сторон экрана 4:3 при отображении 24-битного контента, обычно FMV.</translation>
+        <translation>Переключает соотношение сторон обратно на 4:3 при выводе 24-битного контента (обычно видеороликов).</translation>
     </message>
     <message>
         <source>Fullscreen Mode</source>
@@ -19287,7 +19555,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Borderless Fullscreen</source>
-        <translation>Полноэкранный режим без границ</translation>
+        <translation>Полноэкранный без рамок</translation>
     </message>
     <message>
         <source>Chooses the fullscreen resolution and frequency.</source>
@@ -19299,7 +19567,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Automatic</source>
-        <translation>Автоматический</translation>
+        <translation>Авто</translation>
     </message>
     <message>
         <source>Controls whether exclusive fullscreen can be utilized by Vulkan drivers.</source>
@@ -19347,12 +19615,11 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Line Detection</source>
-        <translatorcomment>**Линий</translatorcomment>
-        <translation>Обнаружение линии</translation>
+        <translation>Распознавание линий</translation>
     </message>
     <message>
         <source>Attempts to detect one pixel high/wide lines that rely on non-upscaled rasterization behavior, filling in gaps introduced by upscaling.</source>
-        <translation>Попытки обнаружить линии высотой/шириной в один пиксель, которые основаны на поведении растеризации без масштабирования, заполняя пробелы, возникающие при масштабировании.</translation>
+        <translation>Пытается определять линии толщиной в один пиксель, рассчитанные на оригинальное разрешение, устраняя разрывы от повышения разрешения.</translation>
     </message>
     <message>
         <source>Multi-Sampling</source>
@@ -19364,7 +19631,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Downsamples the rendered image prior to displaying it. Can improve overall image quality in mixed 2D/3D games, but should be disabled for pure 3D games.</source>
-        <translation>Понижает дискретизацию отрисованного изображения перед его отображением. Может улучшить общее качество изображения в смешанных 2D/3D-играх, но его следует отключить для полностью 3D-игр.</translation>
+        <translation>Снижает разрешение итогового изображения перед выводом на экран. Может улучшить общее качество картинки в играх со смешанной 2D/3D-графикой. Должно быть выключено для игр полностью в 3D.</translation>
     </message>
     <message>
         <source>Deinterlacing</source>
@@ -19377,14 +19644,6 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <source>Reduces &quot;wobbly&quot; polygons and &quot;warping&quot; textures that are common in PS1 games. &lt;strong&gt;May not be compatible with all games.&lt;/strong&gt;</source>
         <translation>Уменьшает количество «шатких» полигонов и «деформаций» текстур, которые часто встречаются в играх для PS1. &lt;strong&gt;Может быть совместимо не со всеми играми.&lt;/strong&gt;</translation>
-    </message>
-    <message>
-        <source>Smooths out blockyness between colour transitions in 24-bit content, usually FMVs.</source>
-        <translation>Сглаживает блочность между цветовыми переходами в 24-битном контенте, обычно в видеороликах.</translation>
-    </message>
-    <message>
-        <source>Forces the use of FIFO over Mailbox presentation, i.e. double buffering instead of triple buffering. Usually results in worse frame pacing.</source>
-        <translation>Принудительное использование FIFO вместо представления Mailbox, т.е. двойная буферизация вместо тройной. Обычно это приводит к ухудшению частоты кадров.</translation>
     </message>
     <message>
         <source>Uses a second thread for drawing graphics. Provides a significant speed improvement particularly with the software renderer, and is safe to use.</source>
@@ -19426,8 +19685,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Increases the precision of polygon culling, reducing the number of holes in geometry. Requires geometry correction enabled.</source>
-        <translatorcomment>*Отсечения *Отбраковки *Отсеивания *Корректировка *Коррекция</translatorcomment>
-        <translation>Повышает точность отсеивания полигонов, уменьшая количество дыр в геометрии. Требует включения &quot;Корректировка геометрии&quot;.</translation>
+        <translation>Повышает точность рендеринга полигонов, снижая количество пустот в геометрии. Требуется включение коррекции геометрии.</translation>
     </message>
     <message>
         <source>Uses native resolution coordinates for 2D polygons, instead of precise coordinates. Can fix misaligned UI in some games, but otherwise should be left disabled. The game database will enable this automatically when needed.</source>
@@ -19467,16 +19725,15 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Loads all replacement texture to RAM, reducing stuttering at runtime.</source>
-        <translation>Загружает все заменяемые текстуры в оперативную память, уменьшая заикание во время выполнения.</translation>
+        <translation>Загружает все замены текстур в ОЗУ, уменьшая подтормаживания во время игры.</translation>
     </message>
     <message>
         <source>Enables the older, less accurate MDEC decoding routines. May be required for old replacement backgrounds to match/load.</source>
-        <translatorcomment>*Совмещения</translatorcomment>
-        <translation>Включает старые, менее точные процедуры декодирования MDEC. Может потребоваться для корректной загрузки старых замен фонов.</translation>
+        <translation>Включает устаревшие, менее точные процедуры декодирования MDEC. Может требоваться для корректного совпадения и загрузки заменяемых фонов в старом формате.</translation>
     </message>
     <message>
         <source>Writes backgrounds that can be replaced to the dump directory.</source>
-        <translation>Записывает фоны, которые можно заменить, в каталог дампа.</translation>
+        <translation>Сохраняет доступные для замены фоны в папку дампа.</translation>
     </message>
     <message>
         <source>Wireframe Mode</source>
@@ -19492,7 +19749,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Enable debugging when supported by the host&apos;s renderer API. &lt;strong&gt;Only for developer use.&lt;/strong&gt;</source>
-        <translation>Включите отладку, если она поддерживается API-интерфейсом отрисовки хоста. &lt;strong&gt;Только для разработчиков.&lt;/strong&gt;</translation>
+        <translation>Включает отладку, если это поддерживается графическим интерфейсом системы. &lt;strong&gt;Только для разработчиков.&lt;/strong&gt;</translation>
     </message>
     <message>
         <source>Forces shaders to be compiled for every run of the program. &lt;strong&gt;Only for developer use.&lt;/strong&gt;</source>
@@ -19528,7 +19785,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>%1x Native</source>
-        <translation>%1x нативно</translation>
+        <translation>%1x исходное</translation>
     </message>
     <message>
         <source>%1x MSAA</source>
@@ -19548,11 +19805,11 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Reset Depth Bias</source>
-        <translation>Сбросить смещение глубины</translation>
+        <translation>Сброс смещения глубины</translation>
     </message>
     <message>
         <source>CPU Mode:</source>
-        <translation>Режим CPU:</translation>
+        <translation>CPU-режим:</translation>
     </message>
     <message>
         <source>Vertex Cache:</source>
@@ -19580,7 +19837,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Adds additional precision to PGXP data post-projection. May improve visuals in some games. Automatic uses the game database setting, and is otherwise disabled.</source>
-        <translation>Повышает точность данных PGXP после проецирования. Может улучшить графику в некоторых играх. В режиме «Автоматически» применяется значение настройки из базы данных, в противном случае опция отключена.</translation>
+        <translation>Повышает точность данных PGXP после проецирования. Может улучшить графику в ряде игр. В режиме «Авто» используется значение настройки из базы данных, в противном случае опция отключена.</translation>
     </message>
     <message>
         <source>Uses PGXP for all instructions, not just memory operations. Required for PGXP to correct wobble in some games, but has a high performance cost. Automatic enables it only for games that require it according to the game database.</source>
@@ -19860,7 +20117,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <name>Hotkeys</name>
     <message>
         <source>Toggle Fullscreen</source>
-        <translation>Полный экран (переключение)</translation>
+        <translation>Полноэкранный режим (переключение)</translation>
     </message>
     <message>
         <source>Toggle Pause</source>
@@ -19877,10 +20134,6 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <source>Frame Step</source>
         <translation>Шаг кадра</translation>
-    </message>
-    <message>
-        <source>Rewind</source>
-        <translation>Обратная перемотка</translation>
     </message>
     <message>
         <source>Graphics</source>
@@ -19900,7 +20153,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Increase Resolution Scale</source>
-        <translation>Увеличить: Масштаб разрешения</translation>
+        <translation>Увеличить масштаб разрешения</translation>
     </message>
     <message>
         <source>Open Pause Menu</source>
@@ -19916,7 +20169,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Toggle Media Capture</source>
-        <translation>Запись мультимедиа (переключение)</translation>
+        <translation>Захват медиа (переключение)</translation>
     </message>
     <message>
         <source>System</source>
@@ -19928,7 +20181,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Swap Memory Card Slots</source>
-        <translation>Поменять слоты карт памяти</translation>
+        <translation>Переключить слоты карт памяти</translation>
     </message>
     <message>
         <source>Toggle Clock Speed Control (Overclocking)</source>
@@ -19936,11 +20189,11 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Increase Emulation Speed</source>
-        <translation>Увеличить: Скорость эмуляции</translation>
+        <translation>Повысить скорость эмуляции</translation>
     </message>
     <message>
         <source>Decrease Emulation Speed</source>
-        <translation>Уменьшить: Скорость эмуляции</translation>
+        <translation>Понизить скорость эмуляции</translation>
     </message>
     <message>
         <source>Reset Emulation Speed</source>
@@ -19948,7 +20201,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Decrease Resolution Scale</source>
-        <translation>Уменьшить: Масштаб разрешения</translation>
+        <translation>Уменьшить масштаб разрешения</translation>
     </message>
     <message>
         <source>Toggle Post-Processing</source>
@@ -19960,7 +20213,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Reload Texture Replacements</source>
-        <translation>Перезагрузить внешние текстуры</translation>
+        <translation>Перезагрузить заменяемые текстуры</translation>
     </message>
     <message>
         <source>Toggle Widescreen</source>
@@ -19972,11 +20225,11 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Toggle PGXP CPU Mode</source>
-        <translation>Режим CPU PGXP (переключение)</translation>
+        <translation>CPU-режим PGXP (переключение)</translation>
     </message>
     <message>
         <source>Toggle On-Screen Display</source>
-        <translation>Экранная индикация (переключение)</translation>
+        <translation>Индикация на экране (переключение)</translation>
     </message>
     <message>
         <source>Interface</source>
@@ -20020,27 +20273,43 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Switch to Previous Disc</source>
-        <translation>Переключить на предыдущий диск</translation>
+        <translation>Переход на предыдущий диск</translation>
     </message>
     <message>
         <source>Switch to Next Disc</source>
-        <translation>Переключить на следующий диск</translation>
+        <translation>Переход на следующий диск</translation>
+    </message>
+    <message>
+        <source>Rewind (Hold)</source>
+        <translation>Обратная перемотка (удержание)</translation>
+    </message>
+    <message>
+        <source>Open Rewind Menu</source>
+        <translation>Открыть меню перемотки</translation>
+    </message>
+    <message>
+        <source>Toggle Cheats</source>
+        <translation>Чит-коды (переключение)</translation>
+    </message>
+    <message>
+        <source>No cheats are enabled.</source>
+        <translation>Чит-коды не включены.</translation>
     </message>
     <message>
         <source>Toggle Audio Capture</source>
-        <translation>Запись аудио (переключение)</translation>
+        <translation>Захват аудио (переключение)</translation>
     </message>
     <message>
         <source>Toggle Video Capture</source>
-        <translation>Запись видео (переключение)</translation>
+        <translation>Захват видео (переключение)</translation>
     </message>
     <message>
         <source>Rotate Display Clockwise</source>
-        <translation>Повернуть дисплей по часовой стрелке</translation>
+        <translation>Повернуть экран по часовой стрелке</translation>
     </message>
     <message>
         <source>Rotate Display Counterclockwise</source>
-        <translation>Повернуть дисплей против часовой стрелки</translation>
+        <translation>Повернуть экран против часовой стрелки</translation>
     </message>
     <message>
         <source>Toggle Texture Modulation Cropping</source>
@@ -20324,11 +20593,11 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Volume Up</source>
-        <translation>Увеличить: Громкость</translation>
+        <translation>Увеличить громкость</translation>
     </message>
     <message>
         <source>Volume Down</source>
-        <translation>Уменьшить: Громкость</translation>
+        <translation>Уменьшить громкость</translation>
     </message>
 </context>
 <context>
@@ -20538,11 +20807,11 @@ Shift-click to set multiple bindings.</source>
     </message>
     <message>
         <source>No devices with vibration motors were detected.</source>
-        <translation>Не найдены устройства с вибромоторами.</translation>
+        <translation>Устройства с вибромоторами не найдены.</translation>
     </message>
     <message>
         <source>No devices with LEDs were detected.</source>
-        <translation>Не найдены устройства с подсветкой.</translation>
+        <translation>Устройства со светодиодами не найдены.</translation>
     </message>
     <message>
         <source>&lt;strong&gt;%1&lt;/strong&gt;&lt;br&gt;Select the device and effect to map this bind to.</source>
@@ -20640,7 +20909,7 @@ Shift-click to set multiple bindings.</source>
     </message>
     <message>
         <source>Inhibit Screensaver</source>
-        <translation>Блокировать заставку</translation>
+        <translation>Блокировать заставку экрана</translation>
     </message>
     <message>
         <source>Enable Discord Presence</source>
@@ -20692,7 +20961,7 @@ Shift-click to set multiple bindings.</source>
     </message>
     <message>
         <source>Disable Window Resizing</source>
-        <translation>Отключить изменение размеров окна</translation>
+        <translation>Отключить изменение размера окна</translation>
     </message>
     <message>
         <source>Hide Cursor In Fullscreen</source>
@@ -20708,7 +20977,7 @@ Shift-click to set multiple bindings.</source>
     </message>
     <message>
         <source>Automatically Resize Window</source>
-        <translation>Автоматическое изменение размеров окна</translation>
+        <translation>Автоматическое изменение размера окна</translation>
     </message>
     <message>
         <source>Appearance</source>
@@ -20788,7 +21057,7 @@ Shift-click to set multiple bindings.</source>
     </message>
     <message>
         <source>Starts the application in Big Picture Mode instead of the desktop interface.</source>
-        <translation>Запускает приложение в режиме Big Picture вместо интерфейса рабочего стола.</translation>
+        <translation>Запускает приложение в режиме Big Picture вместо стандартного интерфейса.</translation>
     </message>
     <message>
         <source>Renders the display of the simulated console to the main window of the application, over the game list. If checked, the display will render in a separate window.</source>
@@ -20849,7 +21118,7 @@ Shift-click to set multiple bindings.</source>
     </message>
     <message>
         <source>Calculates the true scaling factor for your display, avoiding the downsampling applied by MacOS.</source>
-        <translation>Рассчитывает истинный коэффициент масштабирования для вашего дисплея, обходя понижающее преобразование, применяемое в macOS.</translation>
+        <translation>Рассчитывает точный коэффициент масштабирования для вашего экрана, обходя даунсэмплинг, применяемый в macOS.</translation>
     </message>
     <message>
         <source>Language</source>
@@ -20861,7 +21130,7 @@ Shift-click to set multiple bindings.</source>
     </message>
     <message>
         <source>Selects the language for the application. Please note that not all parts of the application may be translated for a given language.</source>
-        <translation>Выбор языка для приложения. Обратите внимание, что не все части приложения могут быть переведены для данного языка.</translation>
+        <translation>Выбор языка приложения. Обратите внимание, что для некоторых частей приложения перевод может быть недоступен.</translation>
     </message>
     <message>
         <source>Theme</source>
@@ -20869,7 +21138,7 @@ Shift-click to set multiple bindings.</source>
     </message>
     <message>
         <source>Selects the theme for the application.</source>
-        <translation>Выбор темы для приложения.</translation>
+        <translation>Выбор темы приложения.</translation>
     </message>
     <message>
         <source>Update Channel</source>
@@ -20881,7 +21150,7 @@ Shift-click to set multiple bindings.</source>
     </message>
     <message>
         <source>Automatically checks for updates to the program on startup. Updates can be deferred until later or skipped entirely.</source>
-        <translation>Автоматически проверяет наличие обновлений для программы при запуске. Обновления можно отложить на потом или полностью пропустить.</translation>
+        <translation>Автоматически проверяет наличие обновлений при запуске приложения. Установку обновления можно откладывать или пропускать.</translation>
     </message>
     <message>
         <source>%1 (%2)</source>
@@ -20889,7 +21158,7 @@ Shift-click to set multiple bindings.</source>
     </message>
     <message>
         <source>Automatically saves the system state when closing the game or exiting. You can then resume directly from where you left off next time.</source>
-        <translation>Автоматически сохраняет состояние системы при закрытии игры или выходе из нее. В следующий раз вы сможете возобновить игру прямо с того места, на котором остановились.</translation>
+        <translation>Автоматически сохраняет состояние системы при закрытии игры или выходе из приложения. Позволяет продолжить игру с места остановки при следующем запуске.</translation>
     </message>
 </context>
 <context>
@@ -20897,7 +21166,7 @@ Shift-click to set multiple bindings.</source>
     <message>
         <source>Failed to create force feedback device for Port {}:
 {}</source>
-        <translation>Не удалось создать устройство обратной связи для порта {}:
+        <translation>Не удалось создать устройство с обратной связью для порта {}:
 {}</translation>
     </message>
     <message>
@@ -20958,7 +21227,7 @@ Shift-click to set multiple bindings.</source>
     </message>
     <message>
         <source>Mode</source>
-        <translation>Режим</translation>
+        <translation>Mode</translation>
     </message>
     <message>
         <source>Steering Left</source>
@@ -20970,7 +21239,7 @@ Shift-click to set multiple bindings.</source>
     </message>
     <message>
         <source>Mode LED</source>
-        <translation>Режим светодиодной подсветки</translation>
+        <translation>Светодиод кнопки Mode</translation>
     </message>
     <message>
         <source>Vibration Motor</source>
@@ -21084,20 +21353,12 @@ Shift-click to set multiple bindings.</source>
         <translation>Масштабирует координаты X относительно центра экрана.</translation>
     </message>
     <message>
-        <source>Line Start Offset</source>
-        <translation>Смещение начала строки</translation>
+        <source>Line Offset</source>
+        <translation>Смещение по строкам</translation>
     </message>
     <message>
         <source>Offset applied to lightgun vertical position that the Justifier will first trigger on.</source>
         <translation>Смещение вертикального положения светового пистолета, на котором Justifier впервые срабатывает.</translation>
-    </message>
-    <message>
-        <source>Line End Offset</source>
-        <translation>Смещение конца строки</translation>
-    </message>
-    <message>
-        <source>Offset applied to lightgun vertical position that the Justifier will last trigger on.</source>
-        <translation>Смещение вертикального положения светового пистолета, на котором Justifier срабатывает в последний раз.</translation>
     </message>
     <message>
         <source>Tick Offset</source>
@@ -21106,30 +21367,6 @@ Shift-click to set multiple bindings.</source>
     <message>
         <source>Offset applied to lightgun horizontal position that the Justifier will trigger on.</source>
         <translation>Смещение горизонтального положения светового пистолета, на котором срабатывает Justifier.</translation>
-    </message>
-    <message>
-        <source>Off-Screen Out-Of-Bounds Frames</source>
-        <translation>Кадры вне границ для выстрела за экран</translation>
-    </message>
-    <message>
-        <source>Number of frames that the Justifier is pointed out-of-bounds for an off-screen shot.</source>
-        <translation>Количество кадров, в течение которых Justifier нацелен вне границ для выстрела за экран.</translation>
-    </message>
-    <message>
-        <source>Off-Screen Trigger Frames</source>
-        <translation>Кадры нажатия курка для выстрела за экран</translation>
-    </message>
-    <message>
-        <source>Number of frames that the trigger is held for an off-screen shot.</source>
-        <translation>Количество кадров, в течение которых курок нажат для выстрела за экран.</translation>
-    </message>
-    <message>
-        <source>Off-Screen Release Frames</source>
-        <translation>Кадры отпускания курка для выстрела за экран</translation>
-    </message>
-    <message>
-        <source>Number of frames that the Justifier is pointed out-of-bounds after the trigger is released, for an off-screen shot.</source>
-        <translation>Количество кадров, в течение которых Justifier после отпускания курка нацелен вне границ для выстрела за экран.</translation>
     </message>
 </context>
 <context>
@@ -21165,15 +21402,15 @@ Shift-click to set multiple bindings.</source>
     </message>
     <message>
         <source>Log To &amp;System Console</source>
-        <translation>Вывод лога в &amp;системную консоль</translation>
+        <translation>Вывод в &amp;системную консоль</translation>
     </message>
     <message>
         <source>Log To &amp;Debug Console</source>
-        <translation>Вывод лога в &amp;консоль отладки</translation>
+        <translation>Вывод в &amp;консоль отладки</translation>
     </message>
     <message>
         <source>Log To &amp;File</source>
-        <translation>Вывод лога в &amp;файл</translation>
+        <translation>Запись лога в &amp;файл</translation>
     </message>
     <message>
         <source>Attach To &amp;Main Window</source>
@@ -21257,7 +21494,7 @@ Shift-click to set multiple bindings.</source>
     </message>
     <message>
         <source>S&amp;ettings</source>
-        <translation>&amp;Настройки</translation>
+        <translation>Н&amp;астройки</translation>
     </message>
     <message>
         <source>&amp;Help</source>
@@ -21269,20 +21506,19 @@ Shift-click to set multiple bindings.</source>
     </message>
     <message>
         <source>Switch GPU Renderer</source>
-        <translatorcomment>*визуализатор *отрисовка *отображение</translatorcomment>
-        <translation>Переключить: Отрисовщик ГП</translation>
+        <translation>Графический движок</translation>
     </message>
     <message>
         <source>Switch CPU Emulation Mode</source>
-        <translation>Переключить: Режим эмуляции ЦП</translation>
+        <translation>Режим эмуляции CPU</translation>
     </message>
     <message>
         <source>Switch Crop Mode</source>
-        <translation>Переключить: Режим обрезки</translation>
+        <translation>Режим кадрирования</translation>
     </message>
     <message>
         <source>Log Level</source>
-        <translation>Уровень журналирования</translation>
+        <translation>Уровень лога</translation>
     </message>
     <message>
         <source>Log Channels</source>
@@ -21302,7 +21538,7 @@ Shift-click to set multiple bindings.</source>
     </message>
     <message>
         <source>Sort B&amp;y</source>
-        <translation>&amp;Сортировать по</translation>
+        <translation>&amp;Сортировка по</translation>
     </message>
     <message>
         <source>&amp;Tools</source>
@@ -21394,7 +21630,7 @@ Shift-click to set multiple bindings.</source>
     </message>
     <message>
         <source>Saves the session state to the selected slot.</source>
-        <translation>Сохраняет состояние сеанса в выбранной ячейке.</translation>
+        <translation>Сохраняет состояние сеанса в выбранный слот.</translation>
     </message>
     <message>
         <source>E&amp;xit</source>
@@ -21462,7 +21698,7 @@ Shift-click to set multiple bindings.</source>
     </message>
     <message>
         <source>View Third-Party Notices...</source>
-        <translation>Просмотреть уведомления третьих лиц...</translation>
+        <translation>Сведения о компонентах</translation>
     </message>
     <message>
         <source>Shows copyright and license notices for third-party libraries included with the application.</source>
@@ -21530,7 +21766,7 @@ Shift-click to set multiple bindings.</source>
     </message>
     <message>
         <source>Manually selects the disc image file to switch to.</source>
-        <translation>Вручную выбирает файл образа диска, на который нужно переключиться.</translation>
+        <translation>Ручной выбор образа диска для переключения.</translation>
     </message>
     <message>
         <source>Switches to a physical disc.</source>
@@ -21598,7 +21834,7 @@ Shift-click to set multiple bindings.</source>
     </message>
     <message>
         <source>Show &amp;Labels</source>
-        <translation>Показать &amp;надписи</translation>
+        <translation>Показывать &amp;надписи</translation>
     </message>
     <message>
         <source>Show Labels &amp;Beside Icons</source>
@@ -21638,7 +21874,7 @@ Shift-click to set multiple bindings.</source>
     </message>
     <message>
         <source>Show Locali&amp;zed Titles</source>
-        <translation>Показать &amp;локализованные названия</translation>
+        <translation>&amp;Локализованные названия</translation>
     </message>
     <message>
         <source>Shows titles for games in their native language.</source>
@@ -21666,7 +21902,7 @@ Shift-click to set multiple bindings.</source>
     </message>
     <message>
         <source>Scan &amp;For New Games</source>
-        <translation>Поиск &amp;новых игр</translation>
+        <translation>Искать &amp;новые игры</translation>
     </message>
     <message>
         <source>&amp;Restart Game</source>
@@ -21690,7 +21926,7 @@ Shift-click to set multiple bindings.</source>
     </message>
     <message>
         <source>On-&amp;Screen Display</source>
-        <translation>&amp;Экранные подсказки</translation>
+        <translation>&amp;Индикация на экране</translation>
     </message>
     <message>
         <source>These options determine the behavior of the messages that are displayed while content is running.</source>
@@ -21762,27 +21998,27 @@ Shift-click to set multiple bindings.</source>
     </message>
     <message>
         <source>Saves the emulated GPU commands to a file that can be later replayed.</source>
-        <translation>Сохраняет эмулированные команды ГП в файл, который можно будет воспроизвести позже.</translation>
+        <translation>Сохраняет эмулируемые команды GPU в файл для последующего просмотра.</translation>
     </message>
     <message>
         <source>Log Timestamps</source>
-        <translation>Временные метки журнала</translation>
+        <translation>Метки времени в логе</translation>
     </message>
     <message>
         <source>Log File Timestamps</source>
-        <translation>Временные метки файлов журнала</translation>
+        <translation>Метки времени в имени файла</translation>
     </message>
     <message>
         <source>Log To System Console</source>
-        <translation>Журнал в системную консоль</translation>
+        <translation>Вывод в системную консоль</translation>
     </message>
     <message>
         <source>Log To Window</source>
-        <translation>Журнал в окно</translation>
+        <translation>Вывод в окно лога</translation>
     </message>
     <message>
         <source>Log To File</source>
-        <translation>Жунал в файл</translation>
+        <translation>Запись лога в файл</translation>
     </message>
     <message>
         <source>Opens the ISO browser window.</source>
@@ -21846,8 +22082,7 @@ Shift-click to set multiple bindings.</source>
     </message>
     <message>
         <source>Lock Toolbar</source>
-        <translatorcomment>**Блокировка панели инструментов</translatorcomment>
-        <translation>Заблокировать панель инструментов</translation>
+        <translation>Заблокировать тулбар</translation>
     </message>
     <message>
         <source>Game &amp;List</source>
@@ -21939,7 +22174,7 @@ Shift-click to set multiple bindings.</source>
     </message>
     <message>
         <source>Show GPU State</source>
-        <translation>Показать состояние ГП</translation>
+        <translation>Показать состояние GPU</translation>
     </message>
     <message>
         <source>Show SPU State</source>
@@ -21947,7 +22182,7 @@ Shift-click to set multiple bindings.</source>
     </message>
     <message>
         <source>Show Timers State</source>
-        <translation>Показать состояние таймера</translation>
+        <translation>Показать состояние таймеров</translation>
     </message>
     <message>
         <source>Show MDEC State</source>
@@ -22039,7 +22274,7 @@ Shift-click to set multiple bindings.</source>
     </message>
     <message>
         <source>Show Grid Ca&amp;ptions</source>
-        <translation>Показать заголовки &amp;сетки</translation>
+        <translation>Показывать названия в &amp;сетке</translation>
     </message>
     <message>
         <source>&amp;Refresh Grid Covers</source>
@@ -22095,7 +22330,7 @@ Shift-click to set multiple bindings.</source>
     </message>
     <message>
         <source>Syst&amp;em Log</source>
-        <translation>Системный &amp;журнал</translation>
+        <translation>Системный &amp;лог</translation>
     </message>
     <message>
         <source>Start &amp;Capture</source>
@@ -22139,7 +22374,7 @@ Shift-click to set multiple bindings.</source>
     </message>
     <message>
         <source>Select Disc Image</source>
-        <translation>Выбрать образ диска</translation>
+        <translation>Выберите образ диска</translation>
     </message>
     <message>
         <source>Start Disc</source>
@@ -22168,8 +22403,7 @@ Shift-click to set multiple bindings.</source>
     </message>
     <message>
         <source>Select disc drive:</source>
-        <translatorcomment>*Выбрать</translatorcomment>
-        <translation>Выберите дисковод:</translation>
+        <translation>Выберите CD-привод:</translation>
     </message>
     <message>
         <source>Resume (%1)</source>
@@ -22186,15 +22420,15 @@ Shift-click to set multiple bindings.</source>
     </message>
     <message>
         <source>Confirm Save State Deletion</source>
-        <translation>Подтвердить удаление сохранённых состояний</translation>
+        <translation>Подтвердите удаление сохранений состояния</translation>
     </message>
     <message>
         <source>Are you sure you want to delete all save states for %1?
 
 The saves will not be recoverable.</source>
-        <translation>Вы действительно хотите удалить все сохранённые состояния для %1?
+        <translation>Вы действительно хотите удалить все сохранения состояний для %1?
 
-Сохранения не подлежат восстановлению.</translation>
+Сохранения будут удалены безвозвратно.</translation>
     </message>
     <message>
         <source>Load From File...</source>
@@ -22202,12 +22436,11 @@ The saves will not be recoverable.</source>
     </message>
     <message>
         <source>Select Save State File</source>
-        <translatorcomment>*Выбрать *Выберите *Выбор</translatorcomment>
-        <translation>Выбор файла состояния сохранения</translation>
+        <translation>Выберите файл сохранения состояния</translation>
     </message>
     <message>
         <source>Save States (*.sav)</source>
-        <translation>Сохраненные состояния (*.sav)</translation>
+        <translation>Сохранения состояний (*.sav)</translation>
     </message>
     <message>
         <source>Undo Load State (%1)</source>
@@ -22235,7 +22468,7 @@ The saves will not be recoverable.</source>
     </message>
     <message>
         <source>Load Resume State</source>
-        <translation>Загрузить состояние возобновления</translation>
+        <translation>Загрузить автосохранение</translation>
     </message>
     <message>
         <source>Fresh Boot</source>
@@ -22259,12 +22492,11 @@ The saves will not be recoverable.</source>
     </message>
     <message>
         <source>Swap Disc</source>
-        <translation>Поменять диск</translation>
+        <translation>Сменить диск</translation>
     </message>
     <message>
         <source>Select Disc...</source>
-        <translatorcomment>*Выбор диска</translatorcomment>
-        <translation>Выбрать диск...</translation>
+        <translation>Выберите диск...</translation>
     </message>
     <message>
         <source>%1 FPS</source>
@@ -22300,7 +22532,7 @@ The saves will not be recoverable.</source>
     </message>
     <message>
         <source>Show Labels</source>
-        <translation>Показать надписи</translation>
+        <translation>Показывать надписи</translation>
     </message>
     <message>
         <source>Labels Beside Icons</source>
@@ -22320,7 +22552,7 @@ The saves will not be recoverable.</source>
     </message>
     <message>
         <source>Select Background Image</source>
-        <translation>Выбор фонового изображения</translation>
+        <translation>Выберите изображение фона</translation>
     </message>
     <message>
         <source>Confirm Exit</source>
@@ -22458,7 +22690,7 @@ Do you want to delete the save state and boot the game anyway?</source>
     </message>
     <message>
         <source>Select Cover Image</source>
-        <translation>Выбрать изображение обложки</translation>
+        <translation>Выберите изображение обложки</translation>
     </message>
     <message>
         <source>Cover Already Exists</source>
@@ -22602,7 +22834,7 @@ This action cannot be undone.</source>
     </message>
     <message>
         <source>High Contrast</source>
-        <translation>Высокая контрастность</translation>
+        <translation>Высокий контраст</translation>
     </message>
     <message>
         <source>Glacier</source>
@@ -22872,7 +23104,7 @@ Error: {1}</source>
     </message>
     <message>
         <source>Memory Card Slot {}</source>
-        <translation>Ячейка карты памяти {}</translation>
+        <translation>Слот карты памяти {}</translation>
     </message>
     <message>
         <source>Saved card to &apos;{}&apos;.</source>
@@ -23138,7 +23370,7 @@ Error: {1}</source>
     </message>
     <message>
         <source>The number of memory cards that can be used is dependent on multitap and game support.</source>
-        <translation>Количество используемых карт памяти зависит от поддержки multitap и игры.</translation>
+        <translation>Количество доступных карт памяти зависит от режима Multitap и поддержки в игре.</translation>
     </message>
     <message>
         <source>Save Locations</source>
@@ -23162,19 +23394,19 @@ Error: {1}</source>
     </message>
     <message>
         <source>Save States:</source>
-        <translation>Сохранённые состояния:</translation>
+        <translation>Сохранения состояния:</translation>
     </message>
     <message>
         <source>Select Save States Directory</source>
-        <translation>Выбрать каталог сохранённых состояний</translation>
+        <translation>Выберите папку сохранений состояния</translation>
     </message>
     <message>
         <source>Save States Location</source>
-        <translation>Место сохранённых состояний</translation>
+        <translation>Расположение сохранений состояния</translation>
     </message>
     <message>
         <source>Specifies the directory where save states will be saved.</source>
-        <translation>Указывает каталог, в котором будут сохранённые состояния.</translation>
+        <translation>Задаёт папку для создания сохранений состояния.</translation>
     </message>
     <message>
         <source>Settings</source>
@@ -23251,7 +23483,7 @@ Error: {1}</source>
     </message>
     <message>
         <source>Shared Memory Card Path:</source>
-        <translation>Путь общей карты памяти:</translation>
+        <translation>Путь к общей карте памяти:</translation>
     </message>
     <message>
         <source>Select path to memory card image</source>
@@ -23688,7 +23920,7 @@ Error: {1}</source>
     <name>MultipleDeviceAutobindDialog</name>
     <message>
         <source>Select the devices from the list below that you want to bind to this controller.</source>
-        <translation>Выберите из списка ниже устройства, которые вы хотите привязать к этому контроллеру.</translation>
+        <translation>Выберите из списка ниже устройства, которые хотите привязать к этому контроллеру.</translation>
     </message>
     <message>
         <source>Automatic Mapping Failed</source>
@@ -23739,59 +23971,59 @@ Error: {1}</source>
     </message>
     <message>
         <source>Left Trigger</source>
-        <translation>Левый курок</translation>
+        <translation>Левый триггер</translation>
     </message>
     <message>
         <source>Right Trigger</source>
-        <translation>Правый курок</translation>
+        <translation>Правый триггер</translation>
     </message>
     <message>
         <source>Steering (Twist) Left</source>
-        <translation>Рулевое управление (поворот) влево</translation>
+        <translation>Поворот руля (скручивание) влево</translation>
     </message>
     <message>
         <source>Steering (Twist) Right</source>
-        <translation>Рулевое управление (поворот) вправо</translation>
+        <translation>Поворот руля (скручивание) вправо</translation>
     </message>
     <message>
         <source>Disable Simultaneous Opposing Cardinal Directions</source>
-        <translation>Запретить одновременные противоположные направления</translation>
+        <translation>Запрет противоположных направлений</translation>
     </message>
     <message>
         <source>Prevents concurrent left/right or up/down inputs from being presented to the game.</source>
-        <translation>Не позволяет игре одновременно получать ввод противоположных направлений: влево и вправо или вверх и вниз.</translation>
+        <translation>Запрещает передачу игре одновременных нажатий влево/вправо или вверх/вниз.</translation>
     </message>
     <message>
         <source>Steering Axis Deadzone</source>
-        <translation>Мёртвая зона рулевой оси</translation>
+        <translation>Мёртвая зона оси руля</translation>
     </message>
     <message>
         <source>Sets deadzone for steering axis.</source>
-        <translation>Устанавливает мертвую зону для оси рулевого управления.</translation>
+        <translation>Задаёт мёртвую зону оси руля.</translation>
     </message>
     <message>
         <source>Steering Axis Saturation</source>
-        <translation>Насыщенность оси рулевого управления</translation>
+        <translation>Насыщение оси руля</translation>
     </message>
     <message>
         <source>Sets saturation for steering axis.</source>
-        <translation>Устанавливает насыщенность для оси рулевого управления.</translation>
+        <translation>Задаёт насыщение оси руля.</translation>
     </message>
     <message>
         <source>Steering Axis Linearity</source>
-        <translation>Линейность оси рулевого управления</translation>
+        <translation>Линейность оси руля</translation>
     </message>
     <message>
         <source>Sets linearity for steering axis.</source>
-        <translation>Устанавливает линейность для оси рулевого управления.</translation>
+        <translation>Задаёт линейность оси руля.</translation>
     </message>
     <message>
         <source>Steering Scaling</source>
-        <translation>Масштабирование рулевого управления</translation>
+        <translation>Масштабирование руля</translation>
     </message>
     <message>
         <source>Sets scaling for steering axis.</source>
-        <translation>Устанавливает масштабирование оси рулевого управления.</translation>
+        <translation>Задаёт масштабирование оси руля.</translation>
     </message>
     <message>
         <source>I Button Deadzone</source>
@@ -23799,7 +24031,7 @@ Error: {1}</source>
     </message>
     <message>
         <source>Sets deadzone for button I.</source>
-        <translation>Устанавливает мертвую зону для кнопки I.</translation>
+        <translation>Задаёт мёртвую зону кнопки I.</translation>
     </message>
     <message>
         <source>I Button Saturation</source>
@@ -23807,7 +24039,7 @@ Error: {1}</source>
     </message>
     <message>
         <source>Sets saturation for button I.</source>
-        <translation>Устанавливает насыщенность для кнопки I.</translation>
+        <translation>Задаёт насыщение (порог максимума) кнопки I.</translation>
     </message>
     <message>
         <source>I Button Linearity</source>
@@ -23815,7 +24047,7 @@ Error: {1}</source>
     </message>
     <message>
         <source>Sets linearity for button I.</source>
-        <translation>Устанавливает линейность кнопки I.</translation>
+        <translation>Задаёт линейность кнопки I.</translation>
     </message>
     <message>
         <source>I Scaling</source>
@@ -23823,7 +24055,7 @@ Error: {1}</source>
     </message>
     <message>
         <source>Sets scaling for button I.</source>
-        <translation>Устанавливает масштабирование кнопки I.</translation>
+        <translation>Задаёт масштабирование кнопки I.</translation>
     </message>
     <message>
         <source>II Button Deadzone</source>
@@ -23831,15 +24063,15 @@ Error: {1}</source>
     </message>
     <message>
         <source>Sets deadzone for button II.</source>
-        <translation>Устанавливает мёртвую зону кнопки II.</translation>
+        <translation>Задаёт мёртвую зону кнопки II.</translation>
     </message>
     <message>
         <source>II Button Saturation</source>
-        <translation>Насыщенность кнопки II</translation>
+        <translation>Насыщение кнопки II</translation>
     </message>
     <message>
         <source>Sets saturation for button II.</source>
-        <translation>Устанавливает насыщенность кнопки II.</translation>
+        <translation>Задаёт насыщение (порог максимума) кнопки II.</translation>
     </message>
     <message>
         <source>II Button Linearity</source>
@@ -23847,7 +24079,7 @@ Error: {1}</source>
     </message>
     <message>
         <source>Sets linearity for button II.</source>
-        <translation>Устанавливает линейность кнопки II.</translation>
+        <translation>Задаёт линейность кнопки II.</translation>
     </message>
     <message>
         <source>II Scaling</source>
@@ -23855,43 +24087,43 @@ Error: {1}</source>
     </message>
     <message>
         <source>Sets scaling for button II.</source>
-        <translation>Устанавливает масштабирование кнопки II.</translation>
+        <translation>Задаёт масштабирование кнопки II.</translation>
     </message>
     <message>
         <source>Left Trigger Deadzone</source>
-        <translation>Мёртвая зона левого курка</translation>
+        <translation>Мёртвая зона левого триггера</translation>
     </message>
     <message>
         <source>Sets deadzone for left trigger.</source>
-        <translation>Устанавливает мёртвую зону левого курка.</translation>
+        <translation>Задаёт мёртвую зону левого триггера.</translation>
     </message>
     <message>
         <source>Left Trigger Saturation</source>
-        <translation>Насыщенность левого курка</translation>
+        <translation>Насыщение левого триггера</translation>
     </message>
     <message>
         <source>Sets saturation for left trigger.</source>
-        <translation>Устанавливает насыщенность левого курка.</translation>
+        <translation>Задаёт насыщение левого триггера.</translation>
     </message>
     <message>
         <source>Left Trigger Linearity</source>
-        <translation>Линейность левого курка</translation>
+        <translation>Линейность левого триггера</translation>
     </message>
     <message>
         <source>Sets linearity for left trigger.</source>
-        <translation>Устанавливает линейность левого курка.</translation>
+        <translation>Задаёт линейность левого триггера.</translation>
     </message>
     <message>
         <source>Left Trigger Scaling</source>
-        <translation>Масштабирование левого курка</translation>
+        <translation>Масштабирование левого триггера</translation>
     </message>
     <message>
         <source>Sets scaling for left trigger.</source>
-        <translation>Устанавливает масштабирование левого курка.</translation>
+        <translation>Задаёт масштабирование левого триггера.</translation>
     </message>
     <message>
         <source>Analog Toggle</source>
-        <translation>Переключить аналог</translation>
+        <translation>Кнопка Analog</translation>
     </message>
     <message>
         <source>Large Motor</source>
@@ -23903,23 +24135,23 @@ Error: {1}</source>
     </message>
     <message>
         <source>Mode LED</source>
-        <translation>Светодиодный индикатор режима</translation>
+        <translation>Светодиод Mode</translation>
     </message>
     <message>
         <source>Large Motor Vibration Bias</source>
-        <translation>Смещение вибрации большого двигателя</translation>
+        <translation>Смещение вибрации большого мотора</translation>
     </message>
     <message>
         <source>Sets the bias value for the large vibration motor. If vibration in some games is too weak or not functioning, try increasing this value. Negative values will decrease the intensity of vibration.</source>
-        <translation>Устанавливает значение смещения для большого вибрационного двигателя. Если вибрация в некоторых играх слишком слабая или не работает, попробуйте увеличить это значение. Отрицательные значения уменьшают интенсивность вибрации.</translation>
+        <translation>Задаёт значение смещения для большого вибромотора. Попробуйте увеличить при низкой или отсутствующей вибрации в играх. Отрицательные значения снижают интенсивность вибрации.</translation>
     </message>
     <message>
         <source>Small Motor Vibration Bias</source>
-        <translation>Смещение вибрации малого двигателя</translation>
+        <translation>Смещение вибрации малого мотора</translation>
     </message>
     <message>
         <source>Sets the bias value for the small vibration motor. If vibration in some games is too weak or not functioning, try increasing this value. Negative values will decrease the intensity of vibration.</source>
-        <translation>Устанавливает значение смещения для маленького вибрационного двигателя. Если вибрация в некоторых играх слишком слабая или не работает, попробуйте увеличить это значение. Отрицательные значения уменьшают интенсивность вибрации.</translation>
+        <translation>Задаёт значение смещения для малого вибромотора. Попробуйте увеличить при низкой или отсутствующей вибрации в играх. Отрицательные значения снижают интенсивность вибрации.</translation>
     </message>
 </context>
 <context>
@@ -23935,15 +24167,15 @@ Error: {1}</source>
     </message>
     <message>
         <source>Recompiler options changed, flushing all blocks.</source>
-        <translation>Параметры перекомпилятора изменились, очистка всех блоков.</translation>
+        <translation>Параметры рекомпилятора изменены, сброс всех блоков.</translation>
     </message>
     <message>
         <source>CD image preloading not available for multi-disc image &apos;{}&apos;</source>
-        <translation>Предварительная загрузка образа диска недоступна для многодискового образа &apos;{}&apos;</translation>
+        <translation>Предзагрузка образа диска недоступна для мультидисковых игр &apos;{}&apos;</translation>
     </message>
     <message>
         <source>Precaching CD image failed, it may be unreliable.</source>
-        <translation>Сбой предварительного кэширования образа диска, возможно, он ненадежен.</translation>
+        <translation>Ошибка предзагрузки образа диска. Возможно, он повреждён.</translation>
     </message>
     <message>
         <source>PGXP is now enabled.</source>
@@ -23963,7 +24195,11 @@ Error: {1}</source>
     </message>
     <message>
         <source>Rewinding is not enabled.</source>
-        <translation>Перемотка назад не включена.</translation>
+        <translation>Обратная перемотка не включена.</translation>
+    </message>
+    <message>
+        <source>Rewind states could not be allocated.</source>
+        <translation>Не удалось выделить память для состояний обратной перемотки.</translation>
     </message>
     <message>
         <source>CPU clock speed control enabled ({:.3f} MHz).</source>
@@ -23979,23 +24215,23 @@ Error: {1}</source>
     </message>
     <message>
         <source>Texture modulation cropping is now enabled.</source>
-        <translation>Включена «Обрезка с модуляцией текстуры».</translation>
+        <translation>Сжатие модуляции текстур включено.</translation>
     </message>
     <message>
         <source>Texture modulation cropping is now disabled.</source>
-        <translation>Отключена «Обрезка с модуляцией текстуры».</translation>
+        <translation>жатие модуляции текстур отключено.</translation>
     </message>
     <message>
         <source>Wireframe rendering set to {}.</source>
-        <translation>Для каркасной отрисовки выбрано {}.</translation>
+        <translation>Каркасный режим установлен на {}.</translation>
     </message>
     <message>
         <source>PGXP CPU mode is now enabled.</source>
-        <translation>Режим процессора PGXP включен.</translation>
+        <translation>CPU-режим PGXP включен.</translation>
     </message>
     <message>
         <source>PGXP CPU mode is now disabled.</source>
-        <translation>Режим процессора PGXP отключен.</translation>
+        <translation>CPU-режим PGXP отключен.</translation>
     </message>
     <message>
         <source>PGXP Preserve Projection Precision is now enabled.</source>
@@ -24007,19 +24243,15 @@ Error: {1}</source>
     </message>
     <message>
         <source>Now showing VRAM.</source>
-        <translation>Теперь VRAM отображается.</translation>
+        <translation>Включено отображение VRAM.</translation>
     </message>
     <message>
         <source>Now showing display.</source>
-        <translation>Теперь отображается на экране.</translation>
+        <translation>Включено отображение экрана.</translation>
     </message>
     <message>
         <source>Volume: Muted</source>
-        <translation>Громкость: без звука</translation>
-    </message>
-    <message>
-        <source>Rewinding is disabled while runahead is enabled.</source>
-        <translation>Перемотка назад отключена, пока включено опережение.</translation>
+        <translation>Уровень громкости: отключено</translation>
     </message>
     <message>
         <source>Rewinding is disabled while safe mode is enabled.</source>
@@ -24027,11 +24259,11 @@ Error: {1}</source>
     </message>
     <message>
         <source>Rewinding unavailable.</source>
-        <translation>Перемотка недоступна.</translation>
+        <translation>Обратная перемотка недоступна.</translation>
     </message>
     <message>
         <source>Volume: {}%</source>
-        <translation>Громкость: {}%</translation>
+        <translation>Уровень громкости: {}%</translation>
     </message>
     <message>
         <source>CD Audio Muted.</source>
@@ -24045,20 +24277,19 @@ Error: {1}</source>
     </message>
     <message>
         <source>Swapped memory card ports. Both ports have a memory card.</source>
-        <translatorcomment>*Порты карт памяти поменялись местами</translatorcomment>
-        <translation>Поменялись местами порты карт памяти. В оба порта устанавливается карта памяти.</translation>
+        <translation>Порты карт памяти переключены. Карты памяти присутствуют в обоих портах.</translation>
     </message>
     <message>
         <source>Swapped memory card ports. Port 2 has a memory card, Port 1 is empty.</source>
-        <translation>Поменялись местами порты карт памяти. Порт 2 имеет карту памяти, порт 1 пуст.</translation>
+        <translation>Порты карт памяти переключены. Карта памяти находится в порте 2, порт 1 пуст.</translation>
     </message>
     <message>
         <source>Swapped memory card ports. Port 1 has a memory card, Port 2 is empty.</source>
-        <translation>Поменялись местами порты карт памяти. Порт 1 имеет карту памяти, порт 2 пуст.</translation>
+        <translation>Порты карт памяти переключены. Карта памяти находится в порте 1, порт 2 пуст.</translation>
     </message>
     <message>
         <source>Swapped memory card ports. Neither port has a memory card.</source>
-        <translation>Поменялись местами порты карт памяти. Ни в одном из портов нет карты памяти.</translation>
+        <translation>Порты карт памяти переключены. Карты памяти в портах отсутствуют.</translation>
     </message>
     <message>
         <source>Failed to open disc image &apos;{}&apos;: {}.</source>
@@ -24070,15 +24301,15 @@ Error: {1}</source>
     </message>
     <message>
         <source>Switching to {}{} GPU renderer.</source>
-        <translation>Переключение на отрисовку с использованием GPU {}{}.</translation>
+        <translation>Переключение на GPU-рендерер {}{}.</translation>
     </message>
     <message>
         <source>Widescreen rendering is now enabled, and aspect ratio is set to {}.</source>
-        <translation>Включена широкоэкранная отрисовка, а соотношение сторон установлено на {}.</translation>
+        <translation>Широкоэкранный рендеринг включен, соотношение сторон установлено на {}.</translation>
     </message>
     <message>
         <source>Widescreen rendering is now disabled, and aspect ratio is set to {}.</source>
-        <translation>Отключена широкоэкранная отрисовка, а соотношение сторон установлено на {}.</translation>
+        <translation>Широкоэкранный рендеринг отключен, соотношение сторон установлено на {}.</translation>
     </message>
     <message>
         <source>Switching to {} audio backend.</source>
@@ -24096,12 +24327,12 @@ Error: {1}</source>
     <message>
         <source>Failed to save undo load state:
 {}</source>
-        <translation>Не удалось сохранить состояние отмены загрузки:
+        <translation>Не удалось сохранить отмену загрузки состояния:
 {}</translation>
     </message>
     <message>
         <source>Switching to {} renderer...</source>
-        <translation>Переключение отрисовки на {}...</translation>
+        <translation>Переключение на графический движок {}...</translation>
     </message>
     <message>
         <source>Failed to load post-processing chain.</source>
@@ -24109,7 +24340,7 @@ Error: {1}</source>
     </message>
     <message>
         <source>No post-processing shaders are selected.</source>
-        <translation>Шейдеры постобработки не выбраны.</translation>
+        <translation>Не выбраны шейдеры постобработки.</translation>
     </message>
     <message>
         <source>Post-processing is now enabled.</source>
@@ -24121,11 +24352,11 @@ Error: {1}</source>
     </message>
     <message>
         <source>Post-processing shaders reloaded.</source>
-        <translation>Перезагрузка шейдеров постобработки.</translation>
+        <translation>Шейдеры постобработки перезагружены.</translation>
     </message>
     <message>
         <source>Failed to initialize hardware renderer, falling back to software renderer.</source>
-        <translation>Не удалось инициализировать аппаратный отрисовщик, переключаемся на программный отрисовщик.</translation>
+        <translation>Не удалось инициализировать аппаратный рендерер. переключение на программную отрисовку.</translation>
     </message>
     <message>
         <source>Failed to create {} GPU device, reverting to {}.
@@ -24135,7 +24366,7 @@ Error: {1}</source>
     </message>
     <message>
         <source>Failed to switch to exclusive fullscreen, using borderless instead.</source>
-        <translation>Не удалось переключиться на эксклюзивный полноэкранный режим, вместо этого используется безрамочный.</translation>
+        <translation>Не удалось переключиться в эксклюзивный полноэкранный режим, используется режим без рамок.</translation>
     </message>
 </context>
 <context>
@@ -24261,6 +24492,10 @@ Error: {1}</source>
         <translation>Настройки</translation>
     </message>
     <message>
+        <source>Show Frame Number</source>
+        <translation>Номер кадра</translation>
+    </message>
+    <message>
         <source>Display Scale</source>
         <translation>Масштаб отображения</translation>
     </message>
@@ -24373,6 +24608,10 @@ Error: {1}</source>
         <translation>Показывает в правом нижнем углу экрана сводку по текущим настройкам.</translation>
     </message>
     <message>
+        <source>Shows the number of the current frame in the top-right corner of the display.</source>
+        <translation>Показывает в правом верхнем углу экрана номер текущего кадра.</translation>
+    </message>
+    <message>
         <source>Shows indicators on screen when the system is not running in its &quot;normal&quot; state. For example, fast forwarding, or being paused.</source>
         <translation>Показывает индикаторы нестандартных режимов работы системы. Например, при ускорении или паузе.</translation>
     </message>
@@ -24459,7 +24698,7 @@ Error: {1}</source>
     </message>
     <message>
         <source>Middle Red/Okay</source>
-        <translation>Красная в центре/Okay</translation>
+        <translation>Красная по центру/Okay</translation>
     </message>
     <message>
         <source>Right Blue/Sel</source>
@@ -24546,6 +24785,14 @@ Error: {1}</source>
     <message>
         <source>Move Down</source>
         <translation>Переместить вниз</translation>
+    </message>
+    <message>
+        <source>Restore Defaults</source>
+        <translation>Сброс настроек</translation>
+    </message>
+    <message>
+        <source>Options for %1</source>
+        <translation>Опции для %1</translation>
     </message>
     <message>
         <source>Clear Shader Stages</source>
@@ -24955,6 +25202,13 @@ Would you like to update the shortcut to point to the current location?</source>
     <message>
         <source>Cannot use batch mode, because no boot filename was specified.</source>
         <translation>Невозможно использовать пакетный режим, поскольку не было указано имя файла загрузки.</translation>
+    </message>
+</context>
+<context>
+    <name>QtUtils</name>
+    <message>
+        <source>Could not read %1.</source>
+        <translation>Не удалось прочитать %1.</translation>
     </message>
 </context>
 <context>
@@ -25528,7 +25782,7 @@ Do you want to create this directory?</source>
     <message>
         <source>Non-PS1</source>
         <comment>DiscRegion</comment>
-        <translation>Не-PS1</translation>
+        <translation>Не PS1</translation>
     </message>
     <message>
         <source>2MB (Standard)</source>
@@ -25668,7 +25922,7 @@ Do you want to create this directory?</source>
     <message>
         <source>JINC2 (Slow, No Edge Blending)</source>
         <comment>GPUTextureFilter</comment>
-        <translation>JINC2 (медленно, без смешивания краёв)</translation>
+        <translation>JINC2 (без смешивания краёв, медленно)</translation>
     </message>
     <message>
         <source>Monotonic Cubic (Very Slow)</source>
@@ -25678,7 +25932,7 @@ Do you want to create this directory?</source>
     <message>
         <source>Monotonic Cubic (Very Slow, No Edge Blending)</source>
         <comment>GPUTextureFilter</comment>
-        <translation>Монотонная кубическая (очень медленно, без смешивания краёв)</translation>
+        <translation>Монотонная кубическая (без смешивания краёв, очень медленно)</translation>
     </message>
     <message>
         <source>Adaptive Diagonal (Slow)</source>
@@ -25688,7 +25942,7 @@ Do you want to create this directory?</source>
     <message>
         <source>Adaptive Diagonal (Slow, No Edge Blending)</source>
         <comment>GPUTextureFilter</comment>
-        <translation>Адаптивная диагональная (медленно, без смешивания краёв)</translation>
+        <translation>Адаптивная диагональная (без смешивания краёв, медленно)</translation>
     </message>
     <message>
         <source>DCCI (Extremely Slow)</source>
@@ -25698,7 +25952,7 @@ Do you want to create this directory?</source>
     <message>
         <source>DCCI (Extremely Slow, No Edge Blending)</source>
         <comment>GPUTextureFilter</comment>
-        <translation>DCCI (крайне медленно, без смешивания краёв)</translation>
+        <translation>DCCI (без смешивания краёв, крайне медленно)</translation>
     </message>
     <message>
         <source>xBR (Very Slow)</source>
@@ -25708,7 +25962,7 @@ Do you want to create this directory?</source>
     <message>
         <source>xBR (Very Slow, No Edge Blending)</source>
         <comment>GPUTextureFilter</comment>
-        <translation>xBR (очень медленно, без смешивания краёв)</translation>
+        <translation>xBR (без смешивания краёв, очень медленно)</translation>
     </message>
     <message>
         <source>Sharp Bilinear</source>
@@ -25733,7 +25987,7 @@ Do you want to create this directory?</source>
     <message>
         <source>MMPX Enhanced (Slow)</source>
         <comment>GPUTextureFilter</comment>
-        <translation>MMPX расширенный (медленно)</translation>
+        <translation>MMPX Enhanced (медленно)</translation>
     </message>
     <message>
         <source>MMPX Advanced (Very Slow)</source>
@@ -25889,12 +26143,12 @@ Do you want to create this directory?</source>
     <message>
         <source>Only Overscan Area</source>
         <comment>DisplayCropMode</comment>
-        <translation>Только область оверскана</translation>
+        <translation>Только оверскан</translation>
     </message>
     <message>
         <source>Only Overscan Area (Aspect Uncorrected)</source>
         <comment>DisplayCropMode</comment>
-        <translation>Только область оверскана (без коррекции пропорций)</translation>
+        <translation>Только оверскан (без исправления пропорций)</translation>
     </message>
     <message>
         <source>All Borders</source>
@@ -25904,7 +26158,7 @@ Do you want to create this directory?</source>
     <message>
         <source>All Borders (Aspect Uncorrected)</source>
         <comment>DisplayCropMode</comment>
-        <translation>Все границы (без коррекции пропорций)</translation>
+        <translation>Все границы (без исправления пропорций)</translation>
     </message>
     <message>
         <source>None</source>
@@ -25992,6 +26246,16 @@ Do you want to create this directory?</source>
         <translation>PAL (50 Гц)</translation>
     </message>
     <message>
+        <source>NTSC (120 Hz)</source>
+        <comment>ForceVideoTiming</comment>
+        <translation>NTSC (120 Гц)</translation>
+    </message>
+    <message>
+        <source>PAL (100 Hz)</source>
+        <comment>ForceVideoTiming</comment>
+        <translation>PAL (100 Гц)</translation>
+    </message>
+    <message>
         <source>Nearest-Neighbor</source>
         <comment>DisplayScalingMode</comment>
         <translation>Ближайший сосед</translation>
@@ -26027,21 +26291,6 @@ Do you want to create this directory?</source>
         <translation>Ланцош (чёткое)</translation>
     </message>
     <message>
-        <source>Automatic</source>
-        <comment>DisplayExclusiveFullscreenControl</comment>
-        <translation>Авто</translation>
-    </message>
-    <message>
-        <source>Disallowed</source>
-        <comment>DisplayExclusiveFullscreenControl</comment>
-        <translation>Запрещено</translation>
-    </message>
-    <message>
-        <source>Allowed</source>
-        <comment>DisplayExclusiveFullscreenControl</comment>
-        <translation>Разрешено</translation>
-    </message>
-    <message>
         <source>Screen Resolution</source>
         <comment>DisplayScreenshotMode</comment>
         <translation>Разрешение экрана</translation>
@@ -26054,7 +26303,7 @@ Do you want to create this directory?</source>
     <message>
         <source>Internal Resolution (Aspect Uncorrected)</source>
         <comment>DisplayScreenshotMode</comment>
-        <translation>Внутреннее разрешение (без коррекции пропорций)</translation>
+        <translation>Внутреннее разрешение (без исправления пропорций)</translation>
     </message>
     <message>
         <source>PNG</source>
@@ -26209,7 +26458,7 @@ Do you want to create this directory?</source>
     <message>
         <source>Maximum (Safer)</source>
         <comment>CDROMReadSpeedup</comment>
-        <translation>Максимум (безопасней)</translation>
+        <translation>Максимум (безопаснее)</translation>
     </message>
     <message>
         <source>None (Double Speed)</source>
@@ -26339,7 +26588,7 @@ Do you want to create this directory?</source>
     <message>
         <source>Null (No Output)</source>
         <comment>AudioBackend</comment>
-        <translation>Пусто (без вывода)</translation>
+        <translation>Null (без вывода)</translation>
     </message>
     <message>
         <source>Cubeb</source>
@@ -26407,6 +26656,11 @@ Do you want to create this directory?</source>
         <translation>Буфер глубины и коррекция текстур</translation>
     </message>
     <message>
+        <source>Edge-Directed</source>
+        <comment>DisplayScalingMode</comment>
+        <translation>По направлениям границ</translation>
+    </message>
+    <message>
         <source>Automatic</source>
         <comment>SettingOverrideMode</comment>
         <translation>Авто</translation>
@@ -26420,6 +26674,21 @@ Do you want to create this directory?</source>
         <source>Disabled</source>
         <comment>SettingOverrideMode</comment>
         <translation>Откл.</translation>
+    </message>
+    <message>
+        <source>Stereo</source>
+        <comment>AudioSurroundMode</comment>
+        <translation>Стерео</translation>
+    </message>
+    <message>
+        <source>Quadraphonic</source>
+        <comment>AudioSurroundMode</comment>
+        <translation>Четырёхканальная</translation>
+    </message>
+    <message>
+        <source>Surround (5.1)</source>
+        <comment>AudioSurroundMode</comment>
+        <translation>Объёмное звучание (5.1)</translation>
     </message>
 </context>
 <context>
@@ -26682,7 +26951,7 @@ Do you want to continue?</source>
     </message>
     <message>
         <source>BIOS Directory:</source>
-        <translation>Каталог BIOS:</translation>
+        <translation>Папка BIOS:</translation>
     </message>
     <message>
         <source>Browse...</source>
@@ -26826,7 +27095,7 @@ Do you want to continue?</source>
     </message>
     <message>
         <source>Widescreen Rendering</source>
-        <translation>Широкоэкранная отрисовка</translation>
+        <translation>Широкоэкранный рендеринг</translation>
     </message>
     <message>
         <source>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;DuckStation supports earning achievements and leaderboard tracking with RetroAchievements.&lt;/p&gt;&lt;p&gt;If you have a RetroAchievements account, you can use the form below to log in. If not, you can register by clicking the Register button below.&lt;/p&gt;&lt;p&gt;A RetroAchievements account is &lt;span style=&quot; font-weight:700;&quot;&gt;not&lt;/span&gt; required to use DuckStation.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</source>
@@ -26842,7 +27111,7 @@ Do you want to continue?</source>
     </message>
     <message>
         <source>PGXP Geometry Correction</source>
-        <translation>Корректировка геометрии PGXP</translation>
+        <translation>Коррекция геометрии PGXP</translation>
     </message>
     <message>
         <source>Dithering:</source>
@@ -26874,20 +27143,20 @@ Do you want to continue?</source>
         <translation>Настройки</translation>
     </message>
     <message>
-        <source>Enable Achievements</source>
-        <translation>Включить достижения</translation>
-    </message>
-    <message>
         <source>Enable Hardcore Mode</source>
         <translation>Включить режим &quot;Хардкор&quot;</translation>
     </message>
     <message>
         <source>View Profile...</source>
-        <translation>Просмотр профиля...</translation>
+        <translation>Открыть профиль...</translation>
     </message>
     <message>
         <source>Login...</source>
         <translation>Авторизация...</translation>
+    </message>
+    <message>
+        <source>Enable Achievement Tracking</source>
+        <translation>Включить отслеживание достижений</translation>
     </message>
     <message>
         <source>Choose the interface DuckStation should show when it starts. Desktop Mode is designed for mouse and keyboard use, while Big Picture Mode is optimized for navigation with a controller on a TV.
@@ -26899,7 +27168,7 @@ You can change this at a later time by toggling the &quot;Start In Big Picture M
     </message>
     <message>
         <source>Desktop Mode</source>
-        <translation>Режим рабочего стола</translation>
+        <translation>Стандартный режим</translation>
     </message>
     <message>
         <source>Big Picture Mode</source>
@@ -26959,7 +27228,7 @@ You can change this option at a later time by using the toolbar in Desktop Mode 
     </message>
     <message>
         <source>Complete</source>
-        <translation>Завершение</translation>
+        <translation>Завершить</translation>
     </message>
     <message>
         <source>&amp;Back</source>
@@ -27064,7 +27333,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     </message>
     <message>
         <source>Automatic Mapping Failed</source>
-        <translation>Ошибка автоматического сопоставления</translation>
+        <translation>Ошибка автонастройки</translation>
     </message>
     <message>
         <source>PGXP is not enabled. Increasing the resolution without enabling PGXP will result in visible polygon glitches.</source>
@@ -27101,7 +27370,7 @@ Token generated %2</source>
     </message>
     <message>
         <source>Do you want to install a BIOS file now?</source>
-        <translation>Хотите установить файл BIOS сейчас?</translation>
+        <translation>Установить файл BIOS сейчас?</translation>
     </message>
     <message>
         <source>Compatibility settings are not enabled. Some games may not function correctly.</source>
@@ -27117,15 +27386,15 @@ The game will likely not run properly.
 Please check the README for instructions on how to add an SBI file.
 
 Do you wish to continue?</source>
-        <translation>Вы пытаетесь запустить игру, защищенную libcrypt, без файла SBI:
+        <translation>Вы пытаетесь запустить игру с защитой LibCrypt без файла SBI:
 
 {0}: {1}
 
 Скорее всего, игра не будет работать должным образом.
 
-Пожалуйста, проверьте README для получения инструкций о том, как добавить файл SBI.
+Пожалуйста, ознакомьтесь с инструкцией по добавлению файла SBI в файле README.
 
-Вы хотите продолжить?</translation>
+Продолжить?</translation>
     </message>
     <message>
         <source>CPU Overclock</source>
@@ -27174,13 +27443,13 @@ Do you wish to continue?</source>
 Your dump is incomplete, you must add the SBI file to run this game. 
 
 The name of the SBI file must match the name of the disc image.</source>
-        <translation>Вы пытаетесь запустить игру, защищенную libcrypt, без файла SBI:
+        <translation>Вы пытаетесь запустить игру с защитой libcrypt без файла SBI:
 
 {0}: {1}
 
-Ваш дамп неполный, для запуска игры необходимо добавить файл SBI.
+Ваш дамп неполный. Для запуска игры необходимо добавить файл SBI.
 
-Имя файла SBI должно совпадать с именем образа диска.</translation>
+Имя файла SBI должно соответствовать имени образа диска.</translation>
     </message>
     <message>
         <source>Switched to sub-image {} ({}) in &apos;{}&apos;.</source>
@@ -27188,7 +27457,7 @@ The name of the SBI file must match the name of the disc image.</source>
     </message>
     <message>
         <source>CPU clock speed is set to {}% ({} / {}). This may crash games.</source>
-        <translation>Тактовая частота процессора установлена на {}% ({} / {}). Это может привести к сбою игр.</translation>
+        <translation>Частота CPU установлена на {}% ({} / {}). Это может вызывать вылеты игр.</translation>
     </message>
     <message>
         <source>Multisample anti-aliasing is enabled, some games may not render correctly.</source>
@@ -27196,7 +27465,7 @@ The name of the SBI file must match the name of the disc image.</source>
     </message>
     <message>
         <source>Round upscaled texture coordinates is enabled. This may cause rendering errors.</source>
-        <translation>Округление координат масштабированных текстур включено. Это может привести к ошибкам отрисовки.</translation>
+        <translation>Включено округление координат текстур при масштабировании. Возможны ошибки рендеринга.</translation>
     </message>
     <message>
         <source>Failed to save resume state: {}</source>
@@ -27204,7 +27473,7 @@ The name of the SBI file must match the name of the disc image.</source>
     </message>
     <message>
         <source>Cannot save state while memory card is being saved.</source>
-        <translation>Невозможно сохранить состояние во время сохранения карты памяти.</translation>
+        <translation>Невозможно сохранить состояние во время сохранения на карту памяти.</translation>
     </message>
     <message>
         <source>This save state was created with a different BIOS. This may cause stability issues.</source>
@@ -27212,16 +27481,16 @@ The name of the SBI file must match the name of the disc image.</source>
     </message>
     <message>
         <source>Save state is incompatible: minimum version is {0} but state is version {1}.</source>
-        <translation>Сохранённое состояние несовместимо: минимальная версия - {0}, но состояние - версия {1}.</translation>
+        <translation>Сохранение состояние несовместимо: минимальная версия {0}, версия состояния {1}.</translation>
     </message>
     <message>
         <source>Save state is incompatible: maximum version is {0} but state is version {1}.</source>
-        <translation>Сохранённое состояние несовместимо: максимальная версия - {0}, но состояние - версия {1}.</translation>
+        <translation>Сохранение состояния несовместимо: максимальная версия {0}, версия состояния {1}.</translation>
     </message>
     <message>
         <source>Failed to open CD image &apos;{}&apos; used by save state:
 </source>
-        <translation>Не удалось открыть образ компакт-диска &apos;{}&apos;, используемый в сохранении состояния:
+        <translation>Не удалось открыть образ диска &apos;{}&apos;, используемый сохранением состояния:
 </translation>
     </message>
     <message>
@@ -27230,15 +27499,15 @@ The name of the SBI file must match the name of the disc image.</source>
     </message>
     <message>
         <source>CD-ROM read/seek speedup is enabled. This may crash games.</source>
-        <translation>Включено ускорение чтения/поиска данных CD-ROM. Это может привести к сбоям в играх.</translation>
+        <translation>Включено ускорение чтения/поиска данных CD-ROM. Это может вызывать вылеты игр.</translation>
     </message>
     <message>
         <source>Cached interpreter is being used, this may be incompatible with some games.</source>
-        <translation>Используется кэшированный интерпретатор - возможно снижение совместимости с некоторыми играми.</translation>
+        <translation>Используется кэшированный интерпретатор - возможно снижение совместимости с играми.</translation>
     </message>
     <message>
         <source>Texture cache is enabled. This feature is experimental, some games may not render correctly.</source>
-        <translation>Кэш текстур включен. Эта функция является экспериментальной, некоторые игры могут отображаться некорректно.</translation>
+        <translation>Включен кэш текстур. Эта функция является экспериментальной, возможны ошибки рендеринга.</translation>
     </message>
     <message>
         <source>Fastmem mode is set to {}, this will reduce performance.</source>
@@ -27246,7 +27515,7 @@ The name of the SBI file must match the name of the disc image.</source>
     </message>
     <message>
         <source>Safe mode is enabled.</source>
-        <translation>Безопасный режим включен.</translation>
+        <translation>Включен безопасный режим.</translation>
     </message>
     <message>
         <source>Overclock disabled.</source>
@@ -27286,29 +27555,29 @@ The name of the SBI file must match the name of the disc image.</source>
     </message>
     <message>
         <source>There is no previous disc to switch to.</source>
-        <translation>Нет предыдущего диска, на который можно было бы переключиться.</translation>
+        <translation>Предыдущий диск для переключения отсутствует.</translation>
     </message>
     <message>
         <source>There is no next disc to switch to.</source>
-        <translation>Нет следующего диска, на который можно было бы переключиться.</translation>
+        <translation>Следующий диск для переключения отсутствует.</translation>
     </message>
     <message>
         <source>No disc found for serial {}.</source>
-        <translation>Не найден диск для серийного номера {}.</translation>
+        <translation>Не найден диск с серийным номером {}.</translation>
     </message>
     <message>
         <source>This save state was created with the following tainted options, and may be unstable.
 You must save to a memory card and reset the game to clear any effects.</source>
-        <translation>Это сохранённое состояние было создано с использованием следующих опасных настроек и может быть нестабильным.
-Чтобы устранить все последствия, необходимо сохранить игру на карту памяти и перезапустить ее.</translation>
+        <translation>Это сохранение состояния было создано с использованием следующих небезопасных настроек и может быть нестабильно.
+Сохранитесь на карту памяти и перезагрузите игру, чтобы исключить побочные эффекты.</translation>
     </message>
     <message>
         <source>PGXP Geometry Tolerance is not set to default. This may cause rendering errors.</source>
-        <translation>Допуск геометрии PGXP не установлен по умолчанию. Это может привести к ошибкам рендеринга.</translation>
+        <translation>Допуск геометрии PGXP отличается от значения по умолчанию. Возможны ошибки рендеринга.</translation>
     </message>
     <message>
         <source>Dithering set to unscaled.</source>
-        <translation>Дизеринг установлен на значение &quot;Без масштабирования&quot;.</translation>
+        <translation>Установлен дизеринг без масштабирования.</translation>
     </message>
     <message>
         <source>Memory Card Mismatch</source>
@@ -27321,23 +27590,19 @@ You must save to a memory card and reset the game to clear any effects.</source>
     </message>
     <message>
         <source>Runahead Disabled</source>
-        <translation>Опережение отключено</translation>
+        <translation>Отключено упреждение</translation>
     </message>
     <message>
         <source>Failed to allocate runahead states: {}</source>
-        <translation>Не удалось выделить память для состояний опережения: {}</translation>
+        <translation>Не удалось выделить память для состояний упреждения: {}</translation>
     </message>
     <message>
         <source>Rewind Disabled</source>
-        <translation>Перемотка назад отключена</translation>
-    </message>
-    <message>
-        <source>Failed to allocate rewind states: {}</source>
-        <translation>Не удалось выделить память для состояний перемотки назад: {}</translation>
+        <translation>Отключена обратная перемотка</translation>
     </message>
     <message>
         <source>Failed to open CD image from save state.</source>
-        <translation>Не удалось открыть образ диска из сохранённого состояния.</translation>
+        <translation>Не удалось открыть образ диска из сохранения состояния.</translation>
     </message>
     <message>
         <source>Path: {0}
@@ -27349,27 +27614,27 @@ Using current CD image, this may result in instability.</source>
     </message>
     <message>
         <source>Global Save Slot {}</source>
-        <translation>Глобальная ячейка сохранения {}</translation>
+        <translation>Глобальный слот сохранения {}</translation>
     </message>
     <message>
         <source>Save Slot {}</source>
-        <translation>Ячейка сохранения {}</translation>
+        <translation>Слот сохранения {}</translation>
     </message>
     <message>
         <source>Save States Unavailable</source>
-        <translation>Сохранённые состояния недоступны</translation>
+        <translation>Сохранения состояний недоступны</translation>
     </message>
     <message>
         <source>Save states require a disc inserted with a valid serial.</source>
-        <translation>Сохранённые состояния требуют вставленный диск с действительным серийным номером.</translation>
+        <translation>Для сохранений состояния требуется вставить диск с правильным серийным номером.</translation>
     </message>
     <message>
         <source>No save state found in slot {}.</source>
-        <translation>Не найдено сохранённое состояние в ячейке {}.</translation>
+        <translation>Не сохранения состояния в слоте {}.</translation>
     </message>
     <message>
         <source>Loaded save state from {}.</source>
-        <translation>Загружено сохранённое состояние из {}.</translation>
+        <translation>Загружено сохранение состояние из {}.</translation>
     </message>
     <message>
         <source>Failed to load state from {0}:
@@ -27397,7 +27662,7 @@ Using current CD image, this may result in instability.</source>
     </message>
     <message>
         <source>Failed to allow screensaver</source>
-        <translation>Не удалось включить заставку</translation>
+        <translation>Не удалось включить заставку экрана</translation>
     </message>
     <message>
         <source>Slot {}: {}</source>
@@ -27409,7 +27674,7 @@ Using current CD image, this may result in instability.</source>
     </message>
     <message>
         <source>Memory Card Slot {}</source>
-        <translation>Ячейка карты памяти {}</translation>
+        <translation>Слот карты памяти {}</translation>
     </message>
     <message>
         <source>Physical Disc</source>
@@ -27429,27 +27694,27 @@ Using current CD image, this may result in instability.</source>
     </message>
     <message>
         <source>2MB VRAM disabled.</source>
-        <translation>Отключено 2 МБ видеопамяти.</translation>
+        <translation>2 МБ видеопамяти отключено.</translation>
     </message>
     <message>
         <source>Texture filtering disabled.</source>
-        <translation>Фильтрация текстур отключена.</translation>
+        <translation>Отключена фильтрация текстур.</translation>
     </message>
     <message>
         <source>Wireframe rendering disabled.</source>
-        <translation>Каркасная отрисовка отключена.</translation>
+        <translation>Отключен каркасный режим.</translation>
     </message>
     <message>
         <source>Textures enabled.</source>
-        <translation>Текстуры включены.</translation>
+        <translation>Включены текстуры.</translation>
     </message>
     <message>
         <source>Vertex lighting enabled.</source>
-        <translation>Вершинное освещение включено.</translation>
+        <translation>Включено освещение вершин.</translation>
     </message>
     <message>
         <source>Downsampling disabled.</source>
-        <translation>Понижение разрешения отключено.</translation>
+        <translation>Даунсэмплинг отключен.</translation>
     </message>
     <message>
         <source>Interlaced rendering enabled.</source>
@@ -27457,11 +27722,11 @@ Using current CD image, this may result in instability.</source>
     </message>
     <message>
         <source>Video timings set to default.</source>
-        <translation>Тайминги видео установлены по умолчанию.</translation>
+        <translation>Установлены тайминги видео по умолчанию.</translation>
     </message>
     <message>
         <source>Widescreen rendering disabled.</source>
-        <translation>Широкоэкранная отрисовка отключена.</translation>
+        <translation>Отключен широкоэкранный рендеринг.</translation>
     </message>
     <message>
         <source>PGXP disabled.</source>
@@ -27469,11 +27734,15 @@ Using current CD image, this may result in instability.</source>
     </message>
     <message>
         <source>Texture modulation cropping disabled.</source>
-        <translation>Отключена «Обрезка с модуляцией текстуры».</translation>
+        <translation>Отключено сжатие модуляции текстур.</translation>
     </message>
     <message>
         <source>GPU texture cache disabled.</source>
         <translation>Текстурный кэш ГП отключен.</translation>
+    </message>
+    <message>
+        <source>FMV deblocking disabled.</source>
+        <translation>Отключен деблокинг FMV.</translation>
     </message>
     <message>
         <source>FMV chroma smoothing disabled.</source>
@@ -27481,23 +27750,27 @@ Using current CD image, this may result in instability.</source>
     </message>
     <message>
         <source>CD-ROM read speedup disabled.</source>
-        <translation>Ускорение чтения дисковода отключено.</translation>
+        <translation>Отключено ускорение чтения CD-ROM.</translation>
     </message>
     <message>
         <source>CD-ROM seek speedup disabled.</source>
-        <translation>Ускорение поиска на дисководе отключено.</translation>
+        <translation>Отключено ускорение поиска CD-ROM.</translation>
     </message>
     <message>
         <source>Mute CD-ROM audio disabled.</source>
         <translation>Звук CD-ROM отключен.</translation>
     </message>
     <message>
+        <source>CD-ROM audio volume reset.</source>
+        <translation>Сброс громкости CD-аудио.</translation>
+    </message>
+    <message>
         <source>VRAM write texture replacements disabled.</source>
-        <translation>Замена текстур записи в VRAM отключена.</translation>
+        <translation>Замена записей в VRAM отключена.</translation>
     </message>
     <message>
         <source>Use old MDEC routines disabled.</source>
-        <translation>Использовать старые процедуры MDEC отключено.</translation>
+        <translation>Отключены старые алгоритмы MDEC.</translation>
     </message>
     <message>
         <source>PIO device removed.</source>
@@ -27525,15 +27798,19 @@ Using current CD image, this may result in instability.</source>
     </message>
     <message>
         <source>CD-ROM SubQ Skew is enabled. This will break games.</source>
-        <translation>Включено CD-ROM SubQ Skew. Это нарушит работу игр.</translation>
+        <translation>Включено смещение SubQ CD-ROM. Это нарушит работу игр.</translation>
     </message>
     <message>
         <source>One or more unsafe settings is enabled.</source>
-        <translation>Включена одна или несколько небезопасных настроек.</translation>
+        <translation>Активирована одна или несколько небезопасных настроек.</translation>
     </message>
     <message>
         <source>Rewind buffer size is too small to hold a single save state.</source>
         <translation>Буфер перемотки назад слишком мал, чтобы вместить хотя бы одно сохранение состояния.</translation>
+    </message>
+    <message>
+        <source>Rewind/Runahead Disabled</source>
+        <translation>Отключена обратная перемотка/упреждение</translation>
     </message>
     <message>
         <source>Failed to load rewind state</source>
@@ -27563,7 +27840,7 @@ Using current CD image, this may result in instability.</source>
     </message>
     <message>
         <source>Failed to change GPU dump: {}</source>
-        <translation>Не удалось изменить дамп ГП: {}</translation>
+        <translation>Не удалось изменить дамп GPU: {}</translation>
     </message>
     <message>
         <source>capturing audio and video</source>
@@ -27600,7 +27877,7 @@ Using current CD image, this may result in instability.</source>
     </message>
     <message>
         <source>Failed to create media capture: {0}</source>
-        <translation>Не удалось сделать запись мультимедиа: {0}</translation>
+        <translation>Не удалось выполнить захват медиа: {0}</translation>
     </message>
     <message>
         <source>Starting {0} to &apos;{1}&apos;.</source>
@@ -27617,8 +27894,8 @@ Using current CD image, this may result in instability.</source>
     <message>
         <source>Cannot use per-game memory card without a disc.
 Using shared card instead.</source>
-        <translation>Невозможно использовать игровую карту памяти без диска.
-Вместо этого используется общая карта.</translation>
+        <translation>Невозможно использовать отдельную карту памяти для игры без диска.
+Переключение на общую карту.</translation>
     </message>
     <message>
         <source>Failed to create render device:
@@ -27643,14 +27920,6 @@ For legal reasons, you must obtain a BIOS from an actual PS1/PS2 unit that you o
 Для запуска DuckStation требуется BIOS PS1 или PS2.
 
 По юридическим причинам вы должны получить BIOS с настоящей консоли PS1/PS2, которой вы владеете (заимствование не считается).</translation>
-    </message>
-    <message>
-        <source>Rewind has been disabled.</source>
-        <translation>Перемотка назад отключена.</translation>
-    </message>
-    <message>
-        <source>Rewind and runahead cannot be used at the same time.</source>
-        <translation>Перемотку назад и опережение нельзя использовать одновременно.</translation>
     </message>
     <message>
         <source>Expanded RAM</source>
@@ -27701,7 +27970,7 @@ For legal reasons, you must obtain a BIOS from an actual PS1/PS2 unit that you o
     </message>
     <message>
         <source>Texture Dumping Mode</source>
-        <translation>Режим дампа текстур</translation>
+        <translation>Режим выгрузки текстур</translation>
     </message>
     <message>
         <source>Reduces palettes to the colors that are used, reducing duplication and improving replacement reliability for 8-bit textures in some games, such as Metal Gear Solid.</source>
@@ -27713,15 +27982,15 @@ For legal reasons, you must obtain a BIOS from an actual PS1/PS2 unit that you o
     </message>
     <message>
         <source>Dump Texture Pages</source>
-        <translation>Дамп страниц текстур</translation>
+        <translation>Выгружать страницы текстур</translation>
     </message>
     <message>
         <source>Dumps direct (16-bit) textures, which are mostly used for FMVs and post-processing. Leaving this off reduces garbage dumps, but some games require it.</source>
-        <translation>Сохраняет прямые (16-битные) текстуры, которые чаще всего используются для видеозаставок и постобработки. Оставьте выключенным, чтобы уменьшить количество мусорных дампов, но некоторым играм требуется включение этого параметра.</translation>
+        <translation>Сохраняет прямые (16-битные) текстуры, которые чаще всего используются для видеороликов и постобработки. Оставьте выключенным, чтобы уменьшить количество мусорных дампов, но некоторым играм требуется включение этого параметра.</translation>
     </message>
     <message>
         <source>Dump C16 Textures</source>
-        <translation>Дамп текстур C16</translation>
+        <translation>Выгружать текстуры C16</translation>
     </message>
     <message>
         <source>Dumps and replaces whole 256x256 texture pages instead of the regions that are drawn. Only applies in page mode.</source>
@@ -27729,11 +27998,11 @@ For legal reasons, you must obtain a BIOS from an actual PS1/PS2 unit that you o
     </message>
     <message>
         <source>Dump Full Texture Pages</source>
-        <translation>Дамп страниц с полными текстурами</translation>
+        <translation>Выгружать полные страницы текстур</translation>
     </message>
     <message>
         <source>The texture dumping system can either operate in page mode, or write-tracking mode. Replacements can be loaded from either dump method.</source>
-        <translation>Система дампа текстур может работать либо в страничном режиме, либо в режиме отслеживания записи. Замены можно загрузить любым методом дампа.</translation>
+        <translation>Система выгрузки текстур может работать либо в страничном режиме, либо в режиме отслеживания записи. Загрузка заменяемых текстур поддерживается с любым методом дампа.</translation>
     </message>
     <message>
         <source>Write Tracking Options</source>
@@ -27781,7 +28050,7 @@ For legal reasons, you must obtain a BIOS from an actual PS1/PS2 unit that you o
     </message>
     <message>
         <source>Texture Dumping Options</source>
-        <translation>Параметры дампа текстур</translation>
+        <translation>Параметры выгрузки текстур</translation>
     </message>
     <message>
         <source>Dump Size Threshold:</source>
@@ -27793,11 +28062,11 @@ For legal reasons, you must obtain a BIOS from an actual PS1/PS2 unit that you o
     </message>
     <message>
         <source>Set Alpha Channel</source>
-        <translation>Установить альфа-канал</translation>
+        <translation>Задавать альфа-канал</translation>
     </message>
     <message>
         <source>Determines the minimum size of a texture that will be dumped. Textures with a size smaller than this value will be ignored.</source>
-        <translation>Определяет минимальный размер текстуры, которая будет выгружена. Текстуры размером меньше этого значения будут игнорироваться.</translation>
+        <translation>Определяет минимальный размер выгружаемых текстур. Текстуры меньше указанного значения игнорируются.</translation>
     </message>
     <message>
         <source>Background Dumping Options</source>
@@ -27809,7 +28078,7 @@ For legal reasons, you must obtain a BIOS from an actual PS1/PS2 unit that you o
     </message>
     <message>
         <source>Determines the minimum size of a VRAM write that will be dumped, in background dumping mode. Uploads smaller than this size will be ignored.</source>
-        <translation>Определяет минимальный размер записи VRAM, которая будет выгружена в фоновом режиме дампа. Загрузки меньшего размера будут игнорироваться.</translation>
+        <translation>Определяет минимальный размер сохраняемых записей в VRAM в режиме дампа фоновых текстур. Загрузки меньше указанного значения игнорируются.</translation>
     </message>
     <message>
         <source>Export...</source>
