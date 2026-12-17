@@ -66235,6 +66235,8 @@ SLPM-87007:
   saveName: "G.T.A - Grand Theft Auto (Japan)"
   controllers:
     - DigitalController
+  traits:
+    - ResetSPUOnGameStart # Doesn't initialize SPU, shell reverb loops.
   codes:
     - SLPM-87007
     - SLPS-01554
@@ -70954,6 +70956,8 @@ SLES-00032:
   saveName: "Grand Theft Auto (Europe) (En,Fr,De,It)"
   controllers:
     - DigitalController
+  traits:
+    - ResetSPUOnGameStart # Doesn't initialize SPU, shell reverb loops.
   metadata:
     publisher: "Rockstar Games"
     developer: "DMA Design"
@@ -70979,6 +70983,8 @@ SLUS-00106:
     versionTested: "0.1-1308-g622e50fa"
   controllers:
     - DigitalController
+  traits:
+    - ResetSPUOnGameStart # Doesn't initialize SPU, shell reverb loops.
   metadata:
     publisher: "Take 2 Interactive, Inc"
     developer: "Visual Sciences Ltd. / DMA Design"
