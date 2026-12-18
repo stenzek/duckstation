@@ -1164,15 +1164,17 @@ void FullscreenUI::StartChangeDiscFromFile(bool return_to_game)
           {
             OpenInfoMessageDialog(0, ICON_EMOJI_NO_ENTRY_SIGN, FSUI_STR("Error"),
                                   fmt::format(FSUI_FSTR("{} is not a valid disc image."), Path::GetFileName(path)));
-            if (return_to_game)
-              UnpauseForMenuClose();
           }
           else
           {
             Host::RunOnCoreThread([path]() { System::InsertMedia(path.c_str()); });
-            ClosePauseMenuImmediately();
+            if (!return_to_game)
+              ClosePauseMenuImmediately();
           }
         }
+
+        if (return_to_game)
+          UnpauseForMenuClose();
       });
     });
 
@@ -1240,20 +1242,23 @@ void FullscreenUI::BeginChangeDiscOnCoreThread(bool return_to_game)
           else if (index > 0)
           {
             ConfirmWithSafetyCheck(
-              FSUI_STR("change disc"), false, [entry = std::move(entries[index - 1])](bool result) {
+              FSUI_STR("change disc"), false, [entry = std::move(entries[index - 1]), return_to_game](bool result) {
                 if (result)
                 {
                   Host::RunOnCoreThread([path = entry.path, subimage_index = entry.subimage_index]() {
                     System::InsertMedia(path.c_str(), subimage_index);
                   });
-                  ClosePauseMenuImmediately();
+                  if (!return_to_game)
+                    ClosePauseMenuImmediately();
                 }
+
+                if (return_to_game)
+                  UnpauseForMenuClose();
               });
           }
-          else
+          else if (return_to_game)
           {
-            if (return_to_game)
-              UnpauseForMenuClose();
+            UnpauseForMenuClose();
           }
         });
       UpdateRunIdleState();
