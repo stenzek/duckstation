@@ -44,6 +44,12 @@ static void SetGameListSortColumn(GameList::Column column);
 static void HandleGameListActivate(const GameList::Entry* entry);
 static void HandleGameListOptions(const GameList::Entry* entry);
 static void HandleSelectDiscForDiscSet(const GameDatabase::DiscSetEntry* dsentry);
+static void ToggleGameListFavorite(const std::string& entry_path);
+static void OpenGameListCategoriesDialog(std::string entry_path);
+static void OpenGameListNewCategoryDialog(std::string entry_path);
+static void OpenGameListCategoryFilterDialog();
+static u32 GetGameListCategoryFilterIndex();
+static void DrawGameListFavoriteStar(ImDrawList* dl, const ImRect& rect, float size, const ImVec2& align, float margin);
 static void PopulateGameListEntryList();
 static TinyString GetGameListReleaseYear(const GameList::Entry* entry);
 static SmallString GetGameListAchievementsText(const GameList::Entry* entry);
@@ -88,6 +94,8 @@ struct GameListLocals
   bool sort_reversed = GameList::DEFAULT_SORT_REVERSED;
   bool localized_titles = GameList::DEFAULT_LOCALIZED_TITLES;
   bool merge_disc_sets = GameList::DEFAULT_MERGE_DISC_SETS;
+  bool favorites_first = GameList::DEFAULT_FAVORITES_FIRST;
+  std::string category_filter; // by name, since category indices are reassigned when the list is refreshed
   GameListView view = DEFAULT_GAME_LIST_VIEW;
   bool carousel_caught = false;
   s32 carousel_index = 0;
@@ -241,6 +249,7 @@ void FullscreenUI::DoSetCoverImage(std::string source_path, std::string existing
 void FullscreenUI::PopulateGameListEntryList()
 {
   const std::string_view string_filter = s_game_list_locals.game_list_search_string;
+  const u32 category_filter = GetGameListCategoryFilterIndex();
 
   s_game_list_locals.game_list_sorted_entries.clear();
   s_game_list_locals.game_list_sorted_entries.reserve(GameList::GetEntryCount());
@@ -257,6 +266,9 @@ void FullscreenUI::PopulateGameListEntryList()
         continue;
     }
 
+    if (category_filter != GameList::MAX_CATEGORIES && !entry.IsInCategory(category_filter))
+      continue;
+
     if (!string_filter.empty())
     {
       if (!((!entry.IsDiscSet() && StringUtil::ContainsNoCase(entry.path, string_filter)) ||
@@ -271,11 +283,11 @@ void FullscreenUI::PopulateGameListEntryList()
     s_game_list_locals.game_list_sorted_entries.push_back(&entry);
   }
 
-  std::ranges::sort(s_game_list_locals.game_list_sorted_entries, [](const GameList::Entry* lhs,
-                                                                    const GameList::Entry* rhs) {
-    return GameList::CompareEntryLessThan(s_game_list_locals.sort_reversed ? rhs : lhs,
-                                          s_game_list_locals.sort_reversed ? lhs : rhs, s_game_list_locals.sort_column);
-  });
+  std::ranges::sort(
+    s_game_list_locals.game_list_sorted_entries, [](const GameList::Entry* lhs, const GameList::Entry* rhs) {
+      return GameList::CompareEntryLessThan(lhs, rhs, s_game_list_locals.sort_column,
+                                            s_game_list_locals.favorites_first, s_game_list_locals.sort_reversed);
+    });
 }
 
 void FullscreenUI::DrawGameListWindow()
@@ -341,6 +353,18 @@ void FullscreenUI::DrawGameListWindow()
     const float sort_left =
       window->WorkRect.Max.x - MeasurePill(sort_label, pill_height, UIStyle.MediumFontSize, UIStyle.BoldFontWeight).x;
 
+    // category filter, left of the sort order
+    const u32 category_filter = GetGameListCategoryFilterIndex();
+    const SmallString category_label =
+      (category_filter == GameList::MAX_CATEGORIES) ?
+        SmallString::from_format("{}  {}", GetInputHint(ICON_PF_LEFT_ANALOG_CLICK, ICON_PF_F7),
+                                 FSUI_VSTR("All Games")) :
+        SmallString::from_format("{}  {} {}", GetInputHint(ICON_PF_LEFT_ANALOG_CLICK, ICON_PF_F7),
+                                 (category_filter == GameList::FAVORITES_CATEGORY) ? ICON_FA_STAR : ICON_FA_TAG,
+                                 GameList::GetCategoryDisplayName(category_filter));
+    const float category_left =
+      sort_left - spacing - MeasurePill(category_label, pill_height, UIStyle.MediumFontSize, UIStyle.BoldFontWeight).x;
+
     // stays open while focused or filtering, progress is linear so that reversing part way through doesn't jump
     static constexpr float SEARCH_ANIMATION_TIME = 0.1f;
     const ImGuiID search_id = window->GetID("##game_list_search");
@@ -358,12 +382,12 @@ void FullscreenUI::DrawGameListWindow()
 
     // shrinks if it would run into the view pills
     const float search_expanded_width =
-      std::max(search_collapsed_width, std::min(LayoutScale(250.0f), sort_left - pills_right - spacing * 3.0f));
+      std::max(search_collapsed_width, std::min(LayoutScale(250.0f), category_left - pills_right - spacing * 3.0f));
 
     // whole pixels, otherwise the right edge shimmers while animating
     const float search_width =
       ImCeil(std::lerp(search_collapsed_width, search_expanded_width, Easing::OutExpo(search_progress)));
-    const float search_x = sort_left - spacing - search_width;
+    const float search_x = category_left - spacing - search_width;
 
     ImGui::NewLine();
     ImGui::SetCursorScreenPos(ImVec2(sort_left, window->Pos.y + ImFloor((heading_size.y - pill_height) * 0.5f)));
@@ -385,6 +409,15 @@ void FullscreenUI::DrawGameListWindow()
 
                          CloseCurrentDialog();
                        });
+    }
+
+    ImGui::SetCursorScreenPos(ImVec2(category_left, window->Pos.y + ImFloor((heading_size.y - pill_height) * 0.5f)));
+    bool category_hovered;
+    if (PillButton(window->GetID("category"), category_label, pill_height,
+                   ImGui::GetColorU32(UIStyle.SurfaceRaisedColor), ImGui::GetColorU32(UIStyle.MutedTextColor), 0,
+                   &category_hovered))
+    {
+      OpenGameListCategoryFilterDialog();
     }
 
     ImGui::PushStyleVar(ImGuiStyleVar_FramePadding, search_padding);
@@ -510,6 +543,11 @@ void FullscreenUI::DrawGameListWindow()
         Host::CommitBaseSettingChanges();
       }
     }
+    else if (ImGui::IsKeyPressed(ImGuiKey_GamepadL3, false) || ImGui::IsKeyPressed(ImGuiKey_F7, false))
+    {
+      EnqueueSoundEffect(SFX_NAV_ACTIVATE);
+      OpenGameListCategoryFilterDialog();
+    }
     else if (ImGui::IsKeyPressed(ImGuiKey_GamepadBack, false) || ImGui::IsKeyPressed(ImGuiKey_F2, false))
     {
       EnqueueSoundEffect(SFX_NAV_BACK);
@@ -618,8 +656,10 @@ void FullscreenUI::DrawGameList(const ImVec2& heading_size)
       const std::string_view title = entry->GetDisplayTitle(s_game_list_locals.localized_titles);
       if (show_images)
       {
-        DrawGameListIcon(entry, title, dl, ImRect(bb.Min, bb.Min + ImVec2(row_height, row_height)),
-                         IM_COL32(255, 255, 255, 255));
+        const ImRect icon_rect(bb.Min, bb.Min + ImVec2(row_height, row_height));
+        DrawGameListIcon(entry, title, dl, icon_rect, IM_COL32(255, 255, 255, 255));
+        if (entry->IsFavorite())
+          DrawGameListFavoriteStar(dl, icon_rect, row_height * 0.5f, ImVec2(1.0f, 1.0f), 0.0f);
       }
 
       const TinyString last_played = Host::FormatRelativeDate(entry->last_played_time, false, true);
@@ -1007,6 +1047,12 @@ void FullscreenUI::DrawGameGrid(const ImVec2& heading_size)
       DrawGameListCover(entry, false, false, false, s_game_list_locals.localized_titles, dl,
                         ImRect(bb.Min, bb.Min + image_size));
 
+      if (entry->IsFavorite())
+      {
+        DrawGameListFavoriteStar(dl, ImRect(bb.Min, bb.Min + image_size), image_size.x * 0.15f, ImVec2(1.0f, 0.0f),
+                                 image_size.x * 0.04f);
+      }
+
       if (s_game_list_locals.show_trophy_icons)
       {
         GPUTexture* const cover_trophy = GetGameListCoverTrophy(entry, image_size);
@@ -1356,6 +1402,14 @@ void FullscreenUI::DrawGameCarousel(const ImVec2& heading_size)
     HandleGameListOptions(selected_entry);
   }
 
+  // Favorite star on the centre cover, once it's settled.
+  if (selected_entry->IsFavorite() && std::abs(static_cast<float>(index) - position) < 0.05f &&
+      cover_rects[draw_count - 1].Min.x < cover_rects[draw_count - 1].Max.x)
+  {
+    const ImRect& rect = cover_rects[draw_count - 1];
+    DrawGameListFavoriteStar(dl, rect, rect.GetWidth() * 0.12f, ImVec2(1.0f, 0.0f), rect.GetWidth() * 0.04f);
+  }
+
   // Trophy icon on the centre cover, once it's settled.
   if (s_game_list_locals.show_trophy_icons && std::abs(static_cast<float>(index) - position) < 0.05f &&
       cover_rects[draw_count - 1].Min.x < cover_rects[draw_count - 1].Max.x)
@@ -1547,11 +1601,15 @@ void FullscreenUI::HandleGameListOptions(const GameList::Entry* entry)
       {FSUI_ICONSTR(ICON_FA_WRENCH, "Game Properties"), false},
       {FSUI_ICONSTR(ICON_FA_IMAGE, "Set Cover Image"), false},
       {FSUI_ICONSTR(ICON_FA_COMPACT_DISC, "Select Disc"), false},
+      {entry->IsFavorite() ? FSUI_ICONSTR(ICON_FA_STAR, "Remove From Favorites") :
+                             FSUI_ICONSTR(ICON_FA_STAR, "Add To Favorites"),
+       false},
+      {FSUI_ICONSTR(ICON_FA_TAGS, "Categories"), false},
     };
 
     const GameDatabase::DiscSetEntry* dsentry = entry->dbentry->disc_set;
     OpenChoiceDialog(entry->GetDisplayTitle(s_game_list_locals.localized_titles), false, std::move(options),
-                     [dsentry](s32 index, const std::string& title, bool checked) mutable {
+                     [dsentry, entry_path = entry->path](s32 index, const std::string& title, bool checked) mutable {
                        switch (index)
                        {
                          case 0: // Open Game Properties
@@ -1570,6 +1628,12 @@ void FullscreenUI::HandleGameListOptions(const GameList::Entry* entry)
                          case 2: // Select Disc
                            HandleSelectDiscForDiscSet(dsentry);
                            break;
+                         case 3: // Add To/Remove From Favorites
+                           ToggleGameListFavorite(entry_path);
+                           break;
+                         case 4: // Categories
+                           OpenGameListCategoriesDialog(std::move(entry_path));
+                           break;
                          default:
                            break;
                        }
@@ -1587,6 +1651,10 @@ void FullscreenUI::HandleGameListOptions(const GameList::Entry* entry)
       {FSUI_ICONSTR(ICON_FA_BOLT, "Fast Boot"), false},
       {FSUI_ICONSTR(ICON_FA_HOURGLASS, "Slow Boot"), false},
       {FSUI_ICONSTR(ICON_FA_DELETE_LEFT, "Reset Play Time"), false},
+      {entry->IsFavorite() ? FSUI_ICONSTR(ICON_FA_STAR, "Remove From Favorites") :
+                             FSUI_ICONSTR(ICON_FA_STAR, "Add To Favorites"),
+       false},
+      {FSUI_ICONSTR(ICON_FA_TAGS, "Categories"), false},
     };
 
     OpenChoiceDialog(entry->GetDisplayTitle(s_game_list_locals.localized_titles), false, std::move(options),
@@ -1623,6 +1691,12 @@ void FullscreenUI::HandleGameListOptions(const GameList::Entry* entry)
                          case 8: // Reset Play Time
                            GameList::ClearPlayedTimeForSerial(entry_serial);
                            break;
+                         case 9: // Add To/Remove From Favorites
+                           ToggleGameListFavorite(entry_path);
+                           break;
+                         case 10: // Categories
+                           OpenGameListCategoriesDialog(std::move(entry_path));
+                           break;
                          default:
                            break;
                        }
@@ -1636,6 +1710,10 @@ void FullscreenUI::HandleGameListOptions(const GameList::Entry* entry)
       {FSUI_ICONSTR(ICON_FA_COMPACT_DISC, "Default Boot"), false},
       {FSUI_ICONSTR(ICON_FA_BOLT, "Fast Boot"), false},
       {FSUI_ICONSTR(ICON_FA_HOURGLASS, "Slow Boot"), false},
+      {entry->IsFavorite() ? FSUI_ICONSTR(ICON_FA_STAR, "Remove From Favorites") :
+                             FSUI_ICONSTR(ICON_FA_STAR, "Add To Favorites"),
+       false},
+      {FSUI_ICONSTR(ICON_FA_TAGS, "Categories"), false},
     };
 
     OpenChoiceDialog(entry->GetDisplayTitle(s_game_list_locals.localized_titles), false, std::move(options),
@@ -1657,11 +1735,149 @@ void FullscreenUI::HandleGameListOptions(const GameList::Entry* entry)
                          case 4: // Slow Boot
                            DoStartPath(entry_path, {}, false);
                            break;
+                         case 5: // Add To/Remove From Favorites
+                           ToggleGameListFavorite(entry_path);
+                           break;
+                         case 6: // Categories
+                           OpenGameListCategoriesDialog(std::move(entry_path));
+                           break;
                          default:
                            break;
                        }
                      });
   }
+}
+
+void FullscreenUI::ToggleGameListFavorite(const std::string& entry_path)
+{
+  bool is_favorite;
+  {
+    const auto lock = GameList::GetLock();
+    const GameList::Entry* entry = GameList::GetEntryForPath(entry_path);
+    if (!entry)
+      return;
+
+    is_favorite = entry->IsFavorite();
+  }
+
+  GameList::SetCategoryForPath(entry_path, GameList::FAVORITES_CATEGORY, !is_favorite);
+}
+
+void FullscreenUI::OpenGameListCategoriesDialog(std::string entry_path)
+{
+  ChoiceDialogOptions options;
+  std::vector<std::string> names;
+  {
+    const auto lock = GameList::GetLock();
+    const GameList::Entry* entry = GameList::GetEntryForPath(entry_path);
+    if (!entry)
+      return;
+
+    const std::vector<std::string>& categories = GameList::GetCategoryNames();
+    for (u32 i = 0; i < static_cast<u32>(categories.size()); i++)
+    {
+      if (i == GameList::FAVORITES_CATEGORY)
+        continue;
+
+      options.emplace_back(categories[i], entry->IsInCategory(i));
+      names.push_back(categories[i]);
+    }
+  }
+
+  // nothing to pick from yet
+  if (names.empty())
+  {
+    OpenGameListNewCategoryDialog(std::move(entry_path));
+    return;
+  }
+
+  options.emplace_back(FSUI_ICONSTR(ICON_FA_PLUS, "New Category"), false);
+  OpenChoiceDialog(FSUI_ICONVSTR(ICON_FA_TAGS, "Categories"), true, std::move(options),
+                   [entry_path = std::move(entry_path), names = std::move(names)](s32 index, const std::string& title,
+                                                                                  bool checked) mutable {
+                     if (index < 0)
+                       return;
+
+                     if (static_cast<size_t>(index) < names.size())
+                     {
+                       GameList::SetCategoryForPath(entry_path, names[index], checked);
+                       return;
+                     }
+
+                     CloseCurrentDialog();
+                     OpenGameListNewCategoryDialog(std::move(entry_path));
+                   });
+}
+
+void FullscreenUI::OpenGameListNewCategoryDialog(std::string entry_path)
+{
+  OpenInputStringDialog(FSUI_ICONSTR(ICON_FA_TAGS, "New Category"),
+                        FSUI_STR("Enter the name of the new category for this game."), FSUI_STR("Name:"),
+                        FSUI_ICONSTR(ICON_FA_CHECK, "Create"), std::string(),
+                        [entry_path = std::move(entry_path)](std::string name) {
+                          StringUtil::StripWhitespace(&name);
+                          if (!name.empty())
+                            GameList::SetCategoryForPath(entry_path, name, true);
+                        });
+}
+
+void FullscreenUI::OpenGameListCategoryFilterDialog()
+{
+  const u32 current = GetGameListCategoryFilterIndex();
+
+  ChoiceDialogOptions options;
+  std::vector<std::string> names;
+  options.emplace_back(FSUI_STR("All Games"), current == GameList::MAX_CATEGORIES);
+  names.emplace_back();
+  {
+    const auto lock = GameList::GetLock();
+    const std::vector<std::string>& categories = GameList::GetCategoryNames();
+    for (u32 i = 0; i < static_cast<u32>(categories.size()); i++)
+    {
+      options.emplace_back(GameList::GetCategoryDisplayName(i), current == i);
+      names.push_back(categories[i]);
+    }
+  }
+
+  OpenChoiceDialog(FSUI_ICONVSTR(ICON_FA_TAGS, "Show Category"), false, std::move(options),
+                   [names = std::move(names)](s32 index, const std::string& title, bool checked) {
+                     if (index < 0)
+                       return;
+
+                     s_game_list_locals.category_filter = names[index];
+                     QueueResetFocus(FocusResetType::Other);
+                   });
+}
+
+u32 FullscreenUI::GetGameListCategoryFilterIndex()
+{
+  if (s_game_list_locals.category_filter.empty())
+    return GameList::MAX_CATEGORIES;
+
+  // categories that no longer exist show everything
+  const auto lock = GameList::GetLock();
+  const std::vector<std::string>& categories = GameList::GetCategoryNames();
+  const auto it = std::ranges::find(categories, s_game_list_locals.category_filter);
+  if (it == categories.end())
+    return GameList::MAX_CATEGORIES;
+
+  return static_cast<u32>(std::distance(categories.begin(), it));
+}
+
+void FullscreenUI::DrawGameListFavoriteStar(ImDrawList* dl, const ImRect& rect, float size, const ImVec2& align,
+                                            float margin)
+{
+  const u32 pixel_size = static_cast<u32>(size);
+  GPUTexture* const texture = GetCachedTextureAsync("images/favorite-star.svg", pixel_size, pixel_size);
+
+  // don't draw the placeholder while it's loading
+  if (texture == GetPlaceholderTexture())
+    return;
+
+  const ImVec2 star_size(static_cast<float>(pixel_size), static_cast<float>(pixel_size));
+  const ImVec2 pos =
+    ImFloor(ImLerp(rect.Min + ImVec2(margin, margin), rect.Max - ImVec2(margin, margin) - star_size, align));
+  dl->AddImage(texture, pos, pos + star_size);
 }
 
 void FullscreenUI::HandleSelectDiscForDiscSet(const GameDatabase::DiscSetEntry* dsentry)
@@ -1744,6 +1960,8 @@ void FullscreenUI::ReloadGameListSettings()
     GameList::UI_SECTION_NAME, GameList::SETTING_KEY_LOCALIZED_TITLES, GameList::DEFAULT_LOCALIZED_TITLES);
   s_game_list_locals.merge_disc_sets = Core::GetBaseBoolSettingValue(
     GameList::UI_SECTION_NAME, GameList::SETTING_KEY_MERGE_DISC_SETS, GameList::DEFAULT_MERGE_DISC_SETS);
+  s_game_list_locals.favorites_first = Core::GetBaseBoolSettingValue(
+    GameList::UI_SECTION_NAME, GameList::SETTING_KEY_FAVORITES_FIRST, GameList::DEFAULT_FAVORITES_FIRST);
   s_game_list_locals.view = ParseGameListViewName(Core::GetBaseStringSettingValue(
                                                     GameList::UI_SECTION_NAME, GameList::SETTING_KEY_FULLSCREENUI_VIEW))
                               .value_or(DEFAULT_GAME_LIST_VIEW);

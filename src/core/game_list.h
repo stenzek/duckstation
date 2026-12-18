@@ -154,8 +154,7 @@ const char* GetEntryTypeDisplayName(EntryType type);
 const char* GetColumnName(Column column);
 const char* GetColumnDisplayName(Column column);
 std::optional<Column> ParseColumnName(std::string_view name);
-bool CompareEntryLessThan(const Entry* left, const Entry* right, Column column, bool favorites_first = false,
-                          bool reversed = false);
+bool CompareEntryLessThan(const Entry* left, const Entry* right, Column column, bool favorites_first, bool reversed);
 bool CompareEntryTitlesLessThan(const Entry* left, const Entry* right);
 
 const char* GetIconSourceName(IconSource source);

@@ -196,6 +196,19 @@
       </spacer>
      </item>
      <item>
+      <widget class="QComboBox" name="filterCategory">
+       <item>
+        <property name="text">
+         <string>All Categories</string>
+        </property>
+        <property name="icon">
+         <iconset resource="resources/duckstation-qt.qrc">
+          <normaloff>:/icons/monochrome/svg/price-tag-3-line.svg</normaloff>:/icons/monochrome/svg/price-tag-3-line.svg</iconset>
+        </property>
+       </item>
+      </widget>
+     </item>
+     <item>
       <widget class="QComboBox" name="filterType">
        <item>
         <property name="text">

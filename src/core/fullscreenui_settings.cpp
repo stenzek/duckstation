@@ -3515,6 +3515,10 @@ void FullscreenUI::DrawGameListSettingsPage()
       DrawToggleSetting(bsi, FSUI_ICONVSTR(ICON_FA_RECTANGLE_LIST, "Merge Multi-Disc Games"),
                         FSUI_VSTR("Merges multi-disc games into one item in the game list."), GameList::UI_SECTION_NAME,
                         GameList::SETTING_KEY_MERGE_DISC_SETS, GameList::DEFAULT_MERGE_DISC_SETS);
+    settings_changed |= DrawToggleSetting(
+      bsi, FSUI_ICONVSTR(ICON_FA_STAR, "Favorites First"),
+      FSUI_VSTR("Keeps favorite games at the top of the game list, regardless of the sort order."),
+      GameList::UI_SECTION_NAME, GameList::SETTING_KEY_FAVORITES_FIRST, GameList::DEFAULT_FAVORITES_FIRST);
     settings_changed |= DrawToggleSetting(bsi, FSUI_ICONVSTR(ICON_FA_LANGUAGE, "Show Localized Titles"),
                                           FSUI_VSTR("Uses localized (native language) titles in the game list."),
                                           GameList::UI_SECTION_NAME, GameList::SETTING_KEY_LOCALIZED_TITLES,

@@ -15,6 +15,7 @@
 
 #include <QtCore/QAbstractTableModel>
 #include <QtCore/QThread>
+#include <QtGui/QIcon>
 #include <QtGui/QImage>
 #include <QtGui/QPixmap>
 #include <QtWidgets/QListView>
@@ -65,6 +66,9 @@ public:
     Column_LastVisible = Column_Compatibility,
   };
 
+  // Star icon drawn over the icon of favorite games, empty for other games and columns.
+  static constexpr int FavoriteOverlayRole = Qt::UserRole;
+
   explicit GameListModel(GameListWidget* parent);
   ~GameListModel();
 
@@ -83,7 +87,8 @@ public:
   void refresh();
   void reloadThemeSpecificImages();
 
-  bool lessThan(const QModelIndex& left_index, const QModelIndex& right_index, int column) const;
+  bool lessThan(const QModelIndex& left_index, const QModelIndex& right_index, int column, bool favorites_first,
+                Qt::SortOrder order) const;
 
   void reloadSettings();
 
@@ -119,6 +124,7 @@ public:
   const QPixmap* lookupIconPixmapForEntry(const GameList::Entry* ge) const;
 
   const QPixmap& getCoverForEntry(const GameList::Entry* ge) const;
+  const QIcon& getFavoriteIcon() const;
 
   void invalidateColumn(int column, bool invalidate_cache = true);
   void invalidateColumnForPath(const std::string& path, int column, bool invalidate_cache = true);
@@ -167,6 +173,7 @@ private:
 
   std::array<QImage, static_cast<int>(GameList::EntryType::MaxCount)> m_cover_badge_images;
   QPixmap m_loading_pixmap;
+  QIcon m_favorite_icon;
 
   mutable UnorderedStringMap<QPixmap> m_flag_pixmap_cache;
 
@@ -275,6 +282,9 @@ public:
   void showGameGrid();
   bool reloadViewModeFromSettings(bool force = false);
   void setMergeDiscSets(bool enabled);
+  bool isShowingFavoritesFirst() const;
+  void setShowFavoritesFirst(bool enabled);
+  void updateCategoryFilter();
   void setShowLocalizedTitles(bool enabled);
   void setIconSource(GameList::IconSource source);
   void setAnimateGameIcons(bool enabled);

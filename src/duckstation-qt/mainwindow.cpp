@@ -1862,6 +1862,44 @@ void MainWindow::onGameListEntryContextMenuRequested(const QPoint& point)
 
     menu->addSeparator();
 
+    const bool is_favorite = entry->IsFavorite();
+    menu->addAction(
+      QIcon(is_favorite ? u":/icons/monochrome/svg/star-fill.svg"_s : u":/icons/monochrome/svg/star-line.svg"_s),
+      is_favorite ? tr("Remove From Favorites") : tr("Add To Favorites"), [qpath, is_favorite]() {
+        GameList::SetCategoryForPath(qpath.toStdString(), GameList::FAVORITES_CATEGORY, !is_favorite);
+      });
+
+    QMenu* const categories_menu =
+      menu->addMenu(QIcon(u":/icons/monochrome/svg/price-tag-3-line.svg"_s), tr("Categories"));
+    QtUtils::StylePopupMenu(categories_menu);
+    const std::vector<std::string>& categories = GameList::GetCategoryNames();
+    for (u32 i = 0; i < static_cast<u32>(categories.size()); i++)
+    {
+      if (i == GameList::FAVORITES_CATEGORY)
+        continue;
+
+      const bool member = entry->IsInCategory(i);
+      QAction* const action = categories_menu->addAction(QString::fromStdString(categories[i]));
+      action->setCheckable(true);
+      action->setChecked(member);
+      connect(action, &QAction::triggered, [qpath, name = categories[i], member]() {
+        GameList::SetCategoryForPath(qpath.toStdString(), name, !member);
+      });
+    }
+    if (!categories_menu->isEmpty())
+      categories_menu->addSeparator();
+    categories_menu->addAction(QIcon(u":/icons/monochrome/svg/add-line.svg"_s), tr("New Category..."), [this, qpath]() {
+      const QString name =
+        QInputDialog::getText(this, tr("New Category"), tr("Enter the name of the new category:")).trimmed();
+      if (name.isEmpty())
+        return;
+
+      if (GameList::SetCategoryForPath(qpath.toStdString(), name.toStdString(), true))
+        m_game_list_widget->updateCategoryFilter();
+    });
+
+    menu->addSeparator();
+
     menu->addAction(QIcon(u":/icons/monochrome/svg/file-forbid-line.svg"_s), tr("Exclude From List"),
                     [this, qpath]() { getSettingsWindow()->getGameListSettingsWidget()->addExcludedPath(qpath); });
 
@@ -2067,6 +2105,14 @@ void MainWindow::setupAdditionalUi()
     descending_action->setObjectName(u"SortDescending"_s);
     m_ui.menuSortBy->addAction(descending_action);
     connect(descending_action, &QAction::triggered, this, &MainWindow::onViewSortOrderActionTriggered);
+
+    m_ui.menuSortBy->addSeparator();
+
+    QAction* const favorites_first_action =
+      m_ui.menuSortBy->addAction(QIcon(u":/icons/monochrome/svg/star-line.svg"_s), tr("&Favorites First"));
+    favorites_first_action->setCheckable(true);
+    favorites_first_action->setChecked(m_game_list_widget->isShowingFavoritesFirst());
+    connect(favorites_first_action, &QAction::toggled, m_game_list_widget, &GameListWidget::setShowFavoritesFirst);
   }
 
   for (u32 scale = 1; scale <= 10; scale++)
