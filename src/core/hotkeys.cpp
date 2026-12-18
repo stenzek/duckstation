@@ -115,7 +115,7 @@ static bool HotkeyCheckRewindAvailability()
     else if (Achievements::IsHardcoreModeActive())
     {
       // rewind gets enabled when the settings are reapplied, the user can open the window afterwards
-      Achievements::ConfirmHardcoreModeDisableAsync("Rewinding", {});
+      Achievements::ConfirmHardcoreModeDisableAsync(TRANSLATE_SV("Achievements", "Rewinding"), {});
       return false;
     }
     else

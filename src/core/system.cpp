@@ -6057,7 +6057,7 @@ void System::LoadRewindSlot(u32 slot)
 
   if (Achievements::IsHardcoreModeActive())
   {
-    Achievements::ConfirmHardcoreModeDisableAsync(TRANSLATE("Achievements", "Rewinding"), [slot](bool approved) {
+    Achievements::ConfirmHardcoreModeDisableAsync(TRANSLATE_SV("Achievements", "Rewinding"), [slot](bool approved) {
       if (approved)
         LoadRewindSlot(slot);
     });
