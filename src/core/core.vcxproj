@@ -53,6 +53,7 @@
     <ClCompile Include="gpu_sw_rasterizer.cpp" />
     <ClCompile Include="gpu_sw_rasterizer_avx2.cpp">
       <ExcludedFromBuild Condition="'$(Platform)'!='x64'">true</ExcludedFromBuild>
+      <ExcludedFromBuild Condition="$(Configuration.Contains(SSE2))">true</ExcludedFromBuild>
       <EnableEnhancedInstructionSet>AdvancedVectorExtensions2</EnableEnhancedInstructionSet>
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
     </ClCompile>

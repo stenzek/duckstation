@@ -168,7 +168,7 @@ target_link_libraries(core PUBLIC Threads::Threads common util scmversion)
 target_link_libraries(core PRIVATE xxhash imgui rapidyaml rcheevos cpuinfo::cpuinfo ZLIB::ZLIB zstd::libzstd_shared speex_resampler_headers)
 
 if(CPU_ARCH_X64)
-  if(NOT DISABLE_SIMD)
+  if(NOT DISABLE_SIMD AND NOT DISABLE_SSE4)
     target_sources(core PRIVATE gpu_sw_rasterizer_avx2.cpp)
     set_source_files_properties(gpu_sw_rasterizer_avx2.cpp PROPERTIES SKIP_PRECOMPILE_HEADERS TRUE)
     if(MSVC)

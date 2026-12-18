@@ -109,7 +109,7 @@ void GPU_SW_Rasterizer::SelectImplementation()
 #if defined(CPU_ARCH_SSE) || defined(CPU_ARCH_NEON)
   const char* use_isa = std::getenv("SW_USE_ISA");
 
-#if defined(CPU_ARCH_SSE)
+#if defined(CPU_ARCH_SSE41)
   if (cpuinfo_has_x86_avx2() && (!use_isa || StringUtil::Strcasecmp(use_isa, "AVX2") == 0))
   {
     SELECT_IMPLEMENTATION(AVX2);

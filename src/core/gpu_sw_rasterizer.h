@@ -102,7 +102,7 @@ ALWAYS_INLINE DrawTriangleFunction GetDrawTriangleFunction(bool shading_enable, 
   }
 
 // Have to define the symbols globally, because clang won't include them otherwise.
-#if defined(CPU_ARCH_SSE)
+#if defined(CPU_ARCH_SSE41)
 #define ALTERNATIVE_RASTERIZER_LIST() DECLARE_ALTERNATIVE_RASTERIZER(AVX2)
 #else
 #define ALTERNATIVE_RASTERIZER_LIST()
