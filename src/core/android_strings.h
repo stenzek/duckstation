@@ -781,6 +781,10 @@ TRANSLATE_DISAMBIG_NOOP("Android", "%1$s Aspect Ratio", "patch_codes_effect_aspe
 TRANSLATE_DISAMBIG_NOOP("Android", "Enhanced Widescreen Rendering", "patch_codes_effect_widescreen");
 TRANSLATE_DISAMBIG_NOOP("Android", "Enabled by PGXP", "patch_codes_effect_pgxp");
 TRANSLATE_DISAMBIG_NOOP("Android", "Enabled by PGXP Depth Buffer", "patch_codes_effect_pgxp_depth");
+TRANSLATE_DISAMBIG_NOOP("Android", "Enabled by Widescreen", "patch_codes_effect_widescreen_enabled");
+TRANSLATE_DISAMBIG_NOOP("Android", "Requires Restart", "patch_codes_effect_requires_restart");
+//: Android plural quantities: one="%d patch"; other="%d patches"
+TRANSLATE_ANDROID_PLURAL_NOOP("Android", "%d patches", "patch_codes_group_count");
 TRANSLATE_DISAMBIG_NOOP("Android", "Enables %1$s RAM", "patch_codes_effect_ram_size");
 TRANSLATE_DISAMBIG_NOOP("Android", "Enables %1$s VRAM", "patch_codes_effect_vram_size");
 TRANSLATE_DISAMBIG_NOOP("Android", "%1$d%% Overclock", "patch_codes_effect_overclock");
@@ -1306,8 +1310,8 @@ TRANSLATE_DISAMBIG_NOOP("Android", "Disable Vertex Lighting", "settings_disable_
 TRANSLATE_DISAMBIG_NOOP("Android", "Disables vertex lighting in the GPU, forcing all primitives to only show raw texture colours.", "settings_summary_disable_vertex_lighting");
 TRANSLATE_DISAMBIG_NOOP("Android", "Enable Recompiler Memory Exceptions", "settings_recompiler_memory_exceptions");
 TRANSLATE_DISAMBIG_NOOP("Android", "Enables alignment and bus exceptions. Not needed for any known games.", "settings_summary_recompiler_memory_exceptions");
-TRANSLATE_DISAMBIG_NOOP("Android", "Auto-Enable PGXP Patches", "settings_pgxp_enable_patches");
-TRANSLATE_DISAMBIG_NOOP("Android", "Automatically enables game patches made for PGXP, when available and PGXP is turned on.", "settings_summary_pgxp_enable_patches");
+TRANSLATE_DISAMBIG_NOOP("Android", "Auto-Enable Patches", "settings_auto_enable_patches");
+TRANSLATE_DISAMBIG_NOOP("Android", "Automatically enables game patches made for enhancements such as PGXP and widescreen rendering.", "settings_summary_auto_enable_patches");
 TRANSLATE_DISAMBIG_NOOP("Android", "Depth Test Transparent Polygons", "settings_pgxp_transparent_depth_test");
 TRANSLATE_DISAMBIG_NOOP("Android", "Enables depth testing for semi-transparent polygons. Usually these include shadows, and tend to clip through the ground when depth testing is enabled.", "settings_summary_pgxp_transparent_depth_test");
 TRANSLATE_DISAMBIG_NOOP("Android", "Geometry Tolerance", "settings_pgxp_tolerance");
@@ -1444,14 +1448,10 @@ TRANSLATE_DISAMBIG_NOOP("Android", "8x SSAA", "settings_gpu_msaa_entries[6]");
 
 #if 0
 // Dummy string section. This is temporary until the changes in the Android branch are synchronized back to master.
-TRANSLATE_NOOP("Achievements", "Rewinding");
 TRANSLATE_NOOP("Achievements", "Offline Mode");
 TRANSLATE_NOOP("Achievements", "We were unable to connect to RetroAchievements.\nThis session will start in offline mode.");
 TRANSLATE_NOOP("Achievements", "Synchronizing Unlocks");
 TRANSLATE_PLURAL_NOOP("Achievements", "Synchronizing %n offline unlocks with the server.", "Synchronizing Unlocks");
 TRANSLATE_NOOP("Achievements", "No offline achievement data is available for this game.");
 TRANSLATE_NOOP("Achievements", "Failed to parse offline achievement data.");
-TRANSLATE_NOOP("AdvancedSettingsWidget", "Test Achievements Offline Mode");
-TRANSLATE_NOOP("AdvancedSettingsWidget", "Forces all server calls to fail, useful for testing offline mode.");
-TRANSLATE_DISAMBIG_NOOP("GameList", "Automatic", "IconSource");
 #endif

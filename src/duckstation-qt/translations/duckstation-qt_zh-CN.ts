@@ -8,16 +8,32 @@
         <translation>及其他贡献者</translation>
     </message>
     <message>
+        <source>Copy Version</source>
+        <translation>复制版本号</translation>
+    </message>
+    <message>
+        <source>&quot;PlayStation&quot; and &quot;PSX&quot; are registered trademarks of Sony Interactive Entertainment Europe Limited. This project is not affiliated in any way with Sony Interactive Entertainment.</source>
+        <translation>“PlayStation”和“PSX”是 Sony Interactive Entertainment Europe Limited 的注册商标。本项目与 Sony Interactive Entertainment 无任何关联。</translation>
+    </message>
+    <message>
         <source>License</source>
         <translation>许可证</translation>
     </message>
     <message>
-        <source>DuckStation Third-Party Notices</source>
-        <translation>DuckStation第三方通知</translation>
+        <source>Third-Party Notices</source>
+        <translation>第三方声明</translation>
     </message>
     <message>
-        <source>Missing thirdparty.html file. You should request it from where-ever you obtained DuckStation.</source>
-        <translation>缺失thirdparty.html文件。您应当从您获得DuckStation的地方去索取它。</translation>
+        <source>Icon by icons8</source>
+        <translation>图标由 icons8 提供</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>确定</translation>
+    </message>
+    <message>
+        <source>DuckStation Third-Party Notices</source>
+        <translation>DuckStation第三方通知</translation>
     </message>
     <message>
         <source>%1 (%2)</source>
@@ -28,8 +44,8 @@
         <translation>DuckStation是索尼PlayStation&lt;span style=&quot;vertical-align:super;&quot;&gt;TM&lt;/span&gt;游戏机的免费仿真器/模拟器，注重可玩性，速度，以及长期可维护性。</translation>
     </message>
     <message>
-        <source>Authors</source>
-        <translation>作者</translation>
+        <source>DuckStation License</source>
+        <translation>DuckStation 许可证</translation>
     </message>
     <message>
         <source>DuckStation</source>
@@ -38,10 +54,6 @@
     <message>
         <source>About DuckStation</source>
         <translation>关于DuckStation</translation>
-    </message>
-    <message>
-        <source>Icon by</source>
-        <translation>图标由</translation>
     </message>
 </context>
 <context>
@@ -1034,6 +1046,14 @@ Unread messages: {}</source>
         <translation>在支持的平台上将消息记录到调试控制台。</translation>
     </message>
     <message>
+        <source>Automatically enables game patches made for enhancements such as PGXP and widescreen rendering, when available and the enhancement is in use.</source>
+        <translation>使用 PGXP 或宽屏渲染等增强功能时，若有对应的游戏补丁，则自动启用该补丁。</translation>
+    </message>
+    <message>
+        <source>%1x</source>
+        <translation>%1x</translation>
+    </message>
+    <message>
         <source>Includes the elapsed time since the application start in window and console logs.</source>
         <translation>在窗口和控制台日志中包含本应用程序自启动以后经过的时间。</translation>
     </message>
@@ -1076,16 +1096,8 @@ Unread messages: {}</source>
         <translation>已勾选</translation>
     </message>
     <message>
-        <source>Automatically enables game patches made for PGXP, when available and PGXP is turned on.</source>
-        <translation>启用 PGXP 后，如果有适用于该游戏的 PGXP 补丁，则自动启用这些补丁。</translation>
-    </message>
-    <message>
         <source>Allows booting libcrypt-protected games without the required subchannel data, such as an SBI file. These games will not run correctly.</source>
         <translation>允许在缺少所需子通道数据（例如 SBI 文件）的情况下启动受 libcrypt 保护的游戏。这些游戏将无法正常运行。</translation>
-    </message>
-    <message>
-        <source>8x</source>
-        <translation>8x</translation>
     </message>
     <message>
         <source>Sets the speed of the host drive when using physical discs. Higher speeds can reduce stutter, but make the drive louder. Set to &quot;Don&apos;t Change&quot; to leave the drive at its own speed. Not all drives support this.</source>
@@ -1096,16 +1108,20 @@ Unread messages: {}</source>
         <translation>使用实体光盘时忽略光驱提供的子码，改为始终生成子码数据。此功能不适用于 LibCrypt 游戏，但可提高部分光驱的读取可靠性。</translation>
     </message>
     <message>
-        <source>Forces all server calls to fail, useful for testing offline mode.</source>
-        <translation>强制所有服务器调用失败，可用于测试离线模式。</translation>
-    </message>
-    <message>
         <source>Enable RAIntegration (Development Only)</source>
         <translation>启用RAIntegration (仅限开发)</translation>
     </message>
     <message>
         <source>When enabled, DuckStation will load the RAIntegration DLL which allows for achievement development.&lt;br&gt;The RA_Integration.dll file must be placed in the same directory as the DuckStation executable.</source>
         <translation>启用后，DuckStation将加载允许成就开发的RAIntegration DLL。&lt;br&gt;RA_Integration.dll文件必须放在与DuckStation可执行文件相同的目录中。</translation>
+    </message>
+    <message>
+        <source>Physical Disc Readahead</source>
+        <translation>实体光盘预读</translation>
+    </message>
+    <message>
+        <source>Sets how many sectors are read ahead when using physical discs, in place of Readahead Sectors. A larger buffer hides pauses in the drive without increasing its speed.</source>
+        <translation>设置使用实体光盘时预读的扇区数，此时取代“预读扇区数”设置。增大缓冲区可在不提高光驱速度的情况下掩盖其读取停顿。</translation>
     </message>
     <message>
         <source>Current Cache Size: %1 (%2 in %3 objects)</source>
@@ -1136,12 +1152,12 @@ Unread messages: {}</source>
         <translation>界面设置</translation>
     </message>
     <message>
-        <source>Test Achievements Offline Mode</source>
-        <translation>测试成就离线模式</translation>
-    </message>
-    <message>
         <source>Enable RAIntegration</source>
         <translation>启用RAIntegration</translation>
+    </message>
+    <message>
+        <source>Auto-Enable Patches</source>
+        <translation>自动启用补丁</translation>
     </message>
     <message>
         <source>CD-ROM Emulation</source>
@@ -1168,8 +1184,8 @@ Unread messages: {}</source>
         <translation>启动时暂停</translation>
     </message>
     <message>
-        <source>Auto-Enable PGXP Patches</source>
-        <translation>自动启用 PGXP 补丁</translation>
+        <source>Physical Disc Readahead:</source>
+        <translation>实体光盘预读：</translation>
     </message>
     <message>
         <source>Physical Disc Drive Speed:</source>
@@ -3424,6 +3440,16 @@ Current Binding: %s</source>
         <source>Skips over the busy loop that games use to wait for vertical blank.</source>
         <comment>settings_summary_idle_fast_forward</comment>
         <translation>跳过游戏用于等待垂直消隐的忙等循环。</translation>
+    </message>
+    <message>
+        <source>Auto-Enable Patches</source>
+        <comment>settings_auto_enable_patches</comment>
+        <translation>自动启用补丁</translation>
+    </message>
+    <message>
+        <source>Automatically enables game patches made for enhancements such as PGXP and widescreen rendering.</source>
+        <comment>settings_summary_auto_enable_patches</comment>
+        <translation>自动启用为 PGXP、宽屏渲染等增强功能制作的游戏补丁。</translation>
     </message>
     <message>
         <source>Uses PGXP for all instructions, not just memory operations. Automatic uses the game database setting.</source>
@@ -5844,6 +5870,24 @@ Are you sure you want to continue?</source>
         <translation>随 PGXP 深度缓冲启用</translation>
     </message>
     <message>
+        <source>Enabled by Widescreen</source>
+        <comment>patch_codes_effect_widescreen_enabled</comment>
+        <translation>随宽屏功能启用</translation>
+    </message>
+    <message>
+        <source>Requires Restart</source>
+        <comment>patch_codes_effect_requires_restart</comment>
+        <translation>需要重启</translation>
+    </message>
+    <message numerus="yes">
+        <source>%d patches</source>
+        <comment>patch_codes_group_count</comment>
+        <extracomment>Android plural quantities: one=&quot;%d patch&quot;; other=&quot;%d patches&quot;</extracomment>
+        <translation>
+            <numerusform>%d 个补丁</numerusform>
+        </translation>
+    </message>
+    <message>
         <source>Enables %1$s RAM</source>
         <comment>patch_codes_effect_ram_size</comment>
         <translation>启用 %1$s RAM</translation>
@@ -7048,16 +7092,6 @@ bin格式的多轨游戏需要提示单（.cue）才能启动。</translation>
         <source>Enables alignment and bus exceptions. Not needed for any known games.</source>
         <comment>settings_summary_recompiler_memory_exceptions</comment>
         <translation>启用对齐异常和总线异常。目前没有已知游戏需要此功能。</translation>
-    </message>
-    <message>
-        <source>Auto-Enable PGXP Patches</source>
-        <comment>settings_pgxp_enable_patches</comment>
-        <translation>自动启用 PGXP 补丁</translation>
-    </message>
-    <message>
-        <source>Automatically enables game patches made for PGXP, when available and PGXP is turned on.</source>
-        <comment>settings_summary_pgxp_enable_patches</comment>
-        <translation>启用 PGXP 后，如果有适用于该游戏的 PGXP 补丁，则自动启用这些补丁。</translation>
     </message>
     <message>
         <source>Depth Test Transparent Polygons</source>
@@ -9038,10 +9072,6 @@ Would you like to import one now?</source>
         <translation>使游戏不发出任何声音。</translation>
     </message>
     <message>
-        <source>Disabled</source>
-        <translation>禁用</translation>
-    </message>
-    <message>
         <source>Decodes matrix-encoded surround from the stereo output to quadraphonic or 5.1 speakers, without adding latency. Games which do not encode surround will mostly play from the front speakers.</source>
         <translation>将立体声输出中经矩阵编码的环绕声解码，输出到四声道或 5.1 声道扬声器，且不会增加延迟。未对环绕声进行编码的游戏，其声音主要由前置扬声器播放。</translation>
     </message>
@@ -9946,15 +9976,15 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
         <translation>自动（帧开始时）</translation>
     </message>
     <message numerus="yes">
-        <source>%n game patches need more RAM/VRAM than is installed.</source>
+        <source>%n game patch changes take effect after a restart.</source>
         <comment>OSD Message</comment>
         <translation>
-            <numerusform>%n 个游戏补丁需要的 RAM/VRAM 超出了当前安装的容量。</numerusform>
+            <numerusform>对游戏补丁所做的 %n 项更改将在重启后生效。</numerusform>
         </translation>
     </message>
     <message>
-        <source>Restart the game to enable them.</source>
-        <translation>请重新启动游戏以启用这些补丁。</translation>
+        <source>Restart the game to apply them.</source>
+        <translation>请重启游戏以应用更改。</translation>
     </message>
     <message numerus="yes">
         <source>%n game patches are active.</source>
@@ -15617,6 +15647,14 @@ Error was:</source>
         <translation>{0} MB 的倒带缓冲可容纳 {1} 个倒带存档，最多可倒带 {2:.2f} 秒。</translation>
     </message>
     <message>
+        <source>Add To Favorites</source>
+        <translation>添加到收藏</translation>
+    </message>
+    <message>
+        <source>All Games</source>
+        <translation>全部游戏</translation>
+    </message>
+    <message>
         <source>Applies the selected sprite texture filter to framebuffer uploads. This can smooth backgrounds in some games while preserving texture data and 24-bit video.</source>
         <translation>对上传到帧缓冲的数据应用所选的精灵纹理过滤器。这可以平滑某些游戏中的背景，同时保持纹理数据和24位视频不变。</translation>
     </message>
@@ -15643,6 +15681,10 @@ Error was:</source>
     <message>
         <source>Capture</source>
         <translation>捕获</translation>
+    </message>
+    <message>
+        <source>Categories</source>
+        <translation>分类</translation>
     </message>
     <message>
         <source>Change State</source>
@@ -15797,6 +15839,10 @@ Error was:</source>
         <translation>输入您想要创建的控制器预设的名称。</translation>
     </message>
     <message>
+        <source>Enter the name of the new category for this game.</source>
+        <translation>请输入此游戏的新分类名称。</translation>
+    </message>
+    <message>
         <source>Error Message Duration</source>
         <translation>错误消息持续时间</translation>
     </message>
@@ -15851,6 +15897,10 @@ Error was:</source>
     <message>
         <source>Fast forwards through the early loading process when fast booting, saving time. Results may vary between games.</source>
         <translation>快速启动时会快进通过早期加载过程，以节省时间。结果可能因游戏而异。</translation>
+    </message>
+    <message>
+        <source>Favorites First</source>
+        <translation>收藏优先</translation>
     </message>
     <message>
         <source>Filter Framebuffer Uploads</source>
@@ -15939,6 +15989,10 @@ Error was:</source>
     <message>
         <source>Install BIOS</source>
         <translation>安装 BIOS</translation>
+    </message>
+    <message>
+        <source>Keeps favorite games at the top of the game list, regardless of the sort order.</source>
+        <translation>无论采用何种排序方式，收藏的游戏始终显示在游戏列表顶部。</translation>
     </message>
     <message>
         <source>Language</source>
@@ -16053,6 +16107,14 @@ Please check your username and password, and try again.</source>
         <translation>N/A</translation>
     </message>
     <message>
+        <source>Name:</source>
+        <translation>名称：</translation>
+    </message>
+    <message>
+        <source>New Category</source>
+        <translation>新建分类</translation>
+    </message>
+    <message>
         <source>No</source>
         <translation>否</translation>
     </message>
@@ -16157,6 +16219,10 @@ Please check your username and password, and try again.</source>
         <translation>当带有绑定的控制器断开连接时，暂停模拟器。</translation>
     </message>
     <message>
+        <source>Physical Disc Readahead</source>
+        <translation>实体光盘预读</translation>
+    </message>
+    <message>
         <source>Pinky Pals</source>
         <translation>小粉红</translation>
     </message>
@@ -16227,6 +16293,10 @@ Please check your username and password, and try again.</source>
     <message>
         <source>Refreshes the list of unlocked achievements.</source>
         <translation>刷新已解锁成就列表。</translation>
+    </message>
+    <message>
+        <source>Remove From Favorites</source>
+        <translation>从收藏中移除</translation>
     </message>
     <message>
         <source>Removes all bindings for this controller port.</source>
@@ -16525,12 +16595,20 @@ Please check your username and password, and try again.</source>
         <translation>设置封面图片</translation>
     </message>
     <message>
+        <source>Sets how many sectors are read ahead when using physical discs, in place of Readahead Sectors. A larger buffer hides pauses in the drive without increasing its speed.</source>
+        <translation>设置使用实体光盘时预读的扇区数，此时取代“预读扇区”设置。增大缓冲区可在不提高光驱速度的情况下减轻读取停顿的影响。</translation>
+    </message>
+    <message>
         <source>Settings reset to default.</source>
         <translation>设置重置为默认值。</translation>
     </message>
     <message>
         <source>Show Achievement Trophy Icons</source>
         <translation>显示成就奖杯图标</translation>
+    </message>
+    <message>
+        <source>Show Category</source>
+        <translation>显示分类</translation>
     </message>
     <message>
         <source>Show Frame Number</source>
@@ -16707,6 +16785,10 @@ Please check your username and password, and try again.</source>
     <message>
         <source>Switch to Next Disc on Stop</source>
         <translation>在停止时切换到下一张光盘</translation>
+    </message>
+    <message>
+        <source>Takes effect after restarting the game.</source>
+        <translation>重启游戏后生效。</translation>
     </message>
     <message>
         <source>Texture Cache Size</source>
@@ -18278,6 +18360,10 @@ Are you sure you want to continue?</source>
         <translation>URL模板必须包含${title}、${localizedtitle}、${savetitle}、${filetitle}或${serial}中的至少一个变量。</translation>
     </message>
     <message>
+        <source>Favorites</source>
+        <translation>收藏</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>未知</translation>
     </message>
@@ -18446,6 +18532,10 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>显示标题</translation>
     </message>
     <message>
+        <source>All Categories</source>
+        <translation>全部分类</translation>
+    </message>
+    <message>
         <source>All Regions</source>
         <translation>全部区域</translation>
     </message>
@@ -18525,6 +18615,14 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>启用 PGXP 深度缓冲时自动启用。</translation>
     </message>
     <message>
+        <source>Enabled by Widescreen</source>
+        <translation>随宽屏功能启用</translation>
+    </message>
+    <message>
+        <source>Automatically enabled when widescreen rendering or a widescreen patch is enabled.</source>
+        <translation>启用宽屏渲染或宽屏补丁时自动启用。</translation>
+    </message>
+    <message>
         <source>Uses %1 when Frame Rate is set to %2.</source>
         <translation>帧率设为 %2 时使用 %1。</translation>
     </message>
@@ -18567,6 +18665,18 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <source>Enables idle fast forwarding and idle timeout scaling when enabled.</source>
         <translation>启用后，将加速空闲循环，并缩放等待垂直消隐的超时。</translation>
+    </message>
+    <message>
+        <source>Only one of these patches can be enabled at a time. Enabling this patch disables the others.</source>
+        <translation>这些补丁一次只能启用一个。启用此补丁会禁用其他补丁。</translation>
+    </message>
+    <message>
+        <source>Requires Restart</source>
+        <translation>需要重启</translation>
+    </message>
+    <message>
+        <source>Enabling or disabling this patch takes effect when the game is restarted.</source>
+        <translation>启用或禁用此补丁将在游戏重启后生效。</translation>
     </message>
     <message>
         <source>Restricted in Hardcore Mode</source>
@@ -18634,6 +18744,12 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <source>Automatic enabling is turned off, so these patches must be enabled manually.</source>
         <translation>自动启用已关闭，必须手动启用这些补丁。</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n patches</source>
+        <translation>
+            <numerusform>%n 个补丁</numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -21240,20 +21356,12 @@ Shift-click to set multiple bindings.</source>
         <translation>相对于屏幕中心缩放X坐标。</translation>
     </message>
     <message>
-        <source>Line Start Offset</source>
-        <translation>线起始偏移量</translation>
+        <source>Line Offset</source>
+        <translation>扫描线偏移</translation>
     </message>
     <message>
         <source>Offset applied to lightgun vertical position that the Justifier will first trigger on.</source>
         <translation>应用于Justifier最先触发时的光枪垂直位置的偏移量。</translation>
-    </message>
-    <message>
-        <source>Line End Offset</source>
-        <translation>线结束偏移量</translation>
-    </message>
-    <message>
-        <source>Offset applied to lightgun vertical position that the Justifier will last trigger on.</source>
-        <translation>应用于Justifier最后触发时的光枪垂直位置的偏移量。</translation>
     </message>
     <message>
         <source>Tick Offset</source>
@@ -21262,30 +21370,6 @@ Shift-click to set multiple bindings.</source>
     <message>
         <source>Offset applied to lightgun horizontal position that the Justifier will trigger on.</source>
         <translation>应用于光枪水平位置的偏移量，Justifier将在该位置触发光枪。</translation>
-    </message>
-    <message>
-        <source>Off-Screen Out-Of-Bounds Frames</source>
-        <translation>屏幕外出界帧</translation>
-    </message>
-    <message>
-        <source>Number of frames that the Justifier is pointed out-of-bounds for an off-screen shot.</source>
-        <translation>在屏幕外射击时，Justifier指向出界的帧数。</translation>
-    </message>
-    <message>
-        <source>Off-Screen Trigger Frames</source>
-        <translation>屏幕外触发帧</translation>
-    </message>
-    <message>
-        <source>Number of frames that the trigger is held for an off-screen shot.</source>
-        <translation>屏幕外射击时按住触发器的帧数。</translation>
-    </message>
-    <message>
-        <source>Off-Screen Release Frames</source>
-        <translation>屏外射击松开扳机后的帧数</translation>
-    </message>
-    <message>
-        <source>Number of frames that the Justifier is pointed out-of-bounds after the trigger is released, for an off-screen shot.</source>
-        <translation>对于屏幕外的射击，释放触发器后，Justifier指向出界的帧数。</translation>
     </message>
 </context>
 <context>
@@ -22128,6 +22212,14 @@ This action cannot be undone.</source>
         <translation>开始仅录制音频。</translation>
     </message>
     <message>
+        <source>&amp;Favorites First</source>
+        <translation>收藏优先(&amp;F)</translation>
+    </message>
+    <message>
+        <source>Keeps favorite games at the top of the game list, regardless of the sort order.</source>
+        <translation>无论采用何种排序方式，收藏的游戏始终显示在游戏列表顶部。</translation>
+    </message>
+    <message>
         <source>Automatic</source>
         <translation>自动</translation>
     </message>
@@ -22490,6 +22582,30 @@ Do you want to delete the save state and boot the game anyway?</source>
     <message>
         <source>Select Disc...</source>
         <translation>选择光盘...</translation>
+    </message>
+    <message>
+        <source>Remove From Favorites</source>
+        <translation>从收藏中移除</translation>
+    </message>
+    <message>
+        <source>Add To Favorites</source>
+        <translation>添加到收藏</translation>
+    </message>
+    <message>
+        <source>Categories</source>
+        <translation>分类</translation>
+    </message>
+    <message>
+        <source>New Category...</source>
+        <translation>新建分类…</translation>
+    </message>
+    <message>
+        <source>New Category</source>
+        <translation>新建分类</translation>
+    </message>
+    <message>
+        <source>Enter the name of the new category:</source>
+        <translation>请输入新分类的名称：</translation>
     </message>
     <message>
         <source>%1 FPS</source>
@@ -25104,6 +25220,13 @@ Would you like to update the shortcut to point to the current location?</source>
     <message>
         <source>Controller {} disconnected.</source>
         <translation>控制器{}已断开连接。</translation>
+    </message>
+</context>
+<context>
+    <name>QtUtils</name>
+    <message>
+        <source>Could not read %1.</source>
+        <translation>无法读取 %1。</translation>
     </message>
 </context>
 <context>

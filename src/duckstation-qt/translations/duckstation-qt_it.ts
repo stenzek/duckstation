@@ -12,6 +12,26 @@
         <translation>DuckStation</translation>
     </message>
     <message>
+        <source>Copy Version</source>
+        <translation>Copia versione</translation>
+    </message>
+    <message>
+        <source>&quot;PlayStation&quot; and &quot;PSX&quot; are registered trademarks of Sony Interactive Entertainment Europe Limited. This project is not affiliated in any way with Sony Interactive Entertainment.</source>
+        <translation>«PlayStation» e «PSX» sono marchi registrati di Sony Interactive Entertainment Europe Limited. Questo progetto non è in alcun modo affiliato a Sony Interactive Entertainment.</translation>
+    </message>
+    <message>
+        <source>Third-Party Notices</source>
+        <translation>Informative di terze parti</translation>
+    </message>
+    <message>
+        <source>Icon by icons8</source>
+        <translation>Icona di icons8</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
         <source>%1 (%2)</source>
         <translation>%1 (%2)</translation>
     </message>
@@ -20,16 +40,12 @@
         <translation>DuckStation è un simulatore/emulatore gratuito della console Sony PlayStation&lt;span style=&quot;vertical-align:super;&quot;&gt;TM&lt;/span&gt;, incentrato sulla giocabilità, sulla velocità e sulla manutenibilità a lungo termine.</translation>
     </message>
     <message>
-        <source>Authors</source>
-        <translation>Autori</translation>
+        <source>DuckStation License</source>
+        <translation>Licenza di DuckStation</translation>
     </message>
     <message>
         <source>and other contributors</source>
         <translation>e altri collaboratori</translation>
-    </message>
-    <message>
-        <source>Icon by</source>
-        <translation>Icona di</translation>
     </message>
     <message>
         <source>License</source>
@@ -38,10 +54,6 @@
     <message>
         <source>DuckStation Third-Party Notices</source>
         <translation>Avvisi di terze parti per DuckStation</translation>
-    </message>
-    <message>
-        <source>Missing thirdparty.html file. You should request it from where-ever you obtained DuckStation.</source>
-        <translation>File thirdparty.html mancante. Dovresti richiederlo alla fonte da cui hai ottenuto DuckStation.</translation>
     </message>
 </context>
 <context>
@@ -1085,12 +1097,20 @@ Questa sessione verrà avviata in modalità offline.</translation>
         <translation>Abilita RAIntegration</translation>
     </message>
     <message>
+        <source>Auto-Enable Patches</source>
+        <translation>Attiva automaticamente le patch</translation>
+    </message>
+    <message>
         <source>CD-ROM Emulation</source>
         <translation>Emulazione CD-ROM</translation>
     </message>
     <message>
         <source>Readahead Sectors:</source>
         <translation>Settori da leggere in anticipo:</translation>
+    </message>
+    <message>
+        <source>Physical Disc Readahead:</source>
+        <translation>Lettura anticipata dei dischi fisici:</translation>
     </message>
     <message>
         <source> sectors</source>
@@ -1107,10 +1127,6 @@ Questa sessione verrà avviata in modalità offline.</translation>
     <message>
         <source>Pause On Start</source>
         <translation>Metti in pausa all&apos;avvio</translation>
-    </message>
-    <message>
-        <source>Auto-Enable PGXP Patches</source>
-        <translation>Abilita automaticamente le patch PGXP</translation>
     </message>
     <message>
         <source>Physical Disc Drive Speed:</source>
@@ -1197,6 +1213,14 @@ Questa sessione verrà avviata in modalità offline.</translation>
         <translation>Deselezionato</translation>
     </message>
     <message>
+        <source>Automatically enables game patches made for enhancements such as PGXP and widescreen rendering, when available and the enhancement is in use.</source>
+        <translation>Attiva automaticamente le patch del gioco per miglioramenti come PGXP o il rendering widescreen, se è disponibile una patch e il relativo miglioramento è in uso.</translation>
+    </message>
+    <message>
+        <source>%1x</source>
+        <translation>%1x</translation>
+    </message>
+    <message>
         <source>Readahead Sectors</source>
         <translation>Settori da leggere in anticipo</translation>
     </message>
@@ -1232,16 +1256,8 @@ Questa sessione verrà avviata in modalità offline.</translation>
         <translation>Selezionato</translation>
     </message>
     <message>
-        <source>Automatically enables game patches made for PGXP, when available and PGXP is turned on.</source>
-        <translation>Quando PGXP è attivo, abilita automaticamente le patch per PGXP disponibili per il gioco.</translation>
-    </message>
-    <message>
         <source>Allows booting libcrypt-protected games without the required subchannel data, such as an SBI file. These games will not run correctly.</source>
         <translation>Consente di avviare i giochi protetti da LibCrypt senza i dati del sottocanale richiesti, ad esempio quelli di un file SBI. Questi giochi non funzioneranno correttamente.</translation>
-    </message>
-    <message>
-        <source>8x</source>
-        <translation>8x</translation>
     </message>
     <message>
         <source>Sets the speed of the host drive when using physical discs. Higher speeds can reduce stutter, but make the drive louder. Set to &quot;Don&apos;t Change&quot; to leave the drive at its own speed. Not all drives support this.</source>
@@ -1250,6 +1266,14 @@ Questa sessione verrà avviata in modalità offline.</translation>
     <message>
         <source>Ignores the subchannel provided by the drive when using physical discs, instead always generating subchannel data. Won&apos;t work with libcrypt games, but can improve read reliability on some drives.</source>
         <translation>Quando si usano dischi fisici, ignora i dati del sottocanale forniti dal lettore e li genera sempre. Non funziona con i giochi che usano LibCrypt, ma può rendere più affidabile la lettura con alcuni lettori.</translation>
+    </message>
+    <message>
+        <source>Physical Disc Readahead</source>
+        <translation>Lettura anticipata dei dischi fisici</translation>
+    </message>
+    <message>
+        <source>Sets how many sectors are read ahead when using physical discs, in place of Readahead Sectors. A larger buffer hides pauses in the drive without increasing its speed.</source>
+        <translation>Imposta quanti settori leggere in anticipo quando si usano dischi fisici, al posto di «Settori da leggere in anticipo». Un buffer più grande maschera le pause dell’unità senza aumentarne la velocità.</translation>
     </message>
     <message>
         <source>Current Cache Size: %1 (%2 in %3 objects)</source>
@@ -1262,14 +1286,6 @@ Questa sessione verrà avviata in modalità offline.</translation>
     <message>
         <source>When enabled, DuckStation will load the RAIntegration DLL which allows for achievement development.&lt;br&gt;The RA_Integration.dll file must be placed in the same directory as the DuckStation executable.</source>
         <translation>Quando è abilitata, DuckStation caricherà la DLL RAIntegration, che consente lo sviluppo degli obiettivi.&lt;br&gt;Il file RA_Integration.dll deve essere posizionato nella stessa cartella dell&apos;eseguibile di DuckStation.</translation>
-    </message>
-    <message>
-        <source>Test Achievements Offline Mode</source>
-        <translation>Testa la modalità offline degli obiettivi</translation>
-    </message>
-    <message>
-        <source>Forces all server calls to fail, useful for testing offline mode.</source>
-        <translation>Forza il fallimento di tutte le chiamate al server, utile per testare la modalità offline.</translation>
     </message>
 </context>
 <context>
@@ -3227,6 +3243,16 @@ Associazione attuale: %s</translation>
         <source>Renderer, resolution, display and screenshots</source>
         <comment>settings_tab_graphics_summary</comment>
         <translation>Renderer, risoluzione, visualizzazione e screenshot</translation>
+    </message>
+    <message>
+        <source>Auto-Enable Patches</source>
+        <comment>settings_auto_enable_patches</comment>
+        <translation>Attiva automaticamente le patch</translation>
+    </message>
+    <message>
+        <source>Automatically enables game patches made for enhancements such as PGXP and widescreen rendering.</source>
+        <comment>settings_summary_auto_enable_patches</comment>
+        <translation>Attiva automaticamente le patch del gioco per miglioramenti come PGXP e il rendering widescreen.</translation>
     </message>
     <message>
         <source>Auto (Game Native)</source>
@@ -5579,6 +5605,25 @@ Vuoi davvero continuare?</translation>
         <translation>Abilitato dal buffer di profondità PGXP</translation>
     </message>
     <message>
+        <source>Enabled by Widescreen</source>
+        <comment>patch_codes_effect_widescreen_enabled</comment>
+        <translation>Attivata dalla modalità widescreen</translation>
+    </message>
+    <message>
+        <source>Requires Restart</source>
+        <comment>patch_codes_effect_requires_restart</comment>
+        <translation>Richiede il riavvio</translation>
+    </message>
+    <message numerus="yes">
+        <source>%d patches</source>
+        <comment>patch_codes_group_count</comment>
+        <extracomment>Android plural quantities: one=&quot;%d patch&quot;; other=&quot;%d patches&quot;</extracomment>
+        <translation>
+            <numerusform>%d patch</numerusform>
+            <numerusform>%d patch</numerusform>
+        </translation>
+    </message>
+    <message>
         <source>Enables %1$s RAM</source>
         <comment>patch_codes_effect_ram_size</comment>
         <translation>Abilita %1$s di RAM</translation>
@@ -6835,16 +6880,6 @@ Vuoi davvero continuare?</translation>
         <source>Enables alignment and bus exceptions. Not needed for any known games.</source>
         <comment>settings_summary_recompiler_memory_exceptions</comment>
         <translation>Abilita le eccezioni di allineamento e del bus. Nessun gioco noto le richiede.</translation>
-    </message>
-    <message>
-        <source>Auto-Enable PGXP Patches</source>
-        <comment>settings_pgxp_enable_patches</comment>
-        <translation>Abilita automaticamente le patch PGXP</translation>
-    </message>
-    <message>
-        <source>Automatically enables game patches made for PGXP, when available and PGXP is turned on.</source>
-        <comment>settings_summary_pgxp_enable_patches</comment>
-        <translation>Quando PGXP è attivo, abilita automaticamente le patch per PGXP disponibili per il gioco.</translation>
     </message>
     <message>
         <source>Depth Test Transparent Polygons</source>
@@ -9151,10 +9186,6 @@ I giochi multitraccia in formato bin richiedono un file cuesheet (.cue) per esse
         <translation>Silenzia forzatamente sia l&apos;audio CD-DA sia l&apos;audio XA dal CD-ROM. Può essere utilizzato per disabilitare la musica di sottofondo in alcuni giochi.</translation>
     </message>
     <message>
-        <source>Disabled</source>
-        <translation>Disattivata</translation>
-    </message>
-    <message>
         <source>Decodes matrix-encoded surround from the stereo output to quadraphonic or 5.1 speakers, without adding latency. Games which do not encode surround will mostly play from the front speakers.</source>
         <translation>Decodifica l&apos;audio surround a matrice dall&apos;uscita stereo per riprodurlo su altoparlanti in configurazione quadrifonica o 5.1, senza aggiungere latenza. Nei giochi senza codifica surround, l&apos;audio verrà riprodotto soprattutto dagli altoparlanti anteriori.</translation>
     </message>
@@ -10000,16 +10031,16 @@ Il trucco non funzionerà come previsto. Vuoi continuare?</translation>
         <translation>Automatico (inizio fotogramma)</translation>
     </message>
     <message numerus="yes">
-        <source>%n game patches need more RAM/VRAM than is installed.</source>
+        <source>%n game patch changes take effect after a restart.</source>
         <comment>OSD Message</comment>
         <translation>
-            <numerusform>%n patch del gioco richiede più RAM/VRAM di quella installata.</numerusform>
-            <numerusform>%n patch del gioco richiedono più RAM/VRAM di quella installata.</numerusform>
+            <numerusform>%n modifica alle patch del gioco avrà effetto dopo il riavvio.</numerusform>
+            <numerusform>%n modifiche alle patch del gioco avranno effetto dopo il riavvio.</numerusform>
         </translation>
     </message>
     <message>
-        <source>Restart the game to enable them.</source>
-        <translation>Riavvia il gioco per abilitarle.</translation>
+        <source>Restart the game to apply them.</source>
+        <translation>Riavvia il gioco per applicare le modifiche.</translation>
     </message>
     <message numerus="yes">
         <source>%n game patches are active.</source>
@@ -13476,7 +13507,7 @@ Fai clic su Ripristina per tornare al numero di serie rilevato nell&apos;immagin
     </message>
     <message>
         <source>Controls the volume of CD-DA and XA audio from the CD-ROM, relative to the rest of the game&apos;s audio.</source>
-        <translation>Regola il volume dell'audio CD-DA e XA del CD-ROM rispetto al resto dell'audio del gioco.</translation>
+        <translation>Regola il volume dell&apos;audio CD-DA e XA del CD-ROM rispetto al resto dell&apos;audio del gioco.</translation>
     </message>
     <message>
         <source>Controls the volume of sound effects played by the Big Picture UI and achievement notifications.</source>
@@ -14237,6 +14268,10 @@ Vuoi eliminare il salvataggio di stato e avviare comunque il gioco?</translation
         <translation>Attiva il runahead quando cambia l&apos;input analogico, aumentando significativamente i requisiti di sistema.</translation>
     </message>
     <message>
+        <source>Add To Favorites</source>
+        <translation>Aggiungi ai preferiti</translation>
+    </message>
+    <message>
         <source>Adds additional precision to PGXP data post-projection. May improve visuals in some games. Automatic uses the game database setting.</source>
         <translation>Aumenta la precisione dei dati PGXP dopo la proiezione. Può migliorare la resa grafica in alcuni giochi. L&apos;opzione «Automatico» usa l&apos;impostazione del database dei giochi.</translation>
     </message>
@@ -14247,6 +14282,10 @@ Vuoi eliminare il salvataggio di stato e avviare comunque il gioco?</translation
     <message>
         <source>Advanced Rendering Options</source>
         <translation>Opzioni avanzate di rendering</translation>
+    </message>
+    <message>
+        <source>All Games</source>
+        <translation>Tutti i giochi</translation>
     </message>
     <message>
         <source>Alpha Blending</source>
@@ -14383,6 +14422,10 @@ Questa azione non può essere annullata.</translation>
     <message>
         <source>Capture</source>
         <translation>Cattura</translation>
+    </message>
+    <message>
+        <source>Categories</source>
+        <translation>Categorie</translation>
     </message>
     <message>
         <source>Challenge Indicators</source>
@@ -14869,6 +14912,10 @@ Questa azione non può essere annullata.</translation>
         <translation>Inserisci il nome della preimpostazione del controller che desideri creare.</translation>
     </message>
     <message>
+        <source>Enter the name of the new category for this game.</source>
+        <translation>Inserisci il nome della nuova categoria per questo gioco.</translation>
+    </message>
+    <message>
         <source>Error</source>
         <translation>Errore</translation>
     </message>
@@ -14939,6 +14986,10 @@ Questa azione non può essere annullata.</translation>
     <message>
         <source>Fast forwards when the game stops updating the screen while reading from the disc. Does not apply to animated loading screens.</source>
         <translation>Accelera l&apos;emulazione quando il gioco smette di aggiornare lo schermo durante la lettura dal disco. Non si applica alle schermate di caricamento animate.</translation>
+    </message>
+    <message>
+        <source>Favorites First</source>
+        <translation>Prima i preferiti</translation>
     </message>
     <message>
         <source>Filter Framebuffer Uploads</source>
@@ -15087,6 +15138,10 @@ Questa azione non può essere annullata.</translation>
     <message>
         <source>Internal Resolution</source>
         <translation>Risoluzione interna</translation>
+    </message>
+    <message>
+        <source>Keeps favorite games at the top of the game list, regardless of the sort order.</source>
+        <translation>Mantiene i giochi preferiti in cima all’elenco dei giochi, indipendentemente dall’ordinamento.</translation>
     </message>
     <message>
         <source>Language</source>
@@ -15306,8 +15361,16 @@ Controlla il nome utente e la password, quindi riprova.</translation>
         <translation>N/A</translation>
     </message>
     <message>
+        <source>Name:</source>
+        <translation>Nome:</translation>
+    </message>
+    <message>
         <source>Navigate</source>
         <translation>Naviga</translation>
+    </message>
+    <message>
+        <source>New Category</source>
+        <translation>Nuova categoria</translation>
     </message>
     <message>
         <source>Newsprint</source>
@@ -15378,12 +15441,20 @@ Controlla il nome utente e la password, quindi riprova.</translation>
         <translation>Buffer di profondità PGXP</translation>
     </message>
     <message>
+        <source>Physical Disc Readahead</source>
+        <translation>Lettura anticipata dei dischi fisici</translation>
+    </message>
+    <message>
         <source>Reduces CPU usage of time stretching at a minor cost to audio quality.</source>
         <translation>Riduce l&apos;uso della CPU per l&apos;adattamento temporale a scapito di una lieve perdita di qualità audio.</translation>
     </message>
     <message>
         <source>Reduces block edges and noise around outlines in supported 24-bit FMVs.</source>
         <translation>Riduce i bordi dei blocchi e il rumore attorno ai contorni nei filmati FMV a 24 bit supportati.</translation>
+    </message>
+    <message>
+        <source>Remove From Favorites</source>
+        <translation>Rimuovi dai preferiti</translation>
     </message>
     <message>
         <source>Replaces these settings with a previously saved controller preset.</source>
@@ -15570,8 +15641,16 @@ Controlla il nome utente e la password, quindi riprova.</translation>
         <translation>Lunghezza della sequenza</translation>
     </message>
     <message>
+        <source>Sets how many sectors are read ahead when using physical discs, in place of Readahead Sectors. A larger buffer hides pauses in the drive without increasing its speed.</source>
+        <translation>Imposta quanti settori leggere in anticipo quando si usano dischi fisici, al posto di «Settori da leggere in anticipo». Un buffer più grande maschera le pause dell’unità senza aumentarne la velocità.</translation>
+    </message>
+    <message>
         <source>Settings reset to default.</source>
         <translation>Impostazioni reimpostate sui valori predefiniti.</translation>
+    </message>
+    <message>
+        <source>Show Category</source>
+        <translation>Mostra categoria</translation>
     </message>
     <message>
         <source>Show Localized Titles</source>
@@ -15660,6 +15739,10 @@ Controlla il nome utente e la password, quindi riprova.</translation>
     <message>
         <source>Synthwave</source>
         <translation>Synthwave</translation>
+    </message>
+    <message>
+        <source>Takes effect after restarting the game.</source>
+        <translation>Ha effetto dopo il riavvio del gioco.</translation>
     </message>
     <message>
         <source>Texture Cache Size</source>
@@ -18383,6 +18466,10 @@ Sei sicuro di voler continuare?</translation>
         <comment>IconSource</comment>
         <translation>Automatico</translation>
     </message>
+    <message>
+        <source>Favorites</source>
+        <translation>Preferiti</translation>
+    </message>
 </context>
 <context>
     <name>GameListModel</name>
@@ -18536,6 +18623,10 @@ Cercare ricorsivamente richiede più tempo, ma permette di identificare file anc
         <translation>Mostra titoli</translation>
     </message>
     <message>
+        <source>All Categories</source>
+        <translation>Tutte le categorie</translation>
+    </message>
+    <message>
         <source>All Types</source>
         <translation>Tutti i tipi</translation>
     </message>
@@ -18615,6 +18706,14 @@ Cercare ricorsivamente richiede più tempo, ma permette di identificare file anc
         <translation>Abilitato automaticamente quando il buffer di profondità PGXP è abilitato.</translation>
     </message>
     <message>
+        <source>Enabled by Widescreen</source>
+        <translation>Attivata dalla modalità widescreen</translation>
+    </message>
+    <message>
+        <source>Automatically enabled when widescreen rendering or a widescreen patch is enabled.</source>
+        <translation>Si attiva automaticamente quando è attivo il rendering widescreen o una patch widescreen.</translation>
+    </message>
+    <message>
         <source>Uses %1 when Frame Rate is set to %2.</source>
         <translation>Usa %1 quando la frequenza dei fotogrammi è impostata su %2.</translation>
     </message>
@@ -18657,6 +18756,18 @@ Cercare ricorsivamente richiede più tempo, ma permette di identificare file anc
     <message>
         <source>Enables idle fast forwarding and idle timeout scaling when enabled.</source>
         <translation>Accelera i cicli di attesa della CPU e adatta il tempo limite di attesa del blanking verticale quando la patch è abilitata.</translation>
+    </message>
+    <message>
+        <source>Only one of these patches can be enabled at a time. Enabling this patch disables the others.</source>
+        <translation>È possibile attivare una sola di queste patch alla volta. Attivando questa patch si disattivano le altre.</translation>
+    </message>
+    <message>
+        <source>Requires Restart</source>
+        <translation>Richiede il riavvio</translation>
+    </message>
+    <message>
+        <source>Enabling or disabling this patch takes effect when the game is restarted.</source>
+        <translation>L’attivazione o la disattivazione di questa patch ha effetto al riavvio del gioco.</translation>
     </message>
     <message>
         <source>Restricted in Hardcore Mode</source>
@@ -18724,6 +18835,13 @@ Cercare ricorsivamente richiede più tempo, ma permette di identificare file anc
     <message>
         <source>Automatic enabling is turned off, so these patches must be enabled manually.</source>
         <translation>L&apos;abilitazione automatica è disattivata. Occorre quindi abilitare queste patch manualmente.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n patches</source>
+        <translation>
+            <numerusform>%n patch</numerusform>
+            <numerusform>%n patch</numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -21349,20 +21467,12 @@ Fai clic tenendo premuto Maiusc per impostare più associazioni.</translation>
         <translation>Scala le coordinate X in relazione al centro dello schermo.</translation>
     </message>
     <message>
-        <source>Line Start Offset</source>
-        <translation>Offset di inizio riga</translation>
+        <source>Line Offset</source>
+        <translation>Offset di riga</translation>
     </message>
     <message>
         <source>Offset applied to lightgun vertical position that the Justifier will first trigger on.</source>
         <translation>Offset verticale applicato alla prima riga in cui il Justifier rileva il colpo.</translation>
-    </message>
-    <message>
-        <source>Line End Offset</source>
-        <translation>Offset di fine riga</translation>
-    </message>
-    <message>
-        <source>Offset applied to lightgun vertical position that the Justifier will last trigger on.</source>
-        <translation>Offset verticale applicato all’ultima riga in cui il Justifier rileva il colpo.</translation>
     </message>
     <message>
         <source>Tick Offset</source>
@@ -21371,30 +21481,6 @@ Fai clic tenendo premuto Maiusc per impostare più associazioni.</translation>
     <message>
         <source>Offset applied to lightgun horizontal position that the Justifier will trigger on.</source>
         <translation>Offset orizzontale applicato alla posizione in cui il Justifier rileva il colpo.</translation>
-    </message>
-    <message>
-        <source>Off-Screen Out-Of-Bounds Frames</source>
-        <translation>Durata del puntamento fuori schermo (fotogrammi)</translation>
-    </message>
-    <message>
-        <source>Number of frames that the Justifier is pointed out-of-bounds for an off-screen shot.</source>
-        <translation>Numero di fotogrammi per cui il Justifier rimane puntato oltre i bordi dello schermo per simulare un colpo fuori schermo.</translation>
-    </message>
-    <message>
-        <source>Off-Screen Trigger Frames</source>
-        <translation>Durata della pressione del grilletto per un colpo fuori schermo (fotogrammi)</translation>
-    </message>
-    <message>
-        <source>Number of frames that the trigger is held for an off-screen shot.</source>
-        <translation>Numero di fotogrammi per cui il grilletto viene tenuto premuto per un colpo fuori schermo.</translation>
-    </message>
-    <message>
-        <source>Off-Screen Release Frames</source>
-        <translation>Fotogrammi fuori schermo dopo il rilascio</translation>
-    </message>
-    <message>
-        <source>Number of frames that the Justifier is pointed out-of-bounds after the trigger is released, for an off-screen shot.</source>
-        <translation>Numero di fotogrammi per cui il Justifier rimane puntato oltre i bordi dello schermo dopo il rilascio del grilletto, durante un colpo fuori schermo.</translation>
     </message>
 </context>
 <context>
@@ -22382,6 +22468,14 @@ Fai clic tenendo premuto Maiusc per impostare più associazioni.</translation>
         <translation>Avvia una registrazione solo audio.</translation>
     </message>
     <message>
+        <source>&amp;Favorites First</source>
+        <translation>Prima i &amp;preferiti</translation>
+    </message>
+    <message>
+        <source>Keeps favorite games at the top of the game list, regardless of the sort order.</source>
+        <translation>Mantiene i giochi preferiti in cima all’elenco dei giochi, indipendentemente dall’ordinamento.</translation>
+    </message>
+    <message>
         <source>Automatic</source>
         <translation>Automatico</translation>
     </message>
@@ -22716,6 +22810,30 @@ I salvataggi non saranno recuperabili.</translation>
     <message>
         <source>You must select a disc to change discs.</source>
         <translation>Seleziona il disco da inserire.</translation>
+    </message>
+    <message>
+        <source>Remove From Favorites</source>
+        <translation>Rimuovi dai preferiti</translation>
+    </message>
+    <message>
+        <source>Add To Favorites</source>
+        <translation>Aggiungi ai preferiti</translation>
+    </message>
+    <message>
+        <source>Categories</source>
+        <translation>Categorie</translation>
+    </message>
+    <message>
+        <source>New Category...</source>
+        <translation>Nuova categoria…</translation>
+    </message>
+    <message>
+        <source>New Category</source>
+        <translation>Nuova categoria</translation>
+    </message>
+    <message>
+        <source>Enter the name of the new category:</source>
+        <translation>Inserisci il nome della nuova categoria:</translation>
     </message>
     <message>
         <source>Reset Play Time</source>
@@ -25221,6 +25339,13 @@ Vuoi aggiornare il collegamento affinché punti alla posizione attuale?</transla
     <message>
         <source>Controller {} disconnected.</source>
         <translation>Controller {} disconnesso.</translation>
+    </message>
+</context>
+<context>
+    <name>QtUtils</name>
+    <message>
+        <source>Could not read %1.</source>
+        <translation>Impossibile leggere %1.</translation>
     </message>
 </context>
 <context>

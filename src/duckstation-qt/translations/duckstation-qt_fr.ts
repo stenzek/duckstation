@@ -12,6 +12,26 @@
         <translation>DuckStation</translation>
     </message>
     <message>
+        <source>Copy Version</source>
+        <translation>Copier la version</translation>
+    </message>
+    <message>
+        <source>&quot;PlayStation&quot; and &quot;PSX&quot; are registered trademarks of Sony Interactive Entertainment Europe Limited. This project is not affiliated in any way with Sony Interactive Entertainment.</source>
+        <translation>« PlayStation » et « PSX » sont des marques déposées de Sony Interactive Entertainment Europe Limited. Ce projet n’est affilié d’aucune manière à Sony Interactive Entertainment.</translation>
+    </message>
+    <message>
+        <source>Third-Party Notices</source>
+        <translation>Mentions de tiers</translation>
+    </message>
+    <message>
+        <source>Icon by icons8</source>
+        <translation>Icône par icons8</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
         <source>%1 (%2)</source>
         <translation>%1 (%2)</translation>
     </message>
@@ -20,16 +40,12 @@
         <translation>DuckStation est un simulateur/émulateur gratuit de la console Sony PlayStation&lt;span style=&quot;vertical-align:super;&quot;&gt;TM&lt;/span&gt;, axé sur la jouabilité, la vitesse et la maintenabilité à long terme.</translation>
     </message>
     <message>
-        <source>Authors</source>
-        <translation>Auteurs</translation>
+        <source>DuckStation License</source>
+        <translation>Licence de DuckStation</translation>
     </message>
     <message>
         <source>and other contributors</source>
         <translation>et d&apos;autres contributeurs</translation>
-    </message>
-    <message>
-        <source>Icon by</source>
-        <translation>Icône par</translation>
     </message>
     <message>
         <source>License</source>
@@ -38,10 +54,6 @@
     <message>
         <source>DuckStation Third-Party Notices</source>
         <translation>Mentions de tiers DuckStation</translation>
-    </message>
-    <message>
-        <source>Missing thirdparty.html file. You should request it from where-ever you obtained DuckStation.</source>
-        <translation>Fichier thirdparty.html manquant. Vous devriez le demander à l&apos;endroit où vous avez obtenu DuckStation.</translation>
     </message>
 </context>
 <context>
@@ -1067,12 +1079,12 @@ Messages non lus : {}</translation>
         <translation>Paramètres de l&apos;interface</translation>
     </message>
     <message>
-        <source>Test Achievements Offline Mode</source>
-        <translation>Tester le mode hors ligne des succès</translation>
-    </message>
-    <message>
         <source>Enable RAIntegration</source>
         <translation>Activer l&apos;intégration RA</translation>
+    </message>
+    <message>
+        <source>Auto-Enable Patches</source>
+        <translation>Activer automatiquement les correctifs</translation>
     </message>
     <message>
         <source>CD-ROM Emulation</source>
@@ -1099,8 +1111,8 @@ Messages non lus : {}</translation>
         <translation>Mettre en pause au démarrage</translation>
     </message>
     <message>
-        <source>Auto-Enable PGXP Patches</source>
-        <translation>Activer automatiquement les correctifs PGXP</translation>
+        <source>Physical Disc Readahead:</source>
+        <translation>Lecture anticipée des disques physiques :</translation>
     </message>
     <message>
         <source>Physical Disc Drive Speed:</source>
@@ -1183,8 +1195,16 @@ Messages non lus : {}</translation>
         <translation>Décoché</translation>
     </message>
     <message>
+        <source>Automatically enables game patches made for enhancements such as PGXP and widescreen rendering, when available and the enhancement is in use.</source>
+        <translation>Active automatiquement les correctifs de jeu prévus pour des améliorations telles que PGXP et le rendu écran large, lorsqu’un correctif est disponible et que l’amélioration est utilisée.</translation>
+    </message>
+    <message>
         <source>Shows a debug menu bar with additional statistics and quick settings.</source>
         <translation>Affiche une barre de menu de débogage avec des statistiques additionnelles et des paramètres rapides.</translation>
+    </message>
+    <message>
+        <source>%1x</source>
+        <translation>%1x</translation>
     </message>
     <message>
         <source>Readahead Sectors</source>
@@ -1222,16 +1242,8 @@ Messages non lus : {}</translation>
         <translation>Coché</translation>
     </message>
     <message>
-        <source>Automatically enables game patches made for PGXP, when available and PGXP is turned on.</source>
-        <translation>Lorsque PGXP est activé, active automatiquement les correctifs PGXP disponibles pour le jeu.</translation>
-    </message>
-    <message>
         <source>Allows booting libcrypt-protected games without the required subchannel data, such as an SBI file. These games will not run correctly.</source>
         <translation>Permet de démarrer les jeux protégés par LibCrypt sans les données de sous-canal requises, telles que celles d&apos;un fichier SBI. Ces jeux ne fonctionneront pas correctement.</translation>
-    </message>
-    <message>
-        <source>8x</source>
-        <translation>8x</translation>
     </message>
     <message>
         <source>Sets the speed of the host drive when using physical discs. Higher speeds can reduce stutter, but make the drive louder. Set to &quot;Don&apos;t Change&quot; to leave the drive at its own speed. Not all drives support this.</source>
@@ -1242,16 +1254,20 @@ Messages non lus : {}</translation>
         <translation>Ignore les données de sous-canal fournies par le lecteur lors de la lecture de disques physiques et les génère systématiquement à la place. Cette option ne fonctionne pas avec les jeux protégés par LibCrypt, mais peut rendre la lecture plus fiable sur certains lecteurs.</translation>
     </message>
     <message>
-        <source>Forces all server calls to fail, useful for testing offline mode.</source>
-        <translation>Force l&apos;échec de tous les appels au serveur, ce qui est utile pour tester le mode hors ligne.</translation>
-    </message>
-    <message>
         <source>Enable RAIntegration (Development Only)</source>
         <translation>Activer RAIntegration (Développement uniquement)</translation>
     </message>
     <message>
         <source>When enabled, DuckStation will load the RAIntegration DLL which allows for achievement development.&lt;br&gt;The RA_Integration.dll file must be placed in the same directory as the DuckStation executable.</source>
         <translation>Lorsqu&apos;il est activé, DuckStation chargera la DLL RAIntegration, ce qui permet le développement des succès.&lt;br&gt;Le fichier RA_Integration.dll doit être placé dans le même répertoire que l&apos;exécutable DuckStation.</translation>
+    </message>
+    <message>
+        <source>Physical Disc Readahead</source>
+        <translation>Lecture anticipée des disques physiques</translation>
+    </message>
+    <message>
+        <source>Sets how many sectors are read ahead when using physical discs, in place of Readahead Sectors. A larger buffer hides pauses in the drive without increasing its speed.</source>
+        <translation>Définit le nombre de secteurs lus à l’avance sur les disques physiques, à la place du paramètre « Secteurs de lecture anticipée ». Un tampon plus grand masque les pauses du lecteur sans augmenter sa vitesse.</translation>
     </message>
     <message>
         <source>Current Cache Size: %1 (%2 in %3 objects)</source>
@@ -3447,6 +3463,16 @@ Affectation actuelle : %s</translation>
         <source>Skips over the busy loop that games use to wait for vertical blank.</source>
         <comment>settings_summary_idle_fast_forward</comment>
         <translation>Ignore la boucle d’attente active utilisée par les jeux pour attendre l’intervalle de retour vertical.</translation>
+    </message>
+    <message>
+        <source>Auto-Enable Patches</source>
+        <comment>settings_auto_enable_patches</comment>
+        <translation>Activer automatiquement les correctifs</translation>
+    </message>
+    <message>
+        <source>Automatically enables game patches made for enhancements such as PGXP and widescreen rendering.</source>
+        <comment>settings_summary_auto_enable_patches</comment>
+        <translation>Active automatiquement les correctifs de jeu prévus pour des améliorations telles que PGXP et le rendu écran large.</translation>
     </message>
     <message>
         <source>Uses PGXP for all instructions, not just memory operations. Automatic uses the game database setting.</source>
@@ -5873,6 +5899,25 @@ Voulez-vous vraiment continuer ?</translation>
         <translation>Activé par le tampon de profondeur PGXP</translation>
     </message>
     <message>
+        <source>Enabled by Widescreen</source>
+        <comment>patch_codes_effect_widescreen_enabled</comment>
+        <translation>Activé par le mode écran large</translation>
+    </message>
+    <message>
+        <source>Requires Restart</source>
+        <comment>patch_codes_effect_requires_restart</comment>
+        <translation>Redémarrage requis</translation>
+    </message>
+    <message numerus="yes">
+        <source>%d patches</source>
+        <comment>patch_codes_group_count</comment>
+        <extracomment>Android plural quantities: one=&quot;%d patch&quot;; other=&quot;%d patches&quot;</extracomment>
+        <translation>
+            <numerusform>%d correctif</numerusform>
+            <numerusform>%d correctifs</numerusform>
+        </translation>
+    </message>
+    <message>
         <source>Enables %1$s RAM</source>
         <comment>patch_codes_effect_ram_size</comment>
         <translation>Active %1$s de RAM</translation>
@@ -7079,16 +7124,6 @@ Les jeux multipistes au format bin nécessitent une feuille CUE (.cue) pour dém
         <source>Enables alignment and bus exceptions. Not needed for any known games.</source>
         <comment>settings_summary_recompiler_memory_exceptions</comment>
         <translation>Active les exceptions d&apos;alignement et de bus. Inutile pour les jeux connus.</translation>
-    </message>
-    <message>
-        <source>Auto-Enable PGXP Patches</source>
-        <comment>settings_pgxp_enable_patches</comment>
-        <translation>Activer automatiquement les correctifs PGXP</translation>
-    </message>
-    <message>
-        <source>Automatically enables game patches made for PGXP, when available and PGXP is turned on.</source>
-        <comment>settings_summary_pgxp_enable_patches</comment>
-        <translation>Lorsque PGXP est activé, active automatiquement les correctifs PGXP disponibles pour le jeu.</translation>
     </message>
     <message>
         <source>Depth Test Transparent Polygons</source>
@@ -9130,10 +9165,6 @@ Voulez-vous en importer une maintenant ?</translation>
         <translation>Coupure forcée de la lecture audio CD-DA et XA du CD-ROM. Peut être utilisé pour désactiver la musique de fond dans certains jeux.</translation>
     </message>
     <message>
-        <source>Disabled</source>
-        <translation>Désactivé</translation>
-    </message>
-    <message>
         <source>Decodes matrix-encoded surround from the stereo output to quadraphonic or 5.1 speakers, without adding latency. Games which do not encode surround will mostly play from the front speakers.</source>
         <translation>Décode sans latence supplémentaire le son surround matricé de la sortie stéréo pour des enceintes en configuration quadriphonique ou 5.1. Le son des jeux sans encodage surround sortira principalement des enceintes avant.</translation>
     </message>
@@ -9979,16 +10010,16 @@ L&apos;utilisation de ce code de triche ne fonctionnera pas comme prévu. Voulez
         <translation>Automatique (début d&apos;image)</translation>
     </message>
     <message numerus="yes">
-        <source>%n game patches need more RAM/VRAM than is installed.</source>
+        <source>%n game patch changes take effect after a restart.</source>
         <comment>OSD Message</comment>
         <translation>
-            <numerusform>%n correctif de jeu nécessite plus de RAM/VRAM que la quantité installée.</numerusform>
-            <numerusform>%n correctifs de jeu nécessitent plus de RAM/VRAM que la quantité installée.</numerusform>
+            <numerusform>%n modification des correctifs de jeu prendra effet après le redémarrage.</numerusform>
+            <numerusform>%n modifications des correctifs de jeu prendront effet après le redémarrage.</numerusform>
         </translation>
     </message>
     <message>
-        <source>Restart the game to enable them.</source>
-        <translation>Redémarrez le jeu pour les activer.</translation>
+        <source>Restart the game to apply them.</source>
+        <translation>Redémarrez le jeu pour les appliquer.</translation>
     </message>
     <message numerus="yes">
         <source>%n game patches are active.</source>
@@ -14048,7 +14079,7 @@ Vous ne pourrez pas annuler cette action.</translation>
     </message>
     <message>
         <source>Rewind Here</source>
-        <translation>Rembobiner jusqu'ici</translation>
+        <translation>Rembobiner jusqu&apos;ici</translation>
     </message>
     <message>
         <source>Right: </source>
@@ -14456,7 +14487,7 @@ Vous ne pourrez pas annuler cette action.</translation>
     </message>
     <message>
         <source>A {0} MB rewind buffer holds {1} states, allowing you to rewind up to {2:.2f} seconds.</source>
-        <translation>Un tampon de rembobinage de {0} Mo contient {1} états, ce qui permet de rembobiner jusqu'à {2:.2f} secondes.</translation>
+        <translation>Un tampon de rembobinage de {0} Mo contient {1} états, ce qui permet de rembobiner jusqu&apos;à {2:.2f} secondes.</translation>
     </message>
     <message>
         <source>Achievement Notifications</source>
@@ -14483,6 +14514,10 @@ Vous ne pourrez pas annuler cette action.</translation>
         <translation>Ajouter un shader</translation>
     </message>
     <message>
+        <source>Add To Favorites</source>
+        <translation>Ajouter aux favoris</translation>
+    </message>
+    <message>
         <source>Adds a new directory to the game search list.</source>
         <translation>Ajoute un nouveau répertoire à la liste de recherche de jeux.</translation>
     </message>
@@ -14493,6 +14528,10 @@ Vous ne pourrez pas annuler cette action.</translation>
     <message>
         <source>Advanced Settings</source>
         <translation>Paramètres avancés</translation>
+    </message>
+    <message>
+        <source>All Games</source>
+        <translation>Tous les jeux</translation>
     </message>
     <message>
         <source>All Time: {}</source>
@@ -14719,6 +14758,10 @@ Vous ne pouvez pas annuler cette action.</translation>
         <translation>Carrousel</translation>
     </message>
     <message>
+        <source>Categories</source>
+        <translation>Catégories</translation>
+    </message>
+    <message>
         <source>Challenge Indicators</source>
         <translation>Indicateurs de défi</translation>
     </message>
@@ -14856,7 +14899,7 @@ Vous ne pouvez pas annuler cette action.</translation>
     </message>
     <message>
         <source>Controls the volume of CD-DA and XA audio from the CD-ROM, relative to the rest of the game&apos;s audio.</source>
-        <translation>Règle le volume de l'audio CD-DA et XA provenant du CD-ROM par rapport au reste du son du jeu.</translation>
+        <translation>Règle le volume de l&apos;audio CD-DA et XA provenant du CD-ROM par rapport au reste du son du jeu.</translation>
     </message>
     <message>
         <source>Controls the volume of sound effects played by the Big Picture UI and achievement notifications.</source>
@@ -15283,6 +15326,10 @@ Vous ne pouvez pas annuler cette action.</translation>
         <translation>Mode Encore</translation>
     </message>
     <message>
+        <source>Enter the name of the new category for this game.</source>
+        <translation>Saisissez le nom de la nouvelle catégorie de ce jeu.</translation>
+    </message>
+    <message>
         <source>Example: https://www.example-not-a-real-domain.com/covers/${serial}.jpg</source>
         <translation>Exemple : https://www.example-not-a-real-domain.com/covers/${serial}.jpg</translation>
     </message>
@@ -15359,6 +15406,10 @@ Erreur :</translation>
     <message>
         <source>Fast forwards when the game stops updating the screen while reading from the disc. Does not apply to animated loading screens.</source>
         <translation>Active l’avance rapide lorsque le jeu cesse de mettre à jour l’écran pendant la lecture du disque. Ne s’applique pas aux écrans de chargement animés.</translation>
+    </message>
+    <message>
+        <source>Favorites First</source>
+        <translation>Favoris en premier</translation>
     </message>
     <message>
         <source>Filter Framebuffer Uploads</source>
@@ -15583,6 +15634,10 @@ Erreur :</translation>
     <message>
         <source>Interface Settings</source>
         <translation>Paramètres de l&apos;interface</translation>
+    </message>
+    <message>
+        <source>Keeps favorite games at the top of the game list, regardless of the sort order.</source>
+        <translation>Garde les jeux favoris en tête de la liste, quel que soit l’ordre de tri.</translation>
     </message>
     <message>
         <source>Last Played</source>
@@ -15825,8 +15880,20 @@ Veuillez vérifier votre nom d&apos;utilisateur et votre mot de passe, puis rée
         <translation>Coupe le son lorsque vous réduisez la fenêtre ou passez à une autre application, puis le rétablit à votre retour.</translation>
     </message>
     <message>
+        <source>Name:</source>
+        <translation>Nom :</translation>
+    </message>
+    <message>
+        <source>New Category</source>
+        <translation>Nouvelle catégorie</translation>
+    </message>
+    <message>
         <source>Overlap</source>
         <translation>Chevauchement</translation>
+    </message>
+    <message>
+        <source>Physical Disc Readahead</source>
+        <translation>Lecture anticipée des disques physiques</translation>
     </message>
     <message>
         <source>Reduces CPU usage of time stretching at a minor cost to audio quality.</source>
@@ -16185,6 +16252,10 @@ Veuillez vérifier votre nom d&apos;utilisateur et votre mot de passe, puis rée
         <translation>Retirer de la chaîne</translation>
     </message>
     <message>
+        <source>Remove From Favorites</source>
+        <translation>Retirer des favoris</translation>
+    </message>
+    <message>
         <source>Remove From List</source>
         <translation>Retirer de la liste</translation>
     </message>
@@ -16505,6 +16576,10 @@ Veuillez vérifier votre nom d&apos;utilisateur et votre mot de passe, puis rée
         <translation>Définit un seuil de vidage du tampon de profondeur émulé. Peut aider dans certains jeux.</translation>
     </message>
     <message>
+        <source>Sets how many sectors are read ahead when using physical discs, in place of Readahead Sectors. A larger buffer hides pauses in the drive without increasing its speed.</source>
+        <translation>Définit le nombre de secteurs lus à l’avance sur les disques physiques, à la place du paramètre « Secteurs de lecture anticipée ». Un tampon plus grand masque les pauses du lecteur sans augmenter sa vitesse.</translation>
+    </message>
+    <message>
         <source>Sets the custom scale percentage for achievement notifications.</source>
         <translation>Définit le pourcentage d&apos;échelle personnalisé pour les notifications de succès.</translation>
     </message>
@@ -16571,6 +16646,10 @@ Veuillez vérifier votre nom d&apos;utilisateur et votre mot de passe, puis rée
     <message>
         <source>Show CPU Usage</source>
         <translation>Afficher l&apos;utilisation du processeur</translation>
+    </message>
+    <message>
+        <source>Show Category</source>
+        <translation>Afficher la catégorie</translation>
     </message>
     <message>
         <source>Show Controller Input</source>
@@ -16863,6 +16942,10 @@ Veuillez vérifier votre nom d&apos;utilisateur et votre mot de passe, puis rée
     <message>
         <source>Synthwave</source>
         <translation>Synthwave</translation>
+    </message>
+    <message>
+        <source>Takes effect after restarting the game.</source>
+        <translation>Prend effet après le redémarrage du jeu.</translation>
     </message>
     <message>
         <source>Temporarily disables all enhancements, useful when testing.</source>
@@ -17485,7 +17568,7 @@ Voulez-vous {1} quand même ?</translation>
     </message>
     <message>
         <source>Frame Rate:</source>
-        <translation>Fréquence d'images :</translation>
+        <translation>Fréquence d&apos;images :</translation>
     </message>
     <message>
         <source>Disable Widescreen Rendering</source>
@@ -18339,6 +18422,10 @@ Les codes de la base de données seront toujours chargés et présents, sauf si 
         <translation>Le modèle d&apos;URL doit contenir au moins une des variables suivantes : ${title}, ${localizedtitle}, ${savetitle}, ${filetitle} ou ${serial}.</translation>
     </message>
     <message>
+        <source>Favorites</source>
+        <translation>Favoris</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>Inconnu</translation>
     </message>
@@ -18499,6 +18586,10 @@ L&apos;analyse récursive prend plus de temps, mais elle permet d&apos;identifie
         <translation>Afficher les titres</translation>
     </message>
     <message>
+        <source>All Categories</source>
+        <translation>Toutes les catégories</translation>
+    </message>
+    <message>
         <source>All Types</source>
         <translation>Tous les types</translation>
     </message>
@@ -18578,6 +18669,14 @@ L&apos;analyse récursive prend plus de temps, mais elle permet d&apos;identifie
         <translation>Activé automatiquement lorsque le tampon de profondeur PGXP est activé.</translation>
     </message>
     <message>
+        <source>Enabled by Widescreen</source>
+        <translation>Activé par le mode écran large</translation>
+    </message>
+    <message>
+        <source>Automatically enabled when widescreen rendering or a widescreen patch is enabled.</source>
+        <translation>S’active automatiquement lorsque le rendu écran large ou un correctif pour écran large est activé.</translation>
+    </message>
+    <message>
         <source>Uses %1 when Frame Rate is set to %2.</source>
         <translation>Utilise %1 lorsque la fréquence d’images est réglée sur %2.</translation>
     </message>
@@ -18620,6 +18719,18 @@ L&apos;analyse récursive prend plus de temps, mais elle permet d&apos;identifie
     <message>
         <source>Enables idle fast forwarding and idle timeout scaling when enabled.</source>
         <translation>Accélère les boucles d&apos;attente du CPU et ajuste le délai d&apos;attente du retour vertical lorsque le correctif est activé.</translation>
+    </message>
+    <message>
+        <source>Only one of these patches can be enabled at a time. Enabling this patch disables the others.</source>
+        <translation>Un seul de ces correctifs peut être actif à la fois. L’activation de ce correctif désactive les autres.</translation>
+    </message>
+    <message>
+        <source>Requires Restart</source>
+        <translation>Redémarrage requis</translation>
+    </message>
+    <message>
+        <source>Enabling or disabling this patch takes effect when the game is restarted.</source>
+        <translation>L’activation ou la désactivation de ce correctif prend effet au redémarrage du jeu.</translation>
     </message>
     <message>
         <source>Restricted in Hardcore Mode</source>
@@ -18687,6 +18798,13 @@ L&apos;analyse récursive prend plus de temps, mais elle permet d&apos;identifie
     <message>
         <source>Automatic enabling is turned off, so these patches must be enabled manually.</source>
         <translation>L&apos;activation automatique est désactivée. Ces correctifs doivent donc être activés manuellement.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n patches</source>
+        <translation>
+            <numerusform>%n correctif</numerusform>
+            <numerusform>%n correctifs</numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -21307,20 +21425,12 @@ Shift+clic pour définir plusieurs assignations.</translation>
         <translation>Met à l&apos;échelle les coordonnées X par rapport au centre de l&apos;écran.</translation>
     </message>
     <message>
-        <source>Line Start Offset</source>
-        <translation>Décalage de début de ligne</translation>
+        <source>Line Offset</source>
+        <translation>Décalage de ligne</translation>
     </message>
     <message>
         <source>Offset applied to lightgun vertical position that the Justifier will first trigger on.</source>
         <translation>Décalage appliqué à la position verticale du pistolet optique sur laquelle le Justifier se déclenchera en premier.</translation>
-    </message>
-    <message>
-        <source>Line End Offset</source>
-        <translation>Décalage de fin de ligne</translation>
-    </message>
-    <message>
-        <source>Offset applied to lightgun vertical position that the Justifier will last trigger on.</source>
-        <translation>Décalage appliqué à la position verticale du pistolet optique sur laquelle le Justifier se déclenchera pour la dernière fois.</translation>
     </message>
     <message>
         <source>Tick Offset</source>
@@ -21329,30 +21439,6 @@ Shift+clic pour définir plusieurs assignations.</translation>
     <message>
         <source>Offset applied to lightgun horizontal position that the Justifier will trigger on.</source>
         <translation>Décalage appliqué à la position horizontale du pistolet optique sur laquelle le Justifier se déclenchera.</translation>
-    </message>
-    <message>
-        <source>Off-Screen Out-Of-Bounds Frames</source>
-        <translation>Images hors champ pour les tirs hors écran</translation>
-    </message>
-    <message>
-        <source>Number of frames that the Justifier is pointed out-of-bounds for an off-screen shot.</source>
-        <translation>Nombre d&apos;images pendant lesquelles le Justifier est pointé hors champ pour un tir hors écran.</translation>
-    </message>
-    <message>
-        <source>Off-Screen Trigger Frames</source>
-        <translation>Images de déclenchement hors écran</translation>
-    </message>
-    <message>
-        <source>Number of frames that the trigger is held for an off-screen shot.</source>
-        <translation>Nombre d&apos;images pendant lesquelles la gâchette est maintenue pour un tir hors écran.</translation>
-    </message>
-    <message>
-        <source>Off-Screen Release Frames</source>
-        <translation>Images après relâchement de la gâchette (tir hors écran)</translation>
-    </message>
-    <message>
-        <source>Number of frames that the Justifier is pointed out-of-bounds after the trigger is released, for an off-screen shot.</source>
-        <translation>Nombre d&apos;images pendant lesquelles le Justifier est pointé hors champ après que la gâchette est relâchée, pour un tir hors écran.</translation>
     </message>
 </context>
 <context>
@@ -22203,6 +22289,14 @@ Shift+clic pour définir plusieurs assignations.</translation>
         <translation>Démarre un enregistrement audio uniquement.</translation>
     </message>
     <message>
+        <source>&amp;Favorites First</source>
+        <translation>&amp;Favoris en premier</translation>
+    </message>
+    <message>
+        <source>Keeps favorite games at the top of the game list, regardless of the sort order.</source>
+        <translation>Garde les jeux favoris en tête de la liste, quel que soit l’ordre de tri.</translation>
+    </message>
+    <message>
         <source>Automatic</source>
         <translation>Automatique</translation>
     </message>
@@ -22593,6 +22687,30 @@ Voulez-vous supprimer l&apos;état de sauvegarde et démarrer le jeu malgré tou
     <message>
         <source>Select Disc...</source>
         <translation>Sélectionner le disque...</translation>
+    </message>
+    <message>
+        <source>Remove From Favorites</source>
+        <translation>Retirer des favoris</translation>
+    </message>
+    <message>
+        <source>Add To Favorites</source>
+        <translation>Ajouter aux favoris</translation>
+    </message>
+    <message>
+        <source>Categories</source>
+        <translation>Catégories</translation>
+    </message>
+    <message>
+        <source>New Category...</source>
+        <translation>Nouvelle catégorie…</translation>
+    </message>
+    <message>
+        <source>New Category</source>
+        <translation>Nouvelle catégorie</translation>
+    </message>
+    <message>
+        <source>Enter the name of the new category:</source>
+        <translation>Saisissez le nom de la nouvelle catégorie :</translation>
     </message>
     <message>
         <source>Exclude From List</source>
@@ -24173,7 +24291,7 @@ Erreur : {1}</translation>
     </message>
     <message>
         <source>Rewind states could not be allocated.</source>
-        <translation>Impossible d'allouer les états de rembobinage.</translation>
+        <translation>Impossible d&apos;allouer les états de rembobinage.</translation>
     </message>
     <message>
         <source>Rewinding unavailable.</source>
@@ -25173,6 +25291,13 @@ Souhaitez-vous mettre à jour le raccourci pour qu&apos;il pointe vers l&apos;em
     <message>
         <source>Controller {} disconnected.</source>
         <translation>Manette {} déconnectée.</translation>
+    </message>
+</context>
+<context>
+    <name>QtUtils</name>
+    <message>
+        <source>Could not read %1.</source>
+        <translation>Impossible de lire %1.</translation>
     </message>
 </context>
 <context>

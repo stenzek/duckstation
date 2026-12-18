@@ -291,6 +291,16 @@
     </message>
 </context>
 <context>
+    <name>GamePatchSettingsWidget</name>
+    <message numerus="yes">
+        <source>%n patches</source>
+        <translation>
+            <numerusform>%n patch</numerusform>
+            <numerusform>%n patches</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>GameSummaryWidget</name>
     <message numerus="yes">
         <source>%n player(s)</source>

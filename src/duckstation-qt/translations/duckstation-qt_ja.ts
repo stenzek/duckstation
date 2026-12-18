@@ -12,6 +12,26 @@
         <translation>DuckStation</translation>
     </message>
     <message>
+        <source>Copy Version</source>
+        <translation>バージョンをコピー</translation>
+    </message>
+    <message>
+        <source>&quot;PlayStation&quot; and &quot;PSX&quot; are registered trademarks of Sony Interactive Entertainment Europe Limited. This project is not affiliated in any way with Sony Interactive Entertainment.</source>
+        <translation>「PlayStation」および「PSX」は Sony Interactive Entertainment Europe Limited の登録商標です。本プロジェクトは Sony Interactive Entertainment とは一切関係ありません。</translation>
+    </message>
+    <message>
+        <source>Third-Party Notices</source>
+        <translation>サードパーティに関する表記</translation>
+    </message>
+    <message>
+        <source>Icon by icons8</source>
+        <translation>アイコン提供: icons8</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
         <source>%1 (%2)</source>
         <translation>%1 (%2)</translation>
     </message>
@@ -20,16 +40,12 @@
         <translation>DuckStation は、プレイのしやすさ、速度、長期的な保守性を重視した、Sony PlayStation&lt;span style=&quot;vertical-align:super;&quot;&gt;TM&lt;/span&gt; コンソール用の無料シミュレーター/エミュレーターです。</translation>
     </message>
     <message>
-        <source>Authors</source>
-        <translation>製作</translation>
+        <source>DuckStation License</source>
+        <translation>DuckStation のライセンス</translation>
     </message>
     <message>
         <source>and other contributors</source>
         <translation>その他の貢献者</translation>
-    </message>
-    <message>
-        <source>Icon by</source>
-        <translation>アイコン提供：</translation>
     </message>
     <message>
         <source>License</source>
@@ -38,10 +54,6 @@
     <message>
         <source>DuckStation Third-Party Notices</source>
         <translation>DuckStation サードパーティー通知</translation>
-    </message>
-    <message>
-        <source>Missing thirdparty.html file. You should request it from where-ever you obtained DuckStation.</source>
-        <translation>thirdparty.html ファイルがありません。DuckStation の入手元に問い合わせてください。</translation>
     </message>
 </context>
 <context>
@@ -1054,12 +1066,12 @@ This session will start in offline mode.</source>
         <translation>インターフェース設定</translation>
     </message>
     <message>
-        <source>Test Achievements Offline Mode</source>
-        <translation>実績のオフラインモードをテスト</translation>
-    </message>
-    <message>
         <source>Enable RAIntegration</source>
         <translation>RAIntegration を有効にする</translation>
+    </message>
+    <message>
+        <source>Auto-Enable Patches</source>
+        <translation>パッチを自動で有効化</translation>
     </message>
     <message>
         <source>CD-ROM Emulation</source>
@@ -1086,8 +1098,8 @@ This session will start in offline mode.</source>
         <translation>起動時に一時停止</translation>
     </message>
     <message>
-        <source>Auto-Enable PGXP Patches</source>
-        <translation>PGXP パッチを自動で有効にする</translation>
+        <source>Physical Disc Readahead:</source>
+        <translation>物理ディスクの先読み:</translation>
     </message>
     <message>
         <source>Physical Disc Drive Speed:</source>
@@ -1166,6 +1178,14 @@ This session will start in offline mode.</source>
         <translation>追加の統計とクイック設定を含むデバッグメニューバーを表示します。</translation>
     </message>
     <message>
+        <source>Automatically enables game patches made for enhancements such as PGXP and widescreen rendering, when available and the enhancement is in use.</source>
+        <translation>PGXP やワイドスクリーンレンダリングなどの拡張機能を使用している場合、対応するゲームパッチがあれば自動的に有効にします。</translation>
+    </message>
+    <message>
+        <source>%1x</source>
+        <translation>%1x</translation>
+    </message>
+    <message>
         <source>Readahead Sectors</source>
         <translation>先読みセクター数</translation>
     </message>
@@ -1200,16 +1220,8 @@ This session will start in offline mode.</source>
         <translation>オン</translation>
     </message>
     <message>
-        <source>Automatically enables game patches made for PGXP, when available and PGXP is turned on.</source>
-        <translation>PGXP が有効で、対応するゲームパッチがある場合、そのパッチを自動的に有効にします。</translation>
-    </message>
-    <message>
         <source>Allows booting libcrypt-protected games without the required subchannel data, such as an SBI file. These games will not run correctly.</source>
         <translation>SBI ファイルなどに含まれる必要なサブチャンネルデータがなくても、libcrypt で保護されたゲームを起動できるようにします。これらのゲームは正常に動作しません。</translation>
-    </message>
-    <message>
-        <source>8x</source>
-        <translation>8x</translation>
     </message>
     <message>
         <source>Sets the speed of the host drive when using physical discs. Higher speeds can reduce stutter, but make the drive louder. Set to &quot;Don&apos;t Change&quot; to leave the drive at its own speed. Not all drives support this.</source>
@@ -1220,16 +1232,20 @@ This session will start in offline mode.</source>
         <translation>物理ディスク使用時にドライブが提供するサブチャンネルを無視し、常にサブチャンネルデータを生成します。LibCrypt 保護ゲームでは動作しませんが、一部のドライブでは読み取りの信頼性が向上する場合があります。</translation>
     </message>
     <message>
-        <source>Forces all server calls to fail, useful for testing offline mode.</source>
-        <translation>すべてのサーバー呼び出しを強制的に失敗させます。オフラインモードのテストに役立ちます。</translation>
-    </message>
-    <message>
         <source>Enable RAIntegration (Development Only)</source>
         <translation>RAIntegration を有効にする (開発者向け)</translation>
     </message>
     <message>
         <source>When enabled, DuckStation will load the RAIntegration DLL which allows for achievement development.&lt;br&gt;The RA_Integration.dll file must be placed in the same directory as the DuckStation executable.</source>
         <translation>有効にすると、実績の開発を可能にする RAIntegration DLL を読み込みます。&lt;br&gt;RA_Integration.dll ファイルを DuckStation の実行ファイルと同じディレクトリに配置する必要があります。</translation>
+    </message>
+    <message>
+        <source>Physical Disc Readahead</source>
+        <translation>物理ディスクの先読み</translation>
+    </message>
+    <message>
+        <source>Sets how many sectors are read ahead when using physical discs, in place of Readahead Sectors. A larger buffer hides pauses in the drive without increasing its speed.</source>
+        <translation>物理ディスクを使用する場合に、「先読みセクター数」の代わりに適用される先読みセクター数を設定します。バッファを大きくすると、ドライブの速度を上げずに読み込みの中断が目立たなくなります。</translation>
     </message>
     <message>
         <source>Current Cache Size: %1 (%2 in %3 objects)</source>
@@ -3424,6 +3440,16 @@ Current Binding: %s</source>
         <source>Skips over the busy loop that games use to wait for vertical blank.</source>
         <comment>settings_summary_idle_fast_forward</comment>
         <translation>ゲームが垂直帰線期間を待つために使用するビジーウェイトループをスキップします。</translation>
+    </message>
+    <message>
+        <source>Auto-Enable Patches</source>
+        <comment>settings_auto_enable_patches</comment>
+        <translation>パッチを自動で有効化</translation>
+    </message>
+    <message>
+        <source>Automatically enables game patches made for enhancements such as PGXP and widescreen rendering.</source>
+        <comment>settings_summary_auto_enable_patches</comment>
+        <translation>PGXP やワイドスクリーンレンダリングなどの拡張機能向けのゲームパッチを自動的に有効にします。</translation>
     </message>
     <message>
         <source>Uses PGXP for all instructions, not just memory operations. Automatic uses the game database setting.</source>
@@ -5844,6 +5870,24 @@ Are you sure you want to continue?</source>
         <translation>PGXP 深度バッファーと連動</translation>
     </message>
     <message>
+        <source>Enabled by Widescreen</source>
+        <comment>patch_codes_effect_widescreen_enabled</comment>
+        <translation>ワイドスクリーンで有効</translation>
+    </message>
+    <message>
+        <source>Requires Restart</source>
+        <comment>patch_codes_effect_requires_restart</comment>
+        <translation>再起動が必要</translation>
+    </message>
+    <message numerus="yes">
+        <source>%d patches</source>
+        <comment>patch_codes_group_count</comment>
+        <extracomment>Android plural quantities: one=&quot;%d patch&quot;; other=&quot;%d patches&quot;</extracomment>
+        <translation>
+            <numerusform>%d 件のパッチ</numerusform>
+        </translation>
+    </message>
+    <message>
         <source>Enables %1$s RAM</source>
         <comment>patch_codes_effect_ram_size</comment>
         <translation>RAM を %1$s に拡張</translation>
@@ -7048,16 +7092,6 @@ bin 形式のマルチトラックゲームを起動するには、キューシ�
         <source>Enables alignment and bus exceptions. Not needed for any known games.</source>
         <comment>settings_summary_recompiler_memory_exceptions</comment>
         <translation>アライメント例外とバス例外を有効にします。現在知られているゲームでは必要ありません。</translation>
-    </message>
-    <message>
-        <source>Auto-Enable PGXP Patches</source>
-        <comment>settings_pgxp_enable_patches</comment>
-        <translation>PGXP パッチを自動で有効にする</translation>
-    </message>
-    <message>
-        <source>Automatically enables game patches made for PGXP, when available and PGXP is turned on.</source>
-        <comment>settings_summary_pgxp_enable_patches</comment>
-        <translation>PGXP が有効で、対応するゲームパッチがある場合、そのパッチを自動的に有効にします。</translation>
     </message>
     <message>
         <source>Depth Test Transparent Polygons</source>
@@ -9078,10 +9112,6 @@ Would you like to import one now?</source>
         <translation>ゲームの音声を一切出力しないようにします。</translation>
     </message>
     <message>
-        <source>Disabled</source>
-        <translation>無効</translation>
-    </message>
-    <message>
         <source>Decodes matrix-encoded surround from the stereo output to quadraphonic or 5.1 speakers, without adding latency. Games which do not encode surround will mostly play from the front speakers.</source>
         <translation>ステレオ出力にマトリックス方式で符号化されたサラウンド信号を復号し、遅延を増やさずに 4 チャンネルまたは 5.1 チャンネルのスピーカーに出力します。サラウンド信号を符号化していないゲームの音声は、主にフロントスピーカーから出力されます。</translation>
     </message>
@@ -9946,15 +9976,15 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
         <translation>自動 (フレーム開始時)</translation>
     </message>
     <message numerus="yes">
-        <source>%n game patches need more RAM/VRAM than is installed.</source>
+        <source>%n game patch changes take effect after a restart.</source>
         <comment>OSD Message</comment>
         <translation>
-            <numerusform>%n 個のゲームパッチには、現在搭載されている量よりも多くの RAM/VRAM が必要です。</numerusform>
+            <numerusform>ゲームパッチの変更 %n 件は再起動後に反映されます。</numerusform>
         </translation>
     </message>
     <message>
-        <source>Restart the game to enable them.</source>
-        <translation>有効にするにはゲームを再起動してください。</translation>
+        <source>Restart the game to apply them.</source>
+        <translation>変更を適用するには、ゲームを再起動してください。</translation>
     </message>
     <message numerus="yes">
         <source>%n game patches are active.</source>
@@ -13137,6 +13167,10 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>シェーダーを追加</translation>
     </message>
     <message>
+        <source>Add To Favorites</source>
+        <translation>お気に入りに追加</translation>
+    </message>
+    <message>
         <source>Adds a new directory to the game search list.</source>
         <translation>ゲーム検索リストに新しいディレクトリを追加します。</translation>
     </message>
@@ -13147,6 +13181,10 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     <message>
         <source>Advanced Settings</source>
         <translation>高度な設定</translation>
+    </message>
+    <message>
+        <source>All Games</source>
+        <translation>すべてのゲーム</translation>
     </message>
     <message>
         <source>All Time: {}</source>
@@ -13367,6 +13405,10 @@ You cannot undo this action.</source>
     <message>
         <source>Carousel</source>
         <translation>カルーセル</translation>
+    </message>
+    <message>
+        <source>Categories</source>
+        <translation>カテゴリー</translation>
     </message>
     <message>
         <source>Challenge Indicators</source>
@@ -13881,6 +13923,10 @@ You cannot undo this action.</source>
         <translation>アンコールモード</translation>
     </message>
     <message>
+        <source>Enter the name of the new category for this game.</source>
+        <translation>このゲームに追加する新しいカテゴリーの名前を入力してください。</translation>
+    </message>
+    <message>
         <source>Execution Mode</source>
         <translation>実行モード</translation>
     </message>
@@ -13957,6 +14003,10 @@ Error was:</source>
     <message>
         <source>Fast forwards when the game stops updating the screen while reading from the disc. Does not apply to animated loading screens.</source>
         <translation>ディスク読み込み中にゲームが画面の更新を停止すると早送りします。アニメーション付きの読み込み画面には適用されません。</translation>
+    </message>
+    <message>
+        <source>Favorites First</source>
+        <translation>お気に入りを優先</translation>
     </message>
     <message>
         <source>Filter Framebuffer Uploads</source>
@@ -14121,6 +14171,10 @@ Error was:</source>
     <message>
         <source>Interface Settings</source>
         <translation>インターフェース設定</translation>
+    </message>
+    <message>
+        <source>Keeps favorite games at the top of the game list, regardless of the sort order.</source>
+        <translation>並べ替え順にかかわらず、お気に入りのゲームをリストの先頭に表示します。</translation>
     </message>
     <message>
         <source>Last Played</source>
@@ -16239,6 +16293,14 @@ Do you want to {1} anyway?</source>
         <translation>カーソルを移動</translation>
     </message>
     <message>
+        <source>Name:</source>
+        <translation>名前:</translation>
+    </message>
+    <message>
+        <source>New Category</source>
+        <translation>新しいカテゴリー</translation>
+    </message>
+    <message>
         <source>Newsprint</source>
         <translation>新聞紙</translation>
     </message>
@@ -16247,12 +16309,20 @@ Do you want to {1} anyway?</source>
         <translation>夜の庭</translation>
     </message>
     <message>
+        <source>Physical Disc Readahead</source>
+        <translation>物理ディスクの先読み</translation>
+    </message>
+    <message>
         <source>Presents extra frames for effects such as black frame insertion.</source>
         <translation>黒フレーム挿入などの効果のために追加フレームを表示します。</translation>
     </message>
     <message>
         <source>Release Date</source>
         <translation>発売日</translation>
+    </message>
+    <message>
+        <source>Remove From Favorites</source>
+        <translation>お気に入りから削除</translation>
     </message>
     <message>
         <source>Removes the scale of each object&apos;s transform from depth values. Fixes missing geometry in some games, but breaks others. Automatic uses the game database setting.</source>
@@ -16508,6 +16578,10 @@ Do you want to {1} anyway?</source>
         <translation>エミュレートされた深度バッファーを破棄するしきい値を設定します。一部のゲームに効果がある場合があります。</translation>
     </message>
     <message>
+        <source>Sets how many sectors are read ahead when using physical discs, in place of Readahead Sectors. A larger buffer hides pauses in the drive without increasing its speed.</source>
+        <translation>物理ディスクを使用する場合に、「先読みセクター数」の代わりに適用される先読みセクター数を設定します。バッファを大きくすると、ドライブの速度を上げずに読み込みの中断が目立たなくなります。</translation>
+    </message>
+    <message>
         <source>Sets the custom scale percentage for achievement notifications.</source>
         <translation>実績通知のカスタム倍率をパーセントで設定します。</translation>
     </message>
@@ -16570,6 +16644,10 @@ Do you want to {1} anyway?</source>
     <message>
         <source>Show CPU Usage</source>
         <translation>CPU 使用率を表示</translation>
+    </message>
+    <message>
+        <source>Show Category</source>
+        <translation>カテゴリーを表示</translation>
     </message>
     <message>
         <source>Show Controller Input</source>
@@ -16834,6 +16912,10 @@ Do you want to {1} anyway?</source>
     <message>
         <source>Sync To Host Refresh Rate</source>
         <translation>ホストのリフレッシュレートに同期</translation>
+    </message>
+    <message>
+        <source>Takes effect after restarting the game.</source>
+        <translation>ゲームの再起動後に反映されます。</translation>
     </message>
     <message>
         <source>Temporarily disables all enhancements, useful when testing.</source>
@@ -18289,6 +18371,10 @@ Are you sure you want to continue?</source>
         <translation>URL テンプレートには、${title}、${localizedtitle}、${savetitle}、${filetitle}、${serial} のうち少なくとも 1 つを含める必要があります。</translation>
     </message>
     <message>
+        <source>Favorites</source>
+        <translation>お気に入り</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>不明</translation>
     </message>
@@ -18449,6 +18535,10 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>ゲーム名を表示</translation>
     </message>
     <message>
+        <source>All Categories</source>
+        <translation>すべてのカテゴリー</translation>
+    </message>
+    <message>
         <source>All Types</source>
         <translation>すべての種類</translation>
     </message>
@@ -18528,6 +18618,14 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>PGXP 深度バッファーが有効な場合、自動的に有効になります。</translation>
     </message>
     <message>
+        <source>Enabled by Widescreen</source>
+        <translation>ワイドスクリーンで有効</translation>
+    </message>
+    <message>
+        <source>Automatically enabled when widescreen rendering or a widescreen patch is enabled.</source>
+        <translation>ワイドスクリーンレンダリングまたはワイドスクリーンパッチが有効な場合に、自動的に有効になります。</translation>
+    </message>
+    <message>
         <source>Uses %1 when Frame Rate is set to %2.</source>
         <translation>フレームレートが %2 に設定されている場合は %1 を使用します。</translation>
     </message>
@@ -18570,6 +18668,18 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <source>Enables idle fast forwarding and idle timeout scaling when enabled.</source>
         <translation>有効にすると、アイドルループの早送りとアイドルタイムアウトの調整が有効になります。</translation>
+    </message>
+    <message>
+        <source>Only one of these patches can be enabled at a time. Enabling this patch disables the others.</source>
+        <translation>これらのパッチは同時に 1 つしか有効にできません。このパッチを有効にすると、他のパッチは無効になります。</translation>
+    </message>
+    <message>
+        <source>Requires Restart</source>
+        <translation>再起動が必要</translation>
+    </message>
+    <message>
+        <source>Enabling or disabling this patch takes effect when the game is restarted.</source>
+        <translation>このパッチの有効・無効の変更は、ゲームの再起動後に反映されます。</translation>
     </message>
     <message>
         <source>Restricted in Hardcore Mode</source>
@@ -18637,6 +18747,12 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <source>Automatic enabling is turned off, so these patches must be enabled manually.</source>
         <translation>自動有効化がオフになっているため、これらのパッチは手動で有効にする必要があります。</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n patches</source>
+        <translation>
+            <numerusform>%n 件のパッチ</numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -21243,20 +21359,12 @@ Shift+クリックで複数のバインドを設定します。</translation>
         <translation>画面の中心を基準にして X 座標をスケーリングします。</translation>
     </message>
     <message>
-        <source>Line Start Offset</source>
-        <translation>ライン開始オフセット</translation>
+        <source>Line Offset</source>
+        <translation>ラインオフセット</translation>
     </message>
     <message>
         <source>Offset applied to lightgun vertical position that the Justifier will first trigger on.</source>
         <translation>Justifier が最初に反応するライトガンの垂直位置に適用するオフセットです。</translation>
-    </message>
-    <message>
-        <source>Line End Offset</source>
-        <translation>ライン終了オフセット</translation>
-    </message>
-    <message>
-        <source>Offset applied to lightgun vertical position that the Justifier will last trigger on.</source>
-        <translation>Justifier が最後に反応するライトガンの垂直位置に適用するオフセットです。</translation>
     </message>
     <message>
         <source>Tick Offset</source>
@@ -21265,30 +21373,6 @@ Shift+クリックで複数のバインドを設定します。</translation>
     <message>
         <source>Offset applied to lightgun horizontal position that the Justifier will trigger on.</source>
         <translation>Justifier が反応するライトガンの水平位置に適用するオフセットです。</translation>
-    </message>
-    <message>
-        <source>Off-Screen Out-Of-Bounds Frames</source>
-        <translation>画面外射撃の範囲外フレーム数</translation>
-    </message>
-    <message>
-        <source>Number of frames that the Justifier is pointed out-of-bounds for an off-screen shot.</source>
-        <translation>画面外射撃として扱うために Justifier を範囲外へ向けるフレーム数です。</translation>
-    </message>
-    <message>
-        <source>Off-Screen Trigger Frames</source>
-        <translation>画面外射撃のトリガーフレーム数</translation>
-    </message>
-    <message>
-        <source>Number of frames that the trigger is held for an off-screen shot.</source>
-        <translation>画面外射撃でトリガーを押し続けるフレーム数です。</translation>
-    </message>
-    <message>
-        <source>Off-Screen Release Frames</source>
-        <translation>画面外射撃で引き金を離した後のフレーム数</translation>
-    </message>
-    <message>
-        <source>Number of frames that the Justifier is pointed out-of-bounds after the trigger is released, for an off-screen shot.</source>
-        <translation>画面外射撃でトリガーを離した後、Justifier を範囲外へ向けておくフレーム数です。</translation>
     </message>
 </context>
 <context>
@@ -22023,6 +22107,14 @@ Shift+クリックで複数のバインドを設定します。</translation>
         <translation>音声のみの録音を開始します。</translation>
     </message>
     <message>
+        <source>&amp;Favorites First</source>
+        <translation>お気に入りを優先(&amp;F)</translation>
+    </message>
+    <message>
+        <source>Keeps favorite games at the top of the game list, regardless of the sort order.</source>
+        <translation>並べ替え順にかかわらず、お気に入りのゲームをリストの先頭に表示します。</translation>
+    </message>
+    <message>
         <source>Automatic</source>
         <translation>自動</translation>
     </message>
@@ -22533,6 +22625,30 @@ Do you want to delete the save state and boot the game anyway?</source>
     <message>
         <source>Select Disc...</source>
         <translation>ディスクを選択...</translation>
+    </message>
+    <message>
+        <source>Remove From Favorites</source>
+        <translation>お気に入りから削除</translation>
+    </message>
+    <message>
+        <source>Add To Favorites</source>
+        <translation>お気に入りに追加</translation>
+    </message>
+    <message>
+        <source>Categories</source>
+        <translation>カテゴリー</translation>
+    </message>
+    <message>
+        <source>New Category...</source>
+        <translation>新しいカテゴリー…</translation>
+    </message>
+    <message>
+        <source>New Category</source>
+        <translation>新しいカテゴリー</translation>
+    </message>
+    <message>
+        <source>Enter the name of the new category:</source>
+        <translation>新しいカテゴリーの名前を入力してください:</translation>
     </message>
     <message>
         <source>Exclude From List</source>
@@ -25108,6 +25224,13 @@ Would you like to update the shortcut to point to the current location?</source>
     <message>
         <source>Controller {} disconnected.</source>
         <translation>コントローラー {} が切断されました。</translation>
+    </message>
+</context>
+<context>
+    <name>QtUtils</name>
+    <message>
+        <source>Could not read %1.</source>
+        <translation>%1 を読み込めませんでした。</translation>
     </message>
 </context>
 <context>

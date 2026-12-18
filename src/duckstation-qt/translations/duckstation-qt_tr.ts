@@ -12,6 +12,26 @@
         <translation>DuckStation</translation>
     </message>
     <message>
+        <source>Copy Version</source>
+        <translation>Sürümü Kopyala</translation>
+    </message>
+    <message>
+        <source>&quot;PlayStation&quot; and &quot;PSX&quot; are registered trademarks of Sony Interactive Entertainment Europe Limited. This project is not affiliated in any way with Sony Interactive Entertainment.</source>
+        <translation>“PlayStation” ve “PSX”, Sony Interactive Entertainment Europe Limited’in tescilli ticari markalarıdır. Bu projenin Sony Interactive Entertainment ile hiçbir bağlantısı yoktur.</translation>
+    </message>
+    <message>
+        <source>Third-Party Notices</source>
+        <translation>Üçüncü Taraf Bildirimleri</translation>
+    </message>
+    <message>
+        <source>Icon by icons8</source>
+        <translation>Simge: icons8</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>Tamam</translation>
+    </message>
+    <message>
         <source>%1 (%2)</source>
         <translation>%1 (%2)</translation>
     </message>
@@ -20,16 +40,12 @@
         <translation>DuckStation, oynanabilirliğe, hıza ve uzun vadeli sürdürülebilirliğe odaklanan, Sony PlayStation&lt;span style=&quot;vertical-align:super;&quot;&gt;TM&lt;/span&gt; konsolunun özgür bir simülatörü/emülatörüdür.</translation>
     </message>
     <message>
-        <source>Authors</source>
-        <translation>Emeği Geçenler</translation>
+        <source>DuckStation License</source>
+        <translation>DuckStation Lisansı</translation>
     </message>
     <message>
         <source>and other contributors</source>
         <translation>ve diğer katkıda bulunanlar</translation>
-    </message>
-    <message>
-        <source>Icon by</source>
-        <translation>Simge Tasarımı</translation>
     </message>
     <message>
         <source>License</source>
@@ -38,10 +54,6 @@
     <message>
         <source>DuckStation Third-Party Notices</source>
         <translation>DuckStation Üçüncü Taraf Bildirimleri</translation>
-    </message>
-    <message>
-        <source>Missing thirdparty.html file. You should request it from where-ever you obtained DuckStation.</source>
-        <translation>thirdparty.html dosyası eksik. Dosyayı DuckStation’ı edindiğiniz yerden isteyin.</translation>
     </message>
 </context>
 <context>
@@ -1046,12 +1058,16 @@ Bu oturum çevrimdışı modda başlayacak.</translation>
         <translation>Arayüz Ayarları</translation>
     </message>
     <message>
-        <source>Test Achievements Offline Mode</source>
-        <translation>Başarımların Çevrimdışı Modunu Test Et</translation>
+        <source>Physical Disc Readahead:</source>
+        <translation>Fiziksel Diskten Önden Okuma:</translation>
     </message>
     <message>
         <source>Enable RAIntegration</source>
         <translation>RAIntegration&apos;ı Etkinleştir</translation>
+    </message>
+    <message>
+        <source>Auto-Enable Patches</source>
+        <translation>Yamaları Otomatik Etkinleştir</translation>
     </message>
     <message>
         <source>CD-ROM Emulation</source>
@@ -1076,10 +1092,6 @@ Bu oturum çevrimdışı modda başlayacak.</translation>
     <message>
         <source>Pause On Start</source>
         <translation>Başlangıçta Duraklat</translation>
-    </message>
-    <message>
-        <source>Auto-Enable PGXP Patches</source>
-        <translation>PGXP Yamalarını Otomatik Etkinleştir</translation>
     </message>
     <message>
         <source>Physical Disc Drive Speed:</source>
@@ -1170,8 +1182,16 @@ Bu oturum çevrimdışı modda başlayacak.</translation>
         <translation>İşaretsiz</translation>
     </message>
     <message>
+        <source>Automatically enables game patches made for enhancements such as PGXP and widescreen rendering, when available and the enhancement is in use.</source>
+        <translation>PGXP ve geniş ekran çizimi gibi iyileştirmeler kullanıldığında, varsa ilgili oyun yamalarını otomatik olarak etkinleştirir.</translation>
+    </message>
+    <message>
         <source>Shows a debug menu bar with additional statistics and quick settings.</source>
         <translation>Ek istatistikler ve hızlı ayarlar içeren bir hata ayıklama menü çubuğu gösterir.</translation>
+    </message>
+    <message>
+        <source>%1x</source>
+        <translation>%1x</translation>
     </message>
     <message>
         <source>Readahead Sectors</source>
@@ -1208,16 +1228,8 @@ Bu oturum çevrimdışı modda başlayacak.</translation>
         <translation>İşaretli</translation>
     </message>
     <message>
-        <source>Automatically enables game patches made for PGXP, when available and PGXP is turned on.</source>
-        <translation>PGXP açıkken, varsa PGXP için hazırlanmış oyun yamalarını otomatik olarak etkinleştirir.</translation>
-    </message>
-    <message>
         <source>Allows booting libcrypt-protected games without the required subchannel data, such as an SBI file. These games will not run correctly.</source>
         <translation>LibCrypt korumalı oyunların SBI dosyası gibi gerekli alt kanal verileri olmadan başlatılmasını sağlar. Bu oyunlar düzgün çalışmaz.</translation>
-    </message>
-    <message>
-        <source>8x</source>
-        <translation>8x</translation>
     </message>
     <message>
         <source>Sets the speed of the host drive when using physical discs. Higher speeds can reduce stutter, but make the drive louder. Set to &quot;Don&apos;t Change&quot; to leave the drive at its own speed. Not all drives support this.</source>
@@ -1228,16 +1240,20 @@ Bu oturum çevrimdışı modda başlayacak.</translation>
         <translation>Fiziksel disk kullanılırken sürücünün sağladığı alt kanal verisini yok sayar ve her zaman alt kanal verisi oluşturur. LibCrypt korumalı oyunlarda çalışmaz ancak bazı sürücülerde okuma güvenilirliğini artırabilir.</translation>
     </message>
     <message>
-        <source>Forces all server calls to fail, useful for testing offline mode.</source>
-        <translation>Tüm sunucu çağrılarının başarısız olmasını sağlar; çevrimdışı modu test etmek için yararlıdır.</translation>
-    </message>
-    <message>
         <source>Enable RAIntegration (Development Only)</source>
         <translation>RAIntegration&apos;ı Etkinleştir (Yalnızca Geliştirme İçin)</translation>
     </message>
     <message>
         <source>When enabled, DuckStation will load the RAIntegration DLL which allows for achievement development.&lt;br&gt;The RA_Integration.dll file must be placed in the same directory as the DuckStation executable.</source>
         <translation>Etkinleştirildiğinde DuckStation, başarım geliştirmeye olanak tanıyan RAIntegration DLL&apos;sini yükler.&lt;br&gt;RA_Integration.dll dosyası DuckStation çalıştırılabilir dosyasıyla aynı dizine yerleştirilmelidir.</translation>
+    </message>
+    <message>
+        <source>Physical Disc Readahead</source>
+        <translation>Fiziksel Diskten Önden Okuma</translation>
+    </message>
+    <message>
+        <source>Sets how many sectors are read ahead when using physical discs, in place of Readahead Sectors. A larger buffer hides pauses in the drive without increasing its speed.</source>
+        <translation>Fiziksel disk kullanılırken “Önden Okunacak Sektörler” ayarının yerine kaç sektörün önden okunacağını belirler. Daha büyük bir arabellek, sürücünün hızını artırmadan okuma duraklamalarını gizler.</translation>
     </message>
     <message>
         <source>Current Cache Size: %1 (%2 in %3 objects)</source>
@@ -3424,6 +3440,16 @@ Mevcut Atama: %s</translation>
         <source>Skips over the busy loop that games use to wait for vertical blank.</source>
         <comment>settings_summary_idle_fast_forward</comment>
         <translation>Oyunların dikey boşluk aralığını beklemek için kullandığı etkin bekleme döngüsünü atlar.</translation>
+    </message>
+    <message>
+        <source>Auto-Enable Patches</source>
+        <comment>settings_auto_enable_patches</comment>
+        <translation>Yamaları Otomatik Etkinleştir</translation>
+    </message>
+    <message>
+        <source>Automatically enables game patches made for enhancements such as PGXP and widescreen rendering.</source>
+        <comment>settings_summary_auto_enable_patches</comment>
+        <translation>PGXP ve geniş ekran çizimi gibi iyileştirmeler için hazırlanmış oyun yamalarını otomatik olarak etkinleştirir.</translation>
     </message>
     <message>
         <source>Uses PGXP for all instructions, not just memory operations. Automatic uses the game database setting.</source>
@@ -5844,6 +5870,24 @@ Devam etmek istediğinizden emin misiniz?</translation>
         <translation>PGXP Derinlik Arabelleği ile Etkinleşir</translation>
     </message>
     <message>
+        <source>Enabled by Widescreen</source>
+        <comment>patch_codes_effect_widescreen_enabled</comment>
+        <translation>Geniş Ekranla Etkinleşir</translation>
+    </message>
+    <message>
+        <source>Requires Restart</source>
+        <comment>patch_codes_effect_requires_restart</comment>
+        <translation>Yeniden Başlatma Gerekir</translation>
+    </message>
+    <message numerus="yes">
+        <source>%d patches</source>
+        <comment>patch_codes_group_count</comment>
+        <extracomment>Android plural quantities: one=&quot;%d patch&quot;; other=&quot;%d patches&quot;</extracomment>
+        <translation>
+            <numerusform>%d yama</numerusform>
+        </translation>
+    </message>
+    <message>
         <source>Enables %1$s RAM</source>
         <comment>patch_codes_effect_ram_size</comment>
         <translation>%1$s RAM Etkinleştirir</translation>
@@ -7048,16 +7092,6 @@ Birden çok iz içeren BIN biçimindeki oyunları başlatmak için bir cue dosya
         <source>Enables alignment and bus exceptions. Not needed for any known games.</source>
         <comment>settings_summary_recompiler_memory_exceptions</comment>
         <translation>Veri hizalama ve veri yolu istisnalarını etkinleştirir. Bilinen hiçbir oyun için gerekli değildir.</translation>
-    </message>
-    <message>
-        <source>Auto-Enable PGXP Patches</source>
-        <comment>settings_pgxp_enable_patches</comment>
-        <translation>PGXP Yamalarını Otomatik Etkinleştir</translation>
-    </message>
-    <message>
-        <source>Automatically enables game patches made for PGXP, when available and PGXP is turned on.</source>
-        <comment>settings_summary_pgxp_enable_patches</comment>
-        <translation>PGXP açıkken, varsa PGXP için hazırlanmış oyun yamalarını otomatik olarak etkinleştirir.</translation>
     </message>
     <message>
         <source>Depth Test Transparent Polygons</source>
@@ -9074,10 +9108,6 @@ Would you like to import one now?</source>
         <translation>CD-ROM’dan gelen hem CD-DA hem de XA sesini zorla susturur. Bazı oyunlarda arka plan müziğini devre dışı bırakmak için kullanılabilir.</translation>
     </message>
     <message>
-        <source>Disabled</source>
-        <translation>Kapalı</translation>
-    </message>
-    <message>
         <source>Decodes matrix-encoded surround from the stereo output to quadraphonic or 5.1 speakers, without adding latency. Games which do not encode surround will mostly play from the front speakers.</source>
         <translation>Stereo çıkıştaki matris kodlu çevresel sesi çözerek ek gecikme olmadan dört kanallı veya 5.1 hoparlör düzenine aktarır. Çevresel ses kodlaması kullanmayan oyunların sesi çoğunlukla ön hoparlörlerden gelir.</translation>
     </message>
@@ -9946,15 +9976,15 @@ Bu hileyi kullanmaya çalışmak beklenen sonucu vermeyecek. Devam etmek istiyor
         <translation>Otomatik (Kare Başlangıcı)</translation>
     </message>
     <message numerus="yes">
-        <source>%n game patches need more RAM/VRAM than is installed.</source>
+        <source>%n game patch changes take effect after a restart.</source>
         <comment>OSD Message</comment>
         <translation>
-            <numerusform>%n oyun yaması, kurulu olandan daha fazla RAM/VRAM gerektiriyor.</numerusform>
+            <numerusform>Oyun yamalarındaki %n değişiklik yeniden başlatmadan sonra geçerli olur.</numerusform>
         </translation>
     </message>
     <message>
-        <source>Restart the game to enable them.</source>
-        <translation>Bunları etkinleştirmek için oyunu yeniden başlatın.</translation>
+        <source>Restart the game to apply them.</source>
+        <translation>Değişiklikleri uygulamak için oyunu yeniden başlatın.</translation>
     </message>
     <message numerus="yes">
         <source>%n game patches are active.</source>
@@ -13139,6 +13169,10 @@ Sıfırla’ya tıklarsanız disk kalıbından okunan seri numarası geri yükle
         <translation>Gölgelendirici Ekle</translation>
     </message>
     <message>
+        <source>Add To Favorites</source>
+        <translation>Favorilere Ekle</translation>
+    </message>
+    <message>
         <source>Adds a new directory to the game search list.</source>
         <translation>Oyun arama listesine yeni dizin ekler.</translation>
     </message>
@@ -13149,6 +13183,10 @@ Sıfırla’ya tıklarsanız disk kalıbından okunan seri numarası geri yükle
     <message>
         <source>Advanced Settings</source>
         <translation>Gelişmiş Ayarlar</translation>
+    </message>
+    <message>
+        <source>All Games</source>
+        <translation>Tüm Oyunlar</translation>
     </message>
     <message>
         <source>All Time: {}</source>
@@ -13327,6 +13365,10 @@ Bu işlemi geri alamazsınız.</translation>
         <translation>İptal</translation>
     </message>
     <message>
+        <source>Categories</source>
+        <translation>Kategoriler</translation>
+    </message>
+    <message>
         <source>Change Disc</source>
         <translation>Diski Değiştir</translation>
     </message>
@@ -13432,7 +13474,7 @@ Bu işlemi geri alamazsınız.</translation>
     </message>
     <message>
         <source>Controls the volume of CD-DA and XA audio from the CD-ROM, relative to the rest of the game&apos;s audio.</source>
-        <translation>CD-ROM'dan okunan CD-DA ve XA seslerinin düzeyini oyunun diğer seslerine göre ayarlar.</translation>
+        <translation>CD-ROM&apos;dan okunan CD-DA ve XA seslerinin düzeyini oyunun diğer seslerine göre ayarlar.</translation>
     </message>
     <message>
         <source>Controls the volume of sound effects played by the Big Picture UI and achievement notifications.</source>
@@ -13867,6 +13909,10 @@ Bu işlemi geri alamazsınız.</translation>
         <translation>Encore Modu</translation>
     </message>
     <message>
+        <source>Enter the name of the new category for this game.</source>
+        <translation>Bu oyun için yeni kategorinin adını girin.</translation>
+    </message>
+    <message>
         <source>Execution Mode</source>
         <translation>CPU Yürütme Modu</translation>
     </message>
@@ -13919,6 +13965,10 @@ Hata:</translation>
     <message>
         <source>Fast forwards when the game stops updating the screen while reading from the disc. Does not apply to animated loading screens.</source>
         <translation>Oyun diskten okurken ekranı güncellemeyi durdurduğunda hızlandırır. Animasyonlu yükleme ekranlarında uygulanmaz.</translation>
+    </message>
+    <message>
+        <source>Favorites First</source>
+        <translation>Önce Favoriler</translation>
     </message>
     <message>
         <source>Filter Framebuffer Uploads</source>
@@ -14075,6 +14125,10 @@ Hata:</translation>
     <message>
         <source>Interface Settings</source>
         <translation>Arayüz Ayarları</translation>
+    </message>
+    <message>
+        <source>Keeps favorite games at the top of the game list, regardless of the sort order.</source>
+        <translation>Sıralama düzeninden bağımsız olarak favori oyunları oyun listesinin en üstünde tutar.</translation>
     </message>
     <message>
         <source>Last Played</source>
@@ -14241,6 +14295,14 @@ Hata:</translation>
         <translation>Pencereyi küçülttüğünüzde veya başka bir uygulamaya geçtiğinizde sesi kapatır. Geri döndüğünüzde sesi yeniden açar.</translation>
     </message>
     <message>
+        <source>Name:</source>
+        <translation>Ad:</translation>
+    </message>
+    <message>
+        <source>New Category</source>
+        <translation>Yeni Kategori</translation>
+    </message>
+    <message>
         <source>Newsprint</source>
         <translation>Gazete Kâğıdı</translation>
     </message>
@@ -14291,6 +14353,10 @@ Hata:</translation>
     <message>
         <source>Pauses the emulator when a controller with bindings is disconnected.</source>
         <translation>Tuş atamaları yapılmış bir kol çıkarılınca emülasyonu duraklatır.</translation>
+    </message>
+    <message>
+        <source>Physical Disc Readahead</source>
+        <translation>Fiziksel Diskten Önden Okuma</translation>
     </message>
     <message>
         <source>Press To Toggle</source>
@@ -14351,6 +14417,10 @@ Hata:</translation>
     <message>
         <source>Refreshes the list of unlocked achievements.</source>
         <translation>Kilidi açılmış başarımların listesini yeniler.</translation>
+    </message>
+    <message>
+        <source>Remove From Favorites</source>
+        <translation>Favorilerden Kaldır</translation>
     </message>
     <message>
         <source>Removes all bindings for this controller port.</source>
@@ -16550,6 +16620,10 @@ Yine de “{1}” işlemini yapmak istiyor musunuz?</translation>
         <translation>Emüle edilen derinlik arabelleğinin atılması için bir eşik belirler. Bazı oyunlarda yardımcı olabilir.</translation>
     </message>
     <message>
+        <source>Sets how many sectors are read ahead when using physical discs, in place of Readahead Sectors. A larger buffer hides pauses in the drive without increasing its speed.</source>
+        <translation>Fiziksel disk kullanılırken “Önden CD Okuma Sektörleri” ayarının yerine kaç sektörün önden okunacağını belirler. Daha büyük bir arabellek, sürücünün hızını artırmadan okuma duraklamalarını gizler.</translation>
+    </message>
+    <message>
         <source>Sets the fast forward speed. It is not guaranteed that this speed will be reached on all systems.</source>
         <translation>İleri sarma hızını ayarlar. Her sistemin bu hıza ulaşması garanti değildir.</translation>
     </message>
@@ -16604,6 +16678,10 @@ Yine de “{1}” işlemini yapmak istiyor musunuz?</translation>
     <message>
         <source>Show CPU Usage</source>
         <translation>İşlemci Kullanımını Göster</translation>
+    </message>
+    <message>
+        <source>Show Category</source>
+        <translation>Kategoriyi Göster</translation>
     </message>
     <message>
         <source>Show Controller Input</source>
@@ -16860,6 +16938,10 @@ Yine de “{1}” işlemini yapmak istiyor musunuz?</translation>
     <message>
         <source>Synthwave</source>
         <translation>Synthwave</translation>
+    </message>
+    <message>
+        <source>Takes effect after restarting the game.</source>
+        <translation>Oyun yeniden başlatıldığında geçerli olur.</translation>
     </message>
     <message>
         <source>Temporarily disables all enhancements, useful when testing.</source>
@@ -18287,6 +18369,10 @@ Devam etmek istediğinizden emin misiniz?</translation>
         <translation>URL şablonu ${title}, ${localizedtitle}, ${savetitle}, ${filetitle} veya ${serial} değişkenlerinden en az birini içermelidir.</translation>
     </message>
     <message>
+        <source>Favorites</source>
+        <translation>Favoriler</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>Bilinmiyor</translation>
     </message>
@@ -18447,6 +18533,10 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
         <translation>Başlıkları Göster</translation>
     </message>
     <message>
+        <source>All Categories</source>
+        <translation>Tüm Kategoriler</translation>
+    </message>
+    <message>
         <source>All Types</source>
         <translation>Tüm Tipler</translation>
     </message>
@@ -18526,6 +18616,14 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
         <translation>PGXP derinlik arabelleği etkinleştirildiğinde otomatik olarak etkinleşir.</translation>
     </message>
     <message>
+        <source>Enabled by Widescreen</source>
+        <translation>Geniş Ekranla Etkinleşir</translation>
+    </message>
+    <message>
+        <source>Automatically enabled when widescreen rendering or a widescreen patch is enabled.</source>
+        <translation>Geniş ekran çizimi veya geniş ekran yaması etkinleştirildiğinde otomatik olarak etkinleşir.</translation>
+    </message>
+    <message>
         <source>Uses %1 when Frame Rate is set to %2.</source>
         <translation>Kare hızı %2 olarak ayarlandığında %1 kullanır.</translation>
     </message>
@@ -18568,6 +18666,18 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
     <message>
         <source>Enables idle fast forwarding and idle timeout scaling when enabled.</source>
         <translation>Etkinleştirildiğinde yeniden derleyicide bekleme döngülerini hızlandırır ve boşta kalma zaman aşımını ölçekler.</translation>
+    </message>
+    <message>
+        <source>Only one of these patches can be enabled at a time. Enabling this patch disables the others.</source>
+        <translation>Bu yamalardan aynı anda yalnızca biri etkin olabilir. Bu yamayı etkinleştirdiğinizde diğerleri devre dışı kalır.</translation>
+    </message>
+    <message>
+        <source>Requires Restart</source>
+        <translation>Yeniden Başlatma Gerekir</translation>
+    </message>
+    <message>
+        <source>Enabling or disabling this patch takes effect when the game is restarted.</source>
+        <translation>Bu yamayı etkinleştirme veya devre dışı bırakma işlemi oyun yeniden başlatıldığında geçerli olur.</translation>
     </message>
     <message>
         <source>Restricted in Hardcore Mode</source>
@@ -18635,6 +18745,12 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
     <message>
         <source>Automatic enabling is turned off, so these patches must be enabled manually.</source>
         <translation>Otomatik etkinleştirme kapalı olduğundan bu yamaları elle etkinleştirmeniz gerekir.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n patches</source>
+        <translation>
+            <numerusform>%n yama</numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -21241,20 +21357,12 @@ Birden çok atama yapmak için Shift tuşunu basılı tutarak tıklayın.</trans
         <translation>X koordinatlarını ekranın ortasına göre oranlar.</translation>
     </message>
     <message>
-        <source>Line Start Offset</source>
-        <translation>Satır Başlangıç Ofseti</translation>
+        <source>Line Offset</source>
+        <translation>Satır Ofseti</translation>
     </message>
     <message>
         <source>Offset applied to lightgun vertical position that the Justifier will first trigger on.</source>
         <translation>Justifier’ın ilk kez kesme sinyali üreteceği dikey konuma uygulanan ofset.</translation>
-    </message>
-    <message>
-        <source>Line End Offset</source>
-        <translation>Satır Bitiş Ofseti</translation>
-    </message>
-    <message>
-        <source>Offset applied to lightgun vertical position that the Justifier will last trigger on.</source>
-        <translation>Justifier’ın son kez kesme sinyali üreteceği dikey konuma uygulanan ofset.</translation>
     </message>
     <message>
         <source>Tick Offset</source>
@@ -21263,30 +21371,6 @@ Birden çok atama yapmak için Shift tuşunu basılı tutarak tıklayın.</trans
     <message>
         <source>Offset applied to lightgun horizontal position that the Justifier will trigger on.</source>
         <translation>Justifier’ın kesme sinyali üreteceği yatay konuma uygulanan ofset.</translation>
-    </message>
-    <message>
-        <source>Off-Screen Out-Of-Bounds Frames</source>
-        <translation>Ekran Dışına Nişan Alınacak Kare Sayısı</translation>
-    </message>
-    <message>
-        <source>Number of frames that the Justifier is pointed out-of-bounds for an off-screen shot.</source>
-        <translation>Ekran dışı atışta Justifier’ın ekran sınırlarının dışında tutulacağı kare sayısı.</translation>
-    </message>
-    <message>
-        <source>Off-Screen Trigger Frames</source>
-        <translation>Ekran Dışı Atışta Tetiğin Basılı Kalacağı Kare Sayısı</translation>
-    </message>
-    <message>
-        <source>Number of frames that the trigger is held for an off-screen shot.</source>
-        <translation>Ekran dışı atış için tetiğin basılı tutulacağı kare sayısı.</translation>
-    </message>
-    <message>
-        <source>Off-Screen Release Frames</source>
-        <translation>Ekran Dışı Atışta Tetik Bırakıldıktan Sonraki Kare Sayısı</translation>
-    </message>
-    <message>
-        <source>Number of frames that the Justifier is pointed out-of-bounds after the trigger is released, for an off-screen shot.</source>
-        <translation>Ekran dışı atışta tetik bırakıldıktan sonra Justifier&apos;ın ekran sınırlarının dışında tutulacağı kare sayısı.</translation>
     </message>
 </context>
 <context>
@@ -22081,6 +22165,14 @@ Birden çok atama yapmak için Shift tuşunu basılı tutarak tıklayın.</trans
         <translation>Yalnızca ses kaydı başlatır.</translation>
     </message>
     <message>
+        <source>&amp;Favorites First</source>
+        <translation>Önce &amp;Favoriler</translation>
+    </message>
+    <message>
+        <source>Keeps favorite games at the top of the game list, regardless of the sort order.</source>
+        <translation>Sıralama düzeninden bağımsız olarak favori oyunları oyun listesinin en üstünde tutar.</translation>
+    </message>
+    <message>
         <source>Automatic</source>
         <translation>Otomatik</translation>
     </message>
@@ -22439,6 +22531,30 @@ Durum kaydı silinsin ve oyun yine de başlatılsın mı?</translation>
     <message>
         <source>Select Disc...</source>
         <translation>Disk Seç...</translation>
+    </message>
+    <message>
+        <source>Remove From Favorites</source>
+        <translation>Favorilerden Kaldır</translation>
+    </message>
+    <message>
+        <source>Add To Favorites</source>
+        <translation>Favorilere Ekle</translation>
+    </message>
+    <message>
+        <source>Categories</source>
+        <translation>Kategoriler</translation>
+    </message>
+    <message>
+        <source>New Category...</source>
+        <translation>Yeni Kategori…</translation>
+    </message>
+    <message>
+        <source>New Category</source>
+        <translation>Yeni Kategori</translation>
+    </message>
+    <message>
+        <source>Enter the name of the new category:</source>
+        <translation>Yeni kategorinin adını girin:</translation>
     </message>
     <message>
         <source>%1 FPS</source>
@@ -25105,6 +25221,13 @@ Kısayol, mevcut konumu gösterecek şekilde güncellensin mi?</translation>
     <message>
         <source>Cannot use batch mode, because no boot filename was specified.</source>
         <translation>Başlatılacak bir dosya adı belirtilmediği için toplu işlem modu kullanılamıyor.</translation>
+    </message>
+</context>
+<context>
+    <name>QtUtils</name>
+    <message>
+        <source>Could not read %1.</source>
+        <translation>%1 okunamadı.</translation>
     </message>
 </context>
 <context>

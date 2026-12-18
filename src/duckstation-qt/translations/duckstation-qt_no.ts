@@ -12,6 +12,26 @@
         <translation>DuckStation</translation>
     </message>
     <message>
+        <source>Copy Version</source>
+        <translation>Kopier versjon</translation>
+    </message>
+    <message>
+        <source>&quot;PlayStation&quot; and &quot;PSX&quot; are registered trademarks of Sony Interactive Entertainment Europe Limited. This project is not affiliated in any way with Sony Interactive Entertainment.</source>
+        <translation>«PlayStation» og «PSX» er registrerte varemerker som tilhører Sony Interactive Entertainment Europe Limited. Dette prosjektet har ingen tilknytning til Sony Interactive Entertainment.</translation>
+    </message>
+    <message>
+        <source>Third-Party Notices</source>
+        <translation>Tredjepartsmerknader</translation>
+    </message>
+    <message>
+        <source>Icon by icons8</source>
+        <translation>Ikon av icons8</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
         <source>%1 (%2)</source>
         <translation>%1 (%2)</translation>
     </message>
@@ -20,16 +40,12 @@
         <translation>DuckStation er en gratis simulator/emulator for Sony PlayStation&lt;span style=&quot;vertical-align:super;&quot;&gt;TM&lt;/span&gt;-konsollen, med vekt på spillbarhet, hastighet og vedlikehold over tid.</translation>
     </message>
     <message>
-        <source>Authors</source>
-        <translation>Utviklere</translation>
+        <source>DuckStation License</source>
+        <translation>DuckStation-lisens</translation>
     </message>
     <message>
         <source>and other contributors</source>
         <translation>og andre bidragsytere</translation>
-    </message>
-    <message>
-        <source>Icon by</source>
-        <translation>Ikon laget av</translation>
     </message>
     <message>
         <source>License</source>
@@ -38,10 +54,6 @@
     <message>
         <source>DuckStation Third-Party Notices</source>
         <translation>Tredjepartsmerknader for DuckStation</translation>
-    </message>
-    <message>
-        <source>Missing thirdparty.html file. You should request it from where-ever you obtained DuckStation.</source>
-        <translation>Filen thirdparty.html mangler. Du bør be om den fra stedet du fikk DuckStation.</translation>
     </message>
 </context>
 <context>
@@ -1075,12 +1087,20 @@ Denne økten starter i frakoblet modus.</translation>
         <translation>Aktiver RAIntegration</translation>
     </message>
     <message>
+        <source>Auto-Enable Patches</source>
+        <translation>Aktiver spillrettelser automatisk</translation>
+    </message>
+    <message>
         <source>CD-ROM Emulation</source>
         <translation>CD-ROM-emulering</translation>
     </message>
     <message>
         <source>Readahead Sectors:</source>
         <translation>Antall sektorer som leses på forhånd:</translation>
+    </message>
+    <message>
+        <source>Physical Disc Readahead:</source>
+        <translation>Forhåndslesing fra fysiske plater:</translation>
     </message>
     <message>
         <source> sectors</source>
@@ -1097,10 +1117,6 @@ Denne økten starter i frakoblet modus.</translation>
     <message>
         <source>Pause On Start</source>
         <translation>Sett på pause ved oppstart</translation>
-    </message>
-    <message>
-        <source>Auto-Enable PGXP Patches</source>
-        <translation>Aktiver PGXP-spillrettelser automatisk</translation>
     </message>
     <message>
         <source>Physical Disc Drive Speed:</source>
@@ -1179,8 +1195,16 @@ Denne økten starter i frakoblet modus.</translation>
         <translation>Ikke avmerket</translation>
     </message>
     <message>
+        <source>Automatically enables game patches made for enhancements such as PGXP and widescreen rendering, when available and the enhancement is in use.</source>
+        <translation>Aktiverer automatisk spillrettelser for forbedringer som PGXP og bredskjermgjengivelse når en rettelse er tilgjengelig og forbedringen er i bruk.</translation>
+    </message>
+    <message>
         <source>Shows a debug menu bar with additional statistics and quick settings.</source>
         <translation>Viser en feilsøkingsmenylinje med tilleggsstatistikk og hurtiginnstillinger.</translation>
+    </message>
+    <message>
+        <source>%1x</source>
+        <translation>%1x</translation>
     </message>
     <message>
         <source>Readahead Sectors</source>
@@ -1218,16 +1242,8 @@ Denne økten starter i frakoblet modus.</translation>
         <translation>Avmerket</translation>
     </message>
     <message>
-        <source>Automatically enables game patches made for PGXP, when available and PGXP is turned on.</source>
-        <translation>Aktiverer tilgjengelige spillrettelser for PGXP automatisk når PGXP er slått på.</translation>
-    </message>
-    <message>
         <source>Allows booting libcrypt-protected games without the required subchannel data, such as an SBI file. These games will not run correctly.</source>
         <translation>Tillater oppstart av LibCrypt-beskyttede spill uten de nødvendige underkanaldataene, for eksempel fra en SBI-fil. Spillene vil ikke fungere som de skal.</translation>
-    </message>
-    <message>
-        <source>8x</source>
-        <translation>8x</translation>
     </message>
     <message>
         <source>Sets the speed of the host drive when using physical discs. Higher speeds can reduce stutter, but make the drive louder. Set to &quot;Don&apos;t Change&quot; to leave the drive at its own speed. Not all drives support this.</source>
@@ -1246,16 +1262,16 @@ Denne økten starter i frakoblet modus.</translation>
         <translation>Når dette er aktivert, laster DuckStation RAIntegration-DLL-en som gjør det mulig å utvikle prestasjoner.&lt;br&gt;Filen RA_Integration.dll må ligge i samme mappe som den kjørbare DuckStation-filen.</translation>
     </message>
     <message>
+        <source>Physical Disc Readahead</source>
+        <translation>Forhåndslesing fra fysiske plater</translation>
+    </message>
+    <message>
+        <source>Sets how many sectors are read ahead when using physical discs, in place of Readahead Sectors. A larger buffer hides pauses in the drive without increasing its speed.</source>
+        <translation>Angir hvor mange sektorer som leses på forhånd fra fysiske plater, i stedet for innstillingen «Antall sektorer som leses på forhånd». En større buffer skjuler pauser i stasjonen uten å øke hastigheten.</translation>
+    </message>
+    <message>
         <source>Current Cache Size: %1 (%2 in %3 objects)</source>
         <translation>Gjeldende hurtigbufferstørrelse: %1 (%2 i %3 objekter)</translation>
-    </message>
-    <message>
-        <source>Test Achievements Offline Mode</source>
-        <translation>Test frakoblet modus for prestasjoner</translation>
-    </message>
-    <message>
-        <source>Forces all server calls to fail, useful for testing offline mode.</source>
-        <translation>Tvinger alle serverkall til å mislykkes, nyttig for testing av frakoblet modus.</translation>
     </message>
 </context>
 <context>
@@ -3551,6 +3567,25 @@ Gjeldende tilordning: %s</translation>
         <translation>Aktiveres av PGXP-dybdebufferen</translation>
     </message>
     <message>
+        <source>Enabled by Widescreen</source>
+        <comment>patch_codes_effect_widescreen_enabled</comment>
+        <translation>Aktiveres med bredskjerm</translation>
+    </message>
+    <message>
+        <source>Requires Restart</source>
+        <comment>patch_codes_effect_requires_restart</comment>
+        <translation>Krever omstart</translation>
+    </message>
+    <message numerus="yes">
+        <source>%d patches</source>
+        <comment>patch_codes_group_count</comment>
+        <extracomment>Android plural quantities: one=&quot;%d patch&quot;; other=&quot;%d patches&quot;</extracomment>
+        <translation>
+            <numerusform>%d rettelse</numerusform>
+            <numerusform>%d rettelser</numerusform>
+        </translation>
+    </message>
+    <message>
         <source>Enables %1$s RAM</source>
         <comment>patch_codes_effect_ram_size</comment>
         <translation>Aktiverer %1$s RAM</translation>
@@ -3589,6 +3624,16 @@ Gjeldende tilordning: %s</translation>
         <source>Frame Rate</source>
         <comment>settings_frame_rate</comment>
         <translation>Bildefrekvens</translation>
+    </message>
+    <message>
+        <source>Auto-Enable Patches</source>
+        <comment>settings_auto_enable_patches</comment>
+        <translation>Aktiver spillrettelser automatisk</translation>
+    </message>
+    <message>
+        <source>Automatically enables game patches made for enhancements such as PGXP and widescreen rendering.</source>
+        <comment>settings_summary_auto_enable_patches</comment>
+        <translation>Aktiverer automatisk spillrettelser for forbedringer som PGXP og bredskjermgjengivelse.</translation>
     </message>
     <message>
         <source>WARNING: Your game is still saving to a memory card. Continuing now may result in data corruption. We recommend resuming your game and waiting 5 seconds, then trying again.</source>
@@ -8209,16 +8254,6 @@ Vil du importere en nå?</translation>
         <translation>Aktiverer unntak ved feiljusterte adresser og bussfeil. Ikke nødvendig for noen kjente spill.</translation>
     </message>
     <message>
-        <source>Auto-Enable PGXP Patches</source>
-        <comment>settings_pgxp_enable_patches</comment>
-        <translation>Aktiver PGXP-spillrettelser automatisk</translation>
-    </message>
-    <message>
-        <source>Automatically enables game patches made for PGXP, when available and PGXP is turned on.</source>
-        <comment>settings_summary_pgxp_enable_patches</comment>
-        <translation>Aktiverer tilgjengelige spillrettelser for PGXP automatisk når PGXP er slått på.</translation>
-    </message>
-    <message>
         <source>Depth Test Transparent Polygons</source>
         <comment>settings_pgxp_transparent_depth_test</comment>
         <translation>Dybdetest for delvis gjennomsiktige polygoner</translation>
@@ -9126,10 +9161,6 @@ Vil du importere en nå?</translation>
         <translation>Justerer lydtempoet i stedet for å hoppe over lydrammer når hastigheten avviker fra 100%. Gir mye bedre lyd ved hurtigspoling eller redusert hastighet, med et lite ytelsestap.</translation>
     </message>
     <message>
-        <source>Disabled</source>
-        <translation>Deaktivert</translation>
-    </message>
-    <message>
         <source>Decodes matrix-encoded surround from the stereo output to quadraphonic or 5.1 speakers, without adding latency. Games which do not encode surround will mostly play from the front speakers.</source>
         <translation>Dekoder matrisekodet surroundlyd fra stereoutgangen til kvadrofoniske høyttalere eller 5.1-høyttalere uten ekstra forsinkelse. I spill uten surroundkoding kommer lyden hovedsakelig fra fronthøyttalerne.</translation>
     </message>
@@ -9979,16 +10010,16 @@ Denne juksekoden vil ikke fungere som forventet. Vil du fortsette?</translation>
         <translation>Automatisk (bildestart)</translation>
     </message>
     <message numerus="yes">
-        <source>%n game patches need more RAM/VRAM than is installed.</source>
+        <source>%n game patch changes take effect after a restart.</source>
         <comment>OSD Message</comment>
         <translation>
-            <numerusform>%n spillrettelse krever mer RAM/VRAM enn det som er installert.</numerusform>
-            <numerusform>%n spillrettelser krever mer RAM/VRAM enn det som er installert.</numerusform>
+            <numerusform>%n endring i spillrettelsene trer i kraft etter omstart.</numerusform>
+            <numerusform>%n endringer i spillrettelsene trer i kraft etter omstart.</numerusform>
         </translation>
     </message>
     <message>
-        <source>Restart the game to enable them.</source>
-        <translation>Start spillet på nytt for å aktivere dem.</translation>
+        <source>Restart the game to apply them.</source>
+        <translation>Start spillet på nytt for å ta i bruk endringene.</translation>
     </message>
     <message numerus="yes">
         <source>%n game patches are active.</source>
@@ -15656,6 +15687,14 @@ Kontroller brukernavnet og passordet, og prøv igjen.</translation>
         <translation>Bevar projeksjonspresisjon</translation>
     </message>
     <message>
+        <source>Add To Favorites</source>
+        <translation>Legg til i favoritter</translation>
+    </message>
+    <message>
+        <source>All Games</source>
+        <translation>Alle spill</translation>
+    </message>
+    <message>
         <source>Allow Booting Without Subchannel</source>
         <translation>Tillat oppstart uten underkanaldata</translation>
     </message>
@@ -15666,6 +15705,10 @@ Kontroller brukernavnet og passordet, og prøv igjen.</translation>
     <message>
         <source>Automatic enabling is turned off, so these patches must be enabled manually.</source>
         <translation>Automatisk aktivering er slått av, så disse rettelsene må aktiveres manuelt.</translation>
+    </message>
+    <message>
+        <source>Categories</source>
+        <translation>Kategorier</translation>
     </message>
     <message>
         <source>Compatibility Patches</source>
@@ -15700,8 +15743,20 @@ Kontroller brukernavnet og passordet, og prøv igjen.</translation>
         <translation>Aktiverer anti-aliasing-filteret som brukes ved endring av tonehøyden.</translation>
     </message>
     <message>
+        <source>Enter the name of the new category for this game.</source>
+        <translation>Skriv inn navnet på den nye kategorien for dette spillet.</translation>
+    </message>
+    <message>
         <source>FMV Deblocking</source>
         <translation>Reduser blokkstøy i FMV</translation>
+    </message>
+    <message>
+        <source>Favorites First</source>
+        <translation>Favoritter først</translation>
+    </message>
+    <message>
+        <source>Keeps favorite games at the top of the game list, regardless of the sort order.</source>
+        <translation>Holder favorittspill øverst i spillisten uansett sorteringsrekkefølge.</translation>
     </message>
     <message>
         <source>Load Replacements Asynchronously</source>
@@ -15724,8 +15779,20 @@ Kontroller brukernavnet og passordet, og prøv igjen.</translation>
         <translation>Demper lyden når du minimerer vinduet eller bytter til et annet program, og slår lyden på igjen når du bytter tilbake.</translation>
     </message>
     <message>
+        <source>Name:</source>
+        <translation>Navn:</translation>
+    </message>
+    <message>
+        <source>New Category</source>
+        <translation>Ny kategori</translation>
+    </message>
+    <message>
         <source>Overlap</source>
         <translation>Overlapping</translation>
+    </message>
+    <message>
+        <source>Physical Disc Readahead</source>
+        <translation>Forhåndslesing fra fysiske plater</translation>
     </message>
     <message>
         <source>Press To Toggle</source>
@@ -15854,6 +15921,10 @@ Kontroller brukernavnet og passordet, og prøv igjen.</translation>
     <message>
         <source>Remove From Chain</source>
         <translation>Fjern fra kjeden</translation>
+    </message>
+    <message>
+        <source>Remove From Favorites</source>
+        <translation>Fjern fra favoritter</translation>
     </message>
     <message>
         <source>Remove From List</source>
@@ -16312,6 +16383,10 @@ Kontroller brukernavnet og passordet, og prøv igjen.</translation>
         <translation>Angir en terskel for å forkaste den emulerte dybdebufferen. Kan hjelpe i enkelte spill.</translation>
     </message>
     <message>
+        <source>Sets how many sectors are read ahead when using physical discs, in place of Readahead Sectors. A larger buffer hides pauses in the drive without increasing its speed.</source>
+        <translation>Angir hvor mange sektorer som leses på forhånd fra fysiske plater, i stedet for innstillingen «Sektorer for forhåndslesing». En større buffer skjuler pauser i stasjonen uten å øke hastigheten.</translation>
+    </message>
+    <message>
         <source>Sets the custom scale percentage for achievement notifications.</source>
         <translation>Angir egendefinert skaleringsprosent for prestasjonsvarsler.</translation>
     </message>
@@ -16378,6 +16453,10 @@ Kontroller brukernavnet og passordet, og prøv igjen.</translation>
     <message>
         <source>Show CPU Usage</source>
         <translation>Vis CPU-bruk</translation>
+    </message>
+    <message>
+        <source>Show Category</source>
+        <translation>Vis kategori</translation>
     </message>
     <message>
         <source>Show Controller Input</source>
@@ -16718,6 +16797,10 @@ Kontroller brukernavnet og passordet, og prøv igjen.</translation>
     <message>
         <source>Sync To Host Refresh Rate</source>
         <translation>Synkroniser med vertens oppdateringsfrekvens</translation>
+    </message>
+    <message>
+        <source>Takes effect after restarting the game.</source>
+        <translation>Trer i kraft når spillet startes på nytt.</translation>
     </message>
     <message>
         <source>Temporarily disables all enhancements, useful when testing.</source>
@@ -18345,6 +18428,10 @@ Er du sikker på at du vil fortsette?</translation>
         <source>No URLs to download enumerated.</source>
         <translation>Ingen nettadresser for nedlasting ble funnet.</translation>
     </message>
+    <message>
+        <source>Favorites</source>
+        <translation>Favoritter</translation>
+    </message>
 </context>
 <context>
     <name>GameListModel</name>
@@ -18498,6 +18585,10 @@ Rekursiv skanning tar lengre tid, men finner filer i undermapper.</translation>
         <translation>Vis titler</translation>
     </message>
     <message>
+        <source>All Categories</source>
+        <translation>Alle kategorier</translation>
+    </message>
+    <message>
         <source>All Types</source>
         <translation>Alle typer</translation>
     </message>
@@ -18577,6 +18668,14 @@ Rekursiv skanning tar lengre tid, men finner filer i undermapper.</translation>
         <translation>Aktiveres automatisk når PGXP-dybdebufferen er aktivert.</translation>
     </message>
     <message>
+        <source>Enabled by Widescreen</source>
+        <translation>Aktiveres med bredskjerm</translation>
+    </message>
+    <message>
+        <source>Automatically enabled when widescreen rendering or a widescreen patch is enabled.</source>
+        <translation>Aktiveres automatisk når bredskjermgjengivelse eller en bredskjermrettelse er aktivert.</translation>
+    </message>
+    <message>
         <source>Uses %1 when Frame Rate is set to %2.</source>
         <translation>Bruker %1 når bildefrekvensen er satt til %2.</translation>
     </message>
@@ -18619,6 +18718,18 @@ Rekursiv skanning tar lengre tid, men finner filer i undermapper.</translation>
     <message>
         <source>Enables idle fast forwarding and idle timeout scaling when enabled.</source>
         <translation>Fremskynder venteløkker og skalerer tidsgrensen for venting på vertikal blanking når spillrettelsen er aktivert.</translation>
+    </message>
+    <message>
+        <source>Only one of these patches can be enabled at a time. Enabling this patch disables the others.</source>
+        <translation>Bare én av disse rettelsene kan være aktiv om gangen. Når du aktiverer denne rettelsen, deaktiveres de andre.</translation>
+    </message>
+    <message>
+        <source>Requires Restart</source>
+        <translation>Krever omstart</translation>
+    </message>
+    <message>
+        <source>Enabling or disabling this patch takes effect when the game is restarted.</source>
+        <translation>Endringen trer i kraft når spillet startes på nytt, både ved aktivering og deaktivering av denne rettelsen.</translation>
     </message>
     <message>
         <source>Restricted in Hardcore Mode</source>
@@ -18686,6 +18797,13 @@ Rekursiv skanning tar lengre tid, men finner filer i undermapper.</translation>
     <message>
         <source>Automatic enabling is turned off, so these patches must be enabled manually.</source>
         <translation>Automatisk aktivering er slått av, så disse rettelsene må aktiveres manuelt.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n patches</source>
+        <translation>
+            <numerusform>%n rettelse</numerusform>
+            <numerusform>%n rettelser</numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -21305,20 +21423,12 @@ Shift-klikk for å angi flere tilordninger.</translation>
         <translation>Skalerer X-koordinatene i forhold til midten av skjermen.</translation>
     </message>
     <message>
-        <source>Line Start Offset</source>
-        <translation>Forskyvning av startlinje</translation>
+        <source>Line Offset</source>
+        <translation>Linjeforskyvning</translation>
     </message>
     <message>
         <source>Offset applied to lightgun vertical position that the Justifier will first trigger on.</source>
         <translation>Forskyvning av den vertikale posisjonen der Justifier-lyspistolen først utløses.</translation>
-    </message>
-    <message>
-        <source>Line End Offset</source>
-        <translation>Forskyvning av sluttlinje</translation>
-    </message>
-    <message>
-        <source>Offset applied to lightgun vertical position that the Justifier will last trigger on.</source>
-        <translation>Forskyvning av den vertikale posisjonen der Justifier-lyspistolen sist utløses.</translation>
     </message>
     <message>
         <source>Tick Offset</source>
@@ -21327,30 +21437,6 @@ Shift-klikk for å angi flere tilordninger.</translation>
     <message>
         <source>Offset applied to lightgun horizontal position that the Justifier will trigger on.</source>
         <translation>Forskyvning av den horisontale posisjonen der Justifier-lyspistolen utløses.</translation>
-    </message>
-    <message>
-        <source>Off-Screen Out-Of-Bounds Frames</source>
-        <translation>Antall bilder utenfor skjermen</translation>
-    </message>
-    <message>
-        <source>Number of frames that the Justifier is pointed out-of-bounds for an off-screen shot.</source>
-        <translation>Antall bilder Justifier-lyspistolen peker utenfor skjermen ved et skudd utenfor skjermen.</translation>
-    </message>
-    <message>
-        <source>Off-Screen Trigger Frames</source>
-        <translation>Antall bilder med avtrekkeren inne utenfor skjermen</translation>
-    </message>
-    <message>
-        <source>Number of frames that the trigger is held for an off-screen shot.</source>
-        <translation>Antall bilder avtrekkeren holdes inne ved et skudd utenfor skjermen.</translation>
-    </message>
-    <message>
-        <source>Off-Screen Release Frames</source>
-        <translation>Antall bilder etter at avtrekkeren slippes ved skudd utenfor skjermen</translation>
-    </message>
-    <message>
-        <source>Number of frames that the Justifier is pointed out-of-bounds after the trigger is released, for an off-screen shot.</source>
-        <translation>Antall bilder Justifier-lyspistolen peker utenfor skjermen etter at avtrekkeren slippes, ved et skudd utenfor skjermen.</translation>
     </message>
 </context>
 <context>
@@ -22341,6 +22427,14 @@ Shift-klikk for å angi flere tilordninger.</translation>
         <translation>Starter et opptak med bare lyd.</translation>
     </message>
     <message>
+        <source>&amp;Favorites First</source>
+        <translation>&amp;Favoritter først</translation>
+    </message>
+    <message>
+        <source>Keeps favorite games at the top of the game list, regardless of the sort order.</source>
+        <translation>Holder favorittspill øverst i spillisten uansett sorteringsrekkefølge.</translation>
+    </message>
+    <message>
         <source>Automatic</source>
         <translation>Automatisk</translation>
     </message>
@@ -22679,6 +22773,30 @@ Vil du slette lagringstilstanden og starte spillet likevel?</translation>
     <message>
         <source>Select Disc...</source>
         <translation>Velg plate...</translation>
+    </message>
+    <message>
+        <source>Remove From Favorites</source>
+        <translation>Fjern fra favoritter</translation>
+    </message>
+    <message>
+        <source>Add To Favorites</source>
+        <translation>Legg til i favoritter</translation>
+    </message>
+    <message>
+        <source>Categories</source>
+        <translation>Kategorier</translation>
+    </message>
+    <message>
+        <source>New Category...</source>
+        <translation>Ny kategori …</translation>
+    </message>
+    <message>
+        <source>New Category</source>
+        <translation>Ny kategori</translation>
+    </message>
+    <message>
+        <source>Enter the name of the new category:</source>
+        <translation>Skriv inn navnet på den nye kategorien:</translation>
     </message>
     <message>
         <source>Exclude From List</source>
@@ -25171,6 +25289,13 @@ Vil du oppdatere snarveien slik at den peker til den gjeldende plasseringen?</tr
     <message>
         <source>Controller {} disconnected.</source>
         <translation>Kontroller {} frakoblet.</translation>
+    </message>
+</context>
+<context>
+    <name>QtUtils</name>
+    <message>
+        <source>Could not read %1.</source>
+        <translation>Kunne ikke lese %1.</translation>
     </message>
 </context>
 <context>

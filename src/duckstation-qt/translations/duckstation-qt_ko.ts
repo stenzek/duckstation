@@ -12,6 +12,26 @@
         <translation>DuckStation</translation>
     </message>
     <message>
+        <source>Copy Version</source>
+        <translation>버전 복사</translation>
+    </message>
+    <message>
+        <source>&quot;PlayStation&quot; and &quot;PSX&quot; are registered trademarks of Sony Interactive Entertainment Europe Limited. This project is not affiliated in any way with Sony Interactive Entertainment.</source>
+        <translation>“PlayStation” 및 “PSX”는 Sony Interactive Entertainment Europe Limited의 등록 상표입니다. 이 프로젝트는 Sony Interactive Entertainment와 아무런 관련이 없습니다.</translation>
+    </message>
+    <message>
+        <source>Third-Party Notices</source>
+        <translation>제삼자 고지 사항</translation>
+    </message>
+    <message>
+        <source>Icon by icons8</source>
+        <translation>아이콘 제공: icons8</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>확인</translation>
+    </message>
+    <message>
         <source>%1 (%2)</source>
         <translation>%1(%2)</translation>
     </message>
@@ -20,16 +40,12 @@
         <translation>DuckStation은 플레이 가능성, 속도, 장기적인 유지 관리에 초점을 맞춘 Sony PlayStation&lt;span style=&quot;vertical-align:super;&quot;&gt;TM&lt;/span&gt; 콘솔의 무료 시뮬레이터/에뮬레이터입니다.</translation>
     </message>
     <message>
-        <source>Authors</source>
-        <translation>저자</translation>
+        <source>DuckStation License</source>
+        <translation>DuckStation 라이선스</translation>
     </message>
     <message>
         <source>and other contributors</source>
         <translation>및 기타 기여자</translation>
-    </message>
-    <message>
-        <source>Icon by</source>
-        <translation>아이콘 :</translation>
     </message>
     <message>
         <source>License</source>
@@ -38,10 +54,6 @@
     <message>
         <source>DuckStation Third-Party Notices</source>
         <translation>DuckStation 써드파티 공지</translation>
-    </message>
-    <message>
-        <source>Missing thirdparty.html file. You should request it from where-ever you obtained DuckStation.</source>
-        <translation>thirdparty.html 파일이 없습니다. DuckStation을 입수한 곳에 이 파일을 요청해야 합니다.</translation>
     </message>
 </context>
 <context>
@@ -1044,12 +1056,12 @@ Error: {}</source>
         <translation>인터페이스 설정</translation>
     </message>
     <message>
-        <source>Test Achievements Offline Mode</source>
-        <translation>도전 과제 오프라인 모드 테스트</translation>
-    </message>
-    <message>
         <source>Enable RAIntegration</source>
         <translation>RAIntegration 활성화</translation>
+    </message>
+    <message>
+        <source>Auto-Enable Patches</source>
+        <translation>패치 자동 활성화</translation>
     </message>
     <message>
         <source>CD-ROM Emulation</source>
@@ -1076,8 +1088,8 @@ Error: {}</source>
         <translation>시작 시 일시 정지</translation>
     </message>
     <message>
-        <source>Auto-Enable PGXP Patches</source>
-        <translation>PGXP 패치 자동 활성화</translation>
+        <source>Physical Disc Readahead:</source>
+        <translation>물리 디스크 미리 읽기:</translation>
     </message>
     <message>
         <source>Physical Disc Drive Speed:</source>
@@ -1176,8 +1188,16 @@ Error: {}</source>
         <translation>사용 안 함</translation>
     </message>
     <message>
+        <source>Automatically enables game patches made for enhancements such as PGXP and widescreen rendering, when available and the enhancement is in use.</source>
+        <translation>PGXP나 와이드스크린 렌더링 같은 향상 기능을 사용 중이고 해당 패치가 있으면 게임 패치를 자동으로 활성화합니다.</translation>
+    </message>
+    <message>
         <source>Shows a debug menu bar with additional statistics and quick settings.</source>
         <translation>추가 통계 및 빠른 설정이 포함된 디버그 메뉴 표시줄을 표시합니다.</translation>
+    </message>
+    <message>
+        <source>%1x</source>
+        <translation>%1x</translation>
     </message>
     <message>
         <source>Readahead Sectors</source>
@@ -1214,16 +1234,8 @@ Error: {}</source>
         <translation>선택됨</translation>
     </message>
     <message>
-        <source>Automatically enables game patches made for PGXP, when available and PGXP is turned on.</source>
-        <translation>PGXP가 켜져 있고 해당 게임용 PGXP 패치가 있으면 자동으로 활성화합니다.</translation>
-    </message>
-    <message>
         <source>Allows booting libcrypt-protected games without the required subchannel data, such as an SBI file. These games will not run correctly.</source>
         <translation>SBI 파일과 같은 필수 서브채널 데이터 없이도 libcrypt로 보호된 게임을 부팅할 수 있게 합니다. 이러한 게임은 정상적으로 실행되지 않습니다.</translation>
-    </message>
-    <message>
-        <source>8x</source>
-        <translation>8x</translation>
     </message>
     <message>
         <source>Sets the speed of the host drive when using physical discs. Higher speeds can reduce stutter, but make the drive louder. Set to &quot;Don&apos;t Change&quot; to leave the drive at its own speed. Not all drives support this.</source>
@@ -1234,16 +1246,20 @@ Error: {}</source>
         <translation>실제 디스크 사용 시 드라이브가 제공하는 서브채널 데이터를 무시하고 항상 서브채널 데이터를 생성합니다. LibCrypt 게임에서는 작동하지 않지만 일부 드라이브의 읽기 안정성을 개선할 수 있습니다.</translation>
     </message>
     <message>
-        <source>Forces all server calls to fail, useful for testing offline mode.</source>
-        <translation>모든 서버 호출을 강제로 실패하게 합니다. 오프라인 모드 테스트에 유용합니다.</translation>
-    </message>
-    <message>
         <source>Enable RAIntegration (Development Only)</source>
         <translation>RAIntegration 활성화(개발 전용)</translation>
     </message>
     <message>
         <source>When enabled, DuckStation will load the RAIntegration DLL which allows for achievement development.&lt;br&gt;The RA_Integration.dll file must be placed in the same directory as the DuckStation executable.</source>
         <translation>이 기능을 활성화하면 DuckStation이 RAIntegration DLL을 불러와서 도전 과제를 개발할 수 있습니다.&lt;br&gt;RA_Integration.dll 파일은 DuckStation 실행 파일과 같은 디렉터리에 있어야 합니다.</translation>
+    </message>
+    <message>
+        <source>Physical Disc Readahead</source>
+        <translation>물리 디스크 미리 읽기</translation>
+    </message>
+    <message>
+        <source>Sets how many sectors are read ahead when using physical discs, in place of Readahead Sectors. A larger buffer hides pauses in the drive without increasing its speed.</source>
+        <translation>물리 디스크를 사용할 때 ‘미리 읽을 섹터 수’ 설정 대신 적용할 섹터 수를 지정합니다. 버퍼를 늘리면 드라이브 속도를 높이지 않고도 읽기 중단의 영향을 줄일 수 있습니다.</translation>
     </message>
     <message>
         <source>Current Cache Size: %1 (%2 in %3 objects)</source>
@@ -3430,6 +3446,16 @@ Current Binding: %s</source>
         <source>Skips over the busy loop that games use to wait for vertical blank.</source>
         <comment>settings_summary_idle_fast_forward</comment>
         <translation>게임이 수직 귀선을 기다리는 데 사용하는 바쁜 대기 루프를 건너뜁니다.</translation>
+    </message>
+    <message>
+        <source>Auto-Enable Patches</source>
+        <comment>settings_auto_enable_patches</comment>
+        <translation>패치 자동 활성화</translation>
+    </message>
+    <message>
+        <source>Automatically enables game patches made for enhancements such as PGXP and widescreen rendering.</source>
+        <comment>settings_summary_auto_enable_patches</comment>
+        <translation>PGXP 및 와이드스크린 렌더링 같은 향상 기능을 위한 게임 패치를 자동으로 활성화합니다.</translation>
     </message>
     <message>
         <source>Uses PGXP for all instructions, not just memory operations. Automatic uses the game database setting.</source>
@@ -5850,6 +5876,24 @@ Are you sure you want to continue?</source>
         <translation>PGXP 심도 버퍼와 연동</translation>
     </message>
     <message>
+        <source>Enabled by Widescreen</source>
+        <comment>patch_codes_effect_widescreen_enabled</comment>
+        <translation>와이드스크린에서 활성화</translation>
+    </message>
+    <message>
+        <source>Requires Restart</source>
+        <comment>patch_codes_effect_requires_restart</comment>
+        <translation>재시작 필요</translation>
+    </message>
+    <message numerus="yes">
+        <source>%d patches</source>
+        <comment>patch_codes_group_count</comment>
+        <extracomment>Android plural quantities: one=&quot;%d patch&quot;; other=&quot;%d patches&quot;</extracomment>
+        <translation>
+            <numerusform>패치 %d개</numerusform>
+        </translation>
+    </message>
+    <message>
         <source>Enables %1$s RAM</source>
         <comment>patch_codes_effect_ram_size</comment>
         <translation>%1$s RAM 활성화</translation>
@@ -7054,16 +7098,6 @@ bin 형식의 멀티트랙 게임을 시작하려면 큐 시트(.cue)가 필요�
         <source>Enables alignment and bus exceptions. Not needed for any known games.</source>
         <comment>settings_summary_recompiler_memory_exceptions</comment>
         <translation>정렬 예외와 버스 예외를 활성화합니다. 이 기능이 필요한 것으로 알려진 게임은 없습니다.</translation>
-    </message>
-    <message>
-        <source>Auto-Enable PGXP Patches</source>
-        <comment>settings_pgxp_enable_patches</comment>
-        <translation>PGXP 패치 자동 활성화</translation>
-    </message>
-    <message>
-        <source>Automatically enables game patches made for PGXP, when available and PGXP is turned on.</source>
-        <comment>settings_summary_pgxp_enable_patches</comment>
-        <translation>PGXP가 켜져 있고 해당 게임용 PGXP 패치가 있으면 자동으로 활성화합니다.</translation>
     </message>
     <message>
         <source>Depth Test Transparent Polygons</source>
@@ -9124,10 +9158,6 @@ Would you like to import one now?</source>
         <translation>CD-ROM에서 CD-DA 및 XA 음향을 모두 강제 음소거합니다. 일부 게임에서 배경 음악을 비활성화하는데 사용할 수 있습니다.</translation>
     </message>
     <message>
-        <source>Disabled</source>
-        <translation>비활성화</translation>
-    </message>
-    <message>
         <source>Decodes matrix-encoded surround from the stereo output to quadraphonic or 5.1 speakers, without adding latency. Games which do not encode surround will mostly play from the front speakers.</source>
         <translation>스테레오 출력에 매트릭스 방식으로 인코딩된 서라운드 신호를 디코딩해 지연을 늘리지 않고 4채널 또는 5.1채널 스피커로 출력합니다. 서라운드 신호를 인코딩하지 않은 게임의 소리는 주로 전방 스피커에서 재생됩니다.</translation>
     </message>
@@ -9957,15 +9987,15 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
         <translation>자동 (프레임 시작)</translation>
     </message>
     <message numerus="yes">
-        <source>%n game patches need more RAM/VRAM than is installed.</source>
+        <source>%n game patch changes take effect after a restart.</source>
         <comment>OSD Message</comment>
         <translation>
-            <numerusform>%n개의 게임 패치에 현재 설치된 용량보다 많은 RAM/VRAM이 필요합니다.</numerusform>
+            <numerusform>게임 패치 변경 사항 %n개는 재시작 후 적용됩니다.</numerusform>
         </translation>
     </message>
     <message>
-        <source>Restart the game to enable them.</source>
-        <translation>활성화하려면 게임을 다시 시작하세요.</translation>
+        <source>Restart the game to apply them.</source>
+        <translation>변경 사항을 적용하려면 게임을 재시작하세요.</translation>
     </message>
     <message numerus="yes">
         <source>%n game patches are active.</source>
@@ -13196,12 +13226,20 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>정보</translation>
     </message>
     <message>
+        <source>Add To Favorites</source>
+        <translation>즐겨찾기에 추가</translation>
+    </message>
+    <message>
         <source>Adds additional precision to PGXP data post-projection. May improve visuals in some games. Automatic uses the game database setting.</source>
         <translation>투영 후 PGXP 데이터의 정밀도를 높입니다. 일부 게임에서 화면이 개선될 수 있습니다. 자동으로 설정하면 게임 데이터베이스의 설정을 사용합니다.</translation>
     </message>
     <message>
         <source>Advanced Settings</source>
         <translation>고급 설정</translation>
+    </message>
+    <message>
+        <source>All Games</source>
+        <translation>모든 게임</translation>
     </message>
     <message>
         <source>All Time: {}</source>
@@ -13406,6 +13444,10 @@ You cannot undo this action.</source>
     <message>
         <source>Carousel</source>
         <translation>캐러셀</translation>
+    </message>
+    <message>
+        <source>Categories</source>
+        <translation>카테고리</translation>
     </message>
     <message>
         <source>Challenge Indicators</source>
@@ -13934,6 +13976,10 @@ You cannot undo this action.</source>
         <translation>생성하려는 컨트롤러 사전 설정의 이름을 입력하세요.</translation>
     </message>
     <message>
+        <source>Enter the name of the new category for this game.</source>
+        <translation>이 게임에 추가할 새 카테고리의 이름을 입력하세요.</translation>
+    </message>
+    <message>
         <source>Example: https://www.example-not-a-real-domain.com/covers/${serial}.jpg</source>
         <translation>예 : https://www.example-not-a-real-domain.com/covers/${serial}.jpg</translation>
     </message>
@@ -13999,6 +14045,10 @@ Error was:</source>
     <message>
         <source>Fast forwards when the game stops updating the screen while reading from the disc. Does not apply to animated loading screens.</source>
         <translation>게임이 디스크를 읽느라 화면 갱신을 멈추면 빨리 감습니다. 애니메이션 로딩 화면에는 적용되지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Favorites First</source>
+        <translation>즐겨찾기 먼저 표시</translation>
     </message>
     <message>
         <source>Filter Framebuffer Uploads</source>
@@ -14073,6 +14123,10 @@ Error was:</source>
     <message>
         <source>Internal Resolution</source>
         <translation>내부 해상도</translation>
+    </message>
+    <message>
+        <source>Keeps favorite games at the top of the game list, regardless of the sort order.</source>
+        <translation>정렬 순서와 관계없이 즐겨찾기에 추가한 게임을 게임 목록 맨 위에 표시합니다.</translation>
     </message>
     <message>
         <source>Language</source>
@@ -14212,8 +14266,16 @@ Please check your username and password, and try again.</source>
         <translation>창을 최소화하거나 다른 애플리케이션으로 전환하면 음소거하고, 돌아오면 음소거를 해제합니다.</translation>
     </message>
     <message>
+        <source>Name:</source>
+        <translation>이름:</translation>
+    </message>
+    <message>
         <source>Navigate</source>
         <translation>탐색</translation>
+    </message>
+    <message>
+        <source>New Category</source>
+        <translation>새 카테고리</translation>
     </message>
     <message>
         <source>No</source>
@@ -14261,6 +14323,10 @@ Please check your username and password, and try again.</source>
         <translation>상위 디렉터리</translation>
     </message>
     <message>
+        <source>Physical Disc Readahead</source>
+        <translation>물리 디스크 미리 읽기</translation>
+    </message>
+    <message>
         <source>Please enter your user name and password for retroachievements.org below. Your password will not be saved in DuckStation, an access token will be generated and used instead.</source>
         <translation>아래에 retroachievements.org의 아이디와 비밀번호를 입력하세요. 비밀번호는 DuckStation에 저장되지 않으며, 액세스 토큰이 생성되어 사용됩니다.</translation>
     </message>
@@ -14279,6 +14345,10 @@ Please check your username and password, and try again.</source>
     <message>
         <source>Reduces the frame rate of the interface when you switch to another application, to save power.</source>
         <translation>다른 애플리케이션으로 전환하면 절전을 위해 인터페이스의 프레임 속도를 낮춥니다.</translation>
+    </message>
+    <message>
+        <source>Remove From Favorites</source>
+        <translation>즐겨찾기에서 제거</translation>
     </message>
     <message>
         <source>Removes all bindings for this controller port.</source>
@@ -14437,8 +14507,16 @@ Please check your username and password, and try again.</source>
         <translation>커버 이미지 설정</translation>
     </message>
     <message>
+        <source>Sets how many sectors are read ahead when using physical discs, in place of Readahead Sectors. A larger buffer hides pauses in the drive without increasing its speed.</source>
+        <translation>물리 디스크를 사용할 때 ‘미리 읽기 섹터’ 설정 대신 적용할 섹터 수를 지정합니다. 버퍼를 늘리면 드라이브 속도를 높이지 않고도 읽기 중단의 영향을 줄일 수 있습니다.</translation>
+    </message>
+    <message>
         <source>Show All</source>
         <translation>모두 표시</translation>
+    </message>
+    <message>
+        <source>Show Category</source>
+        <translation>카테고리 표시</translation>
     </message>
     <message>
         <source>Show Frame Number</source>
@@ -14543,6 +14621,10 @@ Please check your username and password, and try again.</source>
     <message>
         <source>Surround Decoding</source>
         <translation>서라운드 디코딩</translation>
+    </message>
+    <message>
+        <source>Takes effect after restarting the game.</source>
+        <translation>게임을 재시작하면 적용됩니다.</translation>
     </message>
     <message>
         <source>Textures Directory</source>
@@ -18327,6 +18409,10 @@ Are you sure you want to continue?</source>
         <translation>URL 템플릿에는 ${title}, ${localizedtitle}, ${savetitle}, ${filetitle} 또는 ${serial} 중 하나 이상이 포함되어야 합니다.</translation>
     </message>
     <message>
+        <source>Favorites</source>
+        <translation>즐겨찾기</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>알 수 없음</translation>
     </message>
@@ -18492,6 +18578,10 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>타이틀 표시</translation>
     </message>
     <message>
+        <source>All Categories</source>
+        <translation>모든 카테고리</translation>
+    </message>
+    <message>
         <source>All Types</source>
         <translation>모든 유형</translation>
     </message>
@@ -18571,6 +18661,14 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>PGXP 심도 버퍼가 활성화되면 자동으로 활성화됩니다.</translation>
     </message>
     <message>
+        <source>Enabled by Widescreen</source>
+        <translation>와이드스크린에서 활성화</translation>
+    </message>
+    <message>
+        <source>Automatically enabled when widescreen rendering or a widescreen patch is enabled.</source>
+        <translation>와이드스크린 렌더링 또는 와이드스크린 패치가 활성화되면 자동으로 활성화됩니다.</translation>
+    </message>
+    <message>
         <source>Uses %1 when Frame Rate is set to %2.</source>
         <translation>프레임 속도가 %2로 설정되면 %1을 사용합니다.</translation>
     </message>
@@ -18613,6 +18711,18 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <source>Enables idle fast forwarding and idle timeout scaling when enabled.</source>
         <translation>활성화하면 유휴 루프 빨리 감기와 유휴 대기 시간 조정 기능을 사용합니다.</translation>
+    </message>
+    <message>
+        <source>Only one of these patches can be enabled at a time. Enabling this patch disables the others.</source>
+        <translation>이 패치들은 한 번에 하나만 활성화할 수 있습니다. 이 패치를 활성화하면 나머지 패치가 비활성화됩니다.</translation>
+    </message>
+    <message>
+        <source>Requires Restart</source>
+        <translation>재시작 필요</translation>
+    </message>
+    <message>
+        <source>Enabling or disabling this patch takes effect when the game is restarted.</source>
+        <translation>이 패치의 활성화 또는 비활성화는 게임을 재시작하면 적용됩니다.</translation>
     </message>
     <message>
         <source>Restricted in Hardcore Mode</source>
@@ -18680,6 +18790,12 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <source>Automatic enabling is turned off, so these patches must be enabled manually.</source>
         <translation>자동 활성화가 꺼져 있으므로 이 패치를 수동으로 활성화해야 합니다.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n patches</source>
+        <translation>
+            <numerusform>패치 %n개</numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -21288,20 +21404,12 @@ Shift 키를 누른 채 클릭하면 여러 할당을 설정할 수 있습니다
         <translation>화면 중앙을 기준으로 X 좌표의 배율을 조정합니다.</translation>
     </message>
     <message>
-        <source>Line Start Offset</source>
-        <translation>라인 시작 오프셋</translation>
+        <source>Line Offset</source>
+        <translation>라인 오프셋</translation>
     </message>
     <message>
         <source>Offset applied to lightgun vertical position that the Justifier will first trigger on.</source>
         <translation>Justifier가 처음 트리거되는 라이트건의 수직 위치에 적용되는 오프셋입니다.</translation>
-    </message>
-    <message>
-        <source>Line End Offset</source>
-        <translation>라인 종료 오프셋</translation>
-    </message>
-    <message>
-        <source>Offset applied to lightgun vertical position that the Justifier will last trigger on.</source>
-        <translation>Justifier가 마지막으로 트리거되는 라이트건의 수직 위치에 오프셋이 적용됩니다.</translation>
     </message>
     <message>
         <source>Tick Offset</source>
@@ -21310,30 +21418,6 @@ Shift 키를 누른 채 클릭하면 여러 할당을 설정할 수 있습니다
     <message>
         <source>Offset applied to lightgun horizontal position that the Justifier will trigger on.</source>
         <translation>Justifier가 트리거되는 라이트건의 수평 위치에 적용되는 오프셋입니다.</translation>
-    </message>
-    <message>
-        <source>Off-Screen Out-Of-Bounds Frames</source>
-        <translation>화면 밖의 경계를 벗어난 프레임</translation>
-    </message>
-    <message>
-        <source>Number of frames that the Justifier is pointed out-of-bounds for an off-screen shot.</source>
-        <translation>화면 밖으로 발사할 때 Justifier가 경계 밖을 가리키는 프레임 수입니다.</translation>
-    </message>
-    <message>
-        <source>Off-Screen Trigger Frames</source>
-        <translation>화면 외부 트리거 프레임</translation>
-    </message>
-    <message>
-        <source>Number of frames that the trigger is held for an off-screen shot.</source>
-        <translation>화면 밖으로 발사하기 위해 트리거를 누르고 있는 프레임 수입니다.</translation>
-    </message>
-    <message>
-        <source>Off-Screen Release Frames</source>
-        <translation>방아쇠를 놓은 뒤 화면 밖 유지 프레임 수</translation>
-    </message>
-    <message>
-        <source>Number of frames that the Justifier is pointed out-of-bounds after the trigger is released, for an off-screen shot.</source>
-        <translation>화면 밖으로 발사할 때 트리거를 놓은 후 Justifier가 경계 밖을 가리키는 프레임 수입니다.</translation>
     </message>
 </context>
 <context>
@@ -22144,6 +22228,14 @@ Shift 키를 누른 채 클릭하면 여러 할당을 설정할 수 있습니다
         <translation>오디오만 녹음하기 시작합니다.</translation>
     </message>
     <message>
+        <source>&amp;Favorites First</source>
+        <translation>즐겨찾기 먼저 표시(&amp;F)</translation>
+    </message>
+    <message>
+        <source>Keeps favorite games at the top of the game list, regardless of the sort order.</source>
+        <translation>정렬 순서와 관계없이 즐겨찾기에 추가한 게임을 게임 목록 맨 위에 표시합니다.</translation>
+    </message>
+    <message>
         <source>Automatic</source>
         <translation>자동</translation>
     </message>
@@ -22498,6 +22590,30 @@ The saves will not be recoverable.</source>
     <message>
         <source>Select Disc...</source>
         <translation>디스크 선택...</translation>
+    </message>
+    <message>
+        <source>Remove From Favorites</source>
+        <translation>즐겨찾기에서 제거</translation>
+    </message>
+    <message>
+        <source>Add To Favorites</source>
+        <translation>즐겨찾기에 추가</translation>
+    </message>
+    <message>
+        <source>Categories</source>
+        <translation>카테고리</translation>
+    </message>
+    <message>
+        <source>New Category...</source>
+        <translation>새 카테고리…</translation>
+    </message>
+    <message>
+        <source>New Category</source>
+        <translation>새 카테고리</translation>
+    </message>
+    <message>
+        <source>Enter the name of the new category:</source>
+        <translation>새 카테고리의 이름을 입력하세요:</translation>
     </message>
     <message>
         <source>%1 FPS</source>
@@ -25165,6 +25281,13 @@ Would you like to update the shortcut to point to the current location?</source>
     <message>
         <source>Cannot use batch mode, because no boot filename was specified.</source>
         <translation>부팅 파일 이름이 지정되지 않아 배치 모드를 사용할 수 없습니다.</translation>
+    </message>
+</context>
+<context>
+    <name>QtUtils</name>
+    <message>
+        <source>Could not read %1.</source>
+        <translation>%1을(를) 읽을 수 없습니다.</translation>
     </message>
 </context>
 <context>

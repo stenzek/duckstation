@@ -12,16 +12,12 @@
         <translation>DuckStation adalah simulator/emulator gratis untuk konsol Sony PlayStation&lt;span style=&quot;vertical-align:super;&quot;&gt;TM&lt;/span&gt;, yang berfokus pada kemampuan bermain, kecepatan, dan pemeliharaan berjangka panjang.</translation>
     </message>
     <message>
-        <source>Authors</source>
-        <translation>Pembuat</translation>
+        <source>DuckStation License</source>
+        <translation>Lisensi DuckStation</translation>
     </message>
     <message>
         <source>and other contributors</source>
         <translation>dan kontributor lainnya</translation>
-    </message>
-    <message>
-        <source>Icon by</source>
-        <translation>Ikon dibuat oleh</translation>
     </message>
     <message>
         <source>License</source>
@@ -32,16 +28,32 @@
         <translation>Pemberitahuan Pihak Ketiga DuckStation</translation>
     </message>
     <message>
-        <source>Missing thirdparty.html file. You should request it from where-ever you obtained DuckStation.</source>
-        <translation>File thirdparty.html tidak ditemukan. Anda sebaiknya memintanya dari tempat Anda memperoleh DuckStation.</translation>
-    </message>
-    <message>
         <source>About DuckStation</source>
         <translation>Tentang DuckStation</translation>
     </message>
     <message>
         <source>DuckStation</source>
         <translation>DuckStation</translation>
+    </message>
+    <message>
+        <source>Copy Version</source>
+        <translation>Salin Versi</translation>
+    </message>
+    <message>
+        <source>&quot;PlayStation&quot; and &quot;PSX&quot; are registered trademarks of Sony Interactive Entertainment Europe Limited. This project is not affiliated in any way with Sony Interactive Entertainment.</source>
+        <translation>“PlayStation” dan “PSX” adalah merek dagang terdaftar milik Sony Interactive Entertainment Europe Limited. Proyek ini tidak berafiliasi dengan Sony Interactive Entertainment dalam bentuk apa pun.</translation>
+    </message>
+    <message>
+        <source>Third-Party Notices</source>
+        <translation>Pemberitahuan Pihak Ketiga</translation>
+    </message>
+    <message>
+        <source>Icon by icons8</source>
+        <translation>Ikon oleh icons8</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
     </message>
 </context>
 <context>
@@ -1058,8 +1070,16 @@ Sesi ini akan dimulai dalam mode offline.</translation>
         <translation>Tidak Dicentang</translation>
     </message>
     <message>
+        <source>Automatically enables game patches made for enhancements such as PGXP and widescreen rendering, when available and the enhancement is in use.</source>
+        <translation>Mengaktifkan patch game untuk peningkatan seperti PGXP dan perenderan layar lebar secara otomatis jika patch tersedia dan peningkatan tersebut sedang digunakan.</translation>
+    </message>
+    <message>
         <source>Shows a debug menu bar with additional statistics and quick settings.</source>
         <translation>Menampilkan bilah menu debug dengan statistik tambahan dan pengaturan cepat.</translation>
+    </message>
+    <message>
+        <source>%1x</source>
+        <translation>%1x</translation>
     </message>
     <message>
         <source>Readahead Sectors</source>
@@ -1096,16 +1116,8 @@ Sesi ini akan dimulai dalam mode offline.</translation>
         <translation>Dicentang</translation>
     </message>
     <message>
-        <source>Automatically enables game patches made for PGXP, when available and PGXP is turned on.</source>
-        <translation>Otomatis mengaktifkan patch game yang ditujukan untuk PGXP jika tersedia dan PGXP sedang aktif.</translation>
-    </message>
-    <message>
         <source>Allows booting libcrypt-protected games without the required subchannel data, such as an SBI file. These games will not run correctly.</source>
         <translation>Mengizinkan game yang dilindungi libcrypt untuk dimulai tanpa data subkanal yang diperlukan, seperti berkas SBI. Game tersebut tidak akan berjalan dengan benar.</translation>
-    </message>
-    <message>
-        <source>8x</source>
-        <translation>8x</translation>
     </message>
     <message>
         <source>Sets the speed of the host drive when using physical discs. Higher speeds can reduce stutter, but make the drive louder. Set to &quot;Don&apos;t Change&quot; to leave the drive at its own speed. Not all drives support this.</source>
@@ -1116,16 +1128,20 @@ Sesi ini akan dimulai dalam mode offline.</translation>
         <translation>Mengabaikan subkanal yang diberikan drive saat menggunakan cakram fisik, lalu selalu membuat data subkanal. Tidak berfungsi dengan game LibCrypt, tetapi dapat meningkatkan keandalan pembacaan pada beberapa drive.</translation>
     </message>
     <message>
-        <source>Forces all server calls to fail, useful for testing offline mode.</source>
-        <translation>Memaksa semua panggilan ke server gagal, berguna untuk menguji mode offline.</translation>
-    </message>
-    <message>
         <source>Enable RAIntegration (Development Only)</source>
         <translation>Aktifkan RAIntegration (Hanya Untuk Pengembangan)</translation>
     </message>
     <message>
         <source>When enabled, DuckStation will load the RAIntegration DLL which allows for achievement development.&lt;br&gt;The RA_Integration.dll file must be placed in the same directory as the DuckStation executable.</source>
         <translation>Ketika diaktifkan, DuckStation akan memuat file DLL RAIntegration yang memungkinkan pengembangan pencapaian.&lt;br&gt;File RA_Integration.dll harus ditempatkan pada direktori yang sama dengan berkas eksekutabel DuckStation.</translation>
+    </message>
+    <message>
+        <source>Physical Disc Readahead</source>
+        <translation>Baca Awal dari Cakram Fisik</translation>
+    </message>
+    <message>
+        <source>Sets how many sectors are read ahead when using physical discs, in place of Readahead Sectors. A larger buffer hides pauses in the drive without increasing its speed.</source>
+        <translation>Menentukan jumlah sektor yang dibaca lebih awal saat menggunakan cakram fisik, menggantikan pengaturan “Sektor Baca Awal”. Buffer yang lebih besar menyamarkan jeda pada drive tanpa menambah kecepatannya.</translation>
     </message>
     <message>
         <source>Current Cache Size: %1 (%2 in %3 objects)</source>
@@ -1164,12 +1180,16 @@ Sesi ini akan dimulai dalam mode offline.</translation>
         <translation>Pengaturan Antarmuka</translation>
     </message>
     <message>
-        <source>Test Achievements Offline Mode</source>
-        <translation>Uji Mode Offline Pencapaian</translation>
+        <source>Physical Disc Readahead:</source>
+        <translation>Baca Awal dari Cakram Fisik:</translation>
     </message>
     <message>
         <source>Enable RAIntegration</source>
         <translation>Aktifkan RAIntegration</translation>
+    </message>
+    <message>
+        <source>Auto-Enable Patches</source>
+        <translation>Aktifkan Patch Secara Otomatis</translation>
     </message>
     <message>
         <source>CD-ROM Emulation</source>
@@ -1194,10 +1214,6 @@ Sesi ini akan dimulai dalam mode offline.</translation>
     <message>
         <source>Pause On Start</source>
         <translation>Jeda Saat Mulai</translation>
-    </message>
-    <message>
-        <source>Auto-Enable PGXP Patches</source>
-        <translation>Aktifkan Patch PGXP Secara Otomatis</translation>
     </message>
     <message>
         <source>Physical Disc Drive Speed:</source>
@@ -3424,6 +3440,16 @@ Pemetaan Saat Ini: %s</translation>
         <source>Skips over the busy loop that games use to wait for vertical blank.</source>
         <comment>settings_summary_idle_fast_forward</comment>
         <translation>Melewati loop tunggu aktif yang digunakan game untuk menunggu vertical blank.</translation>
+    </message>
+    <message>
+        <source>Auto-Enable Patches</source>
+        <comment>settings_auto_enable_patches</comment>
+        <translation>Aktifkan Patch Secara Otomatis</translation>
+    </message>
+    <message>
+        <source>Automatically enables game patches made for enhancements such as PGXP and widescreen rendering.</source>
+        <comment>settings_summary_auto_enable_patches</comment>
+        <translation>Mengaktifkan secara otomatis patch game yang dibuat untuk peningkatan seperti PGXP dan perenderan layar lebar.</translation>
     </message>
     <message>
         <source>Uses PGXP for all instructions, not just memory operations. Automatic uses the game database setting.</source>
@@ -5844,6 +5870,24 @@ Apakah Anda yakin ingin melanjutkan?</translation>
         <translation>Diaktifkan oleh Buffer Kedalaman PGXP</translation>
     </message>
     <message>
+        <source>Enabled by Widescreen</source>
+        <comment>patch_codes_effect_widescreen_enabled</comment>
+        <translation>Aktif karena Mode Layar Lebar</translation>
+    </message>
+    <message>
+        <source>Requires Restart</source>
+        <comment>patch_codes_effect_requires_restart</comment>
+        <translation>Perlu Dimulai Ulang</translation>
+    </message>
+    <message numerus="yes">
+        <source>%d patches</source>
+        <comment>patch_codes_group_count</comment>
+        <extracomment>Android plural quantities: one=&quot;%d patch&quot;; other=&quot;%d patches&quot;</extracomment>
+        <translation>
+            <numerusform>%d patch game</numerusform>
+        </translation>
+    </message>
+    <message>
         <source>Enables %1$s RAM</source>
         <comment>patch_codes_effect_ram_size</comment>
         <translation>Mengaktifkan RAM %1$s</translation>
@@ -7048,16 +7092,6 @@ Game dengan beberapa trek dalam format bin memerlukan lembar cue (.cue) agar dap
         <source>Enables alignment and bus exceptions. Not needed for any known games.</source>
         <comment>settings_summary_recompiler_memory_exceptions</comment>
         <translation>Mengaktifkan pengecualian penyelarasan dan bus. Tidak ada gim yang diketahui memerlukannya.</translation>
-    </message>
-    <message>
-        <source>Auto-Enable PGXP Patches</source>
-        <comment>settings_pgxp_enable_patches</comment>
-        <translation>Aktifkan Patch PGXP Secara Otomatis</translation>
-    </message>
-    <message>
-        <source>Automatically enables game patches made for PGXP, when available and PGXP is turned on.</source>
-        <comment>settings_summary_pgxp_enable_patches</comment>
-        <translation>Otomatis mengaktifkan patch game yang ditujukan untuk PGXP jika tersedia dan PGXP sedang aktif.</translation>
     </message>
     <message>
         <source>Depth Test Transparent Polygons</source>
@@ -9022,10 +9056,6 @@ Apakah Anda ingin mengimpornya sekarang?</translation>
         <translation>Mencegah game menghasilkan suara yang dapat didengar.</translation>
     </message>
     <message>
-        <source>Disabled</source>
-        <translation>Nonaktif</translation>
-    </message>
-    <message>
         <source>Decodes matrix-encoded surround from the stereo output to quadraphonic or 5.1 speakers, without adding latency. Games which do not encode surround will mostly play from the front speakers.</source>
         <translation>Mendekode suara surround yang dikodekan dengan matriks pada keluaran stereo untuk diputar melalui speaker kuadrafonik atau 5.1 tanpa menambah latensi. Game yang tidak mengodekan suara surround akan terdengar terutama dari speaker depan.</translation>
     </message>
@@ -9946,15 +9976,15 @@ Mencoba menggunakan kode curang ini tidak akan bekerja seperti yang diharapkan. 
         <translation>Otomatis (Awal Bingkai)</translation>
     </message>
     <message numerus="yes">
-        <source>%n game patches need more RAM/VRAM than is installed.</source>
+        <source>%n game patch changes take effect after a restart.</source>
         <comment>OSD Message</comment>
         <translation>
-            <numerusform>%n patch game memerlukan RAM/VRAM lebih besar daripada yang terpasang.</numerusform>
+            <numerusform>%n perubahan pada patch game mulai berlaku setelah game dimulai ulang.</numerusform>
         </translation>
     </message>
     <message>
-        <source>Restart the game to enable them.</source>
-        <translation>Mulai ulang game untuk mengaktifkannya.</translation>
+        <source>Restart the game to apply them.</source>
+        <translation>Mulai ulang game untuk menerapkan perubahan tersebut.</translation>
     </message>
     <message numerus="yes">
         <source>%n game patches are active.</source>
@@ -13171,6 +13201,10 @@ Mengklik Atur Ulang akan mengembalikan nomor seri ke nilai yang dipindai dari ci
         <translation>Tambah Shader</translation>
     </message>
     <message>
+        <source>Add To Favorites</source>
+        <translation>Tambahkan ke Favorit</translation>
+    </message>
+    <message>
         <source>Adds a new shader to the chain.</source>
         <translation>Menambahkan shader baru ke rantai.</translation>
     </message>
@@ -13181,6 +13215,10 @@ Mengklik Atur Ulang akan mengembalikan nomor seri ke nilai yang dipindai dari ci
     <message>
         <source>Advanced Rendering Options</source>
         <translation>Opsi Rendering Lanjutan</translation>
+    </message>
+    <message>
+        <source>All Games</source>
+        <translation>Semua Game</translation>
     </message>
     <message>
         <source>Alpha Blending</source>
@@ -13397,6 +13435,10 @@ Tindakan ini tidak dapat dibatalkan.</translation>
     <message>
         <source>Carousel</source>
         <translation>Karusel</translation>
+    </message>
+    <message>
+        <source>Categories</source>
+        <translation>Kategori</translation>
     </message>
     <message>
         <source>Challenge Indicators</source>
@@ -13939,6 +13981,10 @@ Tindakan ini tidak dapat dibatalkan.</translation>
         <translation>Masukkan nama prasetel pengontrol yang ingin Anda buat.</translation>
     </message>
     <message>
+        <source>Enter the name of the new category for this game.</source>
+        <translation>Masukkan nama kategori baru untuk game ini.</translation>
+    </message>
+    <message>
         <source>Error Message Duration</source>
         <translation>Durasi Pesan Kesalahan</translation>
     </message>
@@ -14011,6 +14057,10 @@ Kesalahannya:</translation>
     <message>
         <source>Fast forwards through the early loading process when fast booting, saving time. Results may vary between games.</source>
         <translation>Mempercepat proses pemuatan awal saat boot cepat, sehingga menghemat waktu. Hasilnya dapat berbeda-beda antar-game.</translation>
+    </message>
+    <message>
+        <source>Favorites First</source>
+        <translation>Favorit di Urutan Teratas</translation>
     </message>
     <message>
         <source>Filter Framebuffer Uploads</source>
@@ -14119,6 +14169,10 @@ Kesalahannya:</translation>
     <message>
         <source>Installed RAM</source>
         <translation>RAM Terpasang</translation>
+    </message>
+    <message>
+        <source>Keeps favorite games at the top of the game list, regardless of the sort order.</source>
+        <translation>Menampilkan game favorit di bagian teratas daftar game, apa pun urutan yang dipilih.</translation>
     </message>
     <message>
         <source>Language</source>
@@ -14309,6 +14363,14 @@ Silakan periksa nama pengguna dan kata sandi Anda, lalu coba lagi.</translation>
         <translation>Bisukan Audio CD</translation>
     </message>
     <message>
+        <source>Name:</source>
+        <translation>Nama:</translation>
+    </message>
+    <message>
+        <source>New Category</source>
+        <translation>Kategori Baru</translation>
+    </message>
+    <message>
         <source>No Vibration</source>
         <translation>Tanpa Getaran</translation>
     </message>
@@ -14395,6 +14457,10 @@ Silakan periksa nama pengguna dan kata sandi Anda, lalu coba lagi.</translation>
     <message>
         <source>Perspective Correct Textures</source>
         <translation>Tekstur yang Dikoreksi Perspektif</translation>
+    </message>
+    <message>
+        <source>Physical Disc Readahead</source>
+        <translation>Baca Awal dari Cakram Fisik</translation>
     </message>
     <message>
         <source>Pinky Pals</source>
@@ -14491,6 +14557,10 @@ Silakan periksa nama pengguna dan kata sandi Anda, lalu coba lagi.</translation>
     <message>
         <source>Remove From Chain</source>
         <translation>Hapus dari Rantai</translation>
+    </message>
+    <message>
+        <source>Remove From Favorites</source>
+        <translation>Hapus dari Favorit</translation>
     </message>
     <message>
         <source>Removed stage {} ({}).</source>
@@ -14701,6 +14771,10 @@ Silakan periksa nama pengguna dan kata sandi Anda, lalu coba lagi.</translation>
         <translation>Menetapkan ambang untuk membuang buffer kedalaman yang diemulasikan. Dapat membantu pada beberapa game.</translation>
     </message>
     <message>
+        <source>Sets how many sectors are read ahead when using physical discs, in place of Readahead Sectors. A larger buffer hides pauses in the drive without increasing its speed.</source>
+        <translation>Menentukan jumlah sektor yang dibaca lebih awal saat menggunakan cakram fisik, menggantikan pengaturan “Sektor Prabaca”. Buffer yang lebih besar menyamarkan jeda pada drive tanpa menambah kecepatannya.</translation>
+    </message>
+    <message>
         <source>Sets the fast forward speed. It is not guaranteed that this speed will be reached on all systems.</source>
         <translation>Menetapkan kecepatan maju cepat. Kecepatan ini tidak dijamin akan tercapai pada semua sistem.</translation>
     </message>
@@ -14747,6 +14821,10 @@ Silakan periksa nama pengguna dan kata sandi Anda, lalu coba lagi.</translation>
     <message>
         <source>Show Achievement Trophy Icons</source>
         <translation>Tampilkan Ikon Trofi Pencapaian</translation>
+    </message>
+    <message>
+        <source>Show Category</source>
+        <translation>Tampilkan Kategori</translation>
     </message>
     <message>
         <source>Show Controller Input</source>
@@ -14935,6 +15013,10 @@ Silakan periksa nama pengguna dan kata sandi Anda, lalu coba lagi.</translation>
     <message>
         <source>Synthwave</source>
         <translation>Synthwave</translation>
+    </message>
+    <message>
+        <source>Takes effect after restarting the game.</source>
+        <translation>Berlaku setelah game dimulai ulang.</translation>
     </message>
     <message>
         <source>Temporarily disables all enhancements, useful when testing.</source>
@@ -18293,6 +18375,10 @@ Apakah Anda yakin ingin melanjutkan?</translation>
         <source>No URLs to download enumerated.</source>
         <translation>Tidak ada URL yang tercantum untuk diunduh.</translation>
     </message>
+    <message>
+        <source>Favorites</source>
+        <translation>Favorit</translation>
+    </message>
 </context>
 <context>
     <name>GameListModel</name>
@@ -18446,6 +18532,10 @@ Pemindaian rekursif akan membuat proses pencarian menjadi lebih lama, namun dapa
         <translation>Tampilkan Judul</translation>
     </message>
     <message>
+        <source>All Categories</source>
+        <translation>Semua Kategori</translation>
+    </message>
+    <message>
         <source>All Types</source>
         <translation>Semua Jenis</translation>
     </message>
@@ -18525,6 +18615,14 @@ Pemindaian rekursif akan membuat proses pencarian menjadi lebih lama, namun dapa
         <translation>Diaktifkan secara otomatis saat buffer kedalaman PGXP aktif.</translation>
     </message>
     <message>
+        <source>Enabled by Widescreen</source>
+        <translation>Aktif karena Mode Layar Lebar</translation>
+    </message>
+    <message>
+        <source>Automatically enabled when widescreen rendering or a widescreen patch is enabled.</source>
+        <translation>Aktif secara otomatis saat perenderan layar lebar atau patch layar lebar diaktifkan.</translation>
+    </message>
+    <message>
         <source>Uses %1 when Frame Rate is set to %2.</source>
         <translation>Menggunakan %1 saat kecepatan bingkai diatur ke %2.</translation>
     </message>
@@ -18567,6 +18665,18 @@ Pemindaian rekursif akan membuat proses pencarian menjadi lebih lama, namun dapa
     <message>
         <source>Enables idle fast forwarding and idle timeout scaling when enabled.</source>
         <translation>Mengaktifkan percepatan loop tunggu dan penskalaan batas waktu idle saat diaktifkan.</translation>
+    </message>
+    <message>
+        <source>Only one of these patches can be enabled at a time. Enabling this patch disables the others.</source>
+        <translation>Hanya satu di antara patch ini yang dapat aktif pada satu waktu. Mengaktifkan patch ini akan menonaktifkan patch lainnya.</translation>
+    </message>
+    <message>
+        <source>Requires Restart</source>
+        <translation>Perlu Dimulai Ulang</translation>
+    </message>
+    <message>
+        <source>Enabling or disabling this patch takes effect when the game is restarted.</source>
+        <translation>Perubahan status patch ini berlaku saat game dimulai ulang, baik saat patch diaktifkan maupun dinonaktifkan.</translation>
     </message>
     <message>
         <source>Restricted in Hardcore Mode</source>
@@ -18634,6 +18744,12 @@ Pemindaian rekursif akan membuat proses pencarian menjadi lebih lama, namun dapa
     <message>
         <source>Automatic enabling is turned off, so these patches must be enabled manually.</source>
         <translation>Pengaktifan otomatis dinonaktifkan, jadi patch ini harus diaktifkan secara manual.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n patches</source>
+        <translation>
+            <numerusform>%n patch game</numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -21240,20 +21356,12 @@ Shift-klik untuk menetapkan beberapa penetapan.</translation>
         <translation>Menskalakan koordinat X relatif terhadap pusat layar.</translation>
     </message>
     <message>
-        <source>Line Start Offset</source>
-        <translation>Ofset Awal Garis</translation>
+        <source>Line Offset</source>
+        <translation>Offset Garis</translation>
     </message>
     <message>
         <source>Offset applied to lightgun vertical position that the Justifier will first trigger on.</source>
         <translation>Ofset yang diterapkan pada posisi vertikal senjata cahaya yang pertama kali akan dipicu oleh Justifier.</translation>
-    </message>
-    <message>
-        <source>Line End Offset</source>
-        <translation>Ofset Akhir Garis</translation>
-    </message>
-    <message>
-        <source>Offset applied to lightgun vertical position that the Justifier will last trigger on.</source>
-        <translation>Ofset yang diterapkan pada posisi vertikal senjata cahaya yang terakhir kali akan dipicu oleh Justifier.</translation>
     </message>
     <message>
         <source>Tick Offset</source>
@@ -21262,30 +21370,6 @@ Shift-klik untuk menetapkan beberapa penetapan.</translation>
     <message>
         <source>Offset applied to lightgun horizontal position that the Justifier will trigger on.</source>
         <translation>Ofset yang diterapkan pada posisi horizontal senjata cahaya yang akan dipicu oleh Justifier.</translation>
-    </message>
-    <message>
-        <source>Off-Screen Out-Of-Bounds Frames</source>
-        <translation>Bingkai di Luar Layar di Luar Batas</translation>
-    </message>
-    <message>
-        <source>Number of frames that the Justifier is pointed out-of-bounds for an off-screen shot.</source>
-        <translation>Jumlah bingkai saat Justifier diarahkan ke luar batas untuk tembakan di luar layar.</translation>
-    </message>
-    <message>
-        <source>Off-Screen Trigger Frames</source>
-        <translation>Bingkai Pemicu di Luar Layar</translation>
-    </message>
-    <message>
-        <source>Number of frames that the trigger is held for an off-screen shot.</source>
-        <translation>Jumlah bingkai saat pemicu ditahan untuk tembakan di luar layar.</translation>
-    </message>
-    <message>
-        <source>Off-Screen Release Frames</source>
-        <translation>Jumlah Bingkai Setelah Pelatuk Dilepas pada Tembakan di Luar Layar</translation>
-    </message>
-    <message>
-        <source>Number of frames that the Justifier is pointed out-of-bounds after the trigger is released, for an off-screen shot.</source>
-        <translation>Jumlah bingkai saat Justifier diarahkan ke luar batas setelah pemicu dilepas, untuk tembakan di luar layar.</translation>
     </message>
 </context>
 <context>
@@ -22096,6 +22180,14 @@ Shift-klik untuk menetapkan beberapa penetapan.</translation>
         <translation>Memulai perekaman audio saja.</translation>
     </message>
     <message>
+        <source>&amp;Favorites First</source>
+        <translation>&amp;Favorit di Urutan Teratas</translation>
+    </message>
+    <message>
+        <source>Keeps favorite games at the top of the game list, regardless of the sort order.</source>
+        <translation>Menampilkan game favorit di bagian teratas daftar game, apa pun urutan yang dipilih.</translation>
+    </message>
+    <message>
         <source>Automatic</source>
         <translation>Otomatis</translation>
     </message>
@@ -22422,6 +22514,30 @@ Shift-klik untuk menetapkan beberapa penetapan.</translation>
     <message>
         <source>Set Cover Image...</source>
         <translation>Pasang Gambar Sampul...</translation>
+    </message>
+    <message>
+        <source>Remove From Favorites</source>
+        <translation>Hapus dari Favorit</translation>
+    </message>
+    <message>
+        <source>Add To Favorites</source>
+        <translation>Tambahkan ke Favorit</translation>
+    </message>
+    <message>
+        <source>Categories</source>
+        <translation>Kategori</translation>
+    </message>
+    <message>
+        <source>New Category...</source>
+        <translation>Kategori Baru…</translation>
+    </message>
+    <message>
+        <source>New Category</source>
+        <translation>Kategori Baru</translation>
+    </message>
+    <message>
+        <source>Enter the name of the new category:</source>
+        <translation>Masukkan nama kategori baru:</translation>
     </message>
     <message>
         <source>Exclude From List</source>
@@ -25104,6 +25220,13 @@ Apakah Anda ingin memperbarui pintasan agar mengarah ke lokasi saat ini?</transl
     <message>
         <source>Cannot use batch mode, because no boot filename was specified.</source>
         <translation>Tidak dapat menggunakan mode batch karena tidak ada nama berkas boot yang ditentukan.</translation>
+    </message>
+</context>
+<context>
+    <name>QtUtils</name>
+    <message>
+        <source>Could not read %1.</source>
+        <translation>Tidak dapat membaca %1.</translation>
     </message>
 </context>
 <context>

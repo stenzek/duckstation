@@ -12,6 +12,26 @@
         <translation>DuckStation</translation>
     </message>
     <message>
+        <source>Copy Version</source>
+        <translation>Sao chép phiên bản</translation>
+    </message>
+    <message>
+        <source>&quot;PlayStation&quot; and &quot;PSX&quot; are registered trademarks of Sony Interactive Entertainment Europe Limited. This project is not affiliated in any way with Sony Interactive Entertainment.</source>
+        <translation>“PlayStation” và “PSX” là các nhãn hiệu đã đăng ký của Sony Interactive Entertainment Europe Limited. Dự án này không có bất kỳ liên hệ nào với Sony Interactive Entertainment.</translation>
+    </message>
+    <message>
+        <source>Third-Party Notices</source>
+        <translation>Thông báo về thành phần bên thứ ba</translation>
+    </message>
+    <message>
+        <source>Icon by icons8</source>
+        <translation>Biểu tượng của icons8</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>OK</translation>
+    </message>
+    <message>
         <source>%1 (%2)</source>
         <translation>%1 (%2)</translation>
     </message>
@@ -20,16 +40,12 @@
         <translation>DuckStation là trình mô phỏng/giả lập miễn phí cho máy chơi game Sony PlayStation&lt;span style=&quot;vertical-align:super;&quot;&gt;TM&lt;/span&gt;, tập trung vào khả năng chơi game, tốc độ và khả năng bảo trì lâu dài.</translation>
     </message>
     <message>
-        <source>Authors</source>
-        <translation>Tác giả</translation>
+        <source>DuckStation License</source>
+        <translation>Giấy phép DuckStation</translation>
     </message>
     <message>
         <source>and other contributors</source>
         <translation>và các cộng tác viên khác</translation>
-    </message>
-    <message>
-        <source>Icon by</source>
-        <translation>Biểu tượng do</translation>
     </message>
     <message>
         <source>License</source>
@@ -38,10 +54,6 @@
     <message>
         <source>DuckStation Third-Party Notices</source>
         <translation>Thông báo về các thành phần bên thứ ba của DuckStation</translation>
-    </message>
-    <message>
-        <source>Missing thirdparty.html file. You should request it from where-ever you obtained DuckStation.</source>
-        <translation>Thiếu tệp thirdparty.html. Bạn nên yêu cầu tệp này từ nơi đã cung cấp DuckStation cho bạn.</translation>
     </message>
 </context>
 <context>
@@ -1062,12 +1074,20 @@ Phiên này sẽ bắt đầu ở chế độ ngoại tuyến.</translation>
         <translation>Bật RAIntegration</translation>
     </message>
     <message>
+        <source>Auto-Enable Patches</source>
+        <translation>Tự động bật bản vá</translation>
+    </message>
+    <message>
         <source>CD-ROM Emulation</source>
         <translation>Mô phỏng CD-ROM</translation>
     </message>
     <message>
         <source>Readahead Sectors:</source>
         <translation>Số sector đọc trước:</translation>
+    </message>
+    <message>
+        <source>Physical Disc Readahead:</source>
+        <translation>Đọc trước từ đĩa vật lý:</translation>
     </message>
     <message>
         <source> sectors</source>
@@ -1084,10 +1104,6 @@ Phiên này sẽ bắt đầu ở chế độ ngoại tuyến.</translation>
     <message>
         <source>Pause On Start</source>
         <translation>Tạm dừng khi khởi động</translation>
-    </message>
-    <message>
-        <source>Auto-Enable PGXP Patches</source>
-        <translation>Tự động bật bản vá PGXP</translation>
     </message>
     <message>
         <source>Physical Disc Drive Speed:</source>
@@ -1166,8 +1182,16 @@ Phiên này sẽ bắt đầu ở chế độ ngoại tuyến.</translation>
         <translation>Chưa chọn</translation>
     </message>
     <message>
+        <source>Automatically enables game patches made for enhancements such as PGXP and widescreen rendering, when available and the enhancement is in use.</source>
+        <translation>Tự động bật bản vá trò chơi cho các tính năng cải tiến như PGXP và kết xuất màn hình rộng khi có bản vá phù hợp và tính năng đó đang được sử dụng.</translation>
+    </message>
+    <message>
         <source>Shows a debug menu bar with additional statistics and quick settings.</source>
         <translation>Hiện thanh trình đơn gỡ lỗi với số liệu thống kê bổ sung và cài đặt nhanh.</translation>
+    </message>
+    <message>
+        <source>%1x</source>
+        <translation>%1x</translation>
     </message>
     <message>
         <source>Readahead Sectors</source>
@@ -1204,16 +1228,8 @@ Phiên này sẽ bắt đầu ở chế độ ngoại tuyến.</translation>
         <translation>Đã chọn</translation>
     </message>
     <message>
-        <source>Automatically enables game patches made for PGXP, when available and PGXP is turned on.</source>
-        <translation>Tự động bật các bản vá dành cho PGXP nếu trò chơi có bản vá tương ứng và PGXP đang được bật.</translation>
-    </message>
-    <message>
         <source>Allows booting libcrypt-protected games without the required subchannel data, such as an SBI file. These games will not run correctly.</source>
         <translation>Cho phép khởi động trò chơi được libcrypt bảo vệ khi thiếu dữ liệu kênh phụ bắt buộc, chẳng hạn như dữ liệu trong tệp SBI. Những trò chơi này sẽ không chạy đúng.</translation>
-    </message>
-    <message>
-        <source>8x</source>
-        <translation>8x</translation>
     </message>
     <message>
         <source>Sets the speed of the host drive when using physical discs. Higher speeds can reduce stutter, but make the drive louder. Set to &quot;Don&apos;t Change&quot; to leave the drive at its own speed. Not all drives support this.</source>
@@ -1232,16 +1248,16 @@ Phiên này sẽ bắt đầu ở chế độ ngoại tuyến.</translation>
         <translation>Khi được bật, DuckStation sẽ nạp thư viện DLL RAIntegration để phát triển thành tích.&lt;br&gt;Tệp RA_Integration.dll phải được đặt cùng thư mục với tệp thực thi DuckStation.</translation>
     </message>
     <message>
+        <source>Physical Disc Readahead</source>
+        <translation>Đọc trước từ đĩa vật lý</translation>
+    </message>
+    <message>
+        <source>Sets how many sectors are read ahead when using physical discs, in place of Readahead Sectors. A larger buffer hides pauses in the drive without increasing its speed.</source>
+        <translation>Đặt số sector đọc trước khi dùng đĩa vật lý, thay cho tùy chọn “Số sector đọc trước”. Bộ đệm lớn hơn giúp giảm ảnh hưởng của những lần ổ đĩa tạm ngừng đọc mà không cần tăng tốc độ ổ đĩa.</translation>
+    </message>
+    <message>
         <source>Current Cache Size: %1 (%2 in %3 objects)</source>
         <translation>Kích thước bộ nhớ đệm hiện tại: %1 (%2 trong %3 đối tượng)</translation>
-    </message>
-    <message>
-        <source>Test Achievements Offline Mode</source>
-        <translation>Thử nghiệm chế độ thành tích ngoại tuyến</translation>
-    </message>
-    <message>
-        <source>Forces all server calls to fail, useful for testing offline mode.</source>
-        <translation>Buộc tất cả lệnh gọi máy chủ thất bại, hữu ích khi thử nghiệm chế độ ngoại tuyến.</translation>
     </message>
 </context>
 <context>
@@ -3529,6 +3545,24 @@ Nút gán hiện tại: %s</translation>
         <translation>Do bộ đệm độ sâu PGXP kích hoạt</translation>
     </message>
     <message>
+        <source>Enabled by Widescreen</source>
+        <comment>patch_codes_effect_widescreen_enabled</comment>
+        <translation>Bật theo chế độ màn hình rộng</translation>
+    </message>
+    <message>
+        <source>Requires Restart</source>
+        <comment>patch_codes_effect_requires_restart</comment>
+        <translation>Cần khởi động lại</translation>
+    </message>
+    <message numerus="yes">
+        <source>%d patches</source>
+        <comment>patch_codes_group_count</comment>
+        <extracomment>Android plural quantities: one=&quot;%d patch&quot;; other=&quot;%d patches&quot;</extracomment>
+        <translation>
+            <numerusform>%d bản vá</numerusform>
+        </translation>
+    </message>
+    <message>
         <source>Enables %1$s RAM</source>
         <comment>patch_codes_effect_ram_size</comment>
         <translation>Bật RAM %1$s</translation>
@@ -3567,6 +3601,16 @@ Nút gán hiện tại: %s</translation>
         <source>Frame Rate</source>
         <comment>settings_frame_rate</comment>
         <translation>Tốc độ khung hình</translation>
+    </message>
+    <message>
+        <source>Auto-Enable Patches</source>
+        <comment>settings_auto_enable_patches</comment>
+        <translation>Tự động bật bản vá</translation>
+    </message>
+    <message>
+        <source>Automatically enables game patches made for enhancements such as PGXP and widescreen rendering.</source>
+        <comment>settings_summary_auto_enable_patches</comment>
+        <translation>Tự động bật các bản vá trò chơi dành cho các tính năng cải tiến như PGXP và kết xuất màn hình rộng.</translation>
     </message>
     <message>
         <source>WARNING: Your game is still saving to a memory card. Continuing now may result in data corruption. We recommend resuming your game and waiting 5 seconds, then trying again.</source>
@@ -8177,16 +8221,6 @@ Bạn có muốn nhập ngay không?</translation>
         <translation>Bật các ngoại lệ liên quan đến căn chỉnh địa chỉ và bus. Chưa có trò chơi nào được biết là cần tùy chọn này.</translation>
     </message>
     <message>
-        <source>Auto-Enable PGXP Patches</source>
-        <comment>settings_pgxp_enable_patches</comment>
-        <translation>Tự động bật bản vá PGXP</translation>
-    </message>
-    <message>
-        <source>Automatically enables game patches made for PGXP, when available and PGXP is turned on.</source>
-        <comment>settings_summary_pgxp_enable_patches</comment>
-        <translation>Tự động bật các bản vá dành cho PGXP nếu trò chơi có bản vá tương ứng và PGXP đang được bật.</translation>
-    </message>
-    <message>
         <source>Depth Test Transparent Polygons</source>
         <comment>settings_pgxp_transparent_depth_test</comment>
         <translation>Kiểm tra độ sâu cho đa giác bán trong suốt</translation>
@@ -9094,10 +9128,6 @@ Bạn có muốn nhập ngay không?</translation>
         <translation>Khi chạy ở tốc độ khác 100%, điều chỉnh nhịp độ âm thanh thay vì bỏ khung. Tạo âm thanh tua nhanh/làm chậm dễ nghe hơn nhiều, với một chút tổn hao hiệu năng.</translation>
     </message>
     <message>
-        <source>Disabled</source>
-        <translation>Đã tắt</translation>
-    </message>
-    <message>
         <source>Decodes matrix-encoded surround from the stereo output to quadraphonic or 5.1 speakers, without adding latency. Games which do not encode surround will mostly play from the front speakers.</source>
         <translation>Giải mã âm thanh vòm được mã hóa theo ma trận trong tín hiệu stereo đầu ra để phát qua hệ thống loa bốn kênh hoặc 5.1 mà không làm tăng độ trễ. Âm thanh của các trò chơi không mã hóa âm thanh vòm sẽ chủ yếu phát qua loa trước.</translation>
     </message>
@@ -9946,15 +9976,15 @@ Mã này sẽ không hoạt động như mong đợi. Bạn có muốn tiếp t�
         <translation>Tự động (đầu khung hình)</translation>
     </message>
     <message numerus="yes">
-        <source>%n game patches need more RAM/VRAM than is installed.</source>
+        <source>%n game patch changes take effect after a restart.</source>
         <comment>OSD Message</comment>
         <translation>
-            <numerusform>%n bản vá trò chơi cần nhiều RAM/VRAM hơn dung lượng hiện có.</numerusform>
+            <numerusform>%n thay đổi đối với bản vá trò chơi sẽ có hiệu lực sau khi khởi động lại.</numerusform>
         </translation>
     </message>
     <message>
-        <source>Restart the game to enable them.</source>
-        <translation>Khởi động lại trò chơi để bật các bản vá này.</translation>
+        <source>Restart the game to apply them.</source>
+        <translation>Khởi động lại trò chơi để áp dụng các thay đổi.</translation>
     </message>
     <message numerus="yes">
         <source>%n game patches are active.</source>
@@ -15609,6 +15639,14 @@ Hãy kiểm tra tên người dùng và mật khẩu rồi thử lại.</transla
         <translation>Giữ độ chính xác phép chiếu</translation>
     </message>
     <message>
+        <source>Add To Favorites</source>
+        <translation>Thêm vào mục yêu thích</translation>
+    </message>
+    <message>
+        <source>All Games</source>
+        <translation>Tất cả trò chơi</translation>
+    </message>
+    <message>
         <source>Allow Booting Without Subchannel</source>
         <translation>Cho phép khởi động khi thiếu dữ liệu kênh phụ</translation>
     </message>
@@ -15619,6 +15657,10 @@ Hãy kiểm tra tên người dùng và mật khẩu rồi thử lại.</transla
     <message>
         <source>Automatic enabling is turned off, so these patches must be enabled manually.</source>
         <translation>Tính năng tự động bật đã tắt, vì vậy phải bật các bản vá này theo cách thủ công.</translation>
+    </message>
+    <message>
+        <source>Categories</source>
+        <translation>Danh mục</translation>
     </message>
     <message>
         <source>Compatibility Patches</source>
@@ -15653,8 +15695,20 @@ Hãy kiểm tra tên người dùng và mật khẩu rồi thử lại.</transla
         <translation>Bật bộ lọc chống chồng phổ dùng khi chuyển cao độ.</translation>
     </message>
     <message>
+        <source>Enter the name of the new category for this game.</source>
+        <translation>Nhập tên danh mục mới cho trò chơi này.</translation>
+    </message>
+    <message>
         <source>FMV Deblocking</source>
         <translation>Giảm khối trong FMV</translation>
+    </message>
+    <message>
+        <source>Favorites First</source>
+        <translation>Ưu tiên trò chơi yêu thích</translation>
+    </message>
+    <message>
+        <source>Keeps favorite games at the top of the game list, regardless of the sort order.</source>
+        <translation>Luôn hiển thị trò chơi yêu thích ở đầu danh sách, bất kể thứ tự sắp xếp.</translation>
     </message>
     <message>
         <source>Load Replacements Asynchronously</source>
@@ -15677,8 +15731,20 @@ Hãy kiểm tra tên người dùng và mật khẩu rồi thử lại.</transla
         <translation>Tắt tiếng khi bạn thu nhỏ cửa sổ hoặc chuyển sang ứng dụng khác và bật lại âm thanh khi bạn quay lại.</translation>
     </message>
     <message>
+        <source>Name:</source>
+        <translation>Tên:</translation>
+    </message>
+    <message>
+        <source>New Category</source>
+        <translation>Danh mục mới</translation>
+    </message>
+    <message>
         <source>Overlap</source>
         <translation>Chồng lấn</translation>
+    </message>
+    <message>
+        <source>Physical Disc Readahead</source>
+        <translation>Đọc trước từ đĩa vật lý</translation>
     </message>
     <message>
         <source>Press To Toggle</source>
@@ -15807,6 +15873,10 @@ Hãy kiểm tra tên người dùng và mật khẩu rồi thử lại.</transla
     <message>
         <source>Remove From Chain</source>
         <translation>Xóa khỏi chuỗi</translation>
+    </message>
+    <message>
+        <source>Remove From Favorites</source>
+        <translation>Xóa khỏi mục yêu thích</translation>
     </message>
     <message>
         <source>Remove From List</source>
@@ -16265,6 +16335,10 @@ Hãy kiểm tra tên người dùng và mật khẩu rồi thử lại.</transla
         <translation>Đặt ngưỡng loại bỏ bộ đệm độ sâu giả lập. Có thể hữu ích trong một số trò chơi.</translation>
     </message>
     <message>
+        <source>Sets how many sectors are read ahead when using physical discs, in place of Readahead Sectors. A larger buffer hides pauses in the drive without increasing its speed.</source>
+        <translation>Đặt số sector đọc trước khi dùng đĩa vật lý, thay cho tùy chọn “Số sector đọc trước”. Bộ đệm lớn hơn giúp giảm ảnh hưởng của những lần ổ đĩa tạm ngừng đọc mà không cần tăng tốc độ ổ đĩa.</translation>
+    </message>
+    <message>
         <source>Sets the custom scale percentage for achievement notifications.</source>
         <translation>Đặt phần trăm tỉ lệ tùy chỉnh cho thông báo thành tích.</translation>
     </message>
@@ -16331,6 +16405,10 @@ Hãy kiểm tra tên người dùng và mật khẩu rồi thử lại.</transla
     <message>
         <source>Show CPU Usage</source>
         <translation>Hiển thị mức sử dụng CPU</translation>
+    </message>
+    <message>
+        <source>Show Category</source>
+        <translation>Hiển thị danh mục</translation>
     </message>
     <message>
         <source>Show Controller Input</source>
@@ -16671,6 +16749,10 @@ Hãy kiểm tra tên người dùng và mật khẩu rồi thử lại.</transla
     <message>
         <source>Sync To Host Refresh Rate</source>
         <translation>Đồng bộ với tần số quét màn hình</translation>
+    </message>
+    <message>
+        <source>Takes effect after restarting the game.</source>
+        <translation>Có hiệu lực sau khi khởi động lại trò chơi.</translation>
     </message>
     <message>
         <source>Temporarily disables all enhancements, useful when testing.</source>
@@ -18293,6 +18375,10 @@ Bạn có chắc muốn tiếp tục không?</translation>
         <source>No URLs to download enumerated.</source>
         <translation>Không liệt kê được URL nào để tải.</translation>
     </message>
+    <message>
+        <source>Favorites</source>
+        <translation>Yêu thích</translation>
+    </message>
 </context>
 <context>
     <name>GameListModel</name>
@@ -18446,6 +18532,10 @@ Quét đệ quy mất nhiều thời gian hơn nhưng sẽ phát hiện tệp tr
         <translation>Hiện tên trò chơi</translation>
     </message>
     <message>
+        <source>All Categories</source>
+        <translation>Tất cả danh mục</translation>
+    </message>
+    <message>
         <source>All Types</source>
         <translation>Mọi loại</translation>
     </message>
@@ -18525,6 +18615,14 @@ Quét đệ quy mất nhiều thời gian hơn nhưng sẽ phát hiện tệp tr
         <translation>Tự động bật khi bộ đệm độ sâu PGXP được bật.</translation>
     </message>
     <message>
+        <source>Enabled by Widescreen</source>
+        <translation>Bật theo chế độ màn hình rộng</translation>
+    </message>
+    <message>
+        <source>Automatically enabled when widescreen rendering or a widescreen patch is enabled.</source>
+        <translation>Tự động bật khi kết xuất màn hình rộng hoặc bản vá màn hình rộng được bật.</translation>
+    </message>
+    <message>
         <source>Uses %1 when Frame Rate is set to %2.</source>
         <translation>Dùng %1 khi tốc độ khung hình được đặt thành %2.</translation>
     </message>
@@ -18567,6 +18665,18 @@ Quét đệ quy mất nhiều thời gian hơn nhưng sẽ phát hiện tệp tr
     <message>
         <source>Enables idle fast forwarding and idle timeout scaling when enabled.</source>
         <translation>Khi bật, hệ thống tua nhanh vòng lặp chờ và điều chỉnh thời gian chờ khoảng trống quét dọc.</translation>
+    </message>
+    <message>
+        <source>Only one of these patches can be enabled at a time. Enabling this patch disables the others.</source>
+        <translation>Mỗi lần chỉ bật được một trong các bản vá này. Bật bản vá này sẽ tắt các bản vá còn lại.</translation>
+    </message>
+    <message>
+        <source>Requires Restart</source>
+        <translation>Cần khởi động lại</translation>
+    </message>
+    <message>
+        <source>Enabling or disabling this patch takes effect when the game is restarted.</source>
+        <translation>Việc bật hoặc tắt bản vá này có hiệu lực khi khởi động lại trò chơi.</translation>
     </message>
     <message>
         <source>Restricted in Hardcore Mode</source>
@@ -18634,6 +18744,12 @@ Quét đệ quy mất nhiều thời gian hơn nhưng sẽ phát hiện tệp tr
     <message>
         <source>Automatic enabling is turned off, so these patches must be enabled manually.</source>
         <translation>Tính năng tự động bật đã tắt, vì vậy phải bật các bản vá này theo cách thủ công.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n patches</source>
+        <translation>
+            <numerusform>%n bản vá</numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -21240,20 +21356,12 @@ Giữ Shift và nhấp để đặt nhiều phép gán.</translation>
         <translation>Co giãn tọa độ X so với tâm màn hình.</translation>
     </message>
     <message>
-        <source>Line Start Offset</source>
-        <translation>Độ lệch dòng bắt đầu</translation>
+        <source>Line Offset</source>
+        <translation>Độ lệch dòng</translation>
     </message>
     <message>
         <source>Offset applied to lightgun vertical position that the Justifier will first trigger on.</source>
         <translation>Độ lệch áp dụng cho vị trí dọc của súng quang tại điểm Justifier bắt đầu kích hoạt.</translation>
-    </message>
-    <message>
-        <source>Line End Offset</source>
-        <translation>Độ lệch dòng kết thúc</translation>
-    </message>
-    <message>
-        <source>Offset applied to lightgun vertical position that the Justifier will last trigger on.</source>
-        <translation>Độ lệch áp dụng cho vị trí dọc của súng quang tại điểm Justifier ngừng kích hoạt.</translation>
     </message>
     <message>
         <source>Tick Offset</source>
@@ -21262,30 +21370,6 @@ Giữ Shift và nhấp để đặt nhiều phép gán.</translation>
     <message>
         <source>Offset applied to lightgun horizontal position that the Justifier will trigger on.</source>
         <translation>Độ lệch áp dụng cho vị trí ngang của súng quang tại điểm Justifier kích hoạt.</translation>
-    </message>
-    <message>
-        <source>Off-Screen Out-Of-Bounds Frames</source>
-        <translation>Số khung hình ngoài phạm vi màn hình</translation>
-    </message>
-    <message>
-        <source>Number of frames that the Justifier is pointed out-of-bounds for an off-screen shot.</source>
-        <translation>Số khung hình Justifier được hướng ra ngoài phạm vi cho một phát bắn ngoài màn hình.</translation>
-    </message>
-    <message>
-        <source>Off-Screen Trigger Frames</source>
-        <translation>Số khung hình giữ cò ngoài màn hình</translation>
-    </message>
-    <message>
-        <source>Number of frames that the trigger is held for an off-screen shot.</source>
-        <translation>Số khung hình giữ cò cho một phát bắn ngoài màn hình.</translation>
-    </message>
-    <message>
-        <source>Off-Screen Release Frames</source>
-        <translation>Số khung hình ngắm ngoài màn hình sau khi nhả cò</translation>
-    </message>
-    <message>
-        <source>Number of frames that the Justifier is pointed out-of-bounds after the trigger is released, for an off-screen shot.</source>
-        <translation>Số khung hình Justifier được hướng ra ngoài phạm vi sau khi thả cò, cho một phát bắn ngoài màn hình.</translation>
     </message>
 </context>
 <context>
@@ -22276,6 +22360,14 @@ Giữ Shift và nhấp để đặt nhiều phép gán.</translation>
         <translation>Bắt đầu ghi chỉ âm thanh.</translation>
     </message>
     <message>
+        <source>&amp;Favorites First</source>
+        <translation>Ưu tiên trò chơi &amp;yêu thích</translation>
+    </message>
+    <message>
+        <source>Keeps favorite games at the top of the game list, regardless of the sort order.</source>
+        <translation>Luôn hiển thị trò chơi yêu thích ở đầu danh sách, bất kể thứ tự sắp xếp.</translation>
+    </message>
+    <message>
         <source>Automatic</source>
         <translation>Tự động</translation>
     </message>
@@ -22614,6 +22706,30 @@ Bạn có muốn xóa trạng thái lưu và vẫn khởi động trò chơi kh�
     <message>
         <source>Select Disc...</source>
         <translation>Chọn đĩa...</translation>
+    </message>
+    <message>
+        <source>Remove From Favorites</source>
+        <translation>Xóa khỏi mục yêu thích</translation>
+    </message>
+    <message>
+        <source>Add To Favorites</source>
+        <translation>Thêm vào mục yêu thích</translation>
+    </message>
+    <message>
+        <source>Categories</source>
+        <translation>Danh mục</translation>
+    </message>
+    <message>
+        <source>New Category...</source>
+        <translation>Danh mục mới…</translation>
+    </message>
+    <message>
+        <source>New Category</source>
+        <translation>Danh mục mới</translation>
+    </message>
+    <message>
+        <source>Enter the name of the new category:</source>
+        <translation>Nhập tên danh mục mới:</translation>
     </message>
     <message>
         <source>Exclude From List</source>
@@ -25104,6 +25220,13 @@ Bạn có muốn cập nhật lối tắt để trỏ đến vị trí hiện t�
     <message>
         <source>Controller {} disconnected.</source>
         <translation>Tay cầm {} đã ngắt kết nối.</translation>
+    </message>
+</context>
+<context>
+    <name>QtUtils</name>
+    <message>
+        <source>Could not read %1.</source>
+        <translation>Không thể đọc %1.</translation>
     </message>
 </context>
 <context>

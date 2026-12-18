@@ -12,6 +12,26 @@
         <translation>DuckStation</translation>
     </message>
     <message>
+        <source>Copy Version</source>
+        <translation>Копіювати версію</translation>
+    </message>
+    <message>
+        <source>&quot;PlayStation&quot; and &quot;PSX&quot; are registered trademarks of Sony Interactive Entertainment Europe Limited. This project is not affiliated in any way with Sony Interactive Entertainment.</source>
+        <translation>«PlayStation» і «PSX» — зареєстровані торговельні марки Sony Interactive Entertainment Europe Limited. Цей проєкт жодним чином не пов’язаний із Sony Interactive Entertainment.</translation>
+    </message>
+    <message>
+        <source>Third-Party Notices</source>
+        <translation>Повідомлення про сторонні компоненти</translation>
+    </message>
+    <message>
+        <source>Icon by icons8</source>
+        <translation>Значок від icons8</translation>
+    </message>
+    <message>
+        <source>OK</source>
+        <translation>Добре</translation>
+    </message>
+    <message>
         <source>%1 (%2)</source>
         <translation>%1 (%2)</translation>
     </message>
@@ -20,16 +40,12 @@
         <translation>DuckStation — це безкоштовний симулятор/емулятор консолі Sony PlayStation&lt;span style=&quot;vertical-align:super;&quot;&gt;TM&lt;/span&gt;, орієнтований на якість ігрового процесу, швидкість і довгострокову підтримку.</translation>
     </message>
     <message>
-        <source>Authors</source>
-        <translation>Автори</translation>
+        <source>DuckStation License</source>
+        <translation>Ліцензія DuckStation</translation>
     </message>
     <message>
         <source>and other contributors</source>
         <translation>та інші учасники</translation>
-    </message>
-    <message>
-        <source>Icon by</source>
-        <translation>Автор піктограми:</translation>
     </message>
     <message>
         <source>License</source>
@@ -38,10 +54,6 @@
     <message>
         <source>DuckStation Third-Party Notices</source>
         <translation>Ліцензії сторонніх розробників</translation>
-    </message>
-    <message>
-        <source>Missing thirdparty.html file. You should request it from where-ever you obtained DuckStation.</source>
-        <translation>Файл thirdparty.html відсутній. Вам слід звернутися до джерела, з якого ви отримали DuckStation.</translation>
     </message>
 </context>
 <context>
@@ -1064,12 +1076,12 @@ This session will start in offline mode.</source>
         <translation>Налаштування інтерфейсу</translation>
     </message>
     <message>
-        <source>Test Achievements Offline Mode</source>
-        <translation>Тестувати автономний режим досягнень</translation>
-    </message>
-    <message>
         <source>Enable RAIntegration</source>
         <translation>Увімкнути RAIntegration</translation>
+    </message>
+    <message>
+        <source>Auto-Enable Patches</source>
+        <translation>Автоматично вмикати патчі</translation>
     </message>
     <message>
         <source>CD-ROM Emulation</source>
@@ -1096,8 +1108,8 @@ This session will start in offline mode.</source>
         <translation>Пауза під час запуску</translation>
     </message>
     <message>
-        <source>Auto-Enable PGXP Patches</source>
-        <translation>Автоматично вмикати патчі PGXP</translation>
+        <source>Physical Disc Readahead:</source>
+        <translation>Попереднє читання з фізичних дисків:</translation>
     </message>
     <message>
         <source>Physical Disc Drive Speed:</source>
@@ -1196,8 +1208,16 @@ This session will start in offline mode.</source>
         <translation>Не позначено</translation>
     </message>
     <message>
+        <source>Automatically enables game patches made for enhancements such as PGXP and widescreen rendering, when available and the enhancement is in use.</source>
+        <translation>Автоматично вмикає патчі гри для вдосконалень на кшталт PGXP і широкоформатного рендерингу, якщо є відповідний патч і вдосконалення використовується.</translation>
+    </message>
+    <message>
         <source>Shows a debug menu bar with additional statistics and quick settings.</source>
         <translation>Показує рядок меню налагодження з додатковою статистикою та швидкими налаштуваннями.</translation>
+    </message>
+    <message>
+        <source>%1x</source>
+        <translation>%1x</translation>
     </message>
     <message>
         <source>Readahead Sectors</source>
@@ -1236,16 +1256,8 @@ This session will start in offline mode.</source>
         <translation>Позначено</translation>
     </message>
     <message>
-        <source>Automatically enables game patches made for PGXP, when available and PGXP is turned on.</source>
-        <translation>Автоматично вмикає доступні патчі для ігор, створені для PGXP, якщо PGXP увімкнено.</translation>
-    </message>
-    <message>
         <source>Allows booting libcrypt-protected games without the required subchannel data, such as an SBI file. These games will not run correctly.</source>
         <translation>Дозволяє запускати ігри із захистом LibCrypt без потрібних даних підканалів, наприклад без файлу SBI. Ці ігри працюватимуть некоректно.</translation>
-    </message>
-    <message>
-        <source>8x</source>
-        <translation>8x</translation>
     </message>
     <message>
         <source>Sets the speed of the host drive when using physical discs. Higher speeds can reduce stutter, but make the drive louder. Set to &quot;Don&apos;t Change&quot; to leave the drive at its own speed. Not all drives support this.</source>
@@ -1256,16 +1268,20 @@ This session will start in offline mode.</source>
         <translation>Під час використання фізичних дисків ігнорує підканал, наданий дисководом, і завжди створює дані підканалу. Не працює з іграми LibCrypt, але може підвищити надійність читання на деяких дисководах.</translation>
     </message>
     <message>
-        <source>Forces all server calls to fail, useful for testing offline mode.</source>
-        <translation>Примусово спричиняє помилки всіх звернень до сервера, що корисно для тестування автономного режиму.</translation>
-    </message>
-    <message>
         <source>Enable RAIntegration (Development Only)</source>
         <translation>Увімкнути RAIntegration (тільки для розробки)</translation>
     </message>
     <message>
         <source>When enabled, DuckStation will load the RAIntegration DLL which allows for achievement development.&lt;br&gt;The RA_Integration.dll file must be placed in the same directory as the DuckStation executable.</source>
         <translation>Якщо цю функцію увімкнено, DuckStation завантажуватиме DLL-бібліотеку RAIntegration, яка дозволяє розробляти досягнення.&lt;br&gt;Файл RA_Integration.dll має бути розташований у тому самому каталозі, що й виконуваний файл DuckStation.</translation>
+    </message>
+    <message>
+        <source>Physical Disc Readahead</source>
+        <translation>Попереднє читання з фізичних дисків</translation>
+    </message>
+    <message>
+        <source>Sets how many sectors are read ahead when using physical discs, in place of Readahead Sectors. A larger buffer hides pauses in the drive without increasing its speed.</source>
+        <translation>Задає кількість секторів, які зчитуються наперед із фізичних дисків, замість параметра «Кількість секторів для попереднього читання». Більший буфер приховує паузи в роботі привода без збільшення його швидкості.</translation>
     </message>
     <message>
         <source>Current Cache Size: %1 (%2 in %3 objects)</source>
@@ -3470,6 +3486,16 @@ Current Binding: %s</source>
         <source>Skips over the busy loop that games use to wait for vertical blank.</source>
         <comment>settings_summary_idle_fast_forward</comment>
         <translation>Пропускає цикл активного очікування, який ігри використовують для очікування вертикального гасіння.</translation>
+    </message>
+    <message>
+        <source>Auto-Enable Patches</source>
+        <comment>settings_auto_enable_patches</comment>
+        <translation>Автоматично вмикати патчі</translation>
+    </message>
+    <message>
+        <source>Automatically enables game patches made for enhancements such as PGXP and widescreen rendering.</source>
+        <comment>settings_summary_auto_enable_patches</comment>
+        <translation>Автоматично вмикає патчі гри для вдосконалень на кшталт PGXP і широкоформатного рендерингу.</translation>
     </message>
     <message>
         <source>Uses PGXP for all instructions, not just memory operations. Automatic uses the game database setting.</source>
@@ -5902,6 +5928,26 @@ Are you sure you want to continue?</source>
         <translation>Вмикається разом із буфером глибини PGXP</translation>
     </message>
     <message>
+        <source>Enabled by Widescreen</source>
+        <comment>patch_codes_effect_widescreen_enabled</comment>
+        <translation>Вмикається широкоформатним режимом</translation>
+    </message>
+    <message>
+        <source>Requires Restart</source>
+        <comment>patch_codes_effect_requires_restart</comment>
+        <translation>Потрібен перезапуск</translation>
+    </message>
+    <message numerus="yes">
+        <source>%d patches</source>
+        <comment>patch_codes_group_count</comment>
+        <extracomment>Android plural quantities: one=&quot;%d patch&quot;; other=&quot;%d patches&quot;</extracomment>
+        <translation>
+            <numerusform>%d патч</numerusform>
+            <numerusform>%d патчі</numerusform>
+            <numerusform>%d патчів</numerusform>
+        </translation>
+    </message>
+    <message>
         <source>Enables %1$s RAM</source>
         <comment>patch_codes_effect_ram_size</comment>
         <translation>Вмикає %1$s RAM</translation>
@@ -7110,16 +7156,6 @@ Multi-track games in bin format require a cuesheet (.cue) to start.</source>
         <source>Enables alignment and bus exceptions. Not needed for any known games.</source>
         <comment>settings_summary_recompiler_memory_exceptions</comment>
         <translation>Вмикає винятки через порушення вирівнювання та помилки шини. Не потрібно для жодної відомої гри.</translation>
-    </message>
-    <message>
-        <source>Auto-Enable PGXP Patches</source>
-        <comment>settings_pgxp_enable_patches</comment>
-        <translation>Автоматично вмикати патчі PGXP</translation>
-    </message>
-    <message>
-        <source>Automatically enables game patches made for PGXP, when available and PGXP is turned on.</source>
-        <comment>settings_summary_pgxp_enable_patches</comment>
-        <translation>Автоматично вмикає доступні патчі для ігор, створені для PGXP, якщо PGXP увімкнено.</translation>
     </message>
     <message>
         <source>Depth Test Transparent Polygons</source>
@@ -9166,10 +9202,6 @@ Would you like to import one now?</source>
         <translation>Якщо швидкість гри відрізняється від 100%, цей режим налаштовує темп аудіо замість пропуску аудіокадрів. Це забезпечує значно приємніше звучання під час прискорення чи уповільнення ціною незначного зниження продуктивності.</translation>
     </message>
     <message>
-        <source>Disabled</source>
-        <translation>Вимкнено</translation>
-    </message>
-    <message>
         <source>Decodes matrix-encoded surround from the stereo output to quadraphonic or 5.1 speakers, without adding latency. Games which do not encode surround will mostly play from the front speakers.</source>
         <translation>Декодує матрично закодований об’ємний звук зі стереовиходу для відтворення на чотириканальній системі або системі 5.1 без додаткової затримки. В іграх без закодованого об’ємного звуку звук лунатиме здебільшого з передніх динаміків.</translation>
     </message>
@@ -10012,17 +10044,17 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
         <translation>Автоматично (на початку кадру)</translation>
     </message>
     <message numerus="yes">
-        <source>%n game patches need more RAM/VRAM than is installed.</source>
+        <source>%n game patch changes take effect after a restart.</source>
         <comment>OSD Message</comment>
         <translation>
-            <numerusform>%n патч гри потребує більше RAM/VRAM, ніж установлено.</numerusform>
-            <numerusform>%n патчі гри потребують більше RAM/VRAM, ніж установлено.</numerusform>
-            <numerusform>%n патчів гри потребують більше RAM/VRAM, ніж установлено.</numerusform>
+            <numerusform>%n зміну в налаштуваннях патчів гри буде застосовано після перезапуску.</numerusform>
+            <numerusform>%n зміни в налаштуваннях патчів гри буде застосовано після перезапуску.</numerusform>
+            <numerusform>%n змін у налаштуваннях патчів гри буде застосовано після перезапуску.</numerusform>
         </translation>
     </message>
     <message>
-        <source>Restart the game to enable them.</source>
-        <translation>Перезапустіть гру, щоб увімкнути їх.</translation>
+        <source>Restart the game to apply them.</source>
+        <translation>Перезапустіть гру, щоб застосувати зміни.</translation>
     </message>
     <message numerus="yes">
         <source>%n game patches are active.</source>
@@ -13357,8 +13389,16 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>Активує функцію випередження за зміни аналогового введення, що значно збільшує системні вимоги.</translation>
     </message>
     <message>
+        <source>Add To Favorites</source>
+        <translation>Додати до улюблених</translation>
+    </message>
+    <message>
         <source>Advanced Settings</source>
         <translation>Розширені налаштування</translation>
+    </message>
+    <message>
+        <source>All Games</source>
+        <translation>Усі ігри</translation>
     </message>
     <message>
         <source>All Time: {}</source>
@@ -13563,6 +13603,10 @@ You cannot undo this action.</source>
     <message>
         <source>Capture</source>
         <translation>Захоплення</translation>
+    </message>
+    <message>
+        <source>Categories</source>
+        <translation>Категорії</translation>
     </message>
     <message>
         <source>Challenge Indicators</source>
@@ -14197,6 +14241,10 @@ You cannot undo this action.</source>
         <translation>Введіть назву профілю контролера, який ви хочете створити.</translation>
     </message>
     <message>
+        <source>Enter the name of the new category for this game.</source>
+        <translation>Введіть назву нової категорії для цієї гри.</translation>
+    </message>
+    <message>
         <source>Error Message Duration</source>
         <translation>Тривалість відображення повідомлення про помилку</translation>
     </message>
@@ -14265,6 +14313,10 @@ Error was:</source>
     <message>
         <source>Fast forwards through the early loading process when fast booting, saving time. Results may vary between games.</source>
         <translation>Прискорює початкове завантаження під час швидкого запуску, заощаджуючи час. Результати можуть відрізнятися залежно від гри.</translation>
+    </message>
+    <message>
+        <source>Favorites First</source>
+        <translation>Улюблені першими</translation>
     </message>
     <message>
         <source>Filter Framebuffer Uploads</source>
@@ -14345,6 +14397,10 @@ Error was:</source>
     <message>
         <source>Internal Resolution</source>
         <translation>Внутрішня роздільна здатність</translation>
+    </message>
+    <message>
+        <source>Keeps favorite games at the top of the game list, regardless of the sort order.</source>
+        <translation>Показує улюблені ігри на початку списку незалежно від порядку сортування.</translation>
     </message>
     <message>
         <source>Language</source>
@@ -14467,8 +14523,16 @@ Please check your username and password, and try again.</source>
         <translation>Мультітап</translation>
     </message>
     <message>
+        <source>Name:</source>
+        <translation>Назва:</translation>
+    </message>
+    <message>
         <source>Navigate</source>
         <translation>Навігація</translation>
+    </message>
+    <message>
+        <source>New Category</source>
+        <translation>Нова категорія</translation>
     </message>
     <message>
         <source>No LED</source>
@@ -14527,6 +14591,10 @@ Please check your username and password, and try again.</source>
         <translation>Пароль</translation>
     </message>
     <message>
+        <source>Physical Disc Readahead</source>
+        <translation>Попереднє читання з фізичних дисків</translation>
+    </message>
+    <message>
         <source>Please enter your user name and password for retroachievements.org below. Your password will not be saved in DuckStation, an access token will be generated and used instead.</source>
         <translation>Будь ласка, введіть нижче своє ім&apos;я користувача та пароль для retroachievements.org. Ваш пароль не буде збережено в DuckStation, замість нього буде згенеровано та використано токен доступу.</translation>
     </message>
@@ -14557,6 +14625,10 @@ Please check your username and password, and try again.</source>
     <message>
         <source>Reduces block edges and noise around outlines in supported 24-bit FMVs.</source>
         <translation>Зменшує межі блоків і шум навколо контурів у підтримуваних 24-бітних відеороликах FMV.</translation>
+    </message>
+    <message>
+        <source>Remove From Favorites</source>
+        <translation>Вилучити з улюблених</translation>
     </message>
     <message>
         <source>Removes all bindings for this controller port.</source>
@@ -14763,6 +14835,10 @@ Please check your username and password, and try again.</source>
         <translation>Встановити зображення обкладинки</translation>
     </message>
     <message>
+        <source>Sets how many sectors are read ahead when using physical discs, in place of Readahead Sectors. A larger buffer hides pauses in the drive without increasing its speed.</source>
+        <translation>Задає кількість секторів, які зчитуються наперед із фізичних дисків, замість параметра «Випереджальне читання секторів». Більший буфер приховує паузи в роботі привода без збільшення його швидкості.</translation>
+    </message>
+    <message>
         <source>Sets the minimum delay for the &apos;Maximum&apos; read speedup level.</source>
         <translation>Встановлює мінімальну затримку для рівня прискорення читання &apos;Максимум&apos;.</translation>
     </message>
@@ -14777,6 +14853,10 @@ Please check your username and password, and try again.</source>
     <message>
         <source>Show Achievement Trophy Icons</source>
         <translation>Показати значки трофеїв досягнень</translation>
+    </message>
+    <message>
+        <source>Show Category</source>
+        <translation>Показати категорію</translation>
     </message>
     <message>
         <source>Show Grid View Titles</source>
@@ -14869,6 +14949,10 @@ Please check your username and password, and try again.</source>
     <message>
         <source>Switch to Next Disc on Stop</source>
         <translation>Перехід на наступний диск під час зупинки</translation>
+    </message>
+    <message>
+        <source>Takes effect after restarting the game.</source>
+        <translation>Застосовується після перезапуску гри.</translation>
     </message>
     <message>
         <source>Textures Directory</source>
@@ -18390,6 +18474,10 @@ Are you sure you want to continue?</source>
         <translation>Шаблон URL-адреси має містити принаймні одну зі змінних ${title}, ${localizedtitle}, ${savetitle}, ${filetitle} або ${serial}.</translation>
     </message>
     <message>
+        <source>Favorites</source>
+        <translation>Улюблені</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>Невідомий</translation>
     </message>
@@ -18550,6 +18638,10 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>Показати назви</translation>
     </message>
     <message>
+        <source>All Categories</source>
+        <translation>Усі категорії</translation>
+    </message>
+    <message>
         <source>All Types</source>
         <translation>Усі типи</translation>
     </message>
@@ -18629,6 +18721,14 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>Автоматично вмикається, коли ввімкнено буфер глибини PGXP.</translation>
     </message>
     <message>
+        <source>Enabled by Widescreen</source>
+        <translation>Вмикається широкоформатним режимом</translation>
+    </message>
+    <message>
+        <source>Automatically enabled when widescreen rendering or a widescreen patch is enabled.</source>
+        <translation>Вмикається автоматично, коли ввімкнено широкоформатний рендеринг або широкоформатний патч.</translation>
+    </message>
+    <message>
         <source>Uses %1 when Frame Rate is set to %2.</source>
         <translation>Використовує %1, коли частоту кадрів встановлено на %2.</translation>
     </message>
@@ -18671,6 +18771,18 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <source>Enables idle fast forwarding and idle timeout scaling when enabled.</source>
         <translation>Якщо патч увімкнено, прискорює цикли очікування та масштабує граничний час очікування вертикального гасіння.</translation>
+    </message>
+    <message>
+        <source>Only one of these patches can be enabled at a time. Enabling this patch disables the others.</source>
+        <translation>Одночасно можна ввімкнути лише один із цих патчів. Увімкнення цього патча вимикає решту.</translation>
+    </message>
+    <message>
+        <source>Requires Restart</source>
+        <translation>Потрібен перезапуск</translation>
+    </message>
+    <message>
+        <source>Enabling or disabling this patch takes effect when the game is restarted.</source>
+        <translation>Увімкнення або вимкнення цього патча застосовується після перезапуску гри.</translation>
     </message>
     <message>
         <source>Restricted in Hardcore Mode</source>
@@ -18738,6 +18850,14 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <source>Automatic enabling is turned off, so these patches must be enabled manually.</source>
         <translation>Автоматичне ввімкнення вимкнено, тому ці патчі потрібно вмикати вручну.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n patches</source>
+        <translation>
+            <numerusform>%n патч</numerusform>
+            <numerusform>%n патчі</numerusform>
+            <numerusform>%n патчів</numerusform>
+        </translation>
     </message>
 </context>
 <context>
@@ -21370,20 +21490,12 @@ Shift-click to set multiple bindings.</source>
         <translation>Масштабує координати X відносно центру екрана.</translation>
     </message>
     <message>
-        <source>Line Start Offset</source>
-        <translation>Зміщення початку рядка</translation>
+        <source>Line Offset</source>
+        <translation>Зміщення рядка</translation>
     </message>
     <message>
         <source>Offset applied to lightgun vertical position that the Justifier will first trigger on.</source>
         <translation>Зміщення вертикального положення світлового пістолета, за якого Justifier починає спрацьовувати.</translation>
-    </message>
-    <message>
-        <source>Line End Offset</source>
-        <translation>Зміщення кінця рядка</translation>
-    </message>
-    <message>
-        <source>Offset applied to lightgun vertical position that the Justifier will last trigger on.</source>
-        <translation>Зміщення вертикального положення світлового пістолета, за якого Justifier завершує спрацьовувати.</translation>
     </message>
     <message>
         <source>Tick Offset</source>
@@ -21392,30 +21504,6 @@ Shift-click to set multiple bindings.</source>
     <message>
         <source>Offset applied to lightgun horizontal position that the Justifier will trigger on.</source>
         <translation>Зміщення горизонтального положення світлового пістолета, за якого спрацьовує Justifier.</translation>
-    </message>
-    <message>
-        <source>Off-Screen Out-Of-Bounds Frames</source>
-        <translation>Кадри за межами екрана (поза межами поля)</translation>
-    </message>
-    <message>
-        <source>Number of frames that the Justifier is pointed out-of-bounds for an off-screen shot.</source>
-        <translation>Кількість кадрів, протягом яких Justifier направлений за межі екрана для пострілу поза екраном.</translation>
-    </message>
-    <message>
-        <source>Off-Screen Trigger Frames</source>
-        <translation>Кадри утримання курка за кадром</translation>
-    </message>
-    <message>
-        <source>Number of frames that the trigger is held for an off-screen shot.</source>
-        <translation>Кількість кадрів, протягом яких утримується курок для пострілу за кадром.</translation>
-    </message>
-    <message>
-        <source>Off-Screen Release Frames</source>
-        <translation>Кадри після відпускання спускового гачка під час пострілу поза екраном</translation>
-    </message>
-    <message>
-        <source>Number of frames that the Justifier is pointed out-of-bounds after the trigger is released, for an off-screen shot.</source>
-        <translation>Кількість кадрів, протягом яких Justifier залишається направленим за межі екрана після відпускання курка для пострілу за кадром.</translation>
     </message>
 </context>
 <context>
@@ -22416,6 +22504,14 @@ Shift-click to set multiple bindings.</source>
         <translation>Починає запис лише аудіо.</translation>
     </message>
     <message>
+        <source>&amp;Favorites First</source>
+        <translation>&amp;Улюблені першими</translation>
+    </message>
+    <message>
+        <source>Keeps favorite games at the top of the game list, regardless of the sort order.</source>
+        <translation>Показує улюблені ігри на початку списку незалежно від порядку сортування.</translation>
+    </message>
+    <message>
         <source>Automatic</source>
         <translation>Автоматично</translation>
     </message>
@@ -22550,6 +22646,30 @@ The saves will not be recoverable.</source>
     <message>
         <source>Select Disc...</source>
         <translation>Вибрати диск...</translation>
+    </message>
+    <message>
+        <source>Remove From Favorites</source>
+        <translation>Вилучити з улюблених</translation>
+    </message>
+    <message>
+        <source>Add To Favorites</source>
+        <translation>Додати до улюблених</translation>
+    </message>
+    <message>
+        <source>Categories</source>
+        <translation>Категорії</translation>
+    </message>
+    <message>
+        <source>New Category...</source>
+        <translation>Нова категорія…</translation>
+    </message>
+    <message>
+        <source>New Category</source>
+        <translation>Нова категорія</translation>
+    </message>
+    <message>
+        <source>Enter the name of the new category:</source>
+        <translation>Введіть назву нової категорії:</translation>
     </message>
     <message>
         <source>%1 FPS</source>
@@ -24235,7 +24355,7 @@ Error: {1}</source>
     </message>
     <message>
         <source>Rewind states could not be allocated.</source>
-        <translation>Не вдалося виділити пам'ять для станів перемотування назад.</translation>
+        <translation>Не вдалося виділити пам&apos;ять для станів перемотування назад.</translation>
     </message>
     <message>
         <source>CPU clock speed control enabled ({:.3f} MHz).</source>
@@ -25235,6 +25355,13 @@ Would you like to update the shortcut to point to the current location?</source>
     <message>
         <source>Cannot use batch mode, because no boot filename was specified.</source>
         <translation>Неможливо використовувати пакетний режим, оскільки не було вказано ім&apos;я файлу завантаження.</translation>
+    </message>
+</context>
+<context>
+    <name>QtUtils</name>
+    <message>
+        <source>Could not read %1.</source>
+        <translation>Не вдалося прочитати %1.</translation>
     </message>
 </context>
 <context>
