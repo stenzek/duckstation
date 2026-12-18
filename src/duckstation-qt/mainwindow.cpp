@@ -1523,7 +1523,10 @@ void MainWindow::onFullscreenUIStartedOrStopped(bool running)
 
   // If big picture was exited, then we should refresh the game list settings because they may have changed.
   if (!running && !m_is_closing && !QtHost::InBatchMode())
+  {
     m_game_list_widget->reloadSettings();
+    m_ui.actionFavoritesFirst->setChecked(m_game_list_widget->isShowingFavoritesFirst());
+  }
 }
 
 void MainWindow::onCloseGameActionTriggered()
@@ -2073,7 +2076,9 @@ void MainWindow::setupAdditionalUi()
     const Qt::SortOrder current_sort_order =
       m_game_list_widget->getListView()->horizontalHeader()->sortIndicatorOrder();
 
+    // Columns come from the model, so they're added before the fixed actions from the .ui file.
     QActionGroup* const column_group = new QActionGroup(m_ui.menuSortBy);
+    QAction* const first_fixed_action = m_ui.menuSortBy->actions().front();
 
     for (int i = 0; i <= GameListModel::Column_LastVisible; i++)
     {
@@ -2082,37 +2087,13 @@ void MainWindow::setupAdditionalUi()
       action->setCheckable(true);
       action->setChecked(current_sort_column == i);
       action->setData(i);
-      m_ui.menuSortBy->addAction(action);
+      m_ui.menuSortBy->insertAction(first_fixed_action, action);
       connect(action, &QAction::triggered, this, &MainWindow::onViewSortByActionTriggered);
     }
 
-    m_ui.menuSortBy->addSeparator();
-
-    QActionGroup* const order_group = new QActionGroup(m_ui.menuSortBy);
-
-    QAction* const ascending_action = new QAction(tr("&Ascending"), order_group);
-    ascending_action->setIcon(QIcon(u":/icons/monochrome/svg/sort-asc.svg"_s));
-    ascending_action->setCheckable(true);
-    ascending_action->setChecked(current_sort_order == Qt::AscendingOrder);
-    ascending_action->setObjectName(u"SortAscending"_s);
-    m_ui.menuSortBy->addAction(ascending_action);
-    connect(ascending_action, &QAction::triggered, this, &MainWindow::onViewSortOrderActionTriggered);
-
-    QAction* const descending_action = new QAction(tr("&Descending"), order_group);
-    descending_action->setIcon(QIcon(u":/icons/monochrome/svg/sort-desc.svg"_s));
-    descending_action->setCheckable(true);
-    descending_action->setChecked(current_sort_order == Qt::DescendingOrder);
-    descending_action->setObjectName(u"SortDescending"_s);
-    m_ui.menuSortBy->addAction(descending_action);
-    connect(descending_action, &QAction::triggered, this, &MainWindow::onViewSortOrderActionTriggered);
-
-    m_ui.menuSortBy->addSeparator();
-
-    QAction* const favorites_first_action =
-      m_ui.menuSortBy->addAction(QIcon(u":/icons/monochrome/svg/star-line.svg"_s), tr("&Favorites First"));
-    favorites_first_action->setCheckable(true);
-    favorites_first_action->setChecked(m_game_list_widget->isShowingFavoritesFirst());
-    connect(favorites_first_action, &QAction::toggled, m_game_list_widget, &GameListWidget::setShowFavoritesFirst);
+    m_ui.actionSortAscending->setChecked(current_sort_order == Qt::AscendingOrder);
+    m_ui.actionSortDescending->setChecked(current_sort_order == Qt::DescendingOrder);
+    m_ui.actionFavoritesFirst->setChecked(m_game_list_widget->isShowingFavoritesFirst());
   }
 
   for (u32 scale = 1; scale <= 10; scale++)
@@ -2156,18 +2137,12 @@ void MainWindow::onGameListSortIndicatorOrderChanged(int column, Qt::SortOrder o
   // yuck, allocations
   for (QAction* const action : m_ui.menuSortBy->actions())
   {
-    bool activate = false;
-
-    if (action->objectName() == u"SortAscending"_s)
-      activate = (order == Qt::AscendingOrder);
-    else if (action->objectName() == u"SortDescending"_s)
-      activate = (order == Qt::DescendingOrder);
-    else
-      activate = (action->data() == column);
-
-    if (activate)
+    if (action->data() == column)
       action->setChecked(true);
   }
+
+  m_ui.actionSortAscending->setChecked(order == Qt::AscendingOrder);
+  m_ui.actionSortDescending->setChecked(order == Qt::DescendingOrder);
 }
 
 void MainWindow::onViewSortByActionTriggered()
@@ -2182,12 +2157,7 @@ void MainWindow::onViewSortByActionTriggered()
 
 void MainWindow::onViewSortOrderActionTriggered()
 {
-  const QAction* const action = qobject_cast<const QAction*>(sender());
-  if (!action)
-    return;
-
-  const Qt::SortOrder order =
-    (action->objectName() == QStringLiteral("SortAscending")) ? Qt::AscendingOrder : Qt::DescendingOrder;
+  const Qt::SortOrder order = (sender() == m_ui.actionSortAscending) ? Qt::AscendingOrder : Qt::DescendingOrder;
 
   QHeaderView* const hh = m_game_list_widget->getListView()->horizontalHeader();
   hh->setSortIndicator(hh->sortIndicatorSection(), order);
@@ -2785,6 +2755,9 @@ void MainWindow::connectSignals()
   connect(m_ui.actionReloadTextureReplacements, &QAction::triggered, g_core_thread,
           &CoreThread::reloadTextureReplacements);
   connect(m_ui.actionMergeDiscSets, &QAction::triggered, m_game_list_widget, &GameListWidget::setMergeDiscSets);
+  connect(m_ui.actionSortAscending, &QAction::triggered, this, &MainWindow::onViewSortOrderActionTriggered);
+  connect(m_ui.actionSortDescending, &QAction::triggered, this, &MainWindow::onViewSortOrderActionTriggered);
+  connect(m_ui.actionFavoritesFirst, &QAction::triggered, m_game_list_widget, &GameListWidget::setShowFavoritesFirst);
   connect(m_ui.actionShowLocalizedTitles, &QAction::triggered, m_game_list_widget,
           &GameListWidget::setShowLocalizedTitles);
   connect(m_game_list_widget, &GameListWidget::iconSourceChanged, this, &MainWindow::updateGameListRelatedActions);

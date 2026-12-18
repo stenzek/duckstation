@@ -236,6 +236,11 @@
       <iconset resource="resources/duckstation-qt.qrc">
        <normaloff>:/icons/monochrome/svg/sort-alphabet-asc.svg</normaloff>:/icons/monochrome/svg/sort-alphabet-asc.svg</iconset>
      </property>
+     <addaction name="separator"/>
+     <addaction name="actionSortAscending"/>
+     <addaction name="actionSortDescending"/>
+     <addaction name="separator"/>
+     <addaction name="actionFavoritesFirst"/>
     </widget>
     <widget class="QMenu" name="menuGameListIcons">
      <property name="title">
@@ -1771,6 +1776,50 @@
     <string>Starts an audio-only recording.</string>
    </property>
   </action>
+  <action name="actionFavoritesFirst">
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
+   <property name="icon">
+    <iconset resource="resources/duckstation-qt.qrc">
+     <normaloff>:/icons/monochrome/svg/star-line.svg</normaloff>:/icons/monochrome/svg/star-line.svg</iconset>
+   </property>
+   <property name="text">
+    <string>&amp;Favorites First</string>
+   </property>
+   <property name="toolTip">
+    <string>Keeps favorite games at the top of the game list, regardless of the sort order.</string>
+   </property>
+  </action>
+  <actiongroup name="actionSortOrder">
+   <action name="actionSortAscending">
+    <property name="checkable">
+     <bool>true</bool>
+    </property>
+    <property name="checked">
+     <bool>true</bool>
+    </property>
+    <property name="icon">
+     <iconset resource="resources/duckstation-qt.qrc">
+      <normaloff>:/icons/monochrome/svg/sort-asc.svg</normaloff>:/icons/monochrome/svg/sort-asc.svg</iconset>
+    </property>
+    <property name="text">
+     <string>&amp;Ascending</string>
+    </property>
+   </action>
+   <action name="actionSortDescending">
+    <property name="checkable">
+     <bool>true</bool>
+    </property>
+    <property name="icon">
+     <iconset resource="resources/duckstation-qt.qrc">
+      <normaloff>:/icons/monochrome/svg/sort-desc.svg</normaloff>:/icons/monochrome/svg/sort-desc.svg</iconset>
+    </property>
+    <property name="text">
+     <string>&amp;Descending</string>
+    </property>
+   </action>
+  </actiongroup>
   <actiongroup name="actionCDROMLidState">
    <action name="actionCDROMLidStateAutomatic">
     <property name="checkable">
