@@ -87,6 +87,7 @@ struct Entry
   bool has_custom_serial : 1 = false;
   bool has_custom_region : 1 = false;
   bool is_runtime_populated : 1 = false;
+  bool is_relative_path : 1 = false;
   GameDatabase::Language custom_language = GameDatabase::Language::MaxCount;
 
   u16 num_achievements = 0;

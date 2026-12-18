@@ -152,6 +152,7 @@ static PlayedTimeMap LoadPlayedTimeMap();
 static PlayedTimeEntry UpdatePlayedTimeFile(std::string_view serial, std::time_t last_time, std::time_t add_time);
 
 static std::string GetCustomPropertiesFile();
+static std::string GetCustomPropertiesPath(const std::string& path);
 static const std::string& GetCustomPropertiesSection(const std::string& path, std::string* temp_path);
 static bool PutCustomPropertiesField(INISettingsInterface& ini, const std::string& path, const char* field,
                                      std::string_view value);
@@ -772,6 +773,7 @@ void GameList::MakeInvalidEntry(Entry* entry)
   entry->has_custom_region = false;
   entry->categories = 0;
   entry->is_runtime_populated = false;
+  entry->is_relative_path = false;
   entry->custom_language = GameDatabase::Language::MaxCount;
   entry->path = {};
   entry->serial = {};
@@ -1009,7 +1011,10 @@ bool GameList::AddFileFromCache(CacheMap& cache_map, const std::string& path, co
 
   // for relative paths, we need to restore the full path
   if (!path_in_cache.empty())
+  {
     entry.path = path;
+    entry.is_relative_path = true;
+  }
 
   s_state.entries.push_back(std::move(entry));
   return true;
@@ -1043,6 +1048,7 @@ void GameList::ScanFile(std::unique_lock<std::recursive_mutex>& lock, std::strin
   }
 
   entry.path = std::move(path);
+  entry.is_relative_path = !path_for_cache.empty();
   entry.last_modified_time = timestamp;
 
   // write the relative path to the cache if this is a relative scan
@@ -1099,13 +1105,16 @@ bool GameList::RescanCustomAttributesForPath(const std::string& path, const INIS
 
   // categories are shared with the current entries, so they can only be assigned under the lock
   std::unique_lock lock(s_state.mutex);
-  ApplyCustomAttributes(entry.path, &entry, custom_attributes_ini, s_state.categories);
+  ApplyCustomAttributes(GetCustomPropertiesPath(entry.path), &entry, custom_attributes_ini, s_state.categories);
 
-  // replace if present
+  // replace if present, keeping where it was found
   auto it = std::find_if(s_state.entries.begin(), s_state.entries.end(),
                          [&entry](const Entry& existing_entry) { return (existing_entry.path == entry.path); });
   if (it != s_state.entries.end())
+  {
+    entry.is_relative_path = it->is_relative_path;
     *it = std::move(entry);
+  }
   else
     it = s_state.entries.insert(s_state.entries.end(), std::move(entry));
 
@@ -2239,6 +2248,18 @@ std::string GameList::GetCustomPropertiesFile()
   return Path::Combine(EmuFolders::DataRoot, "custom_properties.ini");
 }
 
+std::string GameList::GetCustomPropertiesPath(const std::string& path)
+{
+  // Entries from relative scan directories are read with the relative path when scanning, as in the cache, so their
+  // properties are kept if the data root is moved. Scan directories are made relative in the same way.
+  const auto lock = GetLock();
+  const Entry* entry = GetEntryForPath(path);
+  if (!entry || !entry->is_relative_path)
+    return path;
+
+  return Path::MakeRelative(path, EmuFolders::DataRoot);
+}
+
 const std::string& GameList::GetCustomPropertiesSection(const std::string& path, std::string* temp_path)
 {
   // pretty much everything is fine in an ini section, except for square brackets.
@@ -2254,8 +2275,9 @@ bool GameList::PutCustomPropertiesField(INISettingsInterface& ini, const std::st
 {
   ini.Load();
 
+  const std::string properties_path = GetCustomPropertiesPath(path);
   std::string temp_path;
-  const std::string& section = GetCustomPropertiesSection(path, &temp_path);
+  const std::string& section = GetCustomPropertiesSection(properties_path, &temp_path);
 
   if (!value.empty())
   {
@@ -2407,8 +2429,9 @@ bool GameList::PutCustomPropertiesListItem(INISettingsInterface& ini, const std:
 {
   ini.Load();
 
+  const std::string properties_path = GetCustomPropertiesPath(path);
   std::string temp_path;
-  const std::string& section = GetCustomPropertiesSection(path, &temp_path);
+  const std::string& section = GetCustomPropertiesSection(properties_path, &temp_path);
 
   if (add)
   {
