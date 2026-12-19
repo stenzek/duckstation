@@ -3170,8 +3170,8 @@ void GPUTextureCache::FindTextureReplacements(bool load_vram_write_replacements,
         {
           if (const auto it = s_state.vram_replacements.find(name); it != s_state.vram_replacements.end())
           {
-            WARNING_LOG("Duplicate VRAM replacement: '{}' and '{}'", Path::GetFileName(it->second),
-                        Path::GetFileName(fd.FileName));
+            WARNING_LOG("Duplicate VRAM replacement for {}: '{}' and '{}'", name.ToString(),
+                        Path::GetFileName(it->second), Path::GetFileName(fd.FileName));
             continue;
           }
 
@@ -3206,8 +3206,8 @@ void GPUTextureCache::FindTextureReplacements(bool load_vram_write_replacements,
           {
             if (it->second.first == name) [[unlikely]]
             {
-              WARNING_LOG("Duplicate texture replacement: '{}' and '{}'", Path::GetFileName(it->second.second),
-                          Path::GetFileName(fd.FileName));
+              WARNING_LOG("Duplicate texture replacement for {}: '{}' and '{}'", name.ToString(),
+                          Path::GetFileName(it->second.second), Path::GetFileName(fd.FileName));
               duplicate = true;
             }
           }
@@ -3315,8 +3315,8 @@ void GPUTextureCache::LoadTextureReplacementAliases(const ryml::ConstNodeRef& ro
 
         if (const auto it = s_state.vram_replacements.find(name); it != s_state.vram_replacements.end())
         {
-          WARNING_LOG("Duplicate VRAM replacement alias: '{}' and '{}'", Path::GetFileName(it->second),
-                      replacement_filename);
+          WARNING_LOG("Duplicate VRAM replacement alias for {}: '{}' and '{}'", name.ToString(),
+                      Path::GetFileName(it->second), replacement_filename);
           continue;
         }
 
@@ -3345,8 +3345,8 @@ void GPUTextureCache::LoadTextureReplacementAliases(const ryml::ConstNodeRef& ro
         {
           if (it->second.first == name) [[unlikely]]
           {
-            WARNING_LOG("Duplicate texture replacement alias: '{}' and '{}'", Path::GetFileName(it->second.second),
-                        replacement_filename);
+            WARNING_LOG("Duplicate texture replacement alias for {}: '{}' and '{}'", name.ToString(),
+                        Path::GetFileName(it->second.second), replacement_filename);
             duplicate = true;
           }
         }
