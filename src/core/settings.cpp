@@ -250,10 +250,11 @@ T SettingsAccessor::Enum(T value, const char* section, const char* key, std::typ
   return si ? parse_function(si->GetStringViewValue(section, key)).value_or(default_value) : value;
 }
 
-void SettingsAccessor::String(std::string& value, const char* section, const char* key, SettingFlags flags)
+void SettingsAccessor::String(std::string& value, const char* section, const char* key, std::string_view default_value,
+                              SettingFlags flags)
 {
   if (const SettingsInterface* si = Access(section, key, flags))
-    value = si->GetStringViewValue(section, key);
+    value = si->GetStringViewValue(section, key, default_value);
 }
 
 void SettingsAccessor::Key(const char* section, const char* key, SettingFlags flags)
@@ -707,7 +708,7 @@ void Settings::Serialize(SettingsAccessor& intf)
 
   BOOL_SETTING(pcdrv_enable, PCDRV_SECTION_NAME, "Enabled", false, SettingFlags::NoCopy);
   BOOL_SETTING(pcdrv_enable_writes, PCDRV_SECTION_NAME, "EnableWrites", false, SettingFlags::NoCopy);
-  STRING_SETTING(pcdrv_root, PCDRV_SECTION_NAME, "Root", SettingFlags::NoCopy);
+  STRING_SETTING(pcdrv_root, PCDRV_SECTION_NAME, "Root", {}, SettingFlags::NoCopy);
   pcdrv_root = Path::ToNativePath(pcdrv_root);
 
   debug_window_visibility = ImGuiManager::SerializeDebugWindowVisibility(intf, debug_window_visibility);

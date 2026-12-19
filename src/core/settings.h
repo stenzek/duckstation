@@ -61,7 +61,8 @@ public:
   template<typename T, typename ParseFunction>
   T Enum(T value, const char* section, const char* key, std::type_identity_t<T> default_value,
          ParseFunction parse_function, SettingFlags flags = SettingFlags::None);
-  void String(std::string& value, const char* section, const char* key, SettingFlags flags = SettingFlags::None);
+  void String(std::string& value, const char* section, const char* key, std::string_view default_value = {},
+              SettingFlags flags = SettingFlags::None);
 
   /// Visits a key which is not stored in Settings. Does nothing when loading.
   void Key(const char* section, const char* key, SettingFlags flags = SettingFlags::None);
