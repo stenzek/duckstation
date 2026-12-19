@@ -3145,6 +3145,8 @@ void QtHost::PrintCommandLineHelp(const char* progname)
   std::fprintf(stderr, "  -nofullscreen: Prevents fullscreen mode from triggering if enabled.\n");
   std::fprintf(stderr, "  -nogui: Disables main window from being shown, exits on shutdown.\n");
   std::fprintf(stderr, "  -bigpicture: Automatically starts big picture UI.\n");
+  std::fprintf(stderr, "  -dataroot <path>: Uses the specified directory for settings and user data,\n"
+                       "    instead of the default location. Overrides portable mode.\n");
   std::fprintf(stderr, "  -earlyconsole: Creates console as early as possible, for logging.\n");
   std::fprintf(stderr, "  --: Signals that no more arguments will follow and the remaining\n"
                        "    parameters make up the filename. Use when the filename contains\n"
@@ -3269,6 +3271,12 @@ bool QtHost::ParseCommandLineParametersAndInitializeConfig(QApplication& app,
       else if (CHECK_ARG("-setupwizard"))
       {
         s_state.run_setup_wizard = true;
+        continue;
+      }
+      else if (CHECK_ARG_PARAM("-dataroot"))
+      {
+        EmuFolders::DataRoot = Path::RealPath(args[++i].toStdString());
+        INFO_LOG("Command Line: Using data root: '{}'", EmuFolders::DataRoot);
         continue;
       }
       else if (CHECK_ARG("-earlyconsole"))

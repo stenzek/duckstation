@@ -60,6 +60,7 @@ LOG_CHANNEL(Core);
 namespace Core {
 
 static bool SetAppRootAndResources(Error* error);
+static bool FindDataRoot(Error* error);
 static bool SetDataRoot(Error* error);
 static void SetDefaultSettings(SettingsInterface& si, bool host, bool system, bool controller, bool ignore_user_prefs);
 
@@ -135,7 +136,7 @@ bool Core::SetAppRootAndResources(Error* error)
   return true;
 }
 
-bool Core::SetDataRoot(Error* error)
+bool Core::FindDataRoot(Error* error)
 {
   // This bullshit here because AppImage mounts in /tmp, so we need to check the "real" appimage location.
   std::string_view real_approot = EmuFolders::AppRoot;
@@ -239,14 +240,23 @@ bool Core::SetDataRoot(Error* error)
     return false;
   }
 
+  return true;
+}
+
+bool Core::SetDataRoot(Error* error)
+{
+  // May have already been overridden by the frontend.
+  if (EmuFolders::DataRoot.empty() && !FindDataRoot(error))
+    return false;
+
   // Ensure the directories exist.
   if (!FileSystem::EnsureDirectoryExists(EmuFolders::DataRoot.c_str(), false, error))
   {
     Error::AddPrefixFmt(error,
-                        "Failed to create data directory at path:\n\n{}\n\n.Please ensure this directory is "
+                        "Failed to create data directory at path:\n\n{}\n\nPlease ensure this directory is "
                         "writable. You can also try portable mode by creating portable.txt in the same directory you "
                         "installed DuckStation into.\n\nThe error was:\n",
-                        EmuFolders::AppRoot);
+                        EmuFolders::DataRoot);
     return false;
   }
 
