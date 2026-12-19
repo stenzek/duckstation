@@ -36,6 +36,9 @@ void IncrementFrameNumber();
 void IncrementInternalFrameNumber();
 void FrameDone();
 
+/// Exits CPU execution if the system has been paused/stopped/interrupted. Call after pumping messages mid-frame.
+void CheckForAndExitExecution();
+
 /// Returns true if vsync should be used.
 GPUVSyncMode GetEffectiveVSyncMode();
 PresentSkipMode GetEffectivePresentSkipMode();
@@ -113,6 +116,10 @@ void OnSystemUndoStateAvailabilityChanged(bool available, u64 timestamp);
 /// Called when media capture starts/stops.
 void OnMediaCaptureStarted(MediaCaptureMode mode);
 void OnMediaCaptureStopped();
+
+/// Called when the serial port starts/stops being a link cable server or client. The peer may not be connected.
+void OnLinkCableStarted(SIOLinkMode mode);
+void OnLinkCableStopped();
 
 /// Provided by the host, called once per frame at guest vsync with wait_until = 0.
 /// If wait_until is non-zero, blocks until at least one event is processed or wait_until (in Timer ticks) is reached.

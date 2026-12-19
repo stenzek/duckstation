@@ -12,12 +12,37 @@
 
 #include "moc_linkexpansionsettingswidget.cpp"
 
+using namespace Qt::StringLiterals;
+
+static constexpr const u16 LINK_LATENCY_PRESETS[] = {10, 20, 30, 60, 120, 250, 500, 1000, 2000, 5000, 10000};
+
 LinkExpansionSettingsWidget::LinkExpansionSettingsWidget(SettingsWindow* dialog, QWidget* parent)
   : QWidget(parent), m_dialog(dialog)
 {
   SettingsInterface* sif = dialog->getSettingsInterface();
 
   m_ui.setupUi(this);
+
+  SettingWidgetBinder::BindWidgetToEnumSetting(sif, m_ui.sioLinkMode, Settings::SIO_SECTION_NAME, "LinkMode",
+                                               &Settings::ParseSIOLinkModeName, &Settings::GetSIOLinkModeName,
+                                               &Settings::GetSIOLinkModeDisplayName, Settings::DEFAULT_SIO_LINK_MODE,
+                                               SIOLinkMode::MaxCount);
+  SettingWidgetBinder::BindWidgetToStringSetting(sif, m_ui.sioLinkAddress, Settings::SIO_SECTION_NAME, "LinkAddress",
+                                                 Settings::DEFAULT_SIO_LINK_ADDRESS);
+  SettingWidgetBinder::BindWidgetToIntSetting(sif, m_ui.sioLinkPort, Settings::SIO_SECTION_NAME, "LinkPort",
+                                              Settings::DEFAULT_SIO_LINK_PORT);
+  m_ui.sioLinkLatency->setRange(Settings::MIN_SIO_LINK_LATENCY, Settings::MAX_SIO_LINK_LATENCY);
+  m_ui.sioLinkLatency->setStep(10);
+  m_ui.sioLinkLatency->setSuffix(u" \u00B5s"_s);
+  for (const u16 latency : LINK_LATENCY_PRESETS)
+  {
+    m_ui.sioLinkLatency->addPreset(
+      latency, (latency == Settings::DEFAULT_SIO_LINK_LATENCY) ? tr("%1 \u00B5s (Default)").arg(latency) : QString());
+  }
+  SettingWidgetBinder::BindWidgetToIntSetting(sif, m_ui.sioLinkLatency, Settings::SIO_SECTION_NAME, "LinkLatency",
+                                              Settings::DEFAULT_SIO_LINK_LATENCY);
+  connect(m_ui.sioLinkMode, &QComboBox::currentIndexChanged, this, &LinkExpansionSettingsWidget::onSIOLinkModeChanged);
+  onSIOLinkModeChanged();
 
   SettingWidgetBinder::BindWidgetToEnumSetting(sif, m_ui.pioDeviceType, Settings::PIO_SECTION_NAME, "DeviceType",
                                                &Settings::ParsePIODeviceTypeName, &Settings::GetPIODeviceTypeModeName,
@@ -34,6 +59,23 @@ LinkExpansionSettingsWidget::LinkExpansionSettingsWidget(SettingsWindow* dialog,
           &LinkExpansionSettingsWidget::onPIOImagePathBrowseClicked);
   onPIODeviceTypeChanged();
 
+  dialog->registerWidgetHelp(
+    m_ui.sioLinkMode, tr("Serial Port Device Type"), tr("On Demand"),
+    tr(
+      "Connects a link cable to another instance of DuckStation for two-player games, with this instance as either "
+      "the server or the client. On Demand leaves the port unconnected until a session is started from the Tools menu. "
+      "The loopback plug connects the port to itself, which is only useful for testing. "
+      "TTY Console writes any text sent to the port to the log. "
+      "Raw TCP Server connects the port to any program which can open a TCP connection, such as a terminal."));
+  dialog->registerWidgetHelp(m_ui.sioLinkAddress, tr("Serial Port Address"),
+                             QString::fromUtf8(Settings::DEFAULT_SIO_LINK_ADDRESS),
+                             tr("The address the server listens on, or the client connects to. There is no password, "
+                                "so anyone who can reach the server's address can connect to it."));
+  dialog->registerWidgetHelp(
+    m_ui.sioLinkLatency, tr("Link Cable Server Latency"), tr("%1 \u00B5s").arg(Settings::DEFAULT_SIO_LINK_LATENCY),
+    tr("How long data takes to cross the cable. Increase it if emulation slows down while connected over a network. "
+       "Higher values can lower the frame rate of some games, so games which are known to need a lower value will use "
+       "that instead. Only the server's setting is used, and it can be changed while connected."));
   dialog->registerWidgetHelp(m_ui.pioDeviceType, tr("Device Type"), tr("None"),
                              tr("Simulates a device plugged into the console's parallel port. Usually these are flash "
                                 "cartridges, and require some sort of image dump to function."));
@@ -49,6 +91,24 @@ LinkExpansionSettingsWidget::LinkExpansionSettingsWidget(SettingsWindow* dialog,
 }
 
 LinkExpansionSettingsWidget::~LinkExpansionSettingsWidget() = default;
+
+void LinkExpansionSettingsWidget::onSIOLinkModeChanged()
+{
+  const SIOLinkMode mode = Settings::ParseSIOLinkModeName(
+                             m_dialog
+                               ->getEffectiveStringValue(Settings::SIO_SECTION_NAME, "LinkMode",
+                                                         Settings::GetSIOLinkModeName(Settings::DEFAULT_SIO_LINK_MODE))
+                               .c_str())
+                             .value_or(Settings::DEFAULT_SIO_LINK_MODE);
+  const bool has_address = (mode != SIOLinkMode::Loopback && mode != SIOLinkMode::TTY);
+  const bool has_latency = (mode == SIOLinkMode::OnDemand || mode == SIOLinkMode::Server);
+  m_ui.sioLinkAddressLabel->setEnabled(has_address);
+  m_ui.sioLinkAddress->setEnabled(has_address);
+  m_ui.sioLinkPortLabel->setEnabled(has_address);
+  m_ui.sioLinkPort->setEnabled(has_address);
+  m_ui.sioLinkLatencyLabel->setEnabled(has_latency);
+  m_ui.sioLinkLatency->setEnabled(has_latency);
+}
 
 void LinkExpansionSettingsWidget::onPIODeviceTypeChanged()
 {

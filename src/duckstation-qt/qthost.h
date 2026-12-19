@@ -131,6 +131,8 @@ Q_SIGNALS:
   void achievementsHardcoreModeChanged(bool enabled);
   void mediaCaptureStarted(MediaCaptureMode mode);
   void mediaCaptureStopped();
+  void linkCableStarted(SIOLinkMode mode);
+  void linkCableStopped();
 
   bool onCreateAuxiliaryRenderWindow(RenderAPI render_api, qint32 x, qint32 y, quint32 width, quint32 height,
                                      const QString& title, const QString& icon_name,

@@ -134,12 +134,6 @@ void SettingsWindow::addPages()
     tr("<strong>Console Settings</strong><hr>These options determine the configuration of the simulated "
        "console.<br><br>Mouse over an option for additional information, and Shift+Wheel to scroll this panel."),
     true);
-  addWidget(
-    new LinkExpansionSettingsWidget(this, m_ui.settingsContainer), tr("Link & Expansion"),
-    u":/icons/monochrome/svg/links-line.svg"_s,
-    tr("<strong>Link &amp; Expansion Settings</strong><hr>These options control what is connected to the console's "
-       "parallel port.<br><br>Mouse over an option for additional information, and Shift+Wheel to scroll this panel."),
-    true);
   addWidget(new EmulationSettingsWidget(this, m_ui.settingsContainer), tr("Emulation"),
             u":/icons/monochrome/svg/chip-2-line.svg"_s,
             tr("<strong>Emulation Settings</strong><hr>These options determine the speed and runahead behavior of the "
@@ -205,6 +199,13 @@ void SettingsWindow::addPages()
             tr("<strong>Capture Settings</strong><hr>These options determine how screenshots and videos are captured "
                "by the application."),
             true);
+  addWidget(
+    new LinkExpansionSettingsWidget(this, m_ui.settingsContainer), tr("Link & Expansion"),
+    u":/icons/monochrome/svg/links-line.svg"_s,
+    tr("<strong>Link &amp; Expansion Settings</strong><hr>These options control what is connected to the console's "
+       "serial and parallel ports.<br><br>Mouse over an option for additional information, and Shift+Wheel to scroll "
+       "this panel."),
+    true);
 
   if (!isPerGameSettings())
   {

@@ -2977,6 +2977,16 @@ void Host::OnMediaCaptureStopped()
   emit g_core_thread->mediaCaptureStopped();
 }
 
+void Host::OnLinkCableStarted(SIOLinkMode mode)
+{
+  emit g_core_thread->linkCableStarted(mode);
+}
+
+void Host::OnLinkCableStopped()
+{
+  emit g_core_thread->linkCableStopped();
+}
+
 void Host::SetMouseMode(bool relative, bool hide_cursor)
 {
   // Disable double-click handling when mouse is bound.

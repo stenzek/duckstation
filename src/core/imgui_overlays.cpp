@@ -16,6 +16,7 @@
 #include "mdec.h"
 #include "performance_counters.h"
 #include "settings.h"
+#include "sio.h"
 #include "spu.h"
 #include "system.h"
 #include "timers.h"
@@ -134,7 +135,7 @@ static void DrawInputsOverlay();
 static void DrawRewindOverlay();
 static void UpdateInputOverlay(void* buffer);
 
-static constexpr size_t NUM_DEBUG_WINDOWS = 7;
+static constexpr size_t NUM_DEBUG_WINDOWS = 8;
 static constexpr const std::array<DebugWindowInfo, NUM_DEBUG_WINDOWS> s_debug_window_info = {{
   {"Freecam", "Free Camera", ":icons/applications-system.png", &GTE::DrawFreecamWindow, 510, 500},
   {"SPU", "SPU State", ":icons/applications-system.png", &SPU::DrawDebugStateWindow, 1100, 745},
@@ -143,6 +144,7 @@ static constexpr const std::array<DebugWindowInfo, NUM_DEBUG_WINDOWS> s_debug_wi
   {"DMA", "DMA State", ":icons/applications-system.png", &DMA::DrawDebugStateWindow, 1160, 215},
   {"MDEC", "MDEC State", ":icons/applications-system.png", &MDEC::DrawDebugStateWindow, 900, 370},
   {"Timers", "Timers State", ":icons/applications-system.png", &Timers::DrawDebugStateWindow, 800, 315},
+  {"SIO", "SIO State", ":icons/applications-system.png", &SIO::DrawDebugStateWindow, 800, 480},
 }};
 static std::array<ImGuiManager::AuxiliaryRenderWindowState, NUM_DEBUG_WINDOWS> s_debug_window_state = {};
 
@@ -491,8 +493,9 @@ void ImGuiManager::DrawPerformanceOverlay(const GPUBackend* gpu, float& position
 {
   if (!(g_gpu_settings.display_show_fps || g_gpu_settings.display_show_speed || g_gpu_settings.display_show_gpu_stats ||
         g_gpu_settings.display_show_resolution || g_gpu_settings.display_show_latency_stats ||
-        g_gpu_settings.display_show_cpu_usage || g_gpu_settings.display_show_gpu_usage ||
-        g_gpu_settings.display_show_frame_times || g_gpu_settings.display_show_frame_number ||
+        g_gpu_settings.display_show_sio_stats || g_gpu_settings.display_show_cpu_usage ||
+        g_gpu_settings.display_show_gpu_usage || g_gpu_settings.display_show_frame_times ||
+        g_gpu_settings.display_show_frame_number ||
         (g_gpu_settings.display_show_status_indicators &&
          (VideoThread::IsSystemPaused() || System::IsRewinding() || System::IsFastForwardEnabled() ||
           System::IsTurboEnabled()))))
@@ -507,8 +510,8 @@ void ImGuiManager::DrawPerformanceOverlay(const GPUBackend* gpu, float& position
   // The background looks out of place around a single line, use outlined text instead.
   const bool only_line = !(g_gpu_settings.display_show_frame_number || g_gpu_settings.display_show_resolution ||
                            g_gpu_settings.display_show_cpu_usage || g_gpu_settings.display_show_gpu_usage ||
-                           g_gpu_settings.display_show_latency_stats || g_gpu_settings.display_show_gpu_stats ||
-                           g_gpu_settings.display_show_frame_times);
+                           g_gpu_settings.display_show_latency_stats || g_gpu_settings.display_show_sio_stats ||
+                           g_gpu_settings.display_show_gpu_stats || g_gpu_settings.display_show_frame_times);
   const ImVec2 padding = only_line ? ImVec2() : ImVec2(OSDScale(12.0f), OSDScale(10.0f));
   ImDrawList* const dl = ImGui::GetBackgroundDrawList();
   const bool paused = VideoThread::IsSystemPaused();
@@ -620,6 +623,14 @@ void ImGuiManager::DrawPerformanceOverlay(const GPUBackend* gpu, float& position
     {
       PerformanceStatList stats;
       System::GetLatencyStats(stats);
+      BeginPanelGroup(panel);
+      DrawPanelStats(panel, stats);
+    }
+
+    if (g_gpu_settings.display_show_sio_stats && SIO::IsLinkConnected())
+    {
+      PerformanceStatList stats;
+      SIO::GetLinkStats(stats);
       BeginPanelGroup(panel);
       DrawPanelStats(panel, stats);
     }

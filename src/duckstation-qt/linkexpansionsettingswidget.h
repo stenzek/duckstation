@@ -18,6 +18,7 @@ public:
   ~LinkExpansionSettingsWidget();
 
 private:
+  void onSIOLinkModeChanged();
   void onPIODeviceTypeChanged();
   void onPIOImagePathBrowseClicked();
 

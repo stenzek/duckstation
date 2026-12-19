@@ -853,6 +853,7 @@ TRANSLATE_NOOP("FullscreenUI", "Show Localized Titles");
 TRANSLATE_NOOP("FullscreenUI", "Show Messages");
 TRANSLATE_NOOP("FullscreenUI", "Show Nearby");
 TRANSLATE_NOOP("FullscreenUI", "Show Resolution");
+TRANSLATE_NOOP("FullscreenUI", "Show SIO Statistics");
 TRANSLATE_NOOP("FullscreenUI", "Show Speed");
 TRANSLATE_NOOP("FullscreenUI", "Show Status Indicators");
 TRANSLATE_NOOP("FullscreenUI", "Shows a background image or shader when a game isn't running. Backgrounds are located in resources/fullscreenui/backgrounds in the data directory.");
@@ -866,6 +867,7 @@ TRANSLATE_NOOP("FullscreenUI", "Shows information about input and audio latency 
 TRANSLATE_NOOP("FullscreenUI", "Shows information about the emulated GPU in the top-right corner of the display.");
 TRANSLATE_NOOP("FullscreenUI", "Shows on-screen-display messages when events occur. Errors and warnings are still displayed regardless of this setting.");
 TRANSLATE_NOOP("FullscreenUI", "Shows persistent icons when turbo is active or when paused.");
+TRANSLATE_NOOP("FullscreenUI", "Shows serial port transfer rates in the top-right corner of the display. Link cable connections also show the emulated latency and time spent waiting for the other system.");
 TRANSLATE_NOOP("FullscreenUI", "Shows the current controller state of the system in the bottom-left corner of the display.");
 TRANSLATE_NOOP("FullscreenUI", "Shows the current emulation speed of the system in the top-right corner of the display as a percentage.");
 TRANSLATE_NOOP("FullscreenUI", "Shows the current rendering resolution of the system in the top-right corner of the display.");

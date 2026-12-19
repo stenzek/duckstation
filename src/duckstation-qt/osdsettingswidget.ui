@@ -7,7 +7,7 @@
     <x>0</x>
     <y>0</y>
     <width>606</width>
-    <height>547</height>
+    <height>577</height>
    </rect>
   </property>
   <layout class="QVBoxLayout" name="verticalLayout">
@@ -325,9 +325,9 @@
          </widget>
         </item>
         <item row="4" column="1">
-         <widget class="QCheckBox" name="showSettings">
+         <widget class="QCheckBox" name="showSIOStatistics">
           <property name="text">
-           <string>Show Settings</string>
+           <string>Show SIO Statistics</string>
           </property>
          </widget>
         </item>
@@ -335,6 +335,13 @@
          <widget class="QCheckBox" name="showFrameNumber">
           <property name="text">
            <string>Show Frame Number</string>
+          </property>
+         </widget>
+        </item>
+        <item row="5" column="1">
+         <widget class="QCheckBox" name="showSettings">
+          <property name="text">
+           <string>Show Settings</string>
           </property>
          </widget>
         </item>

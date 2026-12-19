@@ -741,6 +741,27 @@ void MainWindow::updateMediaCaptureActions(MediaCaptureMode mode)
   m_ui.actionStopMediaCapture->setEnabled(mode != MediaCaptureMode::MaxCount);
 }
 
+void MainWindow::onLinkCableStarted(SIOLinkMode mode)
+{
+  updateLinkCableActions(mode);
+}
+
+void MainWindow::onLinkCableStopped()
+{
+  updateLinkCableActions(SIOLinkMode::OnDemand);
+}
+
+void MainWindow::updateLinkCableActions(SIOLinkMode mode)
+{
+  m_ui.actionLinkCableStartServer->setChecked(mode == SIOLinkMode::Server);
+  m_ui.actionLinkCableStartServer->setEnabled(mode == SIOLinkMode::OnDemand);
+  m_ui.actionLinkCableConnect->setChecked(mode == SIOLinkMode::Client);
+  m_ui.actionLinkCableConnect->setEnabled(mode == SIOLinkMode::OnDemand);
+  m_ui.actionLinkCableStartRawServer->setChecked(mode == SIOLinkMode::RawServer);
+  m_ui.actionLinkCableStartRawServer->setEnabled(mode == SIOLinkMode::OnDemand);
+  m_ui.actionLinkCableDisconnect->setEnabled(mode != SIOLinkMode::OnDemand);
+}
+
 void MainWindow::onStartFileActionTriggered()
 {
   QString filename = QDir::toNativeSeparators(
@@ -2674,6 +2695,7 @@ void MainWindow::connectSignals()
   connect(m_ui.menuLoadState, &QMenu::aboutToShow, this, &MainWindow::onLoadStateMenuAboutToShow);
   connect(m_ui.menuSaveState, &QMenu::aboutToShow, this, &MainWindow::onSaveStateMenuAboutToShow);
   connect(m_ui.menuCheats, &QMenu::aboutToShow, this, &MainWindow::onCheatsMenuAboutToShow);
+  connect(m_ui.menuTools, &QMenu::aboutToShow, this, &MainWindow::onToolsMenuAboutToShow);
   connect(m_ui.actionToolbarCheats, &QAction::triggered, [this] { m_ui.menuCheats->popup(QCursor::pos()); });
   connect(m_ui.actionStartFullscreenUI, &QAction::triggered, this, &MainWindow::onStartFullscreenUITriggered);
   connect(m_ui.actionToolbarStartFullscreenUI, &QAction::triggered, this, &MainWindow::onStartFullscreenUITriggered);
@@ -2754,6 +2776,13 @@ void MainWindow::connectSignals()
   connect(m_ui.actionCaptureVideoOnly, &QAction::triggered, this,
           [this]() { onToolsStartMediaCaptureTriggered(false, true); });
   connect(m_ui.actionStopMediaCapture, &QAction::triggered, this, &MainWindow::onToolsStopMediaCaptureTriggered);
+  connect(m_ui.actionLinkCableStartServer, &QAction::triggered, this,
+          []() { Host::RunOnCoreThread([]() { System::StartLinkCableSession(SIOLinkMode::Server); }); });
+  connect(m_ui.actionLinkCableConnect, &QAction::triggered, this, &MainWindow::onToolsLinkCableConnectTriggered);
+  connect(m_ui.actionLinkCableStartRawServer, &QAction::triggered, this,
+          []() { Host::RunOnCoreThread([]() { System::StartLinkCableSession(SIOLinkMode::RawServer); }); });
+  connect(m_ui.actionLinkCableDisconnect, &QAction::triggered, this,
+          []() { Host::RunOnCoreThread([]() { System::StopLinkCableSession(); }); });
   connect(m_ui.actionCaptureGPUFrame, &QAction::triggered, g_core_thread, &CoreThread::captureGPUFrameDump);
   connect(m_ui.actionCPUDebugger, &QAction::triggered, this, &MainWindow::openCPUDebugger);
   connect(m_ui.actionOpenDataDirectory, &QAction::triggered, this, &MainWindow::onToolsOpenDataDirectoryTriggered);
@@ -2801,6 +2830,8 @@ void MainWindow::connectSignals()
           &MainWindow::onSystemUndoStateAvailabilityChanged);
   connect(g_core_thread, &CoreThread::mediaCaptureStarted, this, &MainWindow::onMediaCaptureStarted);
   connect(g_core_thread, &CoreThread::mediaCaptureStopped, this, &MainWindow::onMediaCaptureStopped);
+  connect(g_core_thread, &CoreThread::linkCableStarted, this, &MainWindow::onLinkCableStarted);
+  connect(g_core_thread, &CoreThread::linkCableStopped, this, &MainWindow::onLinkCableStopped);
   connect(g_core_thread, &CoreThread::mouseModeRequested, this, &MainWindow::onMouseModeRequested);
   connect(g_core_thread, &CoreThread::fullscreenUIStartedOrStopped, this, &MainWindow::onFullscreenUIStartedOrStopped);
   connect(g_core_thread, &CoreThread::achievementsLoginRequested, this, &MainWindow::onAchievementsLoginRequested);
@@ -2908,6 +2939,8 @@ void MainWindow::connectSignals()
                                                Settings::DEBUG_WINDOWS_SECTION_NAME, "MDEC", false);
   SettingWidgetBinder::BindWidgetToBoolSetting(nullptr, m_ui.actionDebugShowDMAState,
                                                Settings::DEBUG_WINDOWS_SECTION_NAME, "DMA", false);
+  SettingWidgetBinder::BindWidgetToBoolSetting(nullptr, m_ui.actionDebugShowSIOState,
+                                               Settings::DEBUG_WINDOWS_SECTION_NAME, "SIO", false);
 
   // Set status tip to the same as tooltip for accessibility.
   for (QAction* action : findChildren<QAction*>())
@@ -3670,6 +3703,51 @@ void MainWindow::onToolsStopMediaCaptureTriggered()
   m_ui.actionCaptureVideoOnly->setChecked(false);
   m_ui.actionStartMediaCapture->setChecked(false);
   Host::RunOnCoreThread([]() { System::StopMediaCapture(); });
+}
+
+void MainWindow::onToolsMenuAboutToShow()
+{
+  // Sessions can only be started when the config doesn't already connect something to the port.
+  const SIOLinkMode mode =
+    Settings::ParseSIOLinkModeName(Core::GetTinyStringSettingValue(Settings::SIO_SECTION_NAME, "LinkMode"))
+      .value_or(Settings::DEFAULT_SIO_LINK_MODE);
+  const bool enabled = (s_locals.system_valid && mode == SIOLinkMode::OnDemand);
+  m_ui.menuLinkCable->menuAction()->setEnabled(enabled);
+  m_ui.menuLinkCable->setEnabled(enabled);
+}
+
+void MainWindow::onToolsLinkCableConnectTriggered()
+{
+  const int default_port = static_cast<int>(
+    Core::GetUIntSettingValue(Settings::SIO_SECTION_NAME, "LinkPort", Settings::DEFAULT_SIO_LINK_PORT));
+
+  // QUrl takes care of splitting the port.
+  QUrl default_url;
+  default_url.setHost(QString::fromStdString(
+    Core::GetStringSettingValue(Settings::SIO_SECTION_NAME, "LinkAddress", Settings::DEFAULT_SIO_LINK_ADDRESS)));
+  default_url.setPort(default_port);
+
+  const QString text = QInputDialog::getText(this, tr("Connect Link Cable"), tr("Server address and port:"),
+                                             QLineEdit::Normal, default_url.authority())
+                         .trimmed();
+  if (text.isEmpty())
+  {
+    updateLinkCableActions(SIOLinkMode::OnDemand);
+    return;
+  }
+
+  const QUrl url(u"tcp://"_s + text);
+  const int port = url.port(default_port);
+  if (!url.isValid() || url.host().isEmpty() || port <= 0)
+  {
+    QtUtils::MessageBoxCritical(this, tr("Connect Link Cable"), tr("'%1' is not a valid address.").arg(text));
+    updateLinkCableActions(SIOLinkMode::OnDemand);
+    return;
+  }
+
+  Host::RunOnCoreThread([address = url.host().toStdString(), port = static_cast<u16>(port)]() mutable {
+    System::StartLinkCableSession(SIOLinkMode::Client, std::move(address), port);
+  });
 }
 
 void MainWindow::onToolsMemoryEditorTriggered()

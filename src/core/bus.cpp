@@ -2038,14 +2038,14 @@ template<MemoryAccessSize size>
 u32 Bus::HWHandlers::SIORead(PhysicalMemoryAddress address)
 {
   const u32 offset = address & SIO_MASK;
-  u32 value = SIO::ReadRegister(FIXUP_HALFWORD_OFFSET(size, offset));
+  u32 value = SIO::ReadRegister(FIXUP_HALFWORD_OFFSET(size, offset), 1u << static_cast<u32>(size));
   value = FIXUP_HALFWORD_READ_VALUE(size, offset, value);
 
   // 32-bit reads of the 16-bit registers return both halves.
   if constexpr (size == MemoryAccessSize::Word)
   {
     if (offset & 8u)
-      value = (value & 0xFFFFu) | (SIO::ReadRegister(offset + 2) << 16);
+      value = (value & 0xFFFFu) | (SIO::ReadRegister(offset + 2, 1u << static_cast<u32>(size)) << 16);
   }
 
   BUS_CYCLES(2);

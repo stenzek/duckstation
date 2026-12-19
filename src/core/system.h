@@ -511,6 +511,12 @@ MediaCapture* GetMediaCapture();
 bool StartMediaCapture(MediaCaptureMode mode, std::string path = {});
 void StopMediaCapture();
 
+/// Connects the serial port as a link cable server or client, or a raw TCP server, until it is disconnected or the
+/// system is shut down. Only has an effect when the link mode in the settings is on demand. The configured address and
+/// port are used if none is provided.
+void StartLinkCableSession(SIOLinkMode mode, std::string address = {}, u16 port = 0);
+void StopLinkCableSession();
+
 /// Toggle Widescreen Hack and Aspect Ratio
 void ToggleWidescreen();
 

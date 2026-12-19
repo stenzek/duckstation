@@ -426,6 +426,17 @@ enum class AudioStretchMode : u8
   Count
 };
 
+enum class SIOLinkMode : u8
+{
+  OnDemand, // No cable, until a session is started from the UI.
+  Loopback,
+  TTY, // Bytes sent are written to the log.
+  Server,
+  Client,
+  RawServer, // Bytes are exchanged with any TCP client as-is, without any synchronization.
+  MaxCount,
+};
+
 struct DisplayAspectRatio
 {
   s16 numerator;

@@ -26,7 +26,15 @@
 #include "common/threading.h"
 #include "common/time_helpers.h"
 
+#include <deque>
+#include <mutex>
+#include <thread>
+
 LOG_CHANNEL(Host);
+
+static Threading::Mutex s_core_thread_events_mutex;
+static const std::thread::id s_core_thread_id = std::this_thread::get_id();
+static std::deque<MoveOnlyFunction<void()>> s_core_thread_events;
 
 const Threading::ThreadHandle& Host::GetCoreThreadHandle()
 {
@@ -229,17 +237,42 @@ void Host::OnMediaCaptureStopped()
 {
 }
 
+void Host::OnLinkCableStarted(SIOLinkMode mode)
+{
+}
+
+void Host::OnLinkCableStopped()
+{
+}
+
 void Host::OnHTTPDownloaderActiveChanged(bool active)
 {
 }
 
 void Host::PumpMessagesOnCoreThread(u64 wait_until)
 {
+  std::unique_lock lock(s_core_thread_events_mutex);
+  while (!s_core_thread_events.empty())
+  {
+    MoveOnlyFunction<void()> function = std::move(s_core_thread_events.front());
+    s_core_thread_events.pop_front();
+    lock.unlock();
+    function();
+    lock.lock();
+  }
 }
 
 void Host::RunOnCoreThread(MoveOnlyFunction<void()> function)
 {
-  function();
+  // Nothing pumps messages in most tests, so only queue calls from other threads.
+  if (std::this_thread::get_id() == s_core_thread_id)
+  {
+    function();
+    return;
+  }
+
+  std::unique_lock lock(s_core_thread_events_mutex);
+  s_core_thread_events.push_back(std::move(function));
 }
 
 void Host::RunOnUIThread(MoveOnlyFunction<void()> function)

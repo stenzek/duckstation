@@ -24,11 +24,74 @@
     <number>0</number>
    </property>
    <item>
+    <widget class="QGroupBox" name="sioGroupBox">
+     <property name="title">
+      <string>Serial Port</string>
+     </property>
+     <layout class="QGridLayout" name="sioLayout" columnminimumwidth="150,0,0,0">
+      <item row="0" column="0">
+       <widget class="QLabel" name="sioLinkModeLabel">
+        <property name="text">
+         <string>Device Type:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="1" colspan="3">
+       <widget class="QComboBox" name="sioLinkMode">
+        <property name="sizePolicy">
+         <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+          <horstretch>0</horstretch>
+          <verstretch>0</verstretch>
+         </sizepolicy>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="0">
+       <widget class="QLabel" name="sioLinkAddressLabel">
+        <property name="text">
+         <string>Address:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="1">
+       <widget class="QLineEdit" name="sioLinkAddress"/>
+      </item>
+      <item row="1" column="2">
+       <widget class="QLabel" name="sioLinkPortLabel">
+        <property name="text">
+         <string>Port:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="3">
+       <widget class="QSpinBox" name="sioLinkPort">
+        <property name="minimum">
+         <number>1</number>
+        </property>
+        <property name="maximum">
+         <number>65535</number>
+        </property>
+       </widget>
+      </item>
+      <item row="2" column="0">
+       <widget class="QLabel" name="sioLinkLatencyLabel">
+        <property name="text">
+         <string>Server Latency:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="2" column="1" colspan="3">
+       <widget class="ValueSelector" name="sioLinkLatency" native="true"/>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
     <widget class="QGroupBox" name="pioGroupBox">
      <property name="title">
       <string>Parallel Port</string>
      </property>
-     <layout class="QGridLayout" name="pioLayout">
+     <layout class="QGridLayout" name="pioLayout" columnminimumwidth="150,0,0">
       <item row="0" column="0">
        <widget class="QLabel" name="pioDeviceTypeLabel">
         <property name="text">
@@ -103,6 +166,13 @@
    </item>
   </layout>
  </widget>
+ <customwidgets>
+  <customwidget>
+   <class>ValueSelector</class>
+   <extends>QWidget</extends>
+   <header>valueselector.h</header>
+  </customwidget>
+ </customwidgets>
  <resources>
   <include location="resources/duckstation-qt.qrc"/>
  </resources>

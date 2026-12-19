@@ -177,6 +177,7 @@ struct GPUSettings
   bool display_show_gpu_stats : 1 = false;
   bool display_show_resolution : 1 = false;
   bool display_show_latency_stats : 1 = false;
+  bool display_show_sio_stats : 1 = false;
   bool display_show_cpu_usage : 1 = false;
   bool display_show_gpu_usage : 1 = false;
   bool display_show_frame_times : 1 = false;
@@ -385,8 +386,6 @@ struct Settings : public GPUSettings
   bool pio_switch_active : 1 = true;
   bool pio_flash_write_enable : 1 = false;
 
-  bool sio_redirect_to_tty : 1 = false;
-
   bool memory_card_use_playlist_title : 1 = true;
   bool memory_card_fast_forward_access : 1 = false;
   bool fast_forward_loading : 1 = false;
@@ -504,6 +503,10 @@ struct Settings : public GPUSettings
   u8 cdrom_readahead_sectors = DEFAULT_CDROM_READAHEAD_SECTORS;
   u8 cdrom_physical_readahead_sectors = DEFAULT_CDROM_PHYSICAL_READAHEAD_SECTORS;
 
+  SIOLinkMode sio_link_mode = DEFAULT_SIO_LINK_MODE;
+  u16 sio_link_port = DEFAULT_SIO_LINK_PORT;
+  u16 sio_link_latency = DEFAULT_SIO_LINK_LATENCY;
+
   AudioBackend audio_backend = AudioStream::DEFAULT_BACKEND;
   u8 audio_sound_effect_volume = 100;
   AudioStretchMode audio_stretch_mode = DEFAULT_AUDIO_STRETCH_MODE;
@@ -519,6 +522,8 @@ struct Settings : public GPUSettings
   std::string audio_output_device;
 
   std::string pio_flash_image_path;
+
+  std::string sio_link_address;
 
   std::string pcdrv_root;
 
@@ -741,6 +746,10 @@ struct Settings : public GPUSettings
   static const char* GetAudioStretchModeDisplayName(AudioStretchMode mode);
   static const char* GetAudioStretchModeLongDisplayName(AudioStretchMode mode);
 
+  static std::optional<SIOLinkMode> ParseSIOLinkModeName(std::string_view str);
+  static const char* GetSIOLinkModeName(SIOLinkMode mode);
+  static const char* GetSIOLinkModeDisplayName(SIOLinkMode mode);
+
   static constexpr ConsoleRegion DEFAULT_CONSOLE_REGION = ConsoleRegion::Auto;
   static constexpr ForceVideoTimingMode DEFAULT_FORCE_VIDEO_TIMING_MODE = ForceVideoTimingMode::Disabled;
 
@@ -799,6 +808,15 @@ struct Settings : public GPUSettings
   static constexpr bool DEFAULT_AUDIO_SURROUND_LFE = false;
   static constexpr bool DEFAULT_AUDIO_SURROUND_REAR_AMBIENCE = false;
   static constexpr bool DEFAULT_AUDIO_SURROUND_MULTIBAND = false;
+
+  static constexpr SIOLinkMode DEFAULT_SIO_LINK_MODE = SIOLinkMode::OnDemand;
+  static constexpr const char* DEFAULT_SIO_LINK_ADDRESS = "127.0.0.1";
+  static constexpr u16 DEFAULT_SIO_LINK_PORT = 2600;
+
+  // Link cable latency in microseconds. Each instance can only run this far ahead of the other.
+  static constexpr u16 DEFAULT_SIO_LINK_LATENCY = 120;
+  static constexpr u16 MIN_SIO_LINK_LATENCY = 10;
+  static constexpr u16 MAX_SIO_LINK_LATENCY = 10000;
 
   static constexpr u8 DEFAULT_ACHIEVEMENT_NOTIFICATION_TIME = 5;
   static constexpr u8 DEFAULT_LEADERBOARD_NOTIFICATION_TIME = 10;

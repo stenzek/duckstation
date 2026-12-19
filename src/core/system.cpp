@@ -264,7 +264,6 @@ static bool DoState(StateWrapper& sw, bool update_display);
 static void DoMemoryState(StateWrapper& sw, MemorySaveState& mss, bool is_rollback, bool update_display);
 
 static bool IsExecutionInterrupted();
-static void CheckForAndExitExecution();
 
 static bool DoRunahead();
 
@@ -286,6 +285,10 @@ struct StateVars
   bool system_executing = false;
   bool system_interrupted = false;
   bool frame_step_request = false;
+
+  SIOLinkMode link_cable_session_mode = SIOLinkMode::OnDemand;
+  u16 link_cable_session_port = 0;
+  std::string link_cable_session_address;
 
   bool throttler_enabled = false;
   bool optimal_frame_pacing = false;
@@ -445,7 +448,7 @@ ALWAYS_INLINE bool System::IsExecutionInterrupted()
   return s_state.state != State::Running || s_state.system_interrupted;
 }
 
-ALWAYS_INLINE_RELEASE void System::CheckForAndExitExecution()
+void System::CheckForAndExitExecution()
 {
   if (IsExecutionInterrupted()) [[unlikely]]
   {
@@ -1231,6 +1234,24 @@ void System::LoadSettings(bool display_osd_messages)
       g_settings.gpu_vram_size == GPUVRAMSize::Default)
   {
     g_settings.gpu_vram_size = GPUVRAMSize::Expanded2MB;
+  }
+
+  // Link cable sessions started from the UI aren't stored in the config.
+  if (g_settings.sio_link_mode == SIOLinkMode::OnDemand)
+  {
+    g_settings.sio_link_mode = s_state.link_cable_session_mode;
+    if (!s_state.link_cable_session_address.empty())
+    {
+      g_settings.sio_link_address = s_state.link_cable_session_address;
+      g_settings.sio_link_port = s_state.link_cable_session_port;
+    }
+  }
+  else
+  {
+    // Don't start the session again if the config is changed back later.
+    s_state.link_cable_session_mode = SIOLinkMode::OnDemand;
+    s_state.link_cable_session_address = {};
+    s_state.link_cable_session_port = 0;
   }
 
   g_settings.FixIncompatibleSettings(si, display_osd_messages);
@@ -2324,6 +2345,9 @@ void System::DestroySystem()
   s_state.boot_mode = BootMode::None;
   s_state.vsync_mailbox_fallback = false;
   s_state.frame_step_request = false;
+  s_state.link_cable_session_mode = SIOLinkMode::OnDemand;
+  s_state.link_cable_session_port = 0;
+  s_state.link_cable_session_address = {};
 
   s_state.state = State::Shutdown;
 
@@ -2977,6 +3001,9 @@ bool System::DoState(StateWrapper& sw, bool update_display)
 
   if (!sw.DoMarker("Events") || !TimingEvents::DoState(sw))
     return false;
+
+  if (sw.IsReading())
+    SIO::RescheduleAfterStateLoad();
 
   if (!sw.DoMarker("Overclock"))
     return false;
@@ -5402,6 +5429,7 @@ void System::CheckForSettingsChanges(const Settings& old_settings)
              g_settings.display_show_gpu_stats != old_settings.display_show_gpu_stats ||
              g_settings.display_show_resolution != old_settings.display_show_resolution ||
              g_settings.display_show_latency_stats != old_settings.display_show_latency_stats ||
+             g_settings.display_show_sio_stats != old_settings.display_show_sio_stats ||
              g_settings.display_show_cpu_usage != old_settings.display_show_cpu_usage ||
              g_settings.display_show_gpu_usage != old_settings.display_show_gpu_usage ||
              g_settings.display_show_frame_times != old_settings.display_show_frame_times ||
@@ -5545,6 +5573,8 @@ void System::CheckForSettingsChanges(const Settings& old_settings)
       if (g_settings.pio_device_type != old_settings.pio_device_type)
         CPU::CodeCache::Reset();
     }
+
+    SIO::UpdateSettings(old_settings);
 
     if (g_settings.inhibit_screensaver != old_settings.inhibit_screensaver)
       InhibitScreensaver(!IsPaused() && g_settings.inhibit_screensaver);
@@ -7249,6 +7279,35 @@ std::string System::GetMostRecentResumeSaveStatePath()
   }
 
   return std::move(most_recent->FileName);
+}
+
+void System::StartLinkCableSession(SIOLinkMode mode, std::string address /* = {} */, u16 port /* = 0 */)
+{
+  if (!IsValid())
+    return;
+
+  // Disconnect first, otherwise retrying with the same address wouldn't do anything.
+  StopLinkCableSession();
+
+  s_state.link_cable_session_mode = mode;
+  s_state.link_cable_session_address = std::move(address);
+  s_state.link_cable_session_port = port;
+  ApplySettings(false);
+
+  // Don't leave runahead and rewind disabled if it couldn't be started.
+  if (!SIO::IsLinkCableActive())
+    StopLinkCableSession();
+}
+
+void System::StopLinkCableSession()
+{
+  if (s_state.link_cable_session_mode == SIOLinkMode::OnDemand)
+    return;
+
+  s_state.link_cable_session_mode = SIOLinkMode::OnDemand;
+  s_state.link_cable_session_address = {};
+  s_state.link_cable_session_port = 0;
+  ApplySettings(false);
 }
 
 void System::ToggleWidescreen()

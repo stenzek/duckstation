@@ -46,7 +46,7 @@ namespace {
 enum : u32
 {
   GAME_DATABASE_CACHE_SIGNATURE = 0x45434C48,
-  GAME_DATABASE_CACHE_VERSION = 42,
+  GAME_DATABASE_CACHE_VERSION = 43,
 };
 
 /// Map of track hashes for image verification
@@ -588,6 +588,12 @@ void GameDatabase::Entry::ApplySettings(Settings& settings, bool display_osd_mes
     settings.cpu_overclock_enable = settings.cpu_overclock_active = true;
     if (display_osd_messages)
       INFO_LOG("GameDB: CPU overclock set to {}.", cpu_overclock.value());
+  }
+  if (sio_max_link_latency.has_value(override_mask) && settings.sio_link_latency > sio_max_link_latency.value())
+  {
+    settings.sio_link_latency = std::max(sio_max_link_latency.value(), Settings::MIN_SIO_LINK_LATENCY);
+    if (display_osd_messages)
+      INFO_LOG("GameDB: Link cable latency set to {}.", settings.sio_link_latency);
   }
 
   LargeString messages;
@@ -1245,6 +1251,8 @@ std::string GameDatabase::Entry::GenerateCompatibilityReport() const
                     &Settings::GetPGXPDepthNormalizationModeDisplayName, gpu_pgxp_normalize_depth.get(override_mask));
   AppendBoolSetting(ret, settings_heading, TRANSLATE_SV("GameDatabase", "PGXP Preserve Projection Precision"),
                     gpu_pgxp_preserve_proj_fp.get(override_mask));
+  AppendIntegerSetting(ret, settings_heading, TRANSLATE_SV("GameDatabase", "Link Cable Maximum Latency"),
+                       sio_max_link_latency.get(override_mask));
 
   if (settings_heading)
     ret.append("\n");
@@ -1368,7 +1376,8 @@ bool GameDatabase::LoadFromCache()
         !reader.ReadT(&entry.gpu_max_run_ahead) || !reader.ReadT(&entry.gpu_filter_framebuffer_uploads_minimum_width) ||
         !reader.ReadT(&entry.gpu_filter_framebuffer_uploads_minimum_height) ||
         !reader.ReadT(&entry.gpu_pgxp_tolerance) || !reader.ReadT(&entry.gpu_pgxp_depth_threshold) ||
-        !reader.ReadT(&entry.gpu_pgxp_depth_bias) || !reader.ReadT(&entry.gpu_pgxp_normalize_depth))
+        !reader.ReadT(&entry.gpu_pgxp_depth_bias) || !reader.ReadT(&entry.gpu_pgxp_normalize_depth) ||
+        !reader.ReadT(&entry.sio_max_link_latency))
     {
       DEV_LOG("Cache entry is corrupted.");
       return false;
@@ -1502,6 +1511,7 @@ bool GameDatabase::SaveToCache()
     writer.WriteT(entry.gpu_pgxp_depth_threshold);
     writer.WriteT(entry.gpu_pgxp_depth_bias);
     writer.WriteT(entry.gpu_pgxp_normalize_depth);
+    writer.WriteT(entry.sio_max_link_latency);
   }
 
   for (const auto& it : s_state.code_lookup)
@@ -1816,6 +1826,7 @@ bool GameDatabase::ParseYamlEntry(Entry* entry, const ryml::ConstNodeRef& value)
       entry->override_mask, ParseOptionalTFromObject<GPUPGXPDepthNormalizationMode>(
                               settings, "gpuPGXPNormalizeDepth", &Settings::ParsePGXPDepthNormalizationModeName));
     entry->cpu_overclock.set(entry->override_mask, GetOptionalTFromObject<u8>(settings, "cpuOverclockPercent"));
+    entry->sio_max_link_latency.set(entry->override_mask, GetOptionalTFromObject<u16>(settings, "linkLatency"));
 
     // Bit yuck to parse a size here...
     if (const ryml::ConstNodeRef node = settings.find_child("gpuFilterFramebufferUploads"); node.valid())

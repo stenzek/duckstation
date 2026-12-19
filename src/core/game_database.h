@@ -154,6 +154,7 @@ struct Entry
   PackedOptional<float, 18> gpu_pgxp_depth_bias;                         ///< GPU PGXP depth bias override.
   PackedOptional<GPUPGXPDepthNormalizationMode, 19>
     gpu_pgxp_normalize_depth; ///< GPU PGXP depth normalization override.
+  PackedOptional<u16, 20> sio_max_link_latency; ///< Highest link cable latency the game works with, in microseconds.
 
   /// Checks if a trait is present.
   ALWAYS_INLINE bool HasTrait(Trait trait) const { return traits[static_cast<int>(trait)]; }

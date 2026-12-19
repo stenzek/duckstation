@@ -88,7 +88,6 @@
     <addaction name="actionGameListSettings"/>
     <addaction name="actionBIOSSettings"/>
     <addaction name="actionConsoleSettings"/>
-    <addaction name="actionLinkExpansionSettings"/>
     <addaction name="actionEmulationSettings"/>
     <addaction name="actionMemoryCardSettings"/>
     <addaction name="actionGraphicsSettings"/>
@@ -97,6 +96,7 @@
     <addaction name="actionAudioSettings"/>
     <addaction name="actionAchievementSettings"/>
     <addaction name="actionCaptureSettings"/>
+    <addaction name="actionLinkExpansionSettings"/>
     <addaction name="actionFoldersSettings"/>
     <addaction name="actionAdvancedSettings"/>
     <addaction name="actionDebuggingSettings"/>
@@ -215,6 +215,7 @@
     <addaction name="actionDebugShowTimersState"/>
     <addaction name="actionDebugShowMDECState"/>
     <addaction name="actionDebugShowDMAState"/>
+    <addaction name="actionDebugShowSIOState"/>
    </widget>
    <widget class="QMenu" name="menuView">
     <property name="title">
@@ -315,6 +316,23 @@
      <addaction name="actionCaptureVideoOnly"/>
      <addaction name="actionCaptureAudioOnly"/>
     </widget>
+    <widget class="QMenu" name="menuLinkCable">
+     <property name="toolTip">
+      <string>Connects the serial port to another instance of DuckStation.</string>
+     </property>
+     <property name="title">
+      <string>&amp;Link Cable</string>
+     </property>
+     <property name="icon">
+      <iconset resource="resources/duckstation-qt.qrc">
+       <normaloff>:/icons/monochrome/svg/arrow-left-right-line.svg</normaloff>:/icons/monochrome/svg/arrow-left-right-line.svg</iconset>
+     </property>
+     <addaction name="actionLinkCableStartServer"/>
+     <addaction name="actionLinkCableConnect"/>
+     <addaction name="actionLinkCableStartRawServer"/>
+     <addaction name="separator"/>
+     <addaction name="actionLinkCableDisconnect"/>
+    </widget>
     <addaction name="actionOpenDataDirectory"/>
     <addaction name="separator"/>
     <addaction name="actionMemoryCardEditor"/>
@@ -328,6 +346,7 @@
     <addaction name="actionMemoryScanner"/>
     <addaction name="actionISOBrowser"/>
     <addaction name="separator"/>
+    <addaction name="menuLinkCable"/>
     <addaction name="menuMediaCapture"/>
     <addaction name="actionFreeCamera"/>
     <addaction name="actionCaptureGPUFrame"/>
@@ -1078,6 +1097,18 @@
     <string>Show DMA State</string>
    </property>
   </action>
+  <action name="actionDebugShowSIOState">
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
+   <property name="icon">
+    <iconset resource="resources/duckstation-qt.qrc">
+     <normaloff>:/icons/monochrome/svg/usb-line.svg</normaloff>:/icons/monochrome/svg/usb-line.svg</iconset>
+   </property>
+   <property name="text">
+    <string>Show SIO State</string>
+   </property>
+  </action>
   <action name="actionScreenshot">
    <property name="icon">
     <iconset resource="resources/duckstation-qt.qrc">
@@ -1496,6 +1527,66 @@
    </property>
    <property name="toolTip">
     <string>Invalidates the cache of available replacement textures.</string>
+   </property>
+  </action>
+  <action name="actionLinkCableStartServer">
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
+   <property name="icon">
+    <iconset resource="resources/duckstation-qt.qrc">
+     <normaloff>:/icons/monochrome/svg/play-line.svg</normaloff>:/icons/monochrome/svg/play-line.svg</iconset>
+   </property>
+   <property name="text">
+    <string>Start &amp;Server</string>
+   </property>
+   <property name="toolTip">
+    <string>Waits for another instance to connect, using the address and port from the settings.</string>
+   </property>
+  </action>
+  <action name="actionLinkCableConnect">
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
+   <property name="icon">
+    <iconset resource="resources/duckstation-qt.qrc">
+     <normaloff>:/icons/monochrome/svg/login-box-line.svg</normaloff>:/icons/monochrome/svg/login-box-line.svg</iconset>
+   </property>
+   <property name="text">
+    <string>&amp;Connect to Server...</string>
+   </property>
+   <property name="toolTip">
+    <string>Connects to another instance which has started a server.</string>
+   </property>
+  </action>
+  <action name="actionLinkCableStartRawServer">
+   <property name="checkable">
+    <bool>true</bool>
+   </property>
+   <property name="icon">
+    <iconset resource="resources/duckstation-qt.qrc">
+     <normaloff>:/icons/monochrome/svg/terminal-line.svg</normaloff>:/icons/monochrome/svg/terminal-line.svg</iconset>
+   </property>
+   <property name="text">
+    <string>Start &amp;Raw TCP Server</string>
+   </property>
+   <property name="toolTip">
+    <string>Connects the serial port to a terminal program, using the address and port from the settings.</string>
+   </property>
+  </action>
+  <action name="actionLinkCableDisconnect">
+   <property name="enabled">
+    <bool>false</bool>
+   </property>
+   <property name="icon">
+    <iconset resource="resources/duckstation-qt.qrc">
+     <normaloff>:/icons/monochrome/svg/logout-box-line.svg</normaloff>:/icons/monochrome/svg/logout-box-line.svg</iconset>
+   </property>
+   <property name="text">
+    <string>&amp;Disconnect</string>
+   </property>
+   <property name="toolTip">
+    <string>Ends the current link cable session.</string>
    </property>
   </action>
   <action name="actionCaptureGPUFrame">

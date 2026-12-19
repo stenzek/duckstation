@@ -143741,6 +143741,8 @@ SCES-00242:
   controllers:
     - DigitalController
     - NeGcon
+  settings:
+    linkLatency: 30 # Swaps data one byte at a time, drops to 20fps if higher.
   metadata:
     publisher: "Sony Computer Entertaiment Europe"
     developer: "Namco"
@@ -143762,6 +143764,8 @@ SLPS-00150:
   controllers:
     - DigitalController
     - NeGcon
+  settings:
+    linkLatency: 30 # Swaps data one byte at a time, drops to 20fps if higher.
   metadata:
     publisher: "Namco"
     developer: "Namco"
@@ -143785,6 +143789,8 @@ SLUS-00214:
   controllers:
     - DigitalController
     - NeGcon
+  settings:
+    linkLatency: 30 # Swaps data one byte at a time, drops to 20fps if higher.
   metadata:
     publisher: "Namco"
     developer: "Namco"

@@ -221,8 +221,6 @@ void DebuggingSettingsWidget::addTweakOptions()
                         Settings::DEBUG_SECTION_NAME, "PCSXExpansionRegion", false);
   addBooleanTweakOption(m_dialog, m_ui.tweakOptionTable, tr("Export Shared Memory"), Settings::HACKS_SECTION_NAME,
                         "ExportSharedMemory", false);
-  addBooleanTweakOption(m_dialog, m_ui.tweakOptionTable, tr("Redirect SIO to TTY"), Settings::SIO_SECTION_NAME,
-                        "RedirectToTTY", false);
   addBooleanTweakOption(m_dialog, m_ui.tweakOptionTable, tr("Enable PCDrv"), Settings::PCDRV_SECTION_NAME, "Enabled",
                         false);
   addBooleanTweakOption(m_dialog, m_ui.tweakOptionTable, tr("Enable PCDrv Writes"), Settings::PCDRV_SECTION_NAME,
@@ -260,7 +258,6 @@ void DebuggingSettingsWidget::onResetToDefaultClicked()
     sif->DeleteValue(Settings::DEBUG_SECTION_NAME, "EnableGDBServer");
     sif->DeleteValue(Settings::DEBUG_SECTION_NAME, "GDBServerPort");
     sif->DeleteValue(Settings::DEBUG_SECTION_NAME, "PCSXExpansionRegion");
-    sif->DeleteValue(Settings::SIO_SECTION_NAME, "RedirectToTTY");
     sif->DeleteValue(Settings::PCDRV_SECTION_NAME, "Enabled");
     sif->DeleteValue(Settings::PCDRV_SECTION_NAME, "EnableWrites");
     sif->DeleteValue(Settings::PCDRV_SECTION_NAME, "Root");

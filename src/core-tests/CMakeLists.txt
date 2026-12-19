@@ -38,6 +38,7 @@ add_executable(core-tests
   playstation_mouse_tests.cpp
   psxdiag_tests.cpp
   settings_tests.cpp
+  sio_tests.cpp
   spu_tests.cpp
   stub_host.cpp
   timers_tests.cpp

@@ -83,6 +83,8 @@ OSDSettingsWidget::OSDSettingsWidget(SettingsWindow* dialog, QWidget* parent) : 
                                                "ShowGPUStatistics", false);
   SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.showLatencyStatistics, Settings::DISPLAY_SECTION_NAME,
                                                "ShowLatencyStatistics", false);
+  SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.showSIOStatistics, Settings::DISPLAY_SECTION_NAME,
+                                               "ShowSIOStatistics", false);
   SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.showFrameTimes, Settings::DISPLAY_SECTION_NAME,
                                                "ShowFrameTimes", false);
   SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.showSettings, Settings::DISPLAY_SECTION_NAME,
@@ -159,6 +161,10 @@ OSDSettingsWidget::OSDSettingsWidget(SettingsWindow* dialog, QWidget* parent) : 
   dialog->registerWidgetHelp(
     m_ui.showLatencyStatistics, tr("Show Latency Statistics"), tr("Unchecked"),
     tr("Shows information about input and audio latency in the top-right corner of the display."));
+  dialog->registerWidgetHelp(
+    m_ui.showSIOStatistics, tr("Show SIO Statistics"), tr("Unchecked"),
+    tr("Shows serial port transfer rates in the top-right corner of the display. Link cable connections also show the "
+       "emulated latency and time spent waiting for the other system."));
   dialog->registerWidgetHelp(
     m_ui.showFrameTimes, tr("Show Frame Times"), tr("Unchecked"),
     tr("Shows the history of frame rendering times as a graph in the top-right corner of the display."));

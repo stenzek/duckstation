@@ -229,6 +229,14 @@ void Host::OnMediaCaptureStopped()
 {
 }
 
+void Host::OnLinkCableStarted(SIOLinkMode mode)
+{
+}
+
+void Host::OnLinkCableStopped()
+{
+}
+
 void Host::OnHTTPDownloaderActiveChanged(bool active)
 {
 }

@@ -3410,6 +3410,11 @@ void FullscreenUI::DrawInterfaceSettingsPage()
     bsi, FSUI_ICONVSTR(ICON_FA_USER_CLOCK, "Show Latency Statistics"),
     FSUI_VSTR("Shows information about input and audio latency in the top-right corner of the display."),
     Settings::DISPLAY_SECTION_NAME, "ShowLatencyStatistics", false);
+  DrawToggleSetting(bsi, FSUI_ICONVSTR(ICON_FA_LINK, "Show SIO Statistics"),
+                    FSUI_VSTR("Shows serial port transfer rates in the top-right corner of the display. Link cable "
+                              "connections also show the emulated latency and time spent waiting for the other "
+                              "system."),
+                    Settings::DISPLAY_SECTION_NAME, "ShowSIOStatistics", false);
   DrawToggleSetting(
     bsi, FSUI_ICONVSTR(ICON_PF_CPU_PROCESSOR, "Show CPU Usage"),
     FSUI_VSTR("Shows the host's CPU usage of each system thread in the top-right corner of the display."),

@@ -550,6 +550,7 @@ void Settings::Serialize(SettingsAccessor& intf)
   BOOL_SETTING(display_show_gpu_stats, DISPLAY_SECTION_NAME, "ShowGPUStatistics", false, SettingFlags::NoCopy);
   BOOL_SETTING(display_show_resolution, DISPLAY_SECTION_NAME, "ShowResolution", false, SettingFlags::NoCopy);
   BOOL_SETTING(display_show_latency_stats, DISPLAY_SECTION_NAME, "ShowLatencyStatistics", false, SettingFlags::NoCopy);
+  BOOL_SETTING(display_show_sio_stats, DISPLAY_SECTION_NAME, "ShowSIOStatistics", false, SettingFlags::NoCopy);
   BOOL_SETTING(display_show_cpu_usage, DISPLAY_SECTION_NAME, "ShowCPU", false, SettingFlags::NoCopy);
   BOOL_SETTING(display_show_gpu_usage, DISPLAY_SECTION_NAME, "ShowGPU", false, SettingFlags::NoCopy);
   BOOL_SETTING(display_show_frame_times, DISPLAY_SECTION_NAME, "ShowFrameTimes", false, SettingFlags::NoCopy);
@@ -704,7 +705,12 @@ void Settings::Serialize(SettingsAccessor& intf)
   BOOL_SETTING(enable_gdb_server, DEBUG_SECTION_NAME, "EnableGDBServer", false, SettingFlags::NoCopy);
   INT_SETTING(gdb_server_port, DEBUG_SECTION_NAME, "GDBServerPort", DEFAULT_GDB_SERVER_PORT, SettingFlags::NoCopy);
 
-  BOOL_SETTING(sio_redirect_to_tty, SIO_SECTION_NAME, "RedirectToTTY", false, SettingFlags::NoCopy);
+  ENUM_SETTING(sio_link_mode, SIO_SECTION_NAME, "LinkMode", DEFAULT_SIO_LINK_MODE, &ParseSIOLinkModeName,
+               SettingFlags::NoCopy);
+  STRING_SETTING(sio_link_address, SIO_SECTION_NAME, "LinkAddress", DEFAULT_SIO_LINK_ADDRESS, SettingFlags::NoCopy);
+  INT_SETTING(sio_link_port, SIO_SECTION_NAME, "LinkPort", DEFAULT_SIO_LINK_PORT, 1, 65535, SettingFlags::NoCopy);
+  INT_SETTING(sio_link_latency, SIO_SECTION_NAME, "LinkLatency", DEFAULT_SIO_LINK_LATENCY, MIN_SIO_LINK_LATENCY,
+              MAX_SIO_LINK_LATENCY);
 
   BOOL_SETTING(pcdrv_enable, PCDRV_SECTION_NAME, "Enabled", false, SettingFlags::NoCopy);
   BOOL_SETTING(pcdrv_enable_writes, PCDRV_SECTION_NAME, "EnableWrites", false, SettingFlags::NoCopy);
@@ -1117,6 +1123,16 @@ void Settings::FixIncompatibleSettings(const SettingsInterface& si, bool display
   // fastmem should be off if we're not using the recompiler, save the allocation
   if (cpu_execution_mode != CPUExecutionMode::Recompiler)
     cpu_fastmem_mode = CPUFastmemMode::Disabled;
+
+  // Runahead and rewind re-run frames, which a link cable peer can't follow. The loopback plug isn't
+  // supported either, since memory states don't reschedule the bytes in flight.
+  const bool sio_allows_rewind = (sio_link_mode == SIOLinkMode::OnDemand || sio_link_mode == SIOLinkMode::TTY);
+  if (!sio_allows_rewind && (IsRunaheadEnabled() || rewind_enable))
+  {
+    WARNING_LOG("Disabling runahead and rewind while the serial port is in use.");
+    runahead_frames = 0;
+    rewind_enable = false;
+  }
 
   if (IsRunaheadEnabled())
   {
@@ -2867,6 +2883,44 @@ const char* Settings::GetAudioStretchModeLongDisplayName(AudioStretchMode mode)
 {
   return Host::TranslateToCString("Settings", s_audio_stretch_mode_long_display_names[static_cast<size_t>(mode)],
                                   "AudioStretchMode");
+}
+
+static constexpr const std::array s_sio_link_mode_names = {
+  "OnDemand", "Loopback", "TTY", "Server", "Client", "RawServer",
+};
+static constexpr const std::array s_sio_link_mode_display_names = {
+  TRANSLATE_DISAMBIG_NOOP("Settings", "On Demand", "SIOLinkMode"),
+  TRANSLATE_DISAMBIG_NOOP("Settings", "Loopback Plug", "SIOLinkMode"),
+  TRANSLATE_DISAMBIG_NOOP("Settings", "TTY Console", "SIOLinkMode"),
+  TRANSLATE_DISAMBIG_NOOP("Settings", "Link Cable (Server)", "SIOLinkMode"),
+  TRANSLATE_DISAMBIG_NOOP("Settings", "Link Cable (Client)", "SIOLinkMode"),
+  TRANSLATE_DISAMBIG_NOOP("Settings", "Raw TCP Server", "SIOLinkMode"),
+};
+static_assert(s_sio_link_mode_names.size() == static_cast<size_t>(SIOLinkMode::MaxCount));
+static_assert(s_sio_link_mode_display_names.size() == static_cast<size_t>(SIOLinkMode::MaxCount));
+
+std::optional<SIOLinkMode> Settings::ParseSIOLinkModeName(std::string_view str)
+{
+  u32 index = 0;
+  for (const char* name : s_sio_link_mode_names)
+  {
+    if (str == name)
+      return static_cast<SIOLinkMode>(index);
+
+    index++;
+  }
+
+  return std::nullopt;
+}
+
+const char* Settings::GetSIOLinkModeName(SIOLinkMode mode)
+{
+  return s_sio_link_mode_names[static_cast<size_t>(mode)];
+}
+
+const char* Settings::GetSIOLinkModeDisplayName(SIOLinkMode mode)
+{
+  return Host::TranslateToCString("Settings", s_sio_link_mode_display_names[static_cast<size_t>(mode)], "SIOLinkMode");
 }
 
 namespace EmuFolders {
