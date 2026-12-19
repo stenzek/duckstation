@@ -12,6 +12,7 @@
     <ClCompile Include="ini_settings_interface_tests.cpp" />
     <ClCompile Include="object_archive_tests.cpp" />
     <ClCompile Include="shiftjis_tests.cpp" />
+    <ClCompile Include="sockets_tests.cpp" />
     <ClCompile Include="stub_host.cpp" />
     <ClCompile Include="symbol_file_tests.cpp" />
   </ItemGroup>

@@ -12,6 +12,7 @@
     <ClCompile Include="object_archive_tests.cpp" />
     <ClCompile Include="cd_image_tests.cpp" />
     <ClCompile Include="shiftjis_tests.cpp" />
+    <ClCompile Include="sockets_tests.cpp" />
     <ClCompile Include="symbol_file_tests.cpp" />
   </ItemGroup>
   <ItemGroup>

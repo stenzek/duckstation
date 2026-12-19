@@ -1227,7 +1227,8 @@ void BufferedStreamSocket::OnReadEvent()
       SIZE_CAST(buffer_space), 0);
     if (res <= 0)
     {
-      if (WSAGetLastError() != WSAEWOULDBLOCK)
+      // The last error isn't updated when the peer closes the connection.
+      if (res == 0 || WSAGetLastError() != WSAEWOULDBLOCK)
       {
         CloseWithError();
         return;

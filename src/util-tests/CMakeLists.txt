@@ -12,6 +12,7 @@ add_executable(util-tests
   ini_settings_interface_tests.cpp
   object_archive_tests.cpp
   shiftjis_tests.cpp
+  sockets_tests.cpp
   stub_host.cpp
 )
 
