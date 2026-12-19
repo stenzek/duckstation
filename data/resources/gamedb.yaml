@@ -36180,6 +36180,11 @@ SLPS-00574:
     versionTested: "0.1-2148-g7078f73e"
   controllers:
     - DigitalController
+  traits:
+    - DisablePGXP # 2D, not beneficial.
+    - DisableWidescreen # No effect.
+  settings:
+    gpuLineDetectMode: BasicTriangles # Fixes upscaled rendering.
   metadata:
     publisher: "Interbec (Bec)"
     developer: "Nexus Interact"
@@ -203712,6 +203717,11 @@ SLPM-80054:
   name: "Darius Gaiden (Demo)"
   localizedName: "ダライアス外伝"
   saveName: "Darius Gaiden (Japan) (Demo)"
+  traits:
+    - DisablePGXP # 2D, not beneficial.
+    - DisableWidescreen # No effect.
+  settings:
+    gpuLineDetectMode: BasicTriangles # Fixes upscaled rendering.
   metadata:
     genre: "** DEMO **"
 SLPM-80571:
