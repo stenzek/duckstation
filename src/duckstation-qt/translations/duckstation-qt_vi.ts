@@ -3024,74 +3024,12 @@ Nút gán hiện tại: %s</translation>
         </translation>
     </message>
     <message numerus="yes">
-        <source>You have unlocked %1$d of %2$d achievements, earning %3$d of %4$d possible points.</source>
-        <comment>achievement_summary_format_string</comment>
-        <extracomment>Android plural quantities: one=&quot;You have unlocked %1$d of %2$d achievement, earning %3$d of %4$d possible points.&quot;; other=&quot;You have unlocked %1$d of %2$d achievements, earning %3$d of %4$d possible points.&quot;</extracomment>
-        <translation>
-            <numerusform>Bạn đã mở khóa %1$d trên %2$d thành tích, đạt %3$d trên %4$d điểm có thể đạt.</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>You have unlocked all achievements and earned %1$d points!</source>
-        <comment>achievement_summary_all_unlocked_format_string</comment>
-        <extracomment>Android plural quantities: one=&quot;You have unlocked all achievements and earned %1$d point!&quot;; other=&quot;You have unlocked all achievements and earned %1$d points!&quot;</extracomment>
-        <translation>
-            <numerusform>Bạn đã mở khóa tất cả thành tích và đạt %1$d điểm!</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>You have unlocked %1$d of %2$d achievements in this subset, earning %3$d of %4$d possible points.</source>
-        <comment>achievement_subset_summary_format_string</comment>
-        <extracomment>Android plural quantities: one=&quot;You have unlocked %1$d of %2$d achievement in this subset, earning %3$d of %4$d possible points.&quot;; other=&quot;You have unlocked %1$d of %2$d achievements in this subset, earning %3$d of %4$d possible points.&quot;</extracomment>
-        <translation>
-            <numerusform>Bạn đã mở khóa %1$d trên %2$d thành tích trong bộ con này, đạt %3$d trên %4$d điểm có thể đạt.</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>You have unlocked all achievements in this subset and earned %1$d points!</source>
-        <comment>achievement_subset_all_unlocked_format_string</comment>
-        <extracomment>Android plural quantities: one=&quot;You have unlocked all achievements in this subset and earned %1$d point!&quot;; other=&quot;You have unlocked all achievements in this subset and earned %1$d points!&quot;</extracomment>
-        <translation>
-            <numerusform>Bạn đã mở khóa tất cả thành tích trong bộ con này và đạt %1$d điểm!</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
         <source>%1$d achievements are not supported by DuckStation and cannot be unlocked.</source>
         <comment>achievement_unsupported_count_format_string</comment>
         <extracomment>Android plural quantities: one=&quot;%1$d achievement is not supported by DuckStation and cannot be unlocked.&quot;; other=&quot;%1$d achievements are not supported by DuckStation and cannot be unlocked.&quot;</extracomment>
         <translation>
             <numerusform>DuckStation không hỗ trợ %1$d thành tích nên không thể mở khóa chúng.</numerusform>
         </translation>
-    </message>
-    <message>
-        <source>Game was beaten on %1$s, and completed on %2$s.</source>
-        <comment>achievement_game_beaten_completed_format_string</comment>
-        <translation>Đã phá đảo trò chơi vào %1$s và hoàn thành toàn bộ vào %2$s.</translation>
-    </message>
-    <message>
-        <source>Subset was beaten on %1$s, and completed on %2$s.</source>
-        <comment>achievement_subset_beaten_completed_format_string</comment>
-        <translation>Đã phá đảo bộ con vào %1$s và hoàn thành toàn bộ vào %2$s.</translation>
-    </message>
-    <message>
-        <source>Game was beaten on %1$s.</source>
-        <comment>achievement_game_beaten_format_string</comment>
-        <translation>Đã phá đảo trò chơi vào %1$s.</translation>
-    </message>
-    <message>
-        <source>Subset was beaten on %1$s.</source>
-        <comment>achievement_subset_beaten_format_string</comment>
-        <translation>Đã phá đảo bộ con vào %1$s.</translation>
-    </message>
-    <message>
-        <source>Game was completed on %1$s.</source>
-        <comment>achievement_game_completed_format_string</comment>
-        <translation>Đã hoàn thành toàn bộ trò chơi vào %1$s.</translation>
-    </message>
-    <message>
-        <source>Subset was completed on %1$s.</source>
-        <comment>achievement_subset_completed_format_string</comment>
-        <translation>Đã hoàn thành toàn bộ bộ con vào %1$s.</translation>
     </message>
     <message>
         <source>Unlocked %1$s</source>
@@ -3157,62 +3095,6 @@ Nút gán hiện tại: %s</translation>
         <source>%1$s unpinned from OSD.</source>
         <comment>achievement_unpinned_from_osd</comment>
         <translation>Đã bỏ ghim %1$s khỏi OSD.</translation>
-    </message>
-    <message numerus="yes">
-        <source>This game has %d leaderboards.</source>
-        <comment>leaderboard_summary_format_string</comment>
-        <extracomment>Android plural quantities: one=&quot;This game has %d leaderboard.&quot;; other=&quot;This game has %d leaderboards.&quot;</extracomment>
-        <translation>
-            <numerusform>Trò chơi này có %d bảng xếp hạng.</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>This game has %d leaderboards. Submission requires hardcore mode.</source>
-        <comment>leaderboard_summary_no_submission_format_string</comment>
-        <extracomment>Android plural quantities: one=&quot;This game has %d leaderboard. Submission requires hardcore mode.&quot;; other=&quot;This game has %d leaderboards. Submission requires hardcore mode.&quot;</extracomment>
-        <translation>
-            <numerusform>Trò chơi này có %d bảng xếp hạng. Cần bật chế độ Hardcore để gửi kết quả.</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>Rank</source>
-        <comment>leaderboard_heading_rank</comment>
-        <translation>Hạng</translation>
-    </message>
-    <message>
-        <source>Name</source>
-        <comment>leaderboard_heading_name</comment>
-        <translation>Tên</translation>
-    </message>
-    <message>
-        <source>Time</source>
-        <comment>leaderboard_heading_time</comment>
-        <translation>Thời gian</translation>
-    </message>
-    <message>
-        <source>Score</source>
-        <comment>leaderboard_heading_score</comment>
-        <translation>Điểm</translation>
-    </message>
-    <message>
-        <source>Value</source>
-        <comment>leaderboard_heading_value</comment>
-        <translation>Giá trị</translation>
-    </message>
-    <message>
-        <source>Date Submitted</source>
-        <comment>leaderboard_heading_date_submitted</comment>
-        <translation>Ngày gửi</translation>
-    </message>
-    <message>
-        <source>Show Nearby</source>
-        <comment>leaderboard_show_nearby</comment>
-        <translation>Hiển thị lân cận</translation>
-    </message>
-    <message>
-        <source>Show All</source>
-        <comment>leaderboard_show_all</comment>
-        <translation>Hiển thị tất cả</translation>
     </message>
     <message>
         <source>No entries found.</source>
@@ -3711,14 +3593,6 @@ Nút gán hiện tại: %s</translation>
         <source>Logged in since %s</source>
         <comment>settings_achievements_logged_in_since</comment>
         <translation>Đăng nhập từ %s</translation>
-    </message>
-    <message numerus="yes">
-        <source>You have unlocked %1$d of %2$d unpromoted achievements, earning %3$d of %4$d possible points.</source>
-        <comment>achievement_unpromoted_summary_format_string</comment>
-        <extracomment>Android plural quantities: one=&quot;You have unlocked %1$d of %2$d unpromoted achievement, earning %3$d of %4$d possible points.&quot;; other=&quot;You have unlocked %1$d of %2$d unpromoted achievements, earning %3$d of %4$d possible points.&quot;</extracomment>
-        <translation>
-            <numerusform>Bạn đã mở khóa %1$d/%2$d thành tích chưa chính thức và đạt %3$d/%4$d điểm.</numerusform>
-        </translation>
     </message>
     <message>
         <source>Unpromoted</source>
@@ -6317,6 +6191,83 @@ Trò chơi nhiều rãnh ở định dạng bin cần có tệp mô tả rãnh (
         <source>Surround Decoding</source>
         <comment>settings_category_audio_surround</comment>
         <translation>Giải mã âm thanh vòm</translation>
+    </message>
+    <message numerus="yes">
+        <source>%1$d pts</source>
+        <comment>achievement_points_short_format_string</comment>
+        <extracomment>Android plural quantities: one=&quot;%1$d pt&quot;; other=&quot;%1$d pts&quot;</extracomment>
+        <translation>
+            <numerusform>%1$d điểm</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>%1$d of %2$d unlocked</source>
+        <comment>achievement_summary_unlocked_format_string</comment>
+        <translation>Đã mở khóa %1$d trên %2$d thành tích</translation>
+    </message>
+    <message numerus="yes">
+        <source>%1$d of %2$d points</source>
+        <comment>achievement_summary_points_format_string</comment>
+        <extracomment>Android plural quantities: one=&quot;%1$d of %2$d point&quot;; other=&quot;%1$d of %2$d points&quot;</extracomment>
+        <translation>
+            <numerusform>%1$d trên %2$d điểm</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>%1$d of %2$d unpromoted</source>
+        <comment>achievement_summary_unpromoted_format_string</comment>
+        <translation>%1$d trên %2$d thành tích chưa chính thức</translation>
+    </message>
+    <message>
+        <source>Beaten %1$s</source>
+        <comment>achievement_beaten_format_string</comment>
+        <translation>Đã phá đảo vào %1$s</translation>
+    </message>
+    <message>
+        <source>Completed %1$s</source>
+        <comment>achievement_completed_format_string</comment>
+        <translation>Đã mở khóa tất cả thành tích vào %1$s</translation>
+    </message>
+    <message>
+        <source>%1$s of players</source>
+        <comment>achievement_rarity_short_format_string</comment>
+        <translation>%1$s người chơi</translation>
+    </message>
+    <message numerus="yes">
+        <source>%d leaderboards.</source>
+        <comment>leaderboard_summary_format_string</comment>
+        <extracomment>Android plural quantities: one=&quot;%d leaderboard.&quot;; other=&quot;%d leaderboards.&quot;</extracomment>
+        <translation>
+            <numerusform>%d bảng xếp hạng.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%d leaderboards. Scores are only submitted in hardcore mode.</source>
+        <comment>leaderboard_summary_no_submission_format_string</comment>
+        <extracomment>Android plural quantities: one=&quot;%d leaderboard. Scores are only submitted in hardcore mode.&quot;; other=&quot;%d leaderboards. Scores are only submitted in hardcore mode.&quot;</extracomment>
+        <translation>
+            <numerusform>%d bảng xếp hạng. Điểm số chỉ được gửi trong chế độ Hardcore.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>%1$s · %2$s of %3$s</source>
+        <comment>leaderboard_standing_format_string</comment>
+        <translation>%1$s · %2$s trên %3$s</translation>
+    </message>
+    <message>
+        <source>Rank %s</source>
+        <comment>leaderboard_rank_format_string</comment>
+        <translation>Hạng %s</translation>
+    </message>
+    <message>
+        <source>Around You</source>
+        <comment>leaderboard_show_nearby</comment>
+        <translation>Hạng lân cận</translation>
+    </message>
+    <message>
+        <source>Top</source>
+        <comment>leaderboard_show_all</comment>
+        <translation>Hạng cao nhất</translation>
     </message>
     <message>
         <source>Tap a button to resize it.</source>

@@ -3039,42 +3039,6 @@ Gjeldende tilordning: %s</translation>
         </translation>
     </message>
     <message numerus="yes">
-        <source>You have unlocked %1$d of %2$d achievements, earning %3$d of %4$d possible points.</source>
-        <comment>achievement_summary_format_string</comment>
-        <extracomment>Android plural quantities: one=&quot;You have unlocked %1$d of %2$d achievement, earning %3$d of %4$d possible points.&quot;; other=&quot;You have unlocked %1$d of %2$d achievements, earning %3$d of %4$d possible points.&quot;</extracomment>
-        <translation>
-            <numerusform>Du har låst opp %1$d av %2$d prestasjon og opptjent %3$d av %4$d mulige poeng.</numerusform>
-            <numerusform>Du har låst opp %1$d av %2$d prestasjoner og opptjent %3$d av %4$d mulige poeng.</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>You have unlocked all achievements and earned %1$d points!</source>
-        <comment>achievement_summary_all_unlocked_format_string</comment>
-        <extracomment>Android plural quantities: one=&quot;You have unlocked all achievements and earned %1$d point!&quot;; other=&quot;You have unlocked all achievements and earned %1$d points!&quot;</extracomment>
-        <translation>
-            <numerusform>Du har låst opp alle prestasjonene og opptjent %1$d poeng!</numerusform>
-            <numerusform>Du har låst opp alle prestasjonene og opptjent %1$d poeng!</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>You have unlocked %1$d of %2$d achievements in this subset, earning %3$d of %4$d possible points.</source>
-        <comment>achievement_subset_summary_format_string</comment>
-        <extracomment>Android plural quantities: one=&quot;You have unlocked %1$d of %2$d achievement in this subset, earning %3$d of %4$d possible points.&quot;; other=&quot;You have unlocked %1$d of %2$d achievements in this subset, earning %3$d of %4$d possible points.&quot;</extracomment>
-        <translation>
-            <numerusform>Du har låst opp %1$d av %2$d prestasjon i dette delsettet og opptjent %3$d av %4$d mulige poeng.</numerusform>
-            <numerusform>Du har låst opp %1$d av %2$d prestasjoner i dette delsettet og opptjent %3$d av %4$d mulige poeng.</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>You have unlocked all achievements in this subset and earned %1$d points!</source>
-        <comment>achievement_subset_all_unlocked_format_string</comment>
-        <extracomment>Android plural quantities: one=&quot;You have unlocked all achievements in this subset and earned %1$d point!&quot;; other=&quot;You have unlocked all achievements in this subset and earned %1$d points!&quot;</extracomment>
-        <translation>
-            <numerusform>Du har låst opp alle prestasjonene i dette delsettet og opptjent %1$d poeng!</numerusform>
-            <numerusform>Du har låst opp alle prestasjonene i dette delsettet og opptjent %1$d poeng!</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
         <source>%1$d achievements are not supported by DuckStation and cannot be unlocked.</source>
         <comment>achievement_unsupported_count_format_string</comment>
         <extracomment>Android plural quantities: one=&quot;%1$d achievement is not supported by DuckStation and cannot be unlocked.&quot;; other=&quot;%1$d achievements are not supported by DuckStation and cannot be unlocked.&quot;</extracomment>
@@ -3082,36 +3046,6 @@ Gjeldende tilordning: %s</translation>
             <numerusform>%1$d prestasjon støttes ikke av DuckStation og kan ikke låses opp.</numerusform>
             <numerusform>%1$d prestasjoner støttes ikke av DuckStation og kan ikke låses opp.</numerusform>
         </translation>
-    </message>
-    <message>
-        <source>Game was beaten on %1$s, and completed on %2$s.</source>
-        <comment>achievement_game_beaten_completed_format_string</comment>
-        <translation>Spillet ble vunnet %1$s og fullført %2$s.</translation>
-    </message>
-    <message>
-        <source>Subset was beaten on %1$s, and completed on %2$s.</source>
-        <comment>achievement_subset_beaten_completed_format_string</comment>
-        <translation>Delsettet ble vunnet %1$s og fullført %2$s.</translation>
-    </message>
-    <message>
-        <source>Game was beaten on %1$s.</source>
-        <comment>achievement_game_beaten_format_string</comment>
-        <translation>Spillet ble vunnet %1$s.</translation>
-    </message>
-    <message>
-        <source>Subset was beaten on %1$s.</source>
-        <comment>achievement_subset_beaten_format_string</comment>
-        <translation>Delsettet ble vunnet %1$s.</translation>
-    </message>
-    <message>
-        <source>Game was completed on %1$s.</source>
-        <comment>achievement_game_completed_format_string</comment>
-        <translation>Spillet ble fullført %1$s.</translation>
-    </message>
-    <message>
-        <source>Subset was completed on %1$s.</source>
-        <comment>achievement_subset_completed_format_string</comment>
-        <translation>Delsettet ble fullført %1$s.</translation>
     </message>
     <message>
         <source>Unlocked %1$s</source>
@@ -3177,64 +3111,6 @@ Gjeldende tilordning: %s</translation>
         <source>%1$s unpinned from OSD.</source>
         <comment>achievement_unpinned_from_osd</comment>
         <translation>%1$s er løsnet fra OSD.</translation>
-    </message>
-    <message numerus="yes">
-        <source>This game has %d leaderboards.</source>
-        <comment>leaderboard_summary_format_string</comment>
-        <extracomment>Android plural quantities: one=&quot;This game has %d leaderboard.&quot;; other=&quot;This game has %d leaderboards.&quot;</extracomment>
-        <translation>
-            <numerusform>Dette spillet har %d resultatliste.</numerusform>
-            <numerusform>Dette spillet har %d resultatlister.</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>This game has %d leaderboards. Submission requires hardcore mode.</source>
-        <comment>leaderboard_summary_no_submission_format_string</comment>
-        <extracomment>Android plural quantities: one=&quot;This game has %d leaderboard. Submission requires hardcore mode.&quot;; other=&quot;This game has %d leaderboards. Submission requires hardcore mode.&quot;</extracomment>
-        <translation>
-            <numerusform>Dette spillet har %d resultatliste. Innsending krever hardcore-modus.</numerusform>
-            <numerusform>Dette spillet har %d resultatlister. Innsending krever hardcore-modus.</numerusform>
-        </translation>
-    </message>
-    <message>
-        <source>Rank</source>
-        <comment>leaderboard_heading_rank</comment>
-        <translation>Plassering</translation>
-    </message>
-    <message>
-        <source>Name</source>
-        <comment>leaderboard_heading_name</comment>
-        <translation>Navn</translation>
-    </message>
-    <message>
-        <source>Time</source>
-        <comment>leaderboard_heading_time</comment>
-        <translation>Tid</translation>
-    </message>
-    <message>
-        <source>Score</source>
-        <comment>leaderboard_heading_score</comment>
-        <translation>Poengsum</translation>
-    </message>
-    <message>
-        <source>Value</source>
-        <comment>leaderboard_heading_value</comment>
-        <translation>Verdi</translation>
-    </message>
-    <message>
-        <source>Date Submitted</source>
-        <comment>leaderboard_heading_date_submitted</comment>
-        <translation>Innsendingsdato</translation>
-    </message>
-    <message>
-        <source>Show Nearby</source>
-        <comment>leaderboard_show_nearby</comment>
-        <translation>Vis nærliggende</translation>
-    </message>
-    <message>
-        <source>Show All</source>
-        <comment>leaderboard_show_all</comment>
-        <translation>Vis alle</translation>
     </message>
     <message>
         <source>No entries found.</source>
@@ -3734,15 +3610,6 @@ Gjeldende tilordning: %s</translation>
         <source>Logged in since %s</source>
         <comment>settings_achievements_logged_in_since</comment>
         <translation>Innlogget siden %s</translation>
-    </message>
-    <message numerus="yes">
-        <source>You have unlocked %1$d of %2$d unpromoted achievements, earning %3$d of %4$d possible points.</source>
-        <comment>achievement_unpromoted_summary_format_string</comment>
-        <extracomment>Android plural quantities: one=&quot;You have unlocked %1$d of %2$d unpromoted achievement, earning %3$d of %4$d possible points.&quot;; other=&quot;You have unlocked %1$d of %2$d unpromoted achievements, earning %3$d of %4$d possible points.&quot;</extracomment>
-        <translation>
-            <numerusform>Du har låst opp %1$d av %2$d uoffisielle prestasjoner og fått %3$d av %4$d mulige poeng.</numerusform>
-            <numerusform>Du har låst opp %1$d av %2$d uoffisielle prestasjoner og fått %3$d av %4$d mulige poeng.</numerusform>
-        </translation>
     </message>
     <message>
         <source>Unpromoted</source>
@@ -6345,6 +6212,87 @@ Spill med flere spor i bin-format krever et CUE-ark (.cue) for å starte.</trans
         <source>Surround Decoding</source>
         <comment>settings_category_audio_surround</comment>
         <translation>Surrounddekoding</translation>
+    </message>
+    <message numerus="yes">
+        <source>%1$d pts</source>
+        <comment>achievement_points_short_format_string</comment>
+        <extracomment>Android plural quantities: one=&quot;%1$d pt&quot;; other=&quot;%1$d pts&quot;</extracomment>
+        <translation>
+            <numerusform>%1$d poeng</numerusform>
+            <numerusform>%1$d poeng</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>%1$d of %2$d unlocked</source>
+        <comment>achievement_summary_unlocked_format_string</comment>
+        <translation>%1$d av %2$d låst opp</translation>
+    </message>
+    <message numerus="yes">
+        <source>%1$d of %2$d points</source>
+        <comment>achievement_summary_points_format_string</comment>
+        <extracomment>Android plural quantities: one=&quot;%1$d of %2$d point&quot;; other=&quot;%1$d of %2$d points&quot;</extracomment>
+        <translation>
+            <numerusform>%1$d av %2$d poeng</numerusform>
+            <numerusform>%1$d av %2$d poeng</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>%1$d of %2$d unpromoted</source>
+        <comment>achievement_summary_unpromoted_format_string</comment>
+        <translation>%1$d av %2$d uoffisielle prestasjoner</translation>
+    </message>
+    <message>
+        <source>Beaten %1$s</source>
+        <comment>achievement_beaten_format_string</comment>
+        <translation>Spillet fullført %1$s</translation>
+    </message>
+    <message>
+        <source>Completed %1$s</source>
+        <comment>achievement_completed_format_string</comment>
+        <translation>Alle prestasjoner låst opp %1$s</translation>
+    </message>
+    <message>
+        <source>%1$s of players</source>
+        <comment>achievement_rarity_short_format_string</comment>
+        <translation>%1$s av spillerne</translation>
+    </message>
+    <message numerus="yes">
+        <source>%d leaderboards.</source>
+        <comment>leaderboard_summary_format_string</comment>
+        <extracomment>Android plural quantities: one=&quot;%d leaderboard.&quot;; other=&quot;%d leaderboards.&quot;</extracomment>
+        <translation>
+            <numerusform>%d resultatliste.</numerusform>
+            <numerusform>%d resultatlister.</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>%d leaderboards. Scores are only submitted in hardcore mode.</source>
+        <comment>leaderboard_summary_no_submission_format_string</comment>
+        <extracomment>Android plural quantities: one=&quot;%d leaderboard. Scores are only submitted in hardcore mode.&quot;; other=&quot;%d leaderboards. Scores are only submitted in hardcore mode.&quot;</extracomment>
+        <translation>
+            <numerusform>%d resultatliste. Resultater sendes bare inn i Hardcore-modus.</numerusform>
+            <numerusform>%d resultatlister. Resultater sendes bare inn i Hardcore-modus.</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>%1$s · %2$s of %3$s</source>
+        <comment>leaderboard_standing_format_string</comment>
+        <translation>%1$s · %2$s av %3$s</translation>
+    </message>
+    <message>
+        <source>Rank %s</source>
+        <comment>leaderboard_rank_format_string</comment>
+        <translation>Plass %s</translation>
+    </message>
+    <message>
+        <source>Around You</source>
+        <comment>leaderboard_show_nearby</comment>
+        <translation>Nærliggende plasseringer</translation>
+    </message>
+    <message>
+        <source>Top</source>
+        <comment>leaderboard_show_all</comment>
+        <translation>Toppresultater</translation>
     </message>
     <message>
         <source>Tap a button to resize it.</source>

@@ -303,26 +303,19 @@ TRANSLATE_DISAMBIG_NOOP("Android", "Cancel", "achievement_settings_login_cancel_
 TRANSLATE_DISAMBIG_NOOP("Android", "Login failed: %s", "achievement_settings_login_failed");
 //: Android plural quantities: one="%1$d point"; other="%1$d points"
 TRANSLATE_ANDROID_PLURAL_NOOP("Android", "%1$d points", "achievement_points_format_string");
-//: Android plural quantities: one="You have unlocked %1$d of %2$d achievement, earning %3$d of %4$d possible points."; other="You have unlocked %1$d of %2$d achievements, earning %3$d of %4$d possible points."
-TRANSLATE_ANDROID_PLURAL_NOOP("Android", "You have unlocked %1$d of %2$d achievements, earning %3$d of %4$d possible points.", "achievement_summary_format_string");
-//: Android plural quantities: one="You have unlocked all achievements and earned %1$d point!"; other="You have unlocked all achievements and earned %1$d points!"
-TRANSLATE_ANDROID_PLURAL_NOOP("Android", "You have unlocked all achievements and earned %1$d points!", "achievement_summary_all_unlocked_format_string");
-//: Android plural quantities: one="You have unlocked %1$d of %2$d achievement in this subset, earning %3$d of %4$d possible points."; other="You have unlocked %1$d of %2$d achievements in this subset, earning %3$d of %4$d possible points."
-TRANSLATE_ANDROID_PLURAL_NOOP("Android", "You have unlocked %1$d of %2$d achievements in this subset, earning %3$d of %4$d possible points.", "achievement_subset_summary_format_string");
-//: Android plural quantities: one="You have unlocked all achievements in this subset and earned %1$d point!"; other="You have unlocked all achievements in this subset and earned %1$d points!"
-TRANSLATE_ANDROID_PLURAL_NOOP("Android", "You have unlocked all achievements in this subset and earned %1$d points!", "achievement_subset_all_unlocked_format_string");
-//: Android plural quantities: one="You have unlocked %1$d of %2$d unpromoted achievement, earning %3$d of %4$d possible points."; other="You have unlocked %1$d of %2$d unpromoted achievements, earning %3$d of %4$d possible points."
-TRANSLATE_ANDROID_PLURAL_NOOP("Android", "You have unlocked %1$d of %2$d unpromoted achievements, earning %3$d of %4$d possible points.", "achievement_unpromoted_summary_format_string");
+//: Android plural quantities: one="%1$d pt"; other="%1$d pts"
+TRANSLATE_ANDROID_PLURAL_NOOP("Android", "%1$d pts", "achievement_points_short_format_string");
+TRANSLATE_DISAMBIG_NOOP("Android", "%1$d of %2$d unlocked", "achievement_summary_unlocked_format_string");
+//: Android plural quantities: one="%1$d of %2$d point"; other="%1$d of %2$d points"
+TRANSLATE_ANDROID_PLURAL_NOOP("Android", "%1$d of %2$d points", "achievement_summary_points_format_string");
+TRANSLATE_DISAMBIG_NOOP("Android", "%1$d of %2$d unpromoted", "achievement_summary_unpromoted_format_string");
 //: Android plural quantities: one="%1$d achievement is not supported by DuckStation and cannot be unlocked."; other="%1$d achievements are not supported by DuckStation and cannot be unlocked."
 TRANSLATE_ANDROID_PLURAL_NOOP("Android", "%1$d achievements are not supported by DuckStation and cannot be unlocked.", "achievement_unsupported_count_format_string");
-TRANSLATE_DISAMBIG_NOOP("Android", "Game was beaten on %1$s, and completed on %2$s.", "achievement_game_beaten_completed_format_string");
-TRANSLATE_DISAMBIG_NOOP("Android", "Subset was beaten on %1$s, and completed on %2$s.", "achievement_subset_beaten_completed_format_string");
-TRANSLATE_DISAMBIG_NOOP("Android", "Game was beaten on %1$s.", "achievement_game_beaten_format_string");
-TRANSLATE_DISAMBIG_NOOP("Android", "Subset was beaten on %1$s.", "achievement_subset_beaten_format_string");
-TRANSLATE_DISAMBIG_NOOP("Android", "Game was completed on %1$s.", "achievement_game_completed_format_string");
-TRANSLATE_DISAMBIG_NOOP("Android", "Subset was completed on %1$s.", "achievement_subset_completed_format_string");
+TRANSLATE_DISAMBIG_NOOP("Android", "Beaten %1$s", "achievement_beaten_format_string");
+TRANSLATE_DISAMBIG_NOOP("Android", "Completed %1$s", "achievement_completed_format_string");
 TRANSLATE_DISAMBIG_NOOP("Android", "Unlocked %1$s", "achievement_unlocked_format_string");
 TRANSLATE_DISAMBIG_NOOP("Android", "%1$.1f%% of players have this achievement", "achievement_rarity_format_string");
+TRANSLATE_DISAMBIG_NOOP("Android", "%1$s of players", "achievement_rarity_short_format_string");
 TRANSLATE_DISAMBIG_NOOP("Android", "%s (Hardcore Mode)", "achievement_title_challenge_mode_format_string");
 TRANSLATE_DISAMBIG_NOOP("Android", "Missable", "achievement_type_missable");
 TRANSLATE_DISAMBIG_NOOP("Android", "Progression", "achievement_type_progression");
@@ -338,18 +331,14 @@ TRANSLATE_DISAMBIG_NOOP("Android", "Unpromoted achievement unlock reset.", "achi
 TRANSLATE_DISAMBIG_NOOP("Android", "Pinned to OSD", "achievement_pinned_to_osd_icon");
 TRANSLATE_DISAMBIG_NOOP("Android", "%1$s pinned to OSD.", "achievement_pinned_to_osd");
 TRANSLATE_DISAMBIG_NOOP("Android", "%1$s unpinned from OSD.", "achievement_unpinned_from_osd");
-//: Android plural quantities: one="This game has %d leaderboard."; other="This game has %d leaderboards."
-TRANSLATE_ANDROID_PLURAL_NOOP("Android", "This game has %d leaderboards.", "leaderboard_summary_format_string");
-//: Android plural quantities: one="This game has %d leaderboard. Submission requires hardcore mode."; other="This game has %d leaderboards. Submission requires hardcore mode."
-TRANSLATE_ANDROID_PLURAL_NOOP("Android", "This game has %d leaderboards. Submission requires hardcore mode.", "leaderboard_summary_no_submission_format_string");
-TRANSLATE_DISAMBIG_NOOP("Android", "Rank", "leaderboard_heading_rank");
-TRANSLATE_DISAMBIG_NOOP("Android", "Name", "leaderboard_heading_name");
-TRANSLATE_DISAMBIG_NOOP("Android", "Time", "leaderboard_heading_time");
-TRANSLATE_DISAMBIG_NOOP("Android", "Score", "leaderboard_heading_score");
-TRANSLATE_DISAMBIG_NOOP("Android", "Value", "leaderboard_heading_value");
-TRANSLATE_DISAMBIG_NOOP("Android", "Date Submitted", "leaderboard_heading_date_submitted");
-TRANSLATE_DISAMBIG_NOOP("Android", "Show Nearby", "leaderboard_show_nearby");
-TRANSLATE_DISAMBIG_NOOP("Android", "Show All", "leaderboard_show_all");
+//: Android plural quantities: one="%d leaderboard."; other="%d leaderboards."
+TRANSLATE_ANDROID_PLURAL_NOOP("Android", "%d leaderboards.", "leaderboard_summary_format_string");
+//: Android plural quantities: one="%d leaderboard. Scores are only submitted in hardcore mode."; other="%d leaderboards. Scores are only submitted in hardcore mode."
+TRANSLATE_ANDROID_PLURAL_NOOP("Android", "%d leaderboards. Scores are only submitted in hardcore mode.", "leaderboard_summary_no_submission_format_string");
+TRANSLATE_DISAMBIG_NOOP("Android", "%1$s · %2$s of %3$s", "leaderboard_standing_format_string");
+TRANSLATE_DISAMBIG_NOOP("Android", "Rank %s", "leaderboard_rank_format_string");
+TRANSLATE_DISAMBIG_NOOP("Android", "Around You", "leaderboard_show_nearby");
+TRANSLATE_DISAMBIG_NOOP("Android", "Top", "leaderboard_show_all");
 TRANSLATE_DISAMBIG_NOOP("Android", "No entries found.", "leaderboard_no_entries");
 TRANSLATE_DISAMBIG_NOOP("Android", "DuckStation uses RetroAchievements (retroachievements.org) as an achievement database and for tracking progress. A RetroAchievements account is not required to use DuckStation.", "settings_achievements_disclaimer");
 TRANSLATE_DISAMBIG_NOOP("Android", "Confirm Logout", "settings_achievements_confirm_logout_title");
