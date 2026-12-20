@@ -3,9 +3,24 @@
 
 #pragma once
 
+#include "common/small_string.h"
+#include "common/thirdparty/SmallVector.h"
 #include "common/types.h"
 
+#include <array>
+
 class GPUBackend;
+
+struct PerformanceStat
+{
+  const char* label;
+  TinyString value;
+};
+
+/// List of statistics to display in the performance overlay.
+struct PerformanceStatList : llvm::SmallVector<PerformanceStat, 16>
+{
+};
 
 namespace PerformanceCounters {
 
@@ -24,7 +39,10 @@ float GetVideoThreadUsage();
 float GetVideoThreadAverageTime();
 float GetGPUUsage();
 float GetGPUAverageTime();
+
+/// Both histories share the same position, which is the oldest sample. Samples which haven't been recorded are zero.
 const FrameTimeHistory& GetFrameTimeHistory();
+const FrameTimeHistory& GetGameFPSHistory();
 u32 GetFrameTimeHistoryPos();
 
 void Clear();

@@ -12,12 +12,12 @@
 #include <memory>
 
 class Error;
-class SmallStringBase;
 
 class GPUFramebuffer;
 class GPUPipeline;
 
 struct GPUSettings;
+struct PerformanceStatList;
 class StateWrapper;
 
 namespace System {
@@ -99,9 +99,8 @@ public:
   /// Main command handler for GPU thread.
   void HandleCommand(const VideoThreadCommand* cmd);
 
-  void GetStatsString(SmallStringBase& str) const;
-  void GetMemoryStatsString(SmallStringBase& str) const;
-  void GetFrameNumberString(SmallStringBase& str) const;
+  void GetStats(PerformanceStatList& stats) const;
+  void GetFrameNumberStats(PerformanceStatList& stats) const;
 
   void ResetStatistics();
   void UpdateStatistics(u32 frame_count);

@@ -671,54 +671,30 @@ void GPUBackend::HandleSubmitFrameCommand(const GPUBackendFramePresentationParam
     RestoreDeviceContext();
 }
 
-void GPUBackend::GetStatsString(SmallStringBase& str) const
+void GPUBackend::GetStats(PerformanceStatList& stats) const
 {
-#define BOLD(text) "\x02" text "\x01"
-#define DOT_SEP " \u2022 "
+  const u32 num_reads = IsUsingHardwareBackend() ? s_stats.host_num_downloads : s_stats.num_reads;
+  stats.emplace_back("Prims", TinyString::from_format("{}", s_stats.num_primitives));
+  stats.emplace_back("Draws", TinyString::from_format("{}", s_stats.host_num_draws));
+  stats.emplace_back("Busy", TinyString::from_format("{}%", s_stats.gpu_busy_pct));
+  stats.emplace_back("Reads", TinyString::from_format("{}", num_reads));
+  stats.emplace_back("Writes", TinyString::from_format("{}", s_stats.num_writes));
+  stats.emplace_back("Copies", TinyString::from_format("{}", s_stats.num_copies));
+  stats.emplace_back("Passes", TinyString::from_format("{}", s_stats.host_num_render_passes));
+  stats.emplace_back("Barr", TinyString::from_format("{}", s_stats.host_num_barriers));
+  stats.emplace_back("Uploads", TinyString::from_format("{}", s_stats.host_num_uploads));
+  stats.emplace_back("TexCopy", TinyString::from_format("{}", s_stats.host_num_copies));
+  stats.emplace_back("VRAM", Host::FormatByteSize(g_gpu_device->GetVRAMUsage()));
+  stats.emplace_back("Strm", Host::FormatByteSize(s_stats.host_buffer_streamed));
 
-  if (IsUsingHardwareBackend())
-  {
-    if (g_gpu_settings.gpu_pgxp_depth_buffer)
-    {
-      str.format(BOLD("{}{} HW") DOT_SEP "{} " BOLD("P") DOT_SEP "{} " BOLD("DC") DOT_SEP "{} " BOLD("RB") DOT_SEP
-                 "{} " BOLD("C") DOT_SEP "{} " BOLD("W") DOT_SEP "{}% " BOLD("U") DOT_SEP "{} " BOLD("DBC"),
-                 GPUDevice::RenderAPIToString(g_gpu_device->GetRenderAPI()), g_gpu_settings.gpu_use_thread ? "-MT" : "",
-                 s_stats.num_primitives, s_stats.host_num_draws, s_stats.host_num_downloads, s_stats.num_copies,
-                 s_stats.num_writes, s_stats.gpu_busy_pct, s_stats.num_depth_buffer_clears);
-    }
-    else
-    {
-      str.format(BOLD("{}{} HW") DOT_SEP "{} " BOLD("P") DOT_SEP "{} " BOLD("DC") DOT_SEP "{} " BOLD("RB") DOT_SEP
-                 "{} " BOLD("C") DOT_SEP "{} " BOLD("W") DOT_SEP "{}% " BOLD("U"),
-                 GPUDevice::RenderAPIToString(g_gpu_device->GetRenderAPI()), g_gpu_settings.gpu_use_thread ? "-MT" : "",
-                 s_stats.num_primitives, s_stats.host_num_draws, s_stats.host_num_downloads, s_stats.num_copies,
-                 s_stats.num_writes, s_stats.gpu_busy_pct);
-    }
-  }
-  else
-  {
-    str.format(BOLD("{}{} SW") DOT_SEP "{} " BOLD("P") DOT_SEP "{} " BOLD("R") DOT_SEP "{} " BOLD("C") DOT_SEP
-               "{} " BOLD("W") DOT_SEP "{}% " BOLD("U"),
-               GPUDevice::RenderAPIToString(g_gpu_device->GetRenderAPI()), g_gpu_settings.gpu_use_thread ? "-MT" : "",
-               s_stats.num_primitives, s_stats.num_reads, s_stats.num_copies, s_stats.num_writes, s_stats.gpu_busy_pct);
-  }
+  if (IsUsingHardwareBackend() && g_gpu_settings.gpu_pgxp_depth_buffer)
+    stats.emplace_back("Z clears", TinyString::from_format("{}", s_stats.num_depth_buffer_clears));
 }
 
-void GPUBackend::GetMemoryStatsString(SmallStringBase& str) const
+void GPUBackend::GetFrameNumberStats(PerformanceStatList& stats) const
 {
-  str.format("{} " BOLD("VRAM") DOT_SEP "{} " BOLD("STR") DOT_SEP "{} " BOLD("B") DOT_SEP "{} " BOLD("RP") DOT_SEP
-             "{} " BOLD("TC") DOT_SEP "{} " BOLD("TU"),
-             Host::FormatByteSize(g_gpu_device->GetVRAMUsage()), Host::FormatByteSize(s_stats.host_buffer_streamed),
-             s_stats.host_num_barriers, s_stats.host_num_render_passes, s_stats.host_num_copies,
-             s_stats.host_num_uploads);
-}
-
-void GPUBackend::GetFrameNumberString(SmallStringBase& str) const
-{
-  str.format(BOLD("Frame:") " {} ({})", s_stats.frame_number, s_stats.internal_frame_number);
-
-#undef DOT_SEP
-#undef BOLD
+  stats.emplace_back("Frame", TinyString::from_format("{}", s_stats.frame_number));
+  stats.emplace_back("Internal", TinyString::from_format("{}", s_stats.internal_frame_number));
 }
 
 void GPUBackend::ResetStatistics()

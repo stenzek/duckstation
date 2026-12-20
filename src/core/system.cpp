@@ -4206,7 +4206,7 @@ void System::AccumulatePreFrameSleepTime(Timer::Value current_time)
   }
 }
 
-void System::FormatLatencyStats(SmallStringBase& str)
+void System::GetLatencyStats(PerformanceStatList& stats)
 {
   CoreAudioStream& audio_stream = SPU::GetOutputStream();
   const u32 audio_latency =
@@ -4220,15 +4220,12 @@ void System::FormatLatencyStats(SmallStringBase& str)
                                       (std::max(queued_frame_count, 1u))) -
     Timer::ConvertValueToMilliseconds(static_cast<Timer::Value>(s_state.runahead_frames) * s_state.frame_period));
 
-#define BOLD(text) "\x02" text "\x01"
-#define DOT_SEP " \u2022 "
-
-  str.format("{}ms " BOLD("AL") DOT_SEP "{:.0f}ms " BOLD("AF") DOT_SEP "{:.0f}ms " BOLD("PF") DOT_SEP
-             "{:.0f}ms " BOLD("IL") DOT_SEP "{} " BOLD("QF"),
-             audio_latency, active_frame_time, pre_frame_time, input_latency, queued_frame_count);
-
-#undef DOT_SEP
-#undef BOLD
+  stats.emplace_back("Audio", TinyString::from_format("{} ms", audio_latency));
+  stats.emplace_back("Input", TinyString::from_format("{:.0f} ms", input_latency));
+  stats.emplace_back("Active", s_state.pre_frame_sleep ?
+                                 TinyString::from_format("{:.0f} ({:.0f}) ms", active_frame_time, pre_frame_time) :
+                                 TinyString::from_format("{:.0f} ms", active_frame_time));
+  stats.emplace_back("Queued", TinyString::from_format("{}", queued_frame_count));
 }
 
 void System::UpdateSpeedLimiterState()

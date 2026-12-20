@@ -24,7 +24,7 @@ class ThreadHandle;
 
 class CDImage;
 class Error;
-class SmallStringBase;
+struct PerformanceStatList;
 class StateWrapper;
 class SocketMultiplexer;
 
@@ -318,7 +318,7 @@ u64 GetSessionPlayedTime();
 /// Populates a game list entry struct with information from the currently-running game.
 bool PopulateGameListEntryFromCurrentGame(GameList::Entry* entry, Error* error);
 
-void FormatLatencyStats(SmallStringBase& str);
+void GetLatencyStats(PerformanceStatList& stats);
 
 /// Visits settings which are not stored in Settings, for restoring defaults and copying to game settings.
 void SerializeSettings(SettingsAccessor& intf);

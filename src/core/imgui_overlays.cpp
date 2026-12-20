@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: 2019-2026 Connor McLaughlin <stenzek@gmail.com>
-// SPDX-License-Identifier: CC-BY-NC-ND-4.0
+// SPDX-License-Identifier: PolyForm-Strict-1.0.0
 
 #include "imgui_overlays.h"
 #include "cdrom.h"
@@ -19,6 +19,7 @@
 #include "spu.h"
 #include "system.h"
 #include "timers.h"
+#include "video_presenter.h"
 #include "video_thread.h"
 
 #include "util/gpu_device.h"
@@ -57,6 +58,10 @@ LOG_CHANNEL(ImGuiManager);
 namespace ImGuiManager {
 
 static constexpr float FIXED_BOLD_WEIGHT = 700.0f;
+static constexpr ImU32 PANEL_VALUE_COLOR = IM_COL32(255, 255, 255, 255);
+static constexpr ImU32 PANEL_LABEL_COLOR = IM_COL32(190, 199, 210, 255);
+static constexpr ImU32 OUTLINED_LABEL_COLOR = IM_COL32(215, 221, 229, 255);
+static constexpr ImU32 PANEL_BACKGROUND_COLOR = IM_COL32(10, 14, 20, 180);
 
 namespace {
 
@@ -94,16 +99,35 @@ struct DebugWindowInfo
   u32 default_height;
 };
 
+struct PerformancePanel
+{
+  ImDrawList* dl;
+  ImFont* font;
+  FullscreenUI::TextStyle label_style;
+  FullscreenUI::TextStyle value_style;
+  float char_width;
+  float row_height;
+  float left;
+  float right;
+  float top;
+  float position_y;
+};
+
 } // namespace
 
-static void FormatProcessorStat(SmallStringBase& text, double usage, double time);
-static void DrawPerformanceStat(ImDrawList* dl, float& position_y, ImFont* font, float size, float alt_weight,
-                                ImU32 alt_color, float rbounds, std::string_view text);
+static void BeginPanelGroup(PerformancePanel& panel);
+static void DrawPanelRow(PerformancePanel& panel, FullscreenUI::InlineRun& run, float height);
+static void DrawPanelStats(PerformancePanel& panel, const PerformanceStatList& stats, u32 num_columns = 2);
+static void DrawPanelProcessors(PerformancePanel& panel);
+static int GetFPSPrecision(float vps);
+static void DrawPanelFrameTimes(PerformancePanel& panel);
+static void DrawPanelGraph(PerformancePanel& panel, const char* label, std::string_view current, ImU32 color,
+                           const PerformanceCounters::FrameTimeHistory& history, int range_precision, float target,
+                           float min_extent);
 static void DrawStatusIndicators(ImDrawList* dl, float& position_y, ImFont* font, float size, float rbounds,
                                  SmallStringBase& text, bool paused);
 static void DrawPerformanceOverlay(const GPUBackend* gpu, float& position_y, float scale, float margin, float spacing);
 static void DrawMediaCaptureOverlay(float& position_y, float scale, float margin, float spacing);
-static void DrawFrameTimeOverlay(float& position_y, float scale, float margin, float spacing);
 static void DrawEnhancementsOverlay(const GPUBackend* gpu);
 static void DrawInputsOverlay();
 static void DrawRewindOverlay();
@@ -247,17 +271,6 @@ void ImGuiManager::RenderTextOverlays(const GPUBackend* gpu)
     DrawInputsOverlay();
 }
 
-void ImGuiManager::FormatProcessorStat(SmallStringBase& text, double usage, double time)
-{
-  // Some values, such as GPU (and even CPU to some extent) can be out of phase with the wall clock,
-  // which the processor time is divided by to get a utilization percentage. Let's clamp it at 100%,
-  // so that people don't get confused, and remove the decimal places when it's there while we're at it.
-  if (usage >= 99.95)
-    text.append_format("100% ({:.2f}ms)", time);
-  else
-    text.append_format("{:.1f}% ({:.2f}ms)", usage, time);
-}
-
 void ImGuiManager::DrawStatusIndicators(ImDrawList* dl, float& position_y, ImFont* font, float size, float rbounds,
                                         SmallStringBase& text, bool paused)
 {
@@ -292,90 +305,189 @@ void ImGuiManager::DrawStatusIndicators(ImDrawList* dl, float& position_y, ImFon
   position_y += text_size.y;
 }
 
-void ImGuiManager::DrawPerformanceStat(ImDrawList* dl, float& position_y, ImFont* font, float size, float alt_weight,
-                                       ImU32 alt_color, float rbounds, std::string_view text)
+void ImGuiManager::BeginPanelGroup(PerformancePanel& panel)
 {
-  static constexpr auto find_control_char = [](const std::string_view& sv, std::string_view::size_type pos) {
-    const size_t len = sv.length();
-    for (; pos < len; pos++)
-    {
-      if (sv[pos] > 0 && sv[pos] <= '\x04')
-        break;
-    }
-    return pos;
-  };
+  if (panel.position_y != panel.top)
+    panel.position_y += OSDScale(5.0f);
+}
 
-  if (text.empty())
+void ImGuiManager::DrawPanelRow(PerformancePanel& panel, FullscreenUI::InlineRun& run, float height)
+{
+  run.Draw(panel.dl, ImRect(panel.left, panel.position_y, panel.right, panel.position_y + height));
+  panel.position_y += height;
+}
+
+void ImGuiManager::DrawPanelStats(PerformancePanel& panel, const PerformanceStatList& stats, u32 num_columns)
+{
+  const float column_spacing = panel.char_width * 2.0f;
+  const float column_stride = (panel.right - panel.left + column_spacing) / static_cast<float>(num_columns);
+  for (u32 i = 0; i < stats.size(); i++)
+  {
+    const u32 column = i % num_columns;
+    const float x = panel.left + static_cast<float>(column) * column_stride;
+
+    FullscreenUI::InlineRun run(panel.char_width, panel.font);
+    run.Text(panel.label_style, stats[i].label);
+    run.Fill();
+    run.Text(panel.value_style, stats[i].value);
+    run.Draw(panel.dl,
+             ImRect(x, panel.position_y, x + column_stride - column_spacing, panel.position_y + panel.row_height));
+
+    if (column == (num_columns - 1) || i == (stats.size() - 1))
+      panel.position_y += panel.row_height;
+  }
+}
+
+void ImGuiManager::DrawPanelProcessors(PerformancePanel& panel)
+{
+  struct Processor
+  {
+    const char* label;
+    float usage;
+    float time;
+  };
+  llvm::SmallVector<Processor, 4> processors;
+
+  if (g_gpu_settings.display_show_cpu_usage)
+  {
+    processors.emplace_back("Core", PerformanceCounters::GetCoreThreadUsage(),
+                            PerformanceCounters::GetCoreThreadAverageTime());
+    if (g_gpu_settings.gpu_use_thread)
+    {
+      processors.emplace_back("Video", PerformanceCounters::GetVideoThreadUsage(),
+                              PerformanceCounters::GetVideoThreadAverageTime());
+    }
+    if (const MediaCapture* cap = System::GetMediaCapture())
+      processors.emplace_back("Capture", cap->GetCaptureThreadUsage(), cap->GetCaptureThreadTime());
+  }
+  if (g_gpu_settings.display_show_gpu_usage && g_gpu_device->IsGPUTimingEnabled())
+    processors.emplace_back("GPU", PerformanceCounters::GetGPUUsage(), PerformanceCounters::GetGPUAverageTime());
+
+  if (processors.empty())
     return;
 
-  constexpr ImU32 color = IM_COL32(255, 255, 255, 255);
-  constexpr float default_weight = 0.0f;
-  std::string_view::size_type pos = 0;
-  float current_weight = default_weight;
-  float width = 0.0f;
-  float height = 0.0f;
-  do
+  BeginPanelGroup(panel);
+
+  size_t label_length = 0;
+  for (const Processor& processor : processors)
+    label_length = std::max(label_length, std::strlen(processor.label));
+
+  const float bar_height = OSDScale(4.0f);
+  for (const Processor& processor : processors)
   {
-    if (text[pos] >= '\x01' && text[pos] <= '\x04')
-    {
-      current_weight = (text[pos] == '\x02') ? alt_weight : ((text[pos] == '\x01') ? default_weight : current_weight);
-      pos++;
-    }
+    ImU32 usage_color = PANEL_VALUE_COLOR;
+    ImU32 bar_color = PANEL_LABEL_COLOR;
+    if (processor.usage >= 95.0f)
+      usage_color = bar_color = IM_COL32(255, 100, 100, 255);
+    else if (processor.usage >= 80.0f)
+      usage_color = bar_color = IM_COL32(255, 220, 100, 255);
 
-    std::string_view::size_type epos = find_control_char(text, pos);
-    const char* start_ptr = text.data() + pos;
-    const char* end_ptr = text.data() + epos;
-    if (start_ptr != end_ptr)
-    {
-      const ImVec2 text_size = font->CalcTextSizeA(size, current_weight, FLT_MAX, 0.0f, start_ptr, end_ptr);
-      width += text_size.x;
-      height = std::max(height, text_size.y);
-    }
+    // The bar takes up the space between the label and usage.
+    FullscreenUI::InlineRun run(panel.char_width, panel.font);
+    run.TextFmt(panel.label_style, "{:<{}} ", processor.label, label_length);
+    const u32 bar_index = run.Fill();
 
-    pos = epos;
-  } while (pos < text.length());
+    // Some values, such as GPU (and even CPU to some extent) can be out of phase with the wall clock,
+    // which the processor time is divided by to get a utilization percentage. Let's clamp it at 100%,
+    // so that people don't get confused, and remove the decimal places when it's there while we're at it.
+    if (processor.usage >= 99.95f)
+      run.Text(panel.value_style.WithColor(usage_color), " 100%");
+    else
+      run.TextFmt(panel.value_style.WithColor(usage_color), "{:>4.1f}%", processor.usage);
 
-  ImVec2 position = ImVec2(rbounds - width, position_y);
-  ImU32 current_color = color;
-  pos = 0;
-  current_weight = default_weight;
-  do
+    run.TextFmt(panel.label_style, "{:>5.2f} ms", processor.time);
+    DrawPanelRow(panel, run, panel.row_height);
+
+    const ImRect& bar_rect = run.GetItemRect(bar_index);
+    const float bar_top = bar_rect.Min.y + std::floor((bar_rect.GetHeight() - bar_height) * 0.5f);
+    const float bar_fill = bar_rect.GetWidth() * std::clamp(processor.usage / 100.0f, 0.0f, 1.0f);
+    const float bar_rounding = bar_height * 0.5f;
+    panel.dl->AddRectFilled(ImVec2(bar_rect.Min.x, bar_top), ImVec2(bar_rect.Max.x, bar_top + bar_height),
+                            IM_COL32(255, 255, 255, 40), bar_rounding);
+    panel.dl->AddRectFilled(ImVec2(bar_rect.Min.x, bar_top), ImVec2(bar_rect.Min.x + bar_fill, bar_top + bar_height),
+                            bar_color, bar_rounding);
+  }
+}
+
+int ImGuiManager::GetFPSPrecision(float vps)
+{
+  return (vps < 100.0f) ? 2 : ((vps < 1000.0f) ? 1 : 0);
+}
+
+void ImGuiManager::DrawPanelFrameTimes(PerformancePanel& panel)
+{
+  // There's only one sample per game frame when skipping duplicates, which won't match the video frame rate.
+  // Duplicates aren't skipped with subframes.
+  const bool skipping_duplicates =
+    g_settings.display_skip_presenting_duplicate_frames && VideoPresenter::GetRequestedSubframeCount() == 0;
+  const float target_vps = System::GetVideoFrameRate() * System::GetTargetSpeed(); // NOTE: Racey read.
+  const bool has_target = (target_vps > 0.0f && !skipping_duplicates);
+
+  BeginPanelGroup(panel);
+  DrawPanelGraph(panel, "Frame time", TinyString::from_format("{:.2f} ms", PerformanceCounters::GetAverageFrameTime()),
+                 IM_COL32(126, 216, 255, 255), PerformanceCounters::GetFrameTimeHistory(), 1,
+                 has_target ? (1000.0f / target_vps) : 0.0f, 0.0f);
+
+  // Don't zoom in on the FPS dropping to zero when the game stops drawing new frames.
+  const int fps_precision = GetFPSPrecision(PerformanceCounters::GetVPS());
+  DrawPanelGraph(
+    panel, "Frame rate", TinyString::from_format("{:.{}f} FPS", PerformanceCounters::GetFPS(), fps_precision),
+    IM_COL32(128, 235, 177, 255), PerformanceCounters::GetGameFPSHistory(), std::max(fps_precision - 1, 0), 0.0f, 5.0f);
+
+  // The line is usually in the middle of the graph, which makes the space below it look larger than the padding.
+  panel.position_y -= OSDScale(4.0f);
+}
+
+void ImGuiManager::DrawPanelGraph(PerformancePanel& panel, const char* label, std::string_view current, ImU32 color,
+                                  const PerformanceCounters::FrameTimeHistory& history, int range_precision,
+                                  float target, float min_extent)
+{
+  const float x_step = (panel.right - panel.left) / static_cast<float>(history.size() - 1);
+  const u32 pos = PerformanceCounters::GetFrameTimeHistoryPos();
+
+  std::array<ImVec2, PerformanceCounters::NUM_FRAME_TIME_SAMPLES> points;
+  u32 num_points = 0;
+  float min = std::numeric_limits<float>::max();
+  float max = 0.0f;
+  float sum = 0.0f;
+  for (u32 i = 0; i < history.size(); i++)
   {
-    const char ch = text[pos];
-    if (ch >= '\x01' && ch <= '\x02')
-    {
-      current_weight = (ch == '\x02') ? alt_weight : default_weight;
-      pos++;
-    }
-    else if (ch >= '\x03' && ch <= '\x04')
-    {
-      current_color = (ch == '\x04') ? alt_color : color;
-      pos++;
-    }
+    const float value = history[(pos + i) % history.size()];
+    if (value == 0.0f)
+      continue;
 
-    std::string_view::size_type epos = find_control_char(text, pos);
-    const char* start_ptr = text.data() + pos;
-    const char* end_ptr = text.data() + ((epos == std::string_view::npos) ? text.length() : epos);
-    if (start_ptr != end_ptr)
-    {
-      position.x += FullscreenUI::RenderOutlinedText(dl, font, size, current_weight, position, current_color,
-                                                     std::string_view(start_ptr, end_ptr))
-                      .x;
-    }
+    points[num_points++] = ImVec2(panel.left + static_cast<float>(i) * x_step, value);
+    min = std::min(min, value);
+    max = std::max(max, value);
+    sum += value;
+  }
+  if (num_points == 0)
+    return;
 
-    pos = epos;
-  } while (pos < text.length());
+  FullscreenUI::InlineRun run(panel.char_width * 2.0f, panel.font);
+  run.Text(panel.label_style, label);
+  run.Fill();
+  run.Text(panel.value_style, current);
+  run.TextFmt(panel.label_style, "{:.{}f}-{:.{}f}", min, range_precision, max, range_precision);
+  DrawPanelRow(panel, run, panel.row_height);
 
-  position_y += height;
+  // Keep small variations small, while leaving room for spikes on either side of the center.
+  const float height = OSDScale(24.0f);
+  const float mid_y = panel.position_y + height * 0.5f;
+  const float center = (target > 0.0f) ? target : (sum / static_cast<float>(num_points));
+  const float extent = std::max({center * 0.25f, min_extent, center - min, max - center});
+  const float y_scale = (height * 0.5f - OSDScale(2.0f)) / extent;
+  for (u32 i = 0; i < num_points; i++)
+    points[i].y = mid_y - (points[i].y - center) * y_scale;
+
+  panel.dl->AddLine(ImVec2(panel.left, mid_y), ImVec2(panel.right, mid_y), IM_COL32(255, 255, 255, 60), OSDScale(1.0f));
+  panel.dl->AddPolyline(points.data(), static_cast<int>(num_points), color, 1.35f * GetGlobalScale());
+  panel.position_y += height;
 }
 
 void ImGuiManager::DrawPerformanceOverlay(const GPUBackend* gpu, float& position_y, float scale, float margin,
                                           float spacing)
 {
-#define BOLD(text) "\x02" text "\x01"
-#define COLOR(text) "\x04" text "\x03"
-#define DOT_SEP " \u2022 "
-
   if (!(g_gpu_settings.display_show_fps || g_gpu_settings.display_show_speed || g_gpu_settings.display_show_gpu_stats ||
         g_gpu_settings.display_show_resolution || g_gpu_settings.display_show_latency_stats ||
         g_gpu_settings.display_show_cpu_usage || g_gpu_settings.display_show_gpu_usage ||
@@ -387,185 +499,160 @@ void ImGuiManager::DrawPerformanceOverlay(const GPUBackend* gpu, float& position
     return;
   }
 
-  const float status_size = std::ceil(50.0f * scale);
-  ImFont* const fixed_font = ImGuiManager::GetFixedFont();
-  const float fixed_font_size = ImGuiManager::GetFixedFontSize();
-  ImFont* const ui_font = ImGuiManager::GetTextFont();
-  const float rbound = ImGui::GetIO().DisplaySize.x - margin;
-  ImDrawList* const dl = ImGui::GetBackgroundDrawList();
-  SmallString text;
+  static constexpr float PANEL_WIDTH_IN_CHARS = 37.0f;
 
+  const float rbound = ImGui::GetIO().DisplaySize.x - margin;
+
+  // The background looks out of place around a single line, use outlined text instead.
+  const bool only_line = !(g_gpu_settings.display_show_frame_number || g_gpu_settings.display_show_resolution ||
+                           g_gpu_settings.display_show_cpu_usage || g_gpu_settings.display_show_gpu_usage ||
+                           g_gpu_settings.display_show_latency_stats || g_gpu_settings.display_show_gpu_stats ||
+                           g_gpu_settings.display_show_frame_times);
+  const ImVec2 padding = only_line ? ImVec2() : ImVec2(OSDScale(12.0f), OSDScale(10.0f));
+  ImDrawList* const dl = ImGui::GetBackgroundDrawList();
   const bool paused = VideoThread::IsSystemPaused();
-  if (!paused)
+
+  PerformancePanel panel;
+  panel.dl = dl;
+  panel.font = ImGuiManager::GetFixedFont();
+  panel.label_style = {OSDScale(14.0f), 0.0f, only_line ? OUTLINED_LABEL_COLOR : PANEL_LABEL_COLOR};
+  panel.value_style = {OSDScale(14.0f), FIXED_BOLD_WEIGHT, PANEL_VALUE_COLOR};
+  panel.char_width = panel.font->CalcTextSizeA(OSDScale(14.0f), 0.0f, FLT_MAX, 0.0f, "0").x;
+  panel.row_height = OSDScale(16.0f);
+  panel.right = rbound - padding.x;
+  panel.left = panel.right - std::ceil(panel.char_width * PANEL_WIDTH_IN_CHARS);
+  panel.top = position_y + padding.y;
+  panel.position_y = panel.top;
+
+  // The background has to be drawn behind the text, but we don't know its height until the end.
+  dl->ChannelsSplit(2);
+  dl->ChannelsSetCurrent(1);
+
+  if (!paused && (g_gpu_settings.display_show_fps || g_gpu_settings.display_show_speed))
   {
     const float speed = PerformanceCounters::GetEmulationSpeed();
+    ImU32 color = PANEL_VALUE_COLOR;
+    if (speed < 95.0f)
+      color = IM_COL32(255, 100, 100, 255);
+    else if (speed > 105.0f)
+      color = IM_COL32(100, 255, 100, 255);
+
+    const float item_spacing = only_line ? (panel.char_width * 2.0f) : 0.0f;
+    const u8 text_flags = only_line ? FullscreenUI::InlineRun::Outline : 0;
+
+    const float font_size = OSDScale(16.0f);
+    const FullscreenUI::TextStyle label_style = panel.label_style.WithSize(font_size);
+    const FullscreenUI::TextStyle value_style = panel.value_style.WithSize(font_size).WithColor(color);
+    FullscreenUI::InlineRun run(panel.char_width, panel.font);
     if (g_gpu_settings.display_show_fps)
     {
       const float fps = PerformanceCounters::GetFPS();
       const float vps = PerformanceCounters::GetVPS();
-
-      if (vps < 100.0f)
-        text.append_format(COLOR("{:.2f}") " " BOLD("FPS") DOT_SEP COLOR("{:.2f}") " " BOLD("VPS"), fps, vps);
-      else if (vps < 1000.0f)
-        text.append_format(COLOR("{:.1f}") " " BOLD("FPS") DOT_SEP COLOR("{:.1f}") " " BOLD("VPS"), fps, vps);
-      else
-        text.append_format(COLOR("{:.0f}") " " BOLD("FPS") DOT_SEP COLOR("{:.0f}") " " BOLD("VPS"), fps, vps);
+      const int precision = GetFPSPrecision(vps);
+      run.Text(value_style, TinyString::from_format("{:.{}f}", fps, precision), text_flags);
+      run.Text(label_style, "FPS", text_flags);
+      run.Fill();
+      run.Spacing(item_spacing);
+      run.Text(value_style, TinyString::from_format("{:.{}f}", vps, precision), text_flags);
+      run.Text(label_style, "VPS", text_flags);
     }
     if (g_gpu_settings.display_show_speed)
     {
-      text.append_format("{}" COLOR("{}%") " ", text.empty() ? "" : DOT_SEP, static_cast<u32>(std::round(speed)));
+      if (g_gpu_settings.display_show_fps)
+      {
+        run.Fill();
+        run.Spacing(item_spacing);
+      }
 
       const float target_speed = System::GetTargetSpeed();
+      run.Text(value_style, TinyString::from_format("{:.0f}%", speed), text_flags);
       if (target_speed <= 0.0f)
-        text.append(BOLD("(Max)"));
+        run.Text(label_style, "(Max)", text_flags);
       else
-        text.append_format(BOLD("({:.0f}%)"), target_speed * 100.0f);
+        run.Text(label_style, TinyString::from_format("({:.0f}%)", target_speed * 100.0f), text_flags);
     }
-    if (!text.empty())
-    {
-      ImU32 alt_color;
-      if (speed < 95.0f)
-        alt_color = IM_COL32(255, 100, 100, 255);
-      else if (speed > 105.0f)
-        alt_color = IM_COL32(100, 255, 100, 255);
-      else
-        alt_color = IM_COL32(255, 255, 255, 255);
-
-      DrawPerformanceStat(dl, position_y, fixed_font, fixed_font_size, FIXED_BOLD_WEIGHT, alt_color, rbound, text);
-      position_y += spacing;
-    }
-
-    if (g_gpu_settings.display_show_gpu_stats)
-    {
-      gpu->GetStatsString(text);
-      DrawPerformanceStat(dl, position_y, fixed_font, fixed_font_size, FIXED_BOLD_WEIGHT, 0, rbound, text);
-      position_y += spacing;
-
-      gpu->GetMemoryStatsString(text);
-      DrawPerformanceStat(dl, position_y, fixed_font, fixed_font_size, FIXED_BOLD_WEIGHT, 0, rbound, text);
-      position_y += spacing;
-    }
+    if (only_line)
+      panel.left = panel.right - std::ceil(run.GetWidth());
+    DrawPanelRow(panel, run, OSDScale(18.0f));
   }
+
+  if (g_gpu_settings.display_show_frame_number || g_gpu_settings.display_show_resolution)
+    BeginPanelGroup(panel);
 
   if (g_gpu_settings.display_show_resolution)
   {
     const u32 resolution_scale = gpu->GetResolutionScale();
-    const bool pgxp = gpu->IsUsingHardwareBackend() && g_gpu_settings.gpu_pgxp_enable;
     const auto [display_width, display_height] = GPU::GetFullDisplayResolution(); // NOTE: Racey read.
-    const bool interlaced = GPU::IsInterlacedDisplayEnabled();
-    const bool progressive_forced = GPU::IsProgressiveDisplayScanForced();
     const bool pal = GPU::IsInPALMode();
-    text.format("{}x{} " BOLD("{} {}") DOT_SEP "{}x " BOLD("IR") "{}", display_width * resolution_scale,
-                display_height * resolution_scale, pal ? "PAL" : "NTSC",
-                interlaced ? "Interlaced" : (progressive_forced ? "Forced-Progressive" : "Progressive"),
-                resolution_scale, pgxp ? DOT_SEP BOLD("PGXP") : "");
-    DrawPerformanceStat(dl, position_y, fixed_font, fixed_font_size, FIXED_BOLD_WEIGHT, 0, rbound, text);
-    position_y += spacing;
-  }
+    const char* scan_mode;
+    if (GPU::IsInterlacedDisplayEnabled())
+      scan_mode = pal ? "PAL 576i" : "NTSC 480i";
+    else if (GPU::IsProgressiveDisplayScanForced())
+      scan_mode = pal ? "PAL 576p" : "NTSC 480p";
+    else
+      scan_mode = pal ? "PAL 288p" : "NTSC 240p";
 
-  if (!paused)
-  {
-    if (g_gpu_settings.display_show_latency_stats)
-    {
-      System::FormatLatencyStats(text);
-      DrawPerformanceStat(dl, position_y, fixed_font, fixed_font_size, FIXED_BOLD_WEIGHT, 0, rbound, text);
-      position_y += spacing;
-    }
-
-    if (g_gpu_settings.display_show_cpu_usage)
-    {
-      text.format(" {:.2f}ms " BOLD("Min") DOT_SEP "{:.2f}ms " BOLD("Avg") DOT_SEP "{:.2f}ms " BOLD("Max"),
-                  PerformanceCounters::GetMinimumFrameTime(), PerformanceCounters::GetAverageFrameTime(),
-                  PerformanceCounters::GetMaximumFrameTime());
-      DrawPerformanceStat(dl, position_y, fixed_font, fixed_font_size, FIXED_BOLD_WEIGHT, 0, rbound, text);
-      position_y += spacing;
-
-      if (g_settings.cpu_overclock_active || CPU::g_state.using_interpreter ||
-          g_settings.cpu_execution_mode != CPUExecutionMode::Recompiler || g_settings.cpu_recompiler_icache ||
-          g_settings.cpu_recompiler_memory_exceptions)
-      {
-        bool first = true;
-        text.assign("\x02"
-                    "CPU[");
-        if (g_settings.cpu_overclock_active)
-        {
-          text.append_format("{}", g_settings.GetCPUOverclockPercent());
-          first = false;
-        }
-        if (CPU::g_state.using_interpreter)
-        {
-          text.append_format("{}{}", first ? "" : "/", "I");
-        }
-        else if (g_settings.cpu_execution_mode == CPUExecutionMode::CachedInterpreter)
-        {
-          text.append_format("{}{}", first ? "" : "/", "CI");
-        }
-        else
-        {
-          if (g_settings.cpu_recompiler_icache)
-          {
-            text.append_format("{}{}", first ? "" : "/", "IC");
-            first = false;
-          }
-          if (g_settings.cpu_recompiler_memory_exceptions)
-            text.append_format("{}{}", first ? "" : "/", "ME");
-        }
-
-        text.append("]:\x01 ");
-      }
-      else
-      {
-        text.assign(BOLD("CPU:") " ");
-      }
-      FormatProcessorStat(text, PerformanceCounters::GetCoreThreadUsage(),
-                          PerformanceCounters::GetCoreThreadAverageTime());
-      DrawPerformanceStat(dl, position_y, fixed_font, fixed_font_size, FIXED_BOLD_WEIGHT, 0, rbound, text);
-      position_y += spacing;
-
-      if (g_gpu_settings.gpu_use_thread)
-      {
-        text.assign(BOLD("RNDR:") " ");
-        FormatProcessorStat(text, PerformanceCounters::GetVideoThreadUsage(),
-                            PerformanceCounters::GetVideoThreadAverageTime());
-        DrawPerformanceStat(dl, position_y, fixed_font, fixed_font_size, FIXED_BOLD_WEIGHT, 0, rbound, text);
-        position_y += spacing;
-      }
-
-      if (MediaCapture* cap = System::GetMediaCapture())
-      {
-        text.assign(BOLD("CAP:") " ");
-        FormatProcessorStat(text, cap->GetCaptureThreadUsage(), cap->GetCaptureThreadTime());
-        DrawPerformanceStat(dl, position_y, fixed_font, fixed_font_size, FIXED_BOLD_WEIGHT, 0, rbound, text);
-        position_y += spacing;
-      }
-    }
-
-    if (g_gpu_settings.display_show_gpu_usage && g_gpu_device->IsGPUTimingEnabled())
-    {
-      text.assign(BOLD("GPU:") " ");
-      FormatProcessorStat(text, PerformanceCounters::GetGPUUsage(), PerformanceCounters::GetGPUAverageTime());
-      DrawPerformanceStat(dl, position_y, fixed_font, fixed_font_size, FIXED_BOLD_WEIGHT, 0, rbound, text);
-      position_y += spacing;
-    }
+    FullscreenUI::InlineRun run(panel.char_width, panel.font);
+    run.TextFmt(panel.label_style, "{}{} {}", GPUDevice::RenderAPIToString(g_gpu_device->GetRenderAPI()),
+                g_gpu_settings.gpu_use_thread ? "-MT" : "", gpu->IsUsingHardwareBackend() ? "HW" : "SW");
+    run.Fill();
+    run.TextFmt(panel.value_style, "{}x", resolution_scale);
+    run.Fill();
+    run.Text(panel.label_style, scan_mode);
+    run.Fill();
+    run.TextFmt(panel.value_style, "{}x{}", display_width * resolution_scale, display_height * resolution_scale);
+    DrawPanelRow(panel, run, panel.row_height);
   }
 
   if (g_gpu_settings.display_show_frame_number)
   {
-    gpu->GetFrameNumberString(text);
-    DrawPerformanceStat(dl, position_y, fixed_font, fixed_font_size, FIXED_BOLD_WEIGHT, 0, rbound, text);
-    position_y += spacing;
-    text.clear();
+    PerformanceStatList stats;
+    gpu->GetFrameNumberStats(stats);
+    DrawPanelStats(panel, stats);
   }
 
-  if (!paused && g_gpu_settings.display_show_frame_times)
-    DrawFrameTimeOverlay(position_y, scale, margin, spacing);
+  if (!paused)
+  {
+    DrawPanelProcessors(panel);
+
+    if (g_gpu_settings.display_show_latency_stats)
+    {
+      PerformanceStatList stats;
+      System::GetLatencyStats(stats);
+      BeginPanelGroup(panel);
+      DrawPanelStats(panel, stats);
+    }
+
+    if (g_gpu_settings.display_show_gpu_stats)
+    {
+      PerformanceStatList stats;
+      gpu->GetStats(stats);
+      BeginPanelGroup(panel);
+      DrawPanelStats(panel, stats, 3);
+    }
+
+    if (g_gpu_settings.display_show_frame_times)
+      DrawPanelFrameTimes(panel);
+  }
+
+  if (panel.position_y != panel.top)
+  {
+    const float bottom = panel.position_y + padding.y;
+    if (!only_line)
+    {
+      dl->ChannelsSetCurrent(0);
+      dl->AddRectFilled(ImVec2(panel.left - padding.x, position_y), ImVec2(rbound, bottom), PANEL_BACKGROUND_COLOR,
+                        OSDScale(10.0f));
+    }
+    position_y = bottom + spacing;
+  }
+  dl->ChannelsMerge();
 
   if (g_gpu_settings.display_show_status_indicators)
-    DrawStatusIndicators(dl, position_y, ui_font, status_size, rbound, text, paused);
-
-#undef DOT_SEP
-#undef COLOR
-#undef BOLD
+  {
+    SmallString text;
+    DrawStatusIndicators(dl, position_y, ImGuiManager::GetTextFont(), std::ceil(50.0f * scale), rbound, text, paused);
+  }
 }
 
 void ImGuiManager::DrawEnhancementsOverlay(const GPUBackend* gpu)
@@ -696,89 +783,6 @@ void ImGuiManager::DrawMediaCaptureOverlay(float& position_y, float scale, float
               IM_COL32(255, 255, 255, 255), text_msg.c_str(), text_msg.end_ptr());
 
   position_y += box_size.y + spacing;
-}
-
-void ImGuiManager::DrawFrameTimeOverlay(float& position_y, float scale, float margin, float spacing)
-{
-  constexpr ImU32 text_color = IM_COL32(240, 240, 240, 255);
-  constexpr ImU32 line_color = IM_COL32(240, 240, 240, 255);
-  const float shadow_offset = OSDScale(1.0f);
-  const float font_size = OSDScale(13.0f);
-  static constexpr ImFont*& font = FullscreenUI::UIStyle.Font;
-  static constexpr const float& font_weight = FullscreenUI::UIStyle.BoldFontWeight;
-
-  const ImVec2 window_padding = ImVec2(OSDScale(8.0f), OSDScale(4.0f));
-  const ImVec2 window_size = ImVec2(OSDScale(200.0f), OSDScale(40.0f));
-  const ImVec2 padded_window_size = window_size + (window_padding * 2.0f);
-  ImGui::SetNextWindowSize(padded_window_size);
-  ImGui::SetNextWindowPos(ImVec2(ImGui::GetIO().DisplaySize.x - margin - padded_window_size.x, position_y));
-  ImGui::PushStyleColor(ImGuiCol_WindowBg, ImVec4(0.0f, 0.0f, 0.0f, 0.25f));
-  ImGui::PushStyleColor(ImGuiCol_FrameBg, ImVec4(0.0f, 0.0f, 0.0f, 0.0f));
-  ImGui::PushStyleColor(ImGuiCol_PlotLines, line_color);
-  ImGui::PushStyleVar(ImGuiStyleVar_WindowRounding, OSDScale(8.0f));
-  ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, window_padding);
-  ImGui::PushStyleVar(ImGuiStyleVar_WindowBorderSize, 0.0f);
-  ImGui::PushStyleVar(ImGuiStyleVar_FramePadding, ImVec2(0.0f, 0.0f));
-  ImGui::PushStyleVar(ImGuiStyleVar_FrameBorderSize, 0.0f);
-  if (ImGui::Begin("##frame_times", nullptr,
-                   ImGuiWindowFlags_NoDecoration | ImGuiWindowFlags_NoInputs | ImGuiWindowFlags_NoFocusOnAppearing))
-  {
-    // LLVM likes to unroll this... whatever.
-    float min, max;
-    {
-      const PerformanceCounters::FrameTimeHistory& history = PerformanceCounters::GetFrameTimeHistory();
-      static_assert((PerformanceCounters::NUM_FRAME_TIME_SAMPLES % 4) == 0);
-      GSVector4 vmin = GSVector4::load<true>(history.data());
-      GSVector4 vmax = vmin;
-      for (size_t i = 4; i < history.size(); i += 4)
-      {
-        const GSVector4 v = GSVector4::load<true>(&history[i]);
-        vmin = vmin.min(v);
-        vmax = vmax.max(v);
-      }
-
-      min = vmin.minv();
-      max = vmax.maxv();
-    }
-
-    // add a little bit of space either side, so we're not constantly resizing
-    if ((max - min) < 4.0f)
-    {
-      min = min - std::fmod(min, 1.0f);
-      max = max - std::fmod(max, 1.0f) + 1.0f;
-      min = std::max(min - 2.0f, 0.0f);
-      max += 2.0f;
-    }
-
-    ImGui::PlotEx(
-      ImGuiPlotType_Lines, "##frame_times",
-      [](void*, int idx) -> float {
-        return PerformanceCounters::GetFrameTimeHistory()[((PerformanceCounters::GetFrameTimeHistoryPos() + idx) %
-                                                           PerformanceCounters::NUM_FRAME_TIME_SAMPLES)];
-      },
-      nullptr, PerformanceCounters::NUM_FRAME_TIME_SAMPLES, 0, nullptr, min, max, window_size);
-
-    ImGuiWindow* const win = ImGui::GetCurrentWindow();
-    ImDrawList* const win_dl = win->DrawList;
-
-    TinyString text;
-    text.format("{:.0f} ms", max);
-    ImVec2 text_size = font->CalcTextSizeA(font_size, -1.0f, FLT_MAX, 0.0f, IMSTR_START_END(text));
-    FullscreenUI::RenderShadowedTextClipped(win_dl, font, font_size, font_weight, win->WorkRect.Min, win->WorkRect.Max,
-                                            text_color, text, &text_size, ImVec2(1.0f, 0.0f), 0.0f, &win->WorkRect,
-                                            shadow_offset);
-
-    text.format("{:.0f} ms", min);
-    text_size = font->CalcTextSizeA(font_size, -1.0f, FLT_MAX, 0.0f, text.c_str(), text.end_ptr());
-    FullscreenUI::RenderShadowedTextClipped(win_dl, font, font_size, font_weight, win->WorkRect.Min, win->WorkRect.Max,
-                                            text_color, text, &text_size, ImVec2(1.0f, 1.0f), 0.0f, &win->WorkRect,
-                                            shadow_offset);
-  }
-  ImGui::End();
-  ImGui::PopStyleVar(5);
-  ImGui::PopStyleColor(3);
-
-  position_y += padded_window_size.y + spacing;
 }
 
 void ImGuiManager::UpdateInputOverlay()

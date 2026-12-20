@@ -60,7 +60,12 @@ struct State
   float accumulated_gpu_time;
   float gpu_usage;
 
-  alignas(VECTOR_ALIGNMENT) FrameTimeHistory frame_time_history;
+  u32 game_frame_number;
+  float game_frame_time;
+  float game_fps;
+
+  FrameTimeHistory frame_time_history;
+  FrameTimeHistory game_fps_history;
   u32 frame_time_history_pos;
 };
 
@@ -137,6 +142,11 @@ const PerformanceCounters::FrameTimeHistory& PerformanceCounters::GetFrameTimeHi
   return s_state.frame_time_history;
 }
 
+const PerformanceCounters::FrameTimeHistory& PerformanceCounters::GetGameFPSHistory()
+{
+  return s_state.game_fps_history;
+}
+
 u32 PerformanceCounters::GetFrameTimeHistoryPos()
 {
   return s_state.frame_time_history_pos;
@@ -173,6 +183,8 @@ void PerformanceCounters::Update(GPUBackend* gpu, u32 frame_number, u32 internal
     s_state.last_update_time = now_ticks;
     s_state.last_frame_number = frame_number;
     s_state.last_internal_frame_number = internal_frame_number;
+    s_state.game_frame_number = internal_frame_number;
+    s_state.game_frame_time = 0.0f;
     s_state.last_core_thread_time = Host::GetCoreThreadHandle().GetCPUTime();
     s_state.last_video_thread_time = VideoThread::GetThreadHandle().GetCPUTime();
     return;
@@ -184,7 +196,23 @@ void PerformanceCounters::Update(GPUBackend* gpu, u32 frame_number, u32 internal
   s_state.average_frame_time_accumulator += frame_time;
   s_state.maximum_frame_time_accumulator = std::max(s_state.maximum_frame_time_accumulator, frame_time);
   s_state.frame_time_samples++;
+
+  // If the game frame is still being displayed, only lower the FPS once it's been longer than the previous frame.
+  s_state.game_frame_time += frame_time;
+  const u32 new_game_frames = internal_frame_number - std::exchange(s_state.game_frame_number, internal_frame_number);
+  const float game_fps = (static_cast<float>(std::max(new_game_frames, 1u)) * 1000.0f) / s_state.game_frame_time;
+  if (new_game_frames > 0)
+  {
+    s_state.game_fps = game_fps;
+    s_state.game_frame_time = 0.0f;
+  }
+  else if (s_state.game_fps == 0.0f || game_fps < s_state.game_fps)
+  {
+    s_state.game_fps = game_fps;
+  }
+
   s_state.frame_time_history[s_state.frame_time_history_pos] = frame_time;
+  s_state.game_fps_history[s_state.frame_time_history_pos] = s_state.game_fps;
   s_state.frame_time_history_pos = (s_state.frame_time_history_pos + 1) % NUM_FRAME_TIME_SAMPLES;
 
   // update fps counter
