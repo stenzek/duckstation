@@ -53,7 +53,7 @@ static constexpr GPUTextureFormat VRAM_DS_DEPTH_FORMAT = GPUTextureFormat::D32F;
 static constexpr GPUTextureFormat VRAM_DS_COLOR_FORMAT = GPUTextureFormat::R32F;
 
 // Limit on the number of polygons that PGXP depth bias accumulates over.
-static constexpr s32 MAX_PGXP_DEPTH_DRAW_INDEX = 2048;
+static constexpr u16 MAX_PGXP_DEPTH_DRAW_INDEX = 2048;
 
 #if defined(_DEBUG) || defined(_DEVEL)
 
@@ -629,6 +629,9 @@ bool GPU_HW::UpdateSettings(const GPUSettings& old_settings, Error* error)
   {
     m_pgxp_depth_buffer = g_gpu_settings.UsingPGXPDepthBuffer();
     m_batch.use_depth_buffer = false;
+
+    // Counter has a different range in each mode, and the depth buffer is going to be recreated.
+    m_current_depth = 1;
   }
 
   CheckSettings();
@@ -3438,7 +3441,8 @@ void GPU_HW::DrawPrecisePolygon(const GPUBackendDrawPrecisePolygonCommand* cmd)
                                 ComputePolygonAverageZ(vertices[0].w, vertices[1].w, vertices[2].w, vertices[3].w) :
                                 ComputePolygonAverageZ(vertices[0].w, vertices[1].w, vertices[2].w);
       CheckForDepthClear(cmd, average_z);
-      m_current_depth = std::min(m_current_depth + 1, MAX_PGXP_DEPTH_DRAW_INDEX);
+      if (m_current_depth < MAX_PGXP_DEPTH_DRAW_INDEX)
+        m_current_depth++;
     }
 
     FinishPolygonDraw(cmd, vertices, num_vertices, true, is_3d, clamped_draw_rect_012, clamped_draw_rect_123);
@@ -4065,7 +4069,11 @@ void GPU_HW::UpdateVRAM(u32 x, u32 y, u32 width, u32 height, const void* data, b
   {
     // set new vertex counter since we want this to take into consideration previous masked pixels
     if (!m_pgxp_depth_buffer)
+    {
+      if (m_current_depth >= MAX_BATCH_VERTEX_COUNTER_IDS)
+        ResetBatchVertexDepth();
       m_current_depth++;
+    }
   }
   else
   {
@@ -4361,12 +4369,6 @@ void GPU_HW::CopyVRAM(u32 src_x, u32 src_y, u32 dst_x, u32 dst_y, u32 width, u32
       AddWrittenRectangle(dst_bounds);
     else
       AddUnclampedDrawnRectangle(dst_bounds);
-  }
-
-  if (check_mask && !m_pgxp_depth_buffer)
-  {
-    // set new vertex counter since we want this to take into consideration previous masked pixels
-    m_current_depth++;
   }
 
   g_gpu_device->CopyTextureRegion(m_vram_texture.get(), dst_x * m_resolution_scale, dst_y * m_resolution_scale, 0, 0,

@@ -507,6 +507,19 @@ TEST_P(GPUHWDepth, MaskedCopiesExhaustDepth)
   RunAndCompare(commands, rng);
 }
 
+// Same for uploads. There's no draws after the rectangles, so only the uploads can notice that it has run out.
+TEST_P(GPUHWDepth, MaskedUploadsExhaustDepth)
+{
+  XorShift128PlusPlus rng(0xBCDE);
+  CommandList commands;
+  for (u32 i = 0; i < 65200; i++)
+    commands.Rectangle(1000, 500, 1, 1, i, false, true);
+  for (u32 i = 0; i < 1000; i++)
+    commands.Upload(rng.NextRange<u32>(0, 64), rng.NextRange<u32>(0, 64), 16, 16, false, true, rng);
+
+  RunAndCompare(commands, rng);
+}
+
 // Starting a render pass for each copy is very slow on mobile GPUs. Dino Crisis 2 does this when opening the menu.
 TEST_P(GPUHWDepth, OverlappingCopiesDoNotStartRenderPasses)
 {

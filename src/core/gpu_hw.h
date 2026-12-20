@@ -307,7 +307,7 @@ private:
   u16 m_batch_index_count = 0;
   u16 m_batch_vertex_space = 0;
   u16 m_batch_index_space = 0;
-  s32 m_current_depth = 0;
+  u16 m_current_depth = 0;
   float m_last_depth_z = 1.0f;
 
   u8 m_resolution_scale = 1;
