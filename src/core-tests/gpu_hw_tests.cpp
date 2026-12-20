@@ -408,12 +408,7 @@ TEST_P(GPUHW, RandomOperations)
   static constexpr u32 NUM_LISTS = 12;
   static constexpr u32 COMMANDS_PER_LIST = 20;
 
-  // Vertices are offset by half a pixel at 1x for texture interpolation, so MSAA blends the edges of rectangles.
-  const auto [api, mode, resolution_scale] = GetParam();
-  if (mode == MaskMode::DepthMSAA && resolution_scale == 1)
-    GTEST_SKIP() << "Rectangles don't match with MSAA at 1x.";
-
-  const bool unmasked_copies = (mode != MaskMode::Depth);
+  const bool unmasked_copies = (std::get<1>(GetParam()) != MaskMode::Depth);
   XorShift128PlusPlus rng(0x5678);
   for (u32 i = 0; i < NUM_LISTS; i++)
   {

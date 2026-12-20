@@ -282,7 +282,6 @@ bool GPU_HW::Initialize(bool upload_vram, Error* error)
   m_multisamples = Truncate8(std::min<u32>(g_gpu_settings.gpu_multisamples, g_gpu_device->GetMaxMultisamples()));
   m_texture_filtering = g_gpu_settings.gpu_texture_filter;
   m_sprite_texture_filtering = g_gpu_settings.gpu_sprite_texture_filter;
-  m_line_detect_mode = (m_resolution_scale > 1) ? g_gpu_settings.gpu_line_detect_mode : GPULineDetectMode::Disabled;
   m_downsample_mode = GetDownsampleMode(m_resolution_scale);
   m_wireframe_mode = g_gpu_settings.gpu_wireframe_mode;
   m_supports_dual_source_blend = features.dual_source_blend;
@@ -613,7 +612,6 @@ bool GPU_HW::UpdateSettings(const GPUSettings& old_settings, Error* error)
   m_multisamples = multisamples;
   m_texture_filtering = g_gpu_settings.gpu_texture_filter;
   m_sprite_texture_filtering = g_gpu_settings.gpu_sprite_texture_filter;
-  m_line_detect_mode = (m_resolution_scale > 1) ? g_gpu_settings.gpu_line_detect_mode : GPULineDetectMode::Disabled;
   m_downsample_mode = GetDownsampleMode(resolution_scale);
   m_wireframe_mode = g_gpu_settings.gpu_wireframe_mode;
   m_true_color = g_gpu_settings.IsUsingTrueColor();
@@ -823,6 +821,10 @@ void GPU_HW::CheckSettings()
       Host::RemoveKeyedOSDMessage("BoxDownsampleUnsupported");
     }
   }
+
+  // MSAA uses the upscaled shaders, see CompilePipelines(). Has to be after MSAA is potentially disabled above.
+  m_line_detect_mode = (m_resolution_scale > 1 || IsUsingMultisampling()) ? g_gpu_settings.gpu_line_detect_mode :
+                                                                            GPULineDetectMode::Disabled;
 }
 
 u32 GPU_HW::CalculateResolutionScale() const
@@ -1413,8 +1415,10 @@ bool GPU_HW::CompilePipelines(Error* error)
     batch_fragment_shaders.enumerate(destroy_shader);
   });
 
+  // The vertex offset for native resolution moves the edges of rectangles to the middle of pixels, which only partially
+  // covers them with MSAA. Use the upscaled shaders instead, which don't have the offset.
   GPU_HW_ShaderGen::BatchVertexShaderSelector vssel = {};
-  vssel.upscaled = upscaled;
+  vssel.upscaled = (upscaled || msaa);
   vssel.msaa = msaa;
   vssel.per_sample_shading = per_sample_shading;
   vssel.pgxp_depth = m_pgxp_depth_buffer;
@@ -1464,7 +1468,7 @@ bool GPU_HW::CompilePipelines(Error* error)
   }
 
   GPU_HW_ShaderGen::BatchFragmentShaderSelector fssel = {};
-  fssel.upscaled = upscaled;
+  fssel.upscaled = (upscaled || msaa);
   fssel.msaa = msaa;
   fssel.per_sample_shading = per_sample_shading;
   fssel.modulation_crop = modulation_crop;
@@ -3583,8 +3587,11 @@ ALWAYS_INLINE_RELEASE void GPU_HW::FinishPolygonDraw(const GPUBackendDrawCommand
                                                      const GSVector4i clamped_draw_rect_012,
                                                      const GSVector4i clamped_draw_rect_123)
 {
+  // MSAA uses the upscaled shaders, see CompilePipelines().
+  const bool native_texcoords = (m_resolution_scale == 1 && !IsUsingMultisampling());
+
   // Use PGXP to exclude primitives that are definitely 3D.
-  if (m_resolution_scale > 1 && !is_3d && cmd->quad_polygon)
+  if (!native_texcoords && !is_3d && cmd->quad_polygon)
     HandleFlippedQuadTextureCoordinates(cmd, vertices.data());
   else if (m_allow_sprite_mode)
     SetBatchSpriteMode(cmd, is_precise ? !is_3d : IsPossibleSpritePolygon(vertices.data()));
@@ -3606,7 +3613,7 @@ ALWAYS_INLINE_RELEASE void GPU_HW::FinishPolygonDraw(const GPUBackendDrawCommand
   // separately, so the shared vertices need to be duplicated if their offsets differ between the two halves.
   BatchVertex second_tri_vertices[2];
   bool split_quad = false;
-  if (m_resolution_scale == 1 && !clamp_uvs && cmd->texture_enable)
+  if (native_texcoords && !clamp_uvs && cmd->texture_enable)
   {
     ComputeNativeTexCoordOffsets(&vertices[0], &vertices[1], &vertices[2]);
     if (num_vertices == 4)
