@@ -692,8 +692,7 @@ void GameListModel::loadOrGenerateIcon(const GameList::Entry* ge)
             if (data.empty())
               return;
 
-            finish_load(data, std::move(path), std::move(serial), list, icon_size, icon_source, false, dpr,
-                        extension);
+            finish_load(data, std::move(path), std::move(serial), list, icon_size, icon_source, false, dpr, extension);
           });
       }
 
@@ -2549,11 +2548,55 @@ void GameListWidget::setViewMode(int stack_index)
     m_ui.scale->setValue(m_model->getIconSize() / GAME_ICON_SIZE_STEP);
   }
 
+  updateToolbarVisibility();
+
   // pause animation when list is not visible
   if (stack_index == VIEW_MODE_LIST)
     m_list_view->updateAnimatedGameIconDelegate();
   else if (prev_stack_index == VIEW_MODE_LIST)
     m_list_view->clearAnimatedGameIconDelegate();
+}
+
+static int GetToolbarWidgetWidth(const QWidget* widget)
+{
+  // Same as the layout, an explicit minimum overrides the hint.
+  const int minimum_width = widget->minimumWidth();
+  return (minimum_width > 0) ? minimum_width : widget->minimumSizeHint().width();
+}
+
+int GameListWidget::getMinimumToolbarWidth() const
+{
+  const QHBoxLayout* const layout = m_ui.horizontalLayout;
+  const QMargins margins = layout->contentsMargins();
+  int width = margins.left() + margins.right() - layout->spacing();
+  for (const QWidget* const button : {m_ui.viewGameList, m_ui.viewGameGrid, m_ui.mergeDiscSets,
+                                      m_ui.showLocalizedTitles, m_ui.iconSource, m_ui.showGridTitles})
+  {
+    if (!button->isHidden())
+      width += GetToolbarWidgetWidth(button) + layout->spacing();
+  }
+
+  return width;
+}
+
+QSize GameListWidget::minimumSizeHint() const
+{
+  // Don't include the slider/filters/search, otherwise the window can't be made small enough to hide them.
+  return QSize(std::max(getMinimumToolbarWidth(), m_ui.stack->minimumSizeHint().width()),
+               QWidget::minimumSizeHint().height());
+}
+
+void GameListWidget::updateToolbarVisibility()
+{
+  int space = width() - getMinimumToolbarWidth();
+
+  // Most important first, the last widgets in the list are the first to be hidden.
+  for (QWidget* const widget : std::initializer_list<QWidget*>{m_ui.searchText, m_ui.scale, m_ui.filterRegion,
+                                                               m_ui.filterType, m_ui.filterCategory})
+  {
+    space -= GetToolbarWidgetWidth(widget) + m_ui.horizontalLayout->spacing();
+    widget->setVisible(space >= 0);
+  }
 }
 
 void GameListWidget::showScaleToolTip()
@@ -2600,9 +2643,14 @@ bool GameListWidget::event(QEvent* e)
 {
   const QEvent::Type type = e->type();
   if (type == QEvent::Resize)
+  {
     updateBackground(false);
+    updateToolbarVisibility();
+  }
   else if (type == QEvent::DevicePixelRatioChange)
+  {
     m_model->setDevicePixelRatio(devicePixelRatio());
+  }
 
   return QWidget::event(e);
 }
