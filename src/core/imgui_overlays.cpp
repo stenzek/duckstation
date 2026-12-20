@@ -703,7 +703,8 @@ void ImGuiManager::DrawEnhancementsOverlay(const GPUBackend* gpu)
     stats.emplace_back("", TinyString("NTSC120"));
   if (g_settings.gpu_force_video_timing == ForceVideoTimingMode::PAL100)
     stats.emplace_back("", TinyString("PAL100"));
-  if (g_gpu_settings.gpu_texture_filter != GPUTextureFilter::Nearest)
+  if (g_gpu_settings.gpu_texture_filter != GPUTextureFilter::Nearest ||
+      g_gpu_settings.gpu_sprite_texture_filter != GPUTextureFilter::Nearest)
   {
     TinyString& value =
       stats.emplace_back("", TinyString(Settings::GetTextureFilterName(g_gpu_settings.gpu_texture_filter))).value;
