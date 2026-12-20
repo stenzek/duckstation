@@ -754,6 +754,38 @@ TEST_F(SPUHardwareTest, KeyOnOffReadsGeneratePendingSamples)
   }
 }
 
+TEST_F(SPUHardwareTest, ImmediateKeyOnOff)
+{
+  g_settings.spu_immediate_key_on_off = true;
+  for (u32 voice = 1; voice <= 3; voice++)
+  {
+    SPU::WriteRegister(voice * 0x10 + 0x06, 0x200);
+    SPU::WriteRegister(voice * 0x10 + 0x08, 0x000F);
+    SPU::WriteRegister(voice * 0x10 + 0x0A, 0x1FC0);
+  }
+
+  // Separate key ons within a sample all start, and show as in use before the first attack tick.
+  SPU::WriteRegister(0x188, 2);
+  SPU::WriteRegister(0x188, 4);
+  SPU::WriteRegister(0x188, 8);
+  EXPECT_EQ(SPU::ReadRegister(0x188), 0u);
+  for (u32 sample = 0; sample < 4; sample++)
+  {
+    for (u32 voice = 1; voice <= 3; voice++)
+      EXPECT_EQ(SPU::ReadRegister(voice * 0x10 + 0x0C), 1u) << voice;
+    RunSamples(1);
+  }
+
+  // Key off following key on within a sample stops the voice, instead of being applied first and leaving it on.
+  SPU::WriteRegister(0x188, 2);
+  SPU::WriteRegister(0x18C, 2);
+  SPU::WriteRegister(0x18C, 4);
+  RunSamples(64);
+  EXPECT_EQ(SPU::ReadRegister(0x1C), 0u);
+  EXPECT_EQ(SPU::ReadRegister(0x2C), 0u);
+  EXPECT_NE(SPU::ReadRegister(0x3C), 0u);
+}
+
 TEST_F(SPUHardwareTest, KeyOnClearsEndxWithFirstFetch)
 {
   // Set ENDX by playing the looping block, then release the voice.

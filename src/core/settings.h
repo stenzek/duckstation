@@ -375,6 +375,8 @@ struct Settings : public GPUSettings
   bool mdec_use_old_routines : 1 = false;
   bool mdec_disable_cdrom_speedup : 1 = false;
 
+  bool spu_immediate_key_on_off : 1 = false;
+
   bool pcdrv_enable : 1 = false;
   bool pcdrv_enable_writes : 1 = false;
   bool pcsx_expansion_region_enable : 1 = false;

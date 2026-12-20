@@ -5782,6 +5782,8 @@ void System::WarnAboutUnsafeSettings()
       append(TRANSLATE_SV("System", "VRAM write texture replacements disabled."));
     if (g_settings.mdec_use_old_routines)
       append(TRANSLATE_SV("System", "Use old MDEC routines disabled."));
+    if (g_settings.spu_immediate_key_on_off)
+      append(TRANSLATE_SV("System", "SPU immediate key on/off disabled."));
     if (g_settings.pio_device_type != PIODeviceType::None)
       append(TRANSLATE_SV("System", "PIO device removed."));
     if (g_settings.pcdrv_enable)
@@ -5846,6 +5848,9 @@ void System::WarnAboutUnsafeSettings()
     }
     if (g_settings.cpu_execution_mode == CPUExecutionMode::CachedInterpreter)
       append(TRANSLATE_SV("System", "Cached interpreter is being used, this may be incompatible with some games."));
+
+    if (g_settings.spu_immediate_key_on_off)
+      append(TRANSLATE_SV("System", "SPU immediate key on/off is enabled. This may break sound in some games."));
 
     // Always display TC warning.
     if (g_settings.gpu_texture_cache)

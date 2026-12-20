@@ -172,6 +172,7 @@ TEST(Cheats, ParseAndFormatCodeInfoOverrides)
                                             "DisableWidescreenRendering = true\n"
                                             "ForcePGXPPreserveProjectionPrecision = true\n"
                                             "ForceVSyncTimeoutScaling = true\n"
+                                            "ForceSPUImmediateKeyOnOff = true\n"
                                             "OverrideRAMSize = 8MBForced\n"
                                             "OverrideVRAMSize = 2MBForced\n"
                                             "DisallowForAchievements = true\n"
@@ -191,6 +192,7 @@ TEST(Cheats, ParseAndFormatCodeInfoOverrides)
   EXPECT_TRUE(code.disable_widescreen_rendering);
   EXPECT_TRUE(code.force_pgxp_preserve_projection_precision);
   EXPECT_TRUE(code.force_vsync_timeout_scaling);
+  EXPECT_TRUE(code.force_spu_immediate_key_on_off);
   EXPECT_EQ(code.override_ram_size, std::make_optional(CPURAMSize::Expanded8MBForced));
   EXPECT_EQ(code.override_vram_size, std::make_optional(GPUVRAMSize::Expanded2MBForced));
   EXPECT_TRUE(code.disallow_for_achievements);
@@ -474,6 +476,23 @@ TEST(Cheats, PGXPPreserveProjectionPrecisionOverride)
       }
     }
   }
+}
+
+TEST(Cheats, SPUImmediateKeyOnOffOverride)
+{
+  const Settings old_settings = g_settings;
+  const ScopedGuard restore_settings([&old_settings]() { g_settings = old_settings; });
+
+  Cheats::CodeMetadata metadata = MakeMetadata(Cheats::CodeType::Gameshark);
+  metadata.force_spu_immediate_key_on_off = true;
+  Error error;
+  std::unique_ptr<Cheats::CheatCode> code = Cheats::ParseCode(std::move(metadata), "80010000 0001\n", &error);
+  ASSERT_NE(code, nullptr) << error.GetDescription();
+  EXPECT_TRUE(code->HasAnySettingOverrides());
+
+  g_settings.spu_immediate_key_on_off = false;
+  code->ApplySettingOverrides();
+  EXPECT_TRUE(g_settings.spu_immediate_key_on_off);
 }
 
 TEST(Cheats, ForceFullRAMMappingAlias)

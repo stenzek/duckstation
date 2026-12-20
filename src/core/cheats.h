@@ -61,6 +61,7 @@ struct CodeMetadata
   bool disable_widescreen_rendering : 1 = false;
   bool force_pgxp_preserve_projection_precision : 1 = false;
   bool force_vsync_timeout_scaling : 1 = false;
+  bool force_spu_immediate_key_on_off : 1 = false;
   bool disallow_for_achievements : 1 = false;
   bool enable_with_pgxp : 1 = false;
   bool enable_with_pgxp_depth : 1 = false;

@@ -369,6 +369,7 @@ static GSVector2i ProcessReverb(GSVector2i input);
 static void InternalGeneratePendingSamples();
 template<bool Debug>
 static void Execute(void* param, TickCount ticks);
+static void ProcessImmediateKeyOnOff();
 static void UpdateEventInterval();
 static void RecomputeActiveVoiceMask();
 
@@ -1064,6 +1065,8 @@ void SPU::WriteRegister(u32 offset, u16 value)
       DEBUG_LOG("SPU key on low <- 0x{:04X}", value);
       GeneratePendingSamples();
       s_state.key_on_register = (s_state.key_on_register & 0xFFFF0000) | ZeroExtend32(value);
+      if (g_settings.spu_immediate_key_on_off)
+        ProcessImmediateKeyOnOff();
       UpdateEventInterval();
     }
     break;
@@ -1073,6 +1076,8 @@ void SPU::WriteRegister(u32 offset, u16 value)
       DEBUG_LOG("SPU key on high <- 0x{:04X}", value);
       GeneratePendingSamples();
       s_state.key_on_register = (s_state.key_on_register & 0x0000FFFF) | (ZeroExtend32(value) << 16);
+      if (g_settings.spu_immediate_key_on_off)
+        ProcessImmediateKeyOnOff();
       UpdateEventInterval();
     }
     break;
@@ -1082,6 +1087,8 @@ void SPU::WriteRegister(u32 offset, u16 value)
       DEBUG_LOG("SPU key off low <- 0x{:04X}", value);
       GeneratePendingSamples();
       s_state.key_off_register = (s_state.key_off_register & 0xFFFF0000) | ZeroExtend32(value);
+      if (g_settings.spu_immediate_key_on_off)
+        ProcessImmediateKeyOnOff();
     }
     break;
 
@@ -1090,6 +1097,8 @@ void SPU::WriteRegister(u32 offset, u16 value)
       DEBUG_LOG("SPU key off high <- 0x{:04X}", value);
       GeneratePendingSamples();
       s_state.key_off_register = (s_state.key_off_register & 0x0000FFFF) | (ZeroExtend32(value) << 16);
+      if (g_settings.spu_immediate_key_on_off)
+        ProcessImmediateKeyOnOff();
     }
     break;
 
@@ -2930,6 +2939,33 @@ void SPU::Execute(void* param, TickCount ticks)
   }
 
   UpdateEventInterval();
+}
+
+void SPU::ProcessImmediateKeyOnOff()
+{
+  u32 key_off_register = s_state.key_off_register;
+  s_state.key_off_register = 0;
+
+  u32 key_on_register = s_state.key_on_register;
+  s_state.key_on_register = 0;
+
+  for (u32 voice = 0; voice < NUM_VOICES; voice++)
+  {
+    if (key_off_register & 1u)
+      s_state.voices[voice].KeyOff();
+    key_off_register >>= 1;
+
+    if (key_on_register & 1u)
+    {
+      s_state.voices[voice].KeyOn();
+
+      // Games look for free voices by scanning for a volume of zero, which it would otherwise be until
+      // the first attack tick. One is inaudible.
+      s_state.voices[voice].regs.adsr_volume = 1;
+      s_state.active_voice_mask |= (1u << voice);
+    }
+    key_on_register >>= 1;
+  }
 }
 
 void SPU::UpdateEventInterval()

@@ -276,9 +276,10 @@ Cheats::CheatCode::~CheatCode() = default;
 bool Cheats::CheatCode::HasAnySettingOverrides() const
 {
   return (m_metadata.disable_widescreen_rendering || m_metadata.force_pgxp_preserve_projection_precision ||
-          m_metadata.force_vsync_timeout_scaling || m_metadata.override_ram_size.has_value() ||
-          m_metadata.override_vram_size.has_value() || m_metadata.override_aspect_ratio.has_value() ||
-          m_metadata.override_video_timing.has_value() || m_metadata.override_cpu_overclock.has_value());
+          m_metadata.force_vsync_timeout_scaling || m_metadata.force_spu_immediate_key_on_off ||
+          m_metadata.override_ram_size.has_value() || m_metadata.override_vram_size.has_value() ||
+          m_metadata.override_aspect_ratio.has_value() || m_metadata.override_video_timing.has_value() ||
+          m_metadata.override_cpu_overclock.has_value());
 }
 
 void Cheats::CheatCode::ApplySettingOverrides() const
@@ -315,6 +316,11 @@ void Cheats::CheatCode::ApplySettingOverrides() const
     DEV_LOG("Enabling idle timeout scaling from {} patch.", GetName());
     g_settings.cpu_idle_fast_forward = true;
     g_settings.cpu_idle_timeout_scale = true;
+  }
+  if (m_metadata.force_spu_immediate_key_on_off && !g_settings.spu_immediate_key_on_off)
+  {
+    DEV_LOG("Enabling SPU immediate key on/off from {} patch.", GetName());
+    g_settings.spu_immediate_key_on_off = true;
   }
   if (m_metadata.override_aspect_ratio.has_value() && g_settings.display_aspect_ratio == DisplayAspectRatio::Auto())
   {
@@ -705,6 +711,8 @@ std::string Cheats::FormatCodeForFile(const CodeInfo& code)
     fmt::format_to(appender, "ForcePGXPPreserveProjectionPrecision = true\n");
   if (code.force_vsync_timeout_scaling)
     fmt::format_to(appender, "ForceVSyncTimeoutScaling = true\n");
+  if (code.force_spu_immediate_key_on_off)
+    fmt::format_to(appender, "ForceSPUImmediateKeyOnOff = true\n");
   if (code.override_ram_size.has_value())
     fmt::format_to(appender, "OverrideRAMSize = {}\n", Settings::GetCPURAMSizeName(code.override_ram_size.value()));
   if (code.override_vram_size.has_value())
@@ -2066,6 +2074,10 @@ bool Cheats::ParseSettingOverride(CodeMetadata* metadata, const std::string_view
   else if (key == "ForceVSyncTimeoutScaling")
   {
     metadata->force_vsync_timeout_scaling = StringUtil::FromChars<bool>(value).value_or(false);
+  }
+  else if (key == "ForceSPUImmediateKeyOnOff")
+  {
+    metadata->force_spu_immediate_key_on_off = StringUtil::FromChars<bool>(value).value_or(false);
   }
   else if (key == "OverrideRAMSize")
   {

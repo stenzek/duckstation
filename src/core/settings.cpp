@@ -776,6 +776,7 @@ void Settings::Serialize(SettingsAccessor& intf)
   INT_SETTING(gpu_max_run_ahead_cycles, HACKS_SECTION_NAME, "GPUMaxRunAheadCycles", DEFAULT_GPU_MAX_RUN_AHEAD_CYCLES,
               SettingFlags::NoCopy);
   BOOL_SETTING(mdec_use_old_routines, HACKS_SECTION_NAME, "UseOldMDECRoutines", false, SettingFlags::NoCopy);
+  BOOL_SETTING(spu_immediate_key_on_off, HACKS_SECTION_NAME, "SPUImmediateKeyOnOff", false, SettingFlags::NoCopy);
   BOOL_SETTING(export_shared_memory, HACKS_SECTION_NAME, "ExportSharedMemory", false, SettingFlags::NoCopy);
 
   BOOL_SETTING(pcsx_expansion_region_enable, DEBUG_SECTION_NAME, "PCSXExpansionRegion", false, SettingFlags::NoCopy);
@@ -1097,6 +1098,7 @@ void Settings::ApplySettingRestrictions()
     apply_compatibility_settings = true;
     texture_replacements.enable_vram_write_replacements = false;
     mdec_use_old_routines = false;
+    spu_immediate_key_on_off = false;
     bios_patch_fast_boot = false;
     bios_reset_spu_on_game_start = false;
     runahead_frames = 0;

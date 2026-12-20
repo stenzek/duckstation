@@ -138,6 +138,12 @@ GamePatchDetailsWidget::GamePatchDetailsWidget(const Cheats::CodeInfo& info, boo
     add_pill(u":/icons/monochrome/svg/timer-line.svg"_s, tr("Enables Idle Timeout Scaling"),
              tr("Enables idle fast forwarding and idle timeout scaling when enabled."));
   }
+  if (info.force_spu_immediate_key_on_off)
+  {
+    add_pill(
+      u":/icons/monochrome/svg/volume-up-line.svg"_s, tr("Enables Immediate Key On/Off"),
+      tr("Starts and stops SPU voices immediately when enabled, which can fix missing sounds when overclocking."));
+  }
   if (!info.exclusive_group.empty())
   {
     add_pill(u":/icons/monochrome/svg/swap-line.svg"_s, QString::fromStdString(info.exclusive_group),

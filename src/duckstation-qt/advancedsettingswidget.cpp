@@ -38,6 +38,8 @@ AdvancedSettingsWidget::AdvancedSettingsWidget(SettingsWindow* dialog, QWidget* 
                                                false);
   SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.autoEnablePatches, Settings::INTERFACE_SECTION_NAME,
                                                "AutoEnablePatches", true);
+  SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.spuImmediateKeyOnOff, Settings::HACKS_SECTION_NAME,
+                                               "SPUImmediateKeyOnOff", false);
   SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.allowBootingWithoutSubchannel, Settings::CDROM_SECTION_NAME,
                                                "AllowBootingWithoutSBIFile", false);
 
@@ -51,6 +53,10 @@ AdvancedSettingsWidget::AdvancedSettingsWidget(SettingsWindow* dialog, QWidget* 
     m_ui.autoEnablePatches, tr("Auto-Enable Patches"), tr("Checked"),
     tr("Automatically enables game patches made for enhancements such as PGXP and widescreen rendering, when available "
        "and the enhancement is in use."));
+  dialog->registerWidgetHelp(
+    m_ui.spuImmediateKeyOnOff, tr("SPU Immediate Key On/Off"), tr("Unchecked"),
+    tr("Starts and stops voices as soon as the game requests it, instead of on the next audio sample. Can fix missing "
+       "or stuck sounds when overclocking, but may break sound in other games."));
   dialog->registerWidgetHelp(
     m_ui.allowBootingWithoutSubchannel, tr("Allow Booting Without Subchannel"), tr("Unchecked"),
     tr("Allows booting libcrypt-protected games without the required subchannel data, such as an SBI file. These games "
