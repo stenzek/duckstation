@@ -31,8 +31,8 @@
 #include <vector>
 
 // Compares the hardware renderer against the software renderer, by giving both the same commands. Only covers
-// operations which should match exactly at any resolution scale, i.e. VRAM fills/uploads/copies, and flat shaded
-// rectangles.
+// operations which should match exactly at any resolution scale, i.e. VRAM fills/uploads/copies, and flat or
+// textured rectangles.
 
 namespace {
 
@@ -125,6 +125,29 @@ public:
     cmd.color = color;
     cmd.set_mask_while_drawing = set_mask;
     cmd.check_mask_before_draw = check_mask;
+  }
+
+  void UpdateCLUT(GPUTexturePaletteReg palette, bool clut_is_8bit)
+  {
+    GPUBackendUpdateCLUTCommand& cmd = Add<GPUBackendUpdateCLUTCommand>(VideoThreadCommandType::UpdateCLUT);
+    cmd.reg = palette;
+    cmd.clut_is_8bit = clut_is_8bit;
+  }
+
+  void TexturedRectangle(s32 x, s32 y, u32 width, u32 height, u16 texcoord, GPUDrawModeReg draw_mode,
+                         GPUTexturePaletteReg palette)
+  {
+    GPUBackendDrawRectangleCommand& cmd = Add<GPUBackendDrawRectangleCommand>(VideoThreadCommandType::DrawRectangle);
+    cmd.x = x;
+    cmd.y = y;
+    cmd.width = static_cast<u16>(width);
+    cmd.height = static_cast<u16>(height);
+    cmd.texcoord = texcoord;
+    cmd.texture_enable = true;
+    cmd.raw_texture_enable = true;
+    cmd.draw_mode = draw_mode;
+    cmd.palette = palette;
+    cmd.window = {{0xFF, 0xFF, 0x00, 0x00}};
   }
 
 private:
@@ -416,6 +439,48 @@ TEST_P(GPUHW, RandomOperations)
     CommandList commands;
     AddRandomCommands(commands, COMMANDS_PER_LIST, unmasked_copies, rng);
     RunAndCompare(commands, rng);
+  }
+}
+
+TEST_P(GPUHW, TexturedRectangles)
+{
+  static constexpr u32 NUM_RECTANGLES = 40;
+
+  // Texture page is at 0,0 with the palette below it, nothing draws over them.
+  GPUTexturePaletteReg palette = {};
+  palette.y = 500;
+
+  XorShift128PlusPlus rng(0x2468);
+  for (const GPUTextureMode texture_mode :
+       {GPUTextureMode::Palette4Bit, GPUTextureMode::Palette8Bit, GPUTextureMode::Direct16Bit})
+  {
+    for (const bool flip_x : {false, true})
+    {
+      for (const bool flip_y : {false, true})
+      {
+        SCOPED_TRACE(::testing::Message() << "Texture mode " << static_cast<u32>(texture_mode) << ", flip x " << flip_x
+                                          << ", flip y " << flip_y);
+        GPUDrawModeReg draw_mode = {};
+        draw_mode.texture_mode = texture_mode;
+        draw_mode.texture_x_flip = flip_x;
+        draw_mode.texture_y_flip = flip_y;
+
+        CommandList commands;
+        if (draw_mode.IsUsingPalette())
+          commands.UpdateCLUT(palette, texture_mode == GPUTextureMode::Palette8Bit);
+
+        // Some of these are larger than the texture page, or go past the end of it, so the texture repeats.
+        for (u32 i = 0; i < NUM_RECTANGLES; i++)
+        {
+          const s32 x = rng.NextRange<s32>(256, 700);
+          const s32 y = rng.NextRange<s32>(0, 200);
+          const u32 width = rng.NextRange<u32>(1, 301);
+          const u32 height = rng.NextRange<u32>(1, 301);
+          commands.TexturedRectangle(x, y, width, height, static_cast<u16>(rng.Next()), draw_mode, palette);
+        }
+        RunAndCompare(commands, rng);
+      }
+    }
   }
 }
 

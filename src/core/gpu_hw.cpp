@@ -2956,6 +2956,10 @@ void GPU_HW::ComputePolygonUVLimits(const GPUBackendDrawCommand* cmd, BatchVerte
     max = max.max_u16(v3);
   }
 
+  // The highest coordinate is assumed to be at the exclusive edge. This is wrong for flipped quads at native
+  // resolution, where it's the first texel drawn, so the first column/row repeats the next one. Above native,
+  // HandleFlippedQuadTextureCoordinates() takes care of it. Only happens when clamping UVs at 1x without MSAA, i.e.
+  // with PGXP or texture filtering, so it's not worth handling.
   u32 min_u = min.extract16<0>();
   u32 min_v = min.extract16<1>();
   u32 max_u = max.extract16<0>();
@@ -3289,6 +3293,12 @@ void GPU_HW::DrawSprite(const GPUBackendDrawRectangleCommand* cmd)
   const u32 rectangle_width = cmd->width;
   const u32 rectangle_height = cmd->height;
 
+  // Flipped coordinates start from the far edge of the first texel, except at native resolution, where the vertex
+  // offset means that they're sampled at the vertex position. MSAA uses the upscaled shaders, see CompilePipelines().
+  const bool native_texcoords = (m_resolution_scale == 1 && !IsUsingMultisampling());
+  const u32 native_flip_offset_x = BoolToUInt32(native_texcoords && flip_x);
+  const u32 native_flip_offset_y = BoolToUInt32(native_texcoords && flip_y);
+
   // Split the rectangle into multiple quads if it's greater than 256x256, as the texture page should repeat.
   u32 tex_top = orig_tex_top;
   for (u32 y_offset = 0; y_offset < rectangle_height;)
@@ -3322,19 +3332,15 @@ void GPU_HW::DrawSprite(const GPUBackendDrawRectangleCommand* cmd)
                                                static_cast<s32>(max_u), static_cast<s32>(max_v)));
       }
 
+      const u16 start_u = Truncate16(tex_start_x - native_flip_offset_x);
+      const u16 start_v = Truncate16(tex_start_y - native_flip_offset_y);
+      const u16 end_u = Truncate16(tex_right - native_flip_offset_x);
+      const u16 end_v = Truncate16(tex_bottom - native_flip_offset_y);
       const u32 base_vertex = m_batch_vertex_count;
-      (m_batch_vertex_ptr++)
-        ->Set(quad_start_x, quad_start_y, depth, 1.0f, color, texpage, Truncate16(tex_start_x), Truncate16(tex_start_y),
-              uv_limits);
-      (m_batch_vertex_ptr++)
-        ->Set(quad_end_x, quad_start_y, depth, 1.0f, color, texpage, Truncate16(tex_right), Truncate16(tex_start_y),
-              uv_limits);
-      (m_batch_vertex_ptr++)
-        ->Set(quad_start_x, quad_end_y, depth, 1.0f, color, texpage, Truncate16(tex_start_x), Truncate16(tex_bottom),
-              uv_limits);
-      (m_batch_vertex_ptr++)
-        ->Set(quad_end_x, quad_end_y, depth, 1.0f, color, texpage, Truncate16(tex_right), Truncate16(tex_bottom),
-              uv_limits);
+      (m_batch_vertex_ptr++)->Set(quad_start_x, quad_start_y, depth, 1.0f, color, texpage, start_u, start_v, uv_limits);
+      (m_batch_vertex_ptr++)->Set(quad_end_x, quad_start_y, depth, 1.0f, color, texpage, end_u, start_v, uv_limits);
+      (m_batch_vertex_ptr++)->Set(quad_start_x, quad_end_y, depth, 1.0f, color, texpage, start_u, end_v, uv_limits);
+      (m_batch_vertex_ptr++)->Set(quad_end_x, quad_end_y, depth, 1.0f, color, texpage, end_u, end_v, uv_limits);
       m_batch_vertex_count += 4;
       m_batch_vertex_space -= 4;
 
