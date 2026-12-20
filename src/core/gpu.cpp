@@ -3604,11 +3604,11 @@ TickCount GPU::GetQuadTextureCacheTicks(GSVector2i v0, GSVector2i v1, GSVector2i
     return 0;
 
   // The 2KB cache has 256 direct-mapped entries of 8 bytes, which hold 16, 8 or 4 texels. They are arranged as
-  // blocks of 4x64 entries (64x64 texels at 4bpp, 32x64 at 8bpp) or 8x32 entries (32x32 texels at 15bpp).
+  // blocks of 4x64 entries (64x64 texels at 4bpp) or 8x32 entries (64x32 texels at 8bpp, 32x32 at 15bpp).
   const GPUTextureMode mode = s_locals.draw_mode_reg.texture_mode;
   const u32 texel_shift = (mode == GPUTextureMode::Palette4Bit) ? 4 : ((mode == GPUTextureMode::Palette8Bit) ? 3 : 2);
-  const u32 block_columns = (texel_shift == 2) ? 8 : 4;
-  const u32 block_rows = (texel_shift == 2) ? 32 : 64;
+  const u32 block_columns = (texel_shift == 4) ? 4 : 8;
+  const u32 block_rows = (texel_shift == 4) ? 64 : 32;
 
   // Texels sampled at the visible edges, interpolated from the vertices with the rasterizer's half-texel bias.
   const s32 u0 = t0 & 0xFF, du = static_cast<s32>(tx & 0xFF) - u0, tv0 = t0 >> 8, dv = static_cast<s32>(ty >> 8) - tv0;
@@ -3655,9 +3655,11 @@ TickCount GPU::GetQuadTextureCacheTicks(GSVector2i v0, GSVector2i v1, GSVector2i
   else
     return 0;
 
-  // Measured on the v2 GPU: each miss adds about 10 cycles to the cached cost, or 12 when the framebuffer is read.
+  // Measured on the v2 GPU: each miss adds about 10 cycles to the cached cost. When the framebuffer is read, that rises
+  // to 12 at 15bpp and 13 at 4bpp and 8bpp.
   const bool semi = (semitransparent || s_locals.GPUSTAT.check_mask_before_draw);
-  return static_cast<TickCount>(misses * (semi ? 12 : 10));
+  const u32 semi_miss_ticks = (texel_shift == 2) ? 12 : 13;
+  return static_cast<TickCount>(misses * (semi ? semi_miss_ticks : 10));
 }
 
 ALWAYS_INLINE_RELEASE void GPU::AddDrawRectangleTicks(const GSVector4i rect, bool textured, bool semitransparent)
@@ -3674,38 +3676,29 @@ ALWAYS_INLINE_RELEASE void GPU::AddDrawRectangleTicks(const GSVector4i rect, boo
   u32 eighths_per_row = (semi ? 64 : 16) + pixels_per_row * (semi ? 6 : 4);
   if (textured)
   {
-    // Texels missing the cache cost 1.25, 1.875 and 3 cycles per pixel in total at 4, 8 and 15 bits.
+    // Texels missing the cache cost 1.25, 1.875 and 3 cycles per pixel in total at 4, 8 and 15 bits, or 1.5, 2.25 and
+    // 3.5 cycles when semi-transparent. Sprites that fit in a cache block are assumed to be cached, as they are often
+    // repeated tiles. In larger sprites, texels a block apart evict each other, so all of them are charged as misses.
     switch (s_locals.draw_mode_reg.texture_mode)
     {
       case GPUTextureMode::Palette4Bit:
-        eighths_per_row += drawn_width * 6;
+        // Texture cache reload every 16 pixels, reads in 8 bytes. Cache blocks are 64x64 texels.
+        if (drawn_width > 64 || drawn_height > 64)
+          eighths_per_row += drawn_width * 6;
         break;
 
       case GPUTextureMode::Palette8Bit:
-      {
-        // Texture cache reload every 2 pixels, reads in 8 bytes (assuming 4x2). Cache only reloads if the
-        // draw width is greater than 128, otherwise the cache hits between rows.
-        if (drawn_width > 128)
-          eighths_per_row += drawn_width * 11;
-        else if ((drawn_width * drawn_height) > 2048)
-          eighths_per_row += ((drawn_width / 4) * (4 * (128 / drawn_width))) * 11 / 2;
-        else
-          eighths_per_row += drawn_width * 11 / 2;
-      }
-      break;
+        // Texture cache reload every 8 pixels, reads in 8 bytes. Cache blocks are 64x32 texels.
+        if (drawn_width > 64 || drawn_height > 32)
+          eighths_per_row += drawn_width * (semi ? 12 : 11);
+        break;
 
       case GPUTextureMode::Direct16Bit:
       case GPUTextureMode::Reserved_Direct16Bit:
-      {
-        // Same as above, except with 2x2 blocks instead of 4x2.
-        if (drawn_width > 128)
-          eighths_per_row += drawn_width * 20;
-        else if ((drawn_width * drawn_height) > 1024)
-          eighths_per_row += ((drawn_width / 4) * (8 * (128 / drawn_width))) * 5;
-        else
-          eighths_per_row += drawn_width * 5;
-      }
-      break;
+        // Same as above, except a reload every 4 pixels, and cache blocks are 32x32 texels.
+        if (drawn_width > 32 || drawn_height > 32)
+          eighths_per_row += drawn_width * (semi ? 22 : 20);
+        break;
 
         DefaultCaseIsUnreachable()
     }
@@ -4576,8 +4569,14 @@ void GPU::HandleCopyRectangleVRAMToVRAMCommand()
     GPUBackend::PushCommand(cmd);
   }
 
-  // Measured v2 GPU cost: 1.25 cycles per pixel, plus 21 cycles for each VRAM page opened, one per 128 pixels of a row.
-  AddCommandTicks(50 + 21 * height * ((width + 127) / 128) + (width * height * 5) / 4);
+  // Measured v2 GPU cost: 1.11 cycles per pixel, plus 24 cycles for each VRAM page opened, one per 128 pixels of a row.
+  AddCommandTicks(80 + 24 * height * ((width + VRAM_COPY_PIECE_WIDTH - 1) / VRAM_COPY_PIECE_WIDTH) +
+                  (width * height * 10) / 9);
+
+  // Checking the mask bit reads the destination too, which adds a quarter cycle per pixel.
+  if (s_locals.GPUSTAT.check_mask_before_draw)
+    AddCommandTicks((width * height) / 4);
+
   EndCommand();
 }
 
