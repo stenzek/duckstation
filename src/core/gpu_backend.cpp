@@ -816,12 +816,13 @@ void GPUBackend::RenderScreenshotToFile(std::string path, DisplayScreenshotMode 
     if (show_osd_message)
       osd_key = fmt::format("ScreenshotSaver_{}", path);
 
-    const bool internal_resolution = (mode != DisplayScreenshotMode::ScreenResolution);
+    // Post-processing requires that the size match the window.
+    const bool postfx = (mode == DisplayScreenshotMode::ScreenResolution && g_gpu_device->HasMainSwapChain());
     const bool apply_aspect_ratio = (mode != DisplayScreenshotMode::UncorrectedInternalResolution);
     Error error;
     Image image;
-    if (!VideoPresenter::RenderScreenshotToBuffer(size, GSVector4i::loadh(size), !internal_resolution,
-                                                  apply_aspect_ratio, &image, &error))
+    if (!VideoPresenter::RenderScreenshotToBuffer(size, GSVector4i::loadh(size), postfx, apply_aspect_ratio, &image,
+                                                  &error))
     {
       ERROR_LOG("Failed to render {}x{} screenshot: {}", size.x, size.y, error.GetDescription());
       if (show_osd_message)

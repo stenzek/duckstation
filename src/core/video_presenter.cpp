@@ -1917,7 +1917,7 @@ bool VideoPresenter::RenderScreenshotToBuffer(const GSVector2i& size, const GSVe
 GSVector2i VideoPresenter::CalculateScreenshotSize(DisplayScreenshotMode mode)
 {
   const GSVector2i window_size =
-    g_gpu_device->HasMainSwapChain() ? g_gpu_device->GetMainSwapChain()->GetSizeVec() : GSVector2i::cxpr(1, 1);
+    g_gpu_device->HasMainSwapChain() ? g_gpu_device->GetMainSwapChain()->GetSizeVec() : GSVector2i::cxpr(640, 480);
   if (s_locals.display_texture)
   {
     if (g_gpu_settings.gpu_show_vram)
