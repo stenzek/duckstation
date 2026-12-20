@@ -127,7 +127,7 @@ static void DrawPanelGraph(PerformancePanel& panel, const char* label, std::stri
 static void DrawStatusIndicators(ImDrawList* dl, float& position_y, ImFont* font, float size, float rbounds,
                                  SmallStringBase& text, bool paused);
 static void DrawPerformanceOverlay(const GPUBackend* gpu, float& position_y, float scale, float margin, float spacing);
-static void DrawMediaCaptureOverlay(float& position_y, float scale, float margin, float spacing);
+static void DrawMediaCaptureOverlay(float& position_y, float margin, float spacing);
 static void DrawEnhancementsOverlay(const GPUBackend* gpu);
 static void DrawInputsOverlay();
 static void DrawRewindOverlay();
@@ -259,7 +259,7 @@ void ImGuiManager::RenderTextOverlays(const GPUBackend* gpu)
   const float spacing = ImCeil(5.0f * scale);
   float position_y = margin;
   DrawPerformanceOverlay(gpu, position_y, scale, margin, spacing);
-  DrawMediaCaptureOverlay(position_y, scale, margin, spacing);
+  DrawMediaCaptureOverlay(position_y, margin, spacing);
 
   if (g_gpu_settings.display_show_enhancements && !paused)
     DrawEnhancementsOverlay(gpu);
@@ -744,43 +744,31 @@ void ImGuiManager::DrawEnhancementsOverlay(const GPUBackend* gpu)
                                    IM_COL32(255, 255, 255, 255), text);
 }
 
-void ImGuiManager::DrawMediaCaptureOverlay(float& position_y, float scale, float margin, float spacing)
+void ImGuiManager::DrawMediaCaptureOverlay(float& position_y, float margin, float spacing)
 {
   MediaCapture* const cap = System::GetMediaCapture();
   if (!cap)
     return;
 
-  const float shadow_offset = std::ceil(scale);
-  ImFont* const font = ImGuiManager::GetTextFont();
-  const float font_size = ImGuiManager::GetOSDFontSize();
-  static constexpr const float& font_weight = FullscreenUI::UIStyle.BoldFontWeight;
-  ImDrawList* dl = ImGui::GetBackgroundDrawList();
-
-  static constexpr const char* ICON = ICON_PF_CIRCLE;
+  ImDrawList* const dl = ImGui::GetBackgroundDrawList();
+  ImFont* const font = ImGuiManager::GetFixedFont();
+  const float font_size = OSDScale(14.0f);
+  const float char_width = font->CalcTextSizeA(font_size, 0.0f, FLT_MAX, 0.0f, "0").x;
+  const float icon_size = OSDScale(8.0f);
   const time_t elapsed_time = cap->GetElapsedTime();
-  const TinyString text_msg =
-    TinyString::from_format(" {:02d}:{:02d}:{:02d}  ({})", elapsed_time / 3600, (elapsed_time % 3600) / 60,
-                            (elapsed_time % 3600) % 60, Host::FormatByteSize(cap->GetOutputSize()));
-  const ImVec2 icon_size =
-    font->CalcTextSizeA(font_size, font_weight, std::numeric_limits<float>::max(), -1.0f, ICON, nullptr, nullptr);
-  const ImVec2 text_size = font->CalcTextSizeA(font_size, font_weight, std::numeric_limits<float>::max(), -1.0f,
-                                               text_msg.c_str(), text_msg.end_ptr(), nullptr);
 
-  const float box_margin = 5.0f * scale;
-  const ImVec2 box_size = ImVec2(ImCeil(icon_size.x + shadow_offset + text_size.x + box_margin * 2.0f),
-                                 ImCeil(std::max(icon_size.y, text_size.y) + box_margin * 2.0f));
+  FullscreenUI::InlineRun run(char_width, font);
+  const u32 icon_index = run.Space(icon_size, icon_size);
+  run.TextFmt({font_size, 500.0f, PANEL_VALUE_COLOR}, "{:02d}:{:02d}:{:02d}", elapsed_time / 3600,
+              (elapsed_time % 3600) / 60, (elapsed_time % 3600) % 60);
+  run.TextFmt({font_size, 0.0f, PANEL_LABEL_COLOR}, "{}", Host::FormatByteSize(cap->GetOutputSize()));
+
+  const ImVec2 padding = ImVec2(OSDScale(10.0f), OSDScale(6.0f));
+  const ImVec2 box_size = ImVec2(std::ceil(run.GetWidth()), OSDScale(16.0f)) + padding * 2.0f;
   const ImVec2 box_pos = ImVec2(ImGui::GetIO().DisplaySize.x - margin - box_size.x, position_y);
-  dl->AddRectFilled(box_pos, box_pos + box_size, IM_COL32(0, 0, 0, 64), box_margin);
-
-  const ImVec2 text_start = ImVec2(box_pos.x + box_margin, box_pos.y + box_margin);
-  dl->AddText(font, font_size, font_weight, ImVec2(text_start.x + shadow_offset, text_start.y + shadow_offset),
-              IM_COL32(0, 0, 0, 100), ICON);
-  dl->AddText(font, font_size, font_weight,
-              ImVec2(text_start.x + icon_size.x + shadow_offset, text_start.y + shadow_offset), IM_COL32(0, 0, 0, 100),
-              text_msg.c_str(), text_msg.end_ptr());
-  dl->AddText(font, font_size, font_weight, text_start, IM_COL32(255, 0, 0, 255), ICON);
-  dl->AddText(font, font_size, font_weight, ImVec2(text_start.x + icon_size.x, text_start.y),
-              IM_COL32(255, 255, 255, 255), text_msg.c_str(), text_msg.end_ptr());
+  dl->AddRectFilled(box_pos, box_pos + box_size, PANEL_BACKGROUND_COLOR, OSDScale(10.0f));
+  run.Draw(dl, ImRect(box_pos + padding, box_pos + box_size - padding));
+  dl->AddCircleFilled(run.GetItemRect(icon_index).GetCenter(), icon_size * 0.5f, IM_COL32(255, 0, 0, 255));
 
   position_y += box_size.y + spacing;
 }
