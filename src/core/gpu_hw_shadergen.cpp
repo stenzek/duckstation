@@ -3977,7 +3977,7 @@ std::string GPU_HW_ShaderGen::GenerateVRAMCopyFragmentShader(bool write_mask_as_
   }
   END_ROV_REGION;
 #elif WRITE_MASK_AS_DEPTH
-  o_depth = (u_set_mask_bit ? 1.0f : ((o_col0.a == 1.0) ? u_depth_value : 0.0));
+  o_depth = (o_col0.a == 1.0) ? u_depth_value : 0.0;
 #elif WRITE_DEPTH_AS_RT
   o_col1 = float4(0.0f, 0.0f, 0.0f, 0.0f);
 #endif

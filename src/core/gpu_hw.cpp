@@ -4253,6 +4253,14 @@ void GPU_HW::CopyVRAM(u32 src_x, u32 src_y, u32 dst_x, u32 dst_y, u32 width, u32
       BindVRAMRenderTarget();
     }
 
+    // Set new vertex counter since we want this to take into consideration previous masked pixels.
+    if (check_mask && !m_pgxp_depth_buffer)
+    {
+      if (m_current_depth >= MAX_BATCH_VERTEX_COUNTER_IDS)
+        ResetBatchVertexDepth();
+      m_current_depth++;
+    }
+
     struct VRAMCopyUBOData
     {
       float u_src_x;
@@ -4306,13 +4314,14 @@ void GPU_HW::CopyVRAM(u32 src_x, u32 src_y, u32 dst_x, u32 dst_y, u32 width, u32
     // Only need to restore scissor/uniforms.
     m_batch_ubo_dirty = true;
     SetScissor();
-
-    if (check_mask && !m_pgxp_depth_buffer)
-      m_current_depth++;
-
     return;
   }
 
+  // NOTE: This doesn't update the depth buffer. When it's holding the mask bit, the destination keeps its old mask, so
+  // later draws/copies there which check the mask can be wrong. Nothing is known to depend on this. If something does,
+  // call ResetBatchVertexDepth() before the next masked operation, rather than using the shader, see above.
+  // To check whether a glitch is caused by this, it should go away with both shader blending (mask isn't in depth) and
+  // MSAA (always uses the shader). Disabling texture copies to self makes no difference.
   GPUTexture* src_tex = m_vram_texture.get();
   if (!g_gpu_device->GetFeatures().texture_copy_to_self || overlaps_with_self)
   {
