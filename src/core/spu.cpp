@@ -901,15 +901,19 @@ u16 SPU::ReadRegister(u32 offset)
       return s_state.reverb_registers.vROUT;
 
     case 0x1F801D88 - SPU_BASE:
+      GeneratePendingSamples();
       return Truncate16(s_state.key_on_register);
 
     case 0x1F801D8A - SPU_BASE:
+      GeneratePendingSamples();
       return Truncate16(s_state.key_on_register >> 16);
 
     case 0x1F801D8C - SPU_BASE:
+      GeneratePendingSamples();
       return Truncate16(s_state.key_off_register);
 
     case 0x1F801D8E - SPU_BASE:
+      GeneratePendingSamples();
       return Truncate16(s_state.key_off_register >> 16);
 
     case 0x1F801D90 - SPU_BASE:

@@ -735,6 +735,25 @@ TEST_F(SPUHardwareTest, KeyOffDuringKeyOnDelay)
   EXPECT_EQ(Envelope(), 0u);
 }
 
+TEST_F(SPUHardwareTest, KeyOnOffReadsGeneratePendingSamples)
+{
+  // Samples are generated lazily, so the registers must be brought up to date before reading. Otherwise a game which
+  // ORs in another voice would key on the voices that have already been started again.
+  SPU::WriteRegister(0x188, 2);
+  SPU::WriteRegister(0x18A, 1);
+  SPU::WriteRegister(0x18C, 4);
+  SPU::WriteRegister(0x18E, 2);
+  for (const u32 offset : {0x188u, 0x18Au, 0x18Cu, 0x18Eu})
+    EXPECT_NE(SPU::ReadRegister(offset), 0u) << offset;
+
+  for (const u32 offset : {0x188u, 0x18Au, 0x18Cu, 0x18Eu})
+  {
+    SPU::WriteRegister(offset, 1);
+    CPU::AddPendingTicks(768 * 2);
+    EXPECT_EQ(SPU::ReadRegister(offset), 0u) << offset;
+  }
+}
+
 TEST_F(SPUHardwareTest, KeyOnClearsEndxWithFirstFetch)
 {
   // Set ENDX by playing the looping block, then release the voice.
