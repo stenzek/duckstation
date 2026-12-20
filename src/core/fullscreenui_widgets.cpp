@@ -3790,7 +3790,8 @@ float FullscreenUI::RenderText(ImDrawList* draw_list, const ImVec2& pos, const T
   return MeasureText(style, text).x;
 }
 
-FullscreenUI::InlineRun::InlineRun(float spacing) : m_spacing(spacing), m_next_spacing(spacing)
+FullscreenUI::InlineRun::InlineRun(float spacing, ImFont* font)
+  : m_font(font), m_spacing(spacing), m_next_spacing(spacing)
 {
 }
 
@@ -3810,7 +3811,8 @@ FullscreenUI::InlineRun::Item& FullscreenUI::InlineRun::AddItem(ItemType type, f
 u32 FullscreenUI::InlineRun::AddText(const TextStyle& style, u32 offset, u8 flags)
 {
   const std::string_view text = m_buffer.view().substr(offset);
-  Item& item = AddItem(ItemType::Text, MeasureText(style, text).x, style.font_size);
+  const float width = m_font->CalcTextSizeA(style.font_size, style.font_weight, FLT_MAX, 0.0f, IMSTR_START_END(text)).x;
+  Item& item = AddItem(ItemType::Text, width, style.font_size);
   item.flags = flags;
   item.text_offset = static_cast<u16>(offset);
   item.text_length = static_cast<u16>(text.length());
@@ -3949,9 +3951,19 @@ void FullscreenUI::InlineRun::Draw(ImDrawList* dl, const ImRect& bb, float align
       case ItemType::Text:
       {
         if (item.flags & (Shadow | Shrink))
+        {
           RenderShadowedTextEllipsis(dl, item.rect.Min, item.rect.Max, item.style, text);
+        }
+        else if (item.flags & Outline)
+        {
+          RenderOutlinedText(dl, m_font, item.style.font_size, item.style.font_weight, item.rect.Min,
+                             ImGui::GetColorU32(item.style.color), text);
+        }
         else
-          RenderText(dl, item.rect.Min, item.style, text);
+        {
+          dl->AddText(m_font, item.style.font_size, item.style.font_weight, item.rect.Min,
+                      ImGui::GetColorU32(item.style.color), IMSTR_START_END(text));
+        }
       }
       break;
 

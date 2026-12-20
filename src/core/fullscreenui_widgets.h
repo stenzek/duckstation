@@ -555,18 +555,20 @@ bool GetWindowDrag(ImVec2* fling_distance);
 /// A single line of text, pills and spaces, laid out when drawn. Each item is vertically centred in the rect passed to
 /// Draw(), or put on its bottom edge. Shrink items are ellipsised to make the line fit, each getting an equal share of
 /// what's left, Fill items share the space left over, and without any Fill items the line is aligned by align_x. Text
-/// is copied, so the caller's buffers can be reused straight away.
+/// is copied, so the caller's buffers can be reused straight away. Fonts other than the UI font can't be used
+/// with pills, or Shadow/Shrink text.
 class InlineRun
 {
 public:
   enum Flags : u8
   {
     Shadow = (1 << 0),
-    Shrink = (1 << 1), // also drawn with a shadow
-    Bottom = (1 << 2), // e.g. smaller text after a title
+    Shrink = (1 << 1),  // also drawn with a shadow
+    Bottom = (1 << 2),  // e.g. smaller text after a title
+    Outline = (1 << 3), // for text without a background
   };
 
-  explicit InlineRun(float spacing);
+  explicit InlineRun(float spacing, ImFont* font = UIStyle.Font);
 
   u32 Text(const TextStyle& style, std::string_view text, u8 flags = 0);
   template<typename... T>
@@ -637,6 +639,7 @@ private:
 
   Item m_items[MAX_ITEMS];
   u32 m_num_items = 0;
+  ImFont* m_font;
   float m_spacing;
   float m_next_spacing;
   SmallString m_buffer;
