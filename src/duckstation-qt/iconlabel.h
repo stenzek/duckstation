@@ -6,8 +6,8 @@
 #include <QtGui/QIcon>
 #include <QtWidgets/QFrame>
 
-/// Label that draws a small monochrome icon followed by a single line of text.
-/// The icon follows the palette, so it does not need to be recreated when the theme changes.
+/// Label that draws a small icon followed by a single line of text.
+/// Monochrome icons follow the palette, so they do not need to be recreated when the theme changes.
 class IconLabel : public QFrame
 {
   Q_OBJECT
@@ -18,6 +18,7 @@ public:
   ~IconLabel() override;
 
   void setIcon(const QString& icon_path);
+  void setIcon(const QIcon& icon);
 
   const QString& text() const { return m_text; }
   void setText(const QString& text);

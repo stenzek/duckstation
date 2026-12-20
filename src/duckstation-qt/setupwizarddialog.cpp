@@ -222,6 +222,10 @@ void SetupWizardDialog::languageChanged()
 
 void SetupWizardDialog::setupBIOSPage()
 {
+  m_ui.imageNTSCJLabel->setIcon(QtUtils::GetIconForRegion(ConsoleRegion::NTSC_J));
+  m_ui.imageNTSCULabel->setIcon(QtUtils::GetIconForRegion(ConsoleRegion::NTSC_U));
+  m_ui.imagePALLabel->setIcon(QtUtils::GetIconForRegion(ConsoleRegion::PAL));
+
   SettingWidgetBinder::BindWidgetToFolderSetting(nullptr, m_ui.biosSearchDirectory, m_ui.browseBiosSearchDirectory,
                                                  tr("Select BIOS Directory"), m_ui.biosSearchDirectoryMore,
                                                  Settings::BIOS_SECTION_NAME, "SearchDirectory",

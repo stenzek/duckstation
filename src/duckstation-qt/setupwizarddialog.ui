@@ -395,7 +395,7 @@
           <item>
            <layout class="QGridLayout" name="biosImagesLayout" columnstretch="0,1" columnminimumwidth="175,0">
             <item row="0" column="0">
-             <widget class="QLabel" name="imageNTSCJLabel">
+             <widget class="IconLabel" name="imageNTSCJLabel">
               <property name="text">
                <string>NTSC-J (Japan):</string>
               </property>
@@ -412,7 +412,7 @@
              </widget>
             </item>
             <item row="1" column="0">
-             <widget class="QLabel" name="imageNTSCULabel">
+             <widget class="IconLabel" name="imageNTSCULabel">
               <property name="text">
                <string>NTSC-U/C (US/Canada):</string>
               </property>
@@ -429,7 +429,7 @@
              </widget>
             </item>
             <item row="2" column="0">
-             <widget class="QLabel" name="imagePALLabel">
+             <widget class="IconLabel" name="imagePALLabel">
               <property name="text">
                <string>PAL (Europe, Australia):</string>
               </property>
@@ -1537,6 +1537,11 @@ You can change this option at a later time by using the toolbar in Desktop Mode 
    <class>ToggleButton</class>
    <extends>QCheckBox</extends>
    <header>togglebutton.h</header>
+  </customwidget>
+  <customwidget>
+   <class>IconLabel</class>
+   <extends>QFrame</extends>
+   <header>iconlabel.h</header>
   </customwidget>
  </customwidgets>
  <resources>

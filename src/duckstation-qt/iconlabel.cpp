@@ -30,7 +30,12 @@ IconLabel::~IconLabel() = default;
 
 void IconLabel::setIcon(const QString& icon_path)
 {
-  m_icon = QIcon(icon_path);
+  setIcon(QIcon(icon_path));
+}
+
+void IconLabel::setIcon(const QIcon& icon)
+{
+  m_icon = icon;
   update();
 }
 

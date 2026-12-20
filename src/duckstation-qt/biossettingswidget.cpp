@@ -29,6 +29,10 @@ BIOSSettingsWidget::BIOSSettingsWidget(SettingsWindow* dialog, QWidget* parent) 
 
   m_ui.setupUi(this);
 
+  m_ui.imageNTSCJLabel->setIcon(QtUtils::GetIconForRegion(ConsoleRegion::NTSC_J));
+  m_ui.imageNTSCULabel->setIcon(QtUtils::GetIconForRegion(ConsoleRegion::NTSC_U));
+  m_ui.imagePALLabel->setIcon(QtUtils::GetIconForRegion(ConsoleRegion::PAL));
+
   SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.enableTTYLogging, Settings::BIOS_SECTION_NAME, "TTYLogging",
                                                false);
   SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.resetSPUOnGameStart, Settings::BIOS_SECTION_NAME,
