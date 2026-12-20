@@ -1946,59 +1946,32 @@ void WriteVRAMImpl(u32 x, u32 y, u32 width, u32 height, const void* RESTRICT dat
 
 void CopyVRAMImpl(u32 src_x, u32 src_y, u32 dst_x, u32 dst_y, u32 width, u32 height, bool set_mask, bool check_mask)
 {
-  const u32 vram_height = g_addressable_vram_height;
   const u32 vram_height_mask = g_addressable_vram_height_mask;
-  // Break up oversized copies. This behavior has not been verified on console.
-  if ((src_x + width) > VRAM_WIDTH || (dst_x + width) > VRAM_WIDTH)
-  {
-    u32 remaining_rows = height;
-    u32 current_src_y = src_y;
-    u32 current_dst_y = dst_y;
-    while (remaining_rows > 0)
-    {
-      const u32 rows_to_copy =
-        std::min<u32>(remaining_rows, std::min<u32>(vram_height - current_src_y, vram_height - current_dst_y));
-
-      u32 remaining_columns = width;
-      u32 current_src_x = src_x;
-      u32 current_dst_x = dst_x;
-      while (remaining_columns > 0)
-      {
-        const u32 columns_to_copy =
-          std::min<u32>(remaining_columns, std::min<u32>(VRAM_WIDTH - current_src_x, VRAM_WIDTH - current_dst_x));
-        CopyVRAMImpl(current_src_x, current_src_y, current_dst_x, current_dst_y, columns_to_copy, rows_to_copy,
-                     set_mask, check_mask);
-        current_src_x = (current_src_x + columns_to_copy) % VRAM_WIDTH;
-        current_dst_x = (current_dst_x + columns_to_copy) % VRAM_WIDTH;
-        remaining_columns -= columns_to_copy;
-      }
-
-      current_src_y = (current_src_y + rows_to_copy) & vram_height_mask;
-      current_dst_y = (current_dst_y + rows_to_copy) & vram_height_mask;
-      remaining_rows -= rows_to_copy;
-    }
-
-    return;
-  }
 
   // This doesn't have a fast path, but do we really need one? It's not common.
   const u16 mask_and = check_mask ? 0x8000u : 0x0000u;
   const u16 mask_or = set_mask ? 0x8000u : 0x0000u;
 
-  // Copy in reverse when src_x < dst_x, this is verified on console. Rows are always copied from top to bottom, so
-  // the direction only makes a difference when the source and destination overlap within the same row.
-  if ((src_y & vram_height_mask) == (dst_y & vram_height_mask) && src_x < dst_x && dst_x < (src_x + width))
+  // Verified on console: rows are copied from top to bottom, and each row from left to right in pieces of 128 pixels,
+  // which are read before they are written. This only differs from copying pixel by pixel when a row moves right onto
+  // itself by less than a piece. Copy each piece in reverse in that case, so the piece isn't read after being written.
+  // The start of the next piece has still been overwritten, so wider copies repeat pixels there.
+  const u32 x_offset = (dst_x - src_x) % VRAM_WIDTH;
+  if ((src_y & vram_height_mask) == (dst_y & vram_height_mask) && x_offset > 0 && x_offset < VRAM_COPY_PIECE_WIDTH)
   {
     for (u32 row = 0; row < height; row++)
     {
       const u16* src_row_ptr = &g_vram[((src_y + row) & vram_height_mask) * VRAM_WIDTH];
       u16* dst_row_ptr = &g_vram[((dst_y + row) & vram_height_mask) * VRAM_WIDTH];
 
-      for (s32 col = static_cast<s32>(width - 1); col >= 0; col--)
+      for (u32 piece_start = 0; piece_start < width; piece_start += VRAM_COPY_PIECE_WIDTH)
       {
-        const u16 src_pixel = src_row_ptr[(src_x + static_cast<u32>(col)) % VRAM_WIDTH];
-        u16* dst_pixel_ptr = &dst_row_ptr[(dst_x + static_cast<u32>(col)) % VRAM_WIDTH];
-        *dst_pixel_ptr = ((*dst_pixel_ptr & mask_and) == 0) ? (src_pixel | mask_or) : *dst_pixel_ptr;
+        for (u32 col = std::min(piece_start + VRAM_COPY_PIECE_WIDTH, width); col-- > piece_start;)
+        {
+          const u16 src_pixel = src_row_ptr[(src_x + col) % VRAM_WIDTH];
+          u16* dst_pixel_ptr = &dst_row_ptr[(dst_x + col) % VRAM_WIDTH];
+          *dst_pixel_ptr = ((*dst_pixel_ptr & mask_and) == 0) ? (src_pixel | mask_or) : *dst_pixel_ptr;
+        }
       }
     }
   }

@@ -3893,10 +3893,12 @@ std::string GPU_HW_ShaderGen::GenerateVRAMCopyFragmentShader(bool write_mask_as_
   DefineMacro(ss, "CHECK_MASK", check_mask);
   DefineMacro(ss, "USE_ROV", use_rov);
   DefineMacro(ss, "MSAA_COPY", msaa_copy);
+  DefineMacro(ss, "VRAM_COPY_PIECE_WIDTH", static_cast<s32>(VRAM_COPY_PIECE_WIDTH));
 
   DeclareUniformBuffer(ss,
                        {"float2 u_src_coords", "float2 u_dst_coords", "float2 u_end_coords", "float2 u_vram_size",
-                        "float u_resolution_scale", "bool u_set_mask_bit", "float u_depth_value"},
+                        "float u_resolution_scale", "bool u_set_mask_bit", "float u_depth_value",
+                        "float u_overlap_offset"},
                        false);
 
   DeclareTexture(ss, "samp0", 0, msaa_copy);
@@ -3934,6 +3936,24 @@ std::string GPU_HW_ShaderGen::GenerateVRAMCopyFragmentShader(bool write_mask_as_
   float2 offset;
   offset.x = (dst_coords.x < u_dst_coords.x) ? (u_vram_size.x - u_dst_coords.x + dst_coords.x) : (dst_coords.x - u_dst_coords.x);
   offset.y = (dst_coords.y < u_dst_coords.y) ? (u_vram_size.y - u_dst_coords.y + dst_coords.y) : (dst_coords.y - u_dst_coords.y);
+
+  // Rows are copied in pieces of 128 pixels. When a row moves right onto itself, pieces after the first can read pixels
+  // which an earlier piece has already written, i.e. the source pixels that far to the left.
+  // The half pixel offsets stop inexact division from crossing an integer.
+  float piece_width = float(VRAM_COPY_PIECE_WIDTH) * u_resolution_scale;
+  if (u_overlap_offset >= piece_width)
+  {
+    // Everything past the offset has been written by an earlier piece, so the start of the row repeats.
+    offset.x -= floor((offset.x + 0.5) / u_overlap_offset) * u_overlap_offset;
+  }
+  else if (u_overlap_offset > 0.0)
+  {
+    // Only the start of each piece has been written.
+    float piece = floor((offset.x + 0.5) / piece_width);
+    float overwritten = u_overlap_offset - (offset.x - piece * piece_width);
+    if (overwritten > 0.0)
+      offset.x -= min(piece, ceil((overwritten - 0.5) / (piece_width - u_overlap_offset))) * u_overlap_offset;
+  }
 
   // find the source coordinates to copy from
   float2 offset_coords = u_src_coords + offset;

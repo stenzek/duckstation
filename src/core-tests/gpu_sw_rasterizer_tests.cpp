@@ -13,6 +13,7 @@
 #include <gtest/gtest.h>
 
 #include <algorithm>
+#include <array>
 #include <cstring>
 #include <vector>
 
@@ -294,33 +295,47 @@ TEST_F(GPUSWRasterizer, CopyVRAM)
     bool set_mask, check_mask;
   };
   static constexpr TestCase test_cases[] = {
-    {10, 10, 300, 200, 67, 9, false, false},  // to the right, separate
-    {300, 200, 10, 30, 67, 9, false, false},  // to the left, separate
-    {20, 50, 31, 50, 67, 5, false, false},    // to the right, overlapping in the same rows
-    {31, 60, 20, 60, 67, 5, false, false},    // to the left, overlapping in the same rows
-    {20, 70, 31, 72, 67, 9, false, false},    // to the right, overlapping in different rows
-    {31, 90, 20, 88, 67, 9, false, false},    // to the left, overlapping in different rows
-    {40, 110, 40, 110, 35, 4, true, false},   // onto itself
-    {50, 120, 61, 120, 67, 5, true, true},    // overlapping with masking
-    {61, 130, 50, 132, 67, 9, false, true},   //
-    {100, 140, 400, 150, 19, 3, true, true},  //
-    {500, 505, 700, 509, 33, 12, false, true} // wraps around vertically
+    {10, 10, 300, 200, 67, 9, false, false},    // to the right, separate
+    {300, 200, 10, 30, 67, 9, false, false},    // to the left, separate
+    {20, 50, 31, 50, 67, 5, false, false},      // to the right, overlapping in the same rows
+    {31, 60, 20, 60, 67, 5, false, false},      // to the left, overlapping in the same rows
+    {20, 70, 31, 72, 67, 9, false, false},      // to the right, overlapping in different rows
+    {31, 90, 20, 88, 67, 9, false, false},      // to the left, overlapping in different rows
+    {40, 110, 40, 110, 35, 4, true, false},     // onto itself
+    {50, 120, 61, 120, 67, 5, true, true},      // overlapping with masking
+    {61, 130, 50, 132, 67, 9, false, true},     //
+    {100, 140, 400, 150, 19, 3, true, true},    //
+    {500, 505, 700, 509, 33, 12, false, true},  // wraps around vertically
+    {0, 160, 3, 160, 512, 2, false, false},     // to the right, wider than a piece
+    {512, 164, 515, 164, 512, 2, false, false}, // and wrapping around horizontally
+    {0, 168, 1021, 168, 512, 2, false, false},  // to the left, wrapping around horizontally
+    {10, 172, 137, 172, 400, 2, false, false},  // to the right, by one pixel less than a piece
+    {10, 176, 138, 176, 400, 2, false, false},  // to the right, by a whole piece
+    {10, 192, 210, 192, 600, 2, false, false},  // to the right, by more than a piece
+    {5, 180, 25, 180, 300, 2, true, true},      // wider than a piece with masking
+    {0, 184, 7, 184, 1024, 2, false, false},    // whole rows
+    {7, 188, 0, 188, 1024, 2, false, false},    //
   };
 
   for (const TestCase& tc : test_cases)
   {
-    // Rows are copied from top to bottom, pixels within a row are never read after being written.
-    std::vector<u16> src_row(tc.width);
+    // Rows are copied from top to bottom, in pieces of 128 pixels from left to right. Each piece is read before it is
+    // written, but can read pixels written by the previous pieces.
+    std::array<u16, 128> piece;
     for (u32 row = 0; row < tc.height; row++)
     {
-      for (u32 col = 0; col < tc.width; col++)
-        src_row[col] = m_expected_vram[GetVRAMIndex(tc.src_x + col, tc.src_y + row)];
-
-      for (u32 col = 0; col < tc.width; col++)
+      for (u32 start = 0; start < tc.width; start += 128)
       {
-        u16& dst = m_expected_vram[GetVRAMIndex(tc.dst_x + col, tc.dst_y + row)];
-        if (!tc.check_mask || !(dst & 0x8000u))
-          dst = src_row[col] | (tc.set_mask ? 0x8000u : 0u);
+        const u32 piece_width = std::min(tc.width - start, 128u);
+        for (u32 col = 0; col < piece_width; col++)
+          piece[col] = m_expected_vram[GetVRAMIndex(tc.src_x + start + col, tc.src_y + row)];
+
+        for (u32 col = 0; col < piece_width; col++)
+        {
+          u16& dst = m_expected_vram[GetVRAMIndex(tc.dst_x + start + col, tc.dst_y + row)];
+          if (!tc.check_mask || !(dst & 0x8000u))
+            dst = piece[col] | (tc.set_mask ? 0x8000u : 0u);
+        }
       }
     }
 

@@ -22,6 +22,9 @@ enum : u32
   // Transfer/fill sizes are always masked to 9 bits, even with 2MB VRAM.
   VRAM_TRANSFER_HEIGHT_MASK = 0x1FF,
 
+  // VRAM copies read then write each row in pieces of this many pixels.
+  VRAM_COPY_PIECE_WIDTH = 128,
+
   TEXTURE_PAGE_WIDTH = 256,
   TEXTURE_PAGE_HEIGHT = 256,
   GPU_CLUT_SIZE = 256,

@@ -4185,10 +4185,18 @@ void GPU_HW::CopyVRAM(u32 src_x, u32 src_y, u32 dst_x, u32 dst_y, u32 width, u32
   const bool intersect_with_draw = m_vram_dirty_draw_rect.rintersects(src_bounds);
   const bool intersect_with_write = m_vram_dirty_write_rect.rintersects(src_bounds);
   const bool overlaps_with_self = src_bounds.rintersects(dst_bounds);
+
+  // Rows wider than 128 pixels which move right onto themselves read back pixels they have already written, see
+  // GPU_SW_Rasterizer::CopyVRAM(). The shader works out which source pixels those were. Shifts of up to half a piece
+  // are simple enough to do with texture copies, which avoids starting a render pass.
+  const u32 x_offset = (dst_x - src_x) % VRAM_WIDTH;
+  const bool reads_overwritten_pixels = (width > VRAM_COPY_PIECE_WIDTH && x_offset > 0 && x_offset < width &&
+                                         (src_y & vram_height_mask) == (dst_y & vram_height_mask));
+
   const bool use_shader =
-    (set_mask || check_mask || ((src_x % VRAM_WIDTH) + width) > VRAM_WIDTH ||
-     ((src_y & vram_height_mask) + height) > vram_height || ((dst_x % VRAM_WIDTH) + width) > VRAM_WIDTH ||
-     ((dst_y & vram_height_mask) + height) > vram_height) ||
+    ((reads_overwritten_pixels && x_offset > (VRAM_COPY_PIECE_WIDTH / 2)) || set_mask || check_mask ||
+     ((src_x % VRAM_WIDTH) + width) > VRAM_WIDTH || ((src_y & vram_height_mask) + height) > vram_height ||
+     ((dst_x % VRAM_WIDTH) + width) > VRAM_WIDTH || ((dst_y & vram_height_mask) + height) > vram_height) ||
     (!intersect_with_draw && !intersect_with_write && !overlaps_with_self);
 
   // If we're copying a region that hasn't been drawn to, and we're using the TC, we can do it in local memory.
@@ -4199,6 +4207,18 @@ void GPU_HW::CopyVRAM(u32 src_x, u32 src_y, u32 dst_x, u32 dst_y, u32 width, u32
     UpdateVRAMOnGPU(dst_bounds.left, dst_bounds.top, dst_bounds.width(), dst_bounds.height(), vram_height,
                     &g_vram[dst_bounds.top * VRAM_WIDTH + dst_bounds.left], VRAM_WIDTH * sizeof(u16), false, false,
                     dst_bounds, false);
+    return;
+  }
+
+  // The shader can't tell which of the overwritten pixels were masked, so copy each piece separately.
+  if (reads_overwritten_pixels && check_mask)
+  {
+    for (u32 offset = 0; offset < width; offset += VRAM_COPY_PIECE_WIDTH)
+    {
+      CopyVRAM((src_x + offset) % VRAM_WIDTH, src_y, (dst_x + offset) % VRAM_WIDTH, dst_y,
+               std::min<u32>(width - offset, VRAM_COPY_PIECE_WIDTH), height, set_mask, check_mask);
+    }
+
     return;
   }
 
@@ -4255,20 +4275,21 @@ void GPU_HW::CopyVRAM(u32 src_x, u32 src_y, u32 dst_x, u32 dst_y, u32 width, u32
       float u_resolution_scale;
       u32 u_set_mask_bit;
       float u_depth_value;
-      u32 pad;
+      float u_overlap_offset;
     };
-    const VRAMCopyUBOData uniforms = {static_cast<float>((src_x % VRAM_WIDTH) * m_resolution_scale),
-                                      static_cast<float>((src_y & vram_height_mask) * m_resolution_scale),
-                                      static_cast<float>((dst_x % VRAM_WIDTH) * m_resolution_scale),
-                                      static_cast<float>((dst_y & vram_height_mask) * m_resolution_scale),
-                                      static_cast<float>(((dst_x + width) % VRAM_WIDTH) * m_resolution_scale),
-                                      static_cast<float>(((dst_y + height) & vram_height_mask) * m_resolution_scale),
-                                      static_cast<float>(m_vram_texture->GetWidth()),
-                                      static_cast<float>(vram_height * m_resolution_scale),
-                                      static_cast<float>(m_resolution_scale),
-                                      BoolToUInt32(set_mask),
-                                      GetCurrentNormalizedVertexDepth(),
-                                      0u};
+    const VRAMCopyUBOData uniforms = {
+      static_cast<float>((src_x % VRAM_WIDTH) * m_resolution_scale),
+      static_cast<float>((src_y & vram_height_mask) * m_resolution_scale),
+      static_cast<float>((dst_x % VRAM_WIDTH) * m_resolution_scale),
+      static_cast<float>((dst_y & vram_height_mask) * m_resolution_scale),
+      static_cast<float>(((dst_x + width) % VRAM_WIDTH) * m_resolution_scale),
+      static_cast<float>(((dst_y + height) & vram_height_mask) * m_resolution_scale),
+      static_cast<float>(m_vram_texture->GetWidth()),
+      static_cast<float>(vram_height * m_resolution_scale),
+      static_cast<float>(m_resolution_scale),
+      BoolToUInt32(set_mask),
+      GetCurrentNormalizedVertexDepth(),
+      static_cast<float>(reads_overwritten_pixels ? (x_offset * m_resolution_scale) : 0)};
 
     g_gpu_device->SetPipeline(
       m_vram_copy_pipelines[BoolToUInt8((check_mask && m_write_mask_as_depth) || shader_check_mask)].get());
@@ -4338,6 +4359,19 @@ void GPU_HW::CopyVRAM(u32 src_x, u32 src_y, u32 dst_x, u32 dst_y, u32 width, u32
   g_gpu_device->CopyTextureRegion(m_vram_texture.get(), dst_x * m_resolution_scale, dst_y * m_resolution_scale, 0, 0,
                                   src_tex, src_x * m_resolution_scale, src_y * m_resolution_scale, 0, 0,
                                   width * m_resolution_scale, height * m_resolution_scale);
+
+  // The start of each piece after the first repeats the pixels before it.
+  if (reads_overwritten_pixels)
+  {
+    for (u32 offset = VRAM_COPY_PIECE_WIDTH; offset < width; offset += VRAM_COPY_PIECE_WIDTH)
+    {
+      g_gpu_device->CopyTextureRegion(
+        m_vram_texture.get(), (dst_x + offset) * m_resolution_scale, dst_y * m_resolution_scale, 0, 0, src_tex,
+        (src_x + offset - x_offset) * m_resolution_scale, src_y * m_resolution_scale, 0, 0,
+        std::min(x_offset, width - offset) * m_resolution_scale, height * m_resolution_scale);
+    }
+  }
+
   if (src_tex != m_vram_texture.get())
     m_vram_read_texture->MakeReadyForSampling();
 }
