@@ -51,6 +51,7 @@
 #include <cmath>
 #include <deque>
 #include <mutex>
+#include <ranges>
 #include <span>
 
 LOG_CHANNEL(ImGuiManager);
@@ -657,91 +658,109 @@ void ImGuiManager::DrawPerformanceOverlay(const GPUBackend* gpu, float& position
 
 void ImGuiManager::DrawEnhancementsOverlay(const GPUBackend* gpu)
 {
-  LargeString text;
-  text.append_format("{} {}-{}", Settings::GetConsoleRegionName(System::GetRegion()),
-                     GPUDevice::RenderAPIToString(g_gpu_device->GetRenderAPI()),
-                     GPUBackend::IsUsingHardwareBackend() ? "HW" : "SW");
+  PerformanceStatList stats;
+  stats.emplace_back("", TinyString(Settings::GetConsoleRegionName(System::GetRegion())));
+  stats.emplace_back("", TinyString::from_format("{}-{}", GPUDevice::RenderAPIToString(g_gpu_device->GetRenderAPI()),
+                                                 GPUBackend::IsUsingHardwareBackend() ? "HW" : "SW"));
 
   if (g_settings.rewind_enable)
-    text.append_format(" RW={}/{}MB", g_settings.rewind_save_frequency, g_settings.rewind_buffer_size_mb);
+  {
+    stats.emplace_back(
+      "RW", TinyString::from_format("{}/{}MB", g_settings.rewind_save_frequency, g_settings.rewind_buffer_size_mb));
+  }
   if (g_settings.IsRunaheadEnabled())
-    text.append_format(" RA={}{}", g_settings.runahead_frames, g_settings.runahead_for_analog_input ? "+A" : "");
+  {
+    stats.emplace_back("RA", TinyString::from_format("{}{}", g_settings.runahead_frames,
+                                                     g_settings.runahead_for_analog_input ? "+A" : ""));
+  }
 
   if (g_settings.cpu_overclock_active)
-    text.append_format(" CPU={}%", g_settings.GetCPUOverclockPercent());
+    stats.emplace_back("CPU", TinyString::from_format("{}%", g_settings.GetCPUOverclockPercent()));
   if (g_settings.cpu_ram_size != Settings::DEFAULT_CPU_RAM_SIZE)
-    text.append_format(" {}", Settings::GetCPURAMSizeName(g_settings.cpu_ram_size));
+    stats.emplace_back("", TinyString(Settings::GetCPURAMSizeName(g_settings.cpu_ram_size)));
   if (g_settings.gpu_vram_size != Settings::DEFAULT_GPU_VRAM_SIZE)
-    text.append_format(" VRAM={}", Settings::GetGPUVRAMSizeName(g_settings.gpu_vram_size));
+    stats.emplace_back("VRAM", TinyString(Settings::GetGPUVRAMSizeName(g_settings.gpu_vram_size)));
   if (g_settings.cdrom_read_speedup != 1)
-    text.append_format(" CDR={}x", g_settings.cdrom_read_speedup);
+    stats.emplace_back("CDR", TinyString::from_format("{}x", g_settings.cdrom_read_speedup));
   if (g_settings.cdrom_seek_speedup != 1)
-    text.append_format(" CDS={}x", g_settings.cdrom_seek_speedup);
+    stats.emplace_back("CDS", TinyString::from_format("{}x", g_settings.cdrom_seek_speedup));
   if (g_gpu_settings.gpu_resolution_scale != 1)
-    text.append_format(" IR={}x", g_gpu_settings.gpu_resolution_scale);
+    stats.emplace_back("IR", TinyString::from_format("{}x", g_gpu_settings.gpu_resolution_scale));
   if (g_gpu_settings.gpu_multisamples != 1)
   {
-    text.append_format(" {}x{}", g_gpu_settings.gpu_multisamples,
-                       g_gpu_settings.gpu_per_sample_shading ? "SSAA" : "MSAA");
+    stats.emplace_back("", TinyString::from_format("{}x{}", g_gpu_settings.gpu_multisamples,
+                                                   g_gpu_settings.gpu_per_sample_shading ? "SSAA" : "MSAA"));
   }
   if (g_gpu_settings.gpu_dithering_mode != GPUDitheringMode::Unscaled)
-    text.append_format(" DT={}", Settings::GetGPUDitheringModeName(g_gpu_settings.gpu_dithering_mode));
-  text.append_format(" DI={}", Settings::GetDisplayDeinterlacingModeName(g_gpu_settings.display_deinterlacing_mode));
+    stats.emplace_back("DT", TinyString(Settings::GetGPUDitheringModeName(g_gpu_settings.gpu_dithering_mode)));
+  stats.emplace_back("DI",
+                     TinyString(Settings::GetDisplayDeinterlacingModeName(g_gpu_settings.display_deinterlacing_mode)));
   if (g_settings.gpu_force_video_timing == ForceVideoTimingMode::NTSC && System::GetRegion() == ConsoleRegion::PAL)
-    text.append(" PAL60");
+    stats.emplace_back("", TinyString("PAL60"));
   if (g_settings.gpu_force_video_timing == ForceVideoTimingMode::PAL && System::GetRegion() != ConsoleRegion::PAL)
-    text.append(" NTSC50");
+    stats.emplace_back("", TinyString("NTSC50"));
   if (g_settings.gpu_force_video_timing == ForceVideoTimingMode::NTSC120)
-    text.append(" NTSC120");
+    stats.emplace_back("", TinyString("NTSC120"));
   if (g_settings.gpu_force_video_timing == ForceVideoTimingMode::PAL100)
-    text.append(" PAL100");
+    stats.emplace_back("", TinyString("PAL100"));
   if (g_gpu_settings.gpu_texture_filter != GPUTextureFilter::Nearest)
   {
+    TinyString& value =
+      stats.emplace_back("", TinyString(Settings::GetTextureFilterName(g_gpu_settings.gpu_texture_filter))).value;
     if (g_gpu_settings.gpu_sprite_texture_filter != g_gpu_settings.gpu_texture_filter)
-    {
-      text.append_format(" {}/{}", Settings::GetTextureFilterName(g_gpu_settings.gpu_texture_filter),
-                         Settings::GetTextureFilterName(g_gpu_settings.gpu_sprite_texture_filter));
-    }
-    else
-    {
-      text.append_format(" {}", Settings::GetTextureFilterName(g_gpu_settings.gpu_texture_filter));
-    }
+      value.append_format("/{}", Settings::GetTextureFilterName(g_gpu_settings.gpu_sprite_texture_filter));
   }
   if (g_settings.gpu_widescreen_hack && g_settings.display_aspect_ratio != DisplayAspectRatio::Auto() &&
       g_settings.display_aspect_ratio != DisplayAspectRatio{4, 3})
   {
-    text.append(" WSHack");
+    stats.emplace_back("", TinyString("WSHack"));
   }
   if (g_gpu_settings.gpu_line_detect_mode != GPULineDetectMode::Disabled)
-    text.append_format(" LD={}", Settings::GetLineDetectModeName(g_gpu_settings.gpu_line_detect_mode));
+    stats.emplace_back("LD", TinyString(Settings::GetLineDetectModeName(g_gpu_settings.gpu_line_detect_mode)));
   if (g_settings.gpu_pgxp_enable)
   {
-    text.append(" PGXP");
+    TinyString value;
     if (g_settings.gpu_pgxp_culling)
-      text.append("/Cull");
+      value.append("/Cull");
     if (g_settings.gpu_pgxp_texture_correction)
-      text.append("/Tex");
+      value.append("/Tex");
     if (g_settings.gpu_pgxp_color_correction)
-      text.append("/Col");
+      value.append("/Col");
     if (g_settings.gpu_pgxp_vertex_cache)
-      text.append("/VC");
+      value.append("/VC");
     if (g_settings.gpu_pgxp_cpu)
-      text.append("/CPU");
+      value.append("/CPU");
     if (g_settings.gpu_pgxp_depth_buffer)
-      text.append("/Depth");
+      value.append("/Depth");
+
+    if (value.empty())
+      stats.emplace_back("", TinyString("PGXP"));
+    else
+      stats.emplace_back("PGXP", TinyString(value.view().substr(1)));
   }
 
   const float margin = ImGuiManager::GetScreenMargin();
   ImFont* const font = ImGuiManager::GetFixedFont();
-  const float font_size = ImGuiManager::GetFixedFontSize();
-  const float font_weight = 600.0f;
-  const float position_y = ImGui::GetIO().DisplaySize.y - margin - font_size;
+  const float font_size = OSDScale(14.0f);
+  const float char_width = font->CalcTextSizeA(font_size, 0.0f, FLT_MAX, 0.0f, "0").x;
+  const FullscreenUI::TextStyle label_style = {font_size, 0.0f, OUTLINED_LABEL_COLOR};
+  const FullscreenUI::TextStyle value_style = {font_size, 500.0f, PANEL_VALUE_COLOR};
 
-  const ImVec2 text_size = font->CalcTextSizeA(font_size, font_weight, std::numeric_limits<float>::max(), -1.0f,
-                                               text.c_str(), text.end_ptr(), nullptr);
-  FullscreenUI::RenderOutlinedText(ImGui::GetBackgroundDrawList(), font, font_size, font_weight,
-                                   ImVec2(ImGui::GetIO().DisplaySize.x - margin - text_size.x, position_y),
-                                   IM_COL32(255, 255, 255, 255), text);
+  // Right-aligned, so start from the last entry. Same row height as the inputs, so that the text lines up.
+  const float row_height = ImGuiManager::GetOSDFontSize();
+  const float bottom = ImGui::GetIO().DisplaySize.y - margin;
+  float right = ImGui::GetIO().DisplaySize.x - margin;
+  for (const PerformanceStat& stat : stats | std::views::reverse)
+  {
+    FullscreenUI::InlineRun run(char_width, font);
+    if (stat.label[0] != '\0')
+      run.Text(label_style, stat.label, FullscreenUI::InlineRun::Outline);
+    run.Text(value_style, stat.value, FullscreenUI::InlineRun::Outline);
+
+    const float left = right - run.GetWidth();
+    run.Draw(ImGui::GetBackgroundDrawList(), ImRect(left, bottom - row_height, right, bottom));
+    right = left - char_width * 2.0f;
+  }
 }
 
 void ImGuiManager::DrawMediaCaptureOverlay(float& position_y, float margin, float spacing)
@@ -848,24 +867,34 @@ void ImGuiManager::DrawInputsOverlay()
   const float scale = ImGuiManager::GetGlobalScale();
   const float margin = ImGuiManager::GetScreenMargin();
   const float spacing = ImCeil(5.0f * scale);
-  ImFont* const font = ImGuiManager::GetTextFont();
-  const float font_size = ImGuiManager::GetOSDFontSize();
-  const float font_weight = 400.0f;
 
-  static constexpr u32 text_color = IM_COL32(0xff, 0xff, 0xff, 255);
+  // The fixed-width font doesn't have icons.
+  ImFont* const icon_font = ImGuiManager::GetTextFont();
+  ImFont* const font = ImGuiManager::GetFixedFont();
+  const float icon_font_size = ImGuiManager::GetOSDFontSize();
+  const float font_size = OSDScale(14.0f);
+  const float text_offset_y = ImFloor((icon_font_size - font_size) * 0.5f);
+  const float char_width = font->CalcTextSizeA(font_size, 0.0f, FLT_MAX, 0.0f, "0").x;
 
   const ImVec2& display_size = ImGui::GetIO().DisplaySize;
   ImDrawList* dl = ImGui::GetBackgroundDrawList();
 
-  float current_x = ImFloor(margin);
+  float current_x;
   float current_y =
     ImFloor(display_size.y - margin -
-            ((static_cast<float>(s_input_overlay_state.num_active_pads) * (font_size + spacing)) - spacing));
+            ((static_cast<float>(s_input_overlay_state.num_active_pads) * (icon_font_size + spacing)) - spacing));
 
-  // This is a bit of a pain. Some of the glyphs slightly overhang/overshoot past the baseline, resulting
-  // in the glyphs getting clipped if we use the text height/margin as a clip point. Instead, just clamp it
-  // to the display size, the margin should be enough to allow for overshooting.
-  const ImVec4 clip_rect(current_x, current_y, display_size.x - margin, display_size.y);
+  const auto draw_icon = [&dl, &icon_font, &icon_font_size, &current_x, &current_y](u32 color, const char* icon) {
+    current_x +=
+      FullscreenUI::RenderOutlinedText(dl, icon_font, icon_font_size, 0.0f, ImVec2(current_x, current_y), color, icon)
+        .x;
+  };
+  const auto draw_text = [&dl, &font, &font_size, &current_x, &current_y, &text_offset_y](float weight, u32 color,
+                                                                                          std::string_view text) {
+    current_x += FullscreenUI::RenderOutlinedText(dl, font, font_size, weight,
+                                                  ImVec2(current_x, current_y + text_offset_y), color, text)
+                   .x;
+  };
 
   SmallString text;
 
@@ -875,45 +904,49 @@ void ImGuiManager::DrawInputsOverlay()
     const Controller::ControllerInfo& cinfo = Controller::GetControllerInfo(pstate.ctype);
     const char* port_label = Controller::GetPortDisplayName(pstate.port, pstate.slot, pstate.multitap);
 
-    float text_start_x = current_x;
+    current_x = ImFloor(margin);
     if (cinfo.icon_name)
     {
-      const ImVec2 icon_size = FullscreenUI::RenderOutlinedText(
-        dl, font, font_size, font_weight, ImVec2(current_x, current_y), pstate.icon_color, cinfo.icon_name);
-      text_start_x += icon_size.x;
-      text.format(" {}", port_label);
+      draw_icon(pstate.icon_color, cinfo.icon_name);
+      current_x += char_width;
     }
-    else
-    {
-      text.format("{} |", port_label);
-    }
+    draw_text(FIXED_BOLD_WEIGHT, OUTLINED_LABEL_COLOR, port_label);
 
     for (const Controller::ControllerBindingInfo& bi : cinfo.bindings)
     {
+      text.clear();
       if (bi.type >= InputBindingInfo::Type::Button && bi.type <= InputBindingInfo::Type::HalfAxis)
       {
         // axes are always shown when not near resting, buttons only shown when active
         const float value = pstate.bind_state[bi.bind_index];
         const float threshold = (bi.type == InputBindingInfo::Type::Button) ? 0.5f : (254.0f / 255.0f);
-        if (value >= threshold)
-          text.append_format(" {}", bi.icon_name ? bi.icon_name : bi.name);
-        else if (value > (1.0f / 255.0f))
-          text.append_format(" {}: {:.2f}", bi.icon_name ? bi.icon_name : bi.name, value);
+        if (value <= (1.0f / 255.0f))
+          continue;
+        if (value < threshold)
+          text.format(": {:.2f}", value);
       }
       else if (bi.type == InputBindingInfo::Type::Motor)
       {
         const float value = pstate.bind_state[bi.bind_index];
-        if (value >= 1.0f)
-          text.append_format(" {}", bi.icon_name ? bi.icon_name : bi.name);
-        else if (value > 0.0f)
-          text.append_format(" {}: {:.0f}%", bi.icon_name ? bi.icon_name : bi.name, std::ceil(value * 100.0f));
+        if (value <= 0.0f)
+          continue;
+        if (value < 1.0f)
+          text.format(": {:.0f}%", std::ceil(value * 100.0f));
       }
+      else
+      {
+        continue;
+      }
+
+      current_x += char_width;
+      if (bi.icon_name)
+        draw_icon(PANEL_VALUE_COLOR, bi.icon_name);
+      else
+        draw_text(500.0f, PANEL_VALUE_COLOR, bi.name);
+      draw_text(500.0f, PANEL_VALUE_COLOR, text);
     }
 
-    FullscreenUI::RenderOutlinedText(dl, font, font_size, font_weight, ImVec2(text_start_x, current_y), text_color,
-                                     text);
-
-    current_y += font_size + spacing;
+    current_y += icon_font_size + spacing;
   }
 }
 
