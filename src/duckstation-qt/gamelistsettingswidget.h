@@ -112,4 +112,6 @@ private:
   Ui::GameListSettingsWidget m_ui;
   GameListSearchDirectoriesModel* m_directory_model;
   GameListExcludedPathsModel* m_excluded_paths_model;
+  const QIcon m_search_directories_placeholder_icon;
+  const QIcon m_excluded_paths_placeholder_icon;
 };

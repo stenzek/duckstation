@@ -104,7 +104,10 @@ static QString formatValue(u32 value, bool is_signed)
     return QString::number(static_cast<uint>(value));
 }
 
-MemoryScannerWindow::MemoryScannerWindow() : QWidget()
+MemoryScannerWindow::MemoryScannerWindow()
+  : QWidget(), m_scan_placeholder_icon(u":/icons/monochrome/svg/search-line.svg"_s),
+    m_no_matches_placeholder_icon(u":/icons/monochrome/svg/search-close-line.svg"_s),
+    m_watch_placeholder_icon(u":/icons/monochrome/svg/eye-line.svg"_s)
 {
   m_ui.setupUi(this);
   setupAdditionalUi();
@@ -213,18 +216,21 @@ bool MemoryScannerWindow::eventFilter(QObject* object, QEvent* event)
   {
     if (object == m_ui.scanTable->viewport())
     {
-      if (QtUtils::DrawItemViewPlaceholderText(
-            m_ui.scanTable, m_has_searched ?
-                              tr("No matches found. Adjust the search parameters and click New Search.") :
-                              tr("No results. Choose search parameters and click New Search.")))
-      {
+      const bool drawn =
+        m_has_searched ?
+          QtUtils::DrawItemViewPlaceholderText(
+            m_ui.scanTable, tr("No matches found. Adjust the search parameters and click New Search."),
+            &m_no_matches_placeholder_icon) :
+          QtUtils::DrawItemViewPlaceholderText(
+            m_ui.scanTable, tr("No results. Choose search parameters and click New Search."), &m_scan_placeholder_icon);
+      if (drawn)
         return true;
-      }
     }
     else if (object == m_ui.watchTable->viewport())
     {
       if (QtUtils::DrawItemViewPlaceholderText(
-            m_ui.watchTable, tr("Select results above and click Watch Selected, or add an address manually.")))
+            m_ui.watchTable, tr("Select results above and click Watch Selected, or add an address manually."),
+            &m_watch_placeholder_icon))
       {
         return true;
       }

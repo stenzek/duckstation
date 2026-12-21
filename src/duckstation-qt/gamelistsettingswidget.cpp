@@ -304,7 +304,9 @@ bool GameListExcludedPathsModel::dropMimeData(const QMimeData* data, Qt::DropAct
   return true;
 }
 
-GameListSettingsWidget::GameListSettingsWidget(SettingsWindow* dialog, QWidget* parent) : QWidget(parent)
+GameListSettingsWidget::GameListSettingsWidget(SettingsWindow* dialog, QWidget* parent)
+  : QWidget(parent), m_search_directories_placeholder_icon(u":/icons/monochrome/svg/folder-add-line.svg"_s),
+    m_excluded_paths_placeholder_icon(u":/icons/monochrome/svg/file-forbid-line.svg"_s)
 {
   m_ui.setupUi(this);
 
@@ -446,7 +448,8 @@ bool GameListSettingsWidget::eventFilter(QObject* object, QEvent* event)
     {
       if (QtUtils::DrawItemViewPlaceholderText(
             m_ui.searchDirectoryList,
-            tr("No search directories. Add a folder, or drag one here, to choose where your games are stored.")))
+            tr("No search directories. Add a folder, or drag one here, to choose where your games are stored."),
+            &m_search_directories_placeholder_icon))
       {
         return true;
       }
@@ -454,7 +457,8 @@ bool GameListSettingsWidget::eventFilter(QObject* object, QEvent* event)
     else if (object == m_ui.excludedPaths->viewport())
     {
       if (QtUtils::DrawItemViewPlaceholderText(
-            m_ui.excludedPaths, tr("No excluded paths. Files or folders added here will be skipped when scanning.")))
+            m_ui.excludedPaths, tr("No excluded paths. Files or folders added here will be skipped when scanning."),
+            &m_excluded_paths_placeholder_icon))
       {
         return true;
       }

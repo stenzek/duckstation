@@ -84,5 +84,8 @@ private:
 
   QTimer* m_update_timer = nullptr;
   std::string m_watch_save_filename;
+  const QIcon m_scan_placeholder_icon;
+  const QIcon m_no_matches_placeholder_icon;
+  const QIcon m_watch_placeholder_icon;
   bool m_has_searched = false;
 };

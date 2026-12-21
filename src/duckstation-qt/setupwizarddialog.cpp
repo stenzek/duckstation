@@ -41,6 +41,7 @@
 using namespace Qt::StringLiterals;
 
 SetupWizardDialog::SetupWizardDialog()
+  : m_search_directories_placeholder_icon(u":/icons/monochrome/svg/folder-add-line.svg"_s)
 {
   setupUi();
   updatePageLabels(-1);
@@ -322,7 +323,8 @@ bool SetupWizardDialog::eventFilter(QObject* object, QEvent* event)
   if (event->type() == QEvent::Paint && object == m_ui.searchDirectoryList->viewport() &&
       QtUtils::DrawItemViewPlaceholderText(
         m_ui.searchDirectoryList,
-        tr("No search directories. Add a folder, or drag one here, to choose where your games are stored.")))
+        tr("No search directories. Add a folder, or drag one here, to choose where your games are stored."),
+        &m_search_directories_placeholder_icon))
   {
     return true;
   }

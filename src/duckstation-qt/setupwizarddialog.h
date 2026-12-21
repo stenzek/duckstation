@@ -92,6 +92,7 @@ private:
 private:
   Ui::SetupWizardDialog m_ui;
   GameListSearchDirectoriesModel* m_directory_model;
+  const QIcon m_search_directories_placeholder_icon;
 
   std::array<QLabel*, Page_Count> m_page_labels;
 };
