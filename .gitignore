@@ -21,6 +21,8 @@ ipch/*
 *.vcxproj.user
 *.VC.opendb
 *.VC.db
+/src/*/*.log
+/dep/*/*.log
 /.vscode/
 # CLion
 /.idea/
