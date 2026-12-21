@@ -2400,7 +2400,7 @@ void GameListWidget::populateIconSourceMenu(QMenu* menu)
   // to avoid duplicating the strings so we use the GameList translation function instead
   static constexpr std::array<const char*, static_cast<size_t>(GameList::IconSource::MaxCount)> icons = {{
     ":/icons/monochrome/svg/disc-line.svg",
-    ":/icons/monochrome/svg/magic-line.svg",
+    ":/icons/monochrome/svg/stack-line.svg",
     ":/icons/monochrome/svg/image-fill.svg",
     ":/icons/monochrome/svg/memcard-line.svg",
     ":/icons/monochrome/svg/trophy-line.svg",
