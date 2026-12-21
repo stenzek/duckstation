@@ -15,6 +15,8 @@
 #include "core/core.h"
 #include "core/game_database.h"
 #include "core/game_list.h"
+#include "core/settings.h"
+#include "core/system.h"
 
 #include "util/translation.h"
 

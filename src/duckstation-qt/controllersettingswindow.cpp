@@ -10,6 +10,7 @@
 
 #include "core/controller.h"
 #include "core/core.h"
+#include "core/system.h"
 
 #include "util/ini_settings_interface.h"
 #include "util/input_manager.h"

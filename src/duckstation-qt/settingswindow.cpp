@@ -26,7 +26,9 @@
 #include "verticalscrollarea.h"
 
 #include "core/achievements.h"
+#include "core/game_list.h"
 #include "core/host.h"
+#include "core/system.h"
 
 #include "util/ini_settings_interface.h"
 

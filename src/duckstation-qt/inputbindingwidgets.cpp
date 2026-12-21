@@ -10,6 +10,7 @@
 
 #include "core/core.h"
 #include "core/host.h"
+#include "core/settings.h"
 
 #include "common/assert.h"
 #include "common/bitutils.h"

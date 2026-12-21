@@ -13,6 +13,7 @@
 #include "togglebutton.h"
 
 #include "core/cheats.h"
+#include "core/settings.h"
 
 #include "common/assert.h"
 

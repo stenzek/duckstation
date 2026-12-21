@@ -5,6 +5,8 @@
 #include "settingswindow.h"
 #include "settingwidgetbinder.h"
 
+#include "common/threading.h"
+
 #include "moc_debuggingsettingswidget.cpp"
 
 using namespace Qt::StringLiterals;

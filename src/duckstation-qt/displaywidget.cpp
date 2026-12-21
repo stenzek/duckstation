@@ -9,8 +9,10 @@
 
 #include "core/core.h"
 #include "core/fullscreenui.h"
+#include "core/settings.h"
 
 #include "util/imgui_manager.h"
+#include "util/input_manager.h"
 
 #include "common/assert.h"
 #include "common/bitutils.h"
@@ -761,7 +763,7 @@ bool AuxiliaryDisplayWidget::event(QEvent* event)
 
           g_core_thread->queueAuxiliaryRenderWindowInputEvent(
             m_userdata, Host::AuxiliaryRenderWindowEvent::TextEntered,
-            Host::AuxiliaryRenderWindowEventParam{.uint_param = static_cast<u32>(ch.unicode())});
+            Host::AuxiliaryRenderWindowEventParam{.uint_param = static_cast<u32>(ch.unicode())}, {}, {});
         }
       }
 
@@ -772,7 +774,7 @@ bool AuxiliaryDisplayWidget::event(QEvent* event)
         m_userdata,
         (type == QEvent::KeyPress) ? Host::AuxiliaryRenderWindowEvent::KeyPressed :
                                      Host::AuxiliaryRenderWindowEvent::KeyReleased,
-        Host::AuxiliaryRenderWindowEventParam{.uint_param = static_cast<u32>(key_event->key())});
+        Host::AuxiliaryRenderWindowEventParam{.uint_param = static_cast<u32>(key_event->key())}, {}, {});
 
       return true;
     }
@@ -788,7 +790,7 @@ bool AuxiliaryDisplayWidget::event(QEvent* event)
       g_core_thread->queueAuxiliaryRenderWindowInputEvent(
         m_userdata, Host::AuxiliaryRenderWindowEvent::MouseMoved,
         Host::AuxiliaryRenderWindowEventParam{.float_param = scaled_x},
-        Host::AuxiliaryRenderWindowEventParam{.float_param = scaled_y});
+        Host::AuxiliaryRenderWindowEventParam{.float_param = scaled_y}, {});
 
       return true;
     }
@@ -803,7 +805,7 @@ bool AuxiliaryDisplayWidget::event(QEvent* event)
         (type == QEvent::MouseButtonRelease) ? Host::AuxiliaryRenderWindowEvent::MouseReleased :
                                                Host::AuxiliaryRenderWindowEvent::MousePressed,
         Host::AuxiliaryRenderWindowEventParam{.uint_param = button_index},
-        Host::AuxiliaryRenderWindowEventParam{.uint_param = BoolToUInt32(type == QEvent::MouseButtonRelease)});
+        Host::AuxiliaryRenderWindowEventParam{.uint_param = BoolToUInt32(type == QEvent::MouseButtonRelease)}, {});
 
       return true;
     }
@@ -817,7 +819,7 @@ bool AuxiliaryDisplayWidget::event(QEvent* event)
         g_core_thread->queueAuxiliaryRenderWindowInputEvent(
           m_userdata, Host::AuxiliaryRenderWindowEvent::MouseWheel,
           Host::AuxiliaryRenderWindowEventParam{.float_param = static_cast<float>(delta.x())},
-          Host::AuxiliaryRenderWindowEventParam{.float_param = static_cast<float>(delta.y())});
+          Host::AuxiliaryRenderWindowEventParam{.float_param = static_cast<float>(delta.y())}, {});
       }
 
       return true;
@@ -828,7 +830,8 @@ bool AuxiliaryDisplayWidget::event(QEvent* event)
       if (m_destroying)
         return QWidget::event(event);
 
-      g_core_thread->queueAuxiliaryRenderWindowInputEvent(m_userdata, Host::AuxiliaryRenderWindowEvent::CloseRequest);
+      g_core_thread->queueAuxiliaryRenderWindowInputEvent(m_userdata, Host::AuxiliaryRenderWindowEvent::CloseRequest,
+                                                          {}, {}, {});
       event->ignore();
       return true;
     }

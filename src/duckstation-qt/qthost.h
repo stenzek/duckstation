@@ -5,14 +5,10 @@
 
 #include "qtutils.h"
 
-#include "core/game_list.h"
 #include "core/host.h"
-#include "core/system.h"
 #include "core/types.h"
 
-#include "util/gpu_device.h"
-#include "util/imgui_manager.h"
-#include "util/input_manager.h"
+#include "util/window_info.h"
 
 #include <QtCore/QByteArray>
 #include <QtCore/QList>
@@ -26,13 +22,11 @@
 
 #include <atomic>
 #include <functional>
-#include <map>
 #include <memory>
 #include <mutex>
 #include <optional>
 #include <string>
 #include <utility>
-#include <variant>
 #include <vector>
 
 class QActionGroup;
@@ -43,6 +37,7 @@ class QTimer;
 class QTranslator;
 
 class INISettingsInterface;
+class SettingsInterface;
 enum class MediaCaptureMode : u8;
 
 enum class RenderAPI : u8;
@@ -50,13 +45,19 @@ class GPUDevice;
 
 class GPUBackend;
 
+struct SystemBootParameters;
+
 class MainWindow;
 class DisplayWidget;
 class InputDeviceListModel;
 
 namespace Host {
 enum class NumberFormatType : u8;
-}
+enum class AuxiliaryRenderWindowEvent : u8;
+union AuxiliaryRenderWindowEventParam;
+using AuxiliaryRenderWindowHandle = void*;
+using AuxiliaryRenderWindowUserData = void*;
+} // namespace Host
 
 namespace Achievements {
 enum class LoginRequestReason;
@@ -94,9 +95,9 @@ public:
   /// Queues an input event for an additional render window to the emu thread.
   void queueAuxiliaryRenderWindowInputEvent(Host::AuxiliaryRenderWindowUserData userdata,
                                             Host::AuxiliaryRenderWindowEvent event,
-                                            Host::AuxiliaryRenderWindowEventParam param1 = {},
-                                            Host::AuxiliaryRenderWindowEventParam param2 = {},
-                                            Host::AuxiliaryRenderWindowEventParam param3 = {});
+                                            Host::AuxiliaryRenderWindowEventParam param1,
+                                            Host::AuxiliaryRenderWindowEventParam param2,
+                                            Host::AuxiliaryRenderWindowEventParam param3);
 
 Q_SIGNALS:
   void errorReported(const QString& title, const QString& message);

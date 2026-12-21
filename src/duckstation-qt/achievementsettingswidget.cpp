@@ -16,6 +16,7 @@
 
 #include "common/bitutils.h"
 #include "common/string_util.h"
+#include "common/threading.h"
 
 #include <QtCore/QDateTime>
 #include <QtCore/QPointer>

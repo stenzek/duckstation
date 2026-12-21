@@ -5,6 +5,7 @@
 
 #include "core/core.h"
 #include "core/fullscreenui_widgets.h"
+#include "core/settings.h"
 
 #include "common/error.h"
 #include "common/file_system.h"

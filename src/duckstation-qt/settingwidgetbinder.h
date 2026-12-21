@@ -15,6 +15,7 @@
 #include "common/assert.h"
 #include "common/file_system.h"
 #include "common/path.h"
+#include "common/settings_interface.h"
 #include "common/small_string.h"
 
 #include <QtCore/QSignalBlocker>

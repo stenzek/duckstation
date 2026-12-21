@@ -7,9 +7,12 @@
 #include "core/achievements.h"
 #include "core/core.h"
 #include "core/host.h"
+#include "core/settings.h"
+#include "core/system.h"
 
 #include "common/assert.h"
 #include "common/error.h"
+#include "common/threading.h"
 
 #include "moc_achievementlogindialog.cpp"
 

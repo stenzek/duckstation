@@ -26,6 +26,7 @@
 #include "common/log.h"
 #include "common/path.h"
 #include "common/string_util.h"
+#include "common/threading.h"
 
 #include <QtCore/QDate>
 #include <QtCore/QDateTime>

@@ -9,6 +9,7 @@
 
 #include "core/core.h"
 #include "core/game_list.h"
+#include "core/settings.h"
 
 #include "common/error.h"
 #include "common/string_util.h"
