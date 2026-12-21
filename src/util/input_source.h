@@ -65,7 +65,7 @@ public:
   virtual InputManager::DeviceList EnumerateDevices() = 0;
 
   /// Enumerates available vibration motors at the time of call.
-  virtual InputManager::DeviceEffectList EnumerateEffects(std::optional<InputBindingInfo::Type> type,
+  virtual InputManager::DeviceEffectList EnumerateEffects(std::optional<InputBindingType> type,
                                                           std::optional<InputBindingKey> for_device) = 0;
 
   /// Returns the number of pollable devices managed by this source.

@@ -62,11 +62,11 @@ static std::vector<u8> WithStatus(std::vector<u8> reply, u8 status)
 
 TEST(NeGconInputs, BindingIndices)
 {
-  const Controller::ControllerBindingInfo* negcon_steering_left = FindBinding(NeGcon::INFO, "SteeringLeft");
-  const Controller::ControllerBindingInfo* rumble_analog = FindBinding(NeGconRumble::INFO, "Analog");
-  const Controller::ControllerBindingInfo* rumble_steering_left = FindBinding(NeGconRumble::INFO, "SteeringLeft");
-  const Controller::ControllerBindingInfo* rumble_large_motor = FindBinding(NeGconRumble::INFO, "LargeMotor");
-  const Controller::ControllerBindingInfo* rumble_mode_led = FindBinding(NeGconRumble::INFO, "ModeLED");
+  const ControllerBindingInfo* negcon_steering_left = FindBinding(NeGcon::INFO, "SteeringLeft");
+  const ControllerBindingInfo* rumble_analog = FindBinding(NeGconRumble::INFO, "Analog");
+  const ControllerBindingInfo* rumble_steering_left = FindBinding(NeGconRumble::INFO, "SteeringLeft");
+  const ControllerBindingInfo* rumble_large_motor = FindBinding(NeGconRumble::INFO, "LargeMotor");
+  const ControllerBindingInfo* rumble_mode_led = FindBinding(NeGconRumble::INFO, "ModeLED");
 
   ASSERT_NE(negcon_steering_left, nullptr);
   ASSERT_NE(rumble_analog, nullptr);

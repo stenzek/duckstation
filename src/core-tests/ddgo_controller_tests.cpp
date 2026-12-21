@@ -273,7 +273,7 @@ TEST(DDGoController, TransitionFrames)
 TEST(DDGoController, Defaults)
 {
   // 10 transition frames by default.
-  for (const SettingInfo& setting : DDGoController::INFO.settings)
+  for (const InputSettingInfo& setting : DDGoController::INFO.settings)
   {
     if (std::string_view(setting.name) == "PowerTransitionFrames" ||
         std::string_view(setting.name) == "BrakeTransitionFrames")

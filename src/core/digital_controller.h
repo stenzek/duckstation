@@ -31,9 +31,9 @@ public:
     Count
   };
 
-  static const Controller::ControllerInfo INFO;
-  static const Controller::ControllerInfo INFO_POPN;
-  static const Controller::ControllerInfo INFO_DDGO;
+  static const ControllerInfo INFO;
+  static const ControllerInfo INFO_POPN;
+  static const ControllerInfo INFO_DDGO;
 
   DigitalController(u32 index, ControllerType type, u16 button_mask);
   ~DigitalController() override;

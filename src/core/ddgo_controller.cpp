@@ -233,12 +233,12 @@ std::unique_ptr<DDGoController> DDGoController::Create(u32 index)
   return std::make_unique<DDGoController>(index);
 }
 
-static const Controller::ControllerBindingInfo s_binding_info[] = {
+static const ControllerBindingInfo s_binding_info[] = {
 // clang-format off
 #define BUTTON(name, display_name, icon_name, image_element, button, genb) \
-  {name, display_name, icon_name, image_element, static_cast<u32>(button), InputBindingInfo::Type::Button, genb}
+  {name, display_name, icon_name, image_element, static_cast<u32>(button), InputBindingType::Button, genb}
 #define AXIS(name, display_name, icon_name, image_element, axis, genb) \
-  {name, display_name, icon_name, image_element, static_cast<u32>(axis), InputBindingInfo::Type::HalfAxis, genb}
+  {name, display_name, icon_name, image_element, static_cast<u32>(axis), InputBindingType::HalfAxis, genb}
 
   BUTTON("Select", TRANSLATE_NOOP("DDGoController", "Select"), ICON_PF_SELECT_SHARE, "Select", DDGoController::Bind::Select, GenericInputBinding::Select),
   BUTTON("Start", TRANSLATE_NOOP("DDGoController", "Start"), ICON_PF_START, "Start", DDGoController::Bind::Start, GenericInputBinding::Start),
@@ -270,30 +270,32 @@ static const Controller::ControllerBindingInfo s_binding_info[] = {
 #undef BUTTON
 };
 
-static const SettingInfo s_settings[] = {
-  {SettingInfo::Type::Float, "AnalogDeadzone", TRANSLATE_NOOP("DDGoController", "Analog Deadzone"),
+static const InputSettingInfo s_settings[] = {
+  {InputSettingInfo::Type::Float, "AnalogDeadzone", TRANSLATE_NOOP("DDGoController", "Analog Deadzone"),
    TRANSLATE_NOOP("DDGoController",
                   "Sets the analog stick deadzone, i.e. the fraction of the stick movement which will be ignored."),
    "0", "0", "1", "0.01", "%.0f%%", nullptr, 100.0f},
-  {SettingInfo::Type::Float, "AnalogSensitivity", TRANSLATE_NOOP("DDGoController", "Analog Sensitivity"),
+  {InputSettingInfo::Type::Float, "AnalogSensitivity", TRANSLATE_NOOP("DDGoController", "Analog Sensitivity"),
    TRANSLATE_NOOP(
      "DDGoController",
      "Sets the analog stick axis scaling factor. A value between 130% and 140% is recommended when using recent "
      "controllers, e.g. DualShock 4, Xbox One Controller."),
    "1.33", "0.01", "2", "0.01", "%.0f%%", nullptr, 100.0f},
-  {SettingInfo::Type::Integer, "PowerTransitionFrames", TRANSLATE_NOOP("DDGoController", "Power Transition Frames"),
+  {InputSettingInfo::Type::Integer, "PowerTransitionFrames",
+   TRANSLATE_NOOP("DDGoController", "Power Transition Frames"),
    TRANSLATE_NOOP("DDGoController", "Sets the number of frames that the controller will report the "
                                     "transitioning/inbetween state when changing power level."),
    "10", "0", "255", "1", "%d", nullptr, 1.0f},
-  {SettingInfo::Type::Integer, "BrakeTransitionFrames", TRANSLATE_NOOP("DDGoController", "Brake Transition Frames"),
+  {InputSettingInfo::Type::Integer, "BrakeTransitionFrames",
+   TRANSLATE_NOOP("DDGoController", "Brake Transition Frames"),
    TRANSLATE_NOOP("DDGoController", "Sets the number of frames that the controller will report the "
                                     "transitioning/inbetween state when changing brake level."),
    "10", "0", "255", "1", "%d", nullptr, 1.0f}};
 
-const Controller::ControllerInfo DDGoController::INFO = {ControllerType::DDGoController,
-                                                         "DDGoController",
-                                                         TRANSLATE_NOOP("ControllerType", "Densha de Go! Controller"),
-                                                         ICON_PF_FIGHT_STICK_JOYSTICK,
-                                                         "images/controllers/ddgo_controller.svg",
-                                                         s_binding_info,
-                                                         s_settings};
+const ControllerInfo DDGoController::INFO = {ControllerType::DDGoController,
+                                             "DDGoController",
+                                             TRANSLATE_NOOP("ControllerType", "Densha de Go! Controller"),
+                                             ICON_PF_FIGHT_STICK_JOYSTICK,
+                                             "images/controllers/ddgo_controller.svg",
+                                             s_binding_info,
+                                             s_settings};

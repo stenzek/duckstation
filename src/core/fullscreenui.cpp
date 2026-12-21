@@ -1160,7 +1160,7 @@ void FullscreenUI::DoToggleAnalogMode()
       if (!ctrl)
         continue;
 
-      for (const Controller::ControllerBindingInfo& bi : Controller::GetControllerInfo(ctrl->GetType()).bindings)
+      for (const ControllerBindingInfo& bi : Controller::GetControllerInfo(ctrl->GetType()).bindings)
       {
         if (std::strcmp(bi.name, "Analog") == 0)
         {

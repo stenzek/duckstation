@@ -9,9 +9,9 @@
 
 using InputManager::MacroSequenceAction;
 
-static u32 GetBindIndex(const Controller::ControllerInfo& cinfo, std::string_view name)
+static u32 GetBindIndex(const ControllerInfo& cinfo, std::string_view name)
 {
-  for (const Controller::ControllerBindingInfo& bi : cinfo.bindings)
+  for (const ControllerBindingInfo& bi : cinfo.bindings)
   {
     if (name == bi.name)
       return bi.bind_index;
@@ -23,7 +23,7 @@ static u32 GetBindIndex(const Controller::ControllerInfo& cinfo, std::string_vie
 
 TEST(MacroSequence, ParseAndFormat)
 {
-  const Controller::ControllerInfo& cinfo = Controller::GetControllerInfo(ControllerType::DigitalController);
+  const ControllerInfo& cinfo = Controller::GetControllerInfo(ControllerType::DigitalController);
   const std::vector<MacroSequenceAction> actions =
     InputManager::ParseMacroSequence("Cross 4 Cross:0 Square:0.5  Up 10", cinfo);
   ASSERT_EQ(actions.size(), 6u);
@@ -43,7 +43,7 @@ TEST(MacroSequence, ParseAndFormat)
 
 TEST(MacroSequence, ParseSkipsInvalidTokens)
 {
-  const Controller::ControllerInfo& cinfo = Controller::GetControllerInfo(ControllerType::DigitalController);
+  const ControllerInfo& cinfo = Controller::GetControllerInfo(ControllerType::DigitalController);
 
   // Unknown binds, bad values, trailing junk on waits and zero-frame waits are dropped. Values are clamped.
   const std::vector<MacroSequenceAction> actions =
@@ -59,7 +59,7 @@ TEST(MacroSequence, ParseSkipsInvalidTokens)
 
 TEST(MacroSequence, FormatRoundsValues)
 {
-  const Controller::ControllerInfo& cinfo = Controller::GetControllerInfo(ControllerType::AnalogController);
+  const ControllerInfo& cinfo = Controller::GetControllerInfo(ControllerType::AnalogController);
   const MacroSequenceAction actions[] = {
     {GetBindIndex(cinfo, "LLeft"), 0, 1.0f / 3.0f},
     {MacroSequenceAction::WAIT_BIND_INDEX, 2, 0.0f},
@@ -71,7 +71,7 @@ TEST(MacroSequence, FormatRoundsValues)
 TEST(MacroSequence, ConvertLegacyChord)
 {
   // A chord without a toggle frequency just holds the binds.
-  const Controller::ControllerInfo& cinfo = Controller::GetControllerInfo(ControllerType::DigitalController);
+  const ControllerInfo& cinfo = Controller::GetControllerInfo(ControllerType::DigitalController);
   const std::vector<MacroSequenceAction> actions =
     InputManager::ConvertLegacyMacroToSequence("Cross&Square", 0.5f, 0, cinfo);
   EXPECT_EQ(InputManager::FormatMacroSequence(actions, cinfo), "Cross:0.5 Square:0.5");
@@ -80,7 +80,7 @@ TEST(MacroSequence, ConvertLegacyChord)
 TEST(MacroSequence, ConvertLegacyTurbo)
 {
   // Turbo is on for the frequency, then off for the frequency.
-  const Controller::ControllerInfo& cinfo = Controller::GetControllerInfo(ControllerType::DigitalController);
+  const ControllerInfo& cinfo = Controller::GetControllerInfo(ControllerType::DigitalController);
   const std::vector<MacroSequenceAction> actions =
     InputManager::ConvertLegacyMacroToSequence("Cross&Bogus&Square", 1.0f, 3, cinfo);
   EXPECT_EQ(InputManager::FormatMacroSequence(actions, cinfo), "Cross Square 3 Cross:0 Square:0 3");
@@ -91,7 +91,7 @@ TEST(MacroSequence, ConvertLegacyTurbo)
 TEST(MacroSequence, ConvertRecorded)
 {
   // Waits start from the first input, and changes to a bind within a frame are merged.
-  const Controller::ControllerInfo& cinfo = Controller::GetControllerInfo(ControllerType::DigitalController);
+  const ControllerInfo& cinfo = Controller::GetControllerInfo(ControllerType::DigitalController);
   const u32 cross = GetBindIndex(cinfo, "Cross");
   const u32 square = GetBindIndex(cinfo, "Square");
   const MacroSequenceAction recorded[] = {
@@ -107,7 +107,7 @@ TEST(MacroSequence, ConvertRecorded)
 TEST(MacroSequence, ConvertRecordedSameFrameRelease)
 {
   // A press and release in the same frame is held for a frame, so the game still sees it.
-  const Controller::ControllerInfo& cinfo = Controller::GetControllerInfo(ControllerType::DigitalController);
+  const ControllerInfo& cinfo = Controller::GetControllerInfo(ControllerType::DigitalController);
   const u32 cross = GetBindIndex(cinfo, "Cross");
   const u32 square = GetBindIndex(cinfo, "Square");
   const MacroSequenceAction recorded[] = {
@@ -120,7 +120,7 @@ TEST(MacroSequence, ConvertRecordedSameFrameRelease)
 TEST(MacroSequence, ConvertRecordedReleaseHeld)
 {
   // Binds still held at the end are released a frame later.
-  const Controller::ControllerInfo& cinfo = Controller::GetControllerInfo(ControllerType::DigitalController);
+  const ControllerInfo& cinfo = Controller::GetControllerInfo(ControllerType::DigitalController);
   const u32 cross = GetBindIndex(cinfo, "Cross");
   const u32 square = GetBindIndex(cinfo, "Square");
   const MacroSequenceAction recorded[] = {{cross, 2, 1.0f}, {square, 4, 1.0f}, {cross, 6, 0.0f}};

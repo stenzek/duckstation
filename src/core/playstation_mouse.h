@@ -21,7 +21,7 @@ public:
     BindingCount = 4,
   };
 
-  static const Controller::ControllerInfo INFO;
+  static const ControllerInfo INFO;
 
   explicit PlayStationMouse(u32 index);
   ~PlayStationMouse() override;

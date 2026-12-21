@@ -325,7 +325,7 @@ InputManager::DeviceList DInputSource::EnumerateDevices()
   return ret;
 }
 
-InputManager::DeviceEffectList DInputSource::EnumerateEffects(std::optional<InputBindingInfo::Type> type,
+InputManager::DeviceEffectList DInputSource::EnumerateEffects(std::optional<InputBindingType> type,
                                                               std::optional<InputBindingKey> for_device)
 {
   return {};

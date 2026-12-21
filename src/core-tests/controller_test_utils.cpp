@@ -173,9 +173,9 @@ void LoadDefaultSettings(Controller& controller)
   controller.LoadSettings(si, "Pad1", true);
 }
 
-const Controller::ControllerBindingInfo* FindBinding(const Controller::ControllerInfo& info, std::string_view name)
+const ControllerBindingInfo* FindBinding(const ControllerInfo& info, std::string_view name)
 {
-  for (const Controller::ControllerBindingInfo& binding : info.bindings)
+  for (const ControllerBindingInfo& binding : info.bindings)
   {
     if (name == binding.name)
       return &binding;
@@ -184,9 +184,9 @@ const Controller::ControllerBindingInfo* FindBinding(const Controller::Controlle
   return nullptr;
 }
 
-bool HasSetting(const Controller::ControllerInfo& info, std::string_view name)
+bool HasSetting(const ControllerInfo& info, std::string_view name)
 {
-  for (const SettingInfo& setting : info.settings)
+  for (const InputSettingInfo& setting : info.settings)
   {
     if (name == setting.name)
       return true;
@@ -195,9 +195,9 @@ bool HasSetting(const Controller::ControllerInfo& info, std::string_view name)
   return false;
 }
 
-u32 GetBindIndex(const Controller::ControllerInfo& info, std::string_view name)
+u32 GetBindIndex(const ControllerInfo& info, std::string_view name)
 {
-  const Controller::ControllerBindingInfo* binding = FindBinding(info, name);
+  const ControllerBindingInfo* binding = FindBinding(info, name);
   EXPECT_NE(binding, nullptr) << name;
   return binding ? binding->bind_index : 0xFFFFFFFFu;
 }

@@ -35,7 +35,7 @@ public:
 
   ALWAYS_INLINE ControllerSettingsWindow* getDialog() const { return m_dialog; }
   ALWAYS_INLINE const std::string& getConfigSection() const { return m_config_section; }
-  ALWAYS_INLINE const Controller::ControllerInfo* getControllerInfo() const { return m_controller_info; }
+  ALWAYS_INLINE const ControllerInfo* getControllerInfo() const { return m_controller_info; }
   ALWAYS_INLINE u32 getPortNumber() const { return m_port_number; }
   ALWAYS_INLINE const QIcon& getIcon() { return m_icon; }
 
@@ -67,7 +67,7 @@ private:
   ControllerSettingsWindow* m_dialog;
 
   std::string m_config_section;
-  const Controller::ControllerInfo* m_controller_info;
+  const ControllerInfo* m_controller_info;
   u32 m_port_number;
 
   QIcon m_icon;
@@ -173,7 +173,7 @@ class ControllerCustomSettingsDialog final : public QDialog
 {
 public:
   ControllerCustomSettingsDialog(QWidget* parent, SettingsInterface* sif, const std::string& section,
-                                 std::span<const SettingInfo> settings, const char* tr_context,
+                                 std::span<const InputSettingInfo> settings, const char* tr_context,
                                  const QString& window_title);
   ~ControllerCustomSettingsDialog();
 };

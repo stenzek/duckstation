@@ -127,7 +127,6 @@
     <ClInclude Include="host.h" />
     <ClInclude Include="achievements.h" />
     <ClInclude Include="game_database.h" />
-    <ClInclude Include="input_types.h" />
     <ClInclude Include="negcon_rumble.h" />
     <ClInclude Include="pcdrv.h" />
     <ClInclude Include="game_list.h" />

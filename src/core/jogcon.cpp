@@ -369,16 +369,16 @@ std::unique_ptr<JogCon> JogCon::Create(u32 index)
   return std::make_unique<JogCon>(index);
 }
 
-constinit const Controller::ControllerBindingInfo JogCon::s_binding_info[] = {
+constinit const ControllerBindingInfo JogCon::s_binding_info[] = {
 #define BUTTON(name, display_name, icon_name, image_element, button, genb)                                             \
-  {name, display_name, icon_name, image_element, static_cast<u32>(button), InputBindingInfo::Type::Button, genb}
+  {name, display_name, icon_name, image_element, static_cast<u32>(button), InputBindingType::Button, genb}
 #define AXIS(name, display_name, icon_name, image_element, halfaxis, genb)                                             \
   {name,                                                                                                               \
    display_name,                                                                                                       \
    icon_name,                                                                                                          \
    image_element,                                                                                                      \
    HALFAXIS_BIND_START_INDEX + static_cast<u32>(halfaxis),                                                             \
-   InputBindingInfo::Type::HalfAxis,                                                                                   \
+   InputBindingType::HalfAxis,                                                                                         \
    genb}
 
   // clang-format off
@@ -403,43 +403,43 @@ constinit const Controller::ControllerBindingInfo JogCon::s_binding_info[] = {
 
   // clang-format on
 
-  {"ModeLED", TRANSLATE_NOOP("JogCon", "Mode LED"), ICON_PF_LED, "ModeLED", LED_BIND_START_INDEX,
-   InputBindingInfo::Type::LED, GenericInputBinding::ModeLED},
+  {"ModeLED", TRANSLATE_NOOP("JogCon", "Mode LED"), ICON_PF_LED, "ModeLED", LED_BIND_START_INDEX, InputBindingType::LED,
+   GenericInputBinding::ModeLED},
 
   {"Motor", TRANSLATE_NOOP("JogCon", "Vibration Motor"), ICON_PF_VIBRATION, nullptr, MOTOR_BIND_START_INDEX,
-   InputBindingInfo::Type::Motor, GenericInputBinding::LargeMotor},
+   InputBindingType::Motor, GenericInputBinding::LargeMotor},
 
   {"ForceFeedbackDevice", TRANSLATE_NOOP("JogCon", "Force Feedback Device"), nullptr, nullptr,
-   FFDEVICE_BIND_START_INDEX, InputBindingInfo::Type::Device, GenericInputBinding::Unknown},
+   FFDEVICE_BIND_START_INDEX, InputBindingType::Device, GenericInputBinding::Unknown},
 
 #undef BUTTON
 #undef AXIS
 };
 
-static const SettingInfo s_settings[] = {
-  {SettingInfo::Type::Float, "AnalogDeadzone", TRANSLATE_NOOP("JogCon", "Analog Deadzone"),
+static const InputSettingInfo s_settings[] = {
+  {InputSettingInfo::Type::Float, "AnalogDeadzone", TRANSLATE_NOOP("JogCon", "Analog Deadzone"),
    TRANSLATE_NOOP("JogCon",
                   "Sets the analog stick deadzone, i.e. the fraction of the stick movement which will be ignored."),
    "0", "0", "1", "0.01", "%.0f%%", nullptr, 100.0f},
-  {SettingInfo::Type::Float, "AnalogSensitivity", TRANSLATE_NOOP("JogCon", "Analog Sensitivity"),
+  {InputSettingInfo::Type::Float, "AnalogSensitivity", TRANSLATE_NOOP("JogCon", "Analog Sensitivity"),
    TRANSLATE_NOOP("JogCon", "Sets the analog stick axis scaling factor. A value between 130% and 140% is recommended "
                             "when using recent controllers, e.g. DualShock 4, Xbox One Controller."),
    "1.33", "0.01", "2", "0.01", "%.0f%%", nullptr, 100.0f},
-  {SettingInfo::Type::Float, "ButtonDeadzone", TRANSLATE_NOOP("JogCon", "Button/Trigger Deadzone"),
+  {InputSettingInfo::Type::Float, "ButtonDeadzone", TRANSLATE_NOOP("JogCon", "Button/Trigger Deadzone"),
    TRANSLATE_NOOP(
      "JogCon",
      "Sets the deadzone for activating buttons/triggers, i.e. the fraction of the trigger which will be ignored."),
    "0.25", "0.01", "1", "0.01", "%.0f%%", nullptr, 100.0f},
-  {SettingInfo::Type::Float, "SteeringHoldDeadzone", TRANSLATE_NOOP("JogCon", "Steering Hold Deadzone"),
+  {InputSettingInfo::Type::Float, "SteeringHoldDeadzone", TRANSLATE_NOOP("JogCon", "Steering Hold Deadzone"),
    TRANSLATE_NOOP(
      "JogCon", "Sets the deadzone for holding the wheel at the set position, i.e. when it will not trigger an effect."),
    "0.03", "0.01", "1", "0.01", "%.0f%%", nullptr, 100.0f},
 };
 
-const Controller::ControllerInfo JogCon::INFO = {ControllerType::JogCon,
-                                                 "JogCon",
-                                                 TRANSLATE_NOOP("ControllerType", "JogCon"),
-                                                 ICON_PF_JOGCON_CONTROLLER,
-                                                 "images/controllers/jogcon.svg",
-                                                 s_binding_info,
-                                                 s_settings};
+const ControllerInfo JogCon::INFO = {ControllerType::JogCon,
+                                     "JogCon",
+                                     TRANSLATE_NOOP("ControllerType", "JogCon"),
+                                     ICON_PF_JOGCON_CONTROLLER,
+                                     "images/controllers/jogcon.svg",
+                                     s_binding_info,
+                                     s_settings};

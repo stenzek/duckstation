@@ -3,8 +3,9 @@
 
 #pragma once
 
-#include "input_types.h"
 #include "types.h"
+
+#include "util/input_manager.h"
 
 #include <array>
 #include <memory>
@@ -18,37 +19,37 @@
 class SettingsInterface;
 class StateWrapper;
 
+struct ControllerBindingInfo
+{
+  const char* name;                    ///< Internal name for the binding.
+  const char* display_name;            ///< Localized name for the binding.
+  const char* icon_name;               ///< FA/PromptFont icon glyph name, if any.
+  const char* image_element;           ///< Element ID in the controller image SVG, if any.
+  u32 bind_index;                      ///< Index of the binding in the controller's bind state array.
+  InputBindingType type;               ///< Type of input for the binding.
+  GenericInputBinding generic_mapping; /// Generic input mapping for the binding, if any.
+};
+
+struct ControllerInfo
+{
+  ControllerType type;                             ///< Type of controller.
+  const char* name;                                ///< Internal name for the controller type.
+  const char* display_name;                        ///< Localized name for the controller type.
+  const char* icon_name;                           ///< FA/PromptFont icon glyph name, if any.
+  const char* image_name;                          ///< Name of the controller image SVG file, if any.
+  std::span<const ControllerBindingInfo> bindings; ///< List of bindings for the controller type.
+  std::span<const InputSettingInfo> settings;      ///< List of settings for the controller type.
+
+  /// Returns localized controller type name.
+  std::string_view GetDisplayName() const;
+
+  /// Returns localized controller type name.
+  std::string_view GetBindingDisplayName(const ControllerBindingInfo& bi) const;
+};
+
 class Controller
 {
 public:
-  struct ControllerBindingInfo
-  {
-    const char* name;                    ///< Internal name for the binding.
-    const char* display_name;            ///< Localized name for the binding.
-    const char* icon_name;               ///< FA/PromptFont icon glyph name, if any.
-    const char* image_element;           ///< Element ID in the controller image SVG, if any.
-    u32 bind_index;                      ///< Index of the binding in the controller's bind state array.
-    InputBindingInfo::Type type;         ///< Type of input for the binding.
-    GenericInputBinding generic_mapping; /// Generic input mapping for the binding, if any.
-  };
-
-  struct ControllerInfo
-  {
-    ControllerType type;                             ///< Type of controller.
-    const char* name;                                ///< Internal name for the controller type.
-    const char* display_name;                        ///< Localized name for the controller type.
-    const char* icon_name;                           ///< FA/PromptFont icon glyph name, if any.
-    const char* image_name;                          ///< Name of the controller image SVG file, if any.
-    std::span<const ControllerBindingInfo> bindings; ///< List of bindings for the controller type.
-    std::span<const SettingInfo> settings;           ///< List of settings for the controller type.
-
-    /// Returns localized controller type name.
-    std::string_view GetDisplayName() const;
-
-    /// Returns localized controller type name.
-    std::string_view GetBindingDisplayName(const ControllerBindingInfo& bi) const;
-  };
-
   /// Default stick deadzone/sensitivity.
   static constexpr float DEFAULT_STICK_DEADZONE = 0.0f;
   static constexpr float DEFAULT_STICK_SENSITIVITY = 1.33f;

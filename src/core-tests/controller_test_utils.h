@@ -145,11 +145,11 @@ void ExpectResumesAfterLoad(Controller& source, const Make& make_fresh, const st
 /// Loads the settings with an empty settings interface, so the defaults from LoadSettings() are used.
 void LoadDefaultSettings(Controller& controller);
 
-const Controller::ControllerBindingInfo* FindBinding(const Controller::ControllerInfo& info, std::string_view name);
-bool HasSetting(const Controller::ControllerInfo& info, std::string_view name);
+const ControllerBindingInfo* FindBinding(const ControllerInfo& info, std::string_view name);
+bool HasSetting(const ControllerInfo& info, std::string_view name);
 
 /// Returns the bind index of a named binding, failing the test if it doesn't exist.
-u32 GetBindIndex(const Controller::ControllerInfo& info, std::string_view name);
+u32 GetBindIndex(const ControllerInfo& info, std::string_view name);
 
 /// Saves and restores g_settings, for controllers that read it.
 class ControllerSettingsTest : public ::testing::Test

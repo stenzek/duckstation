@@ -173,19 +173,19 @@ std::unique_ptr<AnalogJoystick> AnalogJoystick::Create(u32 index)
   return std::make_unique<AnalogJoystick>(index);
 }
 
-constinit const Controller::ControllerBindingInfo AnalogJoystick::s_binding_info[] = {
+constinit const ControllerBindingInfo AnalogJoystick::s_binding_info[] = {
 #define BUTTON(name, display_name, icon_name, image_element, button, genb)                                             \
-  {name, display_name, icon_name, image_element, static_cast<u32>(button), InputBindingInfo::Type::Button, genb}
+  {name, display_name, icon_name, image_element, static_cast<u32>(button), InputBindingType::Button, genb}
 #define AXIS(name, display_name, icon_name, image_element, halfaxis, genb)                                             \
   {name,                                                                                                               \
    display_name,                                                                                                       \
    icon_name,                                                                                                          \
    image_element,                                                                                                      \
    HALFAXIS_BIND_START_INDEX + static_cast<u32>(halfaxis),                                                             \
-   InputBindingInfo::Type::HalfAxis,                                                                                   \
+   InputBindingType::HalfAxis,                                                                                         \
    genb}
 #define MODE_LED(name, display_name, icon_name, index, genb)                                                           \
-  {name, display_name, icon_name, nullptr, LED_BIND_START_INDEX + index, InputBindingInfo::Type::LED, genb}
+  {name, display_name, icon_name, nullptr, LED_BIND_START_INDEX + index, InputBindingType::LED, genb}
 
   // clang-format off
   BUTTON("Up", TRANSLATE_NOOP("AnalogJoystick", "D-Pad Up"), ICON_PF_DPAD_UP, "DPad", AnalogJoystick::Button::Up, GenericInputBinding::DPadUp),
@@ -226,37 +226,37 @@ static constexpr const char* s_invert_settings[] = {
   TRANSLATE_NOOP("AnalogJoystick", "Invert Up/Down"), TRANSLATE_NOOP("AnalogJoystick", "Invert Left/Right + Up/Down"),
   nullptr};
 
-static constexpr SettingInfo s_settings[] = {
-  {SettingInfo::Type::Boolean, "DisableSOCD",
+static constexpr InputSettingInfo s_settings[] = {
+  {InputSettingInfo::Type::Boolean, "DisableSOCD",
    TRANSLATE_NOOP("AnalogJoystick", "Disable Simultaneous Opposing Cardinal Directions"),
    TRANSLATE_NOOP("AnalogJoystick",
                   "Prevents concurrent left/right or up/down inputs from being presented to the game."),
    "false", nullptr, nullptr, nullptr, nullptr, nullptr, 0.0f},
-  {SettingInfo::Type::Float, "AnalogDeadzone", TRANSLATE_NOOP("AnalogJoystick", "Analog Deadzone"),
+  {InputSettingInfo::Type::Float, "AnalogDeadzone", TRANSLATE_NOOP("AnalogJoystick", "Analog Deadzone"),
    TRANSLATE_NOOP("AnalogJoystick",
                   "Sets the analog stick deadzone, i.e. the fraction of the stick movement which will be ignored."),
    "0", "0", "1", "0.01", "%.0f%%", nullptr, 100.0f},
-  {SettingInfo::Type::Float, "AnalogSensitivity", TRANSLATE_NOOP("AnalogJoystick", "Analog Sensitivity"),
+  {InputSettingInfo::Type::Float, "AnalogSensitivity", TRANSLATE_NOOP("AnalogJoystick", "Analog Sensitivity"),
    TRANSLATE_NOOP(
      "AnalogJoystick",
      "Sets the analog stick axis scaling factor. A value between 130% and 140% is recommended when using recent "
      "controllers, e.g. DualShock 4, Xbox One Controller."),
    "1.33", "0.01", "2", "0.01", "%.0f%%", nullptr, 100.0f},
-  {SettingInfo::Type::IntegerList, "InvertLeftStick", TRANSLATE_NOOP("AnalogJoystick", "Invert Left Stick"),
+  {InputSettingInfo::Type::IntegerList, "InvertLeftStick", TRANSLATE_NOOP("AnalogJoystick", "Invert Left Stick"),
    TRANSLATE_NOOP("AnalogJoystick", "Inverts the direction of the left analog stick."), "0", "0", "3", nullptr, nullptr,
    s_invert_settings, 0.0f},
-  {SettingInfo::Type::IntegerList, "InvertRightStick", TRANSLATE_NOOP("AnalogJoystick", "Invert Right Stick"),
+  {InputSettingInfo::Type::IntegerList, "InvertRightStick", TRANSLATE_NOOP("AnalogJoystick", "Invert Right Stick"),
    TRANSLATE_NOOP("AnalogJoystick", "Inverts the direction of the right analog stick."), "0", "0", "3", nullptr,
    nullptr, s_invert_settings, 0.0f},
 };
 
-const Controller::ControllerInfo AnalogJoystick::INFO = {ControllerType::AnalogJoystick,
-                                                         "AnalogJoystick",
-                                                         TRANSLATE_NOOP("ControllerType", "Analog Joystick"),
-                                                         ICON_PF_FLIGHT_STICK,
-                                                         "images/controllers/analog_joystick.svg",
-                                                         s_binding_info,
-                                                         s_settings};
+const ControllerInfo AnalogJoystick::INFO = {ControllerType::AnalogJoystick,
+                                             "AnalogJoystick",
+                                             TRANSLATE_NOOP("ControllerType", "Analog Joystick"),
+                                             ICON_PF_FLIGHT_STICK,
+                                             "images/controllers/analog_joystick.svg",
+                                             s_binding_info,
+                                             s_settings};
 
 void AnalogJoystick::LoadSettings(const SettingsInterface& si, const char* section, bool initial)
 {

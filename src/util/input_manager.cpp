@@ -56,6 +56,85 @@ LOG_CHANNEL(InputManager);
 
 const char* const InputManager::SOURCES_CONFIG_SECTION = "InputSources";
 
+const char* InputSettingInfo::StringDefaultValue() const
+{
+  return default_value ? default_value : "";
+}
+
+bool InputSettingInfo::BooleanDefaultValue() const
+{
+  return default_value ? StringUtil::FromChars<bool>(default_value).value_or(false) : false;
+}
+
+s32 InputSettingInfo::IntegerDefaultValue() const
+{
+  return default_value ? StringUtil::FromChars<s32>(default_value).value_or(0) : 0;
+}
+
+s32 InputSettingInfo::IntegerMinValue() const
+{
+  static constexpr s32 fallback_value = std::numeric_limits<s32>::min();
+  return min_value ? StringUtil::FromChars<s32>(min_value).value_or(fallback_value) : fallback_value;
+}
+
+s32 InputSettingInfo::IntegerMaxValue() const
+{
+  static constexpr s32 fallback_value = std::numeric_limits<s32>::max();
+  return max_value ? StringUtil::FromChars<s32>(max_value).value_or(fallback_value) : fallback_value;
+}
+
+s32 InputSettingInfo::IntegerStepValue() const
+{
+  static constexpr s32 fallback_value = 1;
+  return step_value ? StringUtil::FromChars<s32>(step_value).value_or(fallback_value) : fallback_value;
+}
+
+float InputSettingInfo::FloatDefaultValue() const
+{
+  return default_value ? StringUtil::FromChars<float>(default_value).value_or(0.0f) : 0.0f;
+}
+
+float InputSettingInfo::FloatMinValue() const
+{
+  static constexpr float fallback_value = std::numeric_limits<float>::min();
+  return min_value ? StringUtil::FromChars<float>(min_value).value_or(fallback_value) : fallback_value;
+}
+
+float InputSettingInfo::FloatMaxValue() const
+{
+  static constexpr float fallback_value = std::numeric_limits<float>::max();
+  return max_value ? StringUtil::FromChars<float>(max_value).value_or(fallback_value) : fallback_value;
+}
+
+float InputSettingInfo::FloatStepValue() const
+{
+  static constexpr float fallback_value = 0.1f;
+  return step_value ? StringUtil::FromChars<float>(step_value).value_or(fallback_value) : fallback_value;
+}
+
+void InputSettingInfo::CopyValue(SettingsInterface* dest_si, const SettingsInterface& src_si, const char* section) const
+{
+  switch (type)
+  {
+    case InputSettingInfo::Type::Boolean:
+      dest_si->CopyBoolValue(src_si, section, name);
+      break;
+    case InputSettingInfo::Type::Integer:
+    case InputSettingInfo::Type::IntegerList:
+      dest_si->CopyIntValue(src_si, section, name);
+      break;
+    case InputSettingInfo::Type::Float:
+      dest_si->CopyFloatValue(src_si, section, name);
+      break;
+    case InputSettingInfo::Type::String:
+    case InputSettingInfo::Type::Path:
+      dest_si->CopyStringValue(src_si, section, name);
+      break;
+    default:
+      break;
+  }
+}
+
 namespace InputManager {
 
 // ------------------------------------------------------------------------
@@ -80,7 +159,7 @@ static std::optional<InputBindingKey> ParsePointerKey(std::string_view source, s
 
 static std::optional<InputBindingKey> ParseInputBindingKey(std::string_view binding);
 static bool ParseBindingAndGetSource(std::string_view binding, InputBindingKey* key, InputSource** source);
-static SmallString InternalConvertInputBindingKeyToString(InputBindingInfo::Type binding_type, InputBindingKey key);
+static SmallString InternalConvertInputBindingKeyToString(InputBindingType binding_type, InputBindingKey key);
 static void PrettifyInputBindingPart(std::string_view binding, bool allow_icon, BindingIconMappingFunction mapper,
                                      SmallString& ret, bool& changed);
 static void AddBindings(const std::vector<std::string>& bindings, bool activate_when_captured,
@@ -93,7 +172,7 @@ static float ApplySingleBindingScale(float sensitivity, float deadzone, float va
 
 static void AddHotkeyBindings(const SettingsInterface& si);
 static void AddPadBindings(const SettingsInterface& si, const std::string& section, u32 pad,
-                           const Controller::ControllerInfo& cinfo);
+                           const ControllerInfo& cinfo);
 static void InternalReloadBindings(const SettingsInterface& binding_si, const SettingsInterface& hotkey_binding_si);
 static void SynchronizePadEffectBindings(InputBindingKey key);
 static void UpdateContinuedVibration();
@@ -111,7 +190,7 @@ template<typename Predicate>
 static void ClearBindState(Predicate&& matches);
 
 static void LoadMacroButtonConfig(const SettingsInterface& si, const std::string& section, u32 pad,
-                                  const Controller::ControllerInfo& cinfo);
+                                  const ControllerInfo& cinfo);
 static void AdvanceMacroButton(MacroButton& mb);
 static void ReleaseMacroButton(MacroButton& mb, size_t num_actions = std::numeric_limits<size_t>::max());
 static void UpdateMacroButtons();
@@ -398,7 +477,7 @@ bool InputManager::ParseBindingAndGetSource(std::string_view binding, InputBindi
   return false;
 }
 
-SmallString InputManager::ConvertInputBindingKeyToString(InputBindingInfo::Type binding_type, InputBindingKey key)
+SmallString InputManager::ConvertInputBindingKeyToString(InputBindingType binding_type, InputBindingKey key)
 {
   // Threading: Can be called on other threads.
   const auto lock = GetSourcesReadLock();
@@ -406,13 +485,12 @@ SmallString InputManager::ConvertInputBindingKeyToString(InputBindingInfo::Type 
   return InternalConvertInputBindingKeyToString(binding_type, key);
 }
 
-SmallString InputManager::InternalConvertInputBindingKeyToString(InputBindingInfo::Type binding_type,
-                                                                 InputBindingKey key)
+SmallString InputManager::InternalConvertInputBindingKeyToString(InputBindingType binding_type, InputBindingKey key)
 {
   // Threading: Called by ConvertInputBindingKeyToString() and ConvertInputBindingKeysToString() which hold a read lock.
 
-  if (binding_type == InputBindingInfo::Type::Pointer || binding_type == InputBindingInfo::Type::RelativePointer ||
-      binding_type == InputBindingInfo::Type::Device)
+  if (binding_type == InputBindingType::Pointer || binding_type == InputBindingType::RelativePointer ||
+      binding_type == InputBindingType::Device)
   {
     // pointer and device bindings don't have a data part
     if (key.source_type == InputSourceType::Pointer)
@@ -460,8 +538,8 @@ SmallString InputManager::InternalConvertInputBindingKeyToString(InputBindingInf
   return {};
 }
 
-SmallString InputManager::ConvertInputBindingKeysToString(InputBindingInfo::Type binding_type,
-                                                          const InputBindingKey* keys, size_t num_keys)
+SmallString InputManager::ConvertInputBindingKeysToString(InputBindingType binding_type, const InputBindingKey* keys,
+                                                          size_t num_keys)
 {
   if (num_keys == 0)
     return {};
@@ -471,8 +549,8 @@ SmallString InputManager::ConvertInputBindingKeysToString(InputBindingInfo::Type
 
   // can't have a chord of devices/pointers, so only take the first.
   // also fast path for a single binding, most cases
-  if (num_keys == 1 || binding_type == InputBindingInfo::Type::Pointer ||
-      binding_type == InputBindingInfo::Type::RelativePointer || binding_type == InputBindingInfo::Type::Device)
+  if (num_keys == 1 || binding_type == InputBindingType::Pointer || binding_type == InputBindingType::RelativePointer ||
+      binding_type == InputBindingType::Device)
   {
     return InternalConvertInputBindingKeyToString(binding_type, keys[0]);
   }
@@ -948,18 +1026,18 @@ void InputManager::AddHotkeyBindings(const SettingsInterface& si)
 }
 
 void InputManager::AddPadBindings(const SettingsInterface& si, const std::string& section, u32 pad_index,
-                                  const Controller::ControllerInfo& cinfo)
+                                  const ControllerInfo& cinfo)
 {
   // Threading: Only called by internal functions.
-  for (const Controller::ControllerBindingInfo& bi : cinfo.bindings)
+  for (const ControllerBindingInfo& bi : cinfo.bindings)
   {
     const std::vector<std::string> bindings(si.GetStringList(section.c_str(), bi.name));
 
     switch (bi.type)
     {
-      case InputBindingInfo::Type::Button:
-      case InputBindingInfo::Type::HalfAxis:
-      case InputBindingInfo::Type::Axis:
+      case InputBindingType::Button:
+      case InputBindingType::HalfAxis:
+      case InputBindingType::Axis:
       {
         if (!bindings.empty())
         {
@@ -981,7 +1059,7 @@ void InputManager::AddPadBindings(const SettingsInterface& si, const std::string
       }
       break;
 
-      case InputBindingInfo::Type::RelativePointer:
+      case InputBindingType::RelativePointer:
       {
         auto cb = [pad_index, base = bi.bind_index](InputBindingKey key, float value) {
           if (!System::IsValid())
@@ -1011,7 +1089,7 @@ void InputManager::AddPadBindings(const SettingsInterface& si, const std::string
       }
       break;
 
-      case InputBindingInfo::Type::Motor:
+      case InputBindingType::Motor:
       {
         if (bindings.empty())
           continue;
@@ -1044,7 +1122,7 @@ void InputManager::AddPadBindings(const SettingsInterface& si, const std::string
       }
       break;
 
-      case InputBindingInfo::Type::LED:
+      case InputBindingType::LED:
       {
         if (bindings.empty())
           continue;
@@ -1079,12 +1157,12 @@ void InputManager::AddPadBindings(const SettingsInterface& si, const std::string
       }
       break;
 
-      case InputBindingInfo::Type::Pointer:
+      case InputBindingType::Pointer:
         // handled in device
         s_state.has_pointer_device_bindings = true;
         break;
 
-      case InputBindingInfo::Type::Device:
+      case InputBindingType::Device:
         // handled in device
         break;
 
@@ -1728,11 +1806,11 @@ void InputManager::ClearPortBindings(SettingsInterface& si, u32 port)
   const TinyString type = si.GetTinyStringValue(
     section.c_str(), "Type", Controller::GetControllerInfo(Settings::GetDefaultControllerType(port)).name);
 
-  const Controller::ControllerInfo* info = Controller::GetControllerInfo(type);
+  const ControllerInfo* info = Controller::GetControllerInfo(type);
   if (!info)
     return;
 
-  for (const Controller::ControllerBindingInfo& bi : info->bindings)
+  for (const ControllerBindingInfo& bi : info->bindings)
     si.DeleteValue(section.c_str(), bi.name);
 }
 
@@ -1777,13 +1855,13 @@ void InputManager::CopyConfiguration(SettingsInterface* dest_si, const SettingsI
     if (copy_pad_config)
       dest_si->CopyStringValue(src_si, section.c_str(), "Type");
 
-    const Controller::ControllerInfo* info = Controller::GetControllerInfo(type);
+    const ControllerInfo* info = Controller::GetControllerInfo(type);
     if (!info)
       return;
 
     if (copy_pad_bindings)
     {
-      for (const Controller::ControllerBindingInfo& bi : info->bindings)
+      for (const ControllerBindingInfo& bi : info->bindings)
       {
         dest_si->CopyStringListValue(src_si, section.c_str(), bi.name);
         dest_si->CopyFloatValue(src_si, section.c_str(), TinyString::from_format("{}Scale", bi.name));
@@ -1805,7 +1883,7 @@ void InputManager::CopyConfiguration(SettingsInterface* dest_si, const SettingsI
 
     if (copy_pad_config)
     {
-      for (const SettingInfo& csi : info->settings)
+      for (const InputSettingInfo& csi : info->settings)
         csi.CopyValue(dest_si, src_si, section.c_str());
     }
   }
@@ -1859,7 +1937,7 @@ bool InputManager::MapController(SettingsInterface& si, u32 controller, const Ge
   const std::string section = Controller::GetSettingsSection(controller);
   const TinyString type = si.GetTinyStringValue(
     section.c_str(), "Type", Controller::GetControllerInfo(Settings::GetDefaultControllerType(controller)).name);
-  const Controller::ControllerInfo* info = Controller::GetControllerInfo(type);
+  const ControllerInfo* info = Controller::GetControllerInfo(type);
   if (!info)
   {
     Error::SetStringFmt(error, "Invalid controller type {}", type);
@@ -1867,7 +1945,7 @@ bool InputManager::MapController(SettingsInterface& si, u32 controller, const Ge
   }
 
   u32 num_mappings = 0;
-  for (const Controller::ControllerBindingInfo& bi : info->bindings)
+  for (const ControllerBindingInfo& bi : info->bindings)
   {
     if (bi.generic_mapping == GenericInputBinding::Unknown)
       continue;
@@ -1907,10 +1985,10 @@ std::string InputManager::GetPhysicalDeviceForController(SettingsInterface& si, 
   const std::string section = Controller::GetSettingsSection(controller);
   const TinyString type = si.GetTinyStringValue(
     section.c_str(), "Type", Controller::GetControllerInfo(Settings::GetDefaultControllerType(controller)).name);
-  const Controller::ControllerInfo* info = Controller::GetControllerInfo(type);
+  const ControllerInfo* info = Controller::GetControllerInfo(type);
   if (info)
   {
-    for (const Controller::ControllerBindingInfo& bi : info->bindings)
+    for (const ControllerBindingInfo& bi : info->bindings)
     {
       for (const std::string& binding : si.GetStringList(section.c_str(), bi.name))
       {
@@ -2172,7 +2250,7 @@ void InputManager::InternalClearEffects()
 // ------------------------------------------------------------------------
 
 void InputManager::LoadMacroButtonConfig(const SettingsInterface& si, const std::string& section, u32 pad,
-                                         const Controller::ControllerInfo& cinfo)
+                                         const ControllerInfo& cinfo)
 {
   // Threading: Internal function only called by core thread.
   if (cinfo.bindings.empty())
@@ -2372,11 +2450,10 @@ void InputManager::UpdateMacroButtons()
   }
 }
 
-static const Controller::ControllerBindingInfo* FindMacroBind(const Controller::ControllerInfo& cinfo,
-                                                              std::string_view name)
+static const ControllerBindingInfo* FindMacroBind(const ControllerInfo& cinfo, std::string_view name)
 {
-  const auto it = std::ranges::find_if(
-    cinfo.bindings, [&name](const Controller::ControllerBindingInfo& bi) { return (name == bi.name); });
+  const auto it =
+    std::ranges::find_if(cinfo.bindings, [&name](const ControllerBindingInfo& bi) { return (name == bi.name); });
   if (it == cinfo.bindings.end())
   {
     DEV_LOG("Invalid bind '{}' in macro for {}", name, cinfo.name);
@@ -2387,7 +2464,7 @@ static const Controller::ControllerBindingInfo* FindMacroBind(const Controller::
 }
 
 std::vector<InputManager::MacroSequenceAction> InputManager::ParseMacroSequence(std::string_view str,
-                                                                                const Controller::ControllerInfo& cinfo)
+                                                                                const ControllerInfo& cinfo)
 {
   std::vector<MacroSequenceAction> ret;
   for (const std::string_view token : StringUtil::SplitString(str, ' ', true))
@@ -2415,15 +2492,14 @@ std::vector<InputManager::MacroSequenceAction> InputManager::ParseMacroSequence(
       value = std::clamp(parsed_value.value(), 0.0f, 1.0f);
     }
 
-    if (const Controller::ControllerBindingInfo* bi = FindMacroBind(cinfo, name))
+    if (const ControllerBindingInfo* bi = FindMacroBind(cinfo, name))
       ret.emplace_back(bi->bind_index, 0, value);
   }
 
   return ret;
 }
 
-std::string InputManager::FormatMacroSequence(std::span<const MacroSequenceAction> actions,
-                                              const Controller::ControllerInfo& cinfo)
+std::string InputManager::FormatMacroSequence(std::span<const MacroSequenceAction> actions, const ControllerInfo& cinfo)
 {
   std::string ret;
   for (const MacroSequenceAction& action : actions)
@@ -2434,9 +2510,8 @@ std::string InputManager::FormatMacroSequence(std::span<const MacroSequenceActio
       continue;
     }
 
-    const auto it = std::ranges::find_if(cinfo.bindings, [&action](const Controller::ControllerBindingInfo& bi) {
-      return (bi.bind_index == action.bind_index);
-    });
+    const auto it = std::ranges::find_if(
+      cinfo.bindings, [&action](const ControllerBindingInfo& bi) { return (bi.bind_index == action.bind_index); });
     if (it == cinfo.bindings.end())
       continue;
 
@@ -2448,16 +2523,16 @@ std::string InputManager::FormatMacroSequence(std::span<const MacroSequenceActio
   return ret;
 }
 
-std::vector<InputManager::MacroSequenceAction>
-InputManager::ConvertLegacyMacroToSequence(std::string_view binds, float pressure, u32 frequency,
-                                           const Controller::ControllerInfo& cinfo)
+std::vector<InputManager::MacroSequenceAction> InputManager::ConvertLegacyMacroToSequence(std::string_view binds,
+                                                                                          float pressure, u32 frequency,
+                                                                                          const ControllerInfo& cinfo)
 {
   // Press all binds, then if there's a toggle frequency, wait and release them for the same number of frames.
   std::vector<MacroSequenceAction> ret;
   const float value = std::clamp(pressure, 0.0f, 1.0f);
   for (const std::string_view name : StringUtil::SplitString(binds, '&', true))
   {
-    if (const Controller::ControllerBindingInfo* bi = FindMacroBind(cinfo, name))
+    if (const ControllerBindingInfo* bi = FindMacroBind(cinfo, name))
       ret.emplace_back(bi->bind_index, 0, value);
   }
 
@@ -2612,16 +2687,16 @@ void InputManager::StopBindingCapture()
 }
 
 void InputManager::StartMacroRecording(const SettingsInterface& si, std::string_view section,
-                                       const Controller::ControllerInfo& cinfo, MacroRecordingCallback callback)
+                                       const ControllerInfo& cinfo, MacroRecordingCallback callback)
 {
   // The inputs are looked up here, on the caller's thread, so that the core thread doesn't touch the caller's settings.
   // Same settings as the pad bindings use.
   std::vector<MacroRecordingKey> keys;
   const TinyString section_str(section);
-  for (const Controller::ControllerBindingInfo& bi : cinfo.bindings)
+  for (const ControllerBindingInfo& bi : cinfo.bindings)
   {
-    if (bi.type != InputBindingInfo::Type::Button && bi.type != InputBindingInfo::Type::Axis &&
-        bi.type != InputBindingInfo::Type::HalfAxis)
+    if (bi.type != InputBindingType::Button && bi.type != InputBindingType::Axis &&
+        bi.type != InputBindingType::HalfAxis)
     {
       continue;
     }
@@ -2788,7 +2863,7 @@ bool InputManager::DoBindingCaptureEvent(InputBindingKey key, float value, Gener
                                  [key](const BindingCaptureInput& input) { return input.key.bits == key.bits; });
   const bool seen = (it != s_state.binding_capture_inputs.end());
   if ((key.source_subtype == InputSubclass::ControllerSensor && !s_state.binding_capture_sensors) ||
-      (!seen && ConvertInputBindingKeyToString(InputBindingInfo::Type::Button, key).empty()))
+      (!seen && ConvertInputBindingKeyToString(InputBindingType::Button, key).empty()))
   {
     return true;
   }
@@ -2824,7 +2899,7 @@ bool InputManager::DoBindingCaptureEvent(InputBindingKey key, float value, Gener
   const float initial_value = it->initial_value;
   const float extreme_value = it->extreme_value;
   DEV_LOG("Binding input event: key={} value={:.2f} initial_value={:.2f} extreme_value={:.2f}",
-          ConvertInputBindingKeyToString(InputBindingInfo::Type::Unknown, key), value, initial_value, extreme_value);
+          ConvertInputBindingKeyToString(InputBindingType::Unknown, key), value, initial_value, extreme_value);
 
   // Once the binding is complete, events only update the state of the inputs, so releases between the steps of a
   // sequence are still seen.
@@ -2917,7 +2992,7 @@ void InputManager::InternalReloadBindings(const SettingsInterface& binding_si,
     if (g_settings.controller_types[pad] == ControllerType::None)
       continue;
 
-    const Controller::ControllerInfo& cinfo = Controller::GetControllerInfo(g_settings.controller_types[pad]);
+    const ControllerInfo& cinfo = Controller::GetControllerInfo(g_settings.controller_types[pad]);
     const std::string section = Controller::GetSettingsSection(pad);
     AddPadBindings(binding_si, section, pad, cinfo);
     LoadMacroButtonConfig(binding_si, section, pad, cinfo);
@@ -3098,7 +3173,7 @@ InputManager::DeviceList InputManager::EnumerateDevices()
   return ret;
 }
 
-InputManager::DeviceEffectList InputManager::EnumerateDeviceEffects(std::optional<InputBindingInfo::Type> type,
+InputManager::DeviceEffectList InputManager::EnumerateDeviceEffects(std::optional<InputBindingType> type,
                                                                     std::optional<InputBindingKey> for_device)
 {
   // Threading: Only called on core thread.

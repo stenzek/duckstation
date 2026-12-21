@@ -232,14 +232,14 @@ std::unique_ptr<Justifier> Justifier::Create(u32 index)
   return std::make_unique<Justifier>(index);
 }
 
-static const Controller::ControllerBindingInfo s_binding_info[] = {
+static const ControllerBindingInfo s_binding_info[] = {
 #define BUTTON(name, display_name, icon_name, image_element, binding, genb)                                            \
-  {name, display_name, icon_name, image_element, static_cast<u32>(binding), InputBindingInfo::Type::Button, genb}
+  {name, display_name, icon_name, image_element, static_cast<u32>(binding), InputBindingType::Button, genb}
 #define HALFAXIS(name, display_name, icon_name, binding, genb)                                                         \
-  {name, display_name, icon_name, nullptr, static_cast<u32>(binding), InputBindingInfo::Type::HalfAxis, genb}
+  {name, display_name, icon_name, nullptr, static_cast<u32>(binding), InputBindingType::HalfAxis, genb}
 
   // clang-format off
-  {"Pointer", TRANSLATE_NOOP("Justifier", "Pointer/Aiming"), ICON_PF_MOUSE, nullptr, static_cast<u32>(Justifier::Binding::ButtonCount), InputBindingInfo::Type::Pointer, GenericInputBinding::Unknown},
+  {"Pointer", TRANSLATE_NOOP("Justifier", "Pointer/Aiming"), ICON_PF_MOUSE, nullptr, static_cast<u32>(Justifier::Binding::ButtonCount), InputBindingType::Pointer, GenericInputBinding::Unknown},
   BUTTON("Trigger", TRANSLATE_NOOP("Justifier", "Trigger"), ICON_PF_CROSS, "Trigger", Justifier::Binding::Trigger, GenericInputBinding::R2),
   BUTTON("ShootOffscreen", TRANSLATE_NOOP("Justifier", "Shoot Offscreen"), nullptr, "Trigger", Justifier::Binding::ShootOffscreen, GenericInputBinding::L2),
   BUTTON("Start", TRANSLATE_NOOP("Justifier", "Start"), ICON_PF_START, "Start", Justifier::Binding::Start, GenericInputBinding::Cross),
@@ -256,37 +256,37 @@ static const Controller::ControllerBindingInfo s_binding_info[] = {
 
 static constexpr const char* DEFAULT_CROSSHAIR_PATH = "images" FS_OSPATH_SEPARATOR_STR "crosshair.png";
 
-static const SettingInfo s_settings[] = {
-  {SettingInfo::Type::Path, "CrosshairImagePath", TRANSLATE_NOOP("Justifier", "Crosshair Image Path"),
+static const InputSettingInfo s_settings[] = {
+  {InputSettingInfo::Type::Path, "CrosshairImagePath", TRANSLATE_NOOP("Justifier", "Crosshair Image Path"),
    TRANSLATE_NOOP("Justifier", "Path to an image to use as a crosshair/cursor."), DEFAULT_CROSSHAIR_PATH, nullptr,
    nullptr, nullptr, nullptr, nullptr, 0.0f},
-  {SettingInfo::Type::Float, "CrosshairScale", TRANSLATE_NOOP("Justifier", "Crosshair Image Scale"),
+  {InputSettingInfo::Type::Float, "CrosshairScale", TRANSLATE_NOOP("Justifier", "Crosshair Image Scale"),
    TRANSLATE_NOOP("Justifier", "Scale of crosshair image on screen."), "1", "0.0001", "100", "0.1", "%.0f%%", nullptr,
    100.0f},
-  {SettingInfo::Type::String, "CrosshairColor", TRANSLATE_NOOP("Justifier", "Cursor Color"),
+  {InputSettingInfo::Type::String, "CrosshairColor", TRANSLATE_NOOP("Justifier", "Cursor Color"),
    TRANSLATE_NOOP("Justifier",
                   "Applies a color to the chosen crosshair images, can be used for multiple players. Specify "
                   "in HTML/CSS format (e.g. #aabbcc)"),
    "#ffffff", nullptr, nullptr, nullptr, nullptr, nullptr, 0.0f},
-  {SettingInfo::Type::Float, "XScale", TRANSLATE_NOOP("Justifier", "X Scale"),
+  {InputSettingInfo::Type::Float, "XScale", TRANSLATE_NOOP("Justifier", "X Scale"),
    TRANSLATE_NOOP("Justifier", "Scales X coordinates relative to the center of the screen."), "1", "0.01", "2", "0.01",
    "%.0f%%", nullptr, 100.0f},
-  {SettingInfo::Type::Integer, "LineOffset", TRANSLATE_NOOP("Justifier", "Line Offset"),
+  {InputSettingInfo::Type::Integer, "LineOffset", TRANSLATE_NOOP("Justifier", "Line Offset"),
    TRANSLATE_NOOP("Justifier",
                   "Offset applied to lightgun vertical position that the Justifier will first trigger on."),
    "-12", "-128", "127", "1", "%d", nullptr, 0.0f},
-  {SettingInfo::Type::Integer, "TickOffset", TRANSLATE_NOOP("Justifier", "Tick Offset"),
+  {InputSettingInfo::Type::Integer, "TickOffset", TRANSLATE_NOOP("Justifier", "Tick Offset"),
    TRANSLATE_NOOP("Justifier", "Offset applied to lightgun horizontal position that the Justifier will trigger on."),
    "50", "-1000", "1000", "1", "%d", nullptr, 0.0f},
 };
 
-const Controller::ControllerInfo Justifier::INFO = {ControllerType::Justifier,
-                                                    "Justifier",
-                                                    TRANSLATE_NOOP("ControllerType", "Justifier"),
-                                                    ICON_PF_LIGHT_GUN,
-                                                    "images/controllers/justifier.svg",
-                                                    s_binding_info,
-                                                    s_settings};
+const ControllerInfo Justifier::INFO = {ControllerType::Justifier,
+                                        "Justifier",
+                                        TRANSLATE_NOOP("ControllerType", "Justifier"),
+                                        ICON_PF_LIGHT_GUN,
+                                        "images/controllers/justifier.svg",
+                                        s_binding_info,
+                                        s_settings};
 
 void Justifier::LoadSettings(const SettingsInterface& si, const char* section, bool initial)
 {

@@ -14,7 +14,7 @@
 #include <vector>
 
 class SettingsInterface;
-struct SettingInfo;
+struct InputSettingInfo;
 
 class SDLInputSource final : public InputSource
 {
@@ -34,7 +34,7 @@ public:
   bool PollEvents() override;
   std::optional<float> GetCurrentValue(InputBindingKey key) override;
   InputManager::DeviceList EnumerateDevices() override;
-  InputManager::DeviceEffectList EnumerateEffects(std::optional<InputBindingInfo::Type> type,
+  InputManager::DeviceEffectList EnumerateEffects(std::optional<InputBindingType> type,
                                                   std::optional<InputBindingKey> for_device) override;
   u32 GetPollableDeviceCount() const override;
   bool GetGenericBindingMapping(std::string_view device, GenericInputBindingMapping* mapping) override;
@@ -54,7 +54,7 @@ public:
   static u32 GetRGBForPlayerId(const SettingsInterface& si, u32 player_id, bool active);
   static u32 ParseRGBForPlayerId(std::string_view str, u32 player_id, bool active);
 
-  static std::span<const SettingInfo> GetAdvancedSettingsInfo();
+  static std::span<const InputSettingInfo> GetAdvancedSettingsInfo();
 
 private:
   struct ControllerData

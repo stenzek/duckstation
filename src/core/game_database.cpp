@@ -1643,7 +1643,7 @@ bool GameDatabase::ParseYamlEntry(Entry* entry, const ryml::ConstNodeRef& value)
         return false;
       }
 
-      const Controller::ControllerInfo* cinfo = Controller::GetControllerInfo(controller_str);
+      const ControllerInfo* cinfo = Controller::GetControllerInfo(controller_str);
       if (!cinfo)
       {
         WARNING_LOG("Invalid controller type {} in {}", controller_str, entry->serial);

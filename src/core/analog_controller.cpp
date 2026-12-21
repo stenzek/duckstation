@@ -276,21 +276,21 @@ std::unique_ptr<AnalogController> AnalogController::Create(u32 index)
   return std::make_unique<AnalogController>(index);
 }
 
-constinit const Controller::ControllerBindingInfo AnalogController::s_binding_info[] = {
+constinit const ControllerBindingInfo AnalogController::s_binding_info[] = {
 #define BUTTON(name, display_name, icon_name, image_element, button, genb)                                             \
-  {name, display_name, icon_name, image_element, static_cast<u32>(button), InputBindingInfo::Type::Button, genb}
+  {name, display_name, icon_name, image_element, static_cast<u32>(button), InputBindingType::Button, genb}
 #define AXIS(name, display_name, icon_name, image_element, halfaxis, genb)                                             \
   {name,                                                                                                               \
    display_name,                                                                                                       \
    icon_name,                                                                                                          \
    image_element,                                                                                                      \
    HALFAXIS_BIND_START_INDEX + static_cast<u32>(halfaxis),                                                             \
-   InputBindingInfo::Type::HalfAxis,                                                                                   \
+   InputBindingType::HalfAxis,                                                                                         \
    genb}
 #define MOTOR(name, display_name, icon_name, index, genb)                                                              \
-  {name, display_name, icon_name, nullptr, MOTOR_BIND_START_INDEX + index, InputBindingInfo::Type::Motor, genb}
+  {name, display_name, icon_name, nullptr, MOTOR_BIND_START_INDEX + index, InputBindingType::Motor, genb}
 #define MODE_LED(name, display_name, icon_name, image_element, index, genb)                                            \
-  {name, display_name, icon_name, image_element, LED_BIND_START_INDEX + index, InputBindingInfo::Type::LED, genb}
+  {name, display_name, icon_name, image_element, LED_BIND_START_INDEX + index, InputBindingType::LED, genb}
 
   // clang-format off
   BUTTON("Up", TRANSLATE_NOOP("AnalogController", "D-Pad Up"), ICON_PF_DPAD_UP, "Up", AnalogController::Button::Up, GenericInputBinding::DPadUp),
@@ -342,80 +342,80 @@ static constexpr const char* s_shoulder_settings[] = {
   TRANSLATE_NOOP("AnalogController", "Never"), TRANSLATE_NOOP("AnalogController", "Digital Mode Only"),
   TRANSLATE_NOOP("AnalogController", "Analog and Digital Modes"), nullptr};
 
-static constexpr SettingInfo s_settings[] = {
-  {SettingInfo::Type::Boolean, "ForceAnalogOnReset",
+static constexpr InputSettingInfo s_settings[] = {
+  {InputSettingInfo::Type::Boolean, "ForceAnalogOnReset",
    TRANSLATE_NOOP("AnalogController", "Automatically Enable Analog Mode"),
    TRANSLATE_NOOP("AnalogController", "Forces the controller to analog mode when the game is started/restarted."),
    "true", nullptr, nullptr, nullptr, nullptr, nullptr, 0.0f},
-  {SettingInfo::Type::Boolean, "DualAnalog", TRANSLATE_NOOP("AnalogController", "Emulate Dual Analog (SCPH-1180)"),
+  {InputSettingInfo::Type::Boolean, "DualAnalog", TRANSLATE_NOOP("AnalogController", "Emulate Dual Analog (SCPH-1180)"),
    TRANSLATE_NOOP("AnalogController",
                   "Emulates the original Dual Analog controller, which lacks the configuration mode and vibration of "
                   "the DualShock. Games cannot switch or lock analog mode, or use vibration."),
    "false", nullptr, nullptr, nullptr, nullptr, nullptr, 0.0f},
-  {SettingInfo::Type::Boolean, "AnalogDPadInDigitalMode",
+  {InputSettingInfo::Type::Boolean, "AnalogDPadInDigitalMode",
    TRANSLATE_NOOP("AnalogController", "Use Left Analog for D-Pad in Digital Mode"),
    TRANSLATE_NOOP(
      "AnalogController",
      "Allows you to use the left analog stick to control the d-pad in digital mode, as well as the buttons."),
    "true", nullptr, nullptr, nullptr, nullptr, nullptr, 0.0f},
-  {SettingInfo::Type::Boolean, "DisableSOCD",
+  {InputSettingInfo::Type::Boolean, "DisableSOCD",
    TRANSLATE_NOOP("AnalogController", "Disable Simultaneous Opposing Cardinal Directions"),
    TRANSLATE_NOOP("AnalogController",
                   "Prevents concurrent left/right or up/down inputs from being presented to the game."),
    "false", nullptr, nullptr, nullptr, nullptr, nullptr, 0.0f},
-  {SettingInfo::Type::IntegerList, "AnalogShoulderButtons",
+  {InputSettingInfo::Type::IntegerList, "AnalogShoulderButtons",
    TRANSLATE_NOOP("AnalogController", "Use Right Analog for Shoulder Buttons"),
    TRANSLATE_NOOP(
      "AnalogController",
      "Allows you to use the right analog stick to control the shoulder buttons (L1/R1), as well as the buttons."),
    "0", "0", "2", nullptr, nullptr, s_shoulder_settings, 0.0f},
-  {SettingInfo::Type::IntegerList, "AnalogTriggerButtons",
+  {InputSettingInfo::Type::IntegerList, "AnalogTriggerButtons",
    TRANSLATE_NOOP("AnalogController", "Use Right Analog for Trigger Buttons"),
    TRANSLATE_NOOP(
      "AnalogController",
      "Allows you to use the right analog stick to control the trigger buttons (L2/R2), as well as the buttons."),
    "0", "0", "2", nullptr, nullptr, s_shoulder_settings, 0.0f},
-  {SettingInfo::Type::Float, "AnalogDeadzone", TRANSLATE_NOOP("AnalogController", "Analog Deadzone"),
+  {InputSettingInfo::Type::Float, "AnalogDeadzone", TRANSLATE_NOOP("AnalogController", "Analog Deadzone"),
    TRANSLATE_NOOP("AnalogController",
                   "Sets the analog stick deadzone, i.e. the fraction of the stick movement which will be ignored."),
    "0", "0", "1", "0.01", "%.0f%%", nullptr, 100.0f},
-  {SettingInfo::Type::Float, "AnalogSensitivity", TRANSLATE_NOOP("AnalogController", "Analog Sensitivity"),
+  {InputSettingInfo::Type::Float, "AnalogSensitivity", TRANSLATE_NOOP("AnalogController", "Analog Sensitivity"),
    TRANSLATE_NOOP(
      "AnalogController",
      "Sets the analog stick axis scaling factor. A value between 130% and 140% is recommended when using recent "
      "controllers, e.g. DualShock 4, Xbox One Controller."),
    "1.33", "0.01", "2", "0.01", "%.0f%%", nullptr, 100.0f},
-  {SettingInfo::Type::Float, "ButtonDeadzone", TRANSLATE_NOOP("AnalogController", "Button/Trigger Deadzone"),
+  {InputSettingInfo::Type::Float, "ButtonDeadzone", TRANSLATE_NOOP("AnalogController", "Button/Trigger Deadzone"),
    TRANSLATE_NOOP("AnalogController", "Sets the deadzone for activating buttons/triggers, "
                                       "i.e. the fraction of the trigger which will be ignored."),
    "0.25", "0.01", "1", "0.01", "%.0f%%", nullptr, 100.0f},
-  {SettingInfo::Type::Integer, "LargeMotorVibrationBias",
+  {InputSettingInfo::Type::Integer, "LargeMotorVibrationBias",
    TRANSLATE_NOOP("AnalogController", "Large Motor Vibration Bias"),
    TRANSLATE_NOOP("AnalogController",
                   "Sets the bias value for the large vibration motor. If vibration in some games is too weak or not "
                   "functioning, try increasing this value. Negative values will decrease the intensity of vibration."),
    "8", "-255", "255", "1", "%d", nullptr, 1.0f},
-  {SettingInfo::Type::Integer, "SmallMotorVibrationBias",
+  {InputSettingInfo::Type::Integer, "SmallMotorVibrationBias",
    TRANSLATE_NOOP("AnalogController", "Small Motor Vibration Bias"),
    TRANSLATE_NOOP("AnalogController",
                   "Sets the bias value for the small vibration motor. If vibration in some games is too weak or not "
                   "functioning, try increasing this value. Negative values will decrease the intensity of vibration."),
    "8", "-255", "255", "1", "%d", nullptr, 1.0f},
-  {SettingInfo::Type::IntegerList, "InvertLeftStick", TRANSLATE_NOOP("AnalogController", "Invert Left Stick"),
+  {InputSettingInfo::Type::IntegerList, "InvertLeftStick", TRANSLATE_NOOP("AnalogController", "Invert Left Stick"),
    TRANSLATE_NOOP("AnalogController", "Inverts the direction of the left analog stick."), "0", "0", "3", nullptr,
    nullptr, s_invert_settings, 0.0f},
-  {SettingInfo::Type::IntegerList, "InvertRightStick", TRANSLATE_NOOP("AnalogController", "Invert Right Stick"),
+  {InputSettingInfo::Type::IntegerList, "InvertRightStick", TRANSLATE_NOOP("AnalogController", "Invert Right Stick"),
    TRANSLATE_NOOP("AnalogController", "Inverts the direction of the right analog stick."), "0", "0", "3", nullptr,
    nullptr, s_invert_settings, 0.0f},
 };
 
-const Controller::ControllerInfo AnalogController::INFO = {ControllerType::AnalogController,
-                                                           "AnalogController",
-                                                           TRANSLATE_NOOP("ControllerType", "Analog Controller"),
-                                                           ICON_PF_GAMEPAD_ALT,
-                                                           "images/controllers/analog_controller.svg",
-                                                           s_binding_info,
-                                                           s_settings};
+const ControllerInfo AnalogController::INFO = {ControllerType::AnalogController,
+                                               "AnalogController",
+                                               TRANSLATE_NOOP("ControllerType", "Analog Controller"),
+                                               ICON_PF_GAMEPAD_ALT,
+                                               "images/controllers/analog_controller.svg",
+                                               s_binding_info,
+                                               s_settings};
 
 void AnalogController::LoadSettings(const SettingsInterface& si, const char* section, bool initial)
 {

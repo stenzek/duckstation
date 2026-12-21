@@ -120,14 +120,14 @@ std::unique_ptr<GunCon> GunCon::Create(u32 index)
   return std::make_unique<GunCon>(index);
 }
 
-static const Controller::ControllerBindingInfo s_binding_info[] = {
+static const ControllerBindingInfo s_binding_info[] = {
 #define BUTTON(name, display_name, icon_name, image_element, binding, genb)                                            \
-  {name, display_name, icon_name, image_element, static_cast<u32>(binding), InputBindingInfo::Type::Button, genb}
+  {name, display_name, icon_name, image_element, static_cast<u32>(binding), InputBindingType::Button, genb}
 #define HALFAXIS(name, display_name, icon_name, binding, genb)                                                         \
-  {name, display_name, icon_name, nullptr, static_cast<u32>(binding), InputBindingInfo::Type::HalfAxis, genb}
+  {name, display_name, icon_name, nullptr, static_cast<u32>(binding), InputBindingType::HalfAxis, genb}
 
   // clang-format off
-  {"Pointer", TRANSLATE_NOOP("GunCon", "Pointer/Aiming"), ICON_PF_MOUSE, nullptr, static_cast<u32>(GunCon::Binding::ButtonCount), InputBindingInfo::Type::Pointer, GenericInputBinding::Unknown},
+  {"Pointer", TRANSLATE_NOOP("GunCon", "Pointer/Aiming"), ICON_PF_MOUSE, nullptr, static_cast<u32>(GunCon::Binding::ButtonCount), InputBindingType::Pointer, GenericInputBinding::Unknown},
   BUTTON("Trigger", TRANSLATE_NOOP("GunCon", "Trigger"), ICON_PF_CROSS, "Trigger", GunCon::Binding::Trigger, GenericInputBinding::R2),
   BUTTON("ShootOffscreen", TRANSLATE_NOOP("GunCon", "Shoot Offscreen"), nullptr, "Trigger", GunCon::Binding::ShootOffscreen, GenericInputBinding::L2),
   BUTTON("A", TRANSLATE_NOOP("GunCon", "A"), ICON_PF_BUTTON_A, nullptr, GunCon::Binding::A, GenericInputBinding::Cross),
@@ -144,35 +144,35 @@ static const Controller::ControllerBindingInfo s_binding_info[] = {
 
 static constexpr const char* DEFAULT_CROSSHAIR_PATH = "images" FS_OSPATH_SEPARATOR_STR "crosshair.png";
 
-static const SettingInfo s_settings[] = {
-  {SettingInfo::Type::Path, "CrosshairImagePath", TRANSLATE_NOOP("GunCon", "Crosshair Image Path"),
+static const InputSettingInfo s_settings[] = {
+  {InputSettingInfo::Type::Path, "CrosshairImagePath", TRANSLATE_NOOP("GunCon", "Crosshair Image Path"),
    TRANSLATE_NOOP("GunCon", "Path to an image to use as a crosshair/cursor."), DEFAULT_CROSSHAIR_PATH, nullptr, nullptr,
    nullptr, nullptr, nullptr, 0.0f},
-  {SettingInfo::Type::Float, "CrosshairScale", TRANSLATE_NOOP("GunCon", "Crosshair Image Scale"),
+  {InputSettingInfo::Type::Float, "CrosshairScale", TRANSLATE_NOOP("GunCon", "Crosshair Image Scale"),
    TRANSLATE_NOOP("GunCon", "Scale of crosshair image on screen."), "1", "0.0001", "100", "0.1", "%.0f%%", nullptr,
    100.0f},
-  {SettingInfo::Type::String, "CrosshairColor", TRANSLATE_NOOP("GunCon", "Cursor Color"),
+  {InputSettingInfo::Type::String, "CrosshairColor", TRANSLATE_NOOP("GunCon", "Cursor Color"),
    TRANSLATE_NOOP("GunCon", "Applies a color to the chosen crosshair images, can be used for multiple players. Specify "
                             "in HTML/CSS format (e.g. #aabbcc)"),
    "#ffffff", nullptr, nullptr, nullptr, nullptr, nullptr, 0.0f},
-  {SettingInfo::Type::Float, "XScale", TRANSLATE_NOOP("GunCon", "X Scale"),
+  {InputSettingInfo::Type::Float, "XScale", TRANSLATE_NOOP("GunCon", "X Scale"),
    TRANSLATE_NOOP("GunCon", "Scales X coordinates relative to the center of the screen."), "1.0", "0.01", "2.0", "0.01",
    "%.0f%%", nullptr, 100.0f},
-  {SettingInfo::Type::Integer, "GunConLineOffset", TRANSLATE_NOOP("GunCon", "Line Offset"),
+  {InputSettingInfo::Type::Integer, "GunConLineOffset", TRANSLATE_NOOP("GunCon", "Line Offset"),
    TRANSLATE_NOOP("GunCon", "Offset applied to lightgun vertical position."), "0", "-128", "127", "1", "%d", nullptr,
    0.0f},
-  {SettingInfo::Type::Integer, "GunConTickOffset", TRANSLATE_NOOP("GunCon", "Tick Offset"),
+  {InputSettingInfo::Type::Integer, "GunConTickOffset", TRANSLATE_NOOP("GunCon", "Tick Offset"),
    TRANSLATE_NOOP("GunCon", "Offset applied to lightgun horizontal position."), "-140", "-1000", "1000", "1", "%d",
    nullptr, 0.0f},
 };
 
-const Controller::ControllerInfo GunCon::INFO = {ControllerType::GunCon,
-                                                 "GunCon",
-                                                 TRANSLATE_NOOP("ControllerType", "GunCon"),
-                                                 ICON_PF_LIGHT_GUN,
-                                                 "images/controllers/guncon.svg",
-                                                 s_binding_info,
-                                                 s_settings};
+const ControllerInfo GunCon::INFO = {ControllerType::GunCon,
+                                     "GunCon",
+                                     TRANSLATE_NOOP("ControllerType", "GunCon"),
+                                     ICON_PF_LIGHT_GUN,
+                                     "images/controllers/guncon.svg",
+                                     s_binding_info,
+                                     s_settings};
 
 void GunCon::LoadSettings(const SettingsInterface& si, const char* section, bool initial)
 {

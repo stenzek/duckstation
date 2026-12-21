@@ -41,7 +41,7 @@ public:
     MaxCount,
   };
 
-  static const Controller::ControllerInfo INFO;
+  static const ControllerInfo INFO;
 
   explicit JogCon(u32 index);
   ~JogCon() override;
@@ -76,7 +76,7 @@ private:
   static constexpr u32 LED_BIND_START_INDEX = MOTOR_BIND_START_INDEX + 1;
   static constexpr u32 FFDEVICE_BIND_START_INDEX = LED_BIND_START_INDEX + 1;
 
-  static const Controller::ControllerBindingInfo s_binding_info[];
+  static const ControllerBindingInfo s_binding_info[];
 
   u8 GetAnalogModeID() const override;
   u8 GetNumMotors() const override;

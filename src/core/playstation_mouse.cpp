@@ -122,31 +122,31 @@ std::unique_ptr<PlayStationMouse> PlayStationMouse::Create(u32 index)
   return std::make_unique<PlayStationMouse>(index);
 }
 
-static const Controller::ControllerBindingInfo s_binding_info[] = {
+static const ControllerBindingInfo s_binding_info[] = {
 #define BUTTON(name, display_name, icon_name, image_element, button, genb)                                             \
-  {name, display_name, icon_name, image_element, static_cast<u32>(button), InputBindingInfo::Type::Button, genb}
+  {name, display_name, icon_name, image_element, static_cast<u32>(button), InputBindingType::Button, genb}
 
   // clang-format off
-  { "Pointer", TRANSLATE_NOOP("PlayStationMouse", "Pointer"), ICON_PF_MOUSE_ANY, nullptr, static_cast<u32>(PlayStationMouse::Binding::PointerX), InputBindingInfo::Type::RelativePointer, GenericInputBinding::Unknown },
+  { "Pointer", TRANSLATE_NOOP("PlayStationMouse", "Pointer"), ICON_PF_MOUSE_ANY, nullptr, static_cast<u32>(PlayStationMouse::Binding::PointerX), InputBindingType::RelativePointer, GenericInputBinding::Unknown },
   BUTTON("Left", TRANSLATE_NOOP("PlayStationMouse", "Left Button"), ICON_PF_MOUSE_BUTTON_1, "Left", PlayStationMouse::Binding::Left, GenericInputBinding::Cross),
   BUTTON("Right", TRANSLATE_NOOP("PlayStationMouse", "Right Button"), ICON_PF_MOUSE_BUTTON_2, "Right", PlayStationMouse::Binding::Right, GenericInputBinding::Circle),
 // clang-format on
 
 #undef BUTTON
 };
-static const SettingInfo s_settings[] = {
-  {SettingInfo::Type::Float, "SensitivityX", TRANSLATE_NOOP("PlayStationMouse", "Horizontal Sensitivity"),
+static const InputSettingInfo s_settings[] = {
+  {InputSettingInfo::Type::Float, "SensitivityX", TRANSLATE_NOOP("PlayStationMouse", "Horizontal Sensitivity"),
    TRANSLATE_NOOP("PlayStationMouse", "Adjusts the correspondance between physical and virtual mouse movement."), "1",
    "0.01", "2", "0.01", "%.0f", nullptr, 100.0f},
-  {SettingInfo::Type::Float, "SensitivityY", TRANSLATE_NOOP("PlayStationMouse", "Vertical Sensitivity"),
+  {InputSettingInfo::Type::Float, "SensitivityY", TRANSLATE_NOOP("PlayStationMouse", "Vertical Sensitivity"),
    TRANSLATE_NOOP("PlayStationMouse", "Adjusts the correspondance between physical and virtual mouse movement."), "1",
    "0.01", "2", "0.01", "%.0f", nullptr, 100.0f},
 };
 
-const Controller::ControllerInfo PlayStationMouse::INFO = {ControllerType::PlayStationMouse,
-                                                           "PlayStationMouse",
-                                                           TRANSLATE_NOOP("ControllerType", "Mouse"),
-                                                           ICON_PF_MOUSE,
-                                                           "images/controllers/mouse.svg",
-                                                           s_binding_info,
-                                                           s_settings};
+const ControllerInfo PlayStationMouse::INFO = {ControllerType::PlayStationMouse,
+                                               "PlayStationMouse",
+                                               TRANSLATE_NOOP("ControllerType", "Mouse"),
+                                               ICON_PF_MOUSE,
+                                               "images/controllers/mouse.svg",
+                                               s_binding_info,
+                                               s_settings};

@@ -42,85 +42,6 @@ LOG_CHANNEL(Settings);
 ALIGN_TO_CACHE_LINE Settings g_settings;
 ALIGN_TO_CACHE_LINE GPUSettings g_gpu_settings;
 
-const char* SettingInfo::StringDefaultValue() const
-{
-  return default_value ? default_value : "";
-}
-
-bool SettingInfo::BooleanDefaultValue() const
-{
-  return default_value ? StringUtil::FromChars<bool>(default_value).value_or(false) : false;
-}
-
-s32 SettingInfo::IntegerDefaultValue() const
-{
-  return default_value ? StringUtil::FromChars<s32>(default_value).value_or(0) : 0;
-}
-
-s32 SettingInfo::IntegerMinValue() const
-{
-  static constexpr s32 fallback_value = std::numeric_limits<s32>::min();
-  return min_value ? StringUtil::FromChars<s32>(min_value).value_or(fallback_value) : fallback_value;
-}
-
-s32 SettingInfo::IntegerMaxValue() const
-{
-  static constexpr s32 fallback_value = std::numeric_limits<s32>::max();
-  return max_value ? StringUtil::FromChars<s32>(max_value).value_or(fallback_value) : fallback_value;
-}
-
-s32 SettingInfo::IntegerStepValue() const
-{
-  static constexpr s32 fallback_value = 1;
-  return step_value ? StringUtil::FromChars<s32>(step_value).value_or(fallback_value) : fallback_value;
-}
-
-float SettingInfo::FloatDefaultValue() const
-{
-  return default_value ? StringUtil::FromChars<float>(default_value).value_or(0.0f) : 0.0f;
-}
-
-float SettingInfo::FloatMinValue() const
-{
-  static constexpr float fallback_value = std::numeric_limits<float>::min();
-  return min_value ? StringUtil::FromChars<float>(min_value).value_or(fallback_value) : fallback_value;
-}
-
-float SettingInfo::FloatMaxValue() const
-{
-  static constexpr float fallback_value = std::numeric_limits<float>::max();
-  return max_value ? StringUtil::FromChars<float>(max_value).value_or(fallback_value) : fallback_value;
-}
-
-float SettingInfo::FloatStepValue() const
-{
-  static constexpr float fallback_value = 0.1f;
-  return step_value ? StringUtil::FromChars<float>(step_value).value_or(fallback_value) : fallback_value;
-}
-
-void SettingInfo::CopyValue(SettingsInterface* dest_si, const SettingsInterface& src_si, const char* section) const
-{
-  switch (type)
-  {
-    case SettingInfo::Type::Boolean:
-      dest_si->CopyBoolValue(src_si, section, name);
-      break;
-    case SettingInfo::Type::Integer:
-    case SettingInfo::Type::IntegerList:
-      dest_si->CopyIntValue(src_si, section, name);
-      break;
-    case SettingInfo::Type::Float:
-      dest_si->CopyFloatValue(src_si, section, name);
-      break;
-    case SettingInfo::Type::String:
-    case SettingInfo::Type::Path:
-      dest_si->CopyStringValue(src_si, section, name);
-      break;
-    default:
-      break;
-  }
-}
-
 const std::array<float, 4> GPUSettings::DEFAULT_DISPLAY_OSD_MESSAGE_DURATIONS = {{
   15.0f, // Error
   10.0f, // Warning
@@ -415,7 +336,7 @@ private:
 
 static std::optional<ControllerType> ParseControllerTypeName(std::string_view name)
 {
-  const Controller::ControllerInfo* cinfo = Controller::GetControllerInfo(name);
+  const ControllerInfo* cinfo = Controller::GetControllerInfo(name);
   return cinfo ? std::optional<ControllerType>(cinfo->type) : std::nullopt;
 }
 

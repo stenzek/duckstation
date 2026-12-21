@@ -56,7 +56,7 @@ public:
     Count
   };
 
-  static const Controller::ControllerInfo INFO;
+  static const ControllerInfo INFO;
 
   AnalogJoystick(u32 index);
   ~AnalogJoystick() override;
@@ -77,7 +77,7 @@ private:
   static constexpr u32 HALFAXIS_BIND_START_INDEX = static_cast<u32>(Button::Count);
   static constexpr u32 LED_BIND_START_INDEX = HALFAXIS_BIND_START_INDEX + static_cast<u32>(HalfAxis::Count);
 
-  static const Controller::ControllerBindingInfo s_binding_info[];
+  static const ControllerBindingInfo s_binding_info[];
 
   u8 GetIDByte() const override;
   bool BeginCommand(u8 command) override;

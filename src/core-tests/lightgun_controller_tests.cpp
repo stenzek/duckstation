@@ -96,11 +96,11 @@ static bool IsEventActive(std::string_view name)
 }
 
 /// Integer settings that can be negative must not be shown with %u.
-static void ExpectSignedIntegerFormats(const Controller::ControllerInfo& info)
+static void ExpectSignedIntegerFormats(const ControllerInfo& info)
 {
-  for (const SettingInfo& si : info.settings)
+  for (const InputSettingInfo& si : info.settings)
   {
-    if (si.type == SettingInfo::Type::Integer && si.IntegerMinValue() < 0)
+    if (si.type == InputSettingInfo::Type::Integer && si.IntegerMinValue() < 0)
       EXPECT_EQ(std::string_view(si.format), "%d") << si.name;
   }
 }

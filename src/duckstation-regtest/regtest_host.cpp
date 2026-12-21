@@ -438,10 +438,10 @@ bool RegTestHost::ResolveScheduledInputs()
   for (ScheduledInput& input : s_locals.scheduled_inputs)
   {
     const Controller* controller = Pad::GetController(input.pad);
-    const Controller::ControllerBindingInfo* bi = nullptr;
+    const ControllerBindingInfo* bi = nullptr;
     if (controller)
     {
-      for (const Controller::ControllerBindingInfo& it : Controller::GetControllerInfo(controller->GetType()).bindings)
+      for (const ControllerBindingInfo& it : Controller::GetControllerInfo(controller->GetType()).bindings)
       {
         if (input.binding == it.name)
         {

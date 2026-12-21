@@ -28,7 +28,7 @@ public:
     BindingCount = 8,
   };
 
-  static const Controller::ControllerInfo INFO;
+  static const ControllerInfo INFO;
 
   Justifier(u32 index);
   ~Justifier() override;

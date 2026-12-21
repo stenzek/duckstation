@@ -26,38 +26,37 @@
 
 LOG_CHANNEL(Controller);
 
-static const Controller::ControllerInfo s_none_info = {ControllerType::None,
-                                                       "None",
-                                                       TRANSLATE_NOOP("ControllerType", "Not Connected"),
-                                                       ICON_PF_NO_CONTROLLER,
-                                                       nullptr,
-                                                       {},
-                                                       {}};
+static const ControllerInfo s_none_info = {ControllerType::None,
+                                           "None",
+                                           TRANSLATE_NOOP("ControllerType", "Not Connected"),
+                                           ICON_PF_NO_CONTROLLER,
+                                           nullptr,
+                                           {},
+                                           {}};
 
-static constexpr std::array<const Controller::ControllerInfo*, static_cast<size_t>(ControllerType::Count)>
-  s_controller_info = {{
-    &s_none_info,
-    &DigitalController::INFO,
-    &AnalogController::INFO,
-    &AnalogJoystick::INFO,
-    &GunCon::INFO,
-    &PlayStationMouse::INFO,
-    &NeGcon::INFO,
-    &NeGconRumble::INFO,
-    &Justifier::INFO,
-    &DigitalController::INFO_POPN,
-    &DDGoController::INFO,
-    &JogCon::INFO,
-  }};
+static constexpr std::array<const ControllerInfo*, static_cast<size_t>(ControllerType::Count)> s_controller_info = {{
+  &s_none_info,
+  &DigitalController::INFO,
+  &AnalogController::INFO,
+  &AnalogJoystick::INFO,
+  &GunCon::INFO,
+  &PlayStationMouse::INFO,
+  &NeGcon::INFO,
+  &NeGconRumble::INFO,
+  &Justifier::INFO,
+  &DigitalController::INFO_POPN,
+  &DDGoController::INFO,
+  &JogCon::INFO,
+}};
 
 const std::array<u32, NUM_CONTROLLER_AND_CARD_PORTS> Controller::PortDisplayOrder = {{0, 2, 3, 4, 1, 5, 6, 7}};
 
-std::string_view Controller::ControllerInfo::GetDisplayName() const
+std::string_view ControllerInfo::GetDisplayName() const
 {
   return Host::TranslateToStringView("ControllerType", display_name);
 }
 
-std::string_view Controller::ControllerInfo::GetBindingDisplayName(const ControllerBindingInfo& bi) const
+std::string_view ControllerInfo::GetBindingDisplayName(const ControllerBindingInfo& bi) const
 {
   return Host::TranslateToStringView(name, bi.display_name);
 }
@@ -228,13 +227,13 @@ std::unique_ptr<Controller> Controller::Create(ControllerType type, u32 index)
   }
 }
 
-const Controller::ControllerInfo& Controller::GetControllerInfo(ControllerType type)
+const ControllerInfo& Controller::GetControllerInfo(ControllerType type)
 {
   DebugAssert(type < ControllerType::Count && s_controller_info[static_cast<size_t>(type)]);
   return *s_controller_info[static_cast<size_t>(type)];
 }
 
-const Controller::ControllerInfo* Controller::GetControllerInfo(std::string_view name)
+const ControllerInfo* Controller::GetControllerInfo(std::string_view name)
 {
   for (const ControllerInfo* info : s_controller_info)
   {
@@ -245,8 +244,7 @@ const Controller::ControllerInfo* Controller::GetControllerInfo(std::string_view
   return nullptr;
 }
 
-const std::array<const Controller::ControllerInfo*, static_cast<size_t>(ControllerType::Count)>&
-Controller::GetControllerInfoList()
+const std::array<const ControllerInfo*, static_cast<size_t>(ControllerType::Count)>& Controller::GetControllerInfoList()
 {
   return s_controller_info;
 }

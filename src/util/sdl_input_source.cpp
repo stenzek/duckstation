@@ -184,36 +184,38 @@ static constexpr bool SDL_DEFAULT_XBOX_HIDAPI = false;
 static constexpr bool SDL_DEFAULT_XBOX_HIDAPI = true;
 #endif
 
-static constexpr const SettingInfo s_sdl_advanced_settings_info[] = {
-  {SettingInfo::Type::Boolean, "SDLJoystickXboxHIDAPI", TRANSLATE_NOOP("SDLInputSource", "Enable XBox HIDAPI Driver"),
+static constexpr const InputSettingInfo s_sdl_advanced_settings_info[] = {
+  {InputSettingInfo::Type::Boolean, "SDLJoystickXboxHIDAPI",
+   TRANSLATE_NOOP("SDLInputSource", "Enable XBox HIDAPI Driver"),
    TRANSLATE_NOOP("SDLInputSource", "Enables the HIDAPI driver for XBox controllers."),
    SDL_DEFAULT_XBOX_HIDAPI ? "true" : "false", nullptr, nullptr, nullptr, nullptr, nullptr, 0.0f},
 #if defined(_WIN32)
-  {SettingInfo::Type::Boolean, "SDLJoystickRawInput", TRANSLATE_NOOP("SDLInputSource", "Enable Raw Input Drivers"),
+  {InputSettingInfo::Type::Boolean, "SDLJoystickRawInput", TRANSLATE_NOOP("SDLInputSource", "Enable Raw Input Drivers"),
    TRANSLATE_NOOP("SDLInputSource",
                   "Enables raw input joystick drivers which can improve handling of XInput-capable devices."),
    "false", nullptr, nullptr, nullptr, nullptr, nullptr, 0.0f},
-  {SettingInfo::Type::Boolean, "SDLJoystickDirectInput", TRANSLATE_NOOP("SDLInputSource", "Enable DirectInput Driver"),
+  {InputSettingInfo::Type::Boolean, "SDLJoystickDirectInput",
+   TRANSLATE_NOOP("SDLInputSource", "Enable DirectInput Driver"),
    TRANSLATE_NOOP("SDLInputSource", "Enables compatibility with DirectInput controllers."), "true", nullptr, nullptr,
    nullptr, nullptr, nullptr, 0.0f},
-  {SettingInfo::Type::Boolean, "SDLJoystickXInput", TRANSLATE_NOOP("SDLInputSource", "Enable XInput Driver"),
+  {InputSettingInfo::Type::Boolean, "SDLJoystickXInput", TRANSLATE_NOOP("SDLInputSource", "Enable XInput Driver"),
    TRANSLATE_NOOP("SDLInputSource", "Enables compatibility with XInput controllers."), "true", nullptr, nullptr,
    nullptr, nullptr, nullptr, 0.0f},
-  {SettingInfo::Type::Boolean, "SDLJoystickWGI", TRANSLATE_NOOP("SDLInputSource", "Enable WGI Driver"),
+  {InputSettingInfo::Type::Boolean, "SDLJoystickWGI", TRANSLATE_NOOP("SDLInputSource", "Enable WGI Driver"),
    TRANSLATE_NOOP("SDLInputSource", "Enables compatibility with Windows.Gaming.Input controllers."), "false", nullptr,
    nullptr, nullptr, nullptr, nullptr, 0.0f},
-  {SettingInfo::Type::Boolean, "SDLJoystickGameInput", TRANSLATE_NOOP("SDLInputSource", "Enable GameInput Driver"),
+  {InputSettingInfo::Type::Boolean, "SDLJoystickGameInput", TRANSLATE_NOOP("SDLInputSource", "Enable GameInput Driver"),
    TRANSLATE_NOOP("SDLInputSource", "Enables compatibility with GameInput controllers."), "false", nullptr, nullptr,
    nullptr, nullptr, nullptr, 0.0f},
 #elif defined(__APPLE__)
-  {SettingInfo::Type::Boolean, "SDLIOKitDriver", TRANSLATE_NOOP("SDLInputSource", "Enable IOKit Driver"),
+  {InputSettingInfo::Type::Boolean, "SDLIOKitDriver", TRANSLATE_NOOP("SDLInputSource", "Enable IOKit Driver"),
    TRANSLATE_NOOP("SDLInputSource", "Allows the use of IOKit for controller handling."), "true", nullptr, nullptr,
    nullptr, nullptr, nullptr, 0.0f},
-  {SettingInfo::Type::Boolean, "SDLMFIDriver", TRANSLATE_NOOP("SDLInputSource", "Enable MFI Driver"),
+  {InputSettingInfo::Type::Boolean, "SDLMFIDriver", TRANSLATE_NOOP("SDLInputSource", "Enable MFI Driver"),
    TRANSLATE_NOOP("SDLInputSource", "Allows the use of GCController/MFI for controller handling."), "true", nullptr,
    nullptr, nullptr, nullptr, nullptr, 0.0f},
 #else
-  {SettingInfo::Type::Boolean, "SDLJoystickLinuxDigitalHats",
+  {InputSettingInfo::Type::Boolean, "SDLJoystickLinuxDigitalHats",
    TRANSLATE_NOOP("SDLInputSource", "Force Digital Hat Inputs"),
    TRANSLATE_NOOP("SDLInputSource", "Forces joysticks to always treat 'hat' axis inputs (ABS_HAT0X - ABS_HAT3Y) as "
                                     "8-way digital hats without checking whether they may be analog."),
@@ -461,7 +463,7 @@ void InputSource::CopySDLSourceSettings(SettingsInterface* dest_si, const Settin
   dest_si->CopyBoolValue(src_si, InputManager::SOURCES_CONFIG_SECTION, "SDLTouchpadAsPointer");
   dest_si->CopySection(src_si, SDLInputSource::HINTS_CONFIG_SECTION);
 
-  for (const SettingInfo& si : s_sdl_advanced_settings_info)
+  for (const InputSettingInfo& si : s_sdl_advanced_settings_info)
     si.CopyValue(dest_si, src_si, InputManager::SOURCES_CONFIG_SECTION);
 }
 
@@ -590,7 +592,7 @@ void SDLInputSource::SetControllerMicMuteLED(SDL_Gamepad* gp, bool enabled)
     ERROR_LOG("Failed to set mic mute LED to {}: {}", enabled, g_dyn_sdl.SDL_GetError());
 }
 
-std::span<const SettingInfo> SDLInputSource::GetAdvancedSettingsInfo()
+std::span<const InputSettingInfo> SDLInputSource::GetAdvancedSettingsInfo()
 {
   return s_sdl_advanced_settings_info;
 }
@@ -1668,7 +1670,7 @@ std::optional<float> SDLInputSource::GetCurrentValue(InputBindingKey key)
   return std::nullopt;
 }
 
-InputManager::DeviceEffectList SDLInputSource::EnumerateEffects(std::optional<InputBindingInfo::Type> type,
+InputManager::DeviceEffectList SDLInputSource::EnumerateEffects(std::optional<InputBindingType> type,
                                                                 std::optional<InputBindingKey> for_device)
 {
   if (for_device.has_value() && for_device->source_type != InputSourceType::SDL)
@@ -1685,40 +1687,40 @@ InputManager::DeviceEffectList SDLInputSource::EnumerateEffects(std::optional<In
 
     key.source_index = cd.player_id;
 
-    if (type.value_or(InputBindingInfo::Type::Motor) == InputBindingInfo::Type::Motor)
+    if (type.value_or(InputBindingType::Motor) == InputBindingType::Motor)
     {
       if (cd.use_gamepad_rumble || cd.haptic_left_right_effect)
       {
         // two motors
         key.source_subtype = InputSubclass::ControllerMotor;
         key.data = MOTOR_INDEX_LARGE;
-        ret.emplace_back(InputBindingInfo::Type::Motor, key);
+        ret.emplace_back(InputBindingType::Motor, key);
         key.data = MOTOR_INDEX_SMALL;
-        ret.emplace_back(InputBindingInfo::Type::Motor, key);
+        ret.emplace_back(InputBindingType::Motor, key);
       }
       else if (cd.haptic)
       {
         // haptic effect
         key.source_subtype = InputSubclass::ControllerHaptic;
         key.data = 0;
-        ret.emplace_back(InputBindingInfo::Type::Motor, key);
+        ret.emplace_back(InputBindingType::Motor, key);
       }
     }
 
-    if (type.value_or(InputBindingInfo::Type::LED) == InputBindingInfo::Type::LED)
+    if (type.value_or(InputBindingType::LED) == InputBindingType::LED)
     {
       if (cd.has_led)
       {
         key.source_subtype = InputSubclass::ControllerLED;
         key.data = 0;
-        ret.emplace_back(InputBindingInfo::Type::LED, key);
+        ret.emplace_back(InputBindingType::LED, key);
       }
 
       if (cd.has_mode_led)
       {
         key.source_subtype = InputSubclass::ControllerLED;
         key.data = 1;
-        ret.emplace_back(InputBindingInfo::Type::LED, key);
+        ret.emplace_back(InputBindingType::LED, key);
       }
     }
   }

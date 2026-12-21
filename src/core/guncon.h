@@ -25,7 +25,7 @@ public:
     BindingCount = 8,
   };
 
-  static const Controller::ControllerInfo INFO;
+  static const ControllerInfo INFO;
 
   explicit GunCon(u32 index);
   ~GunCon() override;

@@ -88,7 +88,7 @@ public:
   using Button = NeGconInputs::Button;
   using HalfAxis = NeGconInputs::HalfAxis;
 
-  static const Controller::ControllerInfo INFO;
+  static const ControllerInfo INFO;
 
   explicit NeGcon(u32 index);
   ~NeGcon() override;

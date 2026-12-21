@@ -31,7 +31,7 @@ public:
 
   static constexpr u8 NUM_MOTORS = 2;
 
-  static const Controller::ControllerInfo INFO;
+  static const ControllerInfo INFO;
 
   explicit NeGconRumble(u32 index);
   ~NeGconRumble() override;
@@ -54,7 +54,7 @@ private:
   static constexpr u32 MOTOR_BIND_START_INDEX = HALFAXIS_BIND_START_INDEX + static_cast<u32>(HalfAxis::Count);
   static constexpr u32 LED_BIND_START_INDEX = MOTOR_BIND_START_INDEX + NUM_MOTORS;
 
-  static const Controller::ControllerBindingInfo s_binding_info[];
+  static const ControllerBindingInfo s_binding_info[];
 
   bool DoLegacyState(StateWrapper& sw);
 

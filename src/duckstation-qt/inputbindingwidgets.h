@@ -23,8 +23,8 @@ class InputBindingWidget : public QPushButton
 
 public:
   explicit InputBindingWidget(QWidget* parent);
-  InputBindingWidget(QWidget* parent, SettingsInterface* sif, InputBindingInfo::Type bind_type,
-                     std::string section_name, std::string key_name, const QString display_name = {});
+  InputBindingWidget(QWidget* parent, SettingsInterface* sif, InputBindingType bind_type, std::string section_name,
+                     std::string key_name, const QString display_name = {});
   ~InputBindingWidget();
 
   static bool isMouseMappingEnabled();
@@ -40,8 +40,8 @@ public:
   static void completeBindingCapture();
   static void stopBindingCapture();
 
-  void initialize(SettingsInterface* sif, InputBindingInfo::Type bind_type, std::string section_name,
-                  std::string key_name, const QString& display_name);
+  void initialize(SettingsInterface* sif, InputBindingType bind_type, std::string section_name, std::string key_name,
+                  const QString& display_name);
 
   const std::vector<std::string>& getBindings() const { return m_bindings; }
   void setHideDeviceName(bool hide);
@@ -80,7 +80,7 @@ protected:
   void showEffectBindingDialog();
 
   SettingsInterface* m_sif = nullptr;
-  InputBindingInfo::Type m_bind_type = InputBindingInfo::Type::Unknown;
+  InputBindingType m_bind_type = InputBindingType::Unknown;
   std::string m_section_name;
   std::string m_key_name;
   QString m_display_name;

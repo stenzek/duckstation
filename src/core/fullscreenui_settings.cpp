@@ -13,7 +13,6 @@
 #include "gpu.h"
 #include "gte.h"
 #include "host.h"
-#include "input_types.h"
 #include "settings.h"
 #include "system.h"
 #include "video_presenter.h"
@@ -61,11 +60,11 @@ public:
   void Draw() override;
   void ClearState();
 
-  void Start(SettingsInterface* bsi, InputBindingInfo::Type type, std::string_view section, std::string_view key,
+  void Start(SettingsInterface* bsi, InputBindingType type, std::string_view section, std::string_view key,
              std::string_view display_name);
 
   /// Asks for each button and axis of a controller in turn.
-  void StartBindAll(SettingsInterface* bsi, std::string_view section, const Controller::ControllerInfo* ci);
+  void StartBindAll(SettingsInterface* bsi, std::string_view section, const ControllerInfo* ci);
 
 private:
   static constexpr float INPUT_BINDING_TIMEOUT_SECONDS = 5.0f;
@@ -81,12 +80,12 @@ private:
   std::string m_binding_key;
   std::string m_display_name;
   std::string m_capture_binding;
-  const Controller::ControllerInfo* m_bind_all_info = nullptr;
-  std::vector<const Controller::ControllerBindingInfo*> m_steps;
+  const ControllerInfo* m_bind_all_info = nullptr;
+  std::vector<const ControllerBindingInfo*> m_steps;
   u32 m_step = 0;
   u32 m_capture_id = 0;
   float m_time_remaining = 0.0f;
-  InputBindingInfo::Type m_binding_type = InputBindingInfo::Type::Unknown;
+  InputBindingType m_binding_type = InputBindingType::Unknown;
   bool m_game_settings = false;
 };
 
@@ -100,7 +99,7 @@ public:
   void Draw() override;
   void ClearState();
 
-  void Open(SettingsInterface* bsi, std::string_view section, u32 macro_index, const Controller::ControllerInfo* ci);
+  void Open(SettingsInterface* bsi, std::string_view section, u32 macro_index, const ControllerInfo* ci);
 
 private:
   static constexpr float FIRST_INPUT_TIMEOUT_SECONDS = 10.0f;
@@ -115,7 +114,7 @@ private:
   void SaveSequence();
 
   std::string m_section;
-  const Controller::ControllerInfo* m_ci = nullptr;
+  const ControllerInfo* m_ci = nullptr;
   std::vector<InputManager::MacroSequenceAction> m_actions;
   std::vector<InputManager::MacroSequenceAction> m_recorded; // frames are from the start of the recording
   std::vector<u32> m_held_binds;
@@ -261,21 +260,18 @@ static void PopulateGraphicsAdapterList();
 static void PopulateGameListDirectoryCache(const SettingsInterface& si);
 static void PopulatePatchesAndCheatsList();
 static void PopulatePostProcessingChain(const SettingsInterface& si, const char* section);
-static void BeginEffectBinding(SettingsInterface* bsi, InputBindingInfo::Type type, const char* section,
-                               const char* key, std::string_view display_name);
-static void DrawInputBindingButton(SettingsInterface* bsi, InputBindingInfo::Type type, const char* section,
-                                   const char* name, std::string_view display_name, std::string_view icon_name,
-                                   bool show_type = true);
+static void BeginEffectBinding(SettingsInterface* bsi, InputBindingType type, const char* section, const char* key,
+                               std::string_view display_name);
+static void DrawInputBindingButton(SettingsInterface* bsi, InputBindingType type, const char* section, const char* name,
+                                   std::string_view display_name, std::string_view icon_name, bool show_type = true);
 static void StartAutomaticBindingForPort(u32 port);
 static void StartClearBindingsForPort(u32 port);
-static const Controller::ControllerBindingInfo* FindMacroBind(const Controller::ControllerInfo* ci, u32 bind_index);
+static const ControllerBindingInfo* FindMacroBind(const ControllerInfo* ci, u32 bind_index);
 static bool MacroSequenceContainsBind(std::string_view sequence, char separator, std::string_view name);
 static std::vector<InputManager::MacroSequenceAction> LoadMacroSequence(const SettingsInterface* bsi,
                                                                         const char* section, u32 macro_index,
-                                                                        const Controller::ControllerInfo* ci,
-                                                                        bool* loop);
-static void SaveMacroSequence(SettingsInterface* bsi, const char* section, u32 macro_index,
-                              const Controller::ControllerInfo* ci,
+                                                                        const ControllerInfo* ci, bool* loop);
+static void SaveMacroSequence(SettingsInterface* bsi, const char* section, u32 macro_index, const ControllerInfo* ci,
                               std::span<const InputManager::MacroSequenceAction> actions, bool loop);
 
 namespace {
@@ -425,17 +421,17 @@ TinyString FullscreenUI::GetEffectiveTinyStringSetting(SettingsInterface* bsi, c
   return ret;
 }
 
-void FullscreenUI::DrawInputBindingButton(SettingsInterface* bsi, InputBindingInfo::Type type, const char* section,
+void FullscreenUI::DrawInputBindingButton(SettingsInterface* bsi, InputBindingType type, const char* section,
                                           const char* name, std::string_view display_name, std::string_view icon_name,
                                           bool show_type)
 {
-  if (type == InputBindingInfo::Type::Pointer || type == InputBindingInfo::Type::RelativePointer)
+  if (type == InputBindingType::Pointer || type == InputBindingType::RelativePointer)
     return;
 
   SmallString title;
   SmallString value = bsi->GetSmallStringValue(section, name);
   const bool oneline = value.count('&') <= 1;
-  if (oneline && type != InputBindingInfo::Type::Pointer && type != InputBindingInfo::Type::Device)
+  if (oneline && type != InputBindingType::Pointer && type != InputBindingType::Device)
     InputManager::PrettifyInputBinding(value, true, &GetControllerIconMapping);
 
   if (show_type)
@@ -448,23 +444,23 @@ void FullscreenUI::DrawInputBindingButton(SettingsInterface* bsi, InputBindingIn
     {
       switch (type)
       {
-        case InputBindingInfo::Type::Button:
+        case InputBindingType::Button:
           title.format(ICON_FA_CIRCLE_DOT " {}", display_name);
           break;
-        case InputBindingInfo::Type::Axis:
-        case InputBindingInfo::Type::HalfAxis:
+        case InputBindingType::Axis:
+        case InputBindingType::HalfAxis:
           title.format(ICON_FA_BULLSEYE " {}", display_name);
           break;
-        case InputBindingInfo::Type::Motor:
+        case InputBindingType::Motor:
           title.format(ICON_FA_BELL " {}", display_name);
           break;
-        case InputBindingInfo::Type::LED:
+        case InputBindingType::LED:
           title.format(ICON_FA_LIGHTBULB " {}", display_name);
           break;
-        case InputBindingInfo::Type::Macro:
+        case InputBindingType::Macro:
           title.format(ICON_FA_PIZZA_SLICE " {}", display_name);
           break;
-        case InputBindingInfo::Type::Device:
+        case InputBindingType::Device:
           title.format(ICON_FA_GAMEPAD " {}", display_name);
           break;
         default:
@@ -495,7 +491,7 @@ void FullscreenUI::DrawInputBindingButton(SettingsInterface* bsi, InputBindingIn
 
   if (clicked)
   {
-    if (type == InputBindingInfo::Type::Motor || type == InputBindingInfo::Type::LED)
+    if (type == InputBindingType::Motor || type == InputBindingType::LED)
       BeginEffectBinding(bsi, type, section, name, display_name);
     else
       PushDialog<InputBindingDialog>()->Start(bsi, type, section, name, display_name);
@@ -514,13 +510,12 @@ FullscreenUI::InputBindingDialog::InputBindingDialog() = default;
 FullscreenUI::InputBindingDialog::~InputBindingDialog()
 {
   // in case the dialog was removed without going through ClearState()
-  if (m_binding_type != InputBindingInfo::Type::Unknown)
+  if (m_binding_type != InputBindingType::Unknown)
     Host::RunOnCoreThread(&InputManager::StopBindingCapture);
 }
 
-void FullscreenUI::InputBindingDialog::Start(SettingsInterface* bsi, InputBindingInfo::Type type,
-                                             std::string_view section, std::string_view key,
-                                             std::string_view display_name)
+void FullscreenUI::InputBindingDialog::Start(SettingsInterface* bsi, InputBindingType type, std::string_view section,
+                                             std::string_view key, std::string_view display_name)
 {
   m_binding_type = type;
   m_binding_section = section;
@@ -539,14 +534,14 @@ void FullscreenUI::InputBindingDialog::Start(SettingsInterface* bsi, InputBindin
 }
 
 void FullscreenUI::InputBindingDialog::StartBindAll(SettingsInterface* bsi, std::string_view section,
-                                                    const Controller::ControllerInfo* ci)
+                                                    const ControllerInfo* ci)
 {
   // Motors and other effects have their own UI, like with automatic mapping.
   m_steps = {};
-  for (const Controller::ControllerBindingInfo& bi : ci->bindings)
+  for (const ControllerBindingInfo& bi : ci->bindings)
   {
-    if (bi.type == InputBindingInfo::Type::Button || bi.type == InputBindingInfo::Type::Axis ||
-        bi.type == InputBindingInfo::Type::HalfAxis)
+    if (bi.type == InputBindingType::Button || bi.type == InputBindingType::Axis ||
+        bi.type == InputBindingType::HalfAxis)
     {
       m_steps.push_back(&bi);
     }
@@ -564,7 +559,7 @@ void FullscreenUI::InputBindingDialog::StartBindAll(SettingsInterface* bsi, std:
 
 void FullscreenUI::InputBindingDialog::SetStep(u32 step)
 {
-  const Controller::ControllerBindingInfo* bi = m_steps[step];
+  const ControllerBindingInfo* bi = m_steps[step];
   m_step = step;
   m_binding_type = bi->type;
   m_binding_key = bi->name;
@@ -598,7 +593,7 @@ void FullscreenUI::InputBindingDialog::StartCapture(bool continue_sequence)
 
 void FullscreenUI::InputBindingDialog::OnCaptureUpdate(u32 capture_id, SmallString binding, bool completed)
 {
-  if (capture_id != m_capture_id || m_binding_type == InputBindingInfo::Type::Unknown)
+  if (capture_id != m_capture_id || m_binding_type == InputBindingType::Unknown)
     return;
 
   if (!completed)
@@ -635,7 +630,7 @@ void FullscreenUI::InputBindingDialog::NextStep()
 void FullscreenUI::InputBindingDialog::Finish()
 {
   // allow the dialog to fade out, but stop receiving any more events
-  m_binding_type = InputBindingInfo::Type::Unknown;
+  m_binding_type = InputBindingType::Unknown;
   Host::RunOnCoreThread(&InputManager::StopBindingCapture);
   StartClose();
 }
@@ -644,10 +639,10 @@ void FullscreenUI::InputBindingDialog::ClearState()
 {
   PopupDialog::ClearState();
 
-  if (m_binding_type != InputBindingInfo::Type::Unknown)
+  if (m_binding_type != InputBindingType::Unknown)
     Host::RunOnCoreThread(&InputManager::StopBindingCapture);
 
-  m_binding_type = InputBindingInfo::Type::Unknown;
+  m_binding_type = InputBindingType::Unknown;
   m_binding_section = {};
   m_binding_key = {};
   m_display_name = {};
@@ -712,7 +707,7 @@ void FullscreenUI::InputBindingDialog::Draw()
   ImGui::PopStyleVar();
 
   // The capture takes the pad and keyboard, so these are for the mouse, which it leaves alone.
-  if (!m_steps.empty() && m_binding_type != InputBindingInfo::Type::Unknown)
+  if (!m_steps.empty() && m_binding_type != InputBindingType::Unknown)
   {
     ImGui::Dummy(LayoutScale(0.0f, 10.0f));
 
@@ -739,10 +734,9 @@ void FullscreenUI::InputBindingDialog::Draw()
   EndRender();
 }
 
-const Controller::ControllerBindingInfo* FullscreenUI::FindMacroBind(const Controller::ControllerInfo* ci,
-                                                                     u32 bind_index)
+const ControllerBindingInfo* FullscreenUI::FindMacroBind(const ControllerInfo* ci, u32 bind_index)
 {
-  for (const Controller::ControllerBindingInfo& bi : ci->bindings)
+  for (const ControllerBindingInfo& bi : ci->bindings)
   {
     if (bi.bind_index == bind_index)
       return &bi;
@@ -769,8 +763,7 @@ bool FullscreenUI::MacroSequenceContainsBind(std::string_view sequence, char sep
 
 std::vector<InputManager::MacroSequenceAction> FullscreenUI::LoadMacroSequence(const SettingsInterface* bsi,
                                                                                const char* section, u32 macro_index,
-                                                                               const Controller::ControllerInfo* ci,
-                                                                               bool* loop)
+                                                                               const ControllerInfo* ci, bool* loop)
 {
   // Macros from before sequences were added are shown converted, and only rewritten when changed.
   const std::string sequence =
@@ -791,7 +784,7 @@ std::vector<InputManager::MacroSequenceAction> FullscreenUI::LoadMacroSequence(c
 }
 
 void FullscreenUI::SaveMacroSequence(SettingsInterface* bsi, const char* section, u32 macro_index,
-                                     const Controller::ControllerInfo* ci,
+                                     const ControllerInfo* ci,
                                      std::span<const InputManager::MacroSequenceAction> actions, bool loop)
 {
   const TinyString sequence_key = TinyString::from_format("Macro{}Sequence", macro_index + 1);
@@ -825,7 +818,7 @@ FullscreenUI::MacroDialog::~MacroDialog()
 }
 
 void FullscreenUI::MacroDialog::Open(SettingsInterface* bsi, std::string_view section, u32 macro_index,
-                                     const Controller::ControllerInfo* ci)
+                                     const ControllerInfo* ci)
 {
   m_section = section;
   m_macro_index = macro_index;
@@ -879,15 +872,15 @@ void FullscreenUI::MacroDialog::OpenQuickSetupDialog()
       BeginMenuButtons();
       ResetFocusHere();
 
-      const Controller::ControllerBindingInfo* bi = FindMacroBind(ci, state->bind_index);
+      const ControllerBindingInfo* bi = FindMacroBind(ci, state->bind_index);
       if (MenuButtonWithValue(FSUI_ICONVSTR(ICON_FA_GAMEPAD, "Button"), FSUI_VSTR("The button to hold or toggle."),
                               bi ? ci->GetBindingDisplayName(*bi) : FSUI_VSTR("-")))
       {
         ChoiceDialogOptions options;
         std::vector<u32> option_binds;
-        for (const Controller::ControllerBindingInfo& obi : ci->bindings)
+        for (const ControllerBindingInfo& obi : ci->bindings)
         {
-          if (obi.type == InputBindingInfo::Type::Motor)
+          if (obi.type == InputBindingType::Motor)
             continue;
 
           options.emplace_back(ci->GetBindingDisplayName(obi), obi.bind_index == state->bind_index);
@@ -1037,7 +1030,7 @@ void FullscreenUI::MacroDialog::DrawSequence(float width)
         ImGui::PopStyleColor();
         ImGui::PopStyleColor();
 
-        const Controller::ControllerBindingInfo* bi = FindMacroBind(m_ci, action.bind_index);
+        const ControllerBindingInfo* bi = FindMacroBind(m_ci, action.bind_index);
         ImGui::SameLine(marker_width);
         if (bi && bi->icon_name && bi->icon_name[0] != '\0')
           TextUnformatted(TinyString::from_format("{} {}", bi->icon_name, m_ci->GetBindingDisplayName(*bi)));
@@ -1172,7 +1165,7 @@ void FullscreenUI::MacroDialog::Draw()
   EndRender();
 }
 
-void FullscreenUI::BeginEffectBinding(SettingsInterface* bsi, InputBindingInfo::Type type, const char* section,
+void FullscreenUI::BeginEffectBinding(SettingsInterface* bsi, InputBindingType type, const char* section,
                                       const char* key, std::string_view display_name)
 {
   // vibration motors use a list to select
@@ -1195,9 +1188,8 @@ void FullscreenUI::BeginEffectBinding(SettingsInterface* bsi, InputBindingInfo::
       if (effect_names.empty())
       {
         ShowToast(OSDMessageType::Info, {},
-                  (type == InputBindingInfo::Type::Motor) ?
-                    FSUI_STR("No devices with vibration motors were detected.") :
-                    FSUI_STR("No devices with LEDs were detected."));
+                  (type == InputBindingType::Motor) ? FSUI_STR("No devices with vibration motors were detected.") :
+                                                      FSUI_STR("No devices with LEDs were detected."));
         return;
       }
 
@@ -1214,9 +1206,9 @@ void FullscreenUI::BeginEffectBinding(SettingsInterface* bsi, InputBindingInfo::
       }
 
       // empty/no mapping value
-      if (type == InputBindingInfo::Type::Motor)
+      if (type == InputBindingType::Motor)
         options.emplace_back(FSUI_STR("No Vibration"), current_binding.empty());
-      else if (type == InputBindingInfo::Type::LED)
+      else if (type == InputBindingType::LED)
         options.emplace_back(FSUI_STR("No LED"), current_binding.empty());
 
       // add current value to list if it's not currently available
@@ -4611,7 +4603,7 @@ void FullscreenUI::DrawControllerSettingsPage()
       const TinyString type =
         bsi->GetTinyStringValue(Controller::GetSettingsSection(global_slot).c_str(), "Type",
                                 Controller::GetControllerInfo(Settings::GetDefaultControllerType(global_slot)).name);
-      const Controller::ControllerInfo* ci = Controller::GetControllerInfo(type);
+      const ControllerInfo* ci = Controller::GetControllerInfo(type);
 
       if (SplitWindowSidebarItem(TinyString::from_format(
                                    fmt::runtime(FSUI_ICONVSTR(ci ? ci->icon_name : ICON_FA_PLUG, "Controller Port {}")),
@@ -4761,7 +4753,7 @@ void FullscreenUI::DrawControllerSettingsPage()
         last_category = hotkey;
       }
 
-      DrawInputBindingButton(bsi, InputBindingInfo::Type::Button, Settings::HOTKEYS_SECTION_NAME, hotkey->name,
+      DrawInputBindingButton(bsi, InputBindingType::Button, Settings::HOTKEYS_SECTION_NAME, hotkey->name,
                              Host::TranslateToStringView("Hotkeys", hotkey->display_name), std::string_view(), false);
     }
   }
@@ -4786,7 +4778,7 @@ void FullscreenUI::DrawControllerSettingsPage()
     const TinyString section(Controller::GetSettingsSection(global_slot));
     const TinyString type = bsi->GetTinyStringValue(
       section.c_str(), "Type", Controller::GetControllerInfo(Settings::GetDefaultControllerType(global_slot)).name);
-    const Controller::ControllerInfo* ci = Controller::GetControllerInfo(type);
+    const ControllerInfo* ci = Controller::GetControllerInfo(type);
     TinyString value;
     if (ci && ci->icon_name)
       value.format("{} {}", ci->icon_name, ci->GetDisplayName());
@@ -4802,7 +4794,7 @@ void FullscreenUI::DrawControllerSettingsPage()
       const auto& infos = Controller::GetControllerInfoList();
       ChoiceDialogOptions options;
       options.reserve(infos.size());
-      for (const Controller::ControllerInfo* it : infos)
+      for (const ControllerInfo* it : infos)
       {
         if (it->icon_name)
           options.emplace_back(fmt::format("{} {}", it->icon_name, it->GetDisplayName()), type == it->name);
@@ -4857,7 +4849,7 @@ void FullscreenUI::DrawControllerSettingsPage()
 
     MenuHeading(FSUI_ICONVSTR(ICON_FA_MICROCHIP, "Bindings"));
 
-    for (const Controller::ControllerBindingInfo& bi : ci->bindings)
+    for (const ControllerBindingInfo& bi : ci->bindings)
     {
       DrawInputBindingButton(bsi, bi.type, section.c_str(), bi.name, ci->GetBindingDisplayName(bi),
                              bi.icon_name ? std::string_view(bi.icon_name) : std::string_view(), true);
@@ -4867,27 +4859,27 @@ void FullscreenUI::DrawControllerSettingsPage()
     {
       MenuHeading(FSUI_ICONVSTR(ICON_FA_SLIDERS, "Settings"));
 
-      for (const SettingInfo& si : ci->settings)
+      for (const InputSettingInfo& si : ci->settings)
       {
         TinyString title;
         title.format(ICON_FA_GEAR "  {}", Host::TranslateToStringView(ci->name, si.display_name));
         std::string_view description = Host::TranslateToStringView(ci->name, si.description);
         switch (si.type)
         {
-          case SettingInfo::Type::Boolean:
+          case InputSettingInfo::Type::Boolean:
           {
             DrawToggleSetting(bsi, title, description, section.c_str(), si.name, si.BooleanDefaultValue(), true, false);
           }
           break;
 
-          case SettingInfo::Type::Integer:
+          case InputSettingInfo::Type::Integer:
           {
             DrawIntSpinBoxSetting(bsi, title, description, section.c_str(), si.name, si.IntegerDefaultValue(),
                                   si.IntegerMinValue(), si.IntegerMaxValue(), si.IntegerStepValue(), si.format, true);
           }
           break;
 
-          case SettingInfo::Type::IntegerList:
+          case InputSettingInfo::Type::IntegerList:
           {
             size_t option_count = 0;
             if (si.options)
@@ -4902,7 +4894,7 @@ void FullscreenUI::DrawControllerSettingsPage()
           }
           break;
 
-          case SettingInfo::Type::Float:
+          case InputSettingInfo::Type::Float:
           {
             DrawFloatSpinBoxSetting(bsi, title, description, section.c_str(), si.name, si.FloatDefaultValue(),
                                     si.FloatMinValue(), si.FloatMaxValue(), si.FloatStepValue(), si.multiplier,
@@ -4923,7 +4915,7 @@ void FullscreenUI::DrawControllerSettingsPage()
       MenuHeading(
         SmallString::from_format(fmt::runtime(FSUI_ICONVSTR(ICON_PF_EMPTY_KEYCAP, "Macro {}")), macro_index + 1));
 
-      DrawInputBindingButton(bsi, InputBindingInfo::Type::Macro, section.c_str(),
+      DrawInputBindingButton(bsi, InputBindingType::Macro, section.c_str(),
                              TinyString::from_format("Macro{}", macro_index + 1), FSUI_CSTR("Trigger"),
                              std::string_view(), true);
 

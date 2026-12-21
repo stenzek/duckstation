@@ -22,9 +22,9 @@
 
 #include "moc_inputbindingdialog.cpp"
 
-InputBindingDialog::InputBindingDialog(SettingsInterface* sif, InputBindingInfo::Type bind_type,
-                                       std::string section_name, std::string key_name,
-                                       std::vector<std::string> bindings, const QString& display_name, QWidget* parent)
+InputBindingDialog::InputBindingDialog(SettingsInterface* sif, InputBindingType bind_type, std::string section_name,
+                                       std::string key_name, std::vector<std::string> bindings,
+                                       const QString& display_name, QWidget* parent)
   : QDialog(parent), m_sif(sif), m_bind_type(bind_type), m_section_name(std::move(section_name)),
     m_key_name(std::move(key_name)), m_bindings(std::move(bindings))
 {
@@ -39,8 +39,8 @@ InputBindingDialog::InputBindingDialog(SettingsInterface* sif, InputBindingInfo:
   updateList();
 
   // Only show the sensitivity controls for binds where it's applicable.
-  if (bind_type == InputBindingInfo::Type::Button || bind_type == InputBindingInfo::Type::Axis ||
-      bind_type == InputBindingInfo::Type::HalfAxis)
+  if (bind_type == InputBindingType::Button || bind_type == InputBindingType::Axis ||
+      bind_type == InputBindingType::HalfAxis)
   {
     ControllerSettingWidgetBinder::BindWidgetToInputProfileNormalized(sif, m_ui.sensitivity, m_section_name,
                                                                       fmt::format("{}Scale", m_key_name), 100.0f, 1.0f);

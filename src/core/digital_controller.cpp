@@ -104,17 +104,17 @@ std::unique_ptr<DigitalController> DigitalController::Create(u32 index, Controll
   return std::make_unique<DigitalController>(index, type, mask);
 }
 
-static constexpr SettingInfo s_settings[] = {
-  {SettingInfo::Type::Boolean, "DisableSOCD",
+static constexpr InputSettingInfo s_settings[] = {
+  {InputSettingInfo::Type::Boolean, "DisableSOCD",
    TRANSLATE_NOOP("DigitalController", "Disable Simultaneous Opposing Cardinal Directions"),
    TRANSLATE_NOOP("DigitalController",
                   "Prevents concurrent left/right or up/down inputs from being presented to the game."),
    "false", nullptr, nullptr, nullptr, nullptr, nullptr, 0.0f},
 };
 
-static const Controller::ControllerBindingInfo s_binding_info[] = {
+static const ControllerBindingInfo s_binding_info[] = {
 #define BUTTON(name, display_name, icon_name, image_element, button, genb)                                             \
-  {name, display_name, icon_name, image_element, static_cast<u32>(button), InputBindingInfo::Type::Button, genb}
+  {name, display_name, icon_name, image_element, static_cast<u32>(button), InputBindingType::Button, genb}
 
   // clang-format off
   BUTTON("Up", TRANSLATE_NOOP("DigitalController", "D-Pad Up"), ICON_PF_DPAD_UP, "Up", DigitalController::Button::Up, GenericInputBinding::DPadUp),
@@ -136,7 +136,7 @@ static const Controller::ControllerBindingInfo s_binding_info[] = {
 #undef BUTTON
 };
 
-const Controller::ControllerInfo DigitalController::INFO = {
+const ControllerInfo DigitalController::INFO = {
   ControllerType::DigitalController,
   "DigitalController",
   TRANSLATE_NOOP("ControllerType", "Digital Controller"),
@@ -146,9 +146,9 @@ const Controller::ControllerInfo DigitalController::INFO = {
   s_settings,
 };
 
-static const Controller::ControllerBindingInfo s_popn_binding_info[] = {
+static const ControllerBindingInfo s_popn_binding_info[] = {
 #define BUTTON(name, display_name, icon_name, image_element, button, genb)                                             \
-  {name, display_name, icon_name, image_element, static_cast<u32>(button), InputBindingInfo::Type::Button, genb}
+  {name, display_name, icon_name, image_element, static_cast<u32>(button), InputBindingType::Button, genb}
 
   // clang-format off
   BUTTON("LeftWhite", TRANSLATE_NOOP("PopnController", "Left White"), ICON_PF_POPN_WL, "LeftWhite", DigitalController::Button::Triangle, GenericInputBinding::Triangle),
@@ -167,7 +167,7 @@ static const Controller::ControllerBindingInfo s_popn_binding_info[] = {
 #undef BUTTON
 };
 
-const Controller::ControllerInfo DigitalController::INFO_POPN = {
+const ControllerInfo DigitalController::INFO_POPN = {
   ControllerType::PopnController,
   "PopnController",
   TRANSLATE_NOOP("ControllerType", "Pop'n Controller"),

@@ -261,7 +261,7 @@ bool Pad::DoStateController(StateWrapper& sw, u32 i)
 
   if (controller_type != controller_type_in_state)
   {
-    const Controller::ControllerInfo& state_cinfo = Controller::GetControllerInfo(controller_type_in_state);
+    const ControllerInfo& state_cinfo = Controller::GetControllerInfo(controller_type_in_state);
     Assert(sw.IsReading());
 
     DEV_LOG("Controller type mismatch in slot {}: state={}({}) ui={}({})", i + 1u, state_cinfo.name,

@@ -459,13 +459,13 @@ std::unique_ptr<ForceFeedbackDevice> XInputSource::CreateForceFeedbackDevice(std
   return {};
 }
 
-InputManager::DeviceEffectList XInputSource::EnumerateEffects(std::optional<InputBindingInfo::Type> type,
+InputManager::DeviceEffectList XInputSource::EnumerateEffects(std::optional<InputBindingType> type,
                                                               std::optional<InputBindingKey> for_device)
 {
   if (for_device.has_value() && for_device->source_type != InputSourceType::XInput)
     return {};
 
-  if (type.has_value() && type.value() != InputBindingInfo::Type::Motor)
+  if (type.has_value() && type.value() != InputBindingType::Motor)
     return {};
 
   InputManager::DeviceEffectList ret;
@@ -480,13 +480,13 @@ InputManager::DeviceEffectList XInputSource::EnumerateEffects(std::optional<Inpu
 
     if (cd.has_large_motor)
     {
-      ret.emplace_back(InputBindingInfo::Type::Motor,
+      ret.emplace_back(InputBindingType::Motor,
                        MakeGenericControllerMotorKey(InputSourceType::XInput, i, MOTOR_INDEX_LARGE));
     }
 
     if (cd.has_small_motor)
     {
-      ret.emplace_back(InputBindingInfo::Type::Motor,
+      ret.emplace_back(InputBindingType::Motor,
                        MakeGenericControllerMotorKey(InputSourceType::XInput, i, MOTOR_INDEX_SMALL));
     }
   }

@@ -829,18 +829,18 @@ void ImGuiManager::UpdateInputOverlay()
     pstate.ctype = ctype;
     pstate.icon_color = NORMAL_ICON_COLOR;
 
-    const Controller::ControllerInfo& cinfo = Controller::GetControllerInfo(ctype);
-    for (const Controller::ControllerBindingInfo& bi : cinfo.bindings)
+    const ControllerInfo& cinfo = Controller::GetControllerInfo(ctype);
+    for (const ControllerBindingInfo& bi : cinfo.bindings)
     {
       const u32 bidx = bi.bind_index;
 
       // this will leave some uninitalized, but who cares, it won't be read on the other side
-      if (bi.type >= InputBindingInfo::Type::Button && bi.type <= InputBindingInfo::Type::Motor)
+      if (bi.type >= InputBindingType::Button && bi.type <= InputBindingType::Motor)
       {
         DebugAssert(bidx < InputOverlayState::MAX_BINDS);
         pstate.bind_state[bidx] = controller->GetBindState(bidx);
       }
-      else if (bi.type == InputBindingInfo::Type::LED)
+      else if (bi.type == InputBindingType::LED)
       {
         const float intensity = controller->GetBindState(bidx);
         pstate.icon_color = (GSVector4::cxpr_rgba32(NORMAL_ICON_COLOR) + (GSVector4::cxpr_rgba32(ALTERNATE_ICON_COLOR) -
@@ -902,7 +902,7 @@ void ImGuiManager::DrawInputsOverlay()
   for (u32 i = 0; i < s_input_overlay_state.num_active_pads; i++)
   {
     const InputOverlayState::PadState& pstate = s_input_overlay_state.pads[i];
-    const Controller::ControllerInfo& cinfo = Controller::GetControllerInfo(pstate.ctype);
+    const ControllerInfo& cinfo = Controller::GetControllerInfo(pstate.ctype);
     const char* port_label = Controller::GetPortDisplayName(pstate.port, pstate.slot, pstate.multitap);
 
     current_x = ImFloor(margin);
@@ -913,20 +913,20 @@ void ImGuiManager::DrawInputsOverlay()
     }
     draw_text(FIXED_BOLD_WEIGHT, OUTLINED_LABEL_COLOR, port_label);
 
-    for (const Controller::ControllerBindingInfo& bi : cinfo.bindings)
+    for (const ControllerBindingInfo& bi : cinfo.bindings)
     {
       text.clear();
-      if (bi.type >= InputBindingInfo::Type::Button && bi.type <= InputBindingInfo::Type::HalfAxis)
+      if (bi.type >= InputBindingType::Button && bi.type <= InputBindingType::HalfAxis)
       {
         // axes are always shown when not near resting, buttons only shown when active
         const float value = pstate.bind_state[bi.bind_index];
-        const float threshold = (bi.type == InputBindingInfo::Type::Button) ? 0.5f : (254.0f / 255.0f);
+        const float threshold = (bi.type == InputBindingType::Button) ? 0.5f : (254.0f / 255.0f);
         if (value <= (1.0f / 255.0f))
           continue;
         if (value < threshold)
           text.format(": {:.2f}", value);
       }
-      else if (bi.type == InputBindingInfo::Type::Motor)
+      else if (bi.type == InputBindingType::Motor)
       {
         const float value = pstate.bind_state[bi.bind_index];
         if (value <= 0.0f)

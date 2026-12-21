@@ -160,7 +160,6 @@
     <ClInclude Include="gte_types.h" />
     <ClInclude Include="host.h" />
     <ClInclude Include="imgui_overlays.h" />
-    <ClInclude Include="input_types.h" />
     <ClInclude Include="interrupt_controller.h" />
     <ClInclude Include="jogcon.h" />
     <ClInclude Include="justifier.h" />

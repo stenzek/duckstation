@@ -93,7 +93,6 @@ add_library(core
   gte_types.h
   host.h
   hotkeys.cpp
-  input_types.h
   imgui_overlays.cpp
   imgui_overlays.h
   interrupt_controller.cpp

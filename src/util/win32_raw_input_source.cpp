@@ -143,7 +143,7 @@ std::unique_ptr<ForceFeedbackDevice> Win32RawInputSource::CreateForceFeedbackDev
   return {};
 }
 
-InputManager::DeviceEffectList Win32RawInputSource::EnumerateEffects(std::optional<InputBindingInfo::Type> type,
+InputManager::DeviceEffectList Win32RawInputSource::EnumerateEffects(std::optional<InputBindingType> type,
                                                                      std::optional<InputBindingKey> for_device)
 {
   return {};

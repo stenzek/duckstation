@@ -420,7 +420,7 @@ void SetupWizardDialog::setupControllerPage(bool initial)
     const std::string section = fmt::format("Pad{}", port + 1);
     const PadWidgets& w = pad_widgets[port];
 
-    for (const Controller::ControllerInfo* cinfo : Controller::GetControllerInfoList())
+    for (const ControllerInfo* cinfo : Controller::GetControllerInfoList())
       w.type_combo->addItem(QtUtils::StringViewToQString(cinfo->GetDisplayName()), QString::fromUtf8(cinfo->name));
 
     ControllerSettingWidgetBinder::BindWidgetToInputProfileString(
@@ -442,8 +442,8 @@ void SetupWizardDialog::setupControllerPage(bool initial)
       w.type_combo->blockSignals(false);
   }
 
-  m_ui.pauseMenuHotkey->initialize(nullptr, InputBindingInfo::Type::Button, Settings::HOTKEYS_SECTION_NAME,
-                                   "OpenPauseMenu", tr("Open Pause Menu"));
+  m_ui.pauseMenuHotkey->initialize(nullptr, InputBindingType::Button, Settings::HOTKEYS_SECTION_NAME, "OpenPauseMenu",
+                                   tr("Open Pause Menu"));
 }
 
 void SetupWizardDialog::updateStylesheets()

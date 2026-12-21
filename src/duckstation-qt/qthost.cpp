@@ -2799,7 +2799,7 @@ QString InputDeviceListModel::getDeviceName(const InputBindingKey& key)
   return ret;
 }
 
-bool InputDeviceListModel::hasEffectsOfType(InputBindingInfo::Type type)
+bool InputDeviceListModel::hasEffectsOfType(InputBindingType type)
 {
   return std::ranges::any_of(m_effects, [type](const auto& eff) { return (eff.type == type); });
 }

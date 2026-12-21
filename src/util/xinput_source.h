@@ -76,7 +76,7 @@ public:
   bool PollEvents() override;
   std::optional<float> GetCurrentValue(InputBindingKey key) override;
   InputManager::DeviceList EnumerateDevices() override;
-  InputManager::DeviceEffectList EnumerateEffects(std::optional<InputBindingInfo::Type> type,
+  InputManager::DeviceEffectList EnumerateEffects(std::optional<InputBindingType> type,
                                                   std::optional<InputBindingKey> for_device) override;
   u32 GetPollableDeviceCount() const override;
   bool GetGenericBindingMapping(std::string_view device, GenericInputBindingMapping* mapping) override;

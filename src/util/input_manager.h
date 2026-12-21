@@ -4,6 +4,7 @@
 #pragma once
 
 #include <functional>
+#include <memory>
 #include <mutex>
 #include <optional>
 #include <span>
@@ -18,16 +19,130 @@
 #include "common/settings_interface.h"
 #include "common/types.h"
 
-#include "core/controller.h"
-#include "core/input_types.h"
 #include "window_info.h"
 
 class Error;
 class SmallStringBase;
 
+struct ControllerInfo;
+
 namespace Threading {
 class Mutex;
 }
+
+/// Type of an input binding.
+enum class InputBindingType : u8
+{
+  Unknown,
+  Button,
+  Axis,
+  HalfAxis,
+  Motor,           // Vibration motors, generic_mapping gets used for motor selection.
+  LED,             // Status LEDs, e.g. analog/digital mode indicator.
+  Pointer,         // Absolute pointer, does not receive any events, but is queryable.
+  RelativePointer, // Receive relative mouse movement events, bind_index is offset by the axis.
+  Device,          // Used for special-purpose device selection, e.g. force feedback.
+  Macro,
+};
+
+enum class GenericInputBinding : u8;
+
+struct InputBindingInfo
+{
+  ALWAYS_INLINE static bool IsEffectType(InputBindingType type)
+  {
+    return (type >= InputBindingType::Motor && type <= InputBindingType::LED);
+  }
+
+  const char* name;
+  const char* display_name;
+  InputBindingType bind_type;
+  u16 bind_index;
+  GenericInputBinding generic_mapping;
+};
+
+/// Generic input bindings. These roughly match a DualShock 4 or XBox One controller.
+/// They are used for automatic binding to PS2 controller types, and for big picture mode navigation.
+enum class GenericInputBinding : u8
+{
+  Unknown,
+
+  DPadUp,
+  DPadRight,
+  DPadLeft,
+  DPadDown,
+
+  LeftStickUp,
+  LeftStickRight,
+  LeftStickDown,
+  LeftStickLeft,
+  L3,
+
+  RightStickUp,
+  RightStickRight,
+  RightStickDown,
+  RightStickLeft,
+  R3,
+
+  Triangle, // Y on XBox pads.
+  Circle,   // B on XBox pads.
+  Cross,    // A on XBox pads.
+  Square,   // X on XBox pads.
+
+  Select, // Share on DS4, View on XBox pads.
+  Start,  // Options on DS4, Menu on XBox pads.
+  System, // PS button on DS4, Guide button on XBox pads.
+
+  L1, // LB on Xbox pads.
+  L2, // Left trigger on XBox pads.
+  R1, // RB on XBox pads.
+  R2, // Right trigger on Xbox pads.
+
+  LargeMotor, // Low frequency vibration.
+  SmallMotor, // High frequency vibration.
+
+  ModeLED, // Standard/alternate mode.
+
+  Count,
+};
+
+struct InputSettingInfo
+{
+  enum class Type
+  {
+    Boolean,
+    Integer,
+    IntegerList,
+    Float,
+    String,
+    Path,
+  };
+
+  Type type;
+  const char* name;
+  const char* display_name;
+  const char* description;
+  const char* default_value;
+  const char* min_value;
+  const char* max_value;
+  const char* step_value;
+  const char* format;
+  const char* const* options;
+  float multiplier;
+
+  const char* StringDefaultValue() const;
+  bool BooleanDefaultValue() const;
+  s32 IntegerDefaultValue() const;
+  s32 IntegerMinValue() const;
+  s32 IntegerMaxValue() const;
+  s32 IntegerStepValue() const;
+  float FloatDefaultValue() const;
+  float FloatMinValue() const;
+  float FloatMaxValue() const;
+  float FloatStepValue() const;
+
+  void CopyValue(SettingsInterface* dest_si, const SettingsInterface& src_si, const char* section) const;
+};
 
 /// Class, or source of an input event.
 enum class InputSourceType : u32
@@ -141,9 +256,6 @@ struct HotkeyInfo
   bool activate_when_captured = false;
 };
 
-/// Generic input bindings. These roughly match a DualShock 4 or XBox One controller.
-/// They are used for automatic binding to PS2 controller types, and for big picture mode navigation.
-enum class GenericInputBinding : u8;
 using GenericInputBindingMapping = std::vector<std::pair<GenericInputBinding, std::string>>;
 
 /// Host mouse relative axes are X, Y, wheel horizontal, wheel vertical.
@@ -250,10 +362,10 @@ InputBindingKey MakePointerButtonKey(u32 index, u32 button_index);
 InputBindingKey MakePointerAxisKey(u32 index, InputPointerAxis axis);
 
 /// Converts a input key to a string.
-SmallString ConvertInputBindingKeyToString(InputBindingInfo::Type binding_type, InputBindingKey key);
+SmallString ConvertInputBindingKeyToString(InputBindingType binding_type, InputBindingKey key);
 
 /// Converts a chord of binding keys to a string.
-SmallString ConvertInputBindingKeysToString(InputBindingInfo::Type binding_type, const InputBindingKey* keys,
+SmallString ConvertInputBindingKeysToString(InputBindingType binding_type, const InputBindingKey* keys,
                                             size_t num_keys);
 
 /// Represents a binding with icon fonts, if available.
@@ -266,8 +378,8 @@ using DeviceList = std::vector<std::tuple<InputBindingKey, std::string, std::str
 DeviceList EnumerateDevices();
 
 /// Enumerates available vibration motors at the time of call.
-using DeviceEffectList = std::vector<std::pair<InputBindingInfo::Type, InputBindingKey>>;
-DeviceEffectList EnumerateDeviceEffects(std::optional<InputBindingInfo::Type> type = std::nullopt,
+using DeviceEffectList = std::vector<std::pair<InputBindingType, InputBindingKey>>;
+DeviceEffectList EnumerateDeviceEffects(std::optional<InputBindingType> type = std::nullopt,
                                         std::optional<InputBindingKey> for_device = std::nullopt);
 
 /// Returns the number of pollable devices across all input sources.
@@ -344,7 +456,7 @@ using MacroRecordingCallback = MoveOnlyFunction<void(const MacroSequenceAction& 
 /// The bindings of the pad's binds are read from the settings interface now, and copied, because the recording happens
 /// on the core thread, which can't safely read a settings interface owned by the caller (the editing layer in Qt, or
 /// the base layer, which needs the settings lock). The interface is not used after this returns.
-void StartMacroRecording(const SettingsInterface& si, std::string_view section, const Controller::ControllerInfo& cinfo,
+void StartMacroRecording(const SettingsInterface& si, std::string_view section, const ControllerInfo& cinfo,
                          MacroRecordingCallback callback);
 
 /// Adds an input from a UI event, like a keyboard key, to the recording. Core thread only.
@@ -409,10 +521,10 @@ struct MacroSequenceAction
 };
 
 /// Parses a macro sequence string, e.g. "Cross 4 Cross:0 Square:0.5". Invalid tokens are skipped.
-std::vector<MacroSequenceAction> ParseMacroSequence(std::string_view str, const Controller::ControllerInfo& cinfo);
+std::vector<MacroSequenceAction> ParseMacroSequence(std::string_view str, const ControllerInfo& cinfo);
 
 /// Converts a list of macro actions back to a string.
-std::string FormatMacroSequence(std::span<const MacroSequenceAction> actions, const Controller::ControllerInfo& cinfo);
+std::string FormatMacroSequence(std::span<const MacroSequenceAction> actions, const ControllerInfo& cinfo);
 
 /// Converts bind changes from a recording, with frames counted from its start, to a sequence starting at the first
 /// change. With release_held, binds which are still held at the end are released.
@@ -422,7 +534,7 @@ std::vector<MacroSequenceAction> ConvertRecordedMacroActions(std::span<const Mac
 /// Converts the pre-sequence macro settings (binds joined with '&', pressure, toggle frequency) to a sequence.
 /// The resulting sequence should be looped while the macro is active.
 std::vector<MacroSequenceAction> ConvertLegacyMacroToSequence(std::string_view binds, float pressure, u32 frequency,
-                                                              const Controller::ControllerInfo& cinfo);
+                                                              const ControllerInfo& cinfo);
 
 /// Returns true if the raw input source is being used.
 bool IsUsingRawInput();

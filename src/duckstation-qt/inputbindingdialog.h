@@ -23,9 +23,8 @@ class InputBindingDialog : public QDialog
   Q_OBJECT
 
 public:
-  InputBindingDialog(SettingsInterface* sif, InputBindingInfo::Type bind_type, std::string section_name,
-                     std::string key_name, std::vector<std::string> bindings, const QString& display_name,
-                     QWidget* parent);
+  InputBindingDialog(SettingsInterface* sif, InputBindingType bind_type, std::string section_name, std::string key_name,
+                     std::vector<std::string> bindings, const QString& display_name, QWidget* parent);
   ~InputBindingDialog();
 
 protected:
@@ -58,7 +57,7 @@ protected:
   Ui::InputBindingDialog m_ui;
 
   SettingsInterface* m_sif;
-  InputBindingInfo::Type m_bind_type;
+  InputBindingType m_bind_type;
   std::string m_section_name;
   std::string m_key_name;
   std::vector<std::string> m_bindings;
@@ -82,7 +81,7 @@ public:
   {
     InputBindingWidget* widget;
     QString display_name;
-    InputBindingInfo::Type type;
+    InputBindingType type;
   };
 
   InputBindingAllDialog(std::vector<Step> steps, const QString& title, const QIcon& icon, QWidget* parent);

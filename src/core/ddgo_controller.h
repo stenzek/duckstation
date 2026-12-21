@@ -55,7 +55,7 @@ public:
     Count,
   };
 
-  static const Controller::ControllerInfo INFO;
+  static const ControllerInfo INFO;
 
   explicit DDGoController(u32 index);
   ~DDGoController() override;

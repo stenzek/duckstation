@@ -7,7 +7,6 @@
 
 #include "core/game_list.h"
 #include "core/host.h"
-#include "core/input_types.h"
 #include "core/system.h"
 #include "core/types.h"
 
@@ -232,7 +231,7 @@ public:
 
   struct Effect
   {
-    InputBindingInfo::Type type;
+    InputBindingType type;
     InputBindingKey key;
     std::string name;
     std::string display_name;
@@ -252,7 +251,7 @@ public:
   QString getDeviceName(const InputBindingKey& key);
 
   /// Returns whether any effects are available for the specified type.
-  bool hasEffectsOfType(InputBindingInfo::Type type);
+  bool hasEffectsOfType(InputBindingType type);
 
   int rowCount(const QModelIndex& parent = QModelIndex()) const override;
   QVariant data(const QModelIndex& index, int role = Qt::DisplayRole) const override;
