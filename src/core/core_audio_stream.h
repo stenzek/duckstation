@@ -1,69 +1,19 @@
-// SPDX-FileCopyrightText: 2019-2025 Connor McLaughlin <stenzek@gmail.com>
-// SPDX-License-Identifier: CC-BY-NC-ND-4.0
+// SPDX-FileCopyrightText: 2019-2026 Connor McLaughlin <stenzek@gmail.com>
+// SPDX-License-Identifier: PolyForm-Strict-1.0.0
 
 #pragma once
 
-#include "audio_matrix_decoder.h"
-#include "audio_stream.h"
+#include "types.h"
+
+#include "util/audio_matrix_decoder.h"
+#include "util/audio_stream.h"
 
 #include "common/align.h"
 
-#include <array>
 #include <atomic>
 #include <memory>
-#include <optional>
 
 class Error;
-class SettingsInterface;
-
-enum class AudioStretchMode : u8
-{
-  Off,
-  Resample,
-  TimeStretch,
-  Count
-};
-
-struct AudioStreamParameters
-{
-  AudioStretchMode stretch_mode = DEFAULT_STRETCH_MODE;
-  bool output_latency_minimal = DEFAULT_OUTPUT_LATENCY_MINIMAL;
-  u16 output_latency_ms = DEFAULT_OUTPUT_LATENCY_MS;
-  u16 buffer_ms = DEFAULT_BUFFER_MS;
-
-  u16 stretch_sequence_length_ms = DEFAULT_STRETCH_SEQUENCE_LENGTH;
-  u16 stretch_seekwindow_ms = DEFAULT_STRETCH_SEEKWINDOW;
-  u16 stretch_overlap_ms = DEFAULT_STRETCH_OVERLAP;
-  bool stretch_use_quickseek = DEFAULT_STRETCH_USE_QUICKSEEK;
-  bool stretch_use_aa_filter = DEFAULT_STRETCH_USE_AA_FILTER;
-
-  AudioSurroundMode surround_mode = DEFAULT_SURROUND_MODE;
-  bool surround_lfe = DEFAULT_SURROUND_LFE;
-  bool surround_rear_ambience = DEFAULT_SURROUND_REAR_AMBIENCE;
-  bool surround_multiband = DEFAULT_SURROUND_MULTIBAND;
-
-  static constexpr AudioStretchMode DEFAULT_STRETCH_MODE = AudioStretchMode::TimeStretch;
-  static constexpr u16 DEFAULT_BUFFER_MS = 50;
-  static constexpr u16 DEFAULT_OUTPUT_LATENCY_MS = 20;
-  static constexpr bool DEFAULT_OUTPUT_LATENCY_MINIMAL = false;
-
-  static constexpr u16 DEFAULT_STRETCH_SEQUENCE_LENGTH = 30;
-  static constexpr u16 DEFAULT_STRETCH_SEEKWINDOW = 20;
-  static constexpr u16 DEFAULT_STRETCH_OVERLAP = 10;
-
-  static constexpr bool DEFAULT_STRETCH_USE_QUICKSEEK = false;
-  static constexpr bool DEFAULT_STRETCH_USE_AA_FILTER = false;
-
-  static constexpr AudioSurroundMode DEFAULT_SURROUND_MODE = AudioSurroundMode::Disabled;
-  static constexpr bool DEFAULT_SURROUND_LFE = false;
-  static constexpr bool DEFAULT_SURROUND_REAR_AMBIENCE = false;
-  static constexpr bool DEFAULT_SURROUND_MULTIBAND = false;
-
-  void Clear(SettingsInterface& si, const char* section);
-
-  bool operator==(const AudioStreamParameters& rhs) const;
-  bool operator!=(const AudioStreamParameters& rhs) const;
-};
 
 class CoreAudioStream final : private AudioStreamSource
 {
@@ -82,11 +32,6 @@ public:
   static u32 GetBufferSizeForMS(u32 sample_rate, u32 ms);
   static u32 GetMSForBufferSize(u32 sample_rate, u32 buffer_size);
 
-  static const char* GetStretchModeName(AudioStretchMode mode);
-  static const char* GetStretchModeDisplayName(AudioStretchMode mode);
-  static const char* GetStretchModeLongDisplayName(AudioStretchMode mode);
-  static std::optional<AudioStretchMode> ParseStretchMode(std::string_view name);
-
   ALWAYS_INLINE u32 GetSampleRate() const { return m_sample_rate; }
   ALWAYS_INLINE u32 GetBufferSize() const { return m_buffer_size; }
   ALWAYS_INLINE u32 GetTargetBufferSize() const { return m_target_buffer_size; }
@@ -97,8 +42,9 @@ public:
   u32 GetBufferedFramesRelaxed() const;
 
   /// Creation/destruction.
-  bool Initialize(AudioBackend backend, u32 sample_rate, const AudioStreamParameters& params,
-                  std::string_view driver_name, std::string_view device_name, Error* error);
+  /// Stream parameters are taken from g_settings.
+  bool Initialize(AudioBackend backend, u32 sample_rate, std::string_view driver_name, std::string_view device_name,
+                  Error* error);
   void Destroy();
 
   /// Temporarily pauses the stream, preventing it from requesting data.
@@ -123,7 +69,7 @@ private:
   static constexpr u32 EXTRA_TARGET_UNDERRUN_SECONDS = 30;
   static constexpr u32 EXTRA_TARGET_DECAY_SECONDS = 60;
 
-  ALWAYS_INLINE bool IsStretchEnabled() const { return m_parameters.stretch_mode != AudioStretchMode::Off; }
+  ALWAYS_INLINE bool IsStretchEnabled() const { return m_stretch_mode != AudioStretchMode::Off; }
 
   void AllocateBuffer();
   void DestroyBuffer();
@@ -145,7 +91,11 @@ private:
   std::unique_ptr<AudioStream> m_stream;
   u32 m_sample_rate = 0;
   std::atomic<u32> m_volume{0};
-  AudioStreamParameters m_parameters;
+
+  // copied from the settings at initialization, read by the audio thread
+  AudioStretchMode m_stretch_mode = AudioStretchMode::Off;
+  AudioSurroundMode m_surround_mode = AudioSurroundMode::Disabled;
+
   bool m_stretch_inactive = false;
   bool m_filling = false;
   bool m_paused = false;

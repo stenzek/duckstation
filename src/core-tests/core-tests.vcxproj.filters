@@ -8,6 +8,7 @@
     <ClCompile Include="cheats_tests.cpp" />
     <ClCompile Include="controller_helpers_tests.cpp" />
     <ClCompile Include="controller_test_utils.cpp" />
+    <ClCompile Include="core_audio_stream_tests.cpp" />
     <ClCompile Include="cpu_disasm_tests.cpp" />
     <ClCompile Include="cpu_execution_tests.cpp" />
     <ClCompile Include="cpu_pgxp_tests.cpp" />

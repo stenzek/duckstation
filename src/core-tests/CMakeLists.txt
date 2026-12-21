@@ -10,6 +10,7 @@ add_executable(core-tests
   controller_helpers_tests.cpp
   controller_test_utils.cpp
   controller_test_utils.h
+  core_audio_stream_tests.cpp
   cpu_disasm_tests.cpp
   cpu_execution_tests.cpp
   cpu_pgxp_tests.cpp

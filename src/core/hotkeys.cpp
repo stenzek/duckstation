@@ -4,6 +4,7 @@
 #include "achievements.h"
 #include "cheats.h"
 #include "core.h"
+#include "core_audio_stream.h"
 #include "cpu_code_cache.h"
 #include "cpu_core.h"
 #include "cpu_pgxp.h"

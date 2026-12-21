@@ -6212,80 +6212,78 @@ void FullscreenUI::DrawAudioSettingsPage()
     &AudioStream::GetBackendName, &AudioStream::GetBackendDisplayName, AudioBackend::Count);
   DrawEnumSetting(bsi, FSUI_ICONVSTR(ICON_PF_SFX_SOUND_EFFECT_NOISE, "Stretch Mode"),
                   FSUI_CSTR("Determines quality of audio when not running at 100% speed."),
-                  Settings::AUDIO_SECTION_NAME, "StretchMode", AudioStreamParameters::DEFAULT_STRETCH_MODE,
-                  &CoreAudioStream::ParseStretchMode, &CoreAudioStream::GetStretchModeName,
-                  &CoreAudioStream::GetStretchModeDisplayName, AudioStretchMode::Count);
+                  Settings::AUDIO_SECTION_NAME, "StretchMode", Settings::DEFAULT_AUDIO_STRETCH_MODE,
+                  &Settings::ParseAudioStretchMode, &Settings::GetAudioStretchModeName,
+                  &Settings::GetAudioStretchModeDisplayName, AudioStretchMode::Count);
 
   DrawIntSpinBoxSetting(bsi, FSUI_ICONVSTR(ICON_FA_BUCKET, "Buffer Size"),
                         FSUI_VSTR("Determines the amount of audio buffered before being pulled by the host API."),
-                        Settings::AUDIO_SECTION_NAME, "BufferMS", AudioStreamParameters::DEFAULT_BUFFER_MS, 10, 500, 5,
+                        Settings::AUDIO_SECTION_NAME, "BufferMS", Settings::DEFAULT_AUDIO_BUFFER_MS, 10, 500, 5,
                         FSUI_CSTR("%d ms"));
   if (!GetEffectiveBoolSetting(bsi, Settings::AUDIO_SECTION_NAME, "OutputLatencyMinimal",
-                               AudioStreamParameters::DEFAULT_OUTPUT_LATENCY_MINIMAL))
+                               Settings::DEFAULT_AUDIO_OUTPUT_LATENCY_MINIMAL))
   {
     DrawIntSpinBoxSetting(
       bsi, FSUI_ICONVSTR(ICON_FA_STOPWATCH_20, "Output Latency"),
       FSUI_VSTR("Determines how much latency there is between the audio being picked up by the host API, and "
                 "played through speakers."),
-      Settings::AUDIO_SECTION_NAME, "OutputLatencyMS", AudioStreamParameters::DEFAULT_OUTPUT_LATENCY_MS, 1, 500, 1,
+      Settings::AUDIO_SECTION_NAME, "OutputLatencyMS", Settings::DEFAULT_AUDIO_OUTPUT_LATENCY_MS, 1, 500, 1,
       FSUI_CSTR("%d ms"));
   }
   DrawToggleSetting(bsi, FSUI_ICONVSTR(ICON_FA_STOPWATCH, "Minimal Output Latency"),
                     FSUI_VSTR("When enabled, the minimum supported output latency will be used for the host API."),
                     Settings::AUDIO_SECTION_NAME, "OutputLatencyMinimal",
-                    AudioStreamParameters::DEFAULT_OUTPUT_LATENCY_MINIMAL);
+                    Settings::DEFAULT_AUDIO_OUTPUT_LATENCY_MINIMAL);
 
   MenuHeading(FSUI_VSTR("Surround Decoding"));
 
   DrawEnumSetting(bsi, FSUI_ICONVSTR(ICON_FA_EAR_LISTEN, "Speaker Layout"),
                   FSUI_VSTR("Decodes matrix-encoded surround from the stereo output to quadraphonic or 5.1 speakers."),
-                  Settings::AUDIO_SECTION_NAME, "SurroundMode", AudioStreamParameters::DEFAULT_SURROUND_MODE,
+                  Settings::AUDIO_SECTION_NAME, "SurroundMode", Settings::DEFAULT_AUDIO_SURROUND_MODE,
                   &AudioMatrixDecoder::ParseMode, &AudioMatrixDecoder::GetModeName,
                   &AudioMatrixDecoder::GetModeDisplayName, AudioSurroundMode::Count);
   const bool surround_enabled =
     (AudioMatrixDecoder::ParseMode(GetEffectiveTinyStringSetting(bsi, Settings::AUDIO_SECTION_NAME, "SurroundMode"))
-       .value_or(AudioStreamParameters::DEFAULT_SURROUND_MODE) != AudioSurroundMode::Disabled);
+       .value_or(Settings::DEFAULT_AUDIO_SURROUND_MODE) != AudioSurroundMode::Disabled);
   DrawToggleSetting(bsi, FSUI_ICONVSTR(ICON_FA_DRUM, "Enable LFE Channel"),
                     FSUI_VSTR("Sends low frequencies to the LFE (subwoofer) channel."), Settings::AUDIO_SECTION_NAME,
-                    "SurroundLFE", AudioStreamParameters::DEFAULT_SURROUND_LFE, surround_enabled);
+                    "SurroundLFE", Settings::DEFAULT_AUDIO_SURROUND_LFE, surround_enabled);
   DrawToggleSetting(bsi, FSUI_ICONVSTR(ICON_FA_WIND, "Send Ambience to Rear Channels"),
                     FSUI_VSTR("Sends the diffuse stereo component of the audio to the rear speakers."),
                     Settings::AUDIO_SECTION_NAME, "SurroundRearAmbience",
-                    AudioStreamParameters::DEFAULT_SURROUND_REAR_AMBIENCE, surround_enabled);
+                    Settings::DEFAULT_AUDIO_SURROUND_REAR_AMBIENCE, surround_enabled);
   DrawToggleSetting(
     bsi, FSUI_ICONVSTR(ICON_FA_CHART_SIMPLE, "Multi-Band Steering"),
     FSUI_VSTR("Steers low, mid and high frequencies separately, to better separate simultaneous sounds."),
-    Settings::AUDIO_SECTION_NAME, "SurroundMultiBand", AudioStreamParameters::DEFAULT_SURROUND_MULTIBAND,
-    surround_enabled);
+    Settings::AUDIO_SECTION_NAME, "SurroundMultiBand", Settings::DEFAULT_AUDIO_SURROUND_MULTIBAND, surround_enabled);
 
   MenuHeading(FSUI_VSTR("Time Stretching"));
 
   const bool time_stretch_enabled =
-    (CoreAudioStream::ParseStretchMode(GetEffectiveTinyStringSetting(bsi, Settings::AUDIO_SECTION_NAME, "StretchMode"))
-       .value_or(AudioStreamParameters::DEFAULT_STRETCH_MODE) == AudioStretchMode::TimeStretch);
+    (Settings::ParseAudioStretchMode(GetEffectiveTinyStringSetting(bsi, Settings::AUDIO_SECTION_NAME, "StretchMode"))
+       .value_or(Settings::DEFAULT_AUDIO_STRETCH_MODE) == AudioStretchMode::TimeStretch);
   DrawIntRangeSetting(
     bsi, FSUI_ICONVSTR(ICON_FA_RULER, "Sequence Length"),
     FSUI_VSTR(
       "Determines how long individual sequences are. Longer sequences can improve quality but increase latency."),
-    Settings::AUDIO_SECTION_NAME, "StretchSequenceLengthMS", AudioStreamParameters::DEFAULT_STRETCH_SEQUENCE_LENGTH, 20,
-    100, FSUI_CSTR("%d ms"), time_stretch_enabled);
+    Settings::AUDIO_SECTION_NAME, "StretchSequenceLengthMS", Settings::DEFAULT_AUDIO_STRETCH_SEQUENCE_LENGTH, 20, 100,
+    FSUI_CSTR("%d ms"), time_stretch_enabled);
   DrawIntRangeSetting(bsi, FSUI_ICONVSTR(ICON_FA_MAGNIFYING_GLASS, "Seek Window"),
                       FSUI_VSTR("Controls how wide a window is searched for the best position to join sequences."),
-                      Settings::AUDIO_SECTION_NAME, "StretchSeekWindowMS",
-                      AudioStreamParameters::DEFAULT_STRETCH_SEEKWINDOW, 10, 30, FSUI_CSTR("%d ms"),
-                      time_stretch_enabled);
+                      Settings::AUDIO_SECTION_NAME, "StretchSeekWindowMS", Settings::DEFAULT_AUDIO_STRETCH_SEEKWINDOW,
+                      10, 30, FSUI_CSTR("%d ms"), time_stretch_enabled);
   DrawIntRangeSetting(bsi, FSUI_ICONVSTR(ICON_FA_LAYER_GROUP, "Overlap"),
                       FSUI_VSTR("Specifies how long consecutive sequences are overlapped when mixed back together."),
-                      Settings::AUDIO_SECTION_NAME, "StretchOverlapMS", AudioStreamParameters::DEFAULT_STRETCH_OVERLAP,
-                      5, 15, FSUI_CSTR("%d ms"), time_stretch_enabled);
+                      Settings::AUDIO_SECTION_NAME, "StretchOverlapMS", Settings::DEFAULT_AUDIO_STRETCH_OVERLAP, 5, 15,
+                      FSUI_CSTR("%d ms"), time_stretch_enabled);
   DrawToggleSetting(bsi, FSUI_ICONVSTR(ICON_FA_BOLT, "Use Quick Seek"),
                     FSUI_VSTR("Reduces CPU usage of time stretching at a minor cost to audio quality."),
-                    Settings::AUDIO_SECTION_NAME, "StretchUseQuickSeek",
-                    AudioStreamParameters::DEFAULT_STRETCH_USE_QUICKSEEK, time_stretch_enabled);
+                    Settings::AUDIO_SECTION_NAME, "StretchUseQuickSeek", Settings::DEFAULT_AUDIO_STRETCH_USE_QUICKSEEK,
+                    time_stretch_enabled);
   DrawToggleSetting(bsi, FSUI_ICONVSTR(ICON_FA_FILTER, "Use Anti-Aliasing Filter"),
                     FSUI_VSTR("Enables an anti-aliasing filter used by the pitch transposer."),
-                    Settings::AUDIO_SECTION_NAME, "StretchUseAAFilter",
-                    AudioStreamParameters::DEFAULT_STRETCH_USE_AA_FILTER, time_stretch_enabled);
+                    Settings::AUDIO_SECTION_NAME, "StretchUseAAFilter", Settings::DEFAULT_AUDIO_STRETCH_USE_AA_FILTER,
+                    time_stretch_enabled);
 
   EndMenuButtons();
 }

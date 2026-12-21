@@ -1,5 +1,5 @@
 # SPDX-FileCopyrightText: 2019-2026 Connor McLaughlin <stenzek@gmail.com>
-# SPDX-License-Identifier: CC-BY-NC-ND-4.0
+# SPDX-License-Identifier: PolyForm-Strict-1.0.0
 
 add_library(core
   achievements.cpp
@@ -31,6 +31,8 @@ add_library(core
   controller_helpers.h
   core.cpp
   core.h
+  core_audio_stream.cpp
+  core_audio_stream.h
   cpu_call_stack.cpp
   cpu_call_stack.h
   cpu_code_cache.cpp
@@ -164,7 +166,7 @@ set(RECOMPILER_SRCS
 target_precompile_headers(core PRIVATE "pch.h")
 target_include_directories(core PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/..")
 target_link_libraries(core PUBLIC Threads::Threads common util scmversion)
-target_link_libraries(core PRIVATE xxhash imgui rapidyaml rcheevos cpuinfo::cpuinfo ZLIB::ZLIB zstd::libzstd_shared speex_resampler_headers)
+target_link_libraries(core PRIVATE xxhash imgui rapidyaml rcheevos cpuinfo::cpuinfo SoundTouch::SoundTouchDLL ZLIB::ZLIB zstd::libzstd_shared speex_resampler_headers)
 
 if(CPU_ARCH_X64)
   if(NOT DISABLE_SIMD AND NOT DISABLE_SSE4)

@@ -9,6 +9,7 @@
 #include "cheats.h"
 #include "controller.h"
 #include "core.h"
+#include "core_audio_stream.h"
 #include "core_private.h"
 #include "cpu_code_cache.h"
 #include "cpu_core.h"
@@ -5191,10 +5192,8 @@ void System::CheckForSettingsChanges(const Settings& old_settings)
     if (g_settings.audio_backend != old_settings.audio_backend ||
         g_settings.audio_driver != old_settings.audio_driver ||
         g_settings.audio_output_device != old_settings.audio_output_device ||
-        g_settings.audio_stream_parameters.output_latency_ms !=
-          old_settings.audio_stream_parameters.output_latency_ms ||
-        g_settings.audio_stream_parameters.output_latency_minimal !=
-          old_settings.audio_stream_parameters.output_latency_minimal)
+        g_settings.audio_output_latency_ms != old_settings.audio_output_latency_ms ||
+        g_settings.audio_output_latency_minimal != old_settings.audio_output_latency_minimal)
     {
       if (g_settings.audio_backend != old_settings.audio_backend)
       {
@@ -5211,7 +5210,17 @@ void System::CheckForSettingsChanges(const Settings& old_settings)
       if (sound_effects_active)
         SoundEffectManager::EnsureInitialized();
     }
-    else if (g_settings.audio_stream_parameters != old_settings.audio_stream_parameters)
+    else if (g_settings.audio_stretch_mode != old_settings.audio_stretch_mode ||
+             g_settings.audio_buffer_ms != old_settings.audio_buffer_ms ||
+             g_settings.audio_stretch_sequence_length_ms != old_settings.audio_stretch_sequence_length_ms ||
+             g_settings.audio_stretch_seekwindow_ms != old_settings.audio_stretch_seekwindow_ms ||
+             g_settings.audio_stretch_overlap_ms != old_settings.audio_stretch_overlap_ms ||
+             g_settings.audio_stretch_use_quickseek != old_settings.audio_stretch_use_quickseek ||
+             g_settings.audio_stretch_use_aa_filter != old_settings.audio_stretch_use_aa_filter ||
+             g_settings.audio_surround_mode != old_settings.audio_surround_mode ||
+             g_settings.audio_surround_lfe != old_settings.audio_surround_lfe ||
+             g_settings.audio_surround_rear_ambience != old_settings.audio_surround_rear_ambience ||
+             g_settings.audio_surround_multiband != old_settings.audio_surround_multiband)
     {
       SPU::CreateOutputStream();
     }

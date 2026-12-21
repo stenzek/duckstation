@@ -4,6 +4,7 @@
 #include "spu.h"
 #include "cdrom.h"
 #include "core.h"
+#include "core_audio_stream.h"
 #include "dma.h"
 #include "imgui_overlays.h"
 #include "interrupt_controller.h"
@@ -555,13 +556,13 @@ void SPU::CreateOutputStream()
 {
   INFO_LOG("Creating '{}' audio stream, sample rate = {}, buffer = {}, latency = {}{}, stretching = {}",
            AudioStream::GetBackendName(g_settings.audio_backend), static_cast<u32>(SAMPLE_RATE),
-           g_settings.audio_stream_parameters.buffer_ms, g_settings.audio_stream_parameters.output_latency_ms,
-           g_settings.audio_stream_parameters.output_latency_minimal ? " (or minimal)" : "",
-           CoreAudioStream::GetStretchModeName(g_settings.audio_stream_parameters.stretch_mode));
+           g_settings.audio_buffer_ms, g_settings.audio_output_latency_ms,
+           g_settings.audio_output_latency_minimal ? " (or minimal)" : "",
+           Settings::GetAudioStretchModeName(g_settings.audio_stretch_mode));
 
   Error error;
-  if (!s_state.audio_stream.Initialize(g_settings.audio_backend, SAMPLE_RATE, g_settings.audio_stream_parameters,
-                                       g_settings.audio_driver, g_settings.audio_output_device, &error))
+  if (!s_state.audio_stream.Initialize(g_settings.audio_backend, SAMPLE_RATE, g_settings.audio_driver,
+                                       g_settings.audio_output_device, &error))
   {
     Host::AddIconOSDMessage(
       OSDMessageType::Error, "SPUAudioStream", ICON_EMOJI_WARNING,
@@ -569,8 +570,7 @@ void SPU::CreateOutputStream()
         TRANSLATE_FS("SPU",
                      "Failed to create or configure audio stream, falling back to null output. The error was:\n{}"),
         error.GetDescription()));
-    s_state.audio_stream.Initialize(AudioBackend::Null, SAMPLE_RATE, g_settings.audio_stream_parameters, {}, {},
-                                    nullptr);
+    s_state.audio_stream.Initialize(AudioBackend::Null, SAMPLE_RATE, {}, {}, nullptr);
   }
 
   s_state.audio_stream.SetOutputVolume(System::GetAudioOutputVolume());

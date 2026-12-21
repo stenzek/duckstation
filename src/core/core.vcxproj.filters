@@ -75,6 +75,7 @@
     <ClCompile Include="fullscreenui_game_list.cpp" />
     <ClCompile Include="fullscreenui_achievements.cpp" />
     <ClCompile Include="core.cpp" />
+    <ClCompile Include="core_audio_stream.cpp" />
     <ClCompile Include="sound_effect_manager.cpp" />
     <ClCompile Include="discord_presence.cpp" />
   </ItemGroup>
@@ -162,6 +163,7 @@
     <ClInclude Include="fullscreenui_private.h" />
     <ClInclude Include="fullscreenui_strings.h" />
     <ClInclude Include="core.h" />
+    <ClInclude Include="core_audio_stream.h" />
     <ClInclude Include="core_private.h" />
     <ClInclude Include="sound_effect_manager.h" />
     <ClInclude Include="gpu_helpers.h" />

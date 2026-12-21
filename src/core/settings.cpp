@@ -599,32 +599,27 @@ void Settings::Serialize(SettingsAccessor& intf)
                &AudioStream::ParseBackendName);
   STRING_SETTING(audio_driver, AUDIO_SECTION_NAME, "Driver");
   STRING_SETTING(audio_output_device, AUDIO_SECTION_NAME, "OutputDevice");
-  ENUM_SETTING(audio_stream_parameters.stretch_mode, AUDIO_SECTION_NAME, "StretchMode",
-               AudioStreamParameters::DEFAULT_STRETCH_MODE, &CoreAudioStream::ParseStretchMode);
-  INT_SETTING(audio_stream_parameters.output_latency_ms, AUDIO_SECTION_NAME, "OutputLatencyMS",
-              AudioStreamParameters::DEFAULT_OUTPUT_LATENCY_MS);
-  BOOL_SETTING(audio_stream_parameters.output_latency_minimal, AUDIO_SECTION_NAME, "OutputLatencyMinimal",
-               AudioStreamParameters::DEFAULT_OUTPUT_LATENCY_MINIMAL);
-  INT_SETTING(audio_stream_parameters.buffer_ms, AUDIO_SECTION_NAME, "BufferMS",
-              AudioStreamParameters::DEFAULT_BUFFER_MS, 10, std::numeric_limits<u16>::max());
-  INT_SETTING(audio_stream_parameters.stretch_sequence_length_ms, AUDIO_SECTION_NAME, "StretchSequenceLengthMS",
-              AudioStreamParameters::DEFAULT_STRETCH_SEQUENCE_LENGTH);
-  INT_SETTING(audio_stream_parameters.stretch_seekwindow_ms, AUDIO_SECTION_NAME, "StretchSeekWindowMS",
-              AudioStreamParameters::DEFAULT_STRETCH_SEEKWINDOW);
-  INT_SETTING(audio_stream_parameters.stretch_overlap_ms, AUDIO_SECTION_NAME, "StretchOverlapMS",
-              AudioStreamParameters::DEFAULT_STRETCH_OVERLAP);
-  BOOL_SETTING(audio_stream_parameters.stretch_use_quickseek, AUDIO_SECTION_NAME, "StretchUseQuickSeek",
-               AudioStreamParameters::DEFAULT_STRETCH_USE_QUICKSEEK);
-  BOOL_SETTING(audio_stream_parameters.stretch_use_aa_filter, AUDIO_SECTION_NAME, "StretchUseAAFilter",
-               AudioStreamParameters::DEFAULT_STRETCH_USE_AA_FILTER);
-  ENUM_SETTING(audio_stream_parameters.surround_mode, AUDIO_SECTION_NAME, "SurroundMode",
-               AudioStreamParameters::DEFAULT_SURROUND_MODE, &AudioMatrixDecoder::ParseMode);
-  BOOL_SETTING(audio_stream_parameters.surround_lfe, AUDIO_SECTION_NAME, "SurroundLFE",
-               AudioStreamParameters::DEFAULT_SURROUND_LFE);
-  BOOL_SETTING(audio_stream_parameters.surround_rear_ambience, AUDIO_SECTION_NAME, "SurroundRearAmbience",
-               AudioStreamParameters::DEFAULT_SURROUND_REAR_AMBIENCE);
-  BOOL_SETTING(audio_stream_parameters.surround_multiband, AUDIO_SECTION_NAME, "SurroundMultiBand",
-               AudioStreamParameters::DEFAULT_SURROUND_MULTIBAND);
+  ENUM_SETTING(audio_stretch_mode, AUDIO_SECTION_NAME, "StretchMode", DEFAULT_AUDIO_STRETCH_MODE,
+               &ParseAudioStretchMode);
+  INT_SETTING(audio_output_latency_ms, AUDIO_SECTION_NAME, "OutputLatencyMS", DEFAULT_AUDIO_OUTPUT_LATENCY_MS);
+  BOOL_SETTING(audio_output_latency_minimal, AUDIO_SECTION_NAME, "OutputLatencyMinimal",
+               DEFAULT_AUDIO_OUTPUT_LATENCY_MINIMAL);
+  INT_SETTING(audio_buffer_ms, AUDIO_SECTION_NAME, "BufferMS", DEFAULT_AUDIO_BUFFER_MS, 10,
+              std::numeric_limits<u16>::max());
+  INT_SETTING(audio_stretch_sequence_length_ms, AUDIO_SECTION_NAME, "StretchSequenceLengthMS",
+              DEFAULT_AUDIO_STRETCH_SEQUENCE_LENGTH);
+  INT_SETTING(audio_stretch_seekwindow_ms, AUDIO_SECTION_NAME, "StretchSeekWindowMS", DEFAULT_AUDIO_STRETCH_SEEKWINDOW);
+  INT_SETTING(audio_stretch_overlap_ms, AUDIO_SECTION_NAME, "StretchOverlapMS", DEFAULT_AUDIO_STRETCH_OVERLAP);
+  BOOL_SETTING(audio_stretch_use_quickseek, AUDIO_SECTION_NAME, "StretchUseQuickSeek",
+               DEFAULT_AUDIO_STRETCH_USE_QUICKSEEK);
+  BOOL_SETTING(audio_stretch_use_aa_filter, AUDIO_SECTION_NAME, "StretchUseAAFilter",
+               DEFAULT_AUDIO_STRETCH_USE_AA_FILTER);
+  ENUM_SETTING(audio_surround_mode, AUDIO_SECTION_NAME, "SurroundMode", DEFAULT_AUDIO_SURROUND_MODE,
+               &AudioMatrixDecoder::ParseMode);
+  BOOL_SETTING(audio_surround_lfe, AUDIO_SECTION_NAME, "SurroundLFE", DEFAULT_AUDIO_SURROUND_LFE);
+  BOOL_SETTING(audio_surround_rear_ambience, AUDIO_SECTION_NAME, "SurroundRearAmbience",
+               DEFAULT_AUDIO_SURROUND_REAR_AMBIENCE);
+  BOOL_SETTING(audio_surround_multiband, AUDIO_SECTION_NAME, "SurroundMultiBand", DEFAULT_AUDIO_SURROUND_MULTIBAND);
   INT_SETTING(audio_output_volume, AUDIO_SECTION_NAME, "OutputVolume", 100);
   INT_SETTING(audio_fast_forward_volume, AUDIO_SECTION_NAME, "FastForwardVolume", 100);
   INT_SETTING(audio_sound_effect_volume, AUDIO_SECTION_NAME, "SoundEffectVolume", 100);
@@ -2821,6 +2816,56 @@ const char* Settings::GetPIODeviceTypeModeDisplayName(PIODeviceType type)
 {
   return Host::TranslateToCString("Settings", s_pio_device_type_display_names[static_cast<size_t>(type)],
                                   "PIODeviceType");
+}
+
+static constexpr const std::array s_audio_stretch_mode_names = {
+  "None",
+  "Resample",
+  "TimeStretch",
+};
+static constexpr const std::array s_audio_stretch_mode_display_names = {
+  TRANSLATE_DISAMBIG_NOOP("Settings", "Off", "AudioStretchMode"),
+  TRANSLATE_DISAMBIG_NOOP("Settings", "Resampling", "AudioStretchMode"),
+  TRANSLATE_DISAMBIG_NOOP("Settings", "Time Stretch", "AudioStretchMode"),
+};
+static constexpr const std::array s_audio_stretch_mode_long_display_names = {
+  TRANSLATE_DISAMBIG_NOOP("Settings", "Off (Noisy)", "AudioStretchMode"),
+  TRANSLATE_DISAMBIG_NOOP("Settings", "Resampling (Pitch Shift)", "AudioStretchMode"),
+  TRANSLATE_DISAMBIG_NOOP("Settings", "Time Stretch (Tempo Change, Best Sound)", "AudioStretchMode"),
+};
+static_assert(s_audio_stretch_mode_names.size() == static_cast<size_t>(AudioStretchMode::Count));
+static_assert(s_audio_stretch_mode_display_names.size() == static_cast<size_t>(AudioStretchMode::Count));
+static_assert(s_audio_stretch_mode_long_display_names.size() == static_cast<size_t>(AudioStretchMode::Count));
+
+std::optional<AudioStretchMode> Settings::ParseAudioStretchMode(std::string_view str)
+{
+  int index = 0;
+  for (const char* name : s_audio_stretch_mode_names)
+  {
+    if (str == name)
+      return static_cast<AudioStretchMode>(index);
+
+    index++;
+  }
+
+  return std::nullopt;
+}
+
+const char* Settings::GetAudioStretchModeName(AudioStretchMode mode)
+{
+  return s_audio_stretch_mode_names[static_cast<size_t>(mode)];
+}
+
+const char* Settings::GetAudioStretchModeDisplayName(AudioStretchMode mode)
+{
+  return Host::TranslateToCString("Settings", s_audio_stretch_mode_display_names[static_cast<size_t>(mode)],
+                                  "AudioStretchMode");
+}
+
+const char* Settings::GetAudioStretchModeLongDisplayName(AudioStretchMode mode)
+{
+  return Host::TranslateToCString("Settings", s_audio_stretch_mode_long_display_names[static_cast<size_t>(mode)],
+                                  "AudioStretchMode");
 }
 
 namespace EmuFolders {

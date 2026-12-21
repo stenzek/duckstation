@@ -1,7 +1,8 @@
 // SPDX-FileCopyrightText: 2019-2026 Connor McLaughlin <stenzek@gmail.com>
-// SPDX-License-Identifier: CC-BY-NC-ND-4.0
+// SPDX-License-Identifier: PolyForm-Strict-1.0.0
 
-#include "util/core_audio_stream.h"
+#include "core/core_audio_stream.h"
+#include "core/settings.h"
 
 #include "common/xorshift_prng.h"
 
@@ -23,7 +24,7 @@ namespace {
 struct SimConfig
 {
   AudioStretchMode mode = AudioStretchMode::TimeStretch;
-  u16 buffer_ms = AudioStreamParameters::DEFAULT_BUFFER_MS;
+  u16 buffer_ms = Settings::DEFAULT_AUDIO_BUFFER_MS;
   u32 callback_frames = 896;
   double seconds = 20.0;
 
@@ -151,6 +152,14 @@ private:
 class CoreAudioStreamTest : public testing::Test
 {
 protected:
+  void SetUp() override
+  {
+    m_old_settings = g_settings;
+    g_settings = Settings{};
+  }
+
+  void TearDown() override { g_settings = m_old_settings; }
+
   using SampleType = CoreAudioStream::SampleType;
 
   static constexpr u32 SAMPLE_RATE = 44100;
@@ -170,13 +179,13 @@ protected:
   static constexpr double MAX_AMPLITUDE = SINE_AMPLITUDE * 1.1 + 2.0;
 
   // Sets up the stream as Initialize() would, but without an output, and unpaused so it accepts writes.
-  void Create(AudioStretchMode mode, u16 buffer_ms = AudioStreamParameters::DEFAULT_BUFFER_MS)
+  void Create(AudioStretchMode mode, u16 buffer_ms = Settings::DEFAULT_AUDIO_BUFFER_MS)
   {
     m_stream.Destroy();
     m_stream.m_sample_rate = SAMPLE_RATE;
     m_stream.m_volume = 100;
-    m_stream.m_parameters.stretch_mode = mode;
-    m_stream.m_parameters.buffer_ms = buffer_ms;
+    m_stream.m_stretch_mode = mode;
+    g_settings.audio_buffer_ms = buffer_ms;
     m_stream.m_filling = false;
     m_stream.m_paused = false;
     m_stream.AllocateBuffer();
@@ -284,7 +293,7 @@ protected:
         if (!mode_changed && config.mode_change_at >= 0.0 && time >= config.mode_change_at)
         {
           // the stream is recreated when parameters change
-          Create(config.mode_change_to, m_stream.m_parameters.buffer_ms);
+          Create(config.mode_change_to, g_settings.audio_buffer_ms);
           mode_changed = true;
         }
 
@@ -366,6 +375,7 @@ protected:
   }
 
   CoreAudioStream m_stream;
+  Settings m_old_settings;
 };
 
 //////////////////////////////////////////////////////////////////////////
@@ -426,7 +436,7 @@ TEST_F(CoreAudioStreamTest, UncommittedWritesAreInvisible)
 {
   for (const AudioStretchMode mode : {AudioStretchMode::Off, AudioStretchMode::TimeStretch})
   {
-    SCOPED_TRACE(CoreAudioStream::GetStretchModeName(mode));
+    SCOPED_TRACE(Settings::GetAudioStretchModeName(mode));
     Create(mode);
 
     SampleType* buffer;
@@ -769,8 +779,8 @@ TEST_F(CoreAudioStreamTest, ModeChange)
                                 std::pair{AudioStretchMode::Off, AudioStretchMode::TimeStretch},
                                 std::pair{AudioStretchMode::Resample, AudioStretchMode::TimeStretch}})
   {
-    SCOPED_TRACE(CoreAudioStream::GetStretchModeName(from));
-    SCOPED_TRACE(CoreAudioStream::GetStretchModeName(to));
+    SCOPED_TRACE(Settings::GetAudioStretchModeName(from));
+    SCOPED_TRACE(Settings::GetAudioStretchModeName(to));
     SimConfig config;
     config.mode = from;
     config.mode_change_at = 5.0;

@@ -77,7 +77,6 @@
     <ClInclude Include="postprocessing_shader_slang.h" />
     <ClInclude Include="imgui_gsvector.h" />
     <ClInclude Include="translation.h" />
-    <ClInclude Include="core_audio_stream.h" />
     <ClInclude Include="vulkan_headers.h" />
     <ClInclude Include="gpu_types.h" />
     <ClInclude Include="object_archive.h" />
@@ -173,7 +172,6 @@
     <ClCompile Include="spirv_module.cpp" />
     <ClCompile Include="postprocessing_shader_slang.cpp" />
     <ClCompile Include="translation.cpp" />
-    <ClCompile Include="core_audio_stream.cpp" />
     <ClCompile Include="cd_image_ccd.cpp" />
     <ClCompile Include="object_archive.cpp" />
     <ClCompile Include="http_cache.cpp" />

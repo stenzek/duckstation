@@ -418,6 +418,14 @@ enum class PIODeviceType : u8
   MaxCount,
 };
 
+enum class AudioStretchMode : u8
+{
+  Off,
+  Resample,
+  TimeStretch,
+  Count
+};
+
 struct DisplayAspectRatio
 {
   s16 numerator;

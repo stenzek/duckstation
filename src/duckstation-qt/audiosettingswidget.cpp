@@ -8,6 +8,7 @@
 #include "settingwidgetbinder.h"
 
 #include "core/core.h"
+#include "core/core_audio_stream.h"
 #include "core/spu.h"
 
 #include "util/audio_stream.h"
@@ -41,44 +42,40 @@ AudioSettingsWidget::AudioSettingsWidget(SettingsWindow* dialog, QWidget* parent
                                                &AudioStream::GetBackendDisplayName, AudioStream::DEFAULT_BACKEND,
                                                AudioBackend::Count);
   SettingWidgetBinder::BindWidgetToEnumSetting(sif, m_ui.stretchMode, Settings::AUDIO_SECTION_NAME, "StretchMode",
-                                               &CoreAudioStream::ParseStretchMode, &CoreAudioStream::GetStretchModeName,
-                                               &CoreAudioStream::GetStretchModeLongDisplayName,
-                                               AudioStreamParameters::DEFAULT_STRETCH_MODE, AudioStretchMode::Count);
+                                               &Settings::ParseAudioStretchMode, &Settings::GetAudioStretchModeName,
+                                               &Settings::GetAudioStretchModeLongDisplayName,
+                                               Settings::DEFAULT_AUDIO_STRETCH_MODE, AudioStretchMode::Count);
   SettingWidgetBinder::BindWidgetToEnumSetting(sif, m_ui.surroundMode, Settings::AUDIO_SECTION_NAME, "SurroundMode",
                                                &AudioMatrixDecoder::ParseMode, &AudioMatrixDecoder::GetModeName,
                                                &AudioMatrixDecoder::GetModeDisplayName,
-                                               AudioStreamParameters::DEFAULT_SURROUND_MODE, AudioSurroundMode::Count);
+                                               Settings::DEFAULT_AUDIO_SURROUND_MODE, AudioSurroundMode::Count);
   SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.surroundLFE, Settings::AUDIO_SECTION_NAME, "SurroundLFE",
-                                               AudioStreamParameters::DEFAULT_SURROUND_LFE);
+                                               Settings::DEFAULT_AUDIO_SURROUND_LFE);
   SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.surroundRearAmbience, Settings::AUDIO_SECTION_NAME,
-                                               "SurroundRearAmbience",
-                                               AudioStreamParameters::DEFAULT_SURROUND_REAR_AMBIENCE);
+                                               "SurroundRearAmbience", Settings::DEFAULT_AUDIO_SURROUND_REAR_AMBIENCE);
   SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.surroundMultiBand, Settings::AUDIO_SECTION_NAME,
-                                               "SurroundMultiBand", AudioStreamParameters::DEFAULT_SURROUND_MULTIBAND);
+                                               "SurroundMultiBand", Settings::DEFAULT_AUDIO_SURROUND_MULTIBAND);
   SettingWidgetBinder::BindSliderAndLabelToIntSetting(sif, m_ui.bufferMS, m_ui.bufferMSLabel, m_ui.resetBufferSize,
                                                       Settings::AUDIO_SECTION_NAME, "BufferMS",
-                                                      AudioStreamParameters::DEFAULT_BUFFER_MS, tr(" ms"));
+                                                      Settings::DEFAULT_AUDIO_BUFFER_MS, tr(" ms"));
   SettingWidgetBinder::BindSliderAndLabelToIntSetting(
     sif, m_ui.outputLatencyMS, m_ui.outputLatencyLabel, m_ui.resetOutputLatency, Settings::AUDIO_SECTION_NAME,
-    "OutputLatencyMS", AudioStreamParameters::DEFAULT_OUTPUT_LATENCY_MS, tr(" ms"));
+    "OutputLatencyMS", Settings::DEFAULT_AUDIO_OUTPUT_LATENCY_MS, tr(" ms"));
   SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.outputLatencyMinimal, Settings::AUDIO_SECTION_NAME,
-                                               "OutputLatencyMinimal",
-                                               AudioStreamParameters::DEFAULT_OUTPUT_LATENCY_MINIMAL);
+                                               "OutputLatencyMinimal", Settings::DEFAULT_AUDIO_OUTPUT_LATENCY_MINIMAL);
   SettingWidgetBinder::BindSliderAndLabelToIntSetting(
     sif, m_ui.sequenceLength, m_ui.sequenceLengthLabel, m_ui.resetSequenceLength, Settings::AUDIO_SECTION_NAME,
-    "StretchSequenceLengthMS", AudioStreamParameters::DEFAULT_STRETCH_SEQUENCE_LENGTH, tr(" ms"));
+    "StretchSequenceLengthMS", Settings::DEFAULT_AUDIO_STRETCH_SEQUENCE_LENGTH, tr(" ms"));
   SettingWidgetBinder::BindSliderAndLabelToIntSetting(
     sif, m_ui.seekWindowSize, m_ui.seekWindowSizeLabel, m_ui.resetSeekWindowSize, Settings::AUDIO_SECTION_NAME,
-    "StretchSeekWindowMS", AudioStreamParameters::DEFAULT_STRETCH_SEEKWINDOW, tr(" ms"));
+    "StretchSeekWindowMS", Settings::DEFAULT_AUDIO_STRETCH_SEEKWINDOW, tr(" ms"));
   SettingWidgetBinder::BindSliderAndLabelToIntSetting(sif, m_ui.overlap, m_ui.overlapLabel, m_ui.resetOverlap,
                                                       Settings::AUDIO_SECTION_NAME, "StretchOverlapMS",
-                                                      AudioStreamParameters::DEFAULT_STRETCH_OVERLAP, tr(" ms"));
+                                                      Settings::DEFAULT_AUDIO_STRETCH_OVERLAP, tr(" ms"));
   SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.useQuickSeek, Settings::AUDIO_SECTION_NAME,
-                                               "StretchUseQuickSeek",
-                                               AudioStreamParameters::DEFAULT_STRETCH_USE_QUICKSEEK);
+                                               "StretchUseQuickSeek", Settings::DEFAULT_AUDIO_STRETCH_USE_QUICKSEEK);
   SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.useAAFilter, Settings::AUDIO_SECTION_NAME,
-                                               "StretchUseAAFilter",
-                                               AudioStreamParameters::DEFAULT_STRETCH_USE_AA_FILTER);
+                                               "StretchUseAAFilter", Settings::DEFAULT_AUDIO_STRETCH_USE_AA_FILTER);
   SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.muteCDAudio, Settings::CDROM_SECTION_NAME, "MuteCDAudio",
                                                false);
 
@@ -105,13 +102,13 @@ AudioSettingsWidget::AudioSettingsWidget(SettingsWindow* dialog, QWidget* parent
        "lowest latency, if you encounter issues, try the SDL backend. The null backend disables all host audio "
        "output."));
   dialog->registerWidgetHelp(
-    m_ui.bufferMS, tr("Buffer Size"), tr("%1 ms").arg(AudioStreamParameters::DEFAULT_BUFFER_MS),
+    m_ui.bufferMS, tr("Buffer Size"), tr("%1 ms").arg(Settings::DEFAULT_AUDIO_BUFFER_MS),
     tr("The buffer size determines the size of the chunks of audio which will be pulled by the "
        "host. Smaller values reduce the output latency, but may cause hitches if the emulation "
        "speed is inconsistent. Note that the Cubeb backend uses smaller chunks regardless of "
        "this value, so using a low value here may not significantly change latency."));
   dialog->registerWidgetHelp(
-    m_ui.outputLatencyMS, tr("Output Latency"), tr("%1 ms").arg(AudioStreamParameters::DEFAULT_OUTPUT_LATENCY_MS),
+    m_ui.outputLatencyMS, tr("Output Latency"), tr("%1 ms").arg(Settings::DEFAULT_AUDIO_OUTPUT_LATENCY_MS),
     tr("Determines how much latency there is between the audio being picked up by the host API, and "
        "played through speakers."));
   dialog->registerWidgetHelp(m_ui.outputLatencyMinimal, tr("Minimal Output Latency"), tr("Unchecked"),
@@ -137,23 +134,22 @@ AudioSettingsWidget::AudioSettingsWidget(SettingsWindow* dialog, QWidget* parent
        "much nicer fast forward/slowdown audio at a small cost to performance."));
   dialog->registerWidgetHelp(
     m_ui.surroundMode, tr("Surround Decoding"),
-    QString::fromUtf8(AudioMatrixDecoder::GetModeDisplayName(AudioStreamParameters::DEFAULT_SURROUND_MODE)),
+    QString::fromUtf8(AudioMatrixDecoder::GetModeDisplayName(Settings::DEFAULT_AUDIO_SURROUND_MODE)),
     tr("Decodes matrix-encoded surround from the stereo output to quadraphonic or "
        "5.1 speakers, without adding latency. Games which do not encode surround will mostly play from the front "
        "speakers."));
   dialog->registerWidgetHelp(
-    m_ui.surroundLFE, tr("Enable LFE Channel"),
-    AudioStreamParameters::DEFAULT_SURROUND_LFE ? tr("Checked") : tr("Unchecked"),
+    m_ui.surroundLFE, tr("Enable LFE Channel"), Settings::DEFAULT_AUDIO_SURROUND_LFE ? tr("Checked") : tr("Unchecked"),
     tr("Sends low frequencies to the LFE (subwoofer) channel. Not needed if your receiver already redirects bass from "
        "the main speakers."));
   dialog->registerWidgetHelp(
     m_ui.surroundRearAmbience, tr("Send Ambience to Rear Channels"),
-    AudioStreamParameters::DEFAULT_SURROUND_REAR_AMBIENCE ? tr("Checked") : tr("Unchecked"),
+    Settings::DEFAULT_AUDIO_SURROUND_REAR_AMBIENCE ? tr("Checked") : tr("Unchecked"),
     tr("Sends the diffuse stereo component of the audio to the rear speakers at a reduced volume, for a more "
        "enveloping sound with music."));
   dialog->registerWidgetHelp(
     m_ui.surroundMultiBand, tr("Multi-Band Steering"),
-    AudioStreamParameters::DEFAULT_SURROUND_MULTIBAND ? tr("Checked") : tr("Unchecked"),
+    Settings::DEFAULT_AUDIO_SURROUND_MULTIBAND ? tr("Checked") : tr("Unchecked"),
     tr("Steers low, mid and high frequencies separately, so that simultaneous sounds in different directions are "
        "separated slightly better, at the cost of a less stable image for ambient sounds."));
   dialog->registerWidgetHelp(m_ui.resetVolume, tr("Reset Volume"), tr("N/A"),
@@ -169,23 +165,23 @@ AudioSettingsWidget::AudioSettingsWidget(SettingsWindow* dialog, QWidget* parent
                              m_dialog->isPerGameSettings() ? tr("Resets volume back to the global/inherited setting.") :
                                                              tr("Resets volume back to the default, i.e. full."));
   dialog->registerWidgetHelp(m_ui.sequenceLength, tr("Stretch Sequence Length"),
-                             tr("%1 ms").arg(AudioStreamParameters::DEFAULT_STRETCH_SEQUENCE_LENGTH),
+                             tr("%1 ms").arg(Settings::DEFAULT_AUDIO_STRETCH_SEQUENCE_LENGTH),
                              tr("Determines how long individual sequences are when the time-stretch algorithm chops "
                                 "the audio. Longer sequences can improve quality but increase latency."));
   dialog->registerWidgetHelp(
-    m_ui.seekWindowSize, tr("Stretch Seek Window"), tr("%1 ms").arg(AudioStreamParameters::DEFAULT_STRETCH_SEEKWINDOW),
+    m_ui.seekWindowSize, tr("Stretch Seek Window"), tr("%1 ms").arg(Settings::DEFAULT_AUDIO_STRETCH_SEEKWINDOW),
     tr("Controls how wide a window the algorithm searches for the best overlap position when joining "
        "consecutive sequences. Larger windows may yield better joins at the cost of increased CPU work."));
   dialog->registerWidgetHelp(m_ui.overlap, tr("Stretch Overlap Length"),
-                             tr("%1 ms").arg(AudioStreamParameters::DEFAULT_STRETCH_OVERLAP),
+                             tr("%1 ms").arg(Settings::DEFAULT_AUDIO_STRETCH_OVERLAP),
                              tr("Specifies how long two consecutive sequences are overlapped when mixed back together. "
                                 "Greater overlap can make transitions smoother but increases latency."));
   dialog->registerWidgetHelp(m_ui.useQuickSeek, tr("Enable Quick Seek"),
-                             AudioStreamParameters::DEFAULT_STRETCH_USE_QUICKSEEK ? tr("Checked") : tr("Unchecked"),
+                             Settings::DEFAULT_AUDIO_STRETCH_USE_QUICKSEEK ? tr("Checked") : tr("Unchecked"),
                              tr("Enables the quick seeking algorithm in the time-stretch routine. Reduces CPU usage at "
                                 "a minor cost to audio quality."));
   dialog->registerWidgetHelp(m_ui.useAAFilter, tr("Enable Anti-Alias Filter"),
-                             AudioStreamParameters::DEFAULT_STRETCH_USE_AA_FILTER ? tr("Checked") : tr("Unchecked"),
+                             Settings::DEFAULT_AUDIO_STRETCH_USE_AA_FILTER ? tr("Checked") : tr("Unchecked"),
                              tr("Enables an anti-aliasing filter used by the pitch transposer. Disabling it may reduce "
                                 "quality when pitch shifting but can slightly reduce CPU usage."));
   dialog->registerWidgetHelp(m_ui.resetSequenceLength, tr("Reset Sequence Length"), tr("N/A"),
@@ -204,8 +200,8 @@ AudioSettingsWidget::~AudioSettingsWidget() = default;
 void AudioSettingsWidget::onStretchModeChanged()
 {
   const AudioStretchMode stretch_mode =
-    CoreAudioStream::ParseStretchMode(m_dialog->getEffectiveStringValue(Settings::AUDIO_SECTION_NAME, "StretchMode"))
-      .value_or(AudioStreamParameters::DEFAULT_STRETCH_MODE);
+    Settings::ParseAudioStretchMode(m_dialog->getEffectiveStringValue(Settings::AUDIO_SECTION_NAME, "StretchMode"))
+      .value_or(Settings::DEFAULT_AUDIO_STRETCH_MODE);
   m_ui.timeStretchGroup->setEnabled(stretch_mode == AudioStretchMode::TimeStretch);
   updateMinimumLatencyLabel();
 }
@@ -214,7 +210,7 @@ void AudioSettingsWidget::onSurroundModeChanged()
 {
   const bool enabled =
     (AudioMatrixDecoder::ParseMode(m_dialog->getEffectiveStringValue(Settings::AUDIO_SECTION_NAME, "SurroundMode"))
-       .value_or(AudioStreamParameters::DEFAULT_SURROUND_MODE) != AudioSurroundMode::Disabled);
+       .value_or(Settings::DEFAULT_AUDIO_SURROUND_MODE) != AudioSurroundMode::Disabled);
   m_ui.surroundLFE->setEnabled(enabled);
   m_ui.surroundRearAmbience->setEnabled(enabled);
   m_ui.surroundMultiBand->setEnabled(enabled);
@@ -326,20 +322,20 @@ void AudioSettingsWidget::queueUpdateDeviceNames()
 void AudioSettingsWidget::updateMinimumLatencyLabel()
 {
   const AudioStretchMode stretch_mode =
-    CoreAudioStream::ParseStretchMode(m_dialog->getEffectiveStringValue(Settings::AUDIO_SECTION_NAME, "StretchMode"))
-      .value_or(AudioStreamParameters::DEFAULT_STRETCH_MODE);
+    Settings::ParseAudioStretchMode(m_dialog->getEffectiveStringValue(Settings::AUDIO_SECTION_NAME, "StretchMode"))
+      .value_or(Settings::DEFAULT_AUDIO_STRETCH_MODE);
   const bool minimal_output_latency = m_dialog->getEffectiveBoolValue(
-    Settings::AUDIO_SECTION_NAME, "OutputLatencyMinimal", AudioStreamParameters::DEFAULT_OUTPUT_LATENCY_MINIMAL);
+    Settings::AUDIO_SECTION_NAME, "OutputLatencyMinimal", Settings::DEFAULT_AUDIO_OUTPUT_LATENCY_MINIMAL);
   const int config_buffer_ms =
-    m_dialog->getEffectiveIntValue(Settings::AUDIO_SECTION_NAME, "BufferMS", AudioStreamParameters::DEFAULT_BUFFER_MS);
-  const int config_output_latency_ms =
-    minimal_output_latency ? 0 :
-                             m_dialog->getEffectiveIntValue(Settings::AUDIO_SECTION_NAME, "OutputLatencyMS",
-                                                            AudioStreamParameters::DEFAULT_OUTPUT_LATENCY_MS);
+    m_dialog->getEffectiveIntValue(Settings::AUDIO_SECTION_NAME, "BufferMS", Settings::DEFAULT_AUDIO_BUFFER_MS);
+  const int config_output_latency_ms = minimal_output_latency ?
+                                         0 :
+                                         m_dialog->getEffectiveIntValue(Settings::AUDIO_SECTION_NAME, "OutputLatencyMS",
+                                                                        Settings::DEFAULT_AUDIO_OUTPUT_LATENCY_MS);
   const int stretch_sequence_length_ms =
     (stretch_mode == AudioStretchMode::TimeStretch) ?
       m_dialog->getEffectiveIntValue(Settings::AUDIO_SECTION_NAME, "StretchSequenceLengthMS",
-                                     AudioStreamParameters::DEFAULT_STRETCH_SEQUENCE_LENGTH) :
+                                     Settings::DEFAULT_AUDIO_STRETCH_SEQUENCE_LENGTH) :
       0;
 
   const int output_latency_ms =
@@ -385,7 +381,7 @@ void AudioSettingsWidget::updateMinimumLatencyLabel()
 void AudioSettingsWidget::onMinimalOutputLatencyToggled()
 {
   const bool minimal = m_dialog->getEffectiveBoolValue(Settings::AUDIO_SECTION_NAME, "OutputLatencyMinimal",
-                                                       AudioStreamParameters::DEFAULT_OUTPUT_LATENCY_MINIMAL);
+                                                       Settings::DEFAULT_AUDIO_OUTPUT_LATENCY_MINIMAL);
   m_ui.outputLatencyMS->setEnabled(!minimal);
   m_ui.outputLatencyLabel->setEnabled(!minimal);
   m_ui.resetOutputLatency->setEnabled(!minimal);

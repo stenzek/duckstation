@@ -62,12 +62,12 @@ TEST(Settings, LoadNegativeUnsignedUsesDefault)
 
   Settings s;
   s.Load(si, si);
-  EXPECT_EQ(s.audio_stream_parameters.buffer_ms, AudioStreamParameters::DEFAULT_BUFFER_MS);
+  EXPECT_EQ(s.audio_buffer_ms, Settings::DEFAULT_AUDIO_BUFFER_MS);
   EXPECT_EQ(s.gpu_resolution_scale, 1);
 
   si.SetIntValue(Settings::AUDIO_SECTION_NAME, "BufferMS", 0);
   s.Load(si, si);
-  EXPECT_EQ(s.audio_stream_parameters.buffer_ms, 10);
+  EXPECT_EQ(s.audio_buffer_ms, 10);
 }
 
 TEST(Settings, LoadControllerLayer)

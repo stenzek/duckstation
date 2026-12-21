@@ -1,15 +1,14 @@
-// SPDX-FileCopyrightText: 2019-2025 Connor McLaughlin <stenzek@gmail.com>
-// SPDX-License-Identifier: CC-BY-NC-ND-4.0
+// SPDX-FileCopyrightText: 2019-2026 Connor McLaughlin <stenzek@gmail.com>
+// SPDX-License-Identifier: PolyForm-Strict-1.0.0
 
 #include "core_audio_stream.h"
-#include "translation.h"
+#include "settings.h"
 
 #include "common/align.h"
 #include "common/assert.h"
 #include "common/error.h"
 #include "common/gsvector.h"
 #include "common/log.h"
-#include "common/settings_interface.h"
 #include "common/timer.h"
 
 #include "soundtouch/SoundTouch.h"
@@ -24,36 +23,6 @@ LOG_CHANNEL(AudioStream);
 
 static constexpr bool LOG_TIMESTRETCH_STATS = false;
 
-void AudioStreamParameters::Clear(SettingsInterface& si, const char* section)
-{
-  si.DeleteValue(section, "StretchMode");
-  si.DeleteValue(section, "ExpansionMode");
-  si.DeleteValue(section, "BufferMS");
-  si.DeleteValue(section, "OutputLatencyMS");
-  si.DeleteValue(section, "OutputLatencyMinimal");
-
-  si.DeleteValue(section, "StretchSequenceLengthMS");
-  si.DeleteValue(section, "StretchSeekWindowMS");
-  si.DeleteValue(section, "StretchOverlapMS");
-  si.DeleteValue(section, "StretchUseQuickSeek");
-  si.DeleteValue(section, "StretchUseAAFilter");
-
-  si.DeleteValue(section, "SurroundMode");
-  si.DeleteValue(section, "SurroundLFE");
-  si.DeleteValue(section, "SurroundRearAmbience");
-  si.DeleteValue(section, "SurroundMultiBand");
-}
-
-bool AudioStreamParameters::operator!=(const AudioStreamParameters& rhs) const
-{
-  return (std::memcmp(this, &rhs, sizeof(*this)) != 0);
-}
-
-bool AudioStreamParameters::operator==(const AudioStreamParameters& rhs) const
-{
-  return (std::memcmp(this, &rhs, sizeof(*this)) == 0);
-}
-
 CoreAudioStream::CoreAudioStream() = default;
 
 CoreAudioStream::~CoreAudioStream()
@@ -61,24 +30,23 @@ CoreAudioStream::~CoreAudioStream()
   Destroy();
 }
 
-bool CoreAudioStream::Initialize(AudioBackend backend, u32 sample_rate, const AudioStreamParameters& params,
-                                 std::string_view driver_name, std::string_view device_name,
-                                 Error* error /* = nullptr */)
+bool CoreAudioStream::Initialize(AudioBackend backend, u32 sample_rate, std::string_view driver_name,
+                                 std::string_view device_name, Error* error /* = nullptr */)
 {
   Destroy();
 
   m_sample_rate = sample_rate;
   m_volume.store(100, std::memory_order_relaxed);
-  m_parameters = params;
+  m_stretch_mode = g_settings.audio_stretch_mode;
+  m_surround_mode = g_settings.audio_surround_mode;
   m_filling = false;
   m_paused = false;
 
   if (backend == AudioBackend::Null)
   {
     // no point stretching with no output
-    m_parameters = AudioStreamParameters();
-    m_parameters.stretch_mode = AudioStretchMode::Off;
-    m_parameters.buffer_ms = params.buffer_ms;
+    m_stretch_mode = AudioStretchMode::Off;
+    m_surround_mode = AudioSurroundMode::Disabled;
 
     // always paused to avoid output
     m_paused = true;
@@ -87,19 +55,21 @@ bool CoreAudioStream::Initialize(AudioBackend backend, u32 sample_rate, const Au
   AllocateBuffer();
   StretchAllocate();
 
-  if (m_parameters.surround_mode != AudioSurroundMode::Disabled)
+  if (m_surround_mode != AudioSurroundMode::Disabled)
   {
-    m_matrix_decoder.Reset(m_parameters.surround_mode, m_parameters.surround_lfe, m_parameters.surround_rear_ambience,
-                           m_parameters.surround_multiband, sample_rate);
+    m_matrix_decoder.Reset(m_surround_mode, g_settings.audio_surround_lfe, g_settings.audio_surround_rear_ambience,
+                           g_settings.audio_surround_multiband, sample_rate);
   }
 
   const u32 output_latency_frames =
-    GetBufferSizeForMS(sample_rate, (params.output_latency_ms != 0) ? params.output_latency_ms : params.buffer_ms);
+    GetBufferSizeForMS(sample_rate, (g_settings.audio_output_latency_ms != 0) ? g_settings.audio_output_latency_ms :
+                                                                                g_settings.audio_buffer_ms);
   const AudioChannelLayout output_layout =
-    AudioMatrixDecoder::GetOutputLayout(m_parameters.surround_mode, m_parameters.surround_lfe);
-  if (backend != AudioBackend::Null && !(m_stream = AudioStream::CreateStream(
-                                           backend, sample_rate, output_layout, output_latency_frames,
-                                           params.output_latency_minimal, driver_name, device_name, this, true, error)))
+    AudioMatrixDecoder::GetOutputLayout(m_surround_mode, g_settings.audio_surround_lfe);
+  if (backend != AudioBackend::Null &&
+      !(m_stream = AudioStream::CreateStream(backend, sample_rate, output_layout, output_latency_frames,
+                                             g_settings.audio_output_latency_minimal, driver_name, device_name, this,
+                                             true, error)))
   {
     Destroy();
     return false;
@@ -114,7 +84,8 @@ void CoreAudioStream::Destroy()
   StretchDestroy();
   DestroyBuffer();
   m_sample_rate = 0;
-  m_parameters = AudioStreamParameters();
+  m_stretch_mode = AudioStretchMode::Off;
+  m_surround_mode = AudioSurroundMode::Disabled;
   m_volume.store(0, std::memory_order_relaxed);
   m_filling = false;
   m_paused = true;
@@ -135,55 +106,6 @@ u32 CoreAudioStream::GetMSForBufferSize(u32 sample_rate, u32 buffer_size)
 {
   buffer_size = GetAlignedBufferSize(buffer_size);
   return (buffer_size * 1000u) / sample_rate;
-}
-
-static constexpr const std::array s_stretch_mode_names = {
-  "None",
-  "Resample",
-  "TimeStretch",
-};
-
-const char* CoreAudioStream::GetStretchModeName(AudioStretchMode mode)
-{
-  return (static_cast<size_t>(mode) < s_stretch_mode_names.size()) ? s_stretch_mode_names[static_cast<size_t>(mode)] :
-                                                                     "";
-}
-
-const char* CoreAudioStream::GetStretchModeDisplayName(AudioStretchMode mode)
-{
-  static constexpr const std::array names = {
-    TRANSLATE_DISAMBIG_NOOP("Settings", "Off", "AudioStretchMode"),
-    TRANSLATE_DISAMBIG_NOOP("Settings", "Resampling", "AudioStretchMode"),
-    TRANSLATE_DISAMBIG_NOOP("Settings", "Time Stretch", "AudioStretchMode"),
-  };
-
-  return (static_cast<size_t>(mode) < names.size()) ?
-           Host::TranslateToCString("Settings", names[static_cast<size_t>(mode)], "AudioStretchMode") :
-           "";
-}
-
-const char* CoreAudioStream::GetStretchModeLongDisplayName(AudioStretchMode mode)
-{
-  static constexpr const std::array names = {
-    TRANSLATE_DISAMBIG_NOOP("Settings", "Off (Noisy)", "AudioStretchMode"),
-    TRANSLATE_DISAMBIG_NOOP("Settings", "Resampling (Pitch Shift)", "AudioStretchMode"),
-    TRANSLATE_DISAMBIG_NOOP("Settings", "Time Stretch (Tempo Change, Best Sound)", "AudioStretchMode"),
-  };
-
-  return (static_cast<size_t>(mode) < names.size()) ?
-           Host::TranslateToCString("Settings", names[static_cast<size_t>(mode)], "AudioStretchMode") :
-           "";
-}
-
-std::optional<AudioStretchMode> CoreAudioStream::ParseStretchMode(std::string_view name)
-{
-  for (size_t i = 0; i < static_cast<u8>(AudioStretchMode::Count); i++)
-  {
-    if (name == s_stretch_mode_names[i])
-      return static_cast<AudioStretchMode>(i);
-  }
-
-  return std::nullopt;
 }
 
 u32 CoreAudioStream::GetBufferedFramesRelaxed() const
@@ -250,7 +172,7 @@ u32 CoreAudioStream::ReadBufferFrames(SampleType* samples, u32 rpos, u32 num_fra
 void CoreAudioStream::ReadFrames(SampleType* samples, u32 num_frames)
 {
   ReadStereoFrames(samples, num_frames);
-  if (m_parameters.surround_mode != AudioSurroundMode::Disabled)
+  if (m_surround_mode != AudioSurroundMode::Disabled)
     m_matrix_decoder.Decode(samples, num_frames);
 }
 
@@ -324,15 +246,15 @@ void CoreAudioStream::AllocateBuffer()
   // Stretcher can produce a large amount of samples from few samples when running slow, so allocate a larger buffer.
   // In most cases it's not going to be used, but better to have a larger buffer and not need it than overrun.
   // The buffer holds stretcher input, which also arrives faster than real time when running fast.
-  const u32 multiplier = (m_parameters.stretch_mode == AudioStretchMode::Off) ? 1 : 16;
-  m_buffer_size = GetAlignedBufferSize(((m_parameters.buffer_ms * multiplier) * m_sample_rate) / 1000);
-  m_target_buffer_size = GetAlignedBufferSize((m_sample_rate * m_parameters.buffer_ms) / 1000u);
+  const u32 multiplier = (m_stretch_mode == AudioStretchMode::Off) ? 1 : 16;
+  m_buffer_size = GetAlignedBufferSize(((g_settings.audio_buffer_ms * multiplier) * m_sample_rate) / 1000);
+  m_target_buffer_size = GetAlignedBufferSize((m_sample_rate * g_settings.audio_buffer_ms) / 1000u);
 
   m_buffer = Common::make_unique_aligned_for_overwrite<s16[]>(VECTOR_ALIGNMENT, m_buffer_size * NUM_CHANNELS);
   m_float_buffer = Common::make_unique_aligned_for_overwrite<float[]>(VECTOR_ALIGNMENT, CHUNK_SIZE * NUM_CHANNELS);
 
   DEV_LOG("Allocated buffer of {} frames for buffer of {} ms [stretch {}, target size {}].", m_buffer_size,
-          m_parameters.buffer_ms, GetStretchModeName(m_parameters.stretch_mode), m_target_buffer_size);
+          g_settings.audio_buffer_ms, Settings::GetAudioStretchModeName(m_stretch_mode), m_target_buffer_size);
 }
 
 void CoreAudioStream::DestroyBuffer()
@@ -457,21 +379,21 @@ ALWAYS_INLINE static bool IsInRange(const T& val, const T& min, const T& max)
 
 void CoreAudioStream::StretchAllocate()
 {
-  if (m_parameters.stretch_mode == AudioStretchMode::Off)
+  if (m_stretch_mode == AudioStretchMode::Off)
     return;
 
   m_soundtouch = soundtouch_createInstance();
   soundtouch_setSampleRate(m_soundtouch, m_sample_rate);
   soundtouch_setChannels(m_soundtouch, NUM_CHANNELS);
 
-  soundtouch_setSetting(m_soundtouch, SETTING_USE_QUICKSEEK, m_parameters.stretch_use_quickseek);
-  soundtouch_setSetting(m_soundtouch, SETTING_USE_AA_FILTER, m_parameters.stretch_use_aa_filter);
+  soundtouch_setSetting(m_soundtouch, SETTING_USE_QUICKSEEK, g_settings.audio_stretch_use_quickseek);
+  soundtouch_setSetting(m_soundtouch, SETTING_USE_AA_FILTER, g_settings.audio_stretch_use_aa_filter);
 
-  soundtouch_setSetting(m_soundtouch, SETTING_SEQUENCE_MS, m_parameters.stretch_sequence_length_ms);
-  soundtouch_setSetting(m_soundtouch, SETTING_SEEKWINDOW_MS, m_parameters.stretch_seekwindow_ms);
-  soundtouch_setSetting(m_soundtouch, SETTING_OVERLAP_MS, m_parameters.stretch_overlap_ms);
+  soundtouch_setSetting(m_soundtouch, SETTING_SEQUENCE_MS, g_settings.audio_stretch_sequence_length_ms);
+  soundtouch_setSetting(m_soundtouch, SETTING_SEEKWINDOW_MS, g_settings.audio_stretch_seekwindow_ms);
+  soundtouch_setSetting(m_soundtouch, SETTING_OVERLAP_MS, g_settings.audio_stretch_overlap_ms);
 
-  if (m_parameters.stretch_mode == AudioStretchMode::Resample)
+  if (m_stretch_mode == AudioStretchMode::Resample)
     soundtouch_setRate(m_soundtouch, m_nominal_rate.load(std::memory_order_relaxed));
   else
     soundtouch_setTempo(m_soundtouch, m_nominal_rate.load(std::memory_order_relaxed));
@@ -516,7 +438,7 @@ void CoreAudioStream::StretchReadFrames(SampleType* samples, u32 num_frames)
   // can't change until then, otherwise soundtouch would hold onto the input again.
   if (reset_requested)
   {
-    if (m_parameters.stretch_mode == AudioStretchMode::Resample)
+    if (m_stretch_mode == AudioStretchMode::Resample)
     {
       soundtouch_setRate(m_soundtouch, nominal_rate);
       soundtouch_setTempo(m_soundtouch, 1.0f);
@@ -552,15 +474,14 @@ void CoreAudioStream::StretchReadFrames(SampleType* samples, u32 num_frames)
   // Not capped to the buffer size, if the buffer fills the writer drops instead.
   static constexpr u32 MAX_INPUT_TARGET_MULTIPLIER = 8;
   const float input_rate =
-    nominal_rate *
-    ((m_parameters.stretch_mode == AudioStretchMode::TimeStretch) ? std::max(m_average_tempo, 1.0f) : 1.0f);
+    nominal_rate * ((m_stretch_mode == AudioStretchMode::TimeStretch) ? std::max(m_average_tempo, 1.0f) : 1.0f);
   u32 max_input_frames =
     static_cast<u32>(static_cast<float>(GetTargetSize() * MAX_INPUT_TARGET_MULTIPLIER) * std::max(input_rate, 1.0f));
 
   // If input is arriving faster than the stretcher can go, only take what it can play back, otherwise output builds up.
   // The average is clamped to the maximum, so this is when it's been at the maximum for a while. Not on reset, since
   // both are from the previous speed, and the input kept above is needed to refill.
-  const bool tempo_limited = (!reset_requested && m_parameters.stretch_mode == AudioStretchMode::TimeStretch &&
+  const bool tempo_limited = (!reset_requested && m_stretch_mode == AudioStretchMode::TimeStretch &&
                               m_average_tempo > 1.0f && m_average_tempo >= m_max_tempo);
   if (tempo_limited)
   {
@@ -603,8 +524,7 @@ void CoreAudioStream::StretchReadFrames(SampleType* samples, u32 num_frames)
   // target, so playback continues without a gap or a backlog. Not clearing soundtouch, since its output buffer is what
   // we're playing from. Resampling uses the average buffer usage, so that bursts of input don't trigger it.
   static constexpr float MAX_RESAMPLE_AVERAGE_USAGE = 2.0f;
-  if (reset_requested ||
-      (m_parameters.stretch_mode == AudioStretchMode::Resample && m_average_tempo > MAX_RESAMPLE_AVERAGE_USAGE))
+  if (reset_requested || (m_stretch_mode == AudioStretchMode::Resample && m_average_tempo > MAX_RESAMPLE_AVERAGE_USAGE))
   {
     // keep the target after this callback has read its frames
     const u32 keep_frames = GetTargetSize() + num_frames;
@@ -622,7 +542,7 @@ void CoreAudioStream::StretchReadFrames(SampleType* samples, u32 num_frames)
 
   if (available_frames > m_buffer_size)
   {
-    if (m_parameters.stretch_mode == AudioStretchMode::TimeStretch)
+    if (m_stretch_mode == AudioStretchMode::TimeStretch)
       StretchOverrun();
 
     DEBUG_LOG("Stretch buffer overrun, dropping {} frames", available_frames - m_buffer_size);
@@ -649,7 +569,7 @@ void CoreAudioStream::StretchReadFrames(SampleType* samples, u32 num_frames)
     // Buffer more if short gaps keep happening, the frame timing is too uneven for the buffer. Not for single or long
     // stalls, buffering more wouldn't have helped there. Underruns in quick succession are recovering from the same
     // event, so only count the first. Capped to twice the configured size.
-    if (m_parameters.stretch_mode == AudioStretchMode::TimeStretch && m_underrun_gap_frames <= GetTargetSize() &&
+    if (m_stretch_mode == AudioStretchMode::TimeStretch && m_underrun_gap_frames <= GetTargetSize() &&
         m_frames_since_underrun >= m_sample_rate)
     {
       const u32 max_extra_frames = std::min(m_target_buffer_size, m_buffer_size / 4);
@@ -738,7 +658,7 @@ void CoreAudioStream::UpdateStretchTempo(float nominal_rate)
   const u32 ibuffer_usage = soundtouch_numSamples(m_soundtouch);
   float buffer_usage = static_cast<float>(ibuffer_usage);
 
-  if (m_parameters.stretch_mode == AudioStretchMode::Resample)
+  if (m_stretch_mode == AudioStretchMode::Resample)
   {
     m_average_tempo += (buffer_usage / static_cast<float>(GetTargetSize()) - m_average_tempo) * AVERAGING_FACTOR;
     soundtouch_setRate(m_soundtouch, nominal_rate);
