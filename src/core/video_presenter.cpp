@@ -1846,8 +1846,6 @@ bool VideoPresenter::PresentFrame(GPUBackend* backend, u64 present_time, u32 cur
 
     if (pres == GPUPresentResult::SwapChainResized)
       VideoThread::MainSwapChainResized();
-
-    g_gpu_device->FlushCommands();
   }
 
   return true;
