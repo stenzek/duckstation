@@ -6,6 +6,7 @@
 #include "controllersettingwidgetbinder.h"
 #include "inputbindingdialog.h"
 #include "inputbindingwidgets.h"
+#include "inputdevicelistmodel.h"
 #include "mainwindow.h"
 #include "qthost.h"
 #include "qtutils.h"

@@ -124,6 +124,8 @@ set(SRCS
   inputbindingdialog.ui
   inputbindingwidgets.cpp
   inputbindingwidgets.h
+  inputdevicelistmodel.cpp
+  inputdevicelistmodel.h
   interfacesettingswidget.cpp
   interfacesettingswidget.h
   interfacesettingswidget.ui

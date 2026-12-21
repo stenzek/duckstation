@@ -5,6 +5,7 @@
 #include "controllerbindingwidgets.h"
 #include "controllersettingswindow.h"
 #include "controllersettingwidgetbinder.h"
+#include "inputdevicelistmodel.h"
 #include "qtutils.h"
 #include "settingwidgetbinder.h"
 

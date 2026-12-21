@@ -10,6 +10,7 @@
 #include "gamelistsettingswidget.h"
 #include "gamelistwidget.h"
 #include "graphicssettingswidget.h"
+#include "inputdevicelistmodel.h"
 #include "interfacesettingswidget.h"
 #include "mainwindow.h"
 #include "qthost.h"

@@ -9,6 +9,7 @@
     <ClCompile Include="gamelistsettingswidget.cpp" />
     <ClCompile Include="qtutils.cpp" />
     <ClCompile Include="inputbindingwidgets.cpp" />
+    <ClCompile Include="inputdevicelistmodel.cpp" />
     <ClCompile Include="hotkeysettingswidget.cpp" />
     <ClCompile Include="audiosettingswidget.cpp" />
     <ClCompile Include="displaywidget.cpp" />
@@ -92,6 +93,7 @@
     <QtMoc Include="settingswindow.h" />
     <QtMoc Include="hotkeysettingswidget.h" />
     <QtMoc Include="inputbindingwidgets.h" />
+    <QtMoc Include="inputdevicelistmodel.h" />
     <QtMoc Include="audiosettingswidget.h" />
     <QtMoc Include="displaywidget.h" />
     <QtMoc Include="interfacesettingswidget.h" />

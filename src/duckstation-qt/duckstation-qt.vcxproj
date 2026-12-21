@@ -36,6 +36,7 @@
     <ClCompile Include="iconlabel.cpp" />
     <ClCompile Include="inputbindingdialog.cpp" />
     <ClCompile Include="inputbindingwidgets.cpp" />
+    <ClCompile Include="inputdevicelistmodel.cpp" />
     <ClCompile Include="isobrowserwindow.cpp" />
     <ClCompile Include="logwindow.cpp" />
     <ClCompile Include="memoryeditorwindow.cpp" />
@@ -90,6 +91,7 @@
     <QtMoc Include="hotkeysettingswidget.h" />
     <QtMoc Include="iconlabel.h" />
     <QtMoc Include="inputbindingwidgets.h" />
+    <QtMoc Include="inputdevicelistmodel.h" />
     <QtMoc Include="advancedsettingswidget.h" />
     <QtMoc Include="qtprogresscallback.h" />
     <QtMoc Include="inputbindingdialog.h" />
