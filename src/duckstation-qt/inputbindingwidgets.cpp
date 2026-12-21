@@ -18,6 +18,8 @@
 #include "common/string_util.h"
 #include "common/thirdparty/SmallVector.h"
 
+#include <fmt/format.h>
+
 #include <QtCore/QPointer>
 #include <QtCore/QTimer>
 #include <QtGui/QKeyEvent>

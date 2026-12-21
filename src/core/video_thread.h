@@ -8,6 +8,8 @@
 #include "common/move_only_function.h"
 
 #include <optional>
+#include <string>
+#include <string_view>
 #include <utility>
 
 class Error;

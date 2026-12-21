@@ -28,9 +28,13 @@
 #include "common/string_util.h"
 #include "common/threading.h"
 
+#include "fmt/format.h"
+
 #include <QtCore/QDate>
 #include <QtCore/QDateTime>
+#include <QtCore/QPointer>
 #include <QtCore/QSortFilterProxyModel>
+#include <QtCore/QTimeZone>
 #include <QtGui/QActionGroup>
 #include <QtGui/QGuiApplication>
 #include <QtGui/QIcon>

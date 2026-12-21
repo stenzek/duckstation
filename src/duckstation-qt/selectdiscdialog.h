@@ -5,6 +5,8 @@
 
 #include "ui_selectdiscdialog.h"
 
+#include "common/types.h"
+
 #include <QtWidgets/QDialog>
 
 #include <string>

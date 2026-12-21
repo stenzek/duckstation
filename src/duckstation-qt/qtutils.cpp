@@ -21,6 +21,7 @@
 #include "common/small_string.h"
 #include "common/threading.h"
 
+#include <QtCore/QFile>
 #include <QtCore/QIODevice>
 #include <QtCore/QMetaObject>
 #include <QtCore/QPointer>

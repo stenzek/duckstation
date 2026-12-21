@@ -20,6 +20,7 @@
 #include "fmt/format.h"
 
 #include <QtCore/QSignalBlocker>
+#include <QtCore/QSortFilterProxyModel>
 #include <QtGui/QPainter>
 #include <QtGui/QStandardItem>
 #include <QtGui/QStandardItemModel>

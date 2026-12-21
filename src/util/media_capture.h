@@ -3,8 +3,11 @@
 
 #pragma once
 
+#include "common/types.h"
+
 #include <ctime>
 #include <memory>
+#include <optional>
 #include <string>
 #include <string_view>
 #include <vector>

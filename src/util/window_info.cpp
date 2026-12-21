@@ -4,6 +4,7 @@
 #include "window_info.h"
 #include "gpu_types.h"
 
+#include <array>
 #include <numbers>
 
 WindowInfo::WindowInfo()

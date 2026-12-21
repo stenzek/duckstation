@@ -17,6 +17,7 @@
 #include <QtWidgets/QMainWindow>
 #include <QtWidgets/QMenu>
 #include <memory>
+#include <mutex>
 #include <optional>
 
 class QLabel;

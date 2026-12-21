@@ -25,6 +25,7 @@ struct Entry;
 
 class SettingsWindow;
 
+class QSortFilterProxyModel;
 class QStandardItem;
 class QStandardItemModel;
 

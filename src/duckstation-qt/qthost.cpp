@@ -72,7 +72,10 @@
 #include <QtCore/QDebug>
 #include <QtCore/QEventLoop>
 #include <QtCore/QFile>
+#include <QtCore/QFileInfo>
+#include <QtCore/QResource>
 #include <QtCore/QThreadPool>
+#include <QtCore/QTimeZone>
 #include <QtCore/QTimer>
 #include <QtCore/QTranslator>
 #include <QtCore/QtPlugin>

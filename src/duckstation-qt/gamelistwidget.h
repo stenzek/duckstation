@@ -28,6 +28,7 @@
 Q_DECLARE_METATYPE(const GameList::Entry*);
 
 class QMenu;
+class QSortFilterProxyModel;
 class QStyledItemDelegate;
 
 class GameListSortModel;

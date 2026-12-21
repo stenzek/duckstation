@@ -5,6 +5,11 @@
 
 #include "dyn_sqlite.h"
 
+#include "common/types.h"
+
+#include <span>
+#include <string_view>
+
 class Error;
 
 namespace SQLiteHelpers {

@@ -3,6 +3,8 @@
 
 #pragma once
 
+#include "common/types.h"
+
 #include <array>
 #include <span>
 #include <string>
