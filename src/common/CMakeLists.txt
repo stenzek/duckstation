@@ -84,6 +84,8 @@ add_library(common
   xorshift_prng.h
 )
 
+target_precompile_headers(common PRIVATE "pch.h")
+set_source_files_properties(thirdparty/SmallVector.cpp thirdparty/aes.cpp PROPERTIES SKIP_PRECOMPILE_HEADERS TRUE)
 target_include_directories(common PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/..")
 target_link_libraries(common PUBLIC fmt Threads::Threads)
 target_link_libraries(common PRIVATE fast_float "${CMAKE_DL_LIBS}")

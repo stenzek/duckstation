@@ -38,6 +38,7 @@
     <ClInclude Include="memmap.h" />
     <ClInclude Include="md5_digest.h" />
     <ClInclude Include="path.h" />
+    <ClInclude Include="pch.h" />
     <ClInclude Include="perf_scope.h" />
     <ClInclude Include="progress_callback.h" />
     <ClInclude Include="ryml_helpers.h" />
@@ -74,6 +75,9 @@
     <ClCompile Include="log.cpp" />
     <ClCompile Include="memmap.cpp" />
     <ClCompile Include="md5_digest.cpp" />
+    <ClCompile Include="pch.cpp">
+      <PrecompiledHeader>Create</PrecompiledHeader>
+    </ClCompile>
     <ClCompile Include="perf_scope.cpp" />
     <ClCompile Include="progress_callback.cpp" />
     <ClCompile Include="settings_interface.cpp" />
@@ -83,9 +87,21 @@
     <ClCompile Include="binary_reader_writer.cpp" />
     <ClCompile Include="string_pool.cpp" />
     <ClCompile Include="string_util.cpp" />
-    <ClCompile Include="thirdparty\aes.cpp" />
-    <ClCompile Include="thirdparty\SmallVector.cpp" />
-    <ClCompile Include="thirdparty\StackWalker.cpp" />
+    <ClCompile Include="thirdparty\aes.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles>
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="thirdparty\SmallVector.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles>
+      </ForcedIncludeFiles>
+    </ClCompile>
+    <ClCompile Include="thirdparty\StackWalker.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <ForcedIncludeFiles>
+      </ForcedIncludeFiles>
+    </ClCompile>
     <ClCompile Include="threading.cpp" />
     <ClCompile Include="timer.cpp" />
   </ItemGroup>
@@ -134,6 +150,9 @@
     <ClCompile>
       <AdditionalIncludeDirectories>%(AdditionalIncludeDirectories);$(SolutionDir)dep\fast_float\include;</AdditionalIncludeDirectories>
       <ObjectFileName>$(IntDir)/%(RelativeDir)/</ObjectFileName>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>pch.h</PrecompiledHeaderFile>
+      <ForcedIncludeFiles>pch.h</ForcedIncludeFiles>
     </ClCompile>
   </ItemDefinitionGroup>
   <Import Project="..\..\dep\vsprops\Targets.props" />
