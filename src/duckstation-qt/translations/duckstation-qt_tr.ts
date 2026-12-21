@@ -1094,6 +1094,10 @@ Bu oturum çevrimdışı modda başlayacak.</translation>
         <translation>Başlangıçta Duraklat</translation>
     </message>
     <message>
+        <source>SPU Immediate Key On/Off</source>
+        <translation>SPU Ses Kanallarını Anında Başlatma ve Durdurma</translation>
+    </message>
+    <message>
         <source>Physical Disc Drive Speed:</source>
         <translation>Fiziksel Disk Sürücüsü Hızı:</translation>
     </message>
@@ -1226,6 +1230,10 @@ Bu oturum çevrimdışı modda başlayacak.</translation>
     <message>
         <source>Checked</source>
         <translation>İşaretli</translation>
+    </message>
+    <message>
+        <source>Starts and stops voices as soon as the game requests it, instead of on the next audio sample. Can fix missing or stuck sounds when overclocking, but may break sound in other games.</source>
+        <translation>Ses kanallarını bir sonraki ses örneğini beklemeden, oyun istediği anda başlatır ve durdurur. Hız aşırtma sırasında çıkmayan veya kesilmeyen sesleri düzeltebilir, ancak diğer oyunlarda ses sorunlarına yol açabilir.</translation>
     </message>
     <message>
         <source>Allows booting libcrypt-protected games without the required subchannel data, such as an SBI file. These games will not run correctly.</source>
@@ -2141,6 +2149,11 @@ Mevcut Atama: %s</translation>
         <translation>Klasörü Kaldır</translation>
     </message>
     <message>
+        <source>No game folders have been added. Tap the + button to add a folder containing your games.</source>
+        <comment>game_folders_empty</comment>
+        <translation>Henüz oyun klasörü eklenmedi. Oyunlarınızın bulunduğu klasörü eklemek için + düğmesine dokunun.</translation>
+    </message>
+    <message>
         <source>Global Settings</source>
         <comment>settings_category_global</comment>
         <translation>Genel Ayarlar</translation>
@@ -2408,6 +2421,19 @@ Mevcut Atama: %s</translation>
         <comment>achievement_unpinned_from_osd</comment>
         <translation>%1$s OSD&apos;den kaldırıldı.</translation>
     </message>
+    <message numerus="yes">
+        <source>%d leaderboards</source>
+        <comment>leaderboard_summary_format_string</comment>
+        <extracomment>Android plural quantities: one=&quot;%d leaderboard&quot;; other=&quot;%d leaderboards&quot;</extracomment>
+        <translation>
+            <numerusform>%d liderlik tablosu</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Scores are only submitted in hardcore mode.</source>
+        <comment>leaderboard_hardcore_only_warning</comment>
+        <translation>Skorlar yalnızca Hardcore modunda gönderilir.</translation>
+    </message>
     <message>
         <source>No entries found.</source>
         <comment>leaderboard_no_entries</comment>
@@ -2544,9 +2570,114 @@ Mevcut Atama: %s</translation>
         <translation>Dokunmatik Oyun Kolunu Etkinleştir</translation>
     </message>
     <message>
+        <source>Selects when the touchscreen controller is shown.</source>
+        <comment>settings_summary_show_touchscreen_controller</comment>
+        <translation>Dokunmatik ekran kontrolcüsünün ne zaman gösterileceğini belirler.</translation>
+    </message>
+    <message>
         <source>Controller settings initialized with global settings.</source>
         <comment>input_settings_store_initialized</comment>
         <translation>Oyun kolu ayarları genel ayarlarla başlatıldı.</translation>
+    </message>
+    <message>
+        <source>Controller Settings</source>
+        <comment>input_settings_source</comment>
+        <translation>Kol Ayarları</translation>
+    </message>
+    <message>
+        <source>Selects whether this game uses the global controller settings, its own settings, or an input profile.</source>
+        <comment>input_settings_source_summary</comment>
+        <translation>Bu oyunun genel kol ayarlarını mı, kendi ayarlarını mı, yoksa bir giriş profilini mi kullanacağını belirler.</translation>
+    </message>
+    <message>
+        <source>Global</source>
+        <comment>input_settings_source_global</comment>
+        <translation>Genel</translation>
+    </message>
+    <message>
+        <source>Game Specific</source>
+        <comment>input_settings_source_game_specific</comment>
+        <translation>Oyuna Özel</translation>
+    </message>
+    <message>
+        <source>Profile: %s</source>
+        <comment>input_settings_source_profile</comment>
+        <translation>Profil: %s</translation>
+    </message>
+    <message>
+        <source>Load Profile</source>
+        <comment>input_profile_load</comment>
+        <translation>Profili Yükle</translation>
+    </message>
+    <message>
+        <source>Save Profile</source>
+        <comment>input_profile_save</comment>
+        <translation>Profili Kaydet</translation>
+    </message>
+    <message>
+        <source>Delete Profile</source>
+        <comment>input_profile_delete</comment>
+        <translation>Profili Sil</translation>
+    </message>
+    <message>
+        <source>Create New…</source>
+        <comment>input_profile_create_new</comment>
+        <translation>Yeni Profil Oluştur…</translation>
+    </message>
+    <message>
+        <source>Input Profile Name</source>
+        <comment>input_profile_name</comment>
+        <translation>Giriş Profili Adı</translation>
+    </message>
+    <message>
+        <source>No input profiles available.</source>
+        <comment>input_profile_none_available</comment>
+        <translation>Kullanılabilir giriş profili yok.</translation>
+    </message>
+    <message>
+        <source>Loading input profile &apos;%s&apos; will overwrite the current bindings and touchscreen layout. Do you want to continue?</source>
+        <comment>input_profile_load_confirm</comment>
+        <translation>“%s” giriş profili yüklenirse mevcut tuş atamalarının ve dokunmatik ekran kontrolcüsü düzeninin üzerine yazılır. Devam etmek istiyor musunuz?</translation>
+    </message>
+    <message>
+        <source>Delete input profile &apos;%s&apos;? Games using it will fall back to the global controller settings.</source>
+        <comment>input_profile_delete_confirm</comment>
+        <translation>“%s” giriş profili silinsin mi? Bu profili kullanan oyunlar genel kol ayarlarına dönecek.</translation>
+    </message>
+    <message>
+        <source>&apos;%s&apos; is not a valid profile name.</source>
+        <comment>input_profile_invalid_name</comment>
+        <translation>“%s” geçerli bir profil adı değil.</translation>
+    </message>
+    <message>
+        <source>Input profile &apos;%s&apos; loaded.</source>
+        <comment>input_profile_loaded</comment>
+        <translation>“%s” giriş profili yüklendi.</translation>
+    </message>
+    <message>
+        <source>Failed to load input profile &apos;%s&apos;.</source>
+        <comment>input_profile_load_failed</comment>
+        <translation>“%s” giriş profili yüklenemedi.</translation>
+    </message>
+    <message>
+        <source>Input profile &apos;%s&apos; saved.</source>
+        <comment>input_profile_saved</comment>
+        <translation>“%s” giriş profili kaydedildi.</translation>
+    </message>
+    <message>
+        <source>Failed to save input profile &apos;%s&apos;.</source>
+        <comment>input_profile_save_failed</comment>
+        <translation>“%s” giriş profili kaydedilemedi.</translation>
+    </message>
+    <message>
+        <source>Input profile &apos;%s&apos; deleted.</source>
+        <comment>input_profile_deleted</comment>
+        <translation>“%s” giriş profili silindi.</translation>
+    </message>
+    <message>
+        <source>Failed to delete input profile &apos;%s&apos;.</source>
+        <comment>input_profile_delete_failed</comment>
+        <translation>“%s” giriş profili silinemedi.</translation>
     </message>
     <message>
         <source>If the touchscreen controller is not used, an external controller must be mapped.</source>
@@ -3126,6 +3257,20 @@ Mevcut Atama: %s</translation>
         <translation>Sık kullanılan bu video seçenekleri kurulumdan sonra tekrar değiştirilebilir.</translation>
     </message>
     <message>
+        <source>No BIOS Image Found</source>
+        <comment>setup_wizard_no_bios_title</comment>
+        <translation>BIOS Dosyası Bulunamadı</translation>
+    </message>
+    <message>
+        <source>No BIOS images were found. DuckStation WILL NOT be able to run games without a BIOS image.
+
+Are you sure you wish to continue without selecting a BIOS image?</source>
+        <comment>setup_wizard_no_bios_message</comment>
+        <translation>Hiçbir BIOS dosyası bulunamadı. DuckStation BIOS dosyası olmadan OYUN ÇALIŞTIRAMAZ.
+
+BIOS dosyası seçmeden devam etmek istediğinizden emin misiniz?</translation>
+    </message>
+    <message>
         <source>View Selection</source>
         <comment>setup_wizard_view_title</comment>
         <translation>Görünüm Seçimi</translation>
@@ -3232,6 +3377,30 @@ Mevcut Atama: %s</translation>
         <source>Right Button</source>
         <comment>touchscreen_controller_mouse_right</comment>
         <translation>Sağ Tuş</translation>
+    </message>
+    <message>
+        <source>Update Notes</source>
+        <comment>legacy_settings_migration_title</comment>
+        <translation>Güncelleme Notları</translation>
+    </message>
+    <message>
+        <source>This DuckStation update includes a new user interface. Your settings, controller bindings, game folders and achievements login have been carried over from the previous version.
+
+Your touchscreen controller layout was also converted, but the new controller is laid out differently, so some buttons may need adjusting. Some other settings could not be carried over and have been reset to their defaults. Please review your settings, and change any that are no longer set the way you want.</source>
+        <comment>legacy_settings_migration_message</comment>
+        <translation>Bu DuckStation güncellemesi yeni bir kullanıcı arayüzü içeriyor. Ayarlarınız, kol tuş atamalarınız, oyun klasörleriniz ve RetroAchievements oturumunuz önceki sürümden aktarıldı.
+
+Dokunmatik ekran kontrolcünüzün düzeni de dönüştürüldü. Yeni kontrolcünün düzeni farklı olduğundan bazı düğmelerin yerini değiştirmeniz gerekebilir. Aktarılamayan diğer bazı ayarlar varsayılan değerlerine sıfırlandı. Ayarlarınızı gözden geçirin ve artık tercihlerinize uymayanları değiştirin.</translation>
+    </message>
+    <message>
+        <source>No games match the selected filter.</source>
+        <comment>game_list_filter_no_matches</comment>
+        <translation>Seçilen filtreye uyan oyun yok.</translation>
+    </message>
+    <message>
+        <source>No matching games.</source>
+        <comment>game_list_search_no_matches</comment>
+        <translation>Aramaya uyan oyun yok.</translation>
     </message>
     <message>
         <source>Scaling</source>
@@ -4416,22 +4585,6 @@ Mevcut Atama: %s</translation>
         <comment>achievement_unpromoted_unlock_reset</comment>
         <translation>Yükseltilmemiş başarımın kazanım kaydı sıfırlandı.</translation>
     </message>
-    <message numerus="yes">
-        <source>%d leaderboards.</source>
-        <comment>leaderboard_summary_format_string</comment>
-        <extracomment>Android plural quantities: one=&quot;%d leaderboard.&quot;; other=&quot;%d leaderboards.&quot;</extracomment>
-        <translation>
-            <numerusform>%d liderlik tablosu.</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>%d leaderboards. Scores are only submitted in hardcore mode.</source>
-        <comment>leaderboard_summary_no_submission_format_string</comment>
-        <extracomment>Android plural quantities: one=&quot;%d leaderboard. Scores are only submitted in hardcore mode.&quot;; other=&quot;%d leaderboards. Scores are only submitted in hardcore mode.&quot;</extracomment>
-        <translation>
-            <numerusform>%d liderlik tablosu. Skorlar yalnızca Hardcore modunda gönderilir.</numerusform>
-        </translation>
-    </message>
     <message>
         <source>%1$s · %2$s of %3$s</source>
         <comment>leaderboard_standing_format_string</comment>
@@ -4553,11 +4706,6 @@ Mevcut Atama: %s</translation>
         <translation>Dokunmatik Ekran Kontrolcüsünü Göster</translation>
     </message>
     <message>
-        <source>Chooses when the touchscreen controller is shown.</source>
-        <comment>settings_summary_show_touchscreen_controller</comment>
-        <translation>Dokunmatik ekran kontrolcüsünün ne zaman gösterileceğini seçer.</translation>
-    </message>
-    <message>
         <source>Never</source>
         <comment>touchscreen_controller_show_never</comment>
         <translation>Asla</translation>
@@ -4576,11 +4724,6 @@ Mevcut Atama: %s</translation>
         <source>Always</source>
         <comment>touchscreen_controller_show_always</comment>
         <translation>Her Zaman</translation>
-    </message>
-    <message>
-        <source>Game Specific Settings</source>
-        <comment>input_settings_game_specific</comment>
-        <translation>Oyuna Özel Ayarlar</translation>
     </message>
     <message>
         <source>Settings are unavailable for this game.</source>
@@ -5622,19 +5765,9 @@ Ek çerçeve kaplamaları şu dizine eklenebilir:
         <translation>Çerçeve Kaplaması</translation>
     </message>
     <message>
-        <source>Patches Unavailable</source>
-        <comment>game_properties_patches_unavailable</comment>
-        <translation>Yamalar Kullanılamıyor</translation>
-    </message>
-    <message>
         <source>No patches are available for this game.</source>
         <comment>game_properties_patches_unavailable_summary</comment>
         <translation>Bu oyun için hiçbir yama yok.</translation>
-    </message>
-    <message>
-        <source>Patch Codes Unavailable</source>
-        <comment>game_properties_patch_codes_unavailable</comment>
-        <translation>Yama Kodları Kullanılamıyor</translation>
     </message>
     <message>
         <source>No patch codes are available for this game.</source>
@@ -7168,16 +7301,6 @@ Birden çok iz içeren BIN biçimindeki oyunları başlatmak için bir cue dosya
         <source>%1$d of %2$d unpromoted</source>
         <comment>achievement_summary_unpromoted_format_string</comment>
         <translation>Yükseltilmemiş başarımlar: %1$d / %2$d</translation>
-    </message>
-    <message>
-        <source>Game Specific Controller Settings</source>
-        <comment>input_settings_game_specific_input</comment>
-        <translation>Oyuna Özel Kol Ayarları</translation>
-    </message>
-    <message>
-        <source>Uses separate controller settings for this game instead of the global settings.</source>
-        <comment>input_settings_game_specific_summary</comment>
-        <translation>Bu oyun için genel ayarlar yerine ayrı kol ayarları kullanır.</translation>
     </message>
     <message>
         <source>Copy %s to…</source>
@@ -11579,6 +11702,15 @@ Tüm atamalar ve ayarlar silinecek. Bu işlemi geri alamazsınız.</translation>
     <message>
         <source>Mouse</source>
         <translation>Fare</translation>
+    </message>
+</context>
+<context>
+    <name>CoreAudioStream</name>
+    <message>
+        <source>Failed to load SoundTouch, audio stretching is disabled:
+{}</source>
+        <translation>SoundTouch yüklenemedi. Ses süresini esnetme devre dışı:
+{}</translation>
     </message>
 </context>
 <context>
@@ -18617,6 +18749,14 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
     <message>
         <source>Enables idle fast forwarding and idle timeout scaling when enabled.</source>
         <translation>Etkinleştirildiğinde yeniden derleyicide bekleme döngülerini hızlandırır ve boşta kalma zaman aşımını ölçekler.</translation>
+    </message>
+    <message>
+        <source>Enables Immediate Key On/Off</source>
+        <translation>Ses kanallarını anında başlatıp durdurmayı etkinleştirir</translation>
+    </message>
+    <message>
+        <source>Starts and stops SPU voices immediately when enabled, which can fix missing sounds when overclocking.</source>
+        <translation>Etkinleştirildiğinde SPU ses kanallarını anında başlatır ve durdurur. Bu, hız aşırtma sırasında çıkmayan sesleri düzeltebilir.</translation>
     </message>
     <message>
         <source>Only one of these patches can be enabled at a time. Enabling this patch disables the others.</source>
@@ -27761,6 +27901,10 @@ Etkileri temizlemek için bir hafıza kartına kayıt yapmalı ve oyunu sıfırl
         <translation>Eski MDEC yordamlarının kullanımı devre dışı bırakıldı.</translation>
     </message>
     <message>
+        <source>SPU immediate key on/off disabled.</source>
+        <translation>SPU ses kanallarını anında başlatma ve durdurma devre dışı.</translation>
+    </message>
+    <message>
         <source>PIO device removed.</source>
         <translation>PIO Cihazı Söküldü.</translation>
     </message>
@@ -27783,6 +27927,10 @@ Etkileri temizlemek için bir hafıza kartına kayıt yapmalı ve oyunu sıfırl
     <message>
         <source>PGXP Geometry Tolerance is not set to default. This may cause rendering errors.</source>
         <translation>PGXP Geometri Toleransı varsayılana ayarlanmamış. Bu, çizim hatalarına neden olabilir.</translation>
+    </message>
+    <message>
+        <source>SPU immediate key on/off is enabled. This may break sound in some games.</source>
+        <translation>SPU ses kanallarını anında başlatma ve durdurma etkin. Bu, bazı oyunlarda ses sorunlarına yol açabilir.</translation>
     </message>
     <message>
         <source>Compatibility settings are not enabled. Some games may not function correctly.</source>

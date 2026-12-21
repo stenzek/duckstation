@@ -1088,6 +1088,10 @@ Error: {}</source>
         <translation>시작 시 일시 정지</translation>
     </message>
     <message>
+        <source>SPU Immediate Key On/Off</source>
+        <translation>SPU 보이스 즉시 켜기/끄기</translation>
+    </message>
+    <message>
         <source>Physical Disc Readahead:</source>
         <translation>물리 디스크 미리 읽기:</translation>
     </message>
@@ -1232,6 +1236,10 @@ Error: {}</source>
     <message>
         <source>Checked</source>
         <translation>선택됨</translation>
+    </message>
+    <message>
+        <source>Starts and stops voices as soon as the game requests it, instead of on the next audio sample. Can fix missing or stuck sounds when overclocking, but may break sound in other games.</source>
+        <translation>다음 오디오 샘플을 기다리지 않고 게임이 요청하는 즉시 보이스를 시작하거나 중지합니다. 오버클럭 시 소리가 나지 않거나 계속 나는 문제를 해결할 수 있지만, 다른 게임에서는 소리가 제대로 나지 않을 수 있습니다.</translation>
     </message>
     <message>
         <source>Allows booting libcrypt-protected games without the required subchannel data, such as an SBI file. These games will not run correctly.</source>
@@ -2147,6 +2155,11 @@ Current Binding: %s</source>
         <translation>폴더 제거</translation>
     </message>
     <message>
+        <source>No game folders have been added. Tap the + button to add a folder containing your games.</source>
+        <comment>game_folders_empty</comment>
+        <translation>추가된 게임 폴더가 없습니다. + 버튼을 눌러 게임이 들어 있는 폴더를 추가하세요.</translation>
+    </message>
+    <message>
         <source>Global Settings</source>
         <comment>settings_category_global</comment>
         <translation>전체 설정</translation>
@@ -2414,6 +2427,19 @@ Current Binding: %s</source>
         <comment>achievement_unpinned_from_osd</comment>
         <translation>%1$s의 OSD 고정을 해제했습니다.</translation>
     </message>
+    <message numerus="yes">
+        <source>%d leaderboards</source>
+        <comment>leaderboard_summary_format_string</comment>
+        <extracomment>Android plural quantities: one=&quot;%d leaderboard&quot;; other=&quot;%d leaderboards&quot;</extracomment>
+        <translation>
+            <numerusform>순위표 %d개</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Scores are only submitted in hardcore mode.</source>
+        <comment>leaderboard_hardcore_only_warning</comment>
+        <translation>점수는 하드코어 모드에서만 전송됩니다.</translation>
+    </message>
     <message>
         <source>No entries found.</source>
         <comment>leaderboard_no_entries</comment>
@@ -2550,9 +2576,114 @@ Current Binding: %s</source>
         <translation>터치스크린 컨트롤러 활성화</translation>
     </message>
     <message>
+        <source>Selects when the touchscreen controller is shown.</source>
+        <comment>settings_summary_show_touchscreen_controller</comment>
+        <translation>터치스크린 컨트롤러를 표시할 시점을 선택합니다.</translation>
+    </message>
+    <message>
         <source>Controller settings initialized with global settings.</source>
         <comment>input_settings_store_initialized</comment>
         <translation>전체 설정으로 컨트롤러 설정을 초기화했습니다.</translation>
+    </message>
+    <message>
+        <source>Controller Settings</source>
+        <comment>input_settings_source</comment>
+        <translation>컨트롤러 설정</translation>
+    </message>
+    <message>
+        <source>Selects whether this game uses the global controller settings, its own settings, or an input profile.</source>
+        <comment>input_settings_source_summary</comment>
+        <translation>이 게임에 전역 컨트롤러 설정, 게임별 설정, 입력 프로필 중 무엇을 사용할지 선택합니다.</translation>
+    </message>
+    <message>
+        <source>Global</source>
+        <comment>input_settings_source_global</comment>
+        <translation>전역</translation>
+    </message>
+    <message>
+        <source>Game Specific</source>
+        <comment>input_settings_source_game_specific</comment>
+        <translation>게임별 설정</translation>
+    </message>
+    <message>
+        <source>Profile: %s</source>
+        <comment>input_settings_source_profile</comment>
+        <translation>프로필: %s</translation>
+    </message>
+    <message>
+        <source>Load Profile</source>
+        <comment>input_profile_load</comment>
+        <translation>프로필 불러오기</translation>
+    </message>
+    <message>
+        <source>Save Profile</source>
+        <comment>input_profile_save</comment>
+        <translation>프로필 저장</translation>
+    </message>
+    <message>
+        <source>Delete Profile</source>
+        <comment>input_profile_delete</comment>
+        <translation>프로필 삭제</translation>
+    </message>
+    <message>
+        <source>Create New…</source>
+        <comment>input_profile_create_new</comment>
+        <translation>새 프로필 만들기…</translation>
+    </message>
+    <message>
+        <source>Input Profile Name</source>
+        <comment>input_profile_name</comment>
+        <translation>입력 프로필 이름</translation>
+    </message>
+    <message>
+        <source>No input profiles available.</source>
+        <comment>input_profile_none_available</comment>
+        <translation>사용할 수 있는 입력 프로필이 없습니다.</translation>
+    </message>
+    <message>
+        <source>Loading input profile &apos;%s&apos; will overwrite the current bindings and touchscreen layout. Do you want to continue?</source>
+        <comment>input_profile_load_confirm</comment>
+        <translation>입력 프로필 ‘%s’을(를) 불러오면 현재 버튼 할당과 터치스크린 레이아웃을 덮어씁니다. 계속하시겠습니까?</translation>
+    </message>
+    <message>
+        <source>Delete input profile &apos;%s&apos;? Games using it will fall back to the global controller settings.</source>
+        <comment>input_profile_delete_confirm</comment>
+        <translation>입력 프로필 ‘%s’을(를) 삭제하시겠습니까? 이 프로필을 사용하는 게임은 전역 컨트롤러 설정으로 돌아갑니다.</translation>
+    </message>
+    <message>
+        <source>&apos;%s&apos; is not a valid profile name.</source>
+        <comment>input_profile_invalid_name</comment>
+        <translation>‘%s’은(는) 유효한 프로필 이름이 아닙니다.</translation>
+    </message>
+    <message>
+        <source>Input profile &apos;%s&apos; loaded.</source>
+        <comment>input_profile_loaded</comment>
+        <translation>입력 프로필 ‘%s’ 불러오기 완료</translation>
+    </message>
+    <message>
+        <source>Failed to load input profile &apos;%s&apos;.</source>
+        <comment>input_profile_load_failed</comment>
+        <translation>입력 프로필 ‘%s’ 불러오기 실패</translation>
+    </message>
+    <message>
+        <source>Input profile &apos;%s&apos; saved.</source>
+        <comment>input_profile_saved</comment>
+        <translation>입력 프로필 ‘%s’ 저장 완료</translation>
+    </message>
+    <message>
+        <source>Failed to save input profile &apos;%s&apos;.</source>
+        <comment>input_profile_save_failed</comment>
+        <translation>입력 프로필 ‘%s’ 저장 실패</translation>
+    </message>
+    <message>
+        <source>Input profile &apos;%s&apos; deleted.</source>
+        <comment>input_profile_deleted</comment>
+        <translation>입력 프로필 ‘%s’ 삭제 완료</translation>
+    </message>
+    <message>
+        <source>Failed to delete input profile &apos;%s&apos;.</source>
+        <comment>input_profile_delete_failed</comment>
+        <translation>입력 프로필 ‘%s’ 삭제 실패</translation>
     </message>
     <message>
         <source>If the touchscreen controller is not used, an external controller must be mapped.</source>
@@ -3132,6 +3263,20 @@ Current Binding: %s</source>
         <translation>자주 사용하는 이 영상 옵션들은 설정 완료 후에도 변경할 수 있습니다.</translation>
     </message>
     <message>
+        <source>No BIOS Image Found</source>
+        <comment>setup_wizard_no_bios_title</comment>
+        <translation>BIOS 이미지 없음</translation>
+    </message>
+    <message>
+        <source>No BIOS images were found. DuckStation WILL NOT be able to run games without a BIOS image.
+
+Are you sure you wish to continue without selecting a BIOS image?</source>
+        <comment>setup_wizard_no_bios_message</comment>
+        <translation>바이오스 이미지를 찾을 수 없습니다. DuckStation은 바이오스 이미지 없이는 게임을 실행할 수 없습니다.
+
+바이오스 이미지를 선택하지 않고 계속하시겠습니까?</translation>
+    </message>
+    <message>
         <source>View Selection</source>
         <comment>setup_wizard_view_title</comment>
         <translation>보기 선택</translation>
@@ -3238,6 +3383,30 @@ Current Binding: %s</source>
         <source>Right Button</source>
         <comment>touchscreen_controller_mouse_right</comment>
         <translation>오른쪽 버튼</translation>
+    </message>
+    <message>
+        <source>Update Notes</source>
+        <comment>legacy_settings_migration_title</comment>
+        <translation>업데이트 안내</translation>
+    </message>
+    <message>
+        <source>This DuckStation update includes a new user interface. Your settings, controller bindings, game folders and achievements login have been carried over from the previous version.
+
+Your touchscreen controller layout was also converted, but the new controller is laid out differently, so some buttons may need adjusting. Some other settings could not be carried over and have been reset to their defaults. Please review your settings, and change any that are no longer set the way you want.</source>
+        <comment>legacy_settings_migration_message</comment>
+        <translation>이번 DuckStation 업데이트에는 새로운 사용자 인터페이스가 포함되어 있습니다. 이전 버전의 설정, 컨트롤러 버튼 할당, 게임 폴더와 RetroAchievements 로그인 상태는 그대로 유지됩니다.
+
+터치스크린 컨트롤러 레이아웃도 변환되었습니다. 새 컨트롤러는 배치가 다르므로 일부 버튼의 위치를 조정해야 할 수 있습니다. 옮길 수 없었던 일부 설정은 기본값으로 초기화되었습니다. 설정을 확인하고 원하는 값과 다른 항목을 변경하세요.</translation>
+    </message>
+    <message>
+        <source>No games match the selected filter.</source>
+        <comment>game_list_filter_no_matches</comment>
+        <translation>선택한 필터에 맞는 게임이 없습니다.</translation>
+    </message>
+    <message>
+        <source>No matching games.</source>
+        <comment>game_list_search_no_matches</comment>
+        <translation>검색 조건에 맞는 게임이 없습니다.</translation>
     </message>
     <message>
         <source>Scaling</source>
@@ -4422,22 +4591,6 @@ Current Binding: %s</source>
         <comment>achievement_unpromoted_unlock_reset</comment>
         <translation>미승격 도전 과제 달성 기록을 초기화했습니다.</translation>
     </message>
-    <message numerus="yes">
-        <source>%d leaderboards.</source>
-        <comment>leaderboard_summary_format_string</comment>
-        <extracomment>Android plural quantities: one=&quot;%d leaderboard.&quot;; other=&quot;%d leaderboards.&quot;</extracomment>
-        <translation>
-            <numerusform>순위표 %d개.</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>%d leaderboards. Scores are only submitted in hardcore mode.</source>
-        <comment>leaderboard_summary_no_submission_format_string</comment>
-        <extracomment>Android plural quantities: one=&quot;%d leaderboard. Scores are only submitted in hardcore mode.&quot;; other=&quot;%d leaderboards. Scores are only submitted in hardcore mode.&quot;</extracomment>
-        <translation>
-            <numerusform>순위표 %d개. 점수는 하드코어 모드에서만 제출됩니다.</numerusform>
-        </translation>
-    </message>
     <message>
         <source>%1$s · %2$s of %3$s</source>
         <comment>leaderboard_standing_format_string</comment>
@@ -4559,11 +4712,6 @@ Current Binding: %s</source>
         <translation>터치스크린 컨트롤러 표시</translation>
     </message>
     <message>
-        <source>Chooses when the touchscreen controller is shown.</source>
-        <comment>settings_summary_show_touchscreen_controller</comment>
-        <translation>터치스크린 컨트롤러를 표시할 시점을 선택합니다.</translation>
-    </message>
-    <message>
         <source>Never</source>
         <comment>touchscreen_controller_show_never</comment>
         <translation>표시하지 않음</translation>
@@ -4582,11 +4730,6 @@ Current Binding: %s</source>
         <source>Always</source>
         <comment>touchscreen_controller_show_always</comment>
         <translation>항상</translation>
-    </message>
-    <message>
-        <source>Game Specific Settings</source>
-        <comment>input_settings_game_specific</comment>
-        <translation>게임별 설정</translation>
     </message>
     <message>
         <source>Settings are unavailable for this game.</source>
@@ -5628,19 +5771,9 @@ Additional border overlays can be added in
         <translation>외곽선 오버레이</translation>
     </message>
     <message>
-        <source>Patches Unavailable</source>
-        <comment>game_properties_patches_unavailable</comment>
-        <translation>패치 사용 불가</translation>
-    </message>
-    <message>
         <source>No patches are available for this game.</source>
         <comment>game_properties_patches_unavailable_summary</comment>
         <translation>이 게임에 사용할 수 있는 패치가 없습니다.</translation>
-    </message>
-    <message>
-        <source>Patch Codes Unavailable</source>
-        <comment>game_properties_patch_codes_unavailable</comment>
-        <translation>패치 코드 사용 불가</translation>
     </message>
     <message>
         <source>No patch codes are available for this game.</source>
@@ -7174,16 +7307,6 @@ bin 형식의 멀티트랙 게임을 시작하려면 큐 시트(.cue)가 필요�
         <source>%1$d of %2$d unpromoted</source>
         <comment>achievement_summary_unpromoted_format_string</comment>
         <translation>미승격 도전 과제 %2$d개 중 %1$d개</translation>
-    </message>
-    <message>
-        <source>Game Specific Controller Settings</source>
-        <comment>input_settings_game_specific_input</comment>
-        <translation>게임별 컨트롤러 설정</translation>
-    </message>
-    <message>
-        <source>Uses separate controller settings for this game instead of the global settings.</source>
-        <comment>input_settings_game_specific_summary</comment>
-        <translation>전역 설정 대신 이 게임에 별도의 컨트롤러 설정을 사용합니다.</translation>
     </message>
     <message>
         <source>Copy %s to…</source>
@@ -11591,6 +11714,15 @@ All bindings and configuration will be lost. You cannot undo this action.</sourc
     <message>
         <source>JogCon</source>
         <translation>JogCon</translation>
+    </message>
+</context>
+<context>
+    <name>CoreAudioStream</name>
+    <message>
+        <source>Failed to load SoundTouch, audio stretching is disabled:
+{}</source>
+        <translation>SoundTouch를 불러오지 못해 오디오 시간 스트레칭이 비활성화되었습니다.
+{}</translation>
     </message>
 </context>
 <context>
@@ -18662,6 +18794,14 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <source>Enables idle fast forwarding and idle timeout scaling when enabled.</source>
         <translation>활성화하면 유휴 루프 빨리 감기와 유휴 대기 시간 조정 기능을 사용합니다.</translation>
+    </message>
+    <message>
+        <source>Enables Immediate Key On/Off</source>
+        <translation>보이스 즉시 켜기/끄기 활성화</translation>
+    </message>
+    <message>
+        <source>Starts and stops SPU voices immediately when enabled, which can fix missing sounds when overclocking.</source>
+        <translation>활성화하면 SPU 보이스를 즉시 시작하거나 중지합니다. 오버클럭 시 소리가 나지 않는 문제를 해결할 수 있습니다.</translation>
     </message>
     <message>
         <source>Only one of these patches can be enabled at a time. Enabling this patch disables the others.</source>
@@ -27776,6 +27916,10 @@ You must save to a memory card and reset the game to clear any effects.</source>
         <translation>&apos;기존 MDEC 루틴 사용&apos;이 비활성화되었습니다.</translation>
     </message>
     <message>
+        <source>SPU immediate key on/off disabled.</source>
+        <translation>SPU 보이스 즉시 켜기/끄기가 비활성화되었습니다.</translation>
+    </message>
+    <message>
         <source>PIO device removed.</source>
         <translation>PIO 장치가 제거되었습니다.</translation>
     </message>
@@ -27798,6 +27942,10 @@ You must save to a memory card and reset the game to clear any effects.</source>
     <message>
         <source>PGXP Geometry Tolerance is not set to default. This may cause rendering errors.</source>
         <translation>PGXP 지오메트리 허용 오차가 기본값으로 설정되어 있지 않습니다. 렌더링 오류가 발생할 수 있습니다.</translation>
+    </message>
+    <message>
+        <source>SPU immediate key on/off is enabled. This may break sound in some games.</source>
+        <translation>SPU 보이스 즉시 켜기/끄기가 활성화되었습니다. 일부 게임에서는 소리가 제대로 나지 않을 수 있습니다.</translation>
     </message>
     <message>
         <source>CD-ROM SubQ Skew is enabled. This will break games.</source>

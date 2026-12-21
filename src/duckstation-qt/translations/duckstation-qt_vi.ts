@@ -1078,6 +1078,10 @@ Phiên này sẽ bắt đầu ở chế độ ngoại tuyến.</translation>
         <translation>Tự động bật bản vá</translation>
     </message>
     <message>
+        <source>SPU Immediate Key On/Off</source>
+        <translation>Bật/tắt tức thời các kênh âm thanh SPU</translation>
+    </message>
+    <message>
         <source>CD-ROM Emulation</source>
         <translation>Mô phỏng CD-ROM</translation>
     </message>
@@ -1226,6 +1230,10 @@ Phiên này sẽ bắt đầu ở chế độ ngoại tuyến.</translation>
     <message>
         <source>Checked</source>
         <translation>Đã chọn</translation>
+    </message>
+    <message>
+        <source>Starts and stops voices as soon as the game requests it, instead of on the next audio sample. Can fix missing or stuck sounds when overclocking, but may break sound in other games.</source>
+        <translation>Bắt đầu và dừng từng kênh âm thanh ngay khi trò chơi yêu cầu, không đợi đến mẫu âm thanh tiếp theo. Có thể khắc phục tình trạng mất tiếng hoặc âm thanh phát mãi khi ép xung, nhưng có thể gây lỗi âm thanh trong các trò chơi khác.</translation>
     </message>
     <message>
         <source>Allows booting libcrypt-protected games without the required subchannel data, such as an SBI file. These games will not run correctly.</source>
@@ -2466,6 +2474,11 @@ Nút gán hiện tại: %s</translation>
         <translation>Đường dẫn loại trừ</translation>
     </message>
     <message>
+        <source>No game folders have been added. Tap the + button to add a folder containing your games.</source>
+        <comment>game_folders_empty</comment>
+        <translation>Chưa có thư mục trò chơi nào được thêm. Hãy chạm vào nút + để thêm thư mục chứa trò chơi của bạn.</translation>
+    </message>
+    <message>
         <source>No games have been excluded.</source>
         <comment>game_folders_excluded_empty</comment>
         <translation>Chưa có trò chơi nào bị loại trừ.</translation>
@@ -3096,6 +3109,19 @@ Nút gán hiện tại: %s</translation>
         <comment>achievement_unpinned_from_osd</comment>
         <translation>Đã bỏ ghim %1$s khỏi OSD.</translation>
     </message>
+    <message numerus="yes">
+        <source>%d leaderboards</source>
+        <comment>leaderboard_summary_format_string</comment>
+        <extracomment>Android plural quantities: one=&quot;%d leaderboard&quot;; other=&quot;%d leaderboards&quot;</extracomment>
+        <translation>
+            <numerusform>%d bảng xếp hạng</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Scores are only submitted in hardcore mode.</source>
+        <comment>leaderboard_hardcore_only_warning</comment>
+        <translation>Điểm chỉ được gửi trong chế độ Hardcore.</translation>
+    </message>
     <message>
         <source>No entries found.</source>
         <comment>leaderboard_no_entries</comment>
@@ -3265,21 +3291,6 @@ Nút gán hiện tại: %s</translation>
         <source>Controller settings initialized with global settings.</source>
         <comment>input_settings_store_initialized</comment>
         <translation>Đã khởi tạo cài đặt tay cầm từ cài đặt chung.</translation>
-    </message>
-    <message>
-        <source>Game Specific Settings</source>
-        <comment>input_settings_game_specific</comment>
-        <translation>Cài đặt riêng cho trò chơi</translation>
-    </message>
-    <message>
-        <source>Game Specific Controller Settings</source>
-        <comment>input_settings_game_specific_input</comment>
-        <translation>Cài đặt tay cầm riêng cho trò chơi</translation>
-    </message>
-    <message>
-        <source>Uses separate controller settings for this game instead of the global settings.</source>
-        <comment>input_settings_game_specific_summary</comment>
-        <translation>Dùng cài đặt tay cầm riêng cho trò chơi này thay cho cài đặt chung.</translation>
     </message>
     <message>
         <source>Settings are unavailable for this game.</source>
@@ -3673,11 +3684,6 @@ Nút gán hiện tại: %s</translation>
         <source>Show Touchscreen Controller</source>
         <comment>settings_show_touchscreen_controller</comment>
         <translation>Hiển thị tay cầm cảm ứng</translation>
-    </message>
-    <message>
-        <source>Chooses when the touchscreen controller is shown.</source>
-        <comment>settings_summary_show_touchscreen_controller</comment>
-        <translation>Chọn thời điểm hiển thị tay cầm cảm ứng.</translation>
     </message>
     <message>
         <source>Never</source>
@@ -5073,19 +5079,9 @@ Có thể thêm lớp phủ viền tại
         <translation>Lớp phủ viền</translation>
     </message>
     <message>
-        <source>Patches Unavailable</source>
-        <comment>game_properties_patches_unavailable</comment>
-        <translation>Không có bản vá</translation>
-    </message>
-    <message>
         <source>No patches are available for this game.</source>
         <comment>game_properties_patches_unavailable_summary</comment>
         <translation>Không có bản vá cho trò chơi này.</translation>
-    </message>
-    <message>
-        <source>Patch Codes Unavailable</source>
-        <comment>game_properties_patch_codes_unavailable</comment>
-        <translation>Không có mã vá</translation>
     </message>
     <message>
         <source>No patch codes are available for this game.</source>
@@ -6233,22 +6229,6 @@ Trò chơi nhiều rãnh ở định dạng bin cần có tệp mô tả rãnh (
         <comment>achievement_rarity_short_format_string</comment>
         <translation>%1$s người chơi</translation>
     </message>
-    <message numerus="yes">
-        <source>%d leaderboards.</source>
-        <comment>leaderboard_summary_format_string</comment>
-        <extracomment>Android plural quantities: one=&quot;%d leaderboard.&quot;; other=&quot;%d leaderboards.&quot;</extracomment>
-        <translation>
-            <numerusform>%d bảng xếp hạng.</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>%d leaderboards. Scores are only submitted in hardcore mode.</source>
-        <comment>leaderboard_summary_no_submission_format_string</comment>
-        <extracomment>Android plural quantities: one=&quot;%d leaderboard. Scores are only submitted in hardcore mode.&quot;; other=&quot;%d leaderboards. Scores are only submitted in hardcore mode.&quot;</extracomment>
-        <translation>
-            <numerusform>%d bảng xếp hạng. Điểm số chỉ được gửi trong chế độ Hardcore.</numerusform>
-        </translation>
-    </message>
     <message>
         <source>%1$s · %2$s of %3$s</source>
         <comment>leaderboard_standing_format_string</comment>
@@ -6278,6 +6258,111 @@ Trò chơi nhiều rãnh ở định dạng bin cần có tệp mô tả rãnh (
         <source>Move Screen</source>
         <comment>touchscreen_controller_move_screen</comment>
         <translation>Di chuyển màn hình</translation>
+    </message>
+    <message>
+        <source>Selects when the touchscreen controller is shown.</source>
+        <comment>settings_summary_show_touchscreen_controller</comment>
+        <translation>Chọn thời điểm hiển thị tay cầm cảm ứng.</translation>
+    </message>
+    <message>
+        <source>Controller Settings</source>
+        <comment>input_settings_source</comment>
+        <translation>Cài đặt tay cầm</translation>
+    </message>
+    <message>
+        <source>Selects whether this game uses the global controller settings, its own settings, or an input profile.</source>
+        <comment>input_settings_source_summary</comment>
+        <translation>Chọn dùng cài đặt tay cầm chung, cài đặt riêng của trò chơi hay một hồ sơ đầu vào.</translation>
+    </message>
+    <message>
+        <source>Global</source>
+        <comment>input_settings_source_global</comment>
+        <translation>Chung</translation>
+    </message>
+    <message>
+        <source>Game Specific</source>
+        <comment>input_settings_source_game_specific</comment>
+        <translation>Riêng cho trò chơi</translation>
+    </message>
+    <message>
+        <source>Profile: %s</source>
+        <comment>input_settings_source_profile</comment>
+        <translation>Hồ sơ: %s</translation>
+    </message>
+    <message>
+        <source>Load Profile</source>
+        <comment>input_profile_load</comment>
+        <translation>Nạp hồ sơ</translation>
+    </message>
+    <message>
+        <source>Save Profile</source>
+        <comment>input_profile_save</comment>
+        <translation>Lưu hồ sơ</translation>
+    </message>
+    <message>
+        <source>Delete Profile</source>
+        <comment>input_profile_delete</comment>
+        <translation>Xóa hồ sơ</translation>
+    </message>
+    <message>
+        <source>Create New…</source>
+        <comment>input_profile_create_new</comment>
+        <translation>Tạo hồ sơ mới…</translation>
+    </message>
+    <message>
+        <source>Input Profile Name</source>
+        <comment>input_profile_name</comment>
+        <translation>Tên hồ sơ đầu vào</translation>
+    </message>
+    <message>
+        <source>No input profiles available.</source>
+        <comment>input_profile_none_available</comment>
+        <translation>Không có hồ sơ đầu vào nào khả dụng.</translation>
+    </message>
+    <message>
+        <source>Loading input profile &apos;%s&apos; will overwrite the current bindings and touchscreen layout. Do you want to continue?</source>
+        <comment>input_profile_load_confirm</comment>
+        <translation>Nạp hồ sơ đầu vào “%s” sẽ ghi đè các thiết lập gán nút và bố cục tay cầm cảm ứng hiện tại. Bạn có muốn tiếp tục không?</translation>
+    </message>
+    <message>
+        <source>Delete input profile &apos;%s&apos;? Games using it will fall back to the global controller settings.</source>
+        <comment>input_profile_delete_confirm</comment>
+        <translation>Bạn có muốn xóa hồ sơ đầu vào “%s” không? Các trò chơi đang dùng hồ sơ này sẽ quay về cài đặt tay cầm chung.</translation>
+    </message>
+    <message>
+        <source>&apos;%s&apos; is not a valid profile name.</source>
+        <comment>input_profile_invalid_name</comment>
+        <translation>“%s” không phải là tên hồ sơ hợp lệ.</translation>
+    </message>
+    <message>
+        <source>Input profile &apos;%s&apos; loaded.</source>
+        <comment>input_profile_loaded</comment>
+        <translation>Đã nạp hồ sơ đầu vào “%s”.</translation>
+    </message>
+    <message>
+        <source>Failed to load input profile &apos;%s&apos;.</source>
+        <comment>input_profile_load_failed</comment>
+        <translation>Không thể nạp hồ sơ đầu vào “%s”.</translation>
+    </message>
+    <message>
+        <source>Input profile &apos;%s&apos; saved.</source>
+        <comment>input_profile_saved</comment>
+        <translation>Đã lưu hồ sơ đầu vào “%s”.</translation>
+    </message>
+    <message>
+        <source>Failed to save input profile &apos;%s&apos;.</source>
+        <comment>input_profile_save_failed</comment>
+        <translation>Không thể lưu hồ sơ đầu vào “%s”.</translation>
+    </message>
+    <message>
+        <source>Input profile &apos;%s&apos; deleted.</source>
+        <comment>input_profile_deleted</comment>
+        <translation>Đã xóa hồ sơ đầu vào “%s”.</translation>
+    </message>
+    <message>
+        <source>Failed to delete input profile &apos;%s&apos;.</source>
+        <comment>input_profile_delete_failed</comment>
+        <translation>Không thể xóa hồ sơ đầu vào “%s”.</translation>
     </message>
     <message>
         <source>Now</source>
@@ -6461,6 +6546,20 @@ Trò chơi nhiều rãnh ở định dạng bin cần có tệp mô tả rãnh (
         <translation>Đang ghi. Nhập chuỗi bằng tay cầm hoặc bàn phím, sau đó chạm vào “Dừng ghi”. Thao tác trên màn hình cảm ứng không được ghi lại.</translation>
     </message>
     <message>
+        <source>No BIOS Image Found</source>
+        <comment>setup_wizard_no_bios_title</comment>
+        <translation>Không tìm thấy ảnh BIOS</translation>
+    </message>
+    <message>
+        <source>No BIOS images were found. DuckStation WILL NOT be able to run games without a BIOS image.
+
+Are you sure you wish to continue without selecting a BIOS image?</source>
+        <comment>setup_wizard_no_bios_message</comment>
+        <translation>Không tìm thấy ảnh BIOS nào. DuckStation sẽ KHÔNG THỂ chạy trò chơi nếu không có ảnh BIOS.
+
+Bạn có chắc muốn tiếp tục mà không chọn ảnh BIOS không?</translation>
+    </message>
+    <message>
         <source>Swiping outside the controls moves the right stick. With Floating Left Stick on, only the right half of the screen does.</source>
         <comment>settings_summary_bind_to_right_stick</comment>
         <translation>Vuốt bên ngoài các nút điều khiển để di chuyển cần phải. Khi bật Cần trái nổi, thao tác này chỉ hoạt động ở nửa bên phải màn hình.</translation>
@@ -6574,6 +6673,30 @@ Trò chơi nhiều rãnh ở định dạng bin cần có tệp mô tả rãnh (
         <source>Macro 8</source>
         <comment>touchscreen_controller_macro_8</comment>
         <translation>Macro 8</translation>
+    </message>
+    <message>
+        <source>Update Notes</source>
+        <comment>legacy_settings_migration_title</comment>
+        <translation>Ghi chú cập nhật</translation>
+    </message>
+    <message>
+        <source>This DuckStation update includes a new user interface. Your settings, controller bindings, game folders and achievements login have been carried over from the previous version.
+
+Your touchscreen controller layout was also converted, but the new controller is laid out differently, so some buttons may need adjusting. Some other settings could not be carried over and have been reset to their defaults. Please review your settings, and change any that are no longer set the way you want.</source>
+        <comment>legacy_settings_migration_message</comment>
+        <translation>Bản cập nhật DuckStation này có giao diện người dùng mới. Các cài đặt, thiết lập gán nút tay cầm, thư mục trò chơi và phiên đăng nhập RetroAchievements của bạn đã được chuyển từ phiên bản trước.
+
+Bố cục tay cầm cảm ứng cũng đã được chuyển đổi. Do cách bố trí tay cầm mới khác trước, bạn có thể cần chỉnh lại vị trí một số nút. Một số cài đặt khác không thể chuyển sang và đã được đặt lại về mặc định. Hãy kiểm tra các cài đặt và sửa những mục không còn phù hợp với lựa chọn của bạn.</translation>
+    </message>
+    <message>
+        <source>No games match the selected filter.</source>
+        <comment>game_list_filter_no_matches</comment>
+        <translation>Không có trò chơi nào khớp với bộ lọc đã chọn.</translation>
+    </message>
+    <message>
+        <source>No matching games.</source>
+        <comment>game_list_search_no_matches</comment>
+        <translation>Không có trò chơi nào khớp với nội dung tìm kiếm.</translation>
     </message>
     <message>
         <source>DuckStation can automatically download covers for games which do not currently have a cover set. Depending on your jurisdiction, game covers may be copyrighted. You are only authorized to use this tool with your own servers and images, we do not provide any.</source>
@@ -11579,6 +11702,15 @@ Mọi nút gán và cấu hình sẽ bị mất. Bạn không thể hoàn tác t
     <message>
         <source>Mouse</source>
         <translation>Chuột</translation>
+    </message>
+</context>
+<context>
+    <name>CoreAudioStream</name>
+    <message>
+        <source>Failed to load SoundTouch, audio stretching is disabled:
+{}</source>
+        <translation>Không thể nạp SoundTouch. Tính năng co giãn thời gian âm thanh đã bị tắt:
+{}</translation>
     </message>
 </context>
 <context>
@@ -18616,6 +18748,14 @@ Quét đệ quy mất nhiều thời gian hơn nhưng sẽ phát hiện tệp tr
     <message>
         <source>Enables idle fast forwarding and idle timeout scaling when enabled.</source>
         <translation>Khi bật, hệ thống tua nhanh vòng lặp chờ và điều chỉnh thời gian chờ khoảng trống quét dọc.</translation>
+    </message>
+    <message>
+        <source>Enables Immediate Key On/Off</source>
+        <translation>Cho phép bật/tắt tức thời các kênh âm thanh</translation>
+    </message>
+    <message>
+        <source>Starts and stops SPU voices immediately when enabled, which can fix missing sounds when overclocking.</source>
+        <translation>Khi bật tùy chọn này, các kênh âm thanh SPU bắt đầu và dừng ngay lập tức, có thể khắc phục tình trạng mất tiếng khi ép xung.</translation>
     </message>
     <message>
         <source>Only one of these patches can be enabled at a time. Enabling this patch disables the others.</source>
@@ -27736,6 +27876,10 @@ Bạn phải lưu vào thẻ nhớ và đặt lại trò chơi để xóa mọi 
         <translation>Đã tắt dùng quy trình MDEC cũ.</translation>
     </message>
     <message>
+        <source>SPU immediate key on/off disabled.</source>
+        <translation>Đã tắt tính năng bật/tắt tức thời các kênh âm thanh SPU.</translation>
+    </message>
+    <message>
         <source>PIO device removed.</source>
         <translation>Đã gỡ thiết bị PIO.</translation>
     </message>
@@ -27794,6 +27938,10 @@ Bạn phải lưu vào thẻ nhớ và đặt lại trò chơi để xóa mọi 
     <message>
         <source>Cached interpreter is being used, this may be incompatible with some games.</source>
         <translation>Đang dùng trình thông dịch có bộ nhớ đệm, có thể không tương thích với một số trò chơi.</translation>
+    </message>
+    <message>
+        <source>SPU immediate key on/off is enabled. This may break sound in some games.</source>
+        <translation>Đã bật tính năng bật/tắt tức thời các kênh âm thanh SPU. Tùy chọn này có thể gây lỗi âm thanh trong một số trò chơi.</translation>
     </message>
     <message>
         <source>Texture cache is enabled. This feature is experimental, some games may not render correctly.</source>

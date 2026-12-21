@@ -1116,6 +1116,10 @@ Sesi ini akan dimulai dalam mode offline.</translation>
         <translation>Dicentang</translation>
     </message>
     <message>
+        <source>Starts and stops voices as soon as the game requests it, instead of on the next audio sample. Can fix missing or stuck sounds when overclocking, but may break sound in other games.</source>
+        <translation>Memulai dan menghentikan kanal suara segera setelah diminta oleh gim, tanpa menunggu sampel audio berikutnya. Ini dapat mengatasi suara yang tidak terdengar atau terus berbunyi saat overclocking, tetapi dapat menimbulkan masalah audio di gim lain.</translation>
+    </message>
+    <message>
         <source>Allows booting libcrypt-protected games without the required subchannel data, such as an SBI file. These games will not run correctly.</source>
         <translation>Mengizinkan game yang dilindungi libcrypt untuk dimulai tanpa data subkanal yang diperlukan, seperti berkas SBI. Game tersebut tidak akan berjalan dengan benar.</translation>
     </message>
@@ -1214,6 +1218,10 @@ Sesi ini akan dimulai dalam mode offline.</translation>
     <message>
         <source>Pause On Start</source>
         <translation>Jeda Saat Mulai</translation>
+    </message>
+    <message>
+        <source>SPU Immediate Key On/Off</source>
+        <translation>Mulai dan Hentikan Kanal Suara SPU Seketika</translation>
     </message>
     <message>
         <source>Physical Disc Drive Speed:</source>
@@ -2141,6 +2149,11 @@ Pemetaan Saat Ini: %s</translation>
         <translation>Hapus Folder</translation>
     </message>
     <message>
+        <source>No game folders have been added. Tap the + button to add a folder containing your games.</source>
+        <comment>game_folders_empty</comment>
+        <translation>Belum ada folder game yang ditambahkan. Ketuk tombol + untuk menambahkan folder yang berisi game Anda.</translation>
+    </message>
+    <message>
         <source>Global Settings</source>
         <comment>settings_category_global</comment>
         <translation>Pengaturan Global</translation>
@@ -2408,6 +2421,19 @@ Pemetaan Saat Ini: %s</translation>
         <comment>achievement_unpinned_from_osd</comment>
         <translation>Sematan %1$s dilepas dari OSD.</translation>
     </message>
+    <message numerus="yes">
+        <source>%d leaderboards</source>
+        <comment>leaderboard_summary_format_string</comment>
+        <extracomment>Android plural quantities: one=&quot;%d leaderboard&quot;; other=&quot;%d leaderboards&quot;</extracomment>
+        <translation>
+            <numerusform>%d papan peringkat</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Scores are only submitted in hardcore mode.</source>
+        <comment>leaderboard_hardcore_only_warning</comment>
+        <translation>Skor hanya dikirim dalam Mode Hardcore.</translation>
+    </message>
     <message>
         <source>No entries found.</source>
         <comment>leaderboard_no_entries</comment>
@@ -2544,9 +2570,114 @@ Pemetaan Saat Ini: %s</translation>
         <translation>Aktifkan Kontroler Layar Sentuh</translation>
     </message>
     <message>
+        <source>Selects when the touchscreen controller is shown.</source>
+        <comment>settings_summary_show_touchscreen_controller</comment>
+        <translation>Menentukan kapan kontroler layar sentuh ditampilkan.</translation>
+    </message>
+    <message>
         <source>Controller settings initialized with global settings.</source>
         <comment>input_settings_store_initialized</comment>
         <translation>Pengaturan kontroler diinisialisasi dengan pengaturan global.</translation>
+    </message>
+    <message>
+        <source>Controller Settings</source>
+        <comment>input_settings_source</comment>
+        <translation>Pengaturan Kontroler</translation>
+    </message>
+    <message>
+        <source>Selects whether this game uses the global controller settings, its own settings, or an input profile.</source>
+        <comment>input_settings_source_summary</comment>
+        <translation>Menentukan apakah game ini menggunakan pengaturan kontroler global, pengaturannya sendiri, atau profil input.</translation>
+    </message>
+    <message>
+        <source>Global</source>
+        <comment>input_settings_source_global</comment>
+        <translation>Global</translation>
+    </message>
+    <message>
+        <source>Game Specific</source>
+        <comment>input_settings_source_game_specific</comment>
+        <translation>Khusus Game</translation>
+    </message>
+    <message>
+        <source>Profile: %s</source>
+        <comment>input_settings_source_profile</comment>
+        <translation>Profil: %s</translation>
+    </message>
+    <message>
+        <source>Load Profile</source>
+        <comment>input_profile_load</comment>
+        <translation>Muat Profil</translation>
+    </message>
+    <message>
+        <source>Save Profile</source>
+        <comment>input_profile_save</comment>
+        <translation>Simpan Profil</translation>
+    </message>
+    <message>
+        <source>Delete Profile</source>
+        <comment>input_profile_delete</comment>
+        <translation>Hapus Profil</translation>
+    </message>
+    <message>
+        <source>Create New…</source>
+        <comment>input_profile_create_new</comment>
+        <translation>Buat Profil Baru…</translation>
+    </message>
+    <message>
+        <source>Input Profile Name</source>
+        <comment>input_profile_name</comment>
+        <translation>Nama Profil Input</translation>
+    </message>
+    <message>
+        <source>No input profiles available.</source>
+        <comment>input_profile_none_available</comment>
+        <translation>Tidak ada profil input yang tersedia.</translation>
+    </message>
+    <message>
+        <source>Loading input profile &apos;%s&apos; will overwrite the current bindings and touchscreen layout. Do you want to continue?</source>
+        <comment>input_profile_load_confirm</comment>
+        <translation>Memuat profil input “%s” akan menimpa pemetaan tombol dan tata letak kontroler layar sentuh saat ini. Ingin melanjutkan?</translation>
+    </message>
+    <message>
+        <source>Delete input profile &apos;%s&apos;? Games using it will fall back to the global controller settings.</source>
+        <comment>input_profile_delete_confirm</comment>
+        <translation>Hapus profil input “%s”? Game yang menggunakannya akan kembali menggunakan pengaturan kontroler global.</translation>
+    </message>
+    <message>
+        <source>&apos;%s&apos; is not a valid profile name.</source>
+        <comment>input_profile_invalid_name</comment>
+        <translation>“%s” bukan nama profil yang valid.</translation>
+    </message>
+    <message>
+        <source>Input profile &apos;%s&apos; loaded.</source>
+        <comment>input_profile_loaded</comment>
+        <translation>Profil input “%s” dimuat.</translation>
+    </message>
+    <message>
+        <source>Failed to load input profile &apos;%s&apos;.</source>
+        <comment>input_profile_load_failed</comment>
+        <translation>Gagal memuat profil input “%s”.</translation>
+    </message>
+    <message>
+        <source>Input profile &apos;%s&apos; saved.</source>
+        <comment>input_profile_saved</comment>
+        <translation>Profil input “%s” disimpan.</translation>
+    </message>
+    <message>
+        <source>Failed to save input profile &apos;%s&apos;.</source>
+        <comment>input_profile_save_failed</comment>
+        <translation>Gagal menyimpan profil input “%s”.</translation>
+    </message>
+    <message>
+        <source>Input profile &apos;%s&apos; deleted.</source>
+        <comment>input_profile_deleted</comment>
+        <translation>Profil input “%s” dihapus.</translation>
+    </message>
+    <message>
+        <source>Failed to delete input profile &apos;%s&apos;.</source>
+        <comment>input_profile_delete_failed</comment>
+        <translation>Gagal menghapus profil input “%s”.</translation>
     </message>
     <message>
         <source>If the touchscreen controller is not used, an external controller must be mapped.</source>
@@ -3126,6 +3257,20 @@ Pemetaan Saat Ini: %s</translation>
         <translation>Opsi video yang umum digunakan ini dapat diubah lagi setelah penyiapan.</translation>
     </message>
     <message>
+        <source>No BIOS Image Found</source>
+        <comment>setup_wizard_no_bios_title</comment>
+        <translation>Citra BIOS Tidak Ditemukan</translation>
+    </message>
+    <message>
+        <source>No BIOS images were found. DuckStation WILL NOT be able to run games without a BIOS image.
+
+Are you sure you wish to continue without selecting a BIOS image?</source>
+        <comment>setup_wizard_no_bios_message</comment>
+        <translation>Tidak ada citra BIOS yang ditemukan. DuckStation TIDAK AKAN dapat menjalankan game tanpa citra BIOS.
+
+Apakah Anda yakin ingin melanjutkan tanpa memilih citra BIOS?</translation>
+    </message>
+    <message>
         <source>View Selection</source>
         <comment>setup_wizard_view_title</comment>
         <translation>Pemilihan Tampilan</translation>
@@ -3232,6 +3377,30 @@ Pemetaan Saat Ini: %s</translation>
         <source>Right Button</source>
         <comment>touchscreen_controller_mouse_right</comment>
         <translation>Tombol Kanan</translation>
+    </message>
+    <message>
+        <source>Update Notes</source>
+        <comment>legacy_settings_migration_title</comment>
+        <translation>Catatan Pembaruan</translation>
+    </message>
+    <message>
+        <source>This DuckStation update includes a new user interface. Your settings, controller bindings, game folders and achievements login have been carried over from the previous version.
+
+Your touchscreen controller layout was also converted, but the new controller is laid out differently, so some buttons may need adjusting. Some other settings could not be carried over and have been reset to their defaults. Please review your settings, and change any that are no longer set the way you want.</source>
+        <comment>legacy_settings_migration_message</comment>
+        <translation>Pembaruan DuckStation ini menghadirkan antarmuka baru. Pengaturan, pemetaan tombol kontroler, folder game, dan login ke layanan pencapaian telah dipindahkan dari versi sebelumnya.
+
+Tata letak kontroler layar sentuh Anda juga telah dikonversi. Karena susunan kontroler baru berbeda, beberapa tombol mungkin perlu dipindahkan. Beberapa pengaturan lain tidak dapat dipindahkan dan telah dikembalikan ke nilai bawaan. Periksa pengaturan Anda dan ubah yang sudah tidak sesuai dengan preferensi Anda.</translation>
+    </message>
+    <message>
+        <source>No games match the selected filter.</source>
+        <comment>game_list_filter_no_matches</comment>
+        <translation>Tidak ada game yang sesuai dengan filter yang dipilih.</translation>
+    </message>
+    <message>
+        <source>No matching games.</source>
+        <comment>game_list_search_no_matches</comment>
+        <translation>Tidak ada game yang sesuai dengan pencarian.</translation>
     </message>
     <message>
         <source>Scaling</source>
@@ -4416,22 +4585,6 @@ Pemetaan Saat Ini: %s</translation>
         <comment>achievement_unpromoted_unlock_reset</comment>
         <translation>Status pencapaian yang terbuka dan belum dipromosikan telah diatur ulang.</translation>
     </message>
-    <message numerus="yes">
-        <source>%d leaderboards.</source>
-        <comment>leaderboard_summary_format_string</comment>
-        <extracomment>Android plural quantities: one=&quot;%d leaderboard.&quot;; other=&quot;%d leaderboards.&quot;</extracomment>
-        <translation>
-            <numerusform>%d papan peringkat.</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>%d leaderboards. Scores are only submitted in hardcore mode.</source>
-        <comment>leaderboard_summary_no_submission_format_string</comment>
-        <extracomment>Android plural quantities: one=&quot;%d leaderboard. Scores are only submitted in hardcore mode.&quot;; other=&quot;%d leaderboards. Scores are only submitted in hardcore mode.&quot;</extracomment>
-        <translation>
-            <numerusform>%d papan peringkat. Skor hanya dikirim dalam mode Hardcore.</numerusform>
-        </translation>
-    </message>
     <message>
         <source>%1$s · %2$s of %3$s</source>
         <comment>leaderboard_standing_format_string</comment>
@@ -4553,11 +4706,6 @@ Pemetaan Saat Ini: %s</translation>
         <translation>Tampilkan Kontroler Layar Sentuh</translation>
     </message>
     <message>
-        <source>Chooses when the touchscreen controller is shown.</source>
-        <comment>settings_summary_show_touchscreen_controller</comment>
-        <translation>Menentukan kapan kontroler layar sentuh ditampilkan.</translation>
-    </message>
-    <message>
         <source>Never</source>
         <comment>touchscreen_controller_show_never</comment>
         <translation>Tidak Pernah</translation>
@@ -4576,11 +4724,6 @@ Pemetaan Saat Ini: %s</translation>
         <source>Always</source>
         <comment>touchscreen_controller_show_always</comment>
         <translation>Selalu</translation>
-    </message>
-    <message>
-        <source>Game Specific Settings</source>
-        <comment>input_settings_game_specific</comment>
-        <translation>Pengaturan Khusus Game</translation>
     </message>
     <message>
         <source>Settings are unavailable for this game.</source>
@@ -5622,19 +5765,9 @@ Hamparan bingkai tambahan dapat ditambahkan di
         <translation>Hamparan Bingkai</translation>
     </message>
     <message>
-        <source>Patches Unavailable</source>
-        <comment>game_properties_patches_unavailable</comment>
-        <translation>Patch Tidak Tersedia</translation>
-    </message>
-    <message>
         <source>No patches are available for this game.</source>
         <comment>game_properties_patches_unavailable_summary</comment>
         <translation>Tidak ada patch yang tersedia untuk game ini.</translation>
-    </message>
-    <message>
-        <source>Patch Codes Unavailable</source>
-        <comment>game_properties_patch_codes_unavailable</comment>
-        <translation>Kode Patch Tidak Tersedia</translation>
     </message>
     <message>
         <source>No patch codes are available for this game.</source>
@@ -7168,16 +7301,6 @@ Game dengan beberapa trek dalam format bin memerlukan lembar cue (.cue) agar dap
         <source>%1$d of %2$d unpromoted</source>
         <comment>achievement_summary_unpromoted_format_string</comment>
         <translation>%1$d dari %2$d pencapaian yang belum dipromosikan</translation>
-    </message>
-    <message>
-        <source>Game Specific Controller Settings</source>
-        <comment>input_settings_game_specific_input</comment>
-        <translation>Pengaturan Kontroler Khusus Game</translation>
-    </message>
-    <message>
-        <source>Uses separate controller settings for this game instead of the global settings.</source>
-        <comment>input_settings_game_specific_summary</comment>
-        <translation>Menggunakan pengaturan kontroler terpisah untuk game ini sebagai pengganti pengaturan global.</translation>
     </message>
     <message>
         <source>Copy %s to…</source>
@@ -11579,6 +11702,15 @@ Semua pemetaan dan konfigurasi akan hilang. Tindakan ini tidak dapat dibatalkan.
     <message>
         <source>Mouse</source>
         <translation>Mouse</translation>
+    </message>
+</context>
+<context>
+    <name>CoreAudioStream</name>
+    <message>
+        <source>Failed to load SoundTouch, audio stretching is disabled:
+{}</source>
+        <translation>Gagal memuat SoundTouch. Peregangan waktu audio dinonaktifkan:
+{}</translation>
     </message>
 </context>
 <context>
@@ -18616,6 +18748,14 @@ Pemindaian rekursif akan membuat proses pencarian menjadi lebih lama, namun dapa
     <message>
         <source>Enables idle fast forwarding and idle timeout scaling when enabled.</source>
         <translation>Mengaktifkan percepatan loop tunggu dan penskalaan batas waktu idle saat diaktifkan.</translation>
+    </message>
+    <message>
+        <source>Enables Immediate Key On/Off</source>
+        <translation>Mengaktifkan Mulai/Henti Kanal Suara Seketika</translation>
+    </message>
+    <message>
+        <source>Starts and stops SPU voices immediately when enabled, which can fix missing sounds when overclocking.</source>
+        <translation>Saat opsi ini aktif, kanal suara SPU langsung mulai atau berhenti sesuai perintah gim. Ini dapat mengatasi suara yang tidak terdengar saat overclocking.</translation>
     </message>
     <message>
         <source>Only one of these patches can be enabled at a time. Enabling this patch disables the others.</source>
@@ -27778,6 +27918,10 @@ Anda harus menyimpan ke kartu memori dan mengatur ulang game untuk menghapus sem
         <translation>Penggunaan rutin MDEC lama dinonaktifkan.</translation>
     </message>
     <message>
+        <source>SPU immediate key on/off disabled.</source>
+        <translation>Mulai/henti kanal suara SPU seketika dinonaktifkan.</translation>
+    </message>
+    <message>
         <source>PIO device removed.</source>
         <translation>Perangkat PIO dihapus.</translation>
     </message>
@@ -27800,6 +27944,10 @@ Anda harus menyimpan ke kartu memori dan mengatur ulang game untuk menghapus sem
     <message>
         <source>PGXP Geometry Tolerance is not set to default. This may cause rendering errors.</source>
         <translation>Toleransi Geometri PGXP tidak diatur ke bawaan. Hal ini dapat menyebabkan kesalahan rendering.</translation>
+    </message>
+    <message>
+        <source>SPU immediate key on/off is enabled. This may break sound in some games.</source>
+        <translation>Mulai/henti kanal suara SPU seketika diaktifkan. Ini dapat menimbulkan masalah audio di beberapa gim.</translation>
     </message>
     <message>
         <source>Compatibility settings are not enabled. Some games may not function correctly.</source>

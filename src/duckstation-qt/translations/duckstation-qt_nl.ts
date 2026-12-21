@@ -1112,6 +1112,10 @@ Deze sessie wordt in offlinemodus gestart.</translation>
         <translation>Pauzeren bij het starten</translation>
     </message>
     <message>
+        <source>SPU Immediate Key On/Off</source>
+        <translation>SPU-stemmen onmiddellijk starten en stoppen</translation>
+    </message>
+    <message>
         <source>Physical Disc Readahead:</source>
         <translation>Vooruitlezen bij fysieke schijven:</translation>
     </message>
@@ -1241,6 +1245,10 @@ Deze sessie wordt in offlinemodus gestart.</translation>
     <message>
         <source>Checked</source>
         <translation>Aangevinkt</translation>
+    </message>
+    <message>
+        <source>Starts and stops voices as soon as the game requests it, instead of on the next audio sample. Can fix missing or stuck sounds when overclocking, but may break sound in other games.</source>
+        <translation>Start en stopt stemmen zodra de game daarom vraagt, zonder te wachten op het volgende audiosample. Dit kan bij overklokken ontbrekende of aanhoudende geluiden verhelpen, maar in andere games geluidsproblemen veroorzaken.</translation>
     </message>
     <message>
         <source>Allows booting libcrypt-protected games without the required subchannel data, such as an SBI file. These games will not run correctly.</source>
@@ -2156,6 +2164,11 @@ Huidige toewijzing: %s</translation>
         <translation>Map verwijderen</translation>
     </message>
     <message>
+        <source>No game folders have been added. Tap the + button to add a folder containing your games.</source>
+        <comment>game_folders_empty</comment>
+        <translation>Er zijn nog geen gamemappen toegevoegd. Tik op de knop + om een map met uw games toe te voegen.</translation>
+    </message>
+    <message>
         <source>Global Settings</source>
         <comment>settings_category_global</comment>
         <translation>Globale instellingen</translation>
@@ -2424,6 +2437,20 @@ Huidige toewijzing: %s</translation>
         <comment>achievement_unpinned_from_osd</comment>
         <translation>%1$s van OSD losgemaakt.</translation>
     </message>
+    <message numerus="yes">
+        <source>%d leaderboards</source>
+        <comment>leaderboard_summary_format_string</comment>
+        <extracomment>Android plural quantities: one=&quot;%d leaderboard&quot;; other=&quot;%d leaderboards&quot;</extracomment>
+        <translation>
+            <numerusform>%d klassement</numerusform>
+            <numerusform>%d klassementen</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Scores are only submitted in hardcore mode.</source>
+        <comment>leaderboard_hardcore_only_warning</comment>
+        <translation>Scores worden alleen in de hardcoremodus verzonden.</translation>
+    </message>
     <message>
         <source>No entries found.</source>
         <comment>leaderboard_no_entries</comment>
@@ -2560,9 +2587,114 @@ Huidige toewijzing: %s</translation>
         <translation>Aanraakschermcontroller inschakelen</translation>
     </message>
     <message>
+        <source>Selects when the touchscreen controller is shown.</source>
+        <comment>settings_summary_show_touchscreen_controller</comment>
+        <translation>Bepaalt wanneer de touchscreencontroller wordt weergegeven.</translation>
+    </message>
+    <message>
         <source>Controller settings initialized with global settings.</source>
         <comment>input_settings_store_initialized</comment>
         <translation>Controllerinstellingen geïnitialiseerd met de algemene instellingen.</translation>
+    </message>
+    <message>
+        <source>Controller Settings</source>
+        <comment>input_settings_source</comment>
+        <translation>Controllerinstellingen</translation>
+    </message>
+    <message>
+        <source>Selects whether this game uses the global controller settings, its own settings, or an input profile.</source>
+        <comment>input_settings_source_summary</comment>
+        <translation>Bepaalt of deze game de algemene controllerinstellingen, eigen instellingen of een invoerprofiel gebruikt.</translation>
+    </message>
+    <message>
+        <source>Global</source>
+        <comment>input_settings_source_global</comment>
+        <translation>Algemeen</translation>
+    </message>
+    <message>
+        <source>Game Specific</source>
+        <comment>input_settings_source_game_specific</comment>
+        <translation>Gamespecifiek</translation>
+    </message>
+    <message>
+        <source>Profile: %s</source>
+        <comment>input_settings_source_profile</comment>
+        <translation>Profiel: %s</translation>
+    </message>
+    <message>
+        <source>Load Profile</source>
+        <comment>input_profile_load</comment>
+        <translation>Profiel laden</translation>
+    </message>
+    <message>
+        <source>Save Profile</source>
+        <comment>input_profile_save</comment>
+        <translation>Profiel opslaan</translation>
+    </message>
+    <message>
+        <source>Delete Profile</source>
+        <comment>input_profile_delete</comment>
+        <translation>Profiel verwijderen</translation>
+    </message>
+    <message>
+        <source>Create New…</source>
+        <comment>input_profile_create_new</comment>
+        <translation>Nieuw profiel maken…</translation>
+    </message>
+    <message>
+        <source>Input Profile Name</source>
+        <comment>input_profile_name</comment>
+        <translation>Naam van invoerprofiel</translation>
+    </message>
+    <message>
+        <source>No input profiles available.</source>
+        <comment>input_profile_none_available</comment>
+        <translation>Geen invoerprofielen beschikbaar.</translation>
+    </message>
+    <message>
+        <source>Loading input profile &apos;%s&apos; will overwrite the current bindings and touchscreen layout. Do you want to continue?</source>
+        <comment>input_profile_load_confirm</comment>
+        <translation>Als u invoerprofiel ‘%s’ laadt, worden de huidige knoptoewijzingen en de indeling van de touchscreencontroller overschreven. Wilt u doorgaan?</translation>
+    </message>
+    <message>
+        <source>Delete input profile &apos;%s&apos;? Games using it will fall back to the global controller settings.</source>
+        <comment>input_profile_delete_confirm</comment>
+        <translation>Invoerprofiel ‘%s’ verwijderen? Games die het gebruiken, vallen terug op de algemene controllerinstellingen.</translation>
+    </message>
+    <message>
+        <source>&apos;%s&apos; is not a valid profile name.</source>
+        <comment>input_profile_invalid_name</comment>
+        <translation>‘%s’ is geen geldige profielnaam.</translation>
+    </message>
+    <message>
+        <source>Input profile &apos;%s&apos; loaded.</source>
+        <comment>input_profile_loaded</comment>
+        <translation>Invoerprofiel ‘%s’ geladen.</translation>
+    </message>
+    <message>
+        <source>Failed to load input profile &apos;%s&apos;.</source>
+        <comment>input_profile_load_failed</comment>
+        <translation>Invoerprofiel ‘%s’ kon niet worden geladen.</translation>
+    </message>
+    <message>
+        <source>Input profile &apos;%s&apos; saved.</source>
+        <comment>input_profile_saved</comment>
+        <translation>Invoerprofiel ‘%s’ opgeslagen.</translation>
+    </message>
+    <message>
+        <source>Failed to save input profile &apos;%s&apos;.</source>
+        <comment>input_profile_save_failed</comment>
+        <translation>Invoerprofiel ‘%s’ kon niet worden opgeslagen.</translation>
+    </message>
+    <message>
+        <source>Input profile &apos;%s&apos; deleted.</source>
+        <comment>input_profile_deleted</comment>
+        <translation>Invoerprofiel ‘%s’ verwijderd.</translation>
+    </message>
+    <message>
+        <source>Failed to delete input profile &apos;%s&apos;.</source>
+        <comment>input_profile_delete_failed</comment>
+        <translation>Invoerprofiel ‘%s’ kon niet worden verwijderd.</translation>
     </message>
     <message>
         <source>If the touchscreen controller is not used, an external controller must be mapped.</source>
@@ -3143,6 +3275,20 @@ Huidige toewijzing: %s</translation>
         <translation>Deze veelgebruikte video-opties kunnen na de configuratie opnieuw worden gewijzigd.</translation>
     </message>
     <message>
+        <source>No BIOS Image Found</source>
+        <comment>setup_wizard_no_bios_title</comment>
+        <translation>Geen BIOS-image gevonden</translation>
+    </message>
+    <message>
+        <source>No BIOS images were found. DuckStation WILL NOT be able to run games without a BIOS image.
+
+Are you sure you wish to continue without selecting a BIOS image?</source>
+        <comment>setup_wizard_no_bios_message</comment>
+        <translation>Er zijn geen BIOS-images gevonden. DuckStation kan GEEN games uitvoeren zonder BIOS-image.
+
+Weet u zeker dat u wilt doorgaan zonder een BIOS-image te selecteren?</translation>
+    </message>
+    <message>
         <source>View Selection</source>
         <comment>setup_wizard_view_title</comment>
         <translation>Weergaveselectie</translation>
@@ -3250,6 +3396,30 @@ Huidige toewijzing: %s</translation>
         <source>Right Button</source>
         <comment>touchscreen_controller_mouse_right</comment>
         <translation>Rechterknop</translation>
+    </message>
+    <message>
+        <source>Update Notes</source>
+        <comment>legacy_settings_migration_title</comment>
+        <translation>Opmerkingen bij de update</translation>
+    </message>
+    <message>
+        <source>This DuckStation update includes a new user interface. Your settings, controller bindings, game folders and achievements login have been carried over from the previous version.
+
+Your touchscreen controller layout was also converted, but the new controller is laid out differently, so some buttons may need adjusting. Some other settings could not be carried over and have been reset to their defaults. Please review your settings, and change any that are no longer set the way you want.</source>
+        <comment>legacy_settings_migration_message</comment>
+        <translation>Deze DuckStation-update bevat een nieuwe gebruikersinterface. Uw instellingen, controllerknoptoewijzingen, gamemappen en aanmelding bij RetroAchievements zijn overgenomen uit de vorige versie.
+
+De indeling van uw touchscreencontroller is ook omgezet. Omdat de knoppen op de nieuwe controller anders zijn ingedeeld, moet u mogelijk enkele knoppen verplaatsen. Sommige andere instellingen konden niet worden overgenomen en zijn teruggezet op hun standaardwaarden. Controleer uw instellingen en wijzig de instellingen die niet meer aan uw voorkeuren voldoen.</translation>
+    </message>
+    <message>
+        <source>No games match the selected filter.</source>
+        <comment>game_list_filter_no_matches</comment>
+        <translation>Geen games komen overeen met het geselecteerde filter.</translation>
+    </message>
+    <message>
+        <source>No matching games.</source>
+        <comment>game_list_search_no_matches</comment>
+        <translation>Geen games komen overeen met de zoekopdracht.</translation>
     </message>
     <message>
         <source>Scaling</source>
@@ -4435,24 +4605,6 @@ Huidige toewijzing: %s</translation>
         <comment>achievement_unpromoted_unlock_reset</comment>
         <translation>Ontgrendeling van niet-gepromoveerde prestatie gereset.</translation>
     </message>
-    <message numerus="yes">
-        <source>%d leaderboards.</source>
-        <comment>leaderboard_summary_format_string</comment>
-        <extracomment>Android plural quantities: one=&quot;%d leaderboard.&quot;; other=&quot;%d leaderboards.&quot;</extracomment>
-        <translation>
-            <numerusform>%d klassement.</numerusform>
-            <numerusform>%d klassementen.</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>%d leaderboards. Scores are only submitted in hardcore mode.</source>
-        <comment>leaderboard_summary_no_submission_format_string</comment>
-        <extracomment>Android plural quantities: one=&quot;%d leaderboard. Scores are only submitted in hardcore mode.&quot;; other=&quot;%d leaderboards. Scores are only submitted in hardcore mode.&quot;</extracomment>
-        <translation>
-            <numerusform>%d klassement. Scores worden alleen in de hardcoremodus ingediend.</numerusform>
-            <numerusform>%d klassementen. Scores worden alleen in de hardcoremodus ingediend.</numerusform>
-        </translation>
-    </message>
     <message>
         <source>%1$s · %2$s of %3$s</source>
         <comment>leaderboard_standing_format_string</comment>
@@ -4574,11 +4726,6 @@ Huidige toewijzing: %s</translation>
         <translation>Touchscreencontroller tonen</translation>
     </message>
     <message>
-        <source>Chooses when the touchscreen controller is shown.</source>
-        <comment>settings_summary_show_touchscreen_controller</comment>
-        <translation>Bepaalt wanneer de touchscreencontroller wordt getoond.</translation>
-    </message>
-    <message>
         <source>Never</source>
         <comment>touchscreen_controller_show_never</comment>
         <translation>Nooit</translation>
@@ -4597,11 +4744,6 @@ Huidige toewijzing: %s</translation>
         <source>Always</source>
         <comment>touchscreen_controller_show_always</comment>
         <translation>Altijd</translation>
-    </message>
-    <message>
-        <source>Game Specific Settings</source>
-        <comment>input_settings_game_specific</comment>
-        <translation>Instellingen voor deze game</translation>
     </message>
     <message>
         <source>Settings are unavailable for this game.</source>
@@ -5646,19 +5788,9 @@ Aanvullende randoverlays kunnen worden toegevoegd in
         <translation>Randoverlay</translation>
     </message>
     <message>
-        <source>Patches Unavailable</source>
-        <comment>game_properties_patches_unavailable</comment>
-        <translation>Patches niet beschikbaar</translation>
-    </message>
-    <message>
         <source>No patches are available for this game.</source>
         <comment>game_properties_patches_unavailable_summary</comment>
         <translation>Er zijn geen patches beschikbaar voor deze game.</translation>
-    </message>
-    <message>
-        <source>Patch Codes Unavailable</source>
-        <comment>game_properties_patch_codes_unavailable</comment>
-        <translation>Patchcodes niet beschikbaar</translation>
     </message>
     <message>
         <source>No patch codes are available for this game.</source>
@@ -7198,16 +7330,6 @@ Games met meerdere tracks in bin-formaat hebben een cuesheet (.cue) nodig om te 
         <source>%1$d of %2$d unpromoted</source>
         <comment>achievement_summary_unpromoted_format_string</comment>
         <translation>%1$d van %2$d niet-gepromoveerde prestaties</translation>
-    </message>
-    <message>
-        <source>Game Specific Controller Settings</source>
-        <comment>input_settings_game_specific_input</comment>
-        <translation>Controllerinstellingen voor deze game</translation>
-    </message>
-    <message>
-        <source>Uses separate controller settings for this game instead of the global settings.</source>
-        <comment>input_settings_game_specific_summary</comment>
-        <translation>Gebruikt afzonderlijke controllerinstellingen voor deze game in plaats van de globale instellingen.</translation>
     </message>
     <message>
         <source>Copy %s to…</source>
@@ -11620,6 +11742,15 @@ Alle bindingen en configuratie gaan verloren. Deze actie kan niet ongedaan worde
     <message>
         <source>Mouse</source>
         <translation>Muis</translation>
+    </message>
+</context>
+<context>
+    <name>CoreAudioStream</name>
+    <message>
+        <source>Failed to load SoundTouch, audio stretching is disabled:
+{}</source>
+        <translation>SoundTouch kon niet worden geladen. Tijdrekken van audio is uitgeschakeld:
+{}</translation>
     </message>
 </context>
 <context>
@@ -18668,6 +18799,14 @@ Recursief doorzoeken kost meer tijd, maar zal bestanden in subfolders vinden.</t
     <message>
         <source>Enables idle fast forwarding and idle timeout scaling when enabled.</source>
         <translation>Versnelt wachtlussen en schaalt de time-out voor wachten op verticale blanking als de patch is ingeschakeld.</translation>
+    </message>
+    <message>
+        <source>Enables Immediate Key On/Off</source>
+        <translation>Schakelt onmiddellijk starten en stoppen van stemmen in</translation>
+    </message>
+    <message>
+        <source>Starts and stops SPU voices immediately when enabled, which can fix missing sounds when overclocking.</source>
+        <translation>Als deze optie is ingeschakeld, starten en stoppen SPU-stemmen onmiddellijk. Dit kan ontbrekende geluiden bij overklokken verhelpen.</translation>
     </message>
     <message>
         <source>Only one of these patches can be enabled at a time. Enabling this patch disables the others.</source>
@@ -27786,6 +27925,10 @@ U moet op een geheugenkaart opslaan en de game resetten om alle effecten te wiss
         <translation>Oude MDEC-routines gebruiken uitgeschakeld.</translation>
     </message>
     <message>
+        <source>SPU immediate key on/off disabled.</source>
+        <translation>Onmiddellijk starten en stoppen van SPU-stemmen is uitgeschakeld.</translation>
+    </message>
+    <message>
         <source>PIO device removed.</source>
         <translation>PIO-apparaat verwijderd.</translation>
     </message>
@@ -27824,6 +27967,10 @@ U moet op een geheugenkaart opslaan en de game resetten om alle effecten te wiss
     <message>
         <source>Cached interpreter is being used, this may be incompatible with some games.</source>
         <translation>Er wordt een gecachte interpreter gebruikt; deze is mogelijk incompatibel met sommige games.</translation>
+    </message>
+    <message>
+        <source>SPU immediate key on/off is enabled. This may break sound in some games.</source>
+        <translation>Onmiddellijk starten en stoppen van SPU-stemmen is ingeschakeld. Dit kan in sommige games geluidsproblemen veroorzaken.</translation>
     </message>
     <message>
         <source>Texture cache is enabled. This feature is experimental, some games may not render correctly.</source>

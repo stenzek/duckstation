@@ -1103,6 +1103,10 @@ Den här sessionen startar i offlineläge.</translation>
         <translation>Pausa vid start</translation>
     </message>
     <message>
+        <source>SPU Immediate Key On/Off</source>
+        <translation>Omedelbar start och stopp av SPU-röster</translation>
+    </message>
+    <message>
         <source>Physical Disc Drive Speed:</source>
         <translation>Hastighet för fysisk skivenhet:</translation>
     </message>
@@ -1224,6 +1228,10 @@ Den här sessionen startar i offlineläge.</translation>
     <message>
         <source>Checked</source>
         <translation>Markerat</translation>
+    </message>
+    <message>
+        <source>Starts and stops voices as soon as the game requests it, instead of on the next audio sample. Can fix missing or stuck sounds when overclocking, but may break sound in other games.</source>
+        <translation>Startar och stoppar röster så snart spelet begär det, utan att vänta på nästa ljudsampel. Det kan åtgärda ljud som uteblir eller fortsätter att spelas vid överklockning, men kan orsaka ljudproblem i andra spel.</translation>
     </message>
     <message>
         <source>Allows booting libcrypt-protected games without the required subchannel data, such as an SBI file. These games will not run correctly.</source>
@@ -2135,6 +2143,11 @@ Aktuell bindning: %s</translation>
         <translation>Ta bort mapp</translation>
     </message>
     <message>
+        <source>No game folders have been added. Tap the + button to add a folder containing your games.</source>
+        <comment>game_folders_empty</comment>
+        <translation>Inga spelmappar har lagts till. Tryck på plustecknet för att lägga till en mapp som innehåller dina spel.</translation>
+    </message>
+    <message>
         <source>Global Settings</source>
         <comment>settings_category_global</comment>
         <translation>Globala inställningar</translation>
@@ -2378,6 +2391,20 @@ Aktuell bindning: %s</translation>
         <comment>achievement_unpinned_from_osd</comment>
         <translation>%1$s har lossats från OSD.</translation>
     </message>
+    <message numerus="yes">
+        <source>%d leaderboards</source>
+        <comment>leaderboard_summary_format_string</comment>
+        <extracomment>Android plural quantities: one=&quot;%d leaderboard&quot;; other=&quot;%d leaderboards&quot;</extracomment>
+        <translation>
+            <numerusform>%d ledartavla</numerusform>
+            <numerusform>%d ledartavlor</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Scores are only submitted in hardcore mode.</source>
+        <comment>leaderboard_hardcore_only_warning</comment>
+        <translation>Poäng skickas endast i Hardcore-läge.</translation>
+    </message>
     <message>
         <source>No entries found.</source>
         <comment>leaderboard_no_entries</comment>
@@ -2509,9 +2536,114 @@ Aktuell bindning: %s</translation>
         <translation>Aktivera pekskärmskontrollen</translation>
     </message>
     <message>
+        <source>Selects when the touchscreen controller is shown.</source>
+        <comment>settings_summary_show_touchscreen_controller</comment>
+        <translation>Anger när pekskärmskontrollen visas.</translation>
+    </message>
+    <message>
         <source>Controller settings initialized with global settings.</source>
         <comment>input_settings_store_initialized</comment>
         <translation>Handkontrollens inställningar har initierats med globala inställningar.</translation>
+    </message>
+    <message>
+        <source>Controller Settings</source>
+        <comment>input_settings_source</comment>
+        <translation>Inställningar för handkontroller</translation>
+    </message>
+    <message>
+        <source>Selects whether this game uses the global controller settings, its own settings, or an input profile.</source>
+        <comment>input_settings_source_summary</comment>
+        <translation>Anger om spelet ska använda de globala inställningarna för handkontroller, egna inställningar eller en inmatningsprofil.</translation>
+    </message>
+    <message>
+        <source>Global</source>
+        <comment>input_settings_source_global</comment>
+        <translation>Globala</translation>
+    </message>
+    <message>
+        <source>Game Specific</source>
+        <comment>input_settings_source_game_specific</comment>
+        <translation>Spelspecifika</translation>
+    </message>
+    <message>
+        <source>Profile: %s</source>
+        <comment>input_settings_source_profile</comment>
+        <translation>Profil: %s</translation>
+    </message>
+    <message>
+        <source>Load Profile</source>
+        <comment>input_profile_load</comment>
+        <translation>Läs in profil</translation>
+    </message>
+    <message>
+        <source>Save Profile</source>
+        <comment>input_profile_save</comment>
+        <translation>Spara profil</translation>
+    </message>
+    <message>
+        <source>Delete Profile</source>
+        <comment>input_profile_delete</comment>
+        <translation>Ta bort profil</translation>
+    </message>
+    <message>
+        <source>Create New…</source>
+        <comment>input_profile_create_new</comment>
+        <translation>Skapa ny profil …</translation>
+    </message>
+    <message>
+        <source>Input Profile Name</source>
+        <comment>input_profile_name</comment>
+        <translation>Namn på inmatningsprofil</translation>
+    </message>
+    <message>
+        <source>No input profiles available.</source>
+        <comment>input_profile_none_available</comment>
+        <translation>Inga inmatningsprofiler är tillgängliga.</translation>
+    </message>
+    <message>
+        <source>Loading input profile &apos;%s&apos; will overwrite the current bindings and touchscreen layout. Do you want to continue?</source>
+        <comment>input_profile_load_confirm</comment>
+        <translation>Om du läser in inmatningsprofilen ”%s” skrivs de nuvarande knapptilldelningarna och pekskärmskontrollens layout över. Vill du fortsätta?</translation>
+    </message>
+    <message>
+        <source>Delete input profile &apos;%s&apos;? Games using it will fall back to the global controller settings.</source>
+        <comment>input_profile_delete_confirm</comment>
+        <translation>Vill du ta bort inmatningsprofilen ”%s”? Spel som använder den återgår till de globala inställningarna för handkontroller.</translation>
+    </message>
+    <message>
+        <source>&apos;%s&apos; is not a valid profile name.</source>
+        <comment>input_profile_invalid_name</comment>
+        <translation>”%s” är inte ett giltigt profilnamn.</translation>
+    </message>
+    <message>
+        <source>Input profile &apos;%s&apos; loaded.</source>
+        <comment>input_profile_loaded</comment>
+        <translation>Inmatningsprofilen ”%s” lästes in.</translation>
+    </message>
+    <message>
+        <source>Failed to load input profile &apos;%s&apos;.</source>
+        <comment>input_profile_load_failed</comment>
+        <translation>Det gick inte att läsa in inmatningsprofilen ”%s”.</translation>
+    </message>
+    <message>
+        <source>Input profile &apos;%s&apos; saved.</source>
+        <comment>input_profile_saved</comment>
+        <translation>Inmatningsprofilen ”%s” sparades.</translation>
+    </message>
+    <message>
+        <source>Failed to save input profile &apos;%s&apos;.</source>
+        <comment>input_profile_save_failed</comment>
+        <translation>Det gick inte att spara inmatningsprofilen ”%s”.</translation>
+    </message>
+    <message>
+        <source>Input profile &apos;%s&apos; deleted.</source>
+        <comment>input_profile_deleted</comment>
+        <translation>Inmatningsprofilen ”%s” togs bort.</translation>
+    </message>
+    <message>
+        <source>Failed to delete input profile &apos;%s&apos;.</source>
+        <comment>input_profile_delete_failed</comment>
+        <translation>Det gick inte att ta bort inmatningsprofilen ”%s”.</translation>
     </message>
     <message>
         <source>If the touchscreen controller is not used, an external controller must be mapped.</source>
@@ -3013,6 +3145,20 @@ Aktuell bindning: %s</translation>
         <translation>Dessa vanliga bildalternativ kan ändras igen efter installationen.</translation>
     </message>
     <message>
+        <source>No BIOS Image Found</source>
+        <comment>setup_wizard_no_bios_title</comment>
+        <translation>Ingen BIOS-avbild hittades</translation>
+    </message>
+    <message>
+        <source>No BIOS images were found. DuckStation WILL NOT be able to run games without a BIOS image.
+
+Are you sure you wish to continue without selecting a BIOS image?</source>
+        <comment>setup_wizard_no_bios_message</comment>
+        <translation>Inga BIOS-avbilder hittades. DuckStation KOMMER INTE att kunna starta spel utan en BIOS-avbild.
+
+Är du säker på att du vill fortsätta utan att välja en BIOS-avbild?</translation>
+    </message>
+    <message>
         <source>View Selection</source>
         <comment>setup_wizard_view_title</comment>
         <translation>Val av vy</translation>
@@ -3105,6 +3251,30 @@ Aktuell bindning: %s</translation>
         <source>Remove All</source>
         <comment>cheat_codes_remove_all</comment>
         <translation>Ta bort alla</translation>
+    </message>
+    <message>
+        <source>Update Notes</source>
+        <comment>legacy_settings_migration_title</comment>
+        <translation>Kommentarer till uppdateringen</translation>
+    </message>
+    <message>
+        <source>This DuckStation update includes a new user interface. Your settings, controller bindings, game folders and achievements login have been carried over from the previous version.
+
+Your touchscreen controller layout was also converted, but the new controller is laid out differently, so some buttons may need adjusting. Some other settings could not be carried over and have been reset to their defaults. Please review your settings, and change any that are no longer set the way you want.</source>
+        <comment>legacy_settings_migration_message</comment>
+        <translation>Den här DuckStation-uppdateringen innehåller ett nytt användargränssnitt. Dina inställningar, handkontrollens knapptilldelningar, dina spelmappar och din inloggning till RetroAchievements har förts över från den tidigare versionen.
+
+Pekskärmskontrollens layout har också konverterats. Den nya kontrollen har en annan layout, så du kan behöva flytta några knappar. Vissa andra inställningar gick inte att föra över och har återställts till standardvärdena. Gå igenom inställningarna och ändra dem som inte längre motsvarar dina önskemål.</translation>
+    </message>
+    <message>
+        <source>No games match the selected filter.</source>
+        <comment>game_list_filter_no_matches</comment>
+        <translation>Inga spel matchar det valda filtret.</translation>
+    </message>
+    <message>
+        <source>No matching games.</source>
+        <comment>game_list_search_no_matches</comment>
+        <translation>Inga spel matchar sökningen.</translation>
     </message>
     <message>
         <source>Changes the amount of RAM installed in the emulated console. Retail games do not use extra RAM.</source>
@@ -4065,24 +4235,6 @@ Aktuell bindning: %s</translation>
         <comment>achievement_unpromoted_unlock_reset</comment>
         <translation>Upplåsningen av den inofficiella prestationen har återställts.</translation>
     </message>
-    <message numerus="yes">
-        <source>%d leaderboards.</source>
-        <comment>leaderboard_summary_format_string</comment>
-        <extracomment>Android plural quantities: one=&quot;%d leaderboard.&quot;; other=&quot;%d leaderboards.&quot;</extracomment>
-        <translation>
-            <numerusform>%d ledartavla.</numerusform>
-            <numerusform>%d ledartavlor.</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>%d leaderboards. Scores are only submitted in hardcore mode.</source>
-        <comment>leaderboard_summary_no_submission_format_string</comment>
-        <extracomment>Android plural quantities: one=&quot;%d leaderboard. Scores are only submitted in hardcore mode.&quot;; other=&quot;%d leaderboards. Scores are only submitted in hardcore mode.&quot;</extracomment>
-        <translation>
-            <numerusform>%d ledartavla. Resultat skickas bara in i Hardcore-läge.</numerusform>
-            <numerusform>%d ledartavlor. Resultat skickas bara in i Hardcore-läge.</numerusform>
-        </translation>
-    </message>
     <message>
         <source>%1$s · %2$s of %3$s</source>
         <comment>leaderboard_standing_format_string</comment>
@@ -4204,11 +4356,6 @@ Aktuell bindning: %s</translation>
         <translation>Visa pekskärmskontroll</translation>
     </message>
     <message>
-        <source>Chooses when the touchscreen controller is shown.</source>
-        <comment>settings_summary_show_touchscreen_controller</comment>
-        <translation>Väljer när pekskärmskontrollen visas.</translation>
-    </message>
-    <message>
         <source>Never</source>
         <comment>touchscreen_controller_show_never</comment>
         <translation>Aldrig</translation>
@@ -4227,11 +4374,6 @@ Aktuell bindning: %s</translation>
         <source>Always</source>
         <comment>touchscreen_controller_show_always</comment>
         <translation>Alltid</translation>
-    </message>
-    <message>
-        <source>Game Specific Settings</source>
-        <comment>input_settings_game_specific</comment>
-        <translation>Spelspecifika inställningar</translation>
     </message>
     <message>
         <source>Settings are unavailable for this game.</source>
@@ -5202,19 +5344,9 @@ Ytterligare kantöverlägg kan läggas till i
         <translation>Kantöverlägg</translation>
     </message>
     <message>
-        <source>Patches Unavailable</source>
-        <comment>game_properties_patches_unavailable</comment>
-        <translation>Patchar saknas</translation>
-    </message>
-    <message>
         <source>No patches are available for this game.</source>
         <comment>game_properties_patches_unavailable_summary</comment>
         <translation>Det finns inga patchar tillgängliga för detta spel.</translation>
-    </message>
-    <message>
-        <source>Patch Codes Unavailable</source>
-        <comment>game_properties_patch_codes_unavailable</comment>
-        <translation>Patchkoder saknas</translation>
     </message>
     <message>
         <source>No patch codes are available for this game.</source>
@@ -6689,16 +6821,6 @@ Databasfusk läses fortfarande in och finns kvar om du inte avmarkerar alternati
         <source>%1$d of %2$d unpromoted</source>
         <comment>achievement_summary_unpromoted_format_string</comment>
         <translation>%1$d av %2$d inofficiella prestationer</translation>
-    </message>
-    <message>
-        <source>Game Specific Controller Settings</source>
-        <comment>input_settings_game_specific_input</comment>
-        <translation>Spelspecifika inställningar för handkontroller</translation>
-    </message>
-    <message>
-        <source>Uses separate controller settings for this game instead of the global settings.</source>
-        <comment>input_settings_game_specific_summary</comment>
-        <translation>Använder separata inställningar för handkontroller för det här spelet i stället för de globala inställningarna.</translation>
     </message>
     <message>
         <source>Copy %s to…</source>
@@ -11618,6 +11740,15 @@ Alla bindningar och konfigurationen kommer att förloras. Du kan inte ångra den
     <message>
         <source>JogCon</source>
         <translation>JogCon</translation>
+    </message>
+</context>
+<context>
+    <name>CoreAudioStream</name>
+    <message>
+        <source>Failed to load SoundTouch, audio stretching is disabled:
+{}</source>
+        <translation>Det gick inte att läsa in SoundTouch. Tidssträckning av ljud är inaktiverad:
+{}</translation>
     </message>
 </context>
 <context>
@@ -18667,6 +18798,14 @@ Söka igenom den rekursivt tar längre tid men identifierar filer i underkatalog
     <message>
         <source>Enables idle fast forwarding and idle timeout scaling when enabled.</source>
         <translation>Snabbar upp vänteloopar och skalar tidsgränsen för väntan på vertikal blankning när patchen är aktiverad.</translation>
+    </message>
+    <message>
+        <source>Enables Immediate Key On/Off</source>
+        <translation>Aktiverar omedelbar start och stopp av röster</translation>
+    </message>
+    <message>
+        <source>Starts and stops SPU voices immediately when enabled, which can fix missing sounds when overclocking.</source>
+        <translation>När alternativet är aktiverat startas och stoppas SPU-röster omedelbart. Det kan åtgärda uteblivna ljud vid överklockning.</translation>
     </message>
     <message>
         <source>Only one of these patches can be enabled at a time. Enabling this patch disables the others.</source>
@@ -27670,6 +27809,10 @@ Namnet på SBI-filen måste matcha namnet på skivavbilden.</translation>
         <translation>Användning av gamla MDEC-rutiner inaktiverat.</translation>
     </message>
     <message>
+        <source>SPU immediate key on/off disabled.</source>
+        <translation>Omedelbar start och stopp av SPU-röster är inaktiverat.</translation>
+    </message>
+    <message>
         <source>PIO device removed.</source>
         <translation>PIO-enhet togs bort.</translation>
     </message>
@@ -27688,6 +27831,10 @@ Namnet på SBI-filen måste matcha namnet på skivavbilden.</translation>
     <message>
         <source>Reset SPU on game start disabled.</source>
         <translation>Återställning av SPU vid spelstart inaktiverad.</translation>
+    </message>
+    <message>
+        <source>SPU immediate key on/off is enabled. This may break sound in some games.</source>
+        <translation>Omedelbar start och stopp av SPU-röster är aktiverat. Det kan orsaka ljudproblem i vissa spel.</translation>
     </message>
     <message>
         <source>Compatibility settings are not enabled. Some games may not function correctly.</source>

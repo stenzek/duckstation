@@ -1115,6 +1115,10 @@ This session will start in offline mode.</source>
         <translation>השהיה בעת ההפעלה</translation>
     </message>
     <message>
+        <source>SPU Immediate Key On/Off</source>
+        <translation>הפעלה וכיבוי מיידיים של ערוצי הקול ב־SPU</translation>
+    </message>
+    <message>
         <source>Physical Disc Readahead:</source>
         <translation>קריאה מראש מדיסק פיזי:</translation>
     </message>
@@ -1240,6 +1244,10 @@ This session will start in offline mode.</source>
     <message>
         <source>Checked</source>
         <translation>מסומן</translation>
+    </message>
+    <message>
+        <source>Starts and stops voices as soon as the game requests it, instead of on the next audio sample. Can fix missing or stuck sounds when overclocking, but may break sound in other games.</source>
+        <translation>מפעיל ומפסיק ערוצי קול ברגע שהמשחק מבקש זאת, בלי להמתין לדגימת השמע הבאה. הדבר עשוי לתקן צלילים חסרים או צלילים שאינם נפסקים בעת המהרה, אך עלול לגרום לבעיות שמע במשחקים אחרים.</translation>
     </message>
     <message>
         <source>Allows booting libcrypt-protected games without the required subchannel data, such as an SBI file. These games will not run correctly.</source>
@@ -2155,6 +2163,11 @@ Current Binding: %s</source>
         <translation>הסרת תיקייה</translation>
     </message>
     <message>
+        <source>No game folders have been added. Tap the + button to add a folder containing your games.</source>
+        <comment>game_folders_empty</comment>
+        <translation>טרם נוספו תיקיות משחקים. יש להקיש על לחצן + כדי להוסיף תיקייה המכילה את המשחקים שלך.</translation>
+    </message>
+    <message>
         <source>Global Settings</source>
         <comment>settings_category_global</comment>
         <translation>הגדרות גלובליות</translation>
@@ -2423,6 +2436,20 @@ Current Binding: %s</source>
         <comment>achievement_unpinned_from_osd</comment>
         <translation>ההצמדה של %1$s ל־OSD בוטלה.</translation>
     </message>
+    <message numerus="yes">
+        <source>%d leaderboards</source>
+        <comment>leaderboard_summary_format_string</comment>
+        <extracomment>Android plural quantities: one=&quot;%d leaderboard&quot;; other=&quot;%d leaderboards&quot;</extracomment>
+        <translation>
+            <numerusform>לוח תוצאות אחד</numerusform>
+            <numerusform>%d לוחות תוצאות</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Scores are only submitted in hardcore mode.</source>
+        <comment>leaderboard_hardcore_only_warning</comment>
+        <translation>תוצאות נשלחות רק במצב Hardcore.</translation>
+    </message>
     <message>
         <source>No entries found.</source>
         <comment>leaderboard_no_entries</comment>
@@ -2559,9 +2586,114 @@ Current Binding: %s</source>
         <translation>הפעלת בקר מסך המגע</translation>
     </message>
     <message>
+        <source>Selects when the touchscreen controller is shown.</source>
+        <comment>settings_summary_show_touchscreen_controller</comment>
+        <translation>קובע מתי יוצג בקר מסך המגע.</translation>
+    </message>
+    <message>
         <source>Controller settings initialized with global settings.</source>
         <comment>input_settings_store_initialized</comment>
         <translation>הגדרות הבקר אותחלו לפי ההגדרות הגלובליות.</translation>
+    </message>
+    <message>
+        <source>Controller Settings</source>
+        <comment>input_settings_source</comment>
+        <translation>הגדרות בקר משחק</translation>
+    </message>
+    <message>
+        <source>Selects whether this game uses the global controller settings, its own settings, or an input profile.</source>
+        <comment>input_settings_source_summary</comment>
+        <translation>קובע אם המשחק ישתמש בהגדרות הבקר הכלליות, בהגדרות משלו או בפרופיל קלט.</translation>
+    </message>
+    <message>
+        <source>Global</source>
+        <comment>input_settings_source_global</comment>
+        <translation>כלליות</translation>
+    </message>
+    <message>
+        <source>Game Specific</source>
+        <comment>input_settings_source_game_specific</comment>
+        <translation>ייחודיות למשחק</translation>
+    </message>
+    <message>
+        <source>Profile: %s</source>
+        <comment>input_settings_source_profile</comment>
+        <translation>פרופיל: %s</translation>
+    </message>
+    <message>
+        <source>Load Profile</source>
+        <comment>input_profile_load</comment>
+        <translation>טעינת פרופיל</translation>
+    </message>
+    <message>
+        <source>Save Profile</source>
+        <comment>input_profile_save</comment>
+        <translation>שמירת פרופיל</translation>
+    </message>
+    <message>
+        <source>Delete Profile</source>
+        <comment>input_profile_delete</comment>
+        <translation>מחיקת פרופיל</translation>
+    </message>
+    <message>
+        <source>Create New…</source>
+        <comment>input_profile_create_new</comment>
+        <translation>יצירת פרופיל חדש…</translation>
+    </message>
+    <message>
+        <source>Input Profile Name</source>
+        <comment>input_profile_name</comment>
+        <translation>שם פרופיל הקלט</translation>
+    </message>
+    <message>
+        <source>No input profiles available.</source>
+        <comment>input_profile_none_available</comment>
+        <translation>אין פרופילי קלט זמינים.</translation>
+    </message>
+    <message>
+        <source>Loading input profile &apos;%s&apos; will overwrite the current bindings and touchscreen layout. Do you want to continue?</source>
+        <comment>input_profile_load_confirm</comment>
+        <translation>טעינת פרופיל הקלט ״%s״ תחליף את מיפויי הלחצנים הנוכחיים ואת פריסת בקר מסך המגע. להמשיך?</translation>
+    </message>
+    <message>
+        <source>Delete input profile &apos;%s&apos;? Games using it will fall back to the global controller settings.</source>
+        <comment>input_profile_delete_confirm</comment>
+        <translation>למחוק את פרופיל הקלט ״%s״? המשחקים שמשתמשים בו יחזרו להשתמש בהגדרות הבקר הכלליות.</translation>
+    </message>
+    <message>
+        <source>&apos;%s&apos; is not a valid profile name.</source>
+        <comment>input_profile_invalid_name</comment>
+        <translation>״%s״ אינו שם פרופיל תקין.</translation>
+    </message>
+    <message>
+        <source>Input profile &apos;%s&apos; loaded.</source>
+        <comment>input_profile_loaded</comment>
+        <translation>פרופיל הקלט ״%s״ נטען.</translation>
+    </message>
+    <message>
+        <source>Failed to load input profile &apos;%s&apos;.</source>
+        <comment>input_profile_load_failed</comment>
+        <translation>לא ניתן לטעון את פרופיל הקלט ״%s״.</translation>
+    </message>
+    <message>
+        <source>Input profile &apos;%s&apos; saved.</source>
+        <comment>input_profile_saved</comment>
+        <translation>פרופיל הקלט ״%s״ נשמר.</translation>
+    </message>
+    <message>
+        <source>Failed to save input profile &apos;%s&apos;.</source>
+        <comment>input_profile_save_failed</comment>
+        <translation>לא ניתן לשמור את פרופיל הקלט ״%s״.</translation>
+    </message>
+    <message>
+        <source>Input profile &apos;%s&apos; deleted.</source>
+        <comment>input_profile_deleted</comment>
+        <translation>פרופיל הקלט ״%s״ נמחק.</translation>
+    </message>
+    <message>
+        <source>Failed to delete input profile &apos;%s&apos;.</source>
+        <comment>input_profile_delete_failed</comment>
+        <translation>לא ניתן למחוק את פרופיל הקלט ״%s״.</translation>
     </message>
     <message>
         <source>If the touchscreen controller is not used, an external controller must be mapped.</source>
@@ -3142,6 +3274,20 @@ Current Binding: %s</source>
         <translation>ניתן לשנות שוב את אפשרויות הווידאו הנפוצות האלה לאחר סיום ההגדרה.</translation>
     </message>
     <message>
+        <source>No BIOS Image Found</source>
+        <comment>setup_wizard_no_bios_title</comment>
+        <translation>לא נמצא קובץ דמות BIOS</translation>
+    </message>
+    <message>
+        <source>No BIOS images were found. DuckStation WILL NOT be able to run games without a BIOS image.
+
+Are you sure you wish to continue without selecting a BIOS image?</source>
+        <comment>setup_wizard_no_bios_message</comment>
+        <translation>לא נמצאו קובצי דמות BIOS. DuckStation לא יוכל להפעיל משחקים ללא קובץ דמות BIOS.
+
+האם להמשיך בלי לבחור קובץ דמות BIOS?</translation>
+    </message>
+    <message>
         <source>View Selection</source>
         <comment>setup_wizard_view_title</comment>
         <translation>בחירת תצוגה</translation>
@@ -3249,6 +3395,30 @@ Current Binding: %s</source>
         <source>Right Button</source>
         <comment>touchscreen_controller_mouse_right</comment>
         <translation>כפתור ימני</translation>
+    </message>
+    <message>
+        <source>Update Notes</source>
+        <comment>legacy_settings_migration_title</comment>
+        <translation>הערות לעדכון</translation>
+    </message>
+    <message>
+        <source>This DuckStation update includes a new user interface. Your settings, controller bindings, game folders and achievements login have been carried over from the previous version.
+
+Your touchscreen controller layout was also converted, but the new controller is laid out differently, so some buttons may need adjusting. Some other settings could not be carried over and have been reset to their defaults. Please review your settings, and change any that are no longer set the way you want.</source>
+        <comment>legacy_settings_migration_message</comment>
+        <translation>עדכון זה של DuckStation כולל ממשק משתמש חדש. ההגדרות, מיפויי לחצני הבקר, תיקיות המשחקים והחיבור ל־RetroAchievements הועברו מהגרסה הקודמת.
+
+פריסת בקר מסך המגע הומרה גם היא. מכיוון שפריסת הבקר החדש שונה, ייתכן שיהיה צורך להזיז חלק מהלחצנים. כמה הגדרות אחרות לא ניתנו להעברה ואופסו לערכי ברירת המחדל שלהן. יש לבדוק את ההגדרות ולשנות את אלה שכבר אינן תואמות להעדפות שלך.</translation>
+    </message>
+    <message>
+        <source>No games match the selected filter.</source>
+        <comment>game_list_filter_no_matches</comment>
+        <translation>אין משחקים שתואמים למסנן שנבחר.</translation>
+    </message>
+    <message>
+        <source>No matching games.</source>
+        <comment>game_list_search_no_matches</comment>
+        <translation>לא נמצאו משחקים שתואמים לחיפוש.</translation>
     </message>
     <message>
         <source>Scaling</source>
@@ -4434,24 +4604,6 @@ Current Binding: %s</source>
         <comment>achievement_unpromoted_unlock_reset</comment>
         <translation>מצב פתיחת ההישג שטרם קודם אופס.</translation>
     </message>
-    <message numerus="yes">
-        <source>%d leaderboards.</source>
-        <comment>leaderboard_summary_format_string</comment>
-        <extracomment>Android plural quantities: one=&quot;%d leaderboard.&quot;; other=&quot;%d leaderboards.&quot;</extracomment>
-        <translation>
-            <numerusform>%d לוח תוצאות.</numerusform>
-            <numerusform>%d לוחות תוצאות.</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>%d leaderboards. Scores are only submitted in hardcore mode.</source>
-        <comment>leaderboard_summary_no_submission_format_string</comment>
-        <extracomment>Android plural quantities: one=&quot;%d leaderboard. Scores are only submitted in hardcore mode.&quot;; other=&quot;%d leaderboards. Scores are only submitted in hardcore mode.&quot;</extracomment>
-        <translation>
-            <numerusform>%d לוח תוצאות. תוצאות נשלחות רק במצב Hardcore.</numerusform>
-            <numerusform>%d לוחות תוצאות. תוצאות נשלחות רק במצב Hardcore.</numerusform>
-        </translation>
-    </message>
     <message>
         <source>%1$s · %2$s of %3$s</source>
         <comment>leaderboard_standing_format_string</comment>
@@ -4573,11 +4725,6 @@ Current Binding: %s</source>
         <translation>הצגת בקר מסך המגע</translation>
     </message>
     <message>
-        <source>Chooses when the touchscreen controller is shown.</source>
-        <comment>settings_summary_show_touchscreen_controller</comment>
-        <translation>קובע מתי יוצג בקר מסך המגע.</translation>
-    </message>
-    <message>
         <source>Never</source>
         <comment>touchscreen_controller_show_never</comment>
         <translation>אף פעם</translation>
@@ -4596,11 +4743,6 @@ Current Binding: %s</source>
         <source>Always</source>
         <comment>touchscreen_controller_show_always</comment>
         <translation>תמיד</translation>
-    </message>
-    <message>
-        <source>Game Specific Settings</source>
-        <comment>input_settings_game_specific</comment>
-        <translation>הגדרות ייעודיות למשחק</translation>
     </message>
     <message>
         <source>Settings are unavailable for this game.</source>
@@ -5645,19 +5787,9 @@ Additional border overlays can be added in
         <translation>שכבת־על של מסגרת</translation>
     </message>
     <message>
-        <source>Patches Unavailable</source>
-        <comment>game_properties_patches_unavailable</comment>
-        <translation>תיקונים אינם זמינים</translation>
-    </message>
-    <message>
         <source>No patches are available for this game.</source>
         <comment>game_properties_patches_unavailable_summary</comment>
         <translation>אין תיקונים זמינים למשחק זה.</translation>
-    </message>
-    <message>
-        <source>Patch Codes Unavailable</source>
-        <comment>game_properties_patch_codes_unavailable</comment>
-        <translation>קודי תיקון אינם זמינים</translation>
     </message>
     <message>
         <source>No patch codes are available for this game.</source>
@@ -7197,16 +7329,6 @@ Multi-track games in bin format require a cuesheet (.cue) to start.</source>
         <source>%1$d of %2$d unpromoted</source>
         <comment>achievement_summary_unpromoted_format_string</comment>
         <translation>הישגים שטרם קודמו: %1$d מתוך %2$d</translation>
-    </message>
-    <message>
-        <source>Game Specific Controller Settings</source>
-        <comment>input_settings_game_specific_input</comment>
-        <translation>הגדרות בקר ייעודיות למשחק</translation>
-    </message>
-    <message>
-        <source>Uses separate controller settings for this game instead of the global settings.</source>
-        <comment>input_settings_game_specific_summary</comment>
-        <translation>משתמש בהגדרות בקר נפרדות עבור משחק זה במקום בהגדרות הגלובליות.</translation>
     </message>
     <message>
         <source>Copy %s to…</source>
@@ -11618,6 +11740,15 @@ All bindings and configuration will be lost. You cannot undo this action.</sourc
     <message>
         <source>Mouse</source>
         <translation>עכבר</translation>
+    </message>
+</context>
+<context>
+    <name>CoreAudioStream</name>
+    <message>
+        <source>Failed to load SoundTouch, audio stretching is disabled:
+{}</source>
+        <translation>טעינת SoundTouch נכשלה. מתיחת זמן השמע מושבתת:
+{}</translation>
     </message>
 </context>
 <context>
@@ -18666,6 +18797,14 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <source>Enables idle fast forwarding and idle timeout scaling when enabled.</source>
         <translation>כשהתיקון מופעל, הוא מפעיל דילוג על לולאות המתנה באמצעות המהדר מחדש והתאמה של מגבלת זמן ההמתנה במצב סרק.</translation>
+    </message>
+    <message>
+        <source>Enables Immediate Key On/Off</source>
+        <translation>מאפשר הפעלה וכיבוי מיידיים של ערוצי קול</translation>
+    </message>
+    <message>
+        <source>Starts and stops SPU voices immediately when enabled, which can fix missing sounds when overclocking.</source>
+        <translation>כשהאפשרות פעילה, ערוצי הקול של ה־SPU מופעלים ונפסקים מיד. הדבר עשוי לתקן צלילים חסרים בעת המהרה.</translation>
     </message>
     <message>
         <source>Only one of these patches can be enabled at a time. Enabling this patch disables the others.</source>
@@ -27784,6 +27923,10 @@ You must save to a memory card and reset the game to clear any effects.</source>
         <translation>השימוש בשגרות MDEC ישנות מושבת.</translation>
     </message>
     <message>
+        <source>SPU immediate key on/off disabled.</source>
+        <translation>הפעלה וכיבוי מיידיים של ערוצי הקול ב־SPU מושבתים.</translation>
+    </message>
+    <message>
         <source>PIO device removed.</source>
         <translation>התקן PIO הוסר.</translation>
     </message>
@@ -27822,6 +27965,10 @@ You must save to a memory card and reset the game to clear any effects.</source>
     <message>
         <source>Cached interpreter is being used, this may be incompatible with some games.</source>
         <translation>נעשה שימוש במפרש במטמון; ייתכן שאינו תואם למשחקים מסוימים.</translation>
+    </message>
+    <message>
+        <source>SPU immediate key on/off is enabled. This may break sound in some games.</source>
+        <translation>הפעלה וכיבוי מיידיים של ערוצי הקול ב־SPU פעילים. הדבר עלול לגרום לבעיות שמע במשחקים מסוימים.</translation>
     </message>
     <message>
         <source>Texture cache is enabled. This feature is experimental, some games may not render correctly.</source>

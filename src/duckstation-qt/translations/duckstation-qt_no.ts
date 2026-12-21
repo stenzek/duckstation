@@ -1091,6 +1091,10 @@ Denne økten starter i frakoblet modus.</translation>
         <translation>Aktiver spillrettelser automatisk</translation>
     </message>
     <message>
+        <source>SPU Immediate Key On/Off</source>
+        <translation>Umiddelbar start og stopp av SPU-stemmer</translation>
+    </message>
+    <message>
         <source>CD-ROM Emulation</source>
         <translation>CD-ROM-emulering</translation>
     </message>
@@ -1240,6 +1244,10 @@ Denne økten starter i frakoblet modus.</translation>
     <message>
         <source>Checked</source>
         <translation>Avmerket</translation>
+    </message>
+    <message>
+        <source>Starts and stops voices as soon as the game requests it, instead of on the next audio sample. Can fix missing or stuck sounds when overclocking, but may break sound in other games.</source>
+        <translation>Starter og stopper stemmer så snart spillet ber om det, uten å vente på neste lydsample. Dette kan rette opp lyder som mangler eller fortsetter å spille ved overklokking, men kan gi lydproblemer i andre spill.</translation>
     </message>
     <message>
         <source>Allows booting libcrypt-protected games without the required subchannel data, such as an SBI file. These games will not run correctly.</source>
@@ -2480,6 +2488,11 @@ Gjeldende tilordning: %s</translation>
         <translation>Utelatte stier</translation>
     </message>
     <message>
+        <source>No game folders have been added. Tap the + button to add a folder containing your games.</source>
+        <comment>game_folders_empty</comment>
+        <translation>Ingen spillmapper er lagt til. Trykk på +-knappen for å legge til en mappe med spillene dine.</translation>
+    </message>
+    <message>
         <source>No games have been excluded.</source>
         <comment>game_folders_excluded_empty</comment>
         <translation>Ingen spill er utelatt.</translation>
@@ -3112,6 +3125,20 @@ Gjeldende tilordning: %s</translation>
         <comment>achievement_unpinned_from_osd</comment>
         <translation>%1$s er løsnet fra OSD.</translation>
     </message>
+    <message numerus="yes">
+        <source>%d leaderboards</source>
+        <comment>leaderboard_summary_format_string</comment>
+        <extracomment>Android plural quantities: one=&quot;%d leaderboard&quot;; other=&quot;%d leaderboards&quot;</extracomment>
+        <translation>
+            <numerusform>%d resultatliste</numerusform>
+            <numerusform>%d resultatlister</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Scores are only submitted in hardcore mode.</source>
+        <comment>leaderboard_hardcore_only_warning</comment>
+        <translation>Resultater sendes bare inn i Hardcore-modus.</translation>
+    </message>
     <message>
         <source>No entries found.</source>
         <comment>leaderboard_no_entries</comment>
@@ -3281,21 +3308,6 @@ Gjeldende tilordning: %s</translation>
         <source>Controller settings initialized with global settings.</source>
         <comment>input_settings_store_initialized</comment>
         <translation>Kontrollerinnstillingene er initialisert med globale innstillinger.</translation>
-    </message>
-    <message>
-        <source>Game Specific Settings</source>
-        <comment>input_settings_game_specific</comment>
-        <translation>Spillspesifikke innstillinger</translation>
-    </message>
-    <message>
-        <source>Game Specific Controller Settings</source>
-        <comment>input_settings_game_specific_input</comment>
-        <translation>Spillspesifikke kontrollerinnstillinger</translation>
-    </message>
-    <message>
-        <source>Uses separate controller settings for this game instead of the global settings.</source>
-        <comment>input_settings_game_specific_summary</comment>
-        <translation>Bruker egne kontrollerinnstillinger for dette spillet i stedet for de globale innstillingene.</translation>
     </message>
     <message>
         <source>Settings are unavailable for this game.</source>
@@ -3690,11 +3702,6 @@ Gjeldende tilordning: %s</translation>
         <source>Show Touchscreen Controller</source>
         <comment>settings_show_touchscreen_controller</comment>
         <translation>Vis berøringskontroller</translation>
-    </message>
-    <message>
-        <source>Chooses when the touchscreen controller is shown.</source>
-        <comment>settings_summary_show_touchscreen_controller</comment>
-        <translation>Velger når berøringskontrolleren vises.</translation>
     </message>
     <message>
         <source>Never</source>
@@ -5093,19 +5100,9 @@ Flere kantoverlegg kan legges i
         <translation>Kantoverlegg</translation>
     </message>
     <message>
-        <source>Patches Unavailable</source>
-        <comment>game_properties_patches_unavailable</comment>
-        <translation>Spillrettelser utilgjengelige</translation>
-    </message>
-    <message>
         <source>No patches are available for this game.</source>
         <comment>game_properties_patches_unavailable_summary</comment>
         <translation>Ingen spillrettelser er tilgjengelige for dette spillet.</translation>
-    </message>
-    <message>
-        <source>Patch Codes Unavailable</source>
-        <comment>game_properties_patch_codes_unavailable</comment>
-        <translation>Rettelseskoder utilgjengelige</translation>
     </message>
     <message>
         <source>No patch codes are available for this game.</source>
@@ -6256,24 +6253,6 @@ Spill med flere spor i bin-format krever et CUE-ark (.cue) for å starte.</trans
         <comment>achievement_rarity_short_format_string</comment>
         <translation>%1$s av spillerne</translation>
     </message>
-    <message numerus="yes">
-        <source>%d leaderboards.</source>
-        <comment>leaderboard_summary_format_string</comment>
-        <extracomment>Android plural quantities: one=&quot;%d leaderboard.&quot;; other=&quot;%d leaderboards.&quot;</extracomment>
-        <translation>
-            <numerusform>%d resultatliste.</numerusform>
-            <numerusform>%d resultatlister.</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>%d leaderboards. Scores are only submitted in hardcore mode.</source>
-        <comment>leaderboard_summary_no_submission_format_string</comment>
-        <extracomment>Android plural quantities: one=&quot;%d leaderboard. Scores are only submitted in hardcore mode.&quot;; other=&quot;%d leaderboards. Scores are only submitted in hardcore mode.&quot;</extracomment>
-        <translation>
-            <numerusform>%d resultatliste. Resultater sendes bare inn i Hardcore-modus.</numerusform>
-            <numerusform>%d resultatlister. Resultater sendes bare inn i Hardcore-modus.</numerusform>
-        </translation>
-    </message>
     <message>
         <source>%1$s · %2$s of %3$s</source>
         <comment>leaderboard_standing_format_string</comment>
@@ -6303,6 +6282,111 @@ Spill med flere spor i bin-format krever et CUE-ark (.cue) for å starte.</trans
         <source>Move Screen</source>
         <comment>touchscreen_controller_move_screen</comment>
         <translation>Flytt skjermen</translation>
+    </message>
+    <message>
+        <source>Selects when the touchscreen controller is shown.</source>
+        <comment>settings_summary_show_touchscreen_controller</comment>
+        <translation>Angir når berøringskontrolleren vises.</translation>
+    </message>
+    <message>
+        <source>Controller Settings</source>
+        <comment>input_settings_source</comment>
+        <translation>Kontrollerinnstillinger</translation>
+    </message>
+    <message>
+        <source>Selects whether this game uses the global controller settings, its own settings, or an input profile.</source>
+        <comment>input_settings_source_summary</comment>
+        <translation>Angir om dette spillet bruker de globale kontrollerinnstillingene, egne innstillinger eller en inndataprofil.</translation>
+    </message>
+    <message>
+        <source>Global</source>
+        <comment>input_settings_source_global</comment>
+        <translation>Globale</translation>
+    </message>
+    <message>
+        <source>Game Specific</source>
+        <comment>input_settings_source_game_specific</comment>
+        <translation>Spillspesifikke</translation>
+    </message>
+    <message>
+        <source>Profile: %s</source>
+        <comment>input_settings_source_profile</comment>
+        <translation>Profil: %s</translation>
+    </message>
+    <message>
+        <source>Load Profile</source>
+        <comment>input_profile_load</comment>
+        <translation>Last inn profil</translation>
+    </message>
+    <message>
+        <source>Save Profile</source>
+        <comment>input_profile_save</comment>
+        <translation>Lagre profil</translation>
+    </message>
+    <message>
+        <source>Delete Profile</source>
+        <comment>input_profile_delete</comment>
+        <translation>Slett profil</translation>
+    </message>
+    <message>
+        <source>Create New…</source>
+        <comment>input_profile_create_new</comment>
+        <translation>Opprett ny profil …</translation>
+    </message>
+    <message>
+        <source>Input Profile Name</source>
+        <comment>input_profile_name</comment>
+        <translation>Navn på inndataprofil</translation>
+    </message>
+    <message>
+        <source>No input profiles available.</source>
+        <comment>input_profile_none_available</comment>
+        <translation>Ingen inndataprofiler er tilgjengelige.</translation>
+    </message>
+    <message>
+        <source>Loading input profile &apos;%s&apos; will overwrite the current bindings and touchscreen layout. Do you want to continue?</source>
+        <comment>input_profile_load_confirm</comment>
+        <translation>Hvis du laster inn inndataprofilen «%s», overskrives de nåværende knappetildelingene og oppsettet for berøringskontrolleren. Vil du fortsette?</translation>
+    </message>
+    <message>
+        <source>Delete input profile &apos;%s&apos;? Games using it will fall back to the global controller settings.</source>
+        <comment>input_profile_delete_confirm</comment>
+        <translation>Vil du slette inndataprofilen «%s»? Spill som bruker den, går tilbake til de globale kontrollerinnstillingene.</translation>
+    </message>
+    <message>
+        <source>&apos;%s&apos; is not a valid profile name.</source>
+        <comment>input_profile_invalid_name</comment>
+        <translation>«%s» er ikke et gyldig profilnavn.</translation>
+    </message>
+    <message>
+        <source>Input profile &apos;%s&apos; loaded.</source>
+        <comment>input_profile_loaded</comment>
+        <translation>Inndataprofilen «%s» ble lastet inn.</translation>
+    </message>
+    <message>
+        <source>Failed to load input profile &apos;%s&apos;.</source>
+        <comment>input_profile_load_failed</comment>
+        <translation>Kunne ikke laste inn inndataprofilen «%s».</translation>
+    </message>
+    <message>
+        <source>Input profile &apos;%s&apos; saved.</source>
+        <comment>input_profile_saved</comment>
+        <translation>Inndataprofilen «%s» ble lagret.</translation>
+    </message>
+    <message>
+        <source>Failed to save input profile &apos;%s&apos;.</source>
+        <comment>input_profile_save_failed</comment>
+        <translation>Kunne ikke lagre inndataprofilen «%s».</translation>
+    </message>
+    <message>
+        <source>Input profile &apos;%s&apos; deleted.</source>
+        <comment>input_profile_deleted</comment>
+        <translation>Inndataprofilen «%s» ble slettet.</translation>
+    </message>
+    <message>
+        <source>Failed to delete input profile &apos;%s&apos;.</source>
+        <comment>input_profile_delete_failed</comment>
+        <translation>Kunne ikke slette inndataprofilen «%s».</translation>
     </message>
     <message>
         <source>Now</source>
@@ -6488,6 +6572,20 @@ Spill med flere spor i bin-format krever et CUE-ark (.cue) for å starte.</trans
         <translation>Tar opp. Angi sekvensen med en kontroller eller et tastatur, og trykk deretter på «Stopp opptak». Inndata fra berøringsskjermen tas ikke opp.</translation>
     </message>
     <message>
+        <source>No BIOS Image Found</source>
+        <comment>setup_wizard_no_bios_title</comment>
+        <translation>Fant ingen BIOS-avbildning</translation>
+    </message>
+    <message>
+        <source>No BIOS images were found. DuckStation WILL NOT be able to run games without a BIOS image.
+
+Are you sure you wish to continue without selecting a BIOS image?</source>
+        <comment>setup_wizard_no_bios_message</comment>
+        <translation>Fant ingen BIOS-avbildninger. DuckStation KAN IKKE kjøre spill uten en BIOS-avbildning.
+
+Er du sikker på at du vil fortsette uten å velge en BIOS-avbildning?</translation>
+    </message>
+    <message>
         <source>Swiping outside the controls moves the right stick. With Floating Left Stick on, only the right half of the screen does.</source>
         <comment>settings_summary_bind_to_right_stick</comment>
         <translation>Sveiping utenfor kontrollene beveger høyre spak. Når Flytende venstre spak er på, gjelder dette bare høyre halvdel av skjermen.</translation>
@@ -6601,6 +6699,30 @@ Spill med flere spor i bin-format krever et CUE-ark (.cue) for å starte.</trans
         <source>Macro 8</source>
         <comment>touchscreen_controller_macro_8</comment>
         <translation>Makro 8</translation>
+    </message>
+    <message>
+        <source>Update Notes</source>
+        <comment>legacy_settings_migration_title</comment>
+        <translation>Merknader til oppdateringen</translation>
+    </message>
+    <message>
+        <source>This DuckStation update includes a new user interface. Your settings, controller bindings, game folders and achievements login have been carried over from the previous version.
+
+Your touchscreen controller layout was also converted, but the new controller is laid out differently, so some buttons may need adjusting. Some other settings could not be carried over and have been reset to their defaults. Please review your settings, and change any that are no longer set the way you want.</source>
+        <comment>legacy_settings_migration_message</comment>
+        <translation>Denne DuckStation-oppdateringen har et nytt brukergrensesnitt. Innstillingene, knappetildelingene for kontrolleren, spillmappene og innloggingen til RetroAchievements er overført fra forrige versjon.
+
+Oppsettet for berøringskontrolleren er også konvertert. Den nye kontrolleren har et annet oppsett, så du må kanskje flytte noen knapper. Noen andre innstillinger kunne ikke overføres og er tilbakestilt til standardverdiene. Gå gjennom innstillingene, og endre dem som ikke lenger er slik du vil ha dem.</translation>
+    </message>
+    <message>
+        <source>No games match the selected filter.</source>
+        <comment>game_list_filter_no_matches</comment>
+        <translation>Ingen spill samsvarer med det valgte filteret.</translation>
+    </message>
+    <message>
+        <source>No matching games.</source>
+        <comment>game_list_search_no_matches</comment>
+        <translation>Ingen spill samsvarer med søket.</translation>
     </message>
     <message>
         <source>DuckStation can automatically download covers for games which do not currently have a cover set. Depending on your jurisdiction, game covers may be copyrighted. You are only authorized to use this tool with your own servers and images, we do not provide any.</source>
@@ -11618,6 +11740,15 @@ Alle tilordninger og all konfigurasjon går tapt. Denne handlingen kan ikke angr
     <message>
         <source>Mouse</source>
         <translation>Mus</translation>
+    </message>
+</context>
+<context>
+    <name>CoreAudioStream</name>
+    <message>
+        <source>Failed to load SoundTouch, audio stretching is disabled:
+{}</source>
+        <translation>Kunne ikke laste inn SoundTouch. Tidsstrekking av lyd er deaktivert:
+{}</translation>
     </message>
 </context>
 <context>
@@ -18666,6 +18797,14 @@ Rekursiv skanning tar lengre tid, men finner filer i undermapper.</translation>
     <message>
         <source>Enables idle fast forwarding and idle timeout scaling when enabled.</source>
         <translation>Fremskynder venteløkker og skalerer tidsgrensen for venting på vertikal blanking når spillrettelsen er aktivert.</translation>
+    </message>
+    <message>
+        <source>Enables Immediate Key On/Off</source>
+        <translation>Aktiverer umiddelbar start og stopp av stemmer</translation>
+    </message>
+    <message>
+        <source>Starts and stops SPU voices immediately when enabled, which can fix missing sounds when overclocking.</source>
+        <translation>Når dette er aktivert, starter og stopper SPU-stemmer umiddelbart. Det kan rette opp manglende lyder ved overklokking.</translation>
     </message>
     <message>
         <source>Only one of these patches can be enabled at a time. Enabling this patch disables the others.</source>
@@ -27804,6 +27943,10 @@ Du må lagre til et minnekort og tilbakestille spillet for å fjerne virkningene
         <translation>Bruk av gamle MDEC-rutiner deaktivert.</translation>
     </message>
     <message>
+        <source>SPU immediate key on/off disabled.</source>
+        <translation>Umiddelbar start og stopp av SPU-stemmer er deaktivert.</translation>
+    </message>
+    <message>
         <source>PIO device removed.</source>
         <translation>PIO-enhet fjernet.</translation>
     </message>
@@ -27862,6 +28005,10 @@ Du må lagre til et minnekort og tilbakestille spillet for å fjerne virkningene
     <message>
         <source>Cached interpreter is being used, this may be incompatible with some games.</source>
         <translation>Bufret fortolker brukes. Dette kan være inkompatibelt med enkelte spill.</translation>
+    </message>
+    <message>
+        <source>SPU immediate key on/off is enabled. This may break sound in some games.</source>
+        <translation>Umiddelbar start og stopp av SPU-stemmer er aktivert. Dette kan gi lydproblemer i noen spill.</translation>
     </message>
     <message>
         <source>Texture cache is enabled. This feature is experimental, some games may not render correctly.</source>

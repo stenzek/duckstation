@@ -1111,6 +1111,10 @@ Messages non lus : {}</translation>
         <translation>Mettre en pause au démarrage</translation>
     </message>
     <message>
+        <source>SPU Immediate Key On/Off</source>
+        <translation>Activation et arrêt immédiats des voix du SPU</translation>
+    </message>
+    <message>
         <source>Physical Disc Readahead:</source>
         <translation>Lecture anticipée des disques physiques :</translation>
     </message>
@@ -1240,6 +1244,10 @@ Messages non lus : {}</translation>
     <message>
         <source>Checked</source>
         <translation>Coché</translation>
+    </message>
+    <message>
+        <source>Starts and stops voices as soon as the game requests it, instead of on the next audio sample. Can fix missing or stuck sounds when overclocking, but may break sound in other games.</source>
+        <translation>Démarre et arrête les voix dès que le jeu le demande, sans attendre l’échantillon audio suivant. Cela peut corriger les sons manquants ou bloqués lors du surcadençage, mais perturber le son dans d’autres jeux.</translation>
     </message>
     <message>
         <source>Allows booting libcrypt-protected games without the required subchannel data, such as an SBI file. These games will not run correctly.</source>
@@ -2155,6 +2163,11 @@ Affectation actuelle : %s</translation>
         <translation>Retirer le dossier</translation>
     </message>
     <message>
+        <source>No game folders have been added. Tap the + button to add a folder containing your games.</source>
+        <comment>game_folders_empty</comment>
+        <translation>Aucun dossier de jeux n’a été ajouté. Touchez le bouton + pour ajouter un dossier contenant vos jeux.</translation>
+    </message>
+    <message>
         <source>Global Settings</source>
         <comment>settings_category_global</comment>
         <translation>Paramètres globaux</translation>
@@ -2423,6 +2436,20 @@ Affectation actuelle : %s</translation>
         <comment>achievement_unpinned_from_osd</comment>
         <translation>%1$s détaché de l&apos;OSD.</translation>
     </message>
+    <message numerus="yes">
+        <source>%d leaderboards</source>
+        <comment>leaderboard_summary_format_string</comment>
+        <extracomment>Android plural quantities: one=&quot;%d leaderboard&quot;; other=&quot;%d leaderboards&quot;</extracomment>
+        <translation>
+            <numerusform>%d classement</numerusform>
+            <numerusform>%d classements</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Scores are only submitted in hardcore mode.</source>
+        <comment>leaderboard_hardcore_only_warning</comment>
+        <translation>Les scores ne sont envoyés qu’en mode Hardcore.</translation>
+    </message>
     <message>
         <source>No entries found.</source>
         <comment>leaderboard_no_entries</comment>
@@ -2559,9 +2586,114 @@ Affectation actuelle : %s</translation>
         <translation>Activer la manette tactile</translation>
     </message>
     <message>
+        <source>Selects when the touchscreen controller is shown.</source>
+        <comment>settings_summary_show_touchscreen_controller</comment>
+        <translation>Détermine quand la manette tactile s’affiche.</translation>
+    </message>
+    <message>
         <source>Controller settings initialized with global settings.</source>
         <comment>input_settings_store_initialized</comment>
         <translation>Paramètres de la manette initialisés à partir des paramètres globaux.</translation>
+    </message>
+    <message>
+        <source>Controller Settings</source>
+        <comment>input_settings_source</comment>
+        <translation>Paramètres de la manette</translation>
+    </message>
+    <message>
+        <source>Selects whether this game uses the global controller settings, its own settings, or an input profile.</source>
+        <comment>input_settings_source_summary</comment>
+        <translation>Détermine si ce jeu utilise les paramètres globaux de la manette, ses propres paramètres ou un profil d’entrée.</translation>
+    </message>
+    <message>
+        <source>Global</source>
+        <comment>input_settings_source_global</comment>
+        <translation>Globaux</translation>
+    </message>
+    <message>
+        <source>Game Specific</source>
+        <comment>input_settings_source_game_specific</comment>
+        <translation>Propres au jeu</translation>
+    </message>
+    <message>
+        <source>Profile: %s</source>
+        <comment>input_settings_source_profile</comment>
+        <translation>Profil : %s</translation>
+    </message>
+    <message>
+        <source>Load Profile</source>
+        <comment>input_profile_load</comment>
+        <translation>Charger le profil</translation>
+    </message>
+    <message>
+        <source>Save Profile</source>
+        <comment>input_profile_save</comment>
+        <translation>Enregistrer le profil</translation>
+    </message>
+    <message>
+        <source>Delete Profile</source>
+        <comment>input_profile_delete</comment>
+        <translation>Supprimer le profil</translation>
+    </message>
+    <message>
+        <source>Create New…</source>
+        <comment>input_profile_create_new</comment>
+        <translation>Créer un profil…</translation>
+    </message>
+    <message>
+        <source>Input Profile Name</source>
+        <comment>input_profile_name</comment>
+        <translation>Nom du profil d’entrée</translation>
+    </message>
+    <message>
+        <source>No input profiles available.</source>
+        <comment>input_profile_none_available</comment>
+        <translation>Aucun profil d’entrée disponible.</translation>
+    </message>
+    <message>
+        <source>Loading input profile &apos;%s&apos; will overwrite the current bindings and touchscreen layout. Do you want to continue?</source>
+        <comment>input_profile_load_confirm</comment>
+        <translation>Le chargement du profil d’entrée « %s » remplacera les affectations actuelles et la disposition de la manette tactile. Voulez-vous continuer ?</translation>
+    </message>
+    <message>
+        <source>Delete input profile &apos;%s&apos;? Games using it will fall back to the global controller settings.</source>
+        <comment>input_profile_delete_confirm</comment>
+        <translation>Supprimer le profil d’entrée « %s » ? Les jeux qui l’utilisent reprendront les paramètres globaux de la manette.</translation>
+    </message>
+    <message>
+        <source>&apos;%s&apos; is not a valid profile name.</source>
+        <comment>input_profile_invalid_name</comment>
+        <translation>« %s » n’est pas un nom de profil valide.</translation>
+    </message>
+    <message>
+        <source>Input profile &apos;%s&apos; loaded.</source>
+        <comment>input_profile_loaded</comment>
+        <translation>Profil d’entrée « %s » chargé.</translation>
+    </message>
+    <message>
+        <source>Failed to load input profile &apos;%s&apos;.</source>
+        <comment>input_profile_load_failed</comment>
+        <translation>Impossible de charger le profil d’entrée « %s ».</translation>
+    </message>
+    <message>
+        <source>Input profile &apos;%s&apos; saved.</source>
+        <comment>input_profile_saved</comment>
+        <translation>Profil d’entrée « %s » enregistré.</translation>
+    </message>
+    <message>
+        <source>Failed to save input profile &apos;%s&apos;.</source>
+        <comment>input_profile_save_failed</comment>
+        <translation>Impossible d’enregistrer le profil d’entrée « %s ».</translation>
+    </message>
+    <message>
+        <source>Input profile &apos;%s&apos; deleted.</source>
+        <comment>input_profile_deleted</comment>
+        <translation>Profil d’entrée « %s » supprimé.</translation>
+    </message>
+    <message>
+        <source>Failed to delete input profile &apos;%s&apos;.</source>
+        <comment>input_profile_delete_failed</comment>
+        <translation>Impossible de supprimer le profil d’entrée « %s ».</translation>
     </message>
     <message>
         <source>If the touchscreen controller is not used, an external controller must be mapped.</source>
@@ -3142,6 +3274,20 @@ Affectation actuelle : %s</translation>
         <translation>Ces options vidéo courantes pourront être modifiées après la configuration.</translation>
     </message>
     <message>
+        <source>No BIOS Image Found</source>
+        <comment>setup_wizard_no_bios_title</comment>
+        <translation>Aucune image de BIOS trouvée</translation>
+    </message>
+    <message>
+        <source>No BIOS images were found. DuckStation WILL NOT be able to run games without a BIOS image.
+
+Are you sure you wish to continue without selecting a BIOS image?</source>
+        <comment>setup_wizard_no_bios_message</comment>
+        <translation>Aucune image de BIOS n'a été trouvée. DuckStation NE POURRA PAS lancer de jeux sans image de BIOS.
+
+Êtes-vous sûr de vouloir continuer sans sélectionner d'image de BIOS ?</translation>
+    </message>
+    <message>
         <source>View Selection</source>
         <comment>setup_wizard_view_title</comment>
         <translation>Sélection de l&apos;affichage</translation>
@@ -3249,6 +3395,30 @@ Affectation actuelle : %s</translation>
         <source>Right Button</source>
         <comment>touchscreen_controller_mouse_right</comment>
         <translation>Bouton droit</translation>
+    </message>
+    <message>
+        <source>Update Notes</source>
+        <comment>legacy_settings_migration_title</comment>
+        <translation>Notes de mise à jour</translation>
+    </message>
+    <message>
+        <source>This DuckStation update includes a new user interface. Your settings, controller bindings, game folders and achievements login have been carried over from the previous version.
+
+Your touchscreen controller layout was also converted, but the new controller is laid out differently, so some buttons may need adjusting. Some other settings could not be carried over and have been reset to their defaults. Please review your settings, and change any that are no longer set the way you want.</source>
+        <comment>legacy_settings_migration_message</comment>
+        <translation>Cette mise à jour de DuckStation introduit une nouvelle interface. Vos paramètres, les affectations des commandes et vos dossiers de jeux ont été repris de la version précédente, ainsi que votre connexion à RetroAchievements.
+
+La disposition de votre manette tactile a également été convertie. Comme les commandes de la nouvelle manette sont disposées différemment, vous devrez peut-être repositionner certains boutons. D’autres paramètres n’ont pas pu être repris et ont été réinitialisés à leurs valeurs par défaut. Vérifiez vos paramètres et ajustez ceux qui ne correspondent plus à vos préférences.</translation>
+    </message>
+    <message>
+        <source>No games match the selected filter.</source>
+        <comment>game_list_filter_no_matches</comment>
+        <translation>Aucun jeu ne correspond au filtre sélectionné.</translation>
+    </message>
+    <message>
+        <source>No matching games.</source>
+        <comment>game_list_search_no_matches</comment>
+        <translation>Aucun jeu correspondant.</translation>
     </message>
     <message>
         <source>Scaling</source>
@@ -4434,24 +4604,6 @@ Affectation actuelle : %s</translation>
         <comment>achievement_unpromoted_unlock_reset</comment>
         <translation>Déblocage du succès non promu réinitialisé.</translation>
     </message>
-    <message numerus="yes">
-        <source>%d leaderboards.</source>
-        <comment>leaderboard_summary_format_string</comment>
-        <extracomment>Android plural quantities: one=&quot;%d leaderboard.&quot;; other=&quot;%d leaderboards.&quot;</extracomment>
-        <translation>
-            <numerusform>%d classement.</numerusform>
-            <numerusform>%d classements.</numerusform>
-        </translation>
-    </message>
-    <message numerus="yes">
-        <source>%d leaderboards. Scores are only submitted in hardcore mode.</source>
-        <comment>leaderboard_summary_no_submission_format_string</comment>
-        <extracomment>Android plural quantities: one=&quot;%d leaderboard. Scores are only submitted in hardcore mode.&quot;; other=&quot;%d leaderboards. Scores are only submitted in hardcore mode.&quot;</extracomment>
-        <translation>
-            <numerusform>%d classement. Les scores ne sont envoyés qu’en mode Hardcore.</numerusform>
-            <numerusform>%d classements. Les scores ne sont envoyés qu’en mode Hardcore.</numerusform>
-        </translation>
-    </message>
     <message>
         <source>%1$s · %2$s of %3$s</source>
         <comment>leaderboard_standing_format_string</comment>
@@ -4573,11 +4725,6 @@ Affectation actuelle : %s</translation>
         <translation>Afficher la manette tactile</translation>
     </message>
     <message>
-        <source>Chooses when the touchscreen controller is shown.</source>
-        <comment>settings_summary_show_touchscreen_controller</comment>
-        <translation>Détermine quand la manette tactile est affichée.</translation>
-    </message>
-    <message>
         <source>Never</source>
         <comment>touchscreen_controller_show_never</comment>
         <translation>Jamais</translation>
@@ -4596,11 +4743,6 @@ Affectation actuelle : %s</translation>
         <source>Always</source>
         <comment>touchscreen_controller_show_always</comment>
         <translation>Toujours</translation>
-    </message>
-    <message>
-        <source>Game Specific Settings</source>
-        <comment>input_settings_game_specific</comment>
-        <translation>Paramètres spécifiques au jeu</translation>
     </message>
     <message>
         <source>Settings are unavailable for this game.</source>
@@ -5645,19 +5787,9 @@ Des superpositions de bordure supplémentaires peuvent être ajoutées dans
         <translation>Superposition de bordure</translation>
     </message>
     <message>
-        <source>Patches Unavailable</source>
-        <comment>game_properties_patches_unavailable</comment>
-        <translation>Correctifs indisponibles</translation>
-    </message>
-    <message>
         <source>No patches are available for this game.</source>
         <comment>game_properties_patches_unavailable_summary</comment>
         <translation>Aucun patch n&apos;est disponible pour ce jeu.</translation>
-    </message>
-    <message>
-        <source>Patch Codes Unavailable</source>
-        <comment>game_properties_patch_codes_unavailable</comment>
-        <translation>Codes de correctif indisponibles</translation>
     </message>
     <message>
         <source>No patch codes are available for this game.</source>
@@ -7197,16 +7329,6 @@ Les jeux multipistes au format bin nécessitent une feuille CUE (.cue) pour dém
         <source>%1$d of %2$d unpromoted</source>
         <comment>achievement_summary_unpromoted_format_string</comment>
         <translation>%1$d sur %2$d succès non promus</translation>
-    </message>
-    <message>
-        <source>Game Specific Controller Settings</source>
-        <comment>input_settings_game_specific_input</comment>
-        <translation>Paramètres de la manette spécifiques au jeu</translation>
-    </message>
-    <message>
-        <source>Uses separate controller settings for this game instead of the global settings.</source>
-        <comment>input_settings_game_specific_summary</comment>
-        <translation>Utilise des paramètres de manette distincts pour ce jeu à la place des paramètres globaux.</translation>
     </message>
     <message>
         <source>Copy %s to…</source>
@@ -11625,6 +11747,15 @@ Toutes les affectations et la configuration seront perdues. Vous ne pouvez pas a
     <message>
         <source>Mouse</source>
         <translation>Souris</translation>
+    </message>
+</context>
+<context>
+    <name>CoreAudioStream</name>
+    <message>
+        <source>Failed to load SoundTouch, audio stretching is disabled:
+{}</source>
+        <translation>Impossible de charger SoundTouch. L’étirement audio est désactivé :
+{}</translation>
     </message>
 </context>
 <context>
@@ -18667,6 +18798,14 @@ L&apos;analyse récursive prend plus de temps, mais elle permet d&apos;identifie
     <message>
         <source>Enables idle fast forwarding and idle timeout scaling when enabled.</source>
         <translation>Accélère les boucles d&apos;attente du CPU et ajuste le délai d&apos;attente du retour vertical lorsque le correctif est activé.</translation>
+    </message>
+    <message>
+        <source>Enables Immediate Key On/Off</source>
+        <translation>Active le démarrage et l’arrêt immédiats des voix</translation>
+    </message>
+    <message>
+        <source>Starts and stops SPU voices immediately when enabled, which can fix missing sounds when overclocking.</source>
+        <translation>Lorsque cette option est activée, les voix du SPU démarrent et s’arrêtent immédiatement, ce qui peut corriger les sons manquants lors du surcadençage.</translation>
     </message>
     <message>
         <source>Only one of these patches can be enabled at a time. Enabling this patch disables the others.</source>
@@ -27786,6 +27925,10 @@ Vous devez sauvegarder sur une carte mémoire et réinitialiser le jeu pour annu
         <translation>Utilisation des anciennes routines MDEC désactivée.</translation>
     </message>
     <message>
+        <source>SPU immediate key on/off disabled.</source>
+        <translation>Activation et arrêt immédiats des voix du SPU désactivés.</translation>
+    </message>
+    <message>
         <source>PIO device removed.</source>
         <translation>Périphérique PIO supprimé.</translation>
     </message>
@@ -27824,6 +27967,10 @@ Vous devez sauvegarder sur une carte mémoire et réinitialiser le jeu pour annu
     <message>
         <source>Cached interpreter is being used, this may be incompatible with some games.</source>
         <translation>L&apos;interpréteur mis en cache est utilisé, cela peut être incompatible avec certains jeux.</translation>
+    </message>
+    <message>
+        <source>SPU immediate key on/off is enabled. This may break sound in some games.</source>
+        <translation>Activation et arrêt immédiats des voix du SPU activés. Cela peut perturber le son dans certains jeux.</translation>
     </message>
     <message>
         <source>Texture cache is enabled. This feature is experimental, some games may not render correctly.</source>
