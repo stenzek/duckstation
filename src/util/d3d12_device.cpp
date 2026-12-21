@@ -1261,7 +1261,10 @@ GPUPresentResult D3D12Device::BeginPresent(GPUSwapChain* swap_chain, u32 clear_c
 
   // Buffers are released if resizing or recreating the swap chain failed.
   if (SC->m_swap_chain_buffers.empty()) [[unlikely]]
+  {
+    FlushCommands();
     return GPUPresentResult::SkipPresent;
+  }
 
   // TODO: Check if the device was lost.
 
