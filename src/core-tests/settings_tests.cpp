@@ -236,3 +236,51 @@ TEST(Settings, DisplayScalingAndFMVScalingAreIndependent)
   EXPECT_EQ(s.display_scaling, DisplayScalingMode::Lanczos);
   EXPECT_EQ(s.display_scaling_24bit, Settings::DEFAULT_DISPLAY_SCALING);
 }
+
+TEST(Settings, LoadAudioStreamSettings)
+{
+  INISettingsInterface si;
+  si.SetStringValue(Settings::AUDIO_SECTION_NAME, "StretchMode", "Resample");
+  si.SetIntValue(Settings::AUDIO_SECTION_NAME, "BufferMS", 80);
+  si.SetIntValue(Settings::AUDIO_SECTION_NAME, "OutputLatencyMS", 35);
+  si.SetBoolValue(Settings::AUDIO_SECTION_NAME, "OutputLatencyMinimal", true);
+  si.SetIntValue(Settings::AUDIO_SECTION_NAME, "StretchSequenceLengthMS", 40);
+  si.SetIntValue(Settings::AUDIO_SECTION_NAME, "StretchSeekWindowMS", 25);
+  si.SetIntValue(Settings::AUDIO_SECTION_NAME, "StretchOverlapMS", 12);
+  si.SetBoolValue(Settings::AUDIO_SECTION_NAME, "StretchUseQuickSeek", true);
+  si.SetBoolValue(Settings::AUDIO_SECTION_NAME, "StretchUseAAFilter", true);
+  si.SetStringValue(Settings::AUDIO_SECTION_NAME, "SurroundMode",
+                    AudioMatrixDecoder::GetModeName(AudioSurroundMode::Surround51));
+  si.SetBoolValue(Settings::AUDIO_SECTION_NAME, "SurroundLFE", true);
+  si.SetBoolValue(Settings::AUDIO_SECTION_NAME, "SurroundRearAmbience", true);
+  si.SetBoolValue(Settings::AUDIO_SECTION_NAME, "SurroundMultiBand", true);
+
+  Settings s;
+  s.Load(si, si);
+  EXPECT_EQ(s.audio_stretch_mode, AudioStretchMode::Resample);
+  EXPECT_EQ(s.audio_buffer_ms, 80);
+  EXPECT_EQ(s.audio_output_latency_ms, 35);
+  EXPECT_TRUE(s.audio_output_latency_minimal);
+  EXPECT_EQ(s.audio_stretch_sequence_length_ms, 40);
+  EXPECT_EQ(s.audio_stretch_seekwindow_ms, 25);
+  EXPECT_EQ(s.audio_stretch_overlap_ms, 12);
+  EXPECT_TRUE(s.audio_stretch_use_quickseek);
+  EXPECT_TRUE(s.audio_stretch_use_aa_filter);
+  EXPECT_EQ(s.audio_surround_mode, AudioSurroundMode::Surround51);
+  EXPECT_TRUE(s.audio_surround_lfe);
+  EXPECT_TRUE(s.audio_surround_rear_ambience);
+  EXPECT_TRUE(s.audio_surround_multiband);
+}
+
+TEST(Settings, AudioStretchModeNames)
+{
+  // Off is stored as "None".
+  EXPECT_STREQ(Settings::GetAudioStretchModeName(AudioStretchMode::Off), "None");
+  EXPECT_FALSE(Settings::ParseAudioStretchMode("Off").has_value());
+
+  for (u32 i = 0; i < static_cast<u32>(AudioStretchMode::Count); i++)
+  {
+    const AudioStretchMode mode = static_cast<AudioStretchMode>(i);
+    EXPECT_EQ(Settings::ParseAudioStretchMode(Settings::GetAudioStretchModeName(mode)), mode);
+  }
+}
