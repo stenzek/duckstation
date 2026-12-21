@@ -1,5 +1,5 @@
 # SPDX-FileCopyrightText: 2019-2026 Connor McLaughlin <stenzek@gmail.com>
-# SPDX-License-Identifier: CC-BY-NC-ND-4.0
+# SPDX-License-Identifier: PolyForm-Strict-1.0.0
 
 # Renderer options.
 option(ENABLE_OPENGL "Build with OpenGL renderer" ON)
@@ -9,6 +9,7 @@ option(BUILD_REGTEST "Build regression test runner" OFF)
 option(BUILD_TESTS "Build unit tests" OFF)
 option(DISABLE_SSE4 "Build with SSE4 instructions disabled, reduces performance" OFF)
 option(DISABLE_SIMD "Disable explicit SIMD code paths and use scalar fallbacks, for testing" OFF)
+option(DISABLE_PCH "Disable precompiled headers, for checking that sources include what they use" OFF)
 
 if(APPLE)
   option(BUILD_MACOS_BUNDLE "Build MacOS application bundles" OFF)
@@ -18,6 +19,10 @@ if(APPLE)
   if(CMAKE_GENERATOR MATCHES "Xcode" AND BUILD_MACOS_BUNDLE)
     message(FATAL_ERROR "Cannot build bundles when using the Xcode generator")
   endif()
+endif()
+
+if(DISABLE_PCH)
+  set(CMAKE_DISABLE_PRECOMPILE_HEADERS ON)
 endif()
 
 # Set _DEBUG macro for Debug builds.

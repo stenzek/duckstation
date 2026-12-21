@@ -1,5 +1,5 @@
 # SPDX-FileCopyrightText: 2019-2026 Connor McLaughlin <stenzek@gmail.com>
-# SPDX-License-Identifier: CC-BY-NC-ND-4.0
+# SPDX-License-Identifier: PolyForm-Strict-1.0.0
 
 message(STATUS "Build Type: ${CMAKE_BUILD_TYPE}")
 string(TOUPPER "${CMAKE_BUILD_TYPE}" CMAKE_BUILD_TYPE_UPPER)
@@ -52,26 +52,22 @@ if(DEFINED HOST_CACHE_LINE_SIZE)
 endif()
 
 if(NOT IS_SUPPORTED_COMPILER)
-  message(WARNING "*************** UNSUPPORTED CONFIGURATION ***************
-You are not compiling DuckStation with a supported compiler.
-It may not even build successfully.
-DuckStation only supports the Clang and MSVC compilers.
-No support will be provided, continue at your own risk.
-*********************************************************")
+  message(WARNING "You are not compiling DuckStation with a supported compiler, and it may not even build "
+                  "successfully. DuckStation only supports the Clang compiler. No support will be provided,"
+                  "continue at your own risk.")
 endif()
 
 if(CPU_ARCH_X64 AND DISABLE_SSE4)
-  message(WARNING "*********************** WARNING ***********************
-SSE4 instructions are disabled. This will result in
-reduced performance. You should not enable this option
-unless you have a pre-2008 CPU.
-*******************************************************")
+  message(WARNING "SSE4 instructions are disabled, which will result in reduced performance. You should not "
+                  "enable this option unless you have a pre-2008 CPU.")
 endif()
 
 if(DISABLE_SIMD)
-  message(WARNING "*********************** WARNING ***********************
-SIMD code paths are disabled. This will result in
-SIGNIFICANTLY reduced performance. This option is only
-intended for testing the scalar fallback code paths.
-*******************************************************")
+  message(WARNING "SIMD code paths are disabled, which will result in SIGNIFICANTLY reduced performance. This "
+                  "option is only intended for testing the scalar fallback code paths.")
+endif()
+
+if(DISABLE_PCH)
+  message(WARNING "Precompiled headers are disabled, which will significantly increase build times. This "
+                  "option is only intended for checking that sources include what they use.")
 endif()
