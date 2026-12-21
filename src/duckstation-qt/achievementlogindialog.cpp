@@ -15,6 +15,8 @@
 
 #include <QtCore/QPointer>
 
+using namespace Qt::StringLiterals;
+
 AchievementLoginDialog::AchievementLoginDialog(QWidget* parent, Achievements::LoginRequestReason reason)
   : QDialog(parent), m_reason(reason)
 {
@@ -36,6 +38,8 @@ AchievementLoginDialog::AchievementLoginDialog(QWidget* parent, Achievements::Lo
   }
 
   m_login = m_ui.buttonBox->addButton(tr("&Login"), QDialogButtonBox::AcceptRole);
+  m_login->setIcon(QIcon(u":/icons/monochrome/svg/login-box-line.svg"_s));
+  m_ui.buttonBox->button(QDialogButtonBox::Cancel)->setIcon(QIcon(u":/icons/monochrome/svg/close-line.svg"_s));
   m_login->setEnabled(false);
   connectUi();
 }

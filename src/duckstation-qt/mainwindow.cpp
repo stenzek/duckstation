@@ -1211,8 +1211,10 @@ bool MainWindow::openResumeStateDialog(const std::string& path, std::string save
       QMessageBox::NoButton);
 
     QPushButton* const boot = msgbox->addButton(tr("Fresh Boot"), QMessageBox::AcceptRole);
+    boot->setIcon(QIcon(u":/icons/monochrome/svg/play-line.svg"_s));
     QPushButton* const delboot = msgbox->addButton(tr("Delete And Boot"), QMessageBox::AcceptRole);
-    msgbox->addButton(QMessageBox::Cancel);
+    delboot->setIcon(QIcon(u":/icons/monochrome/svg/trash-fill.svg"_s));
+    msgbox->addButton(QMessageBox::Cancel)->setIcon(QIcon(u":/icons/monochrome/svg/close-line.svg"_s));
 
     connect(msgbox, &QMessageBox::finished, this,
             [this, path, save_state_path = std::move(save_state_path), msgbox, boot, delboot]() mutable {
@@ -1293,9 +1295,13 @@ bool MainWindow::openResumeStateDialog(const std::string& path, std::string save
   QDialogButtonBox* const bbox = new QDialogButtonBox(Qt::Horizontal, dlg);
 
   QPushButton* const load = bbox->addButton(tr("Load State"), QDialogButtonBox::AcceptRole);
+  load->setIcon(QIcon(u":/icons/monochrome/svg/folder-open-line.svg"_s));
   QPushButton* const boot = bbox->addButton(tr("Fresh Boot"), QDialogButtonBox::RejectRole);
+  boot->setIcon(QIcon(u":/icons/monochrome/svg/play-line.svg"_s));
   QPushButton* const delboot = bbox->addButton(tr("Delete And Boot"), QDialogButtonBox::RejectRole);
+  delboot->setIcon(QIcon(u":/icons/monochrome/svg/trash-fill.svg"_s));
   QPushButton* const cancel = bbox->addButton(QDialogButtonBox::Cancel);
+  cancel->setIcon(QIcon(u":/icons/monochrome/svg/close-line.svg"_s));
   load->setDefault(true);
 
   connect(load, &QPushButton::clicked, [this, dlg, path = media_path, save_state_path]() mutable {
