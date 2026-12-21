@@ -88,6 +88,9 @@ private:
   void ReadStereoFrames(SampleType* samples, u32 num_frames);
   void ReadFrames(SampleType* samples, u32 num_frames) override;
 
+  // Members are grouped by the thread that writes them, so the writer and audio thread don't share cache lines.
+
+  // set at initialization, or rarely written
   std::unique_ptr<AudioStream> m_stream;
   u32 m_sample_rate = 0;
   std::atomic<u32> m_volume{0};
@@ -96,21 +99,27 @@ private:
   AudioStretchMode m_stretch_mode = AudioStretchMode::Off;
   AudioSurroundMode m_surround_mode = AudioSurroundMode::Disabled;
 
-  bool m_stretch_inactive = false;
-  bool m_filling = false;
   bool m_paused = false;
 
   u32 m_buffer_size = 0;
+  u32 m_target_buffer_size = 0;
   Common::unique_aligned_ptr<s16[]> m_buffer;
 
   // float buffer, soundtouch only accepts float samples as input, used on the audio thread
   Common::unique_aligned_ptr<float[]> m_float_buffer;
 
-  std::atomic<u32> m_rpos{0};
-  std::atomic<u32> m_wpos{0};
+  void* m_soundtouch = nullptr;
 
-  // stretching runs on the audio thread, these are set by the writer
+  // set by the writer
+  ALIGN_TO_CACHE_LINE std::atomic<u32> m_wpos{0};
+
+  // stretching runs on the audio thread, this is set by the writer
   std::atomic<float> m_nominal_rate{1.0f};
+
+  // set by the audio thread
+  ALIGN_TO_CACHE_LINE std::atomic<u32> m_rpos{0};
+
+  // set by the writer when slowing down, but cleared by the audio thread on every stretched callback
   std::atomic<bool> m_stretch_reset_request{false};
 
   // output buffered in the stretcher, set by the audio thread
@@ -119,12 +128,9 @@ private:
   // last callback size, set by the audio thread
   std::atomic<u32> m_callback_frames{0};
 
-  void* m_soundtouch = nullptr;
+  bool m_stretch_inactive = false;
+  bool m_filling = false;
 
-  // expands the stereo output on the audio thread when surround is enabled
-  AudioMatrixDecoder m_matrix_decoder;
-
-  u32 m_target_buffer_size = 0;
   u32 m_stretch_reset = 0;
   u64 m_stretch_reset_time = 0;
 
@@ -137,4 +143,7 @@ private:
   float m_dynamic_target_usage = 0.0f;
   float m_average_tempo = 1.0f;
   float m_max_tempo = 1.0f;
+
+  // expands the stereo output on the audio thread when surround is enabled
+  AudioMatrixDecoder m_matrix_decoder;
 };
