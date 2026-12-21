@@ -24,6 +24,9 @@
     <ClInclude Include="include\fmt\std.h" />
     <ClInclude Include="include\fmt\xchar.h" />
   </ItemGroup>
+  <ItemGroup>
+    <Text Include="CMakeLists.txt" />
+  </ItemGroup>
   <Import Project="..\vsprops\StaticLibrary.props" />
   <ItemDefinitionGroup>
     <ClCompile>

@@ -83,6 +83,9 @@
     <Natvis Include="src\client\rc_client_types.natvis" />
     <Natvis Include="src\runtime\rc_runtime_types.natvis" />
   </ItemGroup>
+  <ItemGroup>
+    <Text Include="CMakeLists.txt" />
+  </ItemGroup>
   <PropertyGroup Label="Globals">
     <ProjectGuid>{4BA0A6D4-3AE1-42B2-9347-096FD023FF64}</ProjectGuid>
   </PropertyGroup>

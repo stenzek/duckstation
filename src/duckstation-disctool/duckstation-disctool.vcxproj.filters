@@ -12,4 +12,7 @@
   <ItemGroup>
     <ClInclude Include="disctool.h" />
   </ItemGroup>
+  <ItemGroup>
+    <Text Include="CMakeLists.txt" />
+  </ItemGroup>
 </Project>

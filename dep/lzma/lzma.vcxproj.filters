@@ -73,4 +73,7 @@
     <ClInclude Include="include\XzEnc.h" />
     <ClInclude Include="include\7zWindows.h" />
   </ItemGroup>
+  <ItemGroup>
+    <Text Include="CMakeLists.txt" />
+  </ItemGroup>
 </Project>

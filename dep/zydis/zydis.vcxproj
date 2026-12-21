@@ -80,6 +80,9 @@
     <ClInclude Include="include\Zydis\Utils.h" />
     <ClInclude Include="include\Zydis\Zydis.h" />
   </ItemGroup>
+  <ItemGroup>
+    <Text Include="CMakeLists.txt" />
+  </ItemGroup>
   <Import Project="..\vsprops\StaticLibrary.props" />
   <ItemDefinitionGroup>
     <ClCompile>

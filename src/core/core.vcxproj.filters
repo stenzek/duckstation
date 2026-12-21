@@ -173,4 +173,7 @@
     <None Include="cdrom.inl" />
     <None Include="gpu_sw_rasterizer.inl" />
   </ItemGroup>
+  <ItemGroup>
+    <Text Include="CMakeLists.txt" />
+  </ItemGroup>
 </Project>

@@ -15,4 +15,7 @@
     <ClCompile Include="core_audio_stream_tests.cpp" />
     <ClCompile Include="symbol_file_tests.cpp" />
   </ItemGroup>
+  <ItemGroup>
+    <Text Include="CMakeLists.txt" />
+  </ItemGroup>
 </Project>

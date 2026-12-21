@@ -28,6 +28,9 @@
   <ItemGroup>
     <None Include="src\effect_symbol_table_intrinsics.inl" />
   </ItemGroup>
+  <ItemGroup>
+    <Text Include="CMakeLists.txt" />
+  </ItemGroup>
   <Import Project="..\vsprops\StaticLibrary.props" />
   <ItemDefinitionGroup>
     <ClCompile>

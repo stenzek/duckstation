@@ -6,4 +6,7 @@
   <ItemGroup>
     <ClCompile Include="src\D3D12MemAlloc.cpp" />
   </ItemGroup>
+  <ItemGroup>
+    <Text Include="CMakeLists.txt" />
+  </ItemGroup>
 </Project>

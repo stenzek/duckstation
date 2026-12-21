@@ -223,6 +223,9 @@
     <None Include="cdrom.inl" />
     <None Include="gpu_sw_rasterizer.inl" />
   </ItemGroup>
+  <ItemGroup>
+    <Text Include="CMakeLists.txt" />
+  </ItemGroup>
   <PropertyGroup Label="Globals">
     <ProjectGuid>{868B98C8-65A1-494B-8346-250A73A48C0A}</ProjectGuid>
   </PropertyGroup>

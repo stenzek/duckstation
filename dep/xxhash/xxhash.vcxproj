@@ -15,6 +15,9 @@
     </ClInclude>
   </ItemGroup>
 
+  <ItemGroup>
+    <Text Include="CMakeLists.txt" />
+  </ItemGroup>
   <PropertyGroup Label="Globals">
     <ProjectGuid>{09553C96-9F39-49BF-8AE6-7ACBD07C410C}</ProjectGuid>
   </PropertyGroup>

@@ -22,6 +22,9 @@
     <ClInclude Include="include\glad\wgl.h" />
     <ClInclude Include="include\KHR\khrplatform.h" />
   </ItemGroup>
+  <ItemGroup>
+    <Text Include="CMakeLists.txt" />
+  </ItemGroup>
   <Import Project="..\vsprops\StaticLibrary.props" />
   <ItemDefinitionGroup>
     <ClCompile>

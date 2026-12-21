@@ -36,6 +36,9 @@
     </ClCompile>
     <ClCompile Include="subprojects\speex\resample.c" />
   </ItemGroup>
+  <ItemGroup>
+    <Text Include="CMakeLists.txt" />
+  </ItemGroup>
   <PropertyGroup Label="Globals">
     <ProjectGuid>{72F9423C-91EE-4487-AAC6-555ED6F61AA1}</ProjectGuid>
   </PropertyGroup>

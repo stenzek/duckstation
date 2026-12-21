@@ -26,4 +26,7 @@
     <ClCompile Include="src\gtest-typed-test.cc" />
     <ClCompile Include="src\gtest-assertion-result.cc" />
   </ItemGroup>
+  <ItemGroup>
+    <Text Include="CMakeLists.txt" />
+  </ItemGroup>
 </Project>

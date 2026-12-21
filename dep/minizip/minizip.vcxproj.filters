@@ -15,4 +15,7 @@
     <ClInclude Include="include\ioapi.h" />
     <ClInclude Include="include\iowin32.h" />
   </ItemGroup>
+  <ItemGroup>
+    <Text Include="CMakeLists.txt" />
+  </ItemGroup>
 </Project>

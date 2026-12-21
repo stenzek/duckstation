@@ -73,6 +73,9 @@
     <ClCompile Include="src\c4\yml\preprocess.cpp" />
     <ClCompile Include="src\c4\yml\tree.cpp" />
   </ItemGroup>
+  <ItemGroup>
+    <Text Include="CMakeLists.txt" />
+  </ItemGroup>
   <Import Project="..\vsprops\StaticLibrary.props" />
   <ItemDefinitionGroup>
     <ClCompile>

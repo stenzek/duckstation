@@ -29,6 +29,9 @@
     <ClCompile Include="src\gtest.cc" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Text Include="CMakeLists.txt" />
+  </ItemGroup>
   <PropertyGroup Label="Globals">
     <ProjectGuid>{49953E1B-2EF7-46A4-B88B-1BF9E099093B}</ProjectGuid>
   </PropertyGroup>

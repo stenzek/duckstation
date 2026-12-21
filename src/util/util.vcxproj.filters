@@ -187,4 +187,7 @@
     <None Include="metal_shaders.metal" />
     <None Include="opengl_context_agl.mm" />
   </ItemGroup>
+  <ItemGroup>
+    <Text Include="CMakeLists.txt" />
+  </ItemGroup>
 </Project>

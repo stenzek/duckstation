@@ -13,6 +13,9 @@
     <None Include="gen_scmversion.sh" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Text Include="CMakeLists.txt" />
+  </ItemGroup>
   <PropertyGroup Label="Globals">
     <ProjectGuid>{075CED82-6A20-46DF-94C7-9624AC9DDBEB}</ProjectGuid>
     <DisableFastUpToDateCheck>true</DisableFastUpToDateCheck>

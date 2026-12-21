@@ -251,4 +251,7 @@
       <Filter>runtime</Filter>
     </Natvis>
   </ItemGroup>
+  <ItemGroup>
+    <Text Include="CMakeLists.txt" />
+  </ItemGroup>
 </Project>

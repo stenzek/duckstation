@@ -286,4 +286,7 @@
       <Filter>translations</Filter>
     </QtTs>
   </ItemGroup>
+  <ItemGroup>
+    <Text Include="CMakeLists.txt" />
+  </ItemGroup>
 </Project>

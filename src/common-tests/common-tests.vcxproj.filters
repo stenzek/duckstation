@@ -24,4 +24,7 @@
   <ItemGroup>
     <ClInclude Include="temp_file.h" />
   </ItemGroup>
+  <ItemGroup>
+    <Text Include="CMakeLists.txt" />
+  </ItemGroup>
 </Project>

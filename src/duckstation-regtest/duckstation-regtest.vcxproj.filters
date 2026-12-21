@@ -3,4 +3,7 @@
   <ItemGroup>
     <ClCompile Include="regtest_host.cpp" />
   </ItemGroup>
+  <ItemGroup>
+    <Text Include="CMakeLists.txt" />
+  </ItemGroup>
 </Project>

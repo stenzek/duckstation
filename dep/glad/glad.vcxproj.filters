@@ -12,4 +12,7 @@
     <ClInclude Include="include\glad\gl.h" />
     <ClInclude Include="include\KHR\khrplatform.h" />
   </ItemGroup>
+  <ItemGroup>
+    <Text Include="CMakeLists.txt" />
+  </ItemGroup>
 </Project>

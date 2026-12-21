@@ -20,4 +20,7 @@
     <ClInclude Include="include\fmt\color.h" />
     <ClInclude Include="include\fmt\base.h" />
   </ItemGroup>
+  <ItemGroup>
+    <Text Include="CMakeLists.txt" />
+  </ItemGroup>
 </Project>

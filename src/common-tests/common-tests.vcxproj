@@ -33,6 +33,9 @@
       <Project>{ee054e08-3799-4a59-a422-18259c105ffd}</Project>
     </ProjectReference>
   </ItemGroup>
+  <ItemGroup>
+    <Text Include="CMakeLists.txt" />
+  </ItemGroup>
   <PropertyGroup Label="Globals">
     <ProjectGuid>{73403A7E-328B-8B23-00C7-3520A328BDFB}</ProjectGuid>
   </PropertyGroup>

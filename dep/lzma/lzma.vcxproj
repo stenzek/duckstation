@@ -74,6 +74,9 @@
     <ClInclude Include="include\XzCrc64.h" />
     <ClInclude Include="include\XzEnc.h" />
   </ItemGroup>
+  <ItemGroup>
+    <Text Include="CMakeLists.txt" />
+  </ItemGroup>
   <PropertyGroup Label="Globals">
     <ProjectGuid>{DD944834-7899-4C1C-A4C1-064B5009D239}</ProjectGuid>
   </PropertyGroup>

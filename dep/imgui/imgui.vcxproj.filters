@@ -24,4 +24,7 @@
   <ItemGroup>
     <Natvis Include="imgui.natvis" />
   </ItemGroup>
+  <ItemGroup>
+    <Text Include="CMakeLists.txt" />
+  </ItemGroup>
 </Project>
