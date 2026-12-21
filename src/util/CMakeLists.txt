@@ -33,6 +33,7 @@ add_library(util
   dyn_libzip.h
   dyn_sdl.h
   dyn_shaderc.h
+  dyn_soundtouch.h
   dyn_spirv_cross.h
   dyn_sqlite.h
   elf_file.cpp

@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: 2019-2026 Connor McLaughlin <stenzek@gmail.com>
-// SPDX-License-Identifier: CC-BY-NC-ND-4.0
+// SPDX-License-Identifier: PolyForm-Strict-1.0.0
 
 #include "dyn_freetype.h"
 #include "dyn_libjpeg.h"
@@ -9,6 +9,7 @@
 #include "dyn_plutosvg.h"
 #include "dyn_sdl.h"
 #include "dyn_shaderc.h"
+#include "dyn_soundtouch.h"
 #include "dyn_spirv_cross.h"
 #include "dyn_sqlite.h"
 
@@ -31,6 +32,7 @@ static_assert(std::is_trivially_copyable_v<DynLibWebP> && std::is_standard_layou
 static_assert(std::is_trivially_copyable_v<DynLibZip> && std::is_standard_layout_v<DynLibZip>);
 static_assert(std::is_trivially_copyable_v<DynSDL> && std::is_standard_layout_v<DynSDL>);
 static_assert(std::is_trivially_copyable_v<DynShaderc> && std::is_standard_layout_v<DynShaderc>);
+static_assert(std::is_trivially_copyable_v<DynSoundTouch> && std::is_standard_layout_v<DynSoundTouch>);
 static_assert(std::is_trivially_copyable_v<DynSpirvCross> && std::is_standard_layout_v<DynSpirvCross>);
 static_assert(std::is_trivially_copyable_v<DynSqlite> && std::is_standard_layout_v<DynSqlite>);
 
@@ -41,6 +43,7 @@ static constexpr int PLUTOSVG_MAJOR_VERSION = -1;
 static constexpr int LIBPNG_MAJOR_VERSION = -1;
 static constexpr int LIBSDL_MAJOR_VERSION = -1;
 static constexpr int LIBZIP_MAJOR_VERSION = -1;
+static constexpr int SOUNDTOUCH_MAJOR_VERSION = -1;
 static constexpr int SQLITE_MAJOR_VERSION = -1;
 static constexpr int SPIRV_CROSS_MAJOR_VERSION = -1;
 #else
@@ -49,6 +52,7 @@ static constexpr int PLUTOSVG_MAJOR_VERSION = 0;
 static constexpr int LIBPNG_MAJOR_VERSION = 16;
 static constexpr int LIBZIP_MAJOR_VERSION = 5;
 static constexpr int LIBSDL_MAJOR_VERSION = 0;
+static constexpr int SOUNDTOUCH_MAJOR_VERSION = 2;
 static constexpr int SQLITE_MAJOR_VERSION = 3;
 static constexpr int SPIRV_CROSS_MAJOR_VERSION = SPVC_C_API_VERSION_MAJOR;
 #endif
@@ -72,6 +76,8 @@ struct Locals
   std::once_flag libzip_init_flag;
   DynamicLibrary sqlite_library;
   std::once_flag sqlite_init_flag;
+  DynamicLibrary soundtouch_library;
+  std::once_flag soundtouch_init_flag;
   DynamicLibrary shaderc_library;
   std::once_flag shaderc_init_flag;
   shaderc_compiler_t shaderc_compiler;
@@ -90,6 +96,7 @@ DynLibWebP g_dyn_libwebp;
 DynLibPNG g_dyn_libpng;
 DynLibZip g_dyn_libzip;
 DynSqlite g_dyn_sqlite;
+DynSoundTouch g_dyn_soundtouch;
 DynShaderc g_dyn_shaderc;
 DynSpirvCross g_dyn_spirv_cross;
 DynSDL g_dyn_sdl;
@@ -260,6 +267,21 @@ bool DynSqlite::Open(Error* error)
 
   return LoadDynLib("sqlite3", SQLITE_MAJOR_VERSION, s_locals.sqlite_library, s_locals.sqlite_init_flag,
                     s_sqlite_symbols, error);
+}
+
+static const DynamicLibrary::SymbolTable s_soundtouch_symbols[] = {
+#define RESOLVE_SYMBOL(F) {"soundtouch_" #F, (void**)&g_dyn_soundtouch.F},
+  DYN_SOUNDTOUCH_FUNCTIONS(RESOLVE_SYMBOL)
+#undef RESOLVE_SYMBOL
+};
+
+bool DynSoundTouch::Open(Error* const error)
+{
+  if (s_locals.soundtouch_library.IsOpen()) [[likely]]
+    return true;
+
+  return LoadDynLib("soundtouch", SOUNDTOUCH_MAJOR_VERSION, s_locals.soundtouch_library, s_locals.soundtouch_init_flag,
+                    s_soundtouch_symbols, error);
 }
 
 static const DynamicLibrary::SymbolTable s_shaderc_symbols[] = {

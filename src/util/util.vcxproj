@@ -13,6 +13,7 @@
     <ClInclude Include="object_archive.h" />
     <ClInclude Include="compress_helpers.h" />
     <ClInclude Include="dyn_shaderc.h" />
+    <ClInclude Include="dyn_soundtouch.h" />
     <ClInclude Include="dyn_spirv_cross.h" />
     <ClInclude Include="dyn_libpng.h" />
     <ClInclude Include="elf_file.h" />

@@ -4,6 +4,10 @@
 #include "core_audio_stream.h"
 #include "settings.h"
 
+#include "util/dyn_soundtouch.h"
+#include "util/imgui_manager.h"
+#include "util/translation.h"
+
 #include "common/align.h"
 #include "common/assert.h"
 #include "common/error.h"
@@ -11,8 +15,10 @@
 #include "common/log.h"
 #include "common/timer.h"
 
-#include "soundtouch/SoundTouch.h"
-#include "soundtouch/SoundTouchDLL.h"
+#include "IconsEmoji.h"
+
+#include <fmt/format.h>
+#include <soundtouch/SoundTouch.h>
 
 #include <algorithm>
 #include <cmath>
@@ -50,6 +56,16 @@ bool CoreAudioStream::Initialize(AudioBackend backend, u32 sample_rate, std::str
 
     // always paused to avoid output
     m_paused = true;
+  }
+
+  Error soundtouch_error;
+  if (m_stretch_mode != AudioStretchMode::Off && !g_dyn_soundtouch.Open(&soundtouch_error))
+  {
+    Host::AddIconOSDMessage(
+      OSDMessageType::Error, "SoundTouchLoad", ICON_EMOJI_WARNING,
+      fmt::format(TRANSLATE_FS("CoreAudioStream", "Failed to load SoundTouch, audio stretching is disabled:\n{}"),
+                  soundtouch_error.GetDescription()));
+    m_stretch_mode = AudioStretchMode::Off;
   }
 
   AllocateBuffer();
@@ -382,21 +398,21 @@ void CoreAudioStream::StretchAllocate()
   if (m_stretch_mode == AudioStretchMode::Off)
     return;
 
-  m_soundtouch = soundtouch_createInstance();
-  soundtouch_setSampleRate(m_soundtouch, m_sample_rate);
-  soundtouch_setChannels(m_soundtouch, NUM_CHANNELS);
+  m_soundtouch = g_dyn_soundtouch.createInstance();
+  g_dyn_soundtouch.setSampleRate(m_soundtouch, m_sample_rate);
+  g_dyn_soundtouch.setChannels(m_soundtouch, NUM_CHANNELS);
 
-  soundtouch_setSetting(m_soundtouch, SETTING_USE_QUICKSEEK, g_settings.audio_stretch_use_quickseek);
-  soundtouch_setSetting(m_soundtouch, SETTING_USE_AA_FILTER, g_settings.audio_stretch_use_aa_filter);
+  g_dyn_soundtouch.setSetting(m_soundtouch, SETTING_USE_QUICKSEEK, g_settings.audio_stretch_use_quickseek);
+  g_dyn_soundtouch.setSetting(m_soundtouch, SETTING_USE_AA_FILTER, g_settings.audio_stretch_use_aa_filter);
 
-  soundtouch_setSetting(m_soundtouch, SETTING_SEQUENCE_MS, g_settings.audio_stretch_sequence_length_ms);
-  soundtouch_setSetting(m_soundtouch, SETTING_SEEKWINDOW_MS, g_settings.audio_stretch_seekwindow_ms);
-  soundtouch_setSetting(m_soundtouch, SETTING_OVERLAP_MS, g_settings.audio_stretch_overlap_ms);
+  g_dyn_soundtouch.setSetting(m_soundtouch, SETTING_SEQUENCE_MS, g_settings.audio_stretch_sequence_length_ms);
+  g_dyn_soundtouch.setSetting(m_soundtouch, SETTING_SEEKWINDOW_MS, g_settings.audio_stretch_seekwindow_ms);
+  g_dyn_soundtouch.setSetting(m_soundtouch, SETTING_OVERLAP_MS, g_settings.audio_stretch_overlap_ms);
 
   if (m_stretch_mode == AudioStretchMode::Resample)
-    soundtouch_setRate(m_soundtouch, m_nominal_rate.load(std::memory_order_relaxed));
+    g_dyn_soundtouch.setRate(m_soundtouch, m_nominal_rate.load(std::memory_order_relaxed));
   else
-    soundtouch_setTempo(m_soundtouch, m_nominal_rate.load(std::memory_order_relaxed));
+    g_dyn_soundtouch.setTempo(m_soundtouch, m_nominal_rate.load(std::memory_order_relaxed));
 
   m_stretch_reset = STRETCH_RESET_THRESHOLD;
   m_stretch_reset_time = Timer::GetCurrentValue();
@@ -408,7 +424,7 @@ void CoreAudioStream::StretchDestroy()
 {
   if (m_soundtouch)
   {
-    soundtouch_destroyInstance(m_soundtouch);
+    g_dyn_soundtouch.destroyInstance(m_soundtouch);
     m_soundtouch = nullptr;
   }
 
@@ -440,31 +456,31 @@ void CoreAudioStream::StretchReadFrames(SampleType* samples, u32 num_frames)
   {
     if (m_stretch_mode == AudioStretchMode::Resample)
     {
-      soundtouch_setRate(m_soundtouch, nominal_rate);
-      soundtouch_setTempo(m_soundtouch, 1.0f);
+      g_dyn_soundtouch.setRate(m_soundtouch, nominal_rate);
+      g_dyn_soundtouch.setTempo(m_soundtouch, 1.0f);
     }
     else
     {
-      soundtouch_setTempo(m_soundtouch, nominal_rate);
+      g_dyn_soundtouch.setTempo(m_soundtouch, nominal_rate);
     }
 
     // If there's enough queued input to refill the target, start over from the newest, instead of processing all of it
     // only for most of it to be dropped.
-    const u32 refill_frames =
-      GetAlignedBufferSize(static_cast<u32>(static_cast<float>(GetTargetSize() + num_frames) * nominal_rate) +
-                           static_cast<u32>(std::max(soundtouch_getSetting(m_soundtouch, SETTING_INITIAL_LATENCY), 0)));
+    const u32 refill_frames = GetAlignedBufferSize(
+      static_cast<u32>(static_cast<float>(GetTargetSize() + num_frames) * nominal_rate) +
+      static_cast<u32>(std::max(g_dyn_soundtouch.getSetting(m_soundtouch, SETTING_INITIAL_LATENCY), 0)));
     if (buffered_frames >= refill_frames)
     {
       const u32 discard_frames = Common::AlignDownPow2(buffered_frames - refill_frames, CHUNK_SIZE);
       DEV_LOG("Restarting stretcher, dropping {} frames queued at previous speed", discard_frames);
-      soundtouch_clear(m_soundtouch);
+      g_dyn_soundtouch.clear(m_soundtouch);
       rpos = (rpos + discard_frames) % m_buffer_size;
       buffered_frames -= discard_frames;
       m_rpos.store(rpos, std::memory_order_release);
     }
     else
     {
-      soundtouch_putSamples(m_soundtouch, m_float_buffer.get(), 0);
+      g_dyn_soundtouch.putSamples(m_soundtouch, m_float_buffer.get(), 0);
     }
   }
 
@@ -508,7 +524,7 @@ void CoreAudioStream::StretchReadFrames(SampleType* samples, u32 num_frames)
       rpos = ReadBufferFrames(chunk, rpos, CHUNK_SIZE);
       buffered_frames -= CHUNK_SIZE;
       S16ChunkToFloat(chunk, m_float_buffer.get(), CHUNK_SIZE * NUM_CHANNELS);
-      soundtouch_putSamples(m_soundtouch, m_float_buffer.get(), CHUNK_SIZE);
+      g_dyn_soundtouch.putSamples(m_soundtouch, m_float_buffer.get(), CHUNK_SIZE);
       if (!reset_requested)
         UpdateStretchTempo(nominal_rate);
     } while (buffered_frames >= CHUNK_SIZE);
@@ -517,7 +533,7 @@ void CoreAudioStream::StretchReadFrames(SampleType* samples, u32 num_frames)
   }
 
   // Stretcher can produce a large amount of samples from few samples when running slow, cap it to the buffer size.
-  u32 available_frames = soundtouch_numSamples(m_soundtouch);
+  u32 available_frames = g_dyn_soundtouch.numSamples(m_soundtouch);
 
   // Input queued at the previous higher speed produces much more output at the new speed, and the output stalling
   // leaves a backlog. Resampling can only adjust the rate slightly, so it can't catch up on either. Drop it down to the
@@ -531,7 +547,7 @@ void CoreAudioStream::StretchReadFrames(SampleType* samples, u32 num_frames)
     if (available_frames > keep_frames)
     {
       DEV_LOG("Dropping {} frames queued at previous speed", available_frames - keep_frames);
-      soundtouch_receiveSamples(m_soundtouch, nullptr, available_frames - keep_frames);
+      g_dyn_soundtouch.receiveSamples(m_soundtouch, nullptr, available_frames - keep_frames);
       available_frames = keep_frames;
     }
 
@@ -546,7 +562,7 @@ void CoreAudioStream::StretchReadFrames(SampleType* samples, u32 num_frames)
       StretchOverrun();
 
     DEBUG_LOG("Stretch buffer overrun, dropping {} frames", available_frames - m_buffer_size);
-    soundtouch_receiveSamples(m_soundtouch, nullptr, available_frames - m_buffer_size);
+    g_dyn_soundtouch.receiveSamples(m_soundtouch, nullptr, available_frames - m_buffer_size);
     available_frames = m_buffer_size;
   }
 
@@ -593,8 +609,8 @@ void CoreAudioStream::StretchReadFrames(SampleType* samples, u32 num_frames)
   u32 frames_read = 0;
   while (frames_read < num_frames)
   {
-    const u32 count =
-      soundtouch_receiveSamples(m_soundtouch, m_float_buffer.get(), std::min(num_frames - frames_read, CHUNK_SIZE));
+    const u32 count = g_dyn_soundtouch.receiveSamples(m_soundtouch, m_float_buffer.get(),
+                                                      std::min(num_frames - frames_read, CHUNK_SIZE));
     if (count == 0)
       break;
 
@@ -655,14 +671,15 @@ void CoreAudioStream::UpdateStretchTempo(float nominal_rate)
   static constexpr float MAX_RESAMPLE_ADJUSTMENT = 0.005f;
 
   // Output buffered in soundtouch, which takes the place of the buffer.
-  const u32 ibuffer_usage = soundtouch_numSamples(m_soundtouch);
+  const u32 ibuffer_usage = g_dyn_soundtouch.numSamples(m_soundtouch);
   float buffer_usage = static_cast<float>(ibuffer_usage);
 
   if (m_stretch_mode == AudioStretchMode::Resample)
   {
     m_average_tempo += (buffer_usage / static_cast<float>(GetTargetSize()) - m_average_tempo) * AVERAGING_FACTOR;
-    soundtouch_setRate(m_soundtouch, nominal_rate);
-    soundtouch_setTempo(m_soundtouch, 1.0f + std::clamp(m_average_tempo - 1.0f, -1.0f, 1.0f) * MAX_RESAMPLE_ADJUSTMENT);
+    g_dyn_soundtouch.setRate(m_soundtouch, nominal_rate);
+    g_dyn_soundtouch.setTempo(m_soundtouch,
+                              1.0f + std::clamp(m_average_tempo - 1.0f, -1.0f, 1.0f) * MAX_RESAMPLE_ADJUSTMENT);
     return;
   }
 
@@ -703,7 +720,7 @@ void CoreAudioStream::UpdateStretchTempo(float nominal_rate)
   // without bound when the controller overshoots, e.g. when starting fast forward, and slows down as it grows.
   m_max_tempo = std::clamp(
     static_cast<float>(m_buffer_size) /
-      (static_cast<float>(std::max(soundtouch_getSetting(m_soundtouch, SETTING_NOMINAL_OUTPUT_SEQUENCE), 1)) *
+      (static_cast<float>(std::max(g_dyn_soundtouch.getSetting(m_soundtouch, SETTING_NOMINAL_OUTPUT_SEQUENCE), 1)) *
        nominal_rate),
     1.0f, MAX_TEMPO);
 
@@ -794,7 +811,7 @@ void CoreAudioStream::UpdateStretchTempo(float nominal_rate)
     iterations++;
   }
 
-  soundtouch_setTempo(m_soundtouch, nominal_rate * tempo);
+  g_dyn_soundtouch.setTempo(m_soundtouch, nominal_rate * tempo);
 }
 
 void CoreAudioStream::StretchOverrun()

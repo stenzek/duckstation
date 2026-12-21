@@ -4,6 +4,8 @@
 #include "core/core_audio_stream.h"
 #include "core/settings.h"
 
+#include "util/dyn_soundtouch.h"
+
 #include "common/xorshift_prng.h"
 
 #include <gtest/gtest.h>
@@ -183,6 +185,8 @@ protected:
   // Sets up the stream as Initialize() would, but without an output, and unpaused so it accepts writes.
   void Create(AudioStretchMode mode, u16 buffer_ms = Settings::DEFAULT_AUDIO_BUFFER_MS)
   {
+    ASSERT_TRUE(g_dyn_soundtouch.Open(nullptr));
+
     m_stream.Destroy();
     m_stream.m_sample_rate = SAMPLE_RATE;
     m_stream.m_volume = 100;

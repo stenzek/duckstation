@@ -166,7 +166,7 @@ set(RECOMPILER_SRCS
 target_precompile_headers(core PRIVATE "pch.h")
 target_include_directories(core PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/..")
 target_link_libraries(core PUBLIC Threads::Threads common util scmversion)
-target_link_libraries(core PRIVATE xxhash imgui rapidyaml rcheevos cpuinfo::cpuinfo SoundTouch::SoundTouchDLL ZLIB::ZLIB zstd::libzstd_shared speex_resampler_headers)
+target_link_libraries(core PRIVATE xxhash imgui rapidyaml rcheevos cpuinfo::cpuinfo ZLIB::ZLIB zstd::libzstd_shared speex_resampler_headers)
 
 if(CPU_ARCH_X64)
   if(NOT DISABLE_SIMD AND NOT DISABLE_SSE4)
@@ -234,5 +234,5 @@ function(add_core_resources target)
   endif()
 
   # Copy dynamically-loaded libraries into the bundle.
-  add_runtime_libraries(${target} DiscordRPC::discord-rpc)
+  add_runtime_libraries(${target} DiscordRPC::discord-rpc SoundTouch::SoundTouchDLL)
 endfunction()

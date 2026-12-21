@@ -72,6 +72,7 @@
     <ClInclude Include="texture_decompress.h" />
     <ClInclude Include="animated_image.h" />
     <ClInclude Include="dyn_shaderc.h" />
+    <ClInclude Include="dyn_soundtouch.h" />
     <ClInclude Include="dyn_spirv_cross.h" />
     <ClInclude Include="spirv_module.h" />
     <ClInclude Include="postprocessing_shader_slang.h" />

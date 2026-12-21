@@ -48,6 +48,7 @@ declare -a MANUAL_LIBS=(
 	"libdiscord-rpc.so"
 	"libplutosvg.so.0"
 	"libshaderc_shared.so"
+	"libsoundtouch.so.2"
 	"libspirv-cross-c-shared.so.0"
 	"libsqlite3.so.3"
 	"libSDL3.so.0"
