@@ -126,8 +126,8 @@ GamePatchDetailsWidget::GamePatchDetailsWidget(const Cheats::CodeInfo& info, boo
   if (info.override_cpu_overclock.has_value())
   {
     add_pill(u":/icons/monochrome/svg/dashboard-3-line.svg"_s,
-             tr("%1% Overclock").arg(info.override_cpu_overclock.value()),
-             tr("Overclocks the emulated CPU when enabled, unless an overclock is already set."));
+             tr("At Least %1% Overclock").arg(info.override_cpu_overclock.value()),
+             tr("Overclocks the emulated CPU when enabled. Your settings or other patches can raise it further."));
   }
   if (info.force_pgxp_preserve_projection_precision)
   {

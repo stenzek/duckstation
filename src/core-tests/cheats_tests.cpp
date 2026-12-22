@@ -258,6 +258,45 @@ TEST(Cheats, ParseAndFormatPatchRelationKeys)
   EXPECT_EQ(Cheats::FormatCodeForFile(codes[0]) + Cheats::FormatCodeForFile(codes[1]), input);
 }
 
+TEST(Cheats, ParseAndFormatConditionalOverclock)
+{
+  static constexpr std::string_view input = "[Widescreen Fix]\n"
+                                            "Type = Gameshark\n"
+                                            "Activation = EndFrame\n"
+                                            "OverrideCPUOverclock = 400\n"
+                                            "OverrideCPUOverclockWith = Frame Rate\\120 FPS:800\n"
+                                            "OverrideCPUOverclockWith = Odd\\; Name: Two:600\n"
+                                            "80010000 0001\n";
+
+  Cheats::CodeInfoList codes;
+  Error error;
+  ASSERT_TRUE(Cheats::ImportCodesFromString(&codes, input, Cheats::FileFormat::DuckStation, true, &error))
+    << error.GetDescription();
+  ASSERT_EQ(codes.size(), 1u);
+
+  const Cheats::CodeInfo& code = codes.front();
+  EXPECT_EQ(code.override_cpu_overclock, 400u);
+  EXPECT_EQ(code.override_cpu_overclock_with,
+            (Cheats::CodeOptionList{{"Frame Rate\\120 FPS", 800}, {"Odd; Name: Two", 600}}));
+  EXPECT_EQ(Cheats::FormatCodeForFile(code), input);
+}
+
+TEST(Cheats, ConditionalOverclockInvalidValues)
+{
+  for (const std::string_view value : {"120 FPS", "800", ":800", "120 FPS:", "120 FPS:0", "120 FPS:800%"})
+  {
+    SCOPED_TRACE(value);
+    Cheats::CodeInfoList codes;
+    Error error;
+    ASSERT_TRUE(Cheats::ImportCodesFromString(
+      &codes, fmt::format("[Code]\nOverrideCPUOverclockWith = {}\n80010000 0001\n", value),
+      Cheats::FileFormat::DuckStation, true, &error))
+      << error.GetDescription();
+    ASSERT_EQ(codes.size(), 1u);
+    EXPECT_TRUE(codes.front().override_cpu_overclock_with.empty());
+  }
+}
+
 TEST(Cheats, EnableWithWidescreenIgnoresAspectRatioOverride)
 {
   // the overrides come before the key that enables the patches, so the test also checks the order doesn't matter
@@ -553,6 +592,24 @@ TEST(Cheats, CPUOverclockOverrideUsesHighestClock)
     EXPECT_TRUE(g_settings.cpu_overclock_active);
     EXPECT_EQ(g_settings.GetCPUOverclockPercent(), 200u);
   }
+}
+
+TEST(Cheats, ConditionalOverclockIgnoredWithoutPatch)
+{
+  const Settings old_settings = g_settings;
+  const ScopedGuard restore_settings([&old_settings]() { g_settings = old_settings; });
+
+  g_settings.cpu_overclock_enable = false;
+  g_settings.UpdateOverclockActive();
+
+  Cheats::CodeMetadata metadata = MakeMetadata(Cheats::CodeType::Gameshark);
+  metadata.override_cpu_overclock_with.emplace_back("120 FPS", 800);
+  Error error;
+  const auto code = Cheats::ParseCode(std::move(metadata), "80010000 0001\n", &error);
+  ASSERT_NE(code, nullptr) << error.GetDescription();
+  EXPECT_TRUE(code->HasAnySettingOverrides());
+  code->ApplySettingOverrides();
+  EXPECT_FALSE(g_settings.cpu_overclock_active);
 }
 
 TEST(Cheats, VRAMSizeOverride)

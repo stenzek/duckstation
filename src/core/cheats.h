@@ -48,13 +48,17 @@ using CodeOptionList = std::vector<CodeOption>;
 /// Metadata shared between parsed codes and code information, including setting overrides.
 struct CodeMetadata
 {
+  // patch name => percentage, applied when the named patch is active
+  using OverclockOverrideList = std::vector<std::pair<std::string, u32>>;
+
   std::string name;
   std::vector<std::string> required_patches;
   std::string exclusive_group;
+  OverclockOverrideList override_cpu_overclock_with;
   CodeType type = CodeType::Gameshark;
   CodeActivation activation = CodeActivation::EndFrame;
-  std::optional<u32> override_cpu_overclock;
   std::optional<DisplayAspectRatio> override_aspect_ratio;
+  std::optional<u32> override_cpu_overclock;
   std::optional<ForceVideoTimingMode> override_video_timing;
   std::optional<CPURAMSize> override_ram_size;
   std::optional<GPUVRAMSize> override_vram_size;
