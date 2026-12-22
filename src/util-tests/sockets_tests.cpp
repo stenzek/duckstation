@@ -190,3 +190,40 @@ TEST(Sockets, AsyncConnectFailureIsReported)
   }
   EXPECT_FALSE(s_async_connected);
 }
+
+TEST(Sockets, CloseListenerWithClients)
+{
+  Error error;
+  const std::unique_ptr<SocketMultiplexer> multiplexer = SocketMultiplexer::Create(&error);
+  ASSERT_TRUE(multiplexer) << error.GetDescription();
+
+  const std::optional<SocketAddress> address = SocketAddress::Parse(SocketAddress::Type::IPv4, "127.0.0.1", 0, &error);
+  ASSERT_TRUE(address.has_value()) << error.GetDescription();
+  const std::shared_ptr<ListenSocket> listener = multiplexer->CreateListenSocket<ClientSocket>(address.value(), &error);
+  const std::shared_ptr<ListenSocket> other_listener =
+    multiplexer->CreateListenSocket<ClientSocket>(address.value(), &error);
+  ASSERT_TRUE(listener && other_listener) << error.GetDescription();
+
+  const std::shared_ptr<ClientSocket> client =
+    multiplexer->ConnectStreamSocket<ClientSocket>(*listener->GetLocalAddress(), &error);
+  const std::shared_ptr<ClientSocket> other_client =
+    multiplexer->ConnectStreamSocket<ClientSocket>(*other_listener->GetLocalAddress(), &error);
+  ASSERT_TRUE(client && other_client) << error.GetDescription();
+
+  // Both ends of each connection.
+  const Timer timer;
+  while (multiplexer->GetClientSocketCount() < 4 && timer.GetTimeSeconds() < 5.0)
+    Timer::NanoSleep(1000000);
+  ASSERT_EQ(multiplexer->GetClientSocketCount(), 4u);
+
+  // Sockets from the other listener should be left alone.
+  listener->CloseWithClients();
+  while (client->IsConnected() && timer.GetTimeSeconds() < 5.0)
+    Timer::NanoSleep(1000000);
+  EXPECT_FALSE(client->IsConnected());
+  EXPECT_TRUE(other_client->IsConnected());
+
+  other_client->Close();
+  other_listener->CloseWithClients();
+  EXPECT_FALSE(multiplexer->HasAnyOpenSockets());
+}

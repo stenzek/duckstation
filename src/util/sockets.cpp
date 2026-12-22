@@ -806,7 +806,8 @@ ListenSocket::~ListenSocket()
 
 void ListenSocket::Close()
 {
-  if (m_descriptor < 0)
+  std::lock_guard lock(m_lock);
+  if (m_descriptor == INVALID_SOCKET)
     return;
 
   m_multiplexer.SetNotificationMask(this, m_descriptor, 0);
@@ -815,8 +816,30 @@ void ListenSocket::Close()
   m_descriptor = INVALID_SOCKET;
 }
 
+void ListenSocket::CloseWithClients()
+{
+  Close();
+
+  std::vector<std::weak_ptr<StreamSocket>> clients;
+  {
+    std::lock_guard lock(m_lock);
+    clients.swap(m_clients);
+  }
+
+  for (const std::weak_ptr<StreamSocket>& it : clients)
+  {
+    if (const std::shared_ptr<StreamSocket> client = it.lock())
+      client->Close();
+  }
+}
+
 void ListenSocket::OnReadEvent()
 {
+  // Could have been closed by another thread before we got here.
+  std::lock_guard lock(m_lock);
+  if (m_descriptor == INVALID_SOCKET)
+    return;
+
   // connection incoming
   sockaddr_storage sa;
   socklen_t salen = sizeof(sa);
@@ -844,6 +867,8 @@ void ListenSocket::OnReadEvent()
   }
 
   m_num_connections_accepted++;
+  std::erase_if(m_clients, [](const std::weak_ptr<StreamSocket>& it) { return it.expired(); });
+  m_clients.push_back(client);
   client->InitialSetup();
 }
 

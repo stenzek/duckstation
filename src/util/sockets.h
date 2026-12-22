@@ -229,6 +229,9 @@ public:
 
   void Close() override final;
 
+  /// Closes the socket and every client that it accepted. No clients can be accepted after this returns.
+  void CloseWithClients();
+
 protected:
   void OnReadEvent() override final;
   void OnWriteEvent() override final;
@@ -238,6 +241,8 @@ private:
   SocketMultiplexer::CreateStreamSocketCallback m_accept_callback;
   SocketAddress m_local_address = {};
   u32 m_num_connections_accepted = 0;
+  Threading::Mutex m_lock;
+  std::vector<std::weak_ptr<StreamSocket>> m_clients;
 };
 
 class StreamSocket : public BaseSocket
