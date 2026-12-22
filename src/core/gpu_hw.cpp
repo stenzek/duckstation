@@ -3741,6 +3741,9 @@ ALWAYS_INLINE_RELEASE void GPU_HW::CheckForTexPageOverlap(const GPUBackendDrawCo
         {
           FlushRender();
           EnsureVertexBufferSpaceForCommand(cmd);
+
+          // Flushing clears the UV rect, but it's still needed for the checks below.
+          m_current_uv_rect = uv_rect;
         }
 
         // We need to swap the dirty tracking over to drawn/written.

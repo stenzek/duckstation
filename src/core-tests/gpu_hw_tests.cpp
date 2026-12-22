@@ -366,6 +366,11 @@ protected:
   void TearDown() override { DestroyBackends(); }
 };
 
+constexpr u16 GetTexcoord(u32 u, u32 v)
+{
+  return static_cast<u16>(u | (v << 8));
+}
+
 std::string GetAPIName(RenderAPI api)
 {
   std::string name = GPUDevice::RenderAPIToString(api);
@@ -532,6 +537,27 @@ TEST_P(GPUHWDepth, OverlappingCopiesDoNotStartRenderPasses)
   const u32 old_render_passes = GPUDevice::GetStatistics().num_render_passes;
   RunCommands(m_hw_backend.get(), commands);
   EXPECT_LE(GPUDevice::GetStatistics().num_render_passes - old_render_passes, 1u);
+}
+
+// The second textured rectangle can't use the texture cache, while the first is still waiting to be drawn.
+TEST_P(GPUHWDepth, ReadDrawnRowAfterTextureCacheBatch)
+{
+  g_gpu_settings.gpu_texture_cache = true;
+  m_hw_backend.reset();
+  m_hw_backend = GPUBackend::CreateHardwareBackend(false);
+  Error error;
+  ASSERT_TRUE(m_hw_backend->Initialize(false, &error)) << error.GetDescription();
+
+  GPUDrawModeReg draw_mode = {};
+  draw_mode.texture_mode = GPUTextureMode::Direct16Bit;
+
+  CommandList commands;
+  commands.Rectangle(64, 235, 128, 1, 0x123456, false, false);
+  commands.TexturedRectangle(512, 10, 128, 1, GetTexcoord(64, 10), draw_mode, {});
+  commands.TexturedRectangle(512, 20, 128, 1, GetTexcoord(64, 235), draw_mode, {});
+
+  XorShift128PlusPlus rng(0x579B);
+  RunAndCompare(commands, rng);
 }
 
 // Known issue, see the note in GPU_HW::CopyVRAM(). Unmasked copies can leave the old mask in the depth buffer.
