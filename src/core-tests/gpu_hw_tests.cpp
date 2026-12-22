@@ -489,6 +489,23 @@ TEST_P(GPUHW, TexturedRectangles)
   }
 }
 
+// Ore no Ryouri scales the framebuffer by drawing it over itself, a row at a time. The first three rectangles don't
+// read the row between them, but the last one does, after it has been drawn to.
+TEST_P(GPUHW, ReadDrawnRowBetweenPreviousReads)
+{
+  GPUDrawModeReg draw_mode = {};
+  draw_mode.texture_mode = GPUTextureMode::Direct16Bit;
+
+  CommandList commands;
+  commands.TexturedRectangle(64, 238, 128, 1, GetTexcoord(64, 238), draw_mode, {});
+  commands.TexturedRectangle(64, 235, 128, 1, GetTexcoord(64, 236), draw_mode, {});
+  commands.TexturedRectangle(64, 234, 128, 1, GetTexcoord(64, 234), draw_mode, {});
+  commands.TexturedRectangle(64, 233, 128, 1, GetTexcoord(64, 235), draw_mode, {});
+
+  XorShift128PlusPlus rng(0x1357);
+  RunAndCompare(commands, rng);
+}
+
 INSTANTIATE_TEST_SUITE_P(, GPUHW,
                          ::testing::Combine(::testing::ValuesIn(TEST_APIS),
                                             ::testing::Values(MaskMode::Depth, MaskMode::DepthMSAA,
@@ -537,6 +554,30 @@ TEST_P(GPUHWDepth, OverlappingCopiesDoNotStartRenderPasses)
   const u32 old_render_passes = GPUDevice::GetStatistics().num_render_passes;
   RunCommands(m_hw_backend.get(), commands);
   EXPECT_LE(GPUDevice::GetStatistics().num_render_passes - old_render_passes, 1u);
+}
+
+// Each rectangle reads a row which hasn't been drawn to, so VRAM only has to be copied for the first few.
+TEST_P(GPUHWDepth, ReadingUndrawnRowsDoesNotCopyVRAM)
+{
+  static constexpr u32 NUM_ROWS = 100;
+
+  GPUDrawModeReg draw_mode = {};
+  draw_mode.texture_mode = GPUTextureMode::Direct16Bit;
+
+  CommandList commands;
+  commands.SetDrawingArea({0, 0, VRAM_WIDTH - 1, VRAM_1MB_HEIGHT - 1});
+  for (u32 i = 0; i < NUM_ROWS; i++)
+  {
+    const u32 src_y = 238 - (i * 2);
+    commands.TexturedRectangle(64, static_cast<s32>(src_y - (i % 2)), 128, 1, GetTexcoord(64, src_y), draw_mode, {});
+  }
+
+  const u32 old_copies = GPUDevice::GetStatistics().num_copies;
+  RunCommands(m_hw_backend.get(), commands);
+  EXPECT_LE(GPUDevice::GetStatistics().num_copies - old_copies, 4u);
+
+  XorShift128PlusPlus rng(0x3579);
+  RunAndCompare(commands, rng);
 }
 
 // The second textured rectangle can't use the texture cache, while the first is still waiting to be drawn.

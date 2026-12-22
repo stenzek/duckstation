@@ -3759,24 +3759,34 @@ ALWAYS_INLINE_RELEASE void GPU_HW::CheckForTexPageOverlap(const GPUBackendDrawCo
         return;
       }
     }
+
+    // The combined UV rect includes any gaps between the reads, so only the incoming UVs can trigger an update. If the
+    // combined rect does touch a dirty area, restart it, otherwise a later read of the gap would skip this check.
     if (m_texpage_dirty & TEXPAGE_DIRTY_DRAWN_RECT)
     {
       DebugAssert(!m_vram_dirty_draw_rect.eq(INVALID_RECT));
-      update_drawn = m_current_uv_rect.rintersects(m_vram_dirty_draw_rect);
+      update_drawn = uv_rect.rintersects(m_vram_dirty_draw_rect);
       if (update_drawn)
       {
-        GL_INS_FMT("Updating VRAM cache due to UV {} intersection with dirty DRAW {}", m_current_uv_rect,
-                   m_vram_dirty_draw_rect);
+        GL_INS_FMT("Updating VRAM cache due to UV {} intersection with dirty DRAW {}", uv_rect, m_vram_dirty_draw_rect);
+      }
+      else if (m_current_uv_rect.rintersects(m_vram_dirty_draw_rect))
+      {
+        m_current_uv_rect = uv_rect;
       }
     }
     if (m_texpage_dirty & TEXPAGE_DIRTY_WRITTEN_RECT)
     {
       DebugAssert(!m_vram_dirty_write_rect.eq(INVALID_RECT));
-      update_written = m_current_uv_rect.rintersects(m_vram_dirty_write_rect);
+      update_written = uv_rect.rintersects(m_vram_dirty_write_rect);
       if (update_written)
       {
-        GL_INS_FMT("Updating VRAM cache due to UV {} intersection with dirty WRITE {}", m_current_uv_rect,
+        GL_INS_FMT("Updating VRAM cache due to UV {} intersection with dirty WRITE {}", uv_rect,
                    m_vram_dirty_write_rect);
+      }
+      else if (m_current_uv_rect.rintersects(m_vram_dirty_write_rect))
+      {
+        m_current_uv_rect = uv_rect;
       }
     }
 
