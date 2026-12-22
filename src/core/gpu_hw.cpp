@@ -349,8 +349,7 @@ void GPU_HW::ClearVRAM()
     GPUTextureCache::Invalidate();
 
   // Don't need to finish the current draw.
-  if (m_batch_vertex_ptr)
-    UnmapGPUBuffer(0, 0);
+  ClearBatch();
 
   m_texpage_dirty = false;
   m_compute_uv_range = m_clamp_uvs;
@@ -358,8 +357,6 @@ void GPU_HW::ClearVRAM()
   std::memset(g_vram, 0, GetVRAMSizeInBytes());
   std::memset(g_gpu_clut, 0, sizeof(g_gpu_clut));
 
-  m_batch = {};
-  m_current_depth = 1;
   m_last_depth_z = 1.0f;
 
   g_gpu_device->ClearRenderTarget(m_vram_texture.get(), 0);

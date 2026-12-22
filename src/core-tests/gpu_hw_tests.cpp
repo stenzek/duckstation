@@ -73,6 +73,8 @@ public:
     cmd.vram_height = VRAM_1MB_HEIGHT;
   }
 
+  void Clear() { Add<VideoThreadCommand>(VideoThreadCommandType::ClearVRAM); }
+
   void Fill(u32 x, u32 y, u32 width, u32 height, u32 color)
   {
     GPUBackendFillVRAMCommand& cmd = Add<GPUBackendFillVRAMCommand>(VideoThreadCommandType::FillVRAM);
@@ -503,6 +505,18 @@ TEST_P(GPUHW, ReadDrawnRowBetweenPreviousReads)
   commands.TexturedRectangle(64, 233, 128, 1, GetTexcoord(64, 235), draw_mode, {});
 
   XorShift128PlusPlus rng(0x1357);
+  RunAndCompare(commands, rng);
+}
+
+// Resetting while the mask bit is being set shouldn't affect later draws. R4 shows 0x8000 as stripes around its FMVs.
+TEST_P(GPUHW, ClearVRAMResetsSetMask)
+{
+  CommandList commands;
+  commands.Rectangle(0, 0, 64, 64, 0x123456, true, false);
+  commands.Clear();
+  commands.Rectangle(0, 0, 480, 240, 0, false, false);
+
+  XorShift128PlusPlus rng(0x2468);
   RunAndCompare(commands, rng);
 }
 
