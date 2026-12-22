@@ -227,3 +227,31 @@ TEST(Sockets, CloseListenerWithClients)
   other_listener->CloseWithClients();
   EXPECT_FALSE(multiplexer->HasAnyOpenSockets());
 }
+
+TEST(Sockets, ReplacingListenerKeepsOthers)
+{
+  Error error;
+  const std::unique_ptr<SocketMultiplexer> multiplexer = SocketMultiplexer::Create(&error);
+  ASSERT_TRUE(multiplexer) << error.GetDescription();
+
+  const std::optional<SocketAddress> address = SocketAddress::Parse(SocketAddress::Type::IPv4, "127.0.0.1", 0, &error);
+  ASSERT_TRUE(address.has_value()) << error.GetDescription();
+  std::shared_ptr<ListenSocket> listener = multiplexer->CreateListenSocket<ClientSocket>(address.value(), &error);
+  const std::shared_ptr<ListenSocket> other_listener =
+    multiplexer->CreateListenSocket<ClientSocket>(address.value(), &error);
+  ASSERT_TRUE(listener && other_listener) << error.GetDescription();
+
+  listener->Close();
+  listener = multiplexer->CreateListenSocket<ClientSocket>(address.value(), &error);
+  ASSERT_TRUE(listener) << error.GetDescription();
+
+  const std::shared_ptr<ClientSocket> client =
+    multiplexer->ConnectStreamSocket<ClientSocket>(*other_listener->GetLocalAddress(), &error);
+  ASSERT_TRUE(client) << error.GetDescription();
+
+  // Both ends of the connection.
+  const Timer timer;
+  while (multiplexer->GetClientSocketCount() < 2 && timer.GetTimeSeconds() < 5.0)
+    Timer::NanoSleep(1000000);
+  EXPECT_EQ(multiplexer->GetClientSocketCount(), 2u);
+}

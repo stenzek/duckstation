@@ -652,7 +652,7 @@ void SocketMultiplexer::SetNotificationMask(BaseSocket* socket, SocketDescriptor
   }
 
   m_poll_array[free_slot] = {.fd = descriptor, .events = static_cast<short>(events), .revents = 0};
-  m_poll_array_active_size = free_slot + 1;
+  m_poll_array_active_size = std::max(m_poll_array_active_size, free_slot + 1);
 
   // poll() takes a copy of the array, so it needs to be restarted to pick up the change.
   WakeWorkerThread();
