@@ -827,7 +827,10 @@ void QtHost::ReloadCheatFiles(const std::string& serial, bool verbose, bool verb
       if (!System::IsValid())
         return;
 
+      const bool had_setting_overrides = Cheats::HasAnySettingOverrides();
       Cheats::ReloadCheats(true, true, false, verbose, verbose_if_changed, verbose);
+      if (had_setting_overrides || Cheats::HasAnySettingOverrides())
+        System::ApplySettings(false);
     });
   }
 }
