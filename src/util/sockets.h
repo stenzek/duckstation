@@ -50,7 +50,8 @@ struct SocketAddress final
   static std::optional<SocketAddress> Parse(Type type, const char* address, u32 port, Error* error);
 
   // resolve interface
-  static std::optional<SocketAddress> Resolve(const char* address, u32 port, Error* error);
+  // Looks up a host name, which can block. Only IPv4 and IPv6 are supported.
+  static std::optional<SocketAddress> Resolve(Type type, const char* address, u32 port, Error* error);
 
   // to string interface
   SmallString ToString() const;
@@ -112,6 +113,11 @@ public:
   template<class T>
   std::shared_ptr<T> ConnectStreamSocket(const SocketAddress& address, Error* error);
 
+  // Returns without waiting for the connection. The socket can't be used until OnConnected() is called. If it fails,
+  // OnDisconnected() is called instead.
+  template<class T>
+  std::shared_ptr<T> ConnectStreamSocketAsync(const SocketAddress& address, Error* error);
+
   // Returns true if any sockets are currently registered.
   bool HasAnyOpenSockets();
 
@@ -129,7 +135,8 @@ protected:
   std::shared_ptr<ListenSocket> InternalCreateListenSocket(const SocketAddress& address,
                                                            CreateStreamSocketCallback callback, Error* error);
   std::shared_ptr<StreamSocket> InternalConnectStreamSocket(const SocketAddress& address,
-                                                            CreateStreamSocketCallback callback, Error* error);
+                                                            CreateStreamSocketCallback callback, bool async,
+                                                            Error* error);
 
 private:
   // Hide the constructor.
@@ -195,7 +202,17 @@ std::shared_ptr<T> SocketMultiplexer::ConnectStreamSocket(const SocketAddress& a
                                                  SocketDescriptor descriptor) -> std::shared_ptr<StreamSocket> {
     return std::static_pointer_cast<StreamSocket>(std::make_shared<T>(multiplexer, descriptor));
   };
-  return std::static_pointer_cast<T>(InternalConnectStreamSocket(address, callback, error));
+  return std::static_pointer_cast<T>(InternalConnectStreamSocket(address, callback, false, error));
+}
+
+template<class T>
+std::shared_ptr<T> SocketMultiplexer::ConnectStreamSocketAsync(const SocketAddress& address, Error* error)
+{
+  const CreateStreamSocketCallback callback = [](SocketMultiplexer& multiplexer,
+                                                 SocketDescriptor descriptor) -> std::shared_ptr<StreamSocket> {
+    return std::static_pointer_cast<StreamSocket>(std::make_shared<T>(multiplexer, descriptor));
+  };
+  return std::static_pointer_cast<T>(InternalConnectStreamSocket(address, callback, true, error));
 }
 
 class ListenSocket final : public BaseSocket
@@ -246,6 +263,19 @@ public:
   /// Disables Nagle's buffering algorithm, i.e. TCP_NODELAY.
   bool SetNagleBuffering(bool enabled, Error* error = nullptr);
 
+  /// Stops the multiplexer from watching for incoming data, so that another thread can call StreamSocket::Read()
+  /// directly, without having to wait for the worker thread to wake up. OnRead() won't be called, and the peer closing
+  /// the connection isn't noticed until the next read. Should be called from OnConnected(), before writing anything,
+  /// because it also stops any buffered data from being sent.
+  void DisableReadEvents();
+
+  /// Waits for data to arrive, or the connection to be closed by the peer. For use when read events are disabled.
+  void WaitForData(int timeout_ms);
+
+  /// Closes the socket if the peer has closed the connection, and all data has been read. For use when read events are
+  /// disabled.
+  void CheckForDisconnect();
+
 protected:
   virtual void OnConnected() = 0;
   virtual void OnDisconnected(const Error& error) = 0;
@@ -256,14 +286,19 @@ protected:
   virtual void OnHangupEvent() override;
 
   void CloseWithError();
+  void CloseWithError(int error_code);
 
 private:
   void InitialSetup();
+  void UpdateAddresses();
+  void FinishConnect();
 
   SocketAddress m_local_address = {};
   SocketAddress m_remote_address = {};
   std::recursive_mutex m_lock;
   std::atomic_bool m_connected{true};
+  bool m_connecting = false;
+  u32 m_read_events;
 
   // Ugly, but needed in order to call the events.
   friend SocketMultiplexer;
@@ -290,6 +325,9 @@ public:
   size_t Write(const void* buffer, size_t buffer_size, bool allow_smaller = true);
   size_t WriteVector(const void** buffers, const size_t* buffer_lengths, size_t num_buffers);
   virtual void Close() override;
+
+  /// Returns true if the peer isn't reading fast enough, and some data is still waiting to be sent.
+  bool HasUnsentData();
 
 protected:
   void OnReadEvent() override final;

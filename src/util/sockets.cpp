@@ -31,6 +31,7 @@ using nfds_t = ULONG;
 
 #include <arpa/inet.h>
 #include <errno.h>
+#include <netdb.h>
 #include <netinet/in.h>
 #include <netinet/tcp.h>
 #include <poll.h>
@@ -50,6 +51,7 @@ using nfds_t = ULONG;
 #define ioctlsocket ioctl
 #define closesocket close
 #define WSAEWOULDBLOCK EAGAIN
+#define gai_strerrorA gai_strerror
 #define WSAGetLastError() errno
 #define WSAPoll poll
 #define SIZE_CAST(x) x
@@ -117,6 +119,15 @@ static bool SetNonBlocking(SocketDescriptor sd, Error* error)
   }
 
   return true;
+}
+
+static bool IsConnectInProgress(int err)
+{
+#ifdef _WIN32
+  return (err == WSAEWOULDBLOCK);
+#else
+  return (err == EINPROGRESS);
+#endif
 }
 
 void SocketAddress::SetFromSockaddr(const void* sa, size_t length)
@@ -205,6 +216,27 @@ std::optional<SocketAddress> SocketAddress::Parse(Type type, const char* address
       break;
   }
 
+  return ret;
+}
+
+std::optional<SocketAddress> SocketAddress::Resolve(Type type, const char* address, u32 port, Error* error)
+{
+  std::optional<SocketAddress> ret;
+
+  addrinfo hints = {};
+  hints.ai_family = (type == Type::IPv6) ? AF_INET6 : AF_INET;
+  hints.ai_socktype = SOCK_STREAM;
+  hints.ai_protocol = IPPROTO_TCP;
+
+  addrinfo* ai;
+  if (const int err = getaddrinfo(address, TinyString::from_format("{}", port).c_str(), &hints, &ai); err != 0)
+  {
+    Error::SetStringFmt(error, "Failed to resolve '{}': {}", address, gai_strerrorA(err));
+    return ret;
+  }
+
+  ret.emplace().SetFromSockaddr(ai->ai_addr, ai->ai_addrlen);
+  freeaddrinfo(ai);
   return ret;
 }
 
@@ -405,12 +437,15 @@ std::shared_ptr<ListenSocket> SocketMultiplexer::InternalCreateListenSocket(cons
     return {};
   }
 
+#ifndef _WIN32
+  // On Windows, this would allow several processes to listen on the same port, and isn't needed to reuse it.
   const int reuseaddr_enable = 1;
   if (setsockopt(descriptor, SOL_SOCKET, SO_REUSEADDR, reinterpret_cast<const char*>(&reuseaddr_enable),
                  sizeof(reuseaddr_enable)) < 0)
   {
     WARNING_LOG("Failed to set SO_REUSEADDR: {}", Error::CreateSocket(WSAGetLastError()).GetDescription());
   }
+#endif
 
   if (bind(descriptor, sa, address.GetLength()) < 0)
   {
@@ -443,7 +478,7 @@ std::shared_ptr<ListenSocket> SocketMultiplexer::InternalCreateListenSocket(cons
 
 std::shared_ptr<StreamSocket> SocketMultiplexer::InternalConnectStreamSocket(const SocketAddress& address,
                                                                              CreateStreamSocketCallback callback,
-                                                                             Error* error)
+                                                                             bool async, Error* error)
 {
   // create and bind socket
   const sockaddr* sa = reinterpret_cast<const sockaddr*>(address.GetData());
@@ -454,14 +489,20 @@ std::shared_ptr<StreamSocket> SocketMultiplexer::InternalConnectStreamSocket(con
     return {};
   }
 
-  if (connect(descriptor, sa, address.GetLength()) < 0)
+  if (async && !SetNonBlocking(descriptor, error))
+  {
+    closesocket(descriptor);
+    return {};
+  }
+
+  if (connect(descriptor, sa, address.GetLength()) < 0 && !(async && IsConnectInProgress(WSAGetLastError())))
   {
     Error::SetSocket(error, "connect() failed: ", WSAGetLastError());
     closesocket(descriptor);
     return {};
   }
 
-  if (!SetNonBlocking(descriptor, error))
+  if (!async && !SetNonBlocking(descriptor, error))
   {
     closesocket(descriptor);
     return {};
@@ -469,6 +510,16 @@ std::shared_ptr<StreamSocket> SocketMultiplexer::InternalConnectStreamSocket(con
 
   // create stream socket
   std::shared_ptr<StreamSocket> csocket = callback(*this, descriptor);
+  if (async)
+  {
+    // becomes writable once connected
+    std::unique_lock lock(csocket->m_lock);
+    csocket->m_connecting = true;
+    AddClientSocket(csocket);
+    SetNotificationMask(csocket.get(), descriptor, POLLOUT);
+    return csocket;
+  }
+
   csocket->InitialSetup();
   if (!csocket->IsConnected())
     csocket.reset();
@@ -478,12 +529,6 @@ std::shared_ptr<StreamSocket> SocketMultiplexer::InternalConnectStreamSocket(con
 
 void SocketMultiplexer::AddOpenSocket(std::shared_ptr<BaseSocket> socket)
 {
-#ifdef __linux__
-  struct epoll_event ev = {.events = 0u, .data = {.fd = socket->GetDescriptor()}};
-  if (epoll_ctl(m_epoll_fd, EPOLL_CTL_ADD, socket->GetDescriptor(), &ev) != 0) [[unlikely]]
-    ERROR_LOG("epoll_ctl() to add socket failed: {}", Error::CreateErrno(errno).GetDescription());
-#endif
-
   std::lock_guard lock(m_open_sockets_mutex);
   DebugAssert(m_open_sockets.find(socket->GetDescriptor()) == m_open_sockets.end());
   m_open_sockets.emplace(socket->GetDescriptor(), std::move(socket));
@@ -502,10 +547,7 @@ void SocketMultiplexer::RemoveOpenSocket(BaseSocket* socket)
   Assert(iter != m_open_sockets.end());
   m_open_sockets.erase(iter);
 
-#ifdef __linux__
-  if (epoll_ctl(m_epoll_fd, EPOLL_CTL_DEL, socket->GetDescriptor(), nullptr) != 0) [[unlikely]]
-    ERROR_LOG("epoll_ctl() to remove socket failed: {}", Error::CreateErrno(errno).GetDescription());
-#else
+#ifndef __linux__
   std::lock_guard poll_lock(m_poll_array_mutex);
 #if defined(_DEBUG) || defined(_DEVEL)
   for (size_t i = 0; i < m_poll_array_active_size; i++)
@@ -562,8 +604,12 @@ void SocketMultiplexer::CloseAll()
 void SocketMultiplexer::SetNotificationMask(BaseSocket* socket, SocketDescriptor descriptor, u32 events)
 {
 #ifdef __linux__
+  // Hangups are always reported for registered sockets, so it has to be removed to not get any events.
   struct epoll_event ev = {.events = events, .data = {.fd = descriptor}};
-  if (epoll_ctl(m_epoll_fd, EPOLL_CTL_MOD, descriptor, &ev) != 0) [[unlikely]]
+  int res = epoll_ctl(m_epoll_fd, (events != 0) ? EPOLL_CTL_MOD : EPOLL_CTL_DEL, descriptor, &ev);
+  if (res != 0 && errno == ENOENT)
+    res = (events != 0) ? epoll_ctl(m_epoll_fd, EPOLL_CTL_ADD, descriptor, &ev) : 0;
+  if (res != 0) [[unlikely]]
     ERROR_LOG("epoll_ctl() for events 0x{:x} failed: {}", events, Error::CreateErrno(errno).GetDescription());
 #else
   std::lock_guard lock(m_poll_array_mutex);
@@ -812,7 +858,12 @@ void ListenSocket::OnHangupEvent()
 }
 
 StreamSocket::StreamSocket(SocketMultiplexer& multiplexer, SocketDescriptor descriptor)
-  : BaseSocket(multiplexer, descriptor)
+  : BaseSocket(multiplexer, descriptor), m_read_events(POLLIN)
+{
+  UpdateAddresses();
+}
+
+void StreamSocket::UpdateAddresses()
 {
   // get local address
   sockaddr_storage sa;
@@ -841,10 +892,27 @@ void StreamSocket::InitialSetup()
 {
   // register for notifications
   m_multiplexer.AddClientSocket(shared_from_this());
-  m_multiplexer.SetNotificationMask(this, m_descriptor, POLLIN);
+  m_multiplexer.SetNotificationMask(this, m_descriptor, m_read_events);
 
   // trigger connected notification
   std::unique_lock lock(m_lock);
+  OnConnected();
+}
+
+void StreamSocket::FinishConnect()
+{
+  int err = 0;
+  socklen_t err_len = sizeof(err);
+  getsockopt(m_descriptor, SOL_SOCKET, SO_ERROR, reinterpret_cast<char*>(&err), &err_len);
+  if (err != 0)
+  {
+    CloseWithError(err);
+    return;
+  }
+
+  m_connecting = false;
+  UpdateAddresses();
+  m_multiplexer.SetNotificationMask(this, m_descriptor, m_read_events);
   OnConnected();
 }
 
@@ -865,8 +933,8 @@ size_t StreamSocket::Read(void* buffer, size_t buffer_size)
       return 0;
     }
 
-    // error
-    CloseWithError();
+    // The last error isn't updated when the peer closes the connection.
+    CloseWithError((len == 0) ? 0 : WSAGetLastError());
     return 0;
   }
 
@@ -971,6 +1039,43 @@ bool StreamSocket::SetNagleBuffering(bool enabled, Error* error /* = nullptr */)
   return true;
 }
 
+void StreamSocket::DisableReadEvents()
+{
+  std::unique_lock lock(m_lock);
+  m_read_events = 0;
+  if (m_connected)
+    m_multiplexer.SetNotificationMask(this, m_descriptor, 0);
+}
+
+void StreamSocket::WaitForData(int timeout_ms)
+{
+  // Don't hold the lock while waiting, otherwise the worker thread couldn't send any buffered data.
+  // If it closes the socket in the meantime, the wait is cut short or times out, and the next read fails.
+  pollfd pfd = {};
+  pfd.events = POLLIN;
+  {
+    std::unique_lock lock(m_lock);
+    if (!m_connected)
+      return;
+
+    pfd.fd = m_descriptor;
+  }
+
+  WSAPoll(&pfd, 1, timeout_ms);
+}
+
+void StreamSocket::CheckForDisconnect()
+{
+  std::unique_lock lock(m_lock);
+  if (!m_connected)
+    return;
+
+  char value;
+  const ssize_t len = recv(m_descriptor, &value, sizeof(value), MSG_PEEK);
+  if (len == 0 || (len < 0 && WSAGetLastError() != WSAEWOULDBLOCK))
+    CloseWithError((len == 0) ? 0 : WSAGetLastError());
+}
+
 void StreamSocket::Close()
 {
   std::unique_lock lock(m_lock);
@@ -989,11 +1094,15 @@ void StreamSocket::Close()
 
 void StreamSocket::CloseWithError()
 {
+  CloseWithError(WSAGetLastError());
+}
+
+void StreamSocket::CloseWithError(int error_code)
+{
   std::unique_lock lock(m_lock);
   DebugAssert(m_connected);
 
   Error error;
-  const int error_code = WSAGetLastError();
   if (error_code == 0)
     error.SetStringView("Connection closed by peer.");
   else
@@ -1018,7 +1127,10 @@ void StreamSocket::OnReadEvent()
 
 void StreamSocket::OnWriteEvent()
 {
-  // shouldn't be called
+  // shouldn't be called otherwise
+  std::unique_lock lock(m_lock);
+  if (m_connected && m_connecting)
+    FinishConnect();
 }
 
 void StreamSocket::OnHangupEvent()
@@ -1026,6 +1138,12 @@ void StreamSocket::OnHangupEvent()
   std::unique_lock lock(m_lock);
   if (!m_connected)
     return;
+
+  if (m_connecting)
+  {
+    FinishConnect();
+    return;
+  }
 
   m_multiplexer.SetNotificationMask(this, m_descriptor, 0);
   m_multiplexer.RemoveClientSocket(this);
@@ -1125,7 +1243,7 @@ void BufferedStreamSocket::ReleaseWriteBuffer(size_t bytes_written, bool commit 
     else
     {
       // Register for writes to finish it off.
-      m_multiplexer.SetNotificationMask(this, m_descriptor, POLLIN | POLLOUT);
+      m_multiplexer.SetNotificationMask(this, m_descriptor, m_read_events | POLLOUT);
     }
   }
 }
@@ -1230,7 +1348,7 @@ void BufferedStreamSocket::OnReadEvent()
       // The last error isn't updated when the peer closes the connection.
       if (res == 0 || WSAGetLastError() != WSAEWOULDBLOCK)
       {
-        CloseWithError();
+        CloseWithError((res == 0) ? 0 : WSAGetLastError());
         return;
       }
     }
@@ -1256,11 +1374,23 @@ void BufferedStreamSocket::OnReadEvent()
   }
 }
 
+bool BufferedStreamSocket::HasUnsentData()
+{
+  std::unique_lock lock(m_lock);
+  return (m_connected && m_send_buffer_size > 0);
+}
+
 void BufferedStreamSocket::OnWriteEvent()
 {
   std::unique_lock lock(m_lock);
   if (!m_connected)
     return;
+
+  if (m_connecting)
+  {
+    FinishConnect();
+    return;
+  }
 
   // Send as much as we can.
   if (m_send_buffer_size > 0)
@@ -1290,7 +1420,7 @@ void BufferedStreamSocket::OnWriteEvent()
   if (m_send_buffer_size == 0)
   {
     // Are we done? Switch back to reads only.
-    m_multiplexer.SetNotificationMask(this, m_descriptor, POLLIN);
+    m_multiplexer.SetNotificationMask(this, m_descriptor, m_read_events);
   }
 }
 
