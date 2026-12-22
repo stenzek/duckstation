@@ -11,6 +11,7 @@
 #include "common/types.h"
 
 #include <array>
+#include <limits>
 #include <memory>
 #include <optional>
 #include <vector>
@@ -43,7 +44,16 @@ public:
   {
     return &m_images[m_current_image].present_semaphore;
   }
-  ALWAYS_INLINE u64 GetNextPresentId() { return ++m_last_present_id; }
+
+  /// Returns the ID to wait for the next present with, or zero if waiting has been disabled.
+  ALWAYS_INLINE u64 GetNextPresentId()
+  {
+    return (m_last_present_id != PRESENT_WAIT_DISABLED) ? ++m_last_present_id : 0;
+  }
+
+  /// Stops waiting for presents until the swap chain is recreated.
+  ALWAYS_INLINE void DisablePresentWait() { m_last_present_id = PRESENT_WAIT_DISABLED; }
+
   ALWAYS_INLINE const VkPresentModeKHR* GetPresentModePtr() const { return &m_present_mode; }
 
   /// Returns true if the surface allows switching between FIFO and immediate without recreating the swap chain.
@@ -70,6 +80,7 @@ private:
   // But, the validation layer gets cranky if we don't fence wait before the next image acquire.
   // So, add an additional semaphore to ensure that we're never acquiring before fence waiting.
   static constexpr u32 NUM_IMAGE_ACQUIRE_SEMAPHORES = 4; // Should be command buffers + 1
+  static constexpr u64 PRESENT_WAIT_DISABLED = std::numeric_limits<u64>::max(); // Sentinel for m_last_present_id.
 
   std::optional<VkSurfaceFormatKHR> SelectSurfaceFormat(VkPhysicalDevice physdev, Error* error);
   std::optional<VkPresentModeKHR> SelectPresentMode(VkPhysicalDevice physdev, GPUVSyncMode& vsync_mode, Error* error);
@@ -104,7 +115,7 @@ private:
 
   u32 m_current_image = 0;
   u32 m_current_image_acquire_semaphore = 0;
-  u64 m_last_present_id = 0;
+  u64 m_last_present_id = 0; // PRESENT_WAIT_DISABLED if waiting failed.
 
   VkPresentModeKHR m_present_mode = VK_PRESENT_MODE_IMMEDIATE_KHR;
   bool m_supports_present_mode_switching = false;

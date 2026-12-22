@@ -1445,8 +1445,16 @@ void VulkanDevice::QueuePresent(VulkanSwapChain* present_swap_chain)
   // Don't wait if the swap chain was recreated. The timeout stops us hanging if the frame
   // is never displayed, e.g. if the window is minimized.
   static constexpr u64 PRESENT_WAIT_TIMEOUT_NS = 100'000'000;
-  if (present_id != 0 && res == VK_SUCCESS && present_swap_chain->GetSwapChain() == swap_chain)
-    vkWaitForPresentKHR(m_device, swap_chain, present_id, PRESENT_WAIT_TIMEOUT_NS);
+  if (present_id == 0 || res != VK_SUCCESS || present_swap_chain->GetSwapChain() != swap_chain)
+    return;
+
+  // Some NVIDIA drivers time out on every present after switching from immediate to FIFO, so don't keep trying.
+  const VkResult wait_res = vkWaitForPresentKHR(m_device, swap_chain, present_id, PRESENT_WAIT_TIMEOUT_NS);
+  if (wait_res != VK_SUCCESS && wait_res != VK_SUBOPTIMAL_KHR)
+  {
+    LOG_VULKAN_ERROR(wait_res, "vkWaitForPresentKHR failed, not waiting until the swap chain is recreated: ");
+    present_swap_chain->DisablePresentWait();
+  }
 }
 
 void VulkanDevice::BeginCommandBuffer(u32 index)

@@ -561,6 +561,7 @@ bool VulkanSwapChain::CreateSwapChain(VulkanDevice& dev, Error* error)
 
   const VkDevice vkdev = dev.GetVulkanDevice();
   res = vkCreateSwapchainKHR(vkdev, &swap_chain_info, nullptr, &m_swap_chain);
+  m_last_present_id = 0;
 
   // Now destroy the old swap chain, since it's been recreated, or retired if creation failed.
   // We can do this immediately since all work should have been completed before calling resize.
