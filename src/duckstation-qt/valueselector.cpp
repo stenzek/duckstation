@@ -1,9 +1,10 @@
 // SPDX-FileCopyrightText: 2019-2026 Connor McLaughlin <stenzek@gmail.com>
-// SPDX-License-Identifier: CC-BY-NC-ND-4.0
+// SPDX-License-Identifier: PolyForm-Strict-1.0.0
 
-#include "percentselector.h"
+#include "valueselector.h"
 
 #include <QtCore/QCoreApplication>
+#include <QtCore/QRegularExpression>
 #include <QtWidgets/QComboBox>
 #include <QtWidgets/QHBoxLayout>
 #include <QtWidgets/QLineEdit>
@@ -11,9 +12,9 @@
 
 #include <algorithm>
 
-#include "moc_percentselector.cpp"
+#include "moc_valueselector.cpp"
 
-PercentSelector::PercentSelector(QWidget* parent /* = nullptr */) : QWidget(parent)
+ValueSelector::ValueSelector(QWidget* parent /* = nullptr */) : QWidget(parent), m_suffix(QStringLiteral("%"))
 {
   QHBoxLayout* const layout = new QHBoxLayout(this);
   layout->setContentsMargins(0, 0, 0, 0);
@@ -30,40 +31,46 @@ PercentSelector::PercentSelector(QWidget* parent /* = nullptr */) : QWidget(pare
   layout->addWidget(m_increase);
 
   // Typed values are committed on enter or focus loss, dropdown selections immediately.
-  connect(m_combo, &QComboBox::textActivated, this, &PercentSelector::onTextCommitted);
-  connect(m_combo->lineEdit(), &QLineEdit::editingFinished, this, &PercentSelector::onTextCommitted);
+  connect(m_combo, &QComboBox::textActivated, this, &ValueSelector::onTextCommitted);
+  connect(m_combo->lineEdit(), &QLineEdit::editingFinished, this, &ValueSelector::onTextCommitted);
   connect(m_decrease, &QPushButton::clicked, this, [this]() { onStepClicked(-1); });
   connect(m_increase, &QPushButton::clicked, this, [this]() { onStepClicked(1); });
 
   updateDisplay();
 }
 
-PercentSelector::~PercentSelector() = default;
+ValueSelector::~ValueSelector() = default;
 
-void PercentSelector::setRange(int minimum, int maximum)
+void ValueSelector::setRange(int minimum, int maximum)
 {
   m_minimum = minimum;
   m_maximum = maximum;
   updateDisplay();
 }
 
-void PercentSelector::setStep(int step)
+void ValueSelector::setSuffix(const QString& suffix)
+{
+  m_suffix = suffix;
+  updateDisplay();
+}
+
+void ValueSelector::setStep(int step)
 {
   m_step = step;
 }
 
-void PercentSelector::setStepOrigin(int value)
+void ValueSelector::setStepOrigin(int value)
 {
   m_step_origin = value;
 }
 
-void PercentSelector::addPreset(int value, const QString& text /* = {} */)
+void ValueSelector::addPreset(int value, const QString& text /* = {} */)
 {
-  m_combo->addItem(text.isEmpty() ? QStringLiteral("%1%").arg(value) : text, value);
+  m_combo->addItem(text.isEmpty() ? (QString::number(value) + m_suffix) : text, value);
   updateDisplay();
 }
 
-void PercentSelector::setGlobalValue(int value)
+void ValueSelector::setGlobalValue(int value)
 {
   const QString text =
     QCoreApplication::translate("SettingWidgetBinder", "Use Global Setting [%1]").arg(getValueText(value));
@@ -76,24 +83,24 @@ void PercentSelector::setGlobalValue(int value)
   updateDisplay();
 }
 
-int PercentSelector::effectiveValue() const
+int ValueSelector::effectiveValue() const
 {
   return m_value.value_or(m_global_value.value_or(m_minimum));
 }
 
-void PercentSelector::setValue(std::optional<int> value)
+void ValueSelector::setValue(std::optional<int> value)
 {
   m_value = value;
   updateDisplay();
 }
 
-QString PercentSelector::getValueText(int value) const
+QString ValueSelector::getValueText(int value) const
 {
   const int index = m_combo->findData(value);
-  return (index >= 0) ? m_combo->itemText(index) : QStringLiteral("%1%").arg(value);
+  return (index >= 0) ? m_combo->itemText(index) : (QString::number(value) + m_suffix);
 }
 
-void PercentSelector::onTextCommitted()
+void ValueSelector::onTextCommitted()
 {
   const QString text = m_combo->currentText().trimmed();
   if (m_global_value.has_value() && text == m_combo->itemText(0))
@@ -112,12 +119,9 @@ void PercentSelector::onTextCommitted()
     }
   }
 
-  QStringView number(text);
-  if (number.endsWith(QLatin1Char('%')))
-    number.chop(1);
-
+  // Ignore the suffix, or anything else that isn't a digit.
   bool ok;
-  const int value = number.trimmed().toInt(&ok);
+  const int value = QString(text).remove(QRegularExpression(QStringLiteral("\\D"))).toInt(&ok);
   if (!ok)
   {
     // Not a number, revert to the current value.
@@ -128,7 +132,7 @@ void PercentSelector::onTextCommitted()
   commitValue(std::clamp(value, m_minimum, m_maximum));
 }
 
-void PercentSelector::onStepClicked(int direction)
+void ValueSelector::onStepClicked(int direction)
 {
   const int value = effectiveValue();
   if (value < m_minimum || value > m_maximum)
@@ -143,7 +147,7 @@ void PercentSelector::onStepClicked(int direction)
   commitValue(std::clamp(new_value, m_minimum, m_maximum));
 }
 
-void PercentSelector::commitValue(std::optional<int> value)
+void ValueSelector::commitValue(std::optional<int> value)
 {
   if (m_value == value)
   {
@@ -156,7 +160,7 @@ void PercentSelector::commitValue(std::optional<int> value)
   emit valueChanged(value);
 }
 
-void PercentSelector::updateDisplay()
+void ValueSelector::updateDisplay()
 {
   const int value = effectiveValue();
   {

@@ -224,8 +224,7 @@ ConsoleSettingsWidget::ConsoleSettingsWidget(SettingsWindow* dialog, QWidget* pa
 
   connect(m_ui.enableCPUClockSpeedControl, &QCheckBox::checkStateChanged, this,
           &ConsoleSettingsWidget::onEnableCPUClockSpeedControlChecked);
-  connect(m_ui.cpuClockSpeed, &PercentSelector::valueChanged, this,
-          &ConsoleSettingsWidget::onCPUClockSpeedValueChanged);
+  connect(m_ui.cpuClockSpeed, &ValueSelector::valueChanged, this, &ConsoleSettingsWidget::onCPUClockSpeedValueChanged);
 
   SettingWidgetBinder::SetAvailability(m_ui.fastBoot, !m_dialog->hasGameTrait(GameDatabase::Trait::ForceFullBoot));
   SettingWidgetBinder::SetAvailability(m_ui.fastForwardBoot,

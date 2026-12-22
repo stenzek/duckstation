@@ -51,13 +51,13 @@
        </widget>
       </item>
       <item row="0" column="1">
-       <widget class="PercentSelector" name="normalSpeed" native="true"/>
+       <widget class="ValueSelector" name="normalSpeed" native="true"/>
       </item>
       <item row="1" column="1">
-       <widget class="PercentSelector" name="fastForwardSpeed" native="true"/>
+       <widget class="ValueSelector" name="fastForwardSpeed" native="true"/>
       </item>
       <item row="2" column="1">
-       <widget class="PercentSelector" name="turboSpeed" native="true"/>
+       <widget class="ValueSelector" name="turboSpeed" native="true"/>
       </item>
      </layout>
     </widget>
@@ -311,9 +311,9 @@
  </widget>
  <customwidgets>
   <customwidget>
-   <class>PercentSelector</class>
+   <class>ValueSelector</class>
    <extends>QWidget</extends>
-   <header>percentselector.h</header>
+   <header>valueselector.h</header>
   </customwidget>
  </customwidgets>
  <resources>

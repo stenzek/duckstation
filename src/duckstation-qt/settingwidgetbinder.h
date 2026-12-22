@@ -3,10 +3,10 @@
 
 #pragma once
 
-#include "percentselector.h"
 #include "qthost.h"
 #include "qtutils.h"
 #include "togglebutton.h"
+#include "valueselector.h"
 
 #include "core/core.h"
 #include "core/host.h"
@@ -773,23 +773,23 @@ struct SettingAccessor<QDoubleSpinBox>
 };
 
 template<>
-struct SettingAccessor<PercentSelector>
+struct SettingAccessor<ValueSelector>
 {
-  static int getIntValue(const PercentSelector* widget) { return widget->effectiveValue(); }
-  static void setIntValue(PercentSelector* widget, int value) { widget->setValue(value); }
-  static void makeNullableInt(PercentSelector* widget, int globalValue) { widget->setGlobalValue(globalValue); }
-  static std::optional<int> getNullableIntValue(const PercentSelector* widget) { return widget->value(); }
-  static void setNullableIntValue(PercentSelector* widget, std::optional<int> value) { widget->setValue(value); }
+  static int getIntValue(const ValueSelector* widget) { return widget->effectiveValue(); }
+  static void setIntValue(ValueSelector* widget, int value) { widget->setValue(value); }
+  static void makeNullableInt(ValueSelector* widget, int globalValue) { widget->setGlobalValue(globalValue); }
+  static std::optional<int> getNullableIntValue(const ValueSelector* widget) { return widget->value(); }
+  static void setNullableIntValue(ValueSelector* widget, std::optional<int> value) { widget->setValue(value); }
 
   template<typename F>
-  static void connectValueChanged(PercentSelector* widget, F func)
+  static void connectValueChanged(ValueSelector* widget, F func)
   {
-    widget->connect(widget, &PercentSelector::valueChanged, func);
+    widget->connect(widget, &ValueSelector::valueChanged, func);
   }
 
-  static void disconnect(PercentSelector* widget)
+  static void disconnect(ValueSelector* widget)
   {
-    QObject::disconnect(widget, &PercentSelector::valueChanged, nullptr, nullptr);
+    QObject::disconnect(widget, &ValueSelector::valueChanged, nullptr, nullptr);
   }
 };
 

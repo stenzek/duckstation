@@ -56,7 +56,7 @@
     <ClCompile Include="iconlabel.cpp" />
     <ClCompile Include="qtwindowinfo.cpp" />
     <ClCompile Include="osdsettingswidget.cpp" />
-    <ClCompile Include="percentselector.cpp" />
+    <ClCompile Include="valueselector.cpp" />
     <ClCompile Include="capturesettingswidget.cpp" />
     <ClCompile Include="debuggingsettingswidget.cpp" />
     <ClCompile Include="asynchttprequest.cpp" />
@@ -131,7 +131,7 @@
     <QtMoc Include="memoryeditorwindow.h" />
     <QtMoc Include="memoryviewwidget.h" />
     <QtMoc Include="osdsettingswidget.h" />
-    <QtMoc Include="percentselector.h" />
+    <QtMoc Include="valueselector.h" />
     <QtMoc Include="capturesettingswidget.h" />
     <QtMoc Include="debuggingsettingswidget.h" />
     <QtMoc Include="asynchttprequest.h" />

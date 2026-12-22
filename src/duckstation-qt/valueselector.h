@@ -1,5 +1,5 @@
 // SPDX-FileCopyrightText: 2019-2026 Connor McLaughlin <stenzek@gmail.com>
-// SPDX-License-Identifier: CC-BY-NC-ND-4.0
+// SPDX-License-Identifier: PolyForm-Strict-1.0.0
 
 #pragma once
 
@@ -10,17 +10,20 @@
 class QComboBox;
 class QPushButton;
 
-/// Editable percentage combo with preset values, and decrease/increase buttons either side.
-class PercentSelector : public QWidget
+/// Editable number combo with preset values, and decrease/increase buttons either side.
+class ValueSelector : public QWidget
 {
   Q_OBJECT
 
 public:
-  explicit PercentSelector(QWidget* parent = nullptr);
-  ~PercentSelector() override;
+  explicit ValueSelector(QWidget* parent = nullptr);
+  ~ValueSelector() override;
 
   /// Typed and stepped values are clamped to this range.
   void setRange(int minimum, int maximum);
+
+  /// Text displayed after values, a percent sign by default. Call before addPreset().
+  void setSuffix(const QString& suffix);
 
   /// Amount the buttons step by. Values not a multiple of the step snap to the next multiple.
   void setStep(int step);
@@ -29,7 +32,7 @@ public:
   void setStepOrigin(int value);
 
   /// Adds a preset to the dropdown. Values outside the range can only be selected from the dropdown, or by typing
-  /// their text. When the value is selected, the text is shown instead of the percentage.
+  /// their text. When the value is selected, the text is shown instead of the number.
   void addPreset(int value, const QString& text = {});
 
   /// Adds a "Use Global Setting" entry for per-game settings, selected when the value is null. Call after addPreset().
@@ -59,6 +62,8 @@ private:
   int m_maximum = 100;
   int m_step = 1;
   int m_step_origin = 100;
+
+  QString m_suffix;
 
   std::optional<int> m_value;
   std::optional<int> m_global_value;

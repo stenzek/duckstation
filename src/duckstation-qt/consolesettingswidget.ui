@@ -130,7 +130,7 @@
       <item row="1" column="1">
        <layout class="QHBoxLayout" name="overclockLayout" stretch="1,0">
         <item>
-         <widget class="PercentSelector" name="cpuClockSpeed"/>
+         <widget class="ValueSelector" name="cpuClockSpeed"/>
         </item>
         <item>
          <widget class="IconLabel" name="cpuClockSpeedLabel">
@@ -238,9 +238,9 @@
    <header>iconlabel.h</header>
   </customwidget>
   <customwidget>
-   <class>PercentSelector</class>
+   <class>ValueSelector</class>
    <extends>QWidget</extends>
-   <header>percentselector.h</header>
+   <header>valueselector.h</header>
   </customwidget>
  </customwidgets>
  <resources>

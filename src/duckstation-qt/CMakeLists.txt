@@ -154,8 +154,6 @@ set(SRCS
   osdsettingswidget.cpp
   osdsettingswidget.h
   osdsettingswidget.ui
-  percentselector.cpp
-  percentselector.h
   postprocessingsettingswidget.cpp
   postprocessingsettingswidget.h
   postprocessingchainconfigwidget.ui
@@ -191,6 +189,8 @@ set(SRCS
   texturereplacementsettingsdialog.ui
   togglebutton.cpp
   togglebutton.h
+  valueselector.cpp
+  valueselector.h
   verticalscrollarea.cpp
   verticalscrollarea.h
 )

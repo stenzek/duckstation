@@ -17,7 +17,7 @@
 
 #include "moc_emulationsettingswidget.cpp"
 
-static void BindSpeedControl(SettingsInterface* sif, PercentSelector* selector, const char* setting_name,
+static void BindSpeedControl(SettingsInterface* sif, ValueSelector* selector, const char* setting_name,
                              float default_value)
 {
   static constexpr const u16 SPEED_PRESETS[] = {10,  25,  50,  75,  100, 125, 150, 175, 200, 250,
