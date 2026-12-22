@@ -52,6 +52,8 @@ add_debug_symbol_flag(CMAKE_CXX_FLAGS_RELEASE)
 if(COMPILER_CLANG OR COMPILER_CLANG_CL OR COMPILER_GCC)
   include(CheckCXXFlag)
   check_cxx_flag(-Wall COMPILER_SUPPORTS_WALL)
+  check_cxx_flag(-Wextra COMPILER_SUPPORTS_WEXTRA)
+  check_cxx_flag(-Wno-unused-parameter COMPILER_SUPPORTS_UNUSED_PARAMETER)
   check_cxx_flag(-Wno-invalid-offsetof COMPILER_SUPPORTS_OFFSETOF)
 endif()
 

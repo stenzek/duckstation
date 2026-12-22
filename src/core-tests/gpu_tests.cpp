@@ -400,7 +400,7 @@ TEST_F(GPUFrontend, DotTimerIRQSkipsThePartialDotAtTheEndOfTheLine)
   const TimingEvent* const crtc_event = FindEvent("GPU CRTC Tick");
   ASSERT_NE(crtc_event, nullptr);
   const TickCount target_time = SystemTicksForGPUQuarterTicks(2 * 13650 + 3280 * 4);
-  EXPECT_EQ(CPU::g_state.pending_ticks + crtc_event->GetTicksUntilNextExecution(), target_time);
+  EXPECT_EQ(CPU::g_state.pending_ticks + crtc_event->GetTicksUntilNextExecution(), static_cast<u32>(target_time));
 }
 
 TEST_F(GPUFrontend, GatedTimerAdvancesPastFractionalHBlankBoundaries)

@@ -729,9 +729,9 @@ TEST_F(SPUHardwareTest, KeyOffDuringKeyOnDelay)
   RunSamples(2);
   SPU::WriteRegister(0x18C, 2); // KOF voice 1
   RunSamples(3);
-  EXPECT_EQ(SPU::ReadRegister(0x1AE) & 0x40, 0u);
+  EXPECT_EQ(SPU::ReadRegister(0x1AE) & 0x40u, 0u);
   RunSamples(2);
-  EXPECT_NE(SPU::ReadRegister(0x1AE) & 0x40, 0u);
+  EXPECT_NE(SPU::ReadRegister(0x1AE) & 0x40u, 0u);
   EXPECT_EQ(Envelope(), 0u);
 }
 

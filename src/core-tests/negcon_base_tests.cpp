@@ -90,8 +90,8 @@ TEST(NeGconInputs, CommonButtonMappings)
   rumble.SetBindState(static_cast<u32>(NeGconRumble::Button::Up), 1.0f);
   rumble.SetBindState(static_cast<u32>(NeGconRumble::Button::A), 1.0f);
 
-  EXPECT_EQ(negcon.GetButtonStateBits(), UINT16_C(0x2010));
-  EXPECT_EQ(rumble.GetButtonStateBits(), UINT16_C(0x2010));
+  EXPECT_EQ(negcon.GetButtonStateBits(), 0x2010u);
+  EXPECT_EQ(rumble.GetButtonStateBits(), 0x2010u);
   EXPECT_EQ(negcon.GetBindState(static_cast<u32>(NeGcon::Button::Up)), 1.0f);
   EXPECT_EQ(rumble.GetBindState(static_cast<u32>(NeGconRumble::Button::Up)), 1.0f);
   EXPECT_EQ(rumble.GetBindState(static_cast<u32>(NeGconRumble::Button::Analog)), 0.0f);
