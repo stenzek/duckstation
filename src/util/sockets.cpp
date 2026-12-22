@@ -223,6 +223,11 @@ std::optional<SocketAddress> SocketAddress::Resolve(Type type, const char* addre
 {
   std::optional<SocketAddress> ret;
 
+#ifdef _WIN32
+  if (!s_winsock_initializer.Initialize(error)) [[unlikely]]
+    return ret;
+#endif
+
   addrinfo hints = {};
   hints.ai_family = (type == Type::IPv6) ? AF_INET6 : AF_INET;
   hints.ai_socktype = SOCK_STREAM;
