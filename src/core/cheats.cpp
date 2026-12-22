@@ -1450,9 +1450,22 @@ void Cheats::UpdateActiveCodes(bool reload_enabled_list, bool reload_restart_pat
     if (s_locals.active_patch_count > 0)
     {
       System::SetTaint(System::Taint::Patches);
-      Host::AddIconOSDMessage(
-        OSDMessageType::Info, "LoadCheats", ICON_FA_BANDAGE,
-        TRANSLATE_PLURAL_STR("Cheats", "%n game patches are active.", "OSD Message", s_locals.active_patch_count));
+
+      // Hidden patches aren't listed in the UI, so don't include them in the count.
+      const u32 visible_patch_count =
+        static_cast<u32>(std::ranges::count_if(s_locals.patch_codes, [](const std::unique_ptr<CheatCode>& p) {
+          return (!p->GetMetadata().hidden && IsPatchActive(p->GetName()));
+        }));
+      if (visible_patch_count > 0)
+      {
+        Host::AddIconOSDMessage(
+          OSDMessageType::Info, "LoadCheats", ICON_FA_BANDAGE,
+          TRANSLATE_PLURAL_STR("Cheats", "%n game patches are active.", "OSD Message", visible_patch_count));
+      }
+      else
+      {
+        Host::RemoveKeyedOSDMessage("LoadCheats");
+      }
     }
     if (s_locals.active_cheat_count > 0)
     {
