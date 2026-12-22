@@ -499,6 +499,11 @@ std::string GetNewMediaCapturePath(const std::string_view title, const std::stri
 MediaCaptureBackend GetConfiguredMediaCaptureBackend();
 std::string GetConfiguredMediaCaptureContainerForMode(MediaCaptureMode mode);
 
+/// Socket multiplexer shared by the GDB server and serial port, created on first use. Call on the core thread.
+/// Don't store the pointer, release destroys the multiplexer once there are no open sockets.
+SocketMultiplexer* GetSocketMultiplexer(Error* error);
+void ReleaseSocketMultiplexer();
+
 /// Current media capture (if active).
 MediaCapture* GetMediaCapture();
 

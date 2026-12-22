@@ -54,6 +54,7 @@
 #include "util/iso_reader.h"
 #include "util/media_capture.h"
 #include "util/postprocessing.h"
+#include "util/sockets.h"
 #include "util/state_wrapper.h"
 #include "util/translation.h"
 
@@ -384,6 +385,8 @@ struct StateVars
 
   // Used to track play time. We use a monotonic timer here, in case of clock changes.
   Timer::Value session_start_time = 0;
+
+  std::unique_ptr<SocketMultiplexer> socket_multiplexer;
 
   // internal async task counters
   std::atomic_uint32_t outstanding_save_state_tasks{0};
@@ -7477,4 +7480,18 @@ u64 System::GetSessionPlayedTime()
 {
   const Timer::Value ctime = Timer::GetCurrentValue();
   return static_cast<u64>(std::round(Timer::ConvertValueToSeconds(ctime - s_state.session_start_time)));
+}
+
+SocketMultiplexer* System::GetSocketMultiplexer(Error* error)
+{
+  if (!s_state.socket_multiplexer)
+    s_state.socket_multiplexer = SocketMultiplexer::Create(error);
+
+  return s_state.socket_multiplexer.get();
+}
+
+void System::ReleaseSocketMultiplexer()
+{
+  if (s_state.socket_multiplexer && !s_state.socket_multiplexer->HasAnyOpenSockets())
+    s_state.socket_multiplexer.reset();
 }

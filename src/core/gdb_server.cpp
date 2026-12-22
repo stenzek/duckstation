@@ -417,7 +417,6 @@ static constexpr std::pair<std::string_view, bool (*)(ClientSocket*, std::string
 namespace {
 struct Locals
 {
-  std::unique_ptr<SocketMultiplexer> multiplexer;
   std::shared_ptr<ListenSocket> listen_socket;
   std::vector<std::shared_ptr<ClientSocket>> clients;
   std::vector<ManagedBreakpoint> breakpoints;
@@ -1493,17 +1492,18 @@ bool GDBServer::Initialize(u16 port)
     return false;
   }
 
-  if (!(s_locals.multiplexer = SocketMultiplexer::Create(&error)))
+  SocketMultiplexer* const multiplexer = System::GetSocketMultiplexer(&error);
+  if (!multiplexer)
   {
     ERROR_LOG("Failed to create socket multiplexer: {}", error.GetDescription());
     return false;
   }
 
-  s_locals.listen_socket = s_locals.multiplexer->CreateListenSocket<ClientSocket>(address.value(), &error);
+  s_locals.listen_socket = multiplexer->CreateListenSocket<ClientSocket>(address.value(), &error);
   if (!s_locals.listen_socket)
   {
     ERROR_LOG("Failed to create listen socket: {}", error.GetDescription());
-    s_locals.multiplexer.reset();
+    System::ReleaseSocketMultiplexer();
     return false;
   }
 
@@ -1521,11 +1521,11 @@ void GDBServer::Shutdown()
   if (!s_locals.listen_socket)
     return;
 
-  // Destroying the multiplexer stops the worker thread, then closes all sockets. Since we're on the core thread, the
-  // disconnect callbacks run immediately and remove the clients.
+  // Since we're on the core thread, the disconnect callbacks run immediately and remove the clients.
   INFO_LOG("Stopping GDB server, disconnecting {} clients.", s_locals.clients.size());
+  s_locals.listen_socket->CloseWithClients();
   s_locals.listen_socket.reset();
-  s_locals.multiplexer.reset();
+  System::ReleaseSocketMultiplexer();
 
   // Clients disconnected by the worker may still have their core-thread callbacks queued.
   for (const auto& client : s_locals.clients)
