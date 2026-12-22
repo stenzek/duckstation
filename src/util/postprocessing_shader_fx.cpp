@@ -1590,9 +1590,11 @@ bool PostProcessing::ReShadeFXShader::ResizeTargets(u32 source_width, u32 source
 
     const u32 t_width = (tex.render_target_width > 0) ? tex.render_target_width : std::max<u32>(target_width, 1);
     const u32 t_height = (tex.render_target_height > 0) ? tex.render_target_height : std::max<u32>(target_height, 1);
+
+    // Passes can sample a target before it's first drawn, e.g. for the previous frame. Preserving clears new targets.
     if (!g_gpu_device->ResizeTexture(&tex.texture, t_width, t_height, GPUTexture::Type::RenderTarget, tex.format,
                                      tex.storage_access ? GPUTexture::Flags::AllowBindAsImage : GPUTexture::Flags::None,
-                                     false, error))
+                                     true, error))
     {
       return false;
     }
