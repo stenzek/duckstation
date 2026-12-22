@@ -88,6 +88,7 @@
     <addaction name="actionGameListSettings"/>
     <addaction name="actionBIOSSettings"/>
     <addaction name="actionConsoleSettings"/>
+    <addaction name="actionLinkExpansionSettings"/>
     <addaction name="actionEmulationSettings"/>
     <addaction name="actionMemoryCardSettings"/>
     <addaction name="actionGraphicsSettings"/>
@@ -532,6 +533,18 @@
    </property>
    <property name="toolTip">
     <string>Configures options related to the simulated console.</string>
+   </property>
+  </action>
+  <action name="actionLinkExpansionSettings">
+   <property name="icon">
+    <iconset resource="resources/duckstation-qt.qrc">
+     <normaloff>:/icons/monochrome/svg/links-line.svg</normaloff>:/icons/monochrome/svg/links-line.svg</iconset>
+   </property>
+   <property name="text">
+    <string>Link &amp;&amp; E&amp;xpansion</string>
+   </property>
+   <property name="toolTip">
+    <string>Configures devices connected to the console's expansion ports.</string>
    </property>
   </action>
   <action name="actionEmulationSettings">

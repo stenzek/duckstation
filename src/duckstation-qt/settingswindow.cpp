@@ -17,6 +17,7 @@
 #include "gamesummarywidget.h"
 #include "graphicssettingswidget.h"
 #include "interfacesettingswidget.h"
+#include "linkexpansionsettingswidget.h"
 #include "mainwindow.h"
 #include "memorycardsettingswidget.h"
 #include "osdsettingswidget.h"
@@ -124,7 +125,7 @@ void SettingsWindow::addPages()
   }
 
   addWidget(new BIOSSettingsWidget(this, m_ui.settingsContainer), tr("BIOS"), u":/icons/monochrome/svg/chip-line.svg"_s,
-            tr("<strong>BIOS Settings</strong><hr>These options control which BIOS and expansion port is "
+            tr("<strong>BIOS Settings</strong><hr>These options control which BIOS image is "
                "used.<br><br>Mouse over an option for additional information, and Shift+Wheel to scroll this panel."),
             true);
   addWidget(
@@ -132,6 +133,12 @@ void SettingsWindow::addPages()
     u":/icons/monochrome/svg/emulation-line.svg"_s,
     tr("<strong>Console Settings</strong><hr>These options determine the configuration of the simulated "
        "console.<br><br>Mouse over an option for additional information, and Shift+Wheel to scroll this panel."),
+    true);
+  addWidget(
+    new LinkExpansionSettingsWidget(this, m_ui.settingsContainer), tr("Link & Expansion"),
+    u":/icons/monochrome/svg/links-line.svg"_s,
+    tr("<strong>Link &amp; Expansion Settings</strong><hr>These options control what is connected to the console's "
+       "parallel port.<br><br>Mouse over an option for additional information, and Shift+Wheel to scroll this panel."),
     true);
   addWidget(new EmulationSettingsWidget(this, m_ui.settingsContainer), tr("Emulation"),
             u":/icons/monochrome/svg/chip-2-line.svg"_s,

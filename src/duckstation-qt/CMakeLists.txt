@@ -132,6 +132,9 @@ set(SRCS
   isobrowserwindow.cpp
   isobrowserwindow.h
   isobrowserwindow.ui
+  linkexpansionsettingswidget.cpp
+  linkexpansionsettingswidget.h
+  linkexpansionsettingswidget.ui
   logwindow.cpp
   logwindow.h
   mainwindow.cpp

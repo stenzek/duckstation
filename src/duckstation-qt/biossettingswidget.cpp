@@ -38,19 +38,6 @@ BIOSSettingsWidget::BIOSSettingsWidget(SettingsWindow* dialog, QWidget* parent) 
   SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.resetSPUOnGameStart, Settings::BIOS_SECTION_NAME,
                                                "ResetSPUOnGameStart", false);
 
-  SettingWidgetBinder::BindWidgetToEnumSetting(sif, m_ui.pioDeviceType, Settings::PIO_SECTION_NAME, "DeviceType",
-                                               &Settings::ParsePIODeviceTypeName, &Settings::GetPIODeviceTypeModeName,
-                                               &Settings::GetPIODeviceTypeModeDisplayName,
-                                               Settings::DEFAULT_PIO_DEVICE_TYPE, PIODeviceType::MaxCount);
-  SettingWidgetBinder::BindWidgetToStringSetting(sif, m_ui.pioImagePath, Settings::PIO_SECTION_NAME, "FlashImagePath");
-  SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.pioSwitchActive, Settings::PIO_SECTION_NAME, "SwitchActive",
-                                               true);
-  SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.pioImageWrites, Settings::PIO_SECTION_NAME,
-                                               "FlashImageWriteEnable", false);
-  connect(m_ui.pioDeviceType, &QComboBox::currentIndexChanged, this, &BIOSSettingsWidget::onPIODeviceTypeChanged);
-  connect(m_ui.pioImagePathBrowse, &QPushButton::clicked, this, &BIOSSettingsWidget::onPIOImagePathBrowseClicked);
-  onPIODeviceTypeChanged();
-
   connect(m_ui.imageNTSCJ, &QComboBox::currentIndexChanged, [this](int index) {
     if (m_dialog->isPerGameSettings() && index == 0)
     {
@@ -118,18 +105,6 @@ BIOSSettingsWidget::BIOSSettingsWidget(SettingsWindow* dialog, QWidget* parent) 
   dialog->registerWidgetHelp(m_ui.install, tr("Install BIOS"), QString(),
                              tr("Installs a new BIOS image into the emulator's BIOS directory."));
 
-  dialog->registerWidgetHelp(m_ui.pioDeviceType, tr("Device Type"), tr("None"),
-                             tr("Simulates a device plugged into the console's parallel port. Usually these are flash "
-                                "cartridges, and require some sort of image dump to function."));
-  dialog->registerWidgetHelp(m_ui.pioImagePath, tr("Image Path"), tr("Empty"),
-                             tr("Sets the path to the image used for flash cartridges."));
-  dialog->registerWidgetHelp(m_ui.pioSwitchActive, tr("Cartridge Switch On"), tr("Checked"),
-                             tr("Simulates the position of the switch on the cartridge. Most cartridges require the "
-                                "switch to be on for it to activate on startup."));
-  dialog->registerWidgetHelp(
-    m_ui.pioImageWrites, tr("Allow Image Writes"), tr("Unchecked"),
-    tr("Stores any images made to the cartridge's flash storage back to the host's file system. <strong>This will "
-       "overwrite your cartridge dump,</strong> you should ensure you have a backup first."));
   dialog->registerWidgetHelp(m_ui.enableTTYLogging, tr("Enable TTY Logging"), tr("Unchecked"),
                              tr("Logs BIOS calls to printf(). Not all games contain debugging messages."));
   dialog->registerWidgetHelp(m_ui.resetSPUOnGameStart, tr("Reset SPU On Game Start"), tr("Unchecked"),
@@ -259,32 +234,4 @@ void BIOSSettingsWidget::setDropDownValue(QComboBox* cb, const std::optional<std
 
   cb->addItem(QIcon(u":/icons/monochrome/svg/close-line.png"_s), tr("%1 (Missing)").arg(qname), QVariant(qname));
   cb->setCurrentIndex(cb->count() - 1);
-}
-
-void BIOSSettingsWidget::onPIODeviceTypeChanged()
-{
-  const PIODeviceType type =
-    Settings::ParsePIODeviceTypeName(
-      m_dialog
-        ->getEffectiveStringValue(Settings::PIO_SECTION_NAME, "DeviceType",
-                                  Settings::GetPIODeviceTypeModeName(Settings::DEFAULT_PIO_DEVICE_TYPE))
-        .c_str())
-      .value_or(Settings::DEFAULT_PIO_DEVICE_TYPE);
-  const bool has_image = (type == PIODeviceType::XplorerCart);
-  const bool has_switch = (type == PIODeviceType::XplorerCart);
-  m_ui.pioImagePathLabel->setEnabled(has_image);
-  m_ui.pioImagePath->setEnabled(has_image);
-  m_ui.pioImagePathBrowse->setEnabled(has_image);
-  m_ui.pioImageWrites->setEnabled(has_image);
-  m_ui.pioSwitchActive->setEnabled(has_switch);
-}
-
-void BIOSSettingsWidget::onPIOImagePathBrowseClicked()
-{
-  const QString path =
-    QDir::toNativeSeparators(QFileDialog::getOpenFileName(this, tr("Select PIO Image"), m_ui.pioImagePath->text()));
-  if (path.isEmpty())
-    return;
-
-  m_ui.pioImagePath->setText(path);
 }

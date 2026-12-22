@@ -29,6 +29,7 @@
     <ClCompile Include="debuggermodels.cpp" />
     <ClCompile Include="memoryviewwidget.cpp" />
     <ClCompile Include="emulationsettingswidget.cpp" />
+    <ClCompile Include="linkexpansionsettingswidget.cpp" />
     <ClCompile Include="folderssettingswidget.cpp" />
     <ClCompile Include="achievementsettingswidget.cpp" />
     <ClCompile Include="achievementlogindialog.cpp" />
@@ -109,6 +110,7 @@
     <QtMoc Include="debuggermodels.h" />
     <QtMoc Include="debuggerwindow.h" />
     <QtMoc Include="emulationsettingswidget.h" />
+    <QtMoc Include="linkexpansionsettingswidget.h" />
     <QtMoc Include="folderssettingswidget.h" />
     <QtMoc Include="achievementsettingswidget.h" />
     <QtMoc Include="achievementlogindialog.h" />
@@ -162,6 +164,7 @@
     <QtUi Include="memorycardeditorwindow.ui" />
     <QtUi Include="gamecheatcodeeditordialog.ui" />
     <QtUi Include="emulationsettingswidget.ui" />
+    <QtUi Include="linkexpansionsettingswidget.ui" />
     <QtUi Include="achievementsettingswidget.ui" />
     <QtUi Include="achievementlogindialog.ui" />
     <QtUi Include="debuggerwindow.ui" />

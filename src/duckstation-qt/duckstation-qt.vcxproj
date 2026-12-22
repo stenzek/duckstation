@@ -24,6 +24,7 @@
     <ClCompile Include="debuggercodeview.cpp" />
     <ClCompile Include="debuggingsettingswidget.cpp" />
     <ClCompile Include="emulationsettingswidget.cpp" />
+    <ClCompile Include="linkexpansionsettingswidget.cpp" />
     <ClCompile Include="folderssettingswidget.cpp" />
     <ClCompile Include="debuggermodels.cpp" />
     <ClCompile Include="debuggerwindow.cpp" />
@@ -132,6 +133,7 @@
     <QtMoc Include="animatedstackedwidget.h" />
     <QtMoc Include="consolesettingswidget.h" />
     <QtMoc Include="emulationsettingswidget.h" />
+    <QtMoc Include="linkexpansionsettingswidget.h" />
     <QtMoc Include="folderssettingswidget.h" />
     <QtMoc Include="gamelistsettingswidget.h" />
     <QtMoc Include="gamelistwidget.h" />
@@ -159,6 +161,9 @@
       <FileType>Document</FileType>
     </QtUi>
     <QtUi Include="emulationsettingswidget.ui">
+      <FileType>Document</FileType>
+    </QtUi>
+    <QtUi Include="linkexpansionsettingswidget.ui">
       <FileType>Document</FileType>
     </QtUi>
     <QtUi Include="gamelistsettingswidget.ui">

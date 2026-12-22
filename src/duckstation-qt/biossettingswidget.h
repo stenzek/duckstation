@@ -30,8 +30,6 @@ public:
 
 private:
   void refreshList();
-  void onPIODeviceTypeChanged();
-  void onPIOImagePathBrowseClicked();
 
   Ui::BIOSSettingsWidget m_ui;
 
