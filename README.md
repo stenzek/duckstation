@@ -24,6 +24,7 @@ Other features include:
  - CPU Recompiler/JIT (x86-64, armv7/AArch32, AArch64, RISC-V/RV64).
  - Hardware renderer supporting D3D11, D3D12, OpenGL, Vulkan and Metal APIs.
  - Upscaling, true colour (24-bit), and texture filters such as Bilinear, Monotonic Cubic, xBR, EPX and MMPX.
+ - Frame rate overrides including PAL60 and 100/120 Hz. 100/120 Hz usually requires game patches.
  - PGXP for geometry precision, texture correction, and depth buffer emulation.
  - Accurate blending via Rasterizer Order Views/Fragment Shader Interlock.
  - Texture replacement system in hardware renderers.
@@ -37,6 +38,7 @@ Other features include:
  - Save state support, with runahead and rewind.
  - Optional refresh rate sync that adjusts emulation speed to match the display, including integer multiples such as 120 Hz for 60 Hz games.
  - Reduced input latency by starting each frame closer to when it is displayed.
+ - Serial port/link cable emulation for supported games.
  - Windows, Linux, macOS support.
  - Supports reading directly from CD, bin/cue images, MAME CHD, single-track ECM, MDS/MDF, CCD, and unencrypted PBP formats.
  - Preloading of disc images to RAM to avoid disk sleeping hitches.
@@ -95,7 +97,7 @@ By default, the updater will track the channel you downloaded from. You can chan
 
 ### Windows
 
-DuckStation **requires** Windows 10/11, specifically version 1809 or newer. If you are still using Windows 7/8/8.1, DuckStation **will not run** on your operating system. Running these operating systems in 2026 should be considered a security risk, and I would recommend updating to something which receives vendor support.
+DuckStation **requires** Windows 10/11, specifically version 1809 or newer. If you are still using Windows 7/8/8.1, DuckStation **will not run** on your operating system. Running these operating systems in 2027 should be considered a security risk, and I would recommend updating to something which receives vendor support.
 If you must use an older operating system, [v0.1-5624](https://github.com/duckstation/old-releases/releases/tag/v0.1-5624) is the last version which will run. But do not expect to receive any assistance, these builds are no longer supported.
 
 Windows builds are provided in two formats:
