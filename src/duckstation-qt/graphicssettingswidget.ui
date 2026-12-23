@@ -10,7 +10,7 @@
     <height>616</height>
    </rect>
   </property>
-  <layout class="QVBoxLayout" name="verticalLayout_3">
+  <layout class="QVBoxLayout" name="mainLayout">
    <property name="leftMargin">
     <number>0</number>
    </property>
@@ -24,16 +24,16 @@
     <number>0</number>
    </property>
    <item>
-    <widget class="QGroupBox" name="groupBox_3">
+    <widget class="QGroupBox" name="rendererGroup">
      <property name="title">
       <string/>
      </property>
      <property name="class" stdset="0">
       <string notr="true">untitled</string>
      </property>
-     <layout class="QGridLayout" name="gridLayout_18" columnstretch="0,1">
+     <layout class="QGridLayout" name="rendererLayout" columnstretch="0,1">
       <item row="0" column="0">
-       <widget class="QLabel" name="label">
+       <widget class="QLabel" name="rendererLabel">
         <property name="text">
          <string>Renderer:</string>
         </property>
@@ -74,7 +74,7 @@
        <string>Rendering</string>
       </attribute>
       <widget class="QWidget" name="basicTab">
-       <layout class="QVBoxLayout" name="verticalLayout_4">
+       <layout class="QVBoxLayout" name="basicTabLayout">
         <property name="leftMargin">
          <number>0</number>
         </property>
@@ -88,14 +88,14 @@
          <number>0</number>
         </property>
         <item>
-         <widget class="QGroupBox" name="groupBox_6">
+         <widget class="QGroupBox" name="basicGroup">
           <property name="title">
            <string/>
           </property>
           <property name="class" stdset="0">
            <string notr="true">untitled</string>
           </property>
-          <layout class="QGridLayout" name="gridLayout_4" columnstretch="0,1">
+          <layout class="QGridLayout" name="basicLayout" columnstretch="0,1">
            <item row="0" column="0">
             <layout class="QHBoxLayout" name="resolutionScaleLabelLayout">
              <property name="spacing">
@@ -202,7 +202,7 @@
             <widget class="QComboBox" name="gpuDitheringMode"/>
            </item>
            <item row="5" column="0">
-            <widget class="QLabel" name="label_3">
+            <widget class="QLabel" name="displayDeinterlacingLabel">
              <property name="text">
               <string>Deinterlacing:</string>
              </property>
@@ -212,14 +212,14 @@
             <widget class="QComboBox" name="displayDeinterlacing"/>
            </item>
            <item row="6" column="0">
-            <widget class="QLabel" name="label_6">
+            <widget class="QLabel" name="displayAspectRatioLabel">
              <property name="text">
               <string>Aspect Ratio:</string>
              </property>
             </widget>
            </item>
            <item row="6" column="1">
-            <layout class="QHBoxLayout" name="horizontalLayout_2" stretch="1,0,0,0">
+            <layout class="QHBoxLayout" name="displayAspectRatioLayout" stretch="1,0,0,0">
              <item>
               <widget class="QComboBox" name="displayAspectRatio"/>
              </item>
@@ -253,7 +253,7 @@
             </layout>
            </item>
            <item row="7" column="0">
-            <widget class="QLabel" name="label_7">
+            <widget class="QLabel" name="displayCropModeLabel">
              <property name="text">
               <string>Crop:</string>
              </property>
@@ -263,7 +263,7 @@
             <widget class="QComboBox" name="displayCropMode"/>
            </item>
            <item row="8" column="0">
-            <widget class="QLabel" name="label_8">
+            <widget class="QLabel" name="displayScalingLabel">
              <property name="text">
               <string>Scaling:</string>
              </property>
@@ -273,7 +273,7 @@
             <widget class="QComboBox" name="displayScaling"/>
            </item>
            <item row="9" column="0">
-            <widget class="QLabel" name="label_9">
+            <widget class="QLabel" name="displayScaling24BitLabel">
              <property name="text">
               <string>FMV Scaling:</string>
              </property>
@@ -283,7 +283,7 @@
             <widget class="QComboBox" name="displayScaling24Bit"/>
            </item>
            <item row="10" column="0" colspan="2">
-            <layout class="QGridLayout" name="gridLayout_2">
+            <layout class="QGridLayout" name="basicOptionsLayout">
              <item row="0" column="0">
               <widget class="QCheckBox" name="pgxpEnable">
                <property name="text">
@@ -346,7 +346,7 @@
          </widget>
         </item>
         <item>
-         <spacer name="verticalSpacer_3">
+         <spacer name="basicTabSpacer">
           <property name="orientation">
            <enum>Qt::Orientation::Vertical</enum>
           </property>
@@ -372,7 +372,7 @@
        <string>Advanced</string>
       </attribute>
       <widget class="QWidget" name="advancedTab">
-       <layout class="QVBoxLayout" name="verticalLayout">
+       <layout class="QVBoxLayout" name="advancedTabLayout">
         <property name="leftMargin">
          <number>0</number>
         </property>
@@ -404,7 +404,7 @@
             <number>0</number>
            </property>
            <item>
-            <widget class="QGroupBox" name="groupBox_2">
+            <widget class="QGroupBox" name="displayOptionsGroup">
              <property name="title">
               <string>Display Options</string>
              </property>
@@ -417,7 +417,7 @@
                </widget>
               </item>
               <item row="0" column="1">
-               <layout class="QHBoxLayout" name="horizontalLayout_8">
+               <layout class="QHBoxLayout" name="exclusiveFullscreenLayout">
                 <item>
                  <widget class="QComboBox" name="fullscreenMode"/>
                 </item>
@@ -427,14 +427,14 @@
                </layout>
               </item>
               <item row="1" column="0">
-               <widget class="QLabel" name="label_11">
+               <widget class="QLabel" name="screenPositionLabel">
                 <property name="text">
                  <string>Screen Position:</string>
                 </property>
                </widget>
               </item>
               <item row="1" column="1">
-               <layout class="QHBoxLayout" name="horizontalLayout">
+               <layout class="QHBoxLayout" name="screenPositionLayout">
                 <item>
                  <widget class="QComboBox" name="displayAlignment"/>
                 </item>
@@ -451,7 +451,7 @@
                </widget>
               </item>
               <item row="2" column="1">
-               <layout class="QHBoxLayout" name="horizontalLayout_4" stretch="1,0">
+               <layout class="QHBoxLayout" name="displayFineCropModeLayout" stretch="1,0">
                 <item>
                  <widget class="QComboBox" name="displayFineCropMode"/>
                 </item>
@@ -482,7 +482,7 @@
                </widget>
               </item>
               <item row="3" column="1">
-               <layout class="QHBoxLayout" name="horizontalLayout_3" stretch="0,1,0,1,0,1,0,1">
+               <layout class="QHBoxLayout" name="displayFineCropLayout" stretch="0,1,0,1,0,1,0,1">
                 <item>
                  <widget class="QLabel" name="displayFineCropLeftLabel">
                   <property name="text">
@@ -576,11 +576,11 @@
             </widget>
            </item>
            <item>
-            <widget class="QGroupBox" name="groupBox">
+            <widget class="QGroupBox" name="renderingOptionsGroup">
              <property name="title">
               <string>Rendering Options</string>
              </property>
-             <layout class="QGridLayout" name="gridLayout_12" columnstretch="0,1" columnminimumwidth="120,0">
+             <layout class="QGridLayout" name="renderingOptionsLayout" columnstretch="0,1" columnminimumwidth="120,0">
               <item row="0" column="0">
                <widget class="QLabel" name="msaaModeLabel">
                 <property name="text">
@@ -602,7 +602,7 @@
                <widget class="QComboBox" name="gpuLineDetectMode"/>
               </item>
               <item row="2" column="0" colspan="2">
-               <layout class="QGridLayout" name="gridLayout_5">
+               <layout class="QGridLayout" name="renderingOptionsCheckBoxLayout">
                 <item row="0" column="0">
                  <widget class="QCheckBox" name="gpuThread">
                   <property name="text">
@@ -611,7 +611,7 @@
                  </widget>
                 </item>
                 <item row="0" column="1">
-                 <layout class="QHBoxLayout" name="horizontalLayout_12" stretch="0,0">
+                 <layout class="QHBoxLayout" name="maxQueuedFramesLayout" stretch="0,0">
                   <item>
                    <widget class="QLabel" name="maxQueuedFramesLabel">
                     <property name="text">
@@ -709,7 +709,7 @@
          </widget>
         </item>
         <item>
-         <spacer name="verticalSpacer">
+         <spacer name="advancedTabSpacer">
           <property name="orientation">
            <enum>Qt::Orientation::Vertical</enum>
           </property>
@@ -735,7 +735,7 @@
        <string>PGXP</string>
       </attribute>
       <widget class="QWidget" name="pgxpTab">
-       <layout class="QVBoxLayout" name="verticalLayout_5">
+       <layout class="QVBoxLayout" name="pgxpTabLayout">
         <property name="leftMargin">
          <number>0</number>
         </property>
@@ -749,11 +749,11 @@
          <number>0</number>
         </property>
         <item>
-         <widget class="QGroupBox" name="groupBox_7">
+         <widget class="QGroupBox" name="pgxpGroup">
           <property name="class" stdset="0">
            <string notr="true">untitled</string>
           </property>
-          <layout class="QGridLayout" name="gridLayout_13" columnstretch="0,1">
+          <layout class="QGridLayout" name="pgxpLayout" columnstretch="0,1">
            <item row="0" column="0">
             <widget class="QLabel" name="pgxpGeometryToleranceLabel">
              <property name="text">
@@ -900,7 +900,7 @@
             <widget class="QComboBox" name="pgxpNormalizeDepth"/>
            </item>
            <item row="7" column="0" colspan="2">
-            <layout class="QGridLayout" name="gridLayout">
+            <layout class="QGridLayout" name="pgxpOptionsLayout">
              <item row="0" column="0">
               <widget class="QCheckBox" name="pgxpTextureCorrection">
                <property name="text">
@@ -942,7 +942,7 @@
          </widget>
         </item>
         <item>
-         <spacer name="verticalSpacer_4">
+         <spacer name="pgxpTabSpacer">
           <property name="orientation">
            <enum>Qt::Orientation::Vertical</enum>
           </property>
@@ -1000,11 +1000,11 @@
             <number>0</number>
            </property>
            <item>
-            <widget class="QGroupBox" name="groupBox_12">
+            <widget class="QGroupBox" name="textureGeneralSettingsGroup">
              <property name="title">
               <string>General Settings</string>
              </property>
-             <layout class="QGridLayout" name="gridLayout_9">
+             <layout class="QGridLayout" name="textureGeneralSettingsLayout">
               <item row="0" column="0">
                <widget class="QCheckBox" name="enableTextureCache">
                 <property name="text">
@@ -1030,11 +1030,11 @@
             </widget>
            </item>
            <item>
-            <widget class="QGroupBox" name="groupBox_5">
+            <widget class="QGroupBox" name="textureReplacementGroup">
              <property name="title">
               <string>Texture Replacement</string>
              </property>
-             <layout class="QGridLayout" name="gridLayout_6">
+             <layout class="QGridLayout" name="textureReplacementLayout">
               <item row="0" column="0">
                <widget class="QCheckBox" name="enableTextureReplacements">
                 <property name="text">
@@ -1043,7 +1043,7 @@
                </widget>
               </item>
               <item row="0" column="1">
-               <layout class="QHBoxLayout" name="horizontalLayout_6">
+               <layout class="QHBoxLayout" name="enableTextureDumpingLayout">
                 <item>
                  <widget class="QCheckBox" name="enableTextureDumping">
                   <property name="text">
@@ -1085,11 +1085,11 @@
             </widget>
            </item>
            <item>
-            <widget class="QGroupBox" name="groupBox_4">
+            <widget class="QGroupBox" name="vramWriteReplacementGroup">
              <property name="title">
               <string>VRAM Write (Background) Replacement</string>
              </property>
-             <layout class="QGridLayout" name="gridLayout_7">
+             <layout class="QGridLayout" name="vramWriteReplacementLayout">
               <item row="0" column="0">
                <widget class="QCheckBox" name="vramWriteReplacement">
                 <property name="text">
@@ -1119,7 +1119,7 @@
              <property name="title">
               <string>Textures Directory</string>
              </property>
-             <layout class="QGridLayout" name="gridLayout_10">
+             <layout class="QGridLayout" name="texturesDirectoryLayout">
               <item row="0" column="0" colspan="2">
                <widget class="QLabel" name="texturesDirectoryLabel">
                 <property name="text">
@@ -1162,7 +1162,7 @@
          </widget>
         </item>
         <item>
-         <spacer name="verticalSpacer_2">
+         <spacer name="tabTextureReplacementsSpacer">
           <property name="orientation">
            <enum>Qt::Orientation::Vertical</enum>
           </property>
@@ -1188,7 +1188,7 @@
        <string>Debugging</string>
       </attribute>
       <widget class="QWidget" name="debugTab">
-       <layout class="QVBoxLayout" name="verticalLayout_7">
+       <layout class="QVBoxLayout" name="debugTabLayout">
         <property name="leftMargin">
          <number>0</number>
         </property>
@@ -1220,11 +1220,11 @@
             <number>0</number>
            </property>
            <item>
-            <widget class="QGroupBox" name="groupBox_11">
+            <widget class="QGroupBox" name="debugRenderingOptionsGroup">
              <property name="title">
               <string>Rendering Options</string>
              </property>
-             <layout class="QGridLayout" name="gridLayout_22" columnstretch="0,1" columnminimumwidth="160,0">
+             <layout class="QGridLayout" name="debugRenderingOptionsLayout" columnstretch="0,1" columnminimumwidth="160,0">
               <item row="0" column="0">
                <widget class="QLabel" name="gpuWireframeModeLabel">
                 <property name="text">
@@ -1236,7 +1236,7 @@
                <widget class="QComboBox" name="gpuWireframeMode"/>
               </item>
               <item row="1" column="0" colspan="2">
-               <layout class="QGridLayout" name="gridLayout_3">
+               <layout class="QGridLayout" name="debugRenderingOptionsCheckBoxLayout">
                 <item row="0" column="0">
                  <widget class="QCheckBox" name="gpuDisableTextures">
                   <property name="text">
@@ -1268,9 +1268,9 @@
              <property name="title">
               <string>GPU Dump Recording/Playback</string>
              </property>
-             <layout class="QGridLayout" name="gridLayout_17" columnstretch="0,1" columnminimumwidth="160,0">
+             <layout class="QGridLayout" name="gpuDumpLayout" columnstretch="0,1" columnminimumwidth="160,0">
               <item row="0" column="0">
-               <widget class="QLabel" name="groupDumpCompressionModeLabel">
+               <widget class="QLabel" name="gpuDumpCompressionModeLabel">
                 <property name="text">
                  <string>Dump Compression Mode:</string>
                 </property>
@@ -1290,11 +1290,11 @@
             </widget>
            </item>
            <item>
-            <widget class="QGroupBox" name="groupBox_9">
+            <widget class="QGroupBox" name="deviceOptionsGroup">
              <property name="title">
               <string>Device Options</string>
              </property>
-             <layout class="QGridLayout" name="gridLayout_8">
+             <layout class="QGridLayout" name="deviceOptionsLayout">
               <item row="0" column="0">
                <widget class="QCheckBox" name="useDebugDevice">
                 <property name="text">
@@ -1386,7 +1386,7 @@
          </widget>
         </item>
         <item>
-         <spacer name="verticalSpacer_6">
+         <spacer name="debugTabSpacer">
           <property name="orientation">
            <enum>Qt::Orientation::Vertical</enum>
           </property>

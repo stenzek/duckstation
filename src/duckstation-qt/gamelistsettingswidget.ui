@@ -10,7 +10,7 @@
     <height>376</height>
    </rect>
   </property>
-  <layout class="QVBoxLayout" name="verticalLayout">
+  <layout class="QVBoxLayout" name="mainLayout">
    <property name="leftMargin">
     <number>0</number>
    </property>
@@ -24,16 +24,16 @@
     <number>0</number>
    </property>
    <item>
-    <layout class="QHBoxLayout" name="horizontalLayout_2">
+    <layout class="QHBoxLayout" name="searchDirectoriesHeaderLayout">
      <item>
-      <widget class="QLabel" name="label">
+      <widget class="QLabel" name="searchDirectoriesLabel">
        <property name="text">
         <string>Search Directories (will be scanned for games)</string>
        </property>
       </widget>
      </item>
      <item>
-      <spacer name="horizontalSpacer_2">
+      <spacer name="searchDirectoriesHeaderSpacer">
        <property name="orientation">
         <enum>Qt::Orientation::Horizontal</enum>
        </property>
@@ -116,16 +116,16 @@
     </widget>
    </item>
    <item>
-    <layout class="QHBoxLayout" name="horizontalLayout_3">
+    <layout class="QHBoxLayout" name="excludedPathsHeaderLayout">
      <item>
-      <widget class="QLabel" name="label_2">
+      <widget class="QLabel" name="excludedPathsLabel">
        <property name="text">
         <string>Excluded Paths (will not be scanned)</string>
        </property>
       </widget>
      </item>
      <item>
-      <spacer name="horizontalSpacer_3">
+      <spacer name="excludedPathsHeaderSpacer">
        <property name="orientation">
         <enum>Qt::Orientation::Horizontal</enum>
        </property>
@@ -216,9 +216,9 @@
     </widget>
    </item>
    <item>
-    <layout class="QHBoxLayout" name="horizontalLayout">
+    <layout class="QHBoxLayout" name="scanButtonsLayout">
      <item>
-      <spacer name="horizontalSpacer">
+      <spacer name="scanButtonsSpacer">
        <property name="orientation">
         <enum>Qt::Orientation::Horizontal</enum>
        </property>

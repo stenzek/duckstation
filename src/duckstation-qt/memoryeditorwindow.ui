@@ -20,17 +20,17 @@
   <property name="class" stdset="0">
    <string notr="true">card-window bold-groups</string>
   </property>
-  <layout class="QHBoxLayout" name="horizontalLayout_5" stretch="1,0">
+  <layout class="QHBoxLayout" name="mainLayout" stretch="1,0">
    <item>
-    <layout class="QVBoxLayout" name="verticalLayout">
+    <layout class="QVBoxLayout" name="memoryLayout">
      <item>
       <widget class="QGroupBox" name="addressGroup">
        <property name="class" stdset="0">
         <string notr="true">untitled</string>
        </property>
-       <layout class="QHBoxLayout" name="horizontalLayout">
+       <layout class="QHBoxLayout" name="addressLayout">
         <item>
-         <widget class="QLabel" name="label">
+         <widget class="QLabel" name="addressLabel">
           <property name="text">
            <string>Address:</string>
           </property>
@@ -57,7 +57,7 @@
        <property name="class" stdset="0">
         <string notr="true">untitled</string>
        </property>
-       <layout class="QHBoxLayout" name="horizontalLayout_2">
+       <layout class="QHBoxLayout" name="footerLayout">
         <item>
          <widget class="QRadioButton" name="memoryRegionRAM">
           <property name="text">
@@ -122,7 +122,7 @@
          </widget>
         </item>
         <item>
-         <spacer name="horizontalSpacer">
+         <spacer name="footerSpacer">
           <property name="orientation">
            <enum>Qt::Orientation::Horizontal</enum>
           </property>
@@ -156,7 +156,7 @@
      </property>
      <layout class="QGridLayout" name="dataInspectorLayout">
       <item row="11" column="0">
-       <widget class="QLabel" name="label_11">
+       <widget class="QLabel" name="dataInspectorASCIICharacterLabel">
         <property name="text">
          <string>ASCII Character:</string>
         </property>
@@ -176,7 +176,7 @@
        <widget class="QLineEdit" name="dataInspectorUnsignedHalfword"/>
       </item>
       <item row="2" column="0">
-       <widget class="QLabel" name="label_4">
+       <widget class="QLabel" name="dataInspectorSignedByteLabel">
         <property name="text">
          <string>Signed Byte:</string>
         </property>
@@ -186,7 +186,7 @@
        <widget class="QLineEdit" name="dataInspectorSignedByte"/>
       </item>
       <item row="14" column="0" colspan="2">
-       <layout class="QHBoxLayout" name="horizontalLayout_3">
+       <layout class="QHBoxLayout" name="dataInspectorBaseLayout">
         <item>
          <widget class="QRadioButton" name="dataInspectorDecimal">
           <property name="text">
@@ -218,7 +218,7 @@
          </widget>
         </item>
         <item>
-         <spacer name="horizontalSpacer_3">
+         <spacer name="dataInspectorBaseSpacer">
           <property name="orientation">
            <enum>Qt::Orientation::Horizontal</enum>
           </property>
@@ -233,14 +233,14 @@
        </layout>
       </item>
       <item row="1" column="0">
-       <widget class="QLabel" name="label_3">
+       <widget class="QLabel" name="dataInspectorUnsignedByteLabel">
         <property name="text">
          <string>Unsigned Byte:</string>
         </property>
        </widget>
       </item>
       <item row="13" column="0" colspan="2">
-       <layout class="QHBoxLayout" name="horizontalLayout_4">
+       <layout class="QHBoxLayout" name="dataInspectorEndianLayout">
         <item>
          <widget class="QRadioButton" name="dataInspectorLittleEndian">
           <property name="text">
@@ -262,7 +262,7 @@
          </widget>
         </item>
         <item>
-         <spacer name="horizontalSpacer_2">
+         <spacer name="dataInspectorEndianSpacer">
           <property name="orientation">
            <enum>Qt::Orientation::Horizontal</enum>
           </property>
@@ -277,14 +277,14 @@
        </layout>
       </item>
       <item row="3" column="0">
-       <widget class="QLabel" name="label_5">
+       <widget class="QLabel" name="dataInspectorUnsignedHalfwordLabel">
         <property name="text">
          <string>Unsigned Halfword:</string>
         </property>
        </widget>
       </item>
       <item row="9" column="0">
-       <widget class="QLabel" name="label_9">
+       <widget class="QLabel" name="dataInspectorFloat32Label">
         <property name="text">
          <string>32-Bit Float:</string>
         </property>
@@ -301,7 +301,7 @@
        </widget>
       </item>
       <item row="7" column="0">
-       <widget class="QLabel" name="label_13">
+       <widget class="QLabel" name="dataInspectorUnsignedDoubleWordLabel">
         <property name="text">
          <string>Unsigned Doubleword:</string>
         </property>
@@ -320,7 +320,7 @@
        <widget class="QLineEdit" name="dataInspectorSignedWord"/>
       </item>
       <item row="0" column="0">
-       <widget class="QLabel" name="label_2">
+       <widget class="QLabel" name="dataInspectorAddressLabel">
         <property name="text">
          <string>Address:</string>
         </property>
@@ -330,14 +330,14 @@
        <widget class="QLineEdit" name="dataInspectorFloat64"/>
       </item>
       <item row="12" column="0">
-       <widget class="QLabel" name="label_12">
+       <widget class="QLabel" name="dataInspectorUTF8StringLabel">
         <property name="text">
          <string>UTF-8 String:</string>
         </property>
        </widget>
       </item>
       <item row="10" column="0">
-       <widget class="QLabel" name="label_10">
+       <widget class="QLabel" name="dataInspectorFloat64Label">
         <property name="text">
          <string>64-Bit Float:</string>
         </property>
@@ -347,21 +347,21 @@
        <widget class="QLineEdit" name="dataInspectorASCIICharacter"/>
       </item>
       <item row="5" column="0">
-       <widget class="QLabel" name="label_8">
+       <widget class="QLabel" name="dataInspectorUnsignedWordLabel">
         <property name="text">
          <string>Unsigned Word:</string>
         </property>
        </widget>
       </item>
       <item row="6" column="0">
-       <widget class="QLabel" name="label_7">
+       <widget class="QLabel" name="dataInspectorSignedWordLabel">
         <property name="text">
          <string>Signed Word:</string>
         </property>
        </widget>
       </item>
       <item row="15" column="0" colspan="2">
-       <spacer name="verticalSpacer">
+       <spacer name="dataInspectorBottomSpacer">
         <property name="orientation">
          <enum>Qt::Orientation::Vertical</enum>
         </property>
@@ -374,14 +374,14 @@
        </spacer>
       </item>
       <item row="4" column="0">
-       <widget class="QLabel" name="label_6">
+       <widget class="QLabel" name="dataInspectorSignedHalfwordLabel">
         <property name="text">
          <string>Signed Halfword:</string>
         </property>
        </widget>
       </item>
       <item row="8" column="0">
-       <widget class="QLabel" name="label_14">
+       <widget class="QLabel" name="dataInspectorSignedDoubleWordLabel">
         <property name="text">
          <string>Signed Doubleword:</string>
         </property>

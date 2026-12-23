@@ -24,7 +24,7 @@
    <bool>true</bool>
   </property>
   <widget class="QMenuBar" name="menubar">
-   <widget class="QMenu" name="menu_Debugger">
+   <widget class="QMenu" name="menuDebug">
     <property name="title">
      <string>&amp;Debug</string>
     </property>
@@ -66,7 +66,7 @@
      <string>&amp;Window</string>
     </property>
    </widget>
-   <addaction name="menu_Debugger"/>
+   <addaction name="menuDebug"/>
    <addaction name="menuBreakpoints"/>
    <addaction name="menuSymbols"/>
    <addaction name="menuWindow"/>
@@ -159,8 +159,8 @@
    <attribute name="dockWidgetArea">
     <number>8</number>
    </attribute>
-   <widget class="QWidget" name="dockWidgetContents_3">
-    <layout class="QVBoxLayout" name="verticalLayout">
+   <widget class="QWidget" name="dockWidgetMemoryContents">
+    <layout class="QVBoxLayout" name="memoryLayout">
      <item>
       <widget class="MemoryViewWidget" name="memoryView" native="true">
        <property name="sizePolicy">
@@ -172,7 +172,7 @@
       </widget>
      </item>
      <item>
-      <layout class="QHBoxLayout" name="horizontalLayout">
+      <layout class="QHBoxLayout" name="memoryRegionLayout">
        <item>
         <widget class="QRadioButton" name="memoryRegionRAM">
          <property name="text">
@@ -219,7 +219,7 @@
         </widget>
        </item>
        <item>
-        <spacer name="horizontalSpacer">
+        <spacer name="memoryRegionSpacer">
          <property name="orientation">
           <enum>Qt::Orientation::Horizontal</enum>
          </property>
@@ -232,7 +232,7 @@
         </spacer>
        </item>
        <item>
-        <layout class="QHBoxLayout" name="horizontalLayout_2">
+        <layout class="QHBoxLayout" name="memorySearchLayout">
          <item>
           <widget class="QLineEdit" name="memorySearchString"/>
          </item>

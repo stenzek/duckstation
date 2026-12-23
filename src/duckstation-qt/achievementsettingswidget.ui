@@ -10,7 +10,7 @@
     <height>595</height>
    </rect>
   </property>
-  <layout class="QVBoxLayout" name="verticalLayout">
+  <layout class="QVBoxLayout" name="mainLayout">
    <property name="leftMargin">
     <number>0</number>
    </property>
@@ -31,7 +31,7 @@
      <property name="class" stdset="0">
       <string notr="true">untitled</string>
      </property>
-     <layout class="QHBoxLayout" name="horizontalLayout_5">
+     <layout class="QHBoxLayout" name="enableLayout">
       <property name="spacing">
        <number>10</number>
       </property>
@@ -84,7 +84,7 @@
      <property name="class" stdset="0">
       <string notr="true">untitled</string>
      </property>
-     <layout class="QHBoxLayout" name="horizontalLayout" stretch="0,1,0,0,0,0">
+     <layout class="QHBoxLayout" name="loginLayout" stretch="0,1,0,0,0,0">
       <property name="spacing">
        <number>10</number>
       </property>
@@ -191,14 +191,14 @@
     </widget>
    </item>
    <item>
-    <widget class="VerticalScrollArea" name="scrollArea">
+    <widget class="VerticalScrollArea" name="settingsScrollArea">
      <property name="frameShape">
       <enum>QFrame::Shape::NoFrame</enum>
      </property>
      <property name="widgetResizable">
       <bool>true</bool>
      </property>
-     <widget class="QWidget" name="scrollAreaContents">
+     <widget class="QWidget" name="settingsScrollAreaContents">
       <property name="geometry">
        <rect>
         <x>0</x>
@@ -207,7 +207,7 @@
         <height>500</height>
        </rect>
       </property>
-      <layout class="QVBoxLayout" name="scrollAreaLayout">
+      <layout class="QVBoxLayout" name="settingsScrollAreaLayout">
        <property name="leftMargin">
         <number>0</number>
        </property>
@@ -293,7 +293,7 @@
          <property name="title">
           <string>Notifications</string>
          </property>
-         <layout class="QGridLayout" name="gridLayout_2" columnstretch="1,1">
+         <layout class="QGridLayout" name="notificationsLayout" columnstretch="1,1">
           <item row="0" column="0">
            <widget class="QCheckBox" name="achievementNotifications">
             <property name="text">
@@ -453,7 +453,7 @@
          <property name="title">
           <string>Progress Tracking</string>
          </property>
-         <layout class="QGridLayout" name="gridLayout" columnstretch="1,1">
+         <layout class="QGridLayout" name="progressTrackingLayout" columnstretch="1,1">
           <item row="0" column="0">
            <widget class="QLabel" name="challengeIndicatorModeLabel">
             <property name="text">
@@ -529,7 +529,7 @@
         </widget>
        </item>
        <item>
-        <spacer name="verticalSpacer">
+        <spacer name="bottomSpacer">
          <property name="orientation">
           <enum>Qt::Orientation::Vertical</enum>
          </property>

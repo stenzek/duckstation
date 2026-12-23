@@ -17,9 +17,9 @@
    <iconset resource="resources/duckstation-qt.qrc">
     <normaloff>:/icons/monochrome/svg/artboard-2-line.svg</normaloff>:/icons/monochrome/svg/artboard-2-line.svg</iconset>
   </property>
-  <layout class="QVBoxLayout" name="verticalLayout">
+  <layout class="QVBoxLayout" name="mainLayout">
    <item>
-    <layout class="QHBoxLayout" name="horizontalLayout_2" stretch="0,1">
+    <layout class="QHBoxLayout" name="headerLayout" stretch="0,1">
      <property name="spacing">
       <number>10</number>
      </property>
@@ -31,7 +31,7 @@
       </widget>
      </item>
      <item>
-      <widget class="QLabel" name="label">
+      <widget class="QLabel" name="description">
        <property name="text">
         <string>DuckStation can automatically download covers for games which do not currently have a cover set. We do not host any cover images, the user must provide their own source for images.</string>
        </property>
@@ -43,7 +43,7 @@
     </layout>
    </item>
    <item>
-    <widget class="QLabel" name="label_3">
+    <widget class="QLabel" name="urlsDescription">
      <property name="sizePolicy">
       <sizepolicy hsizetype="Preferred" vsizetype="Minimum">
        <horstretch>0</horstretch>
@@ -62,7 +62,7 @@
     <widget class="QPlainTextEdit" name="urls"/>
    </item>
    <item>
-    <widget class="QLabel" name="label_2">
+    <widget class="QLabel" name="useSerialFileNamesDescription">
      <property name="sizePolicy">
       <sizepolicy hsizetype="Preferred" vsizetype="Minimum">
        <horstretch>0</horstretch>
@@ -92,7 +92,7 @@
     </widget>
    </item>
    <item>
-    <layout class="QHBoxLayout" name="horizontalLayout">
+    <layout class="QHBoxLayout" name="progressLayout">
      <item>
       <widget class="QProgressBar" name="progress"/>
      </item>

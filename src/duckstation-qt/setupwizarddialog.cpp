@@ -622,11 +622,12 @@ void SetupWizardDialog::setupAchievementsPage(bool initial)
     title_font.setPixelSize(20);
     m_ui.achievementsTitleLabel->setFont(title_font);
 
-    SettingWidgetBinder::BindWidgetToBoolSetting(nullptr, m_ui.enable, Settings::ACHIEVEMENTS_SECTION_NAME, "Enabled",
-                                                 false);
+    SettingWidgetBinder::BindWidgetToBoolSetting(nullptr, m_ui.enableAchievements, Settings::ACHIEVEMENTS_SECTION_NAME,
+                                                 "Enabled", false);
     SettingWidgetBinder::BindWidgetToBoolSetting(nullptr, m_ui.hardcoreMode, Settings::ACHIEVEMENTS_SECTION_NAME,
                                                  "ChallengeMode", false);
-    connect(m_ui.enable, &ToggleButton::checkStateChanged, this, &SetupWizardDialog::updateAchievementsEnableState);
+    connect(m_ui.enableAchievements, &ToggleButton::checkStateChanged, this,
+            &SetupWizardDialog::updateAchievementsEnableState);
     connect(m_ui.achievementsLoginButton, &QPushButton::clicked, this, &SetupWizardDialog::onAchievementsLoginPressed);
     connect(m_ui.achievementsLogoutButton, &QPushButton::clicked, this,
             &SetupWizardDialog::onAchievementsLogoutPressed);
@@ -709,9 +710,10 @@ void SetupWizardDialog::onAchievementsLoginCompleted()
   updateAchievementsLoginState();
 
   // Login can enable achievements/hardcore.
-  if (!m_ui.enable->isChecked() && Core::GetBaseBoolSettingValue(Settings::ACHIEVEMENTS_SECTION_NAME, "Enabled", false))
+  if (!m_ui.enableAchievements->isChecked() &&
+      Core::GetBaseBoolSettingValue(Settings::ACHIEVEMENTS_SECTION_NAME, "Enabled", false))
   {
-    m_ui.enable->setChecked(true);
+    m_ui.enableAchievements->setChecked(true);
     updateAchievementsEnableState();
   }
   if (!m_ui.hardcoreMode->isChecked() &&

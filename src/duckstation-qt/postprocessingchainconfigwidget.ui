@@ -10,7 +10,7 @@
     <height>480</height>
    </rect>
   </property>
-  <layout class="QVBoxLayout" name="verticalLayout">
+  <layout class="QVBoxLayout" name="mainLayout">
    <property name="spacing">
     <number>8</number>
    </property>
@@ -33,7 +33,7 @@
      </property>
      <layout class="QVBoxLayout" name="topGroupLayout">
          <item>
-          <layout class="QHBoxLayout" name="horizontalLayout">
+          <layout class="QHBoxLayout" name="headerLayout">
            <item>
             <widget class="QCheckBox" name="enablePostProcessing">
              <property name="text">
@@ -42,7 +42,7 @@
             </widget>
            </item>
            <item>
-            <spacer name="horizontalSpacer">
+            <spacer name="headerSpacer">
              <property name="orientation">
               <enum>Qt::Orientation::Horizontal</enum>
              </property>
@@ -79,7 +79,7 @@
           </layout>
          </item>
          <item>
-          <layout class="QGridLayout" name="gridLayout">
+          <layout class="QGridLayout" name="stagesLayout">
            <item row="0" column="0" rowspan="5">
             <widget class="QListWidget" name="stages">
              <property name="sizePolicy">
@@ -273,7 +273,7 @@
     </widget>
    </item>
    <item>
-    <widget class="QScrollArea" name="scrollArea">
+    <widget class="QScrollArea" name="shaderOptionsScrollArea">
      <property name="sizePolicy">
       <sizepolicy hsizetype="Expanding" vsizetype="Ignored">
        <horstretch>0</horstretch>
@@ -286,7 +286,7 @@
      <property name="widgetResizable">
       <bool>true</bool>
      </property>
-     <widget class="QWidget" name="scrollAreaWidgetContents">
+     <widget class="QWidget" name="shaderOptionsScrollAreaContents">
       <property name="geometry">
        <rect>
         <x>0</x>
@@ -299,7 +299,7 @@
     </widget>
    </item>
    <item>
-    <spacer name="verticalSpacer">
+    <spacer name="bottomSpacer">
      <property name="orientation">
       <enum>Qt::Orientation::Vertical</enum>
      </property>

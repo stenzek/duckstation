@@ -13,9 +13,9 @@
   <property name="class" stdset="0">
    <string notr="true">card-window</string>
   </property>
-  <layout class="QVBoxLayout" name="verticalLayout">
+  <layout class="QVBoxLayout" name="mainLayout">
    <item>
-    <widget class="QLabel" name="label">
+    <widget class="QLabel" name="description">
      <property name="text">
       <string>Select the disc that you want to boot.</string>
      </property>
@@ -44,9 +44,9 @@
     </widget>
    </item>
    <item>
-    <layout class="QHBoxLayout" name="horizontalLayout">
+    <layout class="QHBoxLayout" name="buttonsLayout">
      <item>
-      <spacer name="horizontalSpacer">
+      <spacer name="buttonsSpacer">
        <property name="orientation">
         <enum>Qt::Orientation::Horizontal</enum>
        </property>

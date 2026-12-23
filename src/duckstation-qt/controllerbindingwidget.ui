@@ -10,7 +10,7 @@
     <height>617</height>
    </rect>
   </property>
-  <layout class="QVBoxLayout" name="verticalLayout" stretch="0,0">
+  <layout class="QVBoxLayout" name="mainLayout" stretch="0,0">
    <property name="leftMargin">
     <number>0</number>
    </property>
@@ -179,7 +179,7 @@
     </widget>
    </item>
    <item>
-    <widget class="QStackedWidget" name="stackedWidget"/>
+    <widget class="QStackedWidget" name="pages"/>
    </item>
   </layout>
  </widget>

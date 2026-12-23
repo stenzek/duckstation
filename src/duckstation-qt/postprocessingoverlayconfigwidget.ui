@@ -10,7 +10,7 @@
     <height>420</height>
    </rect>
   </property>
-  <layout class="QVBoxLayout" name="verticalLayout">
+  <layout class="QVBoxLayout" name="mainLayout">
    <property name="leftMargin">
     <number>0</number>
    </property>
@@ -42,13 +42,13 @@
        <number>0</number>
       </property>
      <item>
-      <widget class="QGroupBox" name="groupBox">
+      <widget class="QGroupBox" name="basicConfiguration">
        <property name="title">
         <string>Basic Configuration</string>
        </property>
-       <layout class="QGridLayout" name="gridLayout" columnstretch="0,1,0" columnminimumwidth="160,0,0">
+       <layout class="QGridLayout" name="basicConfigurationLayout" columnstretch="0,1,0" columnminimumwidth="160,0,0">
         <item row="0" column="0">
-         <widget class="QLabel" name="label_2">
+         <widget class="QLabel" name="overlayNameLabel">
           <property name="text">
            <string>Selected Preset:</string>
           </property>
@@ -121,16 +121,16 @@
        <property name="title">
         <string>Custom Configuration</string>
        </property>
-       <layout class="QGridLayout" name="gridLayout_2" columnstretch="0,1" columnminimumwidth="160,0">
+       <layout class="QGridLayout" name="customConfigurationLayout" columnstretch="0,1" columnminimumwidth="160,0">
         <item row="0" column="0">
-         <widget class="QLabel" name="label_3">
+         <widget class="QLabel" name="imagePathLabel">
           <property name="text">
            <string>Image Path:</string>
           </property>
          </widget>
         </item>
         <item row="0" column="1">
-         <layout class="QHBoxLayout" name="horizontalLayout_2">
+         <layout class="QHBoxLayout" name="imagePathLayout">
           <item>
            <widget class="QLineEdit" name="imagePath"/>
           </item>
@@ -148,16 +148,16 @@
          </layout>
         </item>
         <item row="1" column="0">
-         <widget class="QLabel" name="label_4">
+         <widget class="QLabel" name="displayStartLabel">
           <property name="text">
            <string>Display Start:</string>
           </property>
          </widget>
         </item>
         <item row="1" column="1">
-         <layout class="QHBoxLayout" name="horizontalLayout" stretch="0,1,0,1">
+         <layout class="QHBoxLayout" name="displayStartLayout" stretch="0,1,0,1">
           <item>
-           <widget class="QLabel" name="label_5">
+           <widget class="QLabel" name="displayStartXLabel">
             <property name="text">
              <string>X:</string>
             </property>
@@ -174,7 +174,7 @@
            </widget>
           </item>
           <item>
-           <widget class="QLabel" name="label_6">
+           <widget class="QLabel" name="displayStartYLabel">
             <property name="text">
              <string>Y:</string>
             </property>
@@ -193,16 +193,16 @@
          </layout>
         </item>
         <item row="2" column="0">
-         <widget class="QLabel" name="label_9">
+         <widget class="QLabel" name="displayEndLabel">
           <property name="text">
            <string>Display End:</string>
           </property>
          </widget>
         </item>
         <item row="2" column="1">
-         <layout class="QHBoxLayout" name="horizontalLayout_3" stretch="0,1,0,1">
+         <layout class="QHBoxLayout" name="displayEndLayout" stretch="0,1,0,1">
           <item>
-           <widget class="QLabel" name="label_7">
+           <widget class="QLabel" name="displayEndXLabel">
             <property name="text">
              <string>X:</string>
             </property>
@@ -219,7 +219,7 @@
            </widget>
           </item>
           <item>
-           <widget class="QLabel" name="label_8">
+           <widget class="QLabel" name="displayEndYLabel">
             <property name="text">
              <string>Y:</string>
             </property>
@@ -290,7 +290,7 @@
     </widget>
    </item>
    <item>
-    <spacer name="verticalSpacer">
+    <spacer name="bottomSpacer">
      <property name="orientation">
       <enum>Qt::Orientation::Vertical</enum>
      </property>

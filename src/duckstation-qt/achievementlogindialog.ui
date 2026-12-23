@@ -25,16 +25,16 @@
   <property name="windowTitle">
    <string comment="Window title">RetroAchievements Login</string>
   </property>
-  <layout class="QGridLayout" name="gridLayout">
+  <layout class="QGridLayout" name="mainLayout">
    <item row="2" column="0">
-    <widget class="QLabel" name="label_4">
+    <widget class="QLabel" name="userNameLabel">
      <property name="text">
       <string>User Name:</string>
      </property>
     </widget>
    </item>
    <item row="3" column="0">
-    <widget class="QLabel" name="label_5">
+    <widget class="QLabel" name="passwordLabel">
      <property name="text">
       <string>Password:</string>
      </property>
@@ -48,7 +48,7 @@
     </widget>
    </item>
    <item row="0" column="0" colspan="2">
-    <layout class="QHBoxLayout" name="horizontalLayout" stretch="0,1">
+    <layout class="QHBoxLayout" name="headingLayout" stretch="0,1">
      <item>
       <widget class="QLabel" name="iconLabel">
        <property name="sizePolicy">

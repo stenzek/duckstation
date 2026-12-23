@@ -35,7 +35,7 @@
        </property>
        <layout class="QGridLayout" name="sdlGridLayout">
         <item row="0" column="0" colspan="2">
-         <layout class="QHBoxLayout" name="horizontalLayout">
+         <layout class="QHBoxLayout" name="sdlHeaderLayout">
           <item>
            <widget class="QLabel" name="sdlHelpText">
             <property name="text">
@@ -417,7 +417,7 @@
       </widget>
      </item>
      <item>
-      <spacer name="verticalSpacer">
+      <spacer name="groupsBottomSpacer">
        <property name="orientation">
         <enum>Qt::Orientation::Vertical</enum>
        </property>

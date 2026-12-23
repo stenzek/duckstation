@@ -13,9 +13,9 @@
   <property name="windowTitle">
    <string>Texture Replacement Settings</string>
   </property>
-  <layout class="QVBoxLayout" name="verticalLayout">
+  <layout class="QVBoxLayout" name="mainLayout">
    <item>
-    <layout class="QHBoxLayout" name="horizontalLayout_5">
+    <layout class="QHBoxLayout" name="headerLayout">
      <property name="bottomMargin">
       <number>10</number>
      </property>
@@ -39,7 +39,7 @@
       </widget>
      </item>
      <item>
-      <widget class="QLabel" name="label_5">
+      <widget class="QLabel" name="description">
        <property name="text">
         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;Texture Replacement Settings&lt;/span&gt;&lt;br/&gt;These settings fine-tune the behavior of the texture replacement system. You can also export a game-specific configuration file. Each of the options is explained in the configuration file, and at &lt;a href=&quot;https://github.com/stenzek/duckstation/wiki/Texture-Replacement&quot;&gt;&lt;span style=&quot; text-decoration: underline; color:#0078d4;&quot;&gt;https://github.com/stenzek/duckstation/wiki/Texture-Replacement&lt;/span&gt;&lt;/a&gt;.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
        </property>
@@ -60,11 +60,11 @@
     </layout>
    </item>
    <item>
-    <widget class="QGroupBox" name="groupBox">
+    <widget class="QGroupBox" name="dumpingModeGroup">
      <property name="title">
       <string>Texture Dumping Mode</string>
      </property>
-     <layout class="QGridLayout" name="gridLayout">
+     <layout class="QGridLayout" name="dumpingModeLayout">
       <item row="1" column="1">
        <widget class="QCheckBox" name="reducePaletteRange">
         <property name="toolTip">
@@ -103,7 +103,7 @@
        </widget>
       </item>
       <item row="2" column="0" colspan="2">
-       <widget class="QLabel" name="label">
+       <widget class="QLabel" name="dumpingModeDescription">
         <property name="text">
          <string>The texture dumping system can either operate in page mode, or write-tracking mode. Replacements can be loaded from either dump method.</string>
         </property>
@@ -116,13 +116,13 @@
     </widget>
    </item>
    <item>
-    <widget class="QGroupBox" name="groupBox_3">
+    <widget class="QGroupBox" name="writeTrackingOptionsGroup">
      <property name="title">
       <string>Write Tracking Options</string>
      </property>
-     <layout class="QGridLayout" name="gridLayout_3" columnstretch="0,1">
+     <layout class="QGridLayout" name="writeTrackingOptionsLayout" columnstretch="0,1">
       <item row="0" column="0">
-       <widget class="QLabel" name="label_2">
+       <widget class="QLabel" name="maxVRAMWriteCoalesceLabel">
         <property name="toolTip">
          <string>Merges VRAM writes up to this size with the previous write to the left or above. Needed for games that upload textures one line at a time.</string>
         </property>
@@ -132,7 +132,7 @@
        </widget>
       </item>
       <item row="0" column="1">
-       <layout class="QHBoxLayout" name="horizontalLayout_8" stretch="1,0,1">
+       <layout class="QHBoxLayout" name="maxVRAMWriteCoalesceLayout" stretch="1,0,1">
         <item>
          <widget class="QSpinBox" name="maxVRAMWriteCoalesceWidth">
           <property name="toolTip">
@@ -181,7 +181,7 @@
        </layout>
       </item>
       <item row="1" column="0">
-       <widget class="QLabel" name="label_4">
+       <widget class="QLabel" name="maxVRAMWriteSplitsLabel">
         <property name="toolTip">
          <string>Determines how many times a VRAM write can be partially overwritten before it is no longer tracked. Needed for some games, such as Gran Turismo.</string>
         </property>
@@ -204,7 +204,7 @@
        </widget>
       </item>
       <item row="2" column="0" colspan="2">
-       <layout class="QGridLayout" name="gridLayout_2">
+       <layout class="QGridLayout" name="writeTrackingCheckBoxLayout">
         <item row="0" column="0">
          <widget class="QCheckBox" name="convertCopiesToWrites">
           <property name="toolTip">
@@ -231,20 +231,20 @@
     </widget>
    </item>
    <item>
-    <widget class="QGroupBox" name="groupBox_4">
+    <widget class="QGroupBox" name="textureDumpingOptionsGroup">
      <property name="title">
       <string>Texture Dumping Options</string>
      </property>
-     <layout class="QGridLayout" name="gridLayout_4" columnstretch="0,1">
+     <layout class="QGridLayout" name="textureDumpingOptionsLayout" columnstretch="0,1">
       <item row="0" column="0">
-       <widget class="QLabel" name="vramWriteDumpThresholdLabel_2">
+       <widget class="QLabel" name="textureDumpThresholdLabel">
         <property name="text">
          <string>Dump Size Threshold:</string>
         </property>
        </widget>
       </item>
       <item row="0" column="1">
-       <layout class="QHBoxLayout" name="horizontalLayout_7" stretch="1,0,1,0">
+       <layout class="QHBoxLayout" name="textureDumpThresholdLayout" stretch="1,0,1,0">
         <item>
          <widget class="QSpinBox" name="minDumpedTextureWidth">
           <property name="suffix">
@@ -259,7 +259,7 @@
          </widget>
         </item>
         <item>
-         <widget class="QLabel" name="vramWriteDumpThresholdSeparator_2">
+         <widget class="QLabel" name="textureDumpThresholdSeparator">
           <property name="text">
            <string>x</string>
           </property>
@@ -291,7 +291,7 @@
        </layout>
       </item>
       <item row="1" column="0" colspan="2">
-       <widget class="QLabel" name="label_8">
+       <widget class="QLabel" name="textureDumpThresholdDescription">
         <property name="text">
          <string>Determines the minimum size of a texture that will be dumped. Textures with a size smaller than this value will be ignored.</string>
         </property>
@@ -304,11 +304,11 @@
     </widget>
    </item>
    <item>
-    <widget class="QGroupBox" name="groupBox_2">
+    <widget class="QGroupBox" name="backgroundDumpingOptionsGroup">
      <property name="title">
       <string>Background Dumping Options</string>
      </property>
-     <layout class="QGridLayout" name="gridLayout_5" columnstretch="0,1">
+     <layout class="QGridLayout" name="backgroundDumpingOptionsLayout" columnstretch="0,1">
       <item row="0" column="0">
        <widget class="QLabel" name="vramWriteDumpThresholdLabel">
         <property name="text">
@@ -317,7 +317,7 @@
        </widget>
       </item>
       <item row="0" column="1">
-       <layout class="QHBoxLayout" name="horizontalLayout_6" stretch="1,0,1,0">
+       <layout class="QHBoxLayout" name="vramWriteDumpThresholdLayout" stretch="1,0,1,0">
         <item>
          <widget class="QSpinBox" name="minDumpedVRAMWriteWidth">
           <property name="suffix">
@@ -364,7 +364,7 @@
        </layout>
       </item>
       <item row="1" column="0" colspan="2">
-       <widget class="QLabel" name="label_9">
+       <widget class="QLabel" name="vramWriteDumpThresholdDescription">
         <property name="text">
          <string>Determines the minimum size of a VRAM write that will be dumped, in background dumping mode. Uploads smaller than this size will be ignored.</string>
         </property>
@@ -377,7 +377,7 @@
     </widget>
    </item>
    <item>
-    <spacer name="verticalSpacer">
+    <spacer name="bottomSpacer">
      <property name="orientation">
       <enum>Qt::Orientation::Vertical</enum>
      </property>
@@ -390,9 +390,9 @@
     </spacer>
    </item>
    <item>
-    <layout class="QHBoxLayout" name="horizontalLayout">
+    <layout class="QHBoxLayout" name="buttonsLayout">
      <item>
-      <spacer name="horizontalSpacer">
+      <spacer name="buttonsSpacer">
        <property name="orientation">
         <enum>Qt::Orientation::Horizontal</enum>
        </property>

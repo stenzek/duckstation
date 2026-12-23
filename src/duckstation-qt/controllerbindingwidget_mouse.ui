@@ -28,14 +28,14 @@
     <height>16777210</height>
    </size>
   </property>
-  <layout class="QGridLayout" name="gridLayout">
+  <layout class="QGridLayout" name="mainLayout">
    <item row="1" column="1">
-    <layout class="QVBoxLayout" name="verticalLayout_2">
+    <layout class="QVBoxLayout" name="bindingsLayout">
      <property name="spacing">
       <number>15</number>
      </property>
      <item>
-      <spacer name="verticalSpacer_3">
+      <spacer name="bindingsTopSpacer">
        <property name="orientation">
         <enum>Qt::Orientation::Vertical</enum>
        </property>
@@ -48,20 +48,20 @@
       </spacer>
      </item>
      <item>
-      <widget class="QLabel" name="label_2">
+      <widget class="QLabel" name="mouseMappingNote">
        <property name="text">
         <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;NOTE: &lt;/span&gt;Mouse mapping must be enabled in Global Settings to bind your PC's mouse.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
        </property>
       </widget>
      </item>
      <item>
-      <layout class="QVBoxLayout" name="verticalLayout">
+      <layout class="QVBoxLayout" name="pointerGroupLayout">
        <item>
-        <widget class="QGroupBox" name="groupBox_7">
+        <widget class="QGroupBox" name="pointerGroup">
          <property name="title">
           <string>Pointer</string>
          </property>
-         <layout class="QGridLayout" name="gridLayout_11">
+         <layout class="QGridLayout" name="pointerLayout">
           <property name="leftMargin">
            <number>6</number>
           </property>
@@ -96,7 +96,7 @@
       </layout>
      </item>
      <item>
-      <widget class="QGroupBox" name="groupBox">
+      <widget class="QGroupBox" name="buttonsGroup">
        <property name="class" stdset="0">
         <string notr="true">section</string>
        </property>
@@ -115,13 +115,13 @@
        <property name="title">
         <string>Buttons</string>
        </property>
-       <layout class="QGridLayout" name="gridLayout_5">
+       <layout class="QGridLayout" name="buttonsLayout">
         <item row="1" column="0" colspan="2">
-         <widget class="QGroupBox" name="groupBox_3">
+         <widget class="QGroupBox" name="leftGroup">
           <property name="title">
            <string>Left</string>
           </property>
-          <layout class="QGridLayout" name="gridLayout_2">
+          <layout class="QGridLayout" name="leftLayout">
            <property name="leftMargin">
             <number>6</number>
            </property>
@@ -154,11 +154,11 @@
          </widget>
         </item>
         <item row="1" column="2" colspan="2">
-         <widget class="QGroupBox" name="groupBox_4">
+         <widget class="QGroupBox" name="rightGroup">
           <property name="title">
            <string>Right</string>
           </property>
-          <layout class="QGridLayout" name="gridLayout_3">
+          <layout class="QGridLayout" name="rightLayout">
            <property name="leftMargin">
             <number>6</number>
            </property>
@@ -194,7 +194,7 @@
       </widget>
      </item>
      <item>
-      <spacer name="verticalSpacer_4">
+      <spacer name="bindingsBottomSpacer">
        <property name="orientation">
         <enum>Qt::Orientation::Vertical</enum>
        </property>
@@ -209,7 +209,7 @@
     </layout>
    </item>
    <item row="2" column="0" colspan="6">
-    <spacer name="verticalSpacer_5">
+    <spacer name="bottomSpacer">
      <property name="orientation">
       <enum>Qt::Orientation::Vertical</enum>
      </property>
@@ -222,7 +222,7 @@
     </spacer>
    </item>
    <item row="1" column="5">
-    <spacer name="horizontalSpacer">
+    <spacer name="rightSpacer">
      <property name="orientation">
       <enum>Qt::Orientation::Horizontal</enum>
      </property>
@@ -235,7 +235,7 @@
     </spacer>
    </item>
    <item row="1" column="0">
-    <spacer name="horizontalSpacer_2">
+    <spacer name="leftSpacer">
      <property name="orientation">
       <enum>Qt::Orientation::Horizontal</enum>
      </property>
@@ -270,7 +270,7 @@
     </widget>
    </item>
    <item row="0" column="0" colspan="6">
-    <spacer name="verticalSpacer">
+    <spacer name="topSpacer">
      <property name="orientation">
       <enum>Qt::Orientation::Vertical</enum>
      </property>

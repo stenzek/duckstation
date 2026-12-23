@@ -141,8 +141,8 @@ void MemoryScannerWindow::setupAdditionalUi()
   }
 
   // give extra height to the watch list, not the search parameters
-  m_ui.splitter->setStretchFactor(0, 0);
-  m_ui.splitter->setStretchFactor(1, 1);
+  m_ui.tableSplitter->setStretchFactor(0, 0);
+  m_ui.tableSplitter->setStretchFactor(1, 1);
 
   // used to draw placeholder text when the lists are empty
   m_ui.scanTable->viewport()->installEventFilter(this);

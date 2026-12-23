@@ -22,7 +22,7 @@
     <height>500</height>
    </size>
   </property>
-  <layout class="QGridLayout" name="gridLayout_35">
+  <layout class="QGridLayout" name="mainLayout">
    <property name="leftMargin">
     <number>0</number>
    </property>
@@ -36,9 +36,9 @@
     <number>0</number>
    </property>
    <item row="0" column="0" rowspan="3">
-    <layout class="QVBoxLayout" name="verticalLayout_2" stretch="0,0,0,1">
+    <layout class="QVBoxLayout" name="leftColumnLayout" stretch="0,0,0,1">
      <item>
-      <spacer name="verticalSpacer_2">
+      <spacer name="leftColumnTopSpacer">
        <property name="orientation">
         <enum>Qt::Orientation::Vertical</enum>
        </property>
@@ -51,20 +51,20 @@
       </spacer>
      </item>
      <item>
-      <widget class="QGroupBox" name="groupBox">
+      <widget class="QGroupBox" name="dpadGroup">
        <property name="class" stdset="0">
         <string notr="true">section</string>
        </property>
        <property name="title">
         <string>D-Pad</string>
        </property>
-       <layout class="QGridLayout" name="gridLayout_5">
+       <layout class="QGridLayout" name="dpadLayout">
         <item row="3" column="1" colspan="2">
-         <widget class="QGroupBox" name="groupBox_5">
+         <widget class="QGroupBox" name="downGroup">
           <property name="title">
            <string>Down</string>
           </property>
-          <layout class="QGridLayout" name="gridLayout_4">
+          <layout class="QGridLayout" name="downLayout">
            <property name="leftMargin">
             <number>6</number>
            </property>
@@ -97,11 +97,11 @@
          </widget>
         </item>
         <item row="2" column="0" colspan="2">
-         <widget class="QGroupBox" name="groupBox_3">
+         <widget class="QGroupBox" name="leftGroup">
           <property name="title">
            <string>Left</string>
           </property>
-          <layout class="QGridLayout" name="gridLayout_2">
+          <layout class="QGridLayout" name="leftLayout">
            <property name="leftMargin">
             <number>6</number>
            </property>
@@ -134,11 +134,11 @@
          </widget>
         </item>
         <item row="0" column="1" colspan="2">
-         <widget class="QGroupBox" name="groupBox_2">
+         <widget class="QGroupBox" name="upGroup">
           <property name="title">
            <string>Up</string>
           </property>
-          <layout class="QGridLayout" name="gridLayout">
+          <layout class="QGridLayout" name="upLayout">
            <property name="leftMargin">
             <number>6</number>
            </property>
@@ -171,11 +171,11 @@
          </widget>
         </item>
         <item row="2" column="2" colspan="2">
-         <widget class="QGroupBox" name="groupBox_4">
+         <widget class="QGroupBox" name="rightGroup">
           <property name="title">
            <string>Right</string>
           </property>
-          <layout class="QGridLayout" name="gridLayout_3">
+          <layout class="QGridLayout" name="rightLayout">
            <property name="leftMargin">
             <number>6</number>
            </property>
@@ -211,11 +211,11 @@
       </widget>
      </item>
      <item>
-      <widget class="QGroupBox" name="groupBox_26">
+      <widget class="QGroupBox" name="startGroup">
        <property name="title">
         <string>Start</string>
        </property>
-       <layout class="QGridLayout" name="gridLayout_26">
+       <layout class="QGridLayout" name="startLayout">
         <property name="leftMargin">
          <number>6</number>
         </property>
@@ -242,7 +242,7 @@
       </widget>
      </item>
      <item>
-      <spacer name="verticalSpacer_5">
+      <spacer name="leftColumnBottomSpacer">
        <property name="orientation">
         <enum>Qt::Orientation::Vertical</enum>
        </property>
@@ -257,13 +257,13 @@
     </layout>
    </item>
    <item row="0" column="1">
-    <layout class="QGridLayout" name="gridLayout_27">
+    <layout class="QGridLayout" name="topCenterLayout">
      <item row="0" column="0">
-      <widget class="QGroupBox" name="groupBox_22">
+      <widget class="QGroupBox" name="buttonLGroup">
        <property name="title">
         <string>L</string>
        </property>
-       <layout class="QGridLayout" name="gridLayout_22">
+       <layout class="QGridLayout" name="buttonLLayout">
         <property name="leftMargin">
          <number>6</number>
         </property>
@@ -290,11 +290,11 @@
       </widget>
      </item>
      <item row="0" column="2">
-      <widget class="QGroupBox" name="groupBox_24">
+      <widget class="QGroupBox" name="buttonRGroup">
        <property name="title">
         <string>R</string>
        </property>
-       <layout class="QGridLayout" name="gridLayout_24">
+       <layout class="QGridLayout" name="buttonRLayout">
         <property name="leftMargin">
          <number>6</number>
         </property>
@@ -321,11 +321,11 @@
       </widget>
      </item>
      <item row="0" column="1">
-      <widget class="QGroupBox" name="groupBox_1">
+      <widget class="QGroupBox" name="modeLEDGroup">
        <property name="title">
         <string>Mode LED</string>
        </property>
-       <layout class="QGridLayout" name="gridLayout_1">
+       <layout class="QGridLayout" name="modeLEDLayout">
         <property name="leftMargin">
          <number>6</number>
         </property>
@@ -354,9 +354,9 @@
     </layout>
    </item>
    <item row="0" column="2" rowspan="3">
-    <layout class="QVBoxLayout" name="verticalLayout" stretch="0,0,1">
+    <layout class="QVBoxLayout" name="rightColumnLayout" stretch="0,0,1">
      <item>
-      <spacer name="verticalSpacer_3">
+      <spacer name="rightColumnTopSpacer">
        <property name="orientation">
         <enum>Qt::Orientation::Vertical</enum>
        </property>
@@ -369,20 +369,20 @@
       </spacer>
      </item>
      <item>
-      <widget class="QGroupBox" name="groupBox_16">
+      <widget class="QGroupBox" name="faceButtonsGroup">
        <property name="class" stdset="0">
         <string notr="true">section</string>
        </property>
        <property name="title">
         <string>Face Buttons</string>
        </property>
-       <layout class="QGridLayout" name="gridLayout_16">
+       <layout class="QGridLayout" name="faceButtonsLayout">
         <item row="3" column="1" colspan="2">
-         <widget class="QGroupBox" name="groupBox_17">
+         <widget class="QGroupBox" name="buttonIGroup">
           <property name="title">
            <string>I</string>
           </property>
-          <layout class="QGridLayout" name="gridLayout_17">
+          <layout class="QGridLayout" name="buttonILayout">
            <property name="leftMargin">
             <number>6</number>
            </property>
@@ -415,11 +415,11 @@
          </widget>
         </item>
         <item row="2" column="0" colspan="2">
-         <widget class="QGroupBox" name="groupBox_18">
+         <widget class="QGroupBox" name="buttonIIGroup">
           <property name="title">
            <string>II</string>
           </property>
-          <layout class="QGridLayout" name="gridLayout_18">
+          <layout class="QGridLayout" name="buttonIILayout">
            <property name="leftMargin">
             <number>6</number>
            </property>
@@ -452,11 +452,11 @@
          </widget>
         </item>
         <item row="0" column="1" colspan="2">
-         <widget class="QGroupBox" name="groupBox_19">
+         <widget class="QGroupBox" name="buttonBGroup">
           <property name="title">
            <string>B</string>
           </property>
-          <layout class="QGridLayout" name="gridLayout_19">
+          <layout class="QGridLayout" name="buttonBLayout">
            <property name="leftMargin">
             <number>6</number>
            </property>
@@ -489,11 +489,11 @@
          </widget>
         </item>
         <item row="2" column="2" colspan="2">
-         <widget class="QGroupBox" name="groupBox_20">
+         <widget class="QGroupBox" name="buttonAGroup">
           <property name="title">
            <string>A</string>
           </property>
-          <layout class="QGridLayout" name="gridLayout_20">
+          <layout class="QGridLayout" name="buttonALayout">
            <property name="leftMargin">
             <number>6</number>
            </property>
@@ -529,7 +529,7 @@
       </widget>
      </item>
      <item>
-      <spacer name="verticalSpacer_4">
+      <spacer name="rightColumnBottomSpacer">
        <property name="orientation">
         <enum>Qt::Orientation::Vertical</enum>
        </property>
@@ -544,9 +544,9 @@
     </layout>
    </item>
    <item row="1" column="1">
-    <layout class="QHBoxLayout" name="horizontalLayout_4">
+    <layout class="QHBoxLayout" name="imageLayout">
      <item>
-      <spacer name="horizontalSpacer">
+      <spacer name="imageLeftSpacer">
        <property name="orientation">
         <enum>Qt::Orientation::Horizontal</enum>
        </property>
@@ -581,7 +581,7 @@
       </widget>
      </item>
      <item>
-      <spacer name="horizontalSpacer_2">
+      <spacer name="imageRightSpacer">
        <property name="orientation">
         <enum>Qt::Orientation::Horizontal</enum>
        </property>
@@ -596,22 +596,22 @@
     </layout>
    </item>
    <item row="2" column="1">
-    <layout class="QGridLayout" name="gridLayout_32">
+    <layout class="QGridLayout" name="bottomCenterLayout">
      <item row="0" column="0" colspan="3">
-      <widget class="QGroupBox" name="groupBox_11">
+      <widget class="QGroupBox" name="steeringGroup">
        <property name="class" stdset="0">
         <string notr="true">section</string>
        </property>
        <property name="title">
         <string>Steering/Twist</string>
        </property>
-       <layout class="QGridLayout" name="gridLayout_11">
+       <layout class="QGridLayout" name="steeringLayout">
         <item row="1" column="2" colspan="2">
-         <widget class="QGroupBox" name="groupBox_15">
+         <widget class="QGroupBox" name="steeringRightGroup">
           <property name="title">
            <string>Right</string>
           </property>
-          <layout class="QGridLayout" name="gridLayout_15">
+          <layout class="QGridLayout" name="steeringRightLayout">
            <property name="leftMargin">
             <number>6</number>
            </property>
@@ -644,11 +644,11 @@
          </widget>
         </item>
         <item row="1" column="0" colspan="2">
-         <widget class="QGroupBox" name="groupBox_13">
+         <widget class="QGroupBox" name="steeringLeftGroup">
           <property name="title">
            <string>Left</string>
           </property>
-          <layout class="QGridLayout" name="gridLayout_13">
+          <layout class="QGridLayout" name="steeringLeftLayout">
            <property name="leftMargin">
             <number>6</number>
            </property>
@@ -684,7 +684,7 @@
       </widget>
      </item>
      <item row="2" column="1">
-      <spacer name="verticalSpacer">
+      <spacer name="bottomCenterSpacer">
        <property name="orientation">
         <enum>Qt::Orientation::Vertical</enum>
        </property>
@@ -697,11 +697,11 @@
       </spacer>
      </item>
      <item row="1" column="1">
-      <widget class="QGroupBox" name="groupBox_31">
+      <widget class="QGroupBox" name="analogGroup">
        <property name="title">
         <string>Analog</string>
        </property>
-       <layout class="QGridLayout" name="gridLayout_34">
+       <layout class="QGridLayout" name="analogLayout">
         <item row="0" column="0">
          <widget class="InputBindingWidget" name="Analog">
           <property name="maximumSize">
@@ -716,11 +716,11 @@
       </widget>
      </item>
      <item row="1" column="0">
-      <widget class="QGroupBox" name="groupBox_29">
+      <widget class="QGroupBox" name="largeMotorGroup">
        <property name="title">
         <string>Large Motor</string>
        </property>
-       <layout class="QGridLayout" name="gridLayout_30">
+       <layout class="QGridLayout" name="largeMotorLayout">
         <property name="leftMargin">
          <number>6</number>
         </property>
@@ -753,11 +753,11 @@
       </widget>
      </item>
      <item row="1" column="2">
-      <widget class="QGroupBox" name="groupBox_32">
+      <widget class="QGroupBox" name="smallMotorGroup">
        <property name="title">
         <string>Small Motor</string>
        </property>
-       <layout class="QGridLayout" name="gridLayout_31">
+       <layout class="QGridLayout" name="smallMotorLayout">
         <property name="leftMargin">
          <number>6</number>
         </property>

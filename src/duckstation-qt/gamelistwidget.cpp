@@ -2571,7 +2571,7 @@ static int GetToolbarWidgetWidth(const QWidget* widget)
 
 int GameListWidget::getMinimumToolbarWidth() const
 {
-  const QHBoxLayout* const layout = m_ui.horizontalLayout;
+  const QHBoxLayout* const layout = m_ui.toolbarLayout;
   const QMargins margins = layout->contentsMargins();
   int width = margins.left() + margins.right() - layout->spacing();
   for (const QWidget* const button : {m_ui.viewGameList, m_ui.viewGameGrid, m_ui.mergeDiscSets,
@@ -2599,7 +2599,7 @@ void GameListWidget::updateToolbarVisibility()
   for (QWidget* const widget : std::initializer_list<QWidget*>{m_ui.searchText, m_ui.scale, m_ui.filterRegion,
                                                                m_ui.filterType, m_ui.filterCategory})
   {
-    space -= GetToolbarWidgetWidth(widget) + m_ui.horizontalLayout->spacing();
+    space -= GetToolbarWidgetWidth(widget) + m_ui.toolbarLayout->spacing();
     widget->setVisible(space >= 0);
   }
 }

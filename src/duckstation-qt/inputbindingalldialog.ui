@@ -19,7 +19,7 @@
   <property name="windowTitle">
    <string>Bind All</string>
   </property>
-  <layout class="QVBoxLayout" name="verticalLayout">
+  <layout class="QVBoxLayout" name="mainLayout">
    <property name="spacing">
     <number>10</number>
    </property>

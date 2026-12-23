@@ -158,8 +158,8 @@ private:
 AboutDialog::AboutDialog(QWidget* parent /* = nullptr */) : QDialog(parent)
 {
   m_ui.setupUi(this);
-  m_ui.gridLayout->addWidget(new AnimatedDuck(this), 0, 0);
-  m_ui.gridLayout->setAlignment(m_ui.textLayout, Qt::AlignVCenter);
+  m_ui.mainLayout->addWidget(new AnimatedDuck(this), 0, 0);
+  m_ui.mainLayout->setAlignment(m_ui.textLayout, Qt::AlignVCenter);
   setWindowFlags(windowFlags() & ~Qt::WindowContextHelpButtonHint);
 
   QFont title_font(m_ui.title->font());

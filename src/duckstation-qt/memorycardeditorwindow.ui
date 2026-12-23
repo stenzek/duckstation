@@ -17,7 +17,7 @@
    <iconset resource="resources/duckstation-qt.qrc">
     <normaloff>:/icons/monochrome/svg/memcard-line.svg</normaloff>:/icons/monochrome/svg/memcard-line.svg</iconset>
   </property>
-  <layout class="QGridLayout" name="gridLayout">
+  <layout class="QGridLayout" name="mainLayout">
    <item row="1" column="0">
     <widget class="QTableWidget" name="cardA">
      <property name="contextMenuPolicy">
@@ -61,9 +61,9 @@
     </widget>
    </item>
    <item row="0" column="3">
-    <layout class="QHBoxLayout" name="horizontalLayout_2" stretch="0,1,0,0">
+    <layout class="QHBoxLayout" name="cardBPathLayout" stretch="0,1,0,0">
      <item>
-      <widget class="QLabel" name="label_2">
+      <widget class="QLabel" name="cardBPathLabel">
        <property name="text">
         <string>Memory Card 2:</string>
        </property>
@@ -101,12 +101,12 @@
     </layout>
    </item>
    <item row="2" column="3">
-    <layout class="QHBoxLayout" name="horizontalLayout_3" stretch="1,0,0,0">
+    <layout class="QHBoxLayout" name="cardBFooterLayout" stretch="1,0,0,0">
      <item>
       <widget class="QLabel" name="cardBUsage"/>
      </item>
      <item>
-      <spacer name="horizontalSpacer">
+      <spacer name="cardBFooterSpacer">
        <property name="orientation">
         <enum>Qt::Orientation::Horizontal</enum>
        </property>
@@ -142,12 +142,12 @@
     </layout>
    </item>
    <item row="2" column="0">
-    <layout class="QHBoxLayout" name="horizontalLayout_4">
+    <layout class="QHBoxLayout" name="cardAFooterLayout">
      <item>
       <widget class="QLabel" name="cardAUsage"/>
      </item>
      <item>
-      <spacer name="horizontalSpacer_2">
+      <spacer name="cardAFooterSpacer">
        <property name="orientation">
         <enum>Qt::Orientation::Horizontal</enum>
        </property>
@@ -183,9 +183,9 @@
     </layout>
    </item>
    <item row="0" column="0">
-    <layout class="QHBoxLayout" name="horizontalLayout" stretch="0,1,0,0">
+    <layout class="QHBoxLayout" name="cardAPathLayout" stretch="0,1,0,0">
      <item>
-      <widget class="QLabel" name="label">
+      <widget class="QLabel" name="cardAPathLabel">
        <property name="text">
         <string>Memory Card 1:</string>
        </property>

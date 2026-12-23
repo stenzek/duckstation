@@ -325,11 +325,11 @@
         </widget>
        </item>
        <item>
-        <widget class="QGroupBox" name="groupBox">
+        <widget class="QGroupBox" name="biosSummaryGroup">
          <property name="class" stdset="0">
           <string notr="true">untitled</string>
          </property>
-         <layout class="QHBoxLayout" name="horizontalLayout_2" stretch="0,1,0">
+         <layout class="QHBoxLayout" name="biosSummaryLayout" stretch="0,1,0">
           <item>
            <widget class="QLabel" name="biosSummaryIcon"/>
           </item>
@@ -355,7 +355,7 @@
          <property name="title">
           <string>Advanced Settings</string>
          </property>
-         <layout class="QVBoxLayout" name="verticalLayout">
+         <layout class="QVBoxLayout" name="biosDirectoryGroupBoxLayout">
           <item>
            <layout class="QHBoxLayout" name="biosDirectoryLayout">
             <item>
@@ -865,7 +865,7 @@
          <property name="class" stdset="0">
           <string notr="true">untitled</string>
          </property>
-         <layout class="QGridLayout" name="gridLayout" columnminimumwidth="160,0">
+         <layout class="QGridLayout" name="graphicsLayout" columnminimumwidth="160,0">
           <item row="0" column="0">
            <layout class="QHBoxLayout" name="resolutionScaleLabelLayout">
             <property name="spacing">
@@ -1168,7 +1168,7 @@
          <property name="class" stdset="0">
           <string notr="true">untitled</string>
          </property>
-         <layout class="QHBoxLayout" name="horizontalLayout" stretch="0,1,0,0,0,0">
+         <layout class="QHBoxLayout" name="achievementsLoginLayout" stretch="0,1,0,0,0,0">
           <property name="spacing">
            <number>10</number>
           </property>
@@ -1256,9 +1256,9 @@
          <property name="title">
           <string>Settings</string>
          </property>
-         <layout class="QVBoxLayout" name="verticalLayout_2">
+         <layout class="QVBoxLayout" name="achievementsSettingsLayout">
           <item>
-           <widget class="ToggleButton" name="enable">
+           <widget class="ToggleButton" name="enableAchievements">
             <property name="text">
              <string>Enable Achievement Tracking</string>
             </property>

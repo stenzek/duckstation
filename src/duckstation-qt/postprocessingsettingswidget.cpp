@@ -233,8 +233,8 @@ void PostProcessingChainConfigWidget::updateButtonsAndConfigPane(std::optional<u
     m_ui.moveDown->setEnabled(false);
   }
 
-  m_ui.scrollArea->setWidget(nullptr);
-  m_ui.scrollArea->setVisible(false);
+  m_ui.shaderOptionsScrollArea->setWidget(nullptr);
+  m_ui.shaderOptionsScrollArea->setVisible(false);
   m_ui.shaderHeader->setVisible(false);
 
   if (m_shader_config)
@@ -253,10 +253,10 @@ void PostProcessingChainConfigWidget::updateButtonsAndConfigPane(std::optional<u
   if (options.empty())
     return;
 
-  m_shader_config =
-    new PostProcessingShaderConfigWidget(m_ui.scrollArea, this, m_section, index.value(), std::move(options));
-  m_ui.scrollArea->setWidget(m_shader_config);
-  m_ui.scrollArea->setVisible(true);
+  m_shader_config = new PostProcessingShaderConfigWidget(m_ui.shaderOptionsScrollArea, this, m_section, index.value(),
+                                                         std::move(options));
+  m_ui.shaderOptionsScrollArea->setWidget(m_shader_config);
+  m_ui.shaderOptionsScrollArea->setVisible(true);
   m_ui.shaderName->setText(tr("Options for %1").arg(m_ui.stages->item(static_cast<int>(index.value()))->text()));
   m_ui.shaderHeader->setVisible(true);
   connect(m_ui.restoreDefaults, &QPushButton::clicked, m_shader_config,

@@ -10,7 +10,7 @@
     <height>462</height>
    </rect>
   </property>
-  <layout class="QGridLayout" name="gridLayout" columnstretch="0,1,0">
+  <layout class="QGridLayout" name="mainLayout" columnstretch="0,1,0">
    <property name="leftMargin">
     <number>0</number>
    </property>

@@ -10,7 +10,7 @@
     <height>577</height>
    </rect>
   </property>
-  <layout class="QVBoxLayout" name="verticalLayout">
+  <layout class="QVBoxLayout" name="mainLayout">
    <property name="leftMargin">
     <number>0</number>
    </property>
@@ -24,13 +24,13 @@
     <number>0</number>
    </property>
    <item>
-    <widget class="QGroupBox" name="groupBox">
+    <widget class="QGroupBox" name="displayGroup">
      <property name="title">
       <string>Display</string>
      </property>
-     <layout class="QGridLayout" name="gridLayout" columnstretch="0,1,0,1" columnminimumwidth="110,0,110,0">
+     <layout class="QGridLayout" name="displayLayout" columnstretch="0,1,0,1" columnminimumwidth="110,0,110,0">
       <item row="0" column="0">
-       <widget class="QLabel" name="label_29">
+       <widget class="QLabel" name="osdScaleLabel">
         <property name="text">
          <string>Display Scale:</string>
         </property>
@@ -50,7 +50,7 @@
        </widget>
       </item>
       <item row="1" column="0">
-       <widget class="QLabel" name="label_10">
+       <widget class="QLabel" name="osdMarginLabel">
         <property name="text">
          <string>Display Margins:</string>
         </property>
@@ -100,11 +100,11 @@
     </widget>
    </item>
    <item>
-    <widget class="QGroupBox" name="osdMessageDurations">
+    <widget class="QGroupBox" name="messagesGroup">
      <property name="title">
       <string>Messages</string>
      </property>
-     <layout class="QGridLayout" name="gridLayout_21" columnstretch="0,0,0,0" columnminimumwidth="150,0,150,0">
+     <layout class="QGridLayout" name="messagesLayout" columnstretch="0,0,0,0" columnminimumwidth="150,0,150,0">
       <item row="0" column="0" colspan="2">
        <widget class="QCheckBox" name="showMessages">
         <property name="text">
@@ -238,7 +238,7 @@
        </widget>
       </item>
       <item row="4" column="0">
-       <widget class="QLabel" name="label_5">
+       <widget class="QLabel" name="osdMessageLocationLabel">
         <property name="text">
          <string>Display Location:</string>
         </property>
@@ -251,16 +251,16 @@
     </widget>
    </item>
    <item>
-    <widget class="QGroupBox" name="groupBox_8">
+    <widget class="QGroupBox" name="overlaysGroup">
      <property name="title">
       <string>Overlays</string>
      </property>
-     <layout class="QGridLayout" name="gridLayout_14" columnstretch="0,0" columnminimumwidth="120,0">
+     <layout class="QGridLayout" name="overlaysLayout" columnstretch="0,0" columnminimumwidth="120,0">
       <property name="topMargin">
        <number>6</number>
       </property>
       <item row="1" column="0" colspan="2">
-       <layout class="QGridLayout" name="gridLayout_3">
+       <layout class="QGridLayout" name="overlayOptionsLayout">
         <item row="0" column="0">
          <widget class="QCheckBox" name="showFPS">
           <property name="text">
@@ -351,7 +351,7 @@
     </widget>
    </item>
    <item>
-    <spacer name="verticalSpacer_5">
+    <spacer name="bottomSpacer">
      <property name="orientation">
       <enum>Qt::Orientation::Vertical</enum>
      </property>

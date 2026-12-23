@@ -277,7 +277,7 @@ GamePatchSettingsWidget::GamePatchSettingsWidget(SettingsWindow* dialog, QWidget
 {
   m_ui.setupUi(this);
 
-  m_ui.scrollArea->viewport()->setAutoFillBackground(false);
+  m_ui.patchesScrollArea->viewport()->setAutoFillBackground(false);
 
   connect(m_ui.reload, &QPushButton::clicked, this, &GamePatchSettingsWidget::onReloadClicked);
   connect(m_ui.add, &QPushButton::clicked, this, &GamePatchSettingsWidget::onAddClicked);
@@ -356,14 +356,14 @@ void GamePatchSettingsWidget::reloadList()
 
   const bool has_visible_patches =
     std::ranges::any_of(m_patches, [](const Cheats::CodeInfo& pi) { return !pi.hidden; });
-  m_patches_container = new QWidget(m_ui.scrollArea);
+  m_patches_container = new QWidget(m_ui.patchesScrollArea);
   if (!has_visible_patches)
     m_patches_container->setProperty("class", u"card"_s);
 
   QVBoxLayout* const layout = new QVBoxLayout(m_patches_container);
   layout->setContentsMargins(0, 0, 6, 0);
   layout->setSpacing(8);
-  m_ui.scrollArea->setWidget(m_patches_container);
+  m_ui.patchesScrollArea->setWidget(m_patches_container);
 
   // QScrollArea enables auto-fill when installing its contents.
   m_patches_container->setAutoFillBackground(false);

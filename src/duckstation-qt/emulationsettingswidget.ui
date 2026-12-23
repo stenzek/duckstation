@@ -10,7 +10,7 @@
     <height>526</height>
    </rect>
   </property>
-  <layout class="QVBoxLayout" name="verticalLayout">
+  <layout class="QVBoxLayout" name="mainLayout">
    <property name="leftMargin">
     <number>0</number>
    </property>
@@ -24,11 +24,11 @@
     <number>0</number>
    </property>
    <item>
-    <widget class="QGroupBox" name="groupBox_5">
+    <widget class="QGroupBox" name="speedControlGroup">
      <property name="title">
       <string>Speed Control</string>
      </property>
-     <layout class="QGridLayout" name="gridLayout_2" columnminimumwidth="160,0">
+     <layout class="QGridLayout" name="speedControlLayout" columnminimumwidth="160,0">
       <item row="0" column="0">
        <widget class="QLabel" name="normalSpeedLabel">
         <property name="text">
@@ -63,11 +63,11 @@
     </widget>
    </item>
    <item>
-    <widget class="QGroupBox" name="groupBox_2">
+    <widget class="QGroupBox" name="latencyControlGroup">
      <property name="title">
       <string>Latency Control</string>
      </property>
-     <layout class="QGridLayout" name="gridLayout" columnstretch="1,1">
+     <layout class="QGridLayout" name="latencyControlLayout" columnstretch="1,1">
       <item row="0" column="0">
        <widget class="QCheckBox" name="vsync">
         <property name="text">
@@ -104,7 +104,7 @@
        </widget>
       </item>
       <item row="2" column="1">
-       <layout class="QHBoxLayout" name="horizontalLayout">
+       <layout class="QHBoxLayout" name="preFrameSleepBufferLayout">
         <item>
          <widget class="QLabel" name="preFrameSleepBufferLabel">
           <property name="sizePolicy">
@@ -213,13 +213,13 @@
     </widget>
    </item>
    <item>
-    <widget class="QGroupBox" name="groupBox_3">
+    <widget class="QGroupBox" name="runaheadGroup">
      <property name="title">
       <string>Runahead</string>
      </property>
-     <layout class="QGridLayout" name="gridLayout_4" columnstretch="1,1">
+     <layout class="QGridLayout" name="runaheadLayout" columnstretch="1,1">
       <item row="0" column="0">
-       <widget class="QLabel" name="label_3">
+       <widget class="QLabel" name="runaheadFramesLabel">
         <property name="text">
          <string>Runahead:</string>
         </property>
@@ -295,7 +295,7 @@
     </widget>
    </item>
    <item>
-    <spacer name="verticalSpacer">
+    <spacer name="bottomSpacer">
      <property name="orientation">
       <enum>Qt::Orientation::Vertical</enum>
      </property>

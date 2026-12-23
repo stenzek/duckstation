@@ -136,10 +136,10 @@ void ControllerBindingWidget::populateControllerTypes()
 
 void ControllerBindingWidget::populateWidgets()
 {
-  const bool is_initializing = (m_ui.stackedWidget->count() == 0);
+  const bool is_initializing = (m_ui.pages->count() == 0);
   if (m_bindings_widget)
   {
-    m_ui.stackedWidget->removeWidget(m_bindings_widget);
+    m_ui.pages->removeWidget(m_bindings_widget);
     delete m_bindings_widget;
     m_bindings_widget = nullptr;
     m_image_widget = nullptr;
@@ -148,13 +148,13 @@ void ControllerBindingWidget::populateWidgets()
   }
   if (m_settings_widget)
   {
-    m_ui.stackedWidget->removeWidget(m_settings_widget);
+    m_ui.pages->removeWidget(m_settings_widget);
     delete m_settings_widget;
     m_settings_widget = nullptr;
   }
   if (m_macros_widget)
   {
-    m_ui.stackedWidget->removeWidget(m_macros_widget);
+    m_ui.pages->removeWidget(m_macros_widget);
     delete m_macros_widget;
     m_macros_widget = nullptr;
   }
@@ -286,19 +286,19 @@ void ControllerBindingWidget::populateWidgets()
   if (m_image_widget)
     m_image_widget->setSource(QtHost::GetResourceQPath(m_controller_info->image_name, true));
 
-  m_ui.stackedWidget->addWidget(m_bindings_widget);
-  m_ui.stackedWidget->setCurrentWidget(m_bindings_widget);
+  m_ui.pages->addWidget(m_bindings_widget);
+  m_ui.pages->setCurrentWidget(m_bindings_widget);
 
   if (has_settings)
   {
     m_settings_widget = new ControllerCustomSettingsWidget(this);
-    m_ui.stackedWidget->addWidget(m_settings_widget);
+    m_ui.pages->addWidget(m_settings_widget);
   }
 
   if (has_macros)
   {
     m_macros_widget = new ControllerMacroWidget(this);
-    m_ui.stackedWidget->addWidget(m_macros_widget);
+    m_ui.pages->addWidget(m_macros_widget);
   }
 
   for (InputBindingWidget* const widget : m_bindings_widget->findChildren<InputBindingWidget*>())
@@ -462,7 +462,7 @@ void ControllerBindingWidget::updateImageHighlight()
 
 void ControllerBindingWidget::updateHeaderToolButtons()
 {
-  const QWidget* current_widget = m_ui.stackedWidget->currentWidget();
+  const QWidget* current_widget = m_ui.pages->currentWidget();
   const QSignalBlocker bindings_sb(m_ui.bindings);
   const QSignalBlocker settings_sb(m_ui.settings);
   const QSignalBlocker macros_sb(m_ui.macros);
@@ -583,7 +583,7 @@ void ControllerBindingWidget::onClearBindingsClicked()
 
 void ControllerBindingWidget::onBindingsClicked()
 {
-  m_ui.stackedWidget->setCurrentWidget(m_bindings_widget);
+  m_ui.pages->setCurrentWidget(m_bindings_widget);
   updateHeaderToolButtons();
 }
 
@@ -592,7 +592,7 @@ void ControllerBindingWidget::onSettingsClicked()
   if (!m_settings_widget)
     return;
 
-  m_ui.stackedWidget->setCurrentWidget(m_settings_widget);
+  m_ui.pages->setCurrentWidget(m_settings_widget);
   updateHeaderToolButtons();
 }
 
@@ -601,7 +601,7 @@ void ControllerBindingWidget::onMacrosClicked()
   if (!m_macros_widget)
     return;
 
-  m_ui.stackedWidget->setCurrentWidget(m_macros_widget);
+  m_ui.pages->setCurrentWidget(m_macros_widget);
   updateHeaderToolButtons();
 }
 
@@ -1354,9 +1354,9 @@ void ControllerMacroEditWidget::updateSequenceSummary()
       total_frames += action.frames;
   }
 
-  m_ui.groupBox->setTitle(tr("Sequence (%1, %2)")
-                            .arg(tr("%n action(s)", nullptr, static_cast<int>(m_actions.size())))
-                            .arg(tr("%n frame(s)", nullptr, static_cast<int>(total_frames))));
+  m_ui.sequenceGroup->setTitle(tr("Sequence (%1, %2)")
+                                 .arg(tr("%n action(s)", nullptr, static_cast<int>(m_actions.size())))
+                                 .arg(tr("%n frame(s)", nullptr, static_cast<int>(total_frames))));
 }
 
 void ControllerMacroEditWidget::saveSequence()

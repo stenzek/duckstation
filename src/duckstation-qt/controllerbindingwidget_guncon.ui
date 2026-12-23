@@ -22,7 +22,7 @@
     <height>400</height>
    </size>
   </property>
-  <layout class="QGridLayout" name="gridLayout_3">
+  <layout class="QGridLayout" name="mainLayout">
    <property name="leftMargin">
     <number>0</number>
    </property>
@@ -36,15 +36,15 @@
     <number>0</number>
    </property>
    <item row="0" column="0">
-    <layout class="QVBoxLayout" name="verticalLayout_5">
+    <layout class="QVBoxLayout" name="leftColumnLayout">
      <item>
-      <widget class="QGroupBox" name="groupBox_18">
+      <widget class="QGroupBox" name="pointerSetupGroup">
        <property name="title">
         <string>Pointer Setup</string>
        </property>
-       <layout class="QVBoxLayout" name="verticalLayout_6">
+       <layout class="QVBoxLayout" name="pointerSetupLayout">
         <item>
-         <widget class="QLabel" name="label_4">
+         <widget class="QLabel" name="pointerSetupDescription">
           <property name="text">
            <string>&lt;html&gt;&lt;head/&gt;&lt;body&gt;&lt;p&gt;By default, lightguns will use the mouse pointer. To use the mouse, you &lt;span style=&quot; font-weight:700;&quot;&gt;do not&lt;/span&gt; need to configure any bindings apart from the trigger and buttons. Aiming only needs to be set when you want to use multiple mice.&lt;/p&gt;&lt;p&gt;If you want to use a controller, or lightgun which simulates a controller instead of a mouse, then you should bind it to Relative Aiming. Otherwise, Relative Aiming should be &lt;span style=&quot; font-weight:700;&quot;&gt;left unbound&lt;/span&gt;.&lt;/p&gt;&lt;p&gt;&lt;span style=&quot; font-weight:700;&quot;&gt;NOTE: &lt;/span&gt;Mouse mapping must be enabled in Global Settings to bind your PC's mouse.&lt;/p&gt;&lt;/body&gt;&lt;/html&gt;</string>
           </property>
@@ -60,20 +60,20 @@
       </widget>
      </item>
      <item>
-      <widget class="QGroupBox" name="groupBox_20">
+      <widget class="QGroupBox" name="relativeAimingGroup">
        <property name="class" stdset="0">
         <string notr="true">section</string>
        </property>
        <property name="title">
         <string extracomment="Try to use Sony's official terminology for this. A good place to start would be in the console or the DualShock 2's manual. If this element was officially translated to your language by Sony in later DualShocks, you may use that term.">Relative Aiming</string>
        </property>
-       <layout class="QGridLayout" name="gridLayout_18">
+       <layout class="QGridLayout" name="relativeAimingLayout">
         <item row="3" column="1" colspan="2">
-         <widget class="QGroupBox" name="groupBox_21">
+         <widget class="QGroupBox" name="relativeDownGroup">
           <property name="title">
            <string>Down</string>
           </property>
-          <layout class="QGridLayout" name="gridLayout_20">
+          <layout class="QGridLayout" name="relativeDownLayout">
            <property name="leftMargin">
             <number>6</number>
            </property>
@@ -106,11 +106,11 @@
          </widget>
         </item>
         <item row="0" column="1" colspan="2">
-         <widget class="QGroupBox" name="groupBox_23">
+         <widget class="QGroupBox" name="relativeUpGroup">
           <property name="title">
            <string>Up</string>
           </property>
-          <layout class="QGridLayout" name="gridLayout_22">
+          <layout class="QGridLayout" name="relativeUpLayout">
            <property name="leftMargin">
             <number>6</number>
            </property>
@@ -143,11 +143,11 @@
          </widget>
         </item>
         <item row="2" column="0" colspan="2">
-         <widget class="QGroupBox" name="groupBox_22">
+         <widget class="QGroupBox" name="relativeLeftGroup">
           <property name="title">
            <string>Left</string>
           </property>
-          <layout class="QGridLayout" name="gridLayout_21">
+          <layout class="QGridLayout" name="relativeLeftLayout">
            <property name="leftMargin">
             <number>6</number>
            </property>
@@ -180,11 +180,11 @@
          </widget>
         </item>
         <item row="2" column="2" colspan="2">
-         <widget class="QGroupBox" name="groupBox_24">
+         <widget class="QGroupBox" name="relativeRightGroup">
           <property name="title">
            <string>Right</string>
           </property>
-          <layout class="QGridLayout" name="gridLayout_23">
+          <layout class="QGridLayout" name="relativeRightLayout">
            <property name="leftMargin">
             <number>6</number>
            </property>
@@ -220,7 +220,7 @@
       </widget>
      </item>
      <item>
-      <spacer name="verticalSpacer_5">
+      <spacer name="leftColumnBottomSpacer">
        <property name="orientation">
         <enum>Qt::Orientation::Vertical</enum>
        </property>
@@ -235,9 +235,9 @@
     </layout>
    </item>
    <item row="0" column="1">
-    <layout class="QGridLayout" name="gridLayout_2">
+    <layout class="QGridLayout" name="imageLayout">
      <item row="1" column="0">
-      <spacer name="horizontalSpacer">
+      <spacer name="imageLeftSpacer">
        <property name="orientation">
         <enum>Qt::Orientation::Horizontal</enum>
        </property>
@@ -272,7 +272,7 @@
       </widget>
      </item>
      <item row="1" column="3">
-      <spacer name="horizontalSpacer_2">
+      <spacer name="imageRightSpacer">
        <property name="orientation">
         <enum>Qt::Orientation::Horizontal</enum>
        </property>
@@ -285,7 +285,7 @@
       </spacer>
      </item>
      <item row="0" column="1" colspan="2">
-      <spacer name="verticalSpacer_2">
+      <spacer name="imageTopSpacer">
        <property name="orientation">
         <enum>Qt::Orientation::Vertical</enum>
        </property>
@@ -298,7 +298,7 @@
       </spacer>
      </item>
      <item row="2" column="1" colspan="2">
-      <spacer name="verticalSpacer_3">
+      <spacer name="imageBottomSpacer">
        <property name="orientation">
         <enum>Qt::Orientation::Vertical</enum>
        </property>
@@ -313,9 +313,9 @@
     </layout>
    </item>
    <item row="0" column="2">
-    <layout class="QVBoxLayout" name="verticalLayout">
+    <layout class="QVBoxLayout" name="rightColumnLayout">
      <item>
-      <spacer name="verticalSpacer_6">
+      <spacer name="rightColumnTopSpacer">
        <property name="orientation">
         <enum>Qt::Orientation::Vertical</enum>
        </property>
@@ -328,11 +328,11 @@
       </spacer>
      </item>
      <item>
-      <widget class="QGroupBox" name="groupBox_7">
+      <widget class="QGroupBox" name="pointerGroup">
        <property name="title">
         <string>Aiming</string>
        </property>
-       <layout class="QGridLayout" name="gridLayout_10">
+       <layout class="QGridLayout" name="pointerLayout">
         <property name="leftMargin">
          <number>6</number>
         </property>
@@ -365,20 +365,20 @@
       </widget>
      </item>
      <item>
-      <widget class="QGroupBox" name="groupBox_8">
+      <widget class="QGroupBox" name="triggerGroup">
        <property name="class" stdset="0">
         <string notr="true">section</string>
        </property>
        <property name="title">
         <string>Trigger</string>
        </property>
-       <layout class="QGridLayout" name="gridLayout_24">
+       <layout class="QGridLayout" name="triggerLayout">
         <item row="2" column="0" colspan="2">
-         <widget class="QGroupBox" name="groupBox_9">
+         <widget class="QGroupBox" name="fireOffscreenGroup">
           <property name="title">
            <string>Fire Offscreen</string>
           </property>
-          <layout class="QGridLayout" name="gridLayout_25">
+          <layout class="QGridLayout" name="fireOffscreenLayout">
            <property name="leftMargin">
             <number>6</number>
            </property>
@@ -411,11 +411,11 @@
          </widget>
         </item>
         <item row="0" column="0" colspan="2">
-         <widget class="QGroupBox" name="groupBox_25">
+         <widget class="QGroupBox" name="fireGroup">
           <property name="title">
            <string>Fire</string>
           </property>
-          <layout class="QGridLayout" name="gridLayout_26">
+          <layout class="QGridLayout" name="fireLayout">
            <property name="leftMargin">
             <number>6</number>
            </property>
@@ -451,20 +451,20 @@
       </widget>
      </item>
      <item>
-      <widget class="QGroupBox" name="groupBox_26">
+      <widget class="QGroupBox" name="sideButtonsGroup">
        <property name="class" stdset="0">
         <string notr="true">section</string>
        </property>
        <property name="title">
         <string>Side Buttons</string>
        </property>
-       <layout class="QGridLayout" name="gridLayout_27">
+       <layout class="QGridLayout" name="sideButtonsLayout">
         <item row="2" column="0" colspan="2">
-         <widget class="QGroupBox" name="groupBox_27">
+         <widget class="QGroupBox" name="buttonBGroup">
           <property name="title">
            <string>B</string>
           </property>
-          <layout class="QGridLayout" name="gridLayout_28">
+          <layout class="QGridLayout" name="buttonBLayout">
            <property name="leftMargin">
             <number>6</number>
            </property>
@@ -497,11 +497,11 @@
          </widget>
         </item>
         <item row="0" column="0" colspan="2">
-         <widget class="QGroupBox" name="groupBox_28">
+         <widget class="QGroupBox" name="buttonAGroup">
           <property name="title">
            <string>A</string>
           </property>
-          <layout class="QGridLayout" name="gridLayout_29">
+          <layout class="QGridLayout" name="buttonALayout">
            <property name="leftMargin">
             <number>6</number>
            </property>
@@ -537,7 +537,7 @@
       </widget>
      </item>
      <item>
-      <spacer name="verticalSpacer_4">
+      <spacer name="rightColumnBottomSpacer">
        <property name="orientation">
         <enum>Qt::Orientation::Vertical</enum>
        </property>
@@ -552,7 +552,7 @@
     </layout>
    </item>
    <item row="1" column="1">
-    <spacer name="verticalSpacer">
+    <spacer name="bottomSpacer">
      <property name="orientation">
       <enum>Qt::Orientation::Vertical</enum>
      </property>

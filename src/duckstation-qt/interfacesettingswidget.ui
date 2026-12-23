@@ -10,7 +10,7 @@
     <height>572</height>
    </rect>
   </property>
-  <layout class="QVBoxLayout" name="verticalLayout">
+  <layout class="QVBoxLayout" name="mainLayout">
    <property name="leftMargin">
     <number>0</number>
    </property>
@@ -107,7 +107,7 @@
      <property name="title">
       <string>Game Display</string>
      </property>
-     <layout class="QGridLayout" name="gridLayout">
+     <layout class="QGridLayout" name="gameDisplayLayout">
       <item row="0" column="0">
        <widget class="QCheckBox" name="startFullscreen">
         <property name="text">
@@ -201,7 +201,7 @@
      <property name="title">
       <string>Updates</string>
      </property>
-     <layout class="QGridLayout" name="gridLayout_2" columnstretch="0,1">
+     <layout class="QGridLayout" name="updatesLayout" columnstretch="0,1">
       <item row="0" column="0">
        <widget class="QLabel" name="autoUpdateTagLabel">
         <property name="text">
@@ -236,7 +236,7 @@
          </widget>
         </item>
         <item>
-         <spacer name="horizontalSpacer">
+         <spacer name="autoUpdateCheckSpacer">
           <property name="orientation">
            <enum>Qt::Orientation::Horizontal</enum>
           </property>
@@ -265,7 +265,7 @@
     </widget>
    </item>
    <item>
-    <spacer name="verticalSpacer">
+    <spacer name="bottomSpacer">
      <property name="orientation">
       <enum>Qt::Orientation::Vertical</enum>
      </property>

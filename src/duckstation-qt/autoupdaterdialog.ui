@@ -18,7 +18,7 @@
     <normalon>:/icons/UpdateDuck.png</normalon>
    </iconset>
   </property>
-  <layout class="QVBoxLayout" name="verticalLayout">
+  <layout class="QVBoxLayout" name="mainLayout">
    <item>
     <layout class="QHBoxLayout" name="updateTextLayout" stretch="0,1">
      <item>

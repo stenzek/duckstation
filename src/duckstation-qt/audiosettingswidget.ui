@@ -10,7 +10,7 @@
     <height>688</height>
    </rect>
   </property>
-  <layout class="QVBoxLayout" name="verticalLayout">
+  <layout class="QVBoxLayout" name="mainLayout">
    <property name="leftMargin">
     <number>0</number>
    </property>
@@ -24,13 +24,13 @@
     <number>0</number>
    </property>
    <item>
-    <widget class="QGroupBox" name="groupBox_2">
+    <widget class="QGroupBox" name="controlsGroup">
      <property name="title">
       <string>Controls</string>
      </property>
-     <layout class="QGridLayout" name="gridLayout_3" columnminimumwidth="120,0,0,0">
+     <layout class="QGridLayout" name="controlsLayout" columnminimumwidth="120,0,0,0">
       <item row="0" column="0">
-       <widget class="QLabel" name="label_3">
+       <widget class="QLabel" name="volumeTitle">
         <property name="text">
          <string>Output Volume:</string>
         </property>
@@ -83,7 +83,7 @@
        </widget>
       </item>
       <item row="1" column="0">
-       <widget class="QLabel" name="label_4">
+       <widget class="QLabel" name="fastForwardVolumeTitle">
         <property name="text">
          <string>Fast Forward Volume:</string>
         </property>
@@ -242,7 +242,7 @@
        </widget>
       </item>
       <item row="4" column="0" colspan="4">
-       <layout class="QGridLayout" name="gridLayout_2">
+       <layout class="QGridLayout" name="muteOptionsLayout">
         <item row="0" column="0">
          <widget class="QCheckBox" name="muted">
           <property name="text">
@@ -263,20 +263,20 @@
     </widget>
    </item>
    <item>
-    <widget class="QGroupBox" name="groupBox">
+    <widget class="QGroupBox" name="configurationGroup">
      <property name="title">
       <string>Configuration</string>
      </property>
      <layout class="QGridLayout" name="configurationLayout" columnstretch="0,0,0" columnminimumwidth="120,0,0">
       <item row="4" column="0">
-       <widget class="QLabel" name="label_5">
+       <widget class="QLabel" name="outputLatencyTitle">
         <property name="text">
          <string>Output Latency:</string>
         </property>
        </widget>
       </item>
       <item row="3" column="1" colspan="2">
-       <layout class="QHBoxLayout" name="horizontalLayout_4">
+       <layout class="QHBoxLayout" name="bufferSizeLayout">
         <item>
          <widget class="QSlider" name="bufferMS">
           <property name="minimum">
@@ -326,7 +326,7 @@
        </layout>
       </item>
       <item row="1" column="0">
-       <widget class="QLabel" name="label_8">
+       <widget class="QLabel" name="outputDeviceLabel">
         <property name="text">
          <string>Output Device:</string>
         </property>
@@ -353,14 +353,14 @@
        </widget>
       </item>
       <item row="0" column="0">
-       <widget class="QLabel" name="label">
+       <widget class="QLabel" name="audioBackendLabel">
         <property name="text">
          <string>Backend:</string>
         </property>
        </widget>
       </item>
       <item row="2" column="0">
-       <widget class="QLabel" name="label_7">
+       <widget class="QLabel" name="stretchModeLabel">
         <property name="text">
          <string>Stretch Mode:</string>
         </property>
@@ -387,14 +387,14 @@
        </widget>
       </item>
       <item row="3" column="0">
-       <widget class="QLabel" name="label_2">
+       <widget class="QLabel" name="bufferSizeTitle">
         <property name="text">
          <string>Buffer Size:</string>
         </property>
        </widget>
       </item>
       <item row="4" column="1" colspan="2">
-       <layout class="QHBoxLayout" name="horizontalLayout_3">
+       <layout class="QHBoxLayout" name="outputLatencyLayout">
         <item>
          <widget class="QSlider" name="outputLatencyMS">
           <property name="minimum">
@@ -465,7 +465,7 @@
      <property name="title">
       <string>Surround Decoding</string>
      </property>
-     <layout class="QGridLayout" name="gridLayout_6" columnminimumwidth="120,0">
+     <layout class="QGridLayout" name="surroundGroupLayout" columnminimumwidth="120,0">
       <item row="0" column="0">
        <widget class="QLabel" name="surroundModeLabel">
         <property name="text">
@@ -516,9 +516,9 @@
      <property name="title">
       <string>Time Stretching</string>
      </property>
-     <layout class="QGridLayout" name="gridLayout_4" columnminimumwidth="120,0,0,0">
+     <layout class="QGridLayout" name="timeStretchLayout" columnminimumwidth="120,0,0,0">
       <item row="0" column="0">
-       <widget class="QLabel" name="label_9">
+       <widget class="QLabel" name="sequenceLengthTitle">
         <property name="text">
          <string>Sequence Length:</string>
         </property>
@@ -574,7 +574,7 @@
        </widget>
       </item>
       <item row="1" column="0">
-       <widget class="QLabel" name="label_10">
+       <widget class="QLabel" name="seekWindowSizeTitle">
         <property name="text">
          <string>Seek Window:</string>
         </property>
@@ -630,7 +630,7 @@
        </widget>
       </item>
       <item row="2" column="0">
-       <widget class="QLabel" name="label_11">
+       <widget class="QLabel" name="overlapTitle">
         <property name="text">
          <string>Overlap:</string>
         </property>
@@ -686,7 +686,7 @@
        </widget>
       </item>
       <item row="3" column="0" colspan="4">
-       <layout class="QGridLayout" name="gridLayout_5">
+       <layout class="QGridLayout" name="timeStretchOptionsLayout">
         <item row="0" column="0">
          <widget class="QCheckBox" name="useQuickSeek">
           <property name="text">
@@ -707,7 +707,7 @@
     </widget>
    </item>
    <item>
-    <spacer name="verticalSpacer">
+    <spacer name="bottomSpacer">
      <property name="orientation">
       <enum>Qt::Orientation::Vertical</enum>
      </property>

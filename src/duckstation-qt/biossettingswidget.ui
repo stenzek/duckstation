@@ -24,11 +24,11 @@
     <number>0</number>
    </property>
    <item>
-    <widget class="QGroupBox" name="groupBox">
+    <widget class="QGroupBox" name="biosSelectionGroup">
      <property name="title">
       <string>BIOS Selection</string>
      </property>
-     <layout class="QGridLayout" name="gridLayout" columnminimumwidth="175,0">
+     <layout class="QGridLayout" name="biosSelectionLayout" columnminimumwidth="175,0">
       <item row="0" column="0">
        <widget class="IconLabel" name="imageNTSCJLabel">
         <property name="text">
@@ -171,11 +171,11 @@
     </widget>
    </item>
    <item>
-    <widget class="QGroupBox" name="groupBox_2">
+    <widget class="QGroupBox" name="optionsGroup">
      <property name="title">
       <string>Options</string>
      </property>
-     <layout class="QGridLayout" name="gridLayout_2">
+     <layout class="QGridLayout" name="optionsLayout">
       <item row="0" column="0">
        <widget class="QCheckBox" name="enableTTYLogging">
         <property name="text">
@@ -194,7 +194,7 @@
     </widget>
    </item>
    <item>
-    <spacer name="verticalSpacer">
+    <spacer name="bottomSpacer">
      <property name="orientation">
       <enum>Qt::Orientation::Vertical</enum>
      </property>

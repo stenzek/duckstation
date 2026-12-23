@@ -13,7 +13,7 @@
   <property name="windowTitle">
    <string>About DuckStation</string>
   </property>
-  <layout class="QGridLayout" name="gridLayout">
+  <layout class="QGridLayout" name="mainLayout">
    <property name="topMargin">
     <number>4</number>
    </property>
@@ -162,7 +162,7 @@
     </layout>
    </item>
    <item row="1" column="0" colspan="2">
-    <widget class="Line" name="line">
+    <widget class="Line" name="footerSeparator">
      <property name="orientation">
       <enum>Qt::Orientation::Horizontal</enum>
      </property>

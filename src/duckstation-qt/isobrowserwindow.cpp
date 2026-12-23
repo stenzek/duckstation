@@ -30,7 +30,7 @@ LOG_CHANNEL(Host);
 ISOBrowserWindow::ISOBrowserWindow(QWidget* parent) : QWidget(parent)
 {
   m_ui.setupUi(this);
-  m_ui.splitter->setSizes({200, 600});
+  m_ui.viewSplitter->setSizes({200, 600});
   QtUtils::SetColumnWidthsForTreeView(m_ui.fileView, {-1, 200, 100});
   setWindowFlags(windowFlags() & ~Qt::WindowContextHelpButtonHint);
   enableUi(false);

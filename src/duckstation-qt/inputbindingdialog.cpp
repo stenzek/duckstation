@@ -57,7 +57,7 @@ InputBindingDialog::InputBindingDialog(SettingsInterface* sif, InputBindingType 
   }
   else
   {
-    m_ui.verticalLayout->removeWidget(m_ui.sensitivityWidget);
+    m_ui.mainLayout->removeWidget(m_ui.sensitivityWidget);
     delete m_ui.sensitivityWidget;
     m_ui.sensitivity = nullptr;
     m_ui.sensitivityLabel = nullptr;

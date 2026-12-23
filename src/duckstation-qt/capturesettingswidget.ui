@@ -10,7 +10,7 @@
     <height>648</height>
    </rect>
   </property>
-  <layout class="QVBoxLayout" name="verticalLayout">
+  <layout class="QVBoxLayout" name="mainLayout">
    <property name="leftMargin">
     <number>0</number>
    </property>
@@ -37,7 +37,7 @@
        </widget>
       </item>
       <item row="0" column="1">
-       <layout class="QHBoxLayout" name="horizontalLayout_5" stretch="1,0,0,0">
+       <layout class="QHBoxLayout" name="screenshotSizeLayout" stretch="1,0,0,0">
         <item>
          <widget class="QComboBox" name="screenshotSize"/>
         </item>
@@ -45,7 +45,7 @@
          <widget class="QComboBox" name="screenshotFormat"/>
         </item>
         <item>
-         <widget class="QLabel" name="label_44">
+         <widget class="QLabel" name="screenshotQualityLabel">
           <property name="text">
            <string>Quality:</string>
           </property>
@@ -195,7 +195,7 @@
      <property name="title">
       <string>Video Capture</string>
      </property>
-     <layout class="QGridLayout" name="gridLayout" columnstretch="0,0" columnminimumwidth="150,0">
+     <layout class="QGridLayout" name="videoCaptureLayout" columnstretch="0,0" columnminimumwidth="150,0">
       <item row="3" column="0">
        <widget class="QLabel" name="videoCaptureResolutionLabel">
         <property name="text">
@@ -317,7 +317,7 @@
      <property name="title">
       <string>Audio Capture</string>
      </property>
-     <layout class="QGridLayout" name="gridLayout_2" columnstretch="0,1" columnminimumwidth="150,0">
+     <layout class="QGridLayout" name="audioCaptureLayout" columnstretch="0,1" columnminimumwidth="150,0">
       <item row="0" column="0">
        <widget class="QLabel" name="audioCaptureContainerLabel">
         <property name="text">
@@ -378,7 +378,7 @@
     </widget>
    </item>
    <item>
-    <spacer name="verticalSpacer">
+    <spacer name="bottomSpacer">
      <property name="orientation">
       <enum>Qt::Orientation::Vertical</enum>
      </property>

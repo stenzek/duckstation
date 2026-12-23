@@ -377,7 +377,7 @@ void GameSummaryWidget::onChangeSerialClicked()
   }
   else
   {
-    dialog_ui.layout->removeWidget(dialog_ui.customState);
+    dialog_ui.mainLayout->removeWidget(dialog_ui.customState);
     delete dialog_ui.customState;
   }
 
