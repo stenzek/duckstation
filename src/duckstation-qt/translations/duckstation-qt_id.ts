@@ -23233,7 +23233,7 @@ Kesalahan: {1}</translation>
     </message>
 </context>
 <context>
-    <name>MemoryCardEditorDialog</name>
+    <name>MemoryCardEditorWindow</name>
     <message>
         <source>Memory Card Editor</source>
         <translation>Editor Kartu Memori</translation>
@@ -23274,9 +23274,6 @@ Kesalahan: {1}</translation>
         <source>Open...</source>
         <translation>Buka...</translation>
     </message>
-</context>
-<context>
-    <name>MemoryCardEditorWindow</name>
     <message>
         <source>DuckStation Memory Card (*.mcd)</source>
         <translation>Kartu Memori DuckStation (*.mcd)</translation>

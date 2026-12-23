@@ -23112,7 +23112,7 @@ Error: {1}</source>
     </message>
 </context>
 <context>
-    <name>MemoryCardEditorDialog</name>
+    <name>MemoryCardEditorWindow</name>
     <message>
         <source>Memory Card Editor</source>
         <translation>Редактор карт памяти</translation>
@@ -23153,9 +23153,6 @@ Error: {1}</source>
         <source>Open...</source>
         <translation>Открыть...</translation>
     </message>
-</context>
-<context>
-    <name>MemoryCardEditorWindow</name>
     <message>
         <source>Single Save Files (*.mcs);;All Files (*.*)</source>
         <translation>Одиночный файл сохранения (*.mcs);;Все файлы (*.*)</translation>

@@ -23234,7 +23234,7 @@ Hata: {1}</translation>
     </message>
 </context>
 <context>
-    <name>MemoryCardEditorDialog</name>
+    <name>MemoryCardEditorWindow</name>
     <message>
         <source>Memory Card Editor</source>
         <translation>Hafıza Kartı Düzenleyicisi</translation>
@@ -23275,9 +23275,6 @@ Hata: {1}</translation>
         <source>Open...</source>
         <translation>Aç...</translation>
     </message>
-</context>
-<context>
-    <name>MemoryCardEditorWindow</name>
     <message>
         <source>Single Save Files (*.mcs);;All Files (*.*)</source>
         <translation>Tekil Kayıt Dosyaları (*.mcs);;Tüm Dosyalar (*.*)</translation>

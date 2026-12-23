@@ -23296,7 +23296,7 @@ Error: {1}</source>
     </message>
 </context>
 <context>
-    <name>MemoryCardEditorDialog</name>
+    <name>MemoryCardEditorWindow</name>
     <message>
         <source>Memory Card Editor</source>
         <translation>עורך כרטיסי זיכרון</translation>
@@ -23337,9 +23337,6 @@ Error: {1}</source>
         <source>Open...</source>
         <translation>פתח...</translation>
     </message>
-</context>
-<context>
-    <name>MemoryCardEditorWindow</name>
     <message>
         <source>Single Save Files (*.mcs);;All Files (*.*)</source>
         <translation>קובצי שמירה בודדים (*.mcs);;כל הקבצים (*.*)</translation>

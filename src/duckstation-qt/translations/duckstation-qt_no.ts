@@ -23296,7 +23296,7 @@ Feil: {1}</translation>
     </message>
 </context>
 <context>
-    <name>MemoryCardEditorDialog</name>
+    <name>MemoryCardEditorWindow</name>
     <message>
         <source>Memory Card Editor</source>
         <translation>Minnekortredigering</translation>
@@ -23337,9 +23337,6 @@ Feil: {1}</translation>
         <source>Memory Card 1:</source>
         <translation>Minnekort 1:</translation>
     </message>
-</context>
-<context>
-    <name>MemoryCardEditorWindow</name>
     <message>
         <source>DuckStation Memory Card (*.mcd)</source>
         <translation>DuckStation-minnekort (*.mcd)</translation>

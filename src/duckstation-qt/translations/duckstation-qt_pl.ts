@@ -23363,7 +23363,7 @@ Błąd: {1}</translation>
     </message>
 </context>
 <context>
-    <name>MemoryCardEditorDialog</name>
+    <name>MemoryCardEditorWindow</name>
     <message>
         <source>Memory Card Editor</source>
         <translation>Edytor Kart Pamięci</translation>
@@ -23404,9 +23404,6 @@ Błąd: {1}</translation>
         <source>Open...</source>
         <translation>Otwórz...</translation>
     </message>
-</context>
-<context>
-    <name>MemoryCardEditorWindow</name>
     <message>
         <source>Single Save Files (*.mcs);;All Files (*.*)</source>
         <translation>Pojedyncze pliki zapisów (*.mcs);;Wszystkie pliki (*.*)</translation>

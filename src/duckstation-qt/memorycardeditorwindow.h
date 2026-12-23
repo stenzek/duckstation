@@ -93,7 +93,7 @@ private:
   void doUndeleteFile();
   void incrementAnimationFrame();
 
-  Ui::MemoryCardEditorDialog m_ui;
+  Ui::MemoryCardEditorWindow m_ui;
   QPushButton* m_deleteFile;
   QPushButton* m_undeleteFile;
   QPushButton* m_renameFile;

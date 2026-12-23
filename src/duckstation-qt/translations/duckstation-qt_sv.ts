@@ -23297,7 +23297,7 @@ Fel: {1}</translation>
     </message>
 </context>
 <context>
-    <name>MemoryCardEditorDialog</name>
+    <name>MemoryCardEditorWindow</name>
     <message>
         <source>Memory Card Editor</source>
         <translation>Redigera minneskort</translation>
@@ -23338,9 +23338,6 @@ Fel: {1}</translation>
         <source>Card Modified</source>
         <translation>Kortet ändrat</translation>
     </message>
-</context>
-<context>
-    <name>MemoryCardEditorWindow</name>
     <message>
         <source>Single Save Files (*.mcs);;All Files (*.*)</source>
         <translation>Enstaka sparade filer (*.mcs);;Alla filer (*.*)</translation>

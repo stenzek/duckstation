@@ -23286,7 +23286,7 @@ Error: {1}</source>
     </message>
 </context>
 <context>
-    <name>MemoryCardEditorDialog</name>
+    <name>MemoryCardEditorWindow</name>
     <message>
         <source>Memory Card Editor</source>
         <translation>메모리 카드 편집기</translation>
@@ -23330,9 +23330,6 @@ Error: {1}</source>
         <source>Open...</source>
         <translation>열기...</translation>
     </message>
-</context>
-<context>
-    <name>MemoryCardEditorWindow</name>
     <message>
         <source>Single Save Files (*.mcs);;All Files (*.*)</source>
         <translation>단일 저장 파일(*.mcs);;모든 파일 (*.*)</translation>

@@ -23298,7 +23298,7 @@ Erreur : {1}</translation>
     </message>
 </context>
 <context>
-    <name>MemoryCardEditorDialog</name>
+    <name>MemoryCardEditorWindow</name>
     <message>
         <source>Memory Card Editor</source>
         <translation>Éditeur de carte mémoire</translation>
@@ -23339,9 +23339,6 @@ Erreur : {1}</translation>
         <source>Open...</source>
         <translation>Ouvrir...</translation>
     </message>
-</context>
-<context>
-    <name>MemoryCardEditorWindow</name>
     <message>
         <source>DuckStation Memory Card (*.mcd)</source>
         <translation>Carte mémoire DuckStation (*.mcd)</translation>

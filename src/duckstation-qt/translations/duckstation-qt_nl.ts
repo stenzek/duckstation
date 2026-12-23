@@ -23298,7 +23298,7 @@ Fout: {1}</translation>
     </message>
 </context>
 <context>
-    <name>MemoryCardEditorDialog</name>
+    <name>MemoryCardEditorWindow</name>
     <message>
         <source>Memory Card Editor</source>
         <translation>Geheugenkaart Bewerken</translation>
@@ -23339,9 +23339,6 @@ Fout: {1}</translation>
         <source>Open...</source>
         <translation>Openen...</translation>
     </message>
-</context>
-<context>
-    <name>MemoryCardEditorWindow</name>
     <message>
         <source>Single Save Files (*.mcs);;All Files (*.*)</source>
         <translation>Afzonderlijke savebestanden (*.mcs);;Alle bestanden (*.*)</translation>

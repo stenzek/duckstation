@@ -23233,7 +23233,7 @@ Error: {1}</source>
     </message>
 </context>
 <context>
-    <name>MemoryCardEditorDialog</name>
+    <name>MemoryCardEditorWindow</name>
     <message>
         <source>Icon</source>
         <translation>图标</translation>
@@ -23274,9 +23274,6 @@ Error: {1}</source>
         <source>Memory Card Editor</source>
         <translation>记忆卡编辑器</translation>
     </message>
-</context>
-<context>
-    <name>MemoryCardEditorWindow</name>
     <message>
         <source>Single Save Files (*.mcs);;All Files (*.*)</source>
         <translation>单个保存文件 (*.mcs);;全部文件 (*.*)</translation>
