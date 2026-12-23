@@ -49489,7 +49489,7 @@ SLES-00703:
     maxBlocks: 7
     vibration: false
     multitap: false
-    linkCable: false
+    linkCable: true
 SLES-00987:
   name: "Duke Nukem"
   saveName: "Duke Nukem (France)"
@@ -49514,7 +49514,7 @@ SLES-00987:
     maxBlocks: 7
     vibration: false
     multitap: false
-    linkCable: false
+    linkCable: true
 SLED-01027:
   name: "Duke Nukem (Demo)"
   saveName: "Duke Nukem (France) (Demo)"
@@ -49750,7 +49750,7 @@ SLPS-01557:
     maxBlocks: 7
     vibration: false
     multitap: false
-    linkCable: false
+    linkCable: true
 SLUS-00355:
   name: "Duke Nukem - Total Meltdown"
   saveName: "Duke Nukem - Total Meltdown (USA)"
@@ -49778,7 +49778,7 @@ SLUS-00355:
     maxBlocks: 7
     vibration: false
     multitap: false
-    linkCable: false
+    linkCable: true
 SLES-03393:
   name: "The Dukes of Hazzard II - Daisy Dukes It Out"
   sortName: "Dukes of Hazzard II, The - Daisy Dukes It Out"
@@ -95433,7 +95433,7 @@ SLPS-00348:
     maxBlocks: 2
     vibration: false
     multitap: false
-    linkCable: false
+    linkCable: true
 SLES-01301:
   name: "Legacy of Kain - Soul Reaver"
   saveName: "Legacy of Kain - Soul Reaver (Europe)"
@@ -111737,7 +111737,7 @@ SCUS-94355:
     maxBlocks: 5
     vibration: false
     multitap: false
-    linkCable: false
+    linkCable: true
 SCPS-91027:
   name: "Motor Toon Grand Prix - USA Edition"
   localizedName: "モータートゥーン・グランプリ　ＵＳＡエディション"
@@ -111758,7 +111758,7 @@ SCPS-91027:
     maxBlocks: 5
     vibration: false
     multitap: false
-    linkCable: false
+    linkCable: true
 SCES-00245:
   name: "Motor Toon Grand Prix 2"
   saveName: "Motor Toon Grand Prix 2 (Europe)"
@@ -111783,7 +111783,7 @@ SCES-00245:
     maxBlocks: 5
     vibration: false
     multitap: false
-    linkCable: false
+    linkCable: true
 SCPS-10018:
   name: "Motor Toon Grand Prix 2 (Disc 1)"
   localizedName: "モータートゥーン・グランプリ２ (DISC 1)"
@@ -111835,7 +111835,7 @@ SCPS-10019:
     maxBlocks: 5
     vibration: false
     multitap: false
-    linkCable: false
+    linkCable: true
 SLES-00556:
   name: "Motorhead"
   saveName: "Motorhead (Europe)"
@@ -138680,7 +138680,7 @@ SCPS-45354:
     maxBlocks: 2
     vibration: true
     multitap: false
-    linkCable: false
+    linkCable: true
 SLPS-01798:
   name: "R4 - Ridge Racer Type 4 (R4 + JogCon)"
   localizedName: "Ｒ４　リッジレーサータイプ４"
@@ -138703,7 +138703,7 @@ SLPS-01798:
     maxBlocks: 2
     vibration: true
     multitap: false
-    linkCable: false
+    linkCable: true
 SCPS-45356:
   name: "R4 - Ridge Racer Type 4"
   localizedName: "Ｒ４　リッジレーサータイプ４"
@@ -138729,7 +138729,7 @@ SCPS-45356:
     maxBlocks: 2
     vibration: true
     multitap: false
-    linkCable: false
+    linkCable: true
 SLUS-00797:
   name: "R4 - Ridge Racer Type 4"
   saveName: "R4 - Ridge Racer Type 4 (USA)"
@@ -138756,7 +138756,7 @@ SLUS-00797:
     maxBlocks: 2
     vibration: true
     multitap: false
-    linkCable: false
+    linkCable: true
 SLPS-91463:
   name: "R4 - Ridge Racer Type 4 [PSOne Books]"
   controllers:
@@ -138777,7 +138777,7 @@ SLPS-91463:
     maxBlocks: 2
     vibration: true
     multitap: false
-    linkCable: false
+    linkCable: true
 SLUS-01376:
   name: "RC Helicopter"
   saveName: "RC Helicopter (USA)"
@@ -143833,7 +143833,7 @@ SCES-01706:
     maxBlocks: 2
     vibration: true
     multitap: false
-    linkCable: false
+    linkCable: true
 SCED-01982:
   name: "Ridge Racer Type 4 Collectors Demo"
   saveName: "Ridge Racer Type 4 Collectors Demo (Europe, Australia)"
@@ -166624,7 +166624,7 @@ SLES-01437:
     maxBlocks: 1
     vibration: true
     multitap: false
-    linkCable: false
+    linkCable: true
 SLUS-00629:
   name: "Streak Hoverboard Racing"
   saveName: "Streak Hoverboard Racing (USA)"
@@ -166644,7 +166644,7 @@ SLUS-00629:
     maxBlocks: 1
     vibration: true
     multitap: false
-    linkCable: false
+    linkCable: true
 SLPS-01622:
   name: "Street Boarders"
   localizedName: "ストリートボーダーズ"
@@ -177899,7 +177899,7 @@ SLUS-00396:
     maxBlocks: 3
     vibration: false
     multitap: false
-    linkCable: false
+    linkCable: true
 SLPS-01965:
   name: "Test Drive Off-Road 2"
   localizedName: "テスト・ドライブ・オフロード２"
@@ -187025,7 +187025,7 @@ SCUS-94249:
     maxBlocks: 1
     vibration: true
     multitap: true
-    linkCable: false
+    linkCable: true
 SCUS-94378:
   name: "Twisted Metal III (Demo)"
   saveName: "Twisted Metal III (USA) (Demo)"
