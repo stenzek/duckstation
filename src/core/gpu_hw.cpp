@@ -549,6 +549,8 @@ bool GPU_HW::UpdateSettings(const GPUSettings& old_settings, Error* error)
      m_pgxp_depth_buffer != g_gpu_settings.UsingPGXPDepthBuffer() ||
      (features.noperspective_interpolation && g_gpu_settings.gpu_pgxp_enable &&
       g_gpu_settings.gpu_pgxp_color_correction != old_settings.gpu_pgxp_color_correction) ||
+     (features.noperspective_interpolation && g_gpu_settings.gpu_pgxp_enable &&
+      g_gpu_settings.gpu_pgxp_texture_correction != old_settings.gpu_pgxp_texture_correction) ||
      m_allow_sprite_mode != ShouldAllowSpriteMode(m_resolution_scale, g_gpu_settings.gpu_texture_filter,
                                                   g_gpu_settings.gpu_sprite_texture_filter) ||
      (!old_settings.gpu_texture_cache && g_gpu_settings.gpu_texture_cache));
