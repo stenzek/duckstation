@@ -2124,6 +2124,29 @@ Pemetaan Saat Ini: %s</translation>
         <translation>Tidak memindai subfolder.</translation>
     </message>
     <message>
+        <source>This device has no file picker. Do you want to use local storage for your games instead?</source>
+        <comment>game_folders_no_picker</comment>
+        <translation>Perangkat ini tidak memiliki pemilih berkas. Gunakan penyimpanan lokal untuk game Anda?</translation>
+    </message>
+    <message>
+        <source>Use a file manager to copy your games to this folder, then choose Scan For New Games from the menu:
+
+%s
+
+These files are deleted if DuckStation is uninstalled.</source>
+        <comment>game_folders_copy_to_local_storage</comment>
+        <translation>Gunakan pengelola berkas untuk menyalin game ke folder ini, lalu pilih “Pindai Game Baru” dari menu:
+
+%s
+
+Berkas ini akan dihapus jika DuckStation dicopot.</translation>
+    </message>
+    <message>
+        <source>This device has no file picker.</source>
+        <comment>no_file_picker</comment>
+        <translation>Perangkat ini tidak memiliki pemilih berkas.</translation>
+    </message>
+    <message>
         <source>Back</source>
         <comment>game_folders_back</comment>
         <translation>Kembali</translation>
@@ -2152,6 +2175,36 @@ Pemetaan Saat Ini: %s</translation>
         <source>No game folders have been added. Tap the + button to add a folder containing your games.</source>
         <comment>game_folders_empty</comment>
         <translation>Belum ada folder game yang ditambahkan. Ketuk tombol + untuk menambahkan folder yang berisi game Anda.</translation>
+    </message>
+    <message>
+        <source>Local Storage</source>
+        <comment>game_folders_tab_local_storage</comment>
+        <translation>Penyimpanan Lokal</translation>
+    </message>
+    <message>
+        <source>Local storage is for devices that do not support selecting game folders through the system file picker (Storage Access Framework). Games can be copied here with Add Files, or placed in this folder with a file manager or over USB. The folder is created when scanning is turned on. These files are deleted if DuckStation is uninstalled.</source>
+        <comment>local_game_storage_message</comment>
+        <translation>Penyimpanan lokal ditujukan untuk perangkat yang tidak dapat memilih folder game melalui pemilih berkas sistem (Storage Access Framework). Salin game ke sini melalui “Tambah Berkas” atau masukkan ke folder ini melalui pengelola berkas atau USB. Folder dibuat saat pemindaian diaktifkan. Berkas ini akan dihapus jika DuckStation dicopot.</translation>
+    </message>
+    <message>
+        <source>Scan Local Storage</source>
+        <comment>local_game_storage_scan</comment>
+        <translation>Pindai Penyimpanan Lokal</translation>
+    </message>
+    <message>
+        <source>Copies the selected files into local storage. Select a disc image&apos;s .cue file together with its .bin files.</source>
+        <comment>local_game_storage_add_files_summary</comment>
+        <translation>Menyalin berkas yang dipilih ke penyimpanan lokal. Pilih berkas .cue dari citra cakram beserta berkas .bin yang terkait.</translation>
+    </message>
+    <message>
+        <source>No files are in local storage.</source>
+        <comment>local_game_storage_empty</comment>
+        <translation>Tidak ada berkas di penyimpanan lokal.</translation>
+    </message>
+    <message>
+        <source>%s already exists in local storage. Do you want to overwrite it?</source>
+        <comment>local_game_storage_overwrite_confirm</comment>
+        <translation>%s sudah ada di penyimpanan lokal. Timpa berkas tersebut?</translation>
     </message>
     <message>
         <source>Global Settings</source>
@@ -4123,21 +4176,6 @@ Tata letak kontroler layar sentuh Anda juga telah dikonversi. Karena susunan kon
         <translation>Hapus dari Jalur yang Dikecualikan</translation>
     </message>
     <message>
-        <source>Local Game Storage</source>
-        <comment>game_folders_tab_local_storage</comment>
-        <translation>Penyimpanan Game Lokal</translation>
-    </message>
-    <message>
-        <source>Local game storage is for devices that do not support selecting game folders through the system file picker (Storage Access Framework). Games can be copied here with Add Files, or placed in this folder with a file manager or over USB.</source>
-        <comment>local_game_storage_message</comment>
-        <translation>Penyimpanan game lokal ditujukan untuk perangkat yang tidak mendukung pemilihan folder game melalui pemilih berkas sistem (Storage Access Framework). Game dapat disalin ke sini dengan Tambah Berkas, atau ditempatkan di folder ini menggunakan pengelola berkas atau melalui USB.</translation>
-    </message>
-    <message>
-        <source>Scan Local Game Storage</source>
-        <comment>local_game_storage_scan</comment>
-        <translation>Pindai Penyimpanan Game Lokal</translation>
-    </message>
-    <message>
         <source>Searches this folder and its subfolders for games.</source>
         <comment>local_game_storage_scan_summary</comment>
         <translation>Mencari game di folder ini dan subfoldernya.</translation>
@@ -4153,29 +4191,14 @@ Tata letak kontroler layar sentuh Anda juga telah dikonversi. Karena susunan kon
         <translation>Tambah Berkas</translation>
     </message>
     <message>
-        <source>Copies the selected files into local game storage. Select a disc image&apos;s .cue file together with its .bin files.</source>
-        <comment>local_game_storage_add_files_summary</comment>
-        <translation>Menyalin berkas yang dipilih ke penyimpanan game lokal. Pilih berkas .cue dari citra cakram beserta berkas .bin-nya.</translation>
-    </message>
-    <message>
         <source>Files</source>
         <comment>local_game_storage_files</comment>
         <translation>Berkas</translation>
     </message>
     <message>
-        <source>No files are in local game storage.</source>
-        <comment>local_game_storage_empty</comment>
-        <translation>Tidak ada berkas di penyimpanan game lokal.</translation>
-    </message>
-    <message>
         <source>Copying %1$s (%2$d of %3$d)…</source>
         <comment>local_game_storage_copying</comment>
         <translation>Menyalin %1$s (%2$d dari %3$d)…</translation>
-    </message>
-    <message>
-        <source>%s already exists in local game storage. Do you want to overwrite it?</source>
-        <comment>local_game_storage_overwrite_confirm</comment>
-        <translation>%s sudah ada di penyimpanan game lokal. Apakah Anda ingin menimpanya?</translation>
     </message>
     <message>
         <source>More file actions</source>
@@ -4236,6 +4259,16 @@ Tata letak kontroler layar sentuh Anda juga telah dikonversi. Karena susunan kon
         <source>Shows the title of each game below its cover in the grid view.</source>
         <comment>settings_summary_show_grid_captions</comment>
         <translation>Menampilkan judul setiap game di bawah sampulnya dalam tampilan kisi.</translation>
+    </message>
+    <message>
+        <source>Show Start File Button</source>
+        <comment>settings_show_start_file_button</comment>
+        <translation>Tampilkan Tombol “Jalankan File”</translation>
+    </message>
+    <message>
+        <source>Shows a floating button over the game list for starting a file. Start File is always available in the menu.</source>
+        <comment>settings_summary_show_start_file_button</comment>
+        <translation>Menampilkan tombol mengambang di atas daftar game untuk menjalankan berkas. “Jalankan File” selalu tersedia di menu.</translation>
     </message>
     <message>
         <source>Show Localized Titles</source>
@@ -6832,6 +6865,32 @@ Game dengan beberapa trek dalam format bin memerlukan lembar cue (.cue) agar dap
         <translation>Perender, resolusi, tampilan, dan tangkapan layar</translation>
     </message>
     <message>
+        <source>Games kept in local storage</source>
+        <comment>game_folders_tab_local_storage_summary</comment>
+        <translation>Game di penyimpanan lokal</translation>
+    </message>
+    <message>
+        <source>This device has no file picker. To add a BIOS image, make sure Use Local Storage is turned on in the BIOS settings, then use a file manager to copy the image to:
+
+%s</source>
+        <comment>bios_no_picker</comment>
+        <translation>Perangkat ini tidak memiliki pemilih berkas. Untuk menambahkan citra BIOS, aktifkan “Gunakan Penyimpanan Lokal” di pengaturan BIOS, lalu salin citra dengan pengelola berkas ke:
+
+%s</translation>
+    </message>
+    <message>
+        <source>Use Local Storage</source>
+        <comment>bios_use_local_storage</comment>
+        <translation>Gunakan Penyimpanan Lokal</translation>
+    </message>
+    <message>
+        <source>Keeps BIOS images in local storage, which file managers can access. These files are deleted if DuckStation is uninstalled.
+%s</source>
+        <comment>bios_use_local_storage_summary</comment>
+        <translation>Menyimpan citra BIOS di penyimpanan lokal yang dapat diakses pengelola berkas. Berkas ini akan dihapus jika DuckStation dicopot.
+%s</translation>
+    </message>
+    <message>
         <source>Frame Rate</source>
         <comment>settings_frame_rate</comment>
         <translation>Kecepatan Bingkai</translation>
@@ -7628,11 +7687,6 @@ ${serial}: Nomor seri game.</translation>
         <source>Paths left out of the game list</source>
         <comment>game_folders_tab_excluded_summary</comment>
         <translation>Jalur yang dikecualikan dari daftar game</translation>
-    </message>
-    <message>
-        <source>Games stored in the app&apos;s own storage</source>
-        <comment>game_folders_tab_local_storage_summary</comment>
-        <translation>Game yang disimpan di penyimpanan milik aplikasi</translation>
     </message>
     <message>
         <source>Install BIOS</source>
@@ -9464,26 +9518,6 @@ Anda dapat memperbarui DuckStation secara manual dengan mengunduh ulang rilis te
         <translation>Telusuri...</translation>
     </message>
     <message>
-        <source>Parallel Port</source>
-        <translation>Port Paralel</translation>
-    </message>
-    <message>
-        <source>Device Type:</source>
-        <translation>Tipe Perangkat:</translation>
-    </message>
-    <message>
-        <source>Image Path:</source>
-        <translation>Lokasi Image:</translation>
-    </message>
-    <message>
-        <source>Cartridge Switch On</source>
-        <translation>Nyalakan Sakelar Kartrid</translation>
-    </message>
-    <message>
-        <source>Allow Image Writes</source>
-        <translation>Izinkan Penulisan Citra</translation>
-    </message>
-    <message>
         <source>Options</source>
         <translation>Pengaturan</translation>
     </message>
@@ -9510,42 +9544,6 @@ Anda dapat memperbarui DuckStation secara manual dengan mengunduh ulang rilis te
     <message>
         <source>Installs a new BIOS image into the emulator&apos;s BIOS directory.</source>
         <translation>Menginstal citra BIOS baru ke direktori BIOS emulator.</translation>
-    </message>
-    <message>
-        <source>Device Type</source>
-        <translation>Jenis Perangkat</translation>
-    </message>
-    <message>
-        <source>None</source>
-        <translation>Tidak Ada</translation>
-    </message>
-    <message>
-        <source>Simulates a device plugged into the console&apos;s parallel port. Usually these are flash cartridges, and require some sort of image dump to function.</source>
-        <translation>Mensimulasikan perangkat yang terpasang ke port paralel konsol. Biasanya berupa kartrid flash dan memerlukan dump citra agar berfungsi.</translation>
-    </message>
-    <message>
-        <source>Image Path</source>
-        <translation>Lokasi Image</translation>
-    </message>
-    <message>
-        <source>Empty</source>
-        <translation>Kosong</translation>
-    </message>
-    <message>
-        <source>Sets the path to the image used for flash cartridges.</source>
-        <translation>Menetapkan jalur ke citra yang digunakan untuk kartrid flash.</translation>
-    </message>
-    <message>
-        <source>Checked</source>
-        <translation>Dicentang</translation>
-    </message>
-    <message>
-        <source>Simulates the position of the switch on the cartridge. Most cartridges require the switch to be on for it to activate on startup.</source>
-        <translation>Mensimulasikan posisi sakelar pada kartrid. Sebagian besar kartrid memerlukan sakelar menyala agar aktif saat mulai.</translation>
-    </message>
-    <message>
-        <source>Stores any images made to the cartridge&apos;s flash storage back to the host&apos;s file system. &lt;strong&gt;This will overwrite your cartridge dump,&lt;/strong&gt; you should ensure you have a backup first.</source>
-        <translation>Menyimpan citra yang dibuat ke penyimpanan flash kartrid kembali ke sistem berkas host. &lt;strong&gt;Ini akan menimpa dump kartrid Anda,&lt;/strong&gt; jadi pastikan Anda memiliki cadangan terlebih dahulu.</translation>
     </message>
     <message>
         <source>Logs BIOS calls to printf(). Not all games contain debugging messages.</source>
@@ -9594,10 +9592,6 @@ Anda dapat memperbarui DuckStation secara manual dengan mengunduh ulang rilis te
     <message>
         <source>%1 (Missing)</source>
         <translation>%1 (Hilang)</translation>
-    </message>
-    <message>
-        <source>Select PIO Image</source>
-        <translation>Pilih Image PIO</translation>
     </message>
     <message>
         <source>Unchecked</source>
@@ -12612,10 +12606,6 @@ Berkas ini dapat berukuran beberapa gigabita, jadi perhatikan keausan SSD.</tran
         <translation>Ekspor Memori Bersama</translation>
     </message>
     <message>
-        <source>Redirect SIO to TTY</source>
-        <translation>Alihkan SIO ke TTY</translation>
-    </message>
-    <message>
         <source>Enable PCDrv</source>
         <translation>Aktifkan PCDrv</translation>
     </message>
@@ -14930,6 +14920,10 @@ Silakan periksa nama pengguna dan kata sandi Anda, lalu coba lagi.</translation>
         <translation>Tampilkan Statistik Latensi</translation>
     </message>
     <message>
+        <source>Show SIO Statistics</source>
+        <translation>Tampilkan Statistik SIO</translation>
+    </message>
+    <message>
         <source>Shows a background image or shader when a game isn&apos;t running. Backgrounds are located in resources/fullscreenui/backgrounds in the data directory.</source>
         <translation>Menampilkan gambar latar belakang atau shader saat game tidak berjalan. Latar belakang berada di resources/fullscreenui/backgrounds dalam direktori data.</translation>
     </message>
@@ -14948,6 +14942,10 @@ Silakan periksa nama pengguna dan kata sandi Anda, lalu coba lagi.</translation>
     <message>
         <source>Shows persistent icons when turbo is active or when paused.</source>
         <translation>Menampilkan ikon tetap saat turbo aktif atau saat dijeda.</translation>
+    </message>
+    <message>
+        <source>Shows serial port transfer rates in the top-right corner of the display. Link cable connections also show the emulated latency and time spent waiting for the other system.</source>
+        <translation>Menampilkan laju transfer port serial di sudut kanan atas layar. Sambungan melalui kabel Link juga menampilkan latensi yang diemulasikan dan waktu yang dihabiskan untuk menunggu sistem lain.</translation>
     </message>
     <message>
         <source>Shows the current rendering resolution of the system in the top-right corner of the display.</source>
@@ -18137,6 +18135,10 @@ Apakah Anda yakin ingin melanjutkan?</translation>
         <translation>Bias Kedalaman PGXP</translation>
     </message>
     <message>
+        <source>Link Cable Maximum Latency</source>
+        <translation>Latensi Maksimum Kabel Link</translation>
+    </message>
+    <message>
         <source>Verifying Image</source>
         <translation>Memverifikasi Citra</translation>
     </message>
@@ -18726,14 +18728,6 @@ Pemindaian rekursif akan membuat proses pencarian menjadi lebih lama, namun dapa
         <translation>Menambah kapasitas RAM video saat diaktifkan.</translation>
     </message>
     <message>
-        <source>%1% Overclock</source>
-        <translation>Overclock %1%</translation>
-    </message>
-    <message>
-        <source>Overclocks the emulated CPU when enabled, unless an overclock is already set.</source>
-        <translation>Menaikkan kecepatan clock CPU yang diemulasikan saat diaktifkan, kecuali overclock sudah diatur.</translation>
-    </message>
-    <message>
         <source>Enables PGXP Projection Precision</source>
         <translation>Mengaktifkan Pemeliharaan Presisi Proyeksi PGXP</translation>
     </message>
@@ -18796,6 +18790,14 @@ Pemindaian rekursif akan membuat proses pencarian menjadi lebih lama, namun dapa
     <message>
         <source>This patch is enabled automatically when it is needed.</source>
         <translation>Patch ini diaktifkan secara otomatis saat diperlukan.</translation>
+    </message>
+    <message>
+        <source>At Least %1% Overclock</source>
+        <translation>Frekuensi CPU Minimal %1%</translation>
+    </message>
+    <message>
+        <source>Overclocks the emulated CPU when enabled. Your settings or other patches can raise it further.</source>
+        <translation>Menaikkan frekuensi CPU yang diemulasikan saat diaktifkan. Pengaturan atau patch lainnya dapat menaikkan frekuensi lebih jauh.</translation>
     </message>
     <message>
         <source>No description provided.</source>
@@ -21464,6 +21466,129 @@ Shift-klik untuk menetapkan beberapa penetapan.</translation>
     </message>
 </context>
 <context>
+    <name>LinkExpansionSettingsWidget</name>
+    <message>
+        <source>Serial Port</source>
+        <translation>Port Serial</translation>
+    </message>
+    <message>
+        <source>Device Type:</source>
+        <translation>Jenis Perangkat:</translation>
+    </message>
+    <message>
+        <source>Address:</source>
+        <translation>Alamat:</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>Port:</translation>
+    </message>
+    <message>
+        <source>Server Latency:</source>
+        <translation>Latensi Server:</translation>
+    </message>
+    <message>
+        <source>Parallel Port</source>
+        <translation>Port Paralel</translation>
+    </message>
+    <message>
+        <source>Image Path:</source>
+        <translation>Lokasi Citra:</translation>
+    </message>
+    <message>
+        <source>Browse...</source>
+        <translation>Telusuri...</translation>
+    </message>
+    <message>
+        <source>Cartridge Switch On</source>
+        <translation>Sakelar Kartrid Aktif</translation>
+    </message>
+    <message>
+        <source>Allow Image Writes</source>
+        <translation>Izinkan Penulisan ke Citra</translation>
+    </message>
+    <message>
+        <source>%1 µs (Default)</source>
+        <translation>%1 µs (Bawaan)</translation>
+    </message>
+    <message>
+        <source>Serial Port Device Type</source>
+        <translation>Jenis Perangkat Port Serial</translation>
+    </message>
+    <message>
+        <source>On Demand</source>
+        <translation>Sesuai Permintaan</translation>
+    </message>
+    <message>
+        <source>Connects a link cable to another instance of DuckStation for two-player games, with this instance as either the server or the client. On Demand leaves the port unconnected until a session is started from the Tools menu. The loopback plug connects the port to itself, which is only useful for testing. TTY Console writes any text sent to the port to the log. Raw TCP Server connects the port to any program which can open a TCP connection, such as a terminal.</source>
+        <translation>Menyambungkan dua instans DuckStation melalui kabel Link untuk permainan dua pemain. Instans ini berfungsi sebagai server atau klien. Pada mode “Sesuai Permintaan”, port tetap tidak tersambung hingga sesi dimulai dari menu Peralatan. Konektor loopback menyambungkan keluaran port ke masukan port yang sama dan hanya digunakan untuk pengujian. Konsol TTY mencatat teks yang dikirim ke port ke dalam log. Server TCP mentah menyambungkan port ke program apa pun yang dapat membuka sambungan TCP, seperti terminal.</translation>
+    </message>
+    <message>
+        <source>Serial Port Address</source>
+        <translation>Alamat Port Serial</translation>
+    </message>
+    <message>
+        <source>The address the server listens on, or the client connects to. There is no password, so anyone who can reach the server&apos;s address can connect to it.</source>
+        <translation>Alamat tempat server menunggu sambungan atau tujuan sambungan klien. Tidak ada kata sandi, sehingga siapa saja yang dapat menjangkau alamat server dapat tersambung.</translation>
+    </message>
+    <message>
+        <source>Link Cable Server Latency</source>
+        <translation>Latensi Server Kabel Link</translation>
+    </message>
+    <message>
+        <source>%1 µs</source>
+        <translation>%1 µs</translation>
+    </message>
+    <message>
+        <source>How long data takes to cross the cable. Increase it if emulation slows down while connected over a network. Higher values can lower the frame rate of some games, so games which are known to need a lower value will use that instead. Only the server&apos;s setting is used, and it can be changed while connected.</source>
+        <translation>Waktu yang diperlukan data untuk melewati kabel. Naikkan nilainya jika emulasi melambat saat tersambung lewat jaringan. Nilai yang lebih tinggi dapat menurunkan laju bingkai pada beberapa game. Game yang diketahui memerlukan nilai lebih rendah akan menggunakan nilai tersebut. Hanya pengaturan server yang digunakan dan nilainya dapat diubah saat tersambung.</translation>
+    </message>
+    <message>
+        <source>Device Type</source>
+        <translation>Jenis Perangkat</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>Tidak Ada</translation>
+    </message>
+    <message>
+        <source>Simulates a device plugged into the console&apos;s parallel port. Usually these are flash cartridges, and require some sort of image dump to function.</source>
+        <translation>Mengemulasikan perangkat yang terpasang pada port paralel konsol. Perangkat ini biasanya berupa kartrid flash yang memerlukan citra hasil salinan isi kartrid agar berfungsi.</translation>
+    </message>
+    <message>
+        <source>Image Path</source>
+        <translation>Lokasi Citra</translation>
+    </message>
+    <message>
+        <source>Empty</source>
+        <translation>Kosong</translation>
+    </message>
+    <message>
+        <source>Sets the path to the image used for flash cartridges.</source>
+        <translation>Menentukan lokasi citra yang digunakan untuk kartrid flash.</translation>
+    </message>
+    <message>
+        <source>Checked</source>
+        <translation>Dicentang</translation>
+    </message>
+    <message>
+        <source>Simulates the position of the switch on the cartridge. Most cartridges require the switch to be on for it to activate on startup.</source>
+        <translation>Menirukan posisi sakelar pada kartrid. Pada kebanyakan kartrid, sakelar harus berada dalam posisi aktif agar kartrid berfungsi saat konsol dinyalakan.</translation>
+    </message>
+    <message>
+        <source>Unchecked</source>
+        <translation>Tidak Dicentang</translation>
+    </message>
+    <message>
+        <source>Stores any images made to the cartridge&apos;s flash storage back to the host&apos;s file system. &lt;strong&gt;This will overwrite your cartridge dump,&lt;/strong&gt; you should ensure you have a backup first.</source>
+        <translation>Menyimpan perubahan pada memori flash kartrid ke sistem berkas komputer. &lt;strong&gt;Tindakan ini akan menimpa citra kartrid Anda.&lt;/strong&gt; Buat salinan cadangan terlebih dahulu.</translation>
+    </message>
+    <message>
+        <source>Select PIO Image</source>
+        <translation>Pilih Citra PIO</translation>
+    </message>
+</context>
+<context>
     <name>LogWidget</name>
     <message>
         <source>Dropped %1 log messages, please use file or system console logging.
@@ -21943,6 +22068,22 @@ Shift-klik untuk menetapkan beberapa penetapan.</translation>
         <translation>Mengonfigurasi opsi lanjutan untuk aplikasi.</translation>
     </message>
     <message>
+        <source>Connects the serial port to another instance of DuckStation.</source>
+        <translation>Menyambungkan port serial ke instans DuckStation lain.</translation>
+    </message>
+    <message>
+        <source>&amp;Link Cable</source>
+        <translation>Kabel &amp;Link</translation>
+    </message>
+    <message>
+        <source>Link &amp;&amp; E&amp;xpansion</source>
+        <translation>Sambu&amp;ngan &amp;&amp; Ekspansi</translation>
+    </message>
+    <message>
+        <source>Configures devices connected to the console&apos;s expansion ports.</source>
+        <translation>Mengatur perangkat yang tersambung ke port ekspansi konsol.</translation>
+    </message>
+    <message>
         <source>&amp;Folders</source>
         <translation>&amp;Folder</translation>
     </message>
@@ -21985,6 +22126,10 @@ Shift-klik untuk menetapkan beberapa penetapan.</translation>
     <message>
         <source>Enable &amp;Safe Mode</source>
         <translation>Aktifkan Mode &amp;Aman</translation>
+    </message>
+    <message>
+        <source>Show SIO State</source>
+        <translation>Tampilkan Status SIO</translation>
     </message>
     <message>
         <source>Takes a screenshot of the current content.</source>
@@ -22153,6 +22298,38 @@ Shift-klik untuk menetapkan beberapa penetapan.</translation>
     <message>
         <source>Invalidates the cache of available replacement textures.</source>
         <translation>Membatalkan cache pengganti tekstur yang tersedia.</translation>
+    </message>
+    <message>
+        <source>Start &amp;Server</source>
+        <translation>Mulai &amp;Server</translation>
+    </message>
+    <message>
+        <source>Waits for another instance to connect, using the address and port from the settings.</source>
+        <translation>Menunggu sambungan dari instans lain pada alamat dan port yang ditentukan di pengaturan.</translation>
+    </message>
+    <message>
+        <source>&amp;Connect to Server...</source>
+        <translation>Sambungkan &amp;ke Server...</translation>
+    </message>
+    <message>
+        <source>Connects to another instance which has started a server.</source>
+        <translation>Menyambung ke instans lain yang telah memulai server.</translation>
+    </message>
+    <message>
+        <source>Start &amp;Raw TCP Server</source>
+        <translation>Mulai Server TCP &amp;Mentah</translation>
+    </message>
+    <message>
+        <source>Connects the serial port to a terminal program, using the address and port from the settings.</source>
+        <translation>Menyambungkan port serial ke program terminal dengan alamat dan port yang ditentukan di pengaturan.</translation>
+    </message>
+    <message>
+        <source>&amp;Disconnect</source>
+        <translation>&amp;Putuskan Sambungan</translation>
+    </message>
+    <message>
+        <source>Ends the current link cable session.</source>
+        <translation>Mengakhiri sesi kabel Link yang sedang berlangsung.</translation>
     </message>
     <message>
         <source>Saves the emulated GPU commands to a file that can be later replayed.</source>
@@ -22637,6 +22814,18 @@ Shift-klik untuk menetapkan beberapa penetapan.</translation>
     <message>
         <source>Reset Play Time</source>
         <translation>Reset Waktu Total Bermain</translation>
+    </message>
+    <message>
+        <source>Connect Link Cable</source>
+        <translation>Sambungkan Kabel Link</translation>
+    </message>
+    <message>
+        <source>Server address and port:</source>
+        <translation>Alamat dan port server:</translation>
+    </message>
+    <message>
+        <source>&apos;%1&apos; is not a valid address.</source>
+        <translation>“%1” bukan alamat yang valid.</translation>
     </message>
     <message>
         <source>Default Boot</source>
@@ -24594,6 +24783,10 @@ Kesalahan: {1}</translation>
         <translation>Tampilkan Masukan Kontroler</translation>
     </message>
     <message>
+        <source>Show SIO Statistics</source>
+        <translation>Tampilkan Statistik SIO</translation>
+    </message>
+    <message>
         <source>Show Settings</source>
         <translation>Tampilkan Pengaturan</translation>
     </message>
@@ -24704,6 +24897,10 @@ Kesalahan: {1}</translation>
     <message>
         <source>Shows information about input and audio latency in the top-right corner of the display.</source>
         <translation>Menampilkan informasi tentang latensi masukan dan audio di sudut kanan atas tampilan.</translation>
+    </message>
+    <message>
+        <source>Shows serial port transfer rates in the top-right corner of the display. Link cable connections also show the emulated latency and time spent waiting for the other system.</source>
+        <translation>Menampilkan laju transfer port serial di sudut kanan atas layar. Sambungan melalui kabel Link juga menampilkan latensi yang diemulasikan dan waktu yang dihabiskan untuk menunggu sistem lain.</translation>
     </message>
     <message>
         <source>Shows the history of frame rendering times as a graph in the top-right corner of the display.</source>
@@ -25630,6 +25827,111 @@ Apakah Anda ingin memperbarui pintasan agar mengarah ke lokasi saat ini?</transl
     <message>
         <source>SDL-{0}/{1}{2}{3}</source>
         <translation>SDL-{0}/{1}{2}{3}</translation>
+    </message>
+</context>
+<context>
+    <name>SIO</name>
+    <message>
+        <source>The system was reset.</source>
+        <translation>Sistem telah direset.</translation>
+    </message>
+    <message>
+        <source>The connection was closed.</source>
+        <translation>Sambungan ditutup.</translation>
+    </message>
+    <message>
+        <source>A save state was loaded.</source>
+        <translation>Save state telah dimuat.</translation>
+    </message>
+    <message>
+        <source>Raw TCP Server Failed</source>
+        <translation>Server TCP Mentah Gagal Dimulai</translation>
+    </message>
+    <message>
+        <source>Link Cable Setup Failed</source>
+        <translation>Penyiapan Kabel Link Gagal</translation>
+    </message>
+    <message>
+        <source>Raw TCP Server Started</source>
+        <translation>Server TCP Mentah Dimulai</translation>
+    </message>
+    <message>
+        <source>Link Cable Server Started</source>
+        <translation>Server Kabel Link Dimulai</translation>
+    </message>
+    <message>
+        <source>Waiting for a connection on {}:{}.</source>
+        <translation>Menunggu sambungan di {}:{}.</translation>
+    </message>
+    <message>
+        <source>Connecting Link Cable</source>
+        <translation>Menyambungkan Kabel Link</translation>
+    </message>
+    <message>
+        <source>Connecting to {}:{}...</source>
+        <translation>Menyambung ke {}:{}...</translation>
+    </message>
+    <message>
+        <source>Link Cable Connected</source>
+        <translation>Kabel Link Tersambung</translation>
+    </message>
+    <message>
+        <source>{} µs latency</source>
+        <translation>Latensi {} µs</translation>
+    </message>
+    <message>
+        <source>Link Cable Disconnected</source>
+        <translation>Kabel Link Terputus</translation>
+    </message>
+    <message>
+        <source>Raw TCP Client Disconnected</source>
+        <translation>Klien TCP Mentah Terputus</translation>
+    </message>
+    <message>
+        <source>Link Cable Connection Failed</source>
+        <translation>Sambungan Kabel Link Gagal</translation>
+    </message>
+    <message>
+        <source>Could not connect to {}:{}, still trying.
+{}</source>
+        <translation>Tidak dapat menyambung ke {}:{}. Masih mencoba menyambung.
+{}</translation>
+    </message>
+    <message>
+        <source>Raw TCP Client Connected</source>
+        <translation>Klien TCP Mentah Tersambung</translation>
+    </message>
+    <message>
+        <source>The serial port is now connected to the client.</source>
+        <translation>Port serial kini tersambung ke klien.</translation>
+    </message>
+    <message>
+        <source>The client closed the connection.</source>
+        <translation>Klien menutup sambungan.</translation>
+    </message>
+    <message>
+        <source>Link Cable Error</source>
+        <translation>Kesalahan Kabel Link</translation>
+    </message>
+    <message>
+        <source>Unexpected data received, is the other player using the same version?</source>
+        <translation>Menerima data yang tidak terduga. Apakah pemain lain menggunakan versi yang sama?</translation>
+    </message>
+    <message>
+        <source>Too much data was received.</source>
+        <translation>Terlalu banyak data diterima.</translation>
+    </message>
+    <message>
+        <source>The connection to the other player was lost.</source>
+        <translation>Sambungan ke pemain lain terputus.</translation>
+    </message>
+    <message>
+        <source>Waiting For Link Cable</source>
+        <translation>Menunggu Sistem Lain</translation>
+    </message>
+    <message>
+        <source>The other player is paused or not responding.</source>
+        <translation>Pemain lain menjeda permainan atau tidak merespons.</translation>
     </message>
 </context>
 <context>
@@ -26729,6 +27031,36 @@ Apakah Anda ingin membuat direktori ini?</translation>
         <translation>Kartrid Xplorer/Xploder</translation>
     </message>
     <message>
+        <source>On Demand</source>
+        <comment>SIOLinkMode</comment>
+        <translation>Sesuai Permintaan</translation>
+    </message>
+    <message>
+        <source>Loopback Plug</source>
+        <comment>SIOLinkMode</comment>
+        <translation>Konektor Loopback</translation>
+    </message>
+    <message>
+        <source>TTY Console</source>
+        <comment>SIOLinkMode</comment>
+        <translation>Konsol TTY</translation>
+    </message>
+    <message>
+        <source>Link Cable (Server)</source>
+        <comment>SIOLinkMode</comment>
+        <translation>Kabel Link (Server)</translation>
+    </message>
+    <message>
+        <source>Link Cable (Client)</source>
+        <comment>SIOLinkMode</comment>
+        <translation>Kabel Link (Klien)</translation>
+    </message>
+    <message>
+        <source>Raw TCP Server</source>
+        <comment>SIOLinkMode</comment>
+        <translation>Server TCP Mentah</translation>
+    </message>
+    <message>
         <source>Null (No Output)</source>
         <comment>AudioBackend</comment>
         <translation>Null (Tanpa Keluaran)</translation>
@@ -26841,6 +27173,10 @@ Apakah Anda ingin membuat direktori ini?</translation>
         <translation>BIOS</translation>
     </message>
     <message>
+        <source>&lt;strong&gt;BIOS Settings&lt;/strong&gt;&lt;hr&gt;These options control which BIOS image is used.&lt;br&gt;&lt;br&gt;Mouse over an option for additional information, and Shift+Wheel to scroll this panel.</source>
+        <translation>&lt;strong&gt;Pengaturan BIOS&lt;/strong&gt;&lt;hr&gt;Opsi ini menentukan citra BIOS yang digunakan.&lt;br&gt;&lt;br&gt;Arahkan penunjuk ke opsi untuk melihat informasi tambahan. Tahan Shift sambil memutar roda tetikus untuk menggulir panel ini.</translation>
+    </message>
+    <message>
         <source>Emulation</source>
         <translation>Emulasi</translation>
     </message>
@@ -26897,10 +27233,6 @@ Apakah Anda ingin membuat direktori ini?</translation>
         <translation>&lt;strong&gt;Pengaturan Antarmuka&lt;/strong&gt;&lt;hr&gt;Opsi ini mengontrol tampilan dan perilaku emulator.&lt;br&gt;&lt;br&gt;Arahkan mouse ke opsi untuk informasi tambahan, dan gunakan Shift+Roda untuk menggulir panel ini.</translation>
     </message>
     <message>
-        <source>&lt;strong&gt;BIOS Settings&lt;/strong&gt;&lt;hr&gt;These options control which BIOS and expansion port is used.&lt;br&gt;&lt;br&gt;Mouse over an option for additional information, and Shift+Wheel to scroll this panel.</source>
-        <translation>&lt;strong&gt;Pengaturan BIOS&lt;/strong&gt;&lt;hr&gt;Opsi ini mengontrol BIOS dan port ekspansi yang digunakan.&lt;br&gt;&lt;br&gt;Arahkan mouse ke opsi untuk informasi tambahan, dan gunakan Shift+Roda untuk menggulir panel ini.</translation>
-    </message>
-    <message>
         <source>Console</source>
         <translation>Konsol</translation>
     </message>
@@ -26948,6 +27280,14 @@ Apakah Anda ingin membuat direktori ini?</translation>
     <message>
         <source>&lt;strong&gt;Audio Settings&lt;/strong&gt;&lt;hr&gt;These options control the audio output of the console. Mouse over an option for additional information.</source>
         <translation>&lt;strong&gt;Pengaturan Audio&lt;/strong&gt;&lt;hr&gt;Opsi ini mengontrol keluaran audio konsol. Arahkan mouse ke opsi untuk informasi tambahan.</translation>
+    </message>
+    <message>
+        <source>Link &amp; Expansion</source>
+        <translation>Sambungan dan Ekspansi</translation>
+    </message>
+    <message>
+        <source>&lt;strong&gt;Link &amp;amp; Expansion Settings&lt;/strong&gt;&lt;hr&gt;These options control what is connected to the console&apos;s serial and parallel ports.&lt;br&gt;&lt;br&gt;Mouse over an option for additional information, and Shift+Wheel to scroll this panel.</source>
+        <translation>&lt;strong&gt;Pengaturan Sambungan dan Ekspansi&lt;/strong&gt;&lt;hr&gt;Opsi ini menentukan perangkat yang terhubung ke port serial dan paralel konsol.&lt;br&gt;&lt;br&gt;Arahkan penunjuk ke opsi untuk melihat informasi tambahan. Tahan Shift sambil memutar roda tetikus untuk menggulir panel ini.</translation>
     </message>
     <message>
         <source>Folders</source>

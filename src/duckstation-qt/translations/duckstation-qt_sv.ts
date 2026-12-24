@@ -3892,6 +3892,29 @@ Pekskärmskontrollens layout har också konverterats. Den nya kontrollen har en 
         <translation>Lägg till spelmapp</translation>
     </message>
     <message>
+        <source>This device has no file picker. Do you want to use local storage for your games instead?</source>
+        <comment>game_folders_no_picker</comment>
+        <translation>Den här enheten saknar filväljare. Vill du använda lokal lagring för dina spel i stället?</translation>
+    </message>
+    <message>
+        <source>Use a file manager to copy your games to this folder, then choose Scan For New Games from the menu:
+
+%s
+
+These files are deleted if DuckStation is uninstalled.</source>
+        <comment>game_folders_copy_to_local_storage</comment>
+        <translation>Kopiera dina spel till den här mappen med en filhanterare och välj sedan ”Sök efter nya spel” på menyn:
+
+%s
+
+Filerna tas bort om DuckStation avinstalleras.</translation>
+    </message>
+    <message>
+        <source>This device has no file picker.</source>
+        <comment>no_file_picker</comment>
+        <translation>Den här enheten saknar filväljare.</translation>
+    </message>
+    <message>
         <source>Game Folders</source>
         <comment>game_folders_tab_folders</comment>
         <translation>Spelmappar</translation>
@@ -3917,6 +3940,36 @@ Pekskärmskontrollens layout har också konverterats. Den nya kontrollen har en 
         <translation>Ta bort från undantagna sökvägar</translation>
     </message>
     <message>
+        <source>Local Storage</source>
+        <comment>game_folders_tab_local_storage</comment>
+        <translation>Lokal lagring</translation>
+    </message>
+    <message>
+        <source>Local storage is for devices that do not support selecting game folders through the system file picker (Storage Access Framework). Games can be copied here with Add Files, or placed in this folder with a file manager or over USB. The folder is created when scanning is turned on. These files are deleted if DuckStation is uninstalled.</source>
+        <comment>local_game_storage_message</comment>
+        <translation>Lokal lagring är avsedd för enheter där spelmappar inte kan väljas med systemets filväljare (Storage Access Framework). Kopiera spel hit med ”Lägg till filer” eller lägg dem i mappen via en filhanterare eller USB. Mappen skapas när sökning aktiveras. Filerna tas bort om DuckStation avinstalleras.</translation>
+    </message>
+    <message>
+        <source>Scan Local Storage</source>
+        <comment>local_game_storage_scan</comment>
+        <translation>Sök efter spel i lokal lagring</translation>
+    </message>
+    <message>
+        <source>Copies the selected files into local storage. Select a disc image&apos;s .cue file together with its .bin files.</source>
+        <comment>local_game_storage_add_files_summary</comment>
+        <translation>Kopierar de valda filerna till lokal lagring. Välj skivavbildningens .cue-fil tillsammans med dess .bin-filer.</translation>
+    </message>
+    <message>
+        <source>No files are in local storage.</source>
+        <comment>local_game_storage_empty</comment>
+        <translation>Det finns inga filer i den lokala lagringen.</translation>
+    </message>
+    <message>
+        <source>%s already exists in local storage. Do you want to overwrite it?</source>
+        <comment>local_game_storage_overwrite_confirm</comment>
+        <translation>%s finns redan i den lokala lagringen. Vill du skriva över filen?</translation>
+    </message>
+    <message>
         <source>Surround Decoding</source>
         <comment>settings_category_audio_surround</comment>
         <translation>Surroundavkodning</translation>
@@ -3930,6 +3983,16 @@ Pekskärmskontrollens layout har också konverterats. Den nya kontrollen har en 
         <source>Game Display</source>
         <comment>settings_category_game_display</comment>
         <translation>Spelskärm</translation>
+    </message>
+    <message>
+        <source>Show Start File Button</source>
+        <comment>settings_show_start_file_button</comment>
+        <translation>Visa knappen ”Starta fil”</translation>
+    </message>
+    <message>
+        <source>Shows a floating button over the game list for starting a file. Start File is always available in the menu.</source>
+        <comment>settings_summary_show_start_file_button</comment>
+        <translation>Visar en flytande knapp över spellistan för att starta en fil. ”Starta fil” finns alltid på menyn.</translation>
     </message>
     <message>
         <source>Basic Rendering</source>
@@ -6345,6 +6408,32 @@ Databasfusk läses fortfarande in och finns kvar om du inte avmarkerar alternati
         <translation>Renderare, upplösning, visning och skärmbilder</translation>
     </message>
     <message>
+        <source>Games kept in local storage</source>
+        <comment>game_folders_tab_local_storage_summary</comment>
+        <translation>Spel i lokal lagring</translation>
+    </message>
+    <message>
+        <source>This device has no file picker. To add a BIOS image, make sure Use Local Storage is turned on in the BIOS settings, then use a file manager to copy the image to:
+
+%s</source>
+        <comment>bios_no_picker</comment>
+        <translation>Den här enheten saknar filväljare. För att lägga till en BIOS-avbildning, aktivera ”Använd lokal lagring” i BIOS-inställningarna och kopiera sedan avbildningen med en filhanterare till:
+
+%s</translation>
+    </message>
+    <message>
+        <source>Use Local Storage</source>
+        <comment>bios_use_local_storage</comment>
+        <translation>Använd lokal lagring</translation>
+    </message>
+    <message>
+        <source>Keeps BIOS images in local storage, which file managers can access. These files are deleted if DuckStation is uninstalled.
+%s</source>
+        <comment>bios_use_local_storage_summary</comment>
+        <translation>Sparar BIOS-avbildningar i lokal lagring som filhanterare kan komma åt. Filerna tas bort om DuckStation avinstalleras.
+%s</translation>
+    </message>
+    <message>
         <source>Frame Rate</source>
         <comment>settings_frame_rate</comment>
         <translation>Bildfrekvens</translation>
@@ -7148,11 +7237,6 @@ ${serial}: Spelets serienummer.</translation>
         <source>Paths left out of the game list</source>
         <comment>game_folders_tab_excluded_summary</comment>
         <translation>Sökvägar som undantas från spellistan</translation>
-    </message>
-    <message>
-        <source>Games stored in the app&apos;s own storage</source>
-        <comment>game_folders_tab_local_storage_summary</comment>
-        <translation>Spel som lagras i appens eget lagringsutrymme</translation>
     </message>
     <message>
         <source>Install BIOS</source>
@@ -8675,21 +8759,6 @@ Spel med flera spår i bin-format kräver en cuesheet (.cue) för att starta.</t
         <translation>Tillämpar ändringar i den visade bildrutebufferten mitt i en bildruta. Krävs för delad skärm i vissa spel, men orsakar bildrivning i andra.</translation>
     </message>
     <message>
-        <source>Local Game Storage</source>
-        <comment>game_folders_tab_local_storage</comment>
-        <translation>Lokalt spellager</translation>
-    </message>
-    <message>
-        <source>Local game storage is for devices that do not support selecting game folders through the system file picker (Storage Access Framework). Games can be copied here with Add Files, or placed in this folder with a file manager or over USB.</source>
-        <comment>local_game_storage_message</comment>
-        <translation>Det lokala spellagret är till för enheter som inte stöder val av spelmappar via systemets filväljare (Storage Access Framework). Spel kan kopieras hit med Lägg till filer eller placeras i mappen med en filhanterare eller via USB.</translation>
-    </message>
-    <message>
-        <source>Scan Local Game Storage</source>
-        <comment>local_game_storage_scan</comment>
-        <translation>Sök igenom lokalt spellager</translation>
-    </message>
-    <message>
         <source>Searches this folder and its subfolders for games.</source>
         <comment>local_game_storage_scan_summary</comment>
         <translation>Söker efter spel i denna mapp och dess undermappar.</translation>
@@ -8705,29 +8774,14 @@ Spel med flera spår i bin-format kräver en cuesheet (.cue) för att starta.</t
         <translation>Lägg till filer</translation>
     </message>
     <message>
-        <source>Copies the selected files into local game storage. Select a disc image&apos;s .cue file together with its .bin files.</source>
-        <comment>local_game_storage_add_files_summary</comment>
-        <translation>Kopierar de valda filerna till det lokala spellagret. Välj skivavbildens .cue-fil tillsammans med dess .bin-filer.</translation>
-    </message>
-    <message>
         <source>Files</source>
         <comment>local_game_storage_files</comment>
         <translation>Filer</translation>
     </message>
     <message>
-        <source>No files are in local game storage.</source>
-        <comment>local_game_storage_empty</comment>
-        <translation>Det finns inga filer i det lokala spellagret.</translation>
-    </message>
-    <message>
         <source>Copying %1$s (%2$d of %3$d)…</source>
         <comment>local_game_storage_copying</comment>
         <translation>Kopierar %1$s (%2$d av %3$d)…</translation>
-    </message>
-    <message>
-        <source>%s already exists in local game storage. Do you want to overwrite it?</source>
-        <comment>local_game_storage_overwrite_confirm</comment>
-        <translation>%s finns redan i det lokala spellagret. Vill du skriva över den?</translation>
     </message>
     <message>
         <source>More file actions</source>
@@ -9501,28 +9555,8 @@ Du kan uppdatera DuckStation manuellt genom att hämta ner den senaste utgåvan 
         <translation>Återställ SPU vid spelstart</translation>
     </message>
     <message>
-        <source>Parallel Port</source>
-        <translation>Parallellport</translation>
-    </message>
-    <message>
         <source>More Options</source>
         <translation>Fler alternativ</translation>
-    </message>
-    <message>
-        <source>Device Type:</source>
-        <translation>Enhetstyp:</translation>
-    </message>
-    <message>
-        <source>Image Path:</source>
-        <translation>Avbildssökväg:</translation>
-    </message>
-    <message>
-        <source>Cartridge Switch On</source>
-        <translation>Cartridge-brytaren på</translation>
-    </message>
-    <message>
-        <source>Allow Image Writes</source>
-        <translation>Tillåt avbildsskrivningar</translation>
     </message>
     <message>
         <source>Unchecked</source>
@@ -9533,48 +9567,12 @@ Du kan uppdatera DuckStation manuellt genom att hämta ner den senaste utgåvan 
         <translation>Loggar BIOS-anrop till printf(). Inte alla spel innehåller felsökningsmeddelanden.</translation>
     </message>
     <message>
-        <source>Device Type</source>
-        <translation>Enhetstyp</translation>
-    </message>
-    <message>
         <source>Refreshes the list of BIOS images that can be selected.</source>
         <translation>Uppdaterar listan över BIOS-avbilder som kan väljas.</translation>
     </message>
     <message>
         <source>Installs a new BIOS image into the emulator&apos;s BIOS directory.</source>
         <translation>Installerar en ny BIOS-avbild i emulatorns BIOS-katalog.</translation>
-    </message>
-    <message>
-        <source>None</source>
-        <translation>Ingen</translation>
-    </message>
-    <message>
-        <source>Simulates a device plugged into the console&apos;s parallel port. Usually these are flash cartridges, and require some sort of image dump to function.</source>
-        <translation>Simulerar en enhet ansluten till konsollens parallellport. Oftast är dessa flash-cartridge och kräver någon form av avbildsdump för att fungera.</translation>
-    </message>
-    <message>
-        <source>Image Path</source>
-        <translation>Avbildssökväg</translation>
-    </message>
-    <message>
-        <source>Empty</source>
-        <translation>Tom</translation>
-    </message>
-    <message>
-        <source>Sets the path to the image used for flash cartridges.</source>
-        <translation>Anger sökvägen till avbilden som används för flash-cartridge.</translation>
-    </message>
-    <message>
-        <source>Checked</source>
-        <translation>Markerat</translation>
-    </message>
-    <message>
-        <source>Simulates the position of the switch on the cartridge. Most cartridges require the switch to be on for it to activate on startup.</source>
-        <translation>Simulerar positionen för brytaren på cartridgen. De flesta cartridge kräver att brytaren är på för att aktivera den vid uppstart.</translation>
-    </message>
-    <message>
-        <source>Stores any images made to the cartridge&apos;s flash storage back to the host&apos;s file system. &lt;strong&gt;This will overwrite your cartridge dump,&lt;/strong&gt; you should ensure you have a backup first.</source>
-        <translation>Lagrar alla avbilder gjorda på cartridgens flash-lagring tillbaka till värdens filsystem. &lt;strong&gt;Detta kommer att skriva över din cartridge-dump,&lt;/strong&gt; du bör försäkra dig om att ha en säkerhetskopia först.</translation>
     </message>
     <message>
         <source>Select BIOS Directory</source>
@@ -9623,10 +9621,6 @@ Du kan uppdatera DuckStation manuellt genom att hämta ner den senaste utgåvan 
     <message>
         <source>%1 (Missing)</source>
         <translation>%1 (saknas)</translation>
-    </message>
-    <message>
-        <source>Select PIO Image</source>
-        <translation>VÄLJ PIO-avbild</translation>
     </message>
     <message>
         <source>Options</source>
@@ -12655,10 +12649,6 @@ Denna fil kan bli flera gigabytes så tänk på diskutrymmet.</translation>
         <translation>Exportera delat minne</translation>
     </message>
     <message>
-        <source>Redirect SIO to TTY</source>
-        <translation>Omdirigera SIO till TTY</translation>
-    </message>
-    <message>
         <source>Enable PCDrv</source>
         <translation>Aktivera PCDrv</translation>
     </message>
@@ -15506,6 +15496,10 @@ Kontrollera ditt användarnamn och lösenord. Försök igen.</translation>
         <translation>Visa latensstatistik</translation>
     </message>
     <message>
+        <source>Show SIO Statistics</source>
+        <translation>Visa SIO-statistik</translation>
+    </message>
+    <message>
         <source>Shows a background image or shader when a game isn&apos;t running. Backgrounds are located in resources/fullscreenui/backgrounds in the data directory.</source>
         <translation>Visar en bakgrundsbild eller shader när ett spel inte är igång. Bakgrunderna finns i resources/fullscreenui/backgrounds i datakatalogen.</translation>
     </message>
@@ -15528,6 +15522,10 @@ Kontrollera ditt användarnamn och lösenord. Försök igen.</translation>
     <message>
         <source>Shows persistent icons when turbo is active or when paused.</source>
         <translation>Visar bestående ikoner när turbo är aktivt eller när pausat.</translation>
+    </message>
+    <message>
+        <source>Shows serial port transfer rates in the top-right corner of the display. Link cable connections also show the emulated latency and time spent waiting for the other system.</source>
+        <translation>Visar serieportens överföringshastigheter längst upp till höger på skärmen. Anslutningar via länkkabel visar även den emulerade fördröjningen och väntetiden på det andra systemet.</translation>
     </message>
     <message>
         <source>Shows the current controller state of the system in the bottom-left corner of the display.</source>
@@ -18097,6 +18095,10 @@ Alla databasfusk kommer fortfarande att läsas in och synas såvida inte du avma
         <translation>Titel</translation>
     </message>
     <message>
+        <source>Link Cable Maximum Latency</source>
+        <translation>Maximal fördröjning för länkkabel</translation>
+    </message>
+    <message>
         <source>Track Count Mismatch: Disc {} vs Database {}</source>
         <translation>Antalet spår stämmer inte: {} på skivan och {} i databasen</translation>
     </message>
@@ -18776,14 +18778,6 @@ Söka igenom den rekursivt tar längre tid men identifierar filer i underkatalog
         <translation>Ökar mängden grafikminne när patchen är aktiverad.</translation>
     </message>
     <message>
-        <source>%1% Overclock</source>
-        <translation>Överklockning till %1 %</translation>
-    </message>
-    <message>
-        <source>Overclocks the emulated CPU when enabled, unless an overclock is already set.</source>
-        <translation>Överklockar den emulerade processorn när patchen är aktiverad, såvida överklockning inte redan har ställts in.</translation>
-    </message>
-    <message>
         <source>Enables PGXP Projection Precision</source>
         <translation>Aktiverar bevarande av PGXP:s projektionsprecision</translation>
     </message>
@@ -18846,6 +18840,14 @@ Söka igenom den rekursivt tar längre tid men identifierar filer i underkatalog
     <message>
         <source>This patch is enabled automatically when it is needed.</source>
         <translation>Den här patchen aktiveras automatiskt vid behov.</translation>
+    </message>
+    <message>
+        <source>At Least %1% Overclock</source>
+        <translation>Processorfrekvens på minst %1 %</translation>
+    </message>
+    <message>
+        <source>Overclocks the emulated CPU when enabled. Your settings or other patches can raise it further.</source>
+        <translation>Överklockar den emulerade processorn när alternativet är aktiverat. Dina inställningar eller andra patchar kan höja frekvensen ytterligare.</translation>
     </message>
     <message>
         <source>Remove Patch</source>
@@ -21528,6 +21530,129 @@ Skift-klicka för att ställa in flera bindningar.</translation>
     </message>
 </context>
 <context>
+    <name>LinkExpansionSettingsWidget</name>
+    <message>
+        <source>Serial Port</source>
+        <translation>Serieport</translation>
+    </message>
+    <message>
+        <source>Device Type:</source>
+        <translation>Enhetstyp:</translation>
+    </message>
+    <message>
+        <source>Address:</source>
+        <translation>Adress:</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>Port:</translation>
+    </message>
+    <message>
+        <source>Server Latency:</source>
+        <translation>Serverfördröjning:</translation>
+    </message>
+    <message>
+        <source>Parallel Port</source>
+        <translation>Parallellport</translation>
+    </message>
+    <message>
+        <source>Image Path:</source>
+        <translation>Sökväg till avbildning:</translation>
+    </message>
+    <message>
+        <source>Browse...</source>
+        <translation>Bläddra...</translation>
+    </message>
+    <message>
+        <source>Cartridge Switch On</source>
+        <translation>Kassettens omkopplare på</translation>
+    </message>
+    <message>
+        <source>Allow Image Writes</source>
+        <translation>Tillåt skrivning till avbildningen</translation>
+    </message>
+    <message>
+        <source>%1 µs (Default)</source>
+        <translation>%1 µs (standard)</translation>
+    </message>
+    <message>
+        <source>Serial Port Device Type</source>
+        <translation>Enhetstyp för serieport</translation>
+    </message>
+    <message>
+        <source>On Demand</source>
+        <translation>Vid behov</translation>
+    </message>
+    <message>
+        <source>Connects a link cable to another instance of DuckStation for two-player games, with this instance as either the server or the client. On Demand leaves the port unconnected until a session is started from the Tools menu. The loopback plug connects the port to itself, which is only useful for testing. TTY Console writes any text sent to the port to the log. Raw TCP Server connects the port to any program which can open a TCP connection, such as a terminal.</source>
+        <translation>Ansluter två DuckStation-instanser via en länkkabel för spel med två spelare. Den här instansen fungerar som server eller klient. Med ”Vid behov” är porten frånkopplad tills en session startas via menyn Verktyg. Loopbackkontakten ansluter porten till sig själv och används enbart för testning. TTY-konsolen loggar all text som skickas till porten. Rå TCP-server ansluter porten till ett valfritt program som kan öppna en TCP-anslutning, exempelvis en terminal.</translation>
+    </message>
+    <message>
+        <source>Serial Port Address</source>
+        <translation>Serieportens adress</translation>
+    </message>
+    <message>
+        <source>The address the server listens on, or the client connects to. There is no password, so anyone who can reach the server&apos;s address can connect to it.</source>
+        <translation>Adressen som servern lyssnar på eller som klienten ansluter till. Inget lösenord används, så alla som kan nå serverns adress kan ansluta.</translation>
+    </message>
+    <message>
+        <source>Link Cable Server Latency</source>
+        <translation>Serverfördröjning för länkkabel</translation>
+    </message>
+    <message>
+        <source>%1 µs</source>
+        <translation>%1 µs</translation>
+    </message>
+    <message>
+        <source>How long data takes to cross the cable. Increase it if emulation slows down while connected over a network. Higher values can lower the frame rate of some games, so games which are known to need a lower value will use that instead. Only the server&apos;s setting is used, and it can be changed while connected.</source>
+        <translation>Tiden det tar för data att färdas genom kabeln. Öka värdet om emuleringen blir långsammare vid nätverksanslutning. Högre värden kan sänka bildfrekvensen i vissa spel. Spel som behöver ett lägre värde använder det i stället. Endast serverns inställning används, och den kan ändras medan anslutningen är aktiv.</translation>
+    </message>
+    <message>
+        <source>Device Type</source>
+        <translation>Enhetstyp</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>Ingen</translation>
+    </message>
+    <message>
+        <source>Simulates a device plugged into the console&apos;s parallel port. Usually these are flash cartridges, and require some sort of image dump to function.</source>
+        <translation>Emulerar en enhet som är ansluten till konsolens parallellport. Det är oftast flashkassetter som behöver en avbildning av kassetten för att fungera.</translation>
+    </message>
+    <message>
+        <source>Image Path</source>
+        <translation>Sökväg till avbildning</translation>
+    </message>
+    <message>
+        <source>Empty</source>
+        <translation>Tom</translation>
+    </message>
+    <message>
+        <source>Sets the path to the image used for flash cartridges.</source>
+        <translation>Anger sökvägen till avbildningen som används för flashkassetter.</translation>
+    </message>
+    <message>
+        <source>Checked</source>
+        <translation>Markerad</translation>
+    </message>
+    <message>
+        <source>Simulates the position of the switch on the cartridge. Most cartridges require the switch to be on for it to activate on startup.</source>
+        <translation>Simulerar läget för kassettens omkopplare. På de flesta kassetter måste omkopplaren vara på för att kassetten ska aktiveras vid start.</translation>
+    </message>
+    <message>
+        <source>Unchecked</source>
+        <translation>Avmarkerad</translation>
+    </message>
+    <message>
+        <source>Stores any images made to the cartridge&apos;s flash storage back to the host&apos;s file system. &lt;strong&gt;This will overwrite your cartridge dump,&lt;/strong&gt; you should ensure you have a backup first.</source>
+        <translation>Sparar ändringar i kassettens flashminne i värdens filsystem. &lt;strong&gt;Detta skriver över kassettavbildningen.&lt;/strong&gt; Skapa först en säkerhetskopia.</translation>
+    </message>
+    <message>
+        <source>Select PIO Image</source>
+        <translation>Välj PIO-avbildning</translation>
+    </message>
+</context>
+<context>
     <name>LogWidget</name>
     <message>
         <source>Dropped %1 log messages, please use file or system console logging.
@@ -22131,6 +22256,18 @@ Skift-klicka för att ställa in flera bindningar.</translation>
         <translation>Mediafångst</translation>
     </message>
     <message>
+        <source>Connect Link Cable</source>
+        <translation>Anslut länkkabel</translation>
+    </message>
+    <message>
+        <source>Server address and port:</source>
+        <translation>Serveradress och port:</translation>
+    </message>
+    <message>
+        <source>&apos;%1&apos; is not a valid address.</source>
+        <translation>”%1” är inte en giltig adress.</translation>
+    </message>
+    <message>
         <source>Default Boot</source>
         <translation>Standarduppstart</translation>
     </message>
@@ -22467,6 +22604,14 @@ Vill du ta bort det sparade tillståndet och starta spelet ändå?</translation>
         <translation>&amp;Medieinspelning</translation>
     </message>
     <message>
+        <source>Connects the serial port to another instance of DuckStation.</source>
+        <translation>Ansluter serieporten till en annan DuckStation-instans.</translation>
+    </message>
+    <message>
+        <source>&amp;Link Cable</source>
+        <translation>L&amp;änkkabel</translation>
+    </message>
+    <message>
         <source>Starts a new session using the selected file.</source>
         <translation>Startar en ny session med den valda filen.</translation>
     </message>
@@ -22529,6 +22674,14 @@ Vill du ta bort det sparade tillståndet och starta spelet ändå?</translation>
     <message>
         <source>Configures options related to the simulated console.</source>
         <translation>Konfigurerar alternativ relaterade till den simulerade konsolen.</translation>
+    </message>
+    <message>
+        <source>Link &amp;&amp; E&amp;xpansion</source>
+        <translation>Länkning &amp;&amp; e&amp;xpansion</translation>
+    </message>
+    <message>
+        <source>Configures devices connected to the console&apos;s expansion ports.</source>
+        <translation>Konfigurerar enheter som är anslutna till konsolens expansionsportar.</translation>
     </message>
     <message>
         <source>&amp;Emulation</source>
@@ -22687,6 +22840,10 @@ Vill du ta bort det sparade tillståndet och starta spelet ändå?</translation>
         <translation>Dumpa SPU-röster (medieinspelning)</translation>
     </message>
     <message>
+        <source>Show SIO State</source>
+        <translation>Visa SIO-status</translation>
+    </message>
+    <message>
         <source>Takes a screenshot of the current content.</source>
         <translation>Tar en skärmbild på aktuellt innehåll.</translation>
     </message>
@@ -22753,6 +22910,38 @@ Vill du ta bort det sparade tillståndet och starta spelet ändå?</translation>
     <message>
         <source>Merges multiple discs that belong to the same game into a single item in the game list.</source>
         <translation>Slår samman flera skivor som tillhör samma spel till ett enda objekt i spellistan.</translation>
+    </message>
+    <message>
+        <source>Start &amp;Server</source>
+        <translation>Starta &amp;server</translation>
+    </message>
+    <message>
+        <source>Waits for another instance to connect, using the address and port from the settings.</source>
+        <translation>Väntar på att en annan instans ska ansluta via adressen och porten i inställningarna.</translation>
+    </message>
+    <message>
+        <source>&amp;Connect to Server...</source>
+        <translation>&amp;Anslut till server...</translation>
+    </message>
+    <message>
+        <source>Connects to another instance which has started a server.</source>
+        <translation>Ansluter till en annan instans som har startat en server.</translation>
+    </message>
+    <message>
+        <source>Start &amp;Raw TCP Server</source>
+        <translation>Starta &amp;rå TCP-server</translation>
+    </message>
+    <message>
+        <source>Connects the serial port to a terminal program, using the address and port from the settings.</source>
+        <translation>Ansluter serieporten till ett terminalprogram via adressen och porten i inställningarna.</translation>
+    </message>
+    <message>
+        <source>&amp;Disconnect</source>
+        <translation>&amp;Koppla från</translation>
+    </message>
+    <message>
+        <source>Ends the current link cable session.</source>
+        <translation>Avslutar den aktuella länkkabelsessionen.</translation>
     </message>
     <message>
         <source>Clear List Backgro&amp;und</source>
@@ -24660,6 +24849,10 @@ Fel: {1}</translation>
         <translation>Visa kontrollinmatning</translation>
     </message>
     <message>
+        <source>Show SIO Statistics</source>
+        <translation>Visa SIO-statistik</translation>
+    </message>
+    <message>
         <source>Show Settings</source>
         <translation>Visa inställningar</translation>
     </message>
@@ -24770,6 +24963,10 @@ Fel: {1}</translation>
     <message>
         <source>Shows information about input and audio latency in the top-right corner of the display.</source>
         <translation>Visar information om inmatnings- och ljudlatens i övre högra hörnet av skärmen.</translation>
+    </message>
+    <message>
+        <source>Shows serial port transfer rates in the top-right corner of the display. Link cable connections also show the emulated latency and time spent waiting for the other system.</source>
+        <translation>Visar serieportens överföringshastigheter längst upp till höger på skärmen. Anslutningar via länkkabel visar även den emulerade fördröjningen och väntetiden på det andra systemet.</translation>
     </message>
     <message>
         <source>Shows the history of frame rendering times as a graph in the top-right corner of the display.</source>
@@ -25699,6 +25896,111 @@ Detta hindrar sannolikt DuckStation från att fungera korrekt. Ändra miljön s�
     </message>
 </context>
 <context>
+    <name>SIO</name>
+    <message>
+        <source>The system was reset.</source>
+        <translation>Systemet startades om.</translation>
+    </message>
+    <message>
+        <source>The connection was closed.</source>
+        <translation>Anslutningen stängdes.</translation>
+    </message>
+    <message>
+        <source>A save state was loaded.</source>
+        <translation>Ett sparat tillstånd lästes in.</translation>
+    </message>
+    <message>
+        <source>Raw TCP Server Failed</source>
+        <translation>Det gick inte att starta den råa TCP-servern</translation>
+    </message>
+    <message>
+        <source>Link Cable Setup Failed</source>
+        <translation>Det gick inte att konfigurera länkkabeln</translation>
+    </message>
+    <message>
+        <source>Raw TCP Server Started</source>
+        <translation>Rå TCP-server startad</translation>
+    </message>
+    <message>
+        <source>Link Cable Server Started</source>
+        <translation>Länkkabelserver startad</translation>
+    </message>
+    <message>
+        <source>Waiting for a connection on {}:{}.</source>
+        <translation>Väntar på en anslutning på {}:{}.</translation>
+    </message>
+    <message>
+        <source>Connecting Link Cable</source>
+        <translation>Ansluter länkkabeln</translation>
+    </message>
+    <message>
+        <source>Connecting to {}:{}...</source>
+        <translation>Ansluter till {}:{}...</translation>
+    </message>
+    <message>
+        <source>Link Cable Connected</source>
+        <translation>Länkkabel ansluten</translation>
+    </message>
+    <message>
+        <source>{} µs latency</source>
+        <translation>Fördröjning på {} µs</translation>
+    </message>
+    <message>
+        <source>Link Cable Disconnected</source>
+        <translation>Länkkabel frånkopplad</translation>
+    </message>
+    <message>
+        <source>Raw TCP Client Disconnected</source>
+        <translation>Rå TCP-klient frånkopplad</translation>
+    </message>
+    <message>
+        <source>Link Cable Connection Failed</source>
+        <translation>Anslutning via länkkabel misslyckades</translation>
+    </message>
+    <message>
+        <source>Could not connect to {}:{}, still trying.
+{}</source>
+        <translation>Det gick inte att ansluta till {}:{}. Försöker igen.
+{}</translation>
+    </message>
+    <message>
+        <source>Raw TCP Client Connected</source>
+        <translation>Rå TCP-klient ansluten</translation>
+    </message>
+    <message>
+        <source>The serial port is now connected to the client.</source>
+        <translation>Serieporten är nu ansluten till klienten.</translation>
+    </message>
+    <message>
+        <source>The client closed the connection.</source>
+        <translation>Klienten stängde anslutningen.</translation>
+    </message>
+    <message>
+        <source>Link Cable Error</source>
+        <translation>Länkkabelfel</translation>
+    </message>
+    <message>
+        <source>Unexpected data received, is the other player using the same version?</source>
+        <translation>Oväntade data togs emot. Använder den andra spelaren samma version?</translation>
+    </message>
+    <message>
+        <source>Too much data was received.</source>
+        <translation>För mycket data togs emot.</translation>
+    </message>
+    <message>
+        <source>The connection to the other player was lost.</source>
+        <translation>Anslutningen till den andra spelaren bröts.</translation>
+    </message>
+    <message>
+        <source>Waiting For Link Cable</source>
+        <translation>Väntar på det andra systemet</translation>
+    </message>
+    <message>
+        <source>The other player is paused or not responding.</source>
+        <translation>Den andra spelaren har pausat eller svarar inte.</translation>
+    </message>
+</context>
+<context>
     <name>SPU</name>
     <message>
         <source>Failed to create or configure audio stream, falling back to null output. The error was:
@@ -26545,6 +26847,36 @@ Vill du skapa denna katalog?</translation>
         <translation>Xplorer/Xploder-kassett</translation>
     </message>
     <message>
+        <source>On Demand</source>
+        <comment>SIOLinkMode</comment>
+        <translation>Vid behov</translation>
+    </message>
+    <message>
+        <source>Loopback Plug</source>
+        <comment>SIOLinkMode</comment>
+        <translation>Loopbackkontakt</translation>
+    </message>
+    <message>
+        <source>TTY Console</source>
+        <comment>SIOLinkMode</comment>
+        <translation>TTY-konsol</translation>
+    </message>
+    <message>
+        <source>Link Cable (Server)</source>
+        <comment>SIOLinkMode</comment>
+        <translation>Länkkabel (server)</translation>
+    </message>
+    <message>
+        <source>Link Cable (Client)</source>
+        <comment>SIOLinkMode</comment>
+        <translation>Länkkabel (klient)</translation>
+    </message>
+    <message>
+        <source>Raw TCP Server</source>
+        <comment>SIOLinkMode</comment>
+        <translation>Rå TCP-server</translation>
+    </message>
+    <message>
         <source>Null (No Output)</source>
         <comment>AudioBackend</comment>
         <translation>Null (ingen utmatning)</translation>
@@ -26891,6 +27223,10 @@ Vill du skapa denna katalog?</translation>
         <translation>&lt;strong&gt;Gränssnittsinställningar&lt;/strong&gt;&lt;hr&gt;Dessa alternativ styr hur emulatorn ser ut och uppför sig.&lt;br&gt;&lt;br&gt;Hovra över ett alternativ för ytterligare information. Rulla i panelen med Skift+Hjul.</translation>
     </message>
     <message>
+        <source>&lt;strong&gt;BIOS Settings&lt;/strong&gt;&lt;hr&gt;These options control which BIOS image is used.&lt;br&gt;&lt;br&gt;Mouse over an option for additional information, and Shift+Wheel to scroll this panel.</source>
+        <translation>&lt;strong&gt;BIOS-inställningar&lt;/strong&gt;&lt;hr&gt;De här alternativen styr vilken BIOS-avbildning som används.&lt;br&gt;&lt;br&gt;Håll muspekaren över ett alternativ för mer information. Använd Skift+mushjul för att rulla i panelen.</translation>
+    </message>
+    <message>
         <source>Console</source>
         <translation>Konsol</translation>
     </message>
@@ -26938,6 +27274,14 @@ Vill du skapa denna katalog?</translation>
     <message>
         <source>&lt;strong&gt;Audio Settings&lt;/strong&gt;&lt;hr&gt;These options control the audio output of the console. Mouse over an option for additional information.</source>
         <translation>&lt;strong&gt;Ljudinställningar&lt;/strong&gt;&lt;hr&gt;Dessa alternativ styr ljudutmatningen för konsolen. Hovra över ett alternativ för ytterligare information.</translation>
+    </message>
+    <message>
+        <source>Link &amp; Expansion</source>
+        <translation>Länkning och expansion</translation>
+    </message>
+    <message>
+        <source>&lt;strong&gt;Link &amp;amp; Expansion Settings&lt;/strong&gt;&lt;hr&gt;These options control what is connected to the console&apos;s serial and parallel ports.&lt;br&gt;&lt;br&gt;Mouse over an option for additional information, and Shift+Wheel to scroll this panel.</source>
+        <translation>&lt;strong&gt;Inställningar för länkning och expansion&lt;/strong&gt;&lt;hr&gt;De här alternativen styr vilka enheter som är anslutna till konsolens serie- och parallellport.&lt;br&gt;&lt;br&gt;Håll muspekaren över ett alternativ för mer information. Använd Skift+mushjul för att rulla i panelen.</translation>
     </message>
     <message>
         <source>Folders</source>
@@ -27078,10 +27422,6 @@ Vill du fortsätta?</translation>
     <message>
         <source>Safe Mode</source>
         <translation>Säkert läge</translation>
-    </message>
-    <message>
-        <source>&lt;strong&gt;BIOS Settings&lt;/strong&gt;&lt;hr&gt;These options control which BIOS and expansion port is used.&lt;br&gt;&lt;br&gt;Mouse over an option for additional information, and Shift+Wheel to scroll this panel.</source>
-        <translation>&lt;strong&gt;BIOS-inställningar&lt;/strong&gt;&lt;hr&gt;Dessa alternativ styr vilken BIOS och expansionsport som används.&lt;br&gt;&lt;br&gt;Hovra över ett alternativ för ytterligare information och Shift+mushjul för att bläddra i panelen.</translation>
     </message>
     <message>
         <source>Are you sure you want to restore the default settings? Any preferences will be lost.

@@ -2153,6 +2153,29 @@ Bieżące powiązanie: %s</translation>
         <translation>Bez skanowania podfolderów.</translation>
     </message>
     <message>
+        <source>This device has no file picker. Do you want to use local storage for your games instead?</source>
+        <comment>game_folders_no_picker</comment>
+        <translation>To urządzenie nie ma selektora plików. Czy chcesz przechowywać gry w pamięci lokalnej?</translation>
+    </message>
+    <message>
+        <source>Use a file manager to copy your games to this folder, then choose Scan For New Games from the menu:
+
+%s
+
+These files are deleted if DuckStation is uninstalled.</source>
+        <comment>game_folders_copy_to_local_storage</comment>
+        <translation>Użyj menedżera plików, aby skopiować gry do tego folderu, a następnie wybierz w menu „Skanuj w poszukiwaniu nowych gier”:
+
+%s
+
+Te pliki zostaną usunięte po odinstalowaniu DuckStation.</translation>
+    </message>
+    <message>
+        <source>This device has no file picker.</source>
+        <comment>no_file_picker</comment>
+        <translation>To urządzenie nie ma selektora plików.</translation>
+    </message>
+    <message>
         <source>Back</source>
         <comment>game_folders_back</comment>
         <translation>Wróć</translation>
@@ -2181,6 +2204,36 @@ Bieżące powiązanie: %s</translation>
         <source>No game folders have been added. Tap the + button to add a folder containing your games.</source>
         <comment>game_folders_empty</comment>
         <translation>Nie dodano jeszcze żadnych folderów z grami. Dotknij przycisku +, aby dodać folder zawierający gry.</translation>
+    </message>
+    <message>
+        <source>Local Storage</source>
+        <comment>game_folders_tab_local_storage</comment>
+        <translation>Pamięć lokalna</translation>
+    </message>
+    <message>
+        <source>Local storage is for devices that do not support selecting game folders through the system file picker (Storage Access Framework). Games can be copied here with Add Files, or placed in this folder with a file manager or over USB. The folder is created when scanning is turned on. These files are deleted if DuckStation is uninstalled.</source>
+        <comment>local_game_storage_message</comment>
+        <translation>Pamięć lokalna jest przeznaczona dla urządzeń, na których nie można wybrać folderów z grami za pomocą systemowego selektora plików (Storage Access Framework). Możesz skopiować tu gry przez „Dodaj pliki” albo umieścić je w tym folderze za pomocą menedżera plików lub przez USB. Folder jest tworzony po włączeniu skanowania. Te pliki zostaną usunięte po odinstalowaniu DuckStation.</translation>
+    </message>
+    <message>
+        <source>Scan Local Storage</source>
+        <comment>local_game_storage_scan</comment>
+        <translation>Skanuj pamięć lokalną</translation>
+    </message>
+    <message>
+        <source>Copies the selected files into local storage. Select a disc image&apos;s .cue file together with its .bin files.</source>
+        <comment>local_game_storage_add_files_summary</comment>
+        <translation>Kopiuje wybrane pliki do pamięci lokalnej. Wybierz plik .cue obrazu płyty wraz z odpowiadającymi mu plikami .bin.</translation>
+    </message>
+    <message>
+        <source>No files are in local storage.</source>
+        <comment>local_game_storage_empty</comment>
+        <translation>W pamięci lokalnej nie ma plików.</translation>
+    </message>
+    <message>
+        <source>%s already exists in local storage. Do you want to overwrite it?</source>
+        <comment>local_game_storage_overwrite_confirm</comment>
+        <translation>Plik %s już istnieje w pamięci lokalnej. Czy chcesz go zastąpić?</translation>
     </message>
     <message>
         <source>Global Settings</source>
@@ -4160,21 +4213,6 @@ Układ kontrolera dotykowego również został przekonwertowany. Nowy kontroler 
         <translation>Usuń z wykluczonych ścieżek</translation>
     </message>
     <message>
-        <source>Local Game Storage</source>
-        <comment>game_folders_tab_local_storage</comment>
-        <translation>Lokalny magazyn gier</translation>
-    </message>
-    <message>
-        <source>Local game storage is for devices that do not support selecting game folders through the system file picker (Storage Access Framework). Games can be copied here with Add Files, or placed in this folder with a file manager or over USB.</source>
-        <comment>local_game_storage_message</comment>
-        <translation>Lokalny magazyn gier jest przeznaczony dla urządzeń, które nie obsługują wybierania folderów z grami za pomocą systemowego okna wyboru plików (Storage Access Framework). Gry można skopiować tutaj za pomocą opcji „Dodaj pliki” lub umieścić w tym folderze za pomocą menedżera plików albo przez USB.</translation>
-    </message>
-    <message>
-        <source>Scan Local Game Storage</source>
-        <comment>local_game_storage_scan</comment>
-        <translation>Przeskanuj lokalny magazyn gier</translation>
-    </message>
-    <message>
         <source>Searches this folder and its subfolders for games.</source>
         <comment>local_game_storage_scan_summary</comment>
         <translation>Wyszukuje gry w tym folderze i jego podfolderach.</translation>
@@ -4190,29 +4228,14 @@ Układ kontrolera dotykowego również został przekonwertowany. Nowy kontroler 
         <translation>Dodaj pliki</translation>
     </message>
     <message>
-        <source>Copies the selected files into local game storage. Select a disc image&apos;s .cue file together with its .bin files.</source>
-        <comment>local_game_storage_add_files_summary</comment>
-        <translation>Kopiuje wybrane pliki do lokalnego magazynu gier. Wybierz plik .cue obrazu płyty wraz z jego plikami .bin.</translation>
-    </message>
-    <message>
         <source>Files</source>
         <comment>local_game_storage_files</comment>
         <translation>Pliki</translation>
     </message>
     <message>
-        <source>No files are in local game storage.</source>
-        <comment>local_game_storage_empty</comment>
-        <translation>W lokalnym magazynie gier nie ma żadnych plików.</translation>
-    </message>
-    <message>
         <source>Copying %1$s (%2$d of %3$d)…</source>
         <comment>local_game_storage_copying</comment>
         <translation>Kopiowanie %1$s (%2$d z %3$d)…</translation>
-    </message>
-    <message>
-        <source>%s already exists in local game storage. Do you want to overwrite it?</source>
-        <comment>local_game_storage_overwrite_confirm</comment>
-        <translation>%s już istnieje w lokalnym magazynie gier. Czy chcesz go zastąpić?</translation>
     </message>
     <message>
         <source>More file actions</source>
@@ -4273,6 +4296,16 @@ Układ kontrolera dotykowego również został przekonwertowany. Nowy kontroler 
         <source>Shows the title of each game below its cover in the grid view.</source>
         <comment>settings_summary_show_grid_captions</comment>
         <translation>Pokazuje tytuł każdej gry pod jej okładką w widoku siatki.</translation>
+    </message>
+    <message>
+        <source>Show Start File Button</source>
+        <comment>settings_show_start_file_button</comment>
+        <translation>Pokaż przycisk „Uruchom plik”</translation>
+    </message>
+    <message>
+        <source>Shows a floating button over the game list for starting a file. Start File is always available in the menu.</source>
+        <comment>settings_summary_show_start_file_button</comment>
+        <translation>Wyświetla pływający przycisk uruchamiania pliku na liście gier. Opcja „Uruchom plik” jest zawsze dostępna w menu.</translation>
     </message>
     <message>
         <source>Show Localized Titles</source>
@@ -6885,6 +6918,32 @@ Gry z wieloma ścieżkami w formacie bin wymagają do uruchomienia pliku arkusza
         <translation>Renderer, rozdzielczość, wyświetlanie i zrzuty ekranu</translation>
     </message>
     <message>
+        <source>Games kept in local storage</source>
+        <comment>game_folders_tab_local_storage_summary</comment>
+        <translation>Gry w pamięci lokalnej</translation>
+    </message>
+    <message>
+        <source>This device has no file picker. To add a BIOS image, make sure Use Local Storage is turned on in the BIOS settings, then use a file manager to copy the image to:
+
+%s</source>
+        <comment>bios_no_picker</comment>
+        <translation>To urządzenie nie ma selektora plików. Aby dodać obraz BIOS-u, włącz „Użyj pamięci lokalnej” w ustawieniach BIOS-u, a następnie skopiuj obraz za pomocą menedżera plików do:
+
+%s</translation>
+    </message>
+    <message>
+        <source>Use Local Storage</source>
+        <comment>bios_use_local_storage</comment>
+        <translation>Użyj pamięci lokalnej</translation>
+    </message>
+    <message>
+        <source>Keeps BIOS images in local storage, which file managers can access. These files are deleted if DuckStation is uninstalled.
+%s</source>
+        <comment>bios_use_local_storage_summary</comment>
+        <translation>Przechowuje obrazy BIOS-u w pamięci lokalnej dostępnej dla menedżerów plików. Te pliki zostaną usunięte po odinstalowaniu DuckStation.
+%s</translation>
+    </message>
+    <message>
         <source>Frame Rate</source>
         <comment>settings_frame_rate</comment>
         <translation>Liczba klatek na sekundę</translation>
@@ -7685,11 +7744,6 @@ ${serial}: Numer seryjny gry.</translation>
         <source>Paths left out of the game list</source>
         <comment>game_folders_tab_excluded_summary</comment>
         <translation>Ścieżki wykluczone z listy gier</translation>
-    </message>
-    <message>
-        <source>Games stored in the app&apos;s own storage</source>
-        <comment>game_folders_tab_local_storage_summary</comment>
-        <translation>Gry w pamięci własnej aplikacji</translation>
     </message>
     <message>
         <source>Install BIOS</source>
@@ -9527,26 +9581,6 @@ Możesz ręcznie zaktualizować DuckStation, ponownie pobierając najnowsze wyda
         <translation>Przeglądaj...</translation>
     </message>
     <message>
-        <source>Parallel Port</source>
-        <translation>Port równoległy</translation>
-    </message>
-    <message>
-        <source>Device Type:</source>
-        <translation>Typ urządzenia:</translation>
-    </message>
-    <message>
-        <source>Image Path:</source>
-        <translation>Ścieżka obrazu:</translation>
-    </message>
-    <message>
-        <source>Cartridge Switch On</source>
-        <translation>Włącz przełącznik kartridża</translation>
-    </message>
-    <message>
-        <source>Allow Image Writes</source>
-        <translation>Zezwalaj na zapis obrazu</translation>
-    </message>
-    <message>
         <source>Options</source>
         <translation>Opcje</translation>
     </message>
@@ -9573,42 +9607,6 @@ Możesz ręcznie zaktualizować DuckStation, ponownie pobierając najnowsze wyda
     <message>
         <source>Installs a new BIOS image into the emulator&apos;s BIOS directory.</source>
         <translation>Instaluje nowy obraz BIOS w katalogu BIOS emulatora.</translation>
-    </message>
-    <message>
-        <source>Device Type</source>
-        <translation>Typ urządzenia</translation>
-    </message>
-    <message>
-        <source>None</source>
-        <translation>Nic</translation>
-    </message>
-    <message>
-        <source>Simulates a device plugged into the console&apos;s parallel port. Usually these are flash cartridges, and require some sort of image dump to function.</source>
-        <translation>Symuluje urządzenie podłączone do portu równoległego konsoli. Zwykle są to kartridże flash, które do działania wymagają jakiejś kopii obrazu.</translation>
-    </message>
-    <message>
-        <source>Image Path</source>
-        <translation>Ścieżka obrazu</translation>
-    </message>
-    <message>
-        <source>Empty</source>
-        <translation>Pusto</translation>
-    </message>
-    <message>
-        <source>Sets the path to the image used for flash cartridges.</source>
-        <translation>Ustawia ścieżkę do obrazu używanego przez kartridże flash.</translation>
-    </message>
-    <message>
-        <source>Checked</source>
-        <translation>Zaznaczone</translation>
-    </message>
-    <message>
-        <source>Simulates the position of the switch on the cartridge. Most cartridges require the switch to be on for it to activate on startup.</source>
-        <translation>Symuluje położenie przełącznika na kartridżu. Większość kartridży wymaga włączenia przełącznika, aby aktywować się przy uruchamianiu.</translation>
-    </message>
-    <message>
-        <source>Stores any images made to the cartridge&apos;s flash storage back to the host&apos;s file system. &lt;strong&gt;This will overwrite your cartridge dump,&lt;/strong&gt; you should ensure you have a backup first.</source>
-        <translation>Zapisuje wszelkie obrazy utworzone w pamięci flash kartridża z powrotem w systemie plików hosta. &lt;strong&gt;Spowoduje to nadpisanie kopii kartridża,&lt;/strong&gt; dlatego najpierw upewnij się, że masz kopię zapasową.</translation>
     </message>
     <message>
         <source>Resets the SPU when the game starts, removing leftover BIOS reverb echoes in games that do not initialize it. Has no effect when fast booting.</source>
@@ -9645,10 +9643,6 @@ Możesz ręcznie zaktualizować DuckStation, ponownie pobierając najnowsze wyda
     <message>
         <source>%1 (Missing)</source>
         <translation>%1 (brak)</translation>
-    </message>
-    <message>
-        <source>Select PIO Image</source>
-        <translation>Wybierz obraz PIO</translation>
     </message>
     <message>
         <source>Unknown</source>
@@ -12699,10 +12693,6 @@ Ten plik może mieć kilka gigabajtów, więc pamiętaj o zużyciu dysku SSD.</t
         <translation>Eksportuj pamięć współdzieloną</translation>
     </message>
     <message>
-        <source>Redirect SIO to TTY</source>
-        <translation>Przekieruj SIO do TTY</translation>
-    </message>
-    <message>
         <source>Enable PCDrv</source>
         <translation>Włącz PCDrv</translation>
     </message>
@@ -15081,6 +15071,10 @@ Błąd:</translation>
         <translation>Pokaż najbliższe</translation>
     </message>
     <message>
+        <source>Show SIO Statistics</source>
+        <translation>Pokaż statystyki SIO</translation>
+    </message>
+    <message>
         <source>Shows a background image or shader when a game isn&apos;t running. Backgrounds are located in resources/fullscreenui/backgrounds in the data directory.</source>
         <translation>Pokazuje obraz tła lub moduł cieniujący, gdy gra nie jest uruchomiona. Tła znajdują się w katalogu resources/fullscreenui/backgrounds w katalogu danych.</translation>
     </message>
@@ -15103,6 +15097,10 @@ Błąd:</translation>
     <message>
         <source>Shows on-screen-display messages when events occur. Errors and warnings are still displayed regardless of this setting.</source>
         <translation>Pokazuje komunikaty ekranowe OSD podczas wystąpienia zdarzeń. Błędy i ostrzeżenia są wyświetlane niezależnie od tego ustawienia.</translation>
+    </message>
+    <message>
+        <source>Shows serial port transfer rates in the top-right corner of the display. Link cable connections also show the emulated latency and time spent waiting for the other system.</source>
+        <translation>Pokazuje szybkość przesyłania danych przez port szeregowy w prawym górnym rogu ekranu. Połączenia przez kabel Link pokazują też emulowane opóźnienie i czas oczekiwania na drugi system.</translation>
     </message>
     <message>
         <source>Shows the host&apos;s CPU usage of each system thread in the top-right corner of the display.</source>
@@ -18363,6 +18361,10 @@ Czy na pewno chcesz kontynuować?</translation>
         <translation>Normalizacja głębi PGXP</translation>
     </message>
     <message>
+        <source>Link Cable Maximum Latency</source>
+        <translation>Maksymalne opóźnienie kabla Link</translation>
+    </message>
+    <message>
         <source>Verifying Image</source>
         <translation>Weryfikowanie obrazu</translation>
     </message>
@@ -18828,14 +18830,6 @@ Skanowanie rekursywne zajmuje więcej czasu, ale identyfikuje pliki w podkatalog
         <translation>Po włączeniu łatki zwiększa ilość pamięci wideo.</translation>
     </message>
     <message>
-        <source>%1% Overclock</source>
-        <translation>Taktowanie zwiększone do %1%</translation>
-    </message>
-    <message>
-        <source>Overclocks the emulated CPU when enabled, unless an overclock is already set.</source>
-        <translation>Po włączeniu łatki zwiększa taktowanie emulowanego procesora, o ile podkręcanie nie jest już ustawione.</translation>
-    </message>
-    <message>
         <source>Enables PGXP Projection Precision</source>
         <translation>Włącza zachowywanie precyzji projekcji PGXP</translation>
     </message>
@@ -18898,6 +18892,14 @@ Skanowanie rekursywne zajmuje więcej czasu, ale identyfikuje pliki w podkatalog
     <message>
         <source>This patch is enabled automatically when it is needed.</source>
         <translation>Ta łatka włącza się automatycznie w razie potrzeby.</translation>
+    </message>
+    <message>
+        <source>At Least %1% Overclock</source>
+        <translation>Taktowanie procesora co najmniej %1%</translation>
+    </message>
+    <message>
+        <source>Overclocks the emulated CPU when enabled. Your settings or other patches can raise it further.</source>
+        <translation>Po włączeniu zwiększa taktowanie emulowanego procesora. Twoje ustawienia lub inne łatki mogą je jeszcze zwiększyć.</translation>
     </message>
     <message>
         <source>No description provided.</source>
@@ -21594,6 +21596,129 @@ Kliknij z klawiszem Shift, aby ustawić wiele powiązań.</translation>
     </message>
 </context>
 <context>
+    <name>LinkExpansionSettingsWidget</name>
+    <message>
+        <source>Serial Port</source>
+        <translation>Port szeregowy</translation>
+    </message>
+    <message>
+        <source>Device Type:</source>
+        <translation>Typ urządzenia:</translation>
+    </message>
+    <message>
+        <source>Address:</source>
+        <translation>Adres:</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>Port:</translation>
+    </message>
+    <message>
+        <source>Server Latency:</source>
+        <translation>Opóźnienie serwera:</translation>
+    </message>
+    <message>
+        <source>Parallel Port</source>
+        <translation>Port równoległy</translation>
+    </message>
+    <message>
+        <source>Image Path:</source>
+        <translation>Ścieżka do obrazu:</translation>
+    </message>
+    <message>
+        <source>Browse...</source>
+        <translation>Przeglądaj...</translation>
+    </message>
+    <message>
+        <source>Cartridge Switch On</source>
+        <translation>Przełącznik kartridża włączony</translation>
+    </message>
+    <message>
+        <source>Allow Image Writes</source>
+        <translation>Zezwalaj na zapis do obrazu</translation>
+    </message>
+    <message>
+        <source>%1 µs (Default)</source>
+        <translation>%1 µs (domyślnie)</translation>
+    </message>
+    <message>
+        <source>Serial Port Device Type</source>
+        <translation>Typ urządzenia portu szeregowego</translation>
+    </message>
+    <message>
+        <source>On Demand</source>
+        <translation>Na żądanie</translation>
+    </message>
+    <message>
+        <source>Connects a link cable to another instance of DuckStation for two-player games, with this instance as either the server or the client. On Demand leaves the port unconnected until a session is started from the Tools menu. The loopback plug connects the port to itself, which is only useful for testing. TTY Console writes any text sent to the port to the log. Raw TCP Server connects the port to any program which can open a TCP connection, such as a terminal.</source>
+        <translation>Łączy dwie instancje DuckStation kablem Link do gry dla dwóch osób. Ta instancja działa jako serwer lub klient. W trybie „Na żądanie” port pozostaje rozłączony do chwili rozpoczęcia sesji w menu Narzędzia. Wtyczka pętli zwrotnej łączy port z nim samym i służy wyłącznie do testów. Konsola TTY zapisuje w dzienniku tekst wysłany do portu. Surowy serwer TCP łączy port z dowolnym programem zdolnym otworzyć połączenie TCP, np. z terminalem.</translation>
+    </message>
+    <message>
+        <source>Serial Port Address</source>
+        <translation>Adres portu szeregowego</translation>
+    </message>
+    <message>
+        <source>The address the server listens on, or the client connects to. There is no password, so anyone who can reach the server&apos;s address can connect to it.</source>
+        <translation>Adres, na którym nasłuchuje serwer lub z którym łączy się klient. Nie ma hasła, więc połączyć może się każdy, kto ma dostęp do adresu serwera.</translation>
+    </message>
+    <message>
+        <source>Link Cable Server Latency</source>
+        <translation>Opóźnienie serwera kabla Link</translation>
+    </message>
+    <message>
+        <source>%1 µs</source>
+        <translation>%1 µs</translation>
+    </message>
+    <message>
+        <source>How long data takes to cross the cable. Increase it if emulation slows down while connected over a network. Higher values can lower the frame rate of some games, so games which are known to need a lower value will use that instead. Only the server&apos;s setting is used, and it can be changed while connected.</source>
+        <translation>Czas przesłania danych przez kabel. Zwiększ wartość, jeśli emulacja zwalnia podczas połączenia sieciowego. Większe wartości mogą obniżyć liczbę klatek na sekundę w części gier. Gry, o których wiadomo, że wymagają niższej wartości, użyją jej zamiast tej ustawionej. Obowiązuje wyłącznie ustawienie serwera, które można zmieniać podczas połączenia.</translation>
+    </message>
+    <message>
+        <source>Device Type</source>
+        <translation>Typ urządzenia</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>Brak</translation>
+    </message>
+    <message>
+        <source>Simulates a device plugged into the console&apos;s parallel port. Usually these are flash cartridges, and require some sort of image dump to function.</source>
+        <translation>Emuluje urządzenie podłączone do portu równoległego konsoli. Zwykle są to kartridże flash, które do działania wymagają obrazu odczytanego z kartridża.</translation>
+    </message>
+    <message>
+        <source>Image Path</source>
+        <translation>Ścieżka do obrazu</translation>
+    </message>
+    <message>
+        <source>Empty</source>
+        <translation>Pusta</translation>
+    </message>
+    <message>
+        <source>Sets the path to the image used for flash cartridges.</source>
+        <translation>Ustawia ścieżkę do obrazu używanego przez kartridże flash.</translation>
+    </message>
+    <message>
+        <source>Checked</source>
+        <translation>Zaznaczone</translation>
+    </message>
+    <message>
+        <source>Simulates the position of the switch on the cartridge. Most cartridges require the switch to be on for it to activate on startup.</source>
+        <translation>Symuluje położenie przełącznika kartridża. W przypadku większości kartridży przełącznik musi być włączony, aby kartridż uaktywnił się podczas uruchamiania.</translation>
+    </message>
+    <message>
+        <source>Unchecked</source>
+        <translation>Niezaznaczone</translation>
+    </message>
+    <message>
+        <source>Stores any images made to the cartridge&apos;s flash storage back to the host&apos;s file system. &lt;strong&gt;This will overwrite your cartridge dump,&lt;/strong&gt; you should ensure you have a backup first.</source>
+        <translation>Zapisuje zmiany w pamięci flash kartridża w systemie plików hosta. &lt;strong&gt;Spowoduje to nadpisanie obrazu kartridża.&lt;/strong&gt; Najpierw wykonaj kopię zapasową.</translation>
+    </message>
+    <message>
+        <source>Select PIO Image</source>
+        <translation>Wybierz obraz PIO</translation>
+    </message>
+</context>
+<context>
     <name>LogWidget</name>
     <message>
         <source>Dropped %1 log messages, please use file or system console logging.
@@ -22301,6 +22426,22 @@ Kliknij z klawiszem Shift, aby ustawić wiele powiązań.</translation>
         <translation>Konfiguruje zaawansowane opcje aplikacji.</translation>
     </message>
     <message>
+        <source>Connects the serial port to another instance of DuckStation.</source>
+        <translation>Łączy port szeregowy z inną instancją DuckStation.</translation>
+    </message>
+    <message>
+        <source>&amp;Link Cable</source>
+        <translation>Kabel &amp;Link</translation>
+    </message>
+    <message>
+        <source>Link &amp;&amp; E&amp;xpansion</source>
+        <translation>Połączenie &amp;&amp; &amp;rozszerzenia</translation>
+    </message>
+    <message>
+        <source>Configures devices connected to the console&apos;s expansion ports.</source>
+        <translation>Konfiguruje urządzenia podłączone do portów rozszerzeń konsoli.</translation>
+    </message>
+    <message>
         <source>&amp;Folders</source>
         <translation>&amp;Katalogi</translation>
     </message>
@@ -22339,6 +22480,10 @@ Kliknij z klawiszem Shift, aby ustawić wiele powiązań.</translation>
     <message>
         <source>Dump SPU Voices (Media Capture)</source>
         <translation>Zrzucaj głosy SPU (nagrywanie multimediów)</translation>
+    </message>
+    <message>
+        <source>Show SIO State</source>
+        <translation>Pokaż stan SIO</translation>
     </message>
     <message>
         <source>Takes a screenshot of the current content.</source>
@@ -22459,6 +22604,38 @@ Kliknij z klawiszem Shift, aby ustawić wiele powiązań.</translation>
     <message>
         <source>Invalidates the cache of available replacement textures.</source>
         <translation>Unieważnia pamięć podręczną dostępnych zastępczych tekstur.</translation>
+    </message>
+    <message>
+        <source>Start &amp;Server</source>
+        <translation>Uruchom &amp;serwer</translation>
+    </message>
+    <message>
+        <source>Waits for another instance to connect, using the address and port from the settings.</source>
+        <translation>Nasłuchuje na wskazanym w ustawieniach adresie i porcie, oczekując na połączenie z innej instancji.</translation>
+    </message>
+    <message>
+        <source>&amp;Connect to Server...</source>
+        <translation>&amp;Połącz z serwerem...</translation>
+    </message>
+    <message>
+        <source>Connects to another instance which has started a server.</source>
+        <translation>Łączy się z inną instancją, w której uruchomiono serwer.</translation>
+    </message>
+    <message>
+        <source>Start &amp;Raw TCP Server</source>
+        <translation>Uruchom s&amp;urowy serwer TCP</translation>
+    </message>
+    <message>
+        <source>Connects the serial port to a terminal program, using the address and port from the settings.</source>
+        <translation>Łączy port szeregowy z terminalem za pomocą adresu i portu z ustawień.</translation>
+    </message>
+    <message>
+        <source>&amp;Disconnect</source>
+        <translation>&amp;Rozłącz</translation>
+    </message>
+    <message>
+        <source>Ends the current link cable session.</source>
+        <translation>Kończy bieżącą sesję kabla Link.</translation>
     </message>
     <message>
         <source>Saves the emulated GPU commands to a file that can be later replayed.</source>
@@ -22923,6 +23100,18 @@ Czy chcesz usunąć zapis stanu i mimo to uruchomić grę?</translation>
     <message>
         <source>Are you sure you want to close the current game?</source>
         <translation>Czy na pewno chcesz zamknąć bieżącą grę?</translation>
+    </message>
+    <message>
+        <source>Connect Link Cable</source>
+        <translation>Podłącz kabel Link</translation>
+    </message>
+    <message>
+        <source>Server address and port:</source>
+        <translation>Adres i port serwera:</translation>
+    </message>
+    <message>
+        <source>&apos;%1&apos; is not a valid address.</source>
+        <translation>„%1” nie jest prawidłowym adresem.</translation>
     </message>
     <message>
         <source>Add Search Directory...</source>
@@ -24729,6 +24918,10 @@ Błąd: {1}</translation>
         <translation>Pokaż wejście kontrolera</translation>
     </message>
     <message>
+        <source>Show SIO Statistics</source>
+        <translation>Pokaż statystyki SIO</translation>
+    </message>
+    <message>
         <source>Show Settings</source>
         <translation>Pokaż ustawienia</translation>
     </message>
@@ -24839,6 +25032,10 @@ Błąd: {1}</translation>
     <message>
         <source>Shows information about input and audio latency in the top-right corner of the display.</source>
         <translation>Pokazuje informacje o opóźnieniu wejściowym i opóźnieniu dźwięku w prawym górnym rogu ekranu.</translation>
+    </message>
+    <message>
+        <source>Shows serial port transfer rates in the top-right corner of the display. Link cable connections also show the emulated latency and time spent waiting for the other system.</source>
+        <translation>Pokazuje szybkość przesyłania danych przez port szeregowy w prawym górnym rogu ekranu. Połączenia przez kabel Link pokazują też emulowane opóźnienie i czas oczekiwania na drugi system.</translation>
     </message>
     <message>
         <source>Shows the history of frame rendering times as a graph in the top-right corner of the display.</source>
@@ -25765,6 +25962,111 @@ Czy chcesz zaktualizować skrót, aby wskazywał bieżącą lokalizację?</trans
     <message>
         <source>SDL-{0}/{1}{2}{3}</source>
         <translation>SDL-{0}/{1}{2}{3}</translation>
+    </message>
+</context>
+<context>
+    <name>SIO</name>
+    <message>
+        <source>The system was reset.</source>
+        <translation>System został zresetowany.</translation>
+    </message>
+    <message>
+        <source>The connection was closed.</source>
+        <translation>Połączenie zostało zamknięte.</translation>
+    </message>
+    <message>
+        <source>A save state was loaded.</source>
+        <translation>Wczytano zapisany stan.</translation>
+    </message>
+    <message>
+        <source>Raw TCP Server Failed</source>
+        <translation>Nie udało się uruchomić surowego serwera TCP</translation>
+    </message>
+    <message>
+        <source>Link Cable Setup Failed</source>
+        <translation>Nie udało się skonfigurować kabla Link</translation>
+    </message>
+    <message>
+        <source>Raw TCP Server Started</source>
+        <translation>Uruchomiono surowy serwer TCP</translation>
+    </message>
+    <message>
+        <source>Link Cable Server Started</source>
+        <translation>Uruchomiono serwer kabla Link</translation>
+    </message>
+    <message>
+        <source>Waiting for a connection on {}:{}.</source>
+        <translation>Oczekiwanie na połączenie na {}:{}.</translation>
+    </message>
+    <message>
+        <source>Connecting Link Cable</source>
+        <translation>Łączenie przez kabel Link</translation>
+    </message>
+    <message>
+        <source>Connecting to {}:{}...</source>
+        <translation>Łączenie z {}:{}...</translation>
+    </message>
+    <message>
+        <source>Link Cable Connected</source>
+        <translation>Połączono przez kabel Link</translation>
+    </message>
+    <message>
+        <source>{} µs latency</source>
+        <translation>Opóźnienie: {} µs</translation>
+    </message>
+    <message>
+        <source>Link Cable Disconnected</source>
+        <translation>Rozłączono kabel Link</translation>
+    </message>
+    <message>
+        <source>Raw TCP Client Disconnected</source>
+        <translation>Rozłączono surowego klienta TCP</translation>
+    </message>
+    <message>
+        <source>Link Cable Connection Failed</source>
+        <translation>Nie udało się połączyć przez kabel Link</translation>
+    </message>
+    <message>
+        <source>Could not connect to {}:{}, still trying.
+{}</source>
+        <translation>Nie udało się połączyć z {}:{}. Ponawianie próby.
+{}</translation>
+    </message>
+    <message>
+        <source>Raw TCP Client Connected</source>
+        <translation>Połączono surowego klienta TCP</translation>
+    </message>
+    <message>
+        <source>The serial port is now connected to the client.</source>
+        <translation>Port szeregowy jest teraz połączony z klientem.</translation>
+    </message>
+    <message>
+        <source>The client closed the connection.</source>
+        <translation>Klient zamknął połączenie.</translation>
+    </message>
+    <message>
+        <source>Link Cable Error</source>
+        <translation>Błąd kabla Link</translation>
+    </message>
+    <message>
+        <source>Unexpected data received, is the other player using the same version?</source>
+        <translation>Odebrano nieoczekiwane dane. Czy drugi gracz używa tej samej wersji?</translation>
+    </message>
+    <message>
+        <source>Too much data was received.</source>
+        <translation>Odebrano zbyt dużo danych.</translation>
+    </message>
+    <message>
+        <source>The connection to the other player was lost.</source>
+        <translation>Utracono połączenie z drugim graczem.</translation>
+    </message>
+    <message>
+        <source>Waiting For Link Cable</source>
+        <translation>Oczekiwanie na drugi system</translation>
+    </message>
+    <message>
+        <source>The other player is paused or not responding.</source>
+        <translation>Drugi gracz wstrzymał grę lub nie odpowiada.</translation>
     </message>
 </context>
 <context>
@@ -26864,6 +27166,36 @@ Czy chcesz utworzyć ten katalog?</translation>
         <translation>Kartridż Xplorer/Xploder</translation>
     </message>
     <message>
+        <source>On Demand</source>
+        <comment>SIOLinkMode</comment>
+        <translation>Na żądanie</translation>
+    </message>
+    <message>
+        <source>Loopback Plug</source>
+        <comment>SIOLinkMode</comment>
+        <translation>Wtyczka pętli zwrotnej</translation>
+    </message>
+    <message>
+        <source>TTY Console</source>
+        <comment>SIOLinkMode</comment>
+        <translation>Konsola TTY</translation>
+    </message>
+    <message>
+        <source>Link Cable (Server)</source>
+        <comment>SIOLinkMode</comment>
+        <translation>Kabel Link (serwer)</translation>
+    </message>
+    <message>
+        <source>Link Cable (Client)</source>
+        <comment>SIOLinkMode</comment>
+        <translation>Kabel Link (klient)</translation>
+    </message>
+    <message>
+        <source>Raw TCP Server</source>
+        <comment>SIOLinkMode</comment>
+        <translation>Surowy serwer TCP</translation>
+    </message>
+    <message>
         <source>Null (No Output)</source>
         <comment>AudioBackend</comment>
         <translation>Null (Brak wyjścia)</translation>
@@ -26972,10 +27304,6 @@ Czy chcesz utworzyć ten katalog?</translation>
         <translation>BIOS</translation>
     </message>
     <message>
-        <source>&lt;strong&gt;BIOS Settings&lt;/strong&gt;&lt;hr&gt;These options control which BIOS and expansion port is used.&lt;br&gt;&lt;br&gt;Mouse over an option for additional information, and Shift+Wheel to scroll this panel.</source>
-        <translation>&lt;strong&gt;Ustawienia BIOS-u&lt;/strong&gt;&lt;hr&gt;Te opcje określają używany BIOS i port rozszerzeń.&lt;br&gt;&lt;br&gt;Najedź kursorem na opcję, aby uzyskać dodatkowe informacje, a użyj Shift+Wheel, aby przewijać ten panel.</translation>
-    </message>
-    <message>
         <source>Console</source>
         <translation>Konsola</translation>
     </message>
@@ -27018,6 +27346,14 @@ Czy chcesz utworzyć ten katalog?</translation>
     <message>
         <source>&lt;strong&gt;Capture Settings&lt;/strong&gt;&lt;hr&gt;These options determine how screenshots and videos are captured by the application.</source>
         <translation>&lt;strong&gt;Ustawienia przechwytywania&lt;/strong&gt;&lt;hr&gt;Te opcje określają sposób przechwytywania zrzutów ekranu i filmów przez aplikację.</translation>
+    </message>
+    <message>
+        <source>Link &amp; Expansion</source>
+        <translation>Połączenie i rozszerzenia</translation>
+    </message>
+    <message>
+        <source>&lt;strong&gt;Link &amp;amp; Expansion Settings&lt;/strong&gt;&lt;hr&gt;These options control what is connected to the console&apos;s serial and parallel ports.&lt;br&gt;&lt;br&gt;Mouse over an option for additional information, and Shift+Wheel to scroll this panel.</source>
+        <translation>&lt;strong&gt;Ustawienia połączenia i rozszerzeń&lt;/strong&gt;&lt;hr&gt;Te opcje określają, co jest podłączone do portów szeregowego i równoległego konsoli.&lt;br&gt;&lt;br&gt;Najedź kursorem na opcję, aby uzyskać więcej informacji. Użyj klawisza Shift i kółka myszy, aby przewijać ten panel.</translation>
     </message>
     <message>
         <source>Folders</source>
@@ -27066,6 +27402,10 @@ Tej operacji nie można cofnąć.</translation>
     <message>
         <source>&lt;strong&gt;Game List Settings&lt;/strong&gt;&lt;hr&gt;These options control which directories are scanned to populate the game list.&lt;br&gt;&lt;br&gt;Mouse over an option for additional information.</source>
         <translation>&lt;strong&gt;Ustawienia listy gier&lt;/strong&gt;&lt;hr&gt;Te opcje określają, które katalogi są skanowane w celu utworzenia listy gier.&lt;br&gt;&lt;br&gt;Najedź na opcję, aby wyświetlić dodatkowe informacje.</translation>
+    </message>
+    <message>
+        <source>&lt;strong&gt;BIOS Settings&lt;/strong&gt;&lt;hr&gt;These options control which BIOS image is used.&lt;br&gt;&lt;br&gt;Mouse over an option for additional information, and Shift+Wheel to scroll this panel.</source>
+        <translation>&lt;strong&gt;Ustawienia BIOS-u&lt;/strong&gt;&lt;hr&gt;Te opcje określają, który obraz BIOS-u jest używany.&lt;br&gt;&lt;br&gt;Najedź kursorem na opcję, aby uzyskać więcej informacji. Użyj klawisza Shift i kółka myszy, aby przewijać ten panel.</translation>
     </message>
     <message>
         <source>&lt;strong&gt;Console Settings&lt;/strong&gt;&lt;hr&gt;These options determine the configuration of the simulated console.&lt;br&gt;&lt;br&gt;Mouse over an option for additional information, and Shift+Wheel to scroll this panel.</source>

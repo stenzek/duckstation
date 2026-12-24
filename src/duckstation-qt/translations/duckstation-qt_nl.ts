@@ -2139,6 +2139,29 @@ Huidige toewijzing: %s</translation>
         <translation>Submappen worden niet gescand.</translation>
     </message>
     <message>
+        <source>This device has no file picker. Do you want to use local storage for your games instead?</source>
+        <comment>game_folders_no_picker</comment>
+        <translation>Dit apparaat heeft geen bestandskiezer. Wil je je games in de lokale opslag bewaren?</translation>
+    </message>
+    <message>
+        <source>Use a file manager to copy your games to this folder, then choose Scan For New Games from the menu:
+
+%s
+
+These files are deleted if DuckStation is uninstalled.</source>
+        <comment>game_folders_copy_to_local_storage</comment>
+        <translation>Kopieer je games met een bestandsbeheerder naar deze map en kies daarna ‘Nieuwe games zoeken’ in het menu:
+
+%s
+
+Deze bestanden worden verwijderd als je DuckStation verwijdert.</translation>
+    </message>
+    <message>
+        <source>This device has no file picker.</source>
+        <comment>no_file_picker</comment>
+        <translation>Dit apparaat heeft geen bestandskiezer.</translation>
+    </message>
+    <message>
         <source>Back</source>
         <comment>game_folders_back</comment>
         <translation>Terug</translation>
@@ -2167,6 +2190,36 @@ Huidige toewijzing: %s</translation>
         <source>No game folders have been added. Tap the + button to add a folder containing your games.</source>
         <comment>game_folders_empty</comment>
         <translation>Er zijn nog geen gamemappen toegevoegd. Tik op de knop + om een map met uw games toe te voegen.</translation>
+    </message>
+    <message>
+        <source>Local Storage</source>
+        <comment>game_folders_tab_local_storage</comment>
+        <translation>Lokale opslag</translation>
+    </message>
+    <message>
+        <source>Local storage is for devices that do not support selecting game folders through the system file picker (Storage Access Framework). Games can be copied here with Add Files, or placed in this folder with a file manager or over USB. The folder is created when scanning is turned on. These files are deleted if DuckStation is uninstalled.</source>
+        <comment>local_game_storage_message</comment>
+        <translation>Lokale opslag is bedoeld voor apparaten waarop je geen gamemappen kunt selecteren met de bestandskiezer van het systeem (Storage Access Framework). Kopieer games hierheen met ‘Bestanden toevoegen’ of zet ze in deze map met een bestandsbeheerder of via USB. De map wordt aangemaakt zodra zoeken is ingeschakeld. Deze bestanden worden verwijderd als je DuckStation verwijdert.</translation>
+    </message>
+    <message>
+        <source>Scan Local Storage</source>
+        <comment>local_game_storage_scan</comment>
+        <translation>Lokale opslag doorzoeken</translation>
+    </message>
+    <message>
+        <source>Copies the selected files into local storage. Select a disc image&apos;s .cue file together with its .bin files.</source>
+        <comment>local_game_storage_add_files_summary</comment>
+        <translation>Kopieert de geselecteerde bestanden naar de lokale opslag. Selecteer het .cue-bestand van de schijfkopie samen met de bijbehorende .bin-bestanden.</translation>
+    </message>
+    <message>
+        <source>No files are in local storage.</source>
+        <comment>local_game_storage_empty</comment>
+        <translation>Er staan geen bestanden in de lokale opslag.</translation>
+    </message>
+    <message>
+        <source>%s already exists in local storage. Do you want to overwrite it?</source>
+        <comment>local_game_storage_overwrite_confirm</comment>
+        <translation>%s staat al in de lokale opslag. Wil je het bestand overschrijven?</translation>
     </message>
     <message>
         <source>Global Settings</source>
@@ -4142,21 +4195,6 @@ De indeling van uw touchscreencontroller is ook omgezet. Omdat de knoppen op de 
         <translation>Uit uitgesloten paden verwijderen</translation>
     </message>
     <message>
-        <source>Local Game Storage</source>
-        <comment>game_folders_tab_local_storage</comment>
-        <translation>Lokale gameopslag</translation>
-    </message>
-    <message>
-        <source>Local game storage is for devices that do not support selecting game folders through the system file picker (Storage Access Framework). Games can be copied here with Add Files, or placed in this folder with a file manager or over USB.</source>
-        <comment>local_game_storage_message</comment>
-        <translation>Lokale gameopslag is bedoeld voor apparaten waarop je geen gamemappen kunt selecteren via de bestandskiezer van het systeem (Storage Access Framework). Je kunt hier games naartoe kopiëren met Bestanden toevoegen, of ze met een bestandsbeheerder of via USB in deze map plaatsen.</translation>
-    </message>
-    <message>
-        <source>Scan Local Game Storage</source>
-        <comment>local_game_storage_scan</comment>
-        <translation>Lokale gameopslag scannen</translation>
-    </message>
-    <message>
         <source>Searches this folder and its subfolders for games.</source>
         <comment>local_game_storage_scan_summary</comment>
         <translation>Zoekt in deze map en de bijbehorende submappen naar games.</translation>
@@ -4172,29 +4210,14 @@ De indeling van uw touchscreencontroller is ook omgezet. Omdat de knoppen op de 
         <translation>Bestanden toevoegen</translation>
     </message>
     <message>
-        <source>Copies the selected files into local game storage. Select a disc image&apos;s .cue file together with its .bin files.</source>
-        <comment>local_game_storage_add_files_summary</comment>
-        <translation>Kopieert de geselecteerde bestanden naar de lokale gameopslag. Selecteer het .cue-bestand van een schijfimage samen met de bijbehorende .bin-bestanden.</translation>
-    </message>
-    <message>
         <source>Files</source>
         <comment>local_game_storage_files</comment>
         <translation>Bestanden</translation>
     </message>
     <message>
-        <source>No files are in local game storage.</source>
-        <comment>local_game_storage_empty</comment>
-        <translation>Er staan geen bestanden in de lokale gameopslag.</translation>
-    </message>
-    <message>
         <source>Copying %1$s (%2$d of %3$d)…</source>
         <comment>local_game_storage_copying</comment>
         <translation>%1$s kopiëren (%2$d van %3$d)…</translation>
-    </message>
-    <message>
-        <source>%s already exists in local game storage. Do you want to overwrite it?</source>
-        <comment>local_game_storage_overwrite_confirm</comment>
-        <translation>%s bestaat al in de lokale gameopslag. Wil je het overschrijven?</translation>
     </message>
     <message>
         <source>More file actions</source>
@@ -4255,6 +4278,16 @@ De indeling van uw touchscreencontroller is ook omgezet. Omdat de knoppen op de 
         <source>Shows the title of each game below its cover in the grid view.</source>
         <comment>settings_summary_show_grid_captions</comment>
         <translation>Toont de titel van elk spel onder de cover in de rasterweergave.</translation>
+    </message>
+    <message>
+        <source>Show Start File Button</source>
+        <comment>settings_show_start_file_button</comment>
+        <translation>Knop ‘Bestand starten’ tonen</translation>
+    </message>
+    <message>
+        <source>Shows a floating button over the game list for starting a file. Start File is always available in the menu.</source>
+        <comment>settings_summary_show_start_file_button</comment>
+        <translation>Toont een zwevende knop op de spellenlijst waarmee je een bestand kunt starten. ‘Bestand starten’ is altijd beschikbaar in het menu.</translation>
     </message>
     <message>
         <source>Show Localized Titles</source>
@@ -6859,6 +6892,32 @@ Games met meerdere tracks in bin-formaat hebben een cuesheet (.cue) nodig om te 
         <translation>Renderer, resolutie, weergave en schermafbeeldingen</translation>
     </message>
     <message>
+        <source>Games kept in local storage</source>
+        <comment>game_folders_tab_local_storage_summary</comment>
+        <translation>Games in de lokale opslag</translation>
+    </message>
+    <message>
+        <source>This device has no file picker. To add a BIOS image, make sure Use Local Storage is turned on in the BIOS settings, then use a file manager to copy the image to:
+
+%s</source>
+        <comment>bios_no_picker</comment>
+        <translation>Dit apparaat heeft geen bestandskiezer. Schakel ‘Lokale opslag gebruiken’ in de BIOS-instellingen in om een BIOS-image toe te voegen. Kopieer de image vervolgens met een bestandsbeheerder naar:
+
+%s</translation>
+    </message>
+    <message>
+        <source>Use Local Storage</source>
+        <comment>bios_use_local_storage</comment>
+        <translation>Lokale opslag gebruiken</translation>
+    </message>
+    <message>
+        <source>Keeps BIOS images in local storage, which file managers can access. These files are deleted if DuckStation is uninstalled.
+%s</source>
+        <comment>bios_use_local_storage_summary</comment>
+        <translation>Bewaart BIOS-images in de lokale opslag, die toegankelijk is via bestandsbeheerders. Deze bestanden worden verwijderd als je DuckStation verwijdert.
+%s</translation>
+    </message>
+    <message>
         <source>Frame Rate</source>
         <comment>settings_frame_rate</comment>
         <translation>Framerate</translation>
@@ -7657,11 +7716,6 @@ ${serial}: Serienummer van het spel.</translation>
         <source>Paths left out of the game list</source>
         <comment>game_folders_tab_excluded_summary</comment>
         <translation>Paden die uit de spellenlijst worden weggelaten</translation>
-    </message>
-    <message>
-        <source>Games stored in the app&apos;s own storage</source>
-        <comment>game_folders_tab_local_storage_summary</comment>
-        <translation>Spellen in de eigen opslagruimte van de app</translation>
     </message>
     <message>
         <source>Install BIOS</source>
@@ -9499,26 +9553,6 @@ U kunt DuckStation handmatig bijwerken door de nieuwste release opnieuw te downl
         <translation>Zoeken...</translation>
     </message>
     <message>
-        <source>Parallel Port</source>
-        <translation>Parallelle poort</translation>
-    </message>
-    <message>
-        <source>Device Type:</source>
-        <translation>Apparaattype:</translation>
-    </message>
-    <message>
-        <source>Image Path:</source>
-        <translation>Imagepad:</translation>
-    </message>
-    <message>
-        <source>Cartridge Switch On</source>
-        <translation>Cartridgeschakelaar aan</translation>
-    </message>
-    <message>
-        <source>Allow Image Writes</source>
-        <translation>Schrijven naar image toestaan</translation>
-    </message>
-    <message>
         <source>Options</source>
         <translation>Opties</translation>
     </message>
@@ -9583,44 +9617,8 @@ U kunt DuckStation handmatig bijwerken door de nieuwste release opnieuw te downl
         <translation>Installeert een nieuwe BIOS-image in de BIOS-map van de emulator.</translation>
     </message>
     <message>
-        <source>Device Type</source>
-        <translation>Apparaattype</translation>
-    </message>
-    <message>
-        <source>None</source>
-        <translation>Geen</translation>
-    </message>
-    <message>
-        <source>Simulates a device plugged into the console&apos;s parallel port. Usually these are flash cartridges, and require some sort of image dump to function.</source>
-        <translation>Simuleert een apparaat dat op de parallelle poort van de console is aangesloten. Dit zijn meestal flashcartridges, waarvoor een image-dump nodig is om te functioneren.</translation>
-    </message>
-    <message>
-        <source>Image Path</source>
-        <translation>Imagepad</translation>
-    </message>
-    <message>
-        <source>Empty</source>
-        <translation>Leeg</translation>
-    </message>
-    <message>
-        <source>Sets the path to the image used for flash cartridges.</source>
-        <translation>Stelt het pad in naar de image die voor flashcartridges wordt gebruikt.</translation>
-    </message>
-    <message>
-        <source>Checked</source>
-        <translation>Aan</translation>
-    </message>
-    <message>
-        <source>Simulates the position of the switch on the cartridge. Most cartridges require the switch to be on for it to activate on startup.</source>
-        <translation>Simuleert de stand van de schakelaar op de cartridge. Voor de meeste cartridges moet de schakelaar aanstaan om deze bij het opstarten te activeren.</translation>
-    </message>
-    <message>
         <source>Unchecked</source>
         <translation>Uit</translation>
-    </message>
-    <message>
-        <source>Stores any images made to the cartridge&apos;s flash storage back to the host&apos;s file system. &lt;strong&gt;This will overwrite your cartridge dump,&lt;/strong&gt; you should ensure you have a backup first.</source>
-        <translation>Slaat images die naar de flashopslag van de cartridge zijn geschreven weer op in het bestandssysteem van de host. &lt;strong&gt;Hiermee wordt uw cartridge-dump overschreven,&lt;/strong&gt; zorg dus eerst voor een back-up.</translation>
     </message>
     <message>
         <source>Resets the SPU when the game starts, removing leftover BIOS reverb echoes in games that do not initialize it. Has no effect when fast booting.</source>
@@ -9629,10 +9627,6 @@ U kunt DuckStation handmatig bijwerken door de nieuwste release opnieuw te downl
     <message>
         <source>%1 (Missing)</source>
         <translation>%1 (Ontbreekt)</translation>
-    </message>
-    <message>
-        <source>Select PIO Image</source>
-        <translation>PIO-image selecteren</translation>
     </message>
 </context>
 <context>
@@ -12655,10 +12649,6 @@ Dit bestand kan meerdere gigabytes groot worden, dus let op SSD-slijtage.</trans
     <message>
         <source>Export Shared Memory</source>
         <translation>Gedeeld geheugen exporteren</translation>
-    </message>
-    <message>
-        <source>Redirect SIO to TTY</source>
-        <translation>SIO omleiden naar TTY</translation>
     </message>
     <message>
         <source>Enable PCDrv</source>
@@ -15916,6 +15906,10 @@ Controleer uw gebruikersnaam en wachtwoord en probeer het opnieuw.</translation>
         <translation>Nabijgelegen tonen</translation>
     </message>
     <message>
+        <source>Show SIO Statistics</source>
+        <translation>SIO-statistieken tonen</translation>
+    </message>
+    <message>
         <source>Shows information about input and audio latency in the top-right corner of the display.</source>
         <translation>Toont informatie over invoer- en audiolatentie in de rechterbovenhoek van het scherm.</translation>
     </message>
@@ -15926,6 +15920,10 @@ Controleer uw gebruikersnaam en wachtwoord en probeer het opnieuw.</translation>
     <message>
         <source>Shows on-screen-display messages when events occur. Errors and warnings are still displayed regardless of this setting.</source>
         <translation>Toont OSD-berichten wanneer gebeurtenissen plaatsvinden. Fouten en waarschuwingen worden ongeacht deze instelling nog steeds weergegeven.</translation>
+    </message>
+    <message>
+        <source>Shows serial port transfer rates in the top-right corner of the display. Link cable connections also show the emulated latency and time spent waiting for the other system.</source>
+        <translation>Toont de overdrachtssnelheden van de seriële poort rechtsboven in het scherm. Bij linkkabelverbindingen worden ook de geëmuleerde vertraging en wachttijd op het andere systeem getoond.</translation>
     </message>
     <message>
         <source>Shows the host&apos;s CPU usage of each system thread in the top-right corner of the display.</source>
@@ -18328,6 +18326,10 @@ Weet u zeker dat u wilt doorgaan?</translation>
         <translation>PGXP-projectieprecisie behouden</translation>
     </message>
     <message>
+        <source>Link Cable Maximum Latency</source>
+        <translation>Maximale linkkabelvertraging</translation>
+    </message>
+    <message>
         <source>Disc Set</source>
         <translation>Schijfset</translation>
     </message>
@@ -18777,14 +18779,6 @@ Recursief doorzoeken kost meer tijd, maar zal bestanden in subfolders vinden.</t
         <translation>Vergroot het videogeheugen als de patch is ingeschakeld.</translation>
     </message>
     <message>
-        <source>%1% Overclock</source>
-        <translation>Overklokken naar %1%</translation>
-    </message>
-    <message>
-        <source>Overclocks the emulated CPU when enabled, unless an overclock is already set.</source>
-        <translation>Overklokt de geëmuleerde CPU als de patch is ingeschakeld, tenzij er al een overklok is ingesteld.</translation>
-    </message>
-    <message>
         <source>Enables PGXP Projection Precision</source>
         <translation>Schakelt behoud van PGXP-projectieprecisie in</translation>
     </message>
@@ -18847,6 +18841,14 @@ Recursief doorzoeken kost meer tijd, maar zal bestanden in subfolders vinden.</t
     <message>
         <source>This patch is enabled automatically when it is needed.</source>
         <translation>Deze patch wordt automatisch ingeschakeld wanneer dat nodig is.</translation>
+    </message>
+    <message>
+        <source>At Least %1% Overclock</source>
+        <translation>CPU-kloksnelheid van minstens %1%</translation>
+    </message>
+    <message>
+        <source>Overclocks the emulated CPU when enabled. Your settings or other patches can raise it further.</source>
+        <translation>Verhoogt de kloksnelheid van de geëmuleerde CPU als deze optie is ingeschakeld. Je instellingen of andere patches kunnen de kloksnelheid nog verder verhogen.</translation>
     </message>
     <message>
         <source>No description provided.</source>
@@ -21529,6 +21531,129 @@ Shift-klik om meerdere bindingen in te stellen.</translation>
     </message>
 </context>
 <context>
+    <name>LinkExpansionSettingsWidget</name>
+    <message>
+        <source>Serial Port</source>
+        <translation>Seriële poort</translation>
+    </message>
+    <message>
+        <source>Device Type:</source>
+        <translation>Apparaattype:</translation>
+    </message>
+    <message>
+        <source>Address:</source>
+        <translation>Adres:</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>Poort:</translation>
+    </message>
+    <message>
+        <source>Server Latency:</source>
+        <translation>Serververtraging:</translation>
+    </message>
+    <message>
+        <source>Parallel Port</source>
+        <translation>Parallelle poort</translation>
+    </message>
+    <message>
+        <source>Image Path:</source>
+        <translation>Pad naar image:</translation>
+    </message>
+    <message>
+        <source>Browse...</source>
+        <translation>Bladeren...</translation>
+    </message>
+    <message>
+        <source>Cartridge Switch On</source>
+        <translation>Cartridgeschakelaar aan</translation>
+    </message>
+    <message>
+        <source>Allow Image Writes</source>
+        <translation>Schrijven naar image toestaan</translation>
+    </message>
+    <message>
+        <source>%1 µs (Default)</source>
+        <translation>%1 µs (standaard)</translation>
+    </message>
+    <message>
+        <source>Serial Port Device Type</source>
+        <translation>Apparaattype voor seriële poort</translation>
+    </message>
+    <message>
+        <source>On Demand</source>
+        <translation>Op aanvraag</translation>
+    </message>
+    <message>
+        <source>Connects a link cable to another instance of DuckStation for two-player games, with this instance as either the server or the client. On Demand leaves the port unconnected until a session is started from the Tools menu. The loopback plug connects the port to itself, which is only useful for testing. TTY Console writes any text sent to the port to the log. Raw TCP Server connects the port to any program which can open a TCP connection, such as a terminal.</source>
+        <translation>Verbindt twee DuckStation-instanties via een linkkabel om met twee spelers te spelen. Deze instantie werkt als server of client. Met ‘Op aanvraag’ blijft de poort losgekoppeld totdat je een sessie start in het menu Hulpmiddelen. De loopbackstekker verbindt de poort met zichzelf en is alleen voor tests bestemd. De TTY-console schrijft alle tekst die naar de poort wordt gestuurd naar het logboek. De ruwe TCP-server verbindt de poort met elk programma dat een TCP-verbinding kan openen, zoals een terminal.</translation>
+    </message>
+    <message>
+        <source>Serial Port Address</source>
+        <translation>Adres van seriële poort</translation>
+    </message>
+    <message>
+        <source>The address the server listens on, or the client connects to. There is no password, so anyone who can reach the server&apos;s address can connect to it.</source>
+        <translation>Het adres waarop de server luistert of waarmee de client verbinding maakt. Er is geen wachtwoord. Iedereen die het serveradres kan bereiken, kan verbinding maken.</translation>
+    </message>
+    <message>
+        <source>Link Cable Server Latency</source>
+        <translation>Serververtraging van linkkabel</translation>
+    </message>
+    <message>
+        <source>%1 µs</source>
+        <translation>%1 µs</translation>
+    </message>
+    <message>
+        <source>How long data takes to cross the cable. Increase it if emulation slows down while connected over a network. Higher values can lower the frame rate of some games, so games which are known to need a lower value will use that instead. Only the server&apos;s setting is used, and it can be changed while connected.</source>
+        <translation>De tijd die gegevens nodig hebben om de kabel te passeren. Verhoog deze waarde als de emulatie over een netwerkverbinding trager wordt. Hogere waarden kunnen de beeldsnelheid in sommige games verlagen. Games waarvan bekend is dat ze een lagere waarde nodig hebben, gebruiken die waarde. Alleen de instelling van de server geldt. Deze kan tijdens de verbinding worden gewijzigd.</translation>
+    </message>
+    <message>
+        <source>Device Type</source>
+        <translation>Apparaattype</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>Geen</translation>
+    </message>
+    <message>
+        <source>Simulates a device plugged into the console&apos;s parallel port. Usually these are flash cartridges, and require some sort of image dump to function.</source>
+        <translation>Emuleert een apparaat dat is aangesloten op de parallelle poort van de console. Meestal zijn dit flashcartridges, die een uitgelezen cartridge-image nodig hebben om te werken.</translation>
+    </message>
+    <message>
+        <source>Image Path</source>
+        <translation>Pad naar image</translation>
+    </message>
+    <message>
+        <source>Empty</source>
+        <translation>Leeg</translation>
+    </message>
+    <message>
+        <source>Sets the path to the image used for flash cartridges.</source>
+        <translation>Stelt het pad in naar de image voor flashcartridges.</translation>
+    </message>
+    <message>
+        <source>Checked</source>
+        <translation>Aangevinkt</translation>
+    </message>
+    <message>
+        <source>Simulates the position of the switch on the cartridge. Most cartridges require the switch to be on for it to activate on startup.</source>
+        <translation>Emuleert de stand van de schakelaar op de cartridge. Bij de meeste cartridges moet de schakelaar aanstaan om de cartridge bij het opstarten te activeren.</translation>
+    </message>
+    <message>
+        <source>Unchecked</source>
+        <translation>Niet aangevinkt</translation>
+    </message>
+    <message>
+        <source>Stores any images made to the cartridge&apos;s flash storage back to the host&apos;s file system. &lt;strong&gt;This will overwrite your cartridge dump,&lt;/strong&gt; you should ensure you have a backup first.</source>
+        <translation>Slaat wijzigingen in het flashgeheugen van de cartridge op in het bestandssysteem van de host. &lt;strong&gt;Dit overschrijft de uitgelezen cartridge-image.&lt;/strong&gt; Maak eerst een reservekopie.</translation>
+    </message>
+    <message>
+        <source>Select PIO Image</source>
+        <translation>PIO-image selecteren</translation>
+    </message>
+</context>
+<context>
     <name>LogWidget</name>
     <message>
         <source>Dropped %1 log messages, please use file or system console logging.
@@ -22164,6 +22289,22 @@ Shift-klik om meerdere bindingen in te stellen.</translation>
         <translation>Configureert geavanceerde opties voor de applicatie.</translation>
     </message>
     <message>
+        <source>Connects the serial port to another instance of DuckStation.</source>
+        <translation>Verbindt de seriële poort met een andere DuckStation-instantie.</translation>
+    </message>
+    <message>
+        <source>&amp;Link Cable</source>
+        <translation>Link&amp;kabel</translation>
+    </message>
+    <message>
+        <source>Link &amp;&amp; E&amp;xpansion</source>
+        <translation>Verbinding &amp;&amp; &amp;uitbreiding</translation>
+    </message>
+    <message>
+        <source>Configures devices connected to the console&apos;s expansion ports.</source>
+        <translation>Configureert apparaten die op de uitbreidingspoorten van de console zijn aangesloten.</translation>
+    </message>
+    <message>
         <source>&amp;Folders</source>
         <translation>&amp;Mappen</translation>
     </message>
@@ -22202,6 +22343,10 @@ Shift-klik om meerdere bindingen in te stellen.</translation>
     <message>
         <source>Dump SPU Voices (Media Capture)</source>
         <translation>SPU-stemmen naar bestanden wegschrijven (mediaopname)</translation>
+    </message>
+    <message>
+        <source>Show SIO State</source>
+        <translation>SIO-status tonen</translation>
     </message>
     <message>
         <source>Takes a screenshot of the current content.</source>
@@ -22358,6 +22503,38 @@ Shift-klik om meerdere bindingen in te stellen.</translation>
     <message>
         <source>Invalidates the cache of available replacement textures.</source>
         <translation>Maakt de cache van beschikbare textuurvervangingen ongeldig.</translation>
+    </message>
+    <message>
+        <source>Start &amp;Server</source>
+        <translation>&amp;Server starten</translation>
+    </message>
+    <message>
+        <source>Waits for another instance to connect, using the address and port from the settings.</source>
+        <translation>Wacht op een verbinding van een andere instantie op het ingestelde adres en poortnummer.</translation>
+    </message>
+    <message>
+        <source>&amp;Connect to Server...</source>
+        <translation>&amp;Verbinden met server...</translation>
+    </message>
+    <message>
+        <source>Connects to another instance which has started a server.</source>
+        <translation>Maakt verbinding met een andere instantie die een server heeft gestart.</translation>
+    </message>
+    <message>
+        <source>Start &amp;Raw TCP Server</source>
+        <translation>&amp;Ruwe TCP-server starten</translation>
+    </message>
+    <message>
+        <source>Connects the serial port to a terminal program, using the address and port from the settings.</source>
+        <translation>Verbindt de seriële poort met een terminalprogramma op het ingestelde adres en poortnummer.</translation>
+    </message>
+    <message>
+        <source>&amp;Disconnect</source>
+        <translation>Verbinding ver&amp;breken</translation>
+    </message>
+    <message>
+        <source>Ends the current link cable session.</source>
+        <translation>Beëindigt de huidige linkkabelsessie.</translation>
     </message>
     <message>
         <source>Saves the emulated GPU commands to a file that can be later replayed.</source>
@@ -22902,6 +23079,18 @@ Wilt u de save state verwijderen en de game toch opstarten?</translation>
     <message>
         <source>Media Capture</source>
         <translation>Media-opname</translation>
+    </message>
+    <message>
+        <source>Connect Link Cable</source>
+        <translation>Linkkabel aansluiten</translation>
+    </message>
+    <message>
+        <source>Server address and port:</source>
+        <translation>Serveradres en -poort:</translation>
+    </message>
+    <message>
+        <source>&apos;%1&apos; is not a valid address.</source>
+        <translation>‘%1’ is geen geldig adres.</translation>
     </message>
     <message>
         <source>Copy Error</source>
@@ -24661,6 +24850,10 @@ Fout: {1}</translation>
         <translation>Controllerinvoer weergeven</translation>
     </message>
     <message>
+        <source>Show SIO Statistics</source>
+        <translation>SIO-statistieken tonen</translation>
+    </message>
+    <message>
         <source>Show Settings</source>
         <translation>Instellingen weergeven</translation>
     </message>
@@ -24771,6 +24964,10 @@ Fout: {1}</translation>
     <message>
         <source>Shows information about input and audio latency in the top-right corner of the display.</source>
         <translation>Geeft informatie over invoer- en audiolatentie weer in de rechterbovenhoek van het scherm.</translation>
+    </message>
+    <message>
+        <source>Shows serial port transfer rates in the top-right corner of the display. Link cable connections also show the emulated latency and time spent waiting for the other system.</source>
+        <translation>Toont de overdrachtssnelheden van de seriële poort rechtsboven in het scherm. Bij linkkabelverbindingen worden ook de geëmuleerde vertraging en wachttijd op het andere systeem getoond.</translation>
     </message>
     <message>
         <source>Shows the history of frame rendering times as a graph in the top-right corner of the display.</source>
@@ -25697,6 +25894,111 @@ Wilt u de snelkoppeling bijwerken zodat deze naar de huidige locatie verwijst?</
     <message>
         <source>SDL-{0}/{1}{2}{3}</source>
         <translation>SDL-{0}/{1}{2}{3}</translation>
+    </message>
+</context>
+<context>
+    <name>SIO</name>
+    <message>
+        <source>The system was reset.</source>
+        <translation>Het systeem is gereset.</translation>
+    </message>
+    <message>
+        <source>The connection was closed.</source>
+        <translation>De verbinding is gesloten.</translation>
+    </message>
+    <message>
+        <source>A save state was loaded.</source>
+        <translation>Er is een opslagstatus geladen.</translation>
+    </message>
+    <message>
+        <source>Raw TCP Server Failed</source>
+        <translation>Kan ruwe TCP-server niet starten</translation>
+    </message>
+    <message>
+        <source>Link Cable Setup Failed</source>
+        <translation>Kan linkkabel niet instellen</translation>
+    </message>
+    <message>
+        <source>Raw TCP Server Started</source>
+        <translation>Ruwe TCP-server gestart</translation>
+    </message>
+    <message>
+        <source>Link Cable Server Started</source>
+        <translation>Linkkabelserver gestart</translation>
+    </message>
+    <message>
+        <source>Waiting for a connection on {}:{}.</source>
+        <translation>Wachten op een verbinding op {}:{}.</translation>
+    </message>
+    <message>
+        <source>Connecting Link Cable</source>
+        <translation>Linkkabel verbinden</translation>
+    </message>
+    <message>
+        <source>Connecting to {}:{}...</source>
+        <translation>Verbinden met {}:{}...</translation>
+    </message>
+    <message>
+        <source>Link Cable Connected</source>
+        <translation>Linkkabel verbonden</translation>
+    </message>
+    <message>
+        <source>{} µs latency</source>
+        <translation>{} µs vertraging</translation>
+    </message>
+    <message>
+        <source>Link Cable Disconnected</source>
+        <translation>Linkkabel losgekoppeld</translation>
+    </message>
+    <message>
+        <source>Raw TCP Client Disconnected</source>
+        <translation>Ruwe TCP-client losgekoppeld</translation>
+    </message>
+    <message>
+        <source>Link Cable Connection Failed</source>
+        <translation>Linkkabelverbinding mislukt</translation>
+    </message>
+    <message>
+        <source>Could not connect to {}:{}, still trying.
+{}</source>
+        <translation>Verbinding met {}:{} mislukt. Er wordt opnieuw geprobeerd verbinding te maken.
+{}</translation>
+    </message>
+    <message>
+        <source>Raw TCP Client Connected</source>
+        <translation>Ruwe TCP-client verbonden</translation>
+    </message>
+    <message>
+        <source>The serial port is now connected to the client.</source>
+        <translation>De seriële poort is nu met de client verbonden.</translation>
+    </message>
+    <message>
+        <source>The client closed the connection.</source>
+        <translation>De client heeft de verbinding gesloten.</translation>
+    </message>
+    <message>
+        <source>Link Cable Error</source>
+        <translation>Linkkabelfout</translation>
+    </message>
+    <message>
+        <source>Unexpected data received, is the other player using the same version?</source>
+        <translation>Onverwachte gegevens ontvangen. Gebruikt de andere speler dezelfde versie?</translation>
+    </message>
+    <message>
+        <source>Too much data was received.</source>
+        <translation>Er zijn te veel gegevens ontvangen.</translation>
+    </message>
+    <message>
+        <source>The connection to the other player was lost.</source>
+        <translation>De verbinding met de andere speler is verbroken.</translation>
+    </message>
+    <message>
+        <source>Waiting For Link Cable</source>
+        <translation>Wachten op het andere systeem</translation>
+    </message>
+    <message>
+        <source>The other player is paused or not responding.</source>
+        <translation>De andere speler heeft gepauzeerd of reageert niet.</translation>
     </message>
 </context>
 <context>
@@ -26796,6 +27098,36 @@ Wilt u deze map maken?</translation>
         <translation>Xplorer/Xploder-cartridge</translation>
     </message>
     <message>
+        <source>On Demand</source>
+        <comment>SIOLinkMode</comment>
+        <translation>Op aanvraag</translation>
+    </message>
+    <message>
+        <source>Loopback Plug</source>
+        <comment>SIOLinkMode</comment>
+        <translation>Loopbackstekker</translation>
+    </message>
+    <message>
+        <source>TTY Console</source>
+        <comment>SIOLinkMode</comment>
+        <translation>TTY-console</translation>
+    </message>
+    <message>
+        <source>Link Cable (Server)</source>
+        <comment>SIOLinkMode</comment>
+        <translation>Linkkabel (server)</translation>
+    </message>
+    <message>
+        <source>Link Cable (Client)</source>
+        <comment>SIOLinkMode</comment>
+        <translation>Linkkabel (client)</translation>
+    </message>
+    <message>
+        <source>Raw TCP Server</source>
+        <comment>SIOLinkMode</comment>
+        <translation>Ruwe TCP-server</translation>
+    </message>
+    <message>
         <source>Null (No Output)</source>
         <comment>AudioBackend</comment>
         <translation>Null (Geen uitvoer)</translation>
@@ -26912,10 +27244,6 @@ Wilt u deze map maken?</translation>
         <translation>BIOS</translation>
     </message>
     <message>
-        <source>&lt;strong&gt;BIOS Settings&lt;/strong&gt;&lt;hr&gt;These options control which BIOS and expansion port is used.&lt;br&gt;&lt;br&gt;Mouse over an option for additional information, and Shift+Wheel to scroll this panel.</source>
-        <translation>&lt;strong&gt;BIOS-instellingen&lt;/strong&gt;&lt;hr&gt;Deze opties bepalen welke BIOS en uitbreidingspoort worden gebruikt.&lt;br&gt;&lt;br&gt;Beweeg de muis over een optie voor aanvullende informatie en gebruik Shift+Wheel om dit paneel te scrollen.</translation>
-    </message>
-    <message>
         <source>&lt;strong&gt;Console Settings&lt;/strong&gt;&lt;hr&gt;These options determine the configuration of the simulated console.&lt;br&gt;&lt;br&gt;Mouse over an option for additional information, and Shift+Wheel to scroll this panel.</source>
         <translation>&lt;strong&gt;Console-instellingen&lt;/strong&gt;&lt;hr&gt;Deze opties bepalen de configuratie van de gesimuleerde console.&lt;br&gt;&lt;br&gt;Beweeg de muis over een optie voor aanvullende informatie en gebruik Shift+Wheel om dit paneel te scrollen.</translation>
     </message>
@@ -26971,6 +27299,14 @@ Wilt u deze map maken?</translation>
     <message>
         <source>&lt;strong&gt;Capture Settings&lt;/strong&gt;&lt;hr&gt;These options determine how screenshots and videos are captured by the application.</source>
         <translation>&lt;strong&gt;Opname-instellingen&lt;/strong&gt;&lt;hr&gt;Deze opties bepalen hoe schermafbeeldingen en video&apos;s door de toepassing worden opgenomen.</translation>
+    </message>
+    <message>
+        <source>Link &amp; Expansion</source>
+        <translation>Verbinding en uitbreiding</translation>
+    </message>
+    <message>
+        <source>&lt;strong&gt;Link &amp;amp; Expansion Settings&lt;/strong&gt;&lt;hr&gt;These options control what is connected to the console&apos;s serial and parallel ports.&lt;br&gt;&lt;br&gt;Mouse over an option for additional information, and Shift+Wheel to scroll this panel.</source>
+        <translation>&lt;strong&gt;Verbindings- en uitbreidingsinstellingen&lt;/strong&gt;&lt;hr&gt;Deze opties bepalen welke apparaten op de seriële en parallelle poort van de console zijn aangesloten.&lt;br&gt;&lt;br&gt;Beweeg de muisaanwijzer over een optie voor meer informatie. Gebruik Shift+muiswiel om door dit paneel te scrollen.</translation>
     </message>
     <message>
         <source>Folders</source>
@@ -27043,6 +27379,10 @@ Wilt u doorgaan?</translation>
     <message>
         <source>&lt;strong&gt;Game List Settings&lt;/strong&gt;&lt;hr&gt;These options control which directories are scanned to populate the game list.&lt;br&gt;&lt;br&gt;Mouse over an option for additional information.</source>
         <translation>&lt;strong&gt;Instellingen gamelijst&lt;/strong&gt;&lt;hr&gt;Met deze opties bepaal je welke mappen worden gescand om de gamelijst te vullen.&lt;br&gt;&lt;br&gt;Beweeg de muisaanwijzer over een optie voor extra informatie.</translation>
+    </message>
+    <message>
+        <source>&lt;strong&gt;BIOS Settings&lt;/strong&gt;&lt;hr&gt;These options control which BIOS image is used.&lt;br&gt;&lt;br&gt;Mouse over an option for additional information, and Shift+Wheel to scroll this panel.</source>
+        <translation>&lt;strong&gt;BIOS-instellingen&lt;/strong&gt;&lt;hr&gt;Deze opties bepalen welke BIOS-image wordt gebruikt.&lt;br&gt;&lt;br&gt;Beweeg de muisaanwijzer over een optie voor meer informatie. Gebruik Shift+muiswiel om door dit paneel te scrollen.</translation>
     </message>
     <message>
         <source>Emulation</source>

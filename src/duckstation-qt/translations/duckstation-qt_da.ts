@@ -2508,21 +2508,6 @@ Aktuel tildeling: %s</translation>
         <translation>Fjern fra udeladte stier</translation>
     </message>
     <message>
-        <source>Local Game Storage</source>
-        <comment>game_folders_tab_local_storage</comment>
-        <translation>Lokalt spillager</translation>
-    </message>
-    <message>
-        <source>Local game storage is for devices that do not support selecting game folders through the system file picker (Storage Access Framework). Games can be copied here with Add Files, or placed in this folder with a file manager or over USB.</source>
-        <comment>local_game_storage_message</comment>
-        <translation>Lokalt spillager er til enheder, som ikke understøtter valg af spilmapper via systemets filvælger (Storage Access Framework). Spil kan kopieres hertil med Tilføj filer eller placeres i denne mappe med en filhåndtering eller via USB.</translation>
-    </message>
-    <message>
-        <source>Scan Local Game Storage</source>
-        <comment>local_game_storage_scan</comment>
-        <translation>Søg i lokalt spillager</translation>
-    </message>
-    <message>
         <source>Searches this folder and its subfolders for games.</source>
         <comment>local_game_storage_scan_summary</comment>
         <translation>Søger efter spil i denne mappe og dens undermapper.</translation>
@@ -2538,29 +2523,14 @@ Aktuel tildeling: %s</translation>
         <translation>Tilføj filer</translation>
     </message>
     <message>
-        <source>Copies the selected files into local game storage. Select a disc image&apos;s .cue file together with its .bin files.</source>
-        <comment>local_game_storage_add_files_summary</comment>
-        <translation>Kopierer de valgte filer til det lokale spillager. Vælg et diskbilledes .cue-fil sammen med dets .bin-filer.</translation>
-    </message>
-    <message>
         <source>Files</source>
         <comment>local_game_storage_files</comment>
         <translation>Filer</translation>
     </message>
     <message>
-        <source>No files are in local game storage.</source>
-        <comment>local_game_storage_empty</comment>
-        <translation>Der er ingen filer i det lokale spillager.</translation>
-    </message>
-    <message>
         <source>Copying %1$s (%2$d of %3$d)…</source>
         <comment>local_game_storage_copying</comment>
         <translation>Kopierer %1$s (%2$d af %3$d)…</translation>
-    </message>
-    <message>
-        <source>%s already exists in local game storage. Do you want to overwrite it?</source>
-        <comment>local_game_storage_overwrite_confirm</comment>
-        <translation>%s findes allerede i det lokale spillager. Vil du overskrive den?</translation>
     </message>
     <message>
         <source>More file actions</source>
@@ -3509,6 +3479,11 @@ Aktuel tildeling: %s</translation>
         <translation>Renderer, opløsning, visning og skærmbilleder</translation>
     </message>
     <message>
+        <source>Games kept in local storage</source>
+        <comment>game_folders_tab_local_storage_summary</comment>
+        <translation>Spil på lokalt lager</translation>
+    </message>
+    <message>
         <source>Frame Rate</source>
         <comment>settings_frame_rate</comment>
         <translation>Billedfrekvens</translation>
@@ -3554,9 +3529,72 @@ Aktuel tildeling: %s</translation>
         <translation>Styrer lydstyrken for lydeffekter fra Big Picture-grænsefladen og præstationsmeddelelser.</translation>
     </message>
     <message>
+        <source>This device has no file picker. Do you want to use local storage for your games instead?</source>
+        <comment>game_folders_no_picker</comment>
+        <translation>Denne enhed har ingen filvælger. Vil du bruge lokalt lager til dine spil?</translation>
+    </message>
+    <message>
+        <source>Use a file manager to copy your games to this folder, then choose Scan For New Games from the menu:
+
+%s
+
+These files are deleted if DuckStation is uninstalled.</source>
+        <comment>game_folders_copy_to_local_storage</comment>
+        <translation>Kopiér dine spil til denne mappe med en filhåndtering, og vælg derefter »Søg efter nye spil« i menuen:
+
+%s
+
+Filerne slettes, hvis DuckStation afinstalleres.</translation>
+    </message>
+    <message>
+        <source>This device has no file picker.</source>
+        <comment>no_file_picker</comment>
+        <translation>Denne enhed har ingen filvælger.</translation>
+    </message>
+    <message>
+        <source>Local Storage</source>
+        <comment>game_folders_tab_local_storage</comment>
+        <translation>Lokalt lager</translation>
+    </message>
+    <message>
+        <source>Local storage is for devices that do not support selecting game folders through the system file picker (Storage Access Framework). Games can be copied here with Add Files, or placed in this folder with a file manager or over USB. The folder is created when scanning is turned on. These files are deleted if DuckStation is uninstalled.</source>
+        <comment>local_game_storage_message</comment>
+        <translation>Lokalt lager er beregnet til enheder, hvor spilmapper ikke kan vælges med systemets filvælger (Storage Access Framework). Brug »Tilføj filer« til at kopiere spil hertil, eller læg dem i mappen med en filhåndtering eller via USB. Mappen oprettes, når søgning aktiveres. Filerne slettes, hvis DuckStation afinstalleres.</translation>
+    </message>
+    <message>
+        <source>Scan Local Storage</source>
+        <comment>local_game_storage_scan</comment>
+        <translation>Søg efter spil på lokalt lager</translation>
+    </message>
+    <message>
+        <source>Copies the selected files into local storage. Select a disc image&apos;s .cue file together with its .bin files.</source>
+        <comment>local_game_storage_add_files_summary</comment>
+        <translation>Kopierer de valgte filer til lokalt lager. Vælg diskafbildningens .cue-fil og de tilhørende .bin-filer.</translation>
+    </message>
+    <message>
+        <source>No files are in local storage.</source>
+        <comment>local_game_storage_empty</comment>
+        <translation>Der er ingen filer på det lokale lager.</translation>
+    </message>
+    <message>
+        <source>%s already exists in local storage. Do you want to overwrite it?</source>
+        <comment>local_game_storage_overwrite_confirm</comment>
+        <translation>%s findes allerede på det lokale lager. Vil du overskrive filen?</translation>
+    </message>
+    <message>
         <source>Pause Menu</source>
         <comment>settings_category_pause_menu</comment>
         <translation>Pausemenu</translation>
+    </message>
+    <message>
+        <source>Show Start File Button</source>
+        <comment>settings_show_start_file_button</comment>
+        <translation>Vis knappen »Start fil«</translation>
+    </message>
+    <message>
+        <source>Shows a floating button over the game list for starting a file. Start File is always available in the menu.</source>
+        <comment>settings_summary_show_start_file_button</comment>
+        <translation>Viser en flydende knap over spillisten til at starte en fil. »Start fil« er altid tilgængelig i menuen.</translation>
     </message>
     <message>
         <source>Graphics Settings</source>
@@ -7492,11 +7530,6 @@ ${serial}: Spillets serienummer.</translation>
         <translation>Stier, der udelades fra spillisten</translation>
     </message>
     <message>
-        <source>Games stored in the app&apos;s own storage</source>
-        <comment>game_folders_tab_local_storage_summary</comment>
-        <translation>Spil gemt i appens eget lager</translation>
-    </message>
-    <message>
         <source>Install BIOS</source>
         <comment>bios_install</comment>
         <translation>Installér BIOS</translation>
@@ -7505,6 +7538,27 @@ ${serial}: Spillets serienummer.</translation>
         <source>Imports a new image to the BIOS directory.</source>
         <comment>bios_install_summary</comment>
         <translation>Importerer et nyt billede til BIOS-mappen.</translation>
+    </message>
+    <message>
+        <source>This device has no file picker. To add a BIOS image, make sure Use Local Storage is turned on in the BIOS settings, then use a file manager to copy the image to:
+
+%s</source>
+        <comment>bios_no_picker</comment>
+        <translation>Denne enhed har ingen filvælger. Slå »Brug lokalt lager« til i BIOS-indstillingerne for at tilføje en BIOS-afbildning, og kopiér derefter afbildningen med en filhåndtering til:
+
+%s</translation>
+    </message>
+    <message>
+        <source>Use Local Storage</source>
+        <comment>bios_use_local_storage</comment>
+        <translation>Brug lokalt lager</translation>
+    </message>
+    <message>
+        <source>Keeps BIOS images in local storage, which file managers can access. These files are deleted if DuckStation is uninstalled.
+%s</source>
+        <comment>bios_use_local_storage_summary</comment>
+        <translation>Gemmer BIOS-afbildninger på det lokale lager, som filhåndteringer kan få adgang til. Filerne slettes, hvis DuckStation afinstalleres.
+%s</translation>
     </message>
     <message>
         <source>Delete BIOS</source>
@@ -9497,26 +9551,6 @@ Du kan opdatere DuckStation manuelt ved at hente den nyeste udgave igen. Vil du 
         <translation>Gennemse...</translation>
     </message>
     <message>
-        <source>Parallel Port</source>
-        <translation>Parallelport</translation>
-    </message>
-    <message>
-        <source>Device Type:</source>
-        <translation>Enhedstype:</translation>
-    </message>
-    <message>
-        <source>Image Path:</source>
-        <translation>Afbildningssti:</translation>
-    </message>
-    <message>
-        <source>Cartridge Switch On</source>
-        <translation>Kassettens kontakt slået til</translation>
-    </message>
-    <message>
-        <source>Allow Image Writes</source>
-        <translation>Tillad skrivning til afbildning</translation>
-    </message>
-    <message>
         <source>Options</source>
         <translation>Indstillinger</translation>
     </message>
@@ -9541,44 +9575,8 @@ Du kan opdatere DuckStation manuelt ved at hente den nyeste udgave igen. Vil du 
         <translation>Installerer et nyt BIOS-billede i emulatorens BIOS-mappe.</translation>
     </message>
     <message>
-        <source>Device Type</source>
-        <translation>Enhedstype</translation>
-    </message>
-    <message>
-        <source>None</source>
-        <translation>Ingen</translation>
-    </message>
-    <message>
-        <source>Simulates a device plugged into the console&apos;s parallel port. Usually these are flash cartridges, and require some sort of image dump to function.</source>
-        <translation>Simulerer en enhed tilsluttet konsollens parallelport. Det er normalt flashkassetter, som kræver en form for udlæst billede for at fungere.</translation>
-    </message>
-    <message>
-        <source>Image Path</source>
-        <translation>Afbildningssti</translation>
-    </message>
-    <message>
-        <source>Empty</source>
-        <translation>Tom</translation>
-    </message>
-    <message>
-        <source>Sets the path to the image used for flash cartridges.</source>
-        <translation>Angiver stien til den afbildning, der bruges til flashkassetter.</translation>
-    </message>
-    <message>
-        <source>Checked</source>
-        <translation>Markeret</translation>
-    </message>
-    <message>
-        <source>Simulates the position of the switch on the cartridge. Most cartridges require the switch to be on for it to activate on startup.</source>
-        <translation>Simulerer placeringen af kontakten på kassetten. På de fleste kassetter skal kontakten være slået til, for at de aktiveres ved opstart.</translation>
-    </message>
-    <message>
         <source>Unchecked</source>
         <translation>Ikke markeret</translation>
-    </message>
-    <message>
-        <source>Stores any images made to the cartridge&apos;s flash storage back to the host&apos;s file system. &lt;strong&gt;This will overwrite your cartridge dump,&lt;/strong&gt; you should ensure you have a backup first.</source>
-        <translation>Gemmer ændringer i kassettens flashlager tilbage i værtens filsystem. &lt;strong&gt;Dette overskriver dit kassettebillede.&lt;/strong&gt; Sørg først for at have en sikkerhedskopi.</translation>
     </message>
     <message>
         <source>Logs BIOS calls to printf(). Not all games contain debugging messages.</source>
@@ -9627,10 +9625,6 @@ Du kan opdatere DuckStation manuelt ved at hente den nyeste udgave igen. Vil du 
     <message>
         <source>%1 (Missing)</source>
         <translation>%1 (mangler)</translation>
-    </message>
-    <message>
-        <source>Select PIO Image</source>
-        <translation>Vælg PIO-billede</translation>
     </message>
 </context>
 <context>
@@ -12653,10 +12647,6 @@ Denne fil kan fylde flere gigabyte, så vær opmærksom på slid på SSD&apos;en
     <message>
         <source>Export Shared Memory</source>
         <translation>Eksportér delt hukommelse</translation>
-    </message>
-    <message>
-        <source>Redirect SIO to TTY</source>
-        <translation>Omdirigér SIO til TTY</translation>
     </message>
     <message>
         <source>Enable PCDrv</source>
@@ -16590,6 +16580,10 @@ Kontrollér dit brugernavn og din adgangskode, og prøv igen.</translation>
         <translation>Vis opløsning</translation>
     </message>
     <message>
+        <source>Show SIO Statistics</source>
+        <translation>Vis SIO-statistik</translation>
+    </message>
+    <message>
         <source>Show Speed</source>
         <translation>Vis hastighed</translation>
     </message>
@@ -16640,6 +16634,10 @@ Kontrollér dit brugernavn og din adgangskode, og prøv igen.</translation>
     <message>
         <source>Shows persistent icons when turbo is active or when paused.</source>
         <translation>Viser vedvarende ikoner, når turbo er aktiv, eller emuleringen er sat på pause.</translation>
+    </message>
+    <message>
+        <source>Shows serial port transfer rates in the top-right corner of the display. Link cable connections also show the emulated latency and time spent waiting for the other system.</source>
+        <translation>Viser den serielle ports overførselshastigheder øverst til højre på skærmen. Ved forbindelse via linkkabel vises også den emulerede forsinkelse og ventetiden på det andet system.</translation>
     </message>
     <message>
         <source>Shows the current controller state of the system in the bottom-left corner of the display.</source>
@@ -18326,6 +18324,10 @@ Er du sikker på, at du vil fortsætte?</translation>
         <translation>Bevar projektionspræcision i PGXP</translation>
     </message>
     <message>
+        <source>Link Cable Maximum Latency</source>
+        <translation>Maksimal forsinkelse for linkkabel</translation>
+    </message>
+    <message>
         <source>Disc Set</source>
         <translation>Disksæt</translation>
     </message>
@@ -18775,14 +18777,6 @@ Rekursiv scanning tager længere tid, men finder filer i undermapper.</translati
         <translation>Øger mængden af videohukommelse, når patchen er aktiveret.</translation>
     </message>
     <message>
-        <source>%1% Overclock</source>
-        <translation>Overclocking til %1 %</translation>
-    </message>
-    <message>
-        <source>Overclocks the emulated CPU when enabled, unless an overclock is already set.</source>
-        <translation>Hæver den emulerede CPU&apos;s clockhastighed, når patchen er aktiveret, medmindre der allerede er indstillet overclocking.</translation>
-    </message>
-    <message>
         <source>Enables PGXP Projection Precision</source>
         <translation>Aktiverer bevarelse af PGXP-projektionspræcision</translation>
     </message>
@@ -18845,6 +18839,14 @@ Rekursiv scanning tager længere tid, men finder filer i undermapper.</translati
     <message>
         <source>This patch is enabled automatically when it is needed.</source>
         <translation>Denne patch aktiveres automatisk efter behov.</translation>
+    </message>
+    <message>
+        <source>At Least %1% Overclock</source>
+        <translation>CPU-frekvens på mindst %1 %</translation>
+    </message>
+    <message>
+        <source>Overclocks the emulated CPU when enabled. Your settings or other patches can raise it further.</source>
+        <translation>Overclocker den emulerede CPU, når funktionen er slået til. Dine indstillinger eller andre rettelser kan øge frekvensen yderligere.</translation>
     </message>
     <message>
         <source>No description provided.</source>
@@ -21527,6 +21529,129 @@ Skift-klik for at angive flere tilknytninger.</translation>
     </message>
 </context>
 <context>
+    <name>LinkExpansionSettingsWidget</name>
+    <message>
+        <source>Serial Port</source>
+        <translation>Seriel port</translation>
+    </message>
+    <message>
+        <source>Device Type:</source>
+        <translation>Enhedstype:</translation>
+    </message>
+    <message>
+        <source>Address:</source>
+        <translation>Adresse:</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>Port:</translation>
+    </message>
+    <message>
+        <source>Server Latency:</source>
+        <translation>Serverforsinkelse:</translation>
+    </message>
+    <message>
+        <source>Parallel Port</source>
+        <translation>Parallelport</translation>
+    </message>
+    <message>
+        <source>Image Path:</source>
+        <translation>Sti til afbildning:</translation>
+    </message>
+    <message>
+        <source>Browse...</source>
+        <translation>Gennemse...</translation>
+    </message>
+    <message>
+        <source>Cartridge Switch On</source>
+        <translation>Kassettens kontakt slået til</translation>
+    </message>
+    <message>
+        <source>Allow Image Writes</source>
+        <translation>Tillad skrivning til afbildning</translation>
+    </message>
+    <message>
+        <source>%1 µs (Default)</source>
+        <translation>%1 µs (standard)</translation>
+    </message>
+    <message>
+        <source>Serial Port Device Type</source>
+        <translation>Enhedstype for seriel port</translation>
+    </message>
+    <message>
+        <source>On Demand</source>
+        <translation>Efter behov</translation>
+    </message>
+    <message>
+        <source>Connects a link cable to another instance of DuckStation for two-player games, with this instance as either the server or the client. On Demand leaves the port unconnected until a session is started from the Tools menu. The loopback plug connects the port to itself, which is only useful for testing. TTY Console writes any text sent to the port to the log. Raw TCP Server connects the port to any program which can open a TCP connection, such as a terminal.</source>
+        <translation>Forbinder to DuckStation-instanser med et linkkabel, så to spillere kan spille sammen. Denne instans fungerer som server eller klient. Med »Efter behov« forbliver porten frakoblet, indtil en session startes i menuen Værktøjer. Sløjfestikket forbinder porten med sig selv og bruges kun til test. TTY-konsollen skriver tekst sendt til porten i loggen. Den rå TCP-server forbinder porten med ethvert program, der kan åbne en TCP-forbindelse, f.eks. en terminal.</translation>
+    </message>
+    <message>
+        <source>Serial Port Address</source>
+        <translation>Adresse for seriel port</translation>
+    </message>
+    <message>
+        <source>The address the server listens on, or the client connects to. There is no password, so anyone who can reach the server&apos;s address can connect to it.</source>
+        <translation>Adressen, som serveren lytter på, eller som klienten opretter forbindelse til. Der bruges ingen adgangskode, så alle med adgang til serverens adresse kan oprette forbindelse.</translation>
+    </message>
+    <message>
+        <source>Link Cable Server Latency</source>
+        <translation>Forsinkelse på linkkabelserveren</translation>
+    </message>
+    <message>
+        <source>%1 µs</source>
+        <translation>%1 µs</translation>
+    </message>
+    <message>
+        <source>How long data takes to cross the cable. Increase it if emulation slows down while connected over a network. Higher values can lower the frame rate of some games, so games which are known to need a lower value will use that instead. Only the server&apos;s setting is used, and it can be changed while connected.</source>
+        <translation>Den tid, det tager data at passere gennem kablet. Øg værdien, hvis emuleringen bliver langsom over netværket. Højere værdier kan sænke billedfrekvensen i nogle spil. Spil, der vides at have brug for en lavere værdi, bruger den i stedet. Kun serverens indstilling anvendes, og den kan ændres under forbindelsen.</translation>
+    </message>
+    <message>
+        <source>Device Type</source>
+        <translation>Enhedstype</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>Ingen</translation>
+    </message>
+    <message>
+        <source>Simulates a device plugged into the console&apos;s parallel port. Usually these are flash cartridges, and require some sort of image dump to function.</source>
+        <translation>Emulerer en enhed tilsluttet konsollens parallelport. Det er typisk flashkassetter, som kræver en afbildning udlæst fra kassetten for at fungere.</translation>
+    </message>
+    <message>
+        <source>Image Path</source>
+        <translation>Sti til afbildning</translation>
+    </message>
+    <message>
+        <source>Empty</source>
+        <translation>Tom</translation>
+    </message>
+    <message>
+        <source>Sets the path to the image used for flash cartridges.</source>
+        <translation>Angiver stien til den afbildning, der bruges til flashkassetter.</translation>
+    </message>
+    <message>
+        <source>Checked</source>
+        <translation>Markeret</translation>
+    </message>
+    <message>
+        <source>Simulates the position of the switch on the cartridge. Most cartridges require the switch to be on for it to activate on startup.</source>
+        <translation>Simulerer kassettens kontaktstilling. På de fleste kassetter skal kontakten være slået til, for at kassetten aktiveres ved opstart.</translation>
+    </message>
+    <message>
+        <source>Unchecked</source>
+        <translation>Ikke markeret</translation>
+    </message>
+    <message>
+        <source>Stores any images made to the cartridge&apos;s flash storage back to the host&apos;s file system. &lt;strong&gt;This will overwrite your cartridge dump,&lt;/strong&gt; you should ensure you have a backup first.</source>
+        <translation>Gemmer ændringer i kassettens flashlager i værtens filsystem. &lt;strong&gt;Det overskriver afbildningen af kassetten.&lt;/strong&gt; Tag først en sikkerhedskopi.</translation>
+    </message>
+    <message>
+        <source>Select PIO Image</source>
+        <translation>Vælg PIO-afbildning</translation>
+    </message>
+</context>
+<context>
     <name>LogWidget</name>
     <message>
         <source>Dropped %1 log messages, please use file or system console logging.
@@ -21722,6 +21847,14 @@ Skift-klik for at angive flere tilknytninger.</translation>
         <translation>Medieopta&amp;gelse</translation>
     </message>
     <message>
+        <source>Connects the serial port to another instance of DuckStation.</source>
+        <translation>Forbinder den serielle port med en anden DuckStation-instans.</translation>
+    </message>
+    <message>
+        <source>&amp;Link Cable</source>
+        <translation>&amp;Linkkabel</translation>
+    </message>
+    <message>
         <source>Start &amp;File...</source>
         <translation>Start &amp;fil...</translation>
     </message>
@@ -21832,6 +21965,14 @@ Skift-klik for at angive flere tilknytninger.</translation>
     <message>
         <source>Configures options related to the simulated console.</source>
         <translation>Indstiller valgmuligheder for den simulerede konsol.</translation>
+    </message>
+    <message>
+        <source>Link &amp;&amp; E&amp;xpansion</source>
+        <translation>Forbin&amp;delse &amp;&amp; udvidelse</translation>
+    </message>
+    <message>
+        <source>Configures devices connected to the console&apos;s expansion ports.</source>
+        <translation>Konfigurerer enheder, der er tilsluttet konsollens udvidelsesporte.</translation>
     </message>
     <message>
         <source>&amp;Emulation</source>
@@ -22118,6 +22259,10 @@ Skift-klik for at angive flere tilknytninger.</translation>
         <translation>Vis DMA-tilstand</translation>
     </message>
     <message>
+        <source>Show SIO State</source>
+        <translation>Vis SIO-tilstand</translation>
+    </message>
+    <message>
         <source>&amp;Screenshot</source>
         <translation>&amp;Skærmbillede</translation>
     </message>
@@ -22360,6 +22505,38 @@ Skift-klik for at angive flere tilknytninger.</translation>
     <message>
         <source>Invalidates the cache of available replacement textures.</source>
         <translation>Ugyldiggør cachen med tilgængelige erstatningsteksturer.</translation>
+    </message>
+    <message>
+        <source>Start &amp;Server</source>
+        <translation>Start &amp;server</translation>
+    </message>
+    <message>
+        <source>Waits for another instance to connect, using the address and port from the settings.</source>
+        <translation>Venter på en forbindelse fra en anden instans på den angivne adresse og port.</translation>
+    </message>
+    <message>
+        <source>&amp;Connect to Server...</source>
+        <translation>Opret &amp;forbindelse til server...</translation>
+    </message>
+    <message>
+        <source>Connects to another instance which has started a server.</source>
+        <translation>Opretter forbindelse til en anden instans, der har startet en server.</translation>
+    </message>
+    <message>
+        <source>Start &amp;Raw TCP Server</source>
+        <translation>Start &amp;rå TCP-server</translation>
+    </message>
+    <message>
+        <source>Connects the serial port to a terminal program, using the address and port from the settings.</source>
+        <translation>Forbinder den serielle port med et terminalprogram via adressen og porten i indstillingerne.</translation>
+    </message>
+    <message>
+        <source>&amp;Disconnect</source>
+        <translation>&amp;Afbryd forbindelsen</translation>
+    </message>
+    <message>
+        <source>Ends the current link cable session.</source>
+        <translation>Afslutter den aktuelle linkkabelsession.</translation>
     </message>
     <message>
         <source>Capture &amp;GPU Frame</source>
@@ -22960,6 +23137,18 @@ Denne handling kan ikke fortrydes.</translation>
     <message>
         <source>%1%</source>
         <translation>%1&#xa0;%</translation>
+    </message>
+    <message>
+        <source>Connect Link Cable</source>
+        <translation>Tilslut linkkabel</translation>
+    </message>
+    <message>
+        <source>Server address and port:</source>
+        <translation>Serveradresse og port:</translation>
+    </message>
+    <message>
+        <source>&apos;%1&apos; is not a valid address.</source>
+        <translation>»%1« er ikke en gyldig adresse.</translation>
     </message>
     <message>
         <source>&amp;Ascending</source>
@@ -24659,6 +24848,10 @@ Fejl: {1}</translation>
         <translation>Vis controllerinput</translation>
     </message>
     <message>
+        <source>Show SIO Statistics</source>
+        <translation>Vis SIO-statistik</translation>
+    </message>
+    <message>
         <source>Show Settings</source>
         <translation>Vis indstillinger</translation>
     </message>
@@ -24769,6 +24962,10 @@ Fejl: {1}</translation>
     <message>
         <source>Shows information about input and audio latency in the top-right corner of the display.</source>
         <translation>Viser oplysninger om input- og lydlatens i skærmens øverste højre hjørne.</translation>
+    </message>
+    <message>
+        <source>Shows serial port transfer rates in the top-right corner of the display. Link cable connections also show the emulated latency and time spent waiting for the other system.</source>
+        <translation>Viser den serielle ports overførselshastigheder øverst til højre på skærmen. Ved forbindelse via linkkabel vises også den emulerede forsinkelse og ventetiden på det andet system.</translation>
     </message>
     <message>
         <source>Shows the history of frame rendering times as a graph in the top-right corner of the display.</source>
@@ -25695,6 +25892,111 @@ Vil du opdatere genvejen, så den peger på den aktuelle placering?</translation
     <message>
         <source>SDL-{0}/{1}{2}{3}</source>
         <translation>SDL-{0}/{1}{2}{3}</translation>
+    </message>
+</context>
+<context>
+    <name>SIO</name>
+    <message>
+        <source>The system was reset.</source>
+        <translation>Systemet blev nulstillet.</translation>
+    </message>
+    <message>
+        <source>The connection was closed.</source>
+        <translation>Forbindelsen blev lukket.</translation>
+    </message>
+    <message>
+        <source>A save state was loaded.</source>
+        <translation>En gemt tilstand blev indlæst.</translation>
+    </message>
+    <message>
+        <source>Raw TCP Server Failed</source>
+        <translation>Kunne ikke starte rå TCP-server</translation>
+    </message>
+    <message>
+        <source>Link Cable Setup Failed</source>
+        <translation>Kunne ikke konfigurere linkkabel</translation>
+    </message>
+    <message>
+        <source>Raw TCP Server Started</source>
+        <translation>Rå TCP-server startet</translation>
+    </message>
+    <message>
+        <source>Link Cable Server Started</source>
+        <translation>Linkkabelserver startet</translation>
+    </message>
+    <message>
+        <source>Waiting for a connection on {}:{}.</source>
+        <translation>Venter på forbindelse på {}:{}.</translation>
+    </message>
+    <message>
+        <source>Connecting Link Cable</source>
+        <translation>Tilslutter linkkabel</translation>
+    </message>
+    <message>
+        <source>Connecting to {}:{}...</source>
+        <translation>Opretter forbindelse til {}:{}...</translation>
+    </message>
+    <message>
+        <source>Link Cable Connected</source>
+        <translation>Linkkabel tilsluttet</translation>
+    </message>
+    <message>
+        <source>{} µs latency</source>
+        <translation>Forsinkelse på {} µs</translation>
+    </message>
+    <message>
+        <source>Link Cable Disconnected</source>
+        <translation>Linkkabel frakoblet</translation>
+    </message>
+    <message>
+        <source>Raw TCP Client Disconnected</source>
+        <translation>Rå TCP-klient frakoblet</translation>
+    </message>
+    <message>
+        <source>Link Cable Connection Failed</source>
+        <translation>Linkkabelforbindelsen mislykkedes</translation>
+    </message>
+    <message>
+        <source>Could not connect to {}:{}, still trying.
+{}</source>
+        <translation>Kunne ikke oprette forbindelse til {}:{}. Prøver igen.
+{}</translation>
+    </message>
+    <message>
+        <source>Raw TCP Client Connected</source>
+        <translation>Rå TCP-klient tilsluttet</translation>
+    </message>
+    <message>
+        <source>The serial port is now connected to the client.</source>
+        <translation>Den serielle port er nu forbundet med klienten.</translation>
+    </message>
+    <message>
+        <source>The client closed the connection.</source>
+        <translation>Klienten lukkede forbindelsen.</translation>
+    </message>
+    <message>
+        <source>Link Cable Error</source>
+        <translation>Linkkabelfejl</translation>
+    </message>
+    <message>
+        <source>Unexpected data received, is the other player using the same version?</source>
+        <translation>Modtog uventede data. Bruger den anden spiller samme version?</translation>
+    </message>
+    <message>
+        <source>Too much data was received.</source>
+        <translation>Der blev modtaget for mange data.</translation>
+    </message>
+    <message>
+        <source>The connection to the other player was lost.</source>
+        <translation>Forbindelsen til den anden spiller gik tabt.</translation>
+    </message>
+    <message>
+        <source>Waiting For Link Cable</source>
+        <translation>Venter på det andet system</translation>
+    </message>
+    <message>
+        <source>The other player is paused or not responding.</source>
+        <translation>Den anden spiller har sat spillet på pause eller svarer ikke.</translation>
     </message>
 </context>
 <context>
@@ -26809,6 +27111,36 @@ Vil du oprette denne mappe?</translation>
         <translation>Xplorer/Xploder-kassette</translation>
     </message>
     <message>
+        <source>On Demand</source>
+        <comment>SIOLinkMode</comment>
+        <translation>Efter behov</translation>
+    </message>
+    <message>
+        <source>Loopback Plug</source>
+        <comment>SIOLinkMode</comment>
+        <translation>Sløjfestik</translation>
+    </message>
+    <message>
+        <source>TTY Console</source>
+        <comment>SIOLinkMode</comment>
+        <translation>TTY-konsol</translation>
+    </message>
+    <message>
+        <source>Link Cable (Server)</source>
+        <comment>SIOLinkMode</comment>
+        <translation>Linkkabel (server)</translation>
+    </message>
+    <message>
+        <source>Link Cable (Client)</source>
+        <comment>SIOLinkMode</comment>
+        <translation>Linkkabel (klient)</translation>
+    </message>
+    <message>
+        <source>Raw TCP Server</source>
+        <comment>SIOLinkMode</comment>
+        <translation>Rå TCP-server</translation>
+    </message>
+    <message>
         <source>Null (No Output)</source>
         <comment>AudioBackend</comment>
         <translation>Null (intet output)</translation>
@@ -26914,8 +27246,8 @@ Vil du oprette denne mappe?</translation>
         <translation>BIOS</translation>
     </message>
     <message>
-        <source>&lt;strong&gt;BIOS Settings&lt;/strong&gt;&lt;hr&gt;These options control which BIOS and expansion port is used.&lt;br&gt;&lt;br&gt;Mouse over an option for additional information, and Shift+Wheel to scroll this panel.</source>
-        <translation>&lt;strong&gt;BIOS-indstillinger&lt;/strong&gt;&lt;hr&gt;Disse indstillinger styrer, hvilken BIOS og udvidelsesport der bruges.&lt;br&gt;&lt;br&gt;Hold musen over en indstilling for flere oplysninger, og brug Skift+musehjul til at rulle i dette panel.</translation>
+        <source>&lt;strong&gt;BIOS Settings&lt;/strong&gt;&lt;hr&gt;These options control which BIOS image is used.&lt;br&gt;&lt;br&gt;Mouse over an option for additional information, and Shift+Wheel to scroll this panel.</source>
+        <translation>&lt;strong&gt;BIOS-indstillinger&lt;/strong&gt;&lt;hr&gt;Disse indstillinger styrer, hvilken BIOS-afbildning der bruges.&lt;br&gt;&lt;br&gt;Hold musemarkøren over en indstilling for at få flere oplysninger. Brug Skift+musehjul til at rulle i panelet.</translation>
     </message>
     <message>
         <source>Console</source>
@@ -27005,6 +27337,14 @@ Vil du oprette denne mappe?</translation>
     <message>
         <source>&lt;strong&gt;Capture Settings&lt;/strong&gt;&lt;hr&gt;These options determine how screenshots and videos are captured by the application.</source>
         <translation>&lt;strong&gt;Optagelsesindstillinger&lt;/strong&gt;&lt;hr&gt;Disse indstillinger bestemmer, hvordan programmet optager skærmbilleder og videoer.</translation>
+    </message>
+    <message>
+        <source>Link &amp; Expansion</source>
+        <translation>Forbindelse og udvidelse</translation>
+    </message>
+    <message>
+        <source>&lt;strong&gt;Link &amp;amp; Expansion Settings&lt;/strong&gt;&lt;hr&gt;These options control what is connected to the console&apos;s serial and parallel ports.&lt;br&gt;&lt;br&gt;Mouse over an option for additional information, and Shift+Wheel to scroll this panel.</source>
+        <translation>&lt;strong&gt;Forbindelses- og udvidelsesindstillinger&lt;/strong&gt;&lt;hr&gt;Disse indstillinger styrer, hvilke enheder der forbindes til konsollens serielle port og parallelport.&lt;br&gt;&lt;br&gt;Hold musemarkøren over en indstilling for at få flere oplysninger. Brug Skift+musehjul til at rulle i panelet.</translation>
     </message>
     <message>
         <source>Folders</source>

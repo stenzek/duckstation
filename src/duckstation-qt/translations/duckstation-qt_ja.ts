@@ -2124,6 +2124,29 @@ Current Binding: %s</source>
         <translation>サブフォルダをスキャンしません。</translation>
     </message>
     <message>
+        <source>This device has no file picker. Do you want to use local storage for your games instead?</source>
+        <comment>game_folders_no_picker</comment>
+        <translation>この端末にはファイル選択機能がありません。代わりにローカルストレージにゲームを保存しますか？</translation>
+    </message>
+    <message>
+        <source>Use a file manager to copy your games to this folder, then choose Scan For New Games from the menu:
+
+%s
+
+These files are deleted if DuckStation is uninstalled.</source>
+        <comment>game_folders_copy_to_local_storage</comment>
+        <translation>ファイルマネージャーで次のフォルダーにゲームをコピーしてから、メニューの「新規ゲームをスキャン」を選択してください。
+
+%s
+
+DuckStation をアンインストールすると、これらのファイルは削除されます。</translation>
+    </message>
+    <message>
+        <source>This device has no file picker.</source>
+        <comment>no_file_picker</comment>
+        <translation>この端末にはファイル選択機能がありません。</translation>
+    </message>
+    <message>
         <source>Back</source>
         <comment>game_folders_back</comment>
         <translation>戻る</translation>
@@ -2152,6 +2175,36 @@ Current Binding: %s</source>
         <source>No game folders have been added. Tap the + button to add a folder containing your games.</source>
         <comment>game_folders_empty</comment>
         <translation>ゲームフォルダーがまだ追加されていません。＋ボタンをタップして、ゲームが入っているフォルダーを追加してください。</translation>
+    </message>
+    <message>
+        <source>Local Storage</source>
+        <comment>game_folders_tab_local_storage</comment>
+        <translation>ローカルストレージ</translation>
+    </message>
+    <message>
+        <source>Local storage is for devices that do not support selecting game folders through the system file picker (Storage Access Framework). Games can be copied here with Add Files, or placed in this folder with a file manager or over USB. The folder is created when scanning is turned on. These files are deleted if DuckStation is uninstalled.</source>
+        <comment>local_game_storage_message</comment>
+        <translation>ローカルストレージは、システムのファイル選択機能（Storage Access Framework）でゲームフォルダーを指定できない端末向けです。「ファイルを追加」でゲームをコピーするか、ファイルマネージャーや USB 経由でこのフォルダーに配置できます。スキャンを有効にするとフォルダーが作成されます。DuckStation をアンインストールすると、これらのファイルは削除されます。</translation>
+    </message>
+    <message>
+        <source>Scan Local Storage</source>
+        <comment>local_game_storage_scan</comment>
+        <translation>ローカルストレージをスキャン</translation>
+    </message>
+    <message>
+        <source>Copies the selected files into local storage. Select a disc image&apos;s .cue file together with its .bin files.</source>
+        <comment>local_game_storage_add_files_summary</comment>
+        <translation>選択したファイルをローカルストレージにコピーします。ディスクイメージの .cue ファイルと対応する .bin ファイルをまとめて選択してください。</translation>
+    </message>
+    <message>
+        <source>No files are in local storage.</source>
+        <comment>local_game_storage_empty</comment>
+        <translation>ローカルストレージにファイルがありません。</translation>
+    </message>
+    <message>
+        <source>%s already exists in local storage. Do you want to overwrite it?</source>
+        <comment>local_game_storage_overwrite_confirm</comment>
+        <translation>ローカルストレージに %s が既にあります。上書きしますか？</translation>
     </message>
     <message>
         <source>Global Settings</source>
@@ -4123,21 +4176,6 @@ Your touchscreen controller layout was also converted, but the new controller is
         <translation>除外パスから削除</translation>
     </message>
     <message>
-        <source>Local Game Storage</source>
-        <comment>game_folders_tab_local_storage</comment>
-        <translation>ローカルゲームストレージ</translation>
-    </message>
-    <message>
-        <source>Local game storage is for devices that do not support selecting game folders through the system file picker (Storage Access Framework). Games can be copied here with Add Files, or placed in this folder with a file manager or over USB.</source>
-        <comment>local_game_storage_message</comment>
-        <translation>ローカルゲームストレージは、システムのファイル選択機能 (Storage Access Framework) でゲームフォルダを選択できないデバイス向けの機能です。「ファイルを追加」でゲームをここにコピーするか、ファイルマネージャーや USB 接続を使ってこのフォルダに配置できます。</translation>
-    </message>
-    <message>
-        <source>Scan Local Game Storage</source>
-        <comment>local_game_storage_scan</comment>
-        <translation>ローカルゲームストレージをスキャン</translation>
-    </message>
-    <message>
         <source>Searches this folder and its subfolders for games.</source>
         <comment>local_game_storage_scan_summary</comment>
         <translation>このフォルダとサブフォルダ内のゲームを検索します。</translation>
@@ -4153,29 +4191,14 @@ Your touchscreen controller layout was also converted, but the new controller is
         <translation>ファイルを追加</translation>
     </message>
     <message>
-        <source>Copies the selected files into local game storage. Select a disc image&apos;s .cue file together with its .bin files.</source>
-        <comment>local_game_storage_add_files_summary</comment>
-        <translation>選択したファイルをローカルゲームストレージにコピーします。ディスクイメージの .cue ファイルと、それに対応する .bin ファイルを一緒に選択してください。</translation>
-    </message>
-    <message>
         <source>Files</source>
         <comment>local_game_storage_files</comment>
         <translation>ファイル</translation>
     </message>
     <message>
-        <source>No files are in local game storage.</source>
-        <comment>local_game_storage_empty</comment>
-        <translation>ローカルゲームストレージにファイルはありません。</translation>
-    </message>
-    <message>
         <source>Copying %1$s (%2$d of %3$d)…</source>
         <comment>local_game_storage_copying</comment>
         <translation>%1$s をコピー中 (%3$d 件中 %2$d 件目)…</translation>
-    </message>
-    <message>
-        <source>%s already exists in local game storage. Do you want to overwrite it?</source>
-        <comment>local_game_storage_overwrite_confirm</comment>
-        <translation>%s はすでにローカルゲームストレージに存在します。上書きしますか？</translation>
     </message>
     <message>
         <source>More file actions</source>
@@ -4236,6 +4259,16 @@ Your touchscreen controller layout was also converted, but the new controller is
         <source>Shows the title of each game below its cover in the grid view.</source>
         <comment>settings_summary_show_grid_captions</comment>
         <translation>グリッド表示で各ゲームのカバーの下にタイトルを表示します。</translation>
+    </message>
+    <message>
+        <source>Show Start File Button</source>
+        <comment>settings_show_start_file_button</comment>
+        <translation>「ファイル起動」ボタンを表示</translation>
+    </message>
+    <message>
+        <source>Shows a floating button over the game list for starting a file. Start File is always available in the menu.</source>
+        <comment>settings_summary_show_start_file_button</comment>
+        <translation>ゲームリストに重ねてファイル起動用のフローティングボタンを表示します。「ファイル起動」はメニューからも常に利用できます。</translation>
     </message>
     <message>
         <source>Show Localized Titles</source>
@@ -6832,6 +6865,32 @@ bin 形式のマルチトラックゲームを起動するには、キューシ�
         <translation>レンダラー、解像度、表示、スクリーンショット</translation>
     </message>
     <message>
+        <source>Games kept in local storage</source>
+        <comment>game_folders_tab_local_storage_summary</comment>
+        <translation>ローカルストレージ内のゲーム</translation>
+    </message>
+    <message>
+        <source>This device has no file picker. To add a BIOS image, make sure Use Local Storage is turned on in the BIOS settings, then use a file manager to copy the image to:
+
+%s</source>
+        <comment>bios_no_picker</comment>
+        <translation>この端末にはファイル選択機能がありません。BIOS イメージを追加するには、BIOS 設定で「ローカルストレージを使用」をオンにし、ファイルマネージャーで次の場所にイメージをコピーしてください。
+
+%s</translation>
+    </message>
+    <message>
+        <source>Use Local Storage</source>
+        <comment>bios_use_local_storage</comment>
+        <translation>ローカルストレージを使用</translation>
+    </message>
+    <message>
+        <source>Keeps BIOS images in local storage, which file managers can access. These files are deleted if DuckStation is uninstalled.
+%s</source>
+        <comment>bios_use_local_storage_summary</comment>
+        <translation>ファイルマネージャーでアクセスできるローカルストレージに BIOS イメージを保存します。DuckStation をアンインストールすると、これらのファイルは削除されます。
+%s</translation>
+    </message>
+    <message>
         <source>Frame Rate</source>
         <comment>settings_frame_rate</comment>
         <translation>フレームレート</translation>
@@ -7628,11 +7687,6 @@ ${serial}: ゲームのシリアル番号。</translation>
         <source>Paths left out of the game list</source>
         <comment>game_folders_tab_excluded_summary</comment>
         <translation>ゲームリストから除外するパス</translation>
-    </message>
-    <message>
-        <source>Games stored in the app&apos;s own storage</source>
-        <comment>game_folders_tab_local_storage_summary</comment>
-        <translation>アプリ専用ストレージ内のゲーム</translation>
     </message>
     <message>
         <source>Install BIOS</source>
@@ -9468,26 +9522,6 @@ You can manually update DuckStation by re-downloading the latest release. Do you
         <translation>参照...</translation>
     </message>
     <message>
-        <source>Parallel Port</source>
-        <translation>パラレルポート</translation>
-    </message>
-    <message>
-        <source>Device Type:</source>
-        <translation>デバイスの種類:</translation>
-    </message>
-    <message>
-        <source>Image Path:</source>
-        <translation>イメージパス:</translation>
-    </message>
-    <message>
-        <source>Cartridge Switch On</source>
-        <translation>カートリッジのスイッチをオン</translation>
-    </message>
-    <message>
-        <source>Allow Image Writes</source>
-        <translation>イメージへの書き込みを許可</translation>
-    </message>
-    <message>
         <source>Options</source>
         <translation>オプション</translation>
     </message>
@@ -9510,42 +9544,6 @@ You can manually update DuckStation by re-downloading the latest release. Do you
     <message>
         <source>Installs a new BIOS image into the emulator&apos;s BIOS directory.</source>
         <translation>新しいBIOSイメージをエミュレーターのBIOSディレクトリにインストールします。</translation>
-    </message>
-    <message>
-        <source>Device Type</source>
-        <translation>デバイスの種類</translation>
-    </message>
-    <message>
-        <source>None</source>
-        <translation>なし</translation>
-    </message>
-    <message>
-        <source>Simulates a device plugged into the console&apos;s parallel port. Usually these are flash cartridges, and require some sort of image dump to function.</source>
-        <translation>本体のパラレルポートに接続されたデバイスをエミュレートします。通常はフラッシュカートリッジで、動作には何らかのイメージダンプが必要です。</translation>
-    </message>
-    <message>
-        <source>Image Path</source>
-        <translation>イメージのパス</translation>
-    </message>
-    <message>
-        <source>Empty</source>
-        <translation>空</translation>
-    </message>
-    <message>
-        <source>Sets the path to the image used for flash cartridges.</source>
-        <translation>フラッシュカートリッジで使用するイメージのパスを設定します。</translation>
-    </message>
-    <message>
-        <source>Checked</source>
-        <translation>オン</translation>
-    </message>
-    <message>
-        <source>Simulates the position of the switch on the cartridge. Most cartridges require the switch to be on for it to activate on startup.</source>
-        <translation>カートリッジ上のスイッチ位置をエミュレートします。ほとんどのカートリッジは、起動時に有効にするためスイッチをオンにする必要があります。</translation>
-    </message>
-    <message>
-        <source>Stores any images made to the cartridge&apos;s flash storage back to the host&apos;s file system. &lt;strong&gt;This will overwrite your cartridge dump,&lt;/strong&gt; you should ensure you have a backup first.</source>
-        <translation>カートリッジのフラッシュストレージへの変更をホストのファイルシステムに書き戻します。&lt;strong&gt;カートリッジのダンプが上書きされるため、&lt;/strong&gt;事前にバックアップを作成してください。</translation>
     </message>
     <message>
         <source>Logs BIOS calls to printf(). Not all games contain debugging messages.</source>
@@ -9590,10 +9588,6 @@ You can manually update DuckStation by re-downloading the latest release. Do you
     <message>
         <source>%1 (Missing)</source>
         <translation>%1 (見つかりません)</translation>
-    </message>
-    <message>
-        <source>Select PIO Image</source>
-        <translation>PIO イメージを選択</translation>
     </message>
     <message>
         <source>Unchecked</source>
@@ -12611,10 +12605,6 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
     <message>
         <source>Export Shared Memory</source>
         <translation>共有メモリをエクスポート</translation>
-    </message>
-    <message>
-        <source>Redirect SIO to TTY</source>
-        <translation>SIO を TTY にリダイレクト</translation>
     </message>
     <message>
         <source>Enable PCDrv</source>
@@ -16769,6 +16759,10 @@ Do you want to {1} anyway?</source>
         <translation>解像度を表示</translation>
     </message>
     <message>
+        <source>Show SIO Statistics</source>
+        <translation>SIO 統計を表示</translation>
+    </message>
+    <message>
         <source>Show Speed</source>
         <translation>速度を表示</translation>
     </message>
@@ -16811,6 +16805,10 @@ Do you want to {1} anyway?</source>
     <message>
         <source>Shows persistent icons when turbo is active or when paused.</source>
         <translation>ターボの有効時または一時停止時に常駐アイコンを表示します。</translation>
+    </message>
+    <message>
+        <source>Shows serial port transfer rates in the top-right corner of the display. Link cable connections also show the emulated latency and time spent waiting for the other system.</source>
+        <translation>画面右上にシリアルポートの転送速度を表示します。通信ケーブル接続時はエミュレーション上の遅延と、相手側の応答を待った時間も表示します。</translation>
     </message>
     <message>
         <source>Shows the current controller state of the system in the bottom-left corner of the display.</source>
@@ -18256,6 +18254,10 @@ Are you sure you want to continue?</source>
         <translation>PGXP 深度の正規化</translation>
     </message>
     <message>
+        <source>Link Cable Maximum Latency</source>
+        <translation>通信ケーブルの最大遅延</translation>
+    </message>
+    <message>
         <source>Verifying Image</source>
         <translation>イメージを検証中</translation>
     </message>
@@ -18729,14 +18731,6 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>有効にすると、VRAM の容量を増やします。</translation>
     </message>
     <message>
-        <source>%1% Overclock</source>
-        <translation>%1% にオーバークロック</translation>
-    </message>
-    <message>
-        <source>Overclocks the emulated CPU when enabled, unless an overclock is already set.</source>
-        <translation>有効にすると、エミュレートする CPU をオーバークロックします。すでにオーバークロックが設定されている場合は、その設定を維持します。</translation>
-    </message>
-    <message>
         <source>Enables PGXP Projection Precision</source>
         <translation>PGXP の投影精度維持を有効化</translation>
     </message>
@@ -18799,6 +18793,14 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <source>This patch is enabled automatically when it is needed.</source>
         <translation>このパッチは必要に応じて自動的に有効になります。</translation>
+    </message>
+    <message>
+        <source>At Least %1% Overclock</source>
+        <translation>CPU クロックを最低 %1% にする</translation>
+    </message>
+    <message>
+        <source>Overclocks the emulated CPU when enabled. Your settings or other patches can raise it further.</source>
+        <translation>有効にすると、エミュレートされた CPU をオーバークロックします。設定や他のパッチでさらにクロックを上げることができます。</translation>
     </message>
     <message>
         <source>No description provided.</source>
@@ -21467,6 +21469,129 @@ Shift+クリックで複数のバインドを設定します。</translation>
     </message>
 </context>
 <context>
+    <name>LinkExpansionSettingsWidget</name>
+    <message>
+        <source>Serial Port</source>
+        <translation>シリアルポート</translation>
+    </message>
+    <message>
+        <source>Device Type:</source>
+        <translation>デバイスの種類:</translation>
+    </message>
+    <message>
+        <source>Address:</source>
+        <translation>アドレス:</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>ポート:</translation>
+    </message>
+    <message>
+        <source>Server Latency:</source>
+        <translation>サーバー側の遅延:</translation>
+    </message>
+    <message>
+        <source>Parallel Port</source>
+        <translation>パラレルポート</translation>
+    </message>
+    <message>
+        <source>Image Path:</source>
+        <translation>イメージのパス:</translation>
+    </message>
+    <message>
+        <source>Browse...</source>
+        <translation>参照…</translation>
+    </message>
+    <message>
+        <source>Cartridge Switch On</source>
+        <translation>カートリッジのスイッチをオンにする</translation>
+    </message>
+    <message>
+        <source>Allow Image Writes</source>
+        <translation>イメージへの書き込みを許可</translation>
+    </message>
+    <message>
+        <source>%1 µs (Default)</source>
+        <translation>%1 µs（既定）</translation>
+    </message>
+    <message>
+        <source>Serial Port Device Type</source>
+        <translation>シリアルポートのデバイスの種類</translation>
+    </message>
+    <message>
+        <source>On Demand</source>
+        <translation>オンデマンド</translation>
+    </message>
+    <message>
+        <source>Connects a link cable to another instance of DuckStation for two-player games, with this instance as either the server or the client. On Demand leaves the port unconnected until a session is started from the Tools menu. The loopback plug connects the port to itself, which is only useful for testing. TTY Console writes any text sent to the port to the log. Raw TCP Server connects the port to any program which can open a TCP connection, such as a terminal.</source>
+        <translation>通信ケーブルで別の DuckStation インスタンスに接続し、2 人でプレイします。このインスタンスはサーバーまたはクライアントとして動作します。「オンデマンド」では「ツール」メニューからセッションを開始するまでポートは未接続のままです。ループバックプラグは同じポートの出力を入力に戻すためのもので、テストにのみ使用します。TTY コンソールはポートに送られたテキストをログに書き込みます。生 TCP サーバーは、端末など TCP 接続を開ける任意のプログラムにポートを接続します。</translation>
+    </message>
+    <message>
+        <source>Serial Port Address</source>
+        <translation>シリアルポートのアドレス</translation>
+    </message>
+    <message>
+        <source>The address the server listens on, or the client connects to. There is no password, so anyone who can reach the server&apos;s address can connect to it.</source>
+        <translation>サーバーの待ち受け先、またはクライアントの接続先のアドレスです。パスワードはなく、サーバーのアドレスに到達できる人は誰でも接続できます。</translation>
+    </message>
+    <message>
+        <source>Link Cable Server Latency</source>
+        <translation>通信ケーブルのサーバー側遅延</translation>
+    </message>
+    <message>
+        <source>%1 µs</source>
+        <translation>%1 µs</translation>
+    </message>
+    <message>
+        <source>How long data takes to cross the cable. Increase it if emulation slows down while connected over a network. Higher values can lower the frame rate of some games, so games which are known to need a lower value will use that instead. Only the server&apos;s setting is used, and it can be changed while connected.</source>
+        <translation>データがケーブルを通過するのにかかる時間です。ネットワーク接続中にエミュレーションが遅くなる場合は値を上げてください。値を上げると一部のゲームでフレームレートが低下するため、より小さい値が必要とわかっているゲームにはその値が使われます。サーバー側の設定のみが適用され、接続中も変更できます。</translation>
+    </message>
+    <message>
+        <source>Device Type</source>
+        <translation>デバイスの種類</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>なし</translation>
+    </message>
+    <message>
+        <source>Simulates a device plugged into the console&apos;s parallel port. Usually these are flash cartridges, and require some sort of image dump to function.</source>
+        <translation>本体のパラレルポートに接続されたデバイスをエミュレートします。一般的にはフラッシュカートリッジで、動作には吸い出したイメージが必要です。</translation>
+    </message>
+    <message>
+        <source>Image Path</source>
+        <translation>イメージのパス</translation>
+    </message>
+    <message>
+        <source>Empty</source>
+        <translation>空</translation>
+    </message>
+    <message>
+        <source>Sets the path to the image used for flash cartridges.</source>
+        <translation>フラッシュカートリッジに使用するイメージのパスを指定します。</translation>
+    </message>
+    <message>
+        <source>Checked</source>
+        <translation>オン</translation>
+    </message>
+    <message>
+        <source>Simulates the position of the switch on the cartridge. Most cartridges require the switch to be on for it to activate on startup.</source>
+        <translation>カートリッジのスイッチの位置を再現します。ほとんどのカートリッジは、起動時に有効にするにはスイッチをオンにしておく必要があります。</translation>
+    </message>
+    <message>
+        <source>Unchecked</source>
+        <translation>オフ</translation>
+    </message>
+    <message>
+        <source>Stores any images made to the cartridge&apos;s flash storage back to the host&apos;s file system. &lt;strong&gt;This will overwrite your cartridge dump,&lt;/strong&gt; you should ensure you have a backup first.</source>
+        <translation>カートリッジのフラッシュメモリーへの変更をホストのファイルシステムに保存します。&lt;strong&gt;吸い出したカートリッジイメージが上書きされます。&lt;/strong&gt; 事前にバックアップしてください。</translation>
+    </message>
+    <message>
+        <source>Select PIO Image</source>
+        <translation>PIO イメージを選択</translation>
+    </message>
+</context>
+<context>
     <name>LogWidget</name>
     <message>
         <source>Dropped %1 log messages, please use file or system console logging.
@@ -21738,6 +21863,14 @@ Shift+クリックで複数のバインドを設定します。</translation>
         <translation>メディアキャプチャー(&amp;U)</translation>
     </message>
     <message>
+        <source>Connects the serial port to another instance of DuckStation.</source>
+        <translation>シリアルポートを別の DuckStation インスタンスに接続します。</translation>
+    </message>
+    <message>
+        <source>&amp;Link Cable</source>
+        <translation>通信ケーブル(&amp;L)</translation>
+    </message>
+    <message>
         <source>Start &amp;File...</source>
         <translation>イメージ起動(&amp;F)...</translation>
     </message>
@@ -21816,6 +21949,14 @@ Shift+クリックで複数のバインドを設定します。</translation>
     <message>
         <source>Configures options related to the simulated console.</source>
         <translation>エミュレートする本体に関するオプションを設定します。</translation>
+    </message>
+    <message>
+        <source>Link &amp;&amp; E&amp;xpansion</source>
+        <translation>通信 &amp;&amp; 拡張(&amp;X)</translation>
+    </message>
+    <message>
+        <source>Configures devices connected to the console&apos;s expansion ports.</source>
+        <translation>本体の拡張ポートに接続するデバイスを設定します。</translation>
     </message>
     <message>
         <source>&amp;Emulation</source>
@@ -21966,6 +22107,10 @@ Shift+クリックで複数のバインドを設定します。</translation>
         <translation>セーフモードを有効化(&amp;S)</translation>
     </message>
     <message>
+        <source>Show SIO State</source>
+        <translation>SIO 状態を表示</translation>
+    </message>
+    <message>
         <source>Res&amp;ume</source>
         <translation>再開(&amp;U)</translation>
     </message>
@@ -22036,6 +22181,38 @@ Shift+クリックで複数のバインドを設定します。</translation>
     <message>
         <source>&amp;Reload Texture Replacements</source>
         <translation>テクスチャ置換をリロード(&amp;R)</translation>
+    </message>
+    <message>
+        <source>Start &amp;Server</source>
+        <translation>サーバーを開始(&amp;S)</translation>
+    </message>
+    <message>
+        <source>Waits for another instance to connect, using the address and port from the settings.</source>
+        <translation>設定で指定されたアドレスとポートで、別のインスタンスからの接続を待ちます。</translation>
+    </message>
+    <message>
+        <source>&amp;Connect to Server...</source>
+        <translation>サーバーに接続(&amp;C)…</translation>
+    </message>
+    <message>
+        <source>Connects to another instance which has started a server.</source>
+        <translation>サーバーを開始した別のインスタンスに接続します。</translation>
+    </message>
+    <message>
+        <source>Start &amp;Raw TCP Server</source>
+        <translation>生 TCP サーバーを開始(&amp;R)</translation>
+    </message>
+    <message>
+        <source>Connects the serial port to a terminal program, using the address and port from the settings.</source>
+        <translation>設定のアドレスとポートを使って、シリアルポートを端末プログラムに接続します。</translation>
+    </message>
+    <message>
+        <source>&amp;Disconnect</source>
+        <translation>切断(&amp;D)</translation>
+    </message>
+    <message>
+        <source>Ends the current link cable session.</source>
+        <translation>現在の通信ケーブルセッションを終了します。</translation>
     </message>
     <message>
         <source>Capture &amp;GPU Frame</source>
@@ -22824,6 +23001,18 @@ Do you want to delete the save state and boot the game anyway?</source>
     <message>
         <source>Media Capture</source>
         <translation>メディアキャプチャー</translation>
+    </message>
+    <message>
+        <source>Connect Link Cable</source>
+        <translation>通信ケーブルを接続</translation>
+    </message>
+    <message>
+        <source>Server address and port:</source>
+        <translation>サーバーのアドレスとポート:</translation>
+    </message>
+    <message>
+        <source>&apos;%1&apos; is not a valid address.</source>
+        <translation>「%1」は有効なアドレスではありません。</translation>
     </message>
     <message>
         <source>Checking for updates...</source>
@@ -24598,6 +24787,10 @@ Error: {1}</source>
         <translation>コントローラー入力を表示</translation>
     </message>
     <message>
+        <source>Show SIO Statistics</source>
+        <translation>SIO 統計を表示</translation>
+    </message>
+    <message>
         <source>Show Settings</source>
         <translation>設定を表示</translation>
     </message>
@@ -24708,6 +24901,10 @@ Error: {1}</source>
     <message>
         <source>Shows information about input and audio latency in the top-right corner of the display.</source>
         <translation>入力とオーディオのレイテンシーに関する情報をディスプレイの右上に表示します。</translation>
+    </message>
+    <message>
+        <source>Shows serial port transfer rates in the top-right corner of the display. Link cable connections also show the emulated latency and time spent waiting for the other system.</source>
+        <translation>画面右上にシリアルポートの転送速度を表示します。通信ケーブル接続時はエミュレーション上の遅延と、相手側の応答を待った時間も表示します。</translation>
     </message>
     <message>
         <source>Shows the history of frame rendering times as a graph in the top-right corner of the display.</source>
@@ -25634,6 +25831,111 @@ Would you like to update the shortcut to point to the current location?</source>
     <message>
         <source>SDL-{0}/{1}{2}{3}</source>
         <translation>SDL-{0}/{1}{2}{3}</translation>
+    </message>
+</context>
+<context>
+    <name>SIO</name>
+    <message>
+        <source>The system was reset.</source>
+        <translation>システムがリセットされました。</translation>
+    </message>
+    <message>
+        <source>The connection was closed.</source>
+        <translation>接続が閉じられました。</translation>
+    </message>
+    <message>
+        <source>A save state was loaded.</source>
+        <translation>ステートを読み込みました。</translation>
+    </message>
+    <message>
+        <source>Raw TCP Server Failed</source>
+        <translation>生 TCP サーバーを開始できませんでした</translation>
+    </message>
+    <message>
+        <source>Link Cable Setup Failed</source>
+        <translation>通信ケーブルの設定に失敗しました</translation>
+    </message>
+    <message>
+        <source>Raw TCP Server Started</source>
+        <translation>生 TCP サーバーを開始しました</translation>
+    </message>
+    <message>
+        <source>Link Cable Server Started</source>
+        <translation>通信ケーブルサーバーを開始しました</translation>
+    </message>
+    <message>
+        <source>Waiting for a connection on {}:{}.</source>
+        <translation>{}:{} で接続を待っています。</translation>
+    </message>
+    <message>
+        <source>Connecting Link Cable</source>
+        <translation>通信ケーブルを接続中</translation>
+    </message>
+    <message>
+        <source>Connecting to {}:{}...</source>
+        <translation>{}:{} に接続しています…</translation>
+    </message>
+    <message>
+        <source>Link Cable Connected</source>
+        <translation>通信ケーブルが接続されました</translation>
+    </message>
+    <message>
+        <source>{} µs latency</source>
+        <translation>遅延 {} µs</translation>
+    </message>
+    <message>
+        <source>Link Cable Disconnected</source>
+        <translation>通信ケーブルが切断されました</translation>
+    </message>
+    <message>
+        <source>Raw TCP Client Disconnected</source>
+        <translation>生 TCP クライアントが切断されました</translation>
+    </message>
+    <message>
+        <source>Link Cable Connection Failed</source>
+        <translation>通信ケーブルの接続に失敗しました</translation>
+    </message>
+    <message>
+        <source>Could not connect to {}:{}, still trying.
+{}</source>
+        <translation>{}:{} に接続できませんでした。再試行中です。
+{}</translation>
+    </message>
+    <message>
+        <source>Raw TCP Client Connected</source>
+        <translation>生 TCP クライアントが接続されました</translation>
+    </message>
+    <message>
+        <source>The serial port is now connected to the client.</source>
+        <translation>シリアルポートがクライアントに接続されました。</translation>
+    </message>
+    <message>
+        <source>The client closed the connection.</source>
+        <translation>クライアントが接続を閉じました。</translation>
+    </message>
+    <message>
+        <source>Link Cable Error</source>
+        <translation>通信ケーブルエラー</translation>
+    </message>
+    <message>
+        <source>Unexpected data received, is the other player using the same version?</source>
+        <translation>予期しないデータを受信しました。相手も同じバージョンを使っていますか？</translation>
+    </message>
+    <message>
+        <source>Too much data was received.</source>
+        <translation>受信したデータが多すぎます。</translation>
+    </message>
+    <message>
+        <source>The connection to the other player was lost.</source>
+        <translation>相手との接続が失われました。</translation>
+    </message>
+    <message>
+        <source>Waiting For Link Cable</source>
+        <translation>通信相手の応答待ち</translation>
+    </message>
+    <message>
+        <source>The other player is paused or not responding.</source>
+        <translation>相手が一時停止中か、応答していません。</translation>
     </message>
 </context>
 <context>
@@ -26733,6 +27035,36 @@ Do you want to create this directory?</source>
         <translation>Xplorer/Xploder カートリッジ</translation>
     </message>
     <message>
+        <source>On Demand</source>
+        <comment>SIOLinkMode</comment>
+        <translation>オンデマンド</translation>
+    </message>
+    <message>
+        <source>Loopback Plug</source>
+        <comment>SIOLinkMode</comment>
+        <translation>ループバックプラグ</translation>
+    </message>
+    <message>
+        <source>TTY Console</source>
+        <comment>SIOLinkMode</comment>
+        <translation>TTY コンソール</translation>
+    </message>
+    <message>
+        <source>Link Cable (Server)</source>
+        <comment>SIOLinkMode</comment>
+        <translation>通信ケーブル（サーバー）</translation>
+    </message>
+    <message>
+        <source>Link Cable (Client)</source>
+        <comment>SIOLinkMode</comment>
+        <translation>通信ケーブル（クライアント）</translation>
+    </message>
+    <message>
+        <source>Raw TCP Server</source>
+        <comment>SIOLinkMode</comment>
+        <translation>生 TCP サーバー</translation>
+    </message>
+    <message>
         <source>Null (No Output)</source>
         <comment>AudioBackend</comment>
         <translation>Null (出力なし)</translation>
@@ -26909,12 +27241,12 @@ Do you want to create this directory?</source>
         <translation>デフォルト設定復元の確認</translation>
     </message>
     <message>
-        <source>&lt;strong&gt;BIOS Settings&lt;/strong&gt;&lt;hr&gt;These options control which BIOS and expansion port is used.&lt;br&gt;&lt;br&gt;Mouse over an option for additional information, and Shift+Wheel to scroll this panel.</source>
-        <translation>&lt;strong&gt;BIOS 設定&lt;/strong&gt;&lt;hr&gt;使用する BIOS と拡張ポートを制御します。&lt;br&gt;&lt;br&gt;追加情報を表示するにはオプションにマウスを合わせ、このパネルをスクロールするには Shift+ホイールを使用します。</translation>
-    </message>
-    <message>
         <source>&lt;strong&gt;Game List Settings&lt;/strong&gt;&lt;hr&gt;These options control which directories are scanned to populate the game list.&lt;br&gt;&lt;br&gt;Mouse over an option for additional information.</source>
         <translation>&lt;strong&gt;ゲームリスト設定&lt;/strong&gt;&lt;hr&gt;これらのオプションでは、ゲームリストに表示するゲームを検索するディレクトリを設定します。&lt;br&gt;&lt;br&gt;オプションにマウスカーソルを合わせると詳細が表示されます。</translation>
+    </message>
+    <message>
+        <source>&lt;strong&gt;BIOS Settings&lt;/strong&gt;&lt;hr&gt;These options control which BIOS image is used.&lt;br&gt;&lt;br&gt;Mouse over an option for additional information, and Shift+Wheel to scroll this panel.</source>
+        <translation>&lt;strong&gt;BIOS 設定&lt;/strong&gt;&lt;hr&gt;使用する BIOS イメージを設定します。&lt;br&gt;&lt;br&gt;項目にマウスを合わせると詳細が表示されます。Shift キーを押しながらマウスホイールを回すと、このパネルをスクロールできます。</translation>
     </message>
     <message>
         <source>Patches</source>
@@ -26956,6 +27288,14 @@ Do you want to create this directory?</source>
     <message>
         <source>&lt;strong&gt;Capture Settings&lt;/strong&gt;&lt;hr&gt;These options determine how screenshots and videos are captured by the application.</source>
         <translation>&lt;strong&gt;キャプチャ設定&lt;/strong&gt;&lt;hr&gt;アプリケーションでスクリーンショットと映像をキャプチャする方法を設定します。</translation>
+    </message>
+    <message>
+        <source>Link &amp; Expansion</source>
+        <translation>通信と拡張</translation>
+    </message>
+    <message>
+        <source>&lt;strong&gt;Link &amp;amp; Expansion Settings&lt;/strong&gt;&lt;hr&gt;These options control what is connected to the console&apos;s serial and parallel ports.&lt;br&gt;&lt;br&gt;Mouse over an option for additional information, and Shift+Wheel to scroll this panel.</source>
+        <translation>&lt;strong&gt;通信と拡張の設定&lt;/strong&gt;&lt;hr&gt;本体のシリアルポートとパラレルポートに接続するデバイスを設定します。&lt;br&gt;&lt;br&gt;項目にマウスを合わせると詳細が表示されます。Shift キーを押しながらマウスホイールを回すと、このパネルをスクロールできます。</translation>
     </message>
     <message>
         <source>Folders</source>

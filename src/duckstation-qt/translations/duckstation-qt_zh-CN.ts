@@ -2124,6 +2124,29 @@ Current Binding: %s</source>
         <translation>不扫描子文件夹。</translation>
     </message>
     <message>
+        <source>This device has no file picker. Do you want to use local storage for your games instead?</source>
+        <comment>game_folders_no_picker</comment>
+        <translation>此设备没有文件选择器。要改用本地存储保存游戏吗？</translation>
+    </message>
+    <message>
+        <source>Use a file manager to copy your games to this folder, then choose Scan For New Games from the menu:
+
+%s
+
+These files are deleted if DuckStation is uninstalled.</source>
+        <comment>game_folders_copy_to_local_storage</comment>
+        <translation>请使用文件管理器将游戏复制到此目录，然后从菜单中选择“扫描新游戏”：
+
+%s
+
+卸载 DuckStation 时，这些文件会被删除。</translation>
+    </message>
+    <message>
+        <source>This device has no file picker.</source>
+        <comment>no_file_picker</comment>
+        <translation>此设备没有文件选择器。</translation>
+    </message>
+    <message>
         <source>Back</source>
         <comment>game_folders_back</comment>
         <translation>返回</translation>
@@ -2152,6 +2175,36 @@ Current Binding: %s</source>
         <source>No game folders have been added. Tap the + button to add a folder containing your games.</source>
         <comment>game_folders_empty</comment>
         <translation>尚未添加游戏文件夹。请点按 + 按钮，添加存放游戏的文件夹。</translation>
+    </message>
+    <message>
+        <source>Local Storage</source>
+        <comment>game_folders_tab_local_storage</comment>
+        <translation>本地存储</translation>
+    </message>
+    <message>
+        <source>Local storage is for devices that do not support selecting game folders through the system file picker (Storage Access Framework). Games can be copied here with Add Files, or placed in this folder with a file manager or over USB. The folder is created when scanning is turned on. These files are deleted if DuckStation is uninstalled.</source>
+        <comment>local_game_storage_message</comment>
+        <translation>本地存储适用于无法通过系统文件选择器（存储访问框架）选择游戏目录的设备。可使用“添加文件”将游戏复制到这里，也可以使用文件管理器或通过 USB 将游戏放入此目录。启用扫描时会创建此目录。卸载 DuckStation 时，这些文件会被删除。</translation>
+    </message>
+    <message>
+        <source>Scan Local Storage</source>
+        <comment>local_game_storage_scan</comment>
+        <translation>扫描本地存储</translation>
+    </message>
+    <message>
+        <source>Copies the selected files into local storage. Select a disc image&apos;s .cue file together with its .bin files.</source>
+        <comment>local_game_storage_add_files_summary</comment>
+        <translation>将所选文件复制到本地存储。请选择光盘映像的 .cue 文件及其对应的 .bin 文件。</translation>
+    </message>
+    <message>
+        <source>No files are in local storage.</source>
+        <comment>local_game_storage_empty</comment>
+        <translation>本地存储中没有文件。</translation>
+    </message>
+    <message>
+        <source>%s already exists in local storage. Do you want to overwrite it?</source>
+        <comment>local_game_storage_overwrite_confirm</comment>
+        <translation>本地存储中已存在 %s。要覆盖吗？</translation>
     </message>
     <message>
         <source>Global Settings</source>
@@ -4123,21 +4176,6 @@ Your touchscreen controller layout was also converted, but the new controller is
         <translation>从排除的路径中移除</translation>
     </message>
     <message>
-        <source>Local Game Storage</source>
-        <comment>game_folders_tab_local_storage</comment>
-        <translation>本地游戏存储</translation>
-    </message>
-    <message>
-        <source>Local game storage is for devices that do not support selecting game folders through the system file picker (Storage Access Framework). Games can be copied here with Add Files, or placed in this folder with a file manager or over USB.</source>
-        <comment>local_game_storage_message</comment>
-        <translation>本地游戏存储适用于不支持通过系统文件选择器（存储访问框架）选择游戏文件夹的设备。您可以使用“添加文件”将游戏复制到此处，也可以通过文件管理器或 USB 将游戏放入此文件夹。</translation>
-    </message>
-    <message>
-        <source>Scan Local Game Storage</source>
-        <comment>local_game_storage_scan</comment>
-        <translation>扫描本地游戏存储</translation>
-    </message>
-    <message>
         <source>Searches this folder and its subfolders for games.</source>
         <comment>local_game_storage_scan_summary</comment>
         <translation>在此文件夹及其子文件夹中搜索游戏。</translation>
@@ -4153,29 +4191,14 @@ Your touchscreen controller layout was also converted, but the new controller is
         <translation>添加文件</translation>
     </message>
     <message>
-        <source>Copies the selected files into local game storage. Select a disc image&apos;s .cue file together with its .bin files.</source>
-        <comment>local_game_storage_add_files_summary</comment>
-        <translation>将所选文件复制到本地游戏存储。请选择光盘映像的 .cue 文件及其对应的 .bin 文件。</translation>
-    </message>
-    <message>
         <source>Files</source>
         <comment>local_game_storage_files</comment>
         <translation>文件</translation>
     </message>
     <message>
-        <source>No files are in local game storage.</source>
-        <comment>local_game_storage_empty</comment>
-        <translation>本地游戏存储中没有文件。</translation>
-    </message>
-    <message>
         <source>Copying %1$s (%2$d of %3$d)…</source>
         <comment>local_game_storage_copying</comment>
         <translation>正在复制 %1$s（第 %2$d 个，共 %3$d 个）…</translation>
-    </message>
-    <message>
-        <source>%s already exists in local game storage. Do you want to overwrite it?</source>
-        <comment>local_game_storage_overwrite_confirm</comment>
-        <translation>本地游戏存储中已存在 %s。是否覆盖？</translation>
     </message>
     <message>
         <source>More file actions</source>
@@ -4236,6 +4259,16 @@ Your touchscreen controller layout was also converted, but the new controller is
         <source>Shows the title of each game below its cover in the grid view.</source>
         <comment>settings_summary_show_grid_captions</comment>
         <translation>在网格视图中，在各游戏封面下方显示游戏标题。</translation>
+    </message>
+    <message>
+        <source>Show Start File Button</source>
+        <comment>settings_show_start_file_button</comment>
+        <translation>显示“启动文件”按钮</translation>
+    </message>
+    <message>
+        <source>Shows a floating button over the game list for starting a file. Start File is always available in the menu.</source>
+        <comment>settings_summary_show_start_file_button</comment>
+        <translation>在游戏列表上叠加用于启动文件的浮动按钮。菜单中始终可以选择“启动文件”。</translation>
     </message>
     <message>
         <source>Show Localized Titles</source>
@@ -6832,6 +6865,32 @@ bin格式的多轨游戏需要提示单（.cue）才能启动。</translation>
         <translation>渲染器、分辨率、显示和截图</translation>
     </message>
     <message>
+        <source>Games kept in local storage</source>
+        <comment>game_folders_tab_local_storage_summary</comment>
+        <translation>本地存储中的游戏</translation>
+    </message>
+    <message>
+        <source>This device has no file picker. To add a BIOS image, make sure Use Local Storage is turned on in the BIOS settings, then use a file manager to copy the image to:
+
+%s</source>
+        <comment>bios_no_picker</comment>
+        <translation>此设备没有文件选择器。要添加 BIOS 映像，请在 BIOS 设置中启用“使用本地存储”，然后使用文件管理器将映像复制到：
+
+%s</translation>
+    </message>
+    <message>
+        <source>Use Local Storage</source>
+        <comment>bios_use_local_storage</comment>
+        <translation>使用本地存储</translation>
+    </message>
+    <message>
+        <source>Keeps BIOS images in local storage, which file managers can access. These files are deleted if DuckStation is uninstalled.
+%s</source>
+        <comment>bios_use_local_storage_summary</comment>
+        <translation>将 BIOS 映像保存在文件管理器可访问的本地存储中。卸载 DuckStation 时，这些文件会被删除。
+%s</translation>
+    </message>
+    <message>
         <source>Frame Rate</source>
         <comment>settings_frame_rate</comment>
         <translation>帧率</translation>
@@ -7628,11 +7687,6 @@ ${serial}：游戏序列号。</translation>
         <source>Paths left out of the game list</source>
         <comment>game_folders_tab_excluded_summary</comment>
         <translation>从游戏列表中排除的路径</translation>
-    </message>
-    <message>
-        <source>Games stored in the app&apos;s own storage</source>
-        <comment>game_folders_tab_local_storage_summary</comment>
-        <translation>存储在应用专用存储空间中的游戏</translation>
     </message>
     <message>
         <source>Install BIOS</source>
@@ -9428,42 +9482,6 @@ You can manually update DuckStation by re-downloading the latest release. Do you
 <context>
     <name>BIOSSettingsWidget</name>
     <message>
-        <source>Device Type</source>
-        <translation>设备类型</translation>
-    </message>
-    <message>
-        <source>None</source>
-        <translation>无</translation>
-    </message>
-    <message>
-        <source>Simulates a device plugged into the console&apos;s parallel port. Usually these are flash cartridges, and require some sort of image dump to function.</source>
-        <translation>模拟插入游戏机并行接口的设备。通常这些是闪存盒卡，需要某种镜像转储才能运行。</translation>
-    </message>
-    <message>
-        <source>Image Path</source>
-        <translation>镜像路径</translation>
-    </message>
-    <message>
-        <source>Empty</source>
-        <translation>空</translation>
-    </message>
-    <message>
-        <source>Sets the path to the image used for flash cartridges.</source>
-        <translation>设置闪存盒卡所用镜像的路径。</translation>
-    </message>
-    <message>
-        <source>Checked</source>
-        <translation>已勾选</translation>
-    </message>
-    <message>
-        <source>Simulates the position of the switch on the cartridge. Most cartridges require the switch to be on for it to activate on startup.</source>
-        <translation>模拟盒卡上开关的位置。大多数盒卡要求开关处于打开状态，以便在启动时激活。</translation>
-    </message>
-    <message>
-        <source>Stores any images made to the cartridge&apos;s flash storage back to the host&apos;s file system. &lt;strong&gt;This will overwrite your cartridge dump,&lt;/strong&gt; you should ensure you have a backup first.</source>
-        <translation>将对盒卡闪存所做的更改保存回本机的文件系统。&lt;strong&gt;这将覆盖您的盒卡转储，&lt;/strong&gt;您应该先确保您有备份。</translation>
-    </message>
-    <message>
         <source>Select BIOS Directory</source>
         <translation>选择BIOS目录</translation>
     </message>
@@ -9520,36 +9538,12 @@ You can manually update DuckStation by re-downloading the latest release. Do you
         <translation>%1 (缺失)</translation>
     </message>
     <message>
-        <source>Select PIO Image</source>
-        <translation>选择PIO镜像</translation>
-    </message>
-    <message>
         <source>Enable TTY Logging</source>
         <translation>启用TTY日志记录</translation>
     </message>
     <message>
         <source>NTSC-U/C (US/Canada):</source>
         <translation>NTSC-U/C (美国/加拿大):</translation>
-    </message>
-    <message>
-        <source>Parallel Port</source>
-        <translation>并行接口</translation>
-    </message>
-    <message>
-        <source>Device Type:</source>
-        <translation>设备类型:</translation>
-    </message>
-    <message>
-        <source>Image Path:</source>
-        <translation>镜像路径:</translation>
-    </message>
-    <message>
-        <source>Cartridge Switch On</source>
-        <translation>盒卡开关打开</translation>
-    </message>
-    <message>
-        <source>Allow Image Writes</source>
-        <translation>允许镜像写入</translation>
     </message>
     <message>
         <source>Options</source>
@@ -12610,10 +12604,6 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
     <message>
         <source>Export Shared Memory</source>
         <translation>导出共用内存</translation>
-    </message>
-    <message>
-        <source>Redirect SIO to TTY</source>
-        <translation>重定向SIO到TTY</translation>
     </message>
     <message>
         <source>Enable PCDrv</source>
@@ -16714,6 +16704,10 @@ Please check your username and password, and try again.</source>
         <translation>显示本地化标题</translation>
     </message>
     <message>
+        <source>Show SIO Statistics</source>
+        <translation>显示 SIO 统计信息</translation>
+    </message>
+    <message>
         <source>Shows a background image or shader when a game isn&apos;t running. Backgrounds are located in resources/fullscreenui/backgrounds in the data directory.</source>
         <translation>在游戏未运行时显示背景图片或着色器。背景位于数据目录下的 resources/fullscreenui/backgrounds 中。</translation>
     </message>
@@ -16728,6 +16722,10 @@ Please check your username and password, and try again.</source>
     <message>
         <source>Shows on-screen-display messages when events occur. Errors and warnings are still displayed regardless of this setting.</source>
         <translation>在事件发生时显示同屏显示消息。无论此设置如何，错误和警告仍会显示。</translation>
+    </message>
+    <message>
+        <source>Shows serial port transfer rates in the top-right corner of the display. Link cable connections also show the emulated latency and time spent waiting for the other system.</source>
+        <translation>在屏幕右上角显示串口传输速率。使用联机线连接时，还会显示模拟延迟和等待另一台主机的时间。</translation>
     </message>
     <message>
         <source>Shows the game you are currently playing as part of your profile in Discord.</source>
@@ -18013,6 +18011,10 @@ Are you sure you want to continue?</source>
         <translation>缩放隔行扫描已禁用。</translation>
     </message>
     <message>
+        <source>Link Cable Maximum Latency</source>
+        <translation>联机线最大延迟</translation>
+    </message>
+    <message>
         <source>Track Count Mismatch: Disc {} vs Database {}</source>
         <translation>轨道数量不符：光盘为 {}，数据库记录为 {}</translation>
     </message>
@@ -18726,14 +18728,6 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>启用后增大显存容量。</translation>
     </message>
     <message>
-        <source>%1% Overclock</source>
-        <translation>超频至 %1%</translation>
-    </message>
-    <message>
-        <source>Overclocks the emulated CPU when enabled, unless an overclock is already set.</source>
-        <translation>启用后对模拟 CPU 超频，但已有超频设置时保留原设置。</translation>
-    </message>
-    <message>
         <source>Enables PGXP Projection Precision</source>
         <translation>启用 PGXP 保留投影精度</translation>
     </message>
@@ -18796,6 +18790,14 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <source>This patch is enabled automatically when it is needed.</source>
         <translation>此补丁会在需要时自动启用。</translation>
+    </message>
+    <message>
+        <source>At Least %1% Overclock</source>
+        <translation>CPU 频率至少为 %1%</translation>
+    </message>
+    <message>
+        <source>Overclocks the emulated CPU when enabled. Your settings or other patches can raise it further.</source>
+        <translation>启用后提高模拟 CPU 的频率。你的设置或其他补丁可以进一步提高频率。</translation>
     </message>
     <message>
         <source>No description provided.</source>
@@ -21464,6 +21466,129 @@ Shift-click to set multiple bindings.</source>
     </message>
 </context>
 <context>
+    <name>LinkExpansionSettingsWidget</name>
+    <message>
+        <source>Serial Port</source>
+        <translation>串口</translation>
+    </message>
+    <message>
+        <source>Device Type:</source>
+        <translation>设备类型：</translation>
+    </message>
+    <message>
+        <source>Address:</source>
+        <translation>地址：</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>端口：</translation>
+    </message>
+    <message>
+        <source>Server Latency:</source>
+        <translation>服务端延迟：</translation>
+    </message>
+    <message>
+        <source>Parallel Port</source>
+        <translation>并口</translation>
+    </message>
+    <message>
+        <source>Image Path:</source>
+        <translation>映像路径：</translation>
+    </message>
+    <message>
+        <source>Browse...</source>
+        <translation>浏览……</translation>
+    </message>
+    <message>
+        <source>Cartridge Switch On</source>
+        <translation>打开卡带开关</translation>
+    </message>
+    <message>
+        <source>Allow Image Writes</source>
+        <translation>允许写入映像</translation>
+    </message>
+    <message>
+        <source>%1 µs (Default)</source>
+        <translation>%1 微秒（默认）</translation>
+    </message>
+    <message>
+        <source>Serial Port Device Type</source>
+        <translation>串口设备类型</translation>
+    </message>
+    <message>
+        <source>On Demand</source>
+        <translation>按需连接</translation>
+    </message>
+    <message>
+        <source>Connects a link cable to another instance of DuckStation for two-player games, with this instance as either the server or the client. On Demand leaves the port unconnected until a session is started from the Tools menu. The loopback plug connects the port to itself, which is only useful for testing. TTY Console writes any text sent to the port to the log. Raw TCP Server connects the port to any program which can open a TCP connection, such as a terminal.</source>
+        <translation>通过联机线连接另一个 DuckStation 实例以进行双人游戏，本实例可充当服务端或客户端。选择“按需连接”后，串口会保持断开，直到从“工具”菜单启动会话。回环插头将串口连接到自身，仅用于测试。TTY 控制台会将发送到串口的所有文本写入日志。原始 TCP 服务端可将串口连接到任何能打开 TCP 连接的程序，例如终端。</translation>
+    </message>
+    <message>
+        <source>Serial Port Address</source>
+        <translation>串口地址</translation>
+    </message>
+    <message>
+        <source>The address the server listens on, or the client connects to. There is no password, so anyone who can reach the server&apos;s address can connect to it.</source>
+        <translation>服务端监听或客户端连接的地址。连接没有密码，任何能够访问服务端地址的人都可以连接。</translation>
+    </message>
+    <message>
+        <source>Link Cable Server Latency</source>
+        <translation>联机线服务端延迟</translation>
+    </message>
+    <message>
+        <source>%1 µs</source>
+        <translation>%1 微秒</translation>
+    </message>
+    <message>
+        <source>How long data takes to cross the cable. Increase it if emulation slows down while connected over a network. Higher values can lower the frame rate of some games, so games which are known to need a lower value will use that instead. Only the server&apos;s setting is used, and it can be changed while connected.</source>
+        <translation>数据通过联机线所需的时间。如果通过网络联机时模拟变慢，请增大该值。较高的值可能降低部分游戏的帧率，已知需要较低延迟的游戏会改用较低的值。仅使用服务端的设置，连接期间也可更改。</translation>
+    </message>
+    <message>
+        <source>Device Type</source>
+        <translation>设备类型</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>无</translation>
+    </message>
+    <message>
+        <source>Simulates a device plugged into the console&apos;s parallel port. Usually these are flash cartridges, and require some sort of image dump to function.</source>
+        <translation>模拟插入主机并口的设备。这类设备通常是闪存卡带，需要读取卡带所得的映像才能工作。</translation>
+    </message>
+    <message>
+        <source>Image Path</source>
+        <translation>映像路径</translation>
+    </message>
+    <message>
+        <source>Empty</source>
+        <translation>空</translation>
+    </message>
+    <message>
+        <source>Sets the path to the image used for flash cartridges.</source>
+        <translation>设置闪存卡带所用映像的路径。</translation>
+    </message>
+    <message>
+        <source>Checked</source>
+        <translation>已勾选</translation>
+    </message>
+    <message>
+        <source>Simulates the position of the switch on the cartridge. Most cartridges require the switch to be on for it to activate on startup.</source>
+        <translation>模拟卡带开关的位置。多数卡带需要打开开关才能在启动时生效。</translation>
+    </message>
+    <message>
+        <source>Unchecked</source>
+        <translation>未勾选</translation>
+    </message>
+    <message>
+        <source>Stores any images made to the cartridge&apos;s flash storage back to the host&apos;s file system. &lt;strong&gt;This will overwrite your cartridge dump,&lt;/strong&gt; you should ensure you have a backup first.</source>
+        <translation>将卡带闪存的改动保存到宿主机的文件系统。&lt;strong&gt;这会覆盖从卡带读取的映像，&lt;/strong&gt;请先备份。</translation>
+    </message>
+    <message>
+        <source>Select PIO Image</source>
+        <translation>选择 PIO 映像</translation>
+    </message>
+</context>
+<context>
     <name>LogWidget</name>
     <message>
         <source>Dropped %1 log messages, please use file or system console logging.
@@ -22119,6 +22244,14 @@ This action cannot be undone.</source>
         <translation>媒体捕获(&amp;U)</translation>
     </message>
     <message>
+        <source>Connects the serial port to another instance of DuckStation.</source>
+        <translation>将串口连接到另一个 DuckStation 实例。</translation>
+    </message>
+    <message>
+        <source>&amp;Link Cable</source>
+        <translation>联机线(&amp;L)</translation>
+    </message>
+    <message>
         <source>Restarts the emulated system.</source>
         <translation>重启模拟系统。</translation>
     </message>
@@ -22149,6 +22282,14 @@ This action cannot be undone.</source>
     <message>
         <source>Configures options related to the simulated console.</source>
         <translation>配置与模拟游戏机相关的选项。</translation>
+    </message>
+    <message>
+        <source>Link &amp;&amp; E&amp;xpansion</source>
+        <translation>联机 &amp;&amp; 扩展(&amp;X)</translation>
+    </message>
+    <message>
+        <source>Configures devices connected to the console&apos;s expansion ports.</source>
+        <translation>配置连接到主机扩展端口的设备。</translation>
     </message>
     <message>
         <source>&amp;Emulation</source>
@@ -22267,8 +22408,44 @@ This action cannot be undone.</source>
         <translation>转储 SPU 声部（媒体捕获）</translation>
     </message>
     <message>
+        <source>Show SIO State</source>
+        <translation>显示 SIO 状态</translation>
+    </message>
+    <message>
         <source>TTY Window</source>
         <translation>TTY窗口</translation>
+    </message>
+    <message>
+        <source>Start &amp;Server</source>
+        <translation>启动服务端(&amp;S)</translation>
+    </message>
+    <message>
+        <source>Waits for another instance to connect, using the address and port from the settings.</source>
+        <translation>在设置指定的地址和端口等待另一个实例连接。</translation>
+    </message>
+    <message>
+        <source>&amp;Connect to Server...</source>
+        <translation>连接到服务端(&amp;C)……</translation>
+    </message>
+    <message>
+        <source>Connects to another instance which has started a server.</source>
+        <translation>连接到已启动服务端的另一个实例。</translation>
+    </message>
+    <message>
+        <source>Start &amp;Raw TCP Server</source>
+        <translation>启动原始 TCP 服务端(&amp;R)</translation>
+    </message>
+    <message>
+        <source>Connects the serial port to a terminal program, using the address and port from the settings.</source>
+        <translation>使用设置中的地址和端口将串口连接到终端程序。</translation>
+    </message>
+    <message>
+        <source>&amp;Disconnect</source>
+        <translation>断开连接(&amp;D)</translation>
+    </message>
+    <message>
+        <source>Ends the current link cable session.</source>
+        <translation>结束当前联机会话。</translation>
     </message>
     <message>
         <source>Syst&amp;em Log</source>
@@ -22717,6 +22894,18 @@ Do you want to delete the save state and boot the game anyway?</source>
     <message>
         <source>%1%</source>
         <translation>%1%</translation>
+    </message>
+    <message>
+        <source>Connect Link Cable</source>
+        <translation>连接联机线</translation>
+    </message>
+    <message>
+        <source>Server address and port:</source>
+        <translation>服务端地址和端口：</translation>
+    </message>
+    <message>
+        <source>&apos;%1&apos; is not a valid address.</source>
+        <translation>“%1”不是有效地址。</translation>
     </message>
     <message>
         <source>&amp;Ascending</source>
@@ -24594,6 +24783,10 @@ Error: {1}</source>
         <translation>显示控制器输入</translation>
     </message>
     <message>
+        <source>Show SIO Statistics</source>
+        <translation>显示 SIO 统计信息</translation>
+    </message>
+    <message>
         <source>Show Settings</source>
         <translation>显示设置</translation>
     </message>
@@ -24704,6 +24897,10 @@ Error: {1}</source>
     <message>
         <source>Shows information about input and audio latency in the top-right corner of the display.</source>
         <translation>在显示右上角显示关于输入和音频延迟的信息。</translation>
+    </message>
+    <message>
+        <source>Shows serial port transfer rates in the top-right corner of the display. Link cable connections also show the emulated latency and time spent waiting for the other system.</source>
+        <translation>在屏幕右上角显示串口传输速率。使用联机线连接时，还会显示模拟延迟和等待另一台主机的时间。</translation>
     </message>
     <message>
         <source>Shows the history of frame rendering times as a graph in the top-right corner of the display.</source>
@@ -25630,6 +25827,111 @@ Would you like to update the shortcut to point to the current location?</source>
     <message>
         <source>SDL-{0}/{1}{2}{3}</source>
         <translation>SDL-{0}/{1}{2}{3}</translation>
+    </message>
+</context>
+<context>
+    <name>SIO</name>
+    <message>
+        <source>The system was reset.</source>
+        <translation>系统已重置。</translation>
+    </message>
+    <message>
+        <source>The connection was closed.</source>
+        <translation>连接已关闭。</translation>
+    </message>
+    <message>
+        <source>A save state was loaded.</source>
+        <translation>已载入即时档案。</translation>
+    </message>
+    <message>
+        <source>Raw TCP Server Failed</source>
+        <translation>无法启动原始 TCP 服务端</translation>
+    </message>
+    <message>
+        <source>Link Cable Setup Failed</source>
+        <translation>无法设置联机线</translation>
+    </message>
+    <message>
+        <source>Raw TCP Server Started</source>
+        <translation>原始 TCP 服务端已启动</translation>
+    </message>
+    <message>
+        <source>Link Cable Server Started</source>
+        <translation>联机线服务端已启动</translation>
+    </message>
+    <message>
+        <source>Waiting for a connection on {}:{}.</source>
+        <translation>正在 {}:{} 等待连接。</translation>
+    </message>
+    <message>
+        <source>Connecting Link Cable</source>
+        <translation>正在连接联机线</translation>
+    </message>
+    <message>
+        <source>Connecting to {}:{}...</source>
+        <translation>正在连接到 {}:{}……</translation>
+    </message>
+    <message>
+        <source>Link Cable Connected</source>
+        <translation>联机线已连接</translation>
+    </message>
+    <message>
+        <source>{} µs latency</source>
+        <translation>延迟 {} 微秒</translation>
+    </message>
+    <message>
+        <source>Link Cable Disconnected</source>
+        <translation>联机线已断开</translation>
+    </message>
+    <message>
+        <source>Raw TCP Client Disconnected</source>
+        <translation>原始 TCP 客户端已断开</translation>
+    </message>
+    <message>
+        <source>Link Cable Connection Failed</source>
+        <translation>联机线连接失败</translation>
+    </message>
+    <message>
+        <source>Could not connect to {}:{}, still trying.
+{}</source>
+        <translation>无法连接到 {}:{}，正在重试。
+{}</translation>
+    </message>
+    <message>
+        <source>Raw TCP Client Connected</source>
+        <translation>原始 TCP 客户端已连接</translation>
+    </message>
+    <message>
+        <source>The serial port is now connected to the client.</source>
+        <translation>串口已连接到客户端。</translation>
+    </message>
+    <message>
+        <source>The client closed the connection.</source>
+        <translation>客户端已关闭连接。</translation>
+    </message>
+    <message>
+        <source>Link Cable Error</source>
+        <translation>联机线错误</translation>
+    </message>
+    <message>
+        <source>Unexpected data received, is the other player using the same version?</source>
+        <translation>收到意外的数据。另一位玩家使用的版本相同吗？</translation>
+    </message>
+    <message>
+        <source>Too much data was received.</source>
+        <translation>收到的数据过多。</translation>
+    </message>
+    <message>
+        <source>The connection to the other player was lost.</source>
+        <translation>与另一位玩家的连接已断开。</translation>
+    </message>
+    <message>
+        <source>Waiting For Link Cable</source>
+        <translation>正在等待联机对端</translation>
+    </message>
+    <message>
+        <source>The other player is paused or not responding.</source>
+        <translation>另一位玩家已暂停或没有响应。</translation>
     </message>
 </context>
 <context>
@@ -26729,6 +27031,36 @@ Do you want to create this directory?</source>
         <translation>Xplorer/Xploder 盒卡</translation>
     </message>
     <message>
+        <source>On Demand</source>
+        <comment>SIOLinkMode</comment>
+        <translation>按需连接</translation>
+    </message>
+    <message>
+        <source>Loopback Plug</source>
+        <comment>SIOLinkMode</comment>
+        <translation>回环插头</translation>
+    </message>
+    <message>
+        <source>TTY Console</source>
+        <comment>SIOLinkMode</comment>
+        <translation>TTY 控制台</translation>
+    </message>
+    <message>
+        <source>Link Cable (Server)</source>
+        <comment>SIOLinkMode</comment>
+        <translation>联机线（服务端）</translation>
+    </message>
+    <message>
+        <source>Link Cable (Client)</source>
+        <comment>SIOLinkMode</comment>
+        <translation>联机线（客户端）</translation>
+    </message>
+    <message>
+        <source>Raw TCP Server</source>
+        <comment>SIOLinkMode</comment>
+        <translation>原始 TCP 服务端</translation>
+    </message>
+    <message>
         <source>Null (No Output)</source>
         <comment>AudioBackend</comment>
         <translation>空 (没有输出)</translation>
@@ -26837,10 +27169,6 @@ Do you want to create this directory?</source>
         <translation>BIOS</translation>
     </message>
     <message>
-        <source>&lt;strong&gt;BIOS Settings&lt;/strong&gt;&lt;hr&gt;These options control which BIOS and expansion port is used.&lt;br&gt;&lt;br&gt;Mouse over an option for additional information, and Shift+Wheel to scroll this panel.</source>
-        <translation>&lt;strong&gt;BIOS设置&lt;/strong&gt;&lt;hr&gt;这些选项控制使用哪个BIOS和扩展端口。&lt;br&gt;&lt;br&gt;将鼠标移至选项上可获取更多信息，Shift键+滚轮可滚动该面板。</translation>
-    </message>
-    <message>
         <source>Console</source>
         <translation>游戏机</translation>
     </message>
@@ -26859,6 +27187,10 @@ Do you want to create this directory?</source>
     <message>
         <source>&lt;strong&gt;Game List Settings&lt;/strong&gt;&lt;hr&gt;These options control which directories are scanned to populate the game list.&lt;br&gt;&lt;br&gt;Mouse over an option for additional information.</source>
         <translation>&lt;strong&gt;游戏列表设置&lt;/strong&gt;&lt;hr&gt;这些选项决定从哪些目录扫描游戏并加入游戏列表。&lt;br&gt;&lt;br&gt;将鼠标指针移到选项上可查看更多信息。</translation>
+    </message>
+    <message>
+        <source>&lt;strong&gt;BIOS Settings&lt;/strong&gt;&lt;hr&gt;These options control which BIOS image is used.&lt;br&gt;&lt;br&gt;Mouse over an option for additional information, and Shift+Wheel to scroll this panel.</source>
+        <translation>&lt;strong&gt;BIOS 设置&lt;/strong&gt;&lt;hr&gt;这些选项控制使用哪个 BIOS 映像。&lt;br&gt;&lt;br&gt;将鼠标指针移到选项上可查看更多信息。按住 Shift 并滚动滚轮可滚动此面板。</translation>
     </message>
     <message>
         <source>&lt;strong&gt;Console Settings&lt;/strong&gt;&lt;hr&gt;These options determine the configuration of the simulated console.&lt;br&gt;&lt;br&gt;Mouse over an option for additional information, and Shift+Wheel to scroll this panel.</source>
@@ -26920,6 +27252,14 @@ Do you want to create this directory?</source>
     <message>
         <source>&lt;strong&gt;Capture Settings&lt;/strong&gt;&lt;hr&gt;These options determine how screenshots and videos are captured by the application.</source>
         <translation>&lt;strong&gt;捕获设置&lt;/strong&gt;&lt;hr&gt;这些选项确定应用程序捕获屏幕截图和视频的方式。</translation>
+    </message>
+    <message>
+        <source>Link &amp; Expansion</source>
+        <translation>联机和扩展</translation>
+    </message>
+    <message>
+        <source>&lt;strong&gt;Link &amp;amp; Expansion Settings&lt;/strong&gt;&lt;hr&gt;These options control what is connected to the console&apos;s serial and parallel ports.&lt;br&gt;&lt;br&gt;Mouse over an option for additional information, and Shift+Wheel to scroll this panel.</source>
+        <translation>&lt;strong&gt;联机和扩展设置&lt;/strong&gt;&lt;hr&gt;这些选项控制连接到主机串口和并口的设备。&lt;br&gt;&lt;br&gt;将鼠标指针移到选项上可查看更多信息。按住 Shift 并滚动滚轮可滚动此面板。</translation>
     </message>
     <message>
         <source>Folders</source>

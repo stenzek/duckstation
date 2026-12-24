@@ -2124,6 +2124,29 @@ Mevcut Atama: %s</translation>
         <translation>Alt klasörler taranmıyor.</translation>
     </message>
     <message>
+        <source>This device has no file picker. Do you want to use local storage for your games instead?</source>
+        <comment>game_folders_no_picker</comment>
+        <translation>Bu cihazda dosya seçici yok. Oyunlarınız için yerel depolamayı kullanmak ister misiniz?</translation>
+    </message>
+    <message>
+        <source>Use a file manager to copy your games to this folder, then choose Scan For New Games from the menu:
+
+%s
+
+These files are deleted if DuckStation is uninstalled.</source>
+        <comment>game_folders_copy_to_local_storage</comment>
+        <translation>Oyunlarınızı bir dosya yöneticisiyle bu klasöre kopyalayın, ardından menüden “Yeni Oyunları Tara” seçeneğini seçin:
+
+%s
+
+DuckStation kaldırılırsa bu dosyalar silinir.</translation>
+    </message>
+    <message>
+        <source>This device has no file picker.</source>
+        <comment>no_file_picker</comment>
+        <translation>Bu cihazda dosya seçici yok.</translation>
+    </message>
+    <message>
         <source>Back</source>
         <comment>game_folders_back</comment>
         <translation>Geri</translation>
@@ -2152,6 +2175,36 @@ Mevcut Atama: %s</translation>
         <source>No game folders have been added. Tap the + button to add a folder containing your games.</source>
         <comment>game_folders_empty</comment>
         <translation>Henüz oyun klasörü eklenmedi. Oyunlarınızın bulunduğu klasörü eklemek için + düğmesine dokunun.</translation>
+    </message>
+    <message>
+        <source>Local Storage</source>
+        <comment>game_folders_tab_local_storage</comment>
+        <translation>Yerel Depolama</translation>
+    </message>
+    <message>
+        <source>Local storage is for devices that do not support selecting game folders through the system file picker (Storage Access Framework). Games can be copied here with Add Files, or placed in this folder with a file manager or over USB. The folder is created when scanning is turned on. These files are deleted if DuckStation is uninstalled.</source>
+        <comment>local_game_storage_message</comment>
+        <translation>Yerel depolama, sistemin dosya seçicisiyle (Depolama Erişim Çerçevesi) oyun klasörü seçilemeyen cihazlar içindir. Oyunları “Dosya Ekle” ile buraya kopyalayabilir ya da dosya yöneticisiyle veya USB üzerinden bu klasöre yerleştirebilirsiniz. Klasör, tarama açıldığında oluşturulur. DuckStation kaldırılırsa bu dosyalar silinir.</translation>
+    </message>
+    <message>
+        <source>Scan Local Storage</source>
+        <comment>local_game_storage_scan</comment>
+        <translation>Yerel Depolamayı Tara</translation>
+    </message>
+    <message>
+        <source>Copies the selected files into local storage. Select a disc image&apos;s .cue file together with its .bin files.</source>
+        <comment>local_game_storage_add_files_summary</comment>
+        <translation>Seçilen dosyaları yerel depolamaya kopyalar. Disk kalıbına ait .cue dosyasını ilgili .bin dosyalarıyla birlikte seçin.</translation>
+    </message>
+    <message>
+        <source>No files are in local storage.</source>
+        <comment>local_game_storage_empty</comment>
+        <translation>Yerel depolamada dosya yok.</translation>
+    </message>
+    <message>
+        <source>%s already exists in local storage. Do you want to overwrite it?</source>
+        <comment>local_game_storage_overwrite_confirm</comment>
+        <translation>%s yerel depolamada zaten var. Üzerine yazmak ister misiniz?</translation>
     </message>
     <message>
         <source>Global Settings</source>
@@ -4123,21 +4176,6 @@ Dokunmatik ekran kontrolcünüzün düzeni de dönüştürüldü. Yeni kontrolc�
         <translation>Hariç Tutulan Yollardan Kaldır</translation>
     </message>
     <message>
-        <source>Local Game Storage</source>
-        <comment>game_folders_tab_local_storage</comment>
-        <translation>Yerel Oyun Deposu</translation>
-    </message>
-    <message>
-        <source>Local game storage is for devices that do not support selecting game folders through the system file picker (Storage Access Framework). Games can be copied here with Add Files, or placed in this folder with a file manager or over USB.</source>
-        <comment>local_game_storage_message</comment>
-        <translation>Yerel oyun deposu, sistemin dosya seçicisi (Storage Access Framework) üzerinden oyun klasörü seçmeyi desteklemeyen cihazlar içindir. Oyunlar, Dosya Ekle ile buraya kopyalanabilir veya bir dosya yöneticisi ya da USB bağlantısı kullanılarak bu klasöre yerleştirilebilir.</translation>
-    </message>
-    <message>
-        <source>Scan Local Game Storage</source>
-        <comment>local_game_storage_scan</comment>
-        <translation>Yerel Oyun Deposunu Tara</translation>
-    </message>
-    <message>
         <source>Searches this folder and its subfolders for games.</source>
         <comment>local_game_storage_scan_summary</comment>
         <translation>Bu klasörde ve alt klasörlerinde oyun arar.</translation>
@@ -4153,29 +4191,14 @@ Dokunmatik ekran kontrolcünüzün düzeni de dönüştürüldü. Yeni kontrolc�
         <translation>Dosya Ekle</translation>
     </message>
     <message>
-        <source>Copies the selected files into local game storage. Select a disc image&apos;s .cue file together with its .bin files.</source>
-        <comment>local_game_storage_add_files_summary</comment>
-        <translation>Seçilen dosyaları yerel oyun deposuna kopyalar. Bir disk kalıbının .cue dosyasını, ona ait .bin dosyalarıyla birlikte seçin.</translation>
-    </message>
-    <message>
         <source>Files</source>
         <comment>local_game_storage_files</comment>
         <translation>Dosyalar</translation>
     </message>
     <message>
-        <source>No files are in local game storage.</source>
-        <comment>local_game_storage_empty</comment>
-        <translation>Yerel oyun deposunda dosya yok.</translation>
-    </message>
-    <message>
         <source>Copying %1$s (%2$d of %3$d)…</source>
         <comment>local_game_storage_copying</comment>
         <translation>%1$s kopyalanıyor (%2$d / %3$d)…</translation>
-    </message>
-    <message>
-        <source>%s already exists in local game storage. Do you want to overwrite it?</source>
-        <comment>local_game_storage_overwrite_confirm</comment>
-        <translation>%s yerel oyun deposunda zaten var. Üzerine yazmak istiyor musunuz?</translation>
     </message>
     <message>
         <source>More file actions</source>
@@ -4236,6 +4259,16 @@ Dokunmatik ekran kontrolcünüzün düzeni de dönüştürüldü. Yeni kontrolc�
         <source>Shows the title of each game below its cover in the grid view.</source>
         <comment>settings_summary_show_grid_captions</comment>
         <translation>Izgara görünümünde her oyunun başlığını kapağının altında gösterir.</translation>
+    </message>
+    <message>
+        <source>Show Start File Button</source>
+        <comment>settings_show_start_file_button</comment>
+        <translation>“Dosyadan Başlat” Düğmesini Göster</translation>
+    </message>
+    <message>
+        <source>Shows a floating button over the game list for starting a file. Start File is always available in the menu.</source>
+        <comment>settings_summary_show_start_file_button</comment>
+        <translation>Dosyadan başlatmak için oyun listesinin üzerinde kayan bir düğme gösterir. “Dosyadan Başlat” menüde her zaman bulunur.</translation>
     </message>
     <message>
         <source>Show Localized Titles</source>
@@ -6832,6 +6865,32 @@ Birden çok iz içeren BIN biçimindeki oyunları başlatmak için bir cue dosya
         <translation>Çizici, çözünürlük, görüntü ve ekran görüntüleri</translation>
     </message>
     <message>
+        <source>Games kept in local storage</source>
+        <comment>game_folders_tab_local_storage_summary</comment>
+        <translation>Yerel depolamadaki oyunlar</translation>
+    </message>
+    <message>
+        <source>This device has no file picker. To add a BIOS image, make sure Use Local Storage is turned on in the BIOS settings, then use a file manager to copy the image to:
+
+%s</source>
+        <comment>bios_no_picker</comment>
+        <translation>Bu cihazda dosya seçici yok. BIOS kalıbı eklemek için BIOS ayarlarında “Yerel Depolamayı Kullan” seçeneğini açın, ardından dosya yöneticisiyle kalıbı şu konuma kopyalayın:
+
+%s</translation>
+    </message>
+    <message>
+        <source>Use Local Storage</source>
+        <comment>bios_use_local_storage</comment>
+        <translation>Yerel Depolamayı Kullan</translation>
+    </message>
+    <message>
+        <source>Keeps BIOS images in local storage, which file managers can access. These files are deleted if DuckStation is uninstalled.
+%s</source>
+        <comment>bios_use_local_storage_summary</comment>
+        <translation>BIOS kalıplarını dosya yöneticilerinin erişebileceği yerel depolamada tutar. DuckStation kaldırılırsa bu dosyalar silinir.
+%s</translation>
+    </message>
+    <message>
         <source>Frame Rate</source>
         <comment>settings_frame_rate</comment>
         <translation>Kare Hızı</translation>
@@ -7628,11 +7687,6 @@ ${serial}: Oyunun seri numarası.</translation>
         <source>Paths left out of the game list</source>
         <comment>game_folders_tab_excluded_summary</comment>
         <translation>Oyun listesinden hariç tutulan yollar</translation>
-    </message>
-    <message>
-        <source>Games stored in the app&apos;s own storage</source>
-        <comment>game_folders_tab_local_storage_summary</comment>
-        <translation>Uygulamanın kendi depolama alanındaki oyunlar</translation>
     </message>
     <message>
         <source>Install BIOS</source>
@@ -9468,26 +9522,6 @@ DuckStation&apos;ı en son sürümü yeniden indirerek elle güncelleyebilirsini
         <translation>Göz At...</translation>
     </message>
     <message>
-        <source>Parallel Port</source>
-        <translation>Paralel Port</translation>
-    </message>
-    <message>
-        <source>Device Type:</source>
-        <translation>Cihaz Tipi:</translation>
-    </message>
-    <message>
-        <source>Image Path:</source>
-        <translation>Dosya Yolu:</translation>
-    </message>
-    <message>
-        <source>Cartridge Switch On</source>
-        <translation>Kartuş Anahtarı Açık</translation>
-    </message>
-    <message>
-        <source>Allow Image Writes</source>
-        <translation>Kartuş Kalıbına Yazmaya İzin Ver</translation>
-    </message>
-    <message>
         <source>Options</source>
         <translation>Ayarlar</translation>
     </message>
@@ -9514,42 +9548,6 @@ DuckStation&apos;ı en son sürümü yeniden indirerek elle güncelleyebilirsini
     <message>
         <source>Installs a new BIOS image into the emulator&apos;s BIOS directory.</source>
         <translation>Emülatörün BIOS dizinine yeni bir BIOS dosyası yükler.</translation>
-    </message>
-    <message>
-        <source>Device Type</source>
-        <translation>Cihaz Tipi</translation>
-    </message>
-    <message>
-        <source>None</source>
-        <translation>Hiç</translation>
-    </message>
-    <message>
-        <source>Simulates a device plugged into the console&apos;s parallel port. Usually these are flash cartridges, and require some sort of image dump to function.</source>
-        <translation>Konsolun paralel portuna takılmış bir cihazı simüle eder. Bunlar genellikle flash kartuşlardır ve çalışmak için bir tür imaj dökümü gerektirir.</translation>
-    </message>
-    <message>
-        <source>Image Path</source>
-        <translation>Dosya Yolu</translation>
-    </message>
-    <message>
-        <source>Empty</source>
-        <translation>Boş</translation>
-    </message>
-    <message>
-        <source>Sets the path to the image used for flash cartridges.</source>
-        <translation>Flash kartuşlar için kullanılan imajın yolunu ayarlar.</translation>
-    </message>
-    <message>
-        <source>Checked</source>
-        <translation>İşaretli</translation>
-    </message>
-    <message>
-        <source>Simulates the position of the switch on the cartridge. Most cartridges require the switch to be on for it to activate on startup.</source>
-        <translation>Kartuş üzerindeki anahtarın konumunu simüle eder. Çoğu kartuşun başlangıçta etkinleşmesi için anahtarın açık olması gerekir.</translation>
-    </message>
-    <message>
-        <source>Stores any images made to the cartridge&apos;s flash storage back to the host&apos;s file system. &lt;strong&gt;This will overwrite your cartridge dump,&lt;/strong&gt; you should ensure you have a backup first.</source>
-        <translation>Kartuşun flash depolamasına yazılan imajları ana sistemin dosya sistemine geri kaydeder. &lt;strong&gt;Bu işlem kartuş dökümünüzün üzerine yazacaktır;&lt;/strong&gt; önce bir yedeğiniz olduğundan emin olmalısınız.</translation>
     </message>
     <message>
         <source>Resets the SPU when the game starts, removing leftover BIOS reverb echoes in games that do not initialize it. Has no effect when fast booting.</source>
@@ -9590,10 +9588,6 @@ DuckStation&apos;ı en son sürümü yeniden indirerek elle güncelleyebilirsini
     <message>
         <source>%1 (Missing)</source>
         <translation>%1 (Eksik)</translation>
-    </message>
-    <message>
-        <source>Select PIO Image</source>
-        <translation>PIO Dosyasını Seç</translation>
     </message>
     <message>
         <source>Unchecked</source>
@@ -12610,10 +12604,6 @@ Bu dosyanın boyutu birkaç gigabayta ulaşabilir; bu nedenle SSD aşınmasına 
     <message>
         <source>Export Shared Memory</source>
         <translation>Paylaşılan Belleği Dışa Aktar</translation>
-    </message>
-    <message>
-        <source>Redirect SIO to TTY</source>
-        <translation>SIO&apos;yu TTY&apos;ye Yönlendir</translation>
     </message>
     <message>
         <source>Enable PCDrv</source>
@@ -16803,6 +16793,10 @@ Yine de “{1}” işlemini yapmak istiyor musunuz?</translation>
         <translation>Çözünürlüğü Göster</translation>
     </message>
     <message>
+        <source>Show SIO Statistics</source>
+        <translation>SIO İstatistiklerini Göster</translation>
+    </message>
+    <message>
         <source>Show Speed</source>
         <translation>Hızı Göster</translation>
     </message>
@@ -16837,6 +16831,10 @@ Yine de “{1}” işlemini yapmak istiyor musunuz?</translation>
     <message>
         <source>Shows persistent icons when turbo is active or when paused.</source>
         <translation>Turbo etkinken veya emülasyon duraklatıldığında kalıcı simgeler gösterir.</translation>
+    </message>
+    <message>
+        <source>Shows serial port transfer rates in the top-right corner of the display. Link cable connections also show the emulated latency and time spent waiting for the other system.</source>
+        <translation>Seri bağlantı noktasının aktarım hızlarını ekranın sağ üst köşesinde gösterir. Bağlantı kablosu kullanıldığında öykünülen gecikme ve diğer sistemin yanıtını bekleme süresi de gösterilir.</translation>
     </message>
     <message>
         <source>Shows the current controller state of the system in the bottom-left corner of the display.</source>
@@ -18150,6 +18148,10 @@ Devam etmek istediğinizden emin misiniz?</translation>
         <translation>PGXP Derinlik Normalleştirme</translation>
     </message>
     <message>
+        <source>Link Cable Maximum Latency</source>
+        <translation>Bağlantı Kablosu Azami Gecikmesi</translation>
+    </message>
+    <message>
         <source>Verifying Image</source>
         <translation>Disk Kalıbı Doğrulanıyor</translation>
     </message>
@@ -18727,14 +18729,6 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
         <translation>Etkinleştirildiğinde video belleğinin kapasitesini artırır.</translation>
     </message>
     <message>
-        <source>%1% Overclock</source>
-        <translation>Hız Aşırtma (%1%)</translation>
-    </message>
-    <message>
-        <source>Overclocks the emulated CPU when enabled, unless an overclock is already set.</source>
-        <translation>Etkinleştirildiğinde, daha önce bir hız aşırtma ayarlanmadıysa taklit edilen işlemcinin saat hızını artırır.</translation>
-    </message>
-    <message>
         <source>Enables PGXP Projection Precision</source>
         <translation>PGXP Projeksiyon Hassasiyetini Korumayı Etkinleştirir</translation>
     </message>
@@ -18797,6 +18791,14 @@ Alt klasörlerle birlikte taramak daha uzun sürer, ancak alt dizinlerdeki dosya
     <message>
         <source>This patch is enabled automatically when it is needed.</source>
         <translation>Bu yama gerektiğinde otomatik olarak etkinleştirilir.</translation>
+    </message>
+    <message>
+        <source>At Least %1% Overclock</source>
+        <translation>İşlemci Hızı En Az %1%</translation>
+    </message>
+    <message>
+        <source>Overclocks the emulated CPU when enabled. Your settings or other patches can raise it further.</source>
+        <translation>Etkinleştirildiğinde öykünülen işlemcinin saat hızını artırır. Ayarlarınız veya diğer yamalar hızı daha da artırabilir.</translation>
     </message>
     <message>
         <source>No description provided.</source>
@@ -21465,6 +21467,129 @@ Birden çok atama yapmak için Shift tuşunu basılı tutarak tıklayın.</trans
     </message>
 </context>
 <context>
+    <name>LinkExpansionSettingsWidget</name>
+    <message>
+        <source>Serial Port</source>
+        <translation>Seri Bağlantı Noktası</translation>
+    </message>
+    <message>
+        <source>Device Type:</source>
+        <translation>Aygıt Türü:</translation>
+    </message>
+    <message>
+        <source>Address:</source>
+        <translation>Adres:</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>Bağlantı Noktası:</translation>
+    </message>
+    <message>
+        <source>Server Latency:</source>
+        <translation>Sunucu Gecikmesi:</translation>
+    </message>
+    <message>
+        <source>Parallel Port</source>
+        <translation>Paralel Bağlantı Noktası</translation>
+    </message>
+    <message>
+        <source>Image Path:</source>
+        <translation>Kalıp Yolu:</translation>
+    </message>
+    <message>
+        <source>Browse...</source>
+        <translation>Gözat...</translation>
+    </message>
+    <message>
+        <source>Cartridge Switch On</source>
+        <translation>Kartuş Anahtarı Açık</translation>
+    </message>
+    <message>
+        <source>Allow Image Writes</source>
+        <translation>Kalıba Yazmaya İzin Ver</translation>
+    </message>
+    <message>
+        <source>%1 µs (Default)</source>
+        <translation>%1 µs (Varsayılan)</translation>
+    </message>
+    <message>
+        <source>Serial Port Device Type</source>
+        <translation>Seri Bağlantı Noktası Aygıt Türü</translation>
+    </message>
+    <message>
+        <source>On Demand</source>
+        <translation>İsteğe Bağlı</translation>
+    </message>
+    <message>
+        <source>Connects a link cable to another instance of DuckStation for two-player games, with this instance as either the server or the client. On Demand leaves the port unconnected until a session is started from the Tools menu. The loopback plug connects the port to itself, which is only useful for testing. TTY Console writes any text sent to the port to the log. Raw TCP Server connects the port to any program which can open a TCP connection, such as a terminal.</source>
+        <translation>İki kişilik oyunlar için başka bir DuckStation örneğiyle bağlantı kablosu üzerinden bağlantı kurar. Bu örnek sunucu ya da istemci olarak çalışır. “İsteğe Bağlı” modunda Araçlar menüsünden oturum başlatılana kadar bağlantı noktası boşta kalır. Geri döngü fişi bağlantı noktasını kendisine bağlar ve yalnızca test için kullanılır. TTY konsolu, bağlantı noktasına gönderilen metinleri günlüğe yazar. Ham TCP sunucusu, bağlantı noktasını terminal gibi bir TCP bağlantısı açabilen herhangi bir programa bağlar.</translation>
+    </message>
+    <message>
+        <source>Serial Port Address</source>
+        <translation>Seri Bağlantı Noktası Adresi</translation>
+    </message>
+    <message>
+        <source>The address the server listens on, or the client connects to. There is no password, so anyone who can reach the server&apos;s address can connect to it.</source>
+        <translation>Sunucunun dinlediği veya istemcinin bağlandığı adres. Parola yoktur, bu nedenle sunucu adresine ulaşabilen herkes bağlanabilir.</translation>
+    </message>
+    <message>
+        <source>Link Cable Server Latency</source>
+        <translation>Bağlantı Kablosu Sunucu Gecikmesi</translation>
+    </message>
+    <message>
+        <source>%1 µs</source>
+        <translation>%1 µs</translation>
+    </message>
+    <message>
+        <source>How long data takes to cross the cable. Increase it if emulation slows down while connected over a network. Higher values can lower the frame rate of some games, so games which are known to need a lower value will use that instead. Only the server&apos;s setting is used, and it can be changed while connected.</source>
+        <translation>Verilerin kablodan geçme süresidir. Ağ bağlantısı sırasında öykünme yavaşlarsa bu değeri artırın. Yüksek değerler bazı oyunların kare hızını düşürebilir. Daha düşük bir değer gerektirdiği bilinen oyunlar o değeri kullanır. Yalnızca sunucunun ayarı kullanılır ve bağlantı sırasında değiştirilebilir.</translation>
+    </message>
+    <message>
+        <source>Device Type</source>
+        <translation>Aygıt Türü</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>Yok</translation>
+    </message>
+    <message>
+        <source>Simulates a device plugged into the console&apos;s parallel port. Usually these are flash cartridges, and require some sort of image dump to function.</source>
+        <translation>Konsolun paralel bağlantı noktasına takılı bir aygıtı taklit eder. Bunlar genellikle çalışmak için kartuşun içeriğinden alınmış bir kalıp gerektiren flaş kartuşlardır.</translation>
+    </message>
+    <message>
+        <source>Image Path</source>
+        <translation>Kalıp Yolu</translation>
+    </message>
+    <message>
+        <source>Empty</source>
+        <translation>Boş</translation>
+    </message>
+    <message>
+        <source>Sets the path to the image used for flash cartridges.</source>
+        <translation>Flaş kartuşlar için kullanılan kalıbın yolunu ayarlar.</translation>
+    </message>
+    <message>
+        <source>Checked</source>
+        <translation>İşaretli</translation>
+    </message>
+    <message>
+        <source>Simulates the position of the switch on the cartridge. Most cartridges require the switch to be on for it to activate on startup.</source>
+        <translation>Kartuş üzerindeki anahtarın konumunu taklit eder. Çoğu kartuşun başlangıçta etkinleşmesi için anahtarının açık olması gerekir.</translation>
+    </message>
+    <message>
+        <source>Unchecked</source>
+        <translation>İşaretsiz</translation>
+    </message>
+    <message>
+        <source>Stores any images made to the cartridge&apos;s flash storage back to the host&apos;s file system. &lt;strong&gt;This will overwrite your cartridge dump,&lt;/strong&gt; you should ensure you have a backup first.</source>
+        <translation>Kartuşun flaş belleğindeki değişiklikleri bilgisayarın dosya sistemine kaydeder. &lt;strong&gt;Bu işlem kartuş kalıbınızın üzerine yazar.&lt;/strong&gt; Önce yedek alın.</translation>
+    </message>
+    <message>
+        <source>Select PIO Image</source>
+        <translation>PIO Kalıbı Seç</translation>
+    </message>
+</context>
+<context>
     <name>LogWidget</name>
     <message>
         <source>Dropped %1 log messages, please use file or system console logging.
@@ -21936,6 +22061,22 @@ Birden çok atama yapmak için Shift tuşunu basılı tutarak tıklayın.</trans
         <translation>Uygulama için gelişmiş seçenekleri yapılandırır.</translation>
     </message>
     <message>
+        <source>Connects the serial port to another instance of DuckStation.</source>
+        <translation>Seri bağlantı noktasını başka bir DuckStation örneğine bağlar.</translation>
+    </message>
+    <message>
+        <source>&amp;Link Cable</source>
+        <translation>&amp;Bağlantı Kablosu</translation>
+    </message>
+    <message>
+        <source>Link &amp;&amp; E&amp;xpansion</source>
+        <translation>Ba&amp;ğlantı &amp;&amp; Genişletme</translation>
+    </message>
+    <message>
+        <source>Configures devices connected to the console&apos;s expansion ports.</source>
+        <translation>Konsolun genişletme bağlantı noktalarına bağlı aygıtları yapılandırır.</translation>
+    </message>
+    <message>
         <source>&amp;Folders</source>
         <translation>Klas&amp;örler</translation>
     </message>
@@ -21974,6 +22115,10 @@ Birden çok atama yapmak için Shift tuşunu basılı tutarak tıklayın.</trans
     <message>
         <source>Dump SPU Voices (Media Capture)</source>
         <translation>SPU Ses Kanallarını Dışa Aktar (Medya Yakalama)</translation>
+    </message>
+    <message>
+        <source>Show SIO State</source>
+        <translation>SIO Durumunu Göster</translation>
     </message>
     <message>
         <source>Takes a screenshot of the current content.</source>
@@ -22138,6 +22283,38 @@ Birden çok atama yapmak için Shift tuşunu basılı tutarak tıklayın.</trans
     <message>
         <source>Invalidates the cache of available replacement textures.</source>
         <translation>Kullanılabilir değiştirme dokularının önbelleğini geçersiz kılar.</translation>
+    </message>
+    <message>
+        <source>Start &amp;Server</source>
+        <translation>&amp;Sunucuyu Başlat</translation>
+    </message>
+    <message>
+        <source>Waits for another instance to connect, using the address and port from the settings.</source>
+        <translation>Ayarlardaki adresi ve bağlantı noktasını kullanarak başka bir örneğin bağlanmasını bekler.</translation>
+    </message>
+    <message>
+        <source>&amp;Connect to Server...</source>
+        <translation>Sunucuya &amp;Bağlan...</translation>
+    </message>
+    <message>
+        <source>Connects to another instance which has started a server.</source>
+        <translation>Sunucu başlatmış başka bir örneğe bağlanır.</translation>
+    </message>
+    <message>
+        <source>Start &amp;Raw TCP Server</source>
+        <translation>&amp;Ham TCP Sunucusunu Başlat</translation>
+    </message>
+    <message>
+        <source>Connects the serial port to a terminal program, using the address and port from the settings.</source>
+        <translation>Ayarlardaki adresi ve bağlantı noktasını kullanarak seri bağlantı noktasını bir terminal programına bağlar.</translation>
+    </message>
+    <message>
+        <source>&amp;Disconnect</source>
+        <translation>Bağlantıyı &amp;Kes</translation>
+    </message>
+    <message>
+        <source>Ends the current link cable session.</source>
+        <translation>Geçerli bağlantı kablosu oturumunu sonlandırır.</translation>
     </message>
     <message>
         <source>Saves the emulated GPU commands to a file that can be later replayed.</source>
@@ -22666,6 +22843,18 @@ Durum kaydı silinsin ve oyun yine de başlatılsın mı?</translation>
     <message>
         <source>%1%</source>
         <translation>%1%</translation>
+    </message>
+    <message>
+        <source>Connect Link Cable</source>
+        <translation>Bağlantı Kablosunu Bağla</translation>
+    </message>
+    <message>
+        <source>Server address and port:</source>
+        <translation>Sunucu adresi ve bağlantı noktası:</translation>
+    </message>
+    <message>
+        <source>&apos;%1&apos; is not a valid address.</source>
+        <translation>“%1” geçerli bir adres değil.</translation>
     </message>
     <message>
         <source>&amp;Ascending</source>
@@ -24595,6 +24784,10 @@ Hata: {1}</translation>
         <translation>Kol Girişlerini Göster</translation>
     </message>
     <message>
+        <source>Show SIO Statistics</source>
+        <translation>SIO İstatistiklerini Göster</translation>
+    </message>
+    <message>
         <source>Show Settings</source>
         <translation>Ayarları Göster</translation>
     </message>
@@ -24705,6 +24898,10 @@ Hata: {1}</translation>
     <message>
         <source>Shows information about input and audio latency in the top-right corner of the display.</source>
         <translation>Girdi ve ses gecikmesi bilgilerini ekranın sağ üst köşesinde gösterir.</translation>
+    </message>
+    <message>
+        <source>Shows serial port transfer rates in the top-right corner of the display. Link cable connections also show the emulated latency and time spent waiting for the other system.</source>
+        <translation>Seri bağlantı noktasının aktarım hızlarını ekranın sağ üst köşesinde gösterir. Bağlantı kablosu kullanıldığında öykünülen gecikme ve diğer sistemin yanıtını bekleme süresi de gösterilir.</translation>
     </message>
     <message>
         <source>Shows the history of frame rendering times as a graph in the top-right corner of the display.</source>
@@ -25631,6 +25828,111 @@ Kısayol, mevcut konumu gösterecek şekilde güncellensin mi?</translation>
     <message>
         <source>SDL-{0}/{1}{2}{3}</source>
         <translation>SDL-{0}/{1}{2}{3}</translation>
+    </message>
+</context>
+<context>
+    <name>SIO</name>
+    <message>
+        <source>The system was reset.</source>
+        <translation>Sistem sıfırlandı.</translation>
+    </message>
+    <message>
+        <source>The connection was closed.</source>
+        <translation>Bağlantı kapatıldı.</translation>
+    </message>
+    <message>
+        <source>A save state was loaded.</source>
+        <translation>Durum kaydı yüklendi.</translation>
+    </message>
+    <message>
+        <source>Raw TCP Server Failed</source>
+        <translation>Ham TCP Sunucusu Başlatılamadı</translation>
+    </message>
+    <message>
+        <source>Link Cable Setup Failed</source>
+        <translation>Bağlantı Kablosu Kurulamadı</translation>
+    </message>
+    <message>
+        <source>Raw TCP Server Started</source>
+        <translation>Ham TCP Sunucusu Başlatıldı</translation>
+    </message>
+    <message>
+        <source>Link Cable Server Started</source>
+        <translation>Bağlantı Kablosu Sunucusu Başlatıldı</translation>
+    </message>
+    <message>
+        <source>Waiting for a connection on {}:{}.</source>
+        <translation>{}:{} adresinde bağlantı bekleniyor.</translation>
+    </message>
+    <message>
+        <source>Connecting Link Cable</source>
+        <translation>Bağlantı Kablosu Bağlanıyor</translation>
+    </message>
+    <message>
+        <source>Connecting to {}:{}...</source>
+        <translation>{}:{} adresine bağlanılıyor...</translation>
+    </message>
+    <message>
+        <source>Link Cable Connected</source>
+        <translation>Bağlantı Kablosu Bağlandı</translation>
+    </message>
+    <message>
+        <source>{} µs latency</source>
+        <translation>{} µs gecikme</translation>
+    </message>
+    <message>
+        <source>Link Cable Disconnected</source>
+        <translation>Bağlantı Kablosu Bağlantısı Kesildi</translation>
+    </message>
+    <message>
+        <source>Raw TCP Client Disconnected</source>
+        <translation>Ham TCP İstemcisinin Bağlantısı Kesildi</translation>
+    </message>
+    <message>
+        <source>Link Cable Connection Failed</source>
+        <translation>Bağlantı Kablosu Bağlantısı Başarısız</translation>
+    </message>
+    <message>
+        <source>Could not connect to {}:{}, still trying.
+{}</source>
+        <translation>{}:{} adresine bağlanılamadı. Yeniden deneniyor.
+{}</translation>
+    </message>
+    <message>
+        <source>Raw TCP Client Connected</source>
+        <translation>Ham TCP İstemcisi Bağlandı</translation>
+    </message>
+    <message>
+        <source>The serial port is now connected to the client.</source>
+        <translation>Seri bağlantı noktası artık istemciye bağlı.</translation>
+    </message>
+    <message>
+        <source>The client closed the connection.</source>
+        <translation>İstemci bağlantıyı kapattı.</translation>
+    </message>
+    <message>
+        <source>Link Cable Error</source>
+        <translation>Bağlantı Kablosu Hatası</translation>
+    </message>
+    <message>
+        <source>Unexpected data received, is the other player using the same version?</source>
+        <translation>Beklenmeyen veri alındı. Diğer oyuncu aynı sürümü mü kullanıyor?</translation>
+    </message>
+    <message>
+        <source>Too much data was received.</source>
+        <translation>Çok fazla veri alındı.</translation>
+    </message>
+    <message>
+        <source>The connection to the other player was lost.</source>
+        <translation>Diğer oyuncuyla bağlantı kesildi.</translation>
+    </message>
+    <message>
+        <source>Waiting For Link Cable</source>
+        <translation>Diğer Sistem Bekleniyor</translation>
+    </message>
+    <message>
+        <source>The other player is paused or not responding.</source>
+        <translation>Diğer oyuncu oyunu duraklattı veya yanıt vermiyor.</translation>
     </message>
 </context>
 <context>
@@ -26730,6 +27032,36 @@ Bu dizini oluşturmak istiyor musunuz?</translation>
         <translation>Xplorer/Xploder Kartuşu</translation>
     </message>
     <message>
+        <source>On Demand</source>
+        <comment>SIOLinkMode</comment>
+        <translation>İsteğe Bağlı</translation>
+    </message>
+    <message>
+        <source>Loopback Plug</source>
+        <comment>SIOLinkMode</comment>
+        <translation>Geri Döngü Fişi</translation>
+    </message>
+    <message>
+        <source>TTY Console</source>
+        <comment>SIOLinkMode</comment>
+        <translation>TTY Konsolu</translation>
+    </message>
+    <message>
+        <source>Link Cable (Server)</source>
+        <comment>SIOLinkMode</comment>
+        <translation>Bağlantı Kablosu (Sunucu)</translation>
+    </message>
+    <message>
+        <source>Link Cable (Client)</source>
+        <comment>SIOLinkMode</comment>
+        <translation>Bağlantı Kablosu (İstemci)</translation>
+    </message>
+    <message>
+        <source>Raw TCP Server</source>
+        <comment>SIOLinkMode</comment>
+        <translation>Ham TCP Sunucusu</translation>
+    </message>
+    <message>
         <source>Null (No Output)</source>
         <comment>AudioBackend</comment>
         <translation>Null (Ses Kapalı)</translation>
@@ -26838,10 +27170,6 @@ Bu dizini oluşturmak istiyor musunuz?</translation>
         <translation>BIOS</translation>
     </message>
     <message>
-        <source>&lt;strong&gt;BIOS Settings&lt;/strong&gt;&lt;hr&gt;These options control which BIOS and expansion port is used.&lt;br&gt;&lt;br&gt;Mouse over an option for additional information, and Shift+Wheel to scroll this panel.</source>
-        <translation>&lt;strong&gt;BIOS Ayarları&lt;/strong&gt;&lt;hr&gt;Bu seçenekler hangi BIOS&apos;un ve genişletme portunun kullanılacağını belirler.&lt;br&gt;&lt;br&gt;Ek bilgi için fareyi bir seçeneğin üzerine getirin; bu paneli kaydırmak için Shift+Fare Tekerleği kullanın.</translation>
-    </message>
-    <message>
         <source>Console</source>
         <translation>Konsol</translation>
     </message>
@@ -26856,6 +27184,10 @@ Bu dizini oluşturmak istiyor musunuz?</translation>
     <message>
         <source>&lt;strong&gt;Game List Settings&lt;/strong&gt;&lt;hr&gt;These options control which directories are scanned to populate the game list.&lt;br&gt;&lt;br&gt;Mouse over an option for additional information.</source>
         <translation>&lt;strong&gt;Oyun Listesi Ayarları&lt;/strong&gt;&lt;hr&gt;Bu seçenekler oyun listesini doldurmak için hangi dizinlerin taranacağını belirler.&lt;br&gt;&lt;br&gt;Ek bilgi için bir seçeneğin üzerine gelin.</translation>
+    </message>
+    <message>
+        <source>&lt;strong&gt;BIOS Settings&lt;/strong&gt;&lt;hr&gt;These options control which BIOS image is used.&lt;br&gt;&lt;br&gt;Mouse over an option for additional information, and Shift+Wheel to scroll this panel.</source>
+        <translation>&lt;strong&gt;BIOS Ayarları&lt;/strong&gt;&lt;hr&gt;Bu seçenekler hangi BIOS kalıbının kullanılacağını belirler.&lt;br&gt;&lt;br&gt;Ayrıntılar için fare işaretçisini bir seçeneğin üzerine getirin. Paneli kaydırmak için Shift tuşuna basılı tutarken fare tekerleğini çevirin.</translation>
     </message>
     <message>
         <source>&lt;strong&gt;Emulation Settings&lt;/strong&gt;&lt;hr&gt;These options determine the speed and runahead behavior of the system.&lt;br&gt;&lt;br&gt;Mouse over an option for additional information, and Shift+Wheel to scroll this panel.</source>
@@ -26909,6 +27241,14 @@ Bu dizini oluşturmak istiyor musunuz?</translation>
     <message>
         <source>&lt;strong&gt;Capture Settings&lt;/strong&gt;&lt;hr&gt;These options determine how screenshots and videos are captured by the application.</source>
         <translation>&lt;strong&gt;Medya Yakalama Ayarları&lt;/strong&gt;&lt;hr&gt;Bu seçenekler uygulamanın ekran görüntülerini ve videoları nasıl kaydedeceğini belirler.</translation>
+    </message>
+    <message>
+        <source>Link &amp; Expansion</source>
+        <translation>Bağlantı ve Genişletme</translation>
+    </message>
+    <message>
+        <source>&lt;strong&gt;Link &amp;amp; Expansion Settings&lt;/strong&gt;&lt;hr&gt;These options control what is connected to the console&apos;s serial and parallel ports.&lt;br&gt;&lt;br&gt;Mouse over an option for additional information, and Shift+Wheel to scroll this panel.</source>
+        <translation>&lt;strong&gt;Bağlantı ve Genişletme Ayarları&lt;/strong&gt;&lt;hr&gt;Bu seçenekler konsolun seri ve paralel bağlantı noktalarına hangi aygıtların bağlanacağını belirler.&lt;br&gt;&lt;br&gt;Ayrıntılar için fare işaretçisini bir seçeneğin üzerine getirin. Paneli kaydırmak için Shift tuşuna basılı tutarken fare tekerleğini çevirin.</translation>
     </message>
     <message>
         <source>Folders</source>

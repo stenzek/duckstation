@@ -2152,6 +2152,29 @@ Current Binding: %s</source>
         <translation>Сканування підкаталогів вимкнено.</translation>
     </message>
     <message>
+        <source>This device has no file picker. Do you want to use local storage for your games instead?</source>
+        <comment>game_folders_no_picker</comment>
+        <translation>На цьому пристрої немає засобу вибору файлів. Використовувати локальне сховище для ігор?</translation>
+    </message>
+    <message>
+        <source>Use a file manager to copy your games to this folder, then choose Scan For New Games from the menu:
+
+%s
+
+These files are deleted if DuckStation is uninstalled.</source>
+        <comment>game_folders_copy_to_local_storage</comment>
+        <translation>Скопіюйте ігри до цієї теки за допомогою файлового менеджера, а потім виберіть у меню «Шукати нові ігри»:
+
+%s
+
+Ці файли буде видалено, якщо видалити DuckStation.</translation>
+    </message>
+    <message>
+        <source>This device has no file picker.</source>
+        <comment>no_file_picker</comment>
+        <translation>На цьому пристрої немає засобу вибору файлів.</translation>
+    </message>
+    <message>
         <source>Back</source>
         <comment>game_folders_back</comment>
         <translation>Назад</translation>
@@ -2180,6 +2203,36 @@ Current Binding: %s</source>
         <source>No game folders have been added. Tap the + button to add a folder containing your games.</source>
         <comment>game_folders_empty</comment>
         <translation>Ще не додано жодної теки з іграми. Торкніться кнопки «+», щоб додати теку, у якій зберігаються ваші ігри.</translation>
+    </message>
+    <message>
+        <source>Local Storage</source>
+        <comment>game_folders_tab_local_storage</comment>
+        <translation>Локальне сховище</translation>
+    </message>
+    <message>
+        <source>Local storage is for devices that do not support selecting game folders through the system file picker (Storage Access Framework). Games can be copied here with Add Files, or placed in this folder with a file manager or over USB. The folder is created when scanning is turned on. These files are deleted if DuckStation is uninstalled.</source>
+        <comment>local_game_storage_message</comment>
+        <translation>Локальне сховище призначене для пристроїв, на яких не можна вибрати теки з іграми за допомогою системного засобу вибору файлів (Storage Access Framework). Скористайтеся командою «Додати файли», щоб скопіювати сюди ігри, або помістіть їх у цю теку за допомогою файлового менеджера чи через USB. Тека створюється після ввімкнення пошуку. Ці файли буде видалено, якщо видалити DuckStation.</translation>
+    </message>
+    <message>
+        <source>Scan Local Storage</source>
+        <comment>local_game_storage_scan</comment>
+        <translation>Шукати ігри в локальному сховищі</translation>
+    </message>
+    <message>
+        <source>Copies the selected files into local storage. Select a disc image&apos;s .cue file together with its .bin files.</source>
+        <comment>local_game_storage_add_files_summary</comment>
+        <translation>Копіює вибрані файли до локального сховища. Виберіть файл .cue образу диска разом із відповідними файлами .bin.</translation>
+    </message>
+    <message>
+        <source>No files are in local storage.</source>
+        <comment>local_game_storage_empty</comment>
+        <translation>У локальному сховищі немає файлів.</translation>
+    </message>
+    <message>
+        <source>%s already exists in local storage. Do you want to overwrite it?</source>
+        <comment>local_game_storage_overwrite_confirm</comment>
+        <translation>Файл %s уже існує в локальному сховищі. Перезаписати його?</translation>
     </message>
     <message>
         <source>Global Settings</source>
@@ -4159,21 +4212,6 @@ Your touchscreen controller layout was also converted, but the new controller is
         <translation>Прибрати з виключених шляхів</translation>
     </message>
     <message>
-        <source>Local Game Storage</source>
-        <comment>game_folders_tab_local_storage</comment>
-        <translation>Локальне сховище ігор</translation>
-    </message>
-    <message>
-        <source>Local game storage is for devices that do not support selecting game folders through the system file picker (Storage Access Framework). Games can be copied here with Add Files, or placed in this folder with a file manager or over USB.</source>
-        <comment>local_game_storage_message</comment>
-        <translation>Локальне сховище ігор призначене для пристроїв, які не підтримують вибір папок з іграми через системне вікно вибору файлів (Storage Access Framework). Ігри можна скопіювати сюди за допомогою кнопки «Додати файли» або помістити в цю папку за допомогою файлового менеджера чи через USB.</translation>
-    </message>
-    <message>
-        <source>Scan Local Game Storage</source>
-        <comment>local_game_storage_scan</comment>
-        <translation>Сканувати локальне сховище ігор</translation>
-    </message>
-    <message>
         <source>Searches this folder and its subfolders for games.</source>
         <comment>local_game_storage_scan_summary</comment>
         <translation>Шукає ігри в цій папці та її підпапках.</translation>
@@ -4189,29 +4227,14 @@ Your touchscreen controller layout was also converted, but the new controller is
         <translation>Додати файли</translation>
     </message>
     <message>
-        <source>Copies the selected files into local game storage. Select a disc image&apos;s .cue file together with its .bin files.</source>
-        <comment>local_game_storage_add_files_summary</comment>
-        <translation>Копіює вибрані файли до локального сховища ігор. Виберіть файл .cue образу диска разом із відповідними файлами .bin.</translation>
-    </message>
-    <message>
         <source>Files</source>
         <comment>local_game_storage_files</comment>
         <translation>Файли</translation>
     </message>
     <message>
-        <source>No files are in local game storage.</source>
-        <comment>local_game_storage_empty</comment>
-        <translation>У локальному сховищі ігор немає файлів.</translation>
-    </message>
-    <message>
         <source>Copying %1$s (%2$d of %3$d)…</source>
         <comment>local_game_storage_copying</comment>
         <translation>Копіювання %1$s (%2$d з %3$d)…</translation>
-    </message>
-    <message>
-        <source>%s already exists in local game storage. Do you want to overwrite it?</source>
-        <comment>local_game_storage_overwrite_confirm</comment>
-        <translation>%s уже існує в локальному сховищі ігор. Бажаєте перезаписати цей файл?</translation>
     </message>
     <message>
         <source>More file actions</source>
@@ -4272,6 +4295,16 @@ Your touchscreen controller layout was also converted, but the new controller is
         <source>Shows the title of each game below its cover in the grid view.</source>
         <comment>settings_summary_show_grid_captions</comment>
         <translation>Відображає назву кожної гри під її обкладинкою в режимі сітки.</translation>
+    </message>
+    <message>
+        <source>Show Start File Button</source>
+        <comment>settings_show_start_file_button</comment>
+        <translation>Показувати кнопку «Запустити файл»</translation>
+    </message>
+    <message>
+        <source>Shows a floating button over the game list for starting a file. Start File is always available in the menu.</source>
+        <comment>settings_summary_show_start_file_button</comment>
+        <translation>Показує плаваючу кнопку запуску файлу поверх списку ігор. Команда «Запустити файл» завжди доступна в меню.</translation>
     </message>
     <message>
         <source>Show Localized Titles</source>
@@ -6884,6 +6917,32 @@ Multi-track games in bin format require a cuesheet (.cue) to start.</source>
         <translation>Рендерер, роздільна здатність, виведення зображення та знімки екрана</translation>
     </message>
     <message>
+        <source>Games kept in local storage</source>
+        <comment>game_folders_tab_local_storage_summary</comment>
+        <translation>Ігри в локальному сховищі</translation>
+    </message>
+    <message>
+        <source>This device has no file picker. To add a BIOS image, make sure Use Local Storage is turned on in the BIOS settings, then use a file manager to copy the image to:
+
+%s</source>
+        <comment>bios_no_picker</comment>
+        <translation>На цьому пристрої немає засобу вибору файлів. Щоб додати образ BIOS, увімкніть «Використовувати локальне сховище» в налаштуваннях BIOS, а потім скопіюйте образ за допомогою файлового менеджера сюди:
+
+%s</translation>
+    </message>
+    <message>
+        <source>Use Local Storage</source>
+        <comment>bios_use_local_storage</comment>
+        <translation>Використовувати локальне сховище</translation>
+    </message>
+    <message>
+        <source>Keeps BIOS images in local storage, which file managers can access. These files are deleted if DuckStation is uninstalled.
+%s</source>
+        <comment>bios_use_local_storage_summary</comment>
+        <translation>Зберігає образи BIOS у локальному сховищі, доступному для файлових менеджерів. Ці файли буде видалено, якщо видалити DuckStation.
+%s</translation>
+    </message>
+    <message>
         <source>Frame Rate</source>
         <comment>settings_frame_rate</comment>
         <translation>Частота кадрів</translation>
@@ -7684,11 +7743,6 @@ ${serial}: Серійний номер гри.</translation>
         <source>Paths left out of the game list</source>
         <comment>game_folders_tab_excluded_summary</comment>
         <translation>Шляхи, виключені зі списку ігор</translation>
-    </message>
-    <message>
-        <source>Games stored in the app&apos;s own storage</source>
-        <comment>game_folders_tab_local_storage_summary</comment>
-        <translation>Ігри у власному сховищі застосунку</translation>
     </message>
     <message>
         <source>Install BIOS</source>
@@ -9526,26 +9580,6 @@ DuckStation можна оновити вручну, повторно заван�
         <translation>Оглянути...</translation>
     </message>
     <message>
-        <source>Parallel Port</source>
-        <translation>Паралельний порт</translation>
-    </message>
-    <message>
-        <source>Device Type:</source>
-        <translation>Тип пристрою:</translation>
-    </message>
-    <message>
-        <source>Image Path:</source>
-        <translation>Шлях до образу:</translation>
-    </message>
-    <message>
-        <source>Cartridge Switch On</source>
-        <translation>Перемикач картриджа увімкнено</translation>
-    </message>
-    <message>
-        <source>Allow Image Writes</source>
-        <translation>Дозволити запис до образу</translation>
-    </message>
-    <message>
         <source>Options</source>
         <translation>Параметри</translation>
     </message>
@@ -9572,42 +9606,6 @@ DuckStation можна оновити вручну, повторно заван�
     <message>
         <source>Installs a new BIOS image into the emulator&apos;s BIOS directory.</source>
         <translation>Встановлює новий образ BIOS до каталогу BIOS емулятора.</translation>
-    </message>
-    <message>
-        <source>Device Type</source>
-        <translation>Тип пристрою</translation>
-    </message>
-    <message>
-        <source>None</source>
-        <translation>Немає</translation>
-    </message>
-    <message>
-        <source>Simulates a device plugged into the console&apos;s parallel port. Usually these are flash cartridges, and require some sort of image dump to function.</source>
-        <translation>Симулює пристрій, підключений до паралельного порту консолі. Зазвичай це флеш-картриджі, які для роботи потребують певного дампу образу.</translation>
-    </message>
-    <message>
-        <source>Image Path</source>
-        <translation>Шлях до образу</translation>
-    </message>
-    <message>
-        <source>Empty</source>
-        <translation>Порожньо</translation>
-    </message>
-    <message>
-        <source>Sets the path to the image used for flash cartridges.</source>
-        <translation>Встановлює шлях до образу, який використовується для флеш-картриджів.</translation>
-    </message>
-    <message>
-        <source>Checked</source>
-        <translation>Позначено</translation>
-    </message>
-    <message>
-        <source>Simulates the position of the switch on the cartridge. Most cartridges require the switch to be on for it to activate on startup.</source>
-        <translation>Імітує положення перемикача на картриджі. Для активації більшості картриджів під час запуску необхідно, щоб цей перемикач був увімкнений.</translation>
-    </message>
-    <message>
-        <source>Stores any images made to the cartridge&apos;s flash storage back to the host&apos;s file system. &lt;strong&gt;This will overwrite your cartridge dump,&lt;/strong&gt; you should ensure you have a backup first.</source>
-        <translation>Зберігає всі зміни, внесені до флеш-пам&apos;яті картриджа, назад у файлову систему хоста. &lt;strong&gt;Це перезапише ваш дамп картриджа,&lt;/strong&gt; тому спочатку переконайтеся, що у вас є резервна копія.</translation>
     </message>
     <message>
         <source>Resets the SPU when the game starts, removing leftover BIOS reverb echoes in games that do not initialize it. Has no effect when fast booting.</source>
@@ -9648,10 +9646,6 @@ DuckStation можна оновити вручну, повторно заван�
     <message>
         <source>%1 (Missing)</source>
         <translation>%1 (відсутній)</translation>
-    </message>
-    <message>
-        <source>Select PIO Image</source>
-        <translation>Вибір образу PIO</translation>
     </message>
     <message>
         <source>Unchecked</source>
@@ -12682,10 +12676,6 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
         <translation>Експорт спільної пам&apos;яті</translation>
     </message>
     <message>
-        <source>Redirect SIO to TTY</source>
-        <translation>Перенаправлення SIO на TTY</translation>
-    </message>
-    <message>
         <source>Enable PCDrv</source>
         <translation>Увімкнути PCDrv</translation>
     </message>
@@ -14950,8 +14940,16 @@ Please check your username and password, and try again.</source>
         <translation>Показати найближчі</translation>
     </message>
     <message>
+        <source>Show SIO Statistics</source>
+        <translation>Показувати статистику SIO</translation>
+    </message>
+    <message>
         <source>Shows a background image or shader when a game isn&apos;t running. Backgrounds are located in resources/fullscreenui/backgrounds in the data directory.</source>
         <translation>Відображає фонове зображення або шейдер, коли гра не запущена. Фонові зображення знаходяться в папці resources/fullscreenui/backgrounds у каталозі даних.</translation>
+    </message>
+    <message>
+        <source>Shows serial port transfer rates in the top-right corner of the display. Link cable connections also show the emulated latency and time spent waiting for the other system.</source>
+        <translation>Показує швидкість передавання даних через послідовний порт у правому верхньому куті екрана. При з’єднанні через кабель Link також показує емульовану затримку й час очікування на іншу систему.</translation>
     </message>
     <message>
         <source>Shows the game you are currently playing as part of your profile in Discord.</source>
@@ -18219,6 +18217,10 @@ Are you sure you want to continue?</source>
         <translation>Зсув глибини PGXP</translation>
     </message>
     <message>
+        <source>Link Cable Maximum Latency</source>
+        <translation>Максимальна затримка кабелю Link</translation>
+    </message>
+    <message>
         <source>Verifying Image</source>
         <translation>Перевірка образу</translation>
     </message>
@@ -18824,14 +18826,6 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>Якщо патч увімкнено, збільшує обсяг відеопам’яті.</translation>
     </message>
     <message>
-        <source>%1% Overclock</source>
-        <translation>Розгін до %1 %</translation>
-    </message>
-    <message>
-        <source>Overclocks the emulated CPU when enabled, unless an overclock is already set.</source>
-        <translation>Розганяє емульований процесор, якщо патч увімкнено й розгін ще не налаштовано.</translation>
-    </message>
-    <message>
         <source>Enables PGXP Projection Precision</source>
         <translation>Вмикає збереження точності проєкції PGXP</translation>
     </message>
@@ -18894,6 +18888,14 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <source>This patch is enabled automatically when it is needed.</source>
         <translation>Цей патч умикається автоматично за потреби.</translation>
+    </message>
+    <message>
+        <source>At Least %1% Overclock</source>
+        <translation>Частота процесора щонайменше %1%</translation>
+    </message>
+    <message>
+        <source>Overclocks the emulated CPU when enabled. Your settings or other patches can raise it further.</source>
+        <translation>Розганяє емульований процесор, якщо параметр увімкнено. Ваші налаштування чи інші патчі можуть іще більше підвищити частоту.</translation>
     </message>
     <message>
         <source>No description provided.</source>
@@ -21590,6 +21592,129 @@ Shift-click to set multiple bindings.</source>
     </message>
 </context>
 <context>
+    <name>LinkExpansionSettingsWidget</name>
+    <message>
+        <source>Serial Port</source>
+        <translation>Послідовний порт</translation>
+    </message>
+    <message>
+        <source>Device Type:</source>
+        <translation>Тип пристрою:</translation>
+    </message>
+    <message>
+        <source>Address:</source>
+        <translation>Адреса:</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>Порт:</translation>
+    </message>
+    <message>
+        <source>Server Latency:</source>
+        <translation>Затримка сервера:</translation>
+    </message>
+    <message>
+        <source>Parallel Port</source>
+        <translation>Паралельний порт</translation>
+    </message>
+    <message>
+        <source>Image Path:</source>
+        <translation>Шлях до образу:</translation>
+    </message>
+    <message>
+        <source>Browse...</source>
+        <translation>Огляд...</translation>
+    </message>
+    <message>
+        <source>Cartridge Switch On</source>
+        <translation>Перемикач картриджа ввімкнено</translation>
+    </message>
+    <message>
+        <source>Allow Image Writes</source>
+        <translation>Дозволити запис до образу</translation>
+    </message>
+    <message>
+        <source>%1 µs (Default)</source>
+        <translation>%1 мкс (типово)</translation>
+    </message>
+    <message>
+        <source>Serial Port Device Type</source>
+        <translation>Тип пристрою послідовного порту</translation>
+    </message>
+    <message>
+        <source>On Demand</source>
+        <translation>На вимогу</translation>
+    </message>
+    <message>
+        <source>Connects a link cable to another instance of DuckStation for two-player games, with this instance as either the server or the client. On Demand leaves the port unconnected until a session is started from the Tools menu. The loopback plug connects the port to itself, which is only useful for testing. TTY Console writes any text sent to the port to the log. Raw TCP Server connects the port to any program which can open a TCP connection, such as a terminal.</source>
+        <translation>З’єднує два екземпляри DuckStation кабелем Link для гри вдвох. Цей екземпляр працює як сервер або клієнт. У режимі «На вимогу» порт не під’єднано, доки не розпочато сеанс у меню «Інструменти». Петльова заглушка з’єднує порт із самим собою та використовується лише для тестування. Консоль TTY записує в журнал увесь текст, надісланий до порту. Необроблений TCP-сервер під’єднує порт до будь-якої програми, здатної відкрити TCP-з’єднання, наприклад термінала.</translation>
+    </message>
+    <message>
+        <source>Serial Port Address</source>
+        <translation>Адреса послідовного порту</translation>
+    </message>
+    <message>
+        <source>The address the server listens on, or the client connects to. There is no password, so anyone who can reach the server&apos;s address can connect to it.</source>
+        <translation>Адреса, на якій сервер очікує на з’єднання або до якої під’єднується клієнт. Пароля немає, тому під’єднатися може кожен, хто має доступ до адреси сервера.</translation>
+    </message>
+    <message>
+        <source>Link Cable Server Latency</source>
+        <translation>Затримка сервера кабелю Link</translation>
+    </message>
+    <message>
+        <source>%1 µs</source>
+        <translation>%1 мкс</translation>
+    </message>
+    <message>
+        <source>How long data takes to cross the cable. Increase it if emulation slows down while connected over a network. Higher values can lower the frame rate of some games, so games which are known to need a lower value will use that instead. Only the server&apos;s setting is used, and it can be changed while connected.</source>
+        <translation>Час передавання даних кабелем. Збільште значення, якщо емуляція сповільнюється при під’єднанні через мережу. Вищі значення можуть знизити частоту кадрів у деяких іграх. Ігри, які потребують нижчого значення, використовуватимуть його. Застосовується лише налаштування сервера, яке можна змінити під час з’єднання.</translation>
+    </message>
+    <message>
+        <source>Device Type</source>
+        <translation>Тип пристрою</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>Немає</translation>
+    </message>
+    <message>
+        <source>Simulates a device plugged into the console&apos;s parallel port. Usually these are flash cartridges, and require some sort of image dump to function.</source>
+        <translation>Емулює пристрій, під’єднаний до паралельного порту консолі. Зазвичай це флешкартриджі, для роботи яких потрібен зчитаний із картриджа образ.</translation>
+    </message>
+    <message>
+        <source>Image Path</source>
+        <translation>Шлях до образу</translation>
+    </message>
+    <message>
+        <source>Empty</source>
+        <translation>Порожньо</translation>
+    </message>
+    <message>
+        <source>Sets the path to the image used for flash cartridges.</source>
+        <translation>Задає шлях до образу для флешкартриджів.</translation>
+    </message>
+    <message>
+        <source>Checked</source>
+        <translation>Позначено</translation>
+    </message>
+    <message>
+        <source>Simulates the position of the switch on the cartridge. Most cartridges require the switch to be on for it to activate on startup.</source>
+        <translation>Імітує положення перемикача картриджа. Для активації більшості картриджів під час запуску перемикач має бути ввімкнений.</translation>
+    </message>
+    <message>
+        <source>Unchecked</source>
+        <translation>Не позначено</translation>
+    </message>
+    <message>
+        <source>Stores any images made to the cartridge&apos;s flash storage back to the host&apos;s file system. &lt;strong&gt;This will overwrite your cartridge dump,&lt;/strong&gt; you should ensure you have a backup first.</source>
+        <translation>Зберігає зміни у флешпам’яті картриджа у файловій системі комп’ютера. &lt;strong&gt;Образ вашого картриджа буде перезаписано.&lt;/strong&gt; Спочатку зробіть резервну копію.</translation>
+    </message>
+    <message>
+        <source>Select PIO Image</source>
+        <translation>Вибрати образ PIO</translation>
+    </message>
+</context>
+<context>
     <name>LogWidget</name>
     <message>
         <source>Dropped %1 log messages, please use file or system console logging.
@@ -21831,6 +21956,14 @@ Shift-click to set multiple bindings.</source>
         <translation>Захоплення &amp;медіа</translation>
     </message>
     <message>
+        <source>Connects the serial port to another instance of DuckStation.</source>
+        <translation>Під’єднує послідовний порт до іншого екземпляра DuckStation.</translation>
+    </message>
+    <message>
+        <source>&amp;Link Cable</source>
+        <translation>Кабель &amp;Link</translation>
+    </message>
+    <message>
         <source>Restores the session state from the selected slot.</source>
         <translation>Відновлює стан сеансу з вибраного слота.</translation>
     </message>
@@ -21857,6 +21990,14 @@ Shift-click to set multiple bindings.</source>
     <message>
         <source>Configures options related to the simulated console.</source>
         <translation>Налаштовує параметри, пов&apos;язані з імітованою консоллю.</translation>
+    </message>
+    <message>
+        <source>Link &amp;&amp; E&amp;xpansion</source>
+        <translation>З’єднання &amp;&amp; роз&amp;ширення</translation>
+    </message>
+    <message>
+        <source>Configures devices connected to the console&apos;s expansion ports.</source>
+        <translation>Налаштовує пристрої, під’єднані до портів розширення консолі.</translation>
     </message>
     <message>
         <source>Configures options related to the simulation.</source>
@@ -21993,6 +22134,10 @@ Shift-click to set multiple bindings.</source>
     <message>
         <source>Dump SPU Voices (Media Capture)</source>
         <translation>Зберігати голоси SPU у файли (запис медіа)</translation>
+    </message>
+    <message>
+        <source>Show SIO State</source>
+        <translation>Показувати стан SIO</translation>
     </message>
     <message>
         <source>TTY Window</source>
@@ -22527,6 +22672,38 @@ Shift-click to set multiple bindings.</source>
         <translation>&amp;Перезавантажити заміни текстур</translation>
     </message>
     <message>
+        <source>Start &amp;Server</source>
+        <translation>Запустити &amp;сервер</translation>
+    </message>
+    <message>
+        <source>Waits for another instance to connect, using the address and port from the settings.</source>
+        <translation>Очікує на з’єднання з іншого екземпляра за адресою та портом із налаштувань.</translation>
+    </message>
+    <message>
+        <source>&amp;Connect to Server...</source>
+        <translation>&amp;Під’єднатися до сервера...</translation>
+    </message>
+    <message>
+        <source>Connects to another instance which has started a server.</source>
+        <translation>Під’єднується до іншого екземпляра, який запустив сервер.</translation>
+    </message>
+    <message>
+        <source>Start &amp;Raw TCP Server</source>
+        <translation>Запустити &amp;необроблений TCP-сервер</translation>
+    </message>
+    <message>
+        <source>Connects the serial port to a terminal program, using the address and port from the settings.</source>
+        <translation>Під’єднує послідовний порт до програми термінала за адресою та портом із налаштувань.</translation>
+    </message>
+    <message>
+        <source>&amp;Disconnect</source>
+        <translation>&amp;Роз’єднати</translation>
+    </message>
+    <message>
+        <source>Ends the current link cable session.</source>
+        <translation>Завершує поточний сеанс з’єднання кабелем Link.</translation>
+    </message>
+    <message>
         <source>Capture &amp;GPU Frame</source>
         <translation>Захопити кадр &amp;GPU</translation>
     </message>
@@ -22773,6 +22950,18 @@ The saves will not be recoverable.</source>
     <message>
         <source>%1%</source>
         <translation>%1%</translation>
+    </message>
+    <message>
+        <source>Connect Link Cable</source>
+        <translation>Під’єднати кабель Link</translation>
+    </message>
+    <message>
+        <source>Server address and port:</source>
+        <translation>Адреса й порт сервера:</translation>
+    </message>
+    <message>
+        <source>&apos;%1&apos; is not a valid address.</source>
+        <translation>«%1» не є дійсною адресою.</translation>
     </message>
     <message>
         <source>&amp;Ascending</source>
@@ -24721,6 +24910,10 @@ Error: {1}</source>
         <translation>Показати введення контролера</translation>
     </message>
     <message>
+        <source>Show SIO Statistics</source>
+        <translation>Показувати статистику SIO</translation>
+    </message>
+    <message>
         <source>Show Settings</source>
         <translation>Показати налаштування</translation>
     </message>
@@ -24827,6 +25020,10 @@ Error: {1}</source>
     <message>
         <source>Shows information about input and audio latency in the top-right corner of the display.</source>
         <translation>Відображає інформацію про затримку введення та звуку у верхньому правому куті екрана.</translation>
+    </message>
+    <message>
+        <source>Shows serial port transfer rates in the top-right corner of the display. Link cable connections also show the emulated latency and time spent waiting for the other system.</source>
+        <translation>Показує швидкість передавання даних через послідовний порт у правому верхньому куті екрана. При з’єднанні через кабель Link також показує емульовану затримку й час очікування на іншу систему.</translation>
     </message>
     <message>
         <source>Shows the history of frame rendering times as a graph in the top-right corner of the display.</source>
@@ -25757,6 +25954,111 @@ Would you like to update the shortcut to point to the current location?</source>
     <message>
         <source>SDL-{0}/{1}{2}{3}</source>
         <translation>SDL-{0}/{1}{2}{3}</translation>
+    </message>
+</context>
+<context>
+    <name>SIO</name>
+    <message>
+        <source>The system was reset.</source>
+        <translation>Систему скинуто.</translation>
+    </message>
+    <message>
+        <source>The connection was closed.</source>
+        <translation>З’єднання закрито.</translation>
+    </message>
+    <message>
+        <source>A save state was loaded.</source>
+        <translation>Завантажено збережений стан.</translation>
+    </message>
+    <message>
+        <source>Raw TCP Server Failed</source>
+        <translation>Не вдалося запустити необроблений TCP-сервер</translation>
+    </message>
+    <message>
+        <source>Link Cable Setup Failed</source>
+        <translation>Не вдалося налаштувати кабель Link</translation>
+    </message>
+    <message>
+        <source>Raw TCP Server Started</source>
+        <translation>Необроблений TCP-сервер запущено</translation>
+    </message>
+    <message>
+        <source>Link Cable Server Started</source>
+        <translation>Сервер кабелю Link запущено</translation>
+    </message>
+    <message>
+        <source>Waiting for a connection on {}:{}.</source>
+        <translation>Очікування на з’єднання за адресою {}:{}.</translation>
+    </message>
+    <message>
+        <source>Connecting Link Cable</source>
+        <translation>Під’єднання кабелю Link</translation>
+    </message>
+    <message>
+        <source>Connecting to {}:{}...</source>
+        <translation>Під’єднання до {}:{}...</translation>
+    </message>
+    <message>
+        <source>Link Cable Connected</source>
+        <translation>Кабель Link під’єднано</translation>
+    </message>
+    <message>
+        <source>{} µs latency</source>
+        <translation>Затримка: {} мкс</translation>
+    </message>
+    <message>
+        <source>Link Cable Disconnected</source>
+        <translation>Кабель Link від’єднано</translation>
+    </message>
+    <message>
+        <source>Raw TCP Client Disconnected</source>
+        <translation>Необроблений TCP-клієнт від’єднався</translation>
+    </message>
+    <message>
+        <source>Link Cable Connection Failed</source>
+        <translation>Не вдалося з’єднатися через кабель Link</translation>
+    </message>
+    <message>
+        <source>Could not connect to {}:{}, still trying.
+{}</source>
+        <translation>Не вдалося під’єднатися до {}:{}. Повторна спроба.
+{}</translation>
+    </message>
+    <message>
+        <source>Raw TCP Client Connected</source>
+        <translation>Необроблений TCP-клієнт під’єднався</translation>
+    </message>
+    <message>
+        <source>The serial port is now connected to the client.</source>
+        <translation>Послідовний порт тепер під’єднано до клієнта.</translation>
+    </message>
+    <message>
+        <source>The client closed the connection.</source>
+        <translation>Клієнт закрив з’єднання.</translation>
+    </message>
+    <message>
+        <source>Link Cable Error</source>
+        <translation>Помилка кабелю Link</translation>
+    </message>
+    <message>
+        <source>Unexpected data received, is the other player using the same version?</source>
+        <translation>Отримано неочікувані дані. Чи використовує інший гравець ту саму версію?</translation>
+    </message>
+    <message>
+        <source>Too much data was received.</source>
+        <translation>Отримано забагато даних.</translation>
+    </message>
+    <message>
+        <source>The connection to the other player was lost.</source>
+        <translation>Втрачено з’єднання з іншим гравцем.</translation>
+    </message>
+    <message>
+        <source>Waiting For Link Cable</source>
+        <translation>Очікування на іншу систему</translation>
+    </message>
+    <message>
+        <source>The other player is paused or not responding.</source>
+        <translation>Інший гравець призупинив гру або не відповідає.</translation>
     </message>
 </context>
 <context>
@@ -26856,6 +27158,36 @@ Do you want to create this directory?</source>
         <translation>Картридж Xplorer/Xploder</translation>
     </message>
     <message>
+        <source>On Demand</source>
+        <comment>SIOLinkMode</comment>
+        <translation>На вимогу</translation>
+    </message>
+    <message>
+        <source>Loopback Plug</source>
+        <comment>SIOLinkMode</comment>
+        <translation>Петльова заглушка</translation>
+    </message>
+    <message>
+        <source>TTY Console</source>
+        <comment>SIOLinkMode</comment>
+        <translation>Консоль TTY</translation>
+    </message>
+    <message>
+        <source>Link Cable (Server)</source>
+        <comment>SIOLinkMode</comment>
+        <translation>Кабель Link (сервер)</translation>
+    </message>
+    <message>
+        <source>Link Cable (Client)</source>
+        <comment>SIOLinkMode</comment>
+        <translation>Кабель Link (клієнт)</translation>
+    </message>
+    <message>
+        <source>Raw TCP Server</source>
+        <comment>SIOLinkMode</comment>
+        <translation>Необроблений TCP-сервер</translation>
+    </message>
+    <message>
         <source>Null (No Output)</source>
         <comment>AudioBackend</comment>
         <translation>Null (без виведення звуку)</translation>
@@ -26964,10 +27296,6 @@ Do you want to create this directory?</source>
         <translation>BIOS</translation>
     </message>
     <message>
-        <source>&lt;strong&gt;BIOS Settings&lt;/strong&gt;&lt;hr&gt;These options control which BIOS and expansion port is used.&lt;br&gt;&lt;br&gt;Mouse over an option for additional information, and Shift+Wheel to scroll this panel.</source>
-        <translation>&lt;strong&gt;Налаштування BIOS&lt;/strong&gt;&lt;hr&gt;Ці параметри керують вибором використовуваного BIOS і порту розширення.&lt;br&gt;&lt;br&gt;Для отримання додаткової інформації наведіть вказівник миші на потрібний параметр, а для прокручування панелі використовуйте комбінацію клавіш Shift+Колесо миші.</translation>
-    </message>
-    <message>
         <source>Console</source>
         <translation>Консоль</translation>
     </message>
@@ -26982,6 +27310,10 @@ Do you want to create this directory?</source>
     <message>
         <source>&lt;strong&gt;Game List Settings&lt;/strong&gt;&lt;hr&gt;These options control which directories are scanned to populate the game list.&lt;br&gt;&lt;br&gt;Mouse over an option for additional information.</source>
         <translation>&lt;strong&gt;Параметри списку ігор&lt;/strong&gt;&lt;hr&gt;Ці параметри визначають, які каталоги скануються для заповнення списку ігор.&lt;br&gt;&lt;br&gt;Наведіть вказівник на параметр, щоб побачити додаткові відомості.</translation>
+    </message>
+    <message>
+        <source>&lt;strong&gt;BIOS Settings&lt;/strong&gt;&lt;hr&gt;These options control which BIOS image is used.&lt;br&gt;&lt;br&gt;Mouse over an option for additional information, and Shift+Wheel to scroll this panel.</source>
+        <translation>&lt;strong&gt;Налаштування BIOS&lt;/strong&gt;&lt;hr&gt;Ці параметри визначають, який образ BIOS використовується.&lt;br&gt;&lt;br&gt;Наведіть вказівник на параметр, щоб дізнатися більше. Щоб прокрутити панель, утримуйте Shift і прокручуйте коліщатко миші.</translation>
     </message>
     <message>
         <source>&lt;strong&gt;Emulation Settings&lt;/strong&gt;&lt;hr&gt;These options determine the speed and runahead behavior of the system.&lt;br&gt;&lt;br&gt;Mouse over an option for additional information, and Shift+Wheel to scroll this panel.</source>
@@ -27035,6 +27367,14 @@ Do you want to create this directory?</source>
     <message>
         <source>&lt;strong&gt;Capture Settings&lt;/strong&gt;&lt;hr&gt;These options determine how screenshots and videos are captured by the application.</source>
         <translation>&lt;strong&gt;Налаштування захоплення&lt;/strong&gt;&lt;hr&gt;Ці параметри визначають, як програма здійснює захоплення знімків екрана та відео.</translation>
+    </message>
+    <message>
+        <source>Link &amp; Expansion</source>
+        <translation>З’єднання та розширення</translation>
+    </message>
+    <message>
+        <source>&lt;strong&gt;Link &amp;amp; Expansion Settings&lt;/strong&gt;&lt;hr&gt;These options control what is connected to the console&apos;s serial and parallel ports.&lt;br&gt;&lt;br&gt;Mouse over an option for additional information, and Shift+Wheel to scroll this panel.</source>
+        <translation>&lt;strong&gt;Налаштування з’єднання та розширення&lt;/strong&gt;&lt;hr&gt;Ці параметри визначають, які пристрої під’єднано до послідовного й паралельного портів консолі.&lt;br&gt;&lt;br&gt;Наведіть вказівник на параметр, щоб дізнатися більше. Щоб прокрутити панель, утримуйте Shift і прокручуйте коліщатко миші.</translation>
     </message>
     <message>
         <source>Folders</source>

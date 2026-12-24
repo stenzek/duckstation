@@ -2494,21 +2494,6 @@ Nút gán hiện tại: %s</translation>
         <translation>Xóa khỏi đường dẫn loại trừ</translation>
     </message>
     <message>
-        <source>Local Game Storage</source>
-        <comment>game_folders_tab_local_storage</comment>
-        <translation>Kho trò chơi cục bộ</translation>
-    </message>
-    <message>
-        <source>Local game storage is for devices that do not support selecting game folders through the system file picker (Storage Access Framework). Games can be copied here with Add Files, or placed in this folder with a file manager or over USB.</source>
-        <comment>local_game_storage_message</comment>
-        <translation>Kho trò chơi cục bộ dành cho thiết bị không hỗ trợ chọn thư mục trò chơi qua bộ chọn tệp hệ thống (Storage Access Framework). Có thể sao chép trò chơi vào đây bằng Thêm tệp hoặc đặt chúng vào thư mục này qua trình quản lý tệp hay USB.</translation>
-    </message>
-    <message>
-        <source>Scan Local Game Storage</source>
-        <comment>local_game_storage_scan</comment>
-        <translation>Quét kho trò chơi cục bộ</translation>
-    </message>
-    <message>
         <source>Searches this folder and its subfolders for games.</source>
         <comment>local_game_storage_scan_summary</comment>
         <translation>Tìm trò chơi trong thư mục này và các thư mục con.</translation>
@@ -2524,29 +2509,14 @@ Nút gán hiện tại: %s</translation>
         <translation>Thêm tệp</translation>
     </message>
     <message>
-        <source>Copies the selected files into local game storage. Select a disc image&apos;s .cue file together with its .bin files.</source>
-        <comment>local_game_storage_add_files_summary</comment>
-        <translation>Sao chép các tệp đã chọn vào kho trò chơi cục bộ. Hãy chọn tệp .cue của ảnh đĩa cùng với các tệp .bin tương ứng.</translation>
-    </message>
-    <message>
         <source>Files</source>
         <comment>local_game_storage_files</comment>
         <translation>Tệp</translation>
     </message>
     <message>
-        <source>No files are in local game storage.</source>
-        <comment>local_game_storage_empty</comment>
-        <translation>Không có tệp nào trong kho trò chơi cục bộ.</translation>
-    </message>
-    <message>
         <source>Copying %1$s (%2$d of %3$d)…</source>
         <comment>local_game_storage_copying</comment>
         <translation>Đang sao chép %1$s (%2$d trên %3$d)…</translation>
-    </message>
-    <message>
-        <source>%s already exists in local game storage. Do you want to overwrite it?</source>
-        <comment>local_game_storage_overwrite_confirm</comment>
-        <translation>%s đã có trong kho trò chơi cục bộ. Bạn có muốn ghi đè không?</translation>
     </message>
     <message>
         <source>More file actions</source>
@@ -3491,6 +3461,11 @@ Nút gán hiện tại: %s</translation>
         <translation>Bộ kết xuất, độ phân giải, hiển thị và ảnh chụp màn hình</translation>
     </message>
     <message>
+        <source>Games kept in local storage</source>
+        <comment>game_folders_tab_local_storage_summary</comment>
+        <translation>Trò chơi trong bộ nhớ cục bộ</translation>
+    </message>
+    <message>
         <source>Frame Rate</source>
         <comment>settings_frame_rate</comment>
         <translation>Tốc độ khung hình</translation>
@@ -3536,9 +3511,72 @@ Nút gán hiện tại: %s</translation>
         <translation>Điều chỉnh âm lượng hiệu ứng âm thanh của giao diện Big Picture và thông báo thành tích.</translation>
     </message>
     <message>
+        <source>This device has no file picker. Do you want to use local storage for your games instead?</source>
+        <comment>game_folders_no_picker</comment>
+        <translation>Thiết bị này không có trình chọn tệp. Bạn có muốn dùng bộ nhớ cục bộ để lưu trò chơi không?</translation>
+    </message>
+    <message>
+        <source>Use a file manager to copy your games to this folder, then choose Scan For New Games from the menu:
+
+%s
+
+These files are deleted if DuckStation is uninstalled.</source>
+        <comment>game_folders_copy_to_local_storage</comment>
+        <translation>Dùng trình quản lý tệp để chép trò chơi vào thư mục này, sau đó chọn “Quét tìm trò chơi mới” trong menu:
+
+%s
+
+Các tệp này sẽ bị xóa nếu bạn gỡ DuckStation.</translation>
+    </message>
+    <message>
+        <source>This device has no file picker.</source>
+        <comment>no_file_picker</comment>
+        <translation>Thiết bị này không có trình chọn tệp.</translation>
+    </message>
+    <message>
+        <source>Local Storage</source>
+        <comment>game_folders_tab_local_storage</comment>
+        <translation>Bộ nhớ cục bộ</translation>
+    </message>
+    <message>
+        <source>Local storage is for devices that do not support selecting game folders through the system file picker (Storage Access Framework). Games can be copied here with Add Files, or placed in this folder with a file manager or over USB. The folder is created when scanning is turned on. These files are deleted if DuckStation is uninstalled.</source>
+        <comment>local_game_storage_message</comment>
+        <translation>Bộ nhớ cục bộ dành cho thiết bị không cho phép chọn thư mục trò chơi qua trình chọn tệp của hệ thống (Storage Access Framework). Bạn có thể dùng “Thêm tệp” để chép trò chơi vào đây hoặc dùng trình quản lý tệp hay USB để đưa trò chơi vào thư mục này. Thư mục được tạo khi bật tính năng quét. Các tệp này sẽ bị xóa nếu bạn gỡ DuckStation.</translation>
+    </message>
+    <message>
+        <source>Scan Local Storage</source>
+        <comment>local_game_storage_scan</comment>
+        <translation>Quét bộ nhớ cục bộ</translation>
+    </message>
+    <message>
+        <source>Copies the selected files into local storage. Select a disc image&apos;s .cue file together with its .bin files.</source>
+        <comment>local_game_storage_add_files_summary</comment>
+        <translation>Chép các tệp đã chọn vào bộ nhớ cục bộ. Hãy chọn tệp .cue của ảnh đĩa cùng các tệp .bin đi kèm.</translation>
+    </message>
+    <message>
+        <source>No files are in local storage.</source>
+        <comment>local_game_storage_empty</comment>
+        <translation>Không có tệp nào trong bộ nhớ cục bộ.</translation>
+    </message>
+    <message>
+        <source>%s already exists in local storage. Do you want to overwrite it?</source>
+        <comment>local_game_storage_overwrite_confirm</comment>
+        <translation>%s đã có trong bộ nhớ cục bộ. Bạn có muốn ghi đè không?</translation>
+    </message>
+    <message>
         <source>Pause Menu</source>
         <comment>settings_category_pause_menu</comment>
         <translation>Menu tạm dừng</translation>
+    </message>
+    <message>
+        <source>Show Start File Button</source>
+        <comment>settings_show_start_file_button</comment>
+        <translation>Hiện nút “Chạy tệp”</translation>
+    </message>
+    <message>
+        <source>Shows a floating button over the game list for starting a file. Start File is always available in the menu.</source>
+        <comment>settings_summary_show_start_file_button</comment>
+        <translation>Hiện nút nổi trên danh sách trò chơi để chạy tệp. Bạn luôn có thể chọn “Chạy tệp” trong menu.</translation>
     </message>
     <message>
         <source>Graphics Settings</source>
@@ -7464,11 +7502,6 @@ ${serial}: Mã sê-ri của trò chơi.</translation>
         <translation>Các đường dẫn bị loại khỏi danh sách trò chơi</translation>
     </message>
     <message>
-        <source>Games stored in the app&apos;s own storage</source>
-        <comment>game_folders_tab_local_storage_summary</comment>
-        <translation>Trò chơi được lưu trong bộ nhớ riêng của ứng dụng</translation>
-    </message>
-    <message>
         <source>Install BIOS</source>
         <comment>bios_install</comment>
         <translation>Cài đặt BIOS</translation>
@@ -7477,6 +7510,27 @@ ${serial}: Mã sê-ri của trò chơi.</translation>
         <source>Imports a new image to the BIOS directory.</source>
         <comment>bios_install_summary</comment>
         <translation>Nhập ảnh mới vào thư mục BIOS.</translation>
+    </message>
+    <message>
+        <source>This device has no file picker. To add a BIOS image, make sure Use Local Storage is turned on in the BIOS settings, then use a file manager to copy the image to:
+
+%s</source>
+        <comment>bios_no_picker</comment>
+        <translation>Thiết bị này không có trình chọn tệp. Để thêm ảnh BIOS, hãy bật “Dùng bộ nhớ cục bộ” trong cài đặt BIOS, rồi dùng trình quản lý tệp để chép ảnh vào:
+
+%s</translation>
+    </message>
+    <message>
+        <source>Use Local Storage</source>
+        <comment>bios_use_local_storage</comment>
+        <translation>Dùng bộ nhớ cục bộ</translation>
+    </message>
+    <message>
+        <source>Keeps BIOS images in local storage, which file managers can access. These files are deleted if DuckStation is uninstalled.
+%s</source>
+        <comment>bios_use_local_storage_summary</comment>
+        <translation>Lưu ảnh BIOS trong bộ nhớ cục bộ để trình quản lý tệp có thể truy cập. Các tệp này sẽ bị xóa nếu bạn gỡ DuckStation.
+%s</translation>
     </message>
     <message>
         <source>Delete BIOS</source>
@@ -9468,26 +9522,6 @@ Bạn có thể cập nhật DuckStation thủ công bằng cách tải lại b�
         <translation>Duyệt...</translation>
     </message>
     <message>
-        <source>Parallel Port</source>
-        <translation>Cổng song song</translation>
-    </message>
-    <message>
-        <source>Device Type:</source>
-        <translation>Loại thiết bị:</translation>
-    </message>
-    <message>
-        <source>Image Path:</source>
-        <translation>Đường dẫn ảnh:</translation>
-    </message>
-    <message>
-        <source>Cartridge Switch On</source>
-        <translation>Bật công tắc băng</translation>
-    </message>
-    <message>
-        <source>Allow Image Writes</source>
-        <translation>Cho phép ghi ảnh</translation>
-    </message>
-    <message>
         <source>Options</source>
         <translation>Tùy chọn</translation>
     </message>
@@ -9512,44 +9546,8 @@ Bạn có thể cập nhật DuckStation thủ công bằng cách tải lại b�
         <translation>Cài đặt ảnh BIOS mới vào thư mục BIOS của trình giả lập.</translation>
     </message>
     <message>
-        <source>Device Type</source>
-        <translation>Loại thiết bị</translation>
-    </message>
-    <message>
-        <source>None</source>
-        <translation>Không có</translation>
-    </message>
-    <message>
-        <source>Simulates a device plugged into the console&apos;s parallel port. Usually these are flash cartridges, and require some sort of image dump to function.</source>
-        <translation>Mô phỏng thiết bị cắm vào cổng song song của máy chơi game. Thường là băng flash và cần một dạng ảnh trích xuất để hoạt động.</translation>
-    </message>
-    <message>
-        <source>Image Path</source>
-        <translation>Đường dẫn ảnh</translation>
-    </message>
-    <message>
-        <source>Empty</source>
-        <translation>Trống</translation>
-    </message>
-    <message>
-        <source>Sets the path to the image used for flash cartridges.</source>
-        <translation>Đặt đường dẫn đến ảnh dùng cho băng flash.</translation>
-    </message>
-    <message>
-        <source>Checked</source>
-        <translation>Đã chọn</translation>
-    </message>
-    <message>
-        <source>Simulates the position of the switch on the cartridge. Most cartridges require the switch to be on for it to activate on startup.</source>
-        <translation>Mô phỏng vị trí công tắc trên băng. Hầu hết băng cần bật công tắc để kích hoạt khi khởi động.</translation>
-    </message>
-    <message>
         <source>Unchecked</source>
         <translation>Chưa chọn</translation>
-    </message>
-    <message>
-        <source>Stores any images made to the cartridge&apos;s flash storage back to the host&apos;s file system. &lt;strong&gt;This will overwrite your cartridge dump,&lt;/strong&gt; you should ensure you have a backup first.</source>
-        <translation>Lưu mọi ảnh được tạo trên bộ nhớ flash của băng trở lại hệ thống tệp của thiết bị chủ. &lt;strong&gt;Thao tác này sẽ ghi đè bản trích xuất băng của bạn,&lt;/strong&gt; hãy đảm bảo đã sao lưu trước.</translation>
     </message>
     <message>
         <source>Logs BIOS calls to printf(). Not all games contain debugging messages.</source>
@@ -9598,10 +9596,6 @@ Bạn có thể cập nhật DuckStation thủ công bằng cách tải lại b�
     <message>
         <source>%1 (Missing)</source>
         <translation>%1 (Thiếu)</translation>
-    </message>
-    <message>
-        <source>Select PIO Image</source>
-        <translation>Chọn ảnh PIO</translation>
     </message>
 </context>
 <context>
@@ -12610,10 +12604,6 @@ Tệp này có thể lên đến vài gigabyte, hãy lưu ý đến độ hao m�
     <message>
         <source>Export Shared Memory</source>
         <translation>Xuất bộ nhớ dùng chung</translation>
-    </message>
-    <message>
-        <source>Redirect SIO to TTY</source>
-        <translation>Chuyển hướng SIO sang TTY</translation>
     </message>
     <message>
         <source>Enable PCDrv</source>
@@ -16546,6 +16536,10 @@ Hãy kiểm tra tên người dùng và mật khẩu rồi thử lại.</transla
         <translation>Hiển thị độ phân giải</translation>
     </message>
     <message>
+        <source>Show SIO Statistics</source>
+        <translation>Hiện thống kê SIO</translation>
+    </message>
+    <message>
         <source>Show Speed</source>
         <translation>Hiển thị tốc độ</translation>
     </message>
@@ -16596,6 +16590,10 @@ Hãy kiểm tra tên người dùng và mật khẩu rồi thử lại.</transla
     <message>
         <source>Shows persistent icons when turbo is active or when paused.</source>
         <translation>Hiển thị biểu tượng liên tục khi Turbo đang hoạt động hoặc khi tạm dừng.</translation>
+    </message>
+    <message>
+        <source>Shows serial port transfer rates in the top-right corner of the display. Link cable connections also show the emulated latency and time spent waiting for the other system.</source>
+        <translation>Hiện tốc độ truyền của cổng nối tiếp ở góc trên bên phải màn hình. Khi kết nối qua cáp liên kết, thông số cũng cho biết độ trễ mô phỏng và thời gian chờ hệ thống bên kia.</translation>
     </message>
     <message>
         <source>Shows the current controller state of the system in the bottom-left corner of the display.</source>
@@ -18277,6 +18275,10 @@ Bạn có chắc muốn tiếp tục không?</translation>
         <translation>Giữ độ chính xác phép chiếu PGXP</translation>
     </message>
     <message>
+        <source>Link Cable Maximum Latency</source>
+        <translation>Độ trễ tối đa của cáp liên kết</translation>
+    </message>
+    <message>
         <source>Disc Set</source>
         <translation>Bộ đĩa</translation>
     </message>
@@ -18726,14 +18728,6 @@ Quét đệ quy mất nhiều thời gian hơn nhưng sẽ phát hiện tệp tr
         <translation>Tăng dung lượng bộ nhớ video khi bật.</translation>
     </message>
     <message>
-        <source>%1% Overclock</source>
-        <translation>Ép xung %1%</translation>
-    </message>
-    <message>
-        <source>Overclocks the emulated CPU when enabled, unless an overclock is already set.</source>
-        <translation>Ép xung CPU mô phỏng khi bật, trừ khi đã thiết lập ép xung.</translation>
-    </message>
-    <message>
         <source>Enables PGXP Projection Precision</source>
         <translation>Bật tính năng giữ độ chính xác phép chiếu PGXP</translation>
     </message>
@@ -18796,6 +18790,14 @@ Quét đệ quy mất nhiều thời gian hơn nhưng sẽ phát hiện tệp tr
     <message>
         <source>This patch is enabled automatically when it is needed.</source>
         <translation>Bản vá này sẽ tự động được bật khi cần.</translation>
+    </message>
+    <message>
+        <source>At Least %1% Overclock</source>
+        <translation>Xung nhịp CPU tối thiểu %1%</translation>
+    </message>
+    <message>
+        <source>Overclocks the emulated CPU when enabled. Your settings or other patches can raise it further.</source>
+        <translation>Tăng xung nhịp CPU giả lập khi bật. Cài đặt của bạn hoặc các bản vá khác có thể tăng xung nhịp thêm nữa.</translation>
     </message>
     <message>
         <source>No description provided.</source>
@@ -21464,6 +21466,129 @@ Giữ Shift và nhấp để đặt nhiều phép gán.</translation>
     </message>
 </context>
 <context>
+    <name>LinkExpansionSettingsWidget</name>
+    <message>
+        <source>Serial Port</source>
+        <translation>Cổng nối tiếp</translation>
+    </message>
+    <message>
+        <source>Device Type:</source>
+        <translation>Loại thiết bị:</translation>
+    </message>
+    <message>
+        <source>Address:</source>
+        <translation>Địa chỉ:</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>Cổng:</translation>
+    </message>
+    <message>
+        <source>Server Latency:</source>
+        <translation>Độ trễ máy chủ:</translation>
+    </message>
+    <message>
+        <source>Parallel Port</source>
+        <translation>Cổng song song</translation>
+    </message>
+    <message>
+        <source>Image Path:</source>
+        <translation>Đường dẫn tệp ảnh:</translation>
+    </message>
+    <message>
+        <source>Browse...</source>
+        <translation>Duyệt...</translation>
+    </message>
+    <message>
+        <source>Cartridge Switch On</source>
+        <translation>Bật công tắc băng trò chơi</translation>
+    </message>
+    <message>
+        <source>Allow Image Writes</source>
+        <translation>Cho phép ghi vào tệp ảnh</translation>
+    </message>
+    <message>
+        <source>%1 µs (Default)</source>
+        <translation>%1 µs (mặc định)</translation>
+    </message>
+    <message>
+        <source>Serial Port Device Type</source>
+        <translation>Loại thiết bị ở cổng nối tiếp</translation>
+    </message>
+    <message>
+        <source>On Demand</source>
+        <translation>Theo yêu cầu</translation>
+    </message>
+    <message>
+        <source>Connects a link cable to another instance of DuckStation for two-player games, with this instance as either the server or the client. On Demand leaves the port unconnected until a session is started from the Tools menu. The loopback plug connects the port to itself, which is only useful for testing. TTY Console writes any text sent to the port to the log. Raw TCP Server connects the port to any program which can open a TCP connection, such as a terminal.</source>
+        <translation>Kết nối hai tiến trình DuckStation qua cáp liên kết để chơi hai người. Tiến trình này có thể làm máy chủ hoặc máy khách. Chế độ “Theo yêu cầu” giữ cổng ngắt kết nối cho đến khi bắt đầu phiên từ menu Công cụ. Đầu cắm vòng lặp nối cổng với chính nó và chỉ dùng để kiểm thử. Bảng điều khiển TTY ghi mọi văn bản gửi đến cổng vào nhật ký. Máy chủ TCP thô nối cổng với bất kỳ chương trình nào mở được kết nối TCP, chẳng hạn như trình giả lập thiết bị đầu cuối.</translation>
+    </message>
+    <message>
+        <source>Serial Port Address</source>
+        <translation>Địa chỉ cổng nối tiếp</translation>
+    </message>
+    <message>
+        <source>The address the server listens on, or the client connects to. There is no password, so anyone who can reach the server&apos;s address can connect to it.</source>
+        <translation>Địa chỉ mà máy chủ lắng nghe hoặc máy khách kết nối đến. Không có mật khẩu, nên bất kỳ ai truy cập được địa chỉ máy chủ đều có thể kết nối.</translation>
+    </message>
+    <message>
+        <source>Link Cable Server Latency</source>
+        <translation>Độ trễ máy chủ của cáp liên kết</translation>
+    </message>
+    <message>
+        <source>%1 µs</source>
+        <translation>%1 µs</translation>
+    </message>
+    <message>
+        <source>How long data takes to cross the cable. Increase it if emulation slows down while connected over a network. Higher values can lower the frame rate of some games, so games which are known to need a lower value will use that instead. Only the server&apos;s setting is used, and it can be changed while connected.</source>
+        <translation>Thời gian dữ liệu truyền qua cáp. Hãy tăng giá trị này nếu quá trình giả lập chậm đi khi kết nối qua mạng. Giá trị cao hơn có thể làm giảm tốc độ khung hình ở một số trò chơi. Các trò chơi cần giá trị thấp hơn sẽ dùng giá trị đó. Chỉ áp dụng cài đặt của máy chủ và có thể thay đổi khi đang kết nối.</translation>
+    </message>
+    <message>
+        <source>Device Type</source>
+        <translation>Loại thiết bị</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>Không có</translation>
+    </message>
+    <message>
+        <source>Simulates a device plugged into the console&apos;s parallel port. Usually these are flash cartridges, and require some sort of image dump to function.</source>
+        <translation>Giả lập thiết bị cắm vào cổng song song của máy chơi game. Thường là băng nhớ flash và cần tệp ảnh trích xuất từ băng để hoạt động.</translation>
+    </message>
+    <message>
+        <source>Image Path</source>
+        <translation>Đường dẫn tệp ảnh</translation>
+    </message>
+    <message>
+        <source>Empty</source>
+        <translation>Trống</translation>
+    </message>
+    <message>
+        <source>Sets the path to the image used for flash cartridges.</source>
+        <translation>Đặt đường dẫn của tệp ảnh dùng cho băng nhớ flash.</translation>
+    </message>
+    <message>
+        <source>Checked</source>
+        <translation>Đã chọn</translation>
+    </message>
+    <message>
+        <source>Simulates the position of the switch on the cartridge. Most cartridges require the switch to be on for it to activate on startup.</source>
+        <translation>Giả lập vị trí công tắc trên băng. Hầu hết các băng chỉ kích hoạt khi khởi động nếu công tắc đang bật.</translation>
+    </message>
+    <message>
+        <source>Unchecked</source>
+        <translation>Chưa chọn</translation>
+    </message>
+    <message>
+        <source>Stores any images made to the cartridge&apos;s flash storage back to the host&apos;s file system. &lt;strong&gt;This will overwrite your cartridge dump,&lt;/strong&gt; you should ensure you have a backup first.</source>
+        <translation>Lưu các thay đổi trong bộ nhớ flash của băng vào hệ thống tệp của máy đang chạy DuckStation. &lt;strong&gt;Thao tác này sẽ ghi đè tệp ảnh trích xuất từ băng.&lt;/strong&gt; Hãy sao lưu trước.</translation>
+    </message>
+    <message>
+        <source>Select PIO Image</source>
+        <translation>Chọn tệp ảnh PIO</translation>
+    </message>
+</context>
+<context>
     <name>LogWidget</name>
     <message>
         <source>Dropped %1 log messages, please use file or system console logging.
@@ -21659,6 +21784,14 @@ Giữ Shift và nhấp để đặt nhiều phép gán.</translation>
         <translation>Ghi hình/â&amp;m thanh</translation>
     </message>
     <message>
+        <source>Connects the serial port to another instance of DuckStation.</source>
+        <translation>Nối cổng nối tiếp với một tiến trình DuckStation khác.</translation>
+    </message>
+    <message>
+        <source>&amp;Link Cable</source>
+        <translation>Cáp &amp;liên kết</translation>
+    </message>
+    <message>
         <source>Start &amp;File...</source>
         <translation>Chạy &amp;tệp...</translation>
     </message>
@@ -21769,6 +21902,14 @@ Giữ Shift và nhấp để đặt nhiều phép gán.</translation>
     <message>
         <source>Configures options related to the simulated console.</source>
         <translation>Cấu hình tùy chọn liên quan đến máy chơi game được mô phỏng.</translation>
+    </message>
+    <message>
+        <source>Link &amp;&amp; E&amp;xpansion</source>
+        <translation>Liên kết &amp;&amp; mở &amp;rộng</translation>
+    </message>
+    <message>
+        <source>Configures devices connected to the console&apos;s expansion ports.</source>
+        <translation>Cấu hình thiết bị kết nối với các cổng mở rộng của máy chơi game.</translation>
     </message>
     <message>
         <source>&amp;Emulation</source>
@@ -22055,6 +22196,10 @@ Giữ Shift và nhấp để đặt nhiều phép gán.</translation>
         <translation>Hiện trạng thái DMA</translation>
     </message>
     <message>
+        <source>Show SIO State</source>
+        <translation>Hiện trạng thái SIO</translation>
+    </message>
+    <message>
         <source>&amp;Screenshot</source>
         <translation>&amp;Chụp màn hình</translation>
     </message>
@@ -22297,6 +22442,38 @@ Giữ Shift và nhấp để đặt nhiều phép gán.</translation>
     <message>
         <source>Invalidates the cache of available replacement textures.</source>
         <translation>Vô hiệu hóa bộ nhớ đệm họa tiết thay thế có sẵn.</translation>
+    </message>
+    <message>
+        <source>Start &amp;Server</source>
+        <translation>Khởi động máy &amp;chủ</translation>
+    </message>
+    <message>
+        <source>Waits for another instance to connect, using the address and port from the settings.</source>
+        <translation>Chờ một tiến trình khác kết nối đến địa chỉ và cổng được chỉ định trong cài đặt.</translation>
+    </message>
+    <message>
+        <source>&amp;Connect to Server...</source>
+        <translation>&amp;Kết nối đến máy chủ...</translation>
+    </message>
+    <message>
+        <source>Connects to another instance which has started a server.</source>
+        <translation>Kết nối đến một tiến trình khác đã khởi động máy chủ.</translation>
+    </message>
+    <message>
+        <source>Start &amp;Raw TCP Server</source>
+        <translation>Khởi động máy chủ TCP &amp;thô</translation>
+    </message>
+    <message>
+        <source>Connects the serial port to a terminal program, using the address and port from the settings.</source>
+        <translation>Nối cổng nối tiếp với trình giả lập thiết bị đầu cuối qua địa chỉ và cổng trong cài đặt.</translation>
+    </message>
+    <message>
+        <source>&amp;Disconnect</source>
+        <translation>&amp;Ngắt kết nối</translation>
+    </message>
+    <message>
+        <source>Ends the current link cable session.</source>
+        <translation>Kết thúc phiên kết nối qua cáp hiện tại.</translation>
     </message>
     <message>
         <source>Capture &amp;GPU Frame</source>
@@ -22897,6 +23074,18 @@ Không thể hoàn tác thao tác này.</translation>
     <message>
         <source>%1%</source>
         <translation>%1%</translation>
+    </message>
+    <message>
+        <source>Connect Link Cable</source>
+        <translation>Kết nối cáp liên kết</translation>
+    </message>
+    <message>
+        <source>Server address and port:</source>
+        <translation>Địa chỉ và cổng máy chủ:</translation>
+    </message>
+    <message>
+        <source>&apos;%1&apos; is not a valid address.</source>
+        <translation>“%1” không phải địa chỉ hợp lệ.</translation>
     </message>
     <message>
         <source>&amp;Ascending</source>
@@ -24594,6 +24783,10 @@ Lỗi: {1}</translation>
         <translation>Hiển thị đầu vào tay cầm</translation>
     </message>
     <message>
+        <source>Show SIO Statistics</source>
+        <translation>Hiện thống kê SIO</translation>
+    </message>
+    <message>
         <source>Show Settings</source>
         <translation>Hiển thị cài đặt</translation>
     </message>
@@ -24704,6 +24897,10 @@ Lỗi: {1}</translation>
     <message>
         <source>Shows information about input and audio latency in the top-right corner of the display.</source>
         <translation>Hiển thị thông tin về độ trễ đầu vào và âm thanh ở góc trên bên phải màn hình.</translation>
+    </message>
+    <message>
+        <source>Shows serial port transfer rates in the top-right corner of the display. Link cable connections also show the emulated latency and time spent waiting for the other system.</source>
+        <translation>Hiện tốc độ truyền của cổng nối tiếp ở góc trên bên phải màn hình. Khi kết nối qua cáp liên kết, thông số cũng cho biết độ trễ mô phỏng và thời gian chờ hệ thống bên kia.</translation>
     </message>
     <message>
         <source>Shows the history of frame rendering times as a graph in the top-right corner of the display.</source>
@@ -25630,6 +25827,111 @@ Bạn có muốn cập nhật lối tắt để trỏ đến vị trí hiện t�
     <message>
         <source>SDL-{0}/{1}{2}{3}</source>
         <translation>SDL-{0}/{1}{2}{3}</translation>
+    </message>
+</context>
+<context>
+    <name>SIO</name>
+    <message>
+        <source>The system was reset.</source>
+        <translation>Hệ thống đã khởi động lại.</translation>
+    </message>
+    <message>
+        <source>The connection was closed.</source>
+        <translation>Kết nối đã đóng.</translation>
+    </message>
+    <message>
+        <source>A save state was loaded.</source>
+        <translation>Đã tải trạng thái đã lưu.</translation>
+    </message>
+    <message>
+        <source>Raw TCP Server Failed</source>
+        <translation>Không thể khởi động máy chủ TCP thô</translation>
+    </message>
+    <message>
+        <source>Link Cable Setup Failed</source>
+        <translation>Không thể thiết lập cáp liên kết</translation>
+    </message>
+    <message>
+        <source>Raw TCP Server Started</source>
+        <translation>Đã khởi động máy chủ TCP thô</translation>
+    </message>
+    <message>
+        <source>Link Cable Server Started</source>
+        <translation>Đã khởi động máy chủ cáp liên kết</translation>
+    </message>
+    <message>
+        <source>Waiting for a connection on {}:{}.</source>
+        <translation>Đang chờ kết nối tại {}:{}.</translation>
+    </message>
+    <message>
+        <source>Connecting Link Cable</source>
+        <translation>Đang kết nối cáp liên kết</translation>
+    </message>
+    <message>
+        <source>Connecting to {}:{}...</source>
+        <translation>Đang kết nối đến {}:{}...</translation>
+    </message>
+    <message>
+        <source>Link Cable Connected</source>
+        <translation>Đã kết nối cáp liên kết</translation>
+    </message>
+    <message>
+        <source>{} µs latency</source>
+        <translation>Độ trễ {} µs</translation>
+    </message>
+    <message>
+        <source>Link Cable Disconnected</source>
+        <translation>Đã ngắt kết nối cáp liên kết</translation>
+    </message>
+    <message>
+        <source>Raw TCP Client Disconnected</source>
+        <translation>Đã ngắt kết nối máy khách TCP thô</translation>
+    </message>
+    <message>
+        <source>Link Cable Connection Failed</source>
+        <translation>Kết nối qua cáp thất bại</translation>
+    </message>
+    <message>
+        <source>Could not connect to {}:{}, still trying.
+{}</source>
+        <translation>Không thể kết nối đến {}:{}. Đang thử lại.
+{}</translation>
+    </message>
+    <message>
+        <source>Raw TCP Client Connected</source>
+        <translation>Máy khách TCP thô đã kết nối</translation>
+    </message>
+    <message>
+        <source>The serial port is now connected to the client.</source>
+        <translation>Cổng nối tiếp hiện đã kết nối với máy khách.</translation>
+    </message>
+    <message>
+        <source>The client closed the connection.</source>
+        <translation>Máy khách đã đóng kết nối.</translation>
+    </message>
+    <message>
+        <source>Link Cable Error</source>
+        <translation>Lỗi cáp liên kết</translation>
+    </message>
+    <message>
+        <source>Unexpected data received, is the other player using the same version?</source>
+        <translation>Đã nhận dữ liệu không mong đợi. Người chơi bên kia có dùng cùng phiên bản không?</translation>
+    </message>
+    <message>
+        <source>Too much data was received.</source>
+        <translation>Đã nhận quá nhiều dữ liệu.</translation>
+    </message>
+    <message>
+        <source>The connection to the other player was lost.</source>
+        <translation>Đã mất kết nối với người chơi bên kia.</translation>
+    </message>
+    <message>
+        <source>Waiting For Link Cable</source>
+        <translation>Đang chờ hệ thống bên kia</translation>
+    </message>
+    <message>
+        <source>The other player is paused or not responding.</source>
+        <translation>Người chơi bên kia đã tạm dừng hoặc không phản hồi.</translation>
     </message>
 </context>
 <context>
@@ -26744,6 +27046,36 @@ Bạn có muốn tạo thư mục này không?</translation>
         <translation>Băng Xplorer/Xploder</translation>
     </message>
     <message>
+        <source>On Demand</source>
+        <comment>SIOLinkMode</comment>
+        <translation>Theo yêu cầu</translation>
+    </message>
+    <message>
+        <source>Loopback Plug</source>
+        <comment>SIOLinkMode</comment>
+        <translation>Đầu cắm vòng lặp</translation>
+    </message>
+    <message>
+        <source>TTY Console</source>
+        <comment>SIOLinkMode</comment>
+        <translation>Bảng điều khiển TTY</translation>
+    </message>
+    <message>
+        <source>Link Cable (Server)</source>
+        <comment>SIOLinkMode</comment>
+        <translation>Cáp liên kết (máy chủ)</translation>
+    </message>
+    <message>
+        <source>Link Cable (Client)</source>
+        <comment>SIOLinkMode</comment>
+        <translation>Cáp liên kết (máy khách)</translation>
+    </message>
+    <message>
+        <source>Raw TCP Server</source>
+        <comment>SIOLinkMode</comment>
+        <translation>Máy chủ TCP thô</translation>
+    </message>
+    <message>
         <source>Null (No Output)</source>
         <comment>AudioBackend</comment>
         <translation>Rỗng (Không đầu ra)</translation>
@@ -26849,8 +27181,8 @@ Bạn có muốn tạo thư mục này không?</translation>
         <translation>BIOS</translation>
     </message>
     <message>
-        <source>&lt;strong&gt;BIOS Settings&lt;/strong&gt;&lt;hr&gt;These options control which BIOS and expansion port is used.&lt;br&gt;&lt;br&gt;Mouse over an option for additional information, and Shift+Wheel to scroll this panel.</source>
-        <translation>&lt;strong&gt;Cài đặt BIOS&lt;/strong&gt;&lt;hr&gt;Các tùy chọn này điều khiển BIOS và cổng mở rộng được sử dụng.&lt;br&gt;&lt;br&gt;Di chuột lên tùy chọn để biết thêm thông tin và dùng Shift+con lăn để cuộn bảng này.</translation>
+        <source>&lt;strong&gt;BIOS Settings&lt;/strong&gt;&lt;hr&gt;These options control which BIOS image is used.&lt;br&gt;&lt;br&gt;Mouse over an option for additional information, and Shift+Wheel to scroll this panel.</source>
+        <translation>&lt;strong&gt;Cài đặt BIOS&lt;/strong&gt;&lt;hr&gt;Các tùy chọn này xác định ảnh BIOS nào được dùng.&lt;br&gt;&lt;br&gt;Di chuột lên tùy chọn để xem thêm thông tin. Giữ Shift và cuộn bánh xe chuột để cuộn bảng này.</translation>
     </message>
     <message>
         <source>Console</source>
@@ -26940,6 +27272,14 @@ Bạn có muốn tạo thư mục này không?</translation>
     <message>
         <source>&lt;strong&gt;Capture Settings&lt;/strong&gt;&lt;hr&gt;These options determine how screenshots and videos are captured by the application.</source>
         <translation>&lt;strong&gt;Cài đặt ghi hình&lt;/strong&gt;&lt;hr&gt;Các tùy chọn này quyết định cách ứng dụng chụp ảnh màn hình và quay video.</translation>
+    </message>
+    <message>
+        <source>Link &amp; Expansion</source>
+        <translation>Liên kết và mở rộng</translation>
+    </message>
+    <message>
+        <source>&lt;strong&gt;Link &amp;amp; Expansion Settings&lt;/strong&gt;&lt;hr&gt;These options control what is connected to the console&apos;s serial and parallel ports.&lt;br&gt;&lt;br&gt;Mouse over an option for additional information, and Shift+Wheel to scroll this panel.</source>
+        <translation>&lt;strong&gt;Cài đặt liên kết và mở rộng&lt;/strong&gt;&lt;hr&gt;Các tùy chọn này xác định thiết bị nào được kết nối với cổng nối tiếp và cổng song song của máy chơi game.&lt;br&gt;&lt;br&gt;Di chuột lên tùy chọn để xem thêm thông tin. Giữ Shift và cuộn bánh xe chuột để cuộn bảng này.</translation>
     </message>
     <message>
         <source>Folders</source>

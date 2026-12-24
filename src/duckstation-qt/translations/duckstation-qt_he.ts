@@ -2138,6 +2138,29 @@ Current Binding: %s</source>
         <translation>סריקת תיקיות משנה מושבתת.</translation>
     </message>
     <message>
+        <source>This device has no file picker. Do you want to use local storage for your games instead?</source>
+        <comment>game_folders_no_picker</comment>
+        <translation>אין במכשיר הזה בורר קבצים. להשתמש באחסון המקומי למשחקים במקום זאת?</translation>
+    </message>
+    <message>
+        <source>Use a file manager to copy your games to this folder, then choose Scan For New Games from the menu:
+
+%s
+
+These files are deleted if DuckStation is uninstalled.</source>
+        <comment>game_folders_copy_to_local_storage</comment>
+        <translation>יש להעתיק את המשחקים לתיקייה הזו באמצעות מנהל קבצים, ואז לבחור „סריקה לאיתור משחקים חדשים” בתפריט:
+
+%s
+
+הקבצים האלה יימחקו אם תוסר ההתקנה של DuckStation.</translation>
+    </message>
+    <message>
+        <source>This device has no file picker.</source>
+        <comment>no_file_picker</comment>
+        <translation>אין במכשיר הזה בורר קבצים.</translation>
+    </message>
+    <message>
         <source>Back</source>
         <comment>game_folders_back</comment>
         <translation>חזרה</translation>
@@ -2166,6 +2189,36 @@ Current Binding: %s</source>
         <source>No game folders have been added. Tap the + button to add a folder containing your games.</source>
         <comment>game_folders_empty</comment>
         <translation>טרם נוספו תיקיות משחקים. יש להקיש על לחצן + כדי להוסיף תיקייה המכילה את המשחקים שלך.</translation>
+    </message>
+    <message>
+        <source>Local Storage</source>
+        <comment>game_folders_tab_local_storage</comment>
+        <translation>אחסון מקומי</translation>
+    </message>
+    <message>
+        <source>Local storage is for devices that do not support selecting game folders through the system file picker (Storage Access Framework). Games can be copied here with Add Files, or placed in this folder with a file manager or over USB. The folder is created when scanning is turned on. These files are deleted if DuckStation is uninstalled.</source>
+        <comment>local_game_storage_message</comment>
+        <translation>האחסון המקומי מיועד למכשירים שאין בהם אפשרות לבחור תיקיות משחקים באמצעות בורר הקבצים של המערכת (Storage Access Framework). ניתן להעתיק לכאן משחקים דרך „הוספת קבצים”, או לשים אותם בתיקייה הזו באמצעות מנהל קבצים או חיבור USB. התיקייה נוצרת עם הפעלת הסריקה. הקבצים האלה יימחקו אם תוסר ההתקנה של DuckStation.</translation>
+    </message>
+    <message>
+        <source>Scan Local Storage</source>
+        <comment>local_game_storage_scan</comment>
+        <translation>סריקת האחסון המקומי</translation>
+    </message>
+    <message>
+        <source>Copies the selected files into local storage. Select a disc image&apos;s .cue file together with its .bin files.</source>
+        <comment>local_game_storage_add_files_summary</comment>
+        <translation>מעתיק את הקבצים שנבחרו לאחסון המקומי. יש לבחור את קובץ ה־.cue של דמות התקליטור יחד עם קובצי ה־.bin שלה.</translation>
+    </message>
+    <message>
+        <source>No files are in local storage.</source>
+        <comment>local_game_storage_empty</comment>
+        <translation>אין קבצים באחסון המקומי.</translation>
+    </message>
+    <message>
+        <source>%s already exists in local storage. Do you want to overwrite it?</source>
+        <comment>local_game_storage_overwrite_confirm</comment>
+        <translation>%s כבר קיים באחסון המקומי. להחליף את הקובץ?</translation>
     </message>
     <message>
         <source>Global Settings</source>
@@ -4141,21 +4194,6 @@ Your touchscreen controller layout was also converted, but the new controller is
         <translation>הסרה מהנתיבים המוחרגים</translation>
     </message>
     <message>
-        <source>Local Game Storage</source>
-        <comment>game_folders_tab_local_storage</comment>
-        <translation>אחסון משחקים מקומי</translation>
-    </message>
-    <message>
-        <source>Local game storage is for devices that do not support selecting game folders through the system file picker (Storage Access Framework). Games can be copied here with Add Files, or placed in this folder with a file manager or over USB.</source>
-        <comment>local_game_storage_message</comment>
-        <translation>אחסון משחקים מקומי מיועד למכשירים שאינם תומכים בבחירת תיקיות משחקים באמצעות בורר הקבצים של המערכת (Storage Access Framework). ניתן להעתיק לכאן משחקים באמצעות הוספת קבצים, או להעביר אותם לתיקייה זו באמצעות מנהל קבצים או דרך USB.</translation>
-    </message>
-    <message>
-        <source>Scan Local Game Storage</source>
-        <comment>local_game_storage_scan</comment>
-        <translation>סריקת אחסון המשחקים המקומי</translation>
-    </message>
-    <message>
         <source>Searches this folder and its subfolders for games.</source>
         <comment>local_game_storage_scan_summary</comment>
         <translation>מחפש משחקים בתיקייה זו ובתיקיות המשנה שלה.</translation>
@@ -4171,29 +4209,14 @@ Your touchscreen controller layout was also converted, but the new controller is
         <translation>הוספת קבצים</translation>
     </message>
     <message>
-        <source>Copies the selected files into local game storage. Select a disc image&apos;s .cue file together with its .bin files.</source>
-        <comment>local_game_storage_add_files_summary</comment>
-        <translation>מעתיק את הקבצים שנבחרו לאחסון המשחקים המקומי. יש לבחור את קובץ ה־.cue של דמות התקליטור יחד עם קובצי ה־.bin שלה.</translation>
-    </message>
-    <message>
         <source>Files</source>
         <comment>local_game_storage_files</comment>
         <translation>קבצים</translation>
     </message>
     <message>
-        <source>No files are in local game storage.</source>
-        <comment>local_game_storage_empty</comment>
-        <translation>אין קבצים באחסון המשחקים המקומי.</translation>
-    </message>
-    <message>
         <source>Copying %1$s (%2$d of %3$d)…</source>
         <comment>local_game_storage_copying</comment>
         <translation>מעתיק את %1$s (%2$d מתוך %3$d)…</translation>
-    </message>
-    <message>
-        <source>%s already exists in local game storage. Do you want to overwrite it?</source>
-        <comment>local_game_storage_overwrite_confirm</comment>
-        <translation>%s כבר קיים באחסון המשחקים המקומי. האם להחליף אותו?</translation>
     </message>
     <message>
         <source>More file actions</source>
@@ -4254,6 +4277,16 @@ Your touchscreen controller layout was also converted, but the new controller is
         <source>Shows the title of each game below its cover in the grid view.</source>
         <comment>settings_summary_show_grid_captions</comment>
         <translation>מציג את הכותרת של כל משחק מתחת לתמונת העטיפה שלו בתצוגת הרשת.</translation>
+    </message>
+    <message>
+        <source>Show Start File Button</source>
+        <comment>settings_show_start_file_button</comment>
+        <translation>הצגת הכפתור „הפעלת קובץ”</translation>
+    </message>
+    <message>
+        <source>Shows a floating button over the game list for starting a file. Start File is always available in the menu.</source>
+        <comment>settings_summary_show_start_file_button</comment>
+        <translation>מציג כפתור צף להפעלת קובץ מעל רשימת המשחקים. האפשרות „הפעלת קובץ” זמינה תמיד בתפריט.</translation>
     </message>
     <message>
         <source>Show Localized Titles</source>
@@ -6858,6 +6891,32 @@ Multi-track games in bin format require a cuesheet (.cue) to start.</source>
         <translation>מרנדר, רזולוציה, תצוגה וצילומי מסך</translation>
     </message>
     <message>
+        <source>Games kept in local storage</source>
+        <comment>game_folders_tab_local_storage_summary</comment>
+        <translation>משחקים באחסון המקומי</translation>
+    </message>
+    <message>
+        <source>This device has no file picker. To add a BIOS image, make sure Use Local Storage is turned on in the BIOS settings, then use a file manager to copy the image to:
+
+%s</source>
+        <comment>bios_no_picker</comment>
+        <translation>אין במכשיר הזה בורר קבצים. כדי להוסיף דמות BIOS, יש להפעיל את „שימוש באחסון המקומי” בהגדרות ה־BIOS, ואז להעתיק את הדמות באמצעות מנהל קבצים אל:
+
+%s</translation>
+    </message>
+    <message>
+        <source>Use Local Storage</source>
+        <comment>bios_use_local_storage</comment>
+        <translation>שימוש באחסון המקומי</translation>
+    </message>
+    <message>
+        <source>Keeps BIOS images in local storage, which file managers can access. These files are deleted if DuckStation is uninstalled.
+%s</source>
+        <comment>bios_use_local_storage_summary</comment>
+        <translation>שומר דמויות BIOS באחסון המקומי, שאליו ניתן לגשת באמצעות מנהל קבצים. הקבצים האלה יימחקו אם תוסר ההתקנה של DuckStation.
+%s</translation>
+    </message>
+    <message>
         <source>Frame Rate</source>
         <comment>settings_frame_rate</comment>
         <translation>קצב פריימים</translation>
@@ -7656,11 +7715,6 @@ ${serial}: המספר הסידורי של המשחק.</translation>
         <source>Paths left out of the game list</source>
         <comment>game_folders_tab_excluded_summary</comment>
         <translation>נתיבים שאינם נכללים ברשימת המשחקים</translation>
-    </message>
-    <message>
-        <source>Games stored in the app&apos;s own storage</source>
-        <comment>game_folders_tab_local_storage_summary</comment>
-        <translation>משחקים המאוחסנים באחסון הפרטי של היישומון</translation>
     </message>
     <message>
         <source>Install BIOS</source>
@@ -9497,26 +9551,6 @@ You can manually update DuckStation by re-downloading the latest release. Do you
         <translation>עיין...</translation>
     </message>
     <message>
-        <source>Parallel Port</source>
-        <translation>יציאה מקבילית</translation>
-    </message>
-    <message>
-        <source>Device Type:</source>
-        <translation>סוג התקן:</translation>
-    </message>
-    <message>
-        <source>Image Path:</source>
-        <translation>נתיב קובץ דמות:</translation>
-    </message>
-    <message>
-        <source>Cartridge Switch On</source>
-        <translation>הפעלת מתג המחסנית</translation>
-    </message>
-    <message>
-        <source>Allow Image Writes</source>
-        <translation>אפשר כתיבה לקובץ הדמות</translation>
-    </message>
-    <message>
         <source>Options</source>
         <translation>אפשרויות</translation>
     </message>
@@ -9543,42 +9577,6 @@ You can manually update DuckStation by re-downloading the latest release. Do you
     <message>
         <source>Installs a new BIOS image into the emulator&apos;s BIOS directory.</source>
         <translation>מתקין קובץ דמות BIOS חדש בתיקיית ה־BIOS של האמולטור.</translation>
-    </message>
-    <message>
-        <source>Device Type</source>
-        <translation>סוג התקן</translation>
-    </message>
-    <message>
-        <source>None</source>
-        <translation>ללא</translation>
-    </message>
-    <message>
-        <source>Simulates a device plugged into the console&apos;s parallel port. Usually these are flash cartridges, and require some sort of image dump to function.</source>
-        <translation>מדמה התקן שמחובר ליציאה המקבילית של הקונסולה. בדרך כלל מדובר במחסניות הבזק, שנדרש קובץ דמות שלהן כדי שיפעלו.</translation>
-    </message>
-    <message>
-        <source>Image Path</source>
-        <translation>נתיב קובץ דמות</translation>
-    </message>
-    <message>
-        <source>Empty</source>
-        <translation>ריק</translation>
-    </message>
-    <message>
-        <source>Sets the path to the image used for flash cartridges.</source>
-        <translation>מגדיר את הנתיב לקובץ הדמות של מחסנית ההבזק.</translation>
-    </message>
-    <message>
-        <source>Checked</source>
-        <translation>מסומן</translation>
-    </message>
-    <message>
-        <source>Simulates the position of the switch on the cartridge. Most cartridges require the switch to be on for it to activate on startup.</source>
-        <translation>מדמה את מיקום המתג במחסנית. ברוב המחסניות המתג חייב להיות מופעל כדי שהמחסנית תופעל בעת האתחול.</translation>
-    </message>
-    <message>
-        <source>Stores any images made to the cartridge&apos;s flash storage back to the host&apos;s file system. &lt;strong&gt;This will overwrite your cartridge dump,&lt;/strong&gt; you should ensure you have a backup first.</source>
-        <translation>שומר כתיבות לאחסון ההבזק של המחסנית במערכת הקבצים של המארח. &lt;strong&gt;פעולה זו תדרוס את קובץ הדמות המקורי של המחסנית,&lt;/strong&gt; לכן יש לוודא שקיים גיבוי מראש.</translation>
     </message>
     <message>
         <source>Logs BIOS calls to printf(). Not all games contain debugging messages.</source>
@@ -9623,10 +9621,6 @@ You can manually update DuckStation by re-downloading the latest release. Do you
     <message>
         <source>%1 (Missing)</source>
         <translation>%1 (חסר)</translation>
-    </message>
-    <message>
-        <source>Select PIO Image</source>
-        <translation>בחירת קובץ דמות PIO</translation>
     </message>
     <message>
         <source>Unknown</source>
@@ -12653,10 +12647,6 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
     <message>
         <source>Export Shared Memory</source>
         <translation>ייצוא זיכרון משותף</translation>
-    </message>
-    <message>
-        <source>Redirect SIO to TTY</source>
-        <translation>הפניית SIO אל TTY</translation>
     </message>
     <message>
         <source>Enable PCDrv</source>
@@ -15914,6 +15904,10 @@ Please check your username and password, and try again.</source>
         <translation>הצגת תוצאות סמוכות</translation>
     </message>
     <message>
+        <source>Show SIO Statistics</source>
+        <translation>הצגת סטטיסטיקות SIO</translation>
+    </message>
+    <message>
         <source>Shows information about input and audio latency in the top-right corner of the display.</source>
         <translation>מציג מידע על השהיית הקלט והשמע בפינה הימנית העליונה של התצוגה.</translation>
     </message>
@@ -15924,6 +15918,10 @@ Please check your username and password, and try again.</source>
     <message>
         <source>Shows on-screen-display messages when events occur. Errors and warnings are still displayed regardless of this setting.</source>
         <translation>מציג הודעות על המסך בתגובה לאירועים. שגיאות ואזהרות יוצגו בכל מקרה, ללא קשר להגדרה זו.</translation>
+    </message>
+    <message>
+        <source>Shows serial port transfer rates in the top-right corner of the display. Link cable connections also show the emulated latency and time spent waiting for the other system.</source>
+        <translation>מציג את קצבי ההעברה של היציאה הטורית בפינה הימנית העליונה של התצוגה. בחיבור בכבל קישור מוצגים גם ההשהיה המדומה וזמן ההמתנה למערכת השנייה.</translation>
     </message>
     <message>
         <source>Shows the host&apos;s CPU usage of each system thread in the top-right corner of the display.</source>
@@ -18326,6 +18324,10 @@ Are you sure you want to continue?</source>
         <translation>שימור דיוק ההיטל של PGXP</translation>
     </message>
     <message>
+        <source>Link Cable Maximum Latency</source>
+        <translation>השהיה מרבית של כבל הקישור</translation>
+    </message>
+    <message>
         <source>Disc Set</source>
         <translation>אוסף תקליטורים</translation>
     </message>
@@ -18775,14 +18777,6 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>מגדיל את נפח זיכרון הווידאו כשהאפשרות מופעלת.</translation>
     </message>
     <message>
-        <source>%1% Overclock</source>
-        <translation>המהרה ל־%1%</translation>
-    </message>
-    <message>
-        <source>Overclocks the emulated CPU when enabled, unless an overclock is already set.</source>
-        <translation>ממהיר את המעבד המדומה כשהאפשרות מופעלת, אם טרם הוגדרה המהרה.</translation>
-    </message>
-    <message>
         <source>Enables PGXP Projection Precision</source>
         <translation>מפעיל שימור דיוק ההיטל של PGXP</translation>
     </message>
@@ -18845,6 +18839,14 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <source>This patch is enabled automatically when it is needed.</source>
         <translation>תיקון זה מופעל אוטומטית בעת הצורך.</translation>
+    </message>
+    <message>
+        <source>At Least %1% Overclock</source>
+        <translation>תדר מעבד של לפחות %1%</translation>
+    </message>
+    <message>
+        <source>Overclocks the emulated CPU when enabled. Your settings or other patches can raise it further.</source>
+        <translation>מעלה את תדר השעון של המעבד המדומה כשהאפשרות מופעלת. ההגדרות שלך או תיקונים אחרים יכולים להעלות אותו עוד יותר.</translation>
     </message>
     <message>
         <source>No description provided.</source>
@@ -21527,6 +21529,129 @@ Shift-click to set multiple bindings.</source>
     </message>
 </context>
 <context>
+    <name>LinkExpansionSettingsWidget</name>
+    <message>
+        <source>Serial Port</source>
+        <translation>יציאה טורית</translation>
+    </message>
+    <message>
+        <source>Device Type:</source>
+        <translation>סוג התקן:</translation>
+    </message>
+    <message>
+        <source>Address:</source>
+        <translation>כתובת:</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>מספר יציאה:</translation>
+    </message>
+    <message>
+        <source>Server Latency:</source>
+        <translation>השהיית השרת:</translation>
+    </message>
+    <message>
+        <source>Parallel Port</source>
+        <translation>יציאה מקבילית</translation>
+    </message>
+    <message>
+        <source>Image Path:</source>
+        <translation>נתיב לקובץ דמות:</translation>
+    </message>
+    <message>
+        <source>Browse...</source>
+        <translation>עיון...</translation>
+    </message>
+    <message>
+        <source>Cartridge Switch On</source>
+        <translation>מתג המחסנית מופעל</translation>
+    </message>
+    <message>
+        <source>Allow Image Writes</source>
+        <translation>התרת כתיבה לקובץ הדמות</translation>
+    </message>
+    <message>
+        <source>%1 µs (Default)</source>
+        <translation>%1 מיקרו־שניות (ברירת מחדל)</translation>
+    </message>
+    <message>
+        <source>Serial Port Device Type</source>
+        <translation>סוג התקן ביציאה הטורית</translation>
+    </message>
+    <message>
+        <source>On Demand</source>
+        <translation>לפי דרישה</translation>
+    </message>
+    <message>
+        <source>Connects a link cable to another instance of DuckStation for two-player games, with this instance as either the server or the client. On Demand leaves the port unconnected until a session is started from the Tools menu. The loopback plug connects the port to itself, which is only useful for testing. TTY Console writes any text sent to the port to the log. Raw TCP Server connects the port to any program which can open a TCP connection, such as a terminal.</source>
+        <translation>מחבר כבל קישור למופע אחר של DuckStation למשחק של שני שחקנים. מופע זה משמש כשרת או כלקוח. במצב „לפי דרישה” היציאה נשארת מנותקת עד שמתחילים חיבור דרך תפריט הכלים. תקע לולאה חוזרת מחבר את היציאה לעצמה ומשמש לבדיקות בלבד. מסוף TTY רושם ביומן כל טקסט שנשלח ליציאה. שרת TCP גולמי מחבר את היציאה לכל תוכנה שיכולה לפתוח חיבור TCP, כגון מסוף.</translation>
+    </message>
+    <message>
+        <source>Serial Port Address</source>
+        <translation>כתובת היציאה הטורית</translation>
+    </message>
+    <message>
+        <source>The address the server listens on, or the client connects to. There is no password, so anyone who can reach the server&apos;s address can connect to it.</source>
+        <translation>הכתובת שבה השרת מאזין או שאליה מתחבר הלקוח. אין סיסמה, ולכן כל מי שיכול להגיע לכתובת השרת יכול להתחבר אליו.</translation>
+    </message>
+    <message>
+        <source>Link Cable Server Latency</source>
+        <translation>השהיית שרת כבל הקישור</translation>
+    </message>
+    <message>
+        <source>%1 µs</source>
+        <translation>%1 מיקרו־שניות</translation>
+    </message>
+    <message>
+        <source>How long data takes to cross the cable. Increase it if emulation slows down while connected over a network. Higher values can lower the frame rate of some games, so games which are known to need a lower value will use that instead. Only the server&apos;s setting is used, and it can be changed while connected.</source>
+        <translation>הזמן שנדרש לנתונים לעבור בכבל. אם האמולציה מאטה בזמן חיבור דרך הרשת, יש להעלות את הערך. ערכים גבוהים עלולים להפחית את קצב הפריימים במשחקים מסוימים. משחקים שידוע כי הם זקוקים לערך נמוך יותר ישתמשו בו. רק הגדרת השרת חלה, ואפשר לשנות אותה בזמן החיבור.</translation>
+    </message>
+    <message>
+        <source>Device Type</source>
+        <translation>סוג התקן</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>ללא</translation>
+    </message>
+    <message>
+        <source>Simulates a device plugged into the console&apos;s parallel port. Usually these are flash cartridges, and require some sort of image dump to function.</source>
+        <translation>מדמה התקן המחובר ליציאה המקבילית של הקונסולה. בדרך כלל מדובר במחסניות הבזק, והן זקוקות לקובץ דמות שנקרא מהמחסנית כדי לפעול.</translation>
+    </message>
+    <message>
+        <source>Image Path</source>
+        <translation>נתיב לקובץ דמות</translation>
+    </message>
+    <message>
+        <source>Empty</source>
+        <translation>ריק</translation>
+    </message>
+    <message>
+        <source>Sets the path to the image used for flash cartridges.</source>
+        <translation>קובע את הנתיב לקובץ הדמות המשמש למחסניות הבזק.</translation>
+    </message>
+    <message>
+        <source>Checked</source>
+        <translation>מסומן</translation>
+    </message>
+    <message>
+        <source>Simulates the position of the switch on the cartridge. Most cartridges require the switch to be on for it to activate on startup.</source>
+        <translation>מדמה את מצב המתג שעל המחסנית. ברוב המחסניות המתג צריך להיות במצב מופעל כדי שהמחסנית תפעל בעת האתחול.</translation>
+    </message>
+    <message>
+        <source>Unchecked</source>
+        <translation>לא מסומן</translation>
+    </message>
+    <message>
+        <source>Stores any images made to the cartridge&apos;s flash storage back to the host&apos;s file system. &lt;strong&gt;This will overwrite your cartridge dump,&lt;/strong&gt; you should ensure you have a backup first.</source>
+        <translation>שומר שינויים בזיכרון ההבזק של המחסנית במערכת הקבצים של המחשב המארח. &lt;strong&gt;פעולה זו תדרוס את קובץ הדמות של המחסנית.&lt;/strong&gt; יש ליצור עותק גיבוי לפני כן.</translation>
+    </message>
+    <message>
+        <source>Select PIO Image</source>
+        <translation>בחירת דמות PIO</translation>
+    </message>
+</context>
+<context>
     <name>LogWidget</name>
     <message>
         <source>Dropped %1 log messages, please use file or system console logging.
@@ -22054,6 +22179,22 @@ Shift-click to set multiple bindings.</source>
         <translation>מגדיר אפשרויות מתקדמות ליישום.</translation>
     </message>
     <message>
+        <source>Connects the serial port to another instance of DuckStation.</source>
+        <translation>מחבר את היציאה הטורית למופע אחר של DuckStation.</translation>
+    </message>
+    <message>
+        <source>&amp;Link Cable</source>
+        <translation>כב&amp;ל קישור</translation>
+    </message>
+    <message>
+        <source>Link &amp;&amp; E&amp;xpansion</source>
+        <translation>קישור &amp;&amp; הרחבה (&amp;X)</translation>
+    </message>
+    <message>
+        <source>Configures devices connected to the console&apos;s expansion ports.</source>
+        <translation>מגדיר התקנים המחוברים ליציאות ההרחבה של הקונסולה.</translation>
+    </message>
+    <message>
         <source>&amp;Folders</source>
         <translation>&amp;תיקיות</translation>
     </message>
@@ -22092,6 +22233,10 @@ Shift-click to set multiple bindings.</source>
     <message>
         <source>Dump SPU Voices (Media Capture)</source>
         <translation>ייצוא ערוצי קול של SPU (לכידת מדיה)</translation>
+    </message>
+    <message>
+        <source>Show SIO State</source>
+        <translation>הצגת מצב SIO</translation>
     </message>
     <message>
         <source>Takes a screenshot of the current content.</source>
@@ -22260,6 +22405,38 @@ Shift-click to set multiple bindings.</source>
     <message>
         <source>Invalidates the cache of available replacement textures.</source>
         <translation>מבטל את תוקף מטמון הטקסטורות החלופיות הזמינות.</translation>
+    </message>
+    <message>
+        <source>Start &amp;Server</source>
+        <translation>הפעלת &amp;שרת</translation>
+    </message>
+    <message>
+        <source>Waits for another instance to connect, using the address and port from the settings.</source>
+        <translation>ממתין לחיבור ממופע אחר בכתובת וביציאה שנקבעו בהגדרות.</translation>
+    </message>
+    <message>
+        <source>&amp;Connect to Server...</source>
+        <translation>ה&amp;תחברות לשרת...</translation>
+    </message>
+    <message>
+        <source>Connects to another instance which has started a server.</source>
+        <translation>מתחבר למופע אחר שהפעיל שרת.</translation>
+    </message>
+    <message>
+        <source>Start &amp;Raw TCP Server</source>
+        <translation>הפעלת שרת TCP &amp;גולמי</translation>
+    </message>
+    <message>
+        <source>Connects the serial port to a terminal program, using the address and port from the settings.</source>
+        <translation>מחבר את היציאה הטורית לתוכנת מסוף באמצעות הכתובת והיציאה שבהגדרות.</translation>
+    </message>
+    <message>
+        <source>&amp;Disconnect</source>
+        <translation>&amp;ניתוק</translation>
+    </message>
+    <message>
+        <source>Ends the current link cable session.</source>
+        <translation>מסיים את החיבור הנוכחי בכבל הקישור.</translation>
     </message>
     <message>
         <source>Saves the emulated GPU commands to a file that can be later replayed.</source>
@@ -22900,6 +23077,18 @@ Do you want to delete the save state and boot the game anyway?</source>
     <message>
         <source>Media Capture</source>
         <translation>לכידת מדיה</translation>
+    </message>
+    <message>
+        <source>Connect Link Cable</source>
+        <translation>חיבור כבל קישור</translation>
+    </message>
+    <message>
+        <source>Server address and port:</source>
+        <translation>כתובת השרת ומספר היציאה:</translation>
+    </message>
+    <message>
+        <source>&apos;%1&apos; is not a valid address.</source>
+        <translation>„%1” אינה כתובת תקינה.</translation>
     </message>
     <message>
         <source>Copy Error</source>
@@ -24659,6 +24848,10 @@ Error: {1}</source>
         <translation>הצג קלט בקר</translation>
     </message>
     <message>
+        <source>Show SIO Statistics</source>
+        <translation>הצגת סטטיסטיקות SIO</translation>
+    </message>
+    <message>
         <source>Show Settings</source>
         <translation>הצג הגדרות</translation>
     </message>
@@ -24769,6 +24962,10 @@ Error: {1}</source>
     <message>
         <source>Shows information about input and audio latency in the top-right corner of the display.</source>
         <translation>מציג מידע על השהיית הקלט והשמע בפינה הימנית העליונה של התצוגה.</translation>
+    </message>
+    <message>
+        <source>Shows serial port transfer rates in the top-right corner of the display. Link cable connections also show the emulated latency and time spent waiting for the other system.</source>
+        <translation>מציג את קצבי ההעברה של היציאה הטורית בפינה הימנית העליונה של התצוגה. בחיבור בכבל קישור מוצגים גם ההשהיה המדומה וזמן ההמתנה למערכת השנייה.</translation>
     </message>
     <message>
         <source>Shows the history of frame rendering times as a graph in the top-right corner of the display.</source>
@@ -25695,6 +25892,111 @@ Would you like to update the shortcut to point to the current location?</source>
     <message>
         <source>SDL-{0}/{1}{2}{3}</source>
         <translation>SDL-{0}/{1}{2}{3}</translation>
+    </message>
+</context>
+<context>
+    <name>SIO</name>
+    <message>
+        <source>The system was reset.</source>
+        <translation>המערכת הופעלה מחדש.</translation>
+    </message>
+    <message>
+        <source>The connection was closed.</source>
+        <translation>החיבור נסגר.</translation>
+    </message>
+    <message>
+        <source>A save state was loaded.</source>
+        <translation>נטען מצב משחק שמור.</translation>
+    </message>
+    <message>
+        <source>Raw TCP Server Failed</source>
+        <translation>הפעלת שרת TCP גולמי נכשלה</translation>
+    </message>
+    <message>
+        <source>Link Cable Setup Failed</source>
+        <translation>הגדרת כבל הקישור נכשלה</translation>
+    </message>
+    <message>
+        <source>Raw TCP Server Started</source>
+        <translation>שרת TCP גולמי הופעל</translation>
+    </message>
+    <message>
+        <source>Link Cable Server Started</source>
+        <translation>שרת כבל הקישור הופעל</translation>
+    </message>
+    <message>
+        <source>Waiting for a connection on {}:{}.</source>
+        <translation>ממתין לחיבור בכתובת {}:{}.</translation>
+    </message>
+    <message>
+        <source>Connecting Link Cable</source>
+        <translation>מתבצע חיבור בכבל קישור</translation>
+    </message>
+    <message>
+        <source>Connecting to {}:{}...</source>
+        <translation>מתבצע חיבור אל {}:{}...</translation>
+    </message>
+    <message>
+        <source>Link Cable Connected</source>
+        <translation>כבל הקישור מחובר</translation>
+    </message>
+    <message>
+        <source>{} µs latency</source>
+        <translation>השהיה של {} מיקרו־שניות</translation>
+    </message>
+    <message>
+        <source>Link Cable Disconnected</source>
+        <translation>כבל הקישור נותק</translation>
+    </message>
+    <message>
+        <source>Raw TCP Client Disconnected</source>
+        <translation>לקוח TCP גולמי נותק</translation>
+    </message>
+    <message>
+        <source>Link Cable Connection Failed</source>
+        <translation>החיבור בכבל הקישור נכשל</translation>
+    </message>
+    <message>
+        <source>Could not connect to {}:{}, still trying.
+{}</source>
+        <translation>לא ניתן להתחבר אל {}:{}. מתבצע ניסיון נוסף.
+{}</translation>
+    </message>
+    <message>
+        <source>Raw TCP Client Connected</source>
+        <translation>לקוח TCP גולמי התחבר</translation>
+    </message>
+    <message>
+        <source>The serial port is now connected to the client.</source>
+        <translation>היציאה הטורית מחוברת כעת ללקוח.</translation>
+    </message>
+    <message>
+        <source>The client closed the connection.</source>
+        <translation>הלקוח סגר את החיבור.</translation>
+    </message>
+    <message>
+        <source>Link Cable Error</source>
+        <translation>שגיאה בכבל הקישור</translation>
+    </message>
+    <message>
+        <source>Unexpected data received, is the other player using the same version?</source>
+        <translation>התקבלו נתונים בלתי צפויים. האם השחקן השני משתמש באותה גרסה?</translation>
+    </message>
+    <message>
+        <source>Too much data was received.</source>
+        <translation>התקבלו יותר מדי נתונים.</translation>
+    </message>
+    <message>
+        <source>The connection to the other player was lost.</source>
+        <translation>החיבור לשחקן השני אבד.</translation>
+    </message>
+    <message>
+        <source>Waiting For Link Cable</source>
+        <translation>בהמתנה למערכת השנייה</translation>
+    </message>
+    <message>
+        <source>The other player is paused or not responding.</source>
+        <translation>המשחק מושהה אצל השחקן השני או שהוא אינו מגיב.</translation>
     </message>
 </context>
 <context>
@@ -26794,6 +27096,36 @@ Do you want to create this directory?</source>
         <translation>מחסנית Xplorer/Xploder</translation>
     </message>
     <message>
+        <source>On Demand</source>
+        <comment>SIOLinkMode</comment>
+        <translation>לפי דרישה</translation>
+    </message>
+    <message>
+        <source>Loopback Plug</source>
+        <comment>SIOLinkMode</comment>
+        <translation>תקע לולאה חוזרת</translation>
+    </message>
+    <message>
+        <source>TTY Console</source>
+        <comment>SIOLinkMode</comment>
+        <translation>מסוף TTY</translation>
+    </message>
+    <message>
+        <source>Link Cable (Server)</source>
+        <comment>SIOLinkMode</comment>
+        <translation>כבל קישור (שרת)</translation>
+    </message>
+    <message>
+        <source>Link Cable (Client)</source>
+        <comment>SIOLinkMode</comment>
+        <translation>כבל קישור (לקוח)</translation>
+    </message>
+    <message>
+        <source>Raw TCP Server</source>
+        <comment>SIOLinkMode</comment>
+        <translation>שרת TCP גולמי</translation>
+    </message>
+    <message>
         <source>Null (No Output)</source>
         <comment>AudioBackend</comment>
         <translation>Null (ללא פלט)</translation>
@@ -26910,10 +27242,6 @@ Do you want to create this directory?</source>
         <translation>BIOS</translation>
     </message>
     <message>
-        <source>&lt;strong&gt;BIOS Settings&lt;/strong&gt;&lt;hr&gt;These options control which BIOS and expansion port is used.&lt;br&gt;&lt;br&gt;Mouse over an option for additional information, and Shift+Wheel to scroll this panel.</source>
-        <translation>&lt;strong&gt;הגדרות BIOS&lt;/strong&gt;&lt;hr&gt;אפשרויות אלה קובעות באיזה BIOS ובאיזה התקן ביציאת ההרחבה ייעשה שימוש.&lt;br&gt;&lt;br&gt;יש להעביר את הסמן מעל אפשרות לקבלת מידע נוסף. כדי לגלול בחלונית זו, יש להחזיק Shift ולהשתמש בגלגלת העכבר.</translation>
-    </message>
-    <message>
         <source>&lt;strong&gt;Console Settings&lt;/strong&gt;&lt;hr&gt;These options determine the configuration of the simulated console.&lt;br&gt;&lt;br&gt;Mouse over an option for additional information, and Shift+Wheel to scroll this panel.</source>
         <translation>&lt;strong&gt;הגדרות קונסולה&lt;/strong&gt;&lt;hr&gt;אפשרויות אלה קובעות את תצורת הקונסולה המדומה.&lt;br&gt;&lt;br&gt;העבר את העכבר מעל אפשרות לקבלת מידע נוסף, והשתמש ב-Shift+Wheel כדי לגלול בחלונית זו.</translation>
     </message>
@@ -26969,6 +27297,14 @@ Do you want to create this directory?</source>
     <message>
         <source>&lt;strong&gt;Capture Settings&lt;/strong&gt;&lt;hr&gt;These options determine how screenshots and videos are captured by the application.</source>
         <translation>&lt;strong&gt;הגדרות לכידה&lt;/strong&gt;&lt;hr&gt;אפשרויות אלה קובעות כיצד היישום לוכד צילומי מסך וסרטונים.</translation>
+    </message>
+    <message>
+        <source>Link &amp; Expansion</source>
+        <translation>קישור והרחבה</translation>
+    </message>
+    <message>
+        <source>&lt;strong&gt;Link &amp;amp; Expansion Settings&lt;/strong&gt;&lt;hr&gt;These options control what is connected to the console&apos;s serial and parallel ports.&lt;br&gt;&lt;br&gt;Mouse over an option for additional information, and Shift+Wheel to scroll this panel.</source>
+        <translation>&lt;strong&gt;הגדרות קישור והרחבה&lt;/strong&gt;&lt;hr&gt;האפשרויות האלה קובעות אילו התקנים מחוברים ליציאה הטורית וליציאה המקבילית של הקונסולה.&lt;br&gt;&lt;br&gt;להצגת מידע נוסף יש להצביע על אפשרות. לגלילה בלוח יש לגלול את גלגל העכבר תוך החזקת Shift.</translation>
     </message>
     <message>
         <source>Folders</source>
@@ -27041,6 +27377,10 @@ Do you want to continue?</source>
     <message>
         <source>&lt;strong&gt;Game List Settings&lt;/strong&gt;&lt;hr&gt;These options control which directories are scanned to populate the game list.&lt;br&gt;&lt;br&gt;Mouse over an option for additional information.</source>
         <translation>&lt;strong&gt;הגדרות רשימת המשחקים&lt;/strong&gt;&lt;hr&gt;אפשרויות אלה קובעות אילו תיקיות ייסרקו כדי למלא את רשימת המשחקים.&lt;br&gt;&lt;br&gt;העבירו את הסמן מעל אפשרות לקבלת מידע נוסף.</translation>
+    </message>
+    <message>
+        <source>&lt;strong&gt;BIOS Settings&lt;/strong&gt;&lt;hr&gt;These options control which BIOS image is used.&lt;br&gt;&lt;br&gt;Mouse over an option for additional information, and Shift+Wheel to scroll this panel.</source>
+        <translation>&lt;strong&gt;הגדרות BIOS&lt;/strong&gt;&lt;hr&gt;האפשרויות האלה קובעות באיזו דמות BIOS להשתמש.&lt;br&gt;&lt;br&gt;להצגת מידע נוסף יש להצביע על אפשרות. לגלילה בלוח יש לגלול את גלגל העכבר תוך החזקת Shift.</translation>
     </message>
     <message>
         <source>Emulation</source>

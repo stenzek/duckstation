@@ -2130,6 +2130,29 @@ Current Binding: %s</source>
         <translation>하위 폴더를 검색하지 않습니다.</translation>
     </message>
     <message>
+        <source>This device has no file picker. Do you want to use local storage for your games instead?</source>
+        <comment>game_folders_no_picker</comment>
+        <translation>이 기기에는 파일 선택기가 없습니다. 대신 로컬 저장소에 게임을 저장하시겠습니까?</translation>
+    </message>
+    <message>
+        <source>Use a file manager to copy your games to this folder, then choose Scan For New Games from the menu:
+
+%s
+
+These files are deleted if DuckStation is uninstalled.</source>
+        <comment>game_folders_copy_to_local_storage</comment>
+        <translation>파일 관리자로 게임을 이 폴더에 복사한 다음 메뉴에서 ‘새로운 게임 찾기’를 선택하세요.
+
+%s
+
+DuckStation을 제거하면 이 파일이 삭제됩니다.</translation>
+    </message>
+    <message>
+        <source>This device has no file picker.</source>
+        <comment>no_file_picker</comment>
+        <translation>이 기기에는 파일 선택기가 없습니다.</translation>
+    </message>
+    <message>
         <source>Back</source>
         <comment>game_folders_back</comment>
         <translation>뒤로</translation>
@@ -2158,6 +2181,36 @@ Current Binding: %s</source>
         <source>No game folders have been added. Tap the + button to add a folder containing your games.</source>
         <comment>game_folders_empty</comment>
         <translation>추가된 게임 폴더가 없습니다. + 버튼을 눌러 게임이 들어 있는 폴더를 추가하세요.</translation>
+    </message>
+    <message>
+        <source>Local Storage</source>
+        <comment>game_folders_tab_local_storage</comment>
+        <translation>로컬 저장소</translation>
+    </message>
+    <message>
+        <source>Local storage is for devices that do not support selecting game folders through the system file picker (Storage Access Framework). Games can be copied here with Add Files, or placed in this folder with a file manager or over USB. The folder is created when scanning is turned on. These files are deleted if DuckStation is uninstalled.</source>
+        <comment>local_game_storage_message</comment>
+        <translation>로컬 저장소는 시스템 파일 선택기(저장소 액세스 프레임워크)로 게임 폴더를 선택할 수 없는 기기에서 사용합니다. ‘파일 추가’를 사용해 게임을 복사하거나 파일 관리자 또는 USB를 통해 이 폴더에 넣을 수 있습니다. 검색을 켜면 폴더가 생성됩니다. DuckStation을 제거하면 이 파일이 삭제됩니다.</translation>
+    </message>
+    <message>
+        <source>Scan Local Storage</source>
+        <comment>local_game_storage_scan</comment>
+        <translation>로컬 저장소 검색</translation>
+    </message>
+    <message>
+        <source>Copies the selected files into local storage. Select a disc image&apos;s .cue file together with its .bin files.</source>
+        <comment>local_game_storage_add_files_summary</comment>
+        <translation>선택한 파일을 로컬 저장소에 복사합니다. 디스크 이미지의 .cue 파일과 해당 .bin 파일을 함께 선택하세요.</translation>
+    </message>
+    <message>
+        <source>No files are in local storage.</source>
+        <comment>local_game_storage_empty</comment>
+        <translation>로컬 저장소에 파일이 없습니다.</translation>
+    </message>
+    <message>
+        <source>%s already exists in local storage. Do you want to overwrite it?</source>
+        <comment>local_game_storage_overwrite_confirm</comment>
+        <translation>로컬 저장소에 %s 파일이 이미 있습니다. 덮어쓰시겠습니까?</translation>
     </message>
     <message>
         <source>Global Settings</source>
@@ -4129,21 +4182,6 @@ Your touchscreen controller layout was also converted, but the new controller is
         <translation>제외된 경로에서 제거</translation>
     </message>
     <message>
-        <source>Local Game Storage</source>
-        <comment>game_folders_tab_local_storage</comment>
-        <translation>로컬 게임 저장소</translation>
-    </message>
-    <message>
-        <source>Local game storage is for devices that do not support selecting game folders through the system file picker (Storage Access Framework). Games can be copied here with Add Files, or placed in this folder with a file manager or over USB.</source>
-        <comment>local_game_storage_message</comment>
-        <translation>로컬 게임 저장소는 시스템 파일 선택기(Storage Access Framework)로 게임 폴더를 선택할 수 없는 기기를 위한 공간입니다. &apos;파일 추가&apos;로 게임을 이곳에 복사하거나, 파일 관리자 또는 USB를 통해 이 폴더에 게임을 넣을 수 있습니다.</translation>
-    </message>
-    <message>
-        <source>Scan Local Game Storage</source>
-        <comment>local_game_storage_scan</comment>
-        <translation>로컬 게임 저장소 검색</translation>
-    </message>
-    <message>
         <source>Searches this folder and its subfolders for games.</source>
         <comment>local_game_storage_scan_summary</comment>
         <translation>이 폴더와 하위 폴더에서 게임을 검색합니다.</translation>
@@ -4159,29 +4197,14 @@ Your touchscreen controller layout was also converted, but the new controller is
         <translation>파일 추가</translation>
     </message>
     <message>
-        <source>Copies the selected files into local game storage. Select a disc image&apos;s .cue file together with its .bin files.</source>
-        <comment>local_game_storage_add_files_summary</comment>
-        <translation>선택한 파일을 로컬 게임 저장소에 복사합니다. 디스크 이미지의 .cue 파일과 해당 .bin 파일을 함께 선택하세요.</translation>
-    </message>
-    <message>
         <source>Files</source>
         <comment>local_game_storage_files</comment>
         <translation>파일</translation>
     </message>
     <message>
-        <source>No files are in local game storage.</source>
-        <comment>local_game_storage_empty</comment>
-        <translation>로컬 게임 저장소에 파일이 없습니다.</translation>
-    </message>
-    <message>
         <source>Copying %1$s (%2$d of %3$d)…</source>
         <comment>local_game_storage_copying</comment>
         <translation>%1$s 복사 중(%3$d개 중 %2$d개)…</translation>
-    </message>
-    <message>
-        <source>%s already exists in local game storage. Do you want to overwrite it?</source>
-        <comment>local_game_storage_overwrite_confirm</comment>
-        <translation>로컬 게임 저장소에 %s 파일이 이미 있습니다. 덮어쓰시겠습니까?</translation>
     </message>
     <message>
         <source>More file actions</source>
@@ -4242,6 +4265,16 @@ Your touchscreen controller layout was also converted, but the new controller is
         <source>Shows the title of each game below its cover in the grid view.</source>
         <comment>settings_summary_show_grid_captions</comment>
         <translation>격자 보기에서 각 게임의 커버 아래에 타이틀을 표시합니다.</translation>
+    </message>
+    <message>
+        <source>Show Start File Button</source>
+        <comment>settings_show_start_file_button</comment>
+        <translation>‘파일 시작’ 버튼 표시</translation>
+    </message>
+    <message>
+        <source>Shows a floating button over the game list for starting a file. Start File is always available in the menu.</source>
+        <comment>settings_summary_show_start_file_button</comment>
+        <translation>파일을 실행할 수 있는 플로팅 버튼을 게임 목록 위에 겹쳐 표시합니다. 메뉴에서는 언제든지 ‘파일 시작’을 선택할 수 있습니다.</translation>
     </message>
     <message>
         <source>Show Localized Titles</source>
@@ -6838,6 +6871,32 @@ bin 형식의 멀티트랙 게임을 시작하려면 큐 시트(.cue)가 필요�
         <translation>렌더러, 해상도, 화면 및 스크린샷</translation>
     </message>
     <message>
+        <source>Games kept in local storage</source>
+        <comment>game_folders_tab_local_storage_summary</comment>
+        <translation>로컬 저장소에 보관된 게임</translation>
+    </message>
+    <message>
+        <source>This device has no file picker. To add a BIOS image, make sure Use Local Storage is turned on in the BIOS settings, then use a file manager to copy the image to:
+
+%s</source>
+        <comment>bios_no_picker</comment>
+        <translation>이 기기에는 파일 선택기가 없습니다. BIOS 이미지를 추가하려면 BIOS 설정에서 ‘로컬 저장소 사용’을 켠 후 파일 관리자로 이미지를 다음 위치에 복사하세요.
+
+%s</translation>
+    </message>
+    <message>
+        <source>Use Local Storage</source>
+        <comment>bios_use_local_storage</comment>
+        <translation>로컬 저장소 사용</translation>
+    </message>
+    <message>
+        <source>Keeps BIOS images in local storage, which file managers can access. These files are deleted if DuckStation is uninstalled.
+%s</source>
+        <comment>bios_use_local_storage_summary</comment>
+        <translation>파일 관리자로 접근할 수 있는 로컬 저장소에 BIOS 이미지를 보관합니다. DuckStation을 제거하면 이 파일이 삭제됩니다.
+%s</translation>
+    </message>
+    <message>
         <source>Frame Rate</source>
         <comment>settings_frame_rate</comment>
         <translation>프레임 속도</translation>
@@ -7634,11 +7693,6 @@ ${serial}: 게임 일련번호.</translation>
         <source>Paths left out of the game list</source>
         <comment>game_folders_tab_excluded_summary</comment>
         <translation>게임 목록에서 제외할 경로</translation>
-    </message>
-    <message>
-        <source>Games stored in the app&apos;s own storage</source>
-        <comment>game_folders_tab_local_storage_summary</comment>
-        <translation>앱 전용 저장소에 저장된 게임</translation>
     </message>
     <message>
         <source>Install BIOS</source>
@@ -9479,10 +9533,6 @@ You can manually update DuckStation by re-downloading the latest release. Do you
         <translation>게임 시작 시 SPU 초기화</translation>
     </message>
     <message>
-        <source>Parallel Port</source>
-        <translation>병렬 포트</translation>
-    </message>
-    <message>
         <source>Install BIOS</source>
         <translation>BIOS 설치</translation>
     </message>
@@ -9495,28 +9545,8 @@ You can manually update DuckStation by re-downloading the latest release. Do you
         <translation>추가 옵션</translation>
     </message>
     <message>
-        <source>Device Type:</source>
-        <translation>장치 유형 :</translation>
-    </message>
-    <message>
-        <source>Image Path:</source>
-        <translation>이미지 경로 :</translation>
-    </message>
-    <message>
-        <source>Cartridge Switch On</source>
-        <translation>카트리지 스위치 켬</translation>
-    </message>
-    <message>
-        <source>Allow Image Writes</source>
-        <translation>이미지 쓰기 허용</translation>
-    </message>
-    <message>
         <source>Logs BIOS calls to printf(). Not all games contain debugging messages.</source>
         <translation>printf()에 대한 바이오스 호출을 기록합니다. 모든 게임에 디버깅 메시지가 포함되는 것은 아닙니다.</translation>
-    </message>
-    <message>
-        <source>Device Type</source>
-        <translation>장치 유형</translation>
     </message>
     <message>
         <source>Refreshes the list of BIOS images that can be selected.</source>
@@ -9525,38 +9555,6 @@ You can manually update DuckStation by re-downloading the latest release. Do you
     <message>
         <source>Installs a new BIOS image into the emulator&apos;s BIOS directory.</source>
         <translation>에뮬레이터의 BIOS 디렉터리에 새 BIOS 이미지를 설치합니다.</translation>
-    </message>
-    <message>
-        <source>None</source>
-        <translation>없음</translation>
-    </message>
-    <message>
-        <source>Simulates a device plugged into the console&apos;s parallel port. Usually these are flash cartridges, and require some sort of image dump to function.</source>
-        <translation>콘솔의 병렬 포트에 연결되어 있는 장치를 시뮬레이션합니다. 일반적으로 이러한 카트리지는 플래시 카트리지이며 작동하려면 일종의 이미지 덤프가 필요합니다.</translation>
-    </message>
-    <message>
-        <source>Image Path</source>
-        <translation>이미지 경로</translation>
-    </message>
-    <message>
-        <source>Empty</source>
-        <translation>비어 있음</translation>
-    </message>
-    <message>
-        <source>Sets the path to the image used for flash cartridges.</source>
-        <translation>플래시 카트리지에 사용되는 이미지의 경로를 설정합니다.</translation>
-    </message>
-    <message>
-        <source>Checked</source>
-        <translation>선택됨</translation>
-    </message>
-    <message>
-        <source>Simulates the position of the switch on the cartridge. Most cartridges require the switch to be on for it to activate on startup.</source>
-        <translation>카트리지의 스위치 위치를 시뮬레이션합니다. 대부분의 카트리지는 시작 시, 활성화하려면 스위치가 켜져 있어야 합니다.</translation>
-    </message>
-    <message>
-        <source>Stores any images made to the cartridge&apos;s flash storage back to the host&apos;s file system. &lt;strong&gt;This will overwrite your cartridge dump,&lt;/strong&gt; you should ensure you have a backup first.</source>
-        <translation>카트리지의 플래시 스토리지에 저장된 모든 이미지를 호스트의 파일 시스템에 저장합니다. &lt;strong&gt;카트리지 덤프를 덮어쓰게 되므로&lt;/strong&gt; 먼저 백업이 있는지 확인해야 합니다.</translation>
     </message>
     <message>
         <source>Select BIOS Directory</source>
@@ -9601,10 +9599,6 @@ You can manually update DuckStation by re-downloading the latest release. Do you
     <message>
         <source>%1 (Missing)</source>
         <translation>%1 (없음)</translation>
-    </message>
-    <message>
-        <source>Select PIO Image</source>
-        <translation>PIO 이미지 선택</translation>
     </message>
     <message>
         <source>Unchecked</source>
@@ -12633,10 +12627,6 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
         <translation>공유 메모리 내보내기</translation>
     </message>
     <message>
-        <source>Redirect SIO to TTY</source>
-        <translation>SIO를 TTY로 재지정</translation>
-    </message>
-    <message>
         <source>Enable PCDrv</source>
         <translation>PCDrv 활성화</translation>
     </message>
@@ -14614,6 +14604,10 @@ Please check your username and password, and try again.</source>
         <translation>주변 표시</translation>
     </message>
     <message>
+        <source>Show SIO Statistics</source>
+        <translation>SIO 통계 표시</translation>
+    </message>
+    <message>
         <source>Shows a background image or shader when a game isn&apos;t running. Backgrounds are located in resources/fullscreenui/backgrounds in the data directory.</source>
         <translation>게임이 실행되고 있지 않을 때, 배경 이미지 또는 셰이더를 표시합니다. 배경은 데이터 디렉터리의 resources/fullscreenui/backgrounds에 있습니다.</translation>
     </message>
@@ -14632,6 +14626,10 @@ Please check your username and password, and try again.</source>
     <message>
         <source>Shows on-screen-display messages when events occur. Errors and warnings are still displayed regardless of this setting.</source>
         <translation>이벤트가 발생할 때 화면 표시 메시지를 보여 줍니다. 오류와 경고는 이 설정과 관계없이 계속 표시됩니다.</translation>
+    </message>
+    <message>
+        <source>Shows serial port transfer rates in the top-right corner of the display. Link cable connections also show the emulated latency and time spent waiting for the other system.</source>
+        <translation>화면 오른쪽 위에 직렬 포트 전송 속도를 표시합니다. 링크 케이블로 연결한 경우 에뮬레이션된 지연 시간과 상대 시스템을 기다린 시간도 표시합니다.</translation>
     </message>
     <message>
         <source>Shows the host&apos;s CPU usage of each system thread in the top-right corner of the display.</source>
@@ -18111,6 +18109,10 @@ Are you sure you want to continue?</source>
         <translation>PGXP 심도 바이어스</translation>
     </message>
     <message>
+        <source>Link Cable Maximum Latency</source>
+        <translation>링크 케이블 최대 지연 시간</translation>
+    </message>
+    <message>
         <source>Verifying Image</source>
         <translation>이미지 검증 중</translation>
     </message>
@@ -18772,14 +18774,6 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>활성화하면 비디오 RAM 용량이 늘어납니다.</translation>
     </message>
     <message>
-        <source>%1% Overclock</source>
-        <translation>%1%로 오버클럭</translation>
-    </message>
-    <message>
-        <source>Overclocks the emulated CPU when enabled, unless an overclock is already set.</source>
-        <translation>활성화하면 에뮬레이션되는 CPU를 오버클럭합니다. 이미 오버클럭이 설정되어 있으면 기존 설정을 유지합니다.</translation>
-    </message>
-    <message>
         <source>Enables PGXP Projection Precision</source>
         <translation>PGXP 투영 정밀도 유지 활성화</translation>
     </message>
@@ -18842,6 +18836,14 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <source>This patch is enabled automatically when it is needed.</source>
         <translation>이 패치는 필요할 때 자동으로 활성화됩니다.</translation>
+    </message>
+    <message>
+        <source>At Least %1% Overclock</source>
+        <translation>CPU 클럭 최소 %1%</translation>
+    </message>
+    <message>
+        <source>Overclocks the emulated CPU when enabled. Your settings or other patches can raise it further.</source>
+        <translation>활성화하면 에뮬레이션되는 CPU를 오버클럭합니다. 설정이나 다른 패치로 클럭을 더 높일 수 있습니다.</translation>
     </message>
     <message>
         <source>No description provided.</source>
@@ -21512,6 +21514,129 @@ Shift 키를 누른 채 클릭하면 여러 할당을 설정할 수 있습니다
     </message>
 </context>
 <context>
+    <name>LinkExpansionSettingsWidget</name>
+    <message>
+        <source>Serial Port</source>
+        <translation>직렬 포트</translation>
+    </message>
+    <message>
+        <source>Device Type:</source>
+        <translation>장치 유형:</translation>
+    </message>
+    <message>
+        <source>Address:</source>
+        <translation>주소:</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>포트:</translation>
+    </message>
+    <message>
+        <source>Server Latency:</source>
+        <translation>서버 지연 시간:</translation>
+    </message>
+    <message>
+        <source>Parallel Port</source>
+        <translation>병렬 포트</translation>
+    </message>
+    <message>
+        <source>Image Path:</source>
+        <translation>이미지 경로:</translation>
+    </message>
+    <message>
+        <source>Browse...</source>
+        <translation>찾아보기...</translation>
+    </message>
+    <message>
+        <source>Cartridge Switch On</source>
+        <translation>카트리지 스위치 켜기</translation>
+    </message>
+    <message>
+        <source>Allow Image Writes</source>
+        <translation>이미지 쓰기 허용</translation>
+    </message>
+    <message>
+        <source>%1 µs (Default)</source>
+        <translation>%1 µs (기본값)</translation>
+    </message>
+    <message>
+        <source>Serial Port Device Type</source>
+        <translation>직렬 포트 장치 유형</translation>
+    </message>
+    <message>
+        <source>On Demand</source>
+        <translation>필요할 때 연결</translation>
+    </message>
+    <message>
+        <source>Connects a link cable to another instance of DuckStation for two-player games, with this instance as either the server or the client. On Demand leaves the port unconnected until a session is started from the Tools menu. The loopback plug connects the port to itself, which is only useful for testing. TTY Console writes any text sent to the port to the log. Raw TCP Server connects the port to any program which can open a TCP connection, such as a terminal.</source>
+        <translation>두 사람이 함께 플레이할 수 있도록 다른 DuckStation 인스턴스와 링크 케이블로 연결합니다. 이 인스턴스는 서버 또는 클라이언트로 동작합니다. ‘필요할 때 연결’에서는 도구 메뉴에서 세션을 시작할 때까지 포트가 연결되지 않습니다. 루프백 플러그는 같은 포트의 출력을 입력으로 되돌리며 테스트에만 사용합니다. TTY 콘솔은 포트로 전송된 텍스트를 로그에 기록합니다. 원시 TCP 서버는 터미널 등 TCP 연결을 열 수 있는 모든 프로그램에 포트를 연결합니다.</translation>
+    </message>
+    <message>
+        <source>Serial Port Address</source>
+        <translation>직렬 포트 주소</translation>
+    </message>
+    <message>
+        <source>The address the server listens on, or the client connects to. There is no password, so anyone who can reach the server&apos;s address can connect to it.</source>
+        <translation>서버가 연결을 기다리거나 클라이언트가 접속할 주소입니다. 암호가 없으므로 서버 주소에 접근할 수 있는 사람은 누구나 연결할 수 있습니다.</translation>
+    </message>
+    <message>
+        <source>Link Cable Server Latency</source>
+        <translation>링크 케이블 서버 지연 시간</translation>
+    </message>
+    <message>
+        <source>%1 µs</source>
+        <translation>%1 µs</translation>
+    </message>
+    <message>
+        <source>How long data takes to cross the cable. Increase it if emulation slows down while connected over a network. Higher values can lower the frame rate of some games, so games which are known to need a lower value will use that instead. Only the server&apos;s setting is used, and it can be changed while connected.</source>
+        <translation>데이터가 케이블을 통과하는 데 걸리는 시간입니다. 네트워크로 연결했을 때 에뮬레이션이 느려지면 값을 높이세요. 값이 높으면 일부 게임의 프레임 속도가 낮아질 수 있으므로 더 낮은 값이 필요한 것으로 알려진 게임에는 낮은 값이 적용됩니다. 서버 설정만 사용되며 연결 중에도 변경할 수 있습니다.</translation>
+    </message>
+    <message>
+        <source>Device Type</source>
+        <translation>장치 유형</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>없음</translation>
+    </message>
+    <message>
+        <source>Simulates a device plugged into the console&apos;s parallel port. Usually these are flash cartridges, and require some sort of image dump to function.</source>
+        <translation>콘솔의 병렬 포트에 연결된 장치를 에뮬레이션합니다. 이런 장치는 대개 플래시 카트리지이며, 작동하려면 카트리지에서 추출한 이미지가 필요합니다.</translation>
+    </message>
+    <message>
+        <source>Image Path</source>
+        <translation>이미지 경로</translation>
+    </message>
+    <message>
+        <source>Empty</source>
+        <translation>비어 있음</translation>
+    </message>
+    <message>
+        <source>Sets the path to the image used for flash cartridges.</source>
+        <translation>플래시 카트리지에 사용할 이미지의 경로를 설정합니다.</translation>
+    </message>
+    <message>
+        <source>Checked</source>
+        <translation>선택됨</translation>
+    </message>
+    <message>
+        <source>Simulates the position of the switch on the cartridge. Most cartridges require the switch to be on for it to activate on startup.</source>
+        <translation>카트리지 스위치의 위치를 에뮬레이션합니다. 대부분의 카트리지는 시작할 때 활성화되려면 스위치가 켜져 있어야 합니다.</translation>
+    </message>
+    <message>
+        <source>Unchecked</source>
+        <translation>선택 안 됨</translation>
+    </message>
+    <message>
+        <source>Stores any images made to the cartridge&apos;s flash storage back to the host&apos;s file system. &lt;strong&gt;This will overwrite your cartridge dump,&lt;/strong&gt; you should ensure you have a backup first.</source>
+        <translation>카트리지 플래시 메모리의 변경 사항을 호스트 파일 시스템에 저장합니다. &lt;strong&gt;추출한 카트리지 이미지를 덮어씁니다.&lt;/strong&gt; 먼저 백업하세요.</translation>
+    </message>
+    <message>
+        <source>Select PIO Image</source>
+        <translation>PIO 이미지 선택</translation>
+    </message>
+</context>
+<context>
     <name>LogWidget</name>
     <message>
         <source>Dropped %1 log messages, please use file or system console logging.
@@ -21987,6 +22112,22 @@ Shift 키를 누른 채 클릭하면 여러 할당을 설정할 수 있습니다
         <translation>애플리케이션의 고급 옵션을 설정합니다.</translation>
     </message>
     <message>
+        <source>Connects the serial port to another instance of DuckStation.</source>
+        <translation>직렬 포트를 다른 DuckStation 인스턴스에 연결합니다.</translation>
+    </message>
+    <message>
+        <source>&amp;Link Cable</source>
+        <translation>링크 케이블(&amp;L)</translation>
+    </message>
+    <message>
+        <source>Link &amp;&amp; E&amp;xpansion</source>
+        <translation>연결 &amp;&amp; 확장(&amp;X)</translation>
+    </message>
+    <message>
+        <source>Configures devices connected to the console&apos;s expansion ports.</source>
+        <translation>콘솔의 확장 포트에 연결된 장치를 설정합니다.</translation>
+    </message>
+    <message>
         <source>&amp;Folders</source>
         <translation>폴더(&amp;F)</translation>
     </message>
@@ -22025,6 +22166,10 @@ Shift 키를 누른 채 클릭하면 여러 할당을 설정할 수 있습니다
     <message>
         <source>Dump SPU Voices (Media Capture)</source>
         <translation>SPU 보이스 덤프(미디어 캡처)</translation>
+    </message>
+    <message>
+        <source>Show SIO State</source>
+        <translation>SIO 상태 표시</translation>
     </message>
     <message>
         <source>Takes a screenshot of the current content.</source>
@@ -22201,6 +22346,38 @@ Shift 키를 누른 채 클릭하면 여러 할당을 설정할 수 있습니다
     <message>
         <source>Invalidates the cache of available replacement textures.</source>
         <translation>사용 가능한 교체 텍스처의 캐시를 무효화합니다.</translation>
+    </message>
+    <message>
+        <source>Start &amp;Server</source>
+        <translation>서버 시작(&amp;S)</translation>
+    </message>
+    <message>
+        <source>Waits for another instance to connect, using the address and port from the settings.</source>
+        <translation>설정에 지정된 주소와 포트에서 다른 인스턴스의 연결을 기다립니다.</translation>
+    </message>
+    <message>
+        <source>&amp;Connect to Server...</source>
+        <translation>서버에 연결(&amp;C)...</translation>
+    </message>
+    <message>
+        <source>Connects to another instance which has started a server.</source>
+        <translation>서버를 시작한 다른 인스턴스에 연결합니다.</translation>
+    </message>
+    <message>
+        <source>Start &amp;Raw TCP Server</source>
+        <translation>원시 TCP 서버 시작(&amp;R)</translation>
+    </message>
+    <message>
+        <source>Connects the serial port to a terminal program, using the address and port from the settings.</source>
+        <translation>설정에 지정된 주소와 포트로 직렬 포트를 터미널 프로그램에 연결합니다.</translation>
+    </message>
+    <message>
+        <source>&amp;Disconnect</source>
+        <translation>연결 끊기(&amp;D)</translation>
+    </message>
+    <message>
+        <source>Ends the current link cable session.</source>
+        <translation>현재 링크 케이블 세션을 종료합니다.</translation>
     </message>
     <message>
         <source>Saves the emulated GPU commands to a file that can be later replayed.</source>
@@ -22766,6 +22943,18 @@ The saves will not be recoverable.</source>
     <message>
         <source>Media Capture</source>
         <translation>미디어 캡처</translation>
+    </message>
+    <message>
+        <source>Connect Link Cable</source>
+        <translation>링크 케이블 연결</translation>
+    </message>
+    <message>
+        <source>Server address and port:</source>
+        <translation>서버 주소 및 포트:</translation>
+    </message>
+    <message>
+        <source>&apos;%1&apos; is not a valid address.</source>
+        <translation>‘%1’은(는) 올바른 주소가 아닙니다.</translation>
     </message>
     <message>
         <source>Stop Big Picture Mode</source>
@@ -24651,6 +24840,10 @@ Error: {1}</source>
         <translation>컨트롤러 입력 표시</translation>
     </message>
     <message>
+        <source>Show SIO Statistics</source>
+        <translation>SIO 통계 표시</translation>
+    </message>
+    <message>
         <source>Show Settings</source>
         <translation>설정 표시</translation>
     </message>
@@ -24761,6 +24954,10 @@ Error: {1}</source>
     <message>
         <source>Shows information about input and audio latency in the top-right corner of the display.</source>
         <translation>화면 오른쪽 상단에 입력 및 오디오 지연 시간 정보를 표시합니다.</translation>
+    </message>
+    <message>
+        <source>Shows serial port transfer rates in the top-right corner of the display. Link cable connections also show the emulated latency and time spent waiting for the other system.</source>
+        <translation>화면 오른쪽 위에 직렬 포트 전송 속도를 표시합니다. 링크 케이블로 연결한 경우 에뮬레이션된 지연 시간과 상대 시스템을 기다린 시간도 표시합니다.</translation>
     </message>
     <message>
         <source>Shows the history of frame rendering times as a graph in the top-right corner of the display.</source>
@@ -25700,6 +25897,111 @@ Would you like to update the shortcut to point to the current location?</source>
     <message>
         <source>SDL-{0}/{1}{2}{3}</source>
         <translation>SDL-{0}/{1}{2}{3}</translation>
+    </message>
+</context>
+<context>
+    <name>SIO</name>
+    <message>
+        <source>The system was reset.</source>
+        <translation>시스템이 초기화되었습니다.</translation>
+    </message>
+    <message>
+        <source>The connection was closed.</source>
+        <translation>연결이 종료되었습니다.</translation>
+    </message>
+    <message>
+        <source>A save state was loaded.</source>
+        <translation>저장 상태를 불러왔습니다.</translation>
+    </message>
+    <message>
+        <source>Raw TCP Server Failed</source>
+        <translation>원시 TCP 서버 시작 실패</translation>
+    </message>
+    <message>
+        <source>Link Cable Setup Failed</source>
+        <translation>링크 케이블 설정 실패</translation>
+    </message>
+    <message>
+        <source>Raw TCP Server Started</source>
+        <translation>원시 TCP 서버 시작됨</translation>
+    </message>
+    <message>
+        <source>Link Cable Server Started</source>
+        <translation>링크 케이블 서버 시작됨</translation>
+    </message>
+    <message>
+        <source>Waiting for a connection on {}:{}.</source>
+        <translation>{}:{}에서 연결을 기다리는 중입니다.</translation>
+    </message>
+    <message>
+        <source>Connecting Link Cable</source>
+        <translation>링크 케이블 연결 중</translation>
+    </message>
+    <message>
+        <source>Connecting to {}:{}...</source>
+        <translation>{}:{}에 연결하는 중...</translation>
+    </message>
+    <message>
+        <source>Link Cable Connected</source>
+        <translation>링크 케이블 연결됨</translation>
+    </message>
+    <message>
+        <source>{} µs latency</source>
+        <translation>지연 시간 {} µs</translation>
+    </message>
+    <message>
+        <source>Link Cable Disconnected</source>
+        <translation>링크 케이블 연결 끊김</translation>
+    </message>
+    <message>
+        <source>Raw TCP Client Disconnected</source>
+        <translation>원시 TCP 클라이언트 연결 끊김</translation>
+    </message>
+    <message>
+        <source>Link Cable Connection Failed</source>
+        <translation>링크 케이블 연결 실패</translation>
+    </message>
+    <message>
+        <source>Could not connect to {}:{}, still trying.
+{}</source>
+        <translation>{}:{}에 연결하지 못했습니다. 다시 시도하고 있습니다.
+{}</translation>
+    </message>
+    <message>
+        <source>Raw TCP Client Connected</source>
+        <translation>원시 TCP 클라이언트 연결됨</translation>
+    </message>
+    <message>
+        <source>The serial port is now connected to the client.</source>
+        <translation>직렬 포트가 클라이언트에 연결되었습니다.</translation>
+    </message>
+    <message>
+        <source>The client closed the connection.</source>
+        <translation>클라이언트가 연결을 종료했습니다.</translation>
+    </message>
+    <message>
+        <source>Link Cable Error</source>
+        <translation>링크 케이블 오류</translation>
+    </message>
+    <message>
+        <source>Unexpected data received, is the other player using the same version?</source>
+        <translation>예상치 못한 데이터를 받았습니다. 상대 플레이어가 같은 버전을 사용하고 있나요?</translation>
+    </message>
+    <message>
+        <source>Too much data was received.</source>
+        <translation>데이터를 너무 많이 받았습니다.</translation>
+    </message>
+    <message>
+        <source>The connection to the other player was lost.</source>
+        <translation>상대 플레이어와의 연결이 끊겼습니다.</translation>
+    </message>
+    <message>
+        <source>Waiting For Link Cable</source>
+        <translation>상대 시스템 응답 대기 중</translation>
+    </message>
+    <message>
+        <source>The other player is paused or not responding.</source>
+        <translation>상대 플레이어가 일시 정지했거나 응답하지 않습니다.</translation>
     </message>
 </context>
 <context>
@@ -26809,6 +27111,36 @@ Do you want to create this directory?</source>
         <translation>Xplorer/Xploder 카트리지</translation>
     </message>
     <message>
+        <source>On Demand</source>
+        <comment>SIOLinkMode</comment>
+        <translation>필요할 때 연결</translation>
+    </message>
+    <message>
+        <source>Loopback Plug</source>
+        <comment>SIOLinkMode</comment>
+        <translation>루프백 플러그</translation>
+    </message>
+    <message>
+        <source>TTY Console</source>
+        <comment>SIOLinkMode</comment>
+        <translation>TTY 콘솔</translation>
+    </message>
+    <message>
+        <source>Link Cable (Server)</source>
+        <comment>SIOLinkMode</comment>
+        <translation>링크 케이블 (서버)</translation>
+    </message>
+    <message>
+        <source>Link Cable (Client)</source>
+        <comment>SIOLinkMode</comment>
+        <translation>링크 케이블 (클라이언트)</translation>
+    </message>
+    <message>
+        <source>Raw TCP Server</source>
+        <comment>SIOLinkMode</comment>
+        <translation>원시 TCP 서버</translation>
+    </message>
+    <message>
         <source>Null (No Output)</source>
         <comment>AudioBackend</comment>
         <translation>없음(출력 없음)</translation>
@@ -26917,10 +27249,6 @@ Do you want to create this directory?</source>
         <translation>바이오스</translation>
     </message>
     <message>
-        <source>&lt;strong&gt;BIOS Settings&lt;/strong&gt;&lt;hr&gt;These options control which BIOS and expansion port is used.&lt;br&gt;&lt;br&gt;Mouse over an option for additional information, and Shift+Wheel to scroll this panel.</source>
-        <translation>&lt;strong&gt;바이오스 설정&lt;/strong&gt;&lt;hr&gt;이 옵션은 사용할 바이오스 및 확장 포트를 제어합니다.&lt;br&gt;&lt;br&gt;추가 정보를 보려면 옵션 위에 마우스를 올려놓고, 이 패널을 스크롤하려면 Shift 키를 누른 채 마우스 휠을 돌리세요.</translation>
-    </message>
-    <message>
         <source>Console</source>
         <translation>콘솔</translation>
     </message>
@@ -26935,6 +27263,10 @@ Do you want to create this directory?</source>
     <message>
         <source>&lt;strong&gt;Game List Settings&lt;/strong&gt;&lt;hr&gt;These options control which directories are scanned to populate the game list.&lt;br&gt;&lt;br&gt;Mouse over an option for additional information.</source>
         <translation>&lt;strong&gt;게임 목록 설정&lt;/strong&gt;&lt;hr&gt;이 옵션은 게임 목록을 채우기 위해 검색할 디렉터리를 지정합니다.&lt;br&gt;&lt;br&gt;옵션 위에 마우스를 올리면 자세한 정보를 볼 수 있습니다.</translation>
+    </message>
+    <message>
+        <source>&lt;strong&gt;BIOS Settings&lt;/strong&gt;&lt;hr&gt;These options control which BIOS image is used.&lt;br&gt;&lt;br&gt;Mouse over an option for additional information, and Shift+Wheel to scroll this panel.</source>
+        <translation>&lt;strong&gt;BIOS 설정&lt;/strong&gt;&lt;hr&gt;사용할 BIOS 이미지를 설정합니다.&lt;br&gt;&lt;br&gt;옵션 위에 마우스를 올리면 자세한 설명을 볼 수 있습니다. Shift 키를 누른 채 마우스 휠을 굴리면 이 패널을 스크롤할 수 있습니다.</translation>
     </message>
     <message>
         <source>&lt;strong&gt;Emulation Settings&lt;/strong&gt;&lt;hr&gt;These options determine the speed and runahead behavior of the system.&lt;br&gt;&lt;br&gt;Mouse over an option for additional information, and Shift+Wheel to scroll this panel.</source>
@@ -26988,6 +27320,14 @@ Do you want to create this directory?</source>
     <message>
         <source>&lt;strong&gt;Capture Settings&lt;/strong&gt;&lt;hr&gt;These options determine how screenshots and videos are captured by the application.</source>
         <translation>&lt;strong&gt;캡처 설정&lt;/strong&gt;&lt;hr&gt;애플리케이션에서 스크린샷과 동영상을 캡처하는 방식을 결정하는 옵션입니다.</translation>
+    </message>
+    <message>
+        <source>Link &amp; Expansion</source>
+        <translation>연결 및 확장</translation>
+    </message>
+    <message>
+        <source>&lt;strong&gt;Link &amp;amp; Expansion Settings&lt;/strong&gt;&lt;hr&gt;These options control what is connected to the console&apos;s serial and parallel ports.&lt;br&gt;&lt;br&gt;Mouse over an option for additional information, and Shift+Wheel to scroll this panel.</source>
+        <translation>&lt;strong&gt;연결 및 확장 설정&lt;/strong&gt;&lt;hr&gt;콘솔의 직렬 포트와 병렬 포트에 연결할 장치를 설정합니다.&lt;br&gt;&lt;br&gt;옵션 위에 마우스를 올리면 자세한 설명을 볼 수 있습니다. Shift 키를 누른 채 마우스 휠을 굴리면 이 패널을 스크롤할 수 있습니다.</translation>
     </message>
     <message>
         <source>Folders</source>

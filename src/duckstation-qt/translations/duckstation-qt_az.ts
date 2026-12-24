@@ -2138,6 +2138,29 @@ Cari bağlama: %s</translation>
         <translation>Alt qovluqlar yoxlanılmır.</translation>
     </message>
     <message>
+        <source>This device has no file picker. Do you want to use local storage for your games instead?</source>
+        <comment>game_folders_no_picker</comment>
+        <translation>Bu cihazda fayl seçici yoxdur. Oyunlarınız üçün yerli yaddaşdan istifadə etmək istəyirsiniz?</translation>
+    </message>
+    <message>
+        <source>Use a file manager to copy your games to this folder, then choose Scan For New Games from the menu:
+
+%s
+
+These files are deleted if DuckStation is uninstalled.</source>
+        <comment>game_folders_copy_to_local_storage</comment>
+        <translation>Oyunlarınızı fayl meneceri ilə bu qovluğa köçürün, sonra menyudan «Yeni oyunları axtar» seçin:
+
+%s
+
+DuckStation silinərsə, bu fayllar da silinəcək.</translation>
+    </message>
+    <message>
+        <source>This device has no file picker.</source>
+        <comment>no_file_picker</comment>
+        <translation>Bu cihazda fayl seçici yoxdur.</translation>
+    </message>
+    <message>
         <source>Back</source>
         <comment>game_folders_back</comment>
         <translation>Geri</translation>
@@ -2166,6 +2189,36 @@ Cari bağlama: %s</translation>
         <source>No game folders have been added. Tap the + button to add a folder containing your games.</source>
         <comment>game_folders_empty</comment>
         <translation>Hələ oyun qovluğu əlavə edilməyib. Oyunlarınızın yerləşdiyi qovluğu əlavə etmək üçün + düyməsinə toxunun.</translation>
+    </message>
+    <message>
+        <source>Local Storage</source>
+        <comment>game_folders_tab_local_storage</comment>
+        <translation>Yerli yaddaş</translation>
+    </message>
+    <message>
+        <source>Local storage is for devices that do not support selecting game folders through the system file picker (Storage Access Framework). Games can be copied here with Add Files, or placed in this folder with a file manager or over USB. The folder is created when scanning is turned on. These files are deleted if DuckStation is uninstalled.</source>
+        <comment>local_game_storage_message</comment>
+        <translation>Yerli yaddaş sistemin fayl seçicisi (Storage Access Framework) vasitəsilə oyun qovluqlarını seçməyə imkan verməyən cihazlar üçündür. «Fayl əlavə et» ilə oyunları bura köçürə və ya fayl meneceri ilə, yaxud USB vasitəsilə bu qovluğa yerləşdirə bilərsiniz. Axtarış aktivləşdiriləndə qovluq yaradılır. DuckStation silinərsə, bu fayllar da silinəcək.</translation>
+    </message>
+    <message>
+        <source>Scan Local Storage</source>
+        <comment>local_game_storage_scan</comment>
+        <translation>Yerli yaddaşda oyunları axtar</translation>
+    </message>
+    <message>
+        <source>Copies the selected files into local storage. Select a disc image&apos;s .cue file together with its .bin files.</source>
+        <comment>local_game_storage_add_files_summary</comment>
+        <translation>Seçilmiş faylları yerli yaddaşa köçürür. Disk görüntüsünün .cue faylını müvafiq .bin faylları ilə birlikdə seçin.</translation>
+    </message>
+    <message>
+        <source>No files are in local storage.</source>
+        <comment>local_game_storage_empty</comment>
+        <translation>Yerli yaddaşda fayl yoxdur.</translation>
+    </message>
+    <message>
+        <source>%s already exists in local storage. Do you want to overwrite it?</source>
+        <comment>local_game_storage_overwrite_confirm</comment>
+        <translation>%s artıq yerli yaddaşda mövcuddur. Üzərinə yazmaq istəyirsiniz?</translation>
     </message>
     <message>
         <source>Global Settings</source>
@@ -4141,21 +4194,6 @@ Toxunma ekranı yönəldəninin düzümü də çevrilib. Yeni yönəldənin düz
         <translation>İstisna Edilmiş Yollardan Qaldır</translation>
     </message>
     <message>
-        <source>Local Game Storage</source>
-        <comment>game_folders_tab_local_storage</comment>
-        <translation>Yerli Oyun Saxlama Yeri</translation>
-    </message>
-    <message>
-        <source>Local game storage is for devices that do not support selecting game folders through the system file picker (Storage Access Framework). Games can be copied here with Add Files, or placed in this folder with a file manager or over USB.</source>
-        <comment>local_game_storage_message</comment>
-        <translation>Yerli oyun saxlama yeri sistemin fayl seçicisi (Storage Access Framework) vasitəsilə oyun qovluqlarının seçilməsini dəstəkləməyən cihazlar üçündür. Oyunları «Fayl əlavə et» ilə buraya köçürmək, yaxud fayl meneceri və ya USB vasitəsilə bu qovluğa yerləşdirmək olar.</translation>
-    </message>
-    <message>
-        <source>Scan Local Game Storage</source>
-        <comment>local_game_storage_scan</comment>
-        <translation>Yerli oyun saxlama yerində oyun axtar</translation>
-    </message>
-    <message>
         <source>Searches this folder and its subfolders for games.</source>
         <comment>local_game_storage_scan_summary</comment>
         <translation>Bu qovluqda və alt qovluqlarında oyun axtarır.</translation>
@@ -4171,29 +4209,14 @@ Toxunma ekranı yönəldəninin düzümü də çevrilib. Yeni yönəldənin düz
         <translation>Fayl əlavə et</translation>
     </message>
     <message>
-        <source>Copies the selected files into local game storage. Select a disc image&apos;s .cue file together with its .bin files.</source>
-        <comment>local_game_storage_add_files_summary</comment>
-        <translation>Seçilmiş faylları yerli oyun saxlama yerinə köçürür. Disk obrazının .cue faylını onun .bin faylları ilə birlikdə seçin.</translation>
-    </message>
-    <message>
         <source>Files</source>
         <comment>local_game_storage_files</comment>
         <translation>Fayllar</translation>
     </message>
     <message>
-        <source>No files are in local game storage.</source>
-        <comment>local_game_storage_empty</comment>
-        <translation>Yerli oyun saxlama yerində fayl yoxdur.</translation>
-    </message>
-    <message>
         <source>Copying %1$s (%2$d of %3$d)…</source>
         <comment>local_game_storage_copying</comment>
         <translation>%1$s köçürülür (%3$d fayldan %2$d)…</translation>
-    </message>
-    <message>
-        <source>%s already exists in local game storage. Do you want to overwrite it?</source>
-        <comment>local_game_storage_overwrite_confirm</comment>
-        <translation>%s artıq yerli oyun saxlama yerində mövcuddur. Onun üzərinə yazmaq istəyirsiniz?</translation>
     </message>
     <message>
         <source>More file actions</source>
@@ -4254,6 +4277,16 @@ Toxunma ekranı yönəldəninin düzümü də çevrilib. Yeni yönəldənin düz
         <source>Shows the title of each game below its cover in the grid view.</source>
         <comment>settings_summary_show_grid_captions</comment>
         <translation>Tor görünüşündə hər oyunun adını üz qabığının altında göstərir.</translation>
+    </message>
+    <message>
+        <source>Show Start File Button</source>
+        <comment>settings_show_start_file_button</comment>
+        <translation>«Faylı Başlat» düyməsini göstər</translation>
+    </message>
+    <message>
+        <source>Shows a floating button over the game list for starting a file. Start File is always available in the menu.</source>
+        <comment>settings_summary_show_start_file_button</comment>
+        <translation>Oyun siyahısının üzərində faylı başlatmaq üçün üzən düymə göstərir. «Faylı Başlat» seçimi menyuda həmişə mövcuddur.</translation>
     </message>
     <message>
         <source>Show Localized Titles</source>
@@ -6858,6 +6891,32 @@ Bin formatında olan çoxcığırlı oyunları başlatmaq üçün cığır cədv
         <translation>İşlənişçi, ayırdetmə, ekran və ekran görüntüləri</translation>
     </message>
     <message>
+        <source>Games kept in local storage</source>
+        <comment>game_folders_tab_local_storage_summary</comment>
+        <translation>Yerli yaddaşdakı oyunlar</translation>
+    </message>
+    <message>
+        <source>This device has no file picker. To add a BIOS image, make sure Use Local Storage is turned on in the BIOS settings, then use a file manager to copy the image to:
+
+%s</source>
+        <comment>bios_no_picker</comment>
+        <translation>Bu cihazda fayl seçici yoxdur. BIOS görüntüsü əlavə etmək üçün BIOS ayarlarında «Yerli yaddaşdan istifadə et» seçimini aktivləşdirin və görüntünü fayl meneceri ilə bu yerə köçürün:
+
+%s</translation>
+    </message>
+    <message>
+        <source>Use Local Storage</source>
+        <comment>bios_use_local_storage</comment>
+        <translation>Yerli yaddaşdan istifadə et</translation>
+    </message>
+    <message>
+        <source>Keeps BIOS images in local storage, which file managers can access. These files are deleted if DuckStation is uninstalled.
+%s</source>
+        <comment>bios_use_local_storage_summary</comment>
+        <translation>BIOS görüntülərini fayl menecerindən əlçatan olan yerli yaddaşda saxlayır. DuckStation silinərsə, bu fayllar da silinəcək.
+%s</translation>
+    </message>
+    <message>
         <source>Frame Rate</source>
         <comment>settings_frame_rate</comment>
         <translation>Kadr tezliyi</translation>
@@ -7656,11 +7715,6 @@ ${serial}: Oyunun seriya nömrəsi.</translation>
         <source>Paths left out of the game list</source>
         <comment>game_folders_tab_excluded_summary</comment>
         <translation>Oyun siyahısından çıxarılan yollar</translation>
-    </message>
-    <message>
-        <source>Games stored in the app&apos;s own storage</source>
-        <comment>game_folders_tab_local_storage_summary</comment>
-        <translation>Tətbiqin öz yaddaşında saxlanılan oyunlar</translation>
     </message>
     <message>
         <source>Install BIOS</source>
@@ -9497,26 +9551,6 @@ DuckStation-ın ən son buraxılışını yenidən endirərək proqramı əl il�
         <translation>Gözdən keçir...</translation>
     </message>
     <message>
-        <source>Parallel Port</source>
-        <translation>Paralel port</translation>
-    </message>
-    <message>
-        <source>Device Type:</source>
-        <translation>Qurğu növü:</translation>
-    </message>
-    <message>
-        <source>Image Path:</source>
-        <translation>Görüntü faylının yolu:</translation>
-    </message>
-    <message>
-        <source>Cartridge Switch On</source>
-        <translation>Kartric açarı aktivdir</translation>
-    </message>
-    <message>
-        <source>Allow Image Writes</source>
-        <translation>Görüntü faylına yazmağa icazə ver</translation>
-    </message>
-    <message>
         <source>Options</source>
         <translation>Seçimlər</translation>
     </message>
@@ -9541,44 +9575,8 @@ DuckStation-ın ən son buraxılışını yenidən endirərək proqramı əl il�
         <translation>Yamsılayıcının BIOS qovluğuna yeni BIOS görüntüsü quraşdırır.</translation>
     </message>
     <message>
-        <source>Device Type</source>
-        <translation>Qurğu növü</translation>
-    </message>
-    <message>
-        <source>None</source>
-        <translation>Heç biri</translation>
-    </message>
-    <message>
-        <source>Simulates a device plugged into the console&apos;s parallel port. Usually these are flash cartridges, and require some sort of image dump to function.</source>
-        <translation>Konsolun paralel portuna qoşulmuş qurğunu yamsılayır. Bunlar adətən fləş kartriclərdir və işləmək üçün kartricdən çıxarılmış görüntü faylı tələb edir.</translation>
-    </message>
-    <message>
-        <source>Image Path</source>
-        <translation>Görüntü faylının yolu</translation>
-    </message>
-    <message>
-        <source>Empty</source>
-        <translation>Boşdur</translation>
-    </message>
-    <message>
-        <source>Sets the path to the image used for flash cartridges.</source>
-        <translation>Fləş kartriclər üçün istifadə ediləcək görüntü faylının yolunu təyin edir.</translation>
-    </message>
-    <message>
-        <source>Checked</source>
-        <translation>Seçilib</translation>
-    </message>
-    <message>
-        <source>Simulates the position of the switch on the cartridge. Most cartridges require the switch to be on for it to activate on startup.</source>
-        <translation>Kartric açarının mövqeyini yamsılayır. Kartriclərin çoxunun açılışda işə düşməsi üçün açar aktiv mövqedə olmalıdır.</translation>
-    </message>
-    <message>
         <source>Unchecked</source>
         <translation>Seçilməyib</translation>
-    </message>
-    <message>
-        <source>Stores any images made to the cartridge&apos;s flash storage back to the host&apos;s file system. &lt;strong&gt;This will overwrite your cartridge dump,&lt;/strong&gt; you should ensure you have a backup first.</source>
-        <translation>Kartricin fləş yaddaşına yazılan dəyişiklikləri cihazdakı fayla saxlayır. &lt;strong&gt;Bu əməliyyat kartricdən çıxardığınız görüntü faylının üzərinə yazacaq,&lt;/strong&gt; buna görə əvvəlcə onun ehtiyat nüsxəsini yaradın.</translation>
     </message>
     <message>
         <source>Logs BIOS calls to printf(). Not all games contain debugging messages.</source>
@@ -9623,10 +9621,6 @@ DuckStation-ın ən son buraxılışını yenidən endirərək proqramı əl il�
     <message>
         <source>Auto-Detect</source>
         <translation>Avtomatik aşkarlama</translation>
-    </message>
-    <message>
-        <source>Select PIO Image</source>
-        <translation>PIO görüntü faylını seç</translation>
     </message>
     <message>
         <source>%1 (Missing)</source>
@@ -12637,10 +12631,6 @@ Fayl bir neçə giqabayt ola bilər. Bunun SSD-nin aşınmasına səbəb ola bil
     <message>
         <source>Export Shared Memory</source>
         <translation>Paylaşımlı Yaddaşı Çıxart</translation>
-    </message>
-    <message>
-        <source>Redirect SIO to TTY</source>
-        <translation>SIO-nu TTY-yə yönləndir</translation>
     </message>
     <message>
         <source>Enable PCDrv</source>
@@ -15786,6 +15776,10 @@ Xəta: {}
         <translation>Ayırdetməni göstər</translation>
     </message>
     <message>
+        <source>Show SIO Statistics</source>
+        <translation>SIO statistikasını göstər</translation>
+    </message>
+    <message>
         <source>Show Speed</source>
         <translation>Sürəti Göstər</translation>
     </message>
@@ -15820,6 +15814,10 @@ Xəta: {}
     <message>
         <source>Shows persistent icons when turbo is active or when paused.</source>
         <translation>Turbo açıq ikən və ya ara verildikdə qalıcı ikonlar göstərir.</translation>
+    </message>
+    <message>
+        <source>Shows serial port transfer rates in the top-right corner of the display. Link cable connections also show the emulated latency and time spent waiting for the other system.</source>
+        <translation>Ardıcıl portun ötürmə sürətini ekranın sağ yuxarı küncündə göstərir. Bağlantı kabelindən istifadə etdikdə yamsılanan gecikmə və digər sistemi gözləmə müddəti də göstərilir.</translation>
     </message>
     <message>
         <source>Shows the current controller state of the system in the bottom-left corner of the display.</source>
@@ -18173,6 +18171,10 @@ Hiylələri indi qoşmaq istəyirsiniz?</translation>
         <translation>PGXP Dərinlik Sürüşməsi</translation>
     </message>
     <message>
+        <source>Link Cable Maximum Latency</source>
+        <translation>Bağlantı kabelinin maksimum gecikməsi</translation>
+    </message>
+    <message>
         <source>Verifying Image</source>
         <translation>Disk görüntüsü yoxlanılır</translation>
     </message>
@@ -18775,14 +18777,6 @@ Alt qovluqları yoxlamaq daha çox vaxt aparır, amma onların içindəki faylla
         <translation>Aktiv olduqda video yaddaşının tutumunu artırır.</translation>
     </message>
     <message>
-        <source>%1% Overclock</source>
-        <translation>Saat tezliyini artır (%1%)</translation>
-    </message>
-    <message>
-        <source>Overclocks the emulated CPU when enabled, unless an overclock is already set.</source>
-        <translation>Aktiv olduqda, tezlik artımı əvvəlcədən təyin edilməyibsə, emulyasiya edilən prosessorun saat tezliyini artırır.</translation>
-    </message>
-    <message>
         <source>Enables PGXP Projection Precision</source>
         <translation>PGXP proyeksiya dəqiqliyinin qorunmasını aktiv edir</translation>
     </message>
@@ -18845,6 +18839,14 @@ Alt qovluqları yoxlamaq daha çox vaxt aparır, amma onların içindəki faylla
     <message>
         <source>This patch is enabled automatically when it is needed.</source>
         <translation>Bu yama lazım olduqda avtomatik aktiv edilir.</translation>
+    </message>
+    <message>
+        <source>At Least %1% Overclock</source>
+        <translation>Prosessor tezliyi ən azı %1%</translation>
+    </message>
+    <message>
+        <source>Overclocks the emulated CPU when enabled. Your settings or other patches can raise it further.</source>
+        <translation>Aktiv edildikdə yamsılanan prosessorun takt tezliyini artırır. Ayarlarınız və ya digər yamalar tezliyi daha da artıra bilər.</translation>
     </message>
     <message>
         <source>No description provided.</source>
@@ -21527,6 +21529,129 @@ Bir neçə bağlanış qurmaq üçün Shift düyməsini basılı saxlayıb klikl
     </message>
 </context>
 <context>
+    <name>LinkExpansionSettingsWidget</name>
+    <message>
+        <source>Serial Port</source>
+        <translation>Ardıcıl port</translation>
+    </message>
+    <message>
+        <source>Device Type:</source>
+        <translation>Qurğu növü:</translation>
+    </message>
+    <message>
+        <source>Address:</source>
+        <translation>Ünvan:</translation>
+    </message>
+    <message>
+        <source>Port:</source>
+        <translation>Port:</translation>
+    </message>
+    <message>
+        <source>Server Latency:</source>
+        <translation>Server gecikməsi:</translation>
+    </message>
+    <message>
+        <source>Parallel Port</source>
+        <translation>Paralel port</translation>
+    </message>
+    <message>
+        <source>Image Path:</source>
+        <translation>Görüntü faylının yolu:</translation>
+    </message>
+    <message>
+        <source>Browse...</source>
+        <translation>Gözdən keçir...</translation>
+    </message>
+    <message>
+        <source>Cartridge Switch On</source>
+        <translation>Kartric açarı aktivdir</translation>
+    </message>
+    <message>
+        <source>Allow Image Writes</source>
+        <translation>Görüntü faylına yazmağa icazə ver</translation>
+    </message>
+    <message>
+        <source>%1 µs (Default)</source>
+        <translation>%1 µs (standart)</translation>
+    </message>
+    <message>
+        <source>Serial Port Device Type</source>
+        <translation>Ardıcıl port qurğusunun növü</translation>
+    </message>
+    <message>
+        <source>On Demand</source>
+        <translation>Tələb üzrə</translation>
+    </message>
+    <message>
+        <source>Connects a link cable to another instance of DuckStation for two-player games, with this instance as either the server or the client. On Demand leaves the port unconnected until a session is started from the Tools menu. The loopback plug connects the port to itself, which is only useful for testing. TTY Console writes any text sent to the port to the log. Raw TCP Server connects the port to any program which can open a TCP connection, such as a terminal.</source>
+        <translation>İki nəfərlik oyunlar üçün başqa DuckStation nüsxəsinə bağlantı kabeli ilə qoşulur. Bu nüsxə server və ya müştəri kimi işləyir. «Tələb üzrə» rejimində Alətlər menyusundan seans başladılana qədər port qoşulmur. Geridöngə fişi portu özünə bağlayır və yalnız sınaq üçündür. TTY konsolu porta göndərilən mətni jurnala yazır. Xam TCP serveri portu terminal kimi TCP bağlantısı aça bilən istənilən proqrama bağlayır.</translation>
+    </message>
+    <message>
+        <source>Serial Port Address</source>
+        <translation>Ardıcıl portun ünvanı</translation>
+    </message>
+    <message>
+        <source>The address the server listens on, or the client connects to. There is no password, so anyone who can reach the server&apos;s address can connect to it.</source>
+        <translation>Serverin dinlədiyi və ya müştərinin qoşulduğu ünvan. Parol yoxdur, buna görə server ünvanına çata bilən hər kəs qoşula bilər.</translation>
+    </message>
+    <message>
+        <source>Link Cable Server Latency</source>
+        <translation>Bağlantı kabeli serverinin gecikməsi</translation>
+    </message>
+    <message>
+        <source>%1 µs</source>
+        <translation>%1 µs</translation>
+    </message>
+    <message>
+        <source>How long data takes to cross the cable. Increase it if emulation slows down while connected over a network. Higher values can lower the frame rate of some games, so games which are known to need a lower value will use that instead. Only the server&apos;s setting is used, and it can be changed while connected.</source>
+        <translation>Verilənlərin kabeldən keçməsi üçün lazım olan vaxt. Şəbəkə üzərindən qoşulanda yamsılanış yavaşıyırsa, bu dəyəri artırın. Yüksək dəyərlər bəzi oyunlarda kadr tezliyini azalda bilər. Daha aşağı dəyər tələb etdiyi məlum olan oyunlar həmin dəyərdən istifadə edəcək. Yalnız serverdəki ayar tətbiq olunur və bağlantı zamanı dəyişdirilə bilər.</translation>
+    </message>
+    <message>
+        <source>Device Type</source>
+        <translation>Qurğu növü</translation>
+    </message>
+    <message>
+        <source>None</source>
+        <translation>Heç biri</translation>
+    </message>
+    <message>
+        <source>Simulates a device plugged into the console&apos;s parallel port. Usually these are flash cartridges, and require some sort of image dump to function.</source>
+        <translation>Konsolun paralel portuna qoşulmuş qurğunu yamsılayır. Bunlar adətən fləş kartriclərdir və işləmək üçün kartricdən çıxarılmış görüntü faylı tələb edir.</translation>
+    </message>
+    <message>
+        <source>Image Path</source>
+        <translation>Görüntü faylının yolu</translation>
+    </message>
+    <message>
+        <source>Empty</source>
+        <translation>Boş</translation>
+    </message>
+    <message>
+        <source>Sets the path to the image used for flash cartridges.</source>
+        <translation>Fləş kartriclər üçün istifadə ediləcək görüntü faylının yolunu təyin edir.</translation>
+    </message>
+    <message>
+        <source>Checked</source>
+        <translation>İşarələnib</translation>
+    </message>
+    <message>
+        <source>Simulates the position of the switch on the cartridge. Most cartridges require the switch to be on for it to activate on startup.</source>
+        <translation>Kartric açarının mövqeyini yamsılayır. Kartriclərin çoxunun açılışda işə düşməsi üçün açar aktiv mövqedə olmalıdır.</translation>
+    </message>
+    <message>
+        <source>Unchecked</source>
+        <translation>İşarələnməyib</translation>
+    </message>
+    <message>
+        <source>Stores any images made to the cartridge&apos;s flash storage back to the host&apos;s file system. &lt;strong&gt;This will overwrite your cartridge dump,&lt;/strong&gt; you should ensure you have a backup first.</source>
+        <translation>Kartricin fləş yaddaşına yazılan dəyişiklikləri kompüterin fayl sistemində saxlayır. &lt;strong&gt;Bu əməliyyat kartricdən çıxardığınız görüntü faylının üzərinə yazacaq,&lt;/strong&gt; buna görə əvvəlcə onun ehtiyat nüsxəsini yaradın.</translation>
+    </message>
+    <message>
+        <source>Select PIO Image</source>
+        <translation>PIO görüntü faylını seç</translation>
+    </message>
+</context>
+<context>
     <name>LogWidget</name>
     <message>
         <source>Dropped %1 log messages, please use file or system console logging.
@@ -21770,6 +21895,14 @@ Bir neçə bağlanış qurmaq üçün Shift düyməsini basılı saxlayıb klikl
         <translation>Oyun Siyahısı &amp;İkonları</translation>
     </message>
     <message>
+        <source>Connects the serial port to another instance of DuckStation.</source>
+        <translation>Ardıcıl portu başqa DuckStation nüsxəsinə qoşur.</translation>
+    </message>
+    <message>
+        <source>&amp;Link Cable</source>
+        <translation>Ba&amp;ğlantı kabeli</translation>
+    </message>
+    <message>
         <source>Restores the session state from the selected slot.</source>
         <translation>Seansın durumunu seçilmiş yuvadan bərpa edir.</translation>
     </message>
@@ -21800,6 +21933,14 @@ Bir neçə bağlanış qurmaq üçün Shift düyməsini basılı saxlayıb klikl
     <message>
         <source>Configures options related to the simulated console.</source>
         <translation>Yamsılanan konsolun seçimlərini tənzimləyir.</translation>
+    </message>
+    <message>
+        <source>Link &amp;&amp; E&amp;xpansion</source>
+        <translation>Bağlantı &amp;&amp; genişl&amp;əndirmə</translation>
+    </message>
+    <message>
+        <source>Configures devices connected to the console&apos;s expansion ports.</source>
+        <translation>Konsolun genişləndirmə portlarına qoşulan qurğuları tənzimləyir.</translation>
     </message>
     <message>
         <source>Configures options related to the simulation.</source>
@@ -22018,6 +22159,10 @@ Bir neçə bağlanış qurmaq üçün Shift düyməsini basılı saxlayıb klikl
         <translation>DMA Durumunu Göstər</translation>
     </message>
     <message>
+        <source>Show SIO State</source>
+        <translation>SIO vəziyyətini göstər</translation>
+    </message>
+    <message>
         <source>&amp;Screenshot</source>
         <translation>&amp;Ekran Çəkimi</translation>
     </message>
@@ -22184,6 +22329,38 @@ Bir neçə bağlanış qurmaq üçün Shift düyməsini basılı saxlayıb klikl
     <message>
         <source>Merges multiple discs that belong to the same game into a single item in the game list.</source>
         <translation>Eyni oyuna aid diskləri oyun siyahısında bir elementdə birləşdirir.</translation>
+    </message>
+    <message>
+        <source>Start &amp;Server</source>
+        <translation>&amp;Serveri başlat</translation>
+    </message>
+    <message>
+        <source>Waits for another instance to connect, using the address and port from the settings.</source>
+        <translation>Ayarlardakı ünvan və portda başqa nüsxənin qoşulmasını gözləyir.</translation>
+    </message>
+    <message>
+        <source>&amp;Connect to Server...</source>
+        <translation>Serverə &amp;qoşul...</translation>
+    </message>
+    <message>
+        <source>Connects to another instance which has started a server.</source>
+        <translation>Serveri başlatmış başqa nüsxəyə qoşulur.</translation>
+    </message>
+    <message>
+        <source>Start &amp;Raw TCP Server</source>
+        <translation>&amp;Xam TCP serverini başlat</translation>
+    </message>
+    <message>
+        <source>Connects the serial port to a terminal program, using the address and port from the settings.</source>
+        <translation>Ayarlardakı ünvan və portdan istifadə edərək ardıcıl portu terminal proqramına qoşur.</translation>
+    </message>
+    <message>
+        <source>&amp;Disconnect</source>
+        <translation>&amp;Bağlantını kəs</translation>
+    </message>
+    <message>
+        <source>Ends the current link cable session.</source>
+        <translation>Cari bağlantı kabeli seansını bitirir.</translation>
     </message>
     <message>
         <source>&amp;Animate Game Icons</source>
@@ -22788,6 +22965,18 @@ Bu əməliyyatı geri qaytarmaq olmaz.</translation>
     <message>
         <source>%1%</source>
         <translation>%1%</translation>
+    </message>
+    <message>
+        <source>Connect Link Cable</source>
+        <translation>Bağlantı kabelini qoş</translation>
+    </message>
+    <message>
+        <source>Server address and port:</source>
+        <translation>Server ünvanı və portu:</translation>
+    </message>
+    <message>
+        <source>&apos;%1&apos; is not a valid address.</source>
+        <translation>«%1» etibarlı ünvan deyil.</translation>
     </message>
     <message>
         <source>&amp;Ascending</source>
@@ -24659,6 +24848,10 @@ Xəta: {1}</translation>
         <translation>Yönəldən Girilişini Göstər</translation>
     </message>
     <message>
+        <source>Show SIO Statistics</source>
+        <translation>SIO statistikasını göstər</translation>
+    </message>
+    <message>
         <source>Show Settings</source>
         <translation>Quruluşları Göstər</translation>
     </message>
@@ -24765,6 +24958,10 @@ Xəta: {1}</translation>
     <message>
         <source>Shows information about input and audio latency in the top-right corner of the display.</source>
         <translation>Giriş və səs gecikməsi barədə məlumatı ekranın yuxarı sağ küncündə göstərir.</translation>
+    </message>
+    <message>
+        <source>Shows serial port transfer rates in the top-right corner of the display. Link cable connections also show the emulated latency and time spent waiting for the other system.</source>
+        <translation>Ardıcıl portun ötürmə sürətini ekranın sağ yuxarı küncündə göstərir. Bağlantı kabelindən istifadə etdikdə yamsılanan gecikmə və digər sistemi gözləmə müddəti də göstərilir.</translation>
     </message>
     <message>
         <source>Shows the history of frame rendering times as a graph in the top-right corner of the display.</source>
@@ -25695,6 +25892,111 @@ Qısayolu cari yerə işarə edəcək şəkildə yeniləmək istəyirsiniz?</tra
     <message>
         <source>SDL-{0}/{1}{2}{3}</source>
         <translation>SDL-{0}/{1}{2}{3}</translation>
+    </message>
+</context>
+<context>
+    <name>SIO</name>
+    <message>
+        <source>The system was reset.</source>
+        <translation>Sistem sıfırlandı.</translation>
+    </message>
+    <message>
+        <source>The connection was closed.</source>
+        <translation>Bağlantı bağlandı.</translation>
+    </message>
+    <message>
+        <source>A save state was loaded.</source>
+        <translation>Durum qorunuşu yükləndi.</translation>
+    </message>
+    <message>
+        <source>Raw TCP Server Failed</source>
+        <translation>Xam TCP serveri başladılmadı</translation>
+    </message>
+    <message>
+        <source>Link Cable Setup Failed</source>
+        <translation>Bağlantı kabelini qurmaq mümkün olmadı</translation>
+    </message>
+    <message>
+        <source>Raw TCP Server Started</source>
+        <translation>Xam TCP serveri başladıldı</translation>
+    </message>
+    <message>
+        <source>Link Cable Server Started</source>
+        <translation>Bağlantı kabeli serveri başladıldı</translation>
+    </message>
+    <message>
+        <source>Waiting for a connection on {}:{}.</source>
+        <translation>{}:{} ünvanında bağlantı gözlənilir.</translation>
+    </message>
+    <message>
+        <source>Connecting Link Cable</source>
+        <translation>Bağlantı kabeli qoşulur</translation>
+    </message>
+    <message>
+        <source>Connecting to {}:{}...</source>
+        <translation>{}:{} ünvanına qoşulur...</translation>
+    </message>
+    <message>
+        <source>Link Cable Connected</source>
+        <translation>Bağlantı kabeli qoşuldu</translation>
+    </message>
+    <message>
+        <source>{} µs latency</source>
+        <translation>{} µs gecikmə</translation>
+    </message>
+    <message>
+        <source>Link Cable Disconnected</source>
+        <translation>Bağlantı kabeli ayrıldı</translation>
+    </message>
+    <message>
+        <source>Raw TCP Client Disconnected</source>
+        <translation>Xam TCP müştərisi ayrıldı</translation>
+    </message>
+    <message>
+        <source>Link Cable Connection Failed</source>
+        <translation>Bağlantı kabeli ilə qoşulmaq mümkün olmadı</translation>
+    </message>
+    <message>
+        <source>Could not connect to {}:{}, still trying.
+{}</source>
+        <translation>{}:{} ünvanına qoşulmaq mümkün olmadı. Yenidən cəhd edilir.
+{}</translation>
+    </message>
+    <message>
+        <source>Raw TCP Client Connected</source>
+        <translation>Xam TCP müştərisi qoşuldu</translation>
+    </message>
+    <message>
+        <source>The serial port is now connected to the client.</source>
+        <translation>Ardıcıl port artıq müştəriyə qoşulub.</translation>
+    </message>
+    <message>
+        <source>The client closed the connection.</source>
+        <translation>Müştəri bağlantını bağladı.</translation>
+    </message>
+    <message>
+        <source>Link Cable Error</source>
+        <translation>Bağlantı kabeli xətası</translation>
+    </message>
+    <message>
+        <source>Unexpected data received, is the other player using the same version?</source>
+        <translation>Gözlənilməz verilənlər alındı. Digər oyunçu eyni versiyadan istifadə edir?</translation>
+    </message>
+    <message>
+        <source>Too much data was received.</source>
+        <translation>Həddindən artıq verilən alındı.</translation>
+    </message>
+    <message>
+        <source>The connection to the other player was lost.</source>
+        <translation>Digər oyunçu ilə bağlantı kəsildi.</translation>
+    </message>
+    <message>
+        <source>Waiting For Link Cable</source>
+        <translation>Digər sistem gözlənilir</translation>
+    </message>
+    <message>
+        <source>The other player is paused or not responding.</source>
+        <translation>Digər oyunçu oyuna fasilə verib və ya cavab vermir.</translation>
     </message>
 </context>
 <context>
@@ -26734,6 +27036,36 @@ Bu qovluğu yaratmaq istəyirsiniz?</translation>
         <translation>Xplorer/Xploder Kartrici</translation>
     </message>
     <message>
+        <source>On Demand</source>
+        <comment>SIOLinkMode</comment>
+        <translation>Tələb üzrə</translation>
+    </message>
+    <message>
+        <source>Loopback Plug</source>
+        <comment>SIOLinkMode</comment>
+        <translation>Geridöngə fişi</translation>
+    </message>
+    <message>
+        <source>TTY Console</source>
+        <comment>SIOLinkMode</comment>
+        <translation>TTY konsolu</translation>
+    </message>
+    <message>
+        <source>Link Cable (Server)</source>
+        <comment>SIOLinkMode</comment>
+        <translation>Bağlantı kabeli (server)</translation>
+    </message>
+    <message>
+        <source>Link Cable (Client)</source>
+        <comment>SIOLinkMode</comment>
+        <translation>Bağlantı kabeli (müştəri)</translation>
+    </message>
+    <message>
+        <source>Raw TCP Server</source>
+        <comment>SIOLinkMode</comment>
+        <translation>Xam TCP serveri</translation>
+    </message>
+    <message>
         <source>Null (No Output)</source>
         <comment>AudioBackend</comment>
         <translation>Null (səs çıxışı yoxdur)</translation>
@@ -26910,10 +27242,6 @@ Bu qovluğu yaratmaq istəyirsiniz?</translation>
         <translation>BIOS</translation>
     </message>
     <message>
-        <source>&lt;strong&gt;BIOS Settings&lt;/strong&gt;&lt;hr&gt;These options control which BIOS and expansion port is used.&lt;br&gt;&lt;br&gt;Mouse over an option for additional information, and Shift+Wheel to scroll this panel.</source>
-        <translation>&lt;strong&gt;BIOS quruluşları&lt;/strong&gt;&lt;hr&gt;Bu seçimlər istifadə ediləcək BIOS-u və genişləndirmə portunu müəyyən edir.&lt;br&gt;&lt;br&gt;Əlavə məlumat üçün kursoru seçimin üzərinə gətirin. Paneli sürüşdürmək üçün Shift düyməsini basılı saxlayıb siçan çarxını fırladın.</translation>
-    </message>
-    <message>
         <source>Console</source>
         <translation>Konsol</translation>
     </message>
@@ -26984,6 +27312,14 @@ Bu qovluğu yaratmaq istəyirsiniz?</translation>
     <message>
         <source>&lt;strong&gt;Achievement Settings&lt;/strong&gt;&lt;hr&gt;DuckStation uses RetroAchievements as an achievement database and for tracking progress. To use achievements, please sign up for an account at &lt;a href=&quot;%1&quot;&gt;%1&lt;/a&gt;. To view the achievement list in-game, press the hotkey for &lt;strong&gt;Open Pause Menu&lt;/strong&gt; and select &lt;strong&gt;Achievements&lt;/strong&gt; from the menu. Mouse over an option for additional information, and Shift+Wheel to scroll this panel.</source>
         <translation>&lt;strong&gt;Uğur quruluşları&lt;/strong&gt;&lt;hr&gt;DuckStation uğurların siyahısı və irəliləyişin izlənməsi üçün RetroAchievements-dən istifadə edir. Uğurlardan istifadə etmək üçün &lt;a href=&quot;%1&quot;&gt;%1&lt;/a&gt; səhifəsində hesab yaradın. Oyunda uğurların siyahısını görmək üçün &lt;strong&gt;Fasilə menyusunu aç&lt;/strong&gt; qısayolunu basın və menyudan &lt;strong&gt;Uğurlar&lt;/strong&gt; seçin. Əlavə məlumat üçün kursoru seçimin üzərinə gətirin. Paneli sürüşdürmək üçün Shift düyməsini basılı saxlayıb siçan çarxını fırladın.</translation>
+    </message>
+    <message>
+        <source>Link &amp; Expansion</source>
+        <translation>Bağlantı və genişləndirmə</translation>
+    </message>
+    <message>
+        <source>&lt;strong&gt;Link &amp;amp; Expansion Settings&lt;/strong&gt;&lt;hr&gt;These options control what is connected to the console&apos;s serial and parallel ports.&lt;br&gt;&lt;br&gt;Mouse over an option for additional information, and Shift+Wheel to scroll this panel.</source>
+        <translation>&lt;strong&gt;Bağlantı və genişləndirmə ayarları&lt;/strong&gt;&lt;hr&gt;Bu seçimlər konsolun ardıcıl və paralel portlarına hansı qurğuların qoşulacağını müəyyən edir.&lt;br&gt;&lt;br&gt;Əlavə məlumat üçün siçan göstəricisini seçimin üzərinə gətirin. Paneli sürüşdürmək üçün Shift düyməsini basılı saxlayıb siçanın təkərini fırladın.</translation>
     </message>
     <message>
         <source>Folders</source>
@@ -27073,6 +27409,10 @@ Davam etmək istəyirsiniz?</translation>
     <message>
         <source>&lt;strong&gt;Game List Settings&lt;/strong&gt;&lt;hr&gt;These options control which directories are scanned to populate the game list.&lt;br&gt;&lt;br&gt;Mouse over an option for additional information.</source>
         <translation>&lt;strong&gt;Oyun siyahısı parametrləri&lt;/strong&gt;&lt;hr&gt;Bu seçimlər oyun siyahısını doldurmaq üçün hansı qovluqların skanlanacağını idarə edir.&lt;br&gt;&lt;br&gt;Əlavə məlumat üçün siçan kursorunu seçimin üzərində saxlayın.</translation>
+    </message>
+    <message>
+        <source>&lt;strong&gt;BIOS Settings&lt;/strong&gt;&lt;hr&gt;These options control which BIOS image is used.&lt;br&gt;&lt;br&gt;Mouse over an option for additional information, and Shift+Wheel to scroll this panel.</source>
+        <translation>&lt;strong&gt;BIOS ayarları&lt;/strong&gt;&lt;hr&gt;Bu seçimlər hansı BIOS görüntüsünün istifadə ediləcəyini müəyyən edir.&lt;br&gt;&lt;br&gt;Əlavə məlumat üçün siçan göstəricisini seçimin üzərinə gətirin. Paneli sürüşdürmək üçün Shift düyməsini basılı saxlayıb siçanın təkərini fırladın.</translation>
     </message>
     <message>
         <source>&lt;strong&gt;On-Screen Display Settings&lt;/strong&gt;&lt;hr&gt;These options determine the behavior of the messages that are displayed while content is running.</source>
