@@ -543,7 +543,8 @@ bool GPU_HW::UpdateSettings(const GPUSettings& old_settings, Error* error)
      g_gpu_settings.gpu_modulation_crop != old_settings.gpu_modulation_crop ||
      g_gpu_settings.IsUsingShaderBlending() != old_settings.IsUsingShaderBlending() ||
      m_texture_filtering != g_gpu_settings.gpu_texture_filter ||
-     m_sprite_texture_filtering != g_gpu_settings.gpu_sprite_texture_filter || m_clamp_uvs != clamp_uvs ||
+     m_sprite_texture_filtering != g_gpu_settings.gpu_sprite_texture_filter ||
+     g_gpu_settings.gpu_pgxp_enable != old_settings.gpu_pgxp_enable ||
      (features.geometry_shaders && g_gpu_settings.gpu_wireframe_mode != old_settings.gpu_wireframe_mode) ||
      m_pgxp_depth_buffer != g_gpu_settings.UsingPGXPDepthBuffer() ||
      (features.noperspective_interpolation && g_gpu_settings.gpu_pgxp_enable &&

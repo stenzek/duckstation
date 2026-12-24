@@ -615,6 +615,31 @@ TEST_P(GPUHWDepth, ReadDrawnRowAfterTextureCacheBatch)
   RunAndCompare(commands, rng);
 }
 
+// UV limits are only needed for nearest filtering when PGXP is on, even if the other filter always needs them.
+TEST_P(GPUHWDepth, DisablePGXPWithDifferentSpriteFilter)
+{
+  g_gpu_settings.gpu_texture_filter = GPUTextureFilter::Bilinear;
+  g_gpu_settings.gpu_sprite_texture_filter = GPUTextureFilter::Nearest;
+  g_gpu_settings.gpu_pgxp_enable = true;
+  m_hw_backend.reset();
+  m_hw_backend = GPUBackend::CreateHardwareBackend(false);
+  Error error;
+  ASSERT_TRUE(m_hw_backend->Initialize(false, &error)) << error.GetDescription();
+
+  const GPUSettings old_settings = g_gpu_settings;
+  g_gpu_settings.gpu_pgxp_enable = false;
+  ASSERT_TRUE(m_hw_backend->UpdateSettings(old_settings, &error)) << error.GetDescription();
+
+  GPUDrawModeReg draw_mode = {};
+  draw_mode.texture_mode = GPUTextureMode::Direct16Bit;
+
+  CommandList commands;
+  commands.TexturedRectangle(512, 10, 128, 64, GetTexcoord(64, 10), draw_mode, {});
+
+  XorShift128PlusPlus rng(0x68AC);
+  RunAndCompare(commands, rng);
+}
+
 // Known issue, see the note in GPU_HW::CopyVRAM(). Unmasked copies can leave the old mask in the depth buffer.
 TEST_P(GPUHWDepth, DISABLED_UnmaskedCopyUpdatesDepth)
 {
