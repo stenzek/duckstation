@@ -498,6 +498,34 @@ TEST(ObjectArchive, CloseAndReopenPersistence)
   }
 }
 
+TEST(ObjectArchive, OutOfRangeIndexEntryRejected)
+{
+  TempArchiveFiles files;
+  ASSERT_TRUE(files.IsValid());
+
+  const u8 payload[] = {0xCA, 0xFE, 0xBA, 0xBE};
+
+  Error error;
+  {
+    ObjectArchive archive;
+    auto [idx, blob] = files.Release();
+    ASSERT_TRUE(archive.CreateFile(idx, blob, TEST_VERSION, &error)) << error.GetDescription();
+    ASSERT_TRUE(archive.Insert(StringToCacheKey("key"), payload, ObjectArchive::CompressType::Uncompressed, &error))
+      << error.GetDescription();
+  }
+
+  // Patch the offset, which is the first field after the 8 byte file header. Adding the size wraps around to 3.
+  ASSERT_TRUE(files.Reopen());
+  const u32 bad_offset = 0xFFFFFFFFu;
+  ASSERT_TRUE(FileSystem::FSeek64(files.IndexFile(), 8, SEEK_SET, &error)) << error.GetDescription();
+  ASSERT_EQ(std::fwrite(&bad_offset, sizeof(bad_offset), 1, files.IndexFile()), 1u);
+  ASSERT_TRUE(FileSystem::FSeek64(files.IndexFile(), 0, SEEK_SET, &error)) << error.GetDescription();
+
+  ObjectArchive archive;
+  auto [idx, blob] = files.Release();
+  EXPECT_FALSE(archive.OpenFile(idx, blob, TEST_VERSION, &error));
+}
+
 // ---------------------------------------------------------------------------
 // Version mismatch: open with wrong version, then create fresh
 // ---------------------------------------------------------------------------

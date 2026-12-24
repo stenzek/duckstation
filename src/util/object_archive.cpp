@@ -300,7 +300,8 @@ bool ObjectArchive::ReadExisting(u32 version, std::FILE* index_file, std::FILE* 
     u32 key_size;
 
     if (std::fread(&key_header, sizeof(key_header), 1, index_file) != 1 || (key_size = key_header.GetKeySize()) == 0 ||
-        key_size > MAX_KEY_SIZE || (key_header.file_offset + key_header.compressed_size) > blob_file_size ||
+        key_size > MAX_KEY_SIZE ||
+        (static_cast<s64>(key_header.file_offset) + key_header.compressed_size) > blob_file_size ||
         key_header.compress_type >= static_cast<u8>(CompressType::Count) ||
         (key.resize(key_size), std::fread(key.data(), key_size, 1, index_file)) != 1) [[unlikely]]
     {
