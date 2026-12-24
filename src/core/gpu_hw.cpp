@@ -385,6 +385,8 @@ void GPU_HW::ClearBatch()
   m_batch = {};
   m_batch_ubo_data.u_set_mask_while_drawing = 0;
   m_batch_ubo_dirty = true;
+  m_current_draw_rect = INVALID_RECT;
+  m_current_uv_rect = INVALID_RECT;
 
   // UpdateVRAMOnGPU() will write depth, no need to do it again.
   m_current_depth = 1;

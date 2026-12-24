@@ -817,6 +817,39 @@ TEST_P(GPUHWDepth, DisableTextureCacheWithSameTexturePage)
   EXPECT_EQ(std::memcmp(&g_vram[10 * VRAM_WIDTH + 512], &g_vram[40 * VRAM_WIDTH + 512], WIDTH * sizeof(u16)), 0);
 }
 
+// The rectangle which gets dropped by loading the state shouldn't stop the one after it from being tracked.
+TEST_P(GPUHWDepth, LoadStateWithPendingDraw)
+{
+  CommandList commands;
+  commands.SetDrawingArea({0, 0, VRAM_WIDTH - 1, VRAM_1MB_HEIGHT - 1});
+  commands.Rectangle(64, 200, 64, 16, 0x0000FF, false, false);
+  RunCommands(m_hw_backend.get(), commands);
+
+  const size_t state_size = sizeof(GPUBackendLoadStateCommand) + m_hw_backend->GetVRAMSizeInBytes();
+  std::vector<u32> state_storage((state_size + sizeof(u32) - 1) / sizeof(u32));
+  GPUBackendLoadStateCommand* const state_cmd = new (state_storage.data()) GPUBackendLoadStateCommand{};
+  state_cmd->type = VideoThreadCommandType::LoadState;
+  m_hw_backend->HandleCommand(state_cmd);
+
+  GPUDrawModeReg draw_mode = {};
+  draw_mode.texture_mode = GPUTextureMode::Direct16Bit;
+
+  CommandList draw_commands;
+  draw_commands.Rectangle(64, 200, 32, 8, 0x123456, false, false);
+  draw_commands.TexturedRectangle(512, 80, 32, 8, GetTexcoord(64, 200), draw_mode, {});
+  RunCommands(m_hw_backend.get(), draw_commands);
+
+  GPUBackendReadVRAMCommand read_cmd = {};
+  read_cmd.type = VideoThreadCommandType::ReadVRAM;
+  read_cmd.width = VRAM_WIDTH;
+  read_cmd.height = VRAM_1MB_HEIGHT;
+  m_hw_backend->HandleCommand(&read_cmd);
+
+  const u16 expected = g_vram[200 * VRAM_WIDTH + 64];
+  EXPECT_NE(expected, 0);
+  EXPECT_EQ(g_vram[80 * VRAM_WIDTH + 512], expected);
+}
+
 // Known issue, see the note in GPU_HW::CopyVRAM(). Unmasked copies can leave the old mask in the depth buffer.
 TEST_P(GPUHWDepth, DISABLED_UnmaskedCopyUpdatesDepth)
 {
