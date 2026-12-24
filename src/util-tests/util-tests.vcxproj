@@ -6,6 +6,7 @@
     <ClCompile Include="animated_image_tests.cpp" />
     <ClCompile Include="audio_matrix_decoder_tests.cpp" />
     <ClCompile Include="cd_image_tests.cpp" />
+    <ClCompile Include="compress_helpers_tests.cpp" />
     <ClCompile Include="cue_parser_tests.cpp" />
     <ClCompile Include="elf_parser_tests.cpp" />
     <ClCompile Include="image_tests.cpp" />
