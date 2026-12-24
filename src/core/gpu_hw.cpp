@@ -617,7 +617,7 @@ bool GPU_HW::UpdateSettings(const GPUSettings& old_settings, Error* error)
   m_true_color = g_gpu_settings.IsUsingTrueColor();
   m_truncate_color = (g_gpu_settings.gpu_dithering_mode == GPUDitheringMode::TrueColor);
   m_clamp_uvs = clamp_uvs;
-  m_compute_uv_range = m_clamp_uvs;
+  m_compute_uv_range = (m_clamp_uvs || ShouldCheckForTexPageOverlap());
   m_allow_sprite_mode = ShouldAllowSpriteMode(resolution_scale, m_texture_filtering, m_sprite_texture_filtering);
   m_use_texture_cache = g_gpu_settings.gpu_texture_cache;
   m_texture_dumping = m_use_texture_cache && g_gpu_settings.texture_replacements.dump_textures;
@@ -697,6 +697,9 @@ bool GPU_HW::UpdateSettings(const GPUSettings& old_settings, Error* error)
   else if (!m_use_texture_cache && old_settings.gpu_texture_cache)
   {
     GPUTextureCache::Shutdown(g_gpu_settings.texture_replacements.enable_vram_write_replacements);
+
+    // Force the next textured draw to check the page again, otherwise it'll keep using the page texture shaders.
+    m_batch.texture_mode = BatchTextureMode::Disabled;
   }
 
   if (!GPUTextureCache::UpdateSettings(m_use_texture_cache, old_settings, error))

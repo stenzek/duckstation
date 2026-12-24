@@ -152,6 +152,27 @@ public:
     cmd.window = {{0xFF, 0xFF, 0x00, 0x00}};
   }
 
+  void TexturedQuad(s32 x, s32 y, u32 width, u32 height, u32 u, u32 v, GPUDrawModeReg draw_mode)
+  {
+    GPUBackendDrawPolygonCommand& cmd = Add<GPUBackendDrawPolygonCommand>(
+      VideoThreadCommandType::DrawPolygon, sizeof(GPUBackendDrawPolygonCommand::Vertex) * 4);
+    cmd.texture_enable = true;
+    cmd.raw_texture_enable = true;
+    cmd.quad_polygon = true;
+    cmd.num_vertices = 4;
+    cmd.draw_mode = draw_mode;
+    cmd.window = {{0xFF, 0xFF, 0x00, 0x00}};
+    for (u32 i = 0; i < 4; i++)
+    {
+      const u32 offset_x = (i & 1) ? width : 0;
+      const u32 offset_y = (i & 2) ? height : 0;
+      cmd.vertices[i].x = x + static_cast<s32>(offset_x);
+      cmd.vertices[i].y = y + static_cast<s32>(offset_y);
+      cmd.vertices[i].u = static_cast<u8>(u + offset_x);
+      cmd.vertices[i].v = static_cast<u8>(v + offset_y);
+    }
+  }
+
 private:
   template<typename T>
   T& Add(VideoThreadCommandType type, u32 extra_size = 0)
@@ -638,6 +659,112 @@ TEST_P(GPUHWDepth, DisablePGXPWithDifferentSpriteFilter)
 
   XorShift128PlusPlus rng(0x68AC);
   RunAndCompare(commands, rng);
+}
+
+// Changing settings shouldn't lose track of the texture page having been drawn to.
+TEST_P(GPUHWDepth, ReadDrawnRowAfterSettingsChange)
+{
+  GPUDrawModeReg draw_mode = {};
+  draw_mode.texture_mode = GPUTextureMode::Direct16Bit;
+
+  // The first quad doesn't read the drawn rows, so VRAM still has to be copied for the second one.
+  CommandList commands;
+  commands.SetDrawingArea({0, 0, VRAM_WIDTH - 1, VRAM_1MB_HEIGHT - 1});
+  commands.TexturedRectangle(512, 300, 16, 16, GetTexcoord(0, 0), draw_mode, {});
+  commands.Rectangle(64, 200, 64, 16, 0x123456, false, false);
+  commands.TexturedQuad(512, 10, 32, 16, 64, 10, draw_mode);
+  RunCommands(m_hw_backend.get(), commands);
+
+  const GPUSettings old_settings = g_gpu_settings;
+  g_gpu_settings.display_show_gpu_stats = !old_settings.display_show_gpu_stats;
+  Error error;
+  ASSERT_TRUE(m_hw_backend->UpdateSettings(old_settings, &error)) << error.GetDescription();
+
+  CommandList quad_commands;
+  quad_commands.TexturedQuad(512, 80, 32, 16, 64, 200, draw_mode);
+  RunCommands(m_hw_backend.get(), quad_commands);
+
+  GPUBackendReadVRAMCommand read_cmd = {};
+  read_cmd.type = VideoThreadCommandType::ReadVRAM;
+  read_cmd.width = VRAM_WIDTH;
+  read_cmd.height = VRAM_1MB_HEIGHT;
+  m_hw_backend->HandleCommand(&read_cmd);
+
+  const u16 expected = g_vram[200 * VRAM_WIDTH + 64];
+  EXPECT_NE(expected, 0);
+  EXPECT_EQ(g_vram[80 * VRAM_WIDTH + 512], expected);
+  EXPECT_EQ(g_vram[95 * VRAM_WIDTH + 543], expected);
+}
+
+// Software renderer needs the current palette when it's enabled, even if other settings were changed beforehand.
+TEST_P(GPUHWDepth, EnableSoftwareReadbacksReloadsCLUT)
+{
+  GPUTexturePaletteReg palette = {};
+  palette.y = 500;
+  GPUDrawModeReg draw_mode = {};
+  draw_mode.texture_mode = GPUTextureMode::Palette4Bit;
+
+  XorShift128PlusPlus rng(0x4242);
+  CommandList commands;
+  commands.SetDrawingArea({0, 0, VRAM_WIDTH - 1, VRAM_1MB_HEIGHT - 1});
+  commands.Upload(0, 0, VRAM_WIDTH, VRAM_1MB_HEIGHT, false, false, rng);
+  commands.TexturedRectangle(512, 80, 32, 8, 0, draw_mode, palette);
+  RunCommands(m_hw_backend.get(), commands);
+  std::memset(g_gpu_clut, 0, sizeof(g_gpu_clut));
+
+  Error error;
+  GPUSettings old_settings = g_gpu_settings;
+  g_gpu_settings.display_show_gpu_stats = !old_settings.display_show_gpu_stats;
+  ASSERT_TRUE(m_hw_backend->UpdateSettings(old_settings, &error)) << error.GetDescription();
+
+  old_settings = g_gpu_settings;
+  g_gpu_settings.gpu_use_software_renderer_for_readbacks = true;
+  ASSERT_TRUE(m_hw_backend->UpdateSettings(old_settings, &error)) << error.GetDescription();
+
+  EXPECT_EQ(std::memcmp(g_gpu_clut, &g_vram[palette.y * VRAM_WIDTH], sizeof(u16) * 16), 0);
+}
+
+// Drawing with the same texture page and palette has to go back to reading VRAM once the texture cache is disabled.
+TEST_P(GPUHWDepth, DisableTextureCacheWithSameTexturePage)
+{
+  static constexpr u32 WIDTH = 32;
+
+  g_gpu_settings.gpu_texture_cache = true;
+  m_hw_backend.reset();
+  m_hw_backend = GPUBackend::CreateHardwareBackend(false);
+  Error error;
+  ASSERT_TRUE(m_hw_backend->Initialize(false, &error)) << error.GetDescription();
+
+  GPUTexturePaletteReg palette = {};
+  palette.y = 500;
+  GPUDrawModeReg draw_mode = {};
+  draw_mode.texture_mode = GPUTextureMode::Palette4Bit;
+
+  XorShift128PlusPlus rng(0x8ACE);
+  CommandList commands;
+  commands.SetDrawingArea({0, 0, VRAM_WIDTH - 1, VRAM_1MB_HEIGHT - 1});
+  commands.Upload(0, 0, VRAM_WIDTH, VRAM_1MB_HEIGHT, false, false, rng);
+  commands.TexturedRectangle(512, 10, WIDTH, 8, 0, draw_mode, palette);
+  RunCommands(m_hw_backend.get(), commands);
+
+  const GPUSettings old_settings = g_gpu_settings;
+  g_gpu_settings.gpu_texture_cache = false;
+  ASSERT_TRUE(m_hw_backend->UpdateSettings(old_settings, &error)) << error.GetDescription();
+
+  // Same as the video thread does after updating settings, this binds the VRAM texture again.
+  m_hw_backend->RestoreDeviceContext();
+
+  // Both rectangles have the same texture, so they should look the same.
+  CommandList draw_commands;
+  draw_commands.TexturedRectangle(512, 40, WIDTH, 8, 0, draw_mode, palette);
+  RunCommands(m_hw_backend.get(), draw_commands);
+
+  GPUBackendReadVRAMCommand read_cmd = {};
+  read_cmd.type = VideoThreadCommandType::ReadVRAM;
+  read_cmd.width = VRAM_WIDTH;
+  read_cmd.height = VRAM_1MB_HEIGHT;
+  m_hw_backend->HandleCommand(&read_cmd);
+  EXPECT_EQ(std::memcmp(&g_vram[10 * VRAM_WIDTH + 512], &g_vram[40 * VRAM_WIDTH + 512], WIDTH * sizeof(u16)), 0);
 }
 
 // Known issue, see the note in GPU_HW::CopyVRAM(). Unmasked copies can leave the old mask in the depth buffer.
