@@ -883,6 +883,7 @@ bool GPU_HW::IsUsingDownsampling(const GPUBackendUpdateDisplayCommand* cmd) cons
 void GPU_HW::SetFullVRAMDirtyRectangle()
 {
   m_vram_dirty_draw_rect = GetVRAMSizeRect();
+  m_cached_uv_rect = INVALID_RECT;
   m_draw_mode.bits = INVALID_DRAW_MODE_BITS;
 }
 
@@ -919,6 +920,7 @@ void GPU_HW::AddDrawnRectangle(const GSVector4i rect)
 void GPU_HW::AddUnclampedDrawnRectangle(const GSVector4i rect)
 {
   m_vram_dirty_draw_rect = m_vram_dirty_draw_rect.runion(rect);
+  m_cached_uv_rect = INVALID_RECT;
   SetTexPageChangedOnOverlap(m_vram_dirty_draw_rect);
   if (m_use_texture_cache)
     GPUTextureCache::AddDrawnRectangle(rect, rect);
@@ -3801,6 +3803,25 @@ ALWAYS_INLINE_RELEASE void GPU_HW::CheckForTexPageOverlap(const GPUBackendDrawCo
       }
     }
 
+    // Drawing doesn't invalidate the GPU's texture cache, so when everything read since the last copy fits in the
+    // cache, assume it's still there, and don't copy again. Otherwise CTR's tiny self-sampling meshes need a copy for
+    // almost every polygon. Larger reads have to see the previous draws, e.g. the moon's glow in Castlevania SOTN.
+    if (update_drawn && tmode >= GPUTextureMode::Direct16Bit)
+    {
+      const GSVector4i new_cached_uv_rect = m_cached_uv_rect.runion(uv_rect);
+      const bool fits_in_cache = (new_cached_uv_rect.width() <= DIRECT_TEXTURE_CACHE_SIZE &&
+                                  new_cached_uv_rect.height() <= DIRECT_TEXTURE_CACHE_SIZE);
+      if (!update_written && !m_cached_uv_rect.eq(INVALID_RECT) && fits_in_cache)
+      {
+        // Same as above, later reads of any gap need to be checked.
+        m_cached_uv_rect = new_cached_uv_rect;
+        m_current_uv_rect = uv_rect;
+        return;
+      }
+
+      m_cached_uv_rect = uv_rect;
+    }
+
     if (update_drawn || update_written)
     {
       if (m_batch_index_count > 0)
@@ -4419,6 +4440,8 @@ void GPU_HW::ClearCache()
 {
   FlushRender();
 
+  m_cached_uv_rect = INVALID_RECT;
+
   // Force the check below to fail.
   m_draw_mode.bits = INVALID_DRAW_MODE_BITS;
 }
@@ -4472,6 +4495,10 @@ void GPU_HW::PrepareDraw(const GPUBackendDrawCommand* cmd)
                                                                                       m_draw_mode.mode_reg.texture_mode;
       const GSVector4i page_rect =
         GetTextureRect(m_draw_mode.mode_reg.GetTexturePageIndex(), m_draw_mode.mode_reg.texture_mode);
+
+      // Other textures replace what's in the GPU's texture cache.
+      if (gpu_texture_mode != GPUTextureMode::Direct16Bit || !page_rect.rcontains(m_cached_uv_rect))
+        m_cached_uv_rect = INVALID_RECT;
 
       // TODO: This will result in incorrect global-space UVs when the texture page wraps around.
       // Need to deal with it if it becomes a problem.

@@ -112,6 +112,10 @@ private:
     TEXPAGE_DIRTY_PAGE_RECT = (1 << 2),
     TEXPAGE_DIRTY_ONLY_UV_RECT = (1 << 3),
   };
+
+  // Area covered by the PSX GPU's 2KB texture cache in direct 16-bit mode.
+  static constexpr s32 DIRECT_TEXTURE_CACHE_SIZE = 32;
+
   static constexpr u32 INVALID_DRAW_MODE_TEXTURE_BITS = 0xFFFFu;
   static constexpr u32 INVALID_DRAW_MODE_BITS = 0xFFFFFFFFu;
 
@@ -354,6 +358,7 @@ private:
   GSVector4i m_vram_dirty_draw_rect = INVALID_RECT;
   GSVector4i m_vram_dirty_write_rect = INVALID_RECT; // TODO: Don't use in TC mode, should be kept at zero.
   GSVector4i m_current_uv_rect = INVALID_RECT;
+  GSVector4i m_cached_uv_rect = INVALID_RECT; // Direct UVs read since VRAM was copied, see CheckForTexPageOverlap().
   GSVector4i m_current_draw_rect = INVALID_RECT;
   GSVector4i m_depth_dirty_rect = INVALID_RECT; // Bounding box of depth written since the last clear.
   GSVector4i m_display_depth_rect = GSVector4i::zero();

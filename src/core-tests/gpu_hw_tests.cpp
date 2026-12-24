@@ -530,6 +530,37 @@ TEST_P(GPUHW, ReadDrawnRowBetweenPreviousReads)
   RunAndCompare(commands, rng);
 }
 
+// Reads which don't fit in the texture cache have to see the previous draw, even if the texture page doesn't change.
+// Castlevania SOTN draws the glow around the moon like this.
+TEST_P(GPUHW, LargeRecursiveReads)
+{
+  GPUDrawModeReg draw_mode = {};
+  draw_mode.texture_mode = GPUTextureMode::Direct16Bit;
+
+  CommandList commands;
+  for (u32 i = 0; i < 4; i++)
+    commands.TexturedRectangle(48 + (i * 48), 64, 48, 48, GetTexcoord(i * 48, 64), draw_mode, {});
+
+  XorShift128PlusPlus rng(0x3579);
+  RunAndCompare(commands, rng);
+}
+
+// Smaller reads can use what's in the texture cache, but not after it has been overwritten by something else.
+TEST_P(GPUHW, SmallReadAfterFill)
+{
+  GPUDrawModeReg draw_mode = {};
+  draw_mode.texture_mode = GPUTextureMode::Direct16Bit;
+
+  CommandList commands;
+  commands.Rectangle(64, 64, 16, 16, 0x0000FF, false, false);
+  commands.TexturedRectangle(128, 64, 16, 16, GetTexcoord(64, 64), draw_mode, {});
+  commands.Fill(64, 64, 16, 16, 0x00FF00);
+  commands.TexturedRectangle(160, 64, 16, 16, GetTexcoord(64, 64), draw_mode, {});
+
+  XorShift128PlusPlus rng(0x468A);
+  RunAndCompare(commands, rng);
+}
+
 // Resetting while the mask bit is being set shouldn't affect later draws. R4 shows 0x8000 as stripes around its FMVs.
 TEST_P(GPUHW, ClearVRAMResetsSetMask)
 {
@@ -663,6 +694,29 @@ TEST_P(GPUHWDepth, ReadingUndrawnRowsDoesNotCopyVRAM)
 
   XorShift128PlusPlus rng(0x3579);
   RunAndCompare(commands, rng);
+}
+
+// Each rectangle reads what the previous one drew, but it all fits in the texture cache, so the GPU wouldn't see it.
+// Copying VRAM for every polygon is very slow on mobile GPUs. Crash Team Racing does this with distant effects.
+TEST_P(GPUHWDepth, SmallRecursiveReadsDoNotCopyVRAM)
+{
+  static constexpr u32 NUM_RECTANGLES = 100;
+
+  GPUDrawModeReg draw_mode = {};
+  draw_mode.texture_mode = GPUTextureMode::Direct16Bit;
+
+  CommandList commands;
+  commands.SetDrawingArea({0, 0, VRAM_WIDTH - 1, VRAM_1MB_HEIGHT - 1});
+  for (u32 i = 0; i < NUM_RECTANGLES; i++)
+  {
+    const u32 x = 64 + (i % 12);
+    const u32 y = 64 + (i % 5);
+    commands.TexturedRectangle(static_cast<s32>(x + 1), static_cast<s32>(y), 2, 2, GetTexcoord(x, y), draw_mode, {});
+  }
+
+  const u32 old_copies = GPUDevice::GetStatistics().num_copies;
+  RunCommands(m_hw_backend.get(), commands);
+  EXPECT_LE(GPUDevice::GetStatistics().num_copies - old_copies, 4u);
 }
 
 // The second textured rectangle can't use the texture cache, while the first is still waiting to be drawn.
