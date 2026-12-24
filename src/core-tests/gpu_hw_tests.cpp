@@ -9,6 +9,7 @@
 #include "core/gpu_types.h"
 #include "core/settings.h"
 #include "core/shader_cache_version.h"
+#include "core/system_private.h"
 #include "core/video_thread_commands.h"
 
 #include "util/gpu_device.h"
@@ -539,6 +540,55 @@ TEST_P(GPUHW, ClearVRAMResetsSetMask)
 
   XorShift128PlusPlus rng(0x2468);
   RunAndCompare(commands, rng);
+}
+
+// Mask bits from after the state was saved shouldn't affect masked draws after loading it, i.e. rewind and runahead.
+TEST_P(GPUHW, LoadMemoryStateRestoresMask)
+{
+  for (const bool masked : {false, true})
+  {
+    SCOPED_TRACE(::testing::Message() << "Masked in state " << masked);
+
+    std::vector<u8> state_data(1024 * 1024);
+    System::MemorySaveState mss = {};
+    mss.gpu_state_data = state_data;
+    Error error;
+    mss.vram_texture = g_gpu_device->FetchTexture(
+      VRAM_WIDTH * m_hw_backend->GetResolutionScale(), VRAM_1MB_HEIGHT * m_hw_backend->GetResolutionScale(), 1, 1,
+      g_gpu_settings.gpu_multisamples,
+      (g_gpu_settings.gpu_multisamples > 1) ? GPUTexture::Type::RenderTarget : GPUTexture::Type::Texture,
+      GPUTextureFormat::RGBA8, GPUTexture::Flags::None, nullptr, 0, &error);
+    ASSERT_TRUE(mss.vram_texture) << error.GetDescription();
+
+    CommandList commands;
+    commands.SetDrawingArea({0, 0, VRAM_WIDTH - 1, VRAM_1MB_HEIGHT - 1});
+    commands.Rectangle(64, 200, 32, 8, 0x0000FF, masked, false);
+    RunCommands(m_hw_backend.get(), commands);
+
+    GPUBackendDoMemoryStateCommand state_cmd = {};
+    state_cmd.type = VideoThreadCommandType::SaveMemoryState;
+    state_cmd.memory_save_state = &mss;
+    m_hw_backend->HandleCommand(&state_cmd);
+
+    CommandList overwrite_commands;
+    overwrite_commands.Rectangle(64, 200, 32, 8, 0x00FF00, !masked, false);
+    RunCommands(m_hw_backend.get(), overwrite_commands);
+    m_hw_backend->FlushRender();
+
+    state_cmd.type = VideoThreadCommandType::LoadMemoryState;
+    m_hw_backend->HandleCommand(&state_cmd);
+
+    CommandList masked_commands;
+    masked_commands.Rectangle(64, 200, 32, 8, 0xFF0000, false, true);
+    RunCommands(m_hw_backend.get(), masked_commands);
+
+    GPUBackendReadVRAMCommand read_cmd = {};
+    read_cmd.type = VideoThreadCommandType::ReadVRAM;
+    read_cmd.width = VRAM_WIDTH;
+    read_cmd.height = VRAM_1MB_HEIGHT;
+    m_hw_backend->HandleCommand(&read_cmd);
+    EXPECT_EQ(g_vram[200 * VRAM_WIDTH + 64], masked ? 0x801F : 0x7C00);
+  }
 }
 
 INSTANTIATE_TEST_SUITE_P(, GPUHW,

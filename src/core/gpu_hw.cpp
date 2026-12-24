@@ -479,6 +479,12 @@ void GPU_HW::DoMemoryState(StateWrapper& sw, System::MemorySaveState& mss)
 
       g_gpu_device->CopyTextureRegion(m_vram_texture.get(), 0, 0, 0, 0, mss.vram_texture.get(), 0, 0, 0, 0,
                                       m_vram_texture->GetWidth(), m_vram_texture->GetHeight());
+
+      // Copying doesn't write depth, unlike UpdateVRAMOnGPU().
+      if (m_write_mask_as_depth)
+        UpdateDepthBufferFromMaskBit();
+      else if (m_pgxp_depth_buffer)
+        ClearDepthBuffer(false);
     }
     else
     {
