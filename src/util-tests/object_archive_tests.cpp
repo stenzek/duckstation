@@ -498,6 +498,56 @@ TEST(ObjectArchive, CloseAndReopenPersistence)
   }
 }
 
+TEST(ObjectArchive, TruncatedIndexEntryDiscarded)
+{
+  const u8 payload[] = {0xCA, 0xFE, 0xBA, 0xBE};
+
+  // The full index is 48 bytes: 8 byte file header, and two entries with a 16 byte header and 4 byte key.
+  // Cut the last entry off in the middle of the key, and in the middle of the header.
+  for (const s64 truncated_size : {46, 38})
+  {
+    SCOPED_TRACE(truncated_size);
+
+    TempArchiveFiles files;
+    ASSERT_TRUE(files.IsValid());
+
+    Error error;
+    {
+      ObjectArchive archive;
+      auto [idx, blob] = files.Release();
+      ASSERT_TRUE(archive.CreateFile(idx, blob, TEST_VERSION, &error)) << error.GetDescription();
+      for (const std::string_view key : {"key1", "key2"})
+      {
+        ASSERT_TRUE(archive.Insert(StringToCacheKey(key), payload, ObjectArchive::CompressType::Uncompressed, &error))
+          << error.GetDescription();
+      }
+    }
+
+    ASSERT_TRUE(files.Reopen());
+    ASSERT_TRUE(FileSystem::FTruncate64(files.IndexFile(), truncated_size, &error)) << error.GetDescription();
+
+    // The complete entry should survive, and inserting should not be affected by the partial entry.
+    {
+      ObjectArchive archive;
+      auto [idx, blob] = files.Release();
+      ASSERT_TRUE(archive.OpenFile(idx, blob, TEST_VERSION, &error)) << error.GetDescription();
+      EXPECT_EQ(archive.GetSize(), 1u);
+      ASSERT_TRUE(archive.Insert(StringToCacheKey("key3"), payload, ObjectArchive::CompressType::Uncompressed, &error))
+        << error.GetDescription();
+    }
+
+    ASSERT_TRUE(files.Reopen());
+    {
+      ObjectArchive archive;
+      auto [idx, blob] = files.Release();
+      ASSERT_TRUE(archive.OpenFile(idx, blob, TEST_VERSION, &error)) << error.GetDescription();
+      EXPECT_EQ(archive.GetSize(), 2u);
+      EXPECT_TRUE(archive.Contains(StringToCacheKey("key1")));
+      EXPECT_TRUE(archive.Contains(StringToCacheKey("key3")));
+    }
+  }
+}
+
 TEST(ObjectArchive, OutOfRangeIndexEntryRejected)
 {
   TempArchiveFiles files;

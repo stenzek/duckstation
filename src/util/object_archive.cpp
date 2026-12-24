@@ -293,6 +293,7 @@ bool ObjectArchive::ReadExisting(u32 version, std::FILE* index_file, std::FILE* 
   m_key_pool.reserve(static_cast<size_t>(index_file_size));
 
   Timer timer;
+  s64 index_end = sizeof(file_header);
   std::vector<u8> key;
   for (;;)
   {
@@ -318,6 +319,19 @@ bool ObjectArchive::ReadExisting(u32 version, std::FILE* index_file, std::FILE* 
     m_key_pool.insert(m_key_pool.end(), key.begin(), key.end());
     m_index.emplace_back(key_header.file_offset, key_header.compressed_size, key_header.uncompressed_size, offset,
                          key_size, static_cast<CompressType>(key_header.compress_type));
+    index_end += sizeof(key_header) + key_size;
+  }
+
+  // remove any partially-written entry at the end, otherwise new entries would be misaligned
+  if (index_end != index_file_size)
+  {
+    WARNING_LOG("Removing {} byte partial entry from end of index", index_file_size - index_end);
+    if (!FileSystem::FTruncate64(index_file, index_end, error))
+    {
+      m_index.clear();
+      m_key_pool.clear();
+      return false;
+    }
   }
 
   // ensure we don't write before seeking
