@@ -664,12 +664,23 @@ bool CompressHelpers::CompressHelper(ByteBuffer& ret, CompressType type, T data,
 
       ret.resize(compressed_size);
 
-      const size_t result = ZSTD_compress(ret.data(), compressed_size, data.data(), data.size(),
-                                          (clevel < 0) ? 0 : std::clamp(clevel, 1, 22));
+      ZSTD_CCtx* const cctx = ZSTD_createCCtx();
+      if (!cctx) [[unlikely]]
+      {
+        Error::SetStringView(error, "ZSTD_createCCtx() failed.");
+        return false;
+      }
+
+      // Checksums are off by default, unlike the other formats. Decompression verifies them when present.
+      ZSTD_CCtx_setParameter(cctx, ZSTD_c_compressionLevel, (clevel < 0) ? 0 : std::clamp(clevel, 1, 22));
+      ZSTD_CCtx_setParameter(cctx, ZSTD_c_checksumFlag, 1);
+
+      const size_t result = ZSTD_compress2(cctx, ret.data(), compressed_size, data.data(), data.size());
+      ZSTD_freeCCtx(cctx);
       if (ZSTD_isError(result)) [[unlikely]]
       {
         const char* errstr = ZSTD_getErrorString(ZSTD_getErrorCode(result));
-        Error::SetStringFmt(error, "ZSTD_compress() failed: {}", errstr ? errstr : "<unknown>");
+        Error::SetStringFmt(error, "ZSTD_compress2() failed: {}", errstr ? errstr : "<unknown>");
         return false;
       }
 

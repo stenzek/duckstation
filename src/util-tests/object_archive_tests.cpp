@@ -8,6 +8,7 @@
 #include "common/path.h"
 #include "common/scoped_guard.h"
 #include "common/types.h"
+#include "common/xorshift_prng.h"
 
 #include <fmt/format.h>
 #include <gtest/gtest.h>
@@ -300,6 +301,39 @@ TEST(ObjectArchive, InsertAndLookupCompressed)
   ASSERT_TRUE(result.has_value()) << error.GetDescription();
   ASSERT_EQ(result->size(), payload.size());
   EXPECT_EQ(std::memcmp(result->data(), payload.data(), payload.size()), 0);
+}
+
+TEST(ObjectArchive, CorruptedCompressedObjectRejected)
+{
+  TempArchiveFiles files;
+  ASSERT_TRUE(files.IsValid());
+
+  // Random data is stored as raw blocks, so without a checksum corruption would go unnoticed.
+  std::vector<u8> payload(4096);
+  XorShift128PlusPlus rng(1);
+  std::ranges::generate(payload, [&rng]() { return static_cast<u8>(rng.NextRange(256)); });
+
+  Error error;
+  {
+    ObjectArchive archive;
+    auto [idx, blob] = files.Release();
+    ASSERT_TRUE(archive.CreateFile(idx, blob, TEST_VERSION, &error)) << error.GetDescription();
+    ASSERT_TRUE(archive.Insert(StringToCacheKey("key"), payload, ObjectArchive::CompressType::Zstandard, &error))
+      << error.GetDescription();
+  }
+
+  ASSERT_TRUE(files.Reopen());
+  u8 value;
+  ASSERT_TRUE(FileSystem::FSeek64(files.BlobFile(), 2048, SEEK_SET, &error)) << error.GetDescription();
+  ASSERT_EQ(std::fread(&value, sizeof(value), 1, files.BlobFile()), 1u);
+  value ^= 1;
+  ASSERT_TRUE(FileSystem::FSeek64(files.BlobFile(), 2048, SEEK_SET, &error)) << error.GetDescription();
+  ASSERT_EQ(std::fwrite(&value, sizeof(value), 1, files.BlobFile()), 1u);
+
+  ObjectArchive archive;
+  auto [idx, blob] = files.Release();
+  ASSERT_TRUE(archive.OpenFile(idx, blob, TEST_VERSION, &error)) << error.GetDescription();
+  EXPECT_FALSE(archive.Lookup(StringToCacheKey("key"), &error).has_value());
 }
 
 // ---------------------------------------------------------------------------
