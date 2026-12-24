@@ -208,6 +208,37 @@ TEST(CDImage, IsoRawDetectedAsRaw)
   EXPECT_EQ(std::memcmp(sector.data(), raw.data(), raw.size()), 0);
 }
 
+TEST(CDImage, PpfStartsAtFirstTrack)
+{
+  TempFile iso("duckstation_cd_image_ppf", "iso");
+  ASSERT_TRUE(iso.IsValid());
+  std::array<u8, CDImage::RAW_SECTOR_SIZE> raw = MakePatternSector();
+  std::memcpy(raw.data(), CDImage::SECTOR_SYNC_DATA.data(), CDImage::SECTOR_SYNC_DATA.size());
+  raw[15] = 0x02;
+  ASSERT_TRUE(FileSystem::WriteBinaryFile(iso.GetPath().c_str(), raw));
+
+  // Version 1 is a 56 byte header, followed by the offset, size and data of each patch.
+  std::vector<u8> patch(56);
+  std::memcpy(patch.data(), "PPF1", 4);
+  patch.insert(patch.end(), {0x64, 0x00, 0x00, 0x00, 0x02, 0x12, 0x34});
+  const std::string ppf_path = Path::ReplaceExtension(iso.GetPath(), "ppf");
+  const ScopedGuard delete_ppf([&ppf_path]() { FileSystem::DeleteFile(ppf_path.c_str()); });
+  ASSERT_TRUE(FileSystem::WriteBinaryFile(ppf_path.c_str(), patch));
+
+  Error error;
+  std::unique_ptr<CDImage> image = CDImage::Open(iso.GetPath().c_str(), true, &error);
+  ASSERT_TRUE(image) << error.GetDescription();
+  EXPECT_EQ(image->GetLBACount(), 2u * CDImage::FRAMES_PER_SECOND + 1u); // includes pregap
+  EXPECT_EQ(image->GetPositionOnDisc(), 2u * CDImage::FRAMES_PER_SECOND);
+
+  // Can be read without seeking first, like other images.
+  std::array<u8, CDImage::RAW_SECTOR_SIZE> sector;
+  ASSERT_TRUE(image->ReadRawSector(sector.data(), nullptr));
+  raw[0x64] = 0x12;
+  raw[0x65] = 0x34;
+  EXPECT_EQ(sector, raw);
+}
+
 TEST(CDImage, PbpMultiDisc)
 {
   static constexpr u32 NUM_SECTORS = 32;

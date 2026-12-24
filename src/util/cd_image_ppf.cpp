@@ -93,9 +93,16 @@ bool CDImagePPF::Open(const char* path, std::unique_ptr<CDImage> parent_image, E
   // copy all the stuff from the parent image
   m_path = parent_image->GetPath();
   m_is_physical_device = parent_image->IsPhysicalDevice();
+  m_lba_count = parent_image->GetLBACount();
   m_tracks = parent_image->GetTracks();
   m_indices = parent_image->GetIndices();
   m_parent_image = std::move(parent_image);
+
+  if (!Seek(1, Position{0, 0, 0})) [[unlikely]]
+  {
+    Error::SetStringView(error, "Failed to seek to start of disc.");
+    return false;
+  }
 
   if (magic == 0x33465050) // PPF3
     return ReadV3Patch(fp.get(), error);
