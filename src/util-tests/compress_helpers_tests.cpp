@@ -51,3 +51,41 @@ TEST(CompressHelpers, DeflateDecompressToSpan)
     CompressHelpers::DecompressBuffer(decompressed, CompressType::Deflate, truncated, payload.size()).has_value());
   EXPECT_FALSE(CompressHelpers::DecompressBuffer(decompressed, CompressType::Deflate, truncated).has_value());
 }
+
+TEST(CompressHelpers, XZDecompressToSpan)
+{
+  std::vector<u8> payload(4096);
+  for (size_t i = 0; i < payload.size(); i++)
+    payload[i] = static_cast<u8>(i);
+
+  Error error;
+  const CompressHelpers::OptionalByteBuffer compressed =
+    CompressHelpers::CompressToBuffer(CompressType::XZ, std::span<const u8>(payload), -1, &error);
+  ASSERT_TRUE(compressed.has_value()) << error.GetDescription();
+
+  // The actual size should be returned, regardless of what the caller provides.
+  for (const std::optional<size_t> size :
+       {std::optional<size_t>(payload.size()), std::optional<size_t>(payload.size() + 1), std::optional<size_t>()})
+  {
+    std::vector<u8> decompressed(payload.size() + 1);
+    EXPECT_EQ(CompressHelpers::DecompressBuffer(decompressed, CompressType::XZ, compressed->cspan(), size, &error),
+              payload.size())
+      << error.GetDescription();
+    decompressed.resize(payload.size());
+    EXPECT_TRUE(std::ranges::equal(decompressed, payload));
+  }
+}
+
+TEST(CompressHelpers, InvalidDataReturnsNullopt)
+{
+  const std::vector<u8> garbage(64, 0xCC);
+  std::vector<u8> decompressed(64);
+
+  for (const CompressType type : {CompressType::Deflate, CompressType::Zstandard, CompressType::XZ})
+  {
+    SCOPED_TRACE(static_cast<int>(type));
+    EXPECT_FALSE(CompressHelpers::GetDecompressedSize(type, garbage).has_value());
+    EXPECT_FALSE(CompressHelpers::GetDecompressedSize(type, {}).has_value());
+    EXPECT_FALSE(CompressHelpers::DecompressBuffer(decompressed, type, garbage).has_value());
+  }
+}

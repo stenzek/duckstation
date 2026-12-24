@@ -146,7 +146,7 @@ std::optional<size_t> CompressHelpers::GetZstdDecompressedSize(std::span<const u
       runtime_decompressed_size >= std::numeric_limits<size_t>::max()) [[unlikely]]
   {
     Error::SetStringView(error, "Failed to get uncompressed size.");
-    return false;
+    return std::nullopt;
   }
 
   return static_cast<size_t>(runtime_decompressed_size);
@@ -477,7 +477,7 @@ std::optional<size_t> CompressHelpers::GetDecompressedSize(CompressType type, st
   if (data.size() == 0) [[unlikely]]
   {
     Error::SetStringView(error, "Buffer is empty.");
-    return false;
+    return std::nullopt;
   }
 
   switch (type)
@@ -613,12 +613,12 @@ std::optional<size_t> CompressHelpers::DecompressBuffer(std::span<u8> dst, Compr
     {
       XzDecompressor dc;
       if (!dc.Init(data, error))
-        return false;
+        return std::nullopt;
 
       if (!dc.Decompress(dst, error))
         return std::nullopt;
 
-      return decompressed_size;
+      return dc.GetStreamSize();
     }
 
       DefaultCaseIsUnreachable()
