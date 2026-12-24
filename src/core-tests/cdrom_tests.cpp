@@ -275,6 +275,7 @@ public:
       Track{1, PREGAP_FRAMES, 0, PREGAP_FRAMES + data_sectors, TrackMode::Mode2Form1, SubchannelMode::None, control});
     m_lba_count = PREGAP_FRAMES + data_sectors;
     AddLeadOutIndex();
+    Seek(1, Position{0, 0, 0});
   }
 
   void SetPhysicalDevice(bool physical) { m_is_physical_device = physical; }
