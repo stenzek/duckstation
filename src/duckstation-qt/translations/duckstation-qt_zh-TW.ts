@@ -484,7 +484,7 @@ Do you want to enable hardcore mode?</source>
         <source>%n achievements are not supported by DuckStation.</source>
         <comment>Achievement popup</comment>
         <translation>
-            &lt;numerusform&gt;DuckStation 不支援 %n 項成就。&lt;/numerusform&gt;
+            <numerusform>DuckStation 不支援 %n 項成就。</numerusform>
         </translation>
     </message>
     <message>
@@ -571,7 +571,7 @@ This session will start in offline mode.</source>
         <source>Synchronizing %n offline unlocks with the server.</source>
         <comment>Synchronizing Unlocks</comment>
         <translation>
-            &lt;numerusform&gt;正在向伺服器同步%n項離線解鎖的成就。&lt;/numerusform&gt;
+            <numerusform>正在向伺服器同步%n項離線解鎖的成就。</numerusform>
         </translation>
     </message>
     <message>
@@ -590,7 +590,7 @@ This session will start in offline mode.</source>
         <source>Prefetching achievement badges (%n remaining)...</source>
         <comment>Achievement badge prefetch count</comment>
         <translation>
-            &lt;numerusform&gt;正在預取成就徽章 (剩餘%n個)…&lt;/numerusform&gt;
+            <numerusform>正在預取成就徽章 (剩餘%n個)…</numerusform>
         </translation>
     </message>
     <message>
@@ -668,7 +668,7 @@ We will keep trying to submit this request.</source>
         <source>%n achievements are not supported by DuckStation and cannot be unlocked.</source>
         <comment>Unsupported achievement count</comment>
         <translation>
-            &lt;numerusform&gt;DuckStation 不支援 %n 項成就，因此無法解鎖。&lt;/numerusform&gt;
+            <numerusform>DuckStation 不支援 %n 項成就，因此無法解鎖。</numerusform>
         </translation>
     </message>
     <message>
@@ -763,14 +763,14 @@ We will keep trying to submit this request.</source>
         <source>You have unlocked {} of %n achievements</source>
         <comment>Achievement popup</comment>
         <translation>
-            &lt;numerusform&gt;您已經解鎖了%n項成就中的{}項&lt;/numerusform&gt;
+            <numerusform>您已經解鎖了%n項成就中的{}項</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>and earned {} of %n points</source>
         <comment>Achievement popup</comment>
         <translation>
-            &lt;numerusform&gt;並獲得了%n點中的{}點&lt;/numerusform&gt;
+            <numerusform>並獲得了%n點中的{}點</numerusform>
         </translation>
     </message>
     <message>
@@ -781,14 +781,14 @@ We will keep trying to submit this request.</source>
         <source>%n achievements</source>
         <comment>Mastery popup</comment>
         <translation>
-            &lt;numerusform&gt;%n項成就&lt;/numerusform&gt;
+            <numerusform>%n項成就</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n points</source>
         <comment>Achievement points</comment>
         <translation>
-            &lt;numerusform&gt;%n點數&lt;/numerusform&gt;
+            <numerusform>%n點數</numerusform>
         </translation>
     </message>
     <message>
@@ -815,7 +815,7 @@ Unread messages: {}</source>
         <source>%n unlocks have not been confirmed by the server.</source>
         <comment>Pause Menu</comment>
         <translation>
-            &lt;numerusform&gt;%n個解鎖尚未得到伺服器確認。&lt;/numerusform&gt;
+            <numerusform>%n個解鎖尚未得到伺服器確認。</numerusform>
         </translation>
     </message>
     <message>
@@ -858,14 +858,14 @@ Unread messages: {}</source>
         <source>You have unlocked all achievements and earned %n points!</source>
         <comment>Point count</comment>
         <translation>
-            &lt;numerusform&gt;您已經解鎖了全部成就並獲得了%n點數！&lt;/numerusform&gt;
+            <numerusform>您已經解鎖了全部成就並獲得了%n點數！</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>You have unlocked all achievements in this subset and earned %n points!</source>
         <comment>Point count</comment>
         <translation>
-            &lt;numerusform&gt;您已經解鎖了此子集中的全部成就並獲得了%n點數！&lt;/numerusform&gt;
+            <numerusform>您已經解鎖了此子集中的全部成就並獲得了%n點數！</numerusform>
         </translation>
     </message>
     <message>
@@ -928,7 +928,7 @@ Unread messages: {}</source>
         <source>This game has %n leaderboards.</source>
         <comment>Leaderboard count</comment>
         <translation>
-            &lt;numerusform&gt;此遊戲有%n個排行榜。&lt;/numerusform&gt;
+            <numerusform>此遊戲有%n個排行榜。</numerusform>
         </translation>
     </message>
     <message>
@@ -975,7 +975,7 @@ Unread messages: {}</source>
         <source>This subset has %n leaderboards.</source>
         <comment>Leaderboard count</comment>
         <translation>
-            &lt;numerusform&gt;此子集有%n個排行榜。&lt;/numerusform&gt;
+            <numerusform>此子集有%n個排行榜。</numerusform>
         </translation>
     </message>
     <message>
@@ -1068,7 +1068,7 @@ Unread messages: {}</source>
     <message numerus="yes">
         <source>%n sectors</source>
         <translation>
-            &lt;numerusform&gt;%n 個扇區&lt;/numerusform&gt;
+            <numerusform>%n 個扇區</numerusform>
         </translation>
     </message>
     <message>
@@ -2406,7 +2406,7 @@ These files are deleted if DuckStation is uninstalled.</source>
         <comment>achievement_points_format_string</comment>
         <extracomment>Android plural quantities: one=&quot;%1$d point&quot;; other=&quot;%1$d points&quot;</extracomment>
         <translation>
-            &lt;numerusform&gt;%1$d 點&lt;/numerusform&gt;
+            <numerusform>%1$d 點</numerusform>
         </translation>
     </message>
     <message>
@@ -2479,7 +2479,7 @@ These files are deleted if DuckStation is uninstalled.</source>
         <comment>leaderboard_summary_format_string</comment>
         <extracomment>Android plural quantities: one=&quot;%d leaderboard&quot;; other=&quot;%d leaderboards&quot;</extracomment>
         <translation>
-            &lt;numerusform&gt;%d 個排行榜&lt;/numerusform&gt;
+            <numerusform>%d 個排行榜</numerusform>
         </translation>
     </message>
     <message>
@@ -3087,7 +3087,7 @@ These files are deleted if DuckStation is uninstalled.</source>
         <comment>settings_memory_card_multitap_mode</comment>
         <extracomment>Android plural quantities: one=&quot;Current Multitap Mode: %1$s (%2$d Card)&quot;; other=&quot;Current Multitap Mode: %1$s (%2$d Cards)&quot;</extracomment>
         <translation>
-            &lt;numerusform&gt;目前多重聯結器模式：%1$s（%2$d 張記憶卡）&lt;/numerusform&gt;
+            <numerusform>目前多重聯結器模式：%1$s（%2$d 張記憶卡）</numerusform>
         </translation>
     </message>
     <message>
@@ -3368,7 +3368,7 @@ Are you sure you wish to continue without selecting a BIOS image?</source>
         <comment>controller_binding_multiple_bindings</comment>
         <extracomment>Android plural quantities: one=&quot;&lt;%d Binding&gt;&quot;; other=&quot;&lt;%d Bindings&gt;&quot;</extracomment>
         <translation>
-            &lt;numerusform&gt;&lt;%d 個繫結&gt;&lt;/numerusform&gt;
+            <numerusform>&lt;%d 個繫結&gt;</numerusform>
         </translation>
     </message>
     <message>
@@ -4580,7 +4580,7 @@ Your touchscreen controller layout was also converted, but the new controller is
         <comment>achievement_unsupported_count_format_string</comment>
         <extracomment>Android plural quantities: one=&quot;%1$d achievement is not supported by DuckStation and cannot be unlocked.&quot;; other=&quot;%1$d achievements are not supported by DuckStation and cannot be unlocked.&quot;</extracomment>
         <translation>
-            &lt;numerusform&gt;DuckStation 不支援 %1$d 項成就，無法解鎖這些成就。&lt;/numerusform&gt;
+            <numerusform>DuckStation 不支援 %1$d 項成就，無法解鎖這些成就。</numerusform>
         </translation>
     </message>
     <message>
@@ -4968,7 +4968,7 @@ Your touchscreen controller layout was also converted, but the new controller is
         <comment>edit_macro_toggle_every_frames</comment>
         <extracomment>Android plural quantities: one=&quot;Toggle every %d frame&quot;; other=&quot;Toggle every %d frames&quot;</extracomment>
         <translation>
-            &lt;numerusform&gt;每隔 %d 幀切換一次&lt;/numerusform&gt;
+            <numerusform>每隔 %d 幀切換一次</numerusform>
         </translation>
     </message>
     <message>
@@ -5001,7 +5001,7 @@ Your touchscreen controller layout was also converted, but the new controller is
         <comment>edit_macro_wait_frames</comment>
         <extracomment>Android plural quantities: one=&quot;%d frame&quot;; other=&quot;%d frames&quot;</extracomment>
         <translation>
-            &lt;numerusform&gt;%d 幀&lt;/numerusform&gt;
+            <numerusform>%d 幀</numerusform>
         </translation>
     </message>
     <message>
@@ -5613,7 +5613,7 @@ You can change this later with the &quot;Start in Big Picture Mode&quot; option 
         <comment>postfx_subframes_frames</comment>
         <extracomment>Android plural quantities: one=&quot;%d Frame&quot;; other=&quot;%d Frames&quot;</extracomment>
         <translation>
-            &lt;numerusform&gt;%d幀&lt;/numerusform&gt;
+            <numerusform>%d幀</numerusform>
         </translation>
     </message>
     <message>
@@ -5854,7 +5854,7 @@ Additional border overlays can be added in
         <comment>game_properties_import_count</comment>
         <extracomment>Android plural quantities: one=&quot;%d patch code was added.&quot;; other=&quot;%d patch codes were added.&quot;</extracomment>
         <translation>
-            &lt;numerusform&gt;已新增 %d 條補丁程式碼。&lt;/numerusform&gt;
+            <numerusform>已新增 %d 條補丁程式碼。</numerusform>
         </translation>
     </message>
     <message>
@@ -5975,7 +5975,7 @@ Are you sure you want to continue?</source>
         <comment>patch_codes_group_count</comment>
         <extracomment>Android plural quantities: one=&quot;%d patch&quot;; other=&quot;%d patches&quot;</extracomment>
         <translation>
-            &lt;numerusform&gt;%d 個補丁&lt;/numerusform&gt;
+            <numerusform>%d 個補丁</numerusform>
         </translation>
     </message>
     <message>
@@ -6828,7 +6828,7 @@ bin格式的多軌遊戲需要提示單（.cue）才能啟動。</translation>
         <comment>settings_duration_seconds</comment>
         <extracomment>Android plural quantities: one=&quot;%d second&quot;; other=&quot;%d seconds&quot;</extracomment>
         <translation>
-            &lt;numerusform&gt;%d秒&lt;/numerusform&gt;
+            <numerusform>%d秒</numerusform>
         </translation>
     </message>
     <message numerus="yes">
@@ -6836,7 +6836,7 @@ bin格式的多軌遊戲需要提示單（.cue）才能啟動。</translation>
         <comment>settings_runahead_frames</comment>
         <extracomment>Android plural quantities: one=&quot;%d Frame&quot;; other=&quot;%d Frames&quot;</extracomment>
         <translation>
-            &lt;numerusform&gt;%d幀&lt;/numerusform&gt;
+            <numerusform>%d幀</numerusform>
         </translation>
     </message>
     <message>
@@ -7340,7 +7340,7 @@ bin格式的多軌遊戲需要提示單（.cue）才能啟動。</translation>
         <comment>achievement_points_short_format_string</comment>
         <extracomment>Android plural quantities: one=&quot;%1$d pt&quot;; other=&quot;%1$d pts&quot;</extracomment>
         <translation>
-            &lt;numerusform&gt;%1$d 點&lt;/numerusform&gt;
+            <numerusform>%1$d 點</numerusform>
         </translation>
     </message>
     <message>
@@ -7353,7 +7353,7 @@ bin格式的多軌遊戲需要提示單（.cue）才能啟動。</translation>
         <comment>achievement_summary_points_format_string</comment>
         <extracomment>Android plural quantities: one=&quot;%1$d of %2$d point&quot;; other=&quot;%1$d of %2$d points&quot;</extracomment>
         <translation>
-            &lt;numerusform&gt;%1$d/%2$d 點&lt;/numerusform&gt;
+            <numerusform>%1$d/%2$d 點</numerusform>
         </translation>
     </message>
     <message>
@@ -8011,7 +8011,7 @@ Would you like to import one now?</source>
         <comment>settings_readahead_sectors_value</comment>
         <extracomment>Android plural quantities: one=&quot;%d Sector&quot;; other=&quot;%d Sectors&quot;</extracomment>
         <translation>
-            &lt;numerusform&gt;%d個扇區&lt;/numerusform&gt;
+            <numerusform>%d個扇區</numerusform>
         </translation>
     </message>
     <message>
@@ -9644,7 +9644,7 @@ You can manually update DuckStation by re-downloading the latest release. Do you
         <source>%n tracks covering {0} MB ({1} MB on disk)</source>
         <comment>Number of tracks</comment>
         <translation>
-            &lt;numerusform&gt;%n個軌道，涵蓋{0} MB (磁碟佔用{1} MB)&lt;/numerusform&gt;
+            <numerusform>%n個軌道，涵蓋{0} MB (磁碟佔用{1} MB)</numerusform>
         </translation>
     </message>
     <message>
@@ -10047,7 +10047,7 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
         <source>%n game patch changes take effect after a restart.</source>
         <comment>OSD Message</comment>
         <translation>
-            &lt;numerusform&gt;對遊戲補丁所做的 %n 項更改將在重啟後生效。&lt;/numerusform&gt;
+            <numerusform>對遊戲補丁所做的 %n 項更改將在重啟後生效。</numerusform>
         </translation>
     </message>
     <message>
@@ -10058,14 +10058,14 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
         <source>%n game patches are active.</source>
         <comment>OSD Message</comment>
         <translation>
-            &lt;numerusform&gt;%n個遊戲補丁處於活動狀態。&lt;/numerusform&gt;
+            <numerusform>%n個遊戲補丁處於活動狀態。</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n cheats are enabled.</source>
         <comment>OSD Message</comment>
         <translation>
-            &lt;numerusform&gt;%n條金手指已啟用。&lt;/numerusform&gt;
+            <numerusform>%n條金手指已啟用。</numerusform>
         </translation>
     </message>
     <message>
@@ -10080,14 +10080,14 @@ Trying to use this cheat will not work as expected. Do you want to continue?</so
         <source>%n cheats</source>
         <comment>Cheats blocked by hardcore mode</comment>
         <translation>
-            &lt;numerusform&gt;%n條金手指&lt;/numerusform&gt;
+            <numerusform>%n條金手指</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n patches</source>
         <comment>Patches blocked by hardcore mode</comment>
         <translation>
-            &lt;numerusform&gt;%n個補丁&lt;/numerusform&gt;
+            <numerusform>%n個補丁</numerusform>
         </translation>
     </message>
     <message>
@@ -11461,7 +11461,7 @@ The &quot;alternate&quot; color is used when analog mode is active.</source>
     <message numerus="yes">
         <source>%n button(s)</source>
         <translation>
-            &lt;numerusform&gt;%n 個按鍵&lt;/numerusform&gt;
+            <numerusform>%n 個按鍵</numerusform>
         </translation>
     </message>
     <message>
@@ -11483,7 +11483,7 @@ The &quot;alternate&quot; color is used when analog mode is active.</source>
     <message numerus="yes">
         <source>%n frame(s)</source>
         <translation>
-            &lt;numerusform&gt;%n 幀&lt;/numerusform&gt;
+            <numerusform>%n 幀</numerusform>
         </translation>
     </message>
     <message>
@@ -11501,7 +11501,7 @@ The &quot;alternate&quot; color is used when analog mode is active.</source>
     <message numerus="yes">
         <source>%n action(s)</source>
         <translation>
-            &lt;numerusform&gt;%n 個動作&lt;/numerusform&gt;
+            <numerusform>%n 個動作</numerusform>
         </translation>
     </message>
     <message>
@@ -12294,13 +12294,13 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
     <message numerus="yes">
         <source>&amp;Nop %n Instruction(s)</source>
         <translation>
-            &lt;numerusform&gt;將%n條指令替換為空操作(&amp;N)&lt;/numerusform&gt;
+            <numerusform>將%n條指令替換為空操作(&amp;N)</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>&amp;Copy %n Instruction(s)</source>
         <translation>
-            &lt;numerusform&gt;複製%n條指令(&amp;C)&lt;/numerusform&gt;
+            <numerusform>複製%n條指令(&amp;C)</numerusform>
         </translation>
     </message>
     <message>
@@ -12394,7 +12394,7 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
     <message numerus="yes">
         <source>Loaded %n saved breakpoint(s).</source>
         <translation>
-            &lt;numerusform&gt;已載入%n個儲存的斷點。&lt;/numerusform&gt;
+            <numerusform>已載入%n個儲存的斷點。</numerusform>
         </translation>
     </message>
     <message>
@@ -12404,7 +12404,7 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
     <message numerus="yes">
         <source>Loaded %n symbol(s) from %1.</source>
         <translation>
-            &lt;numerusform&gt;已從 %1 載入 %n 個符號。&lt;/numerusform&gt;
+            <numerusform>已從 %1 載入 %n 個符號。</numerusform>
         </translation>
     </message>
     <message>
@@ -12427,7 +12427,7 @@ This file can be several gigabytes, so be aware of SSD wear.</source>
         <source>Copied %n instruction(s) to the clipboard.</source>
         <comment>CopyRange</comment>
         <translation>
-            &lt;numerusform&gt;已將%n條指令複製到剪貼簿。&lt;/numerusform&gt;
+            <numerusform>已將%n條指令複製到剪貼簿。</numerusform>
         </translation>
     </message>
     <message>
@@ -12804,7 +12804,7 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     <message numerus="yes">
         <source>A %1MB rewind buffer holds %n state(s), allowing you to rewind up to %2 second(s).</source>
         <translation>
-            &lt;numerusform&gt;%1 MB 的倒帶緩衝可容納 %n 個倒帶存檔，最多可倒帶 %2 秒。&lt;/numerusform&gt;
+            <numerusform>%1 MB 的倒帶緩衝可容納 %n 個倒帶存檔，最多可倒帶 %2 秒。</numerusform>
         </translation>
     </message>
     <message>
@@ -17315,27 +17315,27 @@ Do you want to {1} anyway?</source>
         <source>%n seconds remaining</source>
         <comment>Loading time</comment>
         <translation>
-            &lt;numerusform&gt;剩餘%n秒&lt;/numerusform&gt;
+            <numerusform>剩餘%n秒</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n minutes remaining</source>
         <comment>Loading time</comment>
         <translation>
-            &lt;numerusform&gt;剩餘%n分&lt;/numerusform&gt;
+            <numerusform>剩餘%n分</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n button(s)</source>
         <translation>
-            &lt;numerusform&gt;%n 個按鍵&lt;/numerusform&gt;
+            <numerusform>%n 個按鍵</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n Frames</source>
         <comment>Subframe count</comment>
         <translation>
-            &lt;numerusform&gt;%n幀&lt;/numerusform&gt;
+            <numerusform>%n幀</numerusform>
         </translation>
     </message>
 </context>
@@ -17476,7 +17476,7 @@ Do you want to {1} anyway?</source>
         <source>%n replacement textures found.</source>
         <comment>Replacement texture count</comment>
         <translation>
-            &lt;numerusform&gt;找到%n個替換紋理。&lt;/numerusform&gt;
+            <numerusform>找到%n個替換紋理。</numerusform>
         </translation>
     </message>
     <message>
@@ -18841,7 +18841,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message numerus="yes">
         <source>%n patches</source>
         <translation>
-            &lt;numerusform&gt;%n 個補丁&lt;/numerusform&gt;
+            <numerusform>%n 個補丁</numerusform>
         </translation>
     </message>
 </context>
@@ -18978,13 +18978,13 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message numerus="yes">
         <source>%n player(s)</source>
         <translation>
-            &lt;numerusform&gt;%n名玩家&lt;/numerusform&gt;
+            <numerusform>%n名玩家</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n memory card block(s)</source>
         <translation>
-            &lt;numerusform&gt;%n個記憶卡區塊&lt;/numerusform&gt;
+            <numerusform>%n個記憶卡區塊</numerusform>
         </translation>
     </message>
     <message>
@@ -20067,19 +20067,19 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message numerus="yes">
         <source>%n seconds</source>
         <translation>
-            &lt;numerusform&gt;%n 秒&lt;/numerusform&gt;
+            <numerusform>%n 秒</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n minutes</source>
         <translation>
-            &lt;numerusform&gt;%n 分鐘&lt;/numerusform&gt;
+            <numerusform>%n 分鐘</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n hours</source>
         <translation>
-            &lt;numerusform&gt;%n 小時&lt;/numerusform&gt;
+            <numerusform>%n 小時</numerusform>
         </translation>
     </message>
     <message>
@@ -20106,7 +20106,7 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <source>%n days ago</source>
         <comment>Date difference</comment>
         <translation>
-            &lt;numerusform&gt;%n 天前&lt;/numerusform&gt;
+            <numerusform>%n 天前</numerusform>
         </translation>
     </message>
     <message>
@@ -20125,42 +20125,42 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <source>%n seconds ago</source>
         <comment>Time difference</comment>
         <translation>
-            &lt;numerusform&gt;%n 秒前&lt;/numerusform&gt;
+            <numerusform>%n 秒前</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n minutes ago</source>
         <comment>Time difference</comment>
         <translation>
-            &lt;numerusform&gt;%n 分鐘前&lt;/numerusform&gt;
+            <numerusform>%n 分鐘前</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n hours ago</source>
         <comment>Time difference</comment>
         <translation>
-            &lt;numerusform&gt;%n 小時前&lt;/numerusform&gt;
+            <numerusform>%n 小時前</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n weeks ago</source>
         <comment>Time difference</comment>
         <translation>
-            &lt;numerusform&gt;%n 周前&lt;/numerusform&gt;
+            <numerusform>%n 周前</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n months ago</source>
         <comment>Time difference</comment>
         <translation>
-            &lt;numerusform&gt;%n 個月前&lt;/numerusform&gt;
+            <numerusform>%n 個月前</numerusform>
         </translation>
     </message>
     <message numerus="yes">
         <source>%n years ago</source>
         <comment>Time difference</comment>
         <translation>
-            &lt;numerusform&gt;%n 年前&lt;/numerusform&gt;
+            <numerusform>%n 年前</numerusform>
         </translation>
     </message>
     <message>
@@ -20911,7 +20911,7 @@ Shift-click to set multiple bindings.</source>
     <message numerus="yes">
         <source>%n bindings</source>
         <translation>
-            &lt;numerusform&gt;%n個繫結&lt;/numerusform&gt;
+            <numerusform>%n個繫結</numerusform>
         </translation>
     </message>
 </context>
@@ -23506,7 +23506,7 @@ Error: {1}</source>
     <message numerus="yes">
         <source>%n block(s) free</source>
         <translation>
-            &lt;numerusform&gt;%n格 空餘&lt;/numerusform&gt;
+            <numerusform>%n格 空餘</numerusform>
         </translation>
     </message>
     <message>
@@ -23777,7 +23777,7 @@ Error: {1}</source>
         <source>Current Multitap Mode: %1 (%n Cards)</source>
         <comment>Card Count</comment>
         <translation>
-            &lt;numerusform&gt;目前多接頭模式: %1 (%n張記憶卡)&lt;/numerusform&gt;
+            <numerusform>目前多接頭模式: %1 (%n張記憶卡)</numerusform>
         </translation>
     </message>
     <message>
@@ -27697,7 +27697,7 @@ Are you sure you wish to continue without selecting a BIOS image?</source>
         <source>%n BIOS images found. You can install additional BIOS images if desired.</source>
         <comment>BIOS Count</comment>
         <translation>
-            &lt;numerusform&gt;找到 %n 個 BIOS 映象。你可以根據需要安裝其他 BIOS 映象。&lt;/numerusform&gt;
+            <numerusform>找到 %n 個 BIOS 映象。你可以根據需要安裝其他 BIOS 映象。</numerusform>
         </translation>
     </message>
     <message>
@@ -27877,7 +27877,7 @@ Are you sure you want to continue?</source>
     <message numerus="yes">
         <source>You cannot pause until another %n second(s) have passed.</source>
         <translation>
-            &lt;numerusform&gt;您必須等待%n秒後才能暫停。&lt;/numerusform&gt;
+            <numerusform>您必須等待%n秒後才能暫停。</numerusform>
         </translation>
     </message>
     <message>
