@@ -2430,8 +2430,9 @@ void VulkanDevice::ClearRenderTarget(GPUTexture* t, u32 c)
       VulkanTexture* T = static_cast<VulkanTexture*>(t);
 
       // NVIDIA workaround below, or when in a ROV pass we can't use vkCmdClearAttachments().
+      // It also can't clear anything outside of the render area.
       if ((m_current_render_pass_flags & GPUPipeline::BindRenderTargetsAsImages) ||
-          m_driver_type == GPUDriverType::NVIDIAProprietary)
+          m_driver_type == GPUDriverType::NVIDIAProprietary || !m_current_render_area.eq(T->GetRect()))
       {
         EndRenderPass();
       }
@@ -2463,6 +2464,11 @@ void VulkanDevice::ClearDepth(GPUTexture* t, float d)
     {
       EndRenderPass();
       T->TransitionSubresourcesToLayout(m_current_command_buffer, 0, 1, 0, 1, T->GetLayout(), T->GetLayout());
+    }
+    else if (!m_current_render_area.eq(T->GetRect()))
+    {
+      // Can't clear anything outside of the render area.
+      EndRenderPass();
     }
     else
     {
@@ -3065,9 +3071,42 @@ void VulkanDevice::SetRenderTargets(GPUTexture* const* rts, u32 num_rts, GPUText
   }
 }
 
+VkRect2D VulkanDevice::UpdateRenderArea(const VulkanTexture* target, bool whole_target, VkRenderPass render_pass)
+{
+  // Tile-based GPUs have to load and store everything in the render area, even if nothing is drawn there.
+  // Use the whole target when drawing outside of the hint, that way the pass only has to be restarted once.
+  static constexpr u32 MIN_ALIGNMENT = 64;
+
+  const GSVector4i target_rect = target->GetRect();
+  const GSVector4i hint = target->GetRenderAreaHint().rintersect(target_rect);
+  const GSVector4i scissor = m_current_scissor.rintersect(target_rect);
+  m_current_render_area = target_rect;
+  if (!whole_target && !hint.rempty() && hint.rcontains(scissor))
+  {
+    // Can only be queried with a render pass object, i.e. not with dynamic rendering.
+    VkExtent2D granularity = {};
+    if (render_pass != VK_NULL_HANDLE)
+      vkGetRenderAreaGranularity(m_device, render_pass, &granularity);
+
+    const u32 align_x = std::max(granularity.width, MIN_ALIGNMENT);
+    const u32 align_y = std::max(granularity.height, MIN_ALIGNMENT);
+    m_current_render_area = GSVector4i(Common::AlignDown(hint.left, align_x), Common::AlignDown(hint.top, align_y),
+                                       Common::AlignUp(hint.right, align_x), Common::AlignUp(hint.bottom, align_y))
+                              .rintersect(target_rect);
+  }
+
+  return VkRect2D{{m_current_render_area.left, m_current_render_area.top},
+                  {static_cast<u32>(m_current_render_area.width()), static_cast<u32>(m_current_render_area.height())}};
+}
+
 void VulkanDevice::BeginRenderPass()
 {
   DebugAssert(!InRenderPass());
+
+  // Clears have to cover the whole target.
+  bool has_clear = (m_current_depth_target && m_current_depth_target->IsClearedOrInvalidated());
+  for (u32 i = 0; i < m_num_current_render_targets; i++)
+    has_clear |= m_current_render_targets[i]->IsClearedOrInvalidated();
 
   // All textures should be in shader read only optimal already, but just in case..
   const u32 num_textures = GetActiveTexturesForLayout(m_current_pipeline_layout);
@@ -3172,7 +3211,7 @@ void VulkanDevice::BeginRenderPass()
 
       const VulkanTexture* const rt_or_ds =
         (m_num_current_render_targets > 0) ? m_current_render_targets[0] : m_current_depth_target;
-      ri.renderArea = {{}, {rt_or_ds->GetWidth(), rt_or_ds->GetHeight()}};
+      ri.renderArea = UpdateRenderArea(rt_or_ds, has_clear, VK_NULL_HANDLE);
     }
     else
     {
@@ -3246,7 +3285,7 @@ void VulkanDevice::BeginRenderPass()
 
       const VulkanTexture* const rt_or_ds = static_cast<const VulkanTexture*>(
         (m_num_current_render_targets > 0) ? m_current_render_targets[0] : m_current_depth_target);
-      bi.renderArea.extent = {rt_or_ds->GetWidth(), rt_or_ds->GetHeight()};
+      bi.renderArea = UpdateRenderArea(rt_or_ds, has_clear, bi.renderPass);
     }
     else
     {
@@ -3517,6 +3556,17 @@ void VulkanDevice::SetScissor(const GSVector4i rc)
 
 void VulkanDevice::PreDrawCheck()
 {
+  // Can't draw outside of the render area.
+  if ((m_dirty_flags & DIRTY_FLAG_SCISSOR) && InRenderPass() &&
+      (m_num_current_render_targets > 0 || m_current_depth_target))
+  {
+    const VulkanTexture* const rt_or_ds =
+      (m_num_current_render_targets > 0) ? m_current_render_targets[0] : m_current_depth_target;
+    const GSVector4i scissor = m_current_scissor.rintersect(rt_or_ds->GetRect());
+    if (!scissor.rempty() && !m_current_render_area.rcontains(scissor))
+      EndRenderPass();
+  }
+
   if (!InRenderPass())
     BeginRenderPass();
 

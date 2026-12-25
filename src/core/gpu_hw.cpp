@@ -2560,7 +2560,9 @@ void GPU_HW::SetViewport()
 
 void GPU_HW::SetScissor()
 {
-  g_gpu_device->SetScissor(m_clamped_drawing_area.mul32l(GSVector4i(m_resolution_scale)));
+  const GSVector4i scaled_drawing_area = m_clamped_drawing_area.mul32l(GSVector4i(m_resolution_scale));
+  m_vram_texture->SetRenderAreaHint(scaled_drawing_area);
+  g_gpu_device->SetScissor(scaled_drawing_area);
 }
 
 void GPU_HW::MapGPUBuffer(u32 required_vertices, u32 required_indices)
@@ -4010,6 +4012,9 @@ void GPU_HW::FillVRAM(u32 x, u32 y, u32 width, u32 height, u32 color, bool inter
   std::memset(uniforms.pad, 0, sizeof(uniforms.pad));
 
   const GSVector4i scaled_bounds = bounds.mul32l(GSVector4i(m_resolution_scale));
+
+  // Games usually clear the buffer that they're about to draw to, before changing the drawing area.
+  m_vram_texture->SetRenderAreaHint(scaled_bounds);
   g_gpu_device->SetScissor(scaled_bounds);
   DrawScreenQuad(scaled_bounds, m_vram_texture->GetSizeVec(), GSVector4::zero(), &uniforms, sizeof(uniforms));
 

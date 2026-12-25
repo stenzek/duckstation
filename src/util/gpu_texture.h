@@ -131,6 +131,17 @@ public:
     m_clear_value.depth = depth;
   }
 
+  /// Hint for the area which is expected to be drawn to. Draws outside of it are still valid, but may be slower.
+  /// An empty rectangle means that the whole texture is expected to be drawn to.
+  ALWAYS_INLINE GSVector4i GetRenderAreaHint() const
+  {
+    return GSVector4i::loadl<false>(m_render_area_hint.data()).u16to32();
+  }
+  ALWAYS_INLINE void SetRenderAreaHint(const GSVector4i rc)
+  {
+    GSVector4i::storel<false>(m_render_area_hint.data(), rc.pu32());
+  }
+
   size_t GetVRAMUsage() const;
 
   bool IsCompressedFormat() const;
@@ -177,6 +188,9 @@ protected:
   State m_state = State::Dirty;
 
   ClearValue m_clear_value = {};
+
+  // Stored as 16-bit to avoid the alignment requirements of GSVector4i.
+  std::array<u16, 4> m_render_area_hint = {};
 };
 
 IMPLEMENT_ENUM_CLASS_BITWISE_OPERATORS(GPUTexture::Flags);

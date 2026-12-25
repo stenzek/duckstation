@@ -1225,6 +1225,7 @@ void GPUDevice::RecycleTexture(std::unique_ptr<GPUTexture> texture)
 
   const bool is_texture = IsTexturePoolType(texture->GetType());
   TexturePool& pool = is_texture ? m_texture_pool : m_target_pool;
+  texture->SetRenderAreaHint(GSVector4i::zero());
   pool.push_back({std::move(texture), m_texture_pool_counter, key});
 
   const u32 max_size = is_texture ? MAX_TEXTURE_POOL_SIZE : MAX_TARGET_POOL_SIZE;

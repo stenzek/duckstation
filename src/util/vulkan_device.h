@@ -359,6 +359,9 @@ private:
 
   s32 IsRenderTargetBoundIndex(const GPUTexture* tex) const;
 
+  /// Returns the area to use for a render pass, based on the hint for the target unless whole_target is set.
+  VkRect2D UpdateRenderArea(const VulkanTexture* target, bool whole_target, VkRenderPass render_pass);
+
   /// Applies any changed state.
   void PreDrawCheck();
   void PreDispatchCheck();
@@ -421,6 +424,7 @@ private:
   VulkanTexture* m_current_depth_target = nullptr;
   VkFramebuffer m_current_framebuffer = VK_NULL_HANDLE;
   VkRenderPass m_current_render_pass = VK_NULL_HANDLE;
+  GSVector4i m_current_render_area = GSVector4i::cxpr(0);
 
   std::array<VulkanTexture*, MAX_TEXTURE_SAMPLERS> m_current_textures = {};
   std::array<VkSampler, MAX_TEXTURE_SAMPLERS> m_current_samplers = {};
