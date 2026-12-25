@@ -1,0 +1,48 @@
+name: Feature request
+description: Request a feature to be added or improved in DuckStation. This is not a support forum.
+body:
+
+- type: markdown
+  attributes:
+    value: |
+      ## The issue tracker is not a replacement for support
+      If you are asking how to do something, or whether DuckStation can already do it, ask on the [Discord server](https://www.duckstation.org/discord.html) instead. **Support requests and incomplete requests will be closed without a response.**
+
+- type: checkboxes
+  attributes:
+    label: Checklist
+    options:
+      - label: This is a feature request, not a request for help or support.
+        required: true
+      - label: I have searched [open and closed issues](https://github.com/stenzek/duckstation/issues?q=is%3Aissue), and this feature has not already been requested.
+        required: true
+      - label: I have checked that the latest **preview** version does not already have this feature.
+        required: true
+      - label: This is a single feature for Windows, Linux or macOS.
+        required: true
+
+- type: textarea
+  attributes:
+    label: Problem statement
+    description: What are you trying to do, and why can't you do it with DuckStation today?
+  validations:
+    required: true
+
+- type: textarea
+  attributes:
+    label: Proposed solution
+    description: What should be added or changed, and how should it work?
+  validations:
+    required: true
+
+- type: textarea
+  attributes:
+    label: Alternatives considered
+    description: Existing options or workarounds you have tried, and why they are not enough.
+  validations:
+    required: true
+
+- type: textarea
+  attributes:
+    label: Additional context
+    description: Anything else which may be relevant, e.g. mockups, or games which would benefit.

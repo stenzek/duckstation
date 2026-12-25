@@ -1,0 +1,6 @@
+blank_issues_enabled: false
+
+contact_links:
+  - name: Help and support
+    url: https://www.duckstation.org/discord.html
+    about: Setup, controllers, performance, dumping console BIOS/game discs, or not sure if it's a bug? Ask on Discord, not here.

@@ -1,0 +1,101 @@
+name: Bug report
+description: Report a reproducible bug in DuckStation. This is not a support forum.
+body:
+
+- type: markdown
+  attributes:
+    value: |
+      ## The issue tracker is not a replacement for support
+      If you need help with setup, controllers, performance, dumping your console's BIOS images or discs, or you are not sure whether your problem is a bug, ask on the [Discord server](https://www.duckstation.org/discord.html) instead. **Support requests and incomplete reports will be closed without a response.**
+
+      Before creating a bug report:
+      1. Update to the latest **preview** version, and check that the bug still happens.
+      2. Enable **Safe Mode** in the settings window, restart the game, and check that the bug still happens. This temporarily disables enhancements, cheats and patches without changing your configuration.
+      3. Verify your disc image by right-clicking the game, opening its properties, and clicking **Verify**. Bugs caused by bad dumps, modified games and ROM hacks are not accepted.
+      4. Do not share save state files. (Sharing memory card files is OK.)
+      5. Ensure the bug is **reproducible**, and provide the steps in the field below. "X happens at random" is not something we can debug or fix.
+
+- type: checkboxes
+  attributes:
+    label: Checklist
+    options:
+      - label: This is a bug in DuckStation, not a request for help or support.
+        required: true
+      - label: I have searched [open and closed issues](https://github.com/stenzek/duckstation/issues?q=is%3Aissue), and this bug has not already been reported.
+        required: true
+      - label: I am using the latest official **preview** build for Windows, Linux or macOS, downloaded from this GitHub repository or [duckstation.org](https://duckstation.org/).
+        required: true
+      - label: The bug still happens with Safe Mode enabled, or it is a bug in an enhancement or feature that Safe Mode disables.
+        required: true
+
+- type: input
+  attributes:
+    label: DuckStation version
+    description: Copy this from **Help -> About DuckStation**. "Latest" is not a version.
+  validations:
+    required: true
+
+- type: input
+  attributes:
+    label: Game
+    description: Serial, title and region of the game. If the bug is not related to a game, write "None".
+    placeholder: SLUS-00404 Ace Combat 2 (USA)
+  validations:
+    required: true
+
+- type: textarea
+  attributes:
+    label: Description of the bug
+    description: What happens, and what should happen instead? Attach screenshots or video for graphical bugs.
+  validations:
+    required: true
+
+- type: textarea
+  attributes:
+    label: Steps to reproduce
+    description: |
+      List every step needed to see the bug, starting from launching DuckStation. Bugs which cannot be reproduced cannot be fixed.
+      If it happens partway through a game, attach a zipped memory card file from close to that point.
+    placeholder: |
+      1. Start the game
+      2. ...
+  validations:
+    required: true
+
+- type: input
+  attributes:
+    label: System information
+    description: Operating system version, CPU, GPU, and GPU driver version.
+    placeholder: Windows 11 24H2, Ryzen 5 5600X, GeForce RTX 3060 (driver 566.36)
+  validations:
+    required: true
+
+- type: dropdown
+  attributes:
+    label: Renderer
+    description: For graphical bugs, also test the Software renderer, and say in the description whether it is affected.
+    options:
+      - Automatic
+      - Direct3D 11
+      - Direct3D 12
+      - Metal
+      - Vulkan
+      - OpenGL
+      - Software
+      - Not applicable
+  validations:
+    required: true
+
+- type: textarea
+  attributes:
+    label: Log file
+    description: |
+      Enable **Log To File** in **Settings -> Advanced**, reproduce the bug, then drag and drop `duckstation.log` here.
+      It is in the user directory, which can be opened with **Tools -> Open Data Directory**.
+  validations:
+    required: true
+
+- type: textarea
+  attributes:
+    label: Additional context
+    description: Anything else which may be relevant, e.g. non-default settings needed to trigger the bug, or the last version which worked.
