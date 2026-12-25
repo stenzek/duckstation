@@ -27,7 +27,7 @@ ZSTD = 2
 # Bus::DoState: u32 RAM size, five access time records (60 bytes), RAM, MEMCTRL (9 u32), RAM_SIZE register.
 TIMINGS_SIZE = 60
 MEMCTRL_SIZE = 9 * 4
-RAM_SIZE_REGISTER = 0xB88
+RAM_SIZE_REGISTERS = (0xB88, 0x888)  # 8 MB and 2 MB window
 
 
 def find_ram(data, size):
@@ -37,7 +37,7 @@ def find_ram(data, size):
     p = data.find(key)
     while p >= 0:
         reg = p + 4 + TIMINGS_SIZE + size + MEMCTRL_SIZE
-        if reg + 4 <= len(data) and (struct.unpack_from('<I', data, reg)[0] & 0xFFF) == RAM_SIZE_REGISTER:
+        if reg + 4 <= len(data) and struct.unpack_from('<I', data, reg)[0] in RAM_SIZE_REGISTERS:
             found.append(p)
         p = data.find(key, p + 1)
     if len(found) != 1:
