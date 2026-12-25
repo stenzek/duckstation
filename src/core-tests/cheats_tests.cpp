@@ -171,6 +171,7 @@ TEST(Cheats, ParseAndFormatCodeInfoOverrides)
                                             "OverrideCPUOverclock = 200\n"
                                             "DisableWidescreenRendering = true\n"
                                             "ForcePGXPPreserveProjectionPrecision = true\n"
+                                            "OverridePGXPCPUMode = false\n"
                                             "ForceVSyncTimeoutScaling = true\n"
                                             "ForceSPUImmediateKeyOnOff = true\n"
                                             "OverrideRAMSize = 8MBForced\n"
@@ -191,6 +192,7 @@ TEST(Cheats, ParseAndFormatCodeInfoOverrides)
   EXPECT_EQ(code.override_cpu_overclock, 200u);
   EXPECT_TRUE(code.disable_widescreen_rendering);
   EXPECT_TRUE(code.force_pgxp_preserve_projection_precision);
+  EXPECT_EQ(code.override_pgxp_cpu_mode, std::make_optional(false));
   EXPECT_TRUE(code.force_vsync_timeout_scaling);
   EXPECT_TRUE(code.force_spu_immediate_key_on_off);
   EXPECT_EQ(code.override_ram_size, std::make_optional(CPURAMSize::Expanded8MBForced));
@@ -513,6 +515,37 @@ TEST(Cheats, PGXPPreserveProjectionPrecisionOverride)
         EXPECT_EQ(g_settings.gpu_pgxp_preserve_proj_fp, force_precision || preserve_precision);
         EXPECT_EQ(g_settings.gpu_pgxp_enable, pgxp_enabled);
       }
+    }
+  }
+}
+
+TEST(Cheats, PGXPCPUModeOverride)
+{
+  const Settings old_settings = g_settings;
+  const ScopedGuard restore_settings([&old_settings]() { g_settings = old_settings; });
+
+  for (const std::optional<bool> override_mode : {std::optional<bool>(), std::optional(false), std::optional(true)})
+  {
+    Cheats::CodeMetadata metadata = MakeMetadata(Cheats::CodeType::Gameshark);
+    metadata.override_pgxp_cpu_mode = override_mode;
+    Error error;
+    std::unique_ptr<Cheats::CheatCode> code = Cheats::ParseCode(std::move(metadata), "80010000 0001\n", &error);
+    ASSERT_NE(code, nullptr) << error.GetDescription();
+    EXPECT_EQ(code->HasAnySettingOverrides(), override_mode.has_value());
+
+    for (const bool cpu_mode : {false, true})
+    {
+      // cpu_mode is what the game database selected.
+      g_settings.gpu_pgxp_cpu_mode = SettingOverrideMode::Automatic;
+      g_settings.gpu_pgxp_cpu = cpu_mode;
+      code->ApplySettingOverrides();
+      EXPECT_EQ(g_settings.gpu_pgxp_cpu, override_mode.value_or(cpu_mode));
+
+      // The user's choice takes precedence.
+      g_settings.gpu_pgxp_cpu_mode = cpu_mode ? SettingOverrideMode::Enabled : SettingOverrideMode::Disabled;
+      g_settings.gpu_pgxp_cpu = cpu_mode;
+      code->ApplySettingOverrides();
+      EXPECT_EQ(g_settings.gpu_pgxp_cpu, cpu_mode);
     }
   }
 }

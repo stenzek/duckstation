@@ -280,7 +280,8 @@ bool Cheats::CheatCode::HasAnySettingOverrides() const
           m_metadata.force_vsync_timeout_scaling || m_metadata.force_spu_immediate_key_on_off ||
           m_metadata.override_ram_size.has_value() || m_metadata.override_vram_size.has_value() ||
           m_metadata.override_aspect_ratio.has_value() || m_metadata.override_video_timing.has_value() ||
-          m_metadata.override_cpu_overclock.has_value() || !m_metadata.override_cpu_overclock_with.empty());
+          m_metadata.override_pgxp_cpu_mode.has_value() || m_metadata.override_cpu_overclock.has_value() ||
+          !m_metadata.override_cpu_overclock_with.empty());
 }
 
 void Cheats::CheatCode::ApplySettingOverrides() const
@@ -310,6 +311,12 @@ void Cheats::CheatCode::ApplySettingOverrides() const
   {
     DEV_LOG("Enabling PGXP preserve projection precision from {} patch.", GetName());
     g_settings.gpu_pgxp_preserve_proj_fp = true;
+  }
+  if (m_metadata.override_pgxp_cpu_mode.has_value() && g_settings.gpu_pgxp_cpu_mode == SettingOverrideMode::Automatic)
+  {
+    DEV_LOG("{} PGXP CPU mode from {} patch.", m_metadata.override_pgxp_cpu_mode.value() ? "Enabling" : "Disabling",
+            GetName());
+    g_settings.gpu_pgxp_cpu = m_metadata.override_pgxp_cpu_mode.value();
   }
   if (m_metadata.force_vsync_timeout_scaling &&
       (!g_settings.cpu_idle_fast_forward || !g_settings.cpu_idle_timeout_scale))
@@ -718,6 +725,8 @@ std::string Cheats::FormatCodeForFile(const CodeInfo& code)
     fmt::format_to(appender, "DisableWidescreenRendering = true\n");
   if (code.force_pgxp_preserve_projection_precision)
     fmt::format_to(appender, "ForcePGXPPreserveProjectionPrecision = true\n");
+  if (code.override_pgxp_cpu_mode.has_value())
+    fmt::format_to(appender, "OverridePGXPCPUMode = {}\n", code.override_pgxp_cpu_mode.value());
   if (code.force_vsync_timeout_scaling)
     fmt::format_to(appender, "ForceVSyncTimeoutScaling = true\n");
   if (code.force_spu_immediate_key_on_off)
@@ -2123,6 +2132,14 @@ bool Cheats::ParseSettingOverride(CodeMetadata* metadata, const std::string_view
   else if (key == "ForcePGXPPreserveProjectionPrecision")
   {
     metadata->force_pgxp_preserve_projection_precision = StringUtil::FromChars<bool>(value).value_or(false);
+  }
+  else if (key == "OverridePGXPCPUMode")
+  {
+    const std::optional<bool> enabled = StringUtil::FromChars<bool>(value);
+    if (!enabled.has_value())
+      WARNING_LOG("Invalid PGXP CPU mode at line {}: {}", line_number, value);
+    else
+      metadata->override_pgxp_cpu_mode = enabled;
   }
   else if (key == "ForceVSyncTimeoutScaling")
   {
