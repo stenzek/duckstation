@@ -927,9 +927,18 @@ void Host::FrameDoneOnVideoThread(GPUBackend* gpu_backend, u32 frame_number)
 {
   using namespace RegTestHost;
 
+  // Presenting would normally unbind VRAM, but there's no swap chain. Do it here so render passes are split the same.
+  if (g_gpu_device)
+  {
+    g_gpu_device->SetRenderTargets(nullptr, 0, nullptr);
+    gpu_backend->RestoreDeviceContext();
+  }
+
   if (s_locals.frame_dump_interval == 0 || (frame_number % s_locals.frame_dump_interval) != 0 ||
       !VideoPresenter::HasDisplayTexture())
+  {
     return;
+  }
 
   // Need to take a copy of the display texture.
   GPUTexture* const read_texture = VideoPresenter::GetDisplayTexture();
