@@ -2805,6 +2805,16 @@
   serials:
     - SLPS-00080
     - SLPS-00081
+- name: "Strider 2"
+  saveName: "Strider 2 (Europe)"
+  serials:
+    - SLES-02867
+    - SLES-12867
+- name: "Strider 2"
+  saveName: "Strider 2 (USA)"
+  serials:
+    - SLUS-01142
+    - SLUS-01163
 - name: "Strider Hiryuu 1 & 2"
   saveName: "Strider Hiryuu 1 & 2 (Japan)"
   serials:
