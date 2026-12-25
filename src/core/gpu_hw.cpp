@@ -2955,7 +2955,7 @@ ALWAYS_INLINE_RELEASE bool GPU_HW::ExpandLineTriangles(BatchVertex* vertices)
 }
 
 void GPU_HW::ComputePolygonUVLimits(const GPUBackendDrawCommand* cmd, BatchVertex* vertices, u32 num_vertices,
-                                    bool clamp_uvs)
+                                    bool clamp_uvs, const GSVector4i draw_rect)
 {
   DebugAssert(num_vertices == 3 || num_vertices == 4);
 
@@ -2990,7 +2990,7 @@ void GPU_HW::ComputePolygonUVLimits(const GPUBackendDrawCommand* cmd, BatchVerte
   }
 
   if (ShouldCheckForTexPageOverlap())
-    CheckForTexPageOverlap(cmd, GSVector4i(min).upl32(GSVector4i(max)).u16to32());
+    CheckForTexPageOverlap(cmd, GSVector4i(min).upl32(GSVector4i(max)).u16to32(), draw_rect);
 }
 
 void GPU_HW::SetBatchDepthBuffer(const GPUBackendDrawCommand* cmd, bool enabled)
@@ -3344,8 +3344,9 @@ void GPU_HW::DrawSprite(const GPUBackendDrawRectangleCommand* cmd)
 
       if (cmd->texture_enable && ShouldCheckForTexPageOverlap())
       {
-        CheckForTexPageOverlap(cmd, GSVector4i(static_cast<s32>(min_u), static_cast<s32>(min_v),
-                                               static_cast<s32>(max_u), static_cast<s32>(max_v)));
+        const GSVector4i uv_rect(static_cast<s32>(min_u), static_cast<s32>(min_v), static_cast<s32>(max_u),
+                                 static_cast<s32>(max_v));
+        CheckForTexPageOverlap(cmd, uv_rect, uv_rect.add32(GSVector4i::cxpr(0, 0, 1, 1)));
       }
 
       const u16 start_u = Truncate16(tex_start_x - native_flip_offset_x);
@@ -3621,7 +3622,11 @@ ALWAYS_INLINE_RELEASE void GPU_HW::FinishPolygonDraw(const GPUBackendDrawCommand
 
   const bool clamp_uvs = ShouldClampUVs(m_batch.sprite_mode ? m_sprite_texture_filtering : m_texture_filtering);
   if (cmd->texture_enable && m_compute_uv_range)
-    ComputePolygonUVLimits(cmd, vertices.data(), num_vertices, clamp_uvs);
+  {
+    const GSVector4i draw_rect =
+      (num_vertices == 4) ? clamped_draw_rect_012.runion(clamped_draw_rect_123) : clamped_draw_rect_012;
+    ComputePolygonUVLimits(cmd, vertices.data(), num_vertices, clamp_uvs, draw_rect);
+  }
 
   AddDrawnRectangle(clamped_draw_rect_012);
 
@@ -3713,7 +3718,8 @@ bool GPU_HW::BlitVRAMReplacementTexture(GPUTexture* tex, u32 dst_x, u32 dst_y, u
   return true;
 }
 
-ALWAYS_INLINE_RELEASE void GPU_HW::CheckForTexPageOverlap(const GPUBackendDrawCommand* cmd, GSVector4i uv_rect)
+ALWAYS_INLINE_RELEASE void GPU_HW::CheckForTexPageOverlap(const GPUBackendDrawCommand* cmd, GSVector4i uv_rect,
+                                                          const GSVector4i draw_rect)
 {
   DebugAssert((m_texpage_dirty != 0 || m_texture_dumping) && m_batch.texture_mode != BatchTextureMode::Disabled);
 
@@ -3808,10 +3814,19 @@ ALWAYS_INLINE_RELEASE void GPU_HW::CheckForTexPageOverlap(const GPUBackendDrawCo
     // almost every polygon. Larger reads have to see the previous draws, e.g. the moon's glow in Castlevania SOTN.
     if (update_drawn && tmode >= GPUTextureMode::Direct16Bit)
     {
-      const GSVector4i new_cached_uv_rect = m_cached_uv_rect.runion(uv_rect);
-      const bool fits_in_cache = (new_cached_uv_rect.width() <= DIRECT_TEXTURE_CACHE_SIZE &&
-                                  new_cached_uv_rect.height() <= DIRECT_TEXTURE_CACHE_SIZE);
-      if (!update_written && !m_cached_uv_rect.eq(INVALID_RECT) && fits_in_cache)
+      const auto fits_in_cache = [](const GSVector4i rect) {
+        return (rect.width() <= DIRECT_TEXTURE_CACHE_SIZE && rect.height() <= DIRECT_TEXTURE_CACHE_SIZE);
+      };
+
+      // Polygons can't read more texels than the pixels they draw, so ones that are small on-screen don't fill the
+      // cache regardless of their UV range. Only the dirty part matters. CTR's meshes have these at the left of the
+      // screen, because U is set to 255 for vertices that are off-screen.
+      GSVector4i read_rect = uv_rect;
+      if (!fits_in_cache(uv_rect) && fits_in_cache(draw_rect))
+        read_rect = uv_rect.rintersect(m_vram_dirty_draw_rect);
+
+      const GSVector4i new_cached_uv_rect = m_cached_uv_rect.runion(read_rect);
+      if (!update_written && !m_cached_uv_rect.eq(INVALID_RECT) && fits_in_cache(new_cached_uv_rect))
       {
         // Same as above, later reads of any gap need to be checked.
         m_cached_uv_rect = new_cached_uv_rect;
@@ -3819,7 +3834,7 @@ ALWAYS_INLINE_RELEASE void GPU_HW::CheckForTexPageOverlap(const GPUBackendDrawCo
         return;
       }
 
-      m_cached_uv_rect = uv_rect;
+      m_cached_uv_rect = read_rect;
     }
 
     if (update_drawn || update_written)

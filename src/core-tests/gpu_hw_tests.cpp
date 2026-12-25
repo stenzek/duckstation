@@ -153,6 +153,19 @@ public:
     cmd.window = {{0xFF, 0xFF, 0x00, 0x00}};
   }
 
+  void TexturedTriangle(const std::array<GPUBackendDrawPolygonCommand::Vertex, 3>& vertices, GPUDrawModeReg draw_mode)
+  {
+    GPUBackendDrawPolygonCommand& cmd =
+      Add<GPUBackendDrawPolygonCommand>(VideoThreadCommandType::DrawPolygon, sizeof(vertices));
+    cmd.num_vertices = 3;
+    cmd.texture_enable = true;
+    cmd.raw_texture_enable = true;
+    cmd.draw_mode = draw_mode;
+    cmd.window = {{0xFF, 0xFF, 0x00, 0x00}};
+    for (size_t i = 0; i < vertices.size(); i++)
+      cmd.vertices[i] = vertices[i];
+  }
+
   void TexturedQuad(s32 x, s32 y, u32 width, u32 height, u32 u, u32 v, GPUDrawModeReg draw_mode)
   {
     GPUBackendDrawPolygonCommand& cmd = Add<GPUBackendDrawPolygonCommand>(
@@ -712,6 +725,39 @@ TEST_P(GPUHWDepth, SmallRecursiveReadsDoNotCopyVRAM)
     const u32 x = 64 + (i % 12);
     const u32 y = 64 + (i % 5);
     commands.TexturedRectangle(static_cast<s32>(x + 1), static_cast<s32>(y), 2, 2, GetTexcoord(x, y), draw_mode, {});
+  }
+
+  const u32 old_copies = GPUDevice::GetStatistics().num_copies;
+  RunCommands(m_hw_backend.get(), commands);
+  EXPECT_LE(GPUDevice::GetStatistics().num_copies - old_copies, 4u);
+}
+
+// Same as above, but the off-screen vertices have a U of 255, so the UV range is much larger than what is drawn. Crash
+// Team Racing does this when the effects are at the left of the screen.
+TEST_P(GPUHWDepth, SmallRecursivePolygonsWithLargeUVRangeDoNotCopyVRAM)
+{
+  static constexpr u32 NUM_POLYGONS = 100;
+
+  GPUDrawModeReg draw_mode = {};
+  draw_mode.texture_mode = GPUTextureMode::Direct16Bit;
+
+  CommandList commands;
+  commands.SetDrawingArea({0, 0, VRAM_WIDTH - 1, VRAM_1MB_HEIGHT - 1});
+  for (u32 i = 0; i < NUM_POLYGONS; i++)
+  {
+    const s32 x = 4 + static_cast<s32>(i % 6);
+    const s32 y = 64 + static_cast<s32>(i % 5);
+    std::array<GPUBackendDrawPolygonCommand::Vertex, 3> vertices = {};
+    vertices[0].x = -3;
+    vertices[0].y = y;
+    vertices[0].texcoord = GetTexcoord(255, y);
+    vertices[1].x = x;
+    vertices[1].y = y;
+    vertices[1].texcoord = GetTexcoord(x, y);
+    vertices[2].x = x;
+    vertices[2].y = y + 8;
+    vertices[2].texcoord = GetTexcoord(x, y + 8);
+    commands.TexturedTriangle(vertices, draw_mode);
   }
 
   const u32 old_copies = GPUDevice::GetStatistics().num_copies;

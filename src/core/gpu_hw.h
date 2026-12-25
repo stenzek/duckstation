@@ -227,7 +227,7 @@ private:
   void AddUnclampedDrawnRectangle(const GSVector4i rect);
   void SetTexPageChangedOnOverlap(const GSVector4i update_rect);
 
-  void CheckForTexPageOverlap(const GPUBackendDrawCommand* cmd, GSVector4i uv_rect);
+  void CheckForTexPageOverlap(const GPUBackendDrawCommand* cmd, GSVector4i uv_rect, const GSVector4i draw_rect);
   bool ShouldCheckForTexPageOverlap() const;
 
   bool IsFlushed() const;
@@ -277,8 +277,8 @@ private:
   bool ExpandLineTriangles(BatchVertex* vertices);
 
   /// Computes polygon U/V boundaries, and for overlap with the current texture page.
-  void ComputePolygonUVLimits(const GPUBackendDrawCommand* cmd, BatchVertex* vertices, u32 num_vertices,
-                              bool clamp_uvs);
+  void ComputePolygonUVLimits(const GPUBackendDrawCommand* cmd, BatchVertex* vertices, u32 num_vertices, bool clamp_uvs,
+                              const GSVector4i draw_rect);
 
   /// Sets the depth test flag for PGXP depth buffering.
   void SetBatchDepthBuffer(const GPUBackendDrawCommand* cmd, bool enabled);
