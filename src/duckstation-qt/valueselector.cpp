@@ -14,6 +14,10 @@
 
 #include "moc_valueselector.cpp"
 
+// Time between steps in milliseconds when a button is held.
+static constexpr int MAX_REPEAT_INTERVAL = 100;
+static constexpr int MIN_REPEAT_INTERVAL = 30;
+
 ValueSelector::ValueSelector(QWidget* parent /* = nullptr */) : QWidget(parent), m_suffix(QStringLiteral("%"))
 {
   QHBoxLayout* const layout = new QHBoxLayout(this);
@@ -33,8 +37,20 @@ ValueSelector::ValueSelector(QWidget* parent /* = nullptr */) : QWidget(parent),
   // Typed values are committed on enter or focus loss, dropdown selections immediately.
   connect(m_combo, &QComboBox::textActivated, this, &ValueSelector::onTextCommitted);
   connect(m_combo->lineEdit(), &QLineEdit::editingFinished, this, &ValueSelector::onTextCommitted);
-  connect(m_decrease, &QPushButton::clicked, this, [this]() { onStepClicked(-1); });
-  connect(m_increase, &QPushButton::clicked, this, [this]() { onStepClicked(1); });
+  connect(m_decrease, &QPushButton::pressed, this, [this]() { onStepPressed(-1); });
+  connect(m_increase, &QPushButton::pressed, this, [this]() { onStepPressed(1); });
+
+  // Repeat while held, getting faster over time. The released signal is also sent for each repeat.
+  for (QPushButton* const button : {m_decrease, m_increase})
+  {
+    button->setAutoRepeat(true);
+    button->setAutoRepeatInterval(MAX_REPEAT_INTERVAL);
+    connect(button, &QPushButton::released, this, [button]() {
+      button->setAutoRepeatInterval(button->isDown() ?
+                                      std::max(button->autoRepeatInterval() * 95 / 100, MIN_REPEAT_INTERVAL) :
+                                      MAX_REPEAT_INTERVAL);
+    });
+  }
 
   updateDisplay();
 }
@@ -132,7 +148,7 @@ void ValueSelector::onTextCommitted()
   commitValue(std::clamp(value, m_minimum, m_maximum));
 }
 
-void ValueSelector::onStepClicked(int direction)
+void ValueSelector::onStepPressed(int direction)
 {
   const int value = effectiveValue();
   if (value < m_minimum || value > m_maximum)

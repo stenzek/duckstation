@@ -50,7 +50,7 @@ Q_SIGNALS:
 private:
   QString getValueText(int value) const;
   void onTextCommitted();
-  void onStepClicked(int direction);
+  void onStepPressed(int direction);
   void commitValue(std::optional<int> value);
   void updateDisplay();
 
