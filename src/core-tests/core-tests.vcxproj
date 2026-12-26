@@ -36,6 +36,7 @@
     <ClCompile Include="pad_tests.cpp" />
     <ClCompile Include="playstation_mouse_tests.cpp" />
     <ClCompile Include="psxdiag_tests.cpp" />
+    <ClCompile Include="save_state_tests.cpp" />
     <ClCompile Include="settings_tests.cpp" />
     <ClCompile Include="sio_tests.cpp" />
     <ClCompile Include="spu_tests.cpp" />

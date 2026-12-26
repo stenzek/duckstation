@@ -133,6 +133,7 @@ static void YUVToMono(const std::array<s16, 64>& Yblk);
 namespace {
 struct MDECState
 {
+  // Memory save states copy everything up to block_copy_out_event as a block, so it has to be plain data.
   StatusRegister status = {};
   bool enable_dma_in = false;
   bool enable_dma_out = false;
@@ -220,6 +221,21 @@ bool MDEC::DoState(StateWrapper& sw)
   sw.Do(&s_state.current_coefficient);
   sw.Do(&s_state.current_q_scale);
   sw.Do(&s_state.block_rgb);
+
+  bool block_copy_out_pending = HasPendingBlockCopyOut();
+  sw.Do(&block_copy_out_pending);
+  if (sw.IsReading())
+  {
+    s_state.block_copy_out_event.SetState(block_copy_out_pending);
+    s_state.active_frame_count = 0;
+  }
+
+  return !sw.HasError();
+}
+
+bool MDEC::DoMemoryState(StateWrapper& sw)
+{
+  sw.DoBytes(&s_state, OFFSETOF(MDECState, block_copy_out_event));
 
   bool block_copy_out_pending = HasPendingBlockCopyOut();
   sw.Do(&block_copy_out_pending);

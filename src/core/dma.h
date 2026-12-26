@@ -29,6 +29,7 @@ void Initialize();
 void Shutdown();
 void Reset();
 bool DoState(StateWrapper& sw);
+bool DoMemoryState(StateWrapper& sw);
 
 u32 ReadRegister(u32 offset);
 void WriteRegister(u32 offset, u32 value);

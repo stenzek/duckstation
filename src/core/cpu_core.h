@@ -75,6 +75,7 @@ struct PGXPValue
 
 struct State
 {
+  // Memory save states copy everything up to using_debug_dispatcher as a block, so it has to be plain data.
   // ticks the CPU has executed
   u32 downcount = 0;
   u32 pending_ticks = 0;
@@ -116,12 +117,14 @@ struct State
   void* fastmem_base = nullptr;
   void*** memory_handlers = nullptr;
 
+  // Memory save states also copy everything from here up to pgxp_gpr as a block.
   // scratchpad and icache tags are kept near the start, so that recompilers can use short immediate offsets
   std::array<u8, SCRATCHPAD_SIZE> scratchpad = {};
 
   std::array<u32, ICACHE_LINES> icache_tags = {};
   std::array<u32, ICACHE_LINES * ICACHE_WORDS_PER_LINE> icache_data = {};
 
+  // Memory save states copy all of the PGXP registers as a block.
   PGXPValue pgxp_gpr[static_cast<u8>(Reg::count)] = {};
   PGXPValue pgxp_cop0[32] = {};
   PGXPValue pgxp_gte[64] = {};
@@ -136,6 +139,7 @@ void Initialize();
 void Shutdown();
 void Reset();
 bool DoState(StateWrapper& sw);
+bool DoMemoryState(StateWrapper& sw);
 void ClearICache();
 void InvalidateICacheAt(VirtualMemoryAddress address);
 void InvalidICacheRange(VirtualMemoryAddress start, VirtualMemoryAddress end);

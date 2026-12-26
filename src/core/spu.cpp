@@ -392,9 +392,12 @@ struct SPUState
   TimingEvent tick_event{"SPU Sample", SYSCLK_TICKS_PER_SPU_TICK, SYSCLK_TICKS_PER_SPU_TICK, &SPU::Execute<false>,
                          nullptr};
 
-  TickCount ticks_carry = 0;
   TickCount cpu_ticks_per_spu_tick = 0;
   TickCount cpu_tick_divider = 0;
+  bool audio_output_muted = false;
+
+  // Memory save states copy everything from here up to audio_stream as a block, so it has to be plain data.
+  TickCount ticks_carry = 0;
 
   SPUCNTRegister SPUCNT = {};
   SPUSTATRegister SPUSTAT = {};
@@ -439,7 +442,6 @@ struct SPUState
 
   s16 last_reverb_input[2];
   s32 last_reverb_output[2];
-  bool audio_output_muted = false;
 
   ALIGN_TO_CACHE_LINE std::array<Voice, NUM_VOICES> voices{};
 
@@ -818,62 +820,7 @@ bool SPU::DoState(StateWrapper& sw)
 
 bool SPU::DoMemoryState(StateWrapper& sw)
 {
-  sw.Do(&s_state.ticks_carry);
-  sw.Do(&s_state.SPUCNT.bits);
-  sw.Do(&s_state.SPUSTAT.bits);
-  sw.Do(&s_state.transfer_control.bits);
-  sw.Do(&s_state.transfer_address);
-  sw.Do(&s_state.transfer_address_reg);
-  sw.Do(&s_state.irq_address);
-  sw.Do(&s_state.capture_buffer_position);
-  sw.Do(&s_state.main_volume_left_reg.bits);
-  sw.Do(&s_state.main_volume_right_reg.bits);
-  sw.DoPOD(&s_state.main_volume_left);
-  sw.DoPOD(&s_state.main_volume_right);
-  sw.Do(&s_state.cd_audio_volume_left);
-  sw.Do(&s_state.cd_audio_volume_right);
-  sw.Do(&s_state.external_volume_left);
-  sw.Do(&s_state.external_volume_right);
-  sw.Do(&s_state.key_on_register);
-  sw.Do(&s_state.key_off_register);
-  sw.Do(&s_state.endx_register);
-  sw.Do(&s_state.pitch_modulation_enable_register);
-  sw.Do(&s_state.active_voice_mask);
-  sw.Do(&s_state.noise_mode_register);
-  sw.Do(&s_state.noise_count);
-  sw.Do(&s_state.noise_level);
-  sw.Do(&s_state.reverb_on_register);
-  sw.Do(&s_state.reverb_base_address);
-  sw.Do(&s_state.reverb_current_address);
-  sw.Do(&s_state.reverb_registers.vLOUT);
-  sw.Do(&s_state.reverb_registers.vROUT);
-  sw.Do(&s_state.reverb_registers.mBASE);
-  sw.DoArray(s_state.reverb_registers.rev, NUM_REVERB_REGS);
-  sw.Do(&s_state.reverb_downsample_buffer);
-  sw.Do(&s_state.reverb_upsample_buffer);
-  sw.Do(&s_state.reverb_resample_buffer_position);
-  for (u32 i = 0; i < NUM_VOICES; i++)
-  {
-    Voice& v = s_state.voices[i];
-    sw.Do(&v.current_address);
-    sw.DoArray(v.regs.index, NUM_VOICE_REGISTERS);
-    sw.Do(&v.counter.bits);
-    sw.Do(&v.current_block_flags.bits);
-    sw.Do(&v.current_block_samples);
-    sw.Do(&v.adpcm_last_samples);
-    sw.DoPOD(&v.left_volume);
-    sw.DoPOD(&v.right_volume);
-    sw.DoPOD(&v.adsr_envelope);
-    sw.Do(&v.adsr_phase);
-    sw.Do(&v.adsr_target);
-    sw.Do(&v.has_samples);
-    sw.Do(&v.ignore_loop_address);
-    sw.Do(&v.key_on_delay);
-  }
-
-  sw.Do(&s_state.transfer_fifo);
-  sw.Do(&s_state.unused_registers_dbc);
-  sw.Do(&s_state.unused_registers_e60);
+  sw.DoBytes(&s_state.ticks_carry, OFFSETOF(SPUState, audio_stream) - OFFSETOF(SPUState, ticks_carry));
   sw.DoBytes(s_ram.data(), RAM_SIZE);
 
   if (sw.IsReading())

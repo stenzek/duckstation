@@ -87,6 +87,7 @@ struct TimersState
 {
   TimingEvent sysclk_event{"Timer SysClk Interrupt", 1, 1, &Timers::AddSysClkTicks, nullptr};
 
+  // Memory save states copy everything from here on as a block, so it has to be plain data.
   std::array<CounterState, NUM_TIMERS> counters{};
   TickCount sysclk_ticks_carry = 0; // 0 unless overclocking is enabled
   u32 sysclk_div_8_carry = 0;       // partial ticks for timer 3 with sysclk/8
@@ -145,6 +146,16 @@ bool Timers::DoState(StateWrapper& sw)
 
   sw.Do(&s_state.sysclk_ticks_carry);
   sw.Do(&s_state.sysclk_div_8_carry);
+
+  if (sw.IsReading())
+    UpdateSysClkEvent();
+
+  return !sw.HasError();
+}
+
+bool Timers::DoMemoryState(StateWrapper& sw)
+{
+  sw.DoBytes(&s_state.counters, sizeof(TimersState) - OFFSETOF(TimersState, counters));
 
   if (sw.IsReading())
     UpdateSysClkEvent();

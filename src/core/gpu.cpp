@@ -352,12 +352,13 @@ struct Locals
   TimingEvent command_tick_event{"GPU Command Tick", 1, 1, &GPU::CommandTickEvent, nullptr};
   TimingEvent frame_done_event{"Frame Done", 1, 1, &GPU::FrameDoneEvent, nullptr};
 
-  GPUSTATReg GPUSTAT = {};
-
   bool force_progressive_scan : 1 = false;
   bool console_is_pal : 1 = false;
   bool double_crtc_clock : 1 = false;
   bool vblank_end_cheats_enabled : 1 = false;
+
+  // Memory save states copy from here up to gpu_dump as a block, so it has to be plain data.
+  GPUSTATReg GPUSTAT = {};
 
   bool enable_2mb_vram = false;
   bool upper_vram_active = false;
@@ -985,31 +986,7 @@ bool GPU::DoState(StateWrapper& sw)
 
 void GPU::DoMemoryState(StateWrapper& sw, System::MemorySaveState& mss)
 {
-  sw.Do(&s_locals.GPUSTAT.bits);
-
-  sw.DoBytes(&s_locals.draw_mode_reg, sizeof(s_locals.draw_mode_reg));
-  sw.DoBytes(&s_locals.texture_window_reg, sizeof(s_locals.texture_window_reg));
-  sw.DoBytes(&s_locals.texture_window, sizeof(s_locals.texture_window));
-  sw.DoBytes(&s_locals.texture_x_flip, sizeof(s_locals.texture_x_flip));
-  sw.DoBytes(&s_locals.texture_y_flip, sizeof(s_locals.texture_y_flip));
-  sw.DoBytes(&s_locals.drawing_area, sizeof(s_locals.drawing_area));
-  sw.DoBytes(&s_locals.drawing_offset, sizeof(s_locals.drawing_offset));
-
-  sw.Do(&s_locals.upper_vram_active);
-
-  sw.DoBytes(&s_locals.crtc_state, sizeof(s_locals.crtc_state));
-
-  sw.Do(&s_locals.blitter_state);
-  sw.Do(&s_locals.pending_command_ticks);
-  sw.Do(&s_locals.dreq_hold_ticks);
-  sw.Do(&s_locals.command_total_words);
-  sw.Do(&s_locals.GPUREAD_latch);
-
-  sw.Do(&s_locals.current_clut_reg_bits);
-  sw.Do(&s_locals.current_clut_is_8bit);
-
-  sw.DoBytes(&s_locals.vram_transfer, sizeof(s_locals.vram_transfer));
-
+  sw.DoBytes(&s_locals.GPUSTAT, OFFSETOF(Locals, gpu_dump) - OFFSETOF(Locals, GPUSTAT));
   sw.Do(&s_locals.fifo);
   sw.Do(&s_locals.blit_buffer, MAX_BLIT_BUFFER_SIZE);
   sw.Do(&s_locals.blit_remaining_words);

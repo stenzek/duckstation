@@ -18,6 +18,7 @@ static constexpr u32 DEFAULT_INTERRUPT_MASK = 0;
 static void UpdateCPUInterruptRequest();
 
 namespace {
+// Memory save states copy this as a block, so it has to be plain data.
 struct InterruptControllerState
 {
   u32 interrupt_status_register = 0;
@@ -45,6 +46,13 @@ bool InterruptController::DoState(StateWrapper& sw)
   sw.Do(&s_state.interrupt_status_register);
   sw.Do(&s_state.interrupt_mask_register);
   sw.DoEx(&s_state.interrupt_line_state, 63, s_state.interrupt_status_register);
+
+  return !sw.HasError();
+}
+
+bool InterruptController::DoMemoryState(StateWrapper& sw)
+{
+  sw.DoBytes(&s_state, sizeof(s_state));
 
   return !sw.HasError();
 }

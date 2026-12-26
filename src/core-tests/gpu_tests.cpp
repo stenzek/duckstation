@@ -1,6 +1,8 @@
 // SPDX-FileCopyrightText: 2019-2026 Connor McLaughlin <stenzek@gmail.com>
 // SPDX-License-Identifier: CC-BY-NC-ND-4.0
 
+#include "cpu_test_harness.h"
+
 #include "core/cpu_core.h"
 #include "core/gpu.h"
 #include "core/gpu_helpers.h"
@@ -9,10 +11,12 @@
 #include "core/save_state_version.h"
 #include "core/settings.h"
 #include "core/system.h"
+#include "core/system_private.h"
 #include "core/timers.h"
 #include "core/timing_event.h"
 #include "core/video_thread_private.h"
 
+#include "util/gpu_texture.h"
 #include "util/state_wrapper.h"
 
 #include <gtest/gtest.h>
@@ -75,6 +79,28 @@ protected:
 };
 
 } // namespace
+
+TEST_F(GPUFrontend, MemoryStateMatchesFileState)
+{
+  // Draw mode with both flips, texture window, drawing area and offset, and mask bits.
+  for (const u32 command : {0xE1003255u, 0xE2012345u, 0xE3004010u, 0xE403C13Fu, 0xE5005020u, 0xE6000003u})
+    GPU::WriteRegister(0, command);
+  for (const u32 command : {0x03000000u, 0x04000002u, 0x05002010u, 0x06C40240u, 0x07042018u, 0x08000025u, 0x10000003u})
+    GPU::WriteRegister(4, command);
+
+  // Stop partway down the screen, in the middle of a CPU->VRAM transfer.
+  CPU::AddPendingTicks(System::MASTER_CLOCK / 200);
+  TimingEvents::RunEvents();
+  for (const u32 word : {0xA0000000u, 0x00200010u, 0x00080008u, 0x12345678u, 0x9ABCDEF0u})
+    GPU::WriteRegister(0, word);
+
+  System::MemorySaveState mss = {};
+  const auto do_memory_state = [&mss](StateWrapper& sw) {
+    GPU::DoMemoryState(sw, mss);
+    return !sw.HasError();
+  };
+  CPUTestHarness::TestMemoryState("GPU", &GPU::DoState, do_memory_state, []() { GPU::Reset(false); });
+}
 
 TEST_F(GPUFrontend, VBlankEndCheatsOnlyScheduleWhenEnabled)
 {

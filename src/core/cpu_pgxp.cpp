@@ -211,10 +211,7 @@ size_t CPU::PGXP::GetStateSize(CPURAMSize ram_size)
 
 void CPU::PGXP::DoState(StateWrapper& sw)
 {
-  sw.DoBytes(g_state.pgxp_gpr, sizeof(g_state.pgxp_gpr));
-  sw.DoBytes(g_state.pgxp_cop0, sizeof(g_state.pgxp_cop0));
-  sw.DoBytes(g_state.pgxp_gte, sizeof(g_state.pgxp_gte));
-
+  sw.DoBytes(g_state.pgxp_gpr, sizeof(g_state.pgxp_gpr) + sizeof(g_state.pgxp_cop0) + sizeof(g_state.pgxp_gte));
   sw.DoBytes(s_mem, sizeof(PGXPValue) * GetMemoryValueCount());
 
   if (s_vertex_cache)

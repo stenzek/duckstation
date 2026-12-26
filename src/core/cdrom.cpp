@@ -369,6 +369,7 @@ struct CDROMState
 
   std::unique_ptr<CDROMSubQReplacement> subq_replacement;
 
+  // Memory save states copy from here up to sector_buffers as a block, so it has to be plain data.
   GlobalTicks subq_lba_update_tick = 0;
   GlobalTicks last_interrupt_time = 0;
 
@@ -880,6 +881,43 @@ bool CDROM::DoState(StateWrapper& sw)
       async_interrupt_event_active =
         (HasPendingAsyncInterrupt() && !HasPendingInterrupt() && !s_state.command_event.IsActive());
     }
+    s_state.async_interrupt_event.SetState(async_interrupt_event_active);
+  }
+
+  return !sw.HasError();
+}
+
+bool CDROM::DoMemoryState(StateWrapper& sw)
+{
+  sw.DoBytes(&s_state.subq_lba_update_tick,
+             OFFSETOF(CDROMState, sector_buffers) - OFFSETOF(CDROMState, subq_lba_update_tick));
+  sw.Do(&s_state.current_read_sector_buffer);
+  sw.Do(&s_state.current_write_sector_buffer);
+
+  for (SectorBuffer& sb : s_state.sector_buffers)
+  {
+    sw.Do(&sb.size);
+    sw.Do(&sb.position);
+    sw.DoBytes(sb.data.data(), sb.size);
+  }
+
+  sw.Do(&s_state.audio_fifo);
+
+  bool command_event_active = s_state.command_event.IsActive();
+  bool async_interrupt_event_active = s_state.async_interrupt_event.IsActive();
+  sw.Do(&command_event_active);
+  sw.Do(&async_interrupt_event_active);
+
+  if (sw.IsReading())
+  {
+    s_state.last_subq_needs_update = true;
+    if (CDROMAsyncReader::HasMedia())
+      CDROMAsyncReader::QueueReadSector(s_state.requested_lba);
+
+    // Time will get fixed up later.
+    s_state.command_event.SetState(command_event_active);
+    s_state.drive_event.SetState(!IsDriveIdle());
+    s_state.command_second_response_event.SetState(SecondResponseNeedsEvent());
     s_state.async_interrupt_event.SetState(async_interrupt_event_active);
   }
 

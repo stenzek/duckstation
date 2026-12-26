@@ -3267,7 +3267,7 @@ void System::DoMemoryState(StateWrapper& sw, MemorySaveState& mss, bool is_rollb
   sw.Do(&s_state.internal_frame_number);
   sw.Do(&s_state.game_started);
 
-  SAVE_COMPONENT("CPU", CPU::DoState(sw));
+  SAVE_COMPONENT("CPU", CPU::DoMemoryState(sw));
 
   // Rewind doesn't save PGXP state, so clear it, which falls back to imprecise geometry until it's written again.
   if (CPU::PGXP::ShouldSavePGXPState(is_rollback))
@@ -3279,17 +3279,17 @@ void System::DoMemoryState(StateWrapper& sw, MemorySaveState& mss, bool is_rollb
     CPU::CodeCache::InvalidateAllRAMBlocks();
 
   SAVE_COMPONENT("Bus", Bus::DoState(sw));
-  SAVE_COMPONENT("DMA", DMA::DoState(sw));
-  SAVE_COMPONENT("InterruptController", InterruptController::DoState(sw));
+  SAVE_COMPONENT("DMA", DMA::DoMemoryState(sw));
+  SAVE_COMPONENT("InterruptController", InterruptController::DoMemoryState(sw));
 
   GPU::DoMemoryState(sw, mss);
 
-  SAVE_COMPONENT("CDROM", CDROM::DoState(sw));
+  SAVE_COMPONENT("CDROM", CDROM::DoMemoryState(sw));
   SAVE_COMPONENT("Pad", Pad::DoState(sw, is_rollback));
-  SAVE_COMPONENT("Timers", Timers::DoState(sw));
+  SAVE_COMPONENT("Timers", Timers::DoMemoryState(sw));
   SAVE_COMPONENT("SPU", SPU::DoMemoryState(sw));
-  SAVE_COMPONENT("MDEC", MDEC::DoState(sw));
-  SAVE_COMPONENT("SIO", SIO::DoState(sw));
+  SAVE_COMPONENT("MDEC", MDEC::DoMemoryState(sw));
+  SAVE_COMPONENT("SIO", SIO::DoMemoryState(sw));
   SAVE_COMPONENT("Events", TimingEvents::DoState(sw));
   SAVE_COMPONENT("Achievements", Achievements::DoState(sw));
 

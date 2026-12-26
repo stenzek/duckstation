@@ -15,6 +15,7 @@ void Initialize();
 void Shutdown();
 void Reset();
 bool DoState(StateWrapper& sw);
+bool DoMemoryState(StateWrapper& sw);
 void RescheduleAfterStateLoad();
 void UpdateSettings(const Settings& old_settings);
 

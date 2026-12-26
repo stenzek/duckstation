@@ -443,11 +443,7 @@ bool Bus::DoState(StateWrapper& sw)
     RemapFastmemViews();
   }
 
-  sw.Do(&g_bus.exp1_access_time);
-  sw.Do(&g_bus.exp2_access_time);
-  sw.Do(&g_bus.bios_access_time);
-  sw.Do(&g_bus.cdrom_access_time);
-  sw.Do(&g_bus.spu_access_time);
+  sw.DoBytes(&g_bus.exp1_access_time, sizeof(g_bus.exp1_access_time) * 5);
   if (g_bus.ram_size == state_ram_size) [[likely]]
   {
     sw.DoBytes(g_bus.ram, g_bus.ram_size);

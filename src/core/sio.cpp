@@ -235,6 +235,7 @@ protected:
 
 struct SIOState
 {
+  // Memory save states copy everything up to dsr_input as a block, so it has to be plain data.
   GlobalTicks baud_timer_start = 0; // When the baud rate was last written, which reloads the timer.
 
   SIO_STAT stat = {};
@@ -482,6 +483,25 @@ bool SIO::DoState(StateWrapper& sw)
     s_state.rx_fifo_pos &= (RX_FIFO_SIZE - 1);
     s_state.rx_fifo_count = std::min<u8>(s_state.rx_fifo_count, RX_FIFO_SIZE);
 
+    // The timing events restore the transmit timing.
+    if (s_state.tx_shifting)
+      s_state.tx_event.SetPeriodAndSchedule(GetFrameTicks());
+    else
+      s_state.tx_event.Deactivate();
+
+    // Link events belong to the peer's timeline.
+    s_state.pending_events.clear();
+  }
+
+  return !sw.HasError();
+}
+
+bool SIO::DoMemoryState(StateWrapper& sw)
+{
+  sw.DoBytes(&s_state, OFFSETOF(SIOState, dsr_input));
+
+  if (sw.IsReading())
+  {
     // The timing events restore the transmit timing.
     if (s_state.tx_shifting)
       s_state.tx_event.SetPeriodAndSchedule(GetFrameTicks());

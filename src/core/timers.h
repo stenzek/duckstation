@@ -13,6 +13,7 @@ void Initialize();
 void Shutdown();
 void Reset();
 bool DoState(StateWrapper& sw);
+bool DoMemoryState(StateWrapper& sw);
 
 void SetGate(u32 timer, bool state);
 

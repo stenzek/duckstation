@@ -10,12 +10,15 @@
 #include "core/interrupt_controller.h"
 #include "core/pad.h"
 #include "core/pio.h"
+#include "core/save_state_version.h"
 #include "core/sio.h"
 #include "core/spu.h"
 #include "core/system.h"
 #include "core/system_private.h"
 #include "core/timers.h"
 #include "core/timing_event.h"
+
+#include "util/state_wrapper.h"
 
 #include "common/error.h"
 
@@ -151,4 +154,28 @@ void CPUTestHarness::ResetMemory(CPURAMSize ram_size, CPUFastmemMode fastmem_mod
   CPU::Reset();
   // Dispatcher functions depend on the fastmem mode, so regenerate them after applying the configuration.
   CPU::CodeCache::Reset();
+}
+
+void CPUTestHarness::TestMemoryState(const char* name, const std::function<bool(StateWrapper&)>& do_state,
+                                     const std::function<bool(StateWrapper&)>& do_memory_state,
+                                     const std::function<void()>& reset)
+{
+  SCOPED_TRACE(name);
+  const auto save = [](const std::function<bool(StateWrapper&)>& func) {
+    std::vector<u8> data(4 * 1024 * 1024);
+    StateWrapper sw(std::span<u8>(data), StateWrapper::Mode::Write, SAVE_STATE_VERSION);
+    EXPECT_TRUE(func(sw));
+    data.resize(sw.GetPosition());
+    return data;
+  };
+
+  const std::vector<u8> file_state = save(do_state);
+  const std::vector<u8> memory_state = save(do_memory_state);
+  reset();
+  EXPECT_FALSE(save(do_state) == file_state);
+
+  StateWrapper sw(std::span<const u8>(memory_state), StateWrapper::Mode::Read, SAVE_STATE_VERSION);
+  EXPECT_TRUE(do_memory_state(sw));
+  EXPECT_EQ(sw.GetPosition(), memory_state.size());
+  EXPECT_TRUE(save(do_state) == file_state);
 }

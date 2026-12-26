@@ -50,6 +50,7 @@ template<bool debug>
 static void Branch(u32 target);
 static void FlushLoadDelay();
 static void FlushPipeline();
+static void UpdateAfterStateLoad();
 
 static u32 GetExceptionVector(bool debug_exception = false);
 static void RaiseException(u32 CAUSE_bits, u32 EPC, u32 vector);
@@ -242,6 +243,18 @@ void CPU::Reset()
   g_state.muldiv_completion_tick = 0;
 }
 
+void CPU::UpdateAfterStateLoad()
+{
+  // Trigger an execution mode change if the state was/wasn't using the interpreter.
+  s_locals.current_execution_mode =
+    g_state.using_interpreter ?
+      CPUExecutionMode::Interpreter :
+      ((g_settings.cpu_execution_mode == CPUExecutionMode::Interpreter) ? CPUExecutionMode::CachedInterpreter :
+                                                                          g_settings.cpu_execution_mode);
+  UpdateMemoryPointers();
+  UpdateDebugDispatcherFlag();
+}
+
 bool CPU::DoState(StateWrapper& sw)
 {
   sw.Do(&g_state.pending_ticks);
@@ -310,18 +323,18 @@ bool CPU::DoState(StateWrapper& sw)
   sw.DoEx(&g_state.using_interpreter, 67, g_state.using_interpreter);
 
   if (sw.IsReading())
-  {
-    // Trigger an execution mode change if the state was/wasn't using the interpreter.
-    s_locals.current_execution_mode =
-      g_state.using_interpreter ?
-        CPUExecutionMode::Interpreter :
-        ((g_settings.cpu_execution_mode == CPUExecutionMode::Interpreter) ? CPUExecutionMode::CachedInterpreter :
-                                                                            g_settings.cpu_execution_mode);
-    g_state.gte_completion_tick = 0;
-    g_state.muldiv_completion_tick = 0;
-    UpdateMemoryPointers();
-    UpdateDebugDispatcherFlag();
-  }
+    UpdateAfterStateLoad();
+
+  return !sw.HasError();
+}
+
+bool CPU::DoMemoryState(StateWrapper& sw)
+{
+  sw.DoBytes(&g_state, OFFSETOF(State, using_debug_dispatcher));
+  sw.DoBytes(&g_state.scratchpad, OFFSETOF(State, pgxp_gpr) - OFFSETOF(State, scratchpad));
+
+  if (sw.IsReading())
+    UpdateAfterStateLoad();
 
   return !sw.HasError();
 }

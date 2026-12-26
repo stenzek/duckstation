@@ -1,6 +1,8 @@
 // SPDX-FileCopyrightText: 2019-2026 Connor McLaughlin <stenzek@gmail.com>
 // SPDX-License-Identifier: CC-BY-NC-ND-4.0
 
+#include "cpu_test_harness.h"
+
 #include "core/cdrom.h"
 #include "core/cdrom.inl"
 #include "core/cdrom_async_reader.h"
@@ -486,20 +488,20 @@ protected:
     }
   }
 
-  static std::vector<u8> SaveState()
+  static std::vector<u8> SaveState(bool memory_state)
   {
     std::vector<u8> data(512 * 1024);
     StateWrapper sw(std::span<u8>(data), StateWrapper::Mode::Write, SAVE_STATE_VERSION);
-    EXPECT_TRUE(CDROM::DoState(sw));
+    EXPECT_TRUE(memory_state ? CDROM::DoMemoryState(sw) : CDROM::DoState(sw));
     EXPECT_TRUE(TimingEvents::DoState(sw));
     data.resize(sw.GetPosition());
     return data;
   }
 
-  static void LoadState(const std::vector<u8>& data)
+  static void LoadState(const std::vector<u8>& data, bool memory_state)
   {
     StateWrapper sw(std::span<const u8>(data), StateWrapper::Mode::Read, SAVE_STATE_VERSION);
-    EXPECT_TRUE(CDROM::DoState(sw));
+    EXPECT_TRUE(memory_state ? CDROM::DoMemoryState(sw) : CDROM::DoState(sw));
     EXPECT_TRUE(TimingEvents::DoState(sw));
   }
 
@@ -854,24 +856,28 @@ TEST_F(CDROMControllerTest, QueuedCompleteSurvivesCommand)
 // GetID's INT2 is waiting to be delivered after its INT3 was cleared, and the next command is waiting for the INT2.
 TEST_F(CDROMControllerTest, LoadStateWithDelayedInterrupt)
 {
-  const std::vector<u8> idle_state = SaveState();
-  WriteCommand(0x1A);
-  Run(Seconds(0.5));
-  ASSERT_EQ(ReadCause() & 0x07, INT_ACK);
-  CDROM::WriteRegister(3, 0x07);
-  WriteCommand(0x01);
-  ASSERT_EQ(ReadCause() & 0x07, 0);
-  const std::vector<u8> delayed_state = SaveState();
-
-  LoadState(idle_state);
-  EXPECT_FALSE(WaitForInterrupt(Milliseconds(50)).has_value());
-
-  LoadState(delayed_state);
-  for (const u8 cause : {INT_COMPLETE, INT_ACK})
+  for (const bool memory_state : {false, true})
   {
-    const std::optional<Response> response = WaitForInterrupt(Milliseconds(50));
-    ASSERT_TRUE(response.has_value());
-    EXPECT_EQ(response->cause, cause);
+    SCOPED_TRACE(memory_state);
+    const std::vector<u8> idle_state = SaveState(memory_state);
+    WriteCommand(0x1A);
+    Run(Seconds(0.5));
+    ASSERT_EQ(ReadCause() & 0x07, INT_ACK);
+    CDROM::WriteRegister(3, 0x07);
+    WriteCommand(0x01);
+    ASSERT_EQ(ReadCause() & 0x07, 0);
+    const std::vector<u8> delayed_state = SaveState(memory_state);
+
+    LoadState(idle_state, memory_state);
+    EXPECT_FALSE(WaitForInterrupt(Milliseconds(50)).has_value());
+
+    LoadState(delayed_state, memory_state);
+    for (const u8 cause : {INT_COMPLETE, INT_ACK})
+    {
+      const std::optional<Response> response = WaitForInterrupt(Milliseconds(50));
+      ASSERT_TRUE(response.has_value());
+      EXPECT_EQ(response->cause, cause);
+    }
   }
 }
 
@@ -892,7 +898,7 @@ TEST_F(CDROMControllerTest, LoadStateWithMissedSectorAndCommand)
   for (u32 i = 0; i < 2048; i++)
     CDROM::ReadRegister(2);
 
-  const std::vector<u8> state = SaveState();
+  const std::vector<u8> states[] = {SaveState(false), SaveState(true)};
   const auto check_interrupts = [this]() {
     for (const u8 cause : {INT_DATA_READY, INT_ACK})
     {
@@ -902,8 +908,13 @@ TEST_F(CDROMControllerTest, LoadStateWithMissedSectorAndCommand)
     }
   };
   check_interrupts();
-  LoadState(state);
-  check_interrupts();
+
+  for (const bool memory_state : {false, true})
+  {
+    SCOPED_TRACE(memory_state);
+    LoadState(states[memory_state], memory_state);
+    check_interrupts();
+  }
 }
 
 // Clearing BFRD rewinds the sector buffer, so data which was already read is needed again after loading.
@@ -924,15 +935,22 @@ TEST_F(CDROMControllerTest, LoadStateWithPartiallyReadSector)
   ASSERT_EQ(Command(0x06).cause, INT_ACK);
   ASSERT_TRUE(WaitForInterrupt(Seconds(2.0)).has_value());
   const std::array<u8, 4> header = read_header();
-  const std::vector<u8> state = SaveState();
 
-  // Replace the contents of all sector buffers.
-  for (u32 i = 0; i < 16; i++)
-    ASSERT_TRUE(WaitForInterrupt(Seconds(1.0)).has_value());
-  ASSERT_NE(read_header(), header);
+  for (const bool memory_state : {false, true})
+  {
+    SCOPED_TRACE(memory_state);
+    const std::vector<u8> state = SaveState(memory_state);
 
-  LoadState(state);
-  EXPECT_EQ(read_header(), header);
+    // Replace the contents of all sector buffers.
+    for (u32 i = 0; i < 16; i++)
+      ASSERT_TRUE(WaitForInterrupt(Seconds(1.0)).has_value());
+    ASSERT_NE(read_header(), header);
+
+    LoadState(state, memory_state);
+    EXPECT_EQ(read_header(), header);
+  }
+
+  CPUTestHarness::TestMemoryState("CDROM", &CDROM::DoState, &CDROM::DoMemoryState, &CDROM::Reset);
 }
 
 // Hardware: the motor still reports as on while braking, GetTN returns the cached TOC, and the motor still stops.

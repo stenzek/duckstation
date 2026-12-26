@@ -22,6 +22,7 @@ bool Initialize(std::unique_ptr<CDImage> disc, DiscRegion disc_region, std::stri
 void Shutdown();
 void Reset();
 bool DoState(StateWrapper& sw);
+bool DoMemoryState(StateWrapper& sw);
 
 bool HasMedia();
 const std::string& GetMediaPath();

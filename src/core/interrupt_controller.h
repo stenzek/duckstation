@@ -29,6 +29,7 @@ enum class IRQ : u32
 
 void Reset();
 bool DoState(StateWrapper& sw);
+bool DoMemoryState(StateWrapper& sw);
 
 void SetLineState(IRQ irq, bool state);
 

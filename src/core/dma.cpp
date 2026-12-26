@@ -216,6 +216,8 @@ struct DMAState
 {
   std::vector<u32> transfer_buffer;
   TimingEvent unhalt_event{"DMA Transfer Unhalt", 1, 1, &DMA::UnhaltTransfer, nullptr};
+
+  // Memory save states copy everything from here on as a block, so it has to be plain data.
   TickCount halt_ticks_remaining = 0;
 
   std::array<ChannelState, NUM_CHANNELS> channels;
@@ -306,6 +308,21 @@ bool DMA::DoState(StateWrapper& sw)
         ChannelState::ChannelControl::OTC_FIXED_BITS;
     }
 
+    if (s_state.halt_ticks_remaining > 0)
+      s_state.unhalt_event.SetIntervalAndSchedule(s_state.halt_ticks_remaining);
+    else
+      s_state.unhalt_event.Deactivate();
+  }
+
+  return !sw.HasError();
+}
+
+bool DMA::DoMemoryState(StateWrapper& sw)
+{
+  sw.DoBytes(&s_state.halt_ticks_remaining, sizeof(DMAState) - OFFSETOF(DMAState, halt_ticks_remaining));
+
+  if (sw.IsReading())
+  {
     if (s_state.halt_ticks_remaining > 0)
       s_state.unhalt_event.SetIntervalAndSchedule(s_state.halt_ticks_remaining);
     else

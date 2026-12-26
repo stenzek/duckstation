@@ -123,6 +123,7 @@ struct Globals
 
   std::bitset<RAM_MAX_CODE_PAGE_COUNT> ram_code_bits;
 
+  // Save states copy all of the access times as a block.
   std::array<TickCount, 3> exp1_access_time;
   std::array<TickCount, 3> exp2_access_time;
   std::array<TickCount, 3> bios_access_time;

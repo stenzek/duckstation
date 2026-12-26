@@ -38,6 +38,7 @@
     <ClCompile Include="psxdiag_tests.cpp" />
     <ClCompile Include="sio_tests.cpp" />
     <ClCompile Include="mdec_tests.cpp" />
+    <ClCompile Include="save_state_tests.cpp" />
     <ClCompile Include="timers_tests.cpp" />
     <ClCompile Include="bus_tests.cpp" />
   </ItemGroup>

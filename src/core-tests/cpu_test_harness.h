@@ -13,9 +13,12 @@
 #include <gtest/gtest.h>
 
 #include <cstring>
+#include <functional>
 #include <memory>
 #include <string>
 #include <vector>
+
+class StateWrapper;
 
 namespace CPUTestHarness {
 
@@ -56,6 +59,11 @@ private:
   std::vector<u32> m_code;
   u32 m_num_results = 0;
 };
+
+/// Checks that loading a memory state after a reset gives the same file state as before. The component should have
+/// non-default values in as many fields as possible, otherwise missing fields can't be detected.
+void TestMemoryState(const char* name, const std::function<bool(StateWrapper&)>& do_state,
+                     const std::function<bool(StateWrapper&)>& do_memory_state, const std::function<void()>& reset);
 
 /// Brings up the CPU and the hardware it talks to once per suite, each test runs in the parameter's execution mode.
 class ExecutionModeTest : public ::testing::TestWithParam<CPUExecutionMode>
