@@ -3290,6 +3290,7 @@ void System::DoMemoryState(StateWrapper& sw, MemorySaveState& mss, bool is_rollb
   SAVE_COMPONENT("SPU", SPU::DoMemoryState(sw));
   SAVE_COMPONENT("MDEC", MDEC::DoMemoryState(sw));
   SAVE_COMPONENT("SIO", SIO::DoMemoryState(sw));
+  SAVE_COMPONENT("PIO", PIO::DoState(sw));
   SAVE_COMPONENT("Events", TimingEvents::DoState(sw));
   SAVE_COMPONENT("Achievements", Achievements::DoState(sw));
 
@@ -3411,11 +3412,11 @@ size_t System::GetMaxSaveStateSize(bool memory_state, bool is_rollback)
   // 128KB covers registers (~18KB), FIFOs, CD sector buffers and XA audio. Achievement progress depends on the set.
   // A CPU->VRAM transfer or polyline can be in progress at any time, each is limited to 1MB.
   size_t size = (128 * 1024) + (g_settings.achievements_enabled ? (512 * 1024) : 0) + ram_size + SPU::RAM_SIZE +
-                (num_memory_cards * MemoryCard::STATE_SIZE) + VRAM_1MB_SIZE;
+                (num_memory_cards * MemoryCard::STATE_SIZE) + VRAM_1MB_SIZE + PIO::GetMaxStateSize();
 
   if (memory_state)
   {
-    // VRAM and texture cache are stored by the GPU backend, and PIO is not saved.
+    // VRAM and texture cache are stored by the GPU backend.
     if (CPU::PGXP::ShouldSavePGXPState(is_rollback))
     {
       size +=
@@ -3426,7 +3427,7 @@ size_t System::GetMaxSaveStateSize(bool memory_state, bool is_rollback)
   {
     // Texture cache state is owned by the video thread, so reserve a fixed amount. It won't be saved if it's larger.
     const bool vram_2mb = valid ? GPU::Is2MBVRAMEnabled() : (g_settings.gpu_vram_size != GPUVRAMSize::Default);
-    size += (vram_2mb ? VRAM_2MB_SIZE : VRAM_1MB_SIZE) + PIO::GetMaxStateSize() +
+    size += (vram_2mb ? VRAM_2MB_SIZE : VRAM_1MB_SIZE) +
             (g_settings.gpu_texture_cache ? GPUTextureCache::MAX_SAVE_STATE_DATA_SIZE : 0);
   }
 
@@ -5600,7 +5601,7 @@ void System::CheckForSettingsChanges(const Settings& old_settings)
         GDBServer::Initialize(g_settings.gdb_server_port);
     }
 
-    // Memory cards and achievements change the maximum memory state size.
+    // Memory cards, achievements and the PIO device change the maximum memory state size.
     if ((!s_state.rewind_save_states.empty() &&
          s_state.rewind_save_states.front().state_data.size() < GetMaxSaveStateSize(true, false)) ||
         (!s_state.runahead_save_states.empty() &&

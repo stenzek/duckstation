@@ -3,6 +3,7 @@
 
 #include "pio.h"
 #include "bus.h"
+#include "cpu_code_cache.h"
 #include "settings.h"
 #include "system.h"
 #include "types.h"
@@ -33,6 +34,7 @@ public:
   Flash();
   ~Flash();
 
+  ALWAYS_INLINE const DynamicHeapArray<u8>& GetData() const { return m_data; }
   ALWAYS_INLINE bool IsImageModified() const { return m_image_modified; }
 
   bool LoadImage(const char* path, Error* error);
@@ -606,9 +608,23 @@ void PIO::XplorerCart::Reset()
 
 bool PIO::XplorerCart::DoState(StateWrapper& sw)
 {
+  const auto will_change = [&sw](const DynamicHeapArray<u8>& data) {
+    return (sw.IsReading() && (sw.GetDataSize() - sw.GetPosition()) >= data.size() &&
+            std::memcmp(sw.GetData() + sw.GetPosition(), data.data(), data.size()) != 0);
+  };
+
+  // Flash data is at the start of its state.
+  const u8 old_memory_map = m_memory_map.bits;
+  const bool flash_changed = will_change(m_flash.GetData());
   m_flash.DoState(sw);
+  const bool sram_changed = will_change(m_sram);
   sw.DoBytes(m_sram.data(), m_sram.size());
   sw.Do(&m_memory_map.bits);
+
+  // Blocks in the cartridge aren't checked for changes. Only reset when needed, because runahead loads states often.
+  if (flash_changed || sram_changed || m_memory_map.bits != old_memory_map)
+    CPU::CodeCache::Reset();
+
   return !sw.HasError();
 }
 
