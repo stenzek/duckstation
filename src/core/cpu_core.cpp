@@ -2510,13 +2510,10 @@ std::optional<CPU::BreakpointType> CPU::ParseBreakpointTypeName(std::string_view
 
 bool CPU::HasBreakpointAtAddress(BreakpointType type, VirtualMemoryAddress address)
 {
-  for (Breakpoint& bp : GetBreakpointList(type))
+  for (const Breakpoint& bp : GetBreakpointList(type))
   {
     if (bp.enabled && (bp.address & 0x0FFFFFFFu) == (address & 0x0FFFFFFFu))
-    {
-      bp.hit_count++;
       return true;
-    }
   }
 
   return false;

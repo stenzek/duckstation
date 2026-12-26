@@ -212,6 +212,16 @@ TEST_P(CPUExecution, BPCWriteEnablesBreakpoint)
   CPU::UpdateDebugDispatcherFlag();
 }
 
+TEST_P(CPUExecution, LookingUpBreakpointDoesNotCountAsHit)
+{
+  ASSERT_TRUE(CPU::AddBreakpoint(CPU::BreakpointType::Execute, PROGRAM_BASE));
+  EXPECT_TRUE(CPU::HasBreakpointAtAddress(CPU::BreakpointType::Execute, PROGRAM_BASE));
+  const CPU::BreakpointList bps = CPU::CopyBreakpointList();
+  CPU::ClearBreakpoints(true, true);
+  ASSERT_EQ(bps.size(), 1u);
+  EXPECT_EQ(bps[0].hit_count, 0u);
+}
+
 TEST_P(CPUExecution, VWaitIdleLoopFastForwardKeepsTiming)
 {
   // The PSX SDK's v_wait() loop, with Vcount never reaching the target so that the countdown expires.
