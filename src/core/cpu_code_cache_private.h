@@ -140,6 +140,10 @@ struct alignas(16) Block
   u32 compile_frame;
   u8 compile_count;
 
+  // links to previous/next block which starts in the same LUT table
+  Block* prev_block_in_table;
+  Block* next_block_in_table;
+
   // followed by Instruction * size, InstructionRegInfo * size
   ALWAYS_INLINE const Instruction* Instructions() const { return reinterpret_cast<const Instruction*>(this + 1); }
   ALWAYS_INLINE Instruction* Instructions() { return reinterpret_cast<Instruction*>(this + 1); }
@@ -167,6 +171,7 @@ struct alignas(16) Block
 };
 
 using BlockLUTArray = std::array<Block**, LUT_TABLE_COUNT>;
+using BlockListArray = std::array<Block*, LUT_TABLE_COUNT>;
 
 struct LoadstoreBackpatchInfo
 {

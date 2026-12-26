@@ -103,6 +103,8 @@ static void CopyRegInfo(InstructionInfo* dst, const InstructionInfo* src);
 static void SetRegAccess(InstructionInfo* inst, Reg reg, bool write);
 static void AddBlockToPageList(Block* block);
 static void RemoveBlockFromPageList(Block* block);
+static void AddBlockToTableList(Block* block);
+static void RemoveBlockFromTableList(Block* block);
 
 static Block* CreateCachedInterpreterBlock(u32 pc);
 [[noreturn]] static void ExecuteCachedInterpreter();
@@ -128,7 +130,6 @@ struct Locals
   const void** lut_unallocated_table = nullptr; // Code table shared by all slots without a table.
   std::vector<u8*> lut_chunks;                  // Backing storage for tables, allocated on demand.
   u32 lut_tables_used = 0;                      // Number of tables handed out from the chunks.
-  std::vector<Block*> blocks;
 
   BlockLinkMap block_links;
   BackpatchMap fastmem_backpatch_info;
@@ -178,6 +179,7 @@ PerfScope MIPSPerfScope("MIPS");
 // Function pointers are offset so that you don't need to subtract
 ALIGN_TO_CACHE_LINE CodeLUTArray g_code_lut;
 ALIGN_TO_CACHE_LINE static BlockLUTArray s_block_lut;
+ALIGN_TO_CACHE_LINE static BlockListArray s_block_lists; // First block which starts in each table.
 ALIGN_TO_CACHE_LINE static PageProtectionArray s_page_protection = {};
 
 #ifdef USE_CODE_BUFFER_SECTION
@@ -421,12 +423,8 @@ CPU::CodeCache::Block* CPU::CodeCache::CreateBlock(u32 pc, const BlockInstructio
     // if it has the same number of instructions, we can reuse it
     if (block->size != size)
     {
-      // this sucks.. hopefully won't happen very often
       // TODO: allocate max size, allow shrink but not grow
-      auto it = std::find(s_locals.blocks.begin(), s_locals.blocks.end(), block);
-      Assert(it != s_locals.blocks.end());
-      s_locals.blocks.erase(it);
-
+      RemoveBlockFromTableList(block);
       block->~Block();
       Common::AlignedFree(block);
       block = nullptr;
@@ -439,10 +437,10 @@ CPU::CodeCache::Block* CPU::CodeCache::CreateBlock(u32 pc, const BlockInstructio
       sizeof(Block) + (sizeof(Instruction) * size) + (sizeof(InstructionInfo) * size), alignof(Block)));
     Assert(block);
     new (block) Block();
-    s_locals.blocks.push_back(block);
+    block->pc = pc;
+    AddBlockToTableList(block);
   }
 
-  block->pc = pc;
   block->size = size;
   block->host_code = nullptr;
   block->next_block_in_page = nullptr;
@@ -646,6 +644,27 @@ void CPU::CodeCache::RemoveBlockFromPageList(Block* block)
   }
 }
 
+void CPU::CodeCache::AddBlockToTableList(Block* block)
+{
+  Block*& first_block = s_block_lists[block->pc >> LUT_TABLE_SHIFT];
+  block->prev_block_in_table = nullptr;
+  block->next_block_in_table = first_block;
+  if (first_block)
+    first_block->prev_block_in_table = block;
+  first_block = block;
+}
+
+void CPU::CodeCache::RemoveBlockFromTableList(Block* block)
+{
+  if (block->prev_block_in_table)
+    block->prev_block_in_table->next_block_in_table = block->next_block_in_table;
+  else
+    s_block_lists[block->pc >> LUT_TABLE_SHIFT] = block->next_block_in_table;
+
+  if (block->next_block_in_table)
+    block->next_block_in_table->prev_block_in_table = block->prev_block_in_table;
+}
+
 void CPU::CodeCache::InvalidateBlocksWithPageIndex(u32 index)
 {
   DebugAssert(index < Bus::RAM_MAX_CODE_PAGE_COUNT);
@@ -724,12 +743,17 @@ void CPU::CodeCache::InvalidateAllRAMBlocks()
   // TODO: maybe combine the backlink into one big instruction flush cache?
 
   // Includes blocks outside the mapped window, since it may be changing.
-  for (Block* block : s_locals.blocks)
+  for (const VirtualMemoryAddress segment : {0x00000000u, 0x80000000u, 0xA0000000u})
   {
-    if (VirtualAddressToPhysical(block->pc) < Bus::RAM_MAX_SIZE)
+    const u32 start_table = segment >> LUT_TABLE_SHIFT;
+    const u32 end_table = (segment + Bus::RAM_MAX_SIZE) >> LUT_TABLE_SHIFT;
+    for (u32 table = start_table; table < end_table; table++)
     {
-      InvalidateBlock(block, BlockState::Invalidated);
-      block->next_block_in_page = nullptr;
+      for (Block* block = s_block_lists[table]; block; block = block->next_block_in_table)
+      {
+        InvalidateBlock(block, BlockState::Invalidated);
+        block->next_block_in_page = nullptr;
+      }
     }
   }
 
@@ -794,18 +818,20 @@ void CPU::CodeCache::ClearBlocks()
   s_locals.fastmem_faulting_pcs.clear();
   s_locals.block_links.clear();
 
-  for (Block* block : s_locals.blocks)
-  {
-    block->~Block();
-    Common::AlignedFree(block);
-  }
-  s_locals.blocks.clear();
-
   // Return all tables to the chunks, they're allocated again on demand.
   for (u32 i = 0; i < LUT_TABLE_COUNT; i++)
   {
     if (s_block_lut[i])
     {
+      Block* block = std::exchange(s_block_lists[i], nullptr);
+      while (block)
+      {
+        Block* const next_block = block->next_block_in_table;
+        block->~Block();
+        Common::AlignedFree(block);
+        block = next_block;
+      }
+
       g_code_lut[i] = s_locals.lut_unallocated_table;
       s_block_lut[i] = nullptr;
     }
