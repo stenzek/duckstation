@@ -258,19 +258,9 @@ void MemoryCardSettingsWidget::createPortSettingsUi(u32 index, PortSettingsUI* u
   ui->memory_card_path_more = new QPushButton(ui->container);
   ui->memory_card_path_more->setIcon(QIcon(u":/icons/monochrome/svg/more-fill.svg"_s));
   ui->memory_card_path_more->setToolTip(tr("More Options"));
+  connect(ui->memory_card_path_more, &QPushButton::clicked, this,
+          [this, index]() { onMemoryCardPathMoreClicked(index); });
   memory_card_layout->addWidget(ui->memory_card_path_more);
-
-  QMenu* const menu = QtUtils::NewPopupMenu(ui->memory_card_path_more, false);
-  menu->addAction(QIcon(u":/icons/monochrome/svg/file-add-line.svg"_s), tr("New Card..."), this,
-                  [this, index]() { onNewMemoryCardClicked(index); });
-  menu->addAction(QIcon(u":/icons/monochrome/svg/memcard-line.svg"_s), tr("Edit Card..."), this,
-                  [this, index]() { onEditMemoryCardClicked(index); });
-  menu->addSeparator();
-  menu->addAction(QIcon(u":/icons/monochrome/svg/delete-back-2-line.svg"_s), tr("Reset to Default"), this,
-                  [this, index]() { onResetMemoryCardPathClicked(index); });
-  connect(ui->memory_card_path_more, &QPushButton::clicked, menu, [button = ui->memory_card_path_more, menu]() {
-    menu->popup(button->mapToGlobal(QPoint(0, button->height())));
-  });
 
   ui->memory_card_path_label = new QLabel(tr("Shared Memory Card Path:"), ui->container);
   ui->layout->addWidget(ui->memory_card_path_label);
@@ -302,6 +292,20 @@ void MemoryCardSettingsWidget::onBrowseMemoryCardPathClicked(u32 index)
     return;
 
   m_port_ui[index].memory_card_path->setText(path);
+}
+
+void MemoryCardSettingsWidget::onMemoryCardPathMoreClicked(u32 index)
+{
+  QPushButton* const button = m_port_ui[index].memory_card_path_more;
+  QMenu* const menu = QtUtils::NewPopupMenu(button);
+  menu->addAction(QIcon(u":/icons/monochrome/svg/file-add-line.svg"_s), tr("New Card..."), this,
+                  [this, index]() { onNewMemoryCardClicked(index); });
+  menu->addAction(QIcon(u":/icons/monochrome/svg/memcard-line.svg"_s), tr("Edit Card..."), this,
+                  [this, index]() { onEditMemoryCardClicked(index); });
+  menu->addSeparator();
+  menu->addAction(QIcon(u":/icons/monochrome/svg/delete-back-2-line.svg"_s), tr("Reset to Default"), this,
+                  [this, index]() { onResetMemoryCardPathClicked(index); });
+  QtUtils::PopupMenuBelowWidget(menu, button);
 }
 
 void MemoryCardSettingsWidget::onNewMemoryCardClicked(u32 index)

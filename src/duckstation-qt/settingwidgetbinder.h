@@ -1473,35 +1473,6 @@ inline void BindWidgetToFolderSetting(SettingsInterface* sif, QLineEdit* widget,
   const QString value(QString::fromStdString(current_path));
   Accessor::setStringValue(widget, value);
 
-  // menu button pops up a menu with the less common actions
-  QAction* reset_action = nullptr;
-  if (menu_button)
-  {
-    QMenu* const menu = QtUtils::NewPopupMenu(menu_button, false);
-    menu->addAction(QIcon(u":/icons/monochrome/svg/open-folder-line.svg"_s),
-                    QCoreApplication::translate("SettingWidgetBinder", "Open Folder"), widget, [widget]() {
-                      QString path(Accessor::getStringValue(widget));
-                      if (!path.isEmpty())
-                        QtUtils::OpenURL(widget, QUrl::fromLocalFile(path));
-                    });
-    reset_action = menu->addAction(QIcon(u":/icons/monochrome/svg/delete-back-2-line.svg"_s),
-                                   QCoreApplication::translate("SettingWidgetBinder", "Reset to Default"));
-    QObject::connect(menu_button, &QAbstractButton::clicked, menu, [menu_button, menu]() {
-      menu->popup(menu_button->mapToGlobal(QPoint(0, menu_button->height())));
-    });
-  }
-
-  // if we're doing per-game settings, disable editing, we only allow folder changes in the base config
-  if (sif)
-  {
-    widget->setReadOnly(true);
-    if (browse_button)
-      browse_button->setEnabled(false);
-    if (reset_action)
-      reset_action->setEnabled(false);
-    return;
-  }
-
   auto value_changed = [widget, section = std::move(section), key = std::move(key), default_value, use_relative]() {
     const std::string new_value(widget->text().toStdString());
     if (!new_value.empty())
@@ -1546,6 +1517,42 @@ inline void BindWidgetToFolderSetting(SettingsInterface* sif, QLineEdit* widget,
     widget->setText(QString::fromStdString(current_path));
   };
 
+  // menu button pops up a menu with the less common actions
+  if (menu_button)
+  {
+    QObject::connect(
+      menu_button, &QAbstractButton::clicked, widget,
+      [widget, menu_button, can_reset = !sif, default_value = std::move(default_value), value_changed]() {
+        QMenu* const menu = QtUtils::NewPopupMenu(menu_button);
+        menu->addAction(QIcon(u":/icons/monochrome/svg/open-folder-line.svg"_s),
+                        QCoreApplication::translate("SettingWidgetBinder", "Open Folder"), widget, [widget]() {
+                          QString path(Accessor::getStringValue(widget));
+                          if (!path.isEmpty())
+                            QtUtils::OpenURL(widget, QUrl::fromLocalFile(path));
+                        });
+
+        QAction* const reset_action =
+          menu->addAction(QIcon(u":/icons/monochrome/svg/delete-back-2-line.svg"_s),
+                          QCoreApplication::translate("SettingWidgetBinder", "Reset to Default"), widget,
+                          [widget, default_value, value_changed]() {
+                            widget->setText(QString::fromStdString(default_value));
+                            value_changed();
+                          });
+        reset_action->setEnabled(can_reset);
+
+        QtUtils::PopupMenuBelowWidget(menu, menu_button);
+      });
+  }
+
+  // if we're doing per-game settings, disable editing, we only allow folder changes in the base config
+  if (sif)
+  {
+    widget->setReadOnly(true);
+    if (browse_button)
+      browse_button->setEnabled(false);
+    return;
+  }
+
   if (browse_button)
   {
     QObject::connect(browse_button, &QAbstractButton::clicked, browse_button,
@@ -1556,14 +1563,6 @@ inline void BindWidgetToFolderSetting(SettingsInterface* sif, QLineEdit* widget,
                          return;
 
                        widget->setText(path);
-                       value_changed();
-                     });
-  }
-  if (reset_action)
-  {
-    QObject::connect(reset_action, &QAction::triggered, widget,
-                     [widget, default_value = std::move(default_value), value_changed]() {
-                       widget->setText(QString::fromStdString(default_value));
                        value_changed();
                      });
   }

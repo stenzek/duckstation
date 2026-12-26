@@ -50,6 +50,7 @@ private:
   void createPortSettingsUi(u32 index, PortSettingsUI* ui);
   void onMemoryCardTypeChanged(u32 index);
   void onBrowseMemoryCardPathClicked(u32 index);
+  void onMemoryCardPathMoreClicked(u32 index);
   void onNewMemoryCardClicked(u32 index);
   void onEditMemoryCardClicked(u32 index);
   void onResetMemoryCardPathClicked(u32 index);
