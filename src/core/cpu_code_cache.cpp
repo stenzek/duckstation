@@ -843,6 +843,10 @@ void CPU::CodeCache::InvalidateAllRAMBlocks()
     {
       for (Block* block = s_block_lists[table]; block; block = block->next_block_in_table)
       {
+        // Leave blocks which aren't cached in the interpreter, otherwise they'd have to fall back all over again.
+        if (block->size == 0)
+          continue;
+
         InvalidateBlock(block, BlockState::Invalidated);
         block->next_block_in_page = nullptr;
       }
