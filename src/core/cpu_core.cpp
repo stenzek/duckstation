@@ -1980,7 +1980,10 @@ restart_instruction:
                 g_state.cop0_regs.BPC = value;
                 DEV_LOG("COP0 BPC <- {:08X}", value);
                 if (UpdateDebugDispatcherFlag())
+                {
+                  UpdateLoadDelay();
                   ExitExecution();
+                }
               }
               break;
 
@@ -1989,7 +1992,10 @@ restart_instruction:
                 g_state.cop0_regs.BPCM = value;
                 DEV_LOG("COP0 BPCM <- {:08X}", value);
                 if (UpdateDebugDispatcherFlag())
+                {
+                  UpdateLoadDelay();
                   ExitExecution();
+                }
               }
               break;
 
@@ -2014,7 +2020,10 @@ restart_instruction:
                 DEV_LOG("COP0 DCIC <- {:08X} (now {:08X})", value, g_state.cop0_regs.dcic.bits);
                 value = g_state.cop0_regs.dcic.bits;
                 if (UpdateDebugDispatcherFlag())
+                {
+                  UpdateLoadDelay();
                   ExitExecution();
+                }
               }
               break;
 

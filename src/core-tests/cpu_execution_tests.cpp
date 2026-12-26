@@ -734,6 +734,38 @@ TEST_P(CPUExecution, COP0WriteInDelaySlotKeepsBranchTarget)
   CPU::g_state.cop0_regs.cause.bits = 0;
 }
 
+TEST_P(CPUExecution, DebugRegisterWriteCompletesLoadDelay)
+{
+  // Switching to the debug dispatcher and back again leaves the block early, a load just before that still finishes.
+  static constexpr u32 dcic = (1u << 31) | (1u << 29) | (1u << 26) | (1u << 25) | (1u << 23);
+  CPU::g_state.cop0_regs.BDA = RAM_TEST_ADDR + 0x1000;
+  CPU::g_state.cop0_regs.BDAM = 0xFFFFFFFFu;
+  std::memset(&g_bus.ram[RESULTS_BASE & g_bus.ram_mask], 0, sizeof(u32) * 2);
+
+  Program prog;
+  prog.LoadImmediate(Reg::T0, dcic);
+  prog.LoadImmediate(Reg::T3, RAM_TEST_ADDR);
+  prog.LoadImmediate(Reg::T2, 0x12345678u);
+  prog.Emit(sw(Reg::T2, 0, Reg::T3));
+  std::array<u32, 2> results;
+  for (u32 i = 0; i < 2; i++)
+  {
+    prog.Emit(addiu(Reg::T1, Reg::R0, 1));
+    prog.Emit(lw(Reg::T1, 0, Reg::T3));
+    prog.Emit(mtc0((i == 0) ? Reg::T0 : Reg::R0, 7));
+    prog.Emit(addu(Reg::A0, Reg::T1, Reg::R0));
+    results[i] = prog.StoreResult(Reg::A0);
+  }
+  prog.Run();
+
+  // Changing dispatcher exits execution, resume until the program is finished.
+  for (u32 attempt = 0; attempt < 2 && prog.Result(results[1]) == 0; attempt++)
+    CPU::Execute();
+
+  EXPECT_EQ(prog.Result(results[0]), 0x12345678u) << "enabling";
+  EXPECT_EQ(prog.Result(results[1]), 0x12345678u) << "disabling";
+}
+
 INSTANTIATE_TEST_SUITE_P(ExecutionModes, CPUExecution, ::testing::ValuesIn(EXECUTION_MODES), GetExecutionModeTestName);
 
 TEST_P(CPUCop0Breakpoints, AddressEnablesAndTrapControl)

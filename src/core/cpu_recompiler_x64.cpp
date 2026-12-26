@@ -2486,6 +2486,7 @@ void CPU::X64Recompiler::Compile_mtc0(CompileFlags cf)
     cg->test(cg->al, cg->al);
     SwitchToFarCode(true, &Xbyak::CodeGenerator::jnz);
     BackupHostState();
+    UpdateLoadDelay();
     Flush(FLUSH_FOR_EARLY_BLOCK_EXIT);
     cg->call(&CPU::ExitExecution); // does not return
     RestoreHostState();

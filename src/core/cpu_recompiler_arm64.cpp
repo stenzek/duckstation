@@ -2686,6 +2686,7 @@ void CPU::ARM64Recompiler::Compile_mtc0(CompileFlags cf)
     EmitCall(reinterpret_cast<const void*>(&CPU::UpdateDebugDispatcherFlag));
     SwitchToFarCodeIfRegZeroOrNonZero(RWRET, true);
     BackupHostState();
+    UpdateLoadDelay();
     Flush(FLUSH_FOR_EARLY_BLOCK_EXIT);
     EmitCall(reinterpret_cast<const void*>(&CPU::ExitExecution)); // does not return
     RestoreHostState();
