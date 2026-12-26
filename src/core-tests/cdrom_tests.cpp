@@ -491,6 +491,7 @@ protected:
     std::vector<u8> data(512 * 1024);
     StateWrapper sw(std::span<u8>(data), StateWrapper::Mode::Write, SAVE_STATE_VERSION);
     EXPECT_TRUE(CDROM::DoState(sw));
+    EXPECT_TRUE(TimingEvents::DoState(sw));
     data.resize(sw.GetPosition());
     return data;
   }
@@ -499,6 +500,7 @@ protected:
   {
     StateWrapper sw(std::span<const u8>(data), StateWrapper::Mode::Read, SAVE_STATE_VERSION);
     EXPECT_TRUE(CDROM::DoState(sw));
+    EXPECT_TRUE(TimingEvents::DoState(sw));
   }
 
   TestDiscImage* m_disc = nullptr;
@@ -871,6 +873,66 @@ TEST_F(CDROMControllerTest, LoadStateWithDelayedInterrupt)
     ASSERT_TRUE(response.has_value());
     EXPECT_EQ(response->cause, cause);
   }
+}
+
+// Reading out a sector after missing the next one queues another INT1, even when a command is about to execute.
+TEST_F(CDROMControllerTest, LoadStateWithMissedSectorAndCommand)
+{
+  ASSERT_EQ(Command(0x0E, {0x00}).cause, INT_ACK);
+  ASSERT_EQ(Command(0x02, {0x10, 0x00, 0x00}).cause, INT_ACK);
+  ASSERT_EQ(Command(0x06).cause, INT_ACK);
+  ASSERT_TRUE(WaitForInterrupt(Seconds(2.0)).has_value());
+
+  // Leave the next INT1 unacknowledged until the sector after it has been read.
+  Run(Milliseconds(30));
+  ASSERT_EQ(ReadCause() & 0x07, INT_DATA_READY);
+  CDROM::WriteRegister(3, 0x07);
+  WriteCommand(0x01);
+  CDROM::WriteRegister(3, 0x80);
+  for (u32 i = 0; i < 2048; i++)
+    CDROM::ReadRegister(2);
+
+  const std::vector<u8> state = SaveState();
+  const auto check_interrupts = [this]() {
+    for (const u8 cause : {INT_DATA_READY, INT_ACK})
+    {
+      const std::optional<Response> response = WaitForInterrupt(Milliseconds(10));
+      ASSERT_TRUE(response.has_value());
+      EXPECT_EQ(response->cause, cause);
+    }
+  };
+  check_interrupts();
+  LoadState(state);
+  check_interrupts();
+}
+
+// Clearing BFRD rewinds the sector buffer, so data which was already read is needed again after loading.
+TEST_F(CDROMControllerTest, LoadStateWithPartiallyReadSector)
+{
+  const auto read_header = []() {
+    CDROM::WriteRegister(0, 0);
+    CDROM::WriteRegister(3, 0x00);
+    CDROM::WriteRegister(3, 0x80);
+    std::array<u8, 4> header;
+    for (u8& value : header)
+      value = CDROM::ReadRegister(2);
+    return header;
+  };
+
+  ASSERT_EQ(Command(0x0E, {0x20}).cause, INT_ACK);
+  ASSERT_EQ(Command(0x02, {0x10, 0x00, 0x00}).cause, INT_ACK);
+  ASSERT_EQ(Command(0x06).cause, INT_ACK);
+  ASSERT_TRUE(WaitForInterrupt(Seconds(2.0)).has_value());
+  const std::array<u8, 4> header = read_header();
+  const std::vector<u8> state = SaveState();
+
+  // Replace the contents of all sector buffers.
+  for (u32 i = 0; i < 16; i++)
+    ASSERT_TRUE(WaitForInterrupt(Seconds(1.0)).has_value());
+  ASSERT_NE(read_header(), header);
+
+  LoadState(state);
+  EXPECT_EQ(read_header(), header);
 }
 
 // Hardware: the motor still reports as on while braking, GetTN returns the cached TOC, and the motor still stops.

@@ -827,22 +827,18 @@ bool CDROM::DoState(StateWrapper& sw)
         return false;
       }
 
-      // We're never going to access data that has already been read out, so skip saving it.
-      if (sb.position < sb.size)
-      {
-        sw.DoBytes(&sb.data[sb.position], sb.size - sb.position);
-
-#ifdef _DEBUG
-        // Sanity test in debug builds.
-        if (sb.position > 0)
-          std::memset(sb.data.data(), 0, sb.position);
-#endif
-      }
+      // Older states don't have the data that was already read out, but clearing BFRD makes it readable again.
+      const u32 start = (sw.GetVersion() >= 111) ? 0 : sb.position;
+      sw.DoBytes(sb.data.data() + start, sb.size - start);
     }
   }
 
   sw.Do(&s_state.audio_fifo);
   sw.Do(&s_state.requested_lba);
+
+  bool async_interrupt_event_active = s_state.async_interrupt_event.IsActive();
+  if (sw.GetVersion() >= 111) [[likely]]
+    sw.Do(&async_interrupt_event_active);
 
   if (sw.IsReading())
   {
@@ -877,10 +873,14 @@ bool CDROM::DoState(StateWrapper& sw)
     // Time will get fixed up later.
     s_state.command_second_response_event.SetState(SecondResponseNeedsEvent());
 
-    // The async interrupt gets queued after an unacknowledged interrupt or executing command. But a command which was
-    // sent after it was queued is waiting for the async interrupt instead, and its event won't be active.
-    s_state.async_interrupt_event.SetState(HasPendingAsyncInterrupt() && !HasPendingInterrupt() &&
-                                           !s_state.command_event.IsActive());
+    // Older states didn't save this. It's usually queued after an unacknowledged interrupt or executing
+    // command, except for missed sectors, which can't be told apart.
+    if (sw.GetVersion() < 111) [[unlikely]]
+    {
+      async_interrupt_event_active =
+        (HasPendingAsyncInterrupt() && !HasPendingInterrupt() && !s_state.command_event.IsActive());
+    }
+    s_state.async_interrupt_event.SetState(async_interrupt_event_active);
   }
 
   return !sw.HasError();
