@@ -25,6 +25,10 @@ StateWrapper::~StateWrapper() = default;
 
 void StateWrapper::DoBytes(void* data, size_t length)
 {
+  // Pointer can be null for empty vectors.
+  if (length == 0)
+    return;
+
   if (m_mode == Mode::Read)
   {
     if (!ReadData(data, length))
