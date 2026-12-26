@@ -499,8 +499,9 @@ bool GameCheatSettingsWidget::eventFilter(QObject* watched, QEvent* event)
 {
   if (event->type() == QEvent::Paint && watched == m_ui.cheatList->viewport())
   {
-    return QtUtils::DrawItemViewPlaceholderText(m_ui.cheatList, tr("No cheats are available for this game."),
-                                                &m_placeholder_icon);
+    const QString text = m_codes.empty() ? tr("No cheats are available for this game.") :
+                                           tr("No matching cheats found. Clear the search box to show all cheats.");
+    return QtUtils::DrawItemViewPlaceholderText(m_ui.cheatList, text, &m_placeholder_icon);
   }
 
   return QWidget::eventFilter(watched, event);
