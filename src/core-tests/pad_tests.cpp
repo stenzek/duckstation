@@ -587,6 +587,23 @@ TEST_F(PadTest, SaveStateWhileTransmitting)
   EXPECT_NE(RunUntil(PadIRQPending, ACK_WINDOW), NOT_REACHED);
 }
 
+TEST_F(PadTest, LoadIdleStateWhileTransmitting)
+{
+  PlugController(0);
+  Select(0);
+  std::vector<u8> state(4096);
+  StateWrapper write_sw(std::span<u8>(state), StateWrapper::Mode::Write, SAVE_STATE_VERSION);
+  ASSERT_TRUE(Pad::DoState(write_sw, false));
+
+  // The transfer that was in progress before loading doesn't finish.
+  Pad::WriteRegister(JOY_DATA, 0x01);
+  ASSERT_TRUE(Pad::IsTransmitting());
+  StateWrapper read_sw(std::span<const u8>(state), StateWrapper::Mode::Read, SAVE_STATE_VERSION);
+  ASSERT_TRUE(Pad::DoState(read_sw, false));
+  EXPECT_FALSE(Pad::IsTransmitting());
+  EXPECT_EQ(RunUntil(PadIRQPending, TRANSFER_TICKS * 2), NOT_REACHED);
+}
+
 TEST_F(PadTest, SaveStateInvalidControllerType)
 {
   PlugController(0);

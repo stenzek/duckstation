@@ -570,8 +570,8 @@ bool Pad::DoState(StateWrapper& sw, bool is_rollback)
     s_state.active_device = ActiveDevice::None;
   }
 
-  if (sw.IsReading() && IsTransmitting())
-    s_state.transfer_event.Activate();
+  if (sw.IsReading())
+    s_state.transfer_event.SetState(IsTransmitting());
 
   return !sw.HasError();
 }
