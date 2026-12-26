@@ -408,6 +408,9 @@ bool DumpSPURAM(std::string path, Error* error);
 bool InsertMedia(const char* path, u32 subimage_index = 0);
 void RemoveMedia();
 
+/// Sets whether the CD-ROM lid is manually controlled, and if so, whether it is open.
+void SetCDROMLidState(bool manual_control, bool manual_state);
+
 /// Returns the list of discs that the current media can be changed to, i.e. the subimages for multi-disc images,
 /// otherwise the other discs in the game list from the same disc set. Must be called on the core thread.
 std::vector<MediaChangeEntry> GetMediaChangeList(bool localized_titles);

@@ -3919,7 +3919,7 @@ void MainWindow::onDebugCDROMLidStateChanged()
 {
   const bool manual_control = !m_ui.actionCDROMLidStateAutomatic->isChecked();
   const bool manual_open = (manual_control && m_ui.actionCDROMLidStateOpen->isChecked());
-  g_core_thread->setLidState(manual_control, manual_open);
+  Host::RunOnCoreThread([manual_control, manual_open]() { System::SetCDROMLidState(manual_control, manual_open); });
 }
 
 MainWindow::SystemLock MainWindow::pauseAndLockSystem()

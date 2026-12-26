@@ -17,7 +17,6 @@
 
 #include "core/achievements.h"
 #include "core/bus.h"
-#include "core/cdrom.h"
 #include "core/cheats.h"
 #include "core/core.h"
 #include "core/core_private.h"
@@ -1604,20 +1603,6 @@ void CoreThread::changeDisc(const QString& new_disc_filename, bool reset_system,
 
   if (reset_system)
     System::ResetSystem();
-}
-
-void CoreThread::setLidState(bool manual_control, bool manual_state)
-{
-  if (!isCurrentThread())
-  {
-    QMetaObject::invokeMethod(this, &CoreThread::setLidState, Qt::QueuedConnection, manual_control, manual_state);
-    return;
-  }
-
-  if (!System::IsValid())
-    return;
-
-  CDROM::SetLidState(manual_control, manual_state);
 }
 
 void CoreThread::applyCheat(const QString& name)

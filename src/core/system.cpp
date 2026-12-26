@@ -4808,6 +4808,16 @@ void System::RemoveMedia()
     UpdateRunningGame(std::string(), nullptr, false);
 }
 
+void System::SetCDROMLidState(bool manual_control, bool manual_state)
+{
+  if (!IsValid())
+    return;
+
+  // manual control isn't saved in the state, so it would no longer match the shell open bit
+  ClearMemorySaveStates(false, false);
+  CDROM::SetLidState(manual_control, manual_state);
+}
+
 void System::UpdateRunningGame(const std::string& path, CDImage* image, bool booting)
 {
   const std::string prev_serial = std::move(s_state.running_game_serial);
