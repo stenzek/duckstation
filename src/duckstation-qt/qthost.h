@@ -158,7 +158,6 @@ public:
   void saveState(const QString& path);
   void saveState(bool global, qint32 slot);
   void undoLoadState();
-  void singleStepCPU();
   void dumpRAM(const QString& path);
   void dumpVRAM(const QString& path);
   void dumpSPURAM(const QString& path);

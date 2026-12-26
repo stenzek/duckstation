@@ -308,8 +308,10 @@ void DebuggerWindow::onRunToCursorTriggered()
     return;
   }
 
-  CPU::AddBreakpoint(CPU::BreakpointType::Execute, addr.value(), true, true);
-  g_core_thread->setSystemPaused(false);
+  Host::RunOnCoreThread([address = addr.value()]() {
+    CPU::AddBreakpoint(CPU::BreakpointType::Execute, address, true, true);
+    System::PauseSystem(false);
+  });
 }
 
 void DebuggerWindow::onGoToPCTriggered()
@@ -427,36 +429,45 @@ void DebuggerWindow::onStepIntoActionTriggered()
 {
   Assert(QtHost::IsSystemPaused());
   saveCurrentState();
-  g_core_thread->singleStepCPU();
+  Host::RunOnCoreThread(&System::SingleStepCPU);
 }
 
 void DebuggerWindow::onStepOverActionTriggered()
 {
   Assert(QtHost::IsSystemPaused());
-  if (!CPU::AddStepOverBreakpoint())
-  {
-    onStepIntoActionTriggered();
-    return;
-  }
-
-  // unpause to let it run to the breakpoint
   saveCurrentState();
-  g_core_thread->setSystemPaused(false);
+  Host::RunOnCoreThread([]() {
+    if (!CPU::AddStepOverBreakpoint())
+    {
+      System::SingleStepCPU();
+      return;
+    }
+
+    // unpause to let it run to the breakpoint
+    System::PauseSystem(false);
+  });
 }
 
 void DebuggerWindow::onStepOutActionTriggered()
 {
   Assert(QtHost::IsSystemPaused());
-  if (!CPU::AddStepOutBreakpoint())
-  {
-    QtUtils::AsyncMessageBox(this, QMessageBox::Critical, tr("Debugger"),
-                             tr("Failed to add step-out breakpoint, are you in a valid function?"));
-    return;
-  }
-
-  // unpause to let it run to the breakpoint
   saveCurrentState();
-  g_core_thread->setSystemPaused(false);
+  Host::RunOnCoreThread([win = QPointer(this)]() mutable {
+    if (!CPU::AddStepOutBreakpoint())
+    {
+      Host::RunOnUIThread([win = std::move(win)]() {
+        if (!win)
+          return;
+
+        QtUtils::AsyncMessageBox(win, QMessageBox::Critical, tr("Debugger"),
+                                 tr("Failed to add step-out breakpoint, are you in a valid function?"));
+      });
+      return;
+    }
+
+    // unpause to let it run to the breakpoint
+    System::PauseSystem(false);
+  });
 }
 
 void DebuggerWindow::onCodeViewAddressActivated(VirtualMemoryAddress address)

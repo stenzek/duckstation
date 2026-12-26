@@ -1886,20 +1886,6 @@ void CoreThread::undoLoadState()
   System::UndoLoadState();
 }
 
-void CoreThread::singleStepCPU()
-{
-  if (!isCurrentThread())
-  {
-    QMetaObject::invokeMethod(this, &CoreThread::singleStepCPU, Qt::BlockingQueuedConnection);
-    return;
-  }
-
-  if (!System::IsValid())
-    return;
-
-  System::SingleStepCPU();
-}
-
 void CoreThread::dumpRAM(const QString& path)
 {
   if (!isCurrentThread())
