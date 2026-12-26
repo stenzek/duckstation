@@ -1134,17 +1134,6 @@ void Settings::FixIncompatibleSettings(const SettingsInterface& si, bool display
     rewind_enable = false;
   }
 
-  if (IsRunaheadEnabled())
-  {
-    // Block linking is good for performance, but hurts when regularly loading (i.e. runahead), since everything has to
-    // be unlinked. Which would be thousands of blocks.
-    if (cpu_recompiler_block_linking)
-    {
-      WARNING_LOG("Disabling block linking due to runahead.");
-      cpu_recompiler_block_linking = false;
-    }
-  }
-
   // Rewind states are always stored in RAM, which requires the software renderer to maintain a copy of VRAM.
   gpu_use_software_renderer_for_memory_states = rewind_enable;
 }
