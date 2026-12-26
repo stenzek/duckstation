@@ -2512,7 +2512,7 @@ bool CPU::HasBreakpointAtAddress(BreakpointType type, VirtualMemoryAddress addre
 {
   for (const Breakpoint& bp : GetBreakpointList(type))
   {
-    if (bp.enabled && (bp.address & 0x0FFFFFFFu) == (address & 0x0FFFFFFFu))
+    if (bp.enabled && (bp.address & KSEG_MASK) == (address & KSEG_MASK))
       return true;
   }
 
@@ -2730,7 +2730,7 @@ ALWAYS_INLINE_RELEASE bool CPU::CheckBreakpointList(BreakpointType type, Virtual
   for (size_t i = 0; i < count;)
   {
     Breakpoint& bp = bplist[i];
-    if (!bp.enabled || (bp.address & 0x0FFFFFFFu) != (address & 0x0FFFFFFFu))
+    if (!bp.enabled || (bp.address & KSEG_MASK) != (address & KSEG_MASK))
     {
       i++;
       continue;

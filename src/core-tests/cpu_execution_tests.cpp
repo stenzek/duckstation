@@ -222,6 +222,15 @@ TEST_P(CPUExecution, LookingUpBreakpointDoesNotCountAsHit)
   EXPECT_EQ(bps[0].hit_count, 0u);
 }
 
+TEST_P(CPUExecution, BreakpointsOnlyIgnoreSegment)
+{
+  // 0x0FC00000 isn't a mirror of the BIOS.
+  ASSERT_TRUE(CPU::AddBreakpoint(CPU::BreakpointType::Execute, 0x0FC00000u));
+  EXPECT_TRUE(CPU::HasBreakpointAtAddress(CPU::BreakpointType::Execute, 0x8FC00000u));
+  EXPECT_FALSE(CPU::HasBreakpointAtAddress(CPU::BreakpointType::Execute, 0xBFC00000u));
+  CPU::ClearBreakpoints(true, true);
+}
+
 TEST_P(CPUExecution, VWaitIdleLoopFastForwardKeepsTiming)
 {
   // The PSX SDK's v_wait() loop, with Vcount never reaching the target so that the countdown expires.

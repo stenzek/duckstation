@@ -685,7 +685,7 @@ int RegTestHost::GetRunResult(bool is_gpu_dump, const char** result_name)
 }
 
 // Breakpoints match addresses regardless of the segment (KUSEG/KSEG0/KSEG1), see CPU::HasBreakpointAtAddress().
-static constexpr u32 TRACE_POINT_ADDRESS_MASK = 0x0FFFFFFFu;
+static constexpr u32 TRACE_POINT_ADDRESS_MASK = 0x1FFFFFFFu;
 
 bool RegTestHost::ParseTracePoint(std::string_view spec, CPU::BreakpointType type)
 {
