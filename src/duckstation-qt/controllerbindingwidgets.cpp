@@ -1076,6 +1076,7 @@ void ControllerMacroEditWidget::onDeadzoneChanged()
 static const ControllerBindingInfo* selectMacroBind(QAbstractButton* button, const ControllerInfo* cinfo)
 {
   QMenu menu(button);
+  QtUtils::StylePopupMenu(&menu);
   for (const ControllerBindingInfo& bi : cinfo->bindings)
   {
     if (bi.type != InputBindingType::Motor)
