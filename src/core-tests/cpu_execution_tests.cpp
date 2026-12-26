@@ -1614,6 +1614,32 @@ TEST_P(CPUMemoryExecution, CachedFetchFromUnmappedRAMRaisesBusError)
   }
 }
 
+TEST_P(CPUMemoryExecution, FetchFromUnmappedSegmentDoesNotSetBranchDelay)
+{
+  // The jump's delay slot has already completed when the fetch faults, so the exception isn't in a delay slot.
+  static constexpr u32 target = 0xC0000000;
+  static constexpr u32 exit_pc = 0xA0020000;
+  ResetMemory(CPURAMSize::Default, g_settings.cpu_fastmem_mode);
+  WriteExceptionHandler(exit_pc);
+  WriteCode(exit_pc, {sb(Reg::R0, static_cast<s16>(ADDR_EXIT & 0xFFFFu), Reg::AT), j(exit_pc), nop()});
+  CPU::g_state.cop0_regs.dcic.bits = 0;
+  CPU::g_state.cop0_regs.cause.bits = 0;
+  CPU::g_state.cop0_regs.TAR = 0x12345678;
+  CPU::UpdateDebugDispatcherFlag();
+
+  Program prog;
+  prog.LoadImmediate(Reg::T8, target);
+  prog.Emit(jr(Reg::T8));
+  prog.Emit(nop());
+  prog.Run();
+
+  EXPECT_EQ(static_cast<u8>(CPU::g_state.cop0_regs.cause.Excode.GetValue()), static_cast<u8>(CPU::Exception::IBE));
+  EXPECT_EQ(CPU::g_state.cop0_regs.EPC, target);
+  EXPECT_FALSE(CPU::g_state.cop0_regs.cause.BD);
+  EXPECT_FALSE(CPU::g_state.cop0_regs.cause.BT);
+  EXPECT_EQ(CPU::g_state.cop0_regs.TAR, 0x12345678u);
+}
+
 TEST_P(CPUMemoryExecution, Expanded16MBCodeUsesCodeCacheAfterStateLoad)
 {
   for (const CPUFastmemMode mode : FASTMEM_MODES)

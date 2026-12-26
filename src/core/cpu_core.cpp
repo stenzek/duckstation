@@ -3420,10 +3420,7 @@ bool CPU::FetchInstructionForInterpreterFallback()
     [[unlikely]] case 0x06: // KSEG2
     [[unlikely]] case 0x07: // KSEG2
     {
-      CPU::RaiseException(Cop0Registers::CAUSE::MakeValueForException(Exception::IBE,
-                                                                      g_state.current_instruction_in_branch_delay_slot,
-                                                                      g_state.current_instruction_was_branch_taken, 0),
-                          address);
+      CPU::RaiseException(Cop0Registers::CAUSE::MakeValueForException(Exception::IBE, false, false, 0), address);
       return false;
     }
 
