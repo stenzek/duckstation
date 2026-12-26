@@ -1844,6 +1844,51 @@ TEST_P(CPUMemoryExecution, Expanded16MBCodeUsesCodeCacheAfterStateLoad)
   }
 }
 
+TEST_P(CPUMemoryExecution, StateLoadOnlyInvalidatesChangedCode)
+{
+  static constexpr u32 changed_address = 0x80030000;
+  static constexpr u32 unchanged_address = 0x80040000;
+  const auto write_and_run = [](u32 address, u32 value) {
+    Program prog;
+    prog.LoadImmediate(Reg::V0, value);
+    prog.StoreResult(Reg::V0);
+    prog.RunAt(address);
+    EXPECT_EQ(Program::ReadRAM(RESULTS_BASE), value);
+  };
+  const auto run = [](u32 address) {
+    CPU::ClearICache();
+    CPU::SetPC(address);
+    CPU::Execute();
+    return Program::ReadRAM(RESULTS_BASE);
+  };
+  const auto is_code_page = [](u32 address) { return Bus::IsRAMCodePage(Bus::GetRAMCodePageIndex(address)); };
+
+  for (const CPUFastmemMode mode : FASTMEM_MODES)
+  {
+    SCOPED_TRACE(Settings::GetCPUFastmemModeName(mode));
+    ResetMemory(CPURAMSize::Default, mode);
+    write_and_run(unchanged_address, 1);
+    write_and_run(changed_address, 2);
+
+    std::vector<u8> data(System::GetMaxSaveStateSize(false, false));
+    StateWrapper save_sw(std::span<u8>(data), StateWrapper::Mode::Write, SAVE_STATE_VERSION);
+    ASSERT_TRUE(Bus::DoState(save_sw));
+    data.resize(save_sw.GetPosition());
+
+    // Both pages should have valid blocks when loading.
+    write_and_run(changed_address, 3);
+    EXPECT_EQ(run(unchanged_address), 1u);
+
+    StateWrapper load_sw(std::span<const u8>(data), StateWrapper::Mode::Read, SAVE_STATE_VERSION);
+    ASSERT_TRUE(Bus::DoState(load_sw));
+    EXPECT_FALSE(is_code_page(changed_address));
+    EXPECT_EQ(is_code_page(unchanged_address), GetParam() != CPUExecutionMode::Interpreter);
+
+    EXPECT_EQ(run(changed_address), 2u);
+    EXPECT_EQ(run(unchanged_address), 1u);
+  }
+}
+
 INSTANTIATE_TEST_SUITE_P(ExecutionModes, CPUMemoryExecution, ::testing::ValuesIn(EXECUTION_MODES),
                          GetExecutionModeTestName);
 

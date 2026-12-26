@@ -3275,9 +3275,6 @@ void System::DoMemoryState(StateWrapper& sw, MemorySaveState& mss, bool is_rollb
   else if (sw.IsReading() && g_settings.gpu_pgxp_enable)
     CPU::PGXP::Reset();
 
-  if (sw.IsReading())
-    CPU::CodeCache::InvalidateAllRAMBlocks();
-
   SAVE_COMPONENT("Bus", Bus::DoState(sw));
   SAVE_COMPONENT("DMA", DMA::DoMemoryState(sw));
   SAVE_COMPONENT("InterruptController", InterruptController::DoMemoryState(sw));

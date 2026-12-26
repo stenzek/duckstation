@@ -160,6 +160,7 @@ static void UnmapFastmemViews();
 static u8* GetLUTFastmemPointer(u32 address, u8* ram_ptr);
 
 static void SetRAMPageWritable(u32 page_index, bool writable);
+static void InvalidateChangedCodePages(const u8* new_ram);
 
 static void KernelInitializedHook();
 static void HandlePCSXCommand(VirtualMemoryAddress address);
@@ -433,6 +434,20 @@ void Bus::Reset()
   UpdateMappedRAMSize();
 }
 
+void Bus::InvalidateChangedCodePages(const u8* new_ram)
+{
+  const u32 page_count = g_bus.ram_size >> HOST_PAGE_SHIFT;
+  for (u32 i = 0; i < page_count; i++)
+  {
+    if (!g_bus.ram_code_bits[i])
+      continue;
+
+    const u32 offset = i << HOST_PAGE_SHIFT;
+    if (std::memcmp(&g_bus.unprotected_ram[offset], &new_ram[offset], HOST_PAGE_SIZE) != 0)
+      CPU::CodeCache::InvalidateBlocksWithPageIndex(i);
+  }
+}
+
 bool Bus::DoState(StateWrapper& sw)
 {
   u32 state_ram_size = g_bus.ram_size;
@@ -446,13 +461,17 @@ bool Bus::DoState(StateWrapper& sw)
   sw.DoBytes(&g_bus.exp1_access_time, sizeof(g_bus.exp1_access_time) * 5);
   if (g_bus.ram_size == state_ram_size) [[likely]]
   {
-    sw.DoBytes(g_bus.ram, g_bus.ram_size);
+    if (sw.IsReading() && (sw.GetDataSize() - sw.GetPosition()) >= g_bus.ram_size)
+      InvalidateChangedCodePages(sw.GetData() + sw.GetPosition());
+
+    // Unchanged code pages are still protected.
+    sw.DoBytes(g_bus.unprotected_ram, g_bus.ram_size);
   }
   else
   {
     const u32 copy_size = std::min(g_bus.ram_size, state_ram_size);
     WARNING_LOG("Only reading {} of {} RAM bytes from state", copy_size, state_ram_size);
-    sw.DoBytes(g_bus.ram, copy_size);
+    sw.DoBytes(g_bus.unprotected_ram, copy_size);
     if (copy_size < state_ram_size)
       sw.SkipBytes(state_ram_size - copy_size);
   }
