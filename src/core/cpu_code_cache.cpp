@@ -84,6 +84,9 @@ static void DeallocateLUTs();
 static void AllocateLUTTable(u32 table);
 static void ResetCodeLUT();
 static void SetCodeLUT(u32 pc, const void* function);
+static bool HasBreakpointInBlock(const Block* block);
+static void SetBlockDispatch(Block* block);
+static void UpdateBlockDispatchInTable(u32 table);
 static void InvalidateBlock(Block* block, BlockState new_state);
 static void ClearBlocks();
 
@@ -163,6 +166,9 @@ struct Locals
 #ifdef NEEDS_JIT_WRITE_PROTECT
   bool jit_write_protect_enabled = false;
 #endif
+
+  u32 cop0_breakpoint_address = 0; // COP0 breakpoint which blocks are redirected for, masked.
+  u32 cop0_breakpoint_mask = 0;    // Zero if there isn't one.
 };
 } // namespace
 
@@ -584,8 +590,8 @@ bool CPU::CodeCache::RevalidateBlock(Block* block)
     return false;
   }
 
-  block->state = BlockState::Valid;
   AddBlockToPageList(block);
+  SetBlockDispatch(block);
   return true;
 }
 
@@ -723,6 +729,92 @@ CPU::CodeCache::PageProtectionMode CPU::CodeCache::GetProtectionModeForBlock(con
     return PageProtectionMode::ManualCheck;
 
   return GetProtectionModeForPC(block->pc);
+}
+
+bool CPU::CodeCache::HasBreakpointInBlock(const Block* block)
+{
+  // False positives are fine, because InterpretUncachedBlock() checks the exact address.
+  if (s_locals.cop0_breakpoint_mask != 0)
+  {
+    for (u32 i = 0; i < block->size; i++)
+    {
+      const u32 pc = block->pc + (i * sizeof(Instruction));
+      if ((pc & s_locals.cop0_breakpoint_mask) == s_locals.cop0_breakpoint_address)
+        return true;
+    }
+  }
+
+  return CPU::HasExecutionBreakpointInRange(block->pc, block->size);
+}
+
+void CPU::CodeCache::SetBlockDispatch(Block* block)
+{
+  // Breakpoints are checked by the interpreter. The recompiled code is kept for when the breakpoint is removed.
+  const bool has_breakpoint = HasBreakpointInBlock(block);
+  block->state = has_breakpoint ? BlockState::FallbackToInterpreter : BlockState::Valid;
+  if (!IsUsingRecompiler())
+    return;
+
+  const void* const function = has_breakpoint ? g_recompiler_functions.interpret_block : block->host_code;
+  SetCodeLUT(block->pc, function);
+  BacklinkBlocks(block->pc, function);
+}
+
+void CPU::CodeCache::UpdateBlockDispatchInTable(u32 table)
+{
+  for (Block* block = s_block_lists[table]; block; block = block->next_block_in_table)
+  {
+    // Blocks which aren't cached or failed to compile are always interpreted.
+    if (block->size == 0)
+      continue;
+    else if (IsUsingRecompiler() && !block->host_code)
+      continue;
+
+    // Invalidated blocks are checked when they're next compiled or revalidated.
+    if (block->state != BlockState::Valid && block->state != BlockState::FallbackToInterpreter)
+      continue;
+
+    const bool had_breakpoint = (block->state == BlockState::FallbackToInterpreter);
+    if (had_breakpoint != HasBreakpointInBlock(block))
+      SetBlockDispatch(block);
+  }
+}
+
+void CPU::CodeCache::UpdateBlocksWithBreakpoint(VirtualMemoryAddress address, u32 mask)
+{
+  if (g_settings.cpu_execution_mode == CPUExecutionMode::Interpreter)
+    return;
+
+  // Tables can match with any combination of the upper bits which aren't in the mask.
+  const u32 first_table = (address & mask) >> LUT_TABLE_SHIFT;
+  const u32 ignored_bits = ~mask >> LUT_TABLE_SHIFT;
+  u32 table_bits = 0;
+  do
+  {
+    // Blocks which start in the previous table can run into this one. Assumes that they're never longer than a table.
+    const u32 table = first_table | table_bits;
+    UpdateBlockDispatchInTable(table);
+    UpdateBlockDispatchInTable((table - 1) % LUT_TABLE_COUNT);
+
+    // Next combination, goes back to zero after the last one.
+    table_bits = (table_bits - ignored_bits) & ignored_bits;
+  } while (table_bits != 0);
+
+  JITWriteProtect(true);
+}
+
+void CPU::CodeCache::SetCop0Breakpoint(u32 address, u32 mask)
+{
+  address &= mask;
+  if (s_locals.cop0_breakpoint_address == address && s_locals.cop0_breakpoint_mask == mask)
+    return;
+
+  const u32 old_address = std::exchange(s_locals.cop0_breakpoint_address, address);
+  const u32 old_mask = std::exchange(s_locals.cop0_breakpoint_mask, mask);
+  if (old_mask != 0)
+    UpdateBlocksWithBreakpoint(old_address, old_mask);
+  if (mask != 0)
+    UpdateBlocksWithBreakpoint(address, mask);
 }
 
 void CPU::CodeCache::InvalidateBlock(Block* block, BlockState new_state)
@@ -901,7 +993,11 @@ CPU::CodeCache::Block* CPU::CodeCache::CreateCachedInterpreterBlock(u32 pc)
     System::SetGameStarted();
   }
 
-  return CreateBlock(pc, s_locals.block_instructions, metadata);
+  Block* const block = CreateBlock(pc, s_locals.block_instructions, metadata);
+  if (block->size > 0)
+    SetBlockDispatch(block);
+
+  return block;
 }
 
 template<PGXPMode pgxp_mode>
@@ -958,6 +1054,10 @@ template<PGXPMode pgxp_mode>
             goto interpret_block;
         }
       }
+
+      // Blocks which were just created or revalidated can have a breakpoint in them.
+      if (block->state == BlockState::FallbackToInterpreter) [[unlikely]]
+        goto interpret_block;
 
       DebugAssert(!(HasPendingInterrupt()));
       if (block->HasFlag(BlockFlags::IsUsingICache))
@@ -1682,8 +1782,6 @@ void CPU::CodeCache::CompileOrRevalidateBlock(u32 start_pc)
     if (RevalidateBlock(block))
     {
       DebugAssert(block->host_code);
-      SetCodeLUT(start_pc, block->host_code);
-      BacklinkBlocks(start_pc, block->host_code);
       JITWriteProtect(true);
       return;
     }
@@ -1749,8 +1847,7 @@ void CPU::CodeCache::CompileOrRevalidateBlock(u32 start_pc)
     return;
   }
 
-  SetCodeLUT(start_pc, block->host_code);
-  BacklinkBlocks(start_pc, block->host_code);
+  SetBlockDispatch(block);
   JITWriteProtect(true);
 }
 

@@ -412,9 +412,6 @@ void Bus::Reset()
   {
     SetRAMSize(g_settings.cpu_ram_size);
     RemapFastmemViews();
-
-    // COP0 breakpoint coverage depends on the RAM size.
-    CPU::UpdateDebugDispatcherFlag();
   }
 
   std::memset(g_bus.ram, 0, g_bus.ram_size);
@@ -444,9 +441,6 @@ bool Bus::DoState(StateWrapper& sw)
   {
     SetRAMSize(Settings::GetCPURAMSizeForBytes(state_ram_size).value_or(Settings::DEFAULT_CPU_RAM_SIZE));
     RemapFastmemViews();
-
-    // COP0 breakpoint coverage depends on the RAM size, and CPU state is loaded first.
-    CPU::UpdateDebugDispatcherFlag();
   }
 
   sw.Do(&g_bus.exp1_access_time);

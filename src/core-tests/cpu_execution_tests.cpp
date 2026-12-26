@@ -30,6 +30,29 @@ class CPUExecution : public ExecutionModeTest
 
 class CPUCop0Breakpoints : public ExecutionModeTest
 {
+protected:
+  void SetUp() override
+  {
+    ExecutionModeTest::SetUp();
+    CPU::CodeCache::Reset(); // Blocks which are recompiled too often are interpreted.
+  }
+
+  /// Writes an exception handler which stores the address of its vector for GetExecutedVector(), and exits. It goes
+  /// through RAM because the recompiler doesn't write registers back when exiting.
+  static void WriteExitHandler(u32 vector)
+  {
+    const std::array handler = {addiu(Reg::V1, Reg::R0, static_cast<s16>(vector)),
+                                lui(Reg::AT, static_cast<u16>(RESULTS_BASE >> 16)),
+                                sw(Reg::V1, 0, Reg::AT),
+                                lui(Reg::AT, static_cast<u16>(ADDR_EXIT >> 16)),
+                                sb(Reg::R0, static_cast<s16>(ADDR_EXIT), Reg::AT),
+                                j(0x80000000u | vector),
+                                nop()};
+    std::memcpy(&g_bus.unprotected_ram[vector], handler.data(), sizeof(handler));
+    std::memset(&g_bus.unprotected_ram[RESULTS_BASE & g_bus.ram_mask], 0, sizeof(u32));
+  }
+
+  static u32 GetExecutedVector() { return Program::ReadRAM(RESULTS_BASE); }
 };
 
 class CPUInterruptTiming : public ExecutionModeTest
@@ -832,6 +855,73 @@ TEST_P(CPUExecution, DebugRegisterWriteCompletesLoadDelay)
   EXPECT_EQ(prog.Result(results[1]), 0x12345678u) << "disabling";
 }
 
+TEST_P(CPUExecution, BreakpointPausesOnEachLoopIteration)
+{
+  static constexpr u32 BREAKPOINT = PROGRAM_BASE + 3 * sizeof(u32);
+  Program prog;
+  prog.Emit(addiu(Reg::T0, Reg::R0, 3));
+  prog.Emit(nop());                       // Loop.
+  prog.Emit(addiu(Reg::T0, Reg::T0, -1)); // Breakpoint.
+  prog.Emit(bne(Reg::T0, Reg::R0, -12));
+  prog.Emit(nop());
+  const u32 result = prog.StoreResult(Reg::T0);
+  prog.Run();
+
+  // Compiled blocks are redirected when the breakpoint is added, invalidated blocks when they're next executed.
+  for (const bool invalidate : {false, true})
+  {
+    SCOPED_TRACE(invalidate);
+    const u32 poison = 0xDEADBEEFu;
+    std::memcpy(&g_bus.unprotected_ram[RESULTS_BASE & g_bus.ram_mask], &poison, sizeof(poison));
+    if (invalidate)
+      CPU::CodeCache::InvalidateAllRAMBlocks();
+    EXPECT_TRUE(CPU::AddBreakpoint(CPU::BreakpointType::Execute, BREAKPOINT));
+    EXPECT_EQ(CPU::g_state.using_debug_dispatcher, GetParam() == CPUExecutionMode::Interpreter);
+    CPU::SetPC(PROGRAM_BASE);
+    for (u32 i = 0; i < 3; i++)
+    {
+      CPU::Execute();
+      EXPECT_EQ(CPU::g_state.pc, BREAKPOINT);
+    }
+
+    EXPECT_TRUE(CPU::RemoveBreakpoint(CPU::BreakpointType::Execute, BREAKPOINT));
+    CPU::Execute();
+    EXPECT_EQ(prog.Result(result), 0u);
+  }
+}
+
+TEST_P(CPUExecution, BreakpointInDelaySlotAfterSteppingBranch)
+{
+  static constexpr u32 BRANCH = PROGRAM_BASE + 2 * sizeof(u32);
+  static constexpr u32 DELAY_SLOT = BRANCH + sizeof(u32);
+  static constexpr u32 TARGET = DELAY_SLOT + 2 * sizeof(u32);
+  EXPECT_TRUE(CPU::AddBreakpoint(CPU::BreakpointType::Execute, BRANCH));
+  EXPECT_TRUE(CPU::AddBreakpoint(CPU::BreakpointType::Execute, DELAY_SLOT));
+  EXPECT_TRUE(CPU::AddBreakpoint(CPU::BreakpointType::Execute, TARGET));
+
+  Program prog;
+  prog.Emit(nop());
+  prog.Emit(beq(Reg::R0, Reg::R0, 8));
+  prog.Emit(mtc0(Reg::R0, 7)); // Checks for the debug dispatcher while finishing the branch.
+  prog.Emit(nop());
+  prog.Emit(nop());
+  prog.Run();
+  EXPECT_EQ(CPU::g_state.pc, BRANCH);
+
+  CPU::SetSingleStepFlag();
+  CPU::Execute();
+  EXPECT_EQ(CPU::g_state.pc, DELAY_SLOT);
+  CPU::Execute();
+  EXPECT_EQ(CPU::g_state.pc, DELAY_SLOT);
+
+  // The code cache returns after finishing the branch in the interpreter.
+  CPU::Execute();
+  if (GetParam() != CPUExecutionMode::Interpreter)
+    CPU::Execute();
+  EXPECT_EQ(CPU::g_state.pc, TARGET);
+  CPU::ClearBreakpoints(true, true);
+}
+
 INSTANTIATE_TEST_SUITE_P(ExecutionModes, CPUExecution, ::testing::ValuesIn(EXECUTION_MODES), GetExecutionModeTestName);
 
 TEST_P(CPUCop0Breakpoints, AddressEnablesAndTrapControl)
@@ -871,6 +961,7 @@ TEST_P(CPUCop0Breakpoints, AddressEnablesAndTrapControl)
               CPU::g_state.cop0_regs.BDAM = 0xFFFFFFFFu;
               CPU::g_state.regs.r[static_cast<u32>(CPU::Reg::v1)] = 0;
               CPU::UpdateDebugDispatcherFlag();
+              CPU::CodeCache::Reset(); // Blocks which are recompiled too often are interpreted.
 
               Program prog;
               prog.Emit(nop());
@@ -1012,10 +1103,9 @@ TEST_P(CPUCop0Breakpoints, DataTrapsStopAccessesAndPreserveAlignmentExceptions)
   }
 }
 
-// Disabled along with the unfetchable-segment check in IsCop0ExecutionBreakpointUnmasked() (breaks libcrypt games).
-TEST_P(CPUCop0Breakpoints, DISABLED_ExecutionMatchesBeforeFetchFaults)
+TEST_P(CPUCop0Breakpoints, ExecutionMatchesBeforeFetchFaults)
 {
-  const bool old_tty_logging = g_settings.bios_tty_logging;
+  g_settings.cpu_recompiler_memory_exceptions = true; // Needed for misaligned branches.
   std::vector<u32> addresses = {0x20010000u, 0x40010000u, 0x60010000u, 0xC0010000u,
                                 0xE0010000u, 0x00030001u, 0x80030001u};
   for (const u32 segment : {0u, 0x80000000u, 0xA0000000u})
@@ -1029,11 +1119,6 @@ TEST_P(CPUCop0Breakpoints, DISABLED_ExecutionMatchesBeforeFetchFaults)
   }
   for (const u32 address : addresses)
   {
-    const u32 physical_line = address & CPU::KSEG_MASK & ~0xFu;
-    const bool physical_hole =
-      (physical_line == 0x01000000u || physical_line == 0x1F800000u || physical_line == 0x1F801000u);
-    // Physical holes don't force the debug interpreter; exercise their faults with TTY forcing it on.
-    g_settings.bios_tty_logging = physical_hole;
     for (const u32 address_enables : {0u, 1u << 29, 1u << 30, 3u << 29})
     {
       for (const bool trap : {false, true})
@@ -1047,13 +1132,8 @@ TEST_P(CPUCop0Breakpoints, DISABLED_ExecutionMatchesBeforeFetchFaults)
               SCOPED_TRACE(::testing::Message()
                            << "address=" << std::hex << address << " enables=" << address_enables << " trap=" << trap
                            << " match=" << match << " status=" << initial_status << " mask=" << mask);
-              for (const u32 vector : {0x40u, 0x80u})
-              {
-                const std::array handler = {addiu(Reg::V1, Reg::R0, static_cast<s16>(vector)),
-                                            lui(Reg::AT, static_cast<u16>(ADDR_EXIT >> 16)),
-                                            sb(Reg::R0, static_cast<s16>(ADDR_EXIT), Reg::AT), nop()};
-                std::memcpy(&g_bus.ram[vector], handler.data(), sizeof(handler));
-              }
+              WriteExitHandler(0x40);
+              WriteExitHandler(0x80);
               const u32 dcic = (1u << 23) | (1u << 24) | address_enables | ((trap) ? (1u << 31) : 0u) | initial_status;
               CPU::g_state.cop0_regs.sr.bits = 0;
               CPU::g_state.cop0_regs.cause.bits = 0;
@@ -1061,9 +1141,10 @@ TEST_P(CPUCop0Breakpoints, DISABLED_ExecutionMatchesBeforeFetchFaults)
               CPU::g_state.cop0_regs.dcic.bits = dcic;
               CPU::g_state.cop0_regs.BPC = address + ((match) ? 0u : 0x100u);
               CPU::g_state.cop0_regs.BPCM = mask;
-              CPU::g_state.regs.r[static_cast<u32>(CPU::Reg::v1)] = 0;
               CPU::UpdateDebugDispatcherFlag();
-              EXPECT_EQ(CPU::g_state.using_debug_dispatcher, physical_hole || address_enables != 0u);
+
+              const bool interpreter = (GetParam() == CPUExecutionMode::Interpreter);
+              EXPECT_EQ(CPU::g_state.using_debug_dispatcher, interpreter && address_enables != 0u);
 
               Program prog;
               prog.LoadImmediate(Reg::T0, address);
@@ -1071,13 +1152,15 @@ TEST_P(CPUCop0Breakpoints, DISABLED_ExecutionMatchesBeforeFetchFaults)
               prog.Emit(nop());
               prog.Run();
 
-              const bool matched = match && (address_enables & (1u << ((address & 0x80000000u) ? 29 : 30)));
+              // The code cache doesn't record matches when branching to misaligned addresses, they never trap.
               const bool misaligned = (address & 3u) != 0;
+              const bool matched = match && (interpreter || !misaligned) &&
+                                   (address_enables & (1u << ((address & 0x80000000u) ? 29 : 30)));
               const bool trapped = matched && trap && !misaligned;
               EXPECT_EQ(CPU::g_state.cop0_regs.EPC, address);
               EXPECT_EQ(CPU::g_state.cop0_regs.cause.bits, (misaligned) ? 0x10u : ((trapped) ? 0x24u : 0x18u));
               EXPECT_EQ(CPU::g_state.cop0_regs.BadVaddr, (misaligned) ? address : 0xDEADBEEFu);
-              EXPECT_EQ(CPU::g_state.regs.r[static_cast<u32>(CPU::Reg::v1)], (trapped) ? 0x40u : 0x80u);
+              EXPECT_EQ(GetExecutedVector(), (trapped) ? 0x40u : 0x80u);
               EXPECT_EQ(CPU::g_state.cop0_regs.dcic.bits, dcic | ((matched) ? 3u : 0u));
               CPU::g_state.cop0_regs.dcic.bits = 0;
               CPU::UpdateDebugDispatcherFlag();
@@ -1087,34 +1170,30 @@ TEST_P(CPUCop0Breakpoints, DISABLED_ExecutionMatchesBeforeFetchFaults)
       }
     }
   }
-  g_settings.bios_tty_logging = old_tty_logging;
+  g_settings.cpu_recompiler_memory_exceptions = false;
   CPU::UpdateDebugDispatcherFlag();
+  CPU::CodeCache::Reset();
 }
 
-// Disabled along with the EXP1 check in IsCop0ExecutionBreakpointUnmasked().
-TEST_P(CPUCop0Breakpoints, DISABLED_ExecutionBreakpointsMatchExpansionCode)
+TEST_P(CPUCop0Breakpoints, ExecutionBreakpointsMatchExpansionCode)
 {
   for (const u32 address : {0x1F000000u, 0x9F000000u, 0xBF000000u})
   {
-    for (const bool trap : {false, true})
+    for (const auto& [bpc, mask, trap] :
+         {std::tuple(address, 0xFFFFFFFFu, false), std::tuple(address, 0xFFFFFFFFu, true),
+          std::tuple(0x1F00E728u, 0x1FFC0000u, true) /* Crash Bash's libcrypt check, the low bits are its key. */})
     {
-      SCOPED_TRACE(::testing::Message() << "address=" << std::hex << address << " trap=" << trap);
-      for (const u32 vector : {0x40u, 0x80u})
-      {
-        const std::array handler = {addiu(Reg::V1, Reg::R0, static_cast<s16>(vector)),
-                                    lui(Reg::AT, static_cast<u16>(ADDR_EXIT >> 16)),
-                                    sb(Reg::R0, static_cast<s16>(ADDR_EXIT), Reg::AT), nop()};
-        std::memcpy(&g_bus.ram[vector], handler.data(), sizeof(handler));
-      }
+      SCOPED_TRACE(::testing::Message() << "address=" << std::hex << address << " mask=" << mask << " trap=" << trap);
+      WriteExitHandler(0x40);
+      WriteExitHandler(0x80);
       const u32 dcic = (1u << 23) | (1u << 24) | (3u << 29) | ((trap) ? (1u << 31) : 0u);
       CPU::g_state.cop0_regs.sr.bits = 0;
       CPU::g_state.cop0_regs.cause.bits = 0;
       CPU::g_state.cop0_regs.dcic.bits = dcic;
-      CPU::g_state.cop0_regs.BPC = address;
-      CPU::g_state.cop0_regs.BPCM = 0xFFFFFFFFu;
-      CPU::g_state.regs.r[static_cast<u32>(CPU::Reg::v1)] = 0;
+      CPU::g_state.cop0_regs.BPC = bpc;
+      CPU::g_state.cop0_regs.BPCM = mask;
       CPU::UpdateDebugDispatcherFlag();
-      EXPECT_TRUE(CPU::g_state.using_debug_dispatcher);
+      EXPECT_EQ(CPU::g_state.using_debug_dispatcher, GetParam() == CPUExecutionMode::Interpreter);
 
       Program prog;
       prog.LoadImmediate(Reg::T0, address);
@@ -1125,7 +1204,7 @@ TEST_P(CPUCop0Breakpoints, DISABLED_ExecutionBreakpointsMatchExpansionCode)
       // The null PIO device returns FFFFFFFF: fetching succeeds, then the instruction is reserved.
       EXPECT_EQ(CPU::g_state.cop0_regs.cause.Excode, (trap) ? CPU::Exception::BP : CPU::Exception::RI);
       EXPECT_EQ(CPU::g_state.cop0_regs.EPC, address);
-      EXPECT_EQ(CPU::g_state.regs.r[static_cast<u32>(CPU::Reg::v1)], (trap) ? 0x40u : 0x80u);
+      EXPECT_EQ(GetExecutedVector(), (trap) ? 0x40u : 0x80u);
       EXPECT_EQ(CPU::g_state.cop0_regs.dcic.bits, dcic | 3u);
       CPU::g_state.cop0_regs.dcic.bits = 0;
       CPU::UpdateDebugDispatcherFlag();
@@ -1169,17 +1248,14 @@ TEST_P(CPUCop0Breakpoints, BPCAndBPCMWriteOrderDoesNotAffectDispatch)
   for (const bool mask_first : {false, true})
   {
     SCOPED_TRACE(::testing::Message() << "mask first=" << mask_first);
-    const std::array handler = {addiu(Reg::V1, Reg::R0, 0x40), lui(Reg::AT, static_cast<u16>(ADDR_EXIT >> 16)),
-                                sb(Reg::R0, static_cast<s16>(ADDR_EXIT), Reg::AT), nop()};
-    std::memcpy(&g_bus.ram[0x40], handler.data(), sizeof(handler));
+    WriteExitHandler(0x40);
     CPU::g_state.cop0_regs.sr.bits = 0;
     CPU::g_state.cop0_regs.cause.bits = 0;
     CPU::g_state.cop0_regs.dcic.bits = (1u << 23) | (1u << 24) | (1u << 29) | (1u << 31);
     CPU::g_state.cop0_regs.BPC = 0x81000000u;
     CPU::g_state.cop0_regs.BPCM = 0xFFFFFFFFu;
-    CPU::g_state.regs.r[static_cast<u32>(CPU::Reg::v1)] = 0;
     CPU::UpdateDebugDispatcherFlag();
-    EXPECT_FALSE(CPU::g_state.using_debug_dispatcher);
+    EXPECT_EQ(CPU::g_state.using_debug_dispatcher, GetParam() == CPUExecutionMode::Interpreter);
 
     const u32 target = PROGRAM_BASE + 28;
     Program prog;
@@ -1190,10 +1266,10 @@ TEST_P(CPUCop0Breakpoints, BPCAndBPCMWriteOrderDoesNotAffectDispatch)
     prog.Emit(addiu(Reg::V1, Reg::R0, 0x11));
     prog.Run();
     // Enabling the debug dispatcher exits execution; resume until the program or handler exits.
-    for (u32 attempt = 0; attempt < 2 && CPU::g_state.regs.r[static_cast<u32>(CPU::Reg::v1)] == 0; attempt++)
+    for (u32 attempt = 0; attempt < 2 && GetExecutedVector() == 0; attempt++)
       CPU::Execute();
 
-    EXPECT_EQ(CPU::g_state.regs.r[static_cast<u32>(CPU::Reg::v1)], 0x40u);
+    EXPECT_EQ(GetExecutedVector(), 0x40u);
     EXPECT_EQ(CPU::g_state.cop0_regs.EPC, target);
     EXPECT_EQ(CPU::g_state.cop0_regs.cause.Excode, CPU::Exception::BP);
     CPU::g_state.cop0_regs.dcic.bits = 0;
@@ -1201,7 +1277,39 @@ TEST_P(CPUCop0Breakpoints, BPCAndBPCMWriteOrderDoesNotAffectDispatch)
   }
 }
 
-INSTANTIATE_TEST_SUITE_P(Interpreter, CPUCop0Breakpoints, ::testing::Values(CPUExecutionMode::Interpreter),
+TEST_P(CPUCop0Breakpoints, ExecutionBreakpointInCompiledBlock)
+{
+  // The delay slot is in the next 64KB, but the block belongs to the LUT table which it starts in.
+  static constexpr u32 target = 0x80020000u;
+  Program prog;
+  prog.Emit(nop());
+  prog.Emit(beq(Reg::R0, Reg::R0, 4));
+  prog.Emit(addiu(Reg::V0, Reg::R0, 5));
+  const u32 result = prog.StoreResult(Reg::V0);
+  prog.RunAt(target - 12);
+  WriteExitHandler(0x40);
+  CPU::g_state.cop0_regs.sr.bits = 0;
+  CPU::g_state.cop0_regs.BPC = target;
+
+  // Zero disables the breakpoint, which goes back to the compiled block.
+  for (const u32 mask : {0xFFFFFFFFu, 0u, 0x1FFFFFFFu, 0u})
+  {
+    SCOPED_TRACE(mask);
+    CPU::g_state.cop0_regs.BPCM = mask;
+    CPU::g_state.cop0_regs.dcic.bits = (1u << 23) | (1u << 24) | (1u << 29) | (1u << 31);
+    CPU::UpdateDebugDispatcherFlag();
+    CPU::SetPC(target - 12);
+    CPU::Execute();
+    EXPECT_EQ(prog.Result(result), (mask != 0) ? 0x40u : 5u);
+    if (mask != 0)
+      EXPECT_EQ(CPU::g_state.cop0_regs.EPC, target - 4);
+  }
+
+  CPU::g_state.cop0_regs.dcic.bits = 0;
+  CPU::UpdateDebugDispatcherFlag();
+}
+
+INSTANTIATE_TEST_SUITE_P(ExecutionModes, CPUCop0Breakpoints, ::testing::ValuesIn(EXECUTION_MODES),
                          GetExecutionModeTestName);
 
 TEST_P(CPUInterruptTiming, StatusWriteAllowsFollowingInstructionBeforeInterrupt)

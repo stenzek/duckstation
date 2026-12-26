@@ -606,7 +606,7 @@ void RegTestHost::WriteJSONStart()
   if (!s_locals.json.IsOpen())
     return;
 
-  // Breakpoints force the interpreter, regardless of the setting.
+  // Watchpoints force the interpreter, regardless of the setting.
   const CPUExecutionMode cpu_mode =
     CPU::g_state.using_debug_dispatcher ? CPUExecutionMode::Interpreter : g_settings.cpu_execution_mode;
 
@@ -777,8 +777,8 @@ bool RegTestHost::AddTracePoints()
     INFO_LOG("Tracing {} item(s) at 0x{:08X}.", tp.items.size(), tp.pc);
   }
 
-  if (!s_locals.trace_points.empty() && g_settings.cpu_execution_mode != CPUExecutionMode::Interpreter)
-    WARNING_LOG("Trace points force the interpreter, timing will differ from the selected CPU execution mode.");
+  if (CPU::g_state.using_debug_dispatcher && g_settings.cpu_execution_mode != CPUExecutionMode::Interpreter)
+    WARNING_LOG("Watches force the interpreter, timing will differ from the selected CPU execution mode.");
 
   return true;
 }
@@ -1273,11 +1273,12 @@ void RegTestHost::PrintCommandLineHelp(const char* progname)
                "    <pc>, writes the items to the -jsonout file. An item is a register name (e.g. v0), or\n"
                "    <address>+<size> or <register>+<size> for memory. Numbers are hex, use a 0x prefix for\n"
                "    addresses which are also register names. Memory is written in memory order, or null if\n"
-               "    unreadable. Forces the interpreter. Can be repeated with different <pc> values.\n");
+               "    unreadable. Only the blocks containing <pc> are interpreted. Can be repeated with different\n"
+               "    <pc> values.\n");
   std::fprintf(stderr,
                "  -watch <address>:<item>[,<item>...]: Like -tracepoint, but each time the CPU is about to write\n"
                "    to exactly <address>. The record has type \"watch\", pc is the store instruction and addr is\n"
-               "    <address>; items show the state before the write.\n");
+               "    <address>; items show the state before the write. Always forces the interpreter.\n");
   std::fprintf(stderr,
                "  -readwatch <address>:<item>[,<item>...]: Like -watch, but each time the CPU is about to read\n"
                "    from exactly <address>. The record has type \"readwatch\", pc is the load instruction.\n");

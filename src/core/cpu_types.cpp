@@ -275,6 +275,24 @@ bool CPU::IsExitBlockInstruction(const Instruction instruction)
       }
     }
 
+    case InstructionOp::cop0:
+    {
+      if (!instruction.cop.IsCommonInstruction() || instruction.cop.CommonOp() != CopCommonInstruction::mtcn)
+        return false;
+
+      // Changing the breakpoint can send the following instructions to the interpreter, so they need their own block.
+      switch (static_cast<Cop0Reg>(instruction.r.rd.GetValue()))
+      {
+        case Cop0Reg::BPC:
+        case Cop0Reg::BPCM:
+        case Cop0Reg::DCIC:
+          return true;
+
+        default:
+          return false;
+      }
+    }
+
     default:
       return false;
   }

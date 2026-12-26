@@ -60,7 +60,6 @@ static void WriteReg(Reg rd, u32 value);
 static void WriteRegDelayed(Reg rd, u32 value);
 
 static void DispatchCop0Breakpoint(bool data);
-static bool IsCop0ExecutionBreakpointUnmasked();
 static bool Cop0ExecutionBreakpointCheck(u32 pc, bool fetch_fault = false);
 template<MemoryAccessType type, MemoryAccessSize size>
 static bool Cop0DataBreakpointCheck(VirtualMemoryAddress address);
@@ -79,6 +78,7 @@ static void DisassembleAndPrint(u32 addr, bool regs, const char* prefix);
 static void PrintInstruction(u32 bits, u32 pc, bool regs, const char* prefix);
 static void LogInstruction(u32 bits, u32 pc, bool regs);
 
+static void CheckInstructionHooks();
 static void HandleWriteSyscall();
 static void HandlePutcSyscall();
 static void HandlePutsSyscall();
@@ -113,7 +113,7 @@ struct Locals
 {
   ExecutionBreakType break_type = ExecutionBreakType::None;
   u32 breakpoint_counter = 1;
-  u32 last_breakpoint_check_pc = INVALID_BREAKPOINT_PC;
+  u32 last_breakpoint_check_pc = INVALID_BREAKPOINT_PC; // Breakpoint which paused execution, skipped when resuming.
   CPUExecutionMode current_execution_mode = CPUExecutionMode::Interpreter;
   std::array<std::vector<Breakpoint>, static_cast<u32>(BreakpointType::Count)> breakpoints;
 
@@ -540,46 +540,6 @@ ALWAYS_INLINE_RELEASE void CPU::WriteRegDelayed(Reg rd, u32 value)
   // save the old value, if something else overwrites this reg we want to preserve it
   g_state.next_load_delay_reg = rd;
   g_state.next_load_delay_value = value;
-}
-
-ALWAYS_INLINE_RELEASE bool CPU::IsCop0ExecutionBreakpointUnmasked()
-{
-  static constexpr auto range_matches_masked_address = [](u32 address, u32 address_mask, u32 range_start,
-                                                          u32 range_size) {
-    const u32 variable_bits = range_size - 1;
-    const u32 fixed_mask = address_mask & ~variable_bits;
-    return ((address ^ range_start) & fixed_mask) == 0;
-  };
-
-  // 2MB RAM keeps the original 8MB range, expanded RAM also covers mirrors up to 16MB.
-  const u32 ram_range_size = (g_bus.ram_size > Bus::RAM_DEFAULT_SIZE) ? Bus::RAM_MAX_SIZE : 0x800000u;
-  const u32 bpc = g_state.cop0_regs.BPC;
-  const u32 bpcm = g_state.cop0_regs.BPCM;
-  for (const u32 region : {0x00000000u /* KUSEG*/, 0x80000000u /* KSEG0 */, 0xA0000000u /* KSEG1 */})
-  {
-    if (range_matches_masked_address(bpc, bpcm, region | Bus::RAM_BASE, ram_range_size))
-      return true;
-
-    if (range_matches_masked_address(bpc, bpcm, region | Bus::BIOS_BASE, Bus::BIOS_SIZE))
-      return true;
-
-#if 0
-    if (range_matches_masked_address(bpc, bpcm, region | Bus::EXP1_BASE, Bus::EXP1_SIZE))
-      return true;
-#endif
-  }
-
-#if 0
-  // Unfetchable segments can still match before the instruction bus exception.
-  // Needed for psxtests cpx to pass, but breaks this fast path for libcrypt games.
-  for (const u32 region : {0x20000000u, 0x40000000u, 0x60000000u, 0xC0000000u, 0xE0000000u})
-  {
-    if (range_matches_masked_address(bpc, bpcm, region, 0x20000000u))
-      return true;
-  }
-#endif
-
-  return false;
 }
 
 ALWAYS_INLINE_RELEASE bool CPU::Cop0ExecutionBreakpointCheck(u32 pc, bool fetch_fault)
@@ -2369,13 +2329,21 @@ CPUExecutionMode CPU::GetCurrentExecutionMode()
 
 bool CPU::UpdateDebugDispatcherFlag()
 {
-  const bool has_any_breakpoints = (HasAnyBreakpoints() || s_locals.break_type == ExecutionBreakType::SingleStep);
+  // The code cache checks execution breakpoints in InterpretUncachedBlock(), everything else needs the interpreter.
+  const bool using_code_cache = (g_settings.cpu_execution_mode != CPUExecutionMode::Interpreter);
+  const bool has_any_breakpoints =
+    (HasAnyBreakpoints(!using_code_cache) || s_locals.break_type != ExecutionBreakType::None);
 
   const auto& dcic = g_state.cop0_regs.dcic;
-  const bool has_cop0_breakpoints =
-    dcic.debug_enable && (dcic.kernel_debug_enable || dcic.user_debug_enable) &&
-    ((dcic.execution_breakpoint_enable && IsCop0ExecutionBreakpointUnmasked()) ||
-     (dcic.data_access_breakpoint && (dcic.break_on_data_read || dcic.break_on_data_write)));
+  const bool cop0_breakpoints_enabled = dcic.debug_enable && (dcic.kernel_debug_enable || dcic.user_debug_enable);
+  const bool has_cop0_execution_breakpoint =
+    cop0_breakpoints_enabled && dcic.execution_breakpoint_enable && g_state.cop0_regs.BPCM != 0;
+  const bool has_cop0_data_breakpoint =
+    cop0_breakpoints_enabled && dcic.data_access_breakpoint && (dcic.break_on_data_read || dcic.break_on_data_write);
+  const bool has_cop0_breakpoints = has_cop0_data_breakpoint || (has_cop0_execution_breakpoint && !using_code_cache);
+
+  if (using_code_cache)
+    CodeCache::SetCop0Breakpoint(g_state.cop0_regs.BPC, has_cop0_execution_breakpoint ? g_state.cop0_regs.BPCM : 0);
 
   // Interpreter uses the debug dispatcher while booting to check for the game entry point.
   const bool use_debug_dispatcher = has_any_breakpoints || has_cop0_breakpoints || s_locals.trace_to_log ||
@@ -2391,7 +2359,7 @@ bool CPU::UpdateDebugDispatcherFlag()
 
 void CPU::CheckForExecutionModeChange()
 {
-  // Currently, any breakpoints require the interpreter.
+  // Watchpoints, single stepping and tracing require the interpreter.
   const CPUExecutionMode new_execution_mode =
     (g_state.using_debug_dispatcher ? CPUExecutionMode::Interpreter : g_settings.cpu_execution_mode);
   if (s_locals.current_execution_mode == new_execution_mode) [[likely]]
@@ -2428,23 +2396,12 @@ void CPU::CheckForExecutionModeChange()
     else
     {
       // Switching to recompiler. We can't start a rec block in a branch delay slot, so we need to execute the
-      // instruction if we're currently in one.
+      // instruction if we're currently in one. We'll switch the next time around, unless a breakpoint pauses us first.
       if (g_state.next_instruction_is_branch_delay_slot) [[unlikely]]
       {
-        while (g_state.next_instruction_is_branch_delay_slot)
-        {
-          WARNING_LOG("EXECMODE: Executing instruction at 0x{:08X} because it is in a branch delay slot.", g_state.pc);
-          if (fastjmp_set(&s_locals.exit_jmp_buf) == 0)
-          {
-            s_locals.break_type = ExecutionBreakType::ExecuteOneInstruction;
-            g_state.using_debug_dispatcher = true;
-            ExecuteInterpreter();
-          }
-        }
-
-        // Need to restart the whole process again, because the branch slot could change the debug flag.
+        WARNING_LOG("EXECMODE: Executing instruction at 0x{:08X} because it is in a branch delay slot.", g_state.pc);
+        s_locals.break_type = ExecutionBreakType::ExecuteOneInstruction;
         UpdateDebugDispatcherFlag();
-        CheckForExecutionModeChange();
         return;
       }
     }
@@ -2465,10 +2422,12 @@ void CPU::CheckForExecutionModeChange()
   fastjmp_jmp(&s_locals.exit_jmp_buf, 1);
 }
 
-bool CPU::HasAnyBreakpoints()
+bool CPU::HasAnyBreakpoints(bool include_execute)
 {
-  return (GetBreakpointList(BreakpointType::Execute).size() + GetBreakpointList(BreakpointType::Read).size() +
-          GetBreakpointList(BreakpointType::Write).size()) > 0;
+  if (include_execute && !GetBreakpointList(BreakpointType::Execute).empty())
+    return true;
+
+  return (GetBreakpointList(BreakpointType::Read).size() + GetBreakpointList(BreakpointType::Write).size()) > 0;
 }
 
 ALWAYS_INLINE CPU::BreakpointList& CPU::GetBreakpointList(BreakpointType type)
@@ -2519,6 +2478,14 @@ bool CPU::HasBreakpointAtAddress(BreakpointType type, VirtualMemoryAddress addre
   return false;
 }
 
+bool CPU::HasExecutionBreakpointInRange(VirtualMemoryAddress start_pc, u32 num_instructions)
+{
+  const u32 size = num_instructions * sizeof(Instruction);
+  return std::ranges::any_of(GetBreakpointList(BreakpointType::Execute), [start_pc, size](const Breakpoint& bp) {
+    return bp.enabled && ((bp.address - start_pc) & KSEG_MASK) < size;
+  });
+}
+
 CPU::BreakpointList CPU::CopyBreakpointList(bool include_auto_clear, bool include_callbacks)
 {
   BreakpointList bps;
@@ -2555,6 +2522,8 @@ bool CPU::AddBreakpoint(BreakpointType type, VirtualMemoryAddress address, bool 
 
   Breakpoint bp{address, nullptr, auto_clear ? 0 : s_locals.breakpoint_counter++, 0, type, auto_clear, enabled};
   GetBreakpointList(type).push_back(std::move(bp));
+  if (type == BreakpointType::Execute)
+    CodeCache::UpdateBlocksWithBreakpoint(address, KSEG_MASK);
   if (UpdateDebugDispatcherFlag())
     System::InterruptExecution();
 
@@ -2573,6 +2542,8 @@ bool CPU::AddBreakpointWithCallback(BreakpointType type, VirtualMemoryAddress ad
 
   Breakpoint bp{address, callback, 0, 0, type, false, true};
   GetBreakpointList(type).push_back(std::move(bp));
+  if (type == BreakpointType::Execute)
+    CodeCache::UpdateBlocksWithBreakpoint(address, KSEG_MASK);
   if (UpdateDebugDispatcherFlag())
     System::InterruptExecution();
   return true;
@@ -2591,6 +2562,8 @@ bool CPU::SetBreakpointEnabled(BreakpointType type, VirtualMemoryAddress address
                                         GetBreakpointTypeName(type), address));
   it->enabled = enabled;
 
+  if (type == BreakpointType::Execute)
+    CodeCache::UpdateBlocksWithBreakpoint(address, KSEG_MASK);
   if (UpdateDebugDispatcherFlag())
     System::InterruptExecution();
 
@@ -2612,6 +2585,8 @@ bool CPU::RemoveBreakpoint(BreakpointType type, VirtualMemoryAddress address)
                             fmt::format("Removed {} breakpoint at 0x{:08X}.", GetBreakpointTypeName(type), address));
 
   bplist.erase(it);
+  if (type == BreakpointType::Execute)
+    CodeCache::UpdateBlocksWithBreakpoint(address, KSEG_MASK);
   if (UpdateDebugDispatcherFlag())
     System::InterruptExecution();
 
@@ -2623,6 +2598,8 @@ bool CPU::RemoveBreakpoint(BreakpointType type, VirtualMemoryAddress address)
 
 void CPU::ClearBreakpoints(bool include_auto_clear /*= false*/, bool include_callbacks /*= false*/)
 {
+  const BreakpointList old_execute_bps = GetBreakpointList(BreakpointType::Execute);
+
   if (include_auto_clear && include_callbacks)
   {
     for (BreakpointList& bplist : s_locals.breakpoints)
@@ -2646,10 +2623,13 @@ void CPU::ClearBreakpoints(bool include_auto_clear /*= false*/, bool include_cal
   }
 
   if (std::ranges::all_of(s_locals.breakpoints, [](const auto& bplist) { return bplist.empty(); }))
-  {
     s_locals.breakpoint_counter = 0;
+
+  if (!HasBreakpointAtAddress(BreakpointType::Execute, s_locals.last_breakpoint_check_pc))
     s_locals.last_breakpoint_check_pc = INVALID_BREAKPOINT_PC;
-  }
+
+  for (const Breakpoint& bp : old_execute_bps)
+    CodeCache::UpdateBlocksWithBreakpoint(bp.address, KSEG_MASK);
 
   if (UpdateDebugDispatcherFlag())
     System::InterruptExecution();
@@ -2761,6 +2741,8 @@ ALWAYS_INLINE_RELEASE bool CPU::CheckBreakpointList(BreakpointType type, Virtual
         {
           bplist.erase(bplist.begin() + i);
           count--;
+          if (type == BreakpointType::Execute)
+            CodeCache::UpdateBlocksWithBreakpoint(address, KSEG_MASK);
           UpdateDebugDispatcherFlag();
         }
         break;
@@ -2779,6 +2761,8 @@ ALWAYS_INLINE_RELEASE bool CPU::CheckBreakpointList(BreakpointType type, Virtual
         Host::ReportDebuggerEvent(DebuggerEvent::Message, msg);
         bplist.erase(bplist.begin() + i);
         count--;
+        if (type == BreakpointType::Execute)
+          CodeCache::UpdateBlocksWithBreakpoint(address, KSEG_MASK);
         UpdateDebugDispatcherFlag();
       }
       else
@@ -2801,20 +2785,31 @@ ALWAYS_INLINE_RELEASE void CPU::ExecutionBreakpointCheck(u32 pc)
   if (s_locals.breakpoints[static_cast<u32>(BreakpointType::Execute)].empty()) [[likely]]
     return;
 
-  if (pc == s_locals.last_breakpoint_check_pc || s_locals.break_type == ExecutionBreakType::ExecuteOneInstruction)
-    [[unlikely]]
+  if (pc == s_locals.last_breakpoint_check_pc) [[unlikely]]
   {
     // we don't want to trigger the same breakpoint which just paused us repeatedly.
+    s_locals.last_breakpoint_check_pc = INVALID_BREAKPOINT_PC;
     return;
   }
 
-  s_locals.last_breakpoint_check_pc = pc;
+  if (!CheckBreakpointList(BreakpointType::Execute, pc)) [[likely]]
+    return;
 
-  if (CheckBreakpointList(BreakpointType::Execute, pc)) [[unlikely]]
+  // Auto clear breakpoints are already gone, so there's nothing to skip.
+  if (HasBreakpointAtAddress(BreakpointType::Execute, pc))
+    s_locals.last_breakpoint_check_pc = pc;
+
+  // Blocks can't start in a branch delay slot, so switch to the interpreter to finish the branch when resuming.
+  if (!g_state.using_interpreter && g_state.next_instruction_is_branch_delay_slot)
   {
-    s_locals.break_type = ExecutionBreakType::None;
-    ExitExecution();
+    ClearICache();
+    s_locals.current_execution_mode = CPUExecutionMode::Interpreter;
+    g_state.using_interpreter = true;
   }
+
+  s_locals.break_type = ExecutionBreakType::None;
+  UpdateDebugDispatcherFlag();
+  ExitExecution();
 }
 
 template<MemoryAccessType type>
@@ -2823,6 +2818,28 @@ ALWAYS_INLINE_RELEASE void CPU::MemoryBreakpointCheck(VirtualMemoryAddress addre
   const BreakpointType bptype = (type == MemoryAccessType::Read) ? BreakpointType::Read : BreakpointType::Write;
   if (CheckBreakpointList(bptype, address)) [[unlikely]]
     s_locals.break_type = ExecutionBreakType::Breakpoint;
+}
+
+ALWAYS_INLINE_RELEASE void CPU::CheckInstructionHooks()
+{
+  // handle all mirrors of the syscall trampoline. will catch 200000A0 etc, but those aren't fetchable anyway
+  if (g_settings.bios_tty_logging) [[unlikely]]
+  {
+    const u32 masked_pc = (g_state.current_instruction_pc & KSEG_MASK);
+    if (masked_pc == 0xA0) [[unlikely]]
+      HandleA0Syscall();
+    else if (masked_pc == 0xB0) [[unlikely]]
+      HandleB0Syscall();
+  }
+
+  // interpreter uses the debug dispatcher to check for the entry point until the game starts
+  if (!System::IsGameStarted() &&
+      System::IsGameEntryPoint(g_state.current_instruction_pc, g_state.current_instruction.bits)) [[unlikely]]
+  {
+    System::SetGameStarted();
+    if (UpdateDebugDispatcherFlag())
+      System::InterruptExecution();
+  }
 }
 
 template<PGXPMode pgxp_mode, bool debug>
@@ -2864,24 +2881,7 @@ template<PGXPMode pgxp_mode, bool debug>
         if (s_locals.trace_to_log) [[unlikely]]
           LogInstruction(g_state.current_instruction.bits, g_state.current_instruction_pc, true);
 
-        // handle all mirrors of the syscall trampoline. will catch 200000A0 etc, but those aren't fetchable anyway
-        if (g_settings.bios_tty_logging) [[unlikely]]
-        {
-          const u32 masked_pc = (g_state.current_instruction_pc & KSEG_MASK);
-          if (masked_pc == 0xA0) [[unlikely]]
-            HandleA0Syscall();
-          else if (masked_pc == 0xB0) [[unlikely]]
-            HandleB0Syscall();
-        }
-
-        // interpreter uses the debug dispatcher to check for the entry point until the game starts
-        if (!System::IsGameStarted() &&
-            System::IsGameEntryPoint(g_state.current_instruction_pc, g_state.current_instruction.bits)) [[unlikely]]
-        {
-          System::SetGameStarted();
-          if (UpdateDebugDispatcherFlag())
-            System::InterruptExecution();
-        }
+        CheckInstructionHooks();
       }
 
 #if 0 // GTE flag test debugging
@@ -2956,6 +2956,10 @@ fastjmp_buf* CPU::GetExecutionJmpBuf()
 void CPU::Execute()
 {
   CheckForExecutionModeChange();
+
+  // Only skip the breakpoint which paused us if we're resuming from it.
+  if (g_state.pc != s_locals.last_breakpoint_check_pc)
+    s_locals.last_breakpoint_check_pc = INVALID_BREAKPOINT_PC;
 
   if (fastjmp_set(&s_locals.exit_jmp_buf) != 0)
     return;
@@ -3033,8 +3037,16 @@ void CPU::CodeCache::InterpretUncachedBlock()
   // At this point, pc contains the last address executed (in the previous block). The instruction has not been fetched
   // yet. pc shouldn't be updated until the fetch occurs, that way the exception occurs in the delay slot.
   bool in_branch_delay_slot = false;
+
+  // Recompiled blocks containing an execution breakpoint are also sent here, see UpdateBlocksWithBreakpoint().
+  const auto& dcic = g_state.cop0_regs.dcic;
+  const bool has_breakpoints =
+    (!GetBreakpointList(BreakpointType::Execute).empty() || (dcic.debug_enable && dcic.execution_breakpoint_enable));
   for (;;)
   {
+    if (has_breakpoints) [[unlikely]]
+      ExecutionBreakpointCheck(g_state.pc);
+
     g_state.pending_ticks++;
 
     // now executing the instruction we previously fetched
@@ -3044,6 +3056,14 @@ void CPU::CodeCache::InterpretUncachedBlock()
     g_state.current_instruction_was_branch_taken = g_state.branch_was_taken;
     g_state.next_instruction_is_branch_delay_slot = false;
     g_state.branch_was_taken = false;
+
+    if (has_breakpoints) [[unlikely]]
+    {
+      if (Cop0ExecutionBreakpointCheck(g_state.current_instruction_pc))
+        break;
+
+      CheckInstructionHooks();
+    }
 
     // Fetch the next instruction, except if we're in a branch delay slot. The "fetch" is done in the next block.
     const bool branch = IsBranchInstruction(g_state.current_instruction);
@@ -3406,7 +3426,7 @@ bool CPU::FetchInstructionForInterpreterFallback()
     [[unlikely]] case 0x05: // KSEG1 - physical memory uncached
     {
       // We don't use the icache when doing interpreter fallbacks, because it's probably stale.
-      if (!DoInstructionRead<false, false, 1, true>(address, &g_state.next_instruction.bits)) [[unlikely]]
+      if (!DoInstructionRead<false, false, 1, true, true>(address, &g_state.next_instruction.bits)) [[unlikely]]
         return false;
     }
     break;
@@ -3417,6 +3437,9 @@ bool CPU::FetchInstructionForInterpreterFallback()
     [[unlikely]] case 0x06: // KSEG2
     [[unlikely]] case 0x07: // KSEG2
     {
+      if (Cop0ExecutionBreakpointCheck(address, true))
+        return false;
+
       CPU::RaiseException(Cop0Registers::CAUSE::MakeValueForException(Exception::IBE, false, false, 0), address);
       return false;
     }

@@ -40,6 +40,13 @@ void InvalidateBlocksWithPageIndex(u32 page_index);
 /// Invalidates all blocks in the cache.
 void InvalidateAllRAMBlocks();
 
+/// Sends blocks containing the specified address to the interpreter if they have an execution breakpoint, or back to
+/// their recompiled code if they no longer do. Call after changing a breakpoint. Address bits not in mask are ignored.
+void UpdateBlocksWithBreakpoint(VirtualMemoryAddress address, u32 mask);
+
+/// Sets the address and mask of the COP0 execution breakpoint, and updates blocks if it changed. Zero mask disables it.
+void SetCop0Breakpoint(u32 address, u32 mask);
+
 /// Allows code in a RAM range without blocks to be compiled again, after it becomes mapped.
 void ResetRAMDispatchRange(PhysicalMemoryAddress start, PhysicalMemoryAddress end);
 
