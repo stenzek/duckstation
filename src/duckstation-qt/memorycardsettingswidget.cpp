@@ -7,11 +7,13 @@
 #include "core/settings.h"
 #include "inputbindingwidgets.h"
 #include "mainwindow.h"
+#include "memorycardeditorwindow.h"
 #include "qthost.h"
 #include "qtutils.h"
 #include "settingswindow.h"
 #include "settingwidgetbinder.h"
 
+#include "common/error.h"
 #include "common/small_string.h"
 #include "common/string_util.h"
 
@@ -24,6 +26,7 @@
 #include <QtWidgets/QGroupBox>
 #include <QtWidgets/QLabel>
 #include <QtWidgets/QLineEdit>
+#include <QtWidgets/QMenu>
 #include <QtWidgets/QVBoxLayout>
 
 #include <functional>
@@ -252,12 +255,22 @@ void MemoryCardSettingsWidget::createPortSettingsUi(u32 index, PortSettingsUI* u
           [this, index]() { onBrowseMemoryCardPathClicked(index); });
   memory_card_layout->addWidget(ui->memory_card_path_browse);
 
-  ui->memory_card_path_reset = new QPushButton(ui->container);
-  ui->memory_card_path_reset->setIcon(QIcon(u":/icons/monochrome/svg/delete-back-2-line.svg"_s));
-  ui->memory_card_path_reset->setToolTip(qApp->translate("QPlatformTheme", "Reset"));
-  connect(ui->memory_card_path_reset, &QPushButton::clicked, this,
-          [this, index]() { onResetMemoryCardPathClicked(index); });
-  memory_card_layout->addWidget(ui->memory_card_path_reset);
+  ui->memory_card_path_more = new QPushButton(ui->container);
+  ui->memory_card_path_more->setIcon(QIcon(u":/icons/monochrome/svg/more-fill.svg"_s));
+  ui->memory_card_path_more->setToolTip(tr("More Options"));
+  memory_card_layout->addWidget(ui->memory_card_path_more);
+
+  QMenu* const menu = QtUtils::NewPopupMenu(ui->memory_card_path_more, false);
+  menu->addAction(QIcon(u":/icons/monochrome/svg/file-add-line.svg"_s), tr("New Card..."), this,
+                  [this, index]() { onNewMemoryCardClicked(index); });
+  menu->addAction(QIcon(u":/icons/monochrome/svg/memcard-line.svg"_s), tr("Edit Card..."), this,
+                  [this, index]() { onEditMemoryCardClicked(index); });
+  menu->addSeparator();
+  menu->addAction(QIcon(u":/icons/monochrome/svg/delete-back-2-line.svg"_s), tr("Reset to Default"), this,
+                  [this, index]() { onResetMemoryCardPathClicked(index); });
+  connect(ui->memory_card_path_more, &QPushButton::clicked, menu, [button = ui->memory_card_path_more, menu]() {
+    menu->popup(button->mapToGlobal(QPoint(0, button->height())));
+  });
 
   ui->memory_card_path_label = new QLabel(tr("Shared Memory Card Path:"), ui->container);
   ui->layout->addWidget(ui->memory_card_path_label);
@@ -278,7 +291,7 @@ void MemoryCardSettingsWidget::onMemoryCardTypeChanged(u32 index)
   m_port_ui[index].memory_card_path_label->setEnabled(shared_enabled);
   m_port_ui[index].memory_card_path->setEnabled(shared_enabled);
   m_port_ui[index].memory_card_path_browse->setEnabled(shared_enabled);
-  m_port_ui[index].memory_card_path_reset->setEnabled(shared_enabled);
+  m_port_ui[index].memory_card_path_more->setEnabled(shared_enabled);
 }
 
 void MemoryCardSettingsWidget::onBrowseMemoryCardPathClicked(u32 index)
@@ -289,6 +302,31 @@ void MemoryCardSettingsWidget::onBrowseMemoryCardPathClicked(u32 index)
     return;
 
   m_port_ui[index].memory_card_path->setText(path);
+}
+
+void MemoryCardSettingsWidget::onNewMemoryCardClicked(u32 index)
+{
+  const QString path = QDir::toNativeSeparators(
+    QFileDialog::getSaveFileName(this, tr("Select path to new memory card image"),
+                                 QString::fromStdString(EmuFolders::MemoryCards), tr(MEMORY_CARD_IMAGE_FILTER)));
+  if (path.isEmpty())
+    return;
+
+  Error error;
+  if (!MemoryCardEditorWindow::createMemoryCard(path, &error))
+  {
+    QtUtils::AsyncMessageBox(
+      this, QMessageBox::Critical, tr("Error"),
+      tr("Failed to create memory card '%1': %2").arg(path).arg(QString::fromStdString(error.GetDescription())));
+    return;
+  }
+
+  m_port_ui[index].memory_card_path->setText(path);
+}
+
+void MemoryCardSettingsWidget::onEditMemoryCardClicked(u32 index)
+{
+  g_main_window->openMemoryCardEditor(m_port_ui[index].memory_card_path->text(), QString());
 }
 
 void MemoryCardSettingsWidget::onMemoryCardPathChanged(u32 index)

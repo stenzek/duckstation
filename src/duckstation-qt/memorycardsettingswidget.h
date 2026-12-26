@@ -43,13 +43,15 @@ private:
     QLabel* memory_card_path_label;
     QLineEdit* memory_card_path;
     QPushButton* memory_card_path_browse;
-    QPushButton* memory_card_path_reset;
+    QPushButton* memory_card_path_more;
   };
 
   void createUi();
   void createPortSettingsUi(u32 index, PortSettingsUI* ui);
   void onMemoryCardTypeChanged(u32 index);
   void onBrowseMemoryCardPathClicked(u32 index);
+  void onNewMemoryCardClicked(u32 index);
+  void onEditMemoryCardClicked(u32 index);
   void onResetMemoryCardPathClicked(u32 index);
   void onMemoryCardPathChanged(u32 index);
   void updateMemoryCardPath(u32 index);
