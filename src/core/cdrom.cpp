@@ -876,6 +876,11 @@ bool CDROM::DoState(StateWrapper& sw)
 
     // Time will get fixed up later.
     s_state.command_second_response_event.SetState(SecondResponseNeedsEvent());
+
+    // The async interrupt gets queued after an unacknowledged interrupt or executing command. But a command which was
+    // sent after it was queued is waiting for the async interrupt instead, and its event won't be active.
+    s_state.async_interrupt_event.SetState(HasPendingAsyncInterrupt() && !HasPendingInterrupt() &&
+                                           !s_state.command_event.IsActive());
   }
 
   return !sw.HasError();

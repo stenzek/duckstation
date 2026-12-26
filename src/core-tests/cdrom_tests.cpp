@@ -6,11 +6,13 @@
 #include "core/cdrom_async_reader.h"
 #include "core/cpu_core.h"
 #include "core/interrupt_controller.h"
+#include "core/save_state_version.h"
 #include "core/settings.h"
 #include "core/system.h"
 #include "core/timing_event.h"
 
 #include "util/cd_image.h"
+#include "util/state_wrapper.h"
 
 #include "common/scoped_guard.h"
 #include "common/timer.h"
@@ -484,6 +486,21 @@ protected:
     }
   }
 
+  static std::vector<u8> SaveState()
+  {
+    std::vector<u8> data(512 * 1024);
+    StateWrapper sw(std::span<u8>(data), StateWrapper::Mode::Write, SAVE_STATE_VERSION);
+    EXPECT_TRUE(CDROM::DoState(sw));
+    data.resize(sw.GetPosition());
+    return data;
+  }
+
+  static void LoadState(const std::vector<u8>& data)
+  {
+    StateWrapper sw(std::span<const u8>(data), StateWrapper::Mode::Read, SAVE_STATE_VERSION);
+    EXPECT_TRUE(CDROM::DoState(sw));
+  }
+
   TestDiscImage* m_disc = nullptr;
   Settings m_old_settings;
   TimingEvent m_idle_event{"Test Idle", 1000000, 1000000, [](void*, TickCount) {}, nullptr};
@@ -830,6 +847,30 @@ TEST_F(CDROMControllerTest, QueuedCompleteSurvivesCommand)
   const std::optional<Response> stat = WaitForInterrupt(Milliseconds(50));
   ASSERT_TRUE(stat.has_value());
   EXPECT_EQ(stat->cause, INT_ACK);
+}
+
+// GetID's INT2 is waiting to be delivered after its INT3 was cleared, and the next command is waiting for the INT2.
+TEST_F(CDROMControllerTest, LoadStateWithDelayedInterrupt)
+{
+  const std::vector<u8> idle_state = SaveState();
+  WriteCommand(0x1A);
+  Run(Seconds(0.5));
+  ASSERT_EQ(ReadCause() & 0x07, INT_ACK);
+  CDROM::WriteRegister(3, 0x07);
+  WriteCommand(0x01);
+  ASSERT_EQ(ReadCause() & 0x07, 0);
+  const std::vector<u8> delayed_state = SaveState();
+
+  LoadState(idle_state);
+  EXPECT_FALSE(WaitForInterrupt(Milliseconds(50)).has_value());
+
+  LoadState(delayed_state);
+  for (const u8 cause : {INT_COMPLETE, INT_ACK})
+  {
+    const std::optional<Response> response = WaitForInterrupt(Milliseconds(50));
+    ASSERT_TRUE(response.has_value());
+    EXPECT_EQ(response->cause, cause);
+  }
 }
 
 // Hardware: the motor still reports as on while braking, GetTN returns the cached TOC, and the motor still stops.
