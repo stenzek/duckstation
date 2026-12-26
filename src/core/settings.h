@@ -565,6 +565,7 @@ struct Settings : public GPUSettings
 
   static constexpr float DEFAULT_REWIND_SAVE_FREQUENCY = 10.0f;
   static constexpr u16 DEFAULT_REWIND_BUFFER_SIZE_MB = 512;
+  static constexpr u8 MAX_RUNAHEAD_FRAMES = 30;
 
   void Load(const SettingsInterface& si, const SettingsInterface& controller_si);
   void LoadPGXPSettings(const SettingsInterface& si);

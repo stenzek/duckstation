@@ -278,6 +278,14 @@
             <numerusform>%n Frames</numerusform>
         </translation>
     </message>
+    <message numerus="yes">
+        <source>%n Frames</source>
+        <comment>Runahead frame count</comment>
+        <translation>
+            <numerusform>%n Frame</numerusform>
+            <numerusform>%n Frames</numerusform>
+        </translation>
+    </message>
 </context>
 <context>
     <name>GPU_HW</name>

@@ -227,6 +227,11 @@ static void DrawIntSpinBoxSetting(SettingsInterface* bsi, std::string_view title
                                   const char* section, const char* key, int default_value, int min_value, int max_value,
                                   int step_value, const char* format = "%d", bool enabled = true,
                                   void (*changed_callback)() = nullptr);
+static void DrawIntSpinBoxSetting(SettingsInterface* bsi, std::string_view title, std::string_view summary,
+                                  const char* section, const char* key, int default_value, int min_value, int max_value,
+                                  int step_value, SmallString (*format_function)(const void* param, int value),
+                                  const void* format_function_param = nullptr, bool enabled = true,
+                                  void (*changed_callback)() = nullptr);
 static void DrawFloatSpinBoxSetting(SettingsInterface* bsi, std::string_view title, std::string_view summary,
                                     const char* section, const char* key, float default_value, float min_value,
                                     float max_value, float step_value, float multiplier, const char* format = "%f",
@@ -1775,14 +1780,23 @@ void FullscreenUI::DrawIntSpinBoxSetting(SettingsInterface* bsi, std::string_vie
                                          int max_value, int step_value, const char* format /* = "%d" */,
                                          bool enabled /* = true */, void (*changed_callback)() /* = nullptr */)
 {
+  DrawIntSpinBoxSetting(
+    bsi, title, summary, section, key, default_value, min_value, max_value, step_value,
+    [](const void* param, int value) { return SmallString::from_sprintf(static_cast<const char*>(param), value); },
+    format, enabled, changed_callback);
+}
+
+void FullscreenUI::DrawIntSpinBoxSetting(SettingsInterface* bsi, std::string_view title, std::string_view summary,
+                                         const char* section, const char* key, int default_value, int min_value,
+                                         int max_value, int step_value,
+                                         SmallString (*format_function)(const void* param, int value),
+                                         const void* format_function_param, bool enabled, void (*changed_callback)())
+{
   const bool game_settings = IsEditingGameSettings(bsi);
   const std::optional<int> value =
     bsi->GetOptionalIntValue(section, key, game_settings ? std::nullopt : std::optional<int>(default_value));
-  TinyString sstr;
-  if (value.has_value())
-    sstr.sprintf(format, value.value());
-  else
-    sstr = FSUI_VSTR("Use Global Setting");
+  SmallString sstr = value.has_value() ? format_function(format_function_param, value.value()) :
+                                         SmallString(FSUI_VSTR("Use Global Setting"));
 
   static bool manual_input = false;
   static bool activate_manual_input = false;
@@ -1811,16 +1825,16 @@ void FullscreenUI::DrawIntSpinBoxSetting(SettingsInterface* bsi, std::string_vie
   ImGui::Text("%s: ", FSUI_CSTR("Value Range"));
   ImGui::PopFont();
   ImGui::SameLine();
-  ImGui::Text(format, min_value);
+  ImGui::TextUnformatted(format_function(format_function_param, min_value).c_str());
   ImGui::SameLine();
   ImGui::TextUnformatted(" - ");
   ImGui::SameLine();
-  ImGui::Text(format, max_value);
+  ImGui::TextUnformatted(format_function(format_function_param, max_value).c_str());
   ImGui::PushFont(UIStyle.Font, UIStyle.MediumLargeFontSize, UIStyle.BoldFontWeight);
   ImGui::Text("%s: ", FSUI_CSTR("Default Value"));
   ImGui::PopFont();
   ImGui::SameLine();
-  ImGui::Text(format, default_value);
+  ImGui::TextUnformatted(format_function(format_function_param, default_value).c_str());
   ImGui::PopFont();
   ImGui::SetCursorPosY(ImGui::GetCursorPosY() + LayoutScale(10.0f));
 
@@ -1828,9 +1842,6 @@ void FullscreenUI::DrawIntSpinBoxSetting(SettingsInterface* bsi, std::string_vie
 
   s32 dlg_value = static_cast<s32>(value.value_or(default_value));
   bool dlg_value_changed = false;
-
-  char str_value[32];
-  std::snprintf(str_value, std::size(str_value), format, dlg_value);
 
   if (manual_input)
   {
@@ -1842,6 +1853,7 @@ void FullscreenUI::DrawIntSpinBoxSetting(SettingsInterface* bsi, std::string_vie
     ImGui::PushStyleVar(ImGuiStyleVar_FrameRounding, LayoutScale(LAYOUT_WIDGET_FRAME_ROUNDING));
     ImGui::PushStyleVar(ImGuiStyleVar_FrameBorderSize, 0.0f);
 
+    char str_value[32];
     std::snprintf(str_value, std::size(str_value), "%d", dlg_value);
     const ImGuiInputTextFlags input_flags =
       ImGuiInputTextFlags_CharsDecimal |
@@ -1862,7 +1874,7 @@ void FullscreenUI::DrawIntSpinBoxSetting(SettingsInterface* bsi, std::string_vie
   else
   {
     BeginHorizontalMenuButtons(5);
-    HorizontalMenuButton(str_value, false);
+    HorizontalMenuButton(format_function(format_function_param, dlg_value), false);
 
     s32 step = 0;
     ImGui::PushItemFlag(ImGuiItemFlags_ButtonRepeat, true);
@@ -4428,15 +4440,15 @@ void FullscreenUI::DrawEmulationSettingsPage()
 
   MenuHeading(FSUI_VSTR("Runahead"));
 
-  static constexpr const std::array runahead_options = {
-    FSUI_NSTR("Disabled"), FSUI_NSTR("1 Frame"),  FSUI_NSTR("2 Frames"), FSUI_NSTR("3 Frames"),
-    FSUI_NSTR("4 Frames"), FSUI_NSTR("5 Frames"), FSUI_NSTR("6 Frames"), FSUI_NSTR("7 Frames"),
-    FSUI_NSTR("8 Frames"), FSUI_NSTR("9 Frames"), FSUI_NSTR("10 Frames")};
-
-  DrawIntListSetting(bsi, FSUI_ICONVSTR(ICON_FA_PERSON_RUNNING, "Runahead"),
-                     FSUI_VSTR("Simulates the system ahead of time and rolls back/replays to reduce input lag. Very "
-                               "high system requirements."),
-                     Settings::INTERFACE_SECTION_NAME, "RunaheadFrameCount", 0, runahead_options);
+  DrawIntSpinBoxSetting(bsi, FSUI_ICONVSTR(ICON_FA_PERSON_RUNNING, "Runahead"),
+                        FSUI_VSTR("Simulates the system ahead of time and rolls back/replays to reduce input lag. Very "
+                                  "high system requirements."),
+                        Settings::INTERFACE_SECTION_NAME, "RunaheadFrameCount", 0, 0, Settings::MAX_RUNAHEAD_FRAMES, 1,
+                        [](const void*, int value) {
+                          return (value == 0) ?
+                                   SmallString(FSUI_VSTR("Disabled")) :
+                                   TRANSLATE_PLURAL_SSTR("FullscreenUI", "%n Frames", "Runahead frame count", value);
+                        });
 
   DrawToggleSetting(
     bsi, FSUI_ICONVSTR(ICON_PF_ANALOG_ANY, "Runahead for Analog Input"),

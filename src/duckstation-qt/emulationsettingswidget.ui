@@ -28,7 +28,7 @@
      <property name="title">
       <string>Speed Control</string>
      </property>
-     <layout class="QGridLayout" name="speedControlLayout" columnminimumwidth="160,0">
+     <layout class="QGridLayout" name="speedControlLayout" columnstretch="0,1" columnminimumwidth="160,0">
       <item row="0" column="0">
        <widget class="QLabel" name="normalSpeedLabel">
         <property name="text">
@@ -67,80 +67,84 @@
      <property name="title">
       <string>Latency Control</string>
      </property>
-     <layout class="QGridLayout" name="latencyControlLayout" columnstretch="1,1">
-      <item row="0" column="0">
-       <widget class="QCheckBox" name="vsync">
-        <property name="text">
-         <string>Vertical Sync (VSync)</string>
-        </property>
-       </widget>
-      </item>
-      <item row="0" column="1">
-       <widget class="QCheckBox" name="syncToHostRefreshRate">
-        <property name="text">
-         <string>Sync To Host Refresh Rate</string>
-        </property>
-       </widget>
-      </item>
-      <item row="1" column="0">
-       <widget class="QCheckBox" name="optimalFramePacing">
-        <property name="text">
-         <string>Optimal Frame Pacing</string>
-        </property>
-       </widget>
-      </item>
-      <item row="1" column="1">
-       <widget class="QCheckBox" name="preFrameSleep">
-        <property name="text">
-         <string>Reduce Input Latency</string>
-        </property>
-       </widget>
-      </item>
-      <item row="2" column="0">
-       <widget class="QCheckBox" name="skipPresentingDuplicateFrames">
-        <property name="text">
-         <string>Skip Duplicate Frame Display</string>
-        </property>
-       </widget>
-      </item>
-      <item row="2" column="1">
-       <layout class="QHBoxLayout" name="preFrameSleepBufferLayout">
-        <item>
-         <widget class="QLabel" name="preFrameSleepBufferLabel">
-          <property name="sizePolicy">
-           <sizepolicy hsizetype="Maximum" vsizetype="Preferred">
-            <horstretch>0</horstretch>
-            <verstretch>0</verstretch>
-           </sizepolicy>
-          </property>
+     <layout class="QGridLayout" name="latencyControlLayout" columnstretch="0,1" columnminimumwidth="160,0">
+      <item row="0" column="0" colspan="2">
+       <layout class="QGridLayout" name="latencyOptionsLayout" columnstretch="1,1">
+        <item row="0" column="0">
+         <widget class="QCheckBox" name="vsync">
           <property name="text">
-           <string>Frame Time Buffer:</string>
+           <string>Vertical Sync (VSync)</string>
           </property>
          </widget>
         </item>
-        <item>
-         <widget class="QDoubleSpinBox" name="preFrameSleepBuffer">
-          <property name="suffix">
-           <string> Milliseconds</string>
-          </property>
-          <property name="decimals">
-           <number>1</number>
-          </property>
-          <property name="singleStep">
-           <double>0.500000000000000</double>
+        <item row="0" column="1">
+         <widget class="QCheckBox" name="syncToHostRefreshRate">
+          <property name="text">
+           <string>Sync To Host Refresh Rate</string>
           </property>
          </widget>
+        </item>
+        <item row="1" column="0">
+         <widget class="QCheckBox" name="optimalFramePacing">
+          <property name="text">
+           <string>Optimal Frame Pacing</string>
+          </property>
+         </widget>
+        </item>
+        <item row="1" column="1">
+         <widget class="QCheckBox" name="preFrameSleep">
+          <property name="text">
+           <string>Reduce Input Latency</string>
+          </property>
+         </widget>
+        </item>
+        <item row="2" column="0">
+         <widget class="QCheckBox" name="skipPresentingDuplicateFrames">
+          <property name="text">
+           <string>Skip Duplicate Frame Display</string>
+          </property>
+         </widget>
+        </item>
+        <item row="2" column="1">
+         <layout class="QHBoxLayout" name="preFrameSleepBufferLayout">
+          <item>
+           <widget class="QLabel" name="preFrameSleepBufferLabel">
+            <property name="sizePolicy">
+             <sizepolicy hsizetype="Maximum" vsizetype="Preferred">
+              <horstretch>0</horstretch>
+              <verstretch>0</verstretch>
+             </sizepolicy>
+            </property>
+            <property name="text">
+             <string>Frame Time Buffer:</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QDoubleSpinBox" name="preFrameSleepBuffer">
+            <property name="suffix">
+             <string> Milliseconds</string>
+            </property>
+            <property name="decimals">
+             <number>1</number>
+            </property>
+            <property name="singleStep">
+             <double>0.500000000000000</double>
+            </property>
+           </widget>
+          </item>
+         </layout>
         </item>
        </layout>
       </item>
-      <item row="3" column="0">
+      <item row="1" column="0">
        <widget class="QLabel" name="mailboxPresentationLabel">
         <property name="text">
          <string>Mailbox Presentation:</string>
         </property>
        </widget>
       </item>
-      <item row="3" column="1">
+      <item row="1" column="1">
        <widget class="QComboBox" name="mailboxPresentation"/>
       </item>
      </layout>
@@ -151,7 +155,7 @@
      <property name="title">
       <string>Rewind</string>
      </property>
-     <layout class="QGridLayout" name="rewindLayout" columnstretch="1,1">
+     <layout class="QGridLayout" name="rewindLayout" columnstretch="0,1" columnminimumwidth="160,0">
       <item row="0" column="0">
        <widget class="QCheckBox" name="rewindEnable">
         <property name="text">
@@ -217,7 +221,7 @@
      <property name="title">
       <string>Runahead</string>
      </property>
-     <layout class="QGridLayout" name="runaheadLayout" columnstretch="1,1">
+     <layout class="QGridLayout" name="runaheadLayout" columnstretch="0,1" columnminimumwidth="160,0">
       <item row="0" column="0">
        <widget class="QLabel" name="runaheadFramesLabel">
         <property name="text">
@@ -226,63 +230,7 @@
        </widget>
       </item>
       <item row="0" column="1">
-       <widget class="QComboBox" name="runaheadFrames">
-        <item>
-         <property name="text">
-          <string>Disabled</string>
-         </property>
-        </item>
-        <item>
-         <property name="text">
-          <string>1 Frame</string>
-         </property>
-        </item>
-        <item>
-         <property name="text">
-          <string>2 Frames</string>
-         </property>
-        </item>
-        <item>
-         <property name="text">
-          <string>3 Frames</string>
-         </property>
-        </item>
-        <item>
-         <property name="text">
-          <string>4 Frames</string>
-         </property>
-        </item>
-        <item>
-         <property name="text">
-          <string>5 Frames</string>
-         </property>
-        </item>
-        <item>
-         <property name="text">
-          <string>6 Frames</string>
-         </property>
-        </item>
-        <item>
-         <property name="text">
-          <string>7 Frames</string>
-         </property>
-        </item>
-        <item>
-         <property name="text">
-          <string>8 Frames</string>
-         </property>
-        </item>
-        <item>
-         <property name="text">
-          <string>9 Frames</string>
-         </property>
-        </item>
-        <item>
-         <property name="text">
-          <string>10 Frames</string>
-         </property>
-        </item>
-       </widget>
+       <widget class="ValueSelector" name="runaheadFrames" native="true"/>
       </item>
       <item row="1" column="0" colspan="2">
        <widget class="QCheckBox" name="runaheadForAnalogInput">

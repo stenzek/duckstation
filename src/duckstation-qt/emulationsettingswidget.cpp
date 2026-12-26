@@ -68,6 +68,12 @@ EmulationSettingsWidget::EmulationSettingsWidget(SettingsWindow* dialog, QWidget
                                                 "RewindFrequency", 10.0f);
   SettingWidgetBinder::BindWidgetToIntSetting(sif, m_ui.rewindBufferSize, Settings::INTERFACE_SECTION_NAME,
                                               "RewindBufferSizeMB", Settings::DEFAULT_REWIND_BUFFER_SIZE_MB);
+  m_ui.runaheadFrames->setRange(0, Settings::MAX_RUNAHEAD_FRAMES);
+  m_ui.runaheadFrames->setSuffix(tr(" Frames"));
+  m_ui.runaheadFrames->addPreset(0, tr("Disabled"));
+  m_ui.runaheadFrames->addPreset(1, tr("1 Frame"));
+  for (int frames = 2; frames <= 10; frames++)
+    m_ui.runaheadFrames->addPreset(frames);
   SettingWidgetBinder::BindWidgetToIntSetting(sif, m_ui.runaheadFrames, Settings::INTERFACE_SECTION_NAME,
                                               "RunaheadFrameCount", 0);
   SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.runaheadForAnalogInput, Settings::INTERFACE_SECTION_NAME,
@@ -86,7 +92,7 @@ EmulationSettingsWidget::EmulationSettingsWidget(SettingsWindow* dialog, QWidget
   connect(m_ui.rewindEnable, &QCheckBox::checkStateChanged, this, &EmulationSettingsWidget::updateRewind);
   connect(m_ui.rewindSaveFrequency, &QDoubleSpinBox::valueChanged, this, &EmulationSettingsWidget::updateRewind);
   connect(m_ui.rewindBufferSize, &QSpinBox::valueChanged, this, &EmulationSettingsWidget::updateRewind);
-  connect(m_ui.runaheadFrames, &QComboBox::currentIndexChanged, this, &EmulationSettingsWidget::updateRewind);
+  connect(m_ui.runaheadFrames, &ValueSelector::valueChanged, this, &EmulationSettingsWidget::updateRewind);
 
   dialog->registerWidgetHelp(
     m_ui.normalSpeed, tr("Emulation Speed"), "100%",

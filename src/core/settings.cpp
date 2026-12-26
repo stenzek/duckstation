@@ -398,7 +398,7 @@ void Settings::Serialize(SettingsAccessor& intf)
   FLOAT_SETTING(rewind_save_frequency, INTERFACE_SECTION_NAME, "RewindFrequency", DEFAULT_REWIND_SAVE_FREQUENCY);
   INT_SETTING(rewind_buffer_size_mb, INTERFACE_SECTION_NAME, "RewindBufferSizeMB", DEFAULT_REWIND_BUFFER_SIZE_MB, 1,
               65535);
-  INT_SETTING(runahead_frames, INTERFACE_SECTION_NAME, "RunaheadFrameCount", 0);
+  INT_SETTING(runahead_frames, INTERFACE_SECTION_NAME, "RunaheadFrameCount", 0, 0, MAX_RUNAHEAD_FRAMES);
   BOOL_SETTING(runahead_for_analog_input, INTERFACE_SECTION_NAME, "RunaheadForAnalogInput", false);
 
   ENUM_SETTING(cpu_execution_mode, CPU_SECTION_NAME, "ExecutionMode", DEFAULT_CPU_EXECUTION_MODE,
