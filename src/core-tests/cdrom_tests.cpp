@@ -12,6 +12,7 @@
 
 #include "util/cd_image.h"
 
+#include "common/scoped_guard.h"
 #include "common/timer.h"
 #include "common/types.h"
 #include "common/xorshift_prng.h"
@@ -370,6 +371,14 @@ protected:
     ASSERT_EQ(Command(0x01).cause, INT_ACK);
   }
 
+  void StopReader()
+  {
+    m_disc->read_delay_ms = 0;
+    g_settings.cdrom_physical_readahead_sectors = 0;
+    CDROM::UpdateReadaheadSectors();
+    CDROMAsyncReader::ProcessShutdown();
+  }
+
   void TearDown() override
   {
     CDROM::Shutdown();
@@ -581,6 +590,7 @@ TEST_F(CDROMControllerTest, SeekRetryRereadsPhysicalDisc)
 {
   // The same-sector reuse only happens with the threaded reader.
   ASSERT_TRUE(CDROMAsyncReader::ProcessStartup(nullptr));
+  const ScopedGuard stop_reader = [this]() { StopReader(); };
   m_disc->SetPhysicalDevice(true);
   g_settings.cdrom_physical_readahead_sectors = 8;
   CDROM::UpdateReadaheadSectors();
@@ -598,17 +608,13 @@ TEST_F(CDROMControllerTest, SeekRetryRereadsPhysicalDisc)
   const std::optional<Response> retried = WaitForInterrupt(Seconds(2.0));
   ASSERT_TRUE(retried.has_value());
   EXPECT_EQ(retried->cause, INT_COMPLETE);
-
-  // Go back to the non-threaded reader before stopping the worker.
-  g_settings.cdrom_physical_readahead_sectors = 0;
-  CDROM::UpdateReadaheadSectors();
-  CDROMAsyncReader::ProcessShutdown();
 }
 
 // A position query on a physical disc reads the drive, but mustn't wait for the readahead buffer to fill first.
 TEST_F(CDROMControllerTest, GetlocPDoesNotWaitForPhysicalReadahead)
 {
   ASSERT_TRUE(CDROMAsyncReader::ProcessStartup(nullptr));
+  const ScopedGuard stop_reader = [this]() { StopReader(); };
   m_disc->SetPhysicalDevice(true);
   g_settings.cdrom_physical_readahead_sectors = 32;
   CDROM::UpdateReadaheadSectors();
@@ -632,17 +638,13 @@ TEST_F(CDROMControllerTest, GetlocPDoesNotWaitForPhysicalReadahead)
   while (CDROMAsyncReader::GetBufferedSectorCount() < 32u && timer.GetTimeSeconds() < 5.0)
     Timer::NanoSleep(UINT64_C(1000000));
   EXPECT_EQ(CDROMAsyncReader::GetBufferedSectorCount(), 32u);
-
-  m_disc->read_delay_ms = 0;
-  g_settings.cdrom_physical_readahead_sectors = 0;
-  CDROM::UpdateReadaheadSectors();
-  CDROMAsyncReader::ProcessShutdown();
 }
 
 // If the sector being read fails while a position query waits for it, readahead must stay stopped.
 TEST_F(CDROMControllerTest, GetlocPDoesNotResumeReadaheadAfterFailedRead)
 {
   ASSERT_TRUE(CDROMAsyncReader::ProcessStartup(nullptr));
+  const ScopedGuard stop_reader = [this]() { StopReader(); };
   m_disc->SetPhysicalDevice(true);
   g_settings.cdrom_physical_readahead_sectors = 32;
   CDROM::UpdateReadaheadSectors();
@@ -662,17 +664,13 @@ TEST_F(CDROMControllerTest, GetlocPDoesNotResumeReadaheadAfterFailedRead)
   // Give a wrongly resumed worker time to read more.
   Timer::NanoSleep(UINT64_C(100000000));
   EXPECT_EQ(CDROMAsyncReader::GetBufferedSectorCount(), 2u);
-
-  m_disc->read_delay_ms = 0;
-  g_settings.cdrom_physical_readahead_sectors = 0;
-  CDROM::UpdateReadaheadSectors();
-  CDROMAsyncReader::ProcessShutdown();
 }
 
 // A position query that arrives with a seek queued waits for the seek, but not for the buffer to fill after it.
 TEST_F(CDROMControllerTest, UncachedReadDoesNotWaitForReadaheadAfterQueuedSeek)
 {
   ASSERT_TRUE(CDROMAsyncReader::ProcessStartup(nullptr));
+  const ScopedGuard stop_reader = [this]() { StopReader(); };
   m_disc->SetPhysicalDevice(true);
   g_settings.cdrom_physical_readahead_sectors = 32;
   CDROM::UpdateReadaheadSectors();
@@ -696,17 +694,13 @@ TEST_F(CDROMControllerTest, UncachedReadDoesNotWaitForReadaheadAfterQueuedSeek)
   CDROMAsyncReader::WaitForIdle();
   EXPECT_EQ(CDROMAsyncReader::GetBufferedSectorCount(), 32u);
   EXPECT_EQ(CDROMAsyncReader::GetLastReadSector(), seek_lba);
-
-  m_disc->read_delay_ms = 0;
-  g_settings.cdrom_physical_readahead_sectors = 0;
-  CDROM::UpdateReadaheadSectors();
-  CDROMAsyncReader::ProcessShutdown();
 }
 
 // An earlier failed read mustn't stop readahead after a seek queued since, or nothing would ever be read there.
 TEST_F(CDROMControllerTest, UncachedReadResumesReadaheadAfterSeekPastFailedRead)
 {
   ASSERT_TRUE(CDROMAsyncReader::ProcessStartup(nullptr));
+  const ScopedGuard stop_reader = [this]() { StopReader(); };
   m_disc->SetPhysicalDevice(true);
   g_settings.cdrom_physical_readahead_sectors = 8;
   CDROM::UpdateReadaheadSectors();
@@ -731,16 +725,13 @@ TEST_F(CDROMControllerTest, UncachedReadResumesReadaheadAfterSeekPastFailedRead)
   CDROMAsyncReader::WaitForIdle();
   EXPECT_EQ(CDROMAsyncReader::GetBufferedSectorCount(), 8u);
   EXPECT_EQ(CDROMAsyncReader::GetLastReadSector(), seek_lba);
-
-  g_settings.cdrom_physical_readahead_sectors = 0;
-  CDROM::UpdateReadaheadSectors();
-  CDROMAsyncReader::ProcessShutdown();
 }
 
 // Waiting for the reader to be idle must include readahead that was restarted but hasn't begun yet.
 TEST_F(CDROMControllerTest, WaitForIdleWaitsForRestartedReadahead)
 {
   ASSERT_TRUE(CDROMAsyncReader::ProcessStartup(nullptr));
+  const ScopedGuard stop_reader = [this]() { StopReader(); };
   m_disc->SetPhysicalDevice(true);
   g_settings.cdrom_physical_readahead_sectors = 32;
   CDROM::UpdateReadaheadSectors();
@@ -759,11 +750,6 @@ TEST_F(CDROMControllerTest, WaitForIdleWaitsForRestartedReadahead)
   CDROMAsyncReader::QueueReadSector(CDROMAsyncReader::GetLastReadSector() + 1);
   CDROMAsyncReader::WaitForIdle();
   EXPECT_EQ(CDROMAsyncReader::GetBufferedSectorCount(), 32u);
-
-  m_disc->read_delay_ms = 0;
-  g_settings.cdrom_physical_readahead_sectors = 0;
-  CDROM::UpdateReadaheadSectors();
-  CDROMAsyncReader::ProcessShutdown();
 }
 
 // Hardware: a GetStat during a long seek means the seek's INT2 is never sent, but the seek still finishes.
@@ -1056,21 +1042,19 @@ TEST_F(CDROMControllerTest, DoubleSpeedWhileStoppedIsFree)
     ASSERT_TRUE(WaitForInterrupt(Seconds(1.0)).has_value());
     ASSERT_EQ(Command(0x0E, {mode}).cause, INT_ACK);
     ASSERT_EQ(Command(0x02, {0x10, 0x00, 0x00}).cause, INT_ACK);
-    WriteCommand(0x15);
+    ASSERT_EQ(Command(0x15).cause, INT_ACK);
   };
 
   // Reference, already at double speed.
   ASSERT_EQ(Command(0x0E, {0x80}).cause, INT_ACK);
   Run(Seconds(1.0));
-  seek_from_stopped(0x80);
-  ASSERT_EQ(WaitForInterrupt(Milliseconds(50))->cause, INT_ACK);
+  ASSERT_NO_FATAL_FAILURE(seek_from_stopped(0x80));
   const std::optional<Response> reference = WaitForInterrupt(Seconds(5.0));
   ASSERT_TRUE(reference.has_value());
 
   ASSERT_EQ(Command(0x0E, {0x00}).cause, INT_ACK);
   Run(Seconds(1.0));
-  seek_from_stopped(0x80);
-  ASSERT_EQ(WaitForInterrupt(Milliseconds(50))->cause, INT_ACK);
+  ASSERT_NO_FATAL_FAILURE(seek_from_stopped(0x80));
   const std::optional<Response> changed = WaitForInterrupt(Seconds(5.0));
   ASSERT_TRUE(changed.has_value());
   EXPECT_NEAR(ToMilliseconds(changed->time), ToMilliseconds(reference->time), 50.0);
@@ -1085,19 +1069,17 @@ TEST_F(CDROMControllerTest, SingleSpeedWhileStoppedAddsChange)
     ASSERT_TRUE(WaitForInterrupt(Seconds(1.0)).has_value());
     ASSERT_EQ(Command(0x0E, {0x00}).cause, INT_ACK);
     ASSERT_EQ(Command(0x02, {0x10, 0x00, 0x00}).cause, INT_ACK);
-    WriteCommand(0x15);
+    ASSERT_EQ(Command(0x15).cause, INT_ACK);
   };
 
   // Reference, already at single speed.
-  seek_from_stopped();
-  ASSERT_EQ(WaitForInterrupt(Milliseconds(50))->cause, INT_ACK);
+  ASSERT_NO_FATAL_FAILURE(seek_from_stopped());
   const std::optional<Response> reference = WaitForInterrupt(Seconds(5.0));
   ASSERT_TRUE(reference.has_value());
 
   ASSERT_EQ(Command(0x0E, {0x80}).cause, INT_ACK);
   Run(Seconds(1.0));
-  seek_from_stopped();
-  ASSERT_EQ(WaitForInterrupt(Milliseconds(50))->cause, INT_ACK);
+  ASSERT_NO_FATAL_FAILURE(seek_from_stopped());
   const std::optional<Response> changed = WaitForInterrupt(Seconds(5.0));
   ASSERT_TRUE(changed.has_value());
   EXPECT_GT(ToMilliseconds(changed->time) - ToMilliseconds(reference->time), 700.0);

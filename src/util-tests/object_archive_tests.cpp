@@ -3,6 +3,8 @@
 
 #include "util/object_archive.h"
 
+#include "common-tests/temp_file.h"
+
 #include "common/error.h"
 #include "common/file_system.h"
 #include "common/path.h"
@@ -81,13 +83,8 @@ class TempArchivePath
 public:
   TempArchivePath()
   {
-    const std::string base = Path::Combine(FileSystem::GetWorkingDirectory(), "duckstation_oa_path_test");
-    std::FILE* fp = FileSystem::OpenTemporaryCFile(base, &m_base_path);
-    if (fp)
-    {
-      std::fclose(fp);
-      FileSystem::DeleteFile(m_base_path.c_str());
-    }
+    if (m_directory.IsValid())
+      m_base_path = Path::Combine(m_directory.GetPath(), "archive");
   }
 
   ~TempArchivePath()
@@ -103,6 +100,7 @@ public:
   const std::string& GetPath() const { return m_base_path; }
 
 private:
+  TempDirectory m_directory;
   std::string m_base_path;
 };
 

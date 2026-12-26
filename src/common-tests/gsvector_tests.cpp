@@ -974,13 +974,13 @@ TEST(GSVector4iTest, LoadStoreHalfOperations)
   test_vec.U64[0] = 0xAAAABBBBCCCCDDDDULL;
   test_vec.U64[1] = 0xEEEEFFFF00001111ULL;
 
-  s32 output_low[2];
-  GSVector4i::storel<true>(output_low, test_vec);
-  EXPECT_EQ(reinterpret_cast<u64*>(output_low)[0], test_vec.U64[0]);
+  u64 output_low = 0;
+  GSVector4i::storel<true>(&output_low, test_vec);
+  EXPECT_EQ(output_low, test_vec.U64[0]);
 
-  s32 output_high[2];
-  GSVector4i::storeh<true>(output_high, test_vec);
-  EXPECT_EQ(reinterpret_cast<u64*>(output_high)[0], test_vec.U64[1]);
+  u64 output_high = 0;
+  GSVector4i::storeh<true>(&output_high, test_vec);
+  EXPECT_EQ(output_high, test_vec.U64[1]);
 }
 
 TEST(GSVector4iTest, BroadcastOperations)

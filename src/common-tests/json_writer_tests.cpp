@@ -256,6 +256,7 @@ TEST(JSONFileWriter, DefaultConstructor)
 TEST(JSONFileWriter, StickyErrors)
 {
   TempFile file("duckstation_test_json_writer");
+  ASSERT_TRUE(file.Open("wb"));
   ASSERT_TRUE(file.Open("rb"));
 
   JSONFileWriter writer(file.GetFile());

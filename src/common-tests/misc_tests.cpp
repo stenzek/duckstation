@@ -9,6 +9,7 @@
 #include <mutex>
 #include <optional>
 #include <string>
+#include <thread>
 
 // ============================================================================
 // OptionalWithStatus Tests
@@ -166,6 +167,18 @@ TEST(LockedPtr, DefaultConstruction)
   EXPECT_EQ(ptr.get_mutex(), nullptr);
 }
 
+// A non-recursive mutex must be probed from a different thread.
+static bool CanLock(std::mutex& mutex)
+{
+  bool acquired = false;
+  std::thread probe([&]() {
+    std::unique_lock lock(mutex, std::try_to_lock);
+    acquired = lock.owns_lock();
+  });
+  probe.join();
+  return acquired;
+}
+
 TEST(LockedPtr, LocksOnConstruction)
 {
   std::mutex mtx;
@@ -177,12 +190,11 @@ TEST(LockedPtr, LocksOnConstruction)
     EXPECT_EQ(ptr.get_ptr(), &value);
     EXPECT_EQ(*ptr, 42);
     // mutex is held; try_lock should fail
-    EXPECT_FALSE(mtx.try_lock());
+    EXPECT_FALSE(CanLock(mtx));
   }
 
   // destructor released the lock; try_lock should succeed now
-  EXPECT_TRUE(mtx.try_lock());
-  mtx.unlock();
+  EXPECT_TRUE(CanLock(mtx));
 }
 
 TEST(LockedPtr, AdoptLock)
@@ -196,12 +208,11 @@ TEST(LockedPtr, AdoptLock)
     EXPECT_TRUE(static_cast<bool>(ptr));
     EXPECT_EQ(*ptr, 7);
     // lock was adopted; try_lock should still fail (ptr holds it)
-    EXPECT_FALSE(mtx.try_lock());
+    EXPECT_FALSE(CanLock(mtx));
   }
 
   // released on destruction
-  EXPECT_TRUE(mtx.try_lock());
-  mtx.unlock();
+  EXPECT_TRUE(CanLock(mtx));
 }
 
 TEST(LockedPtr, UniqueLockConstruction)
@@ -210,16 +221,15 @@ TEST(LockedPtr, UniqueLockConstruction)
   int value = 99;
 
   std::unique_lock<std::mutex> lock(mtx);
-  EXPECT_FALSE(mtx.try_lock()); // lock held
+  EXPECT_FALSE(CanLock(mtx)); // lock held
 
   LockedPtr<int, std::mutex> ptr(std::move(lock), &value);
   EXPECT_TRUE(static_cast<bool>(ptr));
   EXPECT_EQ(*ptr, 99);
-  EXPECT_FALSE(mtx.try_lock()); // still held by ptr
+  EXPECT_FALSE(CanLock(mtx)); // still held by ptr
 
   ptr = LockedPtr<int, std::mutex>{}; // release
-  EXPECT_TRUE(mtx.try_lock());
-  mtx.unlock();
+  EXPECT_TRUE(CanLock(mtx));
 }
 
 TEST(LockedPtr, MoveConstruction)
@@ -228,13 +238,13 @@ TEST(LockedPtr, MoveConstruction)
   int value = 3;
 
   LockedPtr<int, std::mutex> first(mtx, &value);
-  EXPECT_FALSE(mtx.try_lock());
+  EXPECT_FALSE(CanLock(mtx));
 
   LockedPtr<int, std::mutex> second(std::move(first));
   EXPECT_EQ(first.get_ptr(), nullptr);
   EXPECT_EQ(first.get_mutex(), nullptr);
   EXPECT_EQ(second.get_ptr(), &value);
-  EXPECT_FALSE(mtx.try_lock()); // second still holds the lock
+  EXPECT_FALSE(CanLock(mtx)); // second still holds the lock
 }
 
 TEST(LockedPtr, MoveAssignment)
@@ -251,9 +261,8 @@ TEST(LockedPtr, MoveAssignment)
   ptr2 = std::move(ptr1);
 
   EXPECT_EQ(ptr2.get_ptr(), &a);
-  EXPECT_FALSE(mtx1.try_lock()); // mtx1 still locked via ptr2
-  EXPECT_TRUE(mtx2.try_lock());  // mtx2 was released
-  mtx2.unlock();
+  EXPECT_FALSE(CanLock(mtx1)); // mtx1 still locked via ptr2
+  EXPECT_TRUE(CanLock(mtx2));  // mtx2 was released
 }
 
 TEST(LockedPtr, ArrowOperator)

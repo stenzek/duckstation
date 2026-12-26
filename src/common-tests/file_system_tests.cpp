@@ -1,6 +1,8 @@
 // SPDX-FileCopyrightText: 2019-2024 Connor McLaughlin <stenzek@gmail.com>
 // SPDX-License-Identifier: CC-BY-NC-ND-4.0
 
+#include "temp_file.h"
+
 #include "common/file_system.h"
 #include "common/path.h"
 #include "common/scoped_guard.h"
@@ -73,13 +75,16 @@ TEST(FileSystem, OpenTemporaryManagedCFile)
 
 TEST(FileSystem, OpenTemporaryCFileNullOutPath)
 {
-  const std::string temp_directory = GetTestTempBasePath("duckstation_test_temp_null");
-  ASSERT_TRUE(FileSystem::CreateDirectory(temp_directory.c_str(), false));
-  ScopedGuard cleanup([&temp_directory]() { FileSystem::RecursiveDeleteDirectory(temp_directory.c_str()); });
-
-  const std::string base_path = Path::Combine(temp_directory, "temp");
+  TempDirectory directory;
+  ASSERT_TRUE(directory.IsValid());
+  const std::string base_path = Path::Combine(directory.GetPath(), "temp");
   std::FILE* fp = FileSystem::OpenTemporaryCFile(base_path, nullptr);
   ASSERT_NE(fp, nullptr);
 
   std::fclose(fp);
+
+  FileSystem::FindResultsArray files;
+  ASSERT_TRUE(FileSystem::FindFiles(directory.GetPath().c_str(), "temp.*", FILESYSTEM_FIND_FILES, &files));
+  ASSERT_EQ(files.size(), 1u);
+  EXPECT_TRUE(FileSystem::DeleteFile(files.front().FileName.c_str()));
 }

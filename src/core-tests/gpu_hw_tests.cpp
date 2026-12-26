@@ -206,8 +206,8 @@ class GPUHWTestBase
 protected:
   ~GPUHWTestBase() { DestroyBackends(); }
 
-  /// Creates a device and both renderers. If it can't be done on this system, returns the reason.
-  std::string CreateBackends(RenderAPI api, MaskMode mode, u8 resolution_scale)
+  /// Skip unsupported configurations, but fail if a supported backend cannot initialize.
+  void CreateBackends(RenderAPI api, MaskMode mode, u8 resolution_scale)
   {
     m_old_settings = g_gpu_settings;
     m_old_drawing_area = GPU_SW_Rasterizer::g_drawing_area;
@@ -234,29 +234,26 @@ protected:
     if (!g_gpu_device || !g_gpu_device->Create({}, create_flags, SHADER_CACHE_VERSION, WindowInfo(),
                                                GPUVSyncMode::Disabled, nullptr, std::nullopt, &error))
     {
-      return "No usable device: " + error.GetDescription();
+      GTEST_SKIP() << "No usable device: " << error.GetDescription();
     }
 
     const GPUDevice::Features features = g_gpu_device->GetFeatures();
     if (mode == MaskMode::FramebufferFetch && !features.framebuffer_fetch)
-      return "Framebuffer fetch is not supported.";
+      GTEST_SKIP() << "Framebuffer fetch is not supported.";
     if ((mode == MaskMode::ShaderBlend || mode == MaskMode::PGXPDepth) && !features.feedback_loops &&
         !features.raster_order_views)
     {
-      return "Neither feedback loops nor raster order views are supported.";
+      GTEST_SKIP() << "Neither feedback loops nor raster order views are supported.";
     }
     if (g_gpu_device->GetMaxMultisamples() < g_gpu_settings.gpu_multisamples)
-      return "MSAA is not supported.";
+      GTEST_SKIP() << "MSAA is not supported.";
 
     m_sw_backend = GPUBackend::CreateSoftwareBackend(false);
     m_hw_backend = GPUBackend::CreateHardwareBackend(false);
     for (GPUBackend* const backend : {m_sw_backend.get(), m_hw_backend.get()})
     {
-      if (!backend->Initialize(false, &error))
-        ADD_FAILURE() << "Failed to initialize backend: " << error.GetDescription();
+      ASSERT_TRUE(backend->Initialize(false, &error)) << "Failed to initialize backend: " << error.GetDescription();
     }
-
-    return {};
   }
 
   void DestroyBackends()
@@ -384,8 +381,7 @@ protected:
   void SetUp() override
   {
     const auto [api, mode, resolution_scale] = GetParam();
-    if (const std::string reason = CreateBackends(api, mode, resolution_scale); !reason.empty())
-      GTEST_SKIP() << reason;
+    CreateBackends(api, mode, resolution_scale);
   }
 
   void TearDown() override { DestroyBackends(); }
@@ -394,11 +390,7 @@ protected:
 class GPUHWDepth : public GPUHWTestBase, public ::testing::TestWithParam<RenderAPI>
 {
 protected:
-  void SetUp() override
-  {
-    if (const std::string reason = CreateBackends(GetParam(), MaskMode::Depth, 1); !reason.empty())
-      GTEST_SKIP() << reason;
-  }
+  void SetUp() override { CreateBackends(GetParam(), MaskMode::Depth, 1); }
 
   void TearDown() override { DestroyBackends(); }
 };

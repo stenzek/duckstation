@@ -125,14 +125,14 @@ TEST(CDImage, CueMode1_2048ReadsAsRaw)
     payload[i] = static_cast<u8>(i);
   ASSERT_TRUE(FileSystem::WriteBinaryFile(bin.GetPath().c_str(), payload));
 
-  TempFile cue("duckstation_cd_image_mode1", "cue");
-  ASSERT_TRUE(cue.IsValid());
+  const std::string cue_path = Path::ReplaceExtension(bin.GetPath(), "cue");
+  const ScopedGuard delete_cue = [&cue_path]() { FileSystem::DeleteFile(cue_path.c_str()); };
   const std::string cue_data =
     fmt::format("FILE \"{}\" BINARY\nTRACK 01 MODE1/2048\nINDEX 01 00:00:00\n", Path::GetFileName(bin.GetPath()));
-  ASSERT_TRUE(FileSystem::WriteStringToFile(cue.GetPath().c_str(), cue_data));
+  ASSERT_TRUE(FileSystem::WriteStringToFile(cue_path.c_str(), cue_data));
 
   Error error;
-  std::unique_ptr<CDImage> image = CDImage::Open(cue.GetPath().c_str(), false, &error);
+  std::unique_ptr<CDImage> image = CDImage::Open(cue_path.c_str(), false, &error);
   ASSERT_TRUE(image) << error.GetDescription();
 
   std::array<u8, CDImage::RAW_SECTOR_SIZE> sector;

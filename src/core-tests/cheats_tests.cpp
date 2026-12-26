@@ -16,6 +16,7 @@
 
 #include "common/error.h"
 #include "common/log.h"
+#include "common/path.h"
 #include "common/scoped_guard.h"
 
 #include "fmt/format.h"
@@ -745,7 +746,6 @@ TEST(Cheats, FindChtFilesWithHashInFileName)
 
   const std::string old_cheats = std::move(EmuFolders::Cheats);
   const ScopedGuard restore_cheats = [&old_cheats]() { EmuFolders::Cheats = old_cheats; };
-  EmuFolders::Cheats = FileSystem::GetWorkingDirectory();
 
   const auto is_found = [](std::string_view suffix) {
     TempFile file(fmt::format("{}_{}", serial, suffix), "cht");
@@ -756,6 +756,7 @@ TEST(Cheats, FindChtFilesWithHashInFileName)
       return false;
     }
 
+    EmuFolders::Cheats = Path::GetDirectory(file.GetPath());
     return !Cheats::GetCodeInfoList(serial, hash, true, false, false).empty();
   };
 

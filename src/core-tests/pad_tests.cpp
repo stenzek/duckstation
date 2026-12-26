@@ -814,6 +814,7 @@ TEST_F(PadTest, MemoryCardSaveToFile)
   // Something else truncated, extended, modified or deleted the file. All of these change and restore the card data, so
   // only the file is different.
   const std::string good_contents = file.GetContents().value_or(std::string());
+  ASSERT_FALSE(good_contents.empty());
   std::string modified_contents = good_contents;
   modified_contents.back() ^= 0x01;
   for (const std::string& contents :

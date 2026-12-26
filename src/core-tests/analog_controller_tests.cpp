@@ -655,7 +655,9 @@ TEST_F(AnalogControllerTest, Reset)
   EXPECT_EQ(Transfer(RumblePoll({0x01, 0xFF})), AnalogPollReply(NO_BUTTONS));
   ToggleAnalog();
   ToggleAnalog();
-  EXPECT_EQ(Transfer(ENTER_CONFIG_LONG)[2], 0x00);
+  const std::vector<u8> reply = Transfer(ENTER_CONFIG_LONG);
+  ASSERT_GE(reply.size(), 3u);
+  EXPECT_EQ(reply[2], 0x00);
   EXPECT_EQ(Transfer(MapMotorsCommand({0x00, 0x01})), ConfigReply({0xFF, 0xFF, 0xFF, 0xFF, 0xFF, 0xFF}));
   TransferBytes(m_controller, RumblePoll({0x01, 0xFF}, 5));
   EXPECT_EQ(SmallMotor(), 1.0f);

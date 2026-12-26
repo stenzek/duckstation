@@ -620,11 +620,42 @@ protected:
     g_settings.sio_link_latency = latency_us;
 
     // This has to be done before starting the server, because the child process won't have its worker thread.
+    int ready[2];
+    if (pipe(ready) != 0)
+    {
+      ADD_FAILURE() << "Failed to create pipe";
+      return {};
+    }
+
     const pid_t pid = fork();
     if (pid == 0)
+    {
+      close(ready[1]);
+      char signal;
+      if (read(ready[0], &signal, 1) != 1)
+        _exit(1);
+      close(ready[0]);
       _exit(RunEchoClient(count));
+    }
 
+    close(ready[0]);
+    if (pid < 0)
+    {
+      close(ready[1]);
+      ADD_FAILURE() << "Failed to fork echo client";
+      return {};
+    }
+
+    // Only allow the child to connect once our server owns the port.
     StartSIO(SIOLinkMode::Server);
+    const bool started = SIO::IsLinkCableActive() && write(ready[1], "1", 1) == 1;
+    close(ready[1]);
+    if (!started)
+    {
+      waitpid(pid, nullptr, 0);
+      ADD_FAILURE() << "Failed to start echo server";
+      return {};
+    }
 
     // Both sides only drive RTS, so DSR going off means the peer's lines have arrived.
     std::vector<GlobalTicks> round_trips;
@@ -656,7 +687,7 @@ protected:
     SIO::Shutdown();
 
     int status = 0;
-    waitpid(pid, &status, 0);
+    EXPECT_EQ(waitpid(pid, &status, 0), pid);
     EXPECT_TRUE(WIFEXITED(status) && WEXITSTATUS(status) == 0) << "client status " << status;
     return round_trips;
   }
@@ -679,6 +710,7 @@ protected:
     g_settings.sio_link_port = static_cast<u16>(20000 + (getpid() % 20000));
     g_settings.sio_link_latency = latency_us;
     StartSIO(SIOLinkMode::Server);
+    ASSERT_TRUE(SIO::IsLinkCableActive());
 
     *fd = socket(AF_INET, SOCK_STREAM, 0);
     ASSERT_GE(*fd, 0);
@@ -704,9 +736,6 @@ protected:
 
   static int RunEchoClient(u32 count)
   {
-    // Let the server start first, otherwise it takes a second to try again.
-    usleep(100000);
-
     // The server's latency is used by both sides, so ours shouldn't make a difference.
     g_settings.sio_link_latency = 500;
     StartSIO(SIOLinkMode::Client);
@@ -846,7 +875,17 @@ TEST_F(SIOLinkTest, ConnectionProgressIsDisplayed)
   };
 
   g_settings.sio_link_address = "127.0.0.1";
-  g_settings.sio_link_port = static_cast<u16>(20000 + (getpid() % 20000));
+  // Reserve a port without listening so retries cannot reach an unrelated service.
+  const int reserved = socket(AF_INET, SOCK_STREAM, 0);
+  ASSERT_GE(reserved, 0);
+  ScopedGuard release_port([reserved]() { close(reserved); });
+  sockaddr_in sa = {};
+  sa.sin_family = AF_INET;
+  sa.sin_addr.s_addr = htonl(INADDR_LOOPBACK);
+  ASSERT_EQ(bind(reserved, reinterpret_cast<const sockaddr*>(&sa), sizeof(sa)), 0);
+  socklen_t length = sizeof(sa);
+  ASSERT_EQ(getsockname(reserved, reinterpret_cast<sockaddr*>(&sa), &length), 0);
+  g_settings.sio_link_port = ntohs(sa.sin_port);
 
   std::vector<std::string> messages;
   Log::RegisterCallback(log_callback, &messages);
@@ -860,6 +899,7 @@ TEST_F(SIOLinkTest, ConnectionProgressIsDisplayed)
     usleep(50000);
   }
   SIO::Shutdown();
+  release_port.Run();
   StartSIO(SIOLinkMode::Server);
   SIO::Shutdown();
 
@@ -890,6 +930,7 @@ TEST_F(SIOLinkTest, BusyServerRejectsOtherClients)
 
   // The first client gets a hello, and the second gets a different message, then the connection is closed.
   StartSIO(SIOLinkMode::Server);
+  ASSERT_TRUE(SIO::IsLinkCableActive());
   std::array<int, 2> clients;
   std::array<std::array<u8, MESSAGE_SIZE>, 2> messages;
   for (size_t i = 0; i < clients.size(); i++)
@@ -974,6 +1015,7 @@ TEST_F(SIOLinkTest, SilentPeerTimesOut)
 
   std::string log;
   const pid_t pid = fork();
+  ASSERT_GE(pid, 0);
   if (pid == 0)
   {
     Log::RegisterCallback(log_callback, &log);
@@ -984,7 +1026,14 @@ TEST_F(SIOLinkTest, SilentPeerTimesOut)
 
   Log::RegisterCallback(log_callback, &log);
   const ScopedGuard unregister_callback([&log]() { Log::UnregisterCallback(log_callback, &log); });
+  const ScopedGuard reap_client = [pid, listener]() {
+    int status = 0;
+    EXPECT_EQ(waitpid(pid, &status, 0), pid);
+    EXPECT_TRUE(WIFEXITED(status) && WEXITSTATUS(status) == 0) << "client status " << status;
+    close(listener);
+  };
   StartSIO(SIOLinkMode::Server);
+  ASSERT_TRUE(SIO::IsLinkCableActive());
 
   // Only send part of a message.
   const int fd = socket(AF_INET, SOCK_STREAM, 0);
@@ -995,11 +1044,7 @@ TEST_F(SIOLinkTest, SilentPeerTimesOut)
   ASSERT_EQ(send(fd, partial_message.data(), partial_message.size(), 0), static_cast<ssize_t>(partial_message.size()));
   EXPECT_TRUE(run_until_logged(log, "handshake timed out"));
 
-  int status = 0;
-  waitpid(pid, &status, 0);
-  EXPECT_TRUE(WIFEXITED(status) && WEXITSTATUS(status) == 0) << "client status " << status;
   close(fd);
-  close(listener);
 }
 
 TEST_F(SIOLinkTest, ClientCanReconnect)
@@ -1024,6 +1069,7 @@ TEST_F(SIOLinkTest, ClientCanReconnect)
   Log::RegisterCallback(log_callback, &osd);
   const ScopedGuard unregister_callback([&osd]() { Log::UnregisterCallback(log_callback, &osd); });
   StartSIO(SIOLinkMode::Server);
+  ASSERT_TRUE(SIO::IsLinkCableActive());
   for (u32 i = 0; i < 2; i++)
   {
     osd.clear();
@@ -1190,6 +1236,7 @@ protected:
     g_settings.sio_link_address = "127.0.0.1";
     g_settings.sio_link_port = static_cast<u16>(20000 + (getpid() % 20000));
     StartSIO(SIOLinkMode::RawServer);
+    ASSERT_TRUE(SIO::IsLinkCableActive());
     Configure();
   }
 

@@ -3,6 +3,8 @@
 
 #include "util/ini_settings_interface.h"
 
+#include "common-tests/temp_file.h"
+
 #include "common/small_string.h"
 
 #include <gtest/gtest.h>
@@ -901,11 +903,14 @@ TEST(INISettingsInterface, SectionWithDuplicateNames)
 
 TEST(INISettingsInterface, SetPathDirtyFlag)
 {
+  TempFile file("new_path", "ini");
+  ASSERT_TRUE(file.IsValid());
   INISettingsInterface si;
   si.LoadFromString("");
   EXPECT_FALSE(si.IsDirty());
-  si.SetPath("/tmp/new_path.ini");
+  si.SetPath(file.GetPath());
   EXPECT_TRUE(si.IsDirty());
+  si.SetDirty(false); // Prevent the destructor from saving to the test path.
 }
 
 // ---- Ordered Save ----

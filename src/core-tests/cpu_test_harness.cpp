@@ -114,6 +114,9 @@ void ExecutionModeTest::SetUpTestSuite()
 
 void ExecutionModeTest::TearDownTestSuite()
 {
+  if (!s_event)
+    return;
+
   s_event->Deactivate();
   s_event.reset();
   SIO::Shutdown();
