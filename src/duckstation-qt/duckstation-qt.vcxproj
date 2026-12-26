@@ -302,6 +302,9 @@
     <QtTs Include="translations\duckstation-qt_zh-CN.ts">
       <FileType>Document</FileType>
     </QtTs>
+    <QtTs Include="translations\duckstation-qt_zh-TW.ts">
+      <FileType>Document</FileType>
+    </QtTs>
   </ItemGroup>
   <ItemGroup>
     <QtTs Include="translations\duckstation-qt_da.ts">

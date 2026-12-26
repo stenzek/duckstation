@@ -225,6 +225,7 @@ set(TS_FILES
   translations/duckstation-qt_tr.ts
   translations/duckstation-qt_vi.ts
   translations/duckstation-qt_zh-CN.ts
+  translations/duckstation-qt_zh-TW.ts
 )
 
 add_executable(duckstation-qt ${SRCS} ${QM_FILES})

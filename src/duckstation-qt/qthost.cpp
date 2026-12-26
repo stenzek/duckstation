@@ -2690,7 +2690,7 @@ void QtHost::UpdateFontOrder(std::string_view language)
     font_order = {TF(Default), TF(Japanese), TF(Chinese), TF(Korean), TF(Default)};
   else if (language == "ko")
     font_order = {TF(Default), TF(Korean), TF(Japanese), TF(Chinese), TF(Default)};
-  else if (language == "zh-CN")
+  else if ((language == "zh-CN" || language == "zh-TW"))
     font_order = {TF(Default), TF(Chinese), TF(Japanese), TF(Korean), TF(Default)};
   else if (language == "he")
     font_order = {TF(Default), TF(Hebrew), TF(Japanese), TF(Chinese), TF(Korean)};
