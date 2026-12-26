@@ -46,7 +46,7 @@ namespace {
 enum : u32
 {
   GAME_DATABASE_CACHE_SIGNATURE = 0x45434C48,
-  GAME_DATABASE_CACHE_VERSION = 43,
+  GAME_DATABASE_CACHE_VERSION = 44,
 };
 
 /// Map of track hashes for image verification
@@ -165,6 +165,7 @@ static constexpr const std::array s_trait_names = {
   "FilterFramebufferUploads",
   "ForceMidFrameScanout",
   "ResetSPUOnGameStart",
+  "ForceSoftwareTextureCache",
 };
 static_assert(s_trait_names.size() == static_cast<size_t>(Trait::MaxCount));
 
@@ -208,6 +209,7 @@ static constexpr const std::array s_trait_display_names = {
   TRANSLATE_DISAMBIG_NOOP("GameDatabase", "Filter Framebuffer Uploads", "GameDatabase::Trait"),
   TRANSLATE_DISAMBIG_NOOP("GameDatabase", "Force Mid-Frame Scanout", "GameDatabase::Trait"),
   TRANSLATE_DISAMBIG_NOOP("GameDatabase", "Reset SPU On Game Start", "GameDatabase::Trait"),
+  TRANSLATE_DISAMBIG_NOOP("GameDatabase", "Force Software Texture Cache", "GameDatabase::Trait"),
 };
 static_assert(s_trait_display_names.size() == static_cast<size_t>(Trait::MaxCount));
 
@@ -745,6 +747,11 @@ void GameDatabase::Entry::ApplySettings(Settings& settings, bool display_osd_mes
   if (HasTrait(Trait::ForceMidFrameScanout))
   {
     settings.gpu_mid_frame_scanout = true;
+  }
+
+  if (HasTrait(Trait::ForceSoftwareTextureCache))
+  {
+    settings.gpu_sw_texture_cache = true;
   }
 
   if (HasTrait(Trait::ForceDeinterlacing))

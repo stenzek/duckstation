@@ -158,6 +158,7 @@ struct GPUSettings
   bool gpu_disable_upscaled_direct_textures : 1 = false;
   bool gpu_filter_framebuffer_uploads : 1 = false;
   bool gpu_modulation_crop : 1 = false;
+  bool gpu_sw_texture_cache : 1 = false;
   bool gpu_texture_cache : 1 = false;
   bool gpu_show_vram : 1 = false;
 

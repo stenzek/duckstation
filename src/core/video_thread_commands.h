@@ -141,6 +141,7 @@ struct VideoThreadEnableThreadCommand : public VideoThreadCommand
 struct GPUBackendLoadStateCommand : public VideoThreadCommand
 {
   u16 clut_data[GPU_CLUT_SIZE];
+  GPUTextureCacheLines sw_texture_cache;
   u32 texture_cache_state_version;
   u32 texture_cache_state_size;
   u16 vram_data[0]; // physical VRAM size, followed by texture_cache_state_size bytes of texture cache state
@@ -270,6 +271,11 @@ struct GPUBackendUpdateCLUTCommand : public VideoThreadCommand
 {
   GPUTexturePaletteReg reg;
   bool clut_is_8bit;
+};
+
+struct GPUBackendClearCacheCommand : public VideoThreadCommand
+{
+  bool software_only; ///< Only clears the software renderer's texture cache.
 };
 
 struct GPUBackendDrawCommand : public VideoThreadCommand

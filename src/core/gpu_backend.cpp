@@ -143,6 +143,10 @@ bool GPUBackend::UpdateSettings(const GPUSettings& old_settings, Error* error)
   if (g_gpu_settings.display_show_gpu_stats != old_settings.display_show_gpu_stats)
     GPUBackend::ResetStatistics();
 
+  // The cache isn't invalidated while it's disabled, so anything left in it could be out of date.
+  if (g_gpu_settings.gpu_sw_texture_cache != old_settings.gpu_sw_texture_cache)
+    GPU_SW_Rasterizer::ClearTextureCache();
+
   return true;
 }
 
@@ -174,10 +178,10 @@ GPUBackendSubmitFrameCommand* GPUBackend::NewSubmitFrameCommand()
     VideoThread::AllocateCommand(VideoThreadCommandType::SubmitFrame, sizeof(GPUBackendSubmitFrameCommand)));
 }
 
-VideoThreadCommand* GPUBackend::NewClearCacheCommand()
+GPUBackendClearCacheCommand* GPUBackend::NewClearCacheCommand()
 {
-  return static_cast<VideoThreadCommand*>(
-    VideoThread::AllocateCommand(VideoThreadCommandType::ClearCache, sizeof(VideoThreadCommand)));
+  return static_cast<GPUBackendClearCacheCommand*>(
+    VideoThread::AllocateCommand(VideoThreadCommandType::ClearCache, sizeof(GPUBackendClearCacheCommand)));
 }
 
 VideoThreadCommand* GPUBackend::NewBufferSwappedCommand()
@@ -464,7 +468,7 @@ void GPUBackend::HandleCommand(const VideoThreadCommand* cmd)
 
     case VideoThreadCommandType::ClearCache:
     {
-      ClearCache();
+      ClearCache(static_cast<const GPUBackendClearCacheCommand*>(cmd)->software_only);
     }
     break;
 
@@ -921,7 +925,7 @@ public:
   void DrawPreciseLine(const GPUBackendDrawPreciseLineCommand* cmd) override;
 
   void DrawingAreaChanged() override;
-  void ClearCache() override;
+  void ClearCache(bool software_only) override;
   void OnBufferSwapped() override;
   void ClearVRAM() override;
 
@@ -1006,7 +1010,7 @@ void GPUNullBackend::DrawingAreaChanged()
 {
 }
 
-void GPUNullBackend::ClearCache()
+void GPUNullBackend::ClearCache(bool software_only)
 {
 }
 

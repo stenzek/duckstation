@@ -212,6 +212,7 @@ static void TryExecuteCommands();
 static void HandleGetGPUInfoCommand(u32 value);
 static void UpdateCLUTIfNeeded(GPUTextureMode texmode, GPUTexturePaletteReg clut);
 static void InvalidateCLUT();
+static void ClearTextureCache();
 
 static void ReadVRAM(u16 x, u16 y, u16 width, u16 height);
 static void UpdateVRAM(u16 x, u16 y, u16 width, u16 height, const void* data, bool set_mask, bool check_mask);
@@ -749,6 +750,7 @@ void GPU::SoftReset()
   SetDrawMode(0);
   SetTextureWindow(0);
   InvalidateCLUT();
+  ClearTextureCache();
   UpdateDMARequest();
   UpdateCRTCConfig();
   UpdateCommandTickEvent();
@@ -962,6 +964,9 @@ bool GPU::DoState(StateWrapper& sw)
     // Need to calculate the TC data size. But skip over VRAM first, we'll grab it later.
     const size_t vram_start_pos = sw.GetPosition();
     sw.SkipBytes(vram_size);
+    if (sw.GetVersion() >= 113)
+      sw.SkipBytes(sizeof(GPUTextureCacheLines));
+    const size_t tc_data_start_pos = sw.GetPosition();
     u32 tc_data_size;
     if (!GPUTextureCache::GetStateSize(sw, &tc_data_size)) [[unlikely]]
       return false;
@@ -970,9 +975,17 @@ bool GPU::DoState(StateWrapper& sw)
     GPUBackendLoadStateCommand* cmd = static_cast<GPUBackendLoadStateCommand*>(VideoThread::AllocateCommand(
       VideoThreadCommandType::LoadState, sizeof(GPUBackendLoadStateCommand) + vram_size + tc_data_size));
     std::memcpy(cmd->clut_data, load_clut_data, sizeof(cmd->clut_data));
+
+    // Older states start with an empty texture cache.
+    if (sw.GetVersion() >= 113)
+      std::memcpy(&cmd->sw_texture_cache, sw.GetData() + vram_start_pos + vram_size, sizeof(cmd->sw_texture_cache));
+    else
+      cmd->sw_texture_cache = {};
+
     cmd->texture_cache_state_version = sw.GetVersion();
     cmd->texture_cache_state_size = tc_data_size;
-    std::memcpy(cmd->vram_data, sw.GetData() + vram_start_pos, vram_size + tc_data_size);
+    std::memcpy(cmd->vram_data, sw.GetData() + vram_start_pos, vram_size);
+    std::memcpy(reinterpret_cast<u8*>(cmd->vram_data) + vram_size, sw.GetData() + tc_data_start_pos, tc_data_size);
     VideoThread::PushCommand(cmd);
 
     s_locals.drawing_area_changed = true;
@@ -990,6 +1003,7 @@ bool GPU::DoState(StateWrapper& sw)
   {
     // write vram
     sw.DoBytes(g_vram, vram_size);
+    sw.DoBytes(&GPU_SW_Rasterizer::g_state.texture_cache, sizeof(GPU_SW_Rasterizer::g_state.texture_cache));
 
     // write TC data, we have to be super careful here, since we're reading GPU thread state...
     GPUTextureCache::DoState(sw, false);
@@ -2641,6 +2655,16 @@ void GPU::InvalidateCLUT()
   s_locals.current_clut_upper_reg_bits = s_locals.current_clut_reg_bits;
 }
 
+void GPU::ClearTextureCache()
+{
+  if (!g_settings.gpu_sw_texture_cache)
+    return;
+
+  GPUBackendClearCacheCommand* const cmd = GPUBackend::NewClearCacheCommand();
+  cmd->software_only = true;
+  GPUBackend::PushCommand(cmd);
+}
+
 void GPU::SetClampedDrawingArea()
 {
   s_locals.clamped_drawing_area = GetClampedDrawingArea(s_locals.drawing_area, GetAddressableVRAMHeight());
@@ -2661,6 +2685,15 @@ GSVector4i GPU::GetClampedDrawingArea(const GPUDrawingArea& drawing_area, u32 vr
 void GPU::SetDrawMode(u16 value)
 {
   GPUDrawModeReg new_mode_reg{static_cast<u16>(value & GPUDrawModeReg::MASK)};
+
+  // Changing the page flushes the texture cache, even if nothing is drawn from it. So does changing between 4-bit and
+  // the other modes, but 8-bit and direct textures can use lines loaded by each other.
+  const bool page_changed = (new_mode_reg.texture_page != s_locals.draw_mode_reg.texture_page);
+  const bool was_4bit = (s_locals.draw_mode_reg.texture_mode == GPUTextureMode::Palette4Bit);
+  const bool is_4bit = (new_mode_reg.texture_mode == GPUTextureMode::Palette4Bit);
+  if (page_changed || was_4bit != is_4bit)
+    ClearTextureCache();
+
   s_locals.draw_mode_reg.bits = new_mode_reg.bits;
 
   // Bits 0..10 are returned in the GPU status register.
@@ -3390,7 +3423,11 @@ void GPU::HandleClearCacheCommand()
 {
   DEBUG_LOG("GP0 clear cache");
   InvalidateCLUT();
-  GPUBackend::PushCommand(GPUBackend::NewClearCacheCommand());
+
+  GPUBackendClearCacheCommand* const cmd = GPUBackend::NewClearCacheCommand();
+  cmd->software_only = false;
+  GPUBackend::PushCommand(cmd);
+
   s_locals.fifo.RemoveOne();
   AddCommandTicks(1);
   EndCommand();
@@ -4507,6 +4544,9 @@ void GPU::HandleCopyRectangleVRAMToCPUCommand()
   ReadVRAM(s_locals.vram_transfer.x, wraps_y ? 0 : s_locals.vram_transfer.y, read_width,
            wraps_y ? Truncate16(vram_height) : s_locals.vram_transfer.height);
 
+  // Reads invalidate the texture cache like writes and copies do, but the backend doesn't always see them.
+  ClearTextureCache();
+
   if (g_settings.gpu_dump_vram_to_cpu_copies) [[unlikely]]
   {
     // GPUREAD wraps each coordinate independently. Build a contiguous image for the dump helper.
@@ -4567,6 +4607,11 @@ void GPU::HandleCopyRectangleVRAMToVRAMCommand()
     cmd->check_mask_before_draw = s_locals.GPUSTAT.check_mask_before_draw;
     cmd->set_mask_while_drawing = s_locals.GPUSTAT.set_mask_while_drawing;
     GPUBackend::PushCommand(cmd);
+  }
+  else
+  {
+    // Copies which don't change anything still invalidate the texture cache.
+    ClearTextureCache();
   }
 
   // Measured v2 GPU cost: 1.11 cycles per pixel, plus 24 cycles for each VRAM page opened, one per 128 pixels of a row.

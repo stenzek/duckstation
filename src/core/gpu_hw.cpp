@@ -356,6 +356,7 @@ void GPU_HW::ClearVRAM()
 
   std::memset(g_vram, 0, GetVRAMSizeInBytes());
   std::memset(GPU_SW_Rasterizer::g_state.clut, 0, sizeof(GPU_SW_Rasterizer::g_state.clut));
+  GPU_SW_Rasterizer::ClearTextureCache();
 
   m_last_depth_z = 1.0f;
 
@@ -410,6 +411,7 @@ void GPU_HW::LoadState(const GPUBackendLoadStateCommand* cmd)
 
   std::memcpy(g_vram, cmd->vram_data, GetVRAMSizeInBytes());
   std::memcpy(GPU_SW_Rasterizer::g_state.clut, cmd->clut_data, sizeof(GPU_SW_Rasterizer::g_state.clut));
+  GPU_SW_Rasterizer::g_state.texture_cache = cmd->sw_texture_cache;
   UpdateVRAMOnGPU(0, 0, VRAM_WIDTH, m_vram_height, m_vram_height, g_vram, VRAM_WIDTH * sizeof(u16), false, false,
                   GetVRAMSizeRect(), false);
 
@@ -464,7 +466,10 @@ void GPU_HW::DoMemoryState(StateWrapper& sw, System::MemorySaveState& mss)
   if (m_draw_with_software_renderer || m_use_texture_cache)
     sw.DoBytes(g_vram, GetVRAMSizeInBytes());
   if (m_draw_with_software_renderer)
+  {
     sw.DoBytes(GPU_SW_Rasterizer::g_state.clut, sizeof(GPU_SW_Rasterizer::g_state.clut));
+    sw.DoBytes(&GPU_SW_Rasterizer::g_state.texture_cache, sizeof(GPU_SW_Rasterizer::g_state.texture_cache));
+  }
   if (m_use_texture_cache)
   {
     if (!GPUTextureCache::DoState(sw, false)) [[unlikely]]
@@ -720,10 +725,11 @@ bool GPU_HW::UpdateSettings(const GPUSettings& old_settings, Error* error)
     UpdateDownsamplingLevels();
   }
 
-  // Need to reload CLUT if we're enabling SW rendering.
+  // Need to reload CLUT if we're enabling SW rendering. Nothing has been clearing the texture cache either.
   if (software_renderer_changed && draw_with_software_renderer)
   {
     DownloadVRAMFromGPU(0, 0, VRAM_WIDTH, m_vram_height);
+    GPU_SW_Rasterizer::ClearTextureCache();
 
     if (m_draw_mode.mode_reg.texture_mode <= GPUTextureMode::Palette8Bit)
     {
@@ -3387,7 +3393,7 @@ void GPU_HW::DrawSprite(const GPUBackendDrawRectangleCommand* cmd)
     const GPU_SW_Rasterizer::DrawRectangleFunction DrawFunction = GPU_SW_Rasterizer::GetDrawRectangleFunction(
       GPU_SW_Rasterizer::GetModulationMode(cmd->texture_enable, cmd->raw_texture_enable,
                                            g_gpu_settings.gpu_modulation_crop),
-      cmd->transparency_enable);
+      cmd->transparency_enable, g_gpu_settings.gpu_sw_texture_cache);
     DrawFunction(cmd);
   }
 }
@@ -3421,7 +3427,7 @@ void GPU_HW::DrawPolygon(const GPUBackendDrawPolygonCommand* cmd)
       cmd->shading_enable,
       GPU_SW_Rasterizer::GetModulationMode(cmd->texture_enable, cmd->raw_texture_enable,
                                            g_gpu_settings.gpu_modulation_crop),
-      cmd->transparency_enable);
+      cmd->transparency_enable, g_gpu_settings.gpu_sw_texture_cache);
     DrawFunction(cmd, &cmd->vertices[0], &cmd->vertices[1], &cmd->vertices[2]);
     if (cmd->num_vertices > 3)
       DrawFunction(cmd, &cmd->vertices[2], &cmd->vertices[1], &cmd->vertices[3]);
@@ -3470,7 +3476,7 @@ void GPU_HW::DrawPrecisePolygon(const GPUBackendDrawPrecisePolygonCommand* cmd)
       cmd->shading_enable,
       GPU_SW_Rasterizer::GetModulationMode(cmd->texture_enable, cmd->raw_texture_enable,
                                            g_gpu_settings.gpu_modulation_crop),
-      cmd->transparency_enable);
+      cmd->transparency_enable, g_gpu_settings.gpu_sw_texture_cache);
     GPUBackendDrawPolygonCommand::Vertex sw_vertices[4];
     for (u32 i = 0; i < cmd->num_vertices; i++)
     {
@@ -4121,6 +4127,9 @@ void GPU_HW::UpdateVRAM(u32 x, u32 y, u32 width, u32 height, const void* data, b
 
   FlushRender();
 
+  if (m_draw_with_software_renderer && g_gpu_settings.gpu_sw_texture_cache)
+    GPU_SW_Rasterizer::ClearTextureCache();
+
   GL_SCOPE_FMT("UpdateVRAM({},{} => {},{} ({}x{})", x, y, x + width, y + height, width, height);
 
   // TODO: Handle wrapped transfers... break them up or something
@@ -4256,6 +4265,9 @@ void GPU_HW::CopyVRAM(u32 src_x, u32 src_y, u32 dst_x, u32 dst_y, u32 width, u32
   const u32 vram_height_mask = GPU_SW_Rasterizer::g_state.addressable_vram_height_mask;
 
   FlushRender();
+
+  if (m_draw_with_software_renderer && g_gpu_settings.gpu_sw_texture_cache)
+    GPU_SW_Rasterizer::ClearTextureCache();
 
   GL_SCOPE_FMT("CopyVRAM({}x{} @ {},{} => {},{}", width, height, src_x, src_y, dst_x, dst_y);
 
@@ -4456,8 +4468,15 @@ void GPU_HW::CopyVRAM(u32 src_x, u32 src_y, u32 dst_x, u32 dst_y, u32 width, u32
     m_vram_read_texture->MakeReadyForSampling();
 }
 
-void GPU_HW::ClearCache()
+void GPU_HW::ClearCache(bool software_only)
 {
+  if (m_draw_with_software_renderer && g_gpu_settings.gpu_sw_texture_cache)
+    GPU_SW_Rasterizer::ClearTextureCache();
+
+  // Flushing would needlessly break up batches.
+  if (software_only)
+    return;
+
   FlushRender();
 
   m_cached_uv_rect = INVALID_RECT;

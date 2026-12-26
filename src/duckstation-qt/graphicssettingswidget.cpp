@@ -203,6 +203,8 @@ GraphicsSettingsWidget::GraphicsSettingsWidget(SettingsWindow* dialog, QWidget* 
                                                "UseSoftwareRendererForReadbacks", false);
   SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.midFrameScanout, Settings::GPU_SECTION_NAME, "MidFrameScanout",
                                                false);
+  SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.softwareTextureCache, Settings::GPU_SECTION_NAME,
+                                               "EnableSoftwareTextureCache", false);
 
   connect(m_ui.displayFineCropMode, &QComboBox::currentIndexChanged, this,
           &GraphicsSettingsWidget::onFineCropModeChanged);
@@ -221,6 +223,8 @@ GraphicsSettingsWidget::GraphicsSettingsWidget(SettingsWindow* dialog, QWidget* 
                                        m_dialog->hasGameTrait(GameDatabase::Trait::FilterFramebufferUploads));
   SettingWidgetBinder::SetForceEnabled(m_ui.midFrameScanout,
                                        m_dialog->hasGameTrait(GameDatabase::Trait::ForceMidFrameScanout));
+  SettingWidgetBinder::SetForceEnabled(m_ui.softwareTextureCache,
+                                       m_dialog->hasGameTrait(GameDatabase::Trait::ForceSoftwareTextureCache));
 
   // PGXP Tab
 
@@ -511,6 +515,10 @@ GraphicsSettingsWidget::GraphicsSettingsWidget(SettingsWindow* dialog, QWidget* 
     m_ui.modulationCrop, tr("Texture Modulation Cropping (\"Old/v0\" GPU)"), tr("Unchecked"),
     tr("Crops vertex colours to 5:5:5 before modulating with the texture colour, which typically results in more "
        "visible banding. This is a characteristic of the \"old\" GPUs found in early model consoles."));
+  dialog->registerWidgetHelp(
+    m_ui.softwareTextureCache, tr("Software Renderer Texture Cache"), tr("Unchecked"),
+    tr("Emulates the console GPU's texture cache in the software renderer. Fixes games which sample the framebuffer "
+       "while drawing to it, but reduces performance."));
   dialog->registerWidgetHelp(m_ui.scaledInterlacing, tr("Scaled Interlacing"), tr("Checked"),
                              tr("Scales line skipping in interlaced rendering to the internal resolution. This makes "
                                 "the combing less obvious at higher resolutions. Usually safe to enable."));

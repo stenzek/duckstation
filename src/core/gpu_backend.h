@@ -37,7 +37,7 @@ public:
   static VideoThreadCommand* NewClearDisplayCommand();
   static GPUBackendUpdateDisplayCommand* NewUpdateDisplayCommand();
   static GPUBackendSubmitFrameCommand* NewSubmitFrameCommand();
-  static VideoThreadCommand* NewClearCacheCommand();
+  static GPUBackendClearCacheCommand* NewClearCacheCommand();
   static VideoThreadCommand* NewBufferSwappedCommand();
   static GPUBackendReadVRAMCommand* NewReadVRAMCommand();
   static GPUBackendFillVRAMCommand* NewFillVRAMCommand();
@@ -173,7 +173,7 @@ protected:
   virtual void DrawPreciseLine(const GPUBackendDrawPreciseLineCommand* cmd) = 0;
 
   virtual void DrawingAreaChanged() = 0;
-  virtual void ClearCache() = 0;
+  virtual void ClearCache(bool software_only) = 0;
   virtual void OnBufferSwapped() = 0;
   virtual void ClearVRAM() = 0;
 

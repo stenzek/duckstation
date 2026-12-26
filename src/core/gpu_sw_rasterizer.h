@@ -38,18 +38,20 @@ struct State
   u32 addressable_vram_height_mask;
 
   u16 clut[GPU_CLUT_SIZE];
+  GPUTextureCacheLines texture_cache;
 };
 ALIGN_TO_CACHE_LINE extern State g_state;
 
 extern void UpdateCLUT(GPUTexturePaletteReg reg, bool clut_is_8bit);
+extern void ClearTextureCache();
 
 using DrawRectangleFunction = void (*)(const GPUBackendDrawRectangleCommand* cmd);
-typedef const DrawRectangleFunction DrawRectangleFunctionTable[4][2];
+typedef const DrawRectangleFunction DrawRectangleFunctionTable[4][2][2];
 
 using DrawTriangleFunction = void (*)(const GPUBackendDrawCommand* cmd, const GPUBackendDrawPolygonCommand::Vertex* v0,
                                       const GPUBackendDrawPolygonCommand::Vertex* v1,
                                       const GPUBackendDrawPolygonCommand::Vertex* v2);
-typedef const DrawTriangleFunction DrawTriangleFunctionTable[2][4][2];
+typedef const DrawTriangleFunction DrawTriangleFunctionTable[2][4][2][2];
 
 using DrawLineFunction = void (*)(const GPUBackendDrawCommand* cmd, const GPUBackendDrawLineCommand::Vertex* p0,
                                   const GPUBackendDrawLineCommand::Vertex* p1);
@@ -86,15 +88,15 @@ ALWAYS_INLINE DrawLineFunction GetDrawLineFunction(bool shading_enable, bool tra
 }
 
 ALWAYS_INLINE DrawRectangleFunction GetDrawRectangleFunction(TextureModulationMode modulation_mode,
-                                                             bool transparency_enable)
+                                                             bool transparency_enable, bool texture_cache)
 {
-  return (*DrawRectangleFunctions)[u8(modulation_mode)][u8(transparency_enable)];
+  return (*DrawRectangleFunctions)[u8(modulation_mode)][u8(transparency_enable)][u8(texture_cache)];
 }
 
 ALWAYS_INLINE DrawTriangleFunction GetDrawTriangleFunction(bool shading_enable, TextureModulationMode modulation_mode,
-                                                           bool transparency_enable)
+                                                           bool transparency_enable, bool texture_cache)
 {
-  return (*DrawTriangleFunctions)[u8(shading_enable)][u8(modulation_mode)][u8(transparency_enable)];
+  return (*DrawTriangleFunctions)[u8(shading_enable)][u8(modulation_mode)][u8(transparency_enable)][u8(texture_cache)];
 }
 
 #define DECLARE_ALTERNATIVE_RASTERIZER(isa)                                                                            \

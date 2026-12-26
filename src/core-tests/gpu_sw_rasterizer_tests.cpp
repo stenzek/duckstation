@@ -183,7 +183,7 @@ protected:
       }
     }
 
-    GPU_SW_Rasterizer::GetDrawRectangleFunction(modulation_mode, cmd.transparency_enable)(&cmd);
+    GPU_SW_Rasterizer::GetDrawRectangleFunction(modulation_mode, cmd.transparency_enable, false)(&cmd);
   }
 
   /// Draws a quad with one texel per pixel, which covers the same pixels as the equivalent rectangle.
@@ -204,6 +204,12 @@ protected:
       }
     }
 
+    DrawQuadTriangles(cmd, modulation_mode, x, y, width, height, color, u, v);
+  }
+
+  static void DrawQuadTriangles(const GPUBackendDrawCommand& cmd, TextureModulationMode modulation_mode, s32 x, s32 y,
+                                u32 width, u32 height, u32 color, u8 u, u8 v, bool texture_cache = false)
+  {
     Vertex vertices[4];
     for (u32 i = 0; i < 4; i++)
     {
@@ -214,15 +220,15 @@ protected:
       vertices[i].texcoord = static_cast<u16>((u + (right * width)) | ((v + (bottom * height)) << 8));
     }
 
-    DrawTriangle(cmd, modulation_mode, vertices[0], vertices[1], vertices[2]);
-    DrawTriangle(cmd, modulation_mode, vertices[2], vertices[1], vertices[3]);
+    DrawTriangle(cmd, modulation_mode, vertices[0], vertices[1], vertices[2], texture_cache);
+    DrawTriangle(cmd, modulation_mode, vertices[2], vertices[1], vertices[3], texture_cache);
   }
 
   static void DrawTriangle(const GPUBackendDrawCommand& cmd, TextureModulationMode modulation_mode, const Vertex& v0,
-                           const Vertex& v1, const Vertex& v2)
+                           const Vertex& v1, const Vertex& v2, bool texture_cache = false)
   {
-    GPU_SW_Rasterizer::GetDrawTriangleFunction(cmd.shading_enable, modulation_mode, cmd.transparency_enable)(&cmd, &v0,
-                                                                                                             &v1, &v2);
+    GPU_SW_Rasterizer::GetDrawTriangleFunction(cmd.shading_enable, modulation_mode, cmd.transparency_enable,
+                                               texture_cache)(&cmd, &v0, &v1, &v2);
   }
 
   /// Compares all of VRAM against the expected contents, reporting the first few pixels which differ.
@@ -546,6 +552,98 @@ TEST_F(GPUSWRasterizer, DrawTriangleClipping)
     {
       ADD_FAILURE() << "In triangle " << i;
       break;
+    }
+  }
+}
+
+TEST_F(GPUSWRasterizer, TextureCache)
+{
+  static constexpr u32 DRAW_X = 300;
+  static constexpr u32 DRAW_Y = 300;
+
+  XorShift128PlusPlus rng(0x5678);
+  const auto randomize_textures = [&rng]() {
+    for (u32 y = 0; y < TEXTURE_PAGE_HEIGHT; y++)
+    {
+      for (u32 x = TEXTURE_AREA_LEFT; x < VRAM_WIDTH; x++)
+        g_vram[GetVRAMIndex(x, y)] = static_cast<u16>(rng.Next());
+    }
+  };
+
+  for (const GPUTextureMode texture_mode : TEXTURE_MODES)
+  {
+    // The cache holds one block of this many texels. Blocks next to each other use the same lines.
+    const u32 width = (texture_mode == GPUTextureMode::Direct16Bit) ? 32 : 64;
+    const u32 height = (texture_mode == GPUTextureMode::Palette4Bit) ? 64 : 32;
+
+    for (const bool quad : {false, true})
+    {
+      SCOPED_TRACE(::testing::Message() << "Mode " << static_cast<u32>(texture_mode) << (quad ? " quad" : " sprite"));
+
+      const auto draw = [&](u32 u, bool texture_cache) {
+        GPUBackendDrawRectangleCommand cmd = {};
+        cmd.draw_mode.texture_page = FIRST_TEXTURE_PAGE;
+        cmd.draw_mode.texture_mode = texture_mode;
+        cmd.window.and_x = 0xFF;
+        cmd.window.and_y = 0xFF;
+        cmd.x = DRAW_X;
+        cmd.y = DRAW_Y;
+        cmd.width = static_cast<u16>(width);
+        cmd.height = static_cast<u16>(height);
+        cmd.texcoord = static_cast<u16>(u);
+
+        GPU_SW_Rasterizer::FillVRAM(DRAW_X, DRAW_Y, width, height, 0, false, 0);
+        if (quad)
+        {
+          DrawQuadTriangles(cmd, TextureModulationMode::NoModulation, DRAW_X, DRAW_Y, width, height, 0,
+                            static_cast<u8>(u), 0, texture_cache);
+        }
+        else
+        {
+          GPU_SW_Rasterizer::GetDrawRectangleFunction(TextureModulationMode::NoModulation, false, texture_cache)(&cmd);
+        }
+
+        std::vector<u16> pixels;
+        for (u32 row = 0; row < height; row++)
+        {
+          const u16* const row_ptr = &g_vram[GetVRAMIndex(DRAW_X, DRAW_Y + row)];
+          pixels.insert(pixels.end(), row_ptr, row_ptr + width);
+        }
+        return pixels;
+      };
+
+      // Changes to VRAM aren't visible until something else replaces the lines, or the cache is cleared.
+      GPU_SW_Rasterizer::ClearTextureCache();
+      randomize_textures();
+      const std::vector<u16> old_pixels = draw(0, false);
+      EXPECT_EQ(draw(0, true), old_pixels);
+      randomize_textures();
+      const std::vector<u16> new_pixels = draw(0, false);
+      ASSERT_NE(new_pixels, old_pixels);
+      EXPECT_EQ(draw(0, true), old_pixels);
+      EXPECT_EQ(draw(width, true), draw(width, false));
+      EXPECT_EQ(draw(0, true), new_pixels);
+      randomize_textures();
+      GPU_SW_Rasterizer::ClearTextureCache();
+      EXPECT_EQ(draw(0, true), draw(0, false));
+
+      // Pixels outside the drawing area don't load anything.
+      const u32 clip = width / 4;
+      const GPUDrawingArea old_drawing_area = GPU_SW_Rasterizer::g_state.drawing_area;
+      const std::vector<u16> before_pixels = draw(0, false);
+      GPU_SW_Rasterizer::ClearTextureCache();
+      GPU_SW_Rasterizer::g_state.drawing_area.left = DRAW_X + clip;
+      GPU_SW_Rasterizer::g_state.drawing_area.right = DRAW_X + width - clip - 1;
+      draw(0, true);
+      GPU_SW_Rasterizer::g_state.drawing_area = old_drawing_area;
+      randomize_textures();
+      std::vector<u16> clipped_pixels = draw(0, false);
+      for (u32 row = 0; row < height; row++)
+      {
+        const u32 start = (row * width) + clip;
+        std::copy_n(before_pixels.begin() + start, width - (clip * 2), clipped_pixels.begin() + start);
+      }
+      EXPECT_EQ(draw(0, true), clipped_pixels);
     }
   }
 }

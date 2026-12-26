@@ -1173,7 +1173,8 @@ TEST(GPURasterizer, V2RectangleFlipsWrapBeforeApplyingTextureWindow)
     cmd.height = 5;
     cmd.texcoord = 0x0101;
 
-    GPU_SW_Rasterizer::GetDrawRectangleFunction(GPU_SW_Rasterizer::TextureModulationMode::NoModulation, false)(&cmd);
+    GPU_SW_Rasterizer::GetDrawRectangleFunction(GPU_SW_Rasterizer::TextureModulationMode::NoModulation, false,
+                                                false)(&cmd);
     for (u32 y = 0; y < cmd.height; y++)
     {
       for (u32 x = 0; x < cmd.width; x++)

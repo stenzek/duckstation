@@ -39,7 +39,7 @@ public:
   void DrawPreciseLine(const GPUBackendDrawPreciseLineCommand* cmd) override;
   void DrawSprite(const GPUBackendDrawRectangleCommand* cmd) override;
   void DrawingAreaChanged() override;
-  void ClearCache() override;
+  void ClearCache(bool software_only) override;
   void OnBufferSwapped() override;
 
   void UpdateDisplay(const GPUBackendUpdateDisplayCommand* cmd) override;

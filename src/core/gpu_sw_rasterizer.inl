@@ -67,6 +67,25 @@ static u32 s_bad_counter = 0;
   g_vram[VRAM_WIDTH * y + x] = value;
 }
 
+// Reads a pixel through the texture cache, loading the line it's in from VRAM first if it isn't there. Drawing doesn't
+// update the cache, so this can return an older value than what's in VRAM.
+template<bool is_4bit>
+[[maybe_unused]] ALWAYS_INLINE_RELEASE static u16 GetCachedPixel(const u32 vram_offset)
+{
+  // Blocks of 256 lines are 16x64 pixels in VRAM for 4-bit textures, and 32x32 for everything else.
+  constexpr u32 block_width = is_4bit ? 16 : 32;
+  constexpr u32 block_height = is_4bit ? 64 : 32;
+  const u32 index = (((vram_offset / VRAM_WIDTH) % block_height) * block_width) + (vram_offset % block_width);
+  const u32 tag = (vram_offset / 4) | GPUTextureCacheLines::TAG_VALID_BIT;
+  if (g_state.texture_cache.tags[index / 4] != tag)
+  {
+    g_state.texture_cache.tags[index / 4] = tag;
+    std::memcpy(&g_state.texture_cache.pixels[index & ~3u], &g_vram[vram_offset & ~3u], sizeof(u16) * 4);
+  }
+
+  return g_state.texture_cache.pixels[index];
+}
+
 [[maybe_unused]] ALWAYS_INLINE_RELEASE static constexpr std::tuple<u8, u8> UnpackTexcoord(u16 texcoord)
 {
   return std::make_tuple(static_cast<u8>(texcoord), static_cast<u8>(texcoord >> 8));
@@ -77,7 +96,16 @@ static u32 s_bad_counter = 0;
   return std::make_tuple(static_cast<u8>(rgb24), static_cast<u8>(rgb24 >> 8), static_cast<u8>(rgb24 >> 16));
 }
 
-template<TextureModulationMode modulation_mode, bool transparency_enable>
+template<bool texture_cache, bool is_4bit>
+[[maybe_unused]] ALWAYS_INLINE_RELEASE static u16 GetTexturePixel(const u32 x, const u32 y)
+{
+  if constexpr (texture_cache)
+    return GetCachedPixel<is_4bit>((y * VRAM_WIDTH) + x);
+  else
+    return GetPixel(x, y);
+}
+
+template<TextureModulationMode modulation_mode, bool transparency_enable, bool texture_cache>
 [[maybe_unused]] ALWAYS_INLINE_RELEASE static void ShadePixel(const GPUBackendDrawCommand* cmd, u32 x, u32 y,
                                                               u8 color_r, u8 color_g, u8 color_b, u8 texcoord_x,
                                                               u8 texcoord_y)
@@ -96,9 +124,9 @@ template<TextureModulationMode modulation_mode, bool transparency_enable>
     {
       case GPUTextureMode::Palette4Bit:
       {
-        const u16 palette_value =
-          GetPixel((cmd->draw_mode.GetTexturePageBaseX() + ZeroExtend32(texcoord_x / 4)) % VRAM_WIDTH,
-                   (cmd->draw_mode.GetTexturePageBaseY() + ZeroExtend32(texcoord_y)) % VRAM_2MB_HEIGHT);
+        const u16 palette_value = GetTexturePixel<texture_cache, true>(
+          (cmd->draw_mode.GetTexturePageBaseX() + ZeroExtend32(texcoord_x / 4)) % VRAM_WIDTH,
+          (cmd->draw_mode.GetTexturePageBaseY() + ZeroExtend32(texcoord_y)) % VRAM_2MB_HEIGHT);
         const size_t palette_index = (palette_value >> ((texcoord_x % 4) * 4)) & 0x0Fu;
         texture_color = g_state.clut[palette_index];
       }
@@ -106,9 +134,9 @@ template<TextureModulationMode modulation_mode, bool transparency_enable>
 
       case GPUTextureMode::Palette8Bit:
       {
-        const u16 palette_value =
-          GetPixel((cmd->draw_mode.GetTexturePageBaseX() + ZeroExtend32(texcoord_x / 2)) % VRAM_WIDTH,
-                   (cmd->draw_mode.GetTexturePageBaseY() + ZeroExtend32(texcoord_y)) % VRAM_2MB_HEIGHT);
+        const u16 palette_value = GetTexturePixel<texture_cache, false>(
+          (cmd->draw_mode.GetTexturePageBaseX() + ZeroExtend32(texcoord_x / 2)) % VRAM_WIDTH,
+          (cmd->draw_mode.GetTexturePageBaseY() + ZeroExtend32(texcoord_y)) % VRAM_2MB_HEIGHT);
         const size_t palette_index = (palette_value >> ((texcoord_x % 2) * 8)) & 0xFFu;
         texture_color = g_state.clut[palette_index];
       }
@@ -116,8 +144,9 @@ template<TextureModulationMode modulation_mode, bool transparency_enable>
 
       default:
       {
-        texture_color = GetPixel((cmd->draw_mode.GetTexturePageBaseX() + ZeroExtend32(texcoord_x)) % VRAM_WIDTH,
-                                 (cmd->draw_mode.GetTexturePageBaseY() + ZeroExtend32(texcoord_y)) % VRAM_2MB_HEIGHT);
+        texture_color = GetTexturePixel<texture_cache, false>(
+          (cmd->draw_mode.GetTexturePageBaseX() + ZeroExtend32(texcoord_x)) % VRAM_WIDTH,
+          (cmd->draw_mode.GetTexturePageBaseY() + ZeroExtend32(texcoord_y)) % VRAM_2MB_HEIGHT);
       }
       break;
     }
@@ -241,7 +270,7 @@ template<TextureModulationMode modulation_mode, bool transparency_enable>
 
 #ifndef USE_VECTOR
 
-template<TextureModulationMode modulation_mode, bool transparency_enable>
+template<TextureModulationMode modulation_mode, bool transparency_enable, bool texture_cache>
 static void DrawRectangle(const GPUBackendDrawRectangleCommand* cmd)
 {
   const s32 origin_x = cmd->x;
@@ -274,8 +303,8 @@ static void DrawRectangle(const GPUBackendDrawRectangleCommand* cmd)
       if (x < static_cast<s32>(g_state.drawing_area.left) || x > static_cast<s32>(g_state.drawing_area.right))
         continue;
 
-      ShadePixel<modulation_mode, transparency_enable>(cmd, static_cast<u32>(x), draw_y, r, g, b, Truncate8(texcoord_x),
-                                                       Truncate8(texcoord_y));
+      ShadePixel<modulation_mode, transparency_enable, texture_cache>(cmd, static_cast<u32>(x), draw_y, r, g, b,
+                                                                      Truncate8(texcoord_x), Truncate8(texcoord_y));
     }
   }
 }
@@ -480,6 +509,23 @@ ALWAYS_INLINE_RELEASE static void StoreVector(u32 x, u32 y, GSVector4i color)
 
 #endif
 
+// Same as GatherVector(), but reads through the texture cache. Pixels are looked up one at a time, because each of them
+// can replace a line that was used by the last. Those which aren't drawn must not load anything.
+template<bool is_4bit>
+ALWAYS_INLINE_RELEASE static GSVectorNi GatherCachedVector(GSVectorNi coord_x, GSVectorNi coord_y,
+                                                           GSVectorNi preserve_mask)
+{
+  alignas(GSVectorNi) u32 offsets[PIXELS_PER_VEC];
+  alignas(GSVectorNi) u32 preserve[PIXELS_PER_VEC];
+  alignas(GSVectorNi) u32 pixels[PIXELS_PER_VEC];
+  GSVectorNi::store<true>(offsets, coord_y.sll32<10>().add32(coord_x)); // y * 1024 + x
+  GSVectorNi::store<true>(preserve, preserve_mask);
+  for (u32 i = 0; i < PIXELS_PER_VEC; i++)
+    pixels[i] = preserve[i] ? 0 : GetCachedPixel<is_4bit>(offsets[i]);
+
+  return GSVectorNi::load<true>(pixels);
+}
+
 // Alpha is not unpacked, it doesn't get modulated.
 ALWAYS_INLINE_RELEASE static void RGB5A1ToRG_BA(GSVectorNi rgb5a1, GSVectorNi& rg, GSVectorNi& ba)
 {
@@ -590,15 +636,12 @@ ALWAYS_INLINE_RELEASE static GSVectorNi LookupCLUT4Vector(const PixelVectors<tru
 #endif
 }
 
-template<bool texture_enable>
+template<bool texture_cache, bool texture_enable>
 ALWAYS_INLINE_RELEASE static GSVectorNi SampleTexture(const PixelVectors<texture_enable>& RESTRICT pv,
                                                       GPUTextureMode texture_mode, GSVectorNi texcoord_x,
-                                                      GSVectorNi texcoord_y)
+                                                      GSVectorNi texcoord_y, GSVectorNi preserve_mask)
 {
   static constexpr GSVectorNi coord_mask_x = GSVectorNi::cxpr(VRAM_WIDTH_MASK);
-
-  // Hopefully optimized out when not texturing...
-  GSVectorNi texture_color = GSVectorNi::zero();
 
   if constexpr (texture_enable)
   {
@@ -615,32 +658,45 @@ ALWAYS_INLINE_RELEASE static GSVectorNi SampleTexture(const PixelVectors<texture
         load_texcoord_x = pv.texture_base_x.add32(load_texcoord_x);
 
         const GSVectorNi palette_shift = (texcoord_x & GSVectorNi::cxpr(3)).sll32<2>();
-        const GSVectorNi palette_indices = GatherVector(load_texcoord_x, texcoord_y);
-        texture_color = LookupCLUT4Vector(pv, palette_indices, palette_shift);
+        const GSVectorNi palette_indices = texture_cache ?
+                                             GatherCachedVector<true>(load_texcoord_x, texcoord_y, preserve_mask) :
+                                             GatherVector(load_texcoord_x, texcoord_y);
+        return LookupCLUT4Vector(pv, palette_indices, palette_shift);
       }
-      break;
 
       case GPUTextureMode::Palette8Bit:
       {
-        // Each index is one byte, so they can be read out of VRAM as-is, rather than loading and shifting words.
-        // ((base_x + (x / 2)) & 1023) * 2 + (x & 1) == ((base_x * 2) + x) & 2047
-        GSVectorNi load_texcoord_x = pv.texture_base_x.add32(pv.texture_base_x);
-        load_texcoord_x = load_texcoord_x.add32(texcoord_x) & GSVectorNi::cxpr((VRAM_WIDTH * 2) - 1);
-        texture_color = GatherCLUT8Vector(load_texcoord_x, texcoord_y);
+        if constexpr (texture_cache)
+        {
+          const GSVectorNi load_texcoord_x = pv.texture_base_x.add32(texcoord_x.srl32<1>()) & coord_mask_x;
+          const GSVectorNi palette_shift = (texcoord_x & GSVectorNi::cxpr(1)).sll32<3>();
+          const GSVectorNi palette_indices = GatherCachedVector<false>(load_texcoord_x, texcoord_y, preserve_mask);
+          return GatherCLUTVector<0xFF>(palette_indices, palette_shift);
+        }
+        else
+        {
+          // Each index is one byte, so they can be read out of VRAM as-is, rather than loading and shifting words.
+          // ((base_x + (x / 2)) & 1023) * 2 + (x & 1) == ((base_x * 2) + x) & 2047
+          GSVectorNi load_texcoord_x = pv.texture_base_x.add32(pv.texture_base_x);
+          load_texcoord_x = load_texcoord_x.add32(texcoord_x) & GSVectorNi::cxpr((VRAM_WIDTH * 2) - 1);
+          return GatherCLUT8Vector(load_texcoord_x, texcoord_y);
+        }
       }
-      break;
 
       default:
       {
         texcoord_x = pv.texture_base_x.add32(texcoord_x);
         texcoord_x = texcoord_x & coord_mask_x;
-        texture_color = GatherVector(texcoord_x, texcoord_y);
+        return texture_cache ? GatherCachedVector<false>(texcoord_x, texcoord_y, preserve_mask) :
+                               GatherVector(texcoord_x, texcoord_y);
       }
-      break;
     }
   }
-
-  return texture_color;
+  else
+  {
+    // Hopefully optimized out when not texturing...
+    return GSVectorNi::zero();
+  }
 }
 
 template<TextureModulationMode modulation_mode, bool transparency_enable>
@@ -806,7 +862,7 @@ ShadePixel(const PixelVectors<modulation_mode != TextureModulationMode::Disabled
   StoreVector(start_x, y, color);
 }
 
-template<TextureModulationMode modulation_mode, bool transparency_enable>
+template<TextureModulationMode modulation_mode, bool transparency_enable, bool texture_cache>
 static void DrawRectangle(const GPUBackendDrawRectangleCommand* RESTRICT cmd)
 {
   static constexpr bool texture_enable = (modulation_mode != TextureModulationMode::Disabled);
@@ -850,6 +906,10 @@ static void DrawRectangle(const GPUBackendDrawRectangleCommand* RESTRICT cmd)
       sequential_texcoord_end = std::min(sequential_texcoord_end, ((VRAM_WIDTH - 4) + 1 - texture_base_x) * 4);
   }
 
+  // Can't load directly from VRAM if the texels could be in the texture cache.
+  if constexpr (texture_cache)
+    sequential_texcoord_end = 0;
+
 #ifdef CHECK_VECTOR
   BACKUP_VRAM();
 #endif
@@ -887,7 +947,7 @@ static void DrawRectangle(const GPUBackendDrawRectangleCommand* RESTRICT cmd)
             if (const u32 load_texcoord_x = (cmd->texcoord + offset_x) & 0xFFu;
                 load_texcoord_x >= sequential_texcoord_end)
             {
-              texture_color = SampleTexture(pv, texture_mode, row_texcoord_x, texcoord_y);
+              texture_color = SampleTexture<texture_cache>(pv, texture_mode, row_texcoord_x, texcoord_y, preserve_mask);
             }
             else if (texture_mode >= GPUTextureMode::Direct16Bit)
             {
@@ -921,7 +981,7 @@ static void DrawRectangle(const GPUBackendDrawRectangleCommand* RESTRICT cmd)
   }
 
 #ifdef CHECK_VECTOR
-  CHECK_VRAM(GPU_SW_Rasterizer::DrawRectangleFunctions[u8(modulation_mode)][transparency_enable](cmd));
+  CHECK_VRAM(GPU_SW_Rasterizer::DrawRectangleFunctions[u8(modulation_mode)][transparency_enable][texture_cache](cmd));
 #endif
 }
 
@@ -993,7 +1053,7 @@ static void DrawLine(const GPUBackendDrawCommand* RESTRICT cmd, const GPUBackend
       const u8 g = shading_enable ? unfp_rgb(curg) : p0->g;
       const u8 b = shading_enable ? unfp_rgb(curb) : p0->b;
 
-      ShadePixel<TextureModulationMode::Disabled, transparency_enable>(
+      ShadePixel<TextureModulationMode::Disabled, transparency_enable, false>(
         cmd, static_cast<u32>(x), static_cast<u32>(y) & vram_height_mask, r, g, b, 0, 0);
     }
 
@@ -1135,7 +1195,7 @@ struct TrianglePart
 
 #ifndef USE_VECTOR
 
-template<bool shading_enable, TextureModulationMode modulation_mode, bool transparency_enable>
+template<bool shading_enable, TextureModulationMode modulation_mode, bool transparency_enable, bool texture_cache>
 static void DrawSpan(const GPUBackendDrawCommand* RESTRICT cmd, s32 y, s32 x_start, s32 x_bound, UVStepper uv,
                      const UVSteps& RESTRICT uvstep, RGBStepper rgb, const RGBSteps& RESTRICT rgbstep)
 {
@@ -1166,8 +1226,8 @@ static void DrawSpan(const GPUBackendDrawCommand* RESTRICT cmd, s32 y, s32 x_sta
 
   do
   {
-    ShadePixel<modulation_mode, transparency_enable>(cmd, static_cast<u32>(current_x), static_cast<u32>(y), rgb.GetR(),
-                                                     rgb.GetG(), rgb.GetB(), uv.GetU(), uv.GetV());
+    ShadePixel<modulation_mode, transparency_enable, texture_cache>(
+      cmd, static_cast<u32>(current_x), static_cast<u32>(y), rgb.GetR(), rgb.GetG(), rgb.GetB(), uv.GetU(), uv.GetV());
 
     current_x++;
     if constexpr (texture_enable)
@@ -1177,7 +1237,7 @@ static void DrawSpan(const GPUBackendDrawCommand* RESTRICT cmd, s32 y, s32 x_sta
   } while (--width > 0);
 }
 
-template<bool shading_enable, TextureModulationMode modulation_mode, bool transparency_enable>
+template<bool shading_enable, TextureModulationMode modulation_mode, bool transparency_enable, bool texture_cache>
 ALWAYS_INLINE_RELEASE static void DrawTrianglePart(const GPUBackendDrawCommand* RESTRICT cmd,
                                                    const TrianglePart& RESTRICT tp, const UVStepper& RESTRICT uv,
                                                    const UVSteps& RESTRICT uvstep, const RGBStepper& RESTRICT rgb,
@@ -1230,8 +1290,8 @@ ALWAYS_INLINE_RELEASE static void DrawTrianglePart(const GPUBackendDrawCommand* 
         continue;
       }
 
-      DrawSpan<shading_enable, modulation_mode, transparency_enable>(cmd, y & vram_height_mask, unfp_xy(left_x),
-                                                                     unfp_xy(right_x), luv, uvstep, lrgb, rgbstep);
+      DrawSpan<shading_enable, modulation_mode, transparency_enable, texture_cache>(
+        cmd, y & vram_height_mask, unfp_xy(left_x), unfp_xy(right_x), luv, uvstep, lrgb, rgbstep);
     } while (current_y > end_y);
   }
   else
@@ -1259,8 +1319,8 @@ ALWAYS_INLINE_RELEASE static void DrawTrianglePart(const GPUBackendDrawCommand* 
           (!cmd->interlaced_rendering ||
            cmd->active_line_lsb != ConvertToBoolUnchecked(static_cast<u32>(current_y) & 1u)))
       {
-        DrawSpan<shading_enable, modulation_mode, transparency_enable>(cmd, y & vram_height_mask, unfp_xy(left_x),
-                                                                       unfp_xy(right_x), luv, uvstep, lrgb, rgbstep);
+        DrawSpan<shading_enable, modulation_mode, transparency_enable, texture_cache>(
+          cmd, y & vram_height_mask, unfp_xy(left_x), unfp_xy(right_x), luv, uvstep, lrgb, rgbstep);
       }
 
       current_y++;
@@ -1320,7 +1380,7 @@ struct TriangleVectors : PixelVectors<texture_enable>
 };
 } // namespace
 
-template<bool shading_enable, TextureModulationMode modulation_mode, bool transparency_enable>
+template<bool shading_enable, TextureModulationMode modulation_mode, bool transparency_enable, bool texture_cache>
 ALWAYS_INLINE_RELEASE static void
 DrawSpan(const GPUBackendDrawCommand* RESTRICT cmd, s32 y, s32 x_start, s32 x_bound, UVStepper uv,
          const UVSteps& RESTRICT uvstep, RGBStepper rgb, const RGBSteps& RESTRICT rgbstep,
@@ -1401,7 +1461,7 @@ DrawSpan(const GPUBackendDrawCommand* RESTRICT cmd, s32 y, s32 x_start, s32 x_bo
     const GSVectorNi preserve_mask = wvec.lt32(GSVectorNi::zero());
     ShadePixel<modulation_mode, transparency_enable>(
       tv, transparency_mode, mask_bit_test, static_cast<u32>(current_x), static_cast<u32>(y), rg, b,
-      SampleTexture(tv, cmd->draw_mode.texture_mode, u, v), preserve_mask, dither);
+      SampleTexture<texture_cache>(tv, cmd->draw_mode.texture_mode, u, v, preserve_mask), preserve_mask, dither);
 
     current_x += PIXELS_PER_VEC;
     wvec = wvec.sub32(PIXELS_PER_VEC_VEC);
@@ -1421,7 +1481,7 @@ DrawSpan(const GPUBackendDrawCommand* RESTRICT cmd, s32 y, s32 x_start, s32 x_bo
   }
 }
 
-template<bool shading_enable, TextureModulationMode modulation_mode, bool transparency_enable>
+template<bool shading_enable, TextureModulationMode modulation_mode, bool transparency_enable, bool texture_cache>
 ALWAYS_INLINE_RELEASE static void DrawTrianglePart(const GPUBackendDrawCommand* RESTRICT cmd,
                                                    const TrianglePart& RESTRICT tp, const UVStepper& RESTRICT uv,
                                                    const UVSteps& RESTRICT uvstep, const RGBStepper& RESTRICT rgb,
@@ -1476,8 +1536,8 @@ ALWAYS_INLINE_RELEASE static void DrawTrianglePart(const GPUBackendDrawCommand* 
         continue;
       }
 
-      DrawSpan<shading_enable, modulation_mode, transparency_enable>(cmd, y & vram_height_mask, unfp_xy(left_x),
-                                                                     unfp_xy(right_x), luv, uvstep, lrgb, rgbstep, tv);
+      DrawSpan<shading_enable, modulation_mode, transparency_enable, texture_cache>(
+        cmd, y & vram_height_mask, unfp_xy(left_x), unfp_xy(right_x), luv, uvstep, lrgb, rgbstep, tv);
     } while (current_y > end_y);
   }
   else
@@ -1507,7 +1567,7 @@ ALWAYS_INLINE_RELEASE static void DrawTrianglePart(const GPUBackendDrawCommand* 
           (!cmd->interlaced_rendering ||
            cmd->active_line_lsb != ConvertToBoolUnchecked(static_cast<u32>(current_y) & 1u)))
       {
-        DrawSpan<shading_enable, modulation_mode, transparency_enable>(
+        DrawSpan<shading_enable, modulation_mode, transparency_enable, texture_cache>(
           cmd, y & vram_height_mask, unfp_xy(left_x), unfp_xy(right_x), luv, uvstep, lrgb, rgbstep, tv);
       }
 
@@ -1525,7 +1585,7 @@ ALWAYS_INLINE_RELEASE static void DrawTrianglePart(const GPUBackendDrawCommand* 
 
 #endif // USE_VECTOR
 
-template<bool shading_enable, TextureModulationMode modulation_mode, bool transparency_enable>
+template<bool shading_enable, TextureModulationMode modulation_mode, bool transparency_enable, bool texture_cache>
 static void DrawTriangle(const GPUBackendDrawCommand* RESTRICT cmd,
                          const GPUBackendDrawPolygonCommand::Vertex* RESTRICT v0,
                          const GPUBackendDrawPolygonCommand::Vertex* RESTRICT v1,
@@ -1667,32 +1727,58 @@ static void DrawTriangle(const GPUBackendDrawCommand* RESTRICT cmd,
 
   for (u32 i = 0; i < 2; i++)
   {
-    DrawTrianglePart<shading_enable, modulation_mode, transparency_enable>(cmd, triparts[i], uv, uvstep, rgb, rgbstep);
+    DrawTrianglePart<shading_enable, modulation_mode, transparency_enable, texture_cache>(cmd, triparts[i], uv, uvstep,
+                                                                                          rgb, rgbstep);
   }
 
 #ifdef CHECK_VECTOR
-  CHECK_VRAM(GPU_SW_Rasterizer::DrawTriangleFunctions[shading_enable][u8(modulation_mode)][transparency_enable](
-    cmd, orig_v0, orig_v1, orig_v2));
+  CHECK_VRAM(
+    GPU_SW_Rasterizer::DrawTriangleFunctions[shading_enable][u8(modulation_mode)][transparency_enable][texture_cache](
+      cmd, orig_v0, orig_v1, orig_v2));
 #endif
 }
 
 // clang-format off
 constinit const DrawRectangleFunctionTable DrawRectangleFunctions = {
   {
-    &DrawRectangle<TextureModulationMode::Disabled, false>,
-    &DrawRectangle<TextureModulationMode::Disabled, true>,
+    {
+      &DrawRectangle<TextureModulationMode::Disabled, false, false>,
+      &DrawRectangle<TextureModulationMode::Disabled, false, false>
+    },
+    {
+      &DrawRectangle<TextureModulationMode::Disabled, true, false>,
+      &DrawRectangle<TextureModulationMode::Disabled, true, false>
+    },
   },
   {
-    &DrawRectangle<TextureModulationMode::NoModulation, false>,
-    &DrawRectangle<TextureModulationMode::NoModulation, true>,
+    {
+      &DrawRectangle<TextureModulationMode::NoModulation, false, false>,
+      &DrawRectangle<TextureModulationMode::NoModulation, false, true>
+    },
+    {
+      &DrawRectangle<TextureModulationMode::NoModulation, true, false>,
+      &DrawRectangle<TextureModulationMode::NoModulation, true, true>
+    },
   },
   {
-    &DrawRectangle<TextureModulationMode::Modulate8Bit, false>,
-    &DrawRectangle<TextureModulationMode::Modulate8Bit, true>,
+    {
+      &DrawRectangle<TextureModulationMode::Modulate8Bit, false, false>,
+      &DrawRectangle<TextureModulationMode::Modulate8Bit, false, true>
+    },
+    {
+      &DrawRectangle<TextureModulationMode::Modulate8Bit, true, false>,
+      &DrawRectangle<TextureModulationMode::Modulate8Bit, true, true>
+    },
   },
   {
-    &DrawRectangle<TextureModulationMode::Modulate5Bit, false>,
-    &DrawRectangle<TextureModulationMode::Modulate5Bit, true>,
+    {
+      &DrawRectangle<TextureModulationMode::Modulate5Bit, false, false>,
+      &DrawRectangle<TextureModulationMode::Modulate5Bit, false, true>
+    },
+    {
+      &DrawRectangle<TextureModulationMode::Modulate5Bit, true, false>,
+      &DrawRectangle<TextureModulationMode::Modulate5Bit, true, true>
+    },
   },
 };
 
@@ -1710,38 +1796,86 @@ constinit const DrawLineFunctionTable DrawLineFunctions = {
 constinit const DrawTriangleFunctionTable DrawTriangleFunctions = {
   {
     {
-      &DrawTriangle<false, TextureModulationMode::Disabled, false>,
-      &DrawTriangle<false, TextureModulationMode::Disabled, true>
+      {
+        &DrawTriangle<false, TextureModulationMode::Disabled, false, false>,
+        &DrawTriangle<false, TextureModulationMode::Disabled, false, false>
+      },
+      {
+        &DrawTriangle<false, TextureModulationMode::Disabled, true, false>,
+        &DrawTriangle<false, TextureModulationMode::Disabled, true, false>
+      }
     },
     {
-      &DrawTriangle<false, TextureModulationMode::NoModulation, false>,
-      &DrawTriangle<false, TextureModulationMode::NoModulation, true>
+      {
+        &DrawTriangle<false, TextureModulationMode::NoModulation, false, false>,
+        &DrawTriangle<false, TextureModulationMode::NoModulation, false, true>
+      },
+      {
+        &DrawTriangle<false, TextureModulationMode::NoModulation, true, false>,
+        &DrawTriangle<false, TextureModulationMode::NoModulation, true, true>
+      }
     },
     {
-      &DrawTriangle<false, TextureModulationMode::Modulate8Bit, false>,
-      &DrawTriangle<false, TextureModulationMode::Modulate8Bit, true>
+      {
+        &DrawTriangle<false, TextureModulationMode::Modulate8Bit, false, false>,
+        &DrawTriangle<false, TextureModulationMode::Modulate8Bit, false, true>
+      },
+      {
+        &DrawTriangle<false, TextureModulationMode::Modulate8Bit, true, false>,
+        &DrawTriangle<false, TextureModulationMode::Modulate8Bit, true, true>
+      }
     },
     {
-      &DrawTriangle<false, TextureModulationMode::Modulate5Bit, false>,
-      &DrawTriangle<false, TextureModulationMode::Modulate5Bit, true>
+      {
+        &DrawTriangle<false, TextureModulationMode::Modulate5Bit, false, false>,
+        &DrawTriangle<false, TextureModulationMode::Modulate5Bit, false, true>
+      },
+      {
+        &DrawTriangle<false, TextureModulationMode::Modulate5Bit, true, false>,
+        &DrawTriangle<false, TextureModulationMode::Modulate5Bit, true, true>
+      }
     }
   },
   {
     {
-      &DrawTriangle<true, TextureModulationMode::Disabled, false>,
-      &DrawTriangle<true, TextureModulationMode::Disabled, true>
+      {
+        &DrawTriangle<true, TextureModulationMode::Disabled, false, false>,
+        &DrawTriangle<true, TextureModulationMode::Disabled, false, false>
+      },
+      {
+        &DrawTriangle<true, TextureModulationMode::Disabled, true, false>,
+        &DrawTriangle<true, TextureModulationMode::Disabled, true, false>
+      }
     },
     {
-      &DrawTriangle<true, TextureModulationMode::NoModulation, false>,
-      &DrawTriangle<true, TextureModulationMode::NoModulation, true>
+      {
+        &DrawTriangle<true, TextureModulationMode::NoModulation, false, false>,
+        &DrawTriangle<true, TextureModulationMode::NoModulation, false, true>
+      },
+      {
+        &DrawTriangle<true, TextureModulationMode::NoModulation, true, false>,
+        &DrawTriangle<true, TextureModulationMode::NoModulation, true, true>
+      }
     },
     {
-      &DrawTriangle<true, TextureModulationMode::Modulate8Bit, false>,
-      &DrawTriangle<true, TextureModulationMode::Modulate8Bit, true>
+      {
+        &DrawTriangle<true, TextureModulationMode::Modulate8Bit, false, false>,
+        &DrawTriangle<true, TextureModulationMode::Modulate8Bit, false, true>
+      },
+      {
+        &DrawTriangle<true, TextureModulationMode::Modulate8Bit, true, false>,
+        &DrawTriangle<true, TextureModulationMode::Modulate8Bit, true, true>
+      }
     },
     {
-      &DrawTriangle<true, TextureModulationMode::Modulate5Bit, false>,
-      &DrawTriangle<true, TextureModulationMode::Modulate5Bit, true>
+      {
+        &DrawTriangle<true, TextureModulationMode::Modulate5Bit, false, false>,
+        &DrawTriangle<true, TextureModulationMode::Modulate5Bit, false, true>
+      },
+      {
+        &DrawTriangle<true, TextureModulationMode::Modulate5Bit, true, false>,
+        &DrawTriangle<true, TextureModulationMode::Modulate5Bit, true, true>
+      }
     }
   }
 };

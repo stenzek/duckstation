@@ -64,12 +64,14 @@ void GPU_SW::ClearVRAM()
 {
   std::memset(g_vram, 0, GetVRAMSizeInBytes());
   std::memset(GPU_SW_Rasterizer::g_state.clut, 0, sizeof(GPU_SW_Rasterizer::g_state.clut));
+  GPU_SW_Rasterizer::ClearTextureCache();
 }
 
 void GPU_SW::LoadState(const GPUBackendLoadStateCommand* cmd)
 {
   std::memcpy(g_vram, cmd->vram_data, GetVRAMSizeInBytes());
   std::memcpy(GPU_SW_Rasterizer::g_state.clut, cmd->clut_data, sizeof(GPU_SW_Rasterizer::g_state.clut));
+  GPU_SW_Rasterizer::g_state.texture_cache = cmd->sw_texture_cache;
 }
 
 bool GPU_SW::AllocateMemorySaveState(System::MemorySaveState& mss, Error* error)
@@ -81,6 +83,7 @@ void GPU_SW::DoMemoryState(StateWrapper& sw, System::MemorySaveState& mss)
 {
   sw.DoBytes(g_vram, GetVRAMSizeInBytes());
   sw.DoBytes(GPU_SW_Rasterizer::g_state.clut, sizeof(GPU_SW_Rasterizer::g_state.clut));
+  sw.DoBytes(&GPU_SW_Rasterizer::g_state.texture_cache, sizeof(GPU_SW_Rasterizer::g_state.texture_cache));
   DebugAssert(!sw.HasError());
 }
 
@@ -95,11 +98,17 @@ void GPU_SW::FillVRAM(u32 x, u32 y, u32 width, u32 height, u32 color, bool inter
 
 void GPU_SW::UpdateVRAM(u32 x, u32 y, u32 width, u32 height, const void* data, bool set_mask, bool check_mask)
 {
+  if (g_gpu_settings.gpu_sw_texture_cache)
+    GPU_SW_Rasterizer::ClearTextureCache();
+
   GPU_SW_Rasterizer::WriteVRAM(x, y, width, height, data, set_mask, check_mask);
 }
 
 void GPU_SW::CopyVRAM(u32 src_x, u32 src_y, u32 dst_x, u32 dst_y, u32 width, u32 height, bool set_mask, bool check_mask)
 {
+  if (g_gpu_settings.gpu_sw_texture_cache)
+    GPU_SW_Rasterizer::ClearTextureCache();
+
   GPU_SW_Rasterizer::CopyVRAM(src_x, src_y, dst_x, dst_y, width, height, set_mask, check_mask);
 }
 
@@ -109,7 +118,7 @@ void GPU_SW::DrawPolygon(const GPUBackendDrawPolygonCommand* cmd)
     cmd->shading_enable,
     GPU_SW_Rasterizer::GetModulationMode(cmd->texture_enable, cmd->raw_texture_enable,
                                          g_gpu_settings.gpu_modulation_crop),
-    cmd->transparency_enable);
+    cmd->transparency_enable, g_gpu_settings.gpu_sw_texture_cache);
 
   DrawFunction(cmd, &cmd->vertices[0], &cmd->vertices[1], &cmd->vertices[2]);
   if (cmd->num_vertices > 3)
@@ -122,7 +131,7 @@ void GPU_SW::DrawPrecisePolygon(const GPUBackendDrawPrecisePolygonCommand* cmd)
     cmd->shading_enable,
     GPU_SW_Rasterizer::GetModulationMode(cmd->texture_enable, cmd->raw_texture_enable,
                                          g_gpu_settings.gpu_modulation_crop),
-    cmd->transparency_enable);
+    cmd->transparency_enable, g_gpu_settings.gpu_sw_texture_cache);
 
   // Need to cut out the irrelevant bits.
   // TODO: In _theory_ we could use the fixed-point parts here.
@@ -156,7 +165,7 @@ void GPU_SW::DrawSprite(const GPUBackendDrawRectangleCommand* cmd)
   const GPU_SW_Rasterizer::DrawRectangleFunction DrawFunction = GPU_SW_Rasterizer::GetDrawRectangleFunction(
     GPU_SW_Rasterizer::GetModulationMode(cmd->texture_enable, cmd->raw_texture_enable,
                                          g_gpu_settings.gpu_modulation_crop),
-    cmd->transparency_enable);
+    cmd->transparency_enable, g_gpu_settings.gpu_sw_texture_cache);
 
   DrawFunction(cmd);
 }
@@ -195,8 +204,10 @@ void GPU_SW::DrawingAreaChanged()
   // GPU_SW_Rasterizer::g_state.drawing_area set by base class.
 }
 
-void GPU_SW::ClearCache()
+void GPU_SW::ClearCache(bool software_only)
 {
+  if (g_gpu_settings.gpu_sw_texture_cache)
+    GPU_SW_Rasterizer::ClearTextureCache();
 }
 
 void GPU_SW::OnBufferSwapped()

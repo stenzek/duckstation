@@ -78,7 +78,7 @@ public:
   void UpdateVRAM(u32 x, u32 y, u32 width, u32 height, const void* data, bool set_mask, bool check_mask) override;
   void CopyVRAM(u32 src_x, u32 src_y, u32 dst_x, u32 dst_y, u32 width, u32 height, bool set_mask,
                 bool check_mask) override;
-  void ClearCache() override;
+  void ClearCache(bool software_only) override;
   void OnBufferSwapped() override;
 
   void DrawPolygon(const GPUBackendDrawPolygonCommand* cmd) override;

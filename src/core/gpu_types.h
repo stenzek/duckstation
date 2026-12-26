@@ -7,6 +7,8 @@
 #include "common/bitutils.h"
 #include "common/types.h"
 
+#include <array>
+
 enum : u32
 {
   VRAM_WIDTH = 1024,
@@ -28,6 +30,7 @@ enum : u32
   TEXTURE_PAGE_WIDTH = 256,
   TEXTURE_PAGE_HEIGHT = 256,
   GPU_CLUT_SIZE = 256,
+  GPU_TEXTURE_CACHE_LINES = 256,
 
   // In interlaced modes, we can exceed the 512 height of VRAM, up to 576 in PAL games.
   GPU_MAX_DISPLAY_WIDTH = 720,
@@ -254,6 +257,16 @@ union GPUDrawModeReg
 
   /// Returns true if the texture mode requires a palette.
   ALWAYS_INLINE bool IsUsingPalette() const { return (bits & (2 << 7)) == 0; }
+};
+
+/// The GPU's 2KB texture cache. Each line holds four horizontally adjacent pixels from VRAM, and its tag is their
+/// VRAM offset / 4 with the valid bit set. A zeroed cache is empty.
+struct GPUTextureCacheLines
+{
+  static constexpr u32 TAG_VALID_BIT = 0x80000000u;
+
+  std::array<u32, GPU_TEXTURE_CACHE_LINES> tags;
+  std::array<u16, GPU_TEXTURE_CACHE_LINES * 4> pixels;
 };
 
 union GPUTexturePaletteReg

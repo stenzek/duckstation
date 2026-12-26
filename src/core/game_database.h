@@ -74,6 +74,7 @@ enum class Trait : u32
   FilterFramebufferUploads,
   ForceMidFrameScanout,
   ResetSPUOnGameStart,
+  ForceSoftwareTextureCache,
 
   MaxCount
 };

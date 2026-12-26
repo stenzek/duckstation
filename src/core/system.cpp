@@ -3077,7 +3077,7 @@ System::MemorySaveState& System::GetFirstRunaheadSaveState()
 size_t System::GetMaxGPUMemoryStateSize()
 {
   const bool vram_2mb = IsValid() ? GPU::Is2MBVRAMEnabled() : (g_settings.gpu_vram_size != GPUVRAMSize::Default);
-  return (vram_2mb ? VRAM_2MB_SIZE : VRAM_1MB_SIZE) + (sizeof(u16) * GPU_CLUT_SIZE) +
+  return (vram_2mb ? VRAM_2MB_SIZE : VRAM_1MB_SIZE) + (sizeof(u16) * GPU_CLUT_SIZE) + sizeof(GPUTextureCacheLines) +
          (g_settings.gpu_texture_cache ? GPUTextureCache::MAX_SAVE_STATE_DATA_SIZE : 0);
 }
 
@@ -5397,6 +5397,7 @@ void System::CheckForSettingsChanges(const Settings& old_settings)
              g_settings.gpu_downsample_scale != old_settings.gpu_downsample_scale ||
              g_settings.gpu_wireframe_mode != old_settings.gpu_wireframe_mode ||
              g_settings.gpu_modulation_crop != old_settings.gpu_modulation_crop ||
+             g_settings.gpu_sw_texture_cache != old_settings.gpu_sw_texture_cache ||
              g_settings.gpu_texture_cache != old_settings.gpu_texture_cache ||
              g_settings.display_deinterlacing_mode != old_settings.display_deinterlacing_mode ||
              g_settings.display_24bit_deblocking != old_settings.display_24bit_deblocking ||
@@ -5833,6 +5834,8 @@ void System::WarnAboutUnsafeSettings()
       append(TRANSLATE_SV("System", "PGXP disabled."));
     if (g_settings.gpu_modulation_crop)
       append(TRANSLATE_SV("System", "Texture modulation cropping disabled."));
+    if (g_settings.gpu_sw_texture_cache)
+      append(TRANSLATE_SV("System", "Software renderer texture cache disabled."));
     if (g_settings.gpu_texture_cache)
       append(TRANSLATE_SV("System", "GPU texture cache disabled."));
     if (g_settings.display_24bit_deblocking)

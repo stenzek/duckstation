@@ -5526,6 +5526,11 @@ void FullscreenUI::DrawGraphicsSettingsPage()
                               "split-screen effects in some games, but causes tearing in others."),
                     Settings::GPU_SECTION_NAME, "MidFrameScanout", false);
 
+  DrawToggleSetting(bsi, FSUI_ICONVSTR(ICON_FA_MEMORY, "Software Renderer Texture Cache"),
+                    FSUI_VSTR("Emulates the console GPU's texture cache in the software renderer. Fixes games which "
+                              "sample the framebuffer while drawing to it, but reduces performance."),
+                    Settings::GPU_SECTION_NAME, "EnableSoftwareTextureCache", false);
+
   if (is_hardware)
   {
     DrawEnumSetting(bsi, FSUI_ICONVSTR(ICON_FA_GRIP_LINES_VERTICAL, "Line Detection"),

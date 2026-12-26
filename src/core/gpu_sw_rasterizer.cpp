@@ -65,6 +65,11 @@ void GPU_SW_Rasterizer::UpdateCLUT(GPUTexturePaletteReg reg, bool clut_is_8bit)
   }
 }
 
+void GPU_SW_Rasterizer::ClearTextureCache()
+{
+  g_state.texture_cache = {};
+}
+
 // Default scalar implementation definitions.
 namespace GPU_SW_Rasterizer::Scalar {
 namespace {

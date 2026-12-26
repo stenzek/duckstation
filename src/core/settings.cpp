@@ -495,6 +495,7 @@ void Settings::Serialize(SettingsAccessor& intf)
   BOOL_SETTING(gpu_widescreen_hack, GPU_SECTION_NAME, "WidescreenHack", false);
   gpu_widescreen_rendering = gpu_widescreen_hack;
   BOOL_SETTING(gpu_modulation_crop, GPU_SECTION_NAME, "EnableModulationCrop", false);
+  BOOL_SETTING(gpu_sw_texture_cache, GPU_SECTION_NAME, "EnableSoftwareTextureCache", false);
   BOOL_SETTING(gpu_texture_cache, GPU_SECTION_NAME, "EnableTextureCache", false);
   BOOL_SETTING(display_24bit_deblocking, GPU_SECTION_NAME, "Deblocking24Bit", false);
   BOOL_SETTING(display_24bit_chroma_smoothing, GPU_SECTION_NAME, "ChromaSmoothing24Bit", false);
@@ -1008,6 +1009,7 @@ void Settings::ApplySettingRestrictions()
     gpu_widescreen_rendering = false;
     gpu_widescreen_hack = false;
     gpu_modulation_crop = false;
+    gpu_sw_texture_cache = false;
     gpu_texture_cache = false;
     gpu_pgxp_enable = false;
     display_deinterlacing_mode = DisplayDeinterlacingMode::Adaptive;
