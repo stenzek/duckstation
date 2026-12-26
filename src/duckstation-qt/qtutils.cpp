@@ -529,6 +529,11 @@ QMenu* QtUtils::NewPopupMenu(QWidget* parent, bool delete_on_close /*= true*/)
   return menu;
 }
 
+void QtUtils::PopupMenuBelowWidget(QMenu* menu, const QWidget* widget)
+{
+  menu->popup(widget->mapToGlobal(QPoint(0, widget->height())));
+}
+
 void QtUtils::SetLabelPixmapPathOrURL(QLabel* label, std::string_view path_or_url, bool ignore_if_invalid)
 {
   // Bump the generation so any loads still in flight for this label are discarded.

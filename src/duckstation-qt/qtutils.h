@@ -182,6 +182,9 @@ void StyleChildMenus(QWidget* widget);
 /// Creates a new popup menu, styled for the current theme.
 QMenu* NewPopupMenu(QWidget* parent, bool delete_on_close = true);
 
+/// Opens a popup menu directly below the specified widget, usually the button that was clicked.
+void PopupMenuBelowWidget(QMenu* menu, const QWidget* widget);
+
 /// Helper function to load a QPixmap from a path or URL.
 void SetLabelPixmapPathOrURL(QLabel* label, std::string_view path_or_url, bool ignore_if_invalid);
 
