@@ -1049,6 +1049,56 @@ TEST_F(GPUFrontend, UpperVRAMIsGatedBySettingAndGP1_09)
   EXPECT_EQ(ReadVRAMPixelThroughGPUREAD(5, 1000), 0x1234u);
 }
 
+// Colors 0-15 and 16-255 are reloaded separately, and only when they came from a different CLUT.
+TEST_F(GPUFrontend, CLUTColorsAreTrackedSeparately)
+{
+  static constexpr u32 MODE_4BPP = 0, MODE_8BPP = 1, MODE_15BPP = 2;
+  static constexpr u16 CLUT_A = 480 << 6, CLUT_B = 481 << 6;
+  struct Step
+  {
+    u32 mode;
+    u16 clut;
+    bool clear_cache;
+    bool loads_lower;
+    bool loads_upper;
+  };
+  static constexpr Step steps[] = {
+    {MODE_8BPP, CLUT_A, true, true, true},   {MODE_4BPP, CLUT_A, false, false, false},
+    {MODE_4BPP, CLUT_B, false, true, false}, {MODE_15BPP, CLUT_A, false, false, false},
+    {MODE_8BPP, CLUT_A, false, true, false}, {MODE_8BPP, CLUT_A, false, false, false},
+    {MODE_4BPP, CLUT_B, false, true, false}, {MODE_8BPP, CLUT_B, false, true, true},
+    {MODE_4BPP, CLUT_B, true, true, false},  {MODE_8BPP, CLUT_B, false, true, true},
+  };
+
+  u16 expected_lower = 0;
+  u16 expected_upper = 0;
+  for (u32 i = 0; i < std::size(steps); i++)
+  {
+    SCOPED_TRACE(i);
+    const Step& step = steps[i];
+
+    // Both CLUTs change before every draw, so the loaded colors identify the CLUT and the draw that loaded them.
+    for (const u16 clut : {CLUT_A, CLUT_B})
+      std::fill_n(&g_vram[(clut >> 6) * VRAM_WIDTH], GPU_CLUT_SIZE, static_cast<u16>(clut + i));
+    if (step.loads_lower)
+      expected_lower = static_cast<u16>(step.clut + i);
+    if (step.loads_upper)
+      expected_upper = static_cast<u16>(step.clut + i);
+
+    if (step.clear_cache)
+      GPU::WriteRegister(0, 0x01000000);
+    GPU::WriteRegister(0, 0xE1000000 | (step.mode << 7));
+    for (const u32 word : {0x64808080u, 0u, ZeroExtend32(step.clut) << 16, 0x00010001u})
+      GPU::WriteRegister(0, word);
+    RunGPUTicks(2048);
+
+    EXPECT_TRUE(
+      std::ranges::all_of(&g_gpu_clut[0], &g_gpu_clut[16], [&](u16 color) { return color == expected_lower; }));
+    EXPECT_TRUE(std::ranges::all_of(&g_gpu_clut[16], &g_gpu_clut[GPU_CLUT_SIZE],
+                                    [&](u16 color) { return color == expected_upper; }));
+  }
+}
+
 TEST(GPUDisplay, FineCropUsesOriginalSourceScale)
 {
   GSVector4i source, display, draw;

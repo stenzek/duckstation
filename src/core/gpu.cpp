@@ -404,9 +404,9 @@ struct Locals
   u8 last_gpu_busy_pct = 0;
 
   // These are the bits from the palette register, but zero extended to 32-bit, so we can have an "invalid" value.
-  // If an extra byte is ever not needed here for padding, the 8-bit flag could be packed into the MSB of this value.
-  bool current_clut_is_8bit = false;
+  // Colors 0-15 and 16-255 are tracked separately.
   u32 current_clut_reg_bits = {};
+  u32 current_clut_upper_reg_bits = {};
 
   /// GPUREAD value for non-VRAM-reads.
   u32 GPUREAD_latch = 0;
@@ -882,7 +882,18 @@ bool GPU::DoState(StateWrapper& sw)
   else
   {
     sw.Do(&s_locals.current_clut_reg_bits);
-    sw.Do(&s_locals.current_clut_is_8bit);
+    if (sw.GetVersion() < 112) [[unlikely]]
+    {
+      // Colors 16-255 were only tracked when they came from the same CLUT as colors 0-15.
+      bool current_clut_is_8bit = false;
+      sw.Do(&current_clut_is_8bit);
+      s_locals.current_clut_upper_reg_bits =
+        current_clut_is_8bit ? s_locals.current_clut_reg_bits : std::numeric_limits<u32>::max();
+    }
+    else
+    {
+      sw.Do(&s_locals.current_clut_upper_reg_bits);
+    }
 
     // I hate this extra copy... because I'm a moron and put it in the middle of the state data.
     sw.DoArray(sw.IsReading() ? load_clut_data : g_gpu_clut, std::size(g_gpu_clut));
@@ -2607,14 +2618,15 @@ void GPU::UpdateCLUTIfNeeded(GPUTextureMode texmode, GPUTexturePaletteReg clut)
   if (texmode >= GPUTextureMode::Direct16Bit)
     return;
 
-  const bool needs_8bit = (texmode == GPUTextureMode::Palette8Bit);
-  if ((clut.bits != s_locals.current_clut_reg_bits) ||
-      BoolToUInt8(needs_8bit) > BoolToUInt8(s_locals.current_clut_is_8bit))
+  // 8-bit draws only reload colors 0-15 if colors 16-255 are still from the same CLUT.
+  const bool needs_8bit = (texmode == GPUTextureMode::Palette8Bit && clut.bits != s_locals.current_clut_upper_reg_bits);
+  if (needs_8bit || clut.bits != s_locals.current_clut_reg_bits)
   {
     DEBUG_LOG("Reloading CLUT from {},{}, {}", clut.GetXBase(), clut.GetYBase(), needs_8bit ? "8-bit" : "4-bit");
     AddCommandTicks(needs_8bit ? 256 : 16);
     s_locals.current_clut_reg_bits = clut.bits;
-    s_locals.current_clut_is_8bit = needs_8bit;
+    if (needs_8bit)
+      s_locals.current_clut_upper_reg_bits = clut.bits;
 
     GPUBackendUpdateCLUTCommand* cmd = GPUBackend::NewUpdateCLUTCommand();
     cmd->reg.bits = clut.bits;
@@ -2627,7 +2639,7 @@ void GPU::InvalidateCLUT()
 {
   s_locals.current_clut_reg_bits =
     std::numeric_limits<decltype(s_locals.current_clut_reg_bits)>::max(); // will never match
-  s_locals.current_clut_is_8bit = false;
+  s_locals.current_clut_upper_reg_bits = s_locals.current_clut_reg_bits;
 }
 
 void GPU::SetClampedDrawingArea()
@@ -4680,7 +4692,8 @@ void GPU::DrawDebugStateWindow(float scale)
     if (s_locals.current_clut_reg_bits != std::numeric_limits<u32>::max())
     {
       const GPUTexturePaletteReg palette = DecodeTexturePalette(Truncate16(s_locals.current_clut_reg_bits));
-      ImGui::Text("(%u, %u) %u-bit", palette.GetXBase(), palette.GetYBase(), s_locals.current_clut_is_8bit ? 8 : 4);
+      ImGui::Text("(%u, %u) %u-bit", palette.GetXBase(), palette.GetYBase(),
+                  (s_locals.current_clut_upper_reg_bits == s_locals.current_clut_reg_bits) ? 8 : 4);
     }
     else
     {
