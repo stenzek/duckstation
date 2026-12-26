@@ -2622,7 +2622,7 @@ void GPU::UpdateCLUTIfNeeded(GPUTextureMode texmode, GPUTexturePaletteReg clut)
   if (needs_8bit || clut.bits != s_locals.current_clut_reg_bits)
   {
     DEBUG_LOG("Reloading CLUT from {},{}, {}", clut.GetXBase(), clut.GetYBase(), needs_8bit ? "8-bit" : "4-bit");
-    AddCommandTicks(needs_8bit ? 256 : 16);
+    AddCommandTicks(needs_8bit ? 275 : 25); // Measured on the v2 GPU.
     s_locals.current_clut_reg_bits = clut.bits;
     if (needs_8bit)
       s_locals.current_clut_upper_reg_bits = clut.bits;
