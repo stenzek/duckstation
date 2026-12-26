@@ -883,11 +883,14 @@ CPU::CodeCache::Block* CPU::CodeCache::CreateCachedInterpreterBlock(u32 pc)
 {
   BlockMetadata metadata = {};
   bool was_failed_instruction_fetch;
-  if (!ReadBlockInstructions(pc, &s_locals.block_instructions, &metadata, &was_failed_instruction_fetch) &&
-      was_failed_instruction_fetch)
+  if (!ReadBlockInstructions(pc, &s_locals.block_instructions, &metadata, &was_failed_instruction_fetch))
   {
     // Unreadable address, it'll raise an exception in the interpreter. Don't allocate a table for it.
-    return nullptr;
+    if (was_failed_instruction_fetch)
+      return nullptr;
+
+    // Could be a branch in a delay slot, the interpreter has to execute both. Create an empty block to fall back.
+    s_locals.block_instructions.clear();
   }
 
   // Blocks are created immediately before they're executed, so this is a good place to detect the game starting.

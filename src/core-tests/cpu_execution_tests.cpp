@@ -181,6 +181,22 @@ TEST_P(CPUExecution, UnalignedLoadAfterLoadDelayAcrossBlocks)
   }
 }
 
+TEST_P(CPUExecution, JumpInDelaySlot)
+{
+  // The second jump's delay slot is the first jump's target.
+  Program prog;
+  prog.Emit(addiu(Reg::V0, Reg::R0, 0));
+  prog.Emit(j(PROGRAM_BASE + 6 * sizeof(u32)));
+  prog.Emit(j(PROGRAM_BASE + 8 * sizeof(u32)));
+  prog.Emit(addiu(Reg::V0, Reg::V0, 1));
+  prog.Emit(nop());
+  prog.Emit(addiu(Reg::V0, Reg::V0, 2)); // First target.
+  prog.Emit(addiu(Reg::V0, Reg::V0, 4));
+  const u32 result = prog.StoreResult(Reg::V0); // Second target.
+  prog.Run();
+  EXPECT_EQ(prog.Result(result), 2u);
+}
+
 TEST_P(CPUExecution, BPCWriteEnablesBreakpoint)
 {
   // Nothing matches until BPC is written, which has to be noticed without another debug register write.
