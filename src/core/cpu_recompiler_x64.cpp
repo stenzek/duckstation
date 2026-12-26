@@ -1273,7 +1273,7 @@ void CPU::X64Recompiler::Compile_bxx(CompileFlags cf, BranchCondition cond)
 
   RestoreHostState();
   if (!cf.delay_slot_swapped)
-    CompileBranchDelaySlot();
+    CompileBranchDelaySlotWithTarget(taken_pc);
 
   EndBlock(taken_pc, true);
 }

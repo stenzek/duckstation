@@ -598,6 +598,10 @@ bool CPU::Recompiler::Recompiler::TrySwapDelaySlot(Reg rs, Reg rt, Reg rd)
 
           case CopCommonInstruction::mtcn: // MTC0
           case CopCommonInstruction::ctcn: // CTC0
+            // MTC0 can leave the block early, so the branch has to be evaluated first.
+            if (next_instruction->op == InstructionOp::cop0)
+              goto is_unsafe;
+
             if (rd != Reg::zero && rd == opcode_rt)
               goto is_unsafe;
             break;
@@ -1512,6 +1516,20 @@ void CPU::Recompiler::Recompiler::CompileBranchDelaySlot(bool dirty_pc /* = true
   m_current_instruction_branch_delay_slot = false;
 }
 
+void CPU::Recompiler::Recompiler::CompileBranchDelaySlotWithTarget(u32 newpc)
+{
+  // MTC0 and RFE can leave the block early, so the target needs to be stored first, same as register jumps.
+  const bool store_pc = ((inst + 1)->op == InstructionOp::cop0);
+  if (store_pc)
+    StoreConstantToCPUPointer(newpc, &g_state.pc);
+
+  CompileBranchDelaySlot(!store_pc);
+
+  // Already stored, so EndBlock() doesn't need to do it again.
+  if (store_pc)
+    m_compiler_pc = newpc;
+}
+
 void CPU::Recompiler::Recompiler::CompileTemplate(void (Recompiler::*const_func)(CompileFlags),
                                                   void (Recompiler::*func)(CompileFlags), const void* pgxp_cpu_func,
                                                   u32 tflags)
@@ -1944,7 +1962,7 @@ void CPU::Recompiler::Recompiler::Compile_j()
 
   // TODO: Delay slot swap.
   // We could also move the cycle commit back.
-  CompileBranchDelaySlot();
+  CompileBranchDelaySlotWithTarget(newpc);
   EndBlock(newpc, true);
 }
 
@@ -1959,7 +1977,7 @@ void CPU::Recompiler::Recompiler::Compile_jr_const(CompileFlags cf)
     return;
   }
 
-  CompileBranchDelaySlot();
+  CompileBranchDelaySlotWithTarget(newpc);
   EndBlock(newpc, true);
 }
 
@@ -1967,7 +1985,7 @@ void CPU::Recompiler::Recompiler::Compile_jal()
 {
   const u32 newpc = (m_compiler_pc & UINT32_C(0xF0000000)) | (inst->j.target << 2);
   SetConstantReg(Reg::ra, GetBranchReturnAddress({}));
-  CompileBranchDelaySlot();
+  CompileBranchDelaySlotWithTarget(newpc);
   EndBlock(newpc, true);
 }
 
@@ -1985,7 +2003,7 @@ void CPU::Recompiler::Recompiler::Compile_jalr_const(CompileFlags cf)
     return;
   }
 
-  CompileBranchDelaySlot();
+  CompileBranchDelaySlotWithTarget(newpc);
   EndBlock(newpc, true);
 }
 
@@ -2023,13 +2041,13 @@ void CPU::Recompiler::Recompiler::Compile_b_const(CompileFlags cf)
 
   const s32 rs = GetConstantRegS32(cf.MipsS());
   const bool taken = bgez ? (rs >= 0) : (rs < 0);
-  const u32 taken_pc = GetConditionalBranchTarget(cf);
+  const u32 newpc = taken ? GetConditionalBranchTarget(cf) : GetBranchReturnAddress(cf);
 
   if (link)
     SetConstantReg(Reg::ra, GetBranchReturnAddress(cf));
 
-  CompileBranchDelaySlot();
-  EndBlock(taken ? taken_pc : m_compiler_pc, true);
+  CompileBranchDelaySlotWithTarget(newpc);
+  EndBlock(newpc, true);
 }
 
 void CPU::Recompiler::Recompiler::Compile_b(CompileFlags cf)
@@ -2120,9 +2138,9 @@ void CPU::Recompiler::Recompiler::Compile_bxx_const(CompileFlags cf, BranchCondi
       return;
   }
 
-  const u32 taken_pc = GetConditionalBranchTarget(cf);
-  CompileBranchDelaySlot();
-  EndBlock(taken ? taken_pc : m_compiler_pc, true);
+  const u32 newpc = taken ? GetConditionalBranchTarget(cf) : GetBranchReturnAddress(cf);
+  CompileBranchDelaySlotWithTarget(newpc);
+  EndBlock(newpc, true);
 }
 
 void CPU::Recompiler::Recompiler::Compile_sll_const(CompileFlags cf)

@@ -338,6 +338,7 @@ protected:
 
   void CompileInstruction();
   void CompileBranchDelaySlot(bool dirty_pc = true);
+  void CompileBranchDelaySlotWithTarget(u32 newpc);
 
   void CompileTemplate(void (Recompiler::*const_func)(CompileFlags), void (Recompiler::*func)(CompileFlags),
                        const void* pgxp_cpu_func, u32 tflags);

@@ -655,6 +655,85 @@ TEST_P(CPUExecution, PCSXCommandGetRandom)
   EXPECT_NE(second, first);
 }
 
+TEST_P(CPUExecution, COP0WriteInDelaySlotKeepsBranchTarget)
+{
+  // Enables a data breakpoint which never matches, or a pending software interrupt. Both leave the block early.
+  static constexpr u32 dcic = (1u << 31) | (1u << 29) | (1u << 26) | (1u << 25) | (1u << 23);
+  static constexpr u32 irq = 0x100u;
+
+  // The branch is the instruction after the one at PROGRAM_BASE + 32, and skips the instruction after the delay slot.
+  static constexpr u32 target = PROGRAM_BASE + 48;
+  static constexpr struct
+  {
+    const char* name;
+    u32 bits;
+    bool taken;
+  } branches[] = {
+    {"j", j(target), true},
+    {"jr", jr(Reg::T2), true},
+    {"beq constant", beq(Reg::R0, Reg::R0, 8), true},
+    {"bne constant", bne(Reg::R0, Reg::R0, 8), false},
+    {"beq", beq(Reg::T1, Reg::R0, 8), true},
+    {"bne", bne(Reg::T1, Reg::R0, 8), false},
+  };
+
+  // Interrupts store EPC and exit.
+  const std::array handler = {mfc0(Reg::K0, 14),
+                              lui(Reg::K1, static_cast<u16>(RAM_TEST_ADDR >> 16)),
+                              sw(Reg::K0, 4, Reg::K1),
+                              lui(Reg::AT, static_cast<u16>(ADDR_EXIT >> 16)),
+                              sb(Reg::R0, static_cast<s16>(ADDR_EXIT), Reg::AT),
+                              nop()};
+  std::memcpy(&g_bus.ram[0x80], handler.data(), sizeof(handler));
+  CPU::g_state.cop0_regs.BDA = RAM_TEST_ADDR + 0x1000;
+  CPU::g_state.cop0_regs.BDAM = 0xFFFFFFFFu;
+
+  for (const auto& branch : branches)
+  {
+    for (const bool interrupt : {false, true})
+    {
+      SCOPED_TRACE(::testing::Message() << branch.name << (interrupt ? " SR" : " DCIC"));
+      CPU::g_state.cop0_regs.sr.bits = 0;
+      CPU::g_state.cop0_regs.cause.bits = interrupt ? irq : 0u;
+      std::memset(&g_bus.ram[RAM_TEST_ADDR & g_bus.ram_mask], 0, sizeof(u32) * 2);
+      std::memset(&g_bus.ram[RESULTS_BASE & g_bus.ram_mask], 0, sizeof(u32));
+
+      Program prog;
+      prog.LoadImmediate(Reg::T0, interrupt ? (irq | 1u) : dcic);
+      prog.LoadImmediate(Reg::T2, target);
+      prog.LoadImmediate(Reg::T3, RAM_TEST_ADDR);
+      prog.Emit(lw(Reg::T1, 0, Reg::T3));
+      prog.Emit(addiu(Reg::A0, Reg::R0, 0));
+      prog.Emit(branch.bits);
+      prog.Emit(mtc0(Reg::T0, interrupt ? 12 : 7));
+      prog.Emit(ori(Reg::A0, Reg::A0, 1));
+      prog.Emit(ori(Reg::A0, Reg::A0, 2));
+      prog.Emit(mtc0(Reg::R0, 7));
+      const u32 path = prog.StoreResult(Reg::A0);
+      prog.Run();
+
+      if (interrupt)
+      {
+        // The interpreter executes one more instruction before the interrupt.
+        const u32 next_pc = branch.taken ? target : (target - 4);
+        const u32 delay = (GetParam() == CPUExecutionMode::Interpreter) ? 4 : 0;
+        EXPECT_EQ(Program::ReadRAM(RAM_TEST_ADDR + 4), next_pc + delay);
+      }
+      else
+      {
+        // Changing dispatcher exits execution, resume until the program is finished.
+        for (u32 attempt = 0; attempt < 2 && prog.Result(path) == 0; attempt++)
+          CPU::Execute();
+
+        EXPECT_EQ(prog.Result(path), branch.taken ? 2u : 3u);
+      }
+    }
+  }
+
+  CPU::g_state.cop0_regs.sr.bits = 0;
+  CPU::g_state.cop0_regs.cause.bits = 0;
+}
+
 INSTANTIATE_TEST_SUITE_P(ExecutionModes, CPUExecution, ::testing::ValuesIn(EXECUTION_MODES), GetExecutionModeTestName);
 
 TEST_P(CPUCop0Breakpoints, AddressEnablesAndTrapControl)
