@@ -1,5 +1,5 @@
-// SPDX-FileCopyrightText: 2019-2025 Connor McLaughlin <stenzek@gmail.com>
-// SPDX-License-Identifier: CC-BY-NC-ND-4.0
+// SPDX-FileCopyrightText: 2019-2026 Connor McLaughlin <stenzek@gmail.com>
+// SPDX-License-Identifier: PolyForm-Strict-1.0.0
 
 #pragma once
 
@@ -76,5 +76,4 @@ private:
   bool m_switch_on_left = false;
 
   QPropertyAnimation m_offset_animation;
-  QPropertyAnimation m_background_animation;
 };

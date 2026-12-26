@@ -1,5 +1,5 @@
-// SPDX-FileCopyrightText: 2019-2025 Connor McLaughlin <stenzek@gmail.com>
-// SPDX-License-Identifier: CC-BY-NC-ND-4.0
+// SPDX-FileCopyrightText: 2019-2026 Connor McLaughlin <stenzek@gmail.com>
+// SPDX-License-Identifier: PolyForm-Strict-1.0.0
 
 #include "togglebutton.h"
 
@@ -51,7 +51,8 @@ void ToggleButton::setCheckState(Qt::CheckState state)
   if (m_tristate)
   {
     // prevent checkStateSet() from doing anything
-    blockSignals(true);
+    const bool was_checked = isChecked();
+    const bool was_blocked = blockSignals(true);
 
     if (state != Qt::PartiallyChecked)
     {
@@ -64,14 +65,15 @@ void ToggleButton::setCheckState(Qt::CheckState state)
       m_partially_checked = true;
     }
 
-    blockSignals(false);
-    emit checkStateChanged(state);
+    blockSignals(was_blocked);
     animateToggle(state);
+    if (isChecked() != was_checked)
+      emit toggled(isChecked());
+    emit checkStateChanged(state);
   }
   else
   {
     setChecked(state != Qt::Unchecked);
-    animateToggle(state);
   }
 
   update();
@@ -231,7 +233,7 @@ void ToggleButton::paintEvent(QPaintEvent* event)
   // Draw thumb
   constexpr int thumb_margin = 2;
   const int thumb_size = track_height - (thumb_margin * 2);
-  const int thumb_x = switch_rect.x() + m_offset + thumb_margin;
+  const int thumb_x = switch_rect.x() + m_offset + track_margin + thumb_margin;
   const int thumb_y = switch_rect.y() + track_margin + thumb_margin;
 
   QPainterPath thumbPath;
@@ -271,11 +273,14 @@ void ToggleButton::checkStateSet()
 {
   QAbstractButton::checkStateSet();
   const Qt::CheckState new_state = isChecked() ? Qt::Checked : Qt::Unchecked;
+
+  // isChecked() has already changed by this point, so the comparison below only catches leaving the partial state.
+  animateToggle(new_state);
+
   if (checkState() != new_state)
   {
     m_partially_checked = false;
     emit checkStateChanged(new_state);
-    animateToggle(new_state);
   }
 }
 
@@ -315,7 +320,10 @@ void ToggleButton::keyPressEvent(QKeyEvent* event)
 {
   if (event->key() == Qt::Key_Space || event->key() == Qt::Key_Return)
   {
-    nextCheckState();
+    // Holding the key down shouldn't keep toggling the state.
+    if (!event->isAutoRepeat())
+      nextCheckState();
+
     event->accept();
   }
   else
