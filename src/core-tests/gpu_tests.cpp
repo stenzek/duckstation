@@ -1085,6 +1085,8 @@ TEST_F(GPUFrontend, CLUTColorsAreTrackedSeparately)
     if (step.loads_upper)
       expected_upper = static_cast<u16>(step.clut + i);
 
+    // Resetting the command buffer doesn't flush the CLUT.
+    GPU::WriteRegister(4, 0x01000000);
     if (step.clear_cache)
       GPU::WriteRegister(0, 0x01000000);
     GPU::WriteRegister(0, 0xE1000000 | (step.mode << 7));

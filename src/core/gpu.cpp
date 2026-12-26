@@ -2365,7 +2365,6 @@ void GPU::WriteGP1(u32 value)
       s_locals.pending_command_ticks = 0;
       s_locals.dreq_hold_ticks = 0;
       s_locals.command_tick_event.Deactivate();
-      InvalidateCLUT();
       UpdateDMARequest();
       UpdateGPUIdle();
     }
