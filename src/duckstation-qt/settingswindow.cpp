@@ -69,6 +69,7 @@ SettingsWindow::SettingsWindow(const GameList::Entry* entry, std::unique_ptr<INI
     m_hash(entry->hash)
 {
   m_ui.setupUi(this);
+  m_ui.settingsCategory->setIconSize(QSize(24, 24)); // more pages than global settings, avoid scrolling
   setAttribute(Qt::WA_DeleteOnClose);
 
   if (const QIcon icon = g_main_window->getIconForGame(QString::fromStdString(entry->path)); !icon.isNull())
