@@ -967,6 +967,9 @@ bool GPU::DoState(StateWrapper& sw)
     // The restored line counter is already within the field, so pass 0 to skip the NTSC/PAL switch wrap.
     UpdateCRTCConfig(old_vram_width, old_vram_height, 0);
     UpdateCommandTickEvent();
+
+    // States are saved after the frame is done, so a deferred one is from before the load.
+    s_locals.frame_done_event.Deactivate();
   }
   else // if not memory state
   {
@@ -1021,6 +1024,7 @@ void GPU::DoMemoryState(StateWrapper& sw, System::MemorySaveState& mss)
     UpdateDMARequest();
     UpdateCRTCConfig();
     UpdateCommandTickEvent();
+    s_locals.frame_done_event.Deactivate();
   }
 
   // Push to thread.
