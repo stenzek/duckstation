@@ -2530,7 +2530,7 @@ void CPU::RISCV64Recompiler::Compile_mtc0(CompileFlags cf)
     rvAsm->LW(RARG1, PTR(&g_state.cop0_regs.sr.bits));
     TestInterrupts(RARG1);
   }
-  else if (reg == Cop0Reg::DCIC || reg == Cop0Reg::BPCM)
+  else if (reg == Cop0Reg::DCIC || reg == Cop0Reg::BPC || reg == Cop0Reg::BPCM)
   {
     // need to check whether we're switching to debug mode
     Flush(FLUSH_FOR_C_CALL);

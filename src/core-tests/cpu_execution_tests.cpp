@@ -181,6 +181,37 @@ TEST_P(CPUExecution, UnalignedLoadAfterLoadDelayAcrossBlocks)
   }
 }
 
+TEST_P(CPUExecution, BPCWriteEnablesBreakpoint)
+{
+  // Nothing matches until BPC is written, which has to be noticed without another debug register write.
+  static constexpr u32 target = PROGRAM_BASE + 20;
+  const std::array handler = {lui(Reg::AT, static_cast<u16>(ADDR_EXIT >> 16)),
+                              sb(Reg::R0, static_cast<s16>(ADDR_EXIT), Reg::AT), nop()};
+  std::memcpy(&g_bus.ram[0x40], handler.data(), sizeof(handler));
+  CPU::g_state.cop0_regs.sr.bits = 0;
+  CPU::g_state.cop0_regs.cause.bits = 0;
+  CPU::g_state.cop0_regs.dcic.bits = (1u << 23) | (1u << 24) | (1u << 29) | (1u << 31);
+  CPU::g_state.cop0_regs.EPC = 0;
+  CPU::g_state.cop0_regs.BPC = 0x81000000u;
+  CPU::g_state.cop0_regs.BPCM = 0xFFFFFFFFu;
+  CPU::UpdateDebugDispatcherFlag();
+
+  Program prog;
+  prog.LoadImmediate(Reg::T0, target);
+  prog.Emit(mtc0(Reg::T0, 3));
+  prog.Emit(nop());
+  prog.Emit(nop());
+  prog.Run();
+  // Enabling the debug dispatcher exits execution.
+  if (CPU::g_state.cop0_regs.EPC == 0)
+    CPU::Execute();
+
+  EXPECT_EQ(CPU::g_state.cop0_regs.cause.Excode, CPU::Exception::BP);
+  EXPECT_EQ(CPU::g_state.cop0_regs.EPC, target);
+  CPU::g_state.cop0_regs.dcic.bits = 0;
+  CPU::UpdateDebugDispatcherFlag();
+}
+
 TEST_P(CPUExecution, VWaitIdleLoopFastForwardKeepsTiming)
 {
   // The PSX SDK's v_wait() loop, with Vcount never reaching the target so that the countdown expires.
