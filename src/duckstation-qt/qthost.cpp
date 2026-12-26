@@ -676,7 +676,7 @@ void QtHost::CheckDesktopFile()
     if (!CreateDesktopFile(application_path, desktop_file_path, &error))
     {
       QMessageBox::critical(g_main_window, msgbox_title,
-                            QCoreApplication::translate("QtHost", "Failed to create launcher shortcut shortcut:\n%1")
+                            QCoreApplication::translate("QtHost", "Failed to create launcher shortcut:\n%1")
                               .arg(QString::fromStdString(error.GetDescription())));
     }
     else

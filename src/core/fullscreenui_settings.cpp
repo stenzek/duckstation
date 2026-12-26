@@ -3423,7 +3423,7 @@ void FullscreenUI::DrawInterfaceSettingsPage()
                     FSUI_VSTR("Shows the host's GPU usage in the top-right corner of the display."),
                     Settings::DISPLAY_SECTION_NAME, "ShowGPU", false);
   DrawToggleSetting(bsi, FSUI_ICONVSTR(ICON_FA_WAVE_SQUARE, "Show Frame Times"),
-                    FSUI_VSTR("Shows a visual history of frame times in the upper-left corner of the display."),
+                    FSUI_VSTR("Shows the history of frame rendering times as a graph in the top-right corner of the display."),
                     Settings::DISPLAY_SECTION_NAME, "ShowFrameTimes", false);
   DrawToggleSetting(bsi, FSUI_ICONVSTR(ICON_FA_FILM, "Show Frame Number"),
                     FSUI_VSTR("Shows the number of the current frame in the top-right corner of the display."),
