@@ -3269,9 +3269,11 @@ void System::DoMemoryState(StateWrapper& sw, MemorySaveState& mss, bool is_rollb
 
   SAVE_COMPONENT("CPU", CPU::DoState(sw));
 
-  // Value checks will fail and fall back to imprecise geometry when PGXP state is not saved.
+  // Rewind doesn't save PGXP state, so clear it, which falls back to imprecise geometry until it's written again.
   if (CPU::PGXP::ShouldSavePGXPState(is_rollback))
     CPU::PGXP::DoState(sw);
+  else if (sw.IsReading() && g_settings.gpu_pgxp_enable)
+    CPU::PGXP::Reset();
 
   if (sw.IsReading())
     CPU::CodeCache::InvalidateAllRAMBlocks();
