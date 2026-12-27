@@ -1516,14 +1516,16 @@ TEST_P(CPUMemoryExecution, ManualProtectionTransitionCountsOnlyChangedCode)
     EXPECT_EQ(prog.Result(slot), change_on_transition ? 3u : 2u);
     EXPECT_FALSE(Bus::IsRAMCodePage(page));
     const void* const* code = &CPU::CodeCache::g_code_lut[PROGRAM_BASE >> CPU::CodeCache::LUT_TABLE_SHIFT][0];
-    EXPECT_EQ(*code == CPU::CodeCache::g_recompiler_functions.interpret_block, change_on_transition);
+    EXPECT_NE(*code, CPU::CodeCache::g_recompiler_functions.interpret_block);
 
-    if (!change_on_transition)
+    // The 10th compile falls back to the interpreter, the transition only counts if the code changed.
+    for (u32 count = change_on_transition ? 4 : 3; count <= 10; count++)
     {
-      WriteCode(instruction_pc, {addiu(Reg::V0, Reg::R0, 4)});
+      SCOPED_TRACE(count);
+      WriteCode(instruction_pc, {addiu(Reg::V0, Reg::R0, static_cast<s16>(count + 1))});
       run_again();
-      EXPECT_EQ(prog.Result(slot), 4u);
-      EXPECT_EQ(*code, CPU::CodeCache::g_recompiler_functions.interpret_block);
+      EXPECT_EQ(prog.Result(slot), count + 1);
+      EXPECT_EQ(*code == CPU::CodeCache::g_recompiler_functions.interpret_block, count == 10);
     }
   }
 }

@@ -50,10 +50,11 @@ using BlockInstructionInfoPair = std::pair<Instruction, InstructionInfo>;
 using BlockInstructionList = std::vector<BlockInstructionInfoPair>;
 
 // Switch to manual protection if we invalidate more than 4 times within 60 frames.
-// Fall blocks back to interpreter if we recompile more than 3 times within 15 frames.
-// The interpreter fallback is set before the manual protection switch, so that if it's just a single block
-// which is constantly getting mutated, we won't hurt the performance of the rest in the page.
-static constexpr u32 RECOMPILE_COUNT_FOR_INTERPRETER_FALLBACK = 3;
+// Fall blocks back to interpreter if we compile them 10 times within 15 frames. Some games only patch code for a short
+// time, e.g. every second frame of the first-person view transition in Vagrant Story, and there's no way back.
+// The page normally switches to manual protection first, so a block which is constantly getting mutated also adds
+// checks to the rest of the page.
+static constexpr u32 RECOMPILE_COUNT_FOR_INTERPRETER_FALLBACK = 10;
 static constexpr u32 RECOMPILE_FRAMES_FOR_INTERPRETER_FALLBACK = 15;
 static constexpr u32 INVALIDATE_COUNT_FOR_MANUAL_PROTECTION = 4;
 static constexpr u32 INVALIDATE_FRAMES_FOR_MANUAL_PROTECTION = 60;
