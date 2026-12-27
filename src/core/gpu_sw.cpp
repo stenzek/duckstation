@@ -63,13 +63,13 @@ bool GPU_SW::Initialize(bool upload_vram, Error* error)
 void GPU_SW::ClearVRAM()
 {
   std::memset(g_vram, 0, GetVRAMSizeInBytes());
-  std::memset(g_gpu_clut, 0, sizeof(g_gpu_clut));
+  std::memset(GPU_SW_Rasterizer::g_state.clut, 0, sizeof(GPU_SW_Rasterizer::g_state.clut));
 }
 
 void GPU_SW::LoadState(const GPUBackendLoadStateCommand* cmd)
 {
   std::memcpy(g_vram, cmd->vram_data, GetVRAMSizeInBytes());
-  std::memcpy(g_gpu_clut, cmd->clut_data, sizeof(g_gpu_clut));
+  std::memcpy(GPU_SW_Rasterizer::g_state.clut, cmd->clut_data, sizeof(GPU_SW_Rasterizer::g_state.clut));
 }
 
 bool GPU_SW::AllocateMemorySaveState(System::MemorySaveState& mss, Error* error)
@@ -80,7 +80,7 @@ bool GPU_SW::AllocateMemorySaveState(System::MemorySaveState& mss, Error* error)
 void GPU_SW::DoMemoryState(StateWrapper& sw, System::MemorySaveState& mss)
 {
   sw.DoBytes(g_vram, GetVRAMSizeInBytes());
-  sw.DoBytes(g_gpu_clut, sizeof(g_gpu_clut));
+  sw.DoBytes(GPU_SW_Rasterizer::g_state.clut, sizeof(GPU_SW_Rasterizer::g_state.clut));
   DebugAssert(!sw.HasError());
 }
 
@@ -192,7 +192,7 @@ void GPU_SW::DrawPreciseLine(const GPUBackendDrawPreciseLineCommand* cmd)
 
 void GPU_SW::DrawingAreaChanged()
 {
-  // GPU_SW_Rasterizer::g_drawing_area set by base class.
+  // GPU_SW_Rasterizer::g_state.drawing_area set by base class.
 }
 
 void GPU_SW::ClearCache()
@@ -442,7 +442,7 @@ void GPU_SW::UpdateDisplay(const GPUBackendUpdateDisplayCommand* cmd)
 
     // Partial scanouts only update the texture. Filter the complete frame once.
     if (CopyOut(src_x, src_y, skip_x, width, height, line_skip, is_24bit, cmd->scanout_start_row, cmd->scanout_end_row,
-                GPU_SW_Rasterizer::g_addressable_vram_height) &&
+                GPU_SW_Rasterizer::g_state.addressable_vram_height) &&
         !cmd->partial_scanout)
     {
       VideoPresenter::SetDisplayTexture(m_upload_texture.get(), GSVector4i::loadh(GSVector2i(width, height)));

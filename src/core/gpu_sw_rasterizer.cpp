@@ -37,9 +37,7 @@ const DrawLineFunctionTable* DrawLineFunctions = nullptr;
 FillVRAMFunction FillVRAM = nullptr;
 WriteVRAMFunction WriteVRAM = nullptr;
 CopyVRAMFunction CopyVRAM = nullptr;
-GPUDrawingArea g_drawing_area = {};
-u32 g_addressable_vram_height = VRAM_1MB_HEIGHT;
-u32 g_addressable_vram_height_mask = VRAM_1MB_HEIGHT_MASK;
+ALIGN_TO_CACHE_LINE State g_state;
 } // namespace GPU_SW_Rasterizer
 
 void GPU_SW_Rasterizer::UpdateCLUT(GPUTexturePaletteReg reg, bool clut_is_8bit)
@@ -49,7 +47,7 @@ void GPU_SW_Rasterizer::UpdateCLUT(GPUTexturePaletteReg reg, bool clut_is_8bit)
   if (!clut_is_8bit)
   {
     // Wraparound can't happen in 4-bit mode.
-    std::memcpy(g_gpu_clut, &src_row[start_x], sizeof(u16) * 16);
+    std::memcpy(g_state.clut, &src_row[start_x], sizeof(u16) * 16);
   }
   else
   {
@@ -57,12 +55,12 @@ void GPU_SW_Rasterizer::UpdateCLUT(GPUTexturePaletteReg reg, bool clut_is_8bit)
     {
       const u32 end = VRAM_WIDTH - start_x;
       const u32 start = 256 - end;
-      std::memcpy(g_gpu_clut, &src_row[start_x], sizeof(u16) * end);
-      std::memcpy(g_gpu_clut + end, src_row, sizeof(u16) * start);
+      std::memcpy(g_state.clut, &src_row[start_x], sizeof(u16) * end);
+      std::memcpy(g_state.clut + end, src_row, sizeof(u16) * start);
     }
     else
     {
-      std::memcpy(g_gpu_clut, &src_row[start_x], sizeof(u16) * 256);
+      std::memcpy(g_state.clut, &src_row[start_x], sizeof(u16) * 256);
     }
   }
 }
@@ -93,6 +91,10 @@ void GPU_SW_Rasterizer::SelectImplementation()
     return;
 
   selected = true;
+
+  // Set here instead of in the definition, so that the state stays in BSS.
+  g_state.addressable_vram_height = VRAM_1MB_HEIGHT;
+  g_state.addressable_vram_height_mask = VRAM_1MB_HEIGHT_MASK;
 
 #define SELECT_IMPLEMENTATION(isa)                                                                                     \
   do                                                                                                                   \

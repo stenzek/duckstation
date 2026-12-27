@@ -100,7 +100,7 @@ template<TextureModulationMode modulation_mode, bool transparency_enable>
           GetPixel((cmd->draw_mode.GetTexturePageBaseX() + ZeroExtend32(texcoord_x / 4)) % VRAM_WIDTH,
                    (cmd->draw_mode.GetTexturePageBaseY() + ZeroExtend32(texcoord_y)) % VRAM_2MB_HEIGHT);
         const size_t palette_index = (palette_value >> ((texcoord_x % 4) * 4)) & 0x0Fu;
-        texture_color = g_gpu_clut[palette_index];
+        texture_color = g_state.clut[palette_index];
       }
       break;
 
@@ -110,7 +110,7 @@ template<TextureModulationMode modulation_mode, bool transparency_enable>
           GetPixel((cmd->draw_mode.GetTexturePageBaseX() + ZeroExtend32(texcoord_x / 2)) % VRAM_WIDTH,
                    (cmd->draw_mode.GetTexturePageBaseY() + ZeroExtend32(texcoord_y)) % VRAM_2MB_HEIGHT);
         const size_t palette_index = (palette_value >> ((texcoord_x % 2) * 8)) & 0xFFu;
-        texture_color = g_gpu_clut[palette_index];
+        texture_color = g_state.clut[palette_index];
       }
       break;
 
@@ -246,7 +246,7 @@ static void DrawRectangle(const GPUBackendDrawRectangleCommand* cmd)
 {
   const s32 origin_x = cmd->x;
   const s32 origin_y = cmd->y;
-  const u32 vram_height_mask = g_addressable_vram_height_mask;
+  const u32 vram_height_mask = g_state.addressable_vram_height_mask;
   const auto [r, g, b] = UnpackColorRGB24(cmd->color);
   const auto [origin_texcoord_x, origin_texcoord_y] = UnpackTexcoord(cmd->texcoord);
 
@@ -258,7 +258,7 @@ static void DrawRectangle(const GPUBackendDrawRectangleCommand* cmd)
   for (u32 offset_y = 0; offset_y < cmd->height; offset_y++, texcoord_y += texcoord_step_y)
   {
     const s32 y = origin_y + static_cast<s32>(offset_y);
-    if (y < static_cast<s32>(g_drawing_area.top) || y > static_cast<s32>(g_drawing_area.bottom) ||
+    if (y < static_cast<s32>(g_state.drawing_area.top) || y > static_cast<s32>(g_state.drawing_area.bottom) ||
         (cmd->interlaced_rendering &&
          cmd->active_line_lsb == ConvertToBoolUnchecked(Truncate8(static_cast<u32>(y)) & 1u)))
     {
@@ -271,7 +271,7 @@ static void DrawRectangle(const GPUBackendDrawRectangleCommand* cmd)
     for (u32 offset_x = 0; offset_x < cmd->width; offset_x++, texcoord_x += texcoord_step_x)
     {
       const s32 x = origin_x + static_cast<s32>(offset_x);
-      if (x < static_cast<s32>(g_drawing_area.left) || x > static_cast<s32>(g_drawing_area.right))
+      if (x < static_cast<s32>(g_state.drawing_area.left) || x > static_cast<s32>(g_state.drawing_area.right))
         continue;
 
       ShadePixel<modulation_mode, transparency_enable>(cmd, static_cast<u32>(x), draw_y, r, g, b, Truncate8(texcoord_x),
@@ -316,14 +316,14 @@ template<u32 mask>
 ALWAYS_INLINE_RELEASE static GSVector8i GatherCLUTVector(GSVector8i indices, GSVector8i shifts)
 {
   const GSVector8i offsets = indices.srlv32(shifts) & GSVector8i::cxpr(mask);
-  GSVector8i pixels = GSVector8i::zext32(g_gpu_clut[static_cast<u32>(offsets.extract32<0>())]);
-  pixels = pixels.insert16<2>(g_gpu_clut[static_cast<u32>(offsets.extract32<1>())]);
-  pixels = pixels.insert16<4>(g_gpu_clut[static_cast<u32>(offsets.extract32<2>())]);
-  pixels = pixels.insert16<6>(g_gpu_clut[static_cast<u32>(offsets.extract32<3>())]);
-  pixels = pixels.insert16<8>(g_gpu_clut[static_cast<u32>(offsets.extract32<4>())]);
-  pixels = pixels.insert16<10>(g_gpu_clut[static_cast<u32>(offsets.extract32<5>())]);
-  pixels = pixels.insert16<12>(g_gpu_clut[static_cast<u32>(offsets.extract32<6>())]);
-  pixels = pixels.insert16<14>(g_gpu_clut[static_cast<u32>(offsets.extract32<7>())]);
+  GSVector8i pixels = GSVector8i::zext32(g_state.clut[static_cast<u32>(offsets.extract32<0>())]);
+  pixels = pixels.insert16<2>(g_state.clut[static_cast<u32>(offsets.extract32<1>())]);
+  pixels = pixels.insert16<4>(g_state.clut[static_cast<u32>(offsets.extract32<2>())]);
+  pixels = pixels.insert16<6>(g_state.clut[static_cast<u32>(offsets.extract32<3>())]);
+  pixels = pixels.insert16<8>(g_state.clut[static_cast<u32>(offsets.extract32<4>())]);
+  pixels = pixels.insert16<10>(g_state.clut[static_cast<u32>(offsets.extract32<5>())]);
+  pixels = pixels.insert16<12>(g_state.clut[static_cast<u32>(offsets.extract32<6>())]);
+  pixels = pixels.insert16<14>(g_state.clut[static_cast<u32>(offsets.extract32<7>())]);
   return pixels;
 }
 
@@ -332,14 +332,14 @@ ALWAYS_INLINE_RELEASE static GSVector8i GatherCLUT8Vector(GSVector8i coord_x, GS
 {
   const GSVector8i offsets = coord_y.sll32<11>().add32(coord_x); // y * 2048 + x
   const u8* const vram = reinterpret_cast<const u8*>(g_vram);
-  GSVector8i pixels = GSVector8i::zext32(g_gpu_clut[vram[static_cast<u32>(offsets.extract32<0>())]]);
-  pixels = pixels.insert16<2>(g_gpu_clut[vram[static_cast<u32>(offsets.extract32<1>())]]);
-  pixels = pixels.insert16<4>(g_gpu_clut[vram[static_cast<u32>(offsets.extract32<2>())]]);
-  pixels = pixels.insert16<6>(g_gpu_clut[vram[static_cast<u32>(offsets.extract32<3>())]]);
-  pixels = pixels.insert16<8>(g_gpu_clut[vram[static_cast<u32>(offsets.extract32<4>())]]);
-  pixels = pixels.insert16<10>(g_gpu_clut[vram[static_cast<u32>(offsets.extract32<5>())]]);
-  pixels = pixels.insert16<12>(g_gpu_clut[vram[static_cast<u32>(offsets.extract32<6>())]]);
-  pixels = pixels.insert16<14>(g_gpu_clut[vram[static_cast<u32>(offsets.extract32<7>())]]);
+  GSVector8i pixels = GSVector8i::zext32(g_state.clut[vram[static_cast<u32>(offsets.extract32<0>())]]);
+  pixels = pixels.insert16<2>(g_state.clut[vram[static_cast<u32>(offsets.extract32<1>())]]);
+  pixels = pixels.insert16<4>(g_state.clut[vram[static_cast<u32>(offsets.extract32<2>())]]);
+  pixels = pixels.insert16<6>(g_state.clut[vram[static_cast<u32>(offsets.extract32<3>())]]);
+  pixels = pixels.insert16<8>(g_state.clut[vram[static_cast<u32>(offsets.extract32<4>())]]);
+  pixels = pixels.insert16<10>(g_state.clut[vram[static_cast<u32>(offsets.extract32<5>())]]);
+  pixels = pixels.insert16<12>(g_state.clut[vram[static_cast<u32>(offsets.extract32<6>())]]);
+  pixels = pixels.insert16<14>(g_state.clut[vram[static_cast<u32>(offsets.extract32<7>())]]);
   return pixels;
 }
 
@@ -411,10 +411,10 @@ ALWAYS_INLINE_RELEASE static GSVector4i GatherCLUTVector(GSVector4i indices, GSV
 #ifdef GSVECTOR_HAS_SRLV
   // On everywhere except RISC-V, we can do the shl 1 (* 2) as part of the load instruction.
   const GSVector4i offsets = indices.srlv32(shifts) & GSVector4i::cxpr(mask);
-  GSVector4i pixels = GSVector4i::zext32(g_gpu_clut[static_cast<u32>(offsets.extract32<0>())]);
-  pixels = pixels.insert16<2>(g_gpu_clut[static_cast<u32>(offsets.extract32<1>())]);
-  pixels = pixels.insert16<4>(g_gpu_clut[static_cast<u32>(offsets.extract32<2>())]);
-  pixels = pixels.insert16<6>(g_gpu_clut[static_cast<u32>(offsets.extract32<3>())]);
+  GSVector4i pixels = GSVector4i::zext32(g_state.clut[static_cast<u32>(offsets.extract32<0>())]);
+  pixels = pixels.insert16<2>(g_state.clut[static_cast<u32>(offsets.extract32<1>())]);
+  pixels = pixels.insert16<4>(g_state.clut[static_cast<u32>(offsets.extract32<2>())]);
+  pixels = pixels.insert16<6>(g_state.clut[static_cast<u32>(offsets.extract32<3>())]);
   return pixels;
 #else
   // Without variable shifts, it's probably quicker to do it without vectors.
@@ -424,10 +424,10 @@ ALWAYS_INLINE_RELEASE static GSVector4i GatherCLUTVector(GSVector4i indices, GSV
   GSVector4i::store<true>(indices_array, indices);
   GSVector4i::store<true>(shifts_array, shifts);
 
-  GSVector4i pixels = GSVector4i::zext32(g_gpu_clut[((indices_array[0] >> shifts_array[0]) & mask)]);
-  pixels = pixels.insert16<2>(g_gpu_clut[((indices_array[1] >> shifts_array[1]) & mask)]);
-  pixels = pixels.insert16<4>(g_gpu_clut[((indices_array[2] >> shifts_array[2]) & mask)]);
-  pixels = pixels.insert16<6>(g_gpu_clut[((indices_array[3] >> shifts_array[3]) & mask)]);
+  GSVector4i pixels = GSVector4i::zext32(g_state.clut[((indices_array[0] >> shifts_array[0]) & mask)]);
+  pixels = pixels.insert16<2>(g_state.clut[((indices_array[1] >> shifts_array[1]) & mask)]);
+  pixels = pixels.insert16<4>(g_state.clut[((indices_array[2] >> shifts_array[2]) & mask)]);
+  pixels = pixels.insert16<6>(g_state.clut[((indices_array[3] >> shifts_array[3]) & mask)]);
   return pixels;
 #endif
 }
@@ -437,10 +437,10 @@ ALWAYS_INLINE_RELEASE static GSVector4i GatherCLUT8Vector(GSVector4i coord_x, GS
 {
   const GSVector4i offsets = coord_y.sll32<11>().add32(coord_x); // y * 2048 + x
   const u8* const vram = reinterpret_cast<const u8*>(g_vram);
-  GSVector4i pixels = GSVector4i::zext32(g_gpu_clut[vram[static_cast<u32>(offsets.extract32<0>())]]);
-  pixels = pixels.insert16<2>(g_gpu_clut[vram[static_cast<u32>(offsets.extract32<1>())]]);
-  pixels = pixels.insert16<4>(g_gpu_clut[vram[static_cast<u32>(offsets.extract32<2>())]]);
-  pixels = pixels.insert16<6>(g_gpu_clut[vram[static_cast<u32>(offsets.extract32<3>())]]);
+  GSVector4i pixels = GSVector4i::zext32(g_state.clut[vram[static_cast<u32>(offsets.extract32<0>())]]);
+  pixels = pixels.insert16<2>(g_state.clut[vram[static_cast<u32>(offsets.extract32<1>())]]);
+  pixels = pixels.insert16<4>(g_state.clut[vram[static_cast<u32>(offsets.extract32<2>())]]);
+  pixels = pixels.insert16<6>(g_state.clut[vram[static_cast<u32>(offsets.extract32<3>())]]);
   return pixels;
 }
 
@@ -537,8 +537,8 @@ struct PixelVectors
 
   ALWAYS_INLINE_RELEASE PixelVectors(const GPUBackendDrawCommand* cmd)
   {
-    clip_left = GSVectorNi(g_drawing_area.left);
-    clip_right = GSVectorNi(g_drawing_area.right);
+    clip_left = GSVectorNi(g_state.drawing_area.left);
+    clip_right = GSVectorNi(g_state.drawing_area.right);
 
     mask_and = GSVectorNi(cmd->GetMaskAND());
     mask_or = GSVectorNi(cmd->GetMaskOR());
@@ -555,8 +555,8 @@ struct PixelVectors
 #ifdef GSVECTOR_HAS_FAST_INT_SHUFFLE8
       if (cmd->draw_mode.texture_mode == GPUTextureMode::Palette4Bit)
       {
-        const GSVector4i clut0 = GSVector4i::load<false>(&g_gpu_clut[0]);
-        const GSVector4i clut1 = GSVector4i::load<false>(&g_gpu_clut[8]);
+        const GSVector4i clut0 = GSVector4i::load<false>(&g_state.clut[0]);
+        const GSVector4i clut1 = GSVector4i::load<false>(&g_state.clut[8]);
         const GSVector4i mask = GSVector4i::cxpr16(0xFF);
         clut_lo = GSVectorNi::broadcast128((clut0 & mask).pu16(clut1 & mask));
         clut_hi = GSVectorNi::broadcast128(clut0.srl16<8>().pu16(clut1.srl16<8>()));
@@ -813,7 +813,7 @@ static void DrawRectangle(const GPUBackendDrawRectangleCommand* RESTRICT cmd)
 
   const s32 origin_x = cmd->x;
   const s32 origin_y = cmd->y;
-  const u32 vram_height_mask = g_addressable_vram_height_mask;
+  const u32 vram_height_mask = g_state.addressable_vram_height_mask;
 
   const GSVector4i rgba = GSVector4i(cmd->color);               // RGBA | RGBA | RGBA | RGBA
   const GSVector4i rgp = rgba.xxxxl();                          // RGRG | RGRG | RGRG | RGRG
@@ -857,7 +857,7 @@ static void DrawRectangle(const GPUBackendDrawRectangleCommand* RESTRICT cmd)
   for (u32 offset_y = 0; offset_y < cmd->height; offset_y++)
   {
     const s32 y = origin_y + static_cast<s32>(offset_y);
-    if (y >= static_cast<s32>(g_drawing_area.top) && y <= static_cast<s32>(g_drawing_area.bottom) &&
+    if (y >= static_cast<s32>(g_state.drawing_area.top) && y <= static_cast<s32>(g_state.drawing_area.bottom) &&
         (!cmd->interlaced_rendering ||
          cmd->active_line_lsb != ConvertToBoolUnchecked(Truncate8(static_cast<u32>(y)) & 1u)))
     {
@@ -978,7 +978,7 @@ static void DrawLine(const GPUBackendDrawCommand* RESTRICT cmd, const GPUBackend
     curb = makefp_rgb(p0->b);
   }
 
-  const u32 vram_height_mask = g_addressable_vram_height_mask;
+  const u32 vram_height_mask = g_state.addressable_vram_height_mask;
   for (s32 i = 0; i <= k; i++)
   {
     const s32 x = unfp_xy(curx);
@@ -986,8 +986,8 @@ static void DrawLine(const GPUBackendDrawCommand* RESTRICT cmd, const GPUBackend
 
     if ((!cmd->interlaced_rendering ||
          cmd->active_line_lsb != ConvertToBoolUnchecked(Truncate8(static_cast<u32>(y)) & 1u)) &&
-        x >= static_cast<s32>(g_drawing_area.left) && x <= static_cast<s32>(g_drawing_area.right) &&
-        y >= static_cast<s32>(g_drawing_area.top) && y <= static_cast<s32>(g_drawing_area.bottom))
+        x >= static_cast<s32>(g_state.drawing_area.left) && x <= static_cast<s32>(g_state.drawing_area.right) &&
+        y >= static_cast<s32>(g_state.drawing_area.top) && y <= static_cast<s32>(g_state.drawing_area.bottom))
     {
       const u8 r = shading_enable ? unfp_rgb(curr) : p0->r;
       const u8 g = shading_enable ? unfp_rgb(curg) : p0->g;
@@ -1145,16 +1145,16 @@ static void DrawSpan(const GPUBackendDrawCommand* RESTRICT cmd, s32 y, s32 x_sta
   s32 current_x = TruncateGPUVertexPosition(x_start);
 
   // Skip pixels outside of the scissor rectangle.
-  if (current_x < static_cast<s32>(g_drawing_area.left))
+  if (current_x < static_cast<s32>(g_state.drawing_area.left))
   {
-    const s32 delta = static_cast<s32>(g_drawing_area.left) - current_x;
+    const s32 delta = static_cast<s32>(g_state.drawing_area.left) - current_x;
     x_start += delta;
     current_x += delta;
     width -= delta;
   }
 
-  if ((current_x + width) > (static_cast<s32>(g_drawing_area.right) + 1))
-    width = static_cast<s32>(g_drawing_area.right) + 1 - current_x;
+  if ((current_x + width) > (static_cast<s32>(g_state.drawing_area.right) + 1))
+    width = static_cast<s32>(g_state.drawing_area.right) + 1 - current_x;
 
   if (width <= 0)
     return;
@@ -1192,7 +1192,7 @@ ALWAYS_INLINE_RELEASE static void DrawTrianglePart(const GPUBackendDrawCommand* 
   u64 left_x = tp.start_x[0];
   u64 right_x = tp.start_x[1];
   s32 current_y = tp.start_y;
-  const u32 vram_height_mask = g_addressable_vram_height_mask;
+  const u32 vram_height_mask = g_state.addressable_vram_height_mask;
 
   if (tp.fill_upside_down)
   {
@@ -1214,7 +1214,7 @@ ALWAYS_INLINE_RELEASE static void DrawTrianglePart(const GPUBackendDrawCommand* 
       right_x -= right_x_step;
 
       const s32 y = TruncateGPUVertexPosition(current_y);
-      if (y < static_cast<s32>(g_drawing_area.top))
+      if (y < static_cast<s32>(g_state.drawing_area.top))
         break;
 
       // Opposite direction means we need to subtract when stepping instead of adding.
@@ -1223,7 +1223,7 @@ ALWAYS_INLINE_RELEASE static void DrawTrianglePart(const GPUBackendDrawCommand* 
       if constexpr (shading_enable)
         lrgb.StepY<true>(rgbstep);
 
-      if (y > static_cast<s32>(g_drawing_area.bottom) ||
+      if (y > static_cast<s32>(g_state.drawing_area.bottom) ||
           (cmd->interlaced_rendering &&
            cmd->active_line_lsb == ConvertToBoolUnchecked(static_cast<u32>(current_y) & 1u)))
       {
@@ -1251,11 +1251,11 @@ ALWAYS_INLINE_RELEASE static void DrawTrianglePart(const GPUBackendDrawCommand* 
     {
       const s32 y = TruncateGPUVertexPosition(current_y);
 
-      if (y > static_cast<s32>(g_drawing_area.bottom))
+      if (y > static_cast<s32>(g_state.drawing_area.bottom))
       {
         break;
       }
-      if (y >= static_cast<s32>(g_drawing_area.top) &&
+      if (y >= static_cast<s32>(g_state.drawing_area.top) &&
           (!cmd->interlaced_rendering ||
            cmd->active_line_lsb != ConvertToBoolUnchecked(static_cast<u32>(current_y) & 1u)))
       {
@@ -1332,16 +1332,16 @@ DrawSpan(const GPUBackendDrawCommand* RESTRICT cmd, s32 y, s32 x_start, s32 x_bo
   s32 current_x = TruncateGPUVertexPosition(x_start);
 
   // Skip pixels outside of the scissor rectangle.
-  if (current_x < static_cast<s32>(g_drawing_area.left))
+  if (current_x < static_cast<s32>(g_state.drawing_area.left))
   {
-    const s32 delta = static_cast<s32>(g_drawing_area.left) - current_x;
+    const s32 delta = static_cast<s32>(g_state.drawing_area.left) - current_x;
     x_start += delta;
     current_x += delta;
     width -= delta;
   }
 
-  if ((current_x + width) > (static_cast<s32>(g_drawing_area.right) + 1))
-    width = static_cast<s32>(g_drawing_area.right) + 1 - current_x;
+  if ((current_x + width) > (static_cast<s32>(g_state.drawing_area.right) + 1))
+    width = static_cast<s32>(g_state.drawing_area.right) + 1 - current_x;
 
   if (width <= 0)
     return;
@@ -1436,7 +1436,7 @@ ALWAYS_INLINE_RELEASE static void DrawTrianglePart(const GPUBackendDrawCommand* 
   u64 left_x = tp.start_x[0];
   u64 right_x = tp.start_x[1];
   s32 current_y = tp.start_y;
-  const u32 vram_height_mask = g_addressable_vram_height_mask;
+  const u32 vram_height_mask = g_state.addressable_vram_height_mask;
 
   if (tp.fill_upside_down)
   {
@@ -1460,7 +1460,7 @@ ALWAYS_INLINE_RELEASE static void DrawTrianglePart(const GPUBackendDrawCommand* 
       right_x -= right_x_step;
 
       const s32 y = TruncateGPUVertexPosition(current_y);
-      if (y < static_cast<s32>(g_drawing_area.top))
+      if (y < static_cast<s32>(g_state.drawing_area.top))
         break;
 
       // Opposite direction means we need to subtract when stepping instead of adding.
@@ -1469,7 +1469,7 @@ ALWAYS_INLINE_RELEASE static void DrawTrianglePart(const GPUBackendDrawCommand* 
       if constexpr (shading_enable)
         lrgb.StepY<true>(rgbstep);
 
-      if (y > static_cast<s32>(g_drawing_area.bottom) ||
+      if (y > static_cast<s32>(g_state.drawing_area.bottom) ||
           (cmd->interlaced_rendering &&
            cmd->active_line_lsb == ConvertToBoolUnchecked(static_cast<u32>(current_y) & 1u)))
       {
@@ -1499,11 +1499,11 @@ ALWAYS_INLINE_RELEASE static void DrawTrianglePart(const GPUBackendDrawCommand* 
     {
       const s32 y = TruncateGPUVertexPosition(current_y);
 
-      if (y > static_cast<s32>(g_drawing_area.bottom))
+      if (y > static_cast<s32>(g_state.drawing_area.bottom))
       {
         break;
       }
-      if (y >= static_cast<s32>(g_drawing_area.top) &&
+      if (y >= static_cast<s32>(g_state.drawing_area.top) &&
           (!cmd->interlaced_rendering ||
            cmd->active_line_lsb != ConvertToBoolUnchecked(static_cast<u32>(current_y) & 1u)))
       {
@@ -1749,7 +1749,7 @@ constinit const DrawTriangleFunctionTable DrawTriangleFunctions = {
 
 void FillVRAMImpl(u32 x, u32 y, u32 width, u32 height, u32 color, bool interlaced, u8 active_line_lsb)
 {
-  const u32 vram_height_mask = g_addressable_vram_height_mask;
+  const u32 vram_height_mask = g_state.addressable_vram_height_mask;
 #ifdef USE_VECTOR
   const u16 color16 = VRAMRGBA8888ToRGBA5551(color);
   const GSVector4i fill = GSVector4i(color16, color16, color16, color16, color16, color16, color16, color16);
@@ -1868,9 +1868,9 @@ void FillVRAMImpl(u32 x, u32 y, u32 width, u32 height, u32 color, bool interlace
 
 void WriteVRAMImpl(u32 x, u32 y, u32 width, u32 height, const void* RESTRICT data, bool set_mask, bool check_mask)
 {
-  const u32 vram_height_mask = g_addressable_vram_height_mask;
+  const u32 vram_height_mask = g_state.addressable_vram_height_mask;
   // Fast path when the copy is not oversized.
-  if ((x + width) <= VRAM_WIDTH && (y + height) <= g_addressable_vram_height && !set_mask && !check_mask)
+  if ((x + width) <= VRAM_WIDTH && (y + height) <= g_state.addressable_vram_height && !set_mask && !check_mask)
   {
     const u16* RESTRICT src_ptr = static_cast<const u16*>(data);
     u16* dst_ptr = &g_vram[y * VRAM_WIDTH + x];
@@ -1946,7 +1946,7 @@ void WriteVRAMImpl(u32 x, u32 y, u32 width, u32 height, const void* RESTRICT dat
 
 void CopyVRAMImpl(u32 src_x, u32 src_y, u32 dst_x, u32 dst_y, u32 width, u32 height, bool set_mask, bool check_mask)
 {
-  const u32 vram_height_mask = g_addressable_vram_height_mask;
+  const u32 vram_height_mask = g_state.addressable_vram_height_mask;
 
   // This doesn't have a fast path, but do we really need one? It's not common.
   const u16 mask_and = check_mask ? 0x8000u : 0x0000u;

@@ -1094,9 +1094,10 @@ TEST_F(GPUFrontend, CLUTColorsAreTrackedSeparately)
       GPU::WriteRegister(0, word);
     RunGPUTicks(2048);
 
-    EXPECT_TRUE(
-      std::ranges::all_of(&g_gpu_clut[0], &g_gpu_clut[16], [&](u16 color) { return color == expected_lower; }));
-    EXPECT_TRUE(std::ranges::all_of(&g_gpu_clut[16], &g_gpu_clut[GPU_CLUT_SIZE],
+    EXPECT_TRUE(std::ranges::all_of(&GPU_SW_Rasterizer::g_state.clut[0], &GPU_SW_Rasterizer::g_state.clut[16],
+                                    [&](u16 color) { return color == expected_lower; }));
+    EXPECT_TRUE(std::ranges::all_of(&GPU_SW_Rasterizer::g_state.clut[16],
+                                    &GPU_SW_Rasterizer::g_state.clut[GPU_CLUT_SIZE],
                                     [&](u16 color) { return color == expected_upper; }));
   }
 }
@@ -1144,8 +1145,8 @@ TEST(GPUDisplay, ExcessiveFineCropProducesEmptyBoundedRectangles)
 TEST(GPURasterizer, V2RectangleFlipsWrapBeforeApplyingTextureWindow)
 {
   GPU_SW_Rasterizer::SelectImplementation();
-  const GPUDrawingArea old_area = GPU_SW_Rasterizer::g_drawing_area;
-  GPU_SW_Rasterizer::g_drawing_area = {515, 301, 808, 303};
+  const GPUDrawingArea old_area = GPU_SW_Rasterizer::g_state.drawing_area;
+  GPU_SW_Rasterizer::g_state.drawing_area = {515, 301, 808, 303};
 
   for (u32 i = 0; i < 8; i++)
   {
@@ -1188,5 +1189,5 @@ TEST(GPURasterizer, V2RectangleFlipsWrapBeforeApplyingTextureWindow)
       }
     }
   }
-  GPU_SW_Rasterizer::g_drawing_area = old_area;
+  GPU_SW_Rasterizer::g_state.drawing_area = old_area;
 }

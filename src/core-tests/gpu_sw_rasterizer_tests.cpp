@@ -40,7 +40,7 @@ protected:
   void SetUp() override
   {
     GPU_SW_Rasterizer::SelectImplementation();
-    GPU_SW_Rasterizer::g_drawing_area = {DRAW_AREA_LEFT, 0, DRAW_AREA_RIGHT, VRAM_1MB_HEIGHT - 1};
+    GPU_SW_Rasterizer::g_state.drawing_area = {DRAW_AREA_LEFT, 0, DRAW_AREA_RIGHT, VRAM_1MB_HEIGHT - 1};
 
     // Fill VRAM with noise, so that the mask bit shows up everywhere, with some transparent texels mixed in.
     XorShift128PlusPlus rng(0x1234);
@@ -50,7 +50,7 @@ protected:
       g_vram[i] = ((i % VRAM_WIDTH) >= TEXTURE_AREA_LEFT && (value >> 16) % 8 == 0) ? 0 : static_cast<u16>(value);
     }
     for (u32 i = 0; i < GPU_CLUT_SIZE; i++)
-      g_gpu_clut[i] = ((i % 5) == 0) ? 0 : static_cast<u16>(rng.Next());
+      GPU_SW_Rasterizer::g_state.clut[i] = ((i % 5) == 0) ? 0 : static_cast<u16>(rng.Next());
 
     m_initial_vram.assign(std::begin(g_vram), std::end(g_vram));
     m_expected_vram = m_initial_vram;
@@ -60,18 +60,18 @@ protected:
 
   static void SetAddressableVRAMHeight(u32 height)
   {
-    GPU_SW_Rasterizer::g_addressable_vram_height = height;
-    GPU_SW_Rasterizer::g_addressable_vram_height_mask = height - 1;
+    GPU_SW_Rasterizer::g_state.addressable_vram_height = height;
+    GPU_SW_Rasterizer::g_state.addressable_vram_height_mask = height - 1;
   }
 
   static u32 GetVRAMIndex(u32 x, u32 y)
   {
-    return ((y & GPU_SW_Rasterizer::g_addressable_vram_height_mask) * VRAM_WIDTH) + (x % VRAM_WIDTH);
+    return ((y & GPU_SW_Rasterizer::g_state.addressable_vram_height_mask) * VRAM_WIDTH) + (x % VRAM_WIDTH);
   }
 
   static bool IsInsideDrawingArea(s32 x, s32 y)
   {
-    const GPUDrawingArea& area = GPU_SW_Rasterizer::g_drawing_area;
+    const GPUDrawingArea& area = GPU_SW_Rasterizer::g_state.drawing_area;
     return (x >= static_cast<s32>(area.left) && x <= static_cast<s32>(area.right) && y >= static_cast<s32>(area.top) &&
             y <= static_cast<s32>(area.bottom));
   }
@@ -86,10 +86,10 @@ protected:
     switch (cmd.draw_mode.texture_mode)
     {
       case GPUTextureMode::Palette4Bit:
-        return g_gpu_clut[(g_vram[GetVRAMIndex(base_x + (u / 4), y)] >> ((u % 4) * 4)) & 0x0Fu];
+        return GPU_SW_Rasterizer::g_state.clut[(g_vram[GetVRAMIndex(base_x + (u / 4), y)] >> ((u % 4) * 4)) & 0x0Fu];
 
       case GPUTextureMode::Palette8Bit:
-        return g_gpu_clut[(g_vram[GetVRAMIndex(base_x + (u / 2), y)] >> ((u % 2) * 8)) & 0xFFu];
+        return GPU_SW_Rasterizer::g_state.clut[(g_vram[GetVRAMIndex(base_x + (u / 2), y)] >> ((u % 2) * 8)) & 0xFFu];
 
       default:
         return g_vram[GetVRAMIndex(base_x + u, y)];
@@ -393,7 +393,7 @@ TEST_F(GPUSWRasterizer, DrawRectangle)
       cmd.texcoord = static_cast<u16>(tc.u | (tc.v << 8));
       cmd.color = (0x80C040u + (static_cast<u32>(y) * 0x030507u)) & 0xFFFFFFu;
 
-      GPU_SW_Rasterizer::g_drawing_area =
+      GPU_SW_Rasterizer::g_state.drawing_area =
         tc.clip ? GPUDrawingArea{258, static_cast<u32>(y) + 2, 505, static_cast<u32>(y) + tc.height - 3} :
                   GPUDrawingArea{DRAW_AREA_LEFT, 0, DRAW_AREA_RIGHT, VRAM_1MB_HEIGHT - 1};
       DrawRectangle(cmd, modulation_mode);
@@ -455,7 +455,7 @@ TEST_F(GPUSWRasterizer, DrawQuad)
       cmd.window.or_x = tc.texture_window ? 0x08 : 0x00;
       cmd.window.or_y = tc.texture_window ? 0x10 : 0x00;
 
-      GPU_SW_Rasterizer::g_drawing_area =
+      GPU_SW_Rasterizer::g_state.drawing_area =
         tc.clip ? GPUDrawingArea{static_cast<u32>(tc.x) + 5, static_cast<u32>(y) + 2,
                                  static_cast<u32>(tc.x) + tc.width - 7, static_cast<u32>(y) + tc.height - 3} :
                   GPUDrawingArea{DRAW_AREA_LEFT, 0, DRAW_AREA_RIGHT, VRAM_1MB_HEIGHT - 1};
@@ -522,12 +522,12 @@ TEST_F(GPUSWRasterizer, DrawTriangleClipping)
       std::min(static_cast<u32>(origin_x) + random(0, size), DRAW_AREA_RIGHT), origin_y + random(0, size)};
 
     std::memcpy(g_vram, m_initial_vram.data(), sizeof(g_vram));
-    GPU_SW_Rasterizer::g_drawing_area = {DRAW_AREA_LEFT, 0, DRAW_AREA_RIGHT, VRAM_1MB_HEIGHT - 1};
+    GPU_SW_Rasterizer::g_state.drawing_area = {DRAW_AREA_LEFT, 0, DRAW_AREA_RIGHT, VRAM_1MB_HEIGHT - 1};
     DrawTriangle(cmd, modulation_mode, vertices[0], vertices[1], vertices[2]);
     std::memcpy(unclipped_vram.data(), g_vram, sizeof(g_vram));
 
     std::memcpy(g_vram, m_initial_vram.data(), sizeof(g_vram));
-    GPU_SW_Rasterizer::g_drawing_area = clipped_area;
+    GPU_SW_Rasterizer::g_state.drawing_area = clipped_area;
     DrawTriangle(cmd, modulation_mode, vertices[0], vertices[1], vertices[2]);
 
     for (u32 py = 0; py < VRAM_1MB_HEIGHT; py++)
@@ -598,7 +598,7 @@ TEST_F(GPUSWRasterizer, DrawRectangleUpperBank)
 {
   // Texture pages and CLUTs in the upper bank, drawn to the upper bank.
   SetAddressableVRAMHeight(VRAM_2MB_HEIGHT);
-  GPU_SW_Rasterizer::g_drawing_area = {DRAW_AREA_LEFT, 600, DRAW_AREA_RIGHT, 1000};
+  GPU_SW_Rasterizer::g_state.drawing_area = {DRAW_AREA_LEFT, 600, DRAW_AREA_RIGHT, 1000};
 
   s32 y = 590;
   for (const GPUTextureMode texture_mode : TEXTURE_MODES)
@@ -610,7 +610,7 @@ TEST_F(GPUSWRasterizer, DrawRectangleUpperBank)
       palette.y = bank3 ? 1013 : 700;
       GPU_SW_Rasterizer::UpdateCLUT(palette, texture_mode == GPUTextureMode::Palette8Bit);
       for (u32 i = 0; i < ((texture_mode == GPUTextureMode::Palette8Bit) ? 256u : 16u); i++)
-        ASSERT_EQ(g_gpu_clut[i], g_vram[palette.GetYBase() * VRAM_WIDTH + palette.GetXBase() + i]);
+        ASSERT_EQ(GPU_SW_Rasterizer::g_state.clut[i], g_vram[palette.GetYBase() * VRAM_WIDTH + palette.GetXBase() + i]);
 
       GPUBackendDrawRectangleCommand cmd = {};
       cmd.draw_mode.texture_page = static_cast<u8>(FIRST_TEXTURE_PAGE + 1 + (bank3 ? 0x10 : 0x00));

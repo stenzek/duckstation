@@ -3077,7 +3077,7 @@ System::MemorySaveState& System::GetFirstRunaheadSaveState()
 size_t System::GetMaxGPUMemoryStateSize()
 {
   const bool vram_2mb = IsValid() ? GPU::Is2MBVRAMEnabled() : (g_settings.gpu_vram_size != GPUVRAMSize::Default);
-  return (vram_2mb ? VRAM_2MB_SIZE : VRAM_1MB_SIZE) + sizeof(g_gpu_clut) +
+  return (vram_2mb ? VRAM_2MB_SIZE : VRAM_1MB_SIZE) + (sizeof(u16) * GPU_CLUT_SIZE) +
          (g_settings.gpu_texture_cache ? GPUTextureCache::MAX_SAVE_STATE_DATA_SIZE : 0);
 }
 

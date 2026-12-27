@@ -27,13 +27,19 @@ inline constexpr u32 DITHER_LUT_SIZE = 512;
 using DitherLUT = std::array<std::array<std::array<u8, DITHER_LUT_SIZE>, DITHER_MATRIX_SIZE>, DITHER_MATRIX_SIZE>;
 extern const DitherLUT g_dither_lut;
 
-// TODO: Pack in struct
-extern GPUDrawingArea g_drawing_area;
+/// Everything except VRAM which is read while drawing, packed together for locality.
+struct State
+{
+  GPUDrawingArea drawing_area;
 
-/// Addressable VRAM height for drawing and VRAM transfers, i.e. 1024 when 2MB VRAM is present and enabled.
-/// Y coordinates wrap at this height. Updated with the drawing area.
-extern u32 g_addressable_vram_height;
-extern u32 g_addressable_vram_height_mask;
+  /// Addressable VRAM height for drawing and VRAM transfers, i.e. 1024 when 2MB VRAM is present and enabled.
+  /// Y coordinates wrap at this height. Updated with the drawing area.
+  u32 addressable_vram_height;
+  u32 addressable_vram_height_mask;
+
+  u16 clut[GPU_CLUT_SIZE];
+};
+ALIGN_TO_CACHE_LINE extern State g_state;
 
 extern void UpdateCLUT(GPUTexturePaletteReg reg, bool clut_is_8bit);
 

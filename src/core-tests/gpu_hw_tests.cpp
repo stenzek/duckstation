@@ -210,7 +210,7 @@ protected:
   void CreateBackends(RenderAPI api, MaskMode mode, u8 resolution_scale)
   {
     m_old_settings = g_gpu_settings;
-    m_old_drawing_area = GPU_SW_Rasterizer::g_drawing_area;
+    m_old_drawing_area = GPU_SW_Rasterizer::g_state.drawing_area;
 
     // There isn't a base settings layer in tests, this stops the backend from looking there.
     m_game_settings.SetBoolValue(PostProcessing::Config::INTERNAL_CHAIN_SECTION_NAME, "Enabled", false);
@@ -271,7 +271,7 @@ protected:
 
     SetGameSettingsLayer(nullptr);
     g_gpu_settings = m_old_settings.value();
-    GPU_SW_Rasterizer::g_drawing_area = m_old_drawing_area;
+    GPU_SW_Rasterizer::g_state.drawing_area = m_old_drawing_area;
     m_old_settings.reset();
   }
 
@@ -852,7 +852,7 @@ TEST_P(GPUHWDepth, EnableSoftwareReadbacksReloadsCLUT)
   commands.Upload(0, 0, VRAM_WIDTH, VRAM_1MB_HEIGHT, false, false, rng);
   commands.TexturedRectangle(512, 80, 32, 8, 0, draw_mode, palette);
   RunCommands(m_hw_backend.get(), commands);
-  std::memset(g_gpu_clut, 0, sizeof(g_gpu_clut));
+  std::memset(GPU_SW_Rasterizer::g_state.clut, 0, sizeof(GPU_SW_Rasterizer::g_state.clut));
 
   Error error;
   GPUSettings old_settings = g_gpu_settings;
@@ -863,7 +863,7 @@ TEST_P(GPUHWDepth, EnableSoftwareReadbacksReloadsCLUT)
   g_gpu_settings.gpu_use_software_renderer_for_readbacks = true;
   ASSERT_TRUE(m_hw_backend->UpdateSettings(old_settings, &error)) << error.GetDescription();
 
-  EXPECT_EQ(std::memcmp(g_gpu_clut, &g_vram[palette.y * VRAM_WIDTH], sizeof(u16) * 16), 0);
+  EXPECT_EQ(std::memcmp(GPU_SW_Rasterizer::g_state.clut, &g_vram[palette.y * VRAM_WIDTH], sizeof(u16) * 16), 0);
 }
 
 // Drawing with the same texture page and palette has to go back to reading VRAM once the texture cache is disabled.

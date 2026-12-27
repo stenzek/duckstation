@@ -355,7 +355,7 @@ void GPU_HW::ClearVRAM()
   m_compute_uv_range = m_clamp_uvs;
 
   std::memset(g_vram, 0, GetVRAMSizeInBytes());
-  std::memset(g_gpu_clut, 0, sizeof(g_gpu_clut));
+  std::memset(GPU_SW_Rasterizer::g_state.clut, 0, sizeof(GPU_SW_Rasterizer::g_state.clut));
 
   m_last_depth_z = 1.0f;
 
@@ -409,7 +409,7 @@ void GPU_HW::LoadState(const GPUBackendLoadStateCommand* cmd)
   ClearBatch();
 
   std::memcpy(g_vram, cmd->vram_data, GetVRAMSizeInBytes());
-  std::memcpy(g_gpu_clut, cmd->clut_data, sizeof(g_gpu_clut));
+  std::memcpy(GPU_SW_Rasterizer::g_state.clut, cmd->clut_data, sizeof(GPU_SW_Rasterizer::g_state.clut));
   UpdateVRAMOnGPU(0, 0, VRAM_WIDTH, m_vram_height, m_vram_height, g_vram, VRAM_WIDTH * sizeof(u16), false, false,
                   GetVRAMSizeRect(), false);
 
@@ -464,7 +464,7 @@ void GPU_HW::DoMemoryState(StateWrapper& sw, System::MemorySaveState& mss)
   if (m_draw_with_software_renderer || m_use_texture_cache)
     sw.DoBytes(g_vram, GetVRAMSizeInBytes());
   if (m_draw_with_software_renderer)
-    sw.DoBytes(g_gpu_clut, sizeof(g_gpu_clut));
+    sw.DoBytes(GPU_SW_Rasterizer::g_state.clut, sizeof(GPU_SW_Rasterizer::g_state.clut));
   if (m_use_texture_cache)
   {
     if (!GPUTextureCache::DoState(sw, false)) [[unlikely]]
@@ -3270,7 +3270,7 @@ void GPU_HW::DrawSprite(const GPUBackendDrawRectangleCommand* cmd)
   if (m_use_texture_cache && !cmd->transparency_enable && !cmd->shading_enable && !cmd->texture_enable &&
       !cmd->check_mask_before_draw && cmd->x >= 0 && cmd->y >= 0 &&
       (static_cast<u32>(cmd->x) + cmd->width) <= VRAM_WIDTH &&
-      (static_cast<u32>(cmd->y) + cmd->height) <= GPU_SW_Rasterizer::g_addressable_vram_height)
+      (static_cast<u32>(cmd->y) + cmd->height) <= GPU_SW_Rasterizer::g_state.addressable_vram_height)
   {
     // For small fills, we don't go down the FillVRAM() path as that will wipe out the drawn state on the pages, as this
     // has the potential to cause false positives. Instead we just throw the draw down the software path in addition.
@@ -3960,8 +3960,8 @@ ALWAYS_INLINE float GPU_HW::GetCurrentNormalizedVertexDepth() const
 
 void GPU_HW::FillVRAM(u32 x, u32 y, u32 width, u32 height, u32 color, bool interlaced_rendering, u8 active_line_lsb)
 {
-  const u32 vram_height = GPU_SW_Rasterizer::g_addressable_vram_height;
-  const u32 vram_height_mask = GPU_SW_Rasterizer::g_addressable_vram_height_mask;
+  const u32 vram_height = GPU_SW_Rasterizer::g_state.addressable_vram_height;
+  const u32 vram_height_mask = GPU_SW_Rasterizer::g_state.addressable_vram_height_mask;
 
   FlushRender();
   DeactivateROV();
@@ -4117,7 +4117,7 @@ void GPU_HW::DownloadVRAMFromGPU(u32 x, u32 y, u32 width, u32 height)
 
 void GPU_HW::UpdateVRAM(u32 x, u32 y, u32 width, u32 height, const void* data, bool set_mask, bool check_mask)
 {
-  const u32 vram_height = GPU_SW_Rasterizer::g_addressable_vram_height;
+  const u32 vram_height = GPU_SW_Rasterizer::g_state.addressable_vram_height;
 
   FlushRender();
 
@@ -4252,8 +4252,8 @@ void GPU_HW::UpdateVRAMOnGPU(u32 x, u32 y, u32 width, u32 height, u32 vram_heigh
 
 void GPU_HW::CopyVRAM(u32 src_x, u32 src_y, u32 dst_x, u32 dst_y, u32 width, u32 height, bool set_mask, bool check_mask)
 {
-  const u32 vram_height = GPU_SW_Rasterizer::g_addressable_vram_height;
-  const u32 vram_height_mask = GPU_SW_Rasterizer::g_addressable_vram_height_mask;
+  const u32 vram_height = GPU_SW_Rasterizer::g_state.addressable_vram_height;
+  const u32 vram_height_mask = GPU_SW_Rasterizer::g_state.addressable_vram_height_mask;
 
   FlushRender();
 
@@ -4794,7 +4794,7 @@ void GPU_HW::UpdateDisplay(const GPUBackendUpdateDisplayCommand* cmd)
   else if (!cmd->display_24bit && line_skip == 0 && !IsUsingMultisampling() && cmd->scanout_start_row == 0 &&
            !cmd->partial_scanout && (scaled_vram_offset_x + scaled_display_width) <= m_vram_texture->GetWidth() &&
            (scaled_vram_offset_y + scaled_display_height) <=
-             (GPU_SW_Rasterizer::g_addressable_vram_height * resolution_scale) &&
+             (GPU_SW_Rasterizer::g_state.addressable_vram_height * resolution_scale) &&
            (!m_internal_postfx || !m_internal_postfx->IsActive()))
   {
     VideoPresenter::SetDisplayTexture(m_vram_texture.get(), GSVector4i(scaled_vram_offset_x, scaled_vram_offset_y,
@@ -4894,7 +4894,7 @@ void GPU_HW::UpdateDisplay(const GPUBackendUpdateDisplayCommand* cmd)
       };
       const ExtractUniforms uniforms = {reinterpret_start_x, scaled_vram_offset_y, static_cast<float>(skip_x),
                                         static_cast<float>(line_skip ? 2 : 1),
-                                        GPU_SW_Rasterizer::g_addressable_vram_height};
+                                        GPU_SW_Rasterizer::g_state.addressable_vram_height};
       g_gpu_device->DrawWithPushConstants(3, 0, &uniforms, sizeof(uniforms));
     }
 

@@ -544,7 +544,6 @@ static_assert(s_GP0_command_table[0x02].num_words == 3 && s_GP0_command_table[0x
 #define VRAM_STORAGE_ALIGNMENT HOST_PAGE_SIZE
 #endif
 alignas(VRAM_STORAGE_ALIGNMENT) u16 g_vram[VRAM_WIDTH * VRAM_2MB_HEIGHT];
-u16 g_gpu_clut[GPU_CLUT_SIZE];
 
 void GPU::Initialize()
 {
@@ -896,7 +895,8 @@ bool GPU::DoState(StateWrapper& sw)
     }
 
     // I hate this extra copy... because I'm a moron and put it in the middle of the state data.
-    sw.DoArray(sw.IsReading() ? load_clut_data : g_gpu_clut, std::size(g_gpu_clut));
+    sw.DoArray(sw.IsReading() ? load_clut_data : GPU_SW_Rasterizer::g_state.clut,
+               std::size(GPU_SW_Rasterizer::g_state.clut));
   }
 
   sw.Do(&s_locals.vram_transfer.x);

@@ -133,8 +133,8 @@ void GPUBackend::DrawScreenQuadWithBarrier(const GSVector4i bounds, const GSVect
 
 bool GPUBackend::Initialize(bool clear_vram, Error* error)
 {
-  m_clamped_drawing_area =
-    GPU::GetClampedDrawingArea(GPU_SW_Rasterizer::g_drawing_area, GPU_SW_Rasterizer::g_addressable_vram_height);
+  m_clamped_drawing_area = GPU::GetClampedDrawingArea(GPU_SW_Rasterizer::g_state.drawing_area,
+                                                      GPU_SW_Rasterizer::g_state.addressable_vram_height);
   return true;
 }
 
@@ -512,9 +512,9 @@ void GPUBackend::HandleCommand(const VideoThreadCommand* cmd)
     case VideoThreadCommandType::SetDrawingArea:
     {
       const GPUBackendSetDrawingAreaCommand* ccmd = static_cast<const GPUBackendSetDrawingAreaCommand*>(cmd);
-      GPU_SW_Rasterizer::g_drawing_area = ccmd->new_area;
-      GPU_SW_Rasterizer::g_addressable_vram_height = ccmd->vram_height;
-      GPU_SW_Rasterizer::g_addressable_vram_height_mask = ccmd->vram_height - 1u;
+      GPU_SW_Rasterizer::g_state.drawing_area = ccmd->new_area;
+      GPU_SW_Rasterizer::g_state.addressable_vram_height = ccmd->vram_height;
+      GPU_SW_Rasterizer::g_state.addressable_vram_height_mask = ccmd->vram_height - 1u;
       m_clamped_drawing_area = GPU::GetClampedDrawingArea(ccmd->new_area, ccmd->vram_height);
       DrawingAreaChanged();
     }

@@ -152,4 +152,3 @@ void CalculateDrawRect(const GSVector2i& window_size, const GSVector2i& video_si
 }; // namespace GPU
 
 extern u16 g_vram[VRAM_WIDTH * VRAM_2MB_HEIGHT];
-extern u16 g_gpu_clut[GPU_CLUT_SIZE];
