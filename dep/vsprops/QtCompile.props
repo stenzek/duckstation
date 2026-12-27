@@ -9,6 +9,7 @@
     <DSQTDIRHost>$(SolutionDir)dep\prebuilt\windows-x64\</DSQTDIRHost>
     <DSQTDIRValid>false</DSQTDIRValid>
     <DSQTDIRValid Condition="Exists('$(DSQTDIR)')">true</DSQTDIRValid>
+    <QtVersion>6.12.1</QtVersion>
     <QtIncludeDir>$(DSQTDIR)include\</QtIncludeDir>
     <QtLibDir>$(DSQTDIR)lib\</QtLibDir>
     <QtBinDir>$(DSQTDIR)bin\</QtBinDir>
@@ -32,6 +33,8 @@
       <AdditionalIncludeDirectories>$(ProjectDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <AdditionalIncludeDirectories>$(QtToolOutDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <AdditionalIncludeDirectories>$(QtIncludeDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <!-- Private headers -->
+      <AdditionalIncludeDirectories>$(QtIncludeDir)QtCore;$(QtIncludeDir)QtCore\$(QtVersion);$(QtIncludeDir)QtCore\$(QtVersion)\QtCore;$(QtIncludeDir)QtGui;$(QtIncludeDir)QtGui\$(QtVersion);$(QtIncludeDir)QtGui\$(QtVersion)\QtGui;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
     </ClCompile>
     <Link>
       <AdditionalLibraryDirectories>$(QtLibDir);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>

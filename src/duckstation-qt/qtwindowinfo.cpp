@@ -16,6 +16,7 @@
 #include <QtGui/QGuiApplication>
 #include <QtGui/QScreen>
 #include <QtWidgets/QWidget>
+#include <qpa/qplatformwindow.h>
 
 #include <cmath>
 
@@ -179,11 +180,14 @@ void QtUtils::UpdateSurfaceSize(QWidget* widget, RenderAPI render_api, WindowInf
     {
       if (const std::optional<double> real_device_pixel_ratio = CocoaTools::GetViewRealScalingFactor(wi->window_handle))
       {
-        const QSize scaled_size =
-          ApplyDevicePixelRatioToSize(widget->size(), static_cast<qreal>(real_device_pixel_ratio.value()));
+        // The view's size in points is only the same as the widget's size when Qt isn't applying its own scale on top.
+        const QPlatformWindow* const platform_window = widget->windowHandle()->handle();
+        const qreal qt_scale = widget->devicePixelRatio() / platform_window->devicePixelRatio();
+        const QSize scaled_size = ApplyDevicePixelRatioToSize(platform_window->geometry().size(),
+                                                              static_cast<qreal>(real_device_pixel_ratio.value()));
         wi->surface_width = static_cast<u16>(scaled_size.width());
         wi->surface_height = static_cast<u16>(scaled_size.height());
-        wi->surface_scale = static_cast<float>(real_device_pixel_ratio.value());
+        wi->surface_scale = static_cast<float>(real_device_pixel_ratio.value() * qt_scale);
       }
     }
 
@@ -212,10 +216,13 @@ void QtUtils::UpdateSurfaceSize(QWidget* widget, RenderAPI render_api, WindowInf
   // On Wayland, you can't query it in the first place, the client picks the buffer size. fractional-scale-v1 defines
   // it as the logical size multiplied by the scale, rounded half away from zero. Don't use ceil(), since float error
   // with scales such as 140/120 can push an exact product over the next integer. Terrible fucking protocol, so broken.
-  const qreal device_pixel_ratio = widget->devicePixelRatio();
-  wi->surface_width = static_cast<u16>(std::lround(static_cast<qreal>(widget->width()) * device_pixel_ratio));
-  wi->surface_height = static_cast<u16>(std::lround(static_cast<qreal>(widget->height()) * device_pixel_ratio));
-  wi->surface_scale = static_cast<float>(device_pixel_ratio);
+  // The logical size has to come from the platform window, the widget's size also has Qt's own scale factor applied.
+  const QPlatformWindow* const platform_window = widget->windowHandle()->handle();
+  const QSize logical_size = platform_window->geometry().size();
+  const qreal platform_scale = platform_window->devicePixelRatio();
+  wi->surface_width = static_cast<u16>(std::lround(static_cast<qreal>(logical_size.width()) * platform_scale));
+  wi->surface_height = static_cast<u16>(std::lround(static_cast<qreal>(logical_size.height()) * platform_scale));
+  wi->surface_scale = static_cast<float>(widget->devicePixelRatio());
 }
 
 void QtUtils::UpdateSurfaceRefreshRate(QWidget* widget, WindowInfo* wi)
