@@ -83,6 +83,14 @@ public:
     bool m_valid;
   };
 
+  /// What to do with the application once the system has shut down.
+  enum class ExitAction : u8
+  {
+    None,
+    Exit,
+    Restart,
+  };
+
 public:
   explicit MainWindow();
   ~MainWindow();
@@ -128,8 +136,12 @@ public:
   void refreshAchievementProgress();
 
   void requestShutdown(bool allow_confirm, bool allow_save_to_state, bool save_state, bool check_safety,
-                       bool check_pause, bool exit_fullscreen_ui, bool quit_afterwards);
+                       bool check_pause, bool exit_fullscreen_ui, ExitAction exit_action);
   void requestExit(bool allow_confirm = true);
+
+  /// Exits the same as requestExit(), but starts the application again afterwards.
+  void requestRestart();
+  bool isRestarting() const { return (m_pending_exit_action == ExitAction::Restart); }
 
   /// Called when the system shutdown for a requested exit is cancelled.
   void cancelPendingExit();
@@ -381,7 +393,7 @@ private:
   bool m_exclusive_fullscreen_requested = false;
   bool m_was_paused_on_game_list_switch = false;
   bool m_was_disc_change_request = false;
-  bool m_is_closing = false;
+  ExitAction m_pending_exit_action = ExitAction::None;
 
 #ifdef RC_CLIENT_SUPPORTS_RAINTEGRATION
   QMenu* m_raintegration_menu = nullptr;

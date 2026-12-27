@@ -72,6 +72,7 @@
 #include <QtCore/QEventLoop>
 #include <QtCore/QFile>
 #include <QtCore/QFileInfo>
+#include <QtCore/QProcess>
 #include <QtCore/QResource>
 #include <QtCore/QThreadPool>
 #include <QtCore/QTimeZone>
@@ -92,6 +93,10 @@
 #include <objbase.h> // CoInitializeEx
 #elif defined(__APPLE__)
 #include "common/cocoa_tools.h"
+#include <unistd.h>
+#elif defined(__linux__)
+#include <csignal>
+#include <spawn.h>
 #include <unistd.h>
 #endif
 
@@ -392,6 +397,119 @@ bool QtHost::InNoGUIMode()
 {
   return s_state.nogui_mode;
 }
+
+static QStringList GetRelaunchArguments(const QStringList& args)
+{
+  // Keep using the same data directory. The original argument could be a relative path.
+  QStringList ret;
+  if (QCoreApplication::arguments().contains("-dataroot"_L1))
+    ret << u"-dataroot"_s << QString::fromStdString(EmuFolders::DataRoot);
+  ret << args;
+  return ret;
+}
+
+#if defined(__APPLE__)
+
+bool QtHost::RelaunchApplication(const QStringList& args, Error* error)
+{
+  const std::optional<std::string> bundle_path = CocoaTools::GetNonTranslocatedBundlePath();
+  if (!bundle_path.has_value())
+  {
+    Error::SetStringView(error, "Couldn't obtain non-translocated bundle path.");
+    return false;
+  }
+
+  std::vector<std::string> string_args;
+  for (const QString& arg : GetRelaunchArguments(args))
+    string_args.push_back(arg.toStdString());
+
+  const std::vector<std::string_view> launch_args(string_args.begin(), string_args.end());
+  return CocoaTools::LaunchApplication(bundle_path.value(), launch_args, error);
+}
+
+#elif defined(__linux__)
+
+bool QtHost::RelaunchApplication(const QStringList& args, Error* error)
+{
+  // AppImages have to be launched from outside the AppImage after this process has exited.
+  static constexpr char relaunch_script[] = "pid=\"$1\"\n"
+                                            "shift\n"
+                                            "while kill -0 \"$pid\" 2>/dev/null; do sleep 0.1; done\n"
+                                            "exec \"$@\"\n";
+
+  const char* const appimage_path = std::getenv("APPIMAGE");
+  std::vector<std::string> string_args = {
+    "sh",
+    "-c",
+    relaunch_script,
+    "--",
+    fmt::format("{}", QCoreApplication::applicationPid()),
+    appimage_path ? std::string(appimage_path) : QCoreApplication::applicationFilePath().toStdString(),
+  };
+  for (const QString& arg : GetRelaunchArguments(args))
+    string_args.push_back(arg.toStdString());
+
+  std::vector<char*> argv;
+  for (std::string& arg : string_args)
+    argv.push_back(arg.data());
+  argv.push_back(nullptr);
+
+  posix_spawn_file_actions_t file_actions;
+  int spawn_error = posix_spawn_file_actions_init(&file_actions);
+  if (spawn_error != 0)
+  {
+    Error::SetErrno(error, "Failed to initialize relaunch helper: ", spawn_error);
+    return false;
+  }
+
+  posix_spawnattr_t attributes;
+  spawn_error = posix_spawnattr_init(&attributes);
+  if (spawn_error == 0)
+  {
+    // Do not let the helper inherit the old AppImage's mount descriptor or other open files.
+    spawn_error = posix_spawn_file_actions_addclosefrom_np(&file_actions, 3);
+    // We ignore SIGCHLD/SIGPIPE, and ignored signals are inherited across exec. fusermount3 needs SIGCHLD to wait
+    // for mount(8) when updating utab, otherwise it fails and leaves a dead mount behind.
+    sigset_t default_signals;
+    sigemptyset(&default_signals);
+    sigaddset(&default_signals, SIGCHLD);
+    sigaddset(&default_signals, SIGPIPE);
+    if (spawn_error == 0)
+      spawn_error = posix_spawnattr_setsigdefault(&attributes, &default_signals);
+    if (spawn_error == 0)
+      spawn_error = posix_spawnattr_setflags(&attributes, POSIX_SPAWN_SETSID | POSIX_SPAWN_SETSIGDEF);
+    if (spawn_error == 0)
+    {
+      pid_t helper_pid;
+      spawn_error = posix_spawn(&helper_pid, "/bin/sh", &file_actions, &attributes, argv.data(), environ);
+    }
+    posix_spawnattr_destroy(&attributes);
+  }
+  posix_spawn_file_actions_destroy(&file_actions);
+
+  if (spawn_error != 0)
+  {
+    Error::SetErrno(error, "Failed to start relaunch helper: ", spawn_error);
+    return false;
+  }
+
+  return true;
+}
+
+#else
+
+bool QtHost::RelaunchApplication(const QStringList& args, Error* error)
+{
+  if (!QProcess::startDetached(QCoreApplication::applicationFilePath(), GetRelaunchArguments(args)))
+  {
+    Error::SetStringView(error, "Failed to start new process.");
+    return false;
+  }
+
+  return true;
+}
+
+#endif
 
 bool QtHost::IsDisplayWidgetContainerNeeded()
 {
@@ -3025,7 +3143,7 @@ void Host::RequestSystemShutdown(bool allow_confirm, bool save_state, bool check
     return;
 
   QMetaObject::invokeMethod(g_main_window, &MainWindow::requestShutdown, Qt::QueuedConnection, allow_confirm, true,
-                            save_state, check_memcard_busy, true, false, false);
+                            save_state, check_memcard_busy, true, false, MainWindow::ExitAction::None);
 }
 
 void Host::RequestExitApplication(bool allow_confirm)
@@ -3472,6 +3590,7 @@ int main(int argc, char* argv[])
 
   // Optionally run setup wizard.
   int result;
+  bool restart = false;
   if (s_state.run_setup_wizard && !RunSetupWizard())
   {
     result = EXIT_FAILURE;
@@ -3523,6 +3642,7 @@ int main(int argc, char* argv[])
 
   // This doesn't return until we exit.
   result = app.exec();
+  restart = g_main_window && g_main_window->isRestarting();
 
 shutdown_and_exit:
   if (g_main_window)
@@ -3538,6 +3658,16 @@ shutdown_and_exit:
   Assert(!g_main_window);
 
   ProcessShutdown();
+
+  if (restart)
+  {
+    if (Error error; !RelaunchApplication({}, &error))
+    {
+      QMessageBox::critical(
+        nullptr, u"DuckStation"_s,
+        u"Failed to restart DuckStation:\n%1"_s.arg(QString::fromStdString(error.GetDescription())));
+    }
+  }
 
   return result;
 }

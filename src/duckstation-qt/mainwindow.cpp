@@ -684,7 +684,7 @@ void MainWindow::onSystemDestroyed()
   updateLogWidget();
 
   // If we're closing or in batch mode, quit the whole application now.
-  if (m_is_closing || QtHost::InBatchMode())
+  if (m_pending_exit_action != ExitAction::None || QtHost::InBatchMode())
   {
     destroySubWindows();
     quit();
@@ -1549,7 +1549,7 @@ void MainWindow::onFullscreenUIStartedOrStopped(bool running)
   m_ui.actionToolbarStartFullscreenUI->setText(running ? tr("Exit Big Picture") : tr("Big Picture"));
 
   // If big picture was exited, then we should refresh the game list settings because they may have changed.
-  if (!running && !m_is_closing && !QtHost::InBatchMode())
+  if (!running && m_pending_exit_action == ExitAction::None && !QtHost::InBatchMode())
   {
     m_game_list_widget->reloadSettings();
     m_ui.actionFavoritesFirst->setChecked(m_game_list_widget->isShowingFavoritesFirst());
@@ -1558,12 +1558,12 @@ void MainWindow::onFullscreenUIStartedOrStopped(bool running)
 
 void MainWindow::onCloseGameActionTriggered()
 {
-  requestShutdown(true, true, g_settings.save_state_on_exit, true, true, false, false);
+  requestShutdown(true, true, g_settings.save_state_on_exit, true, true, false, ExitAction::None);
 }
 
 void MainWindow::onCloseGameWithoutSavingActionTriggered()
 {
-  requestShutdown(false, false, false, true, false, false, false);
+  requestShutdown(false, false, false, true, false, false, ExitAction::None);
 }
 
 void MainWindow::onRestartGameActionTriggered()
@@ -2541,7 +2541,7 @@ void MainWindow::updateDisplayWindowTitle()
 void MainWindow::updateWindowState()
 {
   // Skip all of this when we're closing, since we don't want to make ourselves visible and cancel it.
-  if (m_is_closing)
+  if (m_pending_exit_action != ExitAction::None)
     return;
 
   const bool visible = !shouldHideMainWindow();
@@ -3168,7 +3168,7 @@ void MainWindow::closeEvent(QCloseEvent* event)
   // or not. The window still needs to be visible while the system shuts down.
   event->ignore();
 
-  requestShutdown(true, true, g_settings.save_state_on_exit, true, true, true, true);
+  requestShutdown(true, true, g_settings.save_state_on_exit, true, true, true, ExitAction::Exit);
 }
 
 void MainWindow::changeEvent(QEvent* event)
@@ -3297,15 +3297,18 @@ QIcon MainWindow::getIconForGame(const QString& path)
 }
 
 void MainWindow::requestShutdown(bool allow_confirm, bool allow_save_to_state, bool save_state, bool check_safety,
-                                 bool check_pause, bool exit_fullscreen_ui, bool quit_afterwards)
+                                 bool check_pause, bool exit_fullscreen_ui, ExitAction exit_action)
 {
   if (!QtHost::IsSystemValidOrStarting())
   {
     if (exit_fullscreen_ui && s_locals.fullscreen_ui_started)
       g_core_thread->stopFullscreenUI();
 
-    if (quit_afterwards)
+    if (exit_action != ExitAction::None)
+    {
+      m_pending_exit_action = exit_action;
       quit();
+    }
 
     return;
   }
@@ -3315,21 +3318,21 @@ void MainWindow::requestShutdown(bool allow_confirm, bool allow_save_to_state, b
   save_state &= allow_save_to_state;
 
   // Only confirm on UI thread because we need to display a msgbox.
-  if (!m_is_closing && s_locals.system_valid && allow_confirm &&
+  if (m_pending_exit_action == ExitAction::None && s_locals.system_valid && allow_confirm &&
       Core::GetBoolSettingValue(Settings::INTERFACE_SECTION_NAME, "ConfirmPowerOff", true))
   {
     // Hardcore mode restrictions.
     if (check_pause && !s_locals.system_paused && s_locals.achievements_hardcore_mode && allow_confirm)
     {
       Host::RunOnCoreThread(
-        [allow_confirm, allow_save_to_state, save_state, check_safety, exit_fullscreen_ui, quit_afterwards]() {
+        [allow_confirm, allow_save_to_state, save_state, check_safety, exit_fullscreen_ui, exit_action]() {
           if (!System::CanPauseSystem(true))
             return;
 
           Host::RunOnUIThread(
-            [allow_confirm, allow_save_to_state, save_state, check_safety, exit_fullscreen_ui, quit_afterwards]() {
+            [allow_confirm, allow_save_to_state, save_state, check_safety, exit_fullscreen_ui, exit_action]() {
               g_main_window->requestShutdown(allow_confirm, allow_save_to_state, save_state, check_safety, false,
-                                             exit_fullscreen_ui, quit_afterwards);
+                                             exit_fullscreen_ui, exit_action);
             });
         });
 
@@ -3338,11 +3341,12 @@ void MainWindow::requestShutdown(bool allow_confirm, bool allow_save_to_state, b
 
     SystemLock lock(pauseAndLockSystem());
 
-    QMessageBox* const msgbox = QtUtils::NewMessageBox(
-      lock.getDialogParent(), QMessageBox::Question, quit_afterwards ? tr("Confirm Exit") : tr("Confirm Close"),
-      quit_afterwards ? tr("Are you sure you want to exit the application?") :
-                        tr("Are you sure you want to close the current game?"),
-      QMessageBox::Yes | QMessageBox::No, QMessageBox::Yes);
+    QMessageBox* const msgbox =
+      QtUtils::NewMessageBox(lock.getDialogParent(), QMessageBox::Question,
+                             (exit_action != ExitAction::None) ? tr("Confirm Exit") : tr("Confirm Close"),
+                             (exit_action != ExitAction::None) ? tr("Are you sure you want to exit the application?") :
+                                                                 tr("Are you sure you want to close the current game?"),
+                             QMessageBox::Yes | QMessageBox::No, QMessageBox::Yes);
 
     QCheckBox* const save_cb = new QCheckBox(tr("Save State For Resume"), msgbox);
     save_cb->setChecked(allow_save_to_state && save_state);
@@ -3350,7 +3354,7 @@ void MainWindow::requestShutdown(bool allow_confirm, bool allow_save_to_state, b
     msgbox->setCheckBox(save_cb);
     connect(msgbox, &QMessageBox::finished, this,
             [this, lock = std::move(lock), save_cb, allow_save_to_state, check_safety, check_pause, exit_fullscreen_ui,
-             quit_afterwards](int result) mutable {
+             exit_action](int result) mutable {
               if (result != QMessageBox::Yes)
                 return;
 
@@ -3360,17 +3364,17 @@ void MainWindow::requestShutdown(bool allow_confirm, bool allow_save_to_state, b
 
               const bool save_state = save_cb->isChecked();
               requestShutdown(false, allow_save_to_state, save_state, check_safety, check_pause, exit_fullscreen_ui,
-                              quit_afterwards);
+                              exit_action);
             });
     msgbox->open();
     return;
   }
 
   // If we're running in batch mode, don't show the main window after shutting down.
-  if (quit_afterwards || QtHost::InBatchMode())
+  if (exit_action != ExitAction::None || QtHost::InBatchMode())
   {
     INFO_LOG("Setting pending main window close flag.");
-    m_is_closing = true;
+    m_pending_exit_action = (exit_action != ExitAction::None) ? exit_action : ExitAction::Exit;
   }
 
   // If we're still starting, shut down first. Otherwise the FSUI shutdown will block until it finishes.
@@ -3388,12 +3392,17 @@ void MainWindow::requestShutdown(bool allow_confirm, bool allow_save_to_state, b
 void MainWindow::requestExit(bool allow_confirm /* = true */)
 {
   // this is block, because otherwise closeEvent() will also prompt
-  requestShutdown(allow_confirm, true, g_settings.save_state_on_exit, true, true, true, true);
+  requestShutdown(allow_confirm, true, g_settings.save_state_on_exit, true, true, true, ExitAction::Exit);
+}
+
+void MainWindow::requestRestart()
+{
+  requestShutdown(true, true, g_settings.save_state_on_exit, true, true, true, ExitAction::Restart);
 }
 
 void MainWindow::cancelPendingExit()
 {
-  m_is_closing = false;
+  m_pending_exit_action = ExitAction::None;
 }
 
 void MainWindow::onSettingsReloaded()

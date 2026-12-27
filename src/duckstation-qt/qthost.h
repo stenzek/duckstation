@@ -248,6 +248,11 @@ bool InBatchMode();
 /// Sets NoGUI mode (implies batch mode, does not display main window, exits on shutdown).
 bool InNoGUIMode();
 
+/// Starts another instance of the application. On Linux, the new instance waits for this process to exit. On other
+/// platforms it starts immediately, so this should only be called once everything has been shut down.
+/// The data directory is passed on if it was set on the command line.
+bool RelaunchApplication(const QStringList& args, Error* error);
+
 /// Returns true if display widgets need to wrapped in a container, thanks to Wayland stupidity.
 bool IsDisplayWidgetContainerNeeded();
 

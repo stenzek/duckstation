@@ -280,7 +280,7 @@ void DisplayWidget::handleCloseEvent(QCloseEvent* event)
   if ((QtHost::IsSystemValidOrStarting() || QtHost::IsFullscreenUIStarted()) && !isActuallyFullscreen())
   {
     QMetaObject::invokeMethod(g_main_window, &MainWindow::requestShutdown, Qt::QueuedConnection, true, true, false,
-                              true, true, true, false);
+                              true, true, true, MainWindow::ExitAction::None);
   }
   else
   {
