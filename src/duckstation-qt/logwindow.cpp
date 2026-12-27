@@ -4,6 +4,7 @@
 #include "logwindow.h"
 #include "mainwindow.h"
 #include "qthost.h"
+#include "qtutils.h"
 #include "settingwidgetbinder.h"
 
 #include "util/ini_settings_interface.h"
@@ -355,8 +356,8 @@ void LogWindowBase::destroyWindow()
 void LogWindowBase::onSaveTriggered()
 {
   const QString path =
-    QFileDialog::getSaveFileName(this, QCoreApplication::translate("LogWindow", "Select Log File"), QString(),
-                                 QCoreApplication::translate("LogWindow", "Log Files (*.txt)"));
+    QtUtils::GetSaveFileName(this, QCoreApplication::translate("LogWindow", "Select Log File"), QString(),
+                             QCoreApplication::translate("LogWindow", "Log Files (*.txt)"));
   if (path.isEmpty())
     return;
 

@@ -21,10 +21,13 @@
 #include "common/small_string.h"
 #include "common/threading.h"
 
+#include <QtCore/QDir>
 #include <QtCore/QFile>
+#include <QtCore/QFileInfo>
 #include <QtCore/QIODevice>
 #include <QtCore/QMetaObject>
 #include <QtCore/QPointer>
+#include <QtCore/QRegularExpression>
 #include <QtGui/QDesktopServices>
 #include <QtGui/QGuiApplication>
 #include <QtGui/QKeyEvent>
@@ -33,6 +36,7 @@
 #include <QtWidgets/QComboBox>
 #include <QtWidgets/QDialog>
 #include <QtWidgets/QDialogButtonBox>
+#include <QtWidgets/QFileDialog>
 #include <QtWidgets/QGridLayout>
 #include <QtWidgets/QHeaderView>
 #include <QtWidgets/QInputDialog>
@@ -287,6 +291,43 @@ void QtUtils::OpenTextFileDialog(QWidget* parent, const QString& title, const st
   QObject::connect(buttons, &QDialogButtonBox::accepted, dialog, &QDialog::accept);
   layout->addWidget(buttons);
   dialog->open();
+}
+
+QString QtUtils::GetSaveFileName(QWidget* parent, const QString& title, const QString& dir, const QString& filter,
+                                 QString* selected_filter)
+{
+  QString local_selected_filter;
+  if (!selected_filter)
+    selected_filter = &local_selected_filter;
+
+  QString path = QDir::toNativeSeparators(QFileDialog::getSaveFileName(parent, title, dir, filter, selected_filter));
+  if (path.isEmpty())
+    return path;
+
+  // Leave the name alone if it already has an extension from any of the filters, not only the selected one.
+  // Wildcard (*.*) and exact name filters do not have an extension to match.
+  static const QRegularExpression extension_regex(u"\\*(\\.\\w+)"_s);
+  for (const QRegularExpressionMatch& match : extension_regex.globalMatch(filter))
+  {
+    if (path.endsWith(match.capturedView(1), Qt::CaseInsensitive))
+      return path;
+  }
+
+  const QRegularExpressionMatch match = extension_regex.match(selected_filter->isEmpty() ? filter : *selected_filter);
+  if (!match.hasMatch())
+    return path;
+
+  // The dialog only confirmed overwriting the name without the extension.
+  path.append(match.capturedView(1));
+  if (QFile::exists(path) &&
+      MessageBoxQuestion(parent, title,
+                         QCoreApplication::translate("QtUtils", "%1 already exists.\nDo you want to replace it?")
+                           .arg(QFileInfo(path).fileName())) != QMessageBox::Yes)
+  {
+    return QString();
+  }
+
+  return path;
 }
 
 std::optional<unsigned> QtUtils::PromptForHexValue(QWidget* parent, const QString& title, const QString& label,

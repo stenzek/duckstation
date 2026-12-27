@@ -731,7 +731,7 @@ void PostProcessingOverlayConfigWidget::onImagePathBrowseClicked()
 
 void PostProcessingOverlayConfigWidget::onExportCustomConfigClicked()
 {
-  const QString path = QFileDialog::getSaveFileName(
+  const QString path = QtUtils::GetSaveFileName(
     this, tr("Export to YAML"), QFileInfo(m_ui.imagePath->text()).dir().path(), tr("YAML Files (*.yml)"));
   if (path.isEmpty())
     return;

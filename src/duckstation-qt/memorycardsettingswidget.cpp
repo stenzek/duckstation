@@ -310,9 +310,9 @@ void MemoryCardSettingsWidget::onMemoryCardPathMoreClicked(u32 index)
 
 void MemoryCardSettingsWidget::onNewMemoryCardClicked(u32 index)
 {
-  const QString path = QDir::toNativeSeparators(
-    QFileDialog::getSaveFileName(this, tr("Select path to new memory card image"),
-                                 QString::fromStdString(EmuFolders::MemoryCards), tr(MEMORY_CARD_IMAGE_FILTER)));
+  const QString path =
+    QtUtils::GetSaveFileName(this, tr("Select path to new memory card image"),
+                             QString::fromStdString(EmuFolders::MemoryCards), tr(MEMORY_CARD_IMAGE_FILTER));
   if (path.isEmpty())
     return;
 

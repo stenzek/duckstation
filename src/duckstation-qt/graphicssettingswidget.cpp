@@ -20,10 +20,8 @@
 #include "common/error.h"
 #include "common/log.h"
 
-#include <QtCore/QDir>
 #include <QtCore/QPointer>
 #include <QtWidgets/QDialog>
-#include <QtWidgets/QFileDialog>
 #include <QtWidgets/QInputDialog>
 #include <algorithm>
 
@@ -1428,13 +1426,12 @@ void TextureReplacementSettingsDialog::onExportClicked()
   idlg->setOkButtonText(tr("Save As..."));
   connect(idlg, &QDialog::accepted, [this, idlg]() {
     const QString path =
-      QFileDialog::getSaveFileName(this, tr("Save Configuration"), QString(), tr("Configuration Files (config.yaml)"));
+      QtUtils::GetSaveFileName(this, tr("Save Configuration"), QString(), tr("Configuration Files (config.yaml)"));
     if (path.isEmpty())
       return;
 
     Error error;
-    if (!FileSystem::WriteStringToFile(QDir::toNativeSeparators(path).toUtf8().constData(),
-                                       idlg->textValue().toStdString(), &error))
+    if (!FileSystem::WriteStringToFile(path.toUtf8().constData(), idlg->textValue().toStdString(), &error))
     {
       QtUtils::AsyncMessageBox(this, QMessageBox::Critical, tr("Write Failed"),
                                QString::fromStdString(error.GetDescription()));

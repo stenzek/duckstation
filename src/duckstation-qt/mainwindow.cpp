@@ -1103,12 +1103,12 @@ void MainWindow::populateSaveStateMenu(std::string_view game_serial, QMenu* menu
     if (!System::IsValid())
       return;
 
-    const QString path = QDir::toNativeSeparators(
-      QFileDialog::getSaveFileName(g_main_window, tr("Select Save State File"), QString(), tr("Save States (*.sav)")));
+    const QString path =
+      QtUtils::GetSaveFileName(g_main_window, tr("Select Save State File"), QString(), tr("Save States (*.sav)"));
     if (path.isEmpty())
       return;
 
-    g_core_thread->saveState(QDir::toNativeSeparators(path));
+    g_core_thread->saveState(path);
   });
 
   if (!game_serial.empty())
@@ -2900,24 +2900,24 @@ void MainWindow::connectSignals()
   SettingWidgetBinder::BindWidgetToBoolSetting(nullptr, m_ui.actionDebugDumpSPUVoices, Settings::DEBUG_SECTION_NAME,
                                                "DumpSPUVoices", false);
   connect(m_ui.actionDumpRAM, &QAction::triggered, [this]() {
-    const QString filename = QDir::toNativeSeparators(
-      QFileDialog::getSaveFileName(this, tr("Destination File"), QString(), tr("Binary Files (*.bin)")));
+    const QString filename =
+      QtUtils::GetSaveFileName(this, tr("Destination File"), QString(), tr("Binary Files (*.bin)"));
     if (filename.isEmpty())
       return;
 
     g_core_thread->dumpRAM(filename);
   });
   connect(m_ui.actionDumpVRAM, &QAction::triggered, [this]() {
-    const QString filename = QDir::toNativeSeparators(QFileDialog::getSaveFileName(
-      this, tr("Destination File"), QString(), tr("Binary Files (*.bin);;PNG Images (*.png)")));
+    const QString filename =
+      QtUtils::GetSaveFileName(this, tr("Destination File"), QString(), tr("Binary Files (*.bin);;PNG Images (*.png)"));
     if (filename.isEmpty())
       return;
 
     g_core_thread->dumpVRAM(filename);
   });
   connect(m_ui.actionDumpSPURAM, &QAction::triggered, [this]() {
-    const QString filename = QDir::toNativeSeparators(
-      QFileDialog::getSaveFileName(this, tr("Destination File"), QString(), tr("Binary Files (*.bin)")));
+    const QString filename =
+      QtUtils::GetSaveFileName(this, tr("Destination File"), QString(), tr("Binary Files (*.bin)"));
     if (filename.isEmpty())
       return;
 
@@ -3686,8 +3686,7 @@ void MainWindow::onToolsStartMediaCaptureTriggered(bool audio, bool video)
 
   QString path =
     QString::fromStdString(System::GetNewMediaCapturePath(QtHost::GetCurrentGameTitle().toStdString(), container));
-  path =
-    QDir::toNativeSeparators(QFileDialog::getSaveFileName(this, tr("Media Capture"), path, filter, &selected_filter));
+  path = QtUtils::GetSaveFileName(this, tr("Media Capture"), path, filter, &selected_filter);
   if (path.isEmpty())
   {
     updateMediaCaptureActions(MediaCaptureMode::MaxCount);

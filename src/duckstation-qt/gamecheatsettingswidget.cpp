@@ -714,8 +714,7 @@ void GameCheatSettingsWidget::removeCode(const std::string_view code_name, bool 
 void GameCheatSettingsWidget::onExportClicked()
 {
   const QString filter(tr("PCSXR Cheat Files (*.cht);;All Files (*.*)"));
-  const QString filename =
-    QDir::toNativeSeparators(QFileDialog::getSaveFileName(this, tr("Export Cheats"), QString(), filter));
+  const QString filename = QtUtils::GetSaveFileName(this, tr("Export Cheats"), QString(), filter);
   if (filename.isEmpty())
     return;
 

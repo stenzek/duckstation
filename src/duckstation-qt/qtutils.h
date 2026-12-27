@@ -118,6 +118,11 @@ void OpenURL(QWidget* parent, const std::string_view url);
 void OpenTextFileDialog(QWidget* parent, const QString& title, const std::string& path, Qt::TextFormat format,
                         bool fixed_font = false);
 
+/// Replacement for QFileDialog::getSaveFileName() that returns a native path, and appends the extension from the
+/// selected filter if it is missing. Not all native dialogs do this, e.g. GNOME.
+QString GetSaveFileName(QWidget* parent, const QString& title, const QString& dir, const QString& filter,
+                        QString* selected_filter = nullptr);
+
 /// Prompts for a 32-bit value in hex.
 std::optional<unsigned> PromptForHexValue(QWidget* parent, const QString& title, const QString& label,
                                           std::optional<unsigned> initial_value = std::nullopt);

@@ -532,8 +532,7 @@ void MemoryCardEditorWindow::newCard(Card* card)
 {
   promptForSave(card);
 
-  QString filename = QDir::toNativeSeparators(
-    QFileDialog::getSaveFileName(this, tr("Select Memory Card"), QString(), tr(MEMORY_CARD_IMAGE_FILTER)));
+  QString filename = QtUtils::GetSaveFileName(this, tr("Select Memory Card"), QString(), tr(MEMORY_CARD_IMAGE_FILTER));
   if (filename.isEmpty())
     return;
 
@@ -724,8 +723,8 @@ void MemoryCardEditorWindow::doUndeleteFile()
 
 void MemoryCardEditorWindow::doExportSaveFile()
 {
-  QString filename = QDir::toNativeSeparators(
-    QFileDialog::getSaveFileName(this, tr("Select Single Save File"), QString(), tr(SINGLE_SAVEFILE_FILTER)));
+  QString filename =
+    QtUtils::GetSaveFileName(this, tr("Select Single Save File"), QString(), tr(SINGLE_SAVEFILE_FILTER));
 
   if (filename.isEmpty())
     return;
@@ -752,8 +751,7 @@ void MemoryCardEditorWindow::doExtractIcon()
     return;
 
   const QString default_filename = QString::fromStdString(fi->filename) + QStringLiteral(".png");
-  const QString filename = QDir::toNativeSeparators(
-    QFileDialog::getSaveFileName(this, tr("Extract Icon"), default_filename, tr(ICON_IMAGE_FILTER)));
+  const QString filename = QtUtils::GetSaveFileName(this, tr("Extract Icon"), default_filename, tr(ICON_IMAGE_FILTER));
   if (filename.isEmpty())
     return;
 
@@ -778,8 +776,8 @@ void MemoryCardEditorWindow::doExtractAnimatedIcon()
     return;
 
   const QString default_filename = QString::fromStdString(fi->filename) + QStringLiteral(".png");
-  const QString filename = QDir::toNativeSeparators(
-    QFileDialog::getSaveFileName(this, tr("Extract Animated Icon"), default_filename, tr(ANIMATED_ICON_IMAGE_FILTER)));
+  const QString filename =
+    QtUtils::GetSaveFileName(this, tr("Extract Animated Icon"), default_filename, tr(ANIMATED_ICON_IMAGE_FILTER));
   if (filename.isEmpty())
     return;
 
