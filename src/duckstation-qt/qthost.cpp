@@ -1532,9 +1532,13 @@ void CoreThread::shutdownSystem(bool save_state, bool check_safety)
   {
     confirmActionWithSafetyCheck(tr("shut down"), true, true, [save_state](bool result) {
       if (result)
+      {
         g_core_thread->shutdownSystem(save_state, false);
-      else
-        g_core_thread->setSystemPaused(false);
+        return;
+      }
+
+      Host::RunOnUIThread([]() { g_main_window->cancelPendingExit(); });
+      g_core_thread->setSystemPaused(false);
     });
     return;
   }

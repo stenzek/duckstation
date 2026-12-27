@@ -3391,6 +3391,11 @@ void MainWindow::requestExit(bool allow_confirm /* = true */)
   requestShutdown(allow_confirm, true, g_settings.save_state_on_exit, true, true, true, true);
 }
 
+void MainWindow::cancelPendingExit()
+{
+  m_is_closing = false;
+}
+
 void MainWindow::onSettingsReloaded()
 {
 #ifdef _WIN32
