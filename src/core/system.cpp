@@ -691,6 +691,9 @@ void System::SetGameStarted()
            s_state.exe_override.empty() ? s_state.game_entry_pc : CPU::g_state.pc);
   s_state.game_started = true;
 
+  // Display offsets aren't applied until the game starts.
+  GPU::UpdateCRTCDisplayParameters();
+
   // Some games don't initialize the SPU, leaving the shell's reverb buffer looping. Make it look like a fast boot.
   if (g_settings.bios_reset_spu_on_game_start)
     SPU::Reset();

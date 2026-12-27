@@ -166,7 +166,6 @@ static void UpdatePartialDisplay();
 // Sets dots per scanline
 static void UpdateCRTCConfig();
 static void UpdateCRTCConfig(u16 old_vram_width, u16 old_vram_height, u16 old_vertical_total);
-static void UpdateCRTCDisplayParameters();
 static void UpdateCRTCDisplayParameters(u16 old_vram_width, u16 old_vram_height);
 static void UpdateCRTCHBlankFlag();
 static bool SetCRTCVBlank(bool vblank);
@@ -1555,6 +1554,13 @@ void GPU::UpdateCRTCDisplayParameters(u16 old_vram_width, u16 old_vram_height)
   CRTCState& cs = s_locals.crtc_state;
   const DisplayCropMode crop_mode = g_settings.display_crop_mode;
 
+  // Offsets are specific to the game, the BIOS shell is always at the standard position.
+  const bool apply_offsets = System::IsGameStarted();
+  const s32 active_start_offset = apply_offsets ? g_settings.display_active_start_offset : 0;
+  const s32 active_end_offset = apply_offsets ? g_settings.display_active_end_offset : 0;
+  const s32 line_start_offset = apply_offsets ? g_settings.display_line_start_offset : 0;
+  const s32 line_end_offset = apply_offsets ? g_settings.display_line_end_offset : 0;
+
   const u16 horizontal_total = (s_locals.GPUSTAT.pal_mode ? PAL_HALF_TICKS_PER_LINE : NTSC_HALF_TICKS_PER_LINE) / 2;
   const u16 vertical_total = s_locals.GPUSTAT.pal_mode ? PAL_TOTAL_LINES : NTSC_TOTAL_LINES;
   const u16 horizontal_display_start =
@@ -1582,16 +1588,14 @@ void GPU::UpdateCRTCDisplayParameters(u16 old_vram_width, u16 old_vram_height)
 
       case DisplayCropMode::Overscan:
       case DisplayCropMode::OverscanUncorrected:
-        cs.horizontal_visible_start = static_cast<u16>(std::max<s32>(
-          0, static_cast<s32>(PAL_OVERSCAN_HORIZONTAL_ACTIVE_START) + g_settings.display_active_start_offset));
-        cs.horizontal_visible_end = static_cast<u16>(
-          std::max<s32>(cs.horizontal_visible_start,
-                        static_cast<s32>(PAL_OVERSCAN_HORIZONTAL_ACTIVE_END) + g_settings.display_active_end_offset));
-        cs.vertical_visible_start = static_cast<u16>(std::max<s32>(
-          0, static_cast<s32>(PAL_OVERSCAN_VERTICAL_ACTIVE_START) + g_settings.display_line_start_offset));
-        cs.vertical_visible_end =
-          static_cast<u16>(std::max<s32>(cs.vertical_visible_start, static_cast<s32>(PAL_OVERSCAN_VERTICAL_ACTIVE_END) +
-                                                                      g_settings.display_line_end_offset));
+        cs.horizontal_visible_start = static_cast<u16>(
+          std::max<s32>(0, static_cast<s32>(PAL_OVERSCAN_HORIZONTAL_ACTIVE_START) + active_start_offset));
+        cs.horizontal_visible_end = static_cast<u16>(std::max<s32>(
+          cs.horizontal_visible_start, static_cast<s32>(PAL_OVERSCAN_HORIZONTAL_ACTIVE_END) + active_end_offset));
+        cs.vertical_visible_start =
+          static_cast<u16>(std::max<s32>(0, static_cast<s32>(PAL_OVERSCAN_VERTICAL_ACTIVE_START) + line_start_offset));
+        cs.vertical_visible_end = static_cast<u16>(std::max<s32>(
+          cs.vertical_visible_start, static_cast<s32>(PAL_OVERSCAN_VERTICAL_ACTIVE_END) + line_end_offset));
         break;
 
       case DisplayCropMode::Borders:
@@ -1625,16 +1629,14 @@ void GPU::UpdateCRTCDisplayParameters(u16 old_vram_width, u16 old_vram_height)
 
       case DisplayCropMode::Overscan:
       case DisplayCropMode::OverscanUncorrected:
-        cs.horizontal_visible_start = static_cast<u16>(std::max<s32>(
-          0, static_cast<s32>(NTSC_OVERSCAN_HORIZONTAL_ACTIVE_START) + g_settings.display_active_start_offset));
-        cs.horizontal_visible_end = static_cast<u16>(
-          std::max<s32>(cs.horizontal_visible_start,
-                        static_cast<s32>(NTSC_OVERSCAN_HORIZONTAL_ACTIVE_END) + g_settings.display_active_end_offset));
-        cs.vertical_visible_start = static_cast<u16>(std::max<s32>(
-          0, static_cast<s32>(NTSC_OVERSCAN_VERTICAL_ACTIVE_START) + g_settings.display_line_start_offset));
-        cs.vertical_visible_end = static_cast<u16>(
-          std::max<s32>(cs.vertical_visible_start,
-                        static_cast<s32>(NTSC_OVERSCAN_VERTICAL_ACTIVE_END) + g_settings.display_line_end_offset));
+        cs.horizontal_visible_start = static_cast<u16>(
+          std::max<s32>(0, static_cast<s32>(NTSC_OVERSCAN_HORIZONTAL_ACTIVE_START) + active_start_offset));
+        cs.horizontal_visible_end = static_cast<u16>(std::max<s32>(
+          cs.horizontal_visible_start, static_cast<s32>(NTSC_OVERSCAN_HORIZONTAL_ACTIVE_END) + active_end_offset));
+        cs.vertical_visible_start =
+          static_cast<u16>(std::max<s32>(0, static_cast<s32>(NTSC_OVERSCAN_VERTICAL_ACTIVE_START) + line_start_offset));
+        cs.vertical_visible_end = static_cast<u16>(std::max<s32>(
+          cs.vertical_visible_start, static_cast<s32>(NTSC_OVERSCAN_VERTICAL_ACTIVE_END) + line_end_offset));
         break;
 
       case DisplayCropMode::Borders:

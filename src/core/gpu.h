@@ -83,6 +83,9 @@ void SetVBlankEndCheatsEnabled(bool enabled);
 /// Recompile shaders/recreate framebuffers when needed.
 void UpdateSettings(const Settings& old_settings);
 
+/// Recalculates the visible display area. Call when the game starts, as display offsets don't apply before then.
+void UpdateCRTCDisplayParameters();
+
 /// Returns the full display resolution of the GPU, including padding.
 std::pair<u32, u32> GetFullDisplayResolution();
 
