@@ -20,6 +20,12 @@
 #include <QtWidgets/QStyle>
 #include <QtWidgets/QStyleFactory>
 
+#ifdef __linux__
+#include <QtDBus/QDBusConnection>
+#include <QtDBus/QDBusMessage>
+#include <QtDBus/QDBusReply>
+#endif
+
 using namespace Qt::StringLiterals;
 
 LOG_CHANNEL(Host);
@@ -30,6 +36,9 @@ static void SetThemeAttributes(bool is_stylesheet_theme, bool is_variable_color_
 static void SetStyleFromSettings();
 static void SetStyleSheet(const QString& stylesheet);
 static bool LoadStyledFusionTheme(std::string_view name);
+#ifdef __linux__
+static QFont GetSystemFont();
+#endif
 
 namespace {
 struct ThemesLocals
@@ -62,6 +71,52 @@ const char* QtHost::GetDefaultThemeName()
 #endif
 }
 
+#ifdef __linux__
+
+QFont QtHost::GetSystemFont()
+{
+  // Every other desktop manages to tell Qt which font to use. GNOME, of course, is special, and Qt can only read its
+  // font through the GTK platform theme. I'm not dragging in all of GTK just to find out the name of a font.
+  //
+  // Instead, we get to use the portal, which we have Flatpak to thank for. They locked applications in a box, noticed
+  // that they could no longer read basic desktop settings, and rather than reconsider any of their life choices,
+  // invented a D-Bus service to pass strings through the hole they'd just plugged. We're not a crappak, and never asked
+  // to be part of this, but apparently everyone gets to suffer equally. Truly the pinnacle of desktop engineering.
+  QFont font = QGuiApplication::font();
+  if (!qgetenv("XDG_CURRENT_DESKTOP").contains("GNOME"))
+    return font;
+
+  // Read() wraps the value in a variant, inside another variant, because one clearly wasn't enough. ReadOne() was added
+  // to fix this braindamage, but older portals don't have it, so we're stuck with the stupid version.
+  QDBusMessage msg =
+    QDBusMessage::createMethodCall(u"org.freedesktop.portal.Desktop"_s, u"/org/freedesktop/portal/desktop"_s,
+                                   u"org.freedesktop.portal.Settings"_s, u"Read"_s);
+  msg << u"org.gnome.desktop.interface"_s << u"font-name"_s;
+
+  const QDBusReply<QVariant> reply = QDBusConnection::sessionBus().call(msg, QDBus::Block, 1000);
+  if (!reply.isValid())
+  {
+    WARNING_LOG("Failed to get GNOME font: {}", reply.error().message().toStdString());
+    return font;
+  }
+
+  // And after all that, the family and size are mashed together in one string, e.g. "Adwaita Sans 11". Fantastic.
+  const QString font_name = qvariant_cast<QDBusVariant>(reply.value()).variant().toString();
+  const qsizetype split = font_name.lastIndexOf(' ');
+  const double point_size = font_name.sliced(split + 1).toDouble();
+  if (split <= 0 || point_size <= 0.0)
+  {
+    WARNING_LOG("Failed to parse GNOME font '{}'", font_name.toStdString());
+    return font;
+  }
+
+  font.setFamily(font_name.first(split));
+  font.setPointSizeF(point_size);
+  return font;
+}
+
+#endif
+
 void QtHost::UpdateApplicationTheme()
 {
   if (!s_themes_locals.unthemed_style_name_set)
@@ -80,7 +135,7 @@ void QtHost::UpdateApplicationTheme()
   {
     update_font = true;
     s_themes_locals.system_font_set = true;
-    s_themes_locals.system_font = QGuiApplication::font();
+    s_themes_locals.system_font = GetSystemFont();
   }
   if (update_font)
   {
