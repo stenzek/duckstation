@@ -81,12 +81,15 @@
 #include <QtCore/QtPlugin>
 #include <QtGui/QClipboard>
 #include <QtGui/QKeyEvent>
+#include <QtGui/private/qhighdpiscaling_p.h>
 #include <algorithm>
 #include <cmath>
 #include <csignal>
 #include <cstdio>
 #include <cstdlib>
 #include <memory>
+#include <qpa/qplatformwindow.h>
+#include <qpa/qwindowsysteminterface.h>
 
 #if defined(_WIN32)
 #include "common/windows_headers.h"
@@ -207,6 +210,7 @@ struct State
   std::once_flag fixed_font_once_flag;
   QStringList fixed_font_families;
   QFont fixed_font;
+  qreal system_scale_factor = 1.0;
   bool batch_mode = false;
   bool nogui_mode = false;
   bool start_fullscreen_ui = false;
@@ -396,6 +400,35 @@ bool QtHost::InBatchMode()
 bool QtHost::InNoGUIMode()
 {
   return s_state.nogui_mode;
+}
+
+void QtHost::UpdateUIScale()
+{
+  qreal factor = s_state.system_scale_factor;
+  if (Core::ContainsBaseSettingValue(Settings::INTERFACE_SECTION_NAME, "UIScale"))
+  {
+    const int ui_scale =
+      std::clamp(Core::GetBaseIntSettingValue(Settings::INTERFACE_SECTION_NAME, "UIScale", 100), 50, 200);
+    factor = static_cast<qreal>(ui_scale) / 100.0;
+  }
+
+  QHighDpiScaling::setGlobalFactor(factor);
+
+  // Qt doesn't update existing windows, so do the same as when a window is moved to a screen with a different DPI.
+  // The size in pixels hasn't changed, but the logical size has.
+  const QWindowList windows = QGuiApplication::allWindows();
+  for (QWindow* const window : windows)
+  {
+    if (!window->handle())
+      continue;
+
+    QWindowSystemInterface::handleWindowDevicePixelRatioChanged<QWindowSystemInterface::SynchronousDelivery>(window);
+    if (window->isTopLevel())
+    {
+      QWindowSystemInterface::handleGeometryChange<QWindowSystemInterface::SynchronousDelivery>(
+        window, window->handle()->geometry());
+    }
+  }
 }
 
 static QStringList GetRelaunchArguments(const QStringList& args)
@@ -3553,6 +3586,13 @@ int main(int argc, char* argv[])
   // Remove any previous-version remnants.
   if (s_state.cleanup_after_update)
     AutoUpdaterDialog::cleanupAfterUpdate();
+
+  // Save the original scale, so it can be restored when the setting is reset.
+  s_state.system_scale_factor = QHighDpiScaling::factor(static_cast<const QPlatformScreen*>(nullptr));
+
+  // Leave the scale alone if it's not set, so QT_SCALE_FACTOR still works.
+  if (Core::ContainsBaseSettingValue(Settings::INTERFACE_SECTION_NAME, "UIScale"))
+    UpdateUIScale();
 
   // Set theme before creating any windows.
   UpdateApplicationTheme();

@@ -120,6 +120,29 @@ AdvancedSettingsWidget::AdvancedSettingsWidget(SettingsWindow* dialog, QWidget* 
     SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.cdromIgnoreHostSubcode, Settings::CDROM_SECTION_NAME,
                                                  "IgnoreHostSubcode", false);
 
+    SettingWidgetBinder::BindSliderAndLabelToIntSetting(sif, m_ui.uiScale, m_ui.uiScaleValue, m_ui.resetUIScale,
+                                                        Settings::INTERFACE_SECTION_NAME, "UIScale", 100,
+                                                        QStringLiteral("%"));
+    if (!Core::ContainsBaseSettingValue(Settings::INTERFACE_SECTION_NAME, "UIScale"))
+      m_ui.uiScaleValue->setText(tr("Default"));
+
+    // Tracking is disabled, because changing the scale moves the slider while it's being dragged.
+    connect(m_ui.uiScale, &QSlider::sliderMoved, m_ui.uiScaleValue,
+            [this](int value) { m_ui.uiScaleValue->setText(QStringLiteral("%1%").arg(value)); });
+    connect(m_ui.uiScale, &QSlider::sliderReleased, this, [this]() {
+      // valueChanged() isn't emitted when it's released where it started.
+      if (!Core::ContainsBaseSettingValue(Settings::INTERFACE_SECTION_NAME, "UIScale"))
+        m_ui.uiScaleValue->setText(tr("Default"));
+    });
+    connect(m_ui.uiScale, &QSlider::valueChanged, this, &QtHost::UpdateUIScale);
+    connect(m_ui.resetUIScale, &QAbstractButton::clicked, this, [this]() {
+      m_ui.uiScaleValue->setText(tr("Default"));
+      QtHost::UpdateUIScale(); // reset doesn't emit valueChanged()
+    });
+    dialog->registerWidgetHelp(m_ui.uiScale, tr("UI Scale"), tr("Default"),
+                               tr("Changes the size of the interface, on top of the scaling already applied by your "
+                                  "system."));
+
     connect(m_ui.refreshWebCache, &QAbstractButton::clicked, this, &AdvancedSettingsWidget::refreshWebCacheSize);
     connect(m_ui.clearWebCache, &QAbstractButton::clicked, this, &AdvancedSettingsWidget::onClearWebCacheClicked);
     refreshWebCacheSize();
@@ -139,6 +162,10 @@ AdvancedSettingsWidget::AdvancedSettingsWidget(SettingsWindow* dialog, QWidget* 
   {
     delete std::exchange(m_ui.logChannels, nullptr);
     delete std::exchange(m_ui.showDebugMenu, nullptr);
+    delete std::exchange(m_ui.uiScaleLabel, nullptr);
+    delete std::exchange(m_ui.uiScale, nullptr);
+    delete std::exchange(m_ui.uiScaleValue, nullptr);
+    delete std::exchange(m_ui.resetUIScale, nullptr);
     delete std::exchange(m_ui.cdromHostReadSpeedLabel, nullptr);
     delete std::exchange(m_ui.cdromHostReadSpeed, nullptr);
     delete std::exchange(m_ui.cdromIgnoreHostSubcode, nullptr);

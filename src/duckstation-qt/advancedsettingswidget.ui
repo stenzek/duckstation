@@ -111,20 +111,84 @@
      <property name="title">
       <string>Interface Settings</string>
      </property>
-     <layout class="QGridLayout" name="interfaceSettingsLayout">
+     <layout class="QGridLayout" name="interfaceSettingsLayout" columnstretch="0,1" columnminimumwidth="150,0">
       <item row="0" column="0">
-       <widget class="QCheckBox" name="showDebugMenu">
+       <widget class="QLabel" name="uiScaleLabel">
         <property name="text">
-         <string>Show Debug Menu</string>
+         <string>UI Scale:</string>
         </property>
        </widget>
       </item>
       <item row="0" column="1">
-       <widget class="QCheckBox" name="useRAIntegration">
-        <property name="text">
-         <string>Enable RAIntegration</string>
-        </property>
-       </widget>
+       <layout class="QHBoxLayout" name="uiScaleLayout" stretch="1,0,0">
+        <item>
+         <widget class="QSlider" name="uiScale">
+          <property name="minimum">
+           <number>50</number>
+          </property>
+          <property name="maximum">
+           <number>200</number>
+          </property>
+          <property name="singleStep">
+           <number>1</number>
+          </property>
+          <property name="value">
+           <number>100</number>
+          </property>
+          <property name="tracking">
+           <bool>false</bool>
+          </property>
+          <property name="orientation">
+           <enum>Qt::Orientation::Horizontal</enum>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="uiScaleValue">
+          <property name="minimumSize">
+           <size>
+            <width>36</width>
+            <height>0</height>
+           </size>
+          </property>
+          <property name="text">
+           <string notr="true">100%</string>
+          </property>
+          <property name="alignment">
+           <set>Qt::AlignmentFlag::AlignRight|Qt::AlignmentFlag::AlignTrailing|Qt::AlignmentFlag::AlignVCenter</set>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="resetUIScale">
+          <property name="toolTip">
+           <string>Reset UI Scale</string>
+          </property>
+          <property name="icon">
+           <iconset resource="resources/duckstation-qt.qrc">
+            <normaloff>:/icons/monochrome/svg/delete-back-2-line.svg</normaloff>:/icons/monochrome/svg/delete-back-2-line.svg</iconset>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item row="1" column="0" colspan="2">
+       <layout class="QGridLayout" name="interfaceOptionsLayout">
+        <item row="0" column="0">
+         <widget class="QCheckBox" name="showDebugMenu">
+          <property name="text">
+           <string>Show Debug Menu</string>
+          </property>
+         </widget>
+        </item>
+        <item row="0" column="1">
+         <widget class="QCheckBox" name="useRAIntegration">
+          <property name="text">
+           <string>Enable RAIntegration</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
       </item>
      </layout>
     </widget>
