@@ -1854,12 +1854,14 @@ void CPU::PGXP::CPU_DIV(Instruction instr, u32 rsVal, u32 rtVal)
   // There's no precise result for a zero divisor, the native values are used instead.
   const bool zero_divisor = (rtVal == 0 || vt == 0.0);
   const u32 divisor_flags = zero_divisor ? 0 : (prtVal.flags & VALID_XY);
-  const double lo = zero_divisor ? 0.0 : (vs / vt);
+
+  // Quantize before splitting, otherwise a tiny negative value has a zero low half and a -1 upper half.
+  const double lo = zero_divisor ? 0.0 : (std::trunc(vs / vt * (USHRT_MAX + 1)) / (USHRT_MAX + 1));
   ploVal.y = static_cast<float>(f16Sign(f16Overflow(lo)));
   ploVal.x = static_cast<float>(f16Sign(lo));
   ploVal.flags |= VALID_TAINTED_Z | divisor_flags;
 
-  const double hi = zero_divisor ? 0.0 : std::fmod(vs, vt);
+  const double hi = zero_divisor ? 0.0 : (std::trunc(std::fmod(vs, vt) * (USHRT_MAX + 1)) / (USHRT_MAX + 1));
   phiVal.y = static_cast<float>(f16Sign(f16Overflow(hi)));
   phiVal.x = static_cast<float>(f16Sign(hi));
   phiVal.flags |= VALID_TAINTED_Z | divisor_flags;
@@ -1909,8 +1911,12 @@ void CPU::PGXP::CPU_DIVU(Instruction instr, u32 rsVal, u32 rtVal)
   // Z/valid is the same
   phiVal = ploVal;
 
+  // The precise value of a native zero can be just below zero, which would wrap to a huge unsigned value.
+  const bool below_zero = (rsVal == 0 && prsVal.GetValidX(rsVal) < 0.0f);
   const double vs =
-    f16Unsign(prsVal.GetValidX(rsVal)) + f16Unsign(prsVal.GetValidY(rsVal)) * static_cast<double>(1 << 16);
+    below_zero ?
+      0.0 :
+      (f16Unsign(prsVal.GetValidX(rsVal)) + f16Unsign(prsVal.GetValidY(rsVal)) * static_cast<double>(1 << 16));
   const double vt =
     f16Unsign(prtVal.GetValidX(rtVal)) + f16Unsign(prtVal.GetValidY(rtVal)) * static_cast<double>(1 << 16);
 

@@ -573,6 +573,32 @@ TEST_F(PGXPTest, MultiplyKeepsFractionInLowHalf)
   EXPECT_NEAR(Get(LO).y, 151.5, TOLERANCE);
 }
 
+TEST_F(PGXPTest, DivideOfTinyNegativeValueDoesNotWrap)
+{
+  static constexpr u32 LO = static_cast<u32>(CPU::Reg::lo);
+  static constexpr u32 HI = static_cast<u32>(CPU::Reg::hi);
+
+  // The quotient and remainder round to zero, so the upper half has to be zero too.
+  Set(R_V0, 0, -0.008f, -1.0f);
+  Set(R_V1, 1114, 1114.0f, 0.0f);
+  CPU::PGXP::CPU_DIV(R(R_V0, R_V1, 0), 0, 1114);
+  EXPECT_NEAR(Scalar(Get(LO)), 0.0, TOLERANCE);
+  EXPECT_NEAR(Scalar(Get(HI)), -0.008, TOLERANCE);
+  Set(R_V0, 0, -0.000001f, -1.0f);
+  CPU::PGXP::CPU_DIV(R(R_V0, R_V1, 0), 0, 1114);
+  EXPECT_NEAR(Scalar(Get(HI)), 0.0, TOLERANCE);
+
+  // Values just below zero, with either upper half, aren't huge unsigned values.
+  for (const float y : {-1.0f, 0.0f})
+  {
+    Set(R_V0, 0, -0.3f, y);
+    Set(R_V1, 100, 100.0f, 0.0f);
+    CPU::PGXP::CPU_DIVU(R(R_V0, R_V1, 0), 0, 100);
+    EXPECT_EQ(Scalar(Get(LO)), 0.0);
+    EXPECT_EQ(Scalar(Get(HI)), 0.0);
+  }
+}
+
 TEST_F(PGXPTest, ZeroNegationOfNativeZeroIsOnlyPreciseForExactZero)
 {
   // Negating a natively zero value, the fractions aren't negated, so only an exact zero gives a precise result.
