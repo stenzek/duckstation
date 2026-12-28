@@ -284,6 +284,33 @@ TEST_F(PGXPTest, ShiftUpperHalfMatchesNativeForIntegerValues)
   }
 }
 
+TEST_F(PGXPTest, ShiftKeepsFractionWhenLowHalfHasOnlySignBitsLeft)
+{
+  // Results of 0 or 15 modulo 16 shift the low half on its own down to 0 or -1, but the upper half still has bits.
+  static constexpr u32 SHIFT = 12;
+  for (const float result : {62.5f, 63.5f, 64.5f, 1023.25f, -16.5f, -48.75f, -64.5f})
+  {
+    const s32 value = static_cast<s32>(result * static_cast<float>(1 << SHIFT));
+    const u32 bits = static_cast<u32>(value);
+    const float x = static_cast<float>(static_cast<s16>(bits));
+    const float y = static_cast<float>(value >> 16);
+
+    Set(R_V0, bits, x, y);
+    CPU::PGXP::CPU_SRA(R(0, R_V0, R_V1, SHIFT), bits);
+    EXPECT_EQ(Get(R_V1).x, result);
+    EXPECT_EQ(Get(R_V1).y, (value < 0) ? -1.0f : 0.0f);
+
+    // Logical shifts also keep the fraction of values without depth.
+    if (value >= 0)
+    {
+      Set(R_V0, bits, x, y, VALID_XY, 0.0f);
+      CPU::PGXP::CPU_SRL(R(0, R_V0, R_V1, SHIFT), bits);
+      EXPECT_EQ(Get(R_V1).x, result);
+      EXPECT_EQ(Get(R_V1).y, 0.0f);
+    }
+  }
+}
+
 //////////////////////////////////////////////////////////////////////////
 // Shifts: invalid components
 //////////////////////////////////////////////////////////////////////////

@@ -2072,13 +2072,16 @@ ALWAYS_INLINE_RELEASE void CPU::PGXP::CPU_SRx(Instruction instr, u32 rtVal, u32 
   const u32 dX = static_cast<u32>(static_cast<s32>(iX) >> sh);
   const u32 dY = sign ? static_cast<u32>(static_cast<s32>(iY) >> sh) : (iY >> sh);
 
-  if (LOWORD_S16(dX) != HIWORD_S16(iX))
+  const bool y_is_sign = ((HIWORD_S16(dY) == 0) || (HIWORD_S16(dY) == -1));
+  const bool x_is_scalar = (LOWORD_S16(dY) != HIWORD_S16(iX));
+
+  // The low half on its own can shift down to only sign bits when bits of the upper half move into it. Its fraction is
+  // still needed then.
+  if (LOWORD_S16(dX) != HIWORD_S16(iX) || (y_is_sign && x_is_scalar))
     x = x / static_cast<double>(1 << sh);
   else
     x = LOWORD_S16(dX); // only sign bits left
 
-  const bool y_is_sign = ((HIWORD_S16(dY) == 0) || (HIWORD_S16(dY) == -1));
-  const bool x_is_scalar = (LOWORD_S16(dY) != HIWORD_S16(iX));
   if (x_is_scalar)
   {
     // When the upper half keeps significant bits (e.g. averaging packed coordinates), its fraction stays in y below, so
