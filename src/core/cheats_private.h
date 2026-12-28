@@ -25,8 +25,8 @@ public:
   ALWAYS_INLINE CodeActivation GetActivation() const { return m_metadata.activation; }
   ALWAYS_INLINE bool IsManuallyActivated() const { return (m_metadata.activation == CodeActivation::Manual); }
   ALWAYS_INLINE bool HasOptions() const { return m_metadata.has_options; }
+  ALWAYS_INLINE bool HasAnySettingOverrides() const { return m_metadata.HasAnySettingOverrides(); }
 
-  bool HasAnySettingOverrides() const;
   void ApplySettingOverrides() const;
 
   virtual void SetOptionValue(u32 value) = 0;

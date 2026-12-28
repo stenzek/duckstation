@@ -231,6 +231,54 @@ TEST(Cheats, ParseAndFormatAutoEnableKeys)
   EXPECT_EQ(Cheats::FormatCodeForFile(code), input);
 }
 
+TEST(Cheats, SettingOverridesWithoutBody)
+{
+  static constexpr std::string_view first = "[First]\n"
+                                            "Type = Gameshark\n"
+                                            "Activation = EndFrame\n"
+                                            "DrawOversizedPolygons = true\n"
+                                            "EnableWithWidescreen = true\n";
+  static constexpr std::string_view second = "[Second]\n"
+                                             "Type = Gameshark\n"
+                                             "Activation = EndFrame\n"
+                                             "OverrideCPUOverclock = 200\n";
+  const std::string input = fmt::format("{}\n{}", first, second);
+
+  Cheats::CodeInfoList codes;
+  Error error;
+  ASSERT_TRUE(Cheats::ImportCodesFromString(&codes, input, Cheats::FileFormat::DuckStation, true, &error))
+    << error.GetDescription();
+  ASSERT_EQ(codes.size(), 2u);
+  EXPECT_TRUE(codes[0].draw_oversized_polygons);
+  EXPECT_TRUE(codes[0].body.empty());
+  EXPECT_EQ(Cheats::FormatCodeForFile(codes[0]), first);
+  EXPECT_EQ(codes[1].override_cpu_overclock, 200u);
+  EXPECT_EQ(Cheats::FormatCodeForFile(codes[1]), second);
+
+  // the file range has to include the metadata, otherwise it is left behind when replacing or removing the code
+  TempFile file("settings_only", "cht");
+  ASSERT_TRUE(FileSystem::WriteStringToFile(file.GetPath().c_str(), input));
+  ASSERT_TRUE(Cheats::SaveCodesToFile(file.GetPath().c_str(), codes, &error)) << error.GetDescription();
+  EXPECT_EQ(FileSystem::ReadFileToString(file.GetPath().c_str()), input);
+  ASSERT_TRUE(Cheats::UpdateCodeInFile(file.GetPath().c_str(), "First", nullptr, &error)) << error.GetDescription();
+  EXPECT_EQ(FileSystem::ReadFileToString(file.GetPath().c_str()), fmt::format("\n{}", second));
+
+  for (const Cheats::CodeType type : {Cheats::CodeType::Gameshark, Cheats::CodeType::Assembly})
+  {
+    Cheats::CodeMetadata metadata = MakeMetadata(type);
+    metadata.draw_oversized_polygons = true;
+    const std::unique_ptr<Cheats::CheatCode> code = Cheats::ParseCode(std::move(metadata), "", &error);
+    ASSERT_TRUE(code) << error.GetDescription();
+    EXPECT_TRUE(code->HasAnySettingOverrides());
+    code->Apply();
+  }
+
+  // without any overrides, the patch would do nothing
+  codes.clear();
+  EXPECT_FALSE(Cheats::ImportCodesFromString(&codes, "[Code]\nEnableWithWidescreen = true\n",
+                                             Cheats::FileFormat::DuckStation, true, &error));
+}
+
 TEST(Cheats, ParseAndFormatPatchRelationKeys)
 {
   static constexpr std::string_view input = "[Frame Rate\\120 FPS]\n"

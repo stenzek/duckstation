@@ -274,15 +274,14 @@ Cheats::CheatCode::CheatCode(CodeMetadata metadata) : m_metadata(std::move(metad
 
 Cheats::CheatCode::~CheatCode() = default;
 
-bool Cheats::CheatCode::HasAnySettingOverrides() const
+bool Cheats::CodeMetadata::HasAnySettingOverrides() const
 {
-  return (m_metadata.disable_widescreen_rendering || m_metadata.force_pgxp_preserve_projection_precision ||
-          m_metadata.force_vsync_timeout_scaling || m_metadata.force_spu_immediate_key_on_off ||
-          m_metadata.override_ram_size.has_value() || m_metadata.override_vram_size.has_value() ||
-          m_metadata.override_aspect_ratio.has_value() || m_metadata.override_video_timing.has_value() ||
-          m_metadata.override_pgxp_cpu_mode.has_value() || m_metadata.override_cpu_overclock.has_value() ||
-          !m_metadata.override_cpu_overclock_with.empty() || m_metadata.draw_oversized_polygons ||
-          m_metadata.override_cdrom_max_read_speedup_cycles.has_value());
+  return (disable_widescreen_rendering || force_pgxp_preserve_projection_precision || force_vsync_timeout_scaling ||
+          force_spu_immediate_key_on_off || override_ram_size.has_value() || override_vram_size.has_value() ||
+          override_aspect_ratio.has_value() || override_video_timing.has_value() ||
+          override_pgxp_cpu_mode.has_value() || override_cpu_overclock.has_value() ||
+          !override_cpu_overclock_with.empty() || draw_oversized_polygons ||
+          override_cdrom_max_read_speedup_cycles.has_value());
 }
 
 void Cheats::CheatCode::ApplySettingOverrides() const
@@ -778,9 +777,11 @@ std::string Cheats::FormatCodeForFile(const CodeInfo& code)
   while (!code_body.empty() && StringUtil::IsWhitespace(code_body.back()))
     code_body = code_body.substr(0, code_body.length() - 1);
   if (!code_body.empty())
+  {
     buf.append(code_body);
+    buf.push_back('\n');
+  }
 
-  buf.push_back('\n');
   return std::string(buf.begin(), buf.end());
 }
 
@@ -1681,7 +1682,7 @@ bool Cheats::ExtractCodeInfo(CodeInfoList* dst, std::string_view file_data, bool
       current_code.body = StringUtil::StripWhitespace(file_data.substr(
         current_code.file_offset_body_start, current_code.file_offset_end - current_code.file_offset_body_start));
     }
-    else
+    else if (!current_code.HasAnySettingOverrides())
     {
       if (!reader.LogError(error, stop_on_error, "Empty body for cheat '{}'", current_code.name))
         return false;
@@ -1876,6 +1877,13 @@ bool Cheats::ExtractCodeInfo(CodeInfoList* dst, std::string_view file_data, bool
         ParseSettingOverride(&current_code, key, value, reader.GetCurrentLineNumber());
       }
 
+      // include metadata in the range, in case there is no body
+      if (current_code.file_offset_end == current_code.file_offset_body_start)
+      {
+        current_code.file_offset_body_start = static_cast<u32>(reader.GetCurrentOffset());
+        current_code.file_offset_end = current_code.file_offset_body_start;
+      }
+
       // ignore other keys when we're only grabbing info
       continue;
     }
@@ -1891,7 +1899,7 @@ bool Cheats::ExtractCodeInfo(CodeInfoList* dst, std::string_view file_data, bool
       continue;
     }
 
-    if (current_code.file_offset_body_start == current_code.file_offset_start)
+    if (current_code.file_offset_end == current_code.file_offset_body_start)
       current_code.file_offset_body_start = static_cast<u32>(reader.GetCurrentLineOffset());
 
     // if it's a code line, update the ending point
@@ -1926,7 +1934,7 @@ void Cheats::ParseFile(CheatCodeList* dst_list, const std::string_view file_cont
 
   const auto finish_code = [&dst_list, &file_contents, &reader, &next_code_group, &next_code_metadata,
                             &next_code_ignored, &code_body_start]() {
-    if (!code_body_start.has_value())
+    if (!code_body_start.has_value() && !next_code_metadata.HasAnySettingOverrides())
     {
       WARNING_LOG("Empty cheat body at line {}", reader.GetCurrentLineNumber());
       next_code_metadata = {};
@@ -1934,8 +1942,9 @@ void Cheats::ParseFile(CheatCodeList* dst_list, const std::string_view file_cont
     }
 
     const SmallString code_name(next_code_metadata.name);
+    const size_t code_body_offset = code_body_start.value_or(reader.GetCurrentLineOffset());
     const std::string_view code_body =
-      file_contents.substr(code_body_start.value(), reader.GetCurrentLineOffset() - code_body_start.value());
+      file_contents.substr(code_body_offset, reader.GetCurrentLineOffset() - code_body_offset);
 
     if (!next_code_ignored)
       IgnoreConflictingOverrides(&next_code_metadata);
@@ -2968,7 +2977,8 @@ std::unique_ptr<Cheats::GamesharkCheatCode> Cheats::GamesharkCheatCode::Parse(Co
     code->instructions.push_back(inst);
   }
 
-  if (code && code->instructions.empty())
+  // patches can consist of only setting overrides
+  if (code && code->instructions.empty() && !code->HasAnySettingOverrides())
   {
     Error::SetStringFmt(error, "No instructions in code.");
     code.reset();
@@ -4818,7 +4828,8 @@ std::unique_ptr<Cheats::AssemblyCheatCode> Cheats::AssemblyCheatCode::Parse(Code
     pc = instruction_pc + CPU::INSTRUCTION_SIZE;
   }
 
-  if (code->instructions.empty())
+  // patches can consist of only setting overrides
+  if (code->instructions.empty() && !code->HasAnySettingOverrides())
   {
     Error::SetStringView(error, "No instructions in code.");
     return {};

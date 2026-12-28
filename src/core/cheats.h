@@ -76,6 +76,8 @@ struct CodeMetadata
   bool hidden : 1 = false;
   bool requires_restart : 1 = false;
   bool has_options : 1 = false; // unused in CodeInfo
+
+  bool HasAnySettingOverrides() const;
 };
 
 /// Contains all the information required to present a cheat code to the user.
