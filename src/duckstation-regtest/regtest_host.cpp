@@ -73,6 +73,8 @@ static void ApplyScheduledInputs(u32 frame);
 static bool ParseScheduledDump(std::string_view spec);
 static void RunScheduledDumps(u32 frame);
 static void RunScheduledCapture(u32 frame);
+static bool ParseScheduledDisc(std::string_view spec);
+static void RunScheduledDiscs(u32 frame);
 static u32 GetFramesExecuted();
 static bool OpenJSONFile();
 static void WriteJSONStart();
@@ -96,6 +98,12 @@ struct ScheduledDump
 {
   u32 frame;
   std::string type;
+  std::string path;
+};
+
+struct ScheduledDisc
+{
+  u32 frame;
   std::string path;
 };
 
@@ -133,6 +141,9 @@ struct Locals
 
   std::vector<ScheduledDump> scheduled_dumps;
   bool dump_failed = false;
+
+  std::vector<ScheduledDisc> scheduled_discs;
+  bool disc_failed = false;
 
   std::optional<MediaCaptureMode> capture_mode;
   std::string capture_path;
@@ -429,6 +440,7 @@ void Host::PumpMessagesOnCoreThread(u64 wait_until)
   if (s_locals.hash_interval > 0 && s_locals.frames_remaining > 0 && (frame % s_locals.hash_interval) == 0)
     DumpSystemStateHashes();
 
+  RunScheduledDiscs(frame);
   ApplyScheduledInputs(frame);
   if (s_locals.frames_remaining == 0)
   {
@@ -574,6 +586,38 @@ void RegTestHost::RunScheduledCapture(u32 frame)
   }
 }
 
+bool RegTestHost::ParseScheduledDisc(std::string_view spec)
+{
+  // <frame>:<path>, path can contain colons
+  const std::string_view::size_type path_pos = spec.find(':');
+  if (path_pos == std::string_view::npos)
+    return false;
+
+  const std::optional<u32> frame = StringUtil::FromCharsExact<u32>(spec.substr(0, path_pos));
+  const std::string_view path = spec.substr(path_pos + 1);
+  if (!frame.has_value() || path.empty())
+    return false;
+
+  s_locals.scheduled_discs.push_back({frame.value(), std::string(path)});
+  return true;
+}
+
+void RegTestHost::RunScheduledDiscs(u32 frame)
+{
+  for (const ScheduledDisc& disc : s_locals.scheduled_discs)
+  {
+    if (disc.frame != frame)
+      continue;
+
+    INFO_LOG("Frame {}: changing disc to '{}'", frame, disc.path);
+    if (!System::InsertMedia(disc.path.c_str()))
+    {
+      ERROR_LOG("Failed to change disc to '{}'", disc.path);
+      s_locals.disc_failed = true;
+    }
+  }
+}
+
 u32 RegTestHost::GetFramesExecuted()
 {
   return s_locals.frames_to_run - s_locals.frames_remaining;
@@ -665,6 +709,12 @@ int RegTestHost::GetRunResult(bool is_gpu_dump, const char** result_name)
     ERROR_LOG("Execution {} after {} of {} frames.", *result_name, GetFramesExecuted(), s_locals.frames_to_run);
     System::ShutdownSystem(false);
     return EXIT_STOPPED_EARLY;
+  }
+
+  if (s_locals.disc_failed)
+  {
+    *result_name = "disc_failed";
+    return EXIT_FAILURE;
   }
 
   if (s_locals.dump_failed)
@@ -1258,6 +1308,7 @@ void RegTestHost::PrintCommandLineHelp(const char* progname)
                "  -dump <frame>:<type>:<path>: Dumps state, ram, vram or spuram to path after frame completes,\n"
                "    before any inputs for that frame are applied. The path for vram must end in .png or .bin.\n"
                "    Can be repeated.\n");
+  std::fprintf(stderr, "  -disc <frame>:<path>: Changes the disc to path after frame completes. Can be repeated.\n");
   std::fprintf(stderr,
                "  -capture <video|audio|both>:<path>: Captures video, audio or both to path. The container is\n"
                "    chosen from the extension (e.g. .mp4, .mkv, .wav). Use -setting MediaCapture/<key>=<value>\n"
@@ -1420,6 +1471,16 @@ bool RegTestHost::ParseCommandLineParameters(int argc, char* argv[], std::option
         if (!ParseScheduledDump(argv[++i]))
         {
           ERROR_LOG("Invalid dump: {}", argv[i]);
+          return false;
+        }
+
+        continue;
+      }
+      else if (CHECK_ARG_PARAM("-disc"))
+      {
+        if (!ParseScheduledDisc(argv[++i]))
+        {
+          ERROR_LOG("Invalid disc: {}", argv[i]);
           return false;
         }
 
@@ -1739,6 +1800,16 @@ int main(int argc, char* argv[])
     }
   }
 
+  for (const ScheduledDisc& disc : s_locals.scheduled_discs)
+  {
+    if (disc.frame >= s_locals.frames_to_run)
+    {
+      ERROR_LOG("Disc frame {} must be less than the run length {}.", disc.frame, s_locals.frames_to_run);
+      System::ShutdownSystem(false);
+      goto cleanup;
+    }
+  }
+
   if (s_locals.capture_end != 0 && !s_locals.capture_mode.has_value())
   {
     ERROR_LOG("-capturerange requires -capture.");
@@ -1764,6 +1835,7 @@ int main(int argc, char* argv[])
   WriteJSONStart();
   RunScheduledDumps(0);
   RunScheduledCapture(0);
+  RunScheduledDiscs(0);
   ApplyScheduledInputs(0);
 
   {
