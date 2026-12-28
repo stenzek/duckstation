@@ -71,7 +71,6 @@ enum : u32
   INIT_TICKS = 4000000,
   INIT_FROM_STOPPED_TICKS = 62000000, // ~1.83 seconds, spin-up and initial seek
   ID_READ_TICKS = 33868,
-  MOTOR_ON_RESPONSE_TICKS = 400000,
 
   MAX_FAST_FORWARD_RATE = 12,
   FAST_FORWARD_RATE_STEP = 4,
@@ -2514,11 +2513,10 @@ void CDROM::ExecuteCommand(void*, TickCount ticks)
           return;
         }
 
-        // ensure bit is set, Armored Core - Master of Arena relies on it
-        s_state.secondary_status.motor_on = true;
+        // The motor doesn't report as on until it has spun up, which is also when the completion is sent.
+        // Syphon Filter 2 doesn't display its disc check message if the bit is set too early.
         StartMotor();
-
-        QueueCommandSecondResponse(Command::MotorOn, MOTOR_ON_RESPONSE_TICKS);
+        s_state.command_second_response = Command::MotorOn;
       }
 
       EndCommand();
@@ -2906,7 +2904,7 @@ void CDROM::ClearCommandSecondResponse()
 
 bool CDROM::SecondResponseNeedsEvent()
 {
-  // Seek, session change and braking completions come from the drive event instead.
+  // Seek, session change, spin-up and braking completions come from the drive event instead.
   switch (s_state.command_second_response)
   {
     case Command::None:
@@ -2917,6 +2915,9 @@ bool CDROM::SecondResponseNeedsEvent()
 
     case Command::Stop:
       return (s_state.drive_state != DriveState::Stopping);
+
+    case Command::MotorOn:
+      return (s_state.drive_state != DriveState::SpinningUp);
 
     default:
       return true;
@@ -3522,6 +3523,12 @@ void CDROM::DoSpinUpComplete()
   s_state.drive_event.Deactivate();
   s_state.secondary_status.ClearActiveBits();
   s_state.secondary_status.motor_on = true;
+
+  if (s_state.command_second_response == Command::MotorOn)
+  {
+    s_state.command_second_response = Command::None;
+    DoStatSecondResponse();
+  }
 }
 
 void CDROM::DoSpeedChangeOrImplicitTOCReadComplete()

@@ -1044,6 +1044,56 @@ TEST_F(CDROMControllerTest, InitFromStopped)
   EXPECT_LT(ToMilliseconds(complete->time), 1900.0);
 }
 
+// MotorOn doesn't report the motor as on until it has spun up, which is also when it completes.
+TEST_F(CDROMControllerTest, MotorOnFromStopped)
+{
+  ASSERT_EQ(Command(0x08).cause, INT_ACK);
+  ASSERT_TRUE(WaitForInterrupt(Seconds(1.0)).has_value());
+
+  const Response ack = Command(0x07);
+  EXPECT_EQ(ack.cause, INT_ACK);
+  EXPECT_EQ(ack.bytes.at(0), 0x00);
+
+  // Getstat drops the completion, but a second MotorOn completes with the original spin-up.
+  const GlobalTicks motor_on_time = m_command_time;
+  Run(Milliseconds(50));
+  EXPECT_EQ(Command(0x01).bytes.at(0), 0x00);
+  EXPECT_EQ(Command(0x07).cause, INT_ACK);
+
+  const std::optional<Response> complete = WaitForInterrupt(Seconds(3.0));
+  ASSERT_TRUE(complete.has_value());
+  EXPECT_EQ(complete->cause, INT_COMPLETE);
+  EXPECT_EQ(complete->bytes.at(0), STAT_MOTOR_ON);
+  EXPECT_GT(ToMilliseconds(Now() - motor_on_time), 950.0);
+  EXPECT_LT(ToMilliseconds(Now() - motor_on_time), 1050.0);
+  EXPECT_FALSE(WaitForInterrupt(Seconds(2.0)).has_value());
+  EXPECT_EQ(Command(0x07).cause, INT_ERROR);
+}
+
+// The completion still comes from the spin-up after loading a state.
+TEST_F(CDROMControllerTest, LoadStateDuringMotorOn)
+{
+  ASSERT_EQ(Command(0x08).cause, INT_ACK);
+  ASSERT_TRUE(WaitForInterrupt(Seconds(1.0)).has_value());
+  ASSERT_EQ(Command(0x07).cause, INT_ACK);
+  Run(Milliseconds(50));
+
+  for (const bool memory_state : {false, true})
+  {
+    SCOPED_TRACE(memory_state);
+    LoadState(SaveState(memory_state), memory_state);
+    EXPECT_FALSE(WaitForInterrupt(Milliseconds(400)).has_value());
+  }
+
+  const std::optional<Response> complete = WaitForInterrupt(Seconds(1.0));
+  ASSERT_TRUE(complete.has_value());
+  EXPECT_EQ(complete->cause, INT_COMPLETE);
+  EXPECT_EQ(complete->bytes.at(0), STAT_MOTOR_ON);
+  EXPECT_GT(ToMilliseconds(complete->time), 950.0);
+  EXPECT_LT(ToMilliseconds(complete->time), 1050.0);
+  EXPECT_FALSE(WaitForInterrupt(Seconds(2.0)).has_value());
+}
+
 // Init again during the spin-up from stopped completes when the spin-up does, not straight away.
 TEST_F(CDROMControllerTest, InitWhileSpinningUp)
 {
