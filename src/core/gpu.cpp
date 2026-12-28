@@ -4129,7 +4129,7 @@ void GPU::HandleRenderLineCommand()
     const GSVector2i v0 = GSVector2i::load<false>(&cmd->vertices[0].native_x);
     const GSVector2i v1 = GSVector2i::load<false>(&cmd->vertices[1].native_x);
     const GSVector4i rect = GSVector4i::xyxy(v0.min_s32(v1), v0.max_s32(v1)).add32(GSVector4i::cxpr(0, 0, 1, 1));
-    if (rect.width() > MAX_PRIMITIVE_WIDTH || rect.height() > MAX_PRIMITIVE_HEIGHT)
+    if (rect.rsize().gt32(GSVector2i::cxpr(MAX_PRIMITIVE_WIDTH, MAX_PRIMITIVE_HEIGHT)).anytrue())
     {
       DEBUG_LOG("Culling too-large line: {} - {}", v0, v1);
       EndCommand();
@@ -4174,7 +4174,7 @@ void GPU::HandleRenderLineCommand()
     const GSVector2i v0 = GSVector2i::load<false>(&cmd->vertices[0].x);
     const GSVector2i v1 = GSVector2i::load<false>(&cmd->vertices[1].x);
     const GSVector4i rect = GSVector4i::xyxy(v0.min_s32(v1), v0.max_s32(v1)).add32(GSVector4i::cxpr(0, 0, 1, 1));
-    if (rect.width() > MAX_PRIMITIVE_WIDTH || rect.height() > MAX_PRIMITIVE_HEIGHT)
+    if (rect.rsize().gt32(GSVector2i::cxpr(MAX_PRIMITIVE_WIDTH, MAX_PRIMITIVE_HEIGHT)).anytrue())
     {
       DEBUG_LOG("Culling too-large line: {} - {}", v0, v1);
       EndCommand();
@@ -4273,7 +4273,7 @@ void GPU::FinishPolyline()
           s_locals.dreq_hold_ticks = s_locals.pending_command_ticks;
         const GSVector4i rect =
           GSVector4i::xyxy(start_pos.min_s32(end_pos), start_pos.max_s32(end_pos)).add32(GSVector4i::cxpr(0, 0, 1, 1));
-        if (rect.width() > MAX_PRIMITIVE_WIDTH || rect.height() > MAX_PRIMITIVE_HEIGHT)
+        if (rect.rsize().gt32(GSVector2i::cxpr(MAX_PRIMITIVE_WIDTH, MAX_PRIMITIVE_HEIGHT)).anytrue())
         {
           DEBUG_LOG("Culling too-large line: {} - {}", start_pos, end_pos);
         }
@@ -4328,7 +4328,7 @@ void GPU::FinishPolyline()
           s_locals.dreq_hold_ticks = s_locals.pending_command_ticks;
         const GSVector4i rect =
           GSVector4i::xyxy(start_pos.min_s32(end_pos), start_pos.max_s32(end_pos)).add32(GSVector4i::cxpr(0, 0, 1, 1));
-        if (rect.width() > MAX_PRIMITIVE_WIDTH || rect.height() > MAX_PRIMITIVE_HEIGHT)
+        if (rect.rsize().gt32(GSVector2i::cxpr(MAX_PRIMITIVE_WIDTH, MAX_PRIMITIVE_HEIGHT)).anytrue())
         {
           DEBUG_LOG("Culling too-large line: {},{} - {},{}", start_pos.x, start_pos.y, end_pos.x, end_pos.y);
         }

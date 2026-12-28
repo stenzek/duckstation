@@ -3528,7 +3528,7 @@ ALWAYS_INLINE_RELEASE bool GPU_HW::BeginPolygonDraw(const GPUBackendDrawCommand*
       GSVector4i(GSVector4(tmin_pos_12.min(tv0f)).upld(GSVector4(tmax_pos_12.max(tv0f))))
         .add32(GSVector4i::cxpr(0, 0, 1, 1));
     first_tri_culled =
-      (tdraw_rect_012.width() > MAX_PRIMITIVE_WIDTH || tdraw_rect_012.height() > MAX_PRIMITIVE_HEIGHT ||
+      (tdraw_rect_012.rsize().gt32(GSVector2i::cxpr(MAX_PRIMITIVE_WIDTH, MAX_PRIMITIVE_HEIGHT)).anytrue() ||
        !tdraw_rect_012.rintersects(m_clamped_drawing_area));
     if (!first_tri_culled)
     {
@@ -3817,7 +3817,7 @@ ALWAYS_INLINE_RELEASE void GPU_HW::CheckForTexPageOverlap(const GPUBackendDrawCo
     if (update_drawn && tmode >= GPUTextureMode::Direct16Bit)
     {
       const auto fits_in_cache = [](const GSVector4i rect) {
-        return (rect.width() <= DIRECT_TEXTURE_CACHE_SIZE && rect.height() <= DIRECT_TEXTURE_CACHE_SIZE);
+        return rect.rsize().gt32(GSVector2i::cxpr(DIRECT_TEXTURE_CACHE_SIZE)).allfalse();
       };
 
       // Polygons can't read more texels than the pixels they draw, so ones that are small on-screen don't fill the
