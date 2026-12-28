@@ -3056,7 +3056,10 @@ void FullscreenUI::DrawSummarySettingsTrackList()
   else
   {
     if (MenuButtonWithoutSummary(FSUI_ICONVSTR(ICON_FA_MAGNIFYING_GLASS, "Search on redump.info")))
-      ExitFullscreenAndOpenURL(GameDatabase::GetRedumpSearchURL(CDImageHasher::HashToString(first_track.hash)));
+    {
+      ExitFullscreenAndOpenURL(GameDatabase::GetRedumpSearchURL(
+        first_track.hash, s_settings_locals.game_settings_entry->serial, first_track.verified.value()));
+    }
   }
 
   TinyString title, value;

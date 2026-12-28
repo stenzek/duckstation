@@ -243,6 +243,6 @@ struct TrackVerificationResult
 
 bool VerifyImage(CDImage* image, std::string_view expected_serial, TrackVerificationResult* result,
                  ProgressCallback* progress, Error* error);
-std::string GetRedumpSearchURL(std::string_view hash);
+std::string GetRedumpSearchURL(const CDImageHasher::Hash& hash, std::string_view serial, bool is_known_dump);
 
 } // namespace GameDatabase

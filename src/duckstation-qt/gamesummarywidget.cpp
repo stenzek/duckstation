@@ -633,10 +633,9 @@ void GameSummaryWidget::onEditInputProfileClicked()
 void GameSummaryWidget::onComputeHashClicked()
 {
   // Search redump when it's already computed.
-  QTreeWidgetItem* const first_track = m_ui.tracks->topLevelItem(0);
-  if (first_track && !first_track->text(5).isEmpty())
+  if (!m_redump_url.empty())
   {
-    QtUtils::OpenURL(this, GameDatabase::GetRedumpSearchURL(first_track->text(4).toStdString()).c_str());
+    QtUtils::OpenURL(this, m_redump_url.c_str());
     return;
   }
 
@@ -736,6 +735,8 @@ void GameSummaryWidget::processHashResults(const GameDatabase::TrackVerification
     row->setForeground(5, brush);
   }
 
+  m_redump_url = GameDatabase::GetRedumpSearchURL(verification.track_hashes[0], m_dialog->getGameSerial(),
+                                                  !verification.serial.empty());
   m_ui.computeHashes->setIcon(QIcon(u":/icons/monochrome/svg/mag-line.svg"_s));
   m_ui.computeHashes->setText(tr("Search on redump.info"));
 }

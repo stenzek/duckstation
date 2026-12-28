@@ -59,4 +59,5 @@ private:
 
   std::string m_path;
   QString m_compatibility_comments;
+  std::string m_redump_url; // set after verifying
 };

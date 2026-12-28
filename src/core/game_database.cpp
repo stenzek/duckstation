@@ -2279,7 +2279,12 @@ bool GameDatabase::VerifyImage(CDImage* image, std::string_view expected_serial,
   return true;
 }
 
-std::string GameDatabase::GetRedumpSearchURL(std::string_view hash)
+std::string GameDatabase::GetRedumpSearchURL(const CDImageHasher::Hash& hash, std::string_view serial,
+                                             bool is_known_dump)
 {
-  return fmt::format("https://redump.info/discs?q={}", hash);
+  // Unknown dumps usually can't be found by hash, but neither can the serials from System::GetGameHashId().
+  if (is_known_dump || serial.empty() || serial.starts_with("HASH-"))
+    return fmt::format("https://redump.info/discs?q={}", CDImageHasher::HashToString(hash));
+
+  return fmt::format("https://redump.info/discs?q={}", Path::URLEncode(serial));
 }
