@@ -1327,6 +1327,11 @@ void CPU::PGXP::CPU_ANDI(Instruction instr, u32 rsVal)
   prtVal.value = rtVal;
   prtVal.flags = prsVal.flags | VALID_Y | VALID_TAINTED_Z;
 
+  // Masks narrower than a coordinate extract bits which aren't a position, so they have no depth. Tony Hawk's Pro
+  // Skater makes a one pixel offset from sign bits, and ADD would average the offset's depth with the vertex's.
+  if ((imm & GPU_COORDINATE_MASK) != GPU_COORDINATE_MASK)
+    prtVal.flags &= ~VALID_Z;
+
   if (imm == 0)
   {
     // if 0 then x == 0

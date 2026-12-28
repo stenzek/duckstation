@@ -821,6 +821,44 @@ TEST_F(PGXPTest, ANDIKeepsUnchangedLowHalf)
   Set(R_V0, 0x0064FF9C, -100.25f, 100.5f);
   CPU::PGXP::CPU_ANDI(I(R_V0, R_V1, 0x7FF), 0x0064FF9C);
   EXPECT_EQ(Get(R_V1).x, static_cast<float>(0x79C));
+  EXPECT_TRUE(Get(R_V1).flags & VALID_Z);
+}
+
+TEST_F(PGXPTest, OffsetFromSignBitsKeepsVertexDepth)
+{
+  // Tony Hawk's Pro Skater moves vertices of subdivided edges by a pixel, in the direction from the sign of the edge.
+  static constexpr u32 start = 0x005D016B, end = 0x006D01FA, vertex = 0x006501A1;
+  for (const bool swapped : {false, true})
+  {
+    Set(R_V0, start, 363.03784f, 93.124695f, VALID_ALL, 2061.0f);
+    Set(R_V1, end, 506.9568f, 109.342575f, VALID_ALL, 2128.0f);
+    const u32 delta = swapped ? (start - end) : (end - start);
+    CPU::PGXP::CPU_SUB(swapped ? R(R_V0, R_V1, R_A0) : R(R_V1, R_V0, R_A0), swapped ? start : end,
+                       swapped ? end : start);
+
+    // The masks don't always change the value, but it still isn't a position.
+    CPU::PGXP::CPU_ANDI(I(R_A0, R_A1, 0x2000), delta);
+    EXPECT_FALSE(Get(R_A1).flags & VALID_Z);
+    const u32 y_sign = (delta & 0x2000) - 4096;
+    CPU::PGXP::CPU_ADDI(I(R_A1, R_A1, 0xF000), delta & 0x2000);
+    CPU::PGXP::CPU_SLL(R(0, R_A1, R_A1, 4), y_sign);
+
+    const u32 x_bits = static_cast<u32>(static_cast<s32>(delta) >> 28);
+    CPU::PGXP::CPU_SRA(R(0, R_A0, R_A0, 28), delta);
+    CPU::PGXP::CPU_ANDI(I(R_A0, R_A0, 2), x_bits);
+    EXPECT_FALSE(Get(R_A0).flags & VALID_Z);
+    CPU::PGXP::CPU_ADDI(I(R_A0, R_A0, 0xFFFF), x_bits & 2);
+    const u32 offset = (y_sign << 4) - ((x_bits & 2) - 1);
+    CPU::PGXP::CPU_SUB(R(R_A1, R_A0, R_A0), y_sign << 4, (x_bits & 2) - 1);
+
+    Set(R_T2, vertex, 417.04462f, 101.159225f, VALID_ALL, 2085.0f);
+    CPU::PGXP::CPU_ADD(R(R_T2, R_A0, R_T2), vertex, offset);
+    EXPECT_EQ(Get(R_T2).value, swapped ? 0x006601A0u : 0x006401A2u);
+    EXPECT_NEAR(Get(R_T2).x, swapped ? 416.04462 : 418.04462, TOLERANCE);
+    EXPECT_NEAR(Get(R_T2).y, swapped ? 102.159225 : 100.159225, TOLERANCE);
+    EXPECT_EQ(Get(R_T2).flags & VALID_ALL, VALID_ALL);
+    EXPECT_EQ(Get(R_T2).z, 2085.0f);
+  }
 }
 
 //////////////////////////////////////////////////////////////////////////
