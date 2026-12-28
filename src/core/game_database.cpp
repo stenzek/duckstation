@@ -2192,30 +2192,32 @@ bool GameDatabase::VerifyImage(CDImage* image, std::string_view expected_serial,
         has_data_mismatch = true;
     }
 
-    if (num_audio_mismatches > 0)
+    // Don't call the audio tracks harmless when there's also a problem with the data.
+    std::string mismatch;
+    if (has_data_mismatch)
     {
-      std::string mismatch =
-        has_data_mismatch ?
-          TRANSLATE_PLURAL_STR("GameDatabase", "%n audio tracks differ (usually harmless)", "Image verification",
-                               num_audio_mismatches) :
-          TRANSLATE_PLURAL_STR("GameDatabase", "Data track matches, %n audio tracks differ (usually harmless)",
-                               "Image verification", num_audio_mismatches);
-      summary = summary.empty() ? std::move(mismatch) : fmt::format("{} | {}", mismatch, summary);
+      mismatch = TRANSLATE_STR("GameDatabase", "Data track mismatch, the image may be modified or damaged.");
     }
+    else if (num_audio_mismatches > 0)
+    {
+      mismatch = TRANSLATE_PLURAL_STR("GameDatabase", "Data track matches, %n audio tracks differ (usually harmless)",
+                                      "Image verification", num_audio_mismatches);
+    }
+
+    if (!mismatch.empty())
+      summary = summary.empty() ? std::move(mismatch) : fmt::format("{} | {}", mismatch, summary);
   }
 
-  if (match.serial != expected_serial)
+  if (match.serial.empty())
   {
-    if (match.serial.empty())
-    {
-      summary = TRANSLATE_STR("GameDatabase", "No known dump found that matches this hash.");
-    }
-    else
-    {
-      const std::string mismatch =
-        fmt::format(TRANSLATE_FS("GameDatabase", "Serial Mismatch: Disc {} vs Hash {}"), expected_serial, match.serial);
-      summary = summary.empty() ? mismatch : fmt::format("{} | {}", mismatch, summary);
-    }
+    summary =
+      TRANSLATE_STR("GameDatabase", "Data track does not match any known dump, the image may be modified or damaged.");
+  }
+  else if (match.serial != expected_serial)
+  {
+    const std::string mismatch =
+      fmt::format(TRANSLATE_FS("GameDatabase", "Serial Mismatch: Disc {} vs Hash {}"), expected_serial, match.serial);
+    summary = summary.empty() ? mismatch : fmt::format("{} | {}", mismatch, summary);
   }
 
   if (!match.serial.empty() && match.expected_track_count != num_tracks)
