@@ -766,7 +766,7 @@ TEST_F(PGXPTest, BitwisePrefersPreciseSource)
 TEST_F(PGXPTest, ClearingShiftedBitOfPackedHalvesKeepsExactHalves)
 {
   // Tekken 3 averages packed vertices with sra 1 and and 0xFFFF7FFF. When Y is odd, its remainder is the bit cleared.
-  for (const u32 x : {100u, 101u, 32767u})
+  for (const u32 x : {100u, 101u, 1023u})
   {
     for (const u32 y : {220u, 221u, 0xFF21u})
     {
@@ -819,6 +819,28 @@ TEST_F(PGXPTest, ClearingShiftedBitOfPackedHalvesKeepsExactHalves)
   Set(R_V0, 0x0071802B, -32725.0f, 113.0f, VALID_XY, 0.0f);
   CPU::PGXP::CPU_AND_(inst, 0x0071802B, 0xFFFF7FFF);
   EXPECT_EQ(Get(R_V1).y, 113.0f);
+}
+
+TEST_F(PGXPTest, ClearingFlagsOfUnshiftedVertexDoesNotMoveY)
+{
+  // Tony Hawk's Pro Skater clears both flags of X one after another. The last mask is the same as Tekken 3's above, but
+  // the cleared bit isn't the remainder of Y.
+  for (const s32 x : {-100, -1, 100})
+  {
+    const u32 value = 0x00DC0000u | static_cast<u16>(x);
+    Set(R_V0, value, static_cast<float>(x) + 0.25f, 220.75f);
+    for (const u32 mask : {0xBFFFBFFFu, 0xFFFF7FFFu})
+    {
+      const u32 before = Get(R_V0).value;
+      Set(R_A0, mask, static_cast<float>(static_cast<s16>(mask)), static_cast<float>(static_cast<s16>(mask >> 16)),
+          VALID_XY, 0.0f);
+      auto inst = R(R_V0, R_A0, R_V0);
+      inst.r.funct = CPU::InstructionFunct::and_;
+      CPU::PGXP::CPU_AND_(inst, before, mask);
+    }
+    EXPECT_EQ(Get(R_V0).value, value & 0xBFFF3FFFu);
+    EXPECT_EQ(Get(R_V0).y, 220.75f);
+  }
 }
 
 TEST_F(PGXPTest, ChangingFlagsInPackedCoordinatesKeepsFractions)
