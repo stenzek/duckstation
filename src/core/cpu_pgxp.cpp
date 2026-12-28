@@ -12,11 +12,14 @@
 #include "cpu_disasm.h"
 #include "gpu_helpers.h"
 #include "settings.h"
+#include "system.h"
 
 #include "util/gpu_device.h"
 #include "util/state_wrapper.h"
 
 #include "common/assert.h"
+#include "common/error.h"
+#include "common/file_system.h"
 #include "common/log.h"
 
 #include <climits>
@@ -24,8 +27,8 @@
 
 LOG_CHANNEL(CPU);
 
-// #define LOG_VALUES 1
-// #define LOG_LOOKUPS 1
+// #define ENABLE_PGXP_TRACING 1
+// #define ENABLE_PGXP_LOOKUP_MARKERS 1 // needs GPU/UseThread to be disabled
 
 // TODO: Don't update flags on Validate(), instead return it.
 
@@ -87,19 +90,69 @@ static void CopyZIfMissing(PGXPValue& dst, const PGXPValue& src);
 static bool IsExactZero(const PGXPValue& val, u32 psxval);
 static void SelectZ(float& dst_z, u32& dst_flags, const PGXPValue& src1, const PGXPValue& src2);
 
-#ifdef LOG_VALUES
+#ifdef ENABLE_PGXP_TRACING
+static void LogVertex(u32 addr, u32 value, int x, int y, const PGXPValue* used_vert);
 static void LogInstruction(u32 pc, Instruction instr);
 static void LogValue(const char* name, u32 rval, const PGXPValue* val);
 static void LogValueStr(SmallStringBase& str, const char* name, u32 rval, const PGXPValue* val);
 
-// clang-format off
-#define LOG_VALUES_NV() do { LogInstruction(CPU::g_state.current_instruction_pc, instr); } while (0)
-#define LOG_VALUES_1(name, rval, val) do { LogInstruction(CPU::g_state.current_instruction_pc, instr); LogValue(name, rval, val); } while (0)
-#define LOG_VALUES_C1(rnum, rval) do { LogInstruction(CPU::g_state.current_instruction_pc,instr); LogValue(CPU::GetRegName(static_cast<CPU::Reg>(rnum)), rval, &g_state.pgxp_gpr[static_cast<u32>(rnum)]); } while(0)
-#define LOG_VALUES_C2(r1num, r1val, r2num, r2val) do { LogInstruction(CPU::g_state.current_instruction_pc,instr); LogValue(CPU::GetRegName(static_cast<CPU::Reg>(r1num)), r1val, &g_state.pgxp_gpr[static_cast<u32>(r1num)]); LogValue(CPU::GetRegName(static_cast<CPU::Reg>(r2num)), r2val, &g_state.pgxp_gpr[static_cast<u32>(r2num)]); } while(0)
-#define LOG_VALUES_LOAD(addr, val) do { LogInstruction(CPU::g_state.current_instruction_pc,instr); LogValue(TinyString::from_format("MEM[{:08X}]", addr).c_str(), val, GetPtr(addr)); } while(0)
-#define LOG_VALUES_STORE(rnum, rval, addr) do { LOG_VALUES_C1(rnum, rval); std::fprintf(s_log, " addr=%08X", addr); } while(0)
+#define LOG_VERTEX(used_vert)                                                                                          \
+  do                                                                                                                   \
+  {                                                                                                                    \
+    if (!s_log)                                                                                                        \
+      break;                                                                                                           \
+    LogVertex(addr, value, x - xOffs, y - yOffs, used_vert);                                                           \
+  } while (0)
+#define LOG_VALUES_NV()                                                                                                \
+  do                                                                                                                   \
+  {                                                                                                                    \
+    if (!s_log_values)                                                                                                 \
+      break;                                                                                                           \
+    LogInstruction(CPU::g_state.current_instruction_pc, instr);                                                        \
+  } while (0)
+#define LOG_VALUES_1(name, rval, val)                                                                                  \
+  do                                                                                                                   \
+  {                                                                                                                    \
+    if (!s_log_values)                                                                                                 \
+      break;                                                                                                           \
+    LogInstruction(CPU::g_state.current_instruction_pc, instr);                                                        \
+    LogValue(name, rval, val);                                                                                         \
+  } while (0)
+#define LOG_VALUES_C1(rnum, rval)                                                                                      \
+  do                                                                                                                   \
+  {                                                                                                                    \
+    if (!s_log_values)                                                                                                 \
+      break;                                                                                                           \
+    LogInstruction(CPU::g_state.current_instruction_pc, instr);                                                        \
+    LogValue(CPU::GetRegName(static_cast<CPU::Reg>(rnum)), rval, &g_state.pgxp_gpr[static_cast<u32>(rnum)]);           \
+  } while (0)
+#define LOG_VALUES_C2(r1num, r1val, r2num, r2val)                                                                      \
+  do                                                                                                                   \
+  {                                                                                                                    \
+    if (!s_log_values)                                                                                                 \
+      break;                                                                                                           \
+    LogInstruction(CPU::g_state.current_instruction_pc, instr);                                                        \
+    LogValue(CPU::GetRegName(static_cast<CPU::Reg>(r1num)), r1val, &g_state.pgxp_gpr[static_cast<u32>(r1num)]);        \
+    LogValue(CPU::GetRegName(static_cast<CPU::Reg>(r2num)), r2val, &g_state.pgxp_gpr[static_cast<u32>(r2num)]);        \
+  } while (0)
+#define LOG_VALUES_LOAD(addr, val)                                                                                     \
+  do                                                                                                                   \
+  {                                                                                                                    \
+    if (!s_log_values)                                                                                                 \
+      break;                                                                                                           \
+    LogInstruction(CPU::g_state.current_instruction_pc, instr);                                                        \
+    LogValue(TinyString::from_format("MEM[{:08X}]", addr).c_str(), val, GetPtr(addr));                                 \
+  } while (0)
+#define LOG_VALUES_STORE(rnum, rval, addr)                                                                             \
+  do                                                                                                                   \
+  {                                                                                                                    \
+    if (!s_log_values)                                                                                                 \
+      break;                                                                                                           \
+    LOG_VALUES_C1(rnum, rval);                                                                                         \
+    std::fprintf(s_log, " addr=%08X", addr);                                                                           \
+  } while (0)
 #else
+#define LOG_VERTEX(used_vert) (void)0
 #define LOG_VALUES_NV() (void)0
 #define LOG_VALUES_1(name, rval, val) (void)0
 #define LOG_VALUES_C1(rnum, rval) (void)0
@@ -107,15 +160,15 @@ static void LogValueStr(SmallStringBase& str, const char* name, u32 rval, const 
 #define LOG_VALUES_LOAD(addr, val) (void)0
 #define LOG_VALUES_STORE(rnum, rval, addr) (void)0
 #endif
-// clang-format on
 
 static constexpr const PGXPValue INVALID_VALUE = {};
 
 static PGXPValue* s_mem = nullptr;
 static PGXPValue* s_vertex_cache = nullptr;
 
-#ifdef LOG_VALUES
-static std::FILE* s_log;
+#ifdef ENABLE_PGXP_TRACING
+static std::FILE* s_log = nullptr;
+static bool s_log_values = false;
 #endif
 } // namespace CPU::PGXP
 
@@ -419,29 +472,80 @@ ALWAYS_INLINE_RELEASE void CPU::PGXP::SelectZ(float& dst_z, u32& dst_flags, cons
   dst_flags |= ((src1.flags | src2.flags) & VALID_Z);
 }
 
-#ifdef LOG_VALUES
-void CPU::PGXP::LogInstruction(u32 pc, Instruction instr)
+bool CPU::PGXP::StartTrace(const char* path, bool trace_values, Error* error)
 {
-  if (!s_log) [[unlikely]]
+#ifdef ENABLE_PGXP_TRACING
+  StopTrace();
+
+  // The recompiler doesn't update the address of the current instruction.
+  if (trace_values && g_settings.cpu_execution_mode == CPUExecutionMode::Recompiler)
   {
-    s_log = std::fopen("pgxp.log", "wb");
-  }
-  else
-  {
-    std::fflush(s_log);
-    std::fputc('\n', s_log);
+    Error::SetStringView(error, "Tracing PGXP values requires one of the interpreters.");
+    return false;
   }
 
+  s_log = FileSystem::OpenCFile(path, "wb", error);
+  if (!s_log)
+    return false;
+
+  // Needed to tell which addresses are mirrors.
+  std::fprintf(s_log, "RAM %08X", g_bus.ram_size);
+  s_log_values = trace_values;
+  return true;
+#else
+  Error::SetStringView(error, "Not built with ENABLE_PGXP_TRACING.");
+  return false;
+#endif
+}
+
+void CPU::PGXP::StopTrace()
+{
+#ifdef ENABLE_PGXP_TRACING
+  if (!s_log)
+    return;
+
+  std::fputc('\n', s_log);
+  std::fclose(s_log);
+  s_log = nullptr;
+  s_log_values = false;
+#endif
+}
+
+#ifdef ENABLE_PGXP_TRACING
+void CPU::PGXP::LogVertex(u32 addr, u32 value, int x, int y, const PGXPValue* used_vert)
+{
+  const PGXPValue* const mem_vert = GetPtr(addr);
+  const PGXPValue& vert = used_vert ? *used_vert : (mem_vert ? *mem_vert : INVALID_VALUE);
+
+  const char* status;
+  if (used_vert && used_vert != mem_vert)
+    status = "CACHE";
+  else if (used_vert && !(vert.flags & VALID_Z))
+    status = "NOZ";
+  else if (used_vert)
+    status = (vert.flags & VALID_TAINTED_Z) ? "TAINT" : "OK";
+  else if (!mem_vert)
+    status = "NOPTR";
+  else if (vert.value != value)
+    status = "STALE";
+  else if ((vert.flags & VALID_XY) != VALID_XY)
+    status = "INVALID";
+  else
+    status = "TOLERANCE";
+
+  std::fprintf(s_log, "\nVTX %08X %08X %d %d %s %.4f %.4f %.2f F%u", addr, value, x, y, status, vert.x, vert.y, vert.z,
+               System::GetFrameNumber());
+}
+
+void CPU::PGXP::LogInstruction(u32 pc, Instruction instr)
+{
   SmallString str;
   DisassembleInstruction(&str, pc, instr.bits);
-  std::fprintf(s_log, "%08X %08X %-20s", pc, instr.bits, str.c_str());
+  std::fprintf(s_log, "\n%08X %08X %-20s", pc, instr.bits, str.c_str());
 }
 
 void CPU::PGXP::LogValue(const char* name, u32 rval, const PGXPValue* val)
 {
-  if (!s_log) [[unlikely]]
-    return;
-
   SmallString str;
   LogValueStr(str, name, rval, val);
   std::fprintf(s_log, " %s", str.c_str());
@@ -491,16 +595,19 @@ void CPU::PGXP::GTE_RTPS(float x, float y, float z, u32 value)
   SXYP.flags = VALID_ALL;
   PushScreenXYFIFO();
 
-#ifdef LOG_VALUES
-  LogInstruction(g_state.current_instruction_pc, g_state.current_instruction);
-  const GTE::Regs& regs = g_state.gte_regs;
-  std::fprintf(s_log,
-               " V0=(%d,%d,%d) V1=(%d,%d,%d) V2=(%d,%d,%d)"
-               " RT=[%d,%d,%d;%d,%d,%d;%d,%d,%d] TR=(%d,%d,%d) H=%u SZ3=%u",
-               regs.V0[0], regs.V0[1], regs.V0[2], regs.V1[0], regs.V1[1], regs.V1[2], regs.V2[0], regs.V2[1],
-               regs.V2[2], regs.RT[0][0], regs.RT[0][1], regs.RT[0][2], regs.RT[1][0], regs.RT[1][1], regs.RT[1][2],
-               regs.RT[2][0], regs.RT[2][1], regs.RT[2][2], regs.TR[0], regs.TR[1], regs.TR[2], regs.H, regs.SZ3);
-  LogValue("sxy2", value, &SXYP);
+#ifdef ENABLE_PGXP_TRACING
+  if (s_log_values)
+  {
+    LogInstruction(g_state.current_instruction_pc, g_state.current_instruction);
+    const GTE::Regs& regs = g_state.gte_regs;
+    std::fprintf(s_log,
+                 " V0=(%d,%d,%d) V1=(%d,%d,%d) V2=(%d,%d,%d)"
+                 " RT=[%d,%d,%d;%d,%d,%d;%d,%d,%d] TR=(%d,%d,%d) H=%u SZ3=%u",
+                 regs.V0[0], regs.V0[1], regs.V0[2], regs.V1[0], regs.V1[1], regs.V1[2], regs.V2[0], regs.V2[1],
+                 regs.V2[2], regs.RT[0][0], regs.RT[0][1], regs.RT[0][2], regs.RT[1][0], regs.RT[1][1], regs.RT[1][2],
+                 regs.RT[2][0], regs.RT[2][1], regs.RT[2][2], regs.TR[0], regs.TR[1], regs.TR[2], regs.H, regs.SZ3);
+    LogValue("sxy2", value, &SXYP);
+  }
 #endif
 
   if (g_settings.gpu_pgxp_vertex_cache)
@@ -860,9 +967,10 @@ void CPU::PGXP::CPU_SWC2(Instruction instr, u32 addr, u32 rtVal)
   //  Mem[addr] = GTE_D[Rt]
   const u32 idx = static_cast<u32>(instr.r.rt.GetValue());
   PGXPValue& prtVal = g_state.pgxp_gte[idx];
-#ifdef LOG_VALUES
+#ifdef ENABLE_PGXP_TRACING
   LOG_VALUES_1(CPU::GetGTERegisterName(idx), rtVal, &prtVal);
-  std::fprintf(s_log, " addr=%08X", addr);
+  if (s_log_values)
+    std::fprintf(s_log, " addr=%08X", addr);
 #endif
   prtVal.Validate(rtVal);
   WriteMem(addr, prtVal);
@@ -915,7 +1023,7 @@ bool CPU::PGXP::GetPreciseVertex(u32 addr, u32 value, int x, int y, int xOffs, i
     *out_y = TruncateVertexPosition(vert->y) + static_cast<float>(yOffs);
     *out_w = vert->z / static_cast<float>(GTE::MAX_Z);
 
-#ifdef LOG_LOOKUPS
+#ifdef ENABLE_PGXP_LOOKUP_MARKERS
     GL_INS_FMT("0x{:08X} {},{} => {},{} ({},{},{}) ({},{})", addr, x, y, *out_x, *out_y,
                TruncateVertexPosition(vert->x), TruncateVertexPosition(vert->y), vert->z, std::abs(*out_x - x),
                std::abs(*out_y - y));
@@ -923,6 +1031,8 @@ bool CPU::PGXP::GetPreciseVertex(u32 addr, u32 value, int x, int y, int xOffs, i
 
     if (IsWithinTolerance(*out_x, *out_y, x, y))
     {
+      LOG_VERTEX(vert);
+
       // check validity of z component
       return ((vert->flags & VALID_Z) == VALID_Z);
     }
@@ -937,7 +1047,7 @@ bool CPU::PGXP::GetPreciseVertex(u32 addr, u32 value, int x, int y, int xOffs, i
       *out_y = TruncateVertexPosition(vert->y) + static_cast<float>(yOffs);
       *out_w = vert->z / static_cast<float>(GTE::MAX_Z);
 
-#ifdef LOG_LOOKUPS
+#ifdef ENABLE_PGXP_LOOKUP_MARKERS
       GL_INS_FMT("0x{:08X} {},{} => VERTEX_CACHE{{{},{} ({},{},{}) ({},{})}}", addr, x, y, *out_x, *out_y,
                  TruncateVertexPosition(vert->x), TruncateVertexPosition(vert->y), vert->z, std::abs(*out_x - x),
                  std::abs(*out_y - y));
@@ -945,6 +1055,8 @@ bool CPU::PGXP::GetPreciseVertex(u32 addr, u32 value, int x, int y, int xOffs, i
 
       if (IsWithinTolerance(*out_x, *out_y, x, y))
       {
+        LOG_VERTEX(vert);
+
         // This is only really used for Syphon Filter 3, and including Z tends to make things worse.
         // At least it can get rid of the jitter, but not the warping.
         return false;
@@ -956,8 +1068,9 @@ bool CPU::PGXP::GetPreciseVertex(u32 addr, u32 value, int x, int y, int xOffs, i
   *out_x = static_cast<float>(x);
   *out_y = static_cast<float>(y);
   *out_w = 1.0f;
+  LOG_VERTEX(nullptr);
 
-#ifdef LOG_LOOKUPS
+#ifdef ENABLE_PGXP_LOOKUP_MARKERS
   GL_INS_FMT("0x{:08X} {},{} => MISS", addr, x, y);
 #endif
   return false;
@@ -1262,8 +1375,8 @@ void CPU::PGXP::CPU_MOVE_Packed(u32 rd_and_rs, u32 rsVal)
 
 void CPU::PGXP::CPU_MOVE(u32 Rd, u32 Rs, u32 rsVal)
 {
-#ifdef LOG_VALUES
-  const Instruction instr = {0};
+#ifdef ENABLE_PGXP_TRACING
+  const Instruction instr = g_state.current_instruction;
   LOG_VALUES_C1(Rs, rsVal);
 #endif
   PGXPValue& prsVal = g_state.pgxp_gpr[Rs];

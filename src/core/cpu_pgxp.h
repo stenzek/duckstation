@@ -4,6 +4,8 @@
 #pragma once
 #include "cpu_core.h"
 
+class Error;
+
 namespace CPU::PGXP {
 
 /// PGXPValue::flags
@@ -43,6 +45,11 @@ void DoState(StateWrapper& sw);
 /// Vertex lookup from GPU side.
 bool GetPreciseVertex(u32 addr, u32 value, int x, int y, int xOffs, int yOffs, float* out_x, float* out_y,
                       float* out_w);
+
+/// Writes all vertex lookups to a file, until StopTrace() is called. With trace_values, also writes the instructions
+/// which use tracked values, and their operands. Fails when not built with ENABLE_PGXP_TRACING.
+bool StartTrace(const char* path, bool trace_values, Error* error);
+void StopTrace();
 
 // GTE instruction hooks.
 

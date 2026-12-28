@@ -10,6 +10,8 @@ option(BUILD_TESTS "Build unit tests" OFF)
 option(DISABLE_SSE4 "Build with SSE4 instructions disabled, reduces performance" OFF)
 option(DISABLE_SIMD "Disable explicit SIMD code paths and use scalar fallbacks, for testing" OFF)
 option(DISABLE_PCH "Disable precompiled headers, for checking that sources include what they use" OFF)
+option(ENABLE_PGXP_TRACING "Build with tracing of PGXP values and vertices, for debugging" OFF)
+option(ENABLE_PGXP_LOOKUP_MARKERS "Build with GPU debug markers for PGXP vertex lookups, needs threaded rendering disabled" OFF)
 
 if(APPLE)
   option(BUILD_MACOS_BUNDLE "Build MacOS application bundles" OFF)

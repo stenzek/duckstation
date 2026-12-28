@@ -6,6 +6,7 @@
 #include "core/controller.h"
 #include "core/core_private.h"
 #include "core/cpu_core.h"
+#include "core/cpu_pgxp.h"
 #include "core/fullscreenui.h"
 #include "core/fullscreenui_widgets.h"
 #include "core/game_list.h"
@@ -72,9 +73,13 @@ static bool ResolveScheduledInputs();
 static void ApplyScheduledInputs(u32 frame);
 static bool ParseScheduledDump(std::string_view spec);
 static void RunScheduledDumps(u32 frame);
+static bool ParseFrameRange(std::string_view spec, u32* start, u32* end);
 static void RunScheduledCapture(u32 frame);
 static bool ParseScheduledDisc(std::string_view spec);
 static void RunScheduledDiscs(u32 frame);
+static bool ParsePGXPTrace(std::string_view spec);
+static bool CheckPGXPTrace();
+static void RunScheduledPGXPTrace(u32 frame);
 static u32 GetFramesExecuted();
 static bool OpenJSONFile();
 static void WriteJSONStart();
@@ -149,6 +154,12 @@ struct Locals
   std::string capture_path;
   u32 capture_start = 0;
   u32 capture_end = 0; // zero means until the end of the run
+
+  std::string pgxp_trace_path;
+  u32 pgxp_trace_start = 0;
+  u32 pgxp_trace_end = 0;
+  bool pgxp_trace_values = false;
+
   bool game_started = false;
   bool running = false;
 
@@ -437,6 +448,7 @@ void Host::PumpMessagesOnCoreThread(u64 wait_until)
   const u32 frame = GetFramesExecuted();
   RunScheduledDumps(frame);
   RunScheduledCapture(frame);
+  RunScheduledPGXPTrace(frame);
   if (s_locals.hash_interval > 0 && s_locals.frames_remaining > 0 && (frame % s_locals.hash_interval) == 0)
     DumpSystemStateHashes();
 
@@ -615,6 +627,92 @@ void RegTestHost::RunScheduledDiscs(u32 frame)
       ERROR_LOG("Failed to change disc to '{}'", disc.path);
       s_locals.disc_failed = true;
     }
+  }
+}
+
+bool RegTestHost::ParseFrameRange(std::string_view spec, u32* start, u32* end)
+{
+  // <start>-<end>
+  const std::string_view::size_type end_pos = spec.find('-');
+  if (end_pos == std::string_view::npos)
+    return false;
+
+  const std::optional<u32> start_value = StringUtil::FromCharsExact<u32>(spec.substr(0, end_pos));
+  const std::optional<u32> end_value = StringUtil::FromCharsExact<u32>(spec.substr(end_pos + 1));
+  if (!start_value.has_value() || !end_value.has_value() || end_value.value() <= start_value.value())
+    return false;
+
+  *start = start_value.value();
+  *end = end_value.value();
+  return true;
+}
+
+bool RegTestHost::ParsePGXPTrace(std::string_view spec)
+{
+  // <start>-<end>:<path>, path can contain colons
+  const std::string_view::size_type path_pos = spec.find(':');
+  if (path_pos == std::string_view::npos || (path_pos + 1) == spec.size())
+    return false;
+
+  s_locals.pgxp_trace_path = spec.substr(path_pos + 1);
+  return ParseFrameRange(spec.substr(0, path_pos), &s_locals.pgxp_trace_start, &s_locals.pgxp_trace_end);
+}
+
+bool RegTestHost::CheckPGXPTrace()
+{
+  if (s_locals.pgxp_trace_path.empty())
+  {
+    if (s_locals.pgxp_trace_values)
+      ERROR_LOG("-pgxptracevalues requires -pgxptrace.");
+
+    return !s_locals.pgxp_trace_values;
+  }
+
+  if (s_locals.pgxp_trace_end > s_locals.frames_to_run)
+  {
+    ERROR_LOG("PGXP trace end frame {} must not be greater than the run length {}.", s_locals.pgxp_trace_end,
+              s_locals.frames_to_run);
+    return false;
+  }
+
+  if (!g_settings.gpu_pgxp_enable)
+  {
+    ERROR_LOG("-pgxptrace requires -pgxp, and a renderer other than Software.");
+    return false;
+  }
+
+  // Fail before running all frames up to the trace, and don't leave a trace from a previous run there.
+  Error error;
+  if (!CPU::PGXP::StartTrace(s_locals.pgxp_trace_path.c_str(), s_locals.pgxp_trace_values, &error))
+  {
+    ERROR_LOG("Failed to trace PGXP to '{}': {}", s_locals.pgxp_trace_path, error.GetDescription());
+    return false;
+  }
+
+  CPU::PGXP::StopTrace();
+  return true;
+}
+
+void RegTestHost::RunScheduledPGXPTrace(u32 frame)
+{
+  if (s_locals.pgxp_trace_path.empty())
+    return;
+
+  if (frame == s_locals.pgxp_trace_start)
+  {
+    INFO_LOG("Frame {}: starting PGXP trace to '{}'", frame, s_locals.pgxp_trace_path);
+
+    Error error;
+    if (!CPU::PGXP::StartTrace(s_locals.pgxp_trace_path.c_str(), s_locals.pgxp_trace_values, &error))
+    {
+      ERROR_LOG("Failed to trace PGXP to '{}': {}", s_locals.pgxp_trace_path, error.GetDescription());
+      s_locals.dump_failed = true;
+    }
+  }
+  else if (frame == s_locals.pgxp_trace_end)
+  {
+    INFO_LOG("Frame {}: stopping PGXP trace", frame);
+    CPU::PGXP::StopTrace();
   }
 }
 
@@ -1338,6 +1436,13 @@ void RegTestHost::PrintCommandLineHelp(const char* progname)
   std::fprintf(stderr, "  -console: Enables console logging output.\n");
   std::fprintf(stderr, "  -pgxp: Enables PGXP.\n");
   std::fprintf(stderr, "  -pgxp-cpu: Forces PGXP CPU mode.\n");
+  std::fprintf(stderr,
+               "  -pgxptrace <start>-<end>:<path>: Writes native and precise positions of all vertices to path, after\n"
+               "    frame <start> completes until frame <end> completes. Requires building with ENABLE_PGXP_TRACING.\n"
+               "    Can be read with scripts/pgxp_vertex_log.py.\n");
+  std::fprintf(stderr,
+               "  -pgxptracevalues: Also writes all instructions which use PGXP values, about 15 MB per frame.\n"
+               "    Requires one of the interpreters.\n");
   std::fprintf(stderr, "  -renderer <renderer>: Sets the graphics renderer. Default to software. Null drops all GPU\n"
                        "    commands, for benchmarking; frame, VRAM, state and video dumps are not supported.\n");
   std::fprintf(stderr, "  -upscale <multiplier>: Enables upscaled rendering at the specified multiplier.\n");
@@ -1512,20 +1617,27 @@ bool RegTestHost::ParseCommandLineParameters(int argc, char* argv[], std::option
       }
       else if (CHECK_ARG_PARAM("-capturerange"))
       {
-        const std::string_view spec = argv[++i];
-        const std::string_view::size_type end_pos = spec.find('-');
-        const std::optional<u32> start = StringUtil::FromCharsExact<u32>(spec.substr(0, end_pos));
-        const std::optional<u32> end = (end_pos != std::string_view::npos) ?
-                                         StringUtil::FromCharsExact<u32>(spec.substr(end_pos + 1)) :
-                                         std::nullopt;
-        if (!start.has_value() || !end.has_value() || end.value() <= start.value())
+        if (!ParseFrameRange(argv[++i], &s_locals.capture_start, &s_locals.capture_end))
         {
-          ERROR_LOG("Invalid capture range: {}", spec);
+          ERROR_LOG("Invalid capture range: {}", argv[i]);
           return false;
         }
 
-        s_locals.capture_start = start.value();
-        s_locals.capture_end = end.value();
+        continue;
+      }
+      else if (CHECK_ARG_PARAM("-pgxptrace"))
+      {
+        if (!ParsePGXPTrace(argv[++i]))
+        {
+          ERROR_LOG("Invalid PGXP trace: {}", argv[i]);
+          return false;
+        }
+
+        continue;
+      }
+      else if (CHECK_ARG("-pgxptracevalues"))
+      {
+        s_locals.pgxp_trace_values = true;
         continue;
       }
       else if (CHECK_ARG_PARAM("-hashinterval"))
@@ -1824,7 +1936,7 @@ int main(int argc, char* argv[])
     goto cleanup;
   }
 
-  if (!ResolveScheduledInputs() || !AddTracePoints())
+  if (!ResolveScheduledInputs() || !AddTracePoints() || !CheckPGXPTrace())
   {
     System::ShutdownSystem(false);
     goto cleanup;
@@ -1836,6 +1948,7 @@ int main(int argc, char* argv[])
   RunScheduledDumps(0);
   RunScheduledCapture(0);
   RunScheduledDiscs(0);
+  RunScheduledPGXPTrace(0);
   ApplyScheduledInputs(0);
 
   {

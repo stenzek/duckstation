@@ -164,9 +164,17 @@ set(RECOMPILER_SRCS
 )
 
 target_precompile_headers(core PRIVATE "pch.h")
+
 target_include_directories(core PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/..")
 target_link_libraries(core PUBLIC Threads::Threads common util scmversion)
 target_link_libraries(core PRIVATE xxhash imgui rapidyaml rcheevos cpuinfo::cpuinfo ZLIB::ZLIB zstd::libzstd_shared speex_resampler_headers)
+
+if(ENABLE_PGXP_TRACING)
+  set_property(SOURCE cpu_pgxp.cpp APPEND PROPERTY COMPILE_DEFINITIONS "ENABLE_PGXP_TRACING=1")
+endif()
+if(ENABLE_PGXP_LOOKUP_MARKERS)
+  set_property(SOURCE cpu_pgxp.cpp APPEND PROPERTY COMPILE_DEFINITIONS "ENABLE_PGXP_LOOKUP_MARKERS=1")
+endif()
 
 if(CPU_ARCH_X64)
   if(NOT DISABLE_SIMD AND NOT DISABLE_SSE4)

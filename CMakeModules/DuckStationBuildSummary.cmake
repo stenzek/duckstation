@@ -23,6 +23,12 @@ endif()
 if(BUILD_TESTS)
   message(STATUS "[Extra] Building unit tests.")
 endif()
+if(ENABLE_PGXP_TRACING)
+  message(STATUS "[Extra] Building with PGXP tracing.")
+endif()
+if(ENABLE_PGXP_LOOKUP_MARKERS)
+  message(STATUS "[Extra] Building with PGXP lookup markers.")
+endif()
 
 # Refuse to build in hostile package environments. The code and build script licenses do not allow for
 # packages, and I'm sick of dealing with people complaining about things broken by packagers, and then
