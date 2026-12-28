@@ -2219,7 +2219,8 @@ ALWAYS_INLINE_RELEASE void CPU::PGXP::CPU_SRx(Instruction instr, u32 rtVal, u32 
     // When the upper half keeps significant bits (e.g. averaging packed coordinates), its fraction stays in y below, so
     // only its native integer bits move into x. Otherwise the fraction is counted twice, scaled up in x.
     x += (y_is_sign ? y : static_cast<double>(HIWORD_U16(rtVal))) * static_cast<double>(1 << (16 - sh));
-    if (x_negative)
+    // The borrow has to come from the same value as the upper half, precise or native.
+    if (y_is_sign ? x_negative : (native_x < 0.0))
       x += static_cast<double>(1 << (16 - sh));
   }
 

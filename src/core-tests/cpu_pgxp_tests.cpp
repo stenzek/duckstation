@@ -333,6 +333,33 @@ TEST_F(PGXPTest, ShiftUpperHalfFollowsPreciseSign)
   EXPECT_EQ(Get(R_V1).y, 0.0f);
 }
 
+TEST_F(PGXPTest, ShiftBorrowsFromNativeLowHalfWithNativeUpperHalf)
+{
+  // Natively -592896, precisely -589824, so only the native low half is negative. The result was 16 too low.
+  Set(R_V0, 0xFFF6F400, 0.0f, -9.0f);
+  CPU::PGXP::CPU_SRL(R(0, R_V0, R_V1, 12), 0xFFF6F400);
+  EXPECT_EQ(Get(R_V1).value, 0x000FFF6Fu);
+  EXPECT_NEAR(Get(R_V1).x, -144.0, 1.0);
+
+  // Halving packed coordinates, where X is on the other side of zero than the native one. X was off by 32768.
+  for (const bool arithmetic : {false, true})
+  {
+    const auto shift = arithmetic ? &CPU::PGXP::CPU_SRA : &CPU::PGXP::CPU_SRL;
+
+    Set(R_V0, 0x0064FFFF, 0.25f, 100.0f);
+    shift(R(0, R_V0, R_V1, 1), 0x0064FFFF);
+    EXPECT_EQ(Get(R_V1).value, 0x00327FFFu);
+    EXPECT_NEAR(Get(R_V1).x, 32767.0, 1.0);
+    EXPECT_EQ(Get(R_V1).y, 50.0f);
+
+    Set(R_V0, 0x00650000, -0.25f, 101.0f);
+    shift(R(0, R_V0, R_V1, 1), 0x00650000);
+    EXPECT_EQ(Get(R_V1).value, 0x00328000u);
+    EXPECT_NEAR(Get(R_V1).x, -32768.0, 1.0);
+    EXPECT_EQ(Get(R_V1).y, 50.0f);
+  }
+}
+
 //////////////////////////////////////////////////////////////////////////
 // Shifts: invalid components
 //////////////////////////////////////////////////////////////////////////
