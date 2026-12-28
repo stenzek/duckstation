@@ -104816,7 +104816,7 @@ SLUS-00603:
   traits:
     - DisableAutoAnalogMode # Analog sticks do nothing.
   settings:
-    cdromMaxReadSpeedupCycles: 110000
+    cdromMaxReadSpeedupCycles: 126000 # Hangs when overclocked with less.
   metadata:
     publisher: "Capcom"
     developer: "Capcom Production Studio 2"
