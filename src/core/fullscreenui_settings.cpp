@@ -138,6 +138,7 @@ struct ImageTrackInfo
 {
   std::string summary;
   CDImageHasher::Hash hash;
+  const char* status_icon;
   std::optional<bool> verified;
   bool is_audio;
 };
@@ -3073,7 +3074,7 @@ void FullscreenUI::DrawSummarySettingsTrackList()
     else
     {
       CDImageHasher::HashToString(track.hash, &value);
-      value.append(track.verified.value() ? " " ICON_EMOJI_CHECKMARK_BUTTON : " " ICON_EMOJI_CROSS_MARK_BUTTON);
+      value.append_format(" {}", track.status_icon);
     }
 
     if (MenuButtonWithInlineValue(title, track.summary, value, enable, min_width))
@@ -3116,7 +3117,8 @@ void FullscreenUI::PopulateImageTrackList()
     summary.append_format(FSUI_FSTR("Start: {}"), image->GetTrackStartMSFPosition(static_cast<u8>(track)).ToString());
     summary.append(DOT_SEP);
     summary.append_format(FSUI_FSTR("Length: {}"), image->GetTrackMSFLength(static_cast<u8>(track)).ToString());
-    s_settings_locals.image_track_list.push_back({std::string(summary), {}, {}, mode == CDImage::TrackMode::Audio});
+    s_settings_locals.image_track_list.push_back(
+      {std::string(summary), {}, nullptr, {}, mode == CDImage::TrackMode::Audio});
   }
 
 #undef DOT_SEP
@@ -3162,12 +3164,20 @@ void FullscreenUI::ProcessImageVerificationResults(std::string path, GameDatabas
   if (!verification.summary.empty())
     s_settings_locals.image_track_summary = std::move(verification.summary);
 
+  // Audio tracks are only compared when the first track matches a known dump.
+  const bool audio_compared = !verification.serial.empty();
   const size_t count = std::min(s_settings_locals.image_track_list.size(), verification.track_hashes.size());
   for (size_t i = 0; i < count; i++)
   {
     ImageTrackInfo& track = s_settings_locals.image_track_list[i];
     track.hash = verification.track_hashes[i];
     track.verified = verification.track_matches[i];
+    if (verification.track_matches[i])
+      track.status_icon = ICON_EMOJI_CHECKMARK_BUTTON;
+    else if (audio_compared && track.is_audio)
+      track.status_icon = ICON_EMOJI_WARNING;
+    else
+      track.status_icon = ICON_EMOJI_CROSS_MARK_BUTTON;
   }
 }
 
@@ -3434,9 +3444,10 @@ void FullscreenUI::DrawInterfaceSettingsPage()
   DrawToggleSetting(bsi, FSUI_ICONVSTR(ICON_PF_GPU_GRAPHICS_CARD, "Show GPU Usage"),
                     FSUI_VSTR("Shows the host's GPU usage in the top-right corner of the display."),
                     Settings::DISPLAY_SECTION_NAME, "ShowGPU", false);
-  DrawToggleSetting(bsi, FSUI_ICONVSTR(ICON_FA_WAVE_SQUARE, "Show Frame Times"),
-                    FSUI_VSTR("Shows the history of frame rendering times as a graph in the top-right corner of the display."),
-                    Settings::DISPLAY_SECTION_NAME, "ShowFrameTimes", false);
+  DrawToggleSetting(
+    bsi, FSUI_ICONVSTR(ICON_FA_WAVE_SQUARE, "Show Frame Times"),
+    FSUI_VSTR("Shows the history of frame rendering times as a graph in the top-right corner of the display."),
+    Settings::DISPLAY_SECTION_NAME, "ShowFrameTimes", false);
   DrawToggleSetting(bsi, FSUI_ICONVSTR(ICON_FA_FILM, "Show Frame Number"),
                     FSUI_VSTR("Shows the number of the current frame in the top-right corner of the display."),
                     Settings::DISPLAY_SECTION_NAME, "ShowFrameNumber", false);

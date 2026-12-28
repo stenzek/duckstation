@@ -299,6 +299,25 @@
     </message>
 </context>
 <context>
+    <name>GameDatabase</name>
+    <message numerus="yes">
+        <source>%n audio tracks differ (usually harmless)</source>
+        <comment>Image verification</comment>
+        <translation>
+            <numerusform>%n audio track differs (usually harmless)</numerusform>
+            <numerusform>%n audio tracks differ (usually harmless)</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Data track matches, %n audio tracks differ (usually harmless)</source>
+        <comment>Image verification</comment>
+        <translation>
+            <numerusform>Data track matches, %n audio track differs (usually harmless)</numerusform>
+            <numerusform>Data track matches, %n audio tracks differ (usually harmless)</numerusform>
+        </translation>
+    </message>
+</context>
+<context>
     <name>GamePatchSettingsWidget</name>
     <message numerus="yes">
         <source>%n patches</source>

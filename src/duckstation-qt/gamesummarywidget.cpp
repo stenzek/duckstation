@@ -508,6 +508,7 @@ void GameSummaryWidget::populateTracksInfo()
                                                                 u":/icons/monochrome/svg/disc-line.svg"_s));
     row->setText(0, tr("Track %1").arg(track));
     row->setText(1, QString::fromUtf8(CDImage::GetTrackModeDisplayName(mode)));
+    row->setData(1, Qt::UserRole, static_cast<int>(mode));
     row->setText(2, QString::fromStdString(image->GetTrackStartMSFPosition(static_cast<u8>(track)).ToString()));
     row->setText(3, QString::fromStdString(image->GetTrackMSFLength(static_cast<u8>(track)).ToString()));
     row->setText(4, tr("<not computed>"));
@@ -693,6 +694,8 @@ void GameSummaryWidget::processHashResults(const GameDatabase::TrackVerification
   }
 
   // update in ui
+  // Audio tracks are only compared when the first track matches a known dump.
+  const bool audio_compared = !verification.serial.empty();
   for (size_t i = 0; i < verification.track_hashes.size(); i++)
   {
     QTreeWidgetItem* const row = m_ui.tracks->topLevelItem(static_cast<int>(i));
@@ -703,6 +706,16 @@ void GameSummaryWidget::processHashResults(const GameDatabase::TrackVerification
     {
       brush = QColor(0, 200, 0);
       row->setText(5, u"\u2713"_s);
+    }
+    else if (audio_compared && row->data(1, Qt::UserRole).toInt() == static_cast<int>(CDImage::TrackMode::Audio))
+    {
+      const QString tooltip = tr(
+        "This audio track does not match the known dump. This is common, and usually caused by the disc drive's read "
+        "offset when the disc was dumped. It is unlikely to affect gameplay, but a bad dump cannot be ruled out.");
+      brush = QColor(230, 130, 0);
+      row->setText(5, u"!"_s);
+      row->setToolTip(4, tooltip);
+      row->setToolTip(5, tooltip);
     }
     else
     {

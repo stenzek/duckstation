@@ -2176,6 +2176,34 @@ bool GameDatabase::VerifyImage(CDImage* image, std::string_view expected_serial,
   else
     summary = {};
 
+  // Tracks are only compared when the first track matches a known dump.
+  if (!match.serial.empty())
+  {
+    u32 num_audio_mismatches = 0;
+    bool has_data_mismatch = false;
+    for (u32 track = 0; track < num_tracks; track++)
+    {
+      if (match.track_matches[track])
+        continue;
+
+      if (image->GetTrackMode(static_cast<u8>(track + 1)) == CDImage::TrackMode::Audio)
+        num_audio_mismatches++;
+      else
+        has_data_mismatch = true;
+    }
+
+    if (num_audio_mismatches > 0)
+    {
+      std::string mismatch =
+        has_data_mismatch ?
+          TRANSLATE_PLURAL_STR("GameDatabase", "%n audio tracks differ (usually harmless)", "Image verification",
+                               num_audio_mismatches) :
+          TRANSLATE_PLURAL_STR("GameDatabase", "Data track matches, %n audio tracks differ (usually harmless)",
+                               "Image verification", num_audio_mismatches);
+      summary = summary.empty() ? std::move(mismatch) : fmt::format("{} | {}", mismatch, summary);
+    }
+  }
+
   if (match.serial != expected_serial)
   {
     if (match.serial.empty())
