@@ -490,7 +490,7 @@ void GameSummaryWidget::onCustomLanguageChanged(int language)
 void GameSummaryWidget::populateTracksInfo()
 {
   m_ui.tracks->clear();
-  QtUtils::SetColumnWidthsForTreeView(m_ui.tracks, {80, 90, 70, 70, -1, 40});
+  QtUtils::SetColumnWidthsForTreeView(m_ui.tracks, {80, 90, 65, 65, -1, 50});
 
   std::unique_ptr<CDImage> image = CDImage::Open(m_path.c_str(), false, nullptr);
   if (!image)
@@ -728,7 +728,7 @@ void GameSummaryWidget::processHashResults(const GameDatabase::TrackVerification
     }
     else
     {
-      brush = QColor(200, 0, 0);
+      brush = QtHost::IsDarkApplicationTheme() ? QColor(255, 80, 80) : QColor(200, 0, 0);
       row->setText(5, u"\u2715"_s);
     }
     row->setForeground(4, brush);
