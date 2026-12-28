@@ -197,6 +197,22 @@ TEST_F(PGXPTest, ShiftDropsFractionOfBitsShiftedOut)
   EXPECT_NEAR(Get(R_V1).y, 346.5 * 32.0, TOLERANCE);
 }
 
+TEST_F(PGXPTest, ShiftKeepsVertexFractionWhenFlagsAreShiftedOut)
+{
+  // Tony Hawk's Pro Skater keeps flags in the top two bits of both coordinates, and removes them with sll 2 for NCLIP.
+  // Here x = 424.75, y = 79.5, and bit 31 is set.
+  Set(R_V0, 0x804F01A8, 424.75f, -32688.5f);
+  CPU::PGXP::CPU_SLL(R(0, R_V0, R_V1, 2), 0x804F01A8);
+  EXPECT_EQ(Get(R_V1).value, 0x013C06A0u);
+  EXPECT_NEAR(Get(R_V1).x, 424.75 * 4.0, TOLERANCE);
+  EXPECT_NEAR(Get(R_V1).y, 79.5 * 4.0, TOLERANCE);
+
+  // Not a vertex without depth.
+  Set(R_V0, 0x804F01A8, 424.75f, -32688.5f, VALID_XY);
+  CPU::PGXP::CPU_SLL(R(0, R_V0, R_V1, 2), 0x804F01A8);
+  EXPECT_NEAR(Get(R_V1).y, 79.0 * 4.0, TOLERANCE);
+}
+
 TEST_F(PGXPTest, BitfieldExtractDoesNotTakeFractionFromFieldBelow)
 {
   // Syphon Filter 3 packs vertices as z:10 y:11 x:11, here x = -50 and y = -19, and extracts y with sll 10; sra 21.

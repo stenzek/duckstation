@@ -2125,7 +2125,11 @@ ALWAYS_INLINE_RELEASE void CPU::PGXP::CPU_SLL(Instruction instr, u32 rtVal, u32 
     // can belong to them, and would land in the integer bits of the field below. Use the native upper half instead.
     const bool shifted_out = ((static_cast<s32>(rdVal) >> sh) != static_cast<s32>(rtVal));
     const double x = f16Unsign(prtVal.GetValidX(rtVal)) * static_cast<double>(1 << sh);
-    const double y_in = shifted_out ? static_cast<double>(HIWORD_U16(rtVal)) : f16Unsign(prtVal.GetValidY(rtVal));
+    // Screen coordinates only have 11 bits, so games can keep flags in the top 5 (Tony Hawk's Pro Skater). The offset
+    // belongs to the coordinate then.
+    const bool is_vertex = (sh <= 5 && (prtVal.flags & VALID_ALL) == VALID_ALL);
+    const double y_in =
+      (shifted_out && !is_vertex) ? static_cast<double>(HIWORD_U16(rtVal)) : f16Unsign(prtVal.GetValidY(rtVal));
     const double y = (y_in * static_cast<double>(1 << sh)) + f16Overflow(x);
     prdVal.x = static_cast<float>(f16Sign(x));
     prdVal.y = static_cast<float>(f16Sign(y));
