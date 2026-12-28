@@ -281,7 +281,8 @@ bool Cheats::CheatCode::HasAnySettingOverrides() const
           m_metadata.override_ram_size.has_value() || m_metadata.override_vram_size.has_value() ||
           m_metadata.override_aspect_ratio.has_value() || m_metadata.override_video_timing.has_value() ||
           m_metadata.override_pgxp_cpu_mode.has_value() || m_metadata.override_cpu_overclock.has_value() ||
-          !m_metadata.override_cpu_overclock_with.empty() || m_metadata.draw_oversized_polygons);
+          !m_metadata.override_cpu_overclock_with.empty() || m_metadata.draw_oversized_polygons ||
+          m_metadata.override_cdrom_max_read_speedup_cycles.has_value());
 }
 
 void Cheats::CheatCode::ApplySettingOverrides() const
@@ -334,6 +335,14 @@ void Cheats::CheatCode::ApplySettingOverrides() const
   {
     DEV_LOG("Enabling drawing of oversized polygons from {} patch.", GetName());
     g_settings.gpu_draw_oversized_polygons = true;
+  }
+  if (m_metadata.override_cdrom_max_read_speedup_cycles.has_value() && g_settings.cdrom_read_speedup <= 1)
+  {
+    // Zero is maximum speedup, one is none. Leave it alone if the user selected a specific speed.
+    DEV_LOG("Enabling maximum CD-ROM read speedup with {} cycles from {} patch.",
+            m_metadata.override_cdrom_max_read_speedup_cycles.value(), GetName());
+    g_settings.cdrom_read_speedup = 0;
+    g_settings.cdrom_max_read_speedup_cycles = m_metadata.override_cdrom_max_read_speedup_cycles.value();
   }
   if (m_metadata.override_aspect_ratio.has_value() && g_settings.display_aspect_ratio == DisplayAspectRatio::Auto())
   {
@@ -738,6 +747,11 @@ std::string Cheats::FormatCodeForFile(const CodeInfo& code)
     fmt::format_to(appender, "ForceSPUImmediateKeyOnOff = true\n");
   if (code.draw_oversized_polygons)
     fmt::format_to(appender, "DrawOversizedPolygons = true\n");
+  if (code.override_cdrom_max_read_speedup_cycles.has_value())
+  {
+    fmt::format_to(appender, "OverrideCDROMMaxReadSpeedupCycles = {}\n",
+                   code.override_cdrom_max_read_speedup_cycles.value());
+  }
   if (code.override_ram_size.has_value())
     fmt::format_to(appender, "OverrideRAMSize = {}\n", Settings::GetCPURAMSizeName(code.override_ram_size.value()));
   if (code.override_vram_size.has_value())
@@ -2159,6 +2173,14 @@ bool Cheats::ParseSettingOverride(CodeMetadata* metadata, const std::string_view
   else if (key == "DrawOversizedPolygons")
   {
     metadata->draw_oversized_polygons = StringUtil::FromChars<bool>(value).value_or(false);
+  }
+  else if (key == "OverrideCDROMMaxReadSpeedupCycles")
+  {
+    const std::optional<u32> cycles = StringUtil::FromCharsExact<u32>(value);
+    if (!cycles.has_value() || cycles.value() == 0 || cycles.value() > Settings::MAX_CDROM_MAX_READ_SPEEDUP_CYCLES)
+      WARNING_LOG("Invalid CD-ROM read speedup cycles at line {}: {}", line_number, value);
+    else
+      metadata->override_cdrom_max_read_speedup_cycles = cycles;
   }
   else if (key == "OverrideRAMSize")
   {

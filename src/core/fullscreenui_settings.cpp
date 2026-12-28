@@ -6963,7 +6963,8 @@ void FullscreenUI::DrawAdvancedSettingsPage()
   DrawIntSpinBoxSetting(bsi, FSUI_VSTR("Maximum Read Speedup Cycles"),
                         FSUI_VSTR("Sets the minimum delay for the 'Maximum' read speedup level."),
                         Settings::CDROM_SECTION_NAME, "MaxReadSpeedupCycles",
-                        Settings::DEFAULT_CDROM_MAX_READ_SPEEDUP_CYCLES, 1, 1000000, 1000, FSUI_CSTR("%d cycles"));
+                        Settings::DEFAULT_CDROM_MAX_READ_SPEEDUP_CYCLES, 1, Settings::MAX_CDROM_MAX_READ_SPEEDUP_CYCLES,
+                        1000, FSUI_CSTR("%d cycles"));
 
   DrawToggleSetting(
     bsi, FSUI_VSTR("Disable Speedup on MDEC"),

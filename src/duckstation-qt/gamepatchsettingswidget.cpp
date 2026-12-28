@@ -152,6 +152,11 @@ GamePatchDetailsWidget::GamePatchDetailsWidget(const Cheats::CodeInfo& info, boo
       tr("Draws polygons which are too large for the console's GPU when enabled, which can fill in missing walls or "
          "floors near the camera."));
   }
+  if (info.override_cdrom_max_read_speedup_cycles.has_value())
+  {
+    add_pill(u":/icons/monochrome/svg/disc-line.svg"_s, tr("Enables CD-ROM Read Speedup"),
+             tr("Uses maximum CD-ROM read speedup when enabled, unless you have selected a specific speed."));
+  }
   if (!info.exclusive_group.empty())
   {
     add_pill(u":/icons/monochrome/svg/swap-line.svg"_s, QString::fromStdString(info.exclusive_group),

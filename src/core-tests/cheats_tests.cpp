@@ -176,6 +176,7 @@ TEST(Cheats, ParseAndFormatCodeInfoOverrides)
                                             "ForceVSyncTimeoutScaling = true\n"
                                             "ForceSPUImmediateKeyOnOff = true\n"
                                             "DrawOversizedPolygons = true\n"
+                                            "OverrideCDROMMaxReadSpeedupCycles = 30000\n"
                                             "OverrideRAMSize = 8MBForced\n"
                                             "OverrideVRAMSize = 2MBForced\n"
                                             "DisallowForAchievements = true\n"
@@ -198,6 +199,7 @@ TEST(Cheats, ParseAndFormatCodeInfoOverrides)
   EXPECT_TRUE(code.force_vsync_timeout_scaling);
   EXPECT_TRUE(code.force_spu_immediate_key_on_off);
   EXPECT_TRUE(code.draw_oversized_polygons);
+  EXPECT_EQ(code.override_cdrom_max_read_speedup_cycles, 30000u);
   EXPECT_EQ(code.override_ram_size, std::make_optional(CPURAMSize::Expanded8MBForced));
   EXPECT_EQ(code.override_vram_size, std::make_optional(GPUVRAMSize::Expanded2MBForced));
   EXPECT_TRUE(code.disallow_for_achievements);
@@ -299,6 +301,29 @@ TEST(Cheats, ConditionalOverclockInvalidValues)
       << error.GetDescription();
     ASSERT_EQ(codes.size(), 1u);
     EXPECT_TRUE(codes.front().override_cpu_overclock_with.empty());
+  }
+}
+
+TEST(Cheats, CDROMMaxReadSpeedupCyclesRange)
+{
+  static constexpr std::pair<std::string_view, std::optional<u32>> cases[] = {
+    {"0", std::nullopt},          {"1", 1u},
+    {"1000000", 1000000u},        {"1000001", std::nullopt},
+    {"2147483648", std::nullopt}, {"4294967295", std::nullopt},
+    {"4294967296", std::nullopt}, {"-1", std::nullopt},
+  };
+
+  for (const auto& [value, expected] : cases)
+  {
+    SCOPED_TRACE(value);
+    Cheats::CodeInfoList codes;
+    Error error;
+    ASSERT_TRUE(Cheats::ImportCodesFromString(
+      &codes, fmt::format("[Code]\nOverrideCDROMMaxReadSpeedupCycles = {}\n80010000 0001\n", value),
+      Cheats::FileFormat::DuckStation, true, &error))
+      << error.GetDescription();
+    ASSERT_EQ(codes.size(), 1u);
+    EXPECT_EQ(codes.front().override_cdrom_max_read_speedup_cycles, expected);
   }
 }
 

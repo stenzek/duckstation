@@ -63,6 +63,7 @@ struct CodeMetadata
   std::optional<CPURAMSize> override_ram_size;
   std::optional<GPUVRAMSize> override_vram_size;
   std::optional<bool> override_pgxp_cpu_mode;
+  std::optional<u32> override_cdrom_max_read_speedup_cycles;
   bool disable_widescreen_rendering : 1 = false;
   bool force_pgxp_preserve_projection_precision : 1 = false;
   bool force_vsync_timeout_scaling : 1 = false;

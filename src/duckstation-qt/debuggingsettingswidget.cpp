@@ -200,8 +200,9 @@ void DebuggingSettingsWidget::addTweakOptions()
                        Settings::GetCDROMMechVersionDisplayName, static_cast<u8>(CDROMMechaconVersion::Count),
                        Settings::DEFAULT_CDROM_MECHACON_VERSION);
   addIntRangeTweakOption(m_dialog, m_ui.tweakOptionTable, tr("CD-ROM Max Read Speedup Cycles"),
-                         Settings::CDROM_SECTION_NAME, "MaxReadSpeedupCycles", 1, 1000000,
-                         Settings::DEFAULT_CDROM_MAX_READ_SPEEDUP_CYCLES, tr(" cycles"));
+                         Settings::CDROM_SECTION_NAME, "MaxReadSpeedupCycles", 1,
+                         Settings::MAX_CDROM_MAX_READ_SPEEDUP_CYCLES, Settings::DEFAULT_CDROM_MAX_READ_SPEEDUP_CYCLES,
+                         tr(" cycles"));
   addIntRangeTweakOption(m_dialog, m_ui.tweakOptionTable, tr("CD-ROM Max Seek Speedup Cycles"),
                          Settings::CDROM_SECTION_NAME, "MaxSeekSpeedupCycles", 1, 1000000,
                          Settings::DEFAULT_CDROM_MAX_SEEK_SPEEDUP_CYCLES, tr(" cycles"));

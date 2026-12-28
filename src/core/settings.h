@@ -783,6 +783,7 @@ struct Settings : public GPUSettings
   static constexpr u32 DEFAULT_CDROM_HOST_READ_SPEED = 4;
   static constexpr u32 DEFAULT_CDROM_MAX_SEEK_SPEEDUP_CYCLES = 30000;
   static constexpr u32 DEFAULT_CDROM_MAX_READ_SPEEDUP_CYCLES = 30000;
+  static constexpr u32 MAX_CDROM_MAX_READ_SPEEDUP_CYCLES = 1000000;
   static constexpr CDROMMechaconVersion DEFAULT_CDROM_MECHACON_VERSION = CDROMMechaconVersion::VC1A;
 
   static constexpr DisplayScreenshotFormat DEFAULT_DISPLAY_SCREENSHOT_FORMAT = DisplayScreenshotFormat::PNG;
