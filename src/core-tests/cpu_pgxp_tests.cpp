@@ -10,6 +10,8 @@
 
 #include <cmath>
 #include <cstring>
+#include <tuple>
+#include <utility>
 
 namespace {
 
@@ -620,6 +622,13 @@ TEST_F(PGXPTest, BitwiseZeroResultIsExact)
   CPU::PGXP::CPU_AND_(R(R_V0, R_A0, R_V1), 0x00640000, 0);
   EXPECT_EQ(Get(R_V1).x, 0.0f);
   EXPECT_EQ(Get(R_V1).y, 0.0f);
+
+  // XOR with itself also has no fraction when the value only has bits which the GPU ignores.
+  Set(R_V0, 0x40004000, 16384.25f, 16384.5f);
+  CPU::PGXP::CPU_XOR_(R(R_V0, R_V0, R_V1), 0x40004000, 0x40004000);
+  EXPECT_EQ(Get(R_V1).value, 0u);
+  EXPECT_EQ(Get(R_V1).x, 0.0f);
+  EXPECT_EQ(Get(R_V1).y, 0.0f);
 }
 
 TEST_F(PGXPTest, BitwisePrefersPreciseSource)
@@ -687,6 +696,79 @@ TEST_F(PGXPTest, ClearingShiftedBitOfPackedHalvesKeepsExactHalves)
   Set(R_V0, 0x0071802B, -32725.0f, 113.0f, VALID_XY, 0.0f);
   CPU::PGXP::CPU_AND_(inst, 0x0071802B, 0xFFFF7FFF);
   EXPECT_EQ(Get(R_V1).y, 113.0f);
+}
+
+TEST_F(PGXPTest, ChangingFlagsInPackedCoordinatesKeepsFractions)
+{
+  // Tony Hawk's Pro Skater sets and clears clip flags in the bits of a packed vertex which the GPU ignores.
+  static constexpr const std::pair<CPU::InstructionFunct, u32> steps[] = {
+    {CPU::InstructionFunct::and_, 0xBFFFBFFFu}, {CPU::InstructionFunct::or_, 0x40004000u},
+    {CPU::InstructionFunct::and_, 0x7FFF7FFFu}, {CPU::InstructionFunct::or_, 0x80000000u},
+    {CPU::InstructionFunct::xor_, 0x80008000u},
+  };
+
+  for (const bool swapped : {false, true})
+  {
+    for (const auto& [native_x, native_y, x, y] :
+         {std::tuple(256, 66, 256.7644f, 66.5088f), std::tuple(-20, 212, -19.25f, 212.75f),
+          std::tuple(300, -37, 301.5f, -36.63f)})
+    {
+      u32 value = (static_cast<u32>(native_y) << 16) | static_cast<u16>(native_x);
+      Set(R_V0, value, x, y);
+      for (const auto& [funct, flags] : steps)
+      {
+        Set(R_A0, flags, static_cast<float>(static_cast<s16>(flags)), static_cast<float>(static_cast<s32>(flags) >> 16),
+            VALID_XY, 0.0f);
+
+        CPU::Instruction inst = swapped ? R(R_A0, R_V0, R_V0) : R(R_V0, R_A0, R_V0);
+        inst.r.funct = funct;
+        const u32 rs = swapped ? flags : value;
+        const u32 rt = swapped ? value : flags;
+        if (funct == CPU::InstructionFunct::and_)
+        {
+          CPU::PGXP::CPU_AND_(inst, rs, rt);
+          value &= flags;
+        }
+        else if (funct == CPU::InstructionFunct::or_)
+        {
+          CPU::PGXP::CPU_OR_(inst, rs, rt);
+          value |= flags;
+        }
+        else
+        {
+          CPU::PGXP::CPU_XOR_(inst, rs, rt);
+          value ^= flags;
+        }
+
+        ASSERT_EQ(Get(R_V0).value, value);
+        EXPECT_NEAR(Get(R_V0).x - static_cast<s16>(value), x - native_x, 0.01);
+        EXPECT_NEAR(Get(R_V0).y - static_cast<s16>(value >> 16), y - native_y, 0.01);
+        EXPECT_EQ(Get(R_V0).flags & VALID_ALL, VALID_ALL);
+        EXPECT_EQ(Get(R_V0).z, 160.0f);
+      }
+    }
+  }
+
+  // The coordinate can look like a mask too, then the value from a 3D vertex is the coordinate.
+  for (const bool swapped : {false, true})
+  {
+    Set(swapped ? R_A0 : R_V0, 0xBFFFBFFF, -16384.75f, -16384.5f);
+    Set(swapped ? R_V0 : R_A0, 0x7FFF7FFF, 32767.0f, 32767.0f, VALID_XY, 0.0f);
+    CPU::PGXP::CPU_AND_(R(R_V0, R_A0, R_V1), swapped ? 0x7FFF7FFF : 0xBFFFBFFF, swapped ? 0xBFFFBFFF : 0x7FFF7FFF);
+    EXPECT_EQ(Get(R_V1).value, 0x3FFF3FFFu);
+    EXPECT_EQ(Get(R_V1).x, 16383.25f);
+    EXPECT_EQ(Get(R_V1).y, 16383.5f);
+  }
+
+  // Changing bits of the coordinate, or a value that isn't from a 3D vertex, uses the native value.
+  Set(R_V0, 0x00420100, 256.75f, 66.5f);
+  Set(R_A0, 0x84000000, 0.0f, -31744.0f, VALID_XY, 0.0f);
+  CPU::PGXP::CPU_OR_(R(R_V0, R_A0, R_V1), 0x00420100, 0x84000000);
+  EXPECT_EQ(Get(R_V1).y, -31678.0f);
+  Set(R_V0, 0x00420100, 256.75f, 66.5f, VALID_XY, 0.0f);
+  Set(R_A0, 0x80000000, 0.0f, -32768.0f, VALID_XY, 0.0f);
+  CPU::PGXP::CPU_OR_(R(R_V0, R_A0, R_V1), 0x00420100, 0x80000000);
+  EXPECT_EQ(Get(R_V1).y, -32702.0f);
 }
 
 TEST_F(PGXPTest, ORIKeepsUnchangedLowHalf)

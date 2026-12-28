@@ -38,6 +38,7 @@ enum : u32
   VERTEX_CACHE_SIZE = VERTEX_CACHE_WIDTH * VERTEX_CACHE_HEIGHT,
   PGXP_SCRATCH_VALUE_COUNT = (CPU::SCRATCHPAD_SIZE / 4u),
   PGXP_MEM_RAM_OFFSET = PGXP_SCRATCH_VALUE_COUNT,
+  GPU_COORDINATE_MASK = 0x7FF, // The GPU ignores the upper 5 bits of vertex coordinates.
 };
 
 #define LOWORD_U16(val) (static_cast<u16>(val))
@@ -1566,6 +1567,25 @@ ALWAYS_INLINE_RELEASE void CPU::PGXP::CPU_BITWISE(Instruction instr, u32 rdVal, 
     y = (y_src = &prtVal)->y;
   else
     y = static_cast<float>(HIWORD_S16(rdVal));
+
+  // Tony Hawk's Pro Skater keeps clip flags in the upper bits of packed screen coordinates, which the GPU ignores.
+  // Changing them doesn't move the vertex, so it keeps its offset from native. Only for 3D values, and when Y isn't
+  // only sign bits, otherwise a shift can have put the fraction of Y in X. XOR with itself is exactly zero.
+  if (funct != InstructionFunct::nor && instr.r.rs != instr.r.rt)
+  {
+    static constexpr u32 COORDINATES_MASK = (GPU_COORDINATE_MASK << 16) | GPU_COORDINATE_MASK;
+    static constexpr u32 UNCHANGED_BITS = (funct == InstructionFunct::and_) ? COORDINATES_MASK : 0;
+    const bool rs_is_vertex = ((prsVal.flags & VALID_ALL) == VALID_ALL && (rtVal & COORDINATES_MASK) == UNCHANGED_BITS);
+    const bool rt_is_vertex = ((prtVal.flags & VALID_ALL) == VALID_ALL && (rsVal & COORDINATES_MASK) == UNCHANGED_BITS);
+    const u32 srcVal = rs_is_vertex ? rsVal : rtVal;
+    const PGXPValue& src = rs_is_vertex ? prsVal : prtVal;
+    if ((rs_is_vertex || rt_is_vertex) && HIWORD_S16(srcVal) != 0 && HIWORD_S16(srcVal) != -1)
+    {
+      x = static_cast<float>(LOWORD_S16(rdVal)) + (src.x - static_cast<float>(LOWORD_S16(srcVal)));
+      y = static_cast<float>(HIWORD_S16(rdVal)) + (src.y - static_cast<float>(HIWORD_S16(srcVal)));
+      x_src = y_src = &src;
+    }
+  }
 
   // Tekken 3 halves packed vertices to average them with sra 1, then clears the bit of Y that the shift moved into X
   // with and 0xFFFF7FFF. The shift keeps the whole value, so the cleared bits are the remainder of Y, and it is only
