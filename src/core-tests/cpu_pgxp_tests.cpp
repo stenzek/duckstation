@@ -843,6 +843,34 @@ TEST_F(PGXPTest, ClearingFlagsOfUnshiftedVertexDoesNotMoveY)
   }
 }
 
+TEST_F(PGXPTest, ClearingLowestBitsBeforeHalvingKeepsFractions)
+{
+  // Bugs Bunny & Taz averages packed vertices with and 0xFFFEFFFE, then sra 1.
+  for (const bool swapped : {false, true})
+  {
+    Set(swapped ? R_A0 : R_V0, 0x00DD0065, 101.25f, 221.5f);
+    Set(swapped ? R_V0 : R_A0, 0xFFFEFFFE, -2.0f, -2.0f, VALID_XY, 0.0f);
+    auto inst = R(R_V0, R_A0, R_V1);
+    inst.r.funct = CPU::InstructionFunct::and_;
+    CPU::PGXP::CPU_AND_(inst, swapped ? 0xFFFEFFFE : 0x00DD0065, swapped ? 0x00DD0065 : 0xFFFEFFFE);
+    EXPECT_EQ(Get(R_V1).value, 0x00DC0064u);
+    EXPECT_EQ(Get(R_V1).x, 101.25f);
+    EXPECT_EQ(Get(R_V1).y, 221.5f);
+
+    CPU::PGXP::CPU_SRA(R(0, R_V1, R_V1, 1), 0x00DC0064);
+    EXPECT_EQ(Get(R_V1).x, 50.625f);
+    EXPECT_EQ(Get(R_V1).y, 110.75f);
+  }
+
+  // Y is only sign bits after the shift, which would put its fraction in X.
+  Set(R_V0, 0x00010065, 101.25f, 1.5f);
+  Set(R_A0, 0xFFFEFFFE, -2.0f, -2.0f, VALID_XY, 0.0f);
+  auto inst = R(R_V0, R_A0, R_V1);
+  inst.r.funct = CPU::InstructionFunct::and_;
+  CPU::PGXP::CPU_AND_(inst, 0x00010065, 0xFFFEFFFE);
+  EXPECT_EQ(Get(R_V1).y, 0.0f);
+}
+
 TEST_F(PGXPTest, ChangingFlagsInPackedCoordinatesKeepsFractions)
 {
   // Tony Hawk's Pro Skater sets and clears clip flags in the bits of a packed vertex which the GPU ignores.

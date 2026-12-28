@@ -1617,6 +1617,22 @@ ALWAYS_INLINE_RELEASE void CPU::PGXP::CPU_BITWISE(Instruction instr, u32 rdVal, 
     }
   }
 
+  // Bugs Bunny & Taz averages packed vertices by clearing the lowest bit of both halves, so that Y doesn't shift into
+  // X, then sra 1. Keep the precise value, clearing the bit isn't meant to move the vertex. Only for 3D values, and
+  // when Y isn't only sign bits after the shift, otherwise its fraction is put in X.
+  if constexpr (funct == InstructionFunct::and_)
+  {
+    static constexpr u32 EVEN_MASK = 0xFFFEFFFEu;
+    const PGXPValue& src = (rtVal == EVEN_MASK) ? prsVal : prtVal;
+    if ((rtVal == EVEN_MASK || rsVal == EVEN_MASK) && HIWORD_S16(rdVal) != 0 && HIWORD_S16(rdVal) != -2 &&
+        (src.flags & VALID_ALL) == VALID_ALL)
+    {
+      x = src.x;
+      y = src.y;
+      x_src = y_src = &src;
+    }
+  }
+
   // An exact zero has no precision to give, e.g. to a not, but a zero result from one is exact. Except with NOR, where
   // the result is only zero because of the other value.
   const bool rs_zero = IsExactZero(prsVal, rsVal);
