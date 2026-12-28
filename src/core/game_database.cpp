@@ -2122,10 +2122,6 @@ GameDatabase::TrackHashMatchResult GameDatabase::MatchTrackHashes(const CDImageH
       {
         best_data_match = iter;
         result.track_matches = std::move(current_verification_results);
-
-        // If all elements got matched, early out
-        {
-        }
       }
     }
 
