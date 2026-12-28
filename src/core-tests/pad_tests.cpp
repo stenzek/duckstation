@@ -569,7 +569,7 @@ TEST_F(PadTest, SaveStateWhileTransmitting)
   Run(TRANSFER_TICKS / 2);
   std::vector<u8> state(4096);
   StateWrapper write_sw(std::span<u8>(state), StateWrapper::Mode::Write, SAVE_STATE_VERSION);
-  ASSERT_TRUE(Pad::DoState(write_sw, false));
+  ASSERT_TRUE(Pad::DoState(write_sw, false, false));
 
   // Send something else before loading, so the byte isn't left over from before.
   ASSERT_NE(RunUntil(RXReady, TRANSFER_TICKS * 2), NOT_REACHED);
@@ -580,7 +580,7 @@ TEST_F(PadTest, SaveStateWhileTransmitting)
   Select(0);
   EXPECT_TRUE(Exchange(0x01).ack);
   StateWrapper read_sw(std::span<const u8>(state), StateWrapper::Mode::Read, SAVE_STATE_VERSION);
-  ASSERT_TRUE(Pad::DoState(read_sw, false));
+  ASSERT_TRUE(Pad::DoState(read_sw, false, false));
 
   ASSERT_NE(RunUntil(RXReady, TRANSFER_TICKS * 2), NOT_REACHED);
   EXPECT_EQ(Truncate8(Pad::ReadRegister(JOY_DATA)), 0x41);
@@ -593,13 +593,13 @@ TEST_F(PadTest, LoadIdleStateWhileTransmitting)
   Select(0);
   std::vector<u8> state(4096);
   StateWrapper write_sw(std::span<u8>(state), StateWrapper::Mode::Write, SAVE_STATE_VERSION);
-  ASSERT_TRUE(Pad::DoState(write_sw, false));
+  ASSERT_TRUE(Pad::DoState(write_sw, false, false));
 
   // The transfer that was in progress before loading doesn't finish.
   Pad::WriteRegister(JOY_DATA, 0x01);
   ASSERT_TRUE(Pad::IsTransmitting());
   StateWrapper read_sw(std::span<const u8>(state), StateWrapper::Mode::Read, SAVE_STATE_VERSION);
-  ASSERT_TRUE(Pad::DoState(read_sw, false));
+  ASSERT_TRUE(Pad::DoState(read_sw, false, false));
   EXPECT_FALSE(Pad::IsTransmitting());
   EXPECT_EQ(RunUntil(PadIRQPending, TRANSFER_TICKS * 2), NOT_REACHED);
 }
@@ -609,13 +609,13 @@ TEST_F(PadTest, SaveStateInvalidControllerType)
   PlugController(0);
   std::vector<u8> state(4096);
   StateWrapper write_sw(std::span<u8>(state), StateWrapper::Mode::Write, SAVE_STATE_VERSION);
-  ASSERT_TRUE(Pad::DoState(write_sw, false));
+  ASSERT_TRUE(Pad::DoState(write_sw, false, false));
 
   // The state starts with port 1's controller type.
   const u32 invalid_type = static_cast<u32>(ControllerType::Count);
   std::memcpy(state.data(), &invalid_type, sizeof(invalid_type));
   StateWrapper read_sw(std::span<const u8>(state), StateWrapper::Mode::Read, SAVE_STATE_VERSION);
-  EXPECT_FALSE(Pad::DoState(read_sw, false));
+  EXPECT_FALSE(Pad::DoState(read_sw, false, false));
 }
 
 TEST_F(PadTest, TXBufferOverwrite)
@@ -753,13 +753,13 @@ TEST_F(PadTest, MemoryCardWrite_SaveState)
   for (const u8 tx : std::vector<u8>{0x81, 0x57, 0x00, 0x00, Truncate8(SECTOR >> 8), Truncate8(SECTOR)})
     EXPECT_TRUE(Exchange(tx).ack);
   StateWrapper write_sw(std::span<u8>(state), StateWrapper::Mode::Write, SAVE_STATE_VERSION);
-  ASSERT_TRUE(Pad::DoState(write_sw, false));
+  ASSERT_TRUE(Pad::DoState(write_sw, false, false));
 
   // Deselecting resets the devices, so loading the state has to restore which one was being accessed. Otherwise the
   // idle controller would take the 01h data bytes.
   Deselect();
   StateWrapper read_sw(std::span<const u8>(state), StateWrapper::Mode::Read, SAVE_STATE_VERSION);
-  ASSERT_TRUE(Pad::DoState(read_sw, false));
+  ASSERT_TRUE(Pad::DoState(read_sw, false, false));
 
   const std::vector<u8> data(MemoryCardImage::FRAME_SIZE, 0x01);
   std::vector<u8> tx = data;
@@ -767,6 +767,81 @@ TEST_F(PadTest, MemoryCardWrite_SaveState)
   EXPECT_EQ(Command(tx).back(), 0x47);
   Deselect();
   EXPECT_TRUE(std::equal(data.begin(), data.end(), card->GetData().begin() + SECTOR * MemoryCardImage::FRAME_SIZE));
+}
+
+// Rewinding has to restore the card, and the file with it. Loading a save state keeps the current data.
+TEST_F(PadTest, MemoryCardRewind)
+{
+  static constexpr u16 SECTOR = 0x55;
+
+  TempFile file("memory_card_rewind_test", "mcd");
+  ASSERT_TRUE(file.IsValid());
+  Pad::SetMemoryCard(0, MemoryCard::Open(0, file.GetPath()));
+  MemoryCard* const card = Pad::GetMemoryCard(0);
+
+  const auto write_sector = [this](u8 value) {
+    // The data is an even number of identical bytes, so it cancels out of the checksum.
+    std::vector<u8> tx = {0x81, 0x57, 0x00, 0x00, Truncate8(SECTOR >> 8), Truncate8(SECTOR)};
+    tx.resize(tx.size() + MemoryCardImage::FRAME_SIZE, value);
+    tx.insert(tx.end(), {static_cast<u8>(Truncate8(SECTOR >> 8) ^ Truncate8(SECTOR)), 0x00, 0x00, 0x00});
+    Select(0);
+    EXPECT_EQ(Command(tx).back(), 0x47);
+    Deselect();
+  };
+  const auto save_state = [](bool is_memory_state) {
+    std::vector<u8> state(4 * sizeof(MemoryCardImage::DataArray));
+    StateWrapper sw(std::span<u8>(state), StateWrapper::Mode::Write, SAVE_STATE_VERSION);
+    EXPECT_TRUE(Pad::DoState(sw, is_memory_state, false));
+    return state;
+  };
+  const auto load_state = [](const std::vector<u8>& state, bool is_memory_state) {
+    StateWrapper sw(std::span<const u8>(state), StateWrapper::Mode::Read, SAVE_STATE_VERSION);
+    EXPECT_TRUE(Pad::DoState(sw, is_memory_state, false));
+  };
+  const auto file_matches = [&file](const MemoryCardImage::DataArray& data) {
+    const std::optional<std::string> contents = file.GetContents();
+    return contents.has_value() && contents->size() == data.size() &&
+           std::memcmp(contents->data(), data.data(), data.size()) == 0;
+  };
+
+  write_sector(0x11);
+  const MemoryCardImage::DataArray old_data = card->GetData();
+  const std::vector<u8> unsaved_state = save_state(true);
+  card->Flush();
+  const std::vector<u8> saved_state = save_state(true);
+  const std::vector<u8> file_state = save_state(false);
+
+  // Nothing to save when the data is the same, even if it hadn't been saved at the time of the state.
+  load_state(unsaved_state, true);
+  card->QueueFileSave();
+  EXPECT_FALSE(card->IsOrWasRecentlyWriting());
+
+  // The newer data has already been saved. Loading twice is the same as holding rewind, the second load doesn't change
+  // the data, but it still has to be saved.
+  write_sector(0x22);
+  const MemoryCardImage::DataArray new_data = card->GetData();
+  card->Flush();
+  ASSERT_TRUE(file_matches(new_data));
+  load_state(saved_state, true);
+  load_state(saved_state, true);
+  EXPECT_EQ(card->GetData(), old_data);
+  card->QueueFileSave();
+  EXPECT_TRUE(card->IsOrWasRecentlyWriting());
+  card->Flush();
+  EXPECT_TRUE(file_matches(old_data));
+
+  // The newer data hasn't been saved, and shouldn't be.
+  write_sector(0x22);
+  load_state(saved_state, true);
+  EXPECT_EQ(card->GetData(), old_data);
+  EXPECT_TRUE(file_matches(old_data));
+
+  // Save states keep the current data, and replug the card.
+  write_sector(0x22);
+  load_state(file_state, false);
+  EXPECT_EQ(card->GetData(), new_data);
+  card->Flush();
+  EXPECT_TRUE(file_matches(new_data));
 }
 
 // The file isn't written when it already matches the card, so it has to match after every save.
@@ -1238,9 +1313,9 @@ TEST_F(PadTest, Multitap_SaveState)
   const auto round_trip = []() {
     std::vector<u8> data(64 * 1024);
     StateWrapper write_sw(std::span<u8>(data), StateWrapper::Mode::Write, SAVE_STATE_VERSION);
-    ASSERT_TRUE(Pad::DoState(write_sw, false));
+    ASSERT_TRUE(Pad::DoState(write_sw, false, false));
     StateWrapper read_sw(std::span<const u8>(data), StateWrapper::Mode::Read, SAVE_STATE_VERSION);
-    ASSERT_TRUE(Pad::DoState(read_sw, false));
+    ASSERT_TRUE(Pad::DoState(read_sw, false, false));
   };
 
   Select(0);
@@ -1267,13 +1342,13 @@ TEST_F(PadTest, Multitap_SaveStateDifferentSetting)
   for (const u8 tx : {0x81, 0x53})
     EXPECT_TRUE(Exchange(tx).ack);
   StateWrapper write_sw(std::span<u8>(state), StateWrapper::Mode::Write, SAVE_STATE_VERSION);
-  ASSERT_TRUE(Pad::DoState(write_sw, false));
+  ASSERT_TRUE(Pad::DoState(write_sw, false, false));
   Deselect();
 
   // Loading it with the multitap on port 2 doesn't send the rest of the command to a card behind the multitap.
   Pad::SetMultitapEnabled(1, true);
   StateWrapper read_sw(std::span<const u8>(state), StateWrapper::Mode::Read, SAVE_STATE_VERSION);
-  ASSERT_TRUE(Pad::DoState(read_sw, false));
+  ASSERT_TRUE(Pad::DoState(read_sw, false, false));
   Exchange(0x81);
   EXPECT_FALSE(tap_card->IsTransferring());
 }

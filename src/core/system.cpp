@@ -2981,7 +2981,7 @@ bool System::DoState(StateWrapper& sw, bool update_display)
   if (!sw.DoMarker("CDROM") || !CDROM::DoState(sw))
     return false;
 
-  if (!sw.DoMarker("Pad") || !Pad::DoState(sw, false))
+  if (!sw.DoMarker("Pad") || !Pad::DoState(sw, false, false))
     return false;
 
   if (!sw.DoMarker("Timers") || !Timers::DoState(sw))
@@ -3285,7 +3285,7 @@ void System::DoMemoryState(StateWrapper& sw, MemorySaveState& mss, bool is_rollb
   GPU::DoMemoryState(sw, mss);
 
   SAVE_COMPONENT("CDROM", CDROM::DoMemoryState(sw));
-  SAVE_COMPONENT("Pad", Pad::DoState(sw, is_rollback));
+  SAVE_COMPONENT("Pad", Pad::DoState(sw, true, is_rollback));
   SAVE_COMPONENT("Timers", Timers::DoMemoryState(sw));
   SAVE_COMPONENT("SPU", SPU::DoMemoryState(sw));
   SAVE_COMPONENT("MDEC", MDEC::DoMemoryState(sw));
@@ -3295,6 +3295,16 @@ void System::DoMemoryState(StateWrapper& sw, MemorySaveState& mss, bool is_rollb
   SAVE_COMPONENT("Achievements", Achievements::DoState(sw));
 
 #undef SAVE_COMPONENT
+
+  // Rewinding can change the data on the cards. The events have to be loaded first, the delay is from the current time.
+  if (sw.IsReading() && !is_rollback)
+  {
+    for (u32 i = 0; i < NUM_CONTROLLER_AND_CARD_PORTS; i++)
+    {
+      if (MemoryCard* card = Pad::GetMemoryCard(i))
+        card->QueueFileSave();
+    }
+  }
 
   if (update_display)
     GPU::UpdateDisplay(false);
@@ -4604,6 +4614,9 @@ void System::UpdateMemoryCards()
 
     Pad::SetMemoryCard(i, std::move(card));
   }
+
+  // Memory states contain the data from the old cards, and are sized for the number of cards.
+  ClearMemorySaveStates(true, true);
 
   if (!changed_cards.empty())
   {

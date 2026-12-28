@@ -97,12 +97,10 @@ bool MemoryCard::DoState(StateWrapper& sw, bool ignore_state_on_data_mismatch, b
   {
     if (ignore_state_on_data_mismatch)
     {
-      // Card data follows the header fields, and is followed by m_changed.
-      static constexpr u32 DATA_OFFSET = STATE_SIZE - MemoryCardImage::DATA_SIZE - 1;
       if ((sw.GetDataSize() - sw.GetPosition()) < STATE_SIZE)
         return false;
 
-      if (std::memcmp(sw.GetData() + sw.GetPosition() + DATA_OFFSET, m_data.data(), m_data.size()) != 0)
+      if (std::memcmp(sw.GetData() + sw.GetPosition() + STATE_DATA_OFFSET, m_data.data(), m_data.size()) != 0)
       {
         WARNING_LOG("Memory card {} data mismatch. Using current data via instant-replugging.", m_index + 1u);
         System::SetTaint(System::Taint::MemoryCardMismatch);
@@ -143,6 +141,24 @@ bool MemoryCard::DoState(StateWrapper& sw, bool ignore_state_on_data_mismatch, b
   }
 
   return !sw.HasError();
+}
+
+bool MemoryCard::LoadRewindState(StateWrapper& sw)
+{
+  if ((sw.GetDataSize() - sw.GetPosition()) < STATE_SIZE)
+    return false;
+
+  // The file may have been written since the state was saved, so m_changed from the state can't be used.
+  const bool changed =
+    (m_changed || std::memcmp(sw.GetData() + sw.GetPosition() + STATE_DATA_OFFSET, m_data.data(), m_data.size()) != 0);
+
+  // Don't save the data that is being replaced, the game may not have finished writing it.
+  m_changed = false;
+  if (!DoState(sw))
+    return false;
+
+  m_changed = changed;
+  return true;
 }
 
 void MemoryCard::ResetTransferState()
@@ -284,8 +300,7 @@ bool MemoryCard::Transfer(const u8 data_in, u8* data_out)
       {
         m_state = State::WriteChecksum;
         m_sector_offset = 0;
-        if (m_changed)
-          QueueFileSave();
+        QueueFileSave();
       }
     }
     break;
@@ -508,8 +523,8 @@ bool MemoryCard::SaveIfChanged(bool display_osd_message)
 
 void MemoryCard::QueueFileSave()
 {
-  // skip if the event is already pending, or we don't have a backing file
-  if (m_save_event.IsActive() || m_path.empty())
+  // skip if there's nothing to save, the event is already pending, or we don't have a backing file
+  if (!m_changed || m_save_event.IsActive() || m_path.empty())
     return;
 
   // save in one second, that should be long enough for everything to finish writing

@@ -144,7 +144,8 @@ static bool MultitapTransferController(u32 port, u32 slot, u8 data_in, u8* data_
 static bool MultitapTransferMemoryCard(u32 port, u32 slot, u8 data_in, u8* data_out);
 
 static bool DoStateController(StateWrapper& sw, u32 i);
-static bool DoStateMemcard(StateWrapper& sw, u32 i, SmallStringBase& messages, OSDMessageType& message_type);
+static bool DoStateMemcard(StateWrapper& sw, u32 i, bool is_memory_state, SmallStringBase& messages,
+                           OSDMessageType& message_type);
 static void BackupMemoryCardState();
 static void RestoreMemoryCardState();
 static void UpdateMemoryCardTransferFrame();
@@ -292,7 +293,8 @@ bool Pad::DoStateController(StateWrapper& sw, u32 i)
   return true;
 }
 
-bool Pad::DoStateMemcard(StateWrapper& sw, u32 i, SmallStringBase& messages, OSDMessageType& message_type)
+bool Pad::DoStateMemcard(StateWrapper& sw, u32 i, bool is_memory_state, SmallStringBase& messages,
+                         OSDMessageType& message_type)
 {
   bool card_present_in_state = static_cast<bool>(s_state.memory_cards[i]);
 
@@ -319,6 +321,11 @@ bool Pad::DoStateMemcard(StateWrapper& sw, u32 i, SmallStringBase& messages, OSD
       sw.SkipBytes(MemoryCard::STATE_SIZE);
       return !sw.HasError();
     }
+
+    // Rewinding goes back to before the game wrote to the card, so the data has to go back too. Otherwise, rewinding
+    // partway through a save would leave half of it on the card.
+    if (is_memory_state && sw.IsReading())
+      return s_state.memory_cards[i]->LoadRewindState(sw);
 
     // When not loading devices, a card whose data differs from the save state is kept and reinserted.
     bool data_mismatch = false;
@@ -411,7 +418,7 @@ bool Pad::TransferMemoryCard(MemoryCard* card, u8 data_in, u8* data_out)
   return card->Transfer(data_in, data_out);
 }
 
-bool Pad::DoState(StateWrapper& sw, bool is_rollback)
+bool Pad::DoState(StateWrapper& sw, bool is_memory_state, bool is_rollback)
 {
   if (is_rollback && ShouldAvoidSavingToState())
   {
@@ -520,7 +527,7 @@ bool Pad::DoState(StateWrapper& sw, bool is_rollback)
       if (!DoStateController(sw, i))
         return false;
 
-      if (!DoStateMemcard(sw, i, card_messages, card_message_type))
+      if (!DoStateMemcard(sw, i, is_memory_state, card_messages, card_message_type))
         return false;
     }
 
