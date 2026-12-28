@@ -296,7 +296,11 @@
    <item row="13" column="0" colspan="3">
     <layout class="QHBoxLayout" name="verifyLayout" stretch="1,0,0">
      <item>
-      <widget class="QLabel" name="tracksLabel"/>
+      <widget class="QLabel" name="tracksLabel">
+       <property name="wordWrap">
+        <bool>true</bool>
+       </property>
+      </widget>
      </item>
      <item>
       <widget class="QPushButton" name="openRetroAchievementsGame"/>
