@@ -166844,7 +166844,7 @@ SLES-01863:
     - AnalogController
     - DigitalController
   settings:
-    cdromMaxReadSpeedupCycles: 80000 # Fixes freeze on boot.
+    cdromMaxReadSpeedupCycles: 90000 # Fixes freeze on boot.
   traits:
     - DisableAutoAnalogMode # Analog controls do nothing.
   metadata:
@@ -166871,7 +166871,7 @@ SLUS-00821:
     - AnalogController
     - DigitalController
   settings:
-    cdromMaxReadSpeedupCycles: 80000 # Fixes freeze on boot.
+    cdromMaxReadSpeedupCycles: 90000 # Fixes freeze on boot.
   traits:
     - DisableAutoAnalogMode # Analog controls do nothing.
   metadata:
@@ -167373,7 +167373,7 @@ SLPM-86877:
     - AnalogController
     - DigitalController
   settings:
-    cdromMaxReadSpeedupCycles: 80000 # Fixes freeze on boot.
+    cdromMaxReadSpeedupCycles: 90000 # Fixes freeze on boot.
   traits:
     - DisableAutoAnalogMode # Analog controls do nothing.
   codes:
@@ -189675,7 +189675,7 @@ SLES-02754:
     - AnalogController
     - DigitalController
   traits:
-    - DisableFastForwardMemoryCardAccess # Title screen constantly accesses card.
+    - DisableFastForwardLoading # Prevents title screen speedup.
     - ForcePGXPCPUMode # Fixes jitter and misalignment in targeting sphere outline.
   settings:
     gpuPGXPPreserveProjFP: true # Improves jitter on character models.
@@ -189702,7 +189702,7 @@ SLES-02755:
     - AnalogController
     - DigitalController
   traits:
-    - DisableFastForwardMemoryCardAccess # Title screen constantly accesses card.
+    - DisableFastForwardLoading # Prevents title screen speedup.
     - ForcePGXPCPUMode # Fixes jitter and misalignment in targeting sphere outline.
   settings:
     gpuPGXPPreserveProjFP: true # Improves jitter on character models.
@@ -189729,7 +189729,7 @@ SLES-02756:
     - AnalogController
     - DigitalController
   traits:
-    - DisableFastForwardMemoryCardAccess # Title screen constantly accesses card.
+    - DisableFastForwardLoading # Prevents title screen speedup.
     - ForcePGXPCPUMode # Fixes jitter and misalignment in targeting sphere outline.
   settings:
     gpuPGXPPreserveProjFP: true # Improves jitter on character models.
@@ -189757,7 +189757,7 @@ SCPS-45486:
     - AnalogController
     - DigitalController
   traits:
-    - DisableFastForwardMemoryCardAccess # Title screen constantly accesses card.
+    - DisableFastForwardLoading # Prevents title screen speedup.
     - ForcePGXPCPUMode # Fixes jitter and misalignment in targeting sphere outline.
   settings:
     gpuPGXPPreserveProjFP: true # Improves jitter on character models.
@@ -189786,7 +189786,7 @@ SLPS-91457:
     - AnalogController
     - DigitalController
   traits:
-    - DisableFastForwardMemoryCardAccess # Title screen constantly accesses card.
+    - DisableFastForwardLoading # Prevents title screen speedup.
     - ForcePGXPCPUMode # Fixes jitter and misalignment in targeting sphere outline.
   settings:
     gpuPGXPPreserveProjFP: true # Improves jitter on character models.
@@ -189815,7 +189815,7 @@ SLUS-01040:
     - AnalogController
     - DigitalController
   traits:
-    - DisableFastForwardMemoryCardAccess # Title screen constantly accesses card.
+    - DisableFastForwardLoading # Prevents title screen speedup.
     - ForcePGXPCPUMode # Fixes jitter and misalignment in targeting sphere outline.
   settings:
     displayActiveStartOffset: -8
