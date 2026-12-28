@@ -33,6 +33,7 @@
 #include <QtWidgets/QDialog>
 #include <QtWidgets/QDialogButtonBox>
 #include <QtWidgets/QTextEdit>
+#include <algorithm>
 
 #include "moc_gamesummarywidget.cpp"
 #include "ui_editgameserialdialog.h"
@@ -672,9 +673,16 @@ void GameSummaryWidget::processHashResults(const GameDatabase::TrackVerification
 
   if (!verification.summary.empty())
   {
-    QLabel* const warning_icon = new QLabel(this);
-    warning_icon->setPixmap(QIcon(QtHost::GetResourceQPath("images/warning.svg", true)).pixmap(16, 16));
-    m_ui.verifyLayout->insertWidget(0, warning_icon);
+    // The summary can also be only the revision, which isn't a problem.
+    const bool all_match = (verification.serial == m_dialog->getGameSerial() &&
+                            verification.expected_track_count == verification.track_hashes.size() &&
+                            std::ranges::all_of(verification.track_matches, [](bool value) { return value; }));
+    if (!all_match)
+    {
+      QLabel* const warning_icon = new QLabel(this);
+      warning_icon->setPixmap(QIcon(QtHost::GetResourceQPath("images/warning.svg", true)).pixmap(16, 16));
+      m_ui.verifyLayout->insertWidget(0, warning_icon);
+    }
     if (verification.serial.empty())
     {
       QFont font = m_ui.tracksLabel->font();
