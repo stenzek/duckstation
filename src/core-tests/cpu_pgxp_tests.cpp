@@ -311,6 +311,28 @@ TEST_F(PGXPTest, ShiftKeepsFractionWhenLowHalfHasOnlySignBitsLeft)
   }
 }
 
+TEST_F(PGXPTest, ShiftUpperHalfFollowsPreciseSign)
+{
+  // Natively -3887, but precisely zero. The upper half can't stay at -1, or the result is -65536.
+  Set(R_V0, 0xFFFFF0D1, 0.0f, 0.0f);
+  CPU::PGXP::CPU_SRA(R(0, R_V0, R_V1, 11), 0xFFFFF0D1);
+  EXPECT_EQ(Get(R_V1).value, 0xFFFFFFFEu);
+  EXPECT_EQ(Get(R_V1).x, 0.0f);
+  EXPECT_EQ(Get(R_V1).y, 0.0f);
+
+  // And the other way around.
+  Set(R_V0, 3, -5.0f, -1.0f);
+  CPU::PGXP::CPU_SRA(R(0, R_V0, R_V1, 1), 3);
+  EXPECT_EQ(Get(R_V1).x, -2.5f);
+  EXPECT_EQ(Get(R_V1).y, -1.0f);
+
+  // Same sign as native, the upper half of 0xFFFD is zero.
+  Set(R_V0, 0x0001FFFB, -5.0f, 1.0f);
+  CPU::PGXP::CPU_SRA(R(0, R_V0, R_V1, 1), 0x0001FFFB);
+  EXPECT_EQ(Get(R_V1).x, -2.5f);
+  EXPECT_EQ(Get(R_V1).y, 0.0f);
+}
+
 //////////////////////////////////////////////////////////////////////////
 // Shifts: invalid components
 //////////////////////////////////////////////////////////////////////////

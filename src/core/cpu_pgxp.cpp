@@ -2096,15 +2096,20 @@ ALWAYS_INLINE_RELEASE void CPU::PGXP::CPU_SRx(Instruction instr, u32 rtVal, u32 
   // value 65536 away.
   if (y_is_sign)
   {
+    // Quantize first, so both halves come from the same value.
+    x = std::trunc(x * (USHRT_MAX + 1)) / static_cast<double>(USHRT_MAX + 1);
     if (x_is_scalar)
     {
-      // Quantize first, so both halves come from the same value.
-      x = std::trunc(x * (USHRT_MAX + 1)) / static_cast<double>(USHRT_MAX + 1);
       y = std::floor(x / static_cast<double>(USHRT_MAX + 1));
     }
     else
     {
+      // Follow the low half when it is on the other side of zero than the native one (e.g. -1 vs 0.0).
       y = HIWORD_S16(dY);
+      if (LOWORD_S16(dX) < 0 && x >= 0.0)
+        y += 1.0;
+      else if (LOWORD_S16(dX) >= 0 && x < 0.0)
+        y -= 1.0;
     }
   }
   else
