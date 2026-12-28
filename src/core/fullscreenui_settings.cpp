@@ -6958,7 +6958,8 @@ void FullscreenUI::DrawAdvancedSettingsPage()
   DrawIntSpinBoxSetting(bsi, FSUI_VSTR("Maximum Seek Speedup Cycles"),
                         FSUI_VSTR("Sets the minimum delay for the 'Maximum' seek speedup level."),
                         Settings::CDROM_SECTION_NAME, "MaxSeekSpeedupCycles",
-                        Settings::DEFAULT_CDROM_MAX_SEEK_SPEEDUP_CYCLES, 1, 1000000, 1000, FSUI_CSTR("%d cycles"));
+                        Settings::DEFAULT_CDROM_MAX_SEEK_SPEEDUP_CYCLES, 1, Settings::MAX_CDROM_MAX_SEEK_SPEEDUP_CYCLES,
+                        1000, FSUI_CSTR("%d cycles"));
 
   DrawIntSpinBoxSetting(bsi, FSUI_VSTR("Maximum Read Speedup Cycles"),
                         FSUI_VSTR("Sets the minimum delay for the 'Maximum' read speedup level."),

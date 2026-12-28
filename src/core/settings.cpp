@@ -592,9 +592,9 @@ void Settings::Serialize(SettingsAccessor& intf)
   INT_SETTING(cdrom_read_speedup, CDROM_SECTION_NAME, "ReadSpeedup", 1);
   INT_SETTING(cdrom_seek_speedup, CDROM_SECTION_NAME, "SeekSpeedup", 1);
   INT_SETTING(cdrom_max_seek_speedup_cycles, CDROM_SECTION_NAME, "MaxSeekSpeedupCycles",
-              DEFAULT_CDROM_MAX_SEEK_SPEEDUP_CYCLES, 1, std::numeric_limits<u32>::max(), SettingFlags::NoCopy);
+              DEFAULT_CDROM_MAX_SEEK_SPEEDUP_CYCLES, 1, MAX_CDROM_MAX_SEEK_SPEEDUP_CYCLES, SettingFlags::NoCopy);
   INT_SETTING(cdrom_max_read_speedup_cycles, CDROM_SECTION_NAME, "MaxReadSpeedupCycles",
-              DEFAULT_CDROM_MAX_READ_SPEEDUP_CYCLES, 1, std::numeric_limits<u32>::max(), SettingFlags::NoCopy);
+              DEFAULT_CDROM_MAX_READ_SPEEDUP_CYCLES, 1, MAX_CDROM_MAX_READ_SPEEDUP_CYCLES, SettingFlags::NoCopy);
   BOOL_SETTING(mdec_disable_cdrom_speedup, CDROM_SECTION_NAME, "DisableSpeedupOnMDEC", false, SettingFlags::NoCopy);
 
   ENUM_SETTING(audio_backend, AUDIO_SECTION_NAME, "Backend", AudioStream::DEFAULT_BACKEND,
