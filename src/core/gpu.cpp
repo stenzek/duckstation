@@ -221,6 +221,7 @@ static void FinishPolyline();
 template<GPUPrimitive primitive>
 static void FillDrawCommand(GPUBackendDrawCommand* RESTRICT cmd, GPURenderCommand rc);
 
+static bool IsPolygonTooLarge(const GSVector4i& rect);
 static void AddDrawTriangleTicks(GSVector2i v1, GSVector2i v2, GSVector2i v3, bool shaded, bool textured,
                                  bool semitransparent);
 static TickCount GetQuadTextureCacheTicks(GSVector2i v0, GSVector2i v1, GSVector2i v2, GSVector2i v3, u16 t0, u16 t1,
@@ -355,6 +356,7 @@ struct Locals
   bool console_is_pal : 1 = false;
   bool double_crtc_clock : 1 = false;
   bool vblank_end_cheats_enabled : 1 = false;
+  bool draw_oversized_polygons : 1 = false;
 
   // Memory save states copy from here up to gpu_dump as a block, so it has to be plain data.
   GPUSTATReg GPUSTAT = {};
@@ -553,6 +555,7 @@ void GPU::Initialize()
   s_locals.enable_2mb_vram = (g_settings.gpu_vram_size != GPUVRAMSize::Default);
   s_locals.texture_enable_mask = !g_settings.gpu_disable_textures;
   s_locals.force_raw_texture = g_settings.gpu_disable_vertex_lighting;
+  s_locals.draw_oversized_polygons = g_settings.gpu_draw_oversized_polygons;
 
   // VRAM is cleared by the backend when it is created.
   Reset(false);
@@ -574,6 +577,7 @@ void GPU::UpdateSettings(const Settings& old_settings)
   s_locals.max_run_ahead = g_settings.gpu_max_run_ahead_cycles;
   s_locals.texture_enable_mask = !g_settings.gpu_disable_textures;
   s_locals.force_raw_texture = g_settings.gpu_disable_vertex_lighting;
+  s_locals.draw_oversized_polygons = g_settings.gpu_draw_oversized_polygons;
 
   if (const bool console_is_pal = System::IsPALRegion();
       s_locals.console_is_pal != console_is_pal ||
@@ -3527,6 +3531,12 @@ ALWAYS_INLINE u32 GPU::GetPolyLineVertexCount()
          BoolToUInt8(s_locals.render_command.shading_enable);
 }
 
+ALWAYS_INLINE_RELEASE bool GPU::IsPolygonTooLarge(const GSVector4i& rect)
+{
+  return (rect.rsize().gt32(GSVector2i::cxpr(MAX_PRIMITIVE_WIDTH, MAX_PRIMITIVE_HEIGHT)).anytrue() &&
+          !s_locals.draw_oversized_polygons);
+}
+
 ALWAYS_INLINE_RELEASE void GPU::AddDrawTriangleTicks(GSVector2i v1, GSVector2i v2, GSVector2i v3, bool shaded,
                                                      bool textured, bool semitransparent)
 {
@@ -3818,8 +3828,7 @@ void GPU::HandleRenderPolygonCommand()
     const GSVector2i max_pos_12 = v1.max_s32(v2);
     const GSVector4i draw_rect_012 =
       GSVector4i::xyxy(min_pos_12.min_s32(v0), max_pos_12.max_s32(v0)).add32(GSVector4i::cxpr(0, 0, 1, 1));
-    const bool first_tri_culled =
-      (draw_rect_012.width() > MAX_PRIMITIVE_WIDTH || draw_rect_012.height() > MAX_PRIMITIVE_HEIGHT);
+    const bool first_tri_culled = IsPolygonTooLarge(draw_rect_012);
     if (first_tri_culled)
     {
       DEBUG_LOG("Culling too-large polygon: {},{} {},{} {},{}", cmd->vertices[0].native_x, cmd->vertices[0].native_y,
@@ -3862,8 +3871,7 @@ void GPU::HandleRenderPolygonCommand()
                                          .add32(GSVector4i::cxpr(0, 0, 1, 1));
 
       // Cull polygons which are too large.
-      const bool second_tri_culled =
-        (draw_rect_123.width() > MAX_PRIMITIVE_WIDTH || draw_rect_123.height() > MAX_PRIMITIVE_HEIGHT);
+      const bool second_tri_culled = IsPolygonTooLarge(draw_rect_123);
       if (second_tri_culled)
       {
         DEBUG_LOG("Culling too-large polygon (quad second half): {},{} {},{} {},{}", cmd->vertices[2].native_x,
@@ -3932,8 +3940,7 @@ void GPU::HandleRenderPolygonCommand()
     const GSVector2i max_pos_12 = v1.max_s32(v2);
     const GSVector4i draw_rect_012 =
       GSVector4i::xyxy(min_pos_12.min_s32(v0), max_pos_12.max_s32(v0)).add32(GSVector4i::cxpr(0, 0, 1, 1));
-    const bool first_tri_culled =
-      (draw_rect_012.width() > MAX_PRIMITIVE_WIDTH || draw_rect_012.height() > MAX_PRIMITIVE_HEIGHT);
+    const bool first_tri_culled = IsPolygonTooLarge(draw_rect_012);
     if (first_tri_culled)
     {
       DEBUG_LOG("Culling too-large polygon: {},{} {},{} {},{}", cmd->vertices[0].x, cmd->vertices[0].y,
@@ -3972,8 +3979,7 @@ void GPU::HandleRenderPolygonCommand()
                                          .add32(GSVector4i::cxpr(0, 0, 1, 1));
 
       // Cull polygons which are too large.
-      const bool second_tri_culled =
-        (draw_rect_123.width() > MAX_PRIMITIVE_WIDTH || draw_rect_123.height() > MAX_PRIMITIVE_HEIGHT);
+      const bool second_tri_culled = IsPolygonTooLarge(draw_rect_123);
       if (second_tri_culled)
       {
         DEBUG_LOG("Culling too-large polygon (quad second half): {},{} {},{} {},{}", cmd->vertices[2].x,

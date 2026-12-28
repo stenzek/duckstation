@@ -175,6 +175,7 @@ TEST(Cheats, ParseAndFormatCodeInfoOverrides)
                                             "OverridePGXPCPUMode = false\n"
                                             "ForceVSyncTimeoutScaling = true\n"
                                             "ForceSPUImmediateKeyOnOff = true\n"
+                                            "DrawOversizedPolygons = true\n"
                                             "OverrideRAMSize = 8MBForced\n"
                                             "OverrideVRAMSize = 2MBForced\n"
                                             "DisallowForAchievements = true\n"
@@ -196,6 +197,7 @@ TEST(Cheats, ParseAndFormatCodeInfoOverrides)
   EXPECT_EQ(code.override_pgxp_cpu_mode, std::make_optional(false));
   EXPECT_TRUE(code.force_vsync_timeout_scaling);
   EXPECT_TRUE(code.force_spu_immediate_key_on_off);
+  EXPECT_TRUE(code.draw_oversized_polygons);
   EXPECT_EQ(code.override_ram_size, std::make_optional(CPURAMSize::Expanded8MBForced));
   EXPECT_EQ(code.override_vram_size, std::make_optional(GPUVRAMSize::Expanded2MBForced));
   EXPECT_TRUE(code.disallow_for_achievements);

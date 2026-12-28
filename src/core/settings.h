@@ -367,6 +367,7 @@ struct Settings : public GPUSettings
   bool gpu_dump_cpu_to_vram_copies : 1 = false;
   bool gpu_dump_vram_to_cpu_copies : 1 = false;
   bool gpu_mid_frame_scanout : 1 = false;
+  bool gpu_draw_oversized_polygons : 1 = false;
 
   bool display_optimal_frame_pacing : 1 = DEFAULT_OPTIMAL_FRAME_PACING;
   bool display_pre_frame_sleep : 1 = false;

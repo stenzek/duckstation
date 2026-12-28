@@ -5354,6 +5354,7 @@ void System::CheckForSettingsChanges(const Settings& old_settings)
         g_settings.gpu_force_video_timing != old_settings.gpu_force_video_timing ||
         g_settings.gpu_disable_textures != old_settings.gpu_disable_textures ||
         g_settings.gpu_disable_vertex_lighting != old_settings.gpu_disable_vertex_lighting ||
+        g_settings.gpu_draw_oversized_polygons != old_settings.gpu_draw_oversized_polygons ||
         g_settings.display_crop_mode != old_settings.display_crop_mode ||
         g_settings.display_active_start_offset != old_settings.display_active_start_offset ||
         g_settings.display_active_end_offset != old_settings.display_active_end_offset ||
@@ -5818,6 +5819,8 @@ void System::WarnAboutUnsafeSettings()
       append(TRANSLATE_SV("System", "Textures enabled."));
     if (g_settings.gpu_disable_vertex_lighting)
       append(TRANSLATE_SV("System", "Vertex lighting enabled."));
+    if (g_settings.gpu_draw_oversized_polygons)
+      append(TRANSLATE_SV("System", "Drawing of oversized polygons disabled."));
     if (g_settings.gpu_downsample_mode != GPUDownsampleMode::Disabled)
       append(TRANSLATE_SV("System", "Downsampling disabled."));
     if (g_settings.display_deinterlacing_mode == DisplayDeinterlacingMode::Progressive)

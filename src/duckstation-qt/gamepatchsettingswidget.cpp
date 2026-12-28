@@ -145,6 +145,13 @@ GamePatchDetailsWidget::GamePatchDetailsWidget(const Cheats::CodeInfo& info, boo
       u":/icons/monochrome/svg/volume-up-line.svg"_s, tr("Enables Immediate Key On/Off"),
       tr("Starts and stops SPU voices immediately when enabled, which can fix missing sounds when overclocking."));
   }
+  if (info.draw_oversized_polygons)
+  {
+    add_pill(
+      u":/icons/monochrome/svg/shapes-line.svg"_s, tr("Draws Oversized Polygons"),
+      tr("Draws polygons which are too large for the console's GPU when enabled, which can fill in missing walls or "
+         "floors near the camera."));
+  }
   if (!info.exclusive_group.empty())
   {
     add_pill(u":/icons/monochrome/svg/swap-line.svg"_s, QString::fromStdString(info.exclusive_group),
