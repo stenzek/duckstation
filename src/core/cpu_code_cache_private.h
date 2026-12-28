@@ -11,6 +11,7 @@
 #include "cpu_types.h"
 
 #include <array>
+#include <map>
 #include <unordered_map>
 
 namespace CPU::CodeCache {
@@ -26,7 +27,7 @@ enum : u32
 
 using CodeLUT = const void**;
 using CodeLUTArray = std::array<CodeLUT, LUT_TABLE_COUNT>;
-using BlockLinkMap = std::unordered_multimap<u32, void*>; // TODO: try ordered?
+using BlockLinkMap = std::multimap<u32, void*>;
 
 enum RegInfoFlags : u8
 {
