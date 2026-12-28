@@ -881,22 +881,19 @@ void CPU::CodeCache::ResetRAMDispatchRange(PhysicalMemoryAddress start, Physical
       if (s_block_lut[table])
         MemsetPtrs(g_code_lut[table], g_recompiler_functions.compile_or_revalidate_block, LUT_TABLE_SIZE);
     }
-  }
 
-  if (g_settings.cpu_recompiler_block_linking)
-  {
-    for (const auto& [pc, link] : s_locals.block_links)
+    if (!g_settings.cpu_recompiler_block_linking)
+      continue;
+
+    const auto links_end = s_locals.block_links.lower_bound(segment + end);
+    for (auto it = s_locals.block_links.lower_bound(segment + start); it != links_end; ++it)
     {
-      const PhysicalMemoryAddress phys_pc = VirtualAddressToPhysical(pc);
-      if (phys_pc >= start && phys_pc < end)
-      {
-        JITWriteProtect(false);
-        EmitJump(link, g_recompiler_functions.compile_or_revalidate_block, true);
-      }
+      JITWriteProtect(false);
+      EmitJump(it->second, g_recompiler_functions.compile_or_revalidate_block, true);
     }
-
-    JITWriteProtect(true);
   }
+
+  JITWriteProtect(true);
 }
 
 void CPU::CodeCache::ClearBlocks()
