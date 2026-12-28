@@ -308,6 +308,14 @@
             <numerusform>Data track matches, %n audio tracks differ (usually harmless)</numerusform>
         </translation>
     </message>
+    <message numerus="yes">
+        <source>Data track matches, %n audio tracks have the wrong length</source>
+        <comment>Image verification</comment>
+        <translation>
+            <numerusform>Data track matches, %n audio track has the wrong length</numerusform>
+            <numerusform>Data track matches, %n audio tracks have the wrong length</numerusform>
+        </translation>
+    </message>
 </context>
 <context>
     <name>GamePatchSettingsWidget</name>

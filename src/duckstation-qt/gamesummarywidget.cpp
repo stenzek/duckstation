@@ -674,7 +674,7 @@ void GameSummaryWidget::processHashResults(const GameDatabase::TrackVerification
 
   if (!verification.summary.empty())
   {
-    // The summary can also be only the revision, which isn't a problem.
+    // The summary is also set when everything matches.
     const bool all_match = (verification.serial == m_dialog->getGameSerial() &&
                             verification.expected_track_count == verification.track_hashes.size() &&
                             std::ranges::all_of(verification.track_matches, [](bool value) { return value; }));
@@ -707,7 +707,17 @@ void GameSummaryWidget::processHashResults(const GameDatabase::TrackVerification
       brush = QColor(0, 200, 0);
       row->setText(5, u"\u2713"_s);
     }
-    else if (audio_compared && row->data(1, Qt::UserRole).toInt() == static_cast<int>(CDImage::TrackMode::Audio))
+    else if (!audio_compared && i > 0)
+    {
+      const QString tooltip =
+        tr("This track could not be checked, because the first track does not match a known dump.");
+      row->setText(5, u"?"_s);
+      row->setToolTip(4, tooltip);
+      row->setToolTip(5, tooltip);
+      continue;
+    }
+    else if (verification.track_size_matches[i] &&
+             row->data(1, Qt::UserRole).toInt() == static_cast<int>(CDImage::TrackMode::Audio))
     {
       const QString tooltip = tr(
         "This audio track does not match the known dump. This is common, and usually caused by the disc drive's read "

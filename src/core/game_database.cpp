@@ -52,9 +52,10 @@ enum : u32
 /// Map of track hashes for image verification
 struct TrackData
 {
-  TrackData(std::string serial_, std::string revision_str_, uint32_t revision_, u32 track_number_, u32 track_count_)
+  TrackData(std::string serial_, std::string revision_str_, uint32_t revision_, u32 track_number_, u32 track_count_,
+            u32 size_)
     : serial(std::move(serial_)), revision_str(std::move(revision_str_)), revision(revision_),
-      track_number(track_number_), track_count(track_count_)
+      track_number(track_number_), track_count(track_count_), size(size_)
   {
   }
 
@@ -70,11 +71,13 @@ struct TrackData
   u32 revision;
   u32 track_number;
   u32 track_count; // in this revision
+  u32 size;        // in bytes
 };
 
 struct TrackHashMatchResult
 {
   std::vector<bool> track_matches;
+  std::vector<u32> expected_track_sizes;
   u32 expected_track_count;
   std::string revision;
   std::string serial;
@@ -2053,12 +2056,15 @@ bool GameDatabase::LoadTrackHashes(Error* error)
           continue;
         }
 
+        u32 size;
+        GetIntFromObject(track, "size", &size);
+
         const std::optional<CDImageHasher::Hash> md5o = CDImageHasher::HashFromString(md5_str);
         if (md5o.has_value())
         {
           s_state.track_hashes_map.emplace(
             std::piecewise_construct, std::forward_as_tuple(md5o.value()),
-            std::forward_as_tuple(std::string(serial), revision_string, revision, track_number, track_count));
+            std::forward_as_tuple(std::string(serial), revision_string, revision, track_number, track_count, size));
         }
         else
         {
@@ -2079,7 +2085,8 @@ bool GameDatabase::LoadTrackHashes(Error* error)
 
 GameDatabase::TrackHashMatchResult GameDatabase::MatchTrackHashes(const CDImageHasher::TrackHashes& track_hashes)
 {
-  TrackHashMatchResult result = {std::vector<bool>(track_hashes.size(), false), 0, {}, {}};
+  TrackHashMatchResult result = {
+    std::vector<bool>(track_hashes.size(), false), std::vector<u32>(track_hashes.size(), 0), 0, {}, {}};
 
   DebugAssert(!track_hashes.empty());
   const auto data_track_matches = s_state.track_hashes_map.equal_range(track_hashes[0]);
@@ -2130,6 +2137,13 @@ GameDatabase::TrackHashMatchResult GameDatabase::MatchTrackHashes(const CDImageH
       result.expected_track_count = best_data_match->second.track_count;
       result.revision = best_data_match->second.revision_str;
       result.serial = best_data_match->second.serial;
+
+      // Mismatched tracks can't be looked up by hash.
+      for (const auto& [hash, track_data] : s_state.track_hashes_map)
+      {
+        if (track_data == best_data_match->second && track_data.track_number <= track_hashes.size())
+          result.expected_track_sizes[track_data.track_number - 1] = track_data.size;
+      }
     }
   }
 
@@ -2177,35 +2191,63 @@ bool GameDatabase::VerifyImage(CDImage* image, std::string_view expected_serial,
     summary = {};
 
   // Tracks are only compared when the first track matches a known dump.
+  std::vector<bool> track_size_matches(num_tracks, false);
   if (!match.serial.empty())
   {
     u32 num_audio_mismatches = 0;
+    u32 num_audio_size_mismatches = 0;
     bool has_data_mismatch = false;
     for (u32 track = 0; track < num_tracks; track++)
     {
       if (match.track_matches[track])
+      {
+        track_size_matches[track] = true;
+        continue;
+      }
+
+      // Extra tracks are reported by the track count mismatch.
+      if (track >= match.expected_track_count)
         continue;
 
-      if (image->GetTrackMode(static_cast<u8>(track + 1)) == CDImage::TrackMode::Audio)
-        num_audio_mismatches++;
-      else
+      u32 num_sectors = 0;
+      for (const CDImage::Index& index : image->GetIndices())
+      {
+        if (index.track_number == (track + 1))
+          num_sectors += index.length;
+      }
+      track_size_matches[track] = ((num_sectors * CDImage::RAW_SECTOR_SIZE) == match.expected_track_sizes[track]);
+
+      if (image->GetTrackMode(static_cast<u8>(track + 1)) != CDImage::TrackMode::Audio)
         has_data_mismatch = true;
+      else if (!track_size_matches[track])
+        num_audio_size_mismatches++;
+      else
+        num_audio_mismatches++;
     }
 
-    // Don't call the audio tracks harmless when there's also a problem with the data.
-    std::string mismatch;
+    // Don't call the audio tracks harmless when there's also a more serious problem.
+    std::string message;
     if (has_data_mismatch)
     {
-      mismatch = TRANSLATE_STR("GameDatabase", "Data track mismatch, the image may be modified or damaged.");
+      message = TRANSLATE_STR("GameDatabase", "Data track mismatch, the image may be modified or damaged.");
+    }
+    else if (num_audio_size_mismatches > 0)
+    {
+      message = TRANSLATE_PLURAL_STR("GameDatabase", "Data track matches, %n audio tracks have the wrong length",
+                                     "Image verification", num_audio_size_mismatches);
     }
     else if (num_audio_mismatches > 0)
     {
-      mismatch = TRANSLATE_PLURAL_STR("GameDatabase", "Data track matches, %n audio tracks differ (usually harmless)",
-                                      "Image verification", num_audio_mismatches);
+      message = TRANSLATE_PLURAL_STR("GameDatabase", "Data track matches, %n audio tracks differ (usually harmless)",
+                                     "Image verification", num_audio_mismatches);
+    }
+    else if (match.serial == expected_serial && match.expected_track_count == num_tracks)
+    {
+      message = TRANSLATE_STR("GameDatabase", "All tracks match a known dump");
     }
 
-    if (!mismatch.empty())
-      summary = summary.empty() ? std::move(mismatch) : fmt::format("{} | {}", mismatch, summary);
+    if (!message.empty())
+      summary = summary.empty() ? std::move(message) : fmt::format("{} | {}", message, summary);
   }
 
   if (match.serial.empty())
@@ -2230,6 +2272,7 @@ bool GameDatabase::VerifyImage(CDImage* image, std::string_view expected_serial,
 
   result->track_hashes = std::move(track_hashes);
   result->track_matches = std::move(match.track_matches);
+  result->track_size_matches = std::move(track_size_matches);
   result->expected_track_count = match.expected_track_count;
   result->summary = std::move(summary);
   result->serial = std::move(match.serial);

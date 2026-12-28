@@ -3174,7 +3174,9 @@ void FullscreenUI::ProcessImageVerificationResults(std::string path, GameDatabas
     track.verified = verification.track_matches[i];
     if (verification.track_matches[i])
       track.status_icon = ICON_EMOJI_CHECKMARK_BUTTON;
-    else if (audio_compared && track.is_audio)
+    else if (!audio_compared && i > 0)
+      track.status_icon = ICON_FA_CIRCLE_QUESTION;
+    else if (verification.track_size_matches[i] && track.is_audio)
       track.status_icon = ICON_EMOJI_WARNING;
     else
       track.status_icon = ICON_EMOJI_CROSS_MARK_BUTTON;

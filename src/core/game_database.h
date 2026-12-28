@@ -235,6 +235,7 @@ struct TrackVerificationResult
 {
   CDImageHasher::TrackHashes track_hashes;
   std::vector<bool> track_matches;
+  std::vector<bool> track_size_matches; // always false if the image is not known
   u32 expected_track_count; // zero if the image is not known
   std::string summary;
   std::string serial;
