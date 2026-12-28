@@ -525,6 +525,54 @@ TEST_F(PGXPTest, ZeroDivisorDoesNotMakeResultPrecise)
   EXPECT_EQ(CPU::g_state.pgxp_gpr[static_cast<u32>(CPU::Reg::hi)].flags & VALID_XY, 0u);
 }
 
+TEST_F(PGXPTest, MultiplyKeepsFractionInLowHalf)
+{
+  static constexpr u32 LO = static_cast<u32>(CPU::Reg::lo);
+  static constexpr const auto set_scalar = [](u32 reg, s32 native, float precise) {
+    const float y = std::floor(precise / 65536.0f);
+    const float x = precise - y * 65536.0f;
+    Set(reg, static_cast<u32>(native), (x >= 32768.0f) ? (x - 65536.0f) : x, y);
+  };
+
+  for (const auto& [native, precise, factor, is_unsigned] :
+       {std::tuple(100, 100.5f, -3, false), std::tuple(-6, -5.75f, -84, false), std::tuple(-7, -6.25f, 72, false),
+        std::tuple(100, 100.5f, 70000, false), std::tuple(100, 100.5f, 70000, true), std::tuple(100, 100.5f, 3, true)})
+  {
+    for (const bool swapped : {false, true})
+    {
+      set_scalar(swapped ? R_V1 : R_V0, native, precise);
+      set_scalar(swapped ? R_V0 : R_V1, factor, static_cast<float>(factor));
+      const u32 rs = static_cast<u32>(swapped ? factor : native);
+      const u32 rt = static_cast<u32>(swapped ? native : factor);
+      if (is_unsigned)
+        CPU::PGXP::CPU_MULTU(R(R_V0, R_V1, 0), rs, rt);
+      else
+        CPU::PGXP::CPU_MULT(R(R_V0, R_V1, 0), rs, rt);
+
+      EXPECT_EQ(Get(LO).value, static_cast<u32>(native * factor));
+      EXPECT_EQ(Get(LO).y, std::floor(Get(LO).y));
+      EXPECT_NEAR(Scalar(Get(LO)), static_cast<double>(precise) * factor, 0.01);
+    }
+  }
+
+  // Tony Hawk's Pro Skater scales the direction of water jets with a multiply and shift, which gave offsets of hundreds
+  // of pixels.
+  set_scalar(R_V0, -12, -11.5f);
+  set_scalar(R_V1, 42, 42.0f);
+  CPU::PGXP::CPU_MULT(R(R_V0, R_V1, 0), static_cast<u32>(-12), 42);
+  CPU::PGXP::CPU_MOVE(R_A0, LO, static_cast<u32>(-504));
+  CPU::PGXP::CPU_SRA(R(0, R_A0, R_A0, 6), static_cast<u32>(-504));
+  EXPECT_NEAR(Get(R_A0).x, -11.5 * 42.0 / 64.0, TOLERANCE);
+  EXPECT_EQ(Get(R_A0).y, -1.0f);
+
+  // The fraction of a packed Y coordinate stays in the upper half.
+  Set(R_V0, 0x00320064, 100.25f, 50.5f);
+  Set(R_V1, 3, 3.0f, 0.0f, VALID_XY, 0.0f);
+  CPU::PGXP::CPU_MULT(R(R_V0, R_V1, 0), 0x00320064, 3);
+  EXPECT_NEAR(Get(LO).x, 300.75, TOLERANCE);
+  EXPECT_NEAR(Get(LO).y, 151.5, TOLERANCE);
+}
+
 TEST_F(PGXPTest, ZeroNegationOfNativeZeroIsOnlyPreciseForExactZero)
 {
   // Negating a natively zero value, the fractions aren't negated, so only an exact zero gives a precise result.

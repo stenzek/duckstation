@@ -1749,8 +1749,18 @@ void CPU::PGXP::CPU_MULT(Instruction instr, u32 rsVal, u32 rtVal)
   const double yy = rsy * rty;
 
   // Split values into outputs
-  const double lx = xx;
-  const double ly = f16Overflow(xx) + (xy + yx);
+  double lx = xx;
+  double ly = f16Overflow(xx) + (xy + yx);
+
+  // Multiplying a fraction by a nonzero upper half, e.g. of a negative value, leaves a fraction in the upper half of
+  // the result. Move it to the lower half, otherwise a following shift loses it. Packed coordinates have their own
+  // fraction in the upper half, which has to stay there.
+  if (rsy == std::floor(rsy) && rty == std::floor(rty))
+  {
+    lx = (lx - f16Overflow(lx) * (USHRT_MAX + 1)) + (ly - std::floor(ly)) * (USHRT_MAX + 1);
+    ly = std::floor(ly) + f16Overflow(lx);
+  }
+
   const double hx = f16Overflow(ly) + yy;
   const double hy = f16Overflow(hx);
 
@@ -1795,8 +1805,16 @@ void CPU::PGXP::CPU_MULTU(Instruction instr, u32 rsVal, u32 rtVal)
   const double yy = f16Unsign(rsy) * f16Unsign(rty);
 
   // Split values into outputs
-  const double lx = xx;
-  const double ly = f16Overflow(xx) + (xy + yx);
+  double lx = xx;
+  double ly = f16Overflow(xx) + (xy + yx);
+
+  // See CPU_MULT().
+  if (rsy == std::floor(rsy) && rty == std::floor(rty))
+  {
+    lx = (lx - f16Overflow(lx) * (USHRT_MAX + 1)) + (ly - std::floor(ly)) * (USHRT_MAX + 1);
+    ly = std::floor(ly) + f16Overflow(lx);
+  }
+
   const double hx = f16Overflow(ly) + yy;
   const double hy = f16Overflow(hx);
 
