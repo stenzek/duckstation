@@ -55456,6 +55456,7 @@ SLES-03119:
     - NeGcon
   traits:
     - ForcePGXPCPUMode # Fixes skybox and sprite jitter.
+    - ForceSoftwareTextureCache # Fixes noise/streaks from drawing the framebuffer to itself.
   metadata:
     publisher: "Electronic Arts"
     developer: "EA Sports"
@@ -55482,6 +55483,7 @@ SLES-03117:
     - NeGcon
   traits:
     - ForcePGXPCPUMode # Fixes skybox and sprite jitter.
+    - ForceSoftwareTextureCache # Fixes noise/streaks from drawing the framebuffer to itself.
   metadata:
     publisher: "Electronic Arts"
     developer: "EA Sports"
@@ -55507,6 +55509,7 @@ SLES-03118:
     - NeGcon
   traits:
     - ForcePGXPCPUMode # Fixes skybox and sprite jitter.
+    - ForceSoftwareTextureCache # Fixes noise/streaks from drawing the framebuffer to itself.
   metadata:
     publisher: "Electronic Arts"
     developer: "EA Sports"
@@ -55531,6 +55534,7 @@ SLUS-01290:
     - NeGcon
   traits:
     - ForcePGXPCPUMode # Fixes skybox and sprite jitter.
+    - ForceSoftwareTextureCache # Fixes noise/streaks from drawing the framebuffer to itself.
   metadata:
     publisher: "Electronic Arts"
     developer: "EA Sports"
