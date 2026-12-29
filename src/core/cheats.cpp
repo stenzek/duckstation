@@ -1144,6 +1144,8 @@ void Cheats::ReloadEnabledLists(bool reload_restart_patches, bool hc_mode_active
       {
         if (!cc->GetMetadata().requires_restart)
           return false;
+        if (g_settings.apply_patches_without_restart)
+          return false;
         if (std::ranges::find(prev_patches, name) != prev_patches.end())
           return false;
       }
@@ -1161,6 +1163,8 @@ void Cheats::ReloadEnabledLists(bool reload_restart_patches, bool hc_mode_active
 
       const CheatCode* cc = FindCodeByName(s_locals.patch_codes, name);
       if (!cc || !cc->GetMetadata().requires_restart)
+        continue;
+      if (g_settings.apply_patches_without_restart)
         continue;
       if (hc_mode_active && cc->GetMetadata().disallow_for_achievements)
         continue;

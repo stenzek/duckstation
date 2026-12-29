@@ -38,6 +38,8 @@ AdvancedSettingsWidget::AdvancedSettingsWidget(SettingsWindow* dialog, QWidget* 
                                                false);
   SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.autoEnablePatches, Settings::INTERFACE_SECTION_NAME,
                                                "AutoEnablePatches", true);
+  SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.applyPatchesWithoutRestart, Settings::INTERFACE_SECTION_NAME,
+                                               "ApplyPatchesWithoutRestart", false);
   SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.spuImmediateKeyOnOff, Settings::HACKS_SECTION_NAME,
                                                "SPUImmediateKeyOnOff", false);
   SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.allowBootingWithoutSubchannel, Settings::CDROM_SECTION_NAME,
@@ -53,6 +55,10 @@ AdvancedSettingsWidget::AdvancedSettingsWidget(SettingsWindow* dialog, QWidget* 
     m_ui.autoEnablePatches, tr("Auto-Enable Patches"), tr("Checked"),
     tr("Automatically enables game patches made for enhancements such as PGXP and widescreen rendering, when available "
        "and the enhancement is in use."));
+  dialog->registerWidgetHelp(
+    m_ui.applyPatchesWithoutRestart, tr("Apply Patches Without Restart"), tr("Unchecked"),
+    tr("Enables and disables patches that require a restart immediately. Intended for testing patches, and may crash "
+       "games. Patches that need more memory than the system started with will still wait for a restart."));
   dialog->registerWidgetHelp(
     m_ui.spuImmediateKeyOnOff, tr("SPU Immediate Key On/Off"), tr("Unchecked"),
     tr("Starts and stops voices as soon as the game requests it, instead of on the next audio sample. Can fix missing "

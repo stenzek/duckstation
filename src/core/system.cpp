@@ -1408,8 +1408,9 @@ void System::ApplySettings(bool display_osd_messages)
         LoadSettings(false);
     }
 
-    // Reload patches if PGXP, its depth buffer, widescreen rendering, or automatic patch enabling is toggled.
+    // Reload patches if PGXP, its depth buffer, widescreen rendering, or a patch option is toggled.
     if (g_settings.auto_enable_patches != old_settings.auto_enable_patches ||
+        g_settings.apply_patches_without_restart != old_settings.apply_patches_without_restart ||
         (g_settings.auto_enable_patches &&
          (g_settings.gpu_pgxp_enable != old_settings.gpu_pgxp_enable ||
           (g_settings.gpu_pgxp_enable && g_settings.gpu_pgxp_depth_buffer != old_settings.gpu_pgxp_depth_buffer))) ||

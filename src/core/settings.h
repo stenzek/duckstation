@@ -410,6 +410,7 @@ struct Settings : public GPUSettings
   bool apply_compatibility_settings : 1 = true;
   bool apply_game_settings : 1 = true;
   bool auto_enable_patches : 1 = true;
+  bool apply_patches_without_restart : 1 = false;
   bool load_devices_from_save_states : 1 = false;
 
   bool audio_output_muted : 1 = false;

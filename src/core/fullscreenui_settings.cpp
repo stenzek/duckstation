@@ -6896,6 +6896,15 @@ void FullscreenUI::DrawAdvancedSettingsPage()
 
   DrawToggleSetting(bsi, FSUI_VSTR("Pause On Start"), FSUI_VSTR("Pauses the emulator when a game is started."),
                     Settings::INTERFACE_SECTION_NAME, "StartPaused", false);
+  DrawToggleSetting(bsi, FSUI_VSTR("Auto-Enable Patches"),
+                    FSUI_VSTR("Automatically enables game patches made for enhancements such as PGXP and widescreen "
+                              "rendering, when available and the enhancement is in use."),
+                    Settings::INTERFACE_SECTION_NAME, "AutoEnablePatches", true);
+  DrawToggleSetting(
+    bsi, FSUI_VSTR("Apply Patches Without Restart"),
+    FSUI_VSTR("Enables and disables patches that require a restart immediately. Intended for testing patches, and may "
+              "crash games. Patches that need more memory than the system started with will still wait for a restart."),
+    Settings::INTERFACE_SECTION_NAME, "ApplyPatchesWithoutRestart", false);
 
   DrawToggleSetting(
     bsi, FSUI_VSTR("Load Devices From Save States"),

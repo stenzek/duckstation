@@ -392,6 +392,7 @@ void Settings::Serialize(SettingsAccessor& intf)
                SettingFlags::NoCopy);
   BOOL_SETTING(apply_game_settings, INTERFACE_SECTION_NAME, "ApplyGameSettings", true, SettingFlags::NoCopy);
   BOOL_SETTING(auto_enable_patches, INTERFACE_SECTION_NAME, "AutoEnablePatches", true);
+  BOOL_SETTING(apply_patches_without_restart, INTERFACE_SECTION_NAME, "ApplyPatchesWithoutRestart", false);
   BOOL_SETTING(disable_all_enhancements, INTERFACE_SECTION_NAME, "DisableAllEnhancements", false, SettingFlags::NoCopy);
   BOOL_SETTING(enable_discord_presence, INTERFACE_SECTION_NAME, "EnableDiscordPresence", false, SettingFlags::NoCopy);
   BOOL_SETTING(rewind_enable, INTERFACE_SECTION_NAME, "RewindEnable", false);
