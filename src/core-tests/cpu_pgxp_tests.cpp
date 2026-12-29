@@ -232,6 +232,36 @@ TEST_F(PGXPTest, BitfieldExtractDoesNotTakeFractionFromFieldBelow)
   EXPECT_NEAR(Get(R_A0).x, -577.0 / 32.0, TOLERANCE);
 }
 
+TEST_F(PGXPTest, SRAAbove16RoundsTrackedValuesWithoutDepth)
+{
+  // GTA divides heights by 64 to get a block. The fraction made the height increase each time it was calculated.
+  Set(R_V0, 0x00FE0000, 0.0f, 254.0f, VALID_XY);
+  CPU::PGXP::CPU_SRA(R(0, R_V0, R_V1, 22), 0x00FE0000);
+  EXPECT_EQ(Get(R_V1).value, 3u);
+  EXPECT_EQ(Get(R_V1).x, 3.0f);
+  EXPECT_EQ(Get(R_V1).y, 0.0f);
+  EXPECT_EQ(Get(R_V1).flags & VALID_ALL, VALID_XY);
+
+  // Sign of a negative value, for signed division by a constant.
+  Set(R_V0, 0xFFFFFF12, -238.0f, -1.0f, VALID_XY);
+  CPU::PGXP::CPU_SRA(R(0, R_V0, R_V1, 31), 0xFFFFFF12);
+  EXPECT_EQ(Get(R_V1).x, -1.0f);
+  EXPECT_EQ(Get(R_V1).y, -1.0f);
+
+  // Untracked values don't become valid.
+  Set(R_V0, 0x00FE0000, 0.0f, 254.0f, 0);
+  CPU::PGXP::CPU_SRA(R(0, R_V0, R_V1, 22), 0x00FE0000);
+  EXPECT_EQ(Get(R_V1).flags & VALID_ALL, 0u);
+
+  // The fraction is kept with depth, and when only extracting the upper half.
+  Set(R_V0, 0x00FE0000, 0.0f, 254.0f);
+  CPU::PGXP::CPU_SRA(R(0, R_V0, R_V1, 22), 0x00FE0000);
+  EXPECT_NEAR(Get(R_V1).x, 254.0 / 64.0, TOLERANCE);
+  Set(R_V0, 0x00FE0000, 0.0f, 254.5f, VALID_XY);
+  CPU::PGXP::CPU_SRA(R(0, R_V0, R_V1, 16), 0x00FE0000);
+  EXPECT_NEAR(Get(R_V1).x, 254.5, TOLERANCE);
+}
+
 //////////////////////////////////////////////////////////////////////////
 // Right shifts: sign of an upper half that is only sign bits
 //////////////////////////////////////////////////////////////////////////

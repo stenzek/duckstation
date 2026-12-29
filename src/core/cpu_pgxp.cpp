@@ -2167,6 +2167,19 @@ ALWAYS_INLINE_RELEASE void CPU::PGXP::CPU_SRx(Instruction instr, u32 rtVal, u32 
 
   const u32 rdVal = sign ? static_cast<u32>(static_cast<s32>(rtVal) >> sh) : (rtVal >> sh);
 
+  // Games turn fixed-point positions into grid cells this way, and need the fraction to be dropped (GTA, object heights
+  // kept increasing). Same rounding as for shifts below 16, except that untracked values stay untracked.
+  // Exactly 16 only extracts the upper half, and has to keep its fraction (used heavily by Persona 2).
+  if (sh > 16 && sign && !is_variable && (prtVal.flags & (VALID_Y | VALID_Z)) == VALID_Y)
+  {
+    prdVal.x = static_cast<float>(LOWORD_S16(rdVal));
+    prdVal.y = static_cast<float>(HIWORD_S16(rdVal));
+    prdVal.z = 0.0f;
+    prdVal.value = rdVal;
+    prdVal.flags = VALID_XY | VALID_TAINTED_Z;
+    return;
+  }
+
   if (sh >= 16)
   {
     // Only the upper half is left, so extract it, using the representation closest to the native value. The upper half
