@@ -1096,12 +1096,28 @@ Unread messages: {}</source>
         <translation>已勾选</translation>
     </message>
     <message>
+        <source>Enables and disables patches that require a restart immediately. Intended for testing patches, and may crash games. Patches that need more memory than the system started with will still wait for a restart.</source>
+        <translation>立即启用或停用通常需要重启才能生效的补丁。此选项用于测试补丁，可能导致游戏崩溃。若补丁所需内存超过系统启动时的内存，仍需重启才能生效。</translation>
+    </message>
+    <message>
         <source>Starts and stops voices as soon as the game requests it, instead of on the next audio sample. Can fix missing or stuck sounds when overclocking, but may break sound in other games.</source>
         <translation>在游戏发出请求时立即启动或停止声部，无需等待下一个音频采样。此选项可修复超频时声音缺失或卡住的问题，但可能导致其他游戏的声音异常。</translation>
     </message>
     <message>
         <source>Allows booting libcrypt-protected games without the required subchannel data, such as an SBI file. These games will not run correctly.</source>
         <translation>允许在缺少所需子通道数据（例如 SBI 文件）的情况下启动受 libcrypt 保护的游戏。这些游戏将无法正常运行。</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>默认</translation>
+    </message>
+    <message>
+        <source>UI Scale</source>
+        <translation>界面缩放</translation>
+    </message>
+    <message>
+        <source>Changes the size of the interface, on top of the scaling already applied by your system.</source>
+        <translation>在系统已有的缩放基础上调整界面大小。</translation>
     </message>
     <message>
         <source>Sets the speed of the host drive when using physical discs. Higher speeds can reduce stutter, but make the drive louder. Set to &quot;Don&apos;t Change&quot; to leave the drive at its own speed. Not all drives support this.</source>
@@ -1176,6 +1192,14 @@ Unread messages: {}</source>
         <translation> 个扇区</translation>
     </message>
     <message>
+        <source>UI Scale:</source>
+        <translation>界面缩放：</translation>
+    </message>
+    <message>
+        <source>Reset UI Scale</source>
+        <translation>重置界面缩放</translation>
+    </message>
+    <message>
         <source>Emulation Settings</source>
         <translation>模拟设置</translation>
     </message>
@@ -1190,6 +1214,10 @@ Unread messages: {}</source>
     <message>
         <source>SPU Immediate Key On/Off</source>
         <translation>SPU 声部即时启停</translation>
+    </message>
+    <message>
+        <source>Apply Patches Without Restart</source>
+        <translation>无需重启即可应用补丁</translation>
     </message>
     <message>
         <source>Physical Disc Readahead:</source>
@@ -2217,11 +2245,6 @@ These files are deleted if DuckStation is uninstalled.</source>
         <translation>延迟控制</translation>
     </message>
     <message>
-        <source>Configuration</source>
-        <comment>settings_category_audio_configuration</comment>
-        <translation>配置</translation>
-    </message>
-    <message>
         <source>Volume Control</source>
         <comment>settings_category_audio_volume</comment>
         <translation>音量控制</translation>
@@ -2240,11 +2263,6 @@ These files are deleted if DuckStation is uninstalled.</source>
         <source>Debug Settings</source>
         <comment>settings_category_debug</comment>
         <translation>调试设置</translation>
-    </message>
-    <message>
-        <source>On-Screen Display</source>
-        <comment>settings_category_osd</comment>
-        <translation>同屏显示</translation>
     </message>
     <message>
         <source>Speed Control</source>
@@ -2275,11 +2293,6 @@ These files are deleted if DuckStation is uninstalled.</source>
         <source>Notifications</source>
         <comment>settings_category_achievement_notifications</comment>
         <translation>通知</translation>
-    </message>
-    <message>
-        <source>Overlays</source>
-        <comment>settings_category_achievement_overlays</comment>
-        <translation>叠加层</translation>
     </message>
     <message>
         <source>Touchscreen Controller Opacity</source>
@@ -2873,11 +2886,6 @@ These files are deleted if DuckStation is uninstalled.</source>
         <translation>倒带</translation>
     </message>
     <message>
-        <source>Save States</source>
-        <comment>settings_category_save_states</comment>
-        <translation>即时存档</translation>
-    </message>
-    <message>
         <source>Enable Rewinding</source>
         <comment>settings_rewind_enable</comment>
         <translation>启用倒带</translation>
@@ -3280,16 +3288,6 @@ These files are deleted if DuckStation is uninstalled.</source>
         <translation>欢迎使用 DuckStation！</translation>
     </message>
     <message>
-        <source>Please choose a theme and language, then tap Next to get started.</source>
-        <comment>setup_wizard_welcome_second_paragraph</comment>
-        <translation>请选择主题和语言，然后轻触“下一步”开始设置。</translation>
-    </message>
-    <message>
-        <source>Connect a controller and use automatic mapping for either player. Detailed bindings can be changed later in Input Settings.</source>
-        <comment>setup_wizard_input_setup_message</comment>
-        <translation>连接控制器，然后为任一玩家使用自动映射。之后可以在输入设置中更改详细绑定。</translation>
-    </message>
-    <message>
         <source>Mapped Device</source>
         <comment>setup_wizard_mapped_device</comment>
         <translation>已映射设备</translation>
@@ -3322,11 +3320,6 @@ Are you sure you wish to continue without selecting a BIOS image?</source>
         <translation>未找到 BIOS 镜像。没有 BIOS 镜像，DuckStation 将无法运行游戏。
 
 确定不选择 BIOS 镜像并继续吗？</translation>
-    </message>
-    <message>
-        <source>View Selection</source>
-        <comment>setup_wizard_view_title</comment>
-        <translation>视图选择</translation>
     </message>
     <message>
         <source>List View</source>
@@ -3385,11 +3378,6 @@ Are you sure you wish to continue without selecting a BIOS image?</source>
         <source>Hides touch controls after the specified time. A delay of zero will not hide the controls.</source>
         <comment>settings_summary_touchscreen_auto_hide_time</comment>
         <translation>在指定时间后隐藏触屏控件。延迟为零时不会隐藏控件。</translation>
-    </message>
-    <message>
-        <source>Advanced Settings</source>
-        <comment>settings_advanced</comment>
-        <translation>高级设置</translation>
     </message>
     <message>
         <source>Disable All</source>
@@ -3534,6 +3522,21 @@ Your touchscreen controller layout was also converted, but the new controller is
         <source>Stops games from timing out while waiting for vertical blank when overclocking.</source>
         <comment>settings_summary_idle_timeout_scale</comment>
         <translation>超频时，防止游戏等待垂直消隐期间超时。</translation>
+    </message>
+    <message>
+        <source>Keeps BIOS images where file managers can access them.</source>
+        <comment>bios_use_local_storage_summary</comment>
+        <translation>将 BIOS 文件保存在文件管理器可以访问的位置。</translation>
+    </message>
+    <message>
+        <source>BIOS Folder Location</source>
+        <comment>bios_folder_location</comment>
+        <translation>BIOS 文件夹位置</translation>
+    </message>
+    <message>
+        <source>Use 4:3 For FMVs</source>
+        <comment>settings_force_4_3_for_24_bit</comment>
+        <translation>全动态视频使用 4:3 比例</translation>
     </message>
     <message>
         <source>Enable Recompiler Idle Loop Fast Forward</source>
@@ -4111,6 +4114,16 @@ Your touchscreen controller layout was also converted, but the new controller is
         <translation>使用第二个线程绘制图形。可显著提升速度，且可安全使用。</translation>
     </message>
     <message>
+        <source>Software Renderer Texture Cache</source>
+        <comment>settings_sw_texture_cache</comment>
+        <translation>软件渲染器纹理缓存</translation>
+    </message>
+    <message>
+        <source>Emulates the console GPU&apos;s texture cache in the software renderer. Fixes games which sample the framebuffer while drawing to it, but reduces performance.</source>
+        <comment>settings_summary_sw_texture_cache</comment>
+        <translation>在软件渲染器中模拟主机 GPU 的纹理缓存。如果游戏在向帧缓冲区绘制时也从中采样，此设置可修复画面问题，但会降低性能。</translation>
+    </message>
+    <message>
         <source>OSD Theme</source>
         <comment>settings_fullscreen_ui_theme</comment>
         <translation>OSD 主题</translation>
@@ -4216,6 +4229,11 @@ Your touchscreen controller layout was also converted, but the new controller is
         <translation>确定要删除 %s 吗？此操作无法撤销。</translation>
     </message>
     <message>
+        <source>Audio Output</source>
+        <comment>settings_category_audio_configuration</comment>
+        <translation>音频输出</translation>
+    </message>
+    <message>
         <source>Surround Decoding</source>
         <comment>settings_category_audio_surround</comment>
         <translation>环绕声解码</translation>
@@ -4261,6 +4279,26 @@ Your touchscreen controller layout was also converted, but the new controller is
         <translation>在网格视图中，在各游戏封面下方显示游戏标题。</translation>
     </message>
     <message>
+        <source>Grid Columns (Portrait)</source>
+        <comment>settings_grid_columns_portrait</comment>
+        <translation>网格列数（竖屏）</translation>
+    </message>
+    <message>
+        <source>Sets how many covers fit across the grid view in portrait. Pinching the grid also changes this.</source>
+        <comment>settings_summary_grid_columns_portrait</comment>
+        <translation>设置竖屏时网格每行能显示的封面数量。也可以在网格上用双指捏合调整。</translation>
+    </message>
+    <message>
+        <source>Grid Columns (Landscape)</source>
+        <comment>settings_grid_columns_landscape</comment>
+        <translation>网格列数（横屏）</translation>
+    </message>
+    <message>
+        <source>Sets how many covers fit across the grid view in landscape. Pinching the grid also changes this.</source>
+        <comment>settings_summary_grid_columns_landscape</comment>
+        <translation>设置横屏时网格每行能显示的封面数量。也可以在网格上用双指捏合调整。</translation>
+    </message>
+    <message>
         <source>Show Start File Button</source>
         <comment>settings_show_start_file_button</comment>
         <translation>显示“启动文件”按钮</translation>
@@ -4286,6 +4324,16 @@ Your touchscreen controller layout was also converted, but the new controller is
         <translation>基本渲染</translation>
     </message>
     <message>
+        <source>More Settings</source>
+        <comment>settings_category_more_settings</comment>
+        <translation>更多设置</translation>
+    </message>
+    <message>
+        <source>Filtering &amp; Scaling</source>
+        <comment>settings_category_graphics_filtering</comment>
+        <translation>过滤与缩放</translation>
+    </message>
+    <message>
         <source>Advanced Rendering</source>
         <comment>settings_category_graphics_advanced_rendering</comment>
         <translation>高级渲染</translation>
@@ -4294,6 +4342,11 @@ Your touchscreen controller layout was also converted, but the new controller is
         <source>Graphics Settings</source>
         <comment>settings_category_graphics_settings</comment>
         <translation>图像设置</translation>
+    </message>
+    <message>
+        <source>Indicators</source>
+        <comment>settings_category_achievement_overlays</comment>
+        <translation>指示器</translation>
     </message>
     <message>
         <source>From Game List</source>
@@ -4819,6 +4872,11 @@ Your touchscreen controller layout was also converted, but the new controller is
         <translation>软件渲染开关</translation>
     </message>
     <message>
+        <source>Toggle On-Screen Display</source>
+        <comment>emulation_menu_toggle_osd</comment>
+        <translation>切换屏幕显示</translation>
+    </message>
+    <message>
         <source>Change Disc</source>
         <comment>emulation_menu_change_media</comment>
         <translation>更换光盘</translation>
@@ -4852,6 +4910,16 @@ Your touchscreen controller layout was also converted, but the new controller is
         <source>Controller Settings</source>
         <comment>emulation_menu_input_settings</comment>
         <translation>控制器设置</translation>
+    </message>
+    <message>
+        <source>Press to show or hide, hold to move</source>
+        <comment>emulation_menu_edit_hint_gamepad</comment>
+        <translation>按下可显示或隐藏，按住可移动</translation>
+    </message>
+    <message>
+        <source>Save State Options</source>
+        <comment>settings_category_save_states</comment>
+        <translation>即时存档选项</translation>
     </message>
     <message>
         <source>Saves state periodically so you can rewind any mistakes while playing.</source>
@@ -5375,6 +5443,16 @@ Your touchscreen controller layout was also converted, but the new controller is
         <translation>复制后处理设置</translation>
     </message>
     <message>
+        <source>Skip</source>
+        <comment>setup_wizard_skip</comment>
+        <translation>跳过</translation>
+    </message>
+    <message>
+        <source>%1$d of %2$d</source>
+        <comment>setup_wizard_page_format</comment>
+        <translation>%1$d / %2$d</translation>
+    </message>
+    <message>
         <source>Just a few setup steps are necessary before you can run games.</source>
         <comment>setup_wizard_welcome_first_paragraph</comment>
         <translation>只需完成几个设置步骤，即可运行游戏。</translation>
@@ -5383,11 +5461,6 @@ Your touchscreen controller layout was also converted, but the new controller is
         <source>Game Folders</source>
         <comment>setup_wizard_game_folders_title</comment>
         <translation>游戏文件夹</translation>
-    </message>
-    <message>
-        <source>DuckStation will automatically detect games in the folders you specify here. You should add at least one folder to scan. Please do not add the top of your storage volume, otherwise scanning will take a very long time.</source>
-        <comment>setup_wizard_game_folders_message</comment>
-        <translation>DuckStation 将自动检测您在此指定的文件夹中的游戏。请至少添加一个要扫描的文件夹。请勿添加存储卷的根目录，否则扫描将耗时很长。</translation>
     </message>
     <message>
         <source>Controller Setup</source>
@@ -5410,20 +5483,6 @@ Your touchscreen controller layout was also converted, but the new controller is
         <translation>添加文件夹之前，游戏列表将为空。仍要继续吗？</translation>
     </message>
     <message>
-        <source>Interface Selection</source>
-        <comment>setup_wizard_interface_title</comment>
-        <translation>界面选择</translation>
-    </message>
-    <message>
-        <source>Choose the interface DuckStation should show when it starts. Standard Mode is designed for touchscreens, while Big Picture Mode is a fullscreen interface designed for navigation with a controller.
-
-You can change this later with the &quot;Start in Big Picture Mode&quot; option in Interface Settings.</source>
-        <comment>setup_wizard_interface_message</comment>
-        <translation>选择DuckStation启动时应显示的界面。标准模式专为触摸屏而设计，大视画模式则是专为使用控制器导航而设计的全屏界面。
-
-您可以稍后在界面设置中通过“以大视画模式启动”选项更改此设置。</translation>
-    </message>
-    <message>
         <source>Standard Mode</source>
         <comment>setup_wizard_standard_mode</comment>
         <translation>标准模式</translation>
@@ -5437,16 +5496,6 @@ You can change this later with the &quot;Start in Big Picture Mode&quot; option 
         <source>Big Picture Mode is not recommended for phones</source>
         <comment>setup_wizard_big_picture_warning_title</comment>
         <translation>不建议在手机上使用大视画模式</translation>
-    </message>
-    <message>
-        <source>It is intended for TVs and handheld gaming devices used with a controller. It currently uses more battery than Standard Mode.</source>
-        <comment>setup_wizard_big_picture_warning_message</comment>
-        <translation>此模式适用于配合控制器使用的电视和掌上游戏设备。目前，其耗电量高于标准模式。</translation>
-    </message>
-    <message>
-        <source>Choose how games should be displayed in the main list.</source>
-        <comment>setup_wizard_view_message</comment>
-        <translation>选择游戏在主列表中的显示方式。</translation>
     </message>
     <message>
         <source>Alignment (Landscape)</source>
@@ -6004,6 +6053,21 @@ Are you sure you want to continue?</source>
         <translation>启用垂直消隐等待超时缩放</translation>
     </message>
     <message>
+        <source>Enables Immediate Key On/Off</source>
+        <comment>patch_codes_effect_spu_immediate_key_on_off</comment>
+        <translation>启用声部即时启停</translation>
+    </message>
+    <message>
+        <source>Draws Oversized Polygons</source>
+        <comment>patch_codes_effect_oversized_polygons</comment>
+        <translation>绘制超大多边形</translation>
+    </message>
+    <message>
+        <source>Enables CD-ROM Read Speedup</source>
+        <comment>patch_codes_effect_cdrom_read_speedup</comment>
+        <translation>启用 CD-ROM 读取加速</translation>
+    </message>
+    <message>
         <source>Restricted in Hardcore Mode</source>
         <comment>patch_codes_effect_hardcore_restricted</comment>
         <translation>硬核模式下受限</translation>
@@ -6184,6 +6248,26 @@ Are you sure you want to continue?</source>
         <translation>正在读取并校验游戏…</translation>
     </message>
     <message>
+        <source>Audio mismatch, usually harmless</source>
+        <comment>disc_verify_item_audio_mismatch</comment>
+        <translation>音频不匹配（通常不影响游戏）</translation>
+    </message>
+    <message>
+        <source>Not checked</source>
+        <comment>disc_verify_item_not_checked</comment>
+        <translation>未校验</translation>
+    </message>
+    <message>
+        <source>Some audio tracks do not match the known dump. This is common, and usually caused by the disc drive&apos;s read offset when the disc was dumped. It is unlikely to affect gameplay, but a bad dump cannot be ruled out.</source>
+        <comment>disc_verify_audio_mismatch_description</comment>
+        <translation>部分音轨与已知的光盘镜像不匹配。这种情况很常见，通常是制作镜像时光驱的读取偏移所致。一般不会影响游戏，但也不能排除镜像制作有误的可能。</translation>
+    </message>
+    <message>
+        <source>The remaining tracks could not be checked, because the first track does not match a known dump.</source>
+        <comment>disc_verify_not_checked_description</comment>
+        <translation>第一条轨道与任何已知的光盘镜像均不匹配，无法校验其余轨道。</translation>
+    </message>
+    <message>
         <source>Enable Global Save States</source>
         <comment>settings_enable_global_save_states</comment>
         <translation>启用全局即时存档</translation>
@@ -6192,6 +6276,11 @@ Are you sure you want to continue?</source>
         <source>Makes the legacy global save state slots available. These slots are independent of the current game.</source>
         <comment>settings_summary_enable_global_save_states</comment>
         <translation>启用旧版全局即时档案槽位。这些槽位独立于当前游戏。</translation>
+    </message>
+    <message>
+        <source>RetroAchievements</source>
+        <comment>setup_wizard_achievements_title</comment>
+        <translation>RetroAchievements</translation>
     </message>
     <message>
         <source>Screenshot Size</source>
@@ -6860,9 +6949,113 @@ bin格式的多轨游戏需要提示单（.cue）才能启动。</translation>
         <translation>当游戏停止光盘驱动器时，自动切换到游戏的下一张光盘。并非所有游戏都支持此功能。</translation>
     </message>
     <message>
+        <source>BIOS Image</source>
+        <comment>setup_wizard_bios_title</comment>
+        <translation>BIOS文件</translation>
+    </message>
+    <message>
+        <source>DuckStation requires a PS1 or PS2 BIOS in order to run.
+
+For legal reasons, you must obtain it from an actual console that you own. Use Caetla, Unirom or another utility to create an image of your console&apos;s BIOS, then install it here.</source>
+        <comment>setup_wizard_bios_message</comment>
+        <translation>DuckStation 需要 PS1 或 PS2 的 BIOS 才能运行。
+
+出于法律原因，你必须从自己拥有的实体主机上提取 BIOS。请使用 Caetla、Unirom 或其他工具生成主机的 BIOS 文件，然后在此处安装。</translation>
+    </message>
+    <message>
+        <source>Icons, grid columns and titles</source>
+        <comment>settings_tab_game_list_summary</comment>
+        <translation>图标、网格列数和标题</translation>
+    </message>
+    <message>
+        <source>Message Options</source>
+        <comment>settings_tab_message_options</comment>
+        <translation>消息选项</translation>
+    </message>
+    <message>
+        <source>Animation, location and durations</source>
+        <comment>settings_tab_message_options_summary</comment>
+        <translation>动画、位置和显示时长</translation>
+    </message>
+    <message>
+        <source>Boot, CPU and CD-ROM</source>
+        <comment>settings_tab_console_summary</comment>
+        <translation>启动、CPU 和 CD-ROM</translation>
+    </message>
+    <message>
+        <source>Console Hardware</source>
+        <comment>settings_tab_console_hardware</comment>
+        <translation>主机硬件</translation>
+    </message>
+    <message>
+        <source>Region, frame rate, RAM and VRAM</source>
+        <comment>settings_tab_console_hardware_summary</comment>
+        <translation>区域、帧率、RAM 和显存</translation>
+    </message>
+    <message>
+        <source>Speed, latency, rewind and runahead</source>
+        <comment>settings_tab_emulation_summary</comment>
+        <translation>速度、延迟、倒带和超前运行</translation>
+    </message>
+    <message>
+        <source>Compression and backups</source>
+        <comment>settings_tab_save_states_summary</comment>
+        <translation>压缩和备份</translation>
+    </message>
+    <message>
         <source>Renderer, resolution, display and screenshots</source>
         <comment>settings_tab_graphics_summary</comment>
         <translation>渲染器、分辨率、显示和截图</translation>
+    </message>
+    <message>
+        <source>Downsampling, dithering, deinterlacing and cropping</source>
+        <comment>settings_tab_advanced_rendering_summary</comment>
+        <translation>缩减采样、色彩抖动、去隔行和裁剪</translation>
+    </message>
+    <message>
+        <source>Orientation, alignment, rotation and cropping</source>
+        <comment>settings_tab_game_display_summary</comment>
+        <translation>方向、对齐、旋转和裁剪</translation>
+    </message>
+    <message>
+        <source>Texture cache, replacement and dumping</source>
+        <comment>settings_tab_texture_replacements_summary</comment>
+        <translation>纹理缓存、替换和转储</translation>
+    </message>
+    <message>
+        <source>Resolution, format, file names and quality</source>
+        <comment>settings_tab_screenshots_summary</comment>
+        <translation>分辨率、格式、文件名和画质</translation>
+    </message>
+    <message>
+        <source>Backend, stretch mode, buffer and latency</source>
+        <comment>settings_tab_audio_output_summary</comment>
+        <translation>音频后端、拉伸模式、缓冲区和延迟</translation>
+    </message>
+    <message>
+        <source>Speaker layout and channel options</source>
+        <comment>settings_tab_surround_decoding_summary</comment>
+        <translation>扬声器布局和声道选项</translation>
+    </message>
+    <message>
+        <source>Notification Options</source>
+        <comment>settings_tab_notification_options</comment>
+        <translation>通知选项</translation>
+    </message>
+    <message>
+        <source>Duration, location and size</source>
+        <comment>settings_tab_notification_options_summary</comment>
+        <translation>显示时长、位置和大小</translation>
+    </message>
+    <message>
+        <source>Challenges, progress and leaderboard trackers</source>
+        <comment>settings_tab_achievement_indicators_summary</comment>
+        <translation>挑战指示器、进度指示器和排行榜跟踪器</translation>
+    </message>
+    <message>
+        <source>Image used for each console region</source>
+        <comment>settings_tab_bios_selection_summary</comment>
+        <translation>各主机区域使用的 BIOS 文件</translation>
     </message>
     <message>
         <source>Games kept in local storage</source>
@@ -6882,13 +7075,6 @@ bin格式的多轨游戏需要提示单（.cue）才能启动。</translation>
         <source>Use Local Storage</source>
         <comment>bios_use_local_storage</comment>
         <translation>使用本地存储</translation>
-    </message>
-    <message>
-        <source>Keeps BIOS images in local storage, which file managers can access. These files are deleted if DuckStation is uninstalled.
-%s</source>
-        <comment>bios_use_local_storage_summary</comment>
-        <translation>将 BIOS 映像保存在文件管理器可访问的本地存储中。卸载 DuckStation 时，这些文件会被删除。
-%s</translation>
     </message>
     <message>
         <source>Frame Rate</source>
@@ -6964,21 +7150,6 @@ bin格式的多轨游戏需要提示单（.cue）才能启动。</translation>
         <source>Writes backgrounds that can be replaced to the dump directory. Dumping can use a large amount of storage space.</source>
         <comment>settings_summary_enable_vram_write_dumping</comment>
         <translation>将可替换的背景写入转储目录。转储可能占用大量存储空间。</translation>
-    </message>
-    <message>
-        <source>Texture Replacement Settings</source>
-        <comment>settings_texture_replacement_settings</comment>
-        <translation>纹理替换设置</translation>
-    </message>
-    <message>
-        <source>These settings fine-tune the behavior of the texture replacement system.</source>
-        <comment>settings_summary_texture_replacement_settings</comment>
-        <translation>这些设置用于微调纹理替换功能。</translation>
-    </message>
-    <message>
-        <source>This will restore all texture replacement settings in this dialog to their defaults. Do you want to continue?</source>
-        <comment>settings_texture_replacement_restore_defaults_message</comment>
-        <translation>此操作会将此对话框中的所有纹理替换设置恢复为默认值。是否继续？</translation>
     </message>
     <message>
         <source>Texture Dumping Mode</source>
@@ -7387,6 +7558,92 @@ bin格式的多轨游戏需要提示单（.cue）才能启动。</translation>
         <translation>显示高级设置</translation>
     </message>
     <message>
+        <source>DuckStation finds games in the folders you add here. Avoid adding the top of your storage volume, as scanning it will take a very long time.</source>
+        <comment>setup_wizard_game_folders_message</comment>
+        <translation>DuckStation 会在此处添加的文件夹中查找游戏。请避免添加存储卷的根目录，扫描该目录会花很长时间。</translation>
+    </message>
+    <message>
+        <source>No game folders have been added.</source>
+        <comment>setup_wizard_game_folders_empty</comment>
+        <translation>尚未添加游戏文件夹。</translation>
+    </message>
+    <message numerus="yes">
+        <source>%d folders added</source>
+        <comment>setup_wizard_game_folders_count</comment>
+        <extracomment>Android plural quantities: one=&quot;%d folder added&quot;; other=&quot;%d folders added&quot;</extracomment>
+        <translation>
+            <numerusform>已添加 %d 个文件夹</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Internal storage</source>
+        <comment>setup_wizard_internal_storage</comment>
+        <translation>内部存储</translation>
+    </message>
+    <message>
+        <source>You can play with the on-screen touch controls, so a controller is optional. To use one, connect it and map it automatically. Detailed bindings can be changed later in Input Settings.</source>
+        <comment>setup_wizard_input_setup_message</comment>
+        <translation>可以使用屏幕上的触控控件游玩，无需手柄。如需使用手柄，请连接后进行自动映射。之后可在输入设置中调整各项绑定。</translation>
+    </message>
+    <message>
+        <source>Automatic Mapping</source>
+        <comment>setup_wizard_automatic_mapping</comment>
+        <translation>自动映射</translation>
+    </message>
+    <message numerus="yes">
+        <source>%d BIOS images found</source>
+        <comment>setup_wizard_bios_found</comment>
+        <extracomment>Android plural quantities: one=&quot;%d BIOS image found&quot;; other=&quot;%d BIOS images found&quot;</extracomment>
+        <translation>
+            <numerusform>找到 %d 个 BIOS 文件</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>You can install additional images if desired.</source>
+        <comment>setup_wizard_bios_install_more</comment>
+        <translation>如有需要，可安装其他 BIOS 文件。</translation>
+    </message>
+    <message>
+        <source>Games cannot run until you install one.</source>
+        <comment>setup_wizard_bios_install_required</comment>
+        <translation>安装 BIOS 文件后才能运行游戏。</translation>
+    </message>
+    <message>
+        <source>Advanced BIOS Settings</source>
+        <comment>setup_wizard_bios_advanced</comment>
+        <translation>高级 BIOS 设置</translation>
+    </message>
+    <message>
+        <source>Image for each region and installed images</source>
+        <comment>setup_wizard_bios_advanced_summary</comment>
+        <translation>各区域的 BIOS 文件和已安装的文件</translation>
+    </message>
+    <message>
+        <source>Interface</source>
+        <comment>setup_wizard_interface_title</comment>
+        <translation>界面</translation>
+    </message>
+    <message>
+        <source>Choose how DuckStation looks when it starts. You can change this later in Interface Settings.</source>
+        <comment>setup_wizard_interface_message</comment>
+        <translation>选择 DuckStation 启动时的界面。之后可在界面设置中更改。</translation>
+    </message>
+    <message>
+        <source>Startup Interface</source>
+        <comment>setup_wizard_startup_interface</comment>
+        <translation>启动时的界面</translation>
+    </message>
+    <message>
+        <source>It is intended for TVs and handheld gaming devices with a controller where the standard UI is not usable, and does not support all features.</source>
+        <comment>setup_wizard_big_picture_warning_message</comment>
+        <translation>适用于用手柄操作且不便使用标准界面的设备，例如电视和掌上游戏机。部分功能不受支持。</translation>
+    </message>
+    <message>
+        <source>Game List View</source>
+        <comment>setup_wizard_view_title</comment>
+        <translation>游戏列表视图</translation>
+    </message>
+    <message>
         <source>Search Settings</source>
         <comment>settings_search</comment>
         <translation>搜索设置</translation>
@@ -7555,20 +7812,6 @@ ${serial}：游戏序列号。</translation>
         <translation>确定要移除名为“%s”的BIOS吗？此操作无法撤销。</translation>
     </message>
     <message>
-        <source>Import BIOS</source>
-        <comment>setup_wizard_bios_title</comment>
-        <translation>导入BIOS</translation>
-    </message>
-    <message>
-        <source>A PS1 or PS2 BIOS image is required to play games and is not optional.
-        This image should be dumped from your own console, using tools such as Caetla or Unirom. There are plenty of
-        guides available online on how to dump your console&apos;s BIOS.</source>
-        <comment>setup_wizard_bios_message</comment>
-        <translation>运行游戏必须使用PS1或PS2的BIOS镜像。
-        此镜像应使用Caetla或Unirom等工具从您自己的游戏机中转储。网上有许多
-        指南介绍如何转储游戏机的BIOS。</translation>
-    </message>
-    <message>
         <source>Console</source>
         <comment>settings_tab_console</comment>
         <translation>游戏机</translation>
@@ -7602,16 +7845,6 @@ ${serial}：游戏序列号。</translation>
         <source>Theme, fonts, messages and statistics overlays</source>
         <comment>settings_tab_osd_summary</comment>
         <translation>主题、字体、消息和统计信息叠加层</translation>
-    </message>
-    <message>
-        <source>Region, CPU and CD-ROM</source>
-        <comment>settings_tab_console_summary</comment>
-        <translation>地区、CPU 和 CD-ROM</translation>
-    </message>
-    <message>
-        <source>Speed, latency, rewind and save states</source>
-        <comment>settings_tab_emulation_summary</comment>
-        <translation>速度、延迟、倒带和即时档案</translation>
     </message>
     <message>
         <source>Volume and sound output configuration</source>
@@ -7857,11 +8090,6 @@ Would you like to import one now?</source>
         <translation>在3D游戏中将视野从4:3增加到所选的显示宽高比。</translation>
     </message>
     <message>
-        <source>Force 4:3 For FMVs</source>
-        <comment>settings_force_4_3_for_24_bit</comment>
-        <translation>FMV强制4:3</translation>
-    </message>
-    <message>
         <source>Switches back to 4:3 display aspect ratio when displaying 24-bit content, usually FMVs.</source>
         <comment>settings_summary_force_4_3_for_24_bit</comment>
         <translation>当显示24位内容 (通常是FMV) 时，切换回4:3显示宽高比。</translation>
@@ -7980,6 +8208,11 @@ Would you like to import one now?</source>
         <source>Loads all replacement texture to RAM, reducing stuttering at runtime.</source>
         <comment>settings_summary_preload_textures</comment>
         <translation>将全部替换纹理加载到内存，减少运行时的卡顿。</translation>
+    </message>
+    <message>
+        <source>This will restore all texture replacement settings on this page to their defaults. Do you want to continue?</source>
+        <comment>settings_texture_replacement_restore_defaults_message</comment>
+        <translation>此页面上的所有纹理替换设置都将恢复为默认值。是否继续？</translation>
     </message>
     <message>
         <source>Screenshots</source>
@@ -8155,6 +8388,16 @@ Would you like to import one now?</source>
         <translation>记录BIOS对printf()的调用。并非全部游戏都包含调试消息。</translation>
     </message>
     <message>
+        <source>SPU Immediate Key On/Off</source>
+        <comment>settings_spu_immediate_key_on_off</comment>
+        <translation>SPU 声部即时启停</translation>
+    </message>
+    <message>
+        <source>Starts and stops voices as soon as the game requests it, instead of on the next audio sample. Can fix missing or stuck sounds when overclocking, but may break sound in other games.</source>
+        <comment>settings_summary_spu_immediate_key_on_off</comment>
+        <translation>游戏发出请求后立即启动或停止声部，不必等到下一个音频采样。超频时，这可修复声音缺失或持续播放不停的问题，但可能导致其他游戏的声音异常。</translation>
+    </message>
+    <message>
         <source>Performance enhancement - jumps directly between blocks instead of returning to the dispatcher.</source>
         <comment>settings_summary_recompiler_block_linking</comment>
         <translation>性能增强——直接在代码块之间跳转，而不是返回调度器。</translation>
@@ -8188,6 +8431,16 @@ Would you like to import one now?</source>
         <source>Always copies through the shadow texture. Will reduce performance.</source>
         <comment>settings_summary_disable_texture_copy_to_self</comment>
         <translation>始终通过影子纹理进行复制。会降低性能。</translation>
+    </message>
+    <message>
+        <source>Apply Patches Without Restart</source>
+        <comment>settings_apply_patches_without_restart</comment>
+        <translation>无需重启即可应用补丁</translation>
+    </message>
+    <message>
+        <source>Enables and disables patches that require a restart immediately. Intended for testing patches, and may crash games. Patches that need more memory than the system started with will still wait for a restart.</source>
+        <comment>settings_summary_apply_patches_without_restart</comment>
+        <translation>立即启用或停用通常需要重启才能生效的补丁。此选项用于测试补丁，可能导致游戏崩溃。若补丁所需内存超过系统启动时的内存，仍需重启才能生效。</translation>
     </message>
     <message>
         <source>Uses perspective-correct interpolation for colors, which can improve visuals in some games.</source>
@@ -8633,11 +8886,6 @@ Would you like to import one now?</source>
         <source>Time Stretching</source>
         <comment>settings_category_time_stretching</comment>
         <translation>时间拉伸</translation>
-    </message>
-    <message>
-        <source>None</source>
-        <comment>controller_type_none</comment>
-        <translation>无</translation>
     </message>
     <message>
         <source>Fast Forward</source>
@@ -9713,6 +9961,10 @@ Your dump may be corrupted, or the physical disc is scratched.</source>
     <message>
         <source>Screenshot Size:</source>
         <translation>屏幕截图大小:</translation>
+    </message>
+    <message>
+        <source>Screenshot Format:</source>
+        <translation>截图格式：</translation>
     </message>
     <message>
         <source>Quality:</source>
@@ -12742,6 +12994,10 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>禁用</translation>
     </message>
     <message>
+        <source> Frames</source>
+        <translation> 帧</translation>
+    </message>
+    <message>
         <source>Turbo Speed</source>
         <translation>涡轮速度</translation>
     </message>
@@ -12840,14 +13096,6 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>倒带未启用。请注意，启用倒带可能会显著增加系统需求。</translation>
     </message>
     <message>
-        <source>10 Frames</source>
-        <translation>10帧</translation>
-    </message>
-    <message>
-        <source>6 Frames</source>
-        <translation>6帧</translation>
-    </message>
-    <message>
         <source>Normal Speed:</source>
         <translation>正常速度:</translation>
     </message>
@@ -12884,40 +13132,12 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>倒带</translation>
     </message>
     <message>
-        <source>7 Frames</source>
-        <translation>7帧</translation>
-    </message>
-    <message>
-        <source>8 Frames</source>
-        <translation>8帧</translation>
-    </message>
-    <message>
-        <source>9 Frames</source>
-        <translation>9帧</translation>
-    </message>
-    <message>
         <source>Enable for Analog Input</source>
         <translation>对模拟输入启用</translation>
     </message>
     <message>
-        <source>2 Frames</source>
-        <translation>2帧</translation>
-    </message>
-    <message>
         <source> MB</source>
         <translation> MB</translation>
-    </message>
-    <message>
-        <source>3 Frames</source>
-        <translation>3帧</translation>
-    </message>
-    <message>
-        <source>4 Frames</source>
-        <translation>4帧</translation>
-    </message>
-    <message>
-        <source>5 Frames</source>
-        <translation>5帧</translation>
     </message>
     <message>
         <source>Enable Rewinding</source>
@@ -14692,10 +14912,6 @@ Error was:</source>
         <translation>启用快速启动</translation>
     </message>
     <message>
-        <source>1 Frame</source>
-        <translation>1帧</translation>
-    </message>
-    <message>
         <source>Enable SDL Input Source</source>
         <translation>启用SDL输入源</translation>
     </message>
@@ -14874,42 +15090,6 @@ Error was:</source>
     <message>
         <source>Overlays or replaces normal triangle drawing with a wireframe/line view.</source>
         <translation>用线框/线视图覆盖或替换常规三角形绘图。</translation>
-    </message>
-    <message>
-        <source>10 Frames</source>
-        <translation>10帧</translation>
-    </message>
-    <message>
-        <source>6 Frames</source>
-        <translation>6帧</translation>
-    </message>
-    <message>
-        <source>7 Frames</source>
-        <translation>7帧</translation>
-    </message>
-    <message>
-        <source>8 Frames</source>
-        <translation>8帧</translation>
-    </message>
-    <message>
-        <source>9 Frames</source>
-        <translation>9帧</translation>
-    </message>
-    <message>
-        <source>2 Frames</source>
-        <translation>2帧</translation>
-    </message>
-    <message>
-        <source>3 Frames</source>
-        <translation>3帧</translation>
-    </message>
-    <message>
-        <source>4 Frames</source>
-        <translation>4帧</translation>
-    </message>
-    <message>
-        <source>5 Frames</source>
-        <translation>5帧</translation>
     </message>
     <message>
         <source>Game title copied to clipboard.</source>
@@ -15524,10 +15704,6 @@ Error was:</source>
         <translation>启用重新编译器块链接</translation>
     </message>
     <message>
-        <source>Shows a visual history of frame times in the upper-left corner of the display.</source>
-        <translation>在显示左上角显示帧时间的可视历史记录。</translation>
-    </message>
-    <message>
         <source>Shows the current rendering resolution of the system in the top-right corner of the display.</source>
         <translation>在显示右上角显示系统的当前渲染分辨率。</translation>
     </message>
@@ -15732,6 +15908,18 @@ Error was:</source>
         <translation>对上传到帧缓冲的数据应用所选的精灵纹理过滤器。这可以平滑某些游戏中的背景，同时保持纹理数据和24位视频不变。</translation>
     </message>
     <message>
+        <source>Apply Patches Without Restart</source>
+        <translation>无需重启即可应用补丁</translation>
+    </message>
+    <message>
+        <source>Auto-Enable Patches</source>
+        <translation>自动启用补丁</translation>
+    </message>
+    <message>
+        <source>Automatically enables game patches made for enhancements such as PGXP and widescreen rendering, when available and the enhancement is in use.</source>
+        <translation>使用 PGXP 或宽屏渲染等增强功能时，若有对应的游戏补丁，则自动启用该补丁。</translation>
+    </message>
+    <message>
         <source>BIOS &apos;{}&apos; installed as &apos;{}&apos;.</source>
         <translation>BIOS“{}”已安装为“{}”。</translation>
     </message>
@@ -15840,6 +16028,10 @@ Error was:</source>
         <translation>转储已经加载替换的纹理。</translation>
     </message>
     <message>
+        <source>Emulates the console GPU&apos;s texture cache in the software renderer. Fixes games which sample the framebuffer while drawing to it, but reduces performance.</source>
+        <translation>在软件渲染器中模拟主机 GPU 的纹理缓存。如果游戏在向帧缓冲区绘制时也从中采样，此设置可修复画面问题，但会降低性能。</translation>
+    </message>
+    <message>
         <source>Enable Global Save States</source>
         <translation>启用全局即时存档</translation>
     </message>
@@ -15866,6 +16058,10 @@ Error was:</source>
     <message>
         <source>Enable/Disable the Player LED on DualSense controllers.</source>
         <translation>启用/禁用DualSense控制器上的玩家指示灯。</translation>
+    </message>
+    <message>
+        <source>Enables and disables patches that require a restart immediately. Intended for testing patches, and may crash games. Patches that need more memory than the system started with will still wait for a restart.</source>
+        <translation>立即启用或停用通常需要重启才能生效的补丁。此选项用于测试补丁，可能导致游戏崩溃。若补丁所需内存超过系统启动时的内存，仍需重启才能生效。</translation>
     </message>
     <message>
         <source>Enables caching of guest textures, required for texture replacement.</source>
@@ -16732,6 +16928,10 @@ Please check your username and password, and try again.</source>
         <translation>显示您当前正在玩的游戏并将它们作为您在Discord的个人资料的一部分。</translation>
     </message>
     <message>
+        <source>Shows the history of frame rendering times as a graph in the top-right corner of the display.</source>
+        <translation>在屏幕右上角以图表显示各帧的历史渲染耗时。</translation>
+    </message>
+    <message>
         <source>Shows the host&apos;s CPU usage of each system thread in the top-right corner of the display.</source>
         <translation>在显示右上角显示本机各系统线程的CPU占用率。</translation>
     </message>
@@ -16770,6 +16970,10 @@ Please check your username and password, and try again.</source>
     <message>
         <source>Smooths out the blockiness of magnified textures on 2D objects.</source>
         <translation>平滑2D物体上放大纹理的块状。</translation>
+    </message>
+    <message>
+        <source>Software Renderer Texture Cache</source>
+        <translation>软件渲染器纹理缓存</translation>
     </message>
     <message>
         <source>Sort Alphabetically</source>
@@ -17326,6 +17530,13 @@ Do you want to {1} anyway?</source>
         </translation>
     </message>
     <message numerus="yes">
+        <source>%n Frames</source>
+        <comment>Runahead frame count</comment>
+        <translation>
+            <numerusform>%n帧</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
         <source>%n button(s)</source>
         <translation>
             <numerusform>%n 个按键</numerusform>
@@ -17737,6 +17948,10 @@ Do you want to enable cheats now?</source>
         <translation>此游戏没有可用的金手指。</translation>
     </message>
     <message>
+        <source>No matching cheats found. Clear the search box to show all cheats.</source>
+        <translation>没有找到匹配的作弊码。清空搜索框即可显示所有作弊码。</translation>
+    </message>
+    <message>
         <source>PCSXR Cheat Files (*.cht);;All Files (*.*)</source>
         <translation>PCSXR金手指文件 (*.cht);;全部文件 (*.*)</translation>
     </message>
@@ -17987,6 +18202,11 @@ Are you sure you want to continue?</source>
         <translation>游戏启动时重置SPU</translation>
     </message>
     <message>
+        <source>Force Software Texture Cache</source>
+        <comment>GameDatabase::Trait</comment>
+        <translation>强制启用软件渲染器纹理缓存</translation>
+    </message>
+    <message>
         <source>Fast boot disabled.</source>
         <translation>快速启动已禁用。</translation>
     </message>
@@ -18013,6 +18233,32 @@ Are you sure you want to continue?</source>
     <message>
         <source>Link Cable Maximum Latency</source>
         <translation>联机线最大延迟</translation>
+    </message>
+    <message>
+        <source>Data track mismatch, the image may be modified or damaged.</source>
+        <translation>数据轨不匹配，镜像可能已被修改或损坏。</translation>
+    </message>
+    <message numerus="yes">
+        <source>Data track matches, %n audio tracks have the wrong length</source>
+        <comment>Image verification</comment>
+        <translation>
+            <numerusform>数据轨匹配，有 %n 条音轨的长度不正确</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Data track matches, %n audio tracks differ (usually harmless)</source>
+        <comment>Image verification</comment>
+        <translation>
+            <numerusform>数据轨匹配，有 %n 条音轨不匹配（通常不影响游戏）</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>All tracks match a known dump</source>
+        <translation>所有轨道均与已知的光盘镜像匹配</translation>
+    </message>
+    <message>
+        <source>Data track does not match any known dump, the image may be modified or damaged.</source>
+        <translation>数据轨与任何已知的光盘镜像均不匹配，镜像可能已被修改或损坏。</translation>
     </message>
     <message>
         <source>Track Count Mismatch: Disc {} vs Database {}</source>
@@ -18273,10 +18519,6 @@ Are you sure you want to continue?</source>
     <message>
         <source>Revision: {}</source>
         <translation>修订版: {}</translation>
-    </message>
-    <message>
-        <source>No known dump found that matches this hash.</source>
-        <translation>未找到与此哈希值匹配的已知转储。</translation>
     </message>
     <message>
         <source>Serial Mismatch: Disc {} vs Hash {}</source>
@@ -18752,6 +18994,22 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>启用后会立即启动和停止 SPU 声部，可修复超频时声音缺失的问题。</translation>
     </message>
     <message>
+        <source>Draws Oversized Polygons</source>
+        <translation>绘制超大多边形</translation>
+    </message>
+    <message>
+        <source>Draws polygons which are too large for the console&apos;s GPU when enabled, which can fill in missing walls or floors near the camera.</source>
+        <translation>启用后会绘制超出主机 GPU 尺寸限制的多边形，可以修补摄像机附近缺失的墙面或地面。</translation>
+    </message>
+    <message>
+        <source>Enables CD-ROM Read Speedup</source>
+        <translation>启用 CD-ROM 读取加速</translation>
+    </message>
+    <message>
+        <source>Uses maximum CD-ROM read speedup when enabled, unless you have selected a specific speed.</source>
+        <translation>启用后会使用最高的 CD-ROM 读取加速倍率，除非你已选择特定速度。</translation>
+    </message>
+    <message>
         <source>Only one of these patches can be enabled at a time. Enabling this patch disables the others.</source>
         <translation>这些补丁一次只能启用一个。启用此补丁会禁用其他补丁。</translation>
     </message>
@@ -19014,6 +19272,14 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <source>Hash Calculation Failed</source>
         <translation>哈希计算失败</translation>
+    </message>
+    <message>
+        <source>This track could not be checked, because the first track does not match a known dump.</source>
+        <translation>第一条轨道与任何已知的光盘镜像均不匹配，无法校验这条轨道。</translation>
+    </message>
+    <message>
+        <source>This audio track does not match the known dump. This is common, and usually caused by the disc drive&apos;s read offset when the disc was dumped. It is unlikely to affect gameplay, but a bad dump cannot be ruled out.</source>
+        <translation>这条音轨与已知的光盘镜像不匹配。这种情况很常见，通常是制作镜像时光驱的读取偏移所致。一般不会影响游戏，但也不能排除镜像制作有误的可能。</translation>
     </message>
     <message>
         <source>Search on redump.info</source>
@@ -19403,6 +19669,10 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>帧中扫描输出</translation>
     </message>
     <message>
+        <source>Software Renderer Texture Cache</source>
+        <translation>软件渲染器纹理缓存</translation>
+    </message>
+    <message>
         <source>Reset Geometry Tolerance</source>
         <translation>重置几何容差</translation>
     </message>
@@ -19773,6 +20043,10 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <source>Smooths blocky colour transitions in 24-bit content while preserving sharp outlines.</source>
         <translation>平滑 24 位内容中呈块状的颜色过渡，同时保持轮廓清晰。</translation>
+    </message>
+    <message>
+        <source>Emulates the console GPU&apos;s texture cache in the software renderer. Fixes games which sample the framebuffer while drawing to it, but reduces performance.</source>
+        <translation>在软件渲染器中模拟主机 GPU 的纹理缓存。如果游戏在向帧缓冲区绘制时也从中采样，此设置可修复画面问题，但会降低性能。</translation>
     </message>
     <message>
         <source>Samples 16-bit direct-color textures at native resolution when upscaling. This can fix filtering of FMVs/backgrounds in some games, but may reduce the quality of render-to-texture effects.</source>
@@ -23785,6 +24059,30 @@ Error: {1}</source>
         <translation>共用记忆卡路径:</translation>
     </message>
     <message>
+        <source>New Card...</source>
+        <translation>新建记忆卡…</translation>
+    </message>
+    <message>
+        <source>Edit Card...</source>
+        <translation>编辑记忆卡…</translation>
+    </message>
+    <message>
+        <source>Reset to Default</source>
+        <translation>重置为默认值</translation>
+    </message>
+    <message>
+        <source>Select path to new memory card image</source>
+        <translation>选择新记忆卡镜像的保存路径</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>错误</translation>
+    </message>
+    <message>
+        <source>Failed to create memory card &apos;%1&apos;: %2</source>
+        <translation>无法创建记忆卡'%1': %2</translation>
+    </message>
+    <message>
         <source>The memory card editor enables you to move saves between cards, as well as import cards of other formats.</source>
         <translation>记忆卡编辑器使您能够在记忆卡之间移动存档，以及导入其他格式的记忆卡。</translation>
     </message>
@@ -24441,16 +24739,91 @@ Error: {1}</source>
         <translation>大电机振动偏移量</translation>
     </message>
     <message>
-        <source>Sets the bias value for the large vibration motor. If vibration in some games is too weak or not functioning, try increasing this value. Negative values will decrease the intensity of vibration.</source>
-        <translation>设置大振动电机的偏移量值。如果在某些游戏中振动太弱或不起作用，请尝试增加此值。负值将降低振动强度。</translation>
-    </message>
-    <message>
         <source>Small Motor Vibration Bias</source>
         <translation>小电机振动偏移量</translation>
     </message>
+</context>
+<context>
+    <name>NeGconRumble</name>
+    <message>
+        <source>Disable Simultaneous Opposing Cardinal Directions</source>
+        <translation>禁止同时输入相反方向</translation>
+    </message>
+    <message>
+        <source>Prevents concurrent left/right or up/down inputs from being presented to the game.</source>
+        <translation>防止在同时按下左和右或上和下时，将相反方向的输入发送给游戏。</translation>
+    </message>
+    <message>
+        <source>Sets deadzone for steering axis.</source>
+        <translation>设置转向轴的死区。</translation>
+    </message>
+    <message>
+        <source>Sets saturation for steering axis.</source>
+        <translation>设置转向轴的饱和度。</translation>
+    </message>
+    <message>
+        <source>Sets linearity for steering axis.</source>
+        <translation>设置转向轴的线性度。</translation>
+    </message>
+    <message>
+        <source>Sets scaling for steering axis.</source>
+        <translation>设置转向轴的缩放。</translation>
+    </message>
+    <message>
+        <source>Sets deadzone for button I.</source>
+        <translation>设置按钮I的死区。</translation>
+    </message>
+    <message>
+        <source>Sets saturation for button I.</source>
+        <translation>设置按钮I的饱和度。</translation>
+    </message>
+    <message>
+        <source>Sets linearity for button I.</source>
+        <translation>设置按钮I的线性度。</translation>
+    </message>
+    <message>
+        <source>Sets scaling for button I.</source>
+        <translation>设置按钮I的缩放。</translation>
+    </message>
+    <message>
+        <source>Sets deadzone for button II.</source>
+        <translation>设置按钮II的死区。</translation>
+    </message>
+    <message>
+        <source>Sets saturation for button II.</source>
+        <translation>设置按钮II的饱和度。</translation>
+    </message>
+    <message>
+        <source>Sets linearity for button II.</source>
+        <translation>设置按钮II的线性度。</translation>
+    </message>
+    <message>
+        <source>Sets scaling for button II.</source>
+        <translation>设置按钮II的缩放。</translation>
+    </message>
+    <message>
+        <source>Sets deadzone for left trigger.</source>
+        <translation>设置左触发器的死区。</translation>
+    </message>
+    <message>
+        <source>Sets saturation for left trigger.</source>
+        <translation>设置左触发器的饱和度。</translation>
+    </message>
+    <message>
+        <source>Sets linearity for left trigger.</source>
+        <translation>设置左触发器的线性度。</translation>
+    </message>
+    <message>
+        <source>Sets scaling for left trigger.</source>
+        <translation>设置左触发器的缩放。</translation>
+    </message>
+    <message>
+        <source>Sets the bias value for the large vibration motor. If vibration in some games is too weak or not functioning, try increasing this value. Negative values will decrease the intensity of vibration.</source>
+        <translation>设置大型振动电机的偏移量。如果在某些游戏中振动太弱或没有振动，请尝试增大此值。负值会降低振动强度。</translation>
+    </message>
     <message>
         <source>Sets the bias value for the small vibration motor. If vibration in some games is too weak or not functioning, try increasing this value. Negative values will decrease the intensity of vibration.</source>
-        <translation>设置小振动电机的偏移量值。如果在某些游戏中振动太弱或不起作用，请尝试增加此值。负值将降低振动强度。</translation>
+        <translation>设置小型振动电机的偏移量。如果在某些游戏中振动太弱或没有振动，请尝试增大此值。负值会降低振动强度。</translation>
     </message>
 </context>
 <context>
@@ -25387,7 +25760,7 @@ The shortcut will be created at:
         <translation>不再询问</translation>
     </message>
     <message>
-        <source>Failed to create launcher shortcut shortcut:
+        <source>Failed to create launcher shortcut:
 %1</source>
         <translation>无法创建启动器快捷方式：
 %1</translation>
@@ -25512,6 +25885,12 @@ Would you like to update the shortcut to point to the current location?</source>
     <message>
         <source>Could not read %1.</source>
         <translation>无法读取 %1。</translation>
+    </message>
+    <message>
+        <source>%1 already exists.
+Do you want to replace it?</source>
+        <translation>%1 已存在。
+是否替换？</translation>
     </message>
 </context>
 <context>
@@ -28177,6 +28556,10 @@ You must save to a memory card and reset the game to clear any effects.</source>
         <translation>顶点光照已启用。</translation>
     </message>
     <message>
+        <source>Drawing of oversized polygons disabled.</source>
+        <translation>已禁用超大多边形绘制。</translation>
+    </message>
+    <message>
         <source>Downsampling disabled.</source>
         <translation>下采样已禁用。</translation>
     </message>
@@ -28199,6 +28582,10 @@ You must save to a memory card and reset the game to clear any effects.</source>
     <message>
         <source>Texture modulation cropping disabled.</source>
         <translation>纹理调制裁剪已禁用。</translation>
+    </message>
+    <message>
+        <source>Software renderer texture cache disabled.</source>
+        <translation>已禁用软件渲染器纹理缓存。</translation>
     </message>
     <message>
         <source>GPU texture cache disabled.</source>

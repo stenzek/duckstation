@@ -1075,6 +1075,14 @@ Oxunmayan mesajlar: {}</translation>
         <translation>Jurnal faylında vaxt damğaları</translation>
     </message>
     <message>
+        <source>UI Scale:</source>
+        <translation>İnterfeys miqyası:</translation>
+    </message>
+    <message>
+        <source>Reset UI Scale</source>
+        <translation>İnterfeys miqyasını sıfırla</translation>
+    </message>
+    <message>
         <source>Show Debug Menu</source>
         <translation>Sazlama menyusunu göstər</translation>
     </message>
@@ -1093,6 +1101,10 @@ Oxunmayan mesajlar: {}</translation>
     <message>
         <source>SPU Immediate Key On/Off</source>
         <translation>SPU səs kanallarının dərhal başladılması və dayandırılması</translation>
+    </message>
+    <message>
+        <source>Apply Patches Without Restart</source>
+        <translation>Oyunu yenidən başlatmadan yamaları tətbiq et</translation>
     </message>
     <message>
         <source>CD-ROM Emulation</source>
@@ -1135,8 +1147,24 @@ Oxunmayan mesajlar: {}</translation>
         <translation>PGXP və geniş ekran işlənişi kimi təkmilləşdirmələr istifadə olunursa və onlara uyğun oyun yamaları varsa, həmin yamaları avtomatik aktivləşdirir.</translation>
     </message>
     <message>
+        <source>Enables and disables patches that require a restart immediately. Intended for testing patches, and may crash games. Patches that need more memory than the system started with will still wait for a restart.</source>
+        <translation>Normalda oyunun yenidən başladılmasını tələb edən yamaları dərhal aktivləşdirir və ya söndürür. Bu seçim yamaları sınaqdan keçirmək üçündür və oyunların çökməsinə səbəb ola bilər. Sistem başladıqda ayrılmış yaddaşdan daha çox yaddaş tələb edən yamalar yenə də oyun yenidən başladıldıqdan sonra tətbiq olunacaq.</translation>
+    </message>
+    <message>
         <source>Starts and stops voices as soon as the game requests it, instead of on the next audio sample. Can fix missing or stuck sounds when overclocking, but may break sound in other games.</source>
         <translation>Növbəti səs nümunəsini gözləmədən, oyun tələb edən kimi səs kanallarını başladır və dayandırır. Tezlik artırıldıqda səslərin eşidilməməsi və ya kəsilmədən davam etməsi kimi problemləri aradan qaldıra bilər, amma digər oyunlarda səs problemləri yarada bilər.</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>İlkin</translation>
+    </message>
+    <message>
+        <source>UI Scale</source>
+        <translation>İnterfeys miqyası</translation>
+    </message>
+    <message>
+        <source>Changes the size of the interface, on top of the scaling already applied by your system.</source>
+        <translation>Sistemin tətbiq etdiyi miqyasın üzərinə əlavə miqyas əmsalı tətbiq etməklə interfeysin ölçüsünü dəyişir.</translation>
     </message>
     <message>
         <source>%1x</source>
@@ -2231,11 +2259,6 @@ DuckStation silinərsə, bu fayllar da silinəcək.</translation>
         <translation>Gecikmə Yönətimi</translation>
     </message>
     <message>
-        <source>Configuration</source>
-        <comment>settings_category_audio_configuration</comment>
-        <translation>Quruluşlandırma</translation>
-    </message>
-    <message>
         <source>Volume Control</source>
         <comment>settings_category_audio_volume</comment>
         <translation>Səs Ucalığı Yönətimi</translation>
@@ -2254,11 +2277,6 @@ DuckStation silinərsə, bu fayllar da silinəcək.</translation>
         <source>Debug Settings</source>
         <comment>settings_category_debug</comment>
         <translation>Sazlama quruluşları</translation>
-    </message>
-    <message>
-        <source>On-Screen Display</source>
-        <comment>settings_category_osd</comment>
-        <translation>Ekran-Üstü Görüntü</translation>
     </message>
     <message>
         <source>Speed Control</source>
@@ -2289,11 +2307,6 @@ DuckStation silinərsə, bu fayllar da silinəcək.</translation>
         <source>Notifications</source>
         <comment>settings_category_achievement_notifications</comment>
         <translation>Bildirişlər</translation>
-    </message>
-    <message>
-        <source>Overlays</source>
-        <comment>settings_category_achievement_overlays</comment>
-        <translation>Qaplamalar</translation>
     </message>
     <message>
         <source>Touchscreen Controller Opacity</source>
@@ -2889,11 +2902,6 @@ DuckStation silinərsə, bu fayllar da silinəcək.</translation>
         <translation>Geriyə Çək</translation>
     </message>
     <message>
-        <source>Save States</source>
-        <comment>settings_category_save_states</comment>
-        <translation>Durum Qorunuşları</translation>
-    </message>
-    <message>
         <source>Enable Rewinding</source>
         <comment>settings_rewind_enable</comment>
         <translation>Geri Çəkilişi Qoş</translation>
@@ -3297,16 +3305,6 @@ DuckStation silinərsə, bu fayllar da silinəcək.</translation>
         <translation>DuckStation-a xoş gəlmisiniz!</translation>
     </message>
     <message>
-        <source>Please choose a theme and language, then tap Next to get started.</source>
-        <comment>setup_wizard_welcome_second_paragraph</comment>
-        <translation>Tema və dil seçin, sonra başlamaq üçün «Sonrakı» düyməsinə toxunun.</translation>
-    </message>
-    <message>
-        <source>Connect a controller and use automatic mapping for either player. Detailed bindings can be changed later in Input Settings.</source>
-        <comment>setup_wizard_input_setup_message</comment>
-        <translation>Yönəldən qoşun və oyunçulardan biri üçün avtomatik bağlamadan istifadə edin. Ayrı-ayrı bağlanışları sonra Yönəldən Quruluşlarında dəyişə bilərsiniz.</translation>
-    </message>
-    <message>
         <source>Mapped Device</source>
         <comment>setup_wizard_mapped_device</comment>
         <translation>Bağlanmış Qurğu</translation>
@@ -3339,11 +3337,6 @@ Are you sure you wish to continue without selecting a BIOS image?</source>
         <translation>BIOS görüntüsü tapılmadı. DuckStation BIOS görüntüsü olmadan oyunları İŞƏ SALA BİLMƏYƏCƏK.
 
 BIOS görüntüsü seçmədən davam etmək istədiyinizə əminsiniz?</translation>
-    </message>
-    <message>
-        <source>View Selection</source>
-        <comment>setup_wizard_view_title</comment>
-        <translation>Görünüş Seçimi</translation>
     </message>
     <message>
         <source>List View</source>
@@ -3403,11 +3396,6 @@ BIOS görüntüsü seçmədən davam etmək istədiyinizə əminsiniz?</translat
         <source>Hides touch controls after the specified time. A delay of zero will not hide the controls.</source>
         <comment>settings_summary_touchscreen_auto_hide_time</comment>
         <translation>Göstərilən müddətdən sonra toxunma düymələrini gizlədir. Gecikmə sıfır olarsa, düymələr gizlənməz.</translation>
-    </message>
-    <message>
-        <source>Advanced Settings</source>
-        <comment>settings_advanced</comment>
-        <translation>Gəlişmiş Quruluşlar</translation>
     </message>
     <message>
         <source>Disable All</source>
@@ -3552,6 +3540,21 @@ Toxunma ekranı yönəldəninin düzümü də çevrilib. Yeni yönəldənin düz
         <source>Stops games from timing out while waiting for vertical blank when overclocking.</source>
         <comment>settings_summary_idle_timeout_scale</comment>
         <translation>Takt tezliyi artırıldıqda oyunların şaquli boşluq intervalını gözləyərkən vaxt həddini aşmasının qarşısını alır.</translation>
+    </message>
+    <message>
+        <source>Keeps BIOS images where file managers can access them.</source>
+        <comment>bios_use_local_storage_summary</comment>
+        <translation>BIOS görüntülərini fayl menecerlərinin daxil ola bildiyi yerdə saxlayır.</translation>
+    </message>
+    <message>
+        <source>BIOS Folder Location</source>
+        <comment>bios_folder_location</comment>
+        <translation>BIOS qovluğunun yeri</translation>
+    </message>
+    <message>
+        <source>Use 4:3 For FMVs</source>
+        <comment>settings_force_4_3_for_24_bit</comment>
+        <translation>Video səhnələrində 4:3 nisbətindən istifadə et</translation>
     </message>
     <message>
         <source>Enable Recompiler Idle Loop Fast Forward</source>
@@ -4129,6 +4132,16 @@ Toxunma ekranı yönəldəninin düzümü də çevrilib. Yeni yönəldənin düz
         <translation>Qrafikanı çəkmək üçün ikinci axından istifadə edir. Sürəti xeyli artırır və təhlükəsiz istifadə edilə bilər.</translation>
     </message>
     <message>
+        <source>Software Renderer Texture Cache</source>
+        <comment>settings_sw_texture_cache</comment>
+        <translation>Proqram işlənişçisinin tekstura önyaddaşı</translation>
+    </message>
+    <message>
+        <source>Emulates the console GPU&apos;s texture cache in the software renderer. Fixes games which sample the framebuffer while drawing to it, but reduces performance.</source>
+        <comment>settings_summary_sw_texture_cache</comment>
+        <translation>Konsolun qrafik prosessorunun tekstura önyaddaşını proqram işlənişçisində emulyasiya edir. Kadr buferinə çəkərkən həmin buferdən nümunə götürən oyunlarda problemləri aradan qaldırır, lakin performansı azaldır.</translation>
+    </message>
+    <message>
         <source>OSD Theme</source>
         <comment>settings_fullscreen_ui_theme</comment>
         <translation>EÜG Teması</translation>
@@ -4234,6 +4247,11 @@ Toxunma ekranı yönəldəninin düzümü də çevrilib. Yeni yönəldənin düz
         <translation>%s faylını silmək istədiyinizə əminsiniz? Bu əməliyyatı geri qaytarmaq olmaz.</translation>
     </message>
     <message>
+        <source>Audio Output</source>
+        <comment>settings_category_audio_configuration</comment>
+        <translation>Səs çıxışı</translation>
+    </message>
+    <message>
         <source>Surround Decoding</source>
         <comment>settings_category_audio_surround</comment>
         <translation>Əhatəli səsin dekodlanması</translation>
@@ -4279,6 +4297,26 @@ Toxunma ekranı yönəldəninin düzümü də çevrilib. Yeni yönəldənin düz
         <translation>Tor görünüşündə hər oyunun adını üz qabığının altında göstərir.</translation>
     </message>
     <message>
+        <source>Grid Columns (Portrait)</source>
+        <comment>settings_grid_columns_portrait</comment>
+        <translation>Şəbəkə sütunları (şaquli)</translation>
+    </message>
+    <message>
+        <source>Sets how many covers fit across the grid view in portrait. Pinching the grid also changes this.</source>
+        <comment>settings_summary_grid_columns_portrait</comment>
+        <translation>Şaquli görünüşdə şəbəkənin bir sırasına neçə üz qabığının sığacağını təyin edir. Şəbəkə üzərində iki barmağınızı yaxınlaşdırıb uzaqlaşdırmaqla da sayı dəyişə bilərsiniz.</translation>
+    </message>
+    <message>
+        <source>Grid Columns (Landscape)</source>
+        <comment>settings_grid_columns_landscape</comment>
+        <translation>Şəbəkə sütunları (üfüqi)</translation>
+    </message>
+    <message>
+        <source>Sets how many covers fit across the grid view in landscape. Pinching the grid also changes this.</source>
+        <comment>settings_summary_grid_columns_landscape</comment>
+        <translation>Üfüqi görünüşdə şəbəkənin bir sırasına neçə üz qabığının sığacağını təyin edir. Şəbəkə üzərində iki barmağınızı yaxınlaşdırıb uzaqlaşdırmaqla da sayı dəyişə bilərsiniz.</translation>
+    </message>
+    <message>
         <source>Show Start File Button</source>
         <comment>settings_show_start_file_button</comment>
         <translation>«Faylı Başlat» düyməsini göstər</translation>
@@ -4304,6 +4342,16 @@ Toxunma ekranı yönəldəninin düzümü də çevrilib. Yeni yönəldənin düz
         <translation>Əsas İşləniş</translation>
     </message>
     <message>
+        <source>More Settings</source>
+        <comment>settings_category_more_settings</comment>
+        <translation>Digər ayarlar</translation>
+    </message>
+    <message>
+        <source>Filtering &amp; Scaling</source>
+        <comment>settings_category_graphics_filtering</comment>
+        <translation>Süzgəcləmə və ölçəkləniş</translation>
+    </message>
+    <message>
         <source>Advanced Rendering</source>
         <comment>settings_category_graphics_advanced_rendering</comment>
         <translation>Gəlişmiş İşləniş</translation>
@@ -4312,6 +4360,11 @@ Toxunma ekranı yönəldəninin düzümü də çevrilib. Yeni yönəldənin düz
         <source>Graphics Settings</source>
         <comment>settings_category_graphics_settings</comment>
         <translation>Görüntü Quruluşları</translation>
+    </message>
+    <message>
+        <source>Indicators</source>
+        <comment>settings_category_achievement_overlays</comment>
+        <translation>Göstəricilər</translation>
     </message>
     <message>
         <source>From Game List</source>
@@ -4838,6 +4891,11 @@ Toxunma ekranı yönəldəninin düzümü də çevrilib. Yeni yönəldənin düz
         <translation>Proqram işlənişçisini aç/söndür</translation>
     </message>
     <message>
+        <source>Toggle On-Screen Display</source>
+        <comment>emulation_menu_toggle_osd</comment>
+        <translation>Ekranüstü görüntünü aç/söndür</translation>
+    </message>
+    <message>
         <source>Change Disc</source>
         <comment>emulation_menu_change_media</comment>
         <translation>Diski Dəyiş</translation>
@@ -4871,6 +4929,16 @@ Toxunma ekranı yönəldəninin düzümü də çevrilib. Yeni yönəldənin düz
         <source>Controller Settings</source>
         <comment>emulation_menu_input_settings</comment>
         <translation>Yönəldən Quruluşları</translation>
+    </message>
+    <message>
+        <source>Press to show or hide, hold to move</source>
+        <comment>emulation_menu_edit_hint_gamepad</comment>
+        <translation>Göstərmək və ya gizlətmək üçün basın, yerini dəyişmək üçün basılı saxlayın</translation>
+    </message>
+    <message>
+        <source>Save State Options</source>
+        <comment>settings_category_save_states</comment>
+        <translation>Durum qorunuşu seçimləri</translation>
     </message>
     <message>
         <source>Saves state periodically so you can rewind any mistakes while playing.</source>
@@ -5396,6 +5464,16 @@ Toxunma ekranı yönəldəninin düzümü də çevrilib. Yeni yönəldənin düz
         <translation>Sonrakı işləmləniş quruluşlarını köçür</translation>
     </message>
     <message>
+        <source>Skip</source>
+        <comment>setup_wizard_skip</comment>
+        <translation>Ötür</translation>
+    </message>
+    <message>
+        <source>%1$d of %2$d</source>
+        <comment>setup_wizard_page_format</comment>
+        <translation>%1$d / %2$d</translation>
+    </message>
+    <message>
         <source>Just a few setup steps are necessary before you can run games.</source>
         <comment>setup_wizard_welcome_first_paragraph</comment>
         <translation>Oyunları işlətmək üçün bir neçə quraşdırma addımı lazımdır.</translation>
@@ -5404,11 +5482,6 @@ Toxunma ekranı yönəldəninin düzümü də çevrilib. Yeni yönəldənin düz
         <source>Game Folders</source>
         <comment>setup_wizard_game_folders_title</comment>
         <translation>Oyun Qovluqları</translation>
-    </message>
-    <message>
-        <source>DuckStation will automatically detect games in the folders you specify here. You should add at least one folder to scan. Please do not add the top of your storage volume, otherwise scanning will take a very long time.</source>
-        <comment>setup_wizard_game_folders_message</comment>
-        <translation>DuckStation burada göstərdiyiniz qovluqlarda oyunları avtomatik aşkar edəcək. Axtarış üçün ən azı bir qovluq əlavə edin. Yaddaş qurğusunun kök qovluğunu əlavə etməyin, yoxsa axtarış çox uzun çəkəcək.</translation>
     </message>
     <message>
         <source>Controller Setup</source>
@@ -5431,20 +5504,6 @@ Toxunma ekranı yönəldəninin düzümü də çevrilib. Yeni yönəldənin düz
         <translation>Qovluq əlavə edənədək oyun siyahısı boş olacaq. Yenə də davam edilsin?</translation>
     </message>
     <message>
-        <source>Interface Selection</source>
-        <comment>setup_wizard_interface_title</comment>
-        <translation>İnterfeys Seçimi</translation>
-    </message>
-    <message>
-        <source>Choose the interface DuckStation should show when it starts. Standard Mode is designed for touchscreens, while Big Picture Mode is a fullscreen interface designed for navigation with a controller.
-
-You can change this later with the &quot;Start in Big Picture Mode&quot; option in Interface Settings.</source>
-        <comment>setup_wizard_interface_message</comment>
-        <translation>DuckStation açılanda göstəriləcək interfeysi seçin. Standart rejim toxunma ekranları üçün nəzərdə tutulub. Böyük Görüntü rejimi isə yönəldənlə idarə olunan tam ekran interfeysidir.
-
-Bunu sonra İnterfeys Quruluşlarında «Böyük Görüntü rejimində başlat» seçimi ilə dəyişə bilərsiniz.</translation>
-    </message>
-    <message>
         <source>Standard Mode</source>
         <comment>setup_wizard_standard_mode</comment>
         <translation>Standart Rejim</translation>
@@ -5458,16 +5517,6 @@ Bunu sonra İnterfeys Quruluşlarında «Böyük Görüntü rejimində başlat»
         <source>Big Picture Mode is not recommended for phones</source>
         <comment>setup_wizard_big_picture_warning_title</comment>
         <translation>Böyük Görüntü rejimi telefonlar üçün tövsiyə edilmir</translation>
-    </message>
-    <message>
-        <source>It is intended for TVs and handheld gaming devices used with a controller. It currently uses more battery than Standard Mode.</source>
-        <comment>setup_wizard_big_picture_warning_message</comment>
-        <translation>Bu rejim yönəldənlə istifadə olunan televizorlar və əl oyun cihazları üçün nəzərdə tutulub. Hazırda Standart Rejimdən daha çox batareya enerjisi sərf edir.</translation>
-    </message>
-    <message>
-        <source>Choose how games should be displayed in the main list.</source>
-        <comment>setup_wizard_view_message</comment>
-        <translation>Oyunların əsas siyahıda necə göstəriləcəyini seçin.</translation>
     </message>
     <message>
         <source>Alignment (Landscape)</source>
@@ -6028,6 +6077,21 @@ Davam etmək istədiyinizə əminsiniz?</translation>
         <translation>Boşdayanma vaxt həddinin miqyaslanmasını aktiv edir</translation>
     </message>
     <message>
+        <source>Enables Immediate Key On/Off</source>
+        <comment>patch_codes_effect_spu_immediate_key_on_off</comment>
+        <translation>Səs kanallarının dərhal başladılmasını və dayandırılmasını açır</translation>
+    </message>
+    <message>
+        <source>Draws Oversized Polygons</source>
+        <comment>patch_codes_effect_oversized_polygons</comment>
+        <translation>Ölçü həddini aşan çoxbucaqlıları çəkir</translation>
+    </message>
+    <message>
+        <source>Enables CD-ROM Read Speedup</source>
+        <comment>patch_codes_effect_cdrom_read_speedup</comment>
+        <translation>CD-ROM oxunmasının sürətləndirilməsini aktivləşdirir</translation>
+    </message>
+    <message>
         <source>Restricted in Hardcore Mode</source>
         <comment>patch_codes_effect_hardcore_restricted</comment>
         <translation>Hardkor rejimində məhdudlaşdırılıb</translation>
@@ -6208,6 +6272,26 @@ Davam etmək istədiyinizə əminsiniz?</translation>
         <translation>Oyun oxunur və yoxlanır…</translation>
     </message>
     <message>
+        <source>Audio mismatch, usually harmless</source>
+        <comment>disc_verify_item_audio_mismatch</comment>
+        <translation>Səs uyğun gəlmir, adətən problem yaratmır</translation>
+    </message>
+    <message>
+        <source>Not checked</source>
+        <comment>disc_verify_item_not_checked</comment>
+        <translation>Yoxlanılmayıb</translation>
+    </message>
+    <message>
+        <source>Some audio tracks do not match the known dump. This is common, and usually caused by the disc drive&apos;s read offset when the disc was dumped. It is unlikely to affect gameplay, but a bad dump cannot be ruled out.</source>
+        <comment>disc_verify_audio_mismatch_description</comment>
+        <translation>Bəzi səs trekləri məlum disk görüntüsünə uyğun gəlmir. Bu, tez-tez baş verir və adətən görüntü yaradılarkən disk sürücüsünün oxuma sürüşməsindən qaynaqlanır. Oyuna təsir etməsi gözlənilmir, lakin görüntünün qüsurlu olması da mümkündür.</translation>
+    </message>
+    <message>
+        <source>The remaining tracks could not be checked, because the first track does not match a known dump.</source>
+        <comment>disc_verify_not_checked_description</comment>
+        <translation>İlk trek məlum disk görüntülərindən heç birinə uyğun gəlmədiyi üçün qalan trekləri yoxlamaq mümkün olmadı.</translation>
+    </message>
+    <message>
         <source>Enable Global Save States</source>
         <comment>settings_enable_global_save_states</comment>
         <translation>Qlobal durum qorunuşlarını qoş</translation>
@@ -6216,6 +6300,11 @@ Davam etmək istədiyinizə əminsiniz?</translation>
         <source>Makes the legacy global save state slots available. These slots are independent of the current game.</source>
         <comment>settings_summary_enable_global_save_states</comment>
         <translation>Köhnə qlobal durum qorunuşu yuvalarını əlçatan edir. Bu yuvalar cari oyundan asılı deyil.</translation>
+    </message>
+    <message>
+        <source>RetroAchievements</source>
+        <comment>setup_wizard_achievements_title</comment>
+        <translation>RetroAchievements</translation>
     </message>
     <message>
         <source>Screenshot Size</source>
@@ -6886,9 +6975,113 @@ Bin formatında olan çoxcığırlı oyunları başlatmaq üçün cığır cədv
         <translation>Oyun CD-ROM-u dayandırdıqda avtomatik olaraq oyunun növbəti diskinə keçir. Bütün oyunlarda işləmir.</translation>
     </message>
     <message>
+        <source>BIOS Image</source>
+        <comment>setup_wizard_bios_title</comment>
+        <translation>BIOS görüntüsü</translation>
+    </message>
+    <message>
+        <source>DuckStation requires a PS1 or PS2 BIOS in order to run.
+
+For legal reasons, you must obtain it from an actual console that you own. Use Caetla, Unirom or another utility to create an image of your console&apos;s BIOS, then install it here.</source>
+        <comment>setup_wizard_bios_message</comment>
+        <translation>DuckStation-un işləməsi üçün PS1 və ya PS2 BIOS-u tələb olunur.
+
+Hüquqi səbəblərə görə BIOS-u özünüzə məxsus fiziki konsoldan əldə etməlisiniz. Caetla, Unirom və ya başqa bir vasitə ilə konsolunuzun BIOS görüntüsünü yaradıb burada quraşdırın.</translation>
+    </message>
+    <message>
+        <source>Icons, grid columns and titles</source>
+        <comment>settings_tab_game_list_summary</comment>
+        <translation>Nişanlar, şəbəkə sütunları və başlıqlar</translation>
+    </message>
+    <message>
+        <source>Message Options</source>
+        <comment>settings_tab_message_options</comment>
+        <translation>Mesaj seçimləri</translation>
+    </message>
+    <message>
+        <source>Animation, location and durations</source>
+        <comment>settings_tab_message_options_summary</comment>
+        <translation>Animasiya, mövqe və göstərilmə müddətləri</translation>
+    </message>
+    <message>
+        <source>Boot, CPU and CD-ROM</source>
+        <comment>settings_tab_console_summary</comment>
+        <translation>Başlatma, prosessor və CD-ROM</translation>
+    </message>
+    <message>
+        <source>Console Hardware</source>
+        <comment>settings_tab_console_hardware</comment>
+        <translation>Konsolun avadanlığı</translation>
+    </message>
+    <message>
+        <source>Region, frame rate, RAM and VRAM</source>
+        <comment>settings_tab_console_hardware_summary</comment>
+        <translation>Bölgə, kadr tezliyi, RAM və VRAM</translation>
+    </message>
+    <message>
+        <source>Speed, latency, rewind and runahead</source>
+        <comment>settings_tab_emulation_summary</comment>
+        <translation>Sürət, gecikmə, geri sarma və önə atlayış (Runahead)</translation>
+    </message>
+    <message>
+        <source>Compression and backups</source>
+        <comment>settings_tab_save_states_summary</comment>
+        <translation>Sıxılma və ehtiyat nüsxələr</translation>
+    </message>
+    <message>
         <source>Renderer, resolution, display and screenshots</source>
         <comment>settings_tab_graphics_summary</comment>
         <translation>İşlənişçi, ayırdetmə, ekran və ekran görüntüləri</translation>
+    </message>
+    <message>
+        <source>Downsampling, dithering, deinterlacing and cropping</source>
+        <comment>settings_tab_advanced_rendering_summary</comment>
+        <translation>Ayırdetmənin azaldılması, dizerinq, sətirarası görüntünün çevrilməsi və qırpma</translation>
+    </message>
+    <message>
+        <source>Orientation, alignment, rotation and cropping</source>
+        <comment>settings_tab_game_display_summary</comment>
+        <translation>İstiqamət, düzülüş, fırlatma və kəsmə</translation>
+    </message>
+    <message>
+        <source>Texture cache, replacement and dumping</source>
+        <comment>settings_tab_texture_replacements_summary</comment>
+        <translation>Tekstura önyaddaşı, əvəzetmə və fayla çıxarma</translation>
+    </message>
+    <message>
+        <source>Resolution, format, file names and quality</source>
+        <comment>settings_tab_screenshots_summary</comment>
+        <translation>Ayırdetmə, format, fayl adları və keyfiyyət</translation>
+    </message>
+    <message>
+        <source>Backend, stretch mode, buffer and latency</source>
+        <comment>settings_tab_audio_output_summary</comment>
+        <translation>Səs sistemi, vaxt uzatma rejimi, bufer və gecikmə</translation>
+    </message>
+    <message>
+        <source>Speaker layout and channel options</source>
+        <comment>settings_tab_surround_decoding_summary</comment>
+        <translation>Dinamik düzülüşü və kanal seçimləri</translation>
+    </message>
+    <message>
+        <source>Notification Options</source>
+        <comment>settings_tab_notification_options</comment>
+        <translation>Bildiriş seçimləri</translation>
+    </message>
+    <message>
+        <source>Duration, location and size</source>
+        <comment>settings_tab_notification_options_summary</comment>
+        <translation>Göstərilmə müddəti, mövqe və ölçü</translation>
+    </message>
+    <message>
+        <source>Challenges, progress and leaderboard trackers</source>
+        <comment>settings_tab_achievement_indicators_summary</comment>
+        <translation>Sınaq və irəliləyiş göstəriciləri, liderlər cədvəli izləyiciləri</translation>
+    </message>
+    <message>
+        <source>Image used for each console region</source>
+        <comment>settings_tab_bios_selection_summary</comment>
+        <translation>Hər konsol bölgəsi üçün istifadə olunan BIOS görüntüsü</translation>
     </message>
     <message>
         <source>Games kept in local storage</source>
@@ -6908,13 +7101,6 @@ Bin formatında olan çoxcığırlı oyunları başlatmaq üçün cığır cədv
         <source>Use Local Storage</source>
         <comment>bios_use_local_storage</comment>
         <translation>Yerli yaddaşdan istifadə et</translation>
-    </message>
-    <message>
-        <source>Keeps BIOS images in local storage, which file managers can access. These files are deleted if DuckStation is uninstalled.
-%s</source>
-        <comment>bios_use_local_storage_summary</comment>
-        <translation>BIOS görüntülərini fayl menecerindən əlçatan olan yerli yaddaşda saxlayır. DuckStation silinərsə, bu fayllar da silinəcək.
-%s</translation>
     </message>
     <message>
         <source>Frame Rate</source>
@@ -6990,21 +7176,6 @@ Bin formatında olan çoxcığırlı oyunları başlatmaq üçün cığır cədv
         <source>Writes backgrounds that can be replaced to the dump directory. Dumping can use a large amount of storage space.</source>
         <comment>settings_summary_enable_vram_write_dumping</comment>
         <translation>Əvəz edilə bilən fonları çıxarış qovluğuna yazır. Fayla çıxarılan fonlar yaddaşda çox yer tuta bilər.</translation>
-    </message>
-    <message>
-        <source>Texture Replacement Settings</source>
-        <comment>settings_texture_replacement_settings</comment>
-        <translation>Tekstura əvəzetmə parametrləri</translation>
-    </message>
-    <message>
-        <source>These settings fine-tune the behavior of the texture replacement system.</source>
-        <comment>settings_summary_texture_replacement_settings</comment>
-        <translation>Bu parametrlər tekstura əvəzetmə sisteminin işini dəqiq tənzimləməyə imkan verir.</translation>
-    </message>
-    <message>
-        <source>This will restore all texture replacement settings in this dialog to their defaults. Do you want to continue?</source>
-        <comment>settings_texture_replacement_restore_defaults_message</comment>
-        <translation>Bu dialoqdakı bütün tekstura əvəzetmə parametrləri ilkin dəyərlərinə qaytarılacaq. Davam etmək istəyirsiniz?</translation>
     </message>
     <message>
         <source>Texture Dumping Mode</source>
@@ -7415,6 +7586,94 @@ Bin formatında olan çoxcığırlı oyunları başlatmaq üçün cığır cədv
         <translation>Gəlişmiş Quruluşları Göstər</translation>
     </message>
     <message>
+        <source>DuckStation finds games in the folders you add here. Avoid adding the top of your storage volume, as scanning it will take a very long time.</source>
+        <comment>setup_wizard_game_folders_message</comment>
+        <translation>DuckStation burada əlavə etdiyiniz qovluqlarda oyun axtarır. Yaddaş bölməsinin kök qovluğunu əlavə etməyin, çünki onun yoxlanması çox uzun çəkəcək.</translation>
+    </message>
+    <message>
+        <source>No game folders have been added.</source>
+        <comment>setup_wizard_game_folders_empty</comment>
+        <translation>Heç bir oyun qovluğu əlavə edilməyib.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%d folders added</source>
+        <comment>setup_wizard_game_folders_count</comment>
+        <extracomment>Android plural quantities: one=&quot;%d folder added&quot;; other=&quot;%d folders added&quot;</extracomment>
+        <translation>
+            <numerusform>%d qovluq əlavə edildi</numerusform>
+            <numerusform>%d qovluq əlavə edildi</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Internal storage</source>
+        <comment>setup_wizard_internal_storage</comment>
+        <translation>Daxili yaddaş</translation>
+    </message>
+    <message>
+        <source>You can play with the on-screen touch controls, so a controller is optional. To use one, connect it and map it automatically. Detailed bindings can be changed later in Input Settings.</source>
+        <comment>setup_wizard_input_setup_message</comment>
+        <translation>Ekrandakı toxunma idarəetmələri ilə oynaya bilərsiniz, buna görə pult vacib deyil. Pultdan istifadə etmək istəyirsinizsə, onu qoşun və avtomatik bağlama funksiyasını işə salın. Ayrı-ayrı təyinatları daha sonra giriş ayarlarında dəyişə bilərsiniz.</translation>
+    </message>
+    <message>
+        <source>Automatic Mapping</source>
+        <comment>setup_wizard_automatic_mapping</comment>
+        <translation>Avtomatik bağlama</translation>
+    </message>
+    <message numerus="yes">
+        <source>%d BIOS images found</source>
+        <comment>setup_wizard_bios_found</comment>
+        <extracomment>Android plural quantities: one=&quot;%d BIOS image found&quot;; other=&quot;%d BIOS images found&quot;</extracomment>
+        <translation>
+            <numerusform>%d BIOS görüntüsü tapıldı</numerusform>
+            <numerusform>%d BIOS görüntüsü tapıldı</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>You can install additional images if desired.</source>
+        <comment>setup_wizard_bios_install_more</comment>
+        <translation>İstəsəniz əlavə BIOS görüntüləri quraşdıra bilərsiniz.</translation>
+    </message>
+    <message>
+        <source>Games cannot run until you install one.</source>
+        <comment>setup_wizard_bios_install_required</comment>
+        <translation>Oyunları başlatmaq üçün əvvəlcə BIOS görüntüsü quraşdırın.</translation>
+    </message>
+    <message>
+        <source>Advanced BIOS Settings</source>
+        <comment>setup_wizard_bios_advanced</comment>
+        <translation>Təkmil BIOS ayarları</translation>
+    </message>
+    <message>
+        <source>Image for each region and installed images</source>
+        <comment>setup_wizard_bios_advanced_summary</comment>
+        <translation>Hər bölgə üçün BIOS görüntüsü və quraşdırılmış görüntülər</translation>
+    </message>
+    <message>
+        <source>Interface</source>
+        <comment>setup_wizard_interface_title</comment>
+        <translation>Arayüz</translation>
+    </message>
+    <message>
+        <source>Choose how DuckStation looks when it starts. You can change this later in Interface Settings.</source>
+        <comment>setup_wizard_interface_message</comment>
+        <translation>DuckStation işə düşəndə hansı arayüzün göstəriləcəyini seçin. Bunu daha sonra arayüz ayarlarında dəyişə bilərsiniz.</translation>
+    </message>
+    <message>
+        <source>Startup Interface</source>
+        <comment>setup_wizard_startup_interface</comment>
+        <translation>Başlanğıc arayüzü</translation>
+    </message>
+    <message>
+        <source>It is intended for TVs and handheld gaming devices with a controller where the standard UI is not usable, and does not support all features.</source>
+        <comment>setup_wizard_big_picture_warning_message</comment>
+        <translation>Standart arayüzdən istifadə etmək mümkün olmayan televizorlarda və portativ oyun cihazlarında pultla idarəetmə üçün nəzərdə tutulub. Bəzi funksiyalar dəstəklənmir.</translation>
+    </message>
+    <message>
+        <source>Game List View</source>
+        <comment>setup_wizard_view_title</comment>
+        <translation>Oyun siyahısının görünüşü</translation>
+    </message>
+    <message>
         <source>Search Settings</source>
         <comment>settings_search</comment>
         <translation>Quruluşları Axtar</translation>
@@ -7583,20 +7842,6 @@ ${serial}: Oyunun seriya nömrəsi.</translation>
         <translation>&apos;%s&apos; adlı BIOS-u qaldırmaq istədiyinizə əminsiniz? Bu əməliyyat geri qaytarıla bilməz.</translation>
     </message>
     <message>
-        <source>Import BIOS</source>
-        <comment>setup_wizard_bios_title</comment>
-        <translation>BIOS faylı əlavə et</translation>
-    </message>
-    <message>
-        <source>A PS1 or PS2 BIOS image is required to play games and is not optional.
-        This image should be dumped from your own console, using tools such as Caetla or Unirom. There are plenty of
-        guides available online on how to dump your console&apos;s BIOS.</source>
-        <comment>setup_wizard_bios_message</comment>
-        <translation>Oyunları başlatmaq üçün PS1 və ya PS2 BIOS görüntüsü mütləq lazımdır.
-        Bu görüntünü Caetla və ya Unirom kimi vasitələrlə öz konsolunuzdan çıxarmalısınız. Konsolunuzun BIOS-unu
-        necə çıxarmaq haqqında internetdə çoxlu təlimat var.</translation>
-    </message>
-    <message>
         <source>Console</source>
         <comment>settings_tab_console</comment>
         <translation>Konsol</translation>
@@ -7630,16 +7875,6 @@ ${serial}: Oyunun seriya nömrəsi.</translation>
         <source>Theme, fonts, messages and statistics overlays</source>
         <comment>settings_tab_osd_summary</comment>
         <translation>Tema, şriftlər, mesajlar və üst statistika göstəriciləri</translation>
-    </message>
-    <message>
-        <source>Region, CPU and CD-ROM</source>
-        <comment>settings_tab_console_summary</comment>
-        <translation>Bölgə, OİB və CD-ROM</translation>
-    </message>
-    <message>
-        <source>Speed, latency, rewind and save states</source>
-        <comment>settings_tab_emulation_summary</comment>
-        <translation>Sürət, gecikmə, geri çəkiliş və durum qorunuşları</translation>
     </message>
     <message>
         <source>Volume and sound output configuration</source>
@@ -7885,11 +8120,6 @@ Would you like to import one now?</source>
         <translation>3D oyunlarda görünüş sahəsini 4:3 nisbətindən seçilmiş ekranın en-boy nisbətinə qədər genişləndirir.</translation>
     </message>
     <message>
-        <source>Force 4:3 For FMVs</source>
-        <comment>settings_force_4_3_for_24_bit</comment>
-        <translation>FMV-lər üçün 4:3 nisbətini tətbiq et</translation>
-    </message>
-    <message>
         <source>Switches back to 4:3 display aspect ratio when displaying 24-bit content, usually FMVs.</source>
         <comment>settings_summary_force_4_3_for_24_bit</comment>
         <translation>Adətən FMV olan 24 bitlik məzmun göstərildikdə ekranın en-boy nisbətini yenidən 4:3 edir.</translation>
@@ -8008,6 +8238,11 @@ Would you like to import one now?</source>
         <source>Loads all replacement texture to RAM, reducing stuttering at runtime.</source>
         <comment>settings_summary_preload_textures</comment>
         <translation>Bütün əvəzləyici teksturaları RAM-a yükləyir, bu da oyun zamanı ilişmələri azaldır.</translation>
+    </message>
+    <message>
+        <source>This will restore all texture replacement settings on this page to their defaults. Do you want to continue?</source>
+        <comment>settings_texture_replacement_restore_defaults_message</comment>
+        <translation>Bu səhifədəki bütün tekstura əvəzetmə ayarları ilkin dəyərlərinə qaytarılacaq. Davam etmək istəyirsiniz?</translation>
     </message>
     <message>
         <source>Screenshots</source>
@@ -8184,6 +8419,16 @@ Would you like to import one now?</source>
         <translation>BIOS çağırışlarını printf() vasitəsilə jurnala yazır. Bütün oyunlarda sazlama mesajları olmur.</translation>
     </message>
     <message>
+        <source>SPU Immediate Key On/Off</source>
+        <comment>settings_spu_immediate_key_on_off</comment>
+        <translation>SPU səs kanallarının dərhal başladılması və dayandırılması</translation>
+    </message>
+    <message>
+        <source>Starts and stops voices as soon as the game requests it, instead of on the next audio sample. Can fix missing or stuck sounds when overclocking, but may break sound in other games.</source>
+        <comment>settings_summary_spu_immediate_key_on_off</comment>
+        <translation>Növbəti səs nümunəsini gözləmədən, oyun tələb edən kimi səs kanallarını başladır və dayandırır. Tezlik artırıldıqda səslərin eşidilməməsi və ya kəsilmədən davam etməsi kimi problemləri aradan qaldıra bilər, amma digər oyunlarda səs problemləri yarada bilər.</translation>
+    </message>
+    <message>
         <source>Performance enhancement - jumps directly between blocks instead of returning to the dispatcher.</source>
         <comment>settings_summary_recompiler_block_linking</comment>
         <translation>Performansı artırır: dispetçerə qayıtmaq əvəzinə birbaşa bloklar arasında keçid edir.</translation>
@@ -8217,6 +8462,16 @@ Would you like to import one now?</source>
         <source>Always copies through the shadow texture. Will reduce performance.</source>
         <comment>settings_summary_disable_texture_copy_to_self</comment>
         <translation>Həmişə kölgə toxuması vasitəsilə köçürür. Performansı azaldacaq.</translation>
+    </message>
+    <message>
+        <source>Apply Patches Without Restart</source>
+        <comment>settings_apply_patches_without_restart</comment>
+        <translation>Oyunu yenidən başlatmadan yamaları tətbiq et</translation>
+    </message>
+    <message>
+        <source>Enables and disables patches that require a restart immediately. Intended for testing patches, and may crash games. Patches that need more memory than the system started with will still wait for a restart.</source>
+        <comment>settings_summary_apply_patches_without_restart</comment>
+        <translation>Normalda oyunun yenidən başladılmasını tələb edən yamaları dərhal aktivləşdirir və ya söndürür. Bu seçim yamaları sınaqdan keçirmək üçündür və oyunların çökməsinə səbəb ola bilər. Sistem başladıqda ayrılmış yaddaşdan daha çox yaddaş tələb edən yamalar yenə də oyun yenidən başladıldıqdan sonra tətbiq olunacaq.</translation>
     </message>
     <message>
         <source>Uses perspective-correct interpolation for colors, which can improve visuals in some games.</source>
@@ -8662,11 +8917,6 @@ Would you like to import one now?</source>
         <source>Time Stretching</source>
         <comment>settings_category_time_stretching</comment>
         <translation>Səs tempinin tənzimlənməsi</translation>
-    </message>
-    <message>
-        <source>None</source>
-        <comment>controller_type_none</comment>
-        <translation>Heç biri</translation>
     </message>
     <message>
         <source>Fast Forward</source>
@@ -9743,6 +9993,10 @@ Disk görüntüsü zədələnmiş, yaxud fiziki disk cızılmış ola bilər.</t
     <message>
         <source>Screenshot Size:</source>
         <translation>Ekran Çəkimi Ölçüsü:</translation>
+    </message>
+    <message>
+        <source>Screenshot Format:</source>
+        <translation>Ekran çəkimi biçimi:</translation>
     </message>
     <message>
         <source>Quality:</source>
@@ -12865,42 +13119,6 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>1 Kadr</translation>
     </message>
     <message>
-        <source>2 Frames</source>
-        <translation>2 Kadr</translation>
-    </message>
-    <message>
-        <source>3 Frames</source>
-        <translation>3 Kadr</translation>
-    </message>
-    <message>
-        <source>4 Frames</source>
-        <translation>4 Kadr</translation>
-    </message>
-    <message>
-        <source>5 Frames</source>
-        <translation>5 Kadr</translation>
-    </message>
-    <message>
-        <source>6 Frames</source>
-        <translation>6 Kadr</translation>
-    </message>
-    <message>
-        <source>7 Frames</source>
-        <translation>7 Kadr</translation>
-    </message>
-    <message>
-        <source>8 Frames</source>
-        <translation>8 Kadr</translation>
-    </message>
-    <message>
-        <source>9 Frames</source>
-        <translation>9 Kadr</translation>
-    </message>
-    <message>
-        <source>10 Frames</source>
-        <translation>10 Kadr</translation>
-    </message>
-    <message>
         <source>Enable for Analog Input</source>
         <translation>Analoq giriş üçün qoş</translation>
     </message>
@@ -13030,6 +13248,10 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     <message>
         <source>100% (Normal Speed)</source>
         <translation>100% (normal sürət)</translation>
+    </message>
+    <message>
+        <source> Frames</source>
+        <translation> kadr</translation>
     </message>
     <message>
         <source>Rewind is not enabled. Please note that enabling rewind may significantly increase system requirements.</source>
@@ -13182,14 +13404,6 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>-{:.1f} san</translation>
     </message>
     <message>
-        <source>1 Frame</source>
-        <translation>1 Kadr</translation>
-    </message>
-    <message>
-        <source>10 Frames</source>
-        <translation>10 Kadr</translation>
-    </message>
-    <message>
         <source>10x</source>
         <translation>10x</translation>
     </message>
@@ -13222,64 +13436,32 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>1x</translation>
     </message>
     <message>
-        <source>2 Frames</source>
-        <translation>2 Kadr</translation>
-    </message>
-    <message>
         <source>2x</source>
         <translation>2x</translation>
-    </message>
-    <message>
-        <source>3 Frames</source>
-        <translation>3 Kadr</translation>
     </message>
     <message>
         <source>3x (for 720p)</source>
         <translation>3x (720p üçün)</translation>
     </message>
     <message>
-        <source>4 Frames</source>
-        <translation>4 Kadr</translation>
-    </message>
-    <message>
         <source>4x</source>
         <translation>4x</translation>
-    </message>
-    <message>
-        <source>5 Frames</source>
-        <translation>5 Kadr</translation>
     </message>
     <message>
         <source>5x (for 1080p)</source>
         <translation>5x (1080p üçün)</translation>
     </message>
     <message>
-        <source>6 Frames</source>
-        <translation>6 Kadr</translation>
-    </message>
-    <message>
         <source>6x (for 1440p)</source>
         <translation>6x (1440p üçün)</translation>
-    </message>
-    <message>
-        <source>7 Frames</source>
-        <translation>7 Kadr</translation>
     </message>
     <message>
         <source>7x</source>
         <translation>7x</translation>
     </message>
     <message>
-        <source>8 Frames</source>
-        <translation>8 Kadr</translation>
-    </message>
-    <message>
         <source>8x</source>
         <translation>8x</translation>
-    </message>
-    <message>
-        <source>9 Frames</source>
-        <translation>9 Kadr</translation>
     </message>
     <message>
         <source>9x (for 4K)</source>
@@ -13394,6 +13576,10 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>Disk görüntüsünün yamalarını tətbiq et</translation>
     </message>
     <message>
+        <source>Apply Patches Without Restart</source>
+        <translation>Oyunu yenidən başlatmadan yamaları tətbiq et</translation>
+    </message>
+    <message>
         <source>Are you sure you want to clear all mappings for this controller?
 
 You cannot undo this action.</source>
@@ -13454,6 +13640,10 @@ Bu əməliyyatı geri qaytarmaq olmaz.</translation>
         <translation>Avtomatik aşkarlama</translation>
     </message>
     <message>
+        <source>Auto-Enable Patches</source>
+        <translation>Yamaları avtomatik aktivləşdir</translation>
+    </message>
+    <message>
         <source>Automatic</source>
         <translation>Avtomatik</translation>
     </message>
@@ -13484,6 +13674,10 @@ Bu əməliyyatı geri qaytarmaq olmaz.</translation>
     <message>
         <source>Automatically applies patches to disc images when they are present, currently only PPF is supported.</source>
         <translation>Yamalar varsa, disk görüntülərinə avtomatik tətbiq edir. Hazırda yalnız PPF dəstəklənir.</translation>
+    </message>
+    <message>
+        <source>Automatically enables game patches made for enhancements such as PGXP and widescreen rendering, when available and the enhancement is in use.</source>
+        <translation>PGXP və geniş ekran işlənişi kimi təkmilləşdirmələr istifadə olunursa və onlara uyğun oyun yamaları varsa, həmin yamaları avtomatik aktivləşdirir.</translation>
     </message>
     <message>
         <source>Automatically resizes the window to match the internal resolution.</source>
@@ -14126,6 +14320,10 @@ Bu əməliyyatı geri qaytarmaq olmaz.</translation>
         <translation>Əvəzediciləri artıq yüklənmiş teksturaları fayla çıxarır.</translation>
     </message>
     <message>
+        <source>Emulates the console GPU&apos;s texture cache in the software renderer. Fixes games which sample the framebuffer while drawing to it, but reduces performance.</source>
+        <translation>Konsolun qrafik prosessorunun tekstura önyaddaşını proqram işlənişçisində emulyasiya edir. Kadr buferinə çəkərkən həmin buferdən nümunə götürən oyunlarda problemləri aradan qaldırır, lakin performansı azaldır.</translation>
+    </message>
+    <message>
         <source>Emulation Settings</source>
         <translation>Yamsılanış Quruluşları</translation>
     </message>
@@ -14256,6 +14454,10 @@ Bu əməliyyatı geri qaytarmaq olmaz.</translation>
     <message>
         <source>Enables an anti-aliasing filter used by the pitch transposer.</source>
         <translation>Səsin ton yüksəkliyini dəyişən modulun istifadə etdiyi antialiasinq süzgəcini aktiv edir.</translation>
+    </message>
+    <message>
+        <source>Enables and disables patches that require a restart immediately. Intended for testing patches, and may crash games. Patches that need more memory than the system started with will still wait for a restart.</source>
+        <translation>Normalda oyunun yenidən başladılmasını tələb edən yamaları dərhal aktivləşdirir və ya söndürür. Bu seçim yamaları sınaqdan keçirmək üçündür və oyunların çökməsinə səbəb ola bilər. Sistem başladıqda ayrılmış yaddaşdan daha çox yaddaş tələb edən yamalar yenə də oyun yenidən başladıldıqdan sonra tətbiq olunacaq.</translation>
     </message>
     <message>
         <source>Enables caching of guest textures, required for texture replacement.</source>
@@ -15792,10 +15994,6 @@ Xəta: {}
         <translation>Oyun işləmədikdə fon şəkli və ya kölgələndirici göstərir. Fonlar məlumat qovluğundakı resources/fullscreenui/backgrounds qovluğunda yerləşir.</translation>
     </message>
     <message>
-        <source>Shows a visual history of frame times in the upper-left corner of the display.</source>
-        <translation>Kadr müddətlərinin qrafikini ekranın yuxarı sol küncündə göstərir.</translation>
-    </message>
-    <message>
         <source>Shows enhancement settings in the bottom-right corner of the screen.</source>
         <translation>Təkmilləşdirmə quruluşlarını ekranın aşağı sağ küncündə göstərir.</translation>
     </message>
@@ -17008,12 +17206,20 @@ Durum qorunuşunu silib oyunu yenə də başlatmaq istəyirsiniz?</translation>
         <translation>Hadisə baş verdikdə ekranda mesajlar göstərir. Xətalar və xəbərdarlıqlar bu quruluşdan asılı olmayaraq göstərilir.</translation>
     </message>
     <message>
+        <source>Shows the history of frame rendering times as a graph in the top-right corner of the display.</source>
+        <translation>Kadrların işlənmə müddətlərini ekranın yuxarı sağ küncündə qrafik şəklində göstərir.</translation>
+    </message>
+    <message>
         <source>Size</source>
         <translation>Ölçü</translation>
     </message>
     <message>
         <source>Smooths blocky colour transitions in 24-bit content while preserving sharp outlines.</source>
         <translation>24 bitlik məzmunda bloklu rəng keçidlərini hamarlayır və konturları kəskin saxlayır.</translation>
+    </message>
+    <message>
+        <source>Software Renderer Texture Cache</source>
+        <translation>Proqram işlənişçisinin tekstura önyaddaşı</translation>
     </message>
     <message>
         <source>Start In Big Picture Mode</source>
@@ -17370,6 +17576,14 @@ Do you want to {1} anyway?</source>
         <translation>Server {0} uğurun açılmasını təsdiqləməyib. «{1}» əməliyyatına davam etsəniz, həmin uğurların açılması barədə məlumat itiriləcək. Şəbəkə bağlantısı bərpa olunduqda açılmış uğurlar avtomatik təsdiqlənəcək.
 
 Yenə də «{1}» əməliyyatını yerinə yetirmək istəyirsiniz?</translation>
+    </message>
+    <message numerus="yes">
+        <source>%n Frames</source>
+        <comment>Runahead frame count</comment>
+        <translation>
+            <numerusform>%n kadr</numerusform>
+            <numerusform>%n kadr</numerusform>
+        </translation>
     </message>
     <message numerus="yes">
         <source>%n button(s)</source>
@@ -17766,6 +17980,10 @@ Yenə də «{1}» əməliyyatını yerinə yetirmək istəyirsiniz?</translation
         <translation>Bu oyun üçün heç bir fırıldaq kodu mövcud deyil.</translation>
     </message>
     <message>
+        <source>No matching cheats found. Clear the search box to show all cheats.</source>
+        <translation>Axtarışa uyğun fırıldaq kodu tapılmadı. Bütün kodları görmək üçün axtarış sahəsini təmizləyin.</translation>
+    </message>
+    <message>
         <source>PCSXR Cheat Files (*.cht);;All Files (*.*)</source>
         <translation>PCSXR Hiylə Faylları (*.cht);;Bütün Fayllar (*.*)</translation>
     </message>
@@ -18035,6 +18253,11 @@ Hiylələri indi qoşmaq istəyirsiniz?</translation>
         <translation>Oyun Başlayanda SPU-nu Sıfırla</translation>
     </message>
     <message>
+        <source>Force Software Texture Cache</source>
+        <comment>GameDatabase::Trait</comment>
+        <translation>Proqram işlənişçisinin tekstura önyaddaşından istifadəni məcburi et</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>Bilinməyən</translation>
     </message>
@@ -18183,8 +18406,32 @@ Hiylələri indi qoşmaq istəyirsiniz?</translation>
         <translation>Reviziya: {}</translation>
     </message>
     <message>
-        <source>No known dump found that matches this hash.</source>
-        <translation>Bu heşə uyğun məlum disk görüntüsü tapılmadı.</translation>
+        <source>Data track mismatch, the image may be modified or damaged.</source>
+        <translation>Verilənlər treki uyğun gəlmir. Görüntü dəyişdirilmiş və ya zədələnmiş ola bilər.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Data track matches, %n audio tracks have the wrong length</source>
+        <comment>Image verification</comment>
+        <translation>
+            <numerusform>Verilənlər treki uyğundur, %n səs trekinin uzunluğu yanlışdır</numerusform>
+            <numerusform>Verilənlər treki uyğundur, %n səs trekinin uzunluğu yanlışdır</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Data track matches, %n audio tracks differ (usually harmless)</source>
+        <comment>Image verification</comment>
+        <translation>
+            <numerusform>Verilənlər treki uyğundur, %n səs treki fərqlənir (adətən problem yaratmır)</numerusform>
+            <numerusform>Verilənlər treki uyğundur, %n səs treki fərqlənir (adətən problem yaratmır)</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>All tracks match a known dump</source>
+        <translation>Bütün treklər məlum disk görüntüsünə uyğundur</translation>
+    </message>
+    <message>
+        <source>Data track does not match any known dump, the image may be modified or damaged.</source>
+        <translation>Verilənlər treki məlum disk görüntülərindən heç birinə uyğun gəlmir. Görüntü dəyişdirilmiş və ya zədələnmiş ola bilər.</translation>
     </message>
     <message>
         <source>Serial Mismatch: Disc {} vs Hash {}</source>
@@ -18801,6 +19048,22 @@ Alt qovluqları yoxlamaq daha çox vaxt aparır, amma onların içindəki faylla
         <translation>Bu seçim açıldıqda SPU səs kanalları dərhal başladılır və dayandırılır. Bu, tezlik artırıldıqda səslərin eşidilməməsi problemini aradan qaldıra bilər.</translation>
     </message>
     <message>
+        <source>Draws Oversized Polygons</source>
+        <translation>Ölçü həddini aşan çoxbucaqlıları çəkir</translation>
+    </message>
+    <message>
+        <source>Draws polygons which are too large for the console&apos;s GPU when enabled, which can fill in missing walls or floors near the camera.</source>
+        <translation>Aktiv olduqda konsolun qrafik prosessoru üçün həddindən artıq böyük olan çoxbucaqlıları çəkir. Bu, kameranın yaxınlığında görünməyən divar və döşəmaları bərpa edə bilər.</translation>
+    </message>
+    <message>
+        <source>Enables CD-ROM Read Speedup</source>
+        <translation>CD-ROM oxunmasının sürətləndirilməsini aktivləşdirir</translation>
+    </message>
+    <message>
+        <source>Uses maximum CD-ROM read speedup when enabled, unless you have selected a specific speed.</source>
+        <translation>Aktiv olduqda, xüsusi sürət seçilməyibsə, CD-ROM oxunmasını mümkün qədər sürətləndirir.</translation>
+    </message>
+    <message>
         <source>Only one of these patches can be enabled at a time. Enabling this patch disables the others.</source>
         <translation>Bu yamalardan eyni vaxtda yalnız biri aktiv ola bilər. Bu yamanı aktivləşdirdikdə qalanları deaktiv edilir.</translation>
     </message>
@@ -19088,6 +19351,14 @@ Alt qovluqları yoxlamaq daha çox vaxt aparır, amma onların içindəki faylla
         <translation>Oyun ID-si: %1</translation>
     </message>
     <message>
+        <source>This track could not be checked, because the first track does not match a known dump.</source>
+        <translation>İlk trek məlum disk görüntülərindən heç birinə uyğun gəlmədiyi üçün bu treki yoxlamaq mümkün olmadı.</translation>
+    </message>
+    <message>
+        <source>This audio track does not match the known dump. This is common, and usually caused by the disc drive&apos;s read offset when the disc was dumped. It is unlikely to affect gameplay, but a bad dump cannot be ruled out.</source>
+        <translation>Bu səs treki məlum disk görüntüsünə uyğun gəlmir. Bu, tez-tez baş verir və adətən görüntü yaradılarkən disk sürücüsünün oxuma sürüşməsindən qaynaqlanır. Oyuna təsir etməsi gözlənilmir, lakin görüntünün qüsurlu olması da mümkündür.</translation>
+    </message>
+    <message>
         <source>Search on redump.info</source>
         <translation>redump.info saytında Axtar</translation>
     </message>
@@ -19273,6 +19544,10 @@ Alt qovluqları yoxlamaq daha çox vaxt aparır, amma onların içindəki faylla
     <message>
         <source>Disable Upscaled Direct Textures</source>
         <translation>Birbaşa rəngli teksturaların böyüdülməsini söndür</translation>
+    </message>
+    <message>
+        <source>Software Renderer Texture Cache</source>
+        <translation>Proqram işlənişçisinin tekstura önyaddaşı</translation>
     </message>
     <message>
         <source>Reset Geometry Tolerance</source>
@@ -19685,6 +19960,10 @@ Alt qovluqları yoxlamaq daha çox vaxt aparır, amma onların içindəki faylla
     <message>
         <source>Uses multi-sampled anti-aliasing when rendering 3D polygons. Can improve visuals with a lower performance requirement compared to upscaling, &lt;strong&gt;but often introduces rendering errors.&lt;/strong&gt;</source>
         <translation>3D poliqonların işlənişi zamanı çoxnümunəli kənar yumşaltmadan istifadə edir. Görüntünü ayırdetməni artırmaqdan daha az sistem resursu ilə yaxşılaşdıra bilər, &lt;strong&gt;amma tez-tez görüntü xətalarına səbəb olur.&lt;/strong&gt;</translation>
+    </message>
+    <message>
+        <source>Emulates the console GPU&apos;s texture cache in the software renderer. Fixes games which sample the framebuffer while drawing to it, but reduces performance.</source>
+        <translation>Konsolun qrafik prosessorunun tekstura önyaddaşını proqram işlənişçisində emulyasiya edir. Kadr buferinə çəkərkən həmin buferdən nümunə götürən oyunlarda problemləri aradan qaldırır, lakin performansı azaldır.</translation>
     </message>
     <message>
         <source>Applies changes to the displayed framebuffer partway through a frame, instead of at the start of the next frame. Some games rely on this for split-screen effects, but it causes tearing in games that switch framebuffers mid-frame, so only enable it for games that need it.</source>
@@ -23802,6 +24081,30 @@ Xəta: {1}</translation>
         </translation>
     </message>
     <message>
+        <source>New Card...</source>
+        <translation>Yeni Kart...</translation>
+    </message>
+    <message>
+        <source>Edit Card...</source>
+        <translation>Kartı redaktə et...</translation>
+    </message>
+    <message>
+        <source>Reset to Default</source>
+        <translation>İlkin dəyərə qaytar</translation>
+    </message>
+    <message>
+        <source>Select path to new memory card image</source>
+        <translation>Yeni yaddaş kartı görüntüsünün saxlanacağı yolu seçin</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Xəta</translation>
+    </message>
+    <message>
+        <source>Failed to create memory card &apos;%1&apos;: %2</source>
+        <translation>«%1» yaddaş kartını yaratmaq alınmadı: %2</translation>
+    </message>
+    <message>
         <source>Select Memory Card Directory</source>
         <translation>Yaddaş Kartı Qovluğunu Seç</translation>
     </message>
@@ -24506,16 +24809,91 @@ Xəta: {1}</translation>
         <translation>Böyük Motorun Titrəyiş Düzəlişi</translation>
     </message>
     <message>
-        <source>Sets the bias value for the large vibration motor. If vibration in some games is too weak or not functioning, try increasing this value. Negative values will decrease the intensity of vibration.</source>
-        <translation>Böyük titrəyiş motoru üçün düzəliş dəyərini təyin edir. Bəzi oyunlarda titrəyiş çox zəifdirsə və ya işləmirsə, bu dəyəri artırmağa çalışın. Mənfi dəyərlər titrəyişin gücünü azaldacaq.</translation>
-    </message>
-    <message>
         <source>Small Motor Vibration Bias</source>
         <translation>Kiçik Motorun Titrəyiş Düzəlişi</translation>
     </message>
+</context>
+<context>
+    <name>NeGconRumble</name>
+    <message>
+        <source>Disable Simultaneous Opposing Cardinal Directions</source>
+        <translation>Əks İstiqamətlərin Eyni Vaxtda Basılmasını Söndür</translation>
+    </message>
+    <message>
+        <source>Prevents concurrent left/right or up/down inputs from being presented to the game.</source>
+        <translation>Oyuna eyni vaxtda sol/sağ və ya yuxarı/aşağı girişlərinin ötürülməsinin qarşısını alır.</translation>
+    </message>
+    <message>
+        <source>Sets deadzone for steering axis.</source>
+        <translation>Sükan oxu üçün ölü bölgəni qurur.</translation>
+    </message>
+    <message>
+        <source>Sets saturation for steering axis.</source>
+        <translation>Sükan oxu üçün doyğunluğu qurur.</translation>
+    </message>
+    <message>
+        <source>Sets linearity for steering axis.</source>
+        <translation>Sükan oxunun xəttiliyini təyin edir.</translation>
+    </message>
+    <message>
+        <source>Sets scaling for steering axis.</source>
+        <translation>Sükan oxunun miqyas əmsalını təyin edir.</translation>
+    </message>
+    <message>
+        <source>Sets deadzone for button I.</source>
+        <translation>I düyməsinin ölü bölgəsini təyin edir.</translation>
+    </message>
+    <message>
+        <source>Sets saturation for button I.</source>
+        <translation>I düyməsinin doyğunluğunu təyin edir.</translation>
+    </message>
+    <message>
+        <source>Sets linearity for button I.</source>
+        <translation>I düyməsinin xəttiliyini təyin edir.</translation>
+    </message>
+    <message>
+        <source>Sets scaling for button I.</source>
+        <translation>I düyməsinin miqyas əmsalını təyin edir.</translation>
+    </message>
+    <message>
+        <source>Sets deadzone for button II.</source>
+        <translation>II düyməsinin ölü bölgəsini təyin edir.</translation>
+    </message>
+    <message>
+        <source>Sets saturation for button II.</source>
+        <translation>II düyməsinin doyğunluğunu təyin edir.</translation>
+    </message>
+    <message>
+        <source>Sets linearity for button II.</source>
+        <translation>II düyməsinin xəttiliyini təyin edir.</translation>
+    </message>
+    <message>
+        <source>Sets scaling for button II.</source>
+        <translation>II düyməsinin miqyas əmsalını təyin edir.</translation>
+    </message>
+    <message>
+        <source>Sets deadzone for left trigger.</source>
+        <translation>Sol tətik üçün ölü bölgəni qurur.</translation>
+    </message>
+    <message>
+        <source>Sets saturation for left trigger.</source>
+        <translation>Sol tətik üçün doyğunluğu qurur.</translation>
+    </message>
+    <message>
+        <source>Sets linearity for left trigger.</source>
+        <translation>Sol tətiyin xəttiliyini təyin edir.</translation>
+    </message>
+    <message>
+        <source>Sets scaling for left trigger.</source>
+        <translation>Sol tətiyin miqyas əmsalını təyin edir.</translation>
+    </message>
+    <message>
+        <source>Sets the bias value for the large vibration motor. If vibration in some games is too weak or not functioning, try increasing this value. Negative values will decrease the intensity of vibration.</source>
+        <translation>Böyük motor üçün titrəyiş düzəlişini təyin edir. Bəzi oyunlarda titrəyiş çox zəifdirsə və ya heç hiss olunmursa, bu dəyəri artırmağa çalışın. Mənfi dəyərlər titrəyişin gücünü azaldır.</translation>
+    </message>
     <message>
         <source>Sets the bias value for the small vibration motor. If vibration in some games is too weak or not functioning, try increasing this value. Negative values will decrease the intensity of vibration.</source>
-        <translation>Kiçik titrəyiş motoru üçün düzəliş dəyərini təyin edir. Bəzi oyunlarda titrəyiş çox zəifdirsə və ya işləmirsə, bu dəyəri artırmağa çalışın. Mənfi dəyərlər titrəyişin gücünü azaldacaq.</translation>
+        <translation>Kiçik motor üçün titrəyiş düzəlişini təyin edir. Bəzi oyunlarda titrəyiş çox zəifdirsə və ya heç hiss olunmursa, bu dəyəri artırmağa çalışın. Mənfi dəyərlər titrəyişin gücünü azaldır.</translation>
     </message>
 </context>
 <context>
@@ -25452,9 +25830,9 @@ Qısayol burada yaradılacaq:
         <translation>Bir daha soruşma</translation>
     </message>
     <message>
-        <source>Failed to create launcher shortcut shortcut:
+        <source>Failed to create launcher shortcut:
 %1</source>
-        <translation>Başlatma qısayolunu yaratmaq alınmadı:
+        <translation>DuckStation üçün başlatma qısayolu yaratmaq alınmadı:
 %1</translation>
     </message>
     <message>
@@ -25577,6 +25955,12 @@ Qısayolu cari yerə işarə edəcək şəkildə yeniləmək istəyirsiniz?</tra
     <message>
         <source>Could not read %1.</source>
         <translation>%1 oxuna bilmədi.</translation>
+    </message>
+    <message>
+        <source>%1 already exists.
+Do you want to replace it?</source>
+        <translation>%1 artıq mövcuddur.
+Faylı əvəz etmək istəyirsiniz?</translation>
     </message>
 </context>
 <context>
@@ -28103,6 +28487,10 @@ SBI faylının adı disk görüntüsünün adı ilə eyni olmalıdır.</translat
         <translation>Təpə nöqtələrinin işıqlandırması aktivləşdirildi.</translation>
     </message>
     <message>
+        <source>Drawing of oversized polygons disabled.</source>
+        <translation>Ölçü həddini aşan çoxbucaqlıların çəkilməsi söndürüldü.</translation>
+    </message>
+    <message>
         <source>Interlaced rendering enabled.</source>
         <translation>Sətirarası işləniş qoşuldu.</translation>
     </message>
@@ -28117,6 +28505,10 @@ SBI faylının adı disk görüntüsünün adı ilə eyni olmalıdır.</translat
     <message>
         <source>PGXP disabled.</source>
         <translation>PGXP qoşulmayıb.</translation>
+    </message>
+    <message>
+        <source>Software renderer texture cache disabled.</source>
+        <translation>Proqram işlənişçisinin tekstura önyaddaşı söndürüldü.</translation>
     </message>
     <message>
         <source>GPU texture cache disabled.</source>

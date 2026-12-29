@@ -1076,6 +1076,14 @@ Error: {}</source>
         <translation> 섹터</translation>
     </message>
     <message>
+        <source>UI Scale:</source>
+        <translation>UI 배율:</translation>
+    </message>
+    <message>
+        <source>Reset UI Scale</source>
+        <translation>UI 배율 초기화</translation>
+    </message>
+    <message>
         <source>Emulation Settings</source>
         <translation>에뮬레이션 설정</translation>
     </message>
@@ -1090,6 +1098,10 @@ Error: {}</source>
     <message>
         <source>SPU Immediate Key On/Off</source>
         <translation>SPU 보이스 즉시 켜기/끄기</translation>
+    </message>
+    <message>
+        <source>Apply Patches Without Restart</source>
+        <translation>재시작 없이 패치 적용</translation>
     </message>
     <message>
         <source>Physical Disc Readahead:</source>
@@ -1238,12 +1250,28 @@ Error: {}</source>
         <translation>선택됨</translation>
     </message>
     <message>
+        <source>Enables and disables patches that require a restart immediately. Intended for testing patches, and may crash games. Patches that need more memory than the system started with will still wait for a restart.</source>
+        <translation>재시작이 필요한 패치를 즉시 켜거나 끕니다. 패치 테스트용이며 게임이 비정상 종료될 수 있습니다. 시스템 시작 시 확보한 메모리보다 더 많은 메모리가 필요한 패치는 여전히 재시작해야 적용됩니다.</translation>
+    </message>
+    <message>
         <source>Starts and stops voices as soon as the game requests it, instead of on the next audio sample. Can fix missing or stuck sounds when overclocking, but may break sound in other games.</source>
         <translation>다음 오디오 샘플을 기다리지 않고 게임이 요청하는 즉시 보이스를 시작하거나 중지합니다. 오버클럭 시 소리가 나지 않거나 계속 나는 문제를 해결할 수 있지만, 다른 게임에서는 소리가 제대로 나지 않을 수 있습니다.</translation>
     </message>
     <message>
         <source>Allows booting libcrypt-protected games without the required subchannel data, such as an SBI file. These games will not run correctly.</source>
         <translation>SBI 파일과 같은 필수 서브채널 데이터 없이도 libcrypt로 보호된 게임을 부팅할 수 있게 합니다. 이러한 게임은 정상적으로 실행되지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>기본값</translation>
+    </message>
+    <message>
+        <source>UI Scale</source>
+        <translation>UI 배율</translation>
+    </message>
+    <message>
+        <source>Changes the size of the interface, on top of the scaling already applied by your system.</source>
+        <translation>시스템에서 적용한 배율에 더해 인터페이스의 크기를 조정합니다.</translation>
     </message>
     <message>
         <source>Sets the speed of the host drive when using physical discs. Higher speeds can reduce stutter, but make the drive louder. Set to &quot;Don&apos;t Change&quot; to leave the drive at its own speed. Not all drives support this.</source>
@@ -2223,11 +2251,6 @@ DuckStation을 제거하면 이 파일이 삭제됩니다.</translation>
         <translation>대기 시간 제어</translation>
     </message>
     <message>
-        <source>Configuration</source>
-        <comment>settings_category_audio_configuration</comment>
-        <translation>설정</translation>
-    </message>
-    <message>
         <source>Volume Control</source>
         <comment>settings_category_audio_volume</comment>
         <translation>음량 조절</translation>
@@ -2246,11 +2269,6 @@ DuckStation을 제거하면 이 파일이 삭제됩니다.</translation>
         <source>Debug Settings</source>
         <comment>settings_category_debug</comment>
         <translation>디버그 설정</translation>
-    </message>
-    <message>
-        <source>On-Screen Display</source>
-        <comment>settings_category_osd</comment>
-        <translation>화면 표시(OSD)</translation>
     </message>
     <message>
         <source>Speed Control</source>
@@ -2281,11 +2299,6 @@ DuckStation을 제거하면 이 파일이 삭제됩니다.</translation>
         <source>Notifications</source>
         <comment>settings_category_achievement_notifications</comment>
         <translation>알림</translation>
-    </message>
-    <message>
-        <source>Overlays</source>
-        <comment>settings_category_achievement_overlays</comment>
-        <translation>오버레이</translation>
     </message>
     <message>
         <source>Touchscreen Controller Opacity</source>
@@ -2879,11 +2892,6 @@ DuckStation을 제거하면 이 파일이 삭제됩니다.</translation>
         <translation>되감기</translation>
     </message>
     <message>
-        <source>Save States</source>
-        <comment>settings_category_save_states</comment>
-        <translation>상태 저장</translation>
-    </message>
-    <message>
         <source>Enable Rewinding</source>
         <comment>settings_rewind_enable</comment>
         <translation>되감기 활성화</translation>
@@ -3286,16 +3294,6 @@ DuckStation을 제거하면 이 파일이 삭제됩니다.</translation>
         <translation>DuckStation에 오신 것을 환영합니다!</translation>
     </message>
     <message>
-        <source>Please choose a theme and language, then tap Next to get started.</source>
-        <comment>setup_wizard_welcome_second_paragraph</comment>
-        <translation>테마와 언어를 선택한 후 다음을 눌러 시작하세요.</translation>
-    </message>
-    <message>
-        <source>Connect a controller and use automatic mapping for either player. Detailed bindings can be changed later in Input Settings.</source>
-        <comment>setup_wizard_input_setup_message</comment>
-        <translation>컨트롤러를 연결하고 원하는 플레이어에 자동 매핑을 사용하세요. 세부 할당은 나중에 입력 설정에서 변경할 수 있습니다.</translation>
-    </message>
-    <message>
         <source>Mapped Device</source>
         <comment>setup_wizard_mapped_device</comment>
         <translation>매핑된 장치</translation>
@@ -3328,11 +3326,6 @@ Are you sure you wish to continue without selecting a BIOS image?</source>
         <translation>바이오스 이미지를 찾을 수 없습니다. DuckStation은 바이오스 이미지 없이는 게임을 실행할 수 없습니다.
 
 바이오스 이미지를 선택하지 않고 계속하시겠습니까?</translation>
-    </message>
-    <message>
-        <source>View Selection</source>
-        <comment>setup_wizard_view_title</comment>
-        <translation>보기 선택</translation>
     </message>
     <message>
         <source>List View</source>
@@ -3391,11 +3384,6 @@ Are you sure you wish to continue without selecting a BIOS image?</source>
         <source>Hides touch controls after the specified time. A delay of zero will not hide the controls.</source>
         <comment>settings_summary_touchscreen_auto_hide_time</comment>
         <translation>지정한 시간이 지나면 터치 조작부를 숨깁니다. 지연 시간을 0으로 설정하면 숨기지 않습니다.</translation>
-    </message>
-    <message>
-        <source>Advanced Settings</source>
-        <comment>settings_advanced</comment>
-        <translation>고급 설정</translation>
     </message>
     <message>
         <source>Disable All</source>
@@ -3540,6 +3528,21 @@ Your touchscreen controller layout was also converted, but the new controller is
         <source>Stops games from timing out while waiting for vertical blank when overclocking.</source>
         <comment>settings_summary_idle_timeout_scale</comment>
         <translation>오버클럭 중 수직 귀선을 기다리다가 게임이 시간 초과되는 것을 방지합니다.</translation>
+    </message>
+    <message>
+        <source>Keeps BIOS images where file managers can access them.</source>
+        <comment>bios_use_local_storage_summary</comment>
+        <translation>파일 관리자로 접근할 수 있는 위치에 바이오스 이미지를 저장합니다.</translation>
+    </message>
+    <message>
+        <source>BIOS Folder Location</source>
+        <comment>bios_folder_location</comment>
+        <translation>바이오스 폴더 위치</translation>
+    </message>
+    <message>
+        <source>Use 4:3 For FMVs</source>
+        <comment>settings_force_4_3_for_24_bit</comment>
+        <translation>동영상에 4:3 화면비 사용</translation>
     </message>
     <message>
         <source>Enable Recompiler Idle Loop Fast Forward</source>
@@ -4117,6 +4120,16 @@ Your touchscreen controller layout was also converted, but the new controller is
         <translation>그래픽을 그리는 데 두 번째 스레드를 사용합니다. 속도가 크게 향상되며 안전하게 사용할 수 있습니다.</translation>
     </message>
     <message>
+        <source>Software Renderer Texture Cache</source>
+        <comment>settings_sw_texture_cache</comment>
+        <translation>소프트웨어 렌더러 텍스처 캐시</translation>
+    </message>
+    <message>
+        <source>Emulates the console GPU&apos;s texture cache in the software renderer. Fixes games which sample the framebuffer while drawing to it, but reduces performance.</source>
+        <comment>settings_summary_sw_texture_cache</comment>
+        <translation>소프트웨어 렌더러에서 콘솔 GPU의 텍스처 캐시를 에뮬레이션합니다. 프레임버퍼에 그리는 동시에 해당 버퍼를 읽는 게임의 문제를 해결하지만 성능은 저하됩니다.</translation>
+    </message>
+    <message>
         <source>OSD Theme</source>
         <comment>settings_fullscreen_ui_theme</comment>
         <translation>OSD 테마</translation>
@@ -4222,6 +4235,11 @@ Your touchscreen controller layout was also converted, but the new controller is
         <translation>%s 파일을 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다.</translation>
     </message>
     <message>
+        <source>Audio Output</source>
+        <comment>settings_category_audio_configuration</comment>
+        <translation>오디오 출력</translation>
+    </message>
+    <message>
         <source>Surround Decoding</source>
         <comment>settings_category_audio_surround</comment>
         <translation>서라운드 디코딩</translation>
@@ -4267,6 +4285,26 @@ Your touchscreen controller layout was also converted, but the new controller is
         <translation>격자 보기에서 각 게임의 커버 아래에 타이틀을 표시합니다.</translation>
     </message>
     <message>
+        <source>Grid Columns (Portrait)</source>
+        <comment>settings_grid_columns_portrait</comment>
+        <translation>격자 열 수(세로 화면)</translation>
+    </message>
+    <message>
+        <source>Sets how many covers fit across the grid view in portrait. Pinching the grid also changes this.</source>
+        <comment>settings_summary_grid_columns_portrait</comment>
+        <translation>세로 화면의 격자에서 한 줄에 표시할 표지 수를 설정합니다. 격자를 두 손가락으로 오므리거나 벌려도 바꿀 수 있습니다.</translation>
+    </message>
+    <message>
+        <source>Grid Columns (Landscape)</source>
+        <comment>settings_grid_columns_landscape</comment>
+        <translation>격자 열 수(가로 화면)</translation>
+    </message>
+    <message>
+        <source>Sets how many covers fit across the grid view in landscape. Pinching the grid also changes this.</source>
+        <comment>settings_summary_grid_columns_landscape</comment>
+        <translation>가로 화면의 격자에서 한 줄에 표시할 표지 수를 설정합니다. 격자를 두 손가락으로 오므리거나 벌려도 바꿀 수 있습니다.</translation>
+    </message>
+    <message>
         <source>Show Start File Button</source>
         <comment>settings_show_start_file_button</comment>
         <translation>‘파일 시작’ 버튼 표시</translation>
@@ -4292,6 +4330,16 @@ Your touchscreen controller layout was also converted, but the new controller is
         <translation>기본 렌더링</translation>
     </message>
     <message>
+        <source>More Settings</source>
+        <comment>settings_category_more_settings</comment>
+        <translation>추가 설정</translation>
+    </message>
+    <message>
+        <source>Filtering &amp; Scaling</source>
+        <comment>settings_category_graphics_filtering</comment>
+        <translation>필터링 및 크기 조정</translation>
+    </message>
+    <message>
         <source>Advanced Rendering</source>
         <comment>settings_category_graphics_advanced_rendering</comment>
         <translation>고급 렌더링</translation>
@@ -4300,6 +4348,11 @@ Your touchscreen controller layout was also converted, but the new controller is
         <source>Graphics Settings</source>
         <comment>settings_category_graphics_settings</comment>
         <translation>그래픽 설정</translation>
+    </message>
+    <message>
+        <source>Indicators</source>
+        <comment>settings_category_achievement_overlays</comment>
+        <translation>표시기</translation>
     </message>
     <message>
         <source>From Game List</source>
@@ -4825,6 +4878,11 @@ Your touchscreen controller layout was also converted, but the new controller is
         <translation>소프트웨어 렌더링 전환</translation>
     </message>
     <message>
+        <source>Toggle On-Screen Display</source>
+        <comment>emulation_menu_toggle_osd</comment>
+        <translation>화면 표시 전환</translation>
+    </message>
+    <message>
         <source>Change Disc</source>
         <comment>emulation_menu_change_media</comment>
         <translation>디스크 교체</translation>
@@ -4858,6 +4916,16 @@ Your touchscreen controller layout was also converted, but the new controller is
         <source>Controller Settings</source>
         <comment>emulation_menu_input_settings</comment>
         <translation>컨트롤러 설정</translation>
+    </message>
+    <message>
+        <source>Press to show or hide, hold to move</source>
+        <comment>emulation_menu_edit_hint_gamepad</comment>
+        <translation>누르면 표시하거나 숨기고, 길게 누르면 이동합니다</translation>
+    </message>
+    <message>
+        <source>Save State Options</source>
+        <comment>settings_category_save_states</comment>
+        <translation>상태 저장 옵션</translation>
     </message>
     <message>
         <source>Saves state periodically so you can rewind any mistakes while playing.</source>
@@ -5381,6 +5449,16 @@ Your touchscreen controller layout was also converted, but the new controller is
         <translation>후처리 설정 복사</translation>
     </message>
     <message>
+        <source>Skip</source>
+        <comment>setup_wizard_skip</comment>
+        <translation>건너뛰기</translation>
+    </message>
+    <message>
+        <source>%1$d of %2$d</source>
+        <comment>setup_wizard_page_format</comment>
+        <translation>%1$d / %2$d</translation>
+    </message>
+    <message>
         <source>Just a few setup steps are necessary before you can run games.</source>
         <comment>setup_wizard_welcome_first_paragraph</comment>
         <translation>게임을 실행하기 전에 몇 가지 설정만 하면 됩니다.</translation>
@@ -5389,11 +5467,6 @@ Your touchscreen controller layout was also converted, but the new controller is
         <source>Game Folders</source>
         <comment>setup_wizard_game_folders_title</comment>
         <translation>게임 폴더</translation>
-    </message>
-    <message>
-        <source>DuckStation will automatically detect games in the folders you specify here. You should add at least one folder to scan. Please do not add the top of your storage volume, otherwise scanning will take a very long time.</source>
-        <comment>setup_wizard_game_folders_message</comment>
-        <translation>DuckStation은 여기에서 지정한 폴더의 게임을 자동으로 감지합니다. 검색할 폴더를 하나 이상 추가하세요. 저장 장치의 최상위 폴더를 추가하면 검색에 매우 오랜 시간이 걸리므로 추가하지 마세요.</translation>
     </message>
     <message>
         <source>Controller Setup</source>
@@ -5416,20 +5489,6 @@ Your touchscreen controller layout was also converted, but the new controller is
         <translation>폴더를 추가할 때까지 게임 목록이 비어 있게 됩니다. 그래도 계속하시겠습니까?</translation>
     </message>
     <message>
-        <source>Interface Selection</source>
-        <comment>setup_wizard_interface_title</comment>
-        <translation>인터페이스 선택</translation>
-    </message>
-    <message>
-        <source>Choose the interface DuckStation should show when it starts. Standard Mode is designed for touchscreens, while Big Picture Mode is a fullscreen interface designed for navigation with a controller.
-
-You can change this later with the &quot;Start in Big Picture Mode&quot; option in Interface Settings.</source>
-        <comment>setup_wizard_interface_message</comment>
-        <translation>DuckStation을 시작할 때 표시할 인터페이스를 선택하세요. 표준 모드는 터치스크린 사용에 적합하며, 빅피처 모드는 컨트롤러로 탐색하도록 설계된 전체 화면 인터페이스입니다.
-
-나중에 인터페이스 설정의 &quot;빅피처 모드로 시작&quot; 옵션에서 변경할 수 있습니다.</translation>
-    </message>
-    <message>
         <source>Standard Mode</source>
         <comment>setup_wizard_standard_mode</comment>
         <translation>표준 모드</translation>
@@ -5443,16 +5502,6 @@ You can change this later with the &quot;Start in Big Picture Mode&quot; option 
         <source>Big Picture Mode is not recommended for phones</source>
         <comment>setup_wizard_big_picture_warning_title</comment>
         <translation>휴대폰에서는 빅피처 모드를 권장하지 않습니다</translation>
-    </message>
-    <message>
-        <source>It is intended for TVs and handheld gaming devices used with a controller. It currently uses more battery than Standard Mode.</source>
-        <comment>setup_wizard_big_picture_warning_message</comment>
-        <translation>이 모드는 컨트롤러와 함께 사용하는 TV 및 휴대용 게임 기기를 위한 모드입니다. 현재 표준 모드보다 배터리를 더 많이 소모합니다.</translation>
-    </message>
-    <message>
-        <source>Choose how games should be displayed in the main list.</source>
-        <comment>setup_wizard_view_message</comment>
-        <translation>기본 목록에서 게임을 표시할 방식을 선택하세요.</translation>
     </message>
     <message>
         <source>Alignment (Landscape)</source>
@@ -6010,6 +6059,21 @@ Are you sure you want to continue?</source>
         <translation>유휴 시간 초과 조정 활성화</translation>
     </message>
     <message>
+        <source>Enables Immediate Key On/Off</source>
+        <comment>patch_codes_effect_spu_immediate_key_on_off</comment>
+        <translation>보이스 즉시 켜기/끄기 활성화</translation>
+    </message>
+    <message>
+        <source>Draws Oversized Polygons</source>
+        <comment>patch_codes_effect_oversized_polygons</comment>
+        <translation>크기 한도를 초과하는 폴리곤 그리기</translation>
+    </message>
+    <message>
+        <source>Enables CD-ROM Read Speedup</source>
+        <comment>patch_codes_effect_cdrom_read_speedup</comment>
+        <translation>CD-ROM 읽기 가속 활성화</translation>
+    </message>
+    <message>
         <source>Restricted in Hardcore Mode</source>
         <comment>patch_codes_effect_hardcore_restricted</comment>
         <translation>하드코어 모드에서 제한됨</translation>
@@ -6190,6 +6254,26 @@ Are you sure you want to continue?</source>
         <translation>게임을 읽고 검사하는 중…</translation>
     </message>
     <message>
+        <source>Audio mismatch, usually harmless</source>
+        <comment>disc_verify_item_audio_mismatch</comment>
+        <translation>오디오 불일치(대개 문제없음)</translation>
+    </message>
+    <message>
+        <source>Not checked</source>
+        <comment>disc_verify_item_not_checked</comment>
+        <translation>확인하지 않음</translation>
+    </message>
+    <message>
+        <source>Some audio tracks do not match the known dump. This is common, and usually caused by the disc drive&apos;s read offset when the disc was dumped. It is unlikely to affect gameplay, but a bad dump cannot be ruled out.</source>
+        <comment>disc_verify_audio_mismatch_description</comment>
+        <translation>일부 오디오 트랙이 알려진 디스크 이미지와 일치하지 않습니다. 흔히 발생하며, 일반적으로 이미지를 만들 때 사용한 디스크 드라이브의 읽기 오프셋 때문입니다. 플레이에 영향을 줄 가능성은 낮지만 이미지에 문제가 있을 수도 있습니다.</translation>
+    </message>
+    <message>
+        <source>The remaining tracks could not be checked, because the first track does not match a known dump.</source>
+        <comment>disc_verify_not_checked_description</comment>
+        <translation>첫 번째 트랙이 알려진 어떤 디스크 이미지와도 일치하지 않아 나머지 트랙을 확인할 수 없습니다.</translation>
+    </message>
+    <message>
         <source>Enable Global Save States</source>
         <comment>settings_enable_global_save_states</comment>
         <translation>전역 세이브 스테이트 활성화</translation>
@@ -6198,6 +6282,11 @@ Are you sure you want to continue?</source>
         <source>Makes the legacy global save state slots available. These slots are independent of the current game.</source>
         <comment>settings_summary_enable_global_save_states</comment>
         <translation>기존 전역 세이브 스테이트 슬롯을 사용할 수 있게 합니다. 이 슬롯은 현재 게임과 독립적입니다.</translation>
+    </message>
+    <message>
+        <source>RetroAchievements</source>
+        <comment>setup_wizard_achievements_title</comment>
+        <translation>레트로어치브먼트</translation>
     </message>
     <message>
         <source>Screenshot Size</source>
@@ -6866,9 +6955,113 @@ bin 형식의 멀티트랙 게임을 시작하려면 큐 시트(.cue)가 필요�
         <translation>게임이 CD-ROM을 정지하면 게임의 다음 디스크로 자동 전환합니다. 모든 게임에서 작동하는 것은 아닙니다.</translation>
     </message>
     <message>
+        <source>BIOS Image</source>
+        <comment>setup_wizard_bios_title</comment>
+        <translation>바이오스 이미지</translation>
+    </message>
+    <message>
+        <source>DuckStation requires a PS1 or PS2 BIOS in order to run.
+
+For legal reasons, you must obtain it from an actual console that you own. Use Caetla, Unirom or another utility to create an image of your console&apos;s BIOS, then install it here.</source>
+        <comment>setup_wizard_bios_message</comment>
+        <translation>DuckStation을 실행하려면 PS1 또는 PS2 바이오스가 필요합니다.
+
+법적 이유로 본인이 소유한 실제 콘솔에서 바이오스를 추출해야 합니다. Caetla, Unirom 등의 도구로 콘솔의 바이오스 이미지를 만든 뒤 여기에 설치하세요.</translation>
+    </message>
+    <message>
+        <source>Icons, grid columns and titles</source>
+        <comment>settings_tab_game_list_summary</comment>
+        <translation>아이콘, 격자 열 수 및 제목</translation>
+    </message>
+    <message>
+        <source>Message Options</source>
+        <comment>settings_tab_message_options</comment>
+        <translation>메시지 옵션</translation>
+    </message>
+    <message>
+        <source>Animation, location and durations</source>
+        <comment>settings_tab_message_options_summary</comment>
+        <translation>애니메이션, 위치 및 표시 시간</translation>
+    </message>
+    <message>
+        <source>Boot, CPU and CD-ROM</source>
+        <comment>settings_tab_console_summary</comment>
+        <translation>부팅, CPU 및 CD-ROM</translation>
+    </message>
+    <message>
+        <source>Console Hardware</source>
+        <comment>settings_tab_console_hardware</comment>
+        <translation>콘솔 하드웨어</translation>
+    </message>
+    <message>
+        <source>Region, frame rate, RAM and VRAM</source>
+        <comment>settings_tab_console_hardware_summary</comment>
+        <translation>지역, 프레임 속도, RAM 및 VRAM</translation>
+    </message>
+    <message>
+        <source>Speed, latency, rewind and runahead</source>
+        <comment>settings_tab_emulation_summary</comment>
+        <translation>속도, 지연, 되감기 및 선행 실행</translation>
+    </message>
+    <message>
+        <source>Compression and backups</source>
+        <comment>settings_tab_save_states_summary</comment>
+        <translation>압축 및 백업</translation>
+    </message>
+    <message>
         <source>Renderer, resolution, display and screenshots</source>
         <comment>settings_tab_graphics_summary</comment>
         <translation>렌더러, 해상도, 화면 및 스크린샷</translation>
+    </message>
+    <message>
+        <source>Downsampling, dithering, deinterlacing and cropping</source>
+        <comment>settings_tab_advanced_rendering_summary</comment>
+        <translation>하향 표본화, 디더링, 인터레이스 제거 및 자르기</translation>
+    </message>
+    <message>
+        <source>Orientation, alignment, rotation and cropping</source>
+        <comment>settings_tab_game_display_summary</comment>
+        <translation>방향, 정렬, 회전 및 자르기</translation>
+    </message>
+    <message>
+        <source>Texture cache, replacement and dumping</source>
+        <comment>settings_tab_texture_replacements_summary</comment>
+        <translation>텍스처 캐시, 교체 및 덤프</translation>
+    </message>
+    <message>
+        <source>Resolution, format, file names and quality</source>
+        <comment>settings_tab_screenshots_summary</comment>
+        <translation>해상도, 형식, 파일 이름 및 품질</translation>
+    </message>
+    <message>
+        <source>Backend, stretch mode, buffer and latency</source>
+        <comment>settings_tab_audio_output_summary</comment>
+        <translation>음향 백엔드, 스트레치 모드, 버퍼 및 지연 시간</translation>
+    </message>
+    <message>
+        <source>Speaker layout and channel options</source>
+        <comment>settings_tab_surround_decoding_summary</comment>
+        <translation>스피커 배치 및 채널 옵션</translation>
+    </message>
+    <message>
+        <source>Notification Options</source>
+        <comment>settings_tab_notification_options</comment>
+        <translation>알림 옵션</translation>
+    </message>
+    <message>
+        <source>Duration, location and size</source>
+        <comment>settings_tab_notification_options_summary</comment>
+        <translation>표시 시간, 위치 및 크기</translation>
+    </message>
+    <message>
+        <source>Challenges, progress and leaderboard trackers</source>
+        <comment>settings_tab_achievement_indicators_summary</comment>
+        <translation>도전 지표, 진행률 표시기 및 순위표 추적기</translation>
+    </message>
+    <message>
+        <source>Image used for each console region</source>
+        <comment>settings_tab_bios_selection_summary</comment>
+        <translation>각 콘솔 지역에서 사용할 바이오스 이미지</translation>
     </message>
     <message>
         <source>Games kept in local storage</source>
@@ -6888,13 +7081,6 @@ bin 형식의 멀티트랙 게임을 시작하려면 큐 시트(.cue)가 필요�
         <source>Use Local Storage</source>
         <comment>bios_use_local_storage</comment>
         <translation>로컬 저장소 사용</translation>
-    </message>
-    <message>
-        <source>Keeps BIOS images in local storage, which file managers can access. These files are deleted if DuckStation is uninstalled.
-%s</source>
-        <comment>bios_use_local_storage_summary</comment>
-        <translation>파일 관리자로 접근할 수 있는 로컬 저장소에 BIOS 이미지를 보관합니다. DuckStation을 제거하면 이 파일이 삭제됩니다.
-%s</translation>
     </message>
     <message>
         <source>Frame Rate</source>
@@ -6970,21 +7156,6 @@ bin 형식의 멀티트랙 게임을 시작하려면 큐 시트(.cue)가 필요�
         <source>Writes backgrounds that can be replaced to the dump directory. Dumping can use a large amount of storage space.</source>
         <comment>settings_summary_enable_vram_write_dumping</comment>
         <translation>교체할 수 있는 배경을 덤프 디렉터리에 저장합니다. 덤프에 많은 저장 공간이 필요할 수 있습니다.</translation>
-    </message>
-    <message>
-        <source>Texture Replacement Settings</source>
-        <comment>settings_texture_replacement_settings</comment>
-        <translation>텍스처 교체 설정</translation>
-    </message>
-    <message>
-        <source>These settings fine-tune the behavior of the texture replacement system.</source>
-        <comment>settings_summary_texture_replacement_settings</comment>
-        <translation>텍스처 교체 동작을 세부적으로 조정합니다.</translation>
-    </message>
-    <message>
-        <source>This will restore all texture replacement settings in this dialog to their defaults. Do you want to continue?</source>
-        <comment>settings_texture_replacement_restore_defaults_message</comment>
-        <translation>이 대화상자의 모든 텍스처 교체 설정을 기본값으로 되돌립니다. 계속하시겠습니까?</translation>
     </message>
     <message>
         <source>Texture Dumping Mode</source>
@@ -7393,6 +7564,92 @@ bin 형식의 멀티트랙 게임을 시작하려면 큐 시트(.cue)가 필요�
         <translation>고급 설정 표시</translation>
     </message>
     <message>
+        <source>DuckStation finds games in the folders you add here. Avoid adding the top of your storage volume, as scanning it will take a very long time.</source>
+        <comment>setup_wizard_game_folders_message</comment>
+        <translation>DuckStation은 여기에 추가한 폴더에서 게임을 찾습니다. 저장소의 최상위 폴더를 추가하면 검색에 매우 오래 걸리므로 피하세요.</translation>
+    </message>
+    <message>
+        <source>No game folders have been added.</source>
+        <comment>setup_wizard_game_folders_empty</comment>
+        <translation>추가된 게임 폴더가 없습니다.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%d folders added</source>
+        <comment>setup_wizard_game_folders_count</comment>
+        <extracomment>Android plural quantities: one=&quot;%d folder added&quot;; other=&quot;%d folders added&quot;</extracomment>
+        <translation>
+            <numerusform>폴더 %d개를 추가했습니다</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Internal storage</source>
+        <comment>setup_wizard_internal_storage</comment>
+        <translation>내부 저장소</translation>
+    </message>
+    <message>
+        <source>You can play with the on-screen touch controls, so a controller is optional. To use one, connect it and map it automatically. Detailed bindings can be changed later in Input Settings.</source>
+        <comment>setup_wizard_input_setup_message</comment>
+        <translation>화면의 터치 조작으로 게임을 할 수 있으므로 컨트롤러는 필수가 아닙니다. 사용하려면 연결한 뒤 자동 매핑을 실행하세요. 나중에 입력 설정에서 개별 입력 할당을 변경할 수 있습니다.</translation>
+    </message>
+    <message>
+        <source>Automatic Mapping</source>
+        <comment>setup_wizard_automatic_mapping</comment>
+        <translation>자동 매핑</translation>
+    </message>
+    <message numerus="yes">
+        <source>%d BIOS images found</source>
+        <comment>setup_wizard_bios_found</comment>
+        <extracomment>Android plural quantities: one=&quot;%d BIOS image found&quot;; other=&quot;%d BIOS images found&quot;</extracomment>
+        <translation>
+            <numerusform>바이오스 이미지 %d개를 찾았습니다</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>You can install additional images if desired.</source>
+        <comment>setup_wizard_bios_install_more</comment>
+        <translation>원할 경우 바이오스 이미지를 추가로 설치할 수 있습니다.</translation>
+    </message>
+    <message>
+        <source>Games cannot run until you install one.</source>
+        <comment>setup_wizard_bios_install_required</comment>
+        <translation>바이오스 이미지를 설치해야 게임을 실행할 수 있습니다.</translation>
+    </message>
+    <message>
+        <source>Advanced BIOS Settings</source>
+        <comment>setup_wizard_bios_advanced</comment>
+        <translation>고급 바이오스 설정</translation>
+    </message>
+    <message>
+        <source>Image for each region and installed images</source>
+        <comment>setup_wizard_bios_advanced_summary</comment>
+        <translation>지역별 바이오스 이미지 및 설치된 이미지</translation>
+    </message>
+    <message>
+        <source>Interface</source>
+        <comment>setup_wizard_interface_title</comment>
+        <translation>인터페이스</translation>
+    </message>
+    <message>
+        <source>Choose how DuckStation looks when it starts. You can change this later in Interface Settings.</source>
+        <comment>setup_wizard_interface_message</comment>
+        <translation>DuckStation을 시작할 때 표시할 인터페이스를 선택하세요. 나중에 인터페이스 설정에서 변경할 수 있습니다.</translation>
+    </message>
+    <message>
+        <source>Startup Interface</source>
+        <comment>setup_wizard_startup_interface</comment>
+        <translation>시작 시 인터페이스</translation>
+    </message>
+    <message>
+        <source>It is intended for TVs and handheld gaming devices with a controller where the standard UI is not usable, and does not support all features.</source>
+        <comment>setup_wizard_big_picture_warning_message</comment>
+        <translation>일반 인터페이스를 쓰기 어려운 TV나 휴대용 게임기에서 컨트롤러로 조작하는 데 적합합니다. 일부 기능은 지원하지 않습니다.</translation>
+    </message>
+    <message>
+        <source>Game List View</source>
+        <comment>setup_wizard_view_title</comment>
+        <translation>게임 목록 보기 방식</translation>
+    </message>
+    <message>
         <source>Search Settings</source>
         <comment>settings_search</comment>
         <translation>설정 검색</translation>
@@ -7561,20 +7818,6 @@ ${serial}: 게임 일련번호.</translation>
         <translation>&apos;%s&apos; BIOS를 제거하시겠습니까? 이 작업은 되돌릴 수 없습니다.</translation>
     </message>
     <message>
-        <source>Import BIOS</source>
-        <comment>setup_wizard_bios_title</comment>
-        <translation>BIOS 가져오기</translation>
-    </message>
-    <message>
-        <source>A PS1 or PS2 BIOS image is required to play games and is not optional.
-        This image should be dumped from your own console, using tools such as Caetla or Unirom. There are plenty of
-        guides available online on how to dump your console&apos;s BIOS.</source>
-        <comment>setup_wizard_bios_message</comment>
-        <translation>게임을 플레이하려면 PS1 또는 PS2 BIOS 이미지가 반드시 필요합니다.
-        이 이미지는 Caetla나 Unirom 등의 도구를 사용하여 소유한 콘솔에서 추출해야 합니다.
-        콘솔의 BIOS를 추출하는 방법은 온라인의 여러 안내에서 확인할 수 있습니다.</translation>
-    </message>
-    <message>
         <source>Console</source>
         <comment>settings_tab_console</comment>
         <translation>콘솔</translation>
@@ -7608,16 +7851,6 @@ ${serial}: 게임 일련번호.</translation>
         <source>Theme, fonts, messages and statistics overlays</source>
         <comment>settings_tab_osd_summary</comment>
         <translation>테마, 글꼴, 메시지 및 통계 오버레이</translation>
-    </message>
-    <message>
-        <source>Region, CPU and CD-ROM</source>
-        <comment>settings_tab_console_summary</comment>
-        <translation>지역, CPU 및 CD-ROM</translation>
-    </message>
-    <message>
-        <source>Speed, latency, rewind and save states</source>
-        <comment>settings_tab_emulation_summary</comment>
-        <translation>속도, 지연 시간, 되감기 및 상태 저장</translation>
     </message>
     <message>
         <source>Volume and sound output configuration</source>
@@ -7863,11 +8096,6 @@ Would you like to import one now?</source>
         <translation>3D 게임에서 시야각을 4:3에서 선택한 디스플레이 종횡비로 늘립니다.</translation>
     </message>
     <message>
-        <source>Force 4:3 For FMVs</source>
-        <comment>settings_force_4_3_for_24_bit</comment>
-        <translation>FMV에 4:3 강제 적용</translation>
-    </message>
-    <message>
         <source>Switches back to 4:3 display aspect ratio when displaying 24-bit content, usually FMVs.</source>
         <comment>settings_summary_force_4_3_for_24_bit</comment>
         <translation>24비트 콘텐츠(일반적으로 FMV)를 표시할 때 4:3 디스플레이 화면비로 다시 전환합니다.</translation>
@@ -7986,6 +8214,11 @@ Would you like to import one now?</source>
         <source>Loads all replacement texture to RAM, reducing stuttering at runtime.</source>
         <comment>settings_summary_preload_textures</comment>
         <translation>모든 대체 텍스처를 램에 불러와 런타임 시, 끊김 현상을 줄입니다.</translation>
+    </message>
+    <message>
+        <source>This will restore all texture replacement settings on this page to their defaults. Do you want to continue?</source>
+        <comment>settings_texture_replacement_restore_defaults_message</comment>
+        <translation>이 페이지의 모든 텍스처 교체 설정을 기본값으로 되돌립니다. 계속하시겠습니까?</translation>
     </message>
     <message>
         <source>Screenshots</source>
@@ -8161,6 +8394,16 @@ Would you like to import one now?</source>
         <translation>printf()에 대한 바이오스 호출을 기록합니다. 모든 게임에 디버깅 메시지가 포함되는 것은 아닙니다.</translation>
     </message>
     <message>
+        <source>SPU Immediate Key On/Off</source>
+        <comment>settings_spu_immediate_key_on_off</comment>
+        <translation>SPU 보이스 즉시 켜기/끄기</translation>
+    </message>
+    <message>
+        <source>Starts and stops voices as soon as the game requests it, instead of on the next audio sample. Can fix missing or stuck sounds when overclocking, but may break sound in other games.</source>
+        <comment>settings_summary_spu_immediate_key_on_off</comment>
+        <translation>다음 오디오 샘플을 기다리지 않고 게임이 요청하는 즉시 보이스를 시작하거나 중지합니다. 오버클럭 시 소리가 나지 않거나 계속 나는 문제를 해결할 수 있지만, 다른 게임에서는 소리가 제대로 나지 않을 수 있습니다.</translation>
+    </message>
+    <message>
         <source>Performance enhancement - jumps directly between blocks instead of returning to the dispatcher.</source>
         <comment>settings_summary_recompiler_block_linking</comment>
         <translation>성능 향상 - 디스패처로 돌아가지 않고 블록 사이를 직접 이동합니다.</translation>
@@ -8194,6 +8437,16 @@ Would you like to import one now?</source>
         <source>Always copies through the shadow texture. Will reduce performance.</source>
         <comment>settings_summary_disable_texture_copy_to_self</comment>
         <translation>항상 섀도 텍스처를 거쳐 복사합니다. 성능이 저하됩니다.</translation>
+    </message>
+    <message>
+        <source>Apply Patches Without Restart</source>
+        <comment>settings_apply_patches_without_restart</comment>
+        <translation>재시작 없이 패치 적용</translation>
+    </message>
+    <message>
+        <source>Enables and disables patches that require a restart immediately. Intended for testing patches, and may crash games. Patches that need more memory than the system started with will still wait for a restart.</source>
+        <comment>settings_summary_apply_patches_without_restart</comment>
+        <translation>재시작이 필요한 패치를 즉시 켜거나 끕니다. 패치 테스트용이며 게임이 비정상 종료될 수 있습니다. 시스템 시작 시 확보한 메모리보다 더 많은 메모리가 필요한 패치는 여전히 재시작해야 적용됩니다.</translation>
     </message>
     <message>
         <source>Uses perspective-correct interpolation for colors, which can improve visuals in some games.</source>
@@ -8639,11 +8892,6 @@ Would you like to import one now?</source>
         <source>Time Stretching</source>
         <comment>settings_category_time_stretching</comment>
         <translation>시간 스트레칭</translation>
-    </message>
-    <message>
-        <source>None</source>
-        <comment>controller_type_none</comment>
-        <translation>없음</translation>
     </message>
     <message>
         <source>Fast Forward</source>
@@ -9724,6 +9972,10 @@ Your dump may be corrupted, or the physical disc is scratched.</source>
     <message>
         <source>Screenshot Size:</source>
         <translation>스크린샷 크기 :</translation>
+    </message>
+    <message>
+        <source>Screenshot Format:</source>
+        <translation>스크린샷 형식:</translation>
     </message>
     <message>
         <source>Quality:</source>
@@ -12839,42 +13091,6 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>1프레임</translation>
     </message>
     <message>
-        <source>2 Frames</source>
-        <translation>2프레임</translation>
-    </message>
-    <message>
-        <source>3 Frames</source>
-        <translation>3프레임</translation>
-    </message>
-    <message>
-        <source>4 Frames</source>
-        <translation>4프레임</translation>
-    </message>
-    <message>
-        <source>5 Frames</source>
-        <translation>5프레임</translation>
-    </message>
-    <message>
-        <source>6 Frames</source>
-        <translation>6프레임</translation>
-    </message>
-    <message>
-        <source>7 Frames</source>
-        <translation>7프레임</translation>
-    </message>
-    <message>
-        <source>8 Frames</source>
-        <translation>8프레임</translation>
-    </message>
-    <message>
-        <source>9 Frames</source>
-        <translation>9프레임</translation>
-    </message>
-    <message>
-        <source>10 Frames</source>
-        <translation>10프레임</translation>
-    </message>
-    <message>
         <source>Enable for Analog Input</source>
         <translation>아날로그 입력에 활성화</translation>
     </message>
@@ -12925,6 +13141,10 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     <message>
         <source>100% (Normal Speed)</source>
         <translation>100%(일반 속도)</translation>
+    </message>
+    <message>
+        <source> Frames</source>
+        <translation> 프레임</translation>
     </message>
     <message>
         <source>Runs the game very slightly faster or slower so its frame rate exactly matches your display&apos;s refresh rate. With VSync on, this gives the smoothest motion, but the game may run up to 1% faster than it should. It has no effect if the two rates are too far apart. &lt;strong&gt;Turn this off if you have a GSync/FreeSync display, since the display already changes its refresh rate to match the game.&lt;/strong&gt;</source>
@@ -13123,14 +13343,6 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>-</translation>
     </message>
     <message>
-        <source>1 Frame</source>
-        <translation>1프레임</translation>
-    </message>
-    <message>
-        <source>10 Frames</source>
-        <translation>10프레임</translation>
-    </message>
-    <message>
         <source>10x</source>
         <translation>10배</translation>
     </message>
@@ -13163,64 +13375,32 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>1배</translation>
     </message>
     <message>
-        <source>2 Frames</source>
-        <translation>2프레임</translation>
-    </message>
-    <message>
         <source>2x</source>
         <translation>2배</translation>
-    </message>
-    <message>
-        <source>3 Frames</source>
-        <translation>3프레임</translation>
     </message>
     <message>
         <source>3x (for 720p)</source>
         <translation>3배(720p용)</translation>
     </message>
     <message>
-        <source>4 Frames</source>
-        <translation>4프레임</translation>
-    </message>
-    <message>
         <source>4x</source>
         <translation>4배</translation>
-    </message>
-    <message>
-        <source>5 Frames</source>
-        <translation>5프레임</translation>
     </message>
     <message>
         <source>5x (for 1080p)</source>
         <translation>5배(1080p용)</translation>
     </message>
     <message>
-        <source>6 Frames</source>
-        <translation>6프레임</translation>
-    </message>
-    <message>
         <source>6x (for 1440p)</source>
         <translation>6배(1440p용)</translation>
-    </message>
-    <message>
-        <source>7 Frames</source>
-        <translation>7프레임</translation>
     </message>
     <message>
         <source>7x</source>
         <translation>7배</translation>
     </message>
     <message>
-        <source>8 Frames</source>
-        <translation>8프레임</translation>
-    </message>
-    <message>
         <source>8x</source>
         <translation>8배</translation>
-    </message>
-    <message>
-        <source>9 Frames</source>
-        <translation>9프레임</translation>
     </message>
     <message>
         <source>9x (for 4K)</source>
@@ -13331,6 +13511,10 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>이미지 패치 적용</translation>
     </message>
     <message>
+        <source>Apply Patches Without Restart</source>
+        <translation>재시작 없이 패치 적용</translation>
+    </message>
+    <message>
         <source>Are you sure you want to clear all mappings for this controller?
 
 You cannot undo this action.</source>
@@ -13391,6 +13575,10 @@ You cannot undo this action.</source>
         <translation>자동 감지</translation>
     </message>
     <message>
+        <source>Auto-Enable Patches</source>
+        <translation>패치 자동 활성화</translation>
+    </message>
+    <message>
         <source>Automatic</source>
         <translation>자동</translation>
     </message>
@@ -13421,6 +13609,10 @@ You cannot undo this action.</source>
     <message>
         <source>Automatically applies patches to disc images when they are present, currently only PPF is supported.</source>
         <translation>디스크 이미지에 패치가 있을 때 자동으로 패치를 적용하며, 현재는 PPF만 지원됩니다.</translation>
+    </message>
+    <message>
+        <source>Automatically enables game patches made for enhancements such as PGXP and widescreen rendering, when available and the enhancement is in use.</source>
+        <translation>PGXP나 와이드스크린 렌더링 같은 향상 기능을 사용 중이고 해당 패치가 있으면 게임 패치를 자동으로 활성화합니다.</translation>
     </message>
     <message>
         <source>Automatically resizes the window to match the internal resolution.</source>
@@ -13901,6 +14093,10 @@ You cannot undo this action.</source>
         <translation>Duck 아이콘 : icons8 (https://icons8.com/icon/74847/platforms.undefined.short-title)</translation>
     </message>
     <message>
+        <source>Emulates the console GPU&apos;s texture cache in the software renderer. Fixes games which sample the framebuffer while drawing to it, but reduces performance.</source>
+        <translation>소프트웨어 렌더러에서 콘솔 GPU의 텍스처 캐시를 에뮬레이션합니다. 프레임버퍼에 그리는 동시에 해당 버퍼를 읽는 게임의 문제를 해결하지만 성능은 저하됩니다.</translation>
+    </message>
+    <message>
         <source>Emulation Settings</source>
         <translation>에뮬레이션 설정</translation>
     </message>
@@ -14007,6 +14203,10 @@ You cannot undo this action.</source>
     <message>
         <source>Enables an anti-aliasing filter used by the pitch transposer.</source>
         <translation>음정 변환에 사용하는 앤티앨리어싱 필터를 활성화합니다.</translation>
+    </message>
+    <message>
+        <source>Enables and disables patches that require a restart immediately. Intended for testing patches, and may crash games. Patches that need more memory than the system started with will still wait for a restart.</source>
+        <translation>재시작이 필요한 패치를 즉시 켜거나 끕니다. 패치 테스트용이며 게임이 비정상 종료될 수 있습니다. 시스템 시작 시 확보한 메모리보다 더 많은 메모리가 필요한 패치는 여전히 재시작해야 적용됩니다.</translation>
     </message>
     <message>
         <source>Enables caching of guest textures, required for texture replacement.</source>
@@ -14632,6 +14832,10 @@ Please check your username and password, and try again.</source>
         <translation>화면 오른쪽 위에 직렬 포트 전송 속도를 표시합니다. 링크 케이블로 연결한 경우 에뮬레이션된 지연 시간과 상대 시스템을 기다린 시간도 표시합니다.</translation>
     </message>
     <message>
+        <source>Shows the history of frame rendering times as a graph in the top-right corner of the display.</source>
+        <translation>화면 오른쪽 상단에 프레임 렌더링 시간 기록을 그래프로 표시합니다.</translation>
+    </message>
+    <message>
         <source>Shows the host&apos;s CPU usage of each system thread in the top-right corner of the display.</source>
         <translation>화면 우측 상단에 각 시스템 스레드의 호스트 CPU 사용량이 표시됩니다.</translation>
     </message>
@@ -14646,6 +14850,10 @@ Please check your username and password, and try again.</source>
     <message>
         <source>Smooths out the blockiness of magnified textures on 2D objects.</source>
         <translation>2D 객체에서 확대된 텍스처의 각진 픽셀을 부드럽게 처리합니다.</translation>
+    </message>
+    <message>
+        <source>Software Renderer Texture Cache</source>
+        <translation>소프트웨어 렌더러 텍스처 캐시</translation>
     </message>
     <message>
         <source>Sort Alphabetically</source>
@@ -16854,10 +17062,6 @@ Do you want to delete the save state and boot the game anyway?</source>
         <translation>상태 표시기 표시</translation>
     </message>
     <message>
-        <source>Shows a visual history of frame times in the upper-left corner of the display.</source>
-        <translation>디스플레이의 왼쪽 상단 모서리에 프레임 시간의 시각적 기록을 표시합니다.</translation>
-    </message>
-    <message>
         <source>Shows enhancement settings in the bottom-right corner of the screen.</source>
         <translation>화면 오른쪽 하단에 향상 설정을 표시합니다.</translation>
     </message>
@@ -17360,6 +17564,13 @@ Do you want to {1} anyway?</source>
         </translation>
     </message>
     <message numerus="yes">
+        <source>%n Frames</source>
+        <comment>Runahead frame count</comment>
+        <translation>
+            <numerusform>%n프레임</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
         <source>%n button(s)</source>
         <translation>
             <numerusform>버튼 %n개</numerusform>
@@ -17771,6 +17982,10 @@ Do you want to enable cheats now?</source>
         <translation>이 게임에 사용할 수 있는 치트가 없습니다.</translation>
     </message>
     <message>
+        <source>No matching cheats found. Clear the search box to show all cheats.</source>
+        <translation>검색 조건과 일치하는 치트가 없습니다. 검색창을 비우면 모든 치트가 표시됩니다.</translation>
+    </message>
+    <message>
         <source>PCSXR Cheat Files (*.cht);;All Files (*.*)</source>
         <translation>PCSXR 치트 파일 (*.cht);;모든 파일 (*.*)</translation>
     </message>
@@ -18057,6 +18272,11 @@ Are you sure you want to continue?</source>
         <translation>게임 시작 시 SPU 초기화</translation>
     </message>
     <message>
+        <source>Force Software Texture Cache</source>
+        <comment>GameDatabase::Trait</comment>
+        <translation>소프트웨어 렌더러 텍스처 캐시 강제 적용</translation>
+    </message>
+    <message>
         <source>Fast boot disabled.</source>
         <translation>빠른 부팅이 비활성화되었습니다.</translation>
     </message>
@@ -18121,8 +18341,30 @@ Are you sure you want to continue?</source>
         <translation>리비전: {}</translation>
     </message>
     <message>
-        <source>No known dump found that matches this hash.</source>
-        <translation>이 해시와 일치하는 알려진 덤프가 없습니다.</translation>
+        <source>Data track mismatch, the image may be modified or damaged.</source>
+        <translation>데이터 트랙이 일치하지 않습니다. 이미지가 수정되었거나 손상되었을 수 있습니다.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Data track matches, %n audio tracks have the wrong length</source>
+        <comment>Image verification</comment>
+        <translation>
+            <numerusform>데이터 트랙은 일치하지만 오디오 트랙 %n개의 길이가 올바르지 않음</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Data track matches, %n audio tracks differ (usually harmless)</source>
+        <comment>Image verification</comment>
+        <translation>
+            <numerusform>데이터 트랙이 일치하고 오디오 트랙 %n개가 다름(대개 문제없음)</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>All tracks match a known dump</source>
+        <translation>모든 트랙이 알려진 디스크 이미지와 일치함</translation>
+    </message>
+    <message>
+        <source>Data track does not match any known dump, the image may be modified or damaged.</source>
+        <translation>데이터 트랙이 알려진 어떤 디스크 이미지와도 일치하지 않습니다. 이미지가 수정되었거나 손상되었을 수 있습니다.</translation>
     </message>
     <message>
         <source>Serial Mismatch: Disc {} vs Hash {}</source>
@@ -18798,6 +19040,22 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>활성화하면 SPU 보이스를 즉시 시작하거나 중지합니다. 오버클럭 시 소리가 나지 않는 문제를 해결할 수 있습니다.</translation>
     </message>
     <message>
+        <source>Draws Oversized Polygons</source>
+        <translation>크기 한도를 초과하는 폴리곤 그리기</translation>
+    </message>
+    <message>
+        <source>Draws polygons which are too large for the console&apos;s GPU when enabled, which can fill in missing walls or floors near the camera.</source>
+        <translation>켜면 콘솔 GPU가 그릴 수 없는 크기의 폴리곤도 그립니다. 카메라 근처에서 벽이나 바닥이 사라지는 현상을 해결할 수 있습니다.</translation>
+    </message>
+    <message>
+        <source>Enables CD-ROM Read Speedup</source>
+        <translation>CD-ROM 읽기 가속 활성화</translation>
+    </message>
+    <message>
+        <source>Uses maximum CD-ROM read speedup when enabled, unless you have selected a specific speed.</source>
+        <translation>이 옵션을 켜면 CD-ROM 읽기를 최대한 가속합니다. 속도를 별도로 지정했다면 지정한 속도를 사용합니다.</translation>
+    </message>
+    <message>
         <source>Only one of these patches can be enabled at a time. Enabling this patch disables the others.</source>
         <translation>이 패치들은 한 번에 하나만 활성화할 수 있습니다. 이 패치를 활성화하면 나머지 패치가 비활성화됩니다.</translation>
     </message>
@@ -19088,6 +19346,14 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <source>Hash Calculation Failed</source>
         <translation>해시 계산 실패</translation>
+    </message>
+    <message>
+        <source>This track could not be checked, because the first track does not match a known dump.</source>
+        <translation>첫 번째 트랙이 알려진 어떤 디스크 이미지와도 일치하지 않아 이 트랙을 확인할 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>This audio track does not match the known dump. This is common, and usually caused by the disc drive&apos;s read offset when the disc was dumped. It is unlikely to affect gameplay, but a bad dump cannot be ruled out.</source>
+        <translation>이 오디오 트랙이 알려진 디스크 이미지와 일치하지 않습니다. 흔히 발생하며, 일반적으로 이미지를 만들 때 사용한 디스크 드라이브의 읽기 오프셋 때문입니다. 플레이에 영향을 줄 가능성은 낮지만 이미지에 문제가 있을 수도 있습니다.</translation>
     </message>
     <message>
         <source>Search on redump.info</source>
@@ -19468,6 +19734,10 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <source>Disable Upscaled Direct Textures</source>
         <translation>직접 색상 텍스처 업스케일링 비활성화</translation>
+    </message>
+    <message>
+        <source>Software Renderer Texture Cache</source>
+        <translation>소프트웨어 렌더러 텍스처 캐시</translation>
     </message>
     <message>
         <source>Preserve Projection Precision:</source>
@@ -19901,6 +20171,10 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <source>Smooths blocky colour transitions in 24-bit content while preserving sharp outlines.</source>
         <translation>24비트 콘텐츠에서 블록 형태로 나타나는 색상 전환을 부드럽게 하면서 선명한 윤곽을 유지합니다.</translation>
+    </message>
+    <message>
+        <source>Emulates the console GPU&apos;s texture cache in the software renderer. Fixes games which sample the framebuffer while drawing to it, but reduces performance.</source>
+        <translation>소프트웨어 렌더러에서 콘솔 GPU의 텍스처 캐시를 에뮬레이션합니다. 프레임버퍼에 그리는 동시에 해당 버퍼를 읽는 게임의 문제를 해결하지만 성능은 저하됩니다.</translation>
     </message>
     <message>
         <source>Samples 16-bit direct-color textures at native resolution when upscaling. This can fix filtering of FMVs/backgrounds in some games, but may reduce the quality of render-to-texture effects.</source>
@@ -23786,6 +24060,30 @@ Error: {1}</source>
         <translation>메모리 카드 종류:</translation>
     </message>
     <message>
+        <source>New Card...</source>
+        <translation>새 카드 만들기...</translation>
+    </message>
+    <message>
+        <source>Edit Card...</source>
+        <translation>카드 편집...</translation>
+    </message>
+    <message>
+        <source>Reset to Default</source>
+        <translation>기본값으로 초기화</translation>
+    </message>
+    <message>
+        <source>Select path to new memory card image</source>
+        <translation>새 메모리 카드 이미지를 저장할 경로 선택</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>오류</translation>
+    </message>
+    <message>
+        <source>Failed to create memory card &apos;%1&apos;: %2</source>
+        <translation>메모리 카드 '%1' 생성 실패 : %2</translation>
+    </message>
+    <message>
         <source>Browse...</source>
         <translation>찾아보기...</translation>
     </message>
@@ -24498,16 +24796,91 @@ Error: {1}</source>
         <translation>대형 모터 진동 편향</translation>
     </message>
     <message>
-        <source>Sets the bias value for the large vibration motor. If vibration in some games is too weak or not functioning, try increasing this value. Negative values will decrease the intensity of vibration.</source>
-        <translation>대형 진동 모터의 편향값을 설정합니다. 일부 게임에서 진동이 너무 약하거나 작동하지 않는 경우 이 값을 늘려보세요. 음수 값은 진동 강도를 감소시킵니다.</translation>
-    </message>
-    <message>
         <source>Small Motor Vibration Bias</source>
         <translation>소형 모터 진동 편향</translation>
     </message>
+</context>
+<context>
+    <name>NeGconRumble</name>
+    <message>
+        <source>Disable Simultaneous Opposing Cardinal Directions</source>
+        <translation>동시 반대 방향 입력 비활성화</translation>
+    </message>
+    <message>
+        <source>Prevents concurrent left/right or up/down inputs from being presented to the game.</source>
+        <translation>왼쪽/오른쪽 또는 위쪽/아래쪽 입력이 동시에 게임에 전달되는 것을 방지합니다.</translation>
+    </message>
+    <message>
+        <source>Sets deadzone for steering axis.</source>
+        <translation>조향축의 데드존을 설정합니다.</translation>
+    </message>
+    <message>
+        <source>Sets saturation for steering axis.</source>
+        <translation>조향축의 포화도를 설정합니다.</translation>
+    </message>
+    <message>
+        <source>Sets linearity for steering axis.</source>
+        <translation>조향축의 선형성을 설정합니다.</translation>
+    </message>
+    <message>
+        <source>Sets scaling for steering axis.</source>
+        <translation>조향축의 스케일링을 설정합니다.</translation>
+    </message>
+    <message>
+        <source>Sets deadzone for button I.</source>
+        <translation>버튼 I에 데드존을 설정합니다.</translation>
+    </message>
+    <message>
+        <source>Sets saturation for button I.</source>
+        <translation>버튼 I의 포화도를 설정합니다.</translation>
+    </message>
+    <message>
+        <source>Sets linearity for button I.</source>
+        <translation>버튼 I의 선형성을 설정합니다.</translation>
+    </message>
+    <message>
+        <source>Sets scaling for button I.</source>
+        <translation>버튼 I의 스케일링을 설정합니다.</translation>
+    </message>
+    <message>
+        <source>Sets deadzone for button II.</source>
+        <translation>버튼 II의 데드존을 설정합니다.</translation>
+    </message>
+    <message>
+        <source>Sets saturation for button II.</source>
+        <translation>버튼 II의 포화도를 설정합니다.</translation>
+    </message>
+    <message>
+        <source>Sets linearity for button II.</source>
+        <translation>버튼 II의 선형성을 설정합니다.</translation>
+    </message>
+    <message>
+        <source>Sets scaling for button II.</source>
+        <translation>버튼 II의 스케일링을 설정합니다.</translation>
+    </message>
+    <message>
+        <source>Sets deadzone for left trigger.</source>
+        <translation>좌측 트리거의 데드존을 설정합니다.</translation>
+    </message>
+    <message>
+        <source>Sets saturation for left trigger.</source>
+        <translation>좌측 트리거의 포화도를 설정합니다.</translation>
+    </message>
+    <message>
+        <source>Sets linearity for left trigger.</source>
+        <translation>좌측 트리거의 선형성을 설정합니다.</translation>
+    </message>
+    <message>
+        <source>Sets scaling for left trigger.</source>
+        <translation>좌측 트리거의 스케일링을 설정합니다.</translation>
+    </message>
+    <message>
+        <source>Sets the bias value for the large vibration motor. If vibration in some games is too weak or not functioning, try increasing this value. Negative values will decrease the intensity of vibration.</source>
+        <translation>대형 진동 모터의 편향값을 설정합니다. 일부 게임에서 진동이 너무 약하거나 전혀 느껴지지 않으면 이 값을 높여 보세요. 음수로 설정하면 진동 강도가 낮아집니다.</translation>
+    </message>
     <message>
         <source>Sets the bias value for the small vibration motor. If vibration in some games is too weak or not functioning, try increasing this value. Negative values will decrease the intensity of vibration.</source>
-        <translation>소형 진동 모터의 편향값을 설정합니다. 일부 게임에서 진동이 너무 약하거나 작동하지 않는 경우 이 값을 늘려보세요. 음수 값은 진동 강도를 감소시킵니다.</translation>
+        <translation>소형 진동 모터의 편향값을 설정합니다. 일부 게임에서 진동이 너무 약하거나 전혀 느껴지지 않으면 이 값을 높여 보세요. 음수로 설정하면 진동 강도가 낮아집니다.</translation>
     </message>
 </context>
 <context>
@@ -25466,9 +25839,9 @@ This will likely prevent DuckStation from working correctly. You should modify y
         <translation>다시 묻지 않기</translation>
     </message>
     <message>
-        <source>Failed to create launcher shortcut shortcut:
+        <source>Failed to create launcher shortcut:
 %1</source>
-        <translation>런처 바로 가기를 생성하지 못했습니다:
+        <translation>런처 바로 가기를 만들 수 없습니다:
 %1</translation>
     </message>
     <message>
@@ -25573,6 +25946,12 @@ Would you like to update the shortcut to point to the current location?</source>
     <message>
         <source>Could not read %1.</source>
         <translation>%1을(를) 읽을 수 없습니다.</translation>
+    </message>
+    <message>
+        <source>%1 already exists.
+Do you want to replace it?</source>
+        <translation>%1이(가) 이미 있습니다.
+바꾸시겠습니까?</translation>
     </message>
 </context>
 <context>
@@ -28193,6 +28572,10 @@ You must save to a memory card and reset the game to clear any effects.</source>
         <translation>버텍스 조명이 활성화되었습니다.</translation>
     </message>
     <message>
+        <source>Drawing of oversized polygons disabled.</source>
+        <translation>크기 한도를 초과하는 폴리곤 그리기가 비활성화되었습니다.</translation>
+    </message>
+    <message>
         <source>Downsampling disabled.</source>
         <translation>다운샘플링이 비활성화되었습니다.</translation>
     </message>
@@ -28215,6 +28598,10 @@ You must save to a memory card and reset the game to clear any effects.</source>
     <message>
         <source>Texture modulation cropping disabled.</source>
         <translation>텍스처 변조 자르기가 비활성화되었습니다.</translation>
+    </message>
+    <message>
+        <source>Software renderer texture cache disabled.</source>
+        <translation>소프트웨어 렌더러 텍스처 캐시가 비활성화되었습니다.</translation>
     </message>
     <message>
         <source>GPU texture cache disabled.</source>

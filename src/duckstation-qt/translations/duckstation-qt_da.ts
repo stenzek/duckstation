@@ -1079,6 +1079,14 @@ Denne session starter i offlinetilstand.</translation>
         <translation>Grænsefladeindstillinger</translation>
     </message>
     <message>
+        <source>UI Scale:</source>
+        <translation>Skalering af brugerflade:</translation>
+    </message>
+    <message>
+        <source>Reset UI Scale</source>
+        <translation>Nulstil brugerfladens skalering</translation>
+    </message>
+    <message>
         <source>Show Debug Menu</source>
         <translation>Vis fejlfindingsmenu</translation>
     </message>
@@ -1093,6 +1101,10 @@ Denne session starter i offlinetilstand.</translation>
     <message>
         <source>SPU Immediate Key On/Off</source>
         <translation>Øjeblikkelig start og stop af SPU-stemmer</translation>
+    </message>
+    <message>
+        <source>Apply Patches Without Restart</source>
+        <translation>Anvend spilrettelser uden genstart</translation>
     </message>
     <message>
         <source>CD-ROM Emulation</source>
@@ -1246,12 +1258,28 @@ Denne session starter i offlinetilstand.</translation>
         <translation>Markeret</translation>
     </message>
     <message>
+        <source>Enables and disables patches that require a restart immediately. Intended for testing patches, and may crash games. Patches that need more memory than the system started with will still wait for a restart.</source>
+        <translation>Aktiverer og deaktiverer straks spilrettelser, der kræver genstart. Indstillingen er beregnet til at afprøve spilrettelser og kan få spil til at gå ned. Spilrettelser, der kræver mere hukommelse, end systemet havde ved opstart, må stadig vente på en genstart.</translation>
+    </message>
+    <message>
         <source>Starts and stops voices as soon as the game requests it, instead of on the next audio sample. Can fix missing or stuck sounds when overclocking, but may break sound in other games.</source>
         <translation>Starter og stopper stemmer, så snart spillet beder om det, uden at vente på næste lydsample. Det kan afhjælpe lyde, der mangler eller bliver ved med at spille ved overclocking, men give lydproblemer i andre spil.</translation>
     </message>
     <message>
         <source>Allows booting libcrypt-protected games without the required subchannel data, such as an SBI file. These games will not run correctly.</source>
         <translation>Tillader start af LibCrypt-beskyttede spil uden de nødvendige underkanaldata, f.eks. fra en SBI-fil. Spillene fungerer ikke korrekt.</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Standard</translation>
+    </message>
+    <message>
+        <source>UI Scale</source>
+        <translation>Skalering af brugerflade</translation>
+    </message>
+    <message>
+        <source>Changes the size of the interface, on top of the scaling already applied by your system.</source>
+        <translation>Justerer brugerfladens størrelse med en ekstra skaleringsfaktor oven i systemets egen skalering.</translation>
     </message>
     <message>
         <source>Sets the speed of the host drive when using physical discs. Higher speeds can reduce stutter, but make the drive louder. Set to &quot;Don&apos;t Change&quot; to leave the drive at its own speed. Not all drives support this.</source>
@@ -2558,11 +2586,6 @@ Aktuel tildeling: %s</translation>
         <translation>Forsinkelsesstyring</translation>
     </message>
     <message>
-        <source>Configuration</source>
-        <comment>settings_category_audio_configuration</comment>
-        <translation>Konfiguration</translation>
-    </message>
-    <message>
         <source>Volume Control</source>
         <comment>settings_category_audio_volume</comment>
         <translation>Lydstyrkestyring</translation>
@@ -2581,11 +2604,6 @@ Aktuel tildeling: %s</translation>
         <source>Debug Settings</source>
         <comment>settings_category_debug</comment>
         <translation>Fejlfindingsindstillinger</translation>
-    </message>
-    <message>
-        <source>On-Screen Display</source>
-        <comment>settings_category_osd</comment>
-        <translation>Skærmvisning</translation>
     </message>
     <message>
         <source>On-Screen Messages</source>
@@ -2671,11 +2689,6 @@ Aktuel tildeling: %s</translation>
         <source>Notifications</source>
         <comment>settings_category_achievement_notifications</comment>
         <translation>Meddelelser</translation>
-    </message>
-    <message>
-        <source>Overlays</source>
-        <comment>settings_category_achievement_overlays</comment>
-        <translation>Overlejringer</translation>
     </message>
     <message>
         <source>Touchscreen Controller Opacity</source>
@@ -3474,9 +3487,113 @@ Aktuel tildeling: %s</translation>
         <translation>Begrænset i Hardcore-tilstand</translation>
     </message>
     <message>
+        <source>BIOS Image</source>
+        <comment>setup_wizard_bios_title</comment>
+        <translation>BIOS-afbildning</translation>
+    </message>
+    <message>
+        <source>DuckStation requires a PS1 or PS2 BIOS in order to run.
+
+For legal reasons, you must obtain it from an actual console that you own. Use Caetla, Unirom or another utility to create an image of your console&apos;s BIOS, then install it here.</source>
+        <comment>setup_wizard_bios_message</comment>
+        <translation>DuckStation skal bruge en PS1- eller PS2-BIOS for at kunne køre.
+
+Af juridiske årsager skal den komme fra en fysisk konsol, du ejer. Brug Caetla, Unirom eller et andet værktøj til at oprette en afbildning af konsollens BIOS, og installer den her.</translation>
+    </message>
+    <message>
+        <source>Icons, grid columns and titles</source>
+        <comment>settings_tab_game_list_summary</comment>
+        <translation>Ikoner, gitterkolonner og titler</translation>
+    </message>
+    <message>
+        <source>Message Options</source>
+        <comment>settings_tab_message_options</comment>
+        <translation>Meddelelsesindstillinger</translation>
+    </message>
+    <message>
+        <source>Animation, location and durations</source>
+        <comment>settings_tab_message_options_summary</comment>
+        <translation>Animation, placering og varighed</translation>
+    </message>
+    <message>
+        <source>Boot, CPU and CD-ROM</source>
+        <comment>settings_tab_console_summary</comment>
+        <translation>Opstart, CPU og cd-rom</translation>
+    </message>
+    <message>
+        <source>Console Hardware</source>
+        <comment>settings_tab_console_hardware</comment>
+        <translation>Konsollens hardware</translation>
+    </message>
+    <message>
+        <source>Region, frame rate, RAM and VRAM</source>
+        <comment>settings_tab_console_hardware_summary</comment>
+        <translation>Region, billedfrekvens, RAM og VRAM</translation>
+    </message>
+    <message>
+        <source>Speed, latency, rewind and runahead</source>
+        <comment>settings_tab_emulation_summary</comment>
+        <translation>Hastighed, forsinkelse, tilbagespoling og Runahead</translation>
+    </message>
+    <message>
+        <source>Compression and backups</source>
+        <comment>settings_tab_save_states_summary</comment>
+        <translation>Komprimering og sikkerhedskopier</translation>
+    </message>
+    <message>
         <source>Renderer, resolution, display and screenshots</source>
         <comment>settings_tab_graphics_summary</comment>
         <translation>Renderer, opløsning, visning og skærmbilleder</translation>
+    </message>
+    <message>
+        <source>Downsampling, dithering, deinterlacing and cropping</source>
+        <comment>settings_tab_advanced_rendering_summary</comment>
+        <translation>Nedsampling, dithering, deinterlacing og beskæring</translation>
+    </message>
+    <message>
+        <source>Orientation, alignment, rotation and cropping</source>
+        <comment>settings_tab_game_display_summary</comment>
+        <translation>Orientering, justering, rotation og beskæring</translation>
+    </message>
+    <message>
+        <source>Texture cache, replacement and dumping</source>
+        <comment>settings_tab_texture_replacements_summary</comment>
+        <translation>Teksturcache, teksturerstatning og teksturdump</translation>
+    </message>
+    <message>
+        <source>Resolution, format, file names and quality</source>
+        <comment>settings_tab_screenshots_summary</comment>
+        <translation>Opløsning, format, filnavne og kvalitet</translation>
+    </message>
+    <message>
+        <source>Backend, stretch mode, buffer and latency</source>
+        <comment>settings_tab_audio_output_summary</comment>
+        <translation>Lydbackend, strækningstilstand, buffer og forsinkelse</translation>
+    </message>
+    <message>
+        <source>Speaker layout and channel options</source>
+        <comment>settings_tab_surround_decoding_summary</comment>
+        <translation>Højttaleropsætning og kanalindstillinger</translation>
+    </message>
+    <message>
+        <source>Notification Options</source>
+        <comment>settings_tab_notification_options</comment>
+        <translation>Notifikationsindstillinger</translation>
+    </message>
+    <message>
+        <source>Duration, location and size</source>
+        <comment>settings_tab_notification_options_summary</comment>
+        <translation>Varighed, placering og størrelse</translation>
+    </message>
+    <message>
+        <source>Challenges, progress and leaderboard trackers</source>
+        <comment>settings_tab_achievement_indicators_summary</comment>
+        <translation>Udfordringsindikatorer, fremskridtsindikatorer og ranglisteindikatorer</translation>
+    </message>
+    <message>
+        <source>Image used for each console region</source>
+        <comment>settings_tab_bios_selection_summary</comment>
+        <translation>BIOS-afbildning for hver konsolregion</translation>
     </message>
     <message>
         <source>Games kept in local storage</source>
@@ -3484,9 +3601,29 @@ Aktuel tildeling: %s</translation>
         <translation>Spil på lokalt lager</translation>
     </message>
     <message>
+        <source>Keeps BIOS images where file managers can access them.</source>
+        <comment>bios_use_local_storage_summary</comment>
+        <translation>Gemmer BIOS-afbildninger et sted, hvor filhåndteringsprogrammer kan tilgå dem.</translation>
+    </message>
+    <message>
+        <source>BIOS Folder Location</source>
+        <comment>bios_folder_location</comment>
+        <translation>BIOS-mappens placering</translation>
+    </message>
+    <message>
         <source>Frame Rate</source>
         <comment>settings_frame_rate</comment>
         <translation>Billedfrekvens</translation>
+    </message>
+    <message>
+        <source>Use 4:3 For FMVs</source>
+        <comment>settings_force_4_3_for_24_bit</comment>
+        <translation>Brug 4:3 til videosekvenser</translation>
+    </message>
+    <message>
+        <source>This will restore all texture replacement settings on this page to their defaults. Do you want to continue?</source>
+        <comment>settings_texture_replacement_restore_defaults_message</comment>
+        <translation>Alle indstillinger for teksturerstatning på denne side nulstilles til standard. Vil du fortsætte?</translation>
     </message>
     <message>
         <source>Auto-Enable Patches</source>
@@ -3870,11 +4007,6 @@ Filerne slettes, hvis DuckStation afinstalleres.</translation>
         <source>Rewind</source>
         <comment>settings_category_rewind</comment>
         <translation>Tilbagespoling</translation>
-    </message>
-    <message>
-        <source>Save States</source>
-        <comment>settings_category_save_states</comment>
-        <translation>Gemte tilstande</translation>
     </message>
     <message>
         <source>Enable Rewinding</source>
@@ -4655,29 +4787,14 @@ Filerne slettes, hvis DuckStation afinstalleres.</translation>
         <translation>Du skal blot gennemføre et par opsætningstrin, før du kan køre spil.</translation>
     </message>
     <message>
-        <source>Please choose a theme and language, then tap Next to get started.</source>
-        <comment>setup_wizard_welcome_second_paragraph</comment>
-        <translation>Vælg et tema og et sprog, og tryk derefter på Næste for at komme i gang.</translation>
-    </message>
-    <message>
         <source>Game Folders</source>
         <comment>setup_wizard_game_folders_title</comment>
         <translation>Spilmapper</translation>
     </message>
     <message>
-        <source>DuckStation will automatically detect games in the folders you specify here. You should add at least one folder to scan. Please do not add the top of your storage volume, otherwise scanning will take a very long time.</source>
-        <comment>setup_wizard_game_folders_message</comment>
-        <translation>DuckStation registrerer automatisk spil i de mapper, du angiver her. Du bør tilføje mindst én mappe, der skal søges i. Tilføj ikke roden af dit lagermedie, da søgningen ellers vil tage meget lang tid.</translation>
-    </message>
-    <message>
         <source>Controller Setup</source>
         <comment>setup_wizard_input_setup</comment>
         <translation>Controlleropsætning</translation>
-    </message>
-    <message>
-        <source>Connect a controller and use automatic mapping for either player. Detailed bindings can be changed later in Input Settings.</source>
-        <comment>setup_wizard_input_setup_message</comment>
-        <translation>Tilslut en controller, og brug automatisk tildeling til en af spillerne. Detaljerede tildelinger kan ændres senere i Inputindstillinger.</translation>
     </message>
     <message>
         <source>Mapped Device</source>
@@ -4715,20 +4832,6 @@ Filerne slettes, hvis DuckStation afinstalleres.</translation>
         <translation>Spillisten er tom, indtil du tilføjer en mappe. Vil du fortsætte alligevel?</translation>
     </message>
     <message>
-        <source>Interface Selection</source>
-        <comment>setup_wizard_interface_title</comment>
-        <translation>Valg af grænseflade</translation>
-    </message>
-    <message>
-        <source>Choose the interface DuckStation should show when it starts. Standard Mode is designed for touchscreens, while Big Picture Mode is a fullscreen interface designed for navigation with a controller.
-
-You can change this later with the &quot;Start in Big Picture Mode&quot; option in Interface Settings.</source>
-        <comment>setup_wizard_interface_message</comment>
-        <translation>Vælg den grænseflade, DuckStation skal vise ved opstart. Standardtilstand er beregnet til berøringsskærme, mens Big Picture-tilstand er en fuldskærmsgrænseflade beregnet til navigation med en controller.
-
-Du kan ændre dette senere med indstillingen &quot;Start i Big Picture-tilstand&quot; i Grænsefladeindstillinger.</translation>
-    </message>
-    <message>
         <source>Standard Mode</source>
         <comment>setup_wizard_standard_mode</comment>
         <translation>Standardtilstand</translation>
@@ -4742,21 +4845,6 @@ Du kan ændre dette senere med indstillingen &quot;Start i Big Picture-tilstand&
         <source>Big Picture Mode is not recommended for phones</source>
         <comment>setup_wizard_big_picture_warning_title</comment>
         <translation>Big Picture-tilstand anbefales ikke til telefoner</translation>
-    </message>
-    <message>
-        <source>It is intended for TVs and handheld gaming devices used with a controller. It currently uses more battery than Standard Mode.</source>
-        <comment>setup_wizard_big_picture_warning_message</comment>
-        <translation>Den er beregnet til tv&apos;er og håndholdte spilleenheder, der bruges med en controller. Den bruger i øjeblikket mere batteri end standardtilstand.</translation>
-    </message>
-    <message>
-        <source>View Selection</source>
-        <comment>setup_wizard_view_title</comment>
-        <translation>Valg af visning</translation>
-    </message>
-    <message>
-        <source>Choose how games should be displayed in the main list.</source>
-        <comment>setup_wizard_view_message</comment>
-        <translation>Vælg, hvordan spil skal vises i hovedlisten.</translation>
     </message>
     <message>
         <source>List View</source>
@@ -4836,11 +4924,6 @@ Du kan ændre dette senere med indstillingen &quot;Start i Big Picture-tilstand&
         <source>Hides touch controls after the specified time. A delay of zero will not hide the controls.</source>
         <comment>settings_summary_touchscreen_auto_hide_time</comment>
         <translation>Skjuler berøringskontrollerne efter det angivne tidsrum. En forsinkelse på nul skjuler ikke kontrollerne.</translation>
-    </message>
-    <message>
-        <source>Advanced Settings</source>
-        <comment>settings_advanced</comment>
-        <translation>Avancerede indstillinger</translation>
     </message>
     <message>
         <source>Use Debug GPU Device</source>
@@ -5752,11 +5835,6 @@ Er du sikker på, at du vil fortsætte?</translation>
         <translation>Tidsstrækning</translation>
     </message>
     <message>
-        <source>None</source>
-        <comment>controller_type_none</comment>
-        <translation>Ingen</translation>
-    </message>
-    <message>
         <source>Fast Forward</source>
         <comment>touchscreen_controller_fast_forward</comment>
         <translation>Hurtig fremspoling</translation>
@@ -6244,9 +6322,59 @@ Spil med flere spor i bin-format kræver en cuesheet-fil (.cue) for at kunne sta
         <translation>Viser en grafisk historik over billedtider i skærmens øverste højre hjørne.</translation>
     </message>
     <message>
+        <source>Software Renderer Texture Cache</source>
+        <comment>settings_sw_texture_cache</comment>
+        <translation>Teksturcache for softwarerendereren</translation>
+    </message>
+    <message>
+        <source>Emulates the console GPU&apos;s texture cache in the software renderer. Fixes games which sample the framebuffer while drawing to it, but reduces performance.</source>
+        <comment>settings_summary_sw_texture_cache</comment>
+        <translation>Emulerer konsollens GPU-teksturcache i softwarerendereren. Det løser problemer i spil, der læser fra billedbufferen, mens de tegner i den, men reducerer ydeevnen.</translation>
+    </message>
+    <message>
+        <source>Audio Output</source>
+        <comment>settings_category_audio_configuration</comment>
+        <translation>Lydudgang</translation>
+    </message>
+    <message>
         <source>Surround Decoding</source>
         <comment>settings_category_audio_surround</comment>
         <translation>Surroundafkodning</translation>
+    </message>
+    <message>
+        <source>Grid Columns (Portrait)</source>
+        <comment>settings_grid_columns_portrait</comment>
+        <translation>Gitterkolonner (stående)</translation>
+    </message>
+    <message>
+        <source>Sets how many covers fit across the grid view in portrait. Pinching the grid also changes this.</source>
+        <comment>settings_summary_grid_columns_portrait</comment>
+        <translation>Angiver, hvor mange omslag der kan være i hver række i stående visning. Du kan også ændre antallet ved at knibe med to fingre på gitteret.</translation>
+    </message>
+    <message>
+        <source>Grid Columns (Landscape)</source>
+        <comment>settings_grid_columns_landscape</comment>
+        <translation>Gitterkolonner (liggende)</translation>
+    </message>
+    <message>
+        <source>Sets how many covers fit across the grid view in landscape. Pinching the grid also changes this.</source>
+        <comment>settings_summary_grid_columns_landscape</comment>
+        <translation>Angiver, hvor mange omslag der kan være i hver række i liggende visning. Du kan også ændre antallet ved at knibe med to fingre på gitteret.</translation>
+    </message>
+    <message>
+        <source>More Settings</source>
+        <comment>settings_category_more_settings</comment>
+        <translation>Flere indstillinger</translation>
+    </message>
+    <message>
+        <source>Filtering &amp; Scaling</source>
+        <comment>settings_category_graphics_filtering</comment>
+        <translation>Filtrering og skalering</translation>
+    </message>
+    <message>
+        <source>Indicators</source>
+        <comment>settings_category_achievement_overlays</comment>
+        <translation>Indikatorer</translation>
     </message>
     <message numerus="yes">
         <source>%1$d pts</source>
@@ -6427,9 +6555,24 @@ Spil med flere spor i bin-format kræver en cuesheet-fil (.cue) for at kunne sta
         <translation>Kunne ikke slette inputprofilen »%s«.</translation>
     </message>
     <message>
+        <source>Toggle On-Screen Display</source>
+        <comment>emulation_menu_toggle_osd</comment>
+        <translation>Vis/skjul skærmoverlejring</translation>
+    </message>
+    <message>
         <source>Now</source>
         <comment>emulation_menu_rewind_now</comment>
         <translation>Nu</translation>
+    </message>
+    <message>
+        <source>Press to show or hide, hold to move</source>
+        <comment>emulation_menu_edit_hint_gamepad</comment>
+        <translation>Tryk for at vise eller skjule, hold nede for at flytte</translation>
+    </message>
+    <message>
+        <source>Save State Options</source>
+        <comment>settings_category_save_states</comment>
+        <translation>Indstillinger for gemte tilstande</translation>
     </message>
     <message>
         <source>%1$s triggers %2$s</source>
@@ -6610,6 +6753,50 @@ Spil med flere spor i bin-format kræver en cuesheet-fil (.cue) for at kunne sta
         <translation>Optager. Indtast sekvensen med en controller eller et tastatur, og tryk derefter på »Stop optagelse«. Input fra berøringsskærmen optages ikke.</translation>
     </message>
     <message>
+        <source>Skip</source>
+        <comment>setup_wizard_skip</comment>
+        <translation>Spring over</translation>
+    </message>
+    <message>
+        <source>%1$d of %2$d</source>
+        <comment>setup_wizard_page_format</comment>
+        <translation>%1$d af %2$d</translation>
+    </message>
+    <message>
+        <source>DuckStation finds games in the folders you add here. Avoid adding the top of your storage volume, as scanning it will take a very long time.</source>
+        <comment>setup_wizard_game_folders_message</comment>
+        <translation>DuckStation finder spil i de mapper, du tilføjer her. Undgå at tilføje lagerets rodmappe, da det vil tage meget lang tid at gennemgå den.</translation>
+    </message>
+    <message>
+        <source>No game folders have been added.</source>
+        <comment>setup_wizard_game_folders_empty</comment>
+        <translation>Der er ikke tilføjet nogen spilmapper.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%d folders added</source>
+        <comment>setup_wizard_game_folders_count</comment>
+        <extracomment>Android plural quantities: one=&quot;%d folder added&quot;; other=&quot;%d folders added&quot;</extracomment>
+        <translation>
+            <numerusform>%d mappe tilføjet</numerusform>
+            <numerusform>%d mapper tilføjet</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Internal storage</source>
+        <comment>setup_wizard_internal_storage</comment>
+        <translation>Internt lager</translation>
+    </message>
+    <message>
+        <source>You can play with the on-screen touch controls, so a controller is optional. To use one, connect it and map it automatically. Detailed bindings can be changed later in Input Settings.</source>
+        <comment>setup_wizard_input_setup_message</comment>
+        <translation>Du kan spille med berøringsstyringen på skærmen, så du behøver ingen controller. Hvis du vil bruge en, skal du tilslutte den og bruge automatisk tildeling. Du kan senere ændre de enkelte tildelinger i inputindstillingerne.</translation>
+    </message>
+    <message>
+        <source>Automatic Mapping</source>
+        <comment>setup_wizard_automatic_mapping</comment>
+        <translation>Automatisk tildeling</translation>
+    </message>
+    <message>
         <source>No BIOS Image Found</source>
         <comment>setup_wizard_no_bios_title</comment>
         <translation>Ingen BIOS-afbildning fundet</translation>
@@ -6622,6 +6809,60 @@ Are you sure you wish to continue without selecting a BIOS image?</source>
         <translation>Der blev ikke fundet nogen BIOS-afbildninger. DuckStation KAN IKKE køre spil uden en BIOS-afbildning.
 
 Er du sikker på, at du vil fortsætte uden at vælge en BIOS-afbildning?</translation>
+    </message>
+    <message numerus="yes">
+        <source>%d BIOS images found</source>
+        <comment>setup_wizard_bios_found</comment>
+        <extracomment>Android plural quantities: one=&quot;%d BIOS image found&quot;; other=&quot;%d BIOS images found&quot;</extracomment>
+        <translation>
+            <numerusform>%d BIOS-afbildning fundet</numerusform>
+            <numerusform>%d BIOS-afbildninger fundet</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>You can install additional images if desired.</source>
+        <comment>setup_wizard_bios_install_more</comment>
+        <translation>Du kan installere flere BIOS-afbildninger, hvis du vil.</translation>
+    </message>
+    <message>
+        <source>Games cannot run until you install one.</source>
+        <comment>setup_wizard_bios_install_required</comment>
+        <translation>Du skal installere en BIOS-afbildning for at starte spil.</translation>
+    </message>
+    <message>
+        <source>Advanced BIOS Settings</source>
+        <comment>setup_wizard_bios_advanced</comment>
+        <translation>Avancerede BIOS-indstillinger</translation>
+    </message>
+    <message>
+        <source>Image for each region and installed images</source>
+        <comment>setup_wizard_bios_advanced_summary</comment>
+        <translation>BIOS-afbildning pr. region og installerede afbildninger</translation>
+    </message>
+    <message>
+        <source>Interface</source>
+        <comment>setup_wizard_interface_title</comment>
+        <translation>Grænseflade</translation>
+    </message>
+    <message>
+        <source>Choose how DuckStation looks when it starts. You can change this later in Interface Settings.</source>
+        <comment>setup_wizard_interface_message</comment>
+        <translation>Vælg, hvordan DuckStation skal se ud ved opstart. Du kan ændre det senere i grænsefladeindstillingerne.</translation>
+    </message>
+    <message>
+        <source>Startup Interface</source>
+        <comment>setup_wizard_startup_interface</comment>
+        <translation>Brugerflade ved opstart</translation>
+    </message>
+    <message>
+        <source>It is intended for TVs and handheld gaming devices with a controller where the standard UI is not usable, and does not support all features.</source>
+        <comment>setup_wizard_big_picture_warning_message</comment>
+        <translation>Den er beregnet til tv og håndholdte spillekonsoller med controller, hvor standardbrugerfladen ikke kan bruges. Nogle funktioner understøttes ikke.</translation>
+    </message>
+    <message>
+        <source>Game List View</source>
+        <comment>setup_wizard_view_title</comment>
+        <translation>Visning af spilliste</translation>
     </message>
     <message>
         <source>Swiping outside the controls moves the right stick. With Floating Left Stick on, only the right half of the screen does.</source>
@@ -6667,6 +6908,46 @@ Er du sikker på, at du vil fortsætte uden at vælge en BIOS-afbildning?</trans
         <source>Automatic enabling is turned off, so these patches must be enabled manually.</source>
         <comment>patch_codes_compatibility_patches_manual</comment>
         <translation>Automatisk aktivering er slået fra, så disse patches skal aktiveres manuelt.</translation>
+    </message>
+    <message>
+        <source>Enables Immediate Key On/Off</source>
+        <comment>patch_codes_effect_spu_immediate_key_on_off</comment>
+        <translation>Aktiverer øjeblikkelig start og stop af stemmer</translation>
+    </message>
+    <message>
+        <source>Draws Oversized Polygons</source>
+        <comment>patch_codes_effect_oversized_polygons</comment>
+        <translation>Tegner for store polygoner</translation>
+    </message>
+    <message>
+        <source>Enables CD-ROM Read Speedup</source>
+        <comment>patch_codes_effect_cdrom_read_speedup</comment>
+        <translation>Aktiverer hurtigere læsning fra cd-rom</translation>
+    </message>
+    <message>
+        <source>Audio mismatch, usually harmless</source>
+        <comment>disc_verify_item_audio_mismatch</comment>
+        <translation>Lyden afviger, normalt uden betydning</translation>
+    </message>
+    <message>
+        <source>Not checked</source>
+        <comment>disc_verify_item_not_checked</comment>
+        <translation>Ikke kontrolleret</translation>
+    </message>
+    <message>
+        <source>Some audio tracks do not match the known dump. This is common, and usually caused by the disc drive&apos;s read offset when the disc was dumped. It is unlikely to affect gameplay, but a bad dump cannot be ruled out.</source>
+        <comment>disc_verify_audio_mismatch_description</comment>
+        <translation>Nogle lydspor svarer ikke til den kendte diskafbildning. Det er almindeligt og skyldes som regel læseforskydningen på det drev, der blev brugt til at oprette afbildningen. Det påvirker næppe spillet, men en fejl i afbildningen kan ikke udelukkes.</translation>
+    </message>
+    <message>
+        <source>The remaining tracks could not be checked, because the first track does not match a known dump.</source>
+        <comment>disc_verify_not_checked_description</comment>
+        <translation>De øvrige spor kunne ikke kontrolleres, fordi det første spor ikke svarer til en kendt diskafbildning.</translation>
+    </message>
+    <message>
+        <source>RetroAchievements</source>
+        <comment>setup_wizard_achievements_title</comment>
+        <translation>RetroAchievements</translation>
     </message>
     <message>
         <source>Mailbox Presentation</source>
@@ -7396,20 +7677,6 @@ ${serial}: Spillets serienummer.</translation>
         <translation>Er du sikker på, at du vil fjerne BIOS&apos;en med navnet &apos;%s&apos;? Denne handling er permanent.</translation>
     </message>
     <message>
-        <source>Import BIOS</source>
-        <comment>setup_wizard_bios_title</comment>
-        <translation>Importér BIOS</translation>
-    </message>
-    <message>
-        <source>A PS1 or PS2 BIOS image is required to play games and is not optional.
-        This image should be dumped from your own console, using tools such as Caetla or Unirom. There are plenty of
-        guides available online on how to dump your console&apos;s BIOS.</source>
-        <comment>setup_wizard_bios_message</comment>
-        <translation>Et PS1- eller PS2-BIOS-billede er nødvendigt for at spille og kan ikke undværes.
-        Dette billede bør udlæses fra din egen konsol med værktøjer som Caetla eller Unirom. Der findes mange
-        vejledninger på nettet til at udlæse din konsols BIOS.</translation>
-    </message>
-    <message>
         <source>Console</source>
         <comment>settings_tab_console</comment>
         <translation>Konsol</translation>
@@ -7443,16 +7710,6 @@ ${serial}: Spillets serienummer.</translation>
         <source>Theme, fonts, messages and statistics overlays</source>
         <comment>settings_tab_osd_summary</comment>
         <translation>Tema, skrifttyper, meddelelser og statistikoverlejringer</translation>
-    </message>
-    <message>
-        <source>Region, CPU and CD-ROM</source>
-        <comment>settings_tab_console_summary</comment>
-        <translation>Region, CPU og CD-ROM</translation>
-    </message>
-    <message>
-        <source>Speed, latency, rewind and save states</source>
-        <comment>settings_tab_emulation_summary</comment>
-        <translation>Hastighed, forsinkelse, tilbagespoling og gemte tilstande</translation>
     </message>
     <message>
         <source>Volume and sound output configuration</source>
@@ -7552,13 +7809,6 @@ ${serial}: Spillets serienummer.</translation>
         <source>Use Local Storage</source>
         <comment>bios_use_local_storage</comment>
         <translation>Brug lokalt lager</translation>
-    </message>
-    <message>
-        <source>Keeps BIOS images in local storage, which file managers can access. These files are deleted if DuckStation is uninstalled.
-%s</source>
-        <comment>bios_use_local_storage_summary</comment>
-        <translation>Gemmer BIOS-afbildninger på det lokale lager, som filhåndteringer kan få adgang til. Filerne slettes, hvis DuckStation afinstalleres.
-%s</translation>
     </message>
     <message>
         <source>Delete BIOS</source>
@@ -7717,11 +7967,6 @@ Vil du importere et nu?</translation>
         <source>Increases the field of view from 4:3 to the chosen display aspect ratio in 3D games.</source>
         <comment>settings_summary_widescreen_hack</comment>
         <translation>Udvider synsfeltet fra 4:3 til det valgte skærmbilledformat i 3D-spil.</translation>
-    </message>
-    <message>
-        <source>Force 4:3 For FMVs</source>
-        <comment>settings_force_4_3_for_24_bit</comment>
-        <translation>Gennemtving 4:3 til FMV-videoer</translation>
     </message>
     <message>
         <source>Switches back to 4:3 display aspect ratio when displaying 24-bit content, usually FMVs.</source>
@@ -7912,21 +8157,6 @@ Vil du importere et nu?</translation>
         <source>Writes backgrounds that can be replaced to the dump directory. Dumping can use a large amount of storage space.</source>
         <comment>settings_summary_enable_vram_write_dumping</comment>
         <translation>Gemmer baggrunde, der kan erstattes, i dumpmappen. Dumpning kan optage meget lagerplads.</translation>
-    </message>
-    <message>
-        <source>Texture Replacement Settings</source>
-        <comment>settings_texture_replacement_settings</comment>
-        <translation>Indstillinger for teksturerstatning</translation>
-    </message>
-    <message>
-        <source>These settings fine-tune the behavior of the texture replacement system.</source>
-        <comment>settings_summary_texture_replacement_settings</comment>
-        <translation>Disse indstillinger finjusterer, hvordan teksturerstatning fungerer.</translation>
-    </message>
-    <message>
-        <source>This will restore all texture replacement settings in this dialog to their defaults. Do you want to continue?</source>
-        <comment>settings_texture_replacement_restore_defaults_message</comment>
-        <translation>Alle indstillinger for teksturerstatning i denne dialogboks nulstilles til standardværdierne. Vil du fortsætte?</translation>
     </message>
     <message>
         <source>Texture Dumping Mode</source>
@@ -8263,6 +8493,16 @@ Vil du importere et nu?</translation>
         <translation>Nulstiller SPU ved spilstart og fjerner rester af BIOS-rumklang i spil, der ikke initialiserer den. Har ingen effekt ved hurtig opstart.</translation>
     </message>
     <message>
+        <source>SPU Immediate Key On/Off</source>
+        <comment>settings_spu_immediate_key_on_off</comment>
+        <translation>Øjeblikkelig start og stop af SPU-stemmer</translation>
+    </message>
+    <message>
+        <source>Starts and stops voices as soon as the game requests it, instead of on the next audio sample. Can fix missing or stuck sounds when overclocking, but may break sound in other games.</source>
+        <comment>settings_summary_spu_immediate_key_on_off</comment>
+        <translation>Starter og stopper stemmer, så snart spillet beder om det, uden at vente på næste lydsample. Det kan afhjælpe lyde, der mangler eller bliver ved med at spille ved overclocking, men give lydproblemer i andre spil.</translation>
+    </message>
+    <message>
         <source>Performance enhancement - jumps directly between blocks instead of returning to the dispatcher.</source>
         <comment>settings_summary_recompiler_block_linking</comment>
         <translation>Ydelsesforbedring: springer direkte mellem blokke i stedet for at vende tilbage til fordeleren.</translation>
@@ -8376,6 +8616,16 @@ Vil du importere et nu?</translation>
         <source>Enables alignment and bus exceptions. Not needed for any known games.</source>
         <comment>settings_summary_recompiler_memory_exceptions</comment>
         <translation>Aktiverer adressejusterings- og busundtagelser. Ikke nødvendigt for nogen kendte spil.</translation>
+    </message>
+    <message>
+        <source>Apply Patches Without Restart</source>
+        <comment>settings_apply_patches_without_restart</comment>
+        <translation>Anvend spilrettelser uden genstart</translation>
+    </message>
+    <message>
+        <source>Enables and disables patches that require a restart immediately. Intended for testing patches, and may crash games. Patches that need more memory than the system started with will still wait for a restart.</source>
+        <comment>settings_summary_apply_patches_without_restart</comment>
+        <translation>Aktiverer og deaktiverer straks spilrettelser, der kræver genstart. Indstillingen er beregnet til at afprøve spilrettelser og kan få spil til at gå ned. Spilrettelser, der kræver mere hukommelse, end systemet havde ved opstart, må stadig vente på en genstart.</translation>
     </message>
     <message>
         <source>Depth Test Transparent Polygons</source>
@@ -9743,6 +9993,10 @@ Dit diskbillede kan være beskadiget, eller den fysiske disk er ridset.</transla
     <message>
         <source>Screenshot Size:</source>
         <translation>Skærmbilledstørrelse:</translation>
+    </message>
+    <message>
+        <source>Screenshot Format:</source>
+        <translation>Skærmbilledformat:</translation>
     </message>
     <message>
         <source>Quality:</source>
@@ -12865,48 +13119,16 @@ Klik på Nulstil for at gendanne serienummeret til værdien, der blev aflæst fr
         <translation>1 billede</translation>
     </message>
     <message>
-        <source>2 Frames</source>
-        <translation>2 billeder</translation>
-    </message>
-    <message>
-        <source>3 Frames</source>
-        <translation>3 billeder</translation>
-    </message>
-    <message>
-        <source>4 Frames</source>
-        <translation>4 billeder</translation>
-    </message>
-    <message>
-        <source>5 Frames</source>
-        <translation>5 billeder</translation>
-    </message>
-    <message>
-        <source>6 Frames</source>
-        <translation>6 billeder</translation>
-    </message>
-    <message>
-        <source>7 Frames</source>
-        <translation>7 billeder</translation>
-    </message>
-    <message>
-        <source>8 Frames</source>
-        <translation>8 billeder</translation>
-    </message>
-    <message>
-        <source>9 Frames</source>
-        <translation>9 billeder</translation>
-    </message>
-    <message>
-        <source>10 Frames</source>
-        <translation>10 billeder</translation>
-    </message>
-    <message>
         <source>Enable for Analog Input</source>
         <translation>Aktivér ved analogt input</translation>
     </message>
     <message>
         <source>100% (Normal Speed)</source>
         <translation>100 % (normal hastighed)</translation>
+    </message>
+    <message>
+        <source> Frames</source>
+        <translation> billeder</translation>
     </message>
     <message>
         <source>Emulation Speed</source>
@@ -13238,14 +13460,6 @@ Klik på Nulstil for at gendanne serienummeret til værdien, der blev aflæst fr
         <translation>-{:.1f} s</translation>
     </message>
     <message>
-        <source>1 Frame</source>
-        <translation>1 billede</translation>
-    </message>
-    <message>
-        <source>10 Frames</source>
-        <translation>10 billeder</translation>
-    </message>
-    <message>
         <source>10x</source>
         <translation>10x</translation>
     </message>
@@ -13278,64 +13492,32 @@ Klik på Nulstil for at gendanne serienummeret til værdien, der blev aflæst fr
         <translation>1x</translation>
     </message>
     <message>
-        <source>2 Frames</source>
-        <translation>2 billeder</translation>
-    </message>
-    <message>
         <source>2x</source>
         <translation>2x</translation>
-    </message>
-    <message>
-        <source>3 Frames</source>
-        <translation>3 billeder</translation>
     </message>
     <message>
         <source>3x (for 720p)</source>
         <translation>3x (til 720p)</translation>
     </message>
     <message>
-        <source>4 Frames</source>
-        <translation>4 billeder</translation>
-    </message>
-    <message>
         <source>4x</source>
         <translation>4x</translation>
-    </message>
-    <message>
-        <source>5 Frames</source>
-        <translation>5 billeder</translation>
     </message>
     <message>
         <source>5x (for 1080p)</source>
         <translation>5x (til 1080p)</translation>
     </message>
     <message>
-        <source>6 Frames</source>
-        <translation>6 billeder</translation>
-    </message>
-    <message>
         <source>6x (for 1440p)</source>
         <translation>6x (til 1440p)</translation>
-    </message>
-    <message>
-        <source>7 Frames</source>
-        <translation>7 billeder</translation>
     </message>
     <message>
         <source>7x</source>
         <translation>7x</translation>
     </message>
     <message>
-        <source>8 Frames</source>
-        <translation>8 billeder</translation>
-    </message>
-    <message>
         <source>8x</source>
         <translation>8x</translation>
-    </message>
-    <message>
-        <source>9 Frames</source>
-        <translation>9 billeder</translation>
     </message>
     <message>
         <source>9x (for 4K)</source>
@@ -13482,6 +13664,10 @@ Vil du slette den gemte tilstand og starte spillet alligevel?</translation>
         <translation>Anvend rettelser til afbildninger</translation>
     </message>
     <message>
+        <source>Apply Patches Without Restart</source>
+        <translation>Anvend spilrettelser uden genstart</translation>
+    </message>
+    <message>
         <source>Are you sure you want to clear all mappings for this controller?
 
 You cannot undo this action.</source>
@@ -13538,6 +13724,10 @@ Denne handling kan ikke fortrydes.</translation>
         <translation>Registrer automatisk</translation>
     </message>
     <message>
+        <source>Auto-Enable Patches</source>
+        <translation>Aktivér automatisk spilrettelser</translation>
+    </message>
+    <message>
         <source>Automatic</source>
         <translation>Automatisk</translation>
     </message>
@@ -13568,6 +13758,10 @@ Denne handling kan ikke fortrydes.</translation>
     <message>
         <source>Automatically applies patches to disc images when they are present, currently only PPF is supported.</source>
         <translation>Anvender automatisk rettelser til diskafbildninger, når de findes. I øjeblikket understøttes kun PPF.</translation>
+    </message>
+    <message>
+        <source>Automatically enables game patches made for enhancements such as PGXP and widescreen rendering, when available and the enhancement is in use.</source>
+        <translation>Aktiverer automatisk spilrettelser til forbedringer som PGXP og bredskærmsrendering, når der findes en rettelse, og forbedringen er i brug.</translation>
     </message>
     <message>
         <source>Automatically resizes the window to match the internal resolution.</source>
@@ -14342,6 +14536,10 @@ Denne handling kan ikke fortrydes.</translation>
         <translation>Dumper teksturer, som der allerede er indlæst erstatninger for.</translation>
     </message>
     <message>
+        <source>Emulates the console GPU&apos;s texture cache in the software renderer. Fixes games which sample the framebuffer while drawing to it, but reduces performance.</source>
+        <translation>Emulerer konsollens GPU-teksturcache i softwarerendereren. Det løser problemer i spil, der læser fra billedbufferen, mens de tegner i den, men reducerer ydeevnen.</translation>
+    </message>
+    <message>
         <source>Emulation Settings</source>
         <translation>Emuleringsindstillinger</translation>
     </message>
@@ -14466,6 +14664,10 @@ Denne handling kan ikke fortrydes.</translation>
         <translation>Aktiverer adressejusterings- og busundtagelser. Ikke nødvendigt for nogen kendte spil.</translation>
     </message>
     <message>
+        <source>Enables and disables patches that require a restart immediately. Intended for testing patches, and may crash games. Patches that need more memory than the system started with will still wait for a restart.</source>
+        <translation>Aktiverer og deaktiverer straks spilrettelser, der kræver genstart. Indstillingen er beregnet til at afprøve spilrettelser og kan få spil til at gå ned. Spilrettelser, der kræver mere hukommelse, end systemet havde ved opstart, må stadig vente på en genstart.</translation>
+    </message>
+    <message>
         <source>Fast Forward While Loading</source>
         <translation>Hurtig fremspoling under indlæsning</translation>
     </message>
@@ -14542,12 +14744,20 @@ Denne handling kan ikke fortrydes.</translation>
         <translation>Sekvens</translation>
     </message>
     <message>
+        <source>Shows the history of frame rendering times as a graph in the top-right corner of the display.</source>
+        <translation>Viser historikken for billedrenderingstider som en graf i skærmens øverste højre hjørne.</translation>
+    </message>
+    <message>
         <source>Size</source>
         <translation>Størrelse</translation>
     </message>
     <message>
         <source>Skips over the busy loop that games use to wait for vertical blank.</source>
         <translation>Springer den aktive venteløkke over, som spil bruger til at vente på den vertikale blankingperiode.</translation>
+    </message>
+    <message>
+        <source>Software Renderer Texture Cache</source>
+        <translation>Teksturcache for softwarerendereren</translation>
     </message>
     <message>
         <source>Stops games from timing out while waiting for vertical blank when overclocking.</source>
@@ -16608,10 +16818,6 @@ Kontrollér dit brugernavn og din adgangskode, og prøv igen.</translation>
         <translation>Viser en timer på den valgte placering, når ranglisteudfordringer er aktive.</translation>
     </message>
     <message>
-        <source>Shows a visual history of frame times in the upper-left corner of the display.</source>
-        <translation>Viser en grafisk historik over billedtider i skærmens øverste venstre hjørne.</translation>
-    </message>
-    <message>
         <source>Shows enhancement settings in the bottom-right corner of the screen.</source>
         <translation>Viser forbedringsindstillinger i skærmens nederste højre hjørne.</translation>
     </message>
@@ -17372,6 +17578,14 @@ Vil du {1} alligevel?</translation>
         </translation>
     </message>
     <message numerus="yes">
+        <source>%n Frames</source>
+        <comment>Runahead frame count</comment>
+        <translation>
+            <numerusform>%n billede</numerusform>
+            <numerusform>%n billeder</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
         <source>%n button(s)</source>
         <translation>
             <numerusform>%n knap</numerusform>
@@ -17764,6 +17978,10 @@ Vil du aktivere snydekoder nu?</translation>
         <translation>Der er ingen snydekoder til dette spil.</translation>
     </message>
     <message>
+        <source>No matching cheats found. Clear the search box to show all cheats.</source>
+        <translation>Ingen snydekoder matcher søgningen. Ryd søgefeltet for at vise alle snydekoder.</translation>
+    </message>
+    <message>
         <source>PCSXR/Libretro Cheat Files (*.cht *.txt);;All Files (*.*)</source>
         <translation>PCSXR-/Libretro-snydekodefiler (*.cht *.txt);;Alle filer (*.*)</translation>
     </message>
@@ -18038,6 +18256,11 @@ Er du sikker på, at du vil fortsætte?</translation>
         <source>Reset SPU On Game Start</source>
         <comment>GameDatabase::Trait</comment>
         <translation>Nulstil SPU ved spilstart</translation>
+    </message>
+    <message>
+        <source>Force Software Texture Cache</source>
+        <comment>GameDatabase::Trait</comment>
+        <translation>Gennemtving teksturcache for softwarerendereren</translation>
     </message>
     <message>
         <source>Unknown</source>
@@ -18340,8 +18563,32 @@ Er du sikker på, at du vil fortsætte?</translation>
         <translation>Revision: {}</translation>
     </message>
     <message>
-        <source>No known dump found that matches this hash.</source>
-        <translation>Ingen kendt afbildning matcher denne hash.</translation>
+        <source>Data track mismatch, the image may be modified or damaged.</source>
+        <translation>Datasporet afviger. Afbildningen kan være ændret eller beskadiget.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Data track matches, %n audio tracks have the wrong length</source>
+        <comment>Image verification</comment>
+        <translation>
+            <numerusform>Datasporet stemmer overens, %n lydspor har forkert længde</numerusform>
+            <numerusform>Datasporet stemmer overens, %n lydspor har forkert længde</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Data track matches, %n audio tracks differ (usually harmless)</source>
+        <comment>Image verification</comment>
+        <translation>
+            <numerusform>Datasporet stemmer overens, %n lydspor afviger (normalt uden betydning)</numerusform>
+            <numerusform>Datasporet stemmer overens, %n lydspor afviger (normalt uden betydning)</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>All tracks match a known dump</source>
+        <translation>Alle spor svarer til en kendt diskafbildning</translation>
+    </message>
+    <message>
+        <source>Data track does not match any known dump, the image may be modified or damaged.</source>
+        <translation>Datasporet svarer ikke til nogen kendt diskafbildning. Afbildningen kan være ændret eller beskadiget.</translation>
     </message>
     <message>
         <source>Serial Mismatch: Disc {} vs Hash {}</source>
@@ -18801,6 +19048,22 @@ Rekursiv scanning tager længere tid, men finder filer i undermapper.</translati
         <translation>Når indstillingen er slået til, startes og stoppes SPU-stemmer straks. Det kan afhjælpe manglende lyde ved overclocking.</translation>
     </message>
     <message>
+        <source>Draws Oversized Polygons</source>
+        <translation>Tegner for store polygoner</translation>
+    </message>
+    <message>
+        <source>Draws polygons which are too large for the console&apos;s GPU when enabled, which can fill in missing walls or floors near the camera.</source>
+        <translation>Når indstillingen er aktiveret, tegnes polygoner, der er for store til konsollens GPU. Det kan udfylde huller i vægge eller gulve tæt på kameraet.</translation>
+    </message>
+    <message>
+        <source>Enables CD-ROM Read Speedup</source>
+        <translation>Aktiverer hurtigere læsning fra cd-rom</translation>
+    </message>
+    <message>
+        <source>Uses maximum CD-ROM read speedup when enabled, unless you have selected a specific speed.</source>
+        <translation>Bruger den maksimale acceleration af cd-rom-læsning, når indstillingen er aktiveret, medmindre du har valgt en bestemt hastighed.</translation>
+    </message>
+    <message>
         <source>Only one of these patches can be enabled at a time. Enabling this patch disables the others.</source>
         <translation>Kun én af disse rettelser kan være aktiv ad gangen. Når du aktiverer denne rettelse, deaktiveres de øvrige.</translation>
     </message>
@@ -19100,6 +19363,14 @@ Rekursiv scanning tager længere tid, men finder filer i undermapper.</translati
         <translation>Hashberegning mislykkedes</translation>
     </message>
     <message>
+        <source>This track could not be checked, because the first track does not match a known dump.</source>
+        <translation>Sporet kunne ikke kontrolleres, fordi det første spor ikke svarer til en kendt diskafbildning.</translation>
+    </message>
+    <message>
+        <source>This audio track does not match the known dump. This is common, and usually caused by the disc drive&apos;s read offset when the disc was dumped. It is unlikely to affect gameplay, but a bad dump cannot be ruled out.</source>
+        <translation>Dette lydspor svarer ikke til den kendte diskafbildning. Det er almindeligt og skyldes som regel læseforskydningen på det drev, der blev brugt til at oprette afbildningen. Det påvirker næppe spillet, men en fejl i afbildningen kan ikke udelukkes.</translation>
+    </message>
+    <message>
         <source>Search on redump.info</source>
         <translation>Søg på redump.info</translation>
     </message>
@@ -19289,6 +19560,10 @@ Rekursiv scanning tager længere tid, men finder filer i undermapper.</translati
     <message>
         <source>Disable Upscaled Direct Textures</source>
         <translation>Deaktivér opskalerede direkte teksturer</translation>
+    </message>
+    <message>
+        <source>Software Renderer Texture Cache</source>
+        <translation>Teksturcache for softwarerendereren</translation>
     </message>
     <message>
         <source>PGXP</source>
@@ -19737,6 +20012,10 @@ Rekursiv scanning tager længere tid, men finder filer i undermapper.</translati
     <message>
         <source>Crops vertex colours to 5:5:5 before modulating with the texture colour, which typically results in more visible banding. This is a characteristic of the &quot;old&quot; GPUs found in early model consoles.</source>
         <translation>Reducerer hjørnefarver til 5:5:5 før modulering med teksturfarven, hvilket typisk giver mere synlige farvebånd. Dette er et kendetegn ved de &quot;gamle&quot; GPU&apos;er i tidlige konsolmodeller.</translation>
+    </message>
+    <message>
+        <source>Emulates the console GPU&apos;s texture cache in the software renderer. Fixes games which sample the framebuffer while drawing to it, but reduces performance.</source>
+        <translation>Emulerer konsollens GPU-teksturcache i softwarerendereren. Det løser problemer i spil, der læser fra billedbufferen, mens de tegner i den, men reducerer ydeevnen.</translation>
     </message>
     <message>
         <source>Scales line skipping in interlaced rendering to the internal resolution. This makes the combing less obvious at higher resolutions. Usually safe to enable.</source>
@@ -23857,6 +24136,30 @@ Fejl: {1}</translation>
         <source>Select path to memory card image</source>
         <translation>Vælg sti til hukommelseskortafbildning</translation>
     </message>
+    <message>
+        <source>New Card...</source>
+        <translation>Nyt kort...</translation>
+    </message>
+    <message>
+        <source>Edit Card...</source>
+        <translation>Rediger kort...</translation>
+    </message>
+    <message>
+        <source>Reset to Default</source>
+        <translation>Nulstil til standard</translation>
+    </message>
+    <message>
+        <source>Select path to new memory card image</source>
+        <translation>Vælg stien til den nye hukommelseskortafbildning</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Fejl</translation>
+    </message>
+    <message>
+        <source>Failed to create memory card &apos;%1&apos;: %2</source>
+        <translation>Kunne ikke oprette hukommelseskortet '%1': %2</translation>
+    </message>
 </context>
 <context>
     <name>MemoryEditorWindow</name>
@@ -24506,16 +24809,91 @@ Fejl: {1}</translation>
         <translation>Vibrationsforskydning for stor motor</translation>
     </message>
     <message>
-        <source>Sets the bias value for the large vibration motor. If vibration in some games is too weak or not functioning, try increasing this value. Negative values will decrease the intensity of vibration.</source>
-        <translation>Angiver forskydningsværdien for den store vibrationsmotor. Hvis vibrationen i visse spil er for svag eller ikke virker, kan du prøve at øge denne værdi. Negative værdier reducerer vibrationens styrke.</translation>
-    </message>
-    <message>
         <source>Small Motor Vibration Bias</source>
         <translation>Vibrationsforskydning for lille motor</translation>
     </message>
+</context>
+<context>
+    <name>NeGconRumble</name>
+    <message>
+        <source>Disable Simultaneous Opposing Cardinal Directions</source>
+        <translation>Deaktivér samtidige modsatrettede retninger</translation>
+    </message>
+    <message>
+        <source>Prevents concurrent left/right or up/down inputs from being presented to the game.</source>
+        <translation>Forhindrer, at samtidige venstre/højre- eller op/ned-input sendes til spillet.</translation>
+    </message>
+    <message>
+        <source>Sets deadzone for steering axis.</source>
+        <translation>Angiver dødzonen for styreaksen.</translation>
+    </message>
+    <message>
+        <source>Sets saturation for steering axis.</source>
+        <translation>Angiver mætningen for styreaksen.</translation>
+    </message>
+    <message>
+        <source>Sets linearity for steering axis.</source>
+        <translation>Angiver lineariteten for styreaksen.</translation>
+    </message>
+    <message>
+        <source>Sets scaling for steering axis.</source>
+        <translation>Angiver skaleringen for styreaksen.</translation>
+    </message>
+    <message>
+        <source>Sets deadzone for button I.</source>
+        <translation>Angiver dødzonen for I-knappen.</translation>
+    </message>
+    <message>
+        <source>Sets saturation for button I.</source>
+        <translation>Angiver mætningen for I-knappen.</translation>
+    </message>
+    <message>
+        <source>Sets linearity for button I.</source>
+        <translation>Angiver lineariteten for I-knappen.</translation>
+    </message>
+    <message>
+        <source>Sets scaling for button I.</source>
+        <translation>Angiver skaleringen for I-knappen.</translation>
+    </message>
+    <message>
+        <source>Sets deadzone for button II.</source>
+        <translation>Angiver dødzonen for II-knappen.</translation>
+    </message>
+    <message>
+        <source>Sets saturation for button II.</source>
+        <translation>Angiver mætningen for II-knappen.</translation>
+    </message>
+    <message>
+        <source>Sets linearity for button II.</source>
+        <translation>Angiver lineariteten for II-knappen.</translation>
+    </message>
+    <message>
+        <source>Sets scaling for button II.</source>
+        <translation>Angiver skaleringen for II-knappen.</translation>
+    </message>
+    <message>
+        <source>Sets deadzone for left trigger.</source>
+        <translation>Angiver dødzonen for venstre aftrækker.</translation>
+    </message>
+    <message>
+        <source>Sets saturation for left trigger.</source>
+        <translation>Angiver mætningen for venstre aftrækker.</translation>
+    </message>
+    <message>
+        <source>Sets linearity for left trigger.</source>
+        <translation>Angiver lineariteten for venstre aftrækker.</translation>
+    </message>
+    <message>
+        <source>Sets scaling for left trigger.</source>
+        <translation>Angiver skaleringen for venstre aftrækker.</translation>
+    </message>
+    <message>
+        <source>Sets the bias value for the large vibration motor. If vibration in some games is too weak or not functioning, try increasing this value. Negative values will decrease the intensity of vibration.</source>
+        <translation>Angiver vibrationsforskydningen for den store motor. Hvis vibrationen i nogle spil er for svag eller udebliver, kan du prøve at øge værdien. Negative værdier reducerer vibrationsstyrken.</translation>
+    </message>
     <message>
         <source>Sets the bias value for the small vibration motor. If vibration in some games is too weak or not functioning, try increasing this value. Negative values will decrease the intensity of vibration.</source>
-        <translation>Angiver forskydningsværdien for den lille vibrationsmotor. Hvis vibrationen i visse spil er for svag eller ikke virker, kan du prøve at øge denne værdi. Negative værdier reducerer vibrationens styrke.</translation>
+        <translation>Angiver vibrationsforskydningen for den lille motor. Hvis vibrationen i nogle spil er for svag eller udebliver, kan du prøve at øge værdien. Negative værdier reducerer vibrationsstyrken.</translation>
     </message>
 </context>
 <context>
@@ -25452,9 +25830,9 @@ Genvejen oprettes i:
         <translation>Spørg ikke igen</translation>
     </message>
     <message>
-        <source>Failed to create launcher shortcut shortcut:
+        <source>Failed to create launcher shortcut:
 %1</source>
-        <translation>Kunne ikke oprette startgenvej:
+        <translation>Kunne ikke oprette startgenvej til DuckStation:
 %1</translation>
     </message>
     <message>
@@ -25577,6 +25955,12 @@ Vil du opdatere genvejen, så den peger på den aktuelle placering?</translation
     <message>
         <source>Could not read %1.</source>
         <translation>Kunne ikke læse %1.</translation>
+    </message>
+    <message>
+        <source>%1 already exists.
+Do you want to replace it?</source>
+        <translation>%1 findes allerede.
+Vil du erstatte filen?</translation>
     </message>
 </context>
 <context>
@@ -28220,6 +28604,10 @@ Du skal gemme på et hukommelseskort og genstarte spillet for at fjerne eventuel
         <translation>Toppunktsbelysning aktiveret.</translation>
     </message>
     <message>
+        <source>Drawing of oversized polygons disabled.</source>
+        <translation>Tegning af for store polygoner er deaktiveret.</translation>
+    </message>
+    <message>
         <source>Downsampling disabled.</source>
         <translation>Nedskalering deaktiveret.</translation>
     </message>
@@ -28242,6 +28630,10 @@ Du skal gemme på et hukommelseskort og genstarte spillet for at fjerne eventuel
     <message>
         <source>Texture modulation cropping disabled.</source>
         <translation>Beskæring af teksturmodulation deaktiveret.</translation>
+    </message>
+    <message>
+        <source>Software renderer texture cache disabled.</source>
+        <translation>Softwarerendererens teksturcache er deaktiveret.</translation>
     </message>
     <message>
         <source>GPU texture cache disabled.</source>

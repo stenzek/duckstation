@@ -1116,12 +1116,28 @@ Sesi ini akan dimulai dalam mode offline.</translation>
         <translation>Dicentang</translation>
     </message>
     <message>
+        <source>Enables and disables patches that require a restart immediately. Intended for testing patches, and may crash games. Patches that need more memory than the system started with will still wait for a restart.</source>
+        <translation>Langsung mengaktifkan dan menonaktifkan patch yang biasanya memerlukan mulai ulang gim. Opsi ini ditujukan untuk pengujian dan dapat menyebabkan gim berhenti mendadak. Patch yang membutuhkan memori lebih besar daripada yang dialokasikan ketika gim dimulai tetap baru diterapkan setelah gim dimulai ulang.</translation>
+    </message>
+    <message>
         <source>Starts and stops voices as soon as the game requests it, instead of on the next audio sample. Can fix missing or stuck sounds when overclocking, but may break sound in other games.</source>
         <translation>Memulai dan menghentikan kanal suara segera setelah diminta oleh gim, tanpa menunggu sampel audio berikutnya. Ini dapat mengatasi suara yang tidak terdengar atau terus berbunyi saat overclocking, tetapi dapat menimbulkan masalah audio di gim lain.</translation>
     </message>
     <message>
         <source>Allows booting libcrypt-protected games without the required subchannel data, such as an SBI file. These games will not run correctly.</source>
         <translation>Mengizinkan game yang dilindungi libcrypt untuk dimulai tanpa data subkanal yang diperlukan, seperti berkas SBI. Game tersebut tidak akan berjalan dengan benar.</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Bawaan</translation>
+    </message>
+    <message>
+        <source>UI Scale</source>
+        <translation>Skala Antarmuka</translation>
+    </message>
+    <message>
+        <source>Changes the size of the interface, on top of the scaling already applied by your system.</source>
+        <translation>Menyesuaikan ukuran antarmuka dengan menerapkan skala tambahan di atas skala sistem.</translation>
     </message>
     <message>
         <source>Sets the speed of the host drive when using physical discs. Higher speeds can reduce stutter, but make the drive louder. Set to &quot;Don&apos;t Change&quot; to leave the drive at its own speed. Not all drives support this.</source>
@@ -1208,6 +1224,14 @@ Sesi ini akan dimulai dalam mode offline.</translation>
         <translation> sektor</translation>
     </message>
     <message>
+        <source>UI Scale:</source>
+        <translation>Skala Antarmuka:</translation>
+    </message>
+    <message>
+        <source>Reset UI Scale</source>
+        <translation>Atur Ulang Skala Antarmuka</translation>
+    </message>
+    <message>
         <source>Emulation Settings</source>
         <translation>Pengaturan Emulasi</translation>
     </message>
@@ -1222,6 +1246,10 @@ Sesi ini akan dimulai dalam mode offline.</translation>
     <message>
         <source>SPU Immediate Key On/Off</source>
         <translation>Mulai dan Hentikan Kanal Suara SPU Seketika</translation>
+    </message>
+    <message>
+        <source>Apply Patches Without Restart</source>
+        <translation>Terapkan Patch Tanpa Mulai Ulang</translation>
     </message>
     <message>
         <source>Physical Disc Drive Speed:</source>
@@ -2217,11 +2245,6 @@ Berkas ini akan dihapus jika DuckStation dicopot.</translation>
         <translation>Kontrol Latensi</translation>
     </message>
     <message>
-        <source>Configuration</source>
-        <comment>settings_category_audio_configuration</comment>
-        <translation>Konfigurasi</translation>
-    </message>
-    <message>
         <source>Volume Control</source>
         <comment>settings_category_audio_volume</comment>
         <translation>Kontrol Volume</translation>
@@ -2240,11 +2263,6 @@ Berkas ini akan dihapus jika DuckStation dicopot.</translation>
         <source>Debug Settings</source>
         <comment>settings_category_debug</comment>
         <translation>Pengaturan Debug</translation>
-    </message>
-    <message>
-        <source>On-Screen Display</source>
-        <comment>settings_category_osd</comment>
-        <translation>Tampilan di Layar</translation>
     </message>
     <message>
         <source>Speed Control</source>
@@ -2275,11 +2293,6 @@ Berkas ini akan dihapus jika DuckStation dicopot.</translation>
         <source>Notifications</source>
         <comment>settings_category_achievement_notifications</comment>
         <translation>Notifikasi</translation>
-    </message>
-    <message>
-        <source>Overlays</source>
-        <comment>settings_category_achievement_overlays</comment>
-        <translation>Hamparan</translation>
     </message>
     <message>
         <source>Touchscreen Controller Opacity</source>
@@ -2873,11 +2886,6 @@ Berkas ini akan dihapus jika DuckStation dicopot.</translation>
         <translation>Putar Mundur</translation>
     </message>
     <message>
-        <source>Save States</source>
-        <comment>settings_category_save_states</comment>
-        <translation>Save State</translation>
-    </message>
-    <message>
         <source>Enable Rewinding</source>
         <comment>settings_rewind_enable</comment>
         <translation>Aktifkan Putar Mundur</translation>
@@ -3280,16 +3288,6 @@ Berkas ini akan dihapus jika DuckStation dicopot.</translation>
         <translation>Selamat datang di DuckStation!</translation>
     </message>
     <message>
-        <source>Please choose a theme and language, then tap Next to get started.</source>
-        <comment>setup_wizard_welcome_second_paragraph</comment>
-        <translation>Pilih tema dan bahasa, lalu ketuk Berikutnya untuk memulai.</translation>
-    </message>
-    <message>
-        <source>Connect a controller and use automatic mapping for either player. Detailed bindings can be changed later in Input Settings.</source>
-        <comment>setup_wizard_input_setup_message</comment>
-        <translation>Hubungkan kontroler dan gunakan pemetaan otomatis untuk salah satu pemain. Penetapan tombol secara terperinci dapat diubah nanti di Pengaturan Input.</translation>
-    </message>
-    <message>
         <source>Mapped Device</source>
         <comment>setup_wizard_mapped_device</comment>
         <translation>Perangkat yang Dipetakan</translation>
@@ -3322,11 +3320,6 @@ Are you sure you wish to continue without selecting a BIOS image?</source>
         <translation>Tidak ada citra BIOS yang ditemukan. DuckStation TIDAK AKAN dapat menjalankan game tanpa citra BIOS.
 
 Apakah Anda yakin ingin melanjutkan tanpa memilih citra BIOS?</translation>
-    </message>
-    <message>
-        <source>View Selection</source>
-        <comment>setup_wizard_view_title</comment>
-        <translation>Pemilihan Tampilan</translation>
     </message>
     <message>
         <source>List View</source>
@@ -3385,11 +3378,6 @@ Apakah Anda yakin ingin melanjutkan tanpa memilih citra BIOS?</translation>
         <source>Hides touch controls after the specified time. A delay of zero will not hide the controls.</source>
         <comment>settings_summary_touchscreen_auto_hide_time</comment>
         <translation>Menyembunyikan kontrol sentuh setelah waktu yang ditentukan. Jeda nol tidak akan menyembunyikan kontrol.</translation>
-    </message>
-    <message>
-        <source>Advanced Settings</source>
-        <comment>settings_advanced</comment>
-        <translation>Pengaturan Lanjutan</translation>
     </message>
     <message>
         <source>Disable All</source>
@@ -3534,6 +3522,21 @@ Tata letak kontroler layar sentuh Anda juga telah dikonversi. Karena susunan kon
         <source>Stops games from timing out while waiting for vertical blank when overclocking.</source>
         <comment>settings_summary_idle_timeout_scale</comment>
         <translation>Mencegah game kehabisan waktu saat menunggu vertical blank ketika dioverclock.</translation>
+    </message>
+    <message>
+        <source>Keeps BIOS images where file managers can access them.</source>
+        <comment>bios_use_local_storage_summary</comment>
+        <translation>Menyimpan citra BIOS di lokasi yang dapat diakses pengelola berkas.</translation>
+    </message>
+    <message>
+        <source>BIOS Folder Location</source>
+        <comment>bios_folder_location</comment>
+        <translation>Lokasi Folder BIOS</translation>
+    </message>
+    <message>
+        <source>Use 4:3 For FMVs</source>
+        <comment>settings_force_4_3_for_24_bit</comment>
+        <translation>Gunakan Rasio 4:3 untuk Video</translation>
     </message>
     <message>
         <source>Enable Recompiler Idle Loop Fast Forward</source>
@@ -4111,6 +4114,16 @@ Tata letak kontroler layar sentuh Anda juga telah dikonversi. Karena susunan kon
         <translation>Menggunakan utas kedua untuk menggambar grafis. Memberikan peningkatan kecepatan yang signifikan dan aman digunakan.</translation>
     </message>
     <message>
+        <source>Software Renderer Texture Cache</source>
+        <comment>settings_sw_texture_cache</comment>
+        <translation>Cache Tekstur Perender Perangkat Lunak</translation>
+    </message>
+    <message>
+        <source>Emulates the console GPU&apos;s texture cache in the software renderer. Fixes games which sample the framebuffer while drawing to it, but reduces performance.</source>
+        <comment>settings_summary_sw_texture_cache</comment>
+        <translation>Mengemulasikan cache tekstur GPU konsol di perender perangkat lunak. Ini memperbaiki masalah pada gim yang mengambil sampel dari framebuffer sambil menggambar ke dalamnya, tetapi mengurangi kinerja.</translation>
+    </message>
+    <message>
         <source>OSD Theme</source>
         <comment>settings_fullscreen_ui_theme</comment>
         <translation>Tema OSD</translation>
@@ -4216,6 +4229,11 @@ Tata letak kontroler layar sentuh Anda juga telah dikonversi. Karena susunan kon
         <translation>Apakah Anda yakin ingin menghapus %s? Tindakan ini tidak dapat dibatalkan.</translation>
     </message>
     <message>
+        <source>Audio Output</source>
+        <comment>settings_category_audio_configuration</comment>
+        <translation>Keluaran Audio</translation>
+    </message>
+    <message>
         <source>Surround Decoding</source>
         <comment>settings_category_audio_surround</comment>
         <translation>Dekode Suara Surround</translation>
@@ -4261,6 +4279,26 @@ Tata letak kontroler layar sentuh Anda juga telah dikonversi. Karena susunan kon
         <translation>Menampilkan judul setiap game di bawah sampulnya dalam tampilan kisi.</translation>
     </message>
     <message>
+        <source>Grid Columns (Portrait)</source>
+        <comment>settings_grid_columns_portrait</comment>
+        <translation>Kolom Kisi (Potret)</translation>
+    </message>
+    <message>
+        <source>Sets how many covers fit across the grid view in portrait. Pinching the grid also changes this.</source>
+        <comment>settings_summary_grid_columns_portrait</comment>
+        <translation>Menentukan jumlah sampul yang muat dalam satu baris kisi pada orientasi tegak. Anda juga dapat mengubah jumlahnya dengan mencubit kisi.</translation>
+    </message>
+    <message>
+        <source>Grid Columns (Landscape)</source>
+        <comment>settings_grid_columns_landscape</comment>
+        <translation>Kolom Kisi (Lanskap)</translation>
+    </message>
+    <message>
+        <source>Sets how many covers fit across the grid view in landscape. Pinching the grid also changes this.</source>
+        <comment>settings_summary_grid_columns_landscape</comment>
+        <translation>Menentukan jumlah sampul yang muat dalam satu baris kisi pada orientasi mendatar. Anda juga dapat mengubah jumlahnya dengan mencubit kisi.</translation>
+    </message>
+    <message>
         <source>Show Start File Button</source>
         <comment>settings_show_start_file_button</comment>
         <translation>Tampilkan Tombol “Jalankan File”</translation>
@@ -4286,6 +4324,16 @@ Tata letak kontroler layar sentuh Anda juga telah dikonversi. Karena susunan kon
         <translation>Rendering Dasar</translation>
     </message>
     <message>
+        <source>More Settings</source>
+        <comment>settings_category_more_settings</comment>
+        <translation>Pengaturan Lainnya</translation>
+    </message>
+    <message>
+        <source>Filtering &amp; Scaling</source>
+        <comment>settings_category_graphics_filtering</comment>
+        <translation>Pemfilteran dan Penskalaan</translation>
+    </message>
+    <message>
         <source>Advanced Rendering</source>
         <comment>settings_category_graphics_advanced_rendering</comment>
         <translation>Rendering Lanjutan</translation>
@@ -4294,6 +4342,11 @@ Tata letak kontroler layar sentuh Anda juga telah dikonversi. Karena susunan kon
         <source>Graphics Settings</source>
         <comment>settings_category_graphics_settings</comment>
         <translation>Pengaturan Grafis</translation>
+    </message>
+    <message>
+        <source>Indicators</source>
+        <comment>settings_category_achievement_overlays</comment>
+        <translation>Indikator</translation>
     </message>
     <message>
         <source>From Game List</source>
@@ -4819,6 +4872,11 @@ Tata letak kontroler layar sentuh Anda juga telah dikonversi. Karena susunan kon
         <translation>Alihkan Perenderan Perangkat Lunak</translation>
     </message>
     <message>
+        <source>Toggle On-Screen Display</source>
+        <comment>emulation_menu_toggle_osd</comment>
+        <translation>Alihkan Tampilan Pada Layar</translation>
+    </message>
+    <message>
         <source>Change Disc</source>
         <comment>emulation_menu_change_media</comment>
         <translation>Ganti Disk</translation>
@@ -4852,6 +4910,16 @@ Tata letak kontroler layar sentuh Anda juga telah dikonversi. Karena susunan kon
         <source>Controller Settings</source>
         <comment>emulation_menu_input_settings</comment>
         <translation>Pengaturan Kontroler</translation>
+    </message>
+    <message>
+        <source>Press to show or hide, hold to move</source>
+        <comment>emulation_menu_edit_hint_gamepad</comment>
+        <translation>Tekan untuk menampilkan atau menyembunyikan, tahan untuk memindahkan</translation>
+    </message>
+    <message>
+        <source>Save State Options</source>
+        <comment>settings_category_save_states</comment>
+        <translation>Opsi Save State</translation>
     </message>
     <message>
         <source>Saves state periodically so you can rewind any mistakes while playing.</source>
@@ -5375,6 +5443,16 @@ Tata letak kontroler layar sentuh Anda juga telah dikonversi. Karena susunan kon
         <translation>Salin pengaturan pascapemrosesan</translation>
     </message>
     <message>
+        <source>Skip</source>
+        <comment>setup_wizard_skip</comment>
+        <translation>Lewati</translation>
+    </message>
+    <message>
+        <source>%1$d of %2$d</source>
+        <comment>setup_wizard_page_format</comment>
+        <translation>%1$d dari %2$d</translation>
+    </message>
+    <message>
         <source>Just a few setup steps are necessary before you can run games.</source>
         <comment>setup_wizard_welcome_first_paragraph</comment>
         <translation>Hanya beberapa langkah penyiapan yang diperlukan sebelum Anda dapat menjalankan game.</translation>
@@ -5383,11 +5461,6 @@ Tata letak kontroler layar sentuh Anda juga telah dikonversi. Karena susunan kon
         <source>Game Folders</source>
         <comment>setup_wizard_game_folders_title</comment>
         <translation>Folder Game</translation>
-    </message>
-    <message>
-        <source>DuckStation will automatically detect games in the folders you specify here. You should add at least one folder to scan. Please do not add the top of your storage volume, otherwise scanning will take a very long time.</source>
-        <comment>setup_wizard_game_folders_message</comment>
-        <translation>DuckStation akan mendeteksi game secara otomatis di folder yang Anda tentukan di sini. Anda harus menambahkan setidaknya satu folder untuk dipindai. Jangan tambahkan direktori teratas volume penyimpanan Anda, karena pemindaian akan memakan waktu sangat lama.</translation>
     </message>
     <message>
         <source>Controller Setup</source>
@@ -5410,20 +5483,6 @@ Tata letak kontroler layar sentuh Anda juga telah dikonversi. Karena susunan kon
         <translation>Daftar game akan kosong hingga Anda menambahkan folder. Tetap lanjutkan?</translation>
     </message>
     <message>
-        <source>Interface Selection</source>
-        <comment>setup_wizard_interface_title</comment>
-        <translation>Pemilihan Antarmuka</translation>
-    </message>
-    <message>
-        <source>Choose the interface DuckStation should show when it starts. Standard Mode is designed for touchscreens, while Big Picture Mode is a fullscreen interface designed for navigation with a controller.
-
-You can change this later with the &quot;Start in Big Picture Mode&quot; option in Interface Settings.</source>
-        <comment>setup_wizard_interface_message</comment>
-        <translation>Pilih antarmuka yang harus ditampilkan DuckStation saat dimulai. Mode Standar dirancang untuk layar sentuh, sedangkan Mode Big Picture merupakan antarmuka layar penuh yang dirancang untuk navigasi menggunakan kontroler.
-
-Anda dapat mengubahnya nanti melalui opsi &quot;Mulai dalam Mode Big Picture&quot; di Pengaturan Antarmuka.</translation>
-    </message>
-    <message>
         <source>Standard Mode</source>
         <comment>setup_wizard_standard_mode</comment>
         <translation>Mode Standar</translation>
@@ -5437,16 +5496,6 @@ Anda dapat mengubahnya nanti melalui opsi &quot;Mulai dalam Mode Big Picture&quo
         <source>Big Picture Mode is not recommended for phones</source>
         <comment>setup_wizard_big_picture_warning_title</comment>
         <translation>Mode Big Picture tidak disarankan untuk ponsel</translation>
-    </message>
-    <message>
-        <source>It is intended for TVs and handheld gaming devices used with a controller. It currently uses more battery than Standard Mode.</source>
-        <comment>setup_wizard_big_picture_warning_message</comment>
-        <translation>Mode ini ditujukan untuk TV dan perangkat game genggam yang digunakan dengan kontroler. Saat ini, mode ini menggunakan lebih banyak daya baterai daripada Mode Standar.</translation>
-    </message>
-    <message>
-        <source>Choose how games should be displayed in the main list.</source>
-        <comment>setup_wizard_view_message</comment>
-        <translation>Pilih cara game ditampilkan di daftar utama.</translation>
     </message>
     <message>
         <source>Alignment (Landscape)</source>
@@ -6004,6 +6053,21 @@ Apakah Anda yakin ingin melanjutkan?</translation>
         <translation>Mengaktifkan Penskalaan Batas Waktu Idle</translation>
     </message>
     <message>
+        <source>Enables Immediate Key On/Off</source>
+        <comment>patch_codes_effect_spu_immediate_key_on_off</comment>
+        <translation>Mengaktifkan Mulai/Henti Kanal Suara Seketika</translation>
+    </message>
+    <message>
+        <source>Draws Oversized Polygons</source>
+        <comment>patch_codes_effect_oversized_polygons</comment>
+        <translation>Menggambar Poligon yang Terlalu Besar</translation>
+    </message>
+    <message>
+        <source>Enables CD-ROM Read Speedup</source>
+        <comment>patch_codes_effect_cdrom_read_speedup</comment>
+        <translation>Mengaktifkan Percepatan Baca CD-ROM</translation>
+    </message>
+    <message>
         <source>Restricted in Hardcore Mode</source>
         <comment>patch_codes_effect_hardcore_restricted</comment>
         <translation>Dibatasi dalam Mode Hardcore</translation>
@@ -6184,6 +6248,26 @@ Apakah Anda yakin ingin melanjutkan?</translation>
         <translation>Membaca dan memeriksa game…</translation>
     </message>
     <message>
+        <source>Audio mismatch, usually harmless</source>
+        <comment>disc_verify_item_audio_mismatch</comment>
+        <translation>Audio tidak cocok, biasanya tidak mengganggu gim</translation>
+    </message>
+    <message>
+        <source>Not checked</source>
+        <comment>disc_verify_item_not_checked</comment>
+        <translation>Belum diperiksa</translation>
+    </message>
+    <message>
+        <source>Some audio tracks do not match the known dump. This is common, and usually caused by the disc drive&apos;s read offset when the disc was dumped. It is unlikely to affect gameplay, but a bad dump cannot be ruled out.</source>
+        <comment>disc_verify_audio_mismatch_description</comment>
+        <translation>Beberapa trek audio tidak cocok dengan citra cakram yang dikenal. Ini umum terjadi dan biasanya disebabkan oleh ofset baca drive saat citra dibuat. Kemungkinan besar hal ini tidak memengaruhi permainan, tetapi citranya mungkin bermasalah.</translation>
+    </message>
+    <message>
+        <source>The remaining tracks could not be checked, because the first track does not match a known dump.</source>
+        <comment>disc_verify_not_checked_description</comment>
+        <translation>Trek lainnya tidak dapat diperiksa karena trek pertama tidak cocok dengan citra cakram yang dikenal.</translation>
+    </message>
+    <message>
         <source>Enable Global Save States</source>
         <comment>settings_enable_global_save_states</comment>
         <translation>Aktifkan Save State Global</translation>
@@ -6192,6 +6276,11 @@ Apakah Anda yakin ingin melanjutkan?</translation>
         <source>Makes the legacy global save state slots available. These slots are independent of the current game.</source>
         <comment>settings_summary_enable_global_save_states</comment>
         <translation>Menyediakan slot save state global lama. Slot ini tidak bergantung pada game yang sedang dimainkan.</translation>
+    </message>
+    <message>
+        <source>RetroAchievements</source>
+        <comment>setup_wizard_achievements_title</comment>
+        <translation>RetroAchievements</translation>
     </message>
     <message>
         <source>Screenshot Size</source>
@@ -6860,9 +6949,113 @@ Game dengan beberapa trek dalam format bin memerlukan lembar cue (.cue) agar dap
         <translation>Secara otomatis beralih ke cakram berikutnya dalam game saat game menghentikan CD-ROM. Tidak berfungsi untuk semua game.</translation>
     </message>
     <message>
+        <source>BIOS Image</source>
+        <comment>setup_wizard_bios_title</comment>
+        <translation>Citra BIOS</translation>
+    </message>
+    <message>
+        <source>DuckStation requires a PS1 or PS2 BIOS in order to run.
+
+For legal reasons, you must obtain it from an actual console that you own. Use Caetla, Unirom or another utility to create an image of your console&apos;s BIOS, then install it here.</source>
+        <comment>setup_wizard_bios_message</comment>
+        <translation>DuckStation memerlukan BIOS PS1 atau PS2 agar dapat berjalan.
+
+Karena alasan hukum, BIOS harus diperoleh dari konsol fisik milik Anda sendiri. Gunakan Caetla, Unirom, atau utilitas lain untuk membuat citra BIOS konsol Anda, lalu pasang di sini.</translation>
+    </message>
+    <message>
+        <source>Icons, grid columns and titles</source>
+        <comment>settings_tab_game_list_summary</comment>
+        <translation>Ikon, kolom kisi, dan judul</translation>
+    </message>
+    <message>
+        <source>Message Options</source>
+        <comment>settings_tab_message_options</comment>
+        <translation>Opsi Pesan</translation>
+    </message>
+    <message>
+        <source>Animation, location and durations</source>
+        <comment>settings_tab_message_options_summary</comment>
+        <translation>Animasi, posisi, dan durasi</translation>
+    </message>
+    <message>
+        <source>Boot, CPU and CD-ROM</source>
+        <comment>settings_tab_console_summary</comment>
+        <translation>Boot, CPU, dan CD-ROM</translation>
+    </message>
+    <message>
+        <source>Console Hardware</source>
+        <comment>settings_tab_console_hardware</comment>
+        <translation>Perangkat Keras Konsol</translation>
+    </message>
+    <message>
+        <source>Region, frame rate, RAM and VRAM</source>
+        <comment>settings_tab_console_hardware_summary</comment>
+        <translation>Wilayah, laju bingkai, RAM, dan VRAM</translation>
+    </message>
+    <message>
+        <source>Speed, latency, rewind and runahead</source>
+        <comment>settings_tab_emulation_summary</comment>
+        <translation>Kecepatan, latensi, putar mundur, dan runahead</translation>
+    </message>
+    <message>
+        <source>Compression and backups</source>
+        <comment>settings_tab_save_states_summary</comment>
+        <translation>Kompresi dan cadangan</translation>
+    </message>
+    <message>
         <source>Renderer, resolution, display and screenshots</source>
         <comment>settings_tab_graphics_summary</comment>
         <translation>Perender, resolusi, tampilan, dan tangkapan layar</translation>
+    </message>
+    <message>
+        <source>Downsampling, dithering, deinterlacing and cropping</source>
+        <comment>settings_tab_advanced_rendering_summary</comment>
+        <translation>Penskalaan turun, dithering, deinterlacing, dan pemangkasan</translation>
+    </message>
+    <message>
+        <source>Orientation, alignment, rotation and cropping</source>
+        <comment>settings_tab_game_display_summary</comment>
+        <translation>Orientasi, perataan, rotasi, dan pemangkasan</translation>
+    </message>
+    <message>
+        <source>Texture cache, replacement and dumping</source>
+        <comment>settings_tab_texture_replacements_summary</comment>
+        <translation>Cache, penggantian, dan dump tekstur</translation>
+    </message>
+    <message>
+        <source>Resolution, format, file names and quality</source>
+        <comment>settings_tab_screenshots_summary</comment>
+        <translation>Resolusi, format, nama berkas, dan kualitas</translation>
+    </message>
+    <message>
+        <source>Backend, stretch mode, buffer and latency</source>
+        <comment>settings_tab_audio_output_summary</comment>
+        <translation>Backend audio, mode stretch, buffer, dan latensi</translation>
+    </message>
+    <message>
+        <source>Speaker layout and channel options</source>
+        <comment>settings_tab_surround_decoding_summary</comment>
+        <translation>Tata letak pengeras suara dan opsi kanal</translation>
+    </message>
+    <message>
+        <source>Notification Options</source>
+        <comment>settings_tab_notification_options</comment>
+        <translation>Opsi Notifikasi</translation>
+    </message>
+    <message>
+        <source>Duration, location and size</source>
+        <comment>settings_tab_notification_options_summary</comment>
+        <translation>Durasi, posisi, dan ukuran</translation>
+    </message>
+    <message>
+        <source>Challenges, progress and leaderboard trackers</source>
+        <comment>settings_tab_achievement_indicators_summary</comment>
+        <translation>Indikator tantangan, indikator kemajuan, dan pelacak papan peringkat</translation>
+    </message>
+    <message>
+        <source>Image used for each console region</source>
+        <comment>settings_tab_bios_selection_summary</comment>
+        <translation>Citra BIOS yang digunakan untuk setiap wilayah konsol</translation>
     </message>
     <message>
         <source>Games kept in local storage</source>
@@ -6882,13 +7075,6 @@ Game dengan beberapa trek dalam format bin memerlukan lembar cue (.cue) agar dap
         <source>Use Local Storage</source>
         <comment>bios_use_local_storage</comment>
         <translation>Gunakan Penyimpanan Lokal</translation>
-    </message>
-    <message>
-        <source>Keeps BIOS images in local storage, which file managers can access. These files are deleted if DuckStation is uninstalled.
-%s</source>
-        <comment>bios_use_local_storage_summary</comment>
-        <translation>Menyimpan citra BIOS di penyimpanan lokal yang dapat diakses pengelola berkas. Berkas ini akan dihapus jika DuckStation dicopot.
-%s</translation>
     </message>
     <message>
         <source>Frame Rate</source>
@@ -6964,21 +7150,6 @@ Game dengan beberapa trek dalam format bin memerlukan lembar cue (.cue) agar dap
         <source>Writes backgrounds that can be replaced to the dump directory. Dumping can use a large amount of storage space.</source>
         <comment>settings_summary_enable_vram_write_dumping</comment>
         <translation>Menyimpan latar belakang yang dapat diganti ke folder dump. Berkas dump dapat memerlukan banyak ruang penyimpanan.</translation>
-    </message>
-    <message>
-        <source>Texture Replacement Settings</source>
-        <comment>settings_texture_replacement_settings</comment>
-        <translation>Pengaturan Penggantian Tekstur</translation>
-    </message>
-    <message>
-        <source>These settings fine-tune the behavior of the texture replacement system.</source>
-        <comment>settings_summary_texture_replacement_settings</comment>
-        <translation>Pengaturan ini digunakan untuk menyesuaikan cara kerja sistem penggantian tekstur secara terperinci.</translation>
-    </message>
-    <message>
-        <source>This will restore all texture replacement settings in this dialog to their defaults. Do you want to continue?</source>
-        <comment>settings_texture_replacement_restore_defaults_message</comment>
-        <translation>Semua pengaturan penggantian tekstur dalam dialog ini akan dikembalikan ke nilai bawaan. Lanjutkan?</translation>
     </message>
     <message>
         <source>Texture Dumping Mode</source>
@@ -7387,6 +7558,92 @@ Game dengan beberapa trek dalam format bin memerlukan lembar cue (.cue) agar dap
         <translation>Tampilkan Pengaturan Lanjutan</translation>
     </message>
     <message>
+        <source>DuckStation finds games in the folders you add here. Avoid adding the top of your storage volume, as scanning it will take a very long time.</source>
+        <comment>setup_wizard_game_folders_message</comment>
+        <translation>DuckStation mencari gim di folder yang Anda tambahkan di sini. Hindari menambahkan folder akar penyimpanan karena pemindaiannya akan memakan waktu sangat lama.</translation>
+    </message>
+    <message>
+        <source>No game folders have been added.</source>
+        <comment>setup_wizard_game_folders_empty</comment>
+        <translation>Belum ada folder gim yang ditambahkan.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%d folders added</source>
+        <comment>setup_wizard_game_folders_count</comment>
+        <extracomment>Android plural quantities: one=&quot;%d folder added&quot;; other=&quot;%d folders added&quot;</extracomment>
+        <translation>
+            <numerusform>%d folder ditambahkan</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Internal storage</source>
+        <comment>setup_wizard_internal_storage</comment>
+        <translation>Penyimpanan internal</translation>
+    </message>
+    <message>
+        <source>You can play with the on-screen touch controls, so a controller is optional. To use one, connect it and map it automatically. Detailed bindings can be changed later in Input Settings.</source>
+        <comment>setup_wizard_input_setup_message</comment>
+        <translation>Anda dapat bermain menggunakan kontrol sentuh di layar, jadi pengontrol tidak wajib. Jika ingin menggunakan pengontrol, sambungkan lalu jalankan pemetaan otomatis. Anda dapat mengubah setiap pemetaan nanti di Pengaturan Input.</translation>
+    </message>
+    <message>
+        <source>Automatic Mapping</source>
+        <comment>setup_wizard_automatic_mapping</comment>
+        <translation>Atur Tombol Otomatis</translation>
+    </message>
+    <message numerus="yes">
+        <source>%d BIOS images found</source>
+        <comment>setup_wizard_bios_found</comment>
+        <extracomment>Android plural quantities: one=&quot;%d BIOS image found&quot;; other=&quot;%d BIOS images found&quot;</extracomment>
+        <translation>
+            <numerusform>Ditemukan %d citra BIOS</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>You can install additional images if desired.</source>
+        <comment>setup_wizard_bios_install_more</comment>
+        <translation>Anda dapat memasang citra BIOS tambahan jika diinginkan.</translation>
+    </message>
+    <message>
+        <source>Games cannot run until you install one.</source>
+        <comment>setup_wizard_bios_install_required</comment>
+        <translation>Gim tidak dapat dijalankan sebelum Anda memasang citra BIOS.</translation>
+    </message>
+    <message>
+        <source>Advanced BIOS Settings</source>
+        <comment>setup_wizard_bios_advanced</comment>
+        <translation>Pengaturan BIOS Lanjutan</translation>
+    </message>
+    <message>
+        <source>Image for each region and installed images</source>
+        <comment>setup_wizard_bios_advanced_summary</comment>
+        <translation>Citra BIOS per wilayah dan citra yang terpasang</translation>
+    </message>
+    <message>
+        <source>Interface</source>
+        <comment>setup_wizard_interface_title</comment>
+        <translation>Antarmuka</translation>
+    </message>
+    <message>
+        <source>Choose how DuckStation looks when it starts. You can change this later in Interface Settings.</source>
+        <comment>setup_wizard_interface_message</comment>
+        <translation>Pilih tampilan DuckStation saat dijalankan. Anda dapat mengubahnya nanti di Pengaturan Antarmuka.</translation>
+    </message>
+    <message>
+        <source>Startup Interface</source>
+        <comment>setup_wizard_startup_interface</comment>
+        <translation>Antarmuka Saat Mulai</translation>
+    </message>
+    <message>
+        <source>It is intended for TVs and handheld gaming devices with a controller where the standard UI is not usable, and does not support all features.</source>
+        <comment>setup_wizard_big_picture_warning_message</comment>
+        <translation>Antarmuka ini dirancang untuk penggunaan dengan pengontrol pada TV dan perangkat gim genggam yang tidak cocok memakai antarmuka standar. Beberapa fitur tidak didukung.</translation>
+    </message>
+    <message>
+        <source>Game List View</source>
+        <comment>setup_wizard_view_title</comment>
+        <translation>Tampilan Daftar Game</translation>
+    </message>
+    <message>
         <source>Search Settings</source>
         <comment>settings_search</comment>
         <translation>Cari Pengaturan</translation>
@@ -7555,20 +7812,6 @@ ${serial}: Nomor seri game.</translation>
         <translation>Apakah Anda yakin ingin menghapus BIOS bernama &apos;%s&apos;? Tindakan ini permanen.</translation>
     </message>
     <message>
-        <source>Import BIOS</source>
-        <comment>setup_wizard_bios_title</comment>
-        <translation>Impor BIOS</translation>
-    </message>
-    <message>
-        <source>A PS1 or PS2 BIOS image is required to play games and is not optional.
-        This image should be dumped from your own console, using tools such as Caetla or Unirom. There are plenty of
-        guides available online on how to dump your console&apos;s BIOS.</source>
-        <comment>setup_wizard_bios_message</comment>
-        <translation>Citra BIOS PS1 atau PS2 diperlukan untuk memainkan game dan wajib tersedia.
-        Citra ini harus disalin dari konsol Anda sendiri menggunakan alat seperti Caetla atau Unirom. Ada banyak
-        panduan daring tentang cara menyalin BIOS konsol Anda.</translation>
-    </message>
-    <message>
         <source>Console</source>
         <comment>settings_tab_console</comment>
         <translation>Konsol</translation>
@@ -7602,16 +7845,6 @@ ${serial}: Nomor seri game.</translation>
         <source>Theme, fonts, messages and statistics overlays</source>
         <comment>settings_tab_osd_summary</comment>
         <translation>Tema, fon, pesan, dan hamparan statistik</translation>
-    </message>
-    <message>
-        <source>Region, CPU and CD-ROM</source>
-        <comment>settings_tab_console_summary</comment>
-        <translation>Wilayah, CPU, dan CD-ROM</translation>
-    </message>
-    <message>
-        <source>Speed, latency, rewind and save states</source>
-        <comment>settings_tab_emulation_summary</comment>
-        <translation>Kecepatan, latensi, putar mundur, dan save state</translation>
     </message>
     <message>
         <source>Volume and sound output configuration</source>
@@ -7857,11 +8090,6 @@ Apakah Anda ingin mengimpornya sekarang?</translation>
         <translation>Meningkatkan bidang pandang dari 4:3 ke rasio aspek layar yang dipilih dalam game 3D.</translation>
     </message>
     <message>
-        <source>Force 4:3 For FMVs</source>
-        <comment>settings_force_4_3_for_24_bit</comment>
-        <translation>Paksa 4:3 untuk FMV</translation>
-    </message>
-    <message>
         <source>Switches back to 4:3 display aspect ratio when displaying 24-bit content, usually FMVs.</source>
         <comment>settings_summary_force_4_3_for_24_bit</comment>
         <translation>Beralih kembali ke rasio aspek layar 4:3 saat menampilkan konten 24-bit, biasanya FMV.</translation>
@@ -7980,6 +8208,11 @@ Apakah Anda ingin mengimpornya sekarang?</translation>
         <source>Loads all replacement texture to RAM, reducing stuttering at runtime.</source>
         <comment>settings_summary_preload_textures</comment>
         <translation>Memuat semua tekstur pengganti ke RAM, sehingga mengurangi tersendat saat berjalan.</translation>
+    </message>
+    <message>
+        <source>This will restore all texture replacement settings on this page to their defaults. Do you want to continue?</source>
+        <comment>settings_texture_replacement_restore_defaults_message</comment>
+        <translation>Semua pengaturan penggantian tekstur pada halaman ini akan dikembalikan ke nilai bawaan. Lanjutkan?</translation>
     </message>
     <message>
         <source>Screenshots</source>
@@ -8155,6 +8388,16 @@ Apakah Anda ingin mengimpornya sekarang?</translation>
         <translation>Mencatat panggilan BIOS ke printf(). Tidak semua game berisi pesan debug.</translation>
     </message>
     <message>
+        <source>SPU Immediate Key On/Off</source>
+        <comment>settings_spu_immediate_key_on_off</comment>
+        <translation>Mulai dan Hentikan Kanal Suara SPU Seketika</translation>
+    </message>
+    <message>
+        <source>Starts and stops voices as soon as the game requests it, instead of on the next audio sample. Can fix missing or stuck sounds when overclocking, but may break sound in other games.</source>
+        <comment>settings_summary_spu_immediate_key_on_off</comment>
+        <translation>Memulai dan menghentikan kanal suara segera setelah diminta oleh gim, tanpa menunggu sampel audio berikutnya. Ini dapat mengatasi suara yang tidak terdengar atau terus berbunyi saat overclocking, tetapi dapat menimbulkan masalah audio di gim lain.</translation>
+    </message>
+    <message>
         <source>Performance enhancement - jumps directly between blocks instead of returning to the dispatcher.</source>
         <comment>settings_summary_recompiler_block_linking</comment>
         <translation>Peningkatan performa - melompat langsung antarblok alih-alih kembali ke dispatcher.</translation>
@@ -8188,6 +8431,16 @@ Apakah Anda ingin mengimpornya sekarang?</translation>
         <source>Always copies through the shadow texture. Will reduce performance.</source>
         <comment>settings_summary_disable_texture_copy_to_self</comment>
         <translation>Selalu menyalin melalui tekstur bayangan. Akan mengurangi performa.</translation>
+    </message>
+    <message>
+        <source>Apply Patches Without Restart</source>
+        <comment>settings_apply_patches_without_restart</comment>
+        <translation>Terapkan Patch Tanpa Mulai Ulang</translation>
+    </message>
+    <message>
+        <source>Enables and disables patches that require a restart immediately. Intended for testing patches, and may crash games. Patches that need more memory than the system started with will still wait for a restart.</source>
+        <comment>settings_summary_apply_patches_without_restart</comment>
+        <translation>Langsung mengaktifkan dan menonaktifkan patch yang biasanya memerlukan mulai ulang gim. Opsi ini ditujukan untuk pengujian dan dapat menyebabkan gim berhenti mendadak. Patch yang membutuhkan memori lebih besar daripada yang dialokasikan ketika gim dimulai tetap baru diterapkan setelah gim dimulai ulang.</translation>
     </message>
     <message>
         <source>Uses perspective-correct interpolation for colors, which can improve visuals in some games.</source>
@@ -8633,11 +8886,6 @@ Apakah Anda ingin mengimpornya sekarang?</translation>
         <source>Time Stretching</source>
         <comment>settings_category_time_stretching</comment>
         <translation>Peregangan Waktu</translation>
-    </message>
-    <message>
-        <source>None</source>
-        <comment>controller_type_none</comment>
-        <translation>Tidak Ada</translation>
     </message>
     <message>
         <source>Fast Forward</source>
@@ -9713,6 +9961,10 @@ Dump Anda mungkin rusak, atau disk fisiknya tergores.</translation>
     <message>
         <source>Screenshot Size:</source>
         <translation>Ukuran Tangkapan Layar:</translation>
+    </message>
+    <message>
+        <source>Screenshot Format:</source>
+        <translation>Format Tangkapan Layar:</translation>
     </message>
     <message>
         <source>Quality:</source>
@@ -12806,38 +13058,6 @@ Mengklik Atur Ulang akan mengembalikan nomor seri ke nilai yang dipindai dari ci
         <translation>1 Bingkai</translation>
     </message>
     <message>
-        <source>3 Frames</source>
-        <translation>3 Bingkai</translation>
-    </message>
-    <message>
-        <source>4 Frames</source>
-        <translation>4 Bingkai</translation>
-    </message>
-    <message>
-        <source>5 Frames</source>
-        <translation>5 Bingkai</translation>
-    </message>
-    <message>
-        <source>6 Frames</source>
-        <translation>6 Bingkai</translation>
-    </message>
-    <message>
-        <source>7 Frames</source>
-        <translation>7 Bingkai</translation>
-    </message>
-    <message>
-        <source>8 Frames</source>
-        <translation>8 Bingkai</translation>
-    </message>
-    <message>
-        <source>9 Frames</source>
-        <translation>9 Bingkai</translation>
-    </message>
-    <message>
-        <source>10 Frames</source>
-        <translation>10 Bingkai</translation>
-    </message>
-    <message>
         <source>Enable for Analog Input</source>
         <translation>Aktifkan untuk Input Analog</translation>
     </message>
@@ -12856,6 +13076,10 @@ Mengklik Atur Ulang akan mengembalikan nomor seri ke nilai yang dipindai dari ci
     <message>
         <source>100% (Normal Speed)</source>
         <translation>100% (Kecepatan Normal)</translation>
+    </message>
+    <message>
+        <source> Frames</source>
+        <translation> bingkai</translation>
     </message>
     <message>
         <source>Emulation Speed</source>
@@ -12986,10 +13210,6 @@ Mengklik Atur Ulang akan mengembalikan nomor seri ke nilai yang dipindai dari ci
     <message>
         <source>Unchecked</source>
         <translation>Tidak Dicentang</translation>
-    </message>
-    <message>
-        <source>2 Frames</source>
-        <translation>2 Frame</translation>
     </message>
     <message>
         <source>Unlimited</source>
@@ -13182,10 +13402,6 @@ Mengklik Atur Ulang akan mengembalikan nomor seri ke nilai yang dipindai dari ci
         <translation>-{:.1f} detik</translation>
     </message>
     <message>
-        <source>10 Frames</source>
-        <translation>10 Bingkai</translation>
-    </message>
-    <message>
         <source>10x</source>
         <translation>10x</translation>
     </message>
@@ -13218,40 +13434,16 @@ Mengklik Atur Ulang akan mengembalikan nomor seri ke nilai yang dipindai dari ci
         <translation>3x (untuk 720p)</translation>
     </message>
     <message>
-        <source>4 Frames</source>
-        <translation>4 Bingkai</translation>
-    </message>
-    <message>
-        <source>5 Frames</source>
-        <translation>5 Bingkai</translation>
-    </message>
-    <message>
         <source>5x (for 1080p)</source>
         <translation>5x (untuk 1080p)</translation>
-    </message>
-    <message>
-        <source>6 Frames</source>
-        <translation>6 Bingkai</translation>
     </message>
     <message>
         <source>6x (for 1440p)</source>
         <translation>6x (untuk 1440p)</translation>
     </message>
     <message>
-        <source>7 Frames</source>
-        <translation>7 Bingkai</translation>
-    </message>
-    <message>
         <source>7x</source>
         <translation>7x</translation>
-    </message>
-    <message>
-        <source>8 Frames</source>
-        <translation>8 Bingkai</translation>
-    </message>
-    <message>
-        <source>9 Frames</source>
-        <translation>9 Bingkai</translation>
     </message>
     <message>
         <source>9x (for 4K)</source>
@@ -13334,6 +13526,10 @@ Mengklik Atur Ulang akan mengembalikan nomor seri ke nilai yang dipindai dari ci
         <translation>Terapkan Patch Citra</translation>
     </message>
     <message>
+        <source>Apply Patches Without Restart</source>
+        <translation>Terapkan Patch Tanpa Mulai Ulang</translation>
+    </message>
+    <message>
         <source>Are you sure you want to clear all mappings for this controller?
 
 You cannot undo this action.</source>
@@ -13374,6 +13570,10 @@ Tindakan ini tidak dapat dibatalkan.</translation>
         <translation>Deteksi Otomatis</translation>
     </message>
     <message>
+        <source>Auto-Enable Patches</source>
+        <translation>Aktifkan Patch Secara Otomatis</translation>
+    </message>
+    <message>
         <source>Automatic Mapping Failed</source>
         <translation>Pemetaan Otomatis Gagal</translation>
     </message>
@@ -13392,6 +13592,10 @@ Tindakan ini tidak dapat dibatalkan.</translation>
     <message>
         <source>Automatically applies patches to disc images when they are present, currently only PPF is supported.</source>
         <translation>Secara otomatis menerapkan patch ke citra disk jika tersedia; saat ini hanya PPF yang didukung.</translation>
+    </message>
+    <message>
+        <source>Automatically enables game patches made for enhancements such as PGXP and widescreen rendering, when available and the enhancement is in use.</source>
+        <translation>Mengaktifkan patch game untuk peningkatan seperti PGXP dan perenderan layar lebar secara otomatis jika patch tersedia dan peningkatan tersebut sedang digunakan.</translation>
     </message>
     <message>
         <source>Automatically resizes the window to match the internal resolution.</source>
@@ -13890,6 +14094,10 @@ Tindakan ini tidak dapat dibatalkan.</translation>
         <translation>Mendump tekstur yang penggantinya telah dimuat.</translation>
     </message>
     <message>
+        <source>Emulates the console GPU&apos;s texture cache in the software renderer. Fixes games which sample the framebuffer while drawing to it, but reduces performance.</source>
+        <translation>Mengemulasikan cache tekstur GPU konsol di perender perangkat lunak. Ini memperbaiki masalah pada gim yang mengambil sampel dari framebuffer sambil menggambar ke dalamnya, tetapi mengurangi kinerja.</translation>
+    </message>
+    <message>
         <source>Emulation Speed</source>
         <translation>Kecepatan Emulasi</translation>
     </message>
@@ -13992,6 +14200,10 @@ Tindakan ini tidak dapat dibatalkan.</translation>
     <message>
         <source>Enables an anti-aliasing filter used by the pitch transposer.</source>
         <translation>Mengaktifkan filter anti-aliasing yang digunakan pengubah tinggi nada.</translation>
+    </message>
+    <message>
+        <source>Enables and disables patches that require a restart immediately. Intended for testing patches, and may crash games. Patches that need more memory than the system started with will still wait for a restart.</source>
+        <translation>Langsung mengaktifkan dan menonaktifkan patch yang biasanya memerlukan mulai ulang gim. Opsi ini ditujukan untuk pengujian dan dapat menyebabkan gim berhenti mendadak. Patch yang membutuhkan memori lebih besar daripada yang dialokasikan ketika gim dimulai tetap baru diterapkan setelah gim dimulai ulang.</translation>
     </message>
     <message>
         <source>Enables animation for on-screen messages when they appear and disappear.</source>
@@ -14956,6 +15168,10 @@ Silakan periksa nama pengguna dan kata sandi Anda, lalu coba lagi.</translation>
         <translation>Menunjukkan game yang sedang Anda mainkan sebagai status profil Discord.</translation>
     </message>
     <message>
+        <source>Shows the history of frame rendering times as a graph in the top-right corner of the display.</source>
+        <translation>Menampilkan riwayat waktu perenderan bingkai sebagai grafik di sudut kanan atas layar.</translation>
+    </message>
+    <message>
         <source>Shows the host&apos;s CPU usage of each system thread in the top-right corner of the display.</source>
         <translation>Menampilkan penggunaan CPU host untuk setiap thread sistem di sudut kanan atas layar.</translation>
     </message>
@@ -15010,6 +15226,10 @@ Silakan periksa nama pengguna dan kata sandi Anda, lalu coba lagi.</translation>
     <message>
         <source>Smooths out the blockiness of magnified textures on 3D objects.</source>
         <translation>Menghaluskan kekotakan tekstur yang diperbesar pada objek 3D.</translation>
+    </message>
+    <message>
+        <source>Software Renderer Texture Cache</source>
+        <translation>Cache Tekstur Perender Perangkat Lunak</translation>
     </message>
     <message>
         <source>Sort Alphabetically</source>
@@ -15294,10 +15514,6 @@ Semua nilai pengaturan yang ada akan ditimpa.</translation>
     <message>
         <source>Appearance</source>
         <translation>Tampilan</translation>
-    </message>
-    <message>
-        <source>Shows a visual history of frame times in the upper-left corner of the display.</source>
-        <translation>Menampilkan riwayat visual waktu bingkai di sudut kiri atas layar.</translation>
     </message>
     <message>
         <source>%d ms</source>
@@ -16002,18 +16218,6 @@ Apakah Anda tetap ingin {0}?</translation>
     <message>
         <source>Disabled</source>
         <translation>Nonaktif</translation>
-    </message>
-    <message>
-        <source>1 Frame</source>
-        <translation>1 Bingkai</translation>
-    </message>
-    <message>
-        <source>2 Frames</source>
-        <translation>2 Bingkai</translation>
-    </message>
-    <message>
-        <source>3 Frames</source>
-        <translation>3 Bingkai</translation>
     </message>
     <message>
         <source>None</source>
@@ -17326,6 +17530,13 @@ Apakah Anda ingin menghapus status simpanan tersebut dan tetap mem-boot game?</t
         </translation>
     </message>
     <message numerus="yes">
+        <source>%n Frames</source>
+        <comment>Runahead frame count</comment>
+        <translation>
+            <numerusform>%n bingkai</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
         <source>%n button(s)</source>
         <translation>
             <numerusform>%n tombol</numerusform>
@@ -17737,6 +17948,10 @@ Apakah Anda ingin mengaktifkan cheat sekarang?</translation>
         <translation>Tidak ada cheat yang tersedia untuk gim ini.</translation>
     </message>
     <message>
+        <source>No matching cheats found. Clear the search box to show all cheats.</source>
+        <translation>Tidak ditemukan cheat yang cocok. Kosongkan kotak pencarian untuk menampilkan semua cheat.</translation>
+    </message>
+    <message>
         <source>PCSXR Cheat Files (*.cht);;All Files (*.*)</source>
         <translation>Berkas Cheat PCSXR (*.cht);;Semua Berkas (*.*)</translation>
     </message>
@@ -17991,6 +18206,11 @@ Apakah Anda yakin ingin melanjutkan?</translation>
         <translation>Atur Ulang SPU Saat Gim Dimulai</translation>
     </message>
     <message>
+        <source>Force Software Texture Cache</source>
+        <comment>GameDatabase::Trait</comment>
+        <translation>Paksa Cache Tekstur Perender Perangkat Lunak</translation>
+    </message>
+    <message>
         <source>Unknown</source>
         <translation>Tidak Diketahui</translation>
     </message>
@@ -18147,8 +18367,30 @@ Apakah Anda yakin ingin melanjutkan?</translation>
         <translation>Revisi: {}</translation>
     </message>
     <message>
-        <source>No known dump found that matches this hash.</source>
-        <translation>Tidak ditemukan dump yang diketahui yang cocok dengan hash ini.</translation>
+        <source>Data track mismatch, the image may be modified or damaged.</source>
+        <translation>Trek data tidak cocok. Citra mungkin telah diubah atau rusak.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Data track matches, %n audio tracks have the wrong length</source>
+        <comment>Image verification</comment>
+        <translation>
+            <numerusform>Trek data cocok, panjang %n trek audio tidak sesuai</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Data track matches, %n audio tracks differ (usually harmless)</source>
+        <comment>Image verification</comment>
+        <translation>
+            <numerusform>Trek data cocok, %n trek audio berbeda (biasanya tidak mengganggu gim)</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>All tracks match a known dump</source>
+        <translation>Semua trek cocok dengan citra cakram yang dikenal</translation>
+    </message>
+    <message>
+        <source>Data track does not match any known dump, the image may be modified or damaged.</source>
+        <translation>Trek data tidak cocok dengan citra cakram apa pun yang dikenal. Citra mungkin telah diubah atau rusak.</translation>
     </message>
     <message>
         <source>Serial Mismatch: Disc {} vs Hash {}</source>
@@ -18752,6 +18994,22 @@ Pemindaian rekursif akan membuat proses pencarian menjadi lebih lama, namun dapa
         <translation>Saat opsi ini aktif, kanal suara SPU langsung mulai atau berhenti sesuai perintah gim. Ini dapat mengatasi suara yang tidak terdengar saat overclocking.</translation>
     </message>
     <message>
+        <source>Draws Oversized Polygons</source>
+        <translation>Menggambar Poligon yang Terlalu Besar</translation>
+    </message>
+    <message>
+        <source>Draws polygons which are too large for the console&apos;s GPU when enabled, which can fill in missing walls or floors near the camera.</source>
+        <translation>Jika diaktifkan, menggambar poligon yang terlalu besar untuk GPU konsol. Ini dapat memunculkan dinding atau lantai yang hilang di dekat kamera.</translation>
+    </message>
+    <message>
+        <source>Enables CD-ROM Read Speedup</source>
+        <translation>Mengaktifkan Percepatan Baca CD-ROM</translation>
+    </message>
+    <message>
+        <source>Uses maximum CD-ROM read speedup when enabled, unless you have selected a specific speed.</source>
+        <translation>Jika diaktifkan, menggunakan percepatan baca CD-ROM maksimum, kecuali jika Anda telah memilih kecepatan tertentu.</translation>
+    </message>
+    <message>
         <source>Only one of these patches can be enabled at a time. Enabling this patch disables the others.</source>
         <translation>Hanya satu di antara patch ini yang dapat aktif pada satu waktu. Mengaktifkan patch ini akan menonaktifkan patch lainnya.</translation>
     </message>
@@ -19044,6 +19302,14 @@ Pemindaian rekursif akan membuat proses pencarian menjadi lebih lama, namun dapa
         <translation>Perhitungan Hash Gagal</translation>
     </message>
     <message>
+        <source>This track could not be checked, because the first track does not match a known dump.</source>
+        <translation>Trek ini tidak dapat diperiksa karena trek pertama tidak cocok dengan citra cakram yang dikenal.</translation>
+    </message>
+    <message>
+        <source>This audio track does not match the known dump. This is common, and usually caused by the disc drive&apos;s read offset when the disc was dumped. It is unlikely to affect gameplay, but a bad dump cannot be ruled out.</source>
+        <translation>Trek audio ini tidak cocok dengan citra cakram yang dikenal. Ini umum terjadi dan biasanya disebabkan oleh ofset baca drive saat citra dibuat. Kemungkinan besar hal ini tidak memengaruhi permainan, tetapi citranya mungkin bermasalah.</translation>
+    </message>
+    <message>
         <source>Search on redump.info</source>
         <translation>Cari di redump.info</translation>
     </message>
@@ -19225,6 +19491,10 @@ Pemindaian rekursif akan membuat proses pencarian menjadi lebih lama, namun dapa
     <message>
         <source>Uses multi-sampled anti-aliasing when rendering 3D polygons. Can improve visuals with a lower performance requirement compared to upscaling, &lt;strong&gt;but often introduces rendering errors.&lt;/strong&gt;</source>
         <translation>Menggunakan anti-aliasing multi-sampel saat merender poligon 3D. Dapat meningkatkan visual dengan kebutuhan performa yang lebih rendah dibandingkan peningkatan skala, &lt;strong&gt;tetapi sering menimbulkan kesalahan rendering.&lt;/strong&gt;</translation>
+    </message>
+    <message>
+        <source>Emulates the console GPU&apos;s texture cache in the software renderer. Fixes games which sample the framebuffer while drawing to it, but reduces performance.</source>
+        <translation>Mengemulasikan cache tekstur GPU konsol di perender perangkat lunak. Ini memperbaiki masalah pada gim yang mengambil sampel dari framebuffer sambil menggambar ke dalamnya, tetapi mengurangi kinerja.</translation>
     </message>
     <message>
         <source>Samples 16-bit direct-color textures at native resolution when upscaling. This can fix filtering of FMVs/backgrounds in some games, but may reduce the quality of render-to-texture effects.</source>
@@ -19797,6 +20067,10 @@ Pemindaian rekursif akan membuat proses pencarian menjadi lebih lama, namun dapa
     <message>
         <source>Disable Upscaled Direct Textures</source>
         <translation>Nonaktifkan Peningkatan Resolusi Tekstur Langsung</translation>
+    </message>
+    <message>
+        <source>Software Renderer Texture Cache</source>
+        <translation>Cache Tekstur Perender Perangkat Lunak</translation>
     </message>
     <message>
         <source>Preserve Projection Precision:</source>
@@ -23773,6 +24047,30 @@ Kesalahan: {1}</translation>
         </translation>
     </message>
     <message>
+        <source>New Card...</source>
+        <translation>Kartu Baru...</translation>
+    </message>
+    <message>
+        <source>Edit Card...</source>
+        <translation>Edit Kartu...</translation>
+    </message>
+    <message>
+        <source>Reset to Default</source>
+        <translation>Atur Ulang ke Bawaan</translation>
+    </message>
+    <message>
+        <source>Select path to new memory card image</source>
+        <translation>Pilih lokasi penyimpanan citra kartu memori baru</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Kesalahan</translation>
+    </message>
+    <message>
+        <source>Failed to create memory card &apos;%1&apos;: %2</source>
+        <translation>Gagal membuat kartu memori '%1': %2</translation>
+    </message>
+    <message>
         <source>Select Memory Card Directory</source>
         <translation>Pilih Direktori Kartu Memori</translation>
     </message>
@@ -24441,16 +24739,91 @@ Kesalahan: {1}</translation>
         <translation>Bias Getaran Motor Besar</translation>
     </message>
     <message>
-        <source>Sets the bias value for the large vibration motor. If vibration in some games is too weak or not functioning, try increasing this value. Negative values will decrease the intensity of vibration.</source>
-        <translation>Mengatur nilai bias untuk motor getaran besar. Jika getaran di beberapa game terlalu lemah atau tidak berfungsi, coba tingkatkan nilai ini. Nilai negatif akan mengurangi intensitas getaran.</translation>
-    </message>
-    <message>
         <source>Small Motor Vibration Bias</source>
         <translation>Bias Getaran Motor Kecil</translation>
     </message>
+</context>
+<context>
+    <name>NeGconRumble</name>
+    <message>
+        <source>Disable Simultaneous Opposing Cardinal Directions</source>
+        <translation>Nonaktifkan Input Arah Berlawanan Secara Bersamaan</translation>
+    </message>
+    <message>
+        <source>Prevents concurrent left/right or up/down inputs from being presented to the game.</source>
+        <translation>Mencegah masukan kiri dan kanan atau atas dan bawah diteruskan ke gim secara bersamaan.</translation>
+    </message>
+    <message>
+        <source>Sets deadzone for steering axis.</source>
+        <translation>Mengatur zona mati untuk sumbu kemudi.</translation>
+    </message>
+    <message>
+        <source>Sets saturation for steering axis.</source>
+        <translation>Mengatur saturasi untuk sumbu kemudi.</translation>
+    </message>
+    <message>
+        <source>Sets linearity for steering axis.</source>
+        <translation>Mengatur linearitas untuk sumbu kemudi.</translation>
+    </message>
+    <message>
+        <source>Sets scaling for steering axis.</source>
+        <translation>Mengatur penskalaan untuk sumbu kemudi.</translation>
+    </message>
+    <message>
+        <source>Sets deadzone for button I.</source>
+        <translation>Mengatur zona mati untuk tombol I.</translation>
+    </message>
+    <message>
+        <source>Sets saturation for button I.</source>
+        <translation>Mengatur saturasi untuk tombol I.</translation>
+    </message>
+    <message>
+        <source>Sets linearity for button I.</source>
+        <translation>Mengatur linearitas untuk tombol I.</translation>
+    </message>
+    <message>
+        <source>Sets scaling for button I.</source>
+        <translation>Mengatur penskalaan untuk tombol I.</translation>
+    </message>
+    <message>
+        <source>Sets deadzone for button II.</source>
+        <translation>Mengatur zona mati untuk tombol II.</translation>
+    </message>
+    <message>
+        <source>Sets saturation for button II.</source>
+        <translation>Mengatur saturasi untuk tombol II.</translation>
+    </message>
+    <message>
+        <source>Sets linearity for button II.</source>
+        <translation>Mengatur linearitas untuk tombol II.</translation>
+    </message>
+    <message>
+        <source>Sets scaling for button II.</source>
+        <translation>Mengatur penskalaan untuk tombol II.</translation>
+    </message>
+    <message>
+        <source>Sets deadzone for left trigger.</source>
+        <translation>Mengatur zona mati untuk pemicu kiri.</translation>
+    </message>
+    <message>
+        <source>Sets saturation for left trigger.</source>
+        <translation>Mengatur saturasi untuk pemicu kiri.</translation>
+    </message>
+    <message>
+        <source>Sets linearity for left trigger.</source>
+        <translation>Mengatur linearitas untuk pemicu kiri.</translation>
+    </message>
+    <message>
+        <source>Sets scaling for left trigger.</source>
+        <translation>Mengatur penskalaan untuk pemicu kiri.</translation>
+    </message>
+    <message>
+        <source>Sets the bias value for the large vibration motor. If vibration in some games is too weak or not functioning, try increasing this value. Negative values will decrease the intensity of vibration.</source>
+        <translation>Mengatur bias getaran untuk motor besar. Jika pada beberapa gim getaran terlalu lemah atau tidak terasa sama sekali, coba tingkatkan nilai ini. Nilai negatif akan mengurangi intensitas getaran.</translation>
+    </message>
     <message>
         <source>Sets the bias value for the small vibration motor. If vibration in some games is too weak or not functioning, try increasing this value. Negative values will decrease the intensity of vibration.</source>
-        <translation>Mengatur nilai bias untuk motor getaran kecil. Jika getaran di beberapa game terlalu lemah atau tidak berfungsi, coba tingkatkan nilai ini. Nilai negatif akan mengurangi intensitas getaran.</translation>
+        <translation>Mengatur bias getaran untuk motor kecil. Jika pada beberapa gim getaran terlalu lemah atau tidak terasa sama sekali, coba tingkatkan nilai ini. Nilai negatif akan mengurangi intensitas getaran.</translation>
     </message>
 </context>
 <context>
@@ -25431,9 +25804,9 @@ Pintasan akan dibuat di:
         <translation>Jangan tanya lagi</translation>
     </message>
     <message>
-        <source>Failed to create launcher shortcut shortcut:
+        <source>Failed to create launcher shortcut:
 %1</source>
-        <translation>Gagal membuat pintasan peluncur:
+        <translation>Gagal membuat pintasan peluncur untuk DuckStation:
 %1</translation>
     </message>
     <message>
@@ -25512,6 +25885,12 @@ Apakah Anda ingin memperbarui pintasan agar mengarah ke lokasi saat ini?</transl
     <message>
         <source>Could not read %1.</source>
         <translation>Tidak dapat membaca %1.</translation>
+    </message>
+    <message>
+        <source>%1 already exists.
+Do you want to replace it?</source>
+        <translation>%1 sudah ada.
+Ganti berkas ini?</translation>
     </message>
 </context>
 <context>
@@ -28195,6 +28574,10 @@ Anda harus menyimpan ke kartu memori dan mengatur ulang game untuk menghapus sem
         <translation>Pencahayaan vertex diaktifkan.</translation>
     </message>
     <message>
+        <source>Drawing of oversized polygons disabled.</source>
+        <translation>Penggambaran poligon yang terlalu besar dinonaktifkan.</translation>
+    </message>
+    <message>
         <source>Downsampling disabled.</source>
         <translation>Downsampling dinonaktifkan.</translation>
     </message>
@@ -28217,6 +28600,10 @@ Anda harus menyimpan ke kartu memori dan mengatur ulang game untuk menghapus sem
     <message>
         <source>Texture modulation cropping disabled.</source>
         <translation>Pemotongan modulasi tekstur dinonaktifkan.</translation>
+    </message>
+    <message>
+        <source>Software renderer texture cache disabled.</source>
+        <translation>Cache tekstur perender perangkat lunak dinonaktifkan.</translation>
     </message>
     <message>
         <source>GPU texture cache disabled.</source>

@@ -1086,6 +1086,14 @@ This session will start in offline mode.</source>
         <translation> セクター</translation>
     </message>
     <message>
+        <source>UI Scale:</source>
+        <translation>UI の表示倍率:</translation>
+    </message>
+    <message>
+        <source>Reset UI Scale</source>
+        <translation>UI の表示倍率をリセット</translation>
+    </message>
+    <message>
         <source>Emulation Settings</source>
         <translation>エミュレーション設定</translation>
     </message>
@@ -1100,6 +1108,10 @@ This session will start in offline mode.</source>
     <message>
         <source>SPU Immediate Key On/Off</source>
         <translation>SPU ボイスの即時オン／オフ</translation>
+    </message>
+    <message>
+        <source>Apply Patches Without Restart</source>
+        <translation>再起動せずにパッチを適用</translation>
     </message>
     <message>
         <source>Physical Disc Readahead:</source>
@@ -1224,12 +1236,28 @@ This session will start in offline mode.</source>
         <translation>オン</translation>
     </message>
     <message>
+        <source>Enables and disables patches that require a restart immediately. Intended for testing patches, and may crash games. Patches that need more memory than the system started with will still wait for a restart.</source>
+        <translation>再起動が必要なパッチを即座に有効または無効にします。パッチのテスト用で、ゲームがクラッシュすることがあります。システム起動時よりも多くのメモリが必要なパッチには、引き続き再起動が必要です。</translation>
+    </message>
+    <message>
         <source>Starts and stops voices as soon as the game requests it, instead of on the next audio sample. Can fix missing or stuck sounds when overclocking, but may break sound in other games.</source>
         <translation>次のオーディオサンプルを待たず、ゲームからの要求に応じてボイスをすぐに開始・停止します。オーバークロック時に音が鳴らない、または鳴り続ける問題を解消できる場合がありますが、他のゲームでは音に不具合が生じることがあります。</translation>
     </message>
     <message>
         <source>Allows booting libcrypt-protected games without the required subchannel data, such as an SBI file. These games will not run correctly.</source>
         <translation>SBI ファイルなどに含まれる必要なサブチャンネルデータがなくても、libcrypt で保護されたゲームを起動できるようにします。これらのゲームは正常に動作しません。</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>デフォルト</translation>
+    </message>
+    <message>
+        <source>UI Scale</source>
+        <translation>UI の表示倍率</translation>
+    </message>
+    <message>
+        <source>Changes the size of the interface, on top of the scaling already applied by your system.</source>
+        <translation>システムの表示倍率に加えて、インターフェースの大きさを調整します。</translation>
     </message>
     <message>
         <source>Sets the speed of the host drive when using physical discs. Higher speeds can reduce stutter, but make the drive louder. Set to &quot;Don&apos;t Change&quot; to leave the drive at its own speed. Not all drives support this.</source>
@@ -2217,11 +2245,6 @@ DuckStation をアンインストールすると、これらのファイルは�
         <translation>遅延の調整</translation>
     </message>
     <message>
-        <source>Configuration</source>
-        <comment>settings_category_audio_configuration</comment>
-        <translation>構成</translation>
-    </message>
-    <message>
         <source>Volume Control</source>
         <comment>settings_category_audio_volume</comment>
         <translation>音量調整</translation>
@@ -2240,11 +2263,6 @@ DuckStation をアンインストールすると、これらのファイルは�
         <source>Debug Settings</source>
         <comment>settings_category_debug</comment>
         <translation>デバッグ設定</translation>
-    </message>
-    <message>
-        <source>On-Screen Display</source>
-        <comment>settings_category_osd</comment>
-        <translation>オンスクリーンディスプレイ(OSD)</translation>
     </message>
     <message>
         <source>Speed Control</source>
@@ -2275,11 +2293,6 @@ DuckStation をアンインストールすると、これらのファイルは�
         <source>Notifications</source>
         <comment>settings_category_achievement_notifications</comment>
         <translation>通知</translation>
-    </message>
-    <message>
-        <source>Overlays</source>
-        <comment>settings_category_achievement_overlays</comment>
-        <translation>オーバーレイ</translation>
     </message>
     <message>
         <source>Touchscreen Controller Opacity</source>
@@ -2873,11 +2886,6 @@ DuckStation をアンインストールすると、これらのファイルは�
         <translation>巻き戻し</translation>
     </message>
     <message>
-        <source>Save States</source>
-        <comment>settings_category_save_states</comment>
-        <translation>ステートセーブ</translation>
-    </message>
-    <message>
         <source>Enable Rewinding</source>
         <comment>settings_rewind_enable</comment>
         <translation>巻き戻しを有効化</translation>
@@ -3280,16 +3288,6 @@ DuckStation をアンインストールすると、これらのファイルは�
         <translation>DuckStation へようこそ！</translation>
     </message>
     <message>
-        <source>Please choose a theme and language, then tap Next to get started.</source>
-        <comment>setup_wizard_welcome_second_paragraph</comment>
-        <translation>テーマと言語を選択し、「次へ」をタップして開始してください。</translation>
-    </message>
-    <message>
-        <source>Connect a controller and use automatic mapping for either player. Detailed bindings can be changed later in Input Settings.</source>
-        <comment>setup_wizard_input_setup_message</comment>
-        <translation>コントローラを接続し、いずれかのプレイヤーに自動割り当てを行ってください。詳細な割り当ては後で入力設定から変更できます。</translation>
-    </message>
-    <message>
         <source>Mapped Device</source>
         <comment>setup_wizard_mapped_device</comment>
         <translation>割り当て済みデバイス</translation>
@@ -3322,11 +3320,6 @@ Are you sure you wish to continue without selecting a BIOS image?</source>
         <translation>BIOSイメージが見つかりませんでした。DuckStationはBIOSイメージがないとゲームを実行できません。
 
 BIOSイメージを選択せずに続行しますか？</translation>
-    </message>
-    <message>
-        <source>View Selection</source>
-        <comment>setup_wizard_view_title</comment>
-        <translation>表示形式の選択</translation>
     </message>
     <message>
         <source>List View</source>
@@ -3385,11 +3378,6 @@ BIOSイメージを選択せずに続行しますか？</translation>
         <source>Hides touch controls after the specified time. A delay of zero will not hide the controls.</source>
         <comment>settings_summary_touchscreen_auto_hide_time</comment>
         <translation>指定した時間が経過するとタッチ操作ボタンを非表示にします。時間をゼロに設定すると非表示になりません。</translation>
-    </message>
-    <message>
-        <source>Advanced Settings</source>
-        <comment>settings_advanced</comment>
-        <translation>高度な設定</translation>
     </message>
     <message>
         <source>Disable All</source>
@@ -3534,6 +3522,21 @@ Your touchscreen controller layout was also converted, but the new controller is
         <source>Stops games from timing out while waiting for vertical blank when overclocking.</source>
         <comment>settings_summary_idle_timeout_scale</comment>
         <translation>オーバークロック時に垂直帰線期間を待っているゲームがタイムアウトするのを防ぎます。</translation>
+    </message>
+    <message>
+        <source>Keeps BIOS images where file managers can access them.</source>
+        <comment>bios_use_local_storage_summary</comment>
+        <translation>ファイルマネージャーからアクセスできる場所に BIOS イメージを保存します。</translation>
+    </message>
+    <message>
+        <source>BIOS Folder Location</source>
+        <comment>bios_folder_location</comment>
+        <translation>BIOS フォルダーの場所</translation>
+    </message>
+    <message>
+        <source>Use 4:3 For FMVs</source>
+        <comment>settings_force_4_3_for_24_bit</comment>
+        <translation>動画を 4:3 で表示</translation>
     </message>
     <message>
         <source>Enable Recompiler Idle Loop Fast Forward</source>
@@ -4111,6 +4114,16 @@ Your touchscreen controller layout was also converted, but the new controller is
         <translation>別のスレッドでグラフィックスを描画します。速度が大幅に向上し、安全に使用できます。</translation>
     </message>
     <message>
+        <source>Software Renderer Texture Cache</source>
+        <comment>settings_sw_texture_cache</comment>
+        <translation>ソフトウェアレンダラーのテクスチャキャッシュ</translation>
+    </message>
+    <message>
+        <source>Emulates the console GPU&apos;s texture cache in the software renderer. Fixes games which sample the framebuffer while drawing to it, but reduces performance.</source>
+        <comment>settings_summary_sw_texture_cache</comment>
+        <translation>ソフトウェアレンダラーで実機の GPU のテクスチャキャッシュをエミュレートします。描画先のフレームバッファーを読み取るゲームの不具合を修正できますが、処理速度が低下します。</translation>
+    </message>
+    <message>
         <source>OSD Theme</source>
         <comment>settings_fullscreen_ui_theme</comment>
         <translation>OSD テーマ</translation>
@@ -4216,6 +4229,11 @@ Your touchscreen controller layout was also converted, but the new controller is
         <translation>%s を削除してもよろしいですか？この操作は取り消せません。</translation>
     </message>
     <message>
+        <source>Audio Output</source>
+        <comment>settings_category_audio_configuration</comment>
+        <translation>オーディオ出力</translation>
+    </message>
+    <message>
         <source>Surround Decoding</source>
         <comment>settings_category_audio_surround</comment>
         <translation>サラウンドデコード</translation>
@@ -4261,6 +4279,26 @@ Your touchscreen controller layout was also converted, but the new controller is
         <translation>グリッド表示で各ゲームのカバーの下にタイトルを表示します。</translation>
     </message>
     <message>
+        <source>Grid Columns (Portrait)</source>
+        <comment>settings_grid_columns_portrait</comment>
+        <translation>グリッドの列数（縦画面）</translation>
+    </message>
+    <message>
+        <source>Sets how many covers fit across the grid view in portrait. Pinching the grid also changes this.</source>
+        <comment>settings_summary_grid_columns_portrait</comment>
+        <translation>縦画面のグリッドで、1 行に表示するカバーの数を設定します。グリッドをピンチ操作しても変更できます。</translation>
+    </message>
+    <message>
+        <source>Grid Columns (Landscape)</source>
+        <comment>settings_grid_columns_landscape</comment>
+        <translation>グリッドの列数（横画面）</translation>
+    </message>
+    <message>
+        <source>Sets how many covers fit across the grid view in landscape. Pinching the grid also changes this.</source>
+        <comment>settings_summary_grid_columns_landscape</comment>
+        <translation>横画面のグリッドで、1 行に表示するカバーの数を設定します。グリッドをピンチ操作しても変更できます。</translation>
+    </message>
+    <message>
         <source>Show Start File Button</source>
         <comment>settings_show_start_file_button</comment>
         <translation>「ファイル起動」ボタンを表示</translation>
@@ -4286,6 +4324,16 @@ Your touchscreen controller layout was also converted, but the new controller is
         <translation>基本的なレンダリング</translation>
     </message>
     <message>
+        <source>More Settings</source>
+        <comment>settings_category_more_settings</comment>
+        <translation>その他の設定</translation>
+    </message>
+    <message>
+        <source>Filtering &amp; Scaling</source>
+        <comment>settings_category_graphics_filtering</comment>
+        <translation>フィルタリングとスケーリング</translation>
+    </message>
+    <message>
         <source>Advanced Rendering</source>
         <comment>settings_category_graphics_advanced_rendering</comment>
         <translation>高度なレンダリング</translation>
@@ -4294,6 +4342,11 @@ Your touchscreen controller layout was also converted, but the new controller is
         <source>Graphics Settings</source>
         <comment>settings_category_graphics_settings</comment>
         <translation>グラフィック設定</translation>
+    </message>
+    <message>
+        <source>Indicators</source>
+        <comment>settings_category_achievement_overlays</comment>
+        <translation>インジケーター</translation>
     </message>
     <message>
         <source>From Game List</source>
@@ -4819,6 +4872,11 @@ Your touchscreen controller layout was also converted, but the new controller is
         <translation>ソフトウェアレンダリング有効/無効の切り替え</translation>
     </message>
     <message>
+        <source>Toggle On-Screen Display</source>
+        <comment>emulation_menu_toggle_osd</comment>
+        <translation>オンスクリーン表示を切り替え</translation>
+    </message>
+    <message>
         <source>Change Disc</source>
         <comment>emulation_menu_change_media</comment>
         <translation>ディスク交換</translation>
@@ -4852,6 +4910,16 @@ Your touchscreen controller layout was also converted, but the new controller is
         <source>Controller Settings</source>
         <comment>emulation_menu_input_settings</comment>
         <translation>コントローラー設定</translation>
+    </message>
+    <message>
+        <source>Press to show or hide, hold to move</source>
+        <comment>emulation_menu_edit_hint_gamepad</comment>
+        <translation>押すと表示・非表示を切り替え、長押しで移動</translation>
+    </message>
+    <message>
+        <source>Save State Options</source>
+        <comment>settings_category_save_states</comment>
+        <translation>ステートセーブの設定</translation>
     </message>
     <message>
         <source>Saves state periodically so you can rewind any mistakes while playing.</source>
@@ -5375,6 +5443,16 @@ Your touchscreen controller layout was also converted, but the new controller is
         <translation>ポストプロセス設定をコピー</translation>
     </message>
     <message>
+        <source>Skip</source>
+        <comment>setup_wizard_skip</comment>
+        <translation>スキップ</translation>
+    </message>
+    <message>
+        <source>%1$d of %2$d</source>
+        <comment>setup_wizard_page_format</comment>
+        <translation>%1$d / %2$d</translation>
+    </message>
+    <message>
         <source>Just a few setup steps are necessary before you can run games.</source>
         <comment>setup_wizard_welcome_first_paragraph</comment>
         <translation>ゲームを実行する前に、いくつかの設定が必要です。</translation>
@@ -5383,11 +5461,6 @@ Your touchscreen controller layout was also converted, but the new controller is
         <source>Game Folders</source>
         <comment>setup_wizard_game_folders_title</comment>
         <translation>ゲームフォルダ</translation>
-    </message>
-    <message>
-        <source>DuckStation will automatically detect games in the folders you specify here. You should add at least one folder to scan. Please do not add the top of your storage volume, otherwise scanning will take a very long time.</source>
-        <comment>setup_wizard_game_folders_message</comment>
-        <translation>DuckStation は、ここで指定したフォルダ内のゲームを自動的に検出します。スキャンするフォルダを少なくとも 1 つ追加してください。スキャンに非常に長い時間がかかるため、ストレージの最上位フォルダは追加しないでください。</translation>
     </message>
     <message>
         <source>Controller Setup</source>
@@ -5410,20 +5483,6 @@ Your touchscreen controller layout was also converted, but the new controller is
         <translation>フォルダを追加するまでゲーム一覧は空のままです。それでも続行しますか？</translation>
     </message>
     <message>
-        <source>Interface Selection</source>
-        <comment>setup_wizard_interface_title</comment>
-        <translation>インターフェイスの選択</translation>
-    </message>
-    <message>
-        <source>Choose the interface DuckStation should show when it starts. Standard Mode is designed for touchscreens, while Big Picture Mode is a fullscreen interface designed for navigation with a controller.
-
-You can change this later with the &quot;Start in Big Picture Mode&quot; option in Interface Settings.</source>
-        <comment>setup_wizard_interface_message</comment>
-        <translation>DuckStation の起動時に表示するインターフェイスを選択してください。標準モードはタッチスクリーンでの使用向けで、ビッグピクチャーモードはコントローラーでの操作向けの全画面インターフェイスです。
-
-後からインターフェイス設定の「ビッグピクチャーモードで起動」で変更できます。</translation>
-    </message>
-    <message>
         <source>Standard Mode</source>
         <comment>setup_wizard_standard_mode</comment>
         <translation>標準モード</translation>
@@ -5437,16 +5496,6 @@ You can change this later with the &quot;Start in Big Picture Mode&quot; option 
         <source>Big Picture Mode is not recommended for phones</source>
         <comment>setup_wizard_big_picture_warning_title</comment>
         <translation>スマートフォンではビッグピクチャーモードは推奨されません</translation>
-    </message>
-    <message>
-        <source>It is intended for TVs and handheld gaming devices used with a controller. It currently uses more battery than Standard Mode.</source>
-        <comment>setup_wizard_big_picture_warning_message</comment>
-        <translation>コントローラーを接続して使用するテレビや携帯型ゲーム機向けです。現在は標準モードよりもバッテリーを多く消費します。</translation>
-    </message>
-    <message>
-        <source>Choose how games should be displayed in the main list.</source>
-        <comment>setup_wizard_view_message</comment>
-        <translation>メインの一覧でのゲームの表示方法を選択してください。</translation>
     </message>
     <message>
         <source>Alignment (Landscape)</source>
@@ -6004,6 +6053,21 @@ Are you sure you want to continue?</source>
         <translation>アイドルタイムアウトの調整を有効化</translation>
     </message>
     <message>
+        <source>Enables Immediate Key On/Off</source>
+        <comment>patch_codes_effect_spu_immediate_key_on_off</comment>
+        <translation>ボイスの即時オン／オフを有効化</translation>
+    </message>
+    <message>
+        <source>Draws Oversized Polygons</source>
+        <comment>patch_codes_effect_oversized_polygons</comment>
+        <translation>サイズ上限を超えるポリゴンを描画</translation>
+    </message>
+    <message>
+        <source>Enables CD-ROM Read Speedup</source>
+        <comment>patch_codes_effect_cdrom_read_speedup</comment>
+        <translation>CD-ROM の読み込みを高速化</translation>
+    </message>
+    <message>
         <source>Restricted in Hardcore Mode</source>
         <comment>patch_codes_effect_hardcore_restricted</comment>
         <translation>ハードコアモードで制限</translation>
@@ -6184,6 +6248,26 @@ Are you sure you want to continue?</source>
         <translation>ゲームを読み込んで照合しています…</translation>
     </message>
     <message>
+        <source>Audio mismatch, usually harmless</source>
+        <comment>disc_verify_item_audio_mismatch</comment>
+        <translation>音声データが不一致（通常は問題なし）</translation>
+    </message>
+    <message>
+        <source>Not checked</source>
+        <comment>disc_verify_item_not_checked</comment>
+        <translation>未確認</translation>
+    </message>
+    <message>
+        <source>Some audio tracks do not match the known dump. This is common, and usually caused by the disc drive&apos;s read offset when the disc was dumped. It is unlikely to affect gameplay, but a bad dump cannot be ruled out.</source>
+        <comment>disc_verify_audio_mismatch_description</comment>
+        <translation>一部の音声トラックが既知のディスクイメージと一致しません。よくある現象で、通常はイメージ作成時に使用したドライブの読み取りオフセットが原因です。ゲームプレイに影響する可能性は低いものの、イメージ自体に不備がある可能性もあります。</translation>
+    </message>
+    <message>
+        <source>The remaining tracks could not be checked, because the first track does not match a known dump.</source>
+        <comment>disc_verify_not_checked_description</comment>
+        <translation>最初のトラックが既知のディスクイメージと一致しないため、残りのトラックは確認できませんでした。</translation>
+    </message>
+    <message>
         <source>Enable Global Save States</source>
         <comment>settings_enable_global_save_states</comment>
         <translation>グローバルステートセーブを有効化</translation>
@@ -6192,6 +6276,11 @@ Are you sure you want to continue?</source>
         <source>Makes the legacy global save state slots available. These slots are independent of the current game.</source>
         <comment>settings_summary_enable_global_save_states</comment>
         <translation>従来のグローバルセーブステートスロットを使用できるようにします。これらのスロットは現在のゲームとは独立しています。</translation>
+    </message>
+    <message>
+        <source>RetroAchievements</source>
+        <comment>setup_wizard_achievements_title</comment>
+        <translation>RetroAchievements</translation>
     </message>
     <message>
         <source>Screenshot Size</source>
@@ -6860,9 +6949,113 @@ bin 形式のマルチトラックゲームを起動するには、キューシ�
         <translation>ゲームが CD-ROM を停止したときに、自動的にゲームの次のディスクに切り替えます。すべてのゲームで動作するわけではありません。</translation>
     </message>
     <message>
+        <source>BIOS Image</source>
+        <comment>setup_wizard_bios_title</comment>
+        <translation>BIOSイメージ</translation>
+    </message>
+    <message>
+        <source>DuckStation requires a PS1 or PS2 BIOS in order to run.
+
+For legal reasons, you must obtain it from an actual console that you own. Use Caetla, Unirom or another utility to create an image of your console&apos;s BIOS, then install it here.</source>
+        <comment>setup_wizard_bios_message</comment>
+        <translation>DuckStation の動作には PS1 または PS2 の BIOS が必要です。
+
+法的な理由により、ご自身が所有する実機から BIOS を取得してください。Caetla、Unirom などのツールで実機の BIOS イメージを作成し、ここでインストールしてください。</translation>
+    </message>
+    <message>
+        <source>Icons, grid columns and titles</source>
+        <comment>settings_tab_game_list_summary</comment>
+        <translation>アイコン、グリッドの列数、タイトル</translation>
+    </message>
+    <message>
+        <source>Message Options</source>
+        <comment>settings_tab_message_options</comment>
+        <translation>メッセージの設定</translation>
+    </message>
+    <message>
+        <source>Animation, location and durations</source>
+        <comment>settings_tab_message_options_summary</comment>
+        <translation>アニメーション、位置、表示時間</translation>
+    </message>
+    <message>
+        <source>Boot, CPU and CD-ROM</source>
+        <comment>settings_tab_console_summary</comment>
+        <translation>起動、CPU、CD-ROM</translation>
+    </message>
+    <message>
+        <source>Console Hardware</source>
+        <comment>settings_tab_console_hardware</comment>
+        <translation>本体のハードウェア</translation>
+    </message>
+    <message>
+        <source>Region, frame rate, RAM and VRAM</source>
+        <comment>settings_tab_console_hardware_summary</comment>
+        <translation>地域、フレームレート、RAM、VRAM</translation>
+    </message>
+    <message>
+        <source>Speed, latency, rewind and runahead</source>
+        <comment>settings_tab_emulation_summary</comment>
+        <translation>速度、遅延、巻き戻し、先行実行</translation>
+    </message>
+    <message>
+        <source>Compression and backups</source>
+        <comment>settings_tab_save_states_summary</comment>
+        <translation>圧縮とバックアップ</translation>
+    </message>
+    <message>
         <source>Renderer, resolution, display and screenshots</source>
         <comment>settings_tab_graphics_summary</comment>
         <translation>レンダラー、解像度、表示、スクリーンショット</translation>
+    </message>
+    <message>
+        <source>Downsampling, dithering, deinterlacing and cropping</source>
+        <comment>settings_tab_advanced_rendering_summary</comment>
+        <translation>ダウンサンプリング、ディザリング、インターレース解除、切り抜き</translation>
+    </message>
+    <message>
+        <source>Orientation, alignment, rotation and cropping</source>
+        <comment>settings_tab_game_display_summary</comment>
+        <translation>向き、配置、回転、切り抜き</translation>
+    </message>
+    <message>
+        <source>Texture cache, replacement and dumping</source>
+        <comment>settings_tab_texture_replacements_summary</comment>
+        <translation>テクスチャのキャッシュ、置換、ダンプ</translation>
+    </message>
+    <message>
+        <source>Resolution, format, file names and quality</source>
+        <comment>settings_tab_screenshots_summary</comment>
+        <translation>解像度、形式、ファイル名、画質</translation>
+    </message>
+    <message>
+        <source>Backend, stretch mode, buffer and latency</source>
+        <comment>settings_tab_audio_output_summary</comment>
+        <translation>オーディオバックエンド、ストレッチモード、バッファー、遅延</translation>
+    </message>
+    <message>
+        <source>Speaker layout and channel options</source>
+        <comment>settings_tab_surround_decoding_summary</comment>
+        <translation>スピーカー構成とチャンネル設定</translation>
+    </message>
+    <message>
+        <source>Notification Options</source>
+        <comment>settings_tab_notification_options</comment>
+        <translation>通知の設定</translation>
+    </message>
+    <message>
+        <source>Duration, location and size</source>
+        <comment>settings_tab_notification_options_summary</comment>
+        <translation>表示時間、位置、サイズ</translation>
+    </message>
+    <message>
+        <source>Challenges, progress and leaderboard trackers</source>
+        <comment>settings_tab_achievement_indicators_summary</comment>
+        <translation>チャレンジインジケーター、進捗インジケーター、リーダーボードトラッカー</translation>
+    </message>
+    <message>
+        <source>Image used for each console region</source>
+        <comment>settings_tab_bios_selection_summary</comment>
+        <translation>本体の地域ごとに使用する BIOS イメージ</translation>
     </message>
     <message>
         <source>Games kept in local storage</source>
@@ -6882,13 +7075,6 @@ bin 形式のマルチトラックゲームを起動するには、キューシ�
         <source>Use Local Storage</source>
         <comment>bios_use_local_storage</comment>
         <translation>ローカルストレージを使用</translation>
-    </message>
-    <message>
-        <source>Keeps BIOS images in local storage, which file managers can access. These files are deleted if DuckStation is uninstalled.
-%s</source>
-        <comment>bios_use_local_storage_summary</comment>
-        <translation>ファイルマネージャーでアクセスできるローカルストレージに BIOS イメージを保存します。DuckStation をアンインストールすると、これらのファイルは削除されます。
-%s</translation>
     </message>
     <message>
         <source>Frame Rate</source>
@@ -6964,21 +7150,6 @@ bin 形式のマルチトラックゲームを起動するには、キューシ�
         <source>Writes backgrounds that can be replaced to the dump directory. Dumping can use a large amount of storage space.</source>
         <comment>settings_summary_enable_vram_write_dumping</comment>
         <translation>置換可能な背景をダンプ先のフォルダーに書き出します。ダンプには大量のストレージ容量が必要になる場合があります。</translation>
-    </message>
-    <message>
-        <source>Texture Replacement Settings</source>
-        <comment>settings_texture_replacement_settings</comment>
-        <translation>テクスチャ置換設定</translation>
-    </message>
-    <message>
-        <source>These settings fine-tune the behavior of the texture replacement system.</source>
-        <comment>settings_summary_texture_replacement_settings</comment>
-        <translation>テクスチャ置換の動作を細かく調整します。</translation>
-    </message>
-    <message>
-        <source>This will restore all texture replacement settings in this dialog to their defaults. Do you want to continue?</source>
-        <comment>settings_texture_replacement_restore_defaults_message</comment>
-        <translation>このダイアログのテクスチャ置換設定をすべて既定値に戻します。続行しますか？</translation>
     </message>
     <message>
         <source>Texture Dumping Mode</source>
@@ -7387,6 +7558,92 @@ bin 形式のマルチトラックゲームを起動するには、キューシ�
         <translation>高度な設定を表示</translation>
     </message>
     <message>
+        <source>DuckStation finds games in the folders you add here. Avoid adding the top of your storage volume, as scanning it will take a very long time.</source>
+        <comment>setup_wizard_game_folders_message</comment>
+        <translation>DuckStation はここで追加したフォルダーからゲームを探します。ストレージのルートはスキャンに非常に時間がかかるため、追加しないでください。</translation>
+    </message>
+    <message>
+        <source>No game folders have been added.</source>
+        <comment>setup_wizard_game_folders_empty</comment>
+        <translation>ゲームフォルダーが追加されていません。</translation>
+    </message>
+    <message numerus="yes">
+        <source>%d folders added</source>
+        <comment>setup_wizard_game_folders_count</comment>
+        <extracomment>Android plural quantities: one=&quot;%d folder added&quot;; other=&quot;%d folders added&quot;</extracomment>
+        <translation>
+            <numerusform>フォルダーを %d 個追加しました</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Internal storage</source>
+        <comment>setup_wizard_internal_storage</comment>
+        <translation>内部ストレージ</translation>
+    </message>
+    <message>
+        <source>You can play with the on-screen touch controls, so a controller is optional. To use one, connect it and map it automatically. Detailed bindings can be changed later in Input Settings.</source>
+        <comment>setup_wizard_input_setup_message</comment>
+        <translation>画面上のタッチ操作でプレイできるため、コントローラーは必須ではありません。使う場合は、接続して自動マッピングを行ってください。個別の割り当ては後から入力設定で変更できます。</translation>
+    </message>
+    <message>
+        <source>Automatic Mapping</source>
+        <comment>setup_wizard_automatic_mapping</comment>
+        <translation>自動マッピング</translation>
+    </message>
+    <message numerus="yes">
+        <source>%d BIOS images found</source>
+        <comment>setup_wizard_bios_found</comment>
+        <extracomment>Android plural quantities: one=&quot;%d BIOS image found&quot;; other=&quot;%d BIOS images found&quot;</extracomment>
+        <translation>
+            <numerusform>BIOS イメージが %d 個見つかりました</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>You can install additional images if desired.</source>
+        <comment>setup_wizard_bios_install_more</comment>
+        <translation>必要に応じて BIOS イメージを追加でインストールできます。</translation>
+    </message>
+    <message>
+        <source>Games cannot run until you install one.</source>
+        <comment>setup_wizard_bios_install_required</comment>
+        <translation>BIOS イメージをインストールするまでゲームを起動できません。</translation>
+    </message>
+    <message>
+        <source>Advanced BIOS Settings</source>
+        <comment>setup_wizard_bios_advanced</comment>
+        <translation>BIOS の詳細設定</translation>
+    </message>
+    <message>
+        <source>Image for each region and installed images</source>
+        <comment>setup_wizard_bios_advanced_summary</comment>
+        <translation>地域別の BIOS イメージとインストール済みのイメージ</translation>
+    </message>
+    <message>
+        <source>Interface</source>
+        <comment>setup_wizard_interface_title</comment>
+        <translation>インターフェース</translation>
+    </message>
+    <message>
+        <source>Choose how DuckStation looks when it starts. You can change this later in Interface Settings.</source>
+        <comment>setup_wizard_interface_message</comment>
+        <translation>DuckStation の起動時の表示を選びます。後からインターフェース設定で変更できます。</translation>
+    </message>
+    <message>
+        <source>Startup Interface</source>
+        <comment>setup_wizard_startup_interface</comment>
+        <translation>起動時のインターフェース</translation>
+    </message>
+    <message>
+        <source>It is intended for TVs and handheld gaming devices with a controller where the standard UI is not usable, and does not support all features.</source>
+        <comment>setup_wizard_big_picture_warning_message</comment>
+        <translation>標準のインターフェースでは操作しづらい、コントローラーで操作するテレビや携帯ゲーム機向けです。一部の機能には対応していません。</translation>
+    </message>
+    <message>
+        <source>Game List View</source>
+        <comment>setup_wizard_view_title</comment>
+        <translation>ゲームリストの表示形式</translation>
+    </message>
+    <message>
         <source>Search Settings</source>
         <comment>settings_search</comment>
         <translation>設定を検索</translation>
@@ -7555,20 +7812,6 @@ ${serial}: ゲームのシリアル番号。</translation>
         <translation>「%s」という名前の BIOS を削除してもよろしいですか？この操作は取り消せません。</translation>
     </message>
     <message>
-        <source>Import BIOS</source>
-        <comment>setup_wizard_bios_title</comment>
-        <translation>BIOS をインポート</translation>
-    </message>
-    <message>
-        <source>A PS1 or PS2 BIOS image is required to play games and is not optional.
-        This image should be dumped from your own console, using tools such as Caetla or Unirom. There are plenty of
-        guides available online on how to dump your console&apos;s BIOS.</source>
-        <comment>setup_wizard_bios_message</comment>
-        <translation>ゲームをプレイするには PS1 または PS2 の BIOS イメージが必須です。
-        Caetla や Unirom などのツールを使用して、ご自身の本体からイメージを吸い出してください。
-        本体の BIOS を吸い出す方法については、オンラインで多くのガイドが公開されています。</translation>
-    </message>
-    <message>
         <source>Console</source>
         <comment>settings_tab_console</comment>
         <translation>コンソール</translation>
@@ -7602,16 +7845,6 @@ ${serial}: ゲームのシリアル番号。</translation>
         <source>Theme, fonts, messages and statistics overlays</source>
         <comment>settings_tab_osd_summary</comment>
         <translation>テーマ、フォント、メッセージと統計情報のオーバーレイ</translation>
-    </message>
-    <message>
-        <source>Region, CPU and CD-ROM</source>
-        <comment>settings_tab_console_summary</comment>
-        <translation>地域、CPU と CD-ROM</translation>
-    </message>
-    <message>
-        <source>Speed, latency, rewind and save states</source>
-        <comment>settings_tab_emulation_summary</comment>
-        <translation>速度、遅延、巻き戻しとステートセーブ</translation>
     </message>
     <message>
         <source>Volume and sound output configuration</source>
@@ -7857,11 +8090,6 @@ Would you like to import one now?</source>
         <translation>3D ゲームの視野角を 4:3 から選択した表示アスペクト比まで広げます。</translation>
     </message>
     <message>
-        <source>Force 4:3 For FMVs</source>
-        <comment>settings_force_4_3_for_24_bit</comment>
-        <translation>FMVに4:3を強制</translation>
-    </message>
-    <message>
         <source>Switches back to 4:3 display aspect ratio when displaying 24-bit content, usually FMVs.</source>
         <comment>settings_summary_force_4_3_for_24_bit</comment>
         <translation>24ビットコンテンツ表示時(通常はムービー再生時)に、4:3 のアスペクト比表示に切り替えます。</translation>
@@ -7980,6 +8208,11 @@ Would you like to import one now?</source>
         <source>Loads all replacement texture to RAM, reducing stuttering at runtime.</source>
         <comment>settings_summary_preload_textures</comment>
         <translation>すべての置換テクスチャをRAMにロードし、実行時のスタッタリングを軽減します。</translation>
+    </message>
+    <message>
+        <source>This will restore all texture replacement settings on this page to their defaults. Do you want to continue?</source>
+        <comment>settings_texture_replacement_restore_defaults_message</comment>
+        <translation>このページのテクスチャ置換設定をすべてデフォルトに戻します。続行しますか？</translation>
     </message>
     <message>
         <source>Screenshots</source>
@@ -8155,6 +8388,16 @@ Would you like to import one now?</source>
         <translation>BIOS による printf() の呼び出しをログに記録します。すべてのゲームにデバッグメッセージが含まれているわけではありません。</translation>
     </message>
     <message>
+        <source>SPU Immediate Key On/Off</source>
+        <comment>settings_spu_immediate_key_on_off</comment>
+        <translation>SPU ボイスの即時オン／オフ</translation>
+    </message>
+    <message>
+        <source>Starts and stops voices as soon as the game requests it, instead of on the next audio sample. Can fix missing or stuck sounds when overclocking, but may break sound in other games.</source>
+        <comment>settings_summary_spu_immediate_key_on_off</comment>
+        <translation>次のオーディオサンプルを待たず、ゲームからの要求に応じてボイスをすぐに開始・停止します。オーバークロック時に音が鳴らない、または鳴り続ける問題を解消できる場合がありますが、他のゲームでは音に不具合が生じることがあります。</translation>
+    </message>
+    <message>
         <source>Performance enhancement - jumps directly between blocks instead of returning to the dispatcher.</source>
         <comment>settings_summary_recompiler_block_linking</comment>
         <translation>パフォーマンスを向上させます。ディスパッチャーに戻らず、ブロック間を直接移動します。</translation>
@@ -8188,6 +8431,16 @@ Would you like to import one now?</source>
         <source>Always copies through the shadow texture. Will reduce performance.</source>
         <comment>settings_summary_disable_texture_copy_to_self</comment>
         <translation>常にシャドウテクスチャを経由してコピーします。パフォーマンスが低下します。</translation>
+    </message>
+    <message>
+        <source>Apply Patches Without Restart</source>
+        <comment>settings_apply_patches_without_restart</comment>
+        <translation>再起動せずにパッチを適用</translation>
+    </message>
+    <message>
+        <source>Enables and disables patches that require a restart immediately. Intended for testing patches, and may crash games. Patches that need more memory than the system started with will still wait for a restart.</source>
+        <comment>settings_summary_apply_patches_without_restart</comment>
+        <translation>再起動が必要なパッチを即座に有効または無効にします。パッチのテスト用で、ゲームがクラッシュすることがあります。システム起動時よりも多くのメモリが必要なパッチには、引き続き再起動が必要です。</translation>
     </message>
     <message>
         <source>Uses perspective-correct interpolation for colors, which can improve visuals in some games.</source>
@@ -8633,11 +8886,6 @@ Would you like to import one now?</source>
         <source>Time Stretching</source>
         <comment>settings_category_time_stretching</comment>
         <translation>タイムストレッチ</translation>
-    </message>
-    <message>
-        <source>None</source>
-        <comment>controller_type_none</comment>
-        <translation>なし</translation>
     </message>
     <message>
         <source>Fast Forward</source>
@@ -9713,6 +9961,10 @@ Your dump may be corrupted, or the physical disc is scratched.</source>
     <message>
         <source>Screenshot Size:</source>
         <translation>スクリーンショットサイズ:</translation>
+    </message>
+    <message>
+        <source>Screenshot Format:</source>
+        <translation>スクリーンショットの形式:</translation>
     </message>
     <message>
         <source>Quality:</source>
@@ -12819,42 +13071,6 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>1 フレーム</translation>
     </message>
     <message>
-        <source>2 Frames</source>
-        <translation>2 フレーム</translation>
-    </message>
-    <message>
-        <source>3 Frames</source>
-        <translation>3 フレーム</translation>
-    </message>
-    <message>
-        <source>4 Frames</source>
-        <translation>4 フレーム</translation>
-    </message>
-    <message>
-        <source>5 Frames</source>
-        <translation>5 フレーム</translation>
-    </message>
-    <message>
-        <source>6 Frames</source>
-        <translation>6 フレーム</translation>
-    </message>
-    <message>
-        <source>7 Frames</source>
-        <translation>7 フレーム</translation>
-    </message>
-    <message>
-        <source>8 Frames</source>
-        <translation>8 フレーム</translation>
-    </message>
-    <message>
-        <source>9 Frames</source>
-        <translation>9 フレーム</translation>
-    </message>
-    <message>
-        <source>10 Frames</source>
-        <translation>10 フレーム</translation>
-    </message>
-    <message>
         <source>Enable for Analog Input</source>
         <translation>アナログ入力で有効化</translation>
     </message>
@@ -12913,6 +13129,10 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     <message>
         <source>100% (Normal Speed)</source>
         <translation>100%（通常速度）</translation>
+    </message>
+    <message>
+        <source> Frames</source>
+        <translation> フレーム</translation>
     </message>
     <message>
         <source>Reduces input latency by delaying the start of frame until closer to the presentation time. This may cause dropped frames on slower systems with higher frame time variance, if the buffer size is not sufficient.</source>
@@ -13112,14 +13332,6 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>-{:.1f} 秒</translation>
     </message>
     <message>
-        <source>1 Frame</source>
-        <translation>1 フレーム</translation>
-    </message>
-    <message>
-        <source>10 Frames</source>
-        <translation>10 フレーム</translation>
-    </message>
-    <message>
         <source>10x</source>
         <translation>10x</translation>
     </message>
@@ -13152,64 +13364,32 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>1x</translation>
     </message>
     <message>
-        <source>2 Frames</source>
-        <translation>2 フレーム</translation>
-    </message>
-    <message>
         <source>2x</source>
         <translation>2x</translation>
-    </message>
-    <message>
-        <source>3 Frames</source>
-        <translation>3 フレーム</translation>
     </message>
     <message>
         <source>3x (for 720p)</source>
         <translation>3x (720p 用)</translation>
     </message>
     <message>
-        <source>4 Frames</source>
-        <translation>4 フレーム</translation>
-    </message>
-    <message>
         <source>4x</source>
         <translation>4x</translation>
-    </message>
-    <message>
-        <source>5 Frames</source>
-        <translation>5 フレーム</translation>
     </message>
     <message>
         <source>5x (for 1080p)</source>
         <translation>5x (1080p 用)</translation>
     </message>
     <message>
-        <source>6 Frames</source>
-        <translation>6 フレーム</translation>
-    </message>
-    <message>
         <source>6x (for 1440p)</source>
         <translation>6x (1440p 用)</translation>
-    </message>
-    <message>
-        <source>7 Frames</source>
-        <translation>7 フレーム</translation>
     </message>
     <message>
         <source>7x</source>
         <translation>7x</translation>
     </message>
     <message>
-        <source>8 Frames</source>
-        <translation>8 フレーム</translation>
-    </message>
-    <message>
         <source>8x</source>
         <translation>8x</translation>
-    </message>
-    <message>
-        <source>9 Frames</source>
-        <translation>9 フレーム</translation>
     </message>
     <message>
         <source>9x (for 4K)</source>
@@ -13284,6 +13464,10 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>ディスクイメージパッチの適用</translation>
     </message>
     <message>
+        <source>Apply Patches Without Restart</source>
+        <translation>再起動せずにパッチを適用</translation>
+    </message>
+    <message>
         <source>Are you sure you want to clear the current post-processing chain? All configuration will be lost.</source>
         <translation>本当に現在の後処理チェーンをクリアしますか？すべての設定が失われます。</translation>
     </message>
@@ -13328,6 +13512,10 @@ You cannot undo this action.</source>
         <translation>自動検出</translation>
     </message>
     <message>
+        <source>Auto-Enable Patches</source>
+        <translation>パッチを自動で有効化</translation>
+    </message>
+    <message>
         <source>Automatic</source>
         <translation>自動</translation>
     </message>
@@ -13354,6 +13542,10 @@ You cannot undo this action.</source>
     <message>
         <source>Automatically applies patches to disc images when they are present, currently only PPF is supported.</source>
         <translation>ディスクイメージにパッチがある場合に自動で適用します。現在は PPF のみサポートしています。</translation>
+    </message>
+    <message>
+        <source>Automatically enables game patches made for enhancements such as PGXP and widescreen rendering, when available and the enhancement is in use.</source>
+        <translation>PGXP やワイドスクリーンレンダリングなどの拡張機能を使用している場合、対応するゲームパッチがあれば自動的に有効にします。</translation>
     </message>
     <message>
         <source>Automatically switches to fullscreen mode when the program is started.</source>
@@ -13892,6 +14084,10 @@ You cannot undo this action.</source>
         <translation>DuckStation は現在カバーが設定されていないゲームのカバーを自動でダウンロードすることができます。我々はカバー画像を提供していません。ユーザーが自分で画像のダウンロード元を指定する必要があります。</translation>
     </message>
     <message>
+        <source>Emulates the console GPU&apos;s texture cache in the software renderer. Fixes games which sample the framebuffer while drawing to it, but reduces performance.</source>
+        <translation>ソフトウェアレンダラーで実機の GPU のテクスチャキャッシュをエミュレートします。描画先のフレームバッファーを読み取るゲームの不具合を修正できますが、処理速度が低下します。</translation>
+    </message>
+    <message>
         <source>Emulation Settings</source>
         <translation>エミュレーション設定</translation>
     </message>
@@ -13986,6 +14182,10 @@ You cannot undo this action.</source>
     <message>
         <source>Enables an anti-aliasing filter used by the pitch transposer.</source>
         <translation>ピッチ変換処理でアンチエイリアスフィルターを使用します。</translation>
+    </message>
+    <message>
+        <source>Enables and disables patches that require a restart immediately. Intended for testing patches, and may crash games. Patches that need more memory than the system started with will still wait for a restart.</source>
+        <translation>再起動が必要なパッチを即座に有効または無効にします。パッチのテスト用で、ゲームがクラッシュすることがあります。システム起動時よりも多くのメモリが必要なパッチには、引き続き再起動が必要です。</translation>
     </message>
     <message>
         <source>Enables the replacement of background textures in supported games.</source>
@@ -16310,6 +16510,14 @@ Do you want to {1} anyway?</source>
         <translation>対応するコントローラーをシリアル番号またはデバイスの識別情報で保存し、ポートや接続順序が変わっても、可能な限り入力割り当てを維持します。</translation>
     </message>
     <message>
+        <source>Shows the history of frame rendering times as a graph in the top-right corner of the display.</source>
+        <translation>フレームのレンダリング時間の履歴が、ディスプレイの右上にグラフで表示されます。</translation>
+    </message>
+    <message>
+        <source>Software Renderer Texture Cache</source>
+        <translation>ソフトウェアレンダラーのテクスチャキャッシュ</translation>
+    </message>
+    <message>
         <source>Start Disc</source>
         <translation>ディスク起動</translation>
     </message>
@@ -16785,10 +16993,6 @@ Do you want to {1} anyway?</source>
     <message>
         <source>Shows a timer in the selected location when leaderboard challenges are active.</source>
         <translation>リーダーボードのチャレンジ中に、選択した位置へタイマーを表示します。</translation>
-    </message>
-    <message>
-        <source>Shows a visual history of frame times in the upper-left corner of the display.</source>
-        <translation>ディスプレイの左上にフレーム時間の履歴を視覚的に表示します。</translation>
     </message>
     <message>
         <source>Shows enhancement settings in the bottom-right corner of the screen.</source>
@@ -17329,6 +17533,13 @@ Do you want to {0} anyway?</source>
         </translation>
     </message>
     <message numerus="yes">
+        <source>%n Frames</source>
+        <comment>Runahead frame count</comment>
+        <translation>
+            <numerusform>%n フレーム</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
         <source>%n button(s)</source>
         <translation>
             <numerusform>%n 個のボタン</numerusform>
@@ -17740,6 +17951,10 @@ Do you want to enable cheats now?</source>
         <translation>このゲームで使用できるチートはありません。</translation>
     </message>
     <message>
+        <source>No matching cheats found. Clear the search box to show all cheats.</source>
+        <translation>検索条件に一致するチートがありません。すべてのチートを表示するには、検索欄を空にしてください。</translation>
+    </message>
+    <message>
         <source>PCSXR Cheat Files (*.cht);;All Files (*.*)</source>
         <translation>PCSXR チートファイル (*.cht);;すべてのファイル (*.*)</translation>
     </message>
@@ -18010,6 +18225,11 @@ Are you sure you want to continue?</source>
         <translation>ゲーム開始時にSPUをリセット</translation>
     </message>
     <message>
+        <source>Force Software Texture Cache</source>
+        <comment>GameDatabase::Trait</comment>
+        <translation>ソフトウェアレンダラーのテクスチャキャッシュを強制</translation>
+    </message>
+    <message>
         <source>CPU recompiler disabled.</source>
         <translation>CPUリコンパイラーが無効になりました。</translation>
     </message>
@@ -18266,8 +18486,30 @@ Are you sure you want to continue?</source>
         <translation>リビジョン: {}</translation>
     </message>
     <message>
-        <source>No known dump found that matches this hash.</source>
-        <translation>このハッシュに一致する既知のダンプが見つかりません。</translation>
+        <source>Data track mismatch, the image may be modified or damaged.</source>
+        <translation>データトラックが一致しません。イメージが改変または破損している可能性があります。</translation>
+    </message>
+    <message numerus="yes">
+        <source>Data track matches, %n audio tracks have the wrong length</source>
+        <comment>Image verification</comment>
+        <translation>
+            <numerusform>データトラックは一致、音声トラック %n 本の長さに相違あり</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Data track matches, %n audio tracks differ (usually harmless)</source>
+        <comment>Image verification</comment>
+        <translation>
+            <numerusform>データトラックは一致、音声トラック %n 本は不一致（通常は問題なし）</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>All tracks match a known dump</source>
+        <translation>すべてのトラックが既知のディスクイメージと一致</translation>
+    </message>
+    <message>
+        <source>Data track does not match any known dump, the image may be modified or damaged.</source>
+        <translation>データトラックが既知のディスクイメージと一致しません。イメージが改変または破損している可能性があります。</translation>
     </message>
     <message>
         <source>Serial Mismatch: Disc {} vs Hash {}</source>
@@ -18755,6 +18997,22 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>有効にすると、SPU のボイスをすぐに開始・停止します。オーバークロック時に音が鳴らない問題を解消できる場合があります。</translation>
     </message>
     <message>
+        <source>Draws Oversized Polygons</source>
+        <translation>サイズ上限を超えるポリゴンを描画</translation>
+    </message>
+    <message>
+        <source>Draws polygons which are too large for the console&apos;s GPU when enabled, which can fill in missing walls or floors near the camera.</source>
+        <translation>有効にすると、実機の GPU では大きすぎて描画できないポリゴンも描画します。カメラの近くで壁や床が欠ける問題を解消できる場合があります。</translation>
+    </message>
+    <message>
+        <source>Enables CD-ROM Read Speedup</source>
+        <translation>CD-ROM の読み込みを高速化</translation>
+    </message>
+    <message>
+        <source>Uses maximum CD-ROM read speedup when enabled, unless you have selected a specific speed.</source>
+        <translation>有効にすると、速度を個別に指定していない限り、CD-ROM の読み込みを最大限に高速化します。</translation>
+    </message>
+    <message>
         <source>Only one of these patches can be enabled at a time. Enabling this patch disables the others.</source>
         <translation>これらのパッチは同時に 1 つしか有効にできません。このパッチを有効にすると、他のパッチは無効になります。</translation>
     </message>
@@ -19047,6 +19305,14 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>ハッシュ計算に失敗しました</translation>
     </message>
     <message>
+        <source>This track could not be checked, because the first track does not match a known dump.</source>
+        <translation>最初のトラックが既知のディスクイメージと一致しないため、このトラックは確認できませんでした。</translation>
+    </message>
+    <message>
+        <source>This audio track does not match the known dump. This is common, and usually caused by the disc drive&apos;s read offset when the disc was dumped. It is unlikely to affect gameplay, but a bad dump cannot be ruled out.</source>
+        <translation>この音声トラックが既知のディスクイメージと一致しません。よくある現象で、通常はイメージ作成時に使用したドライブの読み取りオフセットが原因です。ゲームプレイに影響する可能性は低いものの、イメージ自体に不備がある可能性もあります。</translation>
+    </message>
+    <message>
         <source>Search on redump.info</source>
         <translation>redump.info で検索</translation>
     </message>
@@ -19256,6 +19522,10 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <source>Scaled Interlacing</source>
         <translation>スケーリングしたインターレース</translation>
+    </message>
+    <message>
+        <source>Software Renderer Texture Cache</source>
+        <translation>ソフトウェアレンダラーのテクスチャキャッシュ</translation>
     </message>
     <message>
         <source>Reset Geometry Tolerance</source>
@@ -19752,6 +20022,10 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <source>Uses multi-sampled anti-aliasing when rendering 3D polygons. Can improve visuals with a lower performance requirement compared to upscaling, &lt;strong&gt;but often introduces rendering errors.&lt;/strong&gt;</source>
         <translation>3Dポリゴンのレンダリング時にマルチサンプルアンチエイリアスを使用します。アップスケーリングに比べて低いパフォーマンス要件でビジュアルを改善できますが、&lt;strong&gt;レンダリングエラーが発生することがよくあります。&lt;/strong&gt;</translation>
+    </message>
+    <message>
+        <source>Emulates the console GPU&apos;s texture cache in the software renderer. Fixes games which sample the framebuffer while drawing to it, but reduces performance.</source>
+        <translation>ソフトウェアレンダラーで実機の GPU のテクスチャキャッシュをエミュレートします。描画先のフレームバッファーを読み取るゲームの不具合を修正できますが、処理速度が低下します。</translation>
     </message>
     <message>
         <source>Samples 16-bit direct-color textures at native resolution when upscaling. This can fix filtering of FMVs/backgrounds in some games, but may reduce the quality of render-to-texture effects.</source>
@@ -23781,6 +24055,30 @@ Error: {1}</source>
         <translation>メモリーカード 保存方法:</translation>
     </message>
     <message>
+        <source>New Card...</source>
+        <translation>新規作成...</translation>
+    </message>
+    <message>
+        <source>Edit Card...</source>
+        <translation>カードを編集...</translation>
+    </message>
+    <message>
+        <source>Reset to Default</source>
+        <translation>デフォルトに戻す</translation>
+    </message>
+    <message>
+        <source>Select path to new memory card image</source>
+        <translation>新しいメモリーカードイメージの保存先を選択</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>エラー</translation>
+    </message>
+    <message>
+        <source>Failed to create memory card &apos;%1&apos;: %2</source>
+        <translation>メモリーカード「%1」を作成できませんでした: %2</translation>
+    </message>
+    <message>
         <source>Browse...</source>
         <translation>参照...</translation>
     </message>
@@ -24445,16 +24743,91 @@ Error: {1}</source>
         <translation>大型モーターの振動バイアス</translation>
     </message>
     <message>
-        <source>Sets the bias value for the large vibration motor. If vibration in some games is too weak or not functioning, try increasing this value. Negative values will decrease the intensity of vibration.</source>
-        <translation>大型振動モーターのバイアス値を設定します。一部のゲームで振動が弱すぎる、または機能しない場合は、この値を大きくしてみてください。負の値にすると振動の強さが低下します。</translation>
-    </message>
-    <message>
         <source>Small Motor Vibration Bias</source>
         <translation>小型モーターの振動バイアス</translation>
     </message>
+</context>
+<context>
+    <name>NeGconRumble</name>
+    <message>
+        <source>Disable Simultaneous Opposing Cardinal Directions</source>
+        <translation>反対方向の同時入力を無効化</translation>
+    </message>
+    <message>
+        <source>Prevents concurrent left/right or up/down inputs from being presented to the game.</source>
+        <translation>左右または上下の入力が同時にゲームへ送られるのを防ぎます。</translation>
+    </message>
+    <message>
+        <source>Sets deadzone for steering axis.</source>
+        <translation>ステアリング軸のデッドゾーンを設定します。</translation>
+    </message>
+    <message>
+        <source>Sets saturation for steering axis.</source>
+        <translation>ステアリング軸の飽和度を設定します。</translation>
+    </message>
+    <message>
+        <source>Sets linearity for steering axis.</source>
+        <translation>ステアリング軸の直線性を設定します。</translation>
+    </message>
+    <message>
+        <source>Sets scaling for steering axis.</source>
+        <translation>ステアリング軸のスケーリングを設定します。</translation>
+    </message>
+    <message>
+        <source>Sets deadzone for button I.</source>
+        <translation>I ボタンのデッドゾーンを設定します。</translation>
+    </message>
+    <message>
+        <source>Sets saturation for button I.</source>
+        <translation>I ボタンの飽和度を設定します。</translation>
+    </message>
+    <message>
+        <source>Sets linearity for button I.</source>
+        <translation>I ボタンの直線性を設定します。</translation>
+    </message>
+    <message>
+        <source>Sets scaling for button I.</source>
+        <translation>I ボタンのスケーリングを設定します。</translation>
+    </message>
+    <message>
+        <source>Sets deadzone for button II.</source>
+        <translation>II ボタンのデッドゾーンを設定します。</translation>
+    </message>
+    <message>
+        <source>Sets saturation for button II.</source>
+        <translation>II ボタンの飽和度を設定します。</translation>
+    </message>
+    <message>
+        <source>Sets linearity for button II.</source>
+        <translation>II ボタンの直線性を設定します。</translation>
+    </message>
+    <message>
+        <source>Sets scaling for button II.</source>
+        <translation>II ボタンのスケーリングを設定します。</translation>
+    </message>
+    <message>
+        <source>Sets deadzone for left trigger.</source>
+        <translation>左トリガーのデッドゾーンを設定します。</translation>
+    </message>
+    <message>
+        <source>Sets saturation for left trigger.</source>
+        <translation>左トリガーの飽和度を設定します。</translation>
+    </message>
+    <message>
+        <source>Sets linearity for left trigger.</source>
+        <translation>左トリガーの直線性を設定します。</translation>
+    </message>
+    <message>
+        <source>Sets scaling for left trigger.</source>
+        <translation>左トリガーのスケーリングを設定します。</translation>
+    </message>
+    <message>
+        <source>Sets the bias value for the large vibration motor. If vibration in some games is too weak or not functioning, try increasing this value. Negative values will decrease the intensity of vibration.</source>
+        <translation>大型振動モーターのバイアス値を設定します。一部のゲームで振動が弱すぎる場合や、まったく振動しない場合は、この値を大きくしてみてください。負の値にすると振動が弱くなります。</translation>
+    </message>
     <message>
         <source>Sets the bias value for the small vibration motor. If vibration in some games is too weak or not functioning, try increasing this value. Negative values will decrease the intensity of vibration.</source>
-        <translation>小型振動モーターのバイアス値を設定します。一部のゲームで振動が弱すぎる、または機能しない場合は、この値を大きくしてみてください。負の値にすると振動の強さが低下します。</translation>
+        <translation>小型振動モーターのバイアス値を設定します。一部のゲームで振動が弱すぎる場合や、まったく振動しない場合は、この値を大きくしてみてください。負の値にすると振動が弱くなります。</translation>
     </message>
 </context>
 <context>
@@ -25391,9 +25764,9 @@ DuckStation がアプリケーションメニューに追加され、簡単に�
         <translation>今後確認しない</translation>
     </message>
     <message>
-        <source>Failed to create launcher shortcut shortcut:
+        <source>Failed to create launcher shortcut:
 %1</source>
-        <translation>ランチャーショートカットの作成に失敗しました:
+        <translation>ランチャーショートカットを作成できませんでした:
 %1</translation>
     </message>
     <message>
@@ -25516,6 +25889,12 @@ Would you like to update the shortcut to point to the current location?</source>
     <message>
         <source>Could not read %1.</source>
         <translation>%1 を読み込めませんでした。</translation>
+    </message>
+    <message>
+        <source>%1 already exists.
+Do you want to replace it?</source>
+        <translation>%1 は既に存在します。
+置き換えますか？</translation>
     </message>
 </context>
 <context>
@@ -28149,6 +28528,10 @@ You must save to a memory card and reset the game to clear any effects.</source>
         <translation>頂点ライティングが有効になりました。</translation>
     </message>
     <message>
+        <source>Drawing of oversized polygons disabled.</source>
+        <translation>サイズ上限を超えるポリゴンの描画を無効にしました。</translation>
+    </message>
+    <message>
         <source>Downsampling disabled.</source>
         <translation>ダウンサンプリングが無効になりました。</translation>
     </message>
@@ -28171,6 +28554,10 @@ You must save to a memory card and reset the game to clear any effects.</source>
     <message>
         <source>Texture modulation cropping disabled.</source>
         <translation>テクスチャ変調クロップが無効になりました。</translation>
+    </message>
+    <message>
+        <source>Software renderer texture cache disabled.</source>
+        <translation>ソフトウェアレンダラーのテクスチャキャッシュを無効にしました。</translation>
     </message>
     <message>
         <source>GPU texture cache disabled.</source>

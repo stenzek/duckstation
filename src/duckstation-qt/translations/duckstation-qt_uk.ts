@@ -1096,6 +1096,14 @@ This session will start in offline mode.</source>
         <translation> секторів</translation>
     </message>
     <message>
+        <source>UI Scale:</source>
+        <translation>Масштаб інтерфейсу:</translation>
+    </message>
+    <message>
+        <source>Reset UI Scale</source>
+        <translation>Скинути масштаб інтерфейсу</translation>
+    </message>
+    <message>
         <source>Emulation Settings</source>
         <translation>Налаштування емуляції</translation>
     </message>
@@ -1110,6 +1118,10 @@ This session will start in offline mode.</source>
     <message>
         <source>SPU Immediate Key On/Off</source>
         <translation>Миттєвий запуск і зупинка голосів SPU</translation>
+    </message>
+    <message>
+        <source>Apply Patches Without Restart</source>
+        <translation>Застосовувати патчі без перезапуску</translation>
     </message>
     <message>
         <source>Physical Disc Readahead:</source>
@@ -1260,12 +1272,28 @@ This session will start in offline mode.</source>
         <translation>Позначено</translation>
     </message>
     <message>
+        <source>Enables and disables patches that require a restart immediately. Intended for testing patches, and may crash games. Patches that need more memory than the system started with will still wait for a restart.</source>
+        <translation>Негайно вмикає й вимикає патчі, які зазвичай потребують перезапуску гри. Цей параметр призначений для тестування патчів і може спричинити аварійне завершення гри. Патчі, яким потрібно більше пам’яті, ніж було виділено під час запуску гри, усе одно застосуються лише після її перезапуску.</translation>
+    </message>
+    <message>
         <source>Starts and stops voices as soon as the game requests it, instead of on the next audio sample. Can fix missing or stuck sounds when overclocking, but may break sound in other games.</source>
         <translation>Запускає й зупиняє голоси одразу за запитом гри, не чекаючи наступного звукового відліку. Під час розгону це може усунути проблеми зі звуками, які зникають або не припиняють відтворюватися, але в інших іграх може спричинити проблеми зі звуком.</translation>
     </message>
     <message>
         <source>Allows booting libcrypt-protected games without the required subchannel data, such as an SBI file. These games will not run correctly.</source>
         <translation>Дозволяє запускати ігри із захистом LibCrypt без потрібних даних підканалів, наприклад без файлу SBI. Ці ігри працюватимуть некоректно.</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>За замовчуванням</translation>
+    </message>
+    <message>
+        <source>UI Scale</source>
+        <translation>Масштаб інтерфейсу</translation>
+    </message>
+    <message>
+        <source>Changes the size of the interface, on top of the scaling already applied by your system.</source>
+        <translation>Змінює розмір інтерфейсу з урахуванням масштабу, уже застосованого системою.</translation>
     </message>
     <message>
         <source>Sets the speed of the host drive when using physical discs. Higher speeds can reduce stutter, but make the drive louder. Set to &quot;Don&apos;t Change&quot; to leave the drive at its own speed. Not all drives support this.</source>
@@ -2245,11 +2273,6 @@ These files are deleted if DuckStation is uninstalled.</source>
         <translation>Керування затримкою</translation>
     </message>
     <message>
-        <source>Configuration</source>
-        <comment>settings_category_audio_configuration</comment>
-        <translation>Конфігурація</translation>
-    </message>
-    <message>
         <source>Volume Control</source>
         <comment>settings_category_audio_volume</comment>
         <translation>Керування гучністю</translation>
@@ -2268,11 +2291,6 @@ These files are deleted if DuckStation is uninstalled.</source>
         <source>Debug Settings</source>
         <comment>settings_category_debug</comment>
         <translation>Налаштування налагодження</translation>
-    </message>
-    <message>
-        <source>On-Screen Display</source>
-        <comment>settings_category_osd</comment>
-        <translation>Екранна індикація (OSD)</translation>
     </message>
     <message>
         <source>Speed Control</source>
@@ -2303,11 +2321,6 @@ These files are deleted if DuckStation is uninstalled.</source>
         <source>Notifications</source>
         <comment>settings_category_achievement_notifications</comment>
         <translation>Сповіщення</translation>
-    </message>
-    <message>
-        <source>Overlays</source>
-        <comment>settings_category_achievement_overlays</comment>
-        <translation>Накладення</translation>
     </message>
     <message>
         <source>Touchscreen Controller Opacity</source>
@@ -2905,11 +2918,6 @@ These files are deleted if DuckStation is uninstalled.</source>
         <translation>Перемотування назад</translation>
     </message>
     <message>
-        <source>Save States</source>
-        <comment>settings_category_save_states</comment>
-        <translation>Збереження станів</translation>
-    </message>
-    <message>
         <source>Enable Rewinding</source>
         <comment>settings_rewind_enable</comment>
         <translation>Увімкнути перемотування назад</translation>
@@ -3314,16 +3322,6 @@ These files are deleted if DuckStation is uninstalled.</source>
         <translation>Ласкаво просимо до DuckStation!</translation>
     </message>
     <message>
-        <source>Please choose a theme and language, then tap Next to get started.</source>
-        <comment>setup_wizard_welcome_second_paragraph</comment>
-        <translation>Виберіть тему й мову, а потім натисніть «Далі», щоб почати.</translation>
-    </message>
-    <message>
-        <source>Connect a controller and use automatic mapping for either player. Detailed bindings can be changed later in Input Settings.</source>
-        <comment>setup_wizard_input_setup_message</comment>
-        <translation>Підключіть контролер і скористайтеся автоматичним призначенням для будь-якого гравця. Детальні прив&apos;язки можна змінити пізніше в налаштуваннях введення.</translation>
-    </message>
-    <message>
         <source>Mapped Device</source>
         <comment>setup_wizard_mapped_device</comment>
         <translation>Призначений пристрій</translation>
@@ -3356,11 +3354,6 @@ Are you sure you wish to continue without selecting a BIOS image?</source>
         <translation>Образи BIOS не знайдено. DuckStation не зможе запускати ігри без образу BIOS.
 
 Ви впевнені, що хочете продовжити, не обираючи образ BIOS?</translation>
-    </message>
-    <message>
-        <source>View Selection</source>
-        <comment>setup_wizard_view_title</comment>
-        <translation>Вибір вигляду</translation>
     </message>
     <message>
         <source>List View</source>
@@ -3421,11 +3414,6 @@ Are you sure you wish to continue without selecting a BIOS image?</source>
         <source>Hides touch controls after the specified time. A delay of zero will not hide the controls.</source>
         <comment>settings_summary_touchscreen_auto_hide_time</comment>
         <translation>Приховує сенсорне керування через зазначений час. Нульова затримка вимикає приховування.</translation>
-    </message>
-    <message>
-        <source>Advanced Settings</source>
-        <comment>settings_advanced</comment>
-        <translation>Додаткові налаштування</translation>
     </message>
     <message>
         <source>Disable All</source>
@@ -3570,6 +3558,21 @@ Your touchscreen controller layout was also converted, but the new controller is
         <source>Stops games from timing out while waiting for vertical blank when overclocking.</source>
         <comment>settings_summary_idle_timeout_scale</comment>
         <translation>Запобігає тайм-ауту ігор під час очікування вертикального гасіння при розгоні.</translation>
+    </message>
+    <message>
+        <source>Keeps BIOS images where file managers can access them.</source>
+        <comment>bios_use_local_storage_summary</comment>
+        <translation>Зберігає образи BIOS там, де до них мають доступ файлові менеджери.</translation>
+    </message>
+    <message>
+        <source>BIOS Folder Location</source>
+        <comment>bios_folder_location</comment>
+        <translation>Розташування теки BIOS</translation>
+    </message>
+    <message>
+        <source>Use 4:3 For FMVs</source>
+        <comment>settings_force_4_3_for_24_bit</comment>
+        <translation>Використовувати формат 4:3 для відеороликів</translation>
     </message>
     <message>
         <source>Enable Recompiler Idle Loop Fast Forward</source>
@@ -4147,6 +4150,16 @@ Your touchscreen controller layout was also converted, but the new controller is
         <translation>Використовує другий потік для малювання графіки. Значно підвищує швидкість і є безпечним у використанні.</translation>
     </message>
     <message>
+        <source>Software Renderer Texture Cache</source>
+        <comment>settings_sw_texture_cache</comment>
+        <translation>Кеш текстур програмного рендерера</translation>
+    </message>
+    <message>
+        <source>Emulates the console GPU&apos;s texture cache in the software renderer. Fixes games which sample the framebuffer while drawing to it, but reduces performance.</source>
+        <comment>settings_summary_sw_texture_cache</comment>
+        <translation>Емулює кеш текстур графічного процесора консолі в програмному рендерері. Усуває проблеми в іграх, які зчитують дані з буфера кадру, водночас малюючи в ньому, але знижує швидкодію.</translation>
+    </message>
+    <message>
         <source>OSD Theme</source>
         <comment>settings_fullscreen_ui_theme</comment>
         <translation>Тема екранної індикації</translation>
@@ -4252,6 +4265,11 @@ Your touchscreen controller layout was also converted, but the new controller is
         <translation>Ви впевнені, що хочете видалити %s? Цю дію неможливо скасувати.</translation>
     </message>
     <message>
+        <source>Audio Output</source>
+        <comment>settings_category_audio_configuration</comment>
+        <translation>Виведення звуку</translation>
+    </message>
+    <message>
         <source>Surround Decoding</source>
         <comment>settings_category_audio_surround</comment>
         <translation>Декодування об’ємного звуку</translation>
@@ -4297,6 +4315,26 @@ Your touchscreen controller layout was also converted, but the new controller is
         <translation>Відображає назву кожної гри під її обкладинкою в режимі сітки.</translation>
     </message>
     <message>
+        <source>Grid Columns (Portrait)</source>
+        <comment>settings_grid_columns_portrait</comment>
+        <translation>Стовпці сітки (книжкова орієнтація)</translation>
+    </message>
+    <message>
+        <source>Sets how many covers fit across the grid view in portrait. Pinching the grid also changes this.</source>
+        <comment>settings_summary_grid_columns_portrait</comment>
+        <translation>Задає кількість обкладинок у рядку сітки в книжковій орієнтації. Цю кількість також можна змінити, звівши або розвівши пальці на сітці.</translation>
+    </message>
+    <message>
+        <source>Grid Columns (Landscape)</source>
+        <comment>settings_grid_columns_landscape</comment>
+        <translation>Стовпці сітки (альбомна орієнтація)</translation>
+    </message>
+    <message>
+        <source>Sets how many covers fit across the grid view in landscape. Pinching the grid also changes this.</source>
+        <comment>settings_summary_grid_columns_landscape</comment>
+        <translation>Задає кількість обкладинок у рядку сітки в альбомній орієнтації. Цю кількість також можна змінити, звівши або розвівши пальці на сітці.</translation>
+    </message>
+    <message>
         <source>Show Start File Button</source>
         <comment>settings_show_start_file_button</comment>
         <translation>Показувати кнопку «Запустити файл»</translation>
@@ -4322,6 +4360,16 @@ Your touchscreen controller layout was also converted, but the new controller is
         <translation>Основні налаштування рендерингу</translation>
     </message>
     <message>
+        <source>More Settings</source>
+        <comment>settings_category_more_settings</comment>
+        <translation>Інші налаштування</translation>
+    </message>
+    <message>
+        <source>Filtering &amp; Scaling</source>
+        <comment>settings_category_graphics_filtering</comment>
+        <translation>Фільтрація й масштабування</translation>
+    </message>
+    <message>
         <source>Advanced Rendering</source>
         <comment>settings_category_graphics_advanced_rendering</comment>
         <translation>Додаткові налаштування рендерингу</translation>
@@ -4330,6 +4378,11 @@ Your touchscreen controller layout was also converted, but the new controller is
         <source>Graphics Settings</source>
         <comment>settings_category_graphics_settings</comment>
         <translation>Налаштування графіки</translation>
+    </message>
+    <message>
+        <source>Indicators</source>
+        <comment>settings_category_achievement_overlays</comment>
+        <translation>Індикатори</translation>
     </message>
     <message>
         <source>From Game List</source>
@@ -4857,6 +4910,11 @@ Your touchscreen controller layout was also converted, but the new controller is
         <translation>Увімкнути/вимкнути програмне відображення</translation>
     </message>
     <message>
+        <source>Toggle On-Screen Display</source>
+        <comment>emulation_menu_toggle_osd</comment>
+        <translation>Увімкнути або вимкнути екранну індикацію</translation>
+    </message>
+    <message>
         <source>Change Disc</source>
         <comment>emulation_menu_change_media</comment>
         <translation>Змінити диск</translation>
@@ -4890,6 +4948,16 @@ Your touchscreen controller layout was also converted, but the new controller is
         <source>Controller Settings</source>
         <comment>emulation_menu_input_settings</comment>
         <translation>Налаштування контролерів</translation>
+    </message>
+    <message>
+        <source>Press to show or hide, hold to move</source>
+        <comment>emulation_menu_edit_hint_gamepad</comment>
+        <translation>Натисніть, щоб показати або приховати, утримуйте, щоб перемістити</translation>
+    </message>
+    <message>
+        <source>Save State Options</source>
+        <comment>settings_category_save_states</comment>
+        <translation>Параметри збереження станів</translation>
     </message>
     <message>
         <source>Saves state periodically so you can rewind any mistakes while playing.</source>
@@ -5417,6 +5485,16 @@ Your touchscreen controller layout was also converted, but the new controller is
         <translation>Копіювати налаштування постобробки</translation>
     </message>
     <message>
+        <source>Skip</source>
+        <comment>setup_wizard_skip</comment>
+        <translation>Пропустити</translation>
+    </message>
+    <message>
+        <source>%1$d of %2$d</source>
+        <comment>setup_wizard_page_format</comment>
+        <translation>%1$d із %2$d</translation>
+    </message>
+    <message>
         <source>Just a few setup steps are necessary before you can run games.</source>
         <comment>setup_wizard_welcome_first_paragraph</comment>
         <translation>Перш ніж запускати ігри, потрібно виконати лише кілька кроків налаштування.</translation>
@@ -5425,11 +5503,6 @@ Your touchscreen controller layout was also converted, but the new controller is
         <source>Game Folders</source>
         <comment>setup_wizard_game_folders_title</comment>
         <translation>Каталоги ігор</translation>
-    </message>
-    <message>
-        <source>DuckStation will automatically detect games in the folders you specify here. You should add at least one folder to scan. Please do not add the top of your storage volume, otherwise scanning will take a very long time.</source>
-        <comment>setup_wizard_game_folders_message</comment>
-        <translation>DuckStation автоматично виявлятиме ігри у вказаних тут каталогах. Потрібно додати щонайменше один каталог для сканування. Не додавайте кореневий каталог сховища, інакше сканування триватиме дуже довго.</translation>
     </message>
     <message>
         <source>Controller Setup</source>
@@ -5452,20 +5525,6 @@ Your touchscreen controller layout was also converted, but the new controller is
         <translation>Список ігор буде порожнім, доки ви не додасте каталог. Усе одно продовжити?</translation>
     </message>
     <message>
-        <source>Interface Selection</source>
-        <comment>setup_wizard_interface_title</comment>
-        <translation>Вибір інтерфейсу</translation>
-    </message>
-    <message>
-        <source>Choose the interface DuckStation should show when it starts. Standard Mode is designed for touchscreens, while Big Picture Mode is a fullscreen interface designed for navigation with a controller.
-
-You can change this later with the &quot;Start in Big Picture Mode&quot; option in Interface Settings.</source>
-        <comment>setup_wizard_interface_message</comment>
-        <translation>Виберіть інтерфейс, який DuckStation має показувати під час запуску. Стандартний режим призначено для сенсорних екранів, тоді як режим Big Picture — це повноекранний інтерфейс для навігації за допомогою контролера.
-
-Це можна змінити пізніше за допомогою параметра «Запускати в режимі Big Picture» в налаштуваннях інтерфейсу.</translation>
-    </message>
-    <message>
         <source>Standard Mode</source>
         <comment>setup_wizard_standard_mode</comment>
         <translation>Стандартний режим</translation>
@@ -5479,16 +5538,6 @@ You can change this later with the &quot;Start in Big Picture Mode&quot; option 
         <source>Big Picture Mode is not recommended for phones</source>
         <comment>setup_wizard_big_picture_warning_title</comment>
         <translation>Режим Big Picture не рекомендовано для телефонів</translation>
-    </message>
-    <message>
-        <source>It is intended for TVs and handheld gaming devices used with a controller. It currently uses more battery than Standard Mode.</source>
-        <comment>setup_wizard_big_picture_warning_message</comment>
-        <translation>Його призначено для телевізорів і портативних ігрових пристроїв, якими керують за допомогою контролера. Наразі він споживає більше заряду батареї, ніж стандартний режим.</translation>
-    </message>
-    <message>
-        <source>Choose how games should be displayed in the main list.</source>
-        <comment>setup_wizard_view_message</comment>
-        <translation>Виберіть спосіб відображення ігор у головному списку.</translation>
     </message>
     <message>
         <source>Alignment (Landscape)</source>
@@ -6052,6 +6101,21 @@ Are you sure you want to continue?</source>
         <translation>Вмикає масштабування часу очікування вертикального гасіння</translation>
     </message>
     <message>
+        <source>Enables Immediate Key On/Off</source>
+        <comment>patch_codes_effect_spu_immediate_key_on_off</comment>
+        <translation>Вмикає миттєвий запуск і зупинку голосів</translation>
+    </message>
+    <message>
+        <source>Draws Oversized Polygons</source>
+        <comment>patch_codes_effect_oversized_polygons</comment>
+        <translation>Малює завеликі полігони</translation>
+    </message>
+    <message>
+        <source>Enables CD-ROM Read Speedup</source>
+        <comment>patch_codes_effect_cdrom_read_speedup</comment>
+        <translation>Вмикає прискорене читання CD-ROM</translation>
+    </message>
+    <message>
         <source>Restricted in Hardcore Mode</source>
         <comment>patch_codes_effect_hardcore_restricted</comment>
         <translation>Обмеження в режимі «Хардкору»</translation>
@@ -6232,6 +6296,26 @@ Are you sure you want to continue?</source>
         <translation>Читання та перевірка гри…</translation>
     </message>
     <message>
+        <source>Audio mismatch, usually harmless</source>
+        <comment>disc_verify_item_audio_mismatch</comment>
+        <translation>Звук не збігається (зазвичай це не впливає на гру)</translation>
+    </message>
+    <message>
+        <source>Not checked</source>
+        <comment>disc_verify_item_not_checked</comment>
+        <translation>Не перевірено</translation>
+    </message>
+    <message>
+        <source>Some audio tracks do not match the known dump. This is common, and usually caused by the disc drive&apos;s read offset when the disc was dumped. It is unlikely to affect gameplay, but a bad dump cannot be ruled out.</source>
+        <comment>disc_verify_audio_mismatch_description</comment>
+        <translation>Деякі звукові доріжки не збігаються з відомим образом диска. Це поширене явище, зазвичай спричинене зміщенням читання привода під час створення образу. Це навряд чи вплине на гру, але не можна виключити помилку в образі.</translation>
+    </message>
+    <message>
+        <source>The remaining tracks could not be checked, because the first track does not match a known dump.</source>
+        <comment>disc_verify_not_checked_description</comment>
+        <translation>Решту доріжок не вдалося перевірити, бо перша доріжка не збігається з жодним відомим образом диска.</translation>
+    </message>
+    <message>
         <source>Enable Global Save States</source>
         <comment>settings_enable_global_save_states</comment>
         <translation>Увімкнути глобальні збережені стани</translation>
@@ -6240,6 +6324,11 @@ Are you sure you want to continue?</source>
         <source>Makes the legacy global save state slots available. These slots are independent of the current game.</source>
         <comment>settings_summary_enable_global_save_states</comment>
         <translation>Робить доступними застарілі глобальні слоти збережених станів. Ці слоти не залежать від поточної гри.</translation>
+    </message>
+    <message>
+        <source>RetroAchievements</source>
+        <comment>setup_wizard_achievements_title</comment>
+        <translation>RetroAchievements</translation>
     </message>
     <message>
         <source>Screenshot Size</source>
@@ -6912,9 +7001,113 @@ Multi-track games in bin format require a cuesheet (.cue) to start.</source>
         <translation>Автоматично перемикає гру на наступний диск, коли гра зупиняє CD-ROM. Працює не в усіх іграх.</translation>
     </message>
     <message>
+        <source>BIOS Image</source>
+        <comment>setup_wizard_bios_title</comment>
+        <translation>Образ BIOS</translation>
+    </message>
+    <message>
+        <source>DuckStation requires a PS1 or PS2 BIOS in order to run.
+
+For legal reasons, you must obtain it from an actual console that you own. Use Caetla, Unirom or another utility to create an image of your console&apos;s BIOS, then install it here.</source>
+        <comment>setup_wizard_bios_message</comment>
+        <translation>Для роботи DuckStation потрібен BIOS від PS1 або PS2.
+
+З юридичних причин його слід отримати з фізичної консолі, яка належить вам. Скористайтеся Caetla, Unirom чи іншою утилітою, щоб створити образ BIOS своєї консолі, а потім установіть його тут.</translation>
+    </message>
+    <message>
+        <source>Icons, grid columns and titles</source>
+        <comment>settings_tab_game_list_summary</comment>
+        <translation>Піктограми, стовпці сітки й назви</translation>
+    </message>
+    <message>
+        <source>Message Options</source>
+        <comment>settings_tab_message_options</comment>
+        <translation>Параметри повідомлень</translation>
+    </message>
+    <message>
+        <source>Animation, location and durations</source>
+        <comment>settings_tab_message_options_summary</comment>
+        <translation>Анімація, розташування та тривалість показу</translation>
+    </message>
+    <message>
+        <source>Boot, CPU and CD-ROM</source>
+        <comment>settings_tab_console_summary</comment>
+        <translation>Завантаження, процесор і CD-ROM</translation>
+    </message>
+    <message>
+        <source>Console Hardware</source>
+        <comment>settings_tab_console_hardware</comment>
+        <translation>Апаратне забезпечення консолі</translation>
+    </message>
+    <message>
+        <source>Region, frame rate, RAM and VRAM</source>
+        <comment>settings_tab_console_hardware_summary</comment>
+        <translation>Регіон, частота кадрів, оперативна пам’ять і відеопам’ять</translation>
+    </message>
+    <message>
+        <source>Speed, latency, rewind and runahead</source>
+        <comment>settings_tab_emulation_summary</comment>
+        <translation>Швидкість, затримка, перемотування назад і випередження (Runahead)</translation>
+    </message>
+    <message>
+        <source>Compression and backups</source>
+        <comment>settings_tab_save_states_summary</comment>
+        <translation>Стиснення й резервні копії</translation>
+    </message>
+    <message>
         <source>Renderer, resolution, display and screenshots</source>
         <comment>settings_tab_graphics_summary</comment>
         <translation>Рендерер, роздільна здатність, виведення зображення та знімки екрана</translation>
+    </message>
+    <message>
+        <source>Downsampling, dithering, deinterlacing and cropping</source>
+        <comment>settings_tab_advanced_rendering_summary</comment>
+        <translation>Зниження роздільної здатності, дизеринг, деінтерлейсинг і обрізання</translation>
+    </message>
+    <message>
+        <source>Orientation, alignment, rotation and cropping</source>
+        <comment>settings_tab_game_display_summary</comment>
+        <translation>Орієнтація, вирівнювання, обертання й обрізання</translation>
+    </message>
+    <message>
+        <source>Texture cache, replacement and dumping</source>
+        <comment>settings_tab_texture_replacements_summary</comment>
+        <translation>Кеш, заміна й дамп текстур</translation>
+    </message>
+    <message>
+        <source>Resolution, format, file names and quality</source>
+        <comment>settings_tab_screenshots_summary</comment>
+        <translation>Роздільність, формат, імена файлів і якість</translation>
+    </message>
+    <message>
+        <source>Backend, stretch mode, buffer and latency</source>
+        <comment>settings_tab_audio_output_summary</comment>
+        <translation>Двигун звуку, режим розтягування, буфер і затримка</translation>
+    </message>
+    <message>
+        <source>Speaker layout and channel options</source>
+        <comment>settings_tab_surround_decoding_summary</comment>
+        <translation>Розташування динаміків і параметри каналів</translation>
+    </message>
+    <message>
+        <source>Notification Options</source>
+        <comment>settings_tab_notification_options</comment>
+        <translation>Параметри сповіщень</translation>
+    </message>
+    <message>
+        <source>Duration, location and size</source>
+        <comment>settings_tab_notification_options_summary</comment>
+        <translation>Тривалість показу, розташування та розмір</translation>
+    </message>
+    <message>
+        <source>Challenges, progress and leaderboard trackers</source>
+        <comment>settings_tab_achievement_indicators_summary</comment>
+        <translation>Індикатори випробувань і прогресу, відстежувачі таблиць лідерів</translation>
+    </message>
+    <message>
+        <source>Image used for each console region</source>
+        <comment>settings_tab_bios_selection_summary</comment>
+        <translation>Образ BIOS для кожного регіону консолі</translation>
     </message>
     <message>
         <source>Games kept in local storage</source>
@@ -6934,13 +7127,6 @@ Multi-track games in bin format require a cuesheet (.cue) to start.</source>
         <source>Use Local Storage</source>
         <comment>bios_use_local_storage</comment>
         <translation>Використовувати локальне сховище</translation>
-    </message>
-    <message>
-        <source>Keeps BIOS images in local storage, which file managers can access. These files are deleted if DuckStation is uninstalled.
-%s</source>
-        <comment>bios_use_local_storage_summary</comment>
-        <translation>Зберігає образи BIOS у локальному сховищі, доступному для файлових менеджерів. Ці файли буде видалено, якщо видалити DuckStation.
-%s</translation>
     </message>
     <message>
         <source>Frame Rate</source>
@@ -7016,21 +7202,6 @@ Multi-track games in bin format require a cuesheet (.cue) to start.</source>
         <source>Writes backgrounds that can be replaced to the dump directory. Dumping can use a large amount of storage space.</source>
         <comment>settings_summary_enable_vram_write_dumping</comment>
         <translation>Зберігає фонові зображення, які можна замінити, до теки дампів. Дампи можуть займати багато місця у сховищі.</translation>
-    </message>
-    <message>
-        <source>Texture Replacement Settings</source>
-        <comment>settings_texture_replacement_settings</comment>
-        <translation>Налаштування заміни текстур</translation>
-    </message>
-    <message>
-        <source>These settings fine-tune the behavior of the texture replacement system.</source>
-        <comment>settings_summary_texture_replacement_settings</comment>
-        <translation>Ці параметри дають змогу точніше налаштувати роботу системи заміни текстур.</translation>
-    </message>
-    <message>
-        <source>This will restore all texture replacement settings in this dialog to their defaults. Do you want to continue?</source>
-        <comment>settings_texture_replacement_restore_defaults_message</comment>
-        <translation>Усі параметри заміни текстур у цьому вікні буде скинуто до типових значень. Продовжити?</translation>
     </message>
     <message>
         <source>Texture Dumping Mode</source>
@@ -7443,6 +7614,96 @@ Multi-track games in bin format require a cuesheet (.cue) to start.</source>
         <translation>Показати додаткові налаштування</translation>
     </message>
     <message>
+        <source>DuckStation finds games in the folders you add here. Avoid adding the top of your storage volume, as scanning it will take a very long time.</source>
+        <comment>setup_wizard_game_folders_message</comment>
+        <translation>DuckStation шукає ігри в теках, доданих тут. Не варто додавати кореневу теку сховища, бо її сканування триватиме дуже довго.</translation>
+    </message>
+    <message>
+        <source>No game folders have been added.</source>
+        <comment>setup_wizard_game_folders_empty</comment>
+        <translation>Не додано жодної теки з іграми.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%d folders added</source>
+        <comment>setup_wizard_game_folders_count</comment>
+        <extracomment>Android plural quantities: one=&quot;%d folder added&quot;; other=&quot;%d folders added&quot;</extracomment>
+        <translation>
+            <numerusform>Додано %d теку</numerusform>
+            <numerusform>Додано %d теки</numerusform>
+            <numerusform>Додано %d тек</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Internal storage</source>
+        <comment>setup_wizard_internal_storage</comment>
+        <translation>Внутрішнє сховище</translation>
+    </message>
+    <message>
+        <source>You can play with the on-screen touch controls, so a controller is optional. To use one, connect it and map it automatically. Detailed bindings can be changed later in Input Settings.</source>
+        <comment>setup_wizard_input_setup_message</comment>
+        <translation>Можна грати за допомогою сенсорних елементів керування на екрані, тож контролер необов’язковий. Щоб скористатися контролером, під’єднайте його й виконайте автоматичне зіставлення. Окремі призначення можна згодом змінити в налаштуваннях введення.</translation>
+    </message>
+    <message>
+        <source>Automatic Mapping</source>
+        <comment>setup_wizard_automatic_mapping</comment>
+        <translation>Автоматичне зіставлення</translation>
+    </message>
+    <message numerus="yes">
+        <source>%d BIOS images found</source>
+        <comment>setup_wizard_bios_found</comment>
+        <extracomment>Android plural quantities: one=&quot;%d BIOS image found&quot;; other=&quot;%d BIOS images found&quot;</extracomment>
+        <translation>
+            <numerusform>Знайдено %d образ BIOS</numerusform>
+            <numerusform>Знайдено %d образи BIOS</numerusform>
+            <numerusform>Знайдено %d образів BIOS</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>You can install additional images if desired.</source>
+        <comment>setup_wizard_bios_install_more</comment>
+        <translation>За бажання можна встановити додаткові образи BIOS.</translation>
+    </message>
+    <message>
+        <source>Games cannot run until you install one.</source>
+        <comment>setup_wizard_bios_install_required</comment>
+        <translation>Щоб запускати ігри, потрібно встановити образ BIOS.</translation>
+    </message>
+    <message>
+        <source>Advanced BIOS Settings</source>
+        <comment>setup_wizard_bios_advanced</comment>
+        <translation>Розширені параметри BIOS</translation>
+    </message>
+    <message>
+        <source>Image for each region and installed images</source>
+        <comment>setup_wizard_bios_advanced_summary</comment>
+        <translation>Образи BIOS за регіонами та встановлені образи</translation>
+    </message>
+    <message>
+        <source>Interface</source>
+        <comment>setup_wizard_interface_title</comment>
+        <translation>Інтерфейс</translation>
+    </message>
+    <message>
+        <source>Choose how DuckStation looks when it starts. You can change this later in Interface Settings.</source>
+        <comment>setup_wizard_interface_message</comment>
+        <translation>Виберіть вигляд DuckStation під час запуску. Згодом його можна змінити в налаштуваннях інтерфейсу.</translation>
+    </message>
+    <message>
+        <source>Startup Interface</source>
+        <comment>setup_wizard_startup_interface</comment>
+        <translation>Інтерфейс під час запуску</translation>
+    </message>
+    <message>
+        <source>It is intended for TVs and handheld gaming devices with a controller where the standard UI is not usable, and does not support all features.</source>
+        <comment>setup_wizard_big_picture_warning_message</comment>
+        <translation>Цей інтерфейс призначено для керування контролером на телевізорах і портативних ігрових пристроях, де стандартним інтерфейсом неможливо скористатися. Деякі функції не підтримуються.</translation>
+    </message>
+    <message>
+        <source>Game List View</source>
+        <comment>setup_wizard_view_title</comment>
+        <translation>Вигляд списку ігор</translation>
+    </message>
+    <message>
         <source>Search Settings</source>
         <comment>settings_search</comment>
         <translation>Пошук налаштувань</translation>
@@ -7611,20 +7872,6 @@ ${serial}: Серійний номер гри.</translation>
         <translation>Ви впевнені, що хочете видалити BIOS з назвою &apos;%s&apos;? Ця дія незворотна.</translation>
     </message>
     <message>
-        <source>Import BIOS</source>
-        <comment>setup_wizard_bios_title</comment>
-        <translation>Імпортувати BIOS</translation>
-    </message>
-    <message>
-        <source>A PS1 or PS2 BIOS image is required to play games and is not optional.
-        This image should be dumped from your own console, using tools such as Caetla or Unirom. There are plenty of
-        guides available online on how to dump your console&apos;s BIOS.</source>
-        <comment>setup_wizard_bios_message</comment>
-        <translation>Для запуску ігор необхідний образ BIOS PS1 або PS2.
-        Цей образ слід зчитати з власної консолі за допомогою таких засобів, як Caetla або Unirom. В інтернеті є багато
-        посібників зі зчитування BIOS вашої консолі.</translation>
-    </message>
-    <message>
         <source>Console</source>
         <comment>settings_tab_console</comment>
         <translation>Консоль</translation>
@@ -7658,16 +7905,6 @@ ${serial}: Серійний номер гри.</translation>
         <source>Theme, fonts, messages and statistics overlays</source>
         <comment>settings_tab_osd_summary</comment>
         <translation>Тема, шрифти, повідомлення та накладання статистики</translation>
-    </message>
-    <message>
-        <source>Region, CPU and CD-ROM</source>
-        <comment>settings_tab_console_summary</comment>
-        <translation>Регіон, CPU та CD-ROM</translation>
-    </message>
-    <message>
-        <source>Speed, latency, rewind and save states</source>
-        <comment>settings_tab_emulation_summary</comment>
-        <translation>Швидкість, затримка, перемотування та збереження стану</translation>
     </message>
     <message>
         <source>Volume and sound output configuration</source>
@@ -7913,11 +8150,6 @@ Would you like to import one now?</source>
         <translation>Збільшує поле зору з 4:3 до вибраного співвідношення сторін дисплея у 3D-іграх.</translation>
     </message>
     <message>
-        <source>Force 4:3 For FMVs</source>
-        <comment>settings_force_4_3_for_24_bit</comment>
-        <translation>Примусово 4:3 для FMV</translation>
-    </message>
-    <message>
         <source>Switches back to 4:3 display aspect ratio when displaying 24-bit content, usually FMVs.</source>
         <comment>settings_summary_force_4_3_for_24_bit</comment>
         <translation>Повертає співвідношення сторін екрана 4:3 при відображенні 24-бітного вмісту, зазвичай відеороликів (FMV).</translation>
@@ -8036,6 +8268,11 @@ Would you like to import one now?</source>
         <source>Loads all replacement texture to RAM, reducing stuttering at runtime.</source>
         <comment>settings_summary_preload_textures</comment>
         <translation>Завантажує всі замінні текстури в ОЗП, зменшуючи посмикування під час гри.</translation>
+    </message>
+    <message>
+        <source>This will restore all texture replacement settings on this page to their defaults. Do you want to continue?</source>
+        <comment>settings_texture_replacement_restore_defaults_message</comment>
+        <translation>Усі параметри заміни текстур на цій сторінці буде скинуто до типових значень. Продовжити?</translation>
     </message>
     <message>
         <source>Screenshots</source>
@@ -8213,6 +8450,16 @@ Would you like to import one now?</source>
         <translation>Записує в журнал виклики BIOS до printf(). Не всі ігри містять налагоджувальні повідомлення.</translation>
     </message>
     <message>
+        <source>SPU Immediate Key On/Off</source>
+        <comment>settings_spu_immediate_key_on_off</comment>
+        <translation>Миттєвий запуск і зупинка голосів SPU</translation>
+    </message>
+    <message>
+        <source>Starts and stops voices as soon as the game requests it, instead of on the next audio sample. Can fix missing or stuck sounds when overclocking, but may break sound in other games.</source>
+        <comment>settings_summary_spu_immediate_key_on_off</comment>
+        <translation>Запускає й зупиняє голоси одразу за запитом гри, не чекаючи наступного звукового відліку. Під час розгону це може усунути проблеми зі звуками, які зникають або не припиняють відтворюватися, але в інших іграх може спричинити проблеми зі звуком.</translation>
+    </message>
+    <message>
         <source>Performance enhancement - jumps directly between blocks instead of returning to the dispatcher.</source>
         <comment>settings_summary_recompiler_block_linking</comment>
         <translation>Підвищення продуктивності — переходить безпосередньо між блоками замість повернення до диспетчера.</translation>
@@ -8246,6 +8493,16 @@ Would you like to import one now?</source>
         <source>Always copies through the shadow texture. Will reduce performance.</source>
         <comment>settings_summary_disable_texture_copy_to_self</comment>
         <translation>Завжди виконує копіювання через тіньову текстуру. Знижує продуктивність.</translation>
+    </message>
+    <message>
+        <source>Apply Patches Without Restart</source>
+        <comment>settings_apply_patches_without_restart</comment>
+        <translation>Застосовувати патчі без перезапуску</translation>
+    </message>
+    <message>
+        <source>Enables and disables patches that require a restart immediately. Intended for testing patches, and may crash games. Patches that need more memory than the system started with will still wait for a restart.</source>
+        <comment>settings_summary_apply_patches_without_restart</comment>
+        <translation>Негайно вмикає й вимикає патчі, які зазвичай потребують перезапуску гри. Цей параметр призначений для тестування патчів і може спричинити аварійне завершення гри. Патчі, яким потрібно більше пам’яті, ніж було виділено під час запуску гри, усе одно застосуються лише після її перезапуску.</translation>
     </message>
     <message>
         <source>Uses perspective-correct interpolation for colors, which can improve visuals in some games.</source>
@@ -8691,11 +8948,6 @@ Would you like to import one now?</source>
         <source>Time Stretching</source>
         <comment>settings_category_time_stretching</comment>
         <translation>Розтягування часу</translation>
-    </message>
-    <message>
-        <source>None</source>
-        <comment>controller_type_none</comment>
-        <translation>Немає</translation>
     </message>
     <message>
         <source>Fast Forward</source>
@@ -9773,6 +10025,10 @@ Your dump may be corrupted, or the physical disc is scratched.</source>
     <message>
         <source>Screenshot Size:</source>
         <translation>Розмір знімка:</translation>
+    </message>
+    <message>
+        <source>Screenshot Format:</source>
+        <translation>Формат знімків екрана:</translation>
     </message>
     <message>
         <source>Quality:</source>
@@ -12904,42 +13160,6 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>1 кадр</translation>
     </message>
     <message>
-        <source>2 Frames</source>
-        <translation>2 кадри</translation>
-    </message>
-    <message>
-        <source>3 Frames</source>
-        <translation>3 кадри</translation>
-    </message>
-    <message>
-        <source>4 Frames</source>
-        <translation>4 кадри</translation>
-    </message>
-    <message>
-        <source>5 Frames</source>
-        <translation>5 кадрів</translation>
-    </message>
-    <message>
-        <source>6 Frames</source>
-        <translation>6 кадрів</translation>
-    </message>
-    <message>
-        <source>7 Frames</source>
-        <translation>7 кадрів</translation>
-    </message>
-    <message>
-        <source>8 Frames</source>
-        <translation>8 кадрів</translation>
-    </message>
-    <message>
-        <source>9 Frames</source>
-        <translation>9 кадрів</translation>
-    </message>
-    <message>
-        <source>10 Frames</source>
-        <translation>10 кадрів</translation>
-    </message>
-    <message>
         <source>Enable for Analog Input</source>
         <translation>Увімкнути для аналогового введення</translation>
     </message>
@@ -12986,6 +13206,10 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     <message>
         <source>100% (Normal Speed)</source>
         <translation>100 % (звичайна швидкість)</translation>
+    </message>
+    <message>
+        <source> Frames</source>
+        <translation> кадр.</translation>
     </message>
     <message>
         <source>Runs the game very slightly faster or slower so its frame rate exactly matches your display&apos;s refresh rate. With VSync on, this gives the smoothest motion, but the game may run up to 1% faster than it should. It has no effect if the two rates are too far apart. &lt;strong&gt;Turn this off if you have a GSync/FreeSync display, since the display already changes its refresh rate to match the game.&lt;/strong&gt;</source>
@@ -13186,14 +13410,6 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
 <context>
     <name>FullscreenUI</name>
     <message>
-        <source>1 Frame</source>
-        <translation>1 кадр</translation>
-    </message>
-    <message>
-        <source>10 Frames</source>
-        <translation>10 кадрів</translation>
-    </message>
-    <message>
         <source>10x</source>
         <translation>10x</translation>
     </message>
@@ -13226,64 +13442,32 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>1x</translation>
     </message>
     <message>
-        <source>2 Frames</source>
-        <translation>2 кадри</translation>
-    </message>
-    <message>
         <source>2x</source>
         <translation>2x</translation>
-    </message>
-    <message>
-        <source>3 Frames</source>
-        <translation>3 кадри</translation>
     </message>
     <message>
         <source>3x (for 720p)</source>
         <translation>3x (для 720p)</translation>
     </message>
     <message>
-        <source>4 Frames</source>
-        <translation>4 кадри</translation>
-    </message>
-    <message>
         <source>4x</source>
         <translation>4x</translation>
-    </message>
-    <message>
-        <source>5 Frames</source>
-        <translation>5 кадрів</translation>
     </message>
     <message>
         <source>5x (for 1080p)</source>
         <translation>5x (для 1080p)</translation>
     </message>
     <message>
-        <source>6 Frames</source>
-        <translation>6 кадрів</translation>
-    </message>
-    <message>
         <source>6x (for 1440p)</source>
         <translation>6x (для 1440p)</translation>
-    </message>
-    <message>
-        <source>7 Frames</source>
-        <translation>7 кадрів</translation>
     </message>
     <message>
         <source>7x</source>
         <translation>7x</translation>
     </message>
     <message>
-        <source>8 Frames</source>
-        <translation>8 кадрів</translation>
-    </message>
-    <message>
         <source>8x</source>
         <translation>8x</translation>
-    </message>
-    <message>
-        <source>9 Frames</source>
-        <translation>9 кадрів</translation>
     </message>
     <message>
         <source>9x (for 4K)</source>
@@ -13478,6 +13662,10 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>Застосування патчів для образів</translation>
     </message>
     <message>
+        <source>Apply Patches Without Restart</source>
+        <translation>Застосовувати патчі без перезапуску</translation>
+    </message>
+    <message>
         <source>Are you sure you want to clear all mappings for this controller?
 
 You cannot undo this action.</source>
@@ -13534,6 +13722,10 @@ You cannot undo this action.</source>
         <translation>Авто-визначення</translation>
     </message>
     <message>
+        <source>Auto-Enable Patches</source>
+        <translation>Автоматично вмикати патчі</translation>
+    </message>
+    <message>
         <source>Automatic</source>
         <translation>Автоматично</translation>
     </message>
@@ -13560,6 +13752,10 @@ You cannot undo this action.</source>
     <message>
         <source>Automatically applies patches to disc images when they are present, currently only PPF is supported.</source>
         <translation>Автоматично застосовувати виправлення до образів дисків, якщо вони є, в даний час підтримується тільки PPF.</translation>
+    </message>
+    <message>
+        <source>Automatically enables game patches made for enhancements such as PGXP and widescreen rendering, when available and the enhancement is in use.</source>
+        <translation>Автоматично вмикає патчі гри для вдосконалень на кшталт PGXP і широкоформатного рендерингу, якщо є відповідний патч і вдосконалення використовується.</translation>
     </message>
     <message>
         <source>Automatically resizes the window to match the internal resolution.</source>
@@ -14142,6 +14338,10 @@ You cannot undo this action.</source>
         <translation>DuckStation може автоматично завантажувати обкладинки для ігор, які наразі не мають встановленої обкладинки. Ми не розміщуємо зображення обкладинок, користувач повинен сам надати джерело для зображень.</translation>
     </message>
     <message>
+        <source>Emulates the console GPU&apos;s texture cache in the software renderer. Fixes games which sample the framebuffer while drawing to it, but reduces performance.</source>
+        <translation>Емулює кеш текстур графічного процесора консолі в програмному рендерері. Усуває проблеми в іграх, які зчитують дані з буфера кадру, водночас малюючи в ньому, але знижує швидкодію.</translation>
+    </message>
+    <message>
         <source>Emulation Settings</source>
         <translation>Налаштування емуляції</translation>
     </message>
@@ -14244,6 +14444,10 @@ You cannot undo this action.</source>
     <message>
         <source>Enable/Disable the Player LED on DualSense controllers.</source>
         <translation>Увімкнути/вимкнути світлодіодний індикатор гравця на контролерах DualSense.</translation>
+    </message>
+    <message>
+        <source>Enables and disables patches that require a restart immediately. Intended for testing patches, and may crash games. Patches that need more memory than the system started with will still wait for a restart.</source>
+        <translation>Негайно вмикає й вимикає патчі, які зазвичай потребують перезапуску гри. Цей параметр призначений для тестування патчів і може спричинити аварійне завершення гри. Патчі, яким потрібно більше пам’яті, ніж було виділено під час запуску гри, усе одно застосуються лише після її перезапуску.</translation>
     </message>
     <message>
         <source>Enables animation for on-screen messages when they appear and disappear.</source>
@@ -14956,6 +15160,10 @@ Please check your username and password, and try again.</source>
         <translation>Відображає гру, в яку ви граєте, як частину вашого профілю в Discord.</translation>
     </message>
     <message>
+        <source>Shows the history of frame rendering times as a graph in the top-right corner of the display.</source>
+        <translation>Показує історію часу рендерингу кадрів у вигляді графіка у верхньому правому куті екрана.</translation>
+    </message>
+    <message>
         <source>Shows the host&apos;s CPU usage of each system thread in the top-right corner of the display.</source>
         <translation>Відображає завантаження процесора хоста кожним системним потоком у верхньому правому кутку екрана.</translation>
     </message>
@@ -14974,6 +15182,10 @@ Please check your username and password, and try again.</source>
     <message>
         <source>Smooths out the blockiness of magnified textures on 2D objects.</source>
         <translation>Згладжує блочність збільшених текстур на 2D-об&apos;єктах.</translation>
+    </message>
+    <message>
+        <source>Software Renderer Texture Cache</source>
+        <translation>Кеш текстур програмного рендерера</translation>
     </message>
     <message>
         <source>Sort Alphabetically</source>
@@ -16864,10 +17076,6 @@ Do you want to delete the save state and boot the game anyway?</source>
         <translation>Показати індикатори стану</translation>
     </message>
     <message>
-        <source>Shows a visual history of frame times in the upper-left corner of the display.</source>
-        <translation>Відображає візуальну історію часу кадрів у верхньому лівому кутку екрана.</translation>
-    </message>
-    <message>
         <source>Shows enhancement settings in the bottom-right corner of the screen.</source>
         <translation>Відображає параметри покращення в нижньому правому куті екрана.</translation>
     </message>
@@ -17418,6 +17626,15 @@ Do you want to {0} anyway?</source>
         </translation>
     </message>
     <message numerus="yes">
+        <source>%n Frames</source>
+        <comment>Runahead frame count</comment>
+        <translation>
+            <numerusform>%n кадр</numerusform>
+            <numerusform>%n кадри</numerusform>
+            <numerusform>%n кадрів</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
         <source>%n button(s)</source>
         <translation>
             <numerusform>%n кнопка</numerusform>
@@ -17835,6 +18052,10 @@ Do you want to enable cheats now?</source>
         <translation>Для цієї гри немає чітів.</translation>
     </message>
     <message>
+        <source>No matching cheats found. Clear the search box to show all cheats.</source>
+        <translation>Не знайдено чітів, що відповідають запиту. Очистьте поле пошуку, щоб показати всі чіти.</translation>
+    </message>
+    <message>
         <source>PCSXR Cheat Files (*.cht);;All Files (*.*)</source>
         <translation>Файли читів PCSXR (*.cht);;Усі файли (*.*)</translation>
     </message>
@@ -18169,6 +18390,11 @@ Are you sure you want to continue?</source>
         <translation>Скидати SPU під час запуску гри</translation>
     </message>
     <message>
+        <source>Force Software Texture Cache</source>
+        <comment>GameDatabase::Trait</comment>
+        <translation>Примусово використовувати кеш текстур програмного рендерера</translation>
+    </message>
+    <message>
         <source>Fast forward memory card access disabled.</source>
         <translation>Прискорений доступ до картки пам&apos;яті вимкнено.</translation>
     </message>
@@ -18229,8 +18455,34 @@ Are you sure you want to continue?</source>
         <translation>Редакція: {}</translation>
     </message>
     <message>
-        <source>No known dump found that matches this hash.</source>
-        <translation>Не знайдено відомого дампа, що відповідає цьому хешу.</translation>
+        <source>Data track mismatch, the image may be modified or damaged.</source>
+        <translation>Доріжка даних не збігається. Можливо, образ змінено або пошкоджено.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Data track matches, %n audio tracks have the wrong length</source>
+        <comment>Image verification</comment>
+        <translation>
+            <numerusform>Доріжка даних збігається, %n звукова доріжка має неправильну довжину</numerusform>
+            <numerusform>Доріжка даних збігається, %n звукові доріжки мають неправильну довжину</numerusform>
+            <numerusform>Доріжка даних збігається, %n звукових доріжок мають неправильну довжину</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Data track matches, %n audio tracks differ (usually harmless)</source>
+        <comment>Image verification</comment>
+        <translation>
+            <numerusform>Доріжка даних збігається, %n звукова доріжка відрізняється (зазвичай це не впливає на гру)</numerusform>
+            <numerusform>Доріжка даних збігається, %n звукові доріжки відрізняються (зазвичай це не впливає на гру)</numerusform>
+            <numerusform>Доріжка даних збігається, %n звукових доріжок відрізняються (зазвичай це не впливає на гру)</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>All tracks match a known dump</source>
+        <translation>Усі доріжки збігаються з відомим образом диска</translation>
+    </message>
+    <message>
+        <source>Data track does not match any known dump, the image may be modified or damaged.</source>
+        <translation>Доріжка даних не збігається з жодним відомим образом диска. Можливо, образ змінено або пошкоджено.</translation>
     </message>
     <message>
         <source>Serial Mismatch: Disc {} vs Hash {}</source>
@@ -18850,6 +19102,22 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>Коли цей параметр увімкнено, голоси SPU запускаються й зупиняються негайно. Це може усунути зникнення звуків під час розгону.</translation>
     </message>
     <message>
+        <source>Draws Oversized Polygons</source>
+        <translation>Малює завеликі полігони</translation>
+    </message>
+    <message>
+        <source>Draws polygons which are too large for the console&apos;s GPU when enabled, which can fill in missing walls or floors near the camera.</source>
+        <translation>Якщо ввімкнено, малює полігони, завеликі для графічного процесора консолі. Це може відновити відсутні стіни або підлогу поблизу камери.</translation>
+    </message>
+    <message>
+        <source>Enables CD-ROM Read Speedup</source>
+        <translation>Вмикає прискорене читання CD-ROM</translation>
+    </message>
+    <message>
+        <source>Uses maximum CD-ROM read speedup when enabled, unless you have selected a specific speed.</source>
+        <translation>Коли параметр увімкнено, читання CD-ROM прискорюється до максимуму, якщо ви не вибрали іншу швидкість.</translation>
+    </message>
+    <message>
         <source>Only one of these patches can be enabled at a time. Enabling this patch disables the others.</source>
         <translation>Одночасно можна ввімкнути лише один із цих патчів. Увімкнення цього патча вимикає решту.</translation>
     </message>
@@ -19138,6 +19406,14 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <source>Game ID: %1</source>
         <translation>Ідентифікатор гри: %1</translation>
+    </message>
+    <message>
+        <source>This track could not be checked, because the first track does not match a known dump.</source>
+        <translation>Цю доріжку не вдалося перевірити, бо перша не збігається з жодним відомим образом диска.</translation>
+    </message>
+    <message>
+        <source>This audio track does not match the known dump. This is common, and usually caused by the disc drive&apos;s read offset when the disc was dumped. It is unlikely to affect gameplay, but a bad dump cannot be ruled out.</source>
+        <translation>Ця звукова доріжка не збігається з відомим образом диска. Це поширене явище, зазвичай спричинене зміщенням читання привода під час створення образу. Це навряд чи вплине на гру, але не можна виключити помилку в образі.</translation>
     </message>
     <message>
         <source>Search on redump.info</source>
@@ -19507,6 +19783,10 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>Виведення посеред кадру</translation>
     </message>
     <message>
+        <source>Software Renderer Texture Cache</source>
+        <translation>Кеш текстур програмного рендерера</translation>
+    </message>
+    <message>
         <source>Reset Geometry Tolerance</source>
         <translation>Скинути допуск геометрії</translation>
     </message>
@@ -19721,6 +20001,10 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <source>Checked</source>
         <translation>Позначено</translation>
+    </message>
+    <message>
+        <source>Emulates the console GPU&apos;s texture cache in the software renderer. Fixes games which sample the framebuffer while drawing to it, but reduces performance.</source>
+        <translation>Емулює кеш текстур графічного процесора консолі в програмному рендерері. Усуває проблеми в іграх, які зчитують дані з буфера кадру, водночас малюючи в ньому, але знижує швидкодію.</translation>
     </message>
     <message>
         <source>Samples 16-bit direct-color textures at native resolution when upscaling. This can fix filtering of FMVs/backgrounds in some games, but may reduce the quality of render-to-texture effects.</source>
@@ -23884,6 +24168,30 @@ Error: {1}</source>
         </translation>
     </message>
     <message>
+        <source>New Card...</source>
+        <translation>Нова картка...</translation>
+    </message>
+    <message>
+        <source>Edit Card...</source>
+        <translation>Редагувати картку...</translation>
+    </message>
+    <message>
+        <source>Reset to Default</source>
+        <translation>Відновити типове значення</translation>
+    </message>
+    <message>
+        <source>Select path to new memory card image</source>
+        <translation>Виберіть шлях до нового образу картки пам’яті</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Помилка</translation>
+    </message>
+    <message>
+        <source>Failed to create memory card &apos;%1&apos;: %2</source>
+        <translation>Не вдалося створити картку пам'яті '%1': %2</translation>
+    </message>
+    <message>
         <source>Checked</source>
         <translation>Позначено</translation>
     </message>
@@ -24568,16 +24876,91 @@ Error: {1}</source>
         <translation>Зміщення вібрації великого вібромотора</translation>
     </message>
     <message>
-        <source>Sets the bias value for the large vibration motor. If vibration in some games is too weak or not functioning, try increasing this value. Negative values will decrease the intensity of vibration.</source>
-        <translation>Встановлює значення зміщення для великого вібромотора. Якщо вібрація в деяких іграх занадто слабка або не працює, спробуйте збільшити це значення. Негативні значення зменшують інтенсивність вібрації.</translation>
-    </message>
-    <message>
         <source>Small Motor Vibration Bias</source>
         <translation>Зміщення вібрації малого вібромотора</translation>
     </message>
+</context>
+<context>
+    <name>NeGconRumble</name>
+    <message>
+        <source>Disable Simultaneous Opposing Cardinal Directions</source>
+        <translation>Вимкнути одночасні протилежні напрямки</translation>
+    </message>
+    <message>
+        <source>Prevents concurrent left/right or up/down inputs from being presented to the game.</source>
+        <translation>Запобігає одночасному передаванню грі натискань ліворуч/праворуч або вгору/вниз.</translation>
+    </message>
+    <message>
+        <source>Sets deadzone for steering axis.</source>
+        <translation>Встановлює мертву зону для осі рульового керування.</translation>
+    </message>
+    <message>
+        <source>Sets saturation for steering axis.</source>
+        <translation>Встановлює насиченість для осі рульового керування.</translation>
+    </message>
+    <message>
+        <source>Sets linearity for steering axis.</source>
+        <translation>Встановлює лінійність для осі рульового керування.</translation>
+    </message>
+    <message>
+        <source>Sets scaling for steering axis.</source>
+        <translation>Встановлює масштабування для осі рульового керування.</translation>
+    </message>
+    <message>
+        <source>Sets deadzone for button I.</source>
+        <translation>Встановлює мертву зону кнопки I.</translation>
+    </message>
+    <message>
+        <source>Sets saturation for button I.</source>
+        <translation>Встановлює насиченість кнопки I.</translation>
+    </message>
+    <message>
+        <source>Sets linearity for button I.</source>
+        <translation>Встановлює лінійність кнопки I.</translation>
+    </message>
+    <message>
+        <source>Sets scaling for button I.</source>
+        <translation>Встановлює масштабування кнопки I.</translation>
+    </message>
+    <message>
+        <source>Sets deadzone for button II.</source>
+        <translation>Встановлює мертву зону кнопки II.</translation>
+    </message>
+    <message>
+        <source>Sets saturation for button II.</source>
+        <translation>Встановлює насиченість кнопки II.</translation>
+    </message>
+    <message>
+        <source>Sets linearity for button II.</source>
+        <translation>Встановлює лінійність кнопки II.</translation>
+    </message>
+    <message>
+        <source>Sets scaling for button II.</source>
+        <translation>Встановлює масштабування кнопки II.</translation>
+    </message>
+    <message>
+        <source>Sets deadzone for left trigger.</source>
+        <translation>Встановлює мертву зону лівого курка.</translation>
+    </message>
+    <message>
+        <source>Sets saturation for left trigger.</source>
+        <translation>Встановлює насиченість лівого курка.</translation>
+    </message>
+    <message>
+        <source>Sets linearity for left trigger.</source>
+        <translation>Встановлює лінійність лівого курка.</translation>
+    </message>
+    <message>
+        <source>Sets scaling for left trigger.</source>
+        <translation>Встановлює масштабування лівого курка.</translation>
+    </message>
+    <message>
+        <source>Sets the bias value for the large vibration motor. If vibration in some games is too weak or not functioning, try increasing this value. Negative values will decrease the intensity of vibration.</source>
+        <translation>Встановлює зміщення вібрації великого вібромотора. Якщо в деяких іграх вібрація надто слабка або відсутня, спробуйте збільшити це значення. Від’ємні значення зменшують інтенсивність вібрації.</translation>
+    </message>
     <message>
         <source>Sets the bias value for the small vibration motor. If vibration in some games is too weak or not functioning, try increasing this value. Negative values will decrease the intensity of vibration.</source>
-        <translation>Встановлює значення зміщення для малого вібромотора. Якщо вібрація в деяких іграх занадто слабка або не працює, спробуйте збільшити це значення. Негативні значення зменшують інтенсивність вібрації.</translation>
+        <translation>Встановлює зміщення вібрації малого вібромотора. Якщо в деяких іграх вібрація надто слабка або відсутня, спробуйте збільшити це значення. Від’ємні значення зменшують інтенсивність вібрації.</translation>
     </message>
 </context>
 <context>
@@ -25534,9 +25917,9 @@ This will likely prevent DuckStation from working correctly. You should modify y
         <translation>Більше не питати</translation>
     </message>
     <message>
-        <source>Failed to create launcher shortcut shortcut:
+        <source>Failed to create launcher shortcut:
 %1</source>
-        <translation>Не вдалося створити ярлик запуску:
+        <translation>Не вдалося створити ярлик для запуску DuckStation:
 %1</translation>
     </message>
     <message>
@@ -25639,6 +26022,12 @@ Would you like to update the shortcut to point to the current location?</source>
     <message>
         <source>Could not read %1.</source>
         <translation>Не вдалося прочитати %1.</translation>
+    </message>
+    <message>
+        <source>%1 already exists.
+Do you want to replace it?</source>
+        <translation>%1 уже існує.
+Замінити файл?</translation>
     </message>
 </context>
 <context>
@@ -28298,6 +28687,10 @@ Using current CD image, this may result in instability.</source>
         <translation>Освітлення вершин увімкнено.</translation>
     </message>
     <message>
+        <source>Drawing of oversized polygons disabled.</source>
+        <translation>Малювання завеликих полігонів вимкнено.</translation>
+    </message>
+    <message>
         <source>Downsampling disabled.</source>
         <translation>Зниження роздільної здатності вимкнено.</translation>
     </message>
@@ -28320,6 +28713,10 @@ Using current CD image, this may result in instability.</source>
     <message>
         <source>Texture modulation cropping disabled.</source>
         <translation>Обрізання модуляції текстур вимкнено.</translation>
+    </message>
+    <message>
+        <source>Software renderer texture cache disabled.</source>
+        <translation>Кеш текстур програмного рендерера вимкнено.</translation>
     </message>
     <message>
         <source>GPU texture cache disabled.</source>

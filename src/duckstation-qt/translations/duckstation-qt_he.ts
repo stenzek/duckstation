@@ -1103,6 +1103,14 @@ This session will start in offline mode.</source>
         <translation> סקטורים</translation>
     </message>
     <message>
+        <source>UI Scale:</source>
+        <translation>קנה המידה של הממשק:</translation>
+    </message>
+    <message>
+        <source>Reset UI Scale</source>
+        <translation>איפוס קנה המידה של הממשק</translation>
+    </message>
+    <message>
         <source>Emulation Settings</source>
         <translation>הגדרות אמולציה</translation>
     </message>
@@ -1117,6 +1125,10 @@ This session will start in offline mode.</source>
     <message>
         <source>SPU Immediate Key On/Off</source>
         <translation>הפעלה וכיבוי מיידיים של ערוצי הקול ב־SPU</translation>
+    </message>
+    <message>
+        <source>Apply Patches Without Restart</source>
+        <translation>החלת תיקונים בלי להפעיל מחדש את המשחק</translation>
     </message>
     <message>
         <source>Physical Disc Readahead:</source>
@@ -1246,12 +1258,28 @@ This session will start in offline mode.</source>
         <translation>מסומן</translation>
     </message>
     <message>
+        <source>Enables and disables patches that require a restart immediately. Intended for testing patches, and may crash games. Patches that need more memory than the system started with will still wait for a restart.</source>
+        <translation>מפעיל ומשבית מיד תיקונים שבדרך כלל דורשים הפעלה מחדש של המשחק. מיועד לבדיקת תיקונים ועלול לגרום למשחקים לקרוס. תיקונים שדורשים יותר זיכרון משהוקצה בתחילת המשחק עדיין יוחלו רק לאחר הפעלתו מחדש.</translation>
+    </message>
+    <message>
         <source>Starts and stops voices as soon as the game requests it, instead of on the next audio sample. Can fix missing or stuck sounds when overclocking, but may break sound in other games.</source>
         <translation>מפעיל ומפסיק ערוצי קול ברגע שהמשחק מבקש זאת, בלי להמתין לדגימת השמע הבאה. הדבר עשוי לתקן צלילים חסרים או צלילים שאינם נפסקים בעת המהרה, אך עלול לגרום לבעיות שמע במשחקים אחרים.</translation>
     </message>
     <message>
         <source>Allows booting libcrypt-protected games without the required subchannel data, such as an SBI file. These games will not run correctly.</source>
         <translation>מאפשר להפעיל משחקים המוגנים באמצעות libcrypt גם ללא נתוני ערוץ המשנה הנדרשים, כגון אלה שבקובץ SBI. משחקים אלה לא יפעלו כהלכה.</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>ברירת מחדל</translation>
+    </message>
+    <message>
+        <source>UI Scale</source>
+        <translation>קנה המידה של הממשק</translation>
+    </message>
+    <message>
+        <source>Changes the size of the interface, on top of the scaling already applied by your system.</source>
+        <translation>משנה את גודל הממשק בנוסף לשינוי קנה המידה שכבר מוחל במערכת.</translation>
     </message>
     <message>
         <source>Sets the speed of the host drive when using physical discs. Higher speeds can reduce stutter, but make the drive louder. Set to &quot;Don&apos;t Change&quot; to leave the drive at its own speed. Not all drives support this.</source>
@@ -2231,11 +2259,6 @@ These files are deleted if DuckStation is uninstalled.</source>
         <translation>בקרת השהיה</translation>
     </message>
     <message>
-        <source>Configuration</source>
-        <comment>settings_category_audio_configuration</comment>
-        <translation>תצורה</translation>
-    </message>
-    <message>
         <source>Volume Control</source>
         <comment>settings_category_audio_volume</comment>
         <translation>בקרת עוצמת שמע</translation>
@@ -2254,11 +2277,6 @@ These files are deleted if DuckStation is uninstalled.</source>
         <source>Debug Settings</source>
         <comment>settings_category_debug</comment>
         <translation>הגדרות ניפוי שגיאות</translation>
-    </message>
-    <message>
-        <source>On-Screen Display</source>
-        <comment>settings_category_osd</comment>
-        <translation>תצוגה על המסך</translation>
     </message>
     <message>
         <source>Speed Control</source>
@@ -2289,11 +2307,6 @@ These files are deleted if DuckStation is uninstalled.</source>
         <source>Notifications</source>
         <comment>settings_category_achievement_notifications</comment>
         <translation>התראות</translation>
-    </message>
-    <message>
-        <source>Overlays</source>
-        <comment>settings_category_achievement_overlays</comment>
-        <translation>שכבות־על</translation>
     </message>
     <message>
         <source>Touchscreen Controller Opacity</source>
@@ -2889,11 +2902,6 @@ These files are deleted if DuckStation is uninstalled.</source>
         <translation>חזרה לאחור</translation>
     </message>
     <message>
-        <source>Save States</source>
-        <comment>settings_category_save_states</comment>
-        <translation>מצבי שמירה</translation>
-    </message>
-    <message>
         <source>Enable Rewinding</source>
         <comment>settings_rewind_enable</comment>
         <translation>הפעלת חזרה לאחור</translation>
@@ -3297,16 +3305,6 @@ These files are deleted if DuckStation is uninstalled.</source>
         <translation>ברוכים הבאים ל־DuckStation!</translation>
     </message>
     <message>
-        <source>Please choose a theme and language, then tap Next to get started.</source>
-        <comment>setup_wizard_welcome_second_paragraph</comment>
-        <translation>יש לבחור ערכת נושא ושפה, ואז להקיש על הבא כדי להתחיל.</translation>
-    </message>
-    <message>
-        <source>Connect a controller and use automatic mapping for either player. Detailed bindings can be changed later in Input Settings.</source>
-        <comment>setup_wizard_input_setup_message</comment>
-        <translation>יש לחבר בקר ולהשתמש במיפוי אוטומטי עבור אחד השחקנים. ניתן לשנות מיפויים מפורטים מאוחר יותר בהגדרות הקלט.</translation>
-    </message>
-    <message>
         <source>Mapped Device</source>
         <comment>setup_wizard_mapped_device</comment>
         <translation>התקן ממופה</translation>
@@ -3339,11 +3337,6 @@ Are you sure you wish to continue without selecting a BIOS image?</source>
         <translation>לא נמצאו קובצי דמות BIOS. DuckStation לא יוכל להפעיל משחקים ללא קובץ דמות BIOS.
 
 האם להמשיך בלי לבחור קובץ דמות BIOS?</translation>
-    </message>
-    <message>
-        <source>View Selection</source>
-        <comment>setup_wizard_view_title</comment>
-        <translation>בחירת תצוגה</translation>
     </message>
     <message>
         <source>List View</source>
@@ -3403,11 +3396,6 @@ Are you sure you wish to continue without selecting a BIOS image?</source>
         <source>Hides touch controls after the specified time. A delay of zero will not hide the controls.</source>
         <comment>settings_summary_touchscreen_auto_hide_time</comment>
         <translation>מסתיר את פקדי המגע לאחר הזמן שצוין. השהיה של אפס לא תסתיר את הפקדים.</translation>
-    </message>
-    <message>
-        <source>Advanced Settings</source>
-        <comment>settings_advanced</comment>
-        <translation>הגדרות מתקדמות</translation>
     </message>
     <message>
         <source>Disable All</source>
@@ -3552,6 +3540,21 @@ Your touchscreen controller layout was also converted, but the new controller is
         <source>Stops games from timing out while waiting for vertical blank when overclocking.</source>
         <comment>settings_summary_idle_timeout_scale</comment>
         <translation>מונע ממשחקים לחרוג מזמן ההמתנה למרווח הריקון האנכי בעת האצת השעון.</translation>
+    </message>
+    <message>
+        <source>Keeps BIOS images where file managers can access them.</source>
+        <comment>bios_use_local_storage_summary</comment>
+        <translation>שומר את קובצי הדמות של ה־BIOS במיקום נגיש למנהלי קבצים.</translation>
+    </message>
+    <message>
+        <source>BIOS Folder Location</source>
+        <comment>bios_folder_location</comment>
+        <translation>מיקום תיקיית ה־BIOS</translation>
+    </message>
+    <message>
+        <source>Use 4:3 For FMVs</source>
+        <comment>settings_force_4_3_for_24_bit</comment>
+        <translation>שימוש ביחס 4:3 בסרטוני מעבר</translation>
     </message>
     <message>
         <source>Enable Recompiler Idle Loop Fast Forward</source>
@@ -4129,6 +4132,16 @@ Your touchscreen controller layout was also converted, but the new controller is
         <translation>משתמש בתהליכון שני לציור הגרפיקה. מספק שיפור משמעותי במהירות ובטוח לשימוש.</translation>
     </message>
     <message>
+        <source>Software Renderer Texture Cache</source>
+        <comment>settings_sw_texture_cache</comment>
+        <translation>מטמון טקסטורות למרנדר התוכנה</translation>
+    </message>
+    <message>
+        <source>Emulates the console GPU&apos;s texture cache in the software renderer. Fixes games which sample the framebuffer while drawing to it, but reduces performance.</source>
+        <comment>settings_summary_sw_texture_cache</comment>
+        <translation>מרנדר התוכנה מדמה את מטמון הטקסטורות של המעבד הגרפי בקונסולה. הדבר פותר בעיות במשחקים שקוראים ממאגר התמונה תוך כדי ציור לאותו מאגר, אך מפחית את הביצועים.</translation>
+    </message>
+    <message>
         <source>OSD Theme</source>
         <comment>settings_fullscreen_ui_theme</comment>
         <translation>ערכת נושא לתצוגה על המסך</translation>
@@ -4234,6 +4247,11 @@ Your touchscreen controller layout was also converted, but the new controller is
         <translation>האם למחוק את %s? לא ניתן לבטל פעולה זו.</translation>
     </message>
     <message>
+        <source>Audio Output</source>
+        <comment>settings_category_audio_configuration</comment>
+        <translation>פלט שמע</translation>
+    </message>
+    <message>
         <source>Surround Decoding</source>
         <comment>settings_category_audio_surround</comment>
         <translation>פענוח צליל היקפי</translation>
@@ -4279,6 +4297,26 @@ Your touchscreen controller layout was also converted, but the new controller is
         <translation>מציג את הכותרת של כל משחק מתחת לתמונת העטיפה שלו בתצוגת הרשת.</translation>
     </message>
     <message>
+        <source>Grid Columns (Portrait)</source>
+        <comment>settings_grid_columns_portrait</comment>
+        <translation>עמודות ברשת (לאורך)</translation>
+    </message>
+    <message>
+        <source>Sets how many covers fit across the grid view in portrait. Pinching the grid also changes this.</source>
+        <comment>settings_summary_grid_columns_portrait</comment>
+        <translation>קובע כמה עטיפות יוצגו בכל שורה ברשת במצב לאורך. ניתן לשנות את הכמות גם בתנועת צביטה על הרשת.</translation>
+    </message>
+    <message>
+        <source>Grid Columns (Landscape)</source>
+        <comment>settings_grid_columns_landscape</comment>
+        <translation>עמודות ברשת (לרוחב)</translation>
+    </message>
+    <message>
+        <source>Sets how many covers fit across the grid view in landscape. Pinching the grid also changes this.</source>
+        <comment>settings_summary_grid_columns_landscape</comment>
+        <translation>קובע כמה עטיפות יוצגו בכל שורה ברשת במצב לרוחב. ניתן לשנות את הכמות גם בתנועת צביטה על הרשת.</translation>
+    </message>
+    <message>
         <source>Show Start File Button</source>
         <comment>settings_show_start_file_button</comment>
         <translation>הצגת הכפתור „הפעלת קובץ”</translation>
@@ -4304,6 +4342,16 @@ Your touchscreen controller layout was also converted, but the new controller is
         <translation>רינדור בסיסי</translation>
     </message>
     <message>
+        <source>More Settings</source>
+        <comment>settings_category_more_settings</comment>
+        <translation>הגדרות נוספות</translation>
+    </message>
+    <message>
+        <source>Filtering &amp; Scaling</source>
+        <comment>settings_category_graphics_filtering</comment>
+        <translation>סינון ושינוי קנה מידה</translation>
+    </message>
+    <message>
         <source>Advanced Rendering</source>
         <comment>settings_category_graphics_advanced_rendering</comment>
         <translation>רינדור מתקדם</translation>
@@ -4312,6 +4360,11 @@ Your touchscreen controller layout was also converted, but the new controller is
         <source>Graphics Settings</source>
         <comment>settings_category_graphics_settings</comment>
         <translation>הגדרות גרפיקה</translation>
+    </message>
+    <message>
+        <source>Indicators</source>
+        <comment>settings_category_achievement_overlays</comment>
+        <translation>מחוונים</translation>
     </message>
     <message>
         <source>From Game List</source>
@@ -4838,6 +4891,11 @@ Your touchscreen controller layout was also converted, but the new controller is
         <translation>הפעלה או השבתה של רינדור תוכנה</translation>
     </message>
     <message>
+        <source>Toggle On-Screen Display</source>
+        <comment>emulation_menu_toggle_osd</comment>
+        <translation>הצגה או הסתרה של התצוגה על המסך</translation>
+    </message>
+    <message>
         <source>Change Disc</source>
         <comment>emulation_menu_change_media</comment>
         <translation>החלף דיסק</translation>
@@ -4871,6 +4929,16 @@ Your touchscreen controller layout was also converted, but the new controller is
         <source>Controller Settings</source>
         <comment>emulation_menu_input_settings</comment>
         <translation>הגדרות בקר משחק</translation>
+    </message>
+    <message>
+        <source>Press to show or hide, hold to move</source>
+        <comment>emulation_menu_edit_hint_gamepad</comment>
+        <translation>לחיצה מציגה או מסתירה, לחיצה ממושכת מאפשרת להזיז</translation>
+    </message>
+    <message>
+        <source>Save State Options</source>
+        <comment>settings_category_save_states</comment>
+        <translation>אפשרויות מצבי שמירה</translation>
     </message>
     <message>
         <source>Saves state periodically so you can rewind any mistakes while playing.</source>
@@ -5396,6 +5464,16 @@ Your touchscreen controller layout was also converted, but the new controller is
         <translation>העתקת הגדרות עיבוד לאחר רינדור</translation>
     </message>
     <message>
+        <source>Skip</source>
+        <comment>setup_wizard_skip</comment>
+        <translation>דילוג</translation>
+    </message>
+    <message>
+        <source>%1$d of %2$d</source>
+        <comment>setup_wizard_page_format</comment>
+        <translation>%1$d מתוך %2$d</translation>
+    </message>
+    <message>
         <source>Just a few setup steps are necessary before you can run games.</source>
         <comment>setup_wizard_welcome_first_paragraph</comment>
         <translation>נדרשים רק כמה שלבי הגדרה לפני שתוכל להפעיל משחקים.</translation>
@@ -5404,11 +5482,6 @@ Your touchscreen controller layout was also converted, but the new controller is
         <source>Game Folders</source>
         <comment>setup_wizard_game_folders_title</comment>
         <translation>תיקיות משחקים</translation>
-    </message>
-    <message>
-        <source>DuckStation will automatically detect games in the folders you specify here. You should add at least one folder to scan. Please do not add the top of your storage volume, otherwise scanning will take a very long time.</source>
-        <comment>setup_wizard_game_folders_message</comment>
-        <translation>DuckStation יזהה אוטומטית משחקים בתיקיות שתציין כאן. יש להוסיף לפחות תיקייה אחת לסריקה. אין להוסיף את תיקיית השורש של אמצעי האחסון שלך, אחרת הסריקה תימשך זמן רב מאוד.</translation>
     </message>
     <message>
         <source>Controller Setup</source>
@@ -5431,20 +5504,6 @@ Your touchscreen controller layout was also converted, but the new controller is
         <translation>רשימת המשחקים תהיה ריקה עד שתוסיף תיקייה. האם להמשיך בכל זאת?</translation>
     </message>
     <message>
-        <source>Interface Selection</source>
-        <comment>setup_wizard_interface_title</comment>
-        <translation>בחירת ממשק</translation>
-    </message>
-    <message>
-        <source>Choose the interface DuckStation should show when it starts. Standard Mode is designed for touchscreens, while Big Picture Mode is a fullscreen interface designed for navigation with a controller.
-
-You can change this later with the &quot;Start in Big Picture Mode&quot; option in Interface Settings.</source>
-        <comment>setup_wizard_interface_message</comment>
-        <translation>בחרו את הממשק שיוצג בעת הפעלת DuckStation. מצב רגיל מיועד למסכי מגע, ואילו מצב תמונה גדולה הוא ממשק במסך מלא המיועד לניווט באמצעות בקר.
-
-ניתן לשנות זאת בהמשך באמצעות האפשרות &quot;הפעלה במצב תמונה גדולה&quot; בהגדרות הממשק.</translation>
-    </message>
-    <message>
         <source>Standard Mode</source>
         <comment>setup_wizard_standard_mode</comment>
         <translation>מצב רגיל</translation>
@@ -5458,16 +5517,6 @@ You can change this later with the &quot;Start in Big Picture Mode&quot; option 
         <source>Big Picture Mode is not recommended for phones</source>
         <comment>setup_wizard_big_picture_warning_title</comment>
         <translation>מצב תמונה גדולה אינו מומלץ לטלפונים</translation>
-    </message>
-    <message>
-        <source>It is intended for TVs and handheld gaming devices used with a controller. It currently uses more battery than Standard Mode.</source>
-        <comment>setup_wizard_big_picture_warning_message</comment>
-        <translation>הוא מיועד לטלוויזיות ולמכשירי משחק ניידים שבהם משתמשים עם בקר. נכון לעכשיו, הוא צורך יותר סוללה ממצב רגיל.</translation>
-    </message>
-    <message>
-        <source>Choose how games should be displayed in the main list.</source>
-        <comment>setup_wizard_view_message</comment>
-        <translation>בחר כיצד להציג משחקים ברשימה הראשית.</translation>
     </message>
     <message>
         <source>Alignment (Landscape)</source>
@@ -6028,6 +6077,21 @@ Are you sure you want to continue?</source>
         <translation>מפעיל התאמה של מגבלת זמן ההמתנה במצב סרק</translation>
     </message>
     <message>
+        <source>Enables Immediate Key On/Off</source>
+        <comment>patch_codes_effect_spu_immediate_key_on_off</comment>
+        <translation>מאפשר הפעלה וכיבוי מיידיים של ערוצי קול</translation>
+    </message>
+    <message>
+        <source>Draws Oversized Polygons</source>
+        <comment>patch_codes_effect_oversized_polygons</comment>
+        <translation>מצייר מצולעים גדולים מהמותר</translation>
+    </message>
+    <message>
+        <source>Enables CD-ROM Read Speedup</source>
+        <comment>patch_codes_effect_cdrom_read_speedup</comment>
+        <translation>מפעיל האצת קריאה מתקליטור</translation>
+    </message>
+    <message>
         <source>Restricted in Hardcore Mode</source>
         <comment>patch_codes_effect_hardcore_restricted</comment>
         <translation>מוגבל במצב Hardcore</translation>
@@ -6208,6 +6272,26 @@ Are you sure you want to continue?</source>
         <translation>קורא ובודק את המשחק…</translation>
     </message>
     <message>
+        <source>Audio mismatch, usually harmless</source>
+        <comment>disc_verify_item_audio_mismatch</comment>
+        <translation>אי־התאמה בשמע, בדרך כלל ללא השלכות</translation>
+    </message>
+    <message>
+        <source>Not checked</source>
+        <comment>disc_verify_item_not_checked</comment>
+        <translation>לא נבדק</translation>
+    </message>
+    <message>
+        <source>Some audio tracks do not match the known dump. This is common, and usually caused by the disc drive&apos;s read offset when the disc was dumped. It is unlikely to affect gameplay, but a bad dump cannot be ruled out.</source>
+        <comment>disc_verify_audio_mismatch_description</comment>
+        <translation>חלק מרצועות השמע אינן תואמות לקובץ הדמות המוכר של התקליטור. זה נפוץ ונובע בדרך כלל מהיסט הקריאה בכונן ששימש ליצירת קובץ הדמות. סביר שלא תהיה לכך השפעה על המשחק, אך ייתכן שקובץ הדמות פגום.</translation>
+    </message>
+    <message>
+        <source>The remaining tracks could not be checked, because the first track does not match a known dump.</source>
+        <comment>disc_verify_not_checked_description</comment>
+        <translation>לא ניתן היה לבדוק את שאר הרצועות כי הרצועה הראשונה אינה תואמת לקובץ דמות מוכר של התקליטור.</translation>
+    </message>
+    <message>
         <source>Enable Global Save States</source>
         <comment>settings_enable_global_save_states</comment>
         <translation>הפעלת מצבי שמירה גלובליים</translation>
@@ -6216,6 +6300,11 @@ Are you sure you want to continue?</source>
         <source>Makes the legacy global save state slots available. These slots are independent of the current game.</source>
         <comment>settings_summary_enable_global_save_states</comment>
         <translation>מאפשר שימוש במשבצות מצבי השמירה הגלובליים הישנות. משבצות אלו אינן תלויות במשחק הנוכחי.</translation>
+    </message>
+    <message>
+        <source>RetroAchievements</source>
+        <comment>setup_wizard_achievements_title</comment>
+        <translation>RetroAchievements</translation>
     </message>
     <message>
         <source>Screenshot Size</source>
@@ -6886,9 +6975,113 @@ Multi-track games in bin format require a cuesheet (.cue) to start.</source>
         <translation>עובר אוטומטית לתקליטור הבא במשחק כאשר המשחק עוצר את כונן התקליטורים. אינו פועל בכל המשחקים.</translation>
     </message>
     <message>
+        <source>BIOS Image</source>
+        <comment>setup_wizard_bios_title</comment>
+        <translation>קובץ דמות BIOS</translation>
+    </message>
+    <message>
+        <source>DuckStation requires a PS1 or PS2 BIOS in order to run.
+
+For legal reasons, you must obtain it from an actual console that you own. Use Caetla, Unirom or another utility to create an image of your console&apos;s BIOS, then install it here.</source>
+        <comment>setup_wizard_bios_message</comment>
+        <translation>להפעלת DuckStation נדרש BIOS של PS1 או PS2.
+
+מסיבות משפטיות, יש לחלץ אותו מקונסולה פיזית שבבעלותך. יש ליצור קובץ דמות מה־BIOS של הקונסולה באמצעות Caetla, Unirom או כלי אחר, ולהתקין אותו כאן.</translation>
+    </message>
+    <message>
+        <source>Icons, grid columns and titles</source>
+        <comment>settings_tab_game_list_summary</comment>
+        <translation>סמלים, עמודות ברשת וכותרות</translation>
+    </message>
+    <message>
+        <source>Message Options</source>
+        <comment>settings_tab_message_options</comment>
+        <translation>אפשרויות הודעות</translation>
+    </message>
+    <message>
+        <source>Animation, location and durations</source>
+        <comment>settings_tab_message_options_summary</comment>
+        <translation>הנפשה, מיקום ומשכי תצוגה</translation>
+    </message>
+    <message>
+        <source>Boot, CPU and CD-ROM</source>
+        <comment>settings_tab_console_summary</comment>
+        <translation>אתחול, מעבד ותקליטור</translation>
+    </message>
+    <message>
+        <source>Console Hardware</source>
+        <comment>settings_tab_console_hardware</comment>
+        <translation>חומרת הקונסולה</translation>
+    </message>
+    <message>
+        <source>Region, frame rate, RAM and VRAM</source>
+        <comment>settings_tab_console_hardware_summary</comment>
+        <translation>אזור, קצב פריימים, זיכרון RAM וזיכרון וידאו (VRAM)</translation>
+    </message>
+    <message>
+        <source>Speed, latency, rewind and runahead</source>
+        <comment>settings_tab_emulation_summary</comment>
+        <translation>מהירות, השהיה, חזרה לאחור והרצה מקדימה</translation>
+    </message>
+    <message>
+        <source>Compression and backups</source>
+        <comment>settings_tab_save_states_summary</comment>
+        <translation>דחיסה וגיבויים</translation>
+    </message>
+    <message>
         <source>Renderer, resolution, display and screenshots</source>
         <comment>settings_tab_graphics_summary</comment>
         <translation>מרנדר, רזולוציה, תצוגה וצילומי מסך</translation>
+    </message>
+    <message>
+        <source>Downsampling, dithering, deinterlacing and cropping</source>
+        <comment>settings_tab_advanced_rendering_summary</comment>
+        <translation>הקטנת דגימה, דיתרינג, ביטול שזירה וחיתוך</translation>
+    </message>
+    <message>
+        <source>Orientation, alignment, rotation and cropping</source>
+        <comment>settings_tab_game_display_summary</comment>
+        <translation>כיוון, יישור, סיבוב וחיתוך</translation>
+    </message>
+    <message>
+        <source>Texture cache, replacement and dumping</source>
+        <comment>settings_tab_texture_replacements_summary</comment>
+        <translation>מטמון, החלפה וייצוא של טקסטורות</translation>
+    </message>
+    <message>
+        <source>Resolution, format, file names and quality</source>
+        <comment>settings_tab_screenshots_summary</comment>
+        <translation>רזולוציה, פורמט, שמות קבצים ואיכות</translation>
+    </message>
+    <message>
+        <source>Backend, stretch mode, buffer and latency</source>
+        <comment>settings_tab_audio_output_summary</comment>
+        <translation>מנוע אודיו, מצב מתיחה, מאגר והשהיה</translation>
+    </message>
+    <message>
+        <source>Speaker layout and channel options</source>
+        <comment>settings_tab_surround_decoding_summary</comment>
+        <translation>פריסת רמקולים ואפשרויות ערוצים</translation>
+    </message>
+    <message>
+        <source>Notification Options</source>
+        <comment>settings_tab_notification_options</comment>
+        <translation>אפשרויות התראות</translation>
+    </message>
+    <message>
+        <source>Duration, location and size</source>
+        <comment>settings_tab_notification_options_summary</comment>
+        <translation>משך התצוגה, מיקום וגודל</translation>
+    </message>
+    <message>
+        <source>Challenges, progress and leaderboard trackers</source>
+        <comment>settings_tab_achievement_indicators_summary</comment>
+        <translation>מחווני אתגרים, התקדמות ולוחות תוצאות</translation>
+    </message>
+    <message>
+        <source>Image used for each console region</source>
+        <comment>settings_tab_bios_selection_summary</comment>
+        <translation>קובץ דמות ה־BIOS המשמש בכל אזור של הקונסולה</translation>
     </message>
     <message>
         <source>Games kept in local storage</source>
@@ -6908,13 +7101,6 @@ Multi-track games in bin format require a cuesheet (.cue) to start.</source>
         <source>Use Local Storage</source>
         <comment>bios_use_local_storage</comment>
         <translation>שימוש באחסון המקומי</translation>
-    </message>
-    <message>
-        <source>Keeps BIOS images in local storage, which file managers can access. These files are deleted if DuckStation is uninstalled.
-%s</source>
-        <comment>bios_use_local_storage_summary</comment>
-        <translation>שומר דמויות BIOS באחסון המקומי, שאליו ניתן לגשת באמצעות מנהל קבצים. הקבצים האלה יימחקו אם תוסר ההתקנה של DuckStation.
-%s</translation>
     </message>
     <message>
         <source>Frame Rate</source>
@@ -6990,21 +7176,6 @@ Multi-track games in bin format require a cuesheet (.cue) to start.</source>
         <source>Writes backgrounds that can be replaced to the dump directory. Dumping can use a large amount of storage space.</source>
         <comment>settings_summary_enable_vram_write_dumping</comment>
         <translation>שומר רקעים שאפשר להחליף בתיקיית הייצוא. קובצי הייצוא עלולים לתפוס נפח אחסון רב.</translation>
-    </message>
-    <message>
-        <source>Texture Replacement Settings</source>
-        <comment>settings_texture_replacement_settings</comment>
-        <translation>הגדרות החלפת מרקמים</translation>
-    </message>
-    <message>
-        <source>These settings fine-tune the behavior of the texture replacement system.</source>
-        <comment>settings_summary_texture_replacement_settings</comment>
-        <translation>הגדרות אלה מאפשרות כוונון מדויק של אופן הפעולה של מערכת החלפת המרקמים.</translation>
-    </message>
-    <message>
-        <source>This will restore all texture replacement settings in this dialog to their defaults. Do you want to continue?</source>
-        <comment>settings_texture_replacement_restore_defaults_message</comment>
-        <translation>כל הגדרות החלפת המרקמים בחלון זה יאופסו לערכי ברירת המחדל. להמשיך?</translation>
     </message>
     <message>
         <source>Texture Dumping Mode</source>
@@ -7415,6 +7586,94 @@ Multi-track games in bin format require a cuesheet (.cue) to start.</source>
         <translation>הצגת הגדרות מתקדמות</translation>
     </message>
     <message>
+        <source>DuckStation finds games in the folders you add here. Avoid adding the top of your storage volume, as scanning it will take a very long time.</source>
+        <comment>setup_wizard_game_folders_message</comment>
+        <translation>DuckStation מחפש משחקים בתיקיות שמוסיפים כאן. כדאי להימנע מהוספת תיקיית השורש של אמצעי האחסון, כי סריקתה תימשך זמן רב מאוד.</translation>
+    </message>
+    <message>
+        <source>No game folders have been added.</source>
+        <comment>setup_wizard_game_folders_empty</comment>
+        <translation>לא נוספו תיקיות משחקים.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%d folders added</source>
+        <comment>setup_wizard_game_folders_count</comment>
+        <extracomment>Android plural quantities: one=&quot;%d folder added&quot;; other=&quot;%d folders added&quot;</extracomment>
+        <translation>
+            <numerusform>מספר התיקיות שנוספו: %d</numerusform>
+            <numerusform>מספר התיקיות שנוספו: %d</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Internal storage</source>
+        <comment>setup_wizard_internal_storage</comment>
+        <translation>אחסון פנימי</translation>
+    </message>
+    <message>
+        <source>You can play with the on-screen touch controls, so a controller is optional. To use one, connect it and map it automatically. Detailed bindings can be changed later in Input Settings.</source>
+        <comment>setup_wizard_input_setup_message</comment>
+        <translation>אפשר לשחק בעזרת פקדי המגע שעל המסך, ולכן אין צורך בבקר. כדי להשתמש בבקר, יש לחבר אותו ולמפות אותו אוטומטית. ניתן לשנות את המיפוי של כל פקד מאוחר יותר בהגדרות הקלט.</translation>
+    </message>
+    <message>
+        <source>Automatic Mapping</source>
+        <comment>setup_wizard_automatic_mapping</comment>
+        <translation>מיפוי אוטומטי</translation>
+    </message>
+    <message numerus="yes">
+        <source>%d BIOS images found</source>
+        <comment>setup_wizard_bios_found</comment>
+        <extracomment>Android plural quantities: one=&quot;%d BIOS image found&quot;; other=&quot;%d BIOS images found&quot;</extracomment>
+        <translation>
+            <numerusform>מספר קובצי דמות ה־BIOS שנמצאו: %d</numerusform>
+            <numerusform>מספר קובצי דמות ה־BIOS שנמצאו: %d</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>You can install additional images if desired.</source>
+        <comment>setup_wizard_bios_install_more</comment>
+        <translation>ניתן להתקין קובצי דמות נוספים של BIOS לפי הצורך.</translation>
+    </message>
+    <message>
+        <source>Games cannot run until you install one.</source>
+        <comment>setup_wizard_bios_install_required</comment>
+        <translation>כדי להפעיל משחקים, יש להתקין קובץ דמות BIOS.</translation>
+    </message>
+    <message>
+        <source>Advanced BIOS Settings</source>
+        <comment>setup_wizard_bios_advanced</comment>
+        <translation>הגדרות BIOS מתקדמות</translation>
+    </message>
+    <message>
+        <source>Image for each region and installed images</source>
+        <comment>setup_wizard_bios_advanced_summary</comment>
+        <translation>קובץ דמות BIOS לכל אזור וקובצי הדמות המותקנים</translation>
+    </message>
+    <message>
+        <source>Interface</source>
+        <comment>setup_wizard_interface_title</comment>
+        <translation>ממשק</translation>
+    </message>
+    <message>
+        <source>Choose how DuckStation looks when it starts. You can change this later in Interface Settings.</source>
+        <comment>setup_wizard_interface_message</comment>
+        <translation>בחירת המראה של DuckStation בעת ההפעלה. אפשר לשנות את הבחירה מאוחר יותר בהגדרות הממשק.</translation>
+    </message>
+    <message>
+        <source>Startup Interface</source>
+        <comment>setup_wizard_startup_interface</comment>
+        <translation>ממשק בעת ההפעלה</translation>
+    </message>
+    <message>
+        <source>It is intended for TVs and handheld gaming devices with a controller where the standard UI is not usable, and does not support all features.</source>
+        <comment>setup_wizard_big_picture_warning_message</comment>
+        <translation>הממשק מיועד להפעלה באמצעות בקר בטלוויזיות ובמכשירי משחק ניידים שבהם אי אפשר להשתמש בממשק הרגיל. חלק מהתכונות אינן נתמכות.</translation>
+    </message>
+    <message>
+        <source>Game List View</source>
+        <comment>setup_wizard_view_title</comment>
+        <translation>תצוגת רשימת המשחקים</translation>
+    </message>
+    <message>
         <source>Search Settings</source>
         <comment>settings_search</comment>
         <translation>חיפוש בהגדרות</translation>
@@ -7583,20 +7842,6 @@ ${serial}: המספר הסידורי של המשחק.</translation>
         <translation>האם אתה בטוח שברצונך להסיר את ה-BIOS בשם &apos;%s&apos;? פעולה זו היא בלתי הפיכה.</translation>
     </message>
     <message>
-        <source>Import BIOS</source>
-        <comment>setup_wizard_bios_title</comment>
-        <translation>ייבוא BIOS</translation>
-    </message>
-    <message>
-        <source>A PS1 or PS2 BIOS image is required to play games and is not optional.
-        This image should be dumped from your own console, using tools such as Caetla or Unirom. There are plenty of
-        guides available online on how to dump your console&apos;s BIOS.</source>
-        <comment>setup_wizard_bios_message</comment>
-        <translation>נדרש קובץ דמות BIOS של PS1 או PS2 כדי לשחק במשחקים, ואין אפשרות לוותר עליו.
-        יש לחלץ קובץ זה מהקונסולה שלך באמצעות כלים כגון Caetla או Unirom. יש שפע של
-        מדריכים ברשת המסבירים כיצד לחלץ את ה־BIOS של הקונסולה שלך.</translation>
-    </message>
-    <message>
         <source>Console</source>
         <comment>settings_tab_console</comment>
         <translation>קונסולה</translation>
@@ -7630,16 +7875,6 @@ ${serial}: המספר הסידורי של המשחק.</translation>
         <source>Theme, fonts, messages and statistics overlays</source>
         <comment>settings_tab_osd_summary</comment>
         <translation>ערכת נושא, גופנים, הודעות ושכבות נתונים סטטיסטיים</translation>
-    </message>
-    <message>
-        <source>Region, CPU and CD-ROM</source>
-        <comment>settings_tab_console_summary</comment>
-        <translation>אזור, מעבד ו־CD-ROM</translation>
-    </message>
-    <message>
-        <source>Speed, latency, rewind and save states</source>
-        <comment>settings_tab_emulation_summary</comment>
-        <translation>מהירות, השהיה, חזרה לאחור ומצבי שמירה</translation>
     </message>
     <message>
         <source>Volume and sound output configuration</source>
@@ -7885,11 +8120,6 @@ Would you like to import one now?</source>
         <translation>מגדיל את שדה הראייה מ-4:3 ליחס הגובה-רוחב של התצוגה שנבחרה במשחקי תלת-ממד.</translation>
     </message>
     <message>
-        <source>Force 4:3 For FMVs</source>
-        <comment>settings_force_4_3_for_24_bit</comment>
-        <translation>כפיית 4:3 עבור FMV</translation>
-    </message>
-    <message>
         <source>Switches back to 4:3 display aspect ratio when displaying 24-bit content, usually FMVs.</source>
         <comment>settings_summary_force_4_3_for_24_bit</comment>
         <translation>עובר חזרה ליחס גובה-רוחב של 4:3 בעת הצגת תוכן של 24 סיביות, בדרך כלל סרטוני FMV.</translation>
@@ -8008,6 +8238,11 @@ Would you like to import one now?</source>
         <source>Loads all replacement texture to RAM, reducing stuttering at runtime.</source>
         <comment>settings_summary_preload_textures</comment>
         <translation>טוען את כל הטקסטורות החלופיות ל-RAM, ובכך מפחית קפיצות בזמן הריצה.</translation>
+    </message>
+    <message>
+        <source>This will restore all texture replacement settings on this page to their defaults. Do you want to continue?</source>
+        <comment>settings_texture_replacement_restore_defaults_message</comment>
+        <translation>כל הגדרות החלפת הטקסטורות בדף זה יאופסו לברירות המחדל. להמשיך?</translation>
     </message>
     <message>
         <source>Screenshots</source>
@@ -8184,6 +8419,16 @@ Would you like to import one now?</source>
         <translation>רושם קריאות BIOS ל-printf(). לא כל המשחקים מכילים הודעות ניפוי באגים.</translation>
     </message>
     <message>
+        <source>SPU Immediate Key On/Off</source>
+        <comment>settings_spu_immediate_key_on_off</comment>
+        <translation>הפעלה וכיבוי מיידיים של ערוצי הקול ב־SPU</translation>
+    </message>
+    <message>
+        <source>Starts and stops voices as soon as the game requests it, instead of on the next audio sample. Can fix missing or stuck sounds when overclocking, but may break sound in other games.</source>
+        <comment>settings_summary_spu_immediate_key_on_off</comment>
+        <translation>מפעיל ומפסיק ערוצי קול ברגע שהמשחק מבקש זאת, בלי להמתין לדגימת השמע הבאה. הדבר עשוי לתקן צלילים חסרים או צלילים שאינם נפסקים בעת המהרה, אך עלול לגרום לבעיות שמע במשחקים אחרים.</translation>
+    </message>
+    <message>
         <source>Performance enhancement - jumps directly between blocks instead of returning to the dispatcher.</source>
         <comment>settings_summary_recompiler_block_linking</comment>
         <translation>משפר ביצועים על ידי מעבר ישיר בין בלוקים, בלי לחזור למנגנון ניתוב הביצוע.</translation>
@@ -8217,6 +8462,16 @@ Would you like to import one now?</source>
         <source>Always copies through the shadow texture. Will reduce performance.</source>
         <comment>settings_summary_disable_texture_copy_to_self</comment>
         <translation>מבצע תמיד את ההעתקה דרך עותק ביניים של הטקסטורה. האפשרות תפחית את הביצועים.</translation>
+    </message>
+    <message>
+        <source>Apply Patches Without Restart</source>
+        <comment>settings_apply_patches_without_restart</comment>
+        <translation>החלת תיקונים בלי להפעיל מחדש את המשחק</translation>
+    </message>
+    <message>
+        <source>Enables and disables patches that require a restart immediately. Intended for testing patches, and may crash games. Patches that need more memory than the system started with will still wait for a restart.</source>
+        <comment>settings_summary_apply_patches_without_restart</comment>
+        <translation>מפעיל ומשבית מיד תיקונים שבדרך כלל דורשים הפעלה מחדש של המשחק. מיועד לבדיקת תיקונים ועלול לגרום למשחקים לקרוס. תיקונים שדורשים יותר זיכרון משהוקצה בתחילת המשחק עדיין יוחלו רק לאחר הפעלתו מחדש.</translation>
     </message>
     <message>
         <source>Uses perspective-correct interpolation for colors, which can improve visuals in some games.</source>
@@ -8662,11 +8917,6 @@ Would you like to import one now?</source>
         <source>Time Stretching</source>
         <comment>settings_category_time_stretching</comment>
         <translation>מתיחת זמן</translation>
-    </message>
-    <message>
-        <source>None</source>
-        <comment>controller_type_none</comment>
-        <translation>ללא</translation>
     </message>
     <message>
         <source>Fast Forward</source>
@@ -9743,6 +9993,10 @@ Your dump may be corrupted, or the physical disc is scratched.</source>
     <message>
         <source>Screenshot Size:</source>
         <translation>גודל צילום מסך:</translation>
+    </message>
+    <message>
+        <source>Screenshot Format:</source>
+        <translation>פורמט צילום מסך:</translation>
     </message>
     <message>
         <source>Quality:</source>
@@ -12861,42 +13115,6 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>פריים אחד</translation>
     </message>
     <message>
-        <source>2 Frames</source>
-        <translation>2 פריימים</translation>
-    </message>
-    <message>
-        <source>3 Frames</source>
-        <translation>3 פריימים</translation>
-    </message>
-    <message>
-        <source>4 Frames</source>
-        <translation>4 פריימים</translation>
-    </message>
-    <message>
-        <source>5 Frames</source>
-        <translation>5 פריימים</translation>
-    </message>
-    <message>
-        <source>6 Frames</source>
-        <translation>6 פריימים</translation>
-    </message>
-    <message>
-        <source>7 Frames</source>
-        <translation>7 פריימים</translation>
-    </message>
-    <message>
-        <source>8 Frames</source>
-        <translation>8 פריימים</translation>
-    </message>
-    <message>
-        <source>9 Frames</source>
-        <translation>9 פריימים</translation>
-    </message>
-    <message>
-        <source>10 Frames</source>
-        <translation>10 פריימים</translation>
-    </message>
-    <message>
         <source>Enable for Analog Input</source>
         <translation>הפעלה עבור קלט אנלוגי</translation>
     </message>
@@ -12939,6 +13157,10 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
     <message>
         <source>100% (Normal Speed)</source>
         <translation>100% (מהירות רגילה)</translation>
+    </message>
+    <message>
+        <source> Frames</source>
+        <translation> פריימים</translation>
     </message>
     <message>
         <source>Runs the game very slightly faster or slower so its frame rate exactly matches your display&apos;s refresh rate. With VSync on, this gives the smoothest motion, but the game may run up to 1% faster than it should. It has no effect if the two rates are too far apart. &lt;strong&gt;Turn this off if you have a GSync/FreeSync display, since the display already changes its refresh rate to match the game.&lt;/strong&gt;</source>
@@ -13154,14 +13376,6 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>-{:.1f} שנ׳</translation>
     </message>
     <message>
-        <source>1 Frame</source>
-        <translation>פריים אחד</translation>
-    </message>
-    <message>
-        <source>10 Frames</source>
-        <translation>10 פריימים</translation>
-    </message>
-    <message>
         <source>10x</source>
         <translation>10x</translation>
     </message>
@@ -13194,64 +13408,32 @@ Clicking Reset will restore the serial back to the value scanned from in the dis
         <translation>1x</translation>
     </message>
     <message>
-        <source>2 Frames</source>
-        <translation>2 פריימים</translation>
-    </message>
-    <message>
         <source>2x</source>
         <translation>2x</translation>
-    </message>
-    <message>
-        <source>3 Frames</source>
-        <translation>3 פריימים</translation>
     </message>
     <message>
         <source>3x (for 720p)</source>
         <translation>3x (עבור 720p)</translation>
     </message>
     <message>
-        <source>4 Frames</source>
-        <translation>4 פריימים</translation>
-    </message>
-    <message>
         <source>4x</source>
         <translation>4x</translation>
-    </message>
-    <message>
-        <source>5 Frames</source>
-        <translation>5 פריימים</translation>
     </message>
     <message>
         <source>5x (for 1080p)</source>
         <translation>5x (עבור 1080p)</translation>
     </message>
     <message>
-        <source>6 Frames</source>
-        <translation>6 פריימים</translation>
-    </message>
-    <message>
         <source>6x (for 1440p)</source>
         <translation>6x (עבור 1440p)</translation>
-    </message>
-    <message>
-        <source>7 Frames</source>
-        <translation>7 פריימים</translation>
     </message>
     <message>
         <source>7x</source>
         <translation>7x</translation>
     </message>
     <message>
-        <source>8 Frames</source>
-        <translation>8 פריימים</translation>
-    </message>
-    <message>
         <source>8x</source>
         <translation>8x</translation>
-    </message>
-    <message>
-        <source>9 Frames</source>
-        <translation>9 פריימים</translation>
     </message>
     <message>
         <source>9x (for 4K)</source>
@@ -14448,6 +14630,10 @@ Do you want to delete the save state and boot the game anyway?</source>
         <translation>מחיל את מסנן טקסטורות הספרייטים שנבחר על העלאות למאגר הפריימים. פעולה זו יכולה להחליק רקעים במשחקים מסוימים תוך שימור נתוני טקסטורות ווידאו של 24 סיביות.</translation>
     </message>
     <message>
+        <source>Apply Patches Without Restart</source>
+        <translation>החלת תיקונים בלי להפעיל מחדש את המשחק</translation>
+    </message>
+    <message>
         <source>Are you sure you want to clear all mappings for this controller?
 
 You cannot undo this action.</source>
@@ -14476,6 +14662,10 @@ You cannot undo this action.</source>
         <translation>מנסה לזהות קווים בגובה או ברוחב פיקסל אחד המסתמכים על התנהגות רסטריזציה ללא הגדלה, וממלא את הפערים שנוצרו מהגדלה.</translation>
     </message>
     <message>
+        <source>Auto-Enable Patches</source>
+        <translation>הפעלה אוטומטית של תיקונים</translation>
+    </message>
+    <message>
         <source>Automatic</source>
         <translation>אוטומטי</translation>
     </message>
@@ -14486,6 +14676,10 @@ You cannot undo this action.</source>
     <message>
         <source>Automatically Resize Window</source>
         <translation>שינוי גודל החלון אוטומטית</translation>
+    </message>
+    <message>
+        <source>Automatically enables game patches made for enhancements such as PGXP and widescreen rendering, when available and the enhancement is in use.</source>
+        <translation>מפעיל אוטומטית תיקוני משחק לשיפורים כגון PGXP ורינדור במסך רחב, אם קיים תיקון מתאים והשיפור נמצא בשימוש.</translation>
     </message>
     <message>
         <source>Automatically resizes the window to match the internal resolution.</source>
@@ -14912,6 +15106,10 @@ You cannot undo this action.</source>
         <translation>מייצא מרקמים שכבר נטענו להם תחליפים.</translation>
     </message>
     <message>
+        <source>Emulates the console GPU&apos;s texture cache in the software renderer. Fixes games which sample the framebuffer while drawing to it, but reduces performance.</source>
+        <translation>מרנדר התוכנה מדמה את מטמון הטקסטורות של המעבד הגרפי בקונסולה. הדבר פותר בעיות במשחקים שקוראים ממאגר התמונה תוך כדי ציור לאותו מאגר, אך מפחית את הביצועים.</translation>
+    </message>
+    <message>
         <source>Enable Achievements to see your user summary.</source>
         <translation>הפעל הישגים כדי לראות את סיכום המשתמש שלך.</translation>
     </message>
@@ -14958,6 +15156,10 @@ You cannot undo this action.</source>
     <message>
         <source>Enable/Disable the Player LED on DualSense controllers.</source>
         <translation>הפעלה/השבתה של נורית השחקן בבקרי DualSense.</translation>
+    </message>
+    <message>
+        <source>Enables and disables patches that require a restart immediately. Intended for testing patches, and may crash games. Patches that need more memory than the system started with will still wait for a restart.</source>
+        <translation>מפעיל ומשבית מיד תיקונים שבדרך כלל דורשים הפעלה מחדש של המשחק. מיועד לבדיקת תיקונים ועלול לגרום למשחקים לקרוס. תיקונים שדורשים יותר זיכרון משהוקצה בתחילת המשחק עדיין יוחלו רק לאחר הפעלתו מחדש.</translation>
     </message>
     <message>
         <source>Enables animation for on-screen messages when they appear and disappear.</source>
@@ -15924,6 +16126,10 @@ Please check your username and password, and try again.</source>
         <translation>מציג את קצבי ההעברה של היציאה הטורית בפינה הימנית העליונה של התצוגה. בחיבור בכבל קישור מוצגים גם ההשהיה המדומה וזמן ההמתנה למערכת השנייה.</translation>
     </message>
     <message>
+        <source>Shows the history of frame rendering times as a graph in the top-right corner of the display.</source>
+        <translation>מציג גרף של היסטוריית זמני רינדור הפריימים בפינה הימנית העליונה של התצוגה.</translation>
+    </message>
+    <message>
         <source>Shows the host&apos;s CPU usage of each system thread in the top-right corner of the display.</source>
         <translation>מציג את השימוש במעבד המארח של כל תהליכון במערכת בפינה הימנית העליונה של התצוגה.</translation>
     </message>
@@ -15950,6 +16156,10 @@ Please check your username and password, and try again.</source>
     <message>
         <source>Smooths out the blockiness of magnified textures on 2D objects.</source>
         <translation>מחליק את המראה הגושי של טקסטורות מוגדלות בעצמים דו־ממדיים.</translation>
+    </message>
+    <message>
+        <source>Software Renderer Texture Cache</source>
+        <translation>מטמון טקסטורות למרנדר התוכנה</translation>
     </message>
     <message>
         <source>Speaker Layout</source>
@@ -16840,10 +17050,6 @@ Any current setting values will be overwritten.</source>
         <translation>מציג טיימר במיקום שנבחר כאשר אתגרי לוח תוצאות פעילים.</translation>
     </message>
     <message>
-        <source>Shows a visual history of frame times in the upper-left corner of the display.</source>
-        <translation>מציג היסטוריה חזותית של זמני הפריימים בפינה השמאלית העליונה של התצוגה.</translation>
-    </message>
-    <message>
         <source>Shows enhancement settings in the bottom-right corner of the screen.</source>
         <translation>מציג את הגדרות השיפורים בפינה הימנית התחתונה של המסך.</translation>
     </message>
@@ -17372,6 +17578,14 @@ Do you want to {1} anyway?</source>
         </translation>
     </message>
     <message numerus="yes">
+        <source>%n Frames</source>
+        <comment>Runahead frame count</comment>
+        <translation>
+            <numerusform>%n פריים</numerusform>
+            <numerusform>%n פריימים</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
         <source>%n button(s)</source>
         <translation>
             <numerusform>%n כפתור</numerusform>
@@ -17786,6 +18000,10 @@ Do you want to enable cheats now?</source>
         <translation>אין צ&apos;יטים זמינים למשחק זה.</translation>
     </message>
     <message>
+        <source>No matching cheats found. Clear the search box to show all cheats.</source>
+        <translation>לא נמצאו קודי צ'יט תואמים. יש לנקות את שדה החיפוש כדי להציג את כל הקודים.</translation>
+    </message>
+    <message>
         <source>PCSXR Cheat Files (*.cht);;All Files (*.*)</source>
         <translation>קובצי צ&apos;יטים של PCSXR (*.cht);;כל הקבצים (*.*)</translation>
     </message>
@@ -18038,6 +18256,11 @@ Are you sure you want to continue?</source>
         <source>Reset SPU On Game Start</source>
         <comment>GameDatabase::Trait</comment>
         <translation>איפוס SPU בתחילת המשחק</translation>
+    </message>
+    <message>
+        <source>Force Software Texture Cache</source>
+        <comment>GameDatabase::Trait</comment>
+        <translation>כפיית שימוש במטמון הטקסטורות של מרנדר התוכנה</translation>
     </message>
     <message>
         <source>Unknown</source>
@@ -18340,8 +18563,32 @@ Are you sure you want to continue?</source>
         <translation>גרסה: {}</translation>
     </message>
     <message>
-        <source>No known dump found that matches this hash.</source>
-        <translation>לא נמצאה דמות תקליטור מוכרת התואמת לגיבוב הזה.</translation>
+        <source>Data track mismatch, the image may be modified or damaged.</source>
+        <translation>רצועת הנתונים אינה תואמת. ייתכן שקובץ הדמות שונה או נפגם.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Data track matches, %n audio tracks have the wrong length</source>
+        <comment>Image verification</comment>
+        <translation>
+            <numerusform>רצועת הנתונים תואמת. רצועות שמע באורך שגוי: %n</numerusform>
+            <numerusform>רצועת הנתונים תואמת. רצועות שמע באורך שגוי: %n</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Data track matches, %n audio tracks differ (usually harmless)</source>
+        <comment>Image verification</comment>
+        <translation>
+            <numerusform>רצועת הנתונים תואמת. רצועות שמע שאינן תואמות: %n (בדרך כלל ללא השלכות)</numerusform>
+            <numerusform>רצועת הנתונים תואמת. רצועות שמע שאינן תואמות: %n (בדרך כלל ללא השלכות)</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>All tracks match a known dump</source>
+        <translation>כל הרצועות תואמות לקובץ דמות מוכר של התקליטור</translation>
+    </message>
+    <message>
+        <source>Data track does not match any known dump, the image may be modified or damaged.</source>
+        <translation>רצועת הנתונים אינה תואמת לאף קובץ דמות מוכר של התקליטור. ייתכן שקובץ הדמות שונה או נפגם.</translation>
     </message>
     <message>
         <source>Serial Mismatch: Disc {} vs Hash {}</source>
@@ -18801,6 +19048,22 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>כשהאפשרות פעילה, ערוצי הקול של ה־SPU מופעלים ונפסקים מיד. הדבר עשוי לתקן צלילים חסרים בעת המהרה.</translation>
     </message>
     <message>
+        <source>Draws Oversized Polygons</source>
+        <translation>מצייר מצולעים גדולים מהמותר</translation>
+    </message>
+    <message>
+        <source>Draws polygons which are too large for the console&apos;s GPU when enabled, which can fill in missing walls or floors near the camera.</source>
+        <translation>כשהאפשרות מופעלת, מצייר גם מצולעים שחורגים ממגבלת הגודל של המעבד הגרפי בקונסולה. כך אפשר להשלים קירות או רצפות חסרים ליד המצלמה.</translation>
+    </message>
+    <message>
+        <source>Enables CD-ROM Read Speedup</source>
+        <translation>מפעיל האצת קריאה מתקליטור</translation>
+    </message>
+    <message>
+        <source>Uses maximum CD-ROM read speedup when enabled, unless you have selected a specific speed.</source>
+        <translation>כשהאפשרות מופעלת, הקריאה מתקליטור מואצת ככל האפשר, אלא אם נבחרה מהירות מסוימת.</translation>
+    </message>
+    <message>
         <source>Only one of these patches can be enabled at a time. Enabling this patch disables the others.</source>
         <translation>ניתן להפעיל רק אחד מתיקונים אלה בכל פעם. הפעלת תיקון זה תשבית את האחרים.</translation>
     </message>
@@ -19096,6 +19359,14 @@ Scanning recursively takes more time, but will identify files in subdirectories.
         <translation>חישוב הגיבוב נכשל</translation>
     </message>
     <message>
+        <source>This track could not be checked, because the first track does not match a known dump.</source>
+        <translation>לא ניתן היה לבדוק רצועה זו כי הרצועה הראשונה אינה תואמת לקובץ דמות מוכר של התקליטור.</translation>
+    </message>
+    <message>
+        <source>This audio track does not match the known dump. This is common, and usually caused by the disc drive&apos;s read offset when the disc was dumped. It is unlikely to affect gameplay, but a bad dump cannot be ruled out.</source>
+        <translation>רצועת השמע הזו אינה תואמת לקובץ הדמות המוכר של התקליטור. זה נפוץ ונובע בדרך כלל מהיסט הקריאה בכונן ששימש ליצירת קובץ הדמות. סביר שלא תהיה לכך השפעה על המשחק, אך ייתכן שקובץ הדמות פגום.</translation>
+    </message>
+    <message>
         <source>Search on redump.info</source>
         <translation>חיפוש ב-redump.info</translation>
     </message>
@@ -19289,6 +19560,10 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <source>Disable Upscaled Direct Textures</source>
         <translation>השבתת הגדלת טקסטורות בצבע ישיר</translation>
+    </message>
+    <message>
+        <source>Software Renderer Texture Cache</source>
+        <translation>מטמון טקסטורות למרנדר התוכנה</translation>
     </message>
     <message>
         <source>PGXP</source>
@@ -19773,6 +20048,10 @@ Scanning recursively takes more time, but will identify files in subdirectories.
     <message>
         <source>Crops vertex colours to 5:5:5 before modulating with the texture colour, which typically results in more visible banding. This is a characteristic of the &quot;old&quot; GPUs found in early model consoles.</source>
         <translation>חותך את צבעי הקודקודים ל-5:5:5 לפני ויסותם עם צבע הטקסטורה, דבר שבדרך כלל גורם לפסים בולטים יותר. זהו מאפיין של מעבדי ה-GPU ה&quot;ישנים&quot; שנמצאו בקונסולות מדגמים מוקדמים.</translation>
+    </message>
+    <message>
+        <source>Emulates the console GPU&apos;s texture cache in the software renderer. Fixes games which sample the framebuffer while drawing to it, but reduces performance.</source>
+        <translation>מרנדר התוכנה מדמה את מטמון הטקסטורות של המעבד הגרפי בקונסולה. הדבר פותר בעיות במשחקים שקוראים ממאגר התמונה תוך כדי ציור לאותו מאגר, אך מפחית את הביצועים.</translation>
     </message>
     <message>
         <source>Scales line skipping in interlaced rendering to the internal resolution. This makes the combing less obvious at higher resolutions. Usually safe to enable.</source>
@@ -23830,6 +24109,30 @@ Error: {1}</source>
         </translation>
     </message>
     <message>
+        <source>New Card...</source>
+        <translation>כרטיס חדש...</translation>
+    </message>
+    <message>
+        <source>Edit Card...</source>
+        <translation>עריכת כרטיס...</translation>
+    </message>
+    <message>
+        <source>Reset to Default</source>
+        <translation>איפוס לברירת המחדל</translation>
+    </message>
+    <message>
+        <source>Select path to new memory card image</source>
+        <translation>בחירת נתיב לקובץ הדמות החדש של כרטיס הזיכרון</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>שגיאה</translation>
+    </message>
+    <message>
+        <source>Failed to create memory card &apos;%1&apos;: %2</source>
+        <translation>יצירת כרטיס הזיכרון '%1' נכשלה: %2</translation>
+    </message>
+    <message>
         <source>Use Single Card For Multi-Disc Games</source>
         <translation>שימוש בכרטיס יחיד למשחקים מרובי־תקליטורים</translation>
     </message>
@@ -24506,16 +24809,91 @@ Error: {1}</source>
         <translation>הטיית הרטט של המנוע הגדול</translation>
     </message>
     <message>
-        <source>Sets the bias value for the large vibration motor. If vibration in some games is too weak or not functioning, try increasing this value. Negative values will decrease the intensity of vibration.</source>
-        <translation>מגדיר את ערך ההטיה של מנוע הרטט הגדול. אם הרטט במשחקים מסוימים חלש מדי או אינו פועל, נסה להגדיל ערך זה. ערכים שליליים יפחיתו את עוצמת הרטט.</translation>
-    </message>
-    <message>
         <source>Small Motor Vibration Bias</source>
         <translation>הטיית רטט של המנוע הקטן</translation>
     </message>
+</context>
+<context>
+    <name>NeGconRumble</name>
+    <message>
+        <source>Disable Simultaneous Opposing Cardinal Directions</source>
+        <translation>מניעת קלט בו־זמני בכיוונים מנוגדים</translation>
+    </message>
+    <message>
+        <source>Prevents concurrent left/right or up/down inputs from being presented to the game.</source>
+        <translation>מונע העברה למשחק של קלט בו־זמני ימינה ושמאלה או מעלה ומטה.</translation>
+    </message>
+    <message>
+        <source>Sets deadzone for steering axis.</source>
+        <translation>מגדיר את האזור המת של ציר ההיגוי.</translation>
+    </message>
+    <message>
+        <source>Sets saturation for steering axis.</source>
+        <translation>מגדיר את הרוויה של ציר ההיגוי.</translation>
+    </message>
+    <message>
+        <source>Sets linearity for steering axis.</source>
+        <translation>מגדיר את הליניאריות של ציר ההיגוי.</translation>
+    </message>
+    <message>
+        <source>Sets scaling for steering axis.</source>
+        <translation>מגדיר את קנה המידה של ציר ההיגוי.</translation>
+    </message>
+    <message>
+        <source>Sets deadzone for button I.</source>
+        <translation>מגדיר את האזור המת של כפתור I.</translation>
+    </message>
+    <message>
+        <source>Sets saturation for button I.</source>
+        <translation>מגדיר את הרוויה של כפתור I.</translation>
+    </message>
+    <message>
+        <source>Sets linearity for button I.</source>
+        <translation>מגדיר את הליניאריות של כפתור I.</translation>
+    </message>
+    <message>
+        <source>Sets scaling for button I.</source>
+        <translation>מגדיר את קנה המידה של כפתור I.</translation>
+    </message>
+    <message>
+        <source>Sets deadzone for button II.</source>
+        <translation>מגדיר את האזור המת של כפתור II.</translation>
+    </message>
+    <message>
+        <source>Sets saturation for button II.</source>
+        <translation>מגדיר את הרוויה של כפתור II.</translation>
+    </message>
+    <message>
+        <source>Sets linearity for button II.</source>
+        <translation>מגדיר את הליניאריות של כפתור II.</translation>
+    </message>
+    <message>
+        <source>Sets scaling for button II.</source>
+        <translation>מגדיר את קנה המידה של כפתור II.</translation>
+    </message>
+    <message>
+        <source>Sets deadzone for left trigger.</source>
+        <translation>מגדיר את האזור המת של ההדק השמאלי.</translation>
+    </message>
+    <message>
+        <source>Sets saturation for left trigger.</source>
+        <translation>מגדיר את הרוויה של ההדק השמאלי.</translation>
+    </message>
+    <message>
+        <source>Sets linearity for left trigger.</source>
+        <translation>מגדיר את הליניאריות של ההדק השמאלי.</translation>
+    </message>
+    <message>
+        <source>Sets scaling for left trigger.</source>
+        <translation>מגדיר את קנה המידה של ההדק השמאלי.</translation>
+    </message>
+    <message>
+        <source>Sets the bias value for the large vibration motor. If vibration in some games is too weak or not functioning, try increasing this value. Negative values will decrease the intensity of vibration.</source>
+        <translation>מגדיר את הטיית הרטט של המנוע הגדול. אם הרטט במשחקים מסוימים חלש מדי או שאין בהם רטט כלל, אפשר לנסות להגדיל את הערך. ערכים שליליים יפחיתו את עוצמת הרטט.</translation>
+    </message>
     <message>
         <source>Sets the bias value for the small vibration motor. If vibration in some games is too weak or not functioning, try increasing this value. Negative values will decrease the intensity of vibration.</source>
-        <translation>מגדיר את ערך ההטיה של מנוע הרטט הקטן. אם הרטט במשחקים מסוימים חלש מדי או אינו פועל, נסה להגדיל ערך זה. ערכים שליליים יפחיתו את עוצמת הרטט.</translation>
+        <translation>מגדיר את הטיית הרטט של המנוע הקטן. אם הרטט במשחקים מסוימים חלש מדי או שאין בהם רטט כלל, אפשר לנסות להגדיל את הערך. ערכים שליליים יפחיתו את עוצמת הרטט.</translation>
     </message>
 </context>
 <context>
@@ -25452,9 +25830,9 @@ The shortcut will be created at:
         <translation>אל תשאל שוב</translation>
     </message>
     <message>
-        <source>Failed to create launcher shortcut shortcut:
+        <source>Failed to create launcher shortcut:
 %1</source>
-        <translation>יצירת קיצור הדרך להפעלת DuckStation נכשלה:
+        <translation>לא ניתן ליצור קיצור דרך להפעלת DuckStation:
 %1</translation>
     </message>
     <message>
@@ -25577,6 +25955,12 @@ Would you like to update the shortcut to point to the current location?</source>
     <message>
         <source>Could not read %1.</source>
         <translation>לא ניתן היה לקרוא את %1.</translation>
+    </message>
+    <message>
+        <source>%1 already exists.
+Do you want to replace it?</source>
+        <translation>%1 כבר קיים.
+להחליף את הקובץ?</translation>
     </message>
 </context>
 <context>
@@ -28200,6 +28584,10 @@ You must save to a memory card and reset the game to clear any effects.</source>
         <translation>תאורת קודקודים מופעלת.</translation>
     </message>
     <message>
+        <source>Drawing of oversized polygons disabled.</source>
+        <translation>ציור מצולעים גדולים מהמותר הושבת.</translation>
+    </message>
+    <message>
         <source>Downsampling disabled.</source>
         <translation>הקטנת דגימה מושבתת.</translation>
     </message>
@@ -28222,6 +28610,10 @@ You must save to a memory card and reset the game to clear any effects.</source>
     <message>
         <source>Texture modulation cropping disabled.</source>
         <translation>חיתוך ויסות המרקמים מושבת.</translation>
+    </message>
+    <message>
+        <source>Software renderer texture cache disabled.</source>
+        <translation>מטמון הטקסטורות של מרנדר התוכנה הושבת.</translation>
     </message>
     <message>
         <source>GPU texture cache disabled.</source>

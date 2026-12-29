@@ -1066,6 +1066,14 @@ Phiên này sẽ bắt đầu ở chế độ ngoại tuyến.</translation>
         <translation>Cài đặt giao diện</translation>
     </message>
     <message>
+        <source>UI Scale:</source>
+        <translation>Tỷ lệ giao diện:</translation>
+    </message>
+    <message>
+        <source>Reset UI Scale</source>
+        <translation>Đặt lại tỷ lệ giao diện</translation>
+    </message>
+    <message>
         <source>Show Debug Menu</source>
         <translation>Hiện trình đơn gỡ lỗi</translation>
     </message>
@@ -1080,6 +1088,10 @@ Phiên này sẽ bắt đầu ở chế độ ngoại tuyến.</translation>
     <message>
         <source>SPU Immediate Key On/Off</source>
         <translation>Bật/tắt tức thời các kênh âm thanh SPU</translation>
+    </message>
+    <message>
+        <source>Apply Patches Without Restart</source>
+        <translation>Áp dụng bản vá mà không khởi động lại</translation>
     </message>
     <message>
         <source>CD-ROM Emulation</source>
@@ -1232,12 +1244,28 @@ Phiên này sẽ bắt đầu ở chế độ ngoại tuyến.</translation>
         <translation>Đã chọn</translation>
     </message>
     <message>
+        <source>Enables and disables patches that require a restart immediately. Intended for testing patches, and may crash games. Patches that need more memory than the system started with will still wait for a restart.</source>
+        <translation>Bật hoặc tắt ngay các bản vá vốn yêu cầu khởi động lại trò chơi. Tùy chọn này dùng để thử nghiệm bản vá và có thể khiến trò chơi thoát đột ngột. Bản vá cần nhiều bộ nhớ hơn mức đã cấp khi khởi động trò chơi vẫn chỉ có hiệu lực sau khi khởi động lại trò chơi.</translation>
+    </message>
+    <message>
         <source>Starts and stops voices as soon as the game requests it, instead of on the next audio sample. Can fix missing or stuck sounds when overclocking, but may break sound in other games.</source>
         <translation>Bắt đầu và dừng từng kênh âm thanh ngay khi trò chơi yêu cầu, không đợi đến mẫu âm thanh tiếp theo. Có thể khắc phục tình trạng mất tiếng hoặc âm thanh phát mãi khi ép xung, nhưng có thể gây lỗi âm thanh trong các trò chơi khác.</translation>
     </message>
     <message>
         <source>Allows booting libcrypt-protected games without the required subchannel data, such as an SBI file. These games will not run correctly.</source>
         <translation>Cho phép khởi động trò chơi được libcrypt bảo vệ khi thiếu dữ liệu kênh phụ bắt buộc, chẳng hạn như dữ liệu trong tệp SBI. Những trò chơi này sẽ không chạy đúng.</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Mặc định</translation>
+    </message>
+    <message>
+        <source>UI Scale</source>
+        <translation>Tỷ lệ giao diện</translation>
+    </message>
+    <message>
+        <source>Changes the size of the interface, on top of the scaling already applied by your system.</source>
+        <translation>Điều chỉnh thêm kích thước giao diện trên cơ sở tỷ lệ mà hệ thống đã áp dụng.</translation>
     </message>
     <message>
         <source>Sets the speed of the host drive when using physical discs. Higher speeds can reduce stutter, but make the drive louder. Set to &quot;Don&apos;t Change&quot; to leave the drive at its own speed. Not all drives support this.</source>
@@ -2544,11 +2572,6 @@ Nút gán hiện tại: %s</translation>
         <translation>Điều khiển độ trễ</translation>
     </message>
     <message>
-        <source>Configuration</source>
-        <comment>settings_category_audio_configuration</comment>
-        <translation>Cấu hình</translation>
-    </message>
-    <message>
         <source>Volume Control</source>
         <comment>settings_category_audio_volume</comment>
         <translation>Điều chỉnh âm lượng</translation>
@@ -2567,11 +2590,6 @@ Nút gán hiện tại: %s</translation>
         <source>Debug Settings</source>
         <comment>settings_category_debug</comment>
         <translation>Cài đặt gỡ lỗi</translation>
-    </message>
-    <message>
-        <source>On-Screen Display</source>
-        <comment>settings_category_osd</comment>
-        <translation>Hiển thị trên màn hình</translation>
     </message>
     <message>
         <source>On-Screen Messages</source>
@@ -2657,11 +2675,6 @@ Nút gán hiện tại: %s</translation>
         <source>Notifications</source>
         <comment>settings_category_achievement_notifications</comment>
         <translation>Thông báo</translation>
-    </message>
-    <message>
-        <source>Overlays</source>
-        <comment>settings_category_achievement_overlays</comment>
-        <translation>Lớp phủ</translation>
     </message>
     <message>
         <source>Touchscreen Controller Opacity</source>
@@ -3456,9 +3469,113 @@ Nút gán hiện tại: %s</translation>
         <translation>Bị giới hạn trong chế độ Hardcore</translation>
     </message>
     <message>
+        <source>BIOS Image</source>
+        <comment>setup_wizard_bios_title</comment>
+        <translation>Ảnh BIOS</translation>
+    </message>
+    <message>
+        <source>DuckStation requires a PS1 or PS2 BIOS in order to run.
+
+For legal reasons, you must obtain it from an actual console that you own. Use Caetla, Unirom or another utility to create an image of your console&apos;s BIOS, then install it here.</source>
+        <comment>setup_wizard_bios_message</comment>
+        <translation>DuckStation cần BIOS của PS1 hoặc PS2 để hoạt động.
+
+Vì lý do pháp lý, bạn phải trích xuất BIOS từ máy chơi game thật mà bạn sở hữu. Hãy dùng Caetla, Unirom hoặc tiện ích khác để tạo ảnh BIOS từ máy của bạn, rồi cài đặt tại đây.</translation>
+    </message>
+    <message>
+        <source>Icons, grid columns and titles</source>
+        <comment>settings_tab_game_list_summary</comment>
+        <translation>Biểu tượng, cột lưới và tiêu đề</translation>
+    </message>
+    <message>
+        <source>Message Options</source>
+        <comment>settings_tab_message_options</comment>
+        <translation>Tùy chọn thông điệp</translation>
+    </message>
+    <message>
+        <source>Animation, location and durations</source>
+        <comment>settings_tab_message_options_summary</comment>
+        <translation>Hiệu ứng động, vị trí và thời lượng</translation>
+    </message>
+    <message>
+        <source>Boot, CPU and CD-ROM</source>
+        <comment>settings_tab_console_summary</comment>
+        <translation>Khởi động, CPU và CD-ROM</translation>
+    </message>
+    <message>
+        <source>Console Hardware</source>
+        <comment>settings_tab_console_hardware</comment>
+        <translation>Phần cứng máy chơi game</translation>
+    </message>
+    <message>
+        <source>Region, frame rate, RAM and VRAM</source>
+        <comment>settings_tab_console_hardware_summary</comment>
+        <translation>Khu vực, tốc độ khung hình, RAM và VRAM</translation>
+    </message>
+    <message>
+        <source>Speed, latency, rewind and runahead</source>
+        <comment>settings_tab_emulation_summary</comment>
+        <translation>Tốc độ, độ trễ, tua lại và chạy trước</translation>
+    </message>
+    <message>
+        <source>Compression and backups</source>
+        <comment>settings_tab_save_states_summary</comment>
+        <translation>Nén và sao lưu</translation>
+    </message>
+    <message>
         <source>Renderer, resolution, display and screenshots</source>
         <comment>settings_tab_graphics_summary</comment>
         <translation>Bộ kết xuất, độ phân giải, hiển thị và ảnh chụp màn hình</translation>
+    </message>
+    <message>
+        <source>Downsampling, dithering, deinterlacing and cropping</source>
+        <comment>settings_tab_advanced_rendering_summary</comment>
+        <translation>Giảm mẫu, phối màu, khử xen kẽ và cắt xén</translation>
+    </message>
+    <message>
+        <source>Orientation, alignment, rotation and cropping</source>
+        <comment>settings_tab_game_display_summary</comment>
+        <translation>Hướng, căn chỉnh, xoay và cắt xén</translation>
+    </message>
+    <message>
+        <source>Texture cache, replacement and dumping</source>
+        <comment>settings_tab_texture_replacements_summary</comment>
+        <translation>Bộ nhớ đệm, thay thế và xuất họa tiết</translation>
+    </message>
+    <message>
+        <source>Resolution, format, file names and quality</source>
+        <comment>settings_tab_screenshots_summary</comment>
+        <translation>Độ phân giải, định dạng, tên tệp và chất lượng</translation>
+    </message>
+    <message>
+        <source>Backend, stretch mode, buffer and latency</source>
+        <comment>settings_tab_audio_output_summary</comment>
+        <translation>Backend âm thanh, chế độ co giãn, bộ đệm và độ trễ</translation>
+    </message>
+    <message>
+        <source>Speaker layout and channel options</source>
+        <comment>settings_tab_surround_decoding_summary</comment>
+        <translation>Bố trí loa và tùy chọn kênh âm thanh</translation>
+    </message>
+    <message>
+        <source>Notification Options</source>
+        <comment>settings_tab_notification_options</comment>
+        <translation>Tùy chọn thông báo</translation>
+    </message>
+    <message>
+        <source>Duration, location and size</source>
+        <comment>settings_tab_notification_options_summary</comment>
+        <translation>Thời lượng, vị trí và kích thước</translation>
+    </message>
+    <message>
+        <source>Challenges, progress and leaderboard trackers</source>
+        <comment>settings_tab_achievement_indicators_summary</comment>
+        <translation>Chỉ báo thử thách, chỉ báo tiến độ và bộ theo dõi bảng xếp hạng</translation>
+    </message>
+    <message>
+        <source>Image used for each console region</source>
+        <comment>settings_tab_bios_selection_summary</comment>
+        <translation>Ảnh BIOS dùng cho từng khu vực của máy chơi game</translation>
     </message>
     <message>
         <source>Games kept in local storage</source>
@@ -3466,9 +3583,29 @@ Nút gán hiện tại: %s</translation>
         <translation>Trò chơi trong bộ nhớ cục bộ</translation>
     </message>
     <message>
+        <source>Keeps BIOS images where file managers can access them.</source>
+        <comment>bios_use_local_storage_summary</comment>
+        <translation>Lưu ảnh BIOS ở nơi ứng dụng quản lý tệp có thể truy cập.</translation>
+    </message>
+    <message>
+        <source>BIOS Folder Location</source>
+        <comment>bios_folder_location</comment>
+        <translation>Vị trí thư mục BIOS</translation>
+    </message>
+    <message>
         <source>Frame Rate</source>
         <comment>settings_frame_rate</comment>
         <translation>Tốc độ khung hình</translation>
+    </message>
+    <message>
+        <source>Use 4:3 For FMVs</source>
+        <comment>settings_force_4_3_for_24_bit</comment>
+        <translation>Dùng tỷ lệ 4:3 cho các đoạn phim</translation>
+    </message>
+    <message>
+        <source>This will restore all texture replacement settings on this page to their defaults. Do you want to continue?</source>
+        <comment>settings_texture_replacement_restore_defaults_message</comment>
+        <translation>Thao tác này sẽ đặt lại toàn bộ cài đặt thay thế họa tiết trên trang này về giá trị mặc định. Bạn có muốn tiếp tục không?</translation>
     </message>
     <message>
         <source>Auto-Enable Patches</source>
@@ -3852,11 +3989,6 @@ Các tệp này sẽ bị xóa nếu bạn gỡ DuckStation.</translation>
         <source>Rewind</source>
         <comment>settings_category_rewind</comment>
         <translation>Tua lại</translation>
-    </message>
-    <message>
-        <source>Save States</source>
-        <comment>settings_category_save_states</comment>
-        <translation>Trạng thái lưu</translation>
     </message>
     <message>
         <source>Enable Rewinding</source>
@@ -4636,29 +4768,14 @@ Các tệp này sẽ bị xóa nếu bạn gỡ DuckStation.</translation>
         <translation>Bạn chỉ cần thực hiện vài bước thiết lập trước khi chạy trò chơi.</translation>
     </message>
     <message>
-        <source>Please choose a theme and language, then tap Next to get started.</source>
-        <comment>setup_wizard_welcome_second_paragraph</comment>
-        <translation>Vui lòng chọn giao diện và ngôn ngữ, rồi nhấn Tiếp để bắt đầu.</translation>
-    </message>
-    <message>
         <source>Game Folders</source>
         <comment>setup_wizard_game_folders_title</comment>
         <translation>Thư mục trò chơi</translation>
     </message>
     <message>
-        <source>DuckStation will automatically detect games in the folders you specify here. You should add at least one folder to scan. Please do not add the top of your storage volume, otherwise scanning will take a very long time.</source>
-        <comment>setup_wizard_game_folders_message</comment>
-        <translation>DuckStation sẽ tự động phát hiện trò chơi trong các thư mục bạn chỉ định ở đây. Bạn nên thêm ít nhất một thư mục để quét. Vui lòng không thêm thư mục gốc của bộ lưu trữ, nếu không quá trình quét sẽ rất lâu.</translation>
-    </message>
-    <message>
         <source>Controller Setup</source>
         <comment>setup_wizard_input_setup</comment>
         <translation>Thiết lập tay cầm</translation>
-    </message>
-    <message>
-        <source>Connect a controller and use automatic mapping for either player. Detailed bindings can be changed later in Input Settings.</source>
-        <comment>setup_wizard_input_setup_message</comment>
-        <translation>Kết nối tay cầm và dùng ánh xạ tự động cho một trong hai người chơi. Có thể thay đổi gán nút chi tiết sau trong Cài đặt đầu vào.</translation>
     </message>
     <message>
         <source>Mapped Device</source>
@@ -4696,20 +4813,6 @@ Các tệp này sẽ bị xóa nếu bạn gỡ DuckStation.</translation>
         <translation>Danh sách trò chơi sẽ trống cho đến khi bạn thêm thư mục. Vẫn tiếp tục?</translation>
     </message>
     <message>
-        <source>Interface Selection</source>
-        <comment>setup_wizard_interface_title</comment>
-        <translation>Chọn giao diện</translation>
-    </message>
-    <message>
-        <source>Choose the interface DuckStation should show when it starts. Standard Mode is designed for touchscreens, while Big Picture Mode is a fullscreen interface designed for navigation with a controller.
-
-You can change this later with the &quot;Start in Big Picture Mode&quot; option in Interface Settings.</source>
-        <comment>setup_wizard_interface_message</comment>
-        <translation>Chọn giao diện DuckStation sẽ hiển thị khi khởi động. Chế độ tiêu chuẩn được thiết kế cho màn hình cảm ứng, còn chế độ Big Picture là giao diện toàn màn hình để điều khiển bằng tay cầm.
-
-Bạn có thể thay đổi sau bằng tùy chọn &quot;Khởi động ở chế độ Big Picture&quot; trong Cài đặt giao diện.</translation>
-    </message>
-    <message>
         <source>Standard Mode</source>
         <comment>setup_wizard_standard_mode</comment>
         <translation>Chế độ tiêu chuẩn</translation>
@@ -4723,21 +4826,6 @@ Bạn có thể thay đổi sau bằng tùy chọn &quot;Khởi động ở ch�
         <source>Big Picture Mode is not recommended for phones</source>
         <comment>setup_wizard_big_picture_warning_title</comment>
         <translation>Không khuyến nghị chế độ Big Picture cho điện thoại</translation>
-    </message>
-    <message>
-        <source>It is intended for TVs and handheld gaming devices used with a controller. It currently uses more battery than Standard Mode.</source>
-        <comment>setup_wizard_big_picture_warning_message</comment>
-        <translation>Chế độ này dành cho TV và máy chơi game cầm tay sử dụng tay cầm. Hiện tại, chế độ này tiêu thụ nhiều pin hơn chế độ tiêu chuẩn.</translation>
-    </message>
-    <message>
-        <source>View Selection</source>
-        <comment>setup_wizard_view_title</comment>
-        <translation>Chọn cách hiển thị</translation>
-    </message>
-    <message>
-        <source>Choose how games should be displayed in the main list.</source>
-        <comment>setup_wizard_view_message</comment>
-        <translation>Chọn cách hiển thị trò chơi trong danh sách chính.</translation>
     </message>
     <message>
         <source>List View</source>
@@ -4816,11 +4904,6 @@ Bạn có thể thay đổi sau bằng tùy chọn &quot;Khởi động ở ch�
         <source>Hides touch controls after the specified time. A delay of zero will not hide the controls.</source>
         <comment>settings_summary_touchscreen_auto_hide_time</comment>
         <translation>Ẩn nút điều khiển cảm ứng sau thời gian đã chỉ định. Độ trễ bằng không sẽ không ẩn các nút điều khiển.</translation>
-    </message>
-    <message>
-        <source>Advanced Settings</source>
-        <comment>settings_advanced</comment>
-        <translation>Cài đặt nâng cao</translation>
     </message>
     <message>
         <source>Use Debug GPU Device</source>
@@ -5730,11 +5813,6 @@ Bạn có chắc muốn tiếp tục không?</translation>
         <translation>Co giãn thời gian</translation>
     </message>
     <message>
-        <source>None</source>
-        <comment>controller_type_none</comment>
-        <translation>Không có</translation>
-    </message>
-    <message>
         <source>Fast Forward</source>
         <comment>touchscreen_controller_fast_forward</comment>
         <translation>Tua nhanh</translation>
@@ -6222,9 +6300,59 @@ Trò chơi nhiều rãnh ở định dạng bin cần có tệp mô tả rãnh (
         <translation>Hiển thị biểu đồ thời gian của các khung hình gần đây ở góc trên bên phải màn hình.</translation>
     </message>
     <message>
+        <source>Software Renderer Texture Cache</source>
+        <comment>settings_sw_texture_cache</comment>
+        <translation>Bộ nhớ đệm họa tiết của trình kết xuất phần mềm</translation>
+    </message>
+    <message>
+        <source>Emulates the console GPU&apos;s texture cache in the software renderer. Fixes games which sample the framebuffer while drawing to it, but reduces performance.</source>
+        <comment>settings_summary_sw_texture_cache</comment>
+        <translation>Mô phỏng bộ nhớ đệm họa tiết của GPU máy chơi game trong trình kết xuất phần mềm. Khắc phục lỗi ở các trò chơi lấy mẫu từ bộ đệm khung hình trong khi đang vẽ vào đó, nhưng làm giảm hiệu năng.</translation>
+    </message>
+    <message>
+        <source>Audio Output</source>
+        <comment>settings_category_audio_configuration</comment>
+        <translation>Đầu ra âm thanh</translation>
+    </message>
+    <message>
         <source>Surround Decoding</source>
         <comment>settings_category_audio_surround</comment>
         <translation>Giải mã âm thanh vòm</translation>
+    </message>
+    <message>
+        <source>Grid Columns (Portrait)</source>
+        <comment>settings_grid_columns_portrait</comment>
+        <translation>Số cột lưới (màn hình dọc)</translation>
+    </message>
+    <message>
+        <source>Sets how many covers fit across the grid view in portrait. Pinching the grid also changes this.</source>
+        <comment>settings_summary_grid_columns_portrait</comment>
+        <translation>Đặt số ảnh bìa trên mỗi hàng của lưới khi màn hình dựng dọc. Bạn cũng có thể chụm hoặc tách hai ngón tay trên lưới để thay đổi số này.</translation>
+    </message>
+    <message>
+        <source>Grid Columns (Landscape)</source>
+        <comment>settings_grid_columns_landscape</comment>
+        <translation>Số cột lưới (màn hình ngang)</translation>
+    </message>
+    <message>
+        <source>Sets how many covers fit across the grid view in landscape. Pinching the grid also changes this.</source>
+        <comment>settings_summary_grid_columns_landscape</comment>
+        <translation>Đặt số ảnh bìa trên mỗi hàng của lưới khi màn hình nằm ngang. Bạn cũng có thể chụm hoặc tách hai ngón tay trên lưới để thay đổi số này.</translation>
+    </message>
+    <message>
+        <source>More Settings</source>
+        <comment>settings_category_more_settings</comment>
+        <translation>Cài đặt khác</translation>
+    </message>
+    <message>
+        <source>Filtering &amp; Scaling</source>
+        <comment>settings_category_graphics_filtering</comment>
+        <translation>Lọc và đổi tỷ lệ</translation>
+    </message>
+    <message>
+        <source>Indicators</source>
+        <comment>settings_category_achievement_overlays</comment>
+        <translation>Chỉ báo</translation>
     </message>
     <message numerus="yes">
         <source>%1$d pts</source>
@@ -6403,9 +6531,24 @@ Trò chơi nhiều rãnh ở định dạng bin cần có tệp mô tả rãnh (
         <translation>Không thể xóa hồ sơ đầu vào “%s”.</translation>
     </message>
     <message>
+        <source>Toggle On-Screen Display</source>
+        <comment>emulation_menu_toggle_osd</comment>
+        <translation>Bật/tắt hiển thị OSD</translation>
+    </message>
+    <message>
         <source>Now</source>
         <comment>emulation_menu_rewind_now</comment>
         <translation>Bây giờ</translation>
+    </message>
+    <message>
+        <source>Press to show or hide, hold to move</source>
+        <comment>emulation_menu_edit_hint_gamepad</comment>
+        <translation>Nhấn để hiện hoặc ẩn, nhấn giữ để di chuyển</translation>
+    </message>
+    <message>
+        <source>Save State Options</source>
+        <comment>settings_category_save_states</comment>
+        <translation>Tùy chọn trạng thái lưu</translation>
     </message>
     <message>
         <source>%1$s triggers %2$s</source>
@@ -6584,6 +6727,49 @@ Trò chơi nhiều rãnh ở định dạng bin cần có tệp mô tả rãnh (
         <translation>Đang ghi. Nhập chuỗi bằng tay cầm hoặc bàn phím, sau đó chạm vào “Dừng ghi”. Thao tác trên màn hình cảm ứng không được ghi lại.</translation>
     </message>
     <message>
+        <source>Skip</source>
+        <comment>setup_wizard_skip</comment>
+        <translation>Bỏ qua</translation>
+    </message>
+    <message>
+        <source>%1$d of %2$d</source>
+        <comment>setup_wizard_page_format</comment>
+        <translation>%1$d trên %2$d</translation>
+    </message>
+    <message>
+        <source>DuckStation finds games in the folders you add here. Avoid adding the top of your storage volume, as scanning it will take a very long time.</source>
+        <comment>setup_wizard_game_folders_message</comment>
+        <translation>DuckStation tìm trò chơi trong các thư mục bạn thêm tại đây. Tránh thêm thư mục gốc của ổ lưu trữ vì quá trình quét sẽ mất rất nhiều thời gian.</translation>
+    </message>
+    <message>
+        <source>No game folders have been added.</source>
+        <comment>setup_wizard_game_folders_empty</comment>
+        <translation>Chưa thêm thư mục trò chơi nào.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%d folders added</source>
+        <comment>setup_wizard_game_folders_count</comment>
+        <extracomment>Android plural quantities: one=&quot;%d folder added&quot;; other=&quot;%d folders added&quot;</extracomment>
+        <translation>
+            <numerusform>Đã thêm %d thư mục</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Internal storage</source>
+        <comment>setup_wizard_internal_storage</comment>
+        <translation>Bộ nhớ trong</translation>
+    </message>
+    <message>
+        <source>You can play with the on-screen touch controls, so a controller is optional. To use one, connect it and map it automatically. Detailed bindings can be changed later in Input Settings.</source>
+        <comment>setup_wizard_input_setup_message</comment>
+        <translation>Bạn có thể chơi bằng các điều khiển cảm ứng trên màn hình nên không bắt buộc phải dùng tay cầm. Nếu muốn dùng tay cầm, hãy kết nối rồi chạy ánh xạ tự động. Bạn có thể đổi từng mục gán sau trong phần Cài đặt đầu vào.</translation>
+    </message>
+    <message>
+        <source>Automatic Mapping</source>
+        <comment>setup_wizard_automatic_mapping</comment>
+        <translation>Ánh xạ tự động</translation>
+    </message>
+    <message>
         <source>No BIOS Image Found</source>
         <comment>setup_wizard_no_bios_title</comment>
         <translation>Không tìm thấy ảnh BIOS</translation>
@@ -6596,6 +6782,59 @@ Are you sure you wish to continue without selecting a BIOS image?</source>
         <translation>Không tìm thấy ảnh BIOS nào. DuckStation sẽ KHÔNG THỂ chạy trò chơi nếu không có ảnh BIOS.
 
 Bạn có chắc muốn tiếp tục mà không chọn ảnh BIOS không?</translation>
+    </message>
+    <message numerus="yes">
+        <source>%d BIOS images found</source>
+        <comment>setup_wizard_bios_found</comment>
+        <extracomment>Android plural quantities: one=&quot;%d BIOS image found&quot;; other=&quot;%d BIOS images found&quot;</extracomment>
+        <translation>
+            <numerusform>Đã tìm thấy %d ảnh BIOS</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>You can install additional images if desired.</source>
+        <comment>setup_wizard_bios_install_more</comment>
+        <translation>Bạn có thể cài thêm ảnh BIOS nếu muốn.</translation>
+    </message>
+    <message>
+        <source>Games cannot run until you install one.</source>
+        <comment>setup_wizard_bios_install_required</comment>
+        <translation>Bạn cần cài đặt ảnh BIOS để chạy trò chơi.</translation>
+    </message>
+    <message>
+        <source>Advanced BIOS Settings</source>
+        <comment>setup_wizard_bios_advanced</comment>
+        <translation>Cài đặt BIOS nâng cao</translation>
+    </message>
+    <message>
+        <source>Image for each region and installed images</source>
+        <comment>setup_wizard_bios_advanced_summary</comment>
+        <translation>Ảnh BIOS theo khu vực và ảnh đã cài đặt</translation>
+    </message>
+    <message>
+        <source>Interface</source>
+        <comment>setup_wizard_interface_title</comment>
+        <translation>Giao diện</translation>
+    </message>
+    <message>
+        <source>Choose how DuckStation looks when it starts. You can change this later in Interface Settings.</source>
+        <comment>setup_wizard_interface_message</comment>
+        <translation>Chọn giao diện của DuckStation khi khởi động. Bạn có thể đổi lựa chọn này sau trong phần Cài đặt giao diện.</translation>
+    </message>
+    <message>
+        <source>Startup Interface</source>
+        <comment>setup_wizard_startup_interface</comment>
+        <translation>Giao diện khi khởi động</translation>
+    </message>
+    <message>
+        <source>It is intended for TVs and handheld gaming devices with a controller where the standard UI is not usable, and does not support all features.</source>
+        <comment>setup_wizard_big_picture_warning_message</comment>
+        <translation>Dành cho TV và thiết bị chơi game cầm tay dùng tay cầm, khi không thể dùng giao diện chuẩn. Một số tính năng không được hỗ trợ.</translation>
+    </message>
+    <message>
+        <source>Game List View</source>
+        <comment>setup_wizard_view_title</comment>
+        <translation>Kiểu hiển thị danh sách trò chơi</translation>
     </message>
     <message>
         <source>Swiping outside the controls moves the right stick. With Floating Left Stick on, only the right half of the screen does.</source>
@@ -6641,6 +6880,46 @@ Bạn có chắc muốn tiếp tục mà không chọn ảnh BIOS không?</trans
         <source>Automatic enabling is turned off, so these patches must be enabled manually.</source>
         <comment>patch_codes_compatibility_patches_manual</comment>
         <translation>Tính năng tự động bật đã tắt, vì vậy phải bật các bản vá này theo cách thủ công.</translation>
+    </message>
+    <message>
+        <source>Enables Immediate Key On/Off</source>
+        <comment>patch_codes_effect_spu_immediate_key_on_off</comment>
+        <translation>Cho phép bật/tắt tức thời các kênh âm thanh</translation>
+    </message>
+    <message>
+        <source>Draws Oversized Polygons</source>
+        <comment>patch_codes_effect_oversized_polygons</comment>
+        <translation>Vẽ đa giác quá cỡ</translation>
+    </message>
+    <message>
+        <source>Enables CD-ROM Read Speedup</source>
+        <comment>patch_codes_effect_cdrom_read_speedup</comment>
+        <translation>Bật tăng tốc đọc CD-ROM</translation>
+    </message>
+    <message>
+        <source>Audio mismatch, usually harmless</source>
+        <comment>disc_verify_item_audio_mismatch</comment>
+        <translation>Âm thanh không khớp, thường không ảnh hưởng đến trò chơi</translation>
+    </message>
+    <message>
+        <source>Not checked</source>
+        <comment>disc_verify_item_not_checked</comment>
+        <translation>Chưa kiểm tra</translation>
+    </message>
+    <message>
+        <source>Some audio tracks do not match the known dump. This is common, and usually caused by the disc drive&apos;s read offset when the disc was dumped. It is unlikely to affect gameplay, but a bad dump cannot be ruled out.</source>
+        <comment>disc_verify_audio_mismatch_description</comment>
+        <translation>Một số rãnh âm thanh không khớp với ảnh đĩa đã biết. Đây là hiện tượng phổ biến, thường do độ lệch đọc của ổ đĩa khi tạo ảnh đĩa. Hiện tượng này ít có khả năng ảnh hưởng đến việc chơi, nhưng cũng có thể ảnh đĩa bị lỗi.</translation>
+    </message>
+    <message>
+        <source>The remaining tracks could not be checked, because the first track does not match a known dump.</source>
+        <comment>disc_verify_not_checked_description</comment>
+        <translation>Không thể kiểm tra các rãnh còn lại vì rãnh đầu tiên không khớp với ảnh đĩa đã biết nào.</translation>
+    </message>
+    <message>
+        <source>RetroAchievements</source>
+        <comment>setup_wizard_achievements_title</comment>
+        <translation>RetroAchievements</translation>
     </message>
     <message>
         <source>Mailbox Presentation</source>
@@ -7368,20 +7647,6 @@ ${serial}: Mã sê-ri của trò chơi.</translation>
         <translation>Bạn có chắc muốn xóa BIOS có tên &apos;%s&apos; không? Thao tác này là vĩnh viễn.</translation>
     </message>
     <message>
-        <source>Import BIOS</source>
-        <comment>setup_wizard_bios_title</comment>
-        <translation>Nhập BIOS</translation>
-    </message>
-    <message>
-        <source>A PS1 or PS2 BIOS image is required to play games and is not optional.
-        This image should be dumped from your own console, using tools such as Caetla or Unirom. There are plenty of
-        guides available online on how to dump your console&apos;s BIOS.</source>
-        <comment>setup_wizard_bios_message</comment>
-        <translation>Cần có ảnh BIOS PS1 hoặc PS2 để chơi trò chơi, đây là yêu cầu bắt buộc.
-        Ảnh này nên được trích xuất từ máy chơi game của chính bạn bằng các công cụ như Caetla hoặc Unirom. Có rất nhiều
-        hướng dẫn trực tuyến về cách trích xuất BIOS của máy chơi game.</translation>
-    </message>
-    <message>
         <source>Console</source>
         <comment>settings_tab_console</comment>
         <translation>Máy chơi game</translation>
@@ -7415,16 +7680,6 @@ ${serial}: Mã sê-ri của trò chơi.</translation>
         <source>Theme, fonts, messages and statistics overlays</source>
         <comment>settings_tab_osd_summary</comment>
         <translation>Giao diện, phông chữ, thông báo và lớp phủ thống kê</translation>
-    </message>
-    <message>
-        <source>Region, CPU and CD-ROM</source>
-        <comment>settings_tab_console_summary</comment>
-        <translation>Khu vực, CPU và CD-ROM</translation>
-    </message>
-    <message>
-        <source>Speed, latency, rewind and save states</source>
-        <comment>settings_tab_emulation_summary</comment>
-        <translation>Tốc độ, độ trễ, tua lại và trạng thái lưu</translation>
     </message>
     <message>
         <source>Volume and sound output configuration</source>
@@ -7524,13 +7779,6 @@ ${serial}: Mã sê-ri của trò chơi.</translation>
         <source>Use Local Storage</source>
         <comment>bios_use_local_storage</comment>
         <translation>Dùng bộ nhớ cục bộ</translation>
-    </message>
-    <message>
-        <source>Keeps BIOS images in local storage, which file managers can access. These files are deleted if DuckStation is uninstalled.
-%s</source>
-        <comment>bios_use_local_storage_summary</comment>
-        <translation>Lưu ảnh BIOS trong bộ nhớ cục bộ để trình quản lý tệp có thể truy cập. Các tệp này sẽ bị xóa nếu bạn gỡ DuckStation.
-%s</translation>
     </message>
     <message>
         <source>Delete BIOS</source>
@@ -7689,11 +7937,6 @@ Bạn có muốn nhập ngay không?</translation>
         <source>Increases the field of view from 4:3 to the chosen display aspect ratio in 3D games.</source>
         <comment>settings_summary_widescreen_hack</comment>
         <translation>Tăng trường nhìn từ 4:3 sang tỉ lệ khung hình hiển thị đã chọn trong trò chơi 3D.</translation>
-    </message>
-    <message>
-        <source>Force 4:3 For FMVs</source>
-        <comment>settings_force_4_3_for_24_bit</comment>
-        <translation>Buộc 4:3 cho FMV</translation>
     </message>
     <message>
         <source>Switches back to 4:3 display aspect ratio when displaying 24-bit content, usually FMVs.</source>
@@ -7884,21 +8127,6 @@ Bạn có muốn nhập ngay không?</translation>
         <source>Writes backgrounds that can be replaced to the dump directory. Dumping can use a large amount of storage space.</source>
         <comment>settings_summary_enable_vram_write_dumping</comment>
         <translation>Ghi các ảnh nền có thể thay thế vào thư mục trích xuất. Việc trích xuất có thể chiếm nhiều dung lượng lưu trữ.</translation>
-    </message>
-    <message>
-        <source>Texture Replacement Settings</source>
-        <comment>settings_texture_replacement_settings</comment>
-        <translation>Cài đặt thay thế họa tiết</translation>
-    </message>
-    <message>
-        <source>These settings fine-tune the behavior of the texture replacement system.</source>
-        <comment>settings_summary_texture_replacement_settings</comment>
-        <translation>Các cài đặt này cho phép tinh chỉnh cách hoạt động của hệ thống thay thế họa tiết.</translation>
-    </message>
-    <message>
-        <source>This will restore all texture replacement settings in this dialog to their defaults. Do you want to continue?</source>
-        <comment>settings_texture_replacement_restore_defaults_message</comment>
-        <translation>Toàn bộ cài đặt thay thế họa tiết trong hộp thoại này sẽ được khôi phục về mặc định. Bạn có muốn tiếp tục không?</translation>
     </message>
     <message>
         <source>Texture Dumping Mode</source>
@@ -8234,6 +8462,16 @@ Bạn có muốn nhập ngay không?</translation>
         <translation>Đặt lại SPU khi trò chơi bắt đầu, loại bỏ tiếng vang BIOS còn sót lại trong các trò chơi không khởi tạo SPU. Không có tác dụng khi khởi động nhanh.</translation>
     </message>
     <message>
+        <source>SPU Immediate Key On/Off</source>
+        <comment>settings_spu_immediate_key_on_off</comment>
+        <translation>Bật/tắt tức thời các kênh âm thanh SPU</translation>
+    </message>
+    <message>
+        <source>Starts and stops voices as soon as the game requests it, instead of on the next audio sample. Can fix missing or stuck sounds when overclocking, but may break sound in other games.</source>
+        <comment>settings_summary_spu_immediate_key_on_off</comment>
+        <translation>Bắt đầu và dừng từng kênh âm thanh ngay khi trò chơi yêu cầu, không đợi đến mẫu âm thanh tiếp theo. Có thể khắc phục tình trạng mất tiếng hoặc âm thanh phát mãi khi ép xung, nhưng có thể gây lỗi âm thanh trong các trò chơi khác.</translation>
+    </message>
+    <message>
         <source>Performance enhancement - jumps directly between blocks instead of returning to the dispatcher.</source>
         <comment>settings_summary_recompiler_block_linking</comment>
         <translation>Cải thiện hiệu suất - nhảy trực tiếp giữa các khối thay vì quay lại bộ điều phối.</translation>
@@ -8347,6 +8585,16 @@ Bạn có muốn nhập ngay không?</translation>
         <source>Enables alignment and bus exceptions. Not needed for any known games.</source>
         <comment>settings_summary_recompiler_memory_exceptions</comment>
         <translation>Bật các ngoại lệ liên quan đến căn chỉnh địa chỉ và bus. Chưa có trò chơi nào được biết là cần tùy chọn này.</translation>
+    </message>
+    <message>
+        <source>Apply Patches Without Restart</source>
+        <comment>settings_apply_patches_without_restart</comment>
+        <translation>Áp dụng bản vá mà không khởi động lại</translation>
+    </message>
+    <message>
+        <source>Enables and disables patches that require a restart immediately. Intended for testing patches, and may crash games. Patches that need more memory than the system started with will still wait for a restart.</source>
+        <comment>settings_summary_apply_patches_without_restart</comment>
+        <translation>Bật hoặc tắt ngay các bản vá vốn yêu cầu khởi động lại trò chơi. Tùy chọn này dùng để thử nghiệm bản vá và có thể khiến trò chơi thoát đột ngột. Bản vá cần nhiều bộ nhớ hơn mức đã cấp khi khởi động trò chơi vẫn chỉ có hiệu lực sau khi khởi động lại trò chơi.</translation>
     </message>
     <message>
         <source>Depth Test Transparent Polygons</source>
@@ -9713,6 +9961,10 @@ Bản trích xuất của bạn có thể bị hỏng hoặc đĩa vật lý b�
     <message>
         <source>Screenshot Size:</source>
         <translation>Kích thước ảnh chụp màn hình:</translation>
+    </message>
+    <message>
+        <source>Screenshot Format:</source>
+        <translation>Định dạng ảnh chụp màn hình:</translation>
     </message>
     <message>
         <source>Quality:</source>
@@ -12822,48 +13074,16 @@ Nhấn Đặt lại sẽ khôi phục mã về giá trị quét được từ �
         <translation>1 khung hình</translation>
     </message>
     <message>
-        <source>2 Frames</source>
-        <translation>2 khung hình</translation>
-    </message>
-    <message>
-        <source>3 Frames</source>
-        <translation>3 khung hình</translation>
-    </message>
-    <message>
-        <source>4 Frames</source>
-        <translation>4 khung hình</translation>
-    </message>
-    <message>
-        <source>5 Frames</source>
-        <translation>5 khung hình</translation>
-    </message>
-    <message>
-        <source>6 Frames</source>
-        <translation>6 khung hình</translation>
-    </message>
-    <message>
-        <source>7 Frames</source>
-        <translation>7 khung hình</translation>
-    </message>
-    <message>
-        <source>8 Frames</source>
-        <translation>8 khung hình</translation>
-    </message>
-    <message>
-        <source>9 Frames</source>
-        <translation>9 khung hình</translation>
-    </message>
-    <message>
-        <source>10 Frames</source>
-        <translation>10 khung hình</translation>
-    </message>
-    <message>
         <source>Enable for Analog Input</source>
         <translation>Bật cho đầu vào analog</translation>
     </message>
     <message>
         <source>100% (Normal Speed)</source>
         <translation>100% (Tốc độ bình thường)</translation>
+    </message>
+    <message>
+        <source> Frames</source>
+        <translation> khung hình</translation>
     </message>
     <message>
         <source>Emulation Speed</source>
@@ -13194,14 +13414,6 @@ Nhấn Đặt lại sẽ khôi phục mã về giá trị quét được từ �
         <translation>-{:.1f} giây</translation>
     </message>
     <message>
-        <source>1 Frame</source>
-        <translation>1 khung hình</translation>
-    </message>
-    <message>
-        <source>10 Frames</source>
-        <translation>10 khung hình</translation>
-    </message>
-    <message>
         <source>10x</source>
         <translation>10x</translation>
     </message>
@@ -13234,64 +13446,32 @@ Nhấn Đặt lại sẽ khôi phục mã về giá trị quét được từ �
         <translation>1x</translation>
     </message>
     <message>
-        <source>2 Frames</source>
-        <translation>2 khung hình</translation>
-    </message>
-    <message>
         <source>2x</source>
         <translation>2x</translation>
-    </message>
-    <message>
-        <source>3 Frames</source>
-        <translation>3 khung hình</translation>
     </message>
     <message>
         <source>3x (for 720p)</source>
         <translation>3x (cho 720p)</translation>
     </message>
     <message>
-        <source>4 Frames</source>
-        <translation>4 khung hình</translation>
-    </message>
-    <message>
         <source>4x</source>
         <translation>4x</translation>
-    </message>
-    <message>
-        <source>5 Frames</source>
-        <translation>5 khung hình</translation>
     </message>
     <message>
         <source>5x (for 1080p)</source>
         <translation>5x (cho 1080p)</translation>
     </message>
     <message>
-        <source>6 Frames</source>
-        <translation>6 khung hình</translation>
-    </message>
-    <message>
         <source>6x (for 1440p)</source>
         <translation>6x (cho 1440p)</translation>
-    </message>
-    <message>
-        <source>7 Frames</source>
-        <translation>7 khung hình</translation>
     </message>
     <message>
         <source>7x</source>
         <translation>7x</translation>
     </message>
     <message>
-        <source>8 Frames</source>
-        <translation>8 khung hình</translation>
-    </message>
-    <message>
         <source>8x</source>
         <translation>8x</translation>
-    </message>
-    <message>
-        <source>9 Frames</source>
-        <translation>9 khung hình</translation>
     </message>
     <message>
         <source>9x (for 4K)</source>
@@ -13438,6 +13618,10 @@ Bạn có muốn xóa trạng thái lưu và vẫn khởi động trò chơi kh�
         <translation>Áp dụng bản vá ảnh đĩa</translation>
     </message>
     <message>
+        <source>Apply Patches Without Restart</source>
+        <translation>Áp dụng bản vá mà không khởi động lại</translation>
+    </message>
+    <message>
         <source>Are you sure you want to clear all mappings for this controller?
 
 You cannot undo this action.</source>
@@ -13494,6 +13678,10 @@ Bạn không thể hoàn tác thao tác này.</translation>
         <translation>Tự động phát hiện</translation>
     </message>
     <message>
+        <source>Auto-Enable Patches</source>
+        <translation>Tự động bật bản vá</translation>
+    </message>
+    <message>
         <source>Automatic</source>
         <translation>Tự động</translation>
     </message>
@@ -13524,6 +13712,10 @@ Bạn không thể hoàn tác thao tác này.</translation>
     <message>
         <source>Automatically applies patches to disc images when they are present, currently only PPF is supported.</source>
         <translation>Tự động áp dụng bản vá cho ảnh đĩa khi có, hiện chỉ hỗ trợ PPF.</translation>
+    </message>
+    <message>
+        <source>Automatically enables game patches made for enhancements such as PGXP and widescreen rendering, when available and the enhancement is in use.</source>
+        <translation>Tự động bật bản vá trò chơi cho các tính năng cải tiến như PGXP và kết xuất màn hình rộng khi có bản vá phù hợp và tính năng đó đang được sử dụng.</translation>
     </message>
     <message>
         <source>Automatically resizes the window to match the internal resolution.</source>
@@ -14298,6 +14490,10 @@ Bạn không thể hoàn tác thao tác này.</translation>
         <translation>Xuất những họa tiết đã có bản thay thế được nạp.</translation>
     </message>
     <message>
+        <source>Emulates the console GPU&apos;s texture cache in the software renderer. Fixes games which sample the framebuffer while drawing to it, but reduces performance.</source>
+        <translation>Mô phỏng bộ nhớ đệm họa tiết của GPU máy chơi game trong trình kết xuất phần mềm. Khắc phục lỗi ở các trò chơi lấy mẫu từ bộ đệm khung hình trong khi đang vẽ vào đó, nhưng làm giảm hiệu năng.</translation>
+    </message>
+    <message>
         <source>Emulation Settings</source>
         <translation>Cài đặt giả lập</translation>
     </message>
@@ -14422,6 +14618,10 @@ Bạn không thể hoàn tác thao tác này.</translation>
         <translation>Bật ngoại lệ căn chỉnh và bus. Không cần thiết cho bất kỳ trò chơi nào đã biết.</translation>
     </message>
     <message>
+        <source>Enables and disables patches that require a restart immediately. Intended for testing patches, and may crash games. Patches that need more memory than the system started with will still wait for a restart.</source>
+        <translation>Bật hoặc tắt ngay các bản vá vốn yêu cầu khởi động lại trò chơi. Tùy chọn này dùng để thử nghiệm bản vá và có thể khiến trò chơi thoát đột ngột. Bản vá cần nhiều bộ nhớ hơn mức đã cấp khi khởi động trò chơi vẫn chỉ có hiệu lực sau khi khởi động lại trò chơi.</translation>
+    </message>
+    <message>
         <source>Fast Forward While Loading</source>
         <translation>Tua nhanh khi tải</translation>
     </message>
@@ -14498,12 +14698,20 @@ Bạn không thể hoàn tác thao tác này.</translation>
         <translation>Chuỗi</translation>
     </message>
     <message>
+        <source>Shows the history of frame rendering times as a graph in the top-right corner of the display.</source>
+        <translation>Hiển thị lịch sử thời gian kết xuất khung hình dưới dạng biểu đồ ở góc trên bên phải màn hình.</translation>
+    </message>
+    <message>
         <source>Size</source>
         <translation>Kích thước</translation>
     </message>
     <message>
         <source>Skips over the busy loop that games use to wait for vertical blank.</source>
         <translation>Bỏ qua vòng lặp chờ bận mà game dùng để đợi khoảng trống quét dọc.</translation>
+    </message>
+    <message>
+        <source>Software Renderer Texture Cache</source>
+        <translation>Bộ nhớ đệm họa tiết của trình kết xuất phần mềm</translation>
     </message>
     <message>
         <source>Stops games from timing out while waiting for vertical blank when overclocking.</source>
@@ -16564,10 +16772,6 @@ Hãy kiểm tra tên người dùng và mật khẩu rồi thử lại.</transla
         <translation>Hiển thị đồng hồ ở vị trí đã chọn khi thử thách bảng xếp hạng đang hoạt động.</translation>
     </message>
     <message>
-        <source>Shows a visual history of frame times in the upper-left corner of the display.</source>
-        <translation>Hiển thị biểu đồ lịch sử thời gian khung hình ở góc trên bên trái màn hình.</translation>
-    </message>
-    <message>
         <source>Shows enhancement settings in the bottom-right corner of the screen.</source>
         <translation>Hiển thị cài đặt cải tiến ở góc dưới bên phải màn hình.</translation>
     </message>
@@ -17326,6 +17530,13 @@ Bạn vẫn muốn {1} chứ?</translation>
         </translation>
     </message>
     <message numerus="yes">
+        <source>%n Frames</source>
+        <comment>Runahead frame count</comment>
+        <translation>
+            <numerusform>%n khung hình</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
         <source>%n button(s)</source>
         <translation>
             <numerusform>%n nút</numerusform>
@@ -17715,6 +17926,10 @@ Bạn có muốn bật mã gian lận ngay không?</translation>
         <translation>Không có mã gian lận nào cho trò chơi này.</translation>
     </message>
     <message>
+        <source>No matching cheats found. Clear the search box to show all cheats.</source>
+        <translation>Không tìm thấy mã gian lận phù hợp. Hãy xóa nội dung ô tìm kiếm để hiện tất cả mã gian lận.</translation>
+    </message>
+    <message>
         <source>PCSXR/Libretro Cheat Files (*.cht *.txt);;All Files (*.*)</source>
         <translation>Tệp mã gian lận PCSXR/Libretro (*.cht *.txt);;Tất cả tệp (*.*)</translation>
     </message>
@@ -17989,6 +18204,11 @@ Bạn có chắc muốn tiếp tục không?</translation>
         <source>Reset SPU On Game Start</source>
         <comment>GameDatabase::Trait</comment>
         <translation>Đặt lại SPU khi bắt đầu trò chơi</translation>
+    </message>
+    <message>
+        <source>Force Software Texture Cache</source>
+        <comment>GameDatabase::Trait</comment>
+        <translation>Buộc dùng bộ nhớ đệm họa tiết của trình kết xuất phần mềm</translation>
     </message>
     <message>
         <source>Unknown</source>
@@ -18291,8 +18511,30 @@ Bạn có chắc muốn tiếp tục không?</translation>
         <translation>Bản sửa đổi: {}</translation>
     </message>
     <message>
-        <source>No known dump found that matches this hash.</source>
-        <translation>Không tìm thấy bản trích xuất đã biết khớp với mã băm này.</translation>
+        <source>Data track mismatch, the image may be modified or damaged.</source>
+        <translation>Rãnh dữ liệu không khớp. Ảnh đĩa có thể đã bị sửa đổi hoặc bị hỏng.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Data track matches, %n audio tracks have the wrong length</source>
+        <comment>Image verification</comment>
+        <translation>
+            <numerusform>Rãnh dữ liệu khớp, %n rãnh âm thanh có độ dài không đúng</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Data track matches, %n audio tracks differ (usually harmless)</source>
+        <comment>Image verification</comment>
+        <translation>
+            <numerusform>Rãnh dữ liệu khớp, %n rãnh âm thanh không khớp (thường không ảnh hưởng đến trò chơi)</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>All tracks match a known dump</source>
+        <translation>Tất cả các rãnh đều khớp với một ảnh đĩa đã biết</translation>
+    </message>
+    <message>
+        <source>Data track does not match any known dump, the image may be modified or damaged.</source>
+        <translation>Rãnh dữ liệu không khớp với ảnh đĩa đã biết nào. Ảnh đĩa có thể đã bị sửa đổi hoặc bị hỏng.</translation>
     </message>
     <message>
         <source>Serial Mismatch: Disc {} vs Hash {}</source>
@@ -18752,6 +18994,22 @@ Quét đệ quy mất nhiều thời gian hơn nhưng sẽ phát hiện tệp tr
         <translation>Khi bật tùy chọn này, các kênh âm thanh SPU bắt đầu và dừng ngay lập tức, có thể khắc phục tình trạng mất tiếng khi ép xung.</translation>
     </message>
     <message>
+        <source>Draws Oversized Polygons</source>
+        <translation>Vẽ đa giác quá cỡ</translation>
+    </message>
+    <message>
+        <source>Draws polygons which are too large for the console&apos;s GPU when enabled, which can fill in missing walls or floors near the camera.</source>
+        <translation>Khi bật, tùy chọn này vẽ các đa giác vượt quá giới hạn kích thước của GPU máy chơi game. Điều này có thể làm hiện lại những phần tường hoặc sàn bị thiếu gần camera.</translation>
+    </message>
+    <message>
+        <source>Enables CD-ROM Read Speedup</source>
+        <translation>Bật tăng tốc đọc CD-ROM</translation>
+    </message>
+    <message>
+        <source>Uses maximum CD-ROM read speedup when enabled, unless you have selected a specific speed.</source>
+        <translation>Khi bật, tùy chọn này tăng tốc đọc CD-ROM tối đa, trừ khi bạn đã chọn một tốc độ cụ thể.</translation>
+    </message>
+    <message>
         <source>Only one of these patches can be enabled at a time. Enabling this patch disables the others.</source>
         <translation>Mỗi lần chỉ bật được một trong các bản vá này. Bật bản vá này sẽ tắt các bản vá còn lại.</translation>
     </message>
@@ -19048,6 +19306,14 @@ Quét đệ quy mất nhiều thời gian hơn nhưng sẽ phát hiện tệp tr
         <translation>Tính mã băm thất bại</translation>
     </message>
     <message>
+        <source>This track could not be checked, because the first track does not match a known dump.</source>
+        <translation>Không thể kiểm tra rãnh này vì rãnh đầu tiên không khớp với ảnh đĩa đã biết nào.</translation>
+    </message>
+    <message>
+        <source>This audio track does not match the known dump. This is common, and usually caused by the disc drive&apos;s read offset when the disc was dumped. It is unlikely to affect gameplay, but a bad dump cannot be ruled out.</source>
+        <translation>Rãnh âm thanh này không khớp với ảnh đĩa đã biết. Đây là hiện tượng phổ biến, thường do độ lệch đọc của ổ đĩa khi tạo ảnh đĩa. Hiện tượng này ít có khả năng ảnh hưởng đến việc chơi, nhưng cũng có thể ảnh đĩa bị lỗi.</translation>
+    </message>
+    <message>
         <source>Search on redump.info</source>
         <translation>Tìm trên redump.info</translation>
     </message>
@@ -19237,6 +19503,10 @@ Quét đệ quy mất nhiều thời gian hơn nhưng sẽ phát hiện tệp tr
     <message>
         <source>Disable Upscaled Direct Textures</source>
         <translation>Tắt tăng độ phân giải họa tiết màu trực tiếp</translation>
+    </message>
+    <message>
+        <source>Software Renderer Texture Cache</source>
+        <translation>Bộ nhớ đệm họa tiết của trình kết xuất phần mềm</translation>
     </message>
     <message>
         <source>PGXP</source>
@@ -19685,6 +19955,10 @@ Quét đệ quy mất nhiều thời gian hơn nhưng sẽ phát hiện tệp tr
     <message>
         <source>Crops vertex colours to 5:5:5 before modulating with the texture colour, which typically results in more visible banding. This is a characteristic of the &quot;old&quot; GPUs found in early model consoles.</source>
         <translation>Cắt màu đỉnh về 5:5:5 trước khi điều biến với màu họa tiết, thường khiến các dải màu rõ hơn. Đây là đặc điểm của GPU “cũ” trong các mẫu máy chơi game đời đầu.</translation>
+    </message>
+    <message>
+        <source>Emulates the console GPU&apos;s texture cache in the software renderer. Fixes games which sample the framebuffer while drawing to it, but reduces performance.</source>
+        <translation>Mô phỏng bộ nhớ đệm họa tiết của GPU máy chơi game trong trình kết xuất phần mềm. Khắc phục lỗi ở các trò chơi lấy mẫu từ bộ đệm khung hình trong khi đang vẽ vào đó, nhưng làm giảm hiệu năng.</translation>
     </message>
     <message>
         <source>Scales line skipping in interlaced rendering to the internal resolution. This makes the combing less obvious at higher resolutions. Usually safe to enable.</source>
@@ -23792,6 +24066,30 @@ Lỗi: {1}</translation>
         <source>Select path to memory card image</source>
         <translation>Chọn đường dẫn tới ảnh thẻ nhớ</translation>
     </message>
+    <message>
+        <source>New Card...</source>
+        <translation>Thẻ mới...</translation>
+    </message>
+    <message>
+        <source>Edit Card...</source>
+        <translation>Chỉnh sửa thẻ...</translation>
+    </message>
+    <message>
+        <source>Reset to Default</source>
+        <translation>Đặt lại về mặc định</translation>
+    </message>
+    <message>
+        <source>Select path to new memory card image</source>
+        <translation>Chọn đường dẫn lưu ảnh thẻ nhớ mới</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Lỗi</translation>
+    </message>
+    <message>
+        <source>Failed to create memory card &apos;%1&apos;: %2</source>
+        <translation>Không thể tạo thẻ nhớ '%1': %2</translation>
+    </message>
 </context>
 <context>
     <name>MemoryEditorWindow</name>
@@ -24441,16 +24739,91 @@ Lỗi: {1}</translation>
         <translation>Độ bù rung mô-tơ lớn</translation>
     </message>
     <message>
-        <source>Sets the bias value for the large vibration motor. If vibration in some games is too weak or not functioning, try increasing this value. Negative values will decrease the intensity of vibration.</source>
-        <translation>Đặt giá trị bù cho mô-tơ rung lớn. Nếu rung trong một số trò chơi quá yếu hoặc không hoạt động, hãy thử tăng giá trị này. Giá trị âm sẽ giảm cường độ rung.</translation>
-    </message>
-    <message>
         <source>Small Motor Vibration Bias</source>
         <translation>Độ bù rung mô-tơ nhỏ</translation>
     </message>
+</context>
+<context>
+    <name>NeGconRumble</name>
+    <message>
+        <source>Disable Simultaneous Opposing Cardinal Directions</source>
+        <translation>Chặn nhấn đồng thời hai hướng đối nhau</translation>
+    </message>
+    <message>
+        <source>Prevents concurrent left/right or up/down inputs from being presented to the game.</source>
+        <translation>Ngăn gửi đồng thời cả hai tín hiệu trái và phải hoặc lên và xuống tới trò chơi.</translation>
+    </message>
+    <message>
+        <source>Sets deadzone for steering axis.</source>
+        <translation>Đặt vùng chết cho trục lái.</translation>
+    </message>
+    <message>
+        <source>Sets saturation for steering axis.</source>
+        <translation>Đặt mức bão hòa cho trục lái.</translation>
+    </message>
+    <message>
+        <source>Sets linearity for steering axis.</source>
+        <translation>Đặt độ tuyến tính cho trục lái.</translation>
+    </message>
+    <message>
+        <source>Sets scaling for steering axis.</source>
+        <translation>Đặt tỷ lệ cho trục lái.</translation>
+    </message>
+    <message>
+        <source>Sets deadzone for button I.</source>
+        <translation>Đặt vùng chết cho nút I.</translation>
+    </message>
+    <message>
+        <source>Sets saturation for button I.</source>
+        <translation>Đặt mức bão hòa cho nút I.</translation>
+    </message>
+    <message>
+        <source>Sets linearity for button I.</source>
+        <translation>Đặt độ tuyến tính cho nút I.</translation>
+    </message>
+    <message>
+        <source>Sets scaling for button I.</source>
+        <translation>Đặt tỷ lệ cho nút I.</translation>
+    </message>
+    <message>
+        <source>Sets deadzone for button II.</source>
+        <translation>Đặt vùng chết cho nút II.</translation>
+    </message>
+    <message>
+        <source>Sets saturation for button II.</source>
+        <translation>Đặt mức bão hòa cho nút II.</translation>
+    </message>
+    <message>
+        <source>Sets linearity for button II.</source>
+        <translation>Đặt độ tuyến tính cho nút II.</translation>
+    </message>
+    <message>
+        <source>Sets scaling for button II.</source>
+        <translation>Đặt tỷ lệ cho nút II.</translation>
+    </message>
+    <message>
+        <source>Sets deadzone for left trigger.</source>
+        <translation>Đặt vùng chết cho cò trái.</translation>
+    </message>
+    <message>
+        <source>Sets saturation for left trigger.</source>
+        <translation>Đặt mức bão hòa cho cò trái.</translation>
+    </message>
+    <message>
+        <source>Sets linearity for left trigger.</source>
+        <translation>Đặt độ tuyến tính cho cò trái.</translation>
+    </message>
+    <message>
+        <source>Sets scaling for left trigger.</source>
+        <translation>Đặt tỷ lệ cho cò trái.</translation>
+    </message>
+    <message>
+        <source>Sets the bias value for the large vibration motor. If vibration in some games is too weak or not functioning, try increasing this value. Negative values will decrease the intensity of vibration.</source>
+        <translation>Đặt độ bù rung cho mô-tơ lớn. Nếu rung quá yếu hoặc hoàn toàn không rung trong một số trò chơi, hãy thử tăng giá trị này. Giá trị âm sẽ giảm cường độ rung.</translation>
+    </message>
     <message>
         <source>Sets the bias value for the small vibration motor. If vibration in some games is too weak or not functioning, try increasing this value. Negative values will decrease the intensity of vibration.</source>
-        <translation>Đặt giá trị bù cho mô-tơ rung nhỏ. Nếu rung trong một số trò chơi quá yếu hoặc không hoạt động, hãy thử tăng giá trị này. Giá trị âm sẽ giảm cường độ rung.</translation>
+        <translation>Đặt độ bù rung cho mô-tơ nhỏ. Nếu rung quá yếu hoặc hoàn toàn không rung trong một số trò chơi, hãy thử tăng giá trị này. Giá trị âm sẽ giảm cường độ rung.</translation>
     </message>
 </context>
 <context>
@@ -25387,9 +25760,9 @@ Lối tắt sẽ được tạo tại:
         <translation>Không hỏi lại</translation>
     </message>
     <message>
-        <source>Failed to create launcher shortcut shortcut:
+        <source>Failed to create launcher shortcut:
 %1</source>
-        <translation>Không thể tạo lối tắt khởi chạy:
+        <translation>Không thể tạo lối tắt để khởi chạy DuckStation:
 %1</translation>
     </message>
     <message>
@@ -25512,6 +25885,12 @@ Bạn có muốn cập nhật lối tắt để trỏ đến vị trí hiện t�
     <message>
         <source>Could not read %1.</source>
         <translation>Không thể đọc %1.</translation>
+    </message>
+    <message>
+        <source>%1 already exists.
+Do you want to replace it?</source>
+        <translation>%1 đã tồn tại.
+Bạn có muốn thay thế tệp này không?</translation>
     </message>
 </context>
 <context>
@@ -28153,6 +28532,10 @@ Bạn phải lưu vào thẻ nhớ và đặt lại trò chơi để xóa mọi 
         <translation>Đã bật chiếu sáng đỉnh.</translation>
     </message>
     <message>
+        <source>Drawing of oversized polygons disabled.</source>
+        <translation>Đã tắt tính năng vẽ đa giác quá cỡ.</translation>
+    </message>
+    <message>
         <source>Downsampling disabled.</source>
         <translation>Đã tắt giảm mẫu.</translation>
     </message>
@@ -28175,6 +28558,10 @@ Bạn phải lưu vào thẻ nhớ và đặt lại trò chơi để xóa mọi 
     <message>
         <source>Texture modulation cropping disabled.</source>
         <translation>Đã tắt cắt màu khi điều biến họa tiết.</translation>
+    </message>
+    <message>
+        <source>Software renderer texture cache disabled.</source>
+        <translation>Đã tắt bộ nhớ đệm họa tiết của trình kết xuất phần mềm.</translation>
     </message>
     <message>
         <source>GPU texture cache disabled.</source>

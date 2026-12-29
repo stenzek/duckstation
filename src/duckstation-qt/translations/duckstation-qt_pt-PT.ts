@@ -1101,6 +1101,14 @@ Esta sessão será iniciada em modo offline.</translation>
         <translation> setores</translation>
     </message>
     <message>
+        <source>UI Scale:</source>
+        <translation>Escala da interface:</translation>
+    </message>
+    <message>
+        <source>Reset UI Scale</source>
+        <translation>Repor a escala da interface</translation>
+    </message>
+    <message>
         <source>Emulation Settings</source>
         <translation>Definições de emulação</translation>
     </message>
@@ -1115,6 +1123,10 @@ Esta sessão será iniciada em modo offline.</translation>
     <message>
         <source>SPU Immediate Key On/Off</source>
         <translation>Ativação e desativação imediatas das vozes da SPU</translation>
+    </message>
+    <message>
+        <source>Apply Patches Without Restart</source>
+        <translation>Aplicar modificações sem reiniciar</translation>
     </message>
     <message>
         <source>Physical Disc Readahead:</source>
@@ -1248,12 +1260,28 @@ Esta sessão será iniciada em modo offline.</translation>
         <translation>Selecionado</translation>
     </message>
     <message>
+        <source>Enables and disables patches that require a restart immediately. Intended for testing patches, and may crash games. Patches that need more memory than the system started with will still wait for a restart.</source>
+        <translation>Ativa e desativa de imediato as modificações que exigem um reinício. Destina-se a testar modificações e pode provocar falhas nos jogos. As modificações que necessitem de mais memória do que a disponível no arranque do sistema continuam a exigir um reinício.</translation>
+    </message>
+    <message>
         <source>Starts and stops voices as soon as the game requests it, instead of on the next audio sample. Can fix missing or stuck sounds when overclocking, but may break sound in other games.</source>
         <translation>Inicia e interrompe as vozes assim que o jogo o solicita, sem esperar pela amostra de áudio seguinte. Ao fazer overclock, pode corrigir sons que não se ouvem ou que não param de tocar, mas pode causar problemas de som noutros jogos.</translation>
     </message>
     <message>
         <source>Allows booting libcrypt-protected games without the required subchannel data, such as an SBI file. These games will not run correctly.</source>
         <translation>Permite iniciar jogos protegidos por LibCrypt sem os dados de subcanal necessários, como os de um ficheiro SBI. Estes jogos não irão funcionar corretamente.</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Predefinição</translation>
+    </message>
+    <message>
+        <source>UI Scale</source>
+        <translation>Escala da interface</translation>
+    </message>
+    <message>
+        <source>Changes the size of the interface, on top of the scaling already applied by your system.</source>
+        <translation>Ajusta o tamanho da interface aplicando um fator adicional ao redimensionamento do sistema.</translation>
     </message>
     <message>
         <source>Sets the speed of the host drive when using physical discs. Higher speeds can reduce stutter, but make the drive louder. Set to &quot;Don&apos;t Change&quot; to leave the drive at its own speed. Not all drives support this.</source>
@@ -2233,11 +2261,6 @@ Estes ficheiros serão eliminados se o DuckStation for desinstalado.</translatio
         <translation>Controlo da latência</translation>
     </message>
     <message>
-        <source>Configuration</source>
-        <comment>settings_category_audio_configuration</comment>
-        <translation>Configuração</translation>
-    </message>
-    <message>
         <source>Volume Control</source>
         <comment>settings_category_audio_volume</comment>
         <translation>Controlo de volume</translation>
@@ -2256,11 +2279,6 @@ Estes ficheiros serão eliminados se o DuckStation for desinstalado.</translatio
         <source>Debug Settings</source>
         <comment>settings_category_debug</comment>
         <translation>Definições de depuração</translation>
-    </message>
-    <message>
-        <source>On-Screen Display</source>
-        <comment>settings_category_osd</comment>
-        <translation>Exibição no Ecrã</translation>
     </message>
     <message>
         <source>Speed Control</source>
@@ -2291,11 +2309,6 @@ Estes ficheiros serão eliminados se o DuckStation for desinstalado.</translatio
         <source>Notifications</source>
         <comment>settings_category_achievement_notifications</comment>
         <translation>Notificações</translation>
-    </message>
-    <message>
-        <source>Overlays</source>
-        <comment>settings_category_achievement_overlays</comment>
-        <translation>Sobreposições</translation>
     </message>
     <message>
         <source>Touchscreen Controller Opacity</source>
@@ -2891,11 +2904,6 @@ Estes ficheiros serão eliminados se o DuckStation for desinstalado.</translatio
         <translation>Retroceder</translation>
     </message>
     <message>
-        <source>Save States</source>
-        <comment>settings_category_save_states</comment>
-        <translation>Gravações de Estado</translation>
-    </message>
-    <message>
         <source>Enable Rewinding</source>
         <comment>settings_rewind_enable</comment>
         <translation>Ativar retrocesso</translation>
@@ -3299,16 +3307,6 @@ Estes ficheiros serão eliminados se o DuckStation for desinstalado.</translatio
         <translation>Bem-vindo ao DuckStation!</translation>
     </message>
     <message>
-        <source>Please choose a theme and language, then tap Next to get started.</source>
-        <comment>setup_wizard_welcome_second_paragraph</comment>
-        <translation>Escolha um tema e um idioma e toque em Seguinte para começar.</translation>
-    </message>
-    <message>
-        <source>Connect a controller and use automatic mapping for either player. Detailed bindings can be changed later in Input Settings.</source>
-        <comment>setup_wizard_input_setup_message</comment>
-        <translation>Ligue um comando e utilize o mapeamento automático para qualquer um dos jogadores. Pode alterar as atribuições detalhadas mais tarde nas Definições de entrada.</translation>
-    </message>
-    <message>
         <source>Mapped Device</source>
         <comment>setup_wizard_mapped_device</comment>
         <translation>Dispositivo mapeado</translation>
@@ -3341,11 +3339,6 @@ Are you sure you wish to continue without selecting a BIOS image?</source>
         <translation>Não foram encontradas imagens de BIOS. O DuckStation NÃO poderá executar jogos sem uma imagem de BIOS.
 
 Tem a certeza de que pretende continuar sem selecionar uma imagem de BIOS?</translation>
-    </message>
-    <message>
-        <source>View Selection</source>
-        <comment>setup_wizard_view_title</comment>
-        <translation>Seleção da Vista</translation>
     </message>
     <message>
         <source>List View</source>
@@ -3405,11 +3398,6 @@ Tem a certeza de que pretende continuar sem selecionar uma imagem de BIOS?</tran
         <source>Hides touch controls after the specified time. A delay of zero will not hide the controls.</source>
         <comment>settings_summary_touchscreen_auto_hide_time</comment>
         <translation>Oculta os controlos táteis após o tempo indicado. Um atraso de zero não ocultará os controlos.</translation>
-    </message>
-    <message>
-        <source>Advanced Settings</source>
-        <comment>settings_advanced</comment>
-        <translation>Configurações Avançadas</translation>
     </message>
     <message>
         <source>Disable All</source>
@@ -3554,6 +3542,21 @@ A disposição do seu comando tátil também foi convertida. Como a disposição
         <source>Stops games from timing out while waiting for vertical blank when overclocking.</source>
         <comment>settings_summary_idle_timeout_scale</comment>
         <translation>Impede que os jogos excedam o tempo limite enquanto aguardam pelo intervalo de apagamento vertical durante o overclock.</translation>
+    </message>
+    <message>
+        <source>Keeps BIOS images where file managers can access them.</source>
+        <comment>bios_use_local_storage_summary</comment>
+        <translation>Armazena as imagens da BIOS em um local acessível a gestores de ficheiros.</translation>
+    </message>
+    <message>
+        <source>BIOS Folder Location</source>
+        <comment>bios_folder_location</comment>
+        <translation>Local da pasta da BIOS</translation>
+    </message>
+    <message>
+        <source>Use 4:3 For FMVs</source>
+        <comment>settings_force_4_3_for_24_bit</comment>
+        <translation>Usar 4:3 nas sequências de vídeo</translation>
     </message>
     <message>
         <source>Enable Recompiler Idle Loop Fast Forward</source>
@@ -4131,6 +4134,16 @@ A disposição do seu comando tátil também foi convertida. Como a disposição
         <translation>Utiliza uma segunda thread para desenhar os gráficos. Proporciona uma melhoria significativa da velocidade e é seguro utilizar.</translation>
     </message>
     <message>
+        <source>Software Renderer Texture Cache</source>
+        <comment>settings_sw_texture_cache</comment>
+        <translation>Cache de texturas do renderizador por software</translation>
+    </message>
+    <message>
+        <source>Emulates the console GPU&apos;s texture cache in the software renderer. Fixes games which sample the framebuffer while drawing to it, but reduces performance.</source>
+        <comment>settings_summary_sw_texture_cache</comment>
+        <translation>Emula o cache de texturas da GPU da consola no renderizador por software. Corrige problemas em jogos que leem a memória intermédia de imagem enquanto desenham nessa mesma memória, mas reduz o desempenho.</translation>
+    </message>
+    <message>
         <source>OSD Theme</source>
         <comment>settings_fullscreen_ui_theme</comment>
         <translation>Tema do OSD</translation>
@@ -4236,6 +4249,11 @@ A disposição do seu comando tátil também foi convertida. Como a disposição
         <translation>Tem a certeza de que pretende eliminar %s? Esta ação não pode ser anulada.</translation>
     </message>
     <message>
+        <source>Audio Output</source>
+        <comment>settings_category_audio_configuration</comment>
+        <translation>Saída de áudio</translation>
+    </message>
+    <message>
         <source>Surround Decoding</source>
         <comment>settings_category_audio_surround</comment>
         <translation>Descodificação de som surround</translation>
@@ -4281,6 +4299,26 @@ A disposição do seu comando tátil também foi convertida. Como a disposição
         <translation>Mostra o título de cada jogo por baixo da respetiva capa na vista em grelha.</translation>
     </message>
     <message>
+        <source>Grid Columns (Portrait)</source>
+        <comment>settings_grid_columns_portrait</comment>
+        <translation>Colunas da grelha (vertical)</translation>
+    </message>
+    <message>
+        <source>Sets how many covers fit across the grid view in portrait. Pinching the grid also changes this.</source>
+        <comment>settings_summary_grid_columns_portrait</comment>
+        <translation>Define quantas capas cabem em cada linha da grelha na orientação vertical. Também pode alterar este número com um gesto de pinça na grelha.</translation>
+    </message>
+    <message>
+        <source>Grid Columns (Landscape)</source>
+        <comment>settings_grid_columns_landscape</comment>
+        <translation>Colunas da grelha (horizontal)</translation>
+    </message>
+    <message>
+        <source>Sets how many covers fit across the grid view in landscape. Pinching the grid also changes this.</source>
+        <comment>settings_summary_grid_columns_landscape</comment>
+        <translation>Define quantas capas cabem em cada linha da grelha na orientação horizontal. Também pode alterar este número com um gesto de pinça na grelha.</translation>
+    </message>
+    <message>
         <source>Show Start File Button</source>
         <comment>settings_show_start_file_button</comment>
         <translation>Mostrar botão «Iniciar Ficheiro»</translation>
@@ -4306,6 +4344,16 @@ A disposição do seu comando tátil também foi convertida. Como a disposição
         <translation>Renderização Básica</translation>
     </message>
     <message>
+        <source>More Settings</source>
+        <comment>settings_category_more_settings</comment>
+        <translation>Mais definições</translation>
+    </message>
+    <message>
+        <source>Filtering &amp; Scaling</source>
+        <comment>settings_category_graphics_filtering</comment>
+        <translation>Filtragem e redimensionamento</translation>
+    </message>
+    <message>
         <source>Advanced Rendering</source>
         <comment>settings_category_graphics_advanced_rendering</comment>
         <translation>Renderização Avançada</translation>
@@ -4314,6 +4362,11 @@ A disposição do seu comando tátil também foi convertida. Como a disposição
         <source>Graphics Settings</source>
         <comment>settings_category_graphics_settings</comment>
         <translation>Definições gráficas</translation>
+    </message>
+    <message>
+        <source>Indicators</source>
+        <comment>settings_category_achievement_overlays</comment>
+        <translation>Indicadores</translation>
     </message>
     <message>
         <source>From Game List</source>
@@ -4840,6 +4893,11 @@ A disposição do seu comando tátil também foi convertida. Como a disposição
         <translation>Alternar Renderização por Software</translation>
     </message>
     <message>
+        <source>Toggle On-Screen Display</source>
+        <comment>emulation_menu_toggle_osd</comment>
+        <translation>Alternar informações no ecrã</translation>
+    </message>
+    <message>
         <source>Change Disc</source>
         <comment>emulation_menu_change_media</comment>
         <translation>Mudar Disco</translation>
@@ -4873,6 +4931,16 @@ A disposição do seu comando tátil também foi convertida. Como a disposição
         <source>Controller Settings</source>
         <comment>emulation_menu_input_settings</comment>
         <translation>Configurações de Comando</translation>
+    </message>
+    <message>
+        <source>Press to show or hide, hold to move</source>
+        <comment>emulation_menu_edit_hint_gamepad</comment>
+        <translation>Prima para mostrar ou ocultar, mantenha premido para mover</translation>
+    </message>
+    <message>
+        <source>Save State Options</source>
+        <comment>settings_category_save_states</comment>
+        <translation>Opções de gravações de estado</translation>
     </message>
     <message>
         <source>Saves state periodically so you can rewind any mistakes while playing.</source>
@@ -5398,6 +5466,16 @@ A disposição do seu comando tátil também foi convertida. Como a disposição
         <translation>Copiar definições de pós-processamento</translation>
     </message>
     <message>
+        <source>Skip</source>
+        <comment>setup_wizard_skip</comment>
+        <translation>Ignorar</translation>
+    </message>
+    <message>
+        <source>%1$d of %2$d</source>
+        <comment>setup_wizard_page_format</comment>
+        <translation>%1$d de %2$d</translation>
+    </message>
+    <message>
         <source>Just a few setup steps are necessary before you can run games.</source>
         <comment>setup_wizard_welcome_first_paragraph</comment>
         <translation>São necessários apenas alguns passos de configuração antes de poder executar jogos.</translation>
@@ -5406,11 +5484,6 @@ A disposição do seu comando tátil também foi convertida. Como a disposição
         <source>Game Folders</source>
         <comment>setup_wizard_game_folders_title</comment>
         <translation>Pastas de Jogos</translation>
-    </message>
-    <message>
-        <source>DuckStation will automatically detect games in the folders you specify here. You should add at least one folder to scan. Please do not add the top of your storage volume, otherwise scanning will take a very long time.</source>
-        <comment>setup_wizard_game_folders_message</comment>
-        <translation>O DuckStation irá detetar automaticamente os jogos nas pastas que especificar aqui. Deve adicionar pelo menos uma pasta para pesquisar. Não adicione a raiz do volume de armazenamento, caso contrário a pesquisa demorará muito tempo.</translation>
     </message>
     <message>
         <source>Controller Setup</source>
@@ -5433,20 +5506,6 @@ A disposição do seu comando tátil também foi convertida. Como a disposição
         <translation>A lista de jogos ficará vazia até adicionar uma pasta. Continuar mesmo assim?</translation>
     </message>
     <message>
-        <source>Interface Selection</source>
-        <comment>setup_wizard_interface_title</comment>
-        <translation>Seleção da Interface</translation>
-    </message>
-    <message>
-        <source>Choose the interface DuckStation should show when it starts. Standard Mode is designed for touchscreens, while Big Picture Mode is a fullscreen interface designed for navigation with a controller.
-
-You can change this later with the &quot;Start in Big Picture Mode&quot; option in Interface Settings.</source>
-        <comment>setup_wizard_interface_message</comment>
-        <translation>Escolha a interface que o DuckStation deve apresentar ao iniciar. O Modo Normal foi concebido para ecrãs táteis, enquanto o Modo Big Picture é uma interface de ecrã inteiro concebida para navegação com um comando.
-
-Pode alterar esta opção mais tarde através da opção &quot;Iniciar no Modo Big Picture&quot; nas Definições da Interface.</translation>
-    </message>
-    <message>
         <source>Standard Mode</source>
         <comment>setup_wizard_standard_mode</comment>
         <translation>Modo Normal</translation>
@@ -5460,16 +5519,6 @@ Pode alterar esta opção mais tarde através da opção &quot;Iniciar no Modo B
         <source>Big Picture Mode is not recommended for phones</source>
         <comment>setup_wizard_big_picture_warning_title</comment>
         <translation>O Modo Big Picture não é recomendado para telemóveis</translation>
-    </message>
-    <message>
-        <source>It is intended for TVs and handheld gaming devices used with a controller. It currently uses more battery than Standard Mode.</source>
-        <comment>setup_wizard_big_picture_warning_message</comment>
-        <translation>Destina-se a televisores e consolas portáteis utilizados com um comando. Atualmente, consome mais bateria do que o Modo Normal.</translation>
-    </message>
-    <message>
-        <source>Choose how games should be displayed in the main list.</source>
-        <comment>setup_wizard_view_message</comment>
-        <translation>Escolha como apresentar os jogos na lista principal.</translation>
     </message>
     <message>
         <source>Alignment (Landscape)</source>
@@ -6030,6 +6079,21 @@ Tem a certeza de que pretende continuar?</translation>
         <translation>Ajusta o Tempo Limite de Espera pelo Apagamento Vertical</translation>
     </message>
     <message>
+        <source>Enables Immediate Key On/Off</source>
+        <comment>patch_codes_effect_spu_immediate_key_on_off</comment>
+        <translation>Ativa o início e a paragem imediatos das vozes</translation>
+    </message>
+    <message>
+        <source>Draws Oversized Polygons</source>
+        <comment>patch_codes_effect_oversized_polygons</comment>
+        <translation>Desenha polígonos grandes demais</translation>
+    </message>
+    <message>
+        <source>Enables CD-ROM Read Speedup</source>
+        <comment>patch_codes_effect_cdrom_read_speedup</comment>
+        <translation>Ativa a leitura acelerada de CD-ROM</translation>
+    </message>
+    <message>
         <source>Restricted in Hardcore Mode</source>
         <comment>patch_codes_effect_hardcore_restricted</comment>
         <translation>Restringido no Modo Hardcore</translation>
@@ -6210,6 +6274,26 @@ Tem a certeza de que pretende continuar?</translation>
         <translation>A ler e verificar o jogo…</translation>
     </message>
     <message>
+        <source>Audio mismatch, usually harmless</source>
+        <comment>disc_verify_item_audio_mismatch</comment>
+        <translation>Áudio divergente, geralmente sem consequências</translation>
+    </message>
+    <message>
+        <source>Not checked</source>
+        <comment>disc_verify_item_not_checked</comment>
+        <translation>Não verificado</translation>
+    </message>
+    <message>
+        <source>Some audio tracks do not match the known dump. This is common, and usually caused by the disc drive&apos;s read offset when the disc was dumped. It is unlikely to affect gameplay, but a bad dump cannot be ruled out.</source>
+        <comment>disc_verify_audio_mismatch_description</comment>
+        <translation>Algumas faixas de áudio não correspondem à imagem de disco conhecida. Isso é comum e geralmente se deve ao deslocamento de leitura da unidade usada para criar a imagem. É improvável que afete o jogo, mas a imagem pode estar incorreta.</translation>
+    </message>
+    <message>
+        <source>The remaining tracks could not be checked, because the first track does not match a known dump.</source>
+        <comment>disc_verify_not_checked_description</comment>
+        <translation>Não foi possível verificar as demais faixas porque a primeira não corresponde a nenhuma imagem de disco conhecida.</translation>
+    </message>
+    <message>
         <source>Enable Global Save States</source>
         <comment>settings_enable_global_save_states</comment>
         <translation>Ativar estados guardados globais</translation>
@@ -6218,6 +6302,11 @@ Tem a certeza de que pretende continuar?</translation>
         <source>Makes the legacy global save state slots available. These slots are independent of the current game.</source>
         <comment>settings_summary_enable_global_save_states</comment>
         <translation>Disponibiliza os slots antigos de estados guardados globais. Estes slots são independentes do jogo atual.</translation>
+    </message>
+    <message>
+        <source>RetroAchievements</source>
+        <comment>setup_wizard_achievements_title</comment>
+        <translation>RetroAchievements</translation>
     </message>
     <message>
         <source>Screenshot Size</source>
@@ -6888,9 +6977,113 @@ Os jogos com várias faixas no formato bin requerem uma folha cue (.cue) para in
         <translation>Muda automaticamente para o disco seguinte do jogo quando o jogo para a unidade de CD-ROM. Não funciona em todos os jogos.</translation>
     </message>
     <message>
+        <source>BIOS Image</source>
+        <comment>setup_wizard_bios_title</comment>
+        <translation>Imagem da BIOS</translation>
+    </message>
+    <message>
+        <source>DuckStation requires a PS1 or PS2 BIOS in order to run.
+
+For legal reasons, you must obtain it from an actual console that you own. Use Caetla, Unirom or another utility to create an image of your console&apos;s BIOS, then install it here.</source>
+        <comment>setup_wizard_bios_message</comment>
+        <translation>O DuckStation precisa de uma BIOS de PS1 ou PS2 para funcionar.
+
+Por motivos legais, tem de a obter de uma consola física que lhe pertença. Utilize o Caetla, o Unirom ou outro utilitário para criar uma imagem da BIOS da sua consola e instale-a aqui.</translation>
+    </message>
+    <message>
+        <source>Icons, grid columns and titles</source>
+        <comment>settings_tab_game_list_summary</comment>
+        <translation>Ícones, colunas da grelha e títulos</translation>
+    </message>
+    <message>
+        <source>Message Options</source>
+        <comment>settings_tab_message_options</comment>
+        <translation>Opções de mensagens</translation>
+    </message>
+    <message>
+        <source>Animation, location and durations</source>
+        <comment>settings_tab_message_options_summary</comment>
+        <translation>Animação, posição e duração</translation>
+    </message>
+    <message>
+        <source>Boot, CPU and CD-ROM</source>
+        <comment>settings_tab_console_summary</comment>
+        <translation>Arranque, CPU e CD-ROM</translation>
+    </message>
+    <message>
+        <source>Console Hardware</source>
+        <comment>settings_tab_console_hardware</comment>
+        <translation>Hardware da consola</translation>
+    </message>
+    <message>
+        <source>Region, frame rate, RAM and VRAM</source>
+        <comment>settings_tab_console_hardware_summary</comment>
+        <translation>Região, frequência de fotogramas, RAM e VRAM</translation>
+    </message>
+    <message>
+        <source>Speed, latency, rewind and runahead</source>
+        <comment>settings_tab_emulation_summary</comment>
+        <translation>Velocidade, latência, retrocesso e adiantamento</translation>
+    </message>
+    <message>
+        <source>Compression and backups</source>
+        <comment>settings_tab_save_states_summary</comment>
+        <translation>Compressão e cópias de segurança</translation>
+    </message>
+    <message>
         <source>Renderer, resolution, display and screenshots</source>
         <comment>settings_tab_graphics_summary</comment>
         <translation>Renderizador, resolução, apresentação e capturas de ecrã</translation>
+    </message>
+    <message>
+        <source>Downsampling, dithering, deinterlacing and cropping</source>
+        <comment>settings_tab_advanced_rendering_summary</comment>
+        <translation>Redução de resolução, pontilhamento, desentrelaçamento e recorte</translation>
+    </message>
+    <message>
+        <source>Orientation, alignment, rotation and cropping</source>
+        <comment>settings_tab_game_display_summary</comment>
+        <translation>Orientação, alinhamento, rotação e recorte</translation>
+    </message>
+    <message>
+        <source>Texture cache, replacement and dumping</source>
+        <comment>settings_tab_texture_replacements_summary</comment>
+        <translation>Cache, substituição e extração de texturas</translation>
+    </message>
+    <message>
+        <source>Resolution, format, file names and quality</source>
+        <comment>settings_tab_screenshots_summary</comment>
+        <translation>Resolução, formato, nomes de ficheiros e qualidade</translation>
+    </message>
+    <message>
+        <source>Backend, stretch mode, buffer and latency</source>
+        <comment>settings_tab_audio_output_summary</comment>
+        <translation>Backend de áudio, modo de estiramento, memória intermédia e latência</translation>
+    </message>
+    <message>
+        <source>Speaker layout and channel options</source>
+        <comment>settings_tab_surround_decoding_summary</comment>
+        <translation>Disposição dos altifalantes e opções de canais</translation>
+    </message>
+    <message>
+        <source>Notification Options</source>
+        <comment>settings_tab_notification_options</comment>
+        <translation>Opções de notificações</translation>
+    </message>
+    <message>
+        <source>Duration, location and size</source>
+        <comment>settings_tab_notification_options_summary</comment>
+        <translation>Duração, posição e tamanho</translation>
+    </message>
+    <message>
+        <source>Challenges, progress and leaderboard trackers</source>
+        <comment>settings_tab_achievement_indicators_summary</comment>
+        <translation>Indicadores de desafio e de progresso e acompanhamento das tabelas de classificações</translation>
+    </message>
+    <message>
+        <source>Image used for each console region</source>
+        <comment>settings_tab_bios_selection_summary</comment>
+        <translation>Imagem da BIOS usada para cada região da consola</translation>
     </message>
     <message>
         <source>Games kept in local storage</source>
@@ -6910,13 +7103,6 @@ Os jogos com várias faixas no formato bin requerem uma folha cue (.cue) para in
         <source>Use Local Storage</source>
         <comment>bios_use_local_storage</comment>
         <translation>Usar armazenamento local</translation>
-    </message>
-    <message>
-        <source>Keeps BIOS images in local storage, which file managers can access. These files are deleted if DuckStation is uninstalled.
-%s</source>
-        <comment>bios_use_local_storage_summary</comment>
-        <translation>Mantém as imagens de BIOS no armazenamento local, acessível por gestores de ficheiros. Estes ficheiros serão eliminados se o DuckStation for desinstalado.
-%s</translation>
     </message>
     <message>
         <source>Frame Rate</source>
@@ -6992,21 +7178,6 @@ Os jogos com várias faixas no formato bin requerem uma folha cue (.cue) para in
         <source>Writes backgrounds that can be replaced to the dump directory. Dumping can use a large amount of storage space.</source>
         <comment>settings_summary_enable_vram_write_dumping</comment>
         <translation>Guarda os fundos que podem ser substituídos na pasta de extração. A extração pode ocupar muito espaço de armazenamento.</translation>
-    </message>
-    <message>
-        <source>Texture Replacement Settings</source>
-        <comment>settings_texture_replacement_settings</comment>
-        <translation>Definições de substituição de texturas</translation>
-    </message>
-    <message>
-        <source>These settings fine-tune the behavior of the texture replacement system.</source>
-        <comment>settings_summary_texture_replacement_settings</comment>
-        <translation>Estas definições permitem ajustar o funcionamento do sistema de substituição de texturas.</translation>
-    </message>
-    <message>
-        <source>This will restore all texture replacement settings in this dialog to their defaults. Do you want to continue?</source>
-        <comment>settings_texture_replacement_restore_defaults_message</comment>
-        <translation>Todas as definições de substituição de texturas nesta janela serão repostas nos valores predefinidos. Pretende continuar?</translation>
     </message>
     <message>
         <source>Texture Dumping Mode</source>
@@ -7417,6 +7588,94 @@ Os jogos com várias faixas no formato bin requerem uma folha cue (.cue) para in
         <translation>Mostrar Configurações Avançadas</translation>
     </message>
     <message>
+        <source>DuckStation finds games in the folders you add here. Avoid adding the top of your storage volume, as scanning it will take a very long time.</source>
+        <comment>setup_wizard_game_folders_message</comment>
+        <translation>O DuckStation procura jogos nas pastas que adicionar aqui. Evite adicionar a raiz do volume de armazenamento, pois a pesquisa demorará muito tempo.</translation>
+    </message>
+    <message>
+        <source>No game folders have been added.</source>
+        <comment>setup_wizard_game_folders_empty</comment>
+        <translation>Nenhuma pasta de jogos foi adicionada.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%d folders added</source>
+        <comment>setup_wizard_game_folders_count</comment>
+        <extracomment>Android plural quantities: one=&quot;%d folder added&quot;; other=&quot;%d folders added&quot;</extracomment>
+        <translation>
+            <numerusform>%d pasta adicionada</numerusform>
+            <numerusform>%d pastas adicionadas</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Internal storage</source>
+        <comment>setup_wizard_internal_storage</comment>
+        <translation>Armazenamento interno</translation>
+    </message>
+    <message>
+        <source>You can play with the on-screen touch controls, so a controller is optional. To use one, connect it and map it automatically. Detailed bindings can be changed later in Input Settings.</source>
+        <comment>setup_wizard_input_setup_message</comment>
+        <translation>Pode jogar com os controlos tácteis no ecrã, pelo que o comando é opcional. Para usar um comando, ligue-o e faça o mapeamento automático. Pode alterar as atribuições dos controlos mais tarde nas definições de entrada.</translation>
+    </message>
+    <message>
+        <source>Automatic Mapping</source>
+        <comment>setup_wizard_automatic_mapping</comment>
+        <translation>Mapeamento Automático</translation>
+    </message>
+    <message numerus="yes">
+        <source>%d BIOS images found</source>
+        <comment>setup_wizard_bios_found</comment>
+        <extracomment>Android plural quantities: one=&quot;%d BIOS image found&quot;; other=&quot;%d BIOS images found&quot;</extracomment>
+        <translation>
+            <numerusform>%d imagem da BIOS encontrada</numerusform>
+            <numerusform>%d imagens da BIOS encontradas</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>You can install additional images if desired.</source>
+        <comment>setup_wizard_bios_install_more</comment>
+        <translation>Pode instalar outras imagens da BIOS se desejar.</translation>
+    </message>
+    <message>
+        <source>Games cannot run until you install one.</source>
+        <comment>setup_wizard_bios_install_required</comment>
+        <translation>É preciso instalar uma imagem da BIOS para iniciar jogos.</translation>
+    </message>
+    <message>
+        <source>Advanced BIOS Settings</source>
+        <comment>setup_wizard_bios_advanced</comment>
+        <translation>Definições avançadas da BIOS</translation>
+    </message>
+    <message>
+        <source>Image for each region and installed images</source>
+        <comment>setup_wizard_bios_advanced_summary</comment>
+        <translation>Imagem da BIOS de cada região e imagens instaladas</translation>
+    </message>
+    <message>
+        <source>Interface</source>
+        <comment>setup_wizard_interface_title</comment>
+        <translation>Interface</translation>
+    </message>
+    <message>
+        <source>Choose how DuckStation looks when it starts. You can change this later in Interface Settings.</source>
+        <comment>setup_wizard_interface_message</comment>
+        <translation>Escolha como o DuckStation é apresentado ao arrancar. Pode alterar esta opção mais tarde nas definições da interface.</translation>
+    </message>
+    <message>
+        <source>Startup Interface</source>
+        <comment>setup_wizard_startup_interface</comment>
+        <translation>Interface ao iniciar</translation>
+    </message>
+    <message>
+        <source>It is intended for TVs and handheld gaming devices with a controller where the standard UI is not usable, and does not support all features.</source>
+        <comment>setup_wizard_big_picture_warning_message</comment>
+        <translation>Destina-se a televisores e consolas portáteis com comando em que não seja possível usar a interface normal. Algumas funcionalidades não são suportadas.</translation>
+    </message>
+    <message>
+        <source>Game List View</source>
+        <comment>setup_wizard_view_title</comment>
+        <translation>Exibição da lista de jogos</translation>
+    </message>
+    <message>
         <source>Search Settings</source>
         <comment>settings_search</comment>
         <translation>Pesquisar Definições</translation>
@@ -7585,20 +7844,6 @@ ${serial}: Número de série do jogo.</translation>
         <translation>Tem a certeza de que pretende remover a BIOS com o nome &apos;%s&apos;? Esta ação é permanente.</translation>
     </message>
     <message>
-        <source>Import BIOS</source>
-        <comment>setup_wizard_bios_title</comment>
-        <translation>Importar BIOS</translation>
-    </message>
-    <message>
-        <source>A PS1 or PS2 BIOS image is required to play games and is not optional.
-        This image should be dumped from your own console, using tools such as Caetla or Unirom. There are plenty of
-        guides available online on how to dump your console&apos;s BIOS.</source>
-        <comment>setup_wizard_bios_message</comment>
-        <translation>É necessária uma imagem de BIOS da PS1 ou PS2 para jogar; não é opcional.
-        Esta imagem deve ser extraída da sua própria consola, utilizando ferramentas como o Caetla ou o Unirom. Existem muitos
-        guias disponíveis online sobre como extrair a BIOS da sua consola.</translation>
-    </message>
-    <message>
         <source>Console</source>
         <comment>settings_tab_console</comment>
         <translation>Consola</translation>
@@ -7632,16 +7877,6 @@ ${serial}: Número de série do jogo.</translation>
         <source>Theme, fonts, messages and statistics overlays</source>
         <comment>settings_tab_osd_summary</comment>
         <translation>Tema, tipos de letra, mensagens e sobreposições de estatísticas</translation>
-    </message>
-    <message>
-        <source>Region, CPU and CD-ROM</source>
-        <comment>settings_tab_console_summary</comment>
-        <translation>Região, CPU e CD-ROM</translation>
-    </message>
-    <message>
-        <source>Speed, latency, rewind and save states</source>
-        <comment>settings_tab_emulation_summary</comment>
-        <translation>Velocidade, latência, retrocesso e estados guardados</translation>
     </message>
     <message>
         <source>Volume and sound output configuration</source>
@@ -7887,11 +8122,6 @@ Pretende importar uma agora?</translation>
         <translation>Aumenta o campo de visão de 4:3 para a proporção de ecrã escolhida em jogos 3D.</translation>
     </message>
     <message>
-        <source>Force 4:3 For FMVs</source>
-        <comment>settings_force_4_3_for_24_bit</comment>
-        <translation>Forçar 4:3 para FMV</translation>
-    </message>
-    <message>
         <source>Switches back to 4:3 display aspect ratio when displaying 24-bit content, usually FMVs.</source>
         <comment>settings_summary_force_4_3_for_24_bit</comment>
         <translation>Volta à proporção de ecrã 4:3 ao apresentar conteúdo de 24 bits, normalmente vídeos FMV.</translation>
@@ -8010,6 +8240,11 @@ Pretende importar uma agora?</translation>
         <source>Loads all replacement texture to RAM, reducing stuttering at runtime.</source>
         <comment>settings_summary_preload_textures</comment>
         <translation>Carrega todas as texturas de substituição para a RAM, reduzindo as quebras durante a execução.</translation>
+    </message>
+    <message>
+        <source>This will restore all texture replacement settings on this page to their defaults. Do you want to continue?</source>
+        <comment>settings_texture_replacement_restore_defaults_message</comment>
+        <translation>Todas as definições de substituição de texturas nesta página serão repostas nos valores predefinidos. Quer continuar?</translation>
     </message>
     <message>
         <source>Screenshots</source>
@@ -8186,6 +8421,16 @@ Pretende importar uma agora?</translation>
         <translation>Regista chamadas da BIOS para printf(). Nem todos os jogos contêm mensagens de depuração.</translation>
     </message>
     <message>
+        <source>SPU Immediate Key On/Off</source>
+        <comment>settings_spu_immediate_key_on_off</comment>
+        <translation>Ativação e desativação imediatas das vozes da SPU</translation>
+    </message>
+    <message>
+        <source>Starts and stops voices as soon as the game requests it, instead of on the next audio sample. Can fix missing or stuck sounds when overclocking, but may break sound in other games.</source>
+        <comment>settings_summary_spu_immediate_key_on_off</comment>
+        <translation>Inicia e interrompe as vozes assim que o jogo o solicita, sem esperar pela amostra de áudio seguinte. Ao fazer overclock, pode corrigir sons que não se ouvem ou que não param de tocar, mas pode causar problemas de som noutros jogos.</translation>
+    </message>
+    <message>
         <source>Performance enhancement - jumps directly between blocks instead of returning to the dispatcher.</source>
         <comment>settings_summary_recompiler_block_linking</comment>
         <translation>Melhoria de desempenho — salta diretamente entre blocos em vez de regressar ao despachante.</translation>
@@ -8219,6 +8464,16 @@ Pretende importar uma agora?</translation>
         <source>Always copies through the shadow texture. Will reduce performance.</source>
         <comment>settings_summary_disable_texture_copy_to_self</comment>
         <translation>Copia sempre através da textura auxiliar. Reduz o desempenho.</translation>
+    </message>
+    <message>
+        <source>Apply Patches Without Restart</source>
+        <comment>settings_apply_patches_without_restart</comment>
+        <translation>Aplicar modificações sem reiniciar</translation>
+    </message>
+    <message>
+        <source>Enables and disables patches that require a restart immediately. Intended for testing patches, and may crash games. Patches that need more memory than the system started with will still wait for a restart.</source>
+        <comment>settings_summary_apply_patches_without_restart</comment>
+        <translation>Ativa e desativa de imediato as modificações que exigem um reinício. Destina-se a testar modificações e pode provocar falhas nos jogos. As modificações que necessitem de mais memória do que a disponível no arranque do sistema continuam a exigir um reinício.</translation>
     </message>
     <message>
         <source>Uses perspective-correct interpolation for colors, which can improve visuals in some games.</source>
@@ -8664,11 +8919,6 @@ Pretende importar uma agora?</translation>
         <source>Time Stretching</source>
         <comment>settings_category_time_stretching</comment>
         <translation>Alongamento Temporal</translation>
-    </message>
-    <message>
-        <source>None</source>
-        <comment>controller_type_none</comment>
-        <translation>Nenhum</translation>
     </message>
     <message>
         <source>Fast Forward</source>
@@ -9745,6 +9995,10 @@ A sua cópia pode estar corrompida ou o disco físico está riscado.</translatio
     <message>
         <source>Screenshot Size:</source>
         <translation>Tamanho da captura de ecrã:</translation>
+    </message>
+    <message>
+        <source>Screenshot Format:</source>
+        <translation>Formato da captura de ecrã:</translation>
     </message>
     <message>
         <source>Quality:</source>
@@ -12863,42 +13117,6 @@ Clicar em Repor restaurará o número de série para o valor lido da imagem do d
         <translation>1 Fotograma</translation>
     </message>
     <message>
-        <source>2 Frames</source>
-        <translation>2 Fotogramas</translation>
-    </message>
-    <message>
-        <source>3 Frames</source>
-        <translation>3 Fotogramas</translation>
-    </message>
-    <message>
-        <source>4 Frames</source>
-        <translation>4 Fotogramas</translation>
-    </message>
-    <message>
-        <source>5 Frames</source>
-        <translation>5 Fotogramas</translation>
-    </message>
-    <message>
-        <source>6 Frames</source>
-        <translation>6 Fotogramas</translation>
-    </message>
-    <message>
-        <source>7 Frames</source>
-        <translation>7 Fotogramas</translation>
-    </message>
-    <message>
-        <source>8 Frames</source>
-        <translation>8 Fotogramas</translation>
-    </message>
-    <message>
-        <source>9 Frames</source>
-        <translation>9 Fotogramas</translation>
-    </message>
-    <message>
-        <source>10 Frames</source>
-        <translation>10 Fotogramas</translation>
-    </message>
-    <message>
         <source>Enable for Analog Input</source>
         <translation>Ativar para comandos analógicos</translation>
     </message>
@@ -12953,6 +13171,10 @@ Clicar em Repor restaurará o número de série para o valor lido da imagem do d
     <message>
         <source>100% (Normal Speed)</source>
         <translation>100% (Velocidade Normal)</translation>
+    </message>
+    <message>
+        <source> Frames</source>
+        <translation> fotogramas</translation>
     </message>
     <message>
         <source>Reduces input latency by delaying the start of frame until closer to the presentation time. This may cause dropped frames on slower systems with higher frame time variance, if the buffer size is not sufficient.</source>
@@ -13156,14 +13378,6 @@ Clicar em Repor restaurará o número de série para o valor lido da imagem do d
         <translation>-{:.1f} s</translation>
     </message>
     <message>
-        <source>1 Frame</source>
-        <translation>1 Fotograma</translation>
-    </message>
-    <message>
-        <source>10 Frames</source>
-        <translation>10 Fotogramas</translation>
-    </message>
-    <message>
         <source>10x</source>
         <translation>10x</translation>
     </message>
@@ -13196,64 +13410,32 @@ Clicar em Repor restaurará o número de série para o valor lido da imagem do d
         <translation>1x</translation>
     </message>
     <message>
-        <source>2 Frames</source>
-        <translation>2 Fotogramas</translation>
-    </message>
-    <message>
         <source>2x</source>
         <translation>2x</translation>
-    </message>
-    <message>
-        <source>3 Frames</source>
-        <translation>3 Fotogramas</translation>
     </message>
     <message>
         <source>3x (for 720p)</source>
         <translation>3x (para 720p)</translation>
     </message>
     <message>
-        <source>4 Frames</source>
-        <translation>4 Fotogramas</translation>
-    </message>
-    <message>
         <source>4x</source>
         <translation>4x</translation>
-    </message>
-    <message>
-        <source>5 Frames</source>
-        <translation>5 Fotogramas</translation>
     </message>
     <message>
         <source>5x (for 1080p)</source>
         <translation>5x (para 1080p)</translation>
     </message>
     <message>
-        <source>6 Frames</source>
-        <translation>6 Fotogramas</translation>
-    </message>
-    <message>
         <source>6x (for 1440p)</source>
         <translation>6x (para 1440p)</translation>
-    </message>
-    <message>
-        <source>7 Frames</source>
-        <translation>7 Fotogramas</translation>
     </message>
     <message>
         <source>7x</source>
         <translation>7x</translation>
     </message>
     <message>
-        <source>8 Frames</source>
-        <translation>8 Fotogramas</translation>
-    </message>
-    <message>
         <source>8x</source>
         <translation>8x</translation>
-    </message>
-    <message>
-        <source>9 Frames</source>
-        <translation>9 Fotogramas</translation>
     </message>
     <message>
         <source>9x (for 4K)</source>
@@ -14450,6 +14632,10 @@ Pretende eliminar o estado guardado e iniciar o jogo mesmo assim?</translation>
         <translation>Aplica o filtro de texturas de sprites selecionado aos dados enviados para o framebuffer. Isto pode suavizar os fundos em alguns jogos, preservando os dados das texturas e o vídeo de 24 bits.</translation>
     </message>
     <message>
+        <source>Apply Patches Without Restart</source>
+        <translation>Aplicar modificações sem reiniciar</translation>
+    </message>
+    <message>
         <source>Are you sure you want to clear all mappings for this controller?
 
 You cannot undo this action.</source>
@@ -14478,6 +14664,10 @@ Não é possível anular esta ação.</translation>
         <translation>Tenta detetar linhas com um píxel de altura/largura que dependem do comportamento de rasterização sem aumento de resolução, preenchendo as lacunas introduzidas pelo aumento de resolução.</translation>
     </message>
     <message>
+        <source>Auto-Enable Patches</source>
+        <translation>Ativar modificações automaticamente</translation>
+    </message>
+    <message>
         <source>Automatic</source>
         <translation>Automático</translation>
     </message>
@@ -14488,6 +14678,10 @@ Não é possível anular esta ação.</translation>
     <message>
         <source>Automatically Resize Window</source>
         <translation>Redimensionar janela automaticamente</translation>
+    </message>
+    <message>
+        <source>Automatically enables game patches made for enhancements such as PGXP and widescreen rendering, when available and the enhancement is in use.</source>
+        <translation>Ativa automaticamente modificações do jogo para melhorias como PGXP e renderização em ecrã panorâmico, quando existe uma modificação disponível e a melhoria está a ser usada.</translation>
     </message>
     <message>
         <source>Automatically resizes the window to match the internal resolution.</source>
@@ -14914,6 +15108,10 @@ Não é possível anular esta ação.</translation>
         <translation>Despeja texturas que já tenham substituições carregadas.</translation>
     </message>
     <message>
+        <source>Emulates the console GPU&apos;s texture cache in the software renderer. Fixes games which sample the framebuffer while drawing to it, but reduces performance.</source>
+        <translation>Emula o cache de texturas da GPU da consola no renderizador por software. Corrige problemas em jogos que leem a memória intermédia de imagem enquanto desenham nessa mesma memória, mas reduz o desempenho.</translation>
+    </message>
+    <message>
         <source>Enable Achievements to see your user summary.</source>
         <translation>Ative as conquistas para ver o resumo do utilizador.</translation>
     </message>
@@ -14960,6 +15158,10 @@ Não é possível anular esta ação.</translation>
     <message>
         <source>Enable/Disable the Player LED on DualSense controllers.</source>
         <translation>Ativa/desativa o LED do jogador nos comandos DualSense.</translation>
+    </message>
+    <message>
+        <source>Enables and disables patches that require a restart immediately. Intended for testing patches, and may crash games. Patches that need more memory than the system started with will still wait for a restart.</source>
+        <translation>Ativa e desativa de imediato as modificações que exigem um reinício. Destina-se a testar modificações e pode provocar falhas nos jogos. As modificações que necessitem de mais memória do que a disponível no arranque do sistema continuam a exigir um reinício.</translation>
     </message>
     <message>
         <source>Enables animation for on-screen messages when they appear and disappear.</source>
@@ -15926,6 +16128,10 @@ Verifique o seu nome de utilizador e palavra-passe e tente novamente.</translati
         <translation>Mostra as taxas de transferência da porta de série no canto superior direito do ecrã. As ligações por cabo Link também mostram a latência emulada e o tempo de espera pelo outro sistema.</translation>
     </message>
     <message>
+        <source>Shows the history of frame rendering times as a graph in the top-right corner of the display.</source>
+        <translation>Mostra o histórico dos tempos de renderização dos fotogramas como um gráfico no canto superior direito do ecrã.</translation>
+    </message>
+    <message>
         <source>Shows the host&apos;s CPU usage of each system thread in the top-right corner of the display.</source>
         <translation>Mostra a utilização da CPU anfitriã de cada thread do sistema no canto superior direito do ecrã.</translation>
     </message>
@@ -15952,6 +16158,10 @@ Verifique o seu nome de utilizador e palavra-passe e tente novamente.</translati
     <message>
         <source>Smooths out the blockiness of magnified textures on 2D objects.</source>
         <translation>Suaviza o aspeto pixelizado das texturas ampliadas em objetos 2D.</translation>
+    </message>
+    <message>
+        <source>Software Renderer Texture Cache</source>
+        <translation>Cache de texturas do renderizador por software</translation>
     </message>
     <message>
         <source>Speaker Layout</source>
@@ -16842,10 +17052,6 @@ Os valores atuais das definições serão substituídos.</translation>
         <translation>Mostra um temporizador no local selecionado quando estão ativos desafios de classificações.</translation>
     </message>
     <message>
-        <source>Shows a visual history of frame times in the upper-left corner of the display.</source>
-        <translation>Mostra o histórico visual dos tempos de fotogramas no canto superior esquerdo do ecrã.</translation>
-    </message>
-    <message>
         <source>Shows enhancement settings in the bottom-right corner of the screen.</source>
         <translation>Mostra as definições de melhoramento no canto inferior direito do ecrã.</translation>
     </message>
@@ -17374,6 +17580,14 @@ Pretende {1} mesmo assim?</translation>
         </translation>
     </message>
     <message numerus="yes">
+        <source>%n Frames</source>
+        <comment>Runahead frame count</comment>
+        <translation>
+            <numerusform>%n fotograma</numerusform>
+            <numerusform>%n fotogramas</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
         <source>%n button(s)</source>
         <translation>
             <numerusform>%n botão</numerusform>
@@ -17788,6 +18002,10 @@ Pretende ativar as batotas agora?</translation>
         <translation>Não existem batotas disponíveis para este jogo.</translation>
     </message>
     <message>
+        <source>No matching cheats found. Clear the search box to show all cheats.</source>
+        <translation>Nenhum código de batota corresponde à pesquisa. Limpe o campo de pesquisa para mostrar todos os códigos.</translation>
+    </message>
+    <message>
         <source>PCSXR Cheat Files (*.cht);;All Files (*.*)</source>
         <translation>Ficheiros de batota do PCSXR (*.cht);;Todos os ficheiros (*.*)</translation>
     </message>
@@ -18040,6 +18258,11 @@ Tem a certeza de que pretende continuar?</translation>
         <source>Reset SPU On Game Start</source>
         <comment>GameDatabase::Trait</comment>
         <translation>Repor SPU ao iniciar o jogo</translation>
+    </message>
+    <message>
+        <source>Force Software Texture Cache</source>
+        <comment>GameDatabase::Trait</comment>
+        <translation>Forçar o cache de texturas do renderizador por software</translation>
     </message>
     <message>
         <source>Unknown</source>
@@ -18342,8 +18565,32 @@ Tem a certeza de que pretende continuar?</translation>
         <translation>Revisão: {}</translation>
     </message>
     <message>
-        <source>No known dump found that matches this hash.</source>
-        <translation>Não foi encontrada nenhuma cópia conhecida que corresponda a este hash.</translation>
+        <source>Data track mismatch, the image may be modified or damaged.</source>
+        <translation>A faixa de dados diverge. A imagem pode ter sido modificada ou danificada.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Data track matches, %n audio tracks have the wrong length</source>
+        <comment>Image verification</comment>
+        <translation>
+            <numerusform>A faixa de dados corresponde, %n faixa de áudio tem comprimento incorreto</numerusform>
+            <numerusform>A faixa de dados corresponde, %n faixas de áudio têm comprimento incorreto</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Data track matches, %n audio tracks differ (usually harmless)</source>
+        <comment>Image verification</comment>
+        <translation>
+            <numerusform>A faixa de dados corresponde, %n faixa de áudio diverge (geralmente sem consequências)</numerusform>
+            <numerusform>A faixa de dados corresponde, %n faixas de áudio divergem (geralmente sem consequências)</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>All tracks match a known dump</source>
+        <translation>Todas as faixas correspondem a uma imagem de disco conhecida</translation>
+    </message>
+    <message>
+        <source>Data track does not match any known dump, the image may be modified or damaged.</source>
+        <translation>A faixa de dados não corresponde a nenhuma imagem de disco conhecida. A imagem pode ter sido modificada ou danificada.</translation>
     </message>
     <message>
         <source>Serial Mismatch: Disc {} vs Hash {}</source>
@@ -18804,6 +19051,22 @@ Analisar de forma recursiva demora mais tempo, mas irá identificar ficheiros em
         <translation>Quando ativada, esta opção inicia e interrompe imediatamente as vozes da SPU, o que pode corrigir sons em falta ao fazer overclock.</translation>
     </message>
     <message>
+        <source>Draws Oversized Polygons</source>
+        <translation>Desenha polígonos grandes demais</translation>
+    </message>
+    <message>
+        <source>Draws polygons which are too large for the console&apos;s GPU when enabled, which can fill in missing walls or floors near the camera.</source>
+        <translation>Quando ativada, esta opção desenha polígonos demasiado grandes para a GPU da consola. Isto pode preencher falhas em paredes ou pavimentos junto à câmara.</translation>
+    </message>
+    <message>
+        <source>Enables CD-ROM Read Speedup</source>
+        <translation>Ativa a leitura acelerada de CD-ROM</translation>
+    </message>
+    <message>
+        <source>Uses maximum CD-ROM read speedup when enabled, unless you have selected a specific speed.</source>
+        <translation>Quando ativada, esta opção acelera ao máximo a leitura de CD-ROM, a menos que tenha selecionado uma velocidade específica.</translation>
+    </message>
+    <message>
         <source>Only one of these patches can be enabled at a time. Enabling this patch disables the others.</source>
         <translation>Só é possível ter uma destas modificações ativa de cada vez. Ativar esta modificação desativa as restantes.</translation>
     </message>
@@ -19099,6 +19362,14 @@ Analisar de forma recursiva demora mais tempo, mas irá identificar ficheiros em
         <translation>Falha no Cálculo do Hash</translation>
     </message>
     <message>
+        <source>This track could not be checked, because the first track does not match a known dump.</source>
+        <translation>Não foi possível verificar esta faixa porque a primeira não corresponde a nenhuma imagem de disco conhecida.</translation>
+    </message>
+    <message>
+        <source>This audio track does not match the known dump. This is common, and usually caused by the disc drive&apos;s read offset when the disc was dumped. It is unlikely to affect gameplay, but a bad dump cannot be ruled out.</source>
+        <translation>Esta faixa de áudio não corresponde à imagem de disco conhecida. Isso é comum e geralmente se deve ao deslocamento de leitura da unidade usada para criar a imagem. É improvável que afete o jogo, mas a imagem pode estar incorreta.</translation>
+    </message>
+    <message>
         <source>Search on redump.info</source>
         <translation>Pesquisar em redump.info</translation>
     </message>
@@ -19292,6 +19563,10 @@ Analisar de forma recursiva demora mais tempo, mas irá identificar ficheiros em
     <message>
         <source>Disable Upscaled Direct Textures</source>
         <translation>Desativar Aumento de Resolução das Texturas de Cor Direta</translation>
+    </message>
+    <message>
+        <source>Software Renderer Texture Cache</source>
+        <translation>Cache de texturas do renderizador por software</translation>
     </message>
     <message>
         <source>PGXP</source>
@@ -19776,6 +20051,10 @@ Analisar de forma recursiva demora mais tempo, mas irá identificar ficheiros em
     <message>
         <source>Crops vertex colours to 5:5:5 before modulating with the texture colour, which typically results in more visible banding. This is a characteristic of the &quot;old&quot; GPUs found in early model consoles.</source>
         <translation>Recorta as cores dos vértices para 5:5:5 antes de as modular com a cor da textura, o que normalmente resulta em bandas mais visíveis. Esta é uma característica das GPUs &quot;antigas&quot; encontradas nas consolas dos primeiros modelos.</translation>
+    </message>
+    <message>
+        <source>Emulates the console GPU&apos;s texture cache in the software renderer. Fixes games which sample the framebuffer while drawing to it, but reduces performance.</source>
+        <translation>Emula o cache de texturas da GPU da consola no renderizador por software. Corrige problemas em jogos que leem a memória intermédia de imagem enquanto desenham nessa mesma memória, mas reduz o desempenho.</translation>
     </message>
     <message>
         <source>Scales line skipping in interlaced rendering to the internal resolution. This makes the combing less obvious at higher resolutions. Usually safe to enable.</source>
@@ -23842,6 +24121,30 @@ Erro: {1}</translation>
         </translation>
     </message>
     <message>
+        <source>New Card...</source>
+        <translation>Novo Cartão...</translation>
+    </message>
+    <message>
+        <source>Edit Card...</source>
+        <translation>Editar cartão...</translation>
+    </message>
+    <message>
+        <source>Reset to Default</source>
+        <translation>Repor predefinição</translation>
+    </message>
+    <message>
+        <source>Select path to new memory card image</source>
+        <translation>Selecionar o caminho para a nova imagem do cartão de memória</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Erro</translation>
+    </message>
+    <message>
+        <source>Failed to create memory card &apos;%1&apos;: %2</source>
+        <translation>Falha ao criar o cartão de memória '%1': %2</translation>
+    </message>
+    <message>
         <source>The memory card editor enables you to move saves between cards, as well as import cards of other formats.</source>
         <translation>O editor de cartões de memória permite mover gravações entre cartões, assim como importar cartões noutros formatos.</translation>
     </message>
@@ -24510,16 +24813,91 @@ Erro: {1}</translation>
         <translation>Desvio da Vibração do Motor Grande</translation>
     </message>
     <message>
-        <source>Sets the bias value for the large vibration motor. If vibration in some games is too weak or not functioning, try increasing this value. Negative values will decrease the intensity of vibration.</source>
-        <translation>Define o valor de desvio do motor de vibração grande. Se a vibração for demasiado fraca ou não funcionar em alguns jogos, tente aumentar este valor. Valores negativos diminuem a intensidade da vibração.</translation>
-    </message>
-    <message>
         <source>Small Motor Vibration Bias</source>
         <translation>Desvio da Vibração do Motor Pequeno</translation>
     </message>
+</context>
+<context>
+    <name>NeGconRumble</name>
+    <message>
+        <source>Disable Simultaneous Opposing Cardinal Directions</source>
+        <translation>Desativar direções cardeais opostas simultâneas</translation>
+    </message>
+    <message>
+        <source>Prevents concurrent left/right or up/down inputs from being presented to the game.</source>
+        <translation>Impede que o jogo receba comandos simultâneos para a esquerda e a direita ou para cima e para baixo.</translation>
+    </message>
+    <message>
+        <source>Sets deadzone for steering axis.</source>
+        <translation>Define a zona morta do eixo de direção.</translation>
+    </message>
+    <message>
+        <source>Sets saturation for steering axis.</source>
+        <translation>Define a saturação do eixo de direção.</translation>
+    </message>
+    <message>
+        <source>Sets linearity for steering axis.</source>
+        <translation>Define a linearidade do eixo de direção.</translation>
+    </message>
+    <message>
+        <source>Sets scaling for steering axis.</source>
+        <translation>Define a escala da direção.</translation>
+    </message>
+    <message>
+        <source>Sets deadzone for button I.</source>
+        <translation>Define a zona morta do botão I.</translation>
+    </message>
+    <message>
+        <source>Sets saturation for button I.</source>
+        <translation>Define a saturação do botão I.</translation>
+    </message>
+    <message>
+        <source>Sets linearity for button I.</source>
+        <translation>Define a linearidade do botão I.</translation>
+    </message>
+    <message>
+        <source>Sets scaling for button I.</source>
+        <translation>Define a escala do botão I.</translation>
+    </message>
+    <message>
+        <source>Sets deadzone for button II.</source>
+        <translation>Define a zona morta do botão II.</translation>
+    </message>
+    <message>
+        <source>Sets saturation for button II.</source>
+        <translation>Define a saturação do botão II.</translation>
+    </message>
+    <message>
+        <source>Sets linearity for button II.</source>
+        <translation>Define a linearidade do botão II.</translation>
+    </message>
+    <message>
+        <source>Sets scaling for button II.</source>
+        <translation>Define a escala do botão II.</translation>
+    </message>
+    <message>
+        <source>Sets deadzone for left trigger.</source>
+        <translation>Define a zona morta do gatilho esquerdo.</translation>
+    </message>
+    <message>
+        <source>Sets saturation for left trigger.</source>
+        <translation>Define a saturação do gatilho esquerdo.</translation>
+    </message>
+    <message>
+        <source>Sets linearity for left trigger.</source>
+        <translation>Define a linearidade do gatilho esquerdo.</translation>
+    </message>
+    <message>
+        <source>Sets scaling for left trigger.</source>
+        <translation>Define a escala do gatilho esquerdo.</translation>
+    </message>
+    <message>
+        <source>Sets the bias value for the large vibration motor. If vibration in some games is too weak or not functioning, try increasing this value. Negative values will decrease the intensity of vibration.</source>
+        <translation>Define o valor de compensação do motor de vibração grande. Se a vibração for fraca demais ou não funcionar em alguns jogos, experimente aumentar esse valor. Valores negativos reduzem a intensidade da vibração.</translation>
+    </message>
     <message>
         <source>Sets the bias value for the small vibration motor. If vibration in some games is too weak or not functioning, try increasing this value. Negative values will decrease the intensity of vibration.</source>
-        <translation>Define o valor de desvio do motor de vibração pequeno. Se a vibração for demasiado fraca ou não funcionar em alguns jogos, tente aumentar este valor. Valores negativos diminuem a intensidade da vibração.</translation>
+        <translation>Define o valor de compensação do motor de vibração pequeno. Se a vibração for fraca demais ou não funcionar em alguns jogos, experimente aumentar esse valor. Valores negativos reduzem a intensidade da vibração.</translation>
     </message>
 </context>
 <context>
@@ -25456,9 +25834,9 @@ O atalho será criado em:
         <translation>Não perguntar novamente</translation>
     </message>
     <message>
-        <source>Failed to create launcher shortcut shortcut:
+        <source>Failed to create launcher shortcut:
 %1</source>
-        <translation>Falha ao criar o atalho do lançador:
+        <translation>Não foi possível criar o atalho do lançador:
 %1</translation>
     </message>
     <message>
@@ -25581,6 +25959,12 @@ Deseja atualizar o atalho para apontar para a localização atual?</translation>
     <message>
         <source>Could not read %1.</source>
         <translation>Não foi possível ler %1.</translation>
+    </message>
+    <message>
+        <source>%1 already exists.
+Do you want to replace it?</source>
+        <translation>%1 já existe.
+Quer substituí-lo?</translation>
     </message>
 </context>
 <context>
@@ -28210,6 +28594,10 @@ Tem de guardar num cartão de memória e reiniciar o jogo para eliminar quaisque
         <translation>Iluminação de vértices ativada.</translation>
     </message>
     <message>
+        <source>Drawing of oversized polygons disabled.</source>
+        <translation>Desenho de polígonos grandes demais desativado.</translation>
+    </message>
+    <message>
         <source>Downsampling disabled.</source>
         <translation>Redução de amostragem desativada.</translation>
     </message>
@@ -28232,6 +28620,10 @@ Tem de guardar num cartão de memória e reiniciar o jogo para eliminar quaisque
     <message>
         <source>Texture modulation cropping disabled.</source>
         <translation>Corte de modulação de texturas desativado.</translation>
+    </message>
+    <message>
+        <source>Software renderer texture cache disabled.</source>
+        <translation>Cache de texturas do renderizador por software desativado.</translation>
     </message>
     <message>
         <source>GPU texture cache disabled.</source>

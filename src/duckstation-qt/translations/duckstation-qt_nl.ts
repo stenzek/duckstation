@@ -1100,6 +1100,14 @@ Deze sessie wordt in offlinemodus gestart.</translation>
         <translation> sectoren</translation>
     </message>
     <message>
+        <source>UI Scale:</source>
+        <translation>Interfaceschaal:</translation>
+    </message>
+    <message>
+        <source>Reset UI Scale</source>
+        <translation>Interfaceschaal herstellen</translation>
+    </message>
+    <message>
         <source>Emulation Settings</source>
         <translation>Emulatie-instellingen</translation>
     </message>
@@ -1114,6 +1122,10 @@ Deze sessie wordt in offlinemodus gestart.</translation>
     <message>
         <source>SPU Immediate Key On/Off</source>
         <translation>SPU-stemmen onmiddellijk starten en stoppen</translation>
+    </message>
+    <message>
+        <source>Apply Patches Without Restart</source>
+        <translation>Patches toepassen zonder opnieuw op te starten</translation>
     </message>
     <message>
         <source>Physical Disc Readahead:</source>
@@ -1247,12 +1259,28 @@ Deze sessie wordt in offlinemodus gestart.</translation>
         <translation>Aangevinkt</translation>
     </message>
     <message>
+        <source>Enables and disables patches that require a restart immediately. Intended for testing patches, and may crash games. Patches that need more memory than the system started with will still wait for a restart.</source>
+        <translation>Schakelt patches die normaal een herstart vereisen direct in of uit. Dit is bedoeld om patches te testen en kan games laten crashen. Patches die meer geheugen nodig hebben dan bij het opstarten beschikbaar was, worden pas na een herstart toegepast.</translation>
+    </message>
+    <message>
         <source>Starts and stops voices as soon as the game requests it, instead of on the next audio sample. Can fix missing or stuck sounds when overclocking, but may break sound in other games.</source>
         <translation>Start en stopt stemmen zodra de game daarom vraagt, zonder te wachten op het volgende audiosample. Dit kan bij overklokken ontbrekende of aanhoudende geluiden verhelpen, maar in andere games geluidsproblemen veroorzaken.</translation>
     </message>
     <message>
         <source>Allows booting libcrypt-protected games without the required subchannel data, such as an SBI file. These games will not run correctly.</source>
         <translation>Staat toe dat spellen met LibCrypt-beveiliging worden gestart zonder de vereiste subkanaalgegevens, bijvoorbeeld uit een SBI-bestand. Deze spellen werken dan niet goed.</translation>
+    </message>
+    <message>
+        <source>Default</source>
+        <translation>Standaard</translation>
+    </message>
+    <message>
+        <source>UI Scale</source>
+        <translation>Interfaceschaal</translation>
+    </message>
+    <message>
+        <source>Changes the size of the interface, on top of the scaling already applied by your system.</source>
+        <translation>Past de grootte van de interface aan boven op de schaal van het systeem.</translation>
     </message>
     <message>
         <source>Sets the speed of the host drive when using physical discs. Higher speeds can reduce stutter, but make the drive louder. Set to &quot;Don&apos;t Change&quot; to leave the drive at its own speed. Not all drives support this.</source>
@@ -2232,11 +2260,6 @@ Deze bestanden worden verwijderd als je DuckStation verwijdert.</translation>
         <translation>Latentieregeling</translation>
     </message>
     <message>
-        <source>Configuration</source>
-        <comment>settings_category_audio_configuration</comment>
-        <translation>Configuratie</translation>
-    </message>
-    <message>
         <source>Volume Control</source>
         <comment>settings_category_audio_volume</comment>
         <translation>Volumeregeling</translation>
@@ -2255,11 +2278,6 @@ Deze bestanden worden verwijderd als je DuckStation verwijdert.</translation>
         <source>Debug Settings</source>
         <comment>settings_category_debug</comment>
         <translation>Instellingen voor foutopsporing</translation>
-    </message>
-    <message>
-        <source>On-Screen Display</source>
-        <comment>settings_category_osd</comment>
-        <translation>Schermweergave (OSD)</translation>
     </message>
     <message>
         <source>Speed Control</source>
@@ -2290,11 +2308,6 @@ Deze bestanden worden verwijderd als je DuckStation verwijdert.</translation>
         <source>Notifications</source>
         <comment>settings_category_achievement_notifications</comment>
         <translation>Meldingen</translation>
-    </message>
-    <message>
-        <source>Overlays</source>
-        <comment>settings_category_achievement_overlays</comment>
-        <translation>Overlays</translation>
     </message>
     <message>
         <source>Touchscreen Controller Opacity</source>
@@ -2890,11 +2903,6 @@ Deze bestanden worden verwijderd als je DuckStation verwijdert.</translation>
         <translation>Terugspoelen</translation>
     </message>
     <message>
-        <source>Save States</source>
-        <comment>settings_category_save_states</comment>
-        <translation>Save states</translation>
-    </message>
-    <message>
         <source>Enable Rewinding</source>
         <comment>settings_rewind_enable</comment>
         <translation>Terugspoelen inschakelen</translation>
@@ -3298,16 +3306,6 @@ Deze bestanden worden verwijderd als je DuckStation verwijdert.</translation>
         <translation>Welkom bij DuckStation!</translation>
     </message>
     <message>
-        <source>Please choose a theme and language, then tap Next to get started.</source>
-        <comment>setup_wizard_welcome_second_paragraph</comment>
-        <translation>Kies een thema en taal en tik vervolgens op Volgende om te beginnen.</translation>
-    </message>
-    <message>
-        <source>Connect a controller and use automatic mapping for either player. Detailed bindings can be changed later in Input Settings.</source>
-        <comment>setup_wizard_input_setup_message</comment>
-        <translation>Sluit een controller aan en gebruik automatische toewijzing voor een van de spelers. Afzonderlijke toewijzingen kunnen later worden gewijzigd in Invoerinstellingen.</translation>
-    </message>
-    <message>
         <source>Mapped Device</source>
         <comment>setup_wizard_mapped_device</comment>
         <translation>Toegewezen apparaat</translation>
@@ -3340,11 +3338,6 @@ Are you sure you wish to continue without selecting a BIOS image?</source>
         <translation>Er zijn geen BIOS-images gevonden. DuckStation kan GEEN games uitvoeren zonder BIOS-image.
 
 Weet u zeker dat u wilt doorgaan zonder een BIOS-image te selecteren?</translation>
-    </message>
-    <message>
-        <source>View Selection</source>
-        <comment>setup_wizard_view_title</comment>
-        <translation>Weergaveselectie</translation>
     </message>
     <message>
         <source>List View</source>
@@ -3404,11 +3397,6 @@ Weet u zeker dat u wilt doorgaan zonder een BIOS-image te selecteren?</translati
         <source>Hides touch controls after the specified time. A delay of zero will not hide the controls.</source>
         <comment>settings_summary_touchscreen_auto_hide_time</comment>
         <translation>Verbergt aanraakbediening na de opgegeven tijd. Bij een vertraging van nul wordt de bediening niet verborgen.</translation>
-    </message>
-    <message>
-        <source>Advanced Settings</source>
-        <comment>settings_advanced</comment>
-        <translation>Geavanceerde instellingen</translation>
     </message>
     <message>
         <source>Disable All</source>
@@ -3553,6 +3541,21 @@ De indeling van uw touchscreencontroller is ook omgezet. Omdat de knoppen op de 
         <source>Stops games from timing out while waiting for vertical blank when overclocking.</source>
         <comment>settings_summary_idle_timeout_scale</comment>
         <translation>Voorkomt dat games een time-out krijgen terwijl ze tijdens overklokken op verticale blanking wachten.</translation>
+    </message>
+    <message>
+        <source>Keeps BIOS images where file managers can access them.</source>
+        <comment>bios_use_local_storage_summary</comment>
+        <translation>Bewaart BIOS-images op een locatie die bestandsbeheerders kunnen openen.</translation>
+    </message>
+    <message>
+        <source>BIOS Folder Location</source>
+        <comment>bios_folder_location</comment>
+        <translation>Locatie van de BIOS-map</translation>
+    </message>
+    <message>
+        <source>Use 4:3 For FMVs</source>
+        <comment>settings_force_4_3_for_24_bit</comment>
+        <translation>4:3 gebruiken voor videofragmenten</translation>
     </message>
     <message>
         <source>Enable Recompiler Idle Loop Fast Forward</source>
@@ -4130,6 +4133,16 @@ De indeling van uw touchscreencontroller is ook omgezet. Omdat de knoppen op de 
         <translation>Gebruikt een tweede thread om afbeeldingen te tekenen. Verhoogt de snelheid aanzienlijk en is veilig te gebruiken.</translation>
     </message>
     <message>
+        <source>Software Renderer Texture Cache</source>
+        <comment>settings_sw_texture_cache</comment>
+        <translation>Textuurcache van de softwarerenderer</translation>
+    </message>
+    <message>
+        <source>Emulates the console GPU&apos;s texture cache in the software renderer. Fixes games which sample the framebuffer while drawing to it, but reduces performance.</source>
+        <comment>settings_summary_sw_texture_cache</comment>
+        <translation>Emuleert de textuurcache van de GPU van de console in de softwarerenderer. Verhelpt problemen in games die uit de framebuffer lezen terwijl ze erin tekenen, maar verlaagt de prestaties.</translation>
+    </message>
+    <message>
         <source>OSD Theme</source>
         <comment>settings_fullscreen_ui_theme</comment>
         <translation>OSD-thema</translation>
@@ -4235,6 +4248,11 @@ De indeling van uw touchscreencontroller is ook omgezet. Omdat de knoppen op de 
         <translation>Weet je zeker dat je %s wilt verwijderen? Dit kan niet ongedaan worden gemaakt.</translation>
     </message>
     <message>
+        <source>Audio Output</source>
+        <comment>settings_category_audio_configuration</comment>
+        <translation>Audio-uitvoer</translation>
+    </message>
+    <message>
         <source>Surround Decoding</source>
         <comment>settings_category_audio_surround</comment>
         <translation>Surrounddecodering</translation>
@@ -4280,6 +4298,26 @@ De indeling van uw touchscreencontroller is ook omgezet. Omdat de knoppen op de 
         <translation>Toont de titel van elk spel onder de cover in de rasterweergave.</translation>
     </message>
     <message>
+        <source>Grid Columns (Portrait)</source>
+        <comment>settings_grid_columns_portrait</comment>
+        <translation>Rasterkolommen (staand)</translation>
+    </message>
+    <message>
+        <source>Sets how many covers fit across the grid view in portrait. Pinching the grid also changes this.</source>
+        <comment>settings_summary_grid_columns_portrait</comment>
+        <translation>Stelt in hoeveel hoezen naast elkaar in het raster passen bij een staand scherm. Je kunt dit aantal ook wijzigen met een knijpbeweging op het raster.</translation>
+    </message>
+    <message>
+        <source>Grid Columns (Landscape)</source>
+        <comment>settings_grid_columns_landscape</comment>
+        <translation>Rasterkolommen (liggend)</translation>
+    </message>
+    <message>
+        <source>Sets how many covers fit across the grid view in landscape. Pinching the grid also changes this.</source>
+        <comment>settings_summary_grid_columns_landscape</comment>
+        <translation>Stelt in hoeveel hoezen naast elkaar in het raster passen bij een liggend scherm. Je kunt dit aantal ook wijzigen met een knijpbeweging op het raster.</translation>
+    </message>
+    <message>
         <source>Show Start File Button</source>
         <comment>settings_show_start_file_button</comment>
         <translation>Knop ‘Bestand starten’ tonen</translation>
@@ -4305,6 +4343,16 @@ De indeling van uw touchscreencontroller is ook omgezet. Omdat de knoppen op de 
         <translation>Basisrendering</translation>
     </message>
     <message>
+        <source>More Settings</source>
+        <comment>settings_category_more_settings</comment>
+        <translation>Meer instellingen</translation>
+    </message>
+    <message>
+        <source>Filtering &amp; Scaling</source>
+        <comment>settings_category_graphics_filtering</comment>
+        <translation>Filtering en schaling</translation>
+    </message>
+    <message>
         <source>Advanced Rendering</source>
         <comment>settings_category_graphics_advanced_rendering</comment>
         <translation>Geavanceerde rendering</translation>
@@ -4313,6 +4361,11 @@ De indeling van uw touchscreencontroller is ook omgezet. Omdat de knoppen op de 
         <source>Graphics Settings</source>
         <comment>settings_category_graphics_settings</comment>
         <translation>Grafische instellingen</translation>
+    </message>
+    <message>
+        <source>Indicators</source>
+        <comment>settings_category_achievement_overlays</comment>
+        <translation>Indicatoren</translation>
     </message>
     <message>
         <source>From Game List</source>
@@ -4839,6 +4892,11 @@ De indeling van uw touchscreencontroller is ook omgezet. Omdat de knoppen op de 
         <translation>Softwarerendering aan/uitzetten</translation>
     </message>
     <message>
+        <source>Toggle On-Screen Display</source>
+        <comment>emulation_menu_toggle_osd</comment>
+        <translation>Schermweergave aan/uit</translation>
+    </message>
+    <message>
         <source>Change Disc</source>
         <comment>emulation_menu_change_media</comment>
         <translation>Schijf wisselen</translation>
@@ -4872,6 +4930,16 @@ De indeling van uw touchscreencontroller is ook omgezet. Omdat de knoppen op de 
         <source>Controller Settings</source>
         <comment>emulation_menu_input_settings</comment>
         <translation>Controllerinstellingen</translation>
+    </message>
+    <message>
+        <source>Press to show or hide, hold to move</source>
+        <comment>emulation_menu_edit_hint_gamepad</comment>
+        <translation>Druk om te tonen of te verbergen, houd ingedrukt om te verplaatsen</translation>
+    </message>
+    <message>
+        <source>Save State Options</source>
+        <comment>settings_category_save_states</comment>
+        <translation>Opties voor save states</translation>
     </message>
     <message>
         <source>Saves state periodically so you can rewind any mistakes while playing.</source>
@@ -5397,6 +5465,16 @@ De indeling van uw touchscreencontroller is ook omgezet. Omdat de knoppen op de 
         <translation>Instellingen voor nabewerking kopiëren</translation>
     </message>
     <message>
+        <source>Skip</source>
+        <comment>setup_wizard_skip</comment>
+        <translation>Overslaan</translation>
+    </message>
+    <message>
+        <source>%1$d of %2$d</source>
+        <comment>setup_wizard_page_format</comment>
+        <translation>%1$d van %2$d</translation>
+    </message>
+    <message>
         <source>Just a few setup steps are necessary before you can run games.</source>
         <comment>setup_wizard_welcome_first_paragraph</comment>
         <translation>Er zijn slechts enkele configuratiestappen nodig voordat je games kunt uitvoeren.</translation>
@@ -5405,11 +5483,6 @@ De indeling van uw touchscreencontroller is ook omgezet. Omdat de knoppen op de 
         <source>Game Folders</source>
         <comment>setup_wizard_game_folders_title</comment>
         <translation>Gamemappen</translation>
-    </message>
-    <message>
-        <source>DuckStation will automatically detect games in the folders you specify here. You should add at least one folder to scan. Please do not add the top of your storage volume, otherwise scanning will take a very long time.</source>
-        <comment>setup_wizard_game_folders_message</comment>
-        <translation>DuckStation detecteert automatisch games in de mappen die je hier opgeeft. Voeg minstens één map toe om te scannen. Voeg de hoofdmap van je opslagvolume niet toe, anders duurt het scannen erg lang.</translation>
     </message>
     <message>
         <source>Controller Setup</source>
@@ -5432,20 +5505,6 @@ De indeling van uw touchscreencontroller is ook omgezet. Omdat de knoppen op de 
         <translation>De gamelijst blijft leeg totdat je een map toevoegt. Toch doorgaan?</translation>
     </message>
     <message>
-        <source>Interface Selection</source>
-        <comment>setup_wizard_interface_title</comment>
-        <translation>Interfaceselectie</translation>
-    </message>
-    <message>
-        <source>Choose the interface DuckStation should show when it starts. Standard Mode is designed for touchscreens, while Big Picture Mode is a fullscreen interface designed for navigation with a controller.
-
-You can change this later with the &quot;Start in Big Picture Mode&quot; option in Interface Settings.</source>
-        <comment>setup_wizard_interface_message</comment>
-        <translation>Kies welke interface DuckStation bij het opstarten moet tonen. De standaardmodus is ontworpen voor aanraakschermen, terwijl de Big Picture-modus een interface op volledig scherm is die is ontworpen voor navigatie met een controller.
-
-U kunt dit later wijzigen met de optie &quot;Starten in Big Picture-modus&quot; in de Interface-instellingen.</translation>
-    </message>
-    <message>
         <source>Standard Mode</source>
         <comment>setup_wizard_standard_mode</comment>
         <translation>Standaardmodus</translation>
@@ -5459,16 +5518,6 @@ U kunt dit later wijzigen met de optie &quot;Starten in Big Picture-modus&quot; 
         <source>Big Picture Mode is not recommended for phones</source>
         <comment>setup_wizard_big_picture_warning_title</comment>
         <translation>De Big Picture-modus wordt niet aanbevolen voor telefoons</translation>
-    </message>
-    <message>
-        <source>It is intended for TVs and handheld gaming devices used with a controller. It currently uses more battery than Standard Mode.</source>
-        <comment>setup_wizard_big_picture_warning_message</comment>
-        <translation>Deze modus is bedoeld voor tv&apos;s en draagbare spelcomputers die met een controller worden gebruikt. De modus verbruikt momenteel meer accustroom dan de standaardmodus.</translation>
-    </message>
-    <message>
-        <source>Choose how games should be displayed in the main list.</source>
-        <comment>setup_wizard_view_message</comment>
-        <translation>Kies hoe games in de hoofdlijst worden weergegeven.</translation>
     </message>
     <message>
         <source>Alignment (Landscape)</source>
@@ -6029,6 +6078,21 @@ Weet je zeker dat je wilt doorgaan?</translation>
         <translation>Schakelt het schalen van de time-out voor wachten op verticale blanking in</translation>
     </message>
     <message>
+        <source>Enables Immediate Key On/Off</source>
+        <comment>patch_codes_effect_spu_immediate_key_on_off</comment>
+        <translation>Schakelt onmiddellijk starten en stoppen van stemmen in</translation>
+    </message>
+    <message>
+        <source>Draws Oversized Polygons</source>
+        <comment>patch_codes_effect_oversized_polygons</comment>
+        <translation>Tekent te grote polygonen</translation>
+    </message>
+    <message>
+        <source>Enables CD-ROM Read Speedup</source>
+        <comment>patch_codes_effect_cdrom_read_speedup</comment>
+        <translation>Schakelt sneller lezen van cd-rom in</translation>
+    </message>
+    <message>
         <source>Restricted in Hardcore Mode</source>
         <comment>patch_codes_effect_hardcore_restricted</comment>
         <translation>Beperkt in de hardcoremodus</translation>
@@ -6209,6 +6273,26 @@ Weet je zeker dat je wilt doorgaan?</translation>
         <translation>Game lezen en controleren…</translation>
     </message>
     <message>
+        <source>Audio mismatch, usually harmless</source>
+        <comment>disc_verify_item_audio_mismatch</comment>
+        <translation>Audio wijkt af, meestal zonder gevolgen</translation>
+    </message>
+    <message>
+        <source>Not checked</source>
+        <comment>disc_verify_item_not_checked</comment>
+        <translation>Niet gecontroleerd</translation>
+    </message>
+    <message>
+        <source>Some audio tracks do not match the known dump. This is common, and usually caused by the disc drive&apos;s read offset when the disc was dumped. It is unlikely to affect gameplay, but a bad dump cannot be ruled out.</source>
+        <comment>disc_verify_audio_mismatch_description</comment>
+        <translation>Sommige audiosporen komen niet overeen met de bekende schijfimage. Dit komt vaak voor en wordt meestal veroorzaakt door de leesoffset van het schijfstation waarmee de image is gemaakt. Het heeft waarschijnlijk geen invloed op het spel, maar de image kan gebrekkig zijn.</translation>
+    </message>
+    <message>
+        <source>The remaining tracks could not be checked, because the first track does not match a known dump.</source>
+        <comment>disc_verify_not_checked_description</comment>
+        <translation>De overige sporen konden niet worden gecontroleerd omdat het eerste spoor met geen enkele bekende schijfimage overeenkomt.</translation>
+    </message>
+    <message>
         <source>Enable Global Save States</source>
         <comment>settings_enable_global_save_states</comment>
         <translation>Globale save states inschakelen</translation>
@@ -6217,6 +6301,11 @@ Weet je zeker dat je wilt doorgaan?</translation>
         <source>Makes the legacy global save state slots available. These slots are independent of the current game.</source>
         <comment>settings_summary_enable_global_save_states</comment>
         <translation>Maakt de oude globale save-stateplaatsen beschikbaar. Deze plaatsen staan los van de huidige game.</translation>
+    </message>
+    <message>
+        <source>RetroAchievements</source>
+        <comment>setup_wizard_achievements_title</comment>
+        <translation>RetroAchievements</translation>
     </message>
     <message>
         <source>Screenshot Size</source>
@@ -6887,9 +6976,113 @@ Games met meerdere tracks in bin-formaat hebben een cuesheet (.cue) nodig om te 
         <translation>Schakelt automatisch naar de volgende schijf van de game wanneer de game de cd-rom stopt. Werkt niet bij alle games.</translation>
     </message>
     <message>
+        <source>BIOS Image</source>
+        <comment>setup_wizard_bios_title</comment>
+        <translation>BIOS-image</translation>
+    </message>
+    <message>
+        <source>DuckStation requires a PS1 or PS2 BIOS in order to run.
+
+For legal reasons, you must obtain it from an actual console that you own. Use Caetla, Unirom or another utility to create an image of your console&apos;s BIOS, then install it here.</source>
+        <comment>setup_wizard_bios_message</comment>
+        <translation>DuckStation heeft een PS1- of PS2-BIOS nodig om te werken.
+
+Om juridische redenen moet je dit uit een echte console halen die van jou is. Maak met Caetla, Unirom of een ander hulpprogramma een BIOS-image van je console en installeer die hier.</translation>
+    </message>
+    <message>
+        <source>Icons, grid columns and titles</source>
+        <comment>settings_tab_game_list_summary</comment>
+        <translation>Pictogrammen, rasterkolommen en titels</translation>
+    </message>
+    <message>
+        <source>Message Options</source>
+        <comment>settings_tab_message_options</comment>
+        <translation>Berichtopties</translation>
+    </message>
+    <message>
+        <source>Animation, location and durations</source>
+        <comment>settings_tab_message_options_summary</comment>
+        <translation>Animatie, positie en weergaveduur</translation>
+    </message>
+    <message>
+        <source>Boot, CPU and CD-ROM</source>
+        <comment>settings_tab_console_summary</comment>
+        <translation>Opstarten, CPU en cd-rom</translation>
+    </message>
+    <message>
+        <source>Console Hardware</source>
+        <comment>settings_tab_console_hardware</comment>
+        <translation>Consolehardware</translation>
+    </message>
+    <message>
+        <source>Region, frame rate, RAM and VRAM</source>
+        <comment>settings_tab_console_hardware_summary</comment>
+        <translation>Regio, beeldsnelheid, RAM en VRAM</translation>
+    </message>
+    <message>
+        <source>Speed, latency, rewind and runahead</source>
+        <comment>settings_tab_emulation_summary</comment>
+        <translation>Snelheid, vertraging, terugspoelen en Runahead</translation>
+    </message>
+    <message>
+        <source>Compression and backups</source>
+        <comment>settings_tab_save_states_summary</comment>
+        <translation>Compressie en back-ups</translation>
+    </message>
+    <message>
         <source>Renderer, resolution, display and screenshots</source>
         <comment>settings_tab_graphics_summary</comment>
         <translation>Renderer, resolutie, weergave en schermafbeeldingen</translation>
+    </message>
+    <message>
+        <source>Downsampling, dithering, deinterlacing and cropping</source>
+        <comment>settings_tab_advanced_rendering_summary</comment>
+        <translation>Downsampling, dithering, de-interlacing en bijsnijden</translation>
+    </message>
+    <message>
+        <source>Orientation, alignment, rotation and cropping</source>
+        <comment>settings_tab_game_display_summary</comment>
+        <translation>Oriëntatie, uitlijning, rotatie en bijsnijden</translation>
+    </message>
+    <message>
+        <source>Texture cache, replacement and dumping</source>
+        <comment>settings_tab_texture_replacements_summary</comment>
+        <translation>Textuurcache, textuurvervanging en textuurexport</translation>
+    </message>
+    <message>
+        <source>Resolution, format, file names and quality</source>
+        <comment>settings_tab_screenshots_summary</comment>
+        <translation>Resolutie, indeling, bestandsnamen en kwaliteit</translation>
+    </message>
+    <message>
+        <source>Backend, stretch mode, buffer and latency</source>
+        <comment>settings_tab_audio_output_summary</comment>
+        <translation>Audio-backend, uitrekmodus, buffer en vertraging</translation>
+    </message>
+    <message>
+        <source>Speaker layout and channel options</source>
+        <comment>settings_tab_surround_decoding_summary</comment>
+        <translation>Luidsprekeropstelling en kanaalopties</translation>
+    </message>
+    <message>
+        <source>Notification Options</source>
+        <comment>settings_tab_notification_options</comment>
+        <translation>Meldingsopties</translation>
+    </message>
+    <message>
+        <source>Duration, location and size</source>
+        <comment>settings_tab_notification_options_summary</comment>
+        <translation>Weergaveduur, positie en grootte</translation>
+    </message>
+    <message>
+        <source>Challenges, progress and leaderboard trackers</source>
+        <comment>settings_tab_achievement_indicators_summary</comment>
+        <translation>Indicatoren voor uitdagingen, voortgangsindicatoren en klassementtrackers</translation>
+    </message>
+    <message>
+        <source>Image used for each console region</source>
+        <comment>settings_tab_bios_selection_summary</comment>
+        <translation>BIOS-image voor elke consoleregio</translation>
     </message>
     <message>
         <source>Games kept in local storage</source>
@@ -6909,13 +7102,6 @@ Games met meerdere tracks in bin-formaat hebben een cuesheet (.cue) nodig om te 
         <source>Use Local Storage</source>
         <comment>bios_use_local_storage</comment>
         <translation>Lokale opslag gebruiken</translation>
-    </message>
-    <message>
-        <source>Keeps BIOS images in local storage, which file managers can access. These files are deleted if DuckStation is uninstalled.
-%s</source>
-        <comment>bios_use_local_storage_summary</comment>
-        <translation>Bewaart BIOS-images in de lokale opslag, die toegankelijk is via bestandsbeheerders. Deze bestanden worden verwijderd als je DuckStation verwijdert.
-%s</translation>
     </message>
     <message>
         <source>Frame Rate</source>
@@ -6991,21 +7177,6 @@ Games met meerdere tracks in bin-formaat hebben een cuesheet (.cue) nodig om te 
         <source>Writes backgrounds that can be replaced to the dump directory. Dumping can use a large amount of storage space.</source>
         <comment>settings_summary_enable_vram_write_dumping</comment>
         <translation>Slaat vervangbare achtergronden op in de dumpmap. Dumpen kan veel opslagruimte innemen.</translation>
-    </message>
-    <message>
-        <source>Texture Replacement Settings</source>
-        <comment>settings_texture_replacement_settings</comment>
-        <translation>Instellingen voor textuurvervanging</translation>
-    </message>
-    <message>
-        <source>These settings fine-tune the behavior of the texture replacement system.</source>
-        <comment>settings_summary_texture_replacement_settings</comment>
-        <translation>Met deze instellingen bepaal je nauwkeuriger hoe textuurvervanging werkt.</translation>
-    </message>
-    <message>
-        <source>This will restore all texture replacement settings in this dialog to their defaults. Do you want to continue?</source>
-        <comment>settings_texture_replacement_restore_defaults_message</comment>
-        <translation>Hiermee worden alle instellingen voor textuurvervanging in dit dialoogvenster teruggezet naar hun standaardwaarden. Wil je doorgaan?</translation>
     </message>
     <message>
         <source>Texture Dumping Mode</source>
@@ -7416,6 +7587,94 @@ Games met meerdere tracks in bin-formaat hebben een cuesheet (.cue) nodig om te 
         <translation>Geavanceerde instellingen tonen</translation>
     </message>
     <message>
+        <source>DuckStation finds games in the folders you add here. Avoid adding the top of your storage volume, as scanning it will take a very long time.</source>
+        <comment>setup_wizard_game_folders_message</comment>
+        <translation>DuckStation zoekt games in de mappen die je hier toevoegt. Voeg bij voorkeur niet de hoofdmap van het opslagvolume toe, want het doorzoeken daarvan duurt erg lang.</translation>
+    </message>
+    <message>
+        <source>No game folders have been added.</source>
+        <comment>setup_wizard_game_folders_empty</comment>
+        <translation>Er zijn geen gamemappen toegevoegd.</translation>
+    </message>
+    <message numerus="yes">
+        <source>%d folders added</source>
+        <comment>setup_wizard_game_folders_count</comment>
+        <extracomment>Android plural quantities: one=&quot;%d folder added&quot;; other=&quot;%d folders added&quot;</extracomment>
+        <translation>
+            <numerusform>%d map toegevoegd</numerusform>
+            <numerusform>%d mappen toegevoegd</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>Internal storage</source>
+        <comment>setup_wizard_internal_storage</comment>
+        <translation>Interne opslag</translation>
+    </message>
+    <message>
+        <source>You can play with the on-screen touch controls, so a controller is optional. To use one, connect it and map it automatically. Detailed bindings can be changed later in Input Settings.</source>
+        <comment>setup_wizard_input_setup_message</comment>
+        <translation>Je kunt met de aanraakbediening op het scherm spelen. Een controller is dus optioneel. Wil je er een gebruiken, sluit die dan aan en laat de bediening automatisch toewijzen. Je kunt de afzonderlijke toewijzingen later wijzigen in de invoerinstellingen.</translation>
+    </message>
+    <message>
+        <source>Automatic Mapping</source>
+        <comment>setup_wizard_automatic_mapping</comment>
+        <translation>Automatische toewijzing</translation>
+    </message>
+    <message numerus="yes">
+        <source>%d BIOS images found</source>
+        <comment>setup_wizard_bios_found</comment>
+        <extracomment>Android plural quantities: one=&quot;%d BIOS image found&quot;; other=&quot;%d BIOS images found&quot;</extracomment>
+        <translation>
+            <numerusform>%d BIOS-image gevonden</numerusform>
+            <numerusform>%d BIOS-images gevonden</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>You can install additional images if desired.</source>
+        <comment>setup_wizard_bios_install_more</comment>
+        <translation>Je kunt desgewenst meer BIOS-images installeren.</translation>
+    </message>
+    <message>
+        <source>Games cannot run until you install one.</source>
+        <comment>setup_wizard_bios_install_required</comment>
+        <translation>Installeer eerst een BIOS-image om games te kunnen starten.</translation>
+    </message>
+    <message>
+        <source>Advanced BIOS Settings</source>
+        <comment>setup_wizard_bios_advanced</comment>
+        <translation>Geavanceerde BIOS-instellingen</translation>
+    </message>
+    <message>
+        <source>Image for each region and installed images</source>
+        <comment>setup_wizard_bios_advanced_summary</comment>
+        <translation>BIOS-image per regio en geïnstalleerde images</translation>
+    </message>
+    <message>
+        <source>Interface</source>
+        <comment>setup_wizard_interface_title</comment>
+        <translation>Interface</translation>
+    </message>
+    <message>
+        <source>Choose how DuckStation looks when it starts. You can change this later in Interface Settings.</source>
+        <comment>setup_wizard_interface_message</comment>
+        <translation>Kies hoe DuckStation eruitziet bij het opstarten. Dit kun je later wijzigen in de interface-instellingen.</translation>
+    </message>
+    <message>
+        <source>Startup Interface</source>
+        <comment>setup_wizard_startup_interface</comment>
+        <translation>Interface bij opstarten</translation>
+    </message>
+    <message>
+        <source>It is intended for TVs and handheld gaming devices with a controller where the standard UI is not usable, and does not support all features.</source>
+        <comment>setup_wizard_big_picture_warning_message</comment>
+        <translation>Deze interface is bedoeld voor bediening met een controller op tv’s en draagbare spelcomputers waarop de standaardinterface niet bruikbaar is. Sommige functies worden niet ondersteund.</translation>
+    </message>
+    <message>
+        <source>Game List View</source>
+        <comment>setup_wizard_view_title</comment>
+        <translation>Weergave van de spellenlijst</translation>
+    </message>
+    <message>
         <source>Search Settings</source>
         <comment>settings_search</comment>
         <translation>Instellingen zoeken</translation>
@@ -7584,20 +7843,6 @@ ${serial}: Serienummer van het spel.</translation>
         <translation>Weet je zeker dat je het BIOS met de naam &apos;%s&apos; wilt verwijderen? Deze actie is permanent.</translation>
     </message>
     <message>
-        <source>Import BIOS</source>
-        <comment>setup_wizard_bios_title</comment>
-        <translation>BIOS importeren</translation>
-    </message>
-    <message>
-        <source>A PS1 or PS2 BIOS image is required to play games and is not optional.
-        This image should be dumped from your own console, using tools such as Caetla or Unirom. There are plenty of
-        guides available online on how to dump your console&apos;s BIOS.</source>
-        <comment>setup_wizard_bios_message</comment>
-        <translation>Een PS1- of PS2-BIOS-image is vereist om games te spelen en is niet optioneel.
-        Deze image moet van je eigen console worden uitgelezen met tools zoals Caetla of Unirom. Er zijn veel
-        handleidingen online beschikbaar over het uitlezen van het BIOS van je console.</translation>
-    </message>
-    <message>
         <source>Console</source>
         <comment>settings_tab_console</comment>
         <translation>Console</translation>
@@ -7631,16 +7876,6 @@ ${serial}: Serienummer van het spel.</translation>
         <source>Theme, fonts, messages and statistics overlays</source>
         <comment>settings_tab_osd_summary</comment>
         <translation>Thema, lettertypen, berichten en statistiekoverlays</translation>
-    </message>
-    <message>
-        <source>Region, CPU and CD-ROM</source>
-        <comment>settings_tab_console_summary</comment>
-        <translation>Regio, CPU en CD-ROM</translation>
-    </message>
-    <message>
-        <source>Speed, latency, rewind and save states</source>
-        <comment>settings_tab_emulation_summary</comment>
-        <translation>Snelheid, vertraging, terugspoelen en save states</translation>
     </message>
     <message>
         <source>Volume and sound output configuration</source>
@@ -7886,11 +8121,6 @@ Wil je er nu één importeren?</translation>
         <translation>Vergroot het gezichtsveld van 4:3 naar de gekozen beeldverhouding in 3D-games.</translation>
     </message>
     <message>
-        <source>Force 4:3 For FMVs</source>
-        <comment>settings_force_4_3_for_24_bit</comment>
-        <translation>4:3 voor FMV&apos;s forceren</translation>
-    </message>
-    <message>
         <source>Switches back to 4:3 display aspect ratio when displaying 24-bit content, usually FMVs.</source>
         <comment>settings_summary_force_4_3_for_24_bit</comment>
         <translation>Schakelt bij de weergave van 24-bits inhoud, doorgaans FMV&apos;s, terug naar een beeldverhouding van 4:3.</translation>
@@ -8009,6 +8239,11 @@ Wil je er nu één importeren?</translation>
         <source>Loads all replacement texture to RAM, reducing stuttering at runtime.</source>
         <comment>settings_summary_preload_textures</comment>
         <translation>Laadt alle vervangingstexturen in RAM, waardoor haperingen tijdens het uitvoeren worden verminderd.</translation>
+    </message>
+    <message>
+        <source>This will restore all texture replacement settings on this page to their defaults. Do you want to continue?</source>
+        <comment>settings_texture_replacement_restore_defaults_message</comment>
+        <translation>Hiermee worden alle instellingen voor textuurvervanging op deze pagina teruggezet naar de standaardwaarden. Wil je doorgaan?</translation>
     </message>
     <message>
         <source>Screenshots</source>
@@ -8185,6 +8420,16 @@ Wil je er nu één importeren?</translation>
         <translation>BIOS-aanroepen naar printf() loggen. Niet alle games bevatten foutopsporingsberichten.</translation>
     </message>
     <message>
+        <source>SPU Immediate Key On/Off</source>
+        <comment>settings_spu_immediate_key_on_off</comment>
+        <translation>SPU-stemmen onmiddellijk starten en stoppen</translation>
+    </message>
+    <message>
+        <source>Starts and stops voices as soon as the game requests it, instead of on the next audio sample. Can fix missing or stuck sounds when overclocking, but may break sound in other games.</source>
+        <comment>settings_summary_spu_immediate_key_on_off</comment>
+        <translation>Start en stopt stemmen zodra de game daarom vraagt, zonder te wachten op het volgende audiosample. Dit kan bij overklokken ontbrekende of aanhoudende geluiden verhelpen, maar in andere games geluidsproblemen veroorzaken.</translation>
+    </message>
+    <message>
         <source>Performance enhancement - jumps directly between blocks instead of returning to the dispatcher.</source>
         <comment>settings_summary_recompiler_block_linking</comment>
         <translation>Prestatieverbetering: springt direct tussen blokken in plaats van terug te keren naar de dispatcher.</translation>
@@ -8218,6 +8463,16 @@ Wil je er nu één importeren?</translation>
         <source>Always copies through the shadow texture. Will reduce performance.</source>
         <comment>settings_summary_disable_texture_copy_to_self</comment>
         <translation>Kopieert altijd via de schaduwtextuur. Vermindert de prestaties.</translation>
+    </message>
+    <message>
+        <source>Apply Patches Without Restart</source>
+        <comment>settings_apply_patches_without_restart</comment>
+        <translation>Patches toepassen zonder opnieuw op te starten</translation>
+    </message>
+    <message>
+        <source>Enables and disables patches that require a restart immediately. Intended for testing patches, and may crash games. Patches that need more memory than the system started with will still wait for a restart.</source>
+        <comment>settings_summary_apply_patches_without_restart</comment>
+        <translation>Schakelt patches die normaal een herstart vereisen direct in of uit. Dit is bedoeld om patches te testen en kan games laten crashen. Patches die meer geheugen nodig hebben dan bij het opstarten beschikbaar was, worden pas na een herstart toegepast.</translation>
     </message>
     <message>
         <source>Uses perspective-correct interpolation for colors, which can improve visuals in some games.</source>
@@ -8663,11 +8918,6 @@ Wil je er nu één importeren?</translation>
         <source>Time Stretching</source>
         <comment>settings_category_time_stretching</comment>
         <translation>Tijdrekken</translation>
-    </message>
-    <message>
-        <source>None</source>
-        <comment>controller_type_none</comment>
-        <translation>Geen</translation>
     </message>
     <message>
         <source>Fast Forward</source>
@@ -9745,6 +9995,10 @@ Uw dump is mogelijk beschadigd of de fysieke schijf is bekrast.</translation>
     <message>
         <source>Screenshot Size:</source>
         <translation>Schermafbeeldingsgrootte:</translation>
+    </message>
+    <message>
+        <source>Screenshot Format:</source>
+        <translation>Schermafbeeldingsformaat:</translation>
     </message>
     <message>
         <source>Quality:</source>
@@ -12863,42 +13117,6 @@ Als u op Resetten klikt, wordt het serienummer teruggezet naar de waarde die uit
         <translation>1 frame</translation>
     </message>
     <message>
-        <source>2 Frames</source>
-        <translation>2 frames</translation>
-    </message>
-    <message>
-        <source>3 Frames</source>
-        <translation>3 frames</translation>
-    </message>
-    <message>
-        <source>4 Frames</source>
-        <translation>4 frames</translation>
-    </message>
-    <message>
-        <source>5 Frames</source>
-        <translation>5 frames</translation>
-    </message>
-    <message>
-        <source>6 Frames</source>
-        <translation>6 frames</translation>
-    </message>
-    <message>
-        <source>7 Frames</source>
-        <translation>7 frames</translation>
-    </message>
-    <message>
-        <source>8 Frames</source>
-        <translation>8 frames</translation>
-    </message>
-    <message>
-        <source>9 Frames</source>
-        <translation>9 frames</translation>
-    </message>
-    <message>
-        <source>10 Frames</source>
-        <translation>10 frames</translation>
-    </message>
-    <message>
         <source>Enable for Analog Input</source>
         <translation>Inschakelen voor analoge invoer</translation>
     </message>
@@ -12941,6 +13159,10 @@ Als u op Resetten klikt, wordt het serienummer teruggezet naar de waarde die uit
     <message>
         <source>100% (Normal Speed)</source>
         <translation>100% (normale snelheid)</translation>
+    </message>
+    <message>
+        <source> Frames</source>
+        <translation> frames</translation>
     </message>
     <message>
         <source>Runs the game very slightly faster or slower so its frame rate exactly matches your display&apos;s refresh rate. With VSync on, this gives the smoothest motion, but the game may run up to 1% faster than it should. It has no effect if the two rates are too far apart. &lt;strong&gt;Turn this off if you have a GSync/FreeSync display, since the display already changes its refresh rate to match the game.&lt;/strong&gt;</source>
@@ -13156,14 +13378,6 @@ Als u op Resetten klikt, wordt het serienummer teruggezet naar de waarde die uit
         <translation>-{:.1f} s</translation>
     </message>
     <message>
-        <source>1 Frame</source>
-        <translation>1 frame</translation>
-    </message>
-    <message>
-        <source>10 Frames</source>
-        <translation>10 frames</translation>
-    </message>
-    <message>
         <source>10x</source>
         <translation>10x</translation>
     </message>
@@ -13196,64 +13410,32 @@ Als u op Resetten klikt, wordt het serienummer teruggezet naar de waarde die uit
         <translation>1x</translation>
     </message>
     <message>
-        <source>2 Frames</source>
-        <translation>2 frames</translation>
-    </message>
-    <message>
         <source>2x</source>
         <translation>2x</translation>
-    </message>
-    <message>
-        <source>3 Frames</source>
-        <translation>3 frames</translation>
     </message>
     <message>
         <source>3x (for 720p)</source>
         <translation>3x (voor 720p)</translation>
     </message>
     <message>
-        <source>4 Frames</source>
-        <translation>4 frames</translation>
-    </message>
-    <message>
         <source>4x</source>
         <translation>4x</translation>
-    </message>
-    <message>
-        <source>5 Frames</source>
-        <translation>5 frames</translation>
     </message>
     <message>
         <source>5x (for 1080p)</source>
         <translation>5x (voor 1080p)</translation>
     </message>
     <message>
-        <source>6 Frames</source>
-        <translation>6 frames</translation>
-    </message>
-    <message>
         <source>6x (for 1440p)</source>
         <translation>6x (voor 1440p)</translation>
-    </message>
-    <message>
-        <source>7 Frames</source>
-        <translation>7 frames</translation>
     </message>
     <message>
         <source>7x</source>
         <translation>7x</translation>
     </message>
     <message>
-        <source>8 Frames</source>
-        <translation>8 frames</translation>
-    </message>
-    <message>
         <source>8x</source>
         <translation>8x</translation>
-    </message>
-    <message>
-        <source>9 Frames</source>
-        <translation>9 frames</translation>
     </message>
     <message>
         <source>9x (for 4K)</source>
@@ -14450,6 +14632,10 @@ Wilt u de save state verwijderen en de game toch opstarten?</translation>
         <translation>Past het geselecteerde textuurfilter voor sprites toe op framebufferuploads. Dit kan achtergronden in sommige games gladder maken terwijl textuurgegevens en 24-bits video behouden blijven.</translation>
     </message>
     <message>
+        <source>Apply Patches Without Restart</source>
+        <translation>Patches toepassen zonder opnieuw op te starten</translation>
+    </message>
+    <message>
         <source>Are you sure you want to clear all mappings for this controller?
 
 You cannot undo this action.</source>
@@ -14478,6 +14664,10 @@ U kunt deze actie niet ongedaan maken.</translation>
         <translation>Probeert lijnen van één pixel hoog of breed te detecteren die afhankelijk zijn van niet-opgeschaald rasterisatiegedrag, en vult gaten die door opschalen zijn ontstaan.</translation>
     </message>
     <message>
+        <source>Auto-Enable Patches</source>
+        <translation>Patches automatisch inschakelen</translation>
+    </message>
+    <message>
         <source>Automatic</source>
         <translation>Automatisch</translation>
     </message>
@@ -14488,6 +14678,10 @@ U kunt deze actie niet ongedaan maken.</translation>
     <message>
         <source>Automatically Resize Window</source>
         <translation>Venster automatisch schalen</translation>
+    </message>
+    <message>
+        <source>Automatically enables game patches made for enhancements such as PGXP and widescreen rendering, when available and the enhancement is in use.</source>
+        <translation>Schakelt gamepatches voor verbeteringen zoals PGXP en breedbeeldrendering automatisch in als er een patch beschikbaar is en de verbetering wordt gebruikt.</translation>
     </message>
     <message>
         <source>Automatically resizes the window to match the internal resolution.</source>
@@ -14914,6 +15108,10 @@ U kunt deze actie niet ongedaan maken.</translation>
         <translation>Dumpt texturen waarvoor al vervangingen zijn geladen.</translation>
     </message>
     <message>
+        <source>Emulates the console GPU&apos;s texture cache in the software renderer. Fixes games which sample the framebuffer while drawing to it, but reduces performance.</source>
+        <translation>Emuleert de textuurcache van de GPU van de console in de softwarerenderer. Verhelpt problemen in games die uit de framebuffer lezen terwijl ze erin tekenen, maar verlaagt de prestaties.</translation>
+    </message>
+    <message>
         <source>Enable Achievements to see your user summary.</source>
         <translation>Schakel prestaties in om uw gebruikersoverzicht te bekijken.</translation>
     </message>
@@ -14960,6 +15158,10 @@ U kunt deze actie niet ongedaan maken.</translation>
     <message>
         <source>Enable/Disable the Player LED on DualSense controllers.</source>
         <translation>Spelers-led op DualSense-controllers in-/uitschakelen.</translation>
+    </message>
+    <message>
+        <source>Enables and disables patches that require a restart immediately. Intended for testing patches, and may crash games. Patches that need more memory than the system started with will still wait for a restart.</source>
+        <translation>Schakelt patches die normaal een herstart vereisen direct in of uit. Dit is bedoeld om patches te testen en kan games laten crashen. Patches die meer geheugen nodig hebben dan bij het opstarten beschikbaar was, worden pas na een herstart toegepast.</translation>
     </message>
     <message>
         <source>Enables animation for on-screen messages when they appear and disappear.</source>
@@ -15926,6 +16128,10 @@ Controleer uw gebruikersnaam en wachtwoord en probeer het opnieuw.</translation>
         <translation>Toont de overdrachtssnelheden van de seriële poort rechtsboven in het scherm. Bij linkkabelverbindingen worden ook de geëmuleerde vertraging en wachttijd op het andere systeem getoond.</translation>
     </message>
     <message>
+        <source>Shows the history of frame rendering times as a graph in the top-right corner of the display.</source>
+        <translation>Geeft de rendertijden van de afgelopen frames als grafiek weer in de rechterbovenhoek van het scherm.</translation>
+    </message>
+    <message>
         <source>Shows the host&apos;s CPU usage of each system thread in the top-right corner of the display.</source>
         <translation>Toont het CPU-gebruik van elke systeemthread van de host in de rechterbovenhoek van het scherm.</translation>
     </message>
@@ -15952,6 +16158,10 @@ Controleer uw gebruikersnaam en wachtwoord en probeer het opnieuw.</translation>
     <message>
         <source>Smooths out the blockiness of magnified textures on 2D objects.</source>
         <translation>Maakt de blokvorming van vergrote texturen op 2D-objecten vloeiender.</translation>
+    </message>
+    <message>
+        <source>Software Renderer Texture Cache</source>
+        <translation>Textuurcache van de softwarerenderer</translation>
     </message>
     <message>
         <source>Speaker Layout</source>
@@ -16842,10 +17052,6 @@ Alle bestaande instellingswaarden worden overschreven.</translation>
         <translation>Toont een timer op de geselecteerde locatie wanneer klassementsuitdagingen actief zijn.</translation>
     </message>
     <message>
-        <source>Shows a visual history of frame times in the upper-left corner of the display.</source>
-        <translation>Toont een visuele geschiedenis van frametijden in de linkerbovenhoek van het scherm.</translation>
-    </message>
-    <message>
         <source>Shows enhancement settings in the bottom-right corner of the screen.</source>
         <translation>Toont verbeteringsinstellingen rechtsonder in het scherm.</translation>
     </message>
@@ -17374,6 +17580,14 @@ Wil je toch doorgaan met {1}?</translation>
         </translation>
     </message>
     <message numerus="yes">
+        <source>%n Frames</source>
+        <comment>Runahead frame count</comment>
+        <translation>
+            <numerusform>%n frame</numerusform>
+            <numerusform>%n frames</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
         <source>%n button(s)</source>
         <translation>
             <numerusform>%n knop</numerusform>
@@ -17788,6 +18002,10 @@ Wilt u cheats nu inschakelen?</translation>
         <translation>Er zijn geen cheats beschikbaar voor deze game.</translation>
     </message>
     <message>
+        <source>No matching cheats found. Clear the search box to show all cheats.</source>
+        <translation>Geen overeenkomende cheats gevonden. Wis het zoekveld om alle cheats te tonen.</translation>
+    </message>
+    <message>
         <source>PCSXR Cheat Files (*.cht);;All Files (*.*)</source>
         <translation>PCSXR-cheatbestanden (*.cht);;Alle bestanden (*.*)</translation>
     </message>
@@ -18040,6 +18258,11 @@ Weet u zeker dat u wilt doorgaan?</translation>
         <source>Reset SPU On Game Start</source>
         <comment>GameDatabase::Trait</comment>
         <translation>SPU resetten bij starten van spel</translation>
+    </message>
+    <message>
+        <source>Force Software Texture Cache</source>
+        <comment>GameDatabase::Trait</comment>
+        <translation>Textuurcache van de softwarerenderer afdwingen</translation>
     </message>
     <message>
         <source>Unknown</source>
@@ -18342,8 +18565,32 @@ Weet u zeker dat u wilt doorgaan?</translation>
         <translation>Revisie: {}</translation>
     </message>
     <message>
-        <source>No known dump found that matches this hash.</source>
-        <translation>Geen bekende dump gevonden die overeenkomt met deze hash.</translation>
+        <source>Data track mismatch, the image may be modified or damaged.</source>
+        <translation>Het dataspoor wijkt af. De image is mogelijk gewijzigd of beschadigd.</translation>
+    </message>
+    <message numerus="yes">
+        <source>Data track matches, %n audio tracks have the wrong length</source>
+        <comment>Image verification</comment>
+        <translation>
+            <numerusform>Dataspoor komt overeen, %n audiospoor heeft een onjuiste lengte</numerusform>
+            <numerusform>Dataspoor komt overeen, %n audiosporen hebben een onjuiste lengte</numerusform>
+        </translation>
+    </message>
+    <message numerus="yes">
+        <source>Data track matches, %n audio tracks differ (usually harmless)</source>
+        <comment>Image verification</comment>
+        <translation>
+            <numerusform>Dataspoor komt overeen, %n audiospoor wijkt af (meestal zonder gevolgen)</numerusform>
+            <numerusform>Dataspoor komt overeen, %n audiosporen wijken af (meestal zonder gevolgen)</numerusform>
+        </translation>
+    </message>
+    <message>
+        <source>All tracks match a known dump</source>
+        <translation>Alle sporen komen overeen met een bekende schijfimage</translation>
+    </message>
+    <message>
+        <source>Data track does not match any known dump, the image may be modified or damaged.</source>
+        <translation>Het dataspoor komt met geen enkele bekende schijfimage overeen. De image is mogelijk gewijzigd of beschadigd.</translation>
     </message>
     <message>
         <source>Serial Mismatch: Disc {} vs Hash {}</source>
@@ -18803,6 +19050,22 @@ Recursief doorzoeken kost meer tijd, maar zal bestanden in subfolders vinden.</t
         <translation>Als deze optie is ingeschakeld, starten en stoppen SPU-stemmen onmiddellijk. Dit kan ontbrekende geluiden bij overklokken verhelpen.</translation>
     </message>
     <message>
+        <source>Draws Oversized Polygons</source>
+        <translation>Tekent te grote polygonen</translation>
+    </message>
+    <message>
+        <source>Draws polygons which are too large for the console&apos;s GPU when enabled, which can fill in missing walls or floors near the camera.</source>
+        <translation>Tekent bij inschakeling polygonen die te groot zijn voor de GPU van de console. Hierdoor kunnen ontbrekende muren of vloeren dicht bij de camera weer zichtbaar worden.</translation>
+    </message>
+    <message>
+        <source>Enables CD-ROM Read Speedup</source>
+        <translation>Schakelt sneller lezen van cd-rom in</translation>
+    </message>
+    <message>
+        <source>Uses maximum CD-ROM read speedup when enabled, unless you have selected a specific speed.</source>
+        <translation>Bij inschakeling wordt de maximale versnelling voor het lezen van cd-roms gebruikt, tenzij je een specifieke snelheid hebt gekozen.</translation>
+    </message>
+    <message>
         <source>Only one of these patches can be enabled at a time. Enabling this patch disables the others.</source>
         <translation>Er kan maar één van deze patches tegelijk actief zijn. Als je deze patch inschakelt, worden de andere uitgeschakeld.</translation>
     </message>
@@ -19098,6 +19361,14 @@ Recursief doorzoeken kost meer tijd, maar zal bestanden in subfolders vinden.</t
         <translation>Hashberekening mislukt</translation>
     </message>
     <message>
+        <source>This track could not be checked, because the first track does not match a known dump.</source>
+        <translation>Dit spoor kon niet worden gecontroleerd omdat het eerste spoor met geen enkele bekende schijfimage overeenkomt.</translation>
+    </message>
+    <message>
+        <source>This audio track does not match the known dump. This is common, and usually caused by the disc drive&apos;s read offset when the disc was dumped. It is unlikely to affect gameplay, but a bad dump cannot be ruled out.</source>
+        <translation>Dit audiospoor komt niet overeen met de bekende schijfimage. Dit komt vaak voor en wordt meestal veroorzaakt door de leesoffset van het schijfstation waarmee de image is gemaakt. Het heeft waarschijnlijk geen invloed op het spel, maar de image kan gebrekkig zijn.</translation>
+    </message>
+    <message>
         <source>Search on redump.info</source>
         <translation>Zoeken op redump.info</translation>
     </message>
@@ -19291,6 +19562,10 @@ Recursief doorzoeken kost meer tijd, maar zal bestanden in subfolders vinden.</t
     <message>
         <source>Disable Upscaled Direct Textures</source>
         <translation>Opschalen van texturen met directe kleuren uitschakelen</translation>
+    </message>
+    <message>
+        <source>Software Renderer Texture Cache</source>
+        <translation>Textuurcache van de softwarerenderer</translation>
     </message>
     <message>
         <source>PGXP</source>
@@ -19775,6 +20050,10 @@ Recursief doorzoeken kost meer tijd, maar zal bestanden in subfolders vinden.</t
     <message>
         <source>Crops vertex colours to 5:5:5 before modulating with the texture colour, which typically results in more visible banding. This is a characteristic of the &quot;old&quot; GPUs found in early model consoles.</source>
         <translation>Snijdt vertexkleuren bij naar 5:5:5 voordat ze met de textuurkleur worden gemoduleerd, wat doorgaans tot zichtbaardere kleurbanden leidt. Dit is kenmerkend voor de &apos;oude&apos; GPU&apos;s in vroege consolemodellen.</translation>
+    </message>
+    <message>
+        <source>Emulates the console GPU&apos;s texture cache in the software renderer. Fixes games which sample the framebuffer while drawing to it, but reduces performance.</source>
+        <translation>Emuleert de textuurcache van de GPU van de console in de softwarerenderer. Verhelpt problemen in games die uit de framebuffer lezen terwijl ze erin tekenen, maar verlaagt de prestaties.</translation>
     </message>
     <message>
         <source>Scales line skipping in interlaced rendering to the internal resolution. This makes the combing less obvious at higher resolutions. Usually safe to enable.</source>
@@ -23848,6 +24127,30 @@ Fout: {1}</translation>
         </translation>
     </message>
     <message>
+        <source>New Card...</source>
+        <translation>Nieuwe kaart...</translation>
+    </message>
+    <message>
+        <source>Edit Card...</source>
+        <translation>Geheugenkaart bewerken...</translation>
+    </message>
+    <message>
+        <source>Reset to Default</source>
+        <translation>Standaardwaarde herstellen</translation>
+    </message>
+    <message>
+        <source>Select path to new memory card image</source>
+        <translation>Pad voor de nieuwe geheugenkaartimage kiezen</translation>
+    </message>
+    <message>
+        <source>Error</source>
+        <translation>Fout</translation>
+    </message>
+    <message>
+        <source>Failed to create memory card &apos;%1&apos;: %2</source>
+        <translation>Kan geheugenkaart '%1' niet maken: %2</translation>
+    </message>
+    <message>
         <source>The memory card editor enables you to move saves between cards, as well as import cards of other formats.</source>
         <translation>Met de geheugenkaarteditor kunt u saves tussen kaarten verplaatsen en kaarten van andere indelingen importeren.</translation>
     </message>
@@ -24508,16 +24811,91 @@ Fout: {1}</translation>
         <translation>Trillingsbias van grote motor</translation>
     </message>
     <message>
-        <source>Sets the bias value for the large vibration motor. If vibration in some games is too weak or not functioning, try increasing this value. Negative values will decrease the intensity of vibration.</source>
-        <translation>Stelt de biaswaarde van de grote trilmotor in. Als de trilling in sommige games te zwak is of niet werkt, probeer deze waarde dan te verhogen. Negatieve waarden verlagen de trillingsintensiteit.</translation>
-    </message>
-    <message>
         <source>Small Motor Vibration Bias</source>
         <translation>Trillingsbias van kleine motor</translation>
     </message>
+</context>
+<context>
+    <name>NeGconRumble</name>
+    <message>
+        <source>Disable Simultaneous Opposing Cardinal Directions</source>
+        <translation>Gelijktijdige tegengestelde hoofdrichtingen uitschakelen</translation>
+    </message>
+    <message>
+        <source>Prevents concurrent left/right or up/down inputs from being presented to the game.</source>
+        <translation>Voorkomt dat gelijktijdige invoer naar links/rechts of omhoog/omlaag aan de game wordt doorgegeven.</translation>
+    </message>
+    <message>
+        <source>Sets deadzone for steering axis.</source>
+        <translation>Stelt de dode zone voor de stuuras in.</translation>
+    </message>
+    <message>
+        <source>Sets saturation for steering axis.</source>
+        <translation>Stelt de verzadiging van de stuuras in.</translation>
+    </message>
+    <message>
+        <source>Sets linearity for steering axis.</source>
+        <translation>Stelt de lineariteit van de stuuras in.</translation>
+    </message>
+    <message>
+        <source>Sets scaling for steering axis.</source>
+        <translation>Stelt de schaal van de stuuras in.</translation>
+    </message>
+    <message>
+        <source>Sets deadzone for button I.</source>
+        <translation>Stelt de dode zone van de I-knop in.</translation>
+    </message>
+    <message>
+        <source>Sets saturation for button I.</source>
+        <translation>Stelt de verzadiging van de I-knop in.</translation>
+    </message>
+    <message>
+        <source>Sets linearity for button I.</source>
+        <translation>Stelt de lineariteit van de I-knop in.</translation>
+    </message>
+    <message>
+        <source>Sets scaling for button I.</source>
+        <translation>Stelt de schaal van de I-knop in.</translation>
+    </message>
+    <message>
+        <source>Sets deadzone for button II.</source>
+        <translation>Stelt de dode zone van de II-knop in.</translation>
+    </message>
+    <message>
+        <source>Sets saturation for button II.</source>
+        <translation>Stelt de verzadiging van de II-knop in.</translation>
+    </message>
+    <message>
+        <source>Sets linearity for button II.</source>
+        <translation>Stelt de lineariteit van de II-knop in.</translation>
+    </message>
+    <message>
+        <source>Sets scaling for button II.</source>
+        <translation>Stelt de schaal van de II-knop in.</translation>
+    </message>
+    <message>
+        <source>Sets deadzone for left trigger.</source>
+        <translation>Stelt de dode zone van de linkertrigger in.</translation>
+    </message>
+    <message>
+        <source>Sets saturation for left trigger.</source>
+        <translation>Stelt de verzadiging van de linkertrigger in.</translation>
+    </message>
+    <message>
+        <source>Sets linearity for left trigger.</source>
+        <translation>Stelt de lineariteit van de linkertrigger in.</translation>
+    </message>
+    <message>
+        <source>Sets scaling for left trigger.</source>
+        <translation>Stelt de schaal van de linkertrigger in.</translation>
+    </message>
+    <message>
+        <source>Sets the bias value for the large vibration motor. If vibration in some games is too weak or not functioning, try increasing this value. Negative values will decrease the intensity of vibration.</source>
+        <translation>Stelt de biaswaarde van de grote trilmotor in. Als de trilling in sommige games te zwak is of uitblijft, probeer deze waarde dan te verhogen. Negatieve waarden verlagen de trillingsintensiteit.</translation>
+    </message>
     <message>
         <source>Sets the bias value for the small vibration motor. If vibration in some games is too weak or not functioning, try increasing this value. Negative values will decrease the intensity of vibration.</source>
-        <translation>Stelt de biaswaarde van de kleine trilmotor in. Als de trilling in sommige games te zwak is of niet werkt, probeer deze waarde dan te verhogen. Negatieve waarden verlagen de trillingsintensiteit.</translation>
+        <translation>Stelt de biaswaarde van de kleine trilmotor in. Als de trilling in sommige games te zwak is of uitblijft, probeer deze waarde dan te verhogen. Negatieve waarden verlagen de trillingsintensiteit.</translation>
     </message>
 </context>
 <context>
@@ -25454,9 +25832,9 @@ De snelkoppeling wordt gemaakt op:
         <translation>Niet meer vragen</translation>
     </message>
     <message>
-        <source>Failed to create launcher shortcut shortcut:
+        <source>Failed to create launcher shortcut:
 %1</source>
-        <translation>Kan de opstartsnelkoppeling niet maken:
+        <translation>Kon geen snelkoppeling voor DuckStation maken:
 %1</translation>
     </message>
     <message>
@@ -25579,6 +25957,12 @@ Wilt u de snelkoppeling bijwerken zodat deze naar de huidige locatie verwijst?</
     <message>
         <source>Could not read %1.</source>
         <translation>Kan %1 niet lezen.</translation>
+    </message>
+    <message>
+        <source>%1 already exists.
+Do you want to replace it?</source>
+        <translation>%1 bestaat al.
+Wil je dit bestand vervangen?</translation>
     </message>
 </context>
 <context>
@@ -28202,6 +28586,10 @@ U moet op een geheugenkaart opslaan en de game resetten om alle effecten te wiss
         <translation>Vertexbelichting ingeschakeld.</translation>
     </message>
     <message>
+        <source>Drawing of oversized polygons disabled.</source>
+        <translation>Tekenen van te grote polygonen uitgeschakeld.</translation>
+    </message>
+    <message>
         <source>Downsampling disabled.</source>
         <translation>Downsampling uitgeschakeld.</translation>
     </message>
@@ -28224,6 +28612,10 @@ U moet op een geheugenkaart opslaan en de game resetten om alle effecten te wiss
     <message>
         <source>Texture modulation cropping disabled.</source>
         <translation>Bijsnijden van textuurmodulatie uitgeschakeld.</translation>
+    </message>
+    <message>
+        <source>Software renderer texture cache disabled.</source>
+        <translation>Textuurcache van de softwarerenderer uitgeschakeld.</translation>
     </message>
     <message>
         <source>GPU texture cache disabled.</source>
