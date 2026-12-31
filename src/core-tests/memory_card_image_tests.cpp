@@ -143,3 +143,22 @@ TEST(MemoryCardImage, DeletedSaveBlocks)
   (*card)[FRAME_SIZE + 9] = 0xFF;
   EXPECT_TRUE(EnumerateFiles(*card, true).empty());
 }
+
+TEST(MemoryCardImage, UnknownIconFlag)
+{
+  const std::unique_ptr<DataArray> card = MakeCard();
+  std::vector<u8> save = MakeSave(2, "No Icon", 1);
+  save[2] = 0x00;
+  ASSERT_TRUE(WriteFile(card.get(), "NOICON", save, nullptr));
+
+  const std::vector<FileInfo> files = EnumerateFiles(*card, false);
+  ASSERT_EQ(files.size(), 1u);
+  EXPECT_EQ(files[0].filename, "NOICON");
+  EXPECT_EQ(files[0].title, "No Icon");
+  EXPECT_EQ(files[0].num_blocks, 2u);
+  EXPECT_TRUE(files[0].icon_frames.empty());
+
+  ASSERT_TRUE(DeleteFile(card.get(), files[0], false));
+  EXPECT_EQ(GetFreeBlockCount(*card), NUM_BLOCKS - 1);
+  EXPECT_TRUE(EnumerateFiles(*card, true).empty());
+}

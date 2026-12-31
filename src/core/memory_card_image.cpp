@@ -300,7 +300,10 @@ std::vector<MemoryCardImage::FileInfo> MemoryCardImage::EnumerateFiles(const Dat
     else
     {
       WARNING_LOG("Unknown icon flag 0x{:02X}", tf->icon_flag);
-      continue;
+
+      // Files which aren't deleted still use space, so list them without an icon.
+      if (fi.deleted)
+        continue;
     }
 
     fi.title = ShiftJIS::ConvertFullWidthToASCII(

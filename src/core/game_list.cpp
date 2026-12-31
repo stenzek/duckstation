@@ -2668,9 +2668,8 @@ std::string GameList::ExtractMemoryCardIcon(std::string_view custom_title, std::
   if (MemoryCardImage::LoadFromFile(data.get(), memcard_path.c_str(), &error))
   {
     std::vector<MemoryCardImage::FileInfo> files = MemoryCardImage::EnumerateFiles(*data.get(), false);
-    if (!files.empty())
+    for (const MemoryCardImage::FileInfo& fi : files)
     {
-      const MemoryCardImage::FileInfo& fi = files.front();
       if (!fi.icon_frames.empty())
       {
         icon_path = Path::Combine(EmuFolders::GameIcons, TinyString::from_format("{}.png", serial));
@@ -2690,6 +2689,8 @@ std::string GameList::ExtractMemoryCardIcon(std::string_view custom_title, std::
           ERROR_LOG("Failed to save memory card icon to {}: {}", Path::GetFileName(icon_path), error.GetDescription());
           icon_path = {};
         }
+
+        break;
       }
     }
   }
