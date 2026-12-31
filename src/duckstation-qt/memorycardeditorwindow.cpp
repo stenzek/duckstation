@@ -37,7 +37,8 @@ static constexpr char MEMORY_CARD_IMPORT_FILTER[] = QT_TRANSLATE_NOOP(
   "MemoryCardEditorWindow",
   "All Importable Memory Card Types (*.mcd *.mcr *.mc *.gme *.srm *.psm *.ps *.ddf *.mem *.vgs *.psx)");
 static constexpr char SINGLE_SAVEFILE_FILTER[] =
-  QT_TRANSLATE_NOOP("MemoryCardEditorWindow", "Single Save Files (*.mcs);;All Files (*.*)");
+  QT_TRANSLATE_NOOP("MemoryCardEditorWindow",
+                    "Single Save Files (*.mcs);;Action Replay/Caetla Single Save Files (*.psx);;All Files (*.*)");
 static constexpr char ICON_IMAGE_FILTER[] =
   QT_TRANSLATE_NOOP("MemoryCardEditorWindow", "PNG Images (*.png);;JPEG Images (*.jpg *.jpeg);;WebP Images (*.webp)");
 static constexpr char ANIMATED_ICON_IMAGE_FILTER[] =

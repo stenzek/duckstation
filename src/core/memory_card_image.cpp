@@ -58,6 +58,15 @@ struct TitleFrame
 
 static_assert(sizeof(TitleFrame) == FRAME_SIZE);
 
+// Header for Action Replay/GameShark/Xploder/Caetla single saves (.psx).
+struct ActionReplaySaveHeader
+{
+  char filename[FILE_TOTAL_LENGTH + 1];
+  char title[33];
+};
+
+static_assert(sizeof(ActionReplaySaveHeader) == 54);
+
 #pragma pack(pop)
 
 } // namespace
@@ -95,6 +104,9 @@ static bool ImportCardPSX(DataArray* data, const char* filename, std::span<const
 static bool ImportSaveWithDirectoryFrame(DataArray* data, const char* filename, const FILESYSTEM_STAT_DATA& sd,
                                          Error* error);
 static bool ImportRawSave(DataArray* data, const char* filename, const FILESYSTEM_STAT_DATA& sd, Error* error);
+static bool ImportActionReplaySave(DataArray* data, const char* filename, Error* error);
+static bool ImportSaveData(DataArray* data, std::string_view save_name, std::span<const u8> save_data, Error* error);
+static ActionReplaySaveHeader GetActionReplaySaveHeader(const FileInfo& fi);
 } // namespace MemoryCardImage
 
 bool MemoryCardImage::LoadFromFile(DataArray* data, const char* filename, Error* error)
@@ -677,6 +689,26 @@ bool MemoryCardImage::ImportCard(DataArray* data, const char* filename, Error* e
   return ImportCard(data, filename, file_data->cspan(), error);
 }
 
+MemoryCardImage::ActionReplaySaveHeader MemoryCardImage::GetActionReplaySaveHeader(const FileInfo& fi)
+{
+  ActionReplaySaveHeader header = {};
+  StringUtil::Strlcpy(header.filename, fi.filename, sizeof(header.filename));
+
+  // Title is ASCII-only. Use the filename instead if there's nothing readable left, e.g. Japanese titles.
+  std::string title;
+  bool has_alphanumeric = false;
+  for (size_t offset = 0; offset < fi.title.length();)
+  {
+    char32_t ch;
+    offset += StringUtil::DecodeUTF8(fi.title, offset, &ch);
+    title.push_back((ch >= 0x20 && ch < 0x7F) ? static_cast<char>(ch) : '?');
+    has_alphanumeric |= (ch >= '0' && ch <= '9') || (ch >= 'A' && ch <= 'Z') || (ch >= 'a' && ch <= 'z');
+  }
+
+  StringUtil::Strlcpy(header.title, has_alphanumeric ? title : fi.filename, sizeof(header.title));
+  return header;
+}
+
 bool MemoryCardImage::ExportSave(DataArray* data, const FileInfo& fi, const char* filename, Error* error)
 {
   // TODO: This could be span...
@@ -688,14 +720,23 @@ bool MemoryCardImage::ExportSave(DataArray* data, const FileInfo& fi, const char
   if (!fp)
     return false;
 
-  // The allocation state and link are only meaningful on the source card.
-  DirectoryFrame df = *GetFramePtr<DirectoryFrame>(data, 0, fi.first_block);
-  df.block_allocation_state = 0x51;
-  df.next_block_number = 0xFFFF;
-  UpdateChecksum(&df);
+  bool header_written;
+  if (StringUtil::EqualNoCase(Path::GetExtension(filename), "psx"))
+  {
+    const ActionReplaySaveHeader header = GetActionReplaySaveHeader(fi);
+    header_written = (std::fwrite(&header, sizeof(header), 1, fp.get()) == 1);
+  }
+  else
+  {
+    // The allocation state and link are only meaningful on the source card.
+    DirectoryFrame df = *GetFramePtr<DirectoryFrame>(data, 0, fi.first_block);
+    df.block_allocation_state = 0x51;
+    df.next_block_number = 0xFFFF;
+    UpdateChecksum(&df);
+    header_written = (std::fwrite(&df, sizeof(df), 1, fp.get()) == 1);
+  }
 
-  if (std::fwrite(&df, sizeof(df), 1, fp.get()) != 1 ||
-      std::fwrite(file_data.data(), file_data.size(), 1, fp.get()) != 1)
+  if (!header_written || std::fwrite(file_data.data(), file_data.size(), 1, fp.get()) != 1)
   {
     Error::SetErrno(error, "fwrite() failed: ", errno);
     FileSystem::DiscardAtomicRenamedFile(fp);
@@ -785,8 +826,39 @@ bool MemoryCardImage::ImportRawSave(DataArray* data, const char* filename, const
   if (!blocks.has_value())
     return false;
 
+  return ImportSaveData(data, save_name, blocks->cspan(), error);
+}
+
+bool MemoryCardImage::ImportActionReplaySave(DataArray* data, const char* filename, Error* error)
+{
+  const std::optional<DynamicHeapArray<u8>> file_data = FileSystem::ReadBinaryFile(filename, error);
+  if (!file_data.has_value())
+    return false;
+
+  const std::span<const u8> save_data = file_data->cspan().subspan(sizeof(ActionReplaySaveHeader));
+  if (save_data[0] != 'S' || save_data[1] != 'C')
+  {
+    Error::SetStringView(error, TRANSLATE_SV("MemoryCard", "Unknown save format."));
+    return false;
+  }
+
+  // Header starts with the filename, which may not be terminated.
+  std::string_view save_name(reinterpret_cast<const char*>(file_data->data()), FILE_TOTAL_LENGTH);
+  save_name = save_name.substr(0, save_name.find('\0'));
+  if (save_name.empty())
+  {
+    Error::SetStringView(error, TRANSLATE_SV("MemoryCard", "Invalid filename."));
+    return false;
+  }
+
+  return ImportSaveData(data, save_name, save_data, error);
+}
+
+bool MemoryCardImage::ImportSaveData(DataArray* data, std::string_view save_name, std::span<const u8> save_data,
+                                     Error* error)
+{
   const u32 free_block_count = GetFreeBlockCount(*data);
-  const u32 num_blocks = (static_cast<u32>(blocks->size()) + (BLOCK_SIZE - 1)) / BLOCK_SIZE;
+  const u32 num_blocks = (static_cast<u32>(save_data.size()) + (BLOCK_SIZE - 1)) / BLOCK_SIZE;
   if (free_block_count < num_blocks)
   {
     Error::SetStringFmt(error,
@@ -813,7 +885,7 @@ bool MemoryCardImage::ImportRawSave(DataArray* data, const char* filename, const
     }
   }
 
-  return WriteFile(data, save_name, blocks.value(), error);
+  return WriteFile(data, save_name, save_data, error);
 }
 
 bool MemoryCardImage::ImportSave(DataArray* data, const char* filename, Error* error)
@@ -833,6 +905,10 @@ bool MemoryCardImage::ImportSave(DataArray* data, const char* filename, Error* e
   else if (sd.Size > 0 && sd.Size < DATA_SIZE && (sd.Size % BLOCK_SIZE) == 0)
   {
     return ImportRawSave(data, filename, sd, error);
+  }
+  else if (sd.Size > BLOCK_SIZE && sd.Size < DATA_SIZE && (sd.Size % BLOCK_SIZE) == sizeof(ActionReplaySaveHeader))
+  {
+    return ImportActionReplaySave(data, filename, error);
   }
   else
   {
