@@ -209,6 +209,7 @@ static void WriteGP1(u32 value);
 static void EndCommand();
 static void ExecuteCommands();
 static void TryExecuteCommands();
+static void HandleFIFOOverflow();
 static void HandleGetGPUInfoCommand(u32 value);
 static void UpdateCLUTIfNeeded(GPUTextureMode texmode, GPUTexturePaletteReg clut);
 static void InvalidateCLUT();
@@ -1256,6 +1257,10 @@ void GPU::DMAWrite(const u32* RESTRICT words, u32 address, u32 increment, u32 wo
   }
 
   ExecuteCommands();
+
+  // The request is only checked between blocks, so a long block overflows the FIFO when the GPU is busy.
+  if (s_locals.fifo.GetSize() > FIFO_SIZE && s_locals.blitter_state == BlitterState::Idle) [[unlikely]]
+    HandleFIFOOverflow();
 }
 
 /**
@@ -3391,6 +3396,62 @@ void GPU::TryExecuteCommands()
       break;
     }
   }
+}
+
+void GPU::HandleFIFOOverflow()
+{
+  // While drawing, the GPU holds the start of the next command outside of the FIFO. How much depends on the command,
+  // only those measured on hardware are handled here.
+  const u32 command = FifoPeek(0) >> 24;
+  const u32 command_type = command & 0xFCu;
+  const u32 command_words = s_GP0_command_table[command].num_words;
+  u32 held_words;
+  if (command_type == 0x40)
+    held_words = 3;
+  else if (command == 0x02 || command_type == 0x60 || command_type == 0x68)
+    held_words = 2;
+  else if (command == 0xE2 || command_type == 0x20 || command_type == 0x28 || command_type == 0x50)
+    held_words = 1;
+  else
+    return;
+
+  const u32 sent_words = s_locals.fifo.GetSize() - held_words;
+  if (sent_words <= FIFO_SIZE)
+    return;
+
+  // The FIFO is a ring, new words replace the oldest without moving the read position. The word count is 5 bits, so it
+  // wraps at 32, and with more than 16 words counted, some are executed twice.
+  u32 count = sent_words % 32;
+  if ((held_words + count) < command_words)
+  {
+    // Quads would wait with the DMA request off, so leave them alone.
+    if (command_type == 0x28)
+    {
+      WARNING_LOG("Ignoring GPU FIFO overflow via DMA, command=0x{:02X}, {} words sent, {} counted", command, sent_words,
+                  count);
+      return;
+    }
+
+    // Triangles and lines don't wait for the count, and it wraps below zero. Fills and rectangles take the next word
+    // sent as their size.
+    if (command_type == 0x20 || command_type == 0x50)
+      count += 32;
+  }
+
+  WARNING_LOG("GPU FIFO overflow via DMA, command=0x{:02X}, {} words sent, {} counted", command, sent_words, count);
+
+  // Move the held words behind the others, so that they're first once those are removed.
+  for (u32 i = 0; i < held_words; i++)
+    s_locals.fifo.Push(s_locals.fifo.Pop());
+
+  std::array<u64, FIFO_SIZE> ring;
+  for (u32 i = 0; i < sent_words; i++)
+    ring[i % FIFO_SIZE] = s_locals.fifo.Pop();
+  for (u32 i = 0; i < count; i++)
+    s_locals.fifo.Push(ring[i % FIFO_SIZE]);
+
+  // Can be empty enough for the next block now.
+  UpdateDMARequest();
 }
 
 void GPU::EndCommand()

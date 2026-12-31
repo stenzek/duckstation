@@ -211,6 +211,90 @@ TEST_F(GPUFrontend, CommandBufferResetPreservesInterrupt)
   EXPECT_NE(GPU::ReadRegister(4) & (1u << 24), 0u);
 }
 
+// The FIFO is a ring of 16 words with a 5-bit count, and the DMA doesn't wait for it within a block.
+TEST_F(GPUFrontend, LongDMABlocksOverflowTheFIFO)
+{
+  static constexpr u32 OLD_AREA = 0xE407FDFF;
+  static constexpr u32 NEW_AREA = 0xE403C13F;
+
+  struct TestCase
+  {
+    std::vector<u32> command;
+    u32 num_words;   // sent behind the command
+    bool first_runs; // whether the first of them is executed, instead of being overwritten
+    bool last_runs;
+  };
+  const TestCase cases[] = {
+    {{0x68000000, 0x00000000}, 16, true, true},
+    {{0x68000000, 0x00000000}, 17, false, true},
+    {{0x68000000, 0x00000000}, 32, false, false},
+    {{0x68000000, 0x00000000}, 40, false, true},
+    {{0xE2000000}, 32, false, false},
+    // The size isn't held. Nothing is counted here, so it waits for the next word sent.
+    {{0x60000000, 0x00000000, 0x00010001}, 31, false, false},
+    // Takes its vertices regardless of the count, which wraps around again.
+    {{0x20000000}, 32, false, true},
+    // Not measured, so nothing is lost.
+    {{0xE1000000}, 40, true, true},
+  };
+
+  const auto read_internal_register = [](u32 index) {
+    GPU::WriteRegister(4, 0x10000000 | index);
+    return GPU::ReadRegister(0);
+  };
+
+  for (const TestCase& tc : cases)
+  {
+    SCOPED_TRACE(testing::Message() << std::hex << tc.command[0] << std::dec << " " << tc.num_words << " words");
+    GPU::Reset(false);
+    GPU::WriteRegister(4, 0x04000002);
+    for (const u32 word : {0xE3000000u, OLD_AREA, 0xE5000000u})
+      GPU::WriteRegister(0, word);
+
+    static constexpr u32 slow_triangle[] = {0x20FFFFFF, 0x00000000, 0x000000FF, 0x00FF0000};
+    GPU::DMAWrite(slow_triangle, 0, 4, static_cast<u32>(std::size(slow_triangle)));
+
+    // The drawing area is set by the first word, and the drawing offset by the others.
+    std::vector<u32> words = tc.command;
+    words.push_back(NEW_AREA);
+    for (u32 i = 1; i < tc.num_words; i++)
+      words.push_back(0xE5000000 | i);
+    GPU::DMAWrite(words.data(), 0, 4, static_cast<u32>(words.size()));
+
+    // Long enough to finish drawing, but not to reach vblank.
+    CPU::AddPendingTicks(System::MASTER_CLOCK / 200);
+    TimingEvents::RunEvents();
+    if (tc.command[0] == 0x60000000)
+    {
+      EXPECT_EQ(GPU::ReadRegister(4) & (1u << 26), 0u);
+      EXPECT_NE(GPU::ReadRegister(4) & (1u << 28), 0u);
+      GPU::WriteRegister(0, 0x00010001);
+      CPU::AddPendingTicks(1000);
+      TimingEvents::RunEvents();
+    }
+
+    EXPECT_NE(GPU::ReadRegister(4) & (1u << 26), 0u);
+    EXPECT_EQ(read_internal_register(4), (tc.first_runs ? NEW_AREA : OLD_AREA) & 0xFFFFFu);
+    EXPECT_EQ(read_internal_register(5), tc.last_runs ? (tc.num_words - 1) : 0u);
+  }
+}
+
+TEST_F(GPUFrontend, FIFOOverflowUpdatesDMARequest)
+{
+  GPU::WriteRegister(4, 0x04000002);
+
+  // Fills don't hold the request while drawing.
+  static constexpr u32 slow_fill[] = {0x02FFFFFF, 0x00000000, 0x01FF03F0};
+  GPU::DMAWrite(slow_fill, 0, 4, static_cast<u32>(std::size(slow_fill)));
+
+  // The count wraps to zero, which leaves only the first command queued.
+  std::vector<u32> words(33, 0xE5000000);
+  words[0] = 0xE2000000;
+  GPU::DMAWrite(words.data(), 0, 4, static_cast<u32>(words.size()));
+  EXPECT_EQ(GPU::ReadRegister(4) & (1u << 26), 0u);
+  EXPECT_NE(GPU::ReadRegister(4) & (1u << 28), 0u);
+}
+
 TEST_F(GPUFrontend, ProgressiveSettingUpdatesInterlacedDisplayHeight)
 {
   Settings old_settings = g_settings;

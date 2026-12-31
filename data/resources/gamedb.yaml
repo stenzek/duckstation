@@ -140467,10 +140467,6 @@ SLUS-00534:
 SLPM-80078:
   name: "Ray-Ray CD-ROM"
   saveName: "Ray-Ray CD-ROM (Japan)"
-  compatibility:
-    rating: CrashesInGame
-    versionTested: "0.1-1641-gb2057ac6"
-    comments: "Crashes when choosing EXIT on the menu."
   traits:
     - DisableAutoAnalogMode # RayStorm menu doesn't support analog.
 SLES-02882:
