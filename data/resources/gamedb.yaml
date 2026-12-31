@@ -140471,6 +140471,8 @@ SLPM-80078:
     rating: CrashesInGame
     versionTested: "0.1-1641-gb2057ac6"
     comments: "Crashes when choosing EXIT on the menu."
+  traits:
+    - DisableAutoAnalogMode # RayStorm menu doesn't support analog.
 SLES-02882:
   name: "RayCrisis"
   saveName: "RayCrisis (Europe)"
