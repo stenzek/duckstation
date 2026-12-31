@@ -688,8 +688,13 @@ bool MemoryCardImage::ExportSave(DataArray* data, const FileInfo& fi, const char
   if (!fp)
     return false;
 
-  DirectoryFrame* df_ptr = GetFramePtr<DirectoryFrame>(data, 0, fi.first_block);
-  if (std::fwrite(df_ptr, sizeof(DirectoryFrame), 1, fp.get()) != 1 ||
+  // The allocation state and link are only meaningful on the source card.
+  DirectoryFrame df = *GetFramePtr<DirectoryFrame>(data, 0, fi.first_block);
+  df.block_allocation_state = 0x51;
+  df.next_block_number = 0xFFFF;
+  UpdateChecksum(&df);
+
+  if (std::fwrite(&df, sizeof(df), 1, fp.get()) != 1 ||
       std::fwrite(file_data.data(), file_data.size(), 1, fp.get()) != 1)
   {
     Error::SetErrno(error, "fwrite() failed: ", errno);
