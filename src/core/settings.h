@@ -430,7 +430,7 @@ struct Settings : public GPUSettings
   bool disable_background_input : 1 = false;
   bool save_state_on_exit : 1 = true;
   bool create_save_state_backups : 1 = DEFAULT_SAVE_STATE_BACKUPS;
-  bool confim_power_off : 1 = true;
+  bool confirm_power_off : 1 = true;
   bool disable_all_enhancements : 1 = false;
   bool enable_discord_presence : 1 = false;
   bool export_shared_memory : 1 = false;

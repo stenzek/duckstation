@@ -385,7 +385,7 @@ void Settings::Serialize(SettingsAccessor& intf)
   BOOL_SETTING(save_state_on_exit, INTERFACE_SECTION_NAME, "SaveStateOnExit", true, SettingFlags::NoCopy);
   BOOL_SETTING(create_save_state_backups, INTERFACE_SECTION_NAME, "CreateSaveStateBackups", DEFAULT_SAVE_STATE_BACKUPS,
                SettingFlags::NoCopy);
-  BOOL_SETTING(confim_power_off, INTERFACE_SECTION_NAME, "ConfirmPowerOff", true, SettingFlags::NoCopy);
+  BOOL_SETTING(confirm_power_off, INTERFACE_SECTION_NAME, "ConfirmPowerOff", true, SettingFlags::NoCopy);
   BOOL_SETTING(load_devices_from_save_states, INTERFACE_SECTION_NAME, "LoadDevicesFromSaveStates", false,
                SettingFlags::NoCopy);
   BOOL_SETTING(apply_compatibility_settings, INTERFACE_SECTION_NAME, "ApplyCompatibilitySettings", true,
