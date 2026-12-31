@@ -97,6 +97,17 @@ $focus-color: color.mix($text-color, $bg-control, 50%) !default;
 // Control icon style: "white" or "black" icon set for checkboxes and arrows
 $checkbox-icon-style: "white" !default;
 
+// Fill of checked checkboxes and radio buttons
+$checkbox-fill: $bg-active !default;
+
+// Icon set for the tick on checked checkboxes, should match $text-active as it is drawn over $checkbox-fill
+$checkbox-tick-style: $checkbox-icon-style !default;
+
+// Outline of checkboxes and radio buttons
+$checkbox-border: color.mix($text-color, $bg-control, 40%) !default;
+$checkbox-border-hover: color.mix($text-color, $bg-control, 65%) !default;
+$checkbox-border-disabled: color.mix($text-color, $bg-control, 20%) !default;
+
 // Cards match the settings list views. Widgets placed on a card are raised from its background toward the text
 // colour, with inputs raised less than buttons. Insetting doesn't work across themes, as very dark/light surfaces have
 // no room to go further, and some themes' window colour is lighter than their surface colour.
@@ -354,72 +365,88 @@ QGroupBox::title {
   padding: 8px 0 0 11px;
 }
 
-QCheckBox::indicator {
-  width: 16px;
-  height: 16px;
-}
-QCheckBox::indicator::unchecked {
-  image: url(":/icons/#{$checkbox-icon-style}/svg/checkbox-unchecked.svg");
-}
-QCheckBox::indicator::unchecked:pressed {
-  image: url(":/icons/#{$checkbox-icon-style}/svg/checkbox-unchecked-pressed.svg");
-}
-QCheckBox::indicator::unchecked:disabled {
-  image: url(":/icons/#{$checkbox-icon-style}/svg/checkbox-unchecked-disabled.svg");
-}
-QCheckBox::indicator::checked {
-  image: url(":/icons/#{$checkbox-icon-style}/svg/checkbox-checked.svg");
-}
-QCheckBox::indicator::checked:pressed {
-  image: url(":/icons/#{$checkbox-icon-style}/svg/checkbox-checked-pressed.svg");
-}
-QCheckBox::indicator::checked:disabled {
-  image: url(":/icons/#{$checkbox-icon-style}/svg/checkbox-checked-disabled.svg");
-}
-QCheckBox::indicator::indeterminate {
-  image: url(":/icons/#{$checkbox-icon-style}/svg/checkbox-indeterminate.svg");
-}
-QCheckBox::indicator::indeterminate:pressed {
-  image: url(":/icons/#{$checkbox-icon-style}/svg/checkbox-indeterminate-pressed.svg");
-}
-QCheckBox::indicator::indeterminate:disabled {
-  image: url(":/icons/#{$checkbox-icon-style}/svg/checkbox-indeterminate-disabled.svg");
-}
-
-// Radio buttons are drawn to match the checkbox icons. Qt's gradient syntax is quoted so that Sass passes it through.
-$radio-box: #2b2b2b;
-$radio-box-disabled: #505050;
-$radio-dot: #d4d4d4;
-$radio-dot-disabled: #d4d4d4;
-@if $checkbox-icon-style == "black" {
-  $radio-box: #d4d4d4;
-  $radio-box-disabled: #e4e4e4;
-  $radio-dot: #2b2b2b;
-  $radio-dot-disabled: #505050;
-}
+// The box is drawn here so that it follows the theme's colours, the images only contain the tick/dash.
+QCheckBox::indicator,
+QAbstractItemView::indicator,
 QRadioButton::indicator {
   width: 14px;
   height: 14px;
-  border: 1px solid #515151;
+  border: 1px solid $checkbox-border;
+}
+QCheckBox::indicator {
+  border-radius: 4px;
+}
+QRadioButton::indicator {
   border-radius: 8px;
 }
+QCheckBox::indicator:unchecked:pressed,
+QAbstractItemView::indicator:unchecked:pressed,
+QCheckBox::indicator:indeterminate:pressed,
+QAbstractItemView::indicator:indeterminate:pressed,
 QRadioButton::indicator:unchecked:pressed {
-  background-color: #4b4b4b;
+  background-color: $card-pressed;
 }
-QRadioButton::indicator:unchecked:disabled {
-  border-color: #777777;
+QCheckBox::indicator:checked,
+QAbstractItemView::indicator:checked {
+  border-color: $checkbox-fill;
+  background-color: $checkbox-fill;
 }
+QCheckBox::indicator:checked,
+QAbstractItemView::indicator:checked {
+  image: url(":/icons/#{$checkbox-tick-style}/svg/checkbox-tick.svg");
+}
+// Not filled, so that per-game settings which use the global value don't look like they are enabled.
+QCheckBox::indicator:indeterminate,
+QAbstractItemView::indicator:indeterminate {
+  image: url(":/icons/#{$checkbox-icon-style}/svg/checkbox-dash.svg");
+}
+QCheckBox::indicator:checked:pressed,
+QAbstractItemView::indicator:checked:pressed {
+  background-color: $bg-pressed;
+}
+
+// Qt's gradient syntax is quoted so that Sass passes it through.
 QRadioButton::indicator:checked {
-  border-color: $radio-box;
-  background: #{"qradialgradient(cx:0.5, cy:0.5, radius:0.5, fx:0.5, fy:0.5, stop:0 #{$radio-dot}, stop:0.4 #{$radio-dot}, stop:0.5 #{$radio-box})"};
+  border-color: $checkbox-fill;
+  background: #{"qradialgradient(cx:0.5, cy:0.5, radius:0.5, fx:0.5, fy:0.5, stop:0 #{$text-active}, stop:0.4 #{$text-active}, stop:0.5 #{$checkbox-fill})"};
 }
 QRadioButton::indicator:checked:pressed {
-  border-color: #4d4d4d;
-  background: #{"qradialgradient(cx:0.5, cy:0.5, radius:0.5, fx:0.5, fy:0.5, stop:0 #d4d4d4, stop:0.4 #d4d4d4, stop:0.5 #4d4d4d)"};
+  background: #{"qradialgradient(cx:0.5, cy:0.5, radius:0.5, fx:0.5, fy:0.5, stop:0 #{$text-active}, stop:0.4 #{$text-active}, stop:0.5 #{$bg-pressed})"};
+}
+QCheckBox::indicator:hover,
+QAbstractItemView::indicator:hover,
+QRadioButton::indicator:hover {
+  border-color: $checkbox-border-hover;
+}
+QCheckBox::indicator:disabled,
+QAbstractItemView::indicator:disabled,
+QRadioButton::indicator:disabled {
+  border-color: $checkbox-border-disabled;
+}
+QCheckBox::indicator:checked:disabled,
+QAbstractItemView::indicator:checked:disabled {
+  background-color: $bg-disabled;
+  image: url(":/icons/#{$checkbox-icon-style}/svg/checkbox-tick-disabled.svg");
+}
+QCheckBox::indicator:indeterminate:disabled,
+QAbstractItemView::indicator:indeterminate:disabled {
+  image: url(":/icons/#{$checkbox-icon-style}/svg/checkbox-dash-disabled.svg");
 }
 QRadioButton::indicator:checked:disabled {
-  border-color: $radio-box-disabled;
-  background: #{"qradialgradient(cx:0.5, cy:0.5, radius:0.5, fx:0.5, fy:0.5, stop:0 #{$radio-dot-disabled}, stop:0.4 #{$radio-dot-disabled}, stop:0.5 #{$radio-box-disabled})"};
+  background: #{"qradialgradient(cx:0.5, cy:0.5, radius:0.5, fx:0.5, fy:0.5, stop:0 #{$text-disabled}, stop:0.4 #{$text-disabled}, stop:0.5 #{$bg-disabled})"};
+}
+// Views reserve space for Fusion's 13px box regardless of the size here, anything larger is clipped by the row.
+QAbstractItemView::indicator {
+  width: 11px;
+  height: 11px;
+  border-radius: 3px;
+}
+// Selected rows can be the same colour as the fill. Outside of card windows, they use the palette's highlight colour.
+QAbstractItemView::indicator:selected {
+  border-color: $palette-highlight-text;
+}
+.card-window QAbstractItemView::indicator:selected {
+  border-color: $text-active;
 }
 
 QAbstractSpinBox {

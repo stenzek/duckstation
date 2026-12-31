@@ -4,7 +4,10 @@
 // darkerfusion.scss - DuckStation default dark theme
 //
 // All color variables default to the darkerfusion palette in _template.scss,
-// so this file only needs to forward the template without overrides.
+// so this file only needs to override those which other themes shouldn't inherit.
 //
 
-@use 'template';
+@use 'template' with (
+  // Checkboxes, the active color is too faint against cards on this theme
+  $checkbox-fill: #5a5a5a,
+);
