@@ -559,17 +559,6 @@ struct Settings : public GPUSettings
   u32 GetCPUOverclockPercent() const;
   void UpdateOverclockActive();
 
-  enum : u32
-  {
-    DEFAULT_DMA_MAX_SLICE_CYCLES = 200,
-    DEFAULT_DMA_HALT_CYCLES = 100,
-    DEFAULT_GPU_MAX_RUN_AHEAD_CYCLES = 512, // Next power of 2 above the longest polygon setup, so setups need no event.
-  };
-
-  static constexpr float DEFAULT_REWIND_SAVE_FREQUENCY = 10.0f;
-  static constexpr u16 DEFAULT_REWIND_BUFFER_SIZE_MB = 512;
-  static constexpr u8 MAX_RUNAHEAD_FRAMES = 30;
-
   void Load(const SettingsInterface& si, const SettingsInterface& controller_si);
   void LoadPGXPSettings(const SettingsInterface& si);
   void Serialize(SettingsAccessor& intf);
@@ -779,6 +768,15 @@ struct Settings : public GPUSettings
   // saturated by System::ScaleAndClampTicksToOverclock(), but that can't fix rates, so the overclock is capped below.
   static constexpr u32 MIN_CPU_OVERCLOCK_PERCENT = 10;
   static constexpr u32 MAX_CPU_OVERCLOCK_PERCENT = 5000;
+
+  static constexpr TickCount DEFAULT_DMA_MAX_SLICE_CYCLES = 200;
+  static constexpr TickCount DEFAULT_DMA_HALT_CYCLES = 100;
+  static constexpr TickCount DEFAULT_GPU_MAX_RUN_AHEAD_CYCLES =
+    512; // Next power of 2 above the longest polygon setup, so setups need no event.
+
+  static constexpr float DEFAULT_REWIND_SAVE_FREQUENCY = 10.0f;
+  static constexpr u16 DEFAULT_REWIND_BUFFER_SIZE_MB = 512;
+  static constexpr u8 MAX_RUNAHEAD_FRAMES = 30;
 
   static constexpr u8 DEFAULT_CDROM_READAHEAD_SECTORS = 8;
   static constexpr u8 DEFAULT_CDROM_PHYSICAL_READAHEAD_SECTORS = 32;
