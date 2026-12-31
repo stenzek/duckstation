@@ -688,7 +688,7 @@ bool MemoryCardImage::ExportSave(DataArray* data, const FileInfo& fi, const char
     return false;
   }
 
-  return true;
+  return FileSystem::CommitAtomicRenamedFile(fp, error);
 }
 
 bool MemoryCardImage::ImportSaveWithDirectoryFrame(DataArray* data, const char* filename,

@@ -1285,7 +1285,8 @@ bool FileSystem::AtomicRenamedFileDeleter::commit(std::FILE* fp, Error* error)
   if (std::fclose(fp) != 0)
   {
     Error::SetErrno(error, "fclose() failed: ", errno);
-    m_final_path.clear();
+    DeleteFile(m_temp_path.c_str());
+    return false;
   }
 
   // Should not have been discarded.
