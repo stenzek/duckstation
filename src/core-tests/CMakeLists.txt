@@ -32,6 +32,7 @@ add_executable(core-tests
   lightgun_controller_tests.cpp
   macro_sequence_tests.cpp
   mdec_tests.cpp
+  memory_card_image_tests.cpp
   muldiv_timing_tests.cpp
   negcon_base_tests.cpp
   pad_tests.cpp

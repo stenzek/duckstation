@@ -31,6 +31,7 @@
     <ClCompile Include="lightgun_controller_tests.cpp" />
     <ClCompile Include="macro_sequence_tests.cpp" />
     <ClCompile Include="mdec_tests.cpp" />
+    <ClCompile Include="memory_card_image_tests.cpp" />
     <ClCompile Include="muldiv_timing_tests.cpp" />
     <ClCompile Include="negcon_base_tests.cpp" />
     <ClCompile Include="pad_tests.cpp" />

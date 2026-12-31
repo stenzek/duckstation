@@ -257,8 +257,13 @@ std::vector<MemoryCardImage::FileInfo> MemoryCardImage::EnumerateFiles(const Dat
     const DirectoryFrame* next_df = df;
     while (next_df->next_block_number < (NUM_BLOCKS - 1) && fi.num_blocks < NUM_BLOCKS)
     {
-      fi.num_blocks++;
       next_df = GetFramePtr<DirectoryFrame>(data, 0, next_df->next_block_number + 1);
+
+      // The remaining blocks of a deleted file may have been reused by another file.
+      if (fi.deleted && next_df->block_allocation_state != 0xA2 && next_df->block_allocation_state != 0xA3)
+        break;
+
+      fi.num_blocks++;
     }
 
     if (fi.num_blocks == NUM_BLOCKS)
@@ -267,6 +272,10 @@ std::vector<MemoryCardImage::FileInfo> MemoryCardImage::EnumerateFiles(const Dat
       WARNING_LOG("Invalid block chain in block {}", dir_frame);
       continue;
     }
+
+    // Deleted files with missing blocks can't be recovered.
+    if (fi.deleted && fi.size > (fi.num_blocks * BLOCK_SIZE))
+      continue;
 
     const TitleFrame* tf = GetFramePtr<TitleFrame>(data, dir_frame, 0);
     u32 num_icon_frames = 0;
@@ -396,6 +405,7 @@ bool MemoryCardImage::DeleteFile(DataArray* data, const FileInfo& fi, bool clear
     {
       std::memset(df, 0, sizeof(DirectoryFrame));
       df->block_allocation_state = 0xA0;
+      df->next_block_number = 0xFFFF;
     }
     else
     {
@@ -407,7 +417,6 @@ bool MemoryCardImage::DeleteFile(DataArray* data, const FileInfo& fi, bool clear
         df->block_allocation_state = 0xA2;
     }
 
-    df->next_block_number = 0xFFFF;
     UpdateChecksum(df);
   }
 
