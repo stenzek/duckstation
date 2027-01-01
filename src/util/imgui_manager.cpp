@@ -97,7 +97,9 @@ static void UpdateScale();
 static void SetStyle(ImGuiStyle& style, float scale);
 static u32 GetTextFontIndex();
 static u32 GetFixedFontIndex();
+static bool LoadFontFile(DynamicHeapArray<u8>& font_data, const char* font_name, Error* error);
 static bool LoadFontData(Error* error);
+static bool DeferredFontDataCallback(ImFontConfig* src);
 static void ReloadFontDataIfActive();
 static bool CreateFontAtlas(Error* error);
 static bool CompilePipelines(Error* error);
@@ -474,6 +476,14 @@ void ImGuiManager::Shutdown()
     ImGui::DestroyContext(s_state.imgui_context);
     s_state.imgui_context = nullptr;
   }
+
+  // Don't keep fonts in memory while nothing is running, they're reloaded on the next initialize.
+  for (DynamicHeapArray<u8>& font_data : s_state.text_fonts_data)
+    font_data.deallocate();
+  s_state.fixed_font_data.deallocate();
+  s_state.icon_fa_font_data.deallocate();
+  s_state.icon_pf_font_data.deallocate();
+  s_state.emoji_font_data.deallocate();
 
   s_state.imgui_wants_keyboard.store(false, std::memory_order_relaxed);
   s_state.imgui_wants_text_input.store(false, std::memory_order_relaxed);
@@ -982,69 +992,48 @@ void ImGuiManager::SetStyle(ImGuiStyle& style, float scale)
   style.ScaleAllSizes(scale);
 }
 
+bool ImGuiManager::LoadFontFile(DynamicHeapArray<u8>& font_data, const char* font_name, Error* error)
+{
+  // may already be loaded if the atlas was recreated
+  if (!font_data.empty())
+    return true;
+
+  Timer load_timer;
+  std::optional<DynamicHeapArray<u8>> file_data = FileSystem::ReadBinaryFile(
+    Path::Combine(EmuFolders::Resources, TinyString::from_format("fonts/{}", font_name)).c_str(), error);
+  if (!file_data.has_value())
+    return false;
+
+  font_data = std::move(file_data.value());
+  DEV_LOG("Loading font {} took {} ms", font_name, load_timer.GetTimeMilliseconds());
+  return true;
+}
+
 bool ImGuiManager::LoadFontData(Error* error)
 {
-  Timer load_timer;
+  // other text fonts are loaded by DeferredFontDataCallback() when they're needed
+  return LoadFontFile(s_state.text_fonts_data[static_cast<size_t>(LanguageFont::Default)],
+                      TEXT_FONT_FILENAMES[s_state.text_font_index], error) &&
+         LoadFontFile(s_state.fixed_font_data, FIXED_FONT_FILENAMES[s_state.fixed_font_index], error) &&
+         LoadFontFile(s_state.icon_fa_font_data, FA_FONT_NAME, error) &&
+         LoadFontFile(s_state.icon_pf_font_data, PF_FONT_NAME, error) &&
+         LoadFontFile(s_state.emoji_font_data, EMOJI_FONT_NAME, error);
+}
 
-  static constexpr auto read_font = [](const std::string_view font_name, Error* error) {
-    return FileSystem::ReadBinaryFile(
-      Path::Combine(EmuFolders::Resources, TinyString::from_format("fonts/{}", font_name)).c_str(), error);
-  };
+bool ImGuiManager::DeferredFontDataCallback(ImFontConfig* src)
+{
+  const size_t index = reinterpret_cast<size_t>(src->FontDataCallbackUserData);
+  auto& font_data = s_state.text_fonts_data[index];
 
-  // only load used text fonts, that way we don't waste memory on mini
-  for (const LanguageFont language_font : s_state.text_font_order)
+  Error error;
+  if (!LoadFontFile(font_data, LANGUAGE_FONT_NAMES[index], &error))
   {
-    const u32 index = static_cast<u32>(language_font);
-    if (!s_state.text_fonts_data[index].empty())
-      continue;
-
-    std::optional<DynamicHeapArray<u8>> font_data =
-      read_font((language_font != LanguageFont::Default) ? LANGUAGE_FONT_NAMES[index] :
-                                                           TEXT_FONT_FILENAMES[s_state.text_font_index],
-                error);
-    if (!font_data.has_value())
-      return false;
-
-    s_state.text_fonts_data[index] = std::move(font_data.value());
+    ERROR_LOG("Failed to load font {}: {}", LANGUAGE_FONT_NAMES[index], error.GetDescription());
+    return false;
   }
 
-  if (s_state.fixed_font_data.empty())
-  {
-    std::optional<DynamicHeapArray<u8>> font_data = read_font(FIXED_FONT_FILENAMES[s_state.fixed_font_index], error);
-    if (!font_data.has_value())
-      return false;
-
-    s_state.fixed_font_data = std::move(font_data.value());
-  }
-
-  if (s_state.icon_fa_font_data.empty())
-  {
-    std::optional<DynamicHeapArray<u8>> font_data = read_font(FA_FONT_NAME, error);
-    if (!font_data.has_value())
-      return false;
-
-    s_state.icon_fa_font_data = std::move(font_data.value());
-  }
-
-  if (s_state.icon_pf_font_data.empty())
-  {
-    std::optional<DynamicHeapArray<u8>> font_data = read_font(PF_FONT_NAME, error);
-    if (!font_data.has_value())
-      return false;
-
-    s_state.icon_pf_font_data = std::move(font_data.value());
-  }
-
-  if (s_state.emoji_font_data.empty())
-  {
-    std::optional<DynamicHeapArray<u8>> font_data = read_font(EMOJI_FONT_NAME, error);
-    if (!font_data.has_value())
-      return false;
-
-    s_state.emoji_font_data = std::move(font_data.value());
-  }
-
-  DEV_LOG("Loading font data took {} ms", load_timer.GetTimeMilliseconds());
+  src->FontData = font_data.data();
+  src->FontDataSize = static_cast<int>(font_data.size());
   return true;
 }
 
@@ -1119,17 +1108,21 @@ bool ImGuiManager::CreateFontAtlas(Error* error)
   }
 
   // Now we can add the remaining text fonts.
+  // ImGui looks for a tab glyph in every source, exclude control characters so that doesn't load the fonts.
+  static constexpr ImWchar control_char_range[] = {0x01, 0x1F, 0};
   text_cfg.MergeMode = true;
+  text_cfg.GlyphExcludeRanges = control_char_range;
+  text_cfg.FontDataCallback = &DeferredFontDataCallback;
+  text_cfg.SizePixels = default_text_size;
+  text_cfg.Weight = DEFAULT_TEXT_FONT_WEIGHT;
   for (size_t i = 1; i < s_state.text_font_order.size(); i++)
   {
     const LanguageFont text_font_idx = s_state.text_font_order[i];
     if (text_font_idx == first_font)
       continue;
 
-    auto& font_data = s_state.text_fonts_data[static_cast<size_t>(text_font_idx)];
-    Assert(!font_data.empty());
-    if (!ImGui::GetIO().Fonts->AddFontFromMemoryTTF(font_data.data(), static_cast<int>(font_data.size()),
-                                                    default_text_size, DEFAULT_TEXT_FONT_WEIGHT, &text_cfg))
+    text_cfg.FontDataCallbackUserData = reinterpret_cast<void*>(static_cast<size_t>(text_font_idx));
+    if (!ImGui::GetIO().Fonts->AddFont(&text_cfg))
     {
       Error::SetStringFmt(error, "Failed to add text font {}", static_cast<u32>(text_font_idx));
       return false;

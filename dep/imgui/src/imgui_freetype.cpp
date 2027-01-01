@@ -154,6 +154,7 @@ struct ImGui_ImplFreeType_FontSrcData
     // Initialize from an external data buffer. Doesn't copy data, and you must ensure it stays valid up to this object lifetime.
     bool                            InitFont(FT_Library ft_library, const ImFontConfig* src, ImGuiFreeTypeLoaderFlags extra_user_flags);
     void                            CloseFont();
+    bool                            EnsureDeferredFontLoaded(ImFontAtlas* atlas, ImFontConfig* src);
     ImGui_ImplFreeType_FontSrcData()   { memset((void*)this, 0, sizeof(*this)); }
     ~ImGui_ImplFreeType_FontSrcData()  { CloseFont(); }
 
@@ -166,6 +167,7 @@ struct ImGui_ImplFreeType_FontSrcData
     FT_Fixed*                       VarDesignCoords;
     FT_UInt                         VarDesignNumAxis;
     FT_Int                          WeightCoordIndex;
+    bool                            DeferredLoadFailed;
 };
 
 // Stored in ImFontBaked::FontLoaderDatas: pointer to SourcesCount instances of this. ALLOCATED BY CORE.
@@ -250,6 +252,25 @@ void ImGui_ImplFreeType_FontSrcData::CloseFont()
         g_dyn_freetype.FT_Done_Face(FtFace);
         FtFace = nullptr;
     }
+}
+
+// Opens fonts using ImFontConfig::FontDataCallback. Returns false if the font is not available.
+bool ImGui_ImplFreeType_FontSrcData::EnsureDeferredFontLoaded(ImFontAtlas* atlas, ImFontConfig* src)
+{
+    if (FtFace != nullptr)
+        return true;
+    if (DeferredLoadFailed)
+        return false;
+
+    ImGui_ImplFreeType_Data* bd = (ImGui_ImplFreeType_Data*)atlas->FontLoaderData;
+    if (!src->FontDataCallback(src) || !InitFont(bd->Library, src, (ImGuiFreeTypeLoaderFlags)atlas->FontLoaderFlags))
+    {
+        CloseFont();
+        DeferredLoadFailed = true;
+        return false;
+    }
+
+    return true;
 }
 
 static const FT_Glyph_Metrics* ImGui_ImplFreeType_LoadGlyph(ImGui_ImplFreeType_FontSrcData* src_data, uint32_t glyph_index)
@@ -428,6 +449,10 @@ static bool ImGui_ImplFreeType_FontSrcInit(ImFontAtlas* atlas, ImFontConfig* src
     IM_ASSERT(src->FontLoaderData == nullptr);
     src->FontLoaderData = bd_font_data;
 
+    // Opened when a glyph is first looked up.
+    if (src->FontDataCallback != nullptr)
+        return true;
+
     if (!bd_font_data->InitFont(bd->Library, src, (ImGuiFreeTypeLoaderFlags)atlas->FontLoaderFlags))
     {
         IM_DELETE(bd_font_data);
@@ -459,6 +484,10 @@ static bool ImGui_ImplFreeType_FontBakedInit(ImFontAtlas*, ImFontConfig* src, Im
     ImGui_ImplFreeType_FontSrcBakedData* bd_baked_data = (ImGui_ImplFreeType_FontSrcBakedData*)loader_data_for_baked_src;
     IM_ASSERT(bd_baked_data != nullptr);
     IM_PLACEMENT_NEW(bd_baked_data) ImGui_ImplFreeType_FontSrcBakedData();
+
+    // Deferred font that isn't open yet, this will be called again when the first glyph is loaded.
+    if (bd_font_data->FtFace == nullptr)
+        return true;
 
     g_dyn_freetype.FT_New_Size(bd_font_data->FtFace, &bd_baked_data->FtSize);
     g_dyn_freetype.FT_Activate_Size(bd_baked_data->FtSize);
@@ -519,7 +548,8 @@ static void ImGui_ImplFreeType_FontBakedDestroy(ImFontAtlas*, ImFontConfig* src,
     ImGui_ImplFreeType_FontSrcBakedData* bd_baked_data = (ImGui_ImplFreeType_FontSrcBakedData*)loader_data_for_baked_src;
     IM_ASSERT(bd_baked_data != nullptr);
     bd_font_data->LastSize = (bd_font_data->LastSize == bd_baked_data->FtSize) ? nullptr : bd_font_data->LastSize;
-    g_dyn_freetype.FT_Done_Size(bd_baked_data->FtSize);
+    if (bd_baked_data->FtSize != nullptr)
+        g_dyn_freetype.FT_Done_Size(bd_baked_data->FtSize);
     bd_baked_data->~ImGui_ImplFreeType_FontSrcBakedData(); // ~IM_PLACEMENT_DELETE()
 }
 
@@ -529,6 +559,8 @@ static bool ImGui_ImplFreeType_FontBakedLoadGlyph(ImFontAtlas* atlas, ImFontConf
 
     // Activate current size
     ImGui_ImplFreeType_FontSrcBakedData* bd_baked_data = (ImGui_ImplFreeType_FontSrcBakedData*)loader_data_for_baked_src;
+    if (bd_baked_data->FtSize == nullptr)
+        ImGui_ImplFreeType_FontBakedInit(atlas, src, baked, loader_data_for_baked_src);
     if ( bd_font_data->LastSize != bd_baked_data->FtSize)
     {
         bd_font_data->LastSize = bd_baked_data->FtSize;
@@ -623,15 +655,19 @@ static bool ImGui_ImplFreeType_FontBakedLoadGlyph(ImFontAtlas* atlas, ImFontConf
     return true;
 }
 
-static int ImGui_ImplFreetype_FontSrcGetGlyphIndexFromCodepoint(ImFontAtlas*, ImFontConfig* src, ImWchar codepoint)
+static int ImGui_ImplFreetype_FontSrcGetGlyphIndexFromCodepoint(ImFontAtlas* atlas, ImFontConfig* src, ImWchar codepoint)
 {
     ImGui_ImplFreeType_FontSrcData* bd_font_data = (ImGui_ImplFreeType_FontSrcData*)src->FontLoaderData;
+    if (!bd_font_data->EnsureDeferredFontLoaded(atlas, src))
+        return 0;
     return (int)g_dyn_freetype.FT_Get_Char_Index(bd_font_data->FtFace, codepoint);
 }
 
-static bool ImGui_ImplFreeType_FontSrcContainsGlyph(ImFontAtlas*, ImFontConfig* src, int glyph_index)
+static bool ImGui_ImplFreeType_FontSrcContainsGlyph(ImFontAtlas* atlas, ImFontConfig* src, int glyph_index)
 {
     ImGui_ImplFreeType_FontSrcData* bd_font_data = (ImGui_ImplFreeType_FontSrcData*)src->FontLoaderData;
+    if (!bd_font_data->EnsureDeferredFontLoaded(atlas, src))
+        return false;
     return glyph_index > 0 && glyph_index < bd_font_data->FtFace->num_glyphs;
 }
 

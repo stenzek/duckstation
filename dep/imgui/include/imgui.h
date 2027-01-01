@@ -3747,6 +3747,10 @@ struct ImFontConfig
     const ImFontLoader* FontLoader;         // Custom font backend for this source (default source is the one stored in ImFontAtlas)
     void*           FontLoaderData;         // Font loader opaque storage (per font config)
 
+    // Deferred loading. Only supported by the FreeType loader, for MergeMode sources.
+    bool            (*FontDataCallback)(ImFontConfig* src); // NULL // Called to set FontData/FontDataSize when a glyph is first looked up in this source, instead of providing them upfront. Return false on failure, it will not be retried.
+    void*           FontDataCallbackUserData; // NULL
+
 #ifndef IMGUI_DISABLE_OBSOLETE_FUNCTIONS
     bool            PixelSnapV;             // true    // [Obsoleted in 1.91.6] Align Scaled GlyphOffset.y to pixel boundaries.
 #endif
