@@ -1427,7 +1427,8 @@ void RegTestHost::PrintCommandLineHelp(const char* progname)
   std::fprintf(stderr,
                "  -watch <address>:<item>[,<item>...]: Like -tracepoint, but each time the CPU is about to write\n"
                "    to exactly <address>. The record has type \"watch\", pc is the store instruction and addr is\n"
-               "    <address>; items show the state before the write. Always forces the interpreter.\n");
+               "    <address>; items show the state before the write. Forces the interpreter when using the\n"
+               "    cached interpreter.\n");
   std::fprintf(stderr,
                "  -readwatch <address>:<item>[,<item>...]: Like -watch, but each time the CPU is about to read\n"
                "    from exactly <address>. The record has type \"readwatch\", pc is the load instruction.\n");
