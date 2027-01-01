@@ -1081,7 +1081,10 @@ void CPU::RISCV64Recompiler::Flush(u32 flags)
   if (flags & FLUSH_INSTRUCTION_BITS)
   {
     // This sucks, but it's only used for fallbacks.
-    Panic("Not implemented");
+    StoreConstantToCPUPointer(inst->bits, &g_state.current_instruction.bits);
+    StoreConstantToCPUPointer(m_current_instruction_pc, &g_state.current_instruction_pc);
+    EmitMov(RSCRATCH, m_current_instruction_branch_delay_slot);
+    rvAsm->SB(RSCRATCH, PTR(&g_state.current_instruction_in_branch_delay_slot));
   }
 
   if (flags & FLUSH_LOAD_DELAY_FROM_STATE && m_load_delay_dirty)
