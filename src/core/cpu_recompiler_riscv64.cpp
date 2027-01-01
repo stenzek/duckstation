@@ -111,7 +111,7 @@ void rvEmitMov(biscuit::Assembler* rvAsm, const biscuit::GPR& rd, u32 imm)
     const bool needs_increment = (lower & 0x800) != 0;
     const u32 upper_imm = needs_increment ? upper + 1 : upper;
     rvAsm->LUI(rd, upper_imm);
-    rvAsm->ADDI(rd, rd, static_cast<int32_t>(lower));
+    rvAsm->ADDIW(rd, rd, static_cast<int32_t>(lower)); // LUI sign extends, so the sum has to wrap to 32 bits.
   }
 }
 
