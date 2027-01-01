@@ -91,6 +91,31 @@ TEST(FileSystem, OpenTemporaryCFileNullOutPath)
   EXPECT_TRUE(FileSystem::DeleteFile(files.front().FileName.c_str()));
 }
 
+TEST(FileSystem, WriteAtomicRenamedFile)
+{
+  TempFile file("atomic");
+  ASSERT_TRUE(file.IsValid());
+
+  // A directory can't be replaced by a file, so this fails when renaming.
+  Error error;
+  ASSERT_TRUE(FileSystem::CreateDirectory(file.GetPath().c_str(), false));
+  EXPECT_FALSE(FileSystem::WriteAtomicRenamedFile(file.GetPath(), "first", 5, &error));
+  EXPECT_TRUE(error.IsValid());
+  ASSERT_TRUE(FileSystem::DeleteDirectory(file.GetPath().c_str()));
+
+  // The temporary file is left behind when renaming fails.
+  FileSystem::FindResultsArray files;
+  const std::string directory(Path::GetDirectory(file.GetPath()));
+  FileSystem::FindFiles(directory.c_str(), "*", FILESYSTEM_FIND_FILES, &files);
+  for (const FILESYSTEM_FIND_DATA& fd : files)
+    EXPECT_TRUE(FileSystem::DeleteFile(fd.FileName.c_str()));
+
+  EXPECT_TRUE(FileSystem::WriteAtomicRenamedFile(file.GetPath(), "first", 5));
+  EXPECT_EQ(file.GetContents(), "first");
+  EXPECT_TRUE(FileSystem::WriteAtomicRenamedFile(file.GetPath(), "second", 6));
+  EXPECT_EQ(file.GetContents(), "second");
+}
+
 TEST(MappedFile, OpenAndClose)
 {
   const TempFile first("first.bin");

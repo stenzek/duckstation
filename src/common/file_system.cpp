@@ -1330,7 +1330,7 @@ bool FileSystem::WriteAtomicRenamedFile(std::string path, const void* data, size
     return false;
   }
 
-  return true;
+  return CommitAtomicRenamedFile(fp, error);
 }
 
 bool FileSystem::WriteAtomicRenamedFile(std::string path, const std::span<const u8> data, Error* error /* = nullptr */)
