@@ -143,20 +143,10 @@ void MemMap::DeleteSharedMemory(const char* name)
   // Automatically freed on close.
 }
 
-void* MemMap::MapSharedMemory(void* handle, size_t offset, void* baseaddr, size_t size, PageProtect mode)
+void* MemMap::MapSharedMemory(void* handle, size_t offset, size_t size)
 {
-  void* ret = MapViewOfFileEx(static_cast<HANDLE>(handle), FILE_MAP_READ | FILE_MAP_WRITE,
-                              static_cast<DWORD>(offset >> 32), static_cast<DWORD>(offset), size, baseaddr);
-  if (!ret)
-    return nullptr;
-
-  if (mode != PageProtect::ReadWrite)
-  {
-    DWORD old_prot;
-    if (!VirtualProtect(ret, size, static_cast<DWORD>(mode), &old_prot))
-      Panic("Failed to protect memory mapping");
-  }
-  return ret;
+  return MapViewOfFile(static_cast<HANDLE>(handle), FILE_MAP_READ | FILE_MAP_WRITE, static_cast<DWORD>(offset >> 32),
+                       static_cast<DWORD>(offset), size);
 }
 
 void MemMap::UnmapSharedMemory(void* baseaddr, size_t size)
@@ -249,7 +239,6 @@ bool SharedMemoryMappingArea::Create(size_t size)
     return false;
 
   m_size = size;
-  m_num_pages = size >> HOST_PAGE_SHIFT;
   m_placeholder_ranges.emplace(0, size);
   return true;
 }
@@ -265,12 +254,10 @@ void SharedMemoryMappingArea::Destroy()
   m_placeholder_ranges.clear();
   m_base_ptr = nullptr;
   m_size = 0;
-  m_num_pages = 0;
   m_num_mappings = 0;
 }
 
-u8* SharedMemoryMappingArea::Map(void* file_handle, size_t file_offset, void* map_base, size_t map_size,
-                                 PageProtect mode)
+u8* SharedMemoryMappingArea::Map(void* file_handle, size_t file_offset, void* map_base, size_t map_size)
 {
   DebugAssert(static_cast<u8*>(map_base) >= m_base_ptr && static_cast<u8*>(map_base) < (m_base_ptr + m_size));
 
@@ -322,13 +309,6 @@ u8* SharedMemoryMappingArea::Map(void* file_handle, size_t file_offset, void* ma
   {
     ERROR_LOG("MapViewOfFile3() failed: {}", GetLastError());
     return nullptr;
-  }
-
-  if (mode != PageProtect::ReadWrite)
-  {
-    DWORD old_prot;
-    if (!VirtualProtect(map_base, map_size, static_cast<DWORD>(mode), &old_prot))
-      Panic("Failed to protect memory mapping");
   }
 
   m_num_mappings++;
@@ -489,12 +469,12 @@ void MemMap::DeleteSharedMemory(const char* name)
 {
 }
 
-void* MemMap::MapSharedMemory(void* handle, size_t offset, void* baseaddr, size_t size, PageProtect mode)
+void* MemMap::MapSharedMemory(void* handle, size_t offset, size_t size)
 {
-  mach_vm_address_t ptr = reinterpret_cast<mach_vm_address_t>(baseaddr);
-  const kern_return_t res = mach_vm_map(mach_task_self(), &ptr, size, 0, baseaddr ? VM_FLAGS_FIXED : VM_FLAGS_ANYWHERE,
+  mach_vm_address_t ptr = 0;
+  const kern_return_t res = mach_vm_map(mach_task_self(), &ptr, size, 0, VM_FLAGS_ANYWHERE,
                                         static_cast<mach_port_t>(reinterpret_cast<uintptr_t>(handle)), offset, FALSE,
-                                        static_cast<vm_prot_t>(mode), VM_PROT_READ | VM_PROT_WRITE, VM_INHERIT_NONE);
+                                        VM_PROT_READ | VM_PROT_WRITE, VM_PROT_READ | VM_PROT_WRITE, VM_INHERIT_NONE);
   if (res != KERN_SUCCESS)
   {
     ERROR_LOG("mach_vm_map() failed: {}", res);
@@ -628,7 +608,6 @@ bool SharedMemoryMappingArea::Create(size_t size)
   }
 
   m_size = size;
-  m_num_pages = size >> HOST_PAGE_SHIFT;
   return true;
 }
 
@@ -644,18 +623,16 @@ void SharedMemoryMappingArea::Destroy()
 
   m_base_ptr = nullptr;
   m_size = 0;
-  m_num_pages = 0;
 }
 
-u8* SharedMemoryMappingArea::Map(void* file_handle, size_t file_offset, void* map_base, size_t map_size,
-                                 PageProtect mode)
+u8* SharedMemoryMappingArea::Map(void* file_handle, size_t file_offset, void* map_base, size_t map_size)
 {
   DebugAssert(static_cast<u8*>(map_base) >= m_base_ptr && static_cast<u8*>(map_base) < (m_base_ptr + m_size));
 
   const kern_return_t res =
     mach_vm_map(mach_task_self(), reinterpret_cast<mach_vm_address_t*>(&map_base), map_size, 0, VM_FLAGS_OVERWRITE,
                 static_cast<mach_port_t>(reinterpret_cast<uintptr_t>(file_handle)), file_offset, false,
-                static_cast<vm_prot_t>(mode), VM_PROT_READ | VM_PROT_WRITE, VM_INHERIT_NONE);
+                VM_PROT_READ | VM_PROT_WRITE, VM_PROT_READ | VM_PROT_WRITE, VM_INHERIT_NONE);
   if (res != KERN_SUCCESS) [[unlikely]]
   {
     ERROR_LOG("mach_vm_map() failed: {}", res);
@@ -797,11 +774,10 @@ void MemMap::DeleteSharedMemory(const char* name)
 
 #endif
 
-void* MemMap::MapSharedMemory(void* handle, size_t offset, void* baseaddr, size_t size, PageProtect mode)
+void* MemMap::MapSharedMemory(void* handle, size_t offset, size_t size)
 {
-  const int flags = (baseaddr != nullptr) ? (MAP_SHARED | MAP_FIXED) : MAP_SHARED;
-  void* ptr = mmap(baseaddr, size, static_cast<int>(mode), flags, static_cast<int>(reinterpret_cast<intptr_t>(handle)),
-                   static_cast<off_t>(offset));
+  void* ptr = mmap(nullptr, size, PROT_READ | PROT_WRITE, MAP_SHARED,
+                   static_cast<int>(reinterpret_cast<intptr_t>(handle)), static_cast<off_t>(offset));
   if (ptr == MAP_FAILED)
     return nullptr;
 
@@ -888,7 +864,6 @@ bool SharedMemoryMappingArea::Create(size_t size)
 
   m_base_ptr = static_cast<u8*>(alloc);
   m_size = size;
-  m_num_pages = size >> HOST_PAGE_SHIFT;
   return true;
 }
 
@@ -901,15 +876,13 @@ void SharedMemoryMappingArea::Destroy()
 
   m_base_ptr = nullptr;
   m_size = 0;
-  m_num_pages = 0;
 }
 
-u8* SharedMemoryMappingArea::Map(void* file_handle, size_t file_offset, void* map_base, size_t map_size,
-                                 PageProtect mode)
+u8* SharedMemoryMappingArea::Map(void* file_handle, size_t file_offset, void* map_base, size_t map_size)
 {
   DebugAssert(static_cast<u8*>(map_base) >= m_base_ptr && static_cast<u8*>(map_base) < (m_base_ptr + m_size));
 
-  void* const ptr = mmap(map_base, map_size, static_cast<int>(mode), MAP_SHARED | MAP_FIXED,
+  void* const ptr = mmap(map_base, map_size, PROT_READ | PROT_WRITE, MAP_SHARED | MAP_FIXED,
                          static_cast<int>(reinterpret_cast<intptr_t>(file_handle)), static_cast<off_t>(file_offset));
   if (ptr == MAP_FAILED)
     return nullptr;

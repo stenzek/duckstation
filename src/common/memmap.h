@@ -58,7 +58,7 @@ std::string GetFileMappingName(const char* prefix);
 void* CreateSharedMemory(const char* name, size_t size, Error* error);
 void DeleteSharedMemory(const char* name);
 void DestroySharedMemory(void* ptr);
-void* MapSharedMemory(void* handle, size_t offset, void* baseaddr, size_t size, PageProtect mode);
+void* MapSharedMemory(void* handle, size_t offset, size_t size);
 void UnmapSharedMemory(void* baseaddr, size_t size);
 bool MemProtect(void* baseaddr, size_t size, PageProtect mode);
 
@@ -114,22 +114,19 @@ public:
   ~SharedMemoryMappingArea();
 
   ALWAYS_INLINE size_t GetSize() const { return m_size; }
-  ALWAYS_INLINE size_t GetNumPages() const { return m_num_pages; }
 
   ALWAYS_INLINE u8* BasePointer() const { return m_base_ptr; }
   ALWAYS_INLINE u8* OffsetPointer(size_t offset) const { return m_base_ptr + offset; }
-  ALWAYS_INLINE u8* PagePointer(size_t page) const { return m_base_ptr + (page << HOST_PAGE_SHIFT); }
 
   bool Create(size_t size);
   void Destroy();
 
-  u8* Map(void* file_handle, size_t file_offset, void* map_base, size_t map_size, PageProtect mode);
+  u8* Map(void* file_handle, size_t file_offset, void* map_base, size_t map_size);
   bool Unmap(void* map_base, size_t map_size);
 
 private:
   u8* m_base_ptr = nullptr;
   size_t m_size = 0;
-  size_t m_num_pages = 0;
   size_t m_num_mappings = 0;
 
 #ifdef _WIN32

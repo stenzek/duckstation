@@ -221,10 +221,10 @@ bool Bus::AllocateMemoryMap(bool export_shared_memory, Error* error)
     return false;
   }
 
-  g_bus.ram = static_cast<u8*>(MemMap::MapSharedMemory(s_locals.shmem_handle, MemoryMap::RAM_OFFSET, nullptr,
-                                                       MemoryMap::RAM_SIZE, PageProtect::ReadWrite));
-  g_bus.unprotected_ram = static_cast<u8*>(MemMap::MapSharedMemory(
-    s_locals.shmem_handle, MemoryMap::RAM_OFFSET, nullptr, MemoryMap::RAM_SIZE, PageProtect::ReadWrite));
+  g_bus.ram =
+    static_cast<u8*>(MemMap::MapSharedMemory(s_locals.shmem_handle, MemoryMap::RAM_OFFSET, MemoryMap::RAM_SIZE));
+  g_bus.unprotected_ram =
+    static_cast<u8*>(MemMap::MapSharedMemory(s_locals.shmem_handle, MemoryMap::RAM_OFFSET, MemoryMap::RAM_SIZE));
   if (!g_bus.ram || !g_bus.unprotected_ram)
   {
     Error::SetStringView(error, "Failed to map memory for RAM");
@@ -234,8 +234,8 @@ bool Bus::AllocateMemoryMap(bool export_shared_memory, Error* error)
 
   VERBOSE_LOG("RAM is mapped at {}.", static_cast<void*>(g_bus.ram));
 
-  g_bus.bios = static_cast<u8*>(MemMap::MapSharedMemory(s_locals.shmem_handle, MemoryMap::BIOS_OFFSET, nullptr,
-                                                        MemoryMap::BIOS_SIZE, PageProtect::ReadWrite));
+  g_bus.bios =
+    static_cast<u8*>(MemMap::MapSharedMemory(s_locals.shmem_handle, MemoryMap::BIOS_OFFSET, MemoryMap::BIOS_SIZE));
   if (!g_bus.bios)
   {
     Error::SetStringView(error, "Failed to map memory for BIOS");
@@ -594,8 +594,7 @@ void Bus::MapFastmemViews()
     const u32 directly_mapped_size = std::min(g_bus.ram_size, g_bus.ram_mapped_size);
     auto MapRAM = [](u32 base_address, u32 map_size) {
       u8* map_address = s_locals.fastmem_arena.BasePointer() + base_address;
-      if (!s_locals.fastmem_arena.Map(s_locals.shmem_handle, 0, map_address, map_size, PageProtect::ReadWrite))
-        [[unlikely]]
+      if (!s_locals.fastmem_arena.Map(s_locals.shmem_handle, 0, map_address, map_size)) [[unlikely]]
       {
         ERROR_LOG("Failed to map RAM at fastmem area {} (offset 0x{:08X})", static_cast<void*>(map_address), map_size);
         return;
