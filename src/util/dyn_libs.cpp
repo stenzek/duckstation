@@ -17,6 +17,7 @@
 #include "common/dynamic_library.h"
 #include "common/error.h"
 #include "common/log.h"
+#include "common/threading.h"
 
 #include <atomic>
 #include <utility>
@@ -78,14 +79,16 @@ struct Locals
   std::once_flag sqlite_init_flag;
   DynamicLibrary soundtouch_library;
   std::once_flag soundtouch_init_flag;
-  DynamicLibrary shaderc_library;
-  std::once_flag shaderc_init_flag;
-  shaderc_compiler_t shaderc_compiler;
-  DynamicLibrary spirv_cross_library;
-  std::once_flag spirv_cross_init_flag;
+
   DynamicLibrary sdl_library;
   std::once_flag sdl_init_flag;
   std::atomic<SDL_InitFlags> sdl_init_subsystems{0};
+
+  // These can be unloaded, so they need a lock instead of a once_flag.
+  Threading::Mutex shader_libraries_mutex;
+  DynamicLibrary shaderc_library;
+  shaderc_compiler_t shaderc_compiler;
+  DynamicLibrary spirv_cross_library;
 };
 } // namespace
 
@@ -111,6 +114,30 @@ Locals::~Locals()
     g_dyn_sdl.SDL_QuitSubSystem(active_subsystems);
 }
 
+static bool OpenDynLib(const char* libname, int major_version, DynamicLibrary& dynlib,
+                       std::span<const DynamicLibrary::SymbolTable> symbols, Error* const error,
+                       bool (*extra_loader)(Error* const) = nullptr)
+{
+  Error lerror;
+  DynamicLibrary lib;
+  if (!lib.Open(DynamicLibrary::GetVersionedFilename(libname, major_version).c_str(), &lerror) ||
+      !lib.ResolveSymbols(symbols.data(), symbols.size(), &lerror))
+  {
+    ERROR_LOG("Failed to load {}: {}", libname, lerror.GetDescription());
+    Error::SetStringFmt(error, "Failed to load {}: {}", libname, lerror.GetDescription());
+    return false;
+  }
+
+  if (extra_loader && !extra_loader(error))
+  {
+    DynamicLibrary::ClearSymbols(symbols.data(), symbols.size());
+    return false;
+  }
+
+  dynlib = std::move(lib);
+  return true;
+}
+
 static bool LoadDynLib(const char* libname, int major_version, DynamicLibrary& dynlib, std::once_flag& once_flag,
                        std::span<const DynamicLibrary::SymbolTable> symbols, Error* const error,
                        bool (*extra_loader)(Error* const) = nullptr)
@@ -118,24 +145,7 @@ static bool LoadDynLib(const char* libname, int major_version, DynamicLibrary& d
   bool attempted = false;
   std::call_once(once_flag, [&libname, &major_version, &dynlib, &symbols, extra_loader, error, &attempted]() {
     attempted = true;
-
-    Error lerror;
-    DynamicLibrary lib;
-    if (!lib.Open(DynamicLibrary::GetVersionedFilename(libname, major_version).c_str(), &lerror) ||
-        !lib.ResolveSymbols(symbols.data(), symbols.size(), &lerror))
-    {
-      ERROR_LOG("Failed to load {}: {}", libname, lerror.GetDescription());
-      Error::SetStringFmt(error, "Failed to load {}: {}", libname, lerror.GetDescription());
-      return;
-    }
-
-    if (extra_loader && !extra_loader(error))
-    {
-      DynamicLibrary::ClearSymbols(symbols.data(), symbols.size());
-      return;
-    }
-
-    dynlib = std::move(lib);
+    OpenDynLib(libname, major_version, dynlib, symbols, error, extra_loader);
   });
 
   // Error is only set by the call that made the attempt.
@@ -292,27 +302,32 @@ static const DynamicLibrary::SymbolTable s_shaderc_symbols[] = {
 
 bool DynShaderc::Open(Error* const error)
 {
+  const std::unique_lock lock(s_locals.shader_libraries_mutex);
   if (s_locals.shaderc_library.IsOpen()) [[likely]]
     return true;
 
-  return LoadDynLib("shaderc_shared", -1, s_locals.shaderc_library, s_locals.shaderc_init_flag, s_shaderc_symbols,
-                    error, [](Error* const error) {
-                      g_dyn_shaderc.compiler = g_dyn_shaderc.shaderc_compiler_initialize();
-                      if (!g_dyn_shaderc.compiler)
-                      {
-                        ERROR_LOG("shaderc_compiler_initialize() failed");
-                        Error::SetStringView(error, "shaderc_compiler_initialize() failed");
-                        return false;
-                      }
+  return OpenDynLib("shaderc_shared", -1, s_locals.shaderc_library, s_shaderc_symbols, error, [](Error* const error) {
+    g_dyn_shaderc.compiler = g_dyn_shaderc.shaderc_compiler_initialize();
+    if (!g_dyn_shaderc.compiler)
+    {
+      ERROR_LOG("shaderc_compiler_initialize() failed");
+      Error::SetStringView(error, "shaderc_compiler_initialize() failed");
+      return false;
+    }
 
-                      return true;
-                    });
+    return true;
+  });
 }
 
 void DynShaderc::Close()
 {
-  if (compiler)
-    shaderc_compiler_release(std::exchange(compiler, nullptr));
+  const std::unique_lock lock(s_locals.shader_libraries_mutex);
+  if (!s_locals.shaderc_library.IsOpen())
+    return;
+
+  shaderc_compiler_release(std::exchange(compiler, nullptr));
+  DynamicLibrary::ClearSymbols(s_shaderc_symbols);
+  s_locals.shaderc_library.Close();
 }
 
 // clang-format off
@@ -327,11 +342,22 @@ static const DynamicLibrary::SymbolTable s_spirv_cross_symbols[] = {
 
 bool DynSpirvCross::Open(Error* const error)
 {
+  const std::unique_lock lock(s_locals.shader_libraries_mutex);
   if (s_locals.spirv_cross_library.IsOpen()) [[likely]]
     return true;
 
-  return LoadDynLib("spirv-cross-c-shared", SPIRV_CROSS_MAJOR_VERSION, s_locals.spirv_cross_library,
-                    s_locals.spirv_cross_init_flag, s_spirv_cross_symbols, error);
+  return OpenDynLib("spirv-cross-c-shared", SPIRV_CROSS_MAJOR_VERSION, s_locals.spirv_cross_library,
+                    s_spirv_cross_symbols, error);
+}
+
+void DynSpirvCross::Close()
+{
+  const std::unique_lock lock(s_locals.shader_libraries_mutex);
+  if (!s_locals.spirv_cross_library.IsOpen())
+    return;
+
+  DynamicLibrary::ClearSymbols(s_spirv_cross_symbols);
+  s_locals.spirv_cross_library.Close();
 }
 
 static const DynamicLibrary::SymbolTable s_sdl_symbols[] = {

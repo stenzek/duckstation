@@ -2234,11 +2234,17 @@ std::unique_ptr<GPUShader> GPUDevice::TranspileAndCreateShaderFromSource(
   return CreateShaderFromSource(stage, target_language, dest_source, entry_point, out_binary, error);
 }
 
-void GPUDevice::UnloadDynamicLibraries()
+void GPUDevice::UnloadShaderCompilers()
 {
   Assert(!g_gpu_device);
 
   g_dyn_shaderc.Close();
+  g_dyn_spirv_cross.Close();
+}
+
+void GPUDevice::UnloadDynamicLibraries()
+{
+  UnloadShaderCompilers();
 
 #ifdef ENABLE_VULKAN
   VulkanLoader::DestroyVulkanInstance();

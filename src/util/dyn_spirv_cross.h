@@ -60,6 +60,7 @@ struct DynSpirvCross
 #undef ADD_FUNC
 
   bool Open(Error* error);
+  void Close();
 };
 
 extern DynSpirvCross g_dyn_spirv_cross;

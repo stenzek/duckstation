@@ -913,6 +913,10 @@ public:
   ALWAYS_INLINE static Statistics& GetStatistics() { return s_stats; }
   static void ResetStatistics();
 
+  /// Unloads the libraries used to compile and translate shaders. They are reloaded the next time they're needed.
+  /// There must not be a device active, or any shaders being compiled.
+  static void UnloadShaderCompilers();
+
   /// Releases dynamic libraries and other resources used by the GPU device system.
   static void UnloadDynamicLibraries();
 
