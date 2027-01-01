@@ -62,7 +62,12 @@ struct PGXPValue
   u32 value;
   u32 flags;
 
-  ALWAYS_INLINE void Validate(u32 psxval) { flags = (value == psxval) ? flags : 0; }
+  ALWAYS_INLINE void Validate(u32 psxval)
+  {
+    // Mismatches are rare in CPU mode. Writing flags every time makes the next read of them wait for the store.
+    if (value != psxval) [[unlikely]]
+      flags = 0;
+  }
 
   ALWAYS_INLINE float GetValidX(u32 psxval) const
   {

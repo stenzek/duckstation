@@ -20,6 +20,7 @@
 #include "common/assert.h"
 #include "common/error.h"
 #include "common/file_system.h"
+#include "common/gsvector.h"
 #include "common/log.h"
 
 #include <climits>
@@ -469,8 +470,10 @@ ALWAYS_INLINE_RELEASE bool CPU::PGXP::IsNativeValue(const PGXPValue& val, u32 ps
   if (val.flags & VALID_Z)
     return false;
 
-  return (val.GetValidX(psxval) == static_cast<float>(LOWORD_S16(psxval)) &&
-          val.GetValidY(psxval) == static_cast<float>(HIWORD_S16(psxval)));
+  // The bits of the mask are the same as VALID_X/VALID_Y. Halves which aren't valid use the native value.
+  const GSVector2 native = GSVector2(GSVector2i::set32(static_cast<s32>(psxval)).s16to32());
+  const u32 equal = static_cast<u32>((GSVector2::load<false>(&val.x) == native).mask());
+  return ((val.flags & VALID_XY & ~equal) == 0);
 }
 
 ALWAYS_INLINE_RELEASE void CPU::PGXP::SetNativeValue(PGXPValue& dst, u32 psxval, u32 flags)
@@ -1415,6 +1418,14 @@ void CPU::PGXP::CPU_ADDI(Instruction instr, u32 rsVal)
   const u32 immVal = instr.i.imm_sext32();
 
   PGXPValue& prtVal = GetRtValue(instr);
+
+  // Most values only need the native result, so check before copying the whole value.
+  if (immVal != 0 && rsVal != 0 && IsNativeValue(prsVal, rsVal))
+  {
+    SetNativeValue(prtVal, rsVal + immVal, prsVal.flags | VALID_TAINTED_Z);
+    return;
+  }
+
   prtVal = prsVal;
 
   if (immVal == 0)
@@ -1427,12 +1438,6 @@ void CPU::PGXP::CPU_ADDI(Instruction instr, u32 rsVal)
     prtVal.y = static_cast<float>(HIWORD_S16(immVal));
     prtVal.flags |= VALID_X | VALID_Y | VALID_TAINTED_Z;
     prtVal.value = immVal;
-    return;
-  }
-
-  if (IsNativeValue(prsVal, rsVal))
-  {
-    SetNativeValue(prtVal, rsVal + immVal, prsVal.flags | VALID_TAINTED_Z);
     return;
   }
 
@@ -2129,8 +2134,8 @@ ALWAYS_INLINE_RELEASE void CPU::PGXP::CPU_SLL(Instruction instr, u32 rtVal, u32 
   PGXPValue& prtVal = ValidateAndGetRtValue(instr, rtVal);
   PGXPValue& prdVal = GetRdValue(instr);
 
-  // Most shifted values have nothing precise. X/Y/Z aren't used without their flags, so they don't need to be written.
-  if (!(prtVal.flags & VALID_ALL))
+  // Most shifted values have nothing precise, so they only need the native result.
+  if (IsNativeValue(prtVal, rtVal))
   {
     u32 flags = prtVal.flags | VALID_TAINTED_Z;
     if (sh < 16)
@@ -2138,9 +2143,13 @@ ALWAYS_INLINE_RELEASE void CPU::PGXP::CPU_SLL(Instruction instr, u32 rtVal, u32 
       const bool shifted_out = ((static_cast<s32>(rdVal) >> sh) != static_cast<s32>(rtVal));
       flags = (flags & ~BITFIELD) | (shifted_out ? BITFIELD : 0u);
     }
+    else
+    {
+      // X is only valid if Y was, see below.
+      flags |= ((prtVal.flags & VALID_Y) >> 1);
+    }
 
-    prdVal.value = rdVal;
-    prdVal.flags = flags;
+    SetNativeValue(prdVal, rdVal, flags);
     return;
   }
 
@@ -2247,7 +2256,7 @@ ALWAYS_INLINE_RELEASE void CPU::PGXP::CPU_SRx(Instruction instr, u32 rtVal, u32 
     return;
   }
 
-  // See CPU_SLL().
+  // Nothing precise to shift. X/Y/Z aren't used without their flags, so they don't need to be written.
   if (!(prtVal.flags & VALID_ALL))
   {
     u32 flags = prtVal.flags | VALID_TAINTED_Z;

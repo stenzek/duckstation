@@ -1352,6 +1352,45 @@ TEST_F(PGXPTest, ShiftOfInvalidValueOnlyTracksFlags)
   }
 }
 
+TEST_F(PGXPTest, LeftShiftOfNativeValueGivesNativeResult)
+{
+  static constexpr u32 valid_flags[] = {VALID_X, VALID_Y, VALID_XY};
+
+  XorShift128PlusPlus rng(1);
+  for (u32 i = 0; i < 10000; i++)
+  {
+    const u32 value = RandomValue(rng);
+    const u32 sh = static_cast<u32>(rng.NextRange(32));
+    const u32 valid = valid_flags[rng.NextRange(std::size(valid_flags))];
+    const u32 bitfield = rng.NextRange(2) ? BITFIELD : 0;
+    SCOPED_TRACE(testing::Message() << std::hex << value << std::dec << " by " << sh << " valid " << valid
+                                    << " bitfield " << bitfield);
+    Set(R_V0, value, (valid & VALID_X) ? static_cast<s16>(value) : 777.25f,
+        (valid & VALID_Y) ? static_cast<s16>(value >> 16) : -12345.5f, valid | bitfield);
+
+    const u32 expected = value << sh;
+    const bool shifted_out = ((static_cast<s32>(expected) >> sh) != static_cast<s32>(value));
+    u32 expected_flags = valid;
+    if (sh < 16)
+      expected_flags |= shifted_out ? BITFIELD : 0;
+    else // the zero shifted into X is only valid if Y was
+      expected_flags |= bitfield | ((valid & VALID_Y) ? VALID_X : 0);
+
+    const auto check_result = [&]() {
+      const CPU::PGXPValue& result = Get(R_V1);
+      EXPECT_EQ(result.value, expected);
+      EXPECT_EQ(result.flags & (VALID_ALL | BITFIELD), expected_flags);
+      EXPECT_EQ(result.GetValidX(expected), static_cast<float>(static_cast<s16>(expected)));
+      EXPECT_EQ(result.GetValidY(expected), static_cast<float>(static_cast<s16>(expected >> 16)));
+    };
+
+    CPU::PGXP::CPU_SLL(R(0, R_V0, R_V1, sh), value);
+    check_result();
+    CPU::PGXP::CPU_SLLV(R(R_A0, R_V0, R_V1), sh, value);
+    check_result();
+  }
+}
+
 //////////////////////////////////////////////////////////////////////////
 // MVMVA: matrix/vector precision and native execution
 //////////////////////////////////////////////////////////////////////////
