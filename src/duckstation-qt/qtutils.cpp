@@ -208,9 +208,10 @@ bool QtUtils::DrawItemViewPlaceholderText(QAbstractItemView* view, const QString
   return true;
 }
 
-void QtUtils::PaintItemViewPlaceholderText(QWidget* view, const QString& text, const QIcon* icon)
+void QtUtils::PaintItemViewPlaceholderText(QPainter& painter, const QWidget* view, const QString& text,
+                                           const QIcon* icon)
 {
-  QPainter painter(view);
+  painter.save();
   painter.setPen(view->palette().color(QPalette::PlaceholderText));
   QRect rect = view->rect().adjusted(16, 16, -16, -16);
   constexpr int flags = Qt::AlignCenter | Qt::TextWordWrap;
@@ -231,6 +232,37 @@ void QtUtils::PaintItemViewPlaceholderText(QWidget* view, const QString& text, c
   }
 
   painter.drawText(rect, flags, text);
+  painter.restore();
+}
+
+void QtUtils::PaintItemViewPlaceholderText(QWidget* view, const QString& text, const QIcon* icon)
+{
+  QPainter painter(view);
+  PaintItemViewPlaceholderText(painter, view, text, icon);
+}
+
+void QtUtils::PaintPlaceholderBorder(QPainter& painter, const QWidget* view, bool highlight)
+{
+  const QColor color = view->palette().color(highlight ? QPalette::WindowText : QPalette::PlaceholderText);
+
+  painter.save();
+  painter.setRenderHint(QPainter::Antialiasing);
+  painter.setPen(QPen(color, 1.5, Qt::DashLine));
+  painter.drawRoundedRect(QRectF(view->rect()).adjusted(1.0, 1.0, -1.0, -1.0), 8.0, 8.0);
+  painter.restore();
+}
+
+void QtUtils::PaintPlaceholderBorder(QWidget* view, bool highlight)
+{
+  QPainter painter(view);
+  PaintPlaceholderBorder(painter, view, highlight);
+}
+
+void QtUtils::PaintPlaceholderTextWithBorder(QWidget* view, const QString& text, const QIcon* icon, bool highlight)
+{
+  QPainter painter(view);
+  PaintPlaceholderBorder(painter, view, highlight);
+  PaintItemViewPlaceholderText(painter, view, text, icon);
 }
 
 void QtUtils::OpenURL(QWidget* parent, const QUrl& qurl)

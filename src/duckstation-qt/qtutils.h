@@ -30,6 +30,7 @@ class QKeyEvent;
 class QLabel;
 class QMenu;
 class QMenuBar;
+class QPainter;
 class QSlider;
 class QTableView;
 class QTreeView;
@@ -103,7 +104,17 @@ void SetColumnWidthsForTreeView(QTreeView* view, const std::initializer_list<int
 bool DrawItemViewPlaceholderText(QAbstractItemView* view, const QString& text, const QIcon* icon = nullptr);
 
 /// Draws placeholder text in place of a widget.
+void PaintItemViewPlaceholderText(QPainter& painter, const QWidget* view, const QString& text,
+                                  const QIcon* icon = nullptr);
 void PaintItemViewPlaceholderText(QWidget* view, const QString& text, const QIcon* icon = nullptr);
+
+/// Draws a dashed border around a widget, for marking an area where items can be dropped.
+void PaintPlaceholderBorder(QPainter& painter, const QWidget* view, bool highlight = false);
+void PaintPlaceholderBorder(QWidget* view, bool highlight = false);
+
+/// Draws both placeholder text and a dashed border in place of a widget.
+void PaintPlaceholderTextWithBorder(QWidget* view, const QString& text, const QIcon* icon = nullptr,
+                                    bool highlight = false);
 
 /// Returns a key id for a key event, including any modifiers that we need (e.g. Keypad).
 std::optional<u32> KeyEventToCode(const QKeyEvent* ev);

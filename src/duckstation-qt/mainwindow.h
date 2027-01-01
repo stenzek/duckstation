@@ -219,7 +219,7 @@ private:
   void doControllerSettings(u32 category = 0);
 
   void openSelectDiscDialog(const QString& title, MoveOnlyFunction<void(std::string)> callback);
-  void setGameListEntryCoverImage(const GameList::Entry* entry);
+  void openCoverImageDialog(const QString& path);
   void clearGameListEntryPlayTime(const GameList::Entry* entry);
   void destroySubWindows();
 
