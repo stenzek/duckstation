@@ -2367,9 +2367,8 @@ void CPU::RISCV64Recompiler::Compile_swx(CompileFlags cf, MemoryAccessSize size,
   rvAsm->SLLIW(RSCRATCH, RSCRATCH, 3); // *8
   rvAsm->ANDI(addr, addr, ~0x3u);
 
-  // Need to load down here for PGXP-off, because it's in a volatile reg that can get overwritten by flush.
-  if (!g_settings.gpu_pgxp_enable)
-    MoveMIPSRegToReg(RARG2, inst->r.rt);
+  // Need to load down here, because it's in a volatile reg that gets overwritten by the calls above.
+  MoveMIPSRegToReg(RARG2, inst->r.rt);
 
   if (inst->op == InstructionOp::swl)
   {
