@@ -1,5 +1,5 @@
-// SPDX-FileCopyrightText: 2019-2026 Connor McLaughlin <stenzek@gmail.com>
-// SPDX-License-Identifier: CC-BY-NC-ND-4.0
+// SPDX-FileCopyrightText: 2019-2027 Connor McLaughlin <stenzek@gmail.com>
+// SPDX-License-Identifier: PolyForm-Strict-1.0.0
 
 #include "cpu_core.h"
 #include "bus.h"
@@ -19,6 +19,7 @@
 #include "util/translation.h"
 
 #include "common/align.h"
+#include "common/bitset.h"
 #include "common/fastjmp.h"
 #include "common/file_system.h"
 #include "common/log.h"
@@ -42,6 +43,7 @@ enum class ExecutionBreakType
 };
 
 static constexpr u32 INVALID_BREAKPOINT_PC = UINT32_C(0xFFFFFFFF);
+static constexpr u32 EXECUTION_BREAKPOINT_BITMAP_BITS = 4096;
 
 static void UpdateLoadDelay();
 template<bool debug>
@@ -67,6 +69,8 @@ static bool Cop0DataBreakpointCheck(VirtualMemoryAddress address);
 
 static BreakpointList& GetBreakpointList(BreakpointType type);
 static bool CheckBreakpointList(BreakpointType type, VirtualMemoryAddress address);
+static u32 GetExecutionBreakpointBitmapIndex(VirtualMemoryAddress address);
+static void UpdateExecutionBreakpointBitmap();
 static void ExecutionBreakpointCheck(u32 pc);
 template<MemoryAccessType type>
 static void MemoryBreakpointCheck(VirtualMemoryAddress address);
@@ -121,6 +125,9 @@ struct Locals
   std::FILE* log_file = nullptr;
   bool log_file_opened = false;
   bool trace_to_log = false;
+
+  // Indexed by the low bits of the instruction address, so the breakpoint list only has to be searched when it's set.
+  BitSet<EXECUTION_BREAKPOINT_BITMAP_BITS> execution_breakpoint_bitmap;
 
   fastjmp_buf exit_jmp_buf;
 };
@@ -2342,6 +2349,8 @@ CPUExecutionMode CPU::GetCurrentExecutionMode()
 
 bool CPU::UpdateDebugDispatcherFlag()
 {
+  UpdateExecutionBreakpointBitmap();
+
   // The code cache checks execution breakpoints in InterpretUncachedBlock(), everything else needs the interpreter.
   const bool using_code_cache = (g_settings.cpu_execution_mode != CPUExecutionMode::Interpreter);
   const bool has_any_breakpoints =
@@ -2793,9 +2802,24 @@ ALWAYS_INLINE_RELEASE bool CPU::CheckBreakpointList(BreakpointType type, Virtual
   return false;
 }
 
+ALWAYS_INLINE u32 CPU::GetExecutionBreakpointBitmapIndex(VirtualMemoryAddress address)
+{
+  return (address / sizeof(Instruction)) % EXECUTION_BREAKPOINT_BITMAP_BITS;
+}
+
+void CPU::UpdateExecutionBreakpointBitmap()
+{
+  s_locals.execution_breakpoint_bitmap.reset();
+  for (const Breakpoint& bp : GetBreakpointList(BreakpointType::Execute))
+  {
+    if (bp.enabled)
+      s_locals.execution_breakpoint_bitmap.set(GetExecutionBreakpointBitmapIndex(bp.address));
+  }
+}
+
 ALWAYS_INLINE_RELEASE void CPU::ExecutionBreakpointCheck(u32 pc)
 {
-  if (s_locals.breakpoints[static_cast<u32>(BreakpointType::Execute)].empty()) [[likely]]
+  if (!s_locals.execution_breakpoint_bitmap.test(GetExecutionBreakpointBitmapIndex(pc))) [[likely]]
     return;
 
   if (pc == s_locals.last_breakpoint_check_pc) [[unlikely]]
