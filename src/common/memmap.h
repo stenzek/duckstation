@@ -137,3 +137,29 @@ private:
   PlaceholderMap m_placeholder_ranges;
 #endif
 };
+
+/// Read-only mapping of an entire file.
+class MappedFile
+{
+public:
+  MappedFile();
+  MappedFile(const MappedFile&) = delete;
+  ~MappedFile();
+
+  MappedFile& operator=(const MappedFile&) = delete;
+
+  ALWAYS_INLINE bool IsOpen() const { return (m_data != nullptr); }
+  ALWAYS_INLINE const u8* GetData() const { return m_data; }
+  ALWAYS_INLINE size_t GetSize() const { return m_size; }
+
+  bool Open(const char* path, Error* error);
+  void Close();
+
+private:
+  const u8* m_data = nullptr;
+  size_t m_size = 0;
+
+#ifdef _WIN32
+  void* m_file = nullptr; // Kept open to prevent writes while mapped.
+#endif
+};

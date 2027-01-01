@@ -3,7 +3,9 @@
 
 #include "temp_file.h"
 
+#include "common/error.h"
 #include "common/file_system.h"
+#include "common/memmap.h"
 #include "common/path.h"
 #include "common/scoped_guard.h"
 
@@ -87,4 +89,45 @@ TEST(FileSystem, OpenTemporaryCFileNullOutPath)
   ASSERT_TRUE(FileSystem::FindFiles(directory.GetPath().c_str(), "temp.*", FILESYSTEM_FIND_FILES, &files));
   ASSERT_EQ(files.size(), 1u);
   EXPECT_TRUE(FileSystem::DeleteFile(files.front().FileName.c_str()));
+}
+
+TEST(MappedFile, OpenAndClose)
+{
+  const TempFile first("first.bin");
+  const TempFile second("second.bin");
+  const TempFile empty("empty.bin");
+  ASSERT_TRUE(first.IsValid() && second.IsValid() && empty.IsValid());
+
+  // Larger than a page, and not a multiple of the page size.
+  const std::string first_contents(100001, 'a');
+  const std::string second_contents = "second";
+  ASSERT_TRUE(FileSystem::WriteStringToFile(first.GetPath().c_str(), first_contents));
+  ASSERT_TRUE(FileSystem::WriteStringToFile(second.GetPath().c_str(), second_contents));
+  ASSERT_TRUE(FileSystem::WriteStringToFile(empty.GetPath().c_str(), ""));
+
+  const auto get_contents = [](const MappedFile& file) {
+    return std::string_view(reinterpret_cast<const char*>(file.GetData()), file.GetSize());
+  };
+
+  MappedFile file;
+  Error error;
+  EXPECT_FALSE(file.IsOpen());
+  ASSERT_TRUE(file.Open(first.GetPath().c_str(), &error)) << error.GetDescription();
+  EXPECT_TRUE(file.IsOpen());
+  EXPECT_EQ(get_contents(file), first_contents);
+
+  // Opening again replaces the previous mapping.
+  ASSERT_TRUE(file.Open(second.GetPath().c_str(), &error)) << error.GetDescription();
+  EXPECT_EQ(get_contents(file), second_contents);
+
+  file.Close();
+  EXPECT_FALSE(file.IsOpen());
+  EXPECT_EQ(file.GetSize(), 0u);
+
+  EXPECT_FALSE(file.Open(empty.GetPath().c_str(), &error));
+  EXPECT_TRUE(error.IsValid());
+  error.Clear();
+  EXPECT_FALSE(file.Open((first.GetPath() + ".missing").c_str(), &error));
+  EXPECT_TRUE(error.IsValid());
+  EXPECT_FALSE(file.IsOpen());
 }

@@ -5,6 +5,7 @@
 #include "align.h"
 #include "assert.h"
 #include "error.h"
+#include "file_system.h"
 #include "log.h"
 #include "small_string.h"
 #include "string_util.h"
@@ -17,6 +18,8 @@
 #include "windows_headers.h"
 #include <Psapi.h>
 #elifdef __APPLE__
+#include <cerrno>
+#include <fcntl.h>
 #include <mach-o/dyld.h>
 #include <mach-o/getsect.h>
 #include <mach/mach_init.h>
@@ -24,12 +27,15 @@
 #include <mach/mach_vm.h>
 #include <mach/vm_map.h>
 #include <sys/mman.h>
+#include <sys/stat.h>
 #include <sys/sysctl.h>
+#include <unistd.h>
 #else
 #include <cerrno>
 #include <dlfcn.h>
 #include <fcntl.h>
 #include <sys/mman.h>
+#include <sys/stat.h>
 #include <unistd.h>
 #endif
 
@@ -900,6 +906,125 @@ bool SharedMemoryMappingArea::Unmap(void* map_base, size_t map_size)
 
   m_num_mappings--;
   return true;
+}
+
+#endif
+
+MappedFile::MappedFile() = default;
+
+MappedFile::~MappedFile()
+{
+  Close();
+}
+
+#ifdef _WIN32
+
+bool MappedFile::Open(const char* path, Error* error)
+{
+  Close();
+
+  const HANDLE file = CreateFileW(FileSystem::GetWin32Path(path).c_str(), GENERIC_READ, FILE_SHARE_READ, nullptr,
+                                  OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, nullptr);
+  if (file == INVALID_HANDLE_VALUE)
+  {
+    Error::SetWin32(error, "CreateFileW() failed: ", GetLastError());
+    return false;
+  }
+
+  LARGE_INTEGER size;
+  if (!GetFileSizeEx(file, &size))
+  {
+    Error::SetWin32(error, "GetFileSizeEx() failed: ", GetLastError());
+    CloseHandle(file);
+    return false;
+  }
+
+  // Fails if the file is empty.
+  const HANDLE mapping = CreateFileMappingW(file, nullptr, PAGE_READONLY, 0, 0, nullptr);
+  if (!mapping)
+  {
+    Error::SetWin32(error, "CreateFileMappingW() failed: ", GetLastError());
+    CloseHandle(file);
+    return false;
+  }
+
+  const void* data = MapViewOfFile(mapping, FILE_MAP_READ, 0, 0, 0);
+  if (!data)
+  {
+    Error::SetWin32(error, "MapViewOfFile() failed: ", GetLastError());
+    CloseHandle(mapping);
+    CloseHandle(file);
+    return false;
+  }
+
+  // The view keeps the mapping alive.
+  CloseHandle(mapping);
+
+  m_data = static_cast<const u8*>(data);
+  m_size = static_cast<size_t>(size.QuadPart);
+  m_file = static_cast<void*>(file);
+  return true;
+}
+
+void MappedFile::Close()
+{
+  if (!m_data)
+    return;
+
+  if (!UnmapViewOfFile(m_data))
+    Panic("Failed to unmap file");
+
+  CloseHandle(static_cast<HANDLE>(m_file));
+  m_data = nullptr;
+  m_size = 0;
+  m_file = nullptr;
+}
+
+#else
+
+bool MappedFile::Open(const char* path, Error* error)
+{
+  Close();
+
+  const int fd = FileSystem::OpenFDFile(path, O_RDONLY | O_CLOEXEC, 0, error);
+  if (fd < 0)
+    return false;
+
+  struct stat st;
+  if (fstat(fd, &st) != 0)
+  {
+    Error::SetErrno(error, "fstat() failed: ", errno);
+    close(fd);
+    return false;
+  }
+
+  // Fails if the file is empty.
+  void* data = mmap(nullptr, static_cast<size_t>(st.st_size), PROT_READ, MAP_PRIVATE, fd, 0);
+  if (data == MAP_FAILED)
+  {
+    Error::SetErrno(error, "mmap() failed: ", errno);
+    close(fd);
+    return false;
+  }
+
+  // The mapping keeps the file alive.
+  close(fd);
+
+  m_data = static_cast<const u8*>(data);
+  m_size = static_cast<size_t>(st.st_size);
+  return true;
+}
+
+void MappedFile::Close()
+{
+  if (!m_data)
+    return;
+
+  if (munmap(const_cast<u8*>(m_data), m_size) != 0)
+    Panic("Failed to unmap file");
+
+  m_data = nullptr;
+  m_size = 0;
 }
 
 #endif

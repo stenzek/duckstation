@@ -21,8 +21,8 @@
 #include "common/bitutils.h"
 #include "common/easing.h"
 #include "common/error.h"
-#include "common/file_system.h"
 #include "common/log.h"
+#include "common/memmap.h"
 #include "common/path.h"
 #include "common/string_util.h"
 #include "common/thirdparty/usb_key_code_data.h"
@@ -97,10 +97,12 @@ static void UpdateScale();
 static void SetStyle(ImGuiStyle& style, float scale);
 static u32 GetTextFontIndex();
 static u32 GetFixedFontIndex();
-static bool LoadFontFile(DynamicHeapArray<u8>& font_data, const char* font_name, Error* error);
+static bool LoadFontFile(MappedFile& font_data, const char* font_name, Error* error);
 static bool LoadFontData(Error* error);
 static bool DeferredFontDataCallback(ImFontConfig* src);
 static void ReloadFontDataIfActive();
+static ImFont* AddFont(const MappedFile& font_data, float size, float weight, const ImFontConfig& config);
+static void ClearFontAtlas();
 static bool CreateFontAtlas(Error* error);
 static bool CompilePipelines(Error* error);
 static void UpdateTextures(const ImDrawData* draw_data);
@@ -265,11 +267,11 @@ struct ALIGN_TO_CACHE_LINE State
   u32 text_font_index = 0;
   u32 fixed_font_index = 0;
 
-  std::array<DynamicHeapArray<u8>, static_cast<size_t>(LanguageFont::MaxCount)> text_fonts_data;
-  DynamicHeapArray<u8> fixed_font_data;
-  DynamicHeapArray<u8> icon_fa_font_data;
-  DynamicHeapArray<u8> icon_pf_font_data;
-  DynamicHeapArray<u8> emoji_font_data;
+  std::array<MappedFile, static_cast<size_t>(LanguageFont::MaxCount)> text_fonts_data;
+  MappedFile fixed_font_data;
+  MappedFile icon_fa_font_data;
+  MappedFile icon_pf_font_data;
+  MappedFile emoji_font_data;
 };
 
 } // namespace
@@ -335,8 +337,9 @@ void ImGuiManager::UpdateTextFont()
 
   s_state.text_font_index = new_index;
 
-  // Force the actual font data to reload.
-  s_state.text_fonts_data[static_cast<size_t>(LanguageFont::Default)].deallocate();
+  // Force the actual font data to reload. FreeType needs the old data until the atlas is cleared.
+  ClearFontAtlas();
+  s_state.text_fonts_data[static_cast<size_t>(LanguageFont::Default)].Close();
 
   ReloadFontDataIfActive();
 }
@@ -383,8 +386,9 @@ void ImGuiManager::UpdateFixedFont()
 
   s_state.fixed_font_index = new_index;
 
-  // Force the actual font data to reload.
-  s_state.fixed_font_data.deallocate();
+  // Force the actual font data to reload. FreeType needs the old data until the atlas is cleared.
+  ClearFontAtlas();
+  s_state.fixed_font_data.Close();
 
   ReloadFontDataIfActive();
 }
@@ -477,13 +481,13 @@ void ImGuiManager::Shutdown()
     s_state.imgui_context = nullptr;
   }
 
-  // Don't keep fonts in memory while nothing is running, they're reloaded on the next initialize.
-  for (DynamicHeapArray<u8>& font_data : s_state.text_fonts_data)
-    font_data.deallocate();
-  s_state.fixed_font_data.deallocate();
-  s_state.icon_fa_font_data.deallocate();
-  s_state.icon_pf_font_data.deallocate();
-  s_state.emoji_font_data.deallocate();
+  // Don't keep fonts open while nothing is running, they're reloaded on the next initialize.
+  for (MappedFile& font_data : s_state.text_fonts_data)
+    font_data.Close();
+  s_state.fixed_font_data.Close();
+  s_state.icon_fa_font_data.Close();
+  s_state.icon_pf_font_data.Close();
+  s_state.emoji_font_data.Close();
 
   s_state.imgui_wants_keyboard.store(false, std::memory_order_relaxed);
   s_state.imgui_wants_text_input.store(false, std::memory_order_relaxed);
@@ -992,19 +996,19 @@ void ImGuiManager::SetStyle(ImGuiStyle& style, float scale)
   style.ScaleAllSizes(scale);
 }
 
-bool ImGuiManager::LoadFontFile(DynamicHeapArray<u8>& font_data, const char* font_name, Error* error)
+bool ImGuiManager::LoadFontFile(MappedFile& font_data, const char* font_name, Error* error)
 {
   // may already be loaded if the atlas was recreated
-  if (!font_data.empty())
+  if (font_data.IsOpen())
     return true;
 
   Timer load_timer;
-  std::optional<DynamicHeapArray<u8>> file_data = FileSystem::ReadBinaryFile(
-    Path::Combine(EmuFolders::Resources, TinyString::from_format("fonts/{}", font_name)).c_str(), error);
-  if (!file_data.has_value())
+  if (!font_data.Open(Path::Combine(EmuFolders::Resources, TinyString::from_format("fonts/{}", font_name)).c_str(),
+                      error))
+  {
     return false;
+  }
 
-  font_data = std::move(file_data.value());
   DEV_LOG("Loading font {} took {} ms", font_name, load_timer.GetTimeMilliseconds());
   return true;
 }
@@ -1032,20 +1036,30 @@ bool ImGuiManager::DeferredFontDataCallback(ImFontConfig* src)
     return false;
   }
 
-  src->FontData = font_data.data();
-  src->FontDataSize = static_cast<int>(font_data.size());
+  src->FontData = const_cast<u8*>(font_data.GetData());
+  src->FontDataSize = static_cast<int>(font_data.GetSize());
   return true;
+}
+
+ImFont* ImGuiManager::AddFont(const MappedFile& font_data, float size, float weight, const ImFontConfig& config)
+{
+  // ImGui doesn't write to the data, it only takes a mutable pointer because it can own it.
+  return ImGui::GetIO().Fonts->AddFontFromMemoryTTF(const_cast<u8*>(font_data.GetData()),
+                                                    static_cast<int>(font_data.GetSize()), size, weight, &config);
+}
+
+void ImGuiManager::ClearFontAtlas()
+{
+  // Free textures before clearing fonts, so the clear can remove all texture data immediately.
+  DestroyTextures(true);
+  ImGui::GetIO().Fonts->Clear();
 }
 
 bool ImGuiManager::CreateFontAtlas(Error* error)
 {
   Timer load_timer;
 
-  // Free textures before clearing fonts, so the clear can remove all texture data immediately.
-  DestroyTextures(true);
-
-  ImGuiIO& io = ImGui::GetIO();
-  io.Fonts->Clear();
+  ClearFontAtlas();
 
   const float default_text_size = GetOSDFontSize();
 
@@ -1058,11 +1072,9 @@ bool ImGuiManager::CreateFontAtlas(Error* error)
   StringUtil::Strlcpy(text_cfg.Name, "TextFont", std::size(text_cfg.Name));
   if (std::ranges::find(s_state.text_font_order, LanguageFont::Hebrew) != s_state.text_font_order.end())
     text_cfg.Flags |= ImFontFlags_Bidi;
-  auto& first_font_data = s_state.text_fonts_data[static_cast<size_t>(first_font)];
-  Assert(!first_font_data.empty());
-  s_state.text_font =
-    ImGui::GetIO().Fonts->AddFontFromMemoryTTF(first_font_data.data(), static_cast<int>(first_font_data.size()),
-                                               default_text_size, DEFAULT_TEXT_FONT_WEIGHT, &text_cfg);
+  const MappedFile& first_font_data = s_state.text_fonts_data[static_cast<size_t>(first_font)];
+  Assert(first_font_data.IsOpen());
+  s_state.text_font = AddFont(first_font_data, default_text_size, DEFAULT_TEXT_FONT_WEIGHT, text_cfg);
   if (!s_state.text_font)
   {
     Error::SetStringFmt(error, "Failed to add primary text font {}", static_cast<u32>(s_state.text_font_order.front()));
@@ -1078,9 +1090,7 @@ bool ImGuiManager::CreateFontAtlas(Error* error)
   icon_cfg.GlyphMinAdvanceX = default_text_size;
   icon_cfg.GlyphMaxAdvanceX = default_text_size;
 
-  if (!ImGui::GetIO().Fonts->AddFontFromMemoryTTF(s_state.icon_pf_font_data.data(),
-                                                  static_cast<int>(s_state.icon_pf_font_data.size()),
-                                                  default_text_size * 1.2f, 0.0f, &icon_cfg)) [[unlikely]]
+  if (!AddFont(s_state.icon_pf_font_data, default_text_size * 1.2f, 0.0f, icon_cfg)) [[unlikely]]
   {
     Error::SetStringView(error, "Failed to add PF icon font");
     return false;
@@ -1090,18 +1100,14 @@ bool ImGuiManager::CreateFontAtlas(Error* error)
   icon_cfg.FontLoaderFlags = ImGuiFreeTypeLoaderFlags_LoadColor | ImGuiFreeTypeLoaderFlags_Bitmap;
   StringUtil::Strlcpy(icon_cfg.Name, "EmojiFont", std::size(icon_cfg.Name));
 
-  if (!ImGui::GetIO().Fonts->AddFontFromMemoryTTF(s_state.emoji_font_data.data(),
-                                                  static_cast<int>(s_state.emoji_font_data.size()),
-                                                  default_text_size * 0.9f, 0.0f, &icon_cfg)) [[unlikely]]
+  if (!AddFont(s_state.emoji_font_data, default_text_size * 0.9f, 0.0f, icon_cfg)) [[unlikely]]
   {
     Error::SetStringView(error, "Failed to add emoji icon font");
     return false;
   }
 
   StringUtil::Strlcpy(icon_cfg.Name, "FontAwesomeFont", std::size(icon_cfg.Name));
-  if (!ImGui::GetIO().Fonts->AddFontFromMemoryTTF(s_state.icon_fa_font_data.data(),
-                                                  static_cast<int>(s_state.icon_fa_font_data.size()),
-                                                  default_text_size * 0.75f, 0.0f, &icon_cfg)) [[unlikely]]
+  if (!AddFont(s_state.icon_fa_font_data, default_text_size * 0.75f, 0.0f, icon_cfg)) [[unlikely]]
   {
     Error::SetStringView(error, "Failed to add FA icon font");
     return false;
@@ -1133,9 +1139,7 @@ bool ImGuiManager::CreateFontAtlas(Error* error)
   ImFontConfig fixed_cfg;
   StringUtil::Strlcpy(fixed_cfg.Name, "FixedFont", std::size(fixed_cfg.Name));
   fixed_cfg.FontDataOwnedByAtlas = false;
-  s_state.fixed_font = ImGui::GetIO().Fonts->AddFontFromMemoryTTF(s_state.fixed_font_data.data(),
-                                                                  static_cast<int>(s_state.fixed_font_data.size()),
-                                                                  GetFixedFontSize(), GetFixedFontWeight(), &fixed_cfg);
+  s_state.fixed_font = AddFont(s_state.fixed_font_data, GetFixedFontSize(), GetFixedFontWeight(), fixed_cfg);
   if (!s_state.fixed_font)
   {
     Error::SetStringView(error, "Failed to add fixed-width font");
