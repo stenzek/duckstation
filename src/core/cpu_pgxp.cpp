@@ -88,6 +88,8 @@ static void WriteMem16(u32 addr, const PGXPValue& value);
 
 static void CopyZIfMissing(PGXPValue& dst, const PGXPValue& src);
 static bool IsExactZero(const PGXPValue& val, u32 psxval);
+static bool IsNativeValue(const PGXPValue& val, u32 psxval);
+static void SetNativeValue(PGXPValue& dst, u32 psxval, u32 flags);
 static void SelectZ(float& dst_z, u32& dst_flags, const PGXPValue& src1, const PGXPValue& src2);
 
 #ifdef ENABLE_PGXP_TRACING
@@ -459,6 +461,25 @@ ALWAYS_INLINE_RELEASE bool CPU::PGXP::IsExactZero(const PGXPValue& val, u32 psxv
 {
   // Known to be zero without fractions or depth, e.g. $zero or a copy of it, so it has no precision to give.
   return (psxval == 0 && (val.flags & (VALID_XY | VALID_Z)) == VALID_XY && val.x == 0.0f && val.y == 0.0f);
+}
+
+ALWAYS_INLINE_RELEASE bool CPU::PGXP::IsNativeValue(const PGXPValue& val, u32 psxval)
+{
+  // Nothing more precise than the native value, e.g. pointers and counters, so arithmetic can use the native result.
+  if (val.flags & VALID_Z)
+    return false;
+
+  return (val.GetValidX(psxval) == static_cast<float>(LOWORD_S16(psxval)) &&
+          val.GetValidY(psxval) == static_cast<float>(HIWORD_S16(psxval)));
+}
+
+ALWAYS_INLINE_RELEASE void CPU::PGXP::SetNativeValue(PGXPValue& dst, u32 psxval, u32 flags)
+{
+  dst.x = static_cast<float>(LOWORD_S16(psxval));
+  dst.y = static_cast<float>(HIWORD_S16(psxval));
+  dst.z = 0.0f;
+  dst.value = psxval;
+  dst.flags = flags;
 }
 
 ALWAYS_INLINE_RELEASE void CPU::PGXP::SelectZ(float& dst_z, u32& dst_flags, const PGXPValue& src1,
@@ -1409,6 +1430,12 @@ void CPU::PGXP::CPU_ADDI(Instruction instr, u32 rsVal)
     return;
   }
 
+  if (IsNativeValue(prsVal, rsVal))
+  {
+    SetNativeValue(prtVal, rsVal + immVal, prsVal.flags | VALID_TAINTED_Z);
+    return;
+  }
+
   const double x = f16Unsign(prsVal.GetValidX(rsVal)) + LOWORD_U16(immVal);
 
   // carry on over/underflow
@@ -1584,6 +1611,10 @@ void CPU::PGXP::CPU_ADD(Instruction instr, u32 rsVal, u32 rtVal)
     prdVal = prtVal;
     CopyZIfMissing(prdVal, prsVal);
   }
+  else if (IsNativeValue(prsVal, rsVal) && IsNativeValue(prtVal, rtVal))
+  {
+    SetNativeValue(prdVal, rsVal + rtVal, prsVal.flags | (prtVal.flags & VALID_XY) | VALID_TAINTED_Z);
+  }
   else
   {
     const double x = f16Unsign(prsVal.GetValidX(rsVal)) + f16Unsign(prtVal.GetValidX(rtVal));
@@ -1633,6 +1664,12 @@ void CPU::PGXP::CPU_SUB(Instruction instr, u32 rsVal, u32 rtVal)
     // Negating a natively zero value. Its fractions aren't negated, so it's only precise when it's an exact zero.
     if (IsExactZero(prsVal, rsVal) && !IsExactZero(prtVal, rtVal))
       prdVal.flags &= ~VALID_XY;
+  }
+  else if (IsNativeValue(prsVal, rsVal) && IsNativeValue(prtVal, rtVal))
+  {
+    // an exact zero has no precision to give a negation, as below
+    const u32 rs_flags = IsExactZero(prsVal, rsVal) ? 0 : prsVal.flags;
+    SetNativeValue(prdVal, rsVal - rtVal, rs_flags | (prtVal.flags & VALID_XY) | VALID_TAINTED_Z);
   }
   else
   {
@@ -2091,6 +2128,22 @@ ALWAYS_INLINE_RELEASE void CPU::PGXP::CPU_SLL(Instruction instr, u32 rtVal, u32 
   const u32 rdVal = rtVal << sh;
   PGXPValue& prtVal = ValidateAndGetRtValue(instr, rtVal);
   PGXPValue& prdVal = GetRdValue(instr);
+
+  // Most shifted values have nothing precise. X/Y/Z aren't used without their flags, so they don't need to be written.
+  if (!(prtVal.flags & VALID_ALL))
+  {
+    u32 flags = prtVal.flags | VALID_TAINTED_Z;
+    if (sh < 16)
+    {
+      const bool shifted_out = ((static_cast<s32>(rdVal) >> sh) != static_cast<s32>(rtVal));
+      flags = (flags & ~BITFIELD) | (shifted_out ? BITFIELD : 0u);
+    }
+
+    prdVal.value = rdVal;
+    prdVal.flags = flags;
+    return;
+  }
+
   prdVal.z = prtVal.z;
   prdVal.value = rdVal;
 
@@ -2177,6 +2230,32 @@ ALWAYS_INLINE_RELEASE void CPU::PGXP::CPU_SRx(Instruction instr, u32 rtVal, u32 
     prdVal.z = 0.0f;
     prdVal.value = rdVal;
     prdVal.flags = VALID_XY | VALID_TAINTED_Z;
+    return;
+  }
+
+  // Use low precision/rounded values when we're not shifting an entire component,
+  // and it's not originally from a 3D value. Too many false positives in P2/etc.
+  // What we probably should do is not set the valid flag on non-3D values to begin
+  // with, only letting them become valid when used in another expression.
+  if (sh < 16 && sign && !is_variable && !(prtVal.flags & VALID_Z))
+  {
+    prdVal.x = static_cast<float>(LOWORD_S16(rdVal));
+    prdVal.y = static_cast<float>(HIWORD_S16(rdVal));
+    prdVal.z = 0.0f;
+    prdVal.value = rdVal;
+    prdVal.flags = VALID_XY | VALID_TAINTED_Z;
+    return;
+  }
+
+  // See CPU_SLL().
+  if (!(prtVal.flags & VALID_ALL))
+  {
+    u32 flags = prtVal.flags | VALID_TAINTED_Z;
+    if (sh >= 16)
+      flags &= ~BITFIELD;
+
+    prdVal.value = rdVal;
+    prdVal.flags = flags;
     return;
   }
 
@@ -2268,26 +2347,11 @@ ALWAYS_INLINE_RELEASE void CPU::PGXP::CPU_SRx(Instruction instr, u32 rtVal, u32 
     y = HIWORD_S16(dY) + (f16Sign(prtVal.GetValidY(rtVal) - HIWORD_S16(rtVal)) / static_cast<double>(1 << sh));
   }
 
-  // Use low precision/rounded values when we're not shifting an entire component,
-  // and it's not originally from a 3D value. Too many false positives in P2/etc.
-  // What we probably should do is not set the valid flag on non-3D values to begin
-  // with, only letting them become valid when used in another expression.
-  if (sign && !is_variable && !(prtVal.flags & VALID_Z))
-  {
-    prdVal.x = static_cast<float>(LOWORD_S16(rdVal));
-    prdVal.y = static_cast<float>(HIWORD_S16(rdVal));
-    prdVal.z = 0.0f;
-    prdVal.value = rdVal;
-    prdVal.flags = VALID_XY | VALID_TAINTED_Z;
-  }
-  else
-  {
-    prdVal.x = static_cast<float>(f16Sign(x));
-    prdVal.y = static_cast<float>(f16Sign(y));
-    prdVal.z = prtVal.z;
-    prdVal.value = rdVal;
-    prdVal.flags = prtVal.flags | VALID_TAINTED_Z;
-  }
+  prdVal.x = static_cast<float>(f16Sign(x));
+  prdVal.y = static_cast<float>(f16Sign(y));
+  prdVal.z = prtVal.z;
+  prdVal.value = rdVal;
+  prdVal.flags = prtVal.flags | VALID_TAINTED_Z;
 }
 
 void CPU::PGXP::CPU_SRL(Instruction instr, u32 rtVal)

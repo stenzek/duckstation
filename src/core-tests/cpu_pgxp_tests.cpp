@@ -6,10 +6,13 @@
 #include "core/gte.h"
 #include "core/settings.h"
 
+#include "common/xorshift_prng.h"
+
 #include <gtest/gtest.h>
 
 #include <cmath>
 #include <cstring>
+#include <iterator>
 #include <tuple>
 #include <utility>
 
@@ -62,6 +65,16 @@ protected:
 
   // The 32-bit value the precise halves represent, reading the low half as unsigned.
   static double Scalar(const CPU::PGXPValue& v) { return ((v.x < 0.0f) ? (v.x + 65536.0) : v.x) + 65536.0 * v.y; }
+
+  // Halves are often next to the carry and sign boundaries.
+  static u32 RandomValue(XorShift128PlusPlus& rng)
+  {
+    static constexpr u16 halves[] = {0x0000, 0x0001, 0x7FFF, 0x8000, 0x8001, 0xFFFF};
+    const u32 value = static_cast<u32>(rng.Next());
+    const u32 low = rng.NextRange(2) ? halves[rng.NextRange(std::size(halves))] : (value & 0xFFFF);
+    const u32 high = rng.NextRange(2) ? halves[rng.NextRange(std::size(halves))] : (value >> 16);
+    return (high << 16) | low;
+  }
 };
 
 } // namespace
@@ -1146,6 +1159,44 @@ TEST_F(PGXPTest, ADDIIgnoresInvalidLowHalf)
   EXPECT_NEAR(Get(R_V1).y, 101.25, TOLERANCE);
 }
 
+TEST_F(PGXPTest, ArithmeticOnNativeValuesGivesNativeResult)
+{
+  const auto set_operand = [](u32 reg, u32 value, bool valid) {
+    if (valid)
+      Set(reg, value, static_cast<s16>(value), static_cast<s16>(value >> 16), VALID_XY);
+    else
+      Set(reg, value, 777.25f, -12345.5f, 0);
+  };
+  const auto check_result = [](u32 expected) {
+    const CPU::PGXPValue& result = Get(R_A0);
+    EXPECT_EQ(result.value, expected);
+    EXPECT_EQ(result.GetValidX(expected), static_cast<float>(static_cast<s16>(expected)));
+    EXPECT_EQ(result.GetValidY(expected), static_cast<float>(static_cast<s16>(expected >> 16)));
+    EXPECT_FALSE(result.flags & VALID_Z);
+  };
+
+  XorShift128PlusPlus rng(1);
+  for (u32 i = 0; i < 10000; i++)
+  {
+    const u32 rs = RandomValue(rng);
+    const u32 rt = RandomValue(rng);
+    const bool rs_valid = (rng.NextRange(2) != 0);
+    const bool rt_valid = (rng.NextRange(2) != 0);
+    SCOPED_TRACE(testing::Message() << std::hex << rs << " valid " << rs_valid << ", " << rt << " valid " << rt_valid);
+    set_operand(R_V0, rs, rs_valid);
+    set_operand(R_V1, rt, rt_valid);
+
+    CPU::PGXP::CPU_ADD(R(R_V0, R_V1, R_A0), rs, rt);
+    check_result(rs + rt);
+
+    CPU::PGXP::CPU_SUB(R(R_V0, R_V1, R_A0), rs, rt);
+    check_result(rs - rt);
+
+    CPU::PGXP::CPU_ADDI(I(R_V0, R_A0, rt & 0xFFFF), rs);
+    check_result(rs + static_cast<u32>(static_cast<s32>(static_cast<s16>(rt))));
+  }
+}
+
 //////////////////////////////////////////////////////////////////////////
 // Shift matrices
 //////////////////////////////////////////////////////////////////////////
@@ -1247,6 +1298,57 @@ TEST_F(PGXPTest, ShiftResultDoesNotDependOnAliasing)
         }
       }
     }
+  }
+}
+
+TEST_F(PGXPTest, ShiftOfInvalidValueOnlyTracksFlags)
+{
+  const auto check_invalid = [](u32 expected, u32 bitfield) {
+    EXPECT_EQ(Get(R_V1).value, expected);
+    EXPECT_EQ(Get(R_V1).flags & (VALID_ALL | BITFIELD), bitfield);
+  };
+
+  XorShift128PlusPlus rng(1);
+  for (u32 i = 0; i < 10000; i++)
+  {
+    const u32 value = RandomValue(rng);
+    const u32 sh = static_cast<u32>(rng.NextRange(32));
+    const u32 bitfield = rng.NextRange(2) ? BITFIELD : 0;
+    SCOPED_TRACE(testing::Message() << std::hex << value << std::dec << " by " << sh << " bitfield " << bitfield);
+    Set(R_V0, value, 777.25f, -12345.5f, bitfield);
+
+    // Set when significant bits are shifted out.
+    const u32 left = value << sh;
+    const bool shifted_out = ((static_cast<s32>(left) >> sh) != static_cast<s32>(value));
+    const u32 left_bitfield = (sh >= 16) ? bitfield : (shifted_out ? BITFIELD : 0);
+    CPU::PGXP::CPU_SLL(R(0, R_V0, R_V1, sh), value);
+    check_invalid(left, left_bitfield);
+    CPU::PGXP::CPU_SLLV(R(R_A0, R_V0, R_V1), sh, value);
+    check_invalid(left, left_bitfield);
+
+    // Cleared when only the upper half is left.
+    const u32 right = value >> sh;
+    const u32 right_signed = static_cast<u32>(static_cast<s32>(value) >> sh);
+    const u32 right_bitfield = (sh >= 16) ? 0 : bitfield;
+    CPU::PGXP::CPU_SRL(R(0, R_V0, R_V1, sh), value);
+    check_invalid(right, right_bitfield);
+    CPU::PGXP::CPU_SRLV(R(R_A0, R_V0, R_V1), sh, value);
+    check_invalid(right, right_bitfield);
+    CPU::PGXP::CPU_SRAV(R(R_A0, R_V0, R_V1), sh, value);
+    check_invalid(right_signed, right_bitfield);
+
+    CPU::PGXP::CPU_SRA(R(0, R_V0, R_V1, sh), value);
+    if (sh == 0 || sh >= 16)
+    {
+      check_invalid(right_signed, right_bitfield);
+      continue;
+    }
+
+    // Rounded to the native result without depth.
+    EXPECT_EQ(Get(R_V1).value, right_signed);
+    EXPECT_EQ(Get(R_V1).flags, VALID_XY | VALID_TAINTED_Z);
+    EXPECT_EQ(Get(R_V1).x, static_cast<float>(static_cast<s16>(right_signed)));
+    EXPECT_EQ(Get(R_V1).y, static_cast<float>(static_cast<s16>(right_signed >> 16)));
   }
 }
 
