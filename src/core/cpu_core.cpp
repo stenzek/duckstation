@@ -44,6 +44,7 @@ enum class ExecutionBreakType
 
 static constexpr u32 INVALID_BREAKPOINT_PC = UINT32_C(0xFFFFFFFF);
 static constexpr u32 EXECUTION_BREAKPOINT_BITMAP_BITS = 4096;
+static constexpr u32 EXECUTION_BREAKPOINT_BITMAP_SHIFT = 2; // One bit per instruction.
 
 static void UpdateLoadDelay();
 template<bool debug>
@@ -70,7 +71,7 @@ static bool Cop0DataBreakpointCheck(VirtualMemoryAddress address);
 static BreakpointList& GetBreakpointList(BreakpointType type);
 static bool CheckBreakpointList(BreakpointType type, VirtualMemoryAddress address);
 static u32 GetExecutionBreakpointBitmapIndex(VirtualMemoryAddress address);
-static void UpdateExecutionBreakpointBitmap();
+static void UpdateExecutionBreakpointBitmap(bool has_cop0_breakpoint);
 static void ExecutionBreakpointCheck(u32 pc);
 template<MemoryAccessType type>
 static void MemoryBreakpointCheck(VirtualMemoryAddress address);
@@ -126,7 +127,8 @@ struct Locals
   bool log_file_opened = false;
   bool trace_to_log = false;
 
-  // Indexed by the low bits of the instruction address, so the breakpoint list only has to be searched when it's set.
+  // Indexed by the low bits of the instruction address. Breakpoints, COP0 breakpoints and tracing only have to be
+  // checked for instructions which have their bit set.
   BitSet<EXECUTION_BREAKPOINT_BITMAP_BITS> execution_breakpoint_bitmap;
 
   fastjmp_buf exit_jmp_buf;
@@ -2349,8 +2351,6 @@ CPUExecutionMode CPU::GetCurrentExecutionMode()
 
 bool CPU::UpdateDebugDispatcherFlag()
 {
-  UpdateExecutionBreakpointBitmap();
-
   // The code cache checks execution breakpoints in InterpretUncachedBlock(), everything else needs the interpreter.
   const bool using_code_cache = (g_settings.cpu_execution_mode != CPUExecutionMode::Interpreter);
   const bool has_any_breakpoints =
@@ -2363,6 +2363,8 @@ bool CPU::UpdateDebugDispatcherFlag()
   const bool has_cop0_data_breakpoint =
     cop0_breakpoints_enabled && dcic.data_access_breakpoint && (dcic.break_on_data_read || dcic.break_on_data_write);
   const bool has_cop0_breakpoints = has_cop0_data_breakpoint || (has_cop0_execution_breakpoint && !using_code_cache);
+
+  UpdateExecutionBreakpointBitmap(has_cop0_execution_breakpoint);
 
   if (using_code_cache)
     CodeCache::SetCop0Breakpoint(g_state.cop0_regs.BPC, has_cop0_execution_breakpoint ? g_state.cop0_regs.BPCM : 0);
@@ -2804,24 +2806,35 @@ ALWAYS_INLINE_RELEASE bool CPU::CheckBreakpointList(BreakpointType type, Virtual
 
 ALWAYS_INLINE u32 CPU::GetExecutionBreakpointBitmapIndex(VirtualMemoryAddress address)
 {
-  return (address / sizeof(Instruction)) % EXECUTION_BREAKPOINT_BITMAP_BITS;
+  return (address >> EXECUTION_BREAKPOINT_BITMAP_SHIFT) % EXECUTION_BREAKPOINT_BITMAP_BITS;
 }
 
-void CPU::UpdateExecutionBreakpointBitmap()
+void CPU::UpdateExecutionBreakpointBitmap(bool has_cop0_breakpoint)
 {
+  // Every instruction is logged when tracing.
+  if (s_locals.trace_to_log)
+  {
+    s_locals.execution_breakpoint_bitmap.set();
+    return;
+  }
+
   s_locals.execution_breakpoint_bitmap.reset();
   for (const Breakpoint& bp : GetBreakpointList(BreakpointType::Execute))
   {
     if (bp.enabled)
       s_locals.execution_breakpoint_bitmap.set(GetExecutionBreakpointBitmapIndex(bp.address));
   }
+
+  if (has_cop0_breakpoint)
+  {
+    ForEachBreakpointIndex(g_state.cop0_regs.BPC, g_state.cop0_regs.BPCM, EXECUTION_BREAKPOINT_BITMAP_SHIFT,
+                           EXECUTION_BREAKPOINT_BITMAP_BITS,
+                           [](u32 index) { s_locals.execution_breakpoint_bitmap.set(index); });
+  }
 }
 
 ALWAYS_INLINE_RELEASE void CPU::ExecutionBreakpointCheck(u32 pc)
 {
-  if (!s_locals.execution_breakpoint_bitmap.test(GetExecutionBreakpointBitmapIndex(pc))) [[likely]]
-    return;
-
   if (pc == s_locals.last_breakpoint_check_pc) [[unlikely]]
   {
     // we don't want to trigger the same breakpoint which just paused us repeatedly.
@@ -2889,8 +2902,13 @@ template<PGXPMode pgxp_mode, bool debug>
   {
     do
     {
+      [[maybe_unused]] bool check_breakpoints;
       if constexpr (debug)
-        ExecutionBreakpointCheck(g_state.pc);
+      {
+        check_breakpoints = s_locals.execution_breakpoint_bitmap.test(GetExecutionBreakpointBitmapIndex(g_state.pc));
+        if (check_breakpoints) [[unlikely]]
+          ExecutionBreakpointCheck(g_state.pc);
+      }
 
       g_state.pending_ticks++;
 
@@ -2904,22 +2922,22 @@ template<PGXPMode pgxp_mode, bool debug>
 
       if constexpr (debug)
       {
-        if (Cop0ExecutionBreakpointCheck(g_state.current_instruction_pc))
-          continue;
+        if (check_breakpoints) [[unlikely]]
+        {
+          if (Cop0ExecutionBreakpointCheck(g_state.current_instruction_pc))
+            continue;
+
+          if (s_locals.trace_to_log)
+            LogInstruction(g_state.current_instruction.bits, g_state.current_instruction_pc, true);
+        }
       }
 
       // fetch the next instruction - even if this fails, it'll still refetch on the flush so we can continue
       if (!FetchInstruction<debug>()) [[unlikely]]
         continue;
 
-      // trace functionality
       if constexpr (debug)
-      {
-        if (s_locals.trace_to_log) [[unlikely]]
-          LogInstruction(g_state.current_instruction.bits, g_state.current_instruction_pc, true);
-
         CheckInstructionHooks();
-      }
 
 #if 0 // GTE flag test debugging
       if (g_state.m_current_instruction_pc == 0x8002cdf4)
@@ -3081,8 +3099,11 @@ void CPU::CodeCache::InterpretUncachedBlock()
     (!GetBreakpointList(BreakpointType::Execute).empty() || (dcic.debug_enable && dcic.execution_breakpoint_enable));
   for (;;)
   {
-    if (has_breakpoints) [[unlikely]]
+    if (has_breakpoints && s_locals.execution_breakpoint_bitmap.test(GetExecutionBreakpointBitmapIndex(g_state.pc)))
+      [[unlikely]]
+    {
       ExecutionBreakpointCheck(g_state.pc);
+    }
 
     g_state.pending_ticks++;
 

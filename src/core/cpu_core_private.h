@@ -84,6 +84,23 @@ ALWAYS_INLINE bool CompareICacheTag(VirtualMemoryAddress address)
   return ((g_state.icache_tags[line] & GetICacheTagMaskForAddress(address)) == GetICacheTagForAddress(address));
 }
 
+/// Calls func with each index that an address matching the breakpoint can have, where the index of an address is
+/// (address >> shift) % count. Breakpoint masks can have gaps, so the indices aren't necessarily contiguous.
+template<typename F>
+ALWAYS_INLINE void ForEachBreakpointIndex(VirtualMemoryAddress address, u32 mask, u32 shift, u32 count, const F& func)
+{
+  const u32 first_index = ((address & mask) >> shift) % count;
+  const u32 ignored_bits = (~mask >> shift) % count;
+  u32 index_bits = 0;
+  do
+  {
+    func(first_index | index_bits);
+
+    // Next combination of the bits which aren't in the mask, goes back to zero after the last one.
+    index_bits = (index_bits - ignored_bits) & ignored_bits;
+  } while (index_bits != 0);
+}
+
 TickCount GetInstructionReadTicks(VirtualMemoryAddress address);
 TickCount GetICacheFillTicks(VirtualMemoryAddress address);
 template<bool debug>

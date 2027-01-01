@@ -1177,10 +1177,12 @@ TEST_P(CPUCop0Breakpoints, ExecutionMatchesBeforeFetchFaults)
 
 TEST_P(CPUCop0Breakpoints, ExecutionBreakpointsMatchExpansionCode)
 {
-  for (const u32 address : {0x1F000000u, 0x9F000000u, 0xBF000000u})
+  // Not the first address which matches the masks with ignored bits.
+  for (const u32 address : {0x1F000010u, 0x9F000010u, 0xBF000010u})
   {
     for (const auto& [bpc, mask, trap] :
          {std::tuple(address, 0xFFFFFFFFu, false), std::tuple(address, 0xFFFFFFFFu, true),
+          std::tuple(address + 0x10u, 0xFFFFFF0Fu, true) /* Gap in the mask. */,
           std::tuple(0x1F00E728u, 0x1FFC0000u, true) /* Crash Bash's libcrypt check, the low bits are its key. */})
     {
       SCOPED_TRACE(::testing::Message() << "address=" << std::hex << address << " mask=" << mask << " trap=" << trap);

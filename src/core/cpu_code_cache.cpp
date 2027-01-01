@@ -821,20 +821,11 @@ void CPU::CodeCache::UpdateBlocksWithBreakpoint(VirtualMemoryAddress address, u3
   if (g_settings.cpu_execution_mode == CPUExecutionMode::Interpreter)
     return;
 
-  // Tables can match with any combination of the upper bits which aren't in the mask.
-  const u32 first_table = (address & mask) >> LUT_TABLE_SHIFT;
-  const u32 ignored_bits = ~mask >> LUT_TABLE_SHIFT;
-  u32 table_bits = 0;
-  do
-  {
+  ForEachBreakpointIndex(address, mask, LUT_TABLE_SHIFT, LUT_TABLE_COUNT, [](u32 table) {
     // Blocks which start in the previous table can run into this one. Assumes that they're never longer than a table.
-    const u32 table = first_table | table_bits;
     UpdateBlockDispatchInTable(table);
     UpdateBlockDispatchInTable((table - 1) % LUT_TABLE_COUNT);
-
-    // Next combination, goes back to zero after the last one.
-    table_bits = (table_bits - ignored_bits) & ignored_bits;
-  } while (table_bits != 0);
+  });
 
   JITWriteProtect(true);
 }
