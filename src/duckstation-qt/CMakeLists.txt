@@ -76,6 +76,9 @@ set(SRCS
   coverdownloadwindow.cpp
   coverdownloadwindow.h
   coverdownloadwindow.ui
+  coverimagedialog.cpp
+  coverimagedialog.h
+  coverimagedialog.ui
   debuggeraddbreakpointdialog.ui
   debuggercodeview.cpp
   debuggercodeview.h

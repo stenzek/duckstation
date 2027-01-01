@@ -7,6 +7,7 @@
 #include "autoupdaterdialog.h"
 #include "controllersettingswindow.h"
 #include "coverdownloadwindow.h"
+#include "coverimagedialog.h"
 #include "debuggerwindow.h"
 #include "displaywidget.h"
 #include "gamelistsettingswidget.h"
@@ -1807,12 +1808,8 @@ void MainWindow::onGameListEntryContextMenuRequested(const QPoint& point)
         });
       }
 
-      menu->addAction(QIcon(u":/icons/monochrome/svg/image-fill.svg"_s), tr("Set Cover Image..."), [this, qpath]() {
-        const auto lock = GameList::GetLock();
-        const GameList::Entry* entry = GameList::GetEntryForPath(qpath.toStdString());
-        if (entry)
-          setGameListEntryCoverImage(entry);
-      });
+      menu->addAction(QIcon(u":/icons/monochrome/svg/image-fill.svg"_s), tr("Change Cover Image..."),
+                      [this, qpath]() { openCoverImageDialog(qpath); });
 
       menu->addSeparator();
 
@@ -1871,14 +1868,8 @@ void MainWindow::onGameListEntryContextMenuRequested(const QPoint& point)
                           SettingsWindow::openGamePropertiesDialog(first_disc);
                       });
 
-      menu->addAction(QIcon(u":/icons/monochrome/svg/image-fill.svg"_s), tr("Set Cover Image..."), [this, qpath]() {
-        const auto lock = GameList::GetLock();
-        const GameList::Entry* entry = GameList::GetEntryForPath(qpath.toStdString());
-        if (!entry)
-          return;
-
-        setGameListEntryCoverImage(entry);
-      });
+      menu->addAction(QIcon(u":/icons/monochrome/svg/image-fill.svg"_s), tr("Change Cover Image..."),
+                      [this, qpath]() { openCoverImageDialog(qpath); });
 
       menu->addSeparator();
 
@@ -1954,56 +1945,19 @@ void MainWindow::onGameListEntryContextMenuRequested(const QPoint& point)
   menu->popup(point);
 }
 
-void MainWindow::setGameListEntryCoverImage(const GameList::Entry* entry)
+void MainWindow::openCoverImageDialog(const QString& path)
 {
-  const QString filename =
-    QDir::toNativeSeparators(QFileDialog::getOpenFileName(this, tr("Select Cover Image"), QString(), tr(IMAGE_FILTER)));
-  if (filename.isEmpty())
+  const auto lock = GameList::GetLock();
+  const GameList::Entry* entry = GameList::GetEntryForPath(path.toStdString());
+  if (!entry)
     return;
 
-  const QString old_filename = QString::fromStdString(GameList::GetCoverImagePathForEntry(entry));
-  const QString new_filename =
-    QString::fromStdString(GameList::GetNewCoverImagePathForEntry(entry, filename.toUtf8().constData(), false));
-  if (new_filename.isEmpty())
-    return;
-
-  if (!old_filename.isEmpty())
-  {
-    if (QFileInfo(old_filename) == QFileInfo(filename))
-    {
-      QtUtils::AsyncMessageBox(this, QMessageBox::Critical, tr("Copy Error"),
-                               tr("You must select a different file to the current cover image."));
-      return;
-    }
-
-    if (QtUtils::MessageBoxQuestion(this, tr("Cover Already Exists"),
-                                    tr("A cover image for this game already exists, do you wish to replace it?"),
-                                    QMessageBox::Yes | QMessageBox::No) != QMessageBox::Yes)
-    {
-      return;
-    }
-  }
-
-  if (QFile::exists(new_filename) && !QFile::remove(new_filename))
-  {
-    QtUtils::AsyncMessageBox(this, QMessageBox::Critical, tr("Copy Error"),
-                             tr("Failed to remove existing cover '%1'").arg(new_filename));
-    return;
-  }
-  if (!QFile::copy(filename, new_filename))
-  {
-    QtUtils::AsyncMessageBox(this, QMessageBox::Critical, tr("Copy Error"),
-                             tr("Failed to copy '%1' to '%2'").arg(filename, new_filename));
-    return;
-  }
-  if (!old_filename.isEmpty() && old_filename != new_filename && !QFile::remove(old_filename))
-  {
-    QtUtils::AsyncMessageBox(this, QMessageBox::Critical, tr("Copy Error"),
-                             tr("Failed to remove '%1'").arg(old_filename));
-    return;
-  }
-
-  m_game_list_widget->getModel()->invalidateColumnForPath(entry->path, GameListModel::Column_Cover);
+  GameListModel* const model = m_game_list_widget->getModel();
+  CoverImageDialog* const dlg = new CoverImageDialog(entry, model->getShowLocalizedTitles(), this);
+  dlg->setAttribute(Qt::WA_DeleteOnClose);
+  connect(dlg, &CoverImageDialog::coverChanged, model,
+          [model, path = entry->path]() { model->invalidateColumnForPath(path, GameListModel::Column_Cover); });
+  dlg->open();
 }
 
 void MainWindow::clearGameListEntryPlayTime(const GameList::Entry* entry)

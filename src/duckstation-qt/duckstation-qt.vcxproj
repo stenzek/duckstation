@@ -21,6 +21,7 @@
     <ClCompile Include="controllerglobalsettingswidget.cpp" />
     <ClCompile Include="controllersettingswindow.cpp" />
     <ClCompile Include="coverdownloadwindow.cpp" />
+    <ClCompile Include="coverimagedialog.cpp" />
     <ClCompile Include="debuggercodeview.cpp" />
     <ClCompile Include="debuggingsettingswidget.cpp" />
     <ClCompile Include="emulationsettingswidget.cpp" />
@@ -87,6 +88,7 @@
     <QtMoc Include="audiosettingswidget.h" />
     <QtMoc Include="biossettingswidget.h" />
     <QtMoc Include="coverdownloadwindow.h" />
+    <QtMoc Include="coverimagedialog.h" />
     <QtMoc Include="memorycardsettingswidget.h" />
     <QtMoc Include="memorycardeditorwindow.h" />
     <QtMoc Include="displaywidget.h" />
@@ -247,6 +249,9 @@
       <FileType>Document</FileType>
     </QtUi>
     <QtUi Include="coverdownloadwindow.ui">
+      <FileType>Document</FileType>
+    </QtUi>
+    <QtUi Include="coverimagedialog.ui">
       <FileType>Document</FileType>
     </QtUi>
   </ItemGroup>
