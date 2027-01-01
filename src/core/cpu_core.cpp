@@ -564,7 +564,8 @@ ALWAYS_INLINE_RELEASE void CPU::WriteRegDelayed(Reg rd, u32 value)
   g_state.next_load_delay_value = value;
 }
 
-ALWAYS_INLINE_RELEASE bool CPU::Cop0ExecutionBreakpointCheck(u32 pc, bool fetch_fault)
+// Not inlined, otherwise FetchInstruction() gets too large to be inlined in the debug dispatcher.
+NEVER_INLINE bool CPU::Cop0ExecutionBreakpointCheck(u32 pc, bool fetch_fault)
 {
   if (!g_state.cop0_regs.dcic.ExecutionBreakpointsEnabled((pc & 0x80000000u) == 0))
     return false;
