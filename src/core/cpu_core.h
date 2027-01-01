@@ -1,5 +1,5 @@
-// SPDX-FileCopyrightText: 2019-2025 Connor McLaughlin <stenzek@gmail.com>
-// SPDX-License-Identifier: CC-BY-NC-ND-4.0
+// SPDX-FileCopyrightText: 2019-2027 Connor McLaughlin <stenzek@gmail.com>
+// SPDX-License-Identifier: PolyForm-Strict-1.0.0
 
 #pragma once
 
@@ -8,6 +8,7 @@
 #include "types.h"
 
 #include "common/bitfield.h"
+#include "common/bitset.h"
 
 #include <array>
 #include <optional>
@@ -128,6 +129,10 @@ struct State
   PGXPValue pgxp_gpr[static_cast<u8>(Reg::count)] = {};
   PGXPValue pgxp_cop0[32] = {};
   PGXPValue pgxp_gte[64] = {};
+
+  // Words which may have a read or write breakpoint, see GetWatchpointBitmapIndex().
+  static constexpr u32 WATCHPOINT_BITMAP_BITS = 4096;
+  BitSet<WATCHPOINT_BITMAP_BITS> watchpoint_bitmap = {};
 
   static constexpr u32 GPRRegisterOffset(u32 index) { return OFFSETOF(State, regs.r) + (sizeof(u32) * index); }
   static constexpr u32 GTERegisterOffset(u32 index) { return OFFSETOF(State, gte_regs.r32) + (sizeof(u32) * index); }

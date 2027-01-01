@@ -1,5 +1,5 @@
-// SPDX-FileCopyrightText: 2019-2025 Connor McLaughlin <stenzek@gmail.com>
-// SPDX-License-Identifier: CC-BY-NC-ND-4.0
+// SPDX-FileCopyrightText: 2019-2027 Connor McLaughlin <stenzek@gmail.com>
+// SPDX-License-Identifier: PolyForm-Strict-1.0.0
 
 #pragma once
 
@@ -99,6 +99,12 @@ ALWAYS_INLINE void ForEachBreakpointIndex(VirtualMemoryAddress address, u32 mask
     // Next combination of the bits which aren't in the mask, goes back to zero after the last one.
     index_bits = (index_bits - ignored_bits) & ignored_bits;
   } while (index_bits != 0);
+}
+
+/// Returns the bit in State::watchpoint_bitmap for an address. There is one bit per word, and mirrors share a bit.
+ALWAYS_INLINE constexpr u32 GetWatchpointBitmapIndex(VirtualMemoryAddress address)
+{
+  return (address >> 2) % State::WATCHPOINT_BITMAP_BITS;
 }
 
 TickCount GetInstructionReadTicks(VirtualMemoryAddress address);

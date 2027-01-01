@@ -72,6 +72,7 @@ static BreakpointList& GetBreakpointList(BreakpointType type);
 static bool CheckBreakpointList(BreakpointType type, VirtualMemoryAddress address);
 static u32 GetExecutionBreakpointBitmapIndex(VirtualMemoryAddress address);
 static void UpdateExecutionBreakpointBitmap(bool has_cop0_breakpoint);
+static void UpdateWatchpointBitmap();
 static void ExecutionBreakpointCheck(u32 pc);
 template<MemoryAccessType type>
 static void MemoryBreakpointCheck(VirtualMemoryAddress address);
@@ -2366,6 +2367,7 @@ bool CPU::UpdateDebugDispatcherFlag()
   const bool has_cop0_breakpoints = has_cop0_data_breakpoint || (has_cop0_execution_breakpoint && !using_code_cache);
 
   UpdateExecutionBreakpointBitmap(has_cop0_execution_breakpoint);
+  UpdateWatchpointBitmap();
 
   if (using_code_cache)
     CodeCache::SetCop0Breakpoint(g_state.cop0_regs.BPC, has_cop0_execution_breakpoint ? g_state.cop0_regs.BPCM : 0);
@@ -2843,6 +2845,19 @@ void CPU::UpdateExecutionBreakpointBitmap(bool has_cop0_breakpoint)
     s_locals.execution_breakpoint_bitmap.set(GetExecutionBreakpointBitmapIndex(System::GetGameEntryPC()));
 }
 
+void CPU::UpdateWatchpointBitmap()
+{
+  g_state.watchpoint_bitmap.reset();
+  for (const BreakpointType type : {BreakpointType::Read, BreakpointType::Write})
+  {
+    for (const Breakpoint& bp : GetBreakpointList(type))
+    {
+      if (bp.enabled)
+        g_state.watchpoint_bitmap.set(GetWatchpointBitmapIndex(bp.address));
+    }
+  }
+}
+
 ALWAYS_INLINE_RELEASE void CPU::ExecutionBreakpointCheck(u32 pc)
 {
   if (pc == s_locals.last_breakpoint_check_pc) [[unlikely]]
@@ -2875,10 +2890,10 @@ ALWAYS_INLINE_RELEASE void CPU::ExecutionBreakpointCheck(u32 pc)
 template<MemoryAccessType type>
 ALWAYS_INLINE_RELEASE void CPU::MemoryBreakpointCheck(VirtualMemoryAddress address)
 {
-  const BreakpointType bptype = (type == MemoryAccessType::Read) ? BreakpointType::Read : BreakpointType::Write;
-  if (GetBreakpointList(bptype).empty()) [[likely]]
+  if (!g_state.watchpoint_bitmap.test(GetWatchpointBitmapIndex(address))) [[likely]]
     return;
 
+  const BreakpointType bptype = (type == MemoryAccessType::Read) ? BreakpointType::Read : BreakpointType::Write;
   if (CheckBreakpointList(bptype, address)) [[unlikely]]
     s_locals.break_type = ExecutionBreakType::Breakpoint;
 }
