@@ -1536,6 +1536,12 @@ bool GameDatabase::SaveToCache()
     return false;
   }
 
+  if (!FileSystem::CommitAtomicRenamedFile(file, &error))
+  {
+    ERROR_LOG("Failed to write cache file: {}", error.GetDescription());
+    return false;
+  }
+
   return true;
 }
 
