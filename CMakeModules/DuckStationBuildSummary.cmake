@@ -73,6 +73,11 @@ if(DISABLE_SIMD)
                   "option is only intended for testing the scalar fallback code paths.")
 endif()
 
+if(SIMULATE_ARM64_RECOMPILER OR SIMULATE_RISCV64_RECOMPILER)
+  message(WARNING "The CPU recompiler is being simulated, which will result in SIGNIFICANTLY reduced performance. "
+                  "This option is only intended for testing the recompiler for other architectures.")
+endif()
+
 if(DISABLE_PCH)
   message(WARNING "Precompiled headers are disabled, which will significantly increase build times. This "
                   "option is only intended for checking that sources include what they use.")

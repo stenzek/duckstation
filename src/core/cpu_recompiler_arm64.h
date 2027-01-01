@@ -7,7 +7,7 @@
 
 #include <memory>
 
-#ifdef CPU_ARCH_ARM64
+#ifdef RECOMPILER_ARCH_ARM64
 
 #include "vixl/aarch64/assembler-aarch64.h"
 
@@ -173,4 +173,4 @@ private:
 
 } // namespace CPU
 
-#endif // CPU_ARCH_ARM64
+#endif // RECOMPILER_ARCH_ARM64

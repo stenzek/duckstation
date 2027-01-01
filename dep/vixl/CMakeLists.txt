@@ -27,7 +27,7 @@ target_compile_definitions(vixl PUBLIC
   VIXL_CODE_BUFFER_MALLOC
 )
 
-if(CPU_ARCH_ARM32)
+if(RECOMPILER_ARCH_ARM32)
   target_sources(vixl PRIVATE
     include/vixl/aarch32/assembler-aarch32.h
     include/vixl/aarch32/constants-aarch32.h
@@ -52,7 +52,7 @@ if(CPU_ARCH_ARM32)
   )
 endif()
 
-if(CPU_ARCH_ARM64)
+if(RECOMPILER_ARCH_ARM64)
   target_sources(vixl PRIVATE
     include/vixl/aarch64/abi-aarch64.h
     include/vixl/aarch64/assembler-aarch64.h
@@ -89,6 +89,17 @@ if(CPU_ARCH_ARM64)
   )
   target_compile_definitions(vixl PUBLIC
     VIXL_INCLUDE_TARGET_A64
+  )
+endif()
+
+if(SIMULATE_ARM64_RECOMPILER)
+  target_sources(vixl PRIVATE
+    src/aarch64/debugger-aarch64.cc
+    src/aarch64/simulator-aarch64.cc
+  )
+  target_compile_definitions(vixl PUBLIC
+    VIXL_DEBUG
+    VIXL_INCLUDE_SIMULATOR_AARCH64
   )
 endif()
 

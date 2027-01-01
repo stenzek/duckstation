@@ -17,7 +17,7 @@
 
 #include <limits>
 
-#ifdef CPU_ARCH_X64
+#ifdef RECOMPILER_ARCH_X64
 
 #ifdef ENABLE_HOST_DISASSEMBLY
 #include "Zycore/Format.h"
@@ -2867,4 +2867,4 @@ u32 CPU::Recompiler::CompileLoadStoreThunk(void* thunk_code, u32 thunk_space, vo
   return static_cast<u32>(cg->getSize());
 }
 
-#endif // CPU_ARCH_X64
+#endif // RECOMPILER_ARCH_X64

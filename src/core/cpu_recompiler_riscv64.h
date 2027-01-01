@@ -7,7 +7,7 @@
 
 #include <memory>
 
-#ifdef CPU_ARCH_RISCV64
+#ifdef RECOMPILER_ARCH_RISCV64
 
 #include "biscuit/assembler.hpp"
 
@@ -180,4 +180,4 @@ private:
 
 } // namespace CPU
 
-#endif // CPU_ARCH_RISCV64
+#endif // RECOMPILER_ARCH_RISCV64

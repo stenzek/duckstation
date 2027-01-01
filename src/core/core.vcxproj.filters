@@ -54,6 +54,7 @@
     <ClCompile Include="cpu_recompiler_arm64.cpp" />
     <ClCompile Include="cpu_recompiler_riscv64.cpp" />
     <ClCompile Include="cpu_recompiler_arm32.cpp" />
+    <ClCompile Include="cpu_recompiler_simulator.cpp" />
     <ClCompile Include="justifier.cpp" />
     <ClCompile Include="lightgun_controller.cpp" />
     <ClCompile Include="gdb_server.cpp" />
@@ -142,6 +143,7 @@
     <ClInclude Include="cpu_recompiler_arm64.h" />
     <ClInclude Include="cpu_recompiler_riscv64.h" />
     <ClInclude Include="cpu_recompiler_arm32.h" />
+    <ClInclude Include="cpu_recompiler_simulator.h" />
     <ClInclude Include="achievements_private.h" />
     <ClInclude Include="justifier.h" />
     <ClInclude Include="lightgun_controller.h" />

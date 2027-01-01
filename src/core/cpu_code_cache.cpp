@@ -33,6 +33,10 @@ LOG_CHANNEL(CodeCache);
 #include "cpu_recompiler.h"
 #endif
 
+#ifdef ENABLE_RECOMPILER_SIMULATOR
+#include "cpu_recompiler_simulator.h"
+#endif
+
 #include <atomic>
 #include <map>
 #include <unordered_map>
@@ -319,8 +323,13 @@ void CPU::CodeCache::Execute()
 {
   if (IsUsingRecompiler())
   {
+#ifdef ENABLE_RECOMPILER_SIMULATOR
+    RecompilerSimulator::Execute(reinterpret_cast<const void*>(g_recompiler_functions.enter_recompiler),
+                                 s_locals.code_buffer_ptr, s_locals.code_buffer_ptr + RECOMPILER_CODE_CACHE_SIZE);
+#else
     g_recompiler_functions.enter_recompiler();
     UnreachableCode();
+#endif
   }
   else
   {
@@ -986,12 +995,26 @@ PageFaultHandler::HandlerResult PageFaultHandler::HandlePageFault(void* exceptio
     return HandlerResult::ContinueExecution;
   }
 
+#ifdef ENABLE_RECOMPILER_SIMULATOR
+  // The host PC is inside the simulator, so use the simulated PC instead.
+  void* const simulator_pc = CPU::RecompilerSimulator::GetExecutingPC();
+  if (simulator_pc)
+    exception_pc = simulator_pc;
+#endif
+
   // Fastmem exceptions should only occur within JIT code. Must also be on the core thread.
   // If we're not, get out of here because it's probably a crash.
   const HandlerResult ret = IsInCodeBuffer(exception_pc) ?
                               HandleFastmemException(exception_pc, fault_address, is_write) :
                               HandlerResult::ExecuteNextHandler;
   s_locals.in_page_fault_handler.clear(std::memory_order_relaxed);
+
+#ifdef ENABLE_RECOMPILER_SIMULATOR
+  // The simulator already fetched the instruction, returning would repeat the same access instead of the new code.
+  if (simulator_pc && ret == HandlerResult::ContinueExecution)
+    CPU::RecompilerSimulator::RestartInstruction();
+#endif
+
   return ret;
 }
 

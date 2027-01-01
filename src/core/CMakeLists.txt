@@ -162,6 +162,10 @@ set(RECOMPILER_SRCS
   cpu_recompiler.cpp
   cpu_recompiler.h
 )
+set(RECOMPILER_SIMULATOR_SRCS
+  cpu_recompiler_simulator.cpp
+  cpu_recompiler_simulator.h
+)
 
 target_precompile_headers(core PRIVATE "pch.h")
 
@@ -186,7 +190,8 @@ if(CPU_ARCH_X64)
       set_source_files_properties(gpu_sw_rasterizer_avx2.cpp PROPERTIES COMPILE_OPTIONS "-mavx2")
     endif()
   endif()
-
+endif()
+if(RECOMPILER_ARCH_X64)
   target_compile_definitions(core PUBLIC "ENABLE_RECOMPILER=1" "ENABLE_MMAP_FASTMEM=1")
   target_sources(core PRIVATE
     ${RECOMPILER_SRCS}
@@ -199,7 +204,7 @@ if(CPU_ARCH_X64)
   endif()
   message(STATUS "Building x64 recompiler.")
 endif()
-if(CPU_ARCH_ARM32)
+if(RECOMPILER_ARCH_ARM32)
   target_compile_definitions(core PUBLIC "ENABLE_RECOMPILER=1")
   target_sources(core PRIVATE
     ${RECOMPILER_SRCS}
@@ -209,7 +214,7 @@ if(CPU_ARCH_ARM32)
   target_link_libraries(core PRIVATE vixl)
   message(STATUS "Building ARM32 recompiler.")
 endif()
-if(CPU_ARCH_ARM64)
+if(RECOMPILER_ARCH_ARM64)
   target_compile_definitions(core PUBLIC "ENABLE_RECOMPILER=1" "ENABLE_MMAP_FASTMEM=1")
   target_sources(core PRIVATE
     ${RECOMPILER_SRCS}
@@ -219,7 +224,7 @@ if(CPU_ARCH_ARM64)
   target_link_libraries(core PRIVATE vixl)
   message(STATUS "Building ARM64 recompiler.")
 endif()
-if(CPU_ARCH_RISCV64)
+if(RECOMPILER_ARCH_RISCV64)
   target_compile_definitions(core PUBLIC "ENABLE_RECOMPILER=1" "ENABLE_MMAP_FASTMEM=1")
   target_sources(core PRIVATE
     ${RECOMPILER_SRCS}
@@ -228,6 +233,18 @@ if(CPU_ARCH_RISCV64)
   )
   target_link_libraries(core PRIVATE biscuit::biscuit riscv-disas)
   message(STATUS "Building RISC-V-64 recompiler.")
+endif()
+if(SIMULATE_ARM64_RECOMPILER)
+  target_compile_definitions(core PRIVATE "ENABLE_RECOMPILER_SIMULATOR=1" "RECOMPILER_ARCH_ARM64=1")
+  # Branches can't encode unaligned addresses, which x64 functions can have.
+  target_compile_options(core PRIVATE "-falign-functions=4")
+  target_sources(core PRIVATE ${RECOMPILER_SIMULATOR_SRCS})
+endif()
+if(SIMULATE_RISCV64_RECOMPILER)
+  target_compile_definitions(core PRIVATE "ENABLE_RECOMPILER_SIMULATOR=1" "RECOMPILER_ARCH_RISCV64=1")
+  # Branches can't encode unaligned addresses, which x64 functions can have.
+  target_compile_options(core PRIVATE "-falign-functions=4")
+  target_sources(core PRIVATE ${RECOMPILER_SIMULATOR_SRCS})
 endif()
 
 function(add_core_resources target)

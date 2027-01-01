@@ -16,7 +16,7 @@
 
 #include <limits>
 
-#ifdef CPU_ARCH_ARM64
+#ifdef RECOMPILER_ARCH_ARM64
 
 #include "vixl/aarch64/constants-aarch64.h"
 
@@ -3079,4 +3079,4 @@ u32 CPU::Recompiler::CompileLoadStoreThunk(void* thunk_code, u32 thunk_space, vo
   return static_cast<u32>(armAsm->GetCursorOffset());
 }
 
-#endif // CPU_ARCH_ARM64
+#endif // RECOMPILER_ARCH_ARM64

@@ -17,7 +17,7 @@
 
 #include <limits>
 
-#ifdef CPU_ARCH_RISCV64
+#ifdef RECOMPILER_ARCH_RISCV64
 
 LOG_CHANNEL(Recompiler);
 
@@ -2922,4 +2922,4 @@ u32 CPU::Recompiler::CompileLoadStoreThunk(void* thunk_code, u32 thunk_space, vo
   return static_cast<u32>(rvAsm->GetCodeBuffer().GetSizeInBytes());
 }
 
-#endif // CPU_ARCH_RISCV64
+#endif // RECOMPILER_ARCH_RISCV64

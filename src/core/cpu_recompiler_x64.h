@@ -7,7 +7,7 @@
 
 #include <memory>
 
-#ifdef CPU_ARCH_X64
+#ifdef RECOMPILER_ARCH_X64
 
 // We need to include windows.h before xbyak does..
 #ifdef _WIN32
@@ -156,4 +156,4 @@ private:
 
 } // namespace CPU
 
-#endif // CPU_ARCH_X64
+#endif // RECOMPILER_ARCH_X64

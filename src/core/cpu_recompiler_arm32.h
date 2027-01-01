@@ -7,7 +7,7 @@
 
 #include <memory>
 
-#ifdef CPU_ARCH_ARM32
+#ifdef RECOMPILER_ARCH_ARM32
 
 #include "vixl/aarch32/assembler-aarch32.h"
 #include "vixl/aarch32/operands-aarch32.h"
@@ -172,4 +172,4 @@ private:
 
 } // namespace CPU
 
-#endif // CPU_ARCH_ARM32
+#endif // RECOMPILER_ARCH_ARM32

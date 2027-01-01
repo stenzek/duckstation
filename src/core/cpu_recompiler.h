@@ -13,6 +13,19 @@
 #include <utility>
 #include <vector>
 
+// Architecture which code is generated for. Same as the host, unless the build is using the simulator.
+#ifndef ENABLE_RECOMPILER_SIMULATOR
+#if defined(CPU_ARCH_X64)
+#define RECOMPILER_ARCH_X64 1
+#elif defined(CPU_ARCH_ARM32)
+#define RECOMPILER_ARCH_ARM32 1
+#elif defined(CPU_ARCH_ARM64)
+#define RECOMPILER_ARCH_ARM64 1
+#elif defined(CPU_ARCH_RISCV64)
+#define RECOMPILER_ARCH_RISCV64 1
+#endif
+#endif
+
 namespace CPU {
 
 class NOVTABLE Recompiler
@@ -26,7 +39,7 @@ public:
   static constexpr u32 MAX_WATCHPOINT_HOST_BYTES_PER_INSTRUCTION = 256;
 
   // Arch-specific options
-#if defined(CPU_ARCH_X64)
+#if defined(RECOMPILER_ARCH_X64)
 
   // A reasonable "maximum" number of bytes per instruction.
   // Seems to hover around ~21 bytes without PGXP, and ~26 bytes with.
@@ -43,7 +56,7 @@ public:
   // Align functions to 16 bytes.
   static constexpr u32 FUNCTION_ALIGNMENT = 16;
 
-#elif defined(CPU_ARCH_ARM32)
+#elif defined(RECOMPILER_ARCH_ARM32)
 
   // A reasonable "maximum" number of bytes per instruction.
   // Inline scratchpad accesses are around 52 bytes each, and swl/swr emit two.
@@ -58,7 +71,7 @@ public:
   // Align functions to 4 bytes (word size).
   static constexpr u32 FUNCTION_ALIGNMENT = 16;
 
-#elif defined(CPU_ARCH_ARM64)
+#elif defined(RECOMPILER_ARCH_ARM64)
 
   // A reasonable "maximum" number of bytes per instruction.
   // Seems to hover around ~24 bytes without PGXP, and ~40 bytes with.
@@ -74,7 +87,7 @@ public:
   // Align functions to 16 bytes.
   static constexpr u32 FUNCTION_ALIGNMENT = 16;
 
-#elif defined(CPU_ARCH_RISCV64)
+#elif defined(RECOMPILER_ARCH_RISCV64)
 
   // Number of host registers.
   static constexpr u32 NUM_HOST_REGS = 32;
