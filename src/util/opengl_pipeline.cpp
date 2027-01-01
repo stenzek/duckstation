@@ -196,9 +196,10 @@ bool OpenGLShader::Compile(Error* error)
 std::unique_ptr<GPUShader> OpenGLDevice::CreateShaderFromBinary(GPUShaderStage stage, std::span<const u8> data,
                                                                 Error* error)
 {
-  // Not supported.. except spir-v maybe? but no point really...
-  Error::SetStringView(error, "Not supported.");
-  return {};
+  // GL can't retrieve shader binaries, the cache contains source that was converted from another language.
+  const GPUShaderLanguage language = IsGLES() ? GPUShaderLanguage::GLSLES : GPUShaderLanguage::GLSL;
+  const std::string_view source(reinterpret_cast<const char*>(data.data()), data.size());
+  return CreateShaderFromSource(stage, language, source, "main", nullptr, error);
 }
 
 std::unique_ptr<GPUShader> OpenGLDevice::CreateShaderFromSource(GPUShaderStage stage, GPUShaderLanguage language,
@@ -208,9 +209,18 @@ std::unique_ptr<GPUShader> OpenGLDevice::CreateShaderFromSource(GPUShaderStage s
   const GPUShaderLanguage expected_language = IsGLES() ? GPUShaderLanguage::GLSLES : GPUShaderLanguage::GLSL;
   if (language != expected_language)
   {
-    return TranspileAndCreateShaderFromSource(
+    std::unique_ptr<GPUShader> shader = TranspileAndCreateShaderFromSource(
       stage, language, source, entry_point, expected_language,
-      ShaderGen::GetGLSLVersion(IsGLES() ? RenderAPI::OpenGLES : RenderAPI::OpenGL), out_binary, error);
+      ShaderGen::GetGLSLVersion(IsGLES() ? RenderAPI::OpenGLES : RenderAPI::OpenGL), nullptr, error);
+
+    // Only cache converted source, there's nothing to save for shaders which are already in the native language.
+    if (shader && out_binary)
+    {
+      const std::string& converted_source = static_cast<const OpenGLShader*>(shader.get())->GetSource();
+      out_binary->assign(reinterpret_cast<const u8*>(converted_source.data()), converted_source.size());
+    }
+
+    return shader;
   }
 
   if (std::strcmp(entry_point, "main") != 0)

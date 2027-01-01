@@ -536,7 +536,7 @@ bool OpenGLDevice::CheckFeatures(CreateFlags create_flags)
   m_features.timed_present = false;
   m_features.per_present_vsync = true;
 
-  m_features.shader_cache = false;
+  m_features.shader_cache = true;
   m_features.thread_safe_shader_compile = false;
 
   m_features.dxt_textures =
