@@ -5,6 +5,7 @@
 #include "autoupdaterdialog.h"
 #include "mainwindow.h"
 #include "qtutils.h"
+#include "roundedprogressbar.h"
 #include "settingswindow.h"
 #include "settingwidgetbinder.h"
 
@@ -347,6 +348,11 @@ void InterfaceSettingsWidget::checkForUpdates()
   pdlg->setWindowTitle(m_dialog->windowTitle());
   pdlg->setAttribute(Qt::WA_DeleteOnClose);
   pdlg->setMinimumWidth(400);
+
+  RoundedProgressBar* const progress_bar = new RoundedProgressBar(pdlg);
+  progress_bar->setRange(0, 0);
+  pdlg->setBar(progress_bar);
+
   pdlg->open();
 
   connect(pdlg, &QProgressDialog::canceled, dlg, [pdlg, dlg]() {

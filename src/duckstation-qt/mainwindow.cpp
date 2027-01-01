@@ -22,6 +22,7 @@
 #include "qtprogresscallback.h"
 #include "qtutils.h"
 #include "qtwindowinfo.h"
+#include "roundedprogressbar.h"
 #include "selectdiscdialog.h"
 #include "settingswindow.h"
 #include "settingwidgetbinder.h"
@@ -62,7 +63,6 @@
 #include <QtGui/QWindowStateChangeEvent>
 #include <QtWidgets/QFileDialog>
 #include <QtWidgets/QInputDialog>
-#include <QtWidgets/QProgressBar>
 #include <QtWidgets/QStyleFactory>
 #include <cmath>
 
@@ -2054,7 +2054,7 @@ void MainWindow::setupAdditionalUi()
                                           m_ui.actionGridViewShowTitles, m_ui.actionShowLocalizedTitles);
   m_ui.mainContainer->addWidget(m_game_list_widget);
 
-  m_status_progress_widget = new QProgressBar(m_ui.statusBar);
+  m_status_progress_widget = new RoundedProgressBar(m_ui.statusBar);
   m_status_progress_widget->setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Fixed);
   m_status_progress_widget->setFixedSize(140, 16);
   m_status_progress_widget->setMinimum(0);

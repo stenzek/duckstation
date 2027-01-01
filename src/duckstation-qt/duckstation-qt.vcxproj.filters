@@ -52,6 +52,7 @@
     <ClCompile Include="isobrowserwindow.cpp" />
     <ClCompile Include="debuggercodeview.cpp" />
     <ClCompile Include="togglebutton.cpp" />
+    <ClCompile Include="roundedprogressbar.cpp" />
     <ClCompile Include="memoryeditorwindow.cpp" />
     <ClCompile Include="flowlayout.cpp" />
     <ClCompile Include="iconlabel.cpp" />
@@ -130,6 +131,7 @@
     <QtMoc Include="isobrowserwindow.h" />
     <QtMoc Include="debuggercodeview.h" />
     <QtMoc Include="togglebutton.h" />
+    <QtMoc Include="roundedprogressbar.h" />
     <QtMoc Include="memoryeditorwindow.h" />
     <QtMoc Include="memoryviewwidget.h" />
     <QtMoc Include="osdsettingswidget.h" />

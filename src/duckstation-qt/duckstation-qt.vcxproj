@@ -72,6 +72,7 @@
       </ForcedIncludeFiles>
     </ClCompile>
     <ClCompile Include="togglebutton.cpp" />
+    <ClCompile Include="roundedprogressbar.cpp" />
     <ClCompile Include="vcruntimecheck.cpp" />
     <ClCompile Include="verticalscrollarea.cpp" />
   </ItemGroup>
@@ -80,6 +81,7 @@
     <QtMoc Include="svgwidget.h" />
     <QtMoc Include="svgiconengine.h" />
     <QtMoc Include="togglebutton.h" />
+    <QtMoc Include="roundedprogressbar.h" />
     <QtMoc Include="setupwizarddialog.h" />
     <QtMoc Include="aboutdialog.h" />
     <QtMoc Include="audiosettingswidget.h" />

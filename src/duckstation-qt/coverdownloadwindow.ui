@@ -94,7 +94,7 @@
    <item>
     <layout class="QHBoxLayout" name="progressLayout">
      <item>
-      <widget class="QProgressBar" name="progress"/>
+      <widget class="RoundedProgressBar" name="progress"/>
      </item>
      <item>
       <widget class="QPushButton" name="start">
@@ -128,6 +128,13 @@
    </item>
   </layout>
  </widget>
+ <customwidgets>
+  <customwidget>
+   <class>RoundedProgressBar</class>
+   <extends>QProgressBar</extends>
+   <header>roundedprogressbar.h</header>
+  </customwidget>
+ </customwidgets>
  <resources>
   <include location="resources/duckstation-qt.qrc"/>
  </resources>

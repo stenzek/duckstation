@@ -102,7 +102,7 @@
     </widget>
    </item>
    <item>
-    <widget class="QProgressBar" name="progress">
+    <widget class="RoundedProgressBar" name="progress">
      <property name="maximumSize">
       <size>
        <width>16777215</width>
@@ -184,6 +184,13 @@
    </item>
   </layout>
  </widget>
+ <customwidgets>
+  <customwidget>
+   <class>RoundedProgressBar</class>
+   <extends>QProgressBar</extends>
+   <header>roundedprogressbar.h</header>
+  </customwidget>
+ </customwidgets>
  <resources>
   <include location="resources/duckstation-qt.qrc"/>
  </resources>

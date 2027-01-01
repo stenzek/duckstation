@@ -660,14 +660,15 @@ QTabBar::tab:disabled {
 
 QProgressBar {
   border: none;
-  border-radius: 8px;
+  border-radius: 4px;
   background-color: $bg-control;
+  accent-color: $progress-color; /* fill color for RoundedProgressBar */
   color: $text-color;
   text-align: center;
 }
 QProgressBar::chunk {
   background-color: $progress-color;
-  border-radius: 8px;
+  border-radius: 4px;
 }
 
 QSlider {

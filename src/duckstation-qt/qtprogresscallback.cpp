@@ -4,6 +4,7 @@
 #include "qtprogresscallback.h"
 #include "qthost.h"
 #include "qtutils.h"
+#include "roundedprogressbar.h"
 
 #include "common/assert.h"
 #include "common/small_string.h"
@@ -12,7 +13,6 @@
 #include <QtWidgets/QDialogButtonBox>
 #include <QtWidgets/QLabel>
 #include <QtWidgets/QPlainTextEdit>
-#include <QtWidgets/QProgressBar>
 #include <QtWidgets/QPushButton>
 #include <QtWidgets/QScrollBar>
 #include <QtWidgets/QVBoxLayout>
@@ -206,7 +206,7 @@ QtAsyncTaskWithProgressDialog::ProgressDialog::ProgressDialog(const QString& ini
   setWindowModality(Qt::WindowModal);
   setMinimumWidth(MINIMUM_WIDTH);
 
-  m_progress_bar = new QProgressBar(this);
+  m_progress_bar = new RoundedProgressBar(this);
   m_progress_bar->setRange(0, initial_range);
   m_progress_bar->setValue(initial_value);
 

@@ -170,7 +170,7 @@
    <item>
     <layout class="QHBoxLayout" name="downloadLayout" stretch="1,0">
      <item>
-      <widget class="QProgressBar" name="downloadProgress"/>
+      <widget class="RoundedProgressBar" name="downloadProgress"/>
      </item>
      <item>
       <widget class="QDialogButtonBox" name="downloadButtonBox">
@@ -183,6 +183,13 @@
    </item>
   </layout>
  </widget>
+ <customwidgets>
+  <customwidget>
+   <class>RoundedProgressBar</class>
+   <extends>QProgressBar</extends>
+   <header>roundedprogressbar.h</header>
+  </customwidget>
+ </customwidgets>
  <resources>
   <include location="resources/duckstation-qt.qrc"/>
  </resources>

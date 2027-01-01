@@ -177,6 +177,8 @@ set(SRCS
   qtwindowinfo.cpp
   qtwindowinfo.h
   resource.h
+  roundedprogressbar.cpp
+  roundedprogressbar.h
   searchbox.cpp
   searchbox.h
   selectdiscdialog.cpp
