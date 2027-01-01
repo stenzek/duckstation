@@ -103,12 +103,11 @@ TEST(FileSystem, WriteAtomicRenamedFile)
   EXPECT_TRUE(error.IsValid());
   ASSERT_TRUE(FileSystem::DeleteDirectory(file.GetPath().c_str()));
 
-  // The temporary file is left behind when renaming fails.
+  // The temporary file shouldn't be left behind.
   FileSystem::FindResultsArray files;
   const std::string directory(Path::GetDirectory(file.GetPath()));
   FileSystem::FindFiles(directory.c_str(), "*", FILESYSTEM_FIND_FILES, &files);
-  for (const FILESYSTEM_FIND_DATA& fd : files)
-    EXPECT_TRUE(FileSystem::DeleteFile(fd.FileName.c_str()));
+  EXPECT_TRUE(files.empty());
 
   EXPECT_TRUE(FileSystem::WriteAtomicRenamedFile(file.GetPath(), "first", 5));
   EXPECT_EQ(file.GetContents(), "first");

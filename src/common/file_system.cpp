@@ -1288,7 +1288,13 @@ bool FileSystem::AtomicRenamedFileDeleter::commit(std::FILE* fp, Error* error)
   // Should not have been discarded.
   if (!m_final_path.empty())
   {
-    return RenamePath(m_temp_path.c_str(), m_final_path.c_str(), error);
+    if (!RenamePath(m_temp_path.c_str(), m_final_path.c_str(), error))
+    {
+      DeleteFile(m_temp_path.c_str());
+      return false;
+    }
+
+    return true;
   }
   else
   {
