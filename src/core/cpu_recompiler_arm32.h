@@ -45,6 +45,9 @@ protected:
 
   void Flush(u32 flags) override;
 
+  void GenerateWatchpointCheck(const std::optional<VirtualMemoryAddress>& address, bool align, bool store) override;
+  void GenerateWatchpointExit() override;
+
   void Compile_Fallback() override;
 
   void CheckBranchTarget(const vixl::aarch32::Register& pcreg);

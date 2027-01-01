@@ -1788,6 +1788,54 @@ CPU::X64Recompiler::ComputeLoadStoreAddressArg(CompileFlags cf, const std::optio
   return dst;
 }
 
+void CPU::X64Recompiler::GenerateWatchpointCheck(const std::optional<VirtualMemoryAddress>& address, bool align,
+                                                 bool store)
+{
+  const u8* const bitmap = reinterpret_cast<const u8*>(&g_state.watchpoint_bitmap);
+  if (address.has_value())
+  {
+    const u32 index = GetWatchpointBitmapIndex(address.value());
+    cg->test(cg->byte[PTR(bitmap + (index / 8))], 1u << (index % 8));
+    SwitchToFarCode(true, &CodeGenerator::jnz);
+    cg->mov(RWARG1, address.value());
+  }
+  else
+  {
+    // Registers have been flushed, so the state is always up to date.
+    CompileFlags cf = {};
+    cf.mips_s = static_cast<u8>(inst->i.rs.GetValue());
+    ComputeLoadStoreAddressArg(cf, std::nullopt, RWARG1);
+    if (align)
+      cg->and_(RWARG1, ~0x3u);
+
+    // See GetWatchpointBitmapIndex(). BT ignores the upper bits of the index.
+    cg->mov(RWARG2, RWARG1);
+    cg->shr(RWARG2, 2);
+    cg->mov(RWARG3, RWARG2);
+    cg->shr(RWARG3, 5);
+    cg->and_(RWARG3, (State::WATCHPOINT_BITMAP_BITS / 32) - 1);
+    cg->mov(RWARG3, cg->dword[PTR(bitmap) + RXARG3 * 4]);
+    cg->bt(RWARG3, RWARG2);
+    SwitchToFarCode(true, &CodeGenerator::jc);
+  }
+
+  Flush(FLUSH_INSTRUCTION_BITS);
+  cg->call(store ? &RecompilerThunks::CheckWriteWatchpoint : &RecompilerThunks::CheckReadWatchpoint);
+  SwitchToNearCode(true);
+}
+
+void CPU::X64Recompiler::GenerateWatchpointExit()
+{
+  cg->cmp(cg->byte[PTR(&g_state.watchpoint_hit)], 0);
+  SwitchToFarCode(true, &CodeGenerator::jne);
+  BackupHostState();
+  UpdateLoadDelay();
+  Flush(FLUSH_FOR_EARLY_BLOCK_EXIT);
+  cg->call(&CPU::ExitExecution); // does not return
+  RestoreHostState();
+  SwitchToNearCode(false);
+}
+
 template<typename RegAllocFn>
 Xbyak::Reg32 CPU::X64Recompiler::GenerateLoad(const Xbyak::Reg32& addr_reg, MemoryAccessSize size, bool sign,
                                               bool use_fastmem, bool inline_scratchpad, const RegAllocFn& dst_reg_alloc)
@@ -1902,7 +1950,7 @@ Xbyak::Reg32 CPU::X64Recompiler::GenerateLoad(const Xbyak::Reg32& addr_reg, Memo
     cg->or_(RWARG1, Cop0Registers::CAUSE::MakeValueForException(
                       static_cast<Exception>(0), m_current_instruction_branch_delay_slot, false, inst->cop.cop_n));
     cg->mov(RWARG2, m_current_instruction_pc);
-    cg->call(static_cast<void (*)(u32, u32)>(&CPU::RaiseException));
+    cg->call(&RecompilerThunks::RaiseMemoryException);
     m_dirty_pc = false;
     EndAndLinkBlock(std::nullopt, true, false);
 
@@ -2034,7 +2082,7 @@ void CPU::X64Recompiler::GenerateStore(const Xbyak::Reg32& addr_reg, const Xbyak
     cg->or_(RWARG1, Cop0Registers::CAUSE::MakeValueForException(
                       static_cast<Exception>(0), m_current_instruction_branch_delay_slot, false, inst->cop.cop_n));
     cg->mov(RWARG2, m_current_instruction_pc);
-    cg->call(reinterpret_cast<const void*>(static_cast<void (*)(u32, u32)>(&CPU::RaiseException)));
+    cg->call(reinterpret_cast<const void*>(&RecompilerThunks::RaiseMemoryException));
     m_dirty_pc = false;
     EndAndLinkBlock(std::nullopt, true, false);
 

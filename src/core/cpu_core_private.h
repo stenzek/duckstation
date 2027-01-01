@@ -107,6 +107,9 @@ ALWAYS_INLINE constexpr u32 GetWatchpointBitmapIndex(VirtualMemoryAddress addres
   return (address >> 2) % State::WATCHPOINT_BITMAP_BITS;
 }
 
+/// Returns true if loads and stores should be compiled with watchpoint checks. The code cache is reset when it changes.
+bool IsCheckingWatchpointsInRecompiler();
+
 TickCount GetInstructionReadTicks(VirtualMemoryAddress address);
 TickCount GetICacheFillTicks(VirtualMemoryAddress address);
 template<bool debug>
@@ -224,6 +227,13 @@ namespace RecompilerThunks {
 //////////////////////////////////////////////////////////////////////////
 bool InterpretInstruction();
 bool InterpretInstructionPGXP();
+
+// Watchpoint checks for the JIT, sets State::watchpoint_hit when execution should stop.
+void CheckReadWatchpoint(u32 address);
+void CheckWriteWatchpoint(u32 address);
+
+// Raises an exception from a load or store, and leaves the block if it also hit a watchpoint.
+void RaiseMemoryException(u32 CAUSE_bits, u32 EPC);
 
 // Memory access functions for the JIT - MSB is set on exception.
 u64 ReadMemoryByte(u32 address);

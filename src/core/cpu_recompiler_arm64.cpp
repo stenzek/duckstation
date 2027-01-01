@@ -2033,6 +2033,58 @@ CPU::ARM64Recompiler::ComputeLoadStoreAddressArg(CompileFlags cf, const std::opt
   return dst;
 }
 
+void CPU::ARM64Recompiler::GenerateWatchpointCheck(const std::optional<VirtualMemoryAddress>& address, bool align,
+                                                   bool store)
+{
+  const u32* const bitmap = reinterpret_cast<const u32*>(&g_state.watchpoint_bitmap);
+  if (address.has_value())
+  {
+    const u32 index = GetWatchpointBitmapIndex(address.value());
+    armAsm->ldr(RWARG2, PTR(bitmap + (index / 32)));
+    SwitchToFarCodeIfBitSet(RWARG2, index % 32);
+    Flush(FLUSH_INSTRUCTION_BITS);
+    EmitMov(RWARG1, address.value());
+  }
+  else
+  {
+    // Registers have been flushed, so the state is always up to date.
+    CompileFlags cf = {};
+    cf.mips_s = static_cast<u8>(inst->i.rs.GetValue());
+    ComputeLoadStoreAddressArg(cf, std::nullopt, RWARG1);
+    if (align)
+      armAsm->and_(RWARG1, RWARG1, armCheckLogicalConstant(~0x3u));
+
+    // See GetWatchpointBitmapIndex(), the upper bits select the word.
+    armAsm->ubfx(RWARG2, RWARG1, 2 + 5, std::countr_zero(State::WATCHPOINT_BITMAP_BITS / 32));
+    armAsm->add(RXARG2, RSTATE, Operand(RXARG2, LSL, 2));
+    armAsm->ldr(RWARG2, MemOperand(RXARG2, OFFSETOF(State, watchpoint_bitmap)));
+    armAsm->ubfx(RWARG3, RWARG1, 2, 5);
+    armAsm->lsrv(RWARG2, RWARG2, RWARG3);
+    SwitchToFarCodeIfBitSet(RWARG2, 0);
+
+    // Flushing the instruction bits overwrites the argument registers.
+    armAsm->mov(RWSCRATCH, RWARG1);
+    Flush(FLUSH_INSTRUCTION_BITS);
+    armAsm->mov(RWARG1, RWSCRATCH);
+  }
+
+  EmitCall(store ? reinterpret_cast<const void*>(&RecompilerThunks::CheckWriteWatchpoint) :
+                   reinterpret_cast<const void*>(&RecompilerThunks::CheckReadWatchpoint));
+  SwitchToNearCode(true);
+}
+
+void CPU::ARM64Recompiler::GenerateWatchpointExit()
+{
+  armAsm->ldrb(RWARG1, PTR(&g_state.watchpoint_hit));
+  SwitchToFarCodeIfRegZeroOrNonZero(RWARG1, true);
+  BackupHostState();
+  UpdateLoadDelay();
+  Flush(FLUSH_FOR_EARLY_BLOCK_EXIT);
+  EmitCall(reinterpret_cast<const void*>(&CPU::ExitExecution)); // does not return
+  RestoreHostState();
+  SwitchToNearCode(false);
+}
+
 template<typename RegAllocFn>
 vixl::aarch64::Register CPU::ARM64Recompiler::GenerateLoad(const vixl::aarch64::Register& addr_reg,
                                                            MemoryAccessSize size, bool sign, bool use_fastmem,
@@ -2132,7 +2184,7 @@ vixl::aarch64::Register CPU::ARM64Recompiler::GenerateLoad(const vixl::aarch64::
                 armCheckLogicalConstant(Cop0Registers::CAUSE::MakeValueForException(
                   static_cast<Exception>(0), m_current_instruction_branch_delay_slot, false, inst->cop.cop_n)));
     EmitMov(RWARG2, m_current_instruction_pc);
-    EmitCall(reinterpret_cast<const void*>(static_cast<void (*)(u32, u32)>(&CPU::RaiseException)));
+    EmitCall(reinterpret_cast<const void*>(&RecompilerThunks::RaiseMemoryException));
     FreeHostReg(temp.GetCode());
     EndBlock(std::nullopt, true);
 
@@ -2256,7 +2308,7 @@ void CPU::ARM64Recompiler::GenerateStore(const vixl::aarch64::Register& addr_reg
                 armCheckLogicalConstant(Cop0Registers::CAUSE::MakeValueForException(
                   static_cast<Exception>(0), m_current_instruction_branch_delay_slot, false, inst->cop.cop_n)));
     EmitMov(RWARG2, m_current_instruction_pc);
-    EmitCall(reinterpret_cast<const void*>(static_cast<void (*)(u32, u32)>(&CPU::RaiseException)));
+    EmitCall(reinterpret_cast<const void*>(&RecompilerThunks::RaiseMemoryException));
     FreeHostReg(temp.GetCode());
     EndBlock(std::nullopt, true);
 

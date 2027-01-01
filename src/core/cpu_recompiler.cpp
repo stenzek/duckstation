@@ -457,6 +457,10 @@ bool CPU::Recompiler::Recompiler::TrySwapDelaySlot(Reg rs, Reg rt, Reg rd)
   if constexpr (!SWAP_BRANCH_DELAY_SLOTS)
     return false;
 
+  // Watchpoints can leave the block early, so the branch has to be evaluated first.
+  if (IsCheckingWatchpointsInRecompiler())
+    return false;
+
   // Branch-and-link has an implicit destination register.
   if (inst->op == InstructionOp::b && (static_cast<u8>(inst->i.rt.GetValue()) & 0x1E) == 0x10)
     rd = Reg::ra;
@@ -1517,8 +1521,9 @@ void CPU::Recompiler::Recompiler::CompileBranchDelaySlot(bool dirty_pc /* = true
 
 void CPU::Recompiler::Recompiler::CompileBranchDelaySlotWithTarget(u32 newpc)
 {
-  // MTC0 and RFE can leave the block early, so the target needs to be stored first, same as register jumps.
-  const bool store_pc = ((inst + 1)->op == InstructionOp::cop0);
+  // MTC0, RFE and watchpoints can leave the block early, so the target needs to be stored first,
+  // same as register jumps.
+  const bool store_pc = ((inst + 1)->op == InstructionOp::cop0 || IsCheckingWatchpointsInRecompiler());
   if (store_pc)
     StoreConstantToCPUPointer(newpc, &g_state.pc);
 
@@ -1774,9 +1779,14 @@ void CPU::Recompiler::Recompiler::CompileLoadStoreTemplate(
 {
   const Reg rs = inst->i.rs;
   const Reg rt = inst->i.rt;
+  const bool check_watchpoints = IsCheckingWatchpointsInRecompiler();
 
   if (tflags & TF_GTE_STALL)
     StallUntilGTEComplete();
+
+  // Has to be before looking up any host registers, because it flushes them.
+  if (check_watchpoints)
+    CompileWatchpointCheck();
 
   CompileFlags cf = {};
 
@@ -1885,6 +1895,9 @@ void CPU::Recompiler::Recompiler::CompileLoadStoreTemplate(
 
   (this->*func)(cf, size, sign, use_fastmem, inline_scratchpad, addr);
 
+  if (check_watchpoints)
+    GenerateWatchpointExit();
+
   if (store && !m_block_ended && !m_current_instruction_branch_delay_slot && spec_addr.has_value() &&
       GetSegmentForAddress(spec_addr.value()) != Segment::KSEG2)
   {
@@ -1899,6 +1912,21 @@ void CPU::Recompiler::Recompiler::CompileLoadStoreTemplate(
       TruncateBlock();
     }
   }
+}
+
+void CPU::Recompiler::Recompiler::CompileWatchpointCheck()
+{
+  // Registers and the PC have to be up to date for breakpoint callbacks, and the debugger when it pauses. Flushing them
+  // regardless of whether the check is called means that the register allocation is the same either way.
+  Flush(FLUSH_FLUSH_MIPS_REGISTERS | FLUSH_PC | FLUSH_CYCLES | FLUSH_FOR_C_CALL);
+
+  const bool align = (inst->op == InstructionOp::lwl || inst->op == InstructionOp::lwr ||
+                      inst->op == InstructionOp::swl || inst->op == InstructionOp::swr);
+  std::optional<VirtualMemoryAddress> address;
+  if (HasConstantReg(inst->i.rs))
+    address = (GetConstantRegU32(inst->i.rs) + inst->i.imm_sext32()) & (align ? ~3u : ~0u);
+
+  GenerateWatchpointCheck(address, align, IsMemoryStoreInstruction(*inst));
 }
 
 void CPU::Recompiler::Recompiler::TruncateBlock()

@@ -22,6 +22,9 @@ public:
   static constexpr bool EMULATE_LOAD_DELAYS = true;
   static constexpr bool SWAP_BRANCH_DELAY_SLOTS = true;
 
+  // Upper bound on the additional code for checking watchpoints, applies to both near and far code.
+  static constexpr u32 MAX_WATCHPOINT_HOST_BYTES_PER_INSTRUCTION = 256;
+
   // Arch-specific options
 #if defined(CPU_ARCH_X64)
 
@@ -346,6 +349,9 @@ protected:
   void CompileLoadStoreTemplate(void (Recompiler::*func)(CompileFlags, MemoryAccessSize, bool, bool, bool,
                                                          const std::optional<VirtualMemoryAddress>&),
                                 MemoryAccessSize size, bool store, bool sign, u32 tflags);
+  void CompileWatchpointCheck();
+  virtual void GenerateWatchpointCheck(const std::optional<VirtualMemoryAddress>& address, bool align, bool store) = 0;
+  virtual void GenerateWatchpointExit() = 0;
   void FlushForLoadStore(const std::optional<VirtualMemoryAddress>& address, bool store, bool use_fastmem);
   void CompileMoveRegTemplate(Reg dst, Reg src, bool pgxp_move);
 

@@ -1080,7 +1080,7 @@ void CPU::RISCV64Recompiler::Flush(u32 flags)
 
   if (flags & FLUSH_INSTRUCTION_BITS)
   {
-    // This sucks, but it's only used for fallbacks.
+    // This sucks, but it's only used for fallbacks and watchpoints. Watchpoint checks need the argument registers.
     StoreConstantToCPUPointer(inst->bits, &g_state.current_instruction.bits);
     StoreConstantToCPUPointer(m_current_instruction_pc, &g_state.current_instruction_pc);
     EmitMov(RSCRATCH, m_current_instruction_branch_delay_slot);
@@ -1853,6 +1853,61 @@ biscuit::GPR CPU::RISCV64Recompiler::ComputeLoadStoreAddressArg(CompileFlags cf,
   return dst;
 }
 
+void CPU::RISCV64Recompiler::GenerateWatchpointCheck(const std::optional<VirtualMemoryAddress>& address, bool align,
+                                                     bool store)
+{
+  // The bitmap is too far from the start of the state for an immediate offset.
+  static constexpr u32 bitmap_offset = OFFSETOF(State, watchpoint_bitmap);
+  if (address.has_value())
+  {
+    const u32 index = GetWatchpointBitmapIndex(address.value());
+    EmitMov(RARG2, bitmap_offset + ((index / 32) * sizeof(u32)));
+    rvAsm->ADD(RARG2, RARG2, RSTATE);
+    rvAsm->LW(RARG2, 0, RARG2);
+    rvAsm->SRLIW(RARG2, RARG2, index % 32);
+  }
+  else
+  {
+    // Registers have been flushed, so the state is always up to date.
+    CompileFlags cf = {};
+    cf.mips_s = static_cast<u8>(inst->i.rs.GetValue());
+    ComputeLoadStoreAddressArg(cf, std::nullopt, RARG1);
+    if (align)
+      rvAsm->ANDI(RARG1, RARG1, ~0x3u);
+
+    // See GetWatchpointBitmapIndex(), the upper bits select the word. Shifts ignore the upper bits of the index.
+    rvAsm->SRLIW(RARG2, RARG1, 5);
+    rvAsm->ANDI(RARG2, RARG2, ((State::WATCHPOINT_BITMAP_BITS / 32) - 1) * sizeof(u32));
+    EmitMov(RSCRATCH, bitmap_offset);
+    rvAsm->ADD(RARG2, RARG2, RSCRATCH);
+    rvAsm->ADD(RARG2, RARG2, RSTATE);
+    rvAsm->LW(RARG2, 0, RARG2);
+    rvAsm->SRLIW(RARG3, RARG1, 2);
+    rvAsm->SRLW(RARG2, RARG2, RARG3);
+  }
+
+  rvAsm->ANDI(RARG2, RARG2, 1);
+  SwitchToFarCode(true, &Assembler::BEQ, RARG2, zero);
+  Flush(FLUSH_INSTRUCTION_BITS);
+  if (address.has_value())
+    EmitMov(RARG1, address.value());
+  EmitCall(store ? reinterpret_cast<const void*>(&RecompilerThunks::CheckWriteWatchpoint) :
+                   reinterpret_cast<const void*>(&RecompilerThunks::CheckReadWatchpoint));
+  SwitchToNearCode(true);
+}
+
+void CPU::RISCV64Recompiler::GenerateWatchpointExit()
+{
+  rvAsm->LBU(RARG1, PTR(&g_state.watchpoint_hit));
+  SwitchToFarCode(true, &Assembler::BEQ, RARG1, zero);
+  BackupHostState();
+  UpdateLoadDelay();
+  Flush(FLUSH_FOR_EARLY_BLOCK_EXIT);
+  EmitCall(reinterpret_cast<const void*>(&CPU::ExitExecution)); // does not return
+  RestoreHostState();
+  SwitchToNearCode(false);
+}
+
 template<typename RegAllocFn>
 biscuit::GPR CPU::RISCV64Recompiler::GenerateLoad(const biscuit::GPR& addr_reg, MemoryAccessSize size, bool sign,
                                                   bool use_fastmem, bool inline_scratchpad,
@@ -1964,7 +2019,7 @@ biscuit::GPR CPU::RISCV64Recompiler::GenerateLoad(const biscuit::GPR& addr_reg, 
             Cop0Registers::CAUSE::MakeValueForException(
               static_cast<Exception>(0), m_current_instruction_branch_delay_slot, false, inst->cop.cop_n));
     EmitMov(RARG2, m_current_instruction_pc);
-    EmitCall(reinterpret_cast<const void*>(static_cast<void (*)(u32, u32)>(&CPU::RaiseException)));
+    EmitCall(reinterpret_cast<const void*>(&RecompilerThunks::RaiseMemoryException));
     FreeHostReg(temp.Index());
     EndBlock(std::nullopt, true);
 
@@ -2102,7 +2157,7 @@ void CPU::RISCV64Recompiler::GenerateStore(const biscuit::GPR& addr_reg, const b
             Cop0Registers::CAUSE::MakeValueForException(
               static_cast<Exception>(0), m_current_instruction_branch_delay_slot, false, inst->cop.cop_n));
     EmitMov(RARG2, m_current_instruction_pc);
-    EmitCall(reinterpret_cast<const void*>(static_cast<void (*)(u32, u32)>(&CPU::RaiseException)));
+    EmitCall(reinterpret_cast<const void*>(&RecompilerThunks::RaiseMemoryException));
     FreeHostReg(temp.Index());
     EndBlock(std::nullopt, true);
 

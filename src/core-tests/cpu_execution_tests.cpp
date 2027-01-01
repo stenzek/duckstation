@@ -1893,6 +1893,185 @@ TEST_P(CPUMemoryExecution, StateLoadOnlyInvalidatesChangedCode)
   }
 }
 
+TEST_P(CPUMemoryExecution, WatchpointsMatchInterpreter)
+{
+  // Everything visible to the debugger or a callback when a watchpoint is hit.
+  struct Hit
+  {
+    u32 pc;
+    u32 instruction_pc;
+    u32 address;
+    std::array<u32, 32> regs;
+    std::pair<u32, u32> load_delay;
+
+    bool operator==(const Hit&) const = default;
+  };
+  static std::vector<Hit> s_hits;
+  static constexpr auto add_hit = [](u32 instruction_pc, u32 address) {
+    const u32 load_delay_reg = static_cast<u32>(CPU::g_state.load_delay_reg);
+    Hit hit = {CPU::g_state.pc, instruction_pc, address, {}, {}};
+    std::copy_n(CPU::g_state.regs.r, hit.regs.size(), hit.regs.begin());
+    // Load delays are only written back when the block exits.
+    if (address == 0 && load_delay_reg != static_cast<u32>(CPU::Reg::count))
+      hit.load_delay = std::make_pair(load_delay_reg, CPU::g_state.load_delay_value);
+    s_hits.push_back(hit);
+  };
+  static constexpr auto callback = [](CPU::BreakpointType, VirtualMemoryAddress, VirtualMemoryAddress address) {
+    add_hit(CPU::g_state.current_instruction_pc, address);
+    return CPU::BreakpointCallbackAction::Continue;
+  };
+
+  // Not in the first word of the bitmap.
+  static constexpr u32 TEST_ADDR = RAM_TEST_ADDR + 0x280;
+
+  Program prog;
+  u32 next_pc = PROGRAM_BASE + sizeof(u32);
+  const auto emit = [&prog, &next_pc](std::initializer_list<u32> instructions) {
+    for (const u32 bits : instructions)
+      prog.Emit(bits);
+    next_pc += static_cast<u32>(instructions.size() * sizeof(u32));
+  };
+
+  // T0 is constant to the recompiler, S0 is not.
+  emit({lui(Reg::T0, static_cast<u16>(TEST_ADDR >> 16)), ori(Reg::T0, Reg::T0, static_cast<u16>(TEST_ADDR)),
+        sw(Reg::T0, 0, Reg::T0), lw(Reg::S0, 0, Reg::T0), addiu(Reg::S1, Reg::R0, 0x1234), addiu(Reg::S2, Reg::R0, 3)});
+
+  // Loop with load delays, and dirty registers and constants at each access.
+  const u32 loop = next_pc;
+  emit({addu(Reg::S1, Reg::S1, Reg::S2), sw(Reg::S1, 16, Reg::S0), lw(Reg::T1, 16, Reg::S0),
+        addu(Reg::A0, Reg::T1, Reg::R0), addu(Reg::A1, Reg::T1, Reg::R0), lw(Reg::T1, 16, Reg::T0),
+        lw(Reg::T1, 20, Reg::S0), lwl(Reg::T2, 17, Reg::S0), lwr(Reg::T2, 18, Reg::T0), addiu(Reg::T3, Reg::R0, 7),
+        sb(Reg::T3, 16, Reg::T0), lbu(Reg::T4, 16, Reg::S0), lb(Reg::R0, 16, Reg::S0), lhu(Reg::T5, 16, Reg::S0),
+        sh(Reg::T2, 16, Reg::S0), lh(Reg::T5, 16, Reg::T0), swl(Reg::S1, 17, Reg::S0), swr(Reg::S1, 18, Reg::T0),
+        addiu(Reg::S2, Reg::S2, -1)});
+
+  // Taken and not taken branches with an access in the delay slot, including to the base register.
+  emit({bne(Reg::S2, Reg::R0, static_cast<s16>(loop - next_pc - 4)), sw(Reg::S2, 16, Reg::S0), beq(Reg::R0, Reg::R0, 8),
+        lw(Reg::S0, 16, Reg::S0), nop(), nop(), addu(Reg::A2, Reg::S0, Reg::R0), addu(Reg::S0, Reg::T0, Reg::R0)});
+  emit({j(next_pc + 12), sw(Reg::S1, 16, Reg::S0), nop()});
+  emit({jal(next_pc + 12), lw(Reg::T6, 16, Reg::S0), nop(), addu(Reg::A3, Reg::T6, Reg::R0)});
+  emit({lui(Reg::T7, static_cast<u16>(PROGRAM_BASE >> 16)),
+        ori(Reg::T7, Reg::T7, static_cast<u16>(next_pc + 7 * sizeof(u32))), sw(Reg::T7, 4, Reg::S0),
+        lw(Reg::T7, 4, Reg::S0), nop(), jalr(Reg::T7), lw(Reg::T6, 16, Reg::S0)});
+
+  // Coprocessor loads and stores use the interpreter fallback, including in a delay slot.
+  static constexpr auto change_op = [](u32 bits, CPU::InstructionOp op) {
+    return (bits & 0x03FFFFFFu) | (static_cast<u32>(op) << 26);
+  };
+  emit({change_op(lw(Reg::R0, 16, Reg::S0), CPU::InstructionOp::lwc0), addiu(Reg::S3, Reg::R0, 9),
+        change_op(sw(Reg::R0, 16, Reg::S0), CPU::InstructionOp::swc3), beq(Reg::R0, Reg::R0, 8),
+        change_op(lw(Reg::R0, 16, Reg::T0), CPU::InstructionOp::lwc3), nop(), nop()});
+
+  // Misaligned accesses raise an exception, the handler skips them. K1 is only set when exceptions are enabled.
+  emit({beq(Reg::K1, Reg::R0, 24), nop(), addiu(Reg::S4, Reg::R0, 5), lw(Reg::T6, 21, Reg::S0),
+        addiu(Reg::S4, Reg::S4, 1), sw(Reg::S4, 21, Reg::T0), lw(Reg::T1, 20, Reg::S0)});
+  emit({addu(Reg::V0, Reg::T6, Reg::R0), sw(Reg::V0, 32, Reg::S0)});
+
+  const auto run = [&prog](CPUExecutionMode mode, bool pause, bool interpret_blocks) {
+    static constexpr u32 address = TEST_ADDR + 16;
+    g_settings.cpu_execution_mode = mode;
+    CPU::UpdateDebugDispatcherFlag();
+    s_hits.clear();
+    WriteCode(0x80000080, {mfc0(Reg::K0, 14), nop(), addiu(Reg::K0, Reg::K0, 4), jr(Reg::K0), rfe()});
+    CPU::g_state.cop0_regs.sr.bits = 0x90000000u; // CU0 and CU3
+
+    // Adding watchpoints has to recompile blocks which are already compiled without them.
+    prog.Run();
+    EXPECT_TRUE(s_hits.empty());
+
+    // Not the segment that is being accessed, and another address which has the same index in the bitmap.
+    for (const CPU::BreakpointType type : {CPU::BreakpointType::Read, CPU::BreakpointType::Write})
+    {
+      if (pause)
+        EXPECT_TRUE(CPU::AddBreakpoint(type, address & 0x1FFFFFFFu));
+      else
+        EXPECT_TRUE(CPU::AddBreakpointWithCallback(type, address & 0x1FFFFFFFu, callback));
+      if (pause)
+        EXPECT_TRUE(CPU::AddBreakpoint(type, TEST_ADDR + 21));
+      EXPECT_TRUE(CPU::AddBreakpoint(type, (TEST_ADDR + 4) ^ 0x4000u));
+    }
+    if (interpret_blocks)
+    {
+      for (u32 pc = PROGRAM_BASE; pc < PROGRAM_BASE + 64 * sizeof(u32); pc += sizeof(u32))
+      {
+        EXPECT_TRUE(CPU::AddBreakpointWithCallback(
+          CPU::BreakpointType::Execute, pc, [](auto, u32, u32) { return CPU::BreakpointCallbackAction::Continue; }));
+      }
+    }
+
+    EXPECT_EQ(CPU::g_state.using_debug_dispatcher, mode != CPUExecutionMode::Recompiler);
+
+    std::ranges::fill(CPU::g_state.regs.r, 0);
+    CPU::g_state.regs.k1 = g_settings.cpu_recompiler_memory_exceptions;
+    std::memset(&g_bus.unprotected_ram[TEST_ADDR & g_bus.ram_mask], 0, 64);
+    CPU::SetPC(PROGRAM_BASE);
+    for (u32 i = 0; i < 100 && Program::ReadRAM(TEST_ADDR + 32) == 0; i++)
+    {
+      CPU::Execute();
+      if (pause && Program::ReadRAM(TEST_ADDR + 32) == 0)
+        add_hit(0, 0);
+    }
+
+    CPU::ClearBreakpoints(true, true);
+    EXPECT_NE(Program::ReadRAM(TEST_ADDR + 32), 0u);
+    EXPECT_FALSE(s_hits.empty());
+    return std::exchange(s_hits, {});
+  };
+
+  for (const CPUFastmemMode fastmem_mode : FASTMEM_MODES)
+  {
+    for (const bool memory_exceptions : {false, true})
+    {
+      ResetMemory(m_old_settings.cpu_ram_size, fastmem_mode);
+      g_settings.cpu_recompiler_memory_exceptions = memory_exceptions;
+      for (const bool pause : {false, true})
+      {
+        const std::vector<Hit> expected = run(CPUExecutionMode::Interpreter, pause, false);
+        for (const bool interpret_blocks : {false, true})
+        {
+          SCOPED_TRACE(::testing::Message() << "fastmem=" << Settings::GetCPUFastmemModeName(fastmem_mode)
+                                            << " memory exceptions=" << memory_exceptions << " pause=" << pause
+                                            << " interpret blocks=" << interpret_blocks);
+          const std::vector<Hit> hits = run(GetParam(), pause, interpret_blocks);
+          ASSERT_EQ(hits.size(), expected.size());
+          for (size_t i = 0; i < hits.size(); i++)
+          {
+            EXPECT_TRUE(hits[i] == expected[i])
+              << "hit " << i << std::hex << " pc " << hits[i].pc << " expected " << expected[i].pc << " instruction "
+              << hits[i].instruction_pc << " expected " << expected[i].instruction_pc;
+          }
+        }
+      }
+    }
+  }
+}
+
+TEST_P(CPUMemoryExecution, WatchpointOnDebugBreakOnlyStopsOnce)
+{
+  // The interpreters stop again after the next instruction.
+  if (GetParam() != CPUExecutionMode::Recompiler)
+    GTEST_SKIP();
+
+  // The write handler for pcsx_debugbreak() exits before the recompiler checks whether a watchpoint was hit.
+  static constexpr u32 debugbreak_addr = 0x1F802081u;
+  Program prog;
+  prog.Emit(lui(Reg::T0, static_cast<u16>(debugbreak_addr >> 16)));
+  prog.Emit(lui(Reg::T1, static_cast<u16>(RAM_TEST_ADDR >> 16)));
+  prog.Emit(sb(Reg::R0, static_cast<s16>(debugbreak_addr & 0xFFFFu), Reg::T0));
+  prog.Emit(lw(Reg::T2, 0, Reg::T1));
+  prog.Emit(sw(Reg::T1, 4, Reg::T1));
+  prog.Run();
+
+  ASSERT_TRUE(CPU::AddBreakpoint(CPU::BreakpointType::Write, debugbreak_addr));
+  std::memset(&g_bus.unprotected_ram[RAM_TEST_ADDR & g_bus.ram_mask], 0, 8);
+  CPU::SetPC(PROGRAM_BASE);
+  CPU::Execute();
+  EXPECT_EQ(CPU::g_state.pc, PROGRAM_BASE + 4 * sizeof(u32));
+  CPU::Execute();
+  EXPECT_EQ(Program::ReadRAM(RAM_TEST_ADDR + 4), RAM_TEST_ADDR & 0xFFFF0000u);
+  CPU::ClearBreakpoints(true, true);
+}
+
 INSTANTIATE_TEST_SUITE_P(ExecutionModes, CPUMemoryExecution, ::testing::ValuesIn(EXECUTION_MODES),
                          GetExecutionModeTestName);
 

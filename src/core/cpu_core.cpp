@@ -96,6 +96,9 @@ static void CheckForExecutionModeChange();
 template<PGXPMode pgxp_mode, bool debug>
 static void ExecuteInstruction();
 
+template<PGXPMode pgxp_mode>
+static bool InterpretFallbackInstruction();
+
 template<PGXPMode pgxp_mode, bool debug>
 [[noreturn]] static void ExecuteImpl();
 
@@ -122,6 +125,7 @@ struct Locals
   u32 breakpoint_counter = 1;
   u32 last_breakpoint_check_pc = INVALID_BREAKPOINT_PC; // Breakpoint which paused execution, skipped when resuming.
   CPUExecutionMode current_execution_mode = CPUExecutionMode::Interpreter;
+  bool recompiler_watchpoints = false; // Compiled blocks check for watchpoints.
   std::array<std::vector<Breakpoint>, static_cast<u32>(BreakpointType::Count)> breakpoints;
 
   std::FILE* log_file = nullptr;
@@ -2353,10 +2357,12 @@ CPUExecutionMode CPU::GetCurrentExecutionMode()
 
 bool CPU::UpdateDebugDispatcherFlag()
 {
-  // The code cache checks execution breakpoints in InterpretUncachedBlock(), everything else needs the interpreter.
+  // The code cache checks execution breakpoints in InterpretUncachedBlock(), and the recompiler checks watchpoints.
+  // Everything else needs the interpreter.
   const bool using_code_cache = (g_settings.cpu_execution_mode != CPUExecutionMode::Interpreter);
-  const bool has_any_breakpoints =
-    (HasAnyBreakpoints(!using_code_cache) || s_locals.break_type != ExecutionBreakType::None);
+  const bool use_recompiler_watchpoints = (CodeCache::IsUsingRecompiler() && HasAnyBreakpoints(false));
+  const bool has_any_breakpoints = ((!use_recompiler_watchpoints && HasAnyBreakpoints(!using_code_cache)) ||
+                                    s_locals.break_type != ExecutionBreakType::None);
 
   const auto& dcic = g_state.cop0_regs.dcic;
   const bool cop0_breakpoints_enabled = dcic.debug_enable && (dcic.kernel_debug_enable || dcic.user_debug_enable);
@@ -2377,7 +2383,10 @@ bool CPU::UpdateDebugDispatcherFlag()
                                     (g_settings.cpu_execution_mode == CPUExecutionMode::Interpreter &&
                                      (g_settings.bios_tty_logging || !System::IsGameStarted()));
   if (use_debug_dispatcher == g_state.using_debug_dispatcher)
-    return false;
+  {
+    // Execution has to be interrupted before blocks can be recompiled, see CheckForExecutionModeChange().
+    return (use_recompiler_watchpoints != s_locals.recompiler_watchpoints);
+  }
 
   DEV_LOG("{} debug dispatcher", use_debug_dispatcher ? "Now using" : "No longer using");
   g_state.using_debug_dispatcher = use_debug_dispatcher;
@@ -2386,7 +2395,16 @@ bool CPU::UpdateDebugDispatcherFlag()
 
 void CPU::CheckForExecutionModeChange()
 {
-  // Watchpoints, single stepping and tracing require the interpreter.
+  // Loads and stores only check for watchpoints when there are any. Switching from the interpreter resets it below.
+  const bool use_recompiler_watchpoints = (CodeCache::IsUsingRecompiler() && HasAnyBreakpoints(false));
+  if (s_locals.recompiler_watchpoints != use_recompiler_watchpoints) [[unlikely]]
+  {
+    s_locals.recompiler_watchpoints = use_recompiler_watchpoints;
+    if (!g_state.using_interpreter)
+      CodeCache::Reset();
+  }
+
+  // Single stepping, tracing, and watchpoints without the recompiler require the interpreter.
   const CPUExecutionMode new_execution_mode =
     (g_state.using_debug_dispatcher ? CPUExecutionMode::Interpreter : g_settings.cpu_execution_mode);
   if (s_locals.current_execution_mode == new_execution_mode) [[likely]]
@@ -2446,6 +2464,7 @@ void CPU::CheckForExecutionModeChange()
 {
   // can't exit while running events without messing things up
   DebugAssert(!TimingEvents::IsRunningEvents());
+  g_state.watchpoint_hit = false;
   fastjmp_jmp(&s_locals.exit_jmp_buf, 1);
 }
 
@@ -2858,6 +2877,11 @@ void CPU::UpdateWatchpointBitmap()
   }
 }
 
+bool CPU::IsCheckingWatchpointsInRecompiler()
+{
+  return s_locals.recompiler_watchpoints;
+}
+
 ALWAYS_INLINE_RELEASE void CPU::ExecutionBreakpointCheck(u32 pc)
 {
   if (pc == s_locals.last_breakpoint_check_pc) [[unlikely]]
@@ -3162,11 +3186,18 @@ void CPU::CodeCache::InterpretUncachedBlock()
       g_state.pc = g_state.npc;
     }
 
-    // execute the instruction we previously fetched
-    ExecuteInstruction<pgxp_mode, false>();
+    // execute the instruction we previously fetched, always checking for watchpoints
+    ExecuteInstruction<pgxp_mode, true>();
 
     // next load delay
     UpdateLoadDelay();
+
+    // Hit a watchpoint.
+    if (s_locals.break_type == ExecutionBreakType::Breakpoint) [[unlikely]]
+    {
+      s_locals.break_type = ExecutionBreakType::None;
+      ExitExecution();
+    }
 
     if (g_state.exception_raised || (!branch && in_branch_delay_slot) ||
         IsExitBlockInstruction(g_state.current_instruction))
@@ -3188,20 +3219,51 @@ template void CPU::CodeCache::InterpretUncachedBlock<PGXPMode::Disabled>();
 template void CPU::CodeCache::InterpretUncachedBlock<PGXPMode::Memory>();
 template void CPU::CodeCache::InterpretUncachedBlock<PGXPMode::CPU>();
 
-bool CPU::RecompilerThunks::InterpretInstruction()
+template<PGXPMode pgxp_mode>
+ALWAYS_INLINE_RELEASE bool CPU::InterpretFallbackInstruction()
 {
   g_state.exception_raised = false;
   g_state.bus_error = false;
-  ExecuteInstruction<PGXPMode::Disabled, false>();
+  ExecuteInstruction<pgxp_mode, true>();
+
+  // Hit a watchpoint.
+  if (s_locals.break_type == ExecutionBreakType::Breakpoint) [[unlikely]]
+  {
+    s_locals.break_type = ExecutionBreakType::None;
+    UpdateLoadDelay();
+    ExitExecution();
+  }
+
   return g_state.exception_raised;
+}
+
+bool CPU::RecompilerThunks::InterpretInstruction()
+{
+  return InterpretFallbackInstruction<PGXPMode::Disabled>();
 }
 
 bool CPU::RecompilerThunks::InterpretInstructionPGXP()
 {
-  g_state.exception_raised = false;
-  g_state.bus_error = false;
-  ExecuteInstruction<PGXPMode::Memory, false>();
-  return g_state.exception_raised;
+  return InterpretFallbackInstruction<PGXPMode::Memory>();
+}
+
+void CPU::RecompilerThunks::CheckReadWatchpoint(u32 address)
+{
+  if (CheckBreakpointList(BreakpointType::Read, address))
+    g_state.watchpoint_hit = true;
+}
+
+void CPU::RecompilerThunks::CheckWriteWatchpoint(u32 address)
+{
+  if (CheckBreakpointList(BreakpointType::Write, address))
+    g_state.watchpoint_hit = true;
+}
+
+void CPU::RecompilerThunks::RaiseMemoryException(u32 CAUSE_bits, u32 EPC)
+{
+  RaiseException(CAUSE_bits, EPC);
+  if (g_state.watchpoint_hit) [[unlikely]]
+    ExitExecution();
 }
 
 void CPU::UpdateMemoryPointers()

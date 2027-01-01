@@ -1847,9 +1847,11 @@ void CPU::CodeCache::CompileOrRevalidateBlock(u32 start_pc)
   const u32 block_size = static_cast<u32>(s_locals.block_instructions.size());
   const u32 free_code_space = GetFreeCodeSpace();
   const u32 free_far_code_space = GetFreeFarCodeSpace();
-  if (free_code_space < (block_size * Recompiler::MAX_NEAR_HOST_BYTES_PER_INSTRUCTION) ||
+  const u32 watchpoint_code_space =
+    IsCheckingWatchpointsInRecompiler() ? (block_size * Recompiler::MAX_WATCHPOINT_HOST_BYTES_PER_INSTRUCTION) : 0;
+  if (free_code_space < (block_size * Recompiler::MAX_NEAR_HOST_BYTES_PER_INSTRUCTION + watchpoint_code_space) ||
       free_code_space < Recompiler::MIN_CODE_RESERVE_FOR_BLOCK ||
-      free_far_code_space < Recompiler::MIN_CODE_RESERVE_FOR_BLOCK)
+      free_far_code_space < (Recompiler::MIN_CODE_RESERVE_FOR_BLOCK + watchpoint_code_space))
   {
     ERROR_LOG("Out of code space while compiling {:08X}. Resetting code cache.", start_pc);
     ClearBlocks();

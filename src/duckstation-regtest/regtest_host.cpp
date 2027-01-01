@@ -748,7 +748,7 @@ void RegTestHost::WriteJSONStart()
   if (!s_locals.json.IsOpen())
     return;
 
-  // Watchpoints force the interpreter, regardless of the setting.
+  // Watchpoints can force the interpreter, regardless of the setting.
   const CPUExecutionMode cpu_mode =
     CPU::g_state.using_debug_dispatcher ? CPUExecutionMode::Interpreter : g_settings.cpu_execution_mode;
 

@@ -111,9 +111,10 @@ struct State
   // GTE registers are stored here so we can access them on ARM with a single instruction
   GTE::Regs gte_regs = {};
 
-  // 2 bytes of padding here on x64
+  // 5 bytes of padding here on x64
   bool using_interpreter = false;
   bool using_debug_dispatcher = false;
+  bool watchpoint_hit = false; // Recompiler should leave the block after the current load/store.
 
   void* fastmem_base = nullptr;
   void*** memory_handlers = nullptr;
