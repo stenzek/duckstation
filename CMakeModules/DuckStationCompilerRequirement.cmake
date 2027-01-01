@@ -1,5 +1,10 @@
-# SPDX-FileCopyrightText: 2019-2026 Connor McLaughlin <stenzek@gmail.com>
-# SPDX-License-Identifier: CC-BY-NC-ND-4.0
+# SPDX-FileCopyrightText: 2019-2027 Connor McLaughlin <stenzek@gmail.com>
+# SPDX-License-Identifier: PolyForm-Strict-1.0.0
+
+# Match the version used by CI, older versions are not tested. AppleClang uses different version numbers.
+if(CMAKE_CXX_COMPILER_ID STREQUAL "Clang" AND CMAKE_CXX_COMPILER_VERSION VERSION_LESS 22)
+  message(FATAL_ERROR "Clang 22 or newer is required, found ${CMAKE_CXX_COMPILER_VERSION}.")
+endif()
 
 # Use C++23 and C17.
 set(CMAKE_CXX_STANDARD 23)
