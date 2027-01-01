@@ -735,8 +735,6 @@ void MemMap::MemDecommit(void* ptr, size_t size)
     ERROR_LOG("mmap({}, {}) failed: {}", ptr, size, errno);
 }
 
-#ifdef __linux__
-
 void MemMap::MemPrefault(void* ptr, size_t size)
 {
   // Needs Linux 5.14, older kernels return EINVAL. Pages are allocated when they're first written to instead.
@@ -750,8 +748,6 @@ void MemMap::MemDiscard(void* ptr, size_t size)
     ERROR_LOG("madvise({}, {}, MADV_DONTNEED) failed: {}", ptr, size, errno);
 }
 
-#endif
-
 void MemMap::MemRelease(void* ptr, size_t size)
 {
   if (munmap(ptr, size) != 0)
@@ -761,12 +757,7 @@ void MemMap::MemRelease(void* ptr, size_t size)
 std::string MemMap::GetFileMappingName(const char* prefix)
 {
   const unsigned pid = static_cast<unsigned>(getpid());
-#if defined(__FreeBSD__)
-  // FreeBSD's shm_open(3) requires name to be absolute
-  return fmt::format("/tmp/{}_{}", prefix, pid);
-#else
   return fmt::format("{}_{}", prefix, pid);
-#endif
 }
 
 #ifndef __ANDROID__
@@ -774,28 +765,14 @@ std::string MemMap::GetFileMappingName(const char* prefix)
 void* MemMap::CreateSharedMemory(const char* name, size_t size, Error* error)
 {
   const bool is_anonymous = (!name || *name == 0);
-#if defined(__linux__) || defined(__FreeBSD__)
   const int fd = is_anonymous ? memfd_create("", 0) : shm_open(name, O_CREAT | O_EXCL | O_RDWR, 0600);
   if (fd < 0)
   {
     Error::SetErrno(error, is_anonymous ? "memfd_create() failed: " : "shm_open() failed: ", errno);
     return nullptr;
   }
-#else
-  const int fd = shm_open(name, O_CREAT | O_EXCL | O_RDWR, 0600);
-  if (fd < 0)
-  {
-    Error::SetErrno(error, "shm_open() failed: ", errno);
-    return nullptr;
-  }
-
-  // we're not going to be opening this mapping in other processes, so remove the file
-  if (is_anonymous)
-    shm_unlink(name);
-#endif
 
   // use fallocate() to ensure we don't SIGBUS later on.
-#ifdef __linux__
   if (fallocate(fd, 0, 0, static_cast<off_t>(size)) < 0)
   {
     Error::SetErrno(error, TinyString::from_format("fallocate({}) failed: ", size), errno);
@@ -804,17 +781,6 @@ void* MemMap::CreateSharedMemory(const char* name, size_t size, Error* error)
       shm_unlink(name);
     return nullptr;
   }
-#else
-  // ensure it's the correct size
-  if (ftruncate(fd, static_cast<off_t>(size)) < 0)
-  {
-    Error::SetErrno(error, TinyString::from_format("ftruncate({}) failed: ", size), errno);
-    close(fd);
-    if (!is_anonymous)
-      shm_unlink(name);
-    return nullptr;
-  }
-#endif
 
   return reinterpret_cast<void*>(static_cast<intptr_t>(fd));
 }
@@ -867,19 +833,9 @@ const void* MemMap::GetBaseAddress()
 void* MemMap::AllocateJITMemoryAt(const void* addr, size_t size)
 {
   int flags = MAP_PRIVATE | MAP_ANONYMOUS;
-#if defined(__linux__)
   // Linux does the right thing, allows us to not disturb an existing mapping.
   if (addr)
     flags |= MAP_FIXED_NOREPLACE;
-#elif defined(__FreeBSD__)
-  // FreeBSD achieves the same with MAP_FIXED and MAP_EXCL.
-  if (addr)
-    flags |= MAP_FIXED | MAP_EXCL;
-#else
-  // Targeted mapping not available?
-  if (addr)
-    return nullptr;
-#endif
 
   void* ptr = mmap(const_cast<void*>(addr), size, PROT_NONE, flags, -1, 0);
   if (ptr == MAP_FAILED)

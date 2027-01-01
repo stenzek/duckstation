@@ -37,7 +37,7 @@ include(DuckStationCompilerRequirement)
 # Enable PIC on Linux, otherwise the builds do not support ASLR.
 # Also force immediate binding of all symbols, glibc and its
 # xsave/xrstor on first shared library call is bonkers.
-if(LINUX OR BSD)
+if(LINUX)
   include(CheckPIESupported)
   check_pie_supported()
   set(CMAKE_POSITION_INDEPENDENT_CODE TRUE)

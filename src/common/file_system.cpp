@@ -25,10 +25,6 @@
 #include <sys/param.h>
 #endif
 
-#ifdef __FreeBSD__
-#include <sys/sysctl.h>
-#endif
-
 #if defined(_WIN32)
 #include "windows_headers.h"
 #include <io.h>
@@ -1385,7 +1381,7 @@ std::FILE* FileSystem::OpenTemporaryCFile(std::string_view base_path, std::strin
   else
     Error::SetErrno(error, "_mktemp_s() failed: ", err);
 
-#elif defined(__linux__) || defined(__ANDROID__) || defined(__APPLE__) || defined(__FreeBSD__)
+#else
   const int fd = mkstemp(name_buf.get());
   if (fd >= 0)
   {
@@ -1400,9 +1396,6 @@ std::FILE* FileSystem::OpenTemporaryCFile(std::string_view base_path, std::strin
   {
     Error::SetErrno(error, "mkstemp() failed: ", errno);
   }
-#else
-  mktemp(name_buf.get());
-  fp = OpenCFile(name_buf.get(), "w+b", error);
 #endif
 
   if (fp)
@@ -3089,19 +3082,6 @@ std::string FileSystem::GetProgramPath(Error* error)
     buffer = static_cast<char*>(std::realloc(buffer, curSize + 1));
   }
 
-#elif defined(__FreeBSD__)
-  int mib[4] = {CTL_KERN, KERN_PROC, KERN_PROC_PATHNAME, -1};
-  char buffer[PATH_MAX];
-  size_t cb = sizeof(buffer) - 1;
-  int res = sysctl(mib, std::size(mib), buffer, &cb, nullptr, 0);
-  if (res != 0)
-  {
-    Error::SetErrno(error, "readlink() failed: ", errno);
-    return {};
-  }
-
-  buffer[cb] = '\0';
-  return buffer;
 #else
 #error Not implemented.
   return {};
