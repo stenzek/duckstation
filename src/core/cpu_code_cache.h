@@ -1,5 +1,5 @@
-// SPDX-FileCopyrightText: 2019-2024 Connor McLaughlin <stenzek@gmail.com>
-// SPDX-License-Identifier: CC-BY-NC-ND-4.0
+// SPDX-FileCopyrightText: 2019-2027 Connor McLaughlin <stenzek@gmail.com>
+// SPDX-License-Identifier: PolyForm-Strict-1.0.0
 
 #pragma once
 
@@ -25,8 +25,8 @@ void ProcessShutdown();
 /// Runs the system.
 [[noreturn]] void Execute();
 
-/// Sets up the lookup tables, call on system initialization.
-void Initialize();
+/// Commits code storage and sets up the lookup tables, call on system initialization.
+bool Initialize(Error* error);
 
 /// Flushes the code cache, forcing all blocks to be recompiled.
 void Reset();

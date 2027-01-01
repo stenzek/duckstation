@@ -1,5 +1,5 @@
-// SPDX-FileCopyrightText: 2019-2024 Connor McLaughlin <stenzek@gmail.com>
-// SPDX-License-Identifier: CC-BY-NC-ND-4.0
+// SPDX-FileCopyrightText: 2019-2027 Connor McLaughlin <stenzek@gmail.com>
+// SPDX-License-Identifier: PolyForm-Strict-1.0.0
 
 #include "memmap.h"
 #include "align.h"
@@ -36,6 +36,10 @@
 #if defined(__linux__) && !defined(MAP_FIXED_NOREPLACE)
 // Compatibility with old libc.
 #define MAP_FIXED_NOREPLACE 0x100000
+#endif
+#if defined(__linux__) && !defined(MADV_POPULATE_WRITE)
+// Compatibility with old libc.
+#define MADV_POPULATE_WRITE 23
 #endif
 
 LOG_CHANNEL(MemMap);
@@ -97,6 +101,12 @@ bool MemMap::MemCommit(void* ptr, size_t size, PageProtect mode)
   }
 
   return true;
+}
+
+void MemMap::MemDecommit(void* ptr, size_t size)
+{
+  if (!VirtualFree(ptr, size, MEM_DECOMMIT))
+    ERROR_LOG("VirtualFree({}, {}) failed with error {}", ptr, size, GetLastError());
 }
 
 void MemMap::MemRelease(void* ptr, size_t size)
@@ -170,10 +180,9 @@ const void* MemMap::GetBaseAddress()
 
 void* MemMap::AllocateJITMemoryAt(const void* addr, size_t size)
 {
-  void* ptr = static_cast<u8*>(VirtualAlloc(const_cast<void*>(addr), size,
-                                            addr ? (MEM_RESERVE | MEM_COMMIT) : MEM_COMMIT, PAGE_EXECUTE_READWRITE));
+  void* ptr = VirtualAlloc(const_cast<void*>(addr), size, MEM_RESERVE, PAGE_NOACCESS);
   if (!ptr && !addr) [[unlikely]]
-    ERROR_LOG("VirtualAlloc(RWX, {}) for internal buffer failed: {}", size, GetLastError());
+    ERROR_LOG("VirtualAlloc({}) for internal buffer failed: {}", size, GetLastError());
 
   return ptr;
 }
@@ -433,6 +442,16 @@ bool MemMap::MemCommit(void* ptr, size_t size, PageProtect mode)
   return MemProtect(ptr, size, mode);
 }
 
+void MemMap::MemDecommit(void* ptr, size_t size)
+{
+  // Replacing the mapping frees the pages, changing the protection would not.
+  mach_vm_address_t addr = reinterpret_cast<mach_vm_address_t>(ptr);
+  const kern_return_t res = mach_vm_map(mach_task_self(), &addr, size, 0, VM_FLAGS_FIXED | VM_FLAGS_OVERWRITE,
+                                        MEMORY_OBJECT_NULL, 0, false, VM_PROT_NONE, VM_PROT_ALL, VM_INHERIT_NONE);
+  if (res != KERN_SUCCESS)
+    ERROR_LOG("mach_vm_map() failed: {}", res);
+}
+
 void MemMap::MemRelease(void* ptr, size_t size)
 {
   const kern_return_t res = mach_vm_deallocate(mach_task_self(), reinterpret_cast<mach_vm_address_t>(ptr), size);
@@ -540,8 +559,7 @@ void* MemMap::AllocateJITMemoryAt(const void* addr, size_t size)
     return nullptr;
   }
 
-  ret = mach_vm_protect(mach_task_self(), reinterpret_cast<mach_vm_address_t>(addr), size, false,
-                        VM_PROT_READ | VM_PROT_WRITE | VM_PROT_EXECUTE);
+  ret = mach_vm_protect(mach_task_self(), reinterpret_cast<mach_vm_address_t>(addr), size, false, VM_PROT_NONE);
   if (ret != KERN_SUCCESS)
   {
     ERROR_LOG("mach_vm_protect() returned {}", ret);
@@ -710,6 +728,30 @@ bool MemMap::MemCommit(void* ptr, size_t size, PageProtect mode)
   return MemProtect(ptr, size, mode);
 }
 
+void MemMap::MemDecommit(void* ptr, size_t size)
+{
+  // Replacing the mapping frees the pages, changing the protection would not.
+  if (mmap(ptr, size, PROT_NONE, MAP_PRIVATE | MAP_ANONYMOUS | MAP_FIXED, -1, 0) == MAP_FAILED)
+    ERROR_LOG("mmap({}, {}) failed: {}", ptr, size, errno);
+}
+
+#ifdef __linux__
+
+void MemMap::MemPrefault(void* ptr, size_t size)
+{
+  // Needs Linux 5.14, older kernels return EINVAL. Pages are allocated when they're first written to instead.
+  if (madvise(ptr, size, MADV_POPULATE_WRITE) != 0 && errno != EINVAL)
+    WARNING_LOG("madvise({}, {}, MADV_POPULATE_WRITE) failed: {}", ptr, size, errno);
+}
+
+void MemMap::MemDiscard(void* ptr, size_t size)
+{
+  if (madvise(ptr, size, MADV_DONTNEED) != 0)
+    ERROR_LOG("madvise({}, {}, MADV_DONTNEED) failed: {}", ptr, size, errno);
+}
+
+#endif
+
 void MemMap::MemRelease(void* ptr, size_t size)
 {
   if (munmap(ptr, size) != 0)
@@ -839,11 +881,11 @@ void* MemMap::AllocateJITMemoryAt(const void* addr, size_t size)
     return nullptr;
 #endif
 
-  void* ptr = mmap(const_cast<void*>(addr), size, PROT_READ | PROT_WRITE | PROT_EXEC, flags, -1, 0);
+  void* ptr = mmap(const_cast<void*>(addr), size, PROT_NONE, flags, -1, 0);
   if (ptr == MAP_FAILED)
   {
     if (!addr)
-      ERROR_LOG("mmap(RWX, {}) for internal buffer failed: {}", size, errno);
+      ERROR_LOG("mmap({}) for internal buffer failed: {}", size, errno);
 
     return nullptr;
   }

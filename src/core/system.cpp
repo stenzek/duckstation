@@ -2259,7 +2259,9 @@ bool System::Initialize(std::unique_ptr<CDImage> disc, DiscRegion disc_region, b
   // Components reset themselves on initialization. Ordering matters, as GPU reset sets timer gates and DMA requests.
   TimingEvents::Initialize();
   Bus::Initialize();
-  CPU::CodeCache::Initialize();
+  if (!CPU::CodeCache::Initialize(error))
+    return false;
+
   CPU::Initialize();
   InterruptController::Reset();
   DMA::Initialize();

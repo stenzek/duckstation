@@ -1,5 +1,5 @@
-// SPDX-FileCopyrightText: 2019-2024 Connor McLaughlin <stenzek@gmail.com>
-// SPDX-License-Identifier: CC-BY-NC-ND-4.0
+// SPDX-FileCopyrightText: 2019-2027 Connor McLaughlin <stenzek@gmail.com>
+// SPDX-License-Identifier: PolyForm-Strict-1.0.0
 
 #pragma once
 
@@ -68,16 +68,31 @@ void* MemReserve(size_t size);
 /// Commits memory in a range reserved with MemReserve(), with the specified protection.
 bool MemCommit(void* ptr, size_t size, PageProtect mode);
 
+/// Frees memory committed with MemCommit(), but keeps the range reserved. Accesses fault until committed again.
+void MemDecommit(void* ptr, size_t size);
+
+#ifdef __linux__
+
+/// Allocates pages for a writable range up front, to avoid page faults when it is first written to.
+/// Only a hint, the pages are allocated on first write if it's not supported by the kernel.
+void MemPrefault(void* ptr, size_t size);
+
+/// Frees the pages backing a private anonymous range, but keeps it accessible. The contents are reset to zero.
+void MemDiscard(void* ptr, size_t size);
+
+#endif
+
 /// Releases address space reserved with MemReserve().
 void MemRelease(void* ptr, size_t size);
 
 /// Returns the base address for the current process.
 const void* GetBaseAddress();
 
-/// Allocates RWX memory in branch range from the base address.
+/// Reserves memory for code in branch range from the base address. Use MemCommit() to make it accessible.
+/// On Apple Silicon, the memory is already RWX, and should not be committed or decommitted.
 void* AllocateJITMemory(size_t size);
 
-/// Releases RWX memory.
+/// Releases memory allocated with AllocateJITMemory().
 void ReleaseJITMemory(void* ptr, size_t size);
 
 /// Flushes the instruction cache on the host for the specified range.

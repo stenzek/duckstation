@@ -89,7 +89,7 @@ void ExecutionModeTest::SetUpTestSuite()
   ASSERT_TRUE(CPU::CodeCache::ProcessStartup(&error)) << error.GetDescription();
   ASSERT_TRUE(Bus::AllocateMemory(false, &error)) << error.GetDescription();
   Bus::Initialize();
-  CPU::CodeCache::Initialize();
+  ASSERT_TRUE(CPU::CodeCache::Initialize(&error)) << error.GetDescription();
   CPU::Initialize();
   TimingEvents::Initialize();
   // EXP1 code reads go to the PIO device.
@@ -148,7 +148,8 @@ void CPUTestHarness::ResetMemory(CPURAMSize ram_size, CPUFastmemMode fastmem_mod
   g_settings.cpu_ram_size = ram_size;
   g_settings.cpu_fastmem_mode = fastmem_mode;
   Bus::Initialize();
-  CPU::CodeCache::Initialize();
+  Error error;
+  ASSERT_TRUE(CPU::CodeCache::Initialize(&error)) << error.GetDescription();
   CPU::Initialize();
   Bus::Reset();
   CPU::Reset();

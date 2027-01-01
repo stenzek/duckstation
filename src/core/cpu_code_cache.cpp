@@ -1,5 +1,5 @@
-// SPDX-FileCopyrightText: 2019-2026 Connor McLaughlin <stenzek@gmail.com>
-// SPDX-License-Identifier: CC-BY-NC-ND-4.0
+// SPDX-FileCopyrightText: 2019-2027 Connor McLaughlin <stenzek@gmail.com>
+// SPDX-License-Identifier: PolyForm-Strict-1.0.0
 
 #include "bus.h"
 #include "cpu_code_cache_private.h"
@@ -73,6 +73,10 @@ static constexpr u32 RECOMPILER_FAR_CODE_CACHE_SIZE = 16 * 1024 * 1024;
 // which means there isn't a large enough gap to fit within range on ARM32.
 #if defined(__linux__) && (defined(CPU_ARCH_ARM32) || defined(CPU_ARCH_ARM64))
 #define USE_CODE_BUFFER_SECTION 1
+
+// Amount of the near/far code to allocate on startup, to avoid page faults when first writing to it.
+static constexpr u32 NEAR_CODE_PREFAULT_SIZE = 4 * 1024 * 1024;
+static constexpr u32 FAR_CODE_PREFAULT_SIZE = 256 * 1024;
 #endif
 
 /// JIT write protect for Apple Silicon. Needs to be called prior to writing to any RWX pages.
@@ -117,6 +121,7 @@ template<PGXPMode pgxp_mode>
 
 static void BacklinkBlocks(u32 pc, const void* dst);
 static void UnlinkBlockExits(Block* block);
+static bool CommitCodeBuffer();
 static void ResetCodeBuffer();
 static void JITWriteProtect(bool enabled);
 
@@ -156,20 +161,22 @@ struct Locals
   u8* code_buffer_ptr = nullptr;
 #endif
 
+  std::atomic_flag in_page_fault_handler = ATOMIC_FLAG_INIT;
+
+#ifdef NEEDS_JIT_WRITE_PROTECT
+  bool jit_write_protect_enabled = false;
+#else
+  bool code_buffer_committed = false;
+#endif
+
+  u32 cop0_breakpoint_address = 0; // COP0 breakpoint which blocks are redirected for, masked.
+  u32 cop0_breakpoint_mask = 0;    // Zero if there isn't one.
+
 #ifdef DUMP_CODE_SIZE_STATS
   u32 total_instructions_compiled = 0;
   u32 total_host_instructions_emitted = 0;
   u32 total_host_code_used_by_instructions = 0;
 #endif
-
-  std::atomic_flag in_page_fault_handler = ATOMIC_FLAG_INIT;
-
-#ifdef NEEDS_JIT_WRITE_PROTECT
-  bool jit_write_protect_enabled = false;
-#endif
-
-  u32 cop0_breakpoint_address = 0; // COP0 breakpoint which blocks are redirected for, masked.
-  u32 cop0_breakpoint_mask = 0;    // Zero if there isn't one.
 };
 } // namespace
 
@@ -263,21 +270,49 @@ void CPU::CodeCache::Reset()
 
   if (IsUsingRecompiler())
   {
+    // Could be switching to the recompiler while the system is running.
+    if (!CommitCodeBuffer()) [[unlikely]]
+      Panic("Failed to commit code storage");
+
     ResetCodeBuffer();
     JITWriteProtect(true);
   }
 }
 
-void CPU::CodeCache::Initialize()
+bool CPU::CodeCache::Initialize(Error* error)
 {
+  if (IsUsingRecompiler() && !CommitCodeBuffer()) [[unlikely]]
+  {
+    Error::SetStringView(error, "Failed to commit code storage. The log may contain more information.");
+    return false;
+  }
+
   AllocateLUTs();
   Reset();
+  return true;
 }
 
 void CPU::CodeCache::Shutdown()
 {
   ClearBlocks();
   DeallocateLUTs();
+
+  // Free the code memory while there's no system. MAP_JIT memory can't be remapped, so it's kept on Apple Silicon.
+#ifndef NEEDS_JIT_WRITE_PROTECT
+  if (!s_locals.code_buffer_committed)
+    return;
+
+#ifdef USE_CODE_BUFFER_SECTION
+  MemMap::MemDiscard(s_code_buffer_storage, RECOMPILER_CODE_CACHE_SIZE);
+#else
+  MemMap::MemDecommit(s_locals.code_buffer_ptr, RECOMPILER_CODE_CACHE_SIZE);
+#endif
+  s_locals.code_buffer_committed = false;
+
+  // Nothing left to clear in the next reset.
+  s_locals.code_used = 0;
+  s_locals.far_code_used = 0;
+#endif
 }
 
 void CPU::CodeCache::Execute()
@@ -1931,6 +1966,26 @@ void CPU::CodeCache::UnlinkBlockExits(Block* block)
   for (u32 i = 0; i < num_exit_links; i++)
     s_locals.block_links.erase(block->exit_links[i]);
   block->num_exit_links = 0;
+}
+
+bool CPU::CodeCache::CommitCodeBuffer()
+{
+#ifndef NEEDS_JIT_WRITE_PROTECT
+  if (s_locals.code_buffer_committed)
+    return true;
+
+#ifdef USE_CODE_BUFFER_SECTION
+  MemMap::MemPrefault(s_code_buffer_storage, NEAR_CODE_PREFAULT_SIZE);
+  MemMap::MemPrefault(s_code_buffer_storage + (RECOMPILER_CODE_CACHE_SIZE - RECOMPILER_FAR_CODE_CACHE_SIZE),
+                      FAR_CODE_PREFAULT_SIZE);
+#else
+  if (!MemMap::MemCommit(s_locals.code_buffer_ptr, RECOMPILER_CODE_CACHE_SIZE, PageProtect::ReadWriteExecute))
+    return false;
+#endif
+
+  s_locals.code_buffer_committed = true;
+#endif
+  return true;
 }
 
 void CPU::CodeCache::ResetCodeBuffer()
