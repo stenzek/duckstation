@@ -7364,8 +7364,8 @@ Tem certeza de que deseja continuar sem selecionar uma imagem do BIOS?</translat
         <comment>patch_codes_group_count</comment>
         <extracomment>Android plural quantities: one=&quot;%d patch&quot;; other=&quot;%d patches&quot;</extracomment>
         <translation>
-            <numerusform>%n modificação</numerusform>
-            <numerusform>%n modificações</numerusform>
+            <numerusform>%d modificação</numerusform>
+            <numerusform>%d modificações</numerusform>
         </translation>
     </message>
     <message>
@@ -13257,8 +13257,8 @@ Clicar em Redefinir restaurará o número de série para o valor lido da imagem 
     <message numerus="yes">
         <source>A %1MB rewind buffer holds %n state(s), allowing you to rewind up to %2 second(s).</source>
         <translation>
-            <numerusform>Um buffer de retrocesso de %1 MB armazena %n estado(s), permitindo retroceder até %2 segundo(s).</numerusform>
-            <numerusform></numerusform>
+            <numerusform>Um buffer de retrocesso de %1 MB armazena %n estado, permitindo retroceder até %2 segundo.</numerusform>
+            <numerusform>Um buffer de retrocesso de %1 MB armazena %n estados, permitindo retroceder até %2 segundos.</numerusform>
         </translation>
     </message>
     <message>
