@@ -6,6 +6,7 @@
     <ClInclude Include="assert.h" />
     <ClInclude Include="bcdutils.h" />
     <ClInclude Include="bitfield.h" />
+    <ClInclude Include="bitset.h" />
     <ClInclude Include="bitutils.h" />
     <ClInclude Include="crash_handler.h" />
     <ClInclude Include="dimensional_array.h" />

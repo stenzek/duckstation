@@ -68,6 +68,7 @@
     <ClInclude Include="packed_optional.h" />
     <ClInclude Include="platform_strings.h" />
     <ClInclude Include="move_only_function.h" />
+    <ClInclude Include="bitset.h" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="small_string.cpp" />

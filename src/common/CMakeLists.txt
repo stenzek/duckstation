@@ -1,5 +1,5 @@
-# SPDX-FileCopyrightText: 2019-2026 Connor McLaughlin <stenzek@gmail.com>
-# SPDX-License-Identifier: CC-BY-NC-ND-4.0
+# SPDX-FileCopyrightText: 2019-2027 Connor McLaughlin <stenzek@gmail.com>
+# SPDX-License-Identifier: PolyForm-Strict-1.0.0
 
 add_library(common
   align.h
@@ -8,6 +8,7 @@ add_library(common
   binary_reader_writer.cpp
   binary_reader_writer.h
   bitfield.h
+  bitset.h
   bitutils.h
   bcdutils.h
   crash_handler.cpp

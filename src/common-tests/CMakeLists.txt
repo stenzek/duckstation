@@ -3,6 +3,7 @@
 
 add_executable(common-tests
   binary_reader_writer_tests.cpp
+  bitset_tests.cpp
   bitutils_tests.cpp
   file_system_tests.cpp
   gsvector_tests.cpp
