@@ -1,5 +1,5 @@
-# SPDX-FileCopyrightText: 2019-2026 Connor McLaughlin <stenzek@gmail.com>
-# SPDX-License-Identifier: CC-BY-NC-ND-4.0
+# SPDX-FileCopyrightText: 2019-2027 Connor McLaughlin <stenzek@gmail.com>
+# SPDX-License-Identifier: PolyForm-Strict-1.0.0
 
 include(CheckSourceCompiles)
 
@@ -261,7 +261,7 @@ function(check_cpp_feature MACRO MINIMUM_VALUE)
 endfunction()
 
 function(check_cpp_attribute ATTRIBUTE MINIMUM_VALUE)
-  set(CACHE_VAR "CHECK_CPP_ATTRIBUTE_${MACRO}")
+  set(CACHE_VAR "CHECK_CPP_ATTRIBUTE_${ATTRIBUTE}")
   if(NOT DEFINED ${CACHE_VAR})
     set(TEMP_FILE "${CMAKE_BINARY_DIR}${CMAKE_FILES_DIRECTORY}/CMakeTmp/src.cpp")
     file(WRITE "${TEMP_FILE}" "#include <version>
@@ -275,7 +275,7 @@ function(check_cpp_attribute ATTRIBUTE MINIMUM_VALUE)
       CXX_STANDARD 23
       CXX_STANDARD_REQUIRED TRUE
     )
-    set(${CACHE_VAR} ${HAS_FEATURE} CACHE INTERNAL "Cached attribute test result for ${MACRO}")
+    set(${CACHE_VAR} ${HAS_FEATURE} CACHE INTERNAL "Cached attribute test result for ${ATTRIBUTE}")
   endif()
   if(NOT HAS_FEATURE)
     message(FATAL_ERROR "${ATTRIBUTE} is not supported by your compiler, at least ${MINIMUM_VALUE} is required.")
