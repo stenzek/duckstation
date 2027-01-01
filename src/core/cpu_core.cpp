@@ -2725,7 +2725,7 @@ bool CPU::AddStepOutBreakpoint(u32 max_instructions_to_search)
   return false;
 }
 
-ALWAYS_INLINE_RELEASE bool CPU::CheckBreakpointList(BreakpointType type, VirtualMemoryAddress address)
+NEVER_INLINE bool CPU::CheckBreakpointList(BreakpointType type, VirtualMemoryAddress address)
 {
   BreakpointList& bplist = GetBreakpointList(type);
   size_t count = bplist.size();
@@ -2876,6 +2876,9 @@ template<MemoryAccessType type>
 ALWAYS_INLINE_RELEASE void CPU::MemoryBreakpointCheck(VirtualMemoryAddress address)
 {
   const BreakpointType bptype = (type == MemoryAccessType::Read) ? BreakpointType::Read : BreakpointType::Write;
+  if (GetBreakpointList(bptype).empty()) [[likely]]
+    return;
+
   if (CheckBreakpointList(bptype, address)) [[unlikely]]
     s_locals.break_type = ExecutionBreakType::Breakpoint;
 }
