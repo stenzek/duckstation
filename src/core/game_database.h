@@ -7,10 +7,10 @@
 
 #include "util/cd_image_hasher.h"
 
+#include "common/bitset.h"
 #include "common/packed_optional.h"
 #include "common/small_string.h"
 
-#include <bitset>
 #include <string>
 #include <string_view>
 #include <vector>
@@ -131,8 +131,8 @@ struct Entry
   u16 supported_controllers;                     ///< Bitfield of supported controllers.
   CompatibilityRating compatibility;             ///< Compatibility rating of the game.
 
-  std::bitset<static_cast<size_t>(Trait::MaxCount)> traits{};         ///< Traits for the game.
-  std::bitset<static_cast<size_t>(Language::MaxCount)> languages{};   ///< Languages supported by the game.
+  BitSet<static_cast<size_t>(Trait::MaxCount)> traits{};       ///< Traits for the game.
+  BitSet<static_cast<size_t>(Language::MaxCount)> languages{}; ///< Languages supported by the game.
   u32 override_mask = 0;                              ///< Bitmask of which of the settings overrides below are present.
   PackedOptional<s16, 0> display_active_start_offset; ///< Display active start offset override.
   PackedOptional<s16, 1> display_active_end_offset;   ///< Display active end offset override.

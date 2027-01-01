@@ -12,6 +12,7 @@
 #include "core/video_thread.h"
 
 #include "common/assert.h"
+#include "common/bitset.h"
 #include "common/bitutils.h"
 #include "common/error.h"
 #include "common/file_system.h"
@@ -26,7 +27,6 @@
 
 #include "fmt/format.h"
 
-#include <bitset>
 #include <cctype>
 #include <cmath>
 #include <cstring>
@@ -1953,7 +1953,7 @@ GPUPresentResult PostProcessing::ReShadeFXShader::Apply(GPUTexture* original_col
     g_gpu_device->SetPipeline(pass.pipeline.get());
 
     // Set all inputs first, before the render pass starts.
-    std::bitset<GPUDevice::MAX_TEXTURE_SAMPLERS> bound_textures = {};
+    BitSet<GPUDevice::MAX_TEXTURE_SAMPLERS> bound_textures = {};
     for (const Sampler& sampler : pass.samplers)
     {
       // Can't bind the RT as a sampler.

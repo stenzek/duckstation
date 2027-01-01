@@ -4,6 +4,7 @@
 #include "cpu_types.h"
 
 #include "common/assert.h"
+#include "common/bitset.h"
 
 #include <array>
 
@@ -300,105 +301,79 @@ bool CPU::IsExitBlockInstruction(const Instruction instruction)
 
 bool CPU::IsValidInstruction(const Instruction instruction)
 {
-  // No constexpr std::bitset until C++23 :(
-  static constexpr const std::array<u32, 64 / 32> valid_op_map = []() constexpr {
-    std::array<u32, 64 / 32> ret = {};
+  static constexpr BitSet<64> valid_op_map = []() constexpr {
+    constexpr InstructionOp values[] = {
+      InstructionOp::b,
+      InstructionOp::j,
+      InstructionOp::jal,
+      InstructionOp::beq,
+      InstructionOp::bne,
+      InstructionOp::blez,
+      InstructionOp::bgtz,
+      InstructionOp::addi,
+      InstructionOp::addiu,
+      InstructionOp::slti,
+      InstructionOp::sltiu,
+      InstructionOp::andi,
+      InstructionOp::ori,
+      InstructionOp::xori,
+      InstructionOp::lui,
 
-#define SET(op) ret[static_cast<size_t>(op) / 32] |= (1u << (static_cast<size_t>(op) % 32));
+      // Invalid COP0-3 ops don't raise #RI?
+      InstructionOp::cop0,
+      InstructionOp::cop1,
+      InstructionOp::cop2,
+      InstructionOp::cop3,
 
-    SET(InstructionOp::b);
-    SET(InstructionOp::j);
-    SET(InstructionOp::jal);
-    SET(InstructionOp::beq);
-    SET(InstructionOp::bne);
-    SET(InstructionOp::blez);
-    SET(InstructionOp::bgtz);
-    SET(InstructionOp::addi);
-    SET(InstructionOp::addiu);
-    SET(InstructionOp::slti);
-    SET(InstructionOp::sltiu);
-    SET(InstructionOp::andi);
-    SET(InstructionOp::ori);
-    SET(InstructionOp::xori);
-    SET(InstructionOp::lui);
+      InstructionOp::lb,
+      InstructionOp::lh,
+      InstructionOp::lwl,
+      InstructionOp::lw,
+      InstructionOp::lbu,
+      InstructionOp::lhu,
+      InstructionOp::lwr,
+      InstructionOp::sb,
+      InstructionOp::sh,
+      InstructionOp::swl,
+      InstructionOp::sw,
+      InstructionOp::swr,
+      InstructionOp::lwc0,
+      InstructionOp::lwc1,
+      InstructionOp::lwc2,
+      InstructionOp::lwc3,
+      InstructionOp::swc0,
+      InstructionOp::swc1,
+      InstructionOp::swc2,
+      InstructionOp::swc3,
+    };
 
-    // Invalid COP0-3 ops don't raise #RI?
-    SET(InstructionOp::cop0);
-    SET(InstructionOp::cop1);
-    SET(InstructionOp::cop2);
-    SET(InstructionOp::cop3);
-
-    SET(InstructionOp::lb);
-    SET(InstructionOp::lh);
-    SET(InstructionOp::lwl);
-    SET(InstructionOp::lw);
-    SET(InstructionOp::lbu);
-    SET(InstructionOp::lhu);
-    SET(InstructionOp::lwr);
-    SET(InstructionOp::sb);
-    SET(InstructionOp::sh);
-    SET(InstructionOp::swl);
-    SET(InstructionOp::sw);
-    SET(InstructionOp::swr);
-    SET(InstructionOp::lwc0);
-    SET(InstructionOp::lwc1);
-    SET(InstructionOp::lwc2);
-    SET(InstructionOp::lwc3);
-    SET(InstructionOp::swc0);
-    SET(InstructionOp::swc1);
-    SET(InstructionOp::swc2);
-    SET(InstructionOp::swc3);
-
-#undef SET
-
-    return ret;
-  }();
-
-  static constexpr const std::array<u32, 64 / 32> valid_func_map = []() constexpr {
-    std::array<u32, 64 / 32> ret = {};
-
-#define SET(op) ret[static_cast<size_t>(op) / 32] |= (1u << (static_cast<size_t>(op) % 32));
-
-    SET(InstructionFunct::sll);
-    SET(InstructionFunct::srl);
-    SET(InstructionFunct::sra);
-    SET(InstructionFunct::sllv);
-    SET(InstructionFunct::srlv);
-    SET(InstructionFunct::srav);
-    SET(InstructionFunct::jr);
-    SET(InstructionFunct::jalr);
-    SET(InstructionFunct::syscall);
-    SET(InstructionFunct::break_);
-    SET(InstructionFunct::mfhi);
-    SET(InstructionFunct::mthi);
-    SET(InstructionFunct::mflo);
-    SET(InstructionFunct::mtlo);
-    SET(InstructionFunct::mult);
-    SET(InstructionFunct::multu);
-    SET(InstructionFunct::div);
-    SET(InstructionFunct::divu);
-    SET(InstructionFunct::add);
-    SET(InstructionFunct::addu);
-    SET(InstructionFunct::sub);
-    SET(InstructionFunct::subu);
-    SET(InstructionFunct::and_);
-    SET(InstructionFunct::or_);
-    SET(InstructionFunct::xor_);
-    SET(InstructionFunct::nor);
-    SET(InstructionFunct::slt);
-    SET(InstructionFunct::sltu);
-
-#undef SET
+    BitSet<64> ret;
+    for (const InstructionOp value : values)
+      ret.set(static_cast<size_t>(value));
 
     return ret;
   }();
 
-#define CHECK(arr, val) ((arr[static_cast<size_t>(val) / 32] & (1u << (static_cast<size_t>(val) % 32))) != 0u)
+  static constexpr BitSet<64> valid_func_map = []() constexpr {
+    constexpr InstructionFunct values[] = {
+      InstructionFunct::sll,     InstructionFunct::srl,    InstructionFunct::sra,  InstructionFunct::sllv,
+      InstructionFunct::srlv,    InstructionFunct::srav,   InstructionFunct::jr,   InstructionFunct::jalr,
+      InstructionFunct::syscall, InstructionFunct::break_, InstructionFunct::mfhi, InstructionFunct::mthi,
+      InstructionFunct::mflo,    InstructionFunct::mtlo,   InstructionFunct::mult, InstructionFunct::multu,
+      InstructionFunct::div,     InstructionFunct::divu,   InstructionFunct::add,  InstructionFunct::addu,
+      InstructionFunct::sub,     InstructionFunct::subu,   InstructionFunct::and_, InstructionFunct::or_,
+      InstructionFunct::xor_,    InstructionFunct::nor,    InstructionFunct::slt,  InstructionFunct::sltu,
+    };
+
+    BitSet<64> ret;
+    for (const InstructionFunct value : values)
+      ret.set(static_cast<size_t>(value));
+
+    return ret;
+  }();
 
   if (instruction.op == InstructionOp::funct)
-    return CHECK(valid_func_map, instruction.r.funct.GetValue());
+    return valid_func_map.test(static_cast<size_t>(instruction.r.funct.GetValue()));
   else
-    return CHECK(valid_op_map, instruction.op.GetValue());
-
-#undef CHECK
+    return valid_op_map.test(static_cast<size_t>(instruction.op.GetValue()));
 }

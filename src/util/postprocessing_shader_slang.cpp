@@ -9,6 +9,7 @@
 #include "spirv_module.h"
 
 #include "common/assert.h"
+#include "common/bitset.h"
 #include "common/bitutils.h"
 #include "common/error.h"
 #include "common/file_system.h"
@@ -23,7 +24,6 @@
 
 #include "fmt/format.h"
 
-#include <bitset>
 #include <cctype>
 #include <cstring>
 #include <string>
@@ -154,7 +154,7 @@ private:
 
   u32 m_include_depth = 0;
   SlangShaderStage::Id m_current_stage = SlangShaderStage::Common;
-  std::bitset<SlangShaderStage::MaxCount> m_defined_stages = {};
+  BitSet<SlangShaderStage::MaxCount> m_defined_stages = {};
 
   std::string m_shader_code[SlangShaderStage::MaxCount];
   std::string m_shader_name;

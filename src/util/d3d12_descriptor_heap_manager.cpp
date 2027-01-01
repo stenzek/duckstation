@@ -76,15 +76,9 @@ bool D3D12DescriptorHeapManager::Allocate(D3D12DescriptorHandle* handle)
   for (u32 group = 0; group < m_free_slots.size(); group++)
   {
     BitSetType& bs = m_free_slots[group];
-    if (bs.none())
+    const u32 bit = static_cast<u32>(bs.find_first());
+    if (bit == BITSET_SIZE)
       continue;
-
-    u32 bit = 0;
-    for (; bit < BITSET_SIZE; bit++)
-    {
-      if (bs[bit])
-        break;
-    }
 
     u32 index = group * BITSET_SIZE + bit;
     bs[bit] = false;

@@ -6,8 +6,9 @@
 #include "cpu_code_cache_private.h"
 #include "cpu_types.h"
 
+#include "common/bitset.h"
+
 #include <array>
-#include <bitset>
 #include <optional>
 #include <utility>
 #include <vector>
@@ -493,8 +494,8 @@ protected:
   bool m_dirty_muldiv_done_cycle = false;
   bool m_block_ended = false;
 
-  std::bitset<static_cast<size_t>(Reg::count)> m_constant_regs_valid = {};
-  std::bitset<static_cast<size_t>(Reg::count)> m_constant_regs_dirty = {};
+  BitSet<static_cast<size_t>(Reg::count)> m_constant_regs_valid = {};
+  BitSet<static_cast<size_t>(Reg::count)> m_constant_regs_dirty = {};
   std::array<u32, static_cast<size_t>(Reg::count)> m_constant_reg_values = {};
 
   std::array<HostRegAlloc, NUM_HOST_REGS> m_host_regs = {};
@@ -522,8 +523,8 @@ protected:
     CodeCache::InstructionInfo* iinfo;
     u32 current_instruction_pc;
     bool current_instruction_delay_slot;
-    std::bitset<static_cast<size_t>(Reg::count)> const_regs_valid;
-    std::bitset<static_cast<size_t>(Reg::count)> const_regs_dirty;
+    BitSet<static_cast<size_t>(Reg::count)> const_regs_valid;
+    BitSet<static_cast<size_t>(Reg::count)> const_regs_dirty;
     std::array<u32, static_cast<size_t>(Reg::count)> const_regs_values;
     std::array<HostRegAlloc, NUM_HOST_REGS> host_regs;
     u16 register_alloc_counter;

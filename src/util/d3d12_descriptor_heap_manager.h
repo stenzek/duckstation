@@ -4,11 +4,11 @@
 #pragma once
 
 #include "common/assert.h"
+#include "common/bitset.h"
 #include "common/hash_combine.h"
 #include "common/types.h"
 #include "common/windows_headers.h"
 
-#include <bitset>
 #include <cstring>
 #include <d3d12.h>
 #include <span>
@@ -78,7 +78,7 @@ private:
   D3D12_GPU_DESCRIPTOR_HANDLE m_heap_base_gpu = {};
 
   static constexpr u32 BITSET_SIZE = 1024;
-  using BitSetType = std::bitset<BITSET_SIZE>;
+  using BitSetType = BitSet<BITSET_SIZE>;
   std::vector<BitSetType> m_free_slots = {};
 };
 

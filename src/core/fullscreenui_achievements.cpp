@@ -14,6 +14,7 @@
 #include "util/translation.h"
 
 #include "common/assert.h"
+#include "common/bitset.h"
 #include "common/easing.h"
 #include "common/log.h"
 #include "common/string_util.h"
@@ -23,8 +24,6 @@
 #include <IconsEmoji.h>
 #include <IconsPromptFont.h>
 #include <rc_client.h>
-
-#include <bitset>
 
 LOG_CHANNEL(FullscreenUI);
 
@@ -202,7 +201,7 @@ struct AchievementsLocals
   const SubsetInfo* open_subset = nullptr;
 
   rc_client_achievement_list_t* achievement_list = nullptr;
-  std::bitset<NUM_RC_CLIENT_ACHIEVEMENT_BUCKETS> achievement_buckets_collapsed = {};
+  BitSet<NUM_RC_CLIENT_ACHIEVEMENT_BUCKETS> achievement_buckets_collapsed = {};
   u32 scroll_to_achievement_id = 0;
   float unlock_percent_animation_remaining_time = 0.0f;
   float last_unlock_percent = 0.0f;

@@ -26,7 +26,6 @@
 #include "ryml.hpp"
 
 #include <algorithm>
-#include <bit>
 #include <iomanip>
 #include <memory>
 #include <mutex>
@@ -426,7 +425,7 @@ std::string_view GameDatabase::Entry::GetLanguageFlagName(DiscRegion region) con
   // Except if it's English, then we want to use the disc region's flag.
   std::string_view ret;
   if (languages.count() == 1 && !languages.test(static_cast<size_t>(GameDatabase::Language::English)))
-    ret = GameDatabase::GetLanguageName(static_cast<GameDatabase::Language>(std::countr_zero(languages.to_ulong())));
+    ret = GameDatabase::GetLanguageName(static_cast<GameDatabase::Language>(languages.find_first()));
   else
     ret = Settings::GetDiscRegionName(region);
 

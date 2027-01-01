@@ -3,6 +3,7 @@
 
 #include "log.h"
 #include "assert.h"
+#include "bitset.h"
 #include "file_system.h"
 #include "small_string.h"
 #include "threading.h"
@@ -11,7 +12,6 @@
 #include <fmt/format.h>
 
 #include <array>
-#include <bitset>
 #include <cstdio>
 #include <mutex>
 #include <vector>
@@ -35,7 +35,7 @@ struct RegisteredCallback
 };
 } // namespace
 
-using ChannelBitSet = std::bitset<static_cast<size_t>(Channel::MaxCount)>;
+using ChannelBitSet = BitSet<static_cast<size_t>(Channel::MaxCount)>;
 
 static void RegisterCallback(CallbackFunctionType callbackFunction, void* pUserParam,
                              const std::unique_lock<Threading::Mutex>& lock);

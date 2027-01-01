@@ -98,7 +98,6 @@ static void PublishProfileSource(u32 pc, const void* code, u32 code_size, const 
 
 // TODO: direct link skip delay slot check
 // TODO: speculative constants
-// TODO: std::bitset in msvc has bounds checks even in release...
 
 const std::array<std::array<const void*, 2>, 3> CPU::Recompiler::Recompiler::s_pgxp_mem_load_functions = {
   {{{reinterpret_cast<const void*>(&PGXP::CPU_LBx), reinterpret_cast<const void*>(&PGXP::CPU_LBx)}},

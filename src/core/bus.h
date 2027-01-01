@@ -5,8 +5,9 @@
 
 #include "types.h"
 
+#include "common/bitset.h"
+
 #include <array>
-#include <bitset>
 #include <optional>
 #include <span>
 #include <string_view>
@@ -121,7 +122,7 @@ struct Globals
   u32 ram_mapped_size; // Maximum mapped address for RAM, determined by RAM size register.
   u32 ram_mask;        // Active address bits for RAM.
 
-  std::bitset<RAM_MAX_CODE_PAGE_COUNT> ram_code_bits;
+  BitSet<RAM_MAX_CODE_PAGE_COUNT> ram_code_bits;
 
   // Save states copy all of the access times as a block.
   std::array<TickCount, 3> exp1_access_time;
