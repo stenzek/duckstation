@@ -127,8 +127,8 @@ struct Locals
   bool log_file_opened = false;
   bool trace_to_log = false;
 
-  // Indexed by the low bits of the instruction address. Breakpoints, COP0 breakpoints and tracing only have to be
-  // checked for instructions which have their bit set.
+  // Indexed by the low bits of the instruction address. Breakpoints, COP0 breakpoints, tracing and instruction hooks
+  // only have to be checked for instructions which have their bit set.
   BitSet<EXECUTION_BREAKPOINT_BITMAP_BITS> execution_breakpoint_bitmap;
 
   fastjmp_buf exit_jmp_buf;
@@ -2831,6 +2831,15 @@ void CPU::UpdateExecutionBreakpointBitmap(bool has_cop0_breakpoint)
                            EXECUTION_BREAKPOINT_BITMAP_BITS,
                            [](u32 index) { s_locals.execution_breakpoint_bitmap.set(index); });
   }
+
+  // See CheckInstructionHooks().
+  if (g_settings.bios_tty_logging)
+  {
+    s_locals.execution_breakpoint_bitmap.set(GetExecutionBreakpointBitmapIndex(0xA0));
+    s_locals.execution_breakpoint_bitmap.set(GetExecutionBreakpointBitmapIndex(0xB0));
+  }
+  if (!System::IsGameStarted())
+    s_locals.execution_breakpoint_bitmap.set(GetExecutionBreakpointBitmapIndex(System::GetGameEntryPC()));
 }
 
 ALWAYS_INLINE_RELEASE void CPU::ExecutionBreakpointCheck(u32 pc)
@@ -2929,15 +2938,14 @@ template<PGXPMode pgxp_mode, bool debug>
 
           if (s_locals.trace_to_log)
             LogInstruction(g_state.current_instruction.bits, g_state.current_instruction_pc, true);
+
+          CheckInstructionHooks();
         }
       }
 
       // fetch the next instruction - even if this fails, it'll still refetch on the flush so we can continue
       if (!FetchInstruction<debug>()) [[unlikely]]
         continue;
-
-      if constexpr (debug)
-        CheckInstructionHooks();
 
 #if 0 // GTE flag test debugging
       if (g_state.m_current_instruction_pc == 0x8002cdf4)

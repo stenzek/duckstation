@@ -705,6 +705,9 @@ void System::ResetGameStarted()
   // Anything else (no disc, audio CDs, entry point not found) is always considered started. Swapping to a game disc
   // from the shell afterwards won't be detected, but that's very unlikely.
   s_state.game_started = (s_state.game_entry_pc == INVALID_GAME_ENTRY_PC && s_state.exe_override.empty());
+
+  // The entry point may have changed.
+  CPU::UpdateDebugDispatcherFlag();
 }
 
 void System::ChangeExeOverrideAndReset(std::string path)
@@ -5309,10 +5312,9 @@ void System::CheckForSettingsChanges(const Settings& old_settings)
       CPU::CodeCache::Reset();
       CPU::g_state.bus_error = false;
     }
-    else if (g_settings.cpu_execution_mode == CPUExecutionMode::Interpreter &&
-             g_settings.bios_tty_logging != old_settings.bios_tty_logging)
+    else if (g_settings.bios_tty_logging != old_settings.bios_tty_logging)
     {
-      // TTY interception requires debug dispatcher.
+      // TTY interception requires debug dispatcher. The interpreter can also be in use because of a watchpoint.
       if (CPU::UpdateDebugDispatcherFlag())
         InterruptExecution();
     }
