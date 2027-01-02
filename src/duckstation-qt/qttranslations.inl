@@ -26,3 +26,4 @@ TRANSLATION_LIST_ENTRY("Türkçe", "tr", "tr-TR", QLocale::Turkish, QLocale::Tur
 TRANSLATION_LIST_ENTRY("Українська", "uk", "uk-UA", QLocale::Ukrainian, QLocale::Ukraine)
 TRANSLATION_LIST_ENTRY("Tiếng Việt", "vi", "vi-VN", QLocale::Vietnamese, QLocale::Vietnam)
 TRANSLATION_LIST_ENTRY("简体中文", "zh-CN", "zh-CN", QLocale::Chinese, QLocale::China)
+TRANSLATION_LIST_ENTRY("繁體中文", "zh-TW", "zh-TW", QLocale::Chinese, QLocale::Taiwan)
