@@ -37531,8 +37531,19 @@ SLED-02246:
 SCED-02417:
   name: "Demo Disc"
   saveName: "Demo Disc (Europe) (En,Fr,De,Es,It)"
+  compatibility:
+    rating: NoIssues
+    versionTested: "0.1-13474"
   metadata:
+    publisher: "Sony Computer Entertainment Europe"
+    releaseDate: "1999-11-02"
     genre: "** DEMO **"
+    languages:
+      - English
+      - French
+      - German
+      - Italian
+      - Spanish
 SCES-00064:
   name: "Demo One (SCES-00064)"
   saveName: "Demo One (Germany) (SCES-00064)"
