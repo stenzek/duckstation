@@ -3794,7 +3794,7 @@ static size_t ApplyMultiConditionals(const InstructionList& instructions, size_t
         const std::optional<bool> result = EvaluateMultiCondition(instructions[index]);
         if (!result.has_value())
         {
-          ERROR_LOG("Incorrect conditional instruction (see chtdb.txt for supported instructions)");
+          ERROR_LOG("Incorrect conditional instruction (see cheat-format.md in chtdb for supported instructions)");
           return count;
         }
 
